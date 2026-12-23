@@ -2793,68 +2793,90 @@
       "clipe": "video-8-ideia",
       "aula": 8,
       "titulo": "Começar na mesma linha",
-      "duracaoEstimadaS": 47,
+      "duracaoEstimadaS": 72,
       "elenco": ["helena", "debinha-crianca", "dede-crianca"],
       "figurino": {
-        "debinha-crianca": "debinha-avental",
-        "dede-crianca": "dede-avental"
+        "debinha-crianca": "debinha-casa",
+        "dede-crianca": "dede-casa"
       },
       "cenario": "mesa-da-cozinha",
       "objetos": ["cobrinha-rosa", "cobrinha-azul", "linha-de-partida", "analogia-largada"],
       "planos": [
         {
-          "ancora": "A Debinha e o Dedé fizeram cobrinhas de massinha.",
+          "ancora": "Oi! Vamos brincar com massinha?",
+          "plano": "medio-da-professora",
+          "alvo": "cena",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "A Debinha fez uma cobrinha rosa.",
           "plano": "conjunto",
           "alvo": "cena",
           "transicao": "continuidade"
         },
         {
           "ancora": "A minha é a mais comprida!",
-          "plano": "superior",
-          "alvo": "cobrinhas",
-          "transicao": "corte"
-        },
-        {
-          "ancora": "É como numa corrida",
           "plano": "proximo",
-          "alvo": "quadro-analogia",
+          "alvo": "cena",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Então eu encosto as duas cobrinhas na beirada da mesa.",
+          "ancora": "Olhe as duas cobrinhas.",
           "plano": "superior",
-          "alvo": "cobrinhas",
+          "alvo": "cena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "A cabeça da rosa está lá na frente!",
+          "plano": "detalhe",
+          "alvo": "cena",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Os dois começam no mesmo lugar?",
+          "plano": "comparacao",
+          "alvo": "cena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Já pensou se, numa corrida,",
+          "plano": "conjunto",
+          "alvo": "cena",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Vamos fazer assim com as cobrinhas?",
+          "plano": "superior",
+          "alvo": "cena",
           "transicao": "corte"
         }
       ],
       "eventos": [
         {
-          "ancora": "A Debinha e o Dedé fizeram cobrinhas de massinha.",
-          "alvo": "cena",
-          "mecanismo": "aparecer",
-          "detalhe": "Os dois à mesa, de avental, com as cobrinhas de massinha."
-        },
-        {
-          "ancora": "A Debinha e o Dedé fizeram cobrinhas de massinha.",
+          "ancora": "Oi! Vamos brincar com massinha?",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "A Debinha e o Dedé fizeram cobrinhas de massinha.",
-          "alvo": "debinha-crianca",
-          "pose": "sentado"
+          "ancora": "A Debinha fez uma cobrinha rosa.",
+          "alvo": "helena",
+          "pose": "apresentar"
         },
         {
-          "ancora": "A Debinha e o Dedé fizeram cobrinhas de massinha.",
+          "ancora": "A Debinha fez uma cobrinha rosa.",
+          "alvo": "debinha-crianca",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "A Debinha fez uma cobrinha rosa.",
           "alvo": "dede-crianca",
-          "pose": "sentado"
+          "pose": "repouso"
         },
         {
           "ancora": "A minha é a mais comprida!",
-          "alvo": "cobrinhas",
-          "mecanismo": "aparecer",
-          "detalhe": "Debinha fala. Vista de cima: a cobrinha rosa dela começa mais à direita que a azul do Dedé e parece passar dela."
+          "alvo": "helena",
+          "pose": "escuta"
         },
         {
           "ancora": "A minha é a mais comprida!",
@@ -2863,10 +2885,15 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Mas será que é mesmo?",
+          "ancora": "Olhe as duas cobrinhas.",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Qual parece mais comprida?",
           "alvo": "helena",
           "pose": "escuta",
-          "expressao": "duvida",
+          "expressao": "curiosa",
           "pausaS": 3,
           "espera": {
             "apos": "fim-da-ancora",
@@ -2877,76 +2904,65 @@
           }
         },
         {
-          "ancora": "a cobrinha dela começa mais para a frente",
-          "alvo": "comecos",
-          "mecanismo": "contorno",
-          "detalhe": "Os dois começos ganham uma marca, em lugares diferentes."
-        },
-        {
-          "ancora": "a cobrinha dela começa mais para a frente",
+          "ancora": "A cabeça da rosa está lá na frente!",
           "alvo": "helena",
-          "pose": "apontar-d",
-          "expressao": "atencao"
+          "pose": "repouso"
         },
         {
-          "ancora": "É como numa corrida",
-          "alvo": "quadro-analogia",
-          "mecanismo": "analogia",
-          "detalhe": "Desenho de 2 a 3 s: Dedé e Debinha lado a lado na linha de largada."
-        },
-        {
-          "ancora": "É como numa corrida",
-          "alvo": "helena",
-          "pose": "repouso",
-          "expressao": "satisfeita"
-        },
-        {
-          "ancora": "Então eu encosto as duas cobrinhas na beirada da mesa.",
-          "alvo": "cobrinhas",
-          "mecanismo": "mover",
-          "detalhe": "As cobrinhas deslizam até a beirada, que vira uma linha forte de partida.",
-          "manterOrigemVisivel": true
-        },
-        {
-          "ancora": "Então eu encosto as duas cobrinhas na beirada da mesa.",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "atencao"
-        },
-        {
-          "ancora": "Olha só: agora a do Dedé vai mais longe.",
-          "alvo": "ponta-azul",
-          "mecanismo": "contorno",
-          "detalhe": "A ponta da cobrinha azul ganha contorno."
-        },
-        {
-          "ancora": "Olha só: agora a do Dedé vai mais longe.",
-          "alvo": "helena",
-          "pose": "apontar-d",
-          "expressao": "descoberta"
-        },
-        {
-          "ancora": "Olha só: agora a do Dedé vai mais longe.",
-          "alvo": "debinha-crianca",
-          "pose": "surpresa"
-        },
-        {
-          "ancora": "Olha só: agora a do Dedé vai mais longe.",
-          "alvo": "dede-crianca",
-          "pose": "comemorar"
-        },
-        {
-          "ancora": "Para comparar, as duas começam na mesma linha.",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "satisfeita"
-        },
-        {
-          "ancora": "Aponte para a cobrinha mais comprida.",
+          "ancora": "Os dois começam no mesmo lugar?",
           "alvo": "helena",
           "pose": "escuta",
-          "expressao": "atencao",
+          "expressao": "curiosa",
           "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "O rabinho da rosa já começa bem mais à frente.",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Já pensou se, numa corrida,",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Já pensou se, numa corrida,",
+          "alvo": "debinha-crianca",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Já pensou se, numa corrida,",
+          "alvo": "dede-crianca",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Pra ser justo, os dois saem da mesma linha.",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Vamos fazer assim com as cobrinhas?",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Deslize a azul até a linha.",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "E agora, qual cabeça vai mais longe? Aponte pra ela.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 4,
           "espera": {
             "apos": "fim-da-ancora",
             "camara": "fixa",
@@ -2956,7 +2972,7 @@
           }
         }
       ],
-      "terminaEm": "as duas cobrinhas alinhadas na beirada da mesa",
+      "terminaEm": "as cobrinhas alinhadas junto da Helena",
       "origem": "docs/aulas-interativas/faisca/matematica-olimpica/producao-flat2d/cenas.json",
       "direcao": "Alinhar só o começo das duas cobrinhas. Esperar antes de destacar qualquer extremidade.",
       "locutor": "helena"
@@ -2965,50 +2981,93 @@
       "clipe": "video-8-exemplo",
       "aula": 8,
       "titulo": "Medir com blocos iguais",
-      "duracaoEstimadaS": 54,
+      "duracaoEstimadaS": 92,
       "elenco": ["helena", "debinha-crianca", "dede-crianca"],
       "figurino": {
-        "debinha-crianca": "debinha-avental",
-        "dede-crianca": "dede-avental"
+        "debinha-crianca": "debinha-casa",
+        "dede-crianca": "dede-casa"
       },
       "cenario": "mesa-da-cozinha",
       "objetos": [
         "cobrinha-rosa",
         "cobrinha-azul",
-        "bloco-de-montar",
-        "numeral-grande",
+        "linha-de-partida",
         "fita-do-jogo",
-        "linha-de-partida"
+        "bloco-de-montar",
+        "numeral-grande"
       ],
       "planos": [
         {
-          "ancora": "Ela mede com blocos de montar, todos do mesmo tamanho.",
-          "plano": "superior",
-          "alvo": "blocos",
-          "transicao": "corte"
-        },
-        {
-          "ancora": "a do Dedé tem um bloco a mais",
-          "plano": "comparacao",
-          "alvo": "bloco-a-mais",
-          "transicao": "corte"
-        },
-        {
-          "ancora": "Blocos iguais, um do lado do outro, sem espaço",
-          "plano": "superior",
-          "alvo": "blocos",
-          "transicao": "corte"
-        },
-        {
-          "ancora": "Olhe estas fitas.",
-          "plano": "medio-da-professora",
-          "alvo": "palco-do-jogo",
+          "ancora": "Olhe as cobrinhas de massinha da Debinha e do Dedé!",
+          "plano": "conjunto",
+          "alvo": "cena",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Tem duas fitas, cada uma começando num lugar.",
+          "ancora": "As duas começam na mesma linha.",
           "plano": "superior",
-          "alvo": "fitas",
+          "alvo": "cena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Eu trouxe blocos pra medir!",
+          "plano": "proximo",
+          "alvo": "cena",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Os blocos são todos do mesmo tamanho.",
+          "plano": "superior",
+          "alvo": "cena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Um. Dois. Três!",
+          "plano": "detalhe",
+          "alvo": "cena",
+          "transicao": "continuidade",
+          "ocorrencia": 1
+        },
+        {
+          "ancora": "Agora vamos medir a azul do mesmo jeito.",
+          "plano": "superior",
+          "alvo": "cena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Um. Dois. Três. Quatro!",
+          "plano": "detalhe",
+          "alvo": "cena",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Olhe onde a rosa termina.",
+          "plano": "comparacao",
+          "alvo": "cena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Só um!",
+          "plano": "detalhe",
+          "alvo": "cena",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Blocos iguais, um do lado do outro, sem espaço.",
+          "plano": "comparacao",
+          "alvo": "cena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Vamos experimentar com fitas?",
+          "plano": "medio-da-professora",
+          "alvo": "cena",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "A verde e a rosa começam em lugares diferentes.",
+          "plano": "superior",
+          "alvo": "cena",
           "transicao": "corte"
         },
         {
@@ -3020,48 +3079,63 @@
       ],
       "eventos": [
         {
-          "ancora": "Ela mede com blocos de montar, todos do mesmo tamanho.",
-          "alvo": "blocos",
-          "mecanismo": "aparecer",
-          "detalhe": "Blocos iguais aparecem ao lado das cobrinhas alinhadas."
-        },
-        {
-          "ancora": "Ela mede com blocos de montar, todos do mesmo tamanho.",
+          "ancora": "Olhe as cobrinhas de massinha da Debinha e do Dedé!",
           "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "curiosa"
+          "pose": "apresentar"
         },
         {
-          "ancora": "Os blocos vão um do lado do outro, sem espaço",
-          "alvo": "blocos-rosa",
-          "mecanismo": "barra",
-          "detalhe": "Os blocos se encaixam embaixo da cobrinha rosa, sem vão (barra em escala fixa)."
+          "ancora": "Olhe as cobrinhas de massinha da Debinha e do Dedé!",
+          "alvo": "debinha-crianca",
+          "pose": "repouso"
         },
         {
-          "ancora": "Os blocos vão um do lado do outro, sem espaço",
+          "ancora": "Olhe as cobrinhas de massinha da Debinha e do Dedé!",
+          "alvo": "dede-crianca",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "As duas começam na mesma linha.",
           "alvo": "helena",
-          "pose": "apontar-d",
-          "expressao": "atencao"
+          "pose": "repouso"
         },
         {
-          "ancora": "A cobrinha da Debinha cobre três blocos.",
-          "alvo": "blocos-rosa",
-          "mecanismo": "contar",
-          "detalhe": "Os três blocos da rosa acendem um de cada vez, com o numeral.",
-          "manterOrigemVisivel": true
+          "ancora": "Eu trouxe blocos pra medir!",
+          "alvo": "dede-crianca",
+          "pose": "falando",
+          "expressao": "descoberta"
         },
         {
-          "ancora": "A cobrinha da Debinha cobre três blocos.",
+          "ancora": "Eu trouxe blocos pra medir!",
           "alvo": "helena",
-          "pose": "contar-dedos",
-          "expressao": "atencao"
+          "pose": "escuta"
         },
         {
-          "ancora": "E a do Dedé?",
+          "ancora": "Os blocos são todos do mesmo tamanho.",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Comece no rabinho da rosa.",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Um. Dois. Três!",
+          "alvo": "helena",
+          "pose": "repouso",
+          "ocorrencia": 1
+        },
+        {
+          "ancora": "Agora vamos medir a azul do mesmo jeito.",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Quantos blocos você contou?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
-          "pausaS": 3,
+          "pausaS": 4,
           "espera": {
             "apos": "fim-da-ancora",
             "camara": "fixa",
@@ -3071,76 +3145,56 @@
           }
         },
         {
-          "ancora": "E a do Dedé?",
-          "alvo": "dede-crianca",
-          "pose": "pensar"
-        },
-        {
-          "ancora": "Um, dois, três, quatro.",
-          "alvo": "blocos-azul",
-          "mecanismo": "contar",
-          "detalhe": "Os blocos da azul acendem quando o número é falado.",
-          "manterOrigemVisivel": true
-        },
-        {
-          "ancora": "Um, dois, três, quatro.",
+          "ancora": "Um. Dois. Três. Quatro!",
           "alvo": "helena",
-          "pose": "contar-dedos",
-          "expressao": "atencao"
+          "pose": "repouso"
         },
         {
-          "ancora": "a do Dedé tem um bloco a mais",
-          "alvo": "bloco-a-mais",
-          "mecanismo": "comparar",
-          "detalhe": "As duas barras de blocos lado a lado, na mesma escala; o quarto bloco ganha contorno."
-        },
-        {
-          "ancora": "a do Dedé tem um bloco a mais",
+          "ancora": "Olhe onde a rosa termina.",
           "alvo": "helena",
-          "pose": "apontar-d",
-          "expressao": "descoberta"
+          "pose": "repouso"
         },
         {
-          "ancora": "a do Dedé tem um bloco a mais",
-          "alvo": "dede-crianca",
-          "pose": "comemorar"
-        },
-        {
-          "ancora": "Blocos iguais, um do lado do outro, sem espaço",
+          "ancora": "Quantos blocos da azul passam dessa linha?",
           "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "satisfeita"
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 4,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
         },
         {
-          "ancora": "Olhe estas fitas.",
-          "alvo": "palco-do-jogo",
-          "mecanismo": "troca-estado",
-          "detalhe": "Fusão para o palco do jogo da aula 8."
+          "ancora": "Só um!",
+          "alvo": "helena",
+          "pose": "repouso"
         },
         {
-          "ancora": "Olhe estas fitas.",
+          "ancora": "Blocos iguais, um do lado do outro, sem espaço.",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Vamos experimentar com fitas?",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "Tem duas fitas, cada uma começando num lugar.",
-          "alvo": "fitas",
-          "mecanismo": "aparecer",
-          "detalhe": "As duas fitas com começos diferentes e a linha de partida."
-        },
-        {
-          "ancora": "Tem duas fitas, cada uma começando num lugar.",
+          "ancora": "A verde e a rosa começam em lugares diferentes.",
           "alvo": "helena",
-          "pose": "apontar-d",
-          "expressao": "atencao"
+          "pose": "repouso"
         },
         {
-          "ancora": "Qual é a mais comprida?",
+          "ancora": "O que você faria primeiro pra comparar as duas?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
-          "pausaS": 3,
+          "pausaS": 4,
           "espera": {
             "apos": "fim-da-ancora",
             "camara": "fixa",
@@ -3156,7 +3210,7 @@
           "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "as duas fitas desalinhadas e a linha de partida vazia, com a Helena em plano médio ao lado do desafio",
+      "terminaEm": "Helena ao lado do segundo par de fitas e dos blocos na bandeja",
       "origem": "docs/aulas-interativas/faisca/matematica-olimpica/producao-flat2d/cenas.json",
       "direcao": "Marcar a origem e transportar blocos da mesma largura sem intervalos. Manter a outra fita sem medir.",
       "locutor": "helena"

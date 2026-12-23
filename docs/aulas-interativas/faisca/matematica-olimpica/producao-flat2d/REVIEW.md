@@ -68,7 +68,7 @@ O que fica como estava, de propósito: os jogos do Faça você (mecânicas, núm
 
 **Aula 7 · Peças que formam outra figura.** No tapete do Dedé, a criança procura o chão entre duas peças e depois na borda. A pergunta do Zappy provoca a segunda tentativa. A faixa de estrelas passa da linha e deixa um vão embaixo. A criança pode prever o giro antes de vê-lo. A Helena mostra o quadrado e o retângulo com as bandejas do jogo e deixa os dois encaixes para a criança.
 
-**Aula 8 · Comparar com o mesmo começo.** Problema: duas ideias (alinhar e medir com unidade) e a resposta da comparação. Correção: clipe 1, as cobrinhas de massinha alinhadas na beirada da mesa (a linha de largada); clipe 2, medir com blocos iguais, um do lado do outro, parado nas duas fitas do jogo com começos diferentes.
+**Aula 8 · Comparar com o mesmo começo.** A cabeça da cobrinha rosa está mais à frente. A criança confere os rabinhos e vê o que muda ao alinhar os começos. A corrida ajuda a entender por que isso importa. O Dedé traz os blocos. A criança conta a fileira azul inteira e depois só os blocos que passam da rosa. O jogo muda as cores e as quantidades e conserva as duas ações de comparar e medir.
 
 **Aula 9 · Antes, depois e o que se repete no dia.** Problema: ordem, calendário, semanas e duração numa fala só, com “Vamos procurar um dia conhecido (…) sem exigir que você leia os nomes sozinho”. Correção: clipe 1, a ordem de lavar as mãos, sabão, água e toalha (a toalha antes da água como desenho de humor); clipe 2, o casulo e a borboleta na fileira de dias, o dia do começo ainda não passou, parado nas figuras da sementinha embaralhadas. O título ficou (a apostila usa).
 

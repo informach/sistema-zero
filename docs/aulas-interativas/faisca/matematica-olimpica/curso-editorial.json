@@ -838,53 +838,99 @@
         {
           "key": "ideia",
           "titulo": "Começar na mesma linha",
-          "fala": "[upbeat, welcoming voice] A Debinha e o Dedé fizeram cobrinhas de massinha. [pleased, lively voice] A minha é a mais comprida! [curious] Parece, Debinha. Mas será que é mesmo? [short pause] [engaging, energetic, conversational voice] Repare: a cobrinha dela começa mais para a frente. Assim não dá para comparar. É como numa corrida: todo mundo sai da mesma linha. [confident, clear, unhurried voice] Então eu encosto as duas cobrinhas na beirada da mesa. [pleased, lively voice] Olha só: agora a do Dedé vai mais longe. [engaging, energetic, conversational voice] Para comparar, as duas começam na mesma linha. Aí é só olhar qual vai mais longe. [upbeat, encouraging voice] Aponte para a cobrinha mais comprida. [short pause] A do Dedé vai mais longe! Mas quanto ela é mais comprida?",
+          "fala": "[upbeat, welcoming voice] Oi! Vamos brincar com massinha? [warm] A Debinha fez uma cobrinha rosa. O Dedé fez uma azul. [excited] A minha é a mais comprida! [curious] Será, Debinha? Olhe as duas cobrinhas. Qual parece mais comprida? [short pause] [engaging, conversational voice] A cabeça da rosa está lá na frente! Mas olhe onde começa cada rabinho. [curious] Os dois começam no mesmo lugar? [short pause] [warm] O rabinho da rosa já começa bem mais à frente. [playful] Já pensou se, numa corrida, a Debinha saísse lá na frente do Dedé? [confident] Pra ser justo, os dois saem da mesma linha. [encouraging] Vamos fazer assim com as cobrinhas? Deslize a azul até a linha. Agora, a rosa. [warm] Pronto! Os dois rabinhos estão na linha. [curious] E agora, qual cabeça vai mais longe? Aponte pra ela. [short pause] [pleased] A azul! A cobrinha do Dedé é a mais comprida. [warm] Para comparar, as duas começam na mesma linha. Aí a gente olha até onde cada uma vai. [curious] Mas quanto a azul tem a mais?",
           "naTela": [
             [
-              "fizeram cobrinhas de massinha",
-              "vista de cima da mesa: a cobrinha rosa da Debinha começa mais à direita que a azul do Dedé"
+              "Oi! Vamos brincar com massinha?",
+              "Helena acena perto da câmera e apresenta a brincadeira"
             ],
-            ["A minha é a mais comprida!", "a Debinha fala e aponta a cobrinha rosa"],
-            ["Mas será que é mesmo?", "pausa com as cobrinhas paradas"],
+            ["A Debinha fez uma cobrinha rosa.", "mostrar cada criança com a massinha da sua cor"],
             [
-              "começa mais para a frente",
-              "os dois começos ganham uma marca, em lugares diferentes"
+              "A minha é a mais comprida!",
+              "Debinha dá o palpite com a própria voz ao lado da rosa"
+            ],
+            ["Olhe as duas cobrinhas.", "vista de cima com a rosa adiantada e a azul abaixo"],
+            ["Qual parece mais comprida?", "manter os dois começos visíveis sem marcas"],
+            [
+              "A cabeça da rosa está lá na frente!",
+              "mostrar a cabeça rosa e voltar aos dois rabinhos"
+            ],
+            ["Os dois começam no mesmo lugar?", "esperar com os começos separados"],
+            [
+              "O rabinho da rosa já começa bem mais à frente.",
+              "marcar os dois começos com guias diferentes"
             ],
             [
-              "É como numa corrida",
-              "desenho de 2 a 3 segundos: Dedé e Debinha lado a lado na linha de largada"
+              "Já pensou se, numa corrida,",
+              "mostrar a Debinha na frente e o Dedé na linha de partida"
             ],
             [
-              "eu encosto as duas cobrinhas na beirada da mesa",
-              "as cobrinhas deslizam até a beirada, que vira uma linha forte"
+              "Pra ser justo, os dois saem da mesma linha.",
+              "Debinha volta até a linha comum, junto ao Dedé"
             ],
-            ["agora a do Dedé vai mais longe", "a ponta da cobrinha azul ganha contorno"],
-            ["Aponte para a cobrinha mais comprida.", "pausa com as cobrinhas alinhadas"]
+            [
+              "Vamos fazer assim com as cobrinhas?",
+              "mostrar de novo as duas cobrinhas e a linha com a bandeirinha"
+            ],
+            [
+              "Deslize a azul até a linha.",
+              "mover primeiro a azul, depois a rosa, sem mudar o comprimento"
+            ],
+            [
+              "E agora, qual cabeça vai mais longe? Aponte pra ela.",
+              "esperar com os rabinhos na partida. Só após a pausa, destacar a cabeça azul e voltar à Helena com as duas alinhadas"
+            ]
           ]
         },
         {
           "key": "exemplo",
           "titulo": "Medir com blocos iguais",
-          "fala": "[engaging, energetic, conversational voice] A Debinha e o Dedé fizeram cobrinhas de massinha. Quanto uma é maior que a outra? Ela mede com blocos de montar, todos do mesmo tamanho. [confident, clear, unhurried voice] Os blocos vão um do lado do outro, sem espaço e sem ficar um em cima do outro. [engaging, energetic, conversational voice] A cobrinha da Debinha cobre três blocos. [curious] E a do Dedé? [short pause] [confident, clear, unhurried voice] Um, dois, três, quatro. [pleased, lively voice] Quatro blocos: a do Dedé tem um bloco a mais. [engaging, energetic, conversational voice] Blocos iguais, um do lado do outro, sem espaço: assim a medida fica justa. [upbeat, encouraging voice] Olhe estas fitas. Tem duas fitas, cada uma começando num lugar. Qual é a mais comprida? [short pause] [upbeat, encouraging voice] Agora é a sua vez! Encoste as duas fitas na linha de partida e compare.",
+          "fala": "[warm, welcoming voice] Olhe as cobrinhas de massinha da Debinha e do Dedé! As duas começam na mesma linha. A azul vai mais longe. [curious] Quanto será que ela tem a mais? [excited] Eu trouxe blocos pra medir! [warm] Boa ideia, Dedé! Os blocos são todos do mesmo tamanho. [guiding] Comece no rabinho da rosa. Coloque um bloco bem encostado no outro, até chegar à cabeça. [slowly, clearly] Um. Dois. Três! [pleased] A rosa mede três blocos. [encouraging] Agora vamos medir a azul do mesmo jeito. [curious] Quantos blocos você contou? [short pause] [slowly, clearly] Um. Dois. Três. Quatro! [guiding] Olhe onde a rosa termina. Até aqui, as duas têm três blocos. [curious] Quantos blocos da azul passam dessa linha? [short pause] [pleased] Só um! A azul tem um bloco a mais. [warm] Blocos iguais, um do lado do outro, sem espaço. Assim dá pra medir! [upbeat] Vamos experimentar com fitas? A verde e a rosa começam em lugares diferentes. [curious] O que você faria primeiro pra comparar as duas? [short pause] [upbeat, encouraging voice] Agora é a sua vez! Arraste as duas fitas até a linha de partida. Depois, toque na mais comprida. [guiding] No outro par, coloque blocos debaixo de cada fita. Conte só os blocos que passam da ponta da fita de cima. Escolha a carta que mostra quantos são!",
           "naTela": [
             [
-              "Ela mede com blocos de montar",
-              "blocos iguais aparecem ao lado das cobrinhas alinhadas"
+              "Olhe as cobrinhas de massinha da Debinha e do Dedé!",
+              "retomar as duas cores e a brincadeira na mesa"
             ],
-            ["um do lado do outro", "os blocos se encaixam embaixo da cobrinha rosa, sem vão"],
+            ["As duas começam na mesma linha.", "mostrar as cobrinhas alinhadas, sem blocos"],
+            ["Eu trouxe blocos pra medir!", "Dedé fala junto dos blocos amarelos"],
+            ["Os blocos são todos do mesmo tamanho.", "mostrar blocos iguais lado a lado"],
+            ["Comece no rabinho da rosa.", "marcar o começo e encostar os três blocos sem vão"],
+            ["Um. Dois. Três!", "numerar os três blocos no ritmo da voz"],
             [
-              "A cobrinha da Debinha cobre três blocos.",
-              "os três blocos da rosa acendem um de cada vez"
+              "Agora vamos medir a azul do mesmo jeito.",
+              "entrar com quatro blocos sem números sob a azul"
             ],
-            ["E a do Dedé?", "pausa com os blocos da azul ainda apagados"],
-            ["Um, dois, três, quatro.", "os blocos da azul acendem quando o número é falado"],
-            ["a do Dedé tem um bloco a mais", "o quarto bloco ganha contorno"],
+            ["Quantos blocos você contou?", "esperar a contagem da criança"],
+            ["Um. Dois. Três. Quatro!", "marcar os quatro blocos um por vez com a voz"],
             [
-              "Tem duas fitas, cada uma começando num lugar.",
-              "troca para o visual do jogo: duas fitas com começos diferentes e a linha de partida"
+              "Olhe onde a rosa termina.",
+              "traçar a guia no fim do terceiro bloco das duas fileiras"
             ],
-            ["Qual é a mais comprida?", "pausa final; as fitas não se mexem"],
-            ["Agora é a sua vez!", "Helena em plano médio ao lado das fitas ainda desalinhadas"]
+            [
+              "Quantos blocos da azul passam dessa linha?",
+              "deixar a criança observar a diferença sem realce"
+            ],
+            ["Só um!", "destacar o único bloco que passou da linha"],
+            [
+              "Blocos iguais, um do lado do outro, sem espaço.",
+              "mostrar as duas medidas inteiras com a mesma escala"
+            ],
+            [
+              "Vamos experimentar com fitas?",
+              "Helena convida a transferir a comparação para as fitas"
+            ],
+            [
+              "A verde e a rosa começam em lugares diferentes.",
+              "mostrar o primeiro par na posição inicial do jogo"
+            ],
+            [
+              "O que você faria primeiro pra comparar as duas?",
+              "esperar antes de alinhar sem mover nenhuma fita"
+            ],
+            [
+              "Agora é a sua vez!",
+              "Helena convida ao lado das fitas desalinhadas e depois apresenta o outro par com os trilhos vazios e os blocos"
+            ]
           ]
         }
       ],

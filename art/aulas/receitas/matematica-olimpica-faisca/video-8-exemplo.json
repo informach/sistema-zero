@@ -1,0 +1,956 @@
+{
+  "versao": 1,
+  "cenario": "faisca-ordem-cozinha",
+  "marca": false,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 314,
+      "y": 104,
+      "escala": 1.16
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 662,
+      "y": 294,
+      "escala": 1
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1480,
+      "y": 200,
+      "escala": 1
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "dede-crianca",
+      "fala": "Eu trouxe blocos pra medir!",
+      "tomada": "fala-dede-matematica-8"
+    }
+  ],
+  "pecas": [
+    {
+      "id": "bancada",
+      "arte": "faisca-mat-mesa-atelie",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "ate": "as duas começam",
+      "entrada": "fixa",
+      "fundoIntegral": true,
+      "frente": true
+    },
+    {
+      "id": "massinhas",
+      "arte": "faisca-mat-medir-potes",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "ate": "as duas começam",
+      "entrada": "fixa",
+      "fundoIntegral": true,
+      "frente": true
+    },
+    {
+      "id": "mesa",
+      "arte": "faisca-mat-medir-mesa",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": "as duas começam",
+      "ate": {
+        "fala": "eu trouxe blocos",
+        "offset": -0.12,
+        "vez": 1
+      },
+      "entrada": "fixa",
+      "fundoIntegral": true,
+      "frente": false
+    },
+    {
+      "id": "linha-antes",
+      "arte": "faisca-mat-medir-partida",
+      "x": 431,
+      "y": 133,
+      "escala": 1,
+      "de": "as duas começam",
+      "ate": {
+        "fala": "eu trouxe blocos",
+        "offset": -0.12,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "rosa-antes",
+      "arte": "faisca-mat-medir-rosa",
+      "x": 470,
+      "y": 170,
+      "escala": 1,
+      "de": "as duas começam",
+      "ate": {
+        "fala": "eu trouxe blocos",
+        "offset": -0.12,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "azul-antes",
+      "arte": "faisca-mat-medir-azul",
+      "x": 470,
+      "y": 529,
+      "escala": 1,
+      "de": "as duas começam",
+      "ate": {
+        "fala": "eu trouxe blocos",
+        "offset": -0.12,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "caixa",
+      "arte": "faisca-mat-medir-blocos",
+      "x": 274,
+      "y": 447,
+      "escala": 1,
+      "de": {
+        "fala": "eu trouxe blocos",
+        "offset": -0.12,
+        "vez": 1
+      },
+      "ate": "os blocos são",
+      "entrada": "fixa"
+    },
+    {
+      "id": "trabalho",
+      "arte": "faisca-mat-medir-mesa",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": "os blocos são",
+      "ate": "vamos experimentar",
+      "entrada": "fixa",
+      "fundoIntegral": true,
+      "frente": false
+    },
+    {
+      "id": "linha-depois",
+      "arte": "faisca-mat-medir-partida",
+      "x": 431,
+      "y": 133,
+      "escala": 1,
+      "de": "os blocos são",
+      "ate": "vamos experimentar",
+      "entrada": "fixa"
+    },
+    {
+      "id": "rosa-depois",
+      "arte": "faisca-mat-medir-rosa",
+      "x": 470,
+      "y": 170,
+      "escala": 1,
+      "de": "os blocos são",
+      "ate": "vamos experimentar",
+      "entrada": "fixa"
+    },
+    {
+      "id": "azul-depois",
+      "arte": "faisca-mat-medir-azul",
+      "x": 470,
+      "y": 529,
+      "escala": 1,
+      "de": "os blocos são",
+      "ate": "vamos experimentar",
+      "entrada": "fixa"
+    },
+    {
+      "id": "iguais",
+      "arte": "faisca-mat-medir-blocos",
+      "x": 940,
+      "y": 346,
+      "escala": 0.65,
+      "de": "os blocos são",
+      "ate": "comece no rabinho",
+      "entrada": "fixa"
+    },
+    {
+      "id": "bloco-0",
+      "arte": "faisca-mat-medir-bloco",
+      "x": 470,
+      "y": 341,
+      "escala": 1,
+      "de": {
+        "fala": "coloque um bloco",
+        "offset": 0.1,
+        "vez": 1
+      },
+      "ate": "vamos experimentar",
+      "entrada": "crescer"
+    },
+    {
+      "id": "conta-0",
+      "arte": "faisca-mat-medir-n1",
+      "x": 544,
+      "y": 354,
+      "escala": 1,
+      "de": "um dois três a rosa",
+      "ate": "olhe onde a rosa",
+      "entrada": "crescer"
+    },
+    {
+      "id": "bloco-1",
+      "arte": "faisca-mat-medir-bloco",
+      "x": 690,
+      "y": 341,
+      "escala": 1,
+      "de": {
+        "fala": "coloque um bloco",
+        "offset": 1.31,
+        "vez": 1
+      },
+      "ate": "vamos experimentar",
+      "entrada": "crescer"
+    },
+    {
+      "id": "conta-1",
+      "arte": "faisca-mat-medir-n2",
+      "x": 764,
+      "y": 354,
+      "escala": 1,
+      "de": "dois três a rosa",
+      "ate": "olhe onde a rosa",
+      "entrada": "crescer"
+    },
+    {
+      "id": "bloco-2",
+      "arte": "faisca-mat-medir-bloco",
+      "x": 910,
+      "y": 341,
+      "escala": 1,
+      "de": {
+        "fala": "coloque um bloco",
+        "offset": 2.54,
+        "vez": 1
+      },
+      "ate": "vamos experimentar",
+      "entrada": "crescer"
+    },
+    {
+      "id": "conta-2",
+      "arte": "faisca-mat-medir-n3",
+      "x": 984,
+      "y": 354,
+      "escala": 1,
+      "de": "três a rosa",
+      "ate": "olhe onde a rosa",
+      "entrada": "crescer"
+    },
+    {
+      "id": "bloco-3",
+      "arte": "faisca-mat-medir-bloco",
+      "x": 470,
+      "y": 700,
+      "escala": 1,
+      "de": {
+        "fala": "agora vamos medir",
+        "offset": 0.16,
+        "vez": 1
+      },
+      "ate": "vamos experimentar",
+      "entrada": "crescer"
+    },
+    {
+      "id": "conta-3",
+      "arte": "faisca-mat-medir-n1",
+      "x": 544,
+      "y": 713,
+      "escala": 1,
+      "de": {
+        "fala": "um dois três quatro",
+        "offset": 0.19,
+        "vez": 1
+      },
+      "ate": "olhe onde a rosa",
+      "entrada": "crescer"
+    },
+    {
+      "id": "bloco-4",
+      "arte": "faisca-mat-medir-bloco",
+      "x": 690,
+      "y": 700,
+      "escala": 1,
+      "de": {
+        "fala": "agora vamos medir",
+        "offset": 0.8,
+        "vez": 1
+      },
+      "ate": "vamos experimentar",
+      "entrada": "crescer"
+    },
+    {
+      "id": "conta-4",
+      "arte": "faisca-mat-medir-n2",
+      "x": 764,
+      "y": 713,
+      "escala": 1,
+      "de": "dois três quatro",
+      "ate": "olhe onde a rosa",
+      "entrada": "crescer"
+    },
+    {
+      "id": "bloco-5",
+      "arte": "faisca-mat-medir-bloco",
+      "x": 910,
+      "y": 700,
+      "escala": 1,
+      "de": {
+        "fala": "agora vamos medir",
+        "offset": 1.44,
+        "vez": 1
+      },
+      "ate": "vamos experimentar",
+      "entrada": "crescer"
+    },
+    {
+      "id": "conta-5",
+      "arte": "faisca-mat-medir-n3",
+      "x": 984,
+      "y": 713,
+      "escala": 1,
+      "de": "três quatro",
+      "ate": "olhe onde a rosa",
+      "entrada": "crescer"
+    },
+    {
+      "id": "bloco-6",
+      "arte": "faisca-mat-medir-bloco",
+      "x": 1130,
+      "y": 700,
+      "escala": 1,
+      "de": {
+        "fala": "agora vamos medir",
+        "offset": 2.08,
+        "vez": 1
+      },
+      "ate": "vamos experimentar",
+      "entrada": "crescer"
+    },
+    {
+      "id": "conta-6",
+      "arte": "faisca-mat-medir-n4",
+      "x": 1204,
+      "y": 713,
+      "escala": 1,
+      "de": "quatro olhe",
+      "ate": "olhe onde a rosa",
+      "entrada": "crescer"
+    },
+    {
+      "id": "guia",
+      "arte": "faisca-mat-medir-guia",
+      "x": 1120,
+      "y": 120,
+      "escala": 1,
+      "de": "olhe onde a rosa",
+      "ate": "blocos iguais um",
+      "entrada": "fixa"
+    },
+    {
+      "id": "sobra",
+      "arte": "faisca-mat-medir-extra",
+      "x": 1115,
+      "y": 687,
+      "escala": 1,
+      "de": {
+        "fala": "só um a azul",
+        "offset": 0.17,
+        "vez": 1
+      },
+      "ate": "blocos iguais um",
+      "entrada": "fixa"
+    },
+    {
+      "id": "jogo",
+      "arte": "faisca-mat-pipa-jogo",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": "a verde e a rosa",
+      "entrada": "fixa",
+      "fundoIntegral": true,
+      "frente": false
+    },
+    {
+      "id": "fitas",
+      "arte": "faisca-mat-medir-par",
+      "x": 384,
+      "y": 280,
+      "escala": 1,
+      "de": "a verde e a rosa",
+      "ate": "no outro par",
+      "entrada": "fixa"
+    },
+    {
+      "id": "medir",
+      "arte": "faisca-mat-medir-medida",
+      "x": 684,
+      "y": 282,
+      "escala": 1,
+      "de": "no outro par",
+      "entrada": "fixa"
+    }
+  ],
+  "camera": [
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "ate": "as duas começam",
+      "zoom": 1.06,
+      "centroX": 960,
+      "centroY": 511,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": -78,
+          "dy": 0,
+          "escala": 1
+        },
+        {
+          "ids": ["dede-crianca"],
+          "dx": 54,
+          "dy": -38,
+          "escala": 1
+        },
+        {
+          "ids": ["debinha-crianca"],
+          "dx": 34,
+          "dy": -54,
+          "escala": 1
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "superior",
+      "alvo": "azul-antes",
+      "de": "as duas começam",
+      "ate": {
+        "fala": "eu trouxe blocos",
+        "offset": -0.12,
+        "vez": 1
+      },
+      "zoom": 1.34,
+      "centroX": 914,
+      "centroY": 505,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "debinha-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "proximo",
+      "alvo": "dede-crianca",
+      "de": {
+        "fala": "eu trouxe blocos",
+        "offset": -0.12,
+        "vez": 1
+      },
+      "ate": "os blocos são",
+      "zoom": 1.08,
+      "centroX": 960,
+      "centroY": 501,
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true
+        },
+        {
+          "ids": ["dede-crianca"],
+          "dx": -1240,
+          "dy": -249,
+          "escala": 1.81
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "superior",
+      "alvo": "iguais",
+      "de": "os blocos são",
+      "ate": "comece no rabinho",
+      "zoom": 1.32,
+      "centroX": 965,
+      "centroY": 503,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "debinha-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "superior",
+      "alvo": "linha-depois",
+      "de": "comece no rabinho",
+      "ate": "um dois três a rosa",
+      "zoom": 1.31,
+      "centroX": 923,
+      "centroY": 495,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "debinha-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "rosa-depois",
+      "de": "um dois três a rosa",
+      "ate": "agora vamos medir",
+      "zoom": 1.41,
+      "centroX": 902,
+      "centroY": 503,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "debinha-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "superior",
+      "alvo": "azul-depois",
+      "de": "agora vamos medir",
+      "ate": "quantos blocos você",
+      "zoom": 1.26,
+      "centroX": 914,
+      "centroY": 500,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "debinha-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "superior",
+      "alvo": "azul-depois",
+      "de": "quantos blocos você",
+      "ate": {
+        "fala": "um dois três quatro",
+        "offset": 0.19,
+        "vez": 1
+      },
+      "zoom": 1.3,
+      "centroX": 922,
+      "centroY": 495,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "debinha-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "conta-3",
+      "de": {
+        "fala": "um dois três quatro",
+        "offset": 0.19,
+        "vez": 1
+      },
+      "ate": "olhe onde a rosa",
+      "zoom": 1.39,
+      "centroX": 922,
+      "centroY": 506,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "debinha-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "comparacao",
+      "alvo": "guia",
+      "de": "olhe onde a rosa",
+      "ate": {
+        "fala": "só um a azul",
+        "offset": 0.17,
+        "vez": 1
+      },
+      "zoom": 1.34,
+      "centroX": 940,
+      "centroY": 506,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "debinha-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "sobra",
+      "de": {
+        "fala": "só um a azul",
+        "offset": 0.17,
+        "vez": 1
+      },
+      "ate": "blocos iguais um",
+      "zoom": 1.36,
+      "centroX": 990,
+      "centroY": 506,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "debinha-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "comparacao",
+      "alvo": "rosa-depois",
+      "de": "blocos iguais um",
+      "ate": "vamos experimentar",
+      "zoom": 1.26,
+      "centroX": 911,
+      "centroY": 506,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "debinha-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "de": "vamos experimentar",
+      "ate": "a verde e a rosa",
+      "zoom": 1.97,
+      "centroX": 960,
+      "centroY": 324,
+      "compor": [
+        {
+          "ids": ["dede-crianca", "debinha-crianca"],
+          "ocultar": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": 646,
+          "dy": -51,
+          "escala": 1
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "superior",
+      "alvo": "fitas",
+      "de": "a verde e a rosa",
+      "ate": "o que você faria",
+      "zoom": 1.37,
+      "centroX": 960,
+      "centroY": 510,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "debinha-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "superior",
+      "alvo": "fitas",
+      "de": "o que você faria",
+      "ate": {
+        "fala": "agora é a sua",
+        "offset": 0.1,
+        "vez": 1
+      },
+      "zoom": 1.49,
+      "centroX": 960,
+      "centroY": 510,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "debinha-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "medio",
+      "alvo": "helena",
+      "de": {
+        "fala": "agora é a sua",
+        "offset": 0.1,
+        "vez": 1
+      },
+      "ate": "no outro par",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["dede-crianca", "debinha-crianca"],
+          "ocultar": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": -239,
+          "dy": -82,
+          "escala": 1.59
+        },
+        {
+          "ids": ["fitas"],
+          "dx": 300,
+          "dy": 0,
+          "escala": 1
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "medio",
+      "alvo": "helena",
+      "de": "no outro par",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["dede-crianca", "debinha-crianca"],
+          "ocultar": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": -239,
+          "dy": -82,
+          "escala": 1.59
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.43,
+      "pose": "apresentar",
+      "segundos": 1.57
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "vamos experimentar",
+        "offset": 0.29,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.05
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "agora é a sua",
+        "offset": 0.35,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.42
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "no outro par",
+        "offset": 0.31,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.89
+    }
+  ],
+  "som": {
+    "efeitos": [
+      {
+        "em": {
+          "fala": "coloque um bloco",
+          "offset": 0.32,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.27
+      },
+      {
+        "em": {
+          "fala": "coloque um bloco",
+          "offset": 1.53,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.27
+      },
+      {
+        "em": {
+          "fala": "coloque um bloco",
+          "offset": 2.7600000000000002,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.27
+      },
+      {
+        "em": {
+          "fala": "agora vamos medir",
+          "offset": 0.38,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.27
+      },
+      {
+        "em": {
+          "fala": "agora vamos medir",
+          "offset": 1.02,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.27
+      },
+      {
+        "em": {
+          "fala": "agora vamos medir",
+          "offset": 1.66,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.27
+      },
+      {
+        "em": {
+          "fala": "agora vamos medir",
+          "offset": 2.3000000000000003,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.27
+      },
+      {
+        "em": "um dois três a rosa",
+        "efeito": "clique",
+        "volume": 0.25
+      },
+      {
+        "em": "dois três a rosa",
+        "efeito": "clique",
+        "volume": 0.25
+      },
+      {
+        "em": "três a rosa",
+        "efeito": "clique",
+        "volume": 0.25
+      },
+      {
+        "em": {
+          "fala": "um dois três quatro",
+          "offset": 0.19,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.25
+      },
+      {
+        "em": "dois três quatro",
+        "efeito": "clique",
+        "volume": 0.25
+      },
+      {
+        "em": "três quatro",
+        "efeito": "clique",
+        "volume": 0.25
+      },
+      {
+        "em": "quatro olhe",
+        "efeito": "clique",
+        "volume": 0.25
+      },
+      {
+        "em": {
+          "fala": "só um a azul",
+          "offset": 0.17,
+          "vez": 1
+        },
+        "efeito": "sinal",
+        "volume": 0.25
+      },
+      {
+        "em": "a verde e a rosa",
+        "efeito": "tecido",
+        "volume": 0.31
+      },
+      {
+        "em": "no outro par",
+        "efeito": "tecido",
+        "volume": 0.31
+      }
+    ]
+  },
+  "situacoes": [
+    {
+      "acao": "Encostar os blocos sob a rosa",
+      "ilustracao": "bloco-0"
+    },
+    {
+      "acao": "Medir com a mesma unidade",
+      "ilustracao": "bloco-3"
+    },
+    {
+      "acao": "Isolar o único bloco a mais",
+      "ilustracao": "sobra"
+    },
+    {
+      "acao": "Comparar as fitas na linha de partida",
+      "ilustracao": "fitas"
+    },
+    {
+      "acao": "Apresentar o segundo par e os blocos",
+      "ilustracao": "medir"
+    }
+  ]
+}
