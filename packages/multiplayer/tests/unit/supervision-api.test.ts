@@ -50,6 +50,11 @@ describe('rotas do responsável (MP-47)', () => {
     expect(SUPERVISION_HTTP_ROUTES).toEqual([
       ['/v1/guardian/children/:profileId/rooms', 'GET'],
       ['/v1/guardian/children/:profileId/rooms/:roomId/:action', 'POST'],
+      ['/v1/admin/rooms', 'GET'],
+      ['/v1/admin/rooms/:roomId/close', 'POST'],
+      ['/v1/admin/reports', 'GET'],
+      ['/v1/admin/reports/:reportId/decision', 'POST'],
+      ['/v1/admin/usage', 'GET'],
     ])
     for (const route of SUPERVISION_HTTP_ROUTES) expect(SERVED_HTTP_ROUTES).toContainEqual(route)
   })
@@ -156,5 +161,131 @@ describe('rotas do responsável (MP-47)', () => {
       new Request(at(`/v1/guardian/children/${CHILD}/rooms`), { headers: adultHeaders() }),
     )
     expect(response?.status).toBe(503)
+  })
+})
+
+describe('rotas do Admin (MP-48)', () => {
+  const REPORT = '9c0e1c52-6f1a-4d7e-9a0c-1f2e3d4c5b6a'
+  const staff = (extra: Record<string, string> = {}) =>
+    new Headers({
+      'x-internal-token': TOKEN,
+      'x-auth-user-id': ADULT,
+      'x-auth-user-role': 'admin',
+      'x-auth-user-status': 'active',
+      ...extra,
+    })
+  function fakeAdmin() {
+    const calls: { op: string; args: unknown[] }[] = []
+    const adminRooms: NonNullable<SupervisionApiDeps['adminRooms']> = {
+      async listRooms(_actor, query) {
+        calls.push({ op: 'listRooms', args: [query] })
+        return { rooms: [], total: 0, nextCursor: null }
+      },
+      async closeRoom(_actor, roomId, reason) {
+        calls.push({ op: 'closeRoom', args: [roomId, reason] })
+        return { closed: true, alreadyClosed: false }
+      },
+      async listReports(_actor, query) {
+        calls.push({ op: 'listReports', args: [query] })
+        return { reports: [], openCount: 0, nextCursor: null }
+      },
+      async decideReport(_actor, reportId, input) {
+        calls.push({ op: 'decideReport', args: [reportId, input] })
+        throw new RoomRefusal('INVITE_INVALID')
+      },
+      async usage() {
+        calls.push({ op: 'usage', args: [] })
+        throw new RoomRefusal('SPACE_FORBIDDEN')
+      },
+    }
+    return { calls, adminRooms }
+  }
+  const post = (path: string, body: unknown) =>
+    new Request(at(path), {
+      method: 'POST',
+      headers: staff({ 'content-type': 'application/json' }),
+      body: JSON.stringify(body),
+    })
+
+  test('o roteador repassa só as cinco operações cadastradas', () => {
+    for (const route of [
+      ['/v1/admin/rooms', 'GET'],
+      ['/v1/admin/rooms/:roomId/close', 'POST'],
+      ['/v1/admin/reports', 'GET'],
+      ['/v1/admin/reports/:reportId/decision', 'POST'],
+      ['/v1/admin/usage', 'GET'],
+    ] as const)
+      expect(SERVED_HTTP_ROUTES).toContainEqual(route)
+  })
+
+  test('listas com filtros conferidos; chave desconhecida ou repetida é recusada', async () => {
+    const { calls, adminRooms } = fakeAdmin()
+    const handle = createSupervisionApi({ internalToken: TOKEN, adminRooms })
+    const ok = await handle(
+      new Request(at('/v1/admin/rooms?state=playing&engine=game-2d&code=5f1c&limit=20'), {
+        headers: staff(),
+      }),
+    )
+    expect(ok?.status).toBe(200)
+    expect((await handle(new Request(at('/v1/admin/reports'), { headers: staff() })))?.status).toBe(
+      200,
+    )
+    for (const query of ['?sql=1', '?state=playing&state=all', '?limit=5000', "?code=5f'"])
+      expect(
+        (await handle(new Request(at(`/v1/admin/rooms${query}`), { headers: staff() })))?.status,
+      ).toBe(422)
+    expect(calls).toEqual([
+      {
+        op: 'listRooms',
+        args: [{ state: 'playing', engine: 'game-2d', code: '5f1c', limit: 20 }],
+      },
+      { op: 'listReports', args: [{ status: 'open', reason: 'all', limit: 20 }] },
+    ])
+  })
+
+  test('encerrar e decidir pedem o motivo; outro método ou caminho não chega ao serviço', async () => {
+    const { calls, adminRooms } = fakeAdmin()
+    const handle = createSupervisionApi({ internalToken: TOKEN, adminRooms })
+    expect((await handle(post(`/v1/admin/rooms/${ROOM}/close`, {})))?.status).toBe(422)
+    expect(
+      (await handle(post(`/v1/admin/rooms/${ROOM}/close`, { reason: 'ok', accountId: ADULT })))
+        ?.status,
+    ).toBe(422)
+    expect(
+      (await handle(post(`/v1/admin/rooms/${ROOM}/close`, { reason: '  Denúncia confirmada. ' })))
+        ?.status,
+    ).toBe(200)
+    expect(
+      (
+        await handle(
+          post(`/v1/admin/reports/${REPORT}/decision`, { decision: 'delete', reason: 'x' }),
+        )
+      )?.status,
+    ).toBe(422)
+    expect(
+      (
+        await handle(
+          post(`/v1/admin/reports/${REPORT}/decision`, {
+            decision: 'resolve',
+            reason: 'Tudo certo.',
+          }),
+        )
+      )?.status,
+    ).toBe(404)
+    expect(
+      (await handle(new Request(at(`/v1/admin/rooms/${ROOM}/close`), { headers: staff() })))
+        ?.status,
+    ).toBe(405)
+    expect((await handle(new Request(at('/v1/admin/usage'), { headers: staff() })))?.status).toBe(
+      403,
+    )
+    expect(
+      (await handle(new Request(at('/v1/admin/internal/grant'), { headers: staff() })))?.status,
+    ).toBe(404)
+    expect(calls).toEqual([
+      { op: 'closeRoom', args: [ROOM, 'Denúncia confirmada.'] },
+      { op: 'decideReport', args: [REPORT, { decision: 'resolve', reason: 'Tudo certo.' }] },
+      { op: 'usage', args: [] },
+    ])
   })
 })

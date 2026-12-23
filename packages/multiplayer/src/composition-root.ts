@@ -5,6 +5,7 @@ import { createServerPythonParser } from '@sistemazero/studio/server-python-pars
 import { drizzle } from 'drizzle-orm/postgres-js'
 import postgres from 'postgres'
 import { z } from 'zod'
+import { AdminRoomsService } from './application/admin/admin-rooms.service'
 import { InvitationService } from './application/invitations/invitation.service'
 import {
   type DrainingRoom,
@@ -384,9 +385,24 @@ export function createApplication(
     onNotifyFailed: (error) =>
       log('supervision.notify_failed', { name: error instanceof Error ? error.name : 'unknown' }),
   })
+  // MP-48: o Admin › Conteúdo › Multiplayer (a borda confere o papel; o serviço, de novo).
+  const adminRooms = new AdminRoomsService({
+    db,
+    clock: overrides.clock ?? (() => new Date()),
+    notify: {
+      locate: async (roomId) => {
+        const decision = await routing.owner(roomId)
+        const owner = decision.ok ? decision.owner : 'self'
+        return { closed: () => onRoomClosed(roomId, owner) }
+      },
+    },
+    onNotifyFailed: (error) =>
+      log('admin.notify_failed', { name: error instanceof Error ? error.name : 'unknown' }),
+  })
   const supervision = createSupervisionApi({
     internalToken: env.INTERNAL_API_TOKEN,
     guardianRooms,
+    adminRooms,
     onError: (error) =>
       log('supervision.failed', { name: error instanceof Error ? error.name : 'unknown' }),
   })

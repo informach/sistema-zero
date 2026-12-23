@@ -1,5 +1,13 @@
+import {
+  AdminReportDecisionInputSchema,
+  AdminReportsQuerySchema,
+  AdminRoomCloseInputSchema,
+  AdminRoomsQuerySchema,
+} from '@sistemazero/core/multiplayer/admin-rooms'
+import type { AdminRoomsService } from '../../application/admin/admin-rooms.service'
 import type { GuardianRoomsService } from '../../application/supervision/guardian-rooms.service'
 import { RoomRefusal } from '../../domain/room-refusal'
+import { readBody } from './api'
 import { actorFromGateway, assertInternalCaller, HttpAuthError } from './identity'
 
 const PRIVATE = { 'cache-control': 'private, no-store', 'content-type': 'application/json' }
@@ -11,6 +19,12 @@ const GUARDIAN_ROOMS_ROUTE = /^\/v1\/guardian\/children\/([0-9a-f-]{36})\/rooms$
 /** Encerrar a sala dela ou tirá-la da sala de outra pessoa (MP-47). */
 const GUARDIAN_ROOM_ACTION_ROUTE =
   /^\/v1\/guardian\/children\/([0-9a-f-]{36})\/rooms\/([0-9a-f-]{36})\/([A-Za-z]+)$/i
+/** O Admin (MP-48): as listas e o uso por GET; encerrar e decidir por POST, com motivo. */
+const ADMIN_ROOM_CLOSE_ROUTE = /^\/v1\/admin\/rooms\/([0-9a-f-]{36})\/close$/i
+const ADMIN_REPORT_DECISION_ROUTE = /^\/v1\/admin\/reports\/([0-9a-f-]{36})\/decision$/i
+/** As consultas que as listas aceitam; qualquer outra chave é recusada. */
+const ROOMS_QUERY_KEYS = new Set(['state', 'engine', 'code', 'cursor', 'limit'])
+const REPORTS_QUERY_KEYS = new Set(['status', 'reason', 'code', 'cursor', 'limit'])
 
 /**
  * As rotas desta API que o roteador do Colyseus repassa (somadas às de `ROOMS_HTTP_ROUTES` em
@@ -21,19 +35,32 @@ export const SUPERVISION_HTTP_ROUTES: readonly (readonly [string, 'GET' | 'POST'
     // MP-47: o responsável e as salas da criança.
     ['/v1/guardian/children/:profileId/rooms', 'GET'],
     ['/v1/guardian/children/:profileId/rooms/:roomId/:action', 'POST'],
+    // MP-48: o Admin › Conteúdo › Multiplayer.
+    ['/v1/admin/rooms', 'GET'],
+    ['/v1/admin/rooms/:roomId/close', 'POST'],
+    ['/v1/admin/reports', 'GET'],
+    ['/v1/admin/reports/:reportId/decision', 'POST'],
+    ['/v1/admin/usage', 'GET'],
   ] as const)
 
 export interface SupervisionApiDeps {
   internalToken: string | undefined
   /** As salas da criança para o responsável. Sem ele, as rotas recusam (indisponível). */
   guardianRooms?: Pick<GuardianRoomsService, 'view' | 'close' | 'remove'>
+  /** O Admin de Multiplayer. Sem ele, as rotas recusam (indisponível). */
+  adminRooms?: Pick<
+    AdminRoomsService,
+    'listRooms' | 'closeRoom' | 'listReports' | 'decideReport' | 'usage'
+  >
+  /** Só testes: o prazo da leitura do corpo. */
+  bodyDeadlineMs?: number
   onError?: (error: unknown) => void
 }
 
 /**
  * As rotas de supervisão do serviço de salas, montadas antes das outras (`createHttpApi`): o
- * responsável (MP-47). Devolve `null` quando o caminho não é delas. A identidade é só a da borda;
- * o corpo nunca diz quem pede.
+ * responsável (MP-47) e o Admin (MP-48). Devolve `null` quando o caminho não é delas. A identidade
+ * é só a da borda; o corpo nunca diz quem pede (no Admin, só o motivo e a decisão).
  */
 export function createSupervisionApi(deps: SupervisionApiDeps) {
   async function guarded(request: Request, work: () => Promise<Response>): Promise<Response> {
@@ -50,6 +77,50 @@ export function createSupervisionApi(deps: SupervisionApiDeps) {
       deps.onError?.(error)
       return json(503, { error: { code: 'SERVICE_UNAVAILABLE' } })
     }
+  }
+
+  /** O Admin (MP-48): cada operação com o seu método e a sua entrada; o resto, 404. */
+  async function adminRoute(request: Request, url: URL): Promise<Response> {
+    const path = url.pathname
+    const close = ADMIN_ROOM_CLOSE_ROUTE.exec(path)
+    const decision = ADMIN_REPORT_DECISION_ROUTE.exec(path)
+    const list =
+      path === '/v1/admin/rooms' ? 'rooms' : path === '/v1/admin/reports' ? 'reports' : null
+    const usage = path === '/v1/admin/usage'
+    if (!close && !decision && !list && !usage) return json(404, { error: { code: 'NOT_FOUND' } })
+    const method = close || decision ? 'POST' : 'GET'
+    if (request.method !== method) return json(405, { error: { code: 'METHOD_NOT_ALLOWED' } })
+    return guarded(request, async () => {
+      const actor = actorFromGateway(request.headers)
+      const service = deps.adminRooms
+      if (!service) throw new RoomRefusal('SERVICE_UNAVAILABLE')
+      if (usage) return json(200, await service.usage(actor))
+      if (list) {
+        const keys = list === 'rooms' ? ROOMS_QUERY_KEYS : REPORTS_QUERY_KEYS
+        const raw: Record<string, string> = {}
+        for (const [key, value] of url.searchParams) {
+          if (!keys.has(key) || key in raw) throw new RoomRefusal('RULES_INVALID')
+          raw[key] = value
+        }
+        if (list === 'rooms') {
+          const query = AdminRoomsQuerySchema.safeParse(raw)
+          if (!query.success) throw new RoomRefusal('RULES_INVALID')
+          return json(200, await service.listRooms(actor, query.data))
+        }
+        const query = AdminReportsQuerySchema.safeParse(raw)
+        if (!query.success) throw new RoomRefusal('RULES_INVALID')
+        return json(200, await service.listReports(actor, query.data))
+      }
+      const body = await readBody(request, undefined, deps.bodyDeadlineMs)
+      if (close) {
+        const input = AdminRoomCloseInputSchema.safeParse(body)
+        if (!input.success) throw new RoomRefusal('RULES_INVALID')
+        return json(200, await service.closeRoom(actor, close[1] as string, input.data.reason))
+      }
+      const input = AdminReportDecisionInputSchema.safeParse(body)
+      if (!input.success || !decision) throw new RoomRefusal('RULES_INVALID')
+      return json(200, await service.decideReport(actor, decision[1] as string, input.data))
+    })
   }
 
   return async function handle(request: Request): Promise<Response | null> {
@@ -82,6 +153,7 @@ export function createSupervisionApi(deps: SupervisionApiDeps) {
         )
       })
     }
+    if (url.pathname.startsWith('/v1/admin/')) return adminRoute(request, url)
     return null
   }
 }
