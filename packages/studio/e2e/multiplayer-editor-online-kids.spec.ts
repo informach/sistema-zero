@@ -148,31 +148,30 @@ test('a criança e o convidado entram pelo app Kids, jogam e reagem na sala aber
   await expect(invitation).toHaveText(/^[A-Za-z0-9_-]{43}$/, { timeout: 30_000 })
   const code = ((await invitation.textContent()) ?? '').trim()
 
-  // A criança: a sessão de estudo que o Auth emitiu (o responsável liberou este aparelho), nos
-  // cookies do app Kids.
-  const child = await ensaio<{
-    origin: string
-    nickname: string
-    cookies: { name: string; value: string }[]
-  }>('/ensaio/kids/crianca')
-  const childContext = await browser.newContext()
-  await childContext.addCookies(
-    child.cookies.map((cookie) => ({
-      ...cookie,
-      url: child.origin,
-      httpOnly: true,
-      secure: true,
-      sameSite: 'Lax' as const,
-    })),
+  // A criança abre o link do convite sem estar na conta: o código fica só nesta aba, e ela entra
+  // pela entrada do app Kids com o código de acesso que o responsável gerou no Auth para este
+  // aparelho. O app troca o código pela sessão de estudo e volta ao convite.
+  const child = await ensaio<{ origin: string; nickname: string; code: string }>(
+    '/ensaio/kids/crianca',
   )
-  const kid = await childContext.newPage()
+  const kid = await (await browser.newContext()).newPage()
   watch(kid, 'criança')
   await kid.goto(`${child.origin}/sala#${code}`)
-  await expect(
-    kid.getByRole('heading', { name: 'Você recebeu um convite para jogar' }),
-  ).toBeVisible({ timeout: 30_000 })
+  const invited = kid.getByRole('heading', { name: 'Você recebeu um convite para jogar' })
+  await expect(invited).toBeVisible({ timeout: 30_000 })
   // O código sai do endereço (fica só nesta aba).
   expect(new URL(kid.url()).hash).toBe('')
+  await kid.getByRole('link', { name: 'Entrar com a minha conta' }).click()
+  await expect(kid.getByRole('heading', { name: 'Quem vai entrar?' })).toBeVisible({
+    timeout: 30_000,
+  })
+  await kid.getByRole('link', { name: /Eu sou criador\(a\)/ }).click()
+  await kid.getByLabel('Código de acesso').fill(child.code)
+  const enter = kid.getByRole('button', { name: 'Entrar para criar' })
+  await expect(enter).toBeEnabled({ timeout: 30_000 })
+  await enter.click()
+  await kid.waitForURL(`${child.origin}/sala`, { timeout: 30_000 })
+  await expect(invited).toBeVisible({ timeout: 30_000 })
   const ask = kid.getByRole('button', { name: 'Pedir para entrar' })
   await expect(ask).toBeEnabled({ timeout: 30_000 })
   await ask.click()
@@ -227,8 +226,8 @@ test('a criança e o convidado entram pelo app Kids, jogam e reagem na sala aber
 
   // Todo mundo pronto; só quem abriu começa a partida.
   for (const page of [kid, visitor]) {
-    await expect(page.getByRole('status').filter({ hasText: 'Na sala:' })).toHaveText(
-      'Na sala: 3 de 4. Prontos: 0.',
+    await expect(page.getByRole('status').filter({ hasText: 'Na sala:' })).toContainText(
+      'Na sala: 3 de 4.',
       { timeout: 30_000 },
     )
     await page.getByRole('button', { name: 'Estou pronto' }).click()

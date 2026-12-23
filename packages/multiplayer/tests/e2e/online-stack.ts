@@ -25,7 +25,8 @@
  * as provas no Auth) e o app Kids de verdade (o build de produção) atrás da porta única
  * `MP_ONLINE_STACK_KIDS_PORT`. Aí a pessoa da equipe que abre a sala no editor é uma conta do Auth
  * (o BFF dela usa a sessão regular que o Auth emitiu) e as rotas `/ensaio/kids/*` emitem, pelo
- * Auth, a sessão de estudo da criança, o código do convidado e a aprovação do responsável.
+ * Auth, o código de acesso do aparelho da criança, o código do convidado e a aprovação do
+ * responsável.
  *
  * Uso: `bun --no-env-file packages/multiplayer/tests/e2e/online-stack.ts`, com
  * `MP_ONLINE_STACK_PORT` (porta do BFF) e `MP_ONLINE_STACK_ORIGIN` (a origem do editor). Sem
@@ -73,7 +74,7 @@ import {
   startAuth,
   startKidsApp,
   startPlayMembers,
-  studySession,
+  studyCode,
 } from './kids-family'
 
 // As rotas do BFF são do servidor do Next (`server-only`); aqui o processo já é o servidor.
@@ -480,17 +481,10 @@ async function kidsRoute(url: URL): Promise<Response> {
   if (!family || !kids) return new Response('sem as telas da criança', { status: 404 })
   try {
     if (url.pathname === '/ensaio/kids/crianca') {
-      const session = await studySession(gateway.url, await guardianAccess(), family.childId)
-      // Os cookies do app Kids (produção: `__Host-`), com os tokens que o Auth emitiu.
-      return Response.json({
-        origin: kids.origin,
-        nickname: family.nickname,
-        cookies: [
-          { name: '__Host-sz_kids_access', value: session.accessToken },
-          { name: '__Host-sz_kids_refresh', value: session.refreshToken },
-          { name: '__Host-sz_kids_device', value: session.deviceToken },
-        ],
-      })
+      // O código de acesso deste aparelho, que o responsável gera no Auth: a criança o digita na
+      // entrada do app Kids, e o app troca pela sessão de estudo (os cookies são do próprio app).
+      const code = await studyCode(gateway.url, await guardianAccess(), family.childId)
+      return Response.json({ origin: kids.origin, nickname: family.nickname, code })
     }
     if (url.pathname === '/ensaio/kids/convidado') {
       const issued = await guestCode(gateway.url, await guardianAccess())

@@ -400,33 +400,22 @@ export async function login(
 }
 
 /**
- * A sessão de estudo de verdade da criança: o responsável (sessão regular recente) libera ESTE
- * aparelho (`POST /auth/kids/grants`, modo `current`) e a criança entra nele (`/auth/kids/enter`).
+ * O código de acesso de verdade da criança neste aparelho: o responsável (sessão regular recente)
+ * o gera no Auth (`POST /auth/kids/grants`, modo `code`, como em "Minha família › Aparelhos"); a
+ * criança o digita na entrada do app Kids, que troca o código pela sessão de estudo.
  */
-export async function studySession(
+export async function studyCode(
   gatewayUrl: string,
   guardianAccess: string,
   profileId: string,
-): Promise<AuthTokens & { readonly deviceToken: string }> {
-  const deviceToken = randomBytes(32).toString('base64url')
-  const grant = await viaGateway(gatewayUrl, '/auth/kids/grants', {
+): Promise<string> {
+  const issued = await viaGateway<{ code?: string }>(gatewayUrl, '/auth/kids/grants', {
     bearer: guardianAccess,
-    body: {
-      profileId,
-      label: 'Computador do ensaio',
-      durationDays: 7,
-      mode: 'current',
-      deviceToken,
-    },
+    body: { profileId, label: 'Computador do ensaio', durationDays: 7, mode: 'code' },
   })
-  if (grant.status !== 200)
-    throw new Error(`aparelho recusado (${grant.status}): ${JSON.stringify(grant.body)}`)
-  const entered = await viaGateway<{ tokens?: AuthTokens }>(gatewayUrl, '/auth/kids/enter', {
-    body: { deviceToken, profileId },
-  })
-  if (entered.status !== 200 || !entered.body?.tokens)
-    throw new Error(`entrada recusada (${entered.status}): ${JSON.stringify(entered.body)}`)
-  return { ...entered.body.tokens, deviceToken }
+  if (issued.status !== 200 || !issued.body?.code)
+    throw new Error(`código de acesso recusado (${issued.status}): ${JSON.stringify(issued.body)}`)
+  return issued.body.code
 }
 
 /** O convidado gratuito e o código de entrada dele, criados pelo responsável (as rotas do Auth). */
