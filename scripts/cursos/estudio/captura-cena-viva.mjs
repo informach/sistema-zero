@@ -476,7 +476,14 @@ const AULAS = [
       ['sz_cv_cara', 0, 'carinhas'],
     ],
   },
-  { slug: 'o-caminho-da-estrela', gavetas: ['Mover'], menus: [] },
+  {
+    slug: 'o-caminho-da-estrela',
+    gavetas: ['Mover', 'Quando', 'Som', 'Jeito'],
+    menus: [
+      ['sz_cv_andar', 1, 'casas'],
+      ['sz_cv_andar', 0, 'setas'],
+    ],
+  },
   {
     slug: 'de-novo-de-novo',
     gavetas: ['Mover', 'Som', 'Repetir e decidir'],

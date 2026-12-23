@@ -1,6 +1,6 @@
 /**
  * Grava os 7 cursos da trilha "Criação de Jogos · Faísca" feitos na Cena Viva, com os roteiros, as
- * cenas e os storyboards dos 28 vídeos. As fontes são `faixa-faisca-cena-viva.ts` (as aulas) e
+ * cenas e os storyboards dos 29 vídeos. As fontes são `faixa-faisca-cena-viva.ts` (as aulas) e
  * `faixa-faisca-cena-viva-videos.ts` (as falas e as cenas); o teste
  * `faixa-faisca-cena-viva.test.ts` reprova arquivo desatualizado.
  *
@@ -31,6 +31,9 @@ export function arquivosDoCurso(curso: (typeof CURSOS)[number]): Record<string, 
     'README.md': readmeDoCurso(curso, paleta),
     'blocos.json': formatarJson({ [curso.palco]: paleta }),
     'aula-1.manifesto.json': formatarJson(manifest),
+    ...(curso.continuacao
+      ? { 'aula-2.manifesto.json': formatarJson(manifestoDoCurso(curso, 2).manifest) }
+      : {}),
     [`${curso.slug}-inicio.szproject.json`]: formatarJson(inicio),
     [`${curso.slug}.szproject.json`]: formatarJson(pronto),
   }

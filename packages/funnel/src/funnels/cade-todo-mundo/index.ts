@@ -1,3 +1,4 @@
+import { STANDALONE_COURSE_ACCESS } from '@sistemazero/core/course/standalone'
 // Funil kids "Cadê Todo Mundo" (`kids/cade-todo-mundo`, 25/11/2026): a página de venda do curso que
 // também é o presente padrão do embaixador. Uma página por oferta: a mesma oferta do catálogo serve
 // de venda e de presente (`?presente=` abre o modo presente). O corpo é `CadeKidsBody`, montado com
@@ -80,12 +81,8 @@ export const CADE_TODO_MUNDO: FunnelDef = {
   // A copy lê o prazo e a garantia da oferta; só o pagamento único com prazo em meses é rígido.
   offerContract: {
     pricingMode: 'one_time',
-    accessMode: 'fixed',
-    accessDurationValue: null,
-    // A venda é por 6 meses (decisão de 27/11/2026; antes, 1 ano); o presente é outra oferta, de dias.
-    accessDurationUnit: 'months',
+    ...STANDALONE_COURSE_ACCESS,
     guaranteeDays: null,
-    anyDuration: true,
     anyGuarantee: true,
   },
   steps: { quiz: false, resultado: false, upsell: false, downsell: false },

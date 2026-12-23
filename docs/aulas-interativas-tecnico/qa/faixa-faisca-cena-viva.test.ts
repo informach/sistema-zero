@@ -56,8 +56,12 @@ describe.each(CURSOS.map((curso) => [curso.slug, curso] as const))('%s', (_slug,
   })
 
   test('cada parte pede uma coisa nova, e o gabarito dela cumpre', () => {
-    const autoria = projectCheckAuthoring(manifest.blocks.find((b) => b.key === 'projeto')?.content)
     for (const [i, passo] of curso.passos.entries()) {
+      const aula =
+        curso.continuacao && i >= curso.continuacao.desde
+          ? manifestoDoCurso(curso, 2).manifest
+          : manifest
+      const autoria = projectCheckAuthoring(aula.blocks.find((b) => b.key === 'projeto')?.content)
       const conferidas = passo.objetivos.map((objetivo) => ({
         id: objetivo.id,
         problemas: autoria.issues(objetivo.rule),
@@ -69,8 +73,8 @@ describe.each(CURSOS.map((curso) => [curso.slug, curso] as const))('%s', (_slug,
       )
       // O que a parte ensina (o último objetivo) ainda falta na entrada. A última parte é de
       // escolha livre: confere que o que já funcionava continua funcionando.
-      expect(conferidas.at(-1)?.antes).toBe(i === 2)
-      if (i === 2) expect(conferidas.every(({ antes }) => antes)).toBe(true)
+      expect(conferidas.at(-1)?.antes).toBe(!curso.continuacao && i === 2)
+      if (!curso.continuacao && i === 2) expect(conferidas.every(({ antes }) => antes)).toBe(true)
     }
   })
 
@@ -109,11 +113,11 @@ describe.each(CURSOS.map((curso) => [curso.slug, curso] as const))('%s', (_slug,
 describe('a conferência olha o que acontece no jogo', () => {
   const doCurso = (slug: string) => CURSOS.find((curso) => curso.slug === slug)!
   /** O primeiro objetivo que falta (é a pista que a criança lê), ou `null` quando está cumprido. */
-  const falta = (slug: string, parte: 2 | 3 | 4, source: string) =>
+  const falta = (slug: string, parte: 2 | 3 | 4 | 5, source: string) =>
     doCurso(slug).passos[parte - 2]!.objetivos.find(
       ({ rule }) => !evaluateStudioProjectStructure(rule, projetoCenaViva('prova', slug, source)),
     )?.id ?? null
-  const gabarito = (slug: string, parte: 2 | 3 | 4) => doCurso(slug).passos[parte - 2]!.depois
+  const gabarito = (slug: string, parte: 2 | 3 | 4 | 5) => doCurso(slug).passos[parte - 2]!.depois
   const trocar = (source: string, de: string | RegExp, por: string) => {
     if (typeof de === 'string' ? !source.includes(de) : !de.test(source))
       throw new Error(`não achei no projeto: ${de}`)
@@ -153,32 +157,52 @@ describe('a conferência olha o que acontece no jogo', () => {
     expect(falta('toca-que-eu-pulo', 3, invertido)).toBeNull()
   })
 
-  test('O caminho da estrela: parar no meio não vale; todo caminho que chega vale', () => {
-    const passos = (...linhas: string[]) =>
-      trocar(gabarito('o-caminho-da-estrela', 2), `${ANDAR}\n        ${ANDAR}`, linhas.join('\n'))
-    const CIMA = 'eu.andar("cima", 1);'
-    expect(falta('o-caminho-da-estrela', 2, passos(ANDAR))).toBe('embaixo-da-estrela')
-    for (const parte of [3, 4] as const) {
-      expect(falta('o-caminho-da-estrela', parte, passos(ANDAR, CIMA))).toBe('chegou-na-estrela')
-      for (const caminho of [
-        [ANDAR, CIMA, ANDAR],
-        [CIMA, 'eu.andar("direita", 2);'],
-        ['eu.andar("direita", 2);', CIMA],
-        ['eu.andar("direita", 3);', 'eu.andar("esquerda", 1);', CIMA],
-      ])
-        expect({
-          caminho,
-          falta: falta('o-caminho-da-estrela', parte, passos(...caminho)),
-        }).toEqual({
-          caminho,
-          falta: null,
-        })
+  test('O caminho da estrela admite soluções diferentes e só exige reação na segunda aula', () => {
+    const slug = 'o-caminho-da-estrela'
+    const curso = doCurso(slug)
+    const primeira = manifestoDoCurso(curso).manifest
+    const segunda = manifestoDoCurso(curso, 2).manifest
+    expect(isLearningManifest(segunda)).toBe(true)
+    expect(
+      learningImportBodyBytes(
+        segunda,
+        'preserve',
+        'a'.repeat(64),
+        '00000000-0000-4000-8000-000000000000',
+      ),
+    ).toBeLessThanOrEqual(LEARNING_IMPORT_BODY_MAX_BYTES)
+    expect(primeira.sections).toHaveLength(3)
+    expect(segunda.sections).toHaveLength(2)
+    expect(primeira.sections.at(-1)!.intent).toBe('application')
+    expect(segunda.sections.at(-1)!.intent).toBe('delivery')
+    const projeto = (aula: typeof primeira) => aula.blocks.find((b) => b.key === 'projeto')!.content
+    expect(projeto(primeira)).toMatchObject({ purpose: 'experiment', chain: `${slug}-2d` })
+    expect(projeto(segunda)).toMatchObject({
+      purpose: 'submission',
+      chain: `${slug}-2d`,
+      initialProject: manifestoDoCurso(curso).etapas[2],
+    })
+    const direita = 'eu.andar("direita", 2);'
+    const cima = 'eu.andar("cima", 1);'
+    const passos = (...linhas: string[]) => trocar(gabarito(slug, 2), direita, linhas.join('\n'))
+    expect(falta(slug, 2, passos(ANDAR))).toBe('embaixo-da-estrela')
+    expect(falta(slug, 3, passos(ANDAR, cima))).toBe('chegou-na-estrela')
+    for (const caminho of [
+      [ANDAR, cima, ANDAR],
+      [cima, direita],
+      [direita, cima],
+      ['eu.andar("direita", 3);', 'eu.andar("esquerda", 1);', cima],
+    ]) {
+      for (const parte of [2, 3] as const) expect(falta(slug, parte, passos(...caminho))).toBeNull()
     }
-    // Quem já descobriu o caminho inteiro na parte 2 não volta atrás.
-    expect(falta('o-caminho-da-estrela', 2, passos(ANDAR, ANDAR, CIMA))).toBeNull()
-    expect(falta('o-caminho-da-estrela', 2, passos('eu.andar("direita", 2);'))).toBeNull()
-    const semSino = trocar(gabarito('o-caminho-da-estrela', 3), 'eu.som("sino");', '')
-    expect(falta('o-caminho-da-estrela', 3, semSino)).toBe('sino-na-chegada')
+    expect(falta(slug, 4, gabarito(slug, 3))).toBe('som-na-chegada')
+    expect(falta(slug, 5, gabarito(slug, 4))).toBe('carinha-na-chegada')
+    expect(falta(slug, 4, trocar(gabarito(slug, 3), cima, `${cima}eu.som("palma");`))).toBe(
+      'som-na-chegada',
+    )
+    expect(falta(slug, 5, trocar(gabarito(slug, 4), cima, `${cima}eu.cara("feliz");`))).toBe(
+      'carinha-na-chegada',
+    )
   })
 
   test('De novo, de novo!: o número vale no Repetir que tem o pulo', () => {

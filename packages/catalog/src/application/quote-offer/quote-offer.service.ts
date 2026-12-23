@@ -1,3 +1,4 @@
+import { isCourseGift } from '@sistemazero/core/course/standalone'
 import { couponCampaignId } from '../../domain/coupon/campaign-coupon'
 import {
   CouponExpiredError,
@@ -42,7 +43,7 @@ export class QuoteOfferService {
     if (!offer) throw new OfferNotFoundError()
     // Disponibilidade é AUTORITATIVA aqui: a cotação é o gate de cobrança do funil,
     // então oferta pausada/draft/arquivada (ou fora da janela) não gera preço a cobrar.
-    if (!offer.isAvailable()) throw new OfferNotAvailableError()
+    if (!offer.isAvailable() || isCourseGift(offer.slug)) throw new OfferNotAvailableError()
     if (offer.content?.commerceModel === 'family_v2')
       throw new OfferNotAvailableError('Esta oferta exige a cotação familiar por componentes.')
     const audience = await this.assertDeliverable(offer)

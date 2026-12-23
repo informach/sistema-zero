@@ -1466,8 +1466,8 @@
         {
           "ancora": "siga o caminho dele com o dedo.",
           "alvo": "gato",
-          "mecanismo": "contorno-progressivo",
-          "detalhe": "O contorno passa para o gato, no começo do caminho. Ele fica parado até a troca de parte."
+          "mecanismo": "mover",
+          "detalhe": "Acompanhar o gato andando duas casas para a direita e uma para cima. O contorno marca a chegada à estrela."
         }
       ],
       "terminaEm": "gato e estrela parados na floresta e bandeira verde pulsando"
@@ -1475,276 +1475,273 @@
     {
       "clipe": "criacao-de-jogos-faisca-a03-p02",
       "aula": 3,
-      "titulo": "Uma casa de cada vez",
-      "duracaoEstimadaS": 55,
+      "titulo": "Duas casas para a direita",
+      "duracaoEstimadaS": 67,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
+        "palco",
+        "bandeira-da-mesa",
         "gaveta-mover",
-        "bloco-comecar",
         "bloco-andar",
-        "bloco-encostar-pronto",
+        "gato",
+        "numero",
+        "estrela",
+        "mesa",
+        "bandeira-verde",
         "mao-crianca",
         "palco-floresta",
-        "gato",
-        "estrela",
-        "bandeira-verde",
         "botao-verificar"
       ],
       "planos": [
         {
-          "ancora": "A estrela está ali, e o gato está aqui.",
-          "plano": "proximo",
+          "ancora": "Agora vamos",
+          "plano": "detalhe",
           "alvo": "palco"
         },
         {
-          "ancora": "O Começar já está na mesa.",
-          "plano": "conjunto",
-          "alvo": "estudio"
+          "ancora": "Toque na bandeirinha clarinha",
+          "plano": "detalhe",
+          "alvo": "bandeira-da-mesa"
         },
         {
-          "ancora": "eu toco no Andar.",
-          "plano": "proximo",
-          "alvo": "bloco-comecar"
+          "ancora": "Abra a gaveta azul",
+          "plano": "detalhe",
+          "alvo": "gaveta-mover"
         },
         {
-          "ancora": "A setinha aponta para este lado,",
+          "ancora": "A seta aponta",
           "plano": "detalhe",
           "alvo": "bloco-andar"
         },
         {
-          "ancora": "Uma casa… e parou.",
+          "ancora": "Vou tocar",
           "plano": "proximo",
-          "alvo": "palco"
+          "alvo": "gato"
         },
         {
-          "ancora": "Já chegou embaixo da estrela?",
-          "plano": "proximo",
-          "alvo": "palco"
+          "ancora": "Em vez de pegar",
+          "plano": "detalhe",
+          "alvo": "numero"
         },
         {
-          "ancora": "Tudo bem: agora eu sei onde ele parou.",
+          "ancora": "Bandeira verde de novo",
           "plano": "proximo",
-          "alvo": "palco"
+          "alvo": "gato"
         },
         {
-          "ancora": "ele volta para o começo e tenta outra vez.",
-          "plano": "proximo",
-          "alvo": "palco"
+          "ancora": "O que tem bem em cima dele?",
+          "plano": "conjunto",
+          "alvo": "estrela"
         },
         {
           "ancora": "Agora é a sua vez!",
-          "plano": "conjunto",
-          "alvo": "estudio"
+          "plano": "detalhe",
+          "alvo": "mesa"
         },
         {
-          "ancora": "Ponha um Andar e",
-          "plano": "conjunto",
-          "alvo": "mesa-de-montar"
+          "ancora": "Toque na bandeirinha da mesa.",
+          "plano": "detalhe",
+          "alvo": "bandeira-da-mesa"
         },
         {
-          "ancora": "toque na bandeira verde. Se faltar,",
-          "plano": "conjunto",
-          "alvo": "palco"
+          "ancora": "Na gaveta azul, pegue",
+          "plano": "detalhe",
+          "alvo": "gaveta-mover"
         },
         {
-          "ancora": "ponha mais um.",
-          "plano": "conjunto",
-          "alvo": "mesa-de-montar"
+          "ancora": "Mude o um pra dois.",
+          "plano": "detalhe",
+          "alvo": "numero"
         },
         {
-          "ancora": "Quando o gato parar embaixo da estrela,",
-          "plano": "proximo",
-          "alvo": "palco"
+          "ancora": "Toque na bandeira verde.",
+          "plano": "detalhe",
+          "alvo": "bandeira-verde"
         },
         {
-          "ancora": "toque em Verificar projeto.",
+          "ancora": "Toque em Verificar projeto.",
           "plano": "proximo",
           "alvo": "botao-verificar"
         }
       ],
       "eventos": [
         {
-          "ancora": "A estrela está ali, e o gato está aqui.",
-          "alvo": "helena",
-          "pose": "apontar-d"
-        },
-        {
-          "ancora": "A estrela está ali, e o gato está aqui.",
-          "alvo": "estrela-e-gato",
+          "ancora": "Agora vamos",
+          "alvo": "palco",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O palco com as casas marcadas. A estrela acende quando é falada; depois, o gato."
+          "detalhe": "Gato e estrela no palco, sem código na mesa."
         },
         {
-          "ancora": "O Começar já está na mesa.",
-          "alvo": "bloco-comecar",
+          "ancora": "Toque na bandeirinha clarinha",
+          "alvo": "bandeira-da-mesa",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O Estúdio inteiro. O Começar ganha um contorno; o outro grupo de blocos, já pronto, fica apagado ao lado."
+          "detalhe": "Tocar a bandeira tracejada e ver Começar com o gato."
         },
         {
-          "ancora": "eu toco no Andar.",
+          "ancora": "Abra a gaveta azul",
+          "alvo": "gaveta-mover",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Mover e o encaixe de Andar sob Começar."
+        },
+        {
+          "ancora": "A seta aponta",
           "alvo": "bloco-andar",
-          "mecanismo": "mover",
-          "detalhe": "A gaveta azul abre, a mão toca no Andar e ele encaixa embaixo do Começar."
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Ligar a seta para a direita ao trajeto de uma casa no palco."
         },
         {
-          "ancora": "A setinha aponta para este lado,",
-          "alvo": "seta-do-andar",
-          "mecanismo": "copiar",
-          "detalhe": "A seta do bloco pulsa. No palco, uma seta igual aparece ao lado do gato, para o mesmo lado."
-        },
-        {
-          "ancora": "Uma casa… e parou.",
+          "ancora": "Vou tocar",
           "alvo": "gato",
           "mecanismo": "mover",
-          "detalhe": "A mão toca na bandeira verde. O gato anda uma casa e para. O rastro fica à vista."
+          "detalhe": "Bandeira e uma casa para a direita. Mostrar o espaço que falta."
         },
         {
-          "ancora": "Já chegou embaixo da estrela?",
+          "ancora": "Em vez de pegar",
+          "alvo": "numero",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Abrir a lista no 1 e tocar o 2. Um único Andar."
+        },
+        {
+          "ancora": "Bandeira verde de novo",
+          "alvo": "gato",
+          "mecanismo": "mover",
+          "detalhe": "Reinício e duas casas no palco, com a contagem."
+        },
+        {
+          "ancora": "O que tem bem em cima dele?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
         },
         {
-          "ancora": "Tudo bem: agora eu sei onde ele parou.",
-          "alvo": "helena",
-          "pose": "apresentar"
-        },
-        {
-          "ancora": "Tudo bem: agora eu sei onde ele parou.",
-          "alvo": "casa-do-gato",
+          "ancora": "Agora é a sua vez!",
+          "alvo": "mesa",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "Um contorno marca a casa onde o gato parou."
+          "detalhe": "Voltar à mesa vazia."
         },
         {
-          "ancora": "ele volta para o começo e tenta outra vez.",
-          "alvo": "gato",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "A bandeira verde acende e o gato aparece na casa do começo. A cena para aí, antes de ele tentar."
+          "ancora": "Toque na bandeirinha da mesa.",
+          "alvo": "bandeira-da-mesa",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Indicar a bandeira na mesa."
         },
         {
-          "ancora": "Agora é a sua vez!",
-          "alvo": "helena",
-          "pose": "apresentar"
+          "ancora": "Na gaveta azul, pegue",
+          "alvo": "gaveta-mover",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Mostrar Andar na gaveta azul."
         },
         {
-          "ancora": "Agora é a sua vez!",
-          "alvo": "mesa-de-montar",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "A Helena volta. O gato está no começo e o Andar some da mesa: fica o Começar, como no jogo da criança."
+          "ancora": "Mude o um pra dois.",
+          "alvo": "numero",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Abrir o menu e selecionar dois."
         },
         {
-          "ancora": "Ponha um Andar e",
-          "alvo": "bloco-andar",
-          "mecanismo": "mover",
-          "detalhe": "A mão toca a gaveta azul e o Andar, que encaixa embaixo do Começar."
-        },
-        {
-          "ancora": "toque na bandeira verde. Se faltar,",
+          "ancora": "Toque na bandeira verde.",
           "alvo": "bandeira-verde",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca a bandeira verde, em cima do jogo. O gato anda uma casa e para antes da estrela."
+          "detalhe": "Testar e acompanhar no palco."
         },
         {
-          "ancora": "ponha mais um.",
-          "alvo": "bloco-andar",
-          "mecanismo": "mover",
-          "detalhe": "A mão volta à gaveta azul e toca o Andar: ele encaixa embaixo do primeiro. A bandeira verde acende de novo, e o gato anda duas casas."
-        },
-        {
-          "ancora": "Quando o gato parar embaixo da estrela,",
-          "alvo": "casa-do-gato",
-          "mecanismo": "contorno-progressivo",
-          "detalhe": "O gato parado bem embaixo da estrela. A casa dele ganha um contorno."
-        },
-        {
-          "ancora": "toque em Verificar projeto.",
+          "ancora": "Toque em Verificar projeto.",
           "alvo": "botao-verificar",
           "mecanismo": "contorno-progressivo",
           "detalhe": "A câmera acompanha a mão até Verificar projeto, à direita na faixa Objetivos do projeto, embaixo do editor. A mão toca o botão."
         }
       ],
-      "terminaEm": "a faixa Objetivos do projeto, embaixo do editor, com Verificar projeto em destaque à direita"
+      "terminaEm": "Testar as duas casas e verificar."
     },
     {
       "clipe": "criacao-de-jogos-faisca-a03-p03",
       "aula": 3,
-      "titulo": "A seta que sobe",
-      "duracaoEstimadaS": 53,
+      "titulo": "Uma casa para cima",
+      "duracaoEstimadaS": 64,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
-        "gaveta-mover",
-        "bloco-comecar",
         "bloco-andar",
-        "menu-de-setas",
-        "mao-crianca",
-        "palco-floresta",
         "gato",
         "estrela",
-        "botao-verificar",
-        "bandeira-verde"
+        "gaveta-mover",
+        "seta",
+        "mesa",
+        "bandeira-verde",
+        "mao-crianca",
+        "palco-floresta",
+        "botao-verificar"
       ],
       "planos": [
         {
-          "ancora": "O gato está bem embaixo da estrela.",
-          "plano": "proximo",
-          "alvo": "palco"
-        },
-        {
-          "ancora": "Aponta para onde ele precisa ir agora!",
-          "plano": "proximo",
-          "alvo": "palco"
-        },
-        {
-          "ancora": "eu ponho mais um Andar no fim da fila.",
-          "plano": "proximo",
-          "alvo": "fila-de-blocos"
-        },
-        {
-          "ancora": "Eu toco na setinha, e aparecem as outras.",
+          "ancora": "Vamos buscar",
           "plano": "detalhe",
           "alvo": "bloco-andar"
         },
         {
-          "ancora": "Escolho a que aponta para cima.",
+          "ancora": "Na bandeira verde,",
+          "plano": "proximo",
+          "alvo": "gato"
+        },
+        {
+          "ancora": "A estrela está",
+          "plano": "detalhe",
+          "alvo": "estrela"
+        },
+        {
+          "ancora": "Agora vamos mudar",
+          "plano": "detalhe",
+          "alvo": "gaveta-mover"
+        },
+        {
+          "ancora": "Cuidado pra mudar",
           "plano": "detalhe",
           "alvo": "bloco-andar"
         },
         {
-          "ancora": "eu mudei só um bloco.",
+          "ancora": "Toque na seta dele.",
           "plano": "detalhe",
-          "alvo": "fila-de-blocos"
+          "alvo": "seta"
         },
         {
-          "ancora": "Será que agora ele chega?",
+          "ancora": "Vamos testar",
+          "plano": "proximo",
+          "alvo": "gato"
+        },
+        {
+          "ancora": "Chegou!",
+          "plano": "detalhe",
+          "alvo": "estrela"
+        },
+        {
+          "ancora": "Qual das duas setas fez o gato subir?",
           "plano": "conjunto",
-          "alvo": "estudio"
-        },
-        {
-          "ancora": "Chega!",
-          "plano": "proximo",
-          "alvo": "palco"
+          "alvo": "mesa"
         },
         {
           "ancora": "Agora é a sua vez!",
-          "plano": "conjunto",
-          "alvo": "estudio"
-        },
-        {
-          "ancora": "Ponha mais um Andar e",
-          "plano": "conjunto",
-          "alvo": "mesa-de-montar"
-        },
-        {
-          "ancora": "mude a setinha dele.",
           "plano": "detalhe",
-          "alvo": "bloco-andar"
+          "alvo": "mesa"
         },
         {
-          "ancora": "Depois, toque na bandeira verde.",
-          "plano": "conjunto",
-          "alvo": "palco"
+          "ancora": "Na gaveta azul, pegue",
+          "plano": "detalhe",
+          "alvo": "gaveta-mover"
+        },
+        {
+          "ancora": "No bloco de baixo, toque na seta.",
+          "plano": "detalhe",
+          "alvo": "seta"
+        },
+        {
+          "ancora": "Escolha pra cima.",
+          "plano": "detalhe",
+          "alvo": "seta"
+        },
+        {
+          "ancora": "Toque na bandeira verde.",
+          "plano": "detalhe",
+          "alvo": "bandeira-verde"
         },
         {
           "ancora": "Toque em Verificar projeto.",
@@ -1754,80 +1751,88 @@
       ],
       "eventos": [
         {
-          "ancora": "O gato está bem embaixo da estrela.",
-          "alvo": "helena",
-          "pose": "apontar-d"
+          "ancora": "Vamos buscar",
+          "alvo": "bloco-andar",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Retomar o Andar com o dois."
         },
         {
-          "ancora": "Aponta para onde ele precisa ir agora!",
+          "ancora": "Na bandeira verde,",
+          "alvo": "gato",
+          "mecanismo": "mover",
+          "detalhe": "Mostrar a largada e as duas casas no palco."
+        },
+        {
+          "ancora": "A estrela está",
+          "alvo": "estrela",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Sinalizar uma casa para cima no palco."
+        },
+        {
+          "ancora": "Agora vamos mudar",
+          "alvo": "gaveta-mover",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Abrir Mover e encaixar outro Andar."
+        },
+        {
+          "ancora": "Cuidado pra mudar",
+          "alvo": "bloco-andar",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Destacar apenas o bloco de baixo."
+        },
+        {
+          "ancora": "Toque na seta dele.",
+          "alvo": "seta",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Abrir o menu de direções e selecionar a seta de cima com uma casa."
+        },
+        {
+          "ancora": "Vamos testar",
+          "alvo": "gato",
+          "mecanismo": "mover",
+          "detalhe": "Bandeira e caminho inteiro, duas para a direita e uma para cima."
+        },
+        {
+          "ancora": "Chegou!",
+          "alvo": "estrela",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Mostrar a chegada silenciosa."
+        },
+        {
+          "ancora": "Qual das duas setas fez o gato subir?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
         },
         {
-          "ancora": "eu ponho mais um Andar no fim da fila.",
-          "alvo": "bloco-andar",
-          "mecanismo": "mover",
-          "detalhe": "O espaço no fim da fila pulsa. A mão toca no Andar da gaveta azul, e ele encaixa ali."
-        },
-        {
-          "ancora": "Eu toco na setinha, e aparecem as outras.",
-          "alvo": "menu-de-setas",
-          "mecanismo": "aparecer",
-          "detalhe": "A mão toca na seta do último Andar; o menu abre com as quatro setas."
-        },
-        {
-          "ancora": "Escolho a que aponta para cima.",
-          "alvo": "seta-do-andar",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "A mão toca na seta para cima; o menu fecha e o bloco fica com ela."
-        },
-        {
-          "ancora": "eu mudei só um bloco.",
-          "alvo": "bloco-andar",
-          "mecanismo": "contorno-progressivo",
-          "detalhe": "O último Andar acende; os dois de cima ficam como estavam."
-        },
-        {
-          "ancora": "Será que agora ele chega?",
-          "alvo": "helena",
-          "pose": "escuta",
-          "pausaS": 2
-        },
-        {
-          "ancora": "Chega!",
-          "alvo": "casa-do-gato",
-          "mecanismo": "contorno-progressivo",
-          "detalhe": "Só depois da pausa, a casa da estrela ganha um contorno, em cima da casa do gato. Ele ainda não anda."
-        },
-        {
           "ancora": "Agora é a sua vez!",
-          "alvo": "helena",
-          "pose": "apresentar"
+          "alvo": "mesa",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Retomar o primeiro Andar."
         },
         {
-          "ancora": "Agora é a sua vez!",
-          "alvo": "bloco-andar",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "A Helena volta. O último Andar some da mesa: ficam os dois de antes, como no jogo da criança."
+          "ancora": "Na gaveta azul, pegue",
+          "alvo": "gaveta-mover",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Abrir Mover e indicar Andar."
         },
         {
-          "ancora": "Ponha mais um Andar e",
-          "alvo": "bloco-andar",
-          "mecanismo": "mover",
-          "detalhe": "A mão toca a gaveta azul e o Andar, que encaixa no fim da fila."
+          "ancora": "No bloco de baixo, toque na seta.",
+          "alvo": "seta",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Abrir a direção no segundo Andar."
         },
         {
-          "ancora": "mude a setinha dele.",
-          "alvo": "seta-do-andar",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "A mão toca a setinha desse último Andar. O menu abre, ela toca a seta para cima e o menu fecha."
+          "ancora": "Escolha pra cima.",
+          "alvo": "seta",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Indicar a seta superior."
         },
         {
-          "ancora": "Depois, toque na bandeira verde.",
+          "ancora": "Toque na bandeira verde.",
           "alvo": "bandeira-verde",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca a bandeira verde, em cima do jogo. O gato anda duas casas, sobe uma, fica feliz e o sino toca."
+          "detalhe": "Mostrar o teste no palco."
         },
         {
           "ancora": "Toque em Verificar projeto.",
@@ -1836,85 +1841,264 @@
           "detalhe": "A câmera acompanha a mão até Verificar projeto, à direita na faixa Objetivos do projeto, embaixo do editor. A mão toca o botão."
         }
       ],
-      "terminaEm": "a faixa Objetivos do projeto, embaixo do editor, com Verificar projeto em destaque à direita"
+      "terminaEm": "Chegar à estrela e verificar."
     },
     {
       "clipe": "criacao-de-jogos-faisca-a03-p04",
       "aula": 3,
-      "titulo": "Outro caminho",
-      "duracaoEstimadaS": 54,
-      "elenco": ["helena", "debinha-crianca"],
-      "cenario": "quintal-quadrados",
+      "titulo": "O som da estrela",
+      "duracaoEstimadaS": 64,
+      "elenco": ["helena"],
+      "cenario": "estudio-cena-viva",
       "objetos": [
-        "chao-de-quadrados",
-        "bola",
-        "trajeto",
-        "bloco-andar",
-        "menu-de-setas",
+        "palco",
+        "mesa",
+        "gato",
+        "bloco-comecar",
+        "gaveta-quando",
+        "bloco-encostar",
+        "gaveta-som",
+        "estrela",
+        "bandeira-verde",
         "mao-crianca",
-        "botao-enviar",
-        "bandeira-verde"
+        "palco-floresta",
+        "botao-verificar"
       ],
       "planos": [
         {
-          "ancora": "Vamos procurar outro caminho até a bola da Debinha!",
-          "plano": "superior",
-          "alvo": "chao-de-quadrados"
-        },
-        {
-          "ancora": "Agora ela vai primeiro para a frente.",
-          "plano": "superior",
-          "alvo": "chao-de-quadrados"
-        },
-        {
-          "ancora": "Para onde ela vai depois?",
-          "plano": "superior",
-          "alvo": "chao-de-quadrados"
-        },
-        {
-          "ancora": "Para o lado… e para o lado.",
-          "plano": "superior",
-          "alvo": "chao-de-quadrados"
-        },
-        {
-          "ancora": "os dois chegam na bola.",
-          "plano": "comparacao",
-          "alvo": "chao-de-quadrados"
-        },
-        {
-          "ancora": "dá para tentar outro caminho só trocando as setas.",
-          "plano": "conjunto",
-          "alvo": "estudio"
-        },
-        {
-          "ancora": "Eu toco em uma setinha e escolho outra.",
+          "ancora": "Oi! Hoje",
           "plano": "detalhe",
-          "alvo": "bloco-andar"
+          "alvo": "palco"
+        },
+        {
+          "ancora": "Vamos lembrar",
+          "plano": "detalhe",
+          "alvo": "mesa"
+        },
+        {
+          "ancora": "Vou tocar na bandeira verde.",
+          "plano": "proximo",
+          "alvo": "gato"
+        },
+        {
+          "ancora": "O Começar manda",
+          "plano": "detalhe",
+          "alvo": "bloco-comecar"
+        },
+        {
+          "ancora": "Abra a gaveta amarela.",
+          "plano": "detalhe",
+          "alvo": "gaveta-quando"
+        },
+        {
+          "ancora": "Olha onde ele ficou!",
+          "plano": "detalhe",
+          "alvo": "bloco-encostar"
+        },
+        {
+          "ancora": "Abra a gaveta rosa",
+          "plano": "detalhe",
+          "alvo": "gaveta-som"
+        },
+        {
+          "ancora": "Vamos testar",
+          "plano": "proximo",
+          "alvo": "gato"
+        },
+        {
+          "ancora": "Quando você ouviu a palma?",
+          "plano": "conjunto",
+          "alvo": "estrela"
         },
         {
           "ancora": "Agora é a sua vez!",
-          "plano": "conjunto",
-          "alvo": "estudio"
-        },
-        {
-          "ancora": "mude as setas e",
           "plano": "detalhe",
-          "alvo": "fila-de-blocos"
+          "alvo": "mesa"
         },
         {
-          "ancora": "toque na bandeira verde. Se ele não chegar,",
-          "plano": "conjunto",
-          "alvo": "palco"
+          "ancora": "Na gaveta amarela, pegue",
+          "plano": "detalhe",
+          "alvo": "gaveta-quando"
         },
         {
-          "ancora": "olhe onde parou e mude mais uma.",
-          "plano": "conjunto",
-          "alvo": "estudio"
+          "ancora": "Na rosa, pegue",
+          "plano": "detalhe",
+          "alvo": "gaveta-som"
         },
         {
-          "ancora": "Quando ouvir o sino,",
+          "ancora": "Toque na bandeira verde.",
+          "plano": "detalhe",
+          "alvo": "bandeira-verde"
+        },
+        {
+          "ancora": "Toque em Verificar projeto.",
           "plano": "proximo",
+          "alvo": "botao-verificar"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Oi! Hoje",
+          "alvo": "palco",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Gato e estrela no início."
+        },
+        {
+          "ancora": "Vamos lembrar",
+          "alvo": "mesa",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Retomar os dois Andar da aula anterior."
+        },
+        {
+          "ancora": "Vou tocar na bandeira verde.",
+          "alvo": "gato",
+          "mecanismo": "mover",
+          "detalhe": "Percorrer as três casas e esperar em silêncio."
+        },
+        {
+          "ancora": "O Começar manda",
+          "alvo": "bloco-comecar",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Mostrar o grupo de movimento separado do espaço para a reação."
+        },
+        {
+          "ancora": "Abra a gaveta amarela.",
+          "alvo": "gaveta-quando",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Tocar Quando e Encostar com gato e estrela."
+        },
+        {
+          "ancora": "Olha onde ele ficou!",
+          "alvo": "bloco-encostar",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Mostrar a separação dos grupos e o destino do Som."
+        },
+        {
+          "ancora": "Abra a gaveta rosa",
+          "alvo": "gaveta-som",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Tocar em Som e mostrar o encaixe e a palma."
+        },
+        {
+          "ancora": "Vamos testar",
+          "alvo": "gato",
+          "mecanismo": "mover",
+          "detalhe": "Percorrer o caminho completo no palco. Palma no contato."
+        },
+        {
+          "ancora": "Quando você ouviu a palma?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3
+        },
+        {
+          "ancora": "Agora é a sua vez!",
+          "alvo": "mesa",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Retomar o caminho."
+        },
+        {
+          "ancora": "Na gaveta amarela, pegue",
+          "alvo": "gaveta-quando",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Mostrar Encostar."
+        },
+        {
+          "ancora": "Na rosa, pegue",
+          "alvo": "gaveta-som",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Mostrar Som no grupo de chegada."
+        },
+        {
+          "ancora": "Toque na bandeira verde.",
+          "alvo": "bandeira-verde",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Testar no palco."
+        },
+        {
+          "ancora": "Toque em Verificar projeto.",
+          "alvo": "botao-verificar",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A câmera acompanha a mão até Verificar projeto, à direita na faixa Objetivos do projeto, embaixo do editor. A mão toca o botão."
+        }
+      ],
+      "terminaEm": "Ouvir a palma na chegada e verificar."
+    },
+    {
+      "clipe": "criacao-de-jogos-faisca-a03-p05",
+      "aula": 3,
+      "titulo": "O sorriso do gato",
+      "duracaoEstimadaS": 61,
+      "elenco": ["helena"],
+      "cenario": "estudio-cena-viva",
+      "objetos": [
+        "palco",
+        "mesa",
+        "bloco-som",
+        "gaveta-jeito",
+        "gato",
+        "estrela",
+        "bandeira-verde",
+        "mao-crianca",
+        "palco-floresta",
+        "botao-enviar",
+        "janela-do-envio"
+      ],
+      "planos": [
+        {
+          "ancora": "Já fizemos",
+          "plano": "detalhe",
           "alvo": "palco"
+        },
+        {
+          "ancora": "Olha os dois grupos.",
+          "plano": "detalhe",
+          "alvo": "mesa"
+        },
+        {
+          "ancora": "Toque no bloco Som",
+          "plano": "detalhe",
+          "alvo": "bloco-som"
+        },
+        {
+          "ancora": "Abra a gaveta roxa",
+          "plano": "detalhe",
+          "alvo": "gaveta-jeito"
+        },
+        {
+          "ancora": "Vamos testar",
+          "plano": "proximo",
+          "alvo": "gato"
+        },
+        {
+          "ancora": "Chegou!",
+          "plano": "detalhe",
+          "alvo": "estrela"
+        },
+        {
+          "ancora": "Se a gente quiser trocar o sorriso, em qual bloco mexe?",
+          "plano": "conjunto",
+          "alvo": "mesa"
+        },
+        {
+          "ancora": "Agora é a sua vez!",
+          "plano": "detalhe",
+          "alvo": "mesa"
+        },
+        {
+          "ancora": "Toque no Som.",
+          "plano": "detalhe",
+          "alvo": "bloco-som"
+        },
+        {
+          "ancora": "Na gaveta roxa, pegue",
+          "plano": "detalhe",
+          "alvo": "gaveta-jeito"
+        },
+        {
+          "ancora": "Toque na bandeira verde.",
+          "plano": "detalhe",
+          "alvo": "bandeira-verde"
         },
         {
           "ancora": "toque em Enviar meu projeto.",
@@ -1934,90 +2118,70 @@
       ],
       "eventos": [
         {
-          "ancora": "Vamos procurar outro caminho até a bola da Debinha!",
-          "alvo": "helena",
-          "pose": "pensar"
+          "ancora": "Já fizemos",
+          "alvo": "palco",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Retomar o palco e os dois grupos."
         },
         {
-          "ancora": "Agora ela vai primeiro para a frente.",
-          "alvo": "trajeto",
+          "ancora": "Olha os dois grupos.",
+          "alvo": "mesa",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Comparar o grupo do caminho com o da chegada."
+        },
+        {
+          "ancora": "Toque no bloco Som",
+          "alvo": "bloco-som",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Selecionar o Som no grupo Encostar."
+        },
+        {
+          "ancora": "Abra a gaveta roxa",
+          "alvo": "gaveta-jeito",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Tocar Carinha em Jeito. Mostrar o sorriso embaixo de Som."
+        },
+        {
+          "ancora": "Vamos testar",
+          "alvo": "gato",
           "mecanismo": "mover",
-          "detalhe": "O rastro azul fica. A Debinha volta ao começo e anda um quadrado para a frente, com um rastro laranja."
+          "detalhe": "Mostrar as três casas, a palma e o sorriso no contato."
         },
         {
-          "ancora": "Para onde ela vai depois?",
+          "ancora": "Chegou!",
+          "alvo": "estrela",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Manter o sorriso no palco."
+        },
+        {
+          "ancora": "Se a gente quiser trocar o sorriso, em qual bloco mexe?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
         },
         {
-          "ancora": "Para o lado… e para o lado.",
-          "alvo": "debinha-crianca",
-          "pose": "comemorar"
-        },
-        {
-          "ancora": "Para o lado… e para o lado.",
-          "alvo": "trajeto",
-          "mecanismo": "contar",
-          "detalhe": "Ela anda os dois quadrados, um em cada fala, e chega à bola."
-        },
-        {
-          "ancora": "os dois chegam na bola.",
-          "alvo": "helena",
-          "pose": "apresentar"
-        },
-        {
-          "ancora": "os dois chegam na bola.",
-          "alvo": "trajeto",
-          "mecanismo": "comparar-lado-a-lado",
-          "detalhe": "Os dois rastros ficam à vista, com pontilhados diferentes, por 2 s."
-        },
-        {
-          "ancora": "dá para tentar outro caminho só trocando as setas.",
-          "alvo": "setas-dos-blocos",
-          "mecanismo": "contorno-progressivo",
-          "detalhe": "O Estúdio com os três Andar da criança. As três setas pulsam, uma por vez."
-        },
-        {
-          "ancora": "Eu toco em uma setinha e escolho outra.",
-          "alvo": "menu-de-setas",
-          "mecanismo": "aparecer",
-          "detalhe": "A mão toca na seta do primeiro bloco e escolhe a seta para cima."
-        },
-        {
           "ancora": "Agora é a sua vez!",
-          "alvo": "helena",
-          "pose": "apresentar"
-        },
-        {
-          "ancora": "Agora é a sua vez!",
-          "alvo": "menu-de-setas",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "O menu fecha. Os três blocos ficam à vista."
-        },
-        {
-          "ancora": "mude as setas e",
-          "alvo": "setas-dos-blocos",
+          "alvo": "mesa",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão sai da frente. As setas mostram a tentativa para cima, para a direita e para cima."
+          "detalhe": "Retomar o grupo antes de Carinha."
         },
         {
-          "ancora": "toque na bandeira verde. Se ele não chegar,",
+          "ancora": "Toque no Som.",
+          "alvo": "bloco-som",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Selecionar Som."
+        },
+        {
+          "ancora": "Na gaveta roxa, pegue",
+          "alvo": "gaveta-jeito",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Mostrar Carinha e o encaixe."
+        },
+        {
+          "ancora": "Toque na bandeira verde.",
           "alvo": "bandeira-verde",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca a bandeira verde, em cima do jogo. O gato sobe, anda para a direita e sobe de novo. Ele para acima e à esquerda da estrela."
-        },
-        {
-          "ancora": "olhe onde parou e mude mais uma.",
-          "alvo": "casa-do-gato",
-          "mecanismo": "contorno-progressivo",
-          "detalhe": "Um contorno marca a casa onde o gato parou. A mão troca a última seta pela da direita e toca de novo na bandeira verde. O gato sobe e anda duas casas para a direita."
-        },
-        {
-          "ancora": "Quando ouvir o sino,",
-          "alvo": "gato",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "O gato na casa da estrela, feliz, e o sino tocando."
+          "detalhe": "Testar no palco antes de enviar."
         },
         {
           "ancora": "toque em Enviar meu projeto.",
@@ -2038,7 +2202,7 @@
           "detalhe": "Na janela de confirmação, a mão toca Enviar, com a caixinha ainda vazia."
         }
       ],
-      "terminaEm": "a janela de confirmação sobre o Estúdio, com o botão Enviar em destaque"
+      "terminaEm": "Testar a carinha e enviar o jogo."
     },
     {
       "clipe": "criacao-de-jogos-faisca-a04-p01",
