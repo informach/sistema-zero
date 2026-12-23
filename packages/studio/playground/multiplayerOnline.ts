@@ -6,9 +6,30 @@ import type { StudioMultiplayerOnline } from '@sistemazero/studio'
  * e a conferência da lista inicial medem isso).
  */
 class PlaygroundOnlineRefusal extends Error {
-  constructor(readonly code: string) {
+  /** O servidor ainda prepara o mapa do Mundo 3D: o Estúdio repete a MESMA criação depois. */
+  readonly retryAfterMs?: number
+  /** Por que o mundo do Mundo 3D foi recusado (a tela escolhe a frase). */
+  readonly hint?: string
+  constructor(
+    readonly code: string,
+    extra: { readonly retryAfterMs?: number; readonly hint?: string } = {},
+  ) {
     super(code)
     this.name = 'OnlineRoomRefusal'
+    if (extra.retryAfterMs !== undefined) this.retryAfterMs = extra.retryAfterMs
+    if (extra.hint !== undefined) this.hint = extra.hint
+  }
+}
+
+/** A mesma leitura do adaptador dos apps (`member-shell/src/lib/multiplayer-online.ts`). */
+function refusalExtra(error: Record<string, unknown>): { retryAfterMs?: number; hint?: string } {
+  const retry = error.retryAfterMs
+  const hint = error.hint
+  return {
+    ...(typeof retry === 'number' && Number.isInteger(retry) && retry > 0 && retry <= 60_000
+      ? { retryAfterMs: retry }
+      : {}),
+    ...(hint === 'world-pending' || hint === 'world' || hint === 'page' ? { hint } : {}),
   }
 }
 
@@ -36,12 +57,13 @@ export function createPlaygroundMultiplayerOnline(options: {
       cache: 'no-store',
     })
     const body: unknown = await response.json().catch(() => null)
-    if (!response.ok)
+    if (!response.ok) {
+      const error = record(body) && record(body.error) ? body.error : null
       throw new PlaygroundOnlineRefusal(
-        record(body) && record(body.error) && text(body.error.code)
-          ? body.error.code
-          : `HTTP_${response.status}`,
+        error && text(error.code) ? error.code : `HTTP_${response.status}`,
+        error ? refusalExtra(error) : {},
       )
+    }
     return body
   }
   const post = (body: unknown, headers: Record<string, string> = {}): RequestInit => ({
@@ -95,7 +117,13 @@ export function createPlaygroundMultiplayerOnline(options: {
     async artifact({ roomId, signal }) {
       const body = await call(room(roomId, 'jogo'), { method: 'GET' }, signal)
       if (!record(body)) throw new PlaygroundOnlineRefusal('UPSTREAM_INCOMPATIBLE')
-      return { project: body.project, rules: body.rules, declarationRules: body.declarationRules }
+      return {
+        project: body.project,
+        rules: body.rules,
+        declarationRules: body.declarationRules,
+        // Mundo 3D: o mapa publicado da sala (a tela confere o próprio mundo contra ele).
+        ...(body.engineData === undefined ? {} : { engineData: body.engineData }),
+      }
     },
     async close({ roomId, generation, signal }) {
       await call(room(roomId, 'fim'), post({ generation }), signal)

@@ -555,6 +555,111 @@ describe('laboratório online no editor (só a equipe): abrir, entrar, jogar e r
     await session.leave()
   })
 
+  test('Mundo 3D: enquanto o servidor prepara o mapa do mundo, a MESMA criação é repetida no prazo pedido', async () => {
+    const keys: string[] = []
+    let preparing = 2
+    const r = rig()
+    r.deps = {
+      ...r.deps,
+      online: {
+        ...r.deps.online,
+        async createRoom(input) {
+          keys.push(input.idempotencyKey)
+          if (preparing-- > 0)
+            throw Object.assign(new OnlineRoomRefusal('OWNERSHIP_UNRESOLVED'), { retryAfterMs: 5 })
+          return { roomId: ROOM, generation: 1 }
+        },
+      },
+    }
+    const session = createOnlineLabSession(r.deps)
+    await session.open()
+    expect(keys).toHaveLength(3)
+    expect(new Set(keys).size).toBe(1)
+    expect(r.states.some((state) => state.phase === 'opening' && state.preparing)).toBe(true)
+    expect(session.state).toMatchObject({ phase: 'lobby', preparing: false })
+    await session.leave()
+  })
+
+  test('Mundo 3D: a espera do mapa tem fim; sair no meio para de repetir; o mundo recusado diz o motivo', async () => {
+    const longWait = rig({
+      online: {
+        ...rig().deps.online,
+        createRoom: async () => {
+          throw Object.assign(new OnlineRoomRefusal('OWNERSHIP_UNRESOLVED'), {
+            retryAfterMs: 10 * 60_000,
+          })
+        },
+      },
+    })
+    const first = createOnlineLabSession(longWait.deps)
+    await first.open()
+    expect(first.state).toMatchObject({
+      phase: 'failed',
+      preparing: false,
+      problem: { code: 'OWNERSHIP_UNRESOLVED' },
+    })
+
+    let calls = 0
+    const leaving = rig({
+      online: {
+        ...rig().deps.online,
+        createRoom: async () => {
+          calls++
+          throw Object.assign(new OnlineRoomRefusal('OWNERSHIP_UNRESOLVED'), { retryAfterMs: 20 })
+        },
+      },
+    })
+    const second = createOnlineLabSession(leaving.deps)
+    const opening = second.open()
+    await settle()
+    await second.leave()
+    await opening
+    await new Promise((resolve) => setTimeout(resolve, 60))
+    expect(calls).toBe(1)
+
+    const refused = rig({
+      online: {
+        ...rig().deps.online,
+        createRoom: async () => {
+          throw Object.assign(new OnlineRoomRefusal('RULES_INVALID'), { hint: 'world-pending' })
+        },
+      },
+    })
+    const third = createOnlineLabSession(refused.deps)
+    await third.open()
+    expect(third.state).toMatchObject({ phase: 'failed', problem: { code: 'world-pending' } })
+  })
+
+  test('o jogo da sala leva os dados do motor (o mapa publicado do Mundo 3D) à tela', async () => {
+    const seen: unknown[] = []
+    const r = rig({
+      online: {
+        ...rig().deps.online,
+        async artifact() {
+          return {
+            project: { id: PROJECT },
+            rules: { r: 1 },
+            declarationRules: { d: 1 },
+            engineData: { version: 1, engineId: 'world-3d' },
+          }
+        },
+      },
+      async present(input) {
+        seen.push(input.artifact.engineData)
+        return { async close() {} }
+      },
+    })
+    const session = createOnlineLabSession(r.deps)
+    await session.join(`${ROOM}.1`)
+    const fake = r.sessions[0]!
+    fake.room({ status: 'running', players: [1, 2], ready: [1, 2] })
+    fake.state(confirmedSnapshot())
+    await settle()
+    await settle()
+    expect(seen).toEqual([{ version: 1, engineId: 'world-3d' }])
+    await session.leave()
+  })
+
   test('código inválido não abre nada', async () => {
     const r = rig()
     const session = createOnlineLabSession(r.deps)

@@ -34,6 +34,11 @@ export interface OnlineLabRoom {
 
 export interface OnlineLabState {
   readonly phase: OnlineLabPhase
+  /**
+   * Abrindo a sala do Mundo 3D enquanto o servidor prepara o mapa do mundo (no studio-runtime): a
+   * mesma criação é repetida no prazo que o servidor pediu.
+   */
+  readonly preparing: boolean
   readonly room: OnlineLabRoom | null
   readonly info: RoomInfoMessage | null
   readonly isHost: boolean
@@ -51,6 +56,8 @@ export interface OnlineRoomArtifact {
   readonly project: unknown
   readonly rules: unknown
   readonly declarationRules: unknown
+  /** Os dados do motor fora das regras: no Mundo 3D, o mapa publicado que a tela confere. */
+  readonly engineData?: unknown
 }
 
 export interface OnlineLabDeps {
@@ -90,12 +97,23 @@ export const roomCode = {
   },
 }
 
-const codeOf = (error: unknown) =>
-  error instanceof OnlineRoomRefusal
-    ? error.code
-    : error && typeof error === 'object' && 'code' in error && typeof error.code === 'string'
+/** O motivo do Mundo 3D recusado (a foto do mundo no servidor): a tela tem a frase de cada um. */
+const WORLD_HINTS = new Set(['world-pending', 'world', 'page'])
+/** Quanto, no total, a abertura espera o servidor preparar o mapa do mundo. */
+export const ONLINE_PREPARING_LIMIT_MS = 3 * 60_000
+
+const codeOf = (error: unknown): string =>
+  error &&
+  typeof error === 'object' &&
+  'hint' in error &&
+  typeof error.hint === 'string' &&
+  WORLD_HINTS.has(error.hint)
+    ? error.hint
+    : error instanceof OnlineRoomRefusal
       ? error.code
-      : 'failed'
+      : error && typeof error === 'object' && 'code' in error && typeof error.code === 'string'
+        ? error.code
+        : 'failed'
 
 export interface OnlineLabSession {
   readonly state: OnlineLabState
@@ -119,9 +137,35 @@ export interface OnlineLabSession {
   leave(): Promise<void>
 }
 
+/** O prazo pedido pelo servidor para repetir a criação (o mapa do Mundo 3D em preparo). */
+const retryAfterOf = (error: unknown): number | null =>
+  error &&
+  typeof error === 'object' &&
+  'retryAfterMs' in error &&
+  typeof error.retryAfterMs === 'number' &&
+  Number.isFinite(error.retryAfterMs) &&
+  error.retryAfterMs > 0
+    ? error.retryAfterMs
+    : null
+
+const pause = (ms: number, signal: AbortSignal) =>
+  new Promise<void>((resolve, reject) => {
+    const timer = setTimeout(() => {
+      signal.removeEventListener('abort', stop)
+      resolve()
+    }, ms)
+    const stop = () => {
+      clearTimeout(timer)
+      reject(signal.reason)
+    }
+    if (signal.aborted) return stop()
+    signal.addEventListener('abort', stop, { once: true })
+  })
+
 export function createOnlineLabSession(deps: OnlineLabDeps): OnlineLabSession {
   let state: OnlineLabState = {
     phase: 'idle',
+    preparing: false,
     room: null,
     info: null,
     isHost: false,
@@ -175,6 +219,7 @@ export function createOnlineLabSession(deps: OnlineLabDeps): OnlineLabSession {
     }
     set({
       phase,
+      preparing: false,
       room: null,
       info: null,
       isHost: false,
@@ -341,20 +386,38 @@ export function createOnlineLabSession(deps: OnlineLabDeps): OnlineLabSession {
         request = { projectId: project.id, idempotencyKey: `sala-${crypto.randomUUID()}` }
         pendingCreate = request
       }
-      let room: { roomId: string; generation: number }
-      try {
-        room = await deps.online.createRoom({
-          projectId: request.projectId,
-          idempotencyKey: request.idempotencyKey,
-          signal: controller.signal,
-        })
-        if (pendingCreate === request) pendingCreate = null
-      } catch (error) {
-        if (controller.signal.aborted) return
-        set({ phase: 'failed', room: null, problem: { code: codeOf(error) } })
-        return
+      let room: { roomId: string; generation: number } | null = null
+      // Mundo 3D: o servidor pode pedir para repetir a MESMA criação enquanto prepara o mapa do
+      // mundo; a espera inteira tem teto e para quando a pessoa sai.
+      let waited = 0
+      for (;;) {
+        try {
+          room = await deps.online.createRoom({
+            projectId: request.projectId,
+            idempotencyKey: request.idempotencyKey,
+            signal: controller.signal,
+          })
+          if (pendingCreate === request) pendingCreate = null
+          break
+        } catch (error) {
+          if (controller.signal.aborted) return
+          const retry = retryAfterOf(error)
+          if (retry !== null && waited + retry <= ONLINE_PREPARING_LIMIT_MS) {
+            waited += retry
+            set({ phase: 'opening', preparing: true, problem: null })
+            try {
+              await pause(retry, controller.signal)
+            } catch {
+              return
+            }
+            continue
+          }
+          set({ phase: 'failed', preparing: false, room: null, problem: { code: codeOf(error) } })
+          return
+        }
       }
-      if (controller.signal.aborted) return
+      if (controller.signal.aborted || !room) return
+      set({ preparing: false })
       await enter(room)
     },
     async join(code: string) {

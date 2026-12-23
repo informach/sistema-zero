@@ -7,9 +7,33 @@ import { sessionFetch } from './session-fetch'
  * upgrade vai direto para o host do navegador (`multiplayer-client`), nunca para o jogo.
  */
 export class MultiplayerOnlineError extends Error {
-  constructor(readonly code: string) {
+  /** O servidor ainda prepara o mapa do Mundo 3D: o Estúdio repete a MESMA criação depois. */
+  readonly retryAfterMs?: number
+  /** Por que o mundo do Mundo 3D foi recusado (a tela escolhe a frase). */
+  readonly hint?: string
+  constructor(
+    readonly code: string,
+    extra: { readonly retryAfterMs?: number; readonly hint?: string } = {},
+  ) {
     super(code)
     this.name = 'MultiplayerOnlineError'
+    if (extra.retryAfterMs !== undefined) this.retryAfterMs = extra.retryAfterMs
+    if (extra.hint !== undefined) this.hint = extra.hint
+  }
+}
+
+/** O prazo de repetir e a dica do mundo, só nas formas que o serviço de salas manda. */
+export function refusalExtra(error: Record<string, unknown>): {
+  retryAfterMs?: number
+  hint?: string
+} {
+  const retry = error.retryAfterMs
+  const hint = error.hint
+  return {
+    ...(typeof retry === 'number' && Number.isInteger(retry) && retry > 0 && retry <= 60_000
+      ? { retryAfterMs: retry }
+      : {}),
+    ...(hint === 'world-pending' || hint === 'world' || hint === 'page' ? { hint } : {}),
   }
 }
 
@@ -26,11 +50,9 @@ export function createMultiplayerOnlineAdapter(
     const response = await request(path, { ...init, signal, cache: 'no-store' })
     const body: unknown = await response.json().catch(() => null)
     if (!response.ok) {
-      const code =
-        record(body) && record(body.error) && text(body.error.code)
-          ? body.error.code
-          : `HTTP_${response.status}`
-      throw new MultiplayerOnlineError(code)
+      const error = record(body) && record(body.error) ? body.error : null
+      const code = error && text(error.code) ? error.code : `HTTP_${response.status}`
+      throw new MultiplayerOnlineError(code, error ? refusalExtra(error) : {})
     }
     return body
   }
@@ -87,7 +109,13 @@ export function createMultiplayerOnlineAdapter(
     async artifact({ roomId, signal }) {
       const body = await call(room(roomId, 'jogo'), { method: 'GET' }, signal)
       if (!record(body)) throw new MultiplayerOnlineError('UPSTREAM_INCOMPATIBLE')
-      return { project: body.project, rules: body.rules, declarationRules: body.declarationRules }
+      return {
+        project: body.project,
+        rules: body.rules,
+        declarationRules: body.declarationRules,
+        // Mundo 3D: o mapa publicado da sala (a tela confere o próprio mundo contra ele).
+        ...(body.engineData === undefined ? {} : { engineData: body.engineData }),
+      }
     },
     async close({ roomId, generation, signal }) {
       await call(room(roomId, 'fim'), json({ generation }), signal)

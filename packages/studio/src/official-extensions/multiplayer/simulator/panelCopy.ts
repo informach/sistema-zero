@@ -112,6 +112,7 @@ const ptBR = {
   'online.code': 'Código da sala',
   'online.codeHint': 'Passe este código para quem vai jogar.',
   'online.opening': 'Abrindo a sala online…',
+  'online.preparing': 'Preparando o mundo da partida… Isso pode levar até um minuto.',
   'online.reconnecting': 'A conexão caiu. Voltando para a sala…',
   'online.playing': 'Jogando online',
   'online.lobby': 'Na sala: {n} de 4. Prontos: {ready}. Quem abriu a sala começa a partida.',
@@ -158,6 +159,12 @@ const ptBR = {
   'online.problem.failed': 'A sala online parou. Seu projeto foi preservado.',
   'online.problem.document': 'O jogo da sala não abriu neste editor. Seu projeto foi preservado.',
   'online.problem.engine': 'Este motor ainda não abre a sala online.',
+  'online.problem.world-pending':
+    'O mundo do projeto não terminou de se montar antes de a partida começar. O mundo precisa ficar pronto antes dos comandos da partida, e esses comandos ficam no arquivo principal (script.js). Seu projeto foi preservado.',
+  'online.problem.world':
+    'O servidor não conseguiu montar o mundo do projeto para conferir o mapa da partida. Tente de novo daqui a pouco. Seu projeto foi preservado.',
+  'online.problem.page':
+    'Este projeto tem código na página (index.html), que ainda não abre a sala online neste motor. Seu projeto foi preservado.',
   'online.problem.python-runtime':
     'O ambiente Python deste projeto ainda não abre a sala online. Seu projeto foi preservado.',
   'online.problem.loading': 'O editor ainda está carregando. Tente de novo em alguns segundos.',
@@ -312,6 +319,7 @@ const en: Record<SimulatorCopyKey, string> = {
   'online.code': 'Room code',
   'online.codeHint': 'Give this code to the players.',
   'online.opening': 'Opening the online room…',
+  'online.preparing': 'Preparing the match world… This can take up to a minute.',
   'online.reconnecting': 'The connection dropped. Getting back to the room…',
   'online.playing': 'Playing online',
   'online.lobby':
@@ -361,6 +369,12 @@ const en: Record<SimulatorCopyKey, string> = {
   'online.problem.failed': 'The online room stopped. Your project was kept.',
   'online.problem.document': 'The room game did not open in this editor. Your project was kept.',
   'online.problem.engine': 'This engine does not open the online room yet.',
+  'online.problem.world-pending':
+    'The project world did not finish building before the match started. The world must be ready before the match commands, and those commands belong in the main file (script.js). Your project was kept.',
+  'online.problem.world':
+    'The server could not build the project world to check the match map. Try again in a little while. Your project was kept.',
+  'online.problem.page':
+    'This project has code in the page (index.html), which does not open the online room in this engine yet. Your project was kept.',
   'online.problem.python-runtime':
     'The Python environment of this project does not open the online room yet. Your project was kept.',
   'online.problem.loading': 'The editor is still loading. Try again in a few seconds.',

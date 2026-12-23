@@ -8,7 +8,11 @@ import { createContext, useContext } from 'react'
  * host e no `multiplayer-client`, e nada disso vai para o documento do projeto.
  */
 export interface StudioMultiplayerOnline {
-  /** Cria a sala do projeto salvo (a cópia guardada na conta de quem pede). */
+  /**
+   * Cria a sala do projeto salvo (a cópia guardada na conta de quem pede). A recusa pode trazer
+   * `retryAfterMs` (o servidor ainda prepara o mapa do Mundo 3D: repita a MESMA criação depois) e
+   * `hint` (`world-pending`, `world` ou `page`: por que o mundo foi recusado).
+   */
   createRoom(input: {
     readonly projectId: string
     /**
@@ -24,11 +28,16 @@ export interface StudioMultiplayerOnline {
     readonly generation: number
     readonly signal: AbortSignal
   }): Promise<HostAdmission>
-  /** O jogo da sala: o projeto conferido e as regras do servidor. */
-  artifact(input: {
-    readonly roomId: string
-    readonly signal: AbortSignal
-  }): Promise<{ project: unknown; rules: unknown; declarationRules: unknown }>
+  /**
+   * O jogo da sala: o projeto conferido e as regras do servidor, e os dados do motor fora das
+   * regras (no Mundo 3D, o mapa publicado que a tela confere contra o próprio mundo).
+   */
+  artifact(input: { readonly roomId: string; readonly signal: AbortSignal }): Promise<{
+    project: unknown
+    rules: unknown
+    declarationRules: unknown
+    engineData?: unknown
+  }>
   /** Quem hospeda encerra a sala. */
   close(input: {
     readonly roomId: string
