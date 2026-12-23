@@ -32,6 +32,12 @@ import {
   parseSchoolWallReviewView,
   SchoolClassRankingStaffViewSchema,
 } from '@sistemazero/core/institutions'
+import {
+  type SchoolClassGameRooms,
+  SchoolClassGameRoomsSchema,
+  type SchoolUnitGameRooms,
+  SchoolUnitGameRoomsSchema,
+} from '@sistemazero/core/multiplayer/school-rooms'
 import { cache } from 'react'
 import { shell } from './shell-context'
 import { schoolPath } from './space-bff'
@@ -225,6 +231,28 @@ export const readClassRanking = cache((institutionId: string, classId: string) =
     institutionId,
     `/classes/${seg(classId)}/ranking`,
     (body) => SchoolClassRankingStaffViewSchema.safeParse(body).success,
+  ),
+)
+
+/**
+ * Multiplayer na escola (23/12/2026): a aba "Salas de jogo" da turma (o combinado, as salas abertas
+ * e o registro de hoje). O professor só nas turmas dele, a coordenação em todas; a gestão recebe
+ * 403 (ela vê só a Visão da unidade). Conferida pelo contrato do Core; torta, 502.
+ */
+export const readClassGameRooms = cache((institutionId: string, classId: string) =>
+  readSpace<SchoolClassGameRooms>(
+    institutionId,
+    `/classes/${seg(classId)}/game-rooms`,
+    (body) => SchoolClassGameRoomsSchema.safeParse(body).success,
+  ),
+)
+
+/** O cartão "Salas de jogo agora" da Visão da unidade (gestão e coordenação). */
+export const readUnitGameRooms = cache((institutionId: string) =>
+  readSpace<SchoolUnitGameRooms>(
+    institutionId,
+    '/game-rooms',
+    (body) => SchoolUnitGameRoomsSchema.safeParse(body).success,
   ),
 )
 

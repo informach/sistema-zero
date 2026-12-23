@@ -1,8 +1,10 @@
 import { rankingMonthName } from '@sistemazero/core/age-bands'
 import type { SchoolClassRankingStaffView, SchoolClassView } from '@sistemazero/core/institutions'
+import type { SchoolClassGameRooms } from '@sistemazero/core/multiplayer/school-rooms'
 import { plural } from '@/lib/escola-format'
 import { Chip, ErrorCard, IconList, Tip } from '../escola-ui'
 import { ClassRankingSwitch } from './turma-ranking-switch'
+import { GameRoomsSwitch } from './turma-salas-de-jogo-actions'
 
 /**
  * Trilhas por faixa (U3, prancha GE-Turma): a aba Combinados da turma. O ranking da turma nos
@@ -19,10 +21,16 @@ function monthTitle(monthKey: string): string {
 export function CombinadosTab({
   klass,
   ranking,
+  gameRooms,
 }: {
   klass: SchoolClassView
   /** `null` quando a leitura do ranking não deu certo agora. */
   ranking: SchoolClassRankingStaffView | null
+  /**
+   * Multiplayer na escola: as salas de jogo da turma (o combinado). Ausente para quem não cuida das
+   * salas (a gestão); `null` quando a leitura não veio agora.
+   */
+  gameRooms?: SchoolClassGameRooms | null
 }) {
   const on = ranking?.enabled === true
   return (
@@ -43,6 +51,16 @@ export function CombinadosTab({
             </Tip>
           ) : null}
         </section>
+        {gameRooms === undefined ? null : (
+          <section className="escola-card" aria-labelledby="salas-de-jogo-turma">
+            <h2 id="salas-de-jogo-turma">Salas de jogo da turma</h2>
+            {gameRooms === null ? (
+              <p className="escola-sub">As salas de jogo da turma não carregaram agora.</p>
+            ) : (
+              <GameRoomsSwitch classId={klass.id} enabled={gameRooms.enabled} />
+            )}
+          </section>
+        )}
         {klass.rankingEnabled && ranking === null ? (
           <ErrorCard title="O ranking da turma não abriu agora." />
         ) : null}

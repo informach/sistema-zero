@@ -4,6 +4,7 @@ import {
   SCHOOL_WALL_REASON_MAX,
   type SchoolStaffRole,
 } from '@sistemazero/core/institutions'
+import { SchoolRoomActionReasonSchema } from '@sistemazero/core/multiplayer/school-rooms'
 import { GuidePlanningSchema } from '@sistemazero/core/pedagogical-planning'
 import {
   errorResponse,
@@ -30,6 +31,8 @@ const GESTAO: readonly SchoolStaffRole[] = ['gestao']
 const ORGANIZAR: readonly SchoolStaffRole[] = ['gestao', 'coordenacao']
 /** Quem dá aula (A3): o professor (só nas turmas dele, o serviço confere), a gestão e a coordenação. */
 const EQUIPE: readonly SchoolStaffRole[] = ['gestao', 'coordenacao', 'professor']
+/** Multiplayer na escola: quem cuida das salas de jogo da turma (a gestão só vê a unidade). */
+const SALAS_DE_JOGO: readonly SchoolStaffRole[] = ['coordenacao', 'professor']
 
 export interface SpaceRoute {
   method: Method
@@ -84,6 +87,23 @@ const optionalFlag = (key: string) => (raw: Body) => {
   const value = raw[key]
   if (value === undefined) return undefined
   return typeof value === 'boolean' ? value : null
+}
+
+/**
+ * Multiplayer na escola: o motivo de encerrar e de tirar, pela régua do Core (as três opções; "Outro
+ * motivo" com o texto de até 200 caracteres). Sem motivo: corpo inválido (400).
+ */
+function gameRoomReason(raw: unknown): Body | null {
+  if (!isRecord(raw)) return null
+  // Só os dois campos da régua vão adiante (o resto do corpo é jogado fora, como nas outras rotas).
+  const parsed = SchoolRoomActionReasonSchema.safeParse({
+    reason: raw.reason,
+    ...(raw.text === undefined ? {} : { text: raw.text }),
+  })
+  if (!parsed.success) return null
+  return parsed.data.text === null
+    ? { reason: parsed.data.reason }
+    : { reason: parsed.data.reason, text: parsed.data.text }
 }
 
 /** A lista de matrículas (até 40, a turma cheia), em minúsculas. */
@@ -267,6 +287,31 @@ export const SPACE_ROUTES: readonly SpaceRoute[] = [
     roles: EQUIPE,
     body: (raw) =>
       pick(raw, { enabled: (b) => (typeof b.enabled === 'boolean' ? b.enabled : null) }),
+  },
+  // Multiplayer na escola (23/12/2026): o combinado "Os alunos jogam juntos online", encerrar a sala
+  // e tirar o aluno (motivo obrigatório; "Outro motivo" com o texto). O professor só nas turmas dele
+  // e a coordenação; a gestão não age (o serviço das escolas confere de novo).
+  {
+    method: 'PUT',
+    pattern: ['turmas', ':id', 'salas-de-jogo'],
+    upstream: ({ id }) => `/classes/${id}/game-rooms/switch`,
+    roles: SALAS_DE_JOGO,
+    body: (raw) =>
+      pick(raw, { enabled: (b) => (typeof b.enabled === 'boolean' ? b.enabled : null) }),
+  },
+  {
+    method: 'POST',
+    pattern: ['turmas', ':id', 'salas-de-jogo', ':sala', 'encerrar'],
+    upstream: ({ id, sala }) => `/classes/${id}/game-rooms/${sala}/close`,
+    roles: SALAS_DE_JOGO,
+    body: gameRoomReason,
+  },
+  {
+    method: 'POST',
+    pattern: ['turmas', ':id', 'salas-de-jogo', ':sala', 'alunos', ':aluno', 'tirar'],
+    upstream: ({ id, sala, aluno }) => `/classes/${id}/game-rooms/${sala}/players/${aluno}/remove`,
+    roles: SALAS_DE_JOGO,
+    body: gameRoomReason,
   },
   {
     method: 'POST',

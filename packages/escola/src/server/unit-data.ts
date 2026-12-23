@@ -12,6 +12,7 @@ import {
   readPeople,
   readStudents,
   readUnit,
+  readUnitGameRooms,
 } from './school-reads'
 
 /**
@@ -30,7 +31,7 @@ export async function loadUnitData(
   const school = unit.data.school
   const yearId = school.activeYear?.id
   const gestao = link.role === 'gestao'
-  const [classes, students, activities, people, devices, implantation, contract, charges] =
+  const [classes, students, activities, people, devices, implantation, contract, charges, rooms] =
     await Promise.all([
       readClasses(id, yearId),
       readStudents(id, undefined, undefined, undefined, 1),
@@ -40,6 +41,8 @@ export async function loadUnitData(
       readImplantation(id),
       gestao ? readContract(id) : Promise.resolve(null),
       gestao ? readCharges(id) : Promise.resolve(null),
+      // Multiplayer na escola: o cartão "Salas de jogo agora" (gestão e coordenação).
+      readUnitGameRooms(id),
     ])
   return {
     status: school.institution.status,
@@ -57,6 +60,7 @@ export async function loadUnitData(
       people: people.ok ? people.data.people : null,
       devices: devices.ok ? devices.data.devices : null,
       implantation: implantation.ok ? implantation.data : null,
+      gameRooms: rooms.ok ? rooms.data : null,
       ...(gestao
         ? {
             contract: contract?.ok ? contract.data.contract : null,
