@@ -1,12 +1,22 @@
 # Educação financeira · Faísca · produção em flat 2D
 
-Doze clipes em seis aulas, animados no EdiSVG e montados no EdiAula, seguindo o contrato de [STORYBOARD-EDISVG.md](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md) e a [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). A primeira aula já tem um pacote editável com voz e efeitos. As durações dos storyboards são estimativas.
+Doze clipes em seis aulas, animados no EdiSVG e montados no EdiAula, seguindo o contrato de [STORYBOARD-EDISVG.md](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md) e a [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). As duas primeiras aulas já têm pacotes editáveis com voz e efeitos. As durações dos storyboards são estimativas.
 
 ## Aula 1 · O dinheiro nas trocas
 
 [Abrir o pacote editável no acervo privado](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/olitef-faisca-fundamentos/olitef-faisca-fundamentos-aula-1-2026-12-23T10-54-59-460Z-1b74bd.zip) · [Notas de câmera](aula-01.camera.json) · [Receitas de animação](../../../../../art/aulas/receitas/olitef-faisca-fundamentos/)
 
 O MP4 de validação reúne os dois clipes em 1920 × 1080 a 30 fps. A primeira parte tem 2.320 quadros e a segunda, 2.961. Para separar, corte antes do quadro de índice 2.320, em 01:17,333. Há 45 quadros de margem em cada extremidade de cada clipe. A prática abre depois da segunda parte. O inventário de artes abaixo registra o planejamento inicial. Para produzir de novo, siga as receitas e o [guia do Estúdio](../../../../../scripts/cursos/estudio/README.md).
+
+## Aula 2 · Escolhas que cabem
+
+[Abrir o pacote editável no acervo privado](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/olitef-faisca-fundamentos/olitef-faisca-fundamentos-aula-2-2026-12-23T11-18-49-935Z-e2cc3e.zip) · [Notas de câmera](aula-02.camera.json) · [Receitas de animação](../../../../../art/aulas/receitas/olitef-faisca-fundamentos/)
+
+Em **O que ajuda agora?**, a criança escolhe entre lápis e bola para terminar uma casa e depois para jogar. Em **O que saiu e o que ficou**, compara as sobras de duas compras. Comece cada compra com cinco fichas. A foto mostra as duas que sobraram depois do lápis. Deixe a criança descobrir a outra sobra no Faça você.
+
+O MP4 de revisão tem 5.440 quadros em 1920 × 1080 a 30 fps. Para separar as partes, corte em **01:30,233**, após os primeiros 2.707 quadros. A segunda parte tem 2.733 quadros. Os dois clipes incluem 45 quadros de margem em cada ponta. Preserve as três pausas de resposta e a volta ao desenho no fim da segunda parte.
+
+Para conferir a prática, abra `/faca-voce?manifesto=educacao-financeira/2` na prévia local do Kids. O [teste da aula](../../../../../packages/community-kids/e2e-scenes/faisca-escolhas.spec.ts) verifica os dois momentos em três larguras de tela.
 
 ## Arquivos de produção
 

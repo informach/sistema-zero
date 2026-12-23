@@ -10,6 +10,9 @@ import sharp from 'sharp'
 
 const raiz = resolve(import.meta.dir, '../../..')
 const ARTES: { svg: string; nome: string; altura: number; rosto?: string; costas?: true }[] = [
+  // Educação Financeira 2 da Faísca. O jogo reusa o desenho e o gol da animação.
+  { svg: 'art/aulas/estudio/faisca-fin-casa.svg', nome: 'fin-casa', altura: 360 },
+  { svg: 'art/aulas/estudio/faisca-fin-gol.svg', nome: 'fin-gol', altura: 360 },
   // Matemática 6 da Faísca (`a2-passos.tsx`): a Debinha que pula nas pedras do rio.
   {
     svg: 'art/aulas/estudio/faisca-mat-rio-debinha.svg',

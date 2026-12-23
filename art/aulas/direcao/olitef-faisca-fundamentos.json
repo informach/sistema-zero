@@ -538,7 +538,7 @@
     {
       "clipe": "olitef-faisca-fundamentos-a02-p01",
       "aula": 2,
-      "duracaoEstimadaS": 56,
+      "duracaoEstimadaS": 95,
       "elenco": ["helena", "debinha-crianca", "dede-crianca", "zappy"],
       "cenario": "mesa-desenho",
       "objetos": [
@@ -552,18 +552,28 @@
       ],
       "planos": [
         {
-          "ancora": "Debinha está desenhando uma casa",
+          "ancora": "Oi! Você pode ajudar a Debinha?",
+          "plano": "medio-da-professora",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Ela está desenhando uma casa",
           "plano": "conjunto",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Ela tem três fichas",
+          "ancora": "a ponta do lápis quebrou",
           "plano": "detalhe",
-          "alvo": "fichas",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Na loja tem um lápis por três fichas",
+          "ancora": "A Debinha tem cinco fichas",
+          "plano": "proximo",
+          "alvo": "carteira",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Na loja tem um lápis",
           "plano": "comparacao",
           "transicao": "corte"
         },
@@ -573,53 +583,71 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Ué, com a bola eu não consigo desenhar!",
+          "ancora": "Com o lápis novo",
           "plano": "detalhe",
+          "alvo": "telhado",
           "transicao": "continuidade"
         },
         {
-          "ancora": "No outro dia, Debinha volta à loja",
+          "ancora": "Ué, com a bola eu não consigo desenhar!",
           "plano": "conjunto",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Repare: o que ela quer fazer mudou",
+          "ancora": "E agora, o que você escolheria pra chutar a gol? Aponte pra sua escolha.",
+          "plano": "comparacao",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "A bola! Lá vai o chute",
+          "plano": "conjunto",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Pra desenhar, o lápis",
           "plano": "comparacao",
           "transicao": "corte"
         }
       ],
       "eventos": [
         {
-          "ancora": "Debinha está desenhando uma casa",
-          "alvo": "folha-casa",
-          "mecanismo": "troca de estado",
-          "detalhe": "Mesa com a folha: casa sem telhado. Debinha desenha; a ponta do lápis quebra com um estalo."
-        },
-        {
-          "ancora": "Debinha está desenhando uma casa",
+          "ancora": "Oi! Você pode ajudar a Debinha?",
           "alvo": "helena",
           "pose": "apresentar"
         },
         {
-          "ancora": "Ela tem três fichas",
+          "ancora": "Ela está desenhando uma casa",
+          "alvo": "folha-casa",
+          "mecanismo": "aparecer",
+          "detalhe": "Debinha diante da folha com a casa sem telhado."
+        },
+        {
+          "ancora": "a ponta do lápis quebrou",
+          "alvo": "lapis-quebrado",
+          "mecanismo": "troca de estado",
+          "detalhe": "A ponta se solta com um estalo."
+        },
+        {
+          "ancora": "A Debinha tem cinco fichas",
           "alvo": "fichas",
           "mecanismo": "aparecer",
-          "detalhe": "As três fichas de Debinha aparecem ao lado da folha."
+          "detalhe": "Cinco fichas na carteira."
         },
         {
-          "ancora": "Na loja tem um lápis por três fichas",
+          "ancora": "Na loja tem um lápis",
           "alvo": "balcao-lugares",
-          "mecanismo": "comparar lado a lado",
-          "detalhe": "Corte para o balcão: lápis e bola lado a lado, cada um com três contornos de ficha embaixo."
+          "mecanismo": "contar",
+          "detalhe": "Lápis e bola com três lugares cada. Um destaque para cada lugar na contagem.",
+          "manterOrigemVisivel": true
         },
         {
-          "ancora": "Então não dá para levar os dois",
+          "ancora": "São seis lugares",
           "alvo": "fichas",
           "mecanismo": "comparar lado a lado",
-          "detalhe": "As três fichas de Debinha vão até os contornos e só cobrem os de um item; os três do outro item ficam vazios."
+          "detalhe": "Alinhar as cinco fichas acima dos seis lugares sem fazer compra. Evidenciar a falta de uma ficha."
         },
         {
-          "ancora": "O que ajuda Debinha a terminar a casa agora?",
+          "ancora": "Pra terminar o desenho, o que ajuda agora? O lápis ou a bola? Aponte com o dedo.",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3,
@@ -633,15 +661,22 @@
         },
         {
           "ancora": "É o lápis!",
+          "alvo": "fichas",
+          "mecanismo": "mover",
+          "detalhe": "Levar três fichas ao lápis. Duas ficam com Debinha.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "Com o lápis novo",
           "alvo": "folha-casa",
           "mecanismo": "contorno progressivo",
-          "detalhe": "As três fichas vão para o balcão e o lápis para Debinha; um contorno progressivo traça o telhado da casa."
+          "detalhe": "A ponta acompanha o telhado até a cumeeira e desce pelo outro lado."
         },
         {
           "ancora": "Ué, com a bola eu não consigo desenhar!",
           "alvo": "meme-bola-sem-traco",
           "mecanismo": "trajeto",
-          "detalhe": "Quadro de humor de 2 s: o Zappy empurra a bola por cima de um papel em branco nenhum traço aparece e ele fala.",
+          "detalhe": "A bola rola no papel e não deixa traço.",
           "manterOrigemVisivel": true
         },
         {
@@ -650,23 +685,13 @@
           "pose": "falando"
         },
         {
-          "ancora": "Ué, com a bola eu não consigo desenhar!",
-          "alvo": "helena",
-          "pose": "apresentar"
-        },
-        {
-          "ancora": "No outro dia, Debinha volta à loja",
+          "ancora": "Agora a Debinha quer brincar",
           "alvo": "quintal",
           "mecanismo": "aparecer",
-          "detalhe": "Íris para o quintal: Dedé espera com os braços abertos; Debinha chega com três fichas novas."
+          "detalhe": "Dedé e Debinha no quintal diante do gol."
         },
         {
-          "ancora": "Repare: o que ela quer fazer mudou",
-          "alvo": "helena",
-          "pose": "apontar-d"
-        },
-        {
-          "ancora": "E agora, o que ajuda mais, o lápis ou a bola?",
+          "ancora": "E agora, o que você escolheria pra chutar a gol? Aponte pra sua escolha.",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3,
@@ -677,9 +702,22 @@
             "revelar": false,
             "somDeResposta": false
           }
+        },
+        {
+          "ancora": "A bola! Lá vai o chute",
+          "alvo": "bola",
+          "mecanismo": "trajeto",
+          "detalhe": "A bola entra na rede.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "Pra desenhar, o lápis",
+          "alvo": "quintal",
+          "mecanismo": "comparar lado a lado",
+          "detalhe": "Retomar a casa e o gol com os respectivos objetos."
         }
       ],
-      "terminaEm": "Lápis e bola lado a lado no balcão, Debinha com três fichas e Dedé esperando no quintal, sem nenhuma escolha feita.",
+      "terminaEm": "Lápis e casa de um lado, bola e gol do outro.",
       "titulo": "O que ajuda agora?",
       "origem": "docs/aulas-interativas/faisca/educacao-financeira/producao-flat2d/cenas.json",
       "direcao": "Exibir bola e lápis na mesma escala visual. Evitar brilho, gesto ou som que favoreça uma escolha.",
@@ -688,7 +726,7 @@
     {
       "clipe": "olitef-faisca-fundamentos-a02-p02",
       "aula": 2,
-      "duracaoEstimadaS": 56,
+      "duracaoEstimadaS": 103,
       "elenco": ["helena", "debinha-crianca"],
       "cenario": "loja-brincadeira",
       "objetos": [
@@ -699,82 +737,100 @@
         "foto-moldura",
         "interrogacao",
         "icone-mao-cima",
-        "icone-mao-baixo"
+        "icone-mao-baixo",
+        "folha-casa",
+        "bola"
       ],
       "planos": [
         {
-          "ancora": "A Debinha precisou escolher",
+          "ancora": "A Debinha escolheu o lápis",
           "plano": "conjunto",
           "transicao": "continuidade"
         },
         {
-          "ancora": "o picolé custa duas fichas",
-          "plano": "detalhe",
-          "alvo": "picolé",
-          "transicao": "continuidade"
-        },
-        {
-          "ancora": "Repare: da outra vez ela usou três",
+          "ancora": "A Debinha tinha cinco fichas",
           "plano": "comparacao",
           "transicao": "corte"
         },
         {
-          "ancora": "Mão para cima é mais",
+          "ancora": "Uma, duas!",
+          "plano": "detalhe",
+          "alvo": "carteira",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Agora começa outra rodada",
+          "plano": "conjunto",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Eu quero um picolé!",
           "plano": "medio-da-professora",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Mostre com a mão!",
+          "ancora": "O lápis custou três",
           "plano": "comparacao",
           "transicao": "corte"
+        },
+        {
+          "ancora": "Pra cima se você acha",
+          "plano": "medio-da-professora",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Agora é a sua vez!",
+          "plano": "conjunto",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Depois, na lojinha",
+          "plano": "comparacao",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Vamos começar pelo desenho?",
+          "plano": "medio-da-professora",
+          "transicao": "continuidade"
         }
       ],
       "eventos": [
         {
-          "ancora": "A Debinha precisou escolher",
+          "ancora": "A Debinha escolheu o lápis",
           "alvo": "retomada",
           "mecanismo": "aparecer",
-          "detalhe": "Mostrar o lápis e a bola ao lado da carteira fechada."
+          "detalhe": "Reapresentar as duas escolhas com a casa e o gol."
         },
         {
-          "ancora": "A Debinha precisou escolher",
+          "ancora": "A Debinha escolheu o lápis",
           "alvo": "helena",
           "pose": "apresentar"
         },
         {
-          "ancora": "Para comprar o lápis",
-          "alvo": "carteira",
-          "mecanismo": "aparecer",
-          "detalhe": "O último estado da aula 1: carteira com duas fichas e balcão com três."
-        },
-        {
-          "ancora": "Para comprar o lápis",
-          "alvo": "helena",
-          "pose": "apresentar"
-        },
-        {
-          "ancora": "Vou guardar uma foto dessa carteira",
-          "alvo": "foto-moldura",
-          "mecanismo": "copiar",
-          "detalhe": "A carteira com duas fichas encolhe para uma moldura de foto no canto superior esquerdo, onde fica até o fim do clipe.",
+          "ancora": "A Debinha tinha cinco fichas",
+          "alvo": "fichas",
+          "mecanismo": "mover",
+          "detalhe": "Mostrar cinco fichas e mover três para pagar o lápis.",
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "Vou guardar uma foto dessa carteira",
-          "alvo": "helena",
-          "pose": "apontar-e"
+          "ancora": "Uma, duas!",
+          "alvo": "foto-moldura",
+          "mecanismo": "copiar",
+          "detalhe": "Contar as duas restantes e conservar a imagem em uma moldura.",
+          "manterOrigemVisivel": true
         },
         {
-          "ancora": "Hoje Debinha começa de novo com cinco fichas",
+          "ancora": "Agora começa outra rodada",
           "alvo": "carteira",
           "mecanismo": "aparecer",
-          "detalhe": "Carteira nova com cinco fichas; o picolé no balcão."
+          "detalhe": "Carteira nova com cinco fichas e a foto anterior."
         },
         {
           "ancora": "Eu quero um picolé!",
           "alvo": "debinha-crianca",
           "mecanismo": "troca de estado",
-          "detalhe": "Debinha fala, olhando o picolé no balcão."
+          "detalhe": "Debinha fala e aparece o picolé."
         },
         {
           "ancora": "Eu quero um picolé!",
@@ -782,57 +838,25 @@
           "pose": "falando"
         },
         {
-          "ancora": "o picolé custa duas fichas",
-          "alvo": "picole",
-          "mecanismo": "aparecer",
-          "detalhe": "Dois contornos de ficha ao lado do picolé."
+          "ancora": "O lápis custou três",
+          "alvo": "balcao-lugares",
+          "mecanismo": "comparar lado a lado",
+          "detalhe": "Três lugares para o lápis e dois para o picolé."
         },
         {
-          "ancora": "Repare: da outra vez ela usou três",
+          "ancora": "Depois de pagar o picolé",
           "alvo": "foto-moldura",
           "mecanismo": "comparar lado a lado",
-          "detalhe": "Ao lado da foto, três contornos de ficha (o que saiu da outra vez); ao lado da carteira de hoje, os dois contornos do picolé. Nenhuma ficha se move."
+          "detalhe": "Exibir a foto do saldo e a carteira nova com o preço do picolé."
         },
         {
-          "ancora": "Repare: da outra vez ela usou três",
-          "alvo": "helena",
-          "pose": "apontar-d"
-        },
-        {
-          "ancora": "Então, o que você acha",
-          "alvo": "interrogacao",
-          "mecanismo": "aparecer",
-          "detalhe": "Foto e carteira de hoje lado a lado; um ponto de interrogação aparece sobre a carteira de hoje."
-        },
-        {
-          "ancora": "Então, o que você acha",
-          "alvo": "helena",
-          "pose": "pensar"
-        },
-        {
-          "ancora": "Mão para cima é mais",
+          "ancora": "Pra cima se você acha",
           "alvo": "icone-mao-cima",
           "mecanismo": "aparecer",
-          "detalhe": "Ícone de mão para cima ao lado de Helena."
+          "detalhe": "Mostrar os dois gestos na ordem da fala."
         },
         {
-          "ancora": "Mão para cima é mais",
-          "alvo": "helena",
-          "pose": "maos-ao-alto"
-        },
-        {
-          "ancora": "mão para baixo é menos",
-          "alvo": "icone-mao-baixo",
-          "mecanismo": "aparecer",
-          "detalhe": "Ícone de mão para baixo ao lado do primeiro."
-        },
-        {
-          "ancora": "mão para baixo é menos",
-          "alvo": "helena",
-          "pose": "repouso"
-        },
-        {
-          "ancora": "Mostre com a mão!",
+          "ancora": "Pra baixo se acha que vai sobrar menos.",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3,
@@ -845,21 +869,44 @@
           }
         },
         {
-          "ancora": "Guarde a sua ideia",
-          "alvo": "interrogacao",
-          "mecanismo": "lugar vazio pulsando",
-          "detalhe": "Nada muda; o ponto de interrogação pulsa uma vez."
+          "ancora": "Agora é a sua vez!",
+          "alvo": "folha-casa",
+          "mecanismo": "aparecer",
+          "detalhe": "Mostrar a casa sem telhado e depois o gol, com as duas escolhas."
         },
         {
-          "ancora": "Guarde a sua ideia",
+          "ancora": "Agora é a sua vez!",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Depois, na lojinha",
+          "alvo": "picole",
+          "mecanismo": "aparecer",
+          "detalhe": "Cinco fichas, picolé e duas vagas. A marca de certo aparece depois."
+        },
+        {
+          "ancora": "Vão aparecer duas carteiras",
+          "alvo": "carteira",
+          "mecanismo": "comparar lado a lado",
+          "detalhe": "Identificar cada uma pelo produto. Manter o resultado da segunda em aberto."
+        },
+        {
+          "ancora": "Vamos começar pelo desenho?",
+          "alvo": "folha-casa",
+          "mecanismo": "aparecer",
+          "detalhe": "Helena ao lado do primeiro desafio sem resposta marcada."
+        },
+        {
+          "ancora": "Vamos começar pelo desenho?",
           "alvo": "helena",
           "pose": "escuta"
         }
       ],
-      "terminaEm": "Foto da carteira com duas fichas ao lado da carteira de hoje com cinco fichas intactas e um ponto de interrogação; nenhuma ficha se move.",
+      "terminaEm": "Debinha, casa sem telhado e opções de lápis e bola ao lado da Helena.",
       "titulo": "O que saiu e o que ficou",
       "origem": "docs/aulas-interativas/faisca/educacao-financeira/producao-flat2d/cenas.json",
-      "direcao": "Fixar a fotografia como memória do estado anterior. Alterar só a carteira real e aproximar as duas para comparar.",
+      "direcao": "Retomar as cinco fichas da primeira compra. Distinguir preços de sobras e usar o lápis e o picolé para identificar as carteiras. Voltar ao desenho no convite final.",
       "locutor": "helena"
     },
     {

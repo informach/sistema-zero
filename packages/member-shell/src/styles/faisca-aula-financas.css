@@ -228,13 +228,19 @@
     height: 65px;
     object-fit: contain;
   }
-  .ef-blank {
-    width: 52px;
-    height: 58px;
-    transform: rotate(9deg);
-    border: 3px dashed #7b91ae;
-    background: white;
-    border-radius: 8px;
+  .ef-summary .ef-mission {
+    width: clamp(98px, 32cqw, 152px);
+    height: auto;
+  }
+  .ef-saldos .ef-label {
+    gap: 3px;
+  }
+  .ef-saldos .ef-label svg {
+    width: clamp(38px, 13cqw, 70px);
+    height: auto;
+  }
+  .ef-saldos .ef-minis svg {
+    width: clamp(24px, 9cqw, 46px);
   }
   .ef-choice > .ef-person,
   .ef-choice > .ef-picture,

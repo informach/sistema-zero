@@ -23,7 +23,7 @@ infantil={
 'Deslocar cada ficha da carteira até o balcão sem duplicá-la. Conferir as duas restantes e perguntar sobre o celular.',
 'Conferir as bolinhas que ficaram. Voltar ao lápis com cinco fichas e três lugares vazios para a primeira ação do jogo.',
 'Exibir bola e lápis na mesma escala visual. Evitar brilho, gesto ou som que favoreça uma escolha.',
-'Fixar a fotografia como memória do estado anterior. Alterar só a carteira real e aproximar as duas para comparar.',
+'Retomar as cinco fichas da primeira compra. Distinguir preços de sobras e usar o lápis e o picolé para identificar as carteiras. Voltar ao desenho no convite final.',
 'Girar as placas ao mesmo tempo. Preservar o produto em cada lado para que a diferença seja de preço.',
 'Ver de cima a trilha completa. Contar apenas chegadas e manter os destinos visíveis durante a escolha.',
 'Segurar a ficha nova acima da caixa. Preservar as duas anteriores à vista até a criança indicar o que fazer.',

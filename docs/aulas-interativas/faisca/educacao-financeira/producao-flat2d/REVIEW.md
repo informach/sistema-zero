@@ -97,9 +97,9 @@ Todas as correções abaixo já estão na fonte e nos derivados regenerados. Os 
 
 ### Aula 2 · Escolhas que cabem
 
-- **Clipe 1, O que ajuda agora?** A escolha não tinha restrição de dinheiro e a resposta vinha sem pausa. Agora Debinha tem três fichas e o lápis e a bola custam três cada; a criança aponta o que ajuda a terminar a casa (3 s), vê o telhado ficar pronto e, no outro dia, com o quintal e Dedé, a pergunta "o lápis ou a bola?" fica aberta.
-- **Clipe 2, O que saiu e o que ficou.** Deixou de repetir a aula 1: retoma com a foto da carteira e pede previsão por gesto de mão, sem mover nenhuma ficha.
-- **Faça você.** "Em qual rodada sobrou mais?" virou "Sobrou mais antes ou agora?", com as palavras dos botões da atividade (Antes, Agora); a dica de comparar passou a ser por pares, como no vídeo da aula 3.
+- **O que ajuda agora?** Debinha começa com cinco fichas. Lápis e bola custam três cada. Os seis lugares recebem cinco correspondências e sobra um lugar vazio. A criança escolhe pelo que deseja fazer. Para terminar a casa, usa o lápis. Para chutar a gol com o Dedé no dia seguinte, usa a bola. Em cada escolha, tem três segundos para apontar.
+- **O que saiu e o que ficou.** A segunda parte retoma a primeira compra. Uma foto guarda as duas fichas que sobraram depois de pagar o lápis. Em outra rodada, Debinha parte de cinco e quer um picolé de duas fichas. A criança tem três segundos para prever a sobra com o polegar. A conferência fica para a prática.
+- **Faça você.** A casa sem telhado e o gol aparecem na ordem do vídeo. A criança escolhe um objeto em cada cena. Na loja, move duas fichas e confirma na marca de certo. As duas carteiras aparecem sozinhas, identificadas pelo lápis e pelo picolé. A criança toca na que tem mais fichas. O teste de interface cobre escolhas, arraste, devolução, pagamento insuficiente ou em excesso, nova tentativa e conclusão.
 
 ### Aula 3 · Olhar preços e esperar
 

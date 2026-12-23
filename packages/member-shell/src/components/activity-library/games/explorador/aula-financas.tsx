@@ -33,7 +33,7 @@ function Pessoa({ dede = false, rosto = false }: { dede?: boolean; rosto?: boole
 function Icone({
   tipo,
 }: {
-  tipo: 'lapis' | 'picole' | 'loja' | 'cartao' | 'predio' | 'caixa' | 'papel' | 'celular'
+  tipo: 'lapis' | 'picole' | 'loja' | 'cartao' | 'predio' | 'caixa' | 'celular'
 }) {
   return (
     <svg
@@ -107,13 +107,6 @@ function Icone({
           <path d="M60 52v5" />
         </>
       )}
-      {tipo === 'papel' && (
-        <>
-          <rect x="19" y="9" width="82" height="92" rx="10" fill="white" />
-          <circle cx="76" cy="34" r="12" fill="#ffce49" />
-          <path d="m27 80 21-36 18 27 11-11 16 20Z" fill="#54d1a3" />
-        </>
-      )}
       {tipo === 'celular' && (
         <>
           <rect x="30" y="4" width="60" height="102" rx="10" fill="#459aea" />
@@ -142,7 +135,7 @@ function Fichas({ n }: { n: number }) {
 const grupos = {
   loja: [5, 0, 3, 'Carteira', 'Loja', 'Pagar'],
   celular: [5, 0, 2, 'Celular', 'Loja', 'Enviar'],
-  sobrou: [5, 0, 2, 'Disponíveis', 'Usadas', 'Comparar'],
+  sobrou: [5, 0, 2, 'Carteira', 'Loja', 'Comparar'],
   caminho: [2, 2, 6, 'Chegaram', 'Meta', 'Conferir'],
   guardar: [1, 2, 3, 'Debinha', 'Na caixa', 'Guardar'],
 } as const
@@ -211,6 +204,23 @@ function Transferir({
       </button>
     )
   }
+  if (segunda && cena === 'sobrou') {
+    const carteira = (produto: 'lapis' | 'picole', quantidade: number) => (
+      <>
+        <div className="ef-label">
+          <FaiscaFinArt name="carteira" />
+          <Icone tipo={produto} />
+        </div>
+        <Fichas n={quantidade} />
+      </>
+    )
+    return (
+      <div className="ef-pair ef-saldos">
+        {escolha(1, 'Antes', carteira('lapis', 2))}
+        {escolha(2, 'Agora', carteira('picole', soltas.length))}
+      </div>
+    )
+  }
   const extra = feito && cena === 'caminho' ? 2 : 0
   return (
     <>
@@ -248,7 +258,7 @@ function Transferir({
             ) : cena === 'caminho' ? (
               <FaiscaFinArt name="cofrinho" />
             ) : cena === 'sobrou' ? (
-              <FaiscaFinArt name="cesta" />
+              <Icone tipo="picole" />
             ) : (
               <Icone tipo="loja" />
             )}
@@ -326,11 +336,6 @@ function Transferir({
               {escolha(1, 'Debinha', <Pessoa rosto />)}
               {escolha(2, 'Caixa', <Icone tipo="caixa" />)}
             </>
-          ) : cena === 'sobrou' ? (
-            <>
-              {escolha(1, 'Antes', <Fichas n={2} />)}
-              {escolha(2, 'Agora', <Fichas n={3} />)}
-            </>
           ) : (
             (cena === 'celular' ? [1, 2, 3] : [2, 3, 4]).map((n) =>
               escolha(
@@ -396,8 +401,18 @@ function Comparar({
         <>
           <div className="ef-summary">
             {rosto}
-            {segunda ? <Icone tipo="papel" /> : <span className="ef-blank" />}
-            {feito ? bola : segunda ? 'Vamos brincar!' : 'Hora de desenhar'}
+            {segunda ? (
+              <>
+                <img className="ef-mission" src="/ilustra/fin-gol.webp" alt="Gol no quintal" />
+                {feito ? bola : <Pessoa dede rosto />}
+              </>
+            ) : (
+              <img
+                className="ef-mission"
+                src="/ilustra/fin-casa.webp"
+                alt="Desenho de uma casa sem telhado"
+              />
+            )}
           </div>
           {dupla(escolha(1, 'Lápis', lapis), escolha(2, 'Bola', bola))}
         </>
@@ -538,7 +553,9 @@ export function AulaFinancas(props: Props) {
           cena === 'precos'
             ? `Lápis por ${v === 2 ? 3 : segunda ? 4 : 2} fichas`
             : cena === 'sobrou'
-              ? `${v === 1 ? 2 : 3} fichas disponíveis`
+              ? v === 1
+                ? 'Lápis. Sobraram duas fichas.'
+                : 'Picolé. Sobraram três fichas.'
               : undefined
         }
         aria-pressed={marcado}
