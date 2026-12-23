@@ -171,20 +171,9 @@ export default async function TrilhaPage({ params }: { params: Promise<{ id: str
     return (
       <KidsBand tone="creme" innerClassName="flex flex-col gap-8">
         {/* O nome da trilha mora só no cartão de baixo (o título da página); aqui, voltar e Apoios. */}
-        <div className="flex flex-wrap items-center gap-4">
-          {visual === 'faisca' && back ? (
-            <>
-              <KidsBackButton {...back} className="min-[28rem]:hidden" />
-              <KidsBackButton {...back} showLabel className="max-[28rem]:hidden" />
-            </>
-          ) : (
-            voltar
-          )}
-          {visual === 'faisca' ? (
-            <div className="ml-auto flex items-center gap-3">
-              <FaiscaApoios />
-            </div>
-          ) : null}
+        <div className="flex flex-wrap items-center justify-between gap-1.5 sm:gap-4">
+          {voltar}
+          {visual === 'faisca' ? <FaiscaApoios compactoNoCelular /> : null}
         </div>
         <FaiscaTrilha
           key={`${session.id}:${track.id}`}
