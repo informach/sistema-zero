@@ -109,6 +109,7 @@
     "casos": [
       {
         "cena": "guardar",
+        "config": { "versaoCaixas": 2 },
         "prompt": "Guarde a ficha da Debinha na caixa.",
         "depois": "A tampa fechou. Quantas fichas vão aparecer quando a caixa abrir?",
         "rever": "A caixa só guarda. Ficha nova entra quando alguém coloca.",
@@ -124,6 +125,7 @@
       },
       {
         "cena": "prazo",
+        "config": { "versaoCaixas": 2 },
         "prompt": "A Debinha quer um picolé amanhã. Qual caixa ajuda?",
         "depois": "A Debinha comprou o picolé. Três dias depois, ela quer um suco. Qual caixa ajuda?",
         "rever": "Uma caixa abre hoje. O cadeado da outra só abre depois de três sóis.",

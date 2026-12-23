@@ -90,3 +90,29 @@ for (const [i, casos] of aulas.entries()) {
     ).toBe(false)
   })
 }
+
+test('aula 4 publicada antes da contagem continua aceitando a origem e as duas caixas abertas', () => {
+  const file = `${import.meta.dir}/../../../docs/aulas-interativas/faisca/educacao-financeira/nativo/aula-4.manifesto.json`
+  const manifesto = JSON.parse(readFileSync(file, 'utf8'))
+  const block = manifesto.blocks.at(-1).content
+  const [guardar, prazo] = block.activity.momentos.map(
+    (m: { interaction: unknown }) => m.interaction,
+  )
+  delete guardar.config.versaoCaixas
+  delete prazo.config.versaoCaixas
+  guardar.solution.fim = [1]
+  prazo.solution.fim = [1, 2]
+  expect(isLearningManifest(manifesto)).toBe(true)
+  expect(isFaiscaGameActivityCompleta(block.activity)).toBe(true)
+  const responder = (config: typeof guardar.config, movidas: number[], fim: number) => {
+    const state = createFaiscaGameState(config)
+    return JSON.stringify({ ...state, play: { ...state.play, inicio: 1, movidas, fim } })
+  }
+  const estado0 = responder(guardar.config, [0], 1)
+  for (const fim of [1, 2]) {
+    const estado1 = responder(prazo.config, [], fim)
+    expect(evaluateLearningNoServidor(block, { momento: 1, estado0, estado1 }).passed).toBe(true)
+  }
+  prazo.config.versaoCaixas = 2
+  expect(isFaiscaGameActivityCompleta(block.activity)).toBe(false)
+})
