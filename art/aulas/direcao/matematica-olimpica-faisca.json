@@ -4200,7 +4200,7 @@
       "figurino": {
         "dede-crianca": "dede-casa"
       },
-      "cenario": "sala-tapete",
+      "cenario": "quarto-de-brinquedos",
       "objetos": [
         "caixa-em-corte",
         "carrinho-de-brinquedo",
@@ -4244,18 +4244,6 @@
           "ancora": "Ele tirou um carrinho!",
           "plano": "medio-da-professora",
           "alvo": "carrinho",
-          "transicao": "continuidade"
-        },
-        {
-          "ancora": "Depois, guardou de volta na caixa.",
-          "plano": "detalhe",
-          "alvo": "carrinho",
-          "transicao": "continuidade"
-        },
-        {
-          "ancora": "Responda com a cabeça, sim ou não",
-          "plano": "medio-da-professora",
-          "alvo": "cena",
           "transicao": "continuidade"
         },
         {
@@ -4318,7 +4306,7 @@
           "ancora": "A mão dele pode pegar este carrinho, ou este aqui.",
           "alvo": "mao",
           "mecanismo": "mover",
-          "detalhe": "A mão passa por cima de cada carrinho. O cartão ganha o sinal de certo do cesto do jogo.",
+          "detalhe": "O cartão ganha o sinal de certo do cesto do jogo. A mão entra na caixa e para em cima de cada carrinho.",
           "manterOrigemVisivel": true
         },
         {
@@ -4399,12 +4387,18 @@
           "ancora": "Depois, guardou de volta na caixa.",
           "alvo": "carrinho",
           "mecanismo": "mover",
-          "detalhe": "O carrinho volta para a caixa.",
+          "detalhe": "Dedé abre os olhos e põe o carrinho de volta na caixa.",
           "manterOrigemVisivel": true
         },
         {
           "ancora": "Depois, guardou de volta na caixa.",
           "alvo": "helena",
+          "pose": "repouso",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Depois, guardou de volta na caixa.",
+          "alvo": "dede-crianca",
           "pose": "repouso",
           "expressao": "satisfeita"
         },
@@ -4443,7 +4437,7 @@
       "figurino": {
         "dede-crianca": "dede-casa"
       },
-      "cenario": "sala-tapete",
+      "cenario": "quarto-de-brinquedos",
       "objetos": [
         "saco-em-corte",
         "bola-lisa",
@@ -4499,20 +4493,14 @@
         },
         {
           "ancora": "Agora olhe dentro desta sacola.",
-          "plano": "conjunto",
+          "plano": "detalhe",
           "alvo": "palco-do-jogo",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Ela tem três estrelas.",
-          "plano": "detalhe",
-          "alvo": "sacola",
-          "transicao": "continuidade"
-        },
-        {
-          "ancora": "Qual destas figuras pode sair?",
+          "ancora": "Este cesto é para o que pode sair da sacola.",
           "plano": "conjunto",
-          "alvo": "sacola-e-cestos",
+          "alvo": "cestos",
           "transicao": "continuidade"
         },
         {
@@ -4606,7 +4594,7 @@
           "ancora": "Se só tem bola, vai sair bola.",
           "alvo": "saco",
           "mecanismo": "aparecer",
-          "detalhe": "O saco ganha o sinal de dois certos do segundo desafio."
+          "detalhe": "A bola fora do saco ganha o sinal de dois certos do segundo desafio."
         },
         {
           "ancora": "Se só tem bola, vai sair bola.",
@@ -4650,7 +4638,7 @@
           "ancora": "Agora olhe dentro desta sacola.",
           "alvo": "palco-do-jogo",
           "mecanismo": "troca-estado",
-          "detalhe": "O palco do jogo da aula 11."
+          "detalhe": "A sacola do jogo, de perto, ainda sem cestos nem cartões."
         },
         {
           "ancora": "Agora olhe dentro desta sacola.",
@@ -4662,7 +4650,7 @@
           "ancora": "Ela tem três estrelas.",
           "alvo": "sacola",
           "mecanismo": "contorno",
-          "detalhe": "A sacola transparente com três estrelas."
+          "detalhe": "Cada estrela se destaca, uma por vez."
         },
         {
           "ancora": "Ela tem três estrelas.",
@@ -4674,7 +4662,7 @@
           "ancora": "Este cesto é para o que pode sair da sacola.",
           "alvo": "cestos",
           "mecanismo": "contorno",
-          "detalhe": "Destaque no cesto do sinal de certo, depois no cesto do xis."
+          "detalhe": "O cesto do sinal de certo aparece. O do xis só aparece quando a Helena fala dele."
         },
         {
           "ancora": "Este cesto é para o que pode sair da sacola.",

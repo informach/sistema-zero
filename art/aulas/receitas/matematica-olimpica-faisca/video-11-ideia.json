@@ -1846,19 +1846,11 @@
       "saidaS": 0,
       "compor": [
         {
-          "ids": [
-            "carro1-2",
-            "bola1-2",
-            "carro2-2",
-            "bola2-2",
-            "zappy"
-          ],
+          "ids": ["carro1-2", "bola1-2", "carro2-2", "bola2-2", "zappy"],
           "ocultar": true
         },
         {
-          "ids": [
-            "helena"
-          ],
+          "ids": ["helena"],
           "dx": -23.231,
           "dy": -2.954,
           "escala": 1.0308
@@ -1954,22 +1946,13 @@
           "ocultar": true
         },
         {
-          "ids": [
-            "caixa-dentro",
-            "caixa-frente",
-            "carro1-3",
-            "bola1-3",
-            "carro2-3",
-            "bola2-3"
-          ],
+          "ids": ["caixa-dentro", "caixa-frente", "carro1-3", "bola1-3", "carro2-3", "bola2-3"],
           "dx": -698.4,
           "dy": -264.4,
           "escala": 1.32
         },
         {
-          "ids": [
-            "braco-3"
-          ],
+          "ids": ["braco-3"],
           "dx": 0,
           "dy": -900,
           "escala": 2
@@ -2013,22 +1996,13 @@
           "ocultar": true
         },
         {
-          "ids": [
-            "zappy"
-          ],
+          "ids": ["zappy"],
           "dx": -224.286,
           "dy": 71.0,
           "escala": 1.1786
         },
         {
-          "ids": [
-            "caixa-dentro",
-            "caixa-frente",
-            "carro1-4",
-            "bola1-4",
-            "carro2-4",
-            "bola2-4"
-          ],
+          "ids": ["caixa-dentro", "caixa-frente", "carro1-4", "bola1-4", "carro2-4", "bola2-4"],
           "dx": -542.4,
           "dy": -3.4,
           "escala": 1.02
@@ -2077,17 +2051,13 @@
           "ocultar": true
         },
         {
-          "ids": [
-            "helena"
-          ],
+          "ids": ["helena"],
           "dx": 104.154,
           "dy": -45.631,
           "escala": 1.2462
         },
         {
-          "ids": [
-            "zappy"
-          ],
+          "ids": ["zappy"],
           "dx": -251.786,
           "dy": 96.25,
           "escala": 1.1161
@@ -2114,24 +2084,11 @@
       "saidaS": 0,
       "compor": [
         {
-          "ids": [
-            "fundo-5",
-            "helena",
-            "dede-crianca",
-            "zappy",
-            "mao"
-          ],
+          "ids": ["fundo-5", "helena", "dede-crianca", "zappy", "mao"],
           "ocultar": true
         },
         {
-          "ids": [
-            "caixa-dentro",
-            "caixa-frente",
-            "carro1-6",
-            "bola1-6",
-            "carro2-6",
-            "bola2-6"
-          ],
+          "ids": ["caixa-dentro", "caixa-frente", "carro1-6", "bola1-6", "carro2-6", "bola2-6"],
           "dx": -698.4,
           "dy": -264.4,
           "escala": 1.32
@@ -2173,14 +2130,7 @@
           "ocultar": true
         },
         {
-          "ids": [
-            "caixa-dentro",
-            "caixa-frente",
-            "carro1-6",
-            "bola1-6",
-            "carro2-6",
-            "bola2-6"
-          ],
+          "ids": ["caixa-dentro", "caixa-frente", "carro1-6", "bola1-6", "carro2-6", "bola2-6"],
           "dx": -698.4,
           "dy": -264.4,
           "escala": 1.32
@@ -2227,22 +2177,13 @@
           "ocultar": true
         },
         {
-          "ids": [
-            "caixa-dentro",
-            "caixa-frente",
-            "carro1-7",
-            "bola1-7",
-            "carro2-7",
-            "bola2-7"
-          ],
+          "ids": ["caixa-dentro", "caixa-frente", "carro1-7", "bola1-7", "carro2-7", "bola2-7"],
           "dx": -388.0,
           "dy": -322.0,
           "escala": 1.4
         },
         {
-          "ids": [
-            "braco-7"
-          ],
+          "ids": ["braco-7"],
           "dx": 0,
           "dy": -900,
           "escala": 2
@@ -2324,9 +2265,7 @@
           "ocultar": true
         },
         {
-          "ids": [
-            "helena"
-          ],
+          "ids": ["helena"],
           "dx": 463.846,
           "dy": -50.769,
           "escala": 1.1538
@@ -2368,14 +2307,7 @@
           "ocultar": true
         },
         {
-          "ids": [
-            "caixa-dentro",
-            "caixa-frente",
-            "carro1-10",
-            "bola1-10",
-            "carro2-10",
-            "bola2-10"
-          ],
+          "ids": ["caixa-dentro", "caixa-frente", "carro1-10", "bola1-10", "carro2-10", "bola2-10"],
           "dx": -698.4,
           "dy": -264.4,
           "escala": 1.32

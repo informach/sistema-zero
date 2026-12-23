@@ -90,7 +90,7 @@ Cada aula tem duas partes. Abra a segunda sozinha antes de aprovar. Uma criança
 - **Esboço**. Onde ainda falta receita, use Ensaiar esboço. Confira o storyboard, a lista de peças, quantidades, posições, alvos, enquadramentos e gestos aproximados. Ajuste os movimentos, relacione as situações às ilustrações e salve a direção. Uma fala de personagem vai para Falas e precisa de uma tomada própria. O ZIP exige uma direção salva sem avisos.
 - **Revisão de roteiro**. Atualize as fontes dos geradores, rode o `conferir.py` de cada curso e use Reler roteiros. Compare a fala com a gravação antes de reutilizá-la. Pilotos antigos e pacotes já enviados conservam o texto e o tempo da época.
 
-As aulas com direção própria nesta revisão são Computação 1 a 9, Matemática 1 a 9 e Educação Financeira 1. As demais têm esboços de partida. Cada uma das 27 segundas partes começa com uma fala de retomada. Confira a correspondência entre o áudio e o roteiro vigente antes de gravar.
+As aulas com direção própria nesta revisão são Computação 1 a 9, Matemática 1 a 11 e Educação Financeira 1. As demais têm esboços de partida. Cada uma das 27 segundas partes começa com uma fala de retomada. Confira a correspondência entre o áudio e o roteiro vigente antes de gravar.
 
 Na contagem da pipa da aula 5, a peça `guia` usa `ajustarAoRitmoDaFala`. Cada lado começa na palavra correspondente. Quando o intervalo até a próxima palavra ou o fim da cena é curto, o Estúdio encurta os passos desse lado na mesma proporção. Os outros movimentos mantêm os tempos da receita. Confira os quatro lados no ensaio e na gravação.
 

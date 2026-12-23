@@ -160,13 +160,24 @@ O [pacote editável da aula 10](https://github.com/informach/sistema-zero-aulas-
 - Em cada parte, preserve as pausas de 4, 3 e 4 segundos. Confira as vozes da Debinha e do Zappy, o movimento da boca e a correspondência dos cartões com a fala.
 - Para atualizar a caixa, as pistas e as formas, edite [a3-pistas-arte.ts](../../../../../packages/member-shell/src/components/activity-library/games/explorador/a3-pistas-arte.ts) e rode `bun scripts/cursos/estudio/arte-pistas.ts` na raiz antes da montagem. O gerador lê o jogo sem carregar a resposta na cena. Verifique as duas rodadas com [faisca-pistas.spec.ts](../../../../../packages/community-kids/e2e-scenes/faisca-pistas.spec.ts) pelo mesmo procedimento da aula 9.
 
+## Aula 11 · Pode, não pode, vai acontecer
+
+O pacote editável da aula 11 fica no [acervo privado](https://github.com/informach/sistema-zero-aulas-producao/tree/main/editaveis/matematica-olimpica-faisca). Consulte as [notas de câmera](aula-11.camera.json). São 3.344 quadros a 30 fps. Corte no quadro 1.635 (00:54,500).
+
+- **O que está lá dentro**. A criança vê os quatro brinquedos entrarem na caixa e continua vendo todos pela janela. O Dedé fecha os olhos para pegar um. Espere a resposta antes do sinal de certo e antes do xis. Percorra os quatro brinquedos quando a Helena responde ao Zappy. O carrinho volta para a caixa antes da pergunta da bola, para a caixa ter de novo tudo o que a criança viu.
+- **Quando só tem um tipo**. Retome a caixa, guarde só bolas no saco e compare os dois. Os sinais de dois certos e de interrogação são os mesmos dos cestos do segundo desafio.
+- **Ponte para o jogo**. Mostre primeiro a sacola. Cada cesto aparece quando a Helena fala dele, e os cartões só entram na pergunta. O último quadro repete o começo da atividade.
+- As seis pausas têm 4 segundos, sem dica na tela. Preserve os olhos fechados do Dedé enquanto a mão procura.
+- A caixa, o saco, a sacola, os cestos e os sinais saem de [arte_sacola.py](../../../../../scripts/cursos/estudio/arte_sacola.py), que escreve os SVG do vídeo e o [a3-sacola-arte.ts](../../../../../packages/member-shell/src/components/activity-library/games/explorador/a3-sacola-arte.ts) da atividade. Depois de rodar, formate o arquivo TypeScript com o Biome. As receitas saem de [receita_sacola.py](../../../../../scripts/cursos/estudio/receita_sacola.py). Os dois desafios têm o teste [faisca-sacola.spec.ts](../../../../../packages/community-kids/e2e-scenes/faisca-sacola.spec.ts).
+
 ## Cenários
 
 A [sala com tapete](../../../../../art/aulas/estudio/faisca-mat-sala.svg) e as peças da primeira aula ficam em `art/aulas/estudio/faisca-mat-*.svg`. Nas próximas aulas, mantenha fundos claros e destaque o objeto da ação pela forma e pela posição.
 
 | Cenário | Clipes | O que precisa ter |
 | --- | --- | --- |
-| `sala-tapete` | 1, 3, 11 e 12 (os dois de cada) | Tapete grande visto de frente e levemente de cima, sofá ao fundo, área livre para cadeirinhas, garagens, filas de carrinhos e bonecas |
+| `quarto-de-brinquedos` | 11 (os dois) | Mesa na frente, janela, bandeirinhas e estante com brinquedos. Nos planos de perto, só a parede clara e as bandeirinhas |
+| `sala-tapete` | 1, 3 e 12 (os dois de cada) | Tapete grande visto de frente e levemente de cima, sofá ao fundo, área livre para cadeirinhas, garagens, filas de carrinhos e bonecas |
 | `mesa-da-cozinha` | 4, 5, 8 e 10 (os dois de cada) | Mesa de madeira de frente, com cadeiras; e a **vista de cima** da mesma mesa, com a beirada reta (aula 8 usa a beirada como linha de partida) |
 | `lagoa-da-praca` | 2 (os dois) | Lagoa de frente com margem, ninho à direita e variação de fim de tarde com paleta mais quente |
 | `tabuleiro-de-trilha` | 6-ideia | Vista de cima com oito casas grandes em curva, cada uma com um desenho, e a bandeira laranja na casa do começo. O mesmo tabuleiro aparece inclinado na mesa da sala |
@@ -192,7 +203,7 @@ O fim do clipe 2 mostra o caso do momento 1 com a cara do jogo que vem logo depo
 | 8 | `a2-fitas.tsx` | verde de 6 e rosa de 4 desalinhadas, depois rosa de 5 e verde de 7 na linha, com os trilhos vazios e a bandeja de blocos |
 | 9 | `a3-semente.tsx` | três lugares vazios e bandeja com broto, plantio e rega. Depois, os sete dias do calendário sem marcas |
 | 10 | `a3-pistas.tsx` | o cartão "três lados" e círculo, quadrado e triângulo. Depois, dois cartões com as peças dentro e fora da caixa |
-| 11 | `a3-sacola.tsx` | a sacola com 3 estrelas e os cestos "pode" e "não pode" vazios |
+| 11 | `a3-sacola.tsx` | a sacola com 3 estrelas, os cartões da estrela e da lua na prateleira e os cestos do ✓ e do ✕ vazios |
 | 12 | `a3-pares.tsx` | 5 peças em fila comprida em cima e 5 juntinhas embaixo |
 
 ## Objetos e diagramas
@@ -209,7 +220,7 @@ Objetos grandes, contorno firme, cor nunca como única pista (a garagem azul tam
 - **Aula 8** usa as artes `faisca-mat-medir-*.svg` da massinha, da largada, das cobrinhas, dos blocos, das guias e dos dois pares de fitas. Reutiliza a cozinha de Computação, a mesa do ateliê e o fundo de jogo da aula 5.
 - **Aula 9** usa as artes `faisca-mat-dias-*.svg` para o lanche, a pia, a sequência, o jardim, o calendário e as duas telas iniciais do jogo. A cozinha vem de Computação.
 - **Aula 10** usa as artes `faisca-mat-pistas-*.svg` para os objetos da mesa, as pistas, a contagem dos lados e as duas rodadas. O gesto de toque vem da aula 9.
-- **Aula 11**: `caixa-em-corte` (carrinhos e bolas à vista), `saco-em-corte`, `cartao-carrinho`, `cartao-boneca`, `cartao-bola`, `sacola-do-jogo`, `estrela`, `cesto-pode`, `cesto-nao-pode`.
+- **Aula 11** usa as artes `faisca-mat-sacola-*.svg` do quarto, da mesa, da caixa e do saco com janela, dos brinquedos, dos cartões, dos sinais, da mão, da sacola e dos cestos. Os carrinhos vêm da aula 3.
 - **Aula 12**: `boneca` (×4), `carrinho-de-brinquedo` (×4), `linha-de-par`, `quadro-mao-apontando`, `quadro-dedos`, `quadro-fala`, `peca-colorida`.
 
 ### Analogias desenhadas (2 a 3 s, mesmo traço, nada de imagem gerada)
