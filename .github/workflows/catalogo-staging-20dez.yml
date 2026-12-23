@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '6f3c1568e028cd4485ca5ced852de5669cffc695'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '364f56f8d71ec1f849724ebe84bf3f4fd21c307b'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -175,7 +175,7 @@ jobs:
            const before=await call(path+'/import-preview','POST',{document:prev,mode:'preserve'})
            const previous=d.document
            const script=m=>m.blocks.filter(t=>t.plannedVideo).map(t=>t.plannedVideo)
-           check(!d.canUndoRestore&&!previous.attachments.length&&previous.plannedVideos.every(t=>!t.videoId)&&vids(previous).every(t=>!t.content.src)&&same(previous.plannedVideos.map(t=>t.instructions),script(prior)),'versão anterior')
+           check(!d.canUndoRestore&&!previous.attachments.length&&previous.plannedVideos.every(t=>!t.videoId)&&vids(previous).every(t=>!t.content.src)&&same(previous.plannedVideos.map(t=>t.instructions),script(prev)),'versão anterior')
            check(before.fingerprint===d.revision&&before.blocks.every(t=>t.action==='preserve')&&!before.removedExamples.length&&!before.removedSections.length&&same(previous.sections,before.sections),'rascunho divergente')
            if(split)check(index===1&&doc.title===titles[0]&&previous.title===oldTitle&&prior.title===oldTitle&&prev.title===oldTitle&&before.blocks.length===previous.blocks.length&&plan.fingerprint===d.revision&&plan.blocks.every(t=>['create','update','preserve','remove'].includes(t.action)),'alteração da aula')
            else {
