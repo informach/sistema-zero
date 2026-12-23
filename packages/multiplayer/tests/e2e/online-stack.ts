@@ -41,6 +41,7 @@ import {
   WORLD3D_MAP_ROUTE,
   world3dMapRequestToken,
 } from '../../../studio-runtime/src/world3d-map'
+import { RoomAuthority } from '../../src/application/rooms/room-authority'
 import type { MultiplayerActor } from '../../src/domain/actor'
 import { jwtFor, memberShellProof, startGateway } from '../helpers/gateway-process'
 import { teamActor } from '../helpers/room-service'
@@ -152,6 +153,19 @@ const worldRuntime = Bun.serve({
 cleanups.push(async () => {
   worldRuntime.stop(true)
 })
+
+/**
+ * Diagnóstico do ensaio: cada entrada de movimento que chega à sala, com o tick que a tela mandou,
+ * o tick da sala e quantas entradas a sala já descartou por velhas (a janela é de 2 s). Uma tela
+ * atrasada demais tem a entrada descartada sem aviso; aqui o atraso fica no registro.
+ */
+const receiveInput = RoomAuthority.prototype.receiveInput
+RoomAuthority.prototype.receiveInput = function (this: RoomAuthority, slot, seatEpoch, message) {
+  console.log(
+    `[ensaio online] entrada do jogador ${slot}: seq ${message.seq}, tick da tela ${message.tick}, tick da sala ${this.tick} (atraso ${this.tick - message.tick}), descartadas até aqui ${this.staleInputs}`,
+  )
+  return receiveInput.call(this, slot, seatEpoch, message)
+}
 
 /** O R2 de mentira: as cópias seladas entram aqui quando o editor pede a sala. */
 const objects = new Map<string, Uint8Array>()
