@@ -1,6 +1,6 @@
 # Aula 9 · Antes, depois e o que se repete no dia
 
-Pôr acontecimentos em ordem e contar os dias que passaram depois de um começo. · Faça você: Coloque na ordem: o que acontece primeiro? Depois, outro caso: Quantos dias passaram até o broto sair? Toque em cada um.
+Pôr acontecimentos em ordem e contar os dias que passaram depois de um começo. · Faça você: Coloque na ordem: o que acontece primeiro? Depois, outro caso: Toque no dia logo depois de plantar.
 
 BNCC: EI03ET07, EF01MA16, EF01MA17 · Base para as olimpíadas (OBMEP Mirim e Canguru): ordenar acontecimentos e contar intervalos · [Alinhamento da faixa](../../ALINHAMENTO.md)
 
@@ -34,7 +34,7 @@ Duração estimada: 75 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-9-exemplo · Os dias que passaram
 
-Duração estimada: 104 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `jardim` · Figurino: Dedé criança `dede-casa`
+Duração estimada: 119 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `jardim` · Figurino: Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -53,7 +53,7 @@ Duração estimada: 104 s (pela fala, com as pausas) · Elenco: Helena, Dedé cr
 | 13 | “Agora tem outra história no jardim.” | medio | Helena convida a pensar em outra sequência | Helena `apresentar` (curiosa) | fundo | acompanhar a ideia |
 | 14 | “As figuras estão misturadas.” | superior | mostrar as três vagas e as figuras de broto, plantio e rega na ordem da bandeja | Helena `repouso` | fundo | acompanhar a ideia |
 | 15 | “Qual delas vem primeiro? Aponte pra ela.” | superior | esperar sem apontar uma figura. **pausa de 4 s** | Helena `escuta` (curiosa) | tudo | participar |
-| 16 | “Agora é a sua vez!” | medio | Helena fica ao lado das figuras e depois dos sete dias do jogo, sem marcas nem solução | Helena `apresentar` (satisfeita) | fundo | acompanhar a ideia |
+| 16 | “Agora é a sua vez!” | medio | Helena apresenta as figuras, localiza o plantio, indica onde começar e onde parar e mostra como associar xis a bolinhas em um exemplo separado | Helena `apresentar` (satisfeita) | fundo | acompanhar a ideia |
 
 **Voz do Dedé:** “Olha, eu achei um casulo!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 

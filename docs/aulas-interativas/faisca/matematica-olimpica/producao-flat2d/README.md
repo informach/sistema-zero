@@ -1,6 +1,6 @@
 # Matemática da Faísca em flat 2D: o acervo da produção
 
-Curso **Um mundo de descobertas matemáticas** (Faísca, 5 e 6 anos): 12 aulas, 24 clipes, cerca de 27 minutos (1.626 s estimados com as pausas de participação, antes das margens de corte). O contrato de produção é o [Storyboard para produção no EdiSVG](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md); a direção visual é a da [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). O review pedagógico e o que mudou estão em [REVIEW.md](REVIEW.md).
+Curso **Um mundo de descobertas matemáticas** (Faísca, 5 e 6 anos): 12 aulas, 24 clipes, cerca de 29 minutos (1.718 s estimados com as pausas de participação, antes das margens de corte). O contrato de produção é o [Storyboard para produção no EdiSVG](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md); a direção visual é a da [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). O review pedagógico e o que mudou estão em [REVIEW.md](REVIEW.md).
 
 | Arquivo | O que tem |
 | --- | --- |
@@ -143,13 +143,22 @@ O [pacote editável da aula 8](https://github.com/informach/sistema-zero-aulas-p
 
 ## Aula 9 · Antes, depois e o que se repete no dia
 
-O [pacote editável da aula 9](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/matematica-olimpica-faisca/matematica-olimpica-faisca-aula-9-2026-12-23T09-31-59-027Z-71eda7.zip) contém o EdiAula com os dois EdiSVG. Consulte as [notas de câmera](aula-09.camera.json). São 5.177 quadros a 30 fps. Corte no quadro 2.165 (01:12,167).
+O [pacote editável da aula 9](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/matematica-olimpica-faisca/matematica-olimpica-faisca-aula-9-2026-12-23T09-45-53-779Z-4d78aa.zip) contém o EdiAula com os dois EdiSVG. Consulte as [notas de câmera](aula-09.camera.json). São 5.586 quadros a 30 fps. Corte no quadro 2.165 (01:12,167).
 
 - **Lavar, enxaguar e secar**. A hipótese do Zappy inverte as duas últimas ações. A criança prevê o resultado antes de ver as gotas. Na pia, molhe as mãos antes do sabão, retire toda a espuma e só então mostre a toalha. Reserve 3, 4 e 4 segundos para a criança responder e fazer o gesto.
 - **Os dias que passaram**. Retome a sequência da pia. O Dedé encontra o casulo já formado. De uma manhã até a manhã seguinte passa um dia. Deixe o primeiro dia sem xis. Marque o segundo e o terceiro abaixo das ilustrações, com um destaque para cada xis na contagem. Reserve 4, 3 e 4 segundos para as três respostas.
-- Confira [a3-semente.tsx](../../../../../packages/member-shell/src/components/activity-library/games/explorador/a3-semente.tsx). Mostre a bandeja com broto, plantio e rega. A criança decide a ordem. Mostre em seguida a semana do jogo, sem marcas e sem a carta de resposta.
+- Confira [a3-semente.tsx](../../../../../packages/member-shell/src/components/activity-library/games/explorador/a3-semente.tsx). Mostre a bandeja com broto, plantio e rega. A criança decide a ordem. A partir de 02:38,874 do MP4, mostre a mão plantando, a seta para a direita e o dia em que aparece o broto. Demonstre o toque e o xis abaixo da semana. Retome os dois xis da borboleta com duas bolinhas em um exemplo separado. Termine com o calendário em branco. No jogo, a primeira fala pede apenas o toque no dia seguinte ao plantio. A instrução muda conforme as marcas, inclusive quando a criança pula um dia.
 - Edite as figuras em [a3-semente-arte.ts](../../../../../packages/member-shell/src/components/activity-library/games/explorador/a3-semente-arte.ts). Rode `bun scripts/cursos/estudio/arte-semente.ts` na raiz para atualizar as duas pranchas do EdiSVG antes de montar o vídeo. Confira a mão soltando o feijão sobre a cova, a água saindo do regador e o broto com duas folhas no mesmo canteiro.
 - No teste [faisca-semente.spec.ts](../../../../../packages/community-kids/e2e-scenes/faisca-semente.spec.ts), a criança troca duas cartas com as vagas cheias, experimenta dias fora do intervalo, conta os xis e corrige a resposta. Para repetir, entre em `packages/community-kids` e rode `bun x playwright test --config playwright.scenes.config.ts faisca-semente.spec.ts`.
+
+## Aula 10 · O que as pistas deixam escolher
+
+O [pacote editável da aula 10](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/matematica-olimpica-faisca/matematica-olimpica-faisca-aula-10-2026-12-23T09-52-56-884Z-d0dfa5.zip) contém o EdiAula com os dois EdiSVG. Consulte as [notas de câmera](aula-10.camera.json). São 5.036 quadros a 30 fps. Corte no quadro 2.179 (01:12,633).
+
+- **Uma pista ajuda a escolher**. A Debinha dá a pista com a própria voz. Aguarde a criança apontar antes de realçar os cantos. Percorra a borda do livro e a volta da bola. Ao mudar a pista para páginas, conserve os objetos nas posições originais. Vire a página depois da pausa.
+- **Duas pistas**. Retome a bola. Mostre as duas candidatas e teste o palpite do Zappy. O dado tem listras e cantos. A bola listrada atende às duas pistas. Antes do jogo, acompanhe os quatro lados da capa, um de cada vez. A criança escolhe uma peça com três lados, depois procura uma peça com três lados dentro da caixa.
+- Em cada parte, preserve as pausas de 4, 3 e 4 segundos. Confira as vozes da Debinha e do Zappy, o movimento da boca e a correspondência dos cartões com a fala.
+- Para atualizar a caixa, as pistas e as formas, edite [a3-pistas-arte.ts](../../../../../packages/member-shell/src/components/activity-library/games/explorador/a3-pistas-arte.ts) e rode `bun scripts/cursos/estudio/arte-pistas.ts` na raiz antes da montagem. O gerador lê o jogo sem carregar a resposta na cena. Verifique as duas rodadas com [faisca-pistas.spec.ts](../../../../../packages/community-kids/e2e-scenes/faisca-pistas.spec.ts) pelo mesmo procedimento da aula 9.
 
 ## Cenários
 
@@ -169,7 +178,7 @@ A [sala com tapete](../../../../../art/aulas/estudio/faisca-mat-sala.svg) e as p
 
 ### O palco do jogo em cada aula
 
-O fim do clipe 2 mostra o caso do momento 1 com a cara do jogo que vem logo depois, para o "Como no vídeo" ser reconhecível. Redesenhar em vetor, no traço da aula, a partir dos componentes do jogo em `packages/member-shell/src/components/activity-library/games/explorador/` (cores em `A1_COR` e nos `*-comum.tsx`). Nunca mostrar botões, cartas de resposta ou dicas do jogo.
+O fim do clipe 2 mostra o caso do momento 1 com a cara do jogo que vem logo depois, para o "Como no vídeo" ser reconhecível. Redesenhar em vetor, no traço da aula, a partir dos componentes do jogo em `packages/member-shell/src/components/activity-library/games/explorador/` (cores em `A1_COR` e nos `*-comum.tsx`). Deixe a navegação e as dicas na plataforma. Mostre somente os elementos necessários à ação explicada. Se a criança precisar tocar para ouvir uma pista, indique o cartão correspondente. Reserve a solução para a criança.
 
 | Aula | Componente | O caso parado na tela |
 | --- | --- | --- |
@@ -182,7 +191,7 @@ O fim do clipe 2 mostra o caso do momento 1 com a cara do jogo que vem logo depo
 | 7 | `a2-montar.tsx` | grade 5 × 4 com quadrado 2 × 2 e duas peças em pé, depois retângulo 3 × 2 e três peças deitadas |
 | 8 | `a2-fitas.tsx` | verde de 6 e rosa de 4 desalinhadas, depois rosa de 5 e verde de 7 na linha, com os trilhos vazios e a bandeja de blocos |
 | 9 | `a3-semente.tsx` | três lugares vazios e bandeja com broto, plantio e rega. Depois, os sete dias do calendário sem marcas |
-| 10 | `a3-pistas.tsx` | o cartão "três lados" e círculo, quadrado e triângulo |
+| 10 | `a3-pistas.tsx` | o cartão "três lados" e círculo, quadrado e triângulo. Depois, dois cartões com as peças dentro e fora da caixa |
 | 11 | `a3-sacola.tsx` | a sacola com 3 estrelas e os cestos "pode" e "não pode" vazios |
 | 12 | `a3-pares.tsx` | 5 peças em fila comprida em cima e 5 juntinhas embaixo |
 
@@ -199,7 +208,7 @@ Objetos grandes, contorno firme, cor nunca como única pista (a garagem azul tam
 - **Aula 7** usa as artes `faisca-mat-tapete-*.svg` do quarto, piso, peças, contornos e dois tabuleiros. O fundo da atividade é `faisca-mat-pipa-jogo.svg`.
 - **Aula 8** usa as artes `faisca-mat-medir-*.svg` da massinha, da largada, das cobrinhas, dos blocos, das guias e dos dois pares de fitas. Reutiliza a cozinha de Computação, a mesa do ateliê e o fundo de jogo da aula 5.
 - **Aula 9** usa as artes `faisca-mat-dias-*.svg` para o lanche, a pia, a sequência, o jardim, o calendário e as duas telas iniciais do jogo. A cozinha vem de Computação.
-- **Aula 10**: `dado`, `bola-lisa`, `bola-listrada`, `dado-listrado`, `livro`, `cartao-pista-redondo`, `cartao-pista-listras`, `cartao-pista-tres-lados`, `peca-circulo`, `peca-quadrado`, `peca-triangulo`.
+- **Aula 10** usa as artes `faisca-mat-pistas-*.svg` para os objetos da mesa, as pistas, a contagem dos lados e as duas rodadas. O gesto de toque vem da aula 9.
 - **Aula 11**: `caixa-em-corte` (carrinhos e bolas à vista), `saco-em-corte`, `cartao-carrinho`, `cartao-boneca`, `cartao-bola`, `sacola-do-jogo`, `estrela`, `cesto-pode`, `cesto-nao-pode`.
 - **Aula 12**: `boneca` (×4), `carrinho-de-brinquedo` (×4), `linha-de-par`, `quadro-mao-apontando`, `quadro-dedos`, `quadro-fala`, `peca-colorida`.
 

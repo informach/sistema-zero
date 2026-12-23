@@ -5,6 +5,7 @@ import {
   sementeDiaFora,
   sementeDiasQuePassaram,
   sementeMarcouTodos,
+  sementeProximoToque,
 } from '@sistemazero/core/activity-games/explorador/a3'
 import { useState } from 'react'
 import { cn } from '../../../../lib/cn'
@@ -291,7 +292,7 @@ function Dias({
     const next = [...validos, dia]
     onPlay({ ...play, marcados: next })
     if (!sementeDiaFora(config, dia) && next.length < sementeDiasQuePassaram(config).length)
-      onSay('Isso. Marque os outros dias até o broto.')
+      onSay(sementeProximoToque(config, next))
   }
 
   return (
@@ -391,6 +392,19 @@ function Dias({
           </button>
         )
       })}
+      {!perguntando && !marcados.some((dia) => !sementeDiaFora(config, dia)) ? (
+        <svg
+          aria-hidden="true"
+          data-fg-inicio={plantio + 1}
+          viewBox="0 0 124 60"
+          style={{
+            ...pos(x0 + (plantio - 1) * passo + largura / 2, 435, passo, passo / 2),
+            pointerEvents: 'none',
+          }}
+        >
+          <path d="M7 15H84V3L119 30 84 57V45H7Q3 45 3 41V19Q3 15 7 15Z" fill={ROXO.main} />
+        </svg>
+      ) : null}
       {perguntando ? (
         <>
           <div

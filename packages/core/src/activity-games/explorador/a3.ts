@@ -98,6 +98,19 @@ export function sementeDiasQuePassaram(config: SementeConfig): readonly number[]
   return Array.from({ length: Math.max(0, broto - plantio) }, (_, i) => plantio + 1 + i)
 }
 
+// Só orientar sobre o que ainda falta. O broto pode ter sido tocado primeiro.
+export function sementeProximoToque(config: SementeConfig, marcados: readonly number[]): string {
+  const faltam = sementeDiasQuePassaram(config).filter((dia) => !marcados.includes(dia))
+  if (faltam.length === 1 && faltam[0] === config.broto)
+    return 'Agora toque no dia do broto e pare.'
+  const primeiro = faltam[0]
+  if (primeiro !== undefined && marcados.some((dia) => dia > primeiro))
+    return faltam.length === 1
+      ? 'Ficou um dia sem xis. Volte e toque nele.'
+      : 'Volte e marque os dias que pulou antes do broto.'
+  return 'Toque nos próximos dias até chegar ao broto.'
+}
+
 /** Um dia que não passou até o broto (o de plantar, antes dele, ou depois do broto). */
 export function sementeDiaFora(config: SementeConfig, dia: number): boolean {
   return !sementeDiasQuePassaram(config).includes(dia)
@@ -193,7 +206,7 @@ const semente = defineExplorador(
       if (antes !== undefined)
         return xnotYet(
           antes === plantio
-            ? 'O dia de plantar é o começo. Ele ainda não passou.'
+            ? 'O dia de plantar é o começo. Deixe esse dia sem xis. Toque no dia seguinte.'
             : 'A semente ainda não tinha sido plantada. Comece no dia depois de plantar.',
           `Marcou o dia ${antes}.`,
           [`dia-${antes}`],
@@ -206,14 +219,16 @@ const semente = defineExplorador(
           [`dia-${depois}`],
         )
       if (!sementeMarcouTodos(config, play))
-        return xnotYet(
-          'Isso. Marque os outros dias até o broto.',
-          `Marcou ${marcados.length} dias.`,
-          ['etapa-1'],
-        )
+        return xnotYet(sementeProximoToque(config, marcados), `Marcou ${marcados.length} dias.`, [
+          'etapa-1',
+        ])
       const resposta = play.resposta ?? null
       if (resposta === null)
-        return xnotYet('Quantos dias passaram?', 'Marcou os dias.', ['etapa-2'])
+        return xnotYet(
+          'Conte os xis. Toque na carta com essa quantidade de bolinhas.',
+          'Marcou os dias.',
+          ['etapa-2'],
+        )
       const certo = solution.dias ?? 0
       if (resposta === certo) return xok(solution.explanation, `Marcou e contou ${resposta}.`)
       if (resposta === certo + 1)
