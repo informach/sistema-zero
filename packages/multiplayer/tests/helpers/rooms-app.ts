@@ -98,11 +98,16 @@ export function manifestFor(
 export class ManifestPublications implements RoomOriginResolver {
   readonly #items = new Map<
     string,
-    { binding: PublicationBinding; manifest: MultiplayerManifest }
+    { binding: PublicationBinding; manifest: MultiplayerManifest; title?: string }
   >()
-  register(manifest: MultiplayerManifest, overrides: Partial<PublicationBinding> = {}) {
+  /** `title`: o nome do jogo que a fonte conferiu (MP-48; a sala o guarda na criação). */
+  register(
+    manifest: MultiplayerManifest,
+    overrides: Partial<PublicationBinding> = {},
+    title?: string,
+  ) {
     const binding = publicationBinding(overrides)
-    this.#items.set(binding.publicationId, { binding, manifest })
+    this.#items.set(binding.publicationId, { binding, manifest, ...(title ? { title } : {}) })
     return binding
   }
   async resolve(input: {
@@ -119,6 +124,7 @@ export class ManifestPublications implements RoomOriginResolver {
         origin: { kind: 'publication', binding: item.binding },
         ownershipReceiptHash: 'd'.repeat(64),
         manifest: item.manifest,
+        ...(item.title ? { title: item.title } : {}),
       },
     }
   }

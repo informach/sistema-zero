@@ -29,7 +29,8 @@ export async function availablePort(): Promise<number> {
 }
 
 /** JWT HS256 como o Auth emite (sessão regular de conta, sem perfil, suporte ou Kids). */
-export function jwtFor(actor: MultiplayerActor): string {
+/** `claims`: o que mais o token leva (o `sid` da sessão regular do responsável, MP-47). */
+export function jwtFor(actor: MultiplayerActor, claims: Record<string, unknown> = {}): string {
   const now = Math.floor(Date.now() / 1000)
   const header = Buffer.from(JSON.stringify({ alg: 'HS256', typ: 'JWT' })).toString('base64url')
   const payload = Buffer.from(
@@ -44,6 +45,7 @@ export function jwtFor(actor: MultiplayerActor): string {
       aud: AUDIENCE,
       iat: now,
       exp: now + 600,
+      ...claims,
     }),
   ).toString('base64url')
   const signature = createHmac('sha256', JWT_SECRET)
