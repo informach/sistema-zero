@@ -55,6 +55,4 @@ Depois do vídeo 2, a criança toca na peça que combina com a pista. Na segunda
 1. **Como no vídeo:** Toque na peça que tem três lados. Rever: “No vídeo: a gente olha cada coisa e vê se combina com a pista.”
 2. **Agora outro caso:** Toque na peça que está dentro da caixa e tem três lados. Rever: “No vídeo: confira uma pista, depois a outra.”
 
-**Na apostila (Sua vez de descobrir):** Entre círculo, quadrado e triângulo, escolha uma figura com três lados retos. Referência para quem acompanha: Triângulo.
-
 **Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.

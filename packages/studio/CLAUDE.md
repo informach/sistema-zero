@@ -587,6 +587,21 @@ com120s e o job com20min. O fluxo padrão local continua build+preview no mesmo 
 - "Tirar a marca do Zappy" no menu do bloco marcado, só no editor ligado. Nas outras faixas a marca
   fica guardada sem aparecer. Carga e desfazer não marcam (`recordUndo` falso na carga).
 
+## A aba "Jogar junto" da criança e a sala de quem entra (MP-45, 23/12/2026)
+
+- `multiplayerRooms: 'child'` (prop do host, latchada; só com `multiplayerOnline`) liga a aba
+  "Jogar junto" no `ClassicDock` com o Multiplayer instalado: `PlayTogetherPanel` monta só a
+  `OnlineRoomSection` com `variant="child"` (texto em `editorHost/playTogetherCopy.ts`, convite
+  como link pelo `online.invitationLink`, gerado ao abrir a sala; sem o código da sala da equipe;
+  `PlayerSeal` com número, forma e cor). A loja oferece o Multiplayer oculto também nesse caso.
+- A montagem do jogo da sala mora em `editorHost/onlinePresentation.ts` (`presentOnlineRoomGame`):
+  a seção do editor passa o ambiente Python; a sala de quem entra não (Python recusa com
+  `python-runtime`).
+- `@sistemazero/studio/multiplayer-room` (`roomPlayer/index.ts`): `createRoomPlayer` para a página
+  da sala do Kids (`enter`, `ready`, `start`, `end`, `leave`, `react`, `subscribeReactions`), com a
+  política padrão da prévia e o jogo vindo da sala. A sessão (`labOnline`) ganhou `react` e
+  `subscribeReactions`.
+
 ## Sala online do laboratório do Multiplayer (Etapa 6.4, 08/12/2026)
 
 - Prop `multiplayerOnline` (`studio/multiplayer-online.ts`), latchada e só com `multiplayerLab`. Sem

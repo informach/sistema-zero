@@ -55,6 +55,4 @@ Depois do vídeo 2, o jogo da Faísca, acompanhado pelo Zappy na página. O mome
 1. **Como no vídeo:** O carrinho trouxe duas pedras. Leve as duas para o lago. Rever: “No vídeo: quando chega alguém, a turma fica maior. Quando alguém sai, a turma fica menor.”
 2. **Agora outro caso:** Chegaram mais duas pedras. Leve as duas para o lago. Rever: “No vídeo: a gente conta todos, os que já estavam e os que chegaram.”
 
-**Na apostila (Sua vez de descobrir):** Há 5 peças. Chegam mais 2. Quantas ficam? Referência para quem acompanha: 5+2=7. Mostre as duas peças novas.
-
 **Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.

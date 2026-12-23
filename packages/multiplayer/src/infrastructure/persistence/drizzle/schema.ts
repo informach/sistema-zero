@@ -55,6 +55,12 @@ export const rooms = multiplayer.table(
     spaceKind: text('space_kind', { enum: ['public', 'family', 'institution'] }),
     spaceId: uuid('space_id'),
     hostProfileId: uuid('host_profile_id').notNull(),
+    /**
+     * MP-45: o nome de exibição de quem abriu a sala, da sessão na criação (nunca do corpo). Só a
+     * família da sala o vê na lista dos lugares; quem é de outra família vê o apelido público.
+     * Nulo nas salas de antes da MP-45.
+     */
+    hostLabel: text('host_label'),
     status: text('status', {
       enum: ['reserved', 'lobby', 'running', 'recovering', 'draining', 'closed'],
     })
@@ -107,6 +113,10 @@ export const rooms = multiplayer.table(
       sql`${t.durableTick} between 0 and 4294967295 and ${t.durableCursor} between 0 and 4294967295 and ${t.checkpointCursor} between 0 and ${t.durableCursor}`,
     ),
     strictCheck('rooms_audience_allowed', sql`${t.audience} in ('kids','adult')`),
+    strictCheck(
+      'rooms_host_label_length',
+      sql`${t.hostLabel} is null or char_length(${t.hostLabel}) between 1 and 60`,
+    ),
     strictCheck(
       'rooms_status_allowed',
       sql`${t.status} in ('reserved','lobby','running','recovering','draining','closed')`,
@@ -393,7 +403,15 @@ export const admissionRequests = multiplayer.table(
     profileId: uuid('profile_id').notNull(),
     invitationId: uuid('invitation_id'),
     status: text('status', {
-      enum: ['pending', 'approved', 'denied', 'revoked', 'expired', 'guardian_pending'],
+      enum: [
+        'pending',
+        'approved',
+        'denied',
+        'revoked',
+        'expired',
+        'guardian_pending',
+        'cancelled',
+      ],
     }).notNull(),
     approvedByAccountId: uuid('approved_by_account_id'),
     consentVersion: bigint('consent_version', { mode: 'number' }).notNull().default(0),
@@ -430,7 +448,7 @@ export const admissionRequests = multiplayer.table(
     }),
     strictCheck(
       'admission_status_allowed',
-      sql`${t.status} in ('pending','approved','denied','revoked','expired','guardian_pending')`,
+      sql`${t.status} in ('pending','approved','denied','revoked','expired','guardian_pending','cancelled')`,
     ),
     strictCheck(
       'admission_guardian_via_allowed',

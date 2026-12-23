@@ -134,8 +134,8 @@ def generate():
         card=f'<article class="course-card" style="--perfil:{PALETTES[band][1]}"><img class="course-art" src="{art(band)}" alt=""><div class="course-info"><div class="profile"><span class="dot"></span>{e(p["name"])} · {e(p["ages"].split(";")[0])}</div><h3>{e(p["title"])}</h3><p>{e(p["promise"])}</p><div class="pills"><span class="pill">{total} aulas em vídeo</span><span class="pill">'+('Fundamentos + formação do papel' if shared else 'Três dificuldades de prática')+'</span></div><div class="actions">'+btn('Explorar percurso',f'treinamento/{band}/percurso.html')+'</div></div></article>'
         cards.append(card)
         body=hero(p['name'],p['title'],p['promise'],band)
-        body+='<div class="notice"><b>Produção das aulas</b><p>Os roteiros estão escritos. Os vídeos ainda serão gravados. O aluno terá aulas em vídeo; as apostilas são consultas opcionais.</p></div>'
-        body+='<nav class="tabs" aria-label="Neste percurso"><a href="#aulas">Aulas</a><a href="#pratica">Prática</a><a href="#consulta">Apostila</a><a href="#revisao">Revisão final</a></nav>'
+        body+='<div class="notice"><b>Produção das aulas</b><p>'+('Veja os dois vídeos de cada aula e experimente a atividade na tela.' if band=='faisca' else 'Os roteiros estão escritos. Os vídeos ainda serão gravados. O aluno terá aulas em vídeo; as apostilas são consultas opcionais.')+'</p></div>'
+        body+='<nav class="tabs" aria-label="Neste percurso"><a href="#aulas">Aulas</a><a href="#pratica">Prática</a>'+('' if band=='faisca' else '<a href="#consulta">Apostila</a>')+'<a href="#revisao">Revisão final</a></nav>'
         if not shared:
             body+='<div class="journey"><div class="step"><strong>Aprender</strong><p>'+str(own)+' aulas teóricas</p><a href="#aulas">Ver os roteiros</a></div>'
             for tier,label in [('basico','Básico'),('intermediario','Intermediário'),('avancado','Avançado')]:body+=f'<div class="step"><strong>{label}</strong><p>{counts[band][tier]} questões e passos</p><a href="{tier}-atividades.html">Abrir atividades</a></div>'
@@ -163,7 +163,7 @@ def generate():
                 (folder/('formacao-'+('mediacao' if correction else 'atividades')+'.html')).write_text(layout(p['title'],section,2,p['name']),encoding='utf-8')
         else:
             body+='<p class="lead">Básico: reconhecer e construir a base. Intermediário: aplicar. Avançado: combinar, justificar e conferir uma condição nova.</p><div class="actions">'+''.join(btn(label,f'{tier}-atividades.html',tier!='basico') for tier,label in [('basico','Básico'),('intermediario','Intermediário'),('avancado','Avançado')])+'</div>'
-        body+='<h2 id="consulta">Apostila para consultar</h2><p class="lead">Material opcional com ideias essenciais e exemplos dos vídeos. Word editável e PDF diagramado.</p><div class="actions">'+btn('Abrir PDF',f'../../pdf/Apostila-Educacao-Financeira-{p["name"]}.pdf')+btn('Abrir Word',f'../../documentos/Apostila-Educacao-Financeira-{p["name"]}.docx',True)+'</div>'
+        if band!='faisca':body+='<h2 id="consulta">Apostila para consultar</h2><p class="lead">Material opcional com ideias essenciais e exemplos dos vídeos. Word editável e PDF diagramado.</p><div class="actions">'+btn('Abrir PDF',f'../../pdf/Apostila-Educacao-Financeira-{p["name"]}.pdf')+btn('Abrir Word',f'../../documentos/Apostila-Educacao-Financeira-{p["name"]}.docx',True)+'</div>'
         body+='<div class="actions">'+btn('Cartões de consulta','cartoes-consulta.html',True)+'</div>'
         body+='<h2 id="revisao">Revisão final</h2>'
         if shared:body+='<p class="lead">Revise um plano de acompanhamento ou de ensino usando os casos avançados. Para verificar os próprios fundamentos financeiros, use a revisão final da trilha adulta.</p>'

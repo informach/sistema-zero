@@ -26,3 +26,23 @@ export interface MultiplayerActor {
    */
   readonly session?: HostingSession
 }
+
+/**
+ * O nome que a família da sala vê: o nome de exibição do perfil que a borda injetou (pode vir
+ * URI-encoded), ou um rótulo neutro para o adulto da família. Nunca e-mail ou dado do corpo.
+ */
+export function actorDisplayLabel(actor: MultiplayerActor): string {
+  const raw = actor.edge?.['x-auth-profile-name']
+  if (raw) {
+    let name = raw
+    try {
+      name = decodeURIComponent(raw)
+    } catch {}
+    const clean = name
+      .replace(/[\p{Cc}\p{Cf}]/gu, '')
+      .trim()
+      .slice(0, 60)
+    if (clean) return clean
+  }
+  return 'Adulto da família'
+}

@@ -77,7 +77,10 @@ export function safeStudyDestination(value: unknown): string {
   // Barra ou ponto codificado num segmento muda de sentido conforme quem decodifica.
   if (/%2f|%5c|%2e/i.test(url.pathname)) return '/'
   // A lista de certificados e os recados da criança também podem ser abertos por link.
+  // MP-45: a página do convite da sala de jogo volta depois do login (o código fica no aparelho,
+  // nunca no endereço).
   if (
+    url.pathname === '/sala' ||
     url.pathname === '/certificados' ||
     url.pathname === '/recados' ||
     /^\/recados\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(url.pathname)

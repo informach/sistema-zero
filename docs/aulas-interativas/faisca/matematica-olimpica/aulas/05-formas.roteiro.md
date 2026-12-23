@@ -55,6 +55,4 @@ Depois do vídeo 2, o jogo da Faísca, acompanhado pelo Zappy na página. O mome
 1. **Como no vídeo:** Toque em cada lado do triângulo. Vamos contar! Rever: “No vídeo: a gente conta os lados e os cantos, passando o dedo.”
 2. **Agora outro caso:** Toque em todos os triângulos, até os que viraram. Rever: “No vídeo: a ponta mudou de lugar, mas a forma continua a mesma.”
 
-**Na apostila (Sua vez de descobrir):** Quantos lados retos tem um triângulo? Referência para quem acompanha: Um triângulo é formado por três lados retos.
-
 **Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.

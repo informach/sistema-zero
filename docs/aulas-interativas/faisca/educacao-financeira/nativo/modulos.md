@@ -4,7 +4,7 @@
 
 **Descrição curta:** Aprender educação financeira com explicações em vídeo e prática progressiva.
 
-**Descrição longa:** Explicações, exemplos e retomadas adaptados ao perfil pedagógico. A apostila é consulta opcional. O estudo não promete uma pontuação na olimpíada.
+**Descrição longa:** Explicações, exemplos e retomadas adaptados ao perfil pedagógico. O estudo não promete uma pontuação na olimpíada.
 
 ## Módulo 1 · Fundamentos de educação financeira
 

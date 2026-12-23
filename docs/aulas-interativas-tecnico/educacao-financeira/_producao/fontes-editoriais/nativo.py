@@ -272,13 +272,13 @@ def courses(catalog):
                 blocks.extend([dict(key=video,plannedVideo='Título: '+p['title']+'\n\n'+p['objective']+'\n\nVídeo ainda não gravado. Fala integral: '+p['key']),dict(key=bridge,content=dict(kind='dialogue',pose='speaking',text='Você pode rever a explicação. A prática continua nas atividades deste percurso.'))])
                 video_parts.append(dict(lessonSlug=slug+'-aula-'+str(li),videoKey=video,partKey=p['key'],title=p['title'],topic=p['topic'],plannedPoster=f'capas-das-aulas/aula-{li:02d}-parte-{pi:02d}.png'))
                 sections.append(dict(key='parte-'+str(pi),title=p['title'],objective=p['objective'],intent='explanation',blockKeys=[video,bridge],workspaceKey=None,externalTool=None,pendingMedia=[],completion=dict(version=1,blockIds=[video])))
-            if li==1:
+            if li==1 and band!='faisca':
                 blocks.append(dict(key='consulta',content=dict(kind='materials',title='Apostila do curso',items=[],bookPreview=True)))
                 sections[0]['blockKeys'].append('consulta')
             manifest=dict(version=5,courseSlug=slug,lessonSlug=slug+'-aula-'+str(li),title=l['title'],blocks=blocks,sections=sections)
             if band in ('faisca', 'explorador', 'construtor', 'inventor', 'arquiteto', 'visionario', 'realizador'): incluir_pratica(manifest,li,band)
             path=folder/'nativo'/f'aula-{li}.manifesto.json';save(path,manifest);native.append(path.relative_to(REPO).as_posix())
-        md=['# '+c['name'],'','**Título do curso:** '+c['name'],'','**Descrição curta:** Aprender educação financeira com explicações em vídeo e prática progressiva.','','**Descrição longa:** '+('Base comum até o Ensino Médio e formação específica do papel.' if c.get('foundationModule') else 'Explicações, exemplos e retomadas adaptados ao perfil pedagógico. A apostila é consulta opcional. O estudo não promete uma pontuação na olimpíada.'),'','## Módulo 1 · Fundamentos de educação financeira','','**Resumo:** Conhecer as relações, observar exemplos e preparar a aplicação em situações novas.','']
+        md=['# '+c['name'],'','**Título do curso:** '+c['name'],'','**Descrição curta:** Aprender educação financeira com explicações em vídeo e prática progressiva.','','**Descrição longa:** '+('Base comum até o Ensino Médio e formação específica do papel.' if c.get('foundationModule') else 'Explicações, exemplos e retomadas adaptados ao perfil pedagógico.'+('' if band=='faisca' else ' A apostila é consulta opcional.')+' O estudo não promete uma pontuação na olimpíada.'),'','## Módulo 1 · Fundamentos de educação financeira','','**Resumo:** Conhecer as relações, observar exemplos e preparar a aplicação em situações novas.','']
         for li,l in enumerate(lessons,1):
             if c.get('foundationModule') and li==15:md += ['','## Módulo 2 · '+('Acompanhamento em família' if band.endswith('responsaveis') else 'Ensino e mediação'),'','**Resumo:** Aplicar os fundamentos ao papel, com apoios e avaliação coerentes.','']
             md += ['### Aula '+str(li)+'. '+l['title'],'']

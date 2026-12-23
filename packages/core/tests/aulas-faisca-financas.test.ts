@@ -41,7 +41,16 @@ for (const [i, casos] of aulas.entries()) {
     const manifesto = JSON.parse(readFileSync(file, 'utf8'))
     expect(isLearningManifest(manifesto)).toBe(true)
     expect(manifesto.sections.at(-1).completion.blockIds).toEqual(['faca-voce'])
-    expect(manifesto.retireBlockKeys).toEqual(['ponte-1', 'ponte-2'])
+    expect(manifesto.retireBlockKeys).toEqual([
+      'ponte-1',
+      'ponte-2',
+      ...(i === 0 ? ['consulta'] : []),
+    ])
+    expect(manifesto.blocks.map((block: { key: string }) => block.key)).toEqual([
+      'video-1',
+      'video-2',
+      'faca-voce',
+    ])
     const block = manifesto.blocks.at(-1).content
     if (!isInteractiveBlock(block) || block.activity.type !== 'faisca-game') throw Error(file)
     expect(block.required).toBe(true)

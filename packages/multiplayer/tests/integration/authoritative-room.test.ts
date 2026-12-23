@@ -8,6 +8,7 @@ import { ROOM_CLOSE_CODES } from '../../src/infrastructure/colyseus/authoritativ
 import { dbTest } from '../helpers/db-test'
 import { key, teamActor } from '../helpers/room-service'
 import {
+  INTERNAL_TOKEN,
   manifestFor,
   Player,
   post,
@@ -28,10 +29,16 @@ afterEach(async () => {
   for (const harness of harnesses.splice(0)) await harness.dispose()
 })
 
-async function openRoom(harness: RoomsHarness, rules: unknown, host = new Player(harness)) {
+async function openRoom(
+  harness: RoomsHarness,
+  rules: unknown,
+  host = new Player(harness),
+  /** A conta da sala (a família): por padrão, uma conta qualquer. */
+  account?: string,
+) {
   const manifest = manifestFor(rules, harness.kernelHash)
   harness.artifacts.register(manifest.rulesHash, rules)
-  const binding = harness.publications.register(manifest)
+  const binding = harness.publications.register(manifest, account ? { accountId: account } : {})
   const created = await post<{ room: { roomId: string; generation: number } }>(
     harness,
     '/v1/rooms',
@@ -130,6 +137,139 @@ dbTest(
     })
     expect(bypass.status).not.toBe(200)
     expect(bypass.headers.get('access-control-allow-origin')).toBeNull()
+  },
+  60_000,
+)
+
+/** GET na API das salas com a identidade da borda (a conta pode ser outra que o perfil). */
+async function getAs(
+  harness: RoomsHarness,
+  path: string,
+  actor: { subjectId: string; role: string },
+  extra: Record<string, string> = {},
+) {
+  const response = await fetch(`${harness.endpoint}${path}`, {
+    headers: {
+      'x-internal-token': INTERNAL_TOKEN,
+      'x-auth-user-id': actor.subjectId,
+      'x-auth-user-role': actor.role,
+      'x-auth-user-status': 'active',
+      ...extra,
+    },
+  })
+  return { status: response.status, body: (await response.json()) as Record<string, unknown> }
+}
+
+dbTest(
+  'MP-45 de ponta a ponta: convite, pedido cancelado e refeito, aprovação, lugar, partida e reação',
+  async () => {
+    const harness = await rooms()
+    // Quem é chamado é da família da sala (a conta da sala é a dele); quem abre é outra pessoa.
+    const guest = new Player(harness)
+    const { host, roomId, generation } = await openRoom(
+      harness,
+      race2d,
+      new Player(harness),
+      guest.actor.subjectId,
+    )
+    await host.join(roomId, generation)
+    const issued = await post<{ invitation: { code: string } }>(
+      harness,
+      `/v1/rooms/${roomId}/invitations`,
+      host.actor,
+      {},
+    )
+    expect(issued.status).toBe(201)
+    const code = issued.body.invitation.code
+    const ask = () =>
+      post<{ request: { id: string; status: string } }>(
+        harness,
+        '/v1/invitations/request',
+        guest.actor,
+        { code },
+      )
+    // Pede e desiste: o pedido cancelado some da lista de quem abriu.
+    const first = await ask()
+    expect(first.body.request.status).toBe('pending')
+    const cancelled = await post<{ request: { status: string } }>(
+      harness,
+      `/v1/admissions/${first.body.request.id}/cancel`,
+      guest.actor,
+      {},
+    )
+    expect(cancelled.body.request.status).toBe('cancelled')
+    expect((await getAs(harness, `/v1/rooms/${roomId}/admissions`, host.actor)).body).toEqual({
+      requests: [],
+    })
+    // Pede de novo (um pedido novo) e quem abriu aprova.
+    const asked = await ask()
+    expect(asked.body.request.id).not.toBe(first.body.request.id)
+    const decided = await post(
+      harness,
+      `/v1/rooms/${roomId}/admissions/${asked.body.request.id}/approve`,
+      host.actor,
+      {},
+    )
+    expect(decided.status).toBe(200)
+    const status = await getAs(harness, `/v1/admissions/${asked.body.request.id}`, guest.actor)
+    expect(status.body).toMatchObject({
+      request: { status: 'approved', room: { roomId, generation } },
+    })
+    await guest.join(roomId, generation)
+    // Os lugares para quem tem lugar: quem abriu e você; sem lugar, nada.
+    const roster = await getAs(harness, `/v1/rooms/${roomId}/roster`, guest.actor)
+    expect(roster.status).toBe(200)
+    expect(
+      (roster.body.players as { host: boolean; you: boolean }[]).map((p) => [p.host, p.you]),
+    ).toEqual([
+      [true, false],
+      [false, true],
+    ])
+    const outsider = new Player(harness)
+    expect((await getAs(harness, `/v1/rooms/${roomId}/roster`, outsider.actor)).status).toBe(404)
+    // A partida e a reação de quem entrou chegam a quem abriu.
+    await startMatch(host, [host, guest])
+    guest.send(ROOM_CLIENT_MESSAGES.react, { reaction: 'valeu' })
+    await until(() => host.reactions.length === 1, 'a reação de quem entrou')
+    expect(host.reactions[0]).toEqual({ slot: guest.slot, reaction: 'valeu' })
+  },
+  60_000,
+)
+
+dbTest(
+  'MP-45: reação pronta vai a todos com o número do lugar, uma a cada 2 s por pessoa, sem texto livre',
+  async () => {
+    const harness = await rooms()
+    const { host, roomId, generation } = await openRoom(harness, race2d)
+    const players = [host, new Player(harness), new Player(harness)]
+    for (const player of players) await player.join(roomId, generation)
+    const second = players[1]!
+    second.send(ROOM_CLIENT_MESSAGES.react, { reaction: 'boa' })
+    await until(
+      () => players.every((player) => player.reactions.length === 1),
+      'a reação chegou a todos',
+    )
+    for (const player of players)
+      expect(player.reactions).toEqual([{ slot: second.slot, reaction: 'boa' }])
+    // Logo em seguida: recusada pelo limite, e ninguém recebe.
+    second.send(ROOM_CLIENT_MESSAGES.react, { reaction: 'haha' })
+    await until(() => second.refused.some((r) => r.code === 'RATE_LIMITED'), 'limite de 2 s')
+    // Texto livre, reação fora da lista ou campo a mais: fora do protocolo.
+    host.send(ROOM_CLIENT_MESSAGES.react, { reaction: 'oi, me chama' })
+    host.send(ROOM_CLIENT_MESSAGES.react, { reaction: 'boa', text: 'oi' })
+    await until(
+      () => host.refused.filter((r) => r.code === 'PROTOCOL_MISMATCH').length >= 2,
+      'recusas de formato',
+    )
+    // Outra pessoa reage na hora: o limite é por pessoa.
+    players[2]!.send(ROOM_CLIENT_MESSAGES.react, { reaction: 'uau' })
+    await until(() => host.reactions.length === 2, 'a reação de outra pessoa')
+    expect(host.reactions[1]).toEqual({ slot: players[2]!.slot, reaction: 'uau' })
+    // Passados os 2 s, a mesma pessoa reage de novo.
+    await new Promise((resolve) => setTimeout(resolve, limits.reactionIntervalMs + 50))
+    second.send(ROOM_CLIENT_MESSAGES.react, { reaction: 'valeu' })
+    await until(() => host.reactions.length === 3, 'a segunda reação depois do intervalo')
+    expect(players.every((player) => player.closedWith === null)).toBe(true)
   },
   60_000,
 )

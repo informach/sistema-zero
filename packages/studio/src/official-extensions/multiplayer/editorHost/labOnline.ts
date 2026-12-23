@@ -7,6 +7,8 @@
  * Revoga ao trocar de projeto ou de fontes, ao entrar noutra sala, ao perder o direito (o servidor
  * acaba a sessão) e ao sair. Nada vai para o documento do projeto.
  */
+
+import type { RoomReaction, RoomReactionEvent } from '@sistemazero/core/multiplayer/reactions'
 import type { BridgeCloseReason } from '@sistemazero/multiplayer-client/bridge'
 import type {
   HostAdmission,
@@ -135,6 +137,10 @@ export interface OnlineLabSession {
   /** Quem hospeda encerra a sala para todos (o lugar de anfitriã fica livre na hora). */
   end(): Promise<void>
   leave(): Promise<void>
+  /** MP-45: manda uma das reações prontas pela sala atual (sem sala, nada sai). */
+  react(reaction: RoomReaction): boolean
+  /** As reações que a sala repassa (de qualquer sala em que a pessoa entrar depois). */
+  subscribeReactions(listener: (event: RoomReactionEvent) => void): () => void
 }
 
 /** O prazo pedido pelo servidor para repetir a criação (o mapa do Mundo 3D em preparo). */
@@ -190,6 +196,7 @@ export function createOnlineLabSession(deps: OnlineLabDeps): OnlineLabSession {
     closing: 'idle' | 'pending' | 'ended'
   } | null = null
   let opening: AbortController | null = null
+  const reactionListeners = new Set<(event: RoomReactionEvent) => void>()
   /**
    * O pedido de criação que ainda não trouxe sala: repetir o mesmo pedido (a resposta perdida num
    * 504, outro clique) leva a mesma chave e o servidor devolve a sala que já criou. Sala recebida
@@ -331,9 +338,23 @@ export function createOnlineLabSession(deps: OnlineLabDeps): OnlineLabSession {
       if (!now || now.id !== active.projectId || deps.projectKey(now) !== active.projectKey)
         void teardown('failed', { code: 'changed' })
     })
-    active.stopSession = session.subscribe(() => {
+    const stopState = session.subscribe(() => {
       if (current === active) observe(active)
     })
+    const stopReactions = session.subscribeReactions((event) => {
+      if (current !== active) return
+      for (const listener of [...reactionListeners]) {
+        try {
+          listener(event)
+        } catch (error) {
+          console.error('[multiplayer]', error)
+        }
+      }
+    })
+    active.stopSession = () => {
+      stopState()
+      stopReactions()
+    }
     void session.closed.then((reason: HostCloseReason) => {
       if (current !== active) return
       // O aviso de encerramento pode chegar antes da resposta HTTP. Só esse aviso
@@ -512,6 +533,15 @@ export function createOnlineLabSession(deps: OnlineLabDeps): OnlineLabSession {
     },
     async leave() {
       await teardown('closed', null)
+    },
+    react(reaction) {
+      return current ? current.session.react(reaction) : false
+    },
+    subscribeReactions(listener) {
+      reactionListeners.add(listener)
+      return () => {
+        reactionListeners.delete(listener)
+      }
     },
   }
 }

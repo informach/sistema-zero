@@ -22,7 +22,7 @@ import {
 import type { ProfileRevocation } from '@sistemazero/core/multiplayer/profile-revocation'
 import { and, asc, desc, eq, gt, inArray, isNull, lte, ne, or, sql } from 'drizzle-orm'
 import { z } from 'zod'
-import type { MultiplayerActor } from '../../domain/actor'
+import { actorDisplayLabel, type MultiplayerActor } from '../../domain/actor'
 import type { HostingPolicy } from '../../domain/ports/hosting-policy.port'
 import { type PlayPeople, PlayPeopleUnavailable } from '../../domain/ports/play-people.port'
 import { RoomRefusal } from '../../domain/room-refusal'
@@ -81,6 +81,20 @@ export interface RoomParticipantsView {
   readonly participants: readonly {
     readonly slot: number
     readonly profileId: string
+    readonly label: string | null
+    readonly host: boolean
+    readonly you: boolean
+  }[]
+}
+
+/**
+ * Os lugares da sala vistos por quem tem lugar nela (MP-45, a tela da sala e a barra da partida).
+ * Quem é da família da sala vê os nomes; quem é de outra família (ou convidado) vê só apelidos
+ * públicos. Nunca o perfil: só o número do lugar, quem abriu a sala e quem é você.
+ */
+export interface RoomRosterView {
+  readonly players: readonly {
+    readonly slot: number
     readonly label: string | null
     readonly host: boolean
     readonly you: boolean
@@ -173,7 +187,7 @@ export class InvitationService {
     const label = guest
       ? guestLabelOf(actor)
       : sameFamily
-        ? labelOf(actor)
+        ? actorDisplayLabel(actor)
         : await this.publicNickname(profileId)
     if (label === null) return refuse('SPACE_FORBIDDEN', 'public_nickname_required')
     return this.inRoom(found.room.id, async (context, room) => {
@@ -297,6 +311,129 @@ export class InvitationService {
         ? { ...row.request, status: 'expired' as const }
         : row.request
     return this.view(request, row.room)
+  }
+
+  /**
+   * Quem pediu desiste do próprio pedido ("Cancelar o pedido", MP-45). Só o que ainda espera vira
+   * `cancelled`; o que já tem situação final (inclusive o aprovado) volta como está. Pedido de
+   * outra pessoa, ou id que não existe: a mesma resposta do convite inválido.
+   */
+  async cancel(actor: MultiplayerActor, rawRequestId: string): Promise<AdmissionRequestView> {
+    const parsed = uuid.safeParse(rawRequestId)
+    if (!parsed.success) return refuse('INVITE_INVALID')
+    const requestId = parsed.data.toLowerCase()
+    const [known] = await this.deps.db
+      .select({ roomId: admissionRequests.roomId, profileId: admissionRequests.profileId })
+      .from(admissionRequests)
+      .where(eq(admissionRequests.id, requestId))
+    if (!known || known.profileId !== actor.subjectId.toLowerCase()) return refuse('INVITE_INVALID')
+    return this.inRoom(known.roomId, async (context, room) => {
+      const now = this.deps.clock()
+      await this.expirePending(context, room.id, now)
+      const [updated] = await context.db
+        .update(admissionRequests)
+        .set({ status: 'cancelled', decidedAt: now })
+        .where(
+          and(
+            eq(admissionRequests.id, requestId),
+            eq(admissionRequests.profileId, known.profileId),
+            inArray(admissionRequests.status, WAITING),
+          ),
+        )
+        .returning()
+      if (updated) return this.view(updated, room)
+      const [row] = await context.db
+        .select()
+        .from(admissionRequests)
+        .where(eq(admissionRequests.id, requestId))
+      if (!row) return refuse('INVITE_INVALID')
+      return this.view(row, room)
+    })
+  }
+
+  /**
+   * Os lugares da sala para quem TEM lugar nela (MP-45): o número, quem abriu a sala, quem é você
+   * e o rótulo. A família da sala vê o nome de quem abriu e os rótulos dos pedidos (o nome de quem
+   * é da família, o apelido de quem é de fora). Quem é de outra família, ou convidado, vê de quem
+   * é da família da sala só o apelido público (do Members); sem apelido, o rótulo fica vazio e a
+   * tela mostra o número do lugar. Sem lugar: o mesmo que uma sala que não existe.
+   */
+  async roster(actor: MultiplayerActor, rawRoomId: string): Promise<RoomRosterView> {
+    const roomId = this.roomIdOf(rawRoomId)
+    const [room] = await this.deps.db.select().from(rooms).where(eq(rooms.id, roomId))
+    if (!room || room.status === 'closed') return refuse('INVITE_INVALID')
+    const now = this.deps.clock()
+    const seated = await this.deps.db
+      .select({
+        profileId: roomParticipants.profileId,
+        slot: roomParticipants.slot,
+        status: roomParticipants.status,
+        reservationUntil: roomParticipants.reservationUntil,
+      })
+      .from(roomParticipants)
+      .where(and(eq(roomParticipants.roomId, room.id), ne(roomParticipants.status, 'left')))
+      .orderBy(asc(roomParticipants.slot))
+    const present = seated.filter(
+      (row) =>
+        row.status !== 'reserved' || (row.reservationUntil !== null && row.reservationUntil > now),
+    )
+    const self = actor.subjectId.toLowerCase()
+    if (!present.some((row) => row.profileId === self)) return refuse('INVITE_INVALID')
+    const approved = await this.deps.db
+      .select({
+        profileId: admissionRequests.profileId,
+        label: admissionRequests.displayLabel,
+        guardianVia: admissionRequests.guardianVia,
+        audience: admissionRequests.participantAudience,
+      })
+      .from(admissionRequests)
+      .where(
+        and(
+          eq(admissionRequests.roomId, room.id),
+          eq(admissionRequests.status, 'approved'),
+          inArray(
+            admissionRequests.profileId,
+            present.map((row) => row.profileId),
+          ),
+        ),
+      )
+      .orderBy(desc(admissionRequests.createdAt))
+    const admitted = new Map<string, { label: string | null; outsider: boolean }>()
+    for (const row of approved)
+      if (!admitted.has(row.profileId))
+        admitted.set(row.profileId, {
+          label: row.label,
+          outsider:
+            row.audience === 'guest' ||
+            row.guardianVia === 'guardian' ||
+            row.guardianVia === 'trusted_link',
+        })
+    const family =
+      actor.session?.kind !== 'guest' && actor.accountId.toLowerCase() === room.authorAccountId
+    const others = present.filter((row) => row.profileId !== self)
+    // Quem é de fora vê a família da sala só pelo apelido público.
+    const needNicknames = family
+      ? []
+      : others.filter((row) => !admitted.get(row.profileId)?.outsider).map((row) => row.profileId)
+    const nicknames = needNicknames.length
+      ? await this.nicknames(needNicknames)
+      : new Map<string, string | null>()
+    return {
+      players: present.map((row) => {
+        const you = row.profileId === self
+        const entry = admitted.get(row.profileId)
+        let label: string | null = null
+        if (!you) {
+          if (family)
+            label =
+              row.profileId === room.authorProfileId
+                ? (room.hostLabel ?? entry?.label ?? null)
+                : (entry?.label ?? null)
+          else label = entry?.outsider ? entry.label : (nicknames.get(row.profileId) ?? null)
+        }
+        return { slot: row.slot, label, host: row.profileId === room.hostProfileId, you }
+      }),
+    }
   }
 
   /** Os pedidos esperando, só para quem hospeda. */
@@ -1057,24 +1194,4 @@ function guestLabelOf(actor: MultiplayerActor): string | null {
     return null
   }
   return parseSponsoredGuestNickname(name) ? name : null
-}
-
-/**
- * O nome que quem hospeda vê: o nome de exibição do perfil que a borda injetou (pode vir
- * URI-encoded), ou um rótulo neutro para o adulto da família. Nunca e-mail ou dado do corpo.
- */
-function labelOf(actor: MultiplayerActor): string {
-  const raw = actor.edge?.['x-auth-profile-name']
-  if (raw) {
-    let name = raw
-    try {
-      name = decodeURIComponent(raw)
-    } catch {}
-    const clean = name
-      .replace(/[\p{Cc}\p{Cf}]/gu, '')
-      .trim()
-      .slice(0, 60)
-    if (clean) return clean
-  }
-  return 'Adulto da família'
 }

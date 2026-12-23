@@ -84,15 +84,43 @@ export interface GatewayProcess {
 }
 
 /**
+ * O Auth de verdade atrás da borda (o ensaio das telas da criança): a borda confere o RS256 pelo
+ * JWKS do Auth, encaminha as rotas `/auth/*` a ele e confere nele a sessão de estudo e a de
+ * convidado a cada pedido. Sem isto, a borda só aceita o HS256 de teste de `jwtFor`.
+ */
+export interface GatewayAuth {
+  readonly url: string
+  readonly internalToken: string
+  readonly jwksUrl: string
+  readonly issuer: string
+  readonly audience: string
+}
+
+/**
  * `socketOrigins`: origens a mais que podem abrir o socket, além da do app de teste (o editor do
  * ensaio no navegador, em loopback: a borda só aceita https ou http de loopback).
  */
 export async function startGateway(
   serviceEndpoint: string,
-  options: { socketOrigins?: readonly string[]; port?: number } = {},
+  options: { socketOrigins?: readonly string[]; port?: number; auth?: GatewayAuth } = {},
 ): Promise<GatewayProcess> {
   // `port`: a mesma borda de volta no mesmo endereço (o ensaio da queda no navegador).
   const port = options.port ?? (await availablePort())
+  const jwt = options.auth
+    ? {
+        JWT_JWKS_URL: options.auth.jwksUrl,
+        JWT_ALGORITHMS: 'RS256',
+        JWT_ISSUER: options.auth.issuer,
+        JWT_AUDIENCE: options.auth.audience,
+        AUTH_URL: options.auth.url,
+        AUTH_INTERNAL_TOKEN: options.auth.internalToken,
+      }
+    : {
+        JWT_HS256_SECRET: JWT_SECRET,
+        JWT_ALGORITHMS: 'HS256',
+        JWT_ISSUER: ISSUER,
+        JWT_AUDIENCE: AUDIENCE,
+      }
   const child = Bun.spawn([process.execPath, '--no-env-file', 'src/index.ts'], {
     cwd: resolve(import.meta.dir, '../../../api-gateway'),
     // Só o que a config real exige para subir (como o teste de boot do gateway) e o Multiplayer.
@@ -106,10 +134,7 @@ export async function startGateway(
       LOG_LEVEL: 'error',
       PORT: String(port),
       SHUTDOWN_DRAIN_MS: '0',
-      JWT_HS256_SECRET: JWT_SECRET,
-      JWT_ALGORITHMS: 'HS256',
-      JWT_ISSUER: ISSUER,
-      JWT_AUDIENCE: AUDIENCE,
+      ...jwt,
       MULTIPLAYER_URL: serviceEndpoint,
       MULTIPLAYER_INTERNAL_TOKEN: INTERNAL_TOKEN,
       MULTIPLAYER_SOCKET_ORIGINS: [GATEWAY_ORIGIN, ...(options.socketOrigins ?? [])].join(','),

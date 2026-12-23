@@ -95,9 +95,10 @@ estreito, como antes:
 onCancelar, onVoltar})` lê `GET /api/multiplayer/pedidos/:requestId` até a situação final e mostra
 "Pedido enviado" (`guardian_pending`), "Seu responsável deixou" (`pending`) e "Desta vez não deu"
 (`denied`, `expired`, `revoked` e o 404); no `approved`, sem janela, chama `onAprovado(room)`. A
-leitura que falha guarda a janela e tenta de novo. O Esc só fecha a recusa. "Cancelar o pedido" só
-avisa quem monta (não há rota para a criança cancelar). Não está montado em lugar nenhum: a tela do
-convite é da MP-45. Testes: `tests/multiplayer-pedido.test.tsx` (+ o fixture de DOM).
+leitura que falha guarda a janela e tenta de novo. O Esc só fecha a recusa. MP-45 (23/12): sem
+`hostLabel` (o pedido não traz o apelido; o texto diz "quem abriu a sala"), e "Cancelar o pedido"
+cancela de verdade (`POST /api/multiplayer/pedidos/:id/cancelar`, `cancelled` sem janela); se o
+cancelamento falha, a janela fica. Testes: `tests/multiplayer-pedido.test.tsx` (+ o fixture de DOM).
 
 ## A escala do dinheiro nos laboratórios do Visionário (22/12/2026)
 
@@ -905,7 +906,10 @@ Desenho completo: `docs/voz-do-zappy.md`, "A voz do Zappy na plataforma".
   (`CANONICAL_REFUSALS_AS_GIVEN`); só o resto vira 503 `SERVICE_UNAVAILABLE`. `NativeCreationReferenceError` (`server/native-creation-download.ts`) distingue a cópia
   que não confere (409) da leitura que expirou (503).
 - `CallOpts.headers` (só a `idempotency-key` hoje) entra na assinatura HMAC, como a borda confere.
-- A sessão da criança não alcança `/api/multiplayer/*` (`kids-bff-policy.ts`).
+- MP-45 (23/12): a sessão de ALUNO alcança só as rotas da sala que a criança usa
+  (`KIDS_MULTIPLAYER_ROUTES` em `kids-bff-policy.ts`, método a método); suporte nunca; as do
+  responsável (`/api/multiplayer/responsavel/*`) nunca. Rotas novas: `cancelAdmission` (POST, sem
+  corpo) e `roster` (GET, os lugares de quem tem lugar).
 - `lib/multiplayer-online.ts`: o adaptador do Estúdio (`multiplayerOnline`), criado pelo
   `studio-full-client` só com `multiplayerLab`. A `idempotency-key` é a do PEDIDO, que o Estúdio
   repete depois de uma falha; nunca sorteie uma por tentativa.

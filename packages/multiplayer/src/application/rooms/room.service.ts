@@ -3,7 +3,7 @@ import { MULTIPLAYER_LIMITS_V1 } from '@sistemazero/core/multiplayer'
 import { type RoomOrigin, roomOriginAuthor } from '@sistemazero/core/multiplayer/room-origin'
 import { and, asc, eq, inArray, lte, ne } from 'drizzle-orm'
 import { z } from 'zod'
-import type { MultiplayerActor } from '../../domain/actor'
+import { actorDisplayLabel, type MultiplayerActor } from '../../domain/actor'
 import type { HostingPolicy } from '../../domain/ports/hosting-policy.port'
 import type {
   ResolvedRoomOrigin,
@@ -294,6 +294,7 @@ export class RoomService {
           authorSlot: slot.slot,
           audience: author.audience,
           hostProfileId: host,
+          hostLabel: actorDisplayLabel(actor),
           status: 'reserved',
           generation: 1,
           processId: this.deps.processId,

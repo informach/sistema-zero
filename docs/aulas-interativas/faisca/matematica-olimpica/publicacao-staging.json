@@ -1,6 +1,6 @@
 {
   "environment": "staging",
-  "checkedAt": "2026-12-12T21:02:35.710148+00:00",
+  "checkedAt": "2026-12-23T17:04:28.007Z",
   "state": "published-for-staging-homologation",
   "courseStatus": "published",
   "courseId": "48c71547-8572-463f-a22e-f02e856d232d",
@@ -33,180 +33,439 @@
     {
       "id": "d39fd78d-f431-4f73-b8df-c470923d45ce",
       "slug": "matematica-olimpica-faisca-01-um-a-um",
-      "published": false,
-      "sections": 4,
+      "title": "Um lugar para cada peça",
+      "manifest": "aulas/01-um-a-um.manifesto.json",
+      "manifestSha256": "3a4681401cd0706deb78b90e86125c059d5259118842c7ed2e665c9443ebdff3",
+      "published": true,
+      "sections": 3,
       "plannedVideos": 2,
-      "readyVideos": 0,
-      "attachments": [
+      "readyVideos": 2,
+      "attachments": [],
+      "videos": [
         {
-          "id": "2d694fda-279e-4a44-b12e-7da202ab85d3",
-          "label": "Apostila ilustrada do curso",
-          "fileType": "application/pdf",
-          "sizeBytes": 4987178,
-          "private": true
+          "part": 1,
+          "title": "Um ursinho em cada cadeira",
+          "file": "A1-P1.mp4",
+          "sha256": "0b01053c4f61395da91385d8e7eeec30470644b43f019339425c0b315119d51d",
+          "vimeoId": "1257639241",
+          "durationSeconds": 82,
+          "cover": "capas/aula-01-parte-01.png",
+          "coverSha256": "ddef0d7f6682fd014d2bf18ddc90c3a5787b25b3e2e6b173c021b24e483b1d24"
         },
         {
-          "id": "91a04b8f-9187-4990-aa27-78fe82aa04b6",
-          "label": "Apostila editável do curso",
-          "fileType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-          "sizeBytes": 1354817,
-          "private": true
-        },
-        {
-          "id": "4cc9fe10-fa2c-4d6c-822b-ed909758d355",
-          "label": "Atividades: apoio opcional para imprimir",
-          "fileType": "application/pdf",
-          "sizeBytes": 6419390,
-          "private": true
-        },
-        {
-          "id": "3d5cfc23-e2b0-4196-824e-bc5a6b859e18",
-          "label": "Atividades: apoio opcional editável",
-          "fileType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-          "sizeBytes": 1217840,
-          "private": true
+          "part": 2,
+          "title": "Contar cada um uma vez",
+          "file": "A1-P2.mp4",
+          "sha256": "25e198eaa354011cbdae0889a97aeeac306512b09072d58d3425eaa74d20c7c6",
+          "vimeoId": "1257639242",
+          "durationSeconds": 83,
+          "cover": "capas/aula-01-parte-02.png",
+          "coverSha256": "56bca8dd143b1c74aca32e26f78943099d7518cd3f8ceea34513cdf0aff16f05"
         }
       ]
     },
     {
       "id": "28f30aef-50aa-4997-b289-6821df93608d",
       "slug": "matematica-olimpica-faisca-02-juntar-retirar",
-      "published": false,
+      "title": "O que chegou e o que saiu",
+      "manifest": "aulas/02-juntar-retirar.manifesto.json",
+      "manifestSha256": "4b1988122114f2365f1780ee0674ab85000598c6477db3db16555ea4de5781b3",
+      "published": true,
       "sections": 3,
       "plannedVideos": 2,
-      "readyVideos": 0,
-      "attachments": []
+      "readyVideos": 2,
+      "attachments": [],
+      "videos": [
+        {
+          "part": 1,
+          "title": "Chegaram mais patinhos",
+          "file": "A2-P1.mp4",
+          "sha256": "2de0f03c1be469a238bb825233501e136139b2213174a2d371b91327ccf16521",
+          "vimeoId": "1257639240",
+          "durationSeconds": 64,
+          "cover": "capas/aula-02-parte-01.png",
+          "coverSha256": "111e88311da5baa677d6ca1088f2f6a01b323cba67513f0ff483c23d51cbe3b0"
+        },
+        {
+          "part": 2,
+          "title": "Saíram dois patinhos",
+          "file": "A2-P2.mp4",
+          "sha256": "eedc766e88b826ecf7033d9fa33041bf4a00446c16170953624e2864eef7ea8a",
+          "vimeoId": "1257639279",
+          "durationSeconds": 72,
+          "cover": "capas/aula-02-parte-02.png",
+          "coverSha256": "183fc4ff2ef64c40654b3509cf395cefb2437f7eabcbe62509365eb5f75e9c32"
+        }
+      ]
     },
     {
       "id": "47f494a6-3c66-444a-a3de-bdf34ec48b3e",
       "slug": "matematica-olimpica-faisca-03-igual-diferente",
-      "published": false,
-      "sections": 2,
+      "title": "Como deixar os grupos iguais",
+      "manifest": "aulas/03-igual-diferente.manifesto.json",
+      "manifestSha256": "80eb2e297d80c47223c2fc2847ca4cc5132b882bedaab62d1e5f355887e5f25f",
+      "published": true,
+      "sections": 3,
       "plannedVideos": 2,
-      "readyVideos": 0,
-      "attachments": []
+      "readyVideos": 2,
+      "attachments": [],
+      "videos": [
+        {
+          "part": 1,
+          "title": "Quem sobra sem par",
+          "file": "A3-P1.mp4",
+          "sha256": "dc048d968eeaeb964e7e6b88d1fc400dd21599de451b510edfb88f1175ed9bef",
+          "vimeoId": "1257639278",
+          "durationSeconds": 78,
+          "cover": "capas/aula-03-parte-01.png",
+          "coverSha256": "857e92445920deb5422815877e3505e3f6b88b2ab5068e892a92a8af6db4495c"
+        },
+        {
+          "part": 2,
+          "title": "Passar um deixa igual",
+          "file": "A3-P2.mp4",
+          "sha256": "63e51a0b9135843ff7c0a5c088e4d829321f502db75298dce81ba90eea04a152",
+          "vimeoId": "1257639311",
+          "durationSeconds": 83,
+          "cover": "capas/aula-03-parte-02.png",
+          "coverSha256": "3a83bcd4f3ddad8cff5a438b1cc2ab26673d3c662f538bd14efd75675274aec2"
+        }
+      ]
     },
     {
       "id": "d2285b88-ca14-4b4a-bd0a-8bd39c04f49d",
       "slug": "matematica-olimpica-faisca-04-bloco",
-      "published": false,
+      "title": "A parte que recomeça",
+      "manifest": "aulas/04-bloco.manifesto.json",
+      "manifestSha256": "3aea36cb8f2245a3ada4839a942e367c0fcdf30f9b393070b0bf8db22ea784d5",
+      "published": true,
       "sections": 3,
       "plannedVideos": 2,
-      "readyVideos": 0,
-      "attachments": []
+      "readyVideos": 2,
+      "attachments": [],
+      "videos": [
+        {
+          "part": 1,
+          "title": "O pedacinho que volta",
+          "file": "A4-P1.mp4",
+          "sha256": "6c49f069a03c9a633eb13a083b857bf9feaaacc1e746dfa19be5dde7da210686",
+          "vimeoId": "1257639312",
+          "durationSeconds": 76,
+          "cover": "capas/aula-04-parte-01.png",
+          "coverSha256": "72d350f72bef62edc5d7947089bce5a7243a4645ed498998093852b0aaf05b22"
+        },
+        {
+          "part": 2,
+          "title": "Um ritmo com o corpo",
+          "file": "A4-P2.mp4",
+          "sha256": "06c73356b5516e9be79ed647f727ced70e085ba8b317b1bf9813b240278cb8a2",
+          "vimeoId": "1257639332",
+          "durationSeconds": 67,
+          "cover": "capas/aula-04-parte-02.png",
+          "coverSha256": "527adcce4ca3ad366c2f1055f3d25b8865e11bbcf84d6acabed6777efb0f5b8c"
+        }
+      ]
     },
     {
       "id": "7e8d3a82-f0a1-4e69-a982-0dbbb5adb48b",
       "slug": "matematica-olimpica-faisca-05-formas",
-      "published": false,
+      "title": "A forma continua quando gira",
+      "manifest": "aulas/05-formas.manifesto.json",
+      "manifestSha256": "ae35f3e594bc95e590a535f16061ededd4234ed61032d05d53d675d2a1e36c05",
+      "published": true,
       "sections": 3,
       "plannedVideos": 2,
-      "readyVideos": 0,
-      "attachments": []
+      "readyVideos": 2,
+      "attachments": [],
+      "videos": [
+        {
+          "part": 1,
+          "title": "Contar os lados com o dedo",
+          "file": "A5-P1.mp4",
+          "sha256": "b6ff17d584b7501a19fdc34e669a0ce8c9c35e7c1b3542546eafd8606ab94189",
+          "vimeoId": "1257639339",
+          "durationSeconds": 73,
+          "cover": "capas/aula-05-parte-01.png",
+          "coverSha256": "78148e72cb8f19d6552948e4bd3bcdf5c8595180c5b21b2d1a0d840b13fc90e4"
+        },
+        {
+          "part": 2,
+          "title": "Girou e continua quadrado",
+          "file": "A5-P2.mp4",
+          "sha256": "ca74f47e3a50535ec26c64daa73fa2591c6433074e1100e6faa3abfd7af58ab6",
+          "vimeoId": "1257639367",
+          "durationSeconds": 74,
+          "cover": "capas/aula-05-parte-02.png",
+          "coverSha256": "501390f38c83e2ae7935e5afdc5e7e170e200b46bc0c5167b987a9bda98d7ad0"
+        }
+      ]
     },
     {
       "id": "daa73a74-a468-4766-b1f3-3d39aab8df32",
       "slug": "matematica-olimpica-faisca-06-caminho",
-      "published": false,
+      "title": "Do começo até o destino",
+      "manifest": "aulas/06-caminho.manifesto.json",
+      "manifestSha256": "d33bb0ff2259881d6a7da8cc87ad3a43d400ef2ea89568869f8e98e7cc42b846",
+      "published": true,
       "sections": 3,
       "plannedVideos": 2,
-      "readyVideos": 0,
-      "attachments": []
+      "readyVideos": 2,
+      "attachments": [],
+      "videos": [
+        {
+          "part": 1,
+          "title": "A casa do começo não é passo",
+          "file": "A6-P1.mp4",
+          "sha256": "dd0bfcb29a6961d01252eaec72989d4d67cd8b367a69e68006510f30c539db18",
+          "vimeoId": "1257639369",
+          "durationSeconds": 68,
+          "cover": "capas/aula-06-parte-01.png",
+          "coverSha256": "10ce914fd15861fe84b0e04ef5094e698fdcfd097a49a76e01ed44631f4c0fea"
+        },
+        {
+          "part": 2,
+          "title": "Pedra por pedra",
+          "file": "A6-P2.mp4",
+          "sha256": "c51415ef3a0cddb7b66c45b81d88d28c9e89382ff441f7689c7664cbb5b44c2b",
+          "vimeoId": "1257639383",
+          "durationSeconds": 66,
+          "cover": "capas/aula-06-parte-02.png",
+          "coverSha256": "c94021d6b7b67d24699d024173134a0f098b12d045f851df4776dc51257b0298"
+        }
+      ]
     },
     {
       "id": "a8366608-d14d-4672-aa8a-456f29845813",
       "slug": "matematica-olimpica-faisca-07-montagem",
-      "published": false,
-      "sections": 2,
+      "title": "Peças que formam outra figura",
+      "manifest": "aulas/07-montagem.manifesto.json",
+      "manifestSha256": "ae708c7eff5ab2b081bba6f35d377852108d9a7891916c38a9933e23a75fe387",
+      "published": true,
+      "sections": 3,
       "plannedVideos": 2,
-      "readyVideos": 0,
-      "attachments": []
+      "readyVideos": 2,
+      "attachments": [],
+      "videos": [
+        {
+          "part": 1,
+          "title": "Sem buraco e sem peça em cima",
+          "file": "A7-P1.mp4",
+          "sha256": "f313f338a4b8c394488343a20cf02e92bc67b3de0cd2a703d9805890e6b8a061",
+          "vimeoId": "1257639393",
+          "durationSeconds": 92,
+          "cover": "capas/aula-07-parte-01.png",
+          "coverSha256": "755b7b2c0239ca022dc6cfe854c3168a2832701f1f8eca05adf6fe9879d62e9d"
+        },
+        {
+          "part": 2,
+          "title": "Girar para caber",
+          "file": "A7-P2.mp4",
+          "sha256": "467eedf34c65ba7e30d22edb77640799cad9bc68a7fd4ef29fdd97a6bb232470",
+          "vimeoId": "1257639405",
+          "durationSeconds": 54,
+          "cover": "capas/aula-07-parte-02.png",
+          "coverSha256": "0177e6d2bee6d0f3dbb857276c1cae8e169f56b81b25c59759d7a60895190908"
+        }
+      ]
     },
     {
       "id": "24bb0a31-47c5-4eb1-98c1-36c13850fa2e",
       "slug": "matematica-olimpica-faisca-08-comprimento",
-      "published": false,
+      "title": "Comparar com o mesmo começo",
+      "manifest": "aulas/08-comprimento.manifesto.json",
+      "manifestSha256": "109a214e070970a0594c63200021c4a1d31f27a60fdc6cdce8db379a9148eef5",
+      "published": true,
       "sections": 3,
       "plannedVideos": 2,
-      "readyVideos": 0,
-      "attachments": []
+      "readyVideos": 2,
+      "attachments": [],
+      "videos": [
+        {
+          "part": 1,
+          "title": "Começar na mesma linha",
+          "file": "A8-P1.mp4",
+          "sha256": "a5718f919bf56f08945ff0245d92b05eebc889fc5db640fc5afa67abb27e1d39",
+          "vimeoId": "1257639412",
+          "durationSeconds": 71,
+          "cover": "capas/aula-08-parte-01.png",
+          "coverSha256": "c4941f9476606089426a18ba8162c027a8af45913d1e83653591a47c3c0590c4"
+        },
+        {
+          "part": 2,
+          "title": "Medir com blocos iguais",
+          "file": "A8-P2.mp4",
+          "sha256": "3a2851bee6f837ccbf09e0805b812ed60e2d36b1634f062814c63a0edb20fabb",
+          "vimeoId": "1257639421",
+          "durationSeconds": 96,
+          "cover": "capas/aula-08-parte-02.png",
+          "coverSha256": "a24891fc168f9bedbf665ef3a5bc306271fe61530b956e18acb4afc46ff9c2ea"
+        }
+      ]
     },
     {
       "id": "5210792c-e0e6-4d38-b017-0d00622b1cc5",
       "slug": "matematica-olimpica-faisca-09-tempo",
-      "published": false,
-      "sections": 2,
+      "title": "Antes, depois e o que se repete no dia",
+      "manifest": "aulas/09-tempo.manifesto.json",
+      "manifestSha256": "432b92a73e34b8aea19f435b326b65f9bc518caf2d2083fc32575092ac34f085",
+      "published": true,
+      "sections": 3,
       "plannedVideos": 2,
-      "readyVideos": 0,
-      "attachments": []
+      "readyVideos": 2,
+      "attachments": [],
+      "videos": [
+        {
+          "part": 1,
+          "title": "Lavar, enxaguar e secar",
+          "file": "A9-P1.mp4",
+          "sha256": "6f98b66be9e7b0430bf2572733954185aac4b9d26dbcc3c7aa80df89fea73ba0",
+          "vimeoId": "1257639427",
+          "durationSeconds": 75,
+          "cover": "capas/aula-09-parte-01.png",
+          "coverSha256": "a9e59526713492a9d4fb25126571a5eaf554cee17fc824692840de629f5a6dde"
+        },
+        {
+          "part": 2,
+          "title": "Os dias que passaram",
+          "file": "A9-P2.mp4",
+          "sha256": "73d88ba0f200fe97cec6201b56f1d17b82bb455e78b0597878a9fa274640b362",
+          "vimeoId": "1257639438",
+          "durationSeconds": 117,
+          "cover": "capas/aula-09-parte-02.png",
+          "coverSha256": "0084c2ac7fd1b24cf973294f2d62e90bc52080e8284c930ce0b9df5c67b59168"
+        }
+      ]
     },
     {
       "id": "3e4b77bc-27a7-4774-993e-20002443ad26",
       "slug": "matematica-olimpica-faisca-10-pistas",
-      "published": false,
-      "sections": 2,
+      "title": "O que as pistas deixam escolher",
+      "manifest": "aulas/10-pistas.manifesto.json",
+      "manifestSha256": "f941e8f281a7115f7855662efe8bee5fc6a4705c5770ee91e6a007b26281acce",
+      "published": true,
+      "sections": 3,
       "plannedVideos": 2,
-      "readyVideos": 0,
-      "attachments": []
+      "readyVideos": 2,
+      "attachments": [],
+      "videos": [
+        {
+          "part": 1,
+          "title": "Uma pista ajuda a escolher",
+          "file": "A10-P1.mp4",
+          "sha256": "fa1705151c5aa9fa3f65d3ea95f09fb54c3b1ea734066d0c9dbc093466c8d08b",
+          "vimeoId": "1257639445",
+          "durationSeconds": 76,
+          "cover": "capas/aula-10-parte-01.png",
+          "coverSha256": "958085e6fb6a05718dd369a8d00a527e79ce3ccb4ccd36f60a6108235098b981"
+        },
+        {
+          "part": 2,
+          "title": "Duas pistas, as duas valem",
+          "file": "A10-P2.mp4",
+          "sha256": "3f2ea33e9fcc77e1ddd10ee5ca3f03db0f19090e800fcf5e39b23d8a4b3abce0",
+          "vimeoId": "1257639456",
+          "durationSeconds": 99,
+          "cover": "capas/aula-10-parte-02.png",
+          "coverSha256": "d9249418039f2daef381947affdecf45f786883f07c528c5b2cbae4793d478fc"
+        }
+      ]
     },
     {
       "id": "d8b8f45b-feb3-4ba2-a0e9-4cf2a535d451",
       "slug": "matematica-olimpica-faisca-11-chance",
-      "published": false,
-      "sections": 2,
+      "title": "Pode, não pode, vai acontecer",
+      "manifest": "aulas/11-chance.manifesto.json",
+      "manifestSha256": "f2891d2d67aa4508411d992f694b0c25273357df56d5f568d89a52759cc4bf3b",
+      "published": true,
+      "sections": 3,
       "plannedVideos": 2,
-      "readyVideos": 0,
-      "attachments": []
+      "readyVideos": 2,
+      "attachments": [],
+      "videos": [
+        {
+          "part": 1,
+          "title": "O que está lá dentro",
+          "file": "A11-P1.mp4",
+          "sha256": "04b2d9580ae10f49ee11b53bf1a5a16d060a9c30a2d88c29a9bc63556ffacc90",
+          "vimeoId": "1257639466",
+          "durationSeconds": 58,
+          "cover": "capas/aula-11-parte-01.png",
+          "coverSha256": "37eea7e3b3a62bcf1a677e39a31db311a6667a03ba15250d79d0b2d70818f822"
+        },
+        {
+          "part": 2,
+          "title": "Quando só tem um tipo",
+          "file": "A11-P2.mp4",
+          "sha256": "54e1646786005e39fbdf26efe0e30ebe6b1aac3b631d5675038aff5315a65a3b",
+          "vimeoId": "1257639479",
+          "durationSeconds": 60,
+          "cover": "capas/aula-11-parte-02.png",
+          "coverSha256": "ff37f5d65fc143cc374a2178a7cb4e4d31b882a45e4a09716e3f8eb9b196f9ef"
+        }
+      ]
     },
     {
       "id": "2148f647-fa8e-410a-86a6-c30913cdb57a",
       "slug": "matematica-olimpica-faisca-12-mostrar",
-      "published": false,
-      "sections": 2,
+      "title": "Mostre como você descobriu",
+      "manifest": "aulas/12-mostrar.manifesto.json",
+      "manifestSha256": "4dde58df2f6c908464b6aeb5639ba9ffebab2d2b030db2015de747083bc05c57",
+      "published": true,
+      "sections": 3,
       "plannedVideos": 2,
-      "readyVideos": 0,
-      "attachments": []
+      "readyVideos": 2,
+      "attachments": [],
+      "videos": [
+        {
+          "part": 1,
+          "title": "Fila comprida engana",
+          "file": "A12-P1.mp4",
+          "sha256": "e658fd69c5c5db63c95a2b4fd820b736951fff698997b29ae83d9bce7972ace8",
+          "vimeoId": "1257639501",
+          "durationSeconds": 62,
+          "cover": "capas/aula-12-parte-01.png",
+          "coverSha256": "e3b225f4734b155f012f3590e8e425299ee69d02aa1b4d19c4a7537b26336416"
+        },
+        {
+          "part": 2,
+          "title": "Mostrar como descobriu",
+          "file": "A12-P2.mp4",
+          "sha256": "860d821378c237c1ce6cee560d09c6b3c74fdd0abc6a4588daaa0f8564091133",
+          "vimeoId": "1257639541",
+          "durationSeconds": 70,
+          "cover": "capas/aula-12-parte-02.png",
+          "coverSha256": "ec8d73bb096d8ea6b4a6c84890ed659f35296ab4ae4bd284cf569b83f32151f4"
+        }
+      ]
     }
   ],
   "materials": {
-    "courseId": "48c71547-8572-463f-a22e-f02e856d232d",
-    "lessonId": "d39fd78d-f431-4f73-b8df-c470923d45ce",
-    "attachments": [
-      {
-        "id": "2d694fda-279e-4a44-b12e-7da202ab85d3",
-        "label": "Apostila ilustrada do curso",
-        "bytes": 4987178,
-        "private": true
-      },
-      {
-        "id": "91a04b8f-9187-4990-aa27-78fe82aa04b6",
-        "label": "Apostila editável do curso",
-        "bytes": 1354817,
-        "private": true
-      },
-      {
-        "id": "4cc9fe10-fa2c-4d6c-822b-ed909758d355",
-        "label": "Atividades: apoio opcional para imprimir",
-        "bytes": 6419390,
-        "private": true
-      },
-      {
-        "id": "3d5cfc23-e2b0-4196-824e-bc5a6b859e18",
-        "label": "Atividades: apoio opcional editável",
-        "bytes": 1217840,
-        "private": true
-      }
-    ],
+    "attachments": [],
     "cover": {
-      "url": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/cursos/matematica-olimpica/staging/faisca/44b8fa9e58280efb4b0628b0e2e39185651f78513f0269be7b16316a1759801a/capa.png",
-      "sha256": "44b8fa9e58280efb4b0628b0e2e39185651f78513f0269be7b16316a1759801a",
-      "bytes": 791420
+      "url": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/staging/matematica-olimpica-faisca/3f9712c2e4d3cffe5f0419f44d60777d11de6cf93e14cb1f10eedd827f529717.jpg",
+      "sha256": "3f9712c2e4d3cffe5f0419f44d60777d11de6cf93e14cb1f10eedd827f529717",
+      "bytes": 467800
     }
   },
   "pending": [
-    "Escolher o avatar docente.",
-    "Produzir os vídeos finais e associar às partes planejadas.",
     "Produzir e revisar a voz definitiva do Zappy.",
     "Revisão independente e ensaio com alunos antes de avaliar promoção para produção."
-  ]
+  ],
+  "studentUrl": "https://community-kids-staging.up.railway.app/cursos/matematica-olimpica-faisca",
+  "sequentialLock": true,
+  "cover": "capas/capa-do-curso.jpg",
+  "coverSha256": "3f9712c2e4d3cffe5f0419f44d60777d11de6cf93e14cb1f10eedd827f529717",
+  "validation": {
+    "publishedManifests": 12,
+    "provisionalVideos": 0,
+    "customVimeoThumbnails": 24,
+    "publicImagesVerified": 25,
+    "playback": "Início dos 24 vídeos testado no player incorporado localmente no Chrome.",
+    "progression": "13 estados de progresso simulados com a grade de staging e as regras do Members. Verificados 156 acessos. Concluir uma aula libera apenas a próxima.",
+    "zappy": {
+      "transcripts": 24,
+      "sourceErrors": 0,
+      "studentNotebook": false
+    }
+  }
 }

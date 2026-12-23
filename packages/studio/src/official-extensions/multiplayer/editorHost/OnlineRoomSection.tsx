@@ -6,8 +6,6 @@
  * Pygame Zero) rodam na execução Python protegida, com a admissão da partida online.
  */
 
-import type { StudioRuntimeSelection } from '@sistemazero/core/studio/project-environment'
-import type { BridgeCloseReason } from '@sistemazero/multiplayer-client/bridge'
 import {
   createGatewayJoin,
   createHostSession,
@@ -15,37 +13,31 @@ import {
 } from '@sistemazero/multiplayer-client/host'
 import { type JSX, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { Button } from '#ui'
-import { isPythonProject, javaScriptProject } from '../../../core/editableProject'
-import { buildSavedMultiplayerDocument } from '../../../runtime/javascript/multiplayerDocument'
-import type { PythonMultiplayerAdmission } from '../../../runtime/python/multiplayer/admission'
-import { prepareEditableStudioProject } from '../../../state/editableProjectValidation'
 import { StudioStoresContext } from '../../../state/storesContext'
 import { useStudioConfig } from '../../../studio/config'
 import type { StudioMultiplayerOnline } from '../../../studio/multiplayer-online'
 import { useStudioExecution } from '../../../studio/observation'
 import { useStudioRuntimeEnvironment } from '../../../studio/runtime-environment'
-import type { LocalMultiplayerExecution } from '../bridge/localExecution'
-import { createOnlineMultiplayerExecution } from '../bridge/onlineExecution'
-import { bindLoadedMultiplayerFrame } from '../bridge/window'
 import { type SimulatorCopyKey, simulatorCopy, simulatorCopyKeys } from '../simulator/panelCopy'
-import { simulatorControls } from '../simulator/rulesControls'
-import { isLabPythonEngine, labAppearance, labSourceKey, labSupport } from './labInputs'
+import { labSourceKey } from './labInputs'
 import {
   createOnlineLabSession,
   type OnlineLabSession,
   type OnlineLabState,
   OnlineRoomRefusal,
 } from './labOnline'
-import { labPythonPresentation, pythonReleaseOpensMultiplayer } from './labPython'
-import { attachedExecution } from './labSession'
-import { createPythonMultiplayerScreen } from './pythonScreen'
+import { presentOnlineRoomGame } from './onlinePresentation'
+import { PlayerSeal } from './PlayerSeal'
+import { isPlayTogetherKey, playTogetherText, shortInvitationLink } from './playTogetherCopy'
 
 const t = simulatorCopy('pt-BR')
 const KNOWN = new Set(simulatorCopyKeys('pt-BR'))
 
 const isCopyKey = (key: string): key is SimulatorCopyKey => KNOWN.has(key)
 
-function problemText(code: string): string {
+function problemText(code: string, child: boolean): string {
+  const own = `problem.${code}`
+  if (child && isPlayTogetherKey(own)) return playTogetherText(own)
   const key = `online.problem.${code}`
   return isCopyKey(key) ? t(key) : t('online.problem.other', { code })
 }
@@ -85,49 +77,21 @@ function askedText(iso: string, now = Date.now()): string {
   return minutes < 1 ? t('online.requests.now') : t('online.requests.ago', { n: minutes })
 }
 
-/** Põe o documento num quadro protegido (só `allow-scripts`, como a prévia) e liga a ponte. */
-function mountFrame(screen: HTMLElement, document: string, execution: LocalMultiplayerExecution) {
-  const frame = window.document.createElement('iframe')
-  frame.title = t('online.screen')
-  frame.dataset.onlineScreen = ''
-  frame.sandbox.add('allow-scripts')
-  frame.className =
-    'sz-mp-lab-frame block aspect-[4/3] w-full rounded-xl border-2 border-sz-border bg-black'
-  const bound = new Promise<void>((resolve, reject) => {
-    const revoked = () => reject(execution.signal.reason ?? new Error('Execução revogada.'))
-    if (execution.signal.aborted) return revoked()
-    execution.signal.addEventListener('abort', revoked, { once: true })
-    frame.addEventListener(
-      'load',
-      () => {
-        execution.signal.removeEventListener('abort', revoked)
-        void bindLoadedMultiplayerFrame({
-          frame,
-          owner: window,
-          context: execution.context,
-          rules: execution.rules,
-          sink: execution.sink,
-          signal: execution.signal,
-        })
-          .then((bridge) => execution.attach(bridge))
-          .then(resolve, reject)
-      },
-      { once: true },
-    )
-  })
-  frame.srcdoc = document
-  screen.replaceChildren(frame)
-  return bound
-}
-
 export function OnlineRoomSection({
   online,
   supported,
+  variant = 'team',
 }: {
   online: StudioMultiplayerOnline
   /** O projeto aberto abre a sala (Jogo 2D e os outros motores JavaScript do laboratório). */
   supported: boolean
+  /**
+   * `child` (MP-45, aba "Jogar junto"): o texto da criança, o convite como link e sem o código da
+   * sala da equipe (nem "Entrar na sala" pelo código). `team`: a sala da equipe, como sempre.
+   */
+  variant?: 'team' | 'child'
 }): JSX.Element {
+  const child = variant === 'child'
   const stores = useContext(StudioStoresContext)
   const { previewSecurity } = useStudioConfig()
   const execution = useStudioExecution()
@@ -156,146 +120,22 @@ export function OnlineRoomSection({
       async present({ session: host, artifact, signal }) {
         const target = screen.current
         if (!target) throw new OnlineRoomRefusal('screen')
-        const prepared = await prepareEditableStudioProject(artifact.project)
-        if (!prepared) throw new OnlineRoomRefusal('document')
-        // MP-22: o motor Python roda na execução protegida, com a admissão da partida online.
-        if (isPythonProject(prepared))
-          return presentPython(target, prepared, host, artifact, signal)
-        const project = javaScriptProject(prepared)
-        if (!project) throw new OnlineRoomRefusal('engine')
-        const support = labSupport(project)
-        if (!support.ok || isLabPythonEngine(support.engineId))
-          throw new OnlineRoomRefusal('engine')
-        const engineId = support.engineId
-        const result = await buildSavedMultiplayerDocument(
-          project,
-          {
-            parentOrigin: window.location.origin,
-            transformScript: (source) => source,
-            trustedScripts: [],
-            multiplayer: {
-              signal,
-              async prepare(_snapshot, prepareSignal) {
-                const made = await createOnlineMultiplayerExecution({
-                  session: host,
-                  rules: artifact.rules,
-                  signal: prepareSignal,
-                })
-                const controls = simulatorControls(made.rules)
-                return {
-                  execution: made,
-                  declarationRules: artifact.declarationRules,
-                  appearance: labAppearance(made.rules, engineId),
-                  controls: { movement: controls.movement, buttons: controls.buttons.slice(0, 2) },
-                  // Mundo 3D: o mapa publicado pelo servidor; a tela confere o próprio mundo contra ele.
-                  ...(artifact.engineData === undefined ? {} : { engineData: artifact.engineData }),
-                }
-              },
-            },
-          },
+        return presentOnlineRoomGame({
+          target,
+          session: host,
+          artifact,
           signal,
-          () => !signal.aborted,
-          security.current,
-        )
-        if ('unavailable' in result || !result.execution) throw new OnlineRoomRefusal('loading')
-        const made = result.execution
-        await mountFrame(target, result.document, made)
-        return { close: (reason) => made.close(reason) }
+          security: security.current,
+          python: {
+            environment: () => runtime.current.environment,
+            canExecute: () => runtime.current.execution.editingAccess === 'author',
+            writerEpoch: () => runtime.current.execution.writerEpoch ?? null,
+          },
+        })
       },
       unmount: () => screen.current?.replaceChildren(),
       onChange: setState,
     })
-
-    /**
-     * A tela Python da sala online (MP-22): o projeto que o SERVIDOR conferiu e compilou, na
-     * execução Python protegida, com a release do projeto aprovada pelo catálogo do editor. A
-     * admissão confere que o programa que vai rodar é o mesmo que a sala compilou (projeto e
-     * revisão da fonte) e entrega a execução online, a mesma interface da sala local.
-     */
-    async function presentPython(
-      target: HTMLElement,
-      project: {
-        readonly id: string
-        readonly kind?: string
-        readonly programmingLanguage?: string
-        readonly installedExtensions?: readonly { readonly id: string }[]
-        readonly runtime?: StudioRuntimeSelection
-      },
-      host: HostSession,
-      artifact: { readonly rules: unknown; readonly declarationRules: unknown },
-      signal: AbortSignal,
-    ): Promise<{ close(reason: BridgeCloseReason): Promise<void> }> {
-      const support = labSupport(project)
-      if (!support.ok || !isLabPythonEngine(support.engineId)) throw new OnlineRoomRefusal('engine')
-      const python = support.engineId
-      if (
-        !pythonReleaseOpensMultiplayer(
-          runtime.current.environment?.catalog,
-          project.runtime,
-          python,
-        )
-      )
-        throw new OnlineRoomRefusal('python-runtime')
-      const { preparePythonExecutionSnapshot } = await import('../../../runtime/python/snapshot')
-      const expected = (await preparePythonExecutionSnapshot(project as never, { signal })).revision
-      let made: LocalMultiplayerExecution | null = null
-      let settle: { resolve(): void; reject(error: unknown): void } = {
-        resolve() {},
-        reject() {},
-      }
-      const attached = new Promise<void>((resolve, reject) => {
-        settle = { resolve, reject }
-      })
-      const admission: PythonMultiplayerAdmission = {
-        signal,
-        async prepare(snapshot, identity, prepareSignal) {
-          if (
-            snapshot.projectId !== project.id ||
-            snapshot.revision !== expected ||
-            identity.revision !== snapshot.revision
-          )
-            throw new OnlineRoomRefusal('changed')
-          const execution = await createOnlineMultiplayerExecution({
-            session: host,
-            rules: artifact.rules,
-            signal: prepareSignal,
-          })
-          made = execution
-          return {
-            execution: attachedExecution(execution, () => settle.resolve()),
-            declarationRules: artifact.declarationRules,
-            presentation: labPythonPresentation(python, execution.rules),
-          }
-        },
-      }
-      target.replaceChildren()
-      const controller = await createPythonMultiplayerScreen({
-        screen: target,
-        instanceId: 'multiplayer-online',
-        title: t('online.screen'),
-        dataset: { onlineScreen: '' },
-        project,
-        environment: () => runtime.current.environment,
-        canExecute: () => runtime.current.execution.editingAccess === 'author',
-        writerEpoch: () => runtime.current.execution.writerEpoch ?? null,
-        admission,
-        onFailed: (error) => settle.reject(error),
-      })
-      if (!controller) throw new OnlineRoomRefusal('loading')
-      void controller.run().catch((error) => settle.reject(error))
-      try {
-        await attached
-      } catch (error) {
-        await controller.dispose().catch(() => undefined)
-        throw error
-      }
-      return {
-        async close(reason) {
-          await (made as LocalMultiplayerExecution | null)?.close(reason)
-          await controller.dispose()
-        },
-      }
-    }
   }, [stores, online])
 
   // Sair do painel encerra; perder a autoria (aula ao vivo) também.
@@ -312,6 +152,18 @@ export function OnlineRoomSection({
     return () => clearInterval(timer)
   }, [session, hosting])
   const [copied, setCopied] = useState(false)
+  // A criança recebe o convite já pronto ao abrir a sala (o link é a única forma de chamar alguém).
+  const autoInvited = useRef<string | null>(null)
+  const roomKey = state.room?.roomId ?? null
+  useEffect(() => {
+    if (!child || !session || !hosting || !roomKey || state.invitation) return
+    if (autoInvited.current === roomKey) return
+    autoInvited.current = roomKey
+    void session.invite()
+  }, [child, session, hosting, roomKey, state.invitation])
+  const invitationLink = state.invitation
+    ? (online.invitationLink?.(state.invitation.code) ?? state.invitation.code)
+    : null
 
   const inRoom = state.room !== null && (state.phase === 'lobby' || state.phase === 'playing')
   const info = state.info
@@ -327,10 +179,15 @@ export function OnlineRoomSection({
             ? t('paused')
             : t('online.playing')
           : state.phase === 'lobby'
-            ? t('online.lobby', {
-                n: info?.players.length ?? 0,
-                ready: info?.ready.length ?? 0,
-              })
+            ? child && state.isHost
+              ? playTogetherText('lobby', {
+                  n: info?.players.length ?? 0,
+                  ready: info?.ready.length ?? 0,
+                })
+              : t('online.lobby', {
+                  n: info?.players.length ?? 0,
+                  ready: info?.ready.length ?? 0,
+                })
             : state.phase === 'closed'
               ? t('online.closed')
               : null
@@ -338,12 +195,17 @@ export function OnlineRoomSection({
   return (
     <section
       className="flex flex-col gap-2 rounded-2xl border-2 border-sz-border p-3"
-      aria-label={t('online.title')}
+      aria-label={child ? playTogetherText('section') : t('online.title')}
       data-multiplayer-online=""
+      data-variant={variant}
       data-phase={state.phase}
     >
-      <h3 className="m-0 text-sm font-bold text-sz-fg">{t('online.title')}</h3>
-      <p className="m-0 text-xs leading-snug">{t('online.intro')}</p>
+      <h3 className="m-0 text-sm font-bold text-sz-fg">
+        {child ? playTogetherText('title') : t('online.title')}
+      </h3>
+      <p className="m-0 text-xs leading-snug">
+        {child ? playTogetherText('intro') : t('online.intro')}
+      </p>
       {inRoom ? null : (
         <div className="flex flex-col gap-2">
           <div>
@@ -355,36 +217,38 @@ export function OnlineRoomSection({
               {t('online.open')}
             </Button>
           </div>
-          <form
-            className="flex flex-wrap items-end gap-2"
-            onSubmit={(event) => {
-              event.preventDefault()
-              void session?.join(code)
-            }}
-          >
-            <label className="flex flex-col gap-1 text-xs">
-              {t('online.joinLabel')}
-              <input
-                className="min-w-[18rem] rounded-lg border-2 border-sz-border bg-sz-surface px-2 py-1 text-sm text-sz-fg"
-                value={code}
-                onChange={(event) => setCode(event.target.value)}
-                spellCheck={false}
-                autoComplete="off"
-                data-online-code-input=""
-              />
-            </label>
-            <Button
-              size="sm"
-              variant="ghost"
-              type="submit"
-              disabled={!author || code.trim() === '' || state.phase === 'opening'}
+          {child ? null : (
+            <form
+              className="flex flex-wrap items-end gap-2"
+              onSubmit={(event) => {
+                event.preventDefault()
+                void session?.join(code)
+              }}
             >
-              {t('online.join')}
-            </Button>
-          </form>
+              <label className="flex flex-col gap-1 text-xs">
+                {t('online.joinLabel')}
+                <input
+                  className="min-w-[18rem] rounded-lg border-2 border-sz-border bg-sz-surface px-2 py-1 text-sm text-sz-fg"
+                  value={code}
+                  onChange={(event) => setCode(event.target.value)}
+                  spellCheck={false}
+                  autoComplete="off"
+                  data-online-code-input=""
+                />
+              </label>
+              <Button
+                size="sm"
+                variant="ghost"
+                type="submit"
+                disabled={!author || code.trim() === '' || state.phase === 'opening'}
+              >
+                {t('online.join')}
+              </Button>
+            </form>
+          )}
         </div>
       )}
-      {state.room ? (
+      {state.room && !child ? (
         <p className="m-0 text-xs">
           {t('online.code')}:{' '}
           <output className="select-all font-mono text-sz-fg" data-online-code="">
@@ -400,26 +264,42 @@ export function OnlineRoomSection({
             data-online-invitation=""
           >
             <strong className="text-sm text-sz-fg">{t('online.invite.title')}</strong>
-            <p className="m-0 text-xs leading-snug text-sz-fg-soft">{t('online.invite.intro')}</p>
+            <p className="m-0 text-xs leading-snug text-sz-fg-soft">
+              {child ? playTogetherText('invite.intro') : t('online.invite.intro')}
+            </p>
             {state.invitation ? (
               <>
                 <div className="flex flex-wrap items-center gap-2">
-                  <output
-                    className="max-w-[14rem] truncate rounded-lg bg-sz-surface-2 px-2 py-1 font-mono text-xs text-sz-fg"
-                    data-online-invitation-code=""
-                  >
-                    {state.invitation.code}
-                  </output>
+                  {child && invitationLink ? (
+                    <output
+                      className="max-w-[18rem] truncate rounded-lg bg-sz-surface-2 px-2 py-1 font-mono text-xs text-sz-fg"
+                      aria-label={playTogetherText('invite.link')}
+                      data-online-invitation-link={invitationLink}
+                    >
+                      {shortInvitationLink(invitationLink)}
+                    </output>
+                  ) : (
+                    <output
+                      className="max-w-[14rem] truncate rounded-lg bg-sz-surface-2 px-2 py-1 font-mono text-xs text-sz-fg"
+                      data-online-invitation-code=""
+                    >
+                      {state.invitation.code}
+                    </output>
+                  )}
                   <Button
                     size="sm"
                     variant="ghost"
                     onClick={() => {
-                      const code = state.invitation?.code
-                      if (!code) return
-                      void navigator.clipboard?.writeText(code).then(() => setCopied(true))
+                      const value = child ? invitationLink : state.invitation?.code
+                      if (!value) return
+                      void navigator.clipboard?.writeText(value).then(() => setCopied(true))
                     }}
                   >
-                    {copied ? t('online.invite.copied') : t('online.invite.copy')}
+                    {copied
+                      ? t('online.invite.copied')
+                      : child
+                        ? playTogetherText('invite.copy')
+                        : t('online.invite.copy')}
                   </Button>
                   <Button
                     size="sm"
@@ -458,7 +338,11 @@ export function OnlineRoomSection({
                 <div key={request.id} className="flex items-center gap-2 text-sm">
                   <span className="flex-1">
                     <strong>{request.label}</strong>{' '}
-                    <span className="text-sz-fg-soft">{askedText(request.createdAt)}</span>
+                    <span className="text-sz-fg-soft">
+                      {child && request.otherFamily === false
+                        ? playTogetherText('requests.family', { ago: askedText(request.createdAt) })
+                        : askedText(request.createdAt)}
+                    </span>
                   </span>
                   <Button size="sm" onClick={() => void session?.decide(request.id, true)}>
                     {t('online.requests.approve')}
@@ -490,9 +374,13 @@ export function OnlineRoomSection({
                 className="flex items-center gap-2 text-sm"
                 data-online-seat={person.slot}
               >
-                <span className="grid size-6 place-items-center rounded-full bg-sz-accent text-xs font-bold text-white">
-                  {person.slot}
-                </span>
+                {child ? (
+                  <PlayerSeal slot={person.slot} size={28} />
+                ) : (
+                  <span className="grid size-6 place-items-center rounded-full bg-sz-accent text-xs font-bold text-white">
+                    {person.slot}
+                  </span>
+                )}
                 <span className="flex-1">
                   {person.you && person.host
                     ? t('online.seated.you')
@@ -505,6 +393,7 @@ export function OnlineRoomSection({
                   <Button
                     size="sm"
                     variant="ghost"
+                    className={child ? 'text-sz-error' : undefined}
                     onClick={() => void session?.remove(person.profileId)}
                   >
                     {t('online.seated.remove')}
@@ -516,7 +405,7 @@ export function OnlineRoomSection({
         </div>
       ) : null}
       <p role="status" className="m-0 font-bold text-sz-fg" data-online-status="">
-        {state.problem ? problemText(state.problem.code) : status}
+        {state.problem ? problemText(state.problem.code, child) : status}
       </p>
       {state.problem?.detail ? (
         <details className="text-xs">
@@ -557,9 +446,11 @@ export function OnlineRoomSection({
               {t('online.end')}
             </Button>
           ) : null}
-          <Button size="sm" variant="ghost" onClick={() => void session?.leave()}>
-            {t('online.leave')}
-          </Button>
+          {child && state.isHost ? null : (
+            <Button size="sm" variant="ghost" onClick={() => void session?.leave()}>
+              {t('online.leave')}
+            </Button>
+          )}
         </div>
       ) : null}
       <div ref={screen} data-online-screen-host="" />

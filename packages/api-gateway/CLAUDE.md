@@ -25,6 +25,17 @@
   A `HostingPolicy` do serviço decide o acesso à sala. Os testes ficam em
   `tests/unit/guest-access.test.ts` e `tests/multiplayer-wss.test.ts`.
 
+## A sala de jogo da criança (MP-45, 23/12/2026)
+
+- `kidsMayAccess` (sessão de ALUNO, nunca crachá nem suporte) libera só as rotas da sala que a criança
+  usa, caminho a caminho com o método (`KIDS_MULTIPLAYER_ROUTES`): criar, lugar, conexão, fim,
+  convite, denúncia, jogo, pedidos, participantes, lugares (`roster`), decidir, tirar, consultar e
+  pedir o convite, ver e cancelar o pedido. As rotas do responsável (`/guardian/*`) e o socket ficam
+  fora. Quem pode abrir ou jogar continua sendo a `HostingPolicy` do serviço.
+- Rotas novas: `multiplayer-admission-cancel` (`POST /multiplayer/v1/admissions/:id/cancel`) e
+  `multiplayer-room-roster` (`GET …/rooms/:id/roster`); o convidado também as alcança
+  (`guestMayAccess`). Testes: `tests/multiplayer-wss.test.ts` e `tests/unit/guest-access.test.ts`.
+
 ## O Simulado do Realizador (19/12/2026)
 
 Em `activity-player-routes.ts` (JWT de conta ativa, `membersInternalTransforms`):

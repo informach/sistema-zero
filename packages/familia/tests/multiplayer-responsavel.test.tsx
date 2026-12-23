@@ -27,6 +27,7 @@ const { VisaoGeralFamilia } = await import('../src/components/familia/minha-fami
 const { PedidosDeJogo } = await import('../src/components/familia/multiplayer/pedidos-de-jogo')
 const { AmigosDeJogo } = await import('../src/components/familia/multiplayer/amigos-de-jogo')
 const { ConvidadosParaJogar } = await import('../src/components/familia/multiplayer/convidados')
+const { KidsOriginProvider } = await import('../src/components/familia/parents/kids-origin')
 const { PrecisaDeVoce } = await import('../src/components/familia/home/precisa-de-voce')
 const regras = await import('../src/lib/multiplayer-responsavel')
 const { jogoDecisions } = await import('../src/lib/pending-decisions')
@@ -345,6 +346,8 @@ describe('convidados para jogar', () => {
     expect(await screen.findByText(/pode jogar como convidado/)).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: 'Código de entrada de Coruja Verde 7' }))
     await screen.findByText(codigo)
+    // Sem a origem do Kids configurada, não há link quebrado: só o código.
+    expect(screen.queryByRole('button', { name: 'Copiar o link de entrada' }) === null).toBe(true)
     fireEvent.click(screen.getByRole('button', { name: 'Apagar Coruja Verde 7' }))
     const janela = await screen.findByRole('dialog')
     fireEvent.click(within(janela).getByRole('button', { name: 'Apagar' }))
@@ -352,6 +355,34 @@ describe('convidados para jogar', () => {
     expect(chamadas.find((chamada) => chamada.method === 'DELETE')?.url).toBe(
       `/api/multiplayer/responsavel/convidados/${CONVIDADO}`,
     )
+  })
+
+  test('MP-46: com a origem do Kids, "Copiar o link de entrada" copia a entrada já preenchida', async () => {
+    const codigo = 'C'.repeat(43)
+    serve((url, method) => {
+      if (method === 'GET') return Response.json({ guests: [coruja] })
+      if (url.endsWith('/codigo'))
+        return Response.json(
+          { guestId: CONVIDADO, code: codigo, expiresAt: '2026-12-23T17:32:00.000Z' },
+          { status: 201 },
+        )
+      return Response.json({}, { status: 503 })
+    })
+    const copiados: string[] = []
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText: async (texto: string) => void copiados.push(texto) },
+    })
+    render(
+      <KidsOriginProvider origin="https://kids.sistemazero.test">
+        <ConvidadosParaJogar criancas={[]} />
+      </KidsOriginProvider>,
+    )
+    await screen.findByText(/pode jogar como convidado/)
+    fireEvent.click(screen.getByRole('button', { name: 'Código de entrada de Coruja Verde 7' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Copiar o link de entrada' }))
+    await screen.findByRole('button', { name: 'Copiado' })
+    expect(copiados).toEqual([`https://kids.sistemazero.test/convidado#${codigo}`])
   })
 })
 

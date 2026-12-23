@@ -55,6 +55,4 @@ Depois do vídeo 2, o jogo da Faísca, acompanhado pelo Zappy na página. O mome
 1. **Como no vídeo:** Cubra o quadrado tracejado com as duas peças. Rever: “No vídeo: nenhum buraco e nenhuma peça em cima da outra.”
 2. **Agora outro caso:** Agora cubra este retângulo com as três peças. Rever: “No vídeo: quando a peça não cabe deitada, dá para girar e testar em pé.”
 
-**Na apostila (Sua vez de descobrir):** Junte as duas peças para cobrir o quadrado. Ficou algum buraco? Referência para quem acompanha: Duas peças retangulares de dois quadradinhos cobrem o quadrado de quatro quadradinhos, sem sobreposição.
-
 **Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.

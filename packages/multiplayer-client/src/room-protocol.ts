@@ -10,6 +10,11 @@ import {
   parsePlayerInput,
   parseRuleCommand,
 } from '@sistemazero/core/multiplayer'
+import {
+  parseRoomReactionRequest,
+  type RoomReactionEvent,
+  type RoomReactionRequest,
+} from '@sistemazero/core/multiplayer/reactions'
 
 /**
  * Protocolo da sala online (MP-18), o mesmo dos dois lados: o serviço de salas confere cada
@@ -97,6 +102,8 @@ export const ROOM_CLIENT_MESSAGES = Object.freeze({
   resume: 'mp.resume',
   restart: 'mp.restart',
   leave: 'mp.leave',
+  /** MP-45: uma das seis reações prontas (`@sistemazero/core/multiplayer/reactions`). */
+  react: 'mp.react',
 } as const)
 
 export const ROOM_SERVER_MESSAGES = Object.freeze({
@@ -104,6 +111,8 @@ export const ROOM_SERVER_MESSAGES = Object.freeze({
   room: 'mp.room',
   ack: 'mp.ack',
   refused: 'mp.refused',
+  /** MP-45: a reação de um jogador, repassada a todos com o número do lugar. */
+  reaction: 'mp.reaction',
 } as const)
 
 export type RoomClientMessageType = (typeof ROOM_CLIENT_MESSAGES)[keyof typeof ROOM_CLIENT_MESSAGES]
@@ -130,6 +139,7 @@ export interface RoomCommandMessage {
 export type RoomClientMessage =
   | { type: 'mp.input'; value: RoomInputMessage }
   | { type: 'mp.command'; value: RoomCommandMessage }
+  | { type: 'mp.react'; value: RoomReactionRequest }
   | {
       type: 'mp.ready' | 'mp.start' | 'mp.pause' | 'mp.resume' | 'mp.restart' | 'mp.leave'
       value: Record<string, never>
@@ -159,6 +169,17 @@ export interface RoomRefusedMessage {
 }
 
 export type RoomSnapshotMessage = ConfirmedSnapshot
+
+export type RoomReactionMessage = RoomReactionEvent
+
+/**
+ * Os lugares da sala para quem tem lugar nela (MP-45, `GET /v1/rooms/:id/roster`): o número, o
+ * rótulo (nome para a família da sala, apelido público para quem é de fora; `null` = mostrar só o
+ * número), quem abriu a sala e quem é você. Nunca o perfil de ninguém.
+ */
+export interface RoomRosterView {
+  players: { slot: number; label: string | null; host: boolean; you: boolean }[]
+}
 
 /** O `operationId` que o kernel aceita (`native/src/session.rs`): UUID em hexadecimal minúsculo. */
 export const KERNEL_OPERATION_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
@@ -201,6 +222,10 @@ export function parseRoomClientMessage(
     return { ok: true, message: { type, value: {} } as RoomClientMessage }
   }
   if (!isRecord(payload)) return { ok: false }
+  if (type === ROOM_CLIENT_MESSAGES.react) {
+    const reaction = parseRoomReactionRequest(payload)
+    return reaction ? { ok: true, message: { type, value: reaction } } : { ok: false }
+  }
   if (type === ROOM_CLIENT_MESSAGES.input) {
     if (!exactKeys(payload, ['seq', 'tick', 'action', 'values'])) return { ok: false }
     const parsed = parsePlayerInput(payload)

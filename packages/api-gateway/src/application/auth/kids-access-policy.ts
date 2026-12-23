@@ -53,6 +53,17 @@ export function kidsMayAccess(
       ].includes(pathname)
     )
       return true
+    // MP-45: a sala de jogo da criança. Só as rotas que ela usa, cada uma com o método: abrir a
+    // sala do próprio jogo, convidar, decidir e tirar (quem hospeda), pedir para entrar, ver e
+    // cancelar o pedido, os lugares, o jogo da sala e denunciar. As do responsável ficam de fora.
+    // Quem pode abrir ou jogar continua sendo só a `HostingPolicy` do serviço (chaves dos pais,
+    // limite do dia e o direito do editor).
+    if (
+      KIDS_MULTIPLAYER_ROUTES.some(
+        (route) => route.method === method && route.pattern.test(pathname),
+      )
+    )
+      return true
     // P1-14: "Quero contar algo que me incomodou" vai direto ao canal protegido do Atendimento.
     // Só o POST exato; o resto de `/helpdesk/*` (portal adulto e equipe) segue fechado à criança.
     if (
@@ -100,6 +111,35 @@ export function kidsMayAccess(
     (method === 'GET' && pathname.startsWith('/catalog/'))
   )
 }
+
+/** As rotas da sala de jogo que a criança (sessão de aluno) usa (MP-45), caminho a caminho. */
+const MP_UUID = '[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}'
+const KIDS_MULTIPLAYER_ROUTES: readonly { method: string; pattern: RegExp }[] = [
+  { method: 'POST', pattern: /^\/multiplayer\/v1\/rooms$/ },
+  {
+    method: 'POST',
+    pattern: new RegExp(
+      `^/multiplayer/v1/rooms/${MP_UUID}/(seats|connect|close|invitations|reports)$`,
+    ),
+  },
+  {
+    method: 'GET',
+    pattern: new RegExp(
+      `^/multiplayer/v1/rooms/${MP_UUID}/(artifact|admissions|participants|roster)$`,
+    ),
+  },
+  {
+    method: 'POST',
+    pattern: new RegExp(`^/multiplayer/v1/rooms/${MP_UUID}/admissions/${MP_UUID}/(approve|deny)$`),
+  },
+  {
+    method: 'POST',
+    pattern: new RegExp(`^/multiplayer/v1/rooms/${MP_UUID}/participants/${MP_UUID}/kick$`),
+  },
+  { method: 'POST', pattern: /^\/multiplayer\/v1\/invitations\/(resolve|request)$/ },
+  { method: 'GET', pattern: new RegExp(`^/multiplayer/v1/admissions/${MP_UUID}$`) },
+  { method: 'POST', pattern: new RegExp(`^/multiplayer/v1/admissions/${MP_UUID}/cancel$`) },
+]
 
 /** Marco B (B3): as atividades da escola no "Para fazer" de casa (só `GET`). */
 const LEARNER_SCHOOL_ACTIVITIES = '/institutions/learner/school-activities'

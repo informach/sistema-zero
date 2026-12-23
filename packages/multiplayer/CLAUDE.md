@@ -96,6 +96,15 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   hospeda: `MembersHostingPolicy.authorizeRoom` recusa sem perguntar, a construção recusa a sessão
   delegada e `transferHost` pula o lugar de convidado. Apagar o convidado (Auth) manda o aviso
   `profile_archived` pelo convidado e a reconferência do lugar o tira.
+- **Telas da criança (MP-45, migration 0020).** `POST /v1/admissions/:id/cancel`: quem pediu
+  cancela o próprio pedido que ainda espera (`cancelled`; o já decidido volta como está; de outra
+  pessoa, `INVITE_INVALID`). `GET /v1/rooms/:id/roster`: os lugares para quem TEM lugar (número,
+  rótulo, quem abriu, você), com nomes só para a família da sala (`rooms.host_label`, gravado na
+  criação pela sessão, e os rótulos dos pedidos) e apelidos públicos (`PlayPeople`) para quem é de
+  fora ou convidado; sem a fonte dos apelidos, indisponível. Reações (`mp.react` → `mp.reaction`,
+  `@sistemazero/core/multiplayer/reactions`): seis prontas, uma a cada 2 s por PESSOA (o mapa
+  `#lastReaction` sobrevive à troca de conexão), repassadas a todos com o lugar; não passam pelo
+  kernel nem pelo diário. Rotas novas também em `ROOMS_HTTP_ROUTES` (o roteador do Colyseus).
 - **Supervisão do responsável (MP-47, `application/supervision/guardian-rooms.service.ts`).** As
   rotas `/v1/guardian/children/:id/rooms[/:roomId/close|remove]` moram em
   `interfaces/http/supervision-api.ts` (montada antes do `createHttpApi`) e entram no roteador do
@@ -248,6 +257,13 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
 - `bun --no-env-file scripts/multiplayer/test-foundation.ts` (o passo do CI): sobe Postgres e Redis
   descartáveis em containers desta execução, exige o kernel qualificado e roda tudo, sem pular.
 - `bun run test:db`: o mesmo, sem a exigência do kernel.
+- Ensaio das telas da criança no navegador (`studio/playwright.multiplayer-online-kids.config.ts`,
+  job `multiplayer-online-browser`): `tests/e2e/online-stack.ts` com `MP_ONLINE_STACK_KIDS=1` sobe
+  o Auth de verdade (banco próprio, RS256; todas as sessões saem dele), a borda com o JWKS e as
+  conferências no Auth, o serviço com `MP_HOSTING_POLICY=members` (rotas, serviços e provas do
+  Members em `tests/e2e/kids-family.ts`; de mentira só o direito do editor, as chaves dos pais e o
+  tempo do dia) e o build de produção do Kids atrás de uma porta única (páginas e socket na mesma
+  origem: a CSP do Kids só deixa o socket sair por `'self'` ou `wss:`). O CI compila o Kids antes.
 
 ## Em aberto
 

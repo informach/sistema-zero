@@ -122,6 +122,15 @@ pela escala, com `reaisNaEscala` do Visionário. Os casos, textos, exemplos e la
 `tests/activity-games-exemplos-realizador-{basico,intermediario,avancado}.test.ts` e, depois do
 `bibliotecas/gerar-jogos.ts`, `tests/activity-games-realizador.test.ts`.
 
+## Telas da criança no Multiplayer (23/12/2026, MP-45, contratos aprovados por ela)
+
+- `multiplayer/reactions.ts` (subpath `@sistemazero/core/multiplayer/reactions`): as seis reações
+  prontas (`boa`, `haha`, `uau`, `valeu`, `de-novo`, `espera` → "Boa!" … "Espera!"), o pedido
+  `{reaction}` e o repasse `{slot, reaction}` (sem campo a mais), `reactionAllowedAt` (uma a cada
+  `reactionIntervalMs` = 2 s, por pessoa) e `ROOM_REACTION_SHOW_MS` (3 s na tela). Sem texto livre.
+- `multiplayer/invitation.ts`: `cancelled` em `ADMISSION_STATUSES` (quem pediu cancelou enquanto
+  esperava) e `ADMISSION_CANCEL_ACTION` (`POST /v1/admissions/:id/cancel`, sem corpo).
+
 ## Convidados gratuitos do Multiplayer (22/12/2026, Etapa 5.4, MP-15)
 
 - Subpath `@sistemazero/core/family-identity/sponsored-play` (purpose `sponsored-play`): até

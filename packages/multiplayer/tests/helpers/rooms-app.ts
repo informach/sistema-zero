@@ -190,6 +190,11 @@ export async function startRooms(
     pythonExecutable?: string
     /** Mundo 3D: o studio-runtime (de mentira, nos testes) e o segredo próprio da foto. */
     worldMap?: { readonly runtimeUrl: string; readonly secret: string }
+    /**
+     * A regra do editor pelo Members (`MP_HOSTING_POLICY=members`): quem abre e quem joga é
+     * perguntado ao Members deste endereço, com o token próprio. Sem isto, a da construção.
+     */
+    members?: { readonly url: string; readonly token: string }
     /** MP-47: o apelido e a guarda (o Members de mentira dos testes do responsável). */
     people?: PlayPeople
   } = {},
@@ -211,7 +216,10 @@ export async function startRooms(
       MP_JOURNAL_KEYS: options.journalKeys ?? journalRing('k-teste'),
       // Réplica única (sem Redis): só os padrões do env das réplicas (6.6).
       MP_REDIS_NAMESPACE: 'mp',
-      MP_HOSTING_POLICY: 'construction',
+      MP_HOSTING_POLICY: options.members ? 'members' : 'construction',
+      ...(options.members
+        ? { MP_MEMBERS_URL: options.members.url, MP_MEMBERS_HOSTING_TOKEN: options.members.token }
+        : {}),
       MP_DRAIN_GRACE_MS: 20_000,
       MP_REVOCATION_TOKEN: REVOCATION_TOKEN,
       ...(options.savedProjectStorageBaseUrl
@@ -297,6 +305,8 @@ export class Player {
   /** Quando cada estado chegou (relógio do processo do teste). */
   snapshotTimes: number[] = []
   refused: RoomRefusedMessage[] = []
+  /** MP-45: as reações que a sala repassou a este jogador. */
+  reactions: unknown[] = []
   acks: string[] = []
   closedWith: number | null = null
   slot: number | null = null
@@ -346,6 +356,9 @@ export class Player {
     room.onMessage(ROOM_SERVER_MESSAGES.snapshot, (snapshot: ConfirmedSnapshot) => {
       this.snapshots.push(snapshot)
       this.snapshotTimes.push(performance.now())
+    })
+    room.onMessage(ROOM_SERVER_MESSAGES.reaction, (reaction: unknown) => {
+      this.reactions.push(reaction)
     })
     room.onMessage(ROOM_SERVER_MESSAGES.refused, (refused: RoomRefusedMessage) => {
       this.refused.push(refused)
