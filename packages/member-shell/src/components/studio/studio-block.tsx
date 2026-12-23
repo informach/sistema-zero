@@ -110,6 +110,7 @@ import {
 import { useLessonPlayer } from '../lesson-player-context'
 import { EXPANDED_EXIT_ATTR, EXPANDED_EXIT_EDITOR, LessonVideoToggle } from '../lesson-video-float'
 import { VoiceInputButton } from '../voice-input/voice-input-button'
+import { ZappyOuvirButton } from '../zappy-ouvir-button'
 import type { LessonStorageRecoveryCopy } from './lesson-storage-recovery'
 import {
   diskFingerprint,
@@ -1357,6 +1358,7 @@ function LessonStudioBlockView({
   // A Cena Viva da faixa (C7b-a): numa aula da Cena Viva, a Faísca abre o editor no jeito dela (só
   // Blocos) e o Explorador vê as palavras ao lado das figuras. Fixado na montagem do editor.
   const cena = cenaVivaEditorSetup(player?.cenaViva, seed)
+  const convite = cena.faisca ? 'Como foi montar o seu jogo?' : null
   const retryDraft = useLessonDraftRetry(
     channel ? player?.lessonDrafts : undefined,
     lessonId,
@@ -1762,9 +1764,18 @@ function LessonStudioBlockView({
           </p>
         ) : null}
         <div className="mt-4 flex flex-col gap-1.5">
-          <label htmlFor="studio-teacher-message" className="font-medium text-sm">
-            {estudio.recado} <span className="font-normal text-muted-foreground">(opcional)</span>
-          </label>
+          <div className="flex items-center gap-2">
+            <label
+              htmlFor="studio-teacher-message"
+              className={convite ? 'sz-display text-lg' : 'font-medium text-sm'}
+            >
+              {convite ?? estudio.recado}{' '}
+              <span className="font-normal text-sm text-muted-foreground">(opcional)</span>
+            </label>
+            {convite && !voiceBusy ? (
+              <ZappyOuvirButton compacto textos={[convite]} rotulo="Ouvir a pergunta" />
+            ) : null}
+          </div>
           <Textarea
             id="studio-teacher-message"
             value={message}
@@ -1775,7 +1786,9 @@ function LessonStudioBlockView({
             maxLength={MESSAGE_MAX}
             rows={3}
             disabled={submitting}
-            placeholder={estudio.recadoExemplo}
+            placeholder={
+              convite ? 'Se quiser, conte o que achou da brincadeira.' : estudio.recadoExemplo
+            }
           />
           {player?.voiceInput ? (
             <VoiceInputButton
@@ -1786,6 +1799,7 @@ function LessonStudioBlockView({
               onSpoken={() => setMessageSpoken(true)}
               onBusyChange={setVoiceBusy}
               textareaId="studio-teacher-message"
+              destaque={cena.faisca}
               disabled={submitting}
             />
           ) : null}

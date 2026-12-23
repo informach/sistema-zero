@@ -1,0 +1,179 @@
+/**
+ * Faz, só com toques, o que a Helena manda em “Agora é a sua vez!” e guarda o projeto de cada parte.
+ * Quem confere os objetivos é o `conferir-passos-cena-viva.ts`, que chama este arquivo.
+ *
+ * As partes seguem na mesma mesa, como na aula. O bloco vai sozinho para o lugar; o único arraste é o
+ * do sino, em De novo, de novo!, porque a fala manda levar com o dedo.
+ */
+import { mkdirSync, writeFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
+import { resolve } from 'node:path'
+
+const { chromium } = createRequire(resolve('packages/studio/package.json'))('@playwright/test')
+const base = process.env.PLAYGROUND ?? 'http://127.0.0.1:5193'
+const [pasta, ...so] = process.argv.slice(2)
+const MESA = '.blocklyWorkspace .blocklyBlockCanvas'
+
+const gaveta = (nome, bloco) => ['gaveta', nome, bloco]
+const bandeira = ['bandeira']
+/** Cada parte: a lista de toques, na ordem da fala. */
+export const PASSOS = {
+  'oi-gato': [
+    [['fantasma'], gaveta('Mover', /Andar/), bandeira],
+    [gaveta('Mover', /Pular/), bandeira],
+    [['campo', 'sz_cv_andar', 0, 1, 'duas'], bandeira],
+  ],
+  'toca-que-eu-pulo': [
+    [gaveta('Quando', /tocar/i), gaveta('Mover', /Pular/), bandeira],
+    [gaveta('Som', /Som/), bandeira],
+    [gaveta('Jeito', /./), bandeira],
+  ],
+  'o-caminho-da-estrela': [
+    [gaveta('Mover', /Andar/), bandeira, gaveta('Mover', /Andar/), bandeira],
+    [gaveta('Mover', /Andar/), ['campo', 'sz_cv_andar', 2, 0, 'cima'], bandeira],
+    [['campo', 'sz_cv_andar', 0, 0, 'cima'], ['campo', 'sz_cv_andar', 2, 0, 'direita'], bandeira],
+  ],
+  'de-novo-de-novo': [
+    [gaveta('Repetir e decidir', /Repetir/), gaveta('Mover', /Pular/), bandeira],
+    [['campo', 'sz_cv_repetir', 0, 0, 'três'], bandeira],
+    [
+      ['parar'],
+      gaveta('Som', /Tocar/),
+      bandeira,
+      ['espera', 3000],
+      ['levar', 'sz_cv_nota', 'sz_cv_pular'],
+      bandeira,
+    ],
+  ],
+  'acende-e-apaga': [
+    [gaveta('Quando', /tocar/i), gaveta('Jeito', /acend|acesa|luz/i), bandeira],
+    [['personagem', 'gato'], gaveta('Quando', /acender/i), gaveta('Mover', /Pular/), bandeira],
+    [['bloco', 'sz_frame_cv_acender'], gaveta('Jeito', /Carinha/), bandeira],
+  ],
+  'pega-tres-estrelas': [
+    [['bloco', 'sz_frame_cv_encostar'], gaveta('Cena', /estrela/i), bandeira],
+    [['bloco', 'sz_frame_cv_encostar'], gaveta('Som', /Som/), bandeira],
+    [['cenario', 'praia'], bandeira],
+  ],
+  'meu-jogo-na-mesa-3d': [
+    [gaveta('Quando', /Começar/), gaveta('Mover', /Andar/), gaveta('Mover', /Andar/), bandeira],
+    [gaveta('Quando', /tocar/i), gaveta('Mover', /Pular/), bandeira],
+    [bandeira],
+  ],
+}
+
+const navegador = await chromium.launch()
+async function percorrer(slug) {
+  const p = await navegador.newPage({ viewport: { width: 1280, height: 800 }, hasTouch: true })
+  p.setDefaultTimeout(6000)
+  const jogo = () =>
+    p.frames().find((f) => f !== p.mainFrame() && f.url() !== 'about:blank') ?? p.frames().at(-1)
+  const espera = (ms = 450) => p.waitForTimeout(ms)
+  const fazer = {
+    fantasma: () => p.locator('.sz-cv-fantasma').first().tap({ force: true }),
+    bandeira: async () => {
+      await jogo().locator('button').nth(0).tap()
+      await espera(1500)
+    },
+    espera: (ms) => espera(ms),
+    parar: () => jogo().locator('button').nth(1).tap(),
+    gaveta: async (nome, bloco) => {
+      await p.getByRole('treeitem', { name: nome, exact: true }).tap()
+      await espera()
+      const naGaveta = p.locator('.blocklyFlyout g.blocklyDraggable:visible')
+      const nomes = (await naGaveta.allTextContents()).join(' | ')
+      const alvo = naGaveta.filter({ hasText: bloco }).first()
+      if (!(await alvo.count())) throw Error(`gaveta ${nome} sem ${bloco}: ${nomes}`)
+      await alvo.tap({ position: { x: 36, y: 32 } })
+    },
+    bloco: (tipo) =>
+      p
+        .locator(`${MESA} g.${tipo}`)
+        .first()
+        .tap({ position: { x: 36, y: 32 } }),
+    campo: async (tipo, qual, campo, opcao) => {
+      const blocos = p.locator(`${MESA} g.${tipo}:not(.blocklyFlyout *)`)
+      await blocos.nth(qual).locator('.blocklyDropdownField').nth(campo).tap()
+      await espera()
+      const itens = p.locator(
+        '.blocklyDropDownDiv [role="option"], .blocklyDropDownDiv .blocklyMenuItem',
+      )
+      const nomes = await itens.evaluateAll((l) =>
+        l.map(
+          (e) =>
+            `${e.textContent} ${e.getAttribute('aria-label') ?? ''} ${e.querySelector('img')?.alt ?? ''}`,
+        ),
+      )
+      const i = nomes.findIndex((n) => n.toLowerCase().includes(opcao))
+      if (i < 0) throw Error(`menu de ${tipo} sem ${opcao}: ${nomes.join(' | ')}`)
+      await itens.nth(i).tap()
+    },
+    /** Leva um bloco com o dedo e solta embaixo de outro. */
+    levar: async (tipo, destino) => {
+      const de = await p.locator(`${MESA} g.${tipo} > path.blocklyPath`).first().boundingBox()
+      const ate = await p.locator(`${MESA} g.${destino} > path.blocklyPath`).first().boundingBox()
+      const dedo = await p.context().newCDPSession(p)
+      const toque = (type, x, y) =>
+        dedo.send('Input.dispatchTouchEvent', {
+          type,
+          touchPoints: type === 'touchEnd' ? [] : [{ x, y }],
+        })
+      const [x, y] = [de.x + 30, de.y + 34]
+      const [fx, fy] = [ate.x + 34, ate.y + ate.height + 34]
+      await toque('touchStart', x, y)
+      // Sai do lugar antes de chegar, como um dedo de verdade: direto demais, ele volta para onde estava.
+      const rota = [
+        [x, y],
+        [x + 120, y + 60],
+        [fx + 60, fy + 10],
+        [fx, fy],
+      ]
+      for (let k = 1; k < rota.length; k++)
+        for (let i = 1; i <= 10; i++) {
+          const [de0, para] = [rota[k - 1], rota[k]]
+          await toque(
+            'touchMove',
+            de0[0] + ((para[0] - de0[0]) * i) / 10,
+            de0[1] + ((para[1] - de0[1]) * i) / 10,
+          )
+          await espera(25)
+        }
+      await toque('touchEnd')
+    },
+    personagem: (name) => p.getByRole('button', { name, exact: true }).tap(),
+    cenario: (name) => p.getByRole('button', { name, exact: true }).tap(),
+  }
+  const partes = []
+  try {
+    await p.goto(`${base}/aula?faixa=faisca&aula=${slug}/aula-1`, { timeout: 60000 })
+    await p.getByRole('treeitem').first().waitFor({ timeout: 60000 })
+    await espera(1800)
+    for (const [i, toques] of PASSOS[slug].entries()) {
+      for (const [acao, ...dados] of toques) {
+        try {
+          await fazer[acao](...dados)
+        } catch (e) {
+          throw Error(
+            `parte ${i + 2}, ${acao} ${dados.join(' ')}: ${String(e.message).split('\n')[0]}`,
+          )
+        }
+        await espera()
+      }
+      await p.screenshot({ path: `${pasta}/${slug}-p${i + 2}.png` })
+      partes.push(await p.evaluate(() => window.__aula.projeto()))
+    }
+  } catch (e) {
+    await p.screenshot({ path: `${pasta}/${slug}-erro.png` })
+    return [slug, { partes, erro: e.message }]
+  } finally {
+    await p.close()
+  }
+  return [slug, { partes }]
+}
+mkdirSync(pasta, { recursive: true })
+const fila = Object.keys(PASSOS).filter((s) => !so.length || so.includes(s))
+const tudo = {}
+for (let i = 0; i < fila.length; i += 4)
+  Object.assign(tudo, Object.fromEntries(await Promise.all(fila.slice(i, i + 4).map(percorrer))))
+await navegador.close()
+writeFileSync(`${pasta}/passos.json`, JSON.stringify(tudo))

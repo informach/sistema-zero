@@ -48,6 +48,69 @@
         },
         "efeito": "clique",
         "volume": 0.55
+      },
+      {
+        "em": {
+          "fala": "toque nas pegadas",
+          "offset": 1.29,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.5
+      },
+      {
+        "em": {
+          "fala": "agora toque na bandeira",
+          "offset": 1.87,
+          "vez": 1
+        },
+        "efeito": "passo",
+        "volume": 0.55
+      },
+      {
+        "em": {
+          "fala": "toque na bandeira que",
+          "offset": 1.04,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.55
+      },
+      {
+        "em": {
+          "fala": "abra a gaveta azul",
+          "offset": 0.68,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.55
+      },
+      {
+        "em": {
+          "fala": "toque nas pegadas",
+          "offset": 0.86,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.55
+      },
+      {
+        "em": {
+          "fala": "agora toque na bandeira",
+          "offset": 1.43,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.55
+      },
+      {
+        "em": {
+          "fala": "toque em verificar projeto",
+          "offset": 1.3,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.55
       }
     ]
   },
@@ -289,10 +352,10 @@
     },
     {
       "id": "moldura-3",
-      "arte": "faisca-cv-moldura",
-      "x": 627.44,
-      "y": 47.44,
-      "escala": 0.94,
+      "arte": "faisca-cv-estudio-p2",
+      "x": 638.18,
+      "y": 51.78,
+      "escala": 0.86,
       "entrada": "fixa",
       "de": {
         "fala": "quando a gente tocar",
@@ -324,9 +387,9 @@
     {
       "id": "base-3",
       "arte": "faisca-cv-oi-gato-base",
-      "x": 650.0,
-      "y": 70.0,
-      "escala": 0.94,
+      "x": 670.0,
+      "y": 118.0,
+      "escala": 0.86,
       "entrada": "fixa",
       "de": {
         "fala": "quando a gente tocar",
@@ -359,13 +422,28 @@
     {
       "id": "selo-3",
       "arte": "faisca-cv-oi-gato-selo-parado",
-      "x": 1404.87,
-      "y": 164.94,
-      "escala": 0.94,
+      "x": 1360.62,
+      "y": 204.86,
+      "escala": 0.86,
       "entrada": "fixa",
       "de": {
         "fala": "quando a gente tocar",
         "offset": 0.6,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "selo-rodando-3",
+      "arte": "faisca-cv-oi-gato-selo-rodando",
+      "x": 1360.62,
+      "y": 204.86,
+      "escala": 0.86,
+      "entrada": "fixa",
+      "de": {
+        "fala": "agora toque na bandeira",
+        "offset": 1.43,
         "vez": 1
       },
       "frente": true,
@@ -394,9 +472,9 @@
     {
       "id": "palco-3",
       "arte": "faisca-cv-oi-gato-palco",
-      "x": 1326.27,
-      "y": 210.06,
-      "escala": 0.94,
+      "x": 1288.72,
+      "y": 246.14,
+      "escala": 0.86,
       "entrada": "fixa",
       "de": {
         "fala": "quando a gente tocar",
@@ -428,9 +506,9 @@
     {
       "id": "cena-3",
       "arte": "faisca-cv-cenario-praia",
-      "x": 1352.86,
-      "y": 317.45,
-      "escala": 0.40185,
+      "x": 1313.04,
+      "y": 344.39,
+      "escala": 0.36765,
       "entrada": "fixa",
       "de": {
         "fala": "quando a gente tocar",
@@ -461,16 +539,29 @@
     {
       "id": "ator-gato-3",
       "arte": "faisca-cv-ator-gato",
-      "x": 1370.27,
-      "y": 446.45,
-      "escala": 0.40185,
+      "x": 1328.97,
+      "y": 462.41,
+      "escala": 0.36765,
       "entrada": "fixa",
       "de": {
         "fala": "quando a gente tocar",
         "offset": 0.6,
         "vez": 1
       },
-      "frente": true
+      "frente": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "agora toque na bandeira",
+            "offset": 1.53,
+            "vez": 1
+          },
+          "x": 1401.28,
+          "y": 462.41,
+          "duracao": 0.42,
+          "arco": 0
+        }
+      ]
     },
     {
       "id": "fantasma-2",
@@ -507,29 +598,22 @@
     {
       "id": "fantasma-3",
       "arte": "faisca-cv-oi-gato-fantasma",
-      "x": 794.76,
-      "y": 175.28,
-      "escala": 0.94,
+      "x": 802.44,
+      "y": 214.32,
+      "escala": 0.86,
       "entrada": "fixa",
       "de": {
         "fala": "quando a gente tocar",
         "offset": 0.6,
         "vez": 1
       },
+      "ate": {
+        "fala": "toque na bandeira que",
+        "offset": 1.04,
+        "vez": 1
+      },
       "frente": true,
-      "seca": true,
-      "pulsar": [
-        {
-          "fala": "toque na bandeira que",
-          "offset": 0.1,
-          "vez": 1
-        },
-        {
-          "fala": "toque na bandeira que",
-          "offset": 0.9,
-          "vez": 1
-        }
-      ]
+      "seca": true
     },
     {
       "id": "bloco-comecar-2",
@@ -572,6 +656,36 @@
       "seca": true
     },
     {
+      "id": "bloco-comecar-3",
+      "arte": "faisca-cv-oi-gato-bloco-00-comecar",
+      "x": 801.58,
+      "y": 213.46,
+      "escala": 0.86,
+      "entrada": "fixa",
+      "de": {
+        "fala": "toque na bandeira que",
+        "offset": 1.04,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "bloco-andar-3",
+      "arte": "faisca-cv-pega-tres-estrelas-bloco-01-andar",
+      "x": 801.58,
+      "y": 273.66,
+      "escala": 0.86,
+      "entrada": "fixa",
+      "de": {
+        "fala": "toque nas pegadas",
+        "offset": 1.32,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
       "id": "gaveta-2",
       "arte": "faisca-cv-oi-gato-gaveta-mover",
       "x": 424.5,
@@ -586,6 +700,26 @@
       "ate": {
         "fala": "ele encaixa sozinho",
         "offset": -0.13,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "gaveta-3",
+      "arte": "faisca-cv-oi-gato-gaveta-mover",
+      "x": 781.8,
+      "y": 193.68,
+      "escala": 0.86,
+      "entrada": "fixa",
+      "de": {
+        "fala": "abra a gaveta azul",
+        "offset": 0.68,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "toque nas pegadas",
+        "offset": 0.91,
         "vez": 1
       },
       "frente": true,
@@ -612,20 +746,20 @@
       "seca": true
     },
     {
-      "id": "aberta-fim-3",
+      "id": "aberta-3",
       "arte": "faisca-cv-gaveta-escolhida",
-      "x": 665.04,
-      "y": 270.22,
-      "escala": 0.94,
+      "x": 683.76,
+      "y": 301.18,
+      "escala": 0.86,
       "entrada": "fixa",
       "de": {
         "fala": "abra a gaveta azul",
-        "offset": 0.1,
+        "offset": 0.68,
         "vez": 1
       },
       "ate": {
-        "fala": "agora toque na bandeira",
-        "offset": 0.05,
+        "fala": "toque nas pegadas",
+        "offset": 0.86,
         "vez": 1
       },
       "frente": true,
@@ -672,20 +806,95 @@
       "seca": true
     },
     {
-      "id": "contorno-verde-3",
+      "id": "contorno-inicio-3",
       "arte": "faisca-cv-contorno-redondo",
-      "x": 1335.5,
-      "y": 223.46,
-      "escala": 0.56,
+      "x": 804.16,
+      "y": 198.84,
+      "escala": 0.86,
       "entrada": "fixa",
       "de": {
-        "fala": "agora toque na bandeira",
-        "offset": 0.35,
+        "fala": "toque na bandeira que",
+        "offset": -0.06,
         "vez": 1
       },
       "ate": {
+        "fala": "toque na bandeira que",
+        "offset": 1.04,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "contorno-gaveta-3",
+      "arte": "faisca-cv-contorno-redondo",
+      "x": 674.3,
+      "y": 291.72,
+      "escala": 0.86,
+      "entrada": "fixa",
+      "de": {
+        "fala": "abra a gaveta azul",
+        "offset": -0.11,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "abra a gaveta azul",
+        "offset": 0.68,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "contorno-andar-3",
+      "arte": "faisca-cv-contorno-andar",
+      "x": 789.54,
+      "y": 193.68,
+      "escala": 0.86,
+      "entrada": "fixa",
+      "de": {
+        "fala": "abra a gaveta azul",
+        "offset": 0.74,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "toque nas pegadas",
+        "offset": 0.86,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "contorno-verde-3",
+      "arte": "faisca-cv-contorno-redondo",
+      "x": 1295.22,
+      "y": 256.46,
+      "escala": 0.5504,
+      "entrada": "fixa",
+      "de": {
+        "fala": "agora toque na bandeira",
+        "offset": 0.66,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora toque na bandeira",
+        "offset": 1.61,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "contorno-verificar-3",
+      "arte": "faisca-cv-foco-verificar",
+      "x": 1629.76,
+      "y": 818.9,
+      "escala": 0.86,
+      "entrada": "fixa",
+      "de": {
         "fala": "toque em verificar projeto",
-        "offset": -0.1,
+        "offset": -0.18,
         "vez": 1
       },
       "frente": true,
@@ -725,6 +934,39 @@
       ]
     },
     {
+      "id": "sai-bloco-3",
+      "arte": "faisca-cv-pega-tres-estrelas-bloco-01-andar",
+      "x": 795.56,
+      "y": 199.7,
+      "escala": 0.86,
+      "entrada": "fixa",
+      "de": {
+        "fala": "toque nas pegadas",
+        "offset": 0.86,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "toque nas pegadas",
+        "offset": 1.33,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "toque nas pegadas",
+            "offset": 0.9,
+            "vez": 1
+          },
+          "x": 801.58,
+          "y": 273.66,
+          "duracao": 0.41,
+          "arco": 0
+        }
+      ]
+    },
+    {
       "id": "pergunta-2",
       "arte": "faisca-cv-interrogacao",
       "x": 1098.56,
@@ -739,20 +981,6 @@
       "ate": {
         "fala": "com os blocos",
         "offset": 0.4,
-        "vez": 1
-      },
-      "frente": true
-    },
-    {
-      "id": "verificar-3",
-      "arte": "faisca-cv-botao-verificar",
-      "x": 1060,
-      "y": 860,
-      "escala": 1,
-      "entrada": "crescer",
-      "de": {
-        "fala": "toque em verificar projeto",
-        "offset": -0.1,
         "vez": 1
       },
       "frente": true
@@ -812,6 +1040,106 @@
       "ate": {
         "fala": "ele encaixa sozinho",
         "offset": 0.05,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "toque19-3",
+      "arte": "faisca-cv-toque",
+      "x": 813.76,
+      "y": 208.44,
+      "escala": 0.7,
+      "entrada": "fixa",
+      "de": {
+        "fala": "toque na bandeira que",
+        "offset": 1.04,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "toque na bandeira que",
+        "offset": 1.34,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "toque20-3",
+      "arte": "faisca-cv-toque",
+      "x": 683.9,
+      "y": 301.32,
+      "escala": 0.7,
+      "entrada": "fixa",
+      "de": {
+        "fala": "abra a gaveta azul",
+        "offset": 0.68,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "abra a gaveta azul",
+        "offset": 0.98,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "toque21-3",
+      "arte": "faisca-cv-toque",
+      "x": 789.68,
+      "y": 193.82,
+      "escala": 0.7,
+      "entrada": "fixa",
+      "de": {
+        "fala": "toque nas pegadas",
+        "offset": 0.86,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "toque nas pegadas",
+        "offset": 1.16,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "toque22-3",
+      "arte": "faisca-cv-toque",
+      "x": 1285.9,
+      "y": 247.14,
+      "escala": 0.7,
+      "entrada": "fixa",
+      "de": {
+        "fala": "agora toque na bandeira",
+        "offset": 1.43,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora toque na bandeira",
+        "offset": 1.73,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "toque23-3",
+      "arte": "faisca-cv-toque",
+      "x": 1688.69,
+      "y": 808.75,
+      "escala": 0.7,
+      "entrada": "fixa",
+      "de": {
+        "fala": "toque em verificar projeto",
+        "offset": 1.3,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "toque em verificar projeto",
+        "offset": 1.6,
         "vez": 1
       },
       "frente": true,
@@ -899,6 +1227,100 @@
           },
           "x": 1461.56,
           "y": 1105.12,
+          "duracao": 0.5,
+          "arco": 0
+        }
+      ],
+      "bordaLivre": true
+    },
+    {
+      "id": "mao-3",
+      "arte": "faisca-cv-mao",
+      "x": 835.56,
+      "y": 1085.12,
+      "escala": 0.62,
+      "entrada": "fixa",
+      "de": {
+        "fala": "agora é a sua vez",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "frente": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "toque na bandeira que",
+            "offset": 0.49,
+            "vez": 1
+          },
+          "x": 817.32,
+          "y": 235.56,
+          "duracao": 0.5,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "abra a gaveta azul",
+            "offset": 0.13,
+            "vez": 1
+          },
+          "x": 687.46,
+          "y": 328.44,
+          "duracao": 0.5,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "toque nas pegadas",
+            "offset": 0.31,
+            "vez": 1
+          },
+          "x": 793.24,
+          "y": 220.94,
+          "duracao": 0.5,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "agora toque na bandeira",
+            "offset": 0.88,
+            "vez": 1
+          },
+          "x": 1289.46,
+          "y": 274.26,
+          "duracao": 0.5,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "agora toque na bandeira",
+            "offset": 1.56,
+            "vez": 1
+          },
+          "x": 1221.52,
+          "y": 511.62,
+          "duracao": 0.5,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "toque em verificar projeto",
+            "offset": 0.75,
+            "vez": 1
+          },
+          "x": 1692.25,
+          "y": 835.87,
+          "duracao": 0.5,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "toque em verificar projeto",
+            "offset": 1.62,
+            "vez": 1
+          },
+          "x": 835.56,
+          "y": 1085.12,
           "duracao": 0.5,
           "arco": 0
         }
@@ -1066,11 +1488,25 @@
             "palco-3",
             "cena-3",
             "fundo-3",
-            "ator-gato-3",
             "fantasma-3",
-            "aberta-fim-3",
+            "contorno-inicio-3",
+            "bloco-comecar-3",
+            "bloco-andar-3",
+            "contorno-gaveta-3",
+            "gaveta-3",
+            "aberta-3",
+            "contorno-andar-3",
+            "sai-bloco-3",
             "contorno-verde-3",
-            "verificar-3",
+            "ator-gato-3",
+            "selo-rodando-3",
+            "contorno-verificar-3",
+            "toque19-3",
+            "toque20-3",
+            "toque21-3",
+            "toque22-3",
+            "toque23-3",
+            "mao-3",
             "helena"
           ],
           "ocultar": true,
@@ -1127,6 +1563,26 @@
       "de": {
         "fala": "agora é a sua vez",
         "offset": 0.02,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "toque em verificar projeto",
+        "offset": -0.73,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "proximo",
+      "alvo": "contorno-verificar-3",
+      "zoom": 3.0,
+      "centroX": 1598.8,
+      "centroY": 796.5,
+      "entradaS": 0.53,
+      "saidaS": 0,
+      "compor": [],
+      "de": {
+        "fala": "toque em verificar projeto",
+        "offset": -0.18,
         "vez": 1
       }
     }

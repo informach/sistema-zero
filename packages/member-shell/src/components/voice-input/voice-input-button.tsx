@@ -77,6 +77,7 @@ export function VoiceInputButton({
   preserveOverflow = false,
   transcriptMaxChars,
   label = 'Falar',
+  destaque = false,
 }: {
   viewerId: string | null
   /** Onde a criança está (título da aula · parte); ajuda a acertar o vocabulário. */
@@ -106,6 +107,8 @@ export function VoiceInputButton({
    * "Falar em vez de escrever", a frase da prancha (o nome acessível já é essa frase).
    */
   label?: string
+  /** No Faísca, o microfone é a principal alternativa à escrita. */
+  destaque?: boolean
 }) {
   const [ultimoFalado, setUltimoFalado] = useState('')
   const [cortado, setCortado] = useState(false)
@@ -186,9 +189,10 @@ export function VoiceInputButton({
             `aria-disabled` e não `disabled`, que tiraria o foco de quem acabou de apertar. */}
         <Button
           type="button"
-          variant="outline"
+          variant={destaque ? 'default' : 'outline'}
           className={cn(
             'min-h-11 gap-2 rounded-full',
+            destaque && 'min-h-12 px-5 text-base [&_svg]:size-5',
             bloqueado && !gravando && 'cursor-not-allowed opacity-50',
           )}
           aria-label={gravando ? 'Parar de gravar' : 'Falar em vez de escrever'}

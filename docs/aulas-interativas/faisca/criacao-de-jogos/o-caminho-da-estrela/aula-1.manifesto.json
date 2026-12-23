@@ -6,7 +6,7 @@
   "blocks": [
     {
       "key": "video-parte-1",
-      "plannedVideo": "Título: Um passo de cada vez\n\nOi! Olha a bola da Debinha, lá do outro lado do quintal. Eu vou até lá pisando nos quadrados! Vai, Debinha! A gente conta os passos. Para o lado, um… para o lado, dois… Ela parou aqui. E agora, para onde ela precisa ir? Aponta com o dedo! Para a frente! Mais um passo… e chegou! Ela não foi de uma vez só. Foi um quadrado de cada vez, olhando onde estava. No jogo, o gato vai até a estrela do mesmo jeito. Toque na bandeira verde e siga o caminho dele com o dedo.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a03-p01). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/o-caminho-da-estrela.storyboard.md."
+      "plannedVideo": "Título: Um passo de cada vez\n\nOi! Olha a bola da Debinha, lá do outro lado do quintal. Eu vou até lá pisando nos quadrados! Vai, Debinha! A gente conta os passos. Para o lado, um… para o lado, dois… Ela parou aqui. Aponta para onde ela precisa ir agora! Para a frente! Mais um passo… e chegou! Ela não foi de uma vez só. Foi um quadrado de cada vez, olhando onde estava. No jogo, o gato vai até a estrela do mesmo jeito. Toque na bandeira verde e siga o caminho dele com o dedo.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a03-p01). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/o-caminho-da-estrela.storyboard.md."
     },
     {
       "key": "ponte-parte-1",
@@ -245,7 +245,7 @@
     },
     {
       "key": "video-parte-3",
-      "plannedVideo": "Título: A seta que sobe\n\nO gato está bem embaixo da estrela. Falta tão pouco! Para onde ele precisa ir agora? Aponta com o dedo! Para cima! Primeiro, eu ponho mais um Andar no fim da fila. Só que a setinha dele aponta para o lado. Eu toco na setinha, e aparecem as outras. Escolho a que aponta para cima. Repare: eu mudei só um bloco. Os outros continuam iguais. Será que agora ele chega? Olha a cara dele e escuta: quando ele chega na estrela, fica feliz e toca um sino. Agora é a sua vez! Ponha mais um Andar e mude a setinha dele. Depois, toque na bandeira verde. O gato chegou e ficou feliz? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a03-p03). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/o-caminho-da-estrela.storyboard.md."
+      "plannedVideo": "Título: A seta que sobe\n\nO gato está bem embaixo da estrela. Falta tão pouco! Aponta para onde ele precisa ir agora! Para cima! Primeiro, eu ponho mais um Andar no fim da fila. Só que a setinha dele aponta para o lado. Eu toco na setinha, e aparecem as outras. Escolho a que aponta para cima. Repare: eu mudei só um bloco. Os outros continuam iguais. Quando ele chega na estrela, fica feliz e toca um sino. Será que agora ele chega? Chega! Só faltava subir uma casa. Agora é a sua vez! Ponha mais um Andar e mude a setinha dele. Depois, toque na bandeira verde. O gato chegou e ficou feliz? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a03-p03). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/o-caminho-da-estrela.storyboard.md."
     },
     {
       "key": "ponte-parte-3",
@@ -257,7 +257,7 @@
     },
     {
       "key": "video-parte-4",
-      "plannedVideo": "Título: Outro caminho\n\nSerá que só tem um caminho até a bola da Debinha? Antes, ela foi para o lado, para o lado e para a frente. Agora ela vai primeiro para a frente. E depois? Para o lado… e para o lado. Chegou também! São dois caminhos diferentes, e os dois chegam na bola. No seu jogo, dá para tentar outro caminho só trocando as setas. Eu toco em uma setinha e escolho outra. Agora é a sua vez! Se quiser, experimente outro caminho: mude as setas e toque na bandeira verde. O gato não chegou? Olhe onde ele parou e mude mais uma. Quando ouvir o sino, toque em Enviar meu projeto e, depois, em Enviar.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a03-p04). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/o-caminho-da-estrela.storyboard.md."
+      "plannedVideo": "Título: Outro caminho\n\nVamos procurar outro caminho até a bola da Debinha! Antes, ela foi para o lado, para o lado e para a frente. Agora ela vai primeiro para a frente. Para onde ela vai depois? Para o lado… e para o lado. Chegou também! São dois caminhos diferentes, e os dois chegam na bola. No seu jogo, dá para tentar outro caminho só trocando as setas. Eu toco em uma setinha e escolho outra. Agora é a sua vez! Se quiser, mude as setas e toque na bandeira verde. Se ele não chegar, olhe onde parou e mude mais uma. Quando ouvir o sino, toque em Enviar meu projeto. Se quiser, conte como foi montar o seu jogo. Depois, toque em Enviar.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a03-p04). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/o-caminho-da-estrela.storyboard.md."
     },
     {
       "key": "ponte-parte-4",
