@@ -6,7 +6,7 @@
   "blocks": [
     {
       "key": "video-9-ideia",
-      "plannedVideo": "Título: Primeiro o sabão, depois a água\n\nFala integral e direção visual no roteiro 09-tempo.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Lavar, enxaguar e secar\n\nFala integral e direção visual no roteiro 09-tempo.roteiro.md, Parte 1."
     },
     {
       "key": "video-9-exemplo",
@@ -82,7 +82,7 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Primeiro o sabão, depois a água",
+      "title": "Lavar, enxaguar e secar",
       "objective": "Pôr acontecimentos em ordem e contar os dias que passaram depois de um começo.",
       "intent": "explanation",
       "blockKeys": ["video-9-ideia"],

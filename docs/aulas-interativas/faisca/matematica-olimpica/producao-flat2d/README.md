@@ -1,6 +1,6 @@
 # Matemática da Faísca em flat 2D: o acervo da produção
 
-Curso **Um mundo de descobertas matemáticas** (Faísca, 5 e 6 anos): 12 aulas, 24 clipes, cerca de 25 minutos (1.497 s estimados com as pausas de participação, antes das margens de corte). O contrato de produção é o [Storyboard para produção no EdiSVG](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md); a direção visual é a da [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). O review pedagógico e o que mudou estão em [REVIEW.md](REVIEW.md).
+Curso **Um mundo de descobertas matemáticas** (Faísca, 5 e 6 anos): 12 aulas, 24 clipes, cerca de 27 minutos (1.626 s estimados com as pausas de participação, antes das margens de corte). O contrato de produção é o [Storyboard para produção no EdiSVG](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md); a direção visual é a da [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). O review pedagógico e o que mudou estão em [REVIEW.md](REVIEW.md).
 
 | Arquivo | O que tem |
 | --- | --- |
@@ -40,8 +40,8 @@ O acervo flat 2D (`art/aulas/flat-2d/prototipos/`, projetos em `art/aulas/flat-2
 | Figurino | Quem | Roupa | Aulas | Situação no acervo |
 | --- | --- | --- | --- | --- |
 | `helena-aula` | Helena | Figurino de professora do acervo, definido em `art/aulas/flat-2d` (chave `helena`) | todas | existe (figurino padrão) |
-| `dede-casa` | Dedé | Camiseta azul-marinho com a estrela amarela, bermuda cinza, meias e tênis vermelho | 1, 3, 5, 9, 10, 11, 12 | existe a camiseta; **falta** a bermuda (o padrão é calça) |
-| `dede-casa` nas aulas 7 e 8 | Dedé | Camiseta azul-marinho com a estrela amarela, calça e tênis vermelho | 7 e 8 | Produzido com o figurino padrão |
+| `dede-casa` | Dedé | Camiseta azul-marinho com a estrela amarela, bermuda cinza, meias e tênis vermelho | 1, 3, 5, 10, 11, 12 | existe a camiseta; **falta** a bermuda (o padrão é calça) |
+| `dede-casa` nas aulas 7 a 9 | Dedé | Camiseta azul-marinho com a estrela amarela, calça e tênis vermelho | 7 a 9 | Produzido com o figurino padrão |
 | `debinha-casa` | Debinha | Vestido rosa de gola clara, legging azul-marinho e sapatilha rosa | 4, 6, 8, 10, 12 | existe (figurino padrão) |
 | `debinha-praca` | Debinha | Vestido rosa e óculos da Debinha criança | 2 | usado nas duas partes |
 | `debinha-jardim` | Debinha | Vestido rosa, galochas rosa (pedras do jardim) | 6 | **falta** as galochas |
@@ -140,6 +140,14 @@ O [pacote editável da aula 8](https://github.com/informach/sistema-zero-aulas-p
 - Mostre os dois pares de [a2-fitas.tsx](../../../../../packages/member-shell/src/components/activity-library/games/explorador/a2-fitas.tsx) nas posições iniciais. No primeiro, a criança alinha e escolhe. No segundo, mede e conta apenas o que passa. A mão da Helena deixa a bandeirinha visível.
 - Reserve 3, 3 e 4 segundos na primeira parte e 4, 4 e 4 na segunda. São 22 segundos para a criança observar e responder.
 
+## Aula 9 · Antes, depois e o que se repete no dia
+
+O [pacote editável da aula 9](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/matematica-olimpica-faisca/matematica-olimpica-faisca-aula-9-2026-12-23T09-10-27-004Z-2ce69a.zip) contém o EdiAula com os dois EdiSVG. Consulte as [notas de câmera](aula-09.camera.json). São 5.177 quadros a 30 fps. Corte no quadro 2.165 (01:12,167).
+
+- **Lavar, enxaguar e secar**. A hipótese do Zappy inverte as duas últimas ações. A criança prevê o resultado antes de ver as gotas. Na pia, molhe as mãos antes do sabão, retire toda a espuma e só então mostre a toalha. Reserve 3, 4 e 4 segundos para a criança responder e fazer o gesto.
+- **Os dias que passaram**. Retome a sequência da pia. O Dedé encontra o casulo já formado. De uma manhã até a manhã seguinte passa um dia. Deixe o primeiro dia sem xis. Marque o segundo e o terceiro abaixo das ilustrações, com um destaque para cada xis na contagem. Reserve 4, 3 e 4 segundos para as três respostas.
+- Confira [a3-semente.tsx](../../../../../packages/member-shell/src/components/activity-library/games/explorador/a3-semente.tsx). Mostre a bandeja com broto, plantio e rega. A criança decide a ordem. Mostre em seguida a semana do jogo, sem marcas e sem a carta de resposta.
+
 ## Cenários
 
 A [sala com tapete](../../../../../art/aulas/estudio/faisca-mat-sala.svg) e as peças da primeira aula ficam em `art/aulas/estudio/faisca-mat-*.svg`. Nas próximas aulas, mantenha fundos claros e destaque o objeto da ação pela forma e pela posição.
@@ -170,7 +178,7 @@ O fim do clipe 2 mostra o caso do momento 1 com a cara do jogo que vem logo depo
 | 6 | `a2-passos.tsx` | fila de 6 pedras, Debinha na do começo |
 | 7 | `a2-montar.tsx` | grade 5 × 4 com quadrado 2 × 2 e duas peças em pé, depois retângulo 3 × 2 e três peças deitadas |
 | 8 | `a2-fitas.tsx` | verde de 6 e rosa de 4 desalinhadas, depois rosa de 5 e verde de 7 na linha, com os trilhos vazios e a bandeja de blocos |
-| 9 | `a3-semente.tsx` | figuras broto, plantar e regar embaralhadas e três lugares |
+| 9 | `a3-semente.tsx` | três lugares vazios e bandeja com broto, plantio e rega. Depois, os sete dias do calendário sem marcas |
 | 10 | `a3-pistas.tsx` | o cartão "três lados" e círculo, quadrado e triângulo |
 | 11 | `a3-sacola.tsx` | a sacola com 3 estrelas e os cestos "pode" e "não pode" vazios |
 | 12 | `a3-pares.tsx` | 5 peças em fila comprida em cima e 5 juntinhas embaixo |
@@ -187,7 +195,7 @@ Objetos grandes, contorno firme, cor nunca como única pista (a garagem azul tam
 - **Aula 6** usa o tabuleiro de cima e na mesa, o pino, o dado com quatro desenhos do giro, a bandeira, os arcos, os numerais e o contorno em `faisca-mat-trilha-*.svg`. O rio, as pedras, a placa, os pezinhos e a Debinha de braços abertos ficam em `faisca-mat-rio-*.svg`.
 - **Aula 7** usa as artes `faisca-mat-tapete-*.svg` do quarto, piso, peças, contornos e dois tabuleiros. O fundo da atividade é `faisca-mat-pipa-jogo.svg`.
 - **Aula 8** usa as artes `faisca-mat-medir-*.svg` da massinha, da largada, das cobrinhas, dos blocos, das guias e dos dois pares de fitas. Reutiliza a cozinha de Computação, a mesa do ateliê e o fundo de jogo da aula 5.
-- **Aula 9**: `sabao`, `torneira`, `toalha`, `quadro-de-sequencia` (moldura), `casulo`, `borboleta`, `fileira-de-dias`, `adesivo-casulo`, `adesivo-borboleta`, `risquinho`, `figura-plantar`, `figura-regar`, `figura-broto`.
+- **Aula 9** usa as artes `faisca-mat-dias-*.svg` para o lanche, a pia, a sequência, o jardim, o calendário e as duas telas iniciais do jogo. A cozinha vem de Computação.
 - **Aula 10**: `dado`, `bola-lisa`, `bola-listrada`, `dado-listrado`, `livro`, `cartao-pista-redondo`, `cartao-pista-listras`, `cartao-pista-tres-lados`, `peca-circulo`, `peca-quadrado`, `peca-triangulo`.
 - **Aula 11**: `caixa-em-corte` (carrinhos e bolas à vista), `saco-em-corte`, `cartao-carrinho`, `cartao-boneca`, `cartao-bola`, `sacola-do-jogo`, `estrela`, `cesto-pode`, `cesto-nao-pode`.
 - **Aula 12**: `boneca` (×4), `carrinho-de-brinquedo` (×4), `linha-de-par`, `quadro-mao-apontando`, `quadro-dedos`, `quadro-fala`, `peca-colorida`.
@@ -200,7 +208,7 @@ Objetos grandes, contorno firme, cor nunca como única pista (a garagem azul tam
 | 4 | Debinha entre dois grupos de três notas, com a mesma melodia duas vezes | “É como o refrão de uma música” |
 | 5 | O canto do papel ao lado do canto da página do caderno | “Cada um é igualzinho ao canto de uma folha de caderno.” |
 | 8 | Dedé e Debinha lado a lado na linha de largada | “Pra ser justo, os dois saem da mesma linha.” |
-| 9 | Dedé com a toalha no ombro e as mãos pingando, cara de espanto | “A mão fica molhada no fim!” |
+| 9 | Zappy propõe secar antes da água. Depois da espera, mostrar as gotas caindo | “Molhadas, Zappy!” |
 
 ## Mecanismos usados
 

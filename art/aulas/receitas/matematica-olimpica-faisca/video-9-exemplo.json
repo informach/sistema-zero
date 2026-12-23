@@ -1,0 +1,841 @@
+{
+  "versao": 1,
+  "cenario": "faisca-mat-dias-painel",
+  "marca": false,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 314,
+      "y": 104,
+      "escala": 1.16
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1480,
+      "y": 200,
+      "escala": 1
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "dede-crianca",
+      "fala": "Olha, eu achei um casulo!",
+      "tomada": "fala-dede-matematica-9"
+    }
+  ],
+  "pecas": [
+    {
+      "id": "ordem",
+      "arte": "faisca-mat-dias-fila",
+      "x": 675,
+      "y": 296,
+      "escala": 0.8,
+      "ate": "uma manhã",
+      "entrada": "fixa"
+    },
+    {
+      "id": "etapa-0",
+      "arte": "faisca-mat-dias-lavar",
+      "x": 716.6,
+      "y": 315.2,
+      "escala": 0.8,
+      "ate": "uma manhã",
+      "entrada": "fixa"
+    },
+    {
+      "id": "etapa-1",
+      "arte": "faisca-mat-dias-enxaguar",
+      "x": 1139,
+      "y": 315.2,
+      "escala": 0.8,
+      "ate": "uma manhã",
+      "entrada": "fixa"
+    },
+    {
+      "id": "etapa-2",
+      "arte": "faisca-mat-dias-secar",
+      "x": 1561.4,
+      "y": 315.2,
+      "escala": 0.8,
+      "ate": "uma manhã",
+      "entrada": "fixa"
+    },
+    {
+      "id": "jardim",
+      "arte": "faisca-mat-dias-jardim",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": "uma manhã",
+      "ate": "o dedé marcou",
+      "entrada": "fixa",
+      "fundoIntegral": true,
+      "frente": false
+    },
+    {
+      "id": "galho-jardim",
+      "arte": "faisca-mat-dias-ramo",
+      "x": 0,
+      "y": 121,
+      "escala": 1.42,
+      "de": "uma manhã",
+      "ate": "o dedé marcou",
+      "entrada": "fixa"
+    },
+    {
+      "id": "casulo",
+      "arte": "faisca-mat-dias-casulo",
+      "x": 380,
+      "y": 259,
+      "escala": 1.47,
+      "de": "uma manhã",
+      "ate": "o dedé marcou",
+      "entrada": "fixa"
+    },
+    {
+      "id": "agenda-primeiro",
+      "arte": "faisca-mat-dias-calendario",
+      "x": 235,
+      "y": 144,
+      "escala": 1,
+      "de": "o dedé marcou",
+      "ate": "na manhã do",
+      "entrada": "fixa"
+    },
+    {
+      "id": "inicio-primeiro",
+      "arte": "faisca-mat-dias-registro",
+      "x": 287,
+      "y": 401,
+      "escala": 1,
+      "de": "o dedé marcou",
+      "ate": "na manhã do",
+      "entrada": "fixa"
+    },
+    {
+      "id": "saida",
+      "arte": "faisca-mat-dias-jardim",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": "na manhã do",
+      "ate": "desde a manhã",
+      "entrada": "fixa",
+      "fundoIntegral": true,
+      "frente": false
+    },
+    {
+      "id": "galho-saida",
+      "arte": "faisca-mat-dias-ramo",
+      "x": 0,
+      "y": 121,
+      "escala": 1.42,
+      "de": "na manhã do",
+      "ate": "desde a manhã",
+      "entrada": "fixa"
+    },
+    {
+      "id": "antes",
+      "arte": "faisca-mat-dias-casulo",
+      "x": 380,
+      "y": 259,
+      "escala": 1.47,
+      "de": "na manhã do",
+      "ate": "a borboleta saiu desde",
+      "entrada": "fixa"
+    },
+    {
+      "id": "casca",
+      "arte": "faisca-mat-dias-casca",
+      "x": 380,
+      "y": 259,
+      "escala": 1.47,
+      "de": "a borboleta saiu desde",
+      "ate": "desde a manhã",
+      "entrada": "fixa"
+    },
+    {
+      "id": "voo",
+      "arte": "faisca-mat-dias-borboleta",
+      "x": 310,
+      "y": 422,
+      "escala": 1.09,
+      "de": "a borboleta saiu desde",
+      "ate": "desde a manhã",
+      "entrada": "fixa",
+      "mover": [
+        {
+          "em": {
+            "fala": "a borboleta saiu desde",
+            "offset": 0.2,
+            "vez": 1
+          },
+          "x": 893,
+          "y": 295,
+          "duracao": 1.15,
+          "arco": 114
+        }
+      ]
+    },
+    {
+      "id": "agenda-tudo",
+      "arte": "faisca-mat-dias-calendario",
+      "x": 235,
+      "y": 144,
+      "escala": 1,
+      "de": "desde a manhã",
+      "ate": "agora tem outra",
+      "entrada": "fixa"
+    },
+    {
+      "id": "inicio-tudo",
+      "arte": "faisca-mat-dias-registro",
+      "x": 287,
+      "y": 401,
+      "escala": 1,
+      "de": "desde a manhã",
+      "ate": "agora tem outra",
+      "entrada": "fixa"
+    },
+    {
+      "id": "fim",
+      "arte": "faisca-mat-dias-borboleta",
+      "x": 1313,
+      "y": 409,
+      "escala": 0.84,
+      "de": "desde a manhã",
+      "ate": "agora tem outra",
+      "entrada": "fixa"
+    },
+    {
+      "id": "hoje",
+      "arte": "faisca-mat-dias-foco",
+      "x": 393,
+      "y": 143,
+      "escala": 0.62,
+      "de": {
+        "fala": "vamos contar juntos",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "ate": "do dia um até",
+      "entrada": "crescer"
+    },
+    {
+      "id": "passagem",
+      "arte": "faisca-mat-dias-ponto",
+      "x": 434,
+      "y": 837,
+      "escala": 1,
+      "de": "do dia um até",
+      "ate": "conte os dois",
+      "entrada": "fixa",
+      "mover": [
+        {
+          "em": "até o dia dois",
+          "x": 928,
+          "y": 837,
+          "duracao": 1.12,
+          "arco": 25
+        },
+        {
+          "em": {
+            "fala": "passou mais um dia",
+            "offset": 0.19,
+            "vez": 1
+          },
+          "x": 1422,
+          "y": 837,
+          "duracao": 1.29,
+          "arco": 25
+        }
+      ]
+    },
+    {
+      "id": "marca-1",
+      "arte": "faisca-mat-dias-xis",
+      "x": 908,
+      "y": 665,
+      "escala": 0.67,
+      "de": "xis no dia dois",
+      "ate": "agora tem outra",
+      "entrada": "crescer"
+    },
+    {
+      "id": "marca-2",
+      "arte": "faisca-mat-dias-xis",
+      "x": 1402,
+      "y": 665,
+      "escala": 0.67,
+      "de": "outro xis",
+      "ate": "agora tem outra",
+      "entrada": "crescer"
+    },
+    {
+      "id": "primeira",
+      "arte": "faisca-mat-dias-foco",
+      "x": 887,
+      "y": 645,
+      "escala": 0.68,
+      "de": "um dois a borboleta",
+      "ate": "dois a borboleta",
+      "entrada": "crescer"
+    },
+    {
+      "id": "segunda",
+      "arte": "faisca-mat-dias-foco",
+      "x": 1381,
+      "y": 645,
+      "escala": 0.68,
+      "de": "dois a borboleta",
+      "ate": "a borboleta saiu dois",
+      "entrada": "crescer"
+    },
+    {
+      "id": "plantio",
+      "arte": "faisca-mat-dias-jardim",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": "agora tem outra",
+      "ate": "as figuras estão",
+      "entrada": "fixa",
+      "fundoIntegral": true,
+      "frente": false
+    },
+    {
+      "id": "figuras",
+      "arte": "faisca-mat-dias-jogo",
+      "x": 360,
+      "y": 205,
+      "escala": 1,
+      "de": "as figuras estão",
+      "ate": "depois no calendário",
+      "entrada": "fixa"
+    },
+    {
+      "id": "sete",
+      "arte": "faisca-mat-dias-semana",
+      "x": 658,
+      "y": 281,
+      "escala": 1,
+      "de": "depois no calendário",
+      "entrada": "fixa"
+    }
+  ],
+  "camera": [
+    {
+      "plano": "medio",
+      "alvo": "helena",
+      "ate": "uma manhã",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["dede-crianca"],
+          "ocultar": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": -239,
+          "dy": -82,
+          "escala": 1.59
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "dede-crianca",
+      "de": "uma manhã",
+      "ate": {
+        "fala": "olha eu achei",
+        "offset": -0.11,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true
+        },
+        {
+          "ids": ["dede-crianca"],
+          "dx": -137,
+          "dy": -51,
+          "escala": 1
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "proximo",
+      "alvo": "dede-crianca",
+      "de": {
+        "fala": "olha eu achei",
+        "offset": -0.11,
+        "vez": 1
+      },
+      "ate": "lá dentro",
+      "zoom": 1.2,
+      "centroX": 960,
+      "centroY": 470,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true
+        },
+        {
+          "ids": ["dede-crianca"],
+          "dx": -1490,
+          "dy": -286,
+          "escala": 1.85
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "casulo",
+      "de": "lá dentro",
+      "ate": "o dedé marcou",
+      "zoom": 1.88,
+      "centroX": 518,
+      "centroY": 421,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "superior",
+      "alvo": "agenda-primeiro",
+      "de": "o dedé marcou",
+      "ate": "na manhã do",
+      "zoom": 1.17,
+      "centroX": 960,
+      "centroY": 476,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "antes",
+      "de": "na manhã do",
+      "ate": "a borboleta saiu desde",
+      "zoom": 1.25,
+      "centroX": 815,
+      "centroY": 470,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "voo",
+      "de": "a borboleta saiu desde",
+      "ate": "desde a manhã",
+      "zoom": 1.25,
+      "centroX": 815,
+      "centroY": 470,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "comparacao",
+      "alvo": "agenda-tudo",
+      "de": "desde a manhã",
+      "ate": {
+        "fala": "vamos contar juntos",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "zoom": 1.18,
+      "centroX": 960,
+      "centroY": 481,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "inicio-tudo",
+      "de": {
+        "fala": "vamos contar juntos",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "ate": "do dia um até",
+      "zoom": 1.24,
+      "centroX": 960,
+      "centroY": 479,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "superior",
+      "alvo": "passagem",
+      "de": "do dia um até",
+      "ate": "e do dia dois",
+      "zoom": 1.21,
+      "centroX": 946,
+      "centroY": 519,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "superior",
+      "alvo": "agenda-tudo",
+      "de": "e do dia dois",
+      "ate": {
+        "fala": "passou mais um dia",
+        "offset": 0.19,
+        "vez": 1
+      },
+      "zoom": 1.18,
+      "centroX": 960,
+      "centroY": 516,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "superior",
+      "alvo": "passagem",
+      "de": {
+        "fala": "passou mais um dia",
+        "offset": 0.19,
+        "vez": 1
+      },
+      "ate": "conte os dois",
+      "zoom": 1.21,
+      "centroX": 975,
+      "centroY": 519,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "marca-1",
+      "de": "conte os dois",
+      "ate": "a borboleta saiu dois",
+      "zoom": 1.56,
+      "centroX": 1210,
+      "centroY": 483,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "superior",
+      "alvo": "agenda-tudo",
+      "de": "a borboleta saiu dois",
+      "ate": "agora tem outra",
+      "zoom": 1.16,
+      "centroX": 960,
+      "centroY": 515,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "de": "agora tem outra",
+      "ate": "as figuras estão",
+      "zoom": 1.59,
+      "centroX": 960,
+      "centroY": 361,
+      "compor": [
+        {
+          "ids": ["dede-crianca"],
+          "ocultar": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": 646,
+          "dy": -29,
+          "escala": 1
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "superior",
+      "alvo": "figuras",
+      "de": "as figuras estão",
+      "ate": "qual delas",
+      "zoom": 1.38,
+      "centroX": 960,
+      "centroY": 476,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "superior",
+      "alvo": "figuras",
+      "de": "qual delas",
+      "ate": {
+        "fala": "agora é a sua",
+        "offset": 0.16,
+        "vez": 1
+      },
+      "zoom": 1.55,
+      "centroX": 960,
+      "centroY": 476,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "medio",
+      "alvo": "helena",
+      "de": {
+        "fala": "agora é a sua",
+        "offset": 0.16,
+        "vez": 1
+      },
+      "ate": "depois no calendário",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["dede-crianca"],
+          "ocultar": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": -239,
+          "dy": -82,
+          "escala": 1.59
+        },
+        {
+          "ids": ["figuras"],
+          "dx": 300,
+          "dy": 0,
+          "escala": 1
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "medio",
+      "alvo": "helena",
+      "de": "depois no calendário",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["dede-crianca"],
+          "ocultar": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": -239,
+          "dy": -82,
+          "escala": 1.59
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.21,
+      "pose": "apresentar",
+      "segundos": 1.67
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "agora tem outra",
+        "offset": 0.26,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.68
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "agora é a sua",
+        "offset": 0.38,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.33
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "depois no calendário",
+        "offset": 0.46,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.74
+    }
+  ],
+  "som": {
+    "efeitos": [
+      {
+        "em": "uma manhã",
+        "efeito": "passarinho",
+        "volume": 0.38
+      },
+      {
+        "em": "o dedé marcou",
+        "efeito": "tecido",
+        "volume": 0.36
+      },
+      {
+        "em": "a borboleta saiu desde",
+        "efeito": "sinal",
+        "volume": 0.25
+      },
+      {
+        "em": "xis no dia dois",
+        "efeito": "madeira",
+        "volume": 0.33
+      },
+      {
+        "em": "outro xis",
+        "efeito": "madeira",
+        "volume": 0.33
+      },
+      {
+        "em": "um dois a borboleta",
+        "efeito": "clique",
+        "volume": 0.3
+      },
+      {
+        "em": "dois a borboleta",
+        "efeito": "clique",
+        "volume": 0.3
+      },
+      {
+        "em": "agora tem outra",
+        "efeito": "passarinho",
+        "volume": 0.3
+      },
+      {
+        "em": "as figuras estão",
+        "efeito": "tecido",
+        "volume": 0.33
+      },
+      {
+        "em": "depois no calendário",
+        "efeito": "tecido",
+        "volume": 0.33
+      }
+    ]
+  },
+  "situacoes": [
+    {
+      "acao": "Encontrar o casulo já formado",
+      "ilustracao": "casulo"
+    },
+    {
+      "acao": "Observar a saída da borboleta",
+      "ilustracao": "voo"
+    },
+    {
+      "acao": "Contar de uma manhã à outra",
+      "ilustracao": "passagem"
+    },
+    {
+      "acao": "Marcar só os dias que passaram",
+      "ilustracao": "marca-2"
+    },
+    {
+      "acao": "Ordenar os acontecimentos do jardim",
+      "ilustracao": "figuras"
+    },
+    {
+      "acao": "Propor a contagem do plantio ao broto",
+      "ilustracao": "sete"
+    }
+  ]
+}

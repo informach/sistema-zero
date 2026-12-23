@@ -2871,78 +2871,87 @@
     {
       "clipe": "video-9-ideia",
       "aula": 9,
-      "titulo": "Primeiro o sabão, depois a água",
-      "duracaoEstimadaS": 38,
+      "titulo": "Lavar, enxaguar e secar",
+      "duracaoEstimadaS": 75,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "dede-crianca": "dede-casa"
       },
       "cenario": "pia-do-banheiro",
-      "objetos": ["sabao", "torneira", "toalha", "quadro-de-sequencia", "analogia-maos-pingando"],
+      "objetos": ["sabao", "torneira", "toalha", "quadro-de-sequencia", "lanche"],
       "planos": [
         {
-          "ancora": "O Dedé vai lanchar e precisa lavar as mãos.",
+          "ancora": "Oi! Chegou a hora do lanche!",
+          "plano": "medio",
+          "alvo": "cena"
+        },
+        {
+          "ancora": "Antes de comer, o Dedé vai lavar as mãos.",
           "plano": "conjunto",
           "alvo": "cena"
         },
         {
-          "ancora": "A mão fica molhada no fim!",
+          "ancora": "E se a gente usar a toalha primeiro e a água depois?",
           "plano": "proximo",
-          "alvo": "quadro-analogia",
-          "transicao": "corte"
+          "alvo": "cena"
+        },
+        {
+          "ancora": "Como é que as mãos vão ficar no fim? Secas ou molhadas?",
+          "plano": "comparacao",
+          "alvo": "cena"
+        },
+        {
+          "ancora": "Molhadas, Zappy!",
+          "plano": "detalhe",
+          "alvo": "cena"
         },
         {
           "ancora": "Algumas coisas têm uma ordem certa",
           "plano": "medio",
-          "alvo": "molduras",
-          "transicao": "corte"
+          "alvo": "cena"
         },
         {
-          "ancora": "Primeiro o sabão. Depois a água. Por último, a toalha.",
+          "ancora": "Vamos acompanhar o Dedé?",
+          "plano": "conjunto",
+          "alvo": "cena"
+        },
+        {
+          "ancora": "Ele molha as mãos.",
           "plano": "detalhe",
-          "alvo": "molduras"
+          "alvo": "cena"
         },
         {
-          "ancora": "Mostre nos dedos",
-          "plano": "medio",
-          "alvo": "molduras"
+          "ancora": "Pra tirar a espuma, ele usa a água ou a toalha?",
+          "plano": "comparacao",
+          "alvo": "cena"
+        },
+        {
+          "ancora": "A água! Ele enxágua as mãos",
+          "plano": "detalhe",
+          "alvo": "cena"
+        },
+        {
+          "ancora": "Vamos lembrar a ordem?",
+          "plano": "superior",
+          "alvo": "cena"
         }
       ],
       "eventos": [
         {
-          "ancora": "O Dedé vai lanchar e precisa lavar as mãos.",
-          "alvo": "cena",
-          "mecanismo": "aparecer",
-          "detalhe": "Dedé diante da pia baixa, com o sabão, a torneira fechada e a toalha à vista."
-        },
-        {
-          "ancora": "O Dedé vai lanchar e precisa lavar as mãos.",
+          "ancora": "Oi! Chegou a hora do lanche!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "O Dedé vai lanchar e precisa lavar as mãos.",
+          "ancora": "Antes de comer, o Dedé vai lavar as mãos.",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Antes de comer, o Dedé vai lavar as mãos.",
           "alvo": "dede-crianca",
           "pose": "repouso"
-        },
-        {
-          "ancora": "E se a gente usar a toalha primeiro e a água depois?",
-          "alvo": "zappy",
-          "mecanismo": "aparecer",
-          "detalhe": "O Zappy fala ao lado da toalha; nada mais se mexe. pausa de 3 s"
-        },
-        {
-          "ancora": "E se a gente usar a toalha primeiro e a água depois?",
-          "alvo": "helena",
-          "pose": "escuta",
-          "expressao": "curiosa",
-          "pausaS": 3
-        },
-        {
-          "ancora": "E se a gente usar a toalha primeiro e a água depois?",
-          "alvo": "dede-crianca",
-          "pose": "pensar"
         },
         {
           "ancora": "E se a gente usar a toalha primeiro e a água depois?",
@@ -2951,108 +2960,153 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "A mão fica molhada no fim!",
-          "alvo": "quadro-analogia",
-          "mecanismo": "analogia",
-          "detalhe": "Desenho de 2 a 3 s: Dedé com a toalha no ombro e as mãos pingando, com cara de espanto."
-        },
-        {
-          "ancora": "A mão fica molhada no fim!",
+          "ancora": "E se a gente usar a toalha primeiro e a água depois?",
           "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "satisfeita"
+          "pose": "escuta"
         },
         {
-          "ancora": "A mão fica molhada no fim!",
-          "alvo": "dede-crianca",
-          "pose": "surpresa"
+          "ancora": "Como é que as mãos vão ficar no fim? Secas ou molhadas?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3
         },
         {
-          "ancora": "Algumas coisas têm uma ordem certa",
-          "alvo": "molduras",
-          "mecanismo": "aparecer",
-          "detalhe": "Três molduras vazias aparecem em fila."
+          "ancora": "Molhadas, Zappy!",
+          "alvo": "helena",
+          "pose": "repouso"
         },
         {
           "ancora": "Algumas coisas têm uma ordem certa",
           "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "atencao"
+          "pose": "apresentar"
         },
         {
-          "ancora": "Primeiro o sabão. Depois a água. Por último, a toalha.",
-          "alvo": "molduras",
-          "mecanismo": "aparecer",
-          "detalhe": "Cada quadro entra na sua moldura quando é falado: mãos com espuma, mãos na água corrente, mãos na toalha."
-        },
-        {
-          "ancora": "Primeiro o sabão. Depois a água. Por último, a toalha.",
+          "ancora": "Vamos acompanhar o Dedé?",
           "alvo": "helena",
-          "pose": "contar-dedos",
-          "expressao": "atencao"
+          "pose": "repouso"
         },
         {
-          "ancora": "Primeiro o sabão. Depois a água. Por último, a toalha.",
+          "ancora": "Vamos acompanhar o Dedé?",
           "alvo": "dede-crianca",
           "pose": "repouso"
         },
         {
-          "ancora": "Mostre nos dedos",
+          "ancora": "Ele molha as mãos.",
           "alvo": "helena",
-          "pose": "contar-dedos",
-          "expressao": "atencao",
-          "pausaS": 3
+          "pose": "repouso"
         },
         {
-          "ancora": "Mostre nos dedos",
-          "alvo": "dede-crianca",
-          "pose": "contar-dedos"
+          "ancora": "Pra tirar a espuma, ele usa a água ou a toalha?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 4
+        },
+        {
+          "ancora": "A água! Ele enxágua as mãos",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Agora, sim, ele seca as mãos na toalha.",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Vamos lembrar a ordem?",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "E por último? Faça o gesto com as mãos.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 4
         }
       ],
-      "terminaEm": "os três quadros em ordem, sabão, água e toalha, enquanto a criança conta nos dedos"
+      "terminaEm": "Helena e Dedé com o lanche"
     },
     {
       "clipe": "video-9-exemplo",
       "aula": 9,
       "titulo": "Os dias que passaram",
-      "duracaoEstimadaS": 51,
+      "duracaoEstimadaS": 104,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
-        "dede-crianca": "dede-sair"
+        "dede-crianca": "dede-casa"
       },
       "cenario": "jardim",
       "objetos": [
         "casulo",
         "borboleta",
         "fileira-de-dias",
-        "adesivo-casulo",
-        "adesivo-borboleta",
-        "risquinho",
+        "xis",
         "figura-plantar",
         "figura-regar",
         "figura-broto"
       ],
       "planos": [
         {
-          "ancora": "Olha, eu achei um casulo!",
-          "plano": "conjunto",
-          "alvo": "casulo"
-        },
-        {
-          "ancora": "A borboleta saiu no dia três.",
-          "plano": "detalhe",
-          "alvo": "dia-tres"
-        },
-        {
-          "ancora": "Vamos ver como cresce uma sementinha?",
+          "ancora": "O Dedé lavou as mãos e depois secou.",
           "plano": "medio",
-          "alvo": "palco-do-jogo",
-          "transicao": "fusao"
+          "alvo": "cena"
+        },
+        {
+          "ancora": "Uma manhã, lá no jardim,",
+          "plano": "conjunto",
+          "alvo": "cena"
+        },
+        {
+          "ancora": "Olha, eu achei um casulo!",
+          "plano": "proximo",
+          "alvo": "cena"
+        },
+        {
+          "ancora": "Lá dentro, uma borboleta já estava quase pronta.",
+          "plano": "detalhe",
+          "alvo": "cena"
+        },
+        {
+          "ancora": "O Dedé marcou no calendário",
+          "plano": "superior",
+          "alvo": "cena"
+        },
+        {
+          "ancora": "Na manhã do dia três, a borboleta saiu!",
+          "plano": "detalhe",
+          "alvo": "cena"
+        },
+        {
+          "ancora": "Desde a manhã em que o Dedé achou o casulo, quantos dias passaram?",
+          "plano": "comparacao",
+          "alvo": "cena"
+        },
+        {
+          "ancora": "Vamos contar juntos?",
+          "plano": "detalhe",
+          "alvo": "cena"
+        },
+        {
+          "ancora": "Do dia um até o dia dois, passou um dia.",
+          "plano": "superior",
+          "alvo": "cena"
+        },
+        {
+          "ancora": "Conte os dois xis comigo.",
+          "plano": "detalhe",
+          "alvo": "cena"
+        },
+        {
+          "ancora": "Agora tem outra história no jardim.",
+          "plano": "medio",
+          "alvo": "cena"
         },
         {
           "ancora": "As figuras estão misturadas.",
-          "plano": "conjunto",
-          "alvo": "figuras-e-lugares"
+          "plano": "superior",
+          "alvo": "cena"
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -3062,16 +3116,19 @@
       ],
       "eventos": [
         {
-          "ancora": "Olha, eu achei um casulo!",
-          "alvo": "casulo",
-          "mecanismo": "aparecer",
-          "detalhe": "Dedé no jardim, olhando o casulo; ele fala."
+          "ancora": "O Dedé lavou as mãos e depois secou.",
+          "alvo": "helena",
+          "pose": "apresentar"
         },
         {
-          "ancora": "Olha, eu achei um casulo!",
+          "ancora": "Uma manhã, lá no jardim,",
           "alvo": "helena",
-          "pose": "escuta",
-          "expressao": "satisfeita"
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Uma manhã, lá no jardim,",
+          "alvo": "dede-crianca",
+          "pose": "repouso"
         },
         {
           "ancora": "Olha, eu achei um casulo!",
@@ -3080,128 +3137,76 @@
           "expressao": "descoberta"
         },
         {
-          "ancora": "Isso foi no dia um, e ele marcou no calendário.",
-          "alvo": "fileira-de-dias",
-          "mecanismo": "aparecer",
-          "detalhe": "Ao lado, uma fileira de dias desenhados como quadradinhos com figuras (sol, nuvem), o dia um com o adesivo de casulo."
-        },
-        {
-          "ancora": "Isso foi no dia um, e ele marcou no calendário.",
+          "ancora": "Olha, eu achei um casulo!",
           "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "curiosa"
+          "pose": "escuta"
         },
         {
-          "ancora": "Isso foi no dia um, e ele marcou no calendário.",
-          "alvo": "dede-crianca",
-          "pose": "apontar-d"
-        },
-        {
-          "ancora": "A borboleta saiu no dia três.",
-          "alvo": "dia-tres",
-          "mecanismo": "aparecer",
-          "detalhe": "A borboleta sai do casulo; o dia três ganha o adesivo de borboleta."
-        },
-        {
-          "ancora": "A borboleta saiu no dia três.",
+          "ancora": "Lá dentro, uma borboleta já estava quase pronta.",
           "alvo": "helena",
-          "pose": "apontar-d",
-          "expressao": "descoberta"
+          "pose": "repouso"
         },
         {
-          "ancora": "A borboleta saiu no dia três.",
-          "alvo": "dede-crianca",
-          "pose": "surpresa"
+          "ancora": "O Dedé marcou no calendário",
+          "alvo": "helena",
+          "pose": "repouso"
         },
         {
-          "ancora": "Quantos dias passaram?",
+          "ancora": "Na manhã do dia três, a borboleta saiu!",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Desde a manhã em que o Dedé achou o casulo, quantos dias passaram?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Vamos contar juntos?",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Do dia um até o dia dois, passou um dia.",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "E do dia dois até o dia três?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         },
         {
-          "ancora": "Quantos dias passaram?",
-          "alvo": "dede-crianca",
-          "pose": "pensar"
-        },
-        {
-          "ancora": "o dia do começo ainda não passou",
-          "alvo": "dia-um",
-          "mecanismo": "troca-estado",
-          "detalhe": "O dia um fica cinza."
-        },
-        {
-          "ancora": "o dia do começo ainda não passou",
+          "ancora": "Passou mais um dia!",
           "alvo": "helena",
-          "pose": "apontar-d",
-          "expressao": "atencao"
+          "pose": "repouso"
         },
         {
-          "ancora": "Um risquinho, dois risquinhos.",
-          "alvo": "dias",
-          "mecanismo": "contar",
-          "detalhe": "O dia dois ganha um risquinho e depois o dia três ganha outro, quando a fala diz."
-        },
-        {
-          "ancora": "Um risquinho, dois risquinhos.",
+          "ancora": "Conte os dois xis comigo.",
           "alvo": "helena",
-          "pose": "contar-dedos",
-          "expressao": "atencao"
+          "pose": "repouso"
         },
         {
-          "ancora": "Passaram dois dias até a borboleta sair.",
-          "alvo": "risquinhos",
-          "mecanismo": "contorno",
-          "detalhe": "Os dois risquinhos ganham contorno."
-        },
-        {
-          "ancora": "Passaram dois dias até a borboleta sair.",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "satisfeita"
-        },
-        {
-          "ancora": "Passaram dois dias até a borboleta sair.",
-          "alvo": "dede-crianca",
-          "pose": "comemorar"
-        },
-        {
-          "ancora": "Vamos ver como cresce uma sementinha?",
-          "alvo": "palco-do-jogo",
-          "mecanismo": "troca-estado",
-          "detalhe": "Fusão para o palco do jogo da aula 9."
-        },
-        {
-          "ancora": "Vamos ver como cresce uma sementinha?",
+          "ancora": "Agora tem outra história no jardim.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
           "ancora": "As figuras estão misturadas.",
-          "alvo": "figuras-e-lugares",
-          "mecanismo": "aparecer",
-          "detalhe": "Três figuras da sementinha embaralhadas e três lugares vazios em fila."
-        },
-        {
-          "ancora": "As figuras estão misturadas.",
           "alvo": "helena",
-          "pose": "apontar-d",
-          "expressao": "atencao"
+          "pose": "repouso"
         },
         {
-          "ancora": "O que acontece primeiro?",
-          "alvo": "primeiro-lugar",
-          "mecanismo": "lugar-vazio",
-          "detalhe": "O primeiro lugar pulsa; nenhuma figura se mexe. pausa de 3 s"
-        },
-        {
-          "ancora": "O que acontece primeiro?",
+          "ancora": "Qual delas vem primeiro? Aponte pra ela.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
-          "pausaS": 3
+          "pausaS": 4
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -3210,7 +3215,7 @@
           "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "as três figuras da sementinha embaralhadas e o primeiro lugar vazio pulsando, com a Helena em plano médio ao lado do desafio"
+      "terminaEm": "Helena ao lado do calendário da semente sem nenhum xis"
     },
     {
       "clipe": "video-10-ideia",
