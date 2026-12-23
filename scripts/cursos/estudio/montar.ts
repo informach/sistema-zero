@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { Cena, EDISVG_APP } from '../lib/edisvg'
-import { cameraKeys, type Shot } from './camera'
+import { cameraKeys, type Shot, trocaSeca } from './camera'
 import { art, read, save, sha, work } from './kit'
 import { catalog, type Plan, pathSVG, prepare, recipe } from './receita'
 import { reconcile } from './reconciliar'
@@ -15,6 +15,7 @@ const { speakingTracks } = await load('src/shared/production')
 const { mouths, armPose, pointAt, liftPath } = await load('../../packages/edi-motion/src/acting')
 const { compileArtboard, renderEditorComposition } = await load('src/shared/components')
 type Key = [number, number]
+
 export async function montar(id: string, plan?: Plan, previousDir?: string) {
   if (!plan) {
     const e = catalog().find(
@@ -63,17 +64,7 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
   function show(target: string, start: number, end = duration, move = true, seca = false) {
     // Os quadros de uma troca no lugar aparecem e somem inteiros, sem transparência entre um e outro.
     if (seca) {
-      if (start > 0)
-        key(target, 'opacity', [
-          [0, 0],
-          [start - 1 / fps, 0],
-          [start, 100],
-        ])
-      if (end < duration)
-        key(target, 'opacity', [
-          [end - 1 / fps, 100],
-          [end, 0],
-        ])
+      for (const pontos of trocaSeca(start, end, duration, fps)) key(target, 'opacity', pontos)
       return
     }
     if (end - start < 0.42) throw Error('Peça curta demais para surgir e sumir: ' + target)

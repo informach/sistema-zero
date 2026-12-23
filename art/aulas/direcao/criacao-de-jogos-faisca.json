@@ -9,7 +9,7 @@
       "clipe": "criacao-de-jogos-faisca-a01-p01",
       "aula": 1,
       "titulo": "Primeiro e depois",
-      "duracaoEstimadaS": 58,
+      "duracaoEstimadaS": 59,
       "elenco": ["helena", "zappy"],
       "cenario": "quarto-claro",
       "objetos": [
@@ -63,7 +63,14 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Primeiro a meia, depois o tênis.",
+          "ancora": "Primeiro a meia,",
+          "plano": "detalhe",
+          "alvo": "pe",
+          "transicao": "continuidade",
+          "ocorrencia": 2
+        },
+        {
+          "ancora": "depois o tênis.",
           "plano": "detalhe",
           "alvo": "pe",
           "transicao": "continuidade"
@@ -168,15 +175,37 @@
           "detalhe": "A meia e depois o tênis pulsam quando são falados. Nada se veste. Pausa de 3 s."
         },
         {
-          "ancora": "Primeiro a meia, depois o tênis.",
+          "ancora": "Primeiro a meia,",
           "alvo": "helena",
-          "pose": "apresentar"
+          "pose": "apresentar",
+          "ocorrencia": 2
         },
         {
-          "ancora": "Primeiro a meia, depois o tênis.",
-          "alvo": "meia-e-tenis",
+          "ancora": "Primeiro a meia,",
+          "alvo": "meia",
           "mecanismo": "mover",
-          "detalhe": "A meia veste o pé; quando ela para, o tênis entra.",
+          "detalhe": "A meia sai do lado, veste o pé e fica nele, à vista.",
+          "manterOrigemVisivel": true,
+          "ocorrencia": 2
+        },
+        {
+          "ancora": "depois o tênis.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 1,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "depois o tênis.",
+          "alvo": "tenis",
+          "mecanismo": "mover",
+          "detalhe": "O tênis entra por cima da meia e também fica. Pausa de 1 s com o pé calçado: dá tempo de ver.",
           "manterOrigemVisivel": true
         },
         {
@@ -188,7 +217,7 @@
           "ancora": "olha que confusão!",
           "alvo": "pe-trocado",
           "mecanismo": "comparar-lado-a-lado",
-          "detalhe": "O pé descalço outra vez. Agora o tênis entra primeiro, e a meia só cabe esticada por cima dele, com o bico torto."
+          "detalhe": "Tudo volta: o pé descalço, a meia e o tênis ao lado. Agora o tênis entra primeiro e fica no pé, e a meia só cabe esticada por cima dele, com o bico torto."
         },
         {
           "ancora": "Esta é a bandeira verde.",
