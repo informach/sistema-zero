@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '8497233392333c31968f2d31c2670c080e87c908'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '5b609a50311f38736b6f4c2d49a48c34f52f9ce6'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -57,10 +57,9 @@ jobs:
             return JSON.parse(result.slice(12))
            }finally{ssh.dispose()}
           }
-          const conf=remote(`const e=process.env
-          if(e.RAILWAY_SERVICE_ID!=='b17a9c56-af5d-47d6-b931-b68270c9fd16'||e.RAILWAY_ENVIRONMENT_ID!=='f634cff6-aafb-4804-8b69-172fad4e946e')process.exit(2)
+          import {railwayReadQuery} from './scripts/ci/railway-read-query.mjs'
+          if(target.environment!=='f634cff6-aafb-4804-8b69-172fad4e946e'||target.project!=='415d5a1c-5f75-432c-8445-b395d0977ce3')throw Error('ambiente errado')
+          const {variables:{MP_WORLD_MAP_SECRET:key,MP_WORLD_MAP_RUNTIME_URL:url}}=await railwayReadQuery('query WorldStaging { variables(projectId:"415d5a1c-5f75-432c-8445-b395d0977ce3",environmentId:"f634cff6-aafb-4804-8b69-172fad4e946e",serviceId:"b17a9c56-af5d-47d6-b931-b68270c9fd16") }',{},{token:process.env.RAILWAY_TOKEN,deadline:performance.now()+40000})
           const state=x=>!x?'missing':x==='pendente'?'pending':'set'
-          const key=e.MP_WORLD_MAP_SECRET,url=e.MP_WORLD_MAP_RUNTIME_URL
-          console.log('SZ_CATALOGO='+JSON.stringify({key:state(key),url:state(url),valid:(key?.length??0)>=32,staging:['https://sistemazero-studio-runtime-staging.helena-bcc.workers.dev','https://sistemazero-studio-runtime-staging.helena-bcc.workers.dev/'].includes(url)}))`,'')
-          console.log('CATALOGO Mundo3D '+JSON.stringify(conf))
+          console.log('CATALOGO Mundo3D '+JSON.stringify({key:state(key),url:state(url),valid:(key?.length??0)>=32,staging:['https://sistemazero-studio-runtime-staging.helena-bcc.workers.dev','https://sistemazero-studio-runtime-staging.helena-bcc.workers.dev/'].includes(url)}))
           NODE
