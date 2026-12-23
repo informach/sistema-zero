@@ -1,0 +1,485 @@
+/**
+ * As peças do ensaio das telas da criança (`online-stack.ts` com `MP_ONLINE_STACK_KIDS=1`): o Auth
+ * de verdade, o Members da sala, o app Kids de verdade e a porta única na frente dele.
+ *
+ * - Auth: o serviço real (`packages/auth`), num banco próprio no Postgres descartável do ensaio,
+ *   migrado pelo migrador do próprio Auth, com RS256 (o par efêmero de fora da produção). As
+ *   contas e os perfis entram pelo domínio e pelos repositórios do Auth (como os testes de banco
+ *   dele); TODA sessão (a regular do adulto, a de estudo da criança e a do convidado) sai das rotas
+ *   do Auth, pela borda.
+ * - Members da sala: as rotas, os serviços e as provas no Auth são os do Members
+ *   (`multiplayerHostingRoutes`, `MultiplayerHostingService`, `MultiplayerPlayPeopleService` e
+ *   `multiplayerSessionProof`). Ficam de mentira só as três leituras que moram no banco do Members:
+ *   o direito do editor (a prévia da equipe pode criar), as chaves dos pais (participar ligado) e o
+ *   tempo do dia (sem limite).
+ * - App Kids: o build de produção (`next build`, standalone) do `packages/community-kids`.
+ * - Porta única: o app Kids e o socket da sala na MESMA origem. A política do app (`connect-src
+ *   'self' https:`) só deixa o socket ir à borda por `wss:` (o `https:` cobre o `wss:`), e o ensaio
+ *   é http em loopback; em vez de desligar a política no navegador, a porta repassa as páginas ao
+ *   app e o socket à borda (o túnel só abre o lado do navegador depois que a borda aceitou).
+ */
+
+import { randomBytes, randomUUID } from 'node:crypto'
+import { resolve } from 'node:path'
+import postgres from 'postgres'
+import { migrateAuthDatabase } from '../../../auth/scripts/migrate'
+import { ProfileAggregate } from '../../../auth/src/domain/profile/profile.aggregate'
+import { UserAggregate } from '../../../auth/src/domain/user/user.aggregate'
+import { Email } from '../../../auth/src/domain/value-objects/email'
+import { createDbConnection } from '../../../auth/src/infrastructure/persistence/drizzle/db'
+import { profiles } from '../../../auth/src/infrastructure/persistence/drizzle/schema'
+import { DrizzleUserRepository } from '../../../auth/src/infrastructure/persistence/drizzle/user.repository'
+import { createBunPasswordHasher } from '../../../auth/src/infrastructure/security/bun-password-hasher'
+import { MultiplayerHostingService } from '../../../members/src/application/studio/multiplayer-hosting.service'
+import { MultiplayerPlayPeopleService } from '../../../members/src/application/studio/multiplayer-play-people.service'
+import { AccessDeniedError } from '../../../members/src/domain/entitlement/entitlement.errors'
+import type { Env as MembersEnv } from '../../../members/src/infrastructure/config/env'
+import { resolveStudioFreeActor } from '../../../members/src/interfaces/http/auth'
+import { multiplayerHostingRoutes } from '../../../members/src/interfaces/http/routes/multiplayer-hosting.routes'
+import { multiplayerSessionProof } from '../../../members/src/multiplayer-session-proof.composition'
+import { availablePort, type GatewayAuth } from '../helpers/gateway-process'
+
+export const AUTH_ISSUER = 'sz-ensaio-auth'
+export const AUTH_AUDIENCE = 'sz-ensaio'
+const AUTH_DIR = resolve(import.meta.dir, '../../../auth')
+const KIDS_DIR = resolve(import.meta.dir, '../../../community-kids')
+
+async function waitFor(url: string, what: string, child: { exitCode: number | null }, ms: number) {
+  const deadline = Date.now() + ms
+  while (Date.now() < deadline) {
+    if (child.exitCode !== null) throw new Error(`${what} saiu (${child.exitCode}).`)
+    const ok = await fetch(url, { redirect: 'manual' }).then(
+      (response) => response.status < 500,
+      () => false,
+    )
+    if (ok) return
+    await Bun.sleep(200)
+  }
+  throw new Error(`${what} não respondeu em ${ms} ms.`)
+}
+
+export interface AuthService extends GatewayAuth {
+  /** Uma conta adulta ativa com senha (a senha é do ensaio). */
+  account(input: { role: 'customer' | 'staff'; firstName: string }): Promise<{
+    readonly id: string
+    readonly email: string
+    readonly password: string
+  }>
+  /** O perfil de uma criança da conta, pronto e com apelido público. */
+  child(input: { accountId: string; name: string; publicNickname: string }): Promise<string>
+  stop(): Promise<void>
+}
+
+/** O Auth de verdade num banco próprio do Postgres descartável (`adminDatabaseUrl`). */
+export async function startAuth(adminDatabaseUrl: string): Promise<AuthService> {
+  const name = `auth_ensaio_${randomUUID().replaceAll('-', '')}`
+  const admin = postgres(adminDatabaseUrl, { max: 1, onnotice() {} })
+  try {
+    await admin.unsafe(`create database "${name}"`)
+  } finally {
+    await admin.end({ timeout: 5 })
+  }
+  const target = new URL(adminDatabaseUrl)
+  target.pathname = `/${name}`
+  const databaseUrl = target.toString()
+  await migrateAuthDatabase(databaseUrl)
+
+  const internalToken = `token-interno-do-auth-do-ensaio-${randomUUID()}`
+  const port = await availablePort()
+  const child = Bun.spawn([process.execPath, '--no-env-file', 'src/index.ts'], {
+    cwd: AUTH_DIR,
+    env: {
+      NODE_ENV: 'test',
+      PORT: String(port),
+      HOST: '127.0.0.1',
+      DATABASE_URL: databaseUrl,
+      DATABASE_POOL_MAX: '4',
+      JWT_ALG: 'RS256',
+      JWT_ISSUER: AUTH_ISSUER,
+      JWT_AUDIENCE: AUTH_AUDIENCE,
+      AUTH_INTERNAL_TOKEN: internalToken,
+      PROFILE_ADULT_NOTICE_INTERVAL_MS: '0',
+    },
+    // O registro do Auth vai para a saída do ensaio (diagnóstico de recusa no CI).
+    stdout: 'inherit',
+    stderr: 'inherit',
+  })
+  const url = `http://127.0.0.1:${port}`
+  try {
+    await waitFor(`${url}/auth/.well-known/jwks.json`, 'O Auth', child, 60_000)
+  } catch (error) {
+    child.kill()
+    throw error
+  }
+
+  const connection = createDbConnection(databaseUrl, { max: 2 })
+  const users = new DrizzleUserRepository(connection.db)
+  const hasher = createBunPasswordHasher()
+  return {
+    url,
+    internalToken,
+    jwksUrl: `${url}/auth/.well-known/jwks.json`,
+    issuer: AUTH_ISSUER,
+    audience: AUTH_AUDIENCE,
+    async account({ role, firstName }) {
+      const id = randomUUID()
+      const email = `ensaio-${id}@example.test`
+      const password = randomBytes(18).toString('base64url')
+      await users.create(
+        UserAggregate.register({
+          id,
+          email: Email.create(email),
+          passwordHash: await hasher.hash(password),
+          firstName,
+          lastName: 'Ensaio',
+          role,
+          status: 'active',
+          passwordSet: true,
+          signupSource: 'seed',
+        }),
+      )
+      return { id, email, password }
+    },
+    async child({ accountId, name, publicNickname }) {
+      const profile = ProfileAggregate.create({
+        id: randomUUID(),
+        accountUserId: accountId,
+        name,
+        publicNickname,
+        birthDate: '2016-05-10',
+      })
+      await connection.db
+        .insert(profiles)
+        .values({ ...profile.toSnapshot(), admissionState: 'ready' })
+      return profile.id
+    },
+    async stop() {
+      child.kill('SIGTERM')
+      await child.exited
+      await connection.close()
+    },
+  }
+}
+
+export interface PlayMembers {
+  readonly url: string
+  readonly token: string
+  stop(): Promise<void>
+}
+
+/**
+ * O Members da sala: a rota privada, os serviços e as provas no Auth são os do Members; só o
+ * direito do editor, as chaves dos pais e o tempo do dia (o banco do Members) ficam de mentira.
+ */
+export async function startPlayMembers(auth: AuthService): Promise<PlayMembers> {
+  const token = `token-da-regra-do-editor-do-ensaio-${randomUUID()}`
+  const proof = multiplayerSessionProof(
+    { AUTH_BASE_URL: auth.url, AUTH_INTERNAL_TOKEN: auth.internalToken } as MembersEnv,
+    () => new Date(),
+  )
+  const routes = multiplayerHostingRoutes({
+    token,
+    service: new MultiplayerHostingService({
+      // O direito do editor: a prévia da equipe cria sem fim de cobertura; o resto, não.
+      freeStudio: {
+        async executeWithWindow(actor) {
+          if (!actor.privileged) throw new AccessDeniedError('Sem o Estúdio Completo no ensaio.')
+          return { coverageEnd: null } as never
+        },
+      },
+      // As chaves dos pais: participar ligado, hospedar desligado (a criança só entra).
+      parentControls: {
+        forChild: async () => ({ multiplayerParticipate: true, multiplayerHost: false }) as never,
+      },
+      usage: { today: async () => ({ blocked: false, remainingSeconds: null }) },
+      clock: () => new Date(),
+      resolveEdgeActor: resolveStudioFreeActor as never,
+      sessions: { ...proof.sessions, guest: proof.guestSession },
+      standing: proof.standing,
+    }),
+    people: new MultiplayerPlayPeopleService({
+      publicNicknames: proof.publicNicknames,
+      standing: proof.standing,
+    }),
+  })
+  const server = Bun.serve({
+    port: 0,
+    hostname: '127.0.0.1',
+    fetch: (request) => routes.handle(request),
+  })
+  return {
+    url: server.url.origin,
+    token,
+    async stop() {
+      server.stop(true)
+    },
+  }
+}
+
+export interface KidsApp {
+  /** A origem do app Kids no navegador (a porta única). */
+  readonly origin: string
+  stop(): Promise<void>
+}
+
+/**
+ * O túnel de um socket da sala: o que a borda manda antes de o lado do navegador abrir fica em
+ * `early` (e a queda, em `ended`) até o `open`, que passa a repassar direto.
+ */
+type Tunnel = {
+  readonly upstream: WebSocket
+  readonly early: (string | ArrayBuffer)[]
+  ended: { code: number; reason: string } | null
+  forward: ((data: string | ArrayBuffer) => void) | null
+  end: ((code: number, reason: string) => void) | null
+}
+
+/** Só os códigos que um socket pode mandar ao fechar (os outros viram 1011). */
+const closeCode = (code: number) => (code === 1000 || (code >= 3000 && code <= 4999) ? code : 1011)
+
+/**
+ * O app Kids de verdade (o build standalone, `scripts/serve-e2e.mjs`) atrás da porta única
+ * `publicPort`: as páginas e o BFF vão ao app; o socket da sala vai à borda.
+ */
+export async function startKidsApp(input: {
+  readonly publicPort: number
+  readonly gatewayUrl: string
+  readonly auth: AuthService
+  readonly memberShellSecret: string
+}): Promise<KidsApp> {
+  const origin = `http://127.0.0.1:${input.publicPort}`
+  const port = await availablePort()
+  const app = Bun.spawn(['node', 'scripts/serve-e2e.mjs'], {
+    cwd: KIDS_DIR,
+    env: {
+      PATH: process.env.PATH ?? '',
+      ...(process.env.HOME ? { HOME: process.env.HOME } : {}),
+      NODE_ENV: 'production',
+      NEXT_TELEMETRY_DISABLED: '1',
+      HOSTNAME: '127.0.0.1',
+      PORT: String(port),
+      APP_PUBLIC_URL: origin,
+      GATEWAY_URL: input.gatewayUrl,
+      // Como em produção: o RS256 pelo JWKS do Auth, pela borda.
+      JWT_JWKS_URL: `${input.gatewayUrl}/auth/.well-known/jwks.json`,
+      JWT_ISSUER: input.auth.issuer,
+      JWT_AUDIENCE: input.auth.audience,
+      MEMBER_SHELL_HMAC_SECRET: input.memberShellSecret,
+      CREATION_CLEANUP_CRON_SECRET: 'segredo-da-limpeza-do-ensaio-das-salas',
+      PARENT_GATE_HMAC_SECRET: 'segredo-do-portao-dos-pais-do-ensaio-das-salas',
+      // O Família não existe no ensaio: nada responde nesta porta.
+      COMMUNITY_URL: 'http://127.0.0.1:3999',
+      MULTIPLAYER_FAMILY_CONTROLS: 'on',
+      // O socket sai pela porta única (a mesma origem das páginas).
+      MULTIPLAYER_SOCKET_URL: origin,
+    },
+    stdout: 'inherit',
+    stderr: 'inherit',
+  })
+  const inner = `http://127.0.0.1:${port}`
+  const gatewaySocket = input.gatewayUrl.replace(/^http/, 'ws')
+
+  const door = Bun.serve<Tunnel, never>({
+    port: input.publicPort,
+    hostname: '127.0.0.1',
+    idleTimeout: 120,
+    async fetch(request, server) {
+      const url = new URL(request.url)
+      if (url.pathname.startsWith('/multiplayer/v1/socket/')) {
+        if (request.headers.get('upgrade')?.toLowerCase() !== 'websocket')
+          return new Response('upgrade', { status: 426 })
+        // A borda decide primeiro: só depois de ela aceitar o lado do navegador abre.
+        // O cliente de WebSocket do Bun aceita cabeçalhos: a origem é a da página.
+        const upstream = new WebSocket(`${gatewaySocket}${url.pathname}${url.search}`, {
+          headers: { origin: request.headers.get('origin') ?? '' },
+        })
+        upstream.binaryType = 'arraybuffer'
+        const tunnel: Tunnel = { upstream, early: [], ended: null, forward: null, end: null }
+        upstream.addEventListener('message', (event) => {
+          const data = event.data as string | ArrayBuffer
+          if (tunnel.forward) tunnel.forward(data)
+          else tunnel.early.push(data)
+        })
+        upstream.addEventListener('close', (event) => {
+          if (tunnel.end) tunnel.end(event.code, event.reason)
+          else tunnel.ended = { code: event.code, reason: event.reason }
+        })
+        const opened = await new Promise<boolean>((done) => {
+          upstream.addEventListener('open', () => done(true), { once: true })
+          upstream.addEventListener('error', () => done(false), { once: true })
+          upstream.addEventListener('close', () => done(false), { once: true })
+        })
+        if (!opened) return new Response('recusado pela borda', { status: 403 })
+        if (server.upgrade(request, { data: tunnel })) return undefined
+        upstream.close(1011)
+        return new Response('upgrade', { status: 400 })
+      }
+      const headers = new Headers(request.headers)
+      headers.set('x-forwarded-host', url.host)
+      headers.set('x-forwarded-proto', 'http')
+      // O corpo volta sem compressão: o `fetch` daqui descomprime e o navegador não pode de novo.
+      headers.set('accept-encoding', 'identity')
+      const upstream = await fetch(`${inner}${url.pathname}${url.search}`, {
+        method: request.method,
+        headers,
+        body: request.method === 'GET' || request.method === 'HEAD' ? undefined : request.body,
+        redirect: 'manual',
+      })
+      const back = new Headers(upstream.headers)
+      back.delete('content-encoding')
+      back.delete('content-length')
+      return new Response(upstream.body, { status: upstream.status, headers: back })
+    },
+    websocket: {
+      open(ws) {
+        const tunnel = ws.data
+        for (const message of tunnel.early.splice(0)) ws.send(message)
+        tunnel.forward = (data) => ws.send(data)
+        tunnel.end = (code, reason) => ws.close(closeCode(code), reason)
+        if (tunnel.ended) ws.close(closeCode(tunnel.ended.code), tunnel.ended.reason)
+      },
+      message(ws, message) {
+        if (ws.data.upstream.readyState === WebSocket.OPEN) ws.data.upstream.send(message)
+      },
+      close(ws, code, reason) {
+        ws.data.upstream.close(closeCode(code), reason)
+      },
+    },
+  })
+  try {
+    await waitFor(`${inner}/convidado`, 'O app Kids', app, 120_000)
+  } catch (error) {
+    door.stop(true)
+    app.kill()
+    throw error
+  }
+  return {
+    origin,
+    async stop() {
+      door.stop(true)
+      app.kill('SIGTERM')
+      await app.exited
+    },
+  }
+}
+
+/** Uma ida à borda (como o app faria), com o Bearer de quem pede. */
+export async function viaGateway<T = Record<string, unknown>>(
+  gatewayUrl: string,
+  path: string,
+  init: { method?: string; body?: unknown; bearer?: string } = {},
+): Promise<{ status: number; body: T }> {
+  const response = await fetch(`${gatewayUrl}${path}`, {
+    method: init.method ?? (init.body === undefined ? 'GET' : 'POST'),
+    headers: {
+      'content-type': 'application/json',
+      ...(init.bearer ? { authorization: `Bearer ${init.bearer}` } : {}),
+    },
+    body: init.body === undefined ? undefined : JSON.stringify(init.body),
+  })
+  return { status: response.status, body: (await response.json().catch(() => null)) as T }
+}
+
+export interface AuthTokens {
+  readonly accessToken: string
+  readonly refreshToken: string
+}
+
+/** O login de verdade (`POST /auth/login`), pela borda: a sessão regular da conta. */
+export async function login(
+  gatewayUrl: string,
+  account: { email: string; password: string },
+  app?: 'familia',
+): Promise<AuthTokens> {
+  const reply = await viaGateway<{ tokens?: AuthTokens }>(gatewayUrl, '/auth/login', {
+    body: { email: account.email, password: account.password, ...(app ? { app } : {}) },
+  })
+  if (reply.status !== 200 || !reply.body?.tokens)
+    throw new Error(`login recusado (${reply.status}): ${JSON.stringify(reply.body)}`)
+  return reply.body.tokens
+}
+
+/**
+ * A sessão de estudo de verdade da criança: o responsável (sessão regular recente) libera ESTE
+ * aparelho (`POST /auth/kids/grants`, modo `current`) e a criança entra nele (`/auth/kids/enter`).
+ */
+export async function studySession(
+  gatewayUrl: string,
+  guardianAccess: string,
+  profileId: string,
+): Promise<AuthTokens & { readonly deviceToken: string }> {
+  const deviceToken = randomBytes(32).toString('base64url')
+  const grant = await viaGateway(gatewayUrl, '/auth/kids/grants', {
+    bearer: guardianAccess,
+    body: {
+      profileId,
+      label: 'Computador do ensaio',
+      durationDays: 7,
+      mode: 'current',
+      deviceToken,
+    },
+  })
+  if (grant.status !== 200)
+    throw new Error(`aparelho recusado (${grant.status}): ${JSON.stringify(grant.body)}`)
+  const entered = await viaGateway<{ tokens?: AuthTokens }>(gatewayUrl, '/auth/kids/enter', {
+    body: { deviceToken, profileId },
+  })
+  if (entered.status !== 200 || !entered.body?.tokens)
+    throw new Error(`entrada recusada (${entered.status}): ${JSON.stringify(entered.body)}`)
+  return { ...entered.body.tokens, deviceToken }
+}
+
+/** O convidado gratuito e o código de entrada dele, criados pelo responsável (as rotas do Auth). */
+export async function guestCode(
+  gatewayUrl: string,
+  guardianAccess: string,
+): Promise<{ readonly guestId: string; readonly nickname: string; readonly code: string }> {
+  const created = await viaGateway<{ id?: string; nickname?: string }>(
+    gatewayUrl,
+    '/auth/family/guests',
+    {
+      bearer: guardianAccess,
+      body: { nickname: { animal: 'raposa', color: 'roxo', number: 14 } },
+    },
+  )
+  if ((created.status !== 200 && created.status !== 201) || !created.body?.id)
+    throw new Error(`convidado recusado (${created.status}): ${JSON.stringify(created.body)}`)
+  const issued = await viaGateway<{ code?: string }>(
+    gatewayUrl,
+    `/auth/family/guests/${created.body.id}/code`,
+    { bearer: guardianAccess, body: {} },
+  )
+  if ((issued.status !== 200 && issued.status !== 201) || !issued.body?.code)
+    throw new Error(`código recusado (${issued.status}): ${JSON.stringify(issued.body)}`)
+  return { guestId: created.body.id, nickname: created.body.nickname ?? '', code: issued.body.code }
+}
+
+/**
+ * O responsável aprova, com a sessão regular dele, os pedidos que esperam por ele (a rota da borda
+ * `/multiplayer/v1/guardian/*`). Devolve quantos aprovou.
+ */
+export async function guardianApproves(
+  gatewayUrl: string,
+  guardianAccess: string,
+  profileId: string,
+): Promise<number> {
+  const listed = await viaGateway<{ requests?: { id: string }[] }>(
+    gatewayUrl,
+    `/multiplayer/v1/guardian/children/${profileId}/admissions`,
+    { bearer: guardianAccess },
+  )
+  if (listed.status !== 200)
+    throw new Error(`pedidos indisponíveis (${listed.status}): ${JSON.stringify(listed.body)}`)
+  let approved = 0
+  for (const request of listed.body?.requests ?? []) {
+    const decided = await viaGateway(
+      gatewayUrl,
+      `/multiplayer/v1/guardian/admissions/${request.id}/approve`,
+      { bearer: guardianAccess, body: {} },
+    )
+    if (decided.status !== 200)
+      throw new Error(`aprovação recusada (${decided.status}): ${JSON.stringify(decided.body)}`)
+    approved++
+  }
+  return approved
+}

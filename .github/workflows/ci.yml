@@ -1717,6 +1717,35 @@ jobs:
           E2E_PORT: '5196'
         run: bunx playwright test --config playwright.multiplayer-online.config.ts
 
+      # As telas da criança e do convidado (MP-45 e MP-46): o build de produção do app Kids, que o
+      # ensaio serve atrás da porta única, com o mesmo ambiente de build do smoke do Kids. O build
+      # do Kids passa de 4 GiB na verificação de tipos (o teto do Dockerfile do app é 8 GiB).
+      - name: Compilar o app Kids para o ensaio das telas da criança
+        working-directory: packages/community-kids
+        timeout-minutes: 15
+        env:
+          NODE_OPTIONS: --max-old-space-size=8192
+          APP_PUBLIC_URL: http://127.0.0.1:5420
+          GATEWAY_URL: http://127.0.0.1:3000
+          JWT_ISSUER: sz-ensaio-auth
+          JWT_AUDIENCE: sz-ensaio
+          JWT_JWKS_URL: http://127.0.0.1:3000/auth/.well-known/jwks.json
+          MEMBER_SHELL_HMAC_SECRET: segredo-hmac-do-member-shell-de-teste-0001
+          CREATION_CLEANUP_CRON_SECRET: segredo-da-limpeza-do-ensaio-das-salas
+          PARENT_GATE_HMAC_SECRET: segredo-do-portao-dos-pais-do-ensaio-das-salas
+          COMMUNITY_URL: http://127.0.0.1:3999
+        run: bun run build
+
+      # A pessoa da equipe abre a sala no editor; a criança (sessão de estudo) e o convidado
+      # (código de entrada), emitidos pelo Auth de verdade, entram pela página real do app Kids, o
+      # responsável aprova pela borda e a partida começa.
+      - name: Sala online com a criança e o convidado pelo app Kids
+        working-directory: packages/studio
+        env:
+          E2E_PREBUILT: '1'
+          E2E_PORT: '5196'
+        run: bunx playwright test --config playwright.multiplayer-online-kids.config.ts
+
       # MP-22: o CPython exato do analisador Python, que o serviço de salas do ensaio usa.
       - uses: actions/setup-python@v5
         id: python-analisador
@@ -1761,6 +1790,7 @@ jobs:
           name: multiplayer-online-browser
           path: |
             packages/studio/.cache/multiplayer-online-results
+            packages/studio/.cache/multiplayer-online-kids-results
             packages/studio/.cache/python-turtle-online-results
             packages/studio/.cache/python-pgzero-online-results
           retention-days: 7
