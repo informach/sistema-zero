@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { CURSO_DOS_VIDEOS as curso, clipesDoCurso } from './faixa-faisca-cena-viva-videos'
+import { clipesDoCurso, CURSO_DOS_VIDEOS as curso } from './faixa-faisca-cena-viva-videos'
 
 // Retângulos do Estúdio de 1280 × 800. O menu acompanha o Andar selecionado.
 const controles = {
