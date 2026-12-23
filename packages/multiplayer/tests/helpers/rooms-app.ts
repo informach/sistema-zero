@@ -19,6 +19,7 @@ import type { RoomRuntimeStore } from '../../src/application/rooms/room-runtime.
 import { createApplication, type MultiplayerApplication } from '../../src/composition-root'
 import type { MultiplayerActor } from '../../src/domain/actor'
 import type { CheckpointBlobStore } from '../../src/domain/ports/checkpoint-blob-store.port'
+import type { PlayPeople } from '../../src/domain/ports/play-people.port'
 import type { RoomArtifactSource } from '../../src/domain/ports/room-artifact-source.port'
 import type {
   RoomOriginResolution,
@@ -183,6 +184,8 @@ export async function startRooms(
     pythonExecutable?: string
     /** Mundo 3D: o studio-runtime (de mentira, nos testes) e o segredo próprio da foto. */
     worldMap?: { readonly runtimeUrl: string; readonly secret: string }
+    /** MP-47: o apelido e a guarda (o Members de mentira dos testes do responsável). */
+    people?: PlayPeople
   } = {},
 ): Promise<RoomsHarness> {
   const shared = options.rig
@@ -227,6 +230,7 @@ export async function startRooms(
       wrapRuntimeStore: options.wrapRuntimeStore,
       kernel: options.kernel,
       checkpoints: options.checkpoints,
+      ...(options.people ? { people: options.people } : {}),
     },
   )
   try {

@@ -26,6 +26,7 @@ import { RoomRuntimeStore } from './application/rooms/room-runtime.store'
 import { GuardianRoomsService } from './application/supervision/guardian-rooms.service'
 import { type CheckpointBlobStore, canListBlobs } from './domain/ports/checkpoint-blob-store.port'
 import type { HostingPolicy } from './domain/ports/hosting-policy.port'
+import type { PlayPeople } from './domain/ports/play-people.port'
 import type { PresenceStore } from './domain/ports/presence-store.port'
 import type { RoomArtifactSource } from './domain/ports/room-artifact-source.port'
 import type { RoomOriginResolver } from './domain/ports/room-origin-resolver.port'
@@ -119,6 +120,8 @@ export interface MultiplayerOverrides {
   checkpoints?: CheckpointBlobStore
   /** Só testes: a presença dos nós (a de produção é o Redis de `MP_REDIS_URL`). */
   presence?: PresenceStore
+  /** Só testes: o apelido e a guarda (a de produção pergunta ao Members). */
+  people?: PlayPeople
 }
 
 /** Pedido entre os nós: só o token interno; a identidade da borda vai quando é repasse. */
@@ -310,7 +313,7 @@ export function createApplication(
   let roomsServer: Awaited<ReturnType<typeof createRoomsServer>> | undefined
   // MP-20: o bilhete curto de upgrade sai daqui; o socket só entra com ele e a prova da borda.
   const admission = new SocketAdmission(env.INTERNAL_API_TOKEN)
-  const people = playPeopleOf(env)
+  const people = overrides.people ?? playPeopleOf(env)
   // `revocations` vem logo abaixo: desfazer um vínculo de confiança manda reconferir os lugares.
   const invitations = new InvitationService({
     db,

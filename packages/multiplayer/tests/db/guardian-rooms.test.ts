@@ -169,6 +169,8 @@ async function setup() {
   })
   return {
     rig,
+    store,
+    invitations,
     roomsService,
     supervision,
     told,
@@ -200,6 +202,7 @@ dbTest('o responsável vê a sala aberta pela criança e a sala em que ela joga'
       roomId: anaRoom.roomId,
       generation: anaRoom.generation,
       projectId: null,
+      title: null,
       engineId: 'game-2d',
       openedAt: expect.any(String),
       players: 1,
@@ -323,4 +326,41 @@ dbTest('tirar não vale na sala da própria criança nem para quem nunca esteve 
   expect(await refusalCode(supervision.remove(guardian, ana.subjectId, tigreRoom.roomId))).toBe(
     'INVITE_INVALID',
   )
+})
+
+dbTest('tirar a criança que recebeu a vez de anfitriã na sala de outra pessoa', async () => {
+  const { rig, store, roomsService, invitations, directory, supervision, tigre, tigreRoom, told } =
+    await setup()
+  // Bia é da família de quem abriu (só quem é da família recebe a vez): pede, entra e joga.
+  const bia = child(tigre.accountId)
+  const biaGuardian = adult(tigre.accountId)
+  directory.guardians.add(`${biaGuardian.accountId}:${bia.subjectId}`)
+  const { invitation } = await invitations.issue(tigre, tigreRoom.roomId)
+  const asked = await invitations.request(bia, invitation.code)
+  await invitations.decide(tigre, tigreRoom.roomId, asked.request.id, 'approve')
+  await roomsService.reserveSeat(bia, {
+    roomId: tigreRoom.roomId,
+    generation: tigreRoom.generation,
+  })
+  await rig.db.sql`update multiplayer.room_participants
+    set status='connected', reservation_id=null, reservation_until=null
+    where room_id=${tigreRoom.roomId} and profile_id=${bia.subjectId}`
+  // Quem abriu sai e a vez passa a Bia (o caminho da sala de verdade).
+  await rig.db.sql`update multiplayer.room_participants
+    set status='left', left_at=now(), reserved_seat_epoch=null, reservation_id=null, reservation_until=null
+    where room_id=${tigreRoom.roomId} and profile_id=${tigre.subjectId}`
+  expect(
+    await store.transferHost(tigreRoom.roomId, tigreRoom.generation, tigre.subjectId, [
+      bia.subjectId,
+    ]),
+  ).toEqual({ kind: 'transferred', profileId: bia.subjectId })
+  expect(await supervision.remove(biaGuardian, bia.subjectId, tigreRoom.roomId)).toEqual({
+    removed: true,
+  })
+  // O banco tira o lugar e bloqueia; a sala aberta passa a vez adiante (o aviso abaixo).
+  expect(told).toEqual([`removed:${tigreRoom.roomId}:${bia.subjectId}`])
+  const [seat] = await rig.db.sql<{ status: string }[]>`select status
+    from multiplayer.room_participants where room_id=${tigreRoom.roomId} and profile_id=${bia.subjectId}`
+  expect(seat?.status).toBe('left')
+  expect((await supervision.view(biaGuardian, bia.subjectId)).playing).toEqual([])
 })
