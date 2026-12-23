@@ -153,7 +153,7 @@ O [pacote editável da aula 9](https://github.com/informach/sistema-zero-aulas-p
 
 ## Aula 10 · O que as pistas deixam escolher
 
-O [pacote editável da aula 10](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/matematica-olimpica-faisca/matematica-olimpica-faisca-aula-10-2026-12-23T09-52-56-884Z-d0dfa5.zip) contém o EdiAula com os dois EdiSVG. Consulte as [notas de câmera](aula-10.camera.json). São 5.036 quadros a 30 fps. Corte no quadro 2.179 (01:12,633).
+O [pacote editável da aula 10](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/matematica-olimpica-faisca/matematica-olimpica-faisca-aula-10-2026-12-23T10-23-54-131Z-5077bf.zip) contém o EdiAula com os dois EdiSVG. Consulte as [notas de câmera](aula-10.camera.json). São 5.036 quadros a 30 fps. Corte no quadro 2.179 (01:12,633).
 
 - **Uma pista ajuda a escolher**. A Debinha dá a pista com a própria voz. Aguarde a criança apontar antes de realçar os cantos. Percorra a borda do livro e a volta da bola. Ao mudar a pista para páginas, conserve os objetos nas posições originais. Vire a página depois da pausa.
 - **Duas pistas**. Retome a bola. Mostre as duas candidatas e teste o palpite do Zappy. O dado tem listras e cantos. A bola listrada atende às duas pistas. Antes do jogo, acompanhe os quatro lados da capa, um de cada vez. A criança escolhe uma peça com três lados, depois procura uma peça com três lados dentro da caixa.
