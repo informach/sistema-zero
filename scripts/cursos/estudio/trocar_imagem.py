@@ -23,7 +23,7 @@ W, H, FPS, HZ = 480, 270, 30, 48000
 
 def quadros(video):
     """O brilho de cada quadro, reduzido: basta para comparar e cabe na memória."""
-    r = subprocess.run(['ffmpeg', '-v', 'error', '-i', video, '-vf', f'extractplanes=y,scale={W}:{H}:flags=area',
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-i', video, '-vf', f'scale=out_color_matrix=bt709,format=yuv420p,extractplanes=y,scale={W}:{H}:flags=area',
                         '-pix_fmt', 'gray', '-f', 'rawvideo', '-'], capture_output=True, check=True)
     return np.frombuffer(r.stdout, np.uint8).reshape(-1, H, W).astype(np.int16)
 
@@ -72,12 +72,20 @@ def efeitos_novos(editado, antigo, novo, x, pasta):
     ini, tam = max(0, toca[0] * passo - HZ * 8), HZ * 8
     fala, onde = a[ini:ini + tam].mean(axis=1), round(x / FPS * HZ) + ini
     folga = HZ // 5
-    trecho = e[onde - folga:onde + tam + folga].mean(axis=1)
+    # No início do filme, uma fatia negativa buscaria a fala no fim da edição.
+    # Complete apenas a janela de comparação com silêncio, preservando o instante zero.
+    inicio, fim = onde - folga, onde + len(fala) + folga
+    if inicio >= len(e):
+        sys.exit('O trecho está fora do som editado. Confira o corte no EdiAula.')
+    trecho = e[max(0, inicio):fim].mean(axis=1)
+    trecho = np.pad(trecho, (max(0, -inicio), max(0, fim - len(e))))
+    energia = float(fala @ fala)
+    if not energia:
+        sys.exit('Não há fala para sincronizar o efeito. Confira o som no EdiAula.')
     k = 1 << (len(trecho) + len(fala)).bit_length()
-    c = np.fft.irfft(np.fft.rfft(trecho, k) * np.conj(np.fft.rfft(fala, k)), k)[:2 * folga]
+    c = np.fft.irfft(np.fft.rfft(trecho, k) * np.conj(np.fft.rfft(fala, k)), k)[:2 * folga + 1]
     atraso = int(c.argmax()) - folga
-    par = trecho[folga + atraso:folga + atraso + len(fala)]
-    ganho = float(par @ fala[:len(par)] / (fala[:len(par)] @ fala[:len(par)]))
+    ganho = float(c.max()) / energia
     if not .2 < ganho < 4:
         sys.exit(f'Não reconheci a fala da parte no som editado (volume {ganho:.2f}). Ponha o efeito no EdiAula.')
     saida, borda = e.copy(), HZ // 100
@@ -85,6 +93,8 @@ def efeitos_novos(editado, antigo, novo, x, pasta):
         i, j = max(0, i * passo - borda), min(n, (j + 1) * passo + borda)
         curva = np.minimum(1, np.minimum(np.arange(j - i), np.arange(j - i)[::-1]) / borda)[:, None]
         em = round(x / FPS * HZ) + atraso + i
+        if em < 0 or em + j - i > len(saida):
+            sys.exit('O efeito ultrapassa o som editado. Confira o corte no EdiAula.')
         saida[em:em + j - i] += extra[i:j] * curva * ganho
     print(f'Efeitos novos em {[round((round(x / FPS * HZ) + atraso + i * passo) / HZ, 2) for i, _ in janelas]} s. Volume da fala na edição: {ganho:.2f}. Ajuste: {atraso / HZ * 1000:.0f} ms. Pico: {np.abs(saida).max():.2f}')
     if np.abs(saida).max() > .98:
@@ -125,8 +135,8 @@ def main(editado, antigo, novo, saida):
         entrada = ['-f', 'f32le', '-ar', str(HZ), '-ac', '2', '-i', audio] if audio else []
         faixa = ['-map', '2:a', '-c:a', 'aac', '-b:a', '256k'] if audio else ['-map', '0:a', '-c:a', 'copy']
         subprocess.run(['ffmpeg', '-v', 'error', '-n', '-i', editado, '-i', novo, *entrada, '-filter_complex',
-                        f"[1:v]setpts=PTS-STARTPTS+{x}/{FPS}/TB,setparams={cor}[n];[0:v][n]overlay=enable='{quando}':eof_action=pass:format=yuv420[v]",
-                        '-map', '[v]', *faixa, '-c:v', 'libx264', '-preset', 'medium', '-crf', '14', '-pix_fmt', 'yuv420p', '-color_range', 'tv',
+                        f"[1:v]scale=out_color_matrix=bt709,setpts=PTS-STARTPTS+{x}/{FPS}/TB,setparams={cor}[n];[0:v]scale=out_color_matrix=bt709[b];[b][n]overlay=enable='{quando}':eof_action=pass:format=yuv420[v]",
+                        '-map', '[v]', *faixa, '-c:v', 'libx264', '-preset', 'medium', '-crf', '11', '-pix_fmt', 'yuv420p', '-color_range', 'tv',
                         '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-movflags', '+faststart', saida], check=True)
     f = quadros(saida)
     if len(f) != len(v):
@@ -135,7 +145,7 @@ def main(editado, antigo, novo, saida):
     for a, b in trechos:
         dentro[a + x:b + x + 1] = True
     k = np.where(dentro)[0]
-    fora, novos = float(bloco(f[~dentro] - v[~dentro]).max()), float(bloco(f[k] - n[k - x]).max())
+    fora, novos = float(bloco(f[~dentro] - v[~dentro]).max(initial=0)), float(bloco(f[k] - n[k - x]).max())
     print('Maior diferença fora dos trechos:', round(fora, 2), '· dentro, para a parte nova:', round(novos, 2))
     if fora > 4 or novos > 4:
         sys.exit('A troca não ficou fiel. Confira antes de usar.')
