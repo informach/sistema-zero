@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Em um cenário fictício, a meta Selic passa de 8% para 10% ao ano. A taxa DI acumulada no ano é 9% e o IPCA é 4%.",
+              "rever": "Cenário fictício: a meta Selic vai de 8% para 10% ao ano, o DI acumula 9% e o IPCA, 4%. Toque numa peça e depois no espaço dela.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -55,11 +55,11 @@
                   "respostas": [
                     "Sua taxa cai automaticamente 15%.",
                     "Sua prestação passa a seguir o IPCA.",
-                    "É preciso ler o contrato. A meta por si só não altera a taxa pactuada."
+                    "A taxa fixa do contrato não muda com a meta."
                   ],
                   "leituras": [
                     "Em um cenário fictício, a meta Selic passa de 8% para 10% ao ano. A taxa DI acumulada no ano é 9% e o IPCA é 4%. Destinos. Meta definida pelo Copom, Referência interbancária, Preços ao consumidor. Peças. IPCA · 4%, Selic · 10%, DI · 9%.",
-                    "Opção 1. Sua taxa cai automaticamente 15%. Opção 2. Sua prestação passa a seguir o IPCA. Opção 3. É preciso ler o contrato. A meta por si só não altera a taxa pactuada."
+                    "Opção 1. Sua taxa cai automaticamente 15%. Opção 2. Sua prestação passa a seguir o IPCA. Opção 3. A taxa fixa do contrato não muda com a meta."
                   ],
                   "previsao": {
                     "pergunta": "A meta aumentou 2% em termos relativos?",
@@ -78,8 +78,8 @@
                   "fim": 2,
                   "previsao": 1,
                   "revisao": 1500,
-                  "variacao": "Confira a conta. Na queda, a variação é comparada com qual taxa?",
-                  "ajuste": "Confira o quadro. A variação de uma taxa em pontos percentuais é uma diferença. A relativa usa uma divisão.",
+                  "variacao": "Teste o seu valor: aplique a queda percentual aos 10%. Você chega a 8,5%?",
+                  "ajuste": "Releia a função escrita em cada espaço. O indicador escolhido faz exatamente isso?",
                   "tente": "O que decide a taxa de um contrato já assinado?",
                   "explanation": "A subida foi de dois pontos percentuais, ou 25% sobre 8%. A queda posterior foi de 1,5 ponto, ou 15% sobre 10%. A transmissão da política monetária depende de vários fatores."
                 }
@@ -88,7 +88,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. O PIB nominal de uma cidade passa de R$ 400 milhões para R$ 462 milhões. O índice de preços da produção sobe 10%. A população cresce 5%.",
+              "rever": "PIB nominal de R$ 400 milhões para R$ 462 milhões, preços 10% maiores e população 5% maior. Toque numa peça e depois no espaço dela.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -102,7 +102,7 @@
                   "mechanic": "aula_ct_financas",
                   "cena": 14,
                   "depois": "Por que não podemos inferir quanto cada morador recebeu?",
-                  "apoio": "Se um grupo produz 20% a mais com 20% mais pessoas, o fator por pessoa é 1,20 dividido por 1,20. O resultado 1 indica estabilidade.",
+                  "apoio": "Se o volume cresce 12% e a população 4%, o fator por pessoa é 1,12 dividido por 1,04, cerca de 1,077. A produção por pessoa sobe perto de 7,7%.",
                   "titulo": "Produção e população",
                   "consulta": "O PIB nominal de uma cidade passa de R$ 400 milhões para R$ 462 milhões. O índice de preços da produção sobe 10%. A população cresce 5%.",
                   "painel": {
@@ -136,8 +136,8 @@
                   "fim": 0,
                   "previsao": 2,
                   "revisao": 500,
-                  "variacao": "Confira a conta. Com a população parada, por qual fator você divide?",
-                  "ajuste": "Confira o quadro. Quanto do crescimento veio só dos preços? E quanto sobra para cada habitante?",
+                  "variacao": "Teste o seu percentual: escreva-o como fator e multiplique pelo fator da população. Dá o fator do volume?",
+                  "ajuste": "Todos os espaços pedem fatores. Releia o nome de cada um e veja de que dados ele sai.",
                   "tente": "O que uma média diz e o que ela não diz?",
                   "explanation": "O fator nominal é 1,155. Dividindo por 1,10, o fator real é 1,05. Com 5% mais pessoas, a produção real por pessoa fica igual. Com população constante, cresce 5%."
                 }

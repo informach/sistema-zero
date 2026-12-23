@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Em um ano, R$ 750 viram R$ 855 antes de custos. Taxas e tributos totalizam R$ 15. Os preços da cesta de referência sobem 8%. Não há aportes ou saques.",
+              "rever": "R$ 750 viram R$ 855 antes dos custos, com R$ 15 de taxas e preços 8% maiores no ano. Toque numa peça e depois no espaço dela.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -79,8 +79,8 @@
                   "fim": 2,
                   "previsao": 1,
                   "revisao": 182,
-                  "variacao": "Confira a conta. Só a alta de preços mudou. Refaça a comparação com o fator novo.",
-                  "ajuste": "Confira o quadro. Primeiro, quanto sobrou depois dos custos? Depois compare esse crescimento com a alta dos preços.",
+                  "variacao": "Confira com a aproximação: o resultado exato fica perto da diferença simples entre as taxas, um pouco abaixo.",
+                  "ajuste": "Siga a ordem do quadro: ganho bruto, ganho líquido, taxa nominal e taxa real. Cada passo usa o anterior.",
                   "tente": "Compare a diferença de taxas com a divisão dos fatores.",
                   "explanation": "O ganho líquido é R$ 90 sobre R$ 750, ou 12%. Com inflação de 8%, o ganho real é cerca de 3,70%. Com 10%, passa a cerca de 1,82%."
                 }
@@ -89,7 +89,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Uma prestação de serviço pode ser paga com R$ 790 hoje ou R$ 420 no fim do primeiro mês e R$ 441 no fim do segundo. Use taxa composta de 5% ao mês, sem custos ou risco.",
+              "rever": "R$ 790 hoje ou R$ 420 no fim do mês 1 e R$ 441 no fim do mês 2, a 5% ao mês. Toque numa peça e depois no espaço dela.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -116,13 +116,13 @@
                     ]
                   },
                   "respostas": [
-                    "Receber hoje, por R$ 8 de vantagem.",
+                    "Receber hoje, que fica à frente com a tarifa.",
                     "Parcelar, porque R$ 861 é maior que R$ 790.",
-                    "As duas empatam."
+                    "Tanto faz, porque as duas empatam hoje."
                   ],
                   "leituras": [
                     "Uma prestação de serviço pode ser paga com R$ 790 hoje ou R$ 420 no fim do primeiro mês e R$ 441 no fim do segundo. Use taxa composta de 5% ao mês, sem custos ou risco. Destinos. Fator de dois meses, Valor presente de cada parcela, Soma em valor presente. Peças. R$ 400, R$ 800, 1,1025, R$ 861.",
-                    "Opção 1. Receber hoje, por R$ 8 de vantagem. Opção 2. Parcelar, porque R$ 861 é maior que R$ 790. Opção 3. As duas empatam."
+                    "Opção 1. Receber hoje, que fica à frente com a tarifa. Opção 2. Parcelar, porque R$ 861 é maior que R$ 790. Opção 3. Tanto faz, porque as duas empatam hoje."
                   ],
                   "previsao": {
                     "pergunta": "Qual proposta vale mais hoje?",
@@ -141,8 +141,8 @@
                   "fim": 0,
                   "previsao": 1,
                   "revisao": 78200,
-                  "variacao": "Confira a conta. A tarifa já está na data de comparação.",
-                  "ajuste": "Confira o quadro. Leve cada pagamento para hoje. Quantos meses cada um precisa voltar?",
+                  "variacao": "Teste o seu valor: some a tarifa de volta. Deve dar a soma das parcelas trazidas para hoje.",
+                  "ajuste": "Confira: o fator de dois meses é um número sem reais, e o valor de hoje de cada parcela fica abaixo dela.",
                   "tente": "Compare R$ 790 com o valor líquido de hoje.",
                   "explanation": "Cada parcela vale hoje R$ 400. Juntas valem R$ 800, acima de R$ 790. Com a tarifa de R$ 18, restam R$ 782, e receber hoje passa à frente."
                 }

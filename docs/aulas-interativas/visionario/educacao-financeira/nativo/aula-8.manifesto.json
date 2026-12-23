@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Marque para incluir e desmarque para retirar. Saldo inicial de R$ 700. No fechamento entram R$ 42 de rendimento e saem R$ 7 de custos. Só depois entram R$ 130 de aporte e saem R$ 65 de saque.",
+              "rever": "Saldo de R$ 700, com rendimento e custos no fechamento e, depois, aporte e saque. Toque para incluir ou retirar cada valor.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -74,8 +74,8 @@
                   "fim": 2,
                   "previsao": 1,
                   "revisao": 400,
-                  "variacao": "Confira a conta. Só o custo mudou. Quanto a aplicação ganhou agora, e sobre qual saldo?",
-                  "ajuste": "Confira o quadro. Confira de cada linha: o dinheiro já entrou ou saiu? Quem o movimentou, a aplicação ou a pessoa?",
+                  "variacao": "Teste a sua taxa: aplique-a aos R$ 700 e veja se dá o rendimento menos os custos novos.",
+                  "ajuste": "O resultado do quadro deve ser o saldo do fim do período. Confira se cada linha marcada mexeu de fato no dinheiro.",
                   "tente": "O aporte veio da aplicação ou da própria pessoa?",
                   "explanation": "O saldo passa de R$ 700 a R$ 800. A alta de R$ 100 inclui R$ 65 de aporte líquido e R$ 35 de rendimento líquido. Com custos de R$ 14, o retorno líquido é R$ 28 sobre R$ 700, ou 4%. A data dos fluxos importa para escolher a base."
                 }
@@ -84,7 +84,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. É preciso pagar R$ 720 no dia 12. A libera R$ 735 no dia 11. B libera R$ 770 no dia 15. C vale R$ 750 hoje, mas só pode ser vendida a preço de mercado. Ignore taxas.",
+              "rever": "Conta de R$ 720 no dia 12, com três opções: A, B e C, que depende do preço de mercado. Toque numa peça e depois no espaço dela.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -131,8 +131,8 @@
                   "fim": 0,
                   "previsao": 2,
                   "revisao": 400,
-                  "variacao": "Confira a conta. Quanto o valor de C pode cair e ainda cobrir a conta? Compare com o preço de hoje.",
-                  "ajuste": "Confira o quadro. Separe o preço negociado, a capacidade de pagamento e a data de acesso.",
+                  "variacao": "Teste a sua queda: aplique-a aos R$ 750. O que sobra ainda paga a conta inteira?",
+                  "ajuste": "Leia o nome de cada risco antes de escolher a peça. O evento descreve aquilo que o nome diz?",
                   "tente": "Releia a hipótese da mudança: o que ela supôs sobre a venda?",
                   "explanation": "A libera a tempo e B só depois do vencimento. Em C, uma queda de 4% deixa exatamente R$ 720. Uma queda maior já cria falta. As datas são parte do problema e a venda a tempo foi uma hipótese."
                 }

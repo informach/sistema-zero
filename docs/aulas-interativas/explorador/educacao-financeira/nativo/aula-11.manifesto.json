@@ -26,14 +26,14 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Toque num cartão e depois no grupo dele. Para mudar, escolha o cartão de novo. CDB é dívida do banco. Debênture é dívida de uma empresa. Ação é uma participação.",
+              "rever": "Debinha seguiu a seta de cada cartão: para onde vai o dinheiro? Toque num cartão e depois no grupo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Separe os cartões pelo tipo de combinado.",
+                "prompt": "Separe empréstimo de participação.",
                 "hints": [
                   "Quem empresta espera a devolução combinada.",
-                  "Procure a palavra banco no quadro."
+                  "Siga a seta do dinheiro no CDB."
                 ],
                 "config": {
                   "mechanic": "aula_exp_financas",
@@ -66,11 +66,11 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Toque num cartão e depois no grupo dele. Para mudar, escolha o cartão de novo. Nesta história, o CDB e o depósito cooperativo seguem as regras de proteção. A ação fica de fora.",
+              "rever": "O FGC é um escudo com regras escritas: vale para alguns produtos, até um limite. Toque num cartão e depois no grupo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Separe os cartões usando as condições do exemplo.",
+                "prompt": "Use a legenda para separar os cartões.",
                 "hints": [
                   "Veja o que a legenda diz da ação.",
                   "Pense em dois produtos diferentes na mesma vitrine."

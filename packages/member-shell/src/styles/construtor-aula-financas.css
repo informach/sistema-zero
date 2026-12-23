@@ -590,4 +590,113 @@
   .ct-rascunho [data-calculadora] > div {
     display: grid;
   }
+
+  /* Tablet deitado (900 px ou mais): os dados e o quadro numa coluna, o passo da vez (previsão,
+     registro, mudança, pergunta e botões) na outra. Assim a pergunta, o quadro e os controles cabem
+     sem rolar, também com os valores grandes do Visionário e do Realizador. Na tela estreita as duas
+     caixas não existem para o layout e a ordem continua a de sempre. */
+  .ct-painel :is(.ct-dados, .ct-passo) {
+    display: contents;
+  }
+  @media (min-width: 900px) {
+    .ct-painel {
+      width: 100%;
+      max-width: 1000px;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      column-gap: 16px;
+      row-gap: 8px;
+      align-items: start;
+      padding-bottom: 14px;
+    }
+    .ct-painel > :is(.ct-plano, header) {
+      grid-column: 1 / -1;
+    }
+    .ct-painel :is(.ct-dados, .ct-passo) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+      align-content: start;
+      min-width: 0;
+    }
+    .ct-painel .ct-passo:empty {
+      display: none;
+    }
+    .ct-painel header {
+      padding-block: 5px;
+    }
+    .ct-painel header strong {
+      font-size: 1.08em;
+    }
+    .ct-painel[data-investigar="true"] {
+      padding-top: 9px;
+    }
+    .ct-painel .ct-plano li {
+      padding: 0 0 4px;
+    }
+    .ct-painel button:not(.sz-zappy-ouvir) {
+      min-height: 44px;
+      padding-block: 6px;
+    }
+    .ct-painel :is(.ct-recibos, .ct-alvos) {
+      gap: 7px;
+    }
+    /* Três ou mais espaços de ligar: dois por linha, com o nome em cima e a peça embaixo. */
+    .ct-painel .ct-alvos:not([data-linha="true"]):has(> :nth-child(3)) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .ct-painel .ct-alvos:not([data-linha="true"]):has(> :nth-child(3)) button {
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: space-between;
+      text-align: center;
+      gap: 5px;
+    }
+    .ct-painel .ct-alvos:not([data-linha="true"]):has(> :nth-child(3)) b {
+      padding: 4px 8px;
+    }
+    .ct-painel .ct-total {
+      padding: 7px 14px;
+    }
+    .ct-painel .ct-total b {
+      font-size: 1.25em;
+    }
+    .ct-painel .ct-registro {
+      padding: 6px 12px;
+      font-size: 0.9em;
+      align-items: baseline;
+    }
+    /* "O registro confirma…" segue na mesma linha da previsão quando cabe. */
+    .ct-painel .ct-registro strong + p {
+      width: auto;
+      flex: 1 1 12em;
+    }
+    .ct-painel .ct-hipotese {
+      padding: 12px;
+      gap: 10px;
+    }
+    .ct-painel .ct-revisao {
+      padding: 9px 12px;
+      gap: 6px;
+    }
+    .ct-recursos summary {
+      min-height: 44px;
+      padding: 9px 12px;
+    }
+    .ct-painel small {
+      text-align: left;
+    }
+    .ct-painel .ct-acoes {
+      justify-content: flex-start;
+    }
+    .ct-resultado label {
+      flex-basis: 120px;
+    }
+    .ct-calculo {
+      gap: 6px;
+    }
+    .ct-calculo summary {
+      min-height: 40px;
+      line-height: 40px;
+    }
+  }
 }

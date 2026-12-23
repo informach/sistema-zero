@@ -26,19 +26,16 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Toque num cartão e depois no grupo dele. Para mudar, escolha o cartão de novo. Debinha vai sair na chuva. Já tem uma bola. A vitrine anuncia uma nova.",
+              "rever": "Na chuva, Debinha pensou no que protege agora e no que pode esperar. Toque num cartão e depois no grupo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Separe os dois objetos pensando na chuva.",
-                "hints": [
-                  "O que impede a roupa de molhar?",
-                  "O time precisa de bola para treinar."
-                ],
+                "prompt": "Está chovendo. Leve cada cartão para o seu grupo.",
+                "hints": ["O que impede a roupa de molhar?", "Pense no que o time usa no treino."],
                 "config": {
                   "mechanic": "aula_exp_financas",
                   "cena": 3,
-                  "depois": "Saiu o sol. No treino falta uma bola. O que ajuda agora?",
+                  "depois": "Saiu o sol, e a bola do time furou. O que faz falta agora?",
                   "leituras": [
                     "Debinha vai sair na chuva. Já tem uma bola. A vitrine anuncia uma nova. Cartões. Bola nova, Capa de chuva. Grupos. Protege da chuva, Pode esperar.",
                     "Uma bola ou Uma capa."
@@ -66,16 +63,19 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Toque numa ficha para mudar de lado. Toque de novo para devolver. Chegaram 8 fichas. O lanche custou 3 e o suco, mais 2.",
+              "rever": "Dedé anotou o que entrou e o que saiu. As fichas mudaram de coluna, uma de cada vez. Toque numa ficha para mudar de lado.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Passe os dois gastos para o mesmo lado.",
-                "hints": ["Mova três fichas. Depois, mais duas.", "Compare o saldo com quatro."],
+                "prompt": "Passe o lanche e o suco para os gastos.",
+                "hints": [
+                  "Uma compra de cada vez. Leia o preço de cada uma.",
+                  "Compare o saldo com o preço do caderno."
+                ],
                 "config": {
                   "mechanic": "aula_exp_financas",
                   "cena": 4,
-                  "depois": "Com a sobra, dá para pagar um caderno de 4 fichas?",
+                  "depois": "Com o saldo, dá para comprar um caderno de 4 fichas?",
                   "leituras": [
                     "Chegaram 8 fichas. O lanche custou 3 e o suco, mais 2. De um lado, Saldo. Do outro, Gastos.",
                     "Sim, sobra 1 ou Não, falta 1."
@@ -95,7 +95,7 @@
                   "inicio": [5],
                   "fim": 1,
                   "ajuste": "As duas compras contam. Junte o lanche e o suco nos gastos.",
-                  "tente": "O dinheiro que saiu já pagou a comida. Conte o outro lado.",
+                  "tente": "Os gastos já foram pagos. Compare o saldo com o preço do caderno.",
                   "explanation": "Saíram cinco das oito fichas. Restaram três e o caderno custa quatro. Falta uma."
                 }
               }

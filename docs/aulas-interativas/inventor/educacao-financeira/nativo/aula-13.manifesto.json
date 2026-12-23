@@ -26,14 +26,14 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Marque um lançamento para incluí-lo. Marque de novo para retirar. A loja A cobra R$ 140, frete de R$ 18 e dá desconto oficial de R$ 12. B cobra R$ 144 com entrega. Uma mensagem promete mais R$ 20 em troca de um código de acesso.",
+              "rever": "Uma compra pela internet tem duas lojas e uma mensagem com desconto suspeito. Toque num lançamento para incluir. Toque de novo para tirar.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Monte o custo confirmado de A. Não use dados pessoais.",
+                "prompt": "Marque só o que forma o preço confirmado da loja A.",
                 "hints": [
-                  "Inclua entrega e desconto oficial. Desconsidere a promessa da mensagem.",
-                  "Procure o canal oficial com um adulto de confiança. Um código pode autorizar acesso."
+                  "Quais valores vêm da própria loja A? A mensagem é da loja?",
+                  "Compare o total de A com o de B. E pense no que alguém faria com o seu código."
                 ],
                 "config": {
                   "mechanic": "aula_ct_financas",
@@ -63,7 +63,7 @@
                     "Opção 1. Mandar o código para testar. Opção 2. Ignorar o frete de A. Opção 3. Comparar R$ 146 com R$ 144 e não enviar código."
                   ],
                   "previsao": {
-                    "pergunta": "Qual loja ganha pelo preço final confirmado?",
+                    "pergunta": "Qual loja sai mais barata, só com dados confirmados?",
                     "opcoes": ["Loja A", "Loja B", "Empate"]
                   }
                 },
@@ -73,8 +73,8 @@
                   "inicio": [[0, 2, 3]],
                   "fim": 2,
                   "previsao": 1,
-                  "ajuste": "Revise o registro. Inclua entrega e desconto oficial. Desconsidere a promessa da mensagem.",
-                  "tente": "Teste a explicação. Procure o canal oficial com um adulto de confiança. Um código pode autorizar acesso.",
+                  "ajuste": "Revise o registro. Quais valores vêm da própria loja A? A mensagem é da loja?",
+                  "tente": "Teste a explicação. Compare o total de A com o de B. E pense no que alguém faria com o seu código.",
                   "explanation": "B custa R$ 2 a menos nas condições verificadas. Não compartilhe códigos ou senhas. Desconfie de pressão para agir depressa."
                 }
               }
@@ -82,11 +82,11 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Toque em uma peça e depois no destino. Para trocar duas peças, mova uma sobre a outra. Uma equipe recebeu R$ 240 emprestados e devolveu R$ 276 depois de três meses. Não há outras cobranças. A questão pede a taxa total do período.",
+              "rever": "Uma equipe pegou dinheiro emprestado, e a questão pede a taxa dos três meses. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Reconstrua a conta com a unidade de cada etapa.",
+                "prompt": "Coloque os juros, a base e a taxa do período.",
                 "hints": [
                   "Quanto foi só de juros? Compare esse valor com o que foi emprestado.",
                   "Releia se foi pedida uma taxa mensal ou a do período todo."

@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. R$ 800 viram R$ 904 brutos em um ano. Custos e impostos somam R$ 24. O índice de preços sobe 5,6% no mesmo ano. Sem outros fluxos.",
+              "rever": "R$ 800 viram R$ 904 brutos, com R$ 24 de custos e preços 5,6% maiores no ano. Toque numa peça e depois no espaço dela.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -73,8 +73,8 @@
                   "fim": 1,
                   "previsao": 0,
                   "revisao": 185,
-                  "variacao": "Confira a conta. Só a alta de preços mudou. Refaça a comparação com o fator novo.",
-                  "ajuste": "Confira o quadro. Primeiro, quanto sobrou depois dos custos? Depois compare esse crescimento com a alta dos preços.",
+                  "variacao": "Confira com a aproximação: o resultado exato fica perto da diferença simples entre as taxas, um pouco abaixo.",
+                  "ajuste": "Siga a ordem do quadro: saldo líquido, retorno nominal e retorno real. Cada passo usa o anterior.",
                   "tente": "Pense no número de cestas que o novo saldo consegue comprar.",
                   "explanation": "O retorno nominal líquido é 10%. Com preços 5,6% maiores, o real fica perto de 4,17%. Com 8% de alta, cai para 1,85%. A diferença simples de taxas é só uma aproximação."
                 }
@@ -83,7 +83,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Compare receber R$ 600 hoje ou R$ 330 ao fim do ano 1 e R$ 363 ao fim do ano 2. Taxa de comparação de 10% ao ano com capitalização composta. Sem custos ou risco.",
+              "rever": "R$ 600 hoje ou R$ 330 no fim do ano 1 e R$ 363 no fim do ano 2, a 10% ao ano. Toque numa peça e depois no espaço dela.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -130,8 +130,8 @@
                   "fim": 0,
                   "previsao": 2,
                   "revisao": 63000,
-                  "variacao": "Confira a conta. Só a segunda parcela mudou. Refaça só ela e some de novo.",
-                  "ajuste": "Confira o quadro. Leve cada pagamento para hoje. Quantos anos cada um precisa voltar?",
+                  "variacao": "Teste a parcela nova: leve o valor de hoje dela de volta ao ano 2. Dá R$ 399,30?",
+                  "ajuste": "Confira: o fator de dois anos é um número sem reais, e o valor de hoje de cada parcela fica abaixo dela.",
                   "tente": "Para comparar fluxos, escolha a mesma data focal.",
                   "explanation": "No início, cada parcela vale R$ 300 hoje. A segunda passa a valer R$ 330 no novo cenário. O valor presente total sobe para R$ 630. Outra taxa pode alterar a comparação."
                 }

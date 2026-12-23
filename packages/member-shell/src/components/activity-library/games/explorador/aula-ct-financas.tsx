@@ -23,6 +23,14 @@ const brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' 
 function reais(valor: number) {
   return brl.format(valor / 100)
 }
+// O "Ver como" ensina o gesto com peças de treino, nunca com as do caso: nenhuma conta do quadro
+// aparece antes de quem estuda fazê-la.
+const TREINO_EXTRATO = { base: 2000, itens: ['Lanche', 'Figurinhas'], valores: [-600, -400] }
+const TREINO_LIGAR = { itens: ['R$ 6', 'R$ 10'], alvos: ['Preço do suco', 'Preço do livro'] }
+const TREINO_ETAPAS = {
+  itens: ['R$ 60', 'R$ 72'],
+  alvos: ['Preço de 3 itens a R$ 20', 'Com frete de R$ 12'],
+}
 export function AulaCtFinancas({
   play,
   config,
@@ -114,17 +122,220 @@ export function AulaCtFinancas({
     salvar(nova)
   }
   const drag = useFaiscaDrag((i, d) => mover(Number(i), Number(d)))
-  const orcamento = t.tipo === 'extrato' && t.base > 0 && t.valores.every((v) => v < 0)
-  const saldo = t.tipo === 'extrato' ? pecas.reduce((v, i) => v + (t.valores[i] ?? 0), t.base) : 0
   const exemplo = demo > 0 && demo < ultimoPasso
   const praticarEtapas = mudanca && t.tipo === 'etapas'
-  const itens =
-    exemplo && t.tipo !== 'extrato'
-      ? praticarEtapas
-        ? ['R$ 60', 'R$ 72']
-        : ['R$ 6', 'R$ 10']
-      : t.itens
+  const treino =
+    t.tipo === 'extrato' ? TREINO_EXTRATO : praticarEtapas ? TREINO_ETAPAS : TREINO_LIGAR
+  // Os valores do extrato que a tela mostra: os do caso, ou os de treino durante o exemplo.
+  const extrato =
+    t.tipo === 'extrato' ? (exemplo ? { ...TREINO_EXTRATO, tipo: t.tipo } : t) : undefined
+  const orcamento = !!extrato && extrato.base > 0 && extrato.valores.every((v) => v < 0)
+  const saldo = extrato ? pecas.reduce((v, i) => v + (extrato.valores[i] ?? 0), extrato.base) : 0
+  const itens = exemplo ? treino.itens : t.itens
+  const alvoDoTreino = 'alvos' in treino ? treino.alvos : []
   const Icon = t.tipo === 'extrato' ? Wallet : t.tipo === 'etapas' ? Layers : ClipboardList
+  // O que o "Ver como" mostra a cada passo, dito com os nomes que estão na tela.
+  const peca = itens[0] ?? ''
+  const espaco = alvoDoTreino[0] ?? ''
+  const falaDoExemplo =
+    demo === ultimoPasso
+      ? 'O exemplo saiu do quadro. Agora experimente.'
+      : t.tipo === 'extrato'
+        ? demo === 1
+          ? `Exemplo: toque em ${TREINO_EXTRATO.itens[0]}.`
+          : `${TREINO_EXTRATO.itens[0]} entrou na conta e o total mudou. Outro toque tira.`
+        : demo === 1
+          ? `Exemplo: toque na peça ${peca}.`
+          : demo === 2
+            ? `Depois toque no espaço. ${peca} foi para ${espaco}.`
+            : demo === 3
+              ? `Agora a peça ${itens[1] ?? ''} vai para ${alvoDoTreino[1] ?? ''}.`
+              : 'As duas peças estão no lugar. Agora o exemplo será desfeito.'
+  const quadro = extrato ? (
+    <>
+      <div className="ct-recibos">
+        {extrato.itens.map((nome, i) => {
+          const v = extrato.valores[i] ?? 0
+          const P = v < 0 ? ArrowUpRight : ArrowDownLeft
+          const inclui = pecas.includes(i)
+          if (etapa && !inclui) return null
+          return (
+            <button
+              key={nome}
+              type="button"
+              disabled={locked}
+              aria-pressed={inclui}
+              aria-label={`${nome}, ${v < 0 ? 'menos' : 'mais'} ${reais(Math.abs(v))}`}
+              data-exemplo={ativo === i}
+              onClick={() => salvar(inclui ? pecas.filter((x) => x !== i) : [...pecas, i])}
+            >
+              <P aria-hidden />
+              <span>{nome}</span>
+              <b>
+                {v < 0 ? '−' : '+'} {reais(Math.abs(v))}
+              </b>
+              <span className="ct-tick">{inclui && <Check aria-hidden />}</span>
+            </button>
+          )
+        })}
+      </div>
+      <div className="ct-total" data-falta={saldo < 0} aria-live="polite" aria-atomic="true">
+        <span>
+          Início <b>{reais(extrato.base)}</b>
+        </span>
+        {orcamento && (
+          <span>
+            Usado <b>{reais(extrato.base - saldo)}</b>
+          </span>
+        )}
+        <span>
+          {saldo < 0
+            ? mudanca && !orcamento
+              ? 'Resultado'
+              : 'Faltam'
+            : orcamento
+              ? 'Sobra'
+              : 'Resultado'}{' '}
+          <b key={saldo}>{reais(mudanca && !orcamento ? saldo : Math.abs(saldo))}</b>
+        </span>
+      </div>
+    </>
+  ) : (
+    <>
+      <div className="ct-alvos" data-linha={t.tipo === 'etapas'}>
+        {(exemplo ? alvoDoTreino : t.tipo === 'extrato' ? [] : t.alvos).map((nome, d) => {
+          const i = pecas[d] ?? -1
+          const valor = itens[i]
+          return (
+            <button
+              type="button"
+              key={nome}
+              disabled={locked}
+              data-fg-drop={d}
+              data-cheio={i !== -1}
+              onClick={() => {
+                if (item !== null) mover(item, d)
+                else if (i !== -1) salvar(pecas.map((v, k) => (k === d ? -1 : v)))
+              }}
+            >
+              <span>
+                {t.tipo === 'etapas' && <em>{d + 1}</em>}
+                {nome}
+              </span>
+              <b key={valor} aria-live="polite">
+                {valor ?? 'Colocar aqui'}
+                {valor && !locked && <RotateCcw aria-hidden />}
+              </b>
+            </button>
+          )
+        })}
+      </div>
+    </>
+  )
+  // As peças soltas ficam com o passo da vez, embaixo dos espaços na tela estreita (como um banco de
+  // palavras) e na coluna ao lado com a tela deitada.
+  const pecasSoltas = !extrato && !etapa && (
+    <div className="ct-itens">
+      {itens.map((nome, i) => (
+        <button
+          type="button"
+          key={nome}
+          {...drag.bind(String(i), locked)}
+          disabled={locked}
+          aria-pressed={ativo === i}
+          data-emuso={pecas.includes(i)}
+          onClick={drag.tap(() => selecionar(item === i ? null : i))}
+        >
+          {nome}
+        </button>
+      ))}
+    </div>
+  )
+  // A nova condição é o passo da vez enquanto se calcula. Resolvida, ela vira um registro curto e
+  // desce para junto dos dados, se o quadro conferido for curto (até três linhas): sobra espaço
+  // para a pergunta final na outra coluna.
+  const linhasDoQuadro = extrato
+    ? pecas.length
+    : t.tipo === 'etapas'
+      ? 1
+      : t.tipo === 'extrato'
+        ? 0
+        : Math.ceil(t.alvos.length / (t.alvos.length > 2 ? 2 : 1))
+  const revisaoNosDados = !revisar && linhasDoQuadro <= 3
+  const novaCondicao = etapa && mudanca && (
+    <section className="ct-revisao" aria-label="Mudança de condição">
+      <strong>Nova condição</strong>
+      <p className={revisar ? 'ct-lembrete' : undefined}>{mudanca.pergunta}</p>
+      {revisar ? (
+        'unidade' in mudanca ? (
+          <CalculoFinancas
+            unidade={mudanca.unidade}
+            modelo={mudanca.modelo}
+            inicial={play.revisao}
+            rascunho={visor}
+            disabled={!!disabled}
+            conferir={(revisao) => decide({ ...play, revisao, fim: null })}
+          />
+        ) : (
+          <div className="ct-alternativas">
+            {mudanca.opcoes.map((op, i) => (
+              <button
+                type="button"
+                key={op}
+                disabled={disabled}
+                aria-pressed={play.revisao === i}
+                data-erro={marks.has('ajustar') && play.revisao === i}
+                onClick={() => decide({ ...play, revisao: i, fim: null })}
+              >
+                {play.revisao === i && marks.has('ajustar') && <X aria-hidden />}
+                {op}
+              </button>
+            ))}
+          </div>
+        )
+      ) : (
+        play.revisao != null && (
+          <b>
+            <Check aria-hidden />{' '}
+            {'opcoes' in mudanca
+              ? mudanca.opcoes[play.revisao]
+              : mudanca.unidade === 'R$'
+                ? reais(play.revisao)
+                : (play.revisao / 100).toLocaleString('pt-BR') +
+                  (mudanca.unidade === '%'
+                    ? '%'
+                    : mudanca.unidade === 'mil R$'
+                      ? ' mil reais'
+                      : ' ' + mudanca.unidade)}
+          </b>
+        )
+      )}
+    </section>
+  )
+  // O exemplo resolvido e a calculadora abrem depois da previsão (a hipótese é só de quem
+  // estuda) e servem ao teste e ao cálculo: no teste ficam com o passo da vez; no cálculo, com os
+  // dados, porque o cálculo ocupa a outra coluna; na explicação final saem.
+  const recursos = config.apoio && !exemplo && !antes && (
+    <div className="ct-recursos">
+      <details>
+        <summary>
+          <BookOpen aria-hidden size={18} /> Ver exemplo resolvido
+        </summary>
+        <div className="ct-exemplo">
+          <p>{config.apoio}</p>
+          <ZappyOuvirButton textos={[config.apoio]} rotulo="Ouvir o exemplo" compacto />
+        </div>
+      </details>
+      {!etapa && !antes && (
+        <details className="ct-rascunho">
+          <summary>
+            <Calculator aria-hidden size={18} /> Calculadora
+          </summary>
+          <CalculadoraDoRealizador retrato visor={visor} onVisor={digitar} />
+        </details>
+      )}
+    </div>
+  )
   return (
     <div
       ref={painelRef}
@@ -168,312 +379,140 @@ export function AulaCtFinancas({
           compacto
         />
       </header>
-      <p>
-        {exemplo && praticarEtapas
-          ? demo >= 3
-            ? 'Agora some o frete de R$ 12 aos R$ 60 dos itens.'
-            : 'Treino. Primeiro some os itens. O frete entra na próxima etapa.'
-          : exemplo && t.tipo !== 'extrato'
-            ? treinoDuplo
-              ? 'Treino. Ligue cada metade ao seu total. Depois o quadro volta ao início.'
-              : 'Exemplo de treino. Veja como colocar uma peça e soltá-la de novo.'
-            : config.consulta}
-      </p>
-      {config.apoio && !exemplo && (
-        <div className="ct-recursos">
-          <details>
-            <summary>
-              <BookOpen aria-hidden size={18} /> Ver exemplo resolvido
-            </summary>
-            <div className="ct-exemplo">
-              <p>{config.apoio}</p>
-              <ZappyOuvirButton textos={[config.apoio]} rotulo="Ouvir o exemplo" compacto />
+      {/* Com a tela deitada, os dados e o quadro ficam numa coluna e o passo da vez na outra
+          (construtor-aula-financas.css). Na tela estreita as duas caixas não existem para o layout. */}
+      <div className="ct-dados">
+        <p>
+          {exemplo && praticarEtapas
+            ? demo >= 3
+              ? 'Agora some o frete de R$ 12 aos R$ 60 dos itens.'
+              : 'Treino. Primeiro some os itens. O frete entra na próxima etapa.'
+            : exemplo
+              ? treinoDuplo
+                ? 'Treino, com outras peças. Ligue cada preço ao seu produto.'
+                : 'Treino, com outros valores. O quadro do caso volta depois.'
+              : config.consulta}
+        </p>
+        {!antes && quadro}
+        {revisaoNosDados && novaCondicao}
+        {revisar && recursos}
+      </div>
+      <div className="ct-passo">
+        {!etapa && recursos}
+        {prev && antes ? (
+          <div className="ct-hipotese">
+            <strong>{prev.pergunta}</strong>
+            <p>
+              {config.apoio
+                ? 'Registre uma hipótese sem nota. Use apenas os dados do caso.'
+                : 'Escolha sua previsão. Você vai testá-la no quadro. Ela não vale nota.'}
+            </p>
+            <div className="ct-escolhas">
+              {prev.opcoes.map((op, i) => (
+                <button
+                  key={op}
+                  type="button"
+                  disabled={disabled}
+                  onClick={() => onPlay({ ...play, previsao: i })}
+                >
+                  {op}
+                </button>
+              ))}
             </div>
-          </details>
-          {!etapa && !antes && (
-            <details className="ct-rascunho">
-              <summary>
-                <Calculator aria-hidden size={18} /> Calculadora
-              </summary>
-              <CalculadoraDoRealizador retrato visor={visor} onVisor={digitar} />
-            </details>
-          )}
-        </div>
-      )}
-      {prev && antes ? (
-        <div className="ct-hipotese">
-          <p>
-            {config.apoio
-              ? 'Registre uma hipótese sem nota. Use apenas os dados do caso.'
-              : 'Qual é sua hipótese? Você vai testá-la no quadro. A previsão não vale nota.'}
-          </p>
-          <div className="ct-escolhas">
-            {prev.opcoes.map((op, i) => (
-              <button
-                key={op}
-                type="button"
-                disabled={disabled}
-                onClick={() => onPlay({ ...play, previsao: i })}
-              >
-                {op}
-              </button>
-            ))}
+            <ZappyOuvirButton
+              textos={[prev.pergunta, `${prev.opcoes.join(' ou ')}.`]}
+              rotulo="Ouvir a pergunta e as previsões"
+              compacto
+            />
           </div>
-          <ZappyOuvirButton
-            textos={[`${prev.opcoes.join(' ou ')}.`]}
-            rotulo="Ouvir previsões"
-            compacto
-          />
-        </div>
-      ) : (
-        <>
-          {hipotese && (
-            <div className="ct-registro" role="status">
-              <p>{prev?.pergunta}</p>
-              <span>Minha previsão</span>
-              <strong>{hipotese}</strong>
-              {marks.has('previsao-certa') && <p>O registro confirma sua previsão.</p>}
-              {marks.has('previsao-diferente') && (
-                <p>
-                  O resultado foi diferente. <b>Resultado · {observado}</b>
-                </p>
-              )}
-            </div>
-          )}
-          {t.tipo === 'extrato' ? (
-            <>
-              <div className="ct-recibos">
-                {itens.map((nome, i) => {
-                  const v = t.valores[i] ?? 0
-                  const P = v < 0 ? ArrowUpRight : ArrowDownLeft
-                  const inclui = pecas.includes(i)
-                  if (etapa && !inclui) return null
-                  return (
-                    <button
-                      key={nome}
-                      type="button"
-                      disabled={locked}
-                      aria-pressed={inclui}
-                      aria-label={`${nome}, ${v < 0 ? 'menos' : 'mais'} ${reais(Math.abs(v))}`}
-                      data-exemplo={ativo === i}
-                      onClick={() => salvar(inclui ? pecas.filter((x) => x !== i) : [...pecas, i])}
-                    >
-                      <P aria-hidden />
-                      <span>{nome}</span>
-                      <b>
-                        {v < 0 ? '−' : '+'} {reais(Math.abs(v))}
-                      </b>
-                      <span className="ct-tick">{inclui && <Check aria-hidden />}</span>
-                    </button>
-                  )
-                })}
-              </div>
-              <div
-                className="ct-total"
-                data-falta={saldo < 0}
-                aria-live="polite"
-                aria-atomic="true"
-              >
-                <span>
-                  Início <b>{reais(t.base)}</b>
-                </span>
-                {orcamento && (
-                  <span>
-                    Usado <b>{reais(t.base - saldo)}</b>
-                  </span>
+        ) : (
+          <>
+            {hipotese && (
+              <div className="ct-registro" role="status">
+                <p>{prev?.pergunta}</p>
+                <span>Minha previsão</span>
+                <strong>{hipotese}</strong>
+                {marks.has('previsao-certa') && <p>O registro confirma sua previsão.</p>}
+                {marks.has('previsao-diferente') && (
+                  <p>
+                    O resultado foi diferente. <b>Resultado · {observado}</b>
+                  </p>
                 )}
-                <span>
-                  {saldo < 0
-                    ? mudanca && !orcamento
-                      ? 'Resultado'
-                      : 'Faltam'
-                    : orcamento
-                      ? 'Sobra'
-                      : 'Resultado'}{' '}
-                  <b key={saldo}>{reais(mudanca && !orcamento ? saldo : Math.abs(saldo))}</b>
-                </span>
               </div>
-            </>
-          ) : (
-            <>
-              {!etapa && (
-                <div className="ct-itens">
-                  {itens.map((nome, i) => (
+            )}
+            {!revisaoNosDados && novaCondicao}
+            {revisar ? null : etapa ? (
+              <>
+                {mudanca ? (
+                  <p className={feito ? undefined : 'ct-lembrete'}>{config.depois}</p>
+                ) : (
+                  play.fim !== null && !marks.has('etapa-2') && !feito && <p>{config.depois}</p>
+                )}
+                <div className="ct-escolhas">
+                  {config.respostas.map((op, i) => (
                     <button
+                      key={op}
                       type="button"
-                      key={nome}
-                      {...drag.bind(String(i), locked)}
-                      disabled={locked}
-                      aria-pressed={ativo === i}
-                      data-emuso={pecas.includes(i)}
-                      onClick={drag.tap(() => selecionar(item === i ? null : i))}
+                      disabled={disabled}
+                      aria-pressed={play.fim === i}
+                      data-erro={marks.has('ajustar') && play.fim === i}
+                      onClick={() => decide({ ...play, fim: i })}
                     >
-                      {nome}
+                      {play.fim === i &&
+                        (feito ? (
+                          <Check aria-hidden />
+                        ) : marks.has('ajustar') ? (
+                          <X aria-hidden />
+                        ) : null)}
+                      {op}
                     </button>
                   ))}
                 </div>
-              )}
-              <div className="ct-alvos" data-linha={t.tipo === 'etapas'}>
-                {(exemplo
-                  ? praticarEtapas
-                    ? ['Preço de 3 itens a R$ 20', 'Com frete de R$ 12']
-                    : ['Metade de R$ 12', 'Metade de R$ 20']
-                  : t.alvos
-                ).map((nome, d) => {
-                  const i = pecas[d] ?? -1
-                  const valor = itens[i]
-                  return (
+              </>
+            ) : (
+              <>
+                {pecasSoltas}
+                <small role="status">
+                  {demo
+                    ? falaDoExemplo
+                    : t.tipo === 'extrato'
+                      ? 'Toque para incluir ou retirar um valor.'
+                      : item !== null
+                        ? 'Escolha onde colocar a peça.'
+                        : 'Toque na peça e no espaço. Para soltar, toque no espaço de novo.'}
+                </small>
+                <div className="ct-acoes">
+                  {vazio && (
                     <button
                       type="button"
-                      key={nome}
-                      disabled={locked}
-                      data-fg-drop={d}
-                      data-cheio={i !== -1}
+                      disabled={disabled}
                       onClick={() => {
-                        if (item !== null) mover(item, d)
-                        else if (i !== -1) salvar(pecas.map((v, k) => (k === d ? -1 : v)))
+                        selecionar(null)
+                        mostrar(demo ? 0 : 1)
                       }}
                     >
-                      <span>
-                        {t.tipo === 'etapas' && <em>{d + 1}</em>}
-                        {nome}
-                      </span>
-                      <b key={valor} aria-live="polite">
-                        {valor ?? 'Colocar aqui'}
-                        {valor && !locked && <RotateCcw aria-hidden />}
-                      </b>
+                      {demo ? <X aria-hidden /> : <Play aria-hidden />}
+                      {demo ? 'Parar' : 'Ver como'}
                     </button>
-                  )
-                })}
-              </div>
-            </>
-          )}
-          {etapa && mudanca && (
-            <section className="ct-revisao" aria-label="Mudança de condição">
-              <strong>Nova condição</strong>
-              <p className={revisar ? 'ct-lembrete' : undefined}>{mudanca.pergunta}</p>
-              {revisar ? (
-                'unidade' in mudanca ? (
-                  <CalculoFinancas
-                    unidade={mudanca.unidade}
-                    modelo={mudanca.modelo}
-                    inicial={play.revisao}
-                    rascunho={visor}
-                    disabled={!!disabled}
-                    conferir={(revisao) => decide({ ...play, revisao, fim: null })}
-                  />
-                ) : (
-                  <div className="ct-alternativas">
-                    {mudanca.opcoes.map((op, i) => (
-                      <button
-                        type="button"
-                        key={op}
-                        disabled={disabled}
-                        aria-pressed={play.revisao === i}
-                        data-erro={marks.has('ajustar') && play.revisao === i}
-                        onClick={() => decide({ ...play, revisao: i, fim: null })}
-                      >
-                        {play.revisao === i && marks.has('ajustar') && <X aria-hidden />}
-                        {op}
-                      </button>
-                    ))}
-                  </div>
-                )
-              ) : (
-                play.revisao != null && (
-                  <b>
-                    <Check aria-hidden />{' '}
-                    {'opcoes' in mudanca
-                      ? mudanca.opcoes[play.revisao]
-                      : mudanca.unidade === 'R$'
-                        ? reais(play.revisao)
-                        : (play.revisao / 100).toLocaleString('pt-BR') +
-                          (mudanca.unidade === '%'
-                            ? '%'
-                            : mudanca.unidade === 'mil R$'
-                              ? ' mil reais'
-                              : ' ' + mudanca.unidade)}
-                  </b>
-                )
-              )}
-            </section>
-          )}
-          {revisar ? null : etapa ? (
-            <>
-              {mudanca ? (
-                <p className={feito ? undefined : 'ct-lembrete'}>{config.depois}</p>
-              ) : (
-                play.fim !== null && !marks.has('etapa-2') && !feito && <p>{config.depois}</p>
-              )}
-              <div className="ct-escolhas">
-                {config.respostas.map((op, i) => (
-                  <button
-                    key={op}
-                    type="button"
-                    disabled={disabled}
-                    aria-pressed={play.fim === i}
-                    data-erro={marks.has('ajustar') && play.fim === i}
-                    onClick={() => decide({ ...play, fim: i })}
-                  >
-                    {play.fim === i &&
-                      (feito ? (
-                        <Check aria-hidden />
-                      ) : marks.has('ajustar') ? (
-                        <X aria-hidden />
-                      ) : null)}
-                    {op}
-                  </button>
-                ))}
-              </div>
-            </>
-          ) : (
-            <>
-              <small role="status">
-                {demo
-                  ? demo === ultimoPasso
-                    ? 'Agora experimente.'
-                    : t.tipo === 'extrato'
-                      ? 'Veja o total mudar e voltar.'
-                      : treinoDuplo && demo === 4
-                        ? 'As duas peças estão no lugar. Agora o exemplo será desfeito.'
-                        : 'Exemplo com outras peças.'
-                  : t.tipo === 'extrato'
-                    ? 'Toque para incluir ou retirar um valor.'
-                    : item !== null
-                      ? 'Escolha onde colocar a peça.'
-                      : 'Toque na peça e no espaço. Para soltar, toque no espaço de novo.'}
-              </small>
-              <div className="ct-acoes">
-                {vazio && (
+                  )}
                   <button
                     type="button"
-                    disabled={disabled}
+                    className="ct-confirmar"
+                    disabled={!pronto || locked}
                     onClick={() => {
                       selecionar(null)
-                      mostrar(demo ? 0 : 1)
+                      decide({ ...play, confirmou: true, fim: null })
                     }}
                   >
-                    {demo ? <X aria-hidden /> : <Play aria-hidden />}
-                    {demo ? 'Parar' : 'Ver como'}
+                    Conferir
+                    <Check aria-hidden />
                   </button>
-                )}
-                <button
-                  type="button"
-                  className="ct-confirmar"
-                  disabled={!pronto || locked}
-                  onClick={() => {
-                    selecionar(null)
-                    decide({ ...play, confirmou: true, fim: null })
-                  }}
-                >
-                  Conferir
-                  <Check aria-hidden />
-                </button>
-              </div>
-            </>
-          )}
-        </>
-      )}
+                </div>
+              </>
+            )}
+          </>
+        )}
+      </div>
     </div>
   )
 }

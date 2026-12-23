@@ -26,11 +26,11 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Toque em uma peça e depois no destino. Para trocar duas peças, mova uma sobre a outra. Capital de R$ 300, juros simples de 2% ao mês por três meses completos. Não há taxas extras.",
+              "rever": "Uma simulação calcula juros simples sobre R$ 300 por três meses. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Registre os juros e o valor final separadamente.",
+                "prompt": "Coloque os juros de um mês, os de três meses e o valor final.",
                 "hints": [
                   "Comece por 1% de R$ 300. Depois pense em quanto entra em cada um dos meses.",
                   "Observe a base da taxa e a unidade do prazo."
@@ -38,7 +38,7 @@
                 "config": {
                   "mechanic": "aula_ct_financas",
                   "cena": 9,
-                  "depois": "Por que o acréscimo mensal é constante?",
+                  "depois": "Por que cada mês soma o mesmo valor?",
                   "titulo": "Taxa por mês",
                   "consulta": "Capital de R$ 300, juros simples de 2% ao mês por três meses completos. Não há taxas extras.",
                   "painel": {
@@ -75,11 +75,11 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Toque em uma peça e depois no destino. Para trocar duas peças, mova uma sobre a outra. Duas simulações partem de R$ 200 a 10% por período durante dois períodos. Uma usa juros simples e outra capitaliza os juros.",
+              "rever": "Duas simulações começam com R$ 200: uma com juros simples, outra juntando os juros ao saldo. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Compare os dois caminhos.",
+                "prompt": "Ligue cada saldo ao momento e ao caminho dele.",
                 "hints": [
                   "Em cada caminho, ache a base do segundo período antes de somar.",
                   "Subtraia os dois acréscimos do segundo período."
@@ -105,7 +105,7 @@
                     "Opção 1. De um novo depósito. Opção 2. De uma mudança da taxa. Opção 3. De 10% sobre os R$ 20 de juros anteriores."
                   ],
                   "previsao": {
-                    "pergunta": "Qual diferença aparece no fim?",
+                    "pergunta": "Qual é a diferença entre os dois no fim?",
                     "opcoes": ["R$ 20", "R$ 2", "Nenhuma"]
                   }
                 },

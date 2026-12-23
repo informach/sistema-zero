@@ -26,11 +26,11 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. A equipe L precisa gravar hoje e perdeu o único cabo. M tem cabo e quer outra cor. Uma loja mostra um contador de dois minutos para o fim da oferta.",
+              "rever": "Duas equipes veem o mesmo anúncio com contador. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Relacione cada fato ao seu papel.",
+                "prompt": "Ligue cada fato ao papel dele na decisão.",
                 "hints": [
                   "Pergunte de cada fato: o que acontece com a gravação de hoje se ele não for atendido?",
                   "Com o cabo emprestado, o que ainda impede a gravação de hoje?",
@@ -39,7 +39,7 @@
                 "config": {
                   "mechanic": "aula_ct_financas",
                   "cena": 3,
-                  "depois": "O que mudou?",
+                  "depois": "O que o empréstimo mudou na decisão?",
                   "titulo": "Um anúncio, duas equipes",
                   "consulta": "A equipe L precisa gravar hoje e perdeu o único cabo. M tem cabo e quer outra cor. Uma loja mostra um contador de dois minutos para o fim da oferta.",
                   "painel": {
@@ -82,13 +82,13 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Marque para incluir e desmarque para retirar. O caixa abre abril com R$ 80. Entram R$ 260 em bilhetes e R$ 90 de apoio. Saem R$ 210 de locação e R$ 100 de transporte. Uma promessa de R$ 50 ainda não foi paga.",
+              "rever": "O festival fecha o caixa de abril. Toque num lançamento para incluir. Toque de novo para tirar.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Reconstrua o fechamento de caixa.",
+                "prompt": "Monte o caixa do fim de abril.",
                 "hints": [
-                  "Confira de cada linha: o dinheiro já entrou ou saiu do caixa?",
+                  "Pergunte de cada linha: o dinheiro já entrou ou saiu do caixa?",
                   "Sem o apoio, refaça o resultado de abril. O saldo final usa só ele?",
                   "Compare as duas contas: o que abril gerou e o que havia no caixa no fim."
                 ],
@@ -130,7 +130,7 @@
                   "previsao": 2,
                   "revisao": 1,
                   "variacao": "Teste a mudança. Sem o apoio, refaça o resultado de abril. O saldo final usa só ele?",
-                  "ajuste": "Confira o quadro. Confira de cada linha: o dinheiro já entrou ou saiu do caixa?",
+                  "ajuste": "Confira o quadro. Pergunte de cada linha: o dinheiro já entrou ou saiu do caixa?",
                   "tente": "Compare as duas contas: o que abril gerou e o que havia no caixa no fim.",
                   "explanation": "O primeiro fechamento dá R$ 120. Sem o apoio, o movimento mensal é de menos R$ 50. Ainda restam R$ 30 dos R$ 80 iniciais."
                 }

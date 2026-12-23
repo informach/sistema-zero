@@ -26,13 +26,13 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Toque numa ficha para mudar de lado. Toque de novo para devolver. 50% é metade. Duas partes iguais formam o todo.",
+              "rever": "Na gincana, cada equipe recebeu a mesma quantidade de fichas. Toque numa ficha para mudar de lado.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Divida as oito fichas em duas partes iguais.",
+                "prompt": "Divida as fichas em duas partes iguais.",
                 "hints": [
-                  "Deixe o mesmo número em cada lado.",
+                  "Uma para a azul, uma para a verde, e de novo.",
                   "Cada grupo precisa crescer igual."
                 ],
                 "config": {
@@ -58,7 +58,7 @@
                   "inicio": [4],
                   "fim": 2,
                   "ajuste": "Compare as quantidades. Mova uma do grupo maior para o menor.",
-                  "tente": "Os dois lados tinham quatro. Aumente os dois do mesmo jeito.",
+                  "tente": "Os dois lados estavam iguais. As fichas novas também precisam ser repartidas.",
                   "explanation": "Agora são cinco em cada lado. Metade de oito é quatro e metade de dez é cinco."
                 }
               }
@@ -66,19 +66,19 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Toque numa ficha para mudar de lado. Toque de novo para devolver. Antes eram 10 fichas. Na oferta, o brinquedo custa 8.",
+              "rever": "Dedé separou o que paga do que a loja tirou: são dois grupos diferentes. Toque numa ficha para mudar de lado.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Tire do preço só o que a loja descontou.",
+                "prompt": "Passe para o desconto só o que a loja tirou.",
                 "hints": [
-                  "Pare quando o preço a pagar mostrar oito.",
+                  "Compare o preço a pagar com o preço da oferta.",
                   "Divida o preço antigo em dois grupos iguais."
                 ],
                 "config": {
                   "mechanic": "aula_exp_financas",
                   "cena": 8,
-                  "depois": "Se o desconto fosse metade das dez, quanto você pagaria?",
+                  "depois": "E com metade de desconto sobre as dez, quanto Dedé pagaria?",
                   "leituras": [
                     "Antes eram 10 fichas. Na oferta, o brinquedo custa 8. De um lado, Preço a pagar. Do outro, Desconto.",
                     "5 fichas ou 2 fichas ou 8 fichas."
@@ -98,7 +98,7 @@
                   "inicio": [2],
                   "fim": 0,
                   "ajuste": "Oito é o preço novo. Mova só a diferença para o desconto.",
-                  "tente": "Duas saíram na primeira oferta. Agora sai metade de dez.",
+                  "tente": "Agora o desconto é outro. Reparta as dez em dois grupos iguais.",
                   "explanation": "Na oferta, saem duas e você paga oito. Com metade de desconto, saem cinco e você paga cinco."
                 }
               }

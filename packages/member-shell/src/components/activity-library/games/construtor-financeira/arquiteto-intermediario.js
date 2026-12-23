@@ -2995,7 +2995,8 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     $('library').scrollTop = 0
   }
   $('library').addEventListener('close', () => {
-    if ($('library').open) return
+    // Fechou porque o jogo saiu da tela (destroy): não há mais quadro para atualizar.
+    if (!$('library') || $('library').open) return
     silence()
     proof?.finishRI()
     $('library').removeAttribute('aria-label')

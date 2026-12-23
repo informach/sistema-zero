@@ -1,5 +1,26 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## O Faça você de Educação financeira, Explorador ao Realizador (22/12/2026)
+
+- `explorador/aula-ct-financas.tsx` (Construtor ao Realizador): duas caixas, `.ct-dados` (consulta e
+  quadro) e `.ct-passo` (exemplo resolvido, calculadora, previsão, registro, peças soltas, pergunta e
+  botões; as peças ficam embaixo dos espaços na tela estreita, como um banco de palavras). A
+  nova condição (`novaCondicao`) fica no passo enquanto se calcula e, resolvida, desce para os dados
+  quando o quadro conferido tem até três linhas (`revisaoNosDados`). Com 900 px ou mais viram duas colunas (`construtor-aula-financas.css`); na tela estreita são
+  `display: contents`. Três ou mais espaços de ligar ficam dois por linha.
+- "Ver como": as peças de treino (`TREINO_EXTRATO`, `TREINO_LIGAR`, `TREINO_ETAPAS`) entram também no
+  extrato, que antes incluía o primeiro lançamento do caso e mostrava o total dele. A fala de cada passo
+  diz o que a cena mostra (`falaDoExemplo`). O mesmo no `aula-exp-financas.tsx` (Explorador).
+- A previsão mostra a própria pergunta junto das opções (`.ct-hipotese strong`; o Ouvir lê pergunta e
+  opções). O "Ver exemplo resolvido" do Realizador (`recursos`) só aparece depois dela: no teste fica
+  no passo, no cálculo vai para os dados e na explicação final sai.
+- Jogos das bibliotecas (`construtor-financeira/`): no "Ver cálculo", tabela com 9 linhas ou mais fica
+  compacta, e a "Como o saldo cresce?" põe gráfico e observação ao lado da tabela (`.cresce`,
+  `investigacoes.js`). O `close` do `#library` em `arquiteto.js` e `arquiteto-intermediario.js` ignora o
+  fechamento depois do `destroy`.
+- Testes: `tests/aulas-financeiras.test.ts` (fixture `aulas-financeiras-dom.fixture.tsx`). Tela:
+  `/faca-voce?manifesto=<faixa>/educacao-financeira/<n>` do `serve.ts` do community-kids.
+
 ## O Faça você da Computação, Explorador ao Realizador, no tablet deitado (22/12/2026)
 
 Régua: `docs/aulas-interativas/REVISAO-DAS-EXPERIENCIAS.md`. Cada faixa tem o seu componente em

@@ -26,14 +26,14 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Toque num cartão e depois no grupo dele. Para mudar, escolha o cartão de novo. Prefixada fixa a taxa. Pós-fixada segue um índice. Híbrida junta os dois.",
+              "rever": "Debinha abriu três envelopes: cadeado, ponteiro ou os dois juntos. Toque num cartão e depois no grupo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Use a legenda para ligar cada cartão à sua regra.",
+                "prompt": "Leve cada cartão para a sua regra.",
                 "hints": [
                   "Ache primeiro o cartão que combina duas partes.",
-                  "Considere o que acontece se alguém não pagar."
+                  "Pense em quem pegou emprestado."
                 ],
                 "config": {
                   "mechanic": "aula_exp_financas",
@@ -57,7 +57,7 @@
                   "cena": 17,
                   "inicio": [1, 2, 0],
                   "fim": 1,
-                  "ajuste": "Procure a taxa já definida, a que acompanha uma referência e a que junta as duas.",
+                  "ajuste": "Compare cada cartão com a legenda: número preso, número que muda ou os dois.",
                   "tente": "A regra explica o cálculo. Ainda precisamos olhar quem vai pagar e quando.",
                   "explanation": "Mesmo com a regra combinada, há riscos. Quem deve pode não pagar."
                 }
@@ -66,22 +66,25 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Toque num cartão e depois no grupo dele. Para mudar, escolha o cartão de novo. Consulte aqui. IPCA e IGP-M acompanham preços. Selic e CDI são referências de juros.",
+              "rever": "Uns cartões acompanham preços, como uma cesta. Outros acompanham juros, como um ponteiro. Toque num cartão e depois no grupo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Monte dois grupos com a ajuda do quadro.",
-                "hints": ["Comece pelos dois nomes ligados aos preços.", "Veja onde ficou o IPCA."],
+                "prompt": "Separe os cartões em preços e juros.",
+                "hints": [
+                  "Comece pelos dois nomes ligados aos preços.",
+                  "A cesta fala de preços. Olhe esse grupo."
+                ],
                 "config": {
                   "mechanic": "aula_exp_financas",
                   "cena": 18,
                   "depois": "Para acompanhar o preço de uma cesta, qual ajuda?",
                   "leituras": [
-                    "Consulte aqui. IPCA e IGP-M acompanham preços. Selic e CDI são referências de juros. Cartões. CDI, IPCA, IGP-M, Selic. Grupos. Preços, Juros.",
+                    "IPCA e IGP-M acompanham preços. Selic e CDI são referências de juros. Cartões. CDI, IPCA, IGP-M, Selic. Grupos. Preços, Juros.",
                     "IPCA ou CDI."
                   ],
                   "figura": "graph",
-                  "consulta": "Consulte aqui. IPCA e IGP-M acompanham preços. Selic e CDI são referências de juros.",
+                  "consulta": "IPCA e IGP-M acompanham preços. Selic e CDI são referências de juros.",
                   "painel": {
                     "tipo": "pares",
                     "itens": ["CDI", "IPCA", "IGP-M", "Selic"],
@@ -95,7 +98,7 @@
                   "inicio": [1, 0, 0, 1],
                   "fim": 0,
                   "ajuste": "Use a legenda acima. Cada grupo fica com dois cartões.",
-                  "tente": "O CDI ficou no grupo dos juros. Veja o outro grupo.",
+                  "tente": "Volte aos grupos: qual deles fala de preços?",
                   "explanation": "O IPCA acompanha uma cesta de produtos e serviços. Ele ajuda a medir a inflação."
                 }
               }

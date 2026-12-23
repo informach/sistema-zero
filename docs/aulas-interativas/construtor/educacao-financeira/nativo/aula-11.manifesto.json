@@ -26,19 +26,19 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. CDB é dívida bancária. RDC é depósito em cooperativa de crédito. Debênture é dívida de uma empresa.",
+              "rever": "Helena seguiu a seta: quem ficou com o dinheiro e prometeu devolver? Toque numa peça e depois no espaço.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Encontre os três papéis de dívida. Deixe a participação de fora.",
+                "prompt": "Ligue cada papel de dívida a quem recebe o dinheiro.",
                 "hints": [
                   "Qual cartão representa ser dono de uma parte?",
-                  "Quem empresta é credor. Quem tem uma parte é sócio."
+                  "Pense no papel da pessoa antes e depois da troca."
                 ],
                 "config": {
                   "mechanic": "aula_ct_financas",
                   "cena": 21,
-                  "depois": "Qual mudança ocorre ao trocar uma debênture por uma ação da empresa?",
+                  "depois": "Se a pessoa trocar a debênture por uma ação, como muda o papel dela?",
                   "titulo": "Mapa dos emissores",
                   "consulta": "CDB é dívida bancária. RDC é depósito em cooperativa de crédito. Debênture é dívida de uma empresa.",
                   "painel": {
@@ -57,7 +57,7 @@
                   "cena": 21,
                   "inicio": [[2, 1, 3]],
                   "fim": 0,
-                  "ajuste": "Uma ação fica de fora. Verifique os três emissores no quadro.",
+                  "ajuste": "Um dos cartões não é dívida. Confira os três emissores na consulta.",
                   "tente": "A debênture começa com um empréstimo. A ação representa participação.",
                   "explanation": "Quem tinha a dívida a receber era credor. Ao adquirir uma ação passa a participar da empresa."
                 }
@@ -66,21 +66,21 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Toque em um lançamento para incluí-lo na conta. Toque de novo para retirar. Exemplo simplificado. CDB e RDB elegíveis do mesmo conglomerado são somados. A ação fica fora da garantia. Valores em reais.",
+              "rever": "O FGC é um escudo com limite, que vale por pessoa em cada grupo de bancos. Toque num lançamento para incluir ou retirar.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Some apenas os depósitos elegíveis do primeiro grupo.",
+                "prompt": "Some só o que o escudo do primeiro grupo cobre.",
                 "hints": [
-                  "Confira ao mesmo tempo o tipo e o grupo.",
+                  "Confira o tipo e o grupo de cada linha.",
                   "Observe o grupo de cada depósito."
                 ],
                 "config": {
                   "mechanic": "aula_ct_financas",
                   "cena": 22,
-                  "depois": "Trocar o nome do produto dentro do mesmo grupo cria outro limite ordinário do FGC?",
+                  "depois": "No mesmo grupo, um produto com outro nome ganha outro escudo?",
                   "titulo": "Conferência de cobertura",
-                  "consulta": "Exemplo simplificado. CDB e RDB elegíveis do mesmo conglomerado são somados. A ação fica fora da garantia. Valores em reais.",
+                  "consulta": "Exemplo simplificado. CDB e RDB do mesmo grupo de bancos contam juntos. A ação fica fora do escudo. Valores em reais.",
                   "painel": {
                     "tipo": "extrato",
                     "base": 0,
@@ -92,7 +92,7 @@
                     "Não, é preciso somar os valores elegíveis"
                   ],
                   "leituras": [
-                    "Exemplo simplificado. CDB e RDB elegíveis do mesmo conglomerado são somados. A ação fica fora da garantia. Valores em reais. Começo com 0 reais. CDB do grupo, mais 120 reais. Ação, mais 50 reais. RDB do grupo, mais 80 reais. CDB de outro grupo, mais 60 reais.",
+                    "Exemplo simplificado. CDB e RDB do mesmo grupo de bancos contam juntos. A ação fica fora do escudo. Valores em reais. Começo com 0 reais. CDB do grupo, mais 120 reais. Ação, mais 50 reais. RDB do grupo, mais 80 reais. CDB de outro grupo, mais 60 reais.",
                     "Sim, cada nome tem um limite ou Não, é preciso somar os valores elegíveis."
                   ]
                 },
@@ -101,9 +101,9 @@
                   "cena": 22,
                   "inicio": [[0, 2]],
                   "fim": 1,
-                  "ajuste": "O CDB de outro grupo fica em outra conta. A ação não entra na soma.",
+                  "ajuste": "Uma linha é de outro grupo, e outra não é depósito.",
                   "tente": "A regra considera o conjunto elegível da mesma pessoa naquele grupo.",
-                  "explanation": "Os duzentos reais são examinados juntos. Limites e condições precisam ser conferidos. O FGCoop tem regras próprias."
+                  "explanation": "Os duzentos reais são examinados juntos. Limites e condições precisam ser conferidos."
                 }
               }
             }

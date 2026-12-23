@@ -26,11 +26,11 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Marque para incluir e desmarque para retirar. Uma ação foi comprada por R$ 120 e vendida por R$ 114. Pagou R$ 9 de dividendos. A cotação máxima foi R$ 131. Há R$ 2 de custos totais. Ignore impostos.",
+              "rever": "Alguém comprou e vendeu uma ação, recebeu dividendos e pagou custos. Toque num lançamento para incluir. Toque de novo para tirar.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Registre somente fluxos realizados.",
+                "prompt": "Marque só o dinheiro que de fato saiu e voltou.",
                 "hints": [
                   "Pense no dinheiro que saiu e no que voltou de verdade para quem comprou.",
                   "Só os dividendos mudaram. Refaça o caixa com o valor novo.",
@@ -83,11 +83,11 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Uma carteira fictícia começa com R$ 300 em A e R$ 100 em B. A sobe 10% e B cai 20%. Sem outras mudanças.",
+              "rever": "Uma carteira com duas ações muda de valor: uma sobe e a outra cai. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Calcule em reais antes de juntar as taxas.",
+                "prompt": "Ligue a variação de A, a de B e o total final.",
                 "hints": [
                   "Use o valor inicial de cada posição como base.",
                   "Com R$ 200 em cada uma, quanto cada posição ganha ou perde em reais?",

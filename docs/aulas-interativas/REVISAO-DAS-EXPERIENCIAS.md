@@ -55,3 +55,17 @@ medida da idade (Guia de Perfis).
   Construtor ao Realizador (recusa a partir do primeiro passo do plano, ou a marca `avancou`).
 - **Prévia:** `bun e2e-scenes/fixtures/serve.ts` em `packages/community-kids` e
   `/faca-voce?manifesto=<faixa>/<curso>/<n>&momento=2` (ver `packages/community-kids/CLAUDE.md`).
+
+## Educação financeira do Explorador ao Realizador (22/12/2026)
+
+- **Textos:** os 162 casos do Faça você (`roteiros/faca-voce.json` de cada faixa) foram revistos. Pedido com uma
+  ação; dicas, ajuste, variação e tente dizem o que observar; o Rever é um resumo curto mais o gesto; respostas
+  sem a que denuncia a certa. O que mudou em cada faixa está no `REVIEW.md` dela.
+- **Ver como:** usa peças e valores de treino em todos os quadros (antes o extrato incluía o primeiro lançamento
+  do caso) e diz, a cada passo, o que a cena mostra.
+- **Previsão:** a pergunta fica junto das opções; o exemplo resolvido do Realizador só abre depois da previsão.
+- **Tablet deitado:** dados e quadro numa coluna, o passo da vez na outra. No 1024 × 768, o maior quadro do
+  Realizador caiu de 934 px para cerca de 630 px.
+- **Cena 27 do Visionário e do Realizador:** os custos passaram a sair da conta (valor negativo, seta de saída) e o
+  desconto falso a entrar; antes o custo aparecia como entrada.
+- **Jogos das bibliotecas:** o "Ver cálculo" com tabela longa cabe sem rolar no 1024 × 768.

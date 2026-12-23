@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. Para expor hoje, falta cartolina. Há lápis suficientes. O anúncio da loja termina em uma hora.",
+              "rever": "Dedé separou o que a turma já tem, o que falta hoje e o que só cria pressa. Toque numa peça e depois no espaço.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -38,7 +38,7 @@
                 "config": {
                   "mechanic": "aula_ct_financas",
                   "cena": 3,
-                  "depois": "A escola doou a cartolina. O que fazer antes de usar o dinheiro separado?",
+                  "depois": "A escola doou a cartolina. O que fazer antes de gastar?",
                   "titulo": "A feira da escola",
                   "consulta": "Para expor hoje, falta cartolina. Há lápis suficientes. O anúncio da loja termina em uma hora.",
                   "painel": {
@@ -57,7 +57,7 @@
                   "cena": 3,
                   "inicio": [[1, 2, 0]],
                   "fim": 0,
-                  "ajuste": "Confira o que falta para a exposição. A contagem do tempo pertence à propaganda.",
+                  "ajuste": "Releia o quadro: o que falta, o que a turma já tem e o que vem do anúncio?",
                   "tente": "Verifique o material disponível antes de escolher outra compra.",
                   "explanation": "O plano mudou porque chegou o material necessário. O fim da promoção não cria uma necessidade."
                 }
@@ -66,7 +66,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Toque em um lançamento para incluí-lo na conta. Toque de novo para retirar. Entraram R$ 80. A equipe pagou materiais e transporte. O lanche é da próxima semana.",
+              "rever": "Debinha anotou o que entrou e o que saiu. O passeio ainda não pago ficou só no plano. Toque num lançamento para incluir ou retirar.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -78,7 +78,7 @@
                 "config": {
                   "mechanic": "aula_ct_financas",
                   "cena": 4,
-                  "depois": "O transporte ficou R$ 4 mais barato. Qual saldo substitui o anterior?",
+                  "depois": "O transporte ficou R$ 4 mais barato. Qual é o saldo agora?",
                   "titulo": "Caixa da semana",
                   "consulta": "Entraram R$ 80. A equipe pagou materiais e transporte. O lanche é da próxima semana.",
                   "painel": {
@@ -98,8 +98,8 @@
                   "cena": 4,
                   "inicio": [[0, 2]],
                   "fim": 1,
-                  "ajuste": "O lanche pertence à próxima semana. Verifique as duas saídas pagas.",
-                  "tente": "O saldo era vinte e quatro. O desconto devolve quatro ao caixa.",
+                  "ajuste": "Pergunte de cada despesa: já foi paga nesta semana?",
+                  "tente": "Um gasto menor deixa mais dinheiro no caixa. Parta do saldo que você montou.",
                   "explanation": "As despesas caíram de cinquenta e seis para cinquenta e dois reais. O saldo passou de vinte e quatro para vinte e oito."
                 }
               }

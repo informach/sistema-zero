@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Uma carteira fictícia tem R$ 500 em CDB, R$ 300 em RDC e R$ 200 em debêntures. A mesma plataforma distribui os três produtos.",
+              "rever": "Carteira com CDB, RDC e debêntures, todos na mesma plataforma. Toque numa peça e depois no espaço dela.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -74,8 +74,8 @@
                   "fim": 1,
                   "previsao": 0,
                   "revisao": 4200,
-                  "variacao": "Confira a conta. Depois da troca, quanto fica no RDC? E o total da carteira, mudou?",
-                  "ajuste": "Confira o quadro. O canal de compra pode ser o mesmo. Identifique quem deve pagar cada título.",
+                  "variacao": "Teste a sua participação: aplique-a ao total da carteira. Dá o valor que ficou no RDC depois da troca?",
+                  "ajuste": "Leia os três destinos: banco, cooperativa e empresa. Que tipo de instituição emite cada título?",
                   "tente": "Distinga título de dívida de participação societária.",
                   "explanation": "O CDB começa com R$ 500 dos R$ 1.000. Depois da troca, o RDC soma R$ 420, ou 42%. O emissor da debênture continua devendo conforme o contrato."
                 }
@@ -84,7 +84,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Em milhares de reais, uma pessoa tem CDB de 160 e RDB de 130 no grupo A, e CDB de 180 no B. Valores com juros, elegíveis ao FGC. Use limite de 250 por grupo e teto global livre.",
+              "rever": "Valores em milhares: no grupo A, um CDB e um RDB; no grupo B, um CDB. Limite de 250 por grupo. Toque numa peça e depois no espaço dela.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -136,8 +136,8 @@
                   "fim": 2,
                   "previsao": 1,
                   "revisao": 17000,
-                  "variacao": "Confira a conta. Quanto os limites dos grupos cobririam? E quanto o teto restante permite?",
-                  "ajuste": "Confira o quadro. Em cada grupo, some os valores antes de comparar com o limite.",
+                  "variacao": "Teste o seu valor: some-o ao teto restante. Deve dar o total das três aplicações.",
+                  "ajuste": "O que fica dentro dos limites mais o excedente precisa dar o total aplicado. O seu quadro fecha assim?",
                   "tente": "Verifique o histórico de pagamentos da garantia dentro da janela considerada.",
                   "explanation": "A soma inicial dos limites aplicáveis é de R$ 430 mil e sobram R$ 40 mil. Com apenas R$ 300 mil de teto restante, R$ 170 mil ficam de fora. As regras do FGCoop são próprias."
                 }

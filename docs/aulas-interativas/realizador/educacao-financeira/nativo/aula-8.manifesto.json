@@ -26,11 +26,11 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Marque para incluir e desmarque para retirar. O projeto começa com R$ 640. Ao fechar o mês, recebe R$ 32 de rendimento e paga R$ 8 em custos. Só depois há aporte de R$ 120 e saque de R$ 40.",
+              "rever": "Projeto com R$ 640. No fechamento, rendimento e custos; depois, aporte e saque. Toque para incluir ou retirar cada valor.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Selecione os movimentos realizados, inclusive os posteriores ao rendimento.",
+                "prompt": "Marque só os movimentos que já aconteceram.",
                 "hints": [
                   "Confira de cada linha: o dinheiro já entrou ou saiu? Quem o movimentou, a aplicação ou a pessoa?",
                   "Só o custo mudou. Quanto a aplicação ganhou agora, e sobre qual saldo?",
@@ -75,8 +75,8 @@
                   "fim": 1,
                   "previsao": 1,
                   "revisao": 438,
-                  "variacao": "Confira a conta. Só o custo mudou. Quanto a aplicação ganhou agora, e sobre qual saldo?",
-                  "ajuste": "Confira o quadro. Confira de cada linha: o dinheiro já entrou ou saiu? Quem o movimentou, a aplicação ou a pessoa?",
+                  "variacao": "Teste a sua taxa: aplique-a aos R$ 640 e veja se dá o rendimento menos os custos novos.",
+                  "ajuste": "O resultado do quadro deve ser o saldo do fim do mês. Confira se cada linha marcada mexeu de fato no dinheiro.",
                   "tente": "Compare os créditos e débitos do titular com os ganhos da aplicação.",
                   "explanation": "O saldo foi a R$ 744. Dos R$ 104 de aumento, R$ 80 vieram do titular e R$ 24 do resultado líquido. Com custos de R$ 4, o ganho é R$ 28 e a taxa é 4,375%, arredondada para 4,38%."
                 }
@@ -85,7 +85,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Uma despesa de R$ 760 vence no dia 9. A libera R$ 765 no dia 8. B libera R$ 815 no dia 12. C pode ser vendida no mercado por cerca de R$ 800, com preço variável.",
+              "rever": "Despesa de R$ 760 no dia 9, com três opções: A, B e C, que depende do preço de mercado. Toque numa peça e depois no espaço dela.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -133,8 +133,8 @@
                   "fim": 0,
                   "previsao": 2,
                   "revisao": 400,
-                  "variacao": "Confira a conta. Quanto o valor de C pode cair e ainda pagar a tarifa e a conta? Compare com o preço de hoje.",
-                  "ajuste": "Confira o quadro. Separe a capacidade do emissor, o preço de negociação e o tempo de acesso.",
+                  "variacao": "Teste a sua queda: aplique-a aos R$ 800 e tire a tarifa. O que sobra ainda paga a despesa?",
+                  "ajuste": "Leia o nome de cada risco antes de escolher a peça. O obstáculo descreve aquilo que o nome diz?",
                   "tente": "Releia as hipóteses do cálculo: o que ele supôs sobre a data?",
                   "explanation": "A chega antes do vencimento e B depois. Para C, o mínimo bruto é R$ 768, uma queda de R$ 32 ou 4%. Vender e ter o dinheiro liberado podem ocorrer em dias diferentes."
                 }

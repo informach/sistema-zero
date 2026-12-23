@@ -26,13 +26,13 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Toque em uma peça e depois no destino. Para trocar duas peças, mova uma sobre a outra. Boletim fictício do ano. A meta da Selic mudou de 9% para 11% ao ano. A taxa DI acumulou 10% e o IPCA, 4%. A taxa DI é uma referência ligada ao CDI.",
+              "rever": "Um boletim traz três números da economia do ano. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Associe o dado à medida correta.",
+                "prompt": "Ligue cada número ao que ele mede.",
                 "hints": [
-                  "Use a diferença entre as duas metas. Separe taxa DI e índice de preços.",
+                  "Para a variação, compare a meta de antes com a de depois. A inflação tem um índice próprio.",
                   "O Copom decide a meta da Selic. Procure o que o boletim não informa."
                 ],
                 "config": {
@@ -70,7 +70,7 @@
                   "inicio": [[2, 3, 0]],
                   "fim": 2,
                   "previsao": 0,
-                  "ajuste": "Revise o registro. Use a diferença entre as duas metas. Separe taxa DI e índice de preços.",
+                  "ajuste": "Revise o registro. Para a variação, compare a meta de antes com a de depois. A inflação tem um índice próprio.",
                   "tente": "Teste a explicação. O Copom decide a meta da Selic. Procure o que o boletim não informa.",
                   "explanation": "A diferença é de dois pontos percentuais. O Copom não determina o preço de cada mercadoria nem a taxa de um contrato individual."
                 }
@@ -79,11 +79,11 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Marque um lançamento para incluí-lo. Marque de novo para retirar. Uma cidade produz farinha de R$ 60 usada em pães de R$ 150 vendidos às famílias. Há R$ 90 de consertos novos e uma revenda de celular usado por R$ 80, sem comissão.",
+              "rever": "Uma cidade soma o que produziu no ano. Toque num lançamento para incluir. Toque de novo para tirar.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Monte o total de bens e serviços finais novos.",
+                "prompt": "Monte o total do que a cidade produziu de novo.",
                 "hints": [
                   "Pergunte de cada linha: foi produzido agora? Já está dentro de outro produto?",
                   "Volte à pergunta: o que você precisaria saber sobre cada pessoa?"
@@ -91,7 +91,7 @@
                 "config": {
                   "mechanic": "aula_ct_financas",
                   "cena": 14,
-                  "depois": "Por que R$ 240 de produção não revelam o bem-estar de cada pessoa?",
+                  "depois": "Por que esse total não mostra como cada pessoa vive?",
                   "titulo": "O que entra no PIB?",
                   "consulta": "Uma cidade produz farinha de R$ 60 usada em pães de R$ 150 vendidos às famílias. Há R$ 90 de consertos novos e uma revenda de celular usado por R$ 80, sem comissão.",
                   "painel": {
@@ -110,7 +110,7 @@
                     "Opção 1. O total não mostra a distribuição da renda. Opção 2. Toda produção é dividida igualmente. Opção 3. Falta somar a farinha de novo."
                   ],
                   "previsao": {
-                    "pergunta": "Sem contar duas vezes a farinha, quanto a cidade produziu?",
+                    "pergunta": "Quanto a cidade produziu em bens e serviços novos?",
                     "opcoes": ["R$ 240", "R$ 300", "R$ 320"]
                   }
                 },

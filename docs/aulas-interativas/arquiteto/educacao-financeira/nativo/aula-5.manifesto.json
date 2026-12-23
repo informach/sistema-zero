@@ -26,11 +26,11 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Uma simulação aplica juros simples de 2% ao mês sobre R$ 500 por meio ano, sem custos.",
+              "rever": "Uma simulação aplica juros simples sobre R$ 500 por meio ano. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça taxa e prazo usarem a mesma unidade.",
+                "prompt": "Coloque o juro de um mês, os juros de meio ano e o montante.",
                 "hints": [
                   "Quantos meses cabem no prazo? Em juros simples, sobre qual valor cada mês é calculado?",
                   "Com a taxa por trimestre, em que unidade o prazo precisa ser contado?",
@@ -57,7 +57,7 @@
                     "Opção 1. O capital passou a R$ 520. Opção 2. O regime virou composto. Opção 3. Os R$ 10 entram duas vezes em vez de seis."
                   ],
                   "previsao": {
-                    "pergunta": "Quanto se acumula em juros?",
+                    "pergunta": "Quanto rende de juros em meio ano?",
                     "opcoes": ["R$ 10", "R$ 60", "R$ 560"]
                   },
                   "revisao": {
@@ -82,11 +82,11 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Compare R$ 400 a 10% por período durante dois períodos. Um plano usa juros simples e o outro, compostos. Sem custos ou aportes.",
+              "rever": "Dois planos aplicam R$ 400 a 10% por período, um com juros simples e outro com compostos. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Compare as duas bases no segundo período.",
+                "prompt": "Coloque o saldo de cada plano depois de cada período.",
                 "hints": [
                   "Em cada caminho, ache a base do segundo período antes de somar.",
                   "No terceiro período, qual é a base do plano composto?",
@@ -113,7 +113,7 @@
                     "Opção 1. Juros sobre os R$ 84 já acumulados. Opção 2. A taxa passou a 12,1%. Opção 3. Houve aporte de R$ 84."
                   ],
                   "previsao": {
-                    "pergunta": "Qual a diferença final?",
+                    "pergunta": "Qual é a diferença entre os dois planos no fim?",
                     "opcoes": ["R$ 4", "R$ 40", "Nenhuma"]
                   },
                   "revisao": {

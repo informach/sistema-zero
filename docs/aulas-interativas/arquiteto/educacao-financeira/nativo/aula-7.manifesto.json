@@ -26,11 +26,11 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Dados fictícios do mesmo ano. A meta Selic passa de 8% para 10% ao ano. A taxa DI ligada ao CDI acumula 9% e o IPCA, 4%.",
+              "rever": "Um boletim fictício traz a meta da Selic, a taxa DI e o IPCA do ano. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Ligue os números às medidas.",
+                "prompt": "Ligue cada número ao que ele mede.",
                 "hints": [
                   "Separe a meta definida pelo Copom dos dois dados acumulados.",
                   "A alta relativa compara a mudança com qual valor: o de antes ou o de depois?",
@@ -82,11 +82,11 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Marque para incluir e desmarque para retirar. Numa ilha, frutas de R$ 80 viram sucos vendidos por R$ 220. Consertos novos valem R$ 140. Há revenda de uma bicicleta usada por R$ 120, sem comissão.",
+              "rever": "Uma ilha soma o que produziu no período. Toque num lançamento para incluir. Toque de novo para tirar.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Conte cada bem ou serviço final novo uma vez.",
+                "prompt": "Monte o total do que a ilha produziu.",
                 "hints": [
                   "Pergunte de cada linha: foi produzido agora? Já está dentro de outro produto?",
                   "A bicicleta continua usada. O que a revenda produziu de novo neste período?",
@@ -114,7 +114,7 @@
                     "Opção 1. Sim, cada pessoa recebeu R$ 15. Opção 2. Não, falta saber como a renda se distribuiu. Opção 3. Sim, todos têm a mesma parcela do PIB."
                   ],
                   "previsao": {
-                    "pergunta": "Qual o valor final produzido?",
+                    "pergunta": "Quanto a ilha produziu de novo no período?",
                     "opcoes": ["R$ 440", "R$ 360", "R$ 480"]
                   },
                   "revisao": {

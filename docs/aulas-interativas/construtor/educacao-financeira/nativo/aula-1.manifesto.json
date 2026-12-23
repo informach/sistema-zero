@@ -35,11 +35,11 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Toque em um lançamento para incluí-lo na conta. Toque de novo para retirar. O grupo tem R$ 80. Precisa de papel e de um item para colorir. A reserva mínima é R$ 40.",
+              "rever": "A turma separou a reserva e juntou centavos com centavos, reais com reais. Toque num lançamento para incluir ou retirar.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Escolha papel e uma forma de colorir. Preserve a reserva.",
+                "prompt": "Escolha o papel e um item para colorir.",
                 "hints": [
                   "Compare o que sobra usando canetas ou giz.",
                   "Troco é a diferença entre o que se entrega e o que se paga."
@@ -47,7 +47,7 @@
                 "config": {
                   "mechanic": "aula_ct_financas",
                   "cena": 1,
-                  "depois": "Agora imagine o kit com canetas. Ele custa R$ 40. Quanto volta de uma nota de R$ 50?",
+                  "depois": "O kit com canetas custa R$ 40. Quanto volta de uma nota de R$ 50?",
                   "titulo": "Oficina de cartazes",
                   "consulta": "O grupo tem R$ 80. Precisa de papel e de um item para colorir. A reserva mínima é R$ 40.",
                   "painel": {
@@ -67,8 +67,8 @@
                   "cena": 1,
                   "inicio": [[0, 1], [0, 2]],
                   "fim": 1,
-                  "ajuste": "Confira se há papel, uma forma de colorir e pelo menos quarenta reais. Deixe os enfeites para depois.",
-                  "tente": "O troco sai dos cinquenta reais entregues ao caixa. Desconte só o preço do kit com canetas.",
+                  "ajuste": "Confira: papel, um item para colorir e a reserva inteira.",
+                  "tente": "Troco é o que volta. Compare a nota com o preço do kit.",
                   "explanation": "Os dois kits cabem no plano. O mais caro custa quarenta reais. De uma nota de cinquenta voltam dez."
                 }
               }
@@ -76,7 +76,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Toque em um lançamento para incluí-lo na conta. Toque de novo para retirar. Hoje entrou um depósito e saiu um Pix. Há um limite no cartão e uma conta agendada para amanhã.",
+              "rever": "A avó pagou com Pix, e o banco anotou a mudança. Na tela também apareceu o limite do cartão. Toque num lançamento para incluir ou retirar.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -88,7 +88,7 @@
                 "config": {
                   "mechanic": "aula_ct_financas",
                   "cena": 2,
-                  "depois": "Amanhã serão cobrados R$ 15. Sem outros movimentos, quanto vai sobrar?",
+                  "depois": "Amanhã sai a cobrança de R$ 15. Quanto vai sobrar?",
                   "titulo": "Conferência de Pix",
                   "consulta": "Hoje entrou um depósito e saiu um Pix. Há um limite no cartão e uma conta agendada para amanhã.",
                   "painel": {
@@ -108,8 +108,8 @@
                   "cena": 2,
                   "inicio": [[0, 2]],
                   "fim": 2,
-                  "ajuste": "O limite não entrou na conta. A cobrança agendada ainda não saiu.",
-                  "tente": "Retire quinze dos quarenta que ficaram após o Pix.",
+                  "ajuste": "Pergunte de cada linha: isso já mudou o dinheiro da conta hoje?",
+                  "tente": "Parta do saldo de hoje e tire só a cobrança de amanhã.",
                   "explanation": "O depósito e o Pix deixam quarenta reais. Quando a cobrança sai, ficam vinte e cinco. Crédito disponível não aumenta o saldo."
                 }
               }

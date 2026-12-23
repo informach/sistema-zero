@@ -26,11 +26,11 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Pessoa física, depósito único de R$ 800 na poupança em 10 de abril. Neste ciclo, use adicional de 0,5% ao mês e TR igual a zero. Aniversário em 10 de maio.",
+              "rever": "Um depósito na poupança completa o ciclo no aniversário. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Calcule o saldo mantendo todo o depósito até o crédito.",
+                "prompt": "Coloque a taxa em decimal, o rendimento e o saldo no aniversário.",
                 "hints": [
                   "Meio por cento é metade de 1%. Como fica isso em número decimal?",
                   "Compare o dia de retirada com o aniversário do depósito.",
@@ -82,11 +82,11 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Educa+ paga renda mensal por 5 anos e RendA+ por 20 anos. Neste modelo, ambas começam no mesmo mês e cada parcela vale R$ 200 em poder de compra constante.",
+              "rever": "Dois títulos públicos pagam renda por mês, por prazos diferentes. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Compare durações e some as parcelas do Educa+.",
+                "prompt": "Ligue os meses de cada plano e a soma do Educa+.",
                 "hints": [
                   "Quantos meses tem cada ano? Conte as parcelas de cada plano.",
                   "Com a parcela nova, refaça a soma do plano mais longo e compare.",

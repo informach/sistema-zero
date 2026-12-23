@@ -26,12 +26,15 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Avance no quadro. Compare as duas linhas antes de escolher. Notícia inventada. O Copom decide a meta da Selic, uma referência de juros.",
+              "rever": "Na notícia do jornal da Vila, o ponteiro da Selic andou. Depois, olhamos o pão. Avance uma coluna por vez.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra a notícia e compare as duas linhas.",
-                "hints": ["Verifique qual linha mudou de número.", "Consulte a notícia acima."],
+                "prompt": "Abra a notícia e veja o que mudou.",
+                "hints": [
+                  "Verifique qual linha mudou de número.",
+                  "Leia de novo a notícia no alto."
+                ],
                 "config": {
                   "mechanic": "aula_exp_financas",
                   "cena": 13,
@@ -63,7 +66,7 @@
                   "cena": 13,
                   "inicio": [1],
                   "fim": 0,
-                  "ajuste": "A etiqueta do pão continua marcando dois reais.",
+                  "ajuste": "Compare antes e depois em cada linha.",
                   "tente": "A padaria escolhe o preço do pão. Procure quem decide a meta.",
                   "explanation": "A meta subiu de dez para doze por cento. A padaria não precisa mudar o preço na mesma hora."
                 }
@@ -72,25 +75,25 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Toque num cartão e depois no grupo dele. Para mudar, escolha o cartão de novo. O PIB mede a produção final de bens e serviços de um lugar em um período.",
+              "rever": "Na Vila, Debinha e Dedé viram o que foi feito hoje e o que já existia ontem. Toque num cartão e depois no grupo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Separe a produção de hoje da revenda de um objeto.",
+                "prompt": "Separe o que foi feito hoje do que já existia.",
                 "hints": [
-                  "Um conserto também é um serviço produzido hoje.",
-                  "A produção total não mostra como a renda foi dividida."
+                  "Pergunte de cada cartão: isso foi feito hoje?",
+                  "O PIB é um número só, da Vila inteira."
                 ],
                 "config": {
                   "mechanic": "aula_exp_financas",
                   "cena": 14,
                   "depois": "Se o PIB cresceu, sabemos quanto cada família recebeu?",
                   "leituras": [
-                    "O PIB mede a produção final de bens e serviços de um lugar em um período. Cartões. Pão feito hoje, Bola usada revendida, Conserto de bicicleta. Grupos. Produção de hoje, Já existia.",
+                    "O PIB soma os produtos e os serviços feitos num lugar, num tempo. Cartões. Pão feito hoje, Bola usada revendida, Conserto de bicicleta. Grupos. Produção de hoje, Já existia.",
                     "Sim, todas ganharam igual ou Precisamos de outros dados."
                   ],
                   "figura": "village",
-                  "consulta": "O PIB mede a produção final de bens e serviços de um lugar em um período.",
+                  "consulta": "O PIB soma os produtos e os serviços feitos num lugar, num tempo.",
                   "painel": {
                     "tipo": "pares",
                     "itens": ["Pão feito hoje", "Bola usada revendida", "Conserto de bicicleta"],
@@ -103,7 +106,7 @@
                   "cena": 14,
                   "inicio": [0, 1, 0],
                   "fim": 1,
-                  "ajuste": "Olhe para a bola em si. Ela já estava pronta antes da revenda.",
+                  "ajuste": "Um dos cartões fala de algo que já estava pronto antes. Procure qual.",
                   "tente": "Pense em duas famílias que recebem valores diferentes.",
                   "explanation": "O pão novo e o conserto contam. O valor da bola usada já existia. O PIB sozinho não conta como vive cada família."
                 }

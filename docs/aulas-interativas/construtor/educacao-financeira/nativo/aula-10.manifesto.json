@@ -26,11 +26,11 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. Depósito único em 5 de março. O aniversário é 5 de abril. Uma retirada total antecipada encerra esse ciclo sem rendimento.",
+              "rever": "A avó guardou dinheiro na poupança, e uma linha ligou um dia cinco ao outro no calendário. Toque numa peça e depois no espaço.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Posicione as datas de dois caminhos possíveis.",
+                "prompt": "Coloque cada data no seu lugar.",
                 "hints": [
                   "Comece pelo dia em que o dinheiro entrou.",
                   "Separe poder retirar de já ter recebido rendimento."
@@ -40,7 +40,7 @@
                   "cena": 19,
                   "depois": "Quem retirou tudo em 20 de março recebeu o quê?",
                   "titulo": "Calendário da poupança",
-                  "consulta": "Depósito único em 5 de março. O aniversário é 5 de abril. Uma retirada total antecipada encerra esse ciclo sem rendimento.",
+                  "consulta": "Depósito único em 5 de março. O aniversário é 5 de abril. O dinheiro pode sair antes, em qualquer dia.",
                   "painel": {
                     "tipo": "etapas",
                     "alvos": [
@@ -52,7 +52,7 @@
                   },
                   "respostas": ["Depósito e juros do mês", "Só o valor depositado"],
                   "leituras": [
-                    "Depósito único em 5 de março. O aniversário é 5 de abril. Uma retirada total antecipada encerra esse ciclo sem rendimento. Espaços. Depósito, Retirada antecipada possível, Aniversário se mantiver. Peças. 5 de abril, 5 de março, 20 de março.",
+                    "Depósito único em 5 de março. O aniversário é 5 de abril. O dinheiro pode sair antes, em qualquer dia. Espaços. Depósito, Retirada antecipada possível, Aniversário se mantiver. Peças. 5 de abril, 5 de março, 20 de março.",
                     "Depósito e juros do mês ou Só o valor depositado."
                   ]
                 },
@@ -70,19 +70,19 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. Educa+ prevê renda por 5 anos. RendA+ prevê renda por 20 anos. Prefixado define a taxa no início.",
+              "rever": "A avó comprou um título pensando nos estudos, e o vizinho, numa renda. Toque numa peça e depois no espaço.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Ligue cada cartão à característica indicada.",
+                "prompt": "Ligue cada título à sua característica.",
                 "hints": [
                   "O prazo indica por quanto tempo os pagamentos serão feitos.",
-                  "Procure quem emite os títulos públicos federais."
+                  "Siga a seta do dinheiro, como no vídeo."
                 ],
                 "config": {
                   "mechanic": "aula_ct_financas",
                   "cena": 20,
-                  "depois": "Em todos os casos, quem recebe o empréstimo inicial?",
+                  "depois": "Nos três títulos, quem recebe o dinheiro emprestado?",
                   "titulo": "Tesouro Nacional",
                   "consulta": "Educa+ prevê renda por 5 anos. RendA+ prevê renda por 20 anos. Prefixado define a taxa no início.",
                   "painel": {
@@ -101,7 +101,7 @@
                   "cena": 20,
                   "inicio": [[2, 1, 0]],
                   "fim": 2,
-                  "ajuste": "O nome ligado aos estudos corresponde a cinco anos de pagamentos.",
+                  "ajuste": "Leia a consulta: quanto tempo dura cada título e qual tem a taxa definida?",
                   "tente": "A finalidade da renda não determina quem deve o dinheiro.",
                   "explanation": "O governo federal emite os títulos. Os planos de pagamento e os objetivos podem ser diferentes."
                 }

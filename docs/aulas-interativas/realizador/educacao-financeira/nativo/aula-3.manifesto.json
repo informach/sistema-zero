@@ -26,11 +26,11 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. São necessários 2 kg de café. A vende pacotes de 250 g a R$ 9 e cobra R$ 6 pela entrega do pedido. B vende pacotes de 500 g a R$ 19 com retirada gratuita.",
+              "rever": "São 2 kg de café. A vende pacotes de 250 g e cobra a entrega; B vende pacotes de 500 g com retirada. Toque numa peça e depois no espaço dela.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Compare exatamente 2 kg e inclua o frete uma vez.",
+                "prompt": "Monte o total de cada loja para os mesmos 2 kg.",
                 "hints": [
                   "Dois quilos equivalem a 2.000 g. Divida pelo peso de cada pacote.",
                   "Refaça B com o transporte e compare com o total de A, entrega incluída.",
@@ -74,8 +74,8 @@
                   "fim": 2,
                   "previsao": 1,
                   "revisao": 550,
-                  "variacao": "Confira a conta. Refaça B com o transporte e compare com o total de A, entrega incluída.",
-                  "ajuste": "Confira o quadro. Dois quilos equivalem a 2.000 g. Divida pelo peso de cada pacote.",
+                  "variacao": "Teste o seu valor: some-o ao total de A. Dá o total de B com o transporte?",
+                  "ajuste": "Confira as unidades: dois espaços pedem pacotes e dois pedem totais em reais.",
                   "tente": "O que mudou entre a primeira e a segunda comparação?",
                   "explanation": "A entrega leva A de R$ 72 para R$ 78. B custa R$ 76 antes do transporte e R$ 83,50 depois. A diferença final é de R$ 5,50 para a mesma quantidade."
                 }
@@ -84,7 +84,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Uma ferramenta custa R$ 930. Já há R$ 210 guardados e cabem seis depósitos mensais antes da compra. Sem juros, retiradas ou mudança de preço.",
+              "rever": "Ferramenta de R$ 930, com R$ 210 guardados e seis depósitos iguais antes da compra. Toque numa peça e depois no espaço dela.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -136,8 +136,8 @@
                   "fim": 0,
                   "previsao": 1,
                   "revisao": 16000,
-                  "variacao": "Confira a conta. Quanto já há depois de dois depósitos? Quantos depósitos ainda restam?",
-                  "ajuste": "Confira o quadro. Quanto falta para a meta? Em quantos depósitos?",
+                  "variacao": "Teste o seu valor: o saldo após dois depósitos, mais três vezes o seu número, chega a R$ 930?",
+                  "ajuste": "Os espaços dependem um do outro. Teste o depósito escolhido: seis vezes ele cobre a diferença inicial?",
                   "tente": "O novo plano depende de quê para dar certo?",
                   "explanation": "Seis aportes de R$ 110 dariam saldo de R$ 870. Depois de dois de R$ 120, faltam R$ 480. São três aportes de R$ 160 ou quatro de R$ 120, se for possível adiar."
                 }

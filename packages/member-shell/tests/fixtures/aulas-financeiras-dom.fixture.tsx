@@ -81,16 +81,21 @@ for (const faixa of [
         await act(async () => render())
         try {
           if (config.mechanic === 'aula_ct_financas' && solution.mechanic === 'aula_ct_financas') {
-            if (faixa === 'realizador') {
-              expect(el.querySelector('.ct-exemplo p')?.textContent).toBe(config.apoio!)
-              expect(el.querySelector('.ct-recursos details')?.hasAttribute('open')).toBe(false)
-            }
             if (config.previsao) {
               expect(el.querySelector('.ct-confirmar')).toBeNull()
+              // A pergunta fica junto das opções; o exemplo resolvido só abre depois da previsão.
+              expect(el.querySelector('.ct-hipotese strong')?.textContent).toBe(
+                config.previsao.pergunta,
+              )
+              expect(el.querySelector('.ct-exemplo') === null).toBe(true)
               await toque('.ct-hipotese button', Number(!solution.previsao))
               expect(el.querySelector('.ct-registro strong')?.textContent).toBe(
                 config.previsao?.opcoes[Number(!solution.previsao)],
               )
+            }
+            if (faixa === 'realizador') {
+              expect(el.querySelector('.ct-exemplo p')?.textContent).toBe(config.apoio!)
+              expect(el.querySelector('.ct-recursos details')?.hasAttribute('open')).toBe(false)
             }
             expect(el.querySelector('.ct-escolhas')).toBeNull()
             expect(el.querySelector<HTMLButtonElement>('.ct-confirmar')?.disabled).toBe(true)

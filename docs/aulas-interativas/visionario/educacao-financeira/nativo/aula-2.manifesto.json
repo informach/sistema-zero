@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Um microfone custa R$ 360 ou pode ser alugado por R$ 45 por sessão. Há seis sessões certas. Uma oferta termina hoje. Ignore revenda, manutenção e custo do dinheiro no tempo.",
+              "rever": "Microfone: R$ 360 para comprar ou R$ 45 por sessão no aluguel, com seis sessões certas. Toque numa peça e depois no espaço dela.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -52,13 +52,13 @@
                     ]
                   },
                   "respostas": [
-                    "A contagem regressiva garante o menor custo.",
-                    "Alugar libera verba e evita pagar por uso incerto.",
-                    "A compra é sempre um desperdício."
+                    "Comprar hoje, porque a oferta termina.",
+                    "Alugar, porque seis usos custam menos que a compra.",
+                    "Comprar, porque o microfone fica com o grupo."
                   ],
                   "leituras": [
                     "Um microfone custa R$ 360 ou pode ser alugado por R$ 45 por sessão. Há seis sessões certas. Uma oferta termina hoje. Ignore revenda, manutenção e custo do dinheiro no tempo. Destinos. Aluguel em 6 sessões, Diferença para a compra, Sessões para empate. Peças. 8, R$ 90, R$ 270, R$ 315.",
-                    "Opção 1. A contagem regressiva garante o menor custo. Opção 2. Alugar libera verba e evita pagar por uso incerto. Opção 3. A compra é sempre um desperdício."
+                    "Opção 1. Comprar hoje, porque a oferta termina. Opção 2. Alugar, porque seis usos custam menos que a compra. Opção 3. Comprar, porque o microfone fica com o grupo."
                   ],
                   "previsao": {
                     "pergunta": "Qual alternativa custa menos para seis sessões?",
@@ -77,8 +77,8 @@
                   "fim": 1,
                   "previsao": 1,
                   "revisao": 1000,
-                  "variacao": "Confira a conta. Some a manutenção à compra e compare sessão a sessão. A pergunta pede empate ou vantagem?",
-                  "ajuste": "Confira o quadro. Compare as duas opções para o mesmo número de sessões. A partir de quantas sessões a compra deixa de ser mais cara?",
+                  "variacao": "Teste o seu número de sessões: com ele, calcule as duas opções e veja qual sai mais barata.",
+                  "ajuste": "Leia o nome de cada espaço. Ele pede um custo, uma diferença ou um número de sessões?",
                   "tente": "O que o relógio do anúncio muda nos usos confirmados?",
                   "explanation": "Seis aluguéis custam R$ 270. Sem manutenção, oito empatam com a compra. Com manutenção, comprar custa R$ 405. Nove aluguéis empatam com esse valor. A compra só fica mais barata no décimo uso, sob as hipóteses dadas."
                 }
@@ -87,7 +87,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Caixa inicial de R$ 120. No dia 5 entram R$ 180. No dia 10 saem R$ 270. No dia 20 entram R$ 260. No dia 25 saem R$ 160.",
+              "rever": "Caixa de R$ 120 com entradas e saídas nos dias 5, 10, 20 e 25. Toque numa peça e depois no espaço dela.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -134,8 +134,8 @@
                   "fim": 1,
                   "previsao": 1,
                   "revisao": 15000,
-                  "variacao": "Confira a conta. Com a entrada atrasada, o que já entrou até o dia 10?",
-                  "ajuste": "Confira o quadro. O fechamento de uma linha abre a seguinte. Some entradas e retire saídas.",
+                  "variacao": "Teste o seu valor: somado ao que existe no dia 10, ele paga exatamente a saída desse dia?",
+                  "ajuste": "Leia o quadro na ordem dos dias. Algum saldo ficou com uma entrada ou saída de outra data?",
                   "tente": "Compare o saldo do fim do mês com o saldo de cada data. O que um esconde do outro?",
                   "explanation": "O menor saldo original é R$ 30 no dia 10. Com o atraso, só há R$ 120 para pagar R$ 270. O mês ainda termina com R$ 130 se todos os pagamentos forem feitos sem custo extra. Seria preciso antecipar R$ 150 ou renegociar o prazo para evitar a falta no dia 10."
                 }

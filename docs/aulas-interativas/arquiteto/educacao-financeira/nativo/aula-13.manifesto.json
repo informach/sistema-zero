@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. R$ 500 viraram R$ 560 antes de custos de R$ 10. No mesmo período, uma cesta de R$ 500 passou a R$ 525. Use a cesta como referência de preços.",
+              "rever": "Um dinheiro aplicado cresceu, e os preços da cesta também subiram. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -39,7 +39,7 @@
                 "config": {
                   "mechanic": "aula_ct_financas",
                   "cena": 25,
-                  "depois": "Por que a primeira conta não dá exatamente 5% reais?",
+                  "depois": "Por que o ganho real não é 10% menos 5%?",
                   "titulo": "Mais dinheiro, mais compras?",
                   "consulta": "R$ 500 viraram R$ 560 antes de custos de R$ 10. No mesmo período, uma cesta de R$ 500 passou a R$ 525. Use a cesta como referência de preços.",
                   "painel": {
@@ -82,11 +82,11 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Compare receber R$ 400 agora ou R$ 450 daqui a um ano. Pode-se aplicar o dinheiro por um ano a 10%, sem risco, custos ou tributos neste modelo.",
+              "rever": "Alguém escolhe entre receber R$ 400 agora ou R$ 450 daqui a um ano. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Compare na mesma data. Arredonde para centavos.",
+                "prompt": "Leve os dois valores à mesma data: ligue cada número ao lugar dele.",
                 "hints": [
                   "Leve os dois valores para a mesma data antes de comparar. Onde R$ 400 chegam em um ano a 10%?",
                   "Com a taxa nova, onde os R$ 400 chegam no fim do ano?",
