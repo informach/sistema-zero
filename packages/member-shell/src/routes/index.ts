@@ -21,6 +21,7 @@ import { createLessonDrawingRoutes } from './lesson-drawing'
 import { createMoradaFileRoutes } from './morada-files'
 import { createMoradaBuyRoutes, createMoradaHouseRoutes } from './morada-house'
 import { createMultiplayerRoutes } from './multiplayer'
+import { createMultiplayerGuardianRoomsRoutes } from './multiplayer-guardian-rooms'
 import { createParentChildrenStatsRoute } from './parent-children-stats'
 import { createPintaLessonDeliveryRoutes } from './pinta-lesson-delivery'
 import { createPintaLessonModelReadRoute, createPintaLessonReadRoutes } from './pinta-lesson-read'
@@ -2424,6 +2425,8 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
       presignGet: r2PresignGetUgc,
       socketUrl: () => getEnv().MULTIPLAYER_SOCKET_URL,
     }),
+    // MP-47: as salas de jogo da criança para o responsável (app Família).
+    multiplayerGuardianRooms: createMultiplayerGuardianRoomsRoutes({ session, gateway }),
     studioSubmissionGet,
     pintaSubmit,
     pintaSubmissionGet,
