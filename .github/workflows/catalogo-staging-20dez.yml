@@ -1,0 +1,39 @@
+name: Diagnóstico dos testes de staging
+on:
+  push:
+    branches: ['ops/catalogo-staging-20dez']
+    paths: ['.github/workflows/catalogo-staging-20dez.yml']
+permissions:
+  actions: read
+concurrency:
+  group: operacao-catalogo-staging-20dez
+  cancel-in-progress: false
+jobs:
+  catalogo:
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '02c4298763e7bfd99da0a60895564fe8fcd897b7'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - name: Identificar testes do staging com falha
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          python3 - <<'PY'
+          import subprocess, json,re
+          for job in [159673430821]:
+              path=f'repos/informach/sistema-zero/actions/jobs/{job}'
+              info=json.loads(subprocess.check_output(['gh','api',path]))
+              assert info['run_id']==51655795841 and info['head_branch']=='staging' and info['head_sha']=='7c4f9096048cbad64bf663389dc78e0ce45d1afe' and info['conclusion']=='failure'
+              data=subprocess.check_output(['gh','api',path+'/logs'],stderr=subprocess.DEVNULL).decode(errors='replace').splitlines()
+              test=''
+              n=0
+              for line in data:
+                  s=re.sub(r'\x1b\[[0-9;]*m','',line[29:]).strip()
+                  if re.search(r'\.(?:spec|test)\.[cm]?[jt]sx?:$',s):test=s
+                  if re.search(r'[(]fail[)]|Test timed out|exited with code [1-9]|^Error:|AssertionError|error TS[0-9]+|[1-9][0-9]* fail$',s) and n<45:
+                      row=re.sub(r'https?:\S+|[a-zA-Z0-9_-]{30,}|\S+@\w+\.\S+','...',test[:130]+' | '+s[:240])
+                      print('EX24 erro',job,row.replace('::','-'))
+                      n+=1
+              print('EX24 fim',job,len(data),n)
+          PY
