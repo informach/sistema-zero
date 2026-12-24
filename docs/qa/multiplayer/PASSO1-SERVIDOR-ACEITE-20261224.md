@@ -207,3 +207,32 @@ relógio de parede dos direitos (`policy`, `wallClock`; só testes).
 | MP-24 | Redeploy com sala aberta e queda forçada na staging | d | conta de teste |
 | MP-25 | Retirada de visibilidade e moderação fecham as salas da publicação (aviso novo no contrato do Core) | c | 6 h |
 | MP-25 | Aviso de revogação até o socket fechado em 15 s, de ponta a ponta, com métrica | b | 3 h |
+
+## CI completo (código dos três passos)
+
+Ref `qa/multiplayer-matriz-20261224-d`, SHA `8f08db069b` (a branch com a origin/staging `d52d05f8ec`
+juntada), run `51625082543`. Verdes: `ci-multiplayer` (o serviço de salas com Postgres e Redis reais,
+com os testes novos de `access-cutoff`, prontidão, reenvio com r2, desempate e retomada),
+`ci-banco` (Members e Auth no banco, com o teste de cobertura do pacote ajustado), `typecheck-0` e
+`typecheck-3` (Multiplayer, Members, borda), `studio-python-extensions` (com o passo novo do lint
+Python), `ci-sandbox`, `multiplayer-kernel`, os três `multiplayer-pacote-local-*`,
+`studio-e2e-chromium-2/4`, `studio-e2e-firefox-*`, `studio-e2e-webkit-*` e os demais.
+
+Falhas aceitas (o mesmo job falha na staging `100446c740`, run `51626673155`, que contém a
+`d52d05f8ec` juntada aqui; nenhum arquivo dessas frentes foi mexido nesta branch):
+
+| Job | Causa | Prova na staging |
+| --- | --- | --- |
+| `typecheck-1` | `@sistemazero/molda`: `exact` em `ByRoleOptions` nos testes da oficina | mesmo erro na run `51626673155` |
+| `typecheck-2` | `@sistemazero/community-kids`: `faisca/demonstracoes/explorador.ts` (`maior`, `config.shapes` possivelmente indefinidos) | mesmo job vermelho na run `51626673155` |
+| `multiplayer-online-browser` | o passo "Compilar o app Kids…" não compila pelo mesmo erro de tipos do Kids; o ensaio não chegou a rodar | mesmo job vermelho na run `51626673155` |
+| `ci-pacotes` | `member-shell`: `studio-project-opening` e a correção de Computação | mesmas falhas na run `51626673155` |
+| `ci-estudio` | `StudioProjectPlayer` ("Preparando o jogo"), dívida de parâmetros, runtime injetado e payload do Jogo 2D | mesmas sete falhas na run `51626673155` |
+| `ci-demais` | "Testes dos cursos e guardas de vocabulário" (matemática e explorador) | mesmas falhas na run `51626673155` (e na `51603057324`) |
+| `studio-e2e-chromium-1` | `pinta-terrain-scenes.flow.ts` ("Começar: criar o bosque pronto…") | mesma falha na run `51626673155` |
+| `community-kids-e2e` | "Autorizações da criança na Minha família" / "Plataforma Kids por faixa" | job vermelho na run `51626673155` |
+| `community-kids-scenes` | cancelado pelo prazo do job | cancelado igual na run `51626673155` |
+
+O ensaio online no navegador (`multiplayer-online-browser`) com as mudanças desta branch fica para
+quando a staging voltar a compilar o Kids: o corte em T só muda a sala quando o fim do direito
+chega, e os ensaios abrem salas da equipe (sem prazo) e da família com o fim longo.
