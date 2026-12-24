@@ -329,6 +329,7 @@ async function runScenario(rig: MultiplayerRig, index: number, tally: Interleavi
   try {
     for (const [phaseIndex, phase] of scenario.phases.entries()) {
       for (const op of phase) if (op.kind === 'advance') w.now += op.ms
+      const knownBefore = [...w.roomIds.keys()]
       const observed: Record<string, Outcome> = {}
       if (phase.length === 1) observed[phase[0]!.id] = await execute(w, phase[0]!)
       else {
@@ -350,6 +351,7 @@ async function runScenario(rig: MultiplayerRig, index: number, tally: Interleavi
         throw new Error(
           `fase ${phaseIndex} (${phase.map((op) => JSON.stringify(op)).join(' | ')}) não bate com o oráculo.\n` +
             `desfechos reais: ${JSON.stringify(observed)}\n` +
+            `salas conhecidas do mundo: ${JSON.stringify([...w.roomIds.keys()])}; antes da fase: ${JSON.stringify(knownBefore)}\n` +
             `desfechos do oráculo (1ª ordem): ${JSON.stringify(first.outcomes)}\n` +
             `estado real: ${canonical(actual)}\n` +
             `estado do oráculo (1ª ordem): ${canonical(normalized(first.state))}`,
