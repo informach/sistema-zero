@@ -14,6 +14,7 @@ import { resolve } from 'node:path'
 import { z } from 'zod'
 import {
   COST_TARIFFS,
+  costOf,
   type ScenarioCost,
   scenarioCost,
 } from '../../packages/multiplayer/src/infrastructure/observability/cost'
@@ -35,7 +36,9 @@ const MeasurementSchema = z.object({
   scenarios: z.array(
     z.object({
       name: z.string(),
+      ticks: z.number().int().min(0),
       stepMs: z.object({ p95: z.number().nullable(), p99: z.number().nullable() }),
+      raw: z.object({ kernelCpuSeconds: z.number().min(0), serviceCpuSeconds: z.number().min(0) }),
       perRoomHour: z.object({
         cpuSeconds: z.number(),
         memoryGbSeconds: z.number(),
@@ -124,12 +127,32 @@ export async function buildCostReport(analysisPath: string): Promise<string> {
     '',
     '## Passo do kernel medido',
     '',
-    '| Cenário | p95 (ms) | p99 (ms) | CPU s por sala-hora | GB-s por sala-hora | Saída MB por sala-hora |',
-    '| --- | --- | --- | --- | --- | --- |',
+    'O passo é a ida e volta ao processo do pool com as 8 salas do cenário na mesma fila; a CPU do',
+    'kernel por tick é o tempo de CPU do processo do pool dividido pelos ticks de todas as salas.',
+    '',
+    '| Cenário | Passo p95 (ms) | Passo p99 (ms) | CPU do kernel por tick (ms) | CPU s por sala-hora | GB-s por sala-hora | Saída MB por sala-hora |',
+    '| --- | --- | --- | --- | --- | --- | --- |',
     ...measurement.scenarios.map(
       (item) =>
-        `| ${item.name} | ${item.stepMs.p95 ?? 'sem dado'} | ${item.stepMs.p99 ?? 'sem dado'} | ${num(item.perRoomHour.cpuSeconds)} | ${num(item.perRoomHour.memoryGbSeconds)} | ${num(item.perRoomHour.egressBytes / 1e6)} |`,
+        `| ${item.name} | ${item.stepMs.p95 ?? 'sem dado'} | ${item.stepMs.p99 ?? 'sem dado'} | ${item.ticks ? num((item.raw.kernelCpuSeconds * 1000) / item.ticks, 2) : 'sem dado'} | ${num(item.perRoomHour.cpuSeconds)} | ${num(item.perRoomHour.memoryGbSeconds)} | ${num(item.perRoomHour.egressBytes / 1e6)} |`,
     ),
+    '',
+    '## Uma sala por hora, por parte',
+    '',
+    '| Parte | US$ | R$ |',
+    '| --- | --- | --- |',
+    ...(() => {
+      const hour = costOf({ ...measurement.unit, logBytes: 0 })
+      return [
+        ...hour.components.map(
+          (row) => `| ${row.component} | ${num(row.usd, 4)} | ${num(row.brl, 4)} |`,
+        ),
+        `| total | ${num(hour.totalUsd, 4)} | ${num(hour.totalBrl, 4)} |`,
+      ]
+    })(),
+    '',
+    'A gravação das partidas (`journal`) vale só com a retomada ligada (o bucket privado do R2 e o',
+    '`MP_JOURNAL_KEYS`): cada tick com efeito grava um lote e o relê para conferir (6.5).',
     '',
     '## Cenários de simultaneidade',
     '',

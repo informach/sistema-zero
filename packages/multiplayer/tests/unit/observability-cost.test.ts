@@ -43,7 +43,8 @@ describe('MP-54: custo medido vezes tarifa conferida', () => {
       logBytes: Number.NaN,
     })
     const by = Object.fromEntries(cost.components.map((item) => [item.component, item.usd]))
-    expect(by).toEqual({ cpu: 0, memory: 0, egress: 0.05, journal: 4.5, logs: 0 })
+    // A gravação (classe A) e a releitura de conferência (classe B) de cada lote.
+    expect(by).toEqual({ cpu: 0, memory: 0, egress: 0.05, journal: 4.86, logs: 0 })
   })
 
   test('o cenário separa salas e base, e o pico é uma hora das salas simultâneas', () => {

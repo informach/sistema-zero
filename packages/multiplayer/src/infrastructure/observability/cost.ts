@@ -84,8 +84,11 @@ export function costOf(usage: MeasuredUsage, tariffs: CostTariffs = COST_TARIFFS
     cpu: (positive(usage.cpuSeconds) / 60) * tariffs.railway.vcpuMinuteUsd,
     memory: (positive(usage.memoryGbSeconds) / 60) * tariffs.railway.gbMinuteUsd,
     egress: (positive(usage.egressBytes) / GB) * tariffs.railway.egressGbUsd,
+    // Cada gravação do diário é relida logo depois para conferência (6.5): uma operação classe A
+    // e uma classe B por gravação.
     journal:
-      (positive(usage.journalWrites) / 1e6) * tariffs.r2.classAPerMillionUsd +
+      (positive(usage.journalWrites) / 1e6) *
+        (tariffs.r2.classAPerMillionUsd + tariffs.r2.classBPerMillionUsd) +
       (positive(usage.journalBytes) / GB) * tariffs.r2.storageGbMonthUsd * JOURNAL_RETENTION_MONTHS,
     logs: (positive(usage.logBytes) / GB) * tariffs.logs.gbUsd,
   }
