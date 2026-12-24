@@ -1434,7 +1434,8 @@ function LessonStudioBlockView({
   // A Cena Viva da faixa (C7b-a): numa aula da Cena Viva, a Faísca abre o editor no jeito dela (só
   // Blocos) e o Explorador vê as palavras ao lado das figuras. Fixado na montagem do editor.
   const cena = cenaVivaEditorSetup(player?.cenaViva, seed)
-  const convite = cena.faisca ? 'Como foi montar o seu jogo?' : null
+  // Quem está começando responde a uma pergunta; as outras faixas têm o campo Recado.
+  const convite = cena.faisca || explorador ? 'Como foi montar o seu jogo?' : null
   const retryDraft = useLessonDraftRetry(
     channel ? player?.lessonDrafts : undefined,
     lessonId,

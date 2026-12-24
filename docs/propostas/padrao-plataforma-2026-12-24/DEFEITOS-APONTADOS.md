@@ -20,3 +20,22 @@ Os jogos de Computação são pacotes separados em `public/computacao-*`, com es
 | Lista, ficha e tentativa em três desenhos, com dois "Começar" e três "Voltar" | O desafio não é reconhecido como jogo (`activity-sheet.tsx:354`) e cai na página genérica; a lista é a de `band-tracks/library-step.tsx` | A etapa abre direto na tela de jogo da faixa, com um "Vamos!" só |
 | A tela pisca depois do Começar | Entram duas esperas diferentes, uma depois da outra: o esqueleto geral das páginas (`app/(app)/loading.tsx`, que não tem o desenho desta tela) e a espera da atividade (`activity-sheet.tsx:219`, fundo creme). Só então vem a ficha. Lido no código, falta ver rodando | Uma espera só, na mesma moldura da tela que vai abrir |
 | Cartões só com texto e "Níveis 0 a 1", "Em andamento", "Situação 1" | `activity-player.tsx` mostra dados da equipe | Na Faísca, figura em toda opção e nenhuma palavra técnica |
+
+## Dentro das ferramentas
+
+| Defeito | Causa | Regra no padrão |
+| --- | --- | --- |
+| A tela do Pinta na proposta estava velha e no meio, com sobra dos lados | Era uma foto de antes das Carinhas, encaixada na prancha. No app o editor já vai de borda a borda | O trabalho ocupa a tela toda nas quatro ferramentas. A prancha é refeita quando a ferramenta muda |
+| "Peças" e "Carinhas" têm o mesmo ícone de rosto | `pinta/.../faisca/icones.tsx` (peças) e `Smile` em `Carinhas.tsx` | Um ícone, um significado. Peças usa o quebra-cabeça; Carinhas usa o rosto e tem o nome escrito |
+| As opções do lápis flutuam por cima do desenho | `.pin-faisca-opcoes` com `position: absolute` | Opções e poses ficam ao lado da folha |
+| A alça do menu cobre o primeiro botão das ferramentas | Posição da alça na proposta | Nas ferramentas a alça fica embaixo e nunca cobre um botão |
+| Tamanho e giro da carinha são barras finas | `.pf-tools` em `ui/src/styles/character-face.css` | Na Faísca, botões grandes: Maior, Menor, Girar |
+
+Carinhas (Pinta e Molda) entram em todas as faixas, com a mesma janela: a fonte é `packages/pinta/CARINHAS.md` e
+`packages/molda/CARINHAS.md`.
+
+## Avisos de outras frentes
+
+- Janela "Enviar o seu projeto?" do Explorador (`studio-block.tsx`): a pergunta passou a ser "Como foi montar o seu jogo?
+  (opcional)", e o vídeo de O robô explorador mostra essa frase. Na prancha AulaEnviar, usar a mesma pergunta. Antes de
+  redesenhar a janela, avisar a sessão de O robô explorador, porque a cena do vídeo precisa ser recapturada.

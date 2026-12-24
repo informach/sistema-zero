@@ -295,14 +295,14 @@
     },
     {
       "key": "video-parte-5",
-      "plannedVideo": "Título: O caminho do seu jeito\n\nOi! O seu robô chega ao foguete! Agora vamos mudar o foguete de lugar. Primeiro, eu toco em Começo. Depois, levo o foguete com o dedo para esta casa. O programa continua igual. O robô chega? Ele passou do foguete! Errar faz parte! Vamos contar de novo: um... dois... três! Agora são três casas. Eu toco no número e escolho o três. Rodar! Agora chegou! Agora, um desafio extra! Na gaveta azul, eu toco no Pular. Rodar! Ele chegou e pulou! Agora é a sua vez! Toque em Começo, o botão azul. Leve o foguete com o dedo para outra casa. Aperte Rodar. Se ele não chegar, mude uma seta ou um número. Rode de novo! Quando gostar do resultado, toque em Enviar meu projeto. Depois, toque em Enviar. Este caminho quem planejou foi você!\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a01-p05). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-robo-explorador.storyboard.md."
+      "plannedVideo": "Título: O caminho do seu jeito\n\nOi! O seu robô chega ao foguete! Agora é você quem vai escolher o lugar do foguete! Olhe primeiro como eu faço. Eu toco em Começo. Depois, levo o foguete com o dedo. Eu vou deixar nesta casa. Mas, no seu jogo, você pode escolher a casa que quiser! O programa continua igual. O robô chega? Ele passou do foguete! Errar faz parte! Vamos contar de novo: um... dois... três! Agora são três casas. Eu toco no número e escolho o três. Rodar! Agora chegou! Agora é a sua vez! Toque em Começo, o botão azul. Leve o foguete com o dedo para a casa que você quiser. Pode ser a mesma casa que eu escolhi ou outra. Aperte Rodar. Se ele não chegar, conte as casas até o foguete. Depois, mude o número ou a seta. Rode de novo! Se quiser um desafio extra, abra a gaveta azul e toque no Pular. Aperte Rodar, e o robô comemora! Quando gostar do resultado, toque em Enviar meu projeto. Se quiser, conte como foi montar o seu jogo. Depois, toque em Enviar. Este caminho quem planejou foi você!\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a01-p05). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-robo-explorador.storyboard.md."
     },
     {
       "key": "ponte-parte-5",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Toque em Começo, o botão azul. Leve o foguete com o dedo para outra casa. Aperte Rodar. Se ele não chegar, mude uma seta ou um número e rode de novo. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar."
+        "text": "Toque em Começo, o botão azul. Leve o foguete com o dedo para a casa que você quiser. Aperte Rodar. Se ele não chegar, conte as casas, mude o número ou a seta e rode de novo. Quando ficar do seu jeito, toque em Enviar meu projeto. Se quiser, conte como foi. Depois, toque em Enviar."
       }
     },
     {
@@ -937,7 +937,7 @@
               "files": {
                 "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>O robô explorador</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
                 "style.css": "",
-                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"pronta:robo\", coluna: 0, linha: 2 },\n      { quem: \"pronta:cachorro\", coluna: 2, linha: 2 },\n      { quem: \"pronta:foguete\", coluna: 4, linha: 0 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:robo\",\n        com: [],\n        fazer: function (eu) {\n          eu.andar(\"cima\", 1);\n          eu.andar(\"direita\", 4);\n          eu.andar(\"cima\", 1);\n          eu.som(\"palma\");\n          eu.pular();\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"pronta:robo\", coluna: 0, linha: 2 },\n      { quem: \"pronta:cachorro\", coluna: 2, linha: 2 },\n      { quem: \"pronta:foguete\", coluna: 3, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:robo\",\n        com: [],\n        fazer: function (eu) {\n          eu.andar(\"cima\", 1);\n          eu.andar(\"direita\", 3);\n          eu.andar(\"baixo\", 1);\n          eu.som(\"palma\");\n          eu.pular();\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
               },
               "extraFiles": [],
               "assets": [],
@@ -965,8 +965,8 @@
                           },
                           {
                             "quem": "pronta:foguete",
-                            "coluna": 4,
-                            "linha": 0
+                            "coluna": 3,
+                            "linha": 2
                           }
                         ]
                       },
@@ -984,12 +984,12 @@
                             {
                               "type": "cv:command",
                               "method": "andar",
-                              "args": ["direita", "4"]
+                              "args": ["direita", "3"]
                             },
                             {
                               "type": "cv:command",
                               "method": "andar",
-                              "args": ["cima", "1"]
+                              "args": ["baixo", "1"]
                             },
                             {
                               "type": "cv:command",
@@ -1032,8 +1032,8 @@
                     },
                     {
                       "quem": "pronta:foguete",
-                      "coluna": 4,
-                      "linha": 0
+                      "coluna": 3,
+                      "linha": 2
                     }
                   ]
                 },
@@ -1057,13 +1057,13 @@
                               "type": "sz_cv_andar",
                               "fields": {
                                 "SETA": "direita",
-                                "CASAS": "4"
+                                "CASAS": "3"
                               },
                               "next": {
                                 "block": {
                                   "type": "sz_cv_andar",
                                   "fields": {
-                                    "SETA": "cima",
+                                    "SETA": "baixo",
                                     "CASAS": "1"
                                   },
                                   "next": {
@@ -1305,9 +1305,9 @@
         "blockIds": ["video-parte-5", "projeto"],
         "projectChecks": [
           {
-            "id": "chega-ao-foguete-parte-5",
+            "id": "chega-na-casa-escolhida",
             "label": "O robô chegou ao foguete.",
-            "hint": "Olhe onde o robô parou. Para que lado falta andar? Confira a seta do último Andar.",
+            "hint": "Conte as casas até o foguete e mude o número. Se o foguete está lá em cima, mude também a seta do último Andar.",
             "rule": {
               "type": "cenaVivaResult",
               "start": [

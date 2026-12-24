@@ -29,6 +29,8 @@ export const proxima = (t = 'Próxima parte', off) => `<button type="button" cla
 export const alca = (lado, i, l) => `<button type="button" aria-label="${l}" style="position:absolute;${lado}:0;top:118px;display:grid;place-items:center;width:34px;height:60px;border:0;border-radius:${lado === 'left' ? '0 18px 18px 0' : '18px 0 0 18px'};background:${lado === 'left' ? '#121a30' : '#fff'};color:${lado === 'left' ? '#fff' : '#0f1a33'};box-shadow:0 0 0 2px ${lado === 'left' ? '#26324c' : '#d6deea'}">${ic(i, 22)}</button>`
 /** Nas telas de foco (aula, ferramentas, personagem, quarto) o menu nasce recolhido e volta por esta alça. */
 export const alcaMenu = alca('left', 'panel-left', 'Mostrar menu')
+/** Nas ferramentas a alça fica embaixo: em cima ela cobria o primeiro botão do trilho. */
+export const alcaF = (y = 822) => alcaMenu.replace('top:118px', `top:${y}px;z-index:3`)
 /** n = parte de agora. corpo = uma coluna; ou [esq, dir] = duas colunas, como hoje. */
 export function aulaReal(pag, arq, titu, { n = 1, tot = 5, estr = 1, nome = 'Os passarinhos', corpo, falta, ok, rod = proxima(), ant = 1, faixa = '', W = 1440 }, nota) {
   const c = W < 500, t = W < 900, px = c ? 16 : t ? 28 : 60

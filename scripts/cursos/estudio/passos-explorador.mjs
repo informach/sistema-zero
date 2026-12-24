@@ -14,7 +14,15 @@ export const PASSOS = {
     [g('Quando', /Começar/), g('Mover', /Andar/), ['campo', ANDAR, 0, 0, 'cima'], rodar],
     [g('Mover', /Andar/), ['campo', ANDAR, 1, 1, 'quatro'], rodar],
     [g('Mover', /Andar/), ['campo', ANDAR, 2, 0, 'baixo'], g('Som', /Som/), rodar],
-    [['comeco'], ['arrastar', 4, 2, 4, 0], rodar, ['campo', ANDAR, 2, 0, 'cima'], rodar],
+    [
+      ['comeco'],
+      ['arrastar', 4, 2, 3, 2],
+      rodar,
+      ['campo', ANDAR, 1, 1, 'três'],
+      rodar,
+      g('Mover', /Pular/),
+      rodar,
+    ],
   ],
   'cade-o-passaro': [
     [quem('cachorro'), g('Quando', /tocar/i), g('Som', /Som/), rodar, ['tocar', 1, 2]],

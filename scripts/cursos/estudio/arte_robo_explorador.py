@@ -190,8 +190,18 @@ def contornos():
     w, h = (round(v * k, 2) for v in A.CASA)
     A.grava('robo-casa-contada', f'<rect x="6" y="6" width="{w - 12}" height="{h - 12}" rx="10" fill="{LARANJA}" fill-opacity=".38" stroke="#fff" stroke-width="5"/>'
             f'<rect x="6" y="6" width="{w - 12}" height="{h - 12}" rx="10" fill="none" stroke="{LARANJA}" stroke-width="3"/>', w, h)
+    # As casas livres de cada fileira, para a criança escolher: robô, cachorro e foguete já ocupam as deles.
+    for lin in range(4):
+        d = ''.join(f'M{A.n(col * w + 16)} 6h{A.n(w - 32)}a10 10 0 0 1 10 10v{A.n(h - 32)}a10 10 0 0 1 -10 10h{A.n(32 - w)}a10 10 0 0 1 -10 -10v{A.n(32 - h)}a10 10 0 0 1 10 -10z'
+                    for col in range(6) if (col, lin) not in ((0, 2), (2, 2), (3, 2)))
+        A.grava(f'robo-casas-livres-{lin}', f'<path d="{d}" fill="{LARANJA}" fill-opacity=".38" stroke="#fff" stroke-width="5"/><path d="{d}" fill="none" stroke="{LARANJA}" stroke-width="3"/>',
+                round(w * 6, 2), h)
     numeros(w)
     contorno('pular', 162, 76, 24)
+    # A pergunta do envio e a caixinha dela, num contorno só.
+    px, py, *_ = m['o-robo-explorador-pergunta-do-envio']
+    cx, cy, cw, ch = m['o-robo-explorador-caixa-do-envio']
+    contorno('pergunta', round(cx + cw - px, 2), round(cy + ch - py, 2), 22)
     # A lista de ordens inteira, com um bloco aceso por vez.
     for i, bloco in enumerate(['bloco-chega-1-sz-cv-andar', 'bloco-chega-2-sz-cv-andar', 'bloco-chega-4-sz-cv-som', 'bloco-um-0-sz-frame-cv-comecar', 'bloco-perto-2-sz-cv-andar']):
         _, _, w, h = m['o-robo-explorador-' + bloco]
