@@ -41,6 +41,8 @@ const MeasurementSchema = z.object({
       raw: z.object({ kernelCpuSeconds: z.number().min(0), serviceCpuSeconds: z.number().min(0) }),
       /** Ausente nas medições antigas (todas completas); falso quando uma sala ou processo caiu. */
       complete: z.boolean().default(true),
+      /** Ticks por segundo de cada sala (a meta é 30); ausente nas medições antigas. */
+      achievedHz: z.number().optional(),
       roomFailures: z.record(z.string(), z.number()).default({}),
       poolEvents: z.record(z.string(), z.number()).default({}),
       perRoomHour: z
@@ -136,11 +138,11 @@ export async function buildCostReport(analysisPath: string): Promise<string> {
     'O passo é a ida e volta ao processo do pool com as 8 salas do cenário na mesma fila; a CPU do',
     'kernel por tick é o tempo de CPU do processo do pool dividido pelos ticks de todas as salas.',
     '',
-    '| Cenário | Passo p95 (ms) | Passo p99 (ms) | CPU do kernel por tick (ms) | CPU s por sala-hora | GB-s por sala-hora | Saída MB por sala-hora |',
-    '| --- | --- | --- | --- | --- | --- | --- |',
+    '| Cenário | Ritmo por sala (Hz) | Passo p95 (ms) | Passo p99 (ms) | CPU do kernel por tick (ms) | CPU s por sala-hora | GB-s por sala-hora | Saída MB por sala-hora |',
+    '| --- | --- | --- | --- | --- | --- | --- | --- |',
     ...measurement.scenarios.map(
       (item) =>
-        `| ${item.name} | ${item.stepMs.p95 ?? 'sem dado'} | ${item.stepMs.p99 ?? 'sem dado'} | ${item.ticks ? num((item.raw.kernelCpuSeconds * 1000) / item.ticks, 2) : 'sem dado'} | ${item.perRoomHour ? num(item.perRoomHour.cpuSeconds) : 'incompleto'} | ${item.perRoomHour ? num(item.perRoomHour.memoryGbSeconds) : 'incompleto'} | ${item.perRoomHour ? num(item.perRoomHour.egressBytes / 1e6) : 'incompleto'} |`,
+        `| ${item.name} | ${item.achievedHz === undefined ? 'sem dado' : num(item.achievedHz, 1)} | ${item.stepMs.p95 ?? 'sem dado'} | ${item.stepMs.p99 ?? 'sem dado'} | ${item.ticks ? num((item.raw.kernelCpuSeconds * 1000) / item.ticks, 2) : 'sem dado'} | ${item.perRoomHour ? num(item.perRoomHour.cpuSeconds) : 'incompleto'} | ${item.perRoomHour ? num(item.perRoomHour.memoryGbSeconds) : 'incompleto'} | ${item.perRoomHour ? num(item.perRoomHour.egressBytes / 1e6) : 'incompleto'} |`,
     ),
     '',
     '## Uma sala por hora, por parte',

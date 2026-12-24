@@ -110,9 +110,10 @@ PTAX do Banco Central. Nada consulta o financeiro. Mudou a tarifa: atualize a ta
 fonte novas.
 
 Medido em 24/12/2026 ([relatório](custos-20261224.md)): uma sala por hora custa cerca de
-US$ 0,67 (R$ 3,79) com a retomada ligada, e 81% disso é a gravação do diário no R2 (um lote gravado
-e relido por tick com efeito); a saída às telas é 18%; CPU e memória, menos de 1%. A base do serviço
-quase parado e do Redis é R$ 31,48 por mês.
+US$ 0,68 (R$ 3,82) com a retomada ligada, e 81% disso é a gravação do diário no R2 (um lote gravado
+e relido por tick com efeito); a saída às telas é 18%; CPU e memória, menos de 2%. A base do serviço
+quase parado e do Redis é R$ 31,48 por mês. Num dos runners, 8 salas 2D no mesmo processo do pool
+andaram a 12 Hz (o checkpoint de todas a cada 5 s atrasa a fila): a MP-58 decide salas por processo.
 
 Cenários de simultaneidade e custo de pico: `bun --no-env-file scripts/multiplayer/cost-report.ts
 docs/operacao/multiplayer/custos-20261224.json`. A análise junta a medição do CI (uma sala por hora

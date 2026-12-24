@@ -62,26 +62,42 @@ Segue a MP-54 do subplano
 Relatório completo: [`docs/operacao/multiplayer/custos-20261224.md`](../../operacao/multiplayer/custos-20261224.md),
 gerado por `bun --no-env-file scripts/multiplayer/cost-report.ts docs/operacao/multiplayer/custos-20261224.json`.
 
-**Medição no CI** (passo "Multiplayer (medição de capacidade e custo)" do `ci-multiplayer`, run
-[51536796500](https://github.com/informach/sistema-zero/actions/runs/51536796500), SHA `dec0b568c9`,
-artefato `multiplayer-capacidade-dec0b568c922bac358788cd6ebd88b72757b48bf`, copiado em
-[`medicoes/medicao-capacidade-dec0b568c9.json`](../../operacao/multiplayer/medicoes/medicao-capacidade-dec0b568c9.json)):
-8 salas por cenário num processo do pool, 4 pessoas por sala mexendo a cada tick e uma ação a cada
-2 s por pessoa, 5 s de aquecimento e 45 s medidos, runner Linux de 4 núcleos (Xeon 6975P-C),
-Bun 1.3.11, kernel `8d3671312581`.
+**Medição no CI** (passo "Multiplayer (medição de capacidade e custo)" do `ci-multiplayer`): 8
+salas por cenário num processo do pool, 4 pessoas por sala mexendo a cada tick e uma ação a cada
+2 s por pessoa, checkpoint de cada sala a cada 5 s, 5 s de aquecimento e 45 s medidos, Bun 1.3.11,
+kernel `8d3671312581`. Duas medições, em runners diferentes:
 
-| Cenário | Passo p95 / p99 (ms) | CPU do kernel por tick (ms) | CPU s por sala-hora | GB-s por sala-hora | Saída por sala-hora | Gravações do diário por sala-hora |
-| --- | --- | --- | --- | --- | --- | --- |
-| coop 2D (`2d-race`) | 19,1 / 22,0 | 1,32 | 461 | 102,7 | 1,74 GB | 112.233 |
-| ação 3D (`3d-race`) | 18,8 / 24,4 | 1,56 | 548 | 99,8 | 2,40 GB | 112.190 |
+- **Oficial** (a do SHA candidato, a que o relatório usa): run
+  [51551929462](https://github.com/informach/sistema-zero/actions/runs/51551929462), SHA
+  `5df01a6e83`, AMD EPYC 9V74 (4 núcleos), artefato copiado em
+  [`medicoes/medicao-capacidade-5df01a6e83.json`](../../operacao/multiplayer/medicoes/medicao-capacidade-5df01a6e83.json).
+- **Comparação:** run [51536796500](https://github.com/informach/sistema-zero/actions/runs/51536796500),
+  SHA `dec0b568c9`, Intel Xeon 6975P-C (4 núcleos),
+  [`medicoes/medicao-capacidade-dec0b568c9.json`](../../operacao/multiplayer/medicoes/medicao-capacidade-dec0b568c9.json).
 
-O passo é a ida e volta ao processo com as 8 salas na mesma fila (por isso perto de 19 ms); a CPU
-do kernel por tick fica em 1,3 a 1,6 ms. Nenhum passo nem entrada recusados (10.800 ticks por
-cenário, todos com efeito das regras de tick, logo todos gravados no diário).
+| Cenário (runner) | Ritmo por sala | Checkpoints por sala | Passo p95 / p99 (ms) | CPU do kernel por tick (ms) | CPU s por sala-hora | GB-s por sala-hora | Saída por sala-hora | Gravações por sala-hora |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| coop 2D (AMD) | 12,2 Hz | 3 | 14,1 / 16,7 | 3,58 | 1.235 | 108,9 | 1,74 GB | 112.192 |
+| ação 3D (AMD) | 30,0 Hz | 8 | 17,6 / 27,0 | 1,75 | 603 | 95,7 | 2,40 GB | 112.240 |
+| coop 2D (Xeon) | 30,0 Hz | 8 | 19,1 / 22,0 | 1,32 | 461 | 102,7 | 1,74 GB | 112.233 |
+| ação 3D (Xeon) | 30,0 Hz | 8 | 18,8 / 24,4 | 1,56 | 548 | 99,8 | 2,40 GB | 112.190 |
 
-**Uma sala por hora** (o pior cenário de cada grandeza), com as tarifas de 24/12/2026:
-CPU US$ 0,0042, memória US$ 0,0004, saída US$ 0,1198, gravação das partidas US$ 0,5455 (só com a
-retomada ligada), total **US$ 0,67 = R$ 3,79**.
+O passo é a ida e volta ao processo com as 8 salas na mesma fila. Nenhuma sala caiu e nenhum
+processo do pool foi perdido nas duas medições; todos os ticks tiveram efeito das regras de tick
+(o relógio do servidor), logo todos foram gravados no diário.
+
+**Achado de capacidade (para a MP-58):** no runner AMD, as 8 salas 2D num mesmo processo do pool
+andaram a **12,2 Hz em vez de 30** (todas por igual, 547 ticks cada) e fizeram só 3 checkpoints em
+45 s em vez de 8; o 3D, no mesmo runner, ficou nos 30 Hz. No Xeon, os dois ficaram em 30 Hz. A
+fila é do processo (uma chamada por vez), e o checkpoint de 8 salas 2D a cada 5 s atrasou os passos
+de todas. O pool enche um processo até 8 salas antes de abrir outro: com a capacidade provisória
+(21 salas em 2 réplicas) isso pode acontecer. Não mudei o pool nem o ritmo do checkpoint aqui (são
+da MP-18/MP-23, e o número de salas por processo é o que a MP-58 certifica); a MP-58 precisa medir o
+tempo do checkpoint 2D e decidir salas por processo antes do certificado.
+
+**Uma sala por hora** (o pior cenário de cada grandeza, medição oficial), com as tarifas de
+24/12/2026: CPU US$ 0,0095, memória US$ 0,0004, saída US$ 0,1198, gravação das partidas US$ 0,5456
+(só com a retomada ligada), total **US$ 0,68 = R$ 3,82**.
 
 **Base no provedor** (Railway, staging, 17 a 24/12/2026, RailQL, só leitura): o serviço
 `multiplayer` (2 réplicas) usou 17.284 s de CPU e 287.066 GB-s de memória na semana (cerca de
@@ -92,16 +108,16 @@ retomada ligada), total **US$ 0,67 = R$ 3,79**.
 
 | Cenário | Salas | h/dia | Total no mês | Hora de pico |
 | --- | --- | --- | --- | --- |
-| Hoje na staging (a dona e o marido) | 1 | 1 | R$ 145,16 | R$ 3,83 |
-| Grupo pequeno | 3 | 2 | R$ 713,59 | R$ 11,41 |
-| Uma família com 7 autores e 21 salas | 21 | 1 | R$ 2.418,89 | R$ 79,62 |
-| Capacidade provisória cheia | 21 | 3 | R$ 7.193,71 | R$ 79,62 |
-| Meta de certificação da MP-58 | 30 | 4 | R$ 13.673,82 | R$ 113,73 |
+| Hoje na staging (a dona e o marido) | 1 | 1 | R$ 146,08 | R$ 3,86 |
+| Grupo pequeno | 3 | 2 | R$ 719,11 | R$ 11,50 |
+| Uma família com 7 autores e 21 salas | 21 | 1 | R$ 2.438,21 | R$ 80,27 |
+| Capacidade provisória cheia | 21 | 3 | R$ 7.251,67 | R$ 80,27 |
+| Meta de certificação da MP-58 | 30 | 4 | R$ 13.784,22 | R$ 114,65 |
 
 **O achado da medição:** com a retomada ligada, **81% do custo de uma sala é a gravação do diário
 no R2**: cada tick com efeito grava um lote (classe A) e o relê para conferir (classe B), 30 vezes
 por segundo nas regras com efeito de tick (o relógio do servidor das duas regras medidas). A saída
-às telas é o segundo (18%); CPU e memória somam menos de 1%. Não mudei a durabilidade aqui (o ACK
+às telas é o segundo (18%); CPU e memória somam menos de 2%. Não mudei a durabilidade aqui (o ACK
 só sai depois do diário durável, contrato da MP-23): agrupar os lotes em janelas curtas é decisão
 da MP-23/MP-58, com o ACK e o prazo de retomada medidos de novo. Até lá, o alerta de orçamento e o
 teto provisório seguram o gasto.
@@ -141,7 +157,7 @@ Aprovação prévia da dona para esta noite (multiplayer, staging, sem produçã
    fechada em 24 h e compacta a aberta).
 10. **Orçamento recomendado para a staging: R$ 150 por mês** (`MP_MONTHLY_BUDGET_BRL=150`). A base
     medida no provedor dá R$ 31,48 por mês; uma sala por uma hora por dia com a retomada ligada leva
-    o mês a R$ 145,16. O alerta de 70% chega perto de R$ 105.
+    o mês a R$ 146,08. O alerta de 70% chega perto de R$ 105.
 11. **Frases de tela novas** (Admin, equipe):
     - Uso: "Capacidade das salas"; "N de M salas abertas agora (X%), contando as contas de teste.";
       "Teto provisório, até a medição de carga certificada" / "70% das N salas da medição de carga
