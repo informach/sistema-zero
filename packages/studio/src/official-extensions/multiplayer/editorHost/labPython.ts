@@ -20,8 +20,8 @@ import {
 } from '@sistemazero/core/studio/runtime-catalog'
 import { PYTHON_MULTIPLAYER_ENGINE_FEATURES } from '../../../runtime/python/multiplayer/engineFeatures'
 import {
+  isPythonCanvasScenery,
   type PythonCanvasAppearance,
-  pythonCanvasShapes,
 } from '../adapters/pythonCanvasRuntimeBridge'
 import { PYTHON_TURTLE_PRESENTATION } from '../adapters/pythonTurtlePresentation'
 import type { PythonTurtleAppearance } from '../adapters/pythonTurtleRuntimeBridge'
@@ -173,12 +173,10 @@ function labCanvasPresentation(rules: RulesArtifact): string {
   // No mundo 3D o cenário parado e sólido (chão, paredes, rampas) é desenhado pelo jogo da
   // criança: a camada projetada por cima dele só esconderia a cena. Sensores parados (moedas,
   // espinhos) continuam na camada: eles mudam pela partida.
-  const shapes = pythonCanvasShapes(rules)
-  const appearance: PythonCanvasAppearance[] = rules.entities.map((entity, index) =>
+  const appearance: PythonCanvasAppearance[] = rules.entities.map((entity) =>
     entity.owner === 'player'
       ? { role: 'player' }
-      : rules.dimension === '3d' &&
-          ((entity.bodyKind === 'static' && !entity.physics.sensor) || !shapes[index])
+      : isPythonCanvasScenery(rules.dimension, entity)
         ? { role: 'item', color: PGZERO_WORLD_COLOR, pattern: 'solid', scenery: true }
         : { role: 'item', color: PGZERO_WORLD_COLOR, pattern: 'solid' },
   )
