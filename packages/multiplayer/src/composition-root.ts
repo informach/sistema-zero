@@ -187,6 +187,8 @@ export interface MultiplayerOverrides {
    * baixo (o kernel cheio no começo da partida), que a admissão normalmente não deixa acontecer.
    */
   capacityNode?: (node: CapacityNode) => CapacityNode
+  /** Só testes: o relógio de parede dos direitos da sala aberta (MP-25: o corte exato em T). */
+  wallClock?: () => number
 }
 
 /** Pedido entre os nós: só o token interno; a identidade da borda vai quando é repasse. */
@@ -1032,6 +1034,7 @@ export function createApplication(
         }),
         log,
         observe: roomObserver,
+        ...(overrides.wallClock ? { wallClock: overrides.wallClock } : {}),
       })
       gateway = roomsServer.gateway
       const opened = roomsServer.gateway

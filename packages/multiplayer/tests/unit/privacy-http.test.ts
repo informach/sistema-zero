@@ -244,6 +244,41 @@ describe('orçamentos por conta e por sala (MP-55)', () => {
     expect((await issue(OTHER_ROOM, limit)).status).toBe(201)
   })
 
+  test('MP-19: força bruta de código de convite; consultar e pedir somam, outra conta segue', async () => {
+    const budgets = new RequestBudgets(() => 0)
+    const handle = api({
+      budgets,
+      invitations: {
+        async resolve() {
+          throw new RoomRefusal('INVITE_INVALID')
+        },
+        async request() {
+          throw new RoomRefusal('INVITE_INVALID')
+        },
+      } as unknown as InvitationService,
+    })
+    const guess = (operation: 'resolve' | 'request', index: number, user = USER) =>
+      handle(
+        new Request(`http://mp/v1/invitations/${operation}`, {
+          method: 'POST',
+          headers: gateway(user),
+          body: JSON.stringify({ code: `palpite-${index}` }),
+        }),
+      )
+    const limit = REQUEST_BUDGETS['invitation.code'].account.max
+    for (let index = 0; index < limit; index++) {
+      const answer = await guess(index % 2 === 0 ? 'resolve' : 'request', index)
+      expect(answer.status).not.toBe(429)
+    }
+    const blocked = await guess('resolve', limit)
+    expect(blocked.status).toBe(429)
+    expect(((await blocked.json()) as { error: { code: string } }).error.code).toBe('RATE_LIMITED')
+    expect((await guess('request', limit + 1)).status).toBe(429)
+    expect((await guess('resolve', limit, '1d6c1c0e-2f4b-4a51-8a8e-6c7a1b2c3d4e')).status).not.toBe(
+      429,
+    )
+  })
+
   test('o pedido repassado por outro nó não gasta de novo a ficha', async () => {
     const budgets = new RequestBudgets(() => 0)
     const handle = api(
