@@ -16,7 +16,6 @@ import type {
   RoomCommandMessage,
   RoomInputMessage,
 } from '@sistemazero/multiplayer-client/room-protocol'
-import { createRecipientSnapshot } from '@sistemazero/multiplayer-sim/recipient'
 import type { AuthoritySnapshot, JournalFrame } from '../../domain/ports/checkpoint.port'
 import {
   type RoomKernel,
@@ -24,6 +23,7 @@ import {
   type RoomKernelFactory,
   type RoomKernelStep,
 } from '../../domain/ports/room-kernel.port'
+import { projectRecipients } from './recipient-projection'
 
 /**
  * A autoridade de UMA sala online (MP-18): monta o frame canônico de cada tick, roda o kernel e
@@ -419,19 +419,22 @@ export class RoomAuthority {
     throw error instanceof RoomKernelError ? error : new RoomKernelError('SERVICE_UNAVAILABLE')
   }
 
-  #recipient(result: RoomKernelStep, slot: PlayerSlot, seatEpoch: number): ConfirmedSnapshot {
-    // A projeção lê só o estado público, o privado do destinatário, efeitos e resultados. O frame
-    // autoritativo bruto fica no processo do kernel e nunca chega aqui.
-    return createRecipientSnapshot(
-      { ...result, authoritativeFrame: new Uint8Array(0) },
+  #recipients(
+    result: RoomKernelStep,
+    recipients: readonly { slot: PlayerSlot; seatEpoch: number }[],
+  ): Map<PlayerSlot, ConfirmedSnapshot> {
+    // A projeção lê só o estado público, o privado de cada destinatário, efeitos e resultados. O
+    // frame autoritativo bruto fica no processo do kernel e nunca chega aqui. O público é conferido
+    // uma vez por tick, não uma por destinatário (MP-58).
+    return projectRecipients(
+      result,
       {
         simulationId: this.config.simulationId,
         processGeneration: this.config.processGeneration,
         kernelHash: this.config.kernelHash,
         rulesHash: this.config.rulesHash,
-        playerSlot: slot,
-        seatEpoch,
       },
+      recipients,
     )
   }
 
@@ -494,18 +497,19 @@ export class RoomAuthority {
         this.#state = readState(result.publicState)
         const deliveries: Delivery[] = []
         for (const slot of players) {
-          const seatEpoch = this.#epochOf(slot)
-          const occupant = this.#occupants.get(slot) ?? `slot:${slot}`
-          this.#seats.set(slot, seatEpoch)
-          this.#seatOwner.set(slot, occupant)
+          this.#seats.set(slot, this.#epochOf(slot))
+          this.#seatOwner.set(slot, this.#occupants.get(slot) ?? `slot:${slot}`)
+        }
+        const recipients = players.map((slot) => ({ slot, seatEpoch: this.#epochOf(slot) }))
+        const projected = this.#recipients(result, recipients)
+        for (const { slot, seatEpoch } of recipients)
           deliveries.push({
             slot,
             seatEpoch,
-            occupant,
-            snapshot: this.#recipient(result, slot, seatEpoch),
+            occupant: this.#occupants.get(slot) ?? `slot:${slot}`,
+            snapshot: projected.get(slot)!,
             urgent: true,
           })
-        }
         // Quem entrou na janela do começo entra pela janela segura; quem saiu sai por evento.
         for (const slot of this.#pendingJoins) this.#roster.delete(slot)
         this.#status = 'running'
@@ -715,9 +719,12 @@ export class RoomAuthority {
             result.outcomes.length > 0,
         }
         this.#settleEvents(result, report)
-        for (const [slot, seatEpoch] of this.#seats) {
-          if (!result.privateStates.has(slot)) continue
-          const snapshot = this.#recipient(result, slot, seatEpoch)
+        const recipients = [...this.#seats]
+          .filter(([slot]) => result.privateStates.has(slot))
+          .map(([slot, seatEpoch]) => ({ slot, seatEpoch }))
+        const projected = this.#recipients(result, recipients)
+        for (const { slot, seatEpoch } of recipients) {
+          const snapshot = projected.get(slot)!
           report.deliveries.push({
             slot,
             seatEpoch,

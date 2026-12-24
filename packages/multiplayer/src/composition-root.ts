@@ -27,7 +27,7 @@ import { SubjectPurgeService } from './application/privacy/purge.service'
 import { PrivacyRetentionService } from './application/privacy/retention.service'
 import {
   CHECKPOINT_FORMAT_VERSION,
-  JOURNAL_FORMAT_VERSION,
+  JOURNAL_STORAGE_VERSION,
 } from './application/recovery/checkpoint.service'
 import { JournalRetentionService } from './application/recovery/journal-retention.service'
 import { RoomRecoveryService } from './application/recovery/recover-room.service'
@@ -860,7 +860,7 @@ export function createApplication(
       address: advertisedNodeAddress(env.MP_NODE_ADDRESS, env.PORT, allowLoopback),
       release,
       kernelHash: pool.kernelHash,
-      formats: { checkpoint: CHECKPOINT_FORMAT_VERSION, journal: JOURNAL_FORMAT_VERSION },
+      formats: { checkpoint: CHECKPOINT_FORMAT_VERSION, journal: JOURNAL_STORAGE_VERSION },
       state,
       rooms: (await gateway.localRooms()).length,
       capacity: pool.capacity,
@@ -913,7 +913,7 @@ export function createApplication(
       close: async (roomId) => {
         await gateway?.shutdown(roomId, 'node-drained')
       },
-      formats: { checkpoint: CHECKPOINT_FORMAT_VERSION, journal: JOURNAL_FORMAT_VERSION },
+      formats: { checkpoint: CHECKPOINT_FORMAT_VERSION, journal: JOURNAL_STORAGE_VERSION },
       graceMs: env.MP_DRAIN_GRACE_MS,
       log,
     }).drainNode(processId)

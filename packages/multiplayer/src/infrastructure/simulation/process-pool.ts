@@ -400,8 +400,9 @@ class PooledKernel implements RoomKernel {
 }
 
 /**
- * Pool de processos do kernel (MP-18): no máximo oito salas por processo, afinidade (a sala fica
- * no processo onde abriu) e uma chamada em voo por sala. A thread do Colyseus nunca roda WASM.
+ * Pool de processos do kernel (MP-18): no máximo oito salas por processo, espalhadas entre os
+ * processos antes de dividir a fila (MP-58), afinidade (a sala fica no processo onde abriu) e uma
+ * chamada em voo por sala. A thread do Colyseus nunca roda WASM.
  * Processo travado é morto: a sala travada acaba por orçamento, as outras do mesmo processo
  * perdem o processo, e resposta tardia não existe (o processo não volta).
  */
@@ -427,12 +428,21 @@ export class KernelProcessPool {
     return this.#maxRooms * this.#maxProcesses
   }
 
+  /**
+   * Onde a rodada nova abre (MP-58). Cada processo atende UM pedido por vez: as salas do mesmo
+   * processo dividem a fila, e o tick de cada uma espera os passos das outras. Encher um processo
+   * até oito salas antes de abrir outro fez oito salas 2D andarem a 12 Hz no runner AMD (MP-54)
+   * enquanto os outros processos nem existiam. Por isso a sala nova vai a um processo vazio ou a um
+   * processo novo enquanto houver vaga de processo; só com todos os processos abertos ela divide a
+   * fila, sempre com o processo menos ocupado.
+   */
   #pick(): KernelProcess {
     const open = this.#processes.filter((item) => !item.lost)
     const candidate = open
       .filter((item) => item.rooms.size < this.#maxRooms)
       .sort((a, b) => a.rooms.size - b.rooms.size)[0]
-    if (candidate) return candidate
+    if (candidate && (candidate.rooms.size === 0 || open.length >= this.#maxProcesses))
+      return candidate
     if (open.length >= this.#maxProcesses) throw new RoomKernelError('CAPACITY_REACHED')
     const id = this.#nextId++
     const started = new KernelProcess(id, this.options, (reason) => {

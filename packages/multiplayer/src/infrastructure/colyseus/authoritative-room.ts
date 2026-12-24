@@ -56,6 +56,13 @@ export const JOURNAL_FLUSH_MS = 1_000
 export const CHECKPOINT_EVERY_MS = 5_000
 /** Prefixo durável mais atrasado que isto: a sala para de avançar até o diário alcançar. */
 const DURABLE_LAG_LIMIT_MS = 5_000
+/**
+ * MP-58: a cauda do diário mora no banco até o checkpoint seguinte a cobrir. Sem checkpoint novo
+ * por mais que isto (armazenamento privado fora ou lento), a cauda conta como atraso: passando de
+ * 5 s além disto, a sala para de avançar; de 60 s, fecha com `durability-lost`. Assim a retomada
+ * nunca repete mais que ~35 s de quadros e cabe no orçamento de 60 s.
+ */
+export const TAIL_WITHOUT_CHECKPOINT_MS = 30_000
 const encoder = new TextEncoder()
 
 export interface AuthoritativeRoomDeps {
@@ -804,8 +811,12 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
 
     /** Há quanto tempo o diário tem coisa não durável (ms), ou 0. */
     #durableLag(at: number): number {
-      const since = this.#runtime?.durability.pendingSince ?? null
-      return since === null ? 0 : at - since
+      const durability = this.#runtime?.durability
+      const since = durability?.pendingSince ?? null
+      const tail = durability?.tailSince ?? null
+      const pending = since === null ? 0 : at - since
+      const uncovered = tail === null ? 0 : at - tail - TAIL_WITHOUT_CHECKPOINT_MS
+      return Math.max(pending, uncovered)
     }
 
     async #tick() {

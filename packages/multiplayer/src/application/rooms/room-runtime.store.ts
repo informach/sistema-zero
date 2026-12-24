@@ -21,7 +21,12 @@ import {
   type MultiplayerDatabase,
   withRoomTransaction,
 } from '../../infrastructure/persistence/drizzle/transaction'
-import type { JournalCommandRow, JournalStore, SealedBlobRow } from '../recovery/checkpoint.service'
+import type {
+  JournalBlobRow,
+  JournalCommandRow,
+  JournalStore,
+  SealedBlobRow,
+} from '../recovery/checkpoint.service'
 import { RecoveryRefusal } from '../recovery/checkpoint.service'
 import { closeLockedRoom } from './close-room'
 
@@ -65,7 +70,7 @@ export type RecoveryClaim =
 /** As linhas do diário de uma sala, para a retomada (todas as gerações). */
 export interface JournalRows {
   checkpoint: (SealedBlobRow & { generation: number; seq: number }) | null
-  batches: (SealedBlobRow & { generation: number; firstSeq: number; lastSeq: number })[]
+  batches: (JournalBlobRow & { generation: number; firstSeq: number; lastSeq: number })[]
   operations: { profileId: string; operationId: string }[]
 }
 
@@ -407,7 +412,7 @@ export class RoomRuntimeStore implements JournalStore {
     generation: number
     firstSeq: number
     lastSeq: number
-    blob: SealedBlobRow
+    blob: JournalBlobRow
     commands: JournalCommandRow[]
   }): Promise<void> {
     return this.inRoom(input.roomId, async (context, room) => {
@@ -424,7 +429,9 @@ export class RoomRuntimeStore implements JournalStore {
         lastTick: input.lastSeq,
         firstCursor: cursor,
         lastCursor: cursor + input.commands.length,
-        ...input.blob,
+        ...blobColumns(input.blob),
+        // MP-58: a cauda cifrada mora na linha (o R2 só recebe checkpoints).
+        inlineBlob: input.blob.inline ?? null,
       })
       if (input.commands.length)
         await context.db.insert(roomCommands).values(
@@ -601,6 +608,7 @@ export class RoomRuntimeStore implements JournalStore {
         : null,
       batches: batches.map((batch) => ({
         ...blobColumns(batch),
+        inline: batch.inlineBlob ?? null,
         generation: batch.generation,
         firstSeq: batch.firstTick,
         lastSeq: batch.lastTick,
