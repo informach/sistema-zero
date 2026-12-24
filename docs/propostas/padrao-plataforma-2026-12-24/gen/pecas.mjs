@@ -49,7 +49,7 @@ export const PECAS = `*{box-sizing:border-box}body{margin:0}
 .fx .linha{display:flex;align-items:center;gap:calc(var(--fx-icone)*.6)}.fx .solto{margin-left:auto}
 .fx .campo{display:flex;flex-direction:column;gap:.45em;font-weight:900;font-size:var(--fx-letra)}
 .fx .campo input{min-height:var(--fx-toque);width:100%;border:0;border-radius:var(--fx-raio);padding:0 1em;background:var(--sz-surface);color:var(--sz-ink);font-weight:800;font-size:max(16px,var(--fx-letra));box-shadow:inset 0 0 0 max(var(--fx-contorno),1.5px) var(--campo,#8494ad)}
-.fx .chave{position:relative;flex:none;width:calc(var(--fx-toque)*1.42);height:calc(var(--fx-toque)*.8);border:0;border-radius:99px;background:#6b7a96}
+.fx .chave{position:relative;flex:none;width:max(71px,calc(var(--fx-toque)*1.42));height:max(40px,calc(var(--fx-toque)*.8));border:0;border-radius:99px;background:#6b7a96}
 .fx .chave::after{content:"";position:absolute;top:5px;bottom:5px;left:5px;aspect-ratio:1;border-radius:99px;background:#fff}
 .fx .chave[aria-checked=true]{background:var(--cor-verde)}.fx .chave[aria-checked=true]::after{left:auto;right:5px}
 .fx .menu{display:flex;flex-direction:column;gap:calc(var(--fx-vao)*.22);width:var(--fx-menu);padding:22px 16px;background:var(--menu);color:var(--menu-texto)}
