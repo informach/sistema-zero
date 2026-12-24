@@ -22,13 +22,13 @@ criacao-de-jogos-explorador-a05-p01
 
 [interested, animated voice] O foguete do jogo também faz uma pergunta antes de subir.
 
-[upbeat, encouraging voice] Toque em Rodar. Depois, toque no foguete e descubra o que ele está esperando.
+[upbeat, encouraging voice] Toque na bandeira verde. Depois, toque no foguete e descubra o que ele está esperando.
 
-**Na tela.** No "Oi! Eu sou a Helena.", a Helena no centro, da cintura para cima, acena. O crachá aparece inteiro. No "Hoje o Zappy ilumina o caminho.", o Zappy entra voando, aceso, e para ao lado da Helena. No "No escuro, pode contar comigo!", o Zappy fala, batendo as asas; a Helena olha para ele. No "Você vai montar um foguete que só sobe quando a luz está acesa.", o palco da noite entra ao lado da Helena: a lâmpada, o foguete e o pássaro. No "Vamos começar?", o palco sai. Aparece a porta do clube. **Pausa de 1 s.** No "Para entrar no clube, a Debinha faz uma pergunta: está com o crachá?", a Debinha na porta, com um crachá desenhado na placa. O Dedé chega com o crachá no peito. No "O Dedé está. Ele entra!", a porta abre, e o Dedé passa. No "O ursinho chegou sem crachá. O que acontece?", o ursinho na frente da porta fechada, sem crachá. **Pausa de 3 s.** No "A porta fica fechada. Ele espera.", a porta não se mexe. O Dedé traz um banquinho para o ursinho esperar. No "Toque em Rodar.", o jogo pronto em cheio. Rodar ganha um contorno. No "Depois, toque no foguete e descubra o que ele está esperando.", o contorno passa para o foguete, parado no escuro.
+**Na tela.** No "Oi! Eu sou a Helena.", a Helena no centro, da cintura para cima, acena. O crachá aparece inteiro. No "Hoje o Zappy ilumina o caminho.", o Zappy entra voando, aceso, e para ao lado da Helena. No "No escuro, pode contar comigo!", o Zappy fala, batendo as asas; a Helena olha para ele. No "Você vai montar um foguete que só sobe quando a luz está acesa.", o palco da noite entra ao lado da Helena: a lâmpada, o foguete e o pássaro. No "Vamos começar?", o palco sai. Aparece a porta do clube. **Pausa de 1 s.** No "Para entrar no clube, a Debinha faz uma pergunta: está com o crachá?", a Debinha na porta, com um crachá desenhado na placa. O Dedé chega com o crachá no peito. No "O Dedé está. Ele entra!", a porta abre, e o Dedé passa. No "O ursinho chegou sem crachá. O que acontece?", o ursinho na frente da porta fechada, sem crachá. **Pausa de 3 s.** No "A porta fica fechada. Ele espera.", a porta não se mexe. O Dedé traz um banquinho para o ursinho esperar. No "Toque na bandeira verde.", o jogo pronto em cheio. A mão toca na bandeira verde. No "Depois, toque no foguete e descubra o que ele está esperando.", a mão toca no foguete, no escuro, e ele não sai do lugar. O pássaro pula sem parar.
 
-**Recado do Zappy na página.** Toque em Rodar e toque no foguete. Ele subiu? O que será que ele está esperando?
+**Recado do Zappy na página.** Toque na bandeira verde e toque no foguete. Ele subiu? O que será que ele está esperando?
 
-**Na aula.** Toque em Rodar. Toque no foguete. Depois, toque na lâmpada e no foguete de novo.
+**Na aula.** Toque na bandeira verde. Toque no foguete. Depois, toque na lâmpada e no foguete de novo.
 
 ## Começa no escuro
 

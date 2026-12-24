@@ -303,7 +303,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           roda(
             'Siga o robô com o dedo e descubra por onde ele passa.',
             'robo',
-            'O jogo pronto roda: o robô desce, passa por baixo do cachorro, sobe até o foguete e toca o sino. O dedo segue junto.',
+            'O jogo pronto roda: o robô sobe, passa por cima do cachorro, desce no foguete, e as palmas tocam. O dedo segue junto.',
           ),
         ],
       },
@@ -314,7 +314,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
         roda(
           'Lembra do robô que deu a volta no cachorro?',
           'robo',
-          'O jogo pronto da primeira parte: o robô passa por baixo do cachorro e chega ao foguete.',
+          'O jogo pronto da primeira parte: o robô passa por cima do cachorro e chega ao foguete.',
         ),
         ve(
           'Agora vamos montar o nosso jogo, e quem dá as ordens é você.',
@@ -323,16 +323,10 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
         ),
         CALMA,
         ve(
-          'Primeiro, toque em Expandir.',
-          'botao-expandir',
-          'O Estúdio como a aula mostra. A mão toca em Expandir, o botão em cima do Estúdio, à direita.',
-        ),
-        ve(
-          'Pronto: os blocos de um lado e o jogo do outro!',
+          'Os blocos de um lado e o jogo do outro!',
           'mesa',
-          'O Estúdio ocupa a tela: a coluna das gavetas, a mesa vazia no meio e o palco à direita.',
+          'O Estúdio já ocupa a tela: a coluna das gavetas, a mesa vazia no meio e o palco à direita. A câmera vai até o palco.',
         ),
-        CALMA,
         ve(
           'Os blocos moram nestas gavetas coloridas.',
           'gavetas',
@@ -443,16 +437,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           'Com o robô em cima da primeira casa, os quadrados até o foguete acendem, um a um. Nenhum número aparece.',
         ),
         ANIMA,
-        ve(
-          'Agora é a sua vez!',
-          'mesa',
-          'O segundo Andar some, como na mesa da criança. O Estúdio está grande: ela já tocou em Expandir.',
-        ),
-        ve(
-          'Toque em Expandir.',
-          'botao-expandir',
-          'O botão em cima do Estúdio, à direita. A mão toca nele.',
-        ),
+        ve('Agora é a sua vez!', 'mesa', 'O segundo Andar some, como na mesa da criança.'),
         pega('Na gaveta azul, toque no Andar.', 'mover', 'Andar'),
         ve(
           'Conte as casas até ficar em cima do foguete.',
@@ -510,11 +495,6 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
         ),
         ANIMA,
         ve('Agora é a sua vez!', 'mesa', 'Os dois últimos blocos somem, como na mesa da criança.'),
-        ve(
-          'Toque em Expandir.',
-          'botao-expandir',
-          'O botão em cima do Estúdio, à direita. A mão toca nele.',
-        ),
         pega('Na gaveta azul, toque no Andar.', 'mover', 'Andar'),
         ve(
           'Mude a seta para baixo.',
@@ -577,11 +557,6 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           'Agora é a sua vez!',
           'mesa',
           'O foguete volta ao lugar de antes, como no jogo da criança.',
-        ),
-        ve(
-          'Toque em Expandir.',
-          'botao-expandir',
-          'O botão em cima do Estúdio, à direita. A mão toca nele.',
         ),
         comeco('Toque em Começo, o botão azul.', 'O robô volta para a primeira casa.'),
         ve(
@@ -657,14 +632,14 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           'No jogo é igual: cada personagem tem a sua resposta.',
           ANIMA,
           ve(
-            'Toque em Rodar e espere o pássaro voltar.',
+            'Toque na bandeira verde e espere o pássaro voltar.',
             'botao-rodar',
-            'O palco do jogo pronto. Rodar, o botão verde, ganha um contorno.',
+            'O palco do jogo pronto. A mão toca na bandeira verde. O pássaro some e volta.',
           ),
           ve(
             'Depois, toque no cachorro e no pássaro.',
-            'palco-praia',
-            'Um contorno passa pelo cachorro e pela casa do pássaro.',
+            'palco-floresta',
+            'Um contorno passa pelo cachorro e pelo pássaro.',
           ),
         ],
       },
@@ -978,14 +953,14 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           ),
           ANIMA,
           ve(
-            'Toque em Rodar.',
+            'Toque na bandeira verde.',
             'botao-rodar',
-            'O jogo pronto em cheio. Rodar, o botão verde, ganha um contorno.',
+            'O jogo pronto em cheio. A mão toca na bandeira verde.',
           ),
           ve(
             'Conte nos dedos quantas vezes o peixe vai e volta.',
             'peixe',
-            'O contorno passa para o peixe, que ainda está parado.',
+            'O jogo pronto roda: o peixe vai e volta duas vezes e toca as duas notas no fim.',
           ),
         ],
       },
@@ -1301,14 +1276,14 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           ),
           ANIMA,
           ve(
-            'Toque em Rodar.',
+            'Toque na bandeira verde.',
             'botao-rodar',
-            'Rodar, o botão verde em cima do palco, ganha um contorno.',
+            'A mão toca na bandeira verde, em cima do palco.',
           ),
           ve(
             'Depois, toque na estrela e no pássaro e olhe o placar.',
-            'palco-noite',
-            'Um contorno passa pela estrela, pelo pássaro e pelo placar.',
+            'palco-praia',
+            'A mão toca na estrela, e o placar sobe. Toca no pássaro, e ele desce.',
           ),
         ],
       },
@@ -1602,11 +1577,15 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           VIVA,
           'O foguete do jogo também faz uma pergunta antes de subir.',
           ANIMA,
-          ve('Toque em Rodar.', 'botao-rodar', 'O jogo pronto em cheio. Rodar ganha um contorno.'),
+          ve(
+            'Toque na bandeira verde.',
+            'botao-rodar',
+            'O jogo pronto em cheio. A mão toca na bandeira verde.',
+          ),
           ve(
             'Depois, toque no foguete e descubra o que ele está esperando.',
             'foguete',
-            'O contorno passa para o foguete, parado no escuro.',
+            'A mão toca no foguete, no escuro, e ele não sai do lugar. O pássaro pula sem parar.',
           ),
         ],
       },
@@ -1949,11 +1928,15 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           VIVA,
           'No jogo, um personagem também avisa o outro.',
           ANIMA,
-          ve('Toque em Rodar.', 'botao-rodar', 'O jogo pronto em cheio. Rodar ganha um contorno.'),
+          ve(
+            'Toque na bandeira verde.',
+            'botao-rodar',
+            'O jogo pronto em cheio. A mão toca na bandeira verde.',
+          ),
           ve(
             'Depois, toque só no sapo e veja o que o robô faz.',
             'sapo',
-            'O contorno passa para o sapo. O robô está parado.',
+            'A mão toca no sapo. O robô anda até ele, e a floresta aparece.',
           ),
         ],
       },
@@ -2289,11 +2272,15 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           VIVA,
           'Na mesa 3D, o foguete também sobe e desce.',
           ANIMA,
-          ve('Toque em Rodar.', 'botao-rodar', 'O jogo pronto em cheio. Rodar ganha um contorno.'),
+          ve(
+            'Toque na bandeira verde.',
+            'botao-rodar',
+            'O jogo pronto em cheio. A mão toca na bandeira verde.',
+          ),
           ve(
             'Siga o foguete com o dedo e veja por onde ele passa.',
             'foguete',
-            'O contorno passa para o foguete, parado na mesa.',
+            'O jogo pronto roda: o foguete sobe, passa por cima do cachorro e desce na estrela. O dedo segue junto.',
           ),
         ],
       },
@@ -2607,11 +2594,15 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
             ['cartaz-do-final', 'aparecer'],
           ),
           ANIMA,
-          ve('Toque em Rodar.', 'botao-rodar', 'O jogo pronto em cheio. Rodar ganha um contorno.'),
+          ve(
+            'Toque na bandeira verde.',
+            'botao-rodar',
+            'O jogo pronto em cheio. A mão toca na bandeira verde.',
+          ),
           ve(
             'Depois, toque várias vezes no robô e descubra quando o jogo termina.',
             'robo',
-            'O contorno passa para o robô, ao lado da estrela.',
+            'A mão toca no robô. A cada encontro, a estrela foge e o placar sobe.',
           ),
         ],
       },
@@ -2620,28 +2611,11 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
         cenario: 'pinta-do-explorador',
         terminaEm: 'o desenho pronto na folha e o botão de enviar o desenho em destaque',
         partes: [
-          ALEGRE,
-          ve(
-            'Este é o Pinta, o lugar de desenhar.',
-            'folha-do-pinta',
-            'O Pinta do Explorador, com a folha em branco e as ferramentas em volta.',
-          ),
-          CALMA,
-          ve(
-            'Aqui ficam as formas prontas.',
-            'formas-do-pinta',
-            'O botão da bola e o do quadrado ganham um contorno.',
-          ),
-          ve(
-            'Aqui, o pincel e as cores.',
-            'pincel-do-pinta',
-            'O pincel ganha um contorno. Depois, a fileira de cores.',
-          ),
           VIVA,
           roda(
-            'Eu começo com uma bola bem grande. É o corpo!',
+            'No Pinta, eu começo com uma bola bem grande. É o corpo!',
             'folha-do-pinta',
-            'A mão desenha uma bola que quase enche a folha.',
+            'O Pinta do Explorador, com a folha em branco. A mão desenha uma bola que quase enche a folha.',
           ),
           roda(
             'Dois olhos, uma boca, e já tem alguém aqui.',

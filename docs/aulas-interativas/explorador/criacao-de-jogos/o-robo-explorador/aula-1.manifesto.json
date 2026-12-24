@@ -37,7 +37,7 @@
             "files": {
               "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>O robô explorador</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
               "style.css": "",
-              "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"pronta:robo\", coluna: 0, linha: 1 },\n      { quem: \"pronta:cachorro\", coluna: 2, linha: 1 },\n      { quem: \"pronta:foguete\", coluna: 4, linha: 1 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:robo\",\n        com: [],\n        fazer: function (eu) {\n          eu.andar(\"baixo\", 1);\n          eu.andar(\"direita\", 4);\n          eu.andar(\"cima\", 1);\n          eu.som(\"sino\");\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+              "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"pronta:robo\", coluna: 0, linha: 2 },\n      { quem: \"pronta:cachorro\", coluna: 2, linha: 2 },\n      { quem: \"pronta:foguete\", coluna: 4, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:robo\",\n        com: [],\n        fazer: function (eu) {\n          eu.andar(\"cima\", 1);\n          eu.andar(\"direita\", 4);\n          eu.andar(\"baixo\", 1);\n          eu.som(\"palma\");\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
             },
             "extraFiles": [],
             "assets": [],
@@ -56,17 +56,17 @@
                         {
                           "quem": "pronta:robo",
                           "coluna": 0,
-                          "linha": 1
+                          "linha": 2
                         },
                         {
                           "quem": "pronta:cachorro",
                           "coluna": 2,
-                          "linha": 1
+                          "linha": 2
                         },
                         {
                           "quem": "pronta:foguete",
                           "coluna": 4,
-                          "linha": 1
+                          "linha": 2
                         }
                       ]
                     },
@@ -79,7 +79,7 @@
                           {
                             "type": "cv:command",
                             "method": "andar",
-                            "args": ["baixo", "1"]
+                            "args": ["cima", "1"]
                           },
                           {
                             "type": "cv:command",
@@ -89,12 +89,12 @@
                           {
                             "type": "cv:command",
                             "method": "andar",
-                            "args": ["cima", "1"]
+                            "args": ["baixo", "1"]
                           },
                           {
                             "type": "cv:command",
                             "method": "som",
-                            "args": ["sino"]
+                            "args": ["palma"]
                           }
                         ]
                       }
@@ -118,17 +118,17 @@
                   {
                     "quem": "pronta:robo",
                     "coluna": 0,
-                    "linha": 1
+                    "linha": 2
                   },
                   {
                     "quem": "pronta:cachorro",
                     "coluna": 2,
-                    "linha": 1
+                    "linha": 2
                   },
                   {
                     "quem": "pronta:foguete",
                     "coluna": 4,
-                    "linha": 1
+                    "linha": 2
                   }
                 ]
               },
@@ -144,7 +144,7 @@
                       "block": {
                         "type": "sz_cv_andar",
                         "fields": {
-                          "SETA": "baixo",
+                          "SETA": "cima",
                           "CASAS": "1"
                         },
                         "next": {
@@ -158,14 +158,14 @@
                               "block": {
                                 "type": "sz_cv_andar",
                                 "fields": {
-                                  "SETA": "cima",
+                                  "SETA": "baixo",
                                   "CASAS": "1"
                                 },
                                 "next": {
                                   "block": {
                                     "type": "sz_cv_som",
                                     "fields": {
-                                      "SOM": "sino"
+                                      "SOM": "palma"
                                     }
                                   }
                                 }
@@ -201,14 +201,14 @@
     },
     {
       "key": "video-parte-2",
-      "plannedVideo": "Título: A primeira ordem\n\nOi! Lembra do robô que deu a volta no cachorro? Agora vamos montar o nosso jogo, e quem dá as ordens é você. Primeiro, toque em Expandir. Pronto: os blocos de um lado e o jogo do outro! Os blocos moram nestas gavetas coloridas. O primeiro bloco é o Começar, na gaveta amarela. Olha o robô dentro dele: as ordens são para o robô. Na gaveta azul mora o Andar. A seta diz para que lado. O número diz quantas casas. Cada quadrado do jogo é uma casa. O cachorro está logo ali na frente. Para que lado o robô vai primeiro? Eu escolho para cima! Rodar! O robô subiu uma casa. Agora é a sua vez! Na gaveta amarela, toque no Começar. Na azul, toque no Andar. Mude a seta para cima. Aperte Rodar, a bandeira verde. O robô subiu? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a01-p02). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-robo-explorador.storyboard.md."
+      "plannedVideo": "Título: A primeira ordem\n\nOi! Lembra do robô que deu a volta no cachorro? Agora vamos montar o nosso jogo, e quem dá as ordens é você. Os blocos de um lado e o jogo do outro! Os blocos moram nestas gavetas coloridas. O primeiro bloco é o Começar, na gaveta amarela. Olha o robô dentro dele: as ordens são para o robô. Na gaveta azul mora o Andar. A seta diz para que lado. O número diz quantas casas. Cada quadrado do jogo é uma casa. O cachorro está logo ali na frente. Para que lado o robô vai primeiro? Eu escolho para cima! Rodar! O robô subiu uma casa. Agora é a sua vez! Na gaveta amarela, toque no Começar. Na azul, toque no Andar. Mude a seta para cima. Aperte Rodar, a bandeira verde. O robô subiu? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a01-p02). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-robo-explorador.storyboard.md."
     },
     {
       "key": "ponte-parte-2",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Toque em Expandir. Em Quando, toque no Começar. Em Mover, toque no Andar. Troque a seta para cima. Aperte Rodar. Funcionou? Toque em Verificar projeto."
+        "text": "Em Quando, toque no Começar. Em Mover, toque no Andar. Troque a seta para cima. Aperte Rodar. Funcionou? Toque em Verificar projeto."
       }
     },
     {
@@ -271,38 +271,38 @@
     },
     {
       "key": "video-parte-3",
-      "plannedVideo": "Título: Por cima do cachorro\n\nOi! O nosso robô já sobe uma casa. Agora ele vai passar por cima do cachorro e parar em cima do foguete. Eu pego outro Andar, e ele encaixa embaixo do primeiro. O robô lê de cima para baixo: primeiro sobe, depois vai para o lado. Se eu deixar o número um, onde ele para? Uma casa só. Ainda está longe! Não preciso de mais blocos: eu troco este número. Para descobrir quantas casas, eu conto cada uma em que ele vai pisar. Agora é a sua vez! Toque em Expandir. Na gaveta azul, toque no Andar. Conte as casas até ficar em cima do foguete. Mude o número do bloco. Aperte Rodar. Ele parou em cima do foguete? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a01-p03). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-robo-explorador.storyboard.md."
+      "plannedVideo": "Título: Por cima do cachorro\n\nOi! O nosso robô já sobe uma casa. Agora ele vai passar por cima do cachorro e parar em cima do foguete. Eu pego outro Andar, e ele encaixa embaixo do primeiro. O robô lê de cima para baixo: primeiro sobe, depois vai para o lado. Se eu deixar o número um, onde ele para? Uma casa só. Ainda está longe! Não preciso de mais blocos: eu troco este número. Para descobrir quantas casas, eu conto cada uma em que ele vai pisar. Agora é a sua vez! Na gaveta azul, toque no Andar. Conte as casas até ficar em cima do foguete. Mude o número do bloco. Aperte Rodar. Ele parou em cima do foguete? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a01-p03). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-robo-explorador.storyboard.md."
     },
     {
       "key": "ponte-parte-3",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Toque em Expandir. Em Mover, toque em outro Andar. Conte as casas até o foguete e troque o número. Aperte Rodar. Funcionou? Toque em Verificar projeto."
+        "text": "Em Mover, toque em outro Andar. Conte as casas até o foguete e troque o número. Aperte Rodar. Funcionou? Toque em Verificar projeto."
       }
     },
     {
       "key": "video-parte-4",
-      "plannedVideo": "Título: A chegada\n\nOi! O nosso robô já para bem em cima do foguete. Que ordem falta para ele chegar? Falta descer. Mais um Andar! Desta vez, a seta aponta para baixo. E na gaveta rosa tem o Som, para comemorar a chegada. Rodar! Subiu, passou, desceu e tocou. Agora é a sua vez! Toque em Expandir. Na gaveta azul, toque no Andar. Mude a seta para baixo. Na gaveta rosa, toque no Som. Aperte Rodar. Ele chegou e tocou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a01-p04). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-robo-explorador.storyboard.md."
+      "plannedVideo": "Título: A chegada\n\nOi! O nosso robô já para bem em cima do foguete. Que ordem falta para ele chegar? Falta descer. Mais um Andar! Desta vez, a seta aponta para baixo. E na gaveta rosa tem o Som, para comemorar a chegada. Rodar! Subiu, passou, desceu e tocou. Agora é a sua vez! Na gaveta azul, toque no Andar. Mude a seta para baixo. Na gaveta rosa, toque no Som. Aperte Rodar. Ele chegou e tocou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a01-p04). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-robo-explorador.storyboard.md."
     },
     {
       "key": "ponte-parte-4",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Toque em Expandir. Ponha mais um Andar e troque a seta para baixo. Depois, em Som, toque no Som. Aperte Rodar. Funcionou? Toque em Verificar projeto."
+        "text": "Ponha mais um Andar e troque a seta para baixo. Depois, em Som, toque no Som. Aperte Rodar. Funcionou? Toque em Verificar projeto."
       }
     },
     {
       "key": "video-parte-5",
-      "plannedVideo": "Título: O caminho do seu jeito\n\nOi! O seu robô chega ao foguete! Para mudar alguém de lugar, primeiro eu toco em Começo. Agora o foguete vai mudar de lugar. O programa continua igual. O robô chega? Ele parou no lugar antigo. Errar faz parte! Eu olho onde ele parou e mudo uma coisa só. Agora chegou! Se quiser um desafio extra, faça o robô pular na chegada. Agora é a sua vez! Toque em Expandir. Toque em Começo, o botão azul. Leve o foguete com o dedo para outra casa. Aperte Rodar e veja o que falta. Mude uma coisa por vez, até ele chegar. Quando gostar do resultado, toque em Enviar meu projeto. Depois, toque em Enviar. Este caminho quem planejou foi você!\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a01-p05). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-robo-explorador.storyboard.md."
+      "plannedVideo": "Título: O caminho do seu jeito\n\nOi! O seu robô chega ao foguete! Para mudar alguém de lugar, primeiro eu toco em Começo. Agora o foguete vai mudar de lugar. O programa continua igual. O robô chega? Ele parou no lugar antigo. Errar faz parte! Eu olho onde ele parou e mudo uma coisa só. Agora chegou! Se quiser um desafio extra, faça o robô pular na chegada. Agora é a sua vez! Toque em Começo, o botão azul. Leve o foguete com o dedo para outra casa. Aperte Rodar e veja o que falta. Mude uma coisa por vez, até ele chegar. Quando gostar do resultado, toque em Enviar meu projeto. Depois, toque em Enviar. Este caminho quem planejou foi você!\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a01-p05). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-robo-explorador.storyboard.md."
     },
     {
       "key": "ponte-parte-5",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Toque em Expandir. Depois, em Começo, o botão azul. Leve o foguete com o dedo para outra casa. Aperte Rodar e veja o que falta. Mude uma coisa por vez. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar."
+        "text": "Toque em Começo, o botão azul. Leve o foguete com o dedo para outra casa. Aperte Rodar e veja o que falta. Mude uma coisa por vez. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar."
       }
     },
     {

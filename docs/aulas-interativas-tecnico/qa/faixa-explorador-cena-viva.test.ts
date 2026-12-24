@@ -336,6 +336,49 @@ describe('o quiz ilustrado diz o que o jogo faz', () => {
   })
 })
 
+/** O jogo da primeira parte é o que a criança vai montar: mesmo lugar, mesmo caminho, mesmos números. */
+describe('o jogo pronto faz o que a aula ensina', () => {
+  // Em "Meu jogo", o robô faz o papel do desenho que a criança ainda não fez.
+  const papel = (codigo: string) => codigo.replaceAll('pronta:robo', 'meu-heroi')
+  const partes = (codigo: string) => {
+    const roteiros = codigo.indexOf('roteiros: [')
+    return {
+      palco: codigo.slice(codigo.indexOf('SZCenaViva.cena'), roteiros),
+      programas: codigo
+        .slice(roteiros)
+        .split(/(?=\{ quando:|\{\s+quando:)/)
+        .slice(1)
+        .map((p) => p.slice(0, p.lastIndexOf('}')).replace(/\s+/g, ' ').trim()),
+    }
+  }
+  test.each(CURSOS.map((c) => [c.slug, c] as const))('%s', (slug, curso) => {
+    const jogo = partes(slug === 'meu-jogo-de-explorador' ? papel(curso.jogo) : curso.jogo)
+    const ensinados = curso.passos.slice(0, -1).map((p) => partes(p.depois))
+    expect(jogo.programas.length).toBeGreaterThan(0)
+    for (const { palco } of ensinados) expect(jogo.palco).toBe(palco)
+    const daAula = ensinados.at(-1)!.programas
+    for (const programa of jogo.programas) expect(daAula).toContain(programa)
+    // Só o placar do começo fica de fora: ele é a regra que a criança escolhe na aula 2.
+    expect(daAula.length - jogo.programas.length).toBe(slug === 'guarda-estrelas' ? 1 : 0)
+  })
+
+  test('nenhuma fala nem orientação ensina a operar o Estúdio, e o jogo pronto chama a bandeira pela cor', () => {
+    const textos = [
+      ...CLIPES.map((c) => c.fala),
+      ...CURSOS.flatMap((c) => c.passos.map((p) => p.ponte)),
+    ]
+    expect(textos.filter((t) => /expandir|reduzir|arraste a mesa/i.test(t))).toEqual([])
+    // O jogo pronto tem só a bandeira, sem a palavra Rodar.
+    for (const c of CURSOS) {
+      const abertura = CLIPES.find((v) => v.slug === c.slug && v.parte === 1)!.fala
+      for (const t of [abertura, c.ponteAbertura, c.jogoPronto.instrucoes]) {
+        expect(t).toContain('Toque na bandeira verde')
+        expect(t).not.toContain('Rodar')
+      }
+    }
+  })
+})
+
 /** Projetos com cara de certos e o jogo errado, e jeitos diferentes de acertar. */
 describe('a conferência olha o que acontece no jogo', () => {
   const falta = (slug: string, passo: number, source: string) =>

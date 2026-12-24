@@ -20,13 +20,13 @@ criacao-de-jogos-explorador-a07-p01
 
 [interested, animated voice] Na mesa 3D, o foguete também sobe e desce.
 
-[upbeat, encouraging voice] Toque em Rodar. Siga o foguete com o dedo e veja por onde ele passa.
+[upbeat, encouraging voice] Toque na bandeira verde. Siga o foguete com o dedo e veja por onde ele passa.
 
-**Na tela.** No "Oi! Eu sou a Helena.", a Helena no centro, da cintura para cima, acena. O crachá aparece inteiro. No "O Zappy já está voando.", o Zappy entra voando, aceso, e para ao lado da Helena. No "Voar é comigo mesmo!", o Zappy fala, batendo as asas; a Helena olha para ele. No "Você vai montar um foguete que voa numa mesa 3D e pousa numa estrela.", a mesa 3D do jogo entra ao lado da Helena: o foguete, o cachorro no meio e a estrela. No "Vamos começar?", a mesa do jogo sai. Fica uma mesa de verdade, com uma caixa no meio. **Pausa de 1 s.** No "O avião da Debinha precisa chegar até a bandeirinha.", a Debinha segura um avião de brinquedo numa ponta da mesa. A bandeirinha está na outra. A caixa fica no meio. No "A caixa está no meio. Por onde o avião passa?", o avião parado na frente da caixa. A Debinha olha para a caixa. **Pausa de 3 s.** No "Por cima! Sobe, passa e desce.", o avião sobe duas alturas, passa por cima da caixa e desce na bandeirinha. A sombra dele anda pela mesa. No "Toque em Rodar.", o jogo pronto em cheio. Rodar ganha um contorno. No "Siga o foguete com o dedo e veja por onde ele passa.", o contorno passa para o foguete, parado na mesa.
+**Na tela.** No "Oi! Eu sou a Helena.", a Helena no centro, da cintura para cima, acena. O crachá aparece inteiro. No "O Zappy já está voando.", o Zappy entra voando, aceso, e para ao lado da Helena. No "Voar é comigo mesmo!", o Zappy fala, batendo as asas; a Helena olha para ele. No "Você vai montar um foguete que voa numa mesa 3D e pousa numa estrela.", a mesa 3D do jogo entra ao lado da Helena: o foguete, o cachorro no meio e a estrela. No "Vamos começar?", a mesa do jogo sai. Fica uma mesa de verdade, com uma caixa no meio. **Pausa de 1 s.** No "O avião da Debinha precisa chegar até a bandeirinha.", a Debinha segura um avião de brinquedo numa ponta da mesa. A bandeirinha está na outra. A caixa fica no meio. No "A caixa está no meio. Por onde o avião passa?", o avião parado na frente da caixa. A Debinha olha para a caixa. **Pausa de 3 s.** No "Por cima! Sobe, passa e desce.", o avião sobe duas alturas, passa por cima da caixa e desce na bandeirinha. A sombra dele anda pela mesa. No "Toque na bandeira verde.", o jogo pronto em cheio. A mão toca na bandeira verde. No "Siga o foguete com o dedo e veja por onde ele passa.", o jogo pronto roda: o foguete sobe, passa por cima do cachorro e desce na estrela. O dedo segue junto.
 
-**Recado do Zappy na página.** Toque em Rodar. Siga o foguete com o dedo. Ele encosta no cachorro?
+**Recado do Zappy na página.** Toque na bandeira verde. Siga o foguete com o dedo. Ele encosta no cachorro?
 
-**Na aula.** Toque em Rodar. Por onde o foguete passa para chegar à estrela?
+**Na aula.** Toque na bandeira verde. Por onde o foguete passa para chegar à estrela?
 
 ## Sobe!
 

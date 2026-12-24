@@ -156,7 +156,7 @@
           "ancora": "Siga o robô com o dedo e descubra por onde ele passa.",
           "alvo": "robo",
           "mecanismo": "mover",
-          "detalhe": "O jogo pronto roda: o robô desce, passa por baixo do cachorro, sobe até o foguete e toca o sino. O dedo segue junto."
+          "detalhe": "O jogo pronto roda: o robô sobe, passa por cima do cachorro, desce no foguete, e as palmas tocam. O dedo segue junto."
         }
       ],
       "terminaEm": "o jogo parado, com o contorno no robô e a bandeira verde à vista"
@@ -165,13 +165,12 @@
       "clipe": "criacao-de-jogos-explorador-a01-p02",
       "aula": 1,
       "titulo": "A primeira ordem",
-      "duracaoEstimadaS": 64,
+      "duracaoEstimadaS": 62,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "robo",
         "mesa",
-        "botao-expandir",
         "gavetas",
         "gaveta-quando",
         "bloco-comecar",
@@ -199,12 +198,7 @@
           "alvo": "mesa"
         },
         {
-          "ancora": "Primeiro, toque em Expandir.",
-          "plano": "detalhe",
-          "alvo": "botao-expandir"
-        },
-        {
-          "ancora": "Pronto: os blocos de um lado e o jogo do outro!",
+          "ancora": "Os blocos de um lado e o jogo do outro!",
           "plano": "detalhe",
           "alvo": "mesa"
         },
@@ -298,7 +292,7 @@
           "ancora": "Lembra do robô que deu a volta no cachorro?",
           "alvo": "robo",
           "mecanismo": "mover",
-          "detalhe": "O jogo pronto da primeira parte: o robô passa por baixo do cachorro e chega ao foguete."
+          "detalhe": "O jogo pronto da primeira parte: o robô passa por cima do cachorro e chega ao foguete."
         },
         {
           "ancora": "Agora vamos montar o nosso jogo, e quem dá as ordens é você.",
@@ -307,16 +301,10 @@
           "detalhe": "O Estúdio da aula, com a mesa vazia."
         },
         {
-          "ancora": "Primeiro, toque em Expandir.",
-          "alvo": "botao-expandir",
-          "mecanismo": "contorno-progressivo",
-          "detalhe": "O Estúdio como a aula mostra. A mão toca em Expandir, o botão em cima do Estúdio, à direita."
-        },
-        {
-          "ancora": "Pronto: os blocos de um lado e o jogo do outro!",
+          "ancora": "Os blocos de um lado e o jogo do outro!",
           "alvo": "mesa",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O Estúdio ocupa a tela: a coluna das gavetas, a mesa vazia no meio e o palco à direita."
+          "detalhe": "O Estúdio já ocupa a tela: a coluna das gavetas, a mesa vazia no meio e o palco à direita. A câmera vai até o palco."
         },
         {
           "ancora": "Os blocos moram nestas gavetas coloridas.",
@@ -421,7 +409,7 @@
       "clipe": "criacao-de-jogos-explorador-a01-p03",
       "aula": 1,
       "titulo": "Por cima do cachorro",
-      "duracaoEstimadaS": 55,
+      "duracaoEstimadaS": 54,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -431,7 +419,6 @@
         "robo",
         "numero-do-andar",
         "mesa",
-        "botao-expandir",
         "menu-de-casas",
         "botao-rodar",
         "casa-em-cima-do-foguete",
@@ -486,11 +473,6 @@
           "ancora": "Agora é a sua vez!",
           "plano": "detalhe",
           "alvo": "mesa"
-        },
-        {
-          "ancora": "Toque em Expandir.",
-          "plano": "detalhe",
-          "alvo": "botao-expandir"
         },
         {
           "ancora": "Na gaveta azul, toque no Andar.",
@@ -581,13 +563,7 @@
           "ancora": "Agora é a sua vez!",
           "alvo": "mesa",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O segundo Andar some, como na mesa da criança. O Estúdio está grande: ela já tocou em Expandir."
-        },
-        {
-          "ancora": "Toque em Expandir.",
-          "alvo": "botao-expandir",
-          "mecanismo": "contorno-progressivo",
-          "detalhe": "O botão em cima do Estúdio, à direita. A mão toca nele."
+          "detalhe": "O segundo Andar some, como na mesa da criança."
         },
         {
           "ancora": "Na gaveta azul, toque no Andar.",
@@ -632,7 +608,7 @@
       "clipe": "criacao-de-jogos-explorador-a01-p04",
       "aula": 1,
       "titulo": "A chegada",
-      "duracaoEstimadaS": 38,
+      "duracaoEstimadaS": 37,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -642,7 +618,6 @@
         "gaveta-som",
         "robo",
         "mesa",
-        "botao-expandir",
         "botao-rodar",
         "botao-verificar",
         "mao-crianca"
@@ -685,11 +660,6 @@
           "ancora": "Agora é a sua vez!",
           "plano": "detalhe",
           "alvo": "mesa"
-        },
-        {
-          "ancora": "Toque em Expandir.",
-          "plano": "detalhe",
-          "alvo": "botao-expandir"
         },
         {
           "ancora": "Na gaveta azul, toque no Andar.",
@@ -771,12 +741,6 @@
           "detalhe": "Os dois últimos blocos somem, como na mesa da criança."
         },
         {
-          "ancora": "Toque em Expandir.",
-          "alvo": "botao-expandir",
-          "mecanismo": "contorno-progressivo",
-          "detalhe": "O botão em cima do Estúdio, à direita. A mão toca nele."
-        },
-        {
           "ancora": "Na gaveta azul, toque no Andar.",
           "alvo": "gaveta-mover",
           "mecanismo": "contorno-progressivo",
@@ -819,7 +783,7 @@
       "clipe": "criacao-de-jogos-explorador-a01-p05",
       "aula": 1,
       "titulo": "O caminho do seu jeito",
-      "duracaoEstimadaS": 54,
+      "duracaoEstimadaS": 52,
       "elenco": ["helena", "dede-inventor", "debinha-crianca"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -830,7 +794,6 @@
         "grupo-comecar",
         "gaveta-mover",
         "mesa",
-        "botao-expandir",
         "botao-rodar",
         "botao-enviar",
         "janela-do-envio",
@@ -885,11 +848,6 @@
           "ancora": "Agora é a sua vez!",
           "plano": "detalhe",
           "alvo": "mesa"
-        },
-        {
-          "ancora": "Toque em Expandir.",
-          "plano": "detalhe",
-          "alvo": "botao-expandir"
         },
         {
           "ancora": "Toque em Começo, o botão azul.",
@@ -987,12 +945,6 @@
           "detalhe": "O foguete volta ao lugar de antes, como no jogo da criança."
         },
         {
-          "ancora": "Toque em Expandir.",
-          "alvo": "botao-expandir",
-          "mecanismo": "contorno-progressivo",
-          "detalhe": "O botão em cima do Estúdio, à direita. A mão toca nele."
-        },
-        {
           "ancora": "Toque em Começo, o botão azul.",
           "alvo": "botao-comeco",
           "mecanismo": "contorno-progressivo",
@@ -1050,16 +1002,10 @@
       "clipe": "criacao-de-jogos-explorador-a02-p01",
       "aula": 2,
       "titulo": "Cada um do seu jeito",
-      "duracaoEstimadaS": 46,
+      "duracaoEstimadaS": 47,
       "elenco": ["helena", "zappy", "dede-crianca", "debinha-crianca"],
       "cenario": "sala-do-clube",
-      "objetos": [
-        "palco-floresta",
-        "plaquinha-do-sapato",
-        "plaquinha-da-mao",
-        "botao-rodar",
-        "palco-praia"
-      ],
+      "objetos": ["palco-floresta", "plaquinha-do-sapato", "plaquinha-da-mao", "botao-rodar"],
       "planos": [
         {
           "ancora": "Oi! Eu sou a Helena.",
@@ -1098,14 +1044,14 @@
           "plano": "conjunto"
         },
         {
-          "ancora": "Toque em Rodar e espere o pássaro voltar.",
+          "ancora": "Toque na bandeira verde e espere o pássaro voltar.",
           "plano": "detalhe",
           "alvo": "botao-rodar"
         },
         {
           "ancora": "Depois, toque no cachorro e no pássaro.",
           "plano": "detalhe",
-          "alvo": "palco-praia"
+          "alvo": "palco-floresta"
         }
       ],
       "eventos": [
@@ -1201,16 +1147,16 @@
           "detalhe": "A Helena toca na plaquinha. A Debinha bate palma. O Dedé fica parado e sorri."
         },
         {
-          "ancora": "Toque em Rodar e espere o pássaro voltar.",
+          "ancora": "Toque na bandeira verde e espere o pássaro voltar.",
           "alvo": "botao-rodar",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O palco do jogo pronto. Rodar, o botão verde, ganha um contorno."
+          "detalhe": "O palco do jogo pronto. A mão toca na bandeira verde. O pássaro some e volta."
         },
         {
           "ancora": "Depois, toque no cachorro e no pássaro.",
-          "alvo": "palco-praia",
+          "alvo": "palco-floresta",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "Um contorno passa pelo cachorro e pela casa do pássaro."
+          "detalhe": "Um contorno passa pelo cachorro e pelo pássaro."
         }
       ],
       "terminaEm": "o palco sem o pássaro e o contorno em Rodar"
@@ -2189,7 +2135,7 @@
           "plano": "conjunto"
         },
         {
-          "ancora": "Toque em Rodar.",
+          "ancora": "Toque na bandeira verde.",
           "plano": "detalhe",
           "alvo": "botao-rodar"
         },
@@ -2299,16 +2245,16 @@
           "detalhe": "As pegadas se copiam. O desenho da palma continua um só."
         },
         {
-          "ancora": "Toque em Rodar.",
+          "ancora": "Toque na bandeira verde.",
           "alvo": "botao-rodar",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O jogo pronto em cheio. Rodar, o botão verde, ganha um contorno."
+          "detalhe": "O jogo pronto em cheio. A mão toca na bandeira verde."
         },
         {
           "ancora": "Conte nos dedos quantas vezes o peixe vai e volta.",
           "alvo": "peixe",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O contorno passa para o peixe, que ainda está parado."
+          "detalhe": "O jogo pronto roda: o peixe vai e volta duas vezes e toca as duas notas no fim."
         }
       ],
       "terminaEm": "o peixe parado na lagoa e o contorno em Rodar"
@@ -3129,8 +3075,7 @@
         "estrela-de-papel",
         "estrela-que-sai",
         "placar-de-estrelas",
-        "botao-rodar",
-        "palco-noite"
+        "botao-rodar"
       ],
       "planos": [
         {
@@ -3175,14 +3120,14 @@
           "alvo": "placar-de-estrelas"
         },
         {
-          "ancora": "Toque em Rodar.",
+          "ancora": "Toque na bandeira verde.",
           "plano": "detalhe",
           "alvo": "botao-rodar"
         },
         {
           "ancora": "Depois, toque na estrela e no pássaro e olhe o placar.",
           "plano": "detalhe",
-          "alvo": "palco-noite"
+          "alvo": "palco-praia"
         }
       ],
       "eventos": [
@@ -3275,16 +3220,16 @@
           "detalhe": "O jogo pronto em cheio, com um contorno no placar vazio."
         },
         {
-          "ancora": "Toque em Rodar.",
+          "ancora": "Toque na bandeira verde.",
           "alvo": "botao-rodar",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "Rodar, o botão verde em cima do palco, ganha um contorno."
+          "detalhe": "A mão toca na bandeira verde, em cima do palco."
         },
         {
           "ancora": "Depois, toque na estrela e no pássaro e olhe o placar.",
-          "alvo": "palco-noite",
+          "alvo": "palco-praia",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "Um contorno passa pela estrela, pelo pássaro e pelo placar."
+          "detalhe": "A mão toca na estrela, e o placar sobe. Toca no pássaro, e ele desce."
         }
       ],
       "terminaEm": "o placar vazio e o contorno em Rodar"
@@ -4164,7 +4109,7 @@
       "clipe": "criacao-de-jogos-explorador-a05-p01",
       "aula": 5,
       "titulo": "Só se for sim",
-      "duracaoEstimadaS": 43,
+      "duracaoEstimadaS": 44,
       "elenco": ["helena", "zappy", "dede-crianca", "debinha-crianca"],
       "cenario": "entrada-do-clube",
       "objetos": ["palco-noite", "porta-do-clube", "ursinho", "botao-rodar", "foguete"],
@@ -4206,7 +4151,7 @@
           "plano": "conjunto"
         },
         {
-          "ancora": "Toque em Rodar.",
+          "ancora": "Toque na bandeira verde.",
           "plano": "detalhe",
           "alvo": "botao-rodar"
         },
@@ -4305,16 +4250,16 @@
           "detalhe": "A porta não se mexe. O Dedé traz um banquinho para o ursinho esperar."
         },
         {
-          "ancora": "Toque em Rodar.",
+          "ancora": "Toque na bandeira verde.",
           "alvo": "botao-rodar",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O jogo pronto em cheio. Rodar ganha um contorno."
+          "detalhe": "O jogo pronto em cheio. A mão toca na bandeira verde."
         },
         {
           "ancora": "Depois, toque no foguete e descubra o que ele está esperando.",
           "alvo": "foguete",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O contorno passa para o foguete, parado no escuro."
+          "detalhe": "A mão toca no foguete, no escuro, e ele não sai do lugar. O pássaro pula sem parar."
         }
       ],
       "terminaEm": "o palco escuro e o contorno em Rodar"
@@ -5463,7 +5408,7 @@
           "plano": "conjunto"
         },
         {
-          "ancora": "Toque em Rodar.",
+          "ancora": "Toque na bandeira verde.",
           "plano": "detalhe",
           "alvo": "botao-rodar"
         },
@@ -5562,16 +5507,16 @@
           "detalhe": "O Dedé fica no lugar e mostra o coração desenhado."
         },
         {
-          "ancora": "Toque em Rodar.",
+          "ancora": "Toque na bandeira verde.",
           "alvo": "botao-rodar",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O jogo pronto em cheio. Rodar ganha um contorno."
+          "detalhe": "O jogo pronto em cheio. A mão toca na bandeira verde."
         },
         {
           "ancora": "Depois, toque só no sapo e veja o que o robô faz.",
           "alvo": "sapo",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O contorno passa para o sapo. O robô está parado."
+          "detalhe": "A mão toca no sapo. O robô anda até ele, e a floresta aparece."
         }
       ],
       "terminaEm": "o sapo e o robô parados e o contorno em Rodar"
@@ -6603,7 +6548,7 @@
           "plano": "conjunto"
         },
         {
-          "ancora": "Toque em Rodar.",
+          "ancora": "Toque na bandeira verde.",
           "plano": "detalhe",
           "alvo": "botao-rodar"
         },
@@ -6686,16 +6631,16 @@
           "detalhe": "O avião sobe duas alturas, passa por cima da caixa e desce na bandeirinha. A sombra dele anda pela mesa."
         },
         {
-          "ancora": "Toque em Rodar.",
+          "ancora": "Toque na bandeira verde.",
           "alvo": "botao-rodar",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O jogo pronto em cheio. Rodar ganha um contorno."
+          "detalhe": "O jogo pronto em cheio. A mão toca na bandeira verde."
         },
         {
           "ancora": "Siga o foguete com o dedo e veja por onde ele passa.",
           "alvo": "foguete",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O contorno passa para o foguete, parado na mesa."
+          "detalhe": "O jogo pronto roda: o foguete sobe, passa por cima do cachorro e desce na estrela. O dedo segue junto."
         }
       ],
       "terminaEm": "o foguete parado na mesa 3D e o contorno em Rodar"
@@ -7654,7 +7599,7 @@
           "plano": "conjunto"
         },
         {
-          "ancora": "Toque em Rodar.",
+          "ancora": "Toque na bandeira verde.",
           "plano": "detalhe",
           "alvo": "botao-rodar"
         },
@@ -7758,16 +7703,16 @@
           "detalhe": "A Helena mostra um cartaz com três estrelas e uma bandeira de chegada."
         },
         {
-          "ancora": "Toque em Rodar.",
+          "ancora": "Toque na bandeira verde.",
           "alvo": "botao-rodar",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O jogo pronto em cheio. Rodar ganha um contorno."
+          "detalhe": "O jogo pronto em cheio. A mão toca na bandeira verde."
         },
         {
           "ancora": "Depois, toque várias vezes no robô e descubra quando o jogo termina.",
           "alvo": "robo",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O contorno passa para o robô, ao lado da estrela."
+          "detalhe": "A mão toca no robô. A cada encontro, a estrela foge e o placar sobe."
         }
       ],
       "terminaEm": "o robô e a estrela parados e o contorno em Rodar"
@@ -7776,35 +7721,19 @@
       "clipe": "criacao-de-jogos-explorador-a08-p02",
       "aula": 8,
       "titulo": "O seu personagem",
-      "duracaoEstimadaS": 39,
+      "duracaoEstimadaS": 32,
       "elenco": ["helena"],
       "cenario": "pinta-do-explorador",
       "objetos": [
         "folha-do-pinta",
-        "formas-do-pinta",
-        "pincel-do-pinta",
         "desenho-da-helena",
+        "pincel-do-pinta",
         "botao-enviar-desenho",
         "mao-crianca"
       ],
       "planos": [
         {
-          "ancora": "Este é o Pinta, o lugar de desenhar.",
-          "plano": "detalhe",
-          "alvo": "folha-do-pinta"
-        },
-        {
-          "ancora": "Aqui ficam as formas prontas.",
-          "plano": "detalhe",
-          "alvo": "formas-do-pinta"
-        },
-        {
-          "ancora": "Aqui, o pincel e as cores.",
-          "plano": "detalhe",
-          "alvo": "pincel-do-pinta"
-        },
-        {
-          "ancora": "Eu começo com uma bola bem grande. É o corpo!",
+          "ancora": "No Pinta, eu começo com uma bola bem grande. É o corpo!",
           "plano": "proximo",
           "alvo": "folha-do-pinta"
         },
@@ -7840,28 +7769,10 @@
       ],
       "eventos": [
         {
-          "ancora": "Este é o Pinta, o lugar de desenhar.",
-          "alvo": "folha-do-pinta",
-          "mecanismo": "contorno-progressivo",
-          "detalhe": "O Pinta do Explorador, com a folha em branco e as ferramentas em volta."
-        },
-        {
-          "ancora": "Aqui ficam as formas prontas.",
-          "alvo": "formas-do-pinta",
-          "mecanismo": "contorno-progressivo",
-          "detalhe": "O botão da bola e o do quadrado ganham um contorno."
-        },
-        {
-          "ancora": "Aqui, o pincel e as cores.",
-          "alvo": "pincel-do-pinta",
-          "mecanismo": "contorno-progressivo",
-          "detalhe": "O pincel ganha um contorno. Depois, a fileira de cores."
-        },
-        {
-          "ancora": "Eu começo com uma bola bem grande. É o corpo!",
+          "ancora": "No Pinta, eu começo com uma bola bem grande. É o corpo!",
           "alvo": "folha-do-pinta",
           "mecanismo": "mover",
-          "detalhe": "A mão desenha uma bola que quase enche a folha."
+          "detalhe": "O Pinta do Explorador, com a folha em branco. A mão desenha uma bola que quase enche a folha."
         },
         {
           "ancora": "Dois olhos, uma boca, e já tem alguém aqui.",

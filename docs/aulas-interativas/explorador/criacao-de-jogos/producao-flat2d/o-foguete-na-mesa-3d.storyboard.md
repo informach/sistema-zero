@@ -18,8 +18,8 @@ Duração estimada: 39 s (pela fala) · Elenco: Helena, Zappy, Debinha criança 
 | 6 | “O avião da Debinha precisa chegar até a bandeirinha.” | conjunto | A Debinha segura um avião de brinquedo numa ponta da mesa. A bandeirinha está na outra. A caixa fica no meio. | Debinha criança `apresentar` | cenário | situar |
 | 7 | “A caixa está no meio. Por onde o avião passa?” | conjunto | O avião parado na frente da caixa. A Debinha olha para a caixa. **Pausa de 3 s.** | Helena `escuta` | tudo | dar tempo de pensar |
 | 8 | “Por cima! Sobe, passa e desce.” | conjunto | O avião sobe duas alturas, passa por cima da caixa e desce na bandeirinha. A sombra dele anda pela mesa. | Debinha criança `comemorar` | cenário | mostrar a altura |
-| 9 | “Toque em Rodar.” | detalhe | O jogo pronto em cheio. Rodar ganha um contorno. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 10 | “Siga o foguete com o dedo e veja por onde ele passa.” | detalhe | O contorno passa para o foguete, parado na mesa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 9 | “Toque na bandeira verde.” | detalhe | O jogo pronto em cheio. A mão toca na bandeira verde. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 10 | “Siga o foguete com o dedo e veja por onde ele passa.” | detalhe | O jogo pronto roda: o foguete sobe, passa por cima do cachorro e desce na estrela. O dedo segue junto. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
 
 **Voz do Zappy:** “Voar é comigo mesmo!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 

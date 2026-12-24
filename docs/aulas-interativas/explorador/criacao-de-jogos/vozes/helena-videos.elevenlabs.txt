@@ -18,9 +18,7 @@
 
 [pleased, lively voice] Oi! Lembra do robô que deu a volta no cachorro? Agora vamos montar o nosso jogo, e quem dá as ordens é você.
 
-[confident, clear, unhurried voice] Primeiro, toque em Expandir. Pronto: os blocos de um lado e o jogo do outro!
-
-[confident, clear, unhurried voice] Os blocos moram nestas gavetas coloridas. O primeiro bloco é o Começar, na gaveta amarela. Olha o robô dentro dele: as ordens são para o robô.
+[confident, clear, unhurried voice] Os blocos de um lado e o jogo do outro! Os blocos moram nestas gavetas coloridas. O primeiro bloco é o Começar, na gaveta amarela. Olha o robô dentro dele: as ordens são para o robô.
 
 [confident, clear, unhurried voice] Na gaveta azul mora o Andar. A seta diz para que lado. O número diz quantas casas. Cada quadrado do jogo é uma casa.
 
@@ -42,7 +40,7 @@
 
 [confident, clear, unhurried voice] Não preciso de mais blocos: eu troco este número. Para descobrir quantas casas, eu conto cada uma em que ele vai pisar.
 
-[upbeat, encouraging voice] Agora é a sua vez! Toque em Expandir. Na gaveta azul, toque no Andar. Conte as casas até ficar em cima do foguete. Mude o número do bloco. Aperte Rodar. Ele parou em cima do foguete? Toque em Verificar projeto.
+[upbeat, encouraging voice] Agora é a sua vez! Na gaveta azul, toque no Andar. Conte as casas até ficar em cima do foguete. Mude o número do bloco. Aperte Rodar. Ele parou em cima do foguete? Toque em Verificar projeto.
 
 [long pause]
 
@@ -54,7 +52,7 @@
 
 [interested, animated voice] E na gaveta rosa tem o Som, para comemorar a chegada. Rodar! Subiu, passou, desceu e tocou.
 
-[upbeat, encouraging voice] Agora é a sua vez! Toque em Expandir. Na gaveta azul, toque no Andar. Mude a seta para baixo. Na gaveta rosa, toque no Som. Aperte Rodar. Ele chegou e tocou? Toque em Verificar projeto.
+[upbeat, encouraging voice] Agora é a sua vez! Na gaveta azul, toque no Andar. Mude a seta para baixo. Na gaveta rosa, toque no Som. Aperte Rodar. Ele chegou e tocou? Toque em Verificar projeto.
 
 [long pause]
 
@@ -68,7 +66,7 @@
 
 [interested, animated voice] Se quiser um desafio extra, faça o robô pular na chegada.
 
-[upbeat, encouraging voice] Agora é a sua vez! Toque em Expandir. Toque em Começo, o botão azul. Leve o foguete com o dedo para outra casa. Aperte Rodar e veja o que falta. Mude uma coisa por vez, até ele chegar. Quando gostar do resultado, toque em Enviar meu projeto. Depois, toque em Enviar.
+[upbeat, encouraging voice] Agora é a sua vez! Toque em Começo, o botão azul. Leve o foguete com o dedo para outra casa. Aperte Rodar e veja o que falta. Mude uma coisa por vez, até ele chegar. Quando gostar do resultado, toque em Enviar meu projeto. Depois, toque em Enviar.
 
 [pleased, lively voice] Este caminho quem planejou foi você!
 
@@ -90,7 +88,7 @@
 
 [interested, animated voice] No jogo é igual: cada personagem tem a sua resposta.
 
-[upbeat, encouraging voice] Toque em Rodar e espere o pássaro voltar. Depois, toque no cachorro e no pássaro.
+[upbeat, encouraging voice] Toque na bandeira verde e espere o pássaro voltar. Depois, toque no cachorro e no pássaro.
 
 [long pause]
 
@@ -170,7 +168,7 @@
 
 [pleased, lively voice] O passo! A palma foi só no final.
 
-[upbeat, encouraging voice] Toque em Rodar. Conte nos dedos quantas vezes o peixe vai e volta.
+[upbeat, encouraging voice] Toque na bandeira verde. Conte nos dedos quantas vezes o peixe vai e volta.
 
 [long pause]
 
@@ -256,7 +254,7 @@
 
 [pleased, lively voice] Uma! O placar do jogo faz a mesma conta.
 
-[upbeat, encouraging voice] Toque em Rodar. Depois, toque na estrela e no pássaro e olhe o placar.
+[upbeat, encouraging voice] Toque na bandeira verde. Depois, toque na estrela e no pássaro e olhe o placar.
 
 [long pause]
 
@@ -344,7 +342,7 @@
 
 [interested, animated voice] O foguete do jogo também faz uma pergunta antes de subir.
 
-[upbeat, encouraging voice] Toque em Rodar. Depois, toque no foguete e descubra o que ele está esperando.
+[upbeat, encouraging voice] Toque na bandeira verde. Depois, toque no foguete e descubra o que ele está esperando.
 
 [long pause]
 
@@ -444,7 +442,7 @@
 
 [interested, animated voice] No jogo, um personagem também avisa o outro.
 
-[upbeat, encouraging voice] Toque em Rodar. Depois, toque só no sapo e veja o que o robô faz.
+[upbeat, encouraging voice] Toque na bandeira verde. Depois, toque só no sapo e veja o que o robô faz.
 
 [long pause]
 
@@ -530,7 +528,7 @@
 
 [interested, animated voice] Na mesa 3D, o foguete também sobe e desce.
 
-[upbeat, encouraging voice] Toque em Rodar. Siga o foguete com o dedo e veja por onde ele passa.
+[upbeat, encouraging voice] Toque na bandeira verde. Siga o foguete com o dedo e veja por onde ele passa.
 
 [long pause]
 
@@ -612,15 +610,11 @@
 
 [interested, animated voice] Falta combinar um final!
 
-[upbeat, encouraging voice] Toque em Rodar. Depois, toque várias vezes no robô e descubra quando o jogo termina.
+[upbeat, encouraging voice] Toque na bandeira verde. Depois, toque várias vezes no robô e descubra quando o jogo termina.
 
 [long pause]
 
-[pleased, lively voice] Este é o Pinta, o lugar de desenhar.
-
-[confident, clear, unhurried voice] Aqui ficam as formas prontas. Aqui, o pincel e as cores.
-
-[interested, animated voice] Eu começo com uma bola bem grande. É o corpo! Dois olhos, uma boca, e já tem alguém aqui.
+[interested, animated voice] No Pinta, eu começo com uma bola bem grande. É o corpo! Dois olhos, uma boca, e já tem alguém aqui.
 
 [curious] Quem vai morar no seu jogo?
 

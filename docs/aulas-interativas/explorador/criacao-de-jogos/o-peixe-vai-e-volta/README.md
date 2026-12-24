@@ -20,7 +20,7 @@ Trilha **Criação de Jogos · Explorador**, item 3 de 8. Serve a quem começa h
 
 | Parte | Vídeo | O que a criança faz |
 | --- | --- | --- |
-| 1. De novo e uma vez só | `criacao-de-jogos-explorador-a03-p01` | Toque em Rodar. Quantas vezes o peixe vai e volta? E a música, quantas vezes toca? |
+| 1. De novo e uma vez só | `criacao-de-jogos-explorador-a03-p01` | Toque na bandeira verde. Quantas vezes o peixe vai e volta? E a música, quantas vezes toca? |
 | 2. O bloco que repete | `criacao-de-jogos-explorador-a03-p02` | Pôr um Andar dentro do Repetir e contar as casas. |
 | 3. Antes de rodar: quantas casas? | quiz ilustrado | Prever: O peixe vai fazer este programa. Até onde ele nada? |
 | 4. Vai e volta | `criacao-de-jogos-explorador-a03-p03` | Levar a volta para dentro do Repetir. |

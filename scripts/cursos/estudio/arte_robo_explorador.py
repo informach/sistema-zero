@@ -179,7 +179,7 @@ def contorno(nome, w, h, raio):
 
 def contornos():
     m = json.loads(MEDIDAS.read_text(encoding='utf8'))['o-robo-explorador']
-    for nome, medida, raio in [('expandir', 'botao-expandir', 22), ('verificar', 'botao-verificar', 24), ('enviar', 'botao-enviar', 22),
+    for nome, medida, raio in [('verificar', 'botao-verificar', 24), ('enviar', 'botao-enviar', 22),
                                ('confirmar', 'botao-confirmar', 22), ('gaveta', 'escolhida-quando', 22), ('seta', 'campo-seta-setas-1', 24),
                                ('numero', 'campo-casas-setas-1', 24), ('item', 'item-setas-1-2-cima', 24)]:
         _, _, w, h = m['o-robo-explorador-' + medida]
@@ -203,8 +203,29 @@ def mesa():
     A.grava('robo-escurecer', '<rect width="1366" height="965" fill="#0f1a33" opacity=".55"/>', 1366, 965)
 
 
+def mao():
+    """A mão que toca na tela, vista pelas costas: o indicador esticado e só o alto dos outros três dedos, atrás dele.
+
+    A ponta do indicador fica em A.DEDO, como na mão do Faísca. Não desenhe os dedos dobrados inteiros sobre a palma:
+    eles parecem dobrados para fora.
+    """
+    pele, risco = '#ffbc90', '#c9693f'
+    forma = ('M37 196V37A25 25 0 0 1 87 37V113A22 22 0 0 1 131 113V134A22 22 0 0 1 175 134V153A22 22 0 0 1 219 153V226'
+             'C219 262 210 286 192 316H76C70 288 46 263 30 243L-14 187C-28 168 0 142 18 162Z')
+    s = '<g transform="translate(8 6) rotate(-14 62 24)">'
+    s += f'<path d="{forma}" transform="translate(0 9)" fill="{risco}" stroke="{risco}" stroke-width="7" stroke-linejoin="round"/>'
+    s += '<path d="M78 322H194L214 434H63Z" fill="#3f7bea"/>'
+    s += f'<path d="{forma}" fill="{pele}" stroke="{risco}" stroke-width="7" stroke-linejoin="round"/>'
+    s += caixa(58, 300, 154, 44, 14, '#5b95ff')
+    # O vão entre os dedos: um risco curto que nasce entre as pontas e some na mão.
+    s += traco('M87 113V168M131 134V178M175 153V188', risco, 7)
+    s += '<path d="M47 38A15 17 0 0 1 77 38V50A15 9 0 0 1 47 50Z" fill="#ffe3cf"/></g>'
+    A.grava('mao', s, 330, 430)
+
+
 def gerar():
     A.PREFIXO = 'explorador-cv-'
+    mao()
     mesa()
     parede()
     sala()
