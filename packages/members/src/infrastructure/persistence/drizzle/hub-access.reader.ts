@@ -4,7 +4,7 @@ import { AccessCheckService } from '../../../application/access-check/access-che
 import type { HubAccessReadPort } from '../../../application/access-check/hub-access-read.port'
 import { LearningIdentityUnavailableError } from '../../../domain/learning/learning-identity.errors'
 import { DrizzleAccessRightsRepository } from './access-rights.repository'
-import { adultFamilyPackageUntilOn } from './adult-family-package'
+import { adultFamilyPackageUntilOn, learnerFamilyPackageUntilOn } from './adult-family-package'
 import { DrizzleCourseRepository } from './course.repository'
 import type { Database } from './db'
 import { readActiveEntitlements } from './entitlement.repository'
@@ -71,7 +71,24 @@ export function createHubAccessReader(db: Database, clock: () => Date): HubAcces
               window.assertCurrent()
               return until
             }
-            const result = await work({ access, controls, positive, adultCommunityUntil })
+            const learnerCommunityUntil = async (familyId: string, profileId: string) => {
+              await budget()
+              const until = await learnerFamilyPackageUntilOn(
+                tx,
+                familyId,
+                profileId,
+                new Date(window.assertCurrent()).toISOString(),
+              )
+              window.assertCurrent()
+              return until
+            }
+            const result = await work({
+              access,
+              controls,
+              positive,
+              adultCommunityUntil,
+              learnerCommunityUntil,
+            })
             window.assertCurrent()
             return result
           },

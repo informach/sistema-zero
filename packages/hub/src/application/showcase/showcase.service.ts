@@ -292,7 +292,7 @@ export class ShowcaseService {
       adultWalls?: ReadonlySet<string>
       /**
        * P1-14: escolha do responsável sobre publicar nos espaços do Sistema Zero. Sem fonte
-       * configurada (produção ainda sem o Auth no Hub), a checagem fica desligada e o boot avisa.
+       * configurada, a composição usa uma fonte indisponível e a publicação infantil fica fechada.
        */
       consent?: PublicationConsentSource
       /**
@@ -887,6 +887,7 @@ export class ShowcaseService {
     } catch {
       throw new AccessUnavailableError()
     }
+    if (access.familyCommunity) return
     if (access.allocationRequired) {
       if (access.profileSpaceAccess?.publishRefs.has(MURAL_FULL_REF) !== true)
         throw new PostingNotAllowedError('O acesso deste perfil não permite publicar neste mural')

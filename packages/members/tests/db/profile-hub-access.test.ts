@@ -311,6 +311,49 @@ describe.skipIf(!accessRightsDatabaseUrl)('mural por perfil, fonte e espaço rea
     expect((await readTools([randomUUID()])).access.communities).toEqual([])
     expect((await readTools([familyId], randomUUID())).access.communities).toEqual([])
     expect((await readTools([familyId], account, 0)).access.communities).toEqual([])
+    const learnerId = randomUUID(),
+      spaceId = randomUUID(),
+      key = 'mural-dos-criadores'
+    const learner = async (subjectId = learnerId, allocationRequired = true) => {
+      const actor = freeToolActorFixture({
+        clock,
+        kind: 'learner_profile',
+        subjectId,
+        familyId,
+        allocationRequired,
+      })
+      const hub = new HubAccessCheckService({
+        actors: { resolve: async () => actor },
+        reader: createHubAccessReader(db, clock),
+      })
+      const result = await hub.execute({
+        purpose: 'hub_access_check_v1',
+        actor: actor.actor,
+        courseRefs: [],
+        communityRefs: [key],
+        communityTargets: [{ spaceId, readRefs: [key], publishRefs: [key] }],
+      })
+      if (result.state !== 'resolved') throw Error('unresolved')
+      expect(result.access.hasMasterKids).toBe(false)
+      expect(result.access.communities).toEqual([])
+      return result
+    }
+    expect((await learner()).access.familyCommunity).toBeUndefined()
+    const allocate = async () => {
+      const allocationId = randomUUID()
+      await rights.allocate(
+        { operationId: randomUUID(), allocationId, source, profileId: learnerId },
+        clock(),
+      )
+      return allocationId
+    }
+    const allocationId = await allocate()
+    expect((await learner()).access.familyCommunity).toBe(true)
+    expect((await learner(learnerId, false)).access.familyCommunity).toBe(true)
+    expect((await learner(randomUUID())).access.familyCommunity).toBeUndefined()
+    await rights.release({ operationId: randomUUID(), allocationId, expectedVersion: 1 }, clock())
+    expect((await learner()).access.familyCommunity).toBeUndefined()
+    await allocate()
     const answer = await read([randomUUID(), familyId])
     expect(answer.access.communities).toEqual([club, full])
     expect((await read([familyId], 'adult_account', [club])).access.communities).toEqual([club])
@@ -320,7 +363,9 @@ describe.skipIf(!accessRightsDatabaseUrl)('mural por perfil, fonte e espaço rea
     now = at + 900
     expect((await readTools()).nextChangeAt).toEqual(end)
     expect((await read([familyId])).validUntil).toEqual(end.toISOString())
+    expect((await learner()).validUntil).toEqual(end.toISOString())
     now = at + 1500
+    expect((await learner()).access.familyCommunity).toBeUndefined()
     expect((await readTools()).access.communities).toEqual([])
     expect((await read([familyId])).access.communities).toEqual([])
     await expect(save('pinta')).rejects.toThrow('Seu acesso atual não permite reservar')
@@ -330,6 +375,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('mural por perfil, fonte e espaço rea
       .update(accessGrantSources)
       .set({ state: 'revoked', version: 2 })
       .where(eq(accessGrantSources.id, source.id))
+    expect((await learner()).access.familyCommunity).toBeUndefined()
     await expect(reserveAgain()).rejects.toThrow('Seu acesso atual não permite reservar')
     expect((await readTools()).access.communities).toEqual([])
     expect(await school(account)).toBeNull()
