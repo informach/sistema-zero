@@ -83,10 +83,11 @@ export class RoomRecoveryService {
     const wall = (this.deps.wallClock ?? Date.now)()
     if (opened.accessEnd !== null && opened.accessEnd.getTime() <= wall)
       return closed('access-ended')
-    // Revogado durante a queda (aviso perdido com o processo): confere antes de reabrir.
+    // Revogado ou com a publicação retirada durante a queda (aviso perdido com o processo):
+    // confere antes de reabrir, e fecha pelo motivo do fim.
     if (this.deps.rights) {
       const rights = await this.deps.rights.recheck(opened)
-      if (rights.kind === 'denied') return closed('access-ended')
+      if (rights.kind === 'denied') return closed(rights.reason)
       if (rights.kind === 'allowed')
         opened = { ...opened, accessEnd: rights.accessEnd, recheckAt: rights.recheckAt }
     }

@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { PROFILE_REVOCATION_PATH } from '@sistemazero/core/multiplayer/profile-revocation'
+import { PUBLICATION_WITHDRAWAL_PATH } from '@sistemazero/core/multiplayer/publication-withdrawal'
 import { SUBJECT_PURGE_PATH } from '@sistemazero/core/multiplayer/subject-purge'
 import type { RoomService } from '../../src/application/rooms/room.service'
 import { RoomOriginPreparing, RoomRefusal } from '../../src/domain/room-refusal'
@@ -420,6 +421,9 @@ describe('HTTP das salas', () => {
       // 5.5c: o aviso imediato e o repasse ao nó dono.
       [PROFILE_REVOCATION_PATH, 'POST'],
       ['/internal/v1/rooms/:roomId/recheck', 'POST'],
+      // MP-25: a publicação retirada (do Hub) e o repasse ao nó dono.
+      [PUBLICATION_WITHDRAWAL_PATH, 'POST'],
+      ['/internal/v1/rooms/:roomId/publication-check', 'POST'],
       // MP-55: a exclusão pedida pelo Members.
       [SUBJECT_PURGE_PATH, 'POST'],
     ]
@@ -1025,6 +1029,98 @@ describe('aviso imediato do Members e do Auth (5.5c)', () => {
     expect((await send(handle, { 'x-internal-token': TOKEN }, { reason: 'x' }, path)).status).toBe(
       422,
     )
+  })
+})
+
+describe('MP-25: aviso de publicação retirada do Hub', () => {
+  const REVOCATION = 'r'.repeat(40)
+  const PUBLICATION = '0f1e2d3c-4b5a-4968-8776-a5b4c3d2e1f0'
+  const notice = { publicationId: PUBLICATION, reason: 'moderated' }
+  const send = (
+    handle: (request: Request) => Promise<Response>,
+    headers: Record<string, string>,
+    body: unknown,
+    path = PUBLICATION_WITHDRAWAL_PATH,
+  ) =>
+    handle(
+      new Request(`http://mp.test${path}`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', ...headers },
+        body: JSON.stringify(body),
+      }),
+    )
+  const withPublications = (seen: unknown[]) =>
+    api(
+      {},
+      {
+        revocations: {
+          token: REVOCATION,
+          service: { notify: async () => ({ rooms: 0 }) },
+          publications: {
+            async notify(input) {
+              seen.push(input)
+              return { rooms: 3 }
+            },
+          },
+        },
+      },
+    )
+
+  test('só com o token próprio do aviso e o corpo do contrato; o token entre os nós não serve', async () => {
+    const seen: unknown[] = []
+    const handle = withPublications(seen)
+    const ok = await send(handle, { 'x-multiplayer-revocation-token': REVOCATION }, notice)
+    expect(ok.status).toBe(200)
+    expect(await ok.json()).toEqual({ rooms: 3 })
+    expect(seen).toEqual([notice])
+    expect((await send(handle, {}, notice)).status).toBe(401)
+    expect((await send(handle, { 'x-internal-token': TOKEN }, notice)).status).toBe(401)
+    for (const body of [
+      { ...notice, authorId: USER },
+      { publicationId: 'post-1', reason: 'moderated' },
+      { publicationId: PUBLICATION, reason: 'qualquer' },
+    ])
+      expect(
+        (await send(handle, { 'x-multiplayer-revocation-token': REVOCATION }, body)).status,
+      ).toBe(422)
+    expect(seen).toHaveLength(1)
+  })
+
+  test('sem o token ou sem o serviço da publicação, a rota não existe', async () => {
+    expect(
+      (await send(api({}, {}), { 'x-multiplayer-revocation-token': REVOCATION }, notice)).status,
+    ).toBe(404)
+    const onlyRevocations = api(
+      {},
+      { revocations: { token: REVOCATION, service: { notify: async () => ({ rooms: 0 }) } } },
+    )
+    expect(
+      (await send(onlyRevocations, { 'x-multiplayer-revocation-token': REVOCATION }, notice))
+        .status,
+    ).toBe(404)
+  })
+
+  test('entre os nós, a sala dona confere a publicação pela rota interna', async () => {
+    const seen: string[] = []
+    const room = '0f1e2d3c-4b5a-4968-8776-a5b4c3d2e1f0'
+    const handle = api(
+      {},
+      {
+        internal: {
+          recover: async () => ({}),
+          shutdown: async () => {},
+          drain: async () => ({}),
+          status: async () => ({}),
+          async checkPublication(roomId) {
+            seen.push(roomId)
+          },
+        },
+      },
+    )
+    const path = `/internal/v1/rooms/${room}/publication-check`
+    expect((await send(handle, { 'x-internal-token': TOKEN }, {}, path)).status).toBe(200)
+    expect(seen).toEqual([room])
+    expect((await send(handle, {}, {}, path)).status).toBe(401)
   })
 })
 

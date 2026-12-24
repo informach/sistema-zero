@@ -10,6 +10,11 @@ import {
   ProfileRevocationSchema,
 } from '@sistemazero/core/multiplayer/profile-revocation'
 import {
+  PUBLICATION_WITHDRAWAL_PATH,
+  type PublicationWithdrawal,
+  PublicationWithdrawalSchema,
+} from '@sistemazero/core/multiplayer/publication-withdrawal'
+import {
   SUBJECT_PURGE_PATH,
   type SubjectPurgeCommand,
   type SubjectPurgeReceipt,
@@ -60,7 +65,7 @@ const GUARDIAN_CHILD_ROUTE =
 const GUARDIAN_DECIDE_ROUTE = /^\/v1\/guardian\/admissions\/([0-9a-f-]{36})\/([A-Za-z]+)$/i
 const GUARDIAN_UNTRUST_ROUTE = /^\/v1\/guardian\/trusted-links\/([0-9a-f-]{36})\/revoke$/i
 const INTERNAL_ROOM_ROUTE =
-  /^\/internal\/v1\/rooms\/([0-9a-f-]{36})\/(recover|shutdown|remove|recheck)$/i
+  /^\/internal\/v1\/rooms\/([0-9a-f-]{36})\/(recover|shutdown|remove|recheck|publication-check)$/i
 /**
  * O pedido que um nó repassou ao dono da sala. O dono nunca repassa de novo (sem segundo salto):
  * se a sala mudou de dono no meio, a recusa é passageira e o cliente pede outra vez.
@@ -213,6 +218,8 @@ export interface HttpApiDeps {
     remove?(roomId: string, profileId: string): Promise<void>
     /** Reconfere na hora quem o aviso cita, na sala aberta neste processo (aviso de outro nó, 5.5c). */
     recheck?(roomId: string, notice: ProfileRevocation): Promise<void>
+    /** MP-25: a sala aberta neste processo confere já a publicação dela (aviso de outro nó). */
+    checkPublication?(roomId: string): Promise<void>
     drain(nodeId: string): Promise<unknown>
     status(): Promise<unknown>
     /** MP-54: as métricas deste processo, no texto do Prometheus. */
@@ -228,6 +235,11 @@ export interface HttpApiDeps {
   revocations?: {
     token: string | undefined
     service: { notify(notice: ProfileRevocation): Promise<{ rooms: number }> }
+    /**
+     * MP-25: a publicação retirada (o Hub avisa por `PUBLICATION_WITHDRAWAL_PATH`, com o mesmo token
+     * do aviso). Sem ele, a rota não existe.
+     */
+    publications?: { notify(notice: PublicationWithdrawal): Promise<{ rooms: number }> }
   }
   /**
    * Exclusão (MP-55): o Members pede por `SUBJECT_PURGE_PATH` com o MESMO token do aviso imediato
@@ -329,6 +341,25 @@ export function createHttpApi(deps: HttpApiDeps) {
     }
   }
 
+  /** O aviso de publicação retirada do Hub (MP-25): o token do aviso, corpo estrito. */
+  async function withdrawalRoute(request: Request): Promise<Response> {
+    const route = deps.revocations
+    if (!route?.token || !route.publications) return json(404, { error: { code: 'NOT_FOUND' } })
+    const provided = request.headers.get(PROFILE_REVOCATION_TOKEN_HEADER)
+    if (!provided || !safeEqual(provided, route.token) || request.headers.has('authorization'))
+      return json(401, { error: { code: 'UNAUTHENTICATED' } })
+    if (request.method !== 'POST') return json(405, { error: { code: 'METHOD_NOT_ALLOWED' } })
+    try {
+      const body = await readBody(request, MAX_BODY_BYTES, deps.bodyDeadlineMs)
+      const notice = PublicationWithdrawalSchema.safeParse(body)
+      if (!notice.success) return json(422, { error: { code: 'RULES_INVALID' } })
+      return json(200, await route.publications.notify(notice.data))
+    } catch (error) {
+      deps.onError?.(error)
+      return json(503, UNAVAILABLE)
+    }
+  }
+
   /** As rotas entre os nós e da borda: token interno obrigatório (sem token, nada). */
   async function internalRoute(request: Request, url: URL): Promise<Response> {
     try {
@@ -387,6 +418,11 @@ export function createHttpApi(deps: HttpApiDeps) {
         return json(404, { error: { code: 'NOT_FOUND' } })
       if (operation === 'shutdown') {
         await deps.internal.shutdown(roomId)
+        return json(200, { ok: true })
+      }
+      if (operation === 'publication-check') {
+        if (!deps.internal.checkPublication) throw new RoomRefusal('RULES_INVALID')
+        await deps.internal.checkPublication(roomId)
         return json(200, { ok: true })
       }
       if (operation === 'recheck') {
@@ -554,6 +590,7 @@ export function createHttpApi(deps: HttpApiDeps) {
         ? json(200, { ok: true })
         : json(503, { ok: false })
     if (url.pathname === PROFILE_REVOCATION_PATH) return revocationRoute(request)
+    if (url.pathname === PUBLICATION_WITHDRAWAL_PATH) return withdrawalRoute(request)
     if (url.pathname === SUBJECT_PURGE_PATH) return purgeRoute(request)
     if (url.pathname.startsWith('/internal/')) return internalRoute(request, url)
     const invite =

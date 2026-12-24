@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import { createEndpoint, createRouter, matchMaker, Server } from '@colyseus/core'
 import { PROFILE_REVOCATION_PATH } from '@sistemazero/core/multiplayer/profile-revocation'
+import { PUBLICATION_WITHDRAWAL_PATH } from '@sistemazero/core/multiplayer/publication-withdrawal'
 import { SUBJECT_PURGE_PATH } from '@sistemazero/core/multiplayer/subject-purge'
 import { AUTHORITATIVE_ROOM_NAME } from '@sistemazero/multiplayer-client/room-protocol'
 import { z } from 'zod'
@@ -149,6 +150,13 @@ export class RoomGateway {
       .catch(() => undefined)
   }
 
+  /** Manda a sala aberta neste processo conferir já se a publicação dela continua no ar (MP-25). */
+  async checkPublication(roomId: string): Promise<void> {
+    const room = await this.#find(roomId.toLowerCase())
+    if (!room) return
+    await matchMaker.remoteRoomCall(room.roomId, 'checkPublicationNow', []).catch(() => undefined)
+  }
+
   /** As salas abertas no Colyseus deste processo (o matchmaker é local: um por processo). */
   async localRooms(): Promise<string[]> {
     const rooms = await matchMaker.query({ name: AUTHORITATIVE_ROOM_NAME })
@@ -253,6 +261,9 @@ export const ROOMS_HTTP_ROUTES: readonly (readonly [string, 'GET' | 'POST'])[] =
   // Aviso imediato (5.5c): do Members e do Auth (token próprio) e o repasse ao nó dono da sala.
   [PROFILE_REVOCATION_PATH, 'POST'],
   ['/internal/v1/rooms/:roomId/recheck', 'POST'],
+  // Publicação retirada (MP-25): do Hub (token do aviso) e o repasse ao nó dono da sala.
+  [PUBLICATION_WITHDRAWAL_PATH, 'POST'],
+  ['/internal/v1/rooms/:roomId/publication-check', 'POST'],
   // Exclusão (MP-55): do Members, com o token do aviso.
   [SUBJECT_PURGE_PATH, 'POST'],
 ] as const)

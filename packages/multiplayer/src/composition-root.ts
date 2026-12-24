@@ -33,6 +33,7 @@ import {
 import { JournalRetentionService } from './application/recovery/journal-retention.service'
 import { RoomRecoveryService } from './application/recovery/recover-room.service'
 import { ArtifactLeaseService } from './application/rooms/artifact-lease.service'
+import { PublicationWithdrawalService } from './application/rooms/publication-withdrawal.service'
 import { RevocationService } from './application/rooms/revocation.service'
 import { RoomService } from './application/rooms/room.service'
 import { RoomRightsService } from './application/rooms/room-rights.service'
@@ -43,6 +44,7 @@ import { type CheckpointBlobStore, canListBlobs } from './domain/ports/checkpoin
 import type { HostingPolicy } from './domain/ports/hosting-policy.port'
 import type { PlayPeople } from './domain/ports/play-people.port'
 import type { PresenceStore } from './domain/ports/presence-store.port'
+import type { PublicationVisibility } from './domain/ports/publication-visibility.port'
 import type { RoomArtifactLeases } from './domain/ports/room-artifact-lease.port'
 import type { RoomArtifactSource } from './domain/ports/room-artifact-source.port'
 import type { RoomOriginResolver } from './domain/ports/room-origin-resolver.port'
@@ -190,6 +192,11 @@ export interface MultiplayerOverrides {
   capacityNode?: (node: CapacityNode) => CapacityNode
   /** Só testes: o relógio de parede dos direitos da sala aberta (MP-25: o corte exato em T). */
   wallClock?: () => number
+  /**
+   * Só testes: se a publicação da sala continua no ar (MP-25). A de produção é a fonte da
+   * publicação (o Members pergunta ao Hub).
+   */
+  publicationVisibility?: PublicationVisibility
   /**
    * Só testes: o relógio monotônico dos prazos de sala vazia e lobby parado (MP-19), para provar
    * 120 s e 300 s sem esperar. A posse, o tick e o diário seguem o relógio do processo.
@@ -595,6 +602,7 @@ export function createApplication(
     tickStep: (ms) => metrics.tickStepMs.observe(ms),
     ack: (ms) => metrics.ackLatencyMs.observe(ms),
     reconnect: (ms) => metrics.reconnectMs.observe(ms),
+    noticeClosed: (ms) => metrics.noticeCloseMs.observe(ms),
     snapshotSent: (bytes) => {
       metrics.outputBytes.inc({ kind: 'snapshot' }, bytes)
       ledger.egress('snapshot', bytes)
@@ -630,6 +638,25 @@ export function createApplication(
         body: notice,
       })
       // Nó antigo sem a operação, ou token divergente: não conta como avisada (fica no registro).
+      if (!response.ok) throw new Error(`O nó dono respondeu ${response.status}.`)
+    },
+    log,
+  })
+  // MP-25: a publicação retirada (o Hub avisa): as salas dela conferem já, aqui ou no nó dono.
+  const publicationWithdrawals = new PublicationWithdrawalService({
+    db,
+    owner: async (roomId) => {
+      const decision = await routing.owner(roomId)
+      return decision.ok ? decision.owner : null
+    },
+    check: async (roomId, owner) => {
+      if (owner === 'self') return gateway?.checkPublication(roomId)
+      const response = await peerRequest(owner, {
+        method: 'POST',
+        path: `/internal/v1/rooms/${roomId.toLowerCase()}/publication-check`,
+        token: env.INTERNAL_API_TOKEN,
+        body: {},
+      })
       if (!response.ok) throw new Error(`O nó dono respondeu ${response.status}.`)
     },
     log,
@@ -759,7 +786,11 @@ export function createApplication(
   const roomsHttp = createHttpApi({
     rooms,
     invitations,
-    revocations: { token: env.MP_REVOCATION_TOKEN, service: revocations },
+    revocations: {
+      token: env.MP_REVOCATION_TOKEN,
+      service: revocations,
+      publications: publicationWithdrawals,
+    },
     purge: purges,
     ...(overrides.budgets === null ? {} : { budgets: overrides.budgets ?? new RequestBudgets() }),
     connect: async (actor, input) => {
@@ -818,6 +849,9 @@ export function createApplication(
       },
       recheck: async (roomId, notice) => {
         await gateway?.recheck(roomId, notice)
+      },
+      checkPublication: async (roomId) => {
+        await gateway?.checkPublication(roomId)
       },
       drain: (nodeId) => {
         if (nodeId !== processId) throw new RoomRefusal('STALE_GENERATION')
@@ -1039,10 +1073,12 @@ export function createApplication(
             }
           : {}),
       })
+      const publicationVisibility = overrides.publicationVisibility ?? publication
       const roomRights = new RoomRightsService({
         policy,
         store: runtime,
         participants: invitations,
+        ...(publicationVisibility ? { publications: publicationVisibility } : {}),
         clock: overrides.clock ?? (() => new Date()),
       })
       roomsServer = await createRoomsServer({

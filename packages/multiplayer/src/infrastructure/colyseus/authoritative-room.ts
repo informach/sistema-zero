@@ -20,13 +20,18 @@ import {
   occupantProfile,
   type TickReport,
 } from '../../application/rooms/room-authority'
-import type { RightsRecheck, SeatRightsRecheck } from '../../application/rooms/room-rights.service'
+import type {
+  RightsDenial,
+  RightsRecheck,
+  SeatRightsRecheck,
+} from '../../application/rooms/room-rights.service'
 import {
   type ConsumedSeat,
   type OpenedRoom,
   RECOVERY_WINDOW_MS,
   type RoomRuntimeStore,
 } from '../../application/rooms/room-runtime.store'
+import type { PublicationVisibilityVerdict } from '../../domain/ports/publication-visibility.port'
 import { RoomKernelError } from '../../domain/ports/room-kernel.port'
 import { RoomRefusal } from '../../domain/room-refusal'
 import type { SocketAdmission } from '../socket/socket-admission'
@@ -77,6 +82,8 @@ export interface AuthoritativeRoomDeps {
     recheck(opened: OpenedRoom): Promise<RightsRecheck>
     /** Reconferência da pessoa de um lugar (5.3c): só quem entrou por pedido aprovado. */
     recheckSeat?(opened: OpenedRoom, profileId: string): Promise<SeatRightsRecheck>
+    /** MP-25: a publicação da sala continua no ar (o aviso de retirada manda conferir na hora). */
+    publication?(opened: OpenedRoom): Promise<PublicationVisibilityVerdict>
   }
   /** Relógio de parede (ms) do prazo dos direitos; o `now` é o monotônico do tick e da posse. */
   wallClock?: () => number
@@ -102,6 +109,11 @@ export interface RoomObserver {
   reconnect?(ms: number): void
   /** Bytes de um estado enviado a uma tela. */
   snapshotSent?(bytes: number): void
+  /**
+   * MP-25: do aviso imediato (revogação ou publicação retirada) ao fechamento que ele causou, a
+   * sala inteira ou o lugar de alguém (ms).
+   */
+  noticeClosed?(ms: number): void
 }
 
 /** Quanto uma ação esperando o ACK fica anotada para a medida (depois, sai sem medir). */
@@ -149,6 +161,9 @@ const HOSTLESS_CLOSE_MS = 60_000
  */
 export const KERNEL_RECOVERY_LIMIT = 3
 const KERNEL_RECOVERY_WINDOW_MS = 10 * 60_000
+/** MP-25: a conferência da publicação sem resposta tenta de novo neste intervalo, por este prazo. */
+const PUBLICATION_RETRY_MS = 2_000
+const NOTICE_WATCH_MS = 60_000
 
 const identityOf = (seat: { profileId: string; seatEpoch: number }) =>
   `${seat.profileId}:${seat.seatEpoch}`
@@ -251,6 +266,12 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
     #kernelRecoveries: number[] = []
     /** O tick em andamento: a retomada da rodada espera ele terminar. */
     #tickRun: Promise<void> = Promise.resolve()
+    /** MP-25: quando chegou o aviso imediato que ainda pode fechar algo (para a medida). */
+    #noticeAt: number | null = null
+    /** A conferência da publicação pedida pelo aviso de retirada ainda não teve resposta. */
+    #publicationPending = false
+    #publicationChecking = false
+    #publicationRetryAt = 0
     /** Tick com efeito que não pode sumir, esperando o diário durável para ser entregue. */
     #unconfirmed: TickReport | null = null
     #confirming: Promise<boolean> | null = null
@@ -997,6 +1018,15 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       const verdict = this.#rights.next(wall)
       if (verdict === 'expired') return this.#accessEnded()
       if (verdict === 'recheck') void this.#recheckRights(wall)
+      // MP-25: a conferência da publicação que ficou sem resposta tenta de novo.
+      if (
+        this.#publicationPending &&
+        !this.#publicationChecking &&
+        now() >= this.#publicationRetryAt
+      )
+        void this.#recheckPublication()
+      // O aviso que não fechou nada sai da medida.
+      if (this.#noticeAt !== null && now() - this.#noticeAt > NOTICE_WATCH_MS) this.#noticeAt = null
       if (this.#hostlessSince !== null && now() - this.#hostlessSince >= HOSTLESS_CLOSE_MS)
         return this.#end('host-left', ROOM_CLOSE_CODES.ended, true)
       // A vez ainda não passou (erro do banco, ninguém conectado ou alguém voltando): tenta de novo.
@@ -1134,7 +1164,7 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       if (this.#ending) return
       if (result.kind === 'denied') {
         this.#rights.settle(null)
-        return this.#accessEnded()
+        return this.#accessEnded(result.reason)
       }
       if (result.kind === 'unavailable') log('room.rights_unavailable', { roomId: this.roomId })
       this.#rights.settle(
@@ -1164,6 +1194,7 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       if (result.kind === 'denied') {
         this.#seatRights.delete(profileId)
         log('room.seat_rights_denied', { roomId: this.roomId })
+        this.#noticeClosed()
         await this.remove(profileId, result.code)
         return
       }
@@ -1313,14 +1344,55 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       return profileId !== null && removed
     }
 
-    /** O direito de hospedar acabou (prazo sem renovação ou revogação): a sala termina. */
-    async #accessEnded() {
+    /**
+     * O direito de hospedar acabou (prazo sem renovação ou revogação) ou a publicação da sala saiu
+     * do ar (MP-25): a sala termina, com o motivo de cada caso.
+     */
+    async #accessEnded(reason: RightsDenial = 'access-ended') {
       if (this.#ending) return
-      log('room.access_ended', { roomId: this.roomId })
+      log(reason === 'publication-withdrawn' ? 'room.publication_withdrawn' : 'room.access_ended', {
+        roomId: this.roomId,
+      })
+      const code: MultiplayerErrorCode =
+        reason === 'publication-withdrawn' ? 'PUBLICATION_HIDDEN' : 'HOSTING_UNAVAILABLE'
       for (const binding of this.#bindings.values())
-        if (this.#bySession.has(binding.client.sessionId))
-          this.#refuse(binding.client, 'HOSTING_UNAVAILABLE')
-      await this.#end('access-ended', ROOM_CLOSE_CODES.ended, true)
+        if (this.#bySession.has(binding.client.sessionId)) this.#refuse(binding.client, code)
+      this.#noticeClosed()
+      await this.#end(reason, ROOM_CLOSE_CODES.ended, true)
+    }
+
+    /** MP-25: o aviso imediato fechou algo (a sala ou um lugar): mede desde a chegada dele. */
+    #noticeClosed() {
+      if (this.#noticeAt === null) return
+      observe.noticeClosed?.(now() - this.#noticeAt)
+      this.#noticeAt = null
+    }
+
+    /**
+     * MP-25: confere se a publicação da sala continua no ar, pela fonte de sempre. Retirada fecha a
+     * sala; sem resposta, tenta de novo a cada 2 s (a reconferência periódica também confere).
+     */
+    async #recheckPublication() {
+      const runtime = this.#runtime
+      if (!runtime || this.#ending || this.#publicationChecking) return
+      this.#publicationChecking = true
+      let verdict: PublicationVisibilityVerdict = 'unavailable'
+      try {
+        verdict = (await deps.rights?.publication?.(runtime.opened)) ?? 'visible'
+      } catch {
+        verdict = 'unavailable'
+      } finally {
+        this.#publicationChecking = false
+      }
+      if (this.#ending) return
+      if (verdict === 'hidden') {
+        this.#publicationPending = false
+        await this.#accessEnded('publication-withdrawn')
+        return
+      }
+      this.#publicationPending = verdict === 'unavailable'
+      this.#publicationRetryAt = now() + PUBLICATION_RETRY_MS
+      if (verdict === 'unavailable') log('room.publication_unavailable', { roomId: this.roomId })
     }
 
     /** Fim da sala: para o tick, solta o kernel, tira todos e devolve slot e vaga no banco. */
@@ -1456,6 +1528,7 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
     recheckNow(notice: { accountId: string | null; profileIds: readonly string[] }): void {
       const runtime = this.#runtime
       if (!runtime || this.#ending) return
+      this.#noticeAt ??= now()
       const profiles = new Set(notice.profileIds.map((id) => id.toLowerCase()))
       const account = notice.accountId?.toLowerCase() ?? null
       const author = roomOriginAuthor(runtime.opened.origin)
@@ -1466,6 +1539,18 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
         this.#rights.demand()
       for (const [profileId, watch] of this.#seatRights)
         if (account !== null || profiles.has(profileId)) watch.demand()
+    }
+
+    /**
+     * Aviso de publicação retirada (MP-25): a sala confere na hora se a publicação dela continua no
+     * ar. O aviso sozinho não fecha nada: a fonte de sempre decide.
+     */
+    checkPublicationNow(): void {
+      const runtime = this.#runtime
+      if (!runtime || this.#ending || runtime.opened.origin.kind !== 'publication') return
+      this.#noticeAt ??= now()
+      this.#publicationPending = true
+      void this.#recheckPublication()
     }
 
     /** O serviço manda encerrar (desligamento ou fim pedido por quem hospeda). */

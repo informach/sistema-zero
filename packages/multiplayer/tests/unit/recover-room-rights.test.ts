@@ -86,11 +86,21 @@ describe('retomada e o fim do direito', () => {
   test('revogado durante a queda: a reconferência nega e a sala não reabre', async () => {
     const { service, failed, asked, journalRead } = setup({
       accessEnd: NOW + 3_600_000,
-      recheck: { kind: 'denied' },
+      recheck: { kind: 'denied', reason: 'access-ended' },
     })
     expect((await service.recoverRoom(ROOM, 1)).status).toBe('closed')
     expect(asked).toHaveLength(1)
     expect(failed).toEqual(['access-ended'])
+    expect(journalRead()).toBe(false)
+  })
+
+  test('MP-25: publicação retirada durante a queda: a sala não reabre e fecha pelo motivo dela', async () => {
+    const { service, failed, journalRead } = setup({
+      accessEnd: NOW + 3_600_000,
+      recheck: { kind: 'denied', reason: 'publication-withdrawn' },
+    })
+    expect((await service.recoverRoom(ROOM, 1)).status).toBe('closed')
+    expect(failed).toEqual(['publication-withdrawn'])
     expect(journalRead()).toBe(false)
   })
 
