@@ -139,8 +139,7 @@ describe('Cena Viva ampliada nos consumidores do Estúdio', () => {
           ids,
         ),
       )
-    const nomes = (toolbox: ReturnType<typeof paleta>) =>
-      toolbox.contents.map((item) => ('name' in item ? item.name : item.kind))
+    const nomes = (toolbox: ReturnType<typeof paleta>) => toolbox.contents.map((item) => item.name)
     expect(nomes(paleta({ allowBlocks: blocos }))).toEqual(['Quando', 'Mover', 'Som'])
     // Com blocos na mesa e o histórico de ferramentas, nada entra em cima nem muda de lugar.
     expect(
