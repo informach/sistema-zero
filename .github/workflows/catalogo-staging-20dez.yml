@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'bb36fb807d0e75aeaeb893772a5dc5eed8bc1d1a'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'b7635aa7b1b594dea0b155d398a3bed282b64fd2'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -238,7 +238,7 @@ jobs:
            }
           }
           if(dados.length!==15||dados.reduce((n,d)=>n+d.doc.blocks.filter(b=>b.plannedVideo).length,0)!==48||dados.reduce((n,d)=>n+d.doc.sections.length,0)!==54)throw Error('soma')
-          for(const phase of ['draft'])for(const d of dados.filter(d=>d.meta.slug==='meu-jogo-de-explorador')){
+          for(const d of dados.filter(d=>d.meta.slug==='meu-jogo-de-explorador')){const phase=d.index===1?'publish':'draft';
            const out=course({...d,phase})
            console.log('EX24',phase,d.meta.slug,d.index,JSON.stringify(out))
            if(out.error)throw Error('Operação interrompida')
