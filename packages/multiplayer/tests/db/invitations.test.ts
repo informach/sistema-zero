@@ -424,6 +424,27 @@ async function seated(
       reservation_until=null where room_id=${ctx.room.roomId} and profile_id=${person.subjectId}`
 }
 
+dbTest('MP-19: no empate de chegada, a vez de anfitrião vai ao menor profileId', async () => {
+  const ctx = await setup()
+  const { rig, invitations, host, room, store } = ctx
+  const { invitation } = await invitations.issue(host, room.roomId)
+  const one = childOf(host, 'Uma')
+  const two = childOf(host, 'Duas')
+  await seated(ctx, one, invitation.code)
+  await seated(ctx, two, invitation.code)
+  // As duas chegaram no mesmo instante: o desempate é o id, nunca a ordem da lista.
+  await rig.db.sql`
+    update multiplayer.room_participants set joined_at = ${rig.clock.now().toISOString()}
+     where room_id = ${room.roomId} and profile_id in (${one.subjectId}, ${two.subjectId})`
+  const [first] = [one.subjectId, two.subjectId].sort()
+  expect(
+    await store.transferHost(room.roomId, room.generation, host.subjectId, [
+      two.subjectId,
+      one.subjectId,
+    ]),
+  ).toEqual({ kind: 'transferred', profileId: first })
+})
+
 dbTest(
   'a vez de anfitrião passa a quem está há mais tempo, sem expulso nem quem já hospeda',
   async () => {
