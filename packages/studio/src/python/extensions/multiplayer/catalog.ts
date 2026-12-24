@@ -187,46 +187,37 @@ const LOCAL_CODECS: PythonBlockCodec[] = [
   local(
     'shared_value',
     'valor compartilhado',
-    'Lê o valor que o servidor confirmou por último.',
+    'Lê o valor que a sala confirmou por último.',
     'value',
     [pos('field', 'nome do valor', t('placar'))],
   ),
-  local(
-    'team_score',
-    'pontos da equipe',
-    'Os pontos da equipe que o servidor confirmou.',
-    'value',
-    [pos('team', 'equipe', t('familia'))],
-  ),
+  local('team_score', 'pontos da equipe', 'Os pontos da equipe que a sala confirmou.', 'value', [
+    pos('team', 'equipe', t('familia')),
+  ]),
   local(
     'current_player',
     'jogador da vez',
     'O número do jogador que tem a vez agora, de 1 a 4.',
     'value',
   ),
-  local(
-    'is_my_turn',
-    'é a minha vez',
-    'Verdadeiro quando o servidor diz que a vez é sua.',
-    'value',
-  ),
+  local('is_my_turn', 'é a minha vez', 'Verdadeiro quando a sala diz que é a sua vez.', 'value'),
   local(
     'round_result',
     'resultado da rodada',
-    'O resultado que o servidor confirmou. Use para mostrar quem venceu na sua tela.',
+    'O resultado que a sala confirmou. Use para mostrar quem venceu na sua tela.',
     'value',
   ),
   local(
     'request_action',
     'Pedir a ação da partida',
-    'Manda um pedido ao servidor. A regra da ação decide se ele vale; a sua tela só muda quando o servidor confirma.',
+    'Manda um pedido à sala. A regra da ação decide se ele vale; a sua tela só muda quando a sala confirma.',
     'statement',
     [pos('action', 'ação', t('coletar')), pos('values', 'valores', () => list())],
   ),
   local(
     'submit_turn',
     'Enviar a jogada',
-    'Manda a sua jogada ao servidor. Ela só vale se for a sua vez e se a regra da jogada aceitar.',
+    'Manda a sua jogada à sala. Ela só vale se for a sua vez e se a regra da jogada aceitar.',
     'statement',
     [pos('action', 'jogada', t('jogar')), pos('values', 'valores', () => list())],
   ),
@@ -240,14 +231,14 @@ const LOCAL_CODECS: PythonBlockCodec[] = [
   local(
     'bind_player',
     'Associar ao jogador',
-    'Liga um personagem a um jogador. Na sua tela, ele mostra o que o servidor confirmou.',
+    'Liga um personagem a um jogador. Na sua tela, ele mostra o que a sala confirmou.',
     'statement',
     [pos('target', 'personagem', () => name('heroi')), pos('player', 'jogador', n(1))],
   ),
   local(
     'use_player_controls',
     'Usar os controles do meu jogador',
-    'Na sua tela, as teclas mandam só a intenção de andar. Quem move o personagem é o servidor.',
+    'Na sua tela, as teclas mandam só a intenção de andar. Quem move o personagem é a sala.',
     'statement',
     [pos('target', 'personagem', () => name('heroi'))],
   ),
@@ -365,7 +356,7 @@ const RULE_CODECS: PythonBlockCodec[] = [
   rule(
     'use_player_controls',
     'Usar os controles do meu jogador (na regra)',
-    'Dentro de uma regra, o servidor move o personagem com a direção e o pulo.',
+    'Dentro de uma regra, a sala move o personagem com a direção e o pulo.',
     [
       kw('target', 'personagem', actorTarget),
       kw('axes', 'direção', zeroVector),
@@ -424,7 +415,7 @@ const DECLARATION_CODECS: PythonBlockCodec[] = [
     'sz_py_multiplayer_define_action_rule',
     'action',
     'Regra da ação',
-    'Ensina ao servidor quando uma ação vale e o que ela muda, igual para todos.',
+    'Ensina à sala quando uma ação vale e o que ela muda, igual para todos.',
     actionParams,
   ),
   // O nome longo do catálogo também é aceito pelo compilador: o mesmo bloco, outra grafia.
@@ -433,7 +424,7 @@ const DECLARATION_CODECS: PythonBlockCodec[] = [
     'sz_py_multiplayer_define_action_rule_long',
     'define_action_rule',
     'Regra da ação',
-    'Ensina ao servidor quando uma ação vale e o que ela muda, igual para todos.',
+    'Ensina à sala quando uma ação vale e o que ela muda, igual para todos.',
     actionParams,
     true,
   ),
@@ -442,7 +433,7 @@ const DECLARATION_CODECS: PythonBlockCodec[] = [
     'sz_py_multiplayer_define_shared',
     'define_shared',
     'Valor compartilhado',
-    'Cria um valor que o servidor guarda para a partida, com tipo e limites.',
+    'Cria um valor que a sala guarda para a partida, com tipo e limites.',
     [
       kw('id', 'nome', t('placar')),
       kw('scope', 'visto por', t('public')),
@@ -461,7 +452,7 @@ const DECLARATION_CODECS: PythonBlockCodec[] = [
     'sz_py_multiplayer_define_objective',
     'define_objective',
     'Objetivo coletivo',
-    'Cria um objetivo que a equipe completa junta. O servidor conta o progresso.',
+    'Cria um objetivo que a equipe completa junta. A sala conta o progresso.',
     [
       kw('id', 'nome', t('tesouro')),
       kw('target', 'meta', n(10)),
@@ -581,7 +572,7 @@ function eventCodec(
     level: 2,
     role: 'statement',
     api: `@sz.${op}(${withId ? 'nome' : ''})\ndef funcao():`,
-    help: 'Roda a função na sua tela quando o servidor confirma o acontecimento.',
+    help: 'Roda a função na sua tela quando a sala confirma o acontecimento.',
     match: { kinds: ['FunctionDef'] },
     bindingFor: () => ({ root: NAMESPACE, builtin: PROVIDER }),
     bindingScopeNode: (value) => decoratorOf(value),
@@ -884,7 +875,7 @@ const RULE_VALUE_CODECS: PythonBlockCodec[] = [
 // ------------------------------------------------------------------ paleta (espelho do JavaScript)
 
 export interface PythonMultiplayerPaletteSection {
-  readonly name: 'Na sua tela' | 'Em todos os jogadores' | 'Regras do servidor'
+  readonly name: 'Na sua tela' | 'Em todos os jogadores' | 'Regras da sala'
   readonly ids: readonly string[]
 }
 export interface PythonMultiplayerPaletteFamily {
@@ -928,7 +919,7 @@ export const PYTHON_MULTIPLAYER_PALETTE: readonly PythonMultiplayerPaletteFamily
         ],
       },
       {
-        name: 'Regras do servidor',
+        name: 'Regras da sala',
         ids: [inRule('my_player'), inRule('player_count'), inRule('is_connected')],
       },
     ],
@@ -946,7 +937,7 @@ export const PYTHON_MULTIPLAYER_PALETTE: readonly PythonMultiplayerPaletteFamily
         ],
       },
       {
-        name: 'Regras do servidor',
+        name: 'Regras da sala',
         ids: [
           screen('define_shared'),
           screen('define_action_rule'),
@@ -966,7 +957,7 @@ export const PYTHON_MULTIPLAYER_PALETTE: readonly PythonMultiplayerPaletteFamily
     sections: [
       { name: 'Na sua tela', ids: [screen('when_objective_completed'), screen('team_score')] },
       {
-        name: 'Regras do servidor',
+        name: 'Regras da sala',
         ids: [
           screen('define_objective'),
           inRule('set_team'),
@@ -984,7 +975,7 @@ export const PYTHON_MULTIPLAYER_PALETTE: readonly PythonMultiplayerPaletteFamily
         ids: [screen('is_my_turn'), screen('current_player'), screen('submit_turn')],
       },
       {
-        name: 'Regras do servidor',
+        name: 'Regras da sala',
         ids: [
           inRule('start_round'),
           inRule('pass_turn'),
@@ -1003,7 +994,7 @@ export const PYTHON_MULTIPLAYER_PALETTE: readonly PythonMultiplayerPaletteFamily
         ids: [screen('round_result'), screen('follow_player'), screen('use_player_controls')],
       },
       {
-        name: 'Regras do servidor',
+        name: 'Regras da sala',
         ids: [inRule('confirm_point'), inRule('declare_winner'), inRule('use_player_controls')],
       },
     ],

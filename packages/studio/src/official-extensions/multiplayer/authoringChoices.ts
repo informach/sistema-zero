@@ -13,7 +13,7 @@ export const MULTIPLAYER_TRIGGER_OPTIONS = [
 export const MULTIPLAYER_SCOPE_OPTIONS = [
   ['todos', 'public'],
   ['o dono', 'owner'],
-  ['só o servidor', 'server'],
+  ['só as regras', 'server'],
 ] as const
 
 export const MULTIPLAYER_OWNER_POLICY_OPTIONS = [
