@@ -67,7 +67,9 @@ describe('MP-52: o conhecimento do Multiplayer sai das fontes reais', () => {
     expect(PYTHON_MULTIPLAYER_PALETTE).toHaveLength(5)
     MULTIPLAYER_PALETTE.forEach((family, index) => {
       expect(family.name.endsWith(MULTIPLAYER_PROGRESSION[index]!.title)).toBe(true)
-      expect(PYTHON_MULTIPLAYER_PALETTE[index]!.name).toBe(MULTIPLAYER_PROGRESSION[index]!.title)
+      expect<string>(PYTHON_MULTIPLAYER_PALETTE[index]!.name).toBe(
+        MULTIPLAYER_PROGRESSION[index]!.title,
+      )
     })
     for (const language of ['javascript', 'python'] as const) {
       const ids = multiplayerOfficialBlocks(language).map((block) => block.id)
@@ -99,7 +101,7 @@ describe('MP-52: o conhecimento do Multiplayer sai das fontes reais', () => {
       expect(support.webCopy).toBe(language === 'python' ? 'refused' : 'opens-published-game')
     }
     expect(MULTIPLAYER_SCREEN_PHRASES.pythonWebCopy).toBe(PYTHON_MULTIPLAYER_EXPORT_REFUSAL)
-    expect(MULTIPLAYER_SCREEN_PHRASES.guardianPermission).toBe(
+    expect<string>(MULTIPLAYER_SCREEN_PHRASES.guardianPermission).toBe(
       playTogetherText('problem.PARENT_PERMISSION_REQUIRED'),
     )
     expect(multiplayerRuntimeSource).toContain(MULTIPLAYER_SCREEN_PHRASES.previewStops)
