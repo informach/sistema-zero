@@ -6,7 +6,7 @@ import {
   type LessonPlayerContextValue,
   LessonPlayerProvider,
 } from '@sistemazero/member-shell/components/lesson-player-context'
-import { LessonResume } from '@sistemazero/member-shell/components/lesson-resume'
+import { LessonResume, type RereadLesson } from '@sistemazero/member-shell/components/lesson-resume'
 import {
   LessonSections,
   useLessonLearning,
@@ -23,7 +23,7 @@ import type {
   GamificationDelta,
   LessonCompleteResult,
 } from '@sistemazero/member-shell/lib/types'
-import { useLessonRefresh } from '@sistemazero/member-shell/lib/use-lesson-refresh'
+import { useLessonRefresh, useLessonReread } from '@sistemazero/member-shell/lib/use-lesson-refresh'
 import videoGateVoice from '@sistemazero/member-shell/lib/zappy-video-gate-voice.json'
 import { Spinner } from '@sistemazero/ui/spinner'
 import { CheckCircle2 } from 'lucide-react'
@@ -114,9 +114,10 @@ export function LessonPlayer(props: Props) {
   if (enabled && (!entry || entry.owner !== owner)) return <Spinner />
   return (
     <LessonResume key={enabled ? entry?.epoch : owner} lesson={props.lesson} viewerId={viewerId}>
-      {(lesson) => (
+      {(lesson, reread) => (
         <ResumedLessonPlayer
           {...props}
+          reread={reread}
           lesson={lesson}
           lessonDrafts={enabled ? entry?.scope.cloud : undefined}
         />
@@ -135,11 +136,14 @@ function ResumedLessonPlayer({
   creationSharingEnabled,
   anotacoes,
   parents = false,
-}: Props & { lessonDrafts?: KidsLessonDraftCloud }) {
+  reread,
+}: Props & { lessonDrafts?: KidsLessonDraftCloud; reread: RereadLesson }) {
   const router = useRouter()
   const gamification = useAdultGamification()
-  // Junta os pedidos e espera a atividade ampliada fechar (ver `use-lesson-refresh`).
-  const refreshLesson = useLessonRefresh(() => router.refresh())
+  // As duas juntam os pedidos e esperam a atividade ampliada fechar (ver `use-lesson-refresh`). No
+  // meio da aula só a AULA é relida: refazer a página a cada resposta fazia a tela piscar.
+  const refreshPage = useLessonRefresh(() => router.refresh())
+  const refreshLesson = useLessonReread(reread, refreshPage, () => gamification?.refresh())
   const learning = useLessonLearning(lesson, viewerId)
   const requirements = lessonCompletionRequirements({
     ...lesson,
@@ -269,6 +273,7 @@ function ResumedLessonPlayer({
       refreshAfterLearning: refreshLesson,
       refreshAfterQuiz: refreshLesson,
       refreshAfterStudio: refreshLesson,
+      refreshPage,
     }),
     [
       lesson.id,
@@ -281,6 +286,7 @@ function ResumedLessonPlayer({
       viewerId,
       lessonDrafts,
       refreshLesson,
+      refreshPage,
     ],
   )
 

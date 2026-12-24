@@ -31,6 +31,7 @@ import {
   creatorBandIsInventor,
 } from '@sistemazero/core/creator-tools'
 import { creatorBandVisual } from '@sistemazero/core/creator-tools/band-visual'
+import { hasRegionalPintaReference } from '@sistemazero/core/studio/pinta-regional-reference'
 import type {
   EditableStudioProject as Project,
   StudioHandle,
@@ -108,7 +109,7 @@ import {
   useLessonDraftRetry,
   useLessonDraftState,
 } from '../lesson-draft-status'
-import { useLessonPlayer } from '../lesson-player-context'
+import { type LessonGameSource, useLessonPlayer } from '../lesson-player-context'
 import { EXPANDED_EXIT_ATTR, EXPANDED_EXIT_EDITOR, LessonVideoToggle } from '../lesson-video-float'
 import { VoiceInputButton } from '../voice-input/voice-input-button'
 import { ZappyOuvirButton } from '../zappy-ouvir-button'
@@ -665,6 +666,33 @@ function LessonStudioBlockView({
       setHasRecordedVoice(studioProjectHasRecordedVoice(project))
     },
     [onStudioProjectChange, blockId],
+  )
+  // "Ver meu jogo" na festa do fim da aula: a tela pede o projeto de agora a este editor.
+  const registerLessonGame = player?.registerLessonGame
+  const lessonGame = useRef<LessonGameSource>({ read: () => null })
+  lessonGame.current = {
+    read: () => {
+      const project = handleRef.current?.getProject()
+      if (!project) return null
+      if (project.programmingLanguage === 'python') {
+        const environment = lessonRuntime.environment
+        return environment ? { project, pythonRuntimeEnvironment: async () => environment } : null
+      }
+      // O player não lê o material regional (só a prévia do editor tem o leitor da conta).
+      if (project.assets?.some(hasRegionalPintaReference)) return null
+      if (project.kind !== 'pro') return { project }
+      return proRuntime
+        ? {
+            project,
+            proBuild: async (pro, signal) =>
+              (await proRuntime.build({ project: pro as Project, signal })).artifact,
+          }
+        : null
+    },
+  }
+  useEffect(
+    () => registerLessonGame?.(blockId, { read: () => lessonGame.current.read() }),
+    [registerLessonGame, blockId],
   )
   // O projeto que abriu (o rascunho guardado) já vale antes da primeira mudança.
   useEffect(() => {

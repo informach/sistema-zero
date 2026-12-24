@@ -1,20 +1,48 @@
 'use client'
 
-import { type ReactNode, useEffect, useRef, useState } from 'react'
+import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react'
 import { apiGet } from '../lib/api'
 import type { LessonDetailView } from '../lib/types'
 
 interface Props {
   lesson: LessonDetailView
   viewerId: string | null
-  children: (current: LessonDetailView) => ReactNode
+  children: (current: LessonDetailView, reread: RereadLesson) => ReactNode
+}
+
+/**
+ * Relê SÓ a aula, sem mexer na página (24/12/2026). `false` = não deu (ou não há conta): quem chamou
+ * cai no `router.refresh()`. A leitura que falha deixa a aula de agora na tela.
+ */
+export type RereadLesson = () => Promise<boolean>
+
+const semReleitura: RereadLesson = async () => false
+
+function lerAula(
+  lesson: { id: string; courseSlug: string },
+  viewerId: string,
+  signal: AbortSignal,
+) {
+  return apiGet<LessonDetailView>(
+    `/api/members/courses/${encodeURIComponent(lesson.courseSlug)}/lessons/${encodeURIComponent(lesson.id)}`,
+    { 'x-sz-viewer': viewerId },
+    { signal },
+  ).then((current) => {
+    if (
+      current?.id !== lesson.id ||
+      current.courseSlug !== lesson.courseSlug ||
+      !Array.isArray(current.blocks)
+    )
+      throw new Error('A resposta não corresponde à aula.')
+    return current
+  })
 }
 
 /** O Router Cache é um retrato da visita anterior, não a autoridade do progresso.
  * Não monte os players (nem seus autosaves) antes da leitura atual da conta. */
 export function LessonResume(props: Props) {
   const [attempt, setAttempt] = useState(0)
-  if (!props.viewerId) return props.children(props.lesson)
+  if (!props.viewerId) return props.children(props.lesson, semReleitura)
   return (
     <ResumeAccountLesson
       key={`${props.viewerId}:${props.lesson.id}:${attempt}`}
@@ -41,19 +69,9 @@ function ResumeAccountLesson({
   useEffect(() => {
     const controller = new AbortController()
     setResult({ status: 'loading' })
-    void apiGet<LessonDetailView>(
-      `/api/members/courses/${encodeURIComponent(courseSlug)}/lessons/${encodeURIComponent(id)}`,
-      { 'x-sz-viewer': viewerId },
-      { signal: controller.signal },
-    )
+    void lerAula({ id, courseSlug }, viewerId, controller.signal)
       .then((current) => {
         if (controller.signal.aborted) return
-        if (
-          current?.id !== id ||
-          current.courseSlug !== courseSlug ||
-          !Array.isArray(current.blocks)
-        )
-          throw new Error('A resposta não corresponde à aula.')
         // Props recebidas durante a leitura podem ser o mesmo retrato antigo, recriado
         // pelo roteador. A resposta atual vence todas elas; só um refresh posterior
         // à conclusão desta leitura pode substituir a aula de entrada.
@@ -63,6 +81,22 @@ function ResumeAccountLesson({
         if (!controller.signal.aborted) setResult({ status: 'error' })
       })
     return () => controller.abort()
+  }, [id, courseSlug, viewerId])
+  const rereading = useRef<AbortController | null>(null)
+  useEffect(() => () => rereading.current?.abort(), [])
+  const reread = useCallback<RereadLesson>(async () => {
+    rereading.current?.abort()
+    const controller = new AbortController()
+    rereading.current = controller
+    try {
+      const current = await lerAula({ id, courseSlug }, viewerId, controller.signal)
+      if (!controller.signal.aborted)
+        setResult({ status: 'ready', source: source.current, current })
+      return true
+    } catch {
+      // Trocada por uma releitura mais nova (ou a aula fechou): não há o que recuperar.
+      return controller.signal.aborted
+    }
   }, [id, courseSlug, viewerId])
 
   if (result.status === 'error')
@@ -89,5 +123,5 @@ function ResumeAccountLesson({
     )
   // Refreshes posteriores (quiz, envio, vídeo) já vêm do servidor e continuam atualizando a
   // aula sem remontar seus editores. A leitura de entrada não congela esse retrato.
-  return children(result.source === lesson ? result.current : lesson)
+  return children(result.source === lesson ? result.current : lesson, reread)
 }

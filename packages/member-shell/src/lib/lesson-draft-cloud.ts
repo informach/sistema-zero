@@ -209,11 +209,14 @@ export interface LessonDraftCoordinator {
    * concluir). `confirm` = os blocos das partes com "envio em dia" que esta ação fecha: eles
    * precisam chegar à conta (ou bater com o envio); os demais sobem em tentativa, com teto.
    * Duas ações na mesma fase entram em fila, nunca se atropelam.
+   *
+   * `background` (24/12/2026) = trocar de parte sem nada a confirmar: a ação sai na hora, os
+   * editores seguem editáveis e o rascunho sobe em tentativa ao lado dela. Não vale com `confirm`.
    */
   withSavedDrafts<T>(
     lessonId: string,
     action: () => Promise<T>,
-    options?: { confirm?: readonly string[]; timeoutMs?: number },
+    options?: { confirm?: readonly string[]; timeoutMs?: number; background?: boolean },
   ): Promise<T>
   isSaving(lessonId: string): boolean
   subscribeSaving(listener: () => void): () => void
@@ -391,6 +394,10 @@ export function createLessonDraftCoordinator(
     withSavedDrafts(lessonId, action, options) {
       const confirm = new Set(options?.confirm ?? [])
       const timeoutMs = options?.timeoutMs ?? PRAZO_MS
+      if (options?.background && confirm.size === 0) {
+        void prepare(lessonId, confirm, timeoutMs).catch(() => {})
+        return action()
+      }
       // A edição para já no clique, inclusive quando esta ação espera a anterior.
       busy(lessonId, 1)
       const run = async () => {
