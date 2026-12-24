@@ -17,13 +17,14 @@ test('a decorative loading pose renders without preloading a discarded fallback'
   expect(html).not.toContain('rel="preload"')
 })
 
-test('every selectable expression points to its matching export-derived static pose', async () => {
+test('a pose parada é o desenho flat 2D, igual no Kids e no que vai aos outros apps', async () => {
   for (const pose of Object.keys(ZAPPY_SRC) as MascotExpression[]) {
-    expect(ZAPPY_SRC[pose]).toBe(BUILTIN_ART[pose].poster.url)
-    const bytes = await readFile(
-      resolve(import.meta.dir, '../../edisvg/assets', basename(ZAPPY_SRC[pose])),
-    )
-    expect(createHash('sha256').update(bytes).digest('hex')).toBe(BUILTIN_ART[pose].poster.sha256)
+    expect(ZAPPY_SRC[pose]).toBe(`/zappy/${pose}.webp`)
+    const [kids, comum] = await Promise.all([
+      readFile(resolve(import.meta.dir, '../public', `zappy/${pose}.webp`)),
+      readFile(resolve(import.meta.dir, '../../member-shell/assets/lesson', `zappy-${pose}.webp`)),
+    ])
+    expect(kids.equals(comum)).toBe(true)
   }
   for (const pose of DIALOGUE_POSES) expect(ZAPPY_SRC[pose]).toBeTruthy()
 })
@@ -37,7 +38,9 @@ test('the same verified media can be installed in Admin, Kids and adult public r
       const publicRoot = resolve(temporary, app)
       execFileSync(process.execPath, [script, publicRoot], { stdio: 'pipe', windowsHide: true })
       for (const pose of DIALOGUE_POSES) {
-        const bytes = await readFile(resolve(publicRoot, 'edisvg', basename(ZAPPY_SRC[pose])))
+        const bytes = await readFile(
+          resolve(publicRoot, 'edisvg', basename(BUILTIN_ART[pose].poster.url)),
+        )
         expect(createHash('sha256').update(bytes).digest('hex')).toBe(
           BUILTIN_ART[pose].poster.sha256,
         )

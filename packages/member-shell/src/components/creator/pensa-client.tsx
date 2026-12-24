@@ -2,7 +2,6 @@
 
 import type { AgeBand } from '@sistemazero/core/age-bands'
 import type { PensaFaiscaStory } from '@sistemazero/core/pensa/faisca'
-import { BUILTIN_ART } from '@sistemazero/edisvg/builtins'
 import {
   PensaBoardZappyVoice,
   PrivateZappyVoice,
@@ -35,6 +34,7 @@ import { notePensaRestoreFromView, sendPensaWithSourcePause } from '../../lib/pe
 import { pintaHiddenDrawings } from '../../lib/pinta-hidden-drawings'
 import { createStudioGameMarks, PENSA_IDEA_MARKS_API } from '../../lib/studio-game-marks'
 import { NaoAbriuDaFaixa } from '../estados/estados-da-faixa'
+import { ZAPPY_SRC } from '../lesson-ui/mascot'
 import { EMBEDDED_APP_FRAME, EmbeddedAppLoadingBody } from './embedded-app-loading'
 import { useFocusMode } from './focus-mode'
 import { useCreatorPresentationState } from './use-creator-presentation-state'
@@ -223,16 +223,7 @@ export function PensaClient({
               />
             )
           : undefined,
-      mascotImages:
-        audience === 'kids'
-          ? {
-              happy: BUILTIN_ART.happy.poster.url,
-              thinking: BUILTIN_ART.thinking.poster.url,
-              celebrating: BUILTIN_ART.celebrating.poster.url,
-              sleeping: BUILTIN_ART.sleeping.poster.url,
-              speaking: BUILTIN_ART.speaking.poster.url,
-            }
-          : undefined,
+      mascotImages: audience === 'kids' ? ZAPPY_SRC : undefined,
       onOpenMission: (mission) =>
         navigatePensaMission(pensaMissionPath(mission), (path) => router.push(path)),
       ...(studioIdeas && viewerId && audience === 'kids' && !supportReadOnly
@@ -400,13 +391,7 @@ function PensaLoadError({ kids, onRetry }: { kids: boolean; onRetry(): void }) {
         className="flex w-full max-w-lg flex-col items-center gap-3 rounded-3xl bg-card p-7 text-center"
       >
         {kids ? (
-          <img
-            src={BUILTIN_ART.thinking.poster.url}
-            alt=""
-            width={96}
-            height={96}
-            className="size-24"
-          />
+          <img src={ZAPPY_SRC.thinking} alt="" width={96} height={96} className="size-24" />
         ) : null}
         <h2 id="pensa-load-error" className="font-extrabold text-2xl">
           O Pensa não abriu agora
