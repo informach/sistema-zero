@@ -2,15 +2,15 @@
   "version": 5,
   "courseSlug": "educacao-financeira-explorador",
   "lessonSlug": "educacao-financeira-explorador-aula-4",
-  "title": "Metade e desconto",
+  "title": "Comparar e planejar",
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Metade de um grupo\n\nRepartir um grupo em duas partes iguais, reconhecer a metade e ler 50% numa etiqueta como metade.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a04-p01"
+      "plannedVideo": "Título: O preço com tudo junto\n\nComparar duas lojas pelo total, juntando a entrega ao preço, antes de escolher.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a04-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: O que a loja tirou do preço\n\nSeparar o desconto do preço a pagar com fichas e prever o preço com outro desconto.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a04-p02"
+      "plannedVideo": "Título: Quanto falta e em quanto tempo?\n\nVer quanto falta para uma meta e fazer um plano de guardar um pouco por semana.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a04-p02"
     },
     {
       "key": "faca-voce",
@@ -26,80 +26,94 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Na gincana, cada equipe recebeu a mesma quantidade de fichas. Toque numa ficha para mudar de lado.",
+              "rever": "Debinha juntou o preço e a entrega antes de comparar as lojas. Avance uma coluna por vez.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Divida as fichas em duas partes iguais.",
+                "prompt": "Abra as colunas e compare os totais.",
                 "hints": [
-                  "Uma para a azul, uma para a verde, e de novo.",
-                  "Cada grupo precisa crescer igual."
+                  "Avance até aparecer o total em reais.",
+                  "Sem a entrega, olhe só a coluna do preço."
                 ],
                 "config": {
                   "mechanic": "aula_exp_financas",
                   "cena": 7,
-                  "depois": "Chegam mais duas fichas. Como manter as metades iguais?",
+                  "depois": "A entrega de A ficou grátis. Qual loja custa menos agora?",
                   "leituras": [
-                    "50% é metade. Duas partes iguais formam o todo. De um lado, Grupo azul. Do outro, Grupo verde.",
-                    "Duas no azul ou Duas no verde ou Uma de cada lado."
+                    "Duas caixas iguais de suco. Compare com a entrega. Onde o total é menor? Loja A ou Loja B.",
+                    "A, por 10 ou B, por 14 ou As duas empatam."
                   ],
-                  "figura": "basket",
-                  "consulta": "50% é metade. Duas partes iguais formam o todo.",
+                  "figura": "juice",
+                  "consulta": "Duas caixas iguais de suco. Compare com a entrega.",
                   "painel": {
-                    "tipo": "moedas",
-                    "total": 8,
-                    "lados": ["Grupo azul", "Grupo verde"]
+                    "tipo": "quadro",
+                    "colunas": ["Preço", "Entrega", "Total"],
+                    "linhas": [["Loja A", "10", "+ 6", "16"], ["Loja B", "14", "+ 0", "14"]],
+                    "pergunta": "Onde o total é menor?",
+                    "opcoes": ["Loja A", "Loja B"],
+                    "narracao": [
+                      "Duas caixas iguais de suco. Compare com a entrega. Preço. Loja A, 10. Loja B, 14.",
+                      "Entrega. Loja A, mais 6. Loja B, mais 0.",
+                      "Total. Loja A, 16. Loja B, 14. Onde o total é menor? Loja A ou Loja B."
+                    ]
                   },
-                  "respostas": ["Duas no azul", "Duas no verde", "Uma de cada lado"]
+                  "respostas": ["A, por 10", "B, por 14", "As duas empatam"]
                 },
                 "solution": {
                   "mechanic": "aula_exp_financas",
                   "cena": 7,
-                  "inicio": [4],
-                  "fim": 2,
-                  "ajuste": "Compare as quantidades. Mova uma do grupo maior para o menor.",
-                  "tente": "Os dois lados estavam iguais. As fichas novas também precisam ser repartidas.",
-                  "explanation": "Agora são cinco em cada lado. Metade de oito é quatro e metade de dez é cinco."
+                  "inicio": [1],
+                  "fim": 0,
+                  "ajuste": "Na loja A, some a entrega ao preço. Veja a última coluna.",
+                  "tente": "Sem entrega, compare só os preços das caixas.",
+                  "explanation": "Com entrega, B custava dois reais a menos. Com frete grátis nas duas, A custa quatro reais a menos."
                 }
               }
             },
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Dedé separou o que paga do que a loja tirou: são dois grupos diferentes. Toque numa ficha para mudar de lado.",
+              "rever": "Dedé contou os lugares vazios do cofrinho e guardou fichas toda semana. Avance uma coluna por vez.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Passe para o desconto só o que a loja tirou.",
+                "prompt": "Avance semana a semana até a meta.",
                 "hints": [
-                  "Compare o preço a pagar com o preço da oferta.",
-                  "Divida o preço antigo em dois grupos iguais."
+                  "Procure dois números iguais na mesma coluna.",
+                  "Nessa semana não entra nenhuma ficha."
                 ],
                 "config": {
                   "mechanic": "aula_exp_financas",
                   "cena": 8,
-                  "depois": "E com metade de desconto sobre as dez, quanto Dedé pagaria?",
+                  "depois": "E se Dedé pular uma semana e depois continuar?",
                   "leituras": [
-                    "Antes eram 10 fichas. Na oferta, o brinquedo custa 8. De um lado, Preço a pagar. Do outro, Desconto.",
-                    "5 fichas ou 2 fichas ou 8 fichas."
+                    "O livro custa 6 fichas. Já há 2 no cofrinho. Dedé guarda mais 2 por semana. Quando Dedé alcança a meta? Hoje ou Na 1ª semana ou Na 2ª semana.",
+                    "Termina antes ou Leva mais uma semana."
                   ],
-                  "figura": "tag",
-                  "consulta": "Antes eram 10 fichas. Na oferta, o brinquedo custa 8.",
+                  "figura": "pig",
+                  "consulta": "O livro custa 6 fichas. Já há 2 no cofrinho. Dedé guarda mais 2 por semana.",
                   "painel": {
-                    "tipo": "moedas",
-                    "total": 10,
-                    "lados": ["Preço a pagar", "Desconto"]
+                    "tipo": "quadro",
+                    "colunas": ["Hoje", "1ª semana", "2ª semana"],
+                    "linhas": [["Guardou", "2", "4", "6"], ["Meta", "6", "6", "6"]],
+                    "pergunta": "Quando Dedé alcança a meta?",
+                    "opcoes": ["Hoje", "Na 1ª semana", "Na 2ª semana"],
+                    "narracao": [
+                      "O livro custa 6 fichas. Já há 2 no cofrinho. Dedé guarda mais 2 por semana. Hoje. Guardou, 2. Meta, 6.",
+                      "1ª semana. Guardou, 4. Meta, 6.",
+                      "2ª semana. Guardou, 6. Meta, 6. Quando Dedé alcança a meta? Hoje ou Na 1ª semana ou Na 2ª semana."
+                    ]
                   },
-                  "respostas": ["5 fichas", "2 fichas", "8 fichas"]
+                  "respostas": ["Termina antes", "Leva mais uma semana"]
                 },
                 "solution": {
                   "mechanic": "aula_exp_financas",
                   "cena": 8,
                   "inicio": [2],
-                  "fim": 0,
-                  "ajuste": "Oito é o preço novo. Mova só a diferença para o desconto.",
-                  "tente": "Agora o desconto é outro. Reparta as dez em dois grupos iguais.",
-                  "explanation": "Na oferta, saem duas e você paga oito. Com metade de desconto, saem cinco e você paga cinco."
+                  "fim": 1,
+                  "ajuste": "Procure a coluna em que o guardado fica igual à meta.",
+                  "tente": "O preço continua em seis. Um depósito ficou para depois.",
+                  "explanation": "São dois depósitos de duas fichas. Com uma pausa, Dedé chega às seis na terceira semana."
                 }
               }
             }
@@ -111,8 +125,8 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Metade de um grupo",
-      "objective": "Repartir um grupo em duas partes iguais, reconhecer a metade e ler 50% numa etiqueta como metade.",
+      "title": "O preço com tudo junto",
+      "objective": "Comparar duas lojas pelo total, juntando a entrega ao preço, antes de escolher.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -125,8 +139,8 @@
     },
     {
       "key": "parte-2",
-      "title": "O que a loja tirou do preço",
-      "objective": "Separar o desconto do preço a pagar com fichas e prever o preço com outro desconto.",
+      "title": "Quanto falta e em quanto tempo?",
+      "objective": "Ver quanto falta para uma meta e fazer um plano de guardar um pouco por semana.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,
@@ -140,7 +154,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Mostre a metade de um grupo e diferencie o desconto do preço pago.",
+      "objective": "Compare preços com entrega e acompanhe o prazo de uma meta.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

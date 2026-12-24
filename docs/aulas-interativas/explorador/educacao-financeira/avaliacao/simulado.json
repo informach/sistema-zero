@@ -8,16 +8,16 @@
   "durationMinutes": 90,
   "questions": [
     {
-      "prompt": "Você quer um livro. A banca de livros não aceita seu brinquedo na troca, mas uma colega quer comprar o brinquedo. Como usar dinheiro pode ajudar?",
+      "prompt": "Dedé comprou um lanche de 13 reais e pagou com uma cédula de 20. Qual grupo vale o mesmo que o troco?",
       "options": [
-        "Pegar o que precisa sem combinar o pagamento.",
-        "Obrigar a outra banca a aceitar o objeto.",
-        "Vender o brinquedo à colega e usar o dinheiro na banca de livros.",
-        "Criar dinheiro ao trocar de banca.",
-        "Fazer todas as bancas cobrarem o mesmo valor."
+        "Três cédulas de 2 reais.",
+        "Uma cédula de 5 e duas de 2 reais.",
+        "Uma cédula de 5 e uma de 2 reais.",
+        "Uma cédula de 2 e uma moeda de 1 real.",
+        "Uma cédula de 10 reais."
       ],
-      "correctAnswer": "Vender o brinquedo à colega e usar o dinheiro na banca de livros.",
-      "explanation": "Quem compra seu objeto e quem vende o que você precisa podem ser pessoas diferentes.",
+      "correctAnswer": "Uma cédula de 5 e uma de 2 reais.",
+      "explanation": "De 13 até 20 faltam 7 reais. Uma cédula de 5 e uma de 2 valem 7.",
       "responseType": "choice",
       "key": "olitef-explorador-simulado-autoral-v3-q01",
       "family": "avaliacao-reservada-explorador-v3-1",
@@ -27,16 +27,16 @@
       "points": 3
     },
     {
-      "prompt": "A pessoa já fez um Pix e quer conferir se o pagamento saiu da conta. O que deve olhar?",
+      "prompt": "Uma mensagem pede seu código de acesso para liberar um prêmio. O que fazer primeiro?",
       "options": [
-        "Só a mensagem enviada pelo vendedor.",
-        "O valor na etiqueta do produto.",
-        "A lista de contatos do celular.",
-        "O extrato da própria conta.",
-        "Só o limite de crédito."
+        "Enviar o código e depois apagar a mensagem.",
+        "Mandar só metade do código.",
+        "Abrir o link para ver se aparece um logotipo.",
+        "Deixar o código em segredo e pedir ajuda a um adulto de confiança.",
+        "Responder com o código, mas sem o nome."
       ],
-      "correctAnswer": "O extrato da própria conta.",
-      "explanation": "O extrato mostra os movimentos registrados na conta.",
+      "correctAnswer": "Deixar o código em segredo e pedir ajuda a um adulto de confiança.",
+      "explanation": "Um código pode dar acesso à conta. A mensagem deve ser conferida por outro caminho.",
       "responseType": "choice",
       "key": "olitef-explorador-simulado-autoral-v3-q02",
       "family": "avaliacao-reservada-explorador-v3-2",
@@ -49,7 +49,7 @@
       "prompt": "Dedé tinha 23 reais. Pagou 8 reais por papel e 6 reais por tinta. Quanto sobrou?",
       "options": ["R$ 14,00", "R$ 17,00", "R$ 15,00", "R$ 23,00", "R$ 9,00"],
       "correctAnswer": "R$ 9,00",
-      "explanation": "Os dois pagamentos somam 14. Sobram 9 reais.",
+      "explanation": "Os dois pagamentos somam 14. O saldo é de 9 reais.",
       "responseType": "choice",
       "key": "olitef-explorador-simulado-autoral-v3-q03",
       "family": "avaliacao-reservada-explorador-v3-3",
@@ -59,10 +59,10 @@
       "points": 3
     },
     {
-      "prompt": "Dedé precisa de 3 cadernos iguais. O pacote com essa quantidade sai por 12 reais. Um caderno avulso custa 5 reais. Quanto o pacote economiza?",
-      "options": ["R$ 4,00", "R$ 1,00", "R$ 5,00", "R$ 12,00", "R$ 3,00"],
-      "correctAnswer": "R$ 3,00",
-      "explanation": "Os avulsos custam 15 reais. Tire os 12 reais do pacote para obter a economia.",
+      "prompt": "A cesta de compras das famílias ficou mais cara neste mês. Que número acompanha essa mudança nos preços?",
+      "options": ["A Selic.", "O PIB.", "O Ibovespa.", "O CDI.", "O IPCA."],
+      "correctAnswer": "O IPCA.",
+      "explanation": "O IPCA acompanha muitos preços juntos. O PIB conta a produção, e a Selic é uma taxa de juros.",
       "responseType": "choice",
       "key": "olitef-explorador-simulado-autoral-v3-q04",
       "family": "avaliacao-reservada-explorador-v3-4",
@@ -72,10 +72,10 @@
       "points": 3
     },
     {
-      "prompt": "Um jogo custa 17 reais. No caixa, o preço baixa 3 reais. Quanto se paga?",
-      "options": ["R$ 14,00", "R$ 3,00", "R$ 13,00", "R$ 20,00", "R$ 17,00"],
-      "correctAnswer": "R$ 14,00",
-      "explanation": "O desconto sai do preço: 17 menos 3.",
+      "prompt": "Um jogo custa 30 reais e está com 10% de desconto. Quanto se paga?",
+      "options": ["R$ 27,00", "R$ 3,00", "R$ 20,00", "R$ 33,00", "R$ 30,00"],
+      "correctAnswer": "R$ 27,00",
+      "explanation": "Divida 30 em dez partes iguais. Cada parte vale 3 reais, e uma parte sai do preço.",
       "responseType": "choice",
       "key": "olitef-explorador-simulado-autoral-v3-q05",
       "family": "avaliacao-reservada-explorador-v3-5",
@@ -85,16 +85,16 @@
       "points": 4
     },
     {
-      "prompt": "Uma mensagem pede seu código de acesso para liberar um prêmio. O que fazer primeiro?",
+      "prompt": "O Copom, do Banco Central, aumentou a meta da Selic. O que costuma acontecer com quem vai pegar dinheiro emprestado?",
       "options": [
-        "Abrir o link para ver se aparece um logotipo.",
-        "Responder com o código, mas sem o nome.",
-        "Deixar o código em segredo e pedir ajuda a um adulto de confiança.",
-        "Enviar o código e depois apagar a mensagem.",
-        "Mandar só metade do código."
+        "Todos os preços caem no mesmo dia.",
+        "O empréstimo deixa de ter juros.",
+        "Pegar emprestado costuma ficar mais caro.",
+        "O banco deixa de cobrar a dívida.",
+        "O dinheiro na carteira dobra."
       ],
-      "correctAnswer": "Deixar o código em segredo e pedir ajuda a um adulto de confiança.",
-      "explanation": "Um código pode dar acesso à conta. A mensagem deve ser conferida por outro caminho.",
+      "correctAnswer": "Pegar emprestado costuma ficar mais caro.",
+      "explanation": "A Selic serve de referência para os juros. Quando ela sobe, os empréstimos costumam ficar mais caros.",
       "responseType": "choice",
       "key": "olitef-explorador-simulado-autoral-v3-q06",
       "family": "avaliacao-reservada-explorador-v3-6",
@@ -104,10 +104,10 @@
       "points": 4
     },
     {
-      "prompt": "Dedé quer juntar 28 reais e já tem 12. Vai guardar 4 reais por semana, sem rendimento. Quantas semanas faltam?",
+      "prompt": "Dedé quer juntar 28 reais e já tem 12. Vai guardar 4 reais por semana. Quantas semanas faltam?",
       "options": ["7 semanas", "3 semanas", "5 semanas", "4 semanas", "12 semanas"],
       "correctAnswer": "4 semanas",
-      "explanation": "Faltam 16 reais. Divida esse valor por 4.",
+      "explanation": "Faltam 16 reais. Conte de 4 em 4 até chegar lá.",
       "responseType": "choice",
       "key": "olitef-explorador-simulado-autoral-v3-q07",
       "family": "avaliacao-reservada-explorador-v3-7",
@@ -117,10 +117,10 @@
       "points": 5
     },
     {
-      "prompt": "Dedé tem 23 reais. Quer separar 8 para um compromisso e gastar 14 em materiais. Quanto sobra ao fazer as duas coisas?",
-      "options": ["R$ 6,00", "R$ 15,00", "R$ 2,00", "R$ 0,00", "R$ 1,00"],
-      "correctAnswer": "R$ 1,00",
-      "explanation": "As duas partes somam 22 reais. Compare o total com os 23 reais disponíveis.",
+      "prompt": "Um empréstimo de 100 reais tem juro simples de 10% ao mês. Ele será pago todo de uma vez, depois de 2 meses. Quanto será devolvido?",
+      "options": ["R$ 110,00", "R$ 121,00", "R$ 102,00", "R$ 20,00", "R$ 120,00"],
+      "correctAnswer": "R$ 120,00",
+      "explanation": "O juro simples é sempre igual: 10 reais por mês. Em 2 meses, são 20 reais a mais.",
       "responseType": "choice",
       "key": "olitef-explorador-simulado-autoral-v3-q08",
       "family": "avaliacao-reservada-explorador-v3-8",
@@ -130,16 +130,16 @@
       "points": 5
     },
     {
-      "prompt": "Uma ficha da aula diz que a pessoa emprestou ao governo federal ao comprar um título público. Quem deve pagar o combinado?",
+      "prompt": "A família guardou dinheiro na poupança no dia 5. No dia 20 do mesmo mês, tirou tudo. O que ela levou?",
       "options": [
-        "O governo federal, por meio do Tesouro Nacional.",
-        "Quem comprou o título.",
-        "As outras pessoas da turma.",
-        "A loja onde a pessoa faz compras.",
-        "O índice de preços."
+        "Só o que guardou.",
+        "O que guardou e o rendimento de um ano.",
+        "Só o rendimento.",
+        "O que guardou e o rendimento de um mês.",
+        "A metade do que guardou."
       ],
-      "correctAnswer": "O governo federal, por meio do Tesouro Nacional.",
-      "explanation": "O Tesouro Nacional é o emissor desse título e assume o compromisso de pagar.",
+      "correctAnswer": "Só o que guardou.",
+      "explanation": "Na poupança, o rendimento chega no dia do aniversário. No dia 20, um mês ainda não tinha passado.",
       "responseType": "choice",
       "key": "olitef-explorador-simulado-autoral-v3-q09",
       "family": "avaliacao-reservada-explorador-v3-9",
@@ -149,16 +149,16 @@
       "points": 3
     },
     {
-      "prompt": "Um cartão diz: “CDB emitido pelo Banco A”. Quem tomou o dinheiro emprestado?",
+      "prompt": "Quem compra um título público no Tesouro Direto empresta dinheiro para quem?",
       "options": [
-        "A loja na qual se usará o dinheiro.",
-        "O Banco A.",
-        "Quem fez a aplicação.",
-        "O índice de inflação.",
-        "O Tesouro Nacional."
+        "Para um banco.",
+        "Para o governo.",
+        "Para uma cooperativa.",
+        "Para a bolsa de valores.",
+        "Para uma fábrica."
       ],
-      "correctAnswer": "O Banco A.",
-      "explanation": "O banco emissor recebe o dinheiro e assume o compromisso descrito no CDB.",
+      "correctAnswer": "Para o governo.",
+      "explanation": "Título público é um empréstimo para o governo. No CDB, o empréstimo é para o banco.",
       "responseType": "choice",
       "key": "olitef-explorador-simulado-autoral-v3-q10",
       "family": "avaliacao-reservada-explorador-v3-10",
@@ -168,16 +168,16 @@
       "points": 3
     },
     {
-      "prompt": "Um cartão do jogo diz quanto entra a cada rodada. Qual informação você ainda precisa para usar as fichas na data da feira?",
+      "prompt": "Qual destes combinados de renda fixa é prefixado?",
       "options": [
-        "Qual número aparece primeiro no cartão.",
-        "O nome de quem desenhou o tabuleiro.",
-        "Em que dia as fichas poderão ser retiradas.",
-        "Qual é a banca mais visitada.",
-        "A cor do cartão."
+        "Rende 50% do CDI.",
+        "Rende o mesmo que a Selic.",
+        "Rende 10% ao ano, já decidido no começo.",
+        "Rende o IPCA e mais 5% ao ano.",
+        "Rende 100% do CDI."
       ],
-      "correctAnswer": "Em que dia as fichas poderão ser retiradas.",
-      "explanation": "Saber quanto pode entrar não diz quando será possível retirar.",
+      "correctAnswer": "Rende 10% ao ano, já decidido no começo.",
+      "explanation": "Na prefixada, o número já está decidido no começo. Os outros combinados seguem um número que pode mudar.",
       "responseType": "choice",
       "key": "olitef-explorador-simulado-autoral-v3-q11",
       "family": "avaliacao-reservada-explorador-v3-11",
@@ -187,16 +187,10 @@
       "points": 3
     },
     {
-      "prompt": "Uma aplicação informa a regra de pagamento. Que pergunta ainda vale fazer?",
-      "options": [
-        "Qual é o tamanho da letra do anúncio?",
-        "Quem se compromete a pagar e o que pode acontecer se não pagar?",
-        "O nome do produto garante o pagamento?",
-        "Será que toda aplicação paga a mesma coisa?",
-        "A taxa maior faz o dinheiro aparecer antes?"
-      ],
-      "correctAnswer": "Quem se compromete a pagar e o que pode acontecer se não pagar?",
-      "explanation": "Conhecer a regra ajuda a entender o acordo. Quem promete pagar e os riscos também importam.",
+      "prompt": "O CDI rendeu 40 reais. Um combinado paga 50% do CDI. Quanto ele rendeu?",
+      "options": ["R$ 10,00", "R$ 20,00", "R$ 90,00", "R$ 40,00", "R$ 50,00"],
+      "correctAnswer": "R$ 20,00",
+      "explanation": "Cinquenta por cento é a metade. A metade de 40 é 20.",
       "responseType": "choice",
       "key": "olitef-explorador-simulado-autoral-v3-q12",
       "family": "avaliacao-reservada-explorador-v3-12",
@@ -206,16 +200,16 @@
       "points": 4
     },
     {
-      "prompt": "Dois produtos aparecem na mesma tela, com proteções diferentes. O que ajuda a descobrir a proteção de cada um?",
+      "prompt": "Uma família tem poupança, CDB, debênture e ação. O que o FGC protege, até um limite?",
       "options": [
-        "Olhar a ordem em que os produtos aparecem.",
-        "Escolher pelo desenho da tela.",
-        "Usar a taxa como se fosse a garantia.",
-        "Ler o tipo de produto e as condições de cobertura.",
-        "Contar quantos botões há na página."
+        "A debênture e a ação.",
+        "O CDB e a debênture.",
+        "A poupança e a ação.",
+        "A poupança e o CDB.",
+        "Os quatro."
       ],
-      "correctAnswer": "Ler o tipo de produto e as condições de cobertura.",
-      "explanation": "A cobertura segue regras do produto e do emissor, mesmo quando a loja é a mesma.",
+      "correctAnswer": "A poupança e o CDB.",
+      "explanation": "O FGC protege a poupança e o CDB, até um limite. A debênture e a ação ficam de fora.",
       "responseType": "choice",
       "key": "olitef-explorador-simulado-autoral-v3-q13",
       "family": "avaliacao-reservada-explorador-v3-13",
@@ -225,16 +219,10 @@
       "points": 5
     },
     {
-      "prompt": "Uma pessoa compra uma ação de uma empresa. O que ela passa a ter?",
-      "options": [
-        "Um preço garantido para revenda.",
-        "Uma pequena participação na empresa.",
-        "Uma promessa de receber o mesmo valor todo mês.",
-        "Um saldo em dinheiro igual ao lucro da empresa.",
-        "Um empréstimo ao governo federal."
-      ],
-      "correctAnswer": "Uma pequena participação na empresa.",
-      "explanation": "A ação é uma participação. Seu valor e seus resultados podem variar.",
+      "prompt": "A sorveteria teve lucro e dividiu uma parte entre os donos. Debinha tem uma ação e recebeu 1 ficha. Que nome tem essa ficha?",
+      "options": ["Desconto.", "Dividendo.", "Empréstimo.", "Parcela.", "Troco."],
+      "correctAnswer": "Dividendo.",
+      "explanation": "Dividendo é a parte do lucro que a empresa divide entre os donos. Ele não é garantido.",
       "responseType": "choice",
       "key": "olitef-explorador-simulado-autoral-v3-q14",
       "family": "avaliacao-reservada-explorador-v3-14",
@@ -244,16 +232,16 @@
       "points": 3
     },
     {
-      "prompt": "Num cartão aparece B3. Em outro aparece Ibovespa. Qual é a diferença?",
+      "prompt": "O Ibovespa subiu hoje. O que essa notícia conta?",
       "options": [
-        "A B3 organiza mercados. O Ibovespa é um índice que acompanha uma carteira de ações.",
-        "Os dois são taxas de juros de uma mesma conta.",
-        "A B3 é um índice. O Ibovespa é um banco.",
-        "Os dois são depósitos cobertos da mesma forma.",
-        "A B3 mede o preço dos alimentos. O Ibovespa é uma conta bancária."
+        "Um grupo de ações da B3 subiu, no conjunto.",
+        "Todas as empresas tiveram lucro.",
+        "Todas as ações da B3 subiram.",
+        "Quem tem ação não perde mais dinheiro.",
+        "A cesta de compras ficou mais cara."
       ],
-      "correctAnswer": "A B3 organiza mercados. O Ibovespa é um índice que acompanha uma carteira de ações.",
-      "explanation": "A B3 é uma instituição. Um índice é uma medida calculada com regras definidas.",
+      "correctAnswer": "Um grupo de ações da B3 subiu, no conjunto.",
+      "explanation": "O Ibovespa é como o placar de um grupo de ações. O grupo pode subir mesmo com alguma ação em queda.",
       "responseType": "choice",
       "key": "olitef-explorador-simulado-autoral-v3-q15",
       "family": "avaliacao-reservada-explorador-v3-15",

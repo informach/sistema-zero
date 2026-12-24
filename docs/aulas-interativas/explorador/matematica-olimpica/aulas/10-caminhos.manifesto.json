@@ -89,6 +89,89 @@
                   "explanation": "Seis caminhos diferentes, todos com 4 passos."
                 }
               }
+            },
+            {
+              "key": "crie-o-seu",
+              "title": "Agora crie o seu",
+              "rever": "No vídeo: para explicar um caminho, diga por onde você passa.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Trace o caminho da entrada até a saída da escola. Passe pelo bebedouro.",
+                "hints": [
+                  "Toque num quadradinho vizinho de cada vez. Não dá para atravessar as árvores.",
+                  "Chegue primeiro ao bebedouro. Depois procure a saída."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_ano",
+                  "quadro": {
+                    "tipo": "planta",
+                    "modo": "caminho",
+                    "colunas": 7,
+                    "linhas": 5,
+                    "fixos": [
+                      {
+                        "nome": "entrada",
+                        "desenho": "portao",
+                        "casa": 28,
+                        "papel": "entrada"
+                      },
+                      {
+                        "nome": "saída",
+                        "desenho": "portao",
+                        "casa": 6,
+                        "papel": "saida"
+                      },
+                      {
+                        "nome": "bebedouro",
+                        "desenho": "bebedouro",
+                        "casa": 17,
+                        "papel": "passa"
+                      },
+                      {
+                        "nome": "árvore",
+                        "desenho": "arvore",
+                        "casa": 15,
+                        "papel": "movel"
+                      },
+                      {
+                        "nome": "árvore",
+                        "desenho": "arvore",
+                        "casa": 24,
+                        "papel": "movel"
+                      },
+                      {
+                        "nome": "mesa",
+                        "desenho": "mesa",
+                        "casa": 12,
+                        "papel": "movel"
+                      },
+                      {
+                        "nome": "mesa",
+                        "desenho": "mesa",
+                        "casa": 2,
+                        "papel": "movel"
+                      }
+                    ]
+                  },
+                  "depois": "Neste mapa, onde fica a saída, olhando do bebedouro?",
+                  "cartas": [
+                    "À esquerda e para baixo",
+                    "À direita e para cima",
+                    "À direita e para baixo"
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_ano",
+                  "resposta": 1,
+                  "porques": [
+                    "Para esse lado fica a entrada.",
+                    "",
+                    "O lado está certo. Agora olhe: é para cima ou para baixo?"
+                  ],
+                  "explanation": "Isso! Entrada, bebedouro, saída: os pontos conhecidos explicam o caminho."
+                }
+              }
             }
           ]
         }

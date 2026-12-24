@@ -1,0 +1,166 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-explorador",
+  "lessonSlug": "educacao-financeira-explorador-aula-14",
+  "title": "Poupança e Tesouro Nacional",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Poupar e poupança\n\nDistinguir o hábito de poupar da caderneta de poupança e ler num calendário quando o rendimento chega.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a14-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Emprestar para o governo\n\nSeguir a seta de um empréstimo até o Tesouro Nacional, conhecer o título público e ver que os combinados podem ser curtos ou compridos.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a14-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Use o quadro e teste sua ideia. Você pode ouvir ou pedir uma dica.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "A família de Dedé guardou dinheiro na poupança no dia 5 e olhou o calendário até o aniversário. Avance uma coluna por vez.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Avance o calendário até o aniversário.",
+                "hints": [
+                  "No dia 20, olhe a linha da ficha a mais.",
+                  "Poupar é o que você faz. Poupança é um lugar no banco."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 27,
+                  "depois": "Guardar fichas em casa também é poupar?",
+                  "leituras": [
+                    "A família guardou fichas na poupança no dia 5. A ficha a mais chega no próximo dia 5. Se tirar tudo no dia 20, o que a família leva? Só o que guardou ou O que guardou e a ficha a mais.",
+                    "Não, só no banco ou Sim, é guardar para depois."
+                  ],
+                  "figura": "calendar",
+                  "consulta": "A família guardou fichas na poupança no dia 5. A ficha a mais chega no próximo dia 5.",
+                  "painel": {
+                    "tipo": "quadro",
+                    "colunas": ["Dia 5", "Dia 20", "Próximo dia 5"],
+                    "linhas": [
+                      ["Pode tirar?", "Sim", "Sim", "Sim"],
+                      ["Ficha a mais", "Ainda não", "Ainda não", "Chegou"]
+                    ],
+                    "pergunta": "Se tirar tudo no dia 20, o que a família leva?",
+                    "opcoes": ["Só o que guardou", "O que guardou e a ficha a mais"],
+                    "narracao": [
+                      "A família guardou fichas na poupança no dia 5. A ficha a mais chega no próximo dia 5. Dia 5. Pode tirar? Sim. Ficha a mais, Ainda não.",
+                      "Dia 20. Pode tirar? Sim. Ficha a mais, Ainda não.",
+                      "Próximo dia 5. Pode tirar? Sim. Ficha a mais, Chegou. Se tirar tudo no dia 20, o que a família leva? Só o que guardou ou O que guardou e a ficha a mais."
+                    ]
+                  },
+                  "respostas": ["Não, só no banco", "Sim, é guardar para depois"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 27,
+                  "inicio": [0],
+                  "fim": 1,
+                  "ajuste": "Tirar pode. Veja se a ficha a mais já chegou no dia 20.",
+                  "tente": "Debinha guarda fichas no cofrinho dela. Isso é guardar para depois?",
+                  "explanation": "Poupar é guardar para depois, em casa ou no banco. Na poupança do banco, a ficha a mais só chega no aniversário."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "A família de Debinha emprestou para o governo. Um combinado era curto e o outro, comprido. Toque num cartão e depois no grupo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Leve cada plano para o combinado certo.",
+                "hints": [
+                  "Qual plano está mais perto de hoje?",
+                  "Siga a seta do vídeo: para onde vai o dinheiro?"
+                ],
+                "config": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 28,
+                  "depois": "Nos dois combinados, quem recebeu o dinheiro emprestado?",
+                  "leituras": [
+                    "A família comprou títulos públicos. O combinado curto volta em 1 ano. O comprido volta em 10 anos. Cartões. Viagem do ano que vem, Festa daqui a 10 anos. Grupos. Combinado comprido, Combinado curto.",
+                    "A escola ou A família ou O Tesouro Nacional."
+                  ],
+                  "figura": "treasury",
+                  "consulta": "A família comprou títulos públicos. O combinado curto volta em 1 ano. O comprido volta em 10 anos.",
+                  "painel": {
+                    "tipo": "pares",
+                    "itens": ["Viagem do ano que vem", "Festa daqui a 10 anos"],
+                    "destinos": ["Combinado comprido", "Combinado curto"]
+                  },
+                  "respostas": ["A escola", "A família", "O Tesouro Nacional"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 28,
+                  "inicio": [1, 0],
+                  "fim": 2,
+                  "ajuste": "O dinheiro precisa voltar antes do plano acontecer. Olhe os anos.",
+                  "tente": "O dinheiro saiu da família. Siga a seta até o fim.",
+                  "explanation": "Nos dois títulos públicos, o empréstimo foi para o Tesouro Nacional, o cofre do governo. O que muda é o tempo até o dinheiro voltar."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Poupar e poupança",
+      "objective": "Distinguir o hábito de poupar da caderneta de poupança e ler num calendário quando o rendimento chega.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Emprestar para o governo",
+      "objective": "Seguir a seta de um empréstimo até o Tesouro Nacional, conhecer o título público e ver que os combinados podem ser curtos ou compridos.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Compare a data de tirar com a do rendimento e siga um empréstimo até o Tesouro Nacional.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
+}

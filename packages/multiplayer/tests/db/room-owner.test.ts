@@ -10,7 +10,13 @@ import { loadCommittedKernel } from '../../src/infrastructure/simulation/committ
 import { KernelProcessPool } from '../../src/infrastructure/simulation/process-pool'
 import { dbTest } from '../helpers/db-test'
 import { createMultiplayerRig, type MultiplayerRig } from '../helpers/rig'
-import { key, publicationRequest, refusalCode, teamActor } from '../helpers/room-service'
+import {
+  key,
+  publicationRequest,
+  refusalCode,
+  teamActor,
+  testCapacity,
+} from '../helpers/room-service'
 import { ManifestPublications, manifestFor } from '../helpers/rooms-app'
 
 const rigs: MultiplayerRig[] = []
@@ -27,6 +33,7 @@ async function setup() {
   const processId = randomUUID()
   const publications = new ManifestPublications()
   const rooms = new RoomService({
+    capacity: testCapacity(),
     db: rig.db.orm,
     policy: new ConstructionTeamPolicy(),
     origins: publications,

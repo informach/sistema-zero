@@ -35,7 +35,7 @@
                 "config": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "folhas",
-                  "historia": "Olha o bilhete que apareceu na porta da geladeira do clube: só um número cinco, bem grande. Cinco o quê? Cinco ovos? Cinco dias para a festa? Cinco amigos que vêm amanhã? Pense numa ideia sua. Pois é, um número sozinho não conta a história inteira. O cinco é um dado, e só vira uma informação que todo mundo entende quando ganha uma etiqueta dizendo o que foi contado. “Esse bilhete é meu, eu contei os ovos!” Aí o Dedé escreveu do lado: ovos. Agora ficou claro: tem cinco ovos na geladeira. E se a etiqueta fosse dias, o que o bilhete ia dizer? Guarde essa ideia, porque daqui a pouco é você quem vai registrar uma descoberta na horta do clube.",
+                  "historia": "Olha o bilhete que apareceu na porta da geladeira do clube: só um número cinco, bem grande. Ninguém sabe cinco o quê: podem ser ovos, dias para a festa ou amigos que vêm amanhã. Pense numa ideia sua. Um número sozinho não conta a história inteira. O cinco é um dado, e só vira uma informação que todo mundo entende quando ganha uma etiqueta dizendo o que foi contado. “Esse bilhete é meu, eu contei os ovos!” Então o Dedé escreveu do lado: ovos. Agora ficou claro: tem cinco ovos na geladeira. E, se a etiqueta fosse dias, o que o bilhete ia dizer? Que faltam cinco dias para alguma coisa, como a festa! O número é o mesmo, e a etiqueta mudou a história.",
                   "titulo": "Cinco o quê?",
                   "depois": "Complete o registro. Três o quê?"
                 },
@@ -61,7 +61,7 @@
                 "config": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "canto",
-                  "historia": "Hoje é aniversário do Dedé, e o clube fez uma festa. A Debinha tirou uma foto do bolo, com as velas acesas. A foto guarda tudo o que os olhos veem: as cores, o formato do bolo, o chapéu do Dedé. Mas e o parabéns que todo mundo cantou? Pois é, a foto não toca música. Para guardar um som, a gente usa uma gravação, que guarda o que os ouvidos escutam. Cada jeito de registrar guarda uma coisa diferente: a foto, o que se vê; a gravação, o que se ouve; o número, quanto tem. E para lembrar quantas velas tinha o bolo, que registro você usaria? Repare também: dar um nome a cada registro ajuda a achar depois. Agora é a sua vez: registre as folhas da horta e, depois, guarde o canto do sabiá para ouvir de novo.",
+                  "historia": "Um número com etiqueta é um registro. E existem outros! Hoje é aniversário do Dedé, e o clube fez uma festa. A Debinha tirou uma foto do bolo, com as velas acesas. A foto guarda o que os olhos veem: as cores, o bolo, o chapéu do Dedé. Mas dá para ouvir, na foto, o parabéns que todo mundo cantou? Não dá, a foto não toca música. Para guardar um som, a gente usa uma gravação, que guarda o que os ouvidos escutam. Cada registro guarda uma coisa: a foto, o que se vê; a gravação, o que se ouve; o número, quanto tem. E, para contar a um amigo quantas velas tinha o bolo, qual registro é mais rápido? O número, com a etiqueta velas! Dar um nome a cada registro ajuda a achar depois. Agora é a sua vez! Descubra como guardar quantas folhas o ramo tem.",
                   "titulo": "O bolo e a música",
                   "depois": "Dê um nome à gravação do pássaro."
                 },

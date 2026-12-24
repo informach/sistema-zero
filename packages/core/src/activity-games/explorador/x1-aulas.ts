@@ -37,10 +37,10 @@ export const X1_AULAS: AulasFaiscaDoGrupo = {
   // E02 · Os saltos da sequência
   2: [
     {
-      prompt: 'Leve o sapo até o 4º termo: toque em +3 a cada pulo.',
+      prompt: 'Leve o sapo até o 4º número: toque em +3 a cada pulo.',
       hints: [
         'Toque em +3. O sapo pula três casas de cada vez.',
-        'Quantos pulos cabem do 1º ao 4º termo? Conte os arcos.',
+        'Quantos pulos cabem do 1º ao 4º número? Conte os arcos.',
       ],
       rever: 'No vídeo: entre quatro números cabem três pulos, sempre um a menos.',
       config: {
@@ -56,10 +56,10 @@ export const X1_AULAS: AulasFaiscaDoGrupo = {
         mechanic: 'aula_exp_saltos',
         termo: 14,
         whys: [
-          { value: 17, text: '17 é um pulo a mais. Conte os arcos do 1º ao 4º termo.' },
+          { value: 17, text: '17 é um pulo a mais. Conte os arcos do 1º ao 4º número.' },
           { value: 12, text: 'O sapo não pousou no 12. Olhe as casas onde ele pousou.' },
         ],
-        proximo: 'O sapo chegou. Qual é o 4º termo?',
+        proximo: 'O sapo chegou. Em que número ele está?',
         explanation: 'Isso! 5, 8, 11, 14. Três saltos de 3: o quarto termo é 14.',
       },
     },

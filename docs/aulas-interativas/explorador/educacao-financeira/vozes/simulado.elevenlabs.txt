@@ -2,29 +2,29 @@ Simulado de educação financeira
 
 Escute a situação e cada alternativa antes de escolher.
 
-Questão 1. Você quer um livro. A banca de livros não aceita seu brinquedo na troca, mas uma colega quer comprar o brinquedo. Como usar dinheiro pode ajudar?
+Questão 1. Dedé comprou um lanche de 13 reais e pagou com uma cédula de 20. Qual grupo vale o mesmo que o troco?
 
-Alternativa A. Pegar o que precisa sem combinar o pagamento.
+Alternativa A. Três cédulas de 2 reais.
 
-Alternativa B. Obrigar a outra banca a aceitar o objeto.
+Alternativa B. Uma cédula de 5 e duas de 2 reais.
 
-Alternativa C. Vender o brinquedo à colega e usar o dinheiro na banca de livros.
+Alternativa C. Uma cédula de 5 e uma de 2 reais.
 
-Alternativa D. Criar dinheiro ao trocar de banca.
+Alternativa D. Uma cédula de 2 e uma moeda de 1 real.
 
-Alternativa E. Fazer todas as bancas cobrarem o mesmo valor.
+Alternativa E. Uma cédula de 10 reais.
 
-Questão 2. A pessoa já fez um Pix e quer conferir se o pagamento saiu da conta. O que deve olhar?
+Questão 2. Uma mensagem pede seu código de acesso para liberar um prêmio. O que fazer primeiro?
 
-Alternativa A. Só a mensagem enviada pelo vendedor.
+Alternativa A. Enviar o código e depois apagar a mensagem.
 
-Alternativa B. O valor na etiqueta do produto.
+Alternativa B. Mandar só metade do código.
 
-Alternativa C. A lista de contatos do celular.
+Alternativa C. Abrir o link para ver se aparece um logotipo.
 
-Alternativa D. O extrato da própria conta.
+Alternativa D. Deixar o código em segredo e pedir ajuda a um adulto de confiança.
 
-Alternativa E. Só o limite de crédito.
+Alternativa E. Responder com o código, mas sem o nome.
 
 Questão 3. Dedé tinha 23 reais. Pagou 8 reais por papel e 6 reais por tinta. Quanto sobrou?
 
@@ -38,43 +38,43 @@ Alternativa D. R$ 23,00
 
 Alternativa E. R$ 9,00
 
-Questão 4. Dedé precisa de 3 cadernos iguais. O pacote com essa quantidade sai por 12 reais. Um caderno avulso custa 5 reais. Quanto o pacote economiza?
+Questão 4. A cesta de compras das famílias ficou mais cara neste mês. Que número acompanha essa mudança nos preços?
 
-Alternativa A. R$ 4,00
+Alternativa A. A Selic.
 
-Alternativa B. R$ 1,00
+Alternativa B. O PIB.
 
-Alternativa C. R$ 5,00
+Alternativa C. O Ibovespa.
 
-Alternativa D. R$ 12,00
+Alternativa D. O CDI.
 
-Alternativa E. R$ 3,00
+Alternativa E. O IPCA.
 
-Questão 5. Um jogo custa 17 reais. No caixa, o preço baixa 3 reais. Quanto se paga?
+Questão 5. Um jogo custa 30 reais e está com 10% de desconto. Quanto se paga?
 
-Alternativa A. R$ 14,00
+Alternativa A. R$ 27,00
 
 Alternativa B. R$ 3,00
 
-Alternativa C. R$ 13,00
+Alternativa C. R$ 20,00
 
-Alternativa D. R$ 20,00
+Alternativa D. R$ 33,00
 
-Alternativa E. R$ 17,00
+Alternativa E. R$ 30,00
 
-Questão 6. Uma mensagem pede seu código de acesso para liberar um prêmio. O que fazer primeiro?
+Questão 6. O Copom, do Banco Central, aumentou a meta da Selic. O que costuma acontecer com quem vai pegar dinheiro emprestado?
 
-Alternativa A. Abrir o link para ver se aparece um logotipo.
+Alternativa A. Todos os preços caem no mesmo dia.
 
-Alternativa B. Responder com o código, mas sem o nome.
+Alternativa B. O empréstimo deixa de ter juros.
 
-Alternativa C. Deixar o código em segredo e pedir ajuda a um adulto de confiança.
+Alternativa C. Pegar emprestado costuma ficar mais caro.
 
-Alternativa D. Enviar o código e depois apagar a mensagem.
+Alternativa D. O banco deixa de cobrar a dívida.
 
-Alternativa E. Mandar só metade do código.
+Alternativa E. O dinheiro na carteira dobra.
 
-Questão 7. Dedé quer juntar 28 reais e já tem 12. Vai guardar 4 reais por semana, sem rendimento. Quantas semanas faltam?
+Questão 7. Dedé quer juntar 28 reais e já tem 12. Vai guardar 4 reais por semana. Quantas semanas faltam?
 
 Alternativa A. 7 semanas
 
@@ -86,98 +86,98 @@ Alternativa D. 4 semanas
 
 Alternativa E. 12 semanas
 
-Questão 8. Dedé tem 23 reais. Quer separar 8 para um compromisso e gastar 14 em materiais. Quanto sobra ao fazer as duas coisas?
+Questão 8. Um empréstimo de 100 reais tem juro simples de 10% ao mês. Ele será pago todo de uma vez, depois de 2 meses. Quanto será devolvido?
 
-Alternativa A. R$ 6,00
+Alternativa A. R$ 110,00
 
-Alternativa B. R$ 15,00
+Alternativa B. R$ 121,00
 
-Alternativa C. R$ 2,00
+Alternativa C. R$ 102,00
 
-Alternativa D. R$ 0,00
+Alternativa D. R$ 20,00
 
-Alternativa E. R$ 1,00
+Alternativa E. R$ 120,00
 
-Questão 9. Uma ficha da aula diz que a pessoa emprestou ao governo federal ao comprar um título público. Quem deve pagar o combinado?
+Questão 9. A família guardou dinheiro na poupança no dia 5. No dia 20 do mesmo mês, tirou tudo. O que ela levou?
 
-Alternativa A. O governo federal, por meio do Tesouro Nacional.
+Alternativa A. Só o que guardou.
 
-Alternativa B. Quem comprou o título.
+Alternativa B. O que guardou e o rendimento de um ano.
 
-Alternativa C. As outras pessoas da turma.
+Alternativa C. Só o rendimento.
 
-Alternativa D. A loja onde a pessoa faz compras.
+Alternativa D. O que guardou e o rendimento de um mês.
 
-Alternativa E. O índice de preços.
+Alternativa E. A metade do que guardou.
 
-Questão 10. Um cartão diz: “CDB emitido pelo Banco A”. Quem tomou o dinheiro emprestado?
+Questão 10. Quem compra um título público no Tesouro Direto empresta dinheiro para quem?
 
-Alternativa A. A loja na qual se usará o dinheiro.
+Alternativa A. Para um banco.
 
-Alternativa B. O Banco A.
+Alternativa B. Para o governo.
 
-Alternativa C. Quem fez a aplicação.
+Alternativa C. Para uma cooperativa.
 
-Alternativa D. O índice de inflação.
+Alternativa D. Para a bolsa de valores.
 
-Alternativa E. O Tesouro Nacional.
+Alternativa E. Para uma fábrica.
 
-Questão 11. Um cartão do jogo diz quanto entra a cada rodada. Qual informação você ainda precisa para usar as fichas na data da feira?
+Questão 11. Qual destes combinados de renda fixa é prefixado?
 
-Alternativa A. Qual número aparece primeiro no cartão.
+Alternativa A. Rende 50% do CDI.
 
-Alternativa B. O nome de quem desenhou o tabuleiro.
+Alternativa B. Rende o mesmo que a Selic.
 
-Alternativa C. Em que dia as fichas poderão ser retiradas.
+Alternativa C. Rende 10% ao ano, já decidido no começo.
 
-Alternativa D. Qual é a banca mais visitada.
+Alternativa D. Rende o IPCA e mais 5% ao ano.
 
-Alternativa E. A cor do cartão.
+Alternativa E. Rende 100% do CDI.
 
-Questão 12. Uma aplicação informa a regra de pagamento. Que pergunta ainda vale fazer?
+Questão 12. O CDI rendeu 40 reais. Um combinado paga 50% do CDI. Quanto ele rendeu?
 
-Alternativa A. Qual é o tamanho da letra do anúncio?
+Alternativa A. R$ 10,00
 
-Alternativa B. Quem se compromete a pagar e o que pode acontecer se não pagar?
+Alternativa B. R$ 20,00
 
-Alternativa C. O nome do produto garante o pagamento?
+Alternativa C. R$ 90,00
 
-Alternativa D. Será que toda aplicação paga a mesma coisa?
+Alternativa D. R$ 40,00
 
-Alternativa E. A taxa maior faz o dinheiro aparecer antes?
+Alternativa E. R$ 50,00
 
-Questão 13. Dois produtos aparecem na mesma tela, com proteções diferentes. O que ajuda a descobrir a proteção de cada um?
+Questão 13. Uma família tem poupança, CDB, debênture e ação. O que o FGC protege, até um limite?
 
-Alternativa A. Olhar a ordem em que os produtos aparecem.
+Alternativa A. A debênture e a ação.
 
-Alternativa B. Escolher pelo desenho da tela.
+Alternativa B. O CDB e a debênture.
 
-Alternativa C. Usar a taxa como se fosse a garantia.
+Alternativa C. A poupança e a ação.
 
-Alternativa D. Ler o tipo de produto e as condições de cobertura.
+Alternativa D. A poupança e o CDB.
 
-Alternativa E. Contar quantos botões há na página.
+Alternativa E. Os quatro.
 
-Questão 14. Uma pessoa compra uma ação de uma empresa. O que ela passa a ter?
+Questão 14. A sorveteria teve lucro e dividiu uma parte entre os donos. Debinha tem uma ação e recebeu 1 ficha. Que nome tem essa ficha?
 
-Alternativa A. Um preço garantido para revenda.
+Alternativa A. Desconto.
 
-Alternativa B. Uma pequena participação na empresa.
+Alternativa B. Dividendo.
 
-Alternativa C. Uma promessa de receber o mesmo valor todo mês.
+Alternativa C. Empréstimo.
 
-Alternativa D. Um saldo em dinheiro igual ao lucro da empresa.
+Alternativa D. Parcela.
 
-Alternativa E. Um empréstimo ao governo federal.
+Alternativa E. Troco.
 
-Questão 15. Num cartão aparece B3. Em outro aparece Ibovespa. Qual é a diferença?
+Questão 15. O Ibovespa subiu hoje. O que essa notícia conta?
 
-Alternativa A. A B3 organiza mercados. O Ibovespa é um índice que acompanha uma carteira de ações.
+Alternativa A. Um grupo de ações da B3 subiu, no conjunto.
 
-Alternativa B. Os dois são taxas de juros de uma mesma conta.
+Alternativa B. Todas as empresas tiveram lucro.
 
-Alternativa C. A B3 é um índice. O Ibovespa é um banco.
+Alternativa C. Todas as ações da B3 subiram.
 
-Alternativa D. Os dois são depósitos cobertos da mesma forma.
+Alternativa D. Quem tem ação não perde mais dinheiro.
 
-Alternativa E. A B3 mede o preço dos alimentos. O Ibovespa é uma conta bancária.
+Alternativa E. A cesta de compras ficou mais cara.

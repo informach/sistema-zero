@@ -2,15 +2,15 @@
   "version": 5,
   "courseSlug": "educacao-financeira-explorador",
   "lessonSlug": "educacao-financeira-explorador-aula-9",
-  "title": "Conhecer a renda fixa",
+  "title": "Notícias de preços e de juros",
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: O que fica combinado na renda fixa?\n\nReconhecer, com a legenda, três regras de renda fixa: número já fixado, número que acompanha uma referência e a mistura dos dois.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a09-p01"
+      "plannedVideo": "Título: A cesta do IPCA\n\nPerceber que um preço sozinho não mostra a inflação e reconhecer o IPCA como o número que acompanha muitos preços.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a09-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Cartões de preços e de juros\n\nSeparar, com a legenda, os nomes que acompanham preços dos que acompanham juros e escolher qual serve para acompanhar a cesta de compras.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a09-p02"
+      "plannedVideo": "Título: A Selic e a reunião do Copom\n\nReconhecer a Selic como a taxa que serve de referência para os juros e saber que o Copom, do Banco Central, decide a meta dela.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a09-p02"
     },
     {
       "key": "faca-voce",
@@ -26,80 +26,95 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Debinha abriu três envelopes: cadeado, ponteiro ou os dois juntos. Toque num cartão e depois no grupo.",
+              "rever": "Um preço sozinho não mostra a inflação. A cesta junta muitos preços. Avance uma coluna por vez.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Leve cada cartão para a sua regra.",
+                "prompt": "Avance do mês passado para este mês.",
                 "hints": [
-                  "Ache primeiro o cartão que combina duas partes.",
-                  "Pense em quem pegou emprestado."
+                  "Um preço sozinho pode ficar parado. Olhe a outra linha.",
+                  "Qual deles olha muitos preços juntos?"
                 ],
                 "config": {
                   "mechanic": "aula_exp_financas",
                   "cena": 17,
-                  "depois": "Conhecer a regra garante que tudo vai dar certo?",
+                  "depois": "No Brasil, que número acompanha uma cesta de muitos preços?",
                   "leituras": [
-                    "Prefixada fixa a taxa. Pós-fixada segue um índice. Híbrida junta os dois. Cartões. Segue o CDI, Índice mais taxa, Taxa de 9% ao ano. Grupos. Prefixada, Pós-fixada, Híbrida.",
-                    "Sim, sempre ou Não, há riscos."
+                    "A cesta da brincadeira junta muitos preços: comida, roupa, ônibus e remédio. Qual linha mostra a inflação? Pão ou Cesta inteira.",
+                    "Só o preço do sorvete ou Um preço de cada loja ou O IPCA."
                   ],
-                  "figura": "paper",
-                  "consulta": "Prefixada fixa a taxa. Pós-fixada segue um índice. Híbrida junta os dois.",
+                  "figura": "basket",
+                  "consulta": "A cesta da brincadeira junta muitos preços: comida, roupa, ônibus e remédio.",
                   "painel": {
-                    "tipo": "pares",
-                    "itens": ["Segue o CDI", "Índice mais taxa", "Taxa de 9% ao ano"],
-                    "destinos": ["Prefixada", "Pós-fixada", "Híbrida"]
+                    "tipo": "quadro",
+                    "colunas": ["Mês passado", "Este mês"],
+                    "linhas": [
+                      ["Pão", "2 reais", "2 reais"],
+                      ["Cesta inteira", "100 reais", "105 reais"]
+                    ],
+                    "pergunta": "Qual linha mostra a inflação?",
+                    "opcoes": ["Pão", "Cesta inteira"],
+                    "narracao": [
+                      "A cesta da brincadeira junta muitos preços: comida, roupa, ônibus e remédio. Mês passado. Pão, 2 reais. Cesta inteira, 100 reais.",
+                      "Este mês. Pão, 2 reais. Cesta inteira, 105 reais. Qual linha mostra a inflação? Pão ou Cesta inteira."
+                    ]
                   },
-                  "respostas": ["Sim, sempre", "Não, há riscos"]
+                  "respostas": ["Só o preço do sorvete", "Um preço de cada loja", "O IPCA"]
                 },
                 "solution": {
                   "mechanic": "aula_exp_financas",
                   "cena": 17,
-                  "inicio": [1, 2, 0],
-                  "fim": 1,
-                  "ajuste": "Compare cada cartão com a legenda: número preso, número que muda ou os dois.",
-                  "tente": "A regra explica o cálculo. Ainda precisamos olhar quem vai pagar e quando.",
-                  "explanation": "Mesmo com a regra combinada, há riscos. Quem deve pode não pagar."
+                  "inicio": [1],
+                  "fim": 2,
+                  "ajuste": "O pão é um preço só. Procure a linha que junta muitos preços.",
+                  "tente": "A inflação aparece quando a gente olha muitos preços juntos. Que sigla faz isso?",
+                  "explanation": "O pão ficou igual, mas a cesta passou de cem para cento e cinco reais. O IPCA é o número que acompanha uma cesta de muitos preços no Brasil."
                 }
               }
             },
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Uns cartões acompanham preços, como uma cesta. Outros acompanham juros, como um ponteiro. Toque num cartão e depois no grupo.",
+              "rever": "A Selic marca o ritmo dos juros, como um maestro. Avance uma coluna por vez.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Separe os cartões em preços e juros.",
+                "prompt": "Avance a notícia e veja o que a reunião mudou.",
                 "hints": [
-                  "Comece pelos dois nomes ligados aos preços.",
-                  "A cesta fala de preços. Olhe esse grupo."
+                  "Olhe uma linha de cada vez. O número ficou igual?",
+                  "Quem se reúne para decidir os juros?"
                 ],
                 "config": {
                   "mechanic": "aula_exp_financas",
                   "cena": 18,
-                  "depois": "Para acompanhar o preço de uma cesta, qual ajuda?",
+                  "depois": "Quem decide a meta da Selic?",
                   "leituras": [
-                    "IPCA e IGP-M acompanham preços. Selic e CDI são referências de juros. Cartões. CDI, IPCA, IGP-M, Selic. Grupos. Preços, Juros.",
-                    "IPCA ou CDI."
+                    "Notícia de brincadeira: o Copom se reuniu, e a meta da Selic subiu. O que a reunião mudou? A Selic ou O preço do pão.",
+                    "A padaria ou O Copom, do Banco Central ou Quem pega emprestado."
                   ],
-                  "figura": "graph",
-                  "consulta": "IPCA e IGP-M acompanham preços. Selic e CDI são referências de juros.",
+                  "figura": "treasury",
+                  "consulta": "Notícia de brincadeira: o Copom se reuniu, e a meta da Selic subiu.",
                   "painel": {
-                    "tipo": "pares",
-                    "itens": ["CDI", "IPCA", "IGP-M", "Selic"],
-                    "destinos": ["Preços", "Juros"]
+                    "tipo": "quadro",
+                    "colunas": ["Antes", "Depois"],
+                    "linhas": [["Selic", "10%", "12%"], ["Pão", "2 reais", "2 reais"]],
+                    "pergunta": "O que a reunião mudou?",
+                    "opcoes": ["A Selic", "O preço do pão"],
+                    "narracao": [
+                      "Notícia de brincadeira: o Copom se reuniu, e a meta da Selic subiu. Antes. Selic, 10%. Pão, 2 reais.",
+                      "Depois. Selic, 12%. Pão, 2 reais. O que a reunião mudou? A Selic ou O preço do pão."
+                    ]
                   },
-                  "respostas": ["IPCA", "CDI"]
+                  "respostas": ["A padaria", "O Copom, do Banco Central", "Quem pega emprestado"]
                 },
                 "solution": {
                   "mechanic": "aula_exp_financas",
                   "cena": 18,
-                  "inicio": [1, 0, 0, 1],
-                  "fim": 0,
-                  "ajuste": "Use a legenda acima. Cada grupo fica com dois cartões.",
-                  "tente": "Volte aos grupos: qual deles fala de preços?",
-                  "explanation": "O IPCA acompanha uma cesta de produtos e serviços. Ele ajuda a medir a inflação."
+                  "inicio": [0],
+                  "fim": 1,
+                  "ajuste": "Compare antes e depois em cada linha. Só uma delas mudou.",
+                  "tente": "A padaria escolhe o preço do pão. E a taxa que é referência para os juros?",
+                  "explanation": "A Selic passou de 10% para 12%, e quem decidiu foi o Copom, um grupo do Banco Central. O preço do pão quem escolhe é a padaria."
                 }
               }
             }
@@ -111,8 +126,8 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "O que fica combinado na renda fixa?",
-      "objective": "Reconhecer, com a legenda, três regras de renda fixa: número já fixado, número que acompanha uma referência e a mistura dos dois.",
+      "title": "A cesta do IPCA",
+      "objective": "Perceber que um preço sozinho não mostra a inflação e reconhecer o IPCA como o número que acompanha muitos preços.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -125,8 +140,8 @@
     },
     {
       "key": "parte-2",
-      "title": "Cartões de preços e de juros",
-      "objective": "Separar, com a legenda, os nomes que acompanham preços dos que acompanham juros e escolher qual serve para acompanhar a cesta de compras.",
+      "title": "A Selic e a reunião do Copom",
+      "objective": "Reconhecer a Selic como a taxa que serve de referência para os juros e saber que o Copom, do Banco Central, decide a meta dela.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,
@@ -140,7 +155,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Use uma legenda para comparar regras e referências.",
+      "objective": "Descubra o que a cesta de preços mostra e o que a reunião dos juros decide.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

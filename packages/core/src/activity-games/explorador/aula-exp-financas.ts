@@ -3,7 +3,7 @@ import { card, cardSolution } from '../comum'
 import { defineExplorador, xexplanation, xint, xnotYet, xok, xshortText, xunique } from './base'
 
 const mechanic = z.literal('aula_exp_financas')
-const cena = xint(1, 26)
+const cena = xint(1, 38)
 const nomes = z.array(xshortText).min(2).max(3).refine(xunique).readonly()
 const par = z.tuple([xshortText, xshortText]).readonly()
 const linha = z.array(xshortText).min(3).max(4).readonly()

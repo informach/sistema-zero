@@ -1,0 +1,166 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-explorador",
+  "lessonSlug": "educacao-financeira-explorador-aula-15",
+  "title": "Tesouro Direto e CDB",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Um título para os estudos\n\nConhecer o Tesouro Direto e o Educa+, que devolve o dinheiro mês a mês durante cinco anos, sem garantir vaga.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a15-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: CDB: emprestar para o banco\n\nReconhecer o CDB como um empréstimo para o banco e comparar com o título público pela seta do dinheiro.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a15-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Use o quadro e teste sua ideia. Você pode ouvir ou pedir uma dica.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No Educa+, a família guarda por anos e depois recebe mês a mês, por cinco anos. Avance uma coluna por vez.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Avance os anos do Educa+.",
+                "hints": [
+                  "Leia a linha de Dedé em cada coluna.",
+                  "O título devolve dinheiro. A vaga vem de outro caminho."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 29,
+                  "depois": "O Educa+ garante a vaga de Dedé na faculdade?",
+                  "leituras": [
+                    "A família de Dedé comprou o Educa+, um título público para os estudos. Quando o dinheiro volta mês a mês? Antes dos estudos ou Durante 5 anos ou Para sempre.",
+                    "Sim, a vaga é certa ou Não, ele só ajuda a pagar."
+                  ],
+                  "figura": "school",
+                  "consulta": "A família de Dedé comprou o Educa+, um título público para os estudos.",
+                  "painel": {
+                    "tipo": "quadro",
+                    "colunas": ["Antes", "5 anos", "Depois"],
+                    "linhas": [
+                      ["Família", "Guarda", "Recebe por mês", "Já recebeu"],
+                      ["Dedé", "Cresce", "Estuda", "Terminou"]
+                    ],
+                    "pergunta": "Quando o dinheiro volta mês a mês?",
+                    "opcoes": ["Antes dos estudos", "Durante 5 anos", "Para sempre"],
+                    "narracao": [
+                      "A família de Dedé comprou o Educa+, um título público para os estudos. Antes. Família, Guarda. Dedé, Cresce.",
+                      "5 anos. Família, Recebe por mês. Dedé, Estuda.",
+                      "Depois. Família, Já recebeu. Dedé, Terminou. Quando o dinheiro volta mês a mês? Antes dos estudos ou Durante 5 anos ou Para sempre."
+                    ]
+                  },
+                  "respostas": ["Sim, a vaga é certa", "Não, ele só ajuda a pagar"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 29,
+                  "inicio": [1],
+                  "fim": 1,
+                  "ajuste": "Procure a coluna em que a família recebe por mês.",
+                  "tente": "O título devolve dinheiro. Dinheiro e vaga são a mesma coisa?",
+                  "explanation": "O Educa+ devolve o dinheiro mês a mês durante cinco anos. Ele ajuda a pagar os estudos, mas a vaga Dedé conquista de outro jeito."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "A seta do título público chega ao Tesouro Nacional, e a do CDB chega ao banco. Toque num cartão e depois no grupo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Siga a seta e mostre quem devolve.",
+                "hints": [
+                  "Quem pegou emprestado é quem devolve.",
+                  "Nos dois, a regra do ganho é combinada no começo."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 30,
+                  "depois": "A regra do ganho é combinada no começo. Que nome isso tem?",
+                  "leituras": [
+                    "CDB é empréstimo para um banco. Título público é empréstimo para o governo. Cartões. Título público, CDB, Educa+. Grupos. O banco devolve, O governo devolve.",
+                    "Desconto ou Renda fixa ou Frete."
+                  ],
+                  "figura": "bank",
+                  "consulta": "CDB é empréstimo para um banco. Título público é empréstimo para o governo.",
+                  "painel": {
+                    "tipo": "pares",
+                    "itens": ["Título público", "CDB", "Educa+"],
+                    "destinos": ["O banco devolve", "O governo devolve"]
+                  },
+                  "respostas": ["Desconto", "Renda fixa", "Frete"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 30,
+                  "inicio": [1, 0, 1],
+                  "fim": 1,
+                  "ajuste": "O Educa+ também é um título público. Veja de novo quem pegou emprestado.",
+                  "tente": "Lembre dos três bilhetes de Debinha, com a regra combinada no começo.",
+                  "explanation": "O CDB e os títulos públicos são renda fixa: a regra do ganho é combinada no começo. O que muda é quem pegou emprestado e precisa devolver."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Um título para os estudos",
+      "objective": "Conhecer o Tesouro Direto e o Educa+, que devolve o dinheiro mês a mês durante cinco anos, sem garantir vaga.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "CDB: emprestar para o banco",
+      "objective": "Reconhecer o CDB como um empréstimo para o banco e comparar com o título público pela seta do dinheiro.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Acompanhe os pagamentos do Educa+ e descubra quem devolve um CDB.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
+}

@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/08-tabelas.roteiro.md). As �
 
 ## Clipe video-8-ideia · O nome diz o que a barra conta
 
-Duração estimada: 44 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `sala-mesa` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
+Duração estimada: 47 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `sala-mesa` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -16,7 +16,7 @@ Duração estimada: 44 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 | 4 | “Primeiro eu leio o nome de cada barra, para saber o que ela conta.” | detalhe | O nome de cada barra ganha contorno, um de cada vez. | só a voz da Helena | barras | ler antes de contar |
 | 5 | “Então junto as três: quatro, mais dois, seis, mais um, sete.” | detalhe | Cada barra acende quando é contada; o 7 aparece grande. | só a voz da Helena | barras já contadas | contar junto |
 | 6 | “Sete pessoas responderam.” | conjunto | O 7 ao lado do gráfico; Debinha comemora. | Helena `apresentar` (satisfeita); Debinha `comemorar` | gráfico | mostrar o resultado |
-| 7 | “Aponte para a barra mais alta e diga o que ela conta.” | detalhe | O gráfico parado; a barra do cachorro pulsa de leve. **pausa de 3 s** | Helena `escuta` (atencao) | tudo | passar a vez |
+| 7 | “Aponte para a barra mais alta e diga o que ela conta.” | detalhe | O gráfico parado; a barra do cachorro pulsa de leve. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `apontar-d` (satisfeita), junto com quem assiste | tudo | passar a vez |
 
 **Último quadro:** o gráfico das três barras, com a barra mais alta pulsando enquanto quem assiste aponta para ela.
 
@@ -24,17 +24,18 @@ Duração estimada: 44 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 
 ## Clipe video-8-ideia-1 · Só muda a barra que mudou
 
-Duração estimada: 48 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `sala-mesa` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
+Duração estimada: 52 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `sala-mesa` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “A vovó chegou para o almoço e também respondeu à pesquisa da Debinha: o bicho favorito dela é o gato.” | conjunto | O gráfico da pesquisa na mesa; um retrato desenhado da vovó com um gato aparece ao lado. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `repouso` | gráfico | situar |
-| 2 | “Qual barra do gráfico vai mudar?” | detalhe | Nada se mexe. **pausa de 3 s** | Debinha `pensar` | tudo | prever |
-| 3 | “Só a barra do gato ganha um quadradinho.” | detalhe | Um quadradinho novo sobe na barra do gato; as outras ficam paradas. | só a voz da Helena | outras barras | mostrar a mudança |
-| 4 | “E o total passa de sete para oito: chegou uma pessoa.” | detalhe | O 7 vira 8. | só a voz da Helena | barras | mostrar o resultado |
-| 5 | “Quando chega um dado novo, leia o nome e mude só a barra dele.” | medio | O gráfico parado; a Debinha comemora. | Helena `apresentar` (satisfeita); Debinha `comemorar` | gráfico | nomear a ideia |
-| 6 | “Agora é a sua vez, com um gráfico de frutas: maçã, banana e uva.” | medio (fusao) | Fusão para o palco do jogo da aula 8: as três barras de frutas. | Helena `apresentar` (curiosa) | palco | ponte |
-| 7 | “Quantas frutas o gráfico conta ao todo?” | conjunto | As barras paradas, sem total. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 1 | “O nome embaixo da barra diz o que ela conta.” | medio | O desenho da ideia da parte 1, pequeno, ao lado da Helena. | Helena `apresentar` (satisfeita) | fundo | retomar a parte 1 |
+| 2 | “A vovó chegou para o almoço e também respondeu à pesquisa da Debinha: o bicho favorito dela é o gato.” | conjunto | O gráfico da pesquisa na mesa; um retrato desenhado da vovó com um gato aparece ao lado. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `repouso` | gráfico | situar |
+| 3 | “Qual barra do gráfico vai mudar?” | detalhe | Nada se mexe. **pausa de 3 s** | Debinha `pensar` | tudo | prever |
+| 4 | “Só a barra do gato ganha um quadradinho.” | detalhe | Um quadradinho novo sobe na barra do gato; as outras ficam paradas. | só a voz da Helena | outras barras | mostrar a mudança |
+| 5 | “E o total passa de sete para oito: chegou uma pessoa.” | detalhe | O 7 vira 8. | só a voz da Helena | barras | mostrar o resultado |
+| 6 | “Quando chega um dado novo, leia o nome e mude só a barra dele.” | medio | O gráfico parado; a Debinha comemora. | Helena `apresentar` (satisfeita); Debinha `comemorar` | gráfico | nomear a ideia |
+| 7 | “Agora é a sua vez, com um gráfico de frutas: maçã, banana e uva.” | medio (fusao) | Fusão para o palco do jogo da aula 8: as três barras de frutas. | Helena `apresentar` (curiosa) | palco | ponte |
+| 8 | “Quantas frutas o gráfico conta ao todo?” | conjunto | As barras paradas, sem total. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
 **Último quadro:** o gráfico das frutas do jogo, com as três barras e sem nenhum total escrito.
 

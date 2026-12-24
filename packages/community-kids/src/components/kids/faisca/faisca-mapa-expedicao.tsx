@@ -18,7 +18,7 @@ import {
 
 /**
  * O mapa da expedição do Explorador (canvas “Biblioteca” do Explorador Básico, 16/12/2026): a
- * estrada em serpentina pelas 18 paradas, o fundo colorido de cada acampamento com o rótulo dele,
+ * estrada em serpentina pelas 32 paradas, o fundo colorido de cada acampamento com o rótulo dele,
  * cada parada com o número e o nome embaixo, o Dedé na parada de agora e o Zappy com a fala (no
  * largo, embaixo do mapa, como no canvas). As estrelas ganhas aparecem na borda da parada. Toda
  * parada abre (a trilha não tranca).
@@ -396,7 +396,7 @@ export function ExpedicaoMapaBarra({
   const sombra = { boxShadow: '0 6px 0 #9cd1b5' }
   const contagem = `${estrelas} de ${total} ${total === 1 ? 'estrela' : 'estrelas'}`
   return (
-    <div className="flex flex-wrap items-center gap-3 sm:gap-4 md:flex-nowrap">
+    <div className="flex flex-wrap items-center gap-3 sm:gap-4 lg:flex-nowrap">
       <Link
         href={voltar.href}
         prefetch={false}
@@ -414,20 +414,20 @@ export function ExpedicaoMapaBarra({
           {titulo}
         </h1>
       </div>
+      {/* No celular e no tablet em pé: voltar, título e Ouvir numa linha; os níveis e as estrelas embaixo. */}
+      <span aria-hidden="true" className="hidden basis-full max-lg:order-last max-lg:block" />
       {niveis}
-      {/* No celular, como no mapa da Faísca: voltar, título e Ouvir numa linha; as estrelas embaixo. */}
-      <span aria-hidden="true" className="hidden basis-full max-md:order-last max-md:block" />
       <span
         role="status"
         aria-label={contagem}
-        className="flex h-14 shrink-0 items-center gap-2.5 rounded-[1.4rem] bg-white px-4 font-black text-[#0f1a33] text-lg max-md:order-last sm:h-[3.75rem] sm:px-5 sm:text-[1.1875rem]"
+        className="flex h-14 shrink-0 items-center gap-2.5 rounded-[1.4rem] bg-white px-4 font-black text-[#0f1a33] text-lg max-lg:order-last sm:h-[3.75rem] sm:px-5 sm:text-[1.1875rem]"
         style={{ boxShadow: '0 0 0 2px #9cd1b5' }}
       >
         <Star className="size-7 fill-[#ffc02e] text-[#b98100]" strokeWidth={1.4} aria-hidden />
         <span aria-hidden="true">
           {estrelas} de {total}
           {/* No tablet a barra tem uma linha só: “estrelas” sai (quem lê a tela ouve tudo). */}
-          <span className="md:max-xl:hidden"> {total === 1 ? 'estrela' : 'estrelas'}</span>
+          <span className="lg:max-xl:hidden"> {total === 1 ? 'estrela' : 'estrelas'}</span>
         </span>
       </span>
       <ZappyOuvirButton

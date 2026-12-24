@@ -61,7 +61,7 @@ test('cada jogo do Explorador Avançado vira um rascunho publicável da faixa Ex
   }
 })
 
-test('a trilha do Avançado: 18 paradas, uma por aula, com os jogos do Básico e do Intermediário da mesma aula', async () => {
+test('a trilha do Avançado: 32 paradas, uma por aula, com os jogos do Básico e do Intermediário da mesma aula', async () => {
   const { EXPLORADOR_BASICO_STOPS } = await import('../src/activity-games/explorador-basico')
   const { EXPLORADOR_INTERMEDIARIO_STOPS } = await import(
     '../src/activity-games/explorador-intermediario'
@@ -77,7 +77,8 @@ test('a trilha do Avançado: 18 paradas, uma por aula, com os jogos do Básico e
   for (const stop of EXPLORADOR_AVANCADO_STOPS) {
     // O Kids reconhece a trilha pelo título: nenhum se repete com o Básico nem o Intermediário.
     expect(titulos.has(stop.title)).toBe(false)
-    expect(mecanicas.has(stop.mechanic)).toBe(false)
+    // As paradas 19 a 32 (o conteúdo do ano) usam a mesma brincadeira nos três níveis.
+    if (stop.number <= 18) expect(mecanicas.has(stop.mechanic)).toBe(false)
     expect(isExploradorGame({ mechanic: stop.mechanic })).toBe(true)
     expect(stop.basico).toBe(stop.number)
     expect(stop.intermediario).toBe(stop.number)

@@ -2,15 +2,15 @@
   "version": 5,
   "courseSlug": "educacao-financeira-explorador",
   "lessonSlug": "educacao-financeira-explorador-aula-11",
-  "title": "Quem deve e quem protege",
+  "title": "Guardar para usar depois",
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Quem recebe o empréstimo?\n\nSeguir a seta de cada cartão até quem recebeu o dinheiro e separar o empréstimo, que precisa ser devolvido, da participação, que é um pedacinho da empresa.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a11-p01"
+      "plannedVideo": "Título: De onde veio o aumento?\n\nMostrar que o dinheiro guardado aumenta com depósito ou com rendimento e que o cofrinho não cria fichas.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a11-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Uma proteção com regras\n\nReconhecer que a proteção do FGC vale para alguns produtos, dentro de regras e limites, e que estar na vitrine de um banco não basta.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a11-p02"
+      "plannedVideo": "Título: Dá para usar a tempo?\n\nEscolher onde guardar pelo dia em que o dinheiro vai ser usado e conhecer a palavra liquidez.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a11-p02"
     },
     {
       "key": "faca-voce",
@@ -26,80 +26,87 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Debinha seguiu a seta de cada cartão: para onde vai o dinheiro? Toque num cartão e depois no grupo.",
+              "rever": "Debinha abriu o cofrinho, colocou fichas e fechou de novo. Toque numa ficha para mudar de lado.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Separe empréstimo de participação.",
-                "hints": [
-                  "Quem empresta espera a devolução combinada.",
-                  "Siga a seta do dinheiro no CDB."
-                ],
+                "prompt": "Passe para o depósito só as fichas que Debinha trouxe.",
+                "hints": ["As três de antes já estavam no cofrinho.", "Quem trouxe a ficha nova?"],
                 "config": {
                   "mechanic": "aula_exp_financas",
                   "cena": 21,
-                  "depois": "No CDB, quem combinou devolver o dinheiro?",
+                  "depois": "Se amanhã Debinha juntar mais uma ficha, de onde vem o aumento?",
                   "leituras": [
-                    "CDB é dívida do banco. Debênture é dívida de uma empresa. Ação é uma participação. Cartões. Ação, CDB, Debênture. Grupos. Empréstimo, Participação.",
-                    "O banco ou O cliente ou A bolsa."
+                    "Debinha tinha 3 fichas e depositou mais 2. Não houve rendimento. De um lado, Saldo de antes. Do outro, Depósito novo.",
+                    "De um depósito ou De um rendimento."
                   ],
-                  "figura": "bank",
-                  "consulta": "CDB é dívida do banco. Debênture é dívida de uma empresa. Ação é uma participação.",
+                  "figura": "account",
+                  "consulta": "Debinha tinha 3 fichas e depositou mais 2. Não houve rendimento.",
                   "painel": {
-                    "tipo": "pares",
-                    "itens": ["Ação", "CDB", "Debênture"],
-                    "destinos": ["Empréstimo", "Participação"]
+                    "tipo": "moedas",
+                    "total": 5,
+                    "lados": ["Saldo de antes", "Depósito novo"]
                   },
-                  "respostas": ["O banco", "O cliente", "A bolsa"]
+                  "respostas": ["De um depósito", "De um rendimento"]
                 },
                 "solution": {
                   "mechanic": "aula_exp_financas",
                   "cena": 21,
-                  "inicio": [1, 0, 0],
+                  "inicio": [2],
                   "fim": 0,
-                  "ajuste": "Ser dono de uma pequena parte é diferente de emprestar. Releia a legenda.",
-                  "tente": "O cliente emprestou. Quem recebeu o empréstimo?",
-                  "explanation": "No CDB, o banco deve ao cliente. Quem compra uma ação passa a ter uma parte da empresa."
+                  "ajuste": "Cinco é o total. Mostre o que foi acrescentado às três de antes.",
+                  "tente": "O extrato mostra o que Debinha colocou. A caixa não criou fichas.",
+                  "explanation": "A ficha que Debinha traz é um depósito. Um rendimento apareceria em outro registro."
                 }
               }
             },
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "O FGC é um escudo com regras escritas: vale para alguns produtos, até um limite. Toque num cartão e depois no grupo.",
+              "rever": "Dedé guardou fichas em duas caixas: uma abre a qualquer hora, a outra tem cadeado. Avance uma coluna por vez.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Use a legenda para separar os cartões.",
+                "prompt": "Avance os dias e ache a caixa que abre amanhã.",
                 "hints": [
-                  "Leia na legenda quais cartões o escudo cobre.",
-                  "Pense em dois produtos diferentes na mesma vitrine."
+                  "Compare as duas linhas: qual abre antes?",
+                  "Leia as duas linhas da última coluna."
                 ],
                 "config": {
                   "mechanic": "aula_exp_financas",
                   "cena": 22,
-                  "depois": "Basta ver o nome de um banco para saber se há proteção?",
+                  "depois": "Se Dedé puder esperar até o dia 5, quais servem?",
                   "leituras": [
-                    "Nesta história, o escudo vale para o CDB e para o depósito na cooperativa. A ação fica de fora. Cartões. CDB, Ação, Depósito na cooperativa. Grupos. Com o escudo, Sem o escudo.",
-                    "Sim, basta o nome ou Não, é preciso ver as regras."
+                    "Liquidez é poder usar o dinheiro logo. Dedé precisa das fichas amanhã. Qual caixa tem mais liquidez? Caixa B ou Caixa A.",
+                    "Só A ou Só B ou As duas."
                   ],
-                  "figura": "shield",
-                  "consulta": "Nesta história, o escudo vale para o CDB e para o depósito na cooperativa. A ação fica de fora.",
+                  "figura": "chest",
+                  "consulta": "Liquidez é poder usar o dinheiro logo. Dedé precisa das fichas amanhã.",
                   "painel": {
-                    "tipo": "pares",
-                    "itens": ["CDB", "Ação", "Depósito na cooperativa"],
-                    "destinos": ["Com o escudo", "Sem o escudo"]
+                    "tipo": "quadro",
+                    "colunas": ["Hoje", "Amanhã", "Dia 5"],
+                    "linhas": [
+                      ["Caixa A", "Abre", "Abre", "Abre"],
+                      ["Caixa B", "Fechada", "Fechada", "Abre"]
+                    ],
+                    "pergunta": "Qual caixa tem mais liquidez?",
+                    "opcoes": ["Caixa B", "Caixa A"],
+                    "narracao": [
+                      "Liquidez é poder usar o dinheiro logo. Dedé precisa das fichas amanhã. Hoje. Caixa A, Abre. Caixa B, Fechada.",
+                      "Amanhã. Caixa A, Abre. Caixa B, Fechada.",
+                      "Dia 5. Caixa A, Abre. Caixa B, Abre. Qual caixa tem mais liquidez? Caixa B ou Caixa A."
+                    ]
                   },
-                  "respostas": ["Sim, basta o nome", "Não, é preciso ver as regras"]
+                  "respostas": ["Só A", "Só B", "As duas"]
                 },
                 "solution": {
                   "mechanic": "aula_exp_financas",
                   "cena": 22,
-                  "inicio": [0, 1, 0],
-                  "fim": 1,
-                  "ajuste": "Leia a legenda de novo. Ela diz quais cartões ficam com o escudo.",
-                  "tente": "Nem tudo o que um banco vende tem a mesma proteção.",
-                  "explanation": "É preciso conferir as regras: qual produto é e até que valor. O escudo não cobre a ação, que é um pedacinho de uma empresa."
+                  "inicio": [1],
+                  "fim": 2,
+                  "ajuste": "Veja qual caixa já abre hoje e amanhã.",
+                  "tente": "Confira cada caixa no dia 5.",
+                  "explanation": "A caixa A tem mais liquidez, porque abre logo. No dia cinco, as duas servem. Antes de guardar, pense no dia em que vai usar."
                 }
               }
             }
@@ -111,8 +118,8 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Quem recebe o empréstimo?",
-      "objective": "Seguir a seta de cada cartão até quem recebeu o dinheiro e separar o empréstimo, que precisa ser devolvido, da participação, que é um pedacinho da empresa.",
+      "title": "De onde veio o aumento?",
+      "objective": "Mostrar que o dinheiro guardado aumenta com depósito ou com rendimento e que o cofrinho não cria fichas.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -125,8 +132,8 @@
     },
     {
       "key": "parte-2",
-      "title": "Uma proteção com regras",
-      "objective": "Reconhecer que a proteção do FGC vale para alguns produtos, dentro de regras e limites, e que estar na vitrine de um banco não basta.",
+      "title": "Dá para usar a tempo?",
+      "objective": "Escolher onde guardar pelo dia em que o dinheiro vai ser usado e conhecer a palavra liquidez.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,
@@ -140,7 +147,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Identifique quem deve devolver e consulte as condições de proteção.",
+      "objective": "Leia um extrato e verifique se o dinheiro estará disponível a tempo.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

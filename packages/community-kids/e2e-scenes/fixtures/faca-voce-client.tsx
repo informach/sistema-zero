@@ -25,7 +25,7 @@ import { bandVisual } from '../../src/lib/band-visual'
 /**
  * O "Faça você" de uma aula do curso de matemática, com o player e o CSS reais do Kids e a
  * conferência do core no lugar do servidor. Sem login, backend nem dados de alunos. Faísca:
- * `?aula=1…12`; Explorador: `?curso=explorador&aula=1…18`; Construtor: `?curso=construtor&aula=1…25`;
+ * `?aula=1…12`; Explorador: `?curso=explorador&aula=1…32`; Construtor: `?curso=construtor&aula=1…25`;
  * Inventor: `?curso=inventor&aula=1…32`; Arquiteto: `?curso=arquiteto&aula=1…38`;
  * Visionário: `?curso=visionario&aula=1…42`; Realizador: `?curso=realizador&aula=1…68`.
  * Qualquer aula de qualquer faixa também abre pelo manifesto publicado:
@@ -34,7 +34,7 @@ import { bandVisual } from '../../src/lib/band-visual'
  * `?manifesto=explorador/matematica-olimpica/12`). Sem a faixa, é a Faísca
  * (`?manifesto=computacao/1`). A faixa da página segue a do app: o `data-sz-faixa` só existe da
  * Faísca ao Inventor (`bandVisual`), como na aula de verdade.
- * `&momento=2` abre a aula pelo segundo momento, para conferir a tela dele.
+ * `&momento=2` (ou 3) abre a aula por esse momento, para conferir a tela dele.
  */
 const params = new URLSearchParams(location.search)
 const aula = Number(params.get('aula') ?? '1')
@@ -82,7 +82,8 @@ const todos: readonly Momento[] | undefined = manifesto
   ? await doManifesto(manifesto)
   : CURSOS[faixa][aula]
 if (!todos) throw new Error(`Aula ${aula} sem "Faça você"`)
-const momentos = params.get('momento') === '2' ? [...todos].reverse() : todos
+const primeiro = Math.min(todos.length, Math.max(1, Number(params.get('momento') ?? 1))) - 1
+const momentos = [...todos.slice(primeiro), ...todos.slice(0, primeiro)]
 const content: InteractiveBlock = {
   kind: 'interactive',
   title: 'Faça você',

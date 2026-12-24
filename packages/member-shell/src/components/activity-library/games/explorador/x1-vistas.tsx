@@ -595,9 +595,10 @@ export function VistasGame({
             style={{
               ...em(704 + (i % 2) * 224, 24 + Math.floor(i / 2) * 92, 206, 76),
               ...BALOO,
-              gap: 10,
+              gap: 8,
+              padding: 0,
               borderRadius: 24,
-              fontSize: 28,
+              fontSize: 26,
               cursor: parado ? 'default' : 'pointer',
               background: on ? X1_COR.ilha : '#fff',
               color: on ? '#fff' : X1_COR.funda,
@@ -609,8 +610,9 @@ export function VistasGame({
             <span
               aria-hidden="true"
               style={{
-                width: 26,
-                height: 26,
+                width: 24,
+                height: 24,
+                flex: 'none',
                 borderRadius: 8,
                 background: tinta,
                 boxShadow: `inset 0 0 0 3px ${X1_COR.tinta}`,

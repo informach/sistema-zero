@@ -1,39 +1,39 @@
-# O tempo e os juros
+# Metade e desconto
 
 Fonte de produção. Depois dos dois vídeos, a criança participa da seção Faça você.
 
-## Parte 1. O juro de cada rodada
+## Parte 1. Metade de um grupo
 
-**Objetivo:** Acompanhar um empréstimo com um juro fixo por rodada e separar o que foi emprestado do que foi acrescentado.
+**Objetivo:** Repartir um grupo em duas partes iguais, reconhecer a metade e ver que a metade muda quando o todo muda.
 
 **Clipe:** `olitef-explorador-fundamentos-a05-p01`
 
-**Na tela:** No "Sabe quando alguém empresta uma coisa", Helena em plano médio, com gesto de apresentar. No "Dedé pegou dez fichas emprestadas", Dedé no balcão do banco de brincadeira; dez fichas azuis em duas fileiras passam para a mão dele. No "Ué, por que devolver mais do que pegou?", o Zappy pousa no balcão, longe das fichas, e fala. No "Essa ficha a mais se chama juro", uma ficha dourada aparece ao lado das dez, com contorno. No "depois da primeira rodada", um quadro com as colunas início, primeira e segunda rodada; na primeira, as dez azuis e uma dourada. No "Depois da segunda rodada", entra mais uma dourada; as dez azuis não se movem. No "das doze, quantas são de juro?", pausa de três segundos com as douradas à vista. No "ele se chama juro simples", as duas douradas ganham o mesmo contorno. No "E se passar mais uma rodada", a coluna da terceira rodada aparece vazia e pulsando; a imagem para por três segundos.
+**Na tela:** No "Debinha e Dedé vão dividir oito fichas da gincana da Vila", mesa da gincana: oito fichas em fila no meio; à esquerda o cartão azul com um círculo, à direita o cartão verde com um triângulo. Debinha de um lado, Dedé do outro, os dois de colete de gincana. No "Como dá para dividir sem errar?", fichas paradas no meio da mesa. Pausa de 3 s. No "Um jeito bom é dar uma ficha para cada lado", as fichas vão uma para cada lado, alternando; as de lados opostos ficam alinhadas em pares. No "Pronto, quatro de cada lado", cada grupo acende ficha por ficha. No "cada parte é a metade", um contorno envolve um dos grupos. No "Então a metade é sempre quatro?", o Zappy pousa na beirada da mesa, longe dos grupos, e fala; os dois grupos de quatro continuam parados. No "depende de quantas fichas tem no todo", um contorno envolve os dois grupos juntos, o todo. No "Olha esta outra mesa, com seis fichas", corte para outra mesa: seis fichas em fila no meio e os dois cartões, azul com círculo e verde com triângulo. No "Mostre nos dedos.", as seis fichas em fila, sem se separar. Pausa de 4 s. No "Três para cada lado", as fichas vão uma para cada lado, e cada grupo de três acende.
 
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] Sabe quando alguém empresta uma coisa e pede um pouquinho a mais na volta? Na brincadeira da Vila, Dedé pegou dez fichas emprestadas do banco de brincadeira da praça. O combinado é devolver as dez e mais uma ficha a cada rodada que passar. Ué, por que devolver mais do que pegou? Boa pergunta, Zappy! Quem empresta fica um tempo sem as fichas e cobra por isso. Essa ficha a mais se chama juro.
+[upbeat, welcoming voice] Debinha e Dedé vão dividir oito fichas da gincana da Vila entre duas equipes, a azul e a verde. Para ser justo, cada equipe precisa receber a mesma quantidade. Como dá para dividir sem errar?
 
-[interested, animated voice] Olha só: depois da primeira rodada, Dedé teria que devolver dez e mais uma, onze. Depois da segunda rodada, chega mais uma ficha de juro: doze. Repare que as dez do começo ficam paradas, e só as fichas novas vão chegando ao lado.
+[engaging, energetic, conversational voice] Um jeito bom é dar uma ficha para cada lado, de novo e de novo, até acabar: uma para a azul, uma para a verde, e assim por diante. Pronto, quatro de cada lado. Quando a gente reparte um todo em duas partes iguais, cada parte é a metade. Então a metade é sempre quatro? Nem sempre, Zappy: depende de quantas fichas tem no todo.
 
-[curious] Então, das doze, quantas são de juro? Conte só as fichas que chegaram depois. São duas, uma de cada rodada. Quando o juro tem sempre o mesmo tamanho, porque é calculado sobre as dez do começo, ele se chama juro simples. E se passar mais uma rodada, quanto Dedé vai devolver?
+[curious] Olha esta outra mesa, com seis fichas. Qual é a metade de seis? Mostre nos dedos. Três! Três para cada lado. O todo mudou, e a metade mudou junto.
 ```
 
-## Parte 2. A bola de neve dos juros
+## Parte 2. O que a loja tirou do preço
 
-**Objetivo:** Comparar uma regra que soma sempre o mesmo com outra em que o que entra depende do que já se juntou, a ideia dos juros compostos.
+**Objetivo:** Separar o desconto do preço a pagar com fichas.
 
 **Clipe:** `olitef-explorador-fundamentos-a05-p02`
 
-**Na tela:** No "Sabe a bola de neve que desce o morro?", meme vetorial de dois a três segundos: uma bola de neve rolando morro abaixo e crescendo. No "imagine duas trilhas de fichas", duas trilhas horizontais, a de cima marcada com um quadrado e a de baixo com uma estrela, cada uma com duas fichas no início. No "entram sempre mais duas por rodada", duas fichas entram na trilha de cima. No "entra um grupo igual ao que já está lá", o grupo de baixo é copiado por um contorno pontilhado, e o contorno vira ficha. No "Deu empate", as duas trilhas com quatro fichas, alinhadas por pares. No "a gente chama de juros compostos", a bola de neve volta pequena no canto por um instante. No "Essas regras são de brincadeira", um selo de brincadeira aparece no canto do quadro. No "E na próxima rodada, embaixo, quantas fichas vão entrar?", pausa final de quatro segundos com o espaço da próxima rodada vazio nas duas trilhas.
+**Na tela:** No "Repartir em duas partes iguais dá a metade", os dois grupos de três da parte anterior, num quadro pequeno. No "Dedé quer um carrinho que custava dez fichas", Dedé diante da vitrine; ao lado do carrinho, dez fichas em duas fileiras de cinco. Helena entra pela esquerda. No "desconto!", o cartaz de desconto aparece uma vez, sem piscar sem parar. No "Agora o carrinho custa oito", a etiqueta 10 ganha um risco e a etiqueta 8 aparece ao lado. No "Oba, o carrinho ficou mais barato!", Dedé fala, encostado na vitrine; as etiquetas 10 e 8 continuam lado a lado. No "Quanto a loja tirou do preço?", a etiqueta 10 riscada e a etiqueta 8, paradas. Pausa de 3 s. No "Duas fichas!", as dez fichas do preço de antes aparecem em duas fileiras de cinco. No "A gente separa oito de um lado", oito fichas deslizam para a área do que Dedé paga, uma fileira por vez; as outras ficam na área do desconto, marcada por uma tesourinha. No "um é o que você paga, e o outro é o que sai do preço", a área do que se paga acende, depois a área do desconto. No "Agora é a sua vez!", as dez fichas voltam a ficar juntas, com as duas áreas vazias ao lado do carrinho.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Sabe a bola de neve que desce o morro? Quanto maior ela fica, mais neve gruda nela, e ela cresce cada vez mais depressa. Agora imagine duas trilhas de fichas, as duas começando com duas fichas.
+[curious] Repartir em duas partes iguais dá a metade. Uma loja também separa o preço em duas partes, e nem sempre elas são iguais. Dedé quer um carrinho que custava dez fichas. Hoje a vitrine tem um cartaz: desconto! Agora o carrinho custa oito. Oba, o carrinho ficou mais barato! Quanto a loja tirou do preço?
 
-[engaging, energetic, conversational voice] Na trilha de cima, a regra é simples: entram sempre mais duas por rodada. Na trilha de baixo, a regra é de bola de neve: entra um grupo igual ao que já está lá, ou seja, o grupo dobra. Na primeira rodada, em cima entram duas, e embaixo também entram duas, porque havia duas. Deu empate: as duas trilhas ficaram com quatro.
+[engaging, energetic, conversational voice] Duas fichas! Vamos ver na mesa. As dez fichas são o preço de antes. A gente separa oito de um lado, que é o que Dedé paga, e as que sobram do outro lado são o desconto. São dois grupos diferentes: um é o que você paga, e o outro é o que sai do preço.
 
-[thoughtful] Quando o que entra depende do que já se juntou, como na bola de neve, a gente chama de juros compostos. Essas regras são de brincadeira, só para enxergar a diferença, e não são promessa de ganho. E na próxima rodada, embaixo, quantas fichas vão entrar?
+[upbeat, encouraging voice] Então, quando aparecer um cartaz de desconto, olhe os dois grupos. Agora é a sua vez! Separe o desconto do carrinho e depois experimente outra promoção da loja.
 ```

@@ -43,6 +43,7 @@ import {
   runAdapterVerification,
 } from './harness-core'
 import { prepareProTarget } from './proTarget'
+import { verifyWebExport } from './webExportTarget'
 import { createWorldPresentation } from './world3dPresentation'
 
 export type { AdapterEvidence, AdapterTarget } from './harness-core'
@@ -187,6 +188,8 @@ export async function verifyAdapter(
   target: AdapterTarget,
   options: { scenarios?: readonly string[] } = {},
 ): Promise<AdapterEvidence> {
+  // MP-50: a cópia exportada não roda cenários; a partida online dela é a do player oficial.
+  if (target === 'web-export' && !options.scenarios) return verifyWebExport(engineId, mode)
   const create = OFFICIAL_ADAPTERS[engineId]
   return runAdapterVerification({
     engineId,

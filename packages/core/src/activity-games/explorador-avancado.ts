@@ -1,9 +1,10 @@
+import { EXPLORADOR_ANO_ISLANDS, paradasDoAno } from './explorador-ano'
 import type { FaiscaTrailStop } from './intermediario'
 
 /**
  * A trilha PÚBLICA da Matemática · Explorador · Avançado (versão 2, proposta do canvas
- * “Matemática · Explorador · Avançado — proposta interativa”): os mesmos cinco acampamentos do
- * curso “Detetives dos números e das formas” e 18 paradas, uma por aula. Como na Faísca, não traz
+ * “Matemática · Explorador · Avançado — proposta interativa”): os mesmos oito acampamentos do
+ * curso “Detetives dos números e das formas” e 32 paradas, uma por aula. Como na Faísca, não traz
  * rodada, solução nem o objetivo olímpico.
  *
  * A regra do nível: a ideia vale sempre. A criança prova que não falta nenhum (ou que não existe
@@ -16,7 +17,8 @@ export const EXPLORADOR_AVANCADO_ISLANDS = [
   { number: 2, title: 'Medir e organizar' },
   { number: 3, title: 'Igualdades e caminhos' },
   { number: 4, title: 'Garantir e operar' },
-  { number: 5, title: 'Tempo e extremos' },
+  { number: 5, title: 'Tempo, extremos e números grandes' },
+  ...EXPLORADOR_ANO_ISLANDS,
 ] as const
 
 export const EXPLORADOR_AVANCADO_STOPS: readonly FaiscaTrailStop[] = [
@@ -200,4 +202,9 @@ export const EXPLORADOR_AVANCADO_STOPS: readonly FaiscaTrailStop[] = [
     basico: 18,
     intermediario: 18,
   },
+  ...paradasDoAno('avancado').map((parada) => ({
+    ...parada,
+    basico: parada.number,
+    intermediario: parada.number,
+  })),
 ]

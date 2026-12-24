@@ -118,6 +118,10 @@ class KernelProcess {
   get lost(): boolean {
     return this.#lost
   }
+  /** O processo do sistema (a medição de capacidade lê o consumo dele, MP-54). */
+  get pid(): number {
+    return this.#child.pid
+  }
   get inFlight(): number {
     return (this.#active ? 1 : 0) + this.#queue.length
   }
@@ -542,6 +546,7 @@ export class KernelProcessPool {
       rooms: this.#processes.reduce((total, item) => total + item.rooms.size, 0),
       roomsPerProcess: this.#processes.map((item) => item.rooms.size),
       inFlight: this.#processes.reduce((total, item) => total + item.inFlight, 0),
+      pids: this.#processes.filter((item) => !item.lost).map((item) => item.pid),
     }
   }
 

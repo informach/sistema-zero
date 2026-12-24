@@ -6,7 +6,7 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Para que existe dinheiro?\n\nPerceber que a troca direta pode travar, pagar com fichas e mostrar o que ficou na carteira.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a01-p01"
+      "plannedVideo": "Título: Para que existe dinheiro?\n\nPerceber que a troca direta pode travar, pagar com fichas e mostrar nos dedos o que ficou na carteira.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a01-p01"
     },
     {
       "key": "video-2",
@@ -121,7 +121,7 @@
     {
       "key": "parte-1",
       "title": "Para que existe dinheiro?",
-      "objective": "Perceber que a troca direta pode travar, pagar com fichas e mostrar o que ficou na carteira.",
+      "objective": "Perceber que a troca direta pode travar, pagar com fichas e mostrar nos dedos o que ficou na carteira.",
       "intent": "explanation",
       "blockKeys": ["video-1", "consulta"],
       "workspaceKey": null,

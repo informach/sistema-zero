@@ -1,12 +1,12 @@
 # Aula 6 · Localizar, girar e mudar de perspectiva
 
-Contar os passos de um caminho na malha e reconhecer a direita de quem está de frente para nós. · Faça você: Leve a Debinha até a estrela pelas setas. Depois, outro caso: Para onde fica a direita DELE? Toque na seta. · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
+Contar os passos de um caminho na malha e reconhecer a direita de quem está de frente para nós. · Faça você: Leve a Debinha até a estrela pelas setas. Depois, outro caso: Para onde fica a direita DELE? Toque na seta. No fim, para criar: Monte a planta de um quarto, do seu jeito. Siga as duas pistas. · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/06-orientacao-espacial.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
 ## Clipe video-6-ideia · Passo a passo até o tesouro
 
-Duração estimada: 52 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `quintal-com-piso` · Figurino: Helena `helena-aula`, Dedé criança `dede-explorador`
+Duração estimada: 61 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `quintal-com-piso` · Figurino: Helena `helena-aula`, Dedé criança `dede-explorador`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -16,7 +16,8 @@ Duração estimada: 52 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 4 | “Um passo é ir de um quadradinho para o vizinho.” | superior | O pino anda quadradinho por quadradinho; cada passo ganha uma seta com o numeral. | só a voz da Helena | quadradinhos já andados | contar junto |
 | 5 | “Cinco passos, e o quadradinho de onde ele saiu não conta.” | superior | O quadradinho de partida fica cinza; o 5 aparece grande sobre o baú. | só a voz da Helena | tudo | mostrar o resultado |
 | 6 | “Num caminho na malha, conte um passo por quadradinho e junte os passos de cada direção.” | conjunto (corte) | Volta ao quintal; Dedé abre o baú. | Helena `apresentar` (satisfeita); Dedé `comemorar` | baú | nomear a ideia |
-| 7 | “Faça o caminho com o dedo no ar: três para a direita e dois para cima.” | superior (corte) | O caminho tracejado acende de novo, devagar. **pausa de 3 s** | Helena `escuta` (atencao) | tudo | passar a vez |
+| 7 | “Um desenho visto de cima também mostra uma casa: é a planta.” | superior (corte) | O mapa do quintal desliza para o lado e aparece a planta de um quarto; a porta, a janela, a cama e a mesa acendem quando são faladas. | só a voz da Helena | mapa do quintal, pequeno ao lado | apresentar a planta |
+| 8 | “Faça o caminho com o dedo no ar: três para a direita e dois para cima.” | superior (corte) | O caminho tracejado acende de novo, devagar. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `apontar-d` (satisfeita), junto com quem assiste | tudo | passar a vez |
 
 **Último quadro:** o caminho do pino até o baú marcado no piso, enquanto quem assiste faz o caminho com o dedo no ar.
 
@@ -24,19 +25,20 @@ Duração estimada: 52 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-6-ideia-1 · A direita de quem está de frente
 
-Duração estimada: 51 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: `quintal-festa-junina` · Figurino: Helena `helena-aula`, Debinha criança `debinha-junina`
+Duração estimada: 55 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: `quintal-festa-junina` · Figurino: Helena `helena-aula`, Debinha criança `debinha-junina`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “A Debinha está ensaiando a dança da festa junina, de frente para nós.” | conjunto | Debinha de frente para a câmera, no quintal enfeitado. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `repouso` | quintal | situar |
-| 2 | “A música diz: levanta a mão direita!” | conjunto | Debinha levanta a mão direita dela, que fica do lado esquerdo da tela. | Debinha `maos-ao-alto`; Helena `apontar-d` (atencao) | Debinha | mostrar o gesto |
-| 3 | “Ué, essa mão está do nosso lado esquerdo!” | conjunto | O Zappy aparece no canto oposto ao da Debinha, olha a mão levantada e fala. | Zappy `falando`; Debinha `maos-ao-alto` | Debinha | surpreender-se com o engano comum |
-| 4 | “Será que ela errou?” | conjunto | A mão levantada parada. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `maos-ao-alto` | tudo | prever |
-| 5 | “Não errou, não!” | conjunto | Debinha sorri. | Debinha `comemorar` | tudo | mostrar o resultado |
-| 6 | “Ela está de frente para nós, por isso a direita dela fica do lado contrário da nossa.” | comparacao | Lado a lado: a Debinha de frente e a mesma Debinha de costas, com uma seta na mão direita das duas. | só a voz da Helena | as duas Debinhas | nomear a ideia |
-| 7 | “Para achar a direita de alguém, imagine você no lugar dele, olhando para onde ele olha.” | medio | A Debinha de costas gira e volta a ficar de frente. | Helena `apresentar` (satisfeita) | seta | como pensar |
-| 8 | “Agora é a sua vez, numa malha.” | medio (fusao) | Fusão para o palco do jogo da aula 6: a malha com a Debinha no canto e a estrela. | Helena `apresentar` (curiosa) | palco | ponte |
-| 9 | “Quantos passos ela dá até a estrela?” | conjunto | Nenhum passo dado. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 1 | “Num mapa, cada quadradinho vizinho é um passo.” | medio | O desenho da ideia da parte 1, pequeno, ao lado da Helena. | Helena `apresentar` (satisfeita) | fundo | retomar a parte 1 |
+| 2 | “A Debinha está ensaiando a dança da festa junina, de frente para nós.” | conjunto | Debinha de frente para a câmera, no quintal enfeitado. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `repouso` | quintal | situar |
+| 3 | “A música diz: levanta a mão direita!” | conjunto | Debinha levanta a mão direita dela, que fica do lado esquerdo da tela. | Debinha `maos-ao-alto`; Helena `apontar-d` (atencao) | Debinha | mostrar o gesto |
+| 4 | “Ué, essa mão está do nosso lado esquerdo!” | conjunto | O Zappy aparece no canto oposto ao da Debinha, olha a mão levantada e fala. | Zappy `falando`; Debinha `maos-ao-alto` | Debinha | surpreender-se com o engano comum |
+| 5 | “Será que ela errou?” | conjunto | A mão levantada parada. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `maos-ao-alto` | tudo | prever |
+| 6 | “Não errou, não!” | conjunto | Debinha sorri. | Debinha `comemorar` | tudo | mostrar o resultado |
+| 7 | “Ela está de frente para nós, por isso a direita dela fica do lado contrário da nossa.” | comparacao | Lado a lado: a Debinha de frente e a mesma Debinha de costas, com uma seta na mão direita das duas. | só a voz da Helena | as duas Debinhas | nomear a ideia |
+| 8 | “Para achar a direita de alguém, imagine você no lugar dele, olhando para onde ele olha.” | medio | A Debinha de costas gira e volta a ficar de frente. | Helena `apresentar` (satisfeita) | seta | como pensar |
+| 9 | “Agora é a sua vez, numa malha.” | medio (fusao) | Fusão para o palco do jogo da aula 6: a malha com a Debinha no canto e a estrela. | Helena `apresentar` (curiosa) | palco | ponte |
+| 10 | “Quantos passos ela dá até a estrela?” | conjunto | Nenhum passo dado. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
 **Voz do Zappy:** “Ué, essa mão está do nosso lado esquerdo!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
@@ -46,7 +48,7 @@ Duração estimada: 51 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 
 ## Clipe video-6-conferir · Olho no engano: a direita de quem?
 
-Duração estimada: 50 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `praca` · Figurino: Helena `helena-aula`, Dedé criança `dede-frio`, Debinha criança `debinha-jardineira`
+Duração estimada: 51 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `praca` · Figurino: Helena `helena-aula`, Dedé criança `dede-frio`, Debinha criança `debinha-jardineira`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -56,7 +58,7 @@ Duração estimada: 50 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 4 | “Por que a Debinha foi para o outro lado?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar`; Debinha `pensar` | tudo | prever |
 | 5 | “O Dedé usou a direita dele.” | superior | Vista de cima: os dois frente a frente, com uma seta saindo da direita de cada um, em sentidos contrários. | só a voz da Helena | os dois | explicar o engano |
 | 6 | “Então, quando a direita importa, combine de quem é a direita.” | medio (corte) | Volta à praça; os dois riem. | Helena `apresentar` (satisfeita); Dedé `comemorar`; Debinha `comemorar` | praça | nomear a ideia |
-| 7 | “Fique em pé, vire de costas para a tela e levante a sua mão direita.” | medio | A cena parada, com as setas acesas. **pausa de 3 s** | Helena `escuta` (atencao) | tudo | passar a vez |
+| 7 | “Fique em pé, levante a mão direita e dê meia-volta: ela foi para o outro lado da sala!” | medio | Ao lado das setas, o Dedé e a Debinha levantam a mão direita e dão meia-volta. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `mao-direita` (satisfeita); Debinha `mao-direita` (satisfeita), junto com quem assiste | tudo | passar a vez |
 
 **Voz do Dedé:** “Debinha, vira para a direita!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 

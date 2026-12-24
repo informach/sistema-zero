@@ -17,7 +17,7 @@ Duração estimada: 46 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 | 5 | “Então quantos bloquinhos vai ter a figura quatro?” | detalhe | Um lugar vazio pulsa depois da figura três. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | prever |
 | 6 | “Seis e mais dois: oito.” | detalhe | A figura quatro aparece com dois bloquinhos laranja novos. | só a voz da Helena | figuras | mostrar o resultado |
 | 7 | “É como um trem que ganha dois vagões em cada estação.” | proximo (corte) | Desenho de 2 a 3 s: um trem parando numa estação e ganhando dois vagões. | Helena `repouso` (satisfeita) | nada da cena principal | analogia |
-| 8 | “Mostre nos dedos quantos bloquinhos chegam de cada vez.” | detalhe (corte) | Volta às figuras; os bloquinhos laranja pulsam. **pausa de 3 s** | Helena `escuta` (atencao) | tudo | passar a vez |
+| 8 | “Mostre nos dedos quantos bloquinhos chegam de cada vez.” | detalhe (corte) | Volta às figuras; os bloquinhos laranja pulsam. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `contar-dedos` (satisfeita), junto com quem assiste | tudo | passar a vez |
 
 **Último quadro:** as três figuras do trem com as peças novas em laranja, enquanto quem assiste mostra nos dedos.
 
@@ -25,18 +25,19 @@ Duração estimada: 46 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 
 ## Clipe video-12-ideia-1 · Contar saltos sem desenhar tudo
 
-Duração estimada: 66 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `quarto-do-dede` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
+Duração estimada: 71 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `quarto-do-dede` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “O Dedé começou a juntar moedas no cofrinho: no primeiro dia ele pôs duas, e todo dia põe mais duas.” | conjunto | Dedé no quarto com um cofrinho de porquinho e duas moedas. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso` | cofrinho | situar |
-| 2 | “Do primeiro dia até o sexto dia, quantos saltos de duas moedas acontecem?” | detalhe | Uma fila de seis dias numerados; nenhum arco ainda. **pausa de 3 s** | Dedé `pensar` | tudo | prever |
-| 3 | “Do dia um para o dia dois é um salto.” | detalhe | Os arcos entre os dias aparecem um de cada vez; o dia 1 fica marcado como o começo. | só a voz da Helena | dias | contar os saltos |
-| 4 | “Começa com duas e cada salto traz mais duas: quatro, seis, oito, dez, doze.” | detalhe | Cada arco acende com o total novo; o 12 fica grande sobre o dia 6. | só a voz da Helena | arcos já contados | contar junto |
-| 5 | “No dia seis, o cofrinho tem doze moedas, e eu não precisei desenhar todos os dias de moedas.” | conjunto | O cofrinho cheio; Dedé comemora. | Helena `apresentar` (satisfeita); Dedé `comemorar` | cofrinho | mostrar o resultado |
-| 6 | “Para uma figura distante, conte os saltos e o que cada salto traz.” | detalhe | Os arcos e os totais parados. | só a voz da Helena | tudo | nomear a ideia |
-| 7 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 12: as figuras 1, 2 e 3 com as peças novas em laranja e as casas tracejadas da figura 4. | Helena `apresentar` (curiosa) | palco | ponte |
-| 8 | “Quantas peças chegam de uma figura para a outra?” | conjunto | A figura 4 vazia. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 1 | “Para ver uma figura crescer, a gente olha só o que chega de novo.” | medio | O desenho da ideia da parte 1, pequeno, ao lado da Helena. | Helena `apresentar` (satisfeita) | fundo | retomar a parte 1 |
+| 2 | “O Dedé começou a juntar moedas no cofrinho: no primeiro dia ele pôs duas, e todo dia põe mais duas.” | conjunto | Dedé no quarto com um cofrinho de porquinho e duas moedas. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso` | cofrinho | situar |
+| 3 | “Do primeiro dia até o sexto dia, quantos saltos de duas moedas acontecem?” | detalhe | Uma fila de seis dias numerados; nenhum arco ainda. **pausa de 3 s** | Dedé `pensar` | tudo | prever |
+| 4 | “Do dia um para o dia dois é um salto.” | detalhe | Os arcos entre os dias aparecem um de cada vez; o dia 1 fica marcado como o começo. | só a voz da Helena | dias | contar os saltos |
+| 5 | “Começa com duas e cada salto traz mais duas: quatro, seis, oito, dez, doze.” | detalhe | Cada arco acende com o total novo; o 12 fica grande sobre o dia 6. | só a voz da Helena | arcos já contados | contar junto |
+| 6 | “No dia seis, o cofrinho tem doze moedas, e eu não precisei desenhar todos os dias de moedas.” | conjunto | O cofrinho cheio; Dedé comemora. | Helena `apresentar` (satisfeita); Dedé `comemorar` | cofrinho | mostrar o resultado |
+| 7 | “Para uma figura distante, conte os saltos e o que cada salto traz.” | detalhe | Os arcos e os totais parados. | só a voz da Helena | tudo | nomear a ideia |
+| 8 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 12: as figuras 1, 2 e 3 com as peças novas em laranja e as casas tracejadas da figura 4. | Helena `apresentar` (curiosa) | palco | ponte |
+| 9 | “Quantas peças chegam de uma figura para a outra?” | conjunto | A figura 4 vazia. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
 **Último quadro:** as figuras 1, 2 e 3 do jogo, com as peças que chegam em laranja e a figura 4 vazia.
 
@@ -44,7 +45,7 @@ Duração estimada: 66 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-12-conferir · Olho no engano: número da figura não é quantidade
 
-Duração estimada: 44 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `quarto-da-debinha` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-casa`
+Duração estimada: 45 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `quarto-da-debinha` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

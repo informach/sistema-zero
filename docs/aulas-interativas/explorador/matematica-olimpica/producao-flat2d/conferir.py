@@ -2,7 +2,7 @@
 
     python docs/aulas-interativas/explorador/matematica-olimpica/producao-flat2d/conferir.py
 
-1. Os roteiros têm 49 clipes (3 nas aulas 1 a 13, 2 nas aulas 14 a 18), todos no cenas.json, e só eles.
+1. Os roteiros têm os clipes de `chaves` (3 nas aulas 1 a 13 e na 32, 2 nas outras), todos no cenas.json, e só eles.
 2. Toda âncora do cenas.json (planos e eventos) e do storyboard existe literalmente na fala do clipe.
 3. A fala de cada roteiro é igual ao .elevenlabs.txt (partes separadas por [long pause]), com uma tag de voz
    no começo de cada parte, e igual à fala montada da fonte (`explorador_video/`).
@@ -17,10 +17,11 @@
    clipe por aula no máximo e fora do palco do jogo, o Dedé ou a Debinha falando em um clipe por aula no máximo,
    e a abertura do curso com a Helena, o Zappy e “Vamos começar?”).
 8. A fala não tem travessão, não chama quem assiste de "criança", não manda "aperte" nem "pause o vídeo" e
-   não usa multiplicação ou divisão como conta pronta ("vezes", "dividido por").
+   não usa multiplicação ou divisão como conta pronta ("vezes", "dividido por") antes da aula 22, que ensina o vezes.
 9. Os manifestos aposentam os vídeos 3 a 6 antigos das aulas 1 a 13 (retireBlockKeys) sem tê-los nos blocos.
 10. Os storyboards, o cenas.json e as falas do Zappy, do Dedé e da Debinha em `../vozes/` estão em dia com
     storyboards.py.
+11. A pausa de brincar tem quem brinque junto, e a pergunta tem resposta (`pausas_no_video.py`).
 """
 import json
 import re
@@ -34,6 +35,7 @@ sys.path.insert(0, str(PASTA))
 import storyboards  # noqa: E402
 from explorador_video import EXPLORADOR_VIDEO, aposentados, chaves, montar  # noqa: E402
 from vozes_no_video import conferir_aula, conferir_clipe  # noqa: E402
+from pausas_no_video import conferir_pausas  # noqa: E402
 from zappy_no_video import POSES as POSES_DO_ZAPPY, conferir_criancas, conferir_zappy  # noqa: E402
 
 erros = []
@@ -70,7 +72,12 @@ def ler_roteiros():
     return clipes, por_aula
 
 
-def numeros_da_resposta(solucao):
+def numeros_da_resposta(interacao):
+    solucao = interacao['solution']
+    if solucao['mechanic'] == 'aula_exp_ano':
+        # Aulas 19 a 32: `resposta` é o lugar da carta certa; o número está escrito na carta.
+        certa = interacao['config']['cartas'][solucao['resposta']]
+        return {certa} if certa.isdigit() else set()
     valores = set()
     for campo in CAMPOS_DE_RESPOSTA:
         v = solucao.get(campo)
@@ -85,8 +92,9 @@ def main():
     por_clipe = {c['clipe']: c for c in cenas['clipes']}
 
     # 1. clipes
-    if len(clipes) != 49:
-        erro(f'esperava 49 clipes nos roteiros, achei {len(clipes)}')
+    esperados = sum(len(chaves(n)) for n in EXPLORADOR_VIDEO)
+    if len(clipes) != esperados or len(por_aula) != len(EXPLORADOR_VIDEO):
+        erro(f'esperava {len(EXPLORADOR_VIDEO)} aulas e {esperados} clipes nos roteiros, achei {len(por_aula)} e {len(clipes)}')
     for chave in clipes:
         if chave not in por_clipe:
             erro(f'{chave}: está no roteiro e falta no cenas.json')
@@ -127,6 +135,8 @@ def main():
         for padrao, motivo in ((r'\bcrianças?\b', 'chama quem assiste de criança'), (r'\baperte\b', '"aperte" (use clique ou toque)'),
                                (r'\bpause o vídeo\b', '"pause o vídeo" (a pausa é da edição)'), (r'\bvezes\s+(?:\d|um|uma|dois|duas|três|quatro|cinco|seis|sete|oito|nove|dez|cem)\b', 'multiplicação como conta pronta'),
                                (r'\bdividido por\b', 'divisão como conta pronta')):
+            if rot['aula'] >= 22 and 'conta pronta' in motivo:
+                continue
             if re.search(padrao, sem_tags(fala), re.I):
                 erro(f'{chave}: {motivo}')
         if not re.search(r'\b(Dedé|Debinha)\b', fala):
@@ -162,7 +172,7 @@ def main():
         if not c.get('terminaEm'):
             erro(f'{chave}: sem terminaEm')
         # 7. elenco, vozes e vocabulário
-        for problema in conferir_zappy(c, sem_tags(fala)) + conferir_criancas(c, sem_tags(fala)):
+        for problema in conferir_zappy(c, sem_tags(fala)) + conferir_criancas(c, sem_tags(fala)) + conferir_pausas(c, sem_tags(fala)):
             erro(f'{chave}: {problema}')
         for e in c['elenco']:
             if e not in storyboards.ELENCO:
@@ -210,7 +220,7 @@ def main():
                 frase = normal(frase).rstrip('.')
                 if frase and frase not in dita:
                     erro(f'{roteiro.name}: o rever cita "{frase}", que a aula não diz')
-            for numero in numeros_da_resposta(m['interaction']['solution']):
+            for numero in numeros_da_resposta(m['interaction']):
                 if re.search(rf'(?<!\d){numero}(?!\d)', rever):
                     erro(f'{roteiro.name}: o rever de "{m["title"]}" traz o número da resposta ({numero})')
         blocos = {b['key'] for b in manifesto['blocks']}

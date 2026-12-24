@@ -1,8 +1,10 @@
 # Review · Educação financeira · Explorador (7 a 8 anos)
 
-Curso **Descobrindo o dinheiro**, preparatório da OLITEF para os Anos Iniciais (quando a matrícula é no 3º ano; antes disso, formação de base): 13 aulas, 26 clipes em vídeo e um Faça você nativo com dois momentos por aula. Review de 22/12/2026, feito sobre a fonte (`roteiros/curso.json` e `roteiros/faca-voce.json`), os manifestos nativos, a mediação do adulto, o conteúdo da apostila, o simulado da faixa e os textos da Vila das Moedas. Referências: Guia de Perfis Pedagógicos (Explorador e parte comum), [Diretrizes pedagógicas](../../../../aulas-interativas-tecnico/DIRETRIZES-PEDAGOGICAS.md), [Descoberta guiada](../../../../aulas-interativas-tecnico/DESCOBERTA-GUIADA.md), [contrato de voz](../../../../aulas-interativas-tecnico/DIRETRIZES-VOZ-ELEVENLABS.md), [Especificação do roteiro](../../../../aulas-interativas-tecnico/ESPEC-ROTEIRO.md), [Linguagem do preparatório](../../../../aulas-interativas-tecnico/educacao-financeira/orientacoes/09-Linguagem-e-conversa.md), o [contrato de storyboard](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md) e o review da [Faísca](../../../faisca/educacao-financeira/producao-flat2d/REVIEW.md).
+Curso **Descobrindo o dinheiro**, preparatório da OLITEF para os Anos Iniciais (quando a matrícula é no 3º ano; antes disso, formação de base): 19 aulas, 38 clipes em vídeo e um Faça você nativo com dois momentos por aula (eram 13 aulas e 26 clipes até 24/12/2026). Review de 22/12/2026, feito sobre a fonte (`roteiros/curso.json` e `roteiros/faca-voce.json`), os manifestos nativos, a mediação do adulto, o conteúdo da apostila, o simulado da faixa e os textos da Vila das Moedas. Referências: Guia de Perfis Pedagógicos (Explorador e parte comum), [Diretrizes pedagógicas](../../../../aulas-interativas-tecnico/DIRETRIZES-PEDAGOGICAS.md), [Descoberta guiada](../../../../aulas-interativas-tecnico/DESCOBERTA-GUIADA.md), [contrato de voz](../../../../aulas-interativas-tecnico/DIRETRIZES-VOZ-ELEVENLABS.md), [Especificação do roteiro](../../../../aulas-interativas-tecnico/ESPEC-ROTEIRO.md), [Linguagem do preparatório](../../../../aulas-interativas-tecnico/educacao-financeira/orientacoes/09-Linguagem-e-conversa.md), o [contrato de storyboard](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md) e o review da [Faísca](../../../faisca/educacao-financeira/producao-flat2d/REVIEW.md).
 
 Todas as correções abaixo já estão na fonte e nos derivados regenerados. Os ids de clipe, os slugs, as treze aulas, os dois clipes por aula, os tópicos da matriz (MA01 a MA03) e as 26 cenas da atividade, com os mesmos números e as mesmas respostas, continuam os mesmos.
+
+> **Atualização de 24/12/2026.** Vale o que está em [Revisão do conteúdo da prova](#revisão-do-conteúdo-da-prova-24122026): os nomes que a OLITEF cobra voltaram, com outro jeito de ensinar, e o curso passou de 13 para 19 aulas. O texto de 22/12 e a primeira revisão de 24/12 ficam como histórico e usam a numeração antiga das aulas e das cenas.
 
 ## O curso como um todo
 
@@ -180,7 +182,7 @@ Decisão de 22/12/2026: nos vídeos, o Zappy, o Dedé e a Debinha falam com a pr
 
 - **Zappy, nove clipes (1.1, 2.2, 3.1, 4.1, 5.1, 6.2, 7.1, 10.1 e 13.1).** A abertura do curso (1.1): a Helena se apresenta, o Zappy diz uma frase, ela conta as três coisas que a criança vai fazer e termina em "Vamos começar?". Nos outros clipes, uma dúvida curta ou o engano comum de um exemplo do próprio vídeo, que a cena desfaz; nunca a pergunta que passa a vez nem o caso do Faça você. A Helena responde pelo nome na frase seguinte.
 - **Dedé (3.2, 4.2 e 8.2) e Debinha (2.1, 6.1, 7.2, 9.2 e 12.1).** Uma frase curta cada, com a própria voz, no máximo um clipe por aula e nunca no clipe do Zappy, na abertura ou na pausa: 2.1 “Eu quero a bola nova!”; 3.2 “Toda semana eu vou guardar mais duas fichas!”; 4.2 “Oba, o carrinho ficou mais barato!”; 6.1 “Três fichas por semana é pouquinho!”; 7.2 “Minha bicicleta ficou novinha!”; 8.2 “Oba, amanhã tem passeio!”; 9.2 “Parece sopa de letrinhas!”; 12.1 “Agora eu sou dona da sorveteria!”. O que querem, sentem ou estão fazendo, ou uma opinião que a cena confere, até 10 palavras.
-- **Fonte e conferência.** As falas estão na fonte (`aplicar_revisao_20261222.py` e `roteiros/curso.json`) e nas linhas de cena (`gerar_storyboards.py`, com `voz`, `zappy` e, quando a frase não é alegre, `tom`); a âncora no `cenas.json` é a frase inteira, com `pose: falando`. Os lotes `vozes/zappy-videos`, `dede-videos` e `debinha-videos.elevenlabs.txt` saem do `gerar_storyboards.py`. O `conferir.py` chama `conferir_zappy` e `conferir_criancas` (`zappy_no_video.py`) em todos os clipes. Duração estimada: 1632 s.
+- **Fonte e conferência.** As falas estão na fonte (`roteiros/curso.json`) e nas linhas de cena (`gerar_storyboards.py`, com `voz`, `zappy` e, quando a frase não é alegre, `tom`); a âncora no `cenas.json` é a frase inteira, com `pose: falando`. Os lotes `vozes/zappy-videos`, `dede-videos` e `debinha-videos.elevenlabs.txt` saem do `gerar_storyboards.py`. O `conferir.py` chama `conferir_zappy` e `conferir_criancas` (`zappy_no_video.py`) em todos os clipes. Duração estimada: 1632 s.
 
 ## O que só a gravação e o teste com crianças confirmam
 
@@ -195,6 +197,101 @@ Os textos do Faça você (`roteiros/faca-voce.json`) passaram pela régua da Fa�
 - **Depois.** Uma pergunta, sem a resposta dentro: "Saiu o sol. No treino falta uma bola. O que ajuda agora?" virou "Saiu o sol, e a bola do time furou. O que faz falta agora?"; "Para dobrar de novo, qual grupo você juntaria às 8 fichas da segunda linha?" virou "Na próxima rodada, quanto entra na linha que dobra?".
 - **Rever.** Antes repetia o gesto inteiro e a consulta que já está na tela ("Toque numa ficha para mudar de lado. Toque de novo para devolver. Livro por 3 fichas. Debinha trouxe 5."). Agora lembra o vídeo em uma frase, sem a resposta do momento, e fecha com o gesto: "Debinha pagou o livro com fichas, uma de cada vez. Toque numa ficha para mudar de lado."
 - **Consulta.** Duas ficaram mais curtas, com a leitura do Ouvir junto: a do PIB (cena 14), "O PIB soma os produtos e os serviços feitos num lugar, num tempo.", e a dos cartões de preços e juros (cena 18), sem o "Consulte aqui.".
-- **Fonte.** O `aplicar_revisao_20261222.py` acompanha a dica nova da cena 3 ("Pense no que o time usa no treino."): rodado de novo, ele continua passando.
 - **Cena 22 (aula 11, "Agora outro caso").** Os cartões traziam a resposta no rótulo ("CDB coberto", "Depósito cooperativo coberto"). Agora são "CDB", "Ação" e "Depósito na cooperativa", e a criança os separa pela legenda, que fala do mesmo escudo do vídeo: "Nesta história, o escudo vale para o CDB e para o depósito na cooperativa. A ação fica de fora." Os grupos viraram "Com o escudo" e "Sem o escudo", e as respostas, "Sim, basta o nome" e "Não, é preciso ver as regras". A explicação final ficou na medida dos 7 e 8 anos, sem "instituição" e "condições". Número de cartões, respostas e gabarito não mudaram. CDB, FGC e cooperativa entram na faixa como nomes que o vídeo da aula 11 apresenta (o escudo com regras); a atividade não exige saber o que são, só ler a legenda.
 - **Cena 20 (aula 10, "Agora outro caso").** O título de renda por 20 anos só aparece no Faça você, e de propósito: o vídeo ensina com o Educa Mais e diz que "outros pagam por mais tempo"; a atividade aplica a ideia a outro título, e a legenda traz tudo o que a criança precisa (o objetivo e os anos de cada um). Os nomes passaram a "Educa Mais" e "Renda Mais", como o vídeo fala e como a voz lê; antes eram "Educa+" e "RendA+".
+
+## Revisão de 24/12/2026 (primeira, superada no conteúdo)
+
+> O item 1 desta lista foi desfeito no mesmo dia: a olimpíada e a BNCC do ano mandam no conteúdo, e o Guia manda no jeito. O ritmo dos itens 3 a 5 continua valendo.
+
+Terceira leitura do curso, com três réguas: o Guia de Perfis Pedagógicos (Explorador), o [contrato das aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md) e o que ficou decidido na Faísca.
+
+**O que mudou**
+
+1. **Nada de sigla, taxa ou porcentagem.** O Guia pede para não exigir terminologia técnica nesta faixa. Saíram Selic, Copom, PIB, CDI, IPCA, IGP-M, CDB, debênture, FGC, B3, Ibovespa, prefixado e 50%. A ideia de cada aula ficou, numa história da Vila. O número já decidido e o que pode mudar estão nos bilhetes da bola; o índice virou o placar do time; a proteção virou um escudo com regras, como o capacete que protege a cabeça e não o joelho.
+2. **Título que a criança entende.** Seis aulas mudaram de nome: "Parcelas e preços que mudam", "Ler uma notícia", "Guardar para usar depois", "Combinados e números", "Poupança e empréstimo ao governo" e "Quem devolve e quem protege".
+3. **A pergunta é respondida na cena.** Pergunta, pausa, resposta mostrada. Só a resposta do Faça você fica para a criança.
+4. **A parte 2 lembra a parte 1 em uma frase** e termina com "Agora é a sua vez!" e a primeira ação da atividade.
+5. **Pausa de brincar.** Quando a fala pede dedos, dedo na seta ou mão de pare, a Helena e quem está em cena fazem junto (sete clipes). Nas outras pausas ninguém aponta a resposta.
+6. **Vídeo e atividade com o mesmo exemplo e a mesma palavra.** O Faça você, as dicas, o Rever, as falas do Zappy, a prova final e o apoio do adulto acompanham os vídeos novos.
+7. **Vila das Moedas.** O "Assista à parte de vídeo…" das missões cita os títulos de agora.
+
+**A ideia de cada aula, hoje**
+
+| Aula | Clipe 1 | Clipe 2 |
+| --- | --- | --- |
+| 1 · Dinheiro, troca e Pix | A troca trava; com fichas, dá para comprar o livro | O Pix muda o dinheiro de conta |
+| 2 · Escolher e anotar | A capa vem primeiro na chuva, e a bola pode esperar | O que entrou, o que saiu e o saldo |
+| 3 · Comparar e planejar | O preço com a entrega junto | Quanto falta e em qual semana |
+| 4 · Metade e desconto | Duas partes iguais; a metade muda com o todo | O que se paga e o que saiu do preço |
+| 5 · O tempo e os juros | Uma ficha de juro por rodada | A bola de neve |
+| 6 · Parcelas e preços que mudam | Parcela é um compromisso; vale somar tudo | O mesmo dinheiro compra menos maçãs |
+| 7 · Ler uma notícia | O que mudou, o que ficou igual e quem decidiu | O que foi feito hoje e o que já existia |
+| 8 · Guardar para usar depois | O cofrinho guarda, mas não fabrica fichas | A caixa que abre no dia certo |
+| 9 · Combinados e números | O número decidido e o que pode mudar | O número conta um preço ou um empréstimo |
+| 10 · Poupança e empréstimo ao governo | Poupar e poupança; o dia do rendimento | Seguir a seta até o governo |
+| 11 · Quem devolve e quem protege | Empréstimo ou pedacinho da empresa | O escudo com regras |
+| 12 · Ser dono de um pedacinho | O preço pode subir ou cair, sem promessa | A feira é um lugar; o placar é um número |
+| 13 · Ler com calma e conferir | Frete, pressa e pedido de senha | A pergunta muda, o desenho não |
+
+**O que continua para depois.** A apostila em HTML, PDF e Word sai do workflow `olitef-review`, e o conteúdo dela já está atualizado na fonte. As vozes e os vídeos ainda não foram gravados. As missões da Vila das Moedas são outra biblioteca e ainda usam alguns nomes técnicos, como renda fixa.
+
+## Revisão do conteúdo da prova (24/12/2026)
+
+Decisão: a olimpíada e a BNCC do ano da criança mandam no conteúdo, e o Guia de Perfis manda no jeito. A revisão anterior tinha tirado do curso nomes que a prova cobra. Eles voltaram, e cada um tem o seu lugar.
+
+**Como cada nome entra**
+
+1. Primeiro a história, depois o nome. A cesta da feira aparece e só então a Helena diz IPCA.
+2. Um nome por vez, com uma figura fixa e uma comparação do dia a dia: o maestro (Selic), a água na torneira (liquidez), os dois amigos lado a lado (100% do CDI), o escudo com regras (FGC), a fatia de pizza (ação), o placar do time (Ibovespa).
+3. O nome volta na aula seguinte e na atividade.
+4. Quando um clipe ficou cheio, o assunto ganhou outra parte ou outra aula. Por isso são 19 aulas. Nada foi cortado para caber.
+5. O ritmo continua o mesmo: fala curta, pergunta, pausa, resposta mostrada, a parte 2 lembra a parte 1, uma fala de personagem por clipe e "Agora é a sua vez!".
+
+**Aula, matriz, BNCC e nomes**
+
+| Aula | Matriz da OLITEF | BNCC | Nomes que a criança conhece |
+| --- | --- | --- | --- |
+| 1 · Dinheiro, troca e Pix | MA01/MT01 | EF02MA20, EF03MA24, EF02MA06 | dinheiro, troca, Pix, conta, banco |
+| 2 · Cédulas, moedas e troco | MA01/MT01 · MA01/MT02 | EF02MA20, EF03MA24, EF02MA06 | cédula, moeda, centavo, equivalência, troco |
+| 3 · Escolher e anotar | MA01/MT04 | EF02MA20, EF03MA06, EF02MA06 | orçamento, saldo |
+| 4 · Comparar e planejar | MA01/MT02 · MA01/MT04 | EF03MA24, EF02MA06, EF02MA18 | total com a entrega, meta |
+| 5 · Metade e desconto | MA01/MT02 | EF02MA08, EF03MA24 | metade, desconto |
+| 6 · Por cento: uma parte de cem | MA01/MT02 | EF02MA08, EF03MA09, EF03MA24 | por cento, 100%, 50%, 25%, 10% |
+| 7 · O tempo e os juros | MA01/MT02 | EF02MA10, EF03MA10, EF03MA09 | juro, taxa, juro simples, juros compostos |
+| 8 · Parcelas e preços que mudam | MA01/MT04 · MA01/MT03 | EF03MA07, EF03MA24, EF02MA06 | parcela, poder de compra, inflação |
+| 9 · Notícias de preços e de juros | MA01/MT03 | EF03MA27, EF02MA20 | IPCA, Selic, Copom, Banco Central |
+| 10 · O que um lugar produz | MA01/MT03 | EF03MA27, EF02MA20 | PIB; revisão de IPCA e Selic |
+| 11 · Guardar para usar depois | MA02/MT01 · MA02/MT02 | EF02MA06, EF02MA18, EF03MA22 | poupar, depósito, rendimento, liquidez |
+| 12 · Renda fixa | MA02/MT01 | EF03MA27, EF02MA21, EF02MA20 | renda fixa, risco, prefixada, pós-fixada, híbrida |
+| 13 · Os números que os combinados seguem | MA02/MT01 | EF03MA09, EF03MA27, EF02MA20 | CDI, 100% e 50% do CDI; revisão de IPCA e Selic |
+| 14 · Poupança e Tesouro Nacional | MA02/MT02 | EF02MA18, EF03MA22, EF02MA20 | poupança, aniversário, título público, Tesouro Nacional |
+| 15 · Tesouro Direto e CDB | MA02/MT02 | EF03MA22, EF03MA27, EF02MA20 | Tesouro Direto, Educa+, CDB |
+| 16 · Quem devolve e quem protege | MA02/MT02 | EF02MA20, EF03MA27 | debênture, FGC, limite, cooperativa |
+| 17 · Ser dono de um pedacinho | MA03/MT01 | EF02MA21, EF03MA25, EF03MA27 | ação, renda variável, lucro, dividendo |
+| 18 · A bolsa e o placar | MA03/MT02 · MA03/MT03 | EF02MA21, EF03MA25, EF03MA27 | bolsa, B3, Ibovespa; renda fixa × renda variável |
+| 19 · Ler com calma e conferir | MA01/MT04 · Transversal: MA01 a MA03 | EF03MA24, EF02MA06 | frete, senha; ler a pergunta |
+
+**Aulas novas:** 2 (cédulas, moedas e troco), 6 (por cento), 9 (IPCA e Selic), 13 (CDI), 15 (Tesouro Direto, Educa+ e CDB) e 18 (B3 e Ibovespa). As outras mudaram de número. Dois clipes antigos deram lugar a novos: a notícia do sorvete virou a cesta do IPCA, e a feira com o placar virou duas partes, B3 e Ibovespa.
+
+**Faça você.** São 38 momentos, com o mesmo caso do vídeo e a figura à vista. As leituras cabem no limite da voz.
+
+**Simulado.** Continua com 15 questões e cinco alternativas (8 de MA01, 5 de MA02 e 2 de MA03). As questões são autorais e agora usam os nomes da prova.
+
+**Vila das Moedas.** Os três níveis passaram a dizer os nomes que faltavam, dentro dos jogos que já existiam:
+
+- moedas de 25 e de 50 centavos que formam 1 real (missão 1 do intermediário e do avançado, com pergunta; no básico, no quadro da descoberta);
+- 10%, 25% e 100% (missão 7 dos três níveis e missão 8 do básico, com pergunta);
+- juro simples e juros compostos (missões 9 e 10), prefixada, pós-fixada e híbrida (missão 17), Tesouro Nacional e Tesouro Direto (missão 20), renda variável (missão 23), B3 e Ibovespa (missão 24) e aniversário da poupança (missão 19 do avançado);
+- a missão 24 do avançado trocou os fundos FII e Fiagro, que continuam na missão 36, pelo placar da bolsa.
+
+São as mesmas 44 missões e 132 rodadas por nível, com as mesmas chaves. O pré-requisito de cada missão agora aponta para a aula certa entre as 19.
+
+**Fatos conferidos**
+
+- O FGC protege conta corrente, poupança, CDB e outros depósitos até um limite por pessoa e por instituição. Debênture e ação ficam de fora ([FGC](https://www.fgc.org.br/)). O valor do limite fica fora da fala: a criança precisa saber que existe um limite.
+- A cooperativa de crédito tem outra proteção, o FGCoop ([Banco Central](https://www.bcb.gov.br/en/financialstability/FGC_and_FGCoop)).
+- O Educa+ devolve o dinheiro mês a mês durante cinco anos e não garante vaga ([Tesouro Direto](https://www.tesourodireto.com.br/)).
+- Cédulas e moedas: [segunda família das moedas](https://www.bcb.gov.br/dinheirobrasileiro/segunda-familia-moedas.html) e [cartilha da segunda família do real](https://www.bcb.gov.br/content/cedulasemoedas/cedulas_moedas_docs/material_apoio/cartilha_segunda_familia_real.pdf), do Banco Central.
+
+**O que falta.** A apostila em HTML, PDF e Word sai do workflow `olitef-review`; o conteúdo dela já está na fonte. As vozes e os vídeos ainda não foram gravados. Vale testar com crianças a aula 6 (o painel de cem), a aula 12 (os três nomes da renda fixa) e a aula 13 (100% do CDI).

@@ -103,3 +103,26 @@ Régua: [REVISAO-DAS-EXPERIENCIAS.md](../../../REVISAO-DAS-EXPERIENCIAS.md). O p
 - **Desenho e texto da cena.** A peça de entrada da campainha chamava "Apertar botão" ao lado de "Tela de saída" (um verbo entre nomes): agora é "Botão". O texto do fim da aula 11 era uma orientação longa para o adulto ("Com um adulto, abra dois navegadores…"); agora é "Para fazer com um adulto: procurem o que o coelho come em dois sites que ele escolher. Quem escreveu cada um?".
 - **A ponte do vídeo 2 da aula 3 para a atividade.** O vídeo ensina com o carimbo de sol e nuvem e a atividade usa estrela e coração (de propósito: o pedido do Dedé no vídeo tem a mesma forma do segundo momento, e com as mesmas figuras o vídeo daria a resposta). Mas o convite final dizia "faça o pedido menor que chegou para a prensa", como se o pedido da atividade fosse o do Dedé, de nuvem e sol. Agora diz "Agora é a sua vez: a prensa da feira carimba estrela e coração. Copie a faixa e, depois, faça um pedido menor." (fala de a03-p02, regenerada; a voz desse clipe precisa ser gerada de novo).
 - **Tablet deitado.** Com 640 px ou mais de largura no palco, o desenho fica numa coluna e as peças, as escolhas e os botões na outra (`@container (min-width: 640px)` em `faisca-aula-exp-computacao.css`); na prensa, a pergunta extra das máquinas fica embaixo do desenho. Medido na prévia (`serve.ts`) em 1024 × 768: as aulas 1, 2 e 5 a 12 cabem sem rolar; o jogo da aula 1 caiu de 509 para 319 px de altura.
+
+## Revisão de 24/12/2026
+
+Leitura do curso inteiro com o Guia (Explorador), o [contrato das aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md) e o que ficou decidido na Faísca.
+
+- **Pergunta, pausa, resposta.** As falas ficaram mais curtas, e a cena mostra a resposta de cada pergunta. Só a do Faça você fica aberta.
+- **A parte 2 lembra a parte 1 em uma frase** e cada último clipe termina com "Agora é a sua vez!" e a primeira ação.
+- **Pausa de brincar.** Em dez clipes a Helena e quem está em cena fazem o gesto junto (`junto`). O `conferir.py` recusa gesto na pausa de descobrir.
+- **Faça você com mais Ouvir.** As escolhas de cada passo agora têm um botão que lê as figuras e as palavras da cena, para quem ainda não lê sozinho. Ele fica junto das peças, no computador, no tablet e no celular.
+- **O trem da aula 4** virou uma maria-fumaça de perfil, que anda para a direita. O desenho antigo, de frente, parecia uma mancha azul.
+- **Conferido na tela.** Os 24 momentos em 1024, 768 e 390 px, sem texto cortado nem rolagem para o lado, com acerto e erro jogados nas aulas 4 e 11.
+
+## As habilidades da BNCC por inteiro (24/12/2026)
+
+Leitura das 6 habilidades EF02CO e das 9 EF03CO no texto oficial (anexo do Parecer CNE/CEB 2/2022), uma a uma, contra os vídeos, o Faça você e a biblioteca. Quatro estavam só em parte no curso.
+
+- **EF03CO08, aula 10.** O curso editava e salvava um convite só com figura e frase. O clipe novo, a10-p03 "Quatro jeitos de dizer parabéns", mostra a mesma mensagem em texto, desenho, som e animação e a escolha pensando em quem vai receber. No terceiro momento, a criança põe o convite em três formatos, e a figura e a frase que ela escolher aparecem em todos.
+- **EF03CO07, aula 11.** Havia uma busca só. O clipe novo, a11-p03 "Dois sites, lado a lado", faz a mesma pesquisa em dois navegadores e compara os sites: o que dizem igual e quem escreveu. No terceiro momento, a criança pesquisa nos dois, vê textos e imagens e compara. Tudo mora na página: nada abre a internet. A prática em navegadores de verdade continua sendo com um adulto.
+- **EF02CO03, aula 3.** A ideia de que cada máquina tem os seus comandos estava num extra fechado, que a criança podia nem abrir. Agora é um momento obrigatório, com a calculadora e o robô. O vídeo não mudou: a03-p01 já ensina isso com a prensa e o robô.
+- **EF03CO09, aula 12.** Faltava dizer o que pode acontecer. Os dois clipes e os retornos agora dizem, sem assustar: a foto pode ser copiada e chegar a gente desconhecida, e o endereço mostra a um estranho onde a pessoa mora.
+- **Voz.** Nenhuma foi gerada. Precisam de gravação a10-p02, a10-p03, a11-p02, a11-p03, a12-p01 e a12-p02.
+- **Biblioteca.** As 15 habilidades já apareciam nos três níveis. A Busca no acervo, do avançado, agora chama as duas ferramentas de dois navegadores, na tela e no texto.
+- **Conferido na tela.** Os terceiros momentos das aulas 3, 10 e 11 em 1024, 768 e 390 px, jogados até o fim.

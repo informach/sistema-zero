@@ -5,7 +5,7 @@ from pathlib import Path
 
 sys.stdout.reconfigure(encoding='utf-8')
 sys.path.insert(0, str(Path(__file__).parent))
-from dados import CLIPES, FACA, TOM  # noqa: E402
+from dados import CLIPES, FACA, JUNTO, TOM  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[6]
 CURSO = REPO / 'docs/aulas-interativas/explorador/computacao'
@@ -44,7 +44,12 @@ def eventos_do_clipe(c):
                 ev['tom'] = TOM[r[0]]
             if r[8] and pose == 'escuta':
                 ev['pausaS'] = r[8]
+                if r[0] in JUNTO:
+                    ev['junto'] = True
             eventos.append(ev)
+        if r[8] and r[0] in JUNTO:
+            eventos += [{'ancora': r[0], 'alvo': a, 'pose': JUNTO[r[0]], 'expressao': 'duvida' if JUNTO[r[0]] == 'pensar' else 'satisfeita', 'junto': True}
+                        for a in c['elenco'] if a in ('dede-crianca', 'debinha-crianca')]
     return eventos
 
 
@@ -60,6 +65,7 @@ def historia(c):
 problemas = []
 _falas = {r[0] for c in CLIPES for r in c['rows'] if any(p == 'falando' for _, p, _ in r[5])}
 problemas += [f'TOM sem fala correspondente: {k}' for k in TOM if k not in _falas]
+problemas += [f'JUNTO sem pausa correspondente: {k}' for k in JUNTO if k not in {r[0] for c in CLIPES for r in c['rows'] if r[8]}]
 for c in CLIPES:
     f = limpa(c['fala'])
     c['id'] = cid(c)
@@ -130,7 +136,15 @@ def frase_na_tela(r):
     return f'No "{r[0].rstrip(",:;")}", {img}.'
 
 
-def atuacao(r):
+def atuacao(c, r):
+    txt = atuacao_da_linha(r)
+    quem = [NOME[a] for a in c['elenco'] if a in ('dede-crianca', 'debinha-crianca')]
+    if r[8] and r[0] in JUNTO and quem:
+        txt += f"; {' e '.join(quem)} `{JUNTO[r[0]]}`, junto com a criança" + (', de mãos fechadas até a resposta' if JUNTO[r[0]] == 'pensar' else '')
+    return txt
+
+
+def atuacao_da_linha(r):
     nota = r[9]
     if r[8] and nota:
         outros = [f'{NOME[a]} `{p}`' for a, p, _ in r[5] if a != 'helena']
@@ -230,7 +244,7 @@ for n, clipes in por_aula.items():
         planos = []
         for i, r in enumerate(c['rows'], 1):
             img = r[4] + (f' **Pausa de {r[8]} s.**' if r[8] else '')
-            out.append(f'| {i} | “{r[0]}” | {PLANO[r[1]]} | {img} | {atuacao(r)} | {r[6]} | {r[7]} |')
+            out.append(f'| {i} | “{r[0]}” | {PLANO[r[1]]} | {img} | {atuacao(c, r)} | {r[6]} | {r[7]} |')
             pl = {'ancora': r[0], 'plano': r[1]}
             if r[1] in ('proximo', 'detalhe') and r[2] not in ('helena',):
                 pl['alvo'] = r[2]

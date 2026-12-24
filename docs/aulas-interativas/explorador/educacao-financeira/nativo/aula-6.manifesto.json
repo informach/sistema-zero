@@ -2,15 +2,15 @@
   "version": 5,
   "courseSlug": "educacao-financeira-explorador",
   "lessonSlug": "educacao-financeira-explorador-aula-6",
-  "title": "Compromissos e preços",
+  "title": "Por cento: uma parte de cem",
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Parcelas são um compromisso\n\nJuntar as parcelas, comparar o total com o preço à vista e reconhecer que parcelar é um compromisso com datas.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a06-p01"
+      "plannedVideo": "Título: Cem quadradinhos\n\nLer o sinal de por cento como uma parte de cem e ligar 100% ao inteiro, 50% à metade e 25% a uma de quatro partes iguais.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a06-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: O mesmo dinheiro compra a mesma coisa?\n\nVer que, quando o preço sobe, o mesmo dinheiro compra menos e perceber que um preço sozinho não mostra a inflação.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a06-p02"
+      "plannedVideo": "Título: Dez por cento de desconto\n\nAchar 10% dividindo o todo em dez partes iguais e usar essa parte num desconto.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a06-p02"
     },
     {
       "key": "faca-voce",
@@ -26,90 +26,80 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Debinha juntou as parcelas no calendário, semana a semana. Avance uma coluna por vez.",
+              "rever": "No painel da escola, a turma pintou o inteiro, a metade e uma de quatro partes. Toque num cartão e depois no grupo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Avance parcela por parcela.",
+                "prompt": "Leve cada parte do painel para o número dela.",
                 "hints": [
-                  "A primeira linha acumula os pagamentos.",
-                  "Compare os dois números finais."
+                  "O painel tem cem quadradinhos. Quantos cabem em cada parte?",
+                  "Junte os cinquenta com os vinte e cinco."
                 ],
                 "config": {
                   "mechanic": "aula_exp_financas",
                   "cena": 11,
-                  "depois": "Quantas fichas a mais saem no plano parcelado?",
+                  "depois": "A turma pintou 50% e depois mais 25%. Quanto está pintado?",
                   "leituras": [
-                    "A bicicleta custa 6 fichas à vista ou 3 parcelas de 3. Quanto custam as parcelas juntas? 3 fichas ou 6 fichas ou 9 fichas.",
-                    "3 ou 6 ou 9."
+                    "O painel tem 100 quadradinhos. Por cento quer dizer: de cada cem. Cartões. Uma de quatro partes, O painel inteiro, A metade. Grupos. 25%, 50%, 100%.",
+                    "25% ou 75% ou 100%."
                   ],
-                  "figura": "bike",
-                  "consulta": "A bicicleta custa 6 fichas à vista ou 3 parcelas de 3.",
+                  "figura": "flag",
+                  "consulta": "O painel tem 100 quadradinhos. Por cento quer dizer: de cada cem.",
                   "painel": {
-                    "tipo": "quadro",
-                    "colunas": ["1ª", "2ª", "3ª"],
-                    "linhas": [["Pago até aqui", "3", "6", "9"], ["À vista", "6", "6", "6"]],
-                    "pergunta": "Quanto custam as parcelas juntas?",
-                    "opcoes": ["3 fichas", "6 fichas", "9 fichas"],
-                    "narracao": [
-                      "A bicicleta custa 6 fichas à vista ou 3 parcelas de 3. 1ª. Pago até aqui, 3. À vista, 6.",
-                      "2ª. Pago até aqui, 6. À vista, 6.",
-                      "3ª. Pago até aqui, 9. À vista, 6. Quanto custam as parcelas juntas? 3 fichas ou 6 fichas ou 9 fichas."
-                    ]
+                    "tipo": "pares",
+                    "itens": ["Uma de quatro partes", "O painel inteiro", "A metade"],
+                    "destinos": ["25%", "50%", "100%"]
                   },
-                  "respostas": ["3", "6", "9"]
+                  "respostas": ["25%", "75%", "100%"]
                 },
                 "solution": {
                   "mechanic": "aula_exp_financas",
                   "cena": 11,
-                  "inicio": [2],
-                  "fim": 0,
-                  "ajuste": "Avance até a última parcela e leia o que já foi pago.",
-                  "tente": "Compare o total parcelado com o preço à vista.",
-                  "explanation": "Três parcelas de três dão nove. Neste plano, são três a mais que o preço à vista."
+                  "inicio": [0, 2, 1],
+                  "fim": 1,
+                  "ajuste": "O inteiro tem cem quadradinhos. A metade tem cinquenta. Confira os cartões.",
+                  "tente": "São cinquenta quadradinhos e mais vinte e cinco.",
+                  "explanation": "Cinquenta com vinte e cinco dão setenta e cinco quadradinhos de cem: 75%. Ainda faltam 25% para o painel inteiro."
                 }
               }
             },
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Com as mesmas dez fichas, Dedé separou um grupo de fichas para cada maçã. Avance uma coluna por vez.",
+              "rever": "O preço virou dez partes iguais, e dez por cento foi uma delas. Toque numa ficha para mudar de lado.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Avance para hoje e compare as maçãs.",
-                "hints": ["Leia a linha de baixo.", "Pense nos outros preços da feira."],
+                "prompt": "Passe para o desconto só os 10% do preço.",
+                "hints": [
+                  "Divida os 10 reais em dez partes iguais.",
+                  "Divida os 20 reais em dez partes iguais."
+                ],
                 "config": {
                   "mechanic": "aula_exp_financas",
                   "cena": 12,
-                  "depois": "Só a maçã mostra que tudo na Vila ficou mais caro?",
+                  "depois": "Outro jogo custa 20 reais, com 10% de desconto. Quanto sai do preço?",
                   "leituras": [
-                    "Dedé tem 10 fichas nos dois dias. São as mesmas maçãs. Quando as dez fichas compravam mais maçãs? Antes ou Hoje.",
-                    "Sim ou É preciso ver mais preços."
+                    "O jogo custa 10 reais e tem 10% de desconto. Cada ficha vale 1 real. De um lado, Preço a pagar. Do outro, Desconto.",
+                    "1 real ou 2 reais ou 10 reais."
                   ],
-                  "figura": "apple",
-                  "consulta": "Dedé tem 10 fichas nos dois dias. São as mesmas maçãs.",
+                  "figura": "tag",
+                  "consulta": "O jogo custa 10 reais e tem 10% de desconto. Cada ficha vale 1 real.",
                   "painel": {
-                    "tipo": "quadro",
-                    "colunas": ["Antes", "Hoje"],
-                    "linhas": [["Cada maçã", "2", "5"], ["Pode levar", "5", "2"]],
-                    "pergunta": "Quando as dez fichas compravam mais maçãs?",
-                    "opcoes": ["Antes", "Hoje"],
-                    "narracao": [
-                      "Dedé tem 10 fichas nos dois dias. São as mesmas maçãs. Antes. Cada maçã, 2. Pode levar, 5.",
-                      "Hoje. Cada maçã, 5. Pode levar, 2. Quando as dez fichas compravam mais maçãs? Antes ou Hoje."
-                    ]
+                    "tipo": "moedas",
+                    "total": 10,
+                    "lados": ["Preço a pagar", "Desconto"]
                   },
-                  "respostas": ["Sim", "É preciso ver mais preços"]
+                  "respostas": ["1 real", "2 reais", "10 reais"]
                 },
                 "solution": {
                   "mechanic": "aula_exp_financas",
                   "cena": 12,
-                  "inicio": [0],
+                  "inicio": [1],
                   "fim": 1,
-                  "ajuste": "Leia a linha Pode levar nos dois dias.",
-                  "tente": "A maçã mostra o que aconteceu com uma fruta. E os outros preços?",
-                  "explanation": "Com dez fichas, a compra caiu de cinco para duas maçãs. Para acompanhar a inflação, observamos muitos preços ao longo do tempo."
+                  "ajuste": "Dez por cento é uma de dez partes iguais, e não dez reais.",
+                  "tente": "O preço mudou. Reparta os 20 reais em dez partes iguais.",
+                  "explanation": "Vinte reais em dez partes iguais dão 2 reais em cada uma. O por cento é o mesmo, mas a parte depende do preço."
                 }
               }
             }
@@ -121,8 +111,8 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Parcelas são um compromisso",
-      "objective": "Juntar as parcelas, comparar o total com o preço à vista e reconhecer que parcelar é um compromisso com datas.",
+      "title": "Cem quadradinhos",
+      "objective": "Ler o sinal de por cento como uma parte de cem e ligar 100% ao inteiro, 50% à metade e 25% a uma de quatro partes iguais.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -135,8 +125,8 @@
     },
     {
       "key": "parte-2",
-      "title": "O mesmo dinheiro compra a mesma coisa?",
-      "objective": "Ver que, quando o preço sobe, o mesmo dinheiro compra menos e perceber que um preço sozinho não mostra a inflação.",
+      "title": "Dez por cento de desconto",
+      "objective": "Achar 10% dividindo o todo em dez partes iguais e usar essa parte num desconto.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,
@@ -150,7 +140,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Junte parcelas e veja o que a mesma quantia consegue comprar.",
+      "objective": "Ligue cada parte ao sinal de por cento e calcule um desconto.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

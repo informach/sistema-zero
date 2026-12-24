@@ -1,50 +1,52 @@
-# Aula 12 · Ser dono de um pedacinho
+# Aula 12 · Renda fixa
 
-**Objetivo observável:** Ver que o preço de uma ação pode subir ou cair e separar a bolsa, o lugar, do Ibovespa, o número que resume. · **BNCC:** EF02MA21, EF03MA25, EF03MA27 · **Faça você:** Como no vídeo: revelar os dois caminhos do preço, achar a queda e dizer o que pode acontecer amanhã. Agora outro caso: ligar B3 e Ibovespa ao que fazem e decidir se o índice em alta quer dizer que toda ação subiu.
+**Objetivo observável:** Reconhecer a renda fixa pela regra combinada no começo e dar nome aos combinados: prefixada, pós-fixada e híbrida. · **BNCC:** EF03MA27, EF02MA21, EF02MA20 · **Faça você:** Como no vídeo: ligar cada bilhete ao que já está decidido, ao que pode mudar ou aos dois juntos. A novidade é pensar no risco de o combinado não ser cumprido. Agora outro caso: dar o nome certo a três combinados dos adultos e achar o que acompanha a Selic.
 
 A fala vem de `roteiros/curso.json` e não é reescrita aqui. Cada âncora é um trecho exato da fala; o tempo vem do áudio gerado. Texto na cena só em números, letras de loja e rótulos curtos (no mínimo 56 px, até seis palavras); a fala explica.
 
-## Clipe olitef-explorador-fundamentos-a12-p01 · Um pedacinho da empresa
-Duração estimada: 63 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debinha criança · Cenário: sorveteria da Vila e a bifurcação dos dois caminhos
+## Clipe olitef-explorador-fundamentos-a12-p01 · Três bilhetes
+Duração estimada: 67 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debinha criança · Cenário: quadra da Vila e mesa com os três bilhetes
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Lembra da fatia de pizza?” | médio | A pizza da aula anterior aparece por um instante no canto. | Helena `apresentar` | fundo | retomar |
-| 2 | “Imagine que a sorveteria da Vila foi dividida em muitos pedacinhos” | conjunto | A fachada da sorveteria se divide em pedacinhos, como um quebra-cabeça. | Helena sai do quadro | rua | situar |
-| 3 | “Debinha comprou um por dez fichas” | conjunto | Um pedacinho vai para a mão de Debinha, e dez fichas vão para o balcão. | Debinha `comemorar` curto | sorveteria | comprar a parte |
-| 4 | “Agora eu sou dona da sorveteria!” | conjunto | Debinha fala, segurando o pedacinho no alto; a fachada continua dividida em pedacinhos. | Debinha fala, `comemorar` curto | sorveteria | a opinião dela |
-| 5 | “Só que o preço desse pedacinho pode mudar” | comparação | Do pedacinho saem dois caminhos, um para cima e outro para baixo. | sem personagem no quadro | pedacinho | possibilidades |
-| 6 | “Se chega o verão” | comparação | Caminho de cima: sol, fila na sorveteria e doze fichas na mesma escala das dez. | sem personagem no quadro | caminho de baixo | pode subir |
-| 7 | “Se vem o frio” | comparação | Caminho de baixo: casacos e cachecóis, a sorveteria vazia e oito fichas. | sem personagem no quadro | caminho de cima | pode cair |
-| 8 | “Qual dos dois mostra uma queda?” | comparação | Os dois caminhos parados. **Pausa de 3 s.** | Helena volta, `escuta` | tudo | participação: apontar |
-| 9 | “No caminho do frio” | comparação | As oito fichas ficam lado a lado com as dez, por pares; as duas sem par ganham contorno. | Helena `apontar-d` | caminho de cima | conferir |
-| 10 | “E amanhã, sobe ou cai?” | comparação | Um ponto de interrogação no céu; os dois caminhos piscam juntos, com o mesmo destaque. | Helena `pensar` | caminhos | incerteza |
-| 11 | “Agora é a sua vez de comparar os caminhos” | comparação | A bifurcação parada, sem caminho marcado. | Helena `apresentar` e termina em `escuta` | tudo | passar a vez |
+| 1 | “O time da Vila pediu a bola de Debinha emprestada” | conjunto | Quadra da Vila: o time, figurantes, recebe a bola de Debinha. Helena entra pela esquerda. | Helena `apresentar`, expressão `satisfeita`; Debinha `apresentar`, expressão `satisfeita` | quadra | situar |
+| 2 | “Ela abriu três bilhetes” | superior | Vista de cima da mesa: três bilhetes fechados; as mãos de Debinha abrem o primeiro. | Helena sai do quadro | mesa | as opções |
+| 3 | “No primeiro estão desenhadas três fichas” | superior | O primeiro bilhete mostra três fichas. | sem personagem no quadro | outros bilhetes | número decidido |
+| 4 | “como se tivesse um cadeado” | superior | Um cadeado fecha ao lado das três fichas. | Helena `apontar-d`, expressão `atencao` | três fichas | imagem da ideia |
+| 5 | “No segundo bilhete, é uma ficha para cada gol” | superior | O segundo bilhete mostra uma bola no gol, uma seta e uma ficha. | sem gesto novo | primeiro bilhete | número que muda |
+| 6 | “quantas fichas Debinha ganha?” | superior | Dois gols desenhados ao lado do segundo bilhete, com dois lugares vazios de ficha escondidos numa nuvem. **Pausa de 3 s.** | Helena `escuta`, expressão `curiosa` | tudo | participação: prever |
+| 7 | “Duas!” | superior | Uma ficha aparece para cada gol, uma por vez. | Helena `contar-dedos`, expressão `satisfeita`; Debinha `comemorar` | bilhetes | conferir |
+| 8 | “Esse número pode mudar, como um ponteiro” | superior | Um ponteiro oscila ao lado do segundo bilhete. | Helena `pensar`, expressão `atencao` | primeiro bilhete | imagem da ideia |
+| 9 | “duas fichas certas e mais uma por gol” | superior | O terceiro bilhete mostra duas fichas com o cadeado e uma ficha com o ponteiro. | sem gesto novo | dois bilhetes | mistura |
+| 10 | “Os adultos também combinam assim” | médio | Dois adultos, figurantes, apertam as mãos ao lado dos três bilhetes. | Helena `apresentar`, expressão `satisfeita` | bilhetes | ligar à vida |
+| 11 | “o nome é renda fixa” | superior | Um laço junta os três bilhetes, com as palavras renda fixa. | Helena `apontar-d`, expressão `atencao` | bilhetes | nomear |
+| 12 | “O que fica fixo é a regra” | superior | A linha escrita em cada bilhete fica parada, enquanto o ponteiro do segundo oscila. | sem gesto novo | regras dos bilhetes | evitar o engano do nome |
+| 13 | “Essa chance de alguma coisa dar errado se chama risco” | conjunto | O time e Debinha com a bola; o lugar das fichas prometidas fica vazio por um instante, com uma interrogação. | Debinha `pensar`; Helena `apresentar`, expressão `atencao` | bilhetes | nomear o risco |
 
-**Voz da Debinha:** “Agora eu sou dona da sorveteria!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
+**Pausas de participação:** 1, somando 3 s. Nelas ninguém fala e nada se revela antes do fim; Helena fica em escuta, com a boca em repouso.
 
-**Pausas de participação:** 1, somando 3 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
+**Último quadro:** Os três bilhetes abertos, com o cadeado, o ponteiro e os dois juntos, e o time ao fundo com a bola.
 
-**Último quadro:** A bifurcação com o caminho do verão e o do frio com o mesmo destaque e um ponto de interrogação no céu.
+**Acervo usado:** elenco `helena`, `debinha-crianca`; cenário `quadra-bilhetes`; objetos `bola`, `bilhete`, `ficha`, `cadeado`, `ponteiro`, `figurantes-time`, `figurantes-adultos`. O que ainda falta desenhar está no [README](README.md).
 
-**Acervo usado:** elenco `helena`, `debinha-crianca`; cenário `sorveteria`; objetos `meme-pizza`, `fachada-quebra-cabeca`, `ficha`, `bifurcacao`, `sol`, `casacos`, `interrogacao`, `figurantes-fila`. O que ainda falta desenhar está no [README](README.md).
-
-## Clipe olitef-explorador-fundamentos-a12-p02 · A feira e o placar
-Duração estimada: 53 s (pela fala, com 4 s de pausas) · Elenco: Helena · Cenário: feira dos pedacinhos e painel fictício
+## Clipe olitef-explorador-fundamentos-a12-p02 · Prefixada, pós-fixada e híbrida
+Duração estimada: 65 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debinha criança · Cenário: mesa com os cartões, a cesta e a seta
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Onde as pessoas compram e vendem pedacinhos de empresas?” | médio | Pedacinhos de várias lojas da Vila flutuam no quadro ao lado de Helena. | Helena `apresentar`, expressão `curiosa` | fundo | pergunta de entrada |
-| 2 | “Num lugar parecido com uma feira” | conjunto | Uma feira com barracas em que figurantes trocam cartões de pedacinhos; logo depois ela vira um painel de computadores fictício, sem botão de compra. | Helena sai do quadro | feira | analogia |
-| 3 | “No Brasil, a bolsa se chama B3” | conjunto | O cartão B3 aparece sobre a feira, com um contorno tracejado em volta do lugar. | sem personagem no quadro | painel | nomear o lugar |
-| 4 | “E o Ibovespa?” | comparação | O cartão Ibovespa aparece do outro lado. | Helena volta, `apontar-d` | cartão B3 | outro nome |
-| 5 | “como o placar de um time” | médio | Meme vetorial de 2 s: um placar de futebol com o time na frente. | Helena `apresentar` | cartões | analogia |
-| 6 | “não conta o que cada jogador fez” | comparação | Os jogadores ficam lado a lado, de costas, sem mostrar quem jogou bem. | Helena `pensar` | placar | limite do índice |
-| 7 | “Hoje o jornal da Vila disse que o Ibovespa subiu” | comparação | O placar do Ibovespa ganha uma seta para cima. | sem gesto novo | jogadores | nova situação |
-| 8 | “dá para dizer que todas as ações do grupo subiram?” | comparação | As ações do grupo cobertas por cartões virados. **Pausa de 4 s.** | Helena `escuta` | tudo | passar a vez |
+| 1 | “Na renda fixa, a regra é combinada no começo” | médio | Os três bilhetes da parte anterior, pequenos, ao lado de Helena. | Helena `apresentar`, expressão `satisfeita` | fundo | retomar a parte 1 |
+| 2 | “O do cadeado, com o número já decidido” | superior | O bilhete das três fichas vem para o meio, com o cadeado fechado. | Helena sai do quadro; Debinha põe o bilhete no meio da mesa | outros bilhetes | o primeiro nome |
+| 3 | “Pré quer dizer antes” | superior | Uma linha do tempo curta: o cadeado fecha antes do jogo. A palavra prefixada fica embaixo. | Helena `apontar-e`, expressão `atencao` | bilhete | explicar o nome |
+| 4 | “Pós quer dizer depois” | superior | Na mesma linha do tempo, o ponteiro só para depois do jogo. A palavra pós-fixada fica embaixo. | Helena `apontar-d`, expressão `atencao` | bilhete do cadeado | o segundo nome |
+| 5 | “como um suco de duas frutas” | médio | Meme vetorial de 2 s: duas frutas caem no mesmo copo; o bilhete com o cadeado e o ponteiro aparece ao lado, com a palavra híbrida. | Helena `apresentar`, expressão `descoberta` | bilhetes | o terceiro nome |
+| 6 | “Agora olhe este bilhete” | superior | Um bilhete novo mostra três fichas e três jogos com resultados diferentes. | sem personagem no quadro | os três nomes | novo caso |
+| 7 | “Qual é o nome dele?” | superior | O bilhete novo no meio e os três nomes embaixo, sem destaque. **Pausa de 3 s.** | Helena `escuta`, expressão `curiosa`; Debinha `pensar` | tudo | participação: escolher o nome |
+| 8 | “Prefixada!” | superior | O bilhete vai para perto do cadeado, que fecha. | Helena `apontar-e`, expressão `satisfeita`; Debinha `comemorar` | outros nomes | conferir |
+| 9 | “Ele acompanha números do jornal” | comparação | O ponteiro sai do gol e se liga ao maestro da Selic e à cesta do IPCA. | Helena `apontar-d`, expressão `atencao` | cadeado | ligar à vida |
+| 10 | “Agora é a sua vez!” | superior | Os três bilhetes embaralhados e três espaços vazios: o cadeado, o ponteiro e os dois juntos. | Helena `apresentar`, expressão `satisfeita`, olhando para a câmera | tudo | passar a vez |
 
-**Pausas de participação:** 1, somando 4 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
+**Pausas de participação:** 1, somando 3 s. Nelas ninguém fala e nada se revela antes do fim; Helena fica em escuta, com a boca em repouso.
 
-**Último quadro:** O placar do Ibovespa com a seta para cima e as ações do grupo cobertas por cartões virados.
+**Último quadro:** Três bilhetes embaralhados e três espaços vazios: o cadeado, o ponteiro e os dois juntos.
 
-**Acervo usado:** elenco `helena`; cenário `feira-bolsa`; objetos `pedacinhos-lojas`, `feira-pedacinhos`, `painel-ficticio`, `cartao-b3`, `cartao-ibovespa`, `contorno-tracejado`, `meme-placar`, `jogadores`, `cartoes-virados`. O que ainda falta desenhar está no [README](README.md).
+**Acervo usado:** elenco `helena`, `debinha-crianca`; cenário `mesa-cartoes`; objetos `bilhete`, `cadeado`, `ponteiro`, `ficha`, `meme-suco-misto`, `cesta-ipca`, `meme-maestro`. O que ainda falta desenhar está no [README](README.md).

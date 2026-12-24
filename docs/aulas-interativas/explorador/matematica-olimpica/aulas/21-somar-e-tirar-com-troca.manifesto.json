@@ -1,0 +1,228 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-explorador",
+  "lessonSlug": "matematica-olimpica-explorador-21-somar-e-tirar-com-troca",
+  "title": "Somar e tirar com troca",
+  "blocks": [
+    {
+      "key": "video-21-ideia",
+      "plannedVideo": "Título: Dez unidades viram uma dezena\n\nFala integral e direção visual no roteiro 21-somar-e-tirar-com-troca.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-21-aplicar",
+      "plannedVideo": "Título: Abrir uma dezena para poder tirar\n\nFala integral e direção visual no roteiro 21-somar-e-tirar-com-troca.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: dez unidades viram uma dezena.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "38 mais 25. Há 13 unidades juntas. Troque 10 delas por 1 dezena.",
+                "hints": [
+                  "Toque em Trocar 10, embaixo das unidades.",
+                  "Agora leia as dezenas e as unidades da conta."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_ano",
+                  "quadro": {
+                    "tipo": "blocos",
+                    "inicio": [0, 0, 5, 13],
+                    "alvo": 63,
+                    "casas": 2,
+                    "conta": {
+                      "a": 38,
+                      "b": 25,
+                      "op": "+"
+                    }
+                  },
+                  "depois": "Quanto é 38 mais 25?",
+                  "cartas": ["53", "63", "513"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_ano",
+                  "resposta": 1,
+                  "porques": [
+                    "Faltou contar a dezena que veio da troca.",
+                    "",
+                    "13 unidades não cabem numa casa só. Troque 10."
+                  ],
+                  "explanation": "Isso! 8 mais 5 dá 13: fica o 3 e vai 1 dezena. 38 mais 25 são 63."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: a conta de mais confere a conta de menos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "De 52, tire 27. Abra 1 dezena para poder tirar 7 unidades.",
+                "hints": [
+                  "Toque em Abrir 1 nas dezenas. Depois tire 7 unidades e 2 dezenas.",
+                  "Para conferir, junte de novo o que ficou e o que saiu."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_ano",
+                  "quadro": {
+                    "tipo": "blocos",
+                    "inicio": [0, 0, 5, 2],
+                    "alvo": 25,
+                    "casas": 2,
+                    "conta": {
+                      "a": 52,
+                      "b": 27,
+                      "op": "-"
+                    }
+                  },
+                  "depois": "Que conta mostra que o resultado está certo?",
+                  "cartas": ["25 + 27 = 52", "52 + 27 = 79", "25 + 52 = 77"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_ano",
+                  "resposta": 0,
+                  "porques": [
+                    "",
+                    "Essa soma o que saiu com o total do começo.",
+                    "Junte o que ficou com o que saiu."
+                  ],
+                  "explanation": "Isso! Ficaram 25. E 25 mais 27 volta para 52: a conta está certa."
+                }
+              }
+            },
+            {
+              "key": "crie-o-seu",
+              "title": "Agora crie o seu",
+              "rever": "No vídeo: você também pode inventar um problema para a conta.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Invente um problema de compra para a conta 45 menos 18.",
+                "hints": [
+                  "O número maior vem primeiro: é o dinheiro que a pessoa tinha.",
+                  "Quem compra gasta, e o dinheiro diminui."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_ano",
+                  "quadro": {
+                    "tipo": "problema",
+                    "partes": [
+                      {
+                        "opcoes": ["A Debinha", "O Dedé", "A Lia"]
+                      },
+                      {
+                        "texto": "tinha"
+                      },
+                      {
+                        "opcoes": ["18 reais", "45 reais"]
+                      },
+                      {
+                        "texto": "."
+                      },
+                      {
+                        "opcoes": ["Vendeu", "Comprou"]
+                      },
+                      {
+                        "opcoes": ["um livro", "uma bola", "um boné"]
+                      },
+                      {
+                        "texto": "por"
+                      },
+                      {
+                        "opcoes": ["18 reais", "45 reais"]
+                      },
+                      {
+                        "texto": "."
+                      },
+                      {
+                        "opcoes": ["Com quanto ficou?", "Quanto tinha no começo?"]
+                      }
+                    ]
+                  },
+                  "depois": "Qual é a resposta do seu problema?",
+                  "cartas": ["27 reais", "33 reais", "63 reais"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_ano",
+                  "porItem": [
+                    "",
+                    "Com 18 reais, não dá para tirar 45.",
+                    "Quem vende recebe dinheiro. A conta é de menos.",
+                    "",
+                    "O preço é o número que vem depois do menos.",
+                    "Isso a história já diz. Pergunte com quanto a pessoa ficou."
+                  ],
+                  "aceita": [[0, 1, 2], [1], [1], [0, 1, 2], [0], [0]],
+                  "resposta": 0,
+                  "porques": [
+                    "",
+                    "Nas unidades, abra 1 dezena: 15 menos 8 dá 7.",
+                    "Isso é juntar. Quem compra gasta uma parte."
+                  ],
+                  "explanation": "Isso! O problema é seu, e a conta 45 menos 18 resolve: 27 reais."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Dez unidades viram uma dezena",
+      "objective": "Somar e tirar com troca na conta armada e conferir uma conta com a outra.",
+      "intent": "explanation",
+      "blockKeys": ["video-21-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-21-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Abrir uma dezena para poder tirar",
+      "objective": "Somar e tirar com troca na conta armada e conferir uma conta com a outra.",
+      "intent": "explanation",
+      "blockKeys": ["video-21-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-21-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Somar e tirar com troca na conta armada e conferir uma conta com a outra.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

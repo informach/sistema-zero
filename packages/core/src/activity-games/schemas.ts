@@ -25,6 +25,8 @@ import {
 } from './avancado-geometria'
 import { cenaDecisao } from './cenas-decisoes'
 import {
+  ANO_FIGURAS,
+  type AnoFigura,
   card,
   cardSolution,
   EXPLORADOR_ARROWS,
@@ -97,6 +99,8 @@ export type ExploradorArrow = (typeof EXPLORADOR_ARROWS)[number]
 export type ExploradorBootDirection = (typeof EXPLORADOR_BOOT_DIRECTIONS)[number]
 
 export {
+  ANO_FIGURAS,
+  type AnoFigura,
   EXPLORADOR_ARROWS,
   EXPLORADOR_BOOT_DIRECTIONS,
   EXPLORADOR_MECHANIC_LABELS,
@@ -2431,6 +2435,7 @@ function faiscaCardOptionsIssue(config: z.infer<typeof faiscaGameConfigUnion>): 
       option.kind === 'forma' ||
       option.kind === 'seta' ||
       option.kind === 'caixa' ||
+      option.kind === 'texto' ||
       option.kind === 'bota'
     )
       return 'Formas, setas, caixas e botas só nos jogos do Explorador.'

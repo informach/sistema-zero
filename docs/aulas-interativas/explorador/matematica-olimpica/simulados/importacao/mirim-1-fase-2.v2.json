@@ -60,7 +60,7 @@
           },
           {
             "key": "questao-03",
-            "statement": "Questão 3: Menos cubos para uma vista.",
+            "statement": "Questão 3: As figuras de 4 lados.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -84,7 +84,7 @@
           },
           {
             "key": "questao-06",
-            "statement": "Questão 6: O robô na malha.",
+            "statement": "Questão 6: A metade e a terça parte.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -92,7 +92,7 @@
           },
           {
             "key": "questao-07",
-            "statement": "Questão 7: Árvore de escolhas.",
+            "statement": "Questão 7: Um número por três pistas.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -140,7 +140,7 @@
           },
           {
             "key": "questao-13",
-            "statement": "Questão 13: Pior caso com duas cores.",
+            "statement": "Questão 13: Litros e mililitros.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -377,30 +377,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Estas são a vista de frente e a vista de lado de uma construção de cubos. Qual é o menor número de cubos que ela pode ter?",
+                    "prompt": "Quantas destas figuras têm 4 lados?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "a",
-                          "label": "3"
+                          "label": "4"
                         },
                         {
                           "id": "b",
-                          "label": "6"
-                        },
-                        {
-                          "id": "c",
-                          "label": "5"
-                        },
-                        {
-                          "id": "d",
                           "label": "2"
                         },
                         {
+                          "id": "c",
+                          "label": "3"
+                        },
+                        {
+                          "id": "d",
+                          "label": "5"
+                        },
+                        {
                           "id": "e",
-                          "label": "4"
+                          "label": "7"
                         },
                         {
                           "id": "blank",
@@ -412,27 +412,34 @@
                       "answerId": "a",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "b": "Somou os quadrados das duas vistas. A mesma torre aparece nas duas.",
-                        "c": "Com 5 dá certo, mas dá com menos.",
-                        "d": "Com uma torre só, a vista de frente teria uma coluna só.",
-                        "e": "Com 4 dá certo, mas dá com menos."
+                        "b": "Contou só o quadrado e o retângulo. Figura inclinada também pode ter 4 lados.",
+                        "c": "Faltou uma. Passe o dedo em cada lado e conte.",
+                        "d": "Uma delas tem 5 lados: é o pentágono.",
+                        "e": "7 são todas as figuras. O círculo nem tem lado reto."
                       },
-                      "explanation": "Uma torre de 2 cubos no canto aparece nas duas vistas. Uma torre de 1 na outra ponta completa as duas. São 3 cubos."
+                      "explanation": "Têm 4 lados o retângulo, o trapézio, o paralelogramo e o quadrado. São 4 figuras."
                     },
                     "figure": {
                       "kind": "explorador",
-                      "title": "As vistas de frente e de lado",
-                      "description": "Duas vistas de uma construção de cubos. De frente: uma coluna de 2 cubos e, ao lado, uma de 1 cubo. De lado: também uma coluna de 2 cubos e uma de 1.",
-                      "desenho": "vistas-frente-lado",
+                      "title": "As figuras do mural",
+                      "description": "Sete figuras: retângulo, triângulo, trapézio, círculo, paralelogramo, quadrado e pentágono.",
+                      "desenho": "ano-figuras-planas",
                       "valores": {
-                        "frente": [2, 1],
-                        "lado": [2, 1]
+                        "figuras": [
+                          "retangulo",
+                          "triangulo",
+                          "trapezio",
+                          "circulo",
+                          "paralelogramo",
+                          "quadrado",
+                          "pentagono"
+                        ]
                       }
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "explorador-aula-03",
+                  "skillKey": "explorador-aula-26",
                   "problemFamilyKey": "simulado-explorador:mirim-1-fase-2",
                   "purpose": "assessment",
                   "domain": "common",
@@ -596,50 +603,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O robô olha para baixo. Ele anda 2 casas, vira à direita dele e anda mais 2 casas. Em que figura ele para?",
+                    "prompt": "Havia 18 uvas. Caio comeu a metade. Depois, Ana comeu a terça parte das que sobraram. Quantas uvas ficaram?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "a",
-                          "label": "estrela",
-                          "visual": {
-                            "kind": "forma",
-                            "shape": "estrela"
-                          }
+                          "label": "6"
                         },
                         {
                           "id": "b",
-                          "label": "lua",
-                          "visual": {
-                            "kind": "forma",
-                            "shape": "lua"
-                          }
+                          "label": "3"
                         },
                         {
                           "id": "c",
-                          "label": "sol",
-                          "visual": {
-                            "kind": "forma",
-                            "shape": "sol"
-                          }
+                          "label": "9"
                         },
                         {
                           "id": "d",
-                          "label": "coração",
-                          "visual": {
-                            "kind": "forma",
-                            "shape": "coracao"
-                          }
+                          "label": "15"
                         },
                         {
                           "id": "e",
-                          "label": "nuvem",
-                          "visual": {
-                            "kind": "forma",
-                            "shape": "nuvem"
-                          }
+                          "label": "12"
                         },
                         {
                           "id": "blank",
@@ -651,32 +638,27 @@
                       "answerId": "a",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "b": "Virou para a direita de quem olha a tela. Olhando para baixo, a direita do robô é o outro lado.",
-                        "c": "Parou na esquina da virada. Faltou andar mais 2.",
-                        "d": "Contou a casa onde o robô estava como um passo.",
-                        "e": "Depois de virar, andou só 1 casa. Eram 2."
+                        "b": "3 é o que a Ana comeu.",
+                        "c": "9 é o que sobrou depois do Caio. Falta tirar as da Ana.",
+                        "d": "Tirou só as 3 da Ana. O Caio também comeu.",
+                        "e": "Tirou a terça parte das 18 e esqueceu a metade do Caio."
                       },
-                      "explanation": "Olhando para baixo, a direita do robô fica do lado esquerdo da tela. Ele desce 2 casas, vira para esse lado e anda 2: para na estrela."
+                      "explanation": "A metade de 18 é 9: sobraram 9. A terça parte de 9 é 3: 9 menos 3 são 6."
                     },
                     "figure": {
                       "kind": "explorador",
-                      "title": "O robô na malha",
-                      "description": "Uma malha de 5 colunas e 3 linhas. O robô está na linha de cima, na coluna do meio, olhando para baixo. Na linha de baixo há, da esquerda para a direita: estrela, nuvem, sol e, na última coluna, lua. Na linha do meio, um coração na segunda coluna. Ao lado, as ordens: anda 2, vira à direita, anda 2.",
-                      "desenho": "robo-malha",
+                      "title": "As uvas do começo",
+                      "description": "Dezoito uvas em três fileiras de seis.",
+                      "desenho": "ano-uvas",
                       "valores": {
-                        "colunas": 5,
-                        "linhas": 3,
-                        "robo": [2, 0],
-                        "olha": "baixo",
-                        "formas": ["estrela", "lua", "sol", "coracao", "nuvem"],
-                        "casas": [[0, 2], [4, 2], [2, 2], [1, 1], [1, 2]],
-                        "comandos": ["anda 2", "vira à direita", "anda 2"]
+                        "total": 18,
+                        "porFileira": 6
                       }
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "explorador-aula-06",
+                  "skillKey": "explorador-aula-24",
                   "problemFamilyKey": "simulado-explorador:mirim-1-fase-2",
                   "purpose": "assessment",
                   "domain": "common",
@@ -693,30 +675,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A Bia monta o lanche com um suco, um pão e uma fruta. Há 2 sucos, 3 pães e 2 frutas. Quantos lanches diferentes ela pode montar?",
+                    "prompt": "O número é ímpar. Ele fica entre 20 e 30. A soma dos algarismos dele é 9. Que número é esse?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "a",
-                          "label": "7"
+                          "label": "18"
                         },
                         {
                           "id": "b",
-                          "label": "6"
+                          "label": "29"
                         },
                         {
                           "id": "c",
-                          "label": "4"
+                          "label": "36"
                         },
                         {
                           "id": "d",
-                          "label": "12"
+                          "label": "27"
                         },
                         {
                           "id": "e",
-                          "label": "3"
+                          "label": "25"
                         },
                         {
                           "id": "blank",
@@ -728,28 +710,26 @@
                       "answerId": "d",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "a": "Somou 2, 3 e 2. Cada escolha se junta com todas as outras.",
-                        "b": "Esqueceu a fruta: são 6 lanches sem ela.",
-                        "c": "Esqueceu o pão: 2 sucos com 2 frutas dão 4.",
-                        "e": "3 são só os pães."
+                        "a": "1 + 8 = 9, mas 18 é par e fica antes do 20.",
+                        "b": "29 é ímpar, mas 2 + 9 = 11.",
+                        "c": "3 + 6 = 9, mas 36 é par e passa do 30.",
+                        "e": "25 é ímpar, mas 2 + 5 = 7."
                       },
-                      "explanation": "Cada suco vai com 3 pães: 6 jeitos. Cada um desses vai com 2 frutas: 6 + 6 = 12 lanches."
+                      "explanation": "Os ímpares entre 20 e 30 são 21, 23, 25, 27 e 29. Só o 27 tem soma 9: 2 + 7 = 9."
                     },
                     "figure": {
                       "kind": "explorador",
-                      "title": "A árvore do lanche",
-                      "description": "O começo de uma árvore de escolhas: 2 sucos; o suco 1 se abre em 3 pães; o pão 1 se abre em 2 frutas. Os outros galhos ficam com reticências.",
-                      "desenho": "arvore-escolhas",
+                      "title": "As três pistas",
+                      "description": "Três cartões de pista. 1: é ímpar. 2: fica entre 20 e 30. 3: a soma dos algarismos é 9.",
+                      "desenho": "ano-pistas",
                       "valores": {
-                        "niveis": [2, 3, 2],
-                        "nomes": ["suco", "pão", "fruta"],
-                        "rotulos": ["2 sucos", "3 pães", "2 frutas"]
+                        "pistas": ["é ímpar", "fica entre 20 e 30", "a soma dos algarismos é 9"]
                       }
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "explorador-aula-07",
+                  "skillKey": "explorador-aula-32",
                   "problemFamilyKey": "simulado-explorador:mirim-1-fase-2",
                   "purpose": "assessment",
                   "domain": "common",
@@ -1129,22 +1109,22 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na gaveta há 3 meias vermelhas e 6 azuis. Sem olhar, quantas você precisa tirar para ter certeza de pegar 2 vermelhas?",
+                    "prompt": "A jarra tem 2 litros de suco. Cada copo leva 250 mililitros. Quantos copos cheios dá para servir?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "a",
-                          "label": "2"
+                          "label": "4"
                         },
                         {
                           "id": "b",
-                          "label": "3"
+                          "label": "2"
                         },
                         {
                           "id": "c",
-                          "label": "9"
+                          "label": "6"
                         },
                         {
                           "id": "d",
@@ -1152,7 +1132,7 @@
                         },
                         {
                           "id": "e",
-                          "label": "7"
+                          "label": "10"
                         },
                         {
                           "id": "blank",
@@ -1164,38 +1144,27 @@
                       "answerId": "d",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "a": "Com 2, podem sair duas azuis.",
-                        "b": "Com 3, garante duas da mesma cor, não duas vermelhas.",
-                        "c": "Com 9 dá certo, mas dá com menos.",
-                        "e": "Com 7, podem sair as 6 azuis e só 1 vermelha."
+                        "a": "4 copos gastam só 1 litro. São 2 litros.",
+                        "b": "2 são os litros, não os copos.",
+                        "c": "6 copos gastam 1 litro e meio. Ainda sobra suco.",
+                        "e": "10 copos pedem mais que 2 litros."
                       },
-                      "explanation": "No pior caso, saem as 6 azuis primeiro. Depois só há vermelhas: mais 2. 6 + 2 = 8."
+                      "explanation": "1 litro são 1000 mililitros. Dá para 4 copos: 250 + 250 + 250 + 250 = 1000. Com 2 litros são 8 copos."
                     },
                     "figure": {
                       "kind": "explorador",
-                      "title": "A gaveta de meias",
-                      "description": "Uma gaveta com 3 meias vermelhas e 6 meias azuis misturadas.",
-                      "desenho": "meias",
+                      "title": "A jarra e o copo",
+                      "description": "Uma jarra com a etiqueta 2 L e um copo com a etiqueta 250 mL.",
+                      "desenho": "ano-jarra",
                       "valores": {
-                        "cores": [
-                          "azul",
-                          "vermelha",
-                          "azul",
-                          "azul",
-                          "azul",
-                          "vermelha",
-                          "azul",
-                          "vermelha",
-                          "azul"
-                        ],
-                        "quantas": 9,
-                        "legenda": "3 vermelhas e 6 azuis"
+                        "litros": 2,
+                        "copo": 250
                       }
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "explorador-aula-13",
+                  "skillKey": "explorador-aula-29",
                   "problemFamilyKey": "simulado-explorador:mirim-1-fase-2",
                   "purpose": "assessment",
                   "domain": "common",
@@ -1391,20 +1360,20 @@
           "sourceKind": "assessment-bank",
           "skillKeys": [
             "explorador-aula-02",
-            "explorador-aula-03",
             "explorador-aula-04",
             "explorador-aula-05",
-            "explorador-aula-06",
-            "explorador-aula-07",
             "explorador-aula-08",
             "explorador-aula-09",
             "explorador-aula-10",
             "explorador-aula-11",
             "explorador-aula-12",
-            "explorador-aula-13",
             "explorador-aula-14",
             "explorador-aula-17",
-            "explorador-aula-18"
+            "explorador-aula-18",
+            "explorador-aula-24",
+            "explorador-aula-26",
+            "explorador-aula-29",
+            "explorador-aula-32"
           ],
           "prerequisiteKeys": [],
           "trackKeys": [],

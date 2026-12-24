@@ -1,39 +1,39 @@
-# Poupar com uma finalidade
+# Parcelas e preços que mudam
 
 Fonte de produção. Depois dos dois vídeos, a criança participa da seção Faça você.
 
-## Parte 1. De onde veio o aumento?
+## Parte 1. Parcelas são um compromisso
 
-**Objetivo:** Mostrar que o dinheiro guardado só aumenta com depósito ou com rendimento e que o cofrinho não cria fichas.
+**Objetivo:** Juntar as parcelas, comparar o total com o preço para pagar hoje e reconhecer que parcelar é um compromisso com datas.
 
 **Clipe:** `olitef-explorador-fundamentos-a08-p01`
 
-**Na tela:** No "Debinha abre o cofrinho e encontra três fichas", o cofrinho aberto na mesa com três fichas; Debinha segura duas na mão. No "coloca lá dentro", as duas fichas entram pela fenda, com origem e chegada à vista, e a tampa fecha. No "Agora feche os olhos por um instante", a tela escurece devagar. No "quantas fichas você espera encontrar?", pausa de três segundos com o cofrinho fechado. No "Cinco!", a tampa abre e as fichas acendem uma por número, as três de antes num grupo e as duas novas noutro. No "O cofrinho não fabrica fichas", meme vetorial de dois segundos: o cofrinho com chapéu de mágico e um X por cima. No "Num banco, às vezes o dinheiro guardado ganha um pouquinho a mais", um extrato desenhado com três linhas: o que tinha, depósito e rendimento. No "No cofrinho de Debinha não tem rendimento", a linha do rendimento fica vazia. No "de onde vai vir esse aumento?", pausa final de três segundos com uma ficha na mão de Debinha, ainda fora do cofrinho.
+**Na tela:** No "Debinha quer uma bicicleta de brinquedo", loja de brinquedos: Debinha diante da bicicleta. Helena entra pela esquerda. No "ela custa seis fichas para pagar hoje", seis fichas em fila ao lado da etiqueta. No "três parcelas de três fichas", faixa de calendário com três semanas, cada uma com três lugares de ficha vazios. No "Três fichas por semana é pouquinho!", Debinha fala, apontando a faixa do calendário; os lugares das três semanas continuam vazios. No "quantas fichas vão sair até o fim?", tudo parado. Pausa de 3 s. No "Vamos juntar as parcelas no calendário", cada semana se enche com três fichas quando é falada; um total corre embaixo: 3, 6, 9. No "saem mais fichas do que pagando hoje", as seis fichas de hoje e as nove das parcelas lado a lado, na mesma escala. No "Debinha leva a bicicleta hoje", Debinha sai com a bicicleta; as duas semanas seguintes do calendário continuam com os lugares marcados. No "Parcela é um compromisso", as semanas do calendário ganham um laço que as liga à loja.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Debinha abre o cofrinho e encontra três fichas. Ela traz mais duas na mão e coloca lá dentro. Agora feche os olhos por um instante. Quando ela abrir o cofrinho de novo, quantas fichas você espera encontrar?
+[upbeat, welcoming voice] Debinha quer uma bicicleta de brinquedo. Na loja, ela custa seis fichas para pagar hoje, de uma vez. Mas tem outro jeito: três parcelas de três fichas, uma por semana. Três fichas por semana é pouquinho! Mas quantas fichas vão sair até o fim?
 
-[pleased, lively voice] Cinco! E de onde veio o aumento? Das duas fichas que Debinha colocou. O cofrinho não fabrica fichas, ele só guarda. Guardar uma parte para usar depois é poupar, e o dinheiro que a gente coloca para guardar se chama depósito.
+[confident, clear, unhurried voice] Vamos juntar as parcelas no calendário. Conte comigo: primeira semana, três. Segunda semana, mais três, seis. Terceira semana, mais três, nove. Pagando aos poucos, saem mais fichas do que pagando hoje.
 
-[thoughtful] Num banco, às vezes o dinheiro guardado ganha um pouquinho a mais com o tempo, e esse ganho se chama rendimento. Ele aparece separado, numa linha só dele. No cofrinho de Debinha não tem rendimento. Então, se amanhã ela colocar mais uma ficha, de onde vai vir esse aumento?
+[thoughtful] E tem mais uma coisa: Debinha leva a bicicleta hoje, mas as próximas semanas já têm fichas combinadas para a loja. Parcela é um compromisso. Por isso, antes de parcelar, vale olhar quanto vai sair ao todo.
 ```
 
-## Parte 2. Dá para usar a tempo?
+## Parte 2. O mesmo dinheiro compra a mesma coisa?
 
-**Objetivo:** Escolher onde guardar pelo dia em que o dinheiro vai ser usado e conhecer a palavra liquidez.
+**Objetivo:** Ver que, quando o preço sobe, o mesmo dinheiro perde poder de compra e conhecer a palavra inflação.
 
 **Clipe:** `olitef-explorador-fundamentos-a08-p02`
 
-**Na tela:** No "Dedé vai precisar de fichas amanhã", Dedé com o bilhete do passeio, desenhado com um ônibus. No "Oba, amanhã tem passeio!", o Dedé fala e mostra o bilhete. No "Ele guardou fichas em duas caixas", duas caixas iguais: a A com a tampa aberta e a letra A, a B com cadeado e a letra B. No "hoje ainda é dia um", uma faixa de calendário com hoje, amanhã e dia cinco; hoje destacado. No "qual caixa ajuda Dedé?", o destaque passa para amanhã; pausa de três segundos com as duas caixas paradas. No "A caixa A, porque ela já abre", Dedé tira fichas da caixa A. No "As fichas da caixa B existem, mas ainda estão presas", as fichas aparecem por uma janelinha da caixa B, com o cadeado fechado. No "tem um nome: liquidez", a palavra liquidez aparece junto da caixa A. No "imagine que o passeio foi adiado para o dia cinco", o bilhete do passeio desliza no calendário até o dia cinco. No "quais caixas servem?", pausa final de quatro segundos com o calendário no dia cinco e o cadeado ainda fechado.
+**Na tela:** No "Parcelas pequenas também somam", o calendário das três parcelas aparece pequeno ao lado de Helena. No "Dedé foi à feira com dez fichas", feira de rua: Dedé na barraca de frutas com dez fichas na mão; as maçãs com a etiqueta 2; a feirante, figurante, atrás da barraca. Helena entra pela esquerda. No "ele separa um par de fichas", as fichas se juntam em pares e cada par puxa uma maçã para a sacola, um par por número falado. No "Couberam cinco maçãs na sacola", a sacola com cinco maçãs vai para o canto esquerdo, numa moldura de foto. No "Meses depois", as folhas do calendário viram; a mesma barraca, agora com a etiqueta 5. No "Mesmas dez fichas, mesmas cinco maçãs!", o Zappy pousa no toldo da barraca, longe da etiqueta, e fala; a etiqueta 5 continua à vista. No "Com dez fichas, quantas maçãs ele leva?", as dez fichas em fila e a etiqueta 5; a foto da sacola de antes no canto. Pausa de 4 s. No "Só duas!", as dez fichas formam dois grupos de cinco e cada grupo puxa uma maçã; a sacola de hoje fica ao lado da foto. No "O dinheiro é o mesmo, mas comprou menos", as duas sacolas lado a lado, na mesma escala. No "ele perdeu poder de compra", as palavras poder de compra ficam entre as duas sacolas, com uma seta da sacola cheia para a menor. No "isso tem um nome: inflação", o quadro abre para a feira inteira, com várias barracas e etiquetas sem destaque. No "Agora é a sua vez!", a barraca volta ao começo, com a etiqueta 2 e a seta de avançar para hoje.
 
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] Dedé vai precisar de fichas amanhã, para pagar o passeio. Oba, amanhã tem passeio! Ele guardou fichas em duas caixas. A caixa A abre a qualquer hora. A caixa B tem um cadeado que só abre no dia cinco, e hoje ainda é dia um.
+[upbeat, welcoming voice] Parcelas pequenas também somam. E o preço das coisas pode mudar com o tempo. Dedé foi à feira com dez fichas para comprar maçãs. Cada maçã custava duas fichas. Então, para cada maçã, ele separa um par de fichas: um par, dois, três, quatro, cinco pares. Couberam cinco maçãs na sacola.
 
-[curious] Então, amanhã, qual caixa ajuda Dedé? A caixa A, porque ela já abre. As fichas da caixa B existem, mas ainda estão presas. Conseguir usar o dinheiro na hora em que precisa, sem perder valor, tem um nome: liquidez. A caixa A tem mais liquidez.
+[curious] Meses depois, Dedé voltou com as mesmas dez fichas. Mesmas dez fichas, mesmas cinco maçãs! Olha a etiqueta, Zappy: agora cada maçã custa cinco. Com dez fichas, quantas maçãs ele leva? Só duas! O dinheiro é o mesmo, mas comprou menos: ele perdeu poder de compra.
 
-[thoughtful] Agora mude uma coisa: imagine que o passeio foi adiado para o dia cinco. Se Dedé puder esperar até lá, quais caixas servem?
+[upbeat, encouraging voice] Quando muitos preços sobem ao mesmo tempo, isso tem um nome: inflação. Agora é a sua vez! Compare a feira de antes com a de hoje e veja quando as dez fichas compravam mais.
 ```

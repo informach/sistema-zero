@@ -2,15 +2,15 @@
   "version": 5,
   "courseSlug": "educacao-financeira-explorador",
   "lessonSlug": "educacao-financeira-explorador-aula-7",
-  "title": "Notícias da economia",
+  "title": "O tempo e os juros",
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Quem decide a Selic?\n\nReconhecer a Selic como um número de referência dos juros, decidido pelo Copom, e diferente do preço de cada produto.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a07-p01"
+      "plannedVideo": "Título: O juro e a taxa\n\nAcompanhar um empréstimo com uma ficha de juro por rodada, separar o emprestado do acrescentado e conhecer a taxa como a regra do juro.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a07-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: O que a Vila produziu\n\nSeparar o que foi produzido hoje do que já existia, conhecer o PIB como a soma do que se produz e perceber que ele não mostra como vive cada família.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a07-p02"
+      "plannedVideo": "Título: Juros simples e juros compostos\n\nComparar o juro simples, que soma sempre o mesmo, com o juro composto, que conta também o que já entrou.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a07-p02"
     },
     {
       "key": "faca-voce",
@@ -26,89 +26,94 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Na notícia do jornal da Vila, o ponteiro da Selic andou. Depois, olhamos o pão. Avance uma coluna por vez.",
+              "rever": "As dez do começo ficaram paradas, e as fichas de juro chegaram ao lado. Avance uma coluna por vez.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra a notícia e veja o que mudou.",
+                "prompt": "Avance as rodadas e conte só o juro.",
                 "hints": [
-                  "Verifique qual linha mudou de número.",
-                  "Leia de novo a notícia no alto."
+                  "Compare o valor a devolver com as dez iniciais.",
+                  "Veja quanto o total cresce a cada rodada."
                 ],
                 "config": {
                   "mechanic": "aula_exp_financas",
                   "cena": 13,
-                  "depois": "Quem decidiu a nova meta da Selic?",
+                  "depois": "Se passar mais uma rodada com a mesma regra, quanto Dedé devolve?",
                   "leituras": [
-                    "Notícia inventada. O Copom decide a meta da Selic, uma referência de juros. O que subiu neste exemplo? Só o pão ou Só a meta ou Os dois.",
-                    "O Copom ou A padaria."
+                    "Empréstimo de 10 fichas. A taxa é de 10% por rodada: 1 ficha de juro. Quanto foi acrescentado em duas rodadas? 12 fichas ou 2 fichas ou 1 ficha.",
+                    "12 ou 14 ou 13."
                   ],
-                  "figura": "dial",
-                  "consulta": "Notícia inventada. O Copom decide a meta da Selic, uma referência de juros.",
+                  "figura": "calendar",
+                  "consulta": "Empréstimo de 10 fichas. A taxa é de 10% por rodada: 1 ficha de juro.",
                   "painel": {
                     "tipo": "quadro",
-                    "colunas": ["Antes", "Depois"],
-                    "linhas": [
-                      ["Meta ao ano", "10%", "12%"],
-                      ["Preço do pão", "2 reais", "2 reais"]
-                    ],
-                    "pergunta": "O que subiu neste exemplo?",
-                    "opcoes": ["Só o pão", "Só a meta", "Os dois"],
+                    "colunas": ["Início", "1ª", "2ª"],
+                    "linhas": [["Empréstimo", "10", "10", "10"], ["A devolver", "10", "11", "12"]],
+                    "pergunta": "Quanto foi acrescentado em duas rodadas?",
+                    "opcoes": ["12 fichas", "2 fichas", "1 ficha"],
                     "narracao": [
-                      "Notícia inventada. O Copom decide a meta da Selic, uma referência de juros. Antes. Meta ao ano, 10%. Preço do pão, 2 reais.",
-                      "Depois. Meta ao ano, 12%. Preço do pão, 2 reais. O que subiu neste exemplo? Só o pão ou Só a meta ou Os dois."
+                      "Empréstimo de 10 fichas. A taxa é de 10% por rodada: 1 ficha de juro. Início. Empréstimo, 10. A devolver, 10.",
+                      "1ª. Empréstimo, 10. A devolver, 11.",
+                      "2ª. Empréstimo, 10. A devolver, 12. Quanto foi acrescentado em duas rodadas? 12 fichas ou 2 fichas ou 1 ficha."
                     ]
                   },
-                  "respostas": ["O Copom", "A padaria"]
+                  "respostas": ["12", "14", "13"]
                 },
                 "solution": {
                   "mechanic": "aula_exp_financas",
                   "cena": 13,
                   "inicio": [1],
-                  "fim": 0,
-                  "ajuste": "Compare antes e depois em cada linha.",
-                  "tente": "A padaria escolhe o preço do pão. Procure quem decide a meta.",
-                  "explanation": "A meta subiu de dez para doze por cento. A padaria não precisa mudar o preço na mesma hora."
+                  "fim": 2,
+                  "ajuste": "Separe as dez do começo das fichas que chegaram depois.",
+                  "tente": "A taxa não muda. Olhe quanto entrou em cada rodada.",
+                  "explanation": "Dez mais três dá treze. A cada rodada entra mais uma ficha, porque a taxa olha só para as dez do começo. Esse é o juro simples."
                 }
               }
             },
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Na Vila, Debinha e Dedé viram o que foi feito hoje e o que já existia ontem. Toque num cartão e depois no grupo.",
+              "rever": "Na bola de neve, o que entra depende do que já se juntou. Avance uma coluna por vez.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Separe o que foi feito hoje do que já existia.",
+                "prompt": "Avance as rodadas e compare as duas linhas.",
                 "hints": [
-                  "Pergunte de cada cartão: isso foi feito hoje?",
-                  "O PIB é um número só, da Vila inteira."
+                  "Compare os dois números de cada coluna.",
+                  "Na linha dos compostos, veja quanto já tem agora."
                 ],
                 "config": {
                   "mechanic": "aula_exp_financas",
                   "cena": 14,
-                  "depois": "Se o PIB cresceu, sabemos quanto cada família recebeu?",
+                  "depois": "Na próxima rodada, quanto entra na linha dos juros compostos?",
                   "leituras": [
-                    "O PIB soma os produtos e os serviços feitos num lugar, num tempo. Cartões. Pão feito hoje, Bola usada revendida, Conserto de bicicleta. Grupos. Produção de hoje, Já existia.",
-                    "Sim, todas ganharam igual ou Precisamos de outros dados."
+                    "No juro simples entra sempre igual: aqui, 2 por rodada. Nos juros compostos, o que já entrou também conta: aqui, o grupo dobra. Em qual rodada os totais ficaram diferentes? Na 1ª ou Na 2ª.",
+                    "Mais 2 ou Mais 4 ou Mais 8."
                   ],
-                  "figura": "village",
-                  "consulta": "O PIB soma os produtos e os serviços feitos num lugar, num tempo.",
+                  "figura": "plant",
+                  "consulta": "No juro simples entra sempre igual: aqui, 2 por rodada. Nos juros compostos, o que já entrou também conta: aqui, o grupo dobra.",
                   "painel": {
-                    "tipo": "pares",
-                    "itens": ["Pão feito hoje", "Bola usada revendida", "Conserto de bicicleta"],
-                    "destinos": ["Produção de hoje", "Já existia"]
+                    "tipo": "quadro",
+                    "colunas": ["Início", "1ª", "2ª"],
+                    "linhas": [["Simples", "2", "4", "6"], ["Compostos", "2", "4", "8"]],
+                    "pergunta": "Em qual rodada os totais ficaram diferentes?",
+                    "opcoes": ["Na 1ª", "Na 2ª"],
+                    "narracao": [
+                      "No juro simples entra sempre igual: aqui, 2 por rodada. Nos juros compostos, o que já entrou também conta: aqui, o grupo dobra. Início. Simples, 2. Compostos, 2.",
+                      "1ª. Simples, 4. Compostos, 4.",
+                      "2ª. Simples, 6. Compostos, 8. Em qual rodada os totais ficaram diferentes? Na 1ª ou Na 2ª."
+                    ]
                   },
-                  "respostas": ["Sim, todas ganharam igual", "Precisamos de outros dados"]
+                  "respostas": ["Mais 2", "Mais 4", "Mais 8"]
                 },
                 "solution": {
                   "mechanic": "aula_exp_financas",
                   "cena": 14,
-                  "inicio": [0, 1, 0],
-                  "fim": 1,
-                  "ajuste": "Um dos cartões fala de algo que já estava pronto antes. Procure qual.",
-                  "tente": "Pense em duas famílias que recebem valores diferentes.",
-                  "explanation": "O pão novo e o conserto contam. O valor da bola usada já existia. O PIB sozinho não conta como vive cada família."
+                  "inicio": [1],
+                  "fim": 2,
+                  "ajuste": "Olhe coluna por coluna. Em qual os números deixam de ser iguais?",
+                  "tente": "Na linha dos compostos, use o último total como ponto de partida.",
+                  "explanation": "Oito mais oito dá dezesseis. Nos juros compostos, o que entra depende do que já se juntou, como na bola de neve. Dobrar foi só a regra deste jogo."
                 }
               }
             }
@@ -120,8 +125,8 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Quem decide a Selic?",
-      "objective": "Reconhecer a Selic como um número de referência dos juros, decidido pelo Copom, e diferente do preço de cada produto.",
+      "title": "O juro e a taxa",
+      "objective": "Acompanhar um empréstimo com uma ficha de juro por rodada, separar o emprestado do acrescentado e conhecer a taxa como a regra do juro.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -134,8 +139,8 @@
     },
     {
       "key": "parte-2",
-      "title": "O que a Vila produziu",
-      "objective": "Separar o que foi produzido hoje do que já existia, conhecer o PIB como a soma do que se produz e perceber que ele não mostra como vive cada família.",
+      "title": "Juros simples e juros compostos",
+      "objective": "Comparar o juro simples, que soma sempre o mesmo, com o juro composto, que conta também o que já entrou.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,
@@ -149,7 +154,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Leia notícias e encontre o que cada indicador consegue mostrar.",
+      "objective": "Compare o juro simples com os juros compostos.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

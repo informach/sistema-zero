@@ -6,6 +6,31 @@ Direção comum desde 21/10/2026: uma fonte editorial para adultos e público in
 
 As decisões de experiência concreta, montagem completa e teste vieram dos ensaios anteriores e continuam. Os relatos datados são contexto histórico; a linguagem e a produção atuais seguem este documento.
 
+## Conteúdo do ano: a olimpíada e a BNCC mandam, direção de 24/12/2026
+
+Vale para os cursos e as bibliotecas de Matemática e de Educação financeira, em todas as faixas.
+
+- **O que ensinar** vem da prova e da BNCC do ano da criança. O curso cobre **todo** o conteúdo da
+  olimpíada daquele ano (Canguru e OBMEP Mirim ou OBMEP em Matemática; OLITEF em Educação financeira) e
+  todas as habilidades da BNCC dos anos da faixa, e prepara de verdade para a prova. As bibliotecas
+  treinam esse mesmo conteúdo.
+- **Como ensinar** vem do Guia de Perfis Pedagógicos: história antes do nome, um termo por vez, figura,
+  fala curta, botão Ouvir, sem exigir leitura fluente. O Guia é o norte do jeito.
+- **A plataforma é digital: tudo o que a criança faz acontece na tela.** Nenhuma atividade obrigatória
+  pede papel, lápis, tesoura ou material de casa. Quando a BNCC pede desenhar, montar, medir ou inventar
+  um problema, isso vira um quadro que ela mexe na tela, e o jogo aceita toda resposta que serve.
+  Conferir também o que a BNCC pede **para o digital**: relógio digital, figuras com tecnologia, pesquisa
+  com e sem tecnologia, busca, formatos de arquivo e segurança (BNCC Computação). Ideia para fazer em
+  casa pode aparecer como sugestão à família, nunca como passo da aula.
+- **Quando os dois se chocam, o conteúdo da prova fica.** "Sem terminologia técnica" no Guia não é motivo
+  para tirar Selic, PIB, CDB, porcentagem ou outro nome cobrado: a criança conhece a ideia numa cena e
+  depois aprende o nome que a prova usa.
+- **Antes de revisar um curso**, listar o programa da prova e as habilidades da BNCC dos anos da faixa e
+  marcar a aula e a biblioteca de cada item. Item sem lugar é falta a corrigir, não uma linha em "fora do
+  curso". O mapa de cada faixa fica no `ALINHAMENTO.md` dela.
+- Quando a organização não publica o programa detalhado do ano, usar os temas confirmados no regulamento
+  e as provas do nível seguinte, e dizer isso no `ALINHAMENTO.md`.
+
 ## Como decidir o formato de um curso
 
 Antes de escrever aulas, registre na proposta do curso: o que a pessoa já sabe, o que vem preparado, o que ela construirá, ferramentas e paletas disponíveis, sequência das conquistas, conceitos que precisam de experiência, distribuição dos quizzes e critérios de conclusão. Mantenha título, descrição curta, descrição, nome e **resumo de cada módulo**, aulas e ordem em `modulos-*.md`.

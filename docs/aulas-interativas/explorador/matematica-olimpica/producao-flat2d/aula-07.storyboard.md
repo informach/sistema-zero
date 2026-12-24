@@ -1,6 +1,6 @@
 # Aula 7 · Contar com organização
 
-Montar todas as combinações numa tabela, linha por linha, e tirar só a que não vale. · Faça você: Quantos pares de símbolo e moldura dá para fazer? Monte cada um na tabela. Depois, outro caso: O par do cadeado é proibido. Monte todos os outros pares. · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
+Montar todas as combinações numa tabela, linha por linha, e tirar só a que não vale. · Faça você: Quantos pares de símbolo e moldura dá para fazer? Monte cada um na tabela. Depois, outro caso: O par do cadeado não pode. Monte todos os outros pares. · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/07-contagem-inicial.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
@@ -17,7 +17,7 @@ Duração estimada: 54 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 | 5 | “Só depois troco o sabor: chocolate com granulado, chocolate com calda, chocolate com confete.” | detalhe | A linha do chocolate se enche do mesmo jeito. | só a voz da Helena | linha do morango | contar junto |
 | 6 | “Três, e mais três: seis sorvetes, e nenhum foi esquecido nem repetido.” | detalhe | As duas linhas cheias; o 6 aparece grande. | só a voz da Helena | tudo | mostrar o resultado |
 | 7 | “É como combinar roupa: cada camiseta pode ir com cada bermuda.” | proximo (corte) | Desenho de 2 a 3 s: duas camisetas, três bermudas e linhas ligando cada camiseta a cada bermuda. | Helena `repouso` (satisfeita) | nada da cena principal | analogia |
-| 8 | “Mostre nos dedos quantos sorvetes cada sabor ganhou.” | detalhe (corte) | Volta à tabela; a linha do morango pulsa. **pausa de 3 s** | Helena `escuta` (atencao) | tudo | passar a vez |
+| 8 | “Mostre nos dedos quantos sorvetes cada sabor ganhou.” | detalhe (corte) | Volta à tabela; a linha do morango pulsa. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `contar-dedos` (satisfeita), junto com quem assiste | tudo | passar a vez |
 
 **Último quadro:** a tabela de sorvetes com as duas linhas cheias, enquanto quem assiste mostra três dedos.
 
@@ -25,18 +25,19 @@ Duração estimada: 54 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 
 ## Clipe video-7-ideia-1 · A combinação que não vale
 
-Duração estimada: 45 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `mesa-da-cozinha` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
+Duração estimada: 49 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `mesa-da-cozinha` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “O Dedé vai montar lanches com três pães e três recheios: queijo, presunto e banana.” | conjunto | Dedé à mesa com três tipos de pão e três potes de recheio. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `sentado` | mesa | situar |
-| 2 | “Só que ele não gosta de pão doce com presunto.” | detalhe | Na tabela de três por três, a casa do pão doce com presunto ganha um cadeado. | só a voz da Helena | tabela | apresentar a regra |
-| 3 | “Quantos lanches diferentes ele pode montar?” | detalhe | Nada se mexe. **pausa de 3 s** | Dedé `pensar` | tudo | prever |
-| 4 | “Primeiro a tabela inteira, linha por linha: três, seis, nove casas.” | detalhe | Cada linha se enche e acende quando é contada. | só a voz da Helena | cadeado | contar junto |
-| 5 | “Agora tiro só a casa do cadeado.” | detalhe | A casa do cadeado apaga; o 8 aparece grande. | só a voz da Helena | as outras casas | mostrar o resultado |
-| 6 | “Monte a tabela toda e tire só a combinação que não pode.” | medio | A tabela parada; o Dedé comemora com um lanche na mão. | Helena `apresentar` (satisfeita); Dedé `comemorar` | tabela | nomear a ideia |
-| 7 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 7: a tabela com os cinco símbolos nas linhas e as três molduras nas colunas. | Helena `apresentar` (curiosa) | palco | ponte |
-| 8 | “Quantos pares diferentes dá para fazer?” | conjunto | Todas as casas vazias. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 1 | “Um sabor de cada vez, e nenhuma combinação fica esquecida.” | medio | O desenho da ideia da parte 1, pequeno, ao lado da Helena. | Helena `apresentar` (satisfeita) | fundo | retomar a parte 1 |
+| 2 | “O Dedé vai montar lanches com três pães e três recheios: queijo, presunto e banana.” | conjunto | Dedé à mesa com três tipos de pão e três potes de recheio. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `sentado` | mesa | situar |
+| 3 | “Só que ele não gosta de pão doce com presunto.” | detalhe | Na tabela de três por três, a casa do pão doce com presunto ganha um cadeado. | só a voz da Helena | tabela | apresentar a regra |
+| 4 | “Quantos lanches diferentes ele pode montar?” | detalhe | Nada se mexe. **pausa de 3 s** | Dedé `pensar` | tudo | prever |
+| 5 | “Primeiro a tabela inteira, linha por linha: três, seis, nove casas.” | detalhe | Cada linha se enche e acende quando é contada. | só a voz da Helena | cadeado | contar junto |
+| 6 | “Agora tiro só a casa do cadeado.” | detalhe | A casa do cadeado apaga; o 8 aparece grande. | só a voz da Helena | as outras casas | mostrar o resultado |
+| 7 | “Monte a tabela toda e tire só a combinação que não pode.” | medio | A tabela parada; o Dedé comemora com um lanche na mão. | Helena `apresentar` (satisfeita); Dedé `comemorar` | tabela | nomear a ideia |
+| 8 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 7: a tabela com os cinco símbolos nas linhas e as três molduras nas colunas. | Helena `apresentar` (curiosa) | palco | ponte |
+| 9 | “Quantos pares diferentes dá para fazer?” | conjunto | Todas as casas vazias. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
 **Último quadro:** a tabela do jogo com os cinco símbolos e as três molduras, todas as casas vazias.
 
@@ -44,7 +45,7 @@ Duração estimada: 45 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-7-conferir · Olho no engano: somar peças não conta roupas
 
-Duração estimada: 39 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `quarto-do-dede` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
+Duração estimada: 44 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `quarto-do-dede` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

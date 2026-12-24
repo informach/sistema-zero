@@ -10,7 +10,9 @@ from projeto import BASE, COMMON, REPO, TARGETS
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true', help='Confere os arquivos versionados.')
-    check = parser.parse_args().check
+    parser.add_argument('--faixa', choices=sorted(TARGETS), help='Escreve ou confere só essa faixa.')
+    args = parser.parse_args()
+    check = args.check
     design = BASE/'autoria/design-repositorio.json'
     design.parent.mkdir(parents=True, exist_ok=True)
     copyfile(COMMON/'_producao'/design.name, design)
@@ -32,6 +34,8 @@ def main():
     young = json.loads((out/'faisca-desafio.json').read_text(encoding='utf-8'))
     for bank in [*bancos, young]:
         band = bank['ageBand']
+        if args.faixa and band != args.faixa:
+            continue
         folder = TARGETS[band]
         build = generated/band
         build.mkdir(exist_ok=True)
@@ -54,7 +58,8 @@ def main():
         file = build/(manifest['key']+'-parte-01.biblioteca.json')
         write_json(file, manifest)
         register(file, folder.parent/'bibliotecas/educacao-financeira'/'importacao'/file.name)
-    register(out/'encaminhamento-realizador.json', TARGETS['realizador']/'avaliacao/configuracao.json')
+    if args.faixa in (None, 'realizador'):
+        register(out/'encaminhamento-realizador.json', TARGETS['realizador']/'avaliacao/configuracao.json')
 
     discrepancies = []
     for source, destination in outputs.items():

@@ -4,7 +4,7 @@
     "faixa": "explorador",
     "dificuldade": "basic",
     "existentes": 0,
-    "novas": 18,
+    "novas": 32,
     "atividades": [
       {
         "namespace": "sistemazero.matematica.olimpica",
@@ -77,11 +77,67 @@
       {
         "namespace": "sistemazero.matematica.olimpica",
         "key": "mo.explorador.jogo.basic.18"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.explorador.jogo.basic.19"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.explorador.jogo.basic.20"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.explorador.jogo.basic.21"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.explorador.jogo.basic.22"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.explorador.jogo.basic.23"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.explorador.jogo.basic.24"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.explorador.jogo.basic.25"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.explorador.jogo.basic.26"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.explorador.jogo.basic.27"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.explorador.jogo.basic.28"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.explorador.jogo.basic.29"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.explorador.jogo.basic.30"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.explorador.jogo.basic.31"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.explorador.jogo.basic.32"
       }
     ],
     "arquivos": ["matematica-explorador-basico-04.json"],
     "experienciasNovas": 0,
-    "versaoDoConteudo": 2,
+    "versaoDoConteudo": 3,
     "substitui": {
       "arquivos": [
         "matematica-explorador-basico-01.json",
@@ -97,7 +153,7 @@
     "faixa": "explorador",
     "dificuldade": "intermediate",
     "existentes": 0,
-    "novas": 18,
+    "novas": 32,
     "atividades": [
       {
         "namespace": "sistemazero.matematica.olimpica",
@@ -170,11 +226,67 @@
       {
         "namespace": "sistemazero.matematica.olimpica",
         "key": "mo.explorador.jogo.intermediate.18"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.explorador.jogo.intermediate.19"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.explorador.jogo.intermediate.20"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.explorador.jogo.intermediate.21"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.explorador.jogo.intermediate.22"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.explorador.jogo.intermediate.23"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.explorador.jogo.intermediate.24"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.explorador.jogo.intermediate.25"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.explorador.jogo.intermediate.26"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.explorador.jogo.intermediate.27"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.explorador.jogo.intermediate.28"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.explorador.jogo.intermediate.29"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.explorador.jogo.intermediate.30"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.explorador.jogo.intermediate.31"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.explorador.jogo.intermediate.32"
       }
     ],
     "arquivos": ["matematica-explorador-intermediario-04.json"],
     "experienciasNovas": 0,
-    "versaoDoConteudo": 2,
+    "versaoDoConteudo": 3,
     "substitui": {
       "arquivos": [
         "matematica-explorador-intermediario-01.json",
@@ -190,7 +302,7 @@
     "faixa": "explorador",
     "dificuldade": "advanced",
     "existentes": 0,
-    "novas": 18,
+    "novas": 32,
     "atividades": [
       {
         "namespace": "sistemazero.matematica.olimpica",
@@ -263,11 +375,67 @@
       {
         "namespace": "sistemazero.matematica.olimpica",
         "key": "mo.explorador.jogo.advanced.18"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.explorador.jogo.advanced.19"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.explorador.jogo.advanced.20"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.explorador.jogo.advanced.21"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.explorador.jogo.advanced.22"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.explorador.jogo.advanced.23"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.explorador.jogo.advanced.24"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.explorador.jogo.advanced.25"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.explorador.jogo.advanced.26"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.explorador.jogo.advanced.27"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.explorador.jogo.advanced.28"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.explorador.jogo.advanced.29"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.explorador.jogo.advanced.30"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.explorador.jogo.advanced.31"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.explorador.jogo.advanced.32"
       }
     ],
     "arquivos": ["matematica-explorador-avancado-03.json"],
     "experienciasNovas": 0,
-    "versaoDoConteudo": 2,
+    "versaoDoConteudo": 3,
     "substitui": {
       "arquivos": [
         "matematica-explorador-avancado-01.json",

@@ -20,7 +20,7 @@ Montar um par, repetir e ajustar a contagem. Na aula 2, testar três rotas e loc
 
 Identificar que máquinas diferentes executam conjuntos próprios de instruções e que podem ser usadas para definir algoritmos.
 
-Abrir a comparação de máquinas e experimentar os quatro pares de máquina e comando. Pedir que explique por que o mesmo pedido não funciona nas duas.
+No terceiro momento, dar à calculadora e ao robô o comando que cada um conhece. Pedir que explique por que o mesmo pedido não funciona nas duas máquinas.
 
 ## EF02CO04 · Aula 7 · Aparelho ou programa?
 
@@ -80,19 +80,19 @@ Conectar tecla e tela ou toque e som. Mostrar por onde a ação entra e a respos
 
 Utilizar diferentes navegadores e ferramentas de busca para pesquisar e acessar informações.
 
-Na simulação, usar palavras de busca e índice. Para completar, o adulto prepara dois navegadores e duas ferramentas de busca seguras. A criança repete a consulta, abre e compara resultados com supervisão. Registrar o navegador e a ferramenta usados, sem dados da criança. Marcar como pendente se houve só simulação.
+Na simulação, escolher as palavras da busca, consultar o índice do livro e fazer a mesma pesquisa em dois navegadores, cada um com a sua busca e o filtro de textos e imagens. Comparar os dois sites lado a lado: o que dizem igual e quem escreveu cada um. A aula não abre a internet. Para observar o uso real, o adulto prepara dois navegadores e duas ferramentas de busca seguras. A criança repete a consulta, abre e compara resultados com supervisão. Registrar o navegador e a ferramenta usados, sem dados da criança. Se houve só simulação, registrar que falta a prática real.
 
 ## EF03CO08 · Aula 10 · Salvei, e agora?
 
 Usar ferramentas computacionais em situações didáticas para se expressar em diferentes formatos digitais.
 
-Editar cor, figura e legenda de um convite, reabrir pelo nome e localizar uma cópia modificada. Recriar em outro editor e comparar com uma mensagem em áudio acompanhada.
+Editar cor, figura e legenda de um convite, reabrir pelo nome e localizar uma cópia modificada. No terceiro momento, pôr o mesmo convite em três formatos (texto, som e animação), escolhendo o programa de cada um, e ver que o desenho parado não serve para nenhum dos três lugares. Fora da tela, criar um recado de verdade em dois formatos, com acompanhamento.
 
 ## EF03CO09 · Aula 12 · O mural é de todos
 
 Reconhecer o potencial impacto do compartilhamento de informações pessoais ou de seus pares em meio digital.
 
-Respeitar a recusa, trocar a foto por uma ilustração e contar por que expor a imagem afetaria a colega.
+Respeitar a recusa, trocar a foto por uma ilustração e contar o que poderia acontecer: a foto pode ser copiada e chegar a gente desconhecida, e o endereço mostra a um estranho onde a pessoa mora.
 
 ## Progressão nos anos iniciais
 

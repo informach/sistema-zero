@@ -45,7 +45,7 @@ const invalida = (item: AulaFaiscaMomento, patch: Record<string, unknown>) =>
   expect(() => parseFaiscaGameState(item.config, stateOf(item, patch))).toThrow()
 
 describe('aulas do Explorador, grupo 2 (E05–E09)', () => {
-  test('as cinco aulas têm os dois momentos, com as mecânicas das aulas', () => {
+  test('as cinco aulas têm os dois momentos da aula e, em 6 e 9, o de criar', () => {
     expect(Object.keys(X2_AULAS).map(Number)).toEqual([5, 6, 7, 8, 9])
     const mecanicas = [
       'aula_exp_regua',
@@ -57,9 +57,12 @@ describe('aulas do Explorador, grupo 2 (E05–E09)', () => {
     for (const [k, mechanic] of mecanicas.entries()) {
       const aula = k + 5
       const pair = X2_AULAS[aula]
-      expect(pair).toHaveLength(2)
+      // O terceiro momento (“Agora crie o seu”) usa o quadro do conteúdo do ano.
+      const criar = [6, 9].includes(aula)
+      expect(pair).toHaveLength(criar ? 3 : 2)
+      expect(pair?.[2]?.config.mechanic === 'aula_exp_ano').toBe(criar)
       expect(AULAS_EXPLORADOR[aula]).toBe(pair as never)
-      for (const [index, item] of (pair ?? []).entries()) {
+      for (const [index, item] of (pair ?? []).slice(0, 2).entries()) {
         expect(item.config.mechanic).toBe(mechanic as never)
         expect(isAulaExploradorMechanic(item.config.mechanic)).toBe(true)
         expect(isAulaFaiscaMechanic(item.config.mechanic)).toBe(false)
@@ -81,8 +84,8 @@ describe('aulas do Explorador, grupo 2 (E05–E09)', () => {
         expect(item.hints.length).toBeGreaterThanOrEqual(2)
         expect(item.hints.length).toBeLessThanOrEqual(3)
         expect(item.rever.startsWith('No vídeo:')).toBe(true)
-        // Os protótipos não têm botão: o toque que decide já confere.
-        expect(faiscaGameHasCheckButton(config)).toBe(false)
+        // Os protótipos não têm botão: o toque que decide já confere. O de criar tem.
+        expect(faiscaGameHasCheckButton(config)).toBe(config.mechanic === 'aula_exp_ano')
         const definition = ActivityInteractionDefinitionSchema.parse({
           version: ACTIVITY_INTERACTION_VERSION,
           kind: 'faisca_game',

@@ -1,6 +1,6 @@
 # Computação • Explorador · O clube das invenções
 
-Debinha e Dedé montam a feira do clube com mapas, comandos e criações digitais. Doze aulas com dois vídeos planejados e uma prática nativa em dois momentos. Público de 7 e 8 anos.
+Debinha e Dedé montam a feira do clube com mapas, comandos e criações digitais. Doze aulas com dois vídeos planejados e uma prática nativa em dois momentos. As aulas 10 e 11 têm três vídeos e três momentos, e a aula 3 tem um terceiro momento. Público de 7 e 8 anos.
 
 ## Módulo 1 · Da praça ao mural
 
@@ -16,7 +16,7 @@ Criar uma rota curta e localizar o primeiro passo que impediu a entrega. EF02CO0
 
 ### Aula 3. A prensa de estampas
 
-Contar repetições de um par e prever o desenho produzido. EF02CO02, EF02CO03.
+Contar repetições de um par, prever o desenho produzido e dar a cada máquina o comando que ela conhece. EF02CO02, EF02CO03.
 
 ### Aula 4. A hora de parar
 
@@ -44,11 +44,11 @@ Escolher uma forma de registrar uma observação e interpretar um número com su
 
 ### Aula 10. Salvei, e agora?
 
-Combinar figura e texto, salvar com um nome e recuperar a versão editada. EF03CO08.
+Combinar figura e texto, salvar com um nome, recuperar a versão editada e contar a mesma mensagem em texto, som e animação. EF03CO08.
 
 ### Aula 11. Detetives da pesquisa
 
-Escolher termos de busca e comparar resultados e sugestões com uma fonte combinada. EF03CO07, EF02CO05.
+Escolher termos de busca, pesquisar em dois navegadores e comparar sites e sugestões com uma fonte combinada. EF03CO07, EF02CO05.
 
 ### Aula 12. O mural é de todos
 

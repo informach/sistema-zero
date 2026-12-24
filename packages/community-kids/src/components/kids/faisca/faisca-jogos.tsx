@@ -3,6 +3,8 @@
 import {
   type ActivityAttemptCard,
   ActivityAttemptCardSchema,
+  type ActivityCatalogueCursor,
+  type ActivityCataloguePage,
   ActivityCataloguePageSchema,
   type ActivityPlayerView,
 } from '@sistemazero/core/activity-attempts'
@@ -228,6 +230,7 @@ export const MECANICA_ICONE: Readonly<Record<FaiscaGameMechanic, LucideIcon>> = 
   aula_ct_computacao: Bot,
   aula_financas: Coins,
   aula_exp_financas: Coins,
+  aula_exp_ano: Shapes,
   aula_ct_financas: Coins,
   fin_realizador: Coins,
   fin_visionario: Coins,
@@ -1337,6 +1340,24 @@ function activityHrefDe(
   return `/bibliotecas/atividade/${encodeURIComponent(item.activityId)}?${query}`
 }
 
+/** O acervo inteiro da biblioteca, página a página (vem de 20 em 20, e há trilha de 32 paradas). */
+async function acervoInteiro(libraryId: string, signal: AbortSignal) {
+  const items: ActivityCataloguePage['items'] = []
+  let cursor: ActivityCatalogueCursor | null = null
+  do {
+    const response = await fetch(
+      `/api/bibliotecas/acervo/${encodeURIComponent(libraryId)}?${cataloguePageQuery(cursor)}`,
+      { cache: 'no-store', signal },
+    )
+    if (!response.ok) return []
+    const page: ActivityCataloguePage = ActivityCataloguePageSchema.parse(await response.json())
+    items.push(...page.items)
+    // Uma página vazia não avança: para em vez de repetir o pedido.
+    cursor = page.items.length ? page.nextCursor : null
+  } while (cursor)
+  return items
+}
+
 /** A parada seguinte na trilha da biblioteca e quantas a criança já fez. */
 function useProximaParada(libraryId: string, title: string, mechanic: FaiscaGameMechanic) {
   const [dados, setDados] = useState<{
@@ -1346,15 +1367,7 @@ function useProximaParada(libraryId: string, title: string, mechanic: FaiscaGame
   useEffect(() => {
     const request = new AbortController()
     void Promise.all([
-      fetch(
-        `/api/bibliotecas/acervo/${encodeURIComponent(libraryId)}?${cataloguePageQuery(null)}`,
-        {
-          cache: 'no-store',
-          signal: request.signal,
-        },
-      ).then(async (response) =>
-        response.ok ? ActivityCataloguePageSchema.parse(await response.json()).items : [],
-      ),
+      acervoInteiro(libraryId, request.signal),
       fetch(`/api/bibliotecas/tentativas?libraryId=${encodeURIComponent(libraryId)}`, {
         cache: 'no-store',
         signal: request.signal,

@@ -1,3 +1,4 @@
+import { rodadaDoAno } from './ano-rodadas'
 import type { AulasFaiscaDoGrupo } from './aulas-tipos'
 
 /**
@@ -104,6 +105,39 @@ export const X2_AULAS: AulasFaiscaDoGrupo = {
         explanation: 'Isso! A direita dele depende de para onde ele olha.',
       },
     },
+    // A planta de um ambiente conhecido (EF02MA13), feita na tela.
+    {
+      prompt: 'Monte a planta de um quarto, do seu jeito. Siga as duas pistas.',
+      hints: [
+        'Toque numa peça e depois num quadradinho. A parede é a beirada.',
+        'Ponha a cama primeiro. A mesa fica no quadradinho à direita dela.',
+      ],
+      rever: 'No vídeo: a planta mostra a porta, a janela e os móveis.',
+      ...rodadaDoAno(
+        {
+          tipo: 'planta',
+          modo: 'montar',
+          colunas: 6,
+          linhas: 4,
+          pecas: [
+            { nome: 'porta', desenho: 'porta', na: 'parede' },
+            { nome: 'janela', desenho: 'janela', na: 'parede' },
+            { nome: 'cama', desenho: 'cama' },
+            { nome: 'mesa', desenho: 'mesa', lado: 'direita', de: 2 },
+          ],
+          pistas: ['A porta e a janela ficam na parede.', 'A mesa fica logo à direita da cama.'],
+        },
+        'Isso! É a planta do quarto: o desenho de quem olha de cima.',
+        {
+          depois: 'Uma planta mostra o quarto visto de onde?',
+          cartas: [
+            ['De frente', 'De frente, a cama esconderia o que está atrás dela.'],
+            ['De cima', ''],
+            ['De baixo', 'De baixo, só daria para ver o chão.'],
+          ],
+        },
+      ),
+    },
   ],
   // E07 · A tabela das combinações (aula 7, “Contar com organização”)
   7: [
@@ -135,7 +169,7 @@ export const X2_AULAS: AulasFaiscaDoGrupo = {
       },
     },
     {
-      prompt: 'O par do cadeado é proibido. Monte todos os outros pares.',
+      prompt: 'O par do cadeado não pode. Monte todos os outros pares.',
       hints: ['Faça linha por linha. Pule só a casa do cadeado.', 'Conte os pares de cada linha.'],
       rever: 'No vídeo: monte a tabela toda e tire só a combinação que não pode.',
       config: {
@@ -272,6 +306,27 @@ export const X2_AULAS: AulasFaiscaDoGrupo = {
         ],
         explanation: 'Isso! 2 caixas valem 8: cada caixa vale 4.',
       },
+    },
+    // Contas diferentes com o mesmo resultado (EF03MA11).
+    {
+      prompt: 'Monte três contas de mais diferentes. Todas precisam dar 12.',
+      hints: [
+        'Comece com 10. Quanto falta para 12?',
+        'Tire 1 do primeiro número e ponha 1 no segundo: o total não muda.',
+      ],
+      rever: 'No vídeo: contas diferentes, o mesmo resultado.',
+      ...rodadaDoAno(
+        { tipo: 'contas', op: '+', alvo: 12, quantas: 3, max: 12, passo: 1 },
+        'Isso! 10 mais 2 é igual a 9 mais 3: os dois lados valem 12.',
+        {
+          depois: '10 + 2 = 9 + 3. Por que dá para escrever assim?',
+          cartas: [
+            ['Os dois lados valem 12', ''],
+            ['Os números são os mesmos', 'Os números mudaram. O que ficou igual foi o total.'],
+            ['Depois do = vem a resposta', 'O sinal de igual diz que os dois lados valem o mesmo.'],
+          ],
+        },
+      ),
     },
   ],
 }

@@ -102,7 +102,7 @@
 
 [warm, playful voice] Lia trocou três notas por uma.
 
-[warm, playful voice] Agora Lia entrega só duas notas.
+[warm, playful voice] Lia tem quatro moedas. Léo tem uma.
 
 [warm, playful voice] Lia recebeu uma nota de 10.
 
@@ -120,6 +120,10 @@
 
 [warm, playful voice] Some o valor das notas.
 
+[warm, playful voice] Centavo
+
+[warm, playful voice] São necessários 100 para formar 1 real.
+
 [warm, playful voice] Some as notas de cada carteira.
 
 [warm, playful voice] Qual carteira vale mais?
@@ -134,17 +138,27 @@
 
 [warm, playful voice] Três notas de 2 valem 6. Uma de 5 vale menos.
 
-[warm, playful voice] Como ficou o valor depois da troca?
+[warm, playful voice] Abra as duas pistas e compare.
 
-[warm, playful voice] Ficou igual
+[warm, playful voice] Quem tem mais dinheiro?
 
-[warm, playful voice] Aumentou
+[warm, playful voice] Lia
 
-[warm, playful voice] Diminuiu
+[warm, playful voice] Léo
 
-[warm, playful voice] O valor de duas notas de 2 chega a 5?
+[warm, playful voice] Os dois têm igual
 
-[warm, playful voice] Duas notas de 2 valem 4. A de 5 vale uma moeda a mais.
+[warm, playful voice] Moedas de Lia
+
+[warm, playful voice] São quatro de 25 centavos.
+
+[warm, playful voice] Moeda de Léo
+
+[warm, playful voice] Vale 1 real.
+
+[warm, playful voice] Junte as moedas de duas em duas. 25 com 25 são 50 centavos.
+
+[warm, playful voice] Quatro moedas de 25 centavos formam 1 real. O valor é igual ao da moeda de Léo.
 
 [warm, playful voice] O que mudou com a troca?
 
@@ -202,8 +216,6 @@
 
 [warm, playful voice] Oferece um CDB. Decide a meta da Selic.
 
-[warm, playful voice] Abra as duas pistas e compare.
-
 [warm, playful voice] Quem define a meta da Selic?
 
 [warm, playful voice] Vitrine
@@ -221,6 +233,12 @@
 [warm, playful voice] Investigue o novo caso com a lupa.
 
 [warm, playful voice] A meta mudou com a oferta?
+
+[warm, playful voice] Diminuiu
+
+[warm, playful voice] Ficou igual
+
+[warm, playful voice] Aumentou
 
 [warm, playful voice] O Copom manteve a meta
 
@@ -305,6 +323,10 @@
 [warm, playful voice] Compromisso
 
 [warm, playful voice] Parte que já tem destino.
+
+[warm, playful voice] Orçamento
+
+[warm, playful voice] A lista do que entra e do que sai.
 
 [warm, playful voice] Separe o compromisso e teste a compra.
 
@@ -438,7 +460,7 @@
 
 [warm, playful voice] Lia divide 8 fichas. Léo divide 16.
 
-[warm, playful voice] Agora os potes têm 12 e 24 fichas.
+[warm, playful voice] Os dois tiraram uma parte de um pote de 12 fichas.
 
 [warm, playful voice] Léo devolveu 12 das suas 24 fichas.
 
@@ -456,6 +478,18 @@
 
 [warm, playful voice] Metade do total.
 
+[warm, playful voice] 100%
+
+[warm, playful voice] O total inteiro.
+
+[warm, playful voice] 25%
+
+[warm, playful voice] Uma de quatro partes iguais.
+
+[warm, playful voice] 10%
+
+[warm, playful voice] Uma de dez partes iguais.
+
 [warm, playful voice] Divida cada coleção em dois grupos iguais.
 
 [warm, playful voice] Qual metade tem mais fichas?
@@ -470,13 +504,19 @@
 
 [warm, playful voice] Metade de 8 é 4. Metade de 16 é 8.
 
-[warm, playful voice] Quanto vale metade de 24?
+[warm, playful voice] Quantas fichas Lia tirou?
 
-[warm, playful voice] 24
+[warm, playful voice] Parte de Lia
 
-[warm, playful voice] Aperte os dois potes. Veja um grupo da coleção de 24.
+[warm, playful voice] 25% de 12 fichas.
 
-[warm, playful voice] Metade de 24 vale 12. A metade de 12 vale 6.
+[warm, playful voice] Parte de Léo
+
+[warm, playful voice] 50% de 12 fichas.
+
+[warm, playful voice] 25% é uma de quatro partes iguais. Também é metade da metade.
+
+[warm, playful voice] Metade de 12 é 6, a parte de Léo. Metade de 6 é 3. Então 25% de 12 é 3.
 
 [warm, playful voice] A metade de Lia vale tanto quanto a de Léo?
 
@@ -540,7 +580,7 @@
 
 [warm, playful voice] Agora o cofre começa com 5. Avance e observe.
 
-[warm, playful voice] Compare o que entrou em cada passo com o total do grupo. O que já havia no cofre. O que entrou a mais.
+[warm, playful voice] Isto é juro simples: o cálculo usa sempre o valor do começo, e cada salto tem o mesmo tamanho.
 
 [warm, playful voice] Mudar o início também muda o tamanho do salto?
 
@@ -553,6 +593,10 @@
 [warm, playful voice] Acréscimo
 
 [warm, playful voice] O que entrou a mais.
+
+[warm, playful voice] Juro simples
+
+[warm, playful voice] O cálculo usa sempre o valor do começo.
 
 [warm, playful voice] Avance duas vezes e acompanhe os saltos.
 
@@ -596,7 +640,7 @@
 
 [warm, playful voice] Agora comece com 2 nas duas trilhas.
 
-[warm, playful voice] Na verde, o grupo inteiro vira o tamanho do próximo salto. Entra sempre o mesmo grupo. Entra um grupo igual ao saldo.
+[warm, playful voice] A trilha azul cresce como nos juros simples. A verde, como nos juros compostos: o grupo inteiro entra na conta do próximo salto.
 
 [warm, playful voice] O segundo salto vale tanto quanto o primeiro?
 
@@ -609,6 +653,10 @@
 [warm, playful voice] Dobro
 
 [warm, playful voice] Entra um grupo igual ao saldo.
+
+[warm, playful voice] Juros compostos
+
+[warm, playful voice] O cálculo usa o saldo que já cresceu.
 
 [warm, playful voice] Avance e compare a trilha verde com a azul.
 
@@ -1020,6 +1068,14 @@
 
 [warm, playful voice] A taxa é combinada no início para quem fica até o vencimento.
 
+[warm, playful voice] Pós-fixado
+
+[warm, playful voice] Segue um número que pode mudar, como o CDI.
+
+[warm, playful voice] Híbrido
+
+[warm, playful voice] Junta uma taxa fixa e um número, como o IPCA.
+
 [warm, playful voice] Data final combinada. Usa o preço do dia.
 
 [warm, playful voice] Quanto chegou à carteira?
@@ -1162,6 +1218,10 @@
 
 [warm, playful voice] É a Taxa Referencial. Também entra no cálculo da poupança.
 
+[warm, playful voice] Aniversário
+
+[warm, playful voice] O dia do mês em que o rendimento da poupança entra.
+
 [warm, playful voice] Ajuda a definir a regra. Tem regra de rendimento.
 
 [warm, playful voice] Na poupança, a faixa da meta da Selic ajuda a definir a regra de rendimento.
@@ -1214,7 +1274,7 @@
 
 [warm, playful voice] Léo quer retirar à noite.
 
-[warm, playful voice] Tesouro. Recebe o empréstimo. Resgate. Hora de retirar o valor.
+[warm, playful voice] Tesouro Nacional. Recebe o empréstimo. Resgate. Hora de retirar o valor. O Tesouro Direto é o programa para comprar esses títulos pela internet.
 
 [warm, playful voice] Como você saberia se dá para retirar o dinheiro hoje à noite?
 
@@ -1232,7 +1292,7 @@
 
 [warm, playful voice] Libera amanhã.
 
-[warm, playful voice] Tesouro
+[warm, playful voice] Tesouro Nacional
 
 [warm, playful voice] Resgate
 
@@ -1252,7 +1312,13 @@
 
 [warm, playful voice] Segue a Selic e tem regras próprias de resgate.
 
+[warm, playful voice] Tesouro Direto
+
+[warm, playful voice] Programa para comprar títulos públicos pela internet.
+
 [warm, playful voice] Recebe o empréstimo. Hora de retirar o valor.
+
+[warm, playful voice] Tesouro Nacional. Recebe o empréstimo. Resgate. Hora de retirar o valor.
 
 [warm, playful voice] Vale copiar os horários do Reserva?
 
@@ -1414,7 +1480,7 @@
 
 [warm, playful voice] A diferença entre os caminhos aumentou.
 
-[warm, playful voice] Compare cada preço com o valor do começo. Uma parte da empresa. Lucro que pode ser distribuído.
+[warm, playful voice] A ação é renda variável: compare cada preço com o valor do começo. O dono tem uma parte da empresa e pode receber lucros, os dividendos.
 
 [warm, playful voice] O que muda se o preço final for igual ao da compra?
 
@@ -1431,6 +1497,10 @@
 [warm, playful voice] Sócio
 
 [warm, playful voice] É dono de uma parte do negócio e pode ganhar ou perder.
+
+[warm, playful voice] Renda variável
+
+[warm, playful voice] Ninguém sabe antes quanto vai render.
 
 [warm, playful voice] Abra os dois caminhos possíveis da ação.
 
@@ -1462,65 +1532,79 @@
 
 [warm, playful voice] Ser sócio permite participar dos resultados. O preço pode subir ou cair.
 
-[warm, playful voice] Um fundo tem prédios e o outro tem plantações.
+[warm, playful voice] Na bolsa há um lugar para negociar e um placar.
 
-[warm, playful voice] Duas cestas de investimentos chegaram.
+[warm, playful voice] O placar subiu. E a ação da loja?
 
-[warm, playful voice] A cesta do campo mudou de lugar.
+[warm, playful voice] Hoje o placar caiu um pouco. Veja a padaria.
 
-[warm, playful voice] FII. Fundo ligado a imóveis. Fiagro. Fundo ligado ao agronegócio.
+[warm, playful voice] A B3 é a bolsa de valores do Brasil. O Ibovespa mostra como foi um grupo de ações. Uma ação do grupo pode seguir outro caminho.
 
-[warm, playful voice] Como você reconheceria o fundo se as cestas trocassem de lugar?
+[warm, playful voice] Se o placar subir, dá para saber o que houve com uma ação sozinha?
 
-[warm, playful voice] Compare o que há dentro de cada fundo. Ignore a posição das cestas.
+[warm, playful voice] Compare a mudança do placar com a mudança da padaria.
 
-[warm, playful voice] Cesta A
+[warm, playful voice] Ibovespa
 
-[warm, playful voice] Prédios.
+[warm, playful voice] Subiu.
 
-[warm, playful voice] Agronegócio.
+[warm, playful voice] Caiu um pouco.
 
-[warm, playful voice] Cesta B
+[warm, playful voice] Uma ação
 
-[warm, playful voice] Imóveis urbanos.
+[warm, playful voice] Caiu.
 
-[warm, playful voice] FII
+[warm, playful voice] B3
 
-[warm, playful voice] Fiagro
+[warm, playful voice] A bolsa de valores do Brasil
 
-[warm, playful voice] Fundo ligado a imóveis
+[warm, playful voice] O placar de um grupo de ações
 
-[warm, playful voice] Fundo ligado ao agronegócio
+[warm, playful voice] A bolsa de valores do Brasil.
 
-[warm, playful voice] Fundo ligado a imóveis.
+[warm, playful voice] O placar de um grupo de ações.
 
-[warm, playful voice] Fundo ligado ao agronegócio.
+[warm, playful voice] Um pedacinho de uma empresa.
 
-[warm, playful voice] Fundo ligado a imóveis. Fundo ligado ao agronegócio.
+[warm, playful voice] A bolsa de valores do Brasil. O placar de um grupo de ações.
 
-[warm, playful voice] Qual combina com o Fiagro?
+[warm, playful voice] B3. A bolsa de valores do Brasil. Ibovespa. O placar de um grupo de ações.
 
-[warm, playful voice] Tem negócios de prédios.
+[warm, playful voice] O Ibovespa pode subir com uma ação em queda?
 
-[warm, playful voice] Tem negócios do campo.
+[warm, playful voice] Nunca
 
-[warm, playful voice] Procure o agronegócio.
+[warm, playful voice] Pode
 
-[warm, playful voice] A cesta B reúne negócios ligados ao campo.
+[warm, playful voice] Só se a loja fechar
 
-[warm, playful voice] Qual combina com o FII?
+[warm, playful voice] Subiu hoje.
 
-[warm, playful voice] A cesta veio primeiro
+[warm, playful voice] Ação da loja
 
-[warm, playful voice] A cesta reúne imóveis
+[warm, playful voice] Caiu hoje.
 
-[warm, playful voice] Agora reúne negócios agrícolas.
+[warm, playful voice] O placar junta muitas ações. A loja é só uma delas.
 
-[warm, playful voice] Agora reúne imóveis urbanos.
+[warm, playful voice] O Ibovespa mostra o grupo. Uma ação pode cair enquanto o grupo sobe.
 
-[warm, playful voice] Procure os imóveis urbanos.
+[warm, playful voice] O que o Ibovespa mostra?
 
-[warm, playful voice] O que está dentro do fundo ajuda a reconhecer sua proposta.
+[warm, playful voice] Só a padaria
+
+[warm, playful voice] Todas as ações iguais
+
+[warm, playful voice] Um grupo de ações
+
+[warm, playful voice] A padaria foi por outro caminho
+
+[warm, playful voice] O placar copia a padaria
+
+[warm, playful voice] Ação da padaria
+
+[warm, playful voice] Compare os dois cartões. Eles mudaram do mesmo jeito?
+
+[warm, playful voice] O placar resume o grupo. A padaria subiu mesmo com o Ibovespa em queda.
 
 [warm, playful voice] Chegou uma mensagem estranha. Como se proteger?
 
@@ -2323,6 +2407,10 @@
 [warm, playful voice] Sem aviso.
 
 [warm, playful voice] Recebeu 1.
+
+[warm, playful voice] FII
+
+[warm, playful voice] Fiagro
 
 [warm, playful voice] Fundo imobiliário
 

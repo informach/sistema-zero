@@ -1,39 +1,39 @@
-# Ser dono de um pedacinho
+# Renda fixa
 
 Fonte de produção. Depois dos dois vídeos, a criança participa da seção Faça você.
 
-## Parte 1. Um pedacinho da empresa
+## Parte 1. Três bilhetes
 
-**Objetivo:** Reconhecer a ação como um pedacinho de uma empresa cujo preço pode subir ou cair, sem promessa de ganho.
+**Objetivo:** Reconhecer, em três bilhetes, um número já decidido, um número que pode mudar e a mistura dos dois, e conhecer as palavras renda fixa e risco.
 
 **Clipe:** `olitef-explorador-fundamentos-a12-p01`
 
-**Na tela:** No "Lembra da fatia de pizza?", a pizza da aula anterior aparece por um instante no canto. No "Imagine que a sorveteria da Vila foi dividida em muitos pedacinhos", a fachada da sorveteria se divide em pedacinhos, como um quebra-cabeça. No "Debinha comprou um por dez fichas", um pedacinho vai para a mão de Debinha, e dez fichas vão para o balcão. No "Agora eu sou dona da sorveteria!", a Debinha fala, segurando o pedacinho; a fachada continua dividida. No "Só que o preço desse pedacinho pode mudar", do pedacinho saem dois caminhos, um para cima e outro para baixo. No "Se chega o verão", o caminho de cima ganha sol, fila na sorveteria e doze fichas na mesma escala das dez. No "Se vem o frio", o caminho de baixo ganha casacos e cachecóis, a sorveteria vazia e oito fichas. No "Qual dos dois mostra uma queda?", pausa de três segundos com os dois caminhos parados. No "No caminho do frio", as oito fichas ficam lado a lado com as dez, por pares, e as duas sem par ganham contorno. No "E amanhã, sobe ou cai?", um ponto de interrogação no céu e os dois caminhos piscam juntos. No "Agora é a sua vez", a bifurcação fica parada, sem caminho marcado.
+**Na tela:** No "O time da Vila pediu a bola de Debinha emprestada", quadra da Vila: o time, figurantes, recebe a bola de Debinha. Helena entra pela esquerda. No "Ela abriu três bilhetes", vista de cima da mesa: três bilhetes fechados; as mãos de Debinha abrem o primeiro. No "No primeiro estão desenhadas três fichas", o primeiro bilhete mostra três fichas. No "como se tivesse um cadeado", um cadeado fecha ao lado das três fichas. No "No segundo bilhete, é uma ficha para cada gol", o segundo bilhete mostra uma bola no gol, uma seta e uma ficha. No "quantas fichas Debinha ganha?", dois gols desenhados ao lado do segundo bilhete, com dois lugares vazios de ficha escondidos numa nuvem. Pausa de 3 s. No "Duas!", uma ficha aparece para cada gol, uma por vez. No "Esse número pode mudar, como um ponteiro", um ponteiro oscila ao lado do segundo bilhete. No "duas fichas certas e mais uma por gol", o terceiro bilhete mostra duas fichas com o cadeado e uma ficha com o ponteiro. No "Os adultos também combinam assim", dois adultos, figurantes, apertam as mãos ao lado dos três bilhetes. No "o nome é renda fixa", um laço junta os três bilhetes, com as palavras renda fixa. No "O que fica fixo é a regra", a linha escrita em cada bilhete fica parada, enquanto o ponteiro do segundo oscila. No "Essa chance de alguma coisa dar errado se chama risco", o time e Debinha com a bola; o lugar das fichas prometidas fica vazio por um instante, com uma interrogação.
 
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] Lembra da fatia de pizza? Uma ação é um pedacinho de uma empresa. Imagine que a sorveteria da Vila foi dividida em muitos pedacinhos, e Debinha comprou um por dez fichas. Agora eu sou dona da sorveteria! Dona de uma partezinha, Debinha.
+[upbeat, welcoming voice] O time da Vila pediu a bola de Debinha emprestada e vai dar fichas em troca. Ela abriu três bilhetes, cada um com um combinado. No primeiro estão desenhadas três fichas, com qualquer resultado no jogo. Esse número já está decidido, como se tivesse um cadeado.
 
-[interested, animated voice] Só que o preço desse pedacinho pode mudar. Se chega o verão e a sorveteria vende muito, as pessoas podem querer pagar mais por ele, doze fichas. Se vem o frio e ela vende pouco, o preço pode cair para oito. Num caminho subiu, no outro caiu. Qual dos dois mostra uma queda?
+[engaging, energetic, conversational voice] No segundo bilhete, é uma ficha para cada gol. Se o time fizer dois gols, quantas fichas Debinha ganha? Duas! Se não fizer nenhum, ela não ganha nenhuma. Esse número pode mudar, como um ponteiro. No terceiro bilhete, aparecem as duas coisas juntas: duas fichas certas e mais uma por gol.
 
-[thoughtful] No caminho do frio, o preço ficou menor do que as dez do começo. E amanhã, sobe ou cai? Ninguém sabe. Pode subir, pode cair ou ficar igual, e ninguém pode prometer ganho. Agora é a sua vez de comparar os caminhos.
+[thoughtful] Os adultos também combinam assim quando emprestam dinheiro. Se a regra do ganho é combinada no começo, o nome é renda fixa. O que fica fixo é a regra: o número ainda pode mudar. E quem prometeu pode não conseguir pagar. Essa chance de alguma coisa dar errado se chama risco.
 ```
 
-## Parte 2. A feira e o placar
+## Parte 2. Prefixada, pós-fixada e híbrida
 
-**Objetivo:** Distinguir a bolsa, o lugar onde se negociam ações, do Ibovespa, um número que resume um grupo de ações.
+**Objetivo:** Dar nome aos três combinados da renda fixa: prefixada, pós-fixada e híbrida.
 
 **Clipe:** `olitef-explorador-fundamentos-a12-p02`
 
-**Na tela:** No "Onde as pessoas compram e vendem pedacinhos de empresas?", pedacinhos de várias lojas da Vila flutuam no quadro. No "Num lugar parecido com uma feira", uma feira com barracas em que se trocam cartões de pedacinhos, que logo vira um painel de computadores fictício, sem botão de compra. No "No Brasil, a bolsa se chama B3", o cartão B3 aparece sobre a feira, com um contorno tracejado em volta do lugar. No "E o Ibovespa?", o cartão Ibovespa aparece do outro lado. No "como o placar de um time", meme vetorial de dois segundos: um placar de futebol com o time na frente. No "não conta o que cada jogador fez", os jogadores ficam lado a lado, de costas, sem mostrar quem jogou bem. No "Hoje o jornal da Vila disse que o Ibovespa subiu", o placar do Ibovespa ganha uma seta para cima. No "dá para dizer que todas as ações do grupo subiram?", pausa final de quatro segundos com as ações do grupo cobertas por cartões virados.
+**Na tela:** No "Na renda fixa, a regra é combinada no começo", os três bilhetes da parte anterior, pequenos, ao lado de Helena. No "O do cadeado, com o número já decidido", o bilhete das três fichas vem para o meio, com o cadeado fechado. No "Pré quer dizer antes", uma linha do tempo curta: o cadeado fecha antes do jogo. A palavra prefixada fica embaixo. No "Pós quer dizer depois", na mesma linha do tempo, o ponteiro só para depois do jogo. A palavra pós-fixada fica embaixo. No "como um suco de duas frutas", meme vetorial de 2 s: duas frutas caem no mesmo copo; o bilhete com o cadeado e o ponteiro aparece ao lado, com a palavra híbrida. No "Agora olhe este bilhete", um bilhete novo mostra três fichas e três jogos com resultados diferentes. No "Qual é o nome dele?", o bilhete novo no meio e os três nomes embaixo, sem destaque. Pausa de 3 s. No "Prefixada!", o bilhete vai para perto do cadeado, que fecha. No "Ele acompanha números do jornal", o ponteiro sai do gol e se liga ao maestro da Selic e à cesta do IPCA. No "Agora é a sua vez!", os três bilhetes embaralhados e três espaços vazios: o cadeado, o ponteiro e os dois juntos.
 
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] Onde as pessoas compram e vendem pedacinhos de empresas? Num lugar parecido com uma feira, só que organizado por computadores: a bolsa de valores. No Brasil, a bolsa se chama B3. Ela é o lugar onde quem quer vender encontra quem quer comprar.
+[upbeat, welcoming voice] Na renda fixa, a regra é combinada no começo. Volte aos três bilhetes de Debinha, porque cada um tem um nome. O do cadeado, com o número já decidido, é a renda fixa prefixada. Pré quer dizer antes: o número foi decidido antes.
 
-[engaging, energetic, conversational voice] E o Ibovespa? Ele não é um lugar: é um número que resume como foi um grupo de ações, como o placar de um time. O placar conta como o time inteiro foi no jogo, mas não conta o que cada jogador fez.
+[engaging, energetic, conversational voice] O do ponteiro, com uma ficha por gol, é a pós-fixada. Pós quer dizer depois: só depois do jogo a gente sabe o número. E o terceiro, com o cadeado e o ponteiro juntos, é a híbrida, uma mistura, como um suco de duas frutas. Agora olhe este bilhete: três fichas, com qualquer resultado. Qual é o nome dele? Prefixada!
 
-[curious] Hoje o jornal da Vila disse que o Ibovespa subiu. Então pense comigo: só com essa notícia, dá para dizer que todas as ações do grupo subiram?
+[upbeat, encouraging voice] No dinheiro dos adultos, o ponteiro não acompanha gols. Ele acompanha números do jornal, como a Selic e o IPCA. Agora é a sua vez! Separe os bilhetes do time e depois dê o nome a cada combinado dos adultos.
 ```

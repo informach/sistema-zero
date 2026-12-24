@@ -16,8 +16,9 @@ const BODY_BYTES = 4 * 1024
  *   `admin`), e a do convidado só abre as rotas da sala.
  * - **O Admin (MP-48):** ler é da equipe (`TEAM_ROLES`); encerrar e decidir pedem a moderação
  *   (`TEAM_ADMIN_ROLES`) e vão para a Auditoria (`audit`, alvo = a sala ou a denúncia). Só as
- *   cinco operações cadastradas: nenhum curinga em `/multiplayer/v1/admin/*`. O serviço confere o
+ *   operações cadastradas: nenhum curinga em `/multiplayer/v1/admin/*`. O serviço confere o
  *   papel de novo.
+ * - **Capacidade e custo (MP-54):** `capacity` é leitura da equipe, como o uso.
  */
 export function multiplayerSupervisionRoutes(token: string): Route[] {
   const base = {
@@ -49,7 +50,7 @@ export function multiplayerSupervisionRoutes(token: string): Route[] {
       pathPattern: '/multiplayer/v1/guardian/children/:profileId/rooms/:roomId/:action',
       rateLimit: { max: 20, windowMs: 60_000, by: 'principal' },
     },
-    ...(['rooms', 'reports', 'usage'] as const).map(
+    ...(['rooms', 'reports', 'usage', 'capacity'] as const).map(
       (list): Route => ({
         ...base,
         id: `multiplayer-admin-${list}`,

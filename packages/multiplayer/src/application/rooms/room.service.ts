@@ -1,7 +1,7 @@
 import { createHash, randomUUID } from 'node:crypto'
 import { MULTIPLAYER_LIMITS_V1 } from '@sistemazero/core/multiplayer'
 import { type RoomOrigin, roomOriginAuthor } from '@sistemazero/core/multiplayer/room-origin'
-import { and, asc, eq, inArray, lte, ne } from 'drizzle-orm'
+import { and, asc, eq, inArray, lte, ne, sql } from 'drizzle-orm'
 import { z } from 'zod'
 import { actorDisplayLabel, type MultiplayerActor, seatSessionOf } from '../../domain/actor'
 import type { HostingPolicy } from '../../domain/ports/hosting-policy.port'
@@ -32,6 +32,7 @@ import {
   type RoomTransaction,
   withRoomTransaction,
 } from '../../infrastructure/persistence/drizzle/transaction'
+import type { CapacityNode, CapacityPolicy } from '../operations/capacity-policy'
 import { closeLockedRoom } from './close-room'
 import { RoomOriginRequestSchema } from './room-origin-request'
 
@@ -152,6 +153,25 @@ function originRequestKey(origin: z.infer<typeof RoomOriginRequestSchema>): unkn
   return [origin.kind, origin.publicationId, origin.revision]
 }
 
+/** O desfecho de uma criação, para as métricas e os rastros (MP-54). */
+export interface RoomCreateObservation {
+  outcome: 'created' | 'refused' | 'failed' | 'preparing'
+  durationMs: number
+  code?: RoomRefusal['code']
+  capacityCause?: RoomRefusal['capacityCause']
+  /** O consumo da capacidade global na hora da decisão (só quando a capacidade decidiu). */
+  utilization?: number
+  roomId?: string
+}
+
+/**
+ * As salas que ocupam capacidade (MP-54): todas as abertas, menos a reservada cujo prazo venceu
+ * sem processo dono (ela fecha na varredura e não chega a abrir kernel).
+ */
+export function capacityOpenRooms(now: Date) {
+  return sql`(${rooms.status} in ('lobby','running','recovering','draining') or (${rooms.status} = 'reserved' and ${rooms.leaseUntil} > ${now.toISOString()}::timestamptz))`
+}
+
 /**
  * Reserva atômica de sala e de lugar (MP-17). Três salas por perfil autor, uma sala por
  * anfitrião e quatro lugares por sala, com reservas e reconexões contando entre os quatro. Os
@@ -166,6 +186,15 @@ export class RoomService {
       origins: RoomOriginResolver
       clock: () => Date
       processId: string
+      /**
+       * MP-54: a admissão por capacidade global. A contagem é feita no banco, na transação da
+       * criação, sob a trava `mp.capacity`; o nó diz o próprio estado (drenando, lugares do pool,
+       * memória do contêiner).
+       */
+      capacity: { policy: CapacityPolicy; node: () => CapacityNode }
+      /** MP-54: cada criação termina aqui (métricas, rastro, registro da recusa). */
+      observe?: (observation: RoomCreateObservation) => void
+      monotonic?: () => number
     },
   ) {}
 
@@ -178,6 +207,45 @@ export class RoomService {
     actor: MultiplayerActor,
     raw: CreateRoomInput,
     options: { readonly signal?: AbortSignal } = {},
+  ): Promise<CreatedRoom> {
+    const monotonic = this.deps.monotonic ?? (() => performance.now())
+    const startedAt = monotonic()
+    let utilization: number | undefined
+    try {
+      const created = await this.createChecked(actor, raw, options, (value) => {
+        utilization = value
+      })
+      this.deps.observe?.({
+        outcome: 'created',
+        durationMs: monotonic() - startedAt,
+        roomId: created.roomId,
+        ...(utilization === undefined ? {} : { utilization }),
+      })
+      return created
+    } catch (error) {
+      this.deps.observe?.({
+        outcome:
+          error instanceof RoomRefusal
+            ? 'refused'
+            : error instanceof RoomOriginPreparing
+              ? 'preparing'
+              : 'failed',
+        durationMs: monotonic() - startedAt,
+        ...(error instanceof RoomRefusal ? { code: error.code } : {}),
+        ...(error instanceof RoomRefusal && error.capacityCause
+          ? { capacityCause: error.capacityCause }
+          : {}),
+        ...(utilization === undefined ? {} : { utilization }),
+      })
+      throw error
+    }
+  }
+
+  private async createChecked(
+    actor: MultiplayerActor,
+    raw: CreateRoomInput,
+    options: { readonly signal?: AbortSignal },
+    measured: (utilization: number) => void,
   ): Promise<CreatedRoom> {
     const parsed = CreateRoomInputSchema.safeParse(raw)
     if (!parsed.success) return refuse('RULES_INVALID')
@@ -201,7 +269,14 @@ export class RoomService {
     }
     const { hold } = resolution.room
     try {
-      const created = await this.createResolved(actor, input, resolution.room, now, signal)
+      const created = await this.createResolved(
+        actor,
+        input,
+        resolution.room,
+        now,
+        signal,
+        measured,
+      )
       // A sala nasceu (ou já existia, na repetição): as regras dela ficam no processo.
       hold?.commit(this.deps.clock())
       return created
@@ -216,6 +291,7 @@ export class RoomService {
     resolved: ResolvedRoomOrigin,
     now: Date,
     signal: AbortSignal | undefined,
+    measured: (utilization: number) => void,
   ): Promise<CreatedRoom> {
     const { origin, manifest, ownershipReceiptHash } = resolved
     // Só a revisão presa abre sala: pedido de outra revisão não escolhe o que o servidor roda. O
@@ -311,6 +387,26 @@ export class RoomService {
         const slots = new SlotRepository(context)
         const slot = await slots.available()
         if (!slot) return refuse('AUTHOR_ROOM_LIMIT')
+        // MP-54: a capacidade global é a última conferência antes de gravar, sob a trava própria
+        // (sempre DEPOIS das do autor e dos anfitriões: a ordem nunca se inverte). A contagem é a
+        // exata deste instante; a recusa não mexe em nenhuma sala aberta.
+        await context.db.execute(
+          sql`select pg_advisory_xact_lock(hashtextextended('mp.capacity',0))`,
+        )
+        const [load] = await context.db
+          .select({
+            global: sql<number>`count(*)::int`,
+            node: sql<number>`(count(*) filter (where ${rooms.processId} = ${this.deps.processId}))::int`,
+          })
+          .from(rooms)
+          .where(capacityOpenRooms(now))
+        const admission = this.deps.capacity.policy.admit(this.deps.capacity.node(), {
+          globalOpenRooms: load?.global ?? 0,
+          nodeOpenRooms: load?.node ?? 0,
+        })
+        measured(admission.utilization)
+        if (!admission.admitted)
+          throw new RoomRefusal('CAPACITY_REACHED', undefined, { capacityCause: admission.cause })
         const reservedUntil = new Date(now.getTime() + ROOM_RESERVATION_MS)
         const room = await new RoomRepository(context).insert({
           id: randomUUID(),

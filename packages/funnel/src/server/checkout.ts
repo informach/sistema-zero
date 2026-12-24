@@ -9,6 +9,7 @@ import {
 import { executeCheckoutPlan } from './checkout-dispatch'
 import { runPostPayment } from './checkout-fulfillment'
 import type { CheckoutPlan } from './checkout-plan'
+import { usesFamilyPackage } from './kids-sales'
 
 export { runPostPayment } from './checkout-fulfillment'
 
@@ -60,6 +61,8 @@ export interface ResolvedOffer {
 }
 
 export interface CheckoutDeps {
+  /** Enquanto o pacote familiar está em operação, o checkout antigo não cria outra cobrança. */
+  familyPackage?: boolean
   /** Identificador resolvido por entrada S2S autenticada; ausente mantém o cookie do funil. */
   leadId?: string
   termsVersion?: string
@@ -311,10 +314,20 @@ type ChosenOffer =
  * irmã vem do catálogo (a principal usa o nome do funil, como sempre).
  */
 async function resolveChosenOffer(
-  deps: Pick<CheckoutDeps, 'gateway' | 'resolveOffer' | 'log'>,
+  deps: Pick<CheckoutDeps, 'familyPackage' | 'gateway' | 'resolveOffer' | 'log'>,
   funnel: string | null,
   requestedSlug: string | undefined,
 ): Promise<ChosenOffer> {
+  const funnelDef = getFunnelByKey(funnel)
+  if (deps.familyPackage && funnelDef && usesFamilyPackage(funnelDef))
+    return {
+      ok: false,
+      response: jsonError(
+        'O Kids faz parte da assinatura do Sistema Zero Família.',
+        409,
+        'OFFER_UNAVAILABLE',
+      ),
+    }
   const principal = await deps.resolveOffer(funnel)
   if (!principal)
     return {
@@ -335,7 +348,6 @@ async function resolveChosenOffer(
   // e dentro do contrato: a MESMA régua da página (`isPageOffer`). Slug qualquer no corpo (uma
   // oferta de presente, de campanha, de outro produto) continua 400.
   const principalOffer = await getActiveOffer(deps.gateway, principal.offerSlug, { log: deps.log })
-  const funnelDef = getFunnelByKey(funnel)
   const allowed =
     principalOffer?.altOffer?.slug === requestedSlug ||
     (funnelDef !== null &&
@@ -951,7 +963,7 @@ export async function pixStatus(
  */
 export async function quoteCheckout(
   request: Request,
-  deps: Pick<CheckoutDeps, 'gateway' | 'repo' | 'resolveOffer'>,
+  deps: Pick<CheckoutDeps, 'familyPackage' | 'gateway' | 'repo' | 'resolveOffer'>,
 ): Promise<Response> {
   const body = await safeJson(request)
   const couponCode = readCouponCode(body)

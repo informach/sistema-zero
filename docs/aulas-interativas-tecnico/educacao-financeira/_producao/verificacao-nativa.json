@@ -1,6 +1,6 @@
 {
   "courses": 9,
-  "lessonPlacements": 129,
+  "lessonPlacements": 135,
   "adultLessonPractices": 108,
   "adultCourseAssessments": 2,
   "libraries": 34,
@@ -31,11 +31,11 @@
       "files": [
         {
           "file": "docs/aulas-interativas/explorador/educacao-financeira/avaliacao/simulado.json",
-          "sha256": "5f32a63b879d25ba4a9ec3c34cdd188896836a9fdbc56287a9df31684d7e6628"
+          "sha256": "35a78918bdedc971280004e387f4ef6c1a40757f78d567447d47d166908ba783"
         },
         {
           "file": "docs/aulas-interativas/explorador/bibliotecas/educacao-financeira/importacao/educacao-financeira-explorador-avaliacao-parte-01.biblioteca.json",
-          "sha256": "f4c57dea5957c206f51723f86c145af30a9e2229d2a204e8b3a52d4149fc5403"
+          "sha256": "e3b0a6a4518e7c6fc3121db68af2830954eb4e1c0032b46d99962e6ea9c19fdd"
         }
       ]
     },

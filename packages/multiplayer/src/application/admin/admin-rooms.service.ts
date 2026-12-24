@@ -36,7 +36,7 @@ const READERS = new Set<string>(TEAM_ROLES)
 const MODERATORS = new Set<string>(TEAM_ADMIN_ROLES)
 /** O motivo gravado na sala que a equipe encerrou (`rooms.close_reason`). */
 export const ADMIN_CLOSE_REASON = 'admin-closed'
-const FUSO = 'America/Sao_Paulo'
+export const FUSO = 'America/Sao_Paulo'
 const uuid = z.uuid()
 type Room = typeof rooms.$inferSelect
 type Seat = typeof roomParticipants.$inferSelect
@@ -49,6 +49,17 @@ const CursorSchema = z.tuple([z.iso.datetime({ offset: true }), z.uuid()])
 
 const refuse = (code: ConstructorParameters<typeof RoomRefusal>[0]): never => {
   throw new RoomRefusal(code)
+}
+
+/**
+ * A equipe falando por si mesma: ler é `TEAM_ROLES`, moderar é `TEAM_ADMIN_ROLES`. Sessão em nome
+ * de outro (suporte, perfil, Kids) nunca. Conferido antes de tocar o banco.
+ */
+export function assertTeamActor(actor: MultiplayerActor, need: 'read' | 'moderate'): void {
+  if (actor.delegatedSession || actor.subjectId.toLowerCase() !== actor.accountId.toLowerCase())
+    refuse('SPACE_FORBIDDEN')
+  if (!READERS.has(actor.role)) refuse('SPACE_FORBIDDEN')
+  if (need === 'moderate' && !MODERATORS.has(actor.role)) refuse('SPACE_FORBIDDEN')
 }
 
 /**
@@ -578,10 +589,7 @@ export class AdminRoomsService {
 
   /** A equipe falando por si; a moderação pede a administração. */
   private assertTeam(actor: MultiplayerActor, need: 'read' | 'moderate') {
-    if (actor.delegatedSession || actor.subjectId.toLowerCase() !== actor.accountId.toLowerCase())
-      refuse('SPACE_FORBIDDEN')
-    if (!READERS.has(actor.role)) refuse('SPACE_FORBIDDEN')
-    if (need === 'moderate' && !MODERATORS.has(actor.role)) refuse('SPACE_FORBIDDEN')
+    assertTeamActor(actor, need)
   }
 
   private idOf(raw: string): string {

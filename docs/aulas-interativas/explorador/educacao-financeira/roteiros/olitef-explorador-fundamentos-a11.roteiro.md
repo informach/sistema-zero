@@ -1,39 +1,39 @@
-# Quem deve e quem protege
+# Guardar para usar depois
 
 Fonte de produção. Depois dos dois vídeos, a criança participa da seção Faça você.
 
-## Parte 1. Quem recebe o empréstimo?
+## Parte 1. De onde veio o aumento?
 
-**Objetivo:** Seguir a seta de cada cartão até quem recebeu o dinheiro e separar o empréstimo, que precisa ser devolvido, da participação, que é um pedacinho da empresa.
+**Objetivo:** Mostrar que o dinheiro guardado aumenta com depósito ou com rendimento e que o cofrinho não cria fichas.
 
 **Clipe:** `olitef-explorador-fundamentos-a11-p01`
 
-**Na tela:** No "Debinha quer descobrir quem combinou devolver o dinheiro", Debinha com três cartões em leque. No "No primeiro está escrito CDB", o cartão CDB vai para o centro. No "Siga a seta", uma seta sai da mão de um adulto carregando fichas e chega ao prédio do banco, sem logotipo. No "quem pegou emprestado e combinou devolver foi o banco", uma seta de volta tracejada sai do banco em direção à pessoa. No "No segundo cartão está escrito debênture", o cartão debênture vai para o centro; a seta chega a uma fábrica de bicicletas, com a seta de volta tracejada. No "O terceiro cartão é diferente", o cartão ação aparece com a fábrica dividida em fatias e uma fatia destacada, sem seta de volta. No "como uma fatia de uma pizza", meme vetorial de dois segundos: uma pizza com uma fatia saindo. No "quais são empréstimo e qual é participação?", pausa final de três segundos com os três cartões soltos e dois espaços vazios, um com a seta de volta e outro com a fatia.
+**Na tela:** No "Debinha abre o cofrinho e encontra três fichas", mesa do quarto: o cofrinho aberto com três fichas; Debinha segura duas na mão. Helena entra pela esquerda. No "coloca lá dentro e fecha a tampa", as duas fichas entram pela fenda, com origem e chegada à vista, e a tampa fecha. No "Mostre nos dedos.", cofrinho fechado. Pausa de 4 s. No "Cinco!", a tampa abre e as fichas acendem uma por número, as três de antes num grupo e as duas novas noutro. No "O cofrinho não fabrica fichas", meme vetorial de 2 s: o cofrinho com chapéu de mágico e um X por cima. No "Num banco, às vezes o dinheiro guardado ganha um pouquinho a mais", um extrato desenhado com três linhas: o que tinha, depósito e rendimento, cada uma com um ícone. No "a linha do rendimento fica vazia", a linha do rendimento fica vazia.
 
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] Debinha quer descobrir quem combinou devolver o dinheiro em três cartões. No primeiro está escrito CDB. Siga a seta: o dinheiro vai da pessoa para o banco. Então, no CDB, quem pegou emprestado e combinou devolver foi o banco.
+[curious] Debinha abre o cofrinho e encontra três fichas. Ela traz mais duas na mão, coloca lá dentro e fecha a tampa. Quantas fichas tem no cofrinho agora? Mostre nos dedos.
 
-[engaging, energetic, conversational voice] No segundo cartão está escrito debênture. Aqui a seta vai até uma empresa, a fábrica de bicicletas da Vila. É outro empréstimo, e quem combinou devolver é a empresa.
+[pleased, lively voice] Cinco! O aumento veio das duas fichas que Debinha colocou. O cofrinho não fabrica fichas, ele só guarda. Guardar uma parte para usar depois é poupar, e o dinheiro que a gente coloca para guardar se chama depósito.
 
-[curious] O terceiro cartão é diferente, porque uma ação não é empréstimo: é um pedacinho da empresa, como uma fatia de uma pizza. Ninguém combinou devolver o dinheiro de quem comprou a fatia. Agora é a sua vez de separar os cartões: quais são empréstimo e qual é participação?
+[thoughtful] Num banco, às vezes o dinheiro guardado ganha um pouquinho a mais com o tempo, e esse ganho se chama rendimento. Ele aparece separado, numa linha só dele. No cofrinho de Debinha, a linha do rendimento fica vazia, porque ali ninguém paga nada a mais.
 ```
 
-## Parte 2. Uma proteção com regras
+## Parte 2. Dá para usar a tempo?
 
-**Objetivo:** Reconhecer que a proteção do FGC vale para alguns produtos, dentro de regras e limites, e que estar na vitrine de um banco não basta.
+**Objetivo:** Escolher onde guardar pelo dia em que o dinheiro vai ser usado e conhecer a palavra liquidez.
 
 **Clipe:** `olitef-explorador-fundamentos-a11-p02`
 
-**Na tela:** No "Lembra do CDB", o cartão CDB com a seta de volta tracejada do banco. No "E se o banco quebrar e não conseguir pagar?", a seta de volta se apaga; pausa de três segundos. No "existe uma proteção chamada FGC", um escudo com as letras FGC cobre o cartão CDB. No "Só que esse escudo não protege tudo", o escudo encolhe até o tamanho do cartão. No "essas regras ficam escritas", uma folha de regras com três ícones em linha (produto, lugar e limite), sem texto miúdo. No "Na vitrine de um banco da Vila", uma vitrine com três cartões lado a lado, CDB, depósito na cooperativa e ação, nenhum com escudo. No "Será que todos ficam protegidos pelo escudo", pausa final de quatro segundos com o escudo parado acima da vitrine, sem cobrir nenhum cartão.
+**Na tela:** No "Poupar é guardar para depois", o cofrinho da parte anterior, pequeno, ao lado de uma folha de calendário. No "Dedé vai precisar de fichas amanhã", Dedé com o bilhete do passeio, desenhado com um ônibus. Helena entra pela esquerda. No "Oba, amanhã tem passeio!", Dedé fala e mostra o bilhete do passeio. No "Ele guardou fichas em duas caixas", duas caixas iguais: a A com a tampa aberta e a letra A, a B com cadeado e a letra B. No "hoje ainda é dia um", faixa de calendário com hoje, amanhã e dia cinco; hoje destacado. No "qual caixa ajuda Dedé?", o destaque passa para amanhã; as caixas paradas. Pausa de 3 s. No "A caixa A, porque ela já abre", Dedé tira fichas da caixa A. No "As fichas da caixa B existem, mas ainda estão presas", as fichas aparecem por uma janelinha da caixa B, com o cadeado fechado. No "a gente diz que ele tem liquidez", a palavra liquidez aparece em cima da caixa A. No "um líquido que corre fácil", meme vetorial de 2 s: a água sai fácil de um copo inclinado, e as fichas saem da caixa A do mesmo jeito. No "A caixa A tem mais liquidez do que a caixa B", as duas caixas lado a lado, uma aberta e a outra com o cadeado. No "vale pensar no dia em que você vai usar", o bilhete do passeio para sobre um dia do calendário e pisca uma vez. No "Agora é a sua vez!", o calendário volta para hoje, com as duas caixas fechadas e a seta de avançar.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Lembra do CDB, em que o banco combinou devolver? E se o banco quebrar e não conseguir pagar? Para alguns produtos, como o CDB, existe uma proteção chamada FGC. Ela funciona como um escudo: se o banco não conseguir pagar, o FGC devolve o dinheiro até um limite.
+[upbeat, welcoming voice] Poupar é guardar para depois. E esse depois tem dia para chegar! Dedé vai precisar de fichas amanhã, para pagar o passeio. Oba, amanhã tem passeio! Ele guardou fichas em duas caixas. A caixa A abre a qualquer hora. A caixa B tem um cadeado que só abre no dia cinco, e hoje ainda é dia um.
 
-[thoughtful] Só que esse escudo não protege tudo. Ele vale para certos produtos, em certos lugares e até um certo valor, e essas regras ficam escritas. Se um produto está fora das regras, o escudo não cobre.
+[curious] Então, amanhã, qual caixa ajuda Dedé? A caixa A, porque ela já abre. As fichas da caixa B existem, mas ainda estão presas. Quando dá para usar o dinheiro logo, sem perder uma parte dele, a gente diz que ele tem liquidez. Lembra a água, um líquido que corre fácil. A caixa A tem mais liquidez do que a caixa B.
 
-[upbeat, encouraging voice] Na vitrine de um banco da Vila aparecem vários cartões juntos: um CDB, um depósito numa cooperativa e uma ação. Será que todos ficam protegidos pelo escudo só porque estão na mesma vitrine?
+[upbeat, encouraging voice] Por isso, antes de guardar, vale pensar no dia em que você vai usar. Agora é a sua vez! Avance os dias, veja quando cada caixa abre e ajude Dedé a escolher.
 ```

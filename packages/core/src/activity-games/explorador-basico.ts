@@ -1,8 +1,9 @@
+import { EXPLORADOR_ANO_ISLANDS, paradasDoAno } from './explorador-ano'
 import type { FaiscaTrailStop } from './intermediario'
 
 /**
  * A trilha PÚBLICA da Matemática · Explorador · Básico (versão 2, proposta do canvas de
- * 16/12/2026): os cinco acampamentos do curso “Detetives dos números e das formas” e as 18
+ * 16/12/2026): os oito acampamentos do curso “Detetives dos números e das formas” e as 32
  * paradas, uma por aula. Como na Faísca, não traz rodada, solução nem o objetivo olímpico.
  *
  * Cada jogo sobe do objeto ao desenho e ao número: a rodada 1 mexe nas peças, a rodada 2 mostra o
@@ -14,7 +15,8 @@ export const EXPLORADOR_BASICO_ISLANDS = [
   { number: 2, title: 'Medir e organizar' },
   { number: 3, title: 'Igualdades e caminhos' },
   { number: 4, title: 'Garantir e operar' },
-  { number: 5, title: 'Tempo e extremos' },
+  { number: 5, title: 'Tempo, extremos e números grandes' },
+  ...EXPLORADOR_ANO_ISLANDS,
 ] as const
 
 export const EXPLORADOR_BASICO_STOPS: readonly FaiscaTrailStop[] = [
@@ -162,4 +164,5 @@ export const EXPLORADOR_BASICO_STOPS: readonly FaiscaTrailStop[] = [
     skill: 'O maior e o menor',
     home: 'A maior carta vai nas dezenas. A criança pode tirar duas cartas de 0 a 9 e formar o maior número possível.',
   },
+  ...paradasDoAno('basico'),
 ]

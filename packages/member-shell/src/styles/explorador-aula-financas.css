@@ -196,6 +196,9 @@
       flex-direction: row;
       justify-content: space-between;
     }
+    .ex-fin .ex-lados:has(> :nth-child(3)) b {
+      flex: none;
+    }
     .ex-fin .ex-opcoes button {
       flex: auto;
     }

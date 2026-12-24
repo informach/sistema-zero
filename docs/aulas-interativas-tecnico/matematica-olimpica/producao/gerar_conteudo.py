@@ -114,6 +114,11 @@ def make_course(band):
             th=adapt_theory(band,k,th)
             q=problem(SKILL_TOPIC[k][0],1,14)
             lessons.append(dict(id=k,numero=len(lessons)+1,titulo=t,assunto=k,teoria=th,erro='Conferir domínio, unidade, condições e a validade da transformação usada.',partes=[make_part('ideia',t,th),make_part('aplicar','Um exemplo para conferir',q['prompt']+' '+q['solution']+' Quando terminar, clique em Concluir aula.')],unidades=[],experiencia=tech,verificacao=q,objetivo='Aplicar e justificar a relação apresentada no complemento.',prerequisitos='Conferir o domínio dos fundamentos indicados no mapa do curso.'))
+        if band=='explorador':
+            # O conteúdo da BNCC do 2º e do 3º ano e da prova (24/12/2026): aulas 19 a 32, só desta faixa.
+            from explorador_ano import AULAS_DO_ANO
+            for extra in AULAS_DO_ANO:
+                lessons.append(dict(numero=len(lessons)+1,assunto=extra['id'],partes=[],unidades=[],objetivo='',**extra))
         if band in ('explorador','construtor','inventor','arquiteto','visionario','realizador'):
             # Os vídeos do Explorador, do Construtor, do Inventor, do Arquiteto, do Visionário e do Realizador (revisão de
             # 22/12/2026, flat 2D): fala, objetivo, títulos e Na tela vêm de explorador_video/, construtor_video/,
@@ -132,6 +137,10 @@ def make_course(band):
                 for key,clipe in zip(chaves(a['numero']),v['clipes']):
                     fala,linhas=montar(clipe);partes.append(make_part(key,clipe['titulo'],fala,na_tela(linhas)))
                 a.update(partes=partes,objetivo=v['objetivo'],falaDoVideo=True)
+                if band=='explorador':
+                    from explorador_video.verificacoes import ERRO,VERIFICACAO
+                    a['verificacao']={**a['verificacao'],**VERIFICACAO.get(a['numero'],{})}
+                    a['erro']=ERRO.get(a['numero'],a['erro'])
     meta['apresentador']=('Helena, desenhada em flat 2D e com a voz do ElevenLabs; André, Débora e o Zappy dizem frases curtas com a própria voz.' if band=='realizador' else 'Helena, desenhada em flat 2D e com a voz do ElevenLabs; Dedé, Debinha e o Zappy dizem frases curtas com a própria voz.') if band in FLAT2D else 'A definir pela direção: Helena ou Júlio. Avatar em vídeo; nenhuma voz foi atribuída.'
     meta['aulas']=lessons
     return meta

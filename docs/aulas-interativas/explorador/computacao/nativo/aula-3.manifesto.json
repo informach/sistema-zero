@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: A faixa da feira\n\nContar repetições de um par e prever o desenho produzido.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a03-p01"
+      "plannedVideo": "Título: A faixa da feira\n\nContar repetições de um par, prever o desenho produzido e dar a cada máquina o comando que ela conhece.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a03-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Um pedido menor\n\nContar repetições de um par e prever o desenho produzido.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a03-p02"
+      "plannedVideo": "Título: Um pedido menor\n\nContar repetições de um par, prever o desenho produzido e dar a cada máquina o comando que ela conhece.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a03-p02"
     },
     {
       "key": "faca-voce",
@@ -35,7 +35,7 @@
                 "config": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "faixa",
-                  "historia": "Esta é a prensa do clube. O robô que você conheceu anda com setas, mas a prensa não anda: ela só sabe carimbar. Cada máquina entende os seus próprios comandos. O carimbo da prensa tem dois desenhos juntos, um sol e uma nuvem, e por isso cada batida faz o par inteiro de uma vez. A Debinha fez uma faixa assim para a porta do clube. Passe o dedo pela faixa e conte comigo os pares, sol e nuvem, um de cada vez. Quatro pares! Então a prensa bateu quatro vezes: uma batida para cada par. E se eu mostrar uma seta do robô para a prensa, o que você acha que acontece? Guarde essa ideia, porque daqui a pouco é você quem vai copiar uma faixa da feira.",
+                  "historia": "Esta é a prensa do clube. O robô anda com setas, mas a prensa não anda: ela só sabe carimbar. Cada máquina entende os seus próprios comandos. O carimbo da prensa tem dois desenhos juntos, um sol e uma nuvem, e cada batida faz o par inteiro de uma vez. A Debinha fez uma faixa assim para a porta do clube. Passe o dedo pela faixa e conte comigo os pares, sol e nuvem, um de cada vez. Quatro pares! A prensa bateu quatro vezes: uma batida para cada par. E se eu mostrar uma seta do robô para a prensa, o que acontece? Nada! A prensa não entende setas. Para cada máquina, a gente usa o comando que ela conhece.",
                   "titulo": "A faixa da feira"
                 },
                 "solution": {
@@ -60,7 +60,7 @@
                 "config": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "selo",
-                  "historia": "Chegou um pedido novo para a prensa: o Dedé quer uma faixa menor, só com dois pares, e começando pela nuvem. “Já sei: é só bater menos vezes!” Será, Zappy? Com o mesmo carimbo de antes, a faixa vai começar com o quê? Pois é, com o sol, porque a ordem do par está desenhada no carimbo. As batidas mudam só o tamanho da faixa. É como o carimbo de estrelinha da professora: ela carimba uma vez ou dez vezes, e o desenho sai sempre igual. Então olhe o pedido do Dedé: para acertar a ordem e o tamanho, o que precisa mudar, o carimbo, as batidas, ou os dois? Agora é a sua vez: a prensa da feira carimba estrela e coração. Copie a faixa e, depois, faça um pedido menor.",
+                  "historia": "A prensa repete o par, uma vez a cada batida. Chegou um pedido novo para a prensa: o Dedé quer uma faixa menor, só com dois pares, e começando pela nuvem. “Já sei: é só bater menos vezes!” Será, Zappy? Com o mesmo carimbo de antes, a faixa vai começar com o quê? Com o sol, porque a ordem do par está desenhada no carimbo. As batidas mudam só o tamanho da faixa. É como o carimbo de estrelinha da professora: ela carimba uma vez ou dez vezes, e o desenho sai sempre igual. Então, para fazer a faixa do Dedé, o que precisa mudar: o carimbo, as batidas ou os dois? Os dois! Um carimbo que começa pela nuvem, e só duas batidas. Agora é a sua vez! Olhe a faixa do pedido e escolha o carimbo e as batidas.",
                   "titulo": "Um pedido menor"
                 },
                 "solution": {
@@ -70,6 +70,35 @@
                   "ajuste": "Olhe o primeiro desenho do pedido e o do seu carimbo.",
                   "tente": "Cada batida faz um coração junto com uma estrela.",
                   "explanation": "A ordem veio do carimbo. Duas batidas deram o tamanho pedido."
+                }
+              }
+            },
+            {
+              "key": "mais-um-caso",
+              "title": "Mais um caso",
+              "rever": "Cada máquina entende os seus próprios comandos. Use o comando que ela conhece.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "A calculadora quer juntar 2 e 3. Que comando ela entende?",
+                "hints": [
+                  "Olhe a máquina: ela tem rodas ou tem números?",
+                  "O que cada máquina sabe fazer?"
+                ],
+                "config": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "maquinas",
+                  "historia": "A prensa só sabe carimbar, e o robô anda com setas. Cada máquina entende os seus próprios comandos. Na feira do clube também tem uma calculadora, que faz contas para o caixa. Agora você dá os comandos.",
+                  "titulo": "Cada máquina, um comando",
+                  "depois": "Agora é o robô. Que comando leva o robô até a bandeira?"
+                },
+                "solution": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "maquinas",
+                  "planos": [[1, 0]],
+                  "ajuste": "A calculadora não tem rodas. O que ela sabe fazer com números?",
+                  "tente": "O robô não faz contas. O que ele sabe fazer?",
+                  "explanation": "A calculadora soma, e o robô avança. Cada máquina tem os seus comandos."
                 }
               }
             }
@@ -82,7 +111,7 @@
     {
       "key": "parte-1",
       "title": "A faixa da feira",
-      "objective": "Contar repetições de um par e prever o desenho produzido.",
+      "objective": "Contar repetições de um par, prever o desenho produzido e dar a cada máquina o comando que ela conhece.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -96,7 +125,7 @@
     {
       "key": "parte-2",
       "title": "Um pedido menor",
-      "objective": "Contar repetições de um par e prever o desenho produzido.",
+      "objective": "Contar repetições de um par, prever o desenho produzido e dar a cada máquina o comando que ela conhece.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,
@@ -110,7 +139,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Contar repetições de um par e prever o desenho produzido.",
+      "objective": "Contar repetições de um par, prever o desenho produzido e dar a cada máquina o comando que ela conhece.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

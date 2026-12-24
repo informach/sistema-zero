@@ -20,7 +20,7 @@ export type FaiscaBasicoStop = Readonly<{
   number: number
   title: string
   mechanic: FaiscaGameMechanic
-  island: 1 | 2 | 3 | 4 | 5
+  island: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8
 }>
 
 export const FAISCA_BASICO_STOPS: readonly FaiscaBasicoStop[] = [

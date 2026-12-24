@@ -1,0 +1,37 @@
+# CLAUDE.md: @sistemazero/multiplayer-python
+
+O pacote local do "Baixar fonte" de um projeto Python com Multiplayer (MP-49). Plano:
+`docs/superpowers/plans/2026-11-29-multiplayer-completo/07-produto-desktop-e-conteudo.md` (seção
+MP-49) e a revisão de 07/12/2026 no topo do plano. Recibo: `docs/qa/multiplayer/MP-49-*.md`.
+
+## O que é
+
+- `pacote/` vai para o zip, como está (gerado em `studio/src/export/multiplayerPythonPackage.generated.ts`):
+  - `servidor_da_sala.py`: a sala da rede de casa (asyncio, biblioteca padrão), até quatro pessoas;
+  - `jogar_em_rede.py`: cada computador entra com o endereço que a sala mostrou e roda o programa
+    da criança com o `sz` do Estúdio (`runpy`, `sz` no módulo principal, sem import);
+  - `sistemazero_multiplayer/`: `sala.py` (montagem dos quadros = `RoomAuthority`), `kernel.py`
+    (wasmtime com hash, fuel e memória presa), `protocolo.py`, `cliente.py`, `vista.py` (leitura do
+    estado confirmado = `authoring/state.ts`), `partida.py` (o backend do `sz`) e `motores/`.
+- O `export/pythonMultiplayerLocal.ts` do Estúdio acrescenta o kernel qualificado
+  (`sistemazero_multiplayer/kernel/`) e o `partida.json` (regras compiladas pela plataforma, a
+  apresentação do laboratório e o hash de cada `.py` do zip).
+
+## Armadilhas
+
+- **Nunca reescreva regra ou física em Python.** O kernel decide; a sala só monta quadros (a mesma
+  ordem da sala online). Mudou `room-authority.ts`? Mude `sala.py` junto: a paridade
+  (`scripts/paridade.ts`) compara quadro, hash público, entregas e a vista do `sz`.
+- **Cópias geradas:** `autoria.py` (= `studio/.../multiplayer/authoring.py`), `contratos.py` e
+  `wire.py` (= `multiplayer-sim/python`), `limites.py` (Core) e `requisitos-multiplayer.txt`
+  (= `requirements-parity.txt`). Rode `bun packages/multiplayer-python/scripts/gerar.ts`; o CI
+  confere com `--check` (ci-demais). Arquivos em LF.
+- **Sem vínculo com a plataforma:** nada de URL, conta, token ou endereço no pacote (o teste do
+  Estúdio `export/__tests__/pythonMultiplayerLocal.test.ts` varre o zip). O servidor só aceita
+  endereços privados/loopback e mensagens da lista de `protocolo.py`.
+- **Regras preparadas pelo Estúdio:** mudar um `.py` depois da exportação impede jogar em rede
+  (`jogo.py`, `fontes` do `partida.json`); a frase manda baixar de novo.
+- **Testes:** `bun test tests` (sem Python). Com o CPython 3.14.2 e o wasmtime:
+  `bun scripts/testar-nativo.ts --python <exe>` (servidor, `sz`, paridade) e, na raiz,
+  `bun scripts/test-local-multiplayer.ts` (os cinco motores e os três modos, um venv por motor
+  instalado pelo LEIA-ME). Pesado: só no CI (job `multiplayer-pacote-local`, Windows/macOS/Linux).

@@ -1,5 +1,6 @@
 import 'server-only'
 import {
+  AdminCapacitySchema,
   type AdminReport,
   AdminReportDecisionInputSchema,
   AdminReportDecisionResultSchema,
@@ -265,6 +266,10 @@ export function createMultiplayerAdminHandler(deps: MultiplayerAdminDeps) {
       case 'usage': {
         const usage = read(AdminUsageSchema)
         return usage ? NextResponse.json(usage, { headers: NO_STORE }) : invalid()
+      }
+      case 'capacity': {
+        const capacity = read(AdminCapacitySchema)
+        return capacity ? NextResponse.json(capacity, { headers: NO_STORE }) : invalid()
       }
       case 'rooms': {
         const page = read(AdminRoomsPageSchema)

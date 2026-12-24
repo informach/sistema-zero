@@ -16,7 +16,7 @@
       "tipo": "biblioteca",
       "slug": "matematica-explorador-basico",
       "dificuldade": "basic",
-      "atividades": 82,
+      "atividades": 32,
       "criterio": "Acerto com apoio é registro de aprendizagem; conferir também outro caso sem pista, com apoios de acesso preservados."
     },
     {
@@ -24,7 +24,7 @@
       "tipo": "biblioteca",
       "slug": "matematica-explorador-intermediario",
       "dificuldade": "intermediate",
-      "atividades": 98,
+      "atividades": 32,
       "criterio": "Acerto com apoio é registro de aprendizagem; conferir também outro caso sem pista, com apoios de acesso preservados."
     },
     {
@@ -32,7 +32,7 @@
       "tipo": "biblioteca",
       "slug": "matematica-explorador-avancado",
       "dificuldade": "advanced",
-      "atividades": 49,
+      "atividades": 32,
       "criterio": "Acerto com apoio é registro de aprendizagem; conferir também outro caso sem pista, com apoios de acesso preservados."
     },
     {

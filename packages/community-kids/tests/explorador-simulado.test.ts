@@ -45,6 +45,28 @@ const item = (n: number, title: string) => ({
 })
 const pagina = <T>(items: T[]) => ({ items, nextCursor: null, hasMore: false })
 
+/** Uma página do acervo, de 20 em 20, como o servidor manda. */
+function paginaDoAcervo<T extends { activityId: string }>(url: string, items: readonly T[]) {
+  const depois = new URL(url, 'http://kids.test').searchParams.get('after')
+  const inicio = depois ? items.findIndex((i) => i.activityId === JSON.parse(depois).id) + 1 : 0
+  const pagina = items.slice(inicio, inicio + 20)
+  const ultimo = pagina.at(-1)
+  const hasMore = inicio + 20 < items.length
+  return {
+    items: pagina,
+    hasMore,
+    nextCursor:
+      hasMore && ultimo
+        ? {
+            kind: 'activities',
+            libraryId: '9d000000-0000-4000-8000-000000000001',
+            createdAt: '2026-12-15T00:00:00.000000Z',
+            id: ultimo.activityId,
+          }
+        : null,
+  }
+}
+
 function rede(acervos: Record<string, { title: string }[]>, bibliotecas = Object.keys(acervos)) {
   const urls: string[] = []
   const buscar = async (url: string) => {
@@ -57,7 +79,12 @@ function rede(acervos: Record<string, { title: string }[]>, bibliotecas = Object
     const id = /\/api\/bibliotecas\/acervo\/([^?]+)/.exec(url)?.[1]
     const i = bibliotecas.findIndex((_, k) => uuid('9d', k + 1) === id)
     const titulos = acervos[bibliotecas[i] ?? ''] ?? []
-    return Response.json(pagina(titulos.map((t, k) => item(k + 1, t.title))))
+    return Response.json(
+      paginaDoAcervo(
+        url,
+        titulos.map((t, k) => item(k + 1, t.title)),
+      ),
+    )
   }
   return { buscar, urls }
 }
@@ -75,8 +102,8 @@ test('Treinar: acha a biblioteca do Explorador Básico pelos títulos e leva à 
   expect(jogos[15]).toBe(
     `/bibliotecas/atividade/${uuid('9b', quinze + 1)}?revisao=${uuid('9e', 1)}&biblioteca=${uuid('9d', 3)}`,
   )
-  // A do Explorador (pelo nome) é a primeira lida: uma lista e um acervo.
-  expect(urls).toHaveLength(2)
+  // A do Explorador (pelo nome) é a primeira lida: uma lista e as duas páginas do acervo.
+  expect(urls).toHaveLength(3)
 })
 
 test('Treinar some sem a biblioteca: misturada, só a Faísca ou a rede caída', async () => {

@@ -204,14 +204,12 @@ export function familyWorkshopCancellations(
 }
 
 /** Biblioteca avulsa pela conta do Família: a vitrine e a cotação (o pedido é o da assinatura). */
-export function familyAccountLibrary(
-  gateway: GatewayClient,
-  options: Readonly<{ enabled: boolean }>,
-): AccountLibrary {
+export function familyAccountLibrary(gateway: GatewayClient): AccountLibrary {
   accountLibrary ??= createAccountLibrary({
     family: gatewayFamilyAuthority(gateway),
     catalog: gatewayFamilyPackageCatalog(gateway),
-    enabled: options.enabled,
+    // O pacote segue ativo. A venda independente de bibliotecas foi encerrada.
+    enabled: false,
   })
   return accountLibrary
 }

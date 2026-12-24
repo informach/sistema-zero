@@ -35,7 +35,7 @@
                 "config": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "mar",
-                  "historia": "Este é o teatro de bolso do clube. “Eu quero um sapo pulando na lagoa!” Parece muita coisa para pensar de uma vez, né? Então a gente divide em partes. É como arrumar a mochila: primeiro o estojo, depois o caderno, e no fim está tudo lá. A primeira parte é o lugar. Onde esse sapo vai ficar: na lagoa ou na neve? Aponte o fundo certo. A segunda parte é o movimento. Como o sapo se mexe? Mostre com a mão. Isso, ele pula! Agora a Debinha junta as duas partes, o lugar e o movimento, e a cena ganha vida. Guarde essa ideia, porque daqui a pouco é você quem vai montar uma peça no teatro de bolso.",
+                  "historia": "Este é o teatro de bolso do clube. “Eu quero um sapo pulando na lagoa!” Parece muita coisa para pensar de uma vez. Então a gente divide em partes. É como arrumar a mochila: primeiro o estojo, depois o caderno, e no fim está tudo lá. A primeira parte é o lugar. Aponte: o sapo vai ficar na lagoa ou na neve? Na lagoa! A segunda parte é o movimento. Faça com a mão o pulo do sapo, junto com a Debinha. Isso, ele pula! Agora a Debinha junta as duas partes, o lugar e o movimento, e a cena ganha vida. Quando uma ideia parecer grande demais, divida em partes.",
                   "titulo": "O sapo na lagoa",
                   "depois": "Agora escolha como o barco se move."
                 },
@@ -64,7 +64,7 @@
                 "config": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "ceu",
-                  "historia": "A cena do sapo ficou pronta, mas o Dedé teve uma ideia: e se o sapo dormisse em vez de pular? Precisa montar tudo de novo? Não, porque a cena tem partes. Qual parte muda, o lugar ou o movimento? Aponte. Isso, só o movimento. A lagoa continua lá, e o sapo agora fecha os olhos e ronca. Agora a Debinha quer o sapo patinando na neve. E aí, qual parte precisa trocar desta vez? Repare: quando a gente separa a cena em partes, dá para trocar só o que a história pede e deixar o resto como está. Agora é a sua vez: monte a peça do barco e, depois, a peça do balão, pensando em que parte precisa trocar.",
+                  "historia": "Toda cena tem partes: o lugar e o movimento. A cena do sapo ficou pronta, mas o Dedé teve uma ideia: o sapo podia dormir em vez de pular. Aponte: qual parte muda, o lugar ou o movimento? Só o movimento! A lagoa continua lá, e o sapo agora fecha os olhos e ronca. Depois, a Debinha quis ver o sapo patinando na neve. E qual parte precisa trocar desta vez? As duas! Sai a lagoa e entra a neve, sai o pulo e entra a patinação. Com a cena em partes, dá para trocar só o que a história pede e deixar o resto como está. Agora é a sua vez! Escolha o lugar para o barco navegar.",
                   "titulo": "Uma parte muda",
                   "depois": "Escolha o movimento do balão."
                 },

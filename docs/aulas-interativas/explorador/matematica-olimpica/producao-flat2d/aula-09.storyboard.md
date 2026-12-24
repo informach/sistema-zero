@@ -1,6 +1,6 @@
 # Aula 9 · Igualdades que se mantêm
 
-Manter a balança reta tirando o mesmo dos dois pratos e descobrir quanto vale uma peça. · Faça você: Quanto vale um grande? Tire peças dos dois lados sem entortar a balança. Depois, outro caso: Quanto vale cada caixa? Tire o mesmo dos dois lados. · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
+Manter a balança reta tirando o mesmo dos dois pratos e descobrir quanto vale uma peça. · Faça você: Quanto vale um grande? Tire peças dos dois lados sem entortar a balança. Depois, outro caso: Quanto vale cada caixa? Tire o mesmo dos dois lados. No fim, para criar: Monte três contas de mais diferentes. Todas precisam dar 12. · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/09-balancas.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
@@ -17,7 +17,7 @@ Duração estimada: 56 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 5 | “As oito laranjas se dividem igual entre os dois melões: quatro para cada um.” | detalhe | As laranjas se separam em dois grupos de quatro; um grupo sai e a balança volta a ficar reta. | só a voz da Helena | o melão que ficou | repartir |
 | 6 | “Um melão pesa o mesmo que quatro laranjas.” | detalhe | A balança reta com um melão e quatro laranjas. | só a voz da Helena | tudo | mostrar o resultado |
 | 7 | “É como na gangorra: se um lado perde peso, o outro também precisa perder para ela ficar reta.” | proximo (corte) | Desenho de 2 a 3 s: Dedé e Debinha numa gangorra reta. | Helena `repouso` (satisfeita) | nada da cena principal | analogia |
-| 8 | “Faça a balança com os braços: reta, torta para um lado, e reta de novo.” | conjunto (corte) | Volta à feira; a balança reta parada. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `maos-ao-alto` | tudo | passar a vez |
+| 8 | “Faça a balança com os braços: reta, torta para um lado, e reta de novo.” | conjunto (corte) | Volta à feira; a balança reta parada. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `braco-balanca` (satisfeita), junto com quem assiste | tudo | passar a vez |
 
 **Último quadro:** a balança reta com um melão e quatro laranjas, enquanto quem assiste faz a balança com os braços.
 
@@ -25,18 +25,20 @@ Duração estimada: 56 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-9-ideia-1 · Tirar o mesmo dos dois lados
 
-Duração estimada: 53 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `mesa-da-cozinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
+Duração estimada: 66 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `mesa-da-cozinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “A Debinha montou uma balança de brinquedo: duas caixinhas iguais e uma bolinha de um lado, e sete bolinhas do outro.” | conjunto | Balança de brinquedo reta na mesa; num prato duas caixinhas fechadas iguais e uma bolinha, no outro sete bolinhas. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `sentado` | balança | situar |
-| 2 | “Quantas bolinhas tem dentro de cada caixinha?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `pensar` | tudo | prever |
-| 3 | “Primeiro, eu tiro uma bolinha de cada lado.” | detalhe | Uma bolinha sai de cada prato, ao mesmo tempo; a balança fica reta. | só a voz da Helena | caixinhas | tirar o mesmo |
-| 4 | “Sobram as duas caixinhas de um lado e seis bolinhas do outro.” | detalhe | As seis bolinhas se separam em dois grupos de três, um embaixo de cada caixinha. | só a voz da Helena | balança reta | repartir |
-| 5 | “Cada caixinha tem três bolinhas.” | detalhe | As caixinhas se abrem e mostram três bolinhas cada. | só a voz da Helena | tudo | mostrar o resultado |
-| 6 | “Se eu tiro uma peça igual de cada lado, a balança continua reta.” | medio | A balança parada; a Debinha comemora. | Helena `apresentar` (satisfeita); Debinha `comemorar` | balança | nomear a ideia |
-| 7 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 9: a balança com dois grandes e seis pequenas. | Helena `apresentar` (curiosa) | palco | ponte |
-| 8 | “Quanto vale um grande?” | conjunto | Nenhuma peça sai da balança. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 1 | “Quando a balança está reta, os dois lados pesam o mesmo.” | medio | O desenho da ideia da parte 1, pequeno, ao lado da Helena. | Helena `apresentar` (satisfeita) | fundo | retomar a parte 1 |
+| 2 | “A Debinha montou uma balança de brinquedo: duas caixinhas iguais e uma bolinha de um lado, e sete bolinhas do outro.” | conjunto | Balança de brinquedo reta na mesa; num prato duas caixinhas fechadas iguais e uma bolinha, no outro sete bolinhas. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `sentado` | balança | situar |
+| 3 | “Quantas bolinhas tem dentro de cada caixinha?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `pensar` | tudo | prever |
+| 4 | “Primeiro, eu tiro uma bolinha de cada lado.” | detalhe | Uma bolinha sai de cada prato, ao mesmo tempo; a balança fica reta. | só a voz da Helena | caixinhas | tirar o mesmo |
+| 5 | “Sobram as duas caixinhas de um lado e seis bolinhas do outro.” | detalhe | As seis bolinhas se separam em dois grupos de três, um embaixo de cada caixinha. | só a voz da Helena | balança reta | repartir |
+| 6 | “Cada caixinha tem três bolinhas.” | detalhe | As caixinhas se abrem e mostram três bolinhas cada. | só a voz da Helena | tudo | mostrar o resultado |
+| 7 | “Se eu tiro uma peça igual de cada lado, a balança continua reta.” | medio | A balança parada; a Debinha comemora. | Helena `apresentar` (satisfeita); Debinha `comemorar` | balança | nomear a ideia |
+| 8 | “Com números também é assim.” | detalhe | Balança reta com 4 + 3 num prato e 5 + 2 no outro; embaixo, 4 + 3 = 5 + 2. | só a voz da Helena | balança | ligar a balança ao sinal de igual |
+| 9 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 9: a balança com dois grandes e seis pequenas. | Helena `apresentar` (curiosa) | palco | ponte |
+| 10 | “Quanto vale um grande?” | conjunto | Nenhuma peça sai da balança. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
 **Último quadro:** a balança do jogo reta, com dois grandes de um lado e seis pequenas do outro, sem nada retirado.
 
@@ -44,7 +46,7 @@ Duração estimada: 53 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 
 ## Clipe video-9-conferir · Olho no engano: balança torta não é igual
 
-Duração estimada: 40 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `feira` · Figurino: Helena `helena-aula`, Dedé criança `dede-feira`
+Duração estimada: 42 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `feira` · Figurino: Helena `helena-aula`, Dedé criança `dede-feira`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -54,7 +56,7 @@ Duração estimada: 40 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 4 | “Ele pode dizer isso?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar` | tudo | prever |
 | 5 | “Ainda não.” | detalhe | O prato do abacaxi ganha contorno. | só a voz da Helena | balança | explicar o engano |
 | 6 | “Só a balança reta mostra que os dois lados pesam o mesmo.” | medio | Ao lado, desenho pequeno de uma balança reta, para comparar. | Helena `apresentar` (satisfeita); Dedé `surpresa` | balança torta | nomear a ideia |
-| 7 | “Mostre com os braços para que lado a balança do Dedé ficou torta.” | conjunto | A cena parada na balança torta. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
+| 7 | “Mostre com os braços para que lado a balança do Dedé ficou torta.” | conjunto | A cena parada na balança torta. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `braco-balanca` (satisfeita), junto com quem assiste | tudo | passar a vez |
 
 **Voz do Dedé:** “Pronto, o abacaxi vale três laranjas!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 

@@ -375,16 +375,16 @@
         "accepted": [
           {
             "mechanic": "vila",
-            "a": 7,
-            "b": 0,
+            "a": 1,
+            "b": 1,
             "c": 0,
-            "answer": 4,
+            "answer": 1,
             "idea": -1,
             "links": [-1, -1]
           }
         ],
-        "explanation": "Dois grupos de 7 formam 14. Cada um tem metade do total.",
-        "hint": "Metade é uma de duas partes iguais. Compare as fileiras."
+        "explanation": "Oito fichas em quatro grupos iguais dão duas em cada um. Então 25% de 8 é 2.",
+        "hint": "Reparta as oito fichas em quatro grupos iguais. Conte um grupo."
       }
     ]
   },
@@ -404,8 +404,8 @@
             "links": [-1, -1]
           }
         ],
-        "explanation": "O preço começou em 8 e chegou a 6.",
-        "hint": "O sinal de menos tira. O de mais junta ao preço atual."
+        "explanation": "25% de 8 é 2. O preço foi de 8 para 6.",
+        "hint": "25% é uma de quatro partes iguais. Uma parte de 8 vale 2."
       },
       {
         "mechanic": "vila",
@@ -415,13 +415,13 @@
             "a": 1,
             "b": 0,
             "c": 0,
-            "answer": 0,
+            "answer": 2,
             "idea": -1,
             "links": [-1, -1]
           }
         ],
-        "explanation": "O preço começou em 10 e chegou a 12.",
-        "hint": "O sinal de menos tira. O de mais junta ao preço atual."
+        "explanation": "10% de 10 é 1. O preço foi de 10 para 11.",
+        "hint": "10% é uma de dez partes iguais. Uma parte de 10 vale 1."
       },
       {
         "mechanic": "vila",
@@ -881,8 +881,8 @@
             "links": [0, 1]
           }
         ],
-        "explanation": "Você ligou as duas placas! Taxa definida. A taxa já está escrita no contrato. Taxa que acompanha. Depende de uma referência que muda.",
-        "hint": "A taxa já está escrita no contrato. Depende de uma referência que muda."
+        "explanation": "Você ligou as duas placas! Prefixada. A taxa já foi decidida no começo. Pós-fixada. Segue um número que pode mudar.",
+        "hint": "A taxa já foi decidida no começo. Segue um número que pode mudar."
       },
       {
         "mechanic": "vila",
@@ -897,8 +897,8 @@
             "links": [0, 1]
           }
         ],
-        "explanation": "As duas pistas conferem. Taxa definida. A taxa vale até o vencimento. Taxa que acompanha. A regra acompanha o CDI.",
-        "hint": "Taxa definida. A taxa já está escrita no contrato. Taxa que acompanha. Depende de uma referência que muda."
+        "explanation": "As duas pistas conferem. Prefixada. A taxa é de 5% ao ano até o fim. Pós-fixada. A regra acompanha o CDI.",
+        "hint": "Prefixada. A taxa já foi decidida no começo. Pós-fixada. Segue um número que pode mudar."
       },
       {
         "mechanic": "vila",
@@ -1072,8 +1072,8 @@
             "links": [-1, -1]
           }
         ],
-        "explanation": "O Tesouro Nacional é o devedor. O aplicativo é o caminho da compra.",
-        "hint": "Separe o lugar da compra de quem recebeu o empréstimo."
+        "explanation": "O Tesouro Nacional recebeu o empréstimo e devolve o dinheiro. O Tesouro Direto é o caminho da compra.",
+        "hint": "Separe o caminho da compra de quem recebeu o empréstimo."
       }
     ]
   },

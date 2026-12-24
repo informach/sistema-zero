@@ -241,3 +241,106 @@ export const AdminUsageSchema = z.strictObject({
   excludedAccounts: z.number().int().min(0),
 })
 export type AdminUsage = z.infer<typeof AdminUsageSchema>
+
+/**
+ * MP-54: a capacidade global do serviço de salas e o custo medido, para o Admin (Conteúdo ›
+ * Multiplayer › Uso e Negócio › Custos de uso). Capacidade é física: conta TODAS as salas abertas,
+ * inclusive as das contas de teste (elas ocupam o mesmo servidor).
+ *
+ * - `CAPACITY_REFUSAL_CAUSES`: por que uma sala NOVA foi recusada (as abertas nunca saem por isso).
+ * - `CAPACITY_LEVELS`: o alerta de consumo e a ação de quem opera: abaixo de 70% nada; a partir de
+ *   70% investigar; de 85% limitar novas salas; de 95% ampliar a capacidade aprovada.
+ */
+export const CAPACITY_REFUSAL_CAUSES = [
+  'global-rooms',
+  'node-rooms',
+  'node-memory',
+  'node-draining',
+] as const
+export type CapacityRefusalCause = (typeof CAPACITY_REFUSAL_CAUSES)[number]
+export const CAPACITY_LEVELS = ['normal', 'investigate', 'limit', 'expand'] as const
+export type CapacityLevel = (typeof CAPACITY_LEVELS)[number]
+/** Os limiares dos alertas (fração do total), na ordem de `CAPACITY_LEVELS` a partir do segundo. */
+export const CAPACITY_ALERT_THRESHOLDS = [0.7, 0.85, 0.95] as const
+
+/** O nível de alerta de um consumo (fração da capacidade ou do orçamento). */
+export function capacityLevelOf(fraction: number): CapacityLevel {
+  if (!(fraction >= CAPACITY_ALERT_THRESHOLDS[0])) return 'normal'
+  if (fraction < CAPACITY_ALERT_THRESHOLDS[1]) return 'investigate'
+  if (fraction < CAPACITY_ALERT_THRESHOLDS[2]) return 'limit'
+  return 'expand'
+}
+
+export const COST_COMPONENTS = ['cpu', 'memory', 'egress', 'journal', 'logs'] as const
+export type CostComponent = (typeof COST_COMPONENTS)[number]
+
+const NonNegative = z.number().min(0)
+const Count = z.number().int().min(0)
+
+export const AdminCapacitySchema = z.strictObject({
+  /** Quantas salas podem estar abertas ao mesmo tempo, no total (a capacidade ativa). */
+  activeRooms: z.number().int().min(1),
+  /** `certified`: 70% da carga certificada na MP-58; `provisional`: sem certificado ainda. */
+  basis: z.enum(['certified', 'provisional']),
+  certifiedRooms: z.number().int().min(1).nullable(),
+  /** As salas que ocupam capacidade agora (todas as contas). */
+  openRooms: Count,
+  utilization: NonNegative,
+  level: z.enum(CAPACITY_LEVELS),
+  /** Os nós de pé (o registro); `nodesKnown` falso quando o registro não respondeu. */
+  nodes: z
+    .array(
+      z.strictObject({
+        code: z.string().regex(/^[0-9a-f]{8}$/),
+        state: z.enum(['ready', 'draining']),
+        rooms: Count,
+        slots: Count,
+        self: z.boolean(),
+      }),
+    )
+    .max(64),
+  nodesKnown: z.boolean(),
+  /** Salas novas recusadas nas últimas 24 horas, por causa (só as causas com alguma recusa). */
+  refusalsLast24h: z
+    .array(
+      z.strictObject({ cause: z.enum(CAPACITY_REFUSAL_CAUSES), count: z.number().int().min(1) }),
+    )
+    .max(CAPACITY_REFUSAL_CAUSES.length),
+  cost: z.strictObject({
+    /** O mês civil de São Paulo (`2026-12`). */
+    month: z.string().regex(/^\d{4}-\d{2}$/),
+    /** Desde quando há medição neste mês (o começo do mês, ou a primeira hora medida). */
+    since: InstantSchema.nullable(),
+    measured: z.strictObject({
+      cpuSeconds: NonNegative,
+      memoryGbSeconds: NonNegative,
+      egressBytes: NonNegative,
+      journalBytes: NonNegative,
+      journalWrites: NonNegative,
+      logBytes: NonNegative,
+    }),
+    roomHours: NonNegative,
+    components: z
+      .array(
+        z.strictObject({
+          component: z.enum(COST_COMPONENTS),
+          usd: NonNegative,
+          brl: NonNegative,
+        }),
+      )
+      .max(COST_COMPONENTS.length),
+    totalBrl: NonNegative,
+    /** O total do mês no ritmo medido até agora (`null` sem medição). */
+    projectedMonthBrl: NonNegative.nullable(),
+    budgetBrl: z.number().positive().nullable(),
+    budgetUse: NonNegative.nullable(),
+    budgetLevel: z.enum(CAPACITY_LEVELS).nullable(),
+    tariffs: z.strictObject({
+      checkedOn: z.iso.date(),
+      usdBrl: z.number().positive(),
+      sources: z.array(z.url()).min(1).max(8),
+    }),
+  }),
+  generatedAt: InstantSchema,
+})
+export type AdminCapacity = z.infer<typeof AdminCapacitySchema>

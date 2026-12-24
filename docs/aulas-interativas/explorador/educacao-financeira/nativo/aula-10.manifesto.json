@@ -2,15 +2,15 @@
   "version": 5,
   "courseSlug": "educacao-financeira-explorador",
   "lessonSlug": "educacao-financeira-explorador-aula-10",
-  "title": "Poupança e títulos públicos",
+  "title": "O que um lugar produz",
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Poupar e poupança\n\nDistinguir o hábito de poupar da caderneta de poupança e ler num calendário quando o rendimento chega.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a10-p01"
+      "plannedVideo": "Título: O PIB: o que foi feito\n\nSeparar o que foi produzido no período, coisas e serviços, do que já existia e reconhecer o PIB como o número que soma essa produção.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a10-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Emprestar ao Tesouro\n\nSeguir a seta de um título público até quem recebe o empréstimo e reconhecer que os títulos têm prazos e objetivos diferentes.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a10-p02"
+      "plannedVideo": "Título: Três números do jornal\n\nLigar cada notícia ao número certo: IPCA para preços, Selic para juros e PIB para produção.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a10-p02"
     },
     {
       "key": "faca-voce",
@@ -26,90 +26,84 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Um adulto guardou dinheiro na poupança no dia 5 e olhou o calendário até o aniversário. Avance uma coluna por vez.",
+              "rever": "Na Vila, Debinha e Dedé viram o que foi feito hoje e o que já existia ontem. Toque num cartão e depois no grupo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Avance o calendário até o aniversário.",
+                "prompt": "Separe o que entra no PIB de hoje.",
                 "hints": [
-                  "No dia vinte, observe a linha do crédito.",
-                  "Poupar é o que você faz. Poupança é onde o dinheiro fica."
+                  "Pergunte de cada cartão: isso foi feito hoje?",
+                  "Pense em duas casas da Vila. Elas ganharam a mesma quantia?"
                 ],
                 "config": {
                   "mechanic": "aula_exp_financas",
                   "cena": 19,
-                  "depois": "Guardar fichas em casa também é poupar?",
+                  "depois": "O PIB da Vila cresceu. Dá para saber quanto cada família ganhou?",
                   "leituras": [
-                    "Exemplo de poupança. Depósito no dia 5. Aniversário no dia 5 do mês seguinte. Se retirar tudo no dia 20, o que recebe desse ciclo? Só o depósito ou Depósito e rendimento.",
-                    "Não, só no banco ou Sim, é guardar para depois."
+                    "O PIB soma o que foi feito num tempo, coisas e serviços. A Vila trabalhou hoje. Cartões. Pão quentinho, Bola usada, Conserto da bicicleta. Grupos. Entra no PIB de hoje, Já existia.",
+                    "Sim, todas ganharam igual ou Não, o PIB não mostra isso."
                   ],
-                  "figura": "calendar",
-                  "consulta": "Exemplo de poupança. Depósito no dia 5. Aniversário no dia 5 do mês seguinte.",
+                  "figura": "village",
+                  "consulta": "O PIB soma o que foi feito num tempo, coisas e serviços. A Vila trabalhou hoje.",
                   "painel": {
-                    "tipo": "quadro",
-                    "colunas": ["Dia 5", "Dia 20", "Próximo dia 5"],
-                    "linhas": [
-                      ["Pode retirar", "Sim", "Sim", "Sim"],
-                      ["Crédito do ciclo", "Ainda não", "Ainda não", "Sim"]
-                    ],
-                    "pergunta": "Se retirar tudo no dia 20, o que recebe desse ciclo?",
-                    "opcoes": ["Só o depósito", "Depósito e rendimento"],
-                    "narracao": [
-                      "Exemplo de poupança. Depósito no dia 5. Aniversário no dia 5 do mês seguinte. Dia 5. Pode retirar, Sim. Crédito do ciclo, Ainda não.",
-                      "Dia 20. Pode retirar, Sim. Crédito do ciclo, Ainda não.",
-                      "Próximo dia 5. Pode retirar, Sim. Crédito do ciclo, Sim. Se retirar tudo no dia 20, o que recebe desse ciclo? Só o depósito ou Depósito e rendimento."
-                    ]
+                    "tipo": "pares",
+                    "itens": ["Pão quentinho", "Bola usada", "Conserto da bicicleta"],
+                    "destinos": ["Entra no PIB de hoje", "Já existia"]
                   },
-                  "respostas": ["Não, só no banco", "Sim, é guardar para depois"]
+                  "respostas": ["Sim, todas ganharam igual", "Não, o PIB não mostra isso"]
                 },
                 "solution": {
                   "mechanic": "aula_exp_financas",
                   "cena": 19,
-                  "inicio": [0],
+                  "inicio": [0, 1, 0],
                   "fim": 1,
-                  "ajuste": "É possível retirar antes do aniversário. Veja se o rendimento já apareceu.",
-                  "tente": "Dá para reservar uma parte para o futuro sem usar uma aplicação.",
-                  "explanation": "Poupar é guardar para depois. Na poupança, retirar tudo antes do aniversário deixa aquele depósito sem rendimento do ciclo."
+                  "ajuste": "Um dos cartões fala de algo que já estava pronto antes. Procure qual.",
+                  "tente": "O PIB conta o que foi feito. Ele mostra o dinheiro de cada casa?",
+                  "explanation": "O pão e o conserto foram feitos hoje, e a bola já existia. O PIB conta o que foi produzido, mas não conta quanto cada família ganhou."
                 }
               }
             },
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Um título do Tesouro pode ter um objetivo, como o Educa Mais, para os estudos. Toque num cartão e depois no grupo.",
+              "rever": "A cesta ficou com o IPCA, o maestro com a Selic e a padaria trabalhando com o PIB. Toque num cartão e depois no grupo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Leve cada objetivo para o seu título.",
+                "prompt": "Leve cada notícia para o número dela.",
                 "hints": [
-                  "Compare os anos que aparecem no quadro.",
-                  "Siga a seta do vídeo: para onde vai o dinheiro?"
+                  "Preços, juros ou produção? Decida isso antes da sigla.",
+                  "O PIB fala de produção. A cesta fala de preços."
                 ],
                 "config": {
                   "mechanic": "aula_exp_financas",
                   "cena": 20,
-                  "depois": "Quem recebe o empréstimo nesses dois títulos públicos?",
+                  "depois": "O PIB cresceu. Isso quer dizer que a cesta ficou mais barata?",
                   "leituras": [
-                    "No Tesouro, o Educa Mais prevê renda para estudos por 5 anos. O Renda Mais prevê renda por 20 anos. Cartões. Estudos por 5 anos, Renda por 20 anos. Grupos. Renda Mais, Educa Mais.",
-                    "A escola ou A família ou O governo federal."
+                    "IPCA acompanha preços. Selic é a taxa de referência dos juros. PIB conta a produção. Cartões. Os juros subiram, A Vila produziu mais, A cesta ficou mais cara. Grupos. IPCA, Selic, PIB.",
+                    "Não, são contas diferentes ou Sim, sempre."
                   ],
-                  "figura": "treasury",
-                  "consulta": "No Tesouro, o Educa Mais prevê renda para estudos por 5 anos. O Renda Mais prevê renda por 20 anos.",
+                  "figura": "paper",
+                  "consulta": "IPCA acompanha preços. Selic é a taxa de referência dos juros. PIB conta a produção.",
                   "painel": {
                     "tipo": "pares",
-                    "itens": ["Estudos por 5 anos", "Renda por 20 anos"],
-                    "destinos": ["Renda Mais", "Educa Mais"]
+                    "itens": [
+                      "Os juros subiram",
+                      "A Vila produziu mais",
+                      "A cesta ficou mais cara"
+                    ],
+                    "destinos": ["IPCA", "Selic", "PIB"]
                   },
-                  "respostas": ["A escola", "A família", "O governo federal"]
+                  "respostas": ["Não, são contas diferentes", "Sim, sempre"]
                 },
                 "solution": {
                   "mechanic": "aula_exp_financas",
                   "cena": 20,
-                  "inicio": [1, 0],
-                  "fim": 2,
-                  "ajuste": "Leia na legenda quantos anos dura cada título.",
-                  "tente": "O objetivo muda de um título para outro. Siga a seta do dinheiro.",
-                  "explanation": "O governo federal recebe o empréstimo. O prazo e a forma de pagar mudam de um título para outro."
+                  "inicio": [1, 2, 0],
+                  "fim": 0,
+                  "ajuste": "Procure a palavra que decide: juros, produziu ou cesta.",
+                  "tente": "Um número conta produção. O outro conta preços. Um responde pelo outro?",
+                  "explanation": "Cada número responde a uma pergunta. O PIB fala do que foi produzido, e quem acompanha a cesta de preços é o IPCA."
                 }
               }
             }
@@ -121,8 +115,8 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Poupar e poupança",
-      "objective": "Distinguir o hábito de poupar da caderneta de poupança e ler num calendário quando o rendimento chega.",
+      "title": "O PIB: o que foi feito",
+      "objective": "Separar o que foi produzido no período, coisas e serviços, do que já existia e reconhecer o PIB como o número que soma essa produção.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -135,8 +129,8 @@
     },
     {
       "key": "parte-2",
-      "title": "Emprestar ao Tesouro",
-      "objective": "Seguir a seta de um título público até quem recebe o empréstimo e reconhecer que os títulos têm prazos e objetivos diferentes.",
+      "title": "Três números do jornal",
+      "objective": "Ligar cada notícia ao número certo: IPCA para preços, Selic para juros e PIB para produção.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,
@@ -150,7 +144,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Compare a data de retirada com a de rendimento e relacione títulos a objetivos.",
+      "objective": "Separe o que entra no PIB e ligue cada notícia ao número dela.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

@@ -12,7 +12,7 @@ const { act } = await import('react')
 const { createRoot } = await import('react-dom/client')
 
 for (let aula = 1; aula <= 12; aula++) {
-  test('Explorador · computação · duas cenas da aula ' + aula, async () => {
+  test('Explorador · computação · as cenas da aula ' + aula, async () => {
     const file =
       import.meta.dir +
       '/../../../../docs/aulas-interativas/explorador/computacao/nativo/aula-' +
@@ -123,6 +123,8 @@ for (let aula = 1; aula <= 12; aula++) {
             sugestao: ['Coelhos', 'Livro • pelos'],
             mural: ['Perguntar', 'Desenho'],
             segredo: ['Parar', 'Adulto de confiança'],
+            maquinas: ['Somar', 'Avançar'],
+            sites: ['Come feno', 'Clínica dos Bichos'],
           }
           if (c === 'capa') {
             await escolher('Mudar cor')
@@ -133,6 +135,21 @@ for (let aula = 1; aula <= 12; aula++) {
             expect(marks.has('ajustar')).toBe(true)
           }
           const par = acoes[c]!
+          if (c === 'sites') {
+            // As escolhas só ligam depois da pesquisa nos dois navegadores.
+            const escolha = () =>
+              Array.from(el.querySelectorAll<HTMLButtonElement>('.ix-par button')).every(
+                (b) => b.disabled,
+              )
+            expect(escolha()).toBe(true)
+            await escolher('Busca Lupa')
+            expect(escolha()).toBe(true)
+            await escolher('Busca Foguete')
+            expect(escolha()).toBe(false)
+            expect(el.querySelectorAll('.ix-pagina').length).toBe(2)
+            await escolher('Imagens')
+            expect(el.querySelectorAll('.ix-foto').length).toBe(1)
+          }
           await escolher(par[0]!)
           expect(marks.has('etapa-2')).toBe(true)
           await escolher(par[1]!)
@@ -149,6 +166,17 @@ for (let aula = 1; aula <= 12; aula++) {
             await toque('.ix-lugares button', 0)
             await escolher('Desfazer')
             expect(JSON.stringify(state)).toBe(completo)
+          } else if (c === 'formatos') {
+            passos = 3
+            await escolher('Mudar frase')
+            for (const nome of ['Desenho', 'Gravador', 'Animação']) await escolher(nome)
+            await escolher('Testar')
+            for (let i = 0; i <= passos; i++)
+              await act(async () => {
+                await Bun.sleep(i ? 625 : 355)
+              })
+            expect(marks.has('passo-0')).toBe(true)
+            await escolher('Texto')
           } else if (c === 'obra' || c === 'entrega') {
             if (c === 'obra') for (let i = 0; i < 3; i++) await toque('.ix-lugares button', i)
             await escolher('Cima')
@@ -171,6 +199,8 @@ for (let aula = 1; aula <= 12; aula++) {
             })
         }
         expect(results.at(-1)).toBe('passed')
+        if (c === 'formatos')
+          expect(el.querySelector('.ix-mural b')?.textContent).toBe('Vem brincar!')
       } finally {
         await act(async () => root.unmount())
         el.remove()

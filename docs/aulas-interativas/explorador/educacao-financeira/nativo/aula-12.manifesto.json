@@ -2,15 +2,15 @@
   "version": 5,
   "courseSlug": "educacao-financeira-explorador",
   "lessonSlug": "educacao-financeira-explorador-aula-12",
-  "title": "Ser dono de um pedacinho",
+  "title": "Renda fixa",
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Um pedacinho da empresa\n\nReconhecer a ação como um pedacinho de uma empresa cujo preço pode subir ou cair, sem promessa de ganho.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a12-p01"
+      "plannedVideo": "Título: Três bilhetes\n\nReconhecer, em três bilhetes, um número já decidido, um número que pode mudar e a mistura dos dois, e conhecer as palavras renda fixa e risco.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a12-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: A feira e o placar\n\nDistinguir a bolsa, o lugar onde se negociam ações, do Ibovespa, um número que resume um grupo de ações.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a12-p02"
+      "plannedVideo": "Título: Prefixada, pós-fixada e híbrida\n\nDar nome aos três combinados da renda fixa: prefixada, pós-fixada e híbrida.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a12-p02"
     },
     {
       "key": "faca-voce",
@@ -26,86 +26,84 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "O pedacinho da sorveteria pode mudar de preço no verão e no frio. Avance uma coluna por vez.",
+              "rever": "Debinha abriu três bilhetes: um com cadeado, um com ponteiro e um com os dois juntos. Toque num cartão e depois no grupo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra o final e compare com o começo.",
+                "prompt": "Leve cada bilhete para o grupo dele.",
                 "hints": [
-                  "Compare cada final com as dez do começo.",
-                  "Lembre da sorveteria no verão e no frio."
+                  "Ache primeiro o bilhete que junta duas coisas.",
+                  "Pense em quem prometeu as fichas."
                 ],
                 "config": {
                   "mechanic": "aula_exp_financas",
                   "cena": 23,
-                  "depois": "Se o preço subiu hoje, o que pode acontecer amanhã?",
+                  "depois": "O bilhete está escrito. Quem prometeu sempre consegue cumprir?",
                   "leituras": [
-                    "Uma ação vale 10 fichas no início. Imagine dois finais possíveis. Em qual caminho o preço caiu? Caminho A ou Caminho B.",
-                    "Só subir ou Só cair ou Subir, cair ou ficar igual."
+                    "O time vai dar fichas a Debinha. Veja o que cada bilhete combina. Cartões. Uma ficha por gol, Duas certas e uma por gol, Sempre três fichas. Grupos. Já decidido, Pode mudar, Os dois juntos.",
+                    "Sim, sempre ou Não, algo pode dar errado."
                   ],
-                  "figura": "share",
-                  "consulta": "Uma ação vale 10 fichas no início. Imagine dois finais possíveis.",
+                  "figura": "ball",
+                  "consulta": "O time vai dar fichas a Debinha. Veja o que cada bilhete combina.",
                   "painel": {
-                    "tipo": "quadro",
-                    "colunas": ["Início", "Depois"],
-                    "linhas": [["Caminho A", "10", "8"], ["Caminho B", "10", "12"]],
-                    "pergunta": "Em qual caminho o preço caiu?",
-                    "opcoes": ["Caminho A", "Caminho B"],
-                    "narracao": [
-                      "Uma ação vale 10 fichas no início. Imagine dois finais possíveis. Início. Caminho A, 10. Caminho B, 10.",
-                      "Depois. Caminho A, 8. Caminho B, 12. Em qual caminho o preço caiu? Caminho A ou Caminho B."
-                    ]
+                    "tipo": "pares",
+                    "itens": [
+                      "Uma ficha por gol",
+                      "Duas certas e uma por gol",
+                      "Sempre três fichas"
+                    ],
+                    "destinos": ["Já decidido", "Pode mudar", "Os dois juntos"]
                   },
-                  "respostas": ["Só subir", "Só cair", "Subir, cair ou ficar igual"]
+                  "respostas": ["Sim, sempre", "Não, algo pode dar errado"]
                 },
                 "solution": {
                   "mechanic": "aula_exp_financas",
                   "cena": 23,
-                  "inicio": [0],
-                  "fim": 2,
-                  "ajuste": "Compare cada final com as dez fichas do começo.",
-                  "tente": "O preço de hoje não decide o de amanhã.",
-                  "explanation": "A ação representa uma parte da empresa. O preço pode variar e não há promessa de ganho."
+                  "inicio": [1, 2, 0],
+                  "fim": 1,
+                  "ajuste": "Pergunte: dá para saber o número antes do jogo? Se só uma parte já dá, são os dois juntos.",
+                  "tente": "O bilhete diz o que foi combinado. E se o time perder as fichas?",
+                  "explanation": "O combinado mostra a regra. Mesmo assim, quem prometeu pode não conseguir pagar. Essa chance de dar errado se chama risco."
                 }
               }
             },
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Na bolsa, quem quer vender encontra quem quer comprar. O placar conta como foi o time inteiro. Toque num cartão e depois no grupo.",
+              "rever": "O cadeado é da prefixada, o ponteiro é da pós-fixada e os dois juntos são da híbrida. Toque num cartão e depois no grupo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Ligue cada nome ao que ele faz.",
+                "prompt": "Dê o nome certo a cada combinado.",
                 "hints": [
-                  "Onde acontecem os negócios?",
-                  "Pense no placar do time e em cada jogador."
+                  "Pré é antes. Pós é depois. Híbrida mistura os dois.",
+                  "Qual combinado segue a Selic, como um ponteiro?"
                 ],
                 "config": {
                   "mechanic": "aula_exp_financas",
                   "cena": 24,
-                  "depois": "Se o índice subiu, toda ação subiu?",
+                  "depois": "A Selic subiu. Qual destes combinados vai junto com ela?",
                   "leituras": [
-                    "B3 é a bolsa do Brasil. Ibovespa acompanha o desempenho de um conjunto de ações. Cartões. Ibovespa, B3. Grupos. Negociação, Indicador.",
-                    "Pode haver uma que caiu ou Todas subiram."
+                    "Prefixada: já decidido. Pós-fixada: segue outro número. Híbrida: os dois. Cartões. Segue a Selic, 10% ao ano, já decidido, IPCA e mais 5% ao ano. Grupos. Prefixada, Pós-fixada, Híbrida.",
+                    "A prefixada ou A pós-fixada ou Nenhuma delas."
                   ],
-                  "figura": "market",
-                  "consulta": "B3 é a bolsa do Brasil. Ibovespa acompanha o desempenho de um conjunto de ações.",
+                  "figura": "pointer",
+                  "consulta": "Prefixada: já decidido. Pós-fixada: segue outro número. Híbrida: os dois.",
                   "painel": {
                     "tipo": "pares",
-                    "itens": ["Ibovespa", "B3"],
-                    "destinos": ["Negociação", "Indicador"]
+                    "itens": ["Segue a Selic", "10% ao ano, já decidido", "IPCA e mais 5% ao ano"],
+                    "destinos": ["Prefixada", "Pós-fixada", "Híbrida"]
                   },
-                  "respostas": ["Pode haver uma que caiu", "Todas subiram"]
+                  "respostas": ["A prefixada", "A pós-fixada", "Nenhuma delas"]
                 },
                 "solution": {
                   "mechanic": "aula_exp_financas",
                   "cena": 24,
-                  "inicio": [1, 0],
-                  "fim": 0,
-                  "ajuste": "Releia a legenda: qual nome é um lugar e qual é um número?",
-                  "tente": "Um conjunto pode subir mesmo com uma parte em queda.",
-                  "explanation": "O índice resume o conjunto. Para saber o que aconteceu com uma ação, precisamos olhar aquela ação."
+                  "inicio": [1, 0, 2],
+                  "fim": 1,
+                  "ajuste": "O número já está decidido, segue outro número ou mistura os dois?",
+                  "tente": "Um dos cartões diz que segue a Selic. Que nome você deu a ele?",
+                  "explanation": "A pós-fixada segue outro número, e aqui ela segue a Selic. Na prefixada, o número já estava decidido e não muda."
                 }
               }
             }
@@ -117,8 +115,8 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Um pedacinho da empresa",
-      "objective": "Reconhecer a ação como um pedacinho de uma empresa cujo preço pode subir ou cair, sem promessa de ganho.",
+      "title": "Três bilhetes",
+      "objective": "Reconhecer, em três bilhetes, um número já decidido, um número que pode mudar e a mistura dos dois, e conhecer as palavras renda fixa e risco.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -131,8 +129,8 @@
     },
     {
       "key": "parte-2",
-      "title": "A feira e o placar",
-      "objective": "Distinguir a bolsa, o lugar onde se negociam ações, do Ibovespa, um número que resume um grupo de ações.",
+      "title": "Prefixada, pós-fixada e híbrida",
+      "objective": "Dar nome aos três combinados da renda fixa: prefixada, pós-fixada e híbrida.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,
@@ -146,7 +144,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Compare dois caminhos de preço e separe o lugar de negociação do indicador.",
+      "objective": "Veja o que já está decidido e dê nome a cada combinado de renda fixa.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

@@ -14,6 +14,7 @@ import {
 import { cn } from '../../../lib/cn'
 import { ZappyOuvirButton } from '../../zappy-ouvir-button'
 import { BEAD_HEX } from './counting-games'
+import { FiguraDoAno } from './explorador/ano-figuras'
 import { Dots, FAISCA_DAY_STYLE, FAISCA_PERSON_STYLE } from './faisca-game-kit'
 import { FiguraPlano, PecasPlano } from './plano-pecas'
 
@@ -401,6 +402,23 @@ function OptionDrawing({
       return <SetaDrawing arrow={option.arrow} />
     case 'caixa':
       return <CaixaDrawing w={option.w} d={option.d} h={option.h} />
+    case 'texto':
+      // Número grande, hora ou uma letra: do mesmo tamanho das cartas de número.
+      if (!option.figura && option.label.length <= 5)
+        return (
+          <span className="text-4xl font-black leading-none text-violet-800" aria-hidden="true">
+            {option.label}
+          </span>
+        )
+      return (
+        <span
+          className="flex flex-col items-center gap-1 text-center text-xl leading-tight font-black text-slate-800 sm:text-2xl"
+          aria-hidden="true"
+        >
+          {option.figura ? <FiguraDoAno nome={option.figura} lado={64} gira={option.gira} /> : null}
+          {option.label}
+        </span>
+      )
     case 'bota':
       return <BotaDrawing aponta={option.aponta} espelhada={option.espelhada} />
   }

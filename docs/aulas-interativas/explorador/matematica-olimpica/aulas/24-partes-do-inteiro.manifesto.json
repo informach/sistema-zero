@@ -1,0 +1,138 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-explorador",
+  "lessonSlug": "matematica-olimpica-explorador-24-partes-do-inteiro",
+  "title": "Metade, terça, quarta, quinta e décima parte",
+  "blocks": [
+    {
+      "key": "video-24-ideia",
+      "plannedVideo": "Título: Pedaços iguais têm nome\n\nFala integral e direção visual no roteiro 24-partes-do-inteiro.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-24-aplicar",
+      "plannedVideo": "Título: A parte de uma coleção\n\nFala integral e direção visual no roteiro 24-partes-do-inteiro.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: o nome da parte diz em quantos pedaços iguais eu cortei.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "A barra tem 4 partes iguais. Pinte a quarta parte dela.",
+                "hints": [
+                  "Quarta parte: uma das 4 partes iguais.",
+                  "Pense na barra cortada em 2. Um pedaço é maior ou menor que o seu?"
+                ],
+                "config": {
+                  "mechanic": "aula_exp_ano",
+                  "quadro": {
+                    "tipo": "pintar",
+                    "forma": "barra",
+                    "partes": 4,
+                    "alvo": 1
+                  },
+                  "depois": "Na mesma barra, qual pedaço é maior?",
+                  "cartas": ["a metade", "a quarta parte"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_ano",
+                  "resposta": 0,
+                  "porques": ["", "Cortar em 4 dá pedaços menores que cortar em 2."],
+                  "explanation": "Isso! A metade junta duas quartas partes. Mais pedaços iguais, cada pedaço menor."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: a parte também pode ser de uma coleção.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "São 10 quadrinhos. Pinte a quinta parte deles.",
+                "hints": [
+                  "Reparta os 10 em 5 grupos iguais. Quantos há num grupo?",
+                  "Décima parte: reparta os 10 em 10 grupos iguais."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_ano",
+                  "quadro": {
+                    "tipo": "pintar",
+                    "forma": "malha",
+                    "partes": 10,
+                    "alvo": 2,
+                    "colunas": 5
+                  },
+                  "depois": "E a décima parte de 10 quadrinhos, quantos são?",
+                  "cartas": ["1", "5", "10"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_ano",
+                  "resposta": 0,
+                  "porques": ["", "Cinco é a metade de 10.", "Dez são todos os quadrinhos."],
+                  "explanation": "Isso! A quinta parte de 10 é 2. A décima parte de 10 é 1."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Pedaços iguais têm nome",
+      "objective": "Reconhecer metade, terça, quarta, quinta e décima parte de uma figura e de uma coleção.",
+      "intent": "explanation",
+      "blockKeys": ["video-24-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-24-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "A parte de uma coleção",
+      "objective": "Reconhecer metade, terça, quarta, quinta e décima parte de uma figura e de uma coleção.",
+      "intent": "explanation",
+      "blockKeys": ["video-24-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-24-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Reconhecer metade, terça, quarta, quinta e décima parte de uma figura e de uma coleção.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

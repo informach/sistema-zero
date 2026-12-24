@@ -128,7 +128,7 @@ export function MapaDosPlanos({ paradas, situacoes, estrelas, href, fala, header
     <div className="fp-map-shell">
       {header && (
         <div className="fp-map-head">
-          <Link href="/bibliotecas" aria-label="Voltar às bibliotecas">
+          <Link prefetch={false} href="/bibliotecas" aria-label="Voltar às bibliotecas">
             <ArrowLeft size={30} />
           </Link>
           <h1>
@@ -258,6 +258,7 @@ export function MapaDosPlanos({ paradas, situacoes, estrelas, href, fala, header
             <div className="fp-pair">
               {group.items.map((item) => (
                 <Link
+                  prefetch={false}
                   key={item.p.item.activityId}
                   href={href(item.p.item)}
                   className={item === game ? 'fp-chosen' : ''}
@@ -278,7 +279,7 @@ export function MapaDosPlanos({ paradas, situacoes, estrelas, href, fala, header
             </div>
           )}
           {!locked && game && (
-            <Link href={href(game.p.item)} className="fp-next">
+            <Link prefetch={false} href={href(game.p.item)} className="fp-next">
               {game.stars === 3
                 ? 'Jogar de novo'
                 : index === 8
