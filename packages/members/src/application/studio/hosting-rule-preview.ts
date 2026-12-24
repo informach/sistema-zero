@@ -65,7 +65,7 @@ const REASONS: Record<Exclude<PreviewState, 'fora-do-mural'>, string> = {
 export async function previewHostingRule(input: {
   publications: readonly PreviewPublication[]
   kidsRegistry: {
-    owners(ids: readonly string[]): Promise<readonly { userId: string; accountId: string }[]>
+    owners(ids: readonly string[]): Promise<readonly { userId: string; accountId: string | null }[]>
   }
   entitlements: { listByUserId(userId: string): Promise<{ toSnapshot(): EntitlementState }[]> }
   profileEvidence: (profileId: string) => Promise<readonly GrantEvidence[]>

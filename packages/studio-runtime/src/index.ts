@@ -23,6 +23,8 @@ import {
 import {
   STUDIO_ROOM_LEASE_PATH,
   STUDIO_ROOM_SOURCE_PATH,
+  type StudioArtifactContext,
+  type StudioArtifactDecision,
 } from '@sistemazero/core/studio/artifact-authorization'
 import { studioPythonInspectionJobId } from '@sistemazero/core/studio/python-inspection-job'
 import { PYTHON_MISSION_LIMITS } from '@sistemazero/core/studio/python-mission-execution'
@@ -198,7 +200,7 @@ export function createStudioRuntimeHandler(
         endpointsKey: string
         token: string
         nextToken?: string
-        check: (playId: string) => Promise<boolean>
+        check: (context: StudioArtifactContext) => Promise<StudioArtifactDecision>
       }
     | undefined
   return {
@@ -601,8 +603,8 @@ export function createStudioRuntimeHandler(
             ),
           }
         }
+        const check = authorization.check
         try {
-          const check = authorization.check
           return await servePublishedArtifact(request, env.PRO_ARTIFACTS, (context) =>
             authorizeArtifact(env.PRO_ARTIFACTS, context, {
               now: Date.now(),

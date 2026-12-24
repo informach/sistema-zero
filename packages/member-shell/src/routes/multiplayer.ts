@@ -12,7 +12,6 @@ import {
   RoomReportSchema,
 } from '@sistemazero/core/multiplayer/invitation'
 import { isStudioPublication } from '@sistemazero/core/studio'
-import { StudioRoomPinReplySchema } from '@sistemazero/core/studio/artifact-authorization'
 import type {
   PublicationRoomRequest,
   SavedProjectRoomRequest,
@@ -37,7 +36,11 @@ import {
   NativeFreeClientError,
 } from '../server/native-free-creations-client'
 import type { r2PresignGetUgc } from '../server/r2'
-import { callStudioPublication, StudioPublicationError } from '../server/studio-publication'
+import {
+  callStudioPublication,
+  pinStudioPublicationRoom,
+  StudioPublicationError,
+} from '../server/studio-publication'
 import { readStudioPublicationOwner } from '../server/studio-publication-ownership'
 
 /**
@@ -485,14 +488,17 @@ export function createMultiplayerRoutes(deps: MultiplayerRoutesDeps) {
         return json({ error: { code: 'NOT_FOUND' } }, 404)
       const revision = current.activeRevision
       const roomId = await publicationRoomKey(clientKey, playId, revision)
-      const pinned = StudioRoomPinReplySchema.safeParse(
-        await callStudioPublication(
-          { operation: 'room-pin', playId, revision, roomId, generation: 1, rightsEpoch: 0 },
-          signal,
-        ),
+      const pinned = await pinStudioPublicationRoom(
+        {
+          operation: 'room-pin',
+          playId,
+          revision,
+          roomId,
+          generation: 1,
+          rightsEpoch: 0,
+        },
+        signal,
       )
-      if (!pinned.success || pinned.data.playId !== playId || pinned.data.revision !== revision)
-        return json({ error: { code: 'UPSTREAM_INCOMPATIBLE' } }, 503)
       const origin: PublicationRoomRequest = {
         kind: 'publication',
         publicationId: playId,
@@ -500,10 +506,10 @@ export function createMultiplayerRoutes(deps: MultiplayerRoutesDeps) {
         audience,
         pin: {
           roomId,
-          sourceHash: pinned.data.sourceHash,
-          sourceUrl: pinned.data.source.url,
-          leaseUrl: pinned.data.lease.url,
-          leaseUntil: pinned.data.leaseUntil,
+          sourceHash: pinned.sourceHash,
+          sourceUrl: pinned.source.url,
+          leaseUrl: pinned.lease.url,
+          leaseUntil: pinned.leaseUntil,
         },
       }
       return passthrough(

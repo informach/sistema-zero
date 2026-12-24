@@ -209,8 +209,8 @@ export type PublicationAuthorReply = z.infer<typeof PublicationAuthorReplySchema
  * computador de quem desenvolve) a regra é OBSERVADA: a resposta diz o que aconteceria e o jogo
  * continua aberto. Members e BFF usam a mesma função, sem variável nova.
  */
-export function hostedPlayRuleMode(env: {
-  readonly RAILWAY_ENVIRONMENT_NAME?: string | undefined
-}): 'enforced' | 'observed' {
+export function hostedPlayRuleMode(
+  env: Readonly<Record<string, string | undefined>>,
+): 'enforced' | 'observed' {
   return env.RAILWAY_ENVIRONMENT_NAME === 'staging' ? 'enforced' : 'observed'
 }

@@ -361,13 +361,13 @@ describe('rota HTTP', () => {
         }),
       )
     const trusted = { 'x-internal-token': 'internal-test-token', 'x-consumer-id': 'member-shell' }
-    for (const headers of [
+    const refused: Record<string, string>[] = [
       {},
       { 'x-auth-user-id': child },
       { ...trusted, 'x-internal-token': 'errado' },
       { ...trusted, 'x-consumer-id': 'hub' },
-    ])
-      expect((await call(request(), headers)).status).toBe(401)
+    ]
+    for (const headers of refused) expect((await call(request(), headers)).status).toBe(401)
     const ok = await call(request(), trusted)
     expect(ok.status).toBe(200)
     expect(ok.headers.get('cache-control')).toBe('private, no-store')

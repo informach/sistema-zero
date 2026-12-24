@@ -109,7 +109,7 @@ export function hostedPlayDormantBody(decision: HostedPlayDecision) {
  * cauda dos 12 meses, quando existe. Sem fim conhecido, nada (o player não agenda nada).
  */
 export function hostedPlayDeadline(gate: HostedPlayGate, now = Date.now()): string | null {
-  if (gate.kind !== 'playable' || !gate.decision) return null
+  if (gate.kind !== 'playable' || !gate.decision?.allowed) return null
   const { rule, singlePlayerEnd } = gate.decision.execution
   // Observada, a regra nunca fecha o jogo: nada a agendar.
   if (rule !== 'enforced' || !singlePlayerEnd || Date.parse(singlePlayerEnd) <= now) return null

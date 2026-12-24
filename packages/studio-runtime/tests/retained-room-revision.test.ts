@@ -3,6 +3,7 @@ import { isStudioClassicPublication, studioProPublicationUrl } from '@sistemazer
 import {
   STUDIO_ROOM_PIN_LEASE_MS,
   STUDIO_ROOM_SOURCE_CAPABILITY_MS,
+  StudioRoomLeaseReplySchema,
   StudioRoomPinReplySchema,
 } from '@sistemazero/core/studio/artifact-authorization'
 import {
@@ -297,7 +298,9 @@ describe('revisão retida por sala (MP-27)', () => {
     f.advance(60_000)
     const renewed = await f.renew()
     expect(renewed.status).toBe(200)
-    expect((await renewed.json()).leaseUntil).toBe(f.now() + STUDIO_ROOM_PIN_LEASE_MS)
+    expect(StudioRoomLeaseReplySchema.parse(await renewed.json()).leaseUntil).toBe(
+      f.now() + STUDIO_ROOM_PIN_LEASE_MS,
+    )
     expect((await f.closeRoom()).status).toBe(204)
     expect((await f.closeRoom()).status).toBe(204)
     expect((await f.renew()).status).toBe(404)

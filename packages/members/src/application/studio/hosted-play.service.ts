@@ -50,7 +50,9 @@ export class HostedPlayService {
       hub: HostedPlayAuthorLookup
       /** O registro dos perfis Kids (perfil → conta). */
       kidsRegistry: {
-        owners(ids: readonly string[]): Promise<readonly { userId: string; accountId: string }[]>
+        owners(
+          ids: readonly string[],
+        ): Promise<readonly { userId: string; accountId: string | null }[]>
       }
       entitlements: { listByUserId(userId: string): Promise<{ toSnapshot(): EntitlementState }[]> }
       /** As licenças do perfil no modelo novo (Família). */
@@ -163,14 +165,14 @@ export class HostedPlayService {
         ownership: accountId === authorId ? 'verified' : 'unresolved',
       }
     }
-    let owners: readonly { userId: string; accountId: string }[]
+    let owners: readonly { userId: string; accountId: string | null }[]
     try {
       owners = await this.deps.kidsRegistry.owners([authorId])
     } catch {
       throw new HostedPlayUnavailableError()
     }
     const registered = owners.find((owner) => owner.userId.toLowerCase() === authorId)
-    const accountId = registered?.accountId.toLowerCase() ?? null
+    const accountId = registered?.accountId?.toLowerCase() ?? null
     return {
       visible: true,
       authorId,

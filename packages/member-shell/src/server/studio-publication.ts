@@ -19,6 +19,7 @@ import {
 import {
   type StudioRoomPinReply,
   StudioRoomPinReplySchema,
+  type StudioRoomPinRequest,
 } from '@sistemazero/core/studio/artifact-authorization'
 import { pintaImageRequiredRuntimeFeature } from '@sistemazero/core/studio/pinta-image'
 import { assertLegacyStudioProjectMaterials } from '@sistemazero/core/studio/pinta-regional-reference'
@@ -194,12 +195,30 @@ type PublicationResponse =
   | { png: string }
   | { deleted: true }
   | { exists: boolean; disabled: boolean }
-  | StudioRoomPinReply
   | null
 export async function callStudioPublication(
   body: Record<string, unknown>,
   signal?: AbortSignal,
 ): Promise<PublicationResponse> {
+  const value = await requestStudioPublication(body, signal)
+  return publicationResponse(body, value)
+}
+
+/** MP-27: prende a revisão ativa a uma sala nova (o Worker devolve o pin e as capacidades). */
+export async function pinStudioPublicationRoom(
+  body: StudioRoomPinRequest,
+  signal?: AbortSignal,
+): Promise<StudioRoomPinReply> {
+  const pin = StudioRoomPinReplySchema.safeParse(await requestStudioPublication(body, signal))
+  if (!pin.success || pin.data.playId !== body.playId || pin.data.revision !== body.revision)
+    throw new StudioPublicationError(502, 'O serviço devolveu um pin de sala inválido.')
+  return pin.data
+}
+
+async function requestStudioPublication(
+  body: Record<string, unknown>,
+  signal?: AbortSignal,
+): Promise<unknown> {
   const env = getEnv()
   if (!env.STUDIO_PRO_RUNTIME_URL || !env.STUDIO_PRO_RUNTIME_TOKEN)
     throw new StudioPublicationError(503, 'A publicação ainda não está disponível neste ambiente.')
@@ -240,6 +259,10 @@ export async function callStudioPublication(
       message,
     )
   }
+  return value
+}
+
+function publicationResponse(body: Record<string, unknown>, value: unknown): PublicationResponse {
   if (value === null) return value
   if (isStudioPublication(value) && value.playId === body.playId) return value
   if (
@@ -279,11 +302,6 @@ export async function callStudioPublication(
     value.publication.playId === body.playId
   )
     return { source: value.source, publication: value.publication }
-  // MP-27: o pin da sala e as capacidades assinadas pelo Worker.
-  if (body.operation === 'room-pin') {
-    const pin = StudioRoomPinReplySchema.safeParse(value)
-    if (pin.success && pin.data.playId === body.playId) return pin.data
-  }
   throw new StudioPublicationError(502, 'O serviço devolveu uma publicação inválida.')
 }
 
