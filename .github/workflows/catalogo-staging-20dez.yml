@@ -1,0 +1,99 @@
+name: Conferência editorial exclusiva de staging
+on:
+  push:
+    branches: ['ops/catalogo-staging-20dez']
+    paths: ['.github/workflows/catalogo-staging-20dez.yml']
+permissions:
+  contents: read
+concurrency:
+  group: operacao-catalogo-staging-20dez
+  cancel-in-progress: false
+jobs:
+  catalogo:
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '3e7b78c9b2a34e1802bc0fdaded2cd28a21c610f'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: 49f41af9409fb65c956754475bf99e5d1598ac0a
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-railway
+            .railway
+            scripts/ci
+            scripts/release
+            docs/aulas-interativas/faisca/selos
+      - uses: ./.github/actions/setup-railway
+      - name: Conferir somente leitura dos indicadores do ditado em staging
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+          RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
+          RAILWAY_SSH_KNOWN_HOSTS: ${{ secrets.RAILWAY_SSH_KNOWN_HOSTS }}
+        run: |
+          node --input-type=module <<'NODE'
+          import {execFileSync} from 'node:child_process'
+          import {prepareSsh} from './scripts/ci/kids-journey-rollout.mjs'
+          import {stagingJourney as target} from './scripts/release/kids-journey-targets.mjs'
+          function remote(cmd,input,retry=0){
+           const ssh=prepareSsh(process.env)
+           const env={HOME:process.env.HOME,PATH:process.env.PATH,RAILWAY_API_TOKEN:process.env.RAILWAY_TOKEN}
+           try{
+            let output=''
+            try{
+             output=execFileSync('railway',['ssh','-p',target.project,'-e',target.environment,'-s',target.members,'-i',ssh.identity,'--','bun','-e',cmd],{env,input,encoding:'utf8',stdio:["pipe","pipe","pipe"],timeout:170000,maxBuffer:10485760})
+            }catch(e){
+             output=String(e.stdout??'')
+             const seconds=Number(String(e.stderr??'').match(/You are being ratelimited. Try again in (\d+) seconds/)?.[1])
+             if(!output&&seconds>0&&seconds<2700&&retry<3){
+               console.log('CATALOGO espera',seconds)
+               execFileSync('sleep',[String(seconds+8)])
+               return remote(cmd,input,retry+1)
+             }
+             const codes=(String(e.stderr??'')+' '+output).match(/rate limit|ECONNRESET|handshake|WebSocket|not found|timed out|closed|ssh connection|unavailable|too many|forbidden|cannot connect|unauthorized|permission denied|refused|no active|no running|service not|failed to|invalid|token expired|limit exceeded|broken pipe|connection reset|\b[45]\d\d\b/ig)||[]
+             if(!output.includes("SZ_CATALOGO=")) console.log('CATALOGO canal',JSON.stringify({status:e.status,signal:e.signal,codes:codes.slice(0,6),bytes:output.length,diagnostico:String(e.stderr??'').slice(0,310).split(/\s+/).map(x=>/^[a-zA-Z.:_-]{1,17}$/.test(x)?x:'*').join(' ')}))
+            }
+            const result=output.split(/\r?\n/).find(l=>l.startsWith('SZ_CATALOGO='))
+            if(!result)throw Error(output.match(/SZ_FALHA=[A-Za-z0-9_ ]{1,55}/)?.[0]??'Sem recibo de staging')
+            return JSON.parse(result.slice(12))
+           }finally{ssh.dispose()}
+          }
+
+          function authRead(cmd,input,retry=0){
+           const ssh=prepareSsh(process.env)
+           const env={HOME:process.env.HOME,PATH:process.env.PATH,RAILWAY_API_TOKEN:process.env.RAILWAY_TOKEN}
+           try{
+            let output=''
+            try{
+             output=execFileSync('railway',['ssh','-p',target.project,'-e',target.environment,'-s',target.auth,'-i',ssh.identity,'--','bun','-e',cmd],{env,input,encoding:'utf8',stdio:["pipe","pipe","pipe"],timeout:170000,maxBuffer:10485760})
+            }catch(e){
+             output=String(e.stdout??'')
+             const seconds=Number(String(e.stderr??'').match(/You are being ratelimited. Try again in (\d+) seconds/)?.[1])
+             if(!output&&seconds>0&&seconds<2700&&retry<3){
+               console.log('CATALOGO espera',seconds)
+               execFileSync('sleep',[String(seconds+8)])
+               return authRead(cmd,input,retry+1)
+             }
+             const codes=(String(e.stderr??'')+' '+output).match(/rate limit|ECONNRESET|handshake|WebSocket|not found|timed out|closed|ssh connection|unavailable|too many|forbidden|cannot connect|unauthorized|permission denied|refused|no active|no running|service not|failed to|invalid|token expired|limit exceeded|broken pipe|connection reset|\b[45]\d\d\b/ig)||[]
+             if(!output.includes("SZ_CATALOGO=")) console.log('CATALOGO canal',JSON.stringify({status:e.status,signal:e.signal,codes:codes.slice(0,6),bytes:output.length,diagnostico:String(e.stderr??'').slice(0,310).split(/\s+/).map(x=>/^[a-zA-Z.:_-]{1,17}$/.test(x)?x:'*').join(' ')}))
+            }
+            const result=output.split(/\r?\n/).find(l=>l.startsWith('SZ_CATALOGO='))
+            if(!result)throw Error(output.match(/SZ_FALHA=[A-Za-z0-9_ ]{1,55}/)?.[0]??'Sem recibo de staging')
+            return JSON.parse(result.slice(12))
+           }finally{ssh.dispose()}
+          }
+          async function profile(){
+           const e=process.env
+           if(e.RAILWAY_ENVIRONMENT_ID!=='f634cff6-aafb-4804-8b69-172fad4e946e'||e.RAILWAY_PROJECT_ID!=='415d5a1c-5f75-432c-8445-b395d0977ce3'||e.RAILWAY_SERVICE_ID!=='8c57d71d-3a8e-48f1-9627-63f1528b9a48') throw Error('scope')
+           const sql=new Bun.SQL(e.DATABASE_URL)
+           try{
+           return await sql.begin('read only',async tx=>{
+
+           return await tx`select state, count(*) as n, bool_or(text_body ilike '%transcri%' or text_body ilike '%texto%') as ditado from auth.consent_policies where purpose='voice_messages' and context_kind='platform' group by state`
+           })
+           }finally{await sql.close()}
+          }
+          const policies=authRead('('+profile.toString()+')().then(x=>console.log("SZ_CATALOGO="+JSON.stringify(x))).catch(()=>console.log("SZ_FALHA=perfil"))','')
+          console.log('CATALOGO termos',JSON.stringify(policies))
+
+          NODE
