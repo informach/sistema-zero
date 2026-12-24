@@ -10,7 +10,7 @@
 
 [long pause]
 
-[curious] Cinquenta por cento é cinquenta fichas?
+[curious] Então a metade é sempre quatro?
 
 [long pause]
 
@@ -22,7 +22,7 @@
 
 [long pause]
 
-[curious] Selic é nome de bicho?
+[curious] Então tudo ficou mais caro?
 
 [long pause]
 

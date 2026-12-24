@@ -1,8 +1,12 @@
 import type {
+  AdminCapacity,
   AdminReport,
   AdminRoom,
   AdminRoomParticipant,
   AdminRoomState,
+  CapacityLevel,
+  CapacityRefusalCause,
+  CostComponent,
 } from '@sistemazero/core/multiplayer/admin-rooms'
 
 /**
@@ -166,4 +170,56 @@ export function estadoDaSala(room: NonNullable<AdminReport['room']>, now = new D
 /** As horas com uma casa, à brasileira: "46 h", "4,5 h". */
 export function horas(value: number): string {
   return `${value.toLocaleString('pt-BR', { maximumFractionDigits: 1 })} h`
+}
+
+/**
+ * MP-54: a capacidade e o custo. O aviso de cada nível diz o que fazer; nenhum fecha sala aberta.
+ */
+export const CAPACITY_LEVEL_TEXT: Readonly<Record<Exclude<CapacityLevel, 'normal'>, string>> = {
+  investigate:
+    'Passou de 70%. Confira as salas abertas, os servidores e a memória antes de chegar ao limite.',
+  limit:
+    'Passou de 85%. Segure a abertura de salas novas: baixe o teto ou adie a entrada de grupos.',
+  expand:
+    'Passou de 95%. Salas novas podem ser recusadas. Amplie a capacidade aprovada (servidor ou medição de carga nova).',
+}
+
+export const BUDGET_LEVEL_TEXT: Readonly<Record<Exclude<CapacityLevel, 'normal'>, string>> = {
+  investigate: 'O mês já usou 70% do orçamento. Confira o que mais custa abaixo.',
+  limit: 'O mês já usou 85% do orçamento. Segure a abertura de salas novas até rever o orçamento.',
+  expand: 'O mês já usou 95% do orçamento. Aprove um orçamento maior ou reduza a capacidade.',
+}
+
+export const CAPACITY_CAUSE_LABELS: Readonly<Record<CapacityRefusalCause, string>> = {
+  'global-rooms': 'Capacidade total ocupada',
+  'node-rooms': 'Servidor sem lugar livre',
+  'node-memory': 'Servidor sem memória livre',
+  'node-draining': 'Servidor saindo do ar',
+}
+
+export const COST_COMPONENT_LABELS: Readonly<Record<CostComponent, string>> = {
+  cpu: 'Processamento',
+  memory: 'Memória',
+  egress: 'Envio às telas',
+  journal: 'Gravação das partidas',
+  logs: 'Registros do serviço',
+}
+
+/** "R$ 12,34". */
+export function reais(value: number): string {
+  return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
+}
+
+/** "45%". */
+export function porcento(fraction: number): string {
+  return `${Math.round(fraction * 100).toLocaleString('pt-BR')}%`
+}
+
+/** De onde vem a capacidade ativa. */
+export function baseDaCapacidade(
+  capacity: Pick<AdminCapacity, 'basis' | 'certifiedRooms'>,
+): string {
+  return capacity.basis === 'certified' && capacity.certifiedRooms
+    ? `70% das ${capacity.certifiedRooms} salas da medição de carga certificada`
+    : 'Teto provisório, até a medição de carga certificada'
 }

@@ -30,15 +30,19 @@ function fixture() {
   }
 }
 
-async function sale(f: ReturnType<typeof fixture>, audience: 'kids' | 'adult') {
+async function sale(
+  f: ReturnType<typeof fixture>,
+  audience: 'kids' | 'adult',
+  sku = `course-${audience}`,
+) {
   const product = await f.create.execute({
     audience,
-    sku: `course-${audience}`,
+    sku,
     slug: `course-${audience}`,
     name: audience,
     kind: 'course',
     status: 'active',
-    fulfillment: { accessType: 'course', courseRef: `course-${audience}` },
+    fulfillment: { accessType: 'course', courseRef: sku },
   })
   const offer = await f.createOffer.execute({
     productId: product.id,
@@ -107,7 +111,7 @@ test('combo não pode incluir um produto da outra comunidade', async () => {
 
 test('bônus e escopo explícito de cupom recusam produtos/ofertas da outra comunidade', async () => {
   const f = fixture(),
-    kids = await sale(f, 'kids'),
+    kids = await sale(f, 'kids', 'pensar-tambem-se-treina'),
     adult = await sale(f, 'adult')
   await expect(
     f.createOffer.execute({
@@ -143,9 +147,16 @@ test('bônus e escopo explícito de cupom recusam produtos/ofertas da outra comu
   ).toBe(1000)
 })
 
+test('curso infantil não admite cotação avulsa mesmo com a oferta ativa', async () => {
+  const f = fixture(),
+    child = await sale(f, 'kids')
+  await expect(f.quote.execute({ offerSlug: child.offer.slug })).rejects.toThrow(
+    'assinatura familiar',
+  )
+})
 test('cupom para todas as ofertas continua restrito à sua comunidade na cotação pública', async () => {
   const f = fixture(),
-    kids = await sale(f, 'kids'),
+    kids = await sale(f, 'kids', 'pensar-tambem-se-treina'),
     adult = await sale(f, 'adult')
   await f.createCoupon.execute({
     audience: 'kids',

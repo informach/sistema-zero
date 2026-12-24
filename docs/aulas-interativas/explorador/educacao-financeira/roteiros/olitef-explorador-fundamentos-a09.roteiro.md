@@ -1,39 +1,39 @@
-# Conhecer a renda fixa
+# Combinados e números
 
 Fonte de produção. Depois dos dois vídeos, a criança participa da seção Faça você.
 
-## Parte 1. O que fica combinado na renda fixa?
+## Parte 1. O que já está decidido?
 
-**Objetivo:** Reconhecer, com a legenda, três regras de renda fixa: número já fixado, número que acompanha uma referência e a mistura dos dois.
+**Objetivo:** Reconhecer, em três bilhetes, um número já decidido, um número que pode mudar e a mistura dos dois.
 
 **Clipe:** `olitef-explorador-fundamentos-a09-p01`
 
-**Na tela:** No "Quando alguém empresta dinheiro", uma ficha vai de uma mão a outra e volta com uma ficha a mais, por um trajeto em arco. No "Debinha abriu três envelopes", três envelopes fechados numa mesa. No "No primeiro está escrito: nove por cento ao ano", o primeiro envelope abre com um cartão 9% ao ano e um cadeado ao lado. No "essa regra se chama prefixada", a legenda abre na lateral com o cadeado e a palavra prefixada. No "No segundo envelope, o juro acompanha um número que pode mudar", o segundo cartão mostra CDI e um ponteiro que oscila; a legenda ganha o ponteiro e a palavra pós-fixada. No "No terceiro, aparecem as duas coisas juntas", o terceiro cartão mostra o ponteiro e o cadeado juntos; a legenda ganha a palavra híbrida. No "Mas saber a regra garante que tudo vai dar certo?", pausa de três segundos com os três cartões. No "quem pegou emprestado pode não conseguir pagar", a seta de volta fica tracejada, com um ponto de interrogação. No "Agora é a sua vez", os três cartões ficam soltos sobre a mesa e a legenda continua aberta.
+**Na tela:** No "O time da Vila pediu a bola de Debinha emprestada", quadra da Vila: o time, figurantes, recebe a bola de Debinha. Helena entra pela esquerda. No "Ela abriu três bilhetes", vista de cima da mesa: três bilhetes fechados; as mãos de Debinha abrem o primeiro. No "No primeiro estão desenhadas três fichas", o primeiro bilhete mostra três fichas. No "como se tivesse um cadeado", um cadeado fecha ao lado das três fichas. No "No segundo bilhete, é uma ficha para cada gol", o segundo bilhete mostra uma bola no gol, uma seta e uma ficha. No "quantas fichas Debinha ganha?", dois gols desenhados ao lado do segundo bilhete, com dois lugares vazios de ficha escondidos numa nuvem. Pausa de 3 s. No "Duas!", uma ficha aparece para cada gol, uma por vez. No "Esse número pode mudar, como um ponteiro", um ponteiro oscila ao lado do segundo bilhete. No "duas fichas certas e mais uma por gol", o terceiro bilhete mostra duas fichas com o cadeado e uma ficha com o ponteiro. No "Os adultos também combinam assim", dois adultos, figurantes, apertam as mãos ao lado dos três bilhetes. No "também conhecer quem prometeu", o time e Debinha com a bola, e os três bilhetes embaixo.
 
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] Quando alguém empresta dinheiro, combina antes como ele vai voltar, com juros. Esse tipo de combinado se chama renda fixa. Debinha abriu três envelopes. No primeiro está escrito: nove por cento ao ano. Esse número fica preso desde o começo, como num cadeado, e essa regra se chama prefixada.
+[upbeat, welcoming voice] O time da Vila pediu a bola de Debinha emprestada e vai dar fichas em troca. Ela abriu três bilhetes, cada um com um combinado. No primeiro estão desenhadas três fichas, com qualquer resultado no jogo. Esse número já está decidido, como se tivesse um cadeado.
 
-[engaging, energetic, conversational voice] No segundo envelope, o juro acompanha um número que pode mudar, como um ponteiro que sobe e desce. No cartão, esse número se chama CDI, e a regra se chama pós-fixada. No terceiro, aparecem as duas coisas juntas: uma parte que acompanha os preços e uma parte presa. Essa mistura é a regra híbrida.
+[engaging, energetic, conversational voice] No segundo bilhete, é uma ficha para cada gol. Se o time fizer dois gols, quantas fichas Debinha ganha? Duas! Se não fizer nenhum, ela não ganha nenhuma. Esse número pode mudar, como um ponteiro. No terceiro bilhete, aparecem as duas coisas juntas: duas fichas certas e mais uma por gol.
 
-[thoughtful] Os nomes ficam na legenda, para você consultar quando quiser. Mas saber a regra garante que tudo vai dar certo? Não garante, porque quem pegou emprestado pode não conseguir pagar. Agora é a sua vez de ligar cada cartão à sua regra.
+[thoughtful] Os adultos também combinam assim quando emprestam dinheiro. Às vezes o número já está decidido, às vezes ele pode mudar e às vezes tem um pouco de cada. Por isso, vale entender o combinado e também conhecer quem prometeu.
 ```
 
-## Parte 2. Cartões de preços e de juros
+## Parte 2. A cesta e a seta
 
-**Objetivo:** Separar, com a legenda, os nomes que acompanham preços dos que acompanham juros e escolher qual serve para acompanhar a cesta de compras.
+**Objetivo:** Separar números que contam preços dos números que contam um empréstimo.
 
 **Clipe:** `olitef-explorador-fundamentos-a09-p02`
 
-**Na tela:** No "O jornal da Vila trouxe uns cartões com letras juntas", quatro cartões saem do jornal, misturados: CDI, IPCA, IGP-M e Selic. No "Parece sopa de letrinhas!", a Debinha fala; meme vetorial de dois segundos: as letras dos cartões boiando numa tigela de sopa. No "esses números são de dois tipos", dois espaços vazios abrem na mesa, um com a cesta de compras e outro com o ponteiro. No "Alguns acompanham os preços", a cesta se enche de desenhos de maçã, pão e passagem de ônibus. No "Outros acompanham os juros", o ponteiro oscila. No "Ela é do grupo do ponteiro", só o cartão Selic desliza para o espaço do ponteiro; os outros três continuam soltos. No "a legenda fica aberta o tempo todo", a legenda aparece na lateral, só com os desenhos da cesta e do ponteiro. No "Em qual grupo ela deve procurar?", pausa final de quatro segundos com os três cartões ainda soltos.
+**Na tela:** No "Um combinado pode ter números que ficam", o cadeado e o ponteiro da parte anterior, pequenos, ao lado de Helena. No "veio cheio de cartões com números", vários cartões com um desenho e um número saem do jornal, misturados. Debinha segura o jornal. No "Parece sopa de números!", meme vetorial de 2 s: os números dos cartões boiando numa tigela de sopa; Debinha fala, olhando a tigela. No "Alguns contam preços", uma cesta de compras aparece num espaço vazio; uma maçã com etiqueta entra nela. No "Outros contam um empréstimo", uma seta que vai e volta aparece no outro espaço, com fichas passando de uma mão para outra. No "o leite custa quatro reais", um cartão com o leite e o número 4 vai para o meio da mesa. No "Ele vai para a cesta ou para a seta?", o cartão do leite parado, à mesma distância da cesta e da seta. Pausa de 3 s. No "Para a cesta, porque conta um preço!", o cartão do leite entra na cesta. No "Agora é a sua vez!", quatro cartões virados para baixo no meio da mesa, com a cesta e a seta dos lados.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] O jornal da Vila trouxe uns cartões com letras juntas, como IPCA e CDI. Parece sopa de letrinhas! Mas cada cartão é o nome de um número que alguém acompanha, e esses números são de dois tipos.
+[curious] Um combinado pode ter números que ficam e números que mudam. O jornal da Vila também veio cheio de cartões com números. Parece sopa de números! Mas cada número conta uma história, e aqui eles são de dois tipos.
 
-[engaging, energetic, conversational voice] Alguns acompanham os preços, como o da maçã, o do pão e o da passagem de ônibus. Na legenda, eles ficam com o desenho de uma cesta de compras. Outros acompanham os juros e ficam com o desenho de um ponteiro. Lembra da Selic, da notícia do Copom? Ela é do grupo do ponteiro.
+[engaging, energetic, conversational voice] Alguns contam preços, como quanto custa a maçã. Eles ficam com o desenho de uma cesta de compras. Outros contam um empréstimo, como quantas fichas alguém pegou. Eles ficam com o desenho de uma seta que vai e volta. Olha este cartão: o leite custa quatro reais. Ele vai para a cesta ou para a seta? Para a cesta, porque conta um preço!
 
-[upbeat, encouraging voice] Você não precisa decorar essas letras, porque a legenda fica aberta o tempo todo. Agora imagine que Debinha quer saber se a cesta de compras da família ficou mais cara. Em qual grupo ela deve procurar?
+[upbeat, encouraging voice] Você não precisa decorar nada, é só pensar no que o número está contando. Agora é a sua vez! Leve cada cartão para o grupo dele: preços ou empréstimo.
 ```

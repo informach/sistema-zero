@@ -118,6 +118,18 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   e as ações com motivo (`moderation_decisions`, só inserção). A busca chega pronta do BFF do
   Admin: `code`, `title` e `people` (ids achados no Auth), em OU; o Uso tira `excludeAccountIds`.
   `rooms.title` é o nome do projeto conferido na criação (`ResolvedRoomOrigin.title`), só exibição.
+- **Capacidade global e custo (MP-54, migration 0027).** `CapacityPolicy.admit` decide só se uma
+  sala NOVA cabe, na transação da criação, sob a trava `mp.capacity` (sempre DEPOIS das do autor e
+  dos anfitriões) e com a contagem no banco (`capacityOpenRooms`: todas as contas, a reservada
+  vencida não conta). Causas: `node-draining`, `global-rooms`, `node-rooms`, `node-memory`. A
+  recusa responde 503 `CAPACITY_REACHED` com `retry-after` e o marcador
+  `x-sz-planned-pause: multiplayer-capacity` (a borda não abre o disjuntor). Nada fecha sala por
+  capacidade nem por orçamento. Teto: 70% do certificado da MP-58 (`CERTIFIED_CAPACITY`, no código);
+  sem certificado, 21; `MP_MAX_ACTIVE_ROOMS` só baixa. Métricas com rótulos fechados em
+  `GET /internal/v1/metrics` (nunca id como rótulo); consumo por hora em `capacity_usage_hourly`;
+  painel em `GET /v1/admin/capacity`. Tudo em `docs/operacao/multiplayer/capacidade-e-custos.md`.
+  Teste novo de `RoomService` usa `testCapacity()` (`tests/helpers/room-service.ts`); o de
+  capacidade usa banco isolado (a contagem é global).
 - **Multiplayer na escola (23/12/2026, contrato `@sistemazero/core/multiplayer/school-rooms`,
   migrations 0021 e 0022).** A sessão do crachá (`x-auth-kids-context: school`, a sessão e a escola
   da claim, sem conta) vira `actor.school`; o lugar guarda `session_kind = 'school'`.
@@ -158,7 +170,7 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
     `school-closed` e `school-switched-off`.
   - A sala da turma não aparece ao responsável (`GuardianRoomsService` filtra e recusa) e, no Admin,
     o pedido do colega entra como `other` (o contrato do Admin não mudou).
-- **Exclusão, lápide e retenção (MP-55, migrations 0027 e 0028, `application/privacy/`).**
+- **Exclusão, lápide e retenção (MP-55, migrations 0028 e 0029, `application/privacy/`).**
   - **Quem pede:** só o Members, nas três exclusões (a conta pelo painel, a remoção adulta V2 e a
     criança), por `POST /internal/v1/privacy/purge` (`@sistemazero/core/multiplayer/subject-purge`)
     com o token do aviso (`MP_REVOCATION_TOKEN`); sem ele, a rota não existe. A exclusão do Members
@@ -171,7 +183,7 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
     confiança desfeitos (por `PURGE_SYSTEM_ACCOUNT`, o id nulo); (4) apagamento (`erase`). Falhou o
     apagamento: a lápide fica sem `first_swept_at` e a varredura de 1 min repete. A segunda varredura
     roda 25 h depois (`SECOND_SWEEP_AFTER_MS`).
-  - **A cerca mora no banco (0028):** os gatilhos `guard_purged_*` chamam
+  - **A cerca mora no banco (0029):** os gatilhos `guard_purged_*` chamam
     `assert_subjects_not_purged`, que toma a trava COMPARTILHADA `mp.purge:<id>` de cada pessoa e
     recusa (`subject_purged`) sala, lugar novo (inserção, volta de `left`, consumo da reserva, reserva
     ou sessão nova), convite, pedido (e pedido voltando a valer), vínculo e bilhete. A função é

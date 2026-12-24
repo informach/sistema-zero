@@ -15,7 +15,11 @@ import {
   type RoomInfoMessage,
   type RoomRefusedMessage,
 } from '@sistemazero/multiplayer-client/room-protocol'
-import { AuthorityError, type TickReport } from '../../application/rooms/room-authority'
+import {
+  AuthorityError,
+  occupantProfile,
+  type TickReport,
+} from '../../application/rooms/room-authority'
 import type { RightsRecheck, SeatRightsRecheck } from '../../application/rooms/room-rights.service'
 import {
   type ConsumedSeat,
@@ -38,15 +42,18 @@ import type { RoomRuntime } from './room-runtime-factory'
 export { ROOM_CLOSE_CODES }
 
 const TICK_MS = 1000 / limits.authoritativeHz
-/** Estado confirmado no ritmo dos deltas (15 Hz); efeito ou resultado próprio vai na hora. */
-const DELIVERY_EVERY_TICKS = Math.max(1, Math.round(limits.authoritativeHz / limits.deltaHz))
+/**
+ * Estado confirmado no ritmo dos deltas (15 Hz); efeito ou resultado próprio vai na hora. A medição
+ * de capacidade (MP-54) usa o mesmo ritmo.
+ */
+export const DELIVERY_EVERY_TICKS = Math.max(1, Math.round(limits.authoritativeHz / limits.deltaHz))
 const PLAYER_SLOTS: readonly PlayerSlot[] = [1, 2, 3, 4]
 /** Entre consumir a reserva e a conexão entrar na sala: a varredura não a trata como caída. */
 const JOIN_GRACE_MS = 5_000
 /** Descarga regular do diário (contrato: lote a cada segundo). */
-const JOURNAL_FLUSH_MS = 1_000
+export const JOURNAL_FLUSH_MS = 1_000
 /** Checkpoint periódico (contrato: a cada cinco segundos e em cada troca de fase). */
-const CHECKPOINT_EVERY_MS = 5_000
+export const CHECKPOINT_EVERY_MS = 5_000
 /** Prefixo durável mais atrasado que isto: a sala para de avançar até o diário alcançar. */
 const DURABLE_LAG_LIMIT_MS = 5_000
 const encoder = new TextEncoder()
@@ -75,7 +82,25 @@ export interface AuthoritativeRoomDeps {
   wallClock?: () => number
   now?: () => number
   log?: (event: string, details?: Record<string, unknown>) => void
+  /** MP-54: as medidas da sala (sem id de sala nem de pessoa: só tempos e bytes). */
+  observe?: RoomObserver
 }
+
+/** O que a sala mede para a operação (MP-54). */
+export interface RoomObserver {
+  /** O passo do kernel do tick, ida e volta ao processo do pool (ms). */
+  tickStep?(ms: number): void
+  /** Da chegada da ação ao ACK depois do diário durável (ms). */
+  ack?(ms: number): void
+  /** Da queda da conexão à volta da mesma pessoa (ms). */
+  reconnect?(ms: number): void
+  /** Bytes de um estado enviado a uma tela. */
+  snapshotSent?(bytes: number): void
+}
+
+/** Quanto uma ação esperando o ACK fica anotada para a medida (depois, sai sem medir). */
+const ACK_WATCH_MS = 60_000
+const ACK_WATCH_LIMIT = 512
 
 /** O que o socket consumiu, mais a conexão (cada consumo conta uma nova). */
 type ConsumedConnection = ConsumedSeat & { connection: number }
@@ -158,6 +183,7 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
   const now = deps.now ?? (() => performance.now())
   const wallClock = deps.wallClock ?? (() => Date.now())
   const log = deps.log ?? (() => {})
+  const observe = deps.observe ?? {}
 
   return class AuthoritativeRoom extends Room {
     #runtime: RoomRuntime | null = null
@@ -213,6 +239,10 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
     #lastFlushAt = now()
     #lastCheckpointAt = now()
     #lastCheckpointSeq = 0
+    /** MP-54: quando cada ação na fila chegou (perfil|operação), para medir o ACK. */
+    readonly #commandAt = new Map<string, number>()
+    /** MP-54: quando cada pessoa caiu, para medir a volta. */
+    readonly #droppedAt = new Map<string, number>()
 
     override onCreate(options: CreateOptions) {
       if (typeof options?.roomId !== 'string' || !UUID.test(options.roomId))
@@ -333,6 +363,11 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
         return
       }
       const identity = identityOf(seat)
+      const droppedAt = this.#droppedAt.get(seat.profileId)
+      if (droppedAt !== undefined) {
+        this.#droppedAt.delete(seat.profileId)
+        observe.reconnect?.(now() - droppedAt)
+      }
       const previous = this.#bindings.get(seat.profileId)
       this.#bindings.set(seat.profileId, {
         client,
@@ -394,6 +429,7 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       if (!runtime || this.#ending) return
       const slot = binding.seat.slot as PlayerSlot
       if (code === CloseCode.CONSENTED || binding.consented) {
+        this.#droppedAt.delete(profileId)
         this.#bindings.delete(profileId)
         this.#seatRights.delete(profileId)
         if (runtime.authority.occupant(slot) === binding.identity) {
@@ -411,6 +447,7 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       // Queda: o lugar e a época ficam guardados pelo prazo de reconexão (a volta passa de novo
       // pela reserva da borda, que conserva lugar e época). A varredura tira quem não voltar.
       this.#waiting = true
+      if (this.#droppedAt.size < ACK_WATCH_LIMIT) this.#droppedAt.set(profileId, now())
       await this.#persist({ kind: 'dropped', profileId, connection: binding.seat.connection })
     }
 
@@ -581,6 +618,13 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
             // O ACK sai quando a ação está no diário durável (6.5): reenvio de uma ação já
             // confirmada (inclusive antes de uma retomada) recebe o ACK de novo, sem entrar outra vez.
             const receipt = authority.receiveCommand(seat.slot, seat.seatEpoch, message.value)
+            const watch = `${binding.seat.profileId}|${message.value.operationId.toLowerCase()}`
+            if (
+              receipt === 'queued' &&
+              this.#commandAt.size < ACK_WATCH_LIMIT &&
+              !this.#commandAt.has(watch)
+            )
+              this.#commandAt.set(watch, at)
             if (receipt === 'confirmed')
               client.send(ROOM_SERVER_MESSAGES.ack, { operationId: message.value.operationId })
             return
@@ -718,10 +762,18 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
         runtime.authority.markDurable(runtime.durability.durableSeq)
         this.#unconfirmed = null
         this.#deliver(report)
-        for (const command of report.commands)
+        const ackAt = now()
+        for (const command of report.commands) {
           this.#clientOf(command.occupant)?.client.send(ROOM_SERVER_MESSAGES.ack, {
             operationId: command.operationId,
           })
+          const watch = `${occupantProfile(command.occupant)}|${command.operationId.toLowerCase()}`
+          const receivedAt = this.#commandAt.get(watch)
+          if (receivedAt !== undefined) {
+            this.#commandAt.delete(watch)
+            observe.ack?.(ackAt - receivedAt)
+          }
+        }
         if (report.joined.length || report.left.length || report.joinRefused.length)
           this.#broadcastInfo()
         return true
@@ -770,7 +822,9 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
         // Prefixo durável atrasado demais (banco ou armazenamento fora): a sala não avança.
         if (this.#durableLag(now()) > DURABLE_LAG_LIMIT_MS) return
         if (runtime.authority.status !== 'running') return
+        const stepStartedAt = now()
         const report = await runtime.authority.step()
+        observe.tickStep?.(now() - stepStartedAt)
         if (report && !this.#ending) {
           if (report.journal) runtime.durability.record(report.journal)
           if (report.irreversible) {
@@ -826,6 +880,7 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
         }
         binding.client.send(ROOM_SERVER_MESSAGES.snapshot, delivery.snapshot)
         binding.needsSnapshot = false
+        observe.snapshotSent?.(bytes)
       }
     }
 
@@ -894,6 +949,12 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
     async #housekeeping() {
       const runtime = this.#runtime
       if (!runtime || this.#ending) return
+      // As ações que nunca tiveram ACK (recusadas no kernel) e as quedas sem volta saem da medida.
+      const stale = now() - ACK_WATCH_MS
+      for (const [watch, receivedAt] of this.#commandAt)
+        if (receivedAt < stale) this.#commandAt.delete(watch)
+      for (const [profileId, droppedAt] of this.#droppedAt)
+        if (droppedAt < stale) this.#droppedAt.delete(profileId)
       if (!this.#lease.fresh(now()))
         return this.#end('lease-expired', ROOM_CLOSE_CODES.fenced, false)
       const wall = wallClock()

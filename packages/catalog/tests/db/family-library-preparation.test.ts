@@ -162,6 +162,7 @@ describe.skipIf(!configured)('biblioteca aberta: preparação Catalog com fonte 
       identity = proof.answer.entries[0]?.library
     if (!identity) throw new Error('Biblioteca real não foi localizada.')
     const repository = new DrizzleFamilyPricingRepository(catalogDb.db, {
+        librarySales: 'legacy',
         newId: () => randomUUID(),
         quoteTtlSeconds: 900,
         checkoutTermsVersion: 'fixture-checkout-v1',

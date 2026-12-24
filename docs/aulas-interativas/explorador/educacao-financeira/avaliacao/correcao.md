@@ -52,42 +52,42 @@ As duas partes somam 22 reais. Compare o total com os 23 reais disponíveis.
 
 ## Questão 9 • A
 
-O governo federal, por meio do Tesouro Nacional.
+O governo.
 
-O Tesouro Nacional é o emissor desse título e assume o compromisso de pagar.
+Quem pega emprestado é quem devolve.
 
 ## Questão 10 • B
 
-O Banco A.
+O banco.
 
-O banco emissor recebe o dinheiro e assume o compromisso descrito no CDB.
+O banco ficou com o dinheiro da família, então é ele quem devolve.
 
 ## Questão 11 • C
 
-Em que dia as fichas poderão ser retiradas.
+Em que dia as fichas podem sair.
 
-Saber quanto pode entrar não diz quando será possível retirar.
+Saber quanto entra não conta quando dá para tirar.
 
 ## Questão 12 • B
 
-Quem se compromete a pagar e o que pode acontecer se não pagar?
+Quem prometeu e o que acontece se não cumprir.
 
-Conhecer a regra ajuda a entender o acordo. Quem promete pagar e os riscos também importam.
+Uma promessa muito grande pede mais perguntas.
 
 ## Questão 13 • D
 
-Ler o tipo de produto e as condições de cobertura.
+Ler o combinado de cada caixa.
 
-A cobertura segue regras do produto e do emissor, mesmo quando a loja é a mesma.
+Cada caixa tem o próprio combinado, mesmo na mesma prateleira.
 
 ## Questão 14 • B
 
-Uma pequena participação na empresa.
+Uma das donas, junto com muita gente.
 
-A ação é uma participação. Seu valor e seus resultados podem variar.
+Quem compra um pedacinho vira um dos donos. O preço dele sobe e desce.
 
 ## Questão 15 • A
 
-A B3 organiza mercados. O Ibovespa é um índice que acompanha uma carteira de ações.
+Se, juntos, os preços subiram ou desceram.
 
-A B3 é uma instituição. Um índice é uma medida calculada com regras definidas.
+Olhar vários preços juntos mostra para onde eles foram.

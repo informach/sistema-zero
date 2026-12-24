@@ -1,39 +1,39 @@
-# Quem deve e quem protege
+# Quem devolve e quem protege
 
 Fonte de produção. Depois dos dois vídeos, a criança participa da seção Faça você.
 
-## Parte 1. Quem recebe o empréstimo?
+## Parte 1. Empréstimo ou pedacinho?
 
-**Objetivo:** Seguir a seta de cada cartão até quem recebeu o dinheiro e separar o empréstimo, que precisa ser devolvido, da participação, que é um pedacinho da empresa.
+**Objetivo:** Seguir a seta até quem recebeu o dinheiro e separar o empréstimo, que precisa ser devolvido, do pedacinho de uma empresa.
 
 **Clipe:** `olitef-explorador-fundamentos-a11-p01`
 
-**Na tela:** No "Debinha quer descobrir quem combinou devolver o dinheiro", Debinha com três cartões em leque. No "No primeiro está escrito CDB", o cartão CDB vai para o centro. No "Siga a seta", uma seta sai da mão de um adulto carregando fichas e chega ao prédio do banco, sem logotipo. No "quem pegou emprestado e combinou devolver foi o banco", uma seta de volta tracejada sai do banco em direção à pessoa. No "No segundo cartão está escrito debênture", o cartão debênture vai para o centro; a seta chega a uma fábrica de bicicletas, com a seta de volta tracejada. No "O terceiro cartão é diferente", o cartão ação aparece com a fábrica dividida em fatias e uma fatia destacada, sem seta de volta. No "como uma fatia de uma pizza", meme vetorial de dois segundos: uma pizza com uma fatia saindo. No "quais são empréstimo e qual é participação?", pausa final de três segundos com os três cartões soltos e dois espaços vazios, um com a seta de volta e outro com a fatia.
+**Na tela:** No "A avó de Debinha usou fichas de dois jeitos", mesa da casa: a avó, figurante, mostra dois cartões virados; Debinha se debruça na mesa. Helena entra pela esquerda. No "ela emprestou dez fichas para a padaria comprar um forno", o primeiro cartão vira e mostra a padaria com um forno. No "Olha a seta", uma seta sai da mão da avó carregando fichas e chega à padaria. No "Quem combinou devolver?", a avó de um lado e a padaria do outro, com o mesmo destaque. Pausa de 3 s. No "A padaria! Foi ela que pegou emprestado", uma seta de volta tracejada sai da padaria em direção à avó. No "O segundo jeito é diferente", o segundo cartão vira e mostra a fábrica de bicicletas. No "como uma pizza em fatias", meme vetorial de 2 s: a fábrica dividida em fatias, como uma pizza, e uma fatia saindo. No "Aqui ninguém combinou devolver", a avó segura a fatia; nenhuma seta de volta aparece. No "esse pedacinho pode valer mais", a fatia com uma seta para cima e, depois, com uma seta para baixo. No "a diferença é esta", os dois cartões lado a lado: um com a seta de volta, o outro com a fatia.
 
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] Debinha quer descobrir quem combinou devolver o dinheiro em três cartões. No primeiro está escrito CDB. Siga a seta: o dinheiro vai da pessoa para o banco. Então, no CDB, quem pegou emprestado e combinou devolver foi o banco.
+[upbeat, welcoming voice] A avó de Debinha usou fichas de dois jeitos. No primeiro, ela emprestou dez fichas para a padaria comprar um forno. Olha a seta: as fichas saem da avó e chegam à padaria. Quem combinou devolver? A padaria! Foi ela que pegou emprestado.
 
-[engaging, energetic, conversational voice] No segundo cartão está escrito debênture. Aqui a seta vai até uma empresa, a fábrica de bicicletas da Vila. É outro empréstimo, e quem combinou devolver é a empresa.
+[engaging, energetic, conversational voice] O segundo jeito é diferente. A fábrica de bicicletas da Vila foi dividida em pedacinhos, como uma pizza em fatias, e a avó comprou uma fatia. Aqui ninguém combinou devolver. A avó ficou com um pedacinho da fábrica.
 
-[curious] O terceiro cartão é diferente, porque uma ação não é empréstimo: é um pedacinho da empresa, como uma fatia de uma pizza. Ninguém combinou devolver o dinheiro de quem comprou a fatia. Agora é a sua vez de separar os cartões: quais são empréstimo e qual é participação?
+[thoughtful] Se a fábrica vai bem, esse pedacinho pode valer mais. Se ela vai mal, pode valer menos. Então a diferença é esta: no empréstimo, alguém precisa devolver, e quem compra um pedacinho vira um dos donos.
 ```
 
 ## Parte 2. Uma proteção com regras
 
-**Objetivo:** Reconhecer que a proteção do FGC vale para alguns produtos, dentro de regras e limites, e que estar na vitrine de um banco não basta.
+**Objetivo:** Reconhecer que uma proteção vale para algumas coisas e não para outras e que a regra precisa ser conferida.
 
 **Clipe:** `olitef-explorador-fundamentos-a11-p02`
 
-**Na tela:** No "Lembra do CDB", o cartão CDB com a seta de volta tracejada do banco. No "E se o banco quebrar e não conseguir pagar?", a seta de volta se apaga; pausa de três segundos. No "existe uma proteção chamada FGC", um escudo com as letras FGC cobre o cartão CDB. No "Só que esse escudo não protege tudo", o escudo encolhe até o tamanho do cartão. No "essas regras ficam escritas", uma folha de regras com três ícones em linha (produto, lugar e limite), sem texto miúdo. No "Na vitrine de um banco da Vila", uma vitrine com três cartões lado a lado, CDB, depósito na cooperativa e ação, nenhum com escudo. No "Será que todos ficam protegidos pelo escudo", pausa final de quatro segundos com o escudo parado acima da vitrine, sem cobrir nenhum cartão.
+**Na tela:** No "No empréstimo, alguém precisa devolver", o cartão da padaria com a seta de volta, pequeno, ao lado de Helena. No "Mas o que acontece se um banco fechar e não conseguir devolver?", um banco desenhado, sem nome nem logotipo, com a porta fechada; a seta de volta se apaga. Pausa de 3 s. No "Ela funciona como um escudo", um escudo grande desce e cobre as fichas guardadas; a seta de volta reaparece, saindo dele. No "esse escudo não protege tudo", o escudo encolhe até o tamanho das fichas guardadas. No "É como o capacete da bicicleta", Debinha de bicicleta, com capacete. No "põe também a joelheira", Debinha põe a joelheira e sai pedalando. No "Na vitrine de um banco da Vila", vitrine com três cartões virados, um ao lado do outro. No "Agora é a sua vez!", o escudo parado acima da vitrine e dois espaços vazios embaixo, um com o escudo e outro sem.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Lembra do CDB, em que o banco combinou devolver? E se o banco quebrar e não conseguir pagar? Para alguns produtos, como o CDB, existe uma proteção chamada FGC. Ela funciona como um escudo: se o banco não conseguir pagar, o FGC devolve o dinheiro até um limite.
+[curious] No empréstimo, alguém precisa devolver. No dinheiro guardado no banco, também. Mas o que acontece se um banco fechar e não conseguir devolver? Para isso existe uma proteção. Ela funciona como um escudo: se o banco não consegue, o escudo devolve o dinheiro guardado, até um limite.
 
-[thoughtful] Só que esse escudo não protege tudo. Ele vale para certos produtos, em certos lugares e até um certo valor, e essas regras ficam escritas. Se um produto está fora das regras, o escudo não cobre.
+[engaging, energetic, conversational voice] Só que esse escudo não protege tudo, e a regra diz o que fica dentro e o que fica fora. É como o capacete da bicicleta: ele protege a cabeça, mas não protege o joelho. Quem anda de bicicleta sabe disso e põe também a joelheira.
 
-[upbeat, encouraging voice] Na vitrine de um banco da Vila aparecem vários cartões juntos: um CDB, um depósito numa cooperativa e uma ação. Será que todos ficam protegidos pelo escudo só porque estão na mesma vitrine?
+[upbeat, encouraging voice] Na vitrine de um banco da Vila aparecem vários cartões, um ao lado do outro. Para saber quais têm o escudo, é preciso conferir a regra. Agora é a sua vez! Ouça a regra do escudo e separe os cartões: com o escudo ou sem o escudo.
 ```

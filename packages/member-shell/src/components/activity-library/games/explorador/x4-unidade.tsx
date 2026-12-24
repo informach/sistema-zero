@@ -287,7 +287,13 @@ export function UnidadeGame({
         <span
           aria-hidden="true"
           className="absolute right-0 left-0 text-center"
-          style={{ ...BALOO, top: 70, fontSize: 24, color: '#3d2610' }}
+          style={{
+            ...BALOO,
+            top: 72,
+            fontSize: config.ja >= 1000 ? 19 : 24,
+            letterSpacing: config.ja >= 1000 ? -0.5 : undefined,
+            color: '#3d2610',
+          }}
         >
           {config.ja} g
         </span>

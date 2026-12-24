@@ -412,6 +412,7 @@ describe('HTTP das salas', () => {
       ['/v1/guardian/trusted-links/:linkId/revoke', 'POST'],
       ['/internal/v1/socket-route', 'POST'],
       ['/internal/v1/node', 'GET'],
+      ['/internal/v1/metrics', 'GET'],
       ['/internal/v1/drain', 'POST'],
       ['/internal/v1/rooms/:roomId/recover', 'POST'],
       ['/internal/v1/rooms/:roomId/shutdown', 'POST'],
@@ -1024,5 +1025,93 @@ describe('aviso imediato do Members e do Auth (5.5c)', () => {
     expect((await send(handle, { 'x-internal-token': TOKEN }, { reason: 'x' }, path)).status).toBe(
       422,
     )
+  })
+})
+
+describe('MP-54: recusa por capacidade e métricas', () => {
+  const create = (handle: ReturnType<typeof api>) =>
+    handle(
+      new Request('http://mp/v1/rooms', {
+        method: 'POST',
+        headers: gateway({ 'idempotency-key': 'k-1234567890abcdef' }),
+        body: JSON.stringify({ origin: { kind: 'publication' } }),
+      }),
+    )
+
+  test('capacidade cheia: 503 com o código, o marcador de recusa de propósito e o prazo', async () => {
+    const handle = api({
+      create: async () => {
+        throw new RoomRefusal('CAPACITY_REACHED', undefined, { capacityCause: 'global-rooms' })
+      },
+    })
+    const response = await create(handle)
+    expect(response.status).toBe(503)
+    expect(response.headers.get('x-sz-planned-pause')).toBe('multiplayer-capacity')
+    expect(response.headers.get('retry-after')).toBe('60')
+    // A causa é da operação: a resposta leva só o código do contrato.
+    expect(await response.json()).toEqual({ error: { code: 'CAPACITY_REACHED' } })
+  })
+
+  test('outro 503 não leva o marcador (continua falha para a borda)', async () => {
+    const handle = api({
+      create: async () => {
+        throw new RoomRefusal('SERVICE_UNAVAILABLE')
+      },
+    })
+    const response = await create(handle)
+    expect(response.status).toBe(503)
+    expect(response.headers.get('x-sz-planned-pause')).toBeNull()
+  })
+
+  test('as métricas só com o token interno, em texto do Prometheus', async () => {
+    const handle = api(
+      {},
+      {
+        internal: {
+          recover: async () => ({}),
+          shutdown: async () => {},
+          drain: async () => ({}),
+          status: async () => ({}),
+          metrics: () => 'mp_rooms_local 2\n',
+        },
+      },
+    )
+    const denied = await handle(new Request('http://mp/internal/v1/metrics'))
+    expect(denied.status).toBe(401)
+    const response = await handle(
+      new Request('http://mp/internal/v1/metrics', {
+        headers: new Headers({ 'x-internal-token': TOKEN }),
+      }),
+    )
+    expect(response.status).toBe(200)
+    expect(response.headers.get('content-type')).toContain('text/plain')
+    expect(await response.text()).toBe('mp_rooms_local 2\n')
+  })
+})
+
+describe('configuração da capacidade (MP-54)', () => {
+  const base = { MP_DATABASE_URL: 'postgres://x' }
+  test('sem valor (ou pendente), vale o teto da versão; o valor só baixa', () => {
+    expect(loadEnv(base).MP_MAX_ACTIVE_ROOMS).toBeUndefined()
+    expect(
+      loadEnv({ ...base, MP_MAX_ACTIVE_ROOMS: 'pendente' }).MP_MAX_ACTIVE_ROOMS,
+    ).toBeUndefined()
+    expect(loadEnv({ ...base, MP_MAX_ACTIVE_ROOMS: '12' }).MP_MAX_ACTIVE_ROOMS).toBe(12)
+    // Acima do teto sem certificado de carga: o serviço não sobe.
+    expect(() => loadEnv({ ...base, MP_MAX_ACTIVE_ROOMS: '30' })).toThrow('MP_MAX_ACTIVE_ROOMS')
+    for (const invalid of ['0', '-1', '2.5', 'muitas'])
+      expect(() => loadEnv({ ...base, MP_MAX_ACTIVE_ROOMS: invalid })).toThrow(
+        'MP_MAX_ACTIVE_ROOMS',
+      )
+  })
+
+  test('o orçamento é em reais, maior que zero; ausente, o painel fica sem orçamento', () => {
+    expect(loadEnv(base).MP_MONTHLY_BUDGET_BRL).toBeUndefined()
+    expect(loadEnv({ ...base, MP_MONTHLY_BUDGET_BRL: '99,90' }).MP_MONTHLY_BUDGET_BRL).toBe(99.9)
+    expect(loadEnv({ ...base, MP_MONTHLY_BUDGET_BRL: '100' }).MP_MONTHLY_BUDGET_BRL).toBe(100)
+    for (const invalid of ['0', 'cem', '-5'])
+      expect(() => loadEnv({ ...base, MP_MONTHLY_BUDGET_BRL: invalid })).toThrow(
+        'MP_MONTHLY_BUDGET_BRL',
+      )
   })
 })

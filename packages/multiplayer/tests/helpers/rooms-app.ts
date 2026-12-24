@@ -17,7 +17,11 @@ import { createTransportClient } from '@sistemazero/multiplayer-client/transport
 import { signUpgradeProof } from '../../../api-gateway/src/application/multiplayer/upgrade-ticket'
 import type { RequestBudgets } from '../../src/application/abuse/request-budgets'
 import type { RoomRuntimeStore } from '../../src/application/rooms/room-runtime.store'
-import { createApplication, type MultiplayerApplication } from '../../src/composition-root'
+import {
+  createApplication,
+  type MultiplayerApplication,
+  type MultiplayerOverrides,
+} from '../../src/composition-root'
 import type { MultiplayerActor } from '../../src/domain/actor'
 import type { CheckpointBlobStore } from '../../src/domain/ports/checkpoint-blob-store.port'
 import type { PlayPeople } from '../../src/domain/ports/play-people.port'
@@ -198,6 +202,8 @@ export async function startRooms(
     members?: { readonly url: string; readonly token: string }
     /** MP-47: o apelido e a guarda (o Members de mentira dos testes do responsável). */
     people?: PlayPeople
+    /** MP-54: o nó como a admissão por capacidade o vê (só para provar as defesas de baixo). */
+    capacityNode?: MultiplayerOverrides['capacityNode']
     /**
      * Multiplayer na escola: o serviço das escolas (a turma de agora do aluno do crachá) e o token
      * do par (`MP_INSTITUTIONS_URL` e `MP_SCHOOL_TOKEN`, que também abre a API interna da escola).
@@ -260,6 +266,7 @@ export async function startRooms(
       checkpoints: options.checkpoints,
       ...(options.people ? { people: options.people } : {}),
       ...(options.budgets !== undefined ? { budgets: options.budgets } : {}),
+      ...(options.capacityNode ? { capacityNode: options.capacityNode } : {}),
     },
   )
   try {

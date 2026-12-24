@@ -8,7 +8,7 @@ Não presumir domínio de tabuada, divisão convencional, porcentagens gerais ou
 
 ## Para que existe dinheiro?
 
-Objetivo: Perceber que a troca direta pode travar, pagar com fichas e mostrar o que ficou na carteira.
+Objetivo: Perceber que a troca direta pode travar, pagar com fichas e mostrar nos dedos o que ficou na carteira.
 
 Vídeo: `olitef-explorador-fundamentos-a01-p01`.
 
@@ -20,7 +20,7 @@ Vídeo: `olitef-explorador-fundamentos-a01-p02`.
 
 ## O que importa nesta escolha?
 
-Objetivo: Escolher entre o que protege agora e o que pode esperar, perceber a força de um anúncio e ver que a situação muda a prioridade.
+Objetivo: Escolher entre o que protege agora e o que pode esperar, perceber a força de um anúncio e ver que a situação muda a escolha.
 
 Vídeo: `olitef-explorador-fundamentos-a02-p01`.
 
@@ -44,13 +44,13 @@ Vídeo: `olitef-explorador-fundamentos-a03-p01`.
 
 ## Quanto falta e em quanto tempo?
 
-Objetivo: Ver quanto falta para uma meta, guardar um pouco por semana e prever quando a meta chega.
+Objetivo: Ver quanto falta para uma meta e fazer um plano de guardar um pouco por semana.
 
 Vídeo: `olitef-explorador-fundamentos-a03-p02`.
 
 ## Metade de um grupo
 
-Objetivo: Repartir um grupo em duas partes iguais, reconhecer a metade e ler 50% numa etiqueta como metade.
+Objetivo: Repartir um grupo em duas partes iguais, reconhecer a metade e ver que a metade muda quando o todo muda.
 
 Vídeo: `olitef-explorador-fundamentos-a04-p01`.
 
@@ -62,19 +62,19 @@ Observar: Escolhe grupos iguais em dois totais; resposta oral ou por apontar é 
 
 ## O que a loja tirou do preço
 
-Objetivo: Separar o desconto do preço a pagar com fichas e prever o preço com outro desconto.
+Objetivo: Separar o desconto do preço a pagar com fichas.
 
 Vídeo: `olitef-explorador-fundamentos-a04-p02`.
 
 ## O juro de cada rodada
 
-Objetivo: Acompanhar um empréstimo com um juro fixo por rodada e separar o que foi emprestado do que foi acrescentado.
+Objetivo: Acompanhar um empréstimo com uma ficha de juro por rodada e separar o que foi emprestado do que foi acrescentado.
 
 Vídeo: `olitef-explorador-fundamentos-a05-p01`.
 
-## A bola de neve dos juros
+## A bola de neve
 
-Objetivo: Comparar uma regra que soma sempre o mesmo com outra em que o que entra depende do que já se juntou, a ideia dos juros compostos.
+Objetivo: Comparar uma regra que soma sempre o mesmo com outra em que o que entra depende do que já se juntou.
 
 Vídeo: `olitef-explorador-fundamentos-a05-p02`.
 
@@ -86,37 +86,37 @@ Observar: Aponta qual grupo serviu de base e prevê um terceiro movimento; se s�
 
 ## Parcelas são um compromisso
 
-Objetivo: Juntar as parcelas, comparar o total com o preço à vista e reconhecer que parcelar é um compromisso com datas.
+Objetivo: Juntar as parcelas, comparar o total com o preço para pagar hoje e reconhecer que parcelar é um compromisso com datas.
 
 Vídeo: `olitef-explorador-fundamentos-a06-p01`.
 
 ## O mesmo dinheiro compra a mesma coisa?
 
-Objetivo: Ver que, quando o preço sobe, o mesmo dinheiro compra menos e perceber que um preço sozinho não mostra a inflação.
+Objetivo: Ver que, quando o preço sobe, o mesmo dinheiro compra menos e conhecer a palavra inflação.
 
 Vídeo: `olitef-explorador-fundamentos-a06-p02`.
 
-## Quem decide a Selic?
+## O que a notícia conta?
 
-Objetivo: Reconhecer a Selic como um número de referência dos juros, decidido pelo Copom, e diferente do preço de cada produto.
+Objetivo: Achar numa notícia o que mudou e o que ficou igual e perceber que cada loja decide o preço do que vende.
 
 Vídeo: `olitef-explorador-fundamentos-a07-p01`.
 
-## O que a Vila produziu
+## Feito hoje ou já existia?
 
-Objetivo: Separar o que foi produzido hoje do que já existia, conhecer o PIB como a soma do que se produz e perceber que ele não mostra como vive cada família.
+Objetivo: Separar o que foi produzido hoje, coisas e serviços, do que já existia e só trocou de dono.
 
 Vídeo: `olitef-explorador-fundamentos-a07-p02`.
 
 ## De onde veio o aumento?
 
-Objetivo: Mostrar que o dinheiro guardado só aumenta com depósito ou com rendimento e que o cofrinho não cria fichas.
+Objetivo: Mostrar que o dinheiro guardado aumenta com depósito ou com rendimento e que o cofrinho não cria fichas.
 
 Vídeo: `olitef-explorador-fundamentos-a08-p01`.
 
 ## Dá para usar a tempo?
 
-Objetivo: Escolher onde guardar pelo dia em que o dinheiro vai ser usado e conhecer a palavra liquidez.
+Objetivo: Escolher onde guardar pelo dia em que o dinheiro vai ser usado.
 
 Vídeo: `olitef-explorador-fundamentos-a08-p02`.
 
@@ -126,15 +126,15 @@ Devolutiva: Para amanhã, só a caixa A serve, porque a B ainda está trancada. 
 
 Observar: Usa o dia da necessidade para justificar e percebe que, quando o prazo muda, a comparação muda.
 
-## O que fica combinado na renda fixa?
+## O que já está decidido?
 
-Objetivo: Reconhecer, com a legenda, três regras de renda fixa: número já fixado, número que acompanha uma referência e a mistura dos dois.
+Objetivo: Reconhecer, em três bilhetes, um número já decidido, um número que pode mudar e a mistura dos dois.
 
 Vídeo: `olitef-explorador-fundamentos-a09-p01`.
 
-## Cartões de preços e de juros
+## A cesta e a seta
 
-Objetivo: Separar, com a legenda, os nomes que acompanham preços dos que acompanham juros e escolher qual serve para acompanhar a cesta de compras.
+Objetivo: Separar números que contam preços dos números que contam um empréstimo.
 
 Vídeo: `olitef-explorador-fundamentos-a09-p02`.
 
@@ -144,21 +144,21 @@ Objetivo: Distinguir o hábito de poupar da caderneta de poupança e ler num cal
 
 Vídeo: `olitef-explorador-fundamentos-a10-p01`.
 
-## Emprestar ao Tesouro
+## Emprestar para o governo
 
-Objetivo: Seguir a seta de um título público até quem recebe o empréstimo e reconhecer que os títulos têm prazos e objetivos diferentes.
+Objetivo: Seguir a seta de um empréstimo até o governo e ver que os combinados podem ser curtos ou compridos.
 
 Vídeo: `olitef-explorador-fundamentos-a10-p02`.
 
-## Quem recebe o empréstimo?
+## Empréstimo ou pedacinho?
 
-Objetivo: Seguir a seta de cada cartão até quem recebeu o dinheiro e separar o empréstimo, que precisa ser devolvido, da participação, que é um pedacinho da empresa.
+Objetivo: Seguir a seta até quem recebeu o dinheiro e separar o empréstimo, que precisa ser devolvido, do pedacinho de uma empresa.
 
 Vídeo: `olitef-explorador-fundamentos-a11-p01`.
 
 ## Uma proteção com regras
 
-Objetivo: Reconhecer que a proteção do FGC vale para alguns produtos, dentro de regras e limites, e que estar na vitrine de um banco não basta.
+Objetivo: Reconhecer que uma proteção vale para algumas coisas e não para outras e que a regra precisa ser conferida.
 
 Vídeo: `olitef-explorador-fundamentos-a11-p02`.
 
@@ -170,7 +170,7 @@ Vídeo: `olitef-explorador-fundamentos-a12-p01`.
 
 ## A feira e o placar
 
-Objetivo: Distinguir a bolsa, o lugar onde se negociam ações, do Ibovespa, um número que resume um grupo de ações.
+Objetivo: Distinguir a bolsa, o lugar onde se compram e vendem ações, de um número que resume como foi o grupo inteiro.
 
 Vídeo: `olitef-explorador-fundamentos-a12-p02`.
 

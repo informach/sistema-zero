@@ -357,7 +357,7 @@ const saltos = defineExplorador(
     label: 'Aula 2 · Os saltos da sequência',
     guide: {
       skill: 'Contar os saltos de uma sequência e achar o bloco que se repete',
-      home: 'Comecem no 5 e pulem de 3 em 3 numa fita com números: quantos pulos até o 4º termo? Depois façam uma fila de figuras que se repete e marquem cada bloco.',
+      home: 'Comecem no 5 e pulem de 3 em 3 numa fita com números: quantos pulos até o 4º número? Depois façam uma fila de figuras que se repete e marquem cada bloco.',
     },
     configIssue(config) {
       const cartao = semCartao(config)
@@ -460,7 +460,7 @@ const saltos = defineExplorador(
         return xnotYet(
           porqueDe(solution.whys, r) ??
             (r > (solution.termo ?? 0)
-              ? `${r} passou. Conte os arcos do 1º ao ${pulos + 1}º termo.`
+              ? `${r} passou. Conte os arcos do 1º ao ${pulos + 1}º número.`
               : 'Conte os saltos no desenho.'),
           `Carta ${r}.`,
           ['etapa-2', 'saltos', `carta-${r}`],

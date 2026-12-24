@@ -31,6 +31,7 @@ import {
 } from '@/lib/ai-usage-panels'
 import { type ApiError, apiGet, apiSend } from '@/lib/api'
 import type { AiUsageStatsView } from '@/lib/types'
+import { MultiplayerCostCard } from './multiplayer-cost-card'
 import { PensaFunnelCard } from './pensa-funnel-card'
 
 /** Rótulos amigáveis dos recursos que gastam créditos (feature desconhecida = cru). */
@@ -413,6 +414,9 @@ export function AiUsageClient() {
       <ZappyFailedQuestionsCard month={month} />
 
       <PensaFunnelCard />
+
+      {/* MP-54: o custo medido das salas de jogo no mês corrente (o seletor de mês é do Zappy). */}
+      <MultiplayerCostCard />
     </div>
   )
 }

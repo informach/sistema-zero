@@ -33,6 +33,7 @@ TRACOS = (chr(0x2014), chr(0x2013))
 TAG = re.compile(r'\[[^\]]+\]')
 
 sys.path.insert(0, str(RAIZ / 'docs/propostas/aulas-animadas-2026-12-21'))
+from pausas_no_video import conferir_pausas  # noqa: E402
 from zappy_no_video import conferir_criancas, conferir_zappy, falas_do_zappy, lotes  # noqa: E402
 
 erros = []
@@ -88,7 +89,7 @@ for clipe in cenas['clipes']:
         falha(f'cenas.json: {chave} está na aula {clipe["aula"]}, mas a fonte diz {aula}.')
     if not set(clipe['elenco']) <= ELENCO or 'helena' not in clipe['elenco']:
         falha(f'cenas.json: elenco fora do contrato em {chave}: {clipe["elenco"]}')
-    for problema in conferir_zappy(clipe, fala) + conferir_criancas(clipe, fala):
+    for problema in conferir_zappy(clipe, fala) + conferir_criancas(clipe, fala) + conferir_pausas(clipe, fala):
         falha(f'cenas.json: {chave}: {problema}')
     # A Helena não repete a fala do Zappy: responde pelo nome na frase seguinte (STORYBOARD-EDISVG.md, Zappy).
     for dita in falas_do_zappy(clipe['eventos']):

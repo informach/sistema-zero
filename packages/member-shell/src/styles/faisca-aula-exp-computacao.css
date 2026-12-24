@@ -237,9 +237,9 @@
   background: #f8fdff;
   border-bottom: 6px double #507aa7;
 }
-.ix-clube .ix-trem svg:last-child.lucide-train-front {
-  color: #2b5199;
-  fill: #97bfff;
+.ix-clube .ix-trem svg.ix-trenzinho {
+  width: min(58px, 92%);
+  height: auto;
   animation: ix-aparece 0.3s both;
 }
 .ix-clube .ix-prensa {
@@ -612,8 +612,11 @@
   .ix-clube .ix-oficina > :is(.ix-par:not(.ix-editor), .ix-feito) {
     grid-row: 5;
   }
-  .ix-clube .ix-oficina > :is(.ix-dupla, .ix-ouvir) {
+  .ix-clube .ix-oficina > :is(.ix-dupla, .ix-ouvir, .ix-escolhas-ouvir) {
     grid-row: 6;
+  }
+  .ix-clube .ix-lab > .ix-escolhas-ouvir {
+    grid-row: 2;
   }
   .ix-clube .ix-lab > .ix-aviso {
     margin: 0;

@@ -5,6 +5,7 @@ import {
   CouponNotApplicableError,
   CouponNotFoundError,
 } from '../../domain/coupon/coupon.errors'
+import { allowsCourseSale } from '../../domain/offer/family-sale'
 import type { OfferAggregate } from '../../domain/offer/offer.aggregate'
 import { OfferNotAvailableError, OfferNotFoundError } from '../../domain/offer/offer.errors'
 import type { CampaignPolicyClient } from '../../domain/ports/campaign-policy.port'
@@ -127,7 +128,9 @@ export class QuoteOfferService {
     const product = await this.products.findById(offer.productId)
     if (!product) throw new OfferNotAvailableError('Oferta sem produto principal válido')
     try {
-      await assertActiveOfferDeliverable(offer, product, this.resolver)
+      const items = await assertActiveOfferDeliverable(offer, product, this.resolver)
+      if (!allowsCourseSale(product, offer, items))
+        throw new OfferNotAvailableError('Os cursos do Kids fazem parte da assinatura familiar.')
     } catch (error) {
       if (error instanceof ValidationError) {
         throw new OfferNotAvailableError('Oferta sem entrega disponível')

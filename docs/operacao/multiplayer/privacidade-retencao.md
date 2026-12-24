@@ -47,7 +47,7 @@ A base de cada uso, em uma linha:
 | Eventos da sala, bilhetes de socket usados, chaves de repetição | `room_events`, `upgrade_ticket_uses`, `idempotency_keys` | Diagnóstico e não repetir operação | Operação | 7 dias |
 | Registros do processo | Provedor (Railway) | Diagnóstico | Operação | Janela do provedor; sem segredo, código, nome nem contato (redação automática) |
 | Lápide de quem foi excluído (só ids e instantes) | `subject_purges` + cópia no armazenamento privado | Impedir que a pessoa volte por evento atrasado ou backup | Exclusão | Permanente (não tem dado pessoal além do id) |
-| Números sem identificação (contagens, horas de sala) | Hoje: calculados das salas dos últimos dias | Custo e capacidade | Operação | No máximo 13 meses (teto para o agregado da MP-54) |
+| Números sem identificação (consumo por hora: CPU, memória, saída, diário, registros, salas recusadas) | `capacity_usage_hourly` (MP-54) | Custo e capacidade | Operação | 13 meses (396 dias; sai na gravação seguinte do consumo) |
 
 Fontes, publicações, capa e endereço dos jogos seguem a política própria do Estúdio e do Mural: não
 são apagados por a sala acabar nem por o jogo adormecer.

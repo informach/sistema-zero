@@ -1,3 +1,4 @@
+import { MULTIPLAYER_CAPACITY_PLANNED_PAUSE, PLANNED_PAUSE_HEADER } from '@sistemazero/core/http'
 import {
   GuardianAdmissionDecisionSchema,
   RoomReportSchema,
@@ -70,6 +71,11 @@ const UNAVAILABLE = { error: { code: 'SERVICE_UNAVAILABLE' } }
 
 const json = (status: number, body: unknown) =>
   new Response(JSON.stringify(body), { status, headers: PRIVATE })
+/**
+ * MP-54: em quanto tempo vale tentar outra sala depois da recusa por capacidade. Uma sala de
+ * partida curta costuma acabar em minutos; o editor repete sozinho (o código é passageiro).
+ */
+export const CAPACITY_RETRY_AFTER_SECONDS = 60
 /** A recusa tipada: o código e, no pedido de outra família (5.3b), o motivo para a tela. */
 const refusalBody = (error: RoomRefusal) => ({
   error: {
@@ -78,6 +84,22 @@ const refusalBody = (error: RoomRefusal) => ({
     ...(error.hint ? { hint: error.hint } : {}),
   },
 })
+
+/**
+ * A recusa de sala. A de capacidade (MP-54) é de propósito: vai com o marcador que a borda conhece
+ * (não conta como falha no disjuntor nem tenta de novo na hora) e o `retry-after`.
+ */
+function refusalResponse(error: RoomRefusal): Response {
+  if (error.code !== 'CAPACITY_REACHED') return json(error.httpStatus, refusalBody(error))
+  return new Response(JSON.stringify(refusalBody(error)), {
+    status: error.httpStatus,
+    headers: {
+      ...PRIVATE,
+      [PLANNED_PAUSE_HEADER]: MULTIPLAYER_CAPACITY_PLANNED_PAUSE,
+      'retry-after': String(CAPACITY_RETRY_AFTER_SECONDS),
+    },
+  })
+}
 
 /**
  * Lê o corpo em pedaços e para no teto: o servidor do Colyseus aceita corpos grandes, então o
@@ -193,7 +215,11 @@ export interface HttpApiDeps {
     recheck?(roomId: string, notice: ProfileRevocation): Promise<void>
     drain(nodeId: string): Promise<unknown>
     status(): Promise<unknown>
+    /** MP-54: as métricas deste processo, no texto do Prometheus. */
+    metrics?(): string
   }
+  /** MP-54: os bytes do jogo da sala entregues (a saída que o provedor cobra). */
+  onArtifactSent?: (bytes: number) => void
   internalToken: string | undefined
   /**
    * Aviso imediato (5.5c): o Members e o Auth avisam por `PROFILE_REVOCATION_PATH`, com o token
@@ -312,6 +338,17 @@ export function createHttpApi(deps: HttpApiDeps) {
         if (request.method !== 'GET') return json(405, { error: { code: 'METHOD_NOT_ALLOWED' } })
         if (!deps.internal) return json(503, UNAVAILABLE)
         return json(200, await deps.internal.status())
+      }
+      if (url.pathname === '/internal/v1/metrics') {
+        if (request.method !== 'GET') return json(405, { error: { code: 'METHOD_NOT_ALLOWED' } })
+        if (!deps.internal?.metrics) return json(503, UNAVAILABLE)
+        return new Response(deps.internal.metrics(), {
+          status: 200,
+          headers: {
+            'cache-control': 'private, no-store',
+            'content-type': 'text/plain; version=0.0.4; charset=utf-8',
+          },
+        })
       }
       if (request.method !== 'POST') return json(405, { error: { code: 'METHOD_NOT_ALLOWED' } })
       const body = await readBody(request, MAX_BODY_BYTES, deps.bodyDeadlineMs)
@@ -497,7 +534,7 @@ export function createHttpApi(deps: HttpApiDeps) {
       if (operation === 'resolve') return json(200, await service.resolve(body.code))
       return json(201, await service.request(actor, body.code))
     } catch (error) {
-      if (error instanceof RoomRefusal) return json(error.httpStatus, refusalBody(error))
+      if (error instanceof RoomRefusal) return refusalResponse(error)
       if (error instanceof HttpAuthError)
         return json(error.status, {
           error: { code: error.status === 401 ? 'UNAUTHENTICATED' : 'FORBIDDEN' },
@@ -545,7 +582,9 @@ export function createHttpApi(deps: HttpApiDeps) {
         if (!deps.artifact || !roomRoute?.[1]) throw new RoomRefusal('SERVICE_UNAVAILABLE')
         const routed = await toOwner(request, url, roomRoute[1])
         if (routed) return routed
-        return json(200, await deps.artifact(actor, roomRoute[1]))
+        const text = JSON.stringify(await deps.artifact(actor, roomRoute[1]))
+        deps.onArtifactSent?.(Buffer.byteLength(text))
+        return new Response(text, { status: 200, headers: PRIVATE })
       }
       const body = await readBody(
         request,
@@ -596,7 +635,7 @@ export function createHttpApi(deps: HttpApiDeps) {
       // O mapa do Mundo 3D ainda em preparo: nada foi criado; a tela repete a MESMA criação.
       if (error instanceof RoomOriginPreparing)
         return json(202, { preparing: { retryAfterMs: error.retryAfterMs } })
-      if (error instanceof RoomRefusal) return json(error.httpStatus, refusalBody(error))
+      if (error instanceof RoomRefusal) return refusalResponse(error)
       if (error instanceof HttpAuthError)
         return json(error.status, {
           error: { code: error.status === 401 ? 'UNAUTHENTICATED' : 'FORBIDDEN' },

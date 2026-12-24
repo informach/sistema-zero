@@ -7,7 +7,7 @@ const instant = (name: string) => timestamp(name, { withTimezone: true })
 /**
  * MP-55: a lápide de quem foi excluído. Uma linha por pessoa (o id da conta adulta, que também é o
  * perfil adulto, ou o perfil da criança), gravada ANTES de qualquer fechamento ou apagamento e
- * NUNCA apagada (guarda da 0028). Enquanto ela existir, os gatilhos recusam sala, lugar, convite,
+ * NUNCA apagada (guarda da 0029). Enquanto ela existir, os gatilhos recusam sala, lugar, convite,
  * pedido, vínculo e bilhete novos para a pessoa (`subject_purged`), inclusive por evento atrasado.
  *
  * - `scope`: `account` também cobre as sessões da conta (lugares de crianças que entraram pelo

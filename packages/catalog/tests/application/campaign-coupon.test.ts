@@ -23,12 +23,12 @@ async function fixture(audience: 'kids' | 'adult' = 'kids') {
   const resolver = new ResolveOfferEntitlementsService(products)
   const product = await new CreateProductService(products, logger).execute({
     audience,
-    sku: 'course-test',
+    sku: 'pensar-tambem-se-treina',
     slug: 'course-test',
     name: 'Curso',
     kind: 'course',
     status: 'active',
-    fulfillment: { accessType: 'course', courseRef: 'course-test' },
+    fulfillment: { accessType: 'course', courseRef: 'pensar-tambem-se-treina' },
   })
   const offer = await new CreateOfferService(offers, products, resolver, logger).execute({
     productId: product.id,

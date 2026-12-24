@@ -70,6 +70,8 @@ const work = original.filter((key) => !GATES.includes(key) && !PREPARATION.has(k
  */
 const KERNEL_CONSUMERS = [
   'Multiplayer (kernel, regras, cliente e paridade)',
+  // MP-54: a medição de custo abre o kernel desta revisão nos processos do pool.
+  'Multiplayer (medição de capacidade e custo)',
   'Testes do Studio com CPU disponível para os projetos grandes',
 ]
 
@@ -229,6 +231,12 @@ const CHAINS: string[][] = [
     'Preparar os hosts certificados do kernel Multiplayer',
     'actions/download-artifact@v4',
     'Multiplayer (kernel, regras, cliente e paridade)',
+  ],
+  // MP-54: a medição usa o kernel desta revisão e guarda o JSON bruto logo depois.
+  [
+    'actions/download-artifact@v4',
+    'Multiplayer (medição de capacidade e custo)',
+    'Guardar a medição de capacidade e custo do Multiplayer',
   ],
   // Os bancos: compartilhados entre passos e criados logo antes do uso, todos na ordem original.
   DATABASE,

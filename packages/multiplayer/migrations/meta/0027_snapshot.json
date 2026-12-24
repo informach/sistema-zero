@@ -1,5 +1,5 @@
 {
-  "id": "4885dbb3-0e67-41de-ae4f-9baff0787447",
+  "id": "61e7947b-ce6f-4945-a964-f3128bb119cc",
   "prevId": "ad0db2bc-a27b-4ff9-afe0-1b37a775f1c9",
   "version": "7",
   "dialect": "postgresql",
@@ -3436,93 +3436,114 @@
       },
       "isRLSEnabled": false
     },
-    "multiplayer.subject_purges": {
-      "name": "subject_purges",
+    "multiplayer.capacity_usage_hourly": {
+      "name": "capacity_usage_hourly",
       "schema": "multiplayer",
       "columns": {
-        "subject_id": {
-          "name": "subject_id",
-          "type": "uuid",
+        "hour": {
+          "name": "hour",
+          "type": "timestamp with time zone",
           "primaryKey": true,
           "notNull": true
         },
-        "scope": {
-          "name": "scope",
-          "type": "text",
+        "cpu_seconds": {
+          "name": "cpu_seconds",
+          "type": "double precision",
           "primaryKey": false,
-          "notNull": true
+          "notNull": true,
+          "default": 0
         },
-        "source": {
-          "name": "source",
-          "type": "text",
+        "memory_gb_seconds": {
+          "name": "memory_gb_seconds",
+          "type": "double precision",
           "primaryKey": false,
-          "notNull": true
+          "notNull": true,
+          "default": 0
         },
-        "fenced_at": {
-          "name": "fenced_at",
+        "egress_snapshot_bytes": {
+          "name": "egress_snapshot_bytes",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "egress_artifact_bytes": {
+          "name": "egress_artifact_bytes",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "journal_bytes": {
+          "name": "journal_bytes",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "journal_writes": {
+          "name": "journal_writes",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "log_bytes": {
+          "name": "log_bytes",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "refused_global_rooms": {
+          "name": "refused_global_rooms",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "refused_node_rooms": {
+          "name": "refused_node_rooms",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "refused_node_memory": {
+          "name": "refused_node_memory",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "refused_node_draining": {
+          "name": "refused_node_draining",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "updated_at": {
+          "name": "updated_at",
           "type": "timestamp with time zone",
           "primaryKey": false,
-          "notNull": true
-        },
-        "first_swept_at": {
-          "name": "first_swept_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "second_sweep_due": {
-          "name": "second_sweep_due",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "second_swept_at": {
-          "name": "second_swept_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "mirrored_at": {
-          "name": "mirrored_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false
+          "notNull": true,
+          "default": "now()"
         }
       },
-      "indexes": {
-        "subject_purge_pending_idx": {
-          "name": "subject_purge_pending_idx",
-          "columns": [
-            {
-              "expression": "second_sweep_due",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "where": "\"multiplayer\".\"subject_purges\".\"second_swept_at\" is null",
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
+      "indexes": {},
       "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
       "policies": {},
       "checkConstraints": {
-        "subject_purge_scope_allowed": {
-          "name": "subject_purge_scope_allowed",
-          "value": "(\"multiplayer\".\"subject_purges\".\"scope\" in ('account','profile')) is true"
+        "capacity_usage_hour_shape": {
+          "name": "capacity_usage_hour_shape",
+          "value": "(extract(epoch from \"multiplayer\".\"capacity_usage_hourly\".\"hour\")::bigint % 3600 = 0) is true"
         },
-        "subject_purge_source_allowed": {
-          "name": "subject_purge_source_allowed",
-          "value": "(\"multiplayer\".\"subject_purges\".\"source\" in ('account_purge','adult_removal','learner_removal','restore')) is true"
-        },
-        "subject_purge_order": {
-          "name": "subject_purge_order",
-          "value": "(\"multiplayer\".\"subject_purges\".\"second_sweep_due\" > \"multiplayer\".\"subject_purges\".\"fenced_at\" and (\"multiplayer\".\"subject_purges\".\"first_swept_at\" is null or \"multiplayer\".\"subject_purges\".\"first_swept_at\" >= \"multiplayer\".\"subject_purges\".\"fenced_at\") and (\"multiplayer\".\"subject_purges\".\"second_swept_at\" is null or (\"multiplayer\".\"subject_purges\".\"first_swept_at\" is not null and \"multiplayer\".\"subject_purges\".\"second_swept_at\" >= \"multiplayer\".\"subject_purges\".\"first_swept_at\"))) is true"
+        "capacity_usage_non_negative": {
+          "name": "capacity_usage_non_negative",
+          "value": "(\"multiplayer\".\"capacity_usage_hourly\".\"cpu_seconds\" >= 0 and \"multiplayer\".\"capacity_usage_hourly\".\"memory_gb_seconds\" >= 0 and \"multiplayer\".\"capacity_usage_hourly\".\"egress_snapshot_bytes\" >= 0 and \"multiplayer\".\"capacity_usage_hourly\".\"egress_artifact_bytes\" >= 0 and \"multiplayer\".\"capacity_usage_hourly\".\"journal_bytes\" >= 0 and \"multiplayer\".\"capacity_usage_hourly\".\"journal_writes\" >= 0 and \"multiplayer\".\"capacity_usage_hourly\".\"log_bytes\" >= 0 and \"multiplayer\".\"capacity_usage_hourly\".\"refused_global_rooms\" >= 0 and \"multiplayer\".\"capacity_usage_hourly\".\"refused_node_rooms\" >= 0 and \"multiplayer\".\"capacity_usage_hourly\".\"refused_node_memory\" >= 0 and \"multiplayer\".\"capacity_usage_hourly\".\"refused_node_draining\" >= 0) is true"
         }
       },
       "isRLSEnabled": false

@@ -35,7 +35,7 @@
                 "config": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "faixa",
-                  "historia": "Esta é a prensa do clube. O robô que você conheceu anda com setas, mas a prensa não anda: ela só sabe carimbar. Cada máquina entende os seus próprios comandos. O carimbo da prensa tem dois desenhos juntos, um sol e uma nuvem, e por isso cada batida faz o par inteiro de uma vez. A Debinha fez uma faixa assim para a porta do clube. Passe o dedo pela faixa e conte comigo os pares, sol e nuvem, um de cada vez. Quatro pares! Então a prensa bateu quatro vezes: uma batida para cada par. E se eu mostrar uma seta do robô para a prensa, o que você acha que acontece? Guarde essa ideia, porque daqui a pouco é você quem vai copiar uma faixa da feira.",
+                  "historia": "Esta é a prensa do clube. O robô anda com setas, mas a prensa não anda: ela só sabe carimbar. Cada máquina entende os seus próprios comandos. O carimbo da prensa tem dois desenhos juntos, um sol e uma nuvem, e cada batida faz o par inteiro de uma vez. A Debinha fez uma faixa assim para a porta do clube. Passe o dedo pela faixa e conte comigo os pares, sol e nuvem, um de cada vez. Quatro pares! A prensa bateu quatro vezes: uma batida para cada par. E se eu mostrar uma seta do robô para a prensa, o que acontece? Nada! A prensa não entende setas. Para cada máquina, a gente usa o comando que ela conhece.",
                   "titulo": "A faixa da feira"
                 },
                 "solution": {
@@ -60,7 +60,7 @@
                 "config": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "selo",
-                  "historia": "Chegou um pedido novo para a prensa: o Dedé quer uma faixa menor, só com dois pares, e começando pela nuvem. “Já sei: é só bater menos vezes!” Será, Zappy? Com o mesmo carimbo de antes, a faixa vai começar com o quê? Pois é, com o sol, porque a ordem do par está desenhada no carimbo. As batidas mudam só o tamanho da faixa. É como o carimbo de estrelinha da professora: ela carimba uma vez ou dez vezes, e o desenho sai sempre igual. Então olhe o pedido do Dedé: para acertar a ordem e o tamanho, o que precisa mudar, o carimbo, as batidas, ou os dois? Agora é a sua vez: a prensa da feira carimba estrela e coração. Copie a faixa e, depois, faça um pedido menor.",
+                  "historia": "A prensa repete o par, uma vez a cada batida. Chegou um pedido novo para a prensa: o Dedé quer uma faixa menor, só com dois pares, e começando pela nuvem. “Já sei: é só bater menos vezes!” Será, Zappy? Com o mesmo carimbo de antes, a faixa vai começar com o quê? Com o sol, porque a ordem do par está desenhada no carimbo. As batidas mudam só o tamanho da faixa. É como o carimbo de estrelinha da professora: ela carimba uma vez ou dez vezes, e o desenho sai sempre igual. Então, para fazer a faixa do Dedé, o que precisa mudar: o carimbo, as batidas ou os dois? Os dois! Um carimbo que começa pela nuvem, e só duas batidas. Agora é a sua vez! Olhe a faixa do pedido e escolha o carimbo e as batidas.",
                   "titulo": "Um pedido menor"
                 },
                 "solution": {

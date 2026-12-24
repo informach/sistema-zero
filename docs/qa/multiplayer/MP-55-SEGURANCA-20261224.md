@@ -15,8 +15,8 @@ gravada e o bilhete de socket que só se troca por ele.
   (dados, finalidade, base, prazos, responsáveis, exclusão e backups) e
   [`docs/operacao/multiplayer/ameacas.md`](../../operacao/multiplayer/ameacas.md) (riscos, controles,
   provas e o que fica).
-- **Migrations (multiplayer):** `0027_privacidade_lapide` (gerada: tabela `subject_purges`) e
-  `0028_privacidade_cerca` (`--custom`: guarda da lápide, `assert_subjects_not_purged`, gatilhos
+- **Migrations (multiplayer):** `0028_privacidade_lapide` (gerada: tabela `subject_purges`) e
+  `0029_privacidade_cerca` (`--custom`: guarda da lápide, `assert_subjects_not_purged`, gatilhos
   `guard_purged_*` em salas, lugares, convites, pedidos, vínculos e bilhetes, e a guarda das salas
   refeita a partir da 0026). Nenhuma migration nova no Members.
 - **Variáveis novas:** nenhuma. A exclusão usa o endereço e o token do aviso imediato que já
@@ -94,7 +94,7 @@ Preenchido abaixo, no fim da entrega.
 
 - **Prazos** (os do plano, adotados): checkpoint e diário da sala fechada 24 h; registro técnico 7
   dias; convite inválido 24 h; moderação e auditoria minimizadas 90 dias; agregado sem
-  identificação no máximo 13 meses. A sala fechada inteira sai em 90 dias (antes ficava para
+  identificação 13 meses (o consumo por hora da MP-54, que o próprio `UsageLedger` apaga). A sala fechada inteira sai em 90 dias (antes ficava para
   sempre); os nomes dela, em 7.
 - **Segunda varredura em 25 h:** depois do diário das salas que ainda estavam abertas (24 h) e de
   todos os prazos curtos (bilhete 30 s, JWT 15 min, retomada 60 s).

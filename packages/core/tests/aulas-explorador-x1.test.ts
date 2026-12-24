@@ -233,7 +233,7 @@ describe('E02 · Os saltos da sequência', () => {
     expect(check(m1, { chegadas: [8, 11] })).toMatchObject({ marks: ['etapa-1'] })
     expect(check(m1, { chegadas: [8, 11, 14] })).toMatchObject({
       result: 'not_yet',
-      feedback: 'O sapo chegou. Qual é o 4º termo?',
+      feedback: 'O sapo chegou. Em que número ele está?',
       marks: ['etapa-2'],
     })
     expect(check(m1, { chegadas: [8, 11, 14], resposta: 14 })).toMatchObject({
@@ -246,7 +246,7 @@ describe('E02 · Os saltos da sequência', () => {
     const chegadas = [8, 11, 14]
     expect(check(m1, { chegadas, resposta: 17 })).toMatchObject({
       result: 'not_yet',
-      feedback: '17 é um pulo a mais. Conte os arcos do 1º ao 4º termo.',
+      feedback: '17 é um pulo a mais. Conte os arcos do 1º ao 4º número.',
       marks: ['etapa-2', 'saltos', 'carta-17'],
     })
     expect(check(m1, { chegadas, resposta: 12 })).toMatchObject({

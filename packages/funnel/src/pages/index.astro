@@ -1,5 +1,6 @@
 ---
 import '../styles/kids-oferta.css'
+import { getEnv } from '../lib/env'
 import { COMUNIDADE_DOS_CRIADORES as kids } from '../funnels/comunidade-dos-criadores'
 import BaseLayout from '../layouts/BaseLayout.astro'
 import { funnelLinkWithAttribution } from '../lib/lead-attribution'
@@ -8,7 +9,7 @@ import { funnelLinkWithAttribution } from '../lib/lead-attribution'
 // no estilo de uma página de links. A foto do perfil, o nome, o posicionamento e três botões, cada
 // um dizendo para quem é: o PRINCIPAL é o presente do guia para pais (pelo link da campanha
 // `vilao-em-aliado`, que abre a página do guia no modo presente); os dois secundários levam ao
-// Desafio do Primeiro Jogo Kids (para o filho) e adulto (para a própria pessoa). Cada link já leva
+// pacote da família e ao Desafio adulto. Cada link já leva
 // as UTMs da bio. Se a visita chegou com atribuição própria (anúncio, evento, cupom), ela vai
 // INTEIRA no lugar das UTMs da bio (`funnelLinkWithAttribution`), sem misturar as duas.
 // A raiz não cria lead.
@@ -25,7 +26,7 @@ const link = (pathComUtm: string) =>
 
 const LINKS_DA_BIO = {
   guia: `/i/vilao-em-aliado?${utm('transformando-o-vilao-em-aliado', 'guia-pais-presente')}`,
-  desafioKids: `/kids/desafio-primeiro-jogo/oferta?${utm('desafio-primeiro-jogo', 'desafio-kids')}`,
+  assinaturaKids: getEnv().FAMILY_COMMERCE_ENABLED ? `/kids/familia?${utm('familia', 'assinatura-kids')}` : `/kids/desafio-primeiro-jogo/oferta?${utm('desafio-primeiro-jogo', 'desafio-kids')}`,
   desafioAdulto: `/pro/desafio-primeiro-jogo/oferta?${utm('desafio-primeiro-jogo-adulto', 'desafio-adulto')}`,
 } as const
 
@@ -57,11 +58,11 @@ const presente =
           <svg class="bio-botao-seta" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" set:html={seta} />
         </a>
 
-        <a class="bio-botao" href={link(LINKS_DA_BIO.desafioKids)} data-analytics-id="bio-desafio-kids">
+        <a class="bio-botao" href={link(LINKS_DA_BIO.assinaturaKids)} data-analytics-id="bio-assinatura-kids">
           <span class="bio-botao-texto">
-            <span class="bio-botao-para">Para o seu filho, de 5 a 17 anos</span>
-            <strong>Desafio do Primeiro Jogo</strong>
-            <span class="bio-botao-linha">Ele cria o primeiro jogo dele em casa. Abaixo de 9 anos, com você junto.</span>
+            <span class="bio-botao-para">Para a família</span>
+            <strong>Sistema Zero Kids e Família</strong>
+            <span class="bio-botao-linha">Uma assinatura inclui os cursos e as bibliotecas do Kids e os cursos para responsáveis.</span>
           </span>
           <svg class="bio-botao-seta" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" set:html={seta} />
         </a>

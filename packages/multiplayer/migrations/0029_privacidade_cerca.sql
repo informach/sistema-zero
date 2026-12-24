@@ -1,6 +1,6 @@
 -- Custom migration generated with db:generate --custom. No existing data is rewritten.
 -- MP-55 (exclusão e retenção): a cerca de quem foi excluído vale no banco, como os limites.
--- 1. A lápide (`subject_purges`, 0027) nunca é apagada nem reescrita: só os instantes das varreduras
+-- 1. A lápide (`subject_purges`, 0028) nunca é apagada nem reescrita: só os instantes das varreduras
 --    e da cópia fora do banco são gravados, uma vez cada.
 -- 2. Sala, lugar, convite, pedido, vínculo de confiança e bilhete novos de quem tem lápide são
 --    recusados (`subject_purged`). A conferência toma, por pessoa, a trava consultiva COMPARTILHADA

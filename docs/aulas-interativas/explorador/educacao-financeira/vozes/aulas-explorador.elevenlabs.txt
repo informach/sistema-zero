@@ -130,7 +130,7 @@ O preço continua em seis. Um depósito ficou para depois.
 
 São dois depósitos de duas fichas. Com uma pausa, Dedé chega às seis na terceira semana.
 
-50% é metade. Duas partes iguais formam o todo. De um lado, Grupo azul. Do outro, Grupo verde.
+Metade é uma de duas partes iguais. De um lado, Grupo azul. Do outro, Grupo verde.
 
 Duas no azul ou Duas no verde ou Uma de cada lado.
 
@@ -144,11 +144,11 @@ Na gincana, cada equipe recebeu a mesma quantidade de fichas. Toque numa ficha p
 
 Compare as quantidades. Mova uma do grupo maior para o menor.
 
-Chegam mais duas fichas. Como manter as metades iguais?
+Chegam mais duas fichas. Como as duas equipes continuam com a metade?
 
 Os dois lados estavam iguais. As fichas novas também precisam ser repartidas.
 
-Agora são cinco em cada lado. Metade de oito é quatro e metade de dez é cinco.
+Agora são cinco em cada lado. A metade de oito é quatro, e a metade de dez é cinco. O todo mudou, e a metade mudou junto.
 
 Antes eram 10 fichas. Na oferta, o brinquedo custa 8. De um lado, Preço a pagar. Do outro, Desconto.
 
@@ -194,7 +194,7 @@ Se passar mais uma rodada com a mesma regra, quanto Dedé devolve?
 
 A regra não muda. Olhe quanto entrou em cada rodada.
 
-Dez mais três dá treze. Neste exemplo de juros simples, o acréscimo foi sempre de uma ficha.
+Dez mais três dá treze. A cada rodada entra mais uma ficha de juro, e as dez do começo não mudam.
 
 Um grupo soma 2 por rodada. O outro dobra o que já tem. É uma brincadeira. Em qual rodada os totais ficaram diferentes? Na 1ª ou Na 2ª.
 
@@ -220,17 +220,17 @@ Na próxima rodada, quanto entra na linha que dobra?
 
 Na linha que dobra, use o último total como ponto de partida.
 
-Oito mais oito dá dezesseis. Como na bola de neve, nos juros compostos o que entra depende do que já se juntou. Dobrar foi só a regra deste jogo.
+Oito mais oito dá dezesseis. Na bola de neve, o que entra depende do que já se juntou. Dobrar foi só a regra deste jogo.
 
-A bicicleta custa 6 fichas à vista ou 3 parcelas de 3. Quanto custam as parcelas juntas? 3 fichas ou 6 fichas ou 9 fichas.
+A bicicleta custa 6 fichas para pagar hoje ou 3 parcelas de 3. Quanto custam as parcelas juntas? 3 fichas ou 6 fichas ou 9 fichas.
 
 3 ou 6 ou 9.
 
-A bicicleta custa 6 fichas à vista ou 3 parcelas de 3. 1ª. Pago até aqui, 3. À vista, 6.
+A bicicleta custa 6 fichas para pagar hoje ou 3 parcelas de 3. 1ª. Pago até aqui, 3. Pagando hoje, 6.
 
-2ª. Pago até aqui, 6. À vista, 6.
+2ª. Pago até aqui, 6. Pagando hoje, 6.
 
-3ª. Pago até aqui, 9. À vista, 6. Quanto custam as parcelas juntas? 3 fichas ou 6 fichas ou 9 fichas.
+3ª. Pago até aqui, 9. Pagando hoje, 6. Quanto custam as parcelas juntas? 3 fichas ou 6 fichas ou 9 fichas.
 
 Avance parcela por parcela.
 
@@ -242,11 +242,11 @@ Debinha juntou as parcelas no calendário, semana a semana. Avance uma coluna po
 
 Avance até a última parcela e leia o que já foi pago.
 
-Quantas fichas a mais saem no plano parcelado?
+Quantas fichas a mais saem pagando em parcelas?
 
-Compare o total parcelado com o preço à vista.
+Compare o total das parcelas com o preço para pagar hoje.
 
-Três parcelas de três dão nove. Neste plano, são três a mais que o preço à vista.
+Três parcelas de três dão nove. São três fichas a mais do que pagando hoje.
 
 Dedé tem 10 fichas nos dois dias. São as mesmas maçãs. Quando as dez fichas compravam mais maçãs? Antes ou Hoje.
 
@@ -270,51 +270,51 @@ Só a maçã mostra que tudo na Vila ficou mais caro?
 
 A maçã mostra o que aconteceu com uma fruta. E os outros preços?
 
-Com dez fichas, a compra caiu de cinco para duas maçãs. Para acompanhar a inflação, observamos muitos preços ao longo do tempo.
+As mesmas dez fichas compravam cinco maçãs, e hoje compram duas. Uma fruta só não conta a feira inteira. Para falar de inflação, a gente olha muitos preços.
 
-Notícia inventada. O Copom decide a meta da Selic, uma referência de juros. O que subiu neste exemplo? Só o pão ou Só a meta ou Os dois.
+O jornal conta: o sorvete ficou mais caro. O que subiu? Só o pão ou Só o sorvete ou Os dois.
 
-O Copom ou A padaria.
+A sorveteria ou A padaria.
 
-Notícia inventada. O Copom decide a meta da Selic, uma referência de juros. Antes. Meta ao ano, 10%. Preço do pão, 2 reais.
+O jornal conta: o sorvete ficou mais caro. Ontem. Sorvete, 2 reais. Pão, 2 reais.
 
-Depois. Meta ao ano, 12%. Preço do pão, 2 reais. O que subiu neste exemplo? Só o pão ou Só a meta ou Os dois.
+Hoje. Sorvete, 3 reais. Pão, 2 reais. O que subiu? Só o pão ou Só o sorvete ou Os dois.
 
-Abra a notícia e veja o que mudou.
+Avance de ontem para hoje e veja o que mudou.
 
-Verifique qual linha mudou de número.
+Olhe uma linha de cada vez. O número ficou igual?
 
-Leia de novo a notícia no alto.
+Cada loja escolhe o preço do que ela vende.
 
-Na notícia do jornal da Vila, o ponteiro da Selic andou. Depois, olhamos o pão. Avance uma coluna por vez.
+No jornal da Vila, a notícia falava do sorvete. Depois, olhamos o pão. Avance uma coluna por vez.
 
-Compare antes e depois em cada linha.
+Compare ontem e hoje em cada linha.
 
-Quem decidiu a nova meta da Selic?
+Quem decidiu o preço novo do sorvete?
 
-A padaria escolhe o preço do pão. Procure quem decide a meta.
+A padaria escolhe o preço do pão. E o do sorvete?
 
-A meta subiu de dez para doze por cento. A padaria não precisa mudar o preço na mesma hora.
+O sorvete passou de dois para três reais, e quem decidiu foi a sorveteria. A padaria deixou o pão como estava.
 
-O PIB soma os produtos e os serviços feitos num lugar, num tempo. Cartões. Pão feito hoje, Bola usada revendida, Conserto de bicicleta. Grupos. Produção de hoje, Já existia.
+A Vila trabalhou hoje. Algumas coisas são novas. Outras já existiam. Cartões. Pão quentinho, Bola usada, Conserto da bicicleta. Grupos. Feito hoje, Já existia.
 
-Sim, todas ganharam igual ou Precisamos de outros dados.
+Sim, todas ganharam igual ou Não, esse quadro não mostra.
 
 Separe o que foi feito hoje do que já existia.
 
 Pergunte de cada cartão: isso foi feito hoje?
 
-O PIB é um número só, da Vila inteira.
+Pense em duas casas da Vila. Elas ganharam a mesma quantia?
 
 Na Vila, Debinha e Dedé viram o que foi feito hoje e o que já existia ontem. Toque num cartão e depois no grupo.
 
 Um dos cartões fala de algo que já estava pronto antes. Procure qual.
 
-Se o PIB cresceu, sabemos quanto cada família recebeu?
+A Vila fez muita coisa hoje. Dá para saber quanto cada família ganhou?
 
-Pense em duas famílias que recebem valores diferentes.
+O quadro mostra o que foi feito. Ele mostra o dinheiro de cada casa?
 
-O pão novo e o conserto contam. O valor da bola usada já existia. O PIB sozinho não conta como vive cada família.
+O pão e o conserto são trabalho de hoje, e a bola já existia. O quadro conta o que a Vila fez, mas não conta quanto cada família ganhou.
 
 Debinha tinha 3 fichas e depositou mais 2. Não houve rendimento. De um lado, Saldo de antes. Do outro, Depósito novo.
 
@@ -360,177 +360,177 @@ Se Dedé puder esperar até o dia 5, quais servem?
 
 Confira cada caixa no dia 5.
 
-A só precisava estar aberta amanhã. No dia cinco, as duas servem. Poder usar o dinheiro a tempo tem a ver com liquidez.
+Amanhã, só a caixa A abre. No dia cinco, as duas servem. Antes de guardar, pense no dia em que vai usar.
 
-Prefixada fixa a taxa. Pós-fixada segue um índice. Híbrida junta os dois. Cartões. Segue o CDI, Índice mais taxa, Taxa de 9% ao ano. Grupos. Prefixada, Pós-fixada, Híbrida.
+O time vai dar fichas a Debinha. Veja o que cada bilhete combina. Cartões. Uma ficha por gol, Duas certas e uma por gol, Sempre três fichas. Grupos. Já decidido, Pode mudar, Os dois juntos.
 
-Sim, sempre ou Não, há riscos.
+Sim, sempre ou Não, algo pode dar errado.
 
-Leve cada cartão para a sua regra.
+Leve cada bilhete para o grupo dele.
 
-Ache primeiro o cartão que combina duas partes.
+Ache primeiro o bilhete que junta duas coisas.
 
-Pense em quem pegou emprestado.
+Pense em quem prometeu as fichas.
 
-Debinha abriu três envelopes: cadeado, ponteiro ou os dois juntos. Toque num cartão e depois no grupo.
+Debinha abriu três bilhetes: um com cadeado, um com ponteiro e um com os dois juntos. Toque num cartão e depois no grupo.
 
-Compare cada cartão com a legenda: número preso, número que muda ou os dois.
+Pergunte: dá para saber o número antes do jogo? Se só uma parte já dá, são os dois juntos.
 
-Conhecer a regra garante que tudo vai dar certo?
+O bilhete está escrito. Quem prometeu sempre consegue cumprir?
 
-A regra explica o cálculo. Ainda precisamos olhar quem vai pagar e quando.
+O bilhete diz o que foi combinado. E se o time perder as fichas?
 
-Mesmo com a regra combinada, há riscos. Quem deve pode não pagar.
+O combinado mostra a regra. Mesmo assim, quem prometeu pode não conseguir pagar. Por isso, vale conhecer quem prometeu.
 
-IPCA e IGP-M acompanham preços. Selic e CDI são referências de juros. Cartões. CDI, IPCA, IGP-M, Selic. Grupos. Preços, Juros.
+Preço é quanto uma coisa custa. Empréstimo é o que se pega e se devolve. Cartões. Ficha a mais na volta, Quanto custa o pão, Quanto custa o ônibus, Quanto falta devolver. Grupos. Preços, Empréstimo.
 
-IPCA ou CDI.
+Nos preços ou No empréstimo.
 
-Separe os cartões em preços e juros.
+Separe os cartões em preços e empréstimo.
 
-Comece pelos dois nomes ligados aos preços.
+Pergunte de cada cartão: isso é o preço de uma coisa?
 
-A cesta fala de preços. Olhe esse grupo.
+A cesta de compras fala de preços.
 
-Uns cartões acompanham preços, como uma cesta. Outros acompanham juros, como um ponteiro. Toque num cartão e depois no grupo.
+Uns números contam preços, como uma cesta de compras. Outros contam um empréstimo, como uma seta que vai e volta. Toque num cartão e depois no grupo.
 
-Use a legenda acima. Cada grupo fica com dois cartões.
+Cada grupo fica com dois cartões. Quem fala em custar? Quem fala em devolver?
 
-Para acompanhar o preço de uma cesta, qual ajuda?
+Dedé quer saber se a cesta de compras ficou mais cara. Onde ele olha?
 
-Volte aos grupos: qual deles fala de preços?
+A cesta tem pão, leite e fruta. O que a gente paga por eles?
 
-O IPCA acompanha uma cesta de produtos e serviços. Ele ajuda a medir a inflação.
+Para saber se a cesta ficou mais cara, Dedé olha os preços do que vai dentro dela.
 
-Exemplo de poupança. Depósito no dia 5. Aniversário no dia 5 do mês seguinte. Se retirar tudo no dia 20, o que recebe desse ciclo? Só o depósito ou Depósito e rendimento.
+A família guardou fichas na poupança no dia 5. A ficha a mais chega no próximo dia 5. Se tirar tudo no dia 20, o que a família leva? Só o que guardou ou O que guardou e a ficha a mais.
 
 Não, só no banco ou Sim, é guardar para depois.
 
-Exemplo de poupança. Depósito no dia 5. Aniversário no dia 5 do mês seguinte. Dia 5. Pode retirar, Sim. Crédito do ciclo, Ainda não.
+A família guardou fichas na poupança no dia 5. A ficha a mais chega no próximo dia 5. Dia 5. Pode tirar? Sim. Ficha a mais, Ainda não.
 
-Dia 20. Pode retirar, Sim. Crédito do ciclo, Ainda não.
+Dia 20. Pode tirar? Sim. Ficha a mais, Ainda não.
 
-Próximo dia 5. Pode retirar, Sim. Crédito do ciclo, Sim. Se retirar tudo no dia 20, o que recebe desse ciclo? Só o depósito ou Depósito e rendimento.
+Próximo dia 5. Pode tirar? Sim. Ficha a mais, Chegou. Se tirar tudo no dia 20, o que a família leva? Só o que guardou ou O que guardou e a ficha a mais.
 
 Avance o calendário até o aniversário.
 
-No dia vinte, observe a linha do crédito.
+No dia 20, olhe a linha da ficha a mais.
 
-Poupar é o que você faz. Poupança é onde o dinheiro fica.
+Poupar é o que você faz. Poupança é um lugar no banco.
 
-Um adulto guardou dinheiro na poupança no dia 5 e olhou o calendário até o aniversário. Avance uma coluna por vez.
+A família de Dedé guardou dinheiro na poupança no dia 5 e olhou o calendário até o aniversário. Avance uma coluna por vez.
 
-É possível retirar antes do aniversário. Veja se o rendimento já apareceu.
+Tirar pode. Veja se a ficha a mais já chegou no dia 20.
 
 Guardar fichas em casa também é poupar?
 
-Dá para reservar uma parte para o futuro sem usar uma aplicação.
+Debinha guarda fichas no cofrinho dela. Isso é guardar para depois?
 
-Poupar é guardar para depois. Na poupança, retirar tudo antes do aniversário deixa aquele depósito sem rendimento do ciclo.
+Poupar é guardar para depois, em casa ou no banco. Na poupança do banco, a ficha a mais só chega no aniversário.
 
-No Tesouro, o Educa Mais prevê renda para estudos por 5 anos. O Renda Mais prevê renda por 20 anos. Cartões. Estudos por 5 anos, Renda por 20 anos. Grupos. Renda Mais, Educa Mais.
+A família emprestou para o governo. O combinado curto volta em 1 ano. O comprido volta em 10 anos. Cartões. Viagem do ano que vem, Festa daqui a 10 anos. Grupos. Combinado comprido, Combinado curto.
 
-A escola ou A família ou O governo federal.
+A escola ou A família ou O governo.
 
-Leve cada objetivo para o seu título.
+Leve cada plano para o combinado certo.
 
-Compare os anos que aparecem no quadro.
+Qual plano está mais perto de hoje?
 
 Siga a seta do vídeo: para onde vai o dinheiro?
 
-Um título do Tesouro pode ter um objetivo, como o Educa Mais, para os estudos. Toque num cartão e depois no grupo.
+A família de Debinha emprestou para o governo. Um combinado era curto e o outro, comprido. Toque num cartão e depois no grupo.
 
-Leia na legenda quantos anos dura cada título.
+O dinheiro precisa voltar antes do plano acontecer. Olhe os anos.
 
-Quem recebe o empréstimo nesses dois títulos públicos?
+Nos dois combinados, quem recebeu o dinheiro emprestado?
 
-O objetivo muda de um título para outro. Siga a seta do dinheiro.
+O dinheiro saiu da família. Siga a seta até o fim.
 
-O governo federal recebe o empréstimo. O prazo e a forma de pagar mudam de um título para outro.
+O governo recebeu o empréstimo nos dois combinados. O que muda é o tempo até o dinheiro voltar.
 
-CDB é dívida do banco. Debênture é dívida de uma empresa. Ação é uma participação. Cartões. Ação, CDB, Debênture. Grupos. Empréstimo, Participação.
+No empréstimo, alguém devolve. Quem compra uma parte vira um dos donos. Cartões. Uma fatia da fábrica, A padaria vai devolver, O banco vai devolver. Grupos. Empréstimo, Parte da empresa.
 
-O banco ou O cliente ou A bolsa.
+O banco ou A avó ou A fábrica.
 
-Separe empréstimo de participação.
+Separe o empréstimo da parte da empresa.
 
-Quem empresta espera a devolução combinada.
+Quem empresta espera a devolução.
 
-Siga a seta do dinheiro no CDB.
+O banco ou a avó: quem ficou com as fichas?
 
-Debinha seguiu a seta de cada cartão: para onde vai o dinheiro? Toque num cartão e depois no grupo.
+A avó de Debinha emprestou para a padaria e comprou uma fatia da fábrica. Toque num cartão e depois no grupo.
 
-Ser dono de uma pequena parte é diferente de emprestar. Releia a legenda.
+Procure os cartões em que alguém vai devolver.
 
-No CDB, quem combinou devolver o dinheiro?
+A avó emprestou fichas ao banco. Quem precisa devolver?
 
-O cliente emprestou. Quem recebeu o empréstimo?
+A avó entregou as fichas. Quem pegou emprestado?
 
-No CDB, o banco deve ao cliente. Quem compra uma ação passa a ter uma parte da empresa.
+Quem pegou emprestado foi o banco, então o banco devolve. A fatia da fábrica é diferente: ninguém combinou devolver.
 
-Nesta história, o escudo vale para o CDB e para o depósito na cooperativa. A ação fica de fora. Cartões. CDB, Ação, Depósito na cooperativa. Grupos. Com o escudo, Sem o escudo.
+O escudo protege o dinheiro guardado no banco e na poupança. A fatia da fábrica fica de fora. Cartões. Guardado no banco, Fatia da fábrica, Guardado na poupança. Grupos. Com o escudo, Sem o escudo.
 
-Sim, basta o nome ou Não, é preciso ver as regras.
+Sim, é a mesma vitrine ou Não, precisa ver a regra.
 
-Use a legenda para separar os cartões.
+Use a regra do escudo para separar os cartões.
 
-Leia na legenda quais cartões o escudo cobre.
+Ouça a regra de novo. O que o escudo protege?
 
-Pense em dois produtos diferentes na mesma vitrine.
+Os cartões estão juntos. A regra é a mesma para todos?
 
-O FGC é um escudo com regras escritas: vale para alguns produtos, até um limite. Toque num cartão e depois no grupo.
+O escudo tem uma regra: protege algumas coisas e outras ficam de fora, como o capacete. Toque num cartão e depois no grupo.
 
-Leia a legenda de novo. Ela diz quais cartões ficam com o escudo.
+A regra diz qual cartão fica de fora. Ouça de novo.
 
-Basta ver o nome de um banco para saber se há proteção?
+Todos os cartões da vitrine do banco têm o escudo?
 
-Nem tudo o que um banco vende tem a mesma proteção.
+A fatia da fábrica estava na mesma vitrine. Ela ganhou o escudo?
 
-É preciso conferir as regras: qual produto é e até que valor. O escudo não cobre a ação, que é um pedacinho de uma empresa.
+Estar na mesma vitrine não basta. A regra diz o que o escudo protege e até que valor.
 
-Uma ação vale 10 fichas no início. Imagine dois finais possíveis. Em qual caminho o preço caiu? Caminho A ou Caminho B.
+Um pedacinho da sorveteria custa 10 fichas. Imagine dois caminhos. Em qual caminho o preço caiu? No frio ou No verão.
 
 Só subir ou Só cair ou Subir, cair ou ficar igual.
 
-Uma ação vale 10 fichas no início. Imagine dois finais possíveis. Início. Caminho A, 10. Caminho B, 10.
+Um pedacinho da sorveteria custa 10 fichas. Imagine dois caminhos. Começo. No frio, 10. No verão, 10.
 
-Depois. Caminho A, 8. Caminho B, 12. Em qual caminho o preço caiu? Caminho A ou Caminho B.
+Depois. No frio, 8. No verão, 12. Em qual caminho o preço caiu? No frio ou No verão.
 
 Abra o final e compare com o começo.
 
-Compare cada final com as dez do começo.
+Compare o número de cada linha com as dez do começo.
 
 Lembre da sorveteria no verão e no frio.
 
 O pedacinho da sorveteria pode mudar de preço no verão e no frio. Avance uma coluna por vez.
 
-Compare cada final com as dez fichas do começo.
+Oito e doze: qual é menor do que dez?
 
 Se o preço subiu hoje, o que pode acontecer amanhã?
 
 O preço de hoje não decide o de amanhã.
 
-A ação representa uma parte da empresa. O preço pode variar e não há promessa de ganho.
+O preço de um pedacinho de empresa pode subir, cair ou ficar igual. Ninguém pode prometer ganho.
 
-B3 é a bolsa do Brasil. Ibovespa acompanha o desempenho de um conjunto de ações. Cartões. Ibovespa, B3. Grupos. Negociação, Indicador.
+A feira é um lugar para comprar e vender. O placar é um número que conta como foi o grupo. Cartões. Placar do grupo, Feira dos pedacinhos. Grupos. Lugar, Número.
 
-Pode haver uma que caiu ou Todas subiram.
+Não, algum pode ter caído ou Sim, todos subiram.
 
-Ligue cada nome ao que ele faz.
+Leve cada cartão para o grupo dele.
 
-Onde acontecem os negócios?
+Em qual deles as pessoas se encontram?
 
 Pense no placar do time e em cada jogador.
 
-Na bolsa, quem quer vender encontra quem quer comprar. O placar conta como foi o time inteiro. Toque num cartão e depois no grupo.
+Na feira dos pedacinhos, quem quer vender encontra quem quer comprar. O placar conta como foi o time inteiro. Toque num cartão e depois no grupo.
 
-Releia a legenda: qual nome é um lugar e qual é um número?
+A feira tem barracas. O placar tem um número.
 
-Se o índice subiu, toda ação subiu?
+O placar do grupo subiu. Todos os pedacinhos subiram?
 
-Um conjunto pode subir mesmo com uma parte em queda.
+O time pode ganhar mesmo quando um jogador vai mal.
 
-O índice resume o conjunto. Para saber o que aconteceu com uma ação, precisamos olhar aquela ação.
+O placar resume o grupo inteiro. Ele pode subir mesmo quando um dos pedacinhos caiu.
 
 Mesmo produto em duas lojas. Os valores são de brincadeira, em reais. Qual loja tem o menor custo completo? A ou B.
 
@@ -552,7 +552,7 @@ Com a avó, Debinha olhou o frete antes de correr atrás do anúncio. Avance uma
 
 Quarenta é só o anúncio. Na última coluna já entrou a entrega.
 
-Uma mensagem pede sua senha para dar desconto. O que fazer?
+Uma mensagem pede a senha de Debinha para dar desconto. O que fazer?
 
 Não envie dados nem clique em links da mensagem. Pense em quem pode ajudar.
 

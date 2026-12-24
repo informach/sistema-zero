@@ -18,8 +18,8 @@ export const PRIVACY_RETENTION = {
   /** Denúncia resolvida, decisão da equipe, registro da escola e a sala fechada com os lugares. */
   moderationAuditMs: 90 * DAY_MS,
   /**
-   * Números sem identificação (contagens, horas de sala). Hoje o serviço não guarda agregado próprio:
-   * o painel de uso lê as salas dos últimos dias. O agregado da MP-54 segue este teto.
+   * Números sem identificação: o consumo por hora da MP-54 (`capacity_usage_hourly`, que o
+   * `UsageLedger` apaga depois de 396 dias, na gravação seguinte).
    */
   anonymousAggregateMonths: 13,
 } as const

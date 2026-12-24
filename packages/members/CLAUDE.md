@@ -3265,6 +3265,9 @@ a alocação por perfil ou a retirada de conteúdo. Antes da promoção, conferi
 
 O pacote familiar emite um grant `{kind:'digital_catalog', audience:'family'}`
 (`family-benefit-grants.ts`, ações de aprendizagem) em vez de um grant por curso ou biblioteca.
+- Desde 24/12/2026, o fim da oferta encerra também a retomada de tentativas de biblioteca
+  pelo catálogo digital. O recibo permanece, sem criar mais 30 ou 90 dias de acesso à atividade.
+  A regra das criações próprias e de outras fontes independentes continua separada.
 - `licenseCoverage` (decisão), a continuidade 30/90 (`work-continuity.ts`, que aceita o kind) e a
   cobertura comercial (`family-commerce-coverage.repository.ts`) casam pela regra do Core
   `grantResourceCovers`; os filtros SQL (`access-rights.repository.ts` e

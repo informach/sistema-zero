@@ -2,15 +2,15 @@
   "version": 5,
   "courseSlug": "educacao-financeira-explorador",
   "lessonSlug": "educacao-financeira-explorador-aula-11",
-  "title": "Quem deve e quem protege",
+  "title": "Quem devolve e quem protege",
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Quem recebe o empréstimo?\n\nSeguir a seta de cada cartão até quem recebeu o dinheiro e separar o empréstimo, que precisa ser devolvido, da participação, que é um pedacinho da empresa.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a11-p01"
+      "plannedVideo": "Título: Empréstimo ou pedacinho?\n\nSeguir a seta até quem recebeu o dinheiro e separar o empréstimo, que precisa ser devolvido, do pedacinho de uma empresa.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a11-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Uma proteção com regras\n\nReconhecer que a proteção do FGC vale para alguns produtos, dentro de regras e limites, e que estar na vitrine de um banco não basta.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a11-p02"
+      "plannedVideo": "Título: Uma proteção com regras\n\nReconhecer que uma proteção vale para algumas coisas e não para outras e que a regra precisa ser conferida.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a11-p02"
     },
     {
       "key": "faca-voce",
@@ -26,80 +26,84 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Debinha seguiu a seta de cada cartão: para onde vai o dinheiro? Toque num cartão e depois no grupo.",
+              "rever": "A avó de Debinha emprestou para a padaria e comprou uma fatia da fábrica. Toque num cartão e depois no grupo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Separe empréstimo de participação.",
+                "prompt": "Separe o empréstimo da parte da empresa.",
                 "hints": [
-                  "Quem empresta espera a devolução combinada.",
-                  "Siga a seta do dinheiro no CDB."
+                  "Quem empresta espera a devolução.",
+                  "O banco ou a avó: quem ficou com as fichas?"
                 ],
                 "config": {
                   "mechanic": "aula_exp_financas",
                   "cena": 21,
-                  "depois": "No CDB, quem combinou devolver o dinheiro?",
+                  "depois": "A avó emprestou fichas ao banco. Quem precisa devolver?",
                   "leituras": [
-                    "CDB é dívida do banco. Debênture é dívida de uma empresa. Ação é uma participação. Cartões. Ação, CDB, Debênture. Grupos. Empréstimo, Participação.",
-                    "O banco ou O cliente ou A bolsa."
+                    "No empréstimo, alguém devolve. Quem compra uma parte vira um dos donos. Cartões. Uma fatia da fábrica, A padaria vai devolver, O banco vai devolver. Grupos. Empréstimo, Parte da empresa.",
+                    "O banco ou A avó ou A fábrica."
                   ],
                   "figura": "bank",
-                  "consulta": "CDB é dívida do banco. Debênture é dívida de uma empresa. Ação é uma participação.",
+                  "consulta": "No empréstimo, alguém devolve. Quem compra uma parte vira um dos donos.",
                   "painel": {
                     "tipo": "pares",
-                    "itens": ["Ação", "CDB", "Debênture"],
-                    "destinos": ["Empréstimo", "Participação"]
+                    "itens": [
+                      "Uma fatia da fábrica",
+                      "A padaria vai devolver",
+                      "O banco vai devolver"
+                    ],
+                    "destinos": ["Empréstimo", "Parte da empresa"]
                   },
-                  "respostas": ["O banco", "O cliente", "A bolsa"]
+                  "respostas": ["O banco", "A avó", "A fábrica"]
                 },
                 "solution": {
                   "mechanic": "aula_exp_financas",
                   "cena": 21,
                   "inicio": [1, 0, 0],
                   "fim": 0,
-                  "ajuste": "Ser dono de uma pequena parte é diferente de emprestar. Releia a legenda.",
-                  "tente": "O cliente emprestou. Quem recebeu o empréstimo?",
-                  "explanation": "No CDB, o banco deve ao cliente. Quem compra uma ação passa a ter uma parte da empresa."
+                  "ajuste": "Procure os cartões em que alguém vai devolver.",
+                  "tente": "A avó entregou as fichas. Quem pegou emprestado?",
+                  "explanation": "Quem pegou emprestado foi o banco, então o banco devolve. A fatia da fábrica é diferente: ninguém combinou devolver."
                 }
               }
             },
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "O FGC é um escudo com regras escritas: vale para alguns produtos, até um limite. Toque num cartão e depois no grupo.",
+              "rever": "O escudo tem uma regra: protege algumas coisas e outras ficam de fora, como o capacete. Toque num cartão e depois no grupo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Use a legenda para separar os cartões.",
+                "prompt": "Use a regra do escudo para separar os cartões.",
                 "hints": [
-                  "Leia na legenda quais cartões o escudo cobre.",
-                  "Pense em dois produtos diferentes na mesma vitrine."
+                  "Ouça a regra de novo. O que o escudo protege?",
+                  "Os cartões estão juntos. A regra é a mesma para todos?"
                 ],
                 "config": {
                   "mechanic": "aula_exp_financas",
                   "cena": 22,
-                  "depois": "Basta ver o nome de um banco para saber se há proteção?",
+                  "depois": "Todos os cartões da vitrine do banco têm o escudo?",
                   "leituras": [
-                    "Nesta história, o escudo vale para o CDB e para o depósito na cooperativa. A ação fica de fora. Cartões. CDB, Ação, Depósito na cooperativa. Grupos. Com o escudo, Sem o escudo.",
-                    "Sim, basta o nome ou Não, é preciso ver as regras."
+                    "O escudo protege o dinheiro guardado no banco e na poupança. A fatia da fábrica fica de fora. Cartões. Guardado no banco, Fatia da fábrica, Guardado na poupança. Grupos. Com o escudo, Sem o escudo.",
+                    "Sim, é a mesma vitrine ou Não, precisa ver a regra."
                   ],
                   "figura": "shield",
-                  "consulta": "Nesta história, o escudo vale para o CDB e para o depósito na cooperativa. A ação fica de fora.",
+                  "consulta": "O escudo protege o dinheiro guardado no banco e na poupança. A fatia da fábrica fica de fora.",
                   "painel": {
                     "tipo": "pares",
-                    "itens": ["CDB", "Ação", "Depósito na cooperativa"],
+                    "itens": ["Guardado no banco", "Fatia da fábrica", "Guardado na poupança"],
                     "destinos": ["Com o escudo", "Sem o escudo"]
                   },
-                  "respostas": ["Sim, basta o nome", "Não, é preciso ver as regras"]
+                  "respostas": ["Sim, é a mesma vitrine", "Não, precisa ver a regra"]
                 },
                 "solution": {
                   "mechanic": "aula_exp_financas",
                   "cena": 22,
                   "inicio": [0, 1, 0],
                   "fim": 1,
-                  "ajuste": "Leia a legenda de novo. Ela diz quais cartões ficam com o escudo.",
-                  "tente": "Nem tudo o que um banco vende tem a mesma proteção.",
-                  "explanation": "É preciso conferir as regras: qual produto é e até que valor. O escudo não cobre a ação, que é um pedacinho de uma empresa."
+                  "ajuste": "A regra diz qual cartão fica de fora. Ouça de novo.",
+                  "tente": "A fatia da fábrica estava na mesma vitrine. Ela ganhou o escudo?",
+                  "explanation": "Estar na mesma vitrine não basta. A regra diz o que o escudo protege e até que valor."
                 }
               }
             }
@@ -111,8 +115,8 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Quem recebe o empréstimo?",
-      "objective": "Seguir a seta de cada cartão até quem recebeu o dinheiro e separar o empréstimo, que precisa ser devolvido, da participação, que é um pedacinho da empresa.",
+      "title": "Empréstimo ou pedacinho?",
+      "objective": "Seguir a seta até quem recebeu o dinheiro e separar o empréstimo, que precisa ser devolvido, do pedacinho de uma empresa.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -126,7 +130,7 @@
     {
       "key": "parte-2",
       "title": "Uma proteção com regras",
-      "objective": "Reconhecer que a proteção do FGC vale para alguns produtos, dentro de regras e limites, e que estar na vitrine de um banco não basta.",
+      "objective": "Reconhecer que uma proteção vale para algumas coisas e não para outras e que a regra precisa ser conferida.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,
@@ -140,7 +144,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Identifique quem deve devolver e consulte as condições de proteção.",
+      "objective": "Descubra quem devolve e consulte a regra de uma proteção.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

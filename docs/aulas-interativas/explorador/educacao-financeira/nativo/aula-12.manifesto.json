@@ -10,7 +10,7 @@
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: A feira e o placar\n\nDistinguir a bolsa, o lugar onde se negociam ações, do Ibovespa, um número que resume um grupo de ações.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a12-p02"
+      "plannedVideo": "Título: A feira e o placar\n\nDistinguir a bolsa, o lugar onde se compram e vendem ações, de um número que resume como foi o grupo inteiro.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a12-p02"
     },
     {
       "key": "faca-voce",
@@ -32,7 +32,7 @@
                 "kind": "faisca_game",
                 "prompt": "Abra o final e compare com o começo.",
                 "hints": [
-                  "Compare cada final com as dez do começo.",
+                  "Compare o número de cada linha com as dez do começo.",
                   "Lembre da sorveteria no verão e no frio."
                 ],
                 "config": {
@@ -40,20 +40,20 @@
                   "cena": 23,
                   "depois": "Se o preço subiu hoje, o que pode acontecer amanhã?",
                   "leituras": [
-                    "Uma ação vale 10 fichas no início. Imagine dois finais possíveis. Em qual caminho o preço caiu? Caminho A ou Caminho B.",
+                    "Um pedacinho da sorveteria custa 10 fichas. Imagine dois caminhos. Em qual caminho o preço caiu? No frio ou No verão.",
                     "Só subir ou Só cair ou Subir, cair ou ficar igual."
                   ],
                   "figura": "share",
-                  "consulta": "Uma ação vale 10 fichas no início. Imagine dois finais possíveis.",
+                  "consulta": "Um pedacinho da sorveteria custa 10 fichas. Imagine dois caminhos.",
                   "painel": {
                     "tipo": "quadro",
-                    "colunas": ["Início", "Depois"],
-                    "linhas": [["Caminho A", "10", "8"], ["Caminho B", "10", "12"]],
+                    "colunas": ["Começo", "Depois"],
+                    "linhas": [["No frio", "10", "8"], ["No verão", "10", "12"]],
                     "pergunta": "Em qual caminho o preço caiu?",
-                    "opcoes": ["Caminho A", "Caminho B"],
+                    "opcoes": ["No frio", "No verão"],
                     "narracao": [
-                      "Uma ação vale 10 fichas no início. Imagine dois finais possíveis. Início. Caminho A, 10. Caminho B, 10.",
-                      "Depois. Caminho A, 8. Caminho B, 12. Em qual caminho o preço caiu? Caminho A ou Caminho B."
+                      "Um pedacinho da sorveteria custa 10 fichas. Imagine dois caminhos. Começo. No frio, 10. No verão, 10.",
+                      "Depois. No frio, 8. No verão, 12. Em qual caminho o preço caiu? No frio ou No verão."
                     ]
                   },
                   "respostas": ["Só subir", "Só cair", "Subir, cair ou ficar igual"]
@@ -63,49 +63,49 @@
                   "cena": 23,
                   "inicio": [0],
                   "fim": 2,
-                  "ajuste": "Compare cada final com as dez fichas do começo.",
+                  "ajuste": "Oito e doze: qual é menor do que dez?",
                   "tente": "O preço de hoje não decide o de amanhã.",
-                  "explanation": "A ação representa uma parte da empresa. O preço pode variar e não há promessa de ganho."
+                  "explanation": "O preço de um pedacinho de empresa pode subir, cair ou ficar igual. Ninguém pode prometer ganho."
                 }
               }
             },
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Na bolsa, quem quer vender encontra quem quer comprar. O placar conta como foi o time inteiro. Toque num cartão e depois no grupo.",
+              "rever": "Na feira dos pedacinhos, quem quer vender encontra quem quer comprar. O placar conta como foi o time inteiro. Toque num cartão e depois no grupo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Ligue cada nome ao que ele faz.",
+                "prompt": "Leve cada cartão para o grupo dele.",
                 "hints": [
-                  "Onde acontecem os negócios?",
+                  "Em qual deles as pessoas se encontram?",
                   "Pense no placar do time e em cada jogador."
                 ],
                 "config": {
                   "mechanic": "aula_exp_financas",
                   "cena": 24,
-                  "depois": "Se o índice subiu, toda ação subiu?",
+                  "depois": "O placar do grupo subiu. Todos os pedacinhos subiram?",
                   "leituras": [
-                    "B3 é a bolsa do Brasil. Ibovespa acompanha o desempenho de um conjunto de ações. Cartões. Ibovespa, B3. Grupos. Negociação, Indicador.",
-                    "Pode haver uma que caiu ou Todas subiram."
+                    "A feira é um lugar para comprar e vender. O placar é um número que conta como foi o grupo. Cartões. Placar do grupo, Feira dos pedacinhos. Grupos. Lugar, Número.",
+                    "Não, algum pode ter caído ou Sim, todos subiram."
                   ],
                   "figura": "market",
-                  "consulta": "B3 é a bolsa do Brasil. Ibovespa acompanha o desempenho de um conjunto de ações.",
+                  "consulta": "A feira é um lugar para comprar e vender. O placar é um número que conta como foi o grupo.",
                   "painel": {
                     "tipo": "pares",
-                    "itens": ["Ibovespa", "B3"],
-                    "destinos": ["Negociação", "Indicador"]
+                    "itens": ["Placar do grupo", "Feira dos pedacinhos"],
+                    "destinos": ["Lugar", "Número"]
                   },
-                  "respostas": ["Pode haver uma que caiu", "Todas subiram"]
+                  "respostas": ["Não, algum pode ter caído", "Sim, todos subiram"]
                 },
                 "solution": {
                   "mechanic": "aula_exp_financas",
                   "cena": 24,
                   "inicio": [1, 0],
                   "fim": 0,
-                  "ajuste": "Releia a legenda: qual nome é um lugar e qual é um número?",
-                  "tente": "Um conjunto pode subir mesmo com uma parte em queda.",
-                  "explanation": "O índice resume o conjunto. Para saber o que aconteceu com uma ação, precisamos olhar aquela ação."
+                  "ajuste": "A feira tem barracas. O placar tem um número.",
+                  "tente": "O time pode ganhar mesmo quando um jogador vai mal.",
+                  "explanation": "O placar resume o grupo inteiro. Ele pode subir mesmo quando um dos pedacinhos caiu."
                 }
               }
             }
@@ -132,7 +132,7 @@
     {
       "key": "parte-2",
       "title": "A feira e o placar",
-      "objective": "Distinguir a bolsa, o lugar onde se negociam ações, do Ibovespa, um número que resume um grupo de ações.",
+      "objective": "Distinguir a bolsa, o lugar onde se compram e vendem ações, de um número que resume como foi o grupo inteiro.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,
@@ -146,7 +146,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Compare dois caminhos de preço e separe o lugar de negociação do indicador.",
+      "objective": "Compare dois caminhos de preço e separe um lugar de um número.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

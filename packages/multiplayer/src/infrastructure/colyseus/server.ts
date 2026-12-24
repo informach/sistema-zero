@@ -10,7 +10,11 @@ import { RoomRefusal } from '../../domain/room-refusal'
 import { SCHOOL_HTTP_ROUTES } from '../../interfaces/http/school-api'
 import { SUPERVISION_HTTP_ROUTES } from '../../interfaces/http/supervision-api'
 import type { SocketAdmission } from '../socket/socket-admission'
-import { type AuthoritativeRoomDeps, createAuthoritativeRoomClass } from './authoritative-room'
+import {
+  type AuthoritativeRoomDeps,
+  createAuthoritativeRoomClass,
+  type RoomObserver,
+} from './authoritative-room'
 import type { RoomRuntime, RoomRuntimeFactory } from './room-runtime-factory'
 import { createRoomsTransport } from './rooms-transport'
 
@@ -151,6 +155,15 @@ export class RoomGateway {
     return rooms.map((room) => room.roomId)
   }
 
+  /** MP-54: as salas e as conexões deste processo (para as medidas da coleta). */
+  async localLoad(): Promise<{ rooms: number; clients: number }> {
+    const rooms = await matchMaker.query({ name: AUTHORITATIVE_ROOM_NAME })
+    return {
+      rooms: rooms.length,
+      clients: rooms.reduce((total, room) => total + (Number(room.clients) || 0), 0),
+    }
+  }
+
   /**
    * Drenagem (6.6): a sala sai deste processo pelo diário e checkpoint, com a posse solta no
    * banco (`AuthoritativeRoom.transfer`). `false` quando não havia o que soltar.
@@ -231,6 +244,8 @@ export const ROOMS_HTTP_ROUTES: readonly (readonly [string, 'GET' | 'POST'])[] =
   // Entre os nós do serviço e da borda (6.6), só com o token interno.
   ['/internal/v1/socket-route', 'POST'],
   ['/internal/v1/node', 'GET'],
+  // MP-54: as métricas do processo (texto do Prometheus), só com o token interno.
+  ['/internal/v1/metrics', 'GET'],
   ['/internal/v1/drain', 'POST'],
   ['/internal/v1/rooms/:roomId/recover', 'POST'],
   ['/internal/v1/rooms/:roomId/shutdown', 'POST'],
@@ -262,6 +277,8 @@ export async function createRoomsServer(deps: {
   /** Reconferência dos direitos no prazo de cada sala (Etapa 5.1). */
   rights?: AuthoritativeRoomDeps['rights']
   log?: (event: string, details?: Record<string, unknown>) => void
+  /** MP-54: as medidas das salas. */
+  observe?: RoomObserver
 }) {
   const gateway = new RoomGateway({ store: deps.store, factory: deps.factory })
   // Nenhum método de matchmaking pelo HTTP do Colyseus: salas nascem só pelo `RoomGateway`.
@@ -293,6 +310,7 @@ export async function createRoomsServer(deps: {
       onConsumed: (roomId, profileId) => gateway.consumed(roomId, profileId),
       ...(deps.rights ? { rights: deps.rights } : {}),
       log: deps.log,
+      ...(deps.observe ? { observe: deps.observe } : {}),
     }),
   )
   return {

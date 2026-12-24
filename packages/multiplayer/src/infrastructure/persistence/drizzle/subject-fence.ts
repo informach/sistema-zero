@@ -1,6 +1,6 @@
 import { sql } from 'drizzle-orm'
 
-/** O nome da recusa do gatilho da 0028: a pessoa tem lápide (MP-55). */
+/** O nome da recusa do gatilho da 0029: a pessoa tem lápide (MP-55). */
 export const SUBJECT_PURGED_CONSTRAINT = 'subject_purged'
 
 /**

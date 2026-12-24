@@ -21,7 +21,13 @@ import { loadCommittedKernel } from '../../src/infrastructure/simulation/committ
 import { FileCheckpointStore } from '../../src/infrastructure/storage/file-checkpoint-store'
 import { dbTest } from '../helpers/db-test'
 import { createMultiplayerRig, type MultiplayerRig } from '../helpers/rig'
-import { key, publicationRequest, refusalCode, teamActor } from '../helpers/room-service'
+import {
+  key,
+  publicationRequest,
+  refusalCode,
+  teamActor,
+  testCapacity,
+} from '../helpers/room-service'
 import { ManifestPublications, manifestFor } from '../helpers/rooms-app'
 import { sqlRejection } from '../helpers/sql-error'
 
@@ -49,6 +55,7 @@ async function setup(options: { isolatedDatabase?: true } = {}) {
   const publications = new ManifestPublications()
   const owner = randomUUID()
   const rooms = new RoomService({
+    capacity: testCapacity(),
     db: rig.db.orm,
     policy: new ConstructionTeamPolicy(),
     origins: publications,

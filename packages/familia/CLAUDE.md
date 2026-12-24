@@ -1061,7 +1061,11 @@ O `DemoClient` passa `studio={demo.content.studio}` ao `ActivityStudioEditor`: o
 com a mesma paleta, as mesmas extensões e o mesmo montador que a criança recebe. Regras e
 armadilhas: `member-shell/CLAUDE.md` e `core/CLAUDE.md` (`allowExtensions` restringe).
 
-## Biblioteca avulsa pela conta: a vitrine e `/conta/biblioteca` (proposta Família, 05/12/2026)
+## Oferta familiar única (24/12/2026)
+
+A aba Bibliotecas informa a inclusão na assinatura. O endereço antigo redireciona para a assinatura sem aproveitar os parâmetros da compra anterior. Só a Escola de Pais mantém compra avulsa por seis meses. Ver [regra e roteiro de promoção](../../docs/cursos-avulsos.md).
+
+## Histórico anterior a 24/12/2026 · Biblioteca avulsa pela conta: a vitrine e `/conta/biblioteca` (proposta Família, 05/12/2026)
 
 "Avulsos para não assinantes." Na aba Bibliotecas de atividades, depois das bibliotecas da
 criança, `LibraryOffers` (`components/familia/learn/libraries/library-offers.tsx`, só na sessão

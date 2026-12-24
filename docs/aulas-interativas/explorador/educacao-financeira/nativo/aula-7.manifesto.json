@@ -2,15 +2,15 @@
   "version": 5,
   "courseSlug": "educacao-financeira-explorador",
   "lessonSlug": "educacao-financeira-explorador-aula-7",
-  "title": "Notícias da economia",
+  "title": "Ler uma notícia",
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Quem decide a Selic?\n\nReconhecer a Selic como um número de referência dos juros, decidido pelo Copom, e diferente do preço de cada produto.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a07-p01"
+      "plannedVideo": "Título: O que a notícia conta?\n\nAchar numa notícia o que mudou e o que ficou igual e perceber que cada loja decide o preço do que vende.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a07-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: O que a Vila produziu\n\nSeparar o que foi produzido hoje do que já existia, conhecer o PIB como a soma do que se produz e perceber que ele não mostra como vive cada família.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a07-p02"
+      "plannedVideo": "Título: Feito hoje ou já existia?\n\nSeparar o que foi produzido hoje, coisas e serviços, do que já existia e só trocou de dono.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a07-p02"
     },
     {
       "key": "faca-voce",
@@ -26,49 +26,46 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Na notícia do jornal da Vila, o ponteiro da Selic andou. Depois, olhamos o pão. Avance uma coluna por vez.",
+              "rever": "No jornal da Vila, a notícia falava do sorvete. Depois, olhamos o pão. Avance uma coluna por vez.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra a notícia e veja o que mudou.",
+                "prompt": "Avance de ontem para hoje e veja o que mudou.",
                 "hints": [
-                  "Verifique qual linha mudou de número.",
-                  "Leia de novo a notícia no alto."
+                  "Olhe uma linha de cada vez. O número ficou igual?",
+                  "Cada loja escolhe o preço do que ela vende."
                 ],
                 "config": {
                   "mechanic": "aula_exp_financas",
                   "cena": 13,
-                  "depois": "Quem decidiu a nova meta da Selic?",
+                  "depois": "Quem decidiu o preço novo do sorvete?",
                   "leituras": [
-                    "Notícia inventada. O Copom decide a meta da Selic, uma referência de juros. O que subiu neste exemplo? Só o pão ou Só a meta ou Os dois.",
-                    "O Copom ou A padaria."
+                    "O jornal conta: o sorvete ficou mais caro. O que subiu? Só o pão ou Só o sorvete ou Os dois.",
+                    "A sorveteria ou A padaria."
                   ],
-                  "figura": "dial",
-                  "consulta": "Notícia inventada. O Copom decide a meta da Selic, uma referência de juros.",
+                  "figura": "candy",
+                  "consulta": "O jornal conta: o sorvete ficou mais caro.",
                   "painel": {
                     "tipo": "quadro",
-                    "colunas": ["Antes", "Depois"],
-                    "linhas": [
-                      ["Meta ao ano", "10%", "12%"],
-                      ["Preço do pão", "2 reais", "2 reais"]
-                    ],
-                    "pergunta": "O que subiu neste exemplo?",
-                    "opcoes": ["Só o pão", "Só a meta", "Os dois"],
+                    "colunas": ["Ontem", "Hoje"],
+                    "linhas": [["Sorvete", "2 reais", "3 reais"], ["Pão", "2 reais", "2 reais"]],
+                    "pergunta": "O que subiu?",
+                    "opcoes": ["Só o pão", "Só o sorvete", "Os dois"],
                     "narracao": [
-                      "Notícia inventada. O Copom decide a meta da Selic, uma referência de juros. Antes. Meta ao ano, 10%. Preço do pão, 2 reais.",
-                      "Depois. Meta ao ano, 12%. Preço do pão, 2 reais. O que subiu neste exemplo? Só o pão ou Só a meta ou Os dois."
+                      "O jornal conta: o sorvete ficou mais caro. Ontem. Sorvete, 2 reais. Pão, 2 reais.",
+                      "Hoje. Sorvete, 3 reais. Pão, 2 reais. O que subiu? Só o pão ou Só o sorvete ou Os dois."
                     ]
                   },
-                  "respostas": ["O Copom", "A padaria"]
+                  "respostas": ["A sorveteria", "A padaria"]
                 },
                 "solution": {
                   "mechanic": "aula_exp_financas",
                   "cena": 13,
                   "inicio": [1],
                   "fim": 0,
-                  "ajuste": "Compare antes e depois em cada linha.",
-                  "tente": "A padaria escolhe o preço do pão. Procure quem decide a meta.",
-                  "explanation": "A meta subiu de dez para doze por cento. A padaria não precisa mudar o preço na mesma hora."
+                  "ajuste": "Compare ontem e hoje em cada linha.",
+                  "tente": "A padaria escolhe o preço do pão. E o do sorvete?",
+                  "explanation": "O sorvete passou de dois para três reais, e quem decidiu foi a sorveteria. A padaria deixou o pão como estava."
                 }
               }
             },
@@ -82,24 +79,24 @@
                 "prompt": "Separe o que foi feito hoje do que já existia.",
                 "hints": [
                   "Pergunte de cada cartão: isso foi feito hoje?",
-                  "O PIB é um número só, da Vila inteira."
+                  "Pense em duas casas da Vila. Elas ganharam a mesma quantia?"
                 ],
                 "config": {
                   "mechanic": "aula_exp_financas",
                   "cena": 14,
-                  "depois": "Se o PIB cresceu, sabemos quanto cada família recebeu?",
+                  "depois": "A Vila fez muita coisa hoje. Dá para saber quanto cada família ganhou?",
                   "leituras": [
-                    "O PIB soma os produtos e os serviços feitos num lugar, num tempo. Cartões. Pão feito hoje, Bola usada revendida, Conserto de bicicleta. Grupos. Produção de hoje, Já existia.",
-                    "Sim, todas ganharam igual ou Precisamos de outros dados."
+                    "A Vila trabalhou hoje. Algumas coisas são novas. Outras já existiam. Cartões. Pão quentinho, Bola usada, Conserto da bicicleta. Grupos. Feito hoje, Já existia.",
+                    "Sim, todas ganharam igual ou Não, esse quadro não mostra."
                   ],
                   "figura": "village",
-                  "consulta": "O PIB soma os produtos e os serviços feitos num lugar, num tempo.",
+                  "consulta": "A Vila trabalhou hoje. Algumas coisas são novas. Outras já existiam.",
                   "painel": {
                     "tipo": "pares",
-                    "itens": ["Pão feito hoje", "Bola usada revendida", "Conserto de bicicleta"],
-                    "destinos": ["Produção de hoje", "Já existia"]
+                    "itens": ["Pão quentinho", "Bola usada", "Conserto da bicicleta"],
+                    "destinos": ["Feito hoje", "Já existia"]
                   },
-                  "respostas": ["Sim, todas ganharam igual", "Precisamos de outros dados"]
+                  "respostas": ["Sim, todas ganharam igual", "Não, esse quadro não mostra"]
                 },
                 "solution": {
                   "mechanic": "aula_exp_financas",
@@ -107,8 +104,8 @@
                   "inicio": [0, 1, 0],
                   "fim": 1,
                   "ajuste": "Um dos cartões fala de algo que já estava pronto antes. Procure qual.",
-                  "tente": "Pense em duas famílias que recebem valores diferentes.",
-                  "explanation": "O pão novo e o conserto contam. O valor da bola usada já existia. O PIB sozinho não conta como vive cada família."
+                  "tente": "O quadro mostra o que foi feito. Ele mostra o dinheiro de cada casa?",
+                  "explanation": "O pão e o conserto são trabalho de hoje, e a bola já existia. O quadro conta o que a Vila fez, mas não conta quanto cada família ganhou."
                 }
               }
             }
@@ -120,8 +117,8 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Quem decide a Selic?",
-      "objective": "Reconhecer a Selic como um número de referência dos juros, decidido pelo Copom, e diferente do preço de cada produto.",
+      "title": "O que a notícia conta?",
+      "objective": "Achar numa notícia o que mudou e o que ficou igual e perceber que cada loja decide o preço do que vende.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -134,8 +131,8 @@
     },
     {
       "key": "parte-2",
-      "title": "O que a Vila produziu",
-      "objective": "Separar o que foi produzido hoje do que já existia, conhecer o PIB como a soma do que se produz e perceber que ele não mostra como vive cada família.",
+      "title": "Feito hoje ou já existia?",
+      "objective": "Separar o que foi produzido hoje, coisas e serviços, do que já existia e só trocou de dono.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,
@@ -149,7 +146,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Leia notícias e encontre o que cada indicador consegue mostrar.",
+      "objective": "Descubra o que mudou numa notícia e o que foi feito hoje.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

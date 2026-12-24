@@ -17,7 +17,7 @@ Duração estimada: 44 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 5 | “Olha só, Zappy: sobraram dois carrinhos.” | detalhe | Os dois carrinhos que sobraram pulsam fora das garagens. | Zappy `pensando` | garagens cheias | mostrar a sobra |
 | 6 | “Então são três garagens: duas cheias e uma com dois carrinhos.” | detalhe | Os dois carrinhos entram numa terceira garagem. | só a voz da Helena | tudo | mostrar o resultado |
 | 7 | “É como um passeio de carro: se sobra uma pessoa, precisa de mais um carro, mesmo que ele vá meio vazio.” | proximo (corte) | Desenho de 2 a 3 s: dois carros cheios e um terceiro com uma pessoa só. | Helena `repouso` (satisfeita) | nada da cena principal | analogia |
-| 8 | “Mostre nos dedos quantas garagens o Dedé usou.” | conjunto (corte) | Volta ao tapete; as três garagens paradas. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `contar-dedos` | tudo | passar a vez |
+| 8 | “Mostre nos dedos quantas garagens o Dedé usou.” | conjunto (corte) | Volta ao tapete; as três garagens paradas. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `contar-dedos` (satisfeita), junto com quem assiste | tudo | passar a vez |
 
 **Voz do Zappy:** “Então duas garagens bastam, né?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
@@ -27,17 +27,18 @@ Duração estimada: 44 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-15-aplicar · A pergunta decide a sobra
 
-Duração estimada: 51 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `sala-mesa` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
+Duração estimada: 55 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `sala-mesa` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “A Debinha tem dez adesivos e quer dar quatro para cada amiga, num envelope.” | conjunto | Debinha à mesa com dez adesivos e envelopes. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `sentado` | adesivos | situar |
-| 2 | “Quantas amigas ganham um envelope com quatro?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `pensar` | tudo | prever |
-| 3 | “Um envelope com quatro, outro com quatro: oito adesivos.” | detalhe | Dois envelopes se enchem, quatro adesivos de cada vez; os dois que sobram ficam na mesa. | só a voz da Helena | adesivos de fora | contar junto |
-| 4 | “Dois adesivos não completam um envelope de quatro.” | detalhe | Os dois que sobraram vão para perto da Debinha. | só a voz da Helena | envelopes | mostrar o resultado |
-| 5 | “Com os carrinhos, a sobra pediu mais uma garagem.” | comparacao | Lado a lado, na mesma escala: as três garagens do Dedé e os dois envelopes da Debinha com a sobra fora. | só a voz da Helena | as duas situações | nomear a ideia |
-| 6 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 15: as caixas vazias e as peças. | Helena `apresentar` (curiosa) | palco | ponte |
-| 7 | “Quantas caixas você precisa para guardar todas?” | conjunto | Nenhuma caixa se enche. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 1 | “Para guardar todos os carrinhos, a sobra ganhou uma garagem.” | medio | O desenho da ideia da parte 1, pequeno, ao lado da Helena. | Helena `apresentar` (satisfeita) | fundo | retomar a parte 1 |
+| 2 | “A Debinha tem dez adesivos e quer dar quatro para cada amiga, num envelope.” | conjunto | Debinha à mesa com dez adesivos e envelopes. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `sentado` | adesivos | situar |
+| 3 | “Quantas amigas ganham um envelope com quatro?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `pensar` | tudo | prever |
+| 4 | “Um envelope com quatro, outro com quatro: oito adesivos.” | detalhe | Dois envelopes se enchem, quatro adesivos de cada vez; os dois que sobram ficam na mesa. | só a voz da Helena | adesivos de fora | contar junto |
+| 5 | “Dois adesivos não completam um envelope de quatro.” | detalhe | Os dois que sobraram vão para perto da Debinha. | só a voz da Helena | envelopes | mostrar o resultado |
+| 6 | “Com os carrinhos, a sobra pediu mais uma garagem.” | comparacao | Lado a lado, na mesma escala: as três garagens do Dedé e os dois envelopes da Debinha com a sobra fora. | só a voz da Helena | as duas situações | nomear a ideia |
+| 7 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 15: as caixas vazias e as peças. | Helena `apresentar` (curiosa) | palco | ponte |
+| 8 | “Quantas caixas você precisa para guardar todas?” | conjunto | Nenhuma caixa se enche. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
 **Último quadro:** as caixas vazias do jogo e as trinta e uma peças fora delas, nenhuma guardada.
 

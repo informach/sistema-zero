@@ -718,6 +718,22 @@ jobs:
         env:
           MULTIPLAYER_REQUIRE_QUALIFIED_KERNEL: '1'
         run: bun --no-env-file scripts/multiplayer/test-foundation.ts
+      # MP-54: o estimador medido do custo (uma sala por hora, com o kernel desta revisão em processos
+      # do pool, quatro pessoas e ações). Não é a carga certificada (MP-58). O JSON bruto fica como
+      # artefato e vai para docs/operacao/multiplayer/ com o SHA e o run.
+      - name: Multiplayer (medição de capacidade e custo)
+        env:
+          MULTIPLAYER_REQUIRE_QUALIFIED_KERNEL: '1'
+        run: bun --no-env-file scripts/multiplayer/measure-capacity.ts --out .cache/multiplayer-capacity/medicao.json
+      # Também quando a medição reprova: o JSON traz as quedas de sala e os eventos do pool.
+      - name: Guardar a medição de capacidade e custo do Multiplayer
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: multiplayer-capacidade-${{ github.sha }}
+          path: .cache/multiplayer-capacity/medicao.json
+          if-no-files-found: error
+          retention-days: 30
       # MP-55: a volta longa do fuzz (socket da sala, quadro do kernel, corpo HTTP, bilhete, avisos e
       # artefato da ABI). A volta curta roda junto com as suítes; esta só aumenta as voltas.
       - name: Multiplayer (fuzz longo dos analisadores de entrada)

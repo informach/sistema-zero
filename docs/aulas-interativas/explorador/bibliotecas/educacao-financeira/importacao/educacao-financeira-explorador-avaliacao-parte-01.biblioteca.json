@@ -632,7 +632,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dedé quer juntar 28 reais e já tem 12. Vai guardar 4 reais por semana, sem rendimento. Quantas semanas faltam?",
+                    "prompt": "Dedé quer juntar 28 reais e já tem 12. Vai guardar 4 reais por semana. Quantas semanas faltam?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -758,30 +758,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma ficha da aula diz que a pessoa emprestou ao governo federal ao comprar um título público. Quem deve pagar o combinado?",
+                    "prompt": "A família do Dedé emprestou dinheiro ao governo e recebeu um papel com o combinado. Quem precisa devolver o dinheiro?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "O governo federal, por meio do Tesouro Nacional."
+                          "label": "O governo."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Quem comprou o título."
+                          "label": "A família do Dedé."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "As outras pessoas da turma."
+                          "label": "A escola do Dedé."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "A loja onde a pessoa faz compras."
+                          "label": "A loja onde a família faz compras."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "O índice de preços."
+                          "label": "O vizinho."
                         },
                         {
                           "id": "blank",
@@ -791,13 +791,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-1",
-                      "explanation": "O Tesouro Nacional é o emissor desse título e assume o compromisso de pagar.",
+                      "explanation": "Quem pega emprestado é quem devolve.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O Tesouro Nacional é o emissor desse título e assume o compromisso de pagar.",
-                        "opcao-2": "O Tesouro Nacional é o emissor desse título e assume o compromisso de pagar.",
-                        "opcao-3": "O Tesouro Nacional é o emissor desse título e assume o compromisso de pagar.",
-                        "opcao-4": "O Tesouro Nacional é o emissor desse título e assume o compromisso de pagar.",
-                        "opcao-5": "O Tesouro Nacional é o emissor desse título e assume o compromisso de pagar.",
+                        "opcao-1": "Quem pega emprestado é quem devolve.",
+                        "opcao-2": "Quem pega emprestado é quem devolve.",
+                        "opcao-3": "Quem pega emprestado é quem devolve.",
+                        "opcao-4": "Quem pega emprestado é quem devolve.",
+                        "opcao-5": "Quem pega emprestado é quem devolve.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -821,30 +821,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um cartão diz: “CDB emitido pelo Banco A”. Quem tomou o dinheiro emprestado?",
+                    "prompt": "Uma família guardou dinheiro num banco, e o banco combinou devolver um pouco mais depois. Quem prometeu devolver?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "A loja na qual se usará o dinheiro."
+                          "label": "A padaria."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "O Banco A."
+                          "label": "O banco."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Quem fez a aplicação."
+                          "label": "Quem fez o cartaz."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "O índice de inflação."
+                          "label": "A própria família."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "O Tesouro Nacional."
+                          "label": "O governo."
                         },
                         {
                           "id": "blank",
@@ -854,13 +854,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-2",
-                      "explanation": "O banco emissor recebe o dinheiro e assume o compromisso descrito no CDB.",
+                      "explanation": "O banco ficou com o dinheiro da família, então é ele quem devolve.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O banco emissor recebe o dinheiro e assume o compromisso descrito no CDB.",
-                        "opcao-2": "O banco emissor recebe o dinheiro e assume o compromisso descrito no CDB.",
-                        "opcao-3": "O banco emissor recebe o dinheiro e assume o compromisso descrito no CDB.",
-                        "opcao-4": "O banco emissor recebe o dinheiro e assume o compromisso descrito no CDB.",
-                        "opcao-5": "O banco emissor recebe o dinheiro e assume o compromisso descrito no CDB.",
+                        "opcao-1": "O banco ficou com o dinheiro da família, então é ele quem devolve.",
+                        "opcao-2": "O banco ficou com o dinheiro da família, então é ele quem devolve.",
+                        "opcao-3": "O banco ficou com o dinheiro da família, então é ele quem devolve.",
+                        "opcao-4": "O banco ficou com o dinheiro da família, então é ele quem devolve.",
+                        "opcao-5": "O banco ficou com o dinheiro da família, então é ele quem devolve.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -884,26 +884,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um cartão do jogo diz quanto entra a cada rodada. Qual informação você ainda precisa para usar as fichas na data da feira?",
+                    "prompt": "Um cartão do jogo diz quantas fichas entram a cada rodada. O que mais você precisa saber para usar as fichas no dia da feira?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Qual número aparece primeiro no cartão."
+                          "label": "Qual número vem primeiro."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "O nome de quem desenhou o tabuleiro."
+                          "label": "O nome de quem fez o cartão."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Em que dia as fichas poderão ser retiradas."
+                          "label": "Em que dia as fichas podem sair."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Qual é a banca mais visitada."
+                          "label": "Qual banca é a mais bonita."
                         },
                         {
                           "id": "opcao-5",
@@ -917,13 +917,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-3",
-                      "explanation": "Saber quanto pode entrar não diz quando será possível retirar.",
+                      "explanation": "Saber quanto entra não conta quando dá para tirar.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Saber quanto pode entrar não diz quando será possível retirar.",
-                        "opcao-2": "Saber quanto pode entrar não diz quando será possível retirar.",
-                        "opcao-3": "Saber quanto pode entrar não diz quando será possível retirar.",
-                        "opcao-4": "Saber quanto pode entrar não diz quando será possível retirar.",
-                        "opcao-5": "Saber quanto pode entrar não diz quando será possível retirar.",
+                        "opcao-1": "Saber quanto entra não conta quando dá para tirar.",
+                        "opcao-2": "Saber quanto entra não conta quando dá para tirar.",
+                        "opcao-3": "Saber quanto entra não conta quando dá para tirar.",
+                        "opcao-4": "Saber quanto entra não conta quando dá para tirar.",
+                        "opcao-5": "Saber quanto entra não conta quando dá para tirar.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -947,30 +947,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma aplicação informa a regra de pagamento. Que pergunta ainda vale fazer?",
+                    "prompt": "Um cartaz promete muito dinheiro bem rápido. O que é bom perguntar a um adulto de confiança?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Qual é o tamanho da letra do anúncio?"
+                          "label": "Se a letra do cartaz é bonita."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Quem se compromete a pagar e o que pode acontecer se não pagar?"
+                          "label": "Quem prometeu e o que acontece se não cumprir."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "O nome do produto garante o pagamento?"
+                          "label": "Se o vizinho já viu o cartaz."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Será que toda aplicação paga a mesma coisa?"
+                          "label": "Se o cartaz pode mudar de lugar."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "A taxa maior faz o dinheiro aparecer antes?"
+                          "label": "Quantas cores o cartaz tem."
                         },
                         {
                           "id": "blank",
@@ -980,13 +980,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-2",
-                      "explanation": "Conhecer a regra ajuda a entender o acordo. Quem promete pagar e os riscos também importam.",
+                      "explanation": "Uma promessa muito grande pede mais perguntas.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Conhecer a regra ajuda a entender o acordo. Quem promete pagar e os riscos também importam.",
-                        "opcao-2": "Conhecer a regra ajuda a entender o acordo. Quem promete pagar e os riscos também importam.",
-                        "opcao-3": "Conhecer a regra ajuda a entender o acordo. Quem promete pagar e os riscos também importam.",
-                        "opcao-4": "Conhecer a regra ajuda a entender o acordo. Quem promete pagar e os riscos também importam.",
-                        "opcao-5": "Conhecer a regra ajuda a entender o acordo. Quem promete pagar e os riscos também importam.",
+                        "opcao-1": "Uma promessa muito grande pede mais perguntas.",
+                        "opcao-2": "Uma promessa muito grande pede mais perguntas.",
+                        "opcao-3": "Uma promessa muito grande pede mais perguntas.",
+                        "opcao-4": "Uma promessa muito grande pede mais perguntas.",
+                        "opcao-5": "Uma promessa muito grande pede mais perguntas.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1010,30 +1010,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois produtos aparecem na mesma tela, com proteções diferentes. O que ajuda a descobrir a proteção de cada um?",
+                    "prompt": "Duas caixas estão na mesma prateleira. Uma tem proteção se o combinado falhar, e a outra não tem. Como descobrir qual é qual?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Olhar a ordem em que os produtos aparecem."
+                          "label": "Escolher a caixa mais bonita."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Escolher pelo desenho da tela."
+                          "label": "Pegar a que está na frente."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Usar a taxa como se fosse a garantia."
+                          "label": "Pensar que as duas são iguais."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Ler o tipo de produto e as condições de cobertura."
+                          "label": "Ler o combinado de cada caixa."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Contar quantos botões há na página."
+                          "label": "Contar quantas caixas há na prateleira."
                         },
                         {
                           "id": "blank",
@@ -1043,13 +1043,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-4",
-                      "explanation": "A cobertura segue regras do produto e do emissor, mesmo quando a loja é a mesma.",
+                      "explanation": "Cada caixa tem o próprio combinado, mesmo na mesma prateleira.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "A cobertura segue regras do produto e do emissor, mesmo quando a loja é a mesma.",
-                        "opcao-2": "A cobertura segue regras do produto e do emissor, mesmo quando a loja é a mesma.",
-                        "opcao-3": "A cobertura segue regras do produto e do emissor, mesmo quando a loja é a mesma.",
-                        "opcao-4": "A cobertura segue regras do produto e do emissor, mesmo quando a loja é a mesma.",
-                        "opcao-5": "A cobertura segue regras do produto e do emissor, mesmo quando a loja é a mesma.",
+                        "opcao-1": "Cada caixa tem o próprio combinado, mesmo na mesma prateleira.",
+                        "opcao-2": "Cada caixa tem o próprio combinado, mesmo na mesma prateleira.",
+                        "opcao-3": "Cada caixa tem o próprio combinado, mesmo na mesma prateleira.",
+                        "opcao-4": "Cada caixa tem o próprio combinado, mesmo na mesma prateleira.",
+                        "opcao-5": "Cada caixa tem o próprio combinado, mesmo na mesma prateleira.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1073,30 +1073,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa compra uma ação de uma empresa. O que ela passa a ter?",
+                    "prompt": "A Debinha comprou um pedacinho de uma empresa. O que ela virou?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Um preço garantido para revenda."
+                          "label": "Alguém que emprestou dinheiro ao governo."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Uma pequena participação na empresa."
+                          "label": "Uma das donas, junto com muita gente."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Uma promessa de receber o mesmo valor todo mês."
+                          "label": "A dona da empresa inteira."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Um saldo em dinheiro igual ao lucro da empresa."
+                          "label": "Alguém que vai ganhar sempre a mesma coisa."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Um empréstimo ao governo federal."
+                          "label": "A chefe da empresa."
                         },
                         {
                           "id": "blank",
@@ -1106,13 +1106,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-2",
-                      "explanation": "A ação é uma participação. Seu valor e seus resultados podem variar.",
+                      "explanation": "Quem compra um pedacinho vira um dos donos. O preço dele sobe e desce.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "A ação é uma participação. Seu valor e seus resultados podem variar.",
-                        "opcao-2": "A ação é uma participação. Seu valor e seus resultados podem variar.",
-                        "opcao-3": "A ação é uma participação. Seu valor e seus resultados podem variar.",
-                        "opcao-4": "A ação é uma participação. Seu valor e seus resultados podem variar.",
-                        "opcao-5": "A ação é uma participação. Seu valor e seus resultados podem variar.",
+                        "opcao-1": "Quem compra um pedacinho vira um dos donos. O preço dele sobe e desce.",
+                        "opcao-2": "Quem compra um pedacinho vira um dos donos. O preço dele sobe e desce.",
+                        "opcao-3": "Quem compra um pedacinho vira um dos donos. O preço dele sobe e desce.",
+                        "opcao-4": "Quem compra um pedacinho vira um dos donos. O preço dele sobe e desce.",
+                        "opcao-5": "Quem compra um pedacinho vira um dos donos. O preço dele sobe e desce.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1136,30 +1136,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Num cartão aparece B3. Em outro aparece Ibovespa. Qual é a diferença?",
+                    "prompt": "No mercado, cada coisa tem um preço. O que uma cesta com vários preços ajuda a ver?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "A B3 organiza mercados. O Ibovespa é um índice que acompanha uma carteira de ações."
+                          "label": "Se, juntos, os preços subiram ou desceram."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Os dois são taxas de juros de uma mesma conta."
+                          "label": "Qual loja é a mais bonita."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "A B3 é um índice. O Ibovespa é um banco."
+                          "label": "Quem é o dono do mercado."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Os dois são depósitos cobertos da mesma forma."
+                          "label": "Quem vai comprar primeiro."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "A B3 mede o preço dos alimentos. O Ibovespa é uma conta bancária."
+                          "label": "Quanto dinheiro você tem."
                         },
                         {
                           "id": "blank",
@@ -1169,13 +1169,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-1",
-                      "explanation": "A B3 é uma instituição. Um índice é uma medida calculada com regras definidas.",
+                      "explanation": "Olhar vários preços juntos mostra para onde eles foram.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "A B3 é uma instituição. Um índice é uma medida calculada com regras definidas.",
-                        "opcao-2": "A B3 é uma instituição. Um índice é uma medida calculada com regras definidas.",
-                        "opcao-3": "A B3 é uma instituição. Um índice é uma medida calculada com regras definidas.",
-                        "opcao-4": "A B3 é uma instituição. Um índice é uma medida calculada com regras definidas.",
-                        "opcao-5": "A B3 é uma instituição. Um índice é uma medida calculada com regras definidas.",
+                        "opcao-1": "Olhar vários preços juntos mostra para onde eles foram.",
+                        "opcao-2": "Olhar vários preços juntos mostra para onde eles foram.",
+                        "opcao-3": "Olhar vários preços juntos mostra para onde eles foram.",
+                        "opcao-4": "Olhar vários preços juntos mostra para onde eles foram.",
+                        "opcao-5": "Olhar vários preços juntos mostra para onde eles foram.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1601,7 +1601,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dedé quer juntar 28 reais e já tem 12. Vai guardar 4 reais por semana, sem rendimento. Quantas semanas faltam?",
+                    "prompt": "Dedé quer juntar 28 reais e já tem 12. Vai guardar 4 reais por semana. Quantas semanas faltam?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -1727,30 +1727,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma ficha da aula diz que a pessoa emprestou ao governo federal ao comprar um título público. Quem deve pagar o combinado?",
+                    "prompt": "A família do Dedé emprestou dinheiro ao governo e recebeu um papel com o combinado. Quem precisa devolver o dinheiro?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "O governo federal, por meio do Tesouro Nacional."
+                          "label": "O governo."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Quem comprou o título."
+                          "label": "A família do Dedé."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "As outras pessoas da turma."
+                          "label": "A escola do Dedé."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "A loja onde a pessoa faz compras."
+                          "label": "A loja onde a família faz compras."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "O índice de preços."
+                          "label": "O vizinho."
                         },
                         {
                           "id": "blank",
@@ -1760,13 +1760,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-1",
-                      "explanation": "O Tesouro Nacional é o emissor desse título e assume o compromisso de pagar.",
+                      "explanation": "Quem pega emprestado é quem devolve.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O Tesouro Nacional é o emissor desse título e assume o compromisso de pagar.",
-                        "opcao-2": "O Tesouro Nacional é o emissor desse título e assume o compromisso de pagar.",
-                        "opcao-3": "O Tesouro Nacional é o emissor desse título e assume o compromisso de pagar.",
-                        "opcao-4": "O Tesouro Nacional é o emissor desse título e assume o compromisso de pagar.",
-                        "opcao-5": "O Tesouro Nacional é o emissor desse título e assume o compromisso de pagar.",
+                        "opcao-1": "Quem pega emprestado é quem devolve.",
+                        "opcao-2": "Quem pega emprestado é quem devolve.",
+                        "opcao-3": "Quem pega emprestado é quem devolve.",
+                        "opcao-4": "Quem pega emprestado é quem devolve.",
+                        "opcao-5": "Quem pega emprestado é quem devolve.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1790,30 +1790,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um cartão diz: “CDB emitido pelo Banco A”. Quem tomou o dinheiro emprestado?",
+                    "prompt": "Uma família guardou dinheiro num banco, e o banco combinou devolver um pouco mais depois. Quem prometeu devolver?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "A loja na qual se usará o dinheiro."
+                          "label": "A padaria."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "O Banco A."
+                          "label": "O banco."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Quem fez a aplicação."
+                          "label": "Quem fez o cartaz."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "O índice de inflação."
+                          "label": "A própria família."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "O Tesouro Nacional."
+                          "label": "O governo."
                         },
                         {
                           "id": "blank",
@@ -1823,13 +1823,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-2",
-                      "explanation": "O banco emissor recebe o dinheiro e assume o compromisso descrito no CDB.",
+                      "explanation": "O banco ficou com o dinheiro da família, então é ele quem devolve.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O banco emissor recebe o dinheiro e assume o compromisso descrito no CDB.",
-                        "opcao-2": "O banco emissor recebe o dinheiro e assume o compromisso descrito no CDB.",
-                        "opcao-3": "O banco emissor recebe o dinheiro e assume o compromisso descrito no CDB.",
-                        "opcao-4": "O banco emissor recebe o dinheiro e assume o compromisso descrito no CDB.",
-                        "opcao-5": "O banco emissor recebe o dinheiro e assume o compromisso descrito no CDB.",
+                        "opcao-1": "O banco ficou com o dinheiro da família, então é ele quem devolve.",
+                        "opcao-2": "O banco ficou com o dinheiro da família, então é ele quem devolve.",
+                        "opcao-3": "O banco ficou com o dinheiro da família, então é ele quem devolve.",
+                        "opcao-4": "O banco ficou com o dinheiro da família, então é ele quem devolve.",
+                        "opcao-5": "O banco ficou com o dinheiro da família, então é ele quem devolve.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1853,26 +1853,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um cartão do jogo diz quanto entra a cada rodada. Qual informação você ainda precisa para usar as fichas na data da feira?",
+                    "prompt": "Um cartão do jogo diz quantas fichas entram a cada rodada. O que mais você precisa saber para usar as fichas no dia da feira?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Qual número aparece primeiro no cartão."
+                          "label": "Qual número vem primeiro."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "O nome de quem desenhou o tabuleiro."
+                          "label": "O nome de quem fez o cartão."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Em que dia as fichas poderão ser retiradas."
+                          "label": "Em que dia as fichas podem sair."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Qual é a banca mais visitada."
+                          "label": "Qual banca é a mais bonita."
                         },
                         {
                           "id": "opcao-5",
@@ -1886,13 +1886,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-3",
-                      "explanation": "Saber quanto pode entrar não diz quando será possível retirar.",
+                      "explanation": "Saber quanto entra não conta quando dá para tirar.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Saber quanto pode entrar não diz quando será possível retirar.",
-                        "opcao-2": "Saber quanto pode entrar não diz quando será possível retirar.",
-                        "opcao-3": "Saber quanto pode entrar não diz quando será possível retirar.",
-                        "opcao-4": "Saber quanto pode entrar não diz quando será possível retirar.",
-                        "opcao-5": "Saber quanto pode entrar não diz quando será possível retirar.",
+                        "opcao-1": "Saber quanto entra não conta quando dá para tirar.",
+                        "opcao-2": "Saber quanto entra não conta quando dá para tirar.",
+                        "opcao-3": "Saber quanto entra não conta quando dá para tirar.",
+                        "opcao-4": "Saber quanto entra não conta quando dá para tirar.",
+                        "opcao-5": "Saber quanto entra não conta quando dá para tirar.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1916,30 +1916,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma aplicação informa a regra de pagamento. Que pergunta ainda vale fazer?",
+                    "prompt": "Um cartaz promete muito dinheiro bem rápido. O que é bom perguntar a um adulto de confiança?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Qual é o tamanho da letra do anúncio?"
+                          "label": "Se a letra do cartaz é bonita."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Quem se compromete a pagar e o que pode acontecer se não pagar?"
+                          "label": "Quem prometeu e o que acontece se não cumprir."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "O nome do produto garante o pagamento?"
+                          "label": "Se o vizinho já viu o cartaz."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Será que toda aplicação paga a mesma coisa?"
+                          "label": "Se o cartaz pode mudar de lugar."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "A taxa maior faz o dinheiro aparecer antes?"
+                          "label": "Quantas cores o cartaz tem."
                         },
                         {
                           "id": "blank",
@@ -1949,13 +1949,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-2",
-                      "explanation": "Conhecer a regra ajuda a entender o acordo. Quem promete pagar e os riscos também importam.",
+                      "explanation": "Uma promessa muito grande pede mais perguntas.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Conhecer a regra ajuda a entender o acordo. Quem promete pagar e os riscos também importam.",
-                        "opcao-2": "Conhecer a regra ajuda a entender o acordo. Quem promete pagar e os riscos também importam.",
-                        "opcao-3": "Conhecer a regra ajuda a entender o acordo. Quem promete pagar e os riscos também importam.",
-                        "opcao-4": "Conhecer a regra ajuda a entender o acordo. Quem promete pagar e os riscos também importam.",
-                        "opcao-5": "Conhecer a regra ajuda a entender o acordo. Quem promete pagar e os riscos também importam.",
+                        "opcao-1": "Uma promessa muito grande pede mais perguntas.",
+                        "opcao-2": "Uma promessa muito grande pede mais perguntas.",
+                        "opcao-3": "Uma promessa muito grande pede mais perguntas.",
+                        "opcao-4": "Uma promessa muito grande pede mais perguntas.",
+                        "opcao-5": "Uma promessa muito grande pede mais perguntas.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1979,30 +1979,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois produtos aparecem na mesma tela, com proteções diferentes. O que ajuda a descobrir a proteção de cada um?",
+                    "prompt": "Duas caixas estão na mesma prateleira. Uma tem proteção se o combinado falhar, e a outra não tem. Como descobrir qual é qual?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Olhar a ordem em que os produtos aparecem."
+                          "label": "Escolher a caixa mais bonita."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Escolher pelo desenho da tela."
+                          "label": "Pegar a que está na frente."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Usar a taxa como se fosse a garantia."
+                          "label": "Pensar que as duas são iguais."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Ler o tipo de produto e as condições de cobertura."
+                          "label": "Ler o combinado de cada caixa."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Contar quantos botões há na página."
+                          "label": "Contar quantas caixas há na prateleira."
                         },
                         {
                           "id": "blank",
@@ -2012,13 +2012,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-4",
-                      "explanation": "A cobertura segue regras do produto e do emissor, mesmo quando a loja é a mesma.",
+                      "explanation": "Cada caixa tem o próprio combinado, mesmo na mesma prateleira.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "A cobertura segue regras do produto e do emissor, mesmo quando a loja é a mesma.",
-                        "opcao-2": "A cobertura segue regras do produto e do emissor, mesmo quando a loja é a mesma.",
-                        "opcao-3": "A cobertura segue regras do produto e do emissor, mesmo quando a loja é a mesma.",
-                        "opcao-4": "A cobertura segue regras do produto e do emissor, mesmo quando a loja é a mesma.",
-                        "opcao-5": "A cobertura segue regras do produto e do emissor, mesmo quando a loja é a mesma.",
+                        "opcao-1": "Cada caixa tem o próprio combinado, mesmo na mesma prateleira.",
+                        "opcao-2": "Cada caixa tem o próprio combinado, mesmo na mesma prateleira.",
+                        "opcao-3": "Cada caixa tem o próprio combinado, mesmo na mesma prateleira.",
+                        "opcao-4": "Cada caixa tem o próprio combinado, mesmo na mesma prateleira.",
+                        "opcao-5": "Cada caixa tem o próprio combinado, mesmo na mesma prateleira.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -2042,30 +2042,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa compra uma ação de uma empresa. O que ela passa a ter?",
+                    "prompt": "A Debinha comprou um pedacinho de uma empresa. O que ela virou?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Um preço garantido para revenda."
+                          "label": "Alguém que emprestou dinheiro ao governo."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Uma pequena participação na empresa."
+                          "label": "Uma das donas, junto com muita gente."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Uma promessa de receber o mesmo valor todo mês."
+                          "label": "A dona da empresa inteira."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Um saldo em dinheiro igual ao lucro da empresa."
+                          "label": "Alguém que vai ganhar sempre a mesma coisa."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Um empréstimo ao governo federal."
+                          "label": "A chefe da empresa."
                         },
                         {
                           "id": "blank",
@@ -2075,13 +2075,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-2",
-                      "explanation": "A ação é uma participação. Seu valor e seus resultados podem variar.",
+                      "explanation": "Quem compra um pedacinho vira um dos donos. O preço dele sobe e desce.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "A ação é uma participação. Seu valor e seus resultados podem variar.",
-                        "opcao-2": "A ação é uma participação. Seu valor e seus resultados podem variar.",
-                        "opcao-3": "A ação é uma participação. Seu valor e seus resultados podem variar.",
-                        "opcao-4": "A ação é uma participação. Seu valor e seus resultados podem variar.",
-                        "opcao-5": "A ação é uma participação. Seu valor e seus resultados podem variar.",
+                        "opcao-1": "Quem compra um pedacinho vira um dos donos. O preço dele sobe e desce.",
+                        "opcao-2": "Quem compra um pedacinho vira um dos donos. O preço dele sobe e desce.",
+                        "opcao-3": "Quem compra um pedacinho vira um dos donos. O preço dele sobe e desce.",
+                        "opcao-4": "Quem compra um pedacinho vira um dos donos. O preço dele sobe e desce.",
+                        "opcao-5": "Quem compra um pedacinho vira um dos donos. O preço dele sobe e desce.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -2105,30 +2105,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Num cartão aparece B3. Em outro aparece Ibovespa. Qual é a diferença?",
+                    "prompt": "No mercado, cada coisa tem um preço. O que uma cesta com vários preços ajuda a ver?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "A B3 organiza mercados. O Ibovespa é um índice que acompanha uma carteira de ações."
+                          "label": "Se, juntos, os preços subiram ou desceram."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Os dois são taxas de juros de uma mesma conta."
+                          "label": "Qual loja é a mais bonita."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "A B3 é um índice. O Ibovespa é um banco."
+                          "label": "Quem é o dono do mercado."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Os dois são depósitos cobertos da mesma forma."
+                          "label": "Quem vai comprar primeiro."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "A B3 mede o preço dos alimentos. O Ibovespa é uma conta bancária."
+                          "label": "Quanto dinheiro você tem."
                         },
                         {
                           "id": "blank",
@@ -2138,13 +2138,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-1",
-                      "explanation": "A B3 é uma instituição. Um índice é uma medida calculada com regras definidas.",
+                      "explanation": "Olhar vários preços juntos mostra para onde eles foram.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "A B3 é uma instituição. Um índice é uma medida calculada com regras definidas.",
-                        "opcao-2": "A B3 é uma instituição. Um índice é uma medida calculada com regras definidas.",
-                        "opcao-3": "A B3 é uma instituição. Um índice é uma medida calculada com regras definidas.",
-                        "opcao-4": "A B3 é uma instituição. Um índice é uma medida calculada com regras definidas.",
-                        "opcao-5": "A B3 é uma instituição. Um índice é uma medida calculada com regras definidas.",
+                        "opcao-1": "Olhar vários preços juntos mostra para onde eles foram.",
+                        "opcao-2": "Olhar vários preços juntos mostra para onde eles foram.",
+                        "opcao-3": "Olhar vários preços juntos mostra para onde eles foram.",
+                        "opcao-4": "Olhar vários preços juntos mostra para onde eles foram.",
+                        "opcao-5": "Olhar vários preços juntos mostra para onde eles foram.",
                         "blank": "Ficou em branco."
                       }
                     }

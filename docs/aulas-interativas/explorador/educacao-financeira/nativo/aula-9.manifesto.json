@@ -2,15 +2,15 @@
   "version": 5,
   "courseSlug": "educacao-financeira-explorador",
   "lessonSlug": "educacao-financeira-explorador-aula-9",
-  "title": "Conhecer a renda fixa",
+  "title": "Combinados e números",
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: O que fica combinado na renda fixa?\n\nReconhecer, com a legenda, três regras de renda fixa: número já fixado, número que acompanha uma referência e a mistura dos dois.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a09-p01"
+      "plannedVideo": "Título: O que já está decidido?\n\nReconhecer, em três bilhetes, um número já decidido, um número que pode mudar e a mistura dos dois.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a09-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Cartões de preços e de juros\n\nSeparar, com a legenda, os nomes que acompanham preços dos que acompanham juros e escolher qual serve para acompanhar a cesta de compras.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a09-p02"
+      "plannedVideo": "Título: A cesta e a seta\n\nSeparar números que contam preços dos números que contam um empréstimo.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a09-p02"
     },
     {
       "key": "faca-voce",
@@ -26,80 +26,89 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Debinha abriu três envelopes: cadeado, ponteiro ou os dois juntos. Toque num cartão e depois no grupo.",
+              "rever": "Debinha abriu três bilhetes: um com cadeado, um com ponteiro e um com os dois juntos. Toque num cartão e depois no grupo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Leve cada cartão para a sua regra.",
+                "prompt": "Leve cada bilhete para o grupo dele.",
                 "hints": [
-                  "Ache primeiro o cartão que combina duas partes.",
-                  "Pense em quem pegou emprestado."
+                  "Ache primeiro o bilhete que junta duas coisas.",
+                  "Pense em quem prometeu as fichas."
                 ],
                 "config": {
                   "mechanic": "aula_exp_financas",
                   "cena": 17,
-                  "depois": "Conhecer a regra garante que tudo vai dar certo?",
+                  "depois": "O bilhete está escrito. Quem prometeu sempre consegue cumprir?",
                   "leituras": [
-                    "Prefixada fixa a taxa. Pós-fixada segue um índice. Híbrida junta os dois. Cartões. Segue o CDI, Índice mais taxa, Taxa de 9% ao ano. Grupos. Prefixada, Pós-fixada, Híbrida.",
-                    "Sim, sempre ou Não, há riscos."
+                    "O time vai dar fichas a Debinha. Veja o que cada bilhete combina. Cartões. Uma ficha por gol, Duas certas e uma por gol, Sempre três fichas. Grupos. Já decidido, Pode mudar, Os dois juntos.",
+                    "Sim, sempre ou Não, algo pode dar errado."
                   ],
-                  "figura": "paper",
-                  "consulta": "Prefixada fixa a taxa. Pós-fixada segue um índice. Híbrida junta os dois.",
+                  "figura": "ball",
+                  "consulta": "O time vai dar fichas a Debinha. Veja o que cada bilhete combina.",
                   "painel": {
                     "tipo": "pares",
-                    "itens": ["Segue o CDI", "Índice mais taxa", "Taxa de 9% ao ano"],
-                    "destinos": ["Prefixada", "Pós-fixada", "Híbrida"]
+                    "itens": [
+                      "Uma ficha por gol",
+                      "Duas certas e uma por gol",
+                      "Sempre três fichas"
+                    ],
+                    "destinos": ["Já decidido", "Pode mudar", "Os dois juntos"]
                   },
-                  "respostas": ["Sim, sempre", "Não, há riscos"]
+                  "respostas": ["Sim, sempre", "Não, algo pode dar errado"]
                 },
                 "solution": {
                   "mechanic": "aula_exp_financas",
                   "cena": 17,
                   "inicio": [1, 2, 0],
                   "fim": 1,
-                  "ajuste": "Compare cada cartão com a legenda: número preso, número que muda ou os dois.",
-                  "tente": "A regra explica o cálculo. Ainda precisamos olhar quem vai pagar e quando.",
-                  "explanation": "Mesmo com a regra combinada, há riscos. Quem deve pode não pagar."
+                  "ajuste": "Pergunte: dá para saber o número antes do jogo? Se só uma parte já dá, são os dois juntos.",
+                  "tente": "O bilhete diz o que foi combinado. E se o time perder as fichas?",
+                  "explanation": "O combinado mostra a regra. Mesmo assim, quem prometeu pode não conseguir pagar. Por isso, vale conhecer quem prometeu."
                 }
               }
             },
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Uns cartões acompanham preços, como uma cesta. Outros acompanham juros, como um ponteiro. Toque num cartão e depois no grupo.",
+              "rever": "Uns números contam preços, como uma cesta de compras. Outros contam um empréstimo, como uma seta que vai e volta. Toque num cartão e depois no grupo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Separe os cartões em preços e juros.",
+                "prompt": "Separe os cartões em preços e empréstimo.",
                 "hints": [
-                  "Comece pelos dois nomes ligados aos preços.",
-                  "A cesta fala de preços. Olhe esse grupo."
+                  "Pergunte de cada cartão: isso é o preço de uma coisa?",
+                  "A cesta de compras fala de preços."
                 ],
                 "config": {
                   "mechanic": "aula_exp_financas",
                   "cena": 18,
-                  "depois": "Para acompanhar o preço de uma cesta, qual ajuda?",
+                  "depois": "Dedé quer saber se a cesta de compras ficou mais cara. Onde ele olha?",
                   "leituras": [
-                    "IPCA e IGP-M acompanham preços. Selic e CDI são referências de juros. Cartões. CDI, IPCA, IGP-M, Selic. Grupos. Preços, Juros.",
-                    "IPCA ou CDI."
+                    "Preço é quanto uma coisa custa. Empréstimo é o que se pega e se devolve. Cartões. Ficha a mais na volta, Quanto custa o pão, Quanto custa o ônibus, Quanto falta devolver. Grupos. Preços, Empréstimo.",
+                    "Nos preços ou No empréstimo."
                   ],
-                  "figura": "graph",
-                  "consulta": "IPCA e IGP-M acompanham preços. Selic e CDI são referências de juros.",
+                  "figura": "basket",
+                  "consulta": "Preço é quanto uma coisa custa. Empréstimo é o que se pega e se devolve.",
                   "painel": {
                     "tipo": "pares",
-                    "itens": ["CDI", "IPCA", "IGP-M", "Selic"],
-                    "destinos": ["Preços", "Juros"]
+                    "itens": [
+                      "Ficha a mais na volta",
+                      "Quanto custa o pão",
+                      "Quanto custa o ônibus",
+                      "Quanto falta devolver"
+                    ],
+                    "destinos": ["Preços", "Empréstimo"]
                   },
-                  "respostas": ["IPCA", "CDI"]
+                  "respostas": ["Nos preços", "No empréstimo"]
                 },
                 "solution": {
                   "mechanic": "aula_exp_financas",
                   "cena": 18,
                   "inicio": [1, 0, 0, 1],
                   "fim": 0,
-                  "ajuste": "Use a legenda acima. Cada grupo fica com dois cartões.",
-                  "tente": "Volte aos grupos: qual deles fala de preços?",
-                  "explanation": "O IPCA acompanha uma cesta de produtos e serviços. Ele ajuda a medir a inflação."
+                  "ajuste": "Cada grupo fica com dois cartões. Quem fala em custar? Quem fala em devolver?",
+                  "tente": "A cesta tem pão, leite e fruta. O que a gente paga por eles?",
+                  "explanation": "Para saber se a cesta ficou mais cara, Dedé olha os preços do que vai dentro dela."
                 }
               }
             }
@@ -111,8 +120,8 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "O que fica combinado na renda fixa?",
-      "objective": "Reconhecer, com a legenda, três regras de renda fixa: número já fixado, número que acompanha uma referência e a mistura dos dois.",
+      "title": "O que já está decidido?",
+      "objective": "Reconhecer, em três bilhetes, um número já decidido, um número que pode mudar e a mistura dos dois.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -125,8 +134,8 @@
     },
     {
       "key": "parte-2",
-      "title": "Cartões de preços e de juros",
-      "objective": "Separar, com a legenda, os nomes que acompanham preços dos que acompanham juros e escolher qual serve para acompanhar a cesta de compras.",
+      "title": "A cesta e a seta",
+      "objective": "Separar números que contam preços dos números que contam um empréstimo.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,
@@ -140,7 +149,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Use uma legenda para comparar regras e referências.",
+      "objective": "Veja o que já está decidido, o que pode mudar e o que cada número conta.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

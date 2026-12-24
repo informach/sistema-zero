@@ -4,36 +4,36 @@ Fonte de produção. Depois dos dois vídeos, a criança participa da seção Fa
 
 ## Parte 1. Metade de um grupo
 
-**Objetivo:** Repartir um grupo em duas partes iguais, reconhecer a metade e ler 50% numa etiqueta como metade.
+**Objetivo:** Repartir um grupo em duas partes iguais, reconhecer a metade e ver que a metade muda quando o todo muda.
 
 **Clipe:** `olitef-explorador-fundamentos-a04-p01`
 
-**Na tela:** No "vão dividir oito fichas da gincana da Vila", oito fichas em fila no meio da mesa; à esquerda um cartão azul com um círculo e à direita um cartão verde com um triângulo, para a cor não ser a única pista. No "Como dá para dividir sem errar?", pausa de três segundos com as fichas no meio. No "dar uma ficha para cada lado", as fichas vão uma para cada lado, alternando, e as de lados opostos ficam alinhadas em pares. No "Pronto, quatro de cada lado", cada grupo acende ficha por ficha. No "cada parte é a metade", um contorno envolve um dos grupos. No "Cinquenta por cento é cinquenta fichas?", o Zappy pousa na beirada da mesa, longe dos grupos, e fala. No "cinquenta por cento", uma etiqueta 50% aparece ao lado do grupo contornado. No "Aí chegaram mais duas fichas", duas fichas entram no meio da mesa e param. No "Como você faria", pausa final de quatro segundos com as duas fichas paradas no meio.
+**Na tela:** No "Debinha e Dedé vão dividir oito fichas da gincana da Vila", mesa da gincana: oito fichas em fila no meio; à esquerda o cartão azul com um círculo, à direita o cartão verde com um triângulo. Debinha de um lado, Dedé do outro, os dois de colete de gincana. No "Como dá para dividir sem errar?", fichas paradas no meio da mesa. Pausa de 3 s. No "Um jeito bom é dar uma ficha para cada lado", as fichas vão uma para cada lado, alternando; as de lados opostos ficam alinhadas em pares. No "Pronto, quatro de cada lado", cada grupo acende ficha por ficha. No "cada parte é a metade", um contorno envolve um dos grupos. No "Então a metade é sempre quatro?", o Zappy pousa na beirada da mesa, longe dos grupos, e fala; os dois grupos de quatro continuam parados. No "depende de quantas fichas tem no todo", um contorno envolve os dois grupos juntos, o todo. No "Olha esta outra mesa, com seis fichas", corte para outra mesa: seis fichas em fila no meio e os dois cartões, azul com círculo e verde com triângulo. No "Mostre nos dedos.", as seis fichas em fila, sem se separar. Pausa de 4 s. No "Três para cada lado", as fichas vão uma para cada lado, e cada grupo de três acende.
 
 **Fala para ElevenLabs:**
 
 ```text
 [upbeat, welcoming voice] Debinha e Dedé vão dividir oito fichas da gincana da Vila entre duas equipes, a azul e a verde. Para ser justo, cada equipe precisa receber a mesma quantidade. Como dá para dividir sem errar?
 
-[engaging, energetic, conversational voice] Um jeito bom é dar uma ficha para cada lado, de novo e de novo, até acabar: uma para a azul, uma para a verde, e assim por diante. Pronto, quatro de cada lado. Quando a gente reparte um todo em duas partes iguais, cada parte é a metade. Cinquenta por cento é cinquenta fichas? Não, Zappy: numa etiqueta, cinquenta por cento também quer dizer metade.
+[engaging, energetic, conversational voice] Um jeito bom é dar uma ficha para cada lado, de novo e de novo, até acabar: uma para a azul, uma para a verde, e assim por diante. Pronto, quatro de cada lado. Quando a gente reparte um todo em duas partes iguais, cada parte é a metade. Então a metade é sempre quatro? Nem sempre, Zappy: depende de quantas fichas tem no todo.
 
-[curious] Aí chegaram mais duas fichas. Se uma equipe ficar com as duas, as partes continuam iguais? Como você faria para as duas equipes continuarem com a metade?
+[curious] Olha esta outra mesa, com seis fichas. Qual é a metade de seis? Mostre nos dedos. Três! Três para cada lado. O todo mudou, e a metade mudou junto.
 ```
 
 ## Parte 2. O que a loja tirou do preço
 
-**Objetivo:** Separar o desconto do preço a pagar com fichas e prever o preço com outro desconto.
+**Objetivo:** Separar o desconto do preço a pagar com fichas.
 
 **Clipe:** `olitef-explorador-fundamentos-a04-p02`
 
-**Na tela:** No "Dedé quer um carrinho que custava dez fichas", Dedé diante da vitrine; ao lado do carrinho, dez fichas em duas fileiras de cinco. No "desconto!", o cartaz aparece uma vez, sem piscar sem parar. No "Agora o carrinho custa oito", a etiqueta 10 ganha um risco e a etiqueta 8 aparece ao lado. No "Oba, o carrinho ficou mais barato!", o Dedé fala, encostado na vitrine. No "quanto a loja tirou do preço?", pausa de três segundos. No "a gente separa oito de um lado", oito fichas deslizam para a área do que Dedé paga, uma fileira por vez; as outras ficam na área do desconto, marcada com uma tesourinha. No "um é o que sai do preço e o outro é o que você paga", as duas áreas acendem uma depois da outra. No "metade de desconto!", as dez fichas voltam a ficar juntas e um cartaz novo aparece. No "quanto Dedé vai pagar?", pausa final de quatro segundos com as dez fichas juntas, sem separar.
+**Na tela:** No "Repartir em duas partes iguais dá a metade", os dois grupos de três da parte anterior, num quadro pequeno. No "Dedé quer um carrinho que custava dez fichas", Dedé diante da vitrine; ao lado do carrinho, dez fichas em duas fileiras de cinco. Helena entra pela esquerda. No "desconto!", o cartaz de desconto aparece uma vez, sem piscar sem parar. No "Agora o carrinho custa oito", a etiqueta 10 ganha um risco e a etiqueta 8 aparece ao lado. No "Oba, o carrinho ficou mais barato!", Dedé fala, encostado na vitrine; as etiquetas 10 e 8 continuam lado a lado. No "Quanto a loja tirou do preço?", a etiqueta 10 riscada e a etiqueta 8, paradas. Pausa de 3 s. No "Duas fichas!", as dez fichas do preço de antes aparecem em duas fileiras de cinco. No "A gente separa oito de um lado", oito fichas deslizam para a área do que Dedé paga, uma fileira por vez; as outras ficam na área do desconto, marcada por uma tesourinha. No "um é o que você paga, e o outro é o que sai do preço", a área do que se paga acende, depois a área do desconto. No "Agora é a sua vez!", as dez fichas voltam a ficar juntas, com as duas áreas vazias ao lado do carrinho.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Dedé quer um carrinho que custava dez fichas. Hoje a vitrine tem um cartaz: desconto! Agora o carrinho custa oito. Oba, o carrinho ficou mais barato! Mas, afinal, quanto a loja tirou do preço?
+[curious] Repartir em duas partes iguais dá a metade. Uma loja também separa o preço em duas partes, e nem sempre elas são iguais. Dedé quer um carrinho que custava dez fichas. Hoje a vitrine tem um cartaz: desconto! Agora o carrinho custa oito. Oba, o carrinho ficou mais barato! Quanto a loja tirou do preço?
 
-[engaging, energetic, conversational voice] Vamos ver com as fichas. As dez fichas são o preço de antes. Se Dedé vai pagar oito, a gente separa oito de um lado, e as que sobram do outro lado mostram o desconto, o que a loja tirou. Repare que são dois grupos diferentes: um é o que sai do preço e o outro é o que você paga.
+[engaging, energetic, conversational voice] Duas fichas! Vamos ver na mesa. As dez fichas são o preço de antes. A gente separa oito de um lado, que é o que Dedé paga, e as que sobram do outro lado são o desconto. São dois grupos diferentes: um é o que você paga, e o outro é o que sai do preço.
 
-[upbeat, encouraging voice] No mês seguinte, a loja anuncia outra promoção, de novo sobre as dez fichas: metade de desconto! Se a loja tira metade de dez, quanto Dedé vai pagar?
+[upbeat, encouraging voice] Então, quando aparecer um cartaz de desconto, olhe os dois grupos. Agora é a sua vez! Separe o desconto do carrinho e depois experimente outra promoção da loja.
 ```

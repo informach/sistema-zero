@@ -21,6 +21,7 @@
 9. Os manifestos aposentam os vídeos 3 a 6 antigos das aulas 1 a 13 (retireBlockKeys) sem tê-los nos blocos.
 10. Os storyboards, o cenas.json e as falas do Zappy, do Dedé e da Debinha em `../vozes/` estão em dia com
     storyboards.py.
+11. A pausa de brincar tem quem brinque junto, e a pergunta tem resposta (`pausas_no_video.py`).
 """
 import json
 import re
@@ -34,6 +35,7 @@ sys.path.insert(0, str(PASTA))
 import storyboards  # noqa: E402
 from explorador_video import EXPLORADOR_VIDEO, aposentados, chaves, montar  # noqa: E402
 from vozes_no_video import conferir_aula, conferir_clipe  # noqa: E402
+from pausas_no_video import conferir_pausas  # noqa: E402
 from zappy_no_video import POSES as POSES_DO_ZAPPY, conferir_criancas, conferir_zappy  # noqa: E402
 
 erros = []
@@ -162,7 +164,7 @@ def main():
         if not c.get('terminaEm'):
             erro(f'{chave}: sem terminaEm')
         # 7. elenco, vozes e vocabulário
-        for problema in conferir_zappy(c, sem_tags(fala)) + conferir_criancas(c, sem_tags(fala)):
+        for problema in conferir_zappy(c, sem_tags(fala)) + conferir_criancas(c, sem_tags(fala)) + conferir_pausas(c, sem_tags(fala)):
             erro(f'{chave}: {problema}')
         for e in c['elenco']:
             if e not in storyboards.ELENCO:

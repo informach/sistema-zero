@@ -143,6 +143,7 @@ describe.skipIf(!configured)(
         identity = proof.answer.entries[0]?.library
       if (!identity) throw new Error('Biblioteca real não foi localizada.')
       const repository = new DrizzleFamilyPricingRepository(catalogDb.db, {
+          librarySales: 'legacy',
           newId: () => randomUUID(),
           quoteTtlSeconds: 900,
           checkoutTermsVersion: 'fixture-checkout-v1',
@@ -235,6 +236,38 @@ describe.skipIf(!configured)(
         })
       return { ...f, offer, revision, coverage, selection, archive, receipt }
     }
+    test('assinatura única fecha a vitrine, a cotação nova e a reserva de uma cotação anterior', async () => {
+      const f = await sellingFixture()
+      const current = new DrizzleFamilyPricingRepository(f.db, {
+        newId: () => randomUUID(),
+        quoteTtlSeconds: 900,
+        checkoutTermsVersion: 'fixture-checkout-v1',
+        libraryDirectory: f.directory,
+      })
+      const sales = new FamilyPricingService(current, clock, true)
+      expect((await sales.libraryOffers()).items).toEqual([])
+      expect(
+        (await sales.libraryOffer({ libraryId: f.library.id, slug: f.library.slug })).item,
+      ).toBeNull()
+      const command = f.selection()
+      expect(await failure(sales.quote(command))).toMatchObject({
+        code: 'FAMILY_PRICE_UNAVAILABLE',
+      })
+      await f.repository.quote(command, clock())
+      expect(await failure(sales.quote(command))).toMatchObject({
+        code: 'FAMILY_PRICE_UNAVAILABLE',
+      })
+      const claim = {
+        quoteId: command.quoteId,
+        checkoutContextId: command.checkoutContextId,
+        orderId: randomUUID(),
+        coverage: f.coverage(),
+      }
+      expect(await failure(sales.claim(claim))).toMatchObject({ code: 'FAMILY_PRICE_UNAVAILABLE' })
+      // Um recibo já reservado continua idempotente, sem gerar um segundo pedido.
+      const previous = await f.repository.claim(claim, clock, true)
+      expect(await sales.claim(claim)).toEqual(previous)
+    })
     test('vitrine avulsa: só a condição ativa e publicada, com o preço da revisão; pausar tira', async () => {
       const f = await sellingFixture()
       const mine = async () =>
@@ -286,6 +319,7 @@ describe.skipIf(!configured)(
         b = await sellingFixture('12-meses')
       const calls: unknown[] = []
       const repository = new DrizzleFamilyPricingRepository(a.db, {
+        librarySales: 'legacy',
         newId: () => randomUUID(),
         quoteTtlSeconds: 900,
         checkoutTermsVersion: 'fixture-checkout-v1',
@@ -414,6 +448,7 @@ describe.skipIf(!configured)(
           release = resolve
         })
       const repository = new DrizzleFamilyPricingRepository(f.db, {
+        librarySales: 'legacy',
         newId: () => randomUUID(),
         quoteTtlSeconds: 900,
         checkoutTermsVersion: 'fixture-checkout-v1',
@@ -537,6 +572,7 @@ describe.skipIf(!configured)(
       const command = f.selection()
       await f.repository.quote(command, clock())
       const repository = new DrizzleFamilyPricingRepository(f.db, {
+        librarySales: 'legacy',
         newId: () => randomUUID(),
         quoteTtlSeconds: 900,
         checkoutTermsVersion: 'fixture-checkout-v1',
