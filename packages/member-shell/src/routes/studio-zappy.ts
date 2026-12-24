@@ -623,6 +623,17 @@ export function createStudioZappyRoutes(deps: {
           parsed.data.question,
           safeQuestion.hadPii,
           context.kind,
+          {
+            // MP-52: rede, chat e dado pessoal só se decidem no jogo com Multiplayer.
+            multiplayer:
+              context.installedExtensions.includes('multiplayer') ||
+              (context.environment?.extensions.some(
+                (extension) => extension.id === 'multiplayer',
+              ) ??
+                false),
+            audience,
+            language: python ? 'python' : 'javascript',
+          },
         )
         if (safetyReply) return complete(safetyReply)
 

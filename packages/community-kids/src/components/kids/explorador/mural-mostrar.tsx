@@ -36,6 +36,7 @@ import { type ApiError, apiSend } from '@/lib/api'
 import { cn } from '@/lib/cn'
 import type { CriacaoParaMostrar } from '@/lib/mural-criacoes'
 import { type JogoNoAr, publicarPedido } from '@/lib/publicar-pedido'
+import { useEnvioDireto } from '@/lib/use-envio-direto'
 import {
   CapaDoJogo,
   ErroDaPeca,
@@ -101,6 +102,7 @@ const ICONES_DOS_COMBINADOS: readonly LucideIcon[] = [UserRound, Camera, MapPin]
 const ETAPAS = ['Escolher', 'Combinar', 'Pedir'] as const
 
 function Etapas({ atual }: { atual: number }) {
+  const direto = useEnvioDireto()
   return (
     <ol className="m-0 flex list-none flex-wrap gap-2.5 p-0" aria-label="Etapas">
       {ETAPAS.map((nome, i) => (
@@ -121,7 +123,7 @@ function Etapas({ atual }: { atual: number }) {
           ) : (
             <span aria-hidden>{i + 1}.</span>
           )}
-          {nome}
+          {direto && i === 2 ? 'Mostrar' : nome}
         </li>
       ))}
     </ol>
@@ -143,6 +145,7 @@ export function MostrarNoMural({
   onVoltar: () => void
   onPedido: (pedido: PedidoMural) => void
 }) {
+  const direto = useEnvioDireto()
   const [escolhida, setEscolhida] = useState<CriacaoParaMostrar | null>(null)
   const [combinando, setCombinando] = useState(false)
   const [enviando, setEnviando] = useState(false)
@@ -153,13 +156,26 @@ export function MostrarNoMural({
     setEnviando(true)
     setErro(null)
     try {
-      const { pedido } =
-        viewerId && fonte && location.hostname === 'community-kids-staging.up.railway.app'
-          ? await (await import('@/lib/publicar-pedido')).pedirVersao(escolhida, viewerId, fonte)
-          : await apiSend<{ pedido: PedidoMural }>('/api/mural/pedidos', 'POST', {
-              projetoId: escolhida.projetoId,
-              combinados: true,
-            })
+      if (direto) {
+        if (!viewerId || !fonte)
+          throw new Error('Não deu para abrir seus jogos agora. Tente de novo.')
+        const { publicarPedido } = await import('@/lib/publicar-pedido')
+        const jogo = await publicarPedido({
+          pedido: escolhida,
+          viewerId,
+          fonte,
+          chave: crypto.randomUUID(),
+        })
+        if (!jogo.playUrl)
+          throw new Error('Seu jogo continua na sua conta. Confira o Mural em instantes.')
+        if (!jogo.playId) throw new Error('Abra o Mural para ver seu jogo.')
+        window.location.assign(jogoNoMural(jogo.playId))
+        return
+      }
+      const { pedido } = await apiSend<{ pedido: PedidoMural }>('/api/mural/pedidos', 'POST', {
+        projetoId: escolhida.projetoId,
+        combinados: true,
+      })
       onPedido(pedido)
     } catch (causa) {
       setErro((causa as ApiError).message ?? 'Não deu para pedir agora. Tente de novo.')
@@ -223,7 +239,13 @@ export function MostrarNoMural({
             style={tom('rosa')}
           >
             <Check className="size-6" strokeWidth={3} aria-hidden />
-            {enviando ? 'Pedindo' : 'Está combinado'}
+            {direto
+              ? enviando
+                ? 'Conferindo…'
+                : 'Mostrar no Mural'
+              : enviando
+                ? 'Pedindo'
+                : 'Está combinado'}
           </button>
         </div>
       </div>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 160 160" stroke-linejoin="round" stroke-linecap="round">
+  <title>Escolha do caminho</title>
+  <defs>
+    <linearGradient id="bg" x2="0" y2="1">
+      <stop stop-color="#9dfaff"/>
+      <stop offset="1" stop-color="#48c7ff"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="160" height="160" rx="0" fill="url(#bg)"/>
+  <g opacity=".17">
+    <path d="M0 41Q47 23 68 53T160 48V0H0Z" fill="#fff"/>
+    <path d="M0 137Q37 104 82 120T160 99V160H0Z" fill="#fff"/>
+  </g>
+  <g transform="translate(27 52)">
+    <path d="M0 -10Q1 -1 10 0Q1 1 0 10Q-1 1 -10 0Q-1 -1 0 -10" fill="#fff"/>
+  </g>
+  <circle cx="114" cy="21" r="2.5" fill="#fff"/>
+  <g id="arte">
+    <path d="M0 82Q25 52 69 85T160 66V160H0Z" fill="#9dea66"/>
+    <path d="M0 103Q51 67 107 95Q144 104 160 88V160H0Z" fill="#58c669"/>
+    <path d="M24 158C27 103 116 123 116 83H135C147 130 89 130 91 162" fill="#ffde85"/>
+    <path d="M57 155Q59 140 79 134M98 127Q128 117 126 99" fill="none" stroke="#fff" stroke-width="5"/>
+    <rect x="66" y="17" width="15" height="109" rx="6" fill="#b9704a" stroke="#20234e" stroke-width="4.5"/>
+    <path d="M42 30H104V18L139 45L104 71V59H42Q37 59 37 54V35Q37 30 42 30Z" fill="#ff5565" stroke="#20234e" stroke-width="4.5"/>
+    <path d="M53 68H108V94H53V105L21 81L53 57Z" fill="#ffce36" stroke="#20234e" stroke-width="4.5"/>
+    <circle cx="73" cy="45" r="4" fill="#20234e"/>
+    <circle cx="73" cy="81" r="4" fill="#20234e"/>
+    <path d="M41 129l-7 -7M51 124l2 -10" fill="none" stroke="#118954" stroke-width="5"/>
+  </g>
+</svg>

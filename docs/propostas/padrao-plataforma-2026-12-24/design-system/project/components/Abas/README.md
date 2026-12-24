@@ -9,7 +9,7 @@ Troca a lista que aparece, sem sair da página.
 
 ## Como é
 
-- **Partes:** Trilho cinza; a aberta fica azul, com letra branca.
+- **Partes:** Caixa branca com degrau, a mesma de Caminho e Lista na trilha. A aberta fica azul, com letra branca.
 - **Texto:** Uma ou duas palavras. Para a trilha, sempre "Caminho" e "Lista".
 - **Para todos usarem:** A aberta é anunciada. As setas do teclado andam entre elas.
 

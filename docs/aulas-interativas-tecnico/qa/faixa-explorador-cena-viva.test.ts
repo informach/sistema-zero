@@ -444,8 +444,11 @@ describe('a conferência olha o que acontece no jogo', () => {
   test('sapo: sinais diferentes não se encontram', () => {
     const slug = 'o-resgate-do-sapo'
     expect(falta(slug, 2, trocar(gabarito(slug, 2), 'com: ["coracao"]', 'com: ["sol"]'))).toBe(
-      'robo-chega',
+      'robo-responde',
     )
+    // Sem o sapo no Ir até, o robô responde e não sai do lugar.
+    const parado = trocar(gabarito(slug, 3), 'eu.irAte("pronta:sapo");', '')
+    expect(falta(slug, 3, parado)).toBe('robo-chega')
   })
 
   test('mesa 3D: descer menos do que subiu não pousa', () => {

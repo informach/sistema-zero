@@ -5,7 +5,7 @@ Toda tela passa por esta lista antes de ser mostrada.
 1. Ícone de traço sem preenchimento por cima.
 2. Bico do balão emendado: mesma cor, mesma linha, mesmo degrau.
 3. Zappy animado. Nenhum desenho 3D antigo.
-4. Dedé e Debinha nas cenas, no lugar de criança genérica.
+4. Dedé e Debinha nas cenas, no lugar de criança genérica, sempre com a idade da faixa. No Realizador, André e Débora.
 5. A mesma voz do começo ao fim. Sem a voz do Zappy pronta, não há Ouvir.
 6. Um desenho para cada significado.
 7. Texto inteiro: sem corte, sem reticências no nome de parada, aula ou criação.

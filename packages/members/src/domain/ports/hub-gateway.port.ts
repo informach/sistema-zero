@@ -56,6 +56,11 @@ export interface PlayCheckResult {
  * do hub, ~30s, cobre como rede de segurança se a notificação falhar).
  */
 export interface HubGateway {
+  retirarDoMural?(input: {
+    profileId: string
+    playId: string
+    validUntil: string
+  }): Promise<boolean>
   publicPortfolio?(
     profileId: string,
     cursor?: string,

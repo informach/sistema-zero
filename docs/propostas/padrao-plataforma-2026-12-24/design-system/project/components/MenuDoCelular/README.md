@@ -15,7 +15,7 @@
 
 ## O que muda por faixa
 
-Os itens da faixa e o tamanho. No Realizador a barra é clara, como o menu dele.
+Os itens da faixa e o tamanho. O fundo marinho e os quadrados coloridos são os mesmos nas sete faixas.
 
 ## No código
 

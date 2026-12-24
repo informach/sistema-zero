@@ -8,6 +8,16 @@ import { multiplayerPromptContext } from './multiplayer/ai'
 import { trainingGamePromptContext } from './training-game/ai'
 import { world3DPromptContext } from './world-3d/ai'
 
+// MP-52: a seção do Multiplayer de cada motor (o member-shell a junta ao Zappy do projeto).
+export {
+  getMultiplayerKnowledge,
+  type KnowledgeSection,
+  MULTIPLAYER_OFFICIAL_BLOCK_IDS,
+  type MultiplayerKnowledgeCapabilities,
+  type MultiplayerKnowledgeInput,
+  multiplayerEngineOf,
+} from './multiplayer/knowledge'
+
 export interface ServerMechanicDocument {
   extension: string
   title: string

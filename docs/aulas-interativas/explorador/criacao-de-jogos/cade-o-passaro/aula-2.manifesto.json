@@ -6,38 +6,38 @@
   "blocks": [
     {
       "key": "video-parte-4",
-      "plannedVideo": "Título: O pássaro some\n\nOi! O nosso jogo já responde ao toque. Agora o pássaro vai brincar de esconder! Escolho o pássaro. Pego o Começar, porque ele some assim que o jogo começa. Na gaveta roxa está o Aparecer. O olho aberto mostra. O olho riscado esconde. Rodar! Sumiu! E agora, ele volta sozinho? Não voltou. O programa acabou no sumir. Daqui a pouco a gente resolve! Agora é a sua vez! Escolha o pássaro. Na gaveta amarela, toque no Começar. Na gaveta roxa, toque no Aparecer. Mude para o olho riscado. Aperte Rodar. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a02-p04). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/cade-o-passaro.storyboard.md."
+      "plannedVideo": "Título: O pássaro some\n\nOi! O cachorro e o pássaro já respondem ao nosso toque. Agora o pássaro vai brincar de esconder: o jogo começa, e ele some! Eu toco no pássaro, embaixo do palco. Abro a gaveta amarela, a da bandeira. Desta vez, eu quero o Começar, o da bandeirinha verde. Ele não espera toque nenhum. Ele começa junto com o jogo. Eu toco nele, e ele vai para a mesa. Para esconder, a gaveta é a roxa, a da carinha. Este bloco, com um olho, é o Aparecer. Eu toco nele, e ele encaixa embaixo do Começar. O olho está aberto: quer dizer que todo mundo vê o pássaro. Mas eu quero esconder. Eu toco no olho, e aparecem dois: o aberto e o riscado. O olho riscado esconde. Eu escolho ele, e o nome do bloco muda para Sumir. Vou apertar Rodar. Fique de olho no pássaro! Sumiu! Será que ele volta sozinho? Não voltou. Depois do Sumir, não tem mais nenhum bloco. Na próxima parte, a gente traz ele de volta! Agora é a sua vez! Escolha o pássaro, embaixo do palco. Abra a gaveta amarela, a da bandeira. Toque no Começar, o da bandeirinha verde. Abra a gaveta roxa, a da carinha. Toque no Aparecer, o do olho. Agora, toque no olho do bloco. Escolha o olho riscado. Aperte Rodar, o botão verde. O pássaro sumiu? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a02-p04). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/cade-o-passaro.storyboard.md."
     },
     {
       "key": "ponte-parte-4",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Escolha o pássaro embaixo do palco. Em Quando, toque no Começar. Em Jeito, toque no Aparecer. Toque no olho do bloco e escolha o riscado. Aperte Rodar. Funcionou? Toque em Verificar projeto."
+        "text": "Escolha o pássaro, embaixo do palco. Na gaveta amarela, a da bandeira, toque no Começar. Na gaveta roxa, a da carinha, toque no Aparecer. Toque no olho do bloco e escolha o olho riscado. Aperte Rodar. O pássaro sumiu? Toque em Verificar projeto."
       }
     },
     {
       "key": "video-parte-5",
-      "plannedVideo": "Título: E aparece de novo\n\nO pássaro sumiu e não voltou. Que bloco faz ele voltar? Outro Aparecer, com o olho aberto! Mas antes ele precisa esperar. Este bloco com o reloginho é o Esperar. E agora, o Aparecer. Rodar! Sumiu… Apareceu! Agora é a sua vez! Primeiro, toque no bloco de sumir. Na gaveta laranja, toque no Esperar. Na gaveta roxa, toque no Aparecer. Aperte Rodar. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a02-p05). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/cade-o-passaro.storyboard.md."
+      "plannedVideo": "Título: E aparece de novo\n\nO nosso pássaro some, mas não volta. Vamos resolver isso! Que figura faz ele aparecer: o olho aberto ou o olho riscado? O olho aberto! Mas, se ele voltar na mesma hora, ninguém percebe que ele se escondeu. Antes, ele precisa esperar um pouquinho. Eu toco no bloco Sumir, lá na mesa. Assim, os próximos blocos vão para este grupo. Agora, a gaveta laranja, a das setas que dão a volta. Este bloco, com o relógio, é o Esperar. Eu toco nele, e ele encaixa embaixo do Sumir. Quando o jogo chega aqui, ele para um pouco antes do próximo bloco. Agora, sim, o bloco que mostra o pássaro. Eu volto à gaveta roxa, a da carinha. E toco no Aparecer, o do olho. Este fica com o olho aberto mesmo. Olha a ordem, de cima para baixo: some, espera e aparece. Vou apertar Rodar. Sumiu... Apareceu! Agora é a sua vez! Toque no bloco Sumir, lá na mesa. Abra a gaveta laranja, a das setas que dão a volta. Toque no Esperar, o do relógio. Abra a gaveta roxa, a da carinha. Toque no Aparecer, o do olho aberto. Aperte Rodar, o botão verde. O pássaro sumiu e voltou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a02-p05). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/cade-o-passaro.storyboard.md."
     },
     {
       "key": "ponte-parte-5",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Toque no bloco de sumir. Em Repetir e decidir, toque no Esperar. Em Jeito, toque no Aparecer. Aperte Rodar. Funcionou? Toque em Verificar projeto."
+        "text": "Toque no bloco Sumir, lá na mesa. Na gaveta laranja, a das setas que dão a volta, toque no Esperar. Na gaveta roxa, a da carinha, toque no Aparecer. Aperte Rodar. O pássaro sumiu e voltou? Toque em Verificar projeto."
       }
     },
     {
       "key": "video-parte-6",
-      "plannedVideo": "Título: O susto do seu jeito\n\nO esconde-esconde está pronto! Eu levo o maior susto! O pássaro também pode mostrar o que sente. Eu toco no Pular do pássaro. Abro a gaveta roxa e pego a Carinha. E escolho a cara de surpresa. E no Esperar, eu escolho se é pouco ou bastante tempo. Com bastante tempo, o susto fica maior ou menor? Experimente dos dois jeitos! Se quiser um desafio extra, faça o pássaro aparecer em outro lugar. Agora é a sua vez! Toque no Pular do pássaro. Na gaveta roxa, toque na Carinha. Escolha a carinha que você quiser. Aperte Rodar e espere o pássaro voltar. Depois, toque nele! Quando gostar do resultado, toque em Enviar meu projeto. Depois, toque em Enviar. Este esconde-esconde quem fez foi você!\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a02-p06). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/cade-o-passaro.storyboard.md."
+      "plannedVideo": "Título: O susto do seu jeito\n\nO esconde-esconde está pronto! Eu levo o maior susto! O pássaro também pode fazer cara de susto. Olhe primeiro como eu faço. A cara vai mudar quando alguém tocar nele. Então eu toco no Pular do pássaro, lá na mesa. Abro a gaveta roxa, a da carinha. Este bloco, com o rostinho feliz, é a Carinha. Eu toco nela, e ela encaixa embaixo do Pular. Ela muda o rosto do personagem. Eu toco no rostinho, e aparecem quatro: feliz, triste, bravo e surpreso. Eu vou escolher o surpreso. No seu jogo, você escolhe a carinha que quiser! Dá para mudar a espera também. Eu toco em Pouco, dentro do Esperar, e escolho Bastante. Com Bastante, o pássaro vai demorar mais ou menos para voltar? Vamos ver. Demorou mais! E, quando eu toco nele, olha a cara de susto. Se quiser um desafio extra, faça o pássaro voltar em outro lugar. É só pôr um Andar entre o Esperar e o Aparecer. Agora é a sua vez! Toque no Pular do pássaro, lá na mesa. Abra a gaveta roxa, a da carinha. Toque na Carinha, a do rostinho feliz. Agora, toque no rostinho do bloco. Escolha a carinha que você quiser: pode ser a surpresa, como a minha, ou outra. Aperte Rodar e espere o pássaro voltar. Depois, toque nele para ver a carinha! Quando gostar do resultado, toque em Enviar meu projeto, lá em cima. Se quiser, conte como foi montar o seu jogo. Depois, toque em Enviar. Este esconde-esconde quem fez foi você!\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a02-p06). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/cade-o-passaro.storyboard.md."
     },
     {
       "key": "ponte-parte-6",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Toque no Pular do pássaro. Em Jeito, toque na Carinha. Escolha a que você quiser. Se quiser, mude o Esperar. Aperte Rodar, espere o pássaro voltar e toque nele. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar."
+        "text": "Toque no Pular do pássaro, lá na mesa. Na gaveta roxa, a da carinha, toque na Carinha. Toque no rostinho do bloco e escolha a carinha que você quiser. Aperte Rodar. Espere o pássaro voltar e toque nele. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar."
       }
     },
     {
@@ -991,7 +991,7 @@
           {
             "id": "passaro-some",
             "label": "O pássaro some quando o jogo começa.",
-            "hint": "O bloco Aparecer mora na gaveta Jeito. Toque no olho dele e escolha o olho riscado.",
+            "hint": "O bloco Aparecer mora na gaveta roxa, a da carinha. Toque no olho dele e escolha o olho riscado.",
             "rule": {
               "type": "usesBlock",
               "blockType": "sz_cv_mostrar",
@@ -1134,7 +1134,7 @@
           {
             "id": "passaro-faz-carinha",
             "label": "O pássaro pula e muda de carinha.",
-            "hint": "Toque no Pular do pássaro. Depois, abra a gaveta Jeito e toque na Carinha.",
+            "hint": "Toque no Pular do pássaro. Depois, abra a gaveta roxa, a da carinha, e toque na Carinha.",
             "rule": {
               "type": "cenaVivaResult",
               "tap": {

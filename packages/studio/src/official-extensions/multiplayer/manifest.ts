@@ -15,26 +15,28 @@ export const multiplayerManifest: ExtensionManifest = {
   name: 'Multiplayer',
   version: MULTIPLAYER_AUTHORING_VERSION,
   description:
-    'Complemento para jogar junto com até quatro pessoas. Os blocos separam o que aparece na sua tela das regras que o servidor confere para todos: sala e jogadores, mundo compartilhado, cooperação, turnos e ação.',
+    'Complemento para jogar junto com até quatro pessoas. Os blocos separam o que aparece na sua tela das regras que a sala confere para todos: sala e jogadores, mundo compartilhado, cooperação, turnos e ação.',
   category: 'games',
   official: true,
   enabledByDefault: false,
   permissions: [],
   docs: `## Multiplayer
 
-O Multiplayer é um complemento: ele funciona junto com uma extensão de jogo
-(Jogo 2D, Jogo 2D Avançado, Jogo 3D ou Jogo 3D Avançado), nunca sozinho.
+O Multiplayer é um complemento: ele funciona junto com um motor de jogo, nunca sozinho.
+No JavaScript: Jogo 2D, Jogo 2D Avançado, Jogo 3D, Jogo 3D Avançado e Mundo 3D. No
+Python: Turtle, Pygame Zero, pygame-ce, Raylib 2D e Raylib 3D.
 
-- **🧩 Meus moldes**: as regras do servidor (configuração da partida, valores
-  compartilhados, objetivos e "Regra da ação") ficam aqui e valem para todos.
+- **🧩 Meus moldes**: as regras da sala (a configuração da partida, os valores
+  compartilhados, os objetivos e a "Regra da ação") ficam aqui e valem para todos.
 - **⚙️ Ao iniciar**: associe personagens aos jogadores e ligue os controles.
-- **⚡ Quando acontecer**: os "Quando…" mostram na sua tela o que o servidor confirmou.
+- **⚡ Quando acontecer**: os "Quando…" mostram na sua tela o que a sala confirmou.
 - **🔁 Enquanto estiver rodando**: consulte valores confirmados e peça ações.
 
-Na sua tela, um bloco só PEDE uma ação. Quem muda o placar, a vez ou o vencedor é
-a regra, que roda no servidor igual para todo mundo.
+Na sua tela, um bloco só PEDE uma ação. Quem muda o placar, a vez ou o vencedor é a
+regra, que roda na sala igual para todo mundo.
 
-A partida online ainda está em preparação: por enquanto o projeto guarda os blocos
-e o código, mas a prévia avisa que o jogo online ainda não está pronto.
+A prévia de uma tela só não roda a partida. Para jogar junto, abra uma sala na aba
+"Jogar junto", quando a sua conta pode abrir salas: cabem até 4 pessoas, cada uma no
+próprio aparelho.
 `,
 }

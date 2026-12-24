@@ -82,7 +82,8 @@ const semFiltros = (request: Request) => {
  */
 export function muralPedidosRoutes(deps: {
   service: Pick<PedidosMuralService, 'listar' | 'pedir' | 'liberacao' | 'publicado'> | undefined
-  responsavel?: Pick<PedidosMuralDoResponsavelService, 'listar' | 'decidir'>
+  responsavel?: Pick<PedidosMuralDoResponsavelService, 'listar' | 'decidir'> &
+    Partial<Pick<PedidosMuralDoResponsavelService, 'retirar'>>
   internalToken: string | undefined
 }) {
   const servico = () => {
@@ -137,6 +138,20 @@ export function muralPedidosRoutes(deps: {
         }
       },
       { params: t.Object({ profileId: t.String({ format: 'uuid' }) }) },
+    )
+    .post(
+      '/members/parents/children/:profileId/mural-pedidos/:id/retirar',
+      ({ headers, params }) => {
+        const service = responsavel()
+        if (!service.retirar) throw new PedidosMuralIndisponiveisError()
+        return service.retirar(resolveParentActor(headers), params.profileId, params.id)
+      },
+      {
+        params: t.Object({
+          profileId: t.String({ format: 'uuid' }),
+          id: t.String({ format: 'uuid' }),
+        }),
+      },
     )
     .post(
       '/members/parents/children/:profileId/mural-pedidos/:id/decisao',

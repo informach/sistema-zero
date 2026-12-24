@@ -22,8 +22,8 @@ A parada abre um jogo; o convite no alto leva direto para a parada certa.
 | Construtor | Os lugares mostram "2 de 5". |
 | Inventor | A parada mostra as três rodadas. |
 | Arquiteto | Cenário mais leve. Entra "Todas as paradas", com busca. |
-| Visionário | Barra de progresso em cada lugar. |
-| Realizador | Caminho com paradas menores, busca e pendentes à vista, sem Zappy. |
+| Visionário | O mesmo mapa, com uma barra de progresso em cada lugar. |
+| Realizador | O mesmo mapa, com busca e pendentes à vista. |
 
 ## No código
 

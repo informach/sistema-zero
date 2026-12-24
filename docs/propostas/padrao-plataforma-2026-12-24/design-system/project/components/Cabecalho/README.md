@@ -23,7 +23,7 @@ Diz onde a pessoa está, no mesmo lugar em todas as páginas.
 | Inventor | Igual ao Construtor. |
 | Arquiteto | O Ouvir sai da tela e volta com "Botão para ouvir" em Apoios. |
 | Visionário | Igual ao Arquiteto. |
-| Realizador | O título passa a usar a letra do texto (Nunito). |
+| Realizador | Igual ao Arquiteto. |
 
 ## No código
 

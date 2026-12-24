@@ -6,7 +6,7 @@
   "blocks": [
     {
       "key": "video-parte-1",
-      "plannedVideo": "Título: O número que sobe e desce\n\nOi! Eu sou a Helena. E o Zappy trouxe uma ideia. Vamos juntar estrelas! Você vai montar um jogo com um placar que sobe e desce, e escolher quando ele acaba. Vamos começar? O Dedé acertou uma bola na cesta: ganhou uma estrela de papel. Acertou outra: agora são duas. Errou uma: devolve uma estrela. Com quantas ele ficou? Uma! O placar do jogo faz a mesma conta. Toque na bandeira verde. Depois, toque na estrela e no pássaro e olhe o placar.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a04-p01). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/guarda-estrelas.storyboard.md."
+      "plannedVideo": "Título: O número que sobe e desce\n\nOi! Eu sou a Helena. E o Zappy trouxe uma ideia. Vamos juntar estrelas! Você vai montar um jogo com um placar que sobe e desce, e escolher quando ele acaba. Vamos começar? O Dedé vai jogar três bolas na cesta. Cada acerto vale uma estrela de papel. Acertou a primeira: uma estrela! Acertou outra: agora são duas. Errou a terceira. Quando erra, ele devolve uma estrela. Com quantas ele ficou? Com uma! Ele tinha duas e devolveu uma. O placar do jogo faz a mesma conta. Toque na bandeira verde. Depois, toque na estrela e no pássaro e olhe o placar.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a04-p01). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/guarda-estrelas.storyboard.md."
     },
     {
       "key": "ponte-parte-1",
@@ -234,26 +234,26 @@
     },
     {
       "key": "video-parte-2",
-      "plannedVideo": "Título: Mais uma estrela\n\nVamos montar o nosso placar. Quem vai dar estrelas é a estrela, então eu escolho ela. O Ao tocar espera um toque na estrela. Na gaveta verde está o Mais estrelas. O número um quer dizer: soma uma. Se eu tocar duas vezes na estrela, como fica o placar? Uma… duas! Agora é a sua vez! Escolha a estrela. Na gaveta amarela, toque no Ao tocar. Na gaveta verde, toque no Mais estrelas. Aperte Rodar. Depois, toque na estrela do palco. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a04-p02). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/guarda-estrelas.storyboard.md."
+      "plannedVideo": "Título: Mais uma estrela\n\nVamos montar o nosso placar! Ele fica aqui em cima, com três estrelas vazias. A primeira regra é esta: tocou na estrela do palco, ganhou uma. Quem vai receber o toque é a estrela. Então eu toco nela, embaixo do palco. Eu abro a gaveta amarela, a da bandeira. Toco no Ao tocar, o da mãozinha. Ele espera alguém tocar na estrela. Agora vem um bloco novo, que mexe no placar. Ele mora na gaveta verde, a da estrela. Este bloco, com a estrela e o sinal de mais, é o Mais estrelas. Ele põe estrelas no placar. O número diz quantas. Ele veio com o um: põe uma. Eu toco no bloco, e ele encaixa embaixo do Ao tocar. Eu aperto Rodar, o botão verde com a bandeira, em cima do jogo. Se eu tocar duas vezes na estrela, como o placar vai ficar? Um toque: uma estrela. Outro toque: duas! Agora é a sua vez! Escolha a estrela, embaixo do palco. Abra a gaveta amarela, a da bandeira. Toque no Ao tocar, o da mãozinha. Abra a gaveta verde, a da estrela. Toque no Mais estrelas, o do sinal de mais. Aperte Rodar, o botão verde. Depois, toque na estrela, lá no palco. O placar ganhou uma estrela? Toque em Verificar projeto, o botão lá embaixo, do lado direito.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a04-p02). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/guarda-estrelas.storyboard.md."
     },
     {
       "key": "ponte-parte-2",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Escolha a estrela embaixo do palco. Em Quando, toque no Ao tocar. Em Cena, toque no Mais estrelas. Aperte Rodar e toque na estrela. Funcionou? Toque em Verificar projeto."
+        "text": "Escolha a estrela, embaixo do palco. Na gaveta amarela, a da bandeira, toque no Ao tocar. Na gaveta verde, a da estrela, toque no Mais estrelas. Aperte Rodar. Toque na estrela do palco. O placar ganhou uma? Toque em Verificar projeto."
       }
     },
     {
       "key": "video-parte-3",
-      "plannedVideo": "Título: O pássaro pega uma\n\nGanhar está fácil demais! O pássaro pode atrapalhar! Boa ideia. Eu escolho o pássaro. Ponho um Ao tocar para ele. E este é o Menos estrelas: ele tira uma. Tenho duas estrelas e toco no pássaro. Com quantas eu fico? Fiquei com uma. Agora é a sua vez! Escolha o pássaro. Na gaveta amarela, toque no Ao tocar. Na gaveta verde, toque no Menos estrelas. Aperte Rodar e ganhe duas estrelas. Depois, toque no pássaro do palco. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a04-p03). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/guarda-estrelas.storyboard.md."
+      "plannedVideo": "Título: O pássaro pega uma\n\nO nosso placar só sobe. Assim, ganhar fica fácil demais! O pássaro pode atrapalhar! Boa ideia! A regra nova é esta: tocou no pássaro, perdeu uma estrela. Eu toco no pássaro, embaixo do palco. Agora os blocos são dele. Abro a gaveta amarela, a da bandeira. Toco no Ao tocar, o da mãozinha, e começa um grupo só do pássaro. Volto à gaveta verde, a da estrela. Este bloco, com a estrela e o sinal de menos, é o Menos estrelas. Ele tira estrelas do placar. O número dele também é o um: tira uma. Eu toco no bloco, e ele encaixa no grupo do pássaro. Agora são dois grupos: a estrela põe uma, e o pássaro tira uma. Vou apertar Rodar. Toco na estrela uma, duas vezes. Tenho duas estrelas. Se eu tocar no pássaro agora, com quantas eu fico? Com uma! Duas menos uma é uma. Agora é a sua vez! Escolha o pássaro, embaixo do palco. Abra a gaveta amarela, a da bandeira. Toque no Ao tocar, o da mãozinha. Abra a gaveta verde, a da estrela. Toque no Menos estrelas, o do sinal de menos. Aperte Rodar, o botão verde. Toque duas vezes na estrela, lá no palco. Agora, toque no pássaro do palco. O placar perdeu uma estrela? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a04-p03). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/guarda-estrelas.storyboard.md."
     },
     {
       "key": "ponte-parte-3",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Agora escolha o pássaro. Ponha o Ao tocar. Em Cena, toque no Menos estrelas. Aperte Rodar. Ganhe duas estrelas e toque no pássaro. Funcionou? Toque em Verificar projeto."
+        "text": "Escolha o pássaro, embaixo do palco. Na gaveta amarela, a da bandeira, toque no Ao tocar. Na gaveta verde, a da estrela, toque no Menos estrelas. Aperte Rodar. Toque duas vezes na estrela do palco e, depois, no pássaro. O placar perdeu uma? Toque em Verificar projeto."
       }
     },
     {
@@ -371,7 +371,7 @@
         "projectExamples": {
           "version": 1,
           "examples": {
-            "ceb00004-0000-4000-8000-000000000011": {
+            "ceb10004-0000-4000-8000-000000000011": {
               "formatVersion": 2,
               "projectTools": [],
               "id": "guarda-estrelas-inicio",
@@ -463,7 +463,7 @@
                 }
               ]
             },
-            "ceb00004-0000-4000-8000-000000000012": {
+            "ceb10004-0000-4000-8000-000000000012": {
               "formatVersion": 2,
               "projectTools": ["sz_cv_acrescentar_estrelas", "sz_frame_cv_tocar"],
               "id": "guarda-estrelas-etapa-1",
@@ -585,7 +585,7 @@
                 }
               ]
             },
-            "ceb00004-0000-4000-8000-000000000013": {
+            "ceb10004-0000-4000-8000-000000000013": {
               "formatVersion": 2,
               "projectTools": [
                 "sz_cv_acrescentar_estrelas",
@@ -742,12 +742,12 @@
           },
           "sections": {
             "passo-1": {
-              "entryExampleId": "ceb00004-0000-4000-8000-000000000011",
-              "solutionExampleId": "ceb00004-0000-4000-8000-000000000012"
+              "entryExampleId": "ceb10004-0000-4000-8000-000000000011",
+              "solutionExampleId": "ceb10004-0000-4000-8000-000000000012"
             },
             "passo-2": {
-              "entryExampleId": "ceb00004-0000-4000-8000-000000000012",
-              "solutionExampleId": "ceb00004-0000-4000-8000-000000000013"
+              "entryExampleId": "ceb10004-0000-4000-8000-000000000012",
+              "solutionExampleId": "ceb10004-0000-4000-8000-000000000013"
             }
           }
         }

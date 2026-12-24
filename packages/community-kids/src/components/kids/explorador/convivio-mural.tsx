@@ -22,6 +22,7 @@ import type { MuralSort } from '@/components/kids/mural-sort'
 import { authorText } from '@/components/kids/space-author'
 import { cn } from '@/lib/cn'
 import type { HubThreadView } from '@/lib/types'
+import { useEnvioDireto } from '@/lib/use-envio-direto'
 import { AvisosDaEquipe } from './convivio-avisos'
 import { MensagemDaConversa } from './convivio-clube'
 import { JanelaDaVersao, JanelaDaVersaoFechada, JanelaIncomodou } from './convivio-incomodo'
@@ -76,6 +77,10 @@ export function ExploradorMural({
   const { viewerId } = context
   const podeMostrar = context.space.canInteract && discussion.onRemix !== null
   const [mostrando, setMostrando] = useState(false)
+  const direto = useEnvioDireto()
+  const explicacao = direto
+    ? 'Com a permissão da família, seu jogo aparece depois da checagem.'
+    : ADULTO_OLHA
   const [pedidos, setPedidos] = useState(convivio.pedidos)
   const [feito, setFeito] = useState<PedidoMural | null>(null)
   useEffect(() => setPedidos(convivio.pedidos), [convivio.pedidos])
@@ -207,7 +212,7 @@ export function ExploradorMural({
           <h2 id="mural-mostrar" className="sz-display m-0 min-w-0 flex-[1_1_14rem] text-3xl">
             Mostre um jogo seu!
           </h2>
-          <OuvirRedondo textos={['Mostre um jogo seu!', ADULTO_OLHA]} />
+          <OuvirRedondo textos={['Mostre um jogo seu!', explicacao]} />
           {mostrar}
         </section>
       ) : podeMostrar ? (
@@ -215,14 +220,14 @@ export function ExploradorMural({
           id="mural-mostrar"
           parte="rosa"
           titulo="Mostre um jogo seu!"
-          sub={ADULTO_OLHA}
+          sub={explicacao}
           arte="/ilustra/explorador/v-peixes.svg"
-          ouvir={['Mostre um jogo seu!', ADULTO_OLHA]}
+          ouvir={['Mostre um jogo seu!', explicacao]}
           acoes={mostrar}
           compacto
         />
       ) : null}
-      {podeMostrar ? (
+      {podeMostrar && !direto ? (
         <MeusPedidos
           pedidos={pedidos}
           comAEquipe={mural.comAEquipe}
@@ -248,8 +253,14 @@ function VazioDoMural({
   podeMostrar: boolean
   mostrar: React.ReactNode
 }) {
+  const direto = useEnvioDireto()
   return podeMostrar ? (
-    <EstadoDaLista pose="speaking" grande titulo={SEM_JOGOS} texto={SEM_JOGOS_TEXTO}>
+    <EstadoDaLista
+      pose="speaking"
+      grande
+      titulo={SEM_JOGOS}
+      texto={direto ? 'Pode ser o seu! Escolha um jogo para a gente conferir.' : SEM_JOGOS_TEXTO}
+    >
       {mostrar}
     </EstadoDaLista>
   ) : (

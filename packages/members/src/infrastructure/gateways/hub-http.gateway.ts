@@ -165,6 +165,25 @@ export function createHubHttpGateway(opts: HubHttpGatewayOptions): HubGateway {
       }
     },
 
+    async retirarDoMural(input) {
+      const path = '/hub/internal/family-withdraw'
+      const body = JSON.stringify(input)
+      const ts = Math.floor(now().getTime() / 1000)
+      const signature = signHmac(
+        opts.hmacSecret,
+        canonicalHmacMessage({ method: 'POST', path, body }),
+        ts,
+      )
+      const res = await doFetch(base + path, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', 'x-signature': `t=${ts},v1=${signature}` },
+        body,
+        signal: AbortSignal.timeout(timeoutMs),
+      })
+      if (!res.ok) throw new Error('Retirada do Mural indisponível')
+      const confirmacao = (await res.json()) as { retirado?: unknown; playId?: unknown }
+      return confirmacao.retirado === true && confirmacao.playId === input.playId
+    },
     async checkPlay(
       playId: string,
       audience: 'adult' | 'kids' = 'kids',

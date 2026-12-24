@@ -481,68 +481,34 @@ export function createStudioRoutes(deps: {
         const idade = await gate.idade(profileId, req.signal)
         if (idade !== null && idade >= 18 && idade <= 120)
           return pedir ? invalid() : (res: NextResponse) => res
-        const automatico = idade !== null && idade >= 13 && idade <= 17 && modelo !== undefined
-        const pedido = automatico
-          ? null
-          : await gate.pedidoAprovado(projetoId, req.signal, revisao.versao)
-        if (!automatico && (!pedido || pedir)) {
-          if (!pedir)
-            return NextResponse.json(
-              {
-                error: {
-                  code: 'MURAL_PEDIDO_DA_ATIVIDADE',
-                  message: 'Confira os combinados e peça a um adulto da família.',
-                },
+        if (idade === null || idade < 0 || idade > 17) throw new Error('Idade não conferida')
+        if (!modelo || pedir)
+          return NextResponse.json(
+            {
+              error: {
+                code: 'MURAL_AJUSTAR_JOGO',
+                message:
+                  'Seu jogo continua guardado. Para compartilhar, use um modelo do Mural sem fotos, gravações ou textos pessoais.',
               },
-              { status: 403 },
-            )
-          const cover = form.get('cover')
-          let capa: string | null = null
-          if (cover instanceof File && cover.size && UGC_IMAGE_INPUT_MIME.has(cover.type)) {
-            const original = await cover.arrayBuffer()
-            const mini = await optimizeImage(original, 'ugc')
-            const data = `data:${mini.contentType};base64,${mini.buffer.toString('base64')}`
-            if (
-              form.get('fromGallery') === '1' &&
-              cover.size <= 14900 &&
-              ['image/webp', 'image/png', 'image/jpeg', 'image/gif'].includes(cover.type)
-            )
-              capa = `data:${cover.type};base64,${Buffer.from(original).toString('base64')}`
-            else if (data.length <= 20000) capa = data
-          }
-          const solicitado = await gate.pedir(
-            projetoId,
-            envio.titulo,
-            req.signal,
-            revisao,
-            undefined,
-            capa,
+            },
+            { status: 422 },
           )
-          return NextResponse.json({ familyReview: 'requested', pedido: solicitado })
-        }
-        if (pedir) return invalid()
-        const triagem: TriagemMural = {
-          versao: revisao.versao,
-          ...(pedido ? { pedido } : { modelo }),
-        }
+        const triagem: TriagemMural = { versao: revisao.versao, modelo }
         return Object.assign(
           async (res: NextResponse, playId: string) => {
             if (res.status === 200 && !(await res.clone().json()).awaitingModeration) {
-              if (pedido) await gate.publicado(pedido, playId)
-              else {
-                for (let i = 0; i < 2; i++) {
-                  try {
-                    await gate.pedir(
-                      projetoId,
-                      envio.titulo,
-                      AbortSignal.timeout(3500),
-                      revisao,
-                      playId,
-                    )
-                    break
-                  } catch {
-                    if (i === 1) console.warn('[mural] aviso de publicação indisponível')
-                  }
+              for (let i = 0; i < 2; i++) {
+                try {
+                  await gate.pedir(
+                    projetoId,
+                    envio.titulo,
+                    AbortSignal.timeout(3500),
+                    revisao,
+                    playId,
+                  )
+                  break
+                } catch {
+                  if (i === 1) console.warn('[mural] aviso de publicação indisponível')
                 }
               }
             }

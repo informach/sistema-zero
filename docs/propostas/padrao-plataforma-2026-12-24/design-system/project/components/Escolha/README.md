@@ -22,8 +22,8 @@
 | Construtor | Em lista, com letra. Figura quando ajuda. |
 | Inventor | Igual ao Construtor. |
 | Arquiteto | Lista mais compacta. |
-| Visionário | Igual. |
-| Realizador | Igual, sem degrau. |
+| Visionário | Igual ao Arquiteto. |
+| Realizador | Igual ao Arquiteto. |
 
 ## No código
 

@@ -1,6 +1,7 @@
 # O que muda em cada faixa
 
-Cada faixa tem tudo da anterior. A lista mostra só os detalhes que entram ou saem.
+O desenho é um só, com poucos detalhes por faixa. As funções partem do que cada faixa tem hoje no app; esta lista mostra o que muda
+entre elas. O porquê de cada escolha está em "Do Guia de Perfis Pedagógicos ao desenho".
 
 ## Faísca, 5 e 6 anos
 
@@ -8,13 +9,14 @@ Cada faixa tem tudo da anterior. A lista mostra só os detalhes que entram ou sa
 
 - Tudo tem Ouvir com a palavra, e cada tela pede uma coisa por vez.
 - Figuras fazem o papel das frases. Falar vem antes de escrever.
-- Menu com quatro itens: Início, Aprender, Criar e Meu espaço.
+- Menu com cinco itens: Início, Aprender, Criar, Mural e Meu espaço.
+- O Mural é para ver, jogar, tocar em "Gostei!" e mandar um recadinho escolhendo uma figura. Para mostrar um jogo, a criança chama um adulto.
 - Zappy grande nos balões, nas esperas e nas festas de tela cheia.
 - Galeria sem busca e sem arquivos. Meu espaço com três portas grandes.
 
 ## Explorador, 7 e 8 anos
 
-- Entra o Mural, com frases prontas.
+- No Mural, o recadinho passa de figura para frase pronta.
 - Entram os números: dias, moedas e o número de cada parada.
 - A aula troca as estrelas pela barra dividida em partes.
 - Nas ferramentas entram Refazer, mudar o nome e ver a caixa de 30 dias.
@@ -34,6 +36,7 @@ Cada faixa tem tudo da anterior. A lista mostra só os detalhes que entram ou sa
 - Entram Oficinas no menu e Meu diário no Meu espaço.
 - Nas ferramentas entram Registro e arquivos.
 - A parada mostra as três rodadas, e a data mostra a hora.
+- Dedé e Debinha passam a ter 11 anos.
 
 ## Arquiteto, 13 e 14 anos
 
@@ -42,20 +45,20 @@ Cada faixa tem tudo da anterior. A lista mostra só os detalhes que entram ou sa
 - Esperas e festas passam da tela cheia para um cartão. As janelas ficam sem figura.
 - Nas ferramentas entra Decisões. No mapa entra "Todas as paradas", com busca.
 - O certificado ganha "Copiar link".
+- Dedé e Debinha passam a ter 13 anos.
 
 ## Visionário, 15 a 17 anos
 
-- Fundo mais claro, linha fina e degrau de 2.
-- O quadrado colorido do menu vira ícone de traço.
-- O Zappy aparece pequeno, só nos vazios, nas esperas e no fim.
+- O visual é o do Arquiteto: o mesmo menu, as mesmas cores, o mesmo relevo e o Zappy.
 - Entram Proposta, Entrega e o portfólio. Cada lugar do mapa mostra uma barra de progresso.
+- Dedé e Debinha passam a ter 16 anos.
 
 ## Realizador, 18 anos ou mais
 
-- Fundo branco, menu claro, sem degrau. Os títulos usam a letra do texto.
-- Sem Zappy nas páginas e nas festas, e sem papel picado.
+- O visual é o do Arquiteto: o mesmo menu, as mesmas cores, o mesmo relevo e o Zappy.
 - O mapa tem busca e pendentes à vista.
 - "Para o adulto" vira "Meu registro".
+- No lugar de Dedé e Debinha aparecem os adultos André e Débora, no desenho e no texto.
 - As quatro ferramentas (Estúdio, Pinta, Molda e Pensa) são as originais, com a galeria original, sem personalização de faixa. Toda função nova das ferramentas entra nelas também.
 
 ## A régua
@@ -64,26 +67,29 @@ Medidas em pixels. "Botões maiores", em Apoios, usa os tamanhos da faixa anteri
 
 | Medida | Faísca | Explorador | Construtor | Inventor | Arquiteto | Visionário | Realizador |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Botão, Voltar, Fechar e linha do menu | 68 | 58 | 52 | 50 | 44 | 44 | 40 |
-| Botão principal da tela | 84 | 70 | 62 | 58 | 52 | 48 | 44 |
-| Ouvir e abas | 56 | 50 | 46 | 44 | 44 | 40 | 40 |
-| Quadrado colorido com ícone | 52 | 44 | 38 | 36 | 32 | 28 | 24 |
-| Ícone dentro do botão | 28 | 26 | 24 | 22 | 20 | 20 | 18 |
-| Parada do mapa e convite "Continuar" | 96 | 84 | 76 | 72 | 64 | 60 | 56 |
-| Zappy ao lado do balão | 118 | 100 | 84 | 72 | 60 | 48 | não tem |
-| Canto do botão | 22 | 18 | 16 | 15 | 14 | 12 | 10 |
-| Canto do cartão | 28 | 26 | 24 | 22 | 20 | 16 | 12 |
-| Canto da janela | 36 | 32 | 28 | 26 | 22 | 18 | 14 |
-| Altura do degrau | 5 | 5 | 4 | 4 | 4 | 2 | não tem |
-| Espessura da linha | 2 | 2 | 2 | 2 | 1,5 | 1 | 1 |
-| Espaço entre blocos da página | 30 | 28 | 26 | 24 | 22 | 20 | 18 |
-| Margem da página no computador | 52 | 48 | 44 | 40 | 40 | 36 | 32 |
-| Largura do menu | 276 | 268 | 260 | 252 | 240 | 232 | 232 |
-| Largura da janela | 880 | 736 | 680 | 640 | 600 | 560 | 520 |
-| Título da página | 56 | 48 | 44 | 42 | 38 | 34 | 30 |
-| Título de parte da página | 36 | 32 | 28 | 26 | 24 | 22 | 20 |
-| Nome no cartão | 24 | 22 | 21 | 20 | 19 | 18 | 17 |
+| Botão, Voltar, Fechar e linha do menu | 68 | 58 | 52 | 50 | 44 | 44 | 44 |
+| Botão principal da tela | 84 | 70 | 62 | 58 | 52 | 52 | 52 |
+| Ouvir e abas | 56 | 50 | 46 | 44 | 44 | 44 | 44 |
+| Quadrado colorido com ícone | 52 | 44 | 38 | 36 | 32 | 32 | 32 |
+| Ícone dentro do botão | 28 | 26 | 24 | 22 | 20 | 20 | 20 |
+| Parada do mapa e convite "Continuar" | 96 | 84 | 76 | 72 | 64 | 62 | 60 |
+| Selo da etapa e baú, na trilha | 112 | 96 | 88 | 84 | 76 | 74 | 72 |
+| Selo da etapa de agora | 144 | 112 | 104 | 98 | 90 | 88 | 86 |
+| Distância de uma etapa à outra no caminho | 260 | 228 | 210 | 198 | 184 | 180 | 176 |
+| Zappy ao lado do balão | 118 | 100 | 84 | 72 | 60 | 56 | 52 |
+| Canto do botão | 22 | 18 | 16 | 15 | 14 | 14 | 14 |
+| Canto do cartão | 28 | 26 | 24 | 22 | 20 | 20 | 20 |
+| Canto da janela | 36 | 32 | 28 | 26 | 22 | 22 | 22 |
+| Altura do degrau | 5 | 5 | 4 | 4 | 4 | 4 | 4 |
+| Espessura da linha | 2 | 2 | 2 | 2 | 1,5 | 1,5 | 1,5 |
+| Espaço entre blocos da página | 30 | 28 | 26 | 24 | 22 | 21 | 20 |
+| Margem da página no computador | 52 | 48 | 44 | 40 | 40 | 38 | 36 |
+| Largura do menu | 276 | 268 | 260 | 252 | 240 | 236 | 232 |
+| Largura da janela | 880 | 736 | 680 | 640 | 600 | 600 | 600 |
+| Título da página | 56 | 48 | 44 | 42 | 38 | 36 | 34 |
+| Título de parte da página | 36 | 32 | 28 | 26 | 24 | 23 | 22 |
+| Nome no cartão | 24 | 22 | 21 | 20 | 19 | 19 | 18 |
 | Texto | 20 | 19 | 18 | 17 | 16 | 16 | 16 |
-| Texto de apoio | 18 | 17 | 16 | 15 | 15 | 14 | 14 |
-| Letra do botão | 22 | 20 | 18 | 17 | 17 | 16 | 15 |
-| Letra do botão principal | 28 | 24 | 21 | 19 | 18 | 17 | 16 |
+| Texto de apoio | 18 | 17 | 16 | 15 | 15 | 15 | 15 |
+| Letra do botão | 22 | 20 | 18 | 17 | 17 | 17 | 17 |
+| Letra do botão principal | 28 | 24 | 21 | 19 | 18 | 18 | 18 |

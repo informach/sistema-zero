@@ -1,3 +1,4 @@
+import { pilotoMural } from '@sistemazero/core/mural/triagem'
 import {
   DEFAULT_PARENT_CONTROLS,
   type ParentControls,
@@ -31,6 +32,14 @@ function toControls(row: Row): ParentControls {
   }
 }
 
+// Em homologação, a primeira escolha sobre a conversa pertence à família.
+// Uma linha existente (inclusive uma negativa) continua prevalecendo.
+function controlesIniciais() {
+  return pilotoMural(process.env)
+    ? { ...DEFAULT_PARENT_CONTROLS, aiChat: false }
+    : DEFAULT_PARENT_CONTROLS
+}
+
 /** Profile-keyed facts, also usable inside the qualified access read transaction. */
 export async function readParentControls(db: Pick<Database, 'select'>, userId: string) {
   const [row] = await db
@@ -38,7 +47,7 @@ export async function readParentControls(db: Pick<Database, 'select'>, userId: s
     .from(parentControls)
     .where(eq(parentControls.userId, userId))
     .limit(1)
-  return row ? toControls(row) : null
+  return row ? toControls(row) : pilotoMural(process.env) ? controlesIniciais() : null
 }
 
 /** Persistência por perfil. A autorização atual acontece no serviço antes desta fronteira. */
@@ -94,7 +103,7 @@ export class DrizzleParentControlsRepository implements ParentControlsRepository
           .insert(parentControls)
           .values({
             userId: profileId,
-            ...DEFAULT_PARENT_CONTROLS,
+            ...controlesIniciais(),
             ...patch,
             updatedBy,
             updatedAt: now,

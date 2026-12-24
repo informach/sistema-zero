@@ -493,6 +493,30 @@ mensagem para disfarçar ou mexer no motor para ignorar o pedido repetido.
 - **O desafio extra é opcional e aparece separado.** Ele nunca segura a parte.
 - **O quiz é bem ilustrado.** O programa vem desenhado em blocos, cada resposta é uma figura e a cena roda depois da resposta. A palavra embaixo da figura é apoio, e o Ouvir lê a pergunta e as respostas.
 - **Ouvir em praticamente tudo:** recado, quiz, objetivos, janela de envio e, segurando, o próprio bloco.
-- **No Explorador as gavetas ficam à vista** (24/12/2026), com a cor, a figura e o nome embaixo, sempre no mesmo lugar. A fala diz a gaveta e o bloco. Não existem a linha Cena Viva, Pesquisar, Áreas do projeto nem Blocos deste jogo. Categoria dentro de categoria começa no Construtor.
+- **No Explorador as gavetas ficam à vista** (24/12/2026), com a cor, a figura e o nome embaixo, sempre no mesmo lugar. A fala diz a cor e a figura da gaveta e, depois, o desenho e o nome do bloco. Não existem a linha Cena Viva, Pesquisar, Áreas do projeto nem Blocos deste jogo. Categoria dentro de categoria começa no Construtor.
 - **Mudar um personagem de casa pede o jogo parado.** A fala manda tocar em Começo antes de arrastar.
 - **Teste a fala no Estúdio antes de gravar a voz.** `scripts/cursos/estudio/conferir-passos-explorador.ts` faz só os toques que a fala manda e confere os objetivos.
+
+### A receita para explicar um bloco, direção de 24/12/2026
+
+Ela assistiu a O robô explorador e reprovou: "não tá explicando nada, só tá fazendo as coisas e as coisas acontecendo. Aí você vai ali. Ali onde?". Os oito roteiros foram reescritos. A receita vale para o vídeo de montagem de **qualquer faixa**.
+
+Para cada bloco que entra na mesa, nesta ordem e um gesto por frase:
+
+1. **O que a gente quer que aconteça.** "O cachorro ainda está quietinho. Vamos fazer ele responder."
+2. **Onde o bloco mora:** a cor da gaveta e a figura dela. "Eu abro a gaveta amarela, a da bandeira."
+3. **Como ele é e como se chama.** "Este, com uma mãozinha, é o Ao tocar."
+4. **O que ele faz.** "Ele espera alguém tocar no cachorro."
+5. **O toque, e o que mudou na mesa.** "Toco nele, e ele vai para a mesa."
+6. **Cada figura ou número de dentro:** o que quer dizer e como se troca.
+7. **A pergunta, o tempo de pensar, o teste e o porquê.**
+
+- **"Agora é a sua vez!" repete tudo:** a cor, a figura da gaveta, o desenho do bloco. Nunca "ponha o Andar" nem "vai ali".
+- **No máximo um bloco nunca visto por parte.** A primeira montagem da trilha é a exceção: um programa precisa do Começar e de uma ação. Pediu dois blocos novos? São duas partes.
+- **Cada botão é explicado na primeira vez,** com o lugar dele na tela: "Verificar projeto, o botão lá embaixo, do lado direito".
+- **O exemplo anda um passo de cada vez.** Quem demonstra dá um passo, para, e só então vem o próximo. Uma frase nunca junta vários passos.
+- **A fala, a seta e o movimento dizem a mesma direção.** Na tela 2D existem para cima, para baixo, para a direita e para a esquerda. "Para o lado" e "para a frente" não dizem para onde a seta aponta. O exemplo da vida real faz o mesmo caminho que o personagem vai fazer no jogo.
+- **Cada faixa explica melhor que a anterior.** Antes de escrever, leia o curso equivalente da faixa de baixo e compare parte a parte. Ser mais velho muda o assunto e o desafio; não dispensa a explicação.
+- **O recado do Zappy na página diz o mesmo que a fala,** mais curto, com a cor e a figura da gaveta.
+
+As peças prontas para escrever assim estão em `qa/falas-explorador/gestos.ts` (`abre`, `mostra`, `faz`, `toca`, `muda`, `pensa`, `rodar`, `roda`). `qa/falas-explorador/receita-dos-blocos.test.ts` reprova o roteiro que pula um passo da receita, junta duas direções numa frase ou explica menos que a Faísca. O teste não mede capricho: leia em voz alta, parte por parte, no lugar de uma criança de 7 anos que nunca programou.

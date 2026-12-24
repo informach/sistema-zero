@@ -15,7 +15,7 @@ Mostra que algo está abrindo e o que é.
 
 ## O que muda por faixa
 
-Cena com o Zappy até o Inventor. Do Arquiteto em diante, cartão com uma linha que anda. No Realizador, sem o Zappy.
+Cena com o Zappy até o Inventor. Do Arquiteto em diante, cartão com o Zappy menor e uma linha que anda.
 
 ## No código
 

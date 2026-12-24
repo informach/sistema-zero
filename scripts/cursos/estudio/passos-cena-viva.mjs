@@ -123,7 +123,8 @@ async function percorrer(slug) {
           .map((g) => {
             const { e: x, f: y } = g.transform.baseVal.consolidate().matrix
             const tipo = [...g.classList].find((c) => c.startsWith('sz_'))
-            return [g.dataset.id, { tipo, x, y }]
+            const caixa = g.getBoundingClientRect()
+            return [g.dataset.id, { tipo, x, y, caixa: caixa.toJSON() }]
           }),
       ),
     )
@@ -153,11 +154,19 @@ async function percorrer(slug) {
       const antes = await grupos()
       await alvo.tap({ position: { x: 36, y: 32 } })
       await espera(700)
-      // O bloco novo encaixa, e quem já estava na mesa não sai do lugar.
+      // O bloco novo encaixa, e quem já estava na mesa não sai do lugar, a não ser para abrir espaço embaixo.
       const depois = await grupos()
+      const lista = Object.values(depois)
+      for (const [i, { tipo, caixa: a }] of lista.entries())
+        for (const { tipo: outro, caixa: b } of lista.slice(i + 1))
+          if (
+            Math.min(a.right, b.right) - Math.max(a.left, b.left) > 2 &&
+            Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 2
+          )
+            throw Error(`um grupo cobre o outro na mesa: ${tipo} e ${outro}`)
       for (const [id, { tipo, x, y }] of Object.entries(antes)) {
         const g = depois[id]
-        if (g && Math.hypot(g.x - x, g.y - y) > 1)
+        if (g && (Math.abs(g.x - x) > 1 || g.y < y - 1))
           throw Error(
             `${tipo} escorregou de ${[x, y].map(Math.round)} para ${[g.x, g.y].map(Math.round)}`,
           )
@@ -248,6 +257,15 @@ async function percorrer(slug) {
       await p.mouse.down()
       await p.mouse.move((de.x + ate.x) / 2, (de.y + ate.y) / 2, { steps: 6 })
       await p.mouse.move(ate.x, ate.y, { steps: 6 })
+      await p.mouse.up()
+      await espera(900)
+    },
+    /** O mesmo gesto entre dois pontos da tela: na mesa 3D, as casas são inclinadas. */
+    dedo: async (x, y, ateX, ateY) => {
+      await p.mouse.move(x, y)
+      await p.mouse.down()
+      await p.mouse.move((x + ateX) / 2, (y + ateY) / 2, { steps: 6 })
+      await p.mouse.move(ateX, ateY, { steps: 6 })
       await p.mouse.up()
       await espera(900)
     },

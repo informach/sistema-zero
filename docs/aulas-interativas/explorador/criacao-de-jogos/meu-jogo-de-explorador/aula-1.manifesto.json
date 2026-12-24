@@ -6,7 +6,7 @@
   "blocks": [
     {
       "key": "video-parte-1",
-      "plannedVideo": "Título: O jogo que falta\n\nOi! Eu sou a Helena. E o Zappy não ia perder este dia. Quero ver o seu personagem! Hoje você vai desenhar um personagem e fazer um jogo inteiro com ele. Vamos começar? O Dedé e a Debinha brincam de alcançar uma estrela de papel. Toda vez que ele encosta, a estrela foge! O Dedé pode brincar para sempre. O que falta para a brincadeira terminar? Falta combinar um final! Toque na bandeira verde. Depois, toque várias vezes no robô e descubra quando o jogo termina.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a08-p01). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/meu-jogo-de-explorador.storyboard.md."
+      "plannedVideo": "Título: O jogo que falta\n\nOi! Eu sou a Helena. E o Zappy não ia perder este dia. Quero ver o seu personagem! Hoje você vai desenhar um personagem e fazer um jogo inteiro com ele. Vamos começar? A Debinha segura uma estrela de papel, e o Dedé quer alcançar. Ele anda e encosta na estrela. Aí a estrela foge! Desse jeito, a brincadeira não acaba nunca. O que falta? Falta combinar um final: com três estrelas, acabou! O nosso jogo também vai ter tudo isso: um personagem, uma regra e um final. Toque na bandeira verde. Depois, toque várias vezes no robô e descubra quando o jogo termina.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a08-p01). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/meu-jogo-de-explorador.storyboard.md."
     },
     {
       "key": "ponte-parte-1",
@@ -253,14 +253,14 @@
     },
     {
       "key": "video-parte-2",
-      "plannedVideo": "Título: O seu personagem\n\nNo Pinta, eu começo com uma bola bem grande. É o corpo! Dois olhos, uma boca, e já tem alguém aqui. Quem vai morar no seu jogo? Pode ser gente, bicho ou uma invenção só sua. Desenhe grande, no meio da folha, para aparecer bem no jogo. Agora é a sua vez! Escolha uma cor e desenhe o seu personagem. Quando gostar, toque em Enviar desenho.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a08-p02). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/meu-jogo-de-explorador.storyboard.md."
+      "plannedVideo": "Título: O seu personagem\n\nEste é o Pinta. É aqui que nasce o personagem do seu jogo! Deste lado ficam as ferramentas. Do outro, as cores. O meu personagem vai ser um monstrinho. Eu começo pelo corpo. Toco em Formas, o amarelo, e aparecem três: quadrado, bola e coração. Eu escolho a bola. Agora toco no meio da folha, e a bola aparece. Ela ficou pequena. Eu toco em Maior algumas vezes, e ela cresce. Grande assim, ela aparece bem no jogo! Agora, a cor. Toco no Balde, o verde. Ele enche a forma de cor. Escolho o amarelo, nas cores. E toco dentro da bola. Pintou! Para o rosto, eu toco no Lápis, o azul, e escolho o preto. Com o dedo, faço um olho, outro olho e a boca. Se sair torto, tem um jeito: a setinha que volta, lá em cima, desfaz. E no seu jogo, quem vai morar? Pode ser gente, bicho ou uma invenção só sua! Agora é a sua vez! Toque em Formas, o amarelo. Escolha uma para o corpo. Pode ser a bola, como a minha, ou outra. Toque no meio da folha. Agora, toque em Maior até o corpo ficar bem grande. Para pintar, toque no Balde, o verde. Escolha uma cor. Toque dentro do corpo. Para o rosto, toque no Lápis, o azul. Escolha outra cor e desenhe com o dedo. Quando gostar, toque em Enviar meu desenho, lá em cima. Depois, toque em Enviar.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a08-p02). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/meu-jogo-de-explorador.storyboard.md."
     },
     {
       "key": "ponte-parte-2",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Desenhe o seu personagem bem grande, no meio da folha. Pode ser gente, bicho ou invenção. Quando gostar, toque em Enviar desenho."
+        "text": "Toque em Formas, o amarelo, e escolha uma para o corpo. Toque no meio da folha. Toque em Maior até ele ficar bem grande. Para pintar, toque no Balde, o verde, escolha uma cor e toque dentro do corpo. Para o rosto, toque no Lápis, o azul, e desenhe com o dedo. Quando gostar, toque em Enviar meu desenho."
       }
     },
     {
@@ -286,7 +286,7 @@
             }
           ]
         },
-        "allowTools": ["select", "ellipse", "rect", "brush", "fit"],
+        "allowTools": ["select", "ellipse", "rect", "brush", "fill", "eraser", "fit"],
         "artSlot": {
           "name": "heroi-da-crianca",
           "replaces": "meu-heroi"
@@ -295,14 +295,14 @@
     },
     {
       "key": "video-parte-3",
-      "plannedVideo": "Título: O desenho entra no jogo\n\nOlha quem chegou ao palco: o seu desenho! Aqui eu uso o meu. No seu Estúdio aparece o que você desenhou. Eu escolho o personagem. Ponho o Ao tocar. E o Andar. A cada toque, quantas casas ele anda? Uma! E lá vai ele. Agora é a sua vez! Escolha o seu personagem. Na gaveta amarela, toque no Ao tocar. Na azul, toque no Andar. Aperte Rodar. Depois, toque no seu desenho. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a08-p03). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/meu-jogo-de-explorador.storyboard.md."
+      "plannedVideo": "Título: O desenho entra no jogo\n\nOlha quem chegou ao palco: o desenho! Aqui eu uso o meu monstrinho. No seu Estúdio, aparece o que você desenhou. Primeiro, ele precisa andar. A cada toque, uma casa. Embaixo do palco, eu toco no monstrinho. Os blocos vão ser dele. Abro a gaveta amarela, a da bandeira. Toco no Ao tocar, o da mãozinha. Ele espera alguém tocar no personagem. Agora, a gaveta azul, a da seta. Toco no Andar, o das duas pegadas. A seta está para a direita, e o número é o um. É assim mesmo que eu quero. Eu aperto Rodar, o botão verde com a bandeira, em cima do jogo. Se eu tocar nele uma vez, quantas casas ele anda? Uma! Para ele andar mais, é só tocar de novo. Agora é a sua vez! Escolha o seu personagem, embaixo do palco. Abra a gaveta amarela, a da bandeira. Toque no Ao tocar, o da mãozinha. Abra a gaveta azul, a da seta. Toque no Andar, o das duas pegadas. Aperte Rodar, o botão verde. Depois, toque no seu desenho, lá no palco. Ele andou uma casa? Toque em Verificar projeto, o botão lá embaixo, do lado direito.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a08-p03). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/meu-jogo-de-explorador.storyboard.md."
     },
     {
       "key": "ponte-parte-3",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Escolha o seu personagem embaixo do palco. Em Quando, toque no Ao tocar. Em Mover, toque no Andar. Aperte Rodar e toque no seu desenho. Funcionou? Toque em Verificar projeto."
+        "text": "Escolha o seu personagem, embaixo do palco. Na gaveta amarela, a da bandeira, toque no Ao tocar. Na gaveta azul, a da seta, toque no Andar. Aperte Rodar. Toque no seu desenho, lá no palco. Ele andou uma casa? Toque em Verificar projeto."
       }
     },
     {

@@ -12,7 +12,7 @@
     "sz_frame_cv_sinal",
     "sz_frame_cv_tocar"
   ],
-  "id": "o-resgate-do-sapo-etapa-5",
+  "id": "o-resgate-do-sapo-etapa-7",
   "name": "O resgate do sapo",
   "createdAt": 1796644800000,
   "updatedAt": 1796644800000,
@@ -20,7 +20,7 @@
   "files": {
     "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>O resgate do sapo</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
     "style.css": "",
-    "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:lagoa\",\n    elenco: [\n      { quem: \"pronta:robo\", coluna: 5, linha: 2 },\n      { quem: \"pronta:sapo\", coluna: 1, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"tocar\",\n        quem: \"pronta:sapo\",\n        com: [],\n        fazer: function (eu) {\n          eu.som(\"bicho\");\n          eu.enviarSinal(\"coracao\");\n        },\n      },\n      {\n        quando: \"sinal\",\n        quem: \"pronta:robo\",\n        com: [\"coracao\"],\n        fazer: function (eu) {\n          eu.irAte(\"pronta:sapo\");\n        },\n      },\n      {\n        quando: \"encostar\",\n        quem: \"pronta:robo\",\n        com: [\"pronta:sapo\"],\n        fazer: function (eu) {\n          eu.mudarCena(\"pronta:floresta\");\n        },\n      },\n      {\n        quando: \"cena\",\n        quem: \"pronta:sapo\",\n        com: [\"pronta:floresta\"],\n        fazer: function (eu) {\n          eu.pular();\n          eu.cara(\"feliz\");\n        },\n      },\n      {\n        quando: \"cena\",\n        quem: \"pronta:robo\",\n        com: [\"pronta:floresta\"],\n        fazer: function (eu) {\n          eu.som(\"palma\");\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+    "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:lagoa\",\n    elenco: [\n      { quem: \"pronta:robo\", coluna: 5, linha: 2 },\n      { quem: \"pronta:sapo\", coluna: 1, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"tocar\",\n        quem: \"pronta:sapo\",\n        com: [],\n        fazer: function (eu) {\n          eu.som(\"bicho\");\n          eu.enviarSinal(\"coracao\");\n        },\n      },\n      {\n        quando: \"sinal\",\n        quem: \"pronta:robo\",\n        com: [\"coracao\"],\n        fazer: function (eu) {\n          eu.som(\"sino\");\n          eu.irAte(\"pronta:sapo\");\n        },\n      },\n      {\n        quando: \"encostar\",\n        quem: \"pronta:robo\",\n        com: [\"pronta:sapo\"],\n        fazer: function (eu) {\n          eu.som(\"palma\");\n          eu.mudarCena(\"pronta:floresta\");\n        },\n      },\n      {\n        quando: \"cena\",\n        quem: \"pronta:sapo\",\n        com: [\"pronta:floresta\"],\n        fazer: function (eu) {\n          eu.pular();\n          eu.cara(\"feliz\");\n        },\n      },\n      {\n        quando: \"cena\",\n        quem: \"pronta:robo\",\n        com: [\"pronta:floresta\"],\n        fazer: function (eu) {\n          eu.som(\"palma\");\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
   },
   "extraFiles": [],
   "assets": [],
@@ -73,6 +73,11 @@
               "body": [
                 {
                   "type": "cv:command",
+                  "method": "som",
+                  "args": ["sino"]
+                },
+                {
+                  "type": "cv:command",
                   "method": "irAte",
                   "args": ["pronta:sapo"]
                 }
@@ -83,6 +88,11 @@
               "quem": "pronta:robo",
               "com": ["pronta:sapo"],
               "body": [
+                {
+                  "type": "cv:command",
+                  "method": "som",
+                  "args": ["palma"]
+                },
                 {
                   "type": "cv:command",
                   "method": "mudarCena",
@@ -183,9 +193,17 @@
           },
           "next": {
             "block": {
-              "type": "sz_cv_ir_ate",
+              "type": "sz_cv_som",
               "fields": {
-                "ATE": "pronta:sapo"
+                "SOM": "sino"
+              },
+              "next": {
+                "block": {
+                  "type": "sz_cv_ir_ate",
+                  "fields": {
+                    "ATE": "pronta:sapo"
+                  }
+                }
               }
             }
           },
@@ -200,14 +218,22 @@
           },
           "next": {
             "block": {
-              "type": "sz_cv_mudar_cena",
+              "type": "sz_cv_som",
               "fields": {
-                "CENA": "pronta:floresta"
+                "SOM": "palma"
+              },
+              "next": {
+                "block": {
+                  "type": "sz_cv_mudar_cena",
+                  "fields": {
+                    "CENA": "pronta:floresta"
+                  }
+                }
               }
             }
           },
           "x": 32,
-          "y": 592
+          "y": 680
         },
         {
           "type": "sz_frame_cv_cena",
@@ -230,7 +256,7 @@
             }
           },
           "x": 32,
-          "y": 828
+          "y": 1004
         },
         {
           "type": "sz_frame_cv_cena",
@@ -247,7 +273,7 @@
             }
           },
           "x": 32,
-          "y": 1152
+          "y": 1328
         }
       ]
     },
