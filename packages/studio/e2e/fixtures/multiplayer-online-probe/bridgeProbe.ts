@@ -118,7 +118,9 @@ export function bridgeProbe(options: BridgeProbeOptions): void {
   window.clearInterval = clear as typeof window.clearInterval
 
   // As portas da ponte do lado do host.
-  type Listener = (this: MessagePort, event: { data: unknown }) => unknown
+  // A escuta do host recebe o evento do navegador ou o pacote que a sonda entrega (`{ data }`):
+  // aceitar os dois deixa a escuta nativa (`EventListener`) ser guardada e comparada sem truque.
+  type Listener = (this: MessagePort, event: Event | { data: unknown }) => unknown
   interface Channel {
     id: number
     port: MessagePort
@@ -284,7 +286,8 @@ export function bridgeProbe(options: BridgeProbeOptions): void {
     attacker.title = 'Quadro hostil de teste'
     attacker.sandbox.add('allow-scripts')
     // O irmão manda o `ready` e o `bound` com o nonce certo (e a variante da casca) enquanto o host
-    // espera a resposta do jogo, e conta qualquer porta que chegue a ele.
+    // espera a resposta do jogo, e conta qualquer porta que chegue a ele. Tudo de uma vez, sem
+    // temporizador: o WebKit segura os timers de um quadro de outra origem fora da vista.
     attacker.srcdoc = `<script>
 var n = ${nonce}, sent = 0;
 addEventListener('message', function (e) { if (e.ports && e.ports.length) parent.postMessage({ ensaio: 'stolen' }, '*'); }, true);
@@ -294,10 +297,8 @@ function shot() {
   parent.postMessage({ type: 'sz:multiplayer:bound', version: 1, nonce: n }, '*');
   sent++;
 }
-var timer = setInterval(function () {
-  for (var i = 0; i < 4; i++) shot();
-  if (sent >= 200) { clearInterval(timer); parent.postMessage({ ensaio: 'shots', count: sent }, '*'); }
-}, 10);
+for (var i = 0; i < 200; i++) shot();
+parent.postMessage({ ensaio: 'shots', count: sent }, '*');
 </script>`
     document.body.append(attacker)
   })
