@@ -9,9 +9,27 @@ const repetidas = [], usadas = new Set()
 for (const p of PAGINAS) for (const [, l] of p.fileiras) for (const a of G(l)) { if (!by[a]) throw Error(`página ${p.id}: prancha ${a} não existe`); if (usadas.has(a)) repetidas.push(a); usadas.add(a) }
 if (repetidas.length) throw Error('em duas fileiras: ' + repetidas)
 const fora = TELAS.filter((t) => !usadas.has(t.arq)).map((t) => t.arq); if (fora.length) throw Error('fora das páginas: ' + fora)
+/* O Estúdio do Explorador inteiro numa página só, com o endereço da sugestão que a Helena aprovou (24/12/2026): é ali que ela confere como vai ficar.
+   As pranchas saem das páginas 7, 7b e 9 desta faixa; o arquivo e o gerador de cada uma continuam os mesmos. */
+const JUNTO = { explorador: { id: 'sugestao', nome: '7c. Estúdio do Explorador, como vai ficar', depois: 'aula', fileiras: [
+  ['O Estúdio aberto em Criar', 'EdEstudio EdEstudioBlocos EdEstudioJogando'],
+  ['Dentro da aula, com o vídeo do lado', 'AulaEstudio ProjetoFalta ProjetoIsso'],
+  ['Na aula, depois de tocar em Expandir: é a tela dos vídeos', 'GravaMesa GravaBlocos GravaRodando'],
+  ['Verificar projeto, em tela cheia', 'GravaFalta GravaVerificou'],
+  ['Enviar meu projeto, e Compartilhar na última aula do curso', 'AulaEnviar AulaEnviou'],
+  ['As gavetas e os menus dos blocos', 'GravaGavetas GravaMenus'],
+  ['Missão, versões e Mais opções', 'EdEstudioMissao EdEstudioVersoes EdEstudioMais'],
+  ['Quando algo não vai bem', 'EdNaoGuardou EdTravou'],
+  ['No tablet e no celular', 'EstudioT EdEstudioC'],
+] } }
+const paginasDe = (f) => {
+  const j = JUNTO[f]; if (!j) return PAGINAS
+  const la = new Set(j.fileiras.flatMap(([, l]) => G(l))), r = PAGINAS.map((p) => ({ ...p, fileiras: p.fileiras.map(([t, l]) => [t, G(l).filter((a) => !la.has(a)).join(' ')]).filter(([, l]) => l) }))
+  r.splice(r.findIndex((p) => p.id === j.depois) + 1, 0, j); return r
+}
 for (const f of process.argv[2]?.split(',') ?? FX) {
   const ha = `${RAIZ}out/${f}/alturas.json`, H = existsSync(ha) ? JSON.parse(readFileSync(ha, 'utf8')) : {}, boards = {}, notes = {}, order = [], pages = [], sem = []
-  for (const p of PAGINAS) {
+  for (const p of paginasDe(f)) {
     let y = 0, tem = false
     p.fileiras.forEach(([t, l], ri) => {
       const as = G(l).filter((a) => by[a].faixas.includes(f)); if (!as.length) return
@@ -29,6 +47,6 @@ for (const f of process.argv[2]?.split(',') ?? FX) {
     if (tem) pages.push({ id: p.id, name: p.nome })
   }
   if (sem.length) console.log(f, 'sem altura (rode gen/monta.mjs):', sem.join(' '))
-  writeFileSync(`${RAIZ}out/${f}/project/canvas.json`, JSON.stringify({ v: 3, createdOnFiles: { v: 1, at: new Date().toISOString() }, title: titulo(f), launch: { view: 'canvas', page: pages[0]?.id }, pages, boards, order, notes, designSystems: [] }))
+  writeFileSync(`${RAIZ}out/${f}/project/canvas.json`, JSON.stringify({ v: 3, createdOnFiles: { v: 1, at: new Date().toISOString() }, title: titulo(f), launch: { view: 'canvas', page: JUNTO[f]?.id ?? pages[0]?.id }, pages, boards, order, notes, designSystems: [] }))
   console.log(f, order.length, 'pranchas', Object.keys(notes).length, 'notas,', pages.length, 'páginas')
 }

@@ -123,6 +123,34 @@
 "id": "ac9744d8744d560db6bcd0340547443e",
 "sha": "0d63f1a71758619392260a7388e71b17a7815314a52e416ae09795bab5cd2721"
 },
+"cv-cachorro": {
+"id": "751cc51c900034191734986413c9a14c",
+"sha": "dd11433f33ccff401a3fe45e6c5041ebf0b4ced43d8b8fbfdfa85cb025cde42e"
+},
+"cv-floresta": {
+"id": "883569fff2278a9fa1c6f0eb4c44198d",
+"sha": "0215a98f3853e3aea5578e6d1730b1fae4021bb01708af113532021d12e1a33d"
+},
+"cv-foguete": {
+"id": "922be5ae5d7ca768f68b799749870b9d",
+"sha": "cff870f4b5787fe428164af2118626d33c38fea3952ac4e9daf16365f227958f"
+},
+"cv-lagoa": {
+"id": "17b96394bb667988392f826f2a0ffec7",
+"sha": "557891b58bf3151a4c35797691bd6375d7b86b23fc9941362ee173c6d5ca398a"
+},
+"cv-noite": {
+"id": "9c089881e04f9af229b2e8d7b55328da",
+"sha": "04dad8db009e33b4003c24142884f9d3b5d7ec8daf8fb396ff1d30bc4fd1c33a"
+},
+"cv-praia": {
+"id": "63e558cbedd6980896afa13db0b2a97b",
+"sha": "05e7a473edc653be9f9e2eaa00d2278dbb6d0fdc0a58d4713a8110d4cb4428c8"
+},
+"cv-robo": {
+"id": "3400c81678abd2d71b5602ad545c8b75",
+"sha": "177e1b14850bf659d96ed4d0e0e7d904e2da1f8452230997bc2a97669bdf7375"
+},
 "d-castelo": {
 "id": "c66650e6a2ddf064dcb5b92166e6145e",
 "sha": "96e8dc65aa4a2f61bfff393d528e4db56fe393814e6365aa714f0ada3f45c045"
@@ -255,6 +283,22 @@
 "id": "838598d865a8931037d0085637be6cbc",
 "sha": "293e2fd8dc076144b21cfe329031f9785f9b6c553a90df5bccd357fbba7a9696"
 },
+"g-palco-chegou": {
+"id": "a48196ad5fabed25b67391ee86635b1f",
+"sha": "f8f3bf7f0af4f71c27a18d89f330a2dfe250ce17884bb20fab7809876ebacc47"
+},
+"g-palco-comeco": {
+"id": "d1a98d2f09578321e842161ce5c835ed",
+"sha": "9a736fedf8a8a32224e466f59dd816e17b9b12e6b066f3f9f459b68e0a6f38e6"
+},
+"g-palco-parado": {
+"id": "8c5061d0c766f91024c78109bc0cf777",
+"sha": "955dd91a38d92a2fd0b2242a20c70a85155457bd734383711d2d25fd94f24d71"
+},
+"g-palco-rodando": {
+"id": "2a64aa8181b9adc95e97f3ab7cc0d12b",
+"sha": "a045350ea1f7deee4a4db961f762f3442e201006936590a43c5d5eee4ecd9d52"
+},
 "g-rodando": {
 "id": "f81b295e1faa897b9bae4c642e3ce1b2",
 "sha": "cd1a38b63eef27137b1991d637b20e5f6c6475026ab89c76a0acfd6b696e8c1e"
@@ -283,6 +327,46 @@
 "id": "16c0af012a06a115b7893ee2aa5b1d0a",
 "sha": "47a42f619855b29cc0b64eb281187bd2f8a93930019d8deed869fa4c2dd7c09d"
 },
+"j-aula-blocos": {
+"id": "4ab2d5e2dae287f9ba7936c838838877",
+"sha": "0ea3e07bb0065193fb200f15af7ab412392bfae71e9d5ea7d5640c4aa1390dc1"
+},
+"j-aula-mesa": {
+"id": "c61c7213313d11f5351738e6a9bf9c15",
+"sha": "23fae0389680b2a34beeb01dd5b09e11bffbc414a02b52602ae70a2f15ce7233"
+},
+"j-aula-rodando": {
+"id": "e73a3677a4f89ea459af51562c166ad5",
+"sha": "1a3b4faebaf6ce56bb62ecab97935d87d47b4a6bbf6c2bca1f271b770581349a"
+},
+"j-dentro-falta": {
+"id": "ec89d40a75f8e26778be1e4220bf1b52",
+"sha": "450c919f3cea872b3d9b3c45aa0652e7005ea60c994bad3e12e309ec417c8dbf"
+},
+"j-dentro-pronto": {
+"id": "094e18b266d3d4b5394926633843d637",
+"sha": "acbf2f2d18262508c96261853841c086ea3e473ba8216ee68c830aeab8e3984b"
+},
+"j-livre-blocos": {
+"id": "d57f6db12e1ddc2e7715e3d28f0d09e8",
+"sha": "d05f5b971360e024c9b20be2d0de9f8a4c2d5ed76d2e42dc5d19ac232ce7c7fc"
+},
+"j-livre-gaveta": {
+"id": "02fc2bd727ec7491d715bfb12f6ec402",
+"sha": "6e21f8d381a035da6ebfb5652477aacb688b21391c80e1fba977a2d4a60552d3"
+},
+"j-menu-casas": {
+"id": "c9147700b1fd296a1c927c889c639ae6",
+"sha": "da52380c2607af4ad1569f4798838f1a444d29aad44b4db18b5dc871d47e32c3"
+},
+"j-menu-setas": {
+"id": "97826caa64041665484c312ba62e6cde",
+"sha": "40d0065999d061b1f0ca228b2ba5cc38782a1426cdace39096bb9815914c2f5a"
+},
+"j-tablet": {
+"id": "e3a56ca8377e2cbc83b86c0fccb51f9c",
+"sha": "bf223624b94e638ff23fd0e8ad7d7c0be96bedc67d9d6ba473d4fb32f2d9f23e"
+},
 "l-blocos": {
 "id": "f7c4080a664ca3e295e972c93e8ed01b",
 "sha": "71658ee719d36fc1e9f5ddc6009fe1be2261bffd3768018e882e1b9678853966"
@@ -298,6 +382,10 @@
 "l-palco": {
 "id": "a5eb1c0a39f75d0a422ca2482f08dfaf",
 "sha": "ecbc25911cf0013edb1c2638c1780d5062bc4994434d425c95adf1f174403115"
+},
+"l-palco-rodando": {
+"id": "d947761e059f09a4ce670e6a8af66349",
+"sha": "2e41676dc428ed93fdfa36f5b4bb0501882fed93ae475efc1b711a8efb2edc18"
 },
 "l-parado": {
 "id": "3900e7686ad256eb1b0e28314ab359b1",

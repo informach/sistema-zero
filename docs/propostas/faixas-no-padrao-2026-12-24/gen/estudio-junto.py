@@ -27,3 +27,7 @@ casas = limpa(Image.open(A + 'g-casas.webp').convert('RGB'), [(748, 160, 788, 19
 casas.paste(Image.open(A + 'j-menu-setas.webp').convert('RGB').crop((694, 326, 788, 632)), (694, 326)); casas.save(A + 'j-menu-casas.webp', quality=92, method=6)
 # No jogo pronto dentro da aula sobrava um pedaço do antigo botão azul por cima do Menos estrelas: o canto do bloco vem do Mais estrelas, igual e 271 px acima.
 d = Image.open(A + 'j-dentro-pronto.webp').convert('RGB'); d.paste(d.crop((430, 168, 536, 243)), (458, 439)); d.save(A + 'j-dentro-pronto.webp', quality=92, method=6)
+# O segundo monte de blocos sobe três passos da malha de pontos (78 px), para o Rodar do canto não cobrir o Menos estrelas.
+d = Image.open(A + 'j-dentro-pronto.webp').convert('RGB'); d.paste(d.crop((124, 288, 546, 474)), (124, 210)); chao = d.crop((124, 474, 546, 500))
+for y in range(396, 474, P): d.paste(chao, (124, y))
+d.save(A + 'j-dentro-pronto.webp', quality=92, method=6)
