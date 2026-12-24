@@ -170,20 +170,9 @@ No estúdio de vídeo os oito formam um curso só, \`${CURSO_DOS_VIDEOS}\`, com 
 
 1920 × 1080, 30 fps. Tudo o que importa fica entre x 84 e 1836 e entre y 92 e 1008.
 
-## O Estúdio vai mudar de desenho
+## A tela do Estúdio: esperar a decisão
 
-O design system da plataforma (24/12/2026, \`docs/propostas/padrao-plataforma-2026-12-24\`) prevê outra tela para o Estúdio do Explorador. **Confira se ela já está pronta no app antes de gravar voz ou vídeo.** Os roteiros descrevem a tela pela cor, pelo desenho e pelo lugar, então a voz também muda. O que a proposta mostra de diferente:
-
-| Hoje, nos roteiros | Na proposta |
-| --- | --- |
-| Rodar: botão verde com a bandeira, em cima do jogo | Botão azul com a bandeira e a palavra, embaixo do jogo |
-| Começo: botão azul com a setinha que volta | Botão branco, com a palavra azul |
-| Gaveta Mover: uma seta | Quatro setas em cruz |
-| Bloco Andar: duas pegadas | Só a palavra, a seta e o número |
-| Bloco do som: Som, com o alto-falante | Tocar, com a nota musical |
-| Verificar projeto: botão azul | Botão verde |
-
-Quando a tela nova estiver no app: capture de novo as peças, acerte essas frases nos oito cursos, regrave só as partes que mudaram e siga para o vídeo.
+**Em 24/12/2026 ainda falta confirmar qual tela do Estúdio do Explorador vale: a de hoje no app ou uma nova do design system. Não grave voz nem vídeo antes disso.** A proposta atual mantém a de hoje, com as fotos na página "Estúdio na aula, para gravar" (\`docs/propostas/faixas-no-padrao-2026-12-24\`). As falas citam a cor, o desenho e o lugar de cada botão: se a tela mudar, muda a voz também.
 
 ## Antes de gravar cada curso
 
