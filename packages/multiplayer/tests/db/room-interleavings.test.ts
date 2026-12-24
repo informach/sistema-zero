@@ -84,6 +84,8 @@ interface World {
   /** Reserva real → operação que a emitiu. */
   reservationOps: Map<string, string>
   reservationIds: Map<string, string>
+  /** As operações puladas (sala que não nasceu nesta ordem), para o relatório de falha. */
+  skips: { op: string; room: string; roomType: string; known: string[]; hasNow: boolean }[]
 }
 
 function world(rig: MultiplayerRig): World {
@@ -102,6 +104,7 @@ function world(rig: MultiplayerRig): World {
     roomKeys: new Map(),
     reservationOps: new Map(),
     reservationIds: new Map(),
+    skips: [],
   } as Omit<World, 'rooms' | 'stores'> & Partial<Pick<World, 'rooms' | 'stores'>>
   const clock = () => new Date(w.base + w.now)
   w.rooms = new RoomService({
@@ -120,7 +123,20 @@ function world(rig: MultiplayerRig): World {
 
 async function execute(w: World, op: Op): Promise<Outcome> {
   if (op.kind === 'advance') return 'ok'
-  if (op.kind !== 'create' && !w.roomIds.has(op.room)) return 'skipped'
+  if (op.kind !== 'create') {
+    const known = w.roomIds.get(op.room)
+    if (known === undefined) {
+      // Diagnóstico: a falha diz o que a operação viu na hora de pular.
+      w.skips.push({
+        op: op.id,
+        room: op.room,
+        roomType: typeof op.room,
+        known: [...w.roomIds.keys()],
+        hasNow: w.roomIds.has(op.room),
+      })
+      return 'skipped'
+    }
+  }
   try {
     switch (op.kind) {
       case 'create': {
@@ -352,6 +368,7 @@ async function runScenario(rig: MultiplayerRig, index: number, tally: Interleavi
           `fase ${phaseIndex} (${phase.map((op) => JSON.stringify(op)).join(' | ')}) não bate com o oráculo.\n` +
             `desfechos reais: ${JSON.stringify(observed)}\n` +
             `salas conhecidas do mundo: ${JSON.stringify([...w.roomIds.keys()])}; antes da fase: ${JSON.stringify(knownBefore)}\n` +
+            `puladas: ${JSON.stringify(w.skips)}\n` +
             `desfechos do oráculo (1ª ordem): ${JSON.stringify(first.outcomes)}\n` +
             `estado real: ${canonical(actual)}\n` +
             `estado do oráculo (1ª ordem): ${canonical(normalized(first.state))}`,
