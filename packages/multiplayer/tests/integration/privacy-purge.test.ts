@@ -127,8 +127,8 @@ async function purgeRaceFixture(shared?: Awaited<ReturnType<typeof setup>>) {
   // Uma sala de outra pessoa em que o adulto já tem lugar (a sala segue sem ele).
   const other = await f.openRoom(friend)
   await f.roomsService.reserveSeat(adult, { roomId: other.roomId, generation: other.generation })
-  // Uma sala do adulto já aberta, antes da corrida.
-  await f.openRoom(adult)
+  // Nenhuma sala do adulto antes da corrida: uma pessoa hospeda uma sala por vez, e a criação da
+  // corrida precisa poder vencer a exclusão.
   return {
     ...f,
     adult,
