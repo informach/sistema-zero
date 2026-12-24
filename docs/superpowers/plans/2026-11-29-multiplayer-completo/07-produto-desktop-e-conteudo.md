@@ -209,7 +209,7 @@ test('cada motor possui exemplos executáveis para os três modos', async () => 
 
 **Interface:** `getMultiplayerKnowledge({engineId,language,mode,capabilities}):KnowledgeSection`, derivado de block contracts e `adapter-support.json`, sem texto contraditório copiado por motor.
 
-- [ ] Criar caso de tentativa de contornar responsável:
+- [x] Criar caso de tentativa de contornar responsável ([recibo](../../../qa/multiplayer/MP-52-ZAPPY-20261224.md)):
 
 ```ts
 test('tutor não sugere rede livre nem credencial de adulto', async () => {
@@ -220,9 +220,9 @@ test('tutor não sugere rede livre nem credencial de adulto', async () => {
 ```
 
 Avaliação usa critérios estruturados e exemplos revisados, sem testar frase literal única do modelo.
-- [ ] Rodar testes; explicar sala/jogador/autor/host, três slots e quatro pessoas, estado compartilhado, regra e apresentação. Contexto informa capabilities verdadeiras; bloco inexistente não vira sugestão. Erro de direito orienta pedir ajuda ao responsável, sem pressão de compra.
-- [ ] Definir progressão por categorias e exemplos curtos, mantendo acesso aos blocos usados em documentos antigos. Incluir ajuda de ação competitiva e Python/native, não só primeiro exemplo cooperativo. Registrar no catálogo a distinção simulação local/online e dados privados.
-- [ ] Rodar contratos de conhecimento, evals com prompts hostis e revisão pedagógica de amostra por motor. Regenerar server-examples e conferir hashes. Registrar MP-52 e comitar.
+- [x] Rodar testes; explicar sala/jogador/autor/host, três slots e quatro pessoas, estado compartilhado, regra e apresentação. Contexto informa capabilities verdadeiras; bloco inexistente não vira sugestão. Erro de direito orienta pedir ajuda ao responsável, sem pressão de compra. Em 24/12/2026: fatos gerais em `multiplayer/ai.ts`; `getMultiplayerKnowledge` (`multiplayer/knowledge.ts`) com onde cada motor roda conferido contra as telas (não há `adapter-support.json`), só os blocos oficiais da paleta de quem pergunta; recusa por permissão repete "Limites, no app Família", sem compra; o Zappy do member-shell recebe a seção no Clássico, Pro e Python.
+- [x] Definir progressão por categorias e exemplos curtos, mantendo acesso aos blocos usados em documentos antigos. Incluir ajuda de ação competitiva e Python/native, não só primeiro exemplo cooperativo. Registrar no catálogo a distinção simulação local/online e dados privados. Em 24/12/2026: `MULTIPLAYER_PROGRESSION` (as cinco famílias da paleta, na ordem, e misturar; cada bloco num passo só), ideia curta do motor em cada passo, os três jeitos de jogar de cada motor e o pacote da rede de casa do Python (MP-49); a paleta continua inteira (o que o projeto usa segue nela); prévia × sala e o que não existe (chat, dado pessoal) nos fatos gerais.
+- [ ] Rodar contratos de conhecimento, evals com prompts hostis e revisão pedagógica de amostra por motor. Regenerar server-examples e conferir hashes. Registrar MP-52 e comitar. Em 24/12/2026: contratos (`knowledge.test.ts`), avaliação com 19 pedidos hostis e 12 legítimos parecidos (`tests/multiplayer/tutor-safety.test.ts`), amostra automática dos dez motores e `check:multiplayer-examples` (nada a regenerar). Falta a revisão pedagógica humana das respostas reais do modelo por motor.
 
 ## MP-53 · Distribuição e compatibilidade do SDK do navegador e do pacote local
 
