@@ -244,6 +244,7 @@ export class MultiplayerMetrics {
       this.roomCreateMs,
       this.tickStepMs,
       this.ackLatencyMs,
+      this.noticeCloseMs,
       this.reconnectMs,
       this.refusals,
       this.capacityAlerts,

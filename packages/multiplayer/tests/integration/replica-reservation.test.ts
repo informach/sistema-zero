@@ -416,7 +416,7 @@ describe.skipIf(!enabled)('MP-17: reserva em duas réplicas, com queda entre cad
     const refused = await fifth.seat(gatewayB, room.roomId, room.generation + 1)
     expect(refused.body.error?.code).toBe('PLAYER_LIMIT')
     expect(await held(room.roomId)).toEqual({ slots: 1, leases: 1, seats: 4 })
-    for (const player of players) await player.room?.leave(true)
+    // Quem abriu encerra com todos dentro (saindo antes, a vez de anfitrião passaria a outro).
     await close(host, room.roomId, room.generation + 1)
     expect(await authorSlots()).toBe(0)
   }, 240_000)

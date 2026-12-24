@@ -22,13 +22,15 @@ import {
 } from '../helpers/rooms-app'
 
 /**
- * MP-23: o prefixo durável. O movimento vai à tela na hora e desce ao diário a cada segundo; com o
- * armazenamento privado fora do ar, a sala anda no máximo 5 s além do que é durável e para (nada
- * que não possa ser retomado vai à tela). Voltou o armazenamento, a sala volta a andar; 60 s sem
- * durabilidade, a sala acaba com motivo e devolve slot e vaga.
+ * MP-23: o prefixo durável. O tick sem nada que precise do diário (o mundo andando sozinho, sem
+ * entrada, ação nem efeito) vai à tela na hora e desce ao diário a cada segundo; com o armazenamento
+ * privado fora do ar, a sala anda no máximo 5 s além do que é durável e para (nada que não possa ser
+ * retomado vai à tela). Voltou o armazenamento, a sala volta a andar; 60 s sem durabilidade, a sala
+ * acaba com motivo e devolve slot e vaga. (O tick com entrada de controle tem o resultado da entrada
+ * e espera o diário como a ação: com o armazenamento fora, ele não sai.)
  *
  * As regras são a corrida 2D sem a troca periódica das fichas privadas: sem esse efeito a cada
- * segundo, o tick de movimento não espera o diário, e o que segura a sala é o limite de 5 s.
+ * segundo, o tick sem entrada não espera o diário, e o que segura a sala é o limite de 5 s.
  */
 const movementRace = {
   ...race2d,
@@ -74,9 +76,13 @@ async function playing() {
       values: [seq % 40 < 20 ? 1 : -1, 0],
     })
   }, 50)
-  cleanups.push(async () => clearInterval(moving))
+  const stopMoving = () => clearInterval(moving)
+  cleanups.push(async () => stopMoving())
   const ticks = () => Math.max(0, ...host.snapshots.map((s) => s.publicState.tick))
   await until(() => ticks() > 60, 'andando')
+  // Daqui em diante ninguém mexe: o mundo anda sozinho, sem nada que espere o diário.
+  stopMoving()
+  await Bun.sleep(1_500)
   return { harness, blobs, roomId, players, ticks }
 }
 

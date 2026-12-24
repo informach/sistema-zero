@@ -364,6 +364,9 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   Checkpoint a cada 5 s e em cada troca de fase (início, pausa, volta, recomeço); o de troca de
   fase é obrigatório: falhou, fica pendente e nenhum quadro passa na frente dele. O ponto que vem
   de regra automática (chegada, contato) também é efeito do kernel: espera o diário como a ação.
+  ⚠️ A entrada de controle aceita também devolve resultado (`outcomes`, sem `operationId`): o tick
+  com entrada espera o diário. Só o tick sem nada (o mundo andando sozinho) vai antes, e é esse que
+  o prefixo de 5 s segura (`tests/integration/durable-prefix.test.ts`).
 - **A vez em tempo real não para na queda (MP-23).** Os lotes e checkpoints guardam `created_at`
   no relógio do serviço; a retomada mede o tempo fora do ar a partir do ponto durável mais novo
   (`JournalRows.durableAt`) e, antes de reabrir, anda a rodada de turnos com quadros vazios no

@@ -430,6 +430,10 @@ dbTest(
     const ticks = () => Math.max(0, ...host.snapshots.map((s) => s.publicState.tick))
     try {
       await until(() => ticks() > 60, 'andando')
+      // Daqui em diante ninguém mexe: o tick com entrada espera o diário como a ação; o que anda
+      // sem durabilidade é o mundo sozinho, e esse para no prefixo de 5 s.
+      clearInterval(moving)
+      await Bun.sleep(1_500)
       const atFailure = ticks()
       flaky.blobs!.down = true
       await Bun.sleep(10_000)
