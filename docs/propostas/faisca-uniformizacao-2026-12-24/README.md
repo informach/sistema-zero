@@ -1,7 +1,7 @@
 # Faísca (5–6 anos): tudo no mesmo padrão
 
 Proposta visual de 24/12/2026, aguardando avaliação. Nada mudou no app.
-Canvas: https://claude.ai/artifact/3F4CDBMWSVBqWLsPH3jEkz (221 telas, 12 páginas).
+Canvas: https://claude.ai/artifact/3F4CDBMWSVBqWLsPH3jEkz (233 telas, 12 páginas).
 
 ## O que ela propõe
 
