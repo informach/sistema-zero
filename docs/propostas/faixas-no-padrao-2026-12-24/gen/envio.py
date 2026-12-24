@@ -1,5 +1,5 @@
 """Envio dos canvases. A conversa guarda os resultados das ferramentas; daqui saem os ids das artes e a lista do que falta.
-   python gen/envio.py ids                 lê a conversa e grava gen/blobs/<faixa>.json (nome da arte -> id e sha256; arte que mudou pede envio de novo)
+   python gen/envio.py ids [faixa]                 lê a conversa e grava gen/blobs/<faixa>.json (nome da arte -> id e sha256; arte que mudou pede envio de novo)
    python gen/envio.py artes <faixa>       lotes de até 25 artes que ainda não têm id
    python gen/envio.py telas <faixa>       troca os nomes pelos ids e lista, em lotes, o que mudou desde o último list_files
    Os endereços ficam em gen/canvases.json: { "explorador": "<slug>", ..., "design-system": "<slug>" }
@@ -53,6 +53,7 @@ if cmd == 'ids':
                 for n in por.get(a.get('source_sha256'), []) + por.get(a.get('sha256'), []): ach[f][n] = {'id': a['opaque_id'], 'sha': sha(ARTES[n])}
     os.makedirs(AQUI + '/blobs', exist_ok=True)
     for f, m in ach.items():
+        if sys.argv[2:] and f not in sys.argv[2:]: continue  # várias faixas enviam ao mesmo tempo
         json.dump(dict(sorted(m.items())), open(f'{AQUI}/blobs/{f}.json', 'w', encoding='utf8', newline='\n'), indent=0); tem = ids(f); print(f, len(tem), 'artes, faltam', len([n for n in usadas(f) if n not in tem]))
 elif cmd == 'artes':
     f = sys.argv[2]; tem = ids(f); fal = [n for n in usadas(f) if n not in tem]
