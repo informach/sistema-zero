@@ -88,10 +88,11 @@ function ResumeAccountLesson({
     rereading.current?.abort()
     const controller = new AbortController()
     rereading.current = controller
+    // Uma página nova que chegue durante a leitura é mais recente que ela, e vence.
+    const entrada = source.current
     try {
       const current = await lerAula({ id, courseSlug }, viewerId, controller.signal)
-      if (!controller.signal.aborted)
-        setResult({ status: 'ready', source: source.current, current })
+      if (!controller.signal.aborted) setResult({ status: 'ready', source: entrada, current })
       return true
     } catch {
       // Trocada por uma releitura mais nova (ou a aula fechou): não há o que recuperar.

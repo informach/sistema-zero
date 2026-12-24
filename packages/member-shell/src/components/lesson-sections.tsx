@@ -524,6 +524,11 @@ function LessonSectionsContent({
     ),
   )
   const section = sections[index]
+  // As trocas imediatas: a parte na tela, a última que o servidor confirmou e a que falta mandar.
+  const parteNaTela = useRef(selected)
+  const parteConfirmada = useRef(selected)
+  const trocaPendente = useRef<string | null>(null)
+  const enviandoTrocas = useRef<Promise<void> | null>(null)
   useEffect(() => {
     const hash = window.location.hash
     if (!hash.startsWith('#section=') || linkedSection.current === hash) return
@@ -533,8 +538,12 @@ function LessonSectionsContent({
       sections.some((s) => s.id === target) &&
       ((preview && !rehearsal) ||
         !state?.sections.some((s) => s.id === target && s.status === 'locked'))
-    )
+    ) {
+      // Uma troca recusada depois disto volta para cá, e não para a parte da abertura.
+      parteNaTela.current = target
+      parteConfirmada.current = target
       setSelected(target)
+    }
   }, [sections, state, preview, rehearsal])
   const [visited, setVisited] = useState<Set<string>>(
     () =>
@@ -602,11 +611,6 @@ function LessonSectionsContent({
   const lastNavigation = useRef<{ sectionId: string; blockId?: string } | null>(null)
   // Só a troca que espera a conta trava os botões (e diz o que está guardando).
   const [navigating, setNavigating] = useState<'jogo' | 'trabalho' | null>(null)
-  // As trocas imediatas: a parte na tela, a última que o servidor confirmou e a que falta mandar.
-  const parteNaTela = useRef(selected)
-  const parteConfirmada = useRef(selected)
-  const trocaPendente = useRef<string | null>(null)
-  const enviandoTrocas = useRef<Promise<void> | null>(null)
   // ⚠️ ANTES do return antecipado abaixo: hook chamado depois de um `return` roda
   // condicionalmente e desalinha a ordem dos hooks entre renders.
   const { container, width: contentWidth, handleWidth } = useLessonContentWidth(section?.id)
@@ -669,6 +673,7 @@ function LessonSectionsContent({
         { 'x-sz-viewer': player?.viewerId ?? '' },
         { keepalive: true },
       ).catch(() => {})
+    trocaPendente.current = null
     parteNaTela.current = proxima.id
     parteConfirmada.current = proxima.id
     setSelected(proxima.id)
@@ -980,7 +985,9 @@ function LessonSectionsContent({
         })
         parteConfirmada.current = sectionId
       } catch (e) {
-        if (trocaPendente.current || parteNaTela.current !== sectionId) continue
+        // Com uma ida esperando a conta (`navigationBusy`), quem decide é ela, que é mais nova.
+        if (trocaPendente.current || navigationBusy.current || parteNaTela.current !== sectionId)
+          continue
         const anterior = sections.find((s) => s.id === parteConfirmada.current)
         if (anterior) mostrarParte(anterior)
         avisarErroDaTroca(e)
@@ -1027,6 +1034,11 @@ function LessonSectionsContent({
       parteConfirmada.current = next.id
       mostrarParte(next, blockId)
     } catch (e) {
+      // A troca de antes foi recusada durante a espera: a tela não fica numa parte sem registro.
+      if (parteNaTela.current !== parteConfirmada.current) {
+        const anterior = sections.find((s) => s.id === parteConfirmada.current)
+        if (anterior) mostrarParte(anterior)
+      }
       avisarErroDaTroca(e)
     } finally {
       navigationBusy.current = false

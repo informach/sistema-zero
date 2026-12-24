@@ -1,7 +1,10 @@
 'use client'
 
 import { useModalA11y } from '@sistemazero/ui/use-modal-a11y'
+import { useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
+import { useReportLessonGameOpen } from '../lib/lesson-game-open'
+import { registerLessonMedia, requestLessonMediaFocus } from '../lib/lesson-media-focus'
 import { LocalGamePlayer } from './creator/public-player'
 import type { LessonGame } from './lesson-player-context'
 
@@ -12,6 +15,15 @@ import type { LessonGame } from './lesson-player-context'
  */
 export function LessonGameDialog({ game, onClose }: { game: LessonGame; onClose: () => void }) {
   const dialog = useModalA11y<HTMLDivElement>({ open: true, onClose })
+  // Um som por vez: cala o jogo do editor, o vídeo da parte e a fala do Zappy.
+  useReportLessonGameOpen()
+  const som = useRef(Symbol('jogo-da-festa'))
+  useEffect(() => {
+    const dono = som.current
+    const soltar = registerLessonMedia(dono, () => {})
+    void requestLessonMediaFocus(dono)
+    return soltar
+  }, [])
   return createPortal(
     <div
       ref={dialog}

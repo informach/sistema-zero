@@ -21,11 +21,7 @@
     }
   ],
   "sequentialLock": true,
-  "studioUnlockBlocks": [
-    "sz_cv_andar",
-    "sz_cv_pular",
-    "sz_frame_cv_comecar"
-  ],
+  "studioUnlockBlocks": ["sz_cv_andar", "sz_cv_pular", "sz_frame_cv_comecar"],
   "cover": "../capas/oi-gato/capa-do-curso.jpg",
   "coverSha256": "6665f79d8cc2041ff9bab14bfab5ed22ae17b432f22afc72ab257da9a7680076",
   "materials": {

@@ -456,9 +456,10 @@ function PublicPlayerForProject({
   // Sem os controles o palco pode girar para usar o lado comprido do aparelho.
   // Com eles não: o console em pé já preenche a tela, e girar deitaria o direcional.
   padDesejadoRef.current = gamepadVisible ? 'off' : (controls.ownPadMode ?? 'off')
-  // Na festa o cabeçalho fica fora do palco (ver embaixo), então ele não gira.
+  // Na festa o cabeçalho fica fora do palco (ver embaixo), e a Cena Viva já cabe em pé: não giram.
   const rotated =
     !local &&
+    !semTeclas &&
     !gamepadVisible &&
     shouldRotateStage({
       viewportW: viewport.w,

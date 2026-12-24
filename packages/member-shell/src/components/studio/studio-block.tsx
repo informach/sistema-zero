@@ -11,6 +11,7 @@ import {
   STUDIO_UNRELEASED_EXTENSION_REFUSAL,
   studioProjectUsesUnreleasedExtension,
 } from '@sistemazero/core/studio/unreleased-extensions'
+import { useLessonGameOpen } from '../../lib/lesson-game-open'
 import { createProToolchainPreparer, proRuntimeProjectInput } from '../../lib/pro-toolchain'
 import { sessionFetch as fetch } from '../../lib/session-fetch'
 import { showcaseErrorMessage } from '../../lib/showcase-failure'
@@ -669,6 +670,7 @@ function LessonStudioBlockView({
   )
   // "Ver meu jogo" na festa do fim da aula: a tela pede o projeto de agora a este editor.
   const registerLessonGame = player?.registerLessonGame
+  const jogoDaFestaAberto = useLessonGameOpen()
   const lessonGame = useRef<LessonGameSource>({ read: () => null })
   lessonGame.current = {
     read: () => {
@@ -684,8 +686,12 @@ function LessonStudioBlockView({
       return proRuntime
         ? {
             project,
-            proBuild: async (pro, signal) =>
-              (await proRuntime.build({ project: pro as Project, signal })).artifact,
+            // O retrato de agora é o próprio jogo que o diálogo abre.
+            proBuild: async (_jogo, signal) => {
+              const { artifact } = await proRuntime.build({ project, signal })
+              if (!artifact) throw new Error('A compilação não devolveu o jogo.')
+              return artifact
+            },
           }
         : null
     },
@@ -1614,6 +1620,7 @@ function LessonStudioBlockView({
               arquiteto: creatorBandArquitetoMais(player?.creatorBand),
             }}
             proRuntime={proRuntime}
+            projectMuted={jogoDaFestaAberto || undefined}
             runtimeEnvironment={lessonRuntime.environment}
             share={share}
             // O gravador das falas da Cena Viva: só com a chave dos pais (o Kids decide no servidor).

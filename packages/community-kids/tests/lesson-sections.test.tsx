@@ -829,6 +829,62 @@ describe('aula por seções', () => {
     expect(reler).toHaveBeenCalledTimes(1)
   })
 
+  test('recusada depois de abrir por um link da parte: volta para a parte do link', async () => {
+    const { pedidos, liberadas } = trocaLenta()
+    window.location.hash = '#section=second'
+    try {
+      render(
+        <LessonPlayerProvider value={player}>
+          <LessonSections lesson={liberadas} renderBlocks={() => null} />
+        </LessonPlayerProvider>,
+      )
+      expect(screen.getByRole('heading', { name: /Observar/ })).toBeTruthy()
+      fireEvent.click(screen.getByRole('button', { name: 'Próxima parte' }))
+      await act(async () =>
+        pedidos[0]?.responder(
+          Response.json({ error: { code: 'SECTION_LOCKED', message: 'x' } }, { status: 409 }),
+        ),
+      )
+      expect(screen.getByRole('heading', { name: /Observar/ })).toBeTruthy()
+    } finally {
+      window.location.hash = ''
+    }
+  })
+
+  test('recusada enquanto a parte seguinte guarda o jogo: volta para a última registrada', async () => {
+    const { pedidos, liberadas } = trocaLenta()
+    const recusar = () =>
+      Response.json({ error: { code: 'SECTION_LOCKED', message: 'x' } }, { status: 409 })
+    const comEnvioEmDia: LessonDetailView = {
+      ...liberadas,
+      sections: liberadas.sections?.map((s) =>
+        s.id === 'second'
+          ? {
+              ...s,
+              workspaceBlockId: 'project',
+              completion: { version: 1, blockIds: [], submissionUpToDate: true },
+            }
+          : s,
+      ),
+    }
+    const lessonDrafts = {
+      ...createLessonDraftCoordinator({} as LessonDraftCloud),
+    } as unknown as LessonDraftCloud
+    render(
+      <LessonPlayerProvider value={{ ...player, lessonDrafts }}>
+        <LessonSections lesson={comEnvioEmDia} renderBlocks={() => null} />
+      </LessonPlayerProvider>,
+    )
+    fireEvent.click(screen.getByRole('button', { name: 'Próxima parte' }))
+    await waitFor(() => expect(pedidos).toHaveLength(1))
+    fireEvent.click(screen.getByRole('button', { name: 'Próxima parte' }))
+    await act(async () => pedidos[0]?.responder(recusar()))
+    await waitFor(() => expect(pedidos).toHaveLength(2))
+    await act(async () => pedidos[1]?.responder(recusar()))
+    expect(screen.getByRole('heading', { name: /Preparar/ })).toBeTruthy()
+    expect(screen.getByRole('alert').textContent).toContain('confira o que falta nesta parte')
+  })
+
   test('sem envio em dia, o editor continua editável enquanto o rascunho sobe', async () => {
     const { pedidos, liberadas } = trocaLenta()
     let salvou = 0

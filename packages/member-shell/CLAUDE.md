@@ -19,6 +19,10 @@ rede: 616 a 689 ms antes (2,1 s com o rascunho subindo) e cerca de 0,1 s depois.
   `LessonGameDialog` (`LocalGamePlayer`, o palco da página de jogar sem busca, autor nem link). Projeto com
   material regional não abre fora do editor: o botão não aparece. O console de botões não vem sozinho num
   jogo da Cena Viva, também em `/jogar`: ela não lê tecla.
+- **Um som por vez**: com o jogo da festa aberto, o editor de baixo fica mudo (`lib/lesson-game-open.ts`) e o
+  vídeo e a fala param (`lesson-media-focus`).
+- **Quem troca `selected` fora do `navigate` atualiza `parteNaTela` e `parteConfirmada`** (o link `#section=`,
+  a sala ao vivo): são elas que dizem para onde a tela volta numa recusa.
 
 ## A regra comum dos jogos hospedados do Mural (MP-26, 24/12/2026)
 
