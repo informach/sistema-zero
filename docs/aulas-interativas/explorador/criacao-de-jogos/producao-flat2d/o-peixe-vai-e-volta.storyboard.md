@@ -30,29 +30,27 @@ Duração estimada: 46 s (pela fala) · Elenco: Helena, Zappy, Dedé criança, D
 
 ## Clipe criacao-de-jogos-explorador-a03-p02 · O bloco que repete
 
-Duração estimada: 47 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
+Duração estimada: 42 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Este é o nosso peixe, e a mesa está vazia.” | detalhe | O peixe na lagoa e a mesa vazia. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 2 | “Eu abro Cena Viva.” | detalhe | A mão toca na linha amarela Cena Viva, na coluna da esquerda. As gavetas coloridas aparecem embaixo dela. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 3 | “Pego o Começar: quando eu aperto Rodar, o programa dele começa.” | detalhe | A mão abre a gaveta amarela, Quando, e toca no bloco Começar. O bloco aparece na mesa, com o peixe dentro. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 4 | “Agora, o Repetir.” | detalhe | A mão abre a gaveta laranja, Repetir e decidir, e toca no bloco Repetir. Ele encaixa embaixo do programa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 5 | “Olha o espaço vazio: o que fica aqui dentro acontece de novo.” | detalhe | O espaço de dentro do Repetir pulsa. Depois, o número 2 ganha um contorno. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 6 | “Eu toco no Andar, e ele entra sozinho.” | detalhe | A mão abre a gaveta azul, Mover, e toca no bloco Andar. Ele entra no espaço de dentro do Repetir. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 7 | “Anda uma casa, e repete duas vezes. Quantas casas o peixe vai andar?” | conjunto | O peixe parado, com as casas da frente à vista. **Pausa de 3 s.** | Helena `escuta` | tudo | dar tempo de pensar |
-| 8 | “Uma… duas!” | próximo | A mão toca em Rodar. O peixe anda uma casa por volta, e cada volta acende o Andar. | só a voz da Helena | Estúdio | mostrar o resultado no palco |
-| 9 | “Agora é a sua vez!” | detalhe | A mesa volta a ficar vazia. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 10 | “Toque em Cena Viva para abrir as gavetas.” | detalhe | A mão toca na linha amarela Cena Viva, na coluna da esquerda. As gavetas coloridas aparecem embaixo dela. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 11 | “Na gaveta amarela, toque no Começar.” | detalhe | A mão abre a gaveta amarela, Quando, e toca no bloco Começar. Ele aparece na mesa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 12 | “Na gaveta laranja, toque no Repetir.” | detalhe | A mão abre a gaveta laranja, Repetir e decidir, e toca no bloco Repetir. Ele encaixa embaixo do programa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 13 | “Na gaveta azul, toque no Andar.” | detalhe | A mão abre a gaveta azul, Mover, e toca no bloco Andar. Ele entra no Repetir. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 14 | “Aperte Rodar e conte.” | detalhe | A mão toca em Rodar, o botão verde em cima do palco. O peixe anda duas casas. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 15 | “Toque em Verificar projeto.” | próximo | A câmera acompanha a mão até Verificar projeto, à direita na faixa Objetivos do projeto, embaixo do editor. A mão toca o botão. | só a voz da Helena | Estúdio | como terminar a parte |
+| 2 | “Pego o Começar: quando eu aperto Rodar, o programa dele começa.” | detalhe | A mão abre a gaveta amarela, Quando, e toca no bloco Começar. O bloco aparece na mesa, com o peixe dentro. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 3 | “Agora, o Repetir.” | detalhe | A mão abre a gaveta laranja, Repetir e decidir, e toca no bloco Repetir. Ele encaixa embaixo do programa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 4 | “Olha o espaço vazio: o que fica aqui dentro acontece de novo.” | detalhe | O espaço de dentro do Repetir pulsa. Depois, o número 2 ganha um contorno. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 5 | “Eu toco no Andar, e ele entra sozinho.” | detalhe | A mão abre a gaveta azul, Mover, e toca no bloco Andar. Ele entra no espaço de dentro do Repetir. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 6 | “Anda uma casa, e repete duas vezes. Quantas casas o peixe vai andar?” | conjunto | O peixe parado, com as casas da frente à vista. **Pausa de 3 s.** | Helena `escuta` | tudo | dar tempo de pensar |
+| 7 | “Uma… duas!” | próximo | A mão toca em Rodar. O peixe anda uma casa por volta, e cada volta acende o Andar. | só a voz da Helena | Estúdio | mostrar o resultado no palco |
+| 8 | “Agora é a sua vez!” | detalhe | A mesa volta a ficar vazia. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 9 | “Na gaveta amarela, toque no Começar.” | detalhe | A mão abre a gaveta amarela, Quando, e toca no bloco Começar. Ele aparece na mesa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 10 | “Na gaveta laranja, toque no Repetir.” | detalhe | A mão abre a gaveta laranja, Repetir e decidir, e toca no bloco Repetir. Ele encaixa embaixo do programa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 11 | “Na gaveta azul, toque no Andar.” | detalhe | A mão abre a gaveta azul, Mover, e toca no bloco Andar. Ele entra no Repetir. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 12 | “Aperte Rodar e conte.” | detalhe | A mão toca em Rodar, o botão verde em cima do palco. O peixe anda duas casas. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 13 | “Toque em Verificar projeto.” | próximo | A câmera acompanha a mão até Verificar projeto, à direita na faixa Objetivos do projeto, embaixo do editor. A mão toca o botão. | só a voz da Helena | Estúdio | como terminar a parte |
 
 **Termina em:** o resultado no palco e Verificar projeto em destaque, à direita na faixa Objetivos do projeto.
 
-**Acervo usado:** `palco-lagoa`, `entrada-cena-viva`, `gaveta-quando`, `gaveta-repetir`, `bloco-repetir`, `gaveta-mover`, `peixe`, `mesa`, `botao-rodar`, `botao-verificar`, `mao-crianca`.
+**Acervo usado:** `palco-lagoa`, `gaveta-quando`, `gaveta-repetir`, `bloco-repetir`, `gaveta-mover`, `peixe`, `mesa`, `botao-rodar`, `botao-verificar`, `mao-crianca`.
 
 ## Clipe criacao-de-jogos-explorador-a03-p03 · Vai e volta
 
@@ -81,7 +79,7 @@ Duração estimada: 48 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 
 ## Clipe criacao-de-jogos-explorador-a03-p04 · A virada
 
-Duração estimada: 48 s (pela fala) · Elenco: Helena, Dedé criança · Cenário: `estudio-cena-viva`
+Duração estimada: 43 s (pela fala) · Elenco: Helena, Dedé criança · Cenário: `estudio-cena-viva`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -89,24 +87,22 @@ Duração estimada: 48 s (pela fala) · Elenco: Helena, Dedé criança · Cenár
 | 2 | “O nosso peixe já vai e volta.” | detalhe | O Estúdio entra com o programa pronto. O peixe vai e volta. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
 | 3 | “Repare na volta. O que está engraçado?” | conjunto | O peixe volta de costas, em câmera lenta, e para no meio. **Pausa de 3 s.** | Helena `escuta` | tudo | dar tempo de pensar |
 | 4 | “Ele está nadando de ré!” | conjunto | O Dedé, ao lado do palco, anda para trás imitando o peixe. | Dedé criança fala | cenário | reação de criança |
-| 5 | “Eu abro as gavetas.” | detalhe | A mão toca na linha amarela Cena Viva, na coluna da esquerda. As gavetas coloridas aparecem embaixo dela. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 6 | “Na roxa está o Virar: ele olha para o outro lado.” | detalhe | A mão abre a gaveta roxa, Jeito, e toca no bloco Virar. O bloco encaixa embaixo do Repetir, do lado de fora. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 7 | “Eu levo o Virar para dentro, embaixo do primeiro Andar.” | detalhe | A mão leva o Virar para entre os dois Andar. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 8 | “E ponho outro Virar no fim, para ele começar a volta seguinte do lado certo.” | detalhe | A mão pega mais um Virar e solta embaixo do segundo Andar, dentro do Repetir. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 9 | “Vai, vira, volta, vira!” | próximo | A mão toca em Rodar. O peixe vira em cada ponta. Cada bloco acende na sua vez. | só a voz da Helena | Estúdio | mostrar o resultado no palco |
-| 10 | “Agora é a sua vez!” | detalhe | Os dois Virar somem. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 11 | “Toque em Cena Viva para abrir as gavetas.” | detalhe | A mão toca na linha amarela Cena Viva, na coluna da esquerda. As gavetas coloridas aparecem embaixo dela. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 12 | “Na gaveta roxa, toque no Virar.” | detalhe | A mão abre a gaveta roxa, Jeito, e toca no bloco Virar. Ele fica do lado de fora do Repetir. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 13 | “Leve o bloco para baixo do primeiro Andar.” | detalhe | A mão solta o Virar entre os dois Andar. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 14 | “Ponha outro Virar embaixo do segundo Andar.” | detalhe | A mão pega outro Virar na gaveta e solta no fim do Repetir, do lado de dentro. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 15 | “Aperte Rodar.” | detalhe | A mão toca em Rodar, o botão verde em cima do palco. O peixe vira nas duas pontas. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 16 | “Toque em Verificar projeto.” | próximo | A câmera acompanha a mão até Verificar projeto, à direita na faixa Objetivos do projeto, embaixo do editor. A mão toca o botão. | só a voz da Helena | Estúdio | como terminar a parte |
+| 5 | “Na roxa está o Virar: ele olha para o outro lado.” | detalhe | A mão abre a gaveta roxa, Jeito, e toca no bloco Virar. O bloco encaixa embaixo do Repetir, do lado de fora. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 6 | “Eu levo o Virar para dentro, embaixo do primeiro Andar.” | detalhe | A mão leva o Virar para entre os dois Andar. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 7 | “E ponho outro Virar no fim, para ele começar a volta seguinte do lado certo.” | detalhe | A mão pega mais um Virar e solta embaixo do segundo Andar, dentro do Repetir. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 8 | “Vai, vira, volta, vira!” | próximo | A mão toca em Rodar. O peixe vira em cada ponta. Cada bloco acende na sua vez. | só a voz da Helena | Estúdio | mostrar o resultado no palco |
+| 9 | “Agora é a sua vez!” | detalhe | Os dois Virar somem. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 10 | “Na gaveta roxa, toque no Virar.” | detalhe | A mão abre a gaveta roxa, Jeito, e toca no bloco Virar. Ele fica do lado de fora do Repetir. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 11 | “Leve o bloco para baixo do primeiro Andar.” | detalhe | A mão solta o Virar entre os dois Andar. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 12 | “Ponha outro Virar embaixo do segundo Andar.” | detalhe | A mão pega outro Virar na gaveta e solta no fim do Repetir, do lado de dentro. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 13 | “Aperte Rodar.” | detalhe | A mão toca em Rodar, o botão verde em cima do palco. O peixe vira nas duas pontas. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 14 | “Toque em Verificar projeto.” | próximo | A câmera acompanha a mão até Verificar projeto, à direita na faixa Objetivos do projeto, embaixo do editor. A mão toca o botão. | só a voz da Helena | Estúdio | como terminar a parte |
 
 **Voz do Dedé:** “Ele está nadando de ré!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Termina em:** o resultado no palco e Verificar projeto em destaque, à direita na faixa Objetivos do projeto.
 
-**Acervo usado:** `palco-lagoa`, `entrada-cena-viva`, `gaveta-jeito`, `bloco-repetir`, `bloco-virar`, `peixe`, `mesa`, `botao-rodar`, `botao-verificar`, `mao-crianca`.
+**Acervo usado:** `palco-lagoa`, `gaveta-jeito`, `bloco-repetir`, `bloco-virar`, `peixe`, `mesa`, `botao-rodar`, `botao-verificar`, `mao-crianca`.
 
 ## Clipe criacao-de-jogos-explorador-a03-p05 · A música do final
 

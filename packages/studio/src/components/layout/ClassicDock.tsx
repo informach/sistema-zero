@@ -18,9 +18,8 @@ import {
 } from '../../studio/multiplayer-lab'
 import { useStudioTutor } from '../../studio/tutor'
 import { ConsolePanel } from '../console/ConsolePanel'
+import { type ClassicDockOpenTab as OpenTab, useClassicDockTabs } from './classicDockTabs'
 import { SectionErrorFallback } from './ErrorViews'
-
-type OpenTab = Exclude<ClassicDockTab, 'closed'>
 
 // As abas Investigar, Desempenho e Meus testes só baixam os painéis quando a criança abre uma delas (o pacote
 // de abertura do modo Blocos tem teto). Os painéis cuidam de si: a moldura de erro e o "fechar a
@@ -55,7 +54,7 @@ export function ClassicDock({
 }: {
   variant?: 'drawer' | 'tab'
   onRevealBlock?: () => void
-}): JSX.Element {
+}): JSX.Element | null {
   const t = useT()
   const config = useStudioConfig()
   const tutor = useStudioTutor()
@@ -69,9 +68,6 @@ export function ClassicDock({
   // Multiplayer na escola: a mesma aba, como "Jogar com a turma" (Estúdio da aula do tablet).
   const multiplayerSchool = useStudioMultiplayerSchool() && multiplayerChild
   const playTogetherKey = multiplayerSchool ? 'pro.dock.playWithClass' : 'pro.dock.playTogether'
-  const multiplayerInstalled = useProjectStore((s) =>
-    Boolean(s.project?.installedExtensions?.some((extension) => extension.id === 'multiplayer')),
-  )
   const selected = useUIStore((s) => s.classicDock)
   const setSelected = useUIStore((s) => s.setClassicDock)
   // Arquiteto (proposta visual de 11/12/2026, prancha F1): os casos de teste ficam à vista junto do
@@ -117,21 +113,7 @@ export function ClassicDock({
     })),
   )
   const subject = python ? 'program' : 'game'
-  // Investigar, Desempenho e Meus testes (proposta aprovada em 20/11/2026), no JavaScript e no
-  // Python clássicos.
-  const tabs: OpenTab[] = [
-    ...(config.console ? (['console'] as const) : []),
-    'problems',
-    'investigate',
-    'performance',
-    'tests',
-    // Na escola, o jogo JavaScript sem o Multiplayer também vê a aba: ela oferece pôr o Multiplayer
-    // (o Estúdio da aula não tem a loja de extensões).
-    ...((multiplayerLab || multiplayerChild) &&
-    (multiplayerInstalled || (multiplayerSchool && !python))
-      ? (['multiplayer'] as const)
-      : []),
-  ]
+  const tabs = useClassicDockTabs()
   const tabMode = variant === 'tab'
   // No estreito a aba "Mensagens" está sempre aberta: a escolhida, ou a primeira.
   const active: ClassicDockTab = tabs.includes(selected as OpenTab)
@@ -179,6 +161,7 @@ export function ClassicDock({
       s.investigating,
   )
 
+  if (tabs.length === 0) return null
   return (
     <section
       className="sz-pro-dock sz-classic-dock"

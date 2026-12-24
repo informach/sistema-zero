@@ -95,6 +95,31 @@ describe('ClassicDock', () => {
     }
   })
 
+  it('no Explorador some nos blocos, volta inteira na Ponte e guarda a aba de jogar junto', () => {
+    const abas = (mode: 'blocks' | 'bridge', school = false) => {
+      const { stores, wrap } = setup()
+      const project = stores.project.getState().project
+      if (!project) throw new Error('sem projeto')
+      stores.project.setState({ project: { ...project, mode } as never })
+      const { container } = render(
+        <StudioConfigProvider value={{ ...STANDALONE_CONFIG, explorador: true }}>
+          <StudioMultiplayerChildProvider value={school}>
+            <StudioMultiplayerSchoolProvider value={school}>
+              {wrap(<ClassicDock />)}
+            </StudioMultiplayerSchoolProvider>
+          </StudioMultiplayerChildProvider>
+        </StudioConfigProvider>,
+      )
+      const lidas = [...container.querySelectorAll('[role=tab]')].map((tab) => tab.textContent)
+      const barra = container.querySelector('.sz-classic-dock') !== null
+      cleanup()
+      return { barra, lidas }
+    }
+    expect(abas('blocks')).toEqual({ barra: false, lidas: [] })
+    expect(abas('bridge').lidas).toContain('Problemas')
+    expect(abas('blocks', true).lidas).toEqual(['Jogar com a turma'])
+  })
+
   it('começa fechada: Mensagens do jogo, Problemas, Investigar, Desempenho e Meus testes, sem corpo aberto', () => {
     const { wrap } = setup()
     render(wrap(<ClassicDock />))

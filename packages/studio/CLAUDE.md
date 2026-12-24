@@ -54,6 +54,20 @@ Pedido dela: a mesa era 3D e os personagens prontos eram figuras planas em pé. 
 - Modelos, folha de conferência e desenhos para os vídeos: `arte/cena-viva-mesa/README.md`. Testes:
   `cena-viva/__tests__/readyModels.test.ts` e o caso "quem chega na casa de outro" em `stage3d.test.ts`.
 
+## As gavetas do Explorador direto na coluna (24/12/2026)
+
+- Vale no Estúdio livre e no bloco de aula: os dois ligam `features.explorador` pelo `cenaVivaEditorSetup`.
+- **Paleta:** `exploradorToolbox` (`cena-viva/faisca.ts`) recebe a paleta comum pronta e põe as gavetas da
+  Cena Viva no topo. Saem a linha "Cena Viva", Pesquisar, Blocos deste jogo (empurrava as gavetas no primeiro
+  bloco) e as Áreas (ofereciam "Ao iniciar", onde bloco da Cena Viva não encaixa). Outros blocos liberados
+  ficam embaixo, com as Áreas. Categoria dentro de categoria começa no Construtor (Jogo 2D).
+- **A paleta igual não se refaz** (`faiscaKey` no `BlocklyPanel`); ao trocar de personagem ela se refaz e
+  `keepCenaDrawerOpen` devolve a gaveta aberta.
+- **Barra de baixo:** `useClassicDockTabs` (`components/layout/classicDockTabs.ts`) diz as abas; sem aba, a
+  barra não existe. No Explorador, nos blocos, só sobra a de jogar junto; na Ponte tem todas. O
+  `FirstStepsTour` tem dois balões na faixa.
+- **Palco com 44% da largura** (`BlocksMode`), como na Faísca: com 35% as estrelas saíam cortadas no tablet.
+
 ## A trilha de jogos do Explorador na Cena Viva (23/12/2026)
 
 - **Pergunta por último:** um "Começar" cujo primeiro passo é Se ou Repetir até arranca depois dos outros

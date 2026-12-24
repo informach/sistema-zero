@@ -156,12 +156,12 @@
       "clipe": "criacao-de-jogos-explorador-a01-p02",
       "aula": 1,
       "titulo": "A primeira ordem",
-      "duracaoEstimadaS": 52,
+      "duracaoEstimadaS": 48,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "mesa",
-        "entrada-cena-viva",
+        "gavetas",
         "gaveta-quando",
         "gaveta-mover",
         "bloco-andar",
@@ -178,9 +178,9 @@
           "alvo": "mesa"
         },
         {
-          "ancora": "Os blocos moram aqui, em Cena Viva.",
+          "ancora": "Os blocos moram nestas gavetas coloridas.",
           "plano": "detalhe",
-          "alvo": "entrada-cena-viva"
+          "alvo": "gavetas"
         },
         {
           "ancora": "O primeiro bloco é o Começar, na gaveta amarela.",
@@ -217,11 +217,6 @@
           "alvo": "mesa"
         },
         {
-          "ancora": "Toque em Cena Viva para abrir as gavetas.",
-          "plano": "detalhe",
-          "alvo": "entrada-cena-viva"
-        },
-        {
           "ancora": "Na gaveta amarela, toque no Começar.",
           "plano": "detalhe",
           "alvo": "gaveta-quando"
@@ -255,10 +250,10 @@
           "detalhe": "O Estúdio inteiro: a coluna da esquerda, a mesa vazia no meio e o palco à direita."
         },
         {
-          "ancora": "Os blocos moram aqui, em Cena Viva.",
-          "alvo": "entrada-cena-viva",
+          "ancora": "Os blocos moram nestas gavetas coloridas.",
+          "alvo": "gavetas",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca na linha amarela Cena Viva, na coluna da esquerda. As gavetas coloridas aparecem embaixo dela."
+          "detalhe": "As gavetas da coluna da esquerda ganham um contorno, uma de cada vez: Quando, Mover e Som. Ninguém toca nelas."
         },
         {
           "ancora": "O primeiro bloco é o Começar, na gaveta amarela.",
@@ -301,12 +296,6 @@
           "alvo": "mesa",
           "mecanismo": "contorno-progressivo",
           "detalhe": "O robô volta ao começo e a mesa fica vazia, como a da criança."
-        },
-        {
-          "ancora": "Toque em Cena Viva para abrir as gavetas.",
-          "alvo": "entrada-cena-viva",
-          "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca na linha amarela Cena Viva, na coluna da esquerda. As gavetas coloridas aparecem embaixo dela."
         },
         {
           "ancora": "Na gaveta amarela, toque no Começar.",
@@ -1034,13 +1023,12 @@
       "clipe": "criacao-de-jogos-explorador-a02-p02",
       "aula": 2,
       "titulo": "O cachorro responde",
-      "duracaoEstimadaS": 46,
+      "duracaoEstimadaS": 40,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-floresta",
         "cachorro-na-fileira",
-        "entrada-cena-viva",
         "gaveta-quando",
         "gaveta-som",
         "menu-de-sons",
@@ -1060,11 +1048,6 @@
           "ancora": "Primeiro, eu escolho quem vai responder.",
           "plano": "detalhe",
           "alvo": "cachorro-na-fileira"
-        },
-        {
-          "ancora": "Abro as gavetas em Cena Viva.",
-          "plano": "detalhe",
-          "alvo": "entrada-cena-viva"
         },
         {
           "ancora": "Este é o Ao tocar: ele espera um toque no personagem.",
@@ -1099,11 +1082,6 @@
           "ancora": "Escolha o cachorro.",
           "plano": "detalhe",
           "alvo": "cachorro-na-fileira"
-        },
-        {
-          "ancora": "Toque em Cena Viva para abrir as gavetas.",
-          "plano": "detalhe",
-          "alvo": "entrada-cena-viva"
         },
         {
           "ancora": "Na gaveta amarela, toque no Ao tocar.",
@@ -1143,12 +1121,6 @@
           "alvo": "cachorro-na-fileira",
           "mecanismo": "contorno-progressivo",
           "detalhe": "Embaixo do palco, na fileira Personagens, a mão toca no cachorro. A miniatura ganha o contorno dourado."
-        },
-        {
-          "ancora": "Abro as gavetas em Cena Viva.",
-          "alvo": "entrada-cena-viva",
-          "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca na linha amarela Cena Viva, na coluna da esquerda. As gavetas coloridas aparecem embaixo dela."
         },
         {
           "ancora": "Este é o Ao tocar: ele espera um toque no personagem.",
@@ -1191,12 +1163,6 @@
           "alvo": "cachorro-na-fileira",
           "mecanismo": "contorno-progressivo",
           "detalhe": "Embaixo do palco, na fileira Personagens, a mão toca no cachorro. A miniatura ganha o contorno dourado."
-        },
-        {
-          "ancora": "Toque em Cena Viva para abrir as gavetas.",
-          "alvo": "entrada-cena-viva",
-          "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca na linha amarela Cena Viva, na coluna da esquerda. As gavetas coloridas aparecem embaixo dela."
         },
         {
           "ancora": "Na gaveta amarela, toque no Ao tocar.",
@@ -1413,13 +1379,12 @@
       "clipe": "criacao-de-jogos-explorador-a02-p04",
       "aula": 2,
       "titulo": "O pássaro some",
-      "duracaoEstimadaS": 49,
+      "duracaoEstimadaS": 44,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-floresta",
         "passaro-na-fileira",
-        "entrada-cena-viva",
         "gaveta-quando",
         "gaveta-jeito",
         "menu-de-aparecer",
@@ -1448,11 +1413,6 @@
           "ancora": "Escolho o pássaro.",
           "plano": "detalhe",
           "alvo": "passaro-na-fileira"
-        },
-        {
-          "ancora": "Abro as gavetas de novo.",
-          "plano": "detalhe",
-          "alvo": "entrada-cena-viva"
         },
         {
           "ancora": "Pego o Começar, porque ele some assim que o jogo começa.",
@@ -1492,11 +1452,6 @@
           "ancora": "Escolha o pássaro.",
           "plano": "detalhe",
           "alvo": "passaro-na-fileira"
-        },
-        {
-          "ancora": "Toque em Cena Viva para abrir as gavetas.",
-          "plano": "detalhe",
-          "alvo": "entrada-cena-viva"
         },
         {
           "ancora": "Na gaveta amarela, toque no Começar.",
@@ -1553,12 +1508,6 @@
           "detalhe": "Embaixo do palco, na fileira Personagens, a mão toca no pássaro. A miniatura ganha o contorno dourado."
         },
         {
-          "ancora": "Abro as gavetas de novo.",
-          "alvo": "entrada-cena-viva",
-          "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca na linha amarela Cena Viva, na coluna da esquerda. As gavetas coloridas aparecem embaixo dela."
-        },
-        {
           "ancora": "Pego o Começar, porque ele some assim que o jogo começa.",
           "alvo": "gaveta-quando",
           "mecanismo": "contorno-progressivo",
@@ -1605,12 +1554,6 @@
           "alvo": "passaro-na-fileira",
           "mecanismo": "contorno-progressivo",
           "detalhe": "Embaixo do palco, na fileira Personagens, a mão toca no pássaro. A miniatura ganha o contorno dourado."
-        },
-        {
-          "ancora": "Toque em Cena Viva para abrir as gavetas.",
-          "alvo": "entrada-cena-viva",
-          "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca na linha amarela Cena Viva, na coluna da esquerda. As gavetas coloridas aparecem embaixo dela."
         },
         {
           "ancora": "Na gaveta amarela, toque no Começar.",
@@ -2178,12 +2121,11 @@
       "clipe": "criacao-de-jogos-explorador-a03-p02",
       "aula": 3,
       "titulo": "O bloco que repete",
-      "duracaoEstimadaS": 47,
+      "duracaoEstimadaS": 42,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-lagoa",
-        "entrada-cena-viva",
         "gaveta-quando",
         "gaveta-repetir",
         "bloco-repetir",
@@ -2199,11 +2141,6 @@
           "ancora": "Este é o nosso peixe, e a mesa está vazia.",
           "plano": "detalhe",
           "alvo": "palco-lagoa"
-        },
-        {
-          "ancora": "Eu abro Cena Viva.",
-          "plano": "detalhe",
-          "alvo": "entrada-cena-viva"
         },
         {
           "ancora": "Pego o Começar: quando eu aperto Rodar, o programa dele começa.",
@@ -2240,11 +2177,6 @@
           "alvo": "mesa"
         },
         {
-          "ancora": "Toque em Cena Viva para abrir as gavetas.",
-          "plano": "detalhe",
-          "alvo": "entrada-cena-viva"
-        },
-        {
           "ancora": "Na gaveta amarela, toque no Começar.",
           "plano": "detalhe",
           "alvo": "gaveta-quando"
@@ -2276,12 +2208,6 @@
           "alvo": "palco-lagoa",
           "mecanismo": "contorno-progressivo",
           "detalhe": "O peixe na lagoa e a mesa vazia."
-        },
-        {
-          "ancora": "Eu abro Cena Viva.",
-          "alvo": "entrada-cena-viva",
-          "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca na linha amarela Cena Viva, na coluna da esquerda. As gavetas coloridas aparecem embaixo dela."
         },
         {
           "ancora": "Pego o Começar: quando eu aperto Rodar, o programa dele começa.",
@@ -2324,12 +2250,6 @@
           "alvo": "mesa",
           "mecanismo": "contorno-progressivo",
           "detalhe": "A mesa volta a ficar vazia."
-        },
-        {
-          "ancora": "Toque em Cena Viva para abrir as gavetas.",
-          "alvo": "entrada-cena-viva",
-          "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca na linha amarela Cena Viva, na coluna da esquerda. As gavetas coloridas aparecem embaixo dela."
         },
         {
           "ancora": "Na gaveta amarela, toque no Começar.",
@@ -2546,12 +2466,11 @@
       "clipe": "criacao-de-jogos-explorador-a03-p04",
       "aula": 3,
       "titulo": "A virada",
-      "duracaoEstimadaS": 48,
+      "duracaoEstimadaS": 43,
       "elenco": ["helena", "dede-crianca"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-lagoa",
-        "entrada-cena-viva",
         "gaveta-jeito",
         "bloco-repetir",
         "bloco-virar",
@@ -2580,11 +2499,6 @@
           "plano": "conjunto"
         },
         {
-          "ancora": "Eu abro as gavetas.",
-          "plano": "detalhe",
-          "alvo": "entrada-cena-viva"
-        },
-        {
           "ancora": "Na roxa está o Virar: ele olha para o outro lado.",
           "plano": "detalhe",
           "alvo": "gaveta-jeito"
@@ -2608,11 +2522,6 @@
           "ancora": "Agora é a sua vez!",
           "plano": "detalhe",
           "alvo": "mesa"
-        },
-        {
-          "ancora": "Toque em Cena Viva para abrir as gavetas.",
-          "plano": "detalhe",
-          "alvo": "entrada-cena-viva"
         },
         {
           "ancora": "Na gaveta roxa, toque no Virar.",
@@ -2664,12 +2573,6 @@
           "pose": "falando"
         },
         {
-          "ancora": "Eu abro as gavetas.",
-          "alvo": "entrada-cena-viva",
-          "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca na linha amarela Cena Viva, na coluna da esquerda. As gavetas coloridas aparecem embaixo dela."
-        },
-        {
           "ancora": "Na roxa está o Virar: ele olha para o outro lado.",
           "alvo": "gaveta-jeito",
           "mecanismo": "contorno-progressivo",
@@ -2698,12 +2601,6 @@
           "alvo": "mesa",
           "mecanismo": "contorno-progressivo",
           "detalhe": "Os dois Virar somem."
-        },
-        {
-          "ancora": "Toque em Cena Viva para abrir as gavetas.",
-          "alvo": "entrada-cena-viva",
-          "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca na linha amarela Cena Viva, na coluna da esquerda. As gavetas coloridas aparecem embaixo dela."
         },
         {
           "ancora": "Na gaveta roxa, toque no Virar.",
@@ -3200,13 +3097,12 @@
       "clipe": "criacao-de-jogos-explorador-a04-p02",
       "aula": 4,
       "titulo": "Mais uma estrela",
-      "duracaoEstimadaS": 45,
+      "duracaoEstimadaS": 40,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-praia",
         "estrela-na-fileira",
-        "entrada-cena-viva",
         "gaveta-quando",
         "gaveta-cena",
         "bloco-mais-estrelas",
@@ -3227,11 +3123,6 @@
           "ancora": "Quem vai dar estrelas é a estrela, então eu escolho ela.",
           "plano": "detalhe",
           "alvo": "estrela-na-fileira"
-        },
-        {
-          "ancora": "Abro Cena Viva.",
-          "plano": "detalhe",
-          "alvo": "entrada-cena-viva"
         },
         {
           "ancora": "O Ao tocar espera um toque na estrela.",
@@ -3266,11 +3157,6 @@
           "ancora": "Escolha a estrela.",
           "plano": "detalhe",
           "alvo": "estrela-na-fileira"
-        },
-        {
-          "ancora": "Toque em Cena Viva para abrir as gavetas.",
-          "plano": "detalhe",
-          "alvo": "entrada-cena-viva"
         },
         {
           "ancora": "Na gaveta amarela, toque no Ao tocar.",
@@ -3310,12 +3196,6 @@
           "alvo": "estrela-na-fileira",
           "mecanismo": "contorno-progressivo",
           "detalhe": "Embaixo do palco, na fileira Personagens, a mão toca na estrela. A miniatura ganha o contorno dourado."
-        },
-        {
-          "ancora": "Abro Cena Viva.",
-          "alvo": "entrada-cena-viva",
-          "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca na linha amarela Cena Viva, na coluna da esquerda. As gavetas coloridas aparecem embaixo dela."
         },
         {
           "ancora": "O Ao tocar espera um toque na estrela.",
@@ -3358,12 +3238,6 @@
           "alvo": "estrela-na-fileira",
           "mecanismo": "contorno-progressivo",
           "detalhe": "Embaixo do palco, na fileira Personagens, a mão toca na estrela. A miniatura ganha o contorno dourado."
-        },
-        {
-          "ancora": "Toque em Cena Viva para abrir as gavetas.",
-          "alvo": "entrada-cena-viva",
-          "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca na linha amarela Cena Viva, na coluna da esquerda. As gavetas coloridas aparecem embaixo dela."
         },
         {
           "ancora": "Na gaveta amarela, toque no Ao tocar.",
@@ -3577,13 +3451,12 @@
       "clipe": "criacao-de-jogos-explorador-a04-p04",
       "aula": 4,
       "titulo": "O placar do começo",
-      "duracaoEstimadaS": 56,
+      "duracaoEstimadaS": 51,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "placar-de-estrelas",
         "gato-na-fileira",
-        "entrada-cena-viva",
         "gaveta-quando",
         "gaveta-cena",
         "menu-de-estrelas",
@@ -3606,11 +3479,6 @@
           "ancora": "Eu escolho o gato: ele vai cuidar do placar.",
           "plano": "detalhe",
           "alvo": "gato-na-fileira"
-        },
-        {
-          "ancora": "Abro as gavetas.",
-          "plano": "detalhe",
-          "alvo": "entrada-cena-viva"
         },
         {
           "ancora": "Pego o Começar.",
@@ -3645,11 +3513,6 @@
           "ancora": "Escolha o gato.",
           "plano": "detalhe",
           "alvo": "gato-na-fileira"
-        },
-        {
-          "ancora": "Toque em Cena Viva para abrir as gavetas.",
-          "plano": "detalhe",
-          "alvo": "entrada-cena-viva"
         },
         {
           "ancora": "Na gaveta amarela, toque no Começar.",
@@ -3696,12 +3559,6 @@
           "detalhe": "Embaixo do palco, na fileira Personagens, a mão toca no gato. A miniatura ganha o contorno dourado."
         },
         {
-          "ancora": "Abro as gavetas.",
-          "alvo": "entrada-cena-viva",
-          "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca na linha amarela Cena Viva, na coluna da esquerda. As gavetas coloridas aparecem embaixo dela."
-        },
-        {
           "ancora": "Pego o Começar.",
           "alvo": "gaveta-quando",
           "mecanismo": "contorno-progressivo",
@@ -3742,12 +3599,6 @@
           "alvo": "gato-na-fileira",
           "mecanismo": "contorno-progressivo",
           "detalhe": "Embaixo do palco, na fileira Personagens, a mão toca no gato. A miniatura ganha o contorno dourado."
-        },
-        {
-          "ancora": "Toque em Cena Viva para abrir as gavetas.",
-          "alvo": "entrada-cena-viva",
-          "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca na linha amarela Cena Viva, na coluna da esquerda. As gavetas coloridas aparecem embaixo dela."
         },
         {
           "ancora": "Na gaveta amarela, toque no Começar.",
@@ -4276,13 +4127,12 @@
       "clipe": "criacao-de-jogos-explorador-a05-p02",
       "aula": 5,
       "titulo": "Começa no escuro",
-      "duracaoEstimadaS": 41,
+      "duracaoEstimadaS": 36,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-noite",
         "lampada-na-fileira",
-        "entrada-cena-viva",
         "gaveta-quando",
         "gaveta-jeito",
         "menu-da-luz",
@@ -4302,11 +4152,6 @@
           "ancora": "Eu escolho a lâmpada.",
           "plano": "detalhe",
           "alvo": "lampada-na-fileira"
-        },
-        {
-          "ancora": "Abro Cena Viva.",
-          "plano": "detalhe",
-          "alvo": "entrada-cena-viva"
         },
         {
           "ancora": "Pego o Começar.",
@@ -4341,11 +4186,6 @@
           "ancora": "Escolha a lâmpada.",
           "plano": "detalhe",
           "alvo": "lampada-na-fileira"
-        },
-        {
-          "ancora": "Toque em Cena Viva para abrir as gavetas.",
-          "plano": "detalhe",
-          "alvo": "entrada-cena-viva"
         },
         {
           "ancora": "Na gaveta amarela, toque no Começar.",
@@ -4385,12 +4225,6 @@
           "alvo": "lampada-na-fileira",
           "mecanismo": "contorno-progressivo",
           "detalhe": "Embaixo do palco, na fileira Personagens, a mão toca na lâmpada. A miniatura ganha o contorno dourado."
-        },
-        {
-          "ancora": "Abro Cena Viva.",
-          "alvo": "entrada-cena-viva",
-          "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca na linha amarela Cena Viva, na coluna da esquerda. As gavetas coloridas aparecem embaixo dela."
         },
         {
           "ancora": "Pego o Começar.",
@@ -4433,12 +4267,6 @@
           "alvo": "lampada-na-fileira",
           "mecanismo": "contorno-progressivo",
           "detalhe": "Embaixo do palco, na fileira Personagens, a mão toca na lâmpada. A miniatura ganha o contorno dourado."
-        },
-        {
-          "ancora": "Toque em Cena Viva para abrir as gavetas.",
-          "alvo": "entrada-cena-viva",
-          "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca na linha amarela Cena Viva, na coluna da esquerda. As gavetas coloridas aparecem embaixo dela."
         },
         {
           "ancora": "Na gaveta amarela, toque no Começar.",
@@ -4799,13 +4627,12 @@
       "clipe": "criacao-de-jogos-explorador-a05-p05",
       "aula": 5,
       "titulo": "A pergunta do foguete",
-      "duracaoEstimadaS": 63,
+      "duracaoEstimadaS": 59,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-noite",
         "foguete-na-fileira",
-        "entrada-cena-viva",
         "gaveta-quando",
         "gaveta-repetir",
         "bloco-se",
@@ -4831,11 +4658,6 @@
           "ancora": "Eu escolho o foguete.",
           "plano": "detalhe",
           "alvo": "foguete-na-fileira"
-        },
-        {
-          "ancora": "Abro as gavetas.",
-          "plano": "detalhe",
-          "alvo": "entrada-cena-viva"
         },
         {
           "ancora": "Ponho um Ao tocar.",
@@ -4880,11 +4702,6 @@
           "ancora": "Escolha o foguete.",
           "plano": "detalhe",
           "alvo": "foguete-na-fileira"
-        },
-        {
-          "ancora": "Toque em Cena Viva para abrir as gavetas.",
-          "plano": "detalhe",
-          "alvo": "entrada-cena-viva"
         },
         {
           "ancora": "Na gaveta amarela, toque no Ao tocar.",
@@ -4941,12 +4758,6 @@
           "detalhe": "Embaixo do palco, na fileira Personagens, a mão toca no foguete. A miniatura ganha o contorno dourado."
         },
         {
-          "ancora": "Abro as gavetas.",
-          "alvo": "entrada-cena-viva",
-          "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca na linha amarela Cena Viva, na coluna da esquerda. As gavetas coloridas aparecem embaixo dela."
-        },
-        {
           "ancora": "Ponho um Ao tocar.",
           "alvo": "gaveta-quando",
           "mecanismo": "contorno-progressivo",
@@ -4999,12 +4810,6 @@
           "alvo": "foguete-na-fileira",
           "mecanismo": "contorno-progressivo",
           "detalhe": "Embaixo do palco, na fileira Personagens, a mão toca no foguete. A miniatura ganha o contorno dourado."
-        },
-        {
-          "ancora": "Toque em Cena Viva para abrir as gavetas.",
-          "alvo": "entrada-cena-viva",
-          "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca na linha amarela Cena Viva, na coluna da esquerda. As gavetas coloridas aparecem embaixo dela."
         },
         {
           "ancora": "Na gaveta amarela, toque no Ao tocar.",
@@ -5579,13 +5384,12 @@
       "clipe": "criacao-de-jogos-explorador-a06-p02",
       "aula": 6,
       "titulo": "O sapo pede ajuda",
-      "duracaoEstimadaS": 54,
+      "duracaoEstimadaS": 50,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-lagoa",
         "sapo-na-fileira",
-        "entrada-cena-viva",
         "gaveta-quando",
         "gaveta-som",
         "gaveta-cena",
@@ -5606,11 +5410,6 @@
           "ancora": "Eu escolho o sapo.",
           "plano": "detalhe",
           "alvo": "sapo-na-fileira"
-        },
-        {
-          "ancora": "Abro Cena Viva.",
-          "plano": "detalhe",
-          "alvo": "entrada-cena-viva"
         },
         {
           "ancora": "Ponho o Ao tocar.",
@@ -5650,11 +5449,6 @@
           "ancora": "Escolha o sapo.",
           "plano": "detalhe",
           "alvo": "sapo-na-fileira"
-        },
-        {
-          "ancora": "Toque em Cena Viva para abrir as gavetas.",
-          "plano": "detalhe",
-          "alvo": "entrada-cena-viva"
         },
         {
           "ancora": "Na gaveta amarela, toque no Ao tocar.",
@@ -5706,12 +5500,6 @@
           "detalhe": "Embaixo do palco, na fileira Personagens, a mão toca no sapo. A miniatura ganha o contorno dourado."
         },
         {
-          "ancora": "Abro Cena Viva.",
-          "alvo": "entrada-cena-viva",
-          "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca na linha amarela Cena Viva, na coluna da esquerda. As gavetas coloridas aparecem embaixo dela."
-        },
-        {
           "ancora": "Ponho o Ao tocar.",
           "alvo": "gaveta-quando",
           "mecanismo": "contorno-progressivo",
@@ -5758,12 +5546,6 @@
           "alvo": "sapo-na-fileira",
           "mecanismo": "contorno-progressivo",
           "detalhe": "Embaixo do palco, na fileira Personagens, a mão toca no sapo. A miniatura ganha o contorno dourado."
-        },
-        {
-          "ancora": "Toque em Cena Viva para abrir as gavetas.",
-          "alvo": "entrada-cena-viva",
-          "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca na linha amarela Cena Viva, na coluna da esquerda. As gavetas coloridas aparecem embaixo dela."
         },
         {
           "ancora": "Na gaveta amarela, toque no Ao tocar.",
@@ -6027,13 +5809,12 @@
       "clipe": "criacao-de-jogos-explorador-a06-p04",
       "aula": 6,
       "titulo": "Outro lugar",
-      "duracaoEstimadaS": 49,
+      "duracaoEstimadaS": 45,
       "elenco": ["helena", "debinha-crianca"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-lagoa",
         "robo-na-fileira",
-        "entrada-cena-viva",
         "gaveta-quando",
         "menu-de-personagens",
         "gaveta-cena",
@@ -6062,11 +5843,6 @@
           "ancora": "Isso! Eu escolho o robô.",
           "plano": "detalhe",
           "alvo": "robo-na-fileira"
-        },
-        {
-          "ancora": "Abro as gavetas.",
-          "plano": "detalhe",
-          "alvo": "entrada-cena-viva"
         },
         {
           "ancora": "O Encostar espera os dois ficarem juntinhos.",
@@ -6106,11 +5882,6 @@
           "ancora": "Escolha o robô.",
           "plano": "detalhe",
           "alvo": "robo-na-fileira"
-        },
-        {
-          "ancora": "Toque em Cena Viva para abrir as gavetas.",
-          "plano": "detalhe",
-          "alvo": "entrada-cena-viva"
         },
         {
           "ancora": "Na gaveta amarela, toque no Encostar.",
@@ -6172,12 +5943,6 @@
           "detalhe": "Embaixo do palco, na fileira Personagens, a mão toca no robô. A miniatura ganha o contorno dourado."
         },
         {
-          "ancora": "Abro as gavetas.",
-          "alvo": "entrada-cena-viva",
-          "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca na linha amarela Cena Viva, na coluna da esquerda. As gavetas coloridas aparecem embaixo dela."
-        },
-        {
           "ancora": "O Encostar espera os dois ficarem juntinhos.",
           "alvo": "gaveta-quando",
           "mecanismo": "contorno-progressivo",
@@ -6224,12 +5989,6 @@
           "alvo": "robo-na-fileira",
           "mecanismo": "contorno-progressivo",
           "detalhe": "Embaixo do palco, na fileira Personagens, a mão toca no robô. A miniatura ganha o contorno dourado."
-        },
-        {
-          "ancora": "Toque em Cena Viva para abrir as gavetas.",
-          "alvo": "entrada-cena-viva",
-          "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca na linha amarela Cena Viva, na coluna da esquerda. As gavetas coloridas aparecem embaixo dela."
         },
         {
           "ancora": "Na gaveta amarela, toque no Encostar.",
@@ -6749,13 +6508,12 @@
       "clipe": "criacao-de-jogos-explorador-a07-p02",
       "aula": 7,
       "titulo": "Sobe!",
-      "duracaoEstimadaS": 48,
+      "duracaoEstimadaS": 43,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-mesa-3d",
         "foguete-na-fileira",
-        "entrada-cena-viva",
         "gaveta-quando",
         "gaveta-mover",
         "menu-de-setas",
@@ -6777,11 +6535,6 @@
           "ancora": "Eu escolho o foguete.",
           "plano": "detalhe",
           "alvo": "foguete-na-fileira"
-        },
-        {
-          "ancora": "Abro Cena Viva.",
-          "plano": "detalhe",
-          "alvo": "entrada-cena-viva"
         },
         {
           "ancora": "Pego o Começar.",
@@ -6821,11 +6574,6 @@
           "ancora": "Escolha o foguete.",
           "plano": "detalhe",
           "alvo": "foguete-na-fileira"
-        },
-        {
-          "ancora": "Toque em Cena Viva para abrir as gavetas.",
-          "plano": "detalhe",
-          "alvo": "entrada-cena-viva"
         },
         {
           "ancora": "Na gaveta amarela, toque no Começar.",
@@ -6870,12 +6618,6 @@
           "alvo": "foguete-na-fileira",
           "mecanismo": "contorno-progressivo",
           "detalhe": "Embaixo do palco, na fileira Personagens, a mão toca no foguete. A miniatura ganha o contorno dourado."
-        },
-        {
-          "ancora": "Abro Cena Viva.",
-          "alvo": "entrada-cena-viva",
-          "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca na linha amarela Cena Viva, na coluna da esquerda. As gavetas coloridas aparecem embaixo dela."
         },
         {
           "ancora": "Pego o Começar.",
@@ -6924,12 +6666,6 @@
           "alvo": "foguete-na-fileira",
           "mecanismo": "contorno-progressivo",
           "detalhe": "Embaixo do palco, na fileira Personagens, a mão toca no foguete. A miniatura ganha o contorno dourado."
-        },
-        {
-          "ancora": "Toque em Cena Viva para abrir as gavetas.",
-          "alvo": "entrada-cena-viva",
-          "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca na linha amarela Cena Viva, na coluna da esquerda. As gavetas coloridas aparecem embaixo dela."
         },
         {
           "ancora": "Na gaveta amarela, toque no Começar.",
@@ -7263,13 +6999,12 @@
       "clipe": "criacao-de-jogos-explorador-a07-p05",
       "aula": 7,
       "titulo": "Encostou, ganhou",
-      "duracaoEstimadaS": 51,
+      "duracaoEstimadaS": 46,
       "elenco": ["helena", "dede-crianca"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-mesa-3d",
         "foguete-na-fileira",
-        "entrada-cena-viva",
         "gaveta-quando",
         "gaveta-cena",
         "gaveta-som",
@@ -7297,11 +7032,6 @@
           "ancora": "Eu escolho o foguete.",
           "plano": "detalhe",
           "alvo": "foguete-na-fileira"
-        },
-        {
-          "ancora": "Abro as gavetas.",
-          "plano": "detalhe",
-          "alvo": "entrada-cena-viva"
         },
         {
           "ancora": "O Encostar espera o foguete tocar na estrela.",
@@ -7341,11 +7071,6 @@
           "ancora": "Escolha o foguete.",
           "plano": "detalhe",
           "alvo": "foguete-na-fileira"
-        },
-        {
-          "ancora": "Toque em Cena Viva para abrir as gavetas.",
-          "plano": "detalhe",
-          "alvo": "entrada-cena-viva"
         },
         {
           "ancora": "Na gaveta amarela, toque no Encostar.",
@@ -7402,12 +7127,6 @@
           "detalhe": "Embaixo do palco, na fileira Personagens, a mão toca no foguete. A miniatura ganha o contorno dourado."
         },
         {
-          "ancora": "Abro as gavetas.",
-          "alvo": "entrada-cena-viva",
-          "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca na linha amarela Cena Viva, na coluna da esquerda. As gavetas coloridas aparecem embaixo dela."
-        },
-        {
           "ancora": "O Encostar espera o foguete tocar na estrela.",
           "alvo": "gaveta-quando",
           "mecanismo": "contorno-progressivo",
@@ -7454,12 +7173,6 @@
           "alvo": "foguete-na-fileira",
           "mecanismo": "contorno-progressivo",
           "detalhe": "Embaixo do palco, na fileira Personagens, a mão toca no foguete. A miniatura ganha o contorno dourado."
-        },
-        {
-          "ancora": "Toque em Cena Viva para abrir as gavetas.",
-          "alvo": "entrada-cena-viva",
-          "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca na linha amarela Cena Viva, na coluna da esquerda. As gavetas coloridas aparecem embaixo dela."
         },
         {
           "ancora": "Na gaveta amarela, toque no Encostar.",
@@ -7997,13 +7710,12 @@
       "clipe": "criacao-de-jogos-explorador-a08-p03",
       "aula": 8,
       "titulo": "O desenho entra no jogo",
-      "duracaoEstimadaS": 41,
+      "duracaoEstimadaS": 37,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "heroi-da-crianca",
         "heroi-da-crianca-na-fileira",
-        "entrada-cena-viva",
         "gaveta-quando",
         "gaveta-mover",
         "mesa",
@@ -8021,11 +7733,6 @@
           "ancora": "Eu escolho o personagem.",
           "plano": "detalhe",
           "alvo": "heroi-da-crianca-na-fileira"
-        },
-        {
-          "ancora": "Abro Cena Viva.",
-          "plano": "detalhe",
-          "alvo": "entrada-cena-viva"
         },
         {
           "ancora": "Ponho o Ao tocar.",
@@ -8055,11 +7762,6 @@
           "ancora": "Escolha o seu personagem.",
           "plano": "detalhe",
           "alvo": "heroi-da-crianca-na-fileira"
-        },
-        {
-          "ancora": "Toque em Cena Viva para abrir as gavetas.",
-          "plano": "detalhe",
-          "alvo": "entrada-cena-viva"
         },
         {
           "ancora": "Na gaveta amarela, toque no Ao tocar.",
@@ -8101,12 +7803,6 @@
           "detalhe": "Embaixo do palco, na fileira Personagens, a mão toca no personagem desenhado. A miniatura ganha o contorno dourado."
         },
         {
-          "ancora": "Abro Cena Viva.",
-          "alvo": "entrada-cena-viva",
-          "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca na linha amarela Cena Viva, na coluna da esquerda. As gavetas coloridas aparecem embaixo dela."
-        },
-        {
           "ancora": "Ponho o Ao tocar.",
           "alvo": "gaveta-quando",
           "mecanismo": "contorno-progressivo",
@@ -8141,12 +7837,6 @@
           "alvo": "heroi-da-crianca-na-fileira",
           "mecanismo": "contorno-progressivo",
           "detalhe": "Embaixo do palco, na fileira Personagens, a mão toca no personagem desenhado. A miniatura ganha o contorno dourado."
-        },
-        {
-          "ancora": "Toque em Cena Viva para abrir as gavetas.",
-          "alvo": "entrada-cena-viva",
-          "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca na linha amarela Cena Viva, na coluna da esquerda. As gavetas coloridas aparecem embaixo dela."
         },
         {
           "ancora": "Na gaveta amarela, toque no Ao tocar.",
@@ -8185,13 +7875,12 @@
       "clipe": "criacao-de-jogos-explorador-a08-p04",
       "aula": 8,
       "titulo": "A estrela foge",
-      "duracaoEstimadaS": 54,
+      "duracaoEstimadaS": 49,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "heroi-da-crianca",
         "estrela-na-fileira",
-        "entrada-cena-viva",
         "gaveta-quando",
         "menu-de-personagens",
         "gaveta-cena",
@@ -8217,11 +7906,6 @@
           "ancora": "Quem foge é a estrela, então eu escolho ela.",
           "plano": "detalhe",
           "alvo": "estrela-na-fileira"
-        },
-        {
-          "ancora": "Abro as gavetas.",
-          "plano": "detalhe",
-          "alvo": "entrada-cena-viva"
         },
         {
           "ancora": "Pego o Encostar.",
@@ -8261,11 +7945,6 @@
           "ancora": "Escolha a estrela.",
           "plano": "detalhe",
           "alvo": "estrela-na-fileira"
-        },
-        {
-          "ancora": "Toque em Cena Viva para abrir as gavetas.",
-          "plano": "detalhe",
-          "alvo": "entrada-cena-viva"
         },
         {
           "ancora": "Na gaveta amarela, toque no Encostar.",
@@ -8322,12 +8001,6 @@
           "detalhe": "Embaixo do palco, na fileira Personagens, a mão toca na estrela. A miniatura ganha o contorno dourado."
         },
         {
-          "ancora": "Abro as gavetas.",
-          "alvo": "entrada-cena-viva",
-          "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca na linha amarela Cena Viva, na coluna da esquerda. As gavetas coloridas aparecem embaixo dela."
-        },
-        {
           "ancora": "Pego o Encostar.",
           "alvo": "gaveta-quando",
           "mecanismo": "contorno-progressivo",
@@ -8374,12 +8047,6 @@
           "alvo": "estrela-na-fileira",
           "mecanismo": "contorno-progressivo",
           "detalhe": "Embaixo do palco, na fileira Personagens, a mão toca na estrela. A miniatura ganha o contorno dourado."
-        },
-        {
-          "ancora": "Toque em Cena Viva para abrir as gavetas.",
-          "alvo": "entrada-cena-viva",
-          "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca na linha amarela Cena Viva, na coluna da esquerda. As gavetas coloridas aparecem embaixo dela."
         },
         {
           "ancora": "Na gaveta amarela, toque no Encostar.",

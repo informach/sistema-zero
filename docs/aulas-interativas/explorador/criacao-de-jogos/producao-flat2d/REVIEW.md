@@ -16,7 +16,7 @@ Cada parte foi montada no editor só com os toques que a Helena manda.
 
 | O que apareceu | O que mudou |
 | --- | --- |
-| As gavetas do Explorador começam fechadas | A primeira montagem de cada aula manda tocar em Cena Viva |
+| As gavetas do Explorador ficavam escondidas na linha Cena Viva | Desde 24/12 elas ficam à vista na coluna, com o nome embaixo. A fala vai direto à gaveta |
 | O personagem só muda de casa com o jogo parado | Os cursos 1 e 7 mandam tocar em Começo antes de mudar alguém de lugar |
 | Se a pergunta vinha antes da regra que apaga a luz na mesa, o pássaro não pulava | Em qualquer ordem de montagem, a pergunta espera as outras regras começarem |
 | A faixa de objetivos e a janela de envio não tinham Ouvir | Agora têm. Segurar um bloco também fala, como na Faísca |
@@ -34,5 +34,5 @@ Cada parte foi montada no editor só com os toques que a Helena manda.
 
 ## Ainda depende de gente
 
-- O ensaio com crianças de 7 e 8 anos, num tablet de verdade. Olhar se elas acham a linha Cena Viva e se o quiz é lido sem ajuda.
+- O ensaio com crianças de 7 e 8 anos, num tablet de verdade. Olhar se elas acham a gaveta certa pelo nome e pela cor e se o quiz é lido sem ajuda.
 - As vozes e os vídeos.

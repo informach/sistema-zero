@@ -6,14 +6,14 @@
   "blocks": [
     {
       "key": "video-parte-5",
-      "plannedVideo": "Título: Encostou, ganhou\n\nOi! O nosso foguete já pousa. E a gente ganha o quê? Uma estrela no placar. E o jogo termina! Eu escolho o foguete. Abro as gavetas. O Encostar espera o foguete tocar na estrela. Embaixo, o Ganhar estrela. Um Som de festa. E o Fim. Quando a estrela vai para o placar: na subida ou no pouso? No pouso, quando os dois se encostam! Agora é a sua vez! Escolha o foguete. Toque em Cena Viva para abrir as gavetas. Na gaveta amarela, toque no Encostar. Na verde, toque no Ganhar estrela. Na rosa, toque no Som. Volte à verde e toque no Fim. Aperte Rodar. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a07-p05). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-foguete-na-mesa-3d.storyboard.md."
+      "plannedVideo": "Título: Encostou, ganhou\n\nOi! O nosso foguete já pousa. E a gente ganha o quê? Uma estrela no placar. E o jogo termina! Eu escolho o foguete. O Encostar espera o foguete tocar na estrela. Embaixo, o Ganhar estrela. Um Som de festa. E o Fim. Quando a estrela vai para o placar: na subida ou no pouso? No pouso, quando os dois se encostam! Agora é a sua vez! Escolha o foguete. Na gaveta amarela, toque no Encostar. Na verde, toque no Ganhar estrela. Na rosa, toque no Som. Volte à verde e toque no Fim. Aperte Rodar. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a07-p05). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-foguete-na-mesa-3d.storyboard.md."
     },
     {
       "key": "ponte-parte-5",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Toque em Cena Viva para abrir as gavetas. Em Quando, toque no Encostar e confira a estrela. Embaixo, ponha o Ganhar estrela, o Som e o Fim. Aperte Rodar. Funcionou? Toque em Verificar projeto."
+        "text": "Em Quando, toque no Encostar e confira a estrela. Embaixo, ponha o Ganhar estrela, o Som e o Fim. Aperte Rodar. Funcionou? Toque em Verificar projeto."
       }
     },
     {

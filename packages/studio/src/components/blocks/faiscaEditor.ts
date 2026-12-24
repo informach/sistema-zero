@@ -63,38 +63,19 @@ export interface FaiscaEditorOptions {
   isMuted?: () => boolean
 }
 
-function cenaDrawer(workspace: Blockly.WorkspaceSvg) {
-  const toolbox = workspace.getToolbox()
-  if (!(toolbox instanceof Blockly.Toolbox)) return
-  return toolbox
-    .getToolboxItems()
-    .find(
-      (item): item is Blockly.CollapsibleToolboxCategory =>
-        item instanceof Blockly.CollapsibleToolboxCategory && item.getName() === 'Cena Viva',
-    )
-}
-
-/** A primeira edição do Explorador atualiza “Blocos deste jogo” enquanto a criança já
- * pode estar escolhendo a próxima ação na Cena Viva. Preserve a abertura, sem abrir
- * uma gaveta que estava fechada ou cujo conteúdo saiu da aula. */
+/** A paleta do Explorador se refaz quando a criança escolhe outro personagem (os "Quando" passam a
+ * nascer com ele). A gaveta que estava aberta continua aberta; a que saiu da paleta, não. */
 export function keepCenaDrawerOpen(workspace: Blockly.WorkspaceSvg): (() => void) | undefined {
-  const parent = cenaDrawer(workspace)
-  if (!parent?.isExpanded()) return
   const selected = workspace.getToolbox()?.getSelectedItem()
-  const name =
-    selected instanceof Blockly.ToolboxCategory && parent.getChildToolboxItems().includes(selected)
-      ? selected.getName()
-      : null
+  if (!(selected instanceof Blockly.ToolboxCategory)) return
+  const name = selected.getName()
   return () => {
-    const updated = cenaDrawer(workspace)
-    if (!updated) return
-    updated.setExpanded(true)
-    if (!name) return
-    const child = updated
-      .getChildToolboxItems()
-      .find((item) => item instanceof Blockly.ToolboxCategory && item.getName() === name)
     const toolbox = workspace.getToolbox()
-    if (child && toolbox?.getSelectedItem() !== child) toolbox?.setSelectedItem(child)
+    if (!(toolbox instanceof Blockly.Toolbox)) return
+    const drawer = toolbox
+      .getToolboxItems()
+      .find((item) => item instanceof Blockly.ToolboxCategory && item.getName() === name)
+    if (drawer && toolbox.getSelectedItem() !== drawer) toolbox.setSelectedItem(drawer)
   }
 }
 

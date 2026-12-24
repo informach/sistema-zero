@@ -11,7 +11,7 @@ import { FirstStepsTour } from './FirstStepsTour'
  * O passeio de primeiros passos (D6, 11/2026): só com `firstStepsTour` (o Estúdio livre; a aula
  * nunca), no jogo de blocos, e uma vez por perfil — "Pular" lembra.
  */
-function mount(tour: boolean) {
+function mount(tour: boolean, explorador = false) {
   const stores = createStudioStores({ persistence: 'none' })
   stores.project.setState({
     project: createEmptyProject('01J0000000000000000000TOUR', 'Meu jogo'),
@@ -19,7 +19,7 @@ function mount(tour: boolean) {
   } as never)
   const wrap = (node: ReactElement) => (
     <StudioStoresContext.Provider value={stores}>
-      <StudioConfigProvider value={{ ...STANDALONE_CONFIG, firstStepsTour: tour }}>
+      <StudioConfigProvider value={{ ...STANDALONE_CONFIG, firstStepsTour: tour, explorador }}>
         {node}
       </StudioConfigProvider>
     </StudioStoresContext.Provider>
@@ -37,6 +37,15 @@ describe('FirstStepsTour', () => {
     mount(false)
     await wait(1400)
     expect(screen.queryByRole('dialog', { name: 'Primeiros passos' })).toBeNull()
+  })
+
+  it('no Explorador são dois balões: as gavetas e o Rodar', async () => {
+    mount(true, true)
+    await wait(1400)
+    expect(screen.getByRole('dialog').textContent).toContain('1 de 2')
+    fireEvent.click(screen.getByRole('button', { name: 'Próximo' }))
+    expect(screen.getByRole('dialog').textContent).toContain('Rodar')
+    expect(screen.queryByRole('button', { name: 'Próximo' })).toBeNull()
   })
 
   it('quatro balões; "Pular" encerra e não volta mais neste perfil', async () => {

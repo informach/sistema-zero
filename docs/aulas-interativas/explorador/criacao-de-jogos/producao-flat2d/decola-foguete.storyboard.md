@@ -30,30 +30,28 @@ Duração estimada: 43 s (pela fala) · Elenco: Helena, Zappy, Dedé criança, D
 
 ## Clipe criacao-de-jogos-explorador-a05-p02 · Começa no escuro
 
-Duração estimada: 41 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
+Duração estimada: 36 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “A nossa mesa está vazia, e a luz está acesa.” | detalhe | O palco claro, com a lâmpada acesa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
 | 2 | “Eu escolho a lâmpada.” | detalhe | Embaixo do palco, na fileira Personagens, a mão toca na lâmpada. A miniatura ganha o contorno dourado. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 3 | “Abro Cena Viva.” | detalhe | A mão toca na linha amarela Cena Viva, na coluna da esquerda. As gavetas coloridas aparecem embaixo dela. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 4 | “Pego o Começar.” | detalhe | A mão abre a gaveta amarela, Quando, e toca no bloco Começar. O bloco aparece na mesa, com a lâmpada dentro. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 5 | “Na gaveta roxa está o Acender.” | detalhe | A mão abre a gaveta roxa, Jeito, e toca no bloco Acender. Ele encaixa embaixo do programa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 6 | “Ele tem duas figuras: a lâmpada acesa e a apagada.” | detalhe | O menu do bloco abre. A mão escolhe a lâmpada apagada, e a palavra vira Apagar. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 7 | “Eu escolhi a apagada. Como o jogo vai começar?” | conjunto | O palco ainda claro. A mão está perto de Rodar. **Pausa de 3 s.** | Helena `escuta` | tudo | dar tempo de pensar |
-| 8 | “Tudo escuro!” | próximo | A mão toca em Rodar. A lâmpada apaga, e o palco escurece. | só a voz da Helena | Estúdio | mostrar o resultado no palco |
-| 9 | “Agora é a sua vez!” | detalhe | A mesa volta a ficar vazia, e a luz acende. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 10 | “Escolha a lâmpada.” | detalhe | Embaixo do palco, na fileira Personagens, a mão toca na lâmpada. A miniatura ganha o contorno dourado. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 11 | “Toque em Cena Viva para abrir as gavetas.” | detalhe | A mão toca na linha amarela Cena Viva, na coluna da esquerda. As gavetas coloridas aparecem embaixo dela. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 12 | “Na gaveta amarela, toque no Começar.” | detalhe | A mão abre a gaveta amarela, Quando, e toca no bloco Começar. Ele aparece na mesa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 13 | “Na gaveta roxa, toque no Acender.” | detalhe | A mão abre a gaveta roxa, Jeito, e toca no bloco Acender. Ele encaixa embaixo do programa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 14 | “Mude para a lâmpada apagada.” | detalhe | A mão toca na lâmpada do bloco e escolhe a apagada. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 15 | “Aperte Rodar.” | detalhe | A mão toca em Rodar, o botão verde em cima do palco. O palco escurece. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 16 | “Toque em Verificar projeto.” | próximo | A câmera acompanha a mão até Verificar projeto, à direita na faixa Objetivos do projeto, embaixo do editor. A mão toca o botão. | só a voz da Helena | Estúdio | como terminar a parte |
+| 3 | “Pego o Começar.” | detalhe | A mão abre a gaveta amarela, Quando, e toca no bloco Começar. O bloco aparece na mesa, com a lâmpada dentro. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 4 | “Na gaveta roxa está o Acender.” | detalhe | A mão abre a gaveta roxa, Jeito, e toca no bloco Acender. Ele encaixa embaixo do programa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 5 | “Ele tem duas figuras: a lâmpada acesa e a apagada.” | detalhe | O menu do bloco abre. A mão escolhe a lâmpada apagada, e a palavra vira Apagar. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 6 | “Eu escolhi a apagada. Como o jogo vai começar?” | conjunto | O palco ainda claro. A mão está perto de Rodar. **Pausa de 3 s.** | Helena `escuta` | tudo | dar tempo de pensar |
+| 7 | “Tudo escuro!” | próximo | A mão toca em Rodar. A lâmpada apaga, e o palco escurece. | só a voz da Helena | Estúdio | mostrar o resultado no palco |
+| 8 | “Agora é a sua vez!” | detalhe | A mesa volta a ficar vazia, e a luz acende. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 9 | “Escolha a lâmpada.” | detalhe | Embaixo do palco, na fileira Personagens, a mão toca na lâmpada. A miniatura ganha o contorno dourado. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 10 | “Na gaveta amarela, toque no Começar.” | detalhe | A mão abre a gaveta amarela, Quando, e toca no bloco Começar. Ele aparece na mesa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 11 | “Na gaveta roxa, toque no Acender.” | detalhe | A mão abre a gaveta roxa, Jeito, e toca no bloco Acender. Ele encaixa embaixo do programa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 12 | “Mude para a lâmpada apagada.” | detalhe | A mão toca na lâmpada do bloco e escolhe a apagada. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 13 | “Aperte Rodar.” | detalhe | A mão toca em Rodar, o botão verde em cima do palco. O palco escurece. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 14 | “Toque em Verificar projeto.” | próximo | A câmera acompanha a mão até Verificar projeto, à direita na faixa Objetivos do projeto, embaixo do editor. A mão toca o botão. | só a voz da Helena | Estúdio | como terminar a parte |
 
 **Termina em:** o resultado no palco e Verificar projeto em destaque, à direita na faixa Objetivos do projeto.
 
-**Acervo usado:** `palco-noite`, `lampada-na-fileira`, `entrada-cena-viva`, `gaveta-quando`, `gaveta-jeito`, `menu-da-luz`, `lampada`, `mesa`, `botao-rodar`, `botao-verificar`, `mao-crianca`.
+**Acervo usado:** `palco-noite`, `lampada-na-fileira`, `gaveta-quando`, `gaveta-jeito`, `menu-da-luz`, `lampada`, `mesa`, `botao-rodar`, `botao-verificar`, `mao-crianca`.
 
 ## Clipe criacao-de-jogos-explorador-a05-p03 · O toque que acende
 
@@ -104,35 +102,33 @@ Duração estimada: 42 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 
 ## Clipe criacao-de-jogos-explorador-a05-p05 · A pergunta do foguete
 
-Duração estimada: 63 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
+Duração estimada: 59 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Oi!” | médio da professora | A Helena sozinha, no centro, desde o primeiro quadro. Ela acena. O Estúdio só entra na fala seguinte. | Helena `aceno` | parede | cumprimentar antes de retomar o jogo |
 | 2 | “O nosso jogo começa no escuro e acende com um toque.” | detalhe | O Estúdio entra com os programas prontos. A luz acende, e o pássaro sorri. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
 | 3 | “Eu escolho o foguete.” | detalhe | Embaixo do palco, na fileira Personagens, a mão toca no foguete. A miniatura ganha o contorno dourado. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 4 | “Abro as gavetas.” | detalhe | A mão toca na linha amarela Cena Viva, na coluna da esquerda. As gavetas coloridas aparecem embaixo dela. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 5 | “Ponho um Ao tocar.” | detalhe | A mão abre a gaveta amarela, Quando, e toca no bloco Ao tocar. O bloco aparece na mesa, com o foguete dentro. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 6 | “E este é o Se. Ele faz uma pergunta.” | detalhe | A mão abre a gaveta laranja, Repetir e decidir, e toca no bloco Se. Ele encaixa embaixo do programa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 7 | “Ele pergunta se a luz está acesa. Só quando a resposta é sim, ele faz o que está dentro.” | detalhe | A figura da lâmpada acesa, no Se, ganha um contorno. Depois, o espaço de dentro pulsa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 8 | “Dentro dele, o Andar.” | detalhe | A mão abre a gaveta azul, Mover, e toca no bloco Andar. Ele entra sozinho no Se. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 9 | “Seta para cima, três casas.” | detalhe | A mão troca a seta para cima e o número para 3. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 10 | “Com a luz acesa, o que acontece quando eu toco no foguete?” | conjunto | O palco claro, com o foguete embaixo. A mão está perto dele. **Pausa de 3 s.** | Helena `escuta` | tudo | dar tempo de pensar |
-| 11 | “Decolou!” | próximo | A mão toca no foguete, e ele sobe três casas. | só a voz da Helena | Estúdio | mostrar o resultado no palco |
-| 12 | “Agora é a sua vez!” | detalhe | O programa do foguete some, e ele volta para baixo. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 13 | “Escolha o foguete.” | detalhe | Embaixo do palco, na fileira Personagens, a mão toca no foguete. A miniatura ganha o contorno dourado. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 14 | “Toque em Cena Viva para abrir as gavetas.” | detalhe | A mão toca na linha amarela Cena Viva, na coluna da esquerda. As gavetas coloridas aparecem embaixo dela. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 15 | “Na gaveta amarela, toque no Ao tocar.” | detalhe | A mão abre a gaveta amarela, Quando, e toca no bloco Ao tocar. Ele aparece na mesa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 16 | “Na laranja, toque no Se.” | detalhe | A mão abre a gaveta laranja, Repetir e decidir, e toca no bloco Se. Ele encaixa embaixo do programa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 17 | “Na azul, toque no Andar.” | detalhe | A mão abre a gaveta azul, Mover, e toca no bloco Andar. Ele entra no Se. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 18 | “Mude a seta para cima e o número para três.” | detalhe | A mão troca a seta e, depois, o número. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 19 | “Aperte Rodar.” | detalhe | A mão toca em Rodar, o botão verde em cima do palco. O palco escurece. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 20 | “Toque na lâmpada e, em seguida, no foguete.” | detalhe | A mão acende a luz e toca no foguete. Ele sobe. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 21 | “Toque em Verificar projeto.” | próximo | A câmera acompanha a mão até Verificar projeto, à direita na faixa Objetivos do projeto, embaixo do editor. A mão toca o botão. | só a voz da Helena | Estúdio | como terminar a parte |
+| 4 | “Ponho um Ao tocar.” | detalhe | A mão abre a gaveta amarela, Quando, e toca no bloco Ao tocar. O bloco aparece na mesa, com o foguete dentro. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 5 | “E este é o Se. Ele faz uma pergunta.” | detalhe | A mão abre a gaveta laranja, Repetir e decidir, e toca no bloco Se. Ele encaixa embaixo do programa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 6 | “Ele pergunta se a luz está acesa. Só quando a resposta é sim, ele faz o que está dentro.” | detalhe | A figura da lâmpada acesa, no Se, ganha um contorno. Depois, o espaço de dentro pulsa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 7 | “Dentro dele, o Andar.” | detalhe | A mão abre a gaveta azul, Mover, e toca no bloco Andar. Ele entra sozinho no Se. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 8 | “Seta para cima, três casas.” | detalhe | A mão troca a seta para cima e o número para 3. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 9 | “Com a luz acesa, o que acontece quando eu toco no foguete?” | conjunto | O palco claro, com o foguete embaixo. A mão está perto dele. **Pausa de 3 s.** | Helena `escuta` | tudo | dar tempo de pensar |
+| 10 | “Decolou!” | próximo | A mão toca no foguete, e ele sobe três casas. | só a voz da Helena | Estúdio | mostrar o resultado no palco |
+| 11 | “Agora é a sua vez!” | detalhe | O programa do foguete some, e ele volta para baixo. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 12 | “Escolha o foguete.” | detalhe | Embaixo do palco, na fileira Personagens, a mão toca no foguete. A miniatura ganha o contorno dourado. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 13 | “Na gaveta amarela, toque no Ao tocar.” | detalhe | A mão abre a gaveta amarela, Quando, e toca no bloco Ao tocar. Ele aparece na mesa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 14 | “Na laranja, toque no Se.” | detalhe | A mão abre a gaveta laranja, Repetir e decidir, e toca no bloco Se. Ele encaixa embaixo do programa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 15 | “Na azul, toque no Andar.” | detalhe | A mão abre a gaveta azul, Mover, e toca no bloco Andar. Ele entra no Se. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 16 | “Mude a seta para cima e o número para três.” | detalhe | A mão troca a seta e, depois, o número. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 17 | “Aperte Rodar.” | detalhe | A mão toca em Rodar, o botão verde em cima do palco. O palco escurece. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 18 | “Toque na lâmpada e, em seguida, no foguete.” | detalhe | A mão acende a luz e toca no foguete. Ele sobe. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 19 | “Toque em Verificar projeto.” | próximo | A câmera acompanha a mão até Verificar projeto, à direita na faixa Objetivos do projeto, embaixo do editor. A mão toca o botão. | só a voz da Helena | Estúdio | como terminar a parte |
 
 **Termina em:** o resultado no palco e Verificar projeto em destaque, à direita na faixa Objetivos do projeto.
 
-**Acervo usado:** `palco-noite`, `foguete-na-fileira`, `entrada-cena-viva`, `gaveta-quando`, `gaveta-repetir`, `bloco-se`, `gaveta-mover`, `bloco-andar`, `foguete`, `mesa`, `botao-rodar`, `botao-verificar`, `mao-crianca`.
+**Acervo usado:** `palco-noite`, `foguete-na-fileira`, `gaveta-quando`, `gaveta-repetir`, `bloco-se`, `gaveta-mover`, `bloco-andar`, `foguete`, `mesa`, `botao-rodar`, `botao-verificar`, `mao-crianca`.
 
 ## Clipe criacao-de-jogos-explorador-a05-p06 · Pula até a luz acender
 

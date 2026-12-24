@@ -4,8 +4,8 @@
  * voz, o `cenas.json`, os storyboards e a fala que o manifesto leva.
  *
  * Contrato das cenas: `docs/propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md`. O Estúdio dos
- * vídeos é o do Explorador: a criança abre a linha amarela "Cena Viva" antes das gavetas, escolhe o
- * personagem embaixo do palco e aperta Rodar.
+ * vídeos é o do Explorador: as gavetas ficam à vista na coluna da esquerda, com a figura e o
+ * nome; a criança escolhe o personagem embaixo do palco e aperta Rodar.
  *
  * Cada clipe é uma lista: um texto entre colchetes abre um parágrafo com o tom da voz; um texto solto
  * é fala sem plano próprio; uma `Batida` é a fala com o que aparece nela. A frase da batida é a âncora,
@@ -165,19 +165,12 @@ const quem = (diz: string, id: string, nome: string): Batida =>
   )
 const rodar = (diz: string, imagem: string): Batida =>
   ve(diz, 'botao-rodar', `A mão toca em Rodar, o botão verde em cima do palco. ${imagem}`)
-const ABRE = 'Toque em Cena Viva para abrir as gavetas.'
 /** Com o jogo rodando, tocar num personagem é jogar: para mudar alguém de casa, ele precisa parar. */
 const comeco = (diz: string, imagem: string): Batida =>
   ve(
     diz,
     'botao-comeco',
     `A mão toca em Começo, o botão azul em cima do palco, ao lado de Parar. ${imagem}`,
-  )
-const abreAsGavetas = (diz = ABRE): Batida =>
-  ve(
-    diz,
-    'entrada-cena-viva',
-    'A mão toca na linha amarela Cena Viva, na coluna da esquerda. As gavetas coloridas aparecem embaixo dela.',
   )
 const VERIFICAR: Batida = {
   diz: 'Toque em Verificar projeto.',
@@ -315,7 +308,11 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           'O Estúdio inteiro: a coluna da esquerda, a mesa vazia no meio e o palco à direita.',
         ),
         CALMA,
-        abreAsGavetas('Os blocos moram aqui, em Cena Viva.'),
+        ve(
+          'Os blocos moram nestas gavetas coloridas.',
+          'gavetas',
+          'As gavetas da coluna da esquerda ganham um contorno, uma de cada vez: Quando, Mover e Som. Ninguém toca nelas.',
+        ),
         pega(
           'O primeiro bloco é o Começar, na gaveta amarela.',
           'quando',
@@ -348,7 +345,6 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
         ),
         ...vez(
           'O robô volta ao começo e a mesa fica vazia, como a da criança.',
-          abreAsGavetas(),
           pega('Na gaveta amarela, toque no Começar.', 'quando', 'Começar', 'Ele aparece na mesa.'),
           pega('Na azul, toque no Andar.', 'mover', 'Andar'),
           ve(
@@ -608,7 +604,6 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
         ),
         CALMA,
         quem('Primeiro, eu escolho quem vai responder.', 'cachorro', 'no cachorro'),
-        abreAsGavetas('Abro as gavetas em Cena Viva.'),
         pega(
           'Este é o Ao tocar: ele espera um toque no personagem.',
           'quando',
@@ -634,7 +629,6 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
         ...vez(
           'A mesa volta a ficar vazia.',
           quem('Escolha o cachorro.', 'cachorro', 'no cachorro'),
-          abreAsGavetas(),
           pega(
             'Na gaveta amarela, toque no Ao tocar.',
             'quando',
@@ -719,7 +713,6 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
         ),
         CALMA,
         quem('Escolho o pássaro.', 'passaro', 'no pássaro'),
-        abreAsGavetas('Abro as gavetas de novo.'),
         pega(
           'Pego o Começar, porque ele some assim que o jogo começa.',
           'quando',
@@ -748,7 +741,6 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
         ...vez(
           'O programa novo some. Os dois de antes ficam.',
           quem('Escolha o pássaro.', 'passaro', 'no pássaro'),
-          abreAsGavetas(),
           pega('Na gaveta amarela, toque no Começar.', 'quando', 'Começar', 'Ele aparece na mesa.'),
           pega('Na gaveta roxa, toque no Aparecer.', 'jeito', 'Aparecer'),
           ve(
@@ -932,7 +924,6 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           'O peixe na lagoa e a mesa vazia.',
         ),
         CALMA,
-        abreAsGavetas('Eu abro Cena Viva.'),
         pega(
           'Pego o Começar: quando eu aperto Rodar, o programa dele começa.',
           'quando',
@@ -964,7 +955,6 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
         ),
         ...vez(
           'A mesa volta a ficar vazia.',
-          abreAsGavetas(),
           pega('Na gaveta amarela, toque no Começar.', 'quando', 'Começar', 'Ele aparece na mesa.'),
           pega('Na gaveta laranja, toque no Repetir.', 'repetir', 'Repetir'),
           pega('Na gaveta azul, toque no Andar.', 'mover', 'Andar', 'Ele entra no Repetir.'),
@@ -1058,7 +1048,6 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           'reação de criança',
         ),
         CALMA,
-        abreAsGavetas('Eu abro as gavetas.'),
         pega(
           'Na roxa está o Virar: ele olha para o outro lado.',
           'jeito',
@@ -1082,7 +1071,6 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
         ),
         ...vez(
           'Os dois Virar somem.',
-          abreAsGavetas(),
           pega(
             'Na gaveta roxa, toque no Virar.',
             'jeito',
@@ -1260,7 +1248,6 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
         ),
         CALMA,
         quem('Quem vai dar estrelas é a estrela, então eu escolho ela.', 'estrela', 'na estrela'),
-        abreAsGavetas('Abro Cena Viva.'),
         pega(
           'O Ao tocar espera um toque na estrela.',
           'quando',
@@ -1287,7 +1274,6 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
         ...vez(
           'A mesa volta a ficar vazia, e o placar, a zero.',
           quem('Escolha a estrela.', 'estrela', 'na estrela'),
-          abreAsGavetas(),
           pega(
             'Na gaveta amarela, toque no Ao tocar.',
             'quando',
@@ -1368,7 +1354,6 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
         'Toda partida começa do zero. Mas isso também é uma regra, e regra a gente escolhe!',
         CALMA,
         quem('Eu escolho o gato: ele vai cuidar do placar.', 'gato', 'no gato'),
-        abreAsGavetas('Abro as gavetas.'),
         pega('Pego o Começar.', 'quando', 'Começar', 'O bloco aparece na mesa, com o gato dentro.'),
         pega('Na gaveta verde, pego o Começar com.', 'cena', 'Começar com'),
         ve(
@@ -1391,7 +1376,6 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
         ...vez(
           'O programa do gato some.',
           quem('Escolha o gato.', 'gato', 'no gato'),
-          abreAsGavetas(),
           pega('Na gaveta amarela, toque no Começar.', 'quando', 'Começar', 'Ele aparece na mesa.'),
           pega('Na gaveta verde, ponha o Começar com.', 'cena', 'Começar com'),
           ve(
@@ -1562,7 +1546,6 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
         ),
         CALMA,
         quem('Eu escolho a lâmpada.', 'lampada', 'na lâmpada'),
-        abreAsGavetas('Abro Cena Viva.'),
         pega(
           'Pego o Começar.',
           'quando',
@@ -1588,7 +1571,6 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
         ...vez(
           'A mesa volta a ficar vazia, e a luz acende.',
           quem('Escolha a lâmpada.', 'lampada', 'na lâmpada'),
-          abreAsGavetas(),
           pega('Na gaveta amarela, toque no Começar.', 'quando', 'Começar', 'Ele aparece na mesa.'),
           pega('Na gaveta roxa, toque no Acender.', 'jeito', 'Acender'),
           ve(
@@ -1704,7 +1686,6 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
         'Agora é a vez do foguete. Ele só pode subir no claro.',
         CALMA,
         quem('Eu escolho o foguete.', 'foguete', 'no foguete'),
-        abreAsGavetas('Abro as gavetas.'),
         pega(
           'Ponho um Ao tocar.',
           'quando',
@@ -1733,7 +1714,6 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
         ...vez(
           'O programa do foguete some, e ele volta para baixo.',
           quem('Escolha o foguete.', 'foguete', 'no foguete'),
-          abreAsGavetas(),
           pega(
             'Na gaveta amarela, toque no Ao tocar.',
             'quando',
@@ -1914,7 +1894,6 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
         'O primeiro pedaço é o sapo pedindo ajuda.',
         CALMA,
         quem('Eu escolho o sapo.', 'sapo', 'no sapo'),
-        abreAsGavetas('Abro Cena Viva.'),
         pega(
           'Ponho o Ao tocar.',
           'quando',
@@ -1943,7 +1922,6 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
         ...vez(
           'A mesa volta a ficar vazia.',
           quem('Escolha o sapo.', 'sapo', 'no sapo'),
-          abreAsGavetas(),
           pega(
             'Na gaveta amarela, toque no Ao tocar.',
             'quando',
@@ -2047,7 +2025,6 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
         ),
         CALMA,
         quem('Isso! Eu escolho o robô.', 'robo', 'no robô'),
-        abreAsGavetas('Abro as gavetas.'),
         pega(
           'O Encostar espera os dois ficarem juntinhos.',
           'quando',
@@ -2079,7 +2056,6 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
         ...vez(
           'O programa do Encostar some.',
           quem('Escolha o robô.', 'robo', 'no robô'),
-          abreAsGavetas(),
           pega(
             'Na gaveta amarela, toque no Encostar.',
             'quando',
@@ -2257,7 +2233,6 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
         ),
         CALMA,
         quem('Eu escolho o foguete.', 'foguete', 'no foguete'),
-        abreAsGavetas('Abro Cena Viva.'),
         pega(
           'Pego o Começar.',
           'quando',
@@ -2288,7 +2263,6 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
         ...vez(
           'A mesa dos blocos fica vazia, e o foguete volta ao chão.',
           quem('Escolha o foguete.', 'foguete', 'no foguete'),
-          abreAsGavetas(),
           pega('Na gaveta amarela, toque no Começar.', 'quando', 'Começar', 'Ele aparece na mesa.'),
           pega('Na azul, toque no Andar.', 'mover', 'Andar'),
           ve(
@@ -2410,7 +2384,6 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
         CALMA,
         'Uma estrela no placar. E o jogo termina!',
         quem('Eu escolho o foguete.', 'foguete', 'no foguete'),
-        abreAsGavetas('Abro as gavetas.'),
         pega(
           'O Encostar espera o foguete tocar na estrela.',
           'quando',
@@ -2434,7 +2407,6 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
         ...vez(
           'O programa do Encostar some.',
           quem('Escolha o foguete.', 'foguete', 'no foguete'),
-          abreAsGavetas(),
           pega(
             'Na gaveta amarela, toque no Encostar.',
             'quando',
@@ -2645,7 +2617,6 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
         'Aqui eu uso o meu. No seu Estúdio aparece o que você desenhou.',
         CALMA,
         quem('Eu escolho o personagem.', 'heroi-da-crianca', 'no personagem desenhado'),
-        abreAsGavetas('Abro Cena Viva.'),
         pega(
           'Ponho o Ao tocar.',
           'quando',
@@ -2667,7 +2638,6 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
         ...vez(
           'A mesa volta a ficar vazia.',
           quem('Escolha o seu personagem.', 'heroi-da-crianca', 'no personagem desenhado'),
-          abreAsGavetas(),
           pega(
             'Na gaveta amarela, toque no Ao tocar.',
             'quando',
@@ -2697,7 +2667,6 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
         'Agora vem a regra: encostou, ganhou, e a estrela foge.',
         CALMA,
         quem('Quem foge é a estrela, então eu escolho ela.', 'estrela', 'na estrela'),
-        abreAsGavetas('Abro as gavetas.'),
         pega(
           'Pego o Encostar.',
           'quando',
@@ -2730,7 +2699,6 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
         ...vez(
           'O programa da estrela some.',
           quem('Escolha a estrela.', 'estrela', 'na estrela'),
-          abreAsGavetas(),
           pega(
             'Na gaveta amarela, toque no Encostar.',
             'quando',

@@ -65,6 +65,7 @@ import { useStudioShare, useStudioShareDisabledReason } from '../../studio/share
 import { useStudioTheme } from '../../studio/theme'
 import { useStudioTutor } from '../../studio/tutor'
 import { projectHas3DMaterials } from '../assets/has3DConsumer'
+import { useClassicDockTabs } from './classicDockTabs'
 import { ExploradorVersoes } from './ExploradorVersoes'
 import { frameSaveState, useStudioFrame } from './frame/useStudioFrame'
 import { HostMenuButton } from './HostMenuButton'
@@ -178,6 +179,7 @@ export function Topbar({ onExit, onPromoteToPro, canToggleTheme }: TopbarProps):
   const setConsoleVisibilityOverride = useUIStore((s) => s.setConsoleVisibilityOverride)
   const classicDockTab = useUIStore((s) => s.classicDock)
   const setClassicDock = useUIStore((s) => s.setClassicDock)
+  const dockTabs = useClassicDockTabs()
   const showTerminal = useUIStore((s) => s.showTerminal)
   const setShowTerminal = useUIStore((s) => s.setShowTerminal)
   const config = useStudioConfig()
@@ -482,7 +484,7 @@ export function Topbar({ onExit, onPromoteToPro, canToggleTheme }: TopbarProps):
   // Blocos e Ponte do clássico têm a gaveta sempre à vista (redesenho de 11/2026): o item abre e
   // fecha a aba "Mensagens do jogo" dela. No estreito a gaveta é uma aba fixa, e o item some.
   const classicDock = projectKind !== 'pro' && projectMode !== 'code'
-  if (config.console && classicDock && !isNarrow) {
+  if (classicDock && !isNarrow && dockTabs.includes('console')) {
     behaviors.console = {
       label: t(python ? 'pro.dock.messages.program' : 'pro.dock.messages.game'),
       icon: <IconMessageSquare />,
