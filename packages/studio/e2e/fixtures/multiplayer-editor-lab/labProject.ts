@@ -1,13 +1,17 @@
 /** O projeto da família (Jogo 2D + Multiplayer) que o laboratório do editor abre em quatro telas. */
-import { familyProject } from '../../../tests/multiplayer/fixtures'
+import { familyProjectFormat2 } from '../../../tests/multiplayer/fixtures'
 import { presentationSource } from '../multiplayer-editor-four/presentationSource'
 
 /**
  * O mesmo projeto vale para a sala local (importado no editor) e para a sala online, em que o
  * ensaio guarda esta cópia na conta de quem abre a sala (`multiplayer/tests/e2e/online-stack.ts`).
+ *
+ * No formato 2 do documento, o que o Estúdio grava no JavaScript (24/12/2026): os ensaios da sala
+ * online (família, Kids e tablet da escola) abrem o jogo como a criança o tem guardado. Sem a
+ * representação dos blocos, como o projeto de antes: o código é a fonte.
  */
 export function labProject() {
-  const project = familyProject('cooperative', 'game-2d')
+  const project = { ...familyProjectFormat2('cooperative', 'game-2d'), ir: null, blocksState: null }
   project.files['index.html'] = '<canvas id="tela"></canvas>'
   project.files['script.js'] += presentationSource
   return project

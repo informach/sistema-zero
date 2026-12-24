@@ -650,7 +650,7 @@ if (LESSON && escola && schoolInstitutions) {
  * Multiplayer (o modelo de aula não o traz; a autora o põe na aba "Jogar com a turma").
  */
 function lessonGame(): Record<string, unknown> {
-  // O documento do formato atual (3, com o ambiente JavaScript): só ele compila as regras da sala.
+  // O documento do formato 2, o que o Estúdio grava no JavaScript: a sala compila as regras dele.
   const game = labProject()
   return {
     ...game,
