@@ -10,7 +10,10 @@ import { carregarAcervo } from './acervo'
 const pasta = process.argv[2] ?? '.'
 mkdirSync(pasta, { recursive: true })
 const raiz = resolve(import.meta.dir, '../../../..')
-const FORA = new Set(['version', 'provenance', 'speech', 'bounds', 'init', 'img', 'scenes'])
+const FORA = new Set([
+  ...['version', 'provenance', 'speech', 'bounds', 'init', 'img', 'scenes', 'example', 'testLimit'],
+  ...['mechanic', 'words', 'original', 'skill', 'source', 'id', 'icon'],
+])
 /** YAML bem enxuto: uma linha por campo simples, listas curtas na mesma linha. */
 function escrever(valor: unknown, recuo: string): string {
   if (valor === null || valor === undefined || valor === '') return ''
@@ -47,15 +50,18 @@ function cenas(nome: string) {
     : null
 }
 type Interacao = Record<string, never> & { kind: string; prompt: string; hints?: string[] }
-function rodada(i: Interacao): string {
+function rodada(i: Interacao, cena: Record<string, unknown> = {}): string {
   const { kind, prompt, hints, config, solution, ...resto } = i as Record<string, any>
-  const linhas = [`  pergunta: ${prompt}`]
+  const ditos = new Set(Object.values(cena))
+  const linhas = ditos.has(prompt) ? [] : [`  pergunta: ${prompt}`]
+  const { version: _versao, provenance: _origem, ...sobra } = resto
   if (kind === 'choice') {
     const retornos: Record<string, string> = solution.feedbackByChoiceId ?? {}
     for (const c of config.choices) {
       const certa = c.id === solution.answerId
       const retorno = retornos[c.id]
-      const fala = !retorno || retorno === solution.explanation ? '' : `  → ${retorno}`
+      const semExplicacao = retorno?.replace(solution.explanation, '').trim()
+      const fala = semExplicacao ? `  → ${semExplicacao}` : ''
       if (c.id !== 'blank')
         linhas.push(`   ${certa ? '[CERTA]' : '-'} ${c.label ?? JSON.stringify(c)}${fala}`)
     }
@@ -66,8 +72,9 @@ function rodada(i: Interacao): string {
     if (c) linhas.push(`  dados:${c}`.trimEnd())
     linhas.push(`  gabarito:${escrever(solution, '    ')}`.trimEnd())
   }
-  if (hints?.length) linhas.push(`  dicas: ${hints.join(' | ')}`)
-  const mais = escrever(resto, '    ')
+  const novas = (hints ?? []).filter((h: string) => !ditos.has(h))
+  if (novas.length) linhas.push(`  dicas: ${novas.join(' | ')}`)
+  const mais = Object.keys(sobra).length ? escrever(sobra, '    ') : ''
   if (mais.trim()) linhas.push(`  mais:${mais}`.trimEnd())
   return linhas.join('\n')
 }
@@ -127,16 +134,16 @@ function porJogo(b: (typeof bibliotecas)[number], mapas: string | undefined): st
         const extra = Array.isArray(d)
           ? { dica: d[3], extra: d[2], dados: d[5] }
           : d
-            ? (({ hint, hints, lab, launch, label, rubric, order }: any) => ({
-                dica: hint ?? hints,
-                laboratorio: lab,
-                abertura: launch,
-                rotulo: label,
-                criterios: rubric,
-                ordem: order,
+            ? (({ hint, hints, lab, label, rubric, order }: any) => ({
+                ...(hint || hints ? { dica: hint ?? hints } : {}),
+                ...(lab ? { laboratorio: lab } : {}),
+                ...(label ? { rotulo: label } : {}),
+                ...(rubric ? { criterios: rubric } : {}),
+                ...(order ? { ordem: order } : {}),
               }))(d)
             : null
-        if (extra) linhas.push(`  no jogo:${escrever(extra, '    ')}`.trimEnd())
+        if (extra && Object.keys(extra).length)
+          linhas.push(`  no jogo:${escrever(extra, '    ')}`.trimEnd())
       }
   }
   return linhas
@@ -174,7 +181,7 @@ for (const b of bibliotecas) {
           linhas.push(`  cena (o que a tela mostra):${escrever(rounds[r], '    ')}`.trimEnd())
         linhas.push(
           workspace?.interaction
-            ? rodada(workspace.interaction)
+            ? rodada(workspace.interaction as unknown as Interacao, rounds[r])
             : `  tela:${escrever(workspace, '    ')}`.trimEnd(),
         )
       }
