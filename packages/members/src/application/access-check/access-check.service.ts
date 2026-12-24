@@ -1,11 +1,16 @@
 import { creativeToolAccessRef, creatorCommunityAccessRef } from '@sistemazero/core/creations'
 import { isCurrentFamilyCommerceProof } from '@sistemazero/core/family-commerce'
 import {
+  COMMUNITY_KIDS_PRODUCT_SKU,
   type FamilyTier,
   type FamilyTierView,
+  familyTierOrigin,
   institutionEntitlementOrigin,
 } from '@sistemazero/core/family-tier'
-import { familyTierOfEntitlements } from '../../domain/entitlement/family-tier'
+import {
+  familyTierEntitlementOf,
+  familyTierOfEntitlements,
+} from '../../domain/entitlement/family-tier'
 import { CLUBE_ACCESS_REF } from '../../domain/gamification/missions'
 import { LearningIdentityUnavailableError } from '../../domain/learning/learning-identity.errors'
 import type { EntitlementRepository } from '../../domain/ports/entitlement-repository.port'
@@ -230,7 +235,22 @@ export class AccessCheckService {
         }
       }
     }
+    // Não confundir o degrau permissivo de um curso avulso com o plano completo.
+    const familyCommunity =
+      profileId &&
+      active.some((entry) => {
+        if (entry.accessType !== 'all_kids_courses') return false
+        const snapshot = entry.toSnapshot()
+        const tier = familyTierEntitlementOf(snapshot)
+        return (
+          familyTierOrigin(tier) === 'outra' &&
+          !snapshot.sourceId.startsWith('scholarship:') &&
+          (tier.productSku === COMMUNITY_KIDS_PRODUCT_SKU ||
+            (snapshot.sourceKind === 'manual' && snapshot.offerId === null))
+        )
+      })
     return {
+      ...(familyCommunity ? { familyCommunity: true as const } : {}),
       access,
       nextChangeAt: boundaries.length ? new Date(Math.min(...boundaries)) : null,
       coverage,
