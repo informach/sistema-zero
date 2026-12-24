@@ -158,6 +158,46 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
     `school-closed` e `school-switched-off`.
   - A sala da turma não aparece ao responsável (`GuardianRoomsService` filtra e recusa) e, no Admin,
     o pedido do colega entra como `other` (o contrato do Admin não mudou).
+- **Exclusão, lápide e retenção (MP-55, migrations 0027 e 0028, `application/privacy/`).**
+  - **Quem pede:** só o Members, nas três exclusões (a conta pelo painel, a remoção adulta V2 e a
+    criança), por `POST /internal/v1/privacy/purge` (`@sistemazero/core/multiplayer/subject-purge`)
+    com o token do aviso (`MP_REVOCATION_TOKEN`); sem ele, a rota não existe. A exclusão do Members
+    só termina com o recibo daqui. `accountId` cobre o perfil adulto (mesmo id) e as SESSÕES da conta;
+    as crianças só entram quando vierem em `profileIds` (nunca por estarem na conta).
+  - **Ordem:** (1) lápide em `subject_purges` com a trava EXCLUSIVA `mp.purge:<id>`; (2) cópia da
+    lápide no armazenamento privado (`privacy/subject-purges/<id>.<escopo>.json`); (3) revogação:
+    salas abertas da pessoa (autora, anfitriã ou conta da autora) fechadas com `account-purged`,
+    lugares tirados nas salas dos outros (com aviso ao nó dono), convites, pedidos e vínculos de
+    confiança desfeitos (por `PURGE_SYSTEM_ACCOUNT`, o id nulo); (4) apagamento (`erase`). Falhou o
+    apagamento: a lápide fica sem `first_swept_at` e a varredura de 1 min repete. A segunda varredura
+    roda 25 h depois (`SECOND_SWEEP_AFTER_MS`).
+  - **A cerca mora no banco (0028):** os gatilhos `guard_purged_*` chamam
+    `assert_subjects_not_purged`, que toma a trava COMPARTILHADA `mp.purge:<id>` de cada pessoa e
+    recusa (`subject_purged`) sala, lugar novo (inserção, volta de `left`, consumo da reserva, reserva
+    ou sessão nova), convite, pedido (e pedido voltando a valer), vínculo e bilhete. A função é
+    VOLATILE de propósito: a consulta vê a lápide gravada enquanto ela esperava a trava. Na
+    transação de sala, a recusa vira `RoomRefusal('SPACE_FORBIDDEN')`; fora dela, a API responde 403.
+    A lápide nunca sai (`subject_purge_permanent`: sem DELETE, TRUNCATE nem troca de instante; o
+    alcance só cresce de `profile` para `account`).
+  - **Sala fechada:** a guarda (refeita a partir da 0026) aceita SÓ tirar `host_label` e `title`.
+    Sala com denúncia aberta fica sem nomes até a decisão (retenção justificada); as outras saem com
+    os objetos de `rooms/{id}/` e a cascata.
+  - **Depois de restaurar um backup:** o nó só fica pronto (`readyz`) depois de trazer de volta as
+    lápides copiadas (`reconcileTombstones`, `source = 'restore'`); a varredura apaga o que o backup
+    trouxe. Também a cada 6 h. Sem armazenamento privado, não há cópia (limite documentado).
+  - **Retenção** (`PrivacyRetentionService`, a cada hora; prazos em `retention-policy.ts`): convite
+    inválido 24 h; registro técnico (eventos, bilhetes, chaves vencidas, comandos e nomes da sala
+    fechada) 7 dias; auditoria (decisões, registro da escola, denúncia resolvida, a sala fechada com a
+    cascata, vínculo desfeito sem referência) 90 dias. A sala só sai depois do diário cifrado
+    (`room_journal_purges`, com armazenamento). Mudou prazo: mude `docs/operacao/multiplayer/privacidade-retencao.md`.
+  - **Registros redigidos:** todo `log` passa por `redactingLog` (`application/privacy/log-redaction.ts`):
+    nome de campo sensível (última palavra: `token`, `ticket`, `label`, `code`, `ip`…) e valor com
+    forma de JWT, código de convite, e-mail ou URL com query nunca saem.
+  - **Orçamentos por conta e por sala** (`application/abuse/request-budgets.ts`, `RATE_LIMITED`):
+    por cima dos limites da borda (por pessoa e, no socket, por IP). Na memória do processo; o
+    pedido repassado por outro nó não gasta de novo.
+  - **Fuzz** (`tests/unit/abuse-fuzz.test.ts`): semente fixa; `MP_FUZZ_ITERATIONS` aumenta as voltas
+    (o CI roda 20 000 num passo próprio do `ci-multiplayer`).
 - **Ensaio das telas** (`tests/e2e/supervision-stack.ts`): o Família e o Admin de verdade contra o
   serviço, a borda e os BFFs reais (o `tsconfig.test.json` mapeia o `@/` do Admin para isso).
 - **Quem pode jogar** é só a porta `HostingPolicy`. Na construção, `ConstructionTeamPolicy` (só a

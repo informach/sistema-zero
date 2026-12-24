@@ -8,6 +8,8 @@ export default defineConfig({
   schema: [
     './src/infrastructure/persistence/drizzle/schema.ts',
     './src/infrastructure/persistence/drizzle/schema-moderation.ts',
+    // MP-55: a lápide de quem foi excluído (`schema-privacy.ts`).
+    './src/infrastructure/persistence/drizzle/schema-privacy.ts',
   ],
   out: './migrations',
   dialect: 'postgresql',
