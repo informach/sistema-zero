@@ -124,6 +124,7 @@ async function conferirEspaco(page, texto, onde) {
   )
 }
 
+let guarda = false
 const pedidos = []
 await runFamiliaComponentBrowser(
   {
@@ -137,7 +138,30 @@ await runFamiliaComponentBrowser(
       // A moldura lê o número de decisões e os recados.
       if (url.pathname === '/api/familia/pendencias') return send({ count: 3, items: [] })
       if (url.pathname.includes('unread')) return send({ count: 1 })
-      // O Perfil abre o editor com a leitura canônica do cadastro.
+      // A mesma origem que a página recebeu para a criança escolhida.
+      if (guarda && url.pathname === `/api/familia/children/${THEO}/cadastro`)
+        return send({
+          profileId: THEO,
+          detailsVersion: 3,
+          guardianAuthorizationVersion: 1,
+          fullName: 'Theo Lima',
+          publicNickname: 'Theo',
+          birthDate: '2018-05-20',
+          avatarUrl: null,
+          whatsapp: null,
+          identityConfirmed: true,
+        })
+      if (guarda && url.pathname === `/api/familia/children/${THEO}/declaracao-etaria`)
+        return send({
+          profileId: THEO,
+          label: 'Theo',
+          birthDate: '2018-05-20',
+          profileAgeVersion: 3,
+          guardianAuthorizationVersion: 1,
+          status: { state: 'not_required', basis: 'restricted_education' },
+        })
+      if (guarda && url.pathname === `/api/familia/children/${THEO}/exclusao`)
+        return send({ removal: null })
       if (url.pathname === `/api/familia/children/${THEO}/cadastro`)
         return send({ kind: 'legacy_profile', profileId: THEO })
       // Autorizar um aparelho: o código e a lista de novo.
@@ -156,6 +180,7 @@ await runFamiliaComponentBrowser(
     for (const largura of [1440, 390]) {
       await page.setViewportSize({ width: largura, height: largura === 390 ? 844 : 1000 })
       const abrir = async (consulta, onde) => {
+        guarda = consulta.includes('guarda=1')
         pedidos.length = 0
         await page.goto(`${base}${consulta}`)
         await page.getByRole('heading', { level: 1, name: 'Theo' }).waitFor()
@@ -309,6 +334,24 @@ await runFamiliaComponentBrowser(
       await foto('perfil', onde)
       onde = `perfil com guarda a ${largura}`
       await abrir('?aba=perfil&guarda=1', onde)
+      await page.waitForFunction(() =>
+        [...document.querySelectorAll('input')].some((e) => e.value === 'Theo Lima'),
+      )
+      await page.getByRole('button', { name: 'Excluir o perfil', exact: true }).first().waitFor()
+      const faixas = page.getByRole('list', { name: 'Faixas' })
+      const partes = await faixas.locator('li > span:first-child').evaluateAll((nomes) =>
+        nomes.map((el) => {
+          const range = document.createRange()
+          // O complemento " · agora" pode ocupar uma linha só dele.
+          range.selectNodeContents(el.firstChild)
+          return range.getClientRects().length
+        }),
+      )
+      assert.deepEqual(partes, [1, 1, 1], `${onde}: nome de faixa quebrado`)
+      const colunas = await faixas.evaluate(
+        (el) => getComputedStyle(el).gridTemplateColumns.split(' ').length,
+      )
+      assert.equal(colunas, largura === 390 ? 1 : 3, onde)
       await conferirEspaco(page, /Quer só parar/, onde)
       await foto('perfil-guarda', onde)
     }

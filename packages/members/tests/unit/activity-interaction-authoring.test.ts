@@ -170,8 +170,9 @@ test('rodadas do Explorador Básico: as do catálogo passam e o avaliador é o a
   // As mecânicas do Explorador Básico existem desde o v8 e as do Intermediário desde o v9; o v11
   // trouxe a numérica em branco das provas: a evidência gravada leva o release de agora.
   expect(ACTIVITY_INTERACTION_EVALUATOR_RELEASE).toBe('activity-interactions-v15')
+  expect(EXPLORADOR_BASICO_ACTIVITIES).toHaveLength(32)
   const rounds = EXPLORADOR_BASICO_ACTIVITIES.flatMap((activity) => activity.rounds)
-  expect(rounds.length).toBeGreaterThan(0)
+  expect(rounds).toHaveLength(32 * 3)
   for (const round of rounds) {
     expect(isExploradorGame(round.config)).toBe(true)
     const issues = activityInteractionAuthoringIssues(
@@ -193,8 +194,9 @@ test('rodadas do Explorador Intermediário: as do catálogo passam no avaliador 
     '@sistemazero/core/activity-games/catalog-explorador-intermediario'
   )
   const { isExploradorGame } = await import('@sistemazero/core/activity-games')
+  expect(EXPLORADOR_INTERMEDIARIO_ACTIVITIES).toHaveLength(32)
   const rounds = EXPLORADOR_INTERMEDIARIO_ACTIVITIES.flatMap((activity) => activity.rounds)
-  expect(rounds).toHaveLength(54)
+  expect(rounds).toHaveLength(32 * 3)
   for (const round of rounds) {
     expect(isExploradorGame(round.config)).toBe(true)
     const issues = activityInteractionAuthoringIssues(
@@ -216,8 +218,9 @@ test('rodadas do Explorador Avançado: as do catálogo passam no avaliador do ac
     '@sistemazero/core/activity-games/catalog-explorador-avancado'
   )
   const { isExploradorGame } = await import('@sistemazero/core/activity-games')
+  expect(EXPLORADOR_AVANCADO_ACTIVITIES).toHaveLength(32)
   const rounds = EXPLORADOR_AVANCADO_ACTIVITIES.flatMap((activity) => activity.rounds)
-  expect(rounds).toHaveLength(54)
+  expect(rounds).toHaveLength(32 * 3)
   for (const round of rounds) {
     expect(isExploradorGame(round.config)).toBe(true)
     const issues = activityInteractionAuthoringIssues(

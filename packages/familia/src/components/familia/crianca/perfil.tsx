@@ -144,7 +144,7 @@ function Faixa({ pagina }: { pagina: CriancaPagina }) {
   return (
     <section
       aria-labelledby="perfil-faixa"
-      className="sz-card flex min-w-0 flex-col gap-3.5 p-5 max-md:p-4"
+      className="@container sz-card flex min-w-0 flex-col gap-3.5 p-5 max-md:p-4"
     >
       <h2 id="perfil-faixa" className="sz-h2 [overflow-wrap:anywhere]">
         Por que {crianca.name} está na faixa {names.label(band)}
@@ -153,13 +153,13 @@ function Faixa({ pagina }: { pagina: CriancaPagina }) {
         A faixa muda a forma das telas, o tamanho dos botões e o jeito de explicar no Kids. Não é
         nota nem nível.
       </p>
-      <ol aria-label="Faixas" className="grid grid-cols-3 gap-2.5">
+      <ol aria-label="Faixas" className="grid grid-cols-1 gap-2.5 @min-[25rem]:grid-cols-3">
         {faixasVizinhas(band).map((faixa) => (
           <li
             key={faixa.band}
             aria-current={faixa.atual ? 'step' : undefined}
             className={cn(
-              'flex min-w-0 flex-col gap-0.5 rounded-[12px] border-[1.5px] px-3 py-2.5',
+              'flex min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-0.5 rounded-[12px] border-[1.5px] px-3 py-2.5 @min-[25rem]:flex-col @min-[25rem]:items-start',
               faixa.atual
                 ? 'border-(--parte) bg-(--parte-suave)'
                 : 'border-(--linha-forte) text-muted-foreground',

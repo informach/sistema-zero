@@ -28,7 +28,9 @@ type DoAno = Extract<FaiscaGameConfig, { mechanic: 'aula_exp_ano' }>
 const CARTAS = '[aria-label="Respostas"]'
 const doCurso: Rodada[] = Object.entries(AULAS_EXPLORADOR).flatMap(([aula, momentos]) =>
   momentos.flatMap((m, i) =>
-    m.config.mechanic === 'aula_exp_ano' ? [{ nome: `aula ${aula}.${i + 1}`, ...m }] : [],
+    m.config.mechanic === 'aula_exp_ano'
+      ? [{ nome: `aula ${aula}.${i + 1}`, config: m.config, solution: m.solution }]
+      : [],
   ),
 )
 const daBiblioteca = (nivel: string, jogos: typeof EXPLORADOR_BASICO_ACTIVITIES): Rodada[] =>
