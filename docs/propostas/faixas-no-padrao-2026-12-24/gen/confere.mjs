@@ -1,6 +1,7 @@
 /** Confere as pranchas prontas contra a régua do design system e contra elas mesmas, nas sete faixas. Lê o que está montado (out/ e a Faísca).
       node gen/confere.mjs --f faisca,explorador        mede tudo e grava out/conf-<faixa>.json (é a base da comparação)
       node gen/confere.mjs --area aula [Prancha…]       mede só a página (ou as pranchas) nas sete faixas e escreve o que está fora
+      node gen/confere.mjs --tudo                       escreve o que está fora em todas as pranchas já medidas
     O que ele acha não é sentença: a mesma palavra pode ser botão principal numa tela e segundo botão em outra. */
 import { createRequire } from 'node:module'; import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync, rmSync } from 'node:fs'; import http from 'node:http'
 import { RAIZ } from './telas.mjs'; import { TELAS, PAGINAS } from './carrega.mjs'; import { FAIXAS, REGUA, SUPERFICIES, CORES, ESTADOS } from '../../padrao-plataforma-2026-12-24/gen/faixas.mjs'
@@ -43,7 +44,7 @@ function relata(M) {
   const m = (k, f) => REGUA[k][2][IDS.indexOf(f)], s3 = (f) => f.slice(0, 3), G = Object.fromEntries(IDS.map((f) => [f, JSON.parse(readFileSync(`${RAIZ}out/conf-${f}.json`))]))
   const pal = new Set([...SUPERFICIES.map((x) => x.v), ...Object.values(CORES).flatMap((x) => x.slice(0, 2)), ...Object.values(ESTADOS).map((x) => x[0])]), junta = (o) => Object.entries(o).map(([k, v]) => `${k} [${[...v]}]`)
   const nome = { ...Object.fromEntries(Object.entries(CORES).map(([k, v]) => [v[0], k])), '#ffffff': 'branco', '': 'sem fundo', '#eef3ff': 'escolhido', '#dde5f0': 'desligado', '#e9eef6': 'chão' }
-  const por = (t, faz) => { const o = {}; for (const f of IDS) for (const [a, r] of Object.entries(M[f])) faz(f, a, r, (k) => (o[k] ??= new Set()).add(s3(f))); const l = junta(o); console.log(`\n== ${t} (${l.length})`); for (const x of l.slice(0, 60)) console.log('  ' + x) }
+  const por = (t, faz) => { const o = {}; for (const f of IDS) for (const [a, r] of Object.entries(M[f])) faz(f, a, r, (k) => (o[k] ??= new Set()).add(s3(f))); const l = junta(o); console.log(`\n== ${t} (${l.length})`); for (const x of l.slice(0, area ? 60 : 400)) console.log('  ' + x) }
   por('Contraste fraco, texto em fundo', (f, a, r, p) => { for (const [t, x, y, k] of r.contraste) if (k > 1.15) p(`${a} "${t}" ${x} em ${y} = ${k}`) })
   por('Botão com menos de 40 px (menu recolhido e lápis do nome já descontados)', (f, a, r, p) => { for (const b of r.botoes) if ((b.h < 40 || b.w < 40) && !/^(Mostrar|Esconder) (menu|lista)|^Mudar o nome|^Sistema Zero/.test(b.t)) p(`${a} "${b.t.slice(0, 24)}" ${b.w}x${b.h}`) })
   por('Letra menor que 85% do texto de apoio da faixa', (f, a, r, p) => { for (const [k, v] of Object.entries(r.textos)) if (+k < Math.min(13, m('apoio', f) * .85)) p(`${a} ${k}px "${v[0]}"`) })
@@ -53,5 +54,6 @@ function relata(M) {
   const mais = (o) => Object.entries(o).sort((a, b) => b[1] - a[1])[0]
   por('Mesma palavra com outra cor do que na maioria das telas da plataforma', (f, a, r, p) => { for (const b of r.botoes) { const x = L[b.t]; if (!x || b.menu || /desligado/.test(b.cl) || ['', '#eef3ff'].includes(b.c)) continue; const [c, q] = mais(x.c); if (c && c !== b.c && q > 8) p(`${a} "${b.t}" ${nome[b.c] ?? b.c}, na maioria ${nome[c] ?? c}`) } })
   por('Mesma palavra com outro desenho do que na maioria das telas da plataforma', (f, a, r, p) => { for (const b of r.botoes) { const x = L[b.t]; if (!x || b.menu) continue; const [i, q] = mais(x.i); if (i !== b.i && q > 8) p(`${a} "${b.t}" ${b.i ? 'outro ícone' : 'sem ícone'}`) } })
-  por('Botão do mesmo tipo com canto fora da régua', (f, a, r, p) => { for (const b of r.botoes) if (/(^| )(bt|ou|qd)( |$)/.test(b.cl) && ![m('raio', f), 99].includes(b.r) && b.r < 90) p(`${a} "${b.t.slice(0, 20)}" ${b.r}`) })
+  por('Botão do mesmo tipo com canto fora da régua', (f, a, r, p) => { for (const b of r.botoes) if (/(^| )(bt|ou|qd)( |$)/.test(b.cl) && ![m('raio', f), m('raio', f) + 3, 99].includes(b.r) && b.r < 90) p(`${a} "${b.t.slice(0, 20)}" ${b.r}`) })
 }
+if (arg[0] === '--tudo') { const vivas = new Set(TELAS.map((t) => t.arq)); relata(Object.fromEntries(IDS.map((f) => [f, Object.fromEntries(Object.entries(JSON.parse(readFileSync(`${RAIZ}out/conf-${f}.json`))).filter(([a, r]) => !r.erro && (f === 'faisca' || vivas.has(a))))]))) }

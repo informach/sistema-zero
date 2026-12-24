@@ -38,7 +38,8 @@ O sistema já guarda por 30 dias (`studio/src/projects/gameMarks.ts:34`, `pinta/
 
 | Página | Faixas | Conferido em | O que muda só no desenho ou na palavra |
 |---|---|---|---|
-| Criar: escolhas, "Ver todas" e aviso da próxima faixa | Explorador | `kids/explorador/criar.tsx:55-86`, `446-465`, `app/criar/page.tsx:246-273` | Nada além do visual |
+| Criar: escolhas, "⋯" em cada criação e "Ver todas" | Explorador | `kids/explorador/criar.tsx:55-86`, `446-465` | Nada além do visual. O aviso da próxima faixa não existe no Explorador |
+| Criar: aviso da próxima faixa | Construtor e Inventor | `app/criar/page.tsx:246-273` | Nada além do visual |
 | Criar: ferramentas com o nível, lista com filtro, etiquetas, "Ver por ferramenta" | Construtor e Inventor | `app/criar/page.tsx:285-422`, `kids/construtor/construtor-acervo.tsx:81-222` | "Meu acervo" vira "Minhas criações". A dica da Ponte continua só no Inventor |
 | Criar: orientação, etiquetas das ferramentas, filtro, dúvidas abertas, "Organizar e arquivar" | Arquiteto | `app/criar/page.tsx:97-209`, `kids/arquiteto/arquiteto-criacoes.tsx:33-128` | O Zappy acompanha a orientação |
 | Criar: orientação, criações por ferramenta e planos | Visionário e Realizador | `app/criar/page.tsx:423-506`, `kids/creator-works.tsx:30-212` | Visual do Arquiteto, com o Zappy |
@@ -56,11 +57,11 @@ O sistema já guarda por 30 dias (`studio/src/projects/gameMarks.ts:34`, `pinta/
 | Baixar tudo no Molda, com andamento | Construtor ao Realizador | `molda/src/components/gallery/GalleryScreen.tsx:182-247`, `919` | "Cancelar" vira "Parar", e aparece uma barra |
 | Mudar o nome | Todas | `pinta/src/components/gallery/GalleryScreen.tsx:1066-1105`, `studio/src/components/projects/ProjectCard.tsx:355-382` | Entra a miniatura. No Estúdio, um botão "Guardar" ao lado do campo |
 | Espaço cheio | Todas | `pinta/src/core/copy.ts:393` | O aviso de texto vira janela, com o caminho para a galeria |
-| Criar novo no Estúdio | Todas | `studio/src/components/projects/NewProjectModal.tsx:199-692`, `studio/src/projects/explorador/ExploradorGamesGallery.tsx:298-376` | Os emojis viram figuras ou quadrados coloridos. Os passos no alto continuam só no Arquiteto |
-| Criar novo no Pinta e no Molda | Todas | `pinta/src/components/gallery/NewAssetDialog.tsx:406-765`, `molda/src/components/gallery/NewAssetDialog.tsx:268-480` | As bolinhas ganham "Passo 1 de 4" (Molda, "de 3") |
+| Criar novo no Estúdio | Todas | `studio/src/components/projects/NewProjectModal.tsx:199-692`, `studio/src/projects/explorador/ExploradorGamesGallery.tsx:298-376` | Os emojis viram figuras ou quadrados coloridos. Os passos no alto continuam só no Arquiteto. Ao abrir, do Construtor ao Visionário aparece só o Jogo 2D e "Mais criações"; no Realizador, Em branco, Jogo 2D e Jogo 3D |
+| Criar novo no Pinta e no Molda | Todas | `pinta/src/components/gallery/NewAssetDialog.tsx:406-765`, `molda/src/components/gallery/NewAssetDialog.tsx:268-480` | As bolinhas ganham "Passo 1 de 4" no Pinta. No Molda, "de 3" aparece só na textura e no céu: o modelo abre na hora, sem passos |
 | Meus planos de jogos | Todas | `pensa/src/board/PensaBoardApp.tsx:690-1010` | Nada além do visual |
 | Ferramenta fora do acesso | Todas | `kids/explorador/ferramenta-fechada.tsx`, `kids/kids-locked-product.tsx:30-114` | No Realizador, "Ver com o meu responsável" vira "Conhecer a Comunidade", porque a pessoa já é adulta |
-| Pôr no Mural | Construtor ao Realizador | `studio/src/components/layout/ShareDialog.tsx:128-140`, `937-1036` | Duas colunas. Conferir é do Construtor; "O que você fez e testou", do Inventor; a autoria, do Arquiteto |
+| Pôr no Mural | Construtor ao Realizador | `studio/src/components/layout/ShareDialog.tsx:128-140`, `937-1036` | Duas colunas. "Antes de mostrar" e "De onde veio" são do Construtor e do Inventor (`core/src/creator-tools/pedagogical-presentation.ts:137`); "O que você fez e testou", só do Inventor; "Sobre o seu projeto", do Arquiteto. O Visionário e o Realizador têm a janela simples |
 
 ## 3. O que pensei e não entrou
 
