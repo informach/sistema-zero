@@ -1,6 +1,8 @@
 import { afterEach, expect } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { AdminCapacitySchema } from '@sistemazero/core/multiplayer/admin-rooms'
 import type { CapacityNode } from '../../src/application/operations/capacity-policy'
+import { CapacityReportService } from '../../src/application/operations/capacity-report.service'
 import type { RoomCreateObservation } from '../../src/application/rooms/room.service'
 import { RoomRefusal } from '../../src/domain/room-refusal'
 import { UsageLedger } from '../../src/infrastructure/observability/usage-ledger'
@@ -248,3 +250,71 @@ dbTest(
   },
   30_000,
 )
+
+dbTest(
+  'o painel da capacidade e do custo sai no contrato do Admin, só para a equipe',
+  async () => {
+    const f = await capacityFixture({ certifiedRooms: 3 })
+    await f.fillCapacity()
+    const ledger = new UsageLedger({
+      db: f.rig.db.orm,
+      resources: {
+        sample: () => ({
+          source: 'cgroup' as const,
+          cpuSeconds: 100,
+          memoryUsedBytes: 1e9,
+          memoryLimitBytes: 8e9,
+        }),
+      },
+      clock: f.rig.clock.now,
+    })
+    ledger.sample()
+    // 20 s depois (as salas reservadas ainda estão no prazo de 30 s e contam).
+    f.rig.clock.set(new Date(f.rig.clock.now().getTime() + 20_000).toISOString())
+    ledger.sample()
+    ledger.egress('snapshot', 5_000_000)
+    await ledger.flush()
+    // A composição grava cada recusa da criação assim (o teste de integração confere a métrica).
+    await ledger.refused('global-rooms')
+    const report = new CapacityReportService({
+      db: f.rig.db.orm,
+      clock: f.rig.clock.now,
+      capacity: { activeRooms: 3, basis: 'provisional', certifiedRooms: null },
+      self: async () => ({ node: randomUUID(), state: 'ready', rooms: 3, slots: 32 }),
+      peers: async () => {
+        throw new Error('registro fora')
+      },
+      budgetBrl: 100,
+    })
+    const view = AdminCapacitySchema.parse(await report.report(teamActor()))
+    expect(view).toMatchObject({
+      activeRooms: 3,
+      openRooms: 3,
+      utilization: 1,
+      level: 'expand',
+      nodesKnown: false,
+      refusalsLast24h: [{ cause: 'global-rooms', count: 1 }],
+    })
+    expect(view.nodes).toHaveLength(1)
+    expect(view.cost.measured.memoryGbSeconds).toBeCloseTo(20, 6)
+    expect(view.cost.measured.egressBytes).toBe(5_000_000)
+    expect(view.cost.totalBrl).toBeGreaterThan(0)
+    expect(view.cost.budgetLevel).toBe('normal')
+    // Quem não é da equipe (ou fala em nome de outra pessoa) não lê.
+    const customer = { ...teamActor(), role: 'customer' }
+    expect(await refusalCodeOf(report.report(customer))).toBe('SPACE_FORBIDDEN')
+    const delegated = { ...teamActor(), delegatedSession: true }
+    expect(await refusalCodeOf(report.report(delegated))).toBe('SPACE_FORBIDDEN')
+  },
+  30_000,
+)
+
+async function refusalCodeOf(operation: Promise<unknown>) {
+  try {
+    await operation
+  } catch (error) {
+    if (error instanceof RoomRefusal) return error.code
+    throw error
+  }
+  return 'ACEITO'
+}
