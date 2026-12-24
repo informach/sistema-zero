@@ -26,7 +26,7 @@ describe('aviso de publicação retirada (MP-25)', () => {
   test('manda com o token próprio do aviso, na rota privada, e só conta 200 como entregue', async () => {
     const sent: { url: string; init: RequestInit }[] = []
     const fake = (status: number) =>
-      (async (url: URL | RequestInfo, init?: RequestInit) => {
+      (async (url: string | URL | Request, init?: RequestInit) => {
         sent.push({ url: String(url), init: init ?? {} })
         return new Response('{"rooms":1}', { status })
       }) as typeof fetch

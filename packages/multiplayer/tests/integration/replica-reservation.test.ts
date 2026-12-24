@@ -408,10 +408,10 @@ describe.skipIf(!enabled)('MP-17: reserva em duas réplicas, com queda entre cad
       30_000,
     )
     await expectRecoveredOnB(room.roomId, room.generation)
-    for (const [n, player] of players.entries()) {
-      const back = await player.join(gatewayB, room.roomId, room.generation)
-      expect({ n, slot: back.slot }).toEqual({ n, slot: slots[n] })
-    }
+    const backSlots: number[] = []
+    for (const player of players)
+      backSlots.push((await player.join(gatewayB, room.roomId, room.generation)).slot)
+    expect(backSlots).toEqual(slots)
     const fifth = new Player()
     const refused = await fifth.seat(gatewayB, room.roomId, room.generation + 1)
     expect(refused.body.error?.code).toBe('PLAYER_LIMIT')

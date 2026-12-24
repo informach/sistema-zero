@@ -12,7 +12,7 @@ const TOKEN = 't'.repeat(48)
 
 function recorder(status = 200) {
   const sent: { url: string; init: RequestInit }[] = []
-  const fetch = (async (url: URL | RequestInfo, init?: RequestInit) => {
+  const fetch = (async (url: string | URL | Request, init?: RequestInit) => {
     sent.push({ url: String(url), init: init ?? {} })
     return new Response('{"rooms":1}', { status })
   }) as typeof globalThis.fetch
