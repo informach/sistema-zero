@@ -2,7 +2,7 @@
 
 Bibliotecas `visionario-matematica-basico` (25 jogos, 75 rodadas, 244 casos) e `visionario-matematica-avancado` (25 jogos, 75 rodadas, 307 casos); provas `obmep-3-fase-1` (20 questões), `obmep-3-fase-2` (6 questões com itens a, b e c), `canguru-j` (30) e `canguru-s` (30).
 
-**Conferido.** Li todos os 551 casos e as 86 questões. Vi as fotos das 150 rodadas e das 4 provas. Refiz todas as contas de cabeça e as das provas também por programa. Colhi na tela as duas dicas de cada um dos 551 casos. Joguei 44 casos, em umas 40 rodadas: 12 no Básico e 32 no Avançado, com todos os tipos de tarefa menos o de encaixar peças. Fiz a 2ª fase da OBMEP do plano até a correção e abri o Canguru J na questão 16.
+**Conferido.** Li todos os 551 casos e as 86 questões. Vi as fotos das 150 rodadas e das 4 provas. Refiz todas as contas de cabeça e as das provas também por programa. Colhi na tela as duas dicas de cada um dos 551 casos. Joguei 49 casos, em 34 rodadas: 14 no Básico e 35 no Avançado, com todos os tipos de tarefa menos o de encaixar peças. Fiz a 2ª fase da OBMEP do plano até a correção e abri o Canguru J na questão 16.
 **Não conferido.** Não ouvi a voz, não testei em tablet nem com adolescente. Não terminei as montagens de peças (Básico 25.2 e Avançado 25.2; a soma das peças fecha). Não entreguei a 1ª fase nem os Cangurus. Do Intermediário, só li as perguntas.
 
 ## Parecer
@@ -30,7 +30,7 @@ Bibliotecas `visionario-matematica-basico` (25 jogos, 75 rodadas, 244 casos) e `
 ## As perguntas abertas
 | Onde | Quantas | Como a tela responde | Aprende sozinha? |
 |---|---|---|---|
-| Básico 10.1, 10.2 e 25.3 e semelhantes | 3 | "O que já expliquei?" e resposta possível fechada | Só se abrir a resposta |
+| Básico 10.2, 10.3 e 25.3 | 3 | "O que já expliquei?" e resposta possível fechada | Só se abrir a resposta |
 | Avançado, escrever | 124 | Igual; cerca de 60 têm número ou sim/não que dava para corrigir | Pouco: errou a conta, não descobre |
 | Avançado, demonstração | 22 | Igual, com critérios | Sim, para quem compara com calma |
 | 2ª fase, item c | 6 | Três partes, critérios, nota própria e depois rubrica com modelo | Sim; falta a nota própria valer |
@@ -41,7 +41,7 @@ Bibliotecas `visionario-matematica-basico` (25 jogos, 75 rodadas, 244 casos) e `
 - **Título e conteúdo:** "Dados e chances" (9) não tem média nem gráfico; "Oficina de sólidos" (25) não tem cone nem cilindro.
 
 ## A escada sobe?
-Do Básico para o Intermediário, sim: entram logaritmo, inequação, lei dos cossenos, círculo e volume. Do Intermediário para o Avançado, só em parte: 13 a 19 e 21 a 23 sobem (indução, Hanói, invariantes, provas), mas 1.1, 1.2, 2.1, 4.1 a 4.3, 6.1 e 11.1 descem. Os dois últimos jogos de peças são iguais nos três níveis.
+Do Básico para o Intermediário, sim: entram logaritmo, inequação, lei dos cossenos, círculo e volume. Do Intermediário para o Avançado, só em parte: 13 a 19 e 21 a 23 sobem (indução, Hanói, invariantes, provas), mas 1.1, 1.2, 2.1, 4.1 a 4.3, 6.1 e 11.1 descem. As duas últimas rodadas da oficina de peças (25.2 e 25.3) são iguais nos três níveis.
 
 ## Cobertura
 Contei os três níveis. "Falta" quer dizer que não achei nenhum caso.
