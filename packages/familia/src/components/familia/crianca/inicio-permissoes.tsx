@@ -24,6 +24,7 @@ import { schoolTurnsZappyOff, schoolZappyUnconfirmed } from '@/lib/child-school'
 import type { ControlesDaCrianca, CriancaPagina } from '@/lib/crianca-data'
 import type { Read } from '@/lib/home-data'
 import { profileAgeOn } from '@/lib/profile-age'
+import { usePilotoDaFamilia } from './piloto-da-familia'
 
 type Props = {
   pagina: CriancaPagina
@@ -49,6 +50,7 @@ export function InicioPermissoes(props: Props) {
     )
     abrir(true)
   }, [chaves.leitura.state])
+  const piloto = usePilotoDaFamilia()
   const idade = profileAgeOn(crianca.birthDate, hoje)
   return (
     <section
@@ -85,13 +87,15 @@ export function InicioPermissoes(props: Props) {
       </div>
       <div className="flex flex-wrap items-center justify-between gap-3 border-border border-t pt-3">
         <p className="min-w-0 flex-[1_1_15rem] text-[0.9rem] text-muted-foreground">
-          {idade === null
-            ? 'No Mural, até 12 anos você aprova cada versão. Dos 13 aos 17, você recebe avisos e decide quando há dúvida sobre dados pessoais.'
-            : idade < 13
-              ? 'No Mural, você autoriza a participação e aprova cada versão antes da publicação.'
-              : idade < 18
-                ? 'Depois da sua autorização inicial, você recebe avisos na aba Semana. Se houver dúvida sobre dados pessoais, pedimos sua decisão antes de publicar.'
-                : 'O Mural continua sujeito à moderação.'}
+          {piloto
+            ? 'Uma autorização vale para novos jogos que passarem pela checagem. Veja os avisos na aba Semana. Você pode retirar um jogo do Mural ou pausar novas publicações aqui em Permissões.'
+            : idade === null
+              ? 'No Mural, até 12 anos você aprova cada versão. Dos 13 aos 17, você recebe avisos e decide quando há dúvida sobre dados pessoais.'
+              : idade < 13
+                ? 'No Mural, você autoriza a participação e aprova cada versão antes da publicação.'
+                : idade < 18
+                  ? 'Depois da sua autorização inicial, você recebe avisos na aba Semana. Se houver dúvida sobre dados pessoais, pedimos sua decisão antes de publicar.'
+                  : 'O Mural continua sujeito à moderação.'}
         </p>
         <a href="#tempo-e-aparelhos" className="sz-btn-outline min-h-11 text-sm">
           Tempo e aparelhos

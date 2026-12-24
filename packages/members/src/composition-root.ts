@@ -2284,6 +2284,7 @@ export async function createApplication(env: Env): Promise<Application> {
     muralPedidos: {
       service: new PedidosMuralService({ pedidos: pedidosMural, clock }),
       responsavel: new PedidosMuralDoResponsavelService({
+        hub,
         authority: guardianAuthority,
         pedidos: pedidosMural,
         clock,

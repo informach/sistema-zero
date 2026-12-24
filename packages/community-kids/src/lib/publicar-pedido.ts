@@ -1,4 +1,5 @@
 import type { PedidoMural } from '@sistemazero/core/mural/pedidos'
+import { conviteDoJogo } from '@sistemazero/core/mural/triagem'
 import type { CreationSource } from '@sistemazero/member-shell/lib/canonical-creations-cloud'
 import { dataUrlBase64ToBlob } from '@sistemazero/member-shell/lib/data-url'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
@@ -35,7 +36,7 @@ export async function publicarPedido({
   fonte,
   chave,
 }: {
-  pedido: PedidoMural
+  pedido: Jogo
   viewerId: string
   fonte: CreationSource
   /** A mesma em cada nova tentativa do mesmo pedido: o servidor não cria dois jogos. */
@@ -53,6 +54,15 @@ export async function publicarPedido({
     awaitingModeration?: boolean
     publicationId?: string
   } | null
+  if (!resposta.ok && corpo && 'error' in corpo) {
+    const code = (corpo.error as { code?: string } | null)?.code
+    if (code === 'MURAL_AJUSTAR_JOGO')
+      throw new Error(
+        'Seu jogo ficou guardado. Por enquanto o Mural aceita modelos conferidos, sem gravações ou textos pessoais.',
+      )
+    if (code === 'SOCIAL_PUBLICATION_REFUSED')
+      throw new Error('Sua família pode liberar o Mural em Permissões. Seu jogo continua guardado.')
+  }
   if (!resposta.ok) throw new Error(showcaseErrorMessage(corpo, FALHA))
   // A família liberou e a equipe ainda olha: o endereço de jogar só nasce depois disso.
   if (corpo?.awaitingModeration === true)
@@ -95,30 +105,18 @@ async function prepararPedido(
   }
   const form = new FormData()
   form.set('title', pedido.titulo)
-  form.set('description', DESCRICAO_DO_JOGO)
+  const piloto =
+    typeof location !== 'undefined' && location.hostname === 'community-kids-staging.up.railway.app'
+  form.set('description', piloto ? conviteDoJogo : DESCRICAO_DO_JOGO)
+  if (piloto) form.set('fromGallery', '1')
   form.set('clientIdempotencyKey', chave)
   form.set(
     'project',
     new File([JSON.stringify(projeto)], 'project.json', { type: 'application/json' }),
   )
-  if (pedido.capa) {
+  if (pedido.capa && !piloto) {
     const blob = dataUrlBase64ToBlob(pedido.capa)
     form.set('cover', new File([blob], 'cover', { type: blob.type || 'image/png' }))
   }
   return form
-}
-
-export async function pedirVersao(jogo: Jogo, viewerId: string, fonte: CreationSource) {
-  const form = await prepararPedido(jogo, viewerId, fonte, crypto.randomUUID())
-  form.set('familyRequest', '1')
-  form.set('fromGallery', '1')
-  const response = await fetch('/api/studio/publish-standalone', { method: 'POST', body: form })
-  const body = await response.json().catch(() => null)
-  if (
-    !response.ok ||
-    body?.familyReview !== 'requested' ||
-    body.pedido?.projetoId !== jogo.projetoId
-  )
-    throw new Error(showcaseErrorMessage(body, 'Não deu para pedir agora. Tente de novo.'))
-  return { pedido: body.pedido as PedidoMural }
 }

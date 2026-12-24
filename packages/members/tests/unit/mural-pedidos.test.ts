@@ -30,13 +30,18 @@ type Identidades = NonNullable<
   ConstructorParameters<typeof PedidosMuralDoResponsavelService>[0]['identidades']
 >
 
-function montar(allowed = true, identidades?: Identidades) {
+function montar(
+  allowed = true,
+  identidades?: Identidades,
+  hub?: ConstructorParameters<typeof PedidosMuralDoResponsavelService>[0]['hub'],
+) {
   const repo = new InMemoryPedidoMuralRepository()
   let tick = 0
   const clock = () => new Date(now.getTime() + tick++)
   const service = new PedidosMuralService({ pedidos: repo, clock })
   const requests: unknown[] = []
   const responsavel = new PedidosMuralDoResponsavelService({
+    hub,
     clock: () => now,
     authority: {
       async authorize(request) {
@@ -413,4 +418,37 @@ describe('as rotas', () => {
     )
     expect(decisao.status).toBe(403)
   })
+})
+
+test('retirada só com autoridade atual e no perfil solicitado', async () => {
+  const anterior = { ...process.env }
+  try {
+    process.env.RAILWAY_PROJECT_ID = '415d5a1c-5f75-432c-8445-b395d0977ce3'
+    process.env.RAILWAY_ENVIRONMENT_ID = 'f634cff6-aafb-4804-8b69-172fad4e946e'
+
+    const enviados: unknown[] = []
+    const hub = {
+      retirarDoMural: async (input: unknown) => {
+        enviados.push(input)
+        return true
+      },
+    }
+    const negado = montar(false, undefined, hub)
+    await expect(negado.responsavel.retirar(actor, IRMAO, PLAY)).rejects.toThrow()
+    expect(enviados).toHaveLength(0)
+    const ok = montar(true, undefined, hub)
+    expect(await ok.responsavel.retirar(actor, PERFIL, PLAY)).toEqual({
+      retirado: true,
+      playId: PLAY,
+    })
+    expect(ok.requests[0]).toMatchObject({ permission: 'manage_consents', profileId: PERFIL })
+    expect(enviados).toEqual([
+      { playId: PLAY, profileId: PERFIL, validUntil: new Date(now.getTime() + 1000).toISOString() },
+    ])
+  } finally {
+    for (const k of ['RAILWAY_PROJECT_ID', 'RAILWAY_ENVIRONMENT_ID']) {
+      if (anterior[k] === undefined) delete process.env[k]
+      else process.env[k] = anterior[k]
+    }
+  }
 })

@@ -17,6 +17,8 @@ import {
   pessoasDoMural,
 } from '@/lib/family-showcase'
 import type { FrameChild } from '@/lib/frame-child'
+import { usePilotoDaFamilia } from '../crianca/piloto-da-familia'
+import { RetirarDoMural } from '../crianca/retirar-do-mural'
 
 /** O botão pequeno dos cartões, com o alvo de 44 px da mesa. */
 const BOTAO = 'sz-btn-outline min-h-11 px-4 text-[0.85rem]'
@@ -163,10 +165,18 @@ function CartaoDaFamilia({
   remix: RemixDaFamilia | null
   agora: Date
 }) {
+  const piloto = usePilotoDaFamilia()
+  const [retirado, setRetirado] = useState(false)
   const crianca = item.authorKind === 'child'
   const tom = useChildTone(pessoa?.crianca?.band) as CSSProperties
   const href = familyShowcaseHref(item, kidsBase)
   const nome = pessoa?.nome ?? item.displayName
+  if (retirado)
+    return (
+      <p className="sz-card p-4" role="status">
+        “{item.title}” saiu do Mural. O original continua no Estúdio.
+      </p>
+    )
   return (
     <article
       style={tom}
@@ -221,6 +231,16 @@ function CartaoDaFamilia({
           )}
         </div>
       </div>
+      {piloto && crianca && item.playId ? (
+        <div className="px-4 pb-4">
+          <RetirarDoMural
+            perfil={item.authorId}
+            playId={item.playId}
+            titulo={item.title}
+            aoRetirar={() => setRetirado(true)}
+          />
+        </div>
+      ) : null}
     </article>
   )
 }

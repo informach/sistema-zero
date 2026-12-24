@@ -1,3 +1,4 @@
+import { pilotoMural } from '@sistemazero/core/mural/triagem'
 import { PintaAccountSession } from '@sistemazero/member-shell/components/creator/pinta-account-session'
 import { VozDaAplicacao } from '@sistemazero/member-shell/components/voz-da-aplicacao'
 import { AcessoSchema } from '@sistemazero/member-shell/lib/arquipelago-contracts'
@@ -9,6 +10,7 @@ import { CommunityFrame } from '@/components/community/community-frame'
 import { AdultGamificationProvider } from '@/components/community/gamification-provider'
 import { PreferenciasDeUsoNoHtml } from '@/components/familia/account/como-prefiro-usar'
 import { BandNamesProvider } from '@/components/familia/band-names-provider'
+import { PilotoDaFamilia } from '@/components/familia/crianca/piloto-da-familia'
 import { FaixaDaEquipe } from '@/components/familia/estados/faixa-da-equipe'
 import { FamilyLockListener } from '@/components/familia/parents/family-lock-listener'
 import { actorLabel } from '@/lib/act'
@@ -88,7 +90,9 @@ export default async function AppLayout({ children }: { children: React.ReactNod
               fallbackNavegador={process.env.RAILWAY_ENVIRONMENT_NAME === 'staging'}
               ativa={ownAccount && Boolean(getEnv().ELEVENLABS_API_KEY)}
             >
-              {children}
+              <PilotoDaFamilia value={ownAccount && pilotoMural(process.env)}>
+                {children}
+              </PilotoDaFamilia>
             </VozDaAplicacao>
           </PintaAccountSession>
         </CommunityFrame>

@@ -139,7 +139,7 @@ export function ChildLimits({
 export type Chaves = ReturnType<typeof useChaves>
 
 /** A leitura das chaves e do tempo de uso, a gravação de uma chave por vez e o "Desfazer". */
-function useChaves(
+export function useChaves(
   profileId: string,
   name: string,
   readUsage: boolean,

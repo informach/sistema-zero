@@ -121,14 +121,14 @@ function publicacao(opts: {
     } as never,
     muralPedidos: createMuralPedidoGate(gateway as never),
   })
-  const publicar = async (fields: Record<string, string> = {}) => {
+  const publicar = async (fields: Record<string, string> = {}, jogo: unknown = project) => {
     const data = new FormData()
     data.set('clientIdempotencyKey', crypto.randomUUID())
     data.set('title', 'Gato na praia')
     data.set('description', 'Um gato que pula na praia.')
     data.set(
       'project',
-      new File([JSON.stringify(project)], 'project.json', { type: 'application/json' }),
+      new File([JSON.stringify(jogo)], 'project.json', { type: 'application/json' }),
     )
     for (const [key, value] of Object.entries(fields)) data.set(key, value)
     const request = new Request('https://kids.test/api/studio/publish-standalone', {
@@ -437,4 +437,26 @@ describe('o BFF do Família: o responsável lê os pendentes e decide', () => {
     expect((await f.decidir({ decisao: 'aprovar', recado: 'oi', outro: 1 })).status).toBe(400)
     expect(f.calls).toEqual([])
   })
+})
+
+test('piloto não reutiliza um pedido aprovado nem pede decisão por jogo', async () => {
+  const anterior = { ...process.env }
+  try {
+    process.env.RAILWAY_PROJECT_ID = '415d5a1c-5f75-432c-8445-b395d0977ce3'
+    process.env.RAILWAY_ENVIRONMENT_ID = 'f634cff6-aafb-4804-8b69-172fad4e946e'
+
+    for (const idade of [6, 12, 13, 17]) {
+      const f = publicacao({ faixa: 'explorador', idade, aprovado: PEDIDO })
+      const r = await f.publicar()
+      expect(r.status).toBe(422)
+      expect(await r.json()).toMatchObject({ error: { code: 'MURAL_AJUSTAR_JOGO' } })
+      expect(f.hubCalls).toEqual([])
+      expect(f.gatewayCalls.some((x) => x.path.includes('mural/pedidos'))).toBe(false)
+    }
+  } finally {
+    for (const k of ['RAILWAY_PROJECT_ID', 'RAILWAY_ENVIRONMENT_ID']) {
+      if (anterior[k] === undefined) delete process.env[k]
+      else process.env[k] = anterior[k]
+    }
+  }
 })

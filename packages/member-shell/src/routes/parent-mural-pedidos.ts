@@ -5,6 +5,7 @@ import {
   DecisaoPedidoMuralSchema,
   PedidosMuralDoResponsavelSchema,
 } from '@sistemazero/core/mural/pedidos'
+import { pilotoMural } from '@sistemazero/core/mural/triagem'
 import { isSameOriginRequest } from '../lib/csrf'
 import type { CallOpts, GatewayResponse } from '../server/gateway'
 import type { SessionModule } from '../server/session'
@@ -78,6 +79,36 @@ export function createParentMuralPedidosRoutes(
         return cause instanceof RequestBodyTooLargeError
           ? error('PAYLOAD_TOO_LARGE', 'O pedido ultrapassa o tamanho permitido.', 413)
           : invalido()
+      }
+      if (
+        pilotoMural(process.env) &&
+        body &&
+        typeof body === 'object' &&
+        'decisao' in body &&
+        body.decisao === 'retirar' &&
+        Object.keys(body).length === 1
+      ) {
+        // Para uma retirada, o identificador é o do jogo publicado. O Hub confere a autoria.
+        try {
+          const playId = pedido.data
+          const result = await gateway(
+            `/members/parents/children/${profile.data}/mural-pedidos/${playId}/retirar`,
+            { method: 'POST', signal: request.signal, timeoutMs: 10000, body: {} },
+          )
+          if (result.status === 403 || result.status === 404)
+            return error(
+              'FORBIDDEN',
+              'Confira se você pode decidir por esta criança e se o jogo ainda está no Mural.',
+              403,
+            )
+          const data = result.body as { playId?: unknown; retirado?: unknown } | null
+          if (result.status !== 200 || data?.playId !== playId || data.retirado !== true)
+            return indisponivel()
+          return response({ playId, retirado: true })
+        } catch {
+          request.signal.throwIfAborted()
+          return indisponivel()
+        }
       }
       const command = DecisaoPedidoMuralSchema.safeParse(body)
       if (!command.success) return invalido()
