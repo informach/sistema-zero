@@ -314,6 +314,9 @@ export function createOnlineLabSession(deps: OnlineLabDeps): OnlineLabSession {
   async function retire(active: NonNullable<typeof current>) {
     const presentation = active.presentation
     active.presentation = null
+    // A rodada nova da sala tem o MESMO `simulationId` (o servidor usa o id da sala em todas as
+    // rodadas): sem esquecer a apresentada, a rodada seguinte nunca montaria a tela dela.
+    active.presentedSimulation = null
     await presentation?.close('replaced').catch((error) => console.error('[multiplayer]', error))
     // Só tira a tela se nada novo foi montado nela enquanto a antiga fechava.
     if (current === active && !active.presentation && inLobby(active)) deps.unmount()

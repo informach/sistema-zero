@@ -303,9 +303,9 @@ describe('laboratório online no editor (só a equipe): abrir, entrar, jogar e r
     expect(r.unmounted).toEqual([1])
     expect(session.state).toMatchObject({ phase: 'lobby', problem: null })
     expect(fake.closes).toBe(0)
-    // O retrato da rodada nova que chega antes do aviso de que ela começou não monta nada.
-    const next = 'a0000000-0000-4000-8000-000000000099'
-    fake.state(confirmedSnapshot({ simulationId: next }))
+    // O retrato da rodada nova que chega antes do aviso de que ela começou não monta nada. A rodada
+    // nova tem o MESMO simulationId da anterior (o servidor usa o id da sala em todas as rodadas).
+    fake.state(confirmedSnapshot({ tick: 1 }))
     await settle()
     await settle()
     expect(r.mounted).toHaveLength(1)
