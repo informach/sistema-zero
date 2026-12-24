@@ -1,0 +1,120 @@
+name: Conferência editorial exclusiva de staging
+on:
+  push:
+    branches: ['ops/catalogo-staging-20dez']
+    paths: ['.github/workflows/catalogo-staging-20dez.yml']
+permissions:
+  contents: read
+concurrency:
+  group: operacao-catalogo-staging-20dez
+  cancel-in-progress: false
+jobs:
+  catalogo:
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '8e2ba3f5e99df10755933ae7d77d5356d58f056f'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: a98885125f8c4b739578522f61154b42004b6e77
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-railway
+            .railway
+            scripts/ci
+            scripts/release
+            docs/aulas-interativas/faisca/criacao-de-jogos
+            scripts/cursos/remoto
+      - uses: ./.github/actions/setup-railway
+      - name: Conferir as capas da trilha de jogos
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+          RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
+          RAILWAY_SSH_KNOWN_HOSTS: ${{ secrets.RAILWAY_SSH_KNOWN_HOSTS }}
+        run: |
+          node --input-type=module <<'NODE'
+          import {execFileSync} from 'node:child_process'
+          import {prepareSsh} from './scripts/ci/kids-journey-rollout.mjs'
+          import {stagingJourney as target} from './scripts/release/kids-journey-targets.mjs'
+          function remote(cmd,input,retry=0){
+           const ssh=prepareSsh(process.env)
+           const env={HOME:process.env.HOME,PATH:process.env.PATH,RAILWAY_API_TOKEN:process.env.RAILWAY_TOKEN}
+           try{
+            let output=''
+            try{
+             output=execFileSync('railway',['ssh','-p',target.project,'-e',target.environment,'-s',target.members,'-i',ssh.identity,'--','bun','-e',cmd],{env,input,encoding:'utf8',stdio:["pipe","pipe","pipe"],timeout:170000,maxBuffer:10485760})
+            }catch(e){
+             output=String(e.stdout??'')
+             const seconds=Number(String(e.stderr??'').match(/You are being ratelimited. Try again in (\d+) seconds/)?.[1])
+             if(!output&&seconds>0&&seconds<2700&&retry<3){
+               console.log('CATALOGO espera',seconds)
+               execFileSync('sleep',[String(seconds+8)])
+               return remote(cmd,input,retry+1)
+             }
+             const codes=(String(e.stderr??'')+' '+output).match(/rate limit|ECONNRESET|handshake|WebSocket|not found|timed out|closed|ssh connection|unavailable|too many|forbidden|cannot connect|unauthorized|permission denied|refused|no active|no running|service not|failed to|invalid|token expired|limit exceeded|broken pipe|connection reset|\b[45]\d\d\b/ig)||[]
+             if(!output.includes("SZ_CATALOGO=")) console.log('CATALOGO canal',JSON.stringify({status:e.status,signal:e.signal,codes:codes.slice(0,6),bytes:output.length,diagnostico:String(e.stderr??'').slice(0,310).split(/\s+/).map(x=>/^[a-zA-Z.:_-]{1,17}$/.test(x)?x:'*').join(' ')}))
+            }
+            const result=output.split(/\r?\n/).find(l=>l.startsWith('SZ_CATALOGO='))
+            if(!result)throw Error(output.match(/SZ_FALHA=[A-Za-z0-9_ ]{1,55}/)?.[0]??'Sem recibo de staging')
+            return JSON.parse(result.slice(12))
+           }finally{ssh.dispose()}
+          }
+
+          import {readFileSync} from 'node:fs'
+          import {gzipSync,gunzipSync} from 'node:zlib'
+          const read=f=>JSON.parse(readFileSync(f,'utf8'))
+          const dir='docs/aulas-interativas/'
+          const mail=execFileSync('git',['show','-s','--format=%ae','a98885125f8c4b739578522f61154b42004b6e77'],{encoding:'utf8'}).trim().toLowerCase()
+          if(!mail.endsWith('@informach.com.br'))throw Error('Identidade não reconhecida')
+          async function verified(email){
+           const e=process.env
+           if(e.RAILWAY_ENVIRONMENT_ID!=='f634cff6-aafb-4804-8b69-172fad4e946e'||e.RAILWAY_PROJECT_ID!=='415d5a1c-5f75-432c-8445-b395d0977ce3'||e.RAILWAY_ENVIRONMENT_NAME!=='staging'||e.RAILWAY_SERVICE_NAME!=='members')throw Error('alvo')
+           const sql=new Bun.SQL(e.DATABASE_URL)
+           try{
+           const [row]=await sql.begin('read only',tx=>tx`select id from auth.users where email=${email} and status='active' and role in ('superadmin','admin')`)
+           if(!row)throw Error('Sem administrador ativo correspondente')
+           return {environmentId:e.RAILWAY_ENVIRONMENT_ID,actorId:row.id}
+           }finally{await sql.close()}
+          }
+          function request(source,fn,payload){
+           const body=JSON.stringify({payload,mail})
+           const cmd=source+'\n'+verified.toString()+'\nconst data=JSON.parse(new TextDecoder().decode(Bun.gunzipSync(Buffer.from("'+gzipSync(body).toString('base64')+'","base64"))));try{const p=await verified(data.mail);const result=await ('+fn.toString()+')(p,data.payload);console.log("SZ_CATALOGO="+JSON.stringify(result))}catch(e){console.log("SZ_FALHA="+(e.message==="Sem administrador ativo correspondente"?e.message:"Operacao recusada "+(e.code||"")));process.exitCode=1}'
+           if(Buffer.byteLength(cmd)>82000){
+             const b64=gzipSync(body).toString('base64')
+             return remote(cmd.replace('"'+b64+'"','(await Bun.stdin.text()).trim()'),b64)
+           }
+           return remote(cmd)
+          }
+          import {createHash} from 'node:crypto'
+          const expected={"oi-gato": "6665f79d8cc2041ff9bab14bfab5ed22ae17b432f22afc72ab257da9a7680076", "toca-que-eu-pulo": "6f10ad68951923726b8d7f71f5f426fff5af94917ec290b92f25efeacffc351c", "o-caminho-da-estrela": "5531cbe711b1672aee4033313dc3277c57cf1333ea6cd796dcbe27cc0bc4acd2", "de-novo-de-novo": "1e50bd8586e65e9090d6f746819c225c5f5f398b64eea71578a07f50f0e5f0a1", "acende-e-apaga": "d1013cc3f252fe405b86545dec2b75f8ec89ca3bcd053ca58040a7e866143d15", "pega-tres-estrelas": "8e151e570f7324df8e81c24ad23dca4fe254aa3c039f657edc27db46f48c48fb", "meu-jogo-na-mesa-3d": "b3d3f75a758e23e9fb6eb71f07d3ee5be179f3c5474b77019844c15da996b170"}
+          const source=readFileSync('scripts/cursos/remoto/cadastro.mjs','utf8').split('  const canon =')[0]+'  return assess(p,call)\n}\n'+assess.toString()
+          const course=payload=>request(source,async(p,payload)=>run({ambienteId:p.environmentId,ator:p.actorId,payload}),payload)
+          const dirGames=dir+'faisca/criacao-de-jogos/'
+
+          async function assess(p,call){
+           const {slug}=p.payload
+           if(!["oi-gato", "toca-que-eu-pulo", "o-caminho-da-estrela", "de-novo-de-novo", "acende-e-apaga", "pega-tres-estrelas", "meu-jogo-na-mesa-3d"].includes(slug))throw Error('alvo')
+           const list=await call('/courses?q='+slug+'&limit=100&offset=0')
+           const selected=list.items.filter(c=>c.slug===slug)
+           if(selected.length!==1)throw Error('curso')
+           const course=await call('/courses/'+selected[0].id)
+           if(course.status!=='published'||course.slug!==slug||course.audience!=='kids')throw Error('curso')
+           const marks=await call('/courses/'+course.id+'/band-markings')
+           const lessons=course.modules.flatMap(m=>m.lessons)
+           const stats=[]
+           for(const l of lessons){
+            const url='/lessons/'+l.id+'/draft'
+            const base=await call(url),pub=(await call(url+'/published')).document
+            const v=pub.blocks.filter(b=>b.content.kind==='video')
+            const stable=x=>JSON.stringify(x.blocks.filter(b=>b.content.kind!=='video'))
+            stats.push([v.length,v.filter(b=>b.content.posterUrl).length,v.every(b=>b.content.durationSeconds===2&&b.content.provider==='vimeo'),stable(base.document)===stable(pub),base.canUndoRestore])
+           }
+           return {previous:course.coverImageUrl??null,stats,marks:[marks.ageBand,marks.primaryArea],version:course.version}
+          }
+          for(const [slug,sha] of Object.entries(expected)){
+           const {previous,...data}=course({slug})
+           const path=previous?new URL(previous).pathname:''
+           console.log('CAPA24 '+slug+' '+JSON.stringify({...data,hash:createHash('sha256').update(previous??'').digest('hex'),staging:path.includes('/staging/'),empty:!path,current:path.includes(sha)}))
+          }
+
+          NODE
