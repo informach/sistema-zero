@@ -145,7 +145,7 @@ export const cenaView2DSource = `
     ctx.ellipse(p.x, p.y + 48 * a.size, 46 * a.size, 10 * a.size, 0, 0, Math.PI * 2);
     ctx.fill();
     if (img) {
-      var rect = frameRect(a.quem, a.frame, img);
+      var rect = frameRect(a.quem, a.frame, img, faceKey);
       var sw = rect ? rect.sw : img.naturalWidth, sh = rect ? rect.sh : img.naturalHeight;
       // A5: a figura ocupa a casa (até 70% da largura e 72% da altura, com a grade no cenário inteiro).
       var scale = Math.min(CELL_W * 0.7 / sw, CELL_H * 0.72 / sh) * a.size * lift, dw = sw * scale, dh = sh * scale;
@@ -164,7 +164,7 @@ export const cenaView2DSource = `
       ctx.fill();
     }
     // Desenhos livres do Pinta e peças sem rosto não têm olhos ou boca mapeados.
-    if (faceKey && !integrated) {
+    if (faceKey && !integrated && !(rect && rect.hasFace)) {
       var face = G.loadImage(FACES[a.face]);
       var bx = p.x + size * 0.38, by = p.y - size * 0.42, br = 24;
       ctx.fillStyle = '#7b4fd6';

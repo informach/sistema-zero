@@ -6,6 +6,7 @@ import {
 import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import { CreatorPresentationControls } from '@sistemazero/ui/creator-presentation-controls'
 import { EditorFrameBar, EditorFrameHeader } from '@sistemazero/ui/editor-frame'
+import { CarinhasButton } from './Carinhas'
 import {
   FRAME_COPY,
   FramedEditorFooter,
@@ -670,6 +671,9 @@ function EditorTopbar({
           prefs={<CreatorPresentationControls />}
         />
         <EditorFrameBar label={FRAME_COPY.bar} end={undoRedo}>
+          {(asset.kind === 'pixel-sprite' || asset.kind === 'vector-sprite') && (
+            <CarinhasButton standalone />
+          )}
           {resizeButton}
           {resyncedNote}
           {commands}
@@ -706,6 +710,9 @@ function EditorTopbar({
           {asset.name}
         </span>
       </span>
+      {(asset.kind === 'pixel-sprite' || asset.kind === 'vector-sprite') && (
+        <CarinhasButton standalone />
+      )}
       {resizeButton}
       {undoRedo}
       <SaveBadge saveState={editorState.saveState} saveError={editorState.saveError} />

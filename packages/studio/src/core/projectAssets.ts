@@ -56,6 +56,8 @@ export interface ProjectSpriteHitbox {
 export interface ProjectSpriteMeta {
   frameW: number
   frameH: number
+  /** Logical rows per expression bank (normal, feliz, triste, bravo, surpreso). */
+  faceRows?: number
   animations: ProjectSpriteAnim[]
   /** OMITIDA quando o desenho preenche o quadro (payload antigo byte-idêntico). */
   hitbox?: ProjectSpriteHitbox
@@ -395,7 +397,14 @@ export function sanitizeSpriteMeta(raw: unknown): ProjectSpriteMeta | undefined 
   }
   if (animations.length === 0) return undefined
   const hitbox = sanitizeSpriteHitbox(r.hitbox)
-  return { frameW, frameH, animations, ...(hitbox ? { hitbox } : {}) }
+  const faceRows = toPositiveInt(r.faceRows)
+  return {
+    frameW,
+    frameH,
+    animations,
+    ...(faceRows ? { faceRows } : {}),
+    ...(hitbox ? { hitbox } : {}),
+  }
 }
 
 /**

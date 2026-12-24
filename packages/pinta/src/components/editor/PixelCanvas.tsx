@@ -74,6 +74,7 @@ import { ToolButton } from '../ui/Button'
 import { Copy, FlipHorizontal2, FlipVertical2, Trash2 } from '../ui/icons'
 import { useToast } from '../ui/Toast'
 import { useEditor, useEditorStores, useSession, useToolCuration } from './editorContext'
+import { FaceLayer } from './FaceLayer'
 import { isPintaModalOpen } from './useActionShortcuts'
 import { useWheelZoom } from './useWheelZoom'
 
@@ -976,7 +977,7 @@ export function PixelCanvas({ control, onSelectionChange }: PixelCanvasProps = {
             pela rolagem media errado. */}
         <div
           className="pin-checkerboard pin-paper"
-          style={{ width: bitmap.width * zoom, height: bitmap.height * zoom }}
+          style={{ position: 'relative', width: bitmap.width * zoom, height: bitmap.height * zoom }}
         >
           <canvas
             ref={canvasRef}
@@ -992,6 +993,7 @@ export function PixelCanvas({ control, onSelectionChange }: PixelCanvasProps = {
             aria-label={COPY.a11y.drawArea}
             role="img"
           />
+          <FaceLayer />
         </div>
       </div>
     </div>

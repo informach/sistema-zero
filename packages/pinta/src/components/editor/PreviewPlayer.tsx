@@ -30,7 +30,7 @@ import {
 } from '../../core/project'
 import { shortcut } from '../../core/shortcuts'
 import { flattenCelsOrBlank } from '../../pixel/layers'
-import { paintBitmap } from '../../pixel/render'
+import { paintCharacter } from '../../pixel/render'
 import { VectorFrameSvg } from '../../vector/VectorFrameSvg'
 import { ToolButton } from '../ui/Button'
 import { Dialog } from '../ui/Dialog'
@@ -102,7 +102,7 @@ export function PreviewPlayer({
     // Recolhido só existe a miniatura; aberto, só o canvas grande.
     const canvas = (collapsed ? miniCanvasRef : canvasRef).current
     if (canvas && shownBitmap && animated?.kind === 'pixel-sprite') {
-      paintBitmap(canvas, shownBitmap, resolveAssetPalette(animated))
+      return paintCharacter(canvas, shownBitmap, resolveAssetPalette(animated), animated.carinha)
     }
   }, [shownBitmap, animated, collapsed])
 
@@ -121,6 +121,7 @@ export function PreviewPlayer({
         />
       ) : (
         <VectorFrameSvg
+          face={animated.carinha}
           width={animated.frameWidth}
           height={animated.frameHeight}
           shapes={shownShapes ?? []}
@@ -147,6 +148,7 @@ export function PreviewPlayer({
           />
         ) : (
           <VectorFrameSvg
+            face={animated.carinha}
             width={animated.frameWidth}
             height={animated.frameHeight}
             shapes={shownShapes ?? []}

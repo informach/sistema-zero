@@ -296,18 +296,18 @@ export const cenaView3DSource = `
   // ---------------------------------------------------------------- figuras e peças
   var pictures = {};
   /** A figura (arte pronta ou desenho do Pinta, no quadro pedido) como textura de um canvas. */
-  function picture(name, frame, side) {
-    var key = name + '#' + frame + '#' + (side || 256);
+  function picture(name, frame, side, face) {
+    var key = name + '#' + frame + '#' + (side || 256) + '#' + (face || '');
     var hit = pictures[key];
     if (hit) return hit;
     var url = frame === 2 && READY2[name] ? READY2[name] : imageUrl(name);
     if (!url) return null;
-    hit = pictures[key] = { handle: G.loadImage(url), texture: null, aspect: 1, side: side || 256 };
+    hit = pictures[key] = { face: face, handle: G.loadImage(url), texture: null, aspect: 1, side: side || 256 };
     return hit;
   }
   function pictureReady(name, frame, hit) {
     if (hit.texture || !hit.handle || !hit.handle.loaded || !hit.handle.img) return !!hit.texture;
-    var img = hit.handle.img, rect = hit.rect = frameRect(name, frame, img);
+    var img = hit.handle.img, rect = hit.rect = frameRect(name, frame, img, hit.face);
     var sx = rect ? rect.sx : 0, sy = rect ? rect.sy : 0;
     var sw = rect ? rect.sw : img.naturalWidth || 256, sh = rect ? rect.sh : img.naturalHeight || 256;
     var side = hit.side || 256, scale = side / Math.max(sw, sh);
@@ -425,7 +425,7 @@ export const cenaView3DSource = `
   }
   function updateSprite(a, it) {
     if (!it.sprite) return;
-    var hit = picture(a.quem, a.frame);
+    var hit = picture(a.quem, a.frame, 0, pintaRows(a.quem) ? a.face : '');
     if (!hit && a.frame === 2) hit = picture(a.quem, 1);
     if (!hit || !pictureReady(a.quem, a.frame, hit)) return;
     if (it.sprite.material.map !== hit.texture) {
@@ -455,7 +455,7 @@ export const cenaView3DSource = `
   }
   /** A cara num balão roxo (como no palco 2D), em pé ao lado da cabeça de quem não troca de rosto. */
   function updateFace(a, it) {
-    var key = a.face && FACES[a.face] && !(it.caras && it.caras[a.face]) ? a.face : '';
+    var key = a.face && !pintaRows(a.quem) && FACES[a.face] && !(it.caras && it.caras[a.face]) ? a.face : '';
     if (key === it.faceKey) return;
     it.faceKey = key;
     if (it.face) {
