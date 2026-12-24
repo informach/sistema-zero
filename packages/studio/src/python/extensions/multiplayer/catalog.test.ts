@@ -208,13 +208,11 @@ describe('a paleta Python do Multiplayer é a do JavaScript', () => {
       const rule = codecById.get(ruleId(op))!
       expect(rule.category, op).toBe(screen.category)
       expect(rule.section, op).toBe(
-        op === 'for_each_player' ? 'Em todos os jogadores' : 'Regras do servidor',
+        op === 'for_each_player' ? 'Em todos os jogadores' : 'Regras da sala',
       )
     }
     for (const id of VALUE_PIECES)
-      expect(['Regras do servidor', 'Em todos os jogadores'], id).toContain(
-        codecById.get(id)!.section!,
-      )
+      expect(['Regras da sala', 'Em todos os jogadores'], id).toContain(codecById.get(id)!.section!)
     // Internos: leem documentos e conversões, fora da paleta.
     expect(
       PYTHON_MULTIPLAYER_CODECS.filter((codec) => codec.hidden).map((codec) => codec.id),

@@ -1,0 +1,23 @@
+# Cartão
+
+Junta tudo o que é de um assunto.
+
+## Quando usar
+
+- **Usar:** Para cada assunto da página.
+- **Não usar:** Cartão dentro de cartão.
+
+## Como é
+
+- **Partes:** Fundo branco, linha e degrau.
+- **Texto:** Nome em até duas linhas, sem corte.
+- **Para todos usarem:** O cartão que abre é um link só, com o nome inteiro.
+
+## O que muda por faixa
+
+O canto e o degrau descem um pouco a cada faixa. Hoje o canto cai de 28 para 22 e depois para 14 de uma vez.
+
+## No código
+
+- **Parte de:** `.kids-carta`
+- **Substitui:** `fx-carta`, `fx-carta-plana`, `kids-card`, `aq-carta`

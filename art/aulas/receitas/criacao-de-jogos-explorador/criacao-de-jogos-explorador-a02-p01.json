@@ -6,8 +6,8 @@
     "efeitos": [
       {
         "em": 8.71,
-        "efeito": "bichinho-do-jogo",
-        "volume": 0.45,
+        "efeito": "palma-do-jogo",
+        "volume": 0.7,
         "junto": true
       },
       {
@@ -524,33 +524,38 @@
         "vez": 1
       },
       "pose": "aceno",
-      "segundos": 1.5
+      "segundos": 1.5,
+      "junto": true
     },
     {
       "ator": "helena",
       "em": 1.9,
       "pose": "apontar-d",
       "segundos": 1.0,
-      "alvo": "zappy"
+      "alvo": "zappy",
+      "junto": true
     },
     {
       "ator": "helena",
       "em": 3.6,
       "pose": "olhar",
       "segundos": 1.7,
-      "alvo": "zappy"
+      "alvo": "zappy",
+      "junto": true
     },
     {
       "ator": "helena",
       "em": 6.57,
       "pose": "apresentar",
-      "segundos": 1.5
+      "segundos": 1.5,
+      "junto": true
     },
     {
       "ator": "helena",
       "em": 11.98,
       "pose": "bracos-abertos",
-      "segundos": 0.5
+      "segundos": 0.5,
+      "junto": true
     },
     {
       "ator": "dede-crianca",
@@ -638,13 +643,15 @@
       "ator": "helena",
       "em": 14.0,
       "pose": "apresentar",
-      "segundos": 1.5
+      "segundos": 1.5,
+      "junto": true
     },
     {
       "ator": "helena",
       "em": 35.13,
       "pose": "apresentar",
-      "segundos": 1.4
+      "segundos": 1.4,
+      "junto": true
     }
   ],
   "camera": [

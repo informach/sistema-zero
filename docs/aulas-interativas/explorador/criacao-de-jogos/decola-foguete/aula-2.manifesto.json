@@ -6,14 +6,14 @@
   "blocks": [
     {
       "key": "video-parte-5",
-      "plannedVideo": "Título: A pergunta do foguete\n\nOi! O nosso jogo começa no escuro e acende com um toque. Agora é a vez do foguete. Ele só pode subir no claro. Eu escolho o foguete. Ponho um Ao tocar. E este é o Se. Ele faz uma pergunta. Ele pergunta se a luz está acesa. Só quando a resposta é sim, ele faz o que está dentro. Dentro dele, o Andar. Seta para cima, três casas. Com a luz acesa, o que acontece quando eu toco no foguete? Decolou! Agora é a sua vez! Escolha o foguete. Na gaveta amarela, toque no Ao tocar. Na laranja, toque no Se. Na azul, toque no Andar. Mude a seta para cima e o número para três. Aperte Rodar. Toque na lâmpada e, em seguida, no foguete. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a05-p05). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/decola-foguete.storyboard.md."
+      "plannedVideo": "Título: A pergunta do foguete\n\nOi! O nosso jogo começa no escuro, e a luz acende com um toque. Agora é a vez do foguete. Ele só pode subir com a luz acesa. Eu toco no foguete, embaixo do palco. Abro a gaveta amarela, a da bandeira. Toco no Ao tocar, o da mãozinha. Antes de subir, o foguete precisa fazer uma pergunta, igual à porta do clube. O bloco da pergunta mora na gaveta laranja, a das setas que dão a volta. É este, com o ponto de interrogação. O nome dele é Se. Eu toco nele, e ele encaixa embaixo do Ao tocar. A figura diz qual é a pergunta. Aqui tem uma lâmpada acesa: a luz está acesa? Se a resposta é sim, acontece o que está neste espaço de dentro. Se é não, nada acontece. Aqui dentro, eu quero que o foguete suba. Eu abro a gaveta azul, a da seta. Toco no Andar, o das duas pegadas, e ele entra no Se. Toco na seta do bloco e escolho a que aponta para cima. Toco no número e escolho o três, para ele subir bem alto. Vou apertar Rodar. Primeiro, eu toco na lâmpada, e a luz acende. Agora está claro. O que acontece quando eu toco no foguete? A resposta foi sim, e ele decolou! Agora é a sua vez! Escolha o foguete, embaixo do palco. Abra a gaveta amarela, a da bandeira. Toque no Ao tocar, o da mãozinha. Abra a gaveta laranja, a das setas que dão a volta. Toque no Se, o do ponto de interrogação. Abra a gaveta azul, a da seta. Toque no Andar, o das duas pegadas. Toque na seta do Andar. Escolha a seta para cima. Agora, toque no número. Escolha o três. Aperte Rodar, o botão verde. Toque na lâmpada, para acender a luz. Depois, toque no foguete. O foguete subiu? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a05-p05). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/decola-foguete.storyboard.md."
     },
     {
       "key": "ponte-parte-5",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Escolha o foguete. Ponha o Ao tocar. Em Repetir e decidir, toque no Se. Dentro dele, ponha o Andar. Troque a seta para cima e o número para três. Aperte Rodar, acenda a luz e toque no foguete. Funcionou? Toque em Verificar projeto."
+        "text": "Escolha o foguete, embaixo do palco. Na gaveta amarela, a da bandeira, toque no Ao tocar. Na gaveta laranja, a das setas que dão a volta, toque no Se. Na gaveta azul, a da seta, toque no Andar. Toque na seta dele e escolha a que aponta para cima. Toque no número e escolha o 3. Aperte Rodar. Toque na lâmpada e, depois, no foguete. Ele subiu? Toque em Verificar projeto."
       }
     },
     {
@@ -68,26 +68,26 @@
     },
     {
       "key": "video-parte-6",
-      "plannedVideo": "Título: Pula até a luz acender\n\nO foguete já sabe perguntar. O pássaro podia chamar a luz pulando! Eu escolho o pássaro. Ponho o Começar. Este é o Repetir até. Ele não tem número. Ele repete até a luz acender. Dentro, o Pular. Quando a luz acender, o que o pássaro faz? Ele parou de pular! Agora é a sua vez! Escolha o pássaro. Na gaveta amarela, toque no Começar. Na laranja, toque no Repetir até. Na azul, toque no Pular. Aperte Rodar. Depois, toque na lâmpada. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a05-p06). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/decola-foguete.storyboard.md."
+      "plannedVideo": "Título: Pula até a luz acender\n\nO nosso foguete já sabe perguntar. Mas o pássaro fica parado no escuro, só esperando. O pássaro podia chamar a luz pulando! Gostei! Ele vai pular, pular e só parar quando a luz acender. Eu toco no pássaro, embaixo do palco. Abro a gaveta amarela, a da bandeira. Toco no Começar, o da bandeirinha verde. O bloco novo mora na gaveta laranja, a das setas que dão a volta. É este, com uma bandeirinha no meio das setas. O nome dele é Repetir até. Eu toco nele, e ele encaixa embaixo do Começar. Ele não tem número. No lugar, tem uma lâmpada acesa: ele repete até a luz acender. O que o pássaro vai repetir é o pulo. Eu abro a gaveta azul, a da seta. Toco no Pular, o da seta com um risquinho embaixo, e ele entra no espaço vazio. Vou apertar Rodar. Está escuro, e ele pula sem parar! Agora eu vou acender a luz. O que o pássaro vai fazer? Ele parou! A luz acendeu, então acabou a repetição. Agora é a sua vez! Escolha o pássaro, embaixo do palco. Abra a gaveta amarela, a da bandeira. Toque no Começar, o da bandeirinha. Abra a gaveta laranja, a das setas que dão a volta. Toque no Repetir até, o da bandeirinha no meio. Abra a gaveta azul, a da seta. Toque no Pular, o do risquinho embaixo. Aperte Rodar, o botão verde. Depois, toque na lâmpada, lá no palco. O pássaro parou de pular? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a05-p06). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/decola-foguete.storyboard.md."
     },
     {
       "key": "ponte-parte-6",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Escolha o pássaro. Ponha o Começar. Em Repetir e decidir, toque no Repetir até. Dentro dele, ponha o Pular. Aperte Rodar. Quando você acender a luz, ele para? Funcionou? Toque em Verificar projeto."
+        "text": "Escolha o pássaro, embaixo do palco. Na gaveta amarela, a da bandeira, toque no Começar. Na gaveta laranja, a das setas que dão a volta, toque no Repetir até. Na gaveta azul, a da seta, toque no Pular. Aperte Rodar. Toque na lâmpada do palco. O pássaro parou de pular? Toque em Verificar projeto."
       }
     },
     {
       "key": "video-parte-7",
-      "plannedVideo": "Título: A decolagem do seu jeito\n\nEstá tudo pronto para decolar! Dá para mudar a altura do foguete. Dá para mudar a carinha. O que você quer que aconteça de outro jeito? Se quiser um desafio extra, faça o foguete avisar com um som quando está escuro. Agora é a sua vez! Mude uma coisa só. Aperte Rodar para ver a diferença. Quando gostar do resultado, toque em Enviar meu projeto. Depois, toque em Enviar. Esta decolagem quem programou foi você!\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a05-p07). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/decola-foguete.storyboard.md."
+      "plannedVideo": "Título: A decolagem do seu jeito\n\nEstá tudo pronto para decolar! Agora você vai mudar uma coisa no jogo. Olhe primeiro como eu faço. Este é o Andar do foguete. O número está no três. Eu toco no número e escolho o dois. Com o dois, o foguete vai subir mais ou subir menos? Vamos ver. Eu acendo a luz e toco no foguete. Subiu menos: só duas casas! No seu jogo, você escolhe o que mudar: a altura do foguete ou a carinha do pássaro. Se quiser um desafio extra, faça o foguete avisar com um som quando está escuro. Ele precisa de outro Se, com a lâmpada apagada. Agora é a sua vez! Escolha o que você quer mudar. Mude uma coisa só. Pode ser a mesma que eu mudei ou outra. Aperte Rodar para ver a diferença. Quando gostar do resultado, toque em Enviar meu projeto, lá em cima. Se quiser, conte como foi montar o seu jogo. Depois, toque em Enviar. Esta decolagem quem programou foi você!\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a05-p07). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/decola-foguete.storyboard.md."
     },
     {
       "key": "ponte-parte-7",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Mude uma coisa: a altura do foguete ou a carinha do pássaro. Aperte Rodar. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar."
+        "text": "Escolha uma coisa para mudar: a altura do foguete ou a carinha do pássaro. Mude só ela. Aperte Rodar. Toque na lâmpada e no foguete. O que ficou diferente? Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar."
       }
     },
     {
@@ -1335,7 +1335,7 @@
           {
             "id": "comeca-no-escuro-parte-5",
             "label": "O jogo começa no escuro.",
-            "hint": "O Acender mora na gaveta Jeito. Toque na lâmpada do bloco e escolha a apagada.",
+            "hint": "O Acender mora na gaveta roxa, a da carinha. Toque na lâmpada do bloco e escolha a apagada.",
             "rule": {
               "type": "cenaVivaResult",
               "start": [
@@ -1506,7 +1506,7 @@
           {
             "id": "comeca-no-escuro-parte-7",
             "label": "O jogo começa no escuro.",
-            "hint": "O Acender mora na gaveta Jeito. Toque na lâmpada do bloco e escolha a apagada.",
+            "hint": "O Acender mora na gaveta roxa, a da carinha. Toque na lâmpada do bloco e escolha a apagada.",
             "rule": {
               "type": "cenaVivaResult",
               "start": [

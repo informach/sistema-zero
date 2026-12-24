@@ -41,13 +41,14 @@ Cada parte foi montada no editor só com os toques que a Helena manda.
 
 | O que registrar | Evidência da aula |
 | --- | --- |
-| Curso, aula, partes, versão | Cadê o pássaro?, aula 1, partes 1 a 3 (`a02-p01` a `a02-p03`). A parte 4 é o quiz desenhado, sem vídeo. Montagem `2026-12-24T17-53-59-620Z-2e5fae`, 3 min 07 s |
+| Curso, aula, partes, versão | Cadê o pássaro?, aula 1, partes 1 a 3 (`a02-p01` a `a02-p03`). A parte 4 é o quiz desenhado, sem vídeo. Montagem `2026-12-24T18-37-40-735Z-a0b5a8`, 3 min 19 s |
 | Promessa, primeiro gesto e resultado testado | "Cada personagem tem a sua resposta." O jogo pronto e os cinco passos da mesa foram refeitos no Estúdio de verdade (`conferir-jogos-prontos.mjs` e `conferir-passos-explorador.ts`) |
 | Erro proposital e conclusão | Parte 2: rodar e ver que o cachorro espera o toque. Parte 3: tocar no pássaro sem programa e nada acontecer |
-| Pergunta, pausa e resposta | 0:28, 1:23 e 2:07, cada uma com 3 s de silêncio antes da resposta |
+| Pergunta, pausa e resposta | 0:28, 1:30 e 2:19, cada uma com 3 s de silêncio antes da resposta |
+| Escolha da criança | Parte 2: a Helena mostra os três sons, deixa a palma e diz que, no jogo dela, a criança escolhe. A palma se repete em "sua vez", com o lembrete "pode ser a palma ou outro som" |
 | Tempo de ver | 1 a 2 s sem fala depois de cada passo, com o resultado na tela. A velocidade da fala não mudou |
 | Vozes, boca e efeitos | Helena e Zappy. O Zappy fala só em 0:05. Uma palma por contato das mãos da Debinha |
-| Cortes, volume e fim | 33 cortes vistos quadro a quadro, emendas de 3 s em 0:50 e 1:58, −18,3 LUFS e pico de −2,6 dBFS |
+| Cortes, volume e fim | 33 cortes vistos quadro a quadro, emendas de 3 s em 0:49 e 2:09, −18,2 LUFS e pico de −2,5 dBFS |
 | Entrega | MP4 e legenda na pasta `Explorador/Criação de Jogos/02 - Cadê o pássaro`; editável e tomadas no acervo privado |
 | Problemas corrigidos na fonte | A Debinha levantava as mãos antes do toque na plaquinha; a mão que esperava saía do quadro; o contorno passava do corte; o nome Pássaro aparecia por cima de Cachorro |
 | Pendências antes da publicação | O ensaio com crianças de 7 e 8 anos. O vídeo ainda não está no Vimeo nem no Admin |

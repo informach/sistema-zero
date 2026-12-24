@@ -1,3 +1,4 @@
+import { ageInFullYears } from '@sistemazero/core/age-bands'
 import { muralExigePedido } from '@sistemazero/core/mural/pedidos'
 import { pilotoMural } from '@sistemazero/core/mural/triagem'
 import { saoPauloDayKey } from '@sistemazero/core/time'
@@ -48,22 +49,25 @@ export default async function MuralPage({
           .catch(() => false)
       : false
   const faixa = bandVisual(platform.presentationBand)
-  // O Mural próprio do Explorador (24/12/2026): mostrar uma criação sempre passa por um adulto.
+  // O Explorador já recebe as próprias criações na leitura de convívio.
   const convivio =
     faixa === 'explorador'
       ? await convivioDoMural(session, abrirDoEndereco(await searchParams))
       : null
-  // Nas outras faixas o pedido vale pela idade: menos de 13 anos, ou sem a data de nascimento.
   const profile = mine?.status === 200 ? mine.body?.profile : null
+  const nascimento = profile?.id === session?.id ? profile?.birthDate : null
+  const hoje = saoPauloDayKey()
+  const idade = ageInFullYears(nascimento ?? '', hoje)
+  const direto = pilotoMural(process.env)
+  const mostrar = direto
+    ? idade !== null && idade >= 0 && idade <= 17
+    : muralExigePedido(nascimento, hoje)
   const [criacoes, pedidos, ferramentas] =
-    !convivio &&
-    session?.kids?.kind === 'student' &&
-    !session.act &&
-    muralExigePedido(profile?.id === session.id ? profile.birthDate : null, saoPauloDayKey())
+    !convivio && session?.kids?.kind === 'student' && !session.act && mostrar
       ? await Promise.all([
           criacoesParaMostrar(),
-          pedidosDoMural(),
-          pilotoMural(process.env) ? checkCreativeToolsAccessReadonly().catch(() => null) : null,
+          direto ? [] : pedidosDoMural(),
+          direto ? checkCreativeToolsAccessReadonly().catch(() => null) : null,
         ])
       : [null, null]
   const challenge =

@@ -6,14 +6,14 @@
   "blocks": [
     {
       "key": "video-parte-4",
-      "plannedVideo": "Título: O placar do começo\n\nOi! O nosso placar já sobe e desce. Toda partida começa do zero. Mas isso também é uma regra, e regra a gente escolhe! Eu escolho o gato: ele vai cuidar do placar. Pego o Começar. Na gaveta verde, pego o Começar com. Ele diz com quantas estrelas o jogo abre. Rodar! O placar já abriu com uma. Com uma estrela de presente, o jogo fica mais fácil ou mais difícil? Mais fácil: falta menos para encher! Agora é a sua vez! Escolha o gato. Na gaveta amarela, toque no Começar. Na gaveta verde, ponha o Começar com. Mude para uma estrela. Aperte Rodar e olhe o placar. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a04-p04). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/guarda-estrelas.storyboard.md."
+      "plannedVideo": "Título: O placar do começo\n\nOi! O nosso placar já sobe e já desce. Toda partida começa com o placar vazio. Mas quem faz o jogo pode escolher outro começo! O gato vai cuidar do placar. Eu toco nele, embaixo do palco. Isso precisa acontecer logo no começo do jogo. Então eu abro a gaveta amarela, a da bandeira. E toco no Começar, o da bandeirinha verde. Agora, a gaveta verde, a da estrela. Este bloco, com uma bandeira e uma estrela, é o Começar com. Ele diz com quantas estrelas a partida começa. Ele veio com o zero, que quer dizer nenhuma. Eu toco no bloco, e ele encaixa embaixo do Começar. Para mudar, eu toco no número. Aparecem quatro: zero, um, dois e três. Eu escolho o um: uma estrela de presente. Vou apertar Rodar. Olhe o placar! O jogo já começou com uma estrela! Com esse presente, fica mais fácil ou mais difícil encher o placar? Mais fácil: agora só faltam duas! Agora é a sua vez! Escolha o gato, embaixo do palco. Abra a gaveta amarela, a da bandeira. Toque no Começar, o da bandeirinha verde. Abra a gaveta verde, a da estrela. Toque no Começar com, o da bandeira com a estrela. Toque no número do bloco. Escolha o um. Aperte Rodar, o botão verde. O placar já começou com uma? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a04-p04). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/guarda-estrelas.storyboard.md."
     },
     {
       "key": "ponte-parte-4",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Escolha o gato. Ponha o Começar e, em Cena, o Começar com. Troque para uma estrela. Aperte Rodar e olhe o placar. Funcionou? Toque em Verificar projeto."
+        "text": "Escolha o gato, embaixo do palco. Na gaveta amarela, a da bandeira, toque no Começar. Na gaveta verde, a da estrela, toque no Começar com. Toque no número dele e escolha o 1. Aperte Rodar. O placar já começou com uma estrela? Toque em Verificar projeto."
       }
     },
     {
@@ -72,26 +72,38 @@
     },
     {
       "key": "video-parte-5",
-      "plannedVideo": "Título: Três e acabou\n\nO placar já tem um começo. Falta o final! Com o gato escolhido, eu volto à gaveta amarela. Este é o Juntar: ele espera o placar chegar a um número. A nossa meta é três. Embaixo, um Som para a festa. E o Fim, que termina o jogo. O jogo começa com uma. Quantas estrelas faltam para acabar? Duas! Uma… duas… acabou! Agora é a sua vez! Na gaveta amarela, toque no Juntar. Mude o número para três. Na gaveta rosa, toque no Som. Na verde, toque no Fim. Aperte Rodar e encha o placar. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a04-p05). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/guarda-estrelas.storyboard.md."
+      "plannedVideo": "Título: A festa das três\n\nO nosso placar já tem um começo. Agora ele vai ter uma meta! Meta é aonde a gente quer chegar. A nossa é encher o placar: três estrelas. Quando chegar lá, tem festa! O gato cuida do placar, então eu toco nele, embaixo do palco. Abro a gaveta amarela, a da bandeira. Este bloco, com uma estrela, é o Juntar. Ele fica olhando o placar. Quando o placar chega ao número escolhido, ele começa. Eu toco no bloco, e ele vai para a mesa. Ele veio com o número um. Eu toco no número e escolho o três. Agora, a festa! Eu abro a gaveta rosa, a da música. E toco no Som, o do alto-falante. Ele encaixa embaixo do Juntar, com a palma. Vou apertar Rodar. O placar começou com uma. Quantas faltam para a festa? Duas! Então eu toco duas vezes na estrela. Um toque... dois toques... três estrelas, e as palmas tocam! Agora é a sua vez! Escolha o gato, embaixo do palco. Abra a gaveta amarela, a da bandeira. Toque no Juntar, o da estrela. Toque no número do Juntar. Escolha o três. Abra a gaveta rosa, a da música. Toque no Som, o do alto-falante. Aperte Rodar, o botão verde. Toque na estrela do palco até encher o placar. A festa começou com três estrelas? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a04-p05). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/guarda-estrelas.storyboard.md."
     },
     {
       "key": "ponte-parte-5",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Com o gato escolhido, em Quando, toque no Juntar. Troque para três. Embaixo dele, o Som e, em Cena, o Fim. Aperte Rodar e encha o placar. Funcionou? Toque em Verificar projeto."
+        "text": "Escolha o gato, embaixo do palco. Na gaveta amarela, a da bandeira, toque no Juntar. Toque no número dele e escolha o 3. Na gaveta rosa, a da música, toque no Som. Aperte Rodar. Toque na estrela do palco até encher o placar. A festa começou? Toque em Verificar projeto."
       }
     },
     {
       "key": "video-parte-6",
-      "plannedVideo": "Título: As suas regras\n\nO jogo tem começo, regras e fim! E se o pássaro tirar duas de uma vez? O placar voltou ao zero. Ficou mais difícil! O jogo é seu: você decide se fica fácil ou difícil. Se quiser um desafio extra, faça o gato devolver o placar do começo. Agora é a sua vez! Mude um número do placar. Aperte Rodar e jogue de novo. Quando gostar do resultado, toque em Enviar meu projeto. Depois, toque em Enviar. Estas regras quem inventou foi você!\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a04-p06). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/guarda-estrelas.storyboard.md."
+      "plannedVideo": "Título: Três e acabou\n\nTrês estrelas, e a festa começa! Só que olha: eu toco no pássaro, e o placar desce. O jogo continuou! O que falta para a partida terminar na festa? Falta o fim! O fim vem depois da festa. Então eu toco no Som, lá na mesa, para continuar este grupo. Abro a gaveta verde, a da estrela. Este bloco, com um troféu, é o Fim. Ele termina a partida. Depois dele, nada mais acontece. Eu toco no bloco, e ele encaixa embaixo do Som. A ordem ficou assim: juntou três, toca as palmas e acaba. Vou apertar Rodar e encher o placar. Três estrelas, palmas... acabou! Agora eu toco no pássaro, e nada muda. Para jogar outra vez, é só apertar Rodar. Agora é a sua vez! Toque no Som do gato, lá na mesa. Abra a gaveta verde, a da estrela. Toque no Fim, o do troféu. Aperte Rodar, o botão verde. Toque na estrela do palco até o placar ficar cheio. O jogo acabou depois da festa? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a04-p06). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/guarda-estrelas.storyboard.md."
     },
     {
       "key": "ponte-parte-6",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Mude um número do placar e jogue de novo. Ficou mais fácil ou mais difícil? Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar."
+        "text": "Toque no Som do gato, lá na mesa. Na gaveta verde, a da estrela, toque no Fim. Aperte Rodar. Toque na estrela do palco até encher o placar. O jogo acabou depois da festa? Toque em Verificar projeto."
+      }
+    },
+    {
+      "key": "video-parte-7",
+      "plannedVideo": "Título: As suas regras\n\nO seu jogo tem começo, regras e fim! Quem faz o jogo decide se ele é fácil ou difícil. Olhe primeiro como eu faço. Eu quero um jogo mais difícil. Este é o Menos estrelas, do pássaro. Ele tira uma. Eu toco no número do bloco e escolho o dois. Aperto Rodar e junto duas estrelas. E se eu tocar no pássaro, como o placar vai ficar? Vazio! Ele tirou as duas. Ficou mais difícil. Se você quiser um jogo mais fácil, o Começar com pode abrir com duas estrelas. O jogo é seu: você escolhe! Se quiser um desafio extra, faça o gato devolver o placar do começo. O bloco Estrelas do começo mora na gaveta verde, a da estrela. Agora é a sua vez! Escolha uma regra para mudar. Mude o número dela: pode ser igual ao meu ou outro. Aperte Rodar e jogue até o fim. Quando gostar do resultado, toque em Enviar meu projeto, lá em cima. Se quiser, conte como foi montar o seu jogo. Depois, toque em Enviar. Estas regras quem inventou foi você!\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a04-p07). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/guarda-estrelas.storyboard.md."
+    },
+    {
+      "key": "ponte-parte-7",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Escolha uma regra do placar e mude o número dela. Aperte Rodar. Jogue até o fim. Ficou mais fácil ou mais difícil? Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar."
       }
     },
     {
@@ -271,7 +283,7 @@
         "projectExamples": {
           "version": 1,
           "examples": {
-            "ceb00004-0000-4000-8000-000000000013": {
+            "ceb10004-0000-4000-8000-000000000013": {
               "formatVersion": 2,
               "projectTools": [
                 "sz_cv_acrescentar_estrelas",
@@ -425,7 +437,7 @@
                 }
               ]
             },
-            "ceb00004-0000-4000-8000-000000000014": {
+            "ceb10004-0000-4000-8000-000000000014": {
               "formatVersion": 2,
               "projectTools": [
                 "sz_cv_acrescentar_estrelas",
@@ -609,7 +621,222 @@
                 }
               ]
             },
-            "ceb00004-0000-4000-8000-000000000015": {
+            "ceb10004-0000-4000-8000-000000000015": {
+              "formatVersion": 2,
+              "projectTools": [
+                "sz_cv_acrescentar_estrelas",
+                "sz_cv_iniciar_estrelas",
+                "sz_cv_retirar_estrelas",
+                "sz_cv_som",
+                "sz_frame_cv_comecar",
+                "sz_frame_cv_juntar",
+                "sz_frame_cv_tocar"
+              ],
+              "id": "guarda-estrelas-etapa-4",
+              "name": "Guarda-estrelas",
+              "createdAt": 1796644800000,
+              "updatedAt": 1796644800000,
+              "mode": "blocks",
+              "files": {
+                "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Guarda-estrelas</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+                "style.css": "",
+                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:praia\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 1, linha: 2 },\n      { quem: \"pronta:estrela\", coluna: 3, linha: 1 },\n      { quem: \"pronta:passaro\", coluna: 5, linha: 1 },\n    ],\n    roteiros: [\n      {\n        quando: \"tocar\",\n        quem: \"pronta:estrela\",\n        com: [],\n        fazer: function (eu) {\n          eu.acrescentarEstrelas(1);\n        },\n      },\n      {\n        quando: \"tocar\",\n        quem: \"pronta:passaro\",\n        com: [],\n        fazer: function (eu) {\n          eu.retirarEstrelas(1);\n        },\n      },\n      {\n        quando: \"comecar\",\n        quem: \"pronta:gato\",\n        com: [],\n        fazer: function (eu) {\n          eu.iniciarEstrelas(1);\n        },\n      },\n      {\n        quando: \"juntar\",\n        quem: \"pronta:gato\",\n        com: [\"3\"],\n        fazer: function (eu) {\n          eu.som(\"palma\");\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+              },
+              "extraFiles": [],
+              "assets": [],
+              "ir": {
+                "version": 2,
+                "html": [],
+                "css": [],
+                "behavior": {
+                  "start": [
+                    {
+                      "type": "cv:scene",
+                      "stage": {
+                        "palco": "2d",
+                        "inicio": "pronta:praia",
+                        "elenco": [
+                          {
+                            "quem": "pronta:gato",
+                            "coluna": 1,
+                            "linha": 2
+                          },
+                          {
+                            "quem": "pronta:estrela",
+                            "coluna": 3,
+                            "linha": 1
+                          },
+                          {
+                            "quem": "pronta:passaro",
+                            "coluna": 5,
+                            "linha": 1
+                          }
+                        ]
+                      },
+                      "scripts": [
+                        {
+                          "quando": "tocar",
+                          "quem": "pronta:estrela",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "acrescentarEstrelas",
+                              "args": ["1"]
+                            }
+                          ]
+                        },
+                        {
+                          "quando": "tocar",
+                          "quem": "pronta:passaro",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "retirarEstrelas",
+                              "args": ["1"]
+                            }
+                          ]
+                        },
+                        {
+                          "quando": "comecar",
+                          "quem": "pronta:gato",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "iniciarEstrelas",
+                              "args": ["1"]
+                            }
+                          ]
+                        },
+                        {
+                          "quando": "juntar",
+                          "quem": "pronta:gato",
+                          "com": ["3"],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "som",
+                              "args": ["palma"]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "events": [],
+                  "loops": []
+                },
+                "extensions": [
+                  {
+                    "extensionId": "cena-viva"
+                  }
+                ]
+              },
+              "blocksState": {
+                "szCenaViva": {
+                  "palco": "2d",
+                  "inicio": "pronta:praia",
+                  "casas": [
+                    {
+                      "quem": "pronta:gato",
+                      "coluna": 1,
+                      "linha": 2
+                    },
+                    {
+                      "quem": "pronta:estrela",
+                      "coluna": 3,
+                      "linha": 1
+                    },
+                    {
+                      "quem": "pronta:passaro",
+                      "coluna": 5,
+                      "linha": 1
+                    }
+                  ]
+                },
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": [
+                    {
+                      "type": "sz_frame_cv_tocar",
+                      "fields": {
+                        "QUEM": "pronta:estrela"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_acrescentar_estrelas",
+                          "fields": {
+                            "N": "1"
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 32
+                    },
+                    {
+                      "type": "sz_frame_cv_tocar",
+                      "fields": {
+                        "QUEM": "pronta:passaro"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_retirar_estrelas",
+                          "fields": {
+                            "N": "1"
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 268
+                    },
+                    {
+                      "type": "sz_frame_cv_comecar",
+                      "fields": {
+                        "QUEM": "pronta:gato"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_iniciar_estrelas",
+                          "fields": {
+                            "N": "1"
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 504
+                    },
+                    {
+                      "type": "sz_frame_cv_juntar",
+                      "fields": {
+                        "QUEM": "pronta:gato",
+                        "N": "3"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_som",
+                          "fields": {
+                            "SOM": "palma"
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 740
+                    }
+                  ]
+                },
+                "szBehaviorAreasVersion": 7
+              },
+              "installedExtensions": [
+                {
+                  "id": "cena-viva",
+                  "version": "0.2.0",
+                  "installedAt": 1796644800000
+                }
+              ]
+            },
+            "ceb10004-0000-4000-8000-000000000016": {
               "formatVersion": 2,
               "projectTools": [
                 "sz_cv_acrescentar_estrelas",
@@ -621,7 +848,7 @@
                 "sz_frame_cv_juntar",
                 "sz_frame_cv_tocar"
               ],
-              "id": "guarda-estrelas-etapa-4",
+              "id": "guarda-estrelas-etapa-5",
               "name": "Guarda-estrelas",
               "createdAt": 1796644800000,
               "updatedAt": 1796644800000,
@@ -836,7 +1063,7 @@
                 }
               ]
             },
-            "ceb00004-0000-4000-8000-000000000016": {
+            "ceb10004-0000-4000-8000-000000000017": {
               "formatVersion": 2,
               "projectTools": [
                 "sz_cv_acrescentar_estrelas",
@@ -849,7 +1076,7 @@
                 "sz_frame_cv_juntar",
                 "sz_frame_cv_tocar"
               ],
-              "id": "guarda-estrelas-etapa-5",
+              "id": "guarda-estrelas-etapa-6",
               "name": "Guarda-estrelas",
               "createdAt": 1796644800000,
               "updatedAt": 1796644800000,
@@ -1093,16 +1320,20 @@
           },
           "sections": {
             "passo-3": {
-              "entryExampleId": "ceb00004-0000-4000-8000-000000000013",
-              "solutionExampleId": "ceb00004-0000-4000-8000-000000000014"
+              "entryExampleId": "ceb10004-0000-4000-8000-000000000013",
+              "solutionExampleId": "ceb10004-0000-4000-8000-000000000014"
             },
             "passo-4": {
-              "entryExampleId": "ceb00004-0000-4000-8000-000000000014",
-              "solutionExampleId": "ceb00004-0000-4000-8000-000000000015"
+              "entryExampleId": "ceb10004-0000-4000-8000-000000000014",
+              "solutionExampleId": "ceb10004-0000-4000-8000-000000000015"
+            },
+            "passo-5": {
+              "entryExampleId": "ceb10004-0000-4000-8000-000000000015",
+              "solutionExampleId": "ceb10004-0000-4000-8000-000000000016"
             },
             "do-seu-jeito": {
-              "entryExampleId": "ceb00004-0000-4000-8000-000000000015",
-              "solutionExampleId": "ceb00004-0000-4000-8000-000000000016"
+              "entryExampleId": "ceb10004-0000-4000-8000-000000000016",
+              "solutionExampleId": "ceb10004-0000-4000-8000-000000000017"
             }
           }
         }
@@ -1183,9 +1414,9 @@
     },
     {
       "key": "passo-4",
-      "title": "Três e acabou",
+      "title": "A festa das três",
       "intent": "application",
-      "objective": "Fazer uma festa e terminar o jogo com três estrelas.",
+      "objective": "Fazer a festa começar quando o placar chega a três.",
       "blockKeys": ["video-parte-5", "ponte-parte-5"],
       "workspaceKey": "projeto",
       "externalTool": null,
@@ -1235,9 +1466,57 @@
             }
           },
           {
+            "id": "festa-das-tres",
+            "label": "Com três estrelas, a festa começa.",
+            "hint": "O Juntar mora na gaveta amarela, a da bandeira. Ponha o Som embaixo dele.",
+            "rule": {
+              "type": "usesBlock",
+              "blockType": "sz_cv_som",
+              "withinBlock": "sz_frame_cv_juntar"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "passo-5",
+      "title": "Três e acabou",
+      "intent": "application",
+      "objective": "Terminar o jogo depois da festa.",
+      "blockKeys": ["video-parte-6", "ponte-parte-6"],
+      "workspaceKey": "projeto",
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-parte-6"],
+        "projectChecks": [
+          {
+            "id": "meta-de-tres-parte-6",
+            "label": "A meta do jogo é três.",
+            "hint": "Toque no número do Juntar e escolha três.",
+            "rule": {
+              "type": "usesBlock",
+              "blockType": "sz_frame_cv_juntar",
+              "fields": {
+                "N": "3"
+              }
+            }
+          },
+          {
+            "id": "festa-das-tres-parte-6",
+            "label": "Com três estrelas, a festa começa.",
+            "hint": "O Juntar mora na gaveta amarela, a da bandeira. Ponha o Som embaixo dele.",
+            "rule": {
+              "type": "usesBlock",
+              "blockType": "sz_cv_som",
+              "withinBlock": "sz_frame_cv_juntar"
+            }
+          },
+          {
             "id": "tres-e-acabou",
             "label": "Com três estrelas, o jogo acaba.",
-            "hint": "O Juntar mora na gaveta Quando. Troque o número dele para três e ponha o Fim embaixo.",
+            "hint": "O Fim mora na gaveta verde, a da estrela. Ele fica embaixo do Som do gato.",
             "rule": {
               "type": "usesBlock",
               "blockType": "sz_cv_fim",
@@ -1252,16 +1531,16 @@
       "title": "As suas regras",
       "intent": "delivery",
       "objective": "Mudar uma regra do placar e enviar.",
-      "blockKeys": ["video-parte-6", "ponte-parte-6", "projeto"],
+      "blockKeys": ["video-parte-7", "ponte-parte-7", "projeto"],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-parte-6", "projeto"],
+        "blockIds": ["video-parte-7", "projeto"],
         "projectChecks": [
           {
-            "id": "estrela-aumenta-parte-6",
+            "id": "estrela-aumenta-parte-7",
             "label": "O toque na estrela aumenta o placar.",
             "hint": "Escolha a estrela embaixo do palco. Ponha o Ao tocar e, embaixo, o Mais estrelas.",
             "rule": {
@@ -1279,7 +1558,7 @@
             }
           },
           {
-            "id": "passaro-diminui-parte-6",
+            "id": "passaro-diminui-parte-7",
             "label": "O toque no pássaro diminui o placar.",
             "hint": "Escolha o pássaro embaixo do palco. Ele precisa do Ao tocar dele, com o Menos estrelas embaixo.",
             "rule": {
@@ -1289,7 +1568,7 @@
             }
           },
           {
-            "id": "meta-de-tres-parte-6",
+            "id": "meta-de-tres-parte-7",
             "label": "A meta do jogo é três.",
             "hint": "Toque no número do Juntar e escolha três.",
             "rule": {
@@ -1301,9 +1580,9 @@
             }
           },
           {
-            "id": "tres-e-acabou-parte-6",
+            "id": "tres-e-acabou-parte-7",
             "label": "Com três estrelas, o jogo acaba.",
-            "hint": "O Juntar mora na gaveta Quando. Troque o número dele para três e ponha o Fim embaixo.",
+            "hint": "O Fim mora na gaveta verde, a da estrela. Ele fica embaixo do Som do gato.",
             "rule": {
               "type": "usesBlock",
               "blockType": "sz_cv_fim",

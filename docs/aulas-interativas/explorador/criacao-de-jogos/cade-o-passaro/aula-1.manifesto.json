@@ -6,7 +6,7 @@
   "blocks": [
     {
       "key": "video-parte-1",
-      "plannedVideo": "Título: Cada um do seu jeito\n\nOi! Eu sou a Helena. O Zappy também veio. Eu adoro brincar de esconder! Você vai montar um jogo com um cachorro que responde e um pássaro que some e aparece. Vamos começar? O Dedé e a Debinha fizeram um combinado: cada um tem a sua plaquinha. Eu toco no sapato, e o Dedé pula. E se eu tocar na mão aberta, quem responde? A Debinha bate palma, e o Dedé fica quieto. No jogo é igual: cada personagem tem a sua resposta. Toque na bandeira verde e espere o pássaro voltar. Depois, toque no cachorro e no pássaro.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a02-p01). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/cade-o-passaro.storyboard.md."
+      "plannedVideo": "Título: Cada um do seu jeito\n\nOi! Eu sou a Helena. O Zappy também veio. Eu adoro brincar de esconder! Você vai montar um jogo com um cachorro que responde e um pássaro que some e aparece. Vamos começar? O Dedé e a Debinha inventaram uma brincadeira. Cada um tem a sua plaquinha. A plaquinha do sapato é do Dedé. A da mão aberta é da Debinha. Eu toco no sapato, e o Dedé pula! E se eu tocar na mão aberta, quem responde? A Debinha! Ela bate palma, e o Dedé fica quieto. No jogo é igual: cada personagem tem a sua resposta. Toque na bandeira verde e espere o pássaro voltar. Depois, toque no cachorro e no pássaro.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a02-p01). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/cade-o-passaro.storyboard.md."
     },
     {
       "key": "ponte-parte-1",
@@ -236,26 +236,26 @@
     },
     {
       "key": "video-parte-2",
-      "plannedVideo": "Título: O cachorro responde\n\nVamos montar o nosso, começando pelo cachorro. Primeiro, eu escolho quem vai responder. Este é o Ao tocar: ele espera um toque no personagem. E este é o Som. Eu posso escolher o som: palma, sino, bichinho. Eu apertei Rodar. O cachorro já faz o som? Ainda não! Ele espera o meu toque. Agora é a sua vez! Escolha o cachorro. Na gaveta amarela, toque no Ao tocar. Na gaveta rosa, toque no Som. Aperte Rodar. Depois, toque no cachorro. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a02-p02). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/cade-o-passaro.storyboard.md."
+      "plannedVideo": "Título: O cachorro responde\n\nVamos montar o nosso jogo! A mesa está vazia, e no palco estão o cachorro e o pássaro. A primeira regra é esta: quando eu tocar no cachorro, ele faz um som. Cada personagem tem os próprios blocos. Então, antes de montar, eu escolho de quem é a vez. Eu toco no cachorro, aqui embaixo do palco. O contorno amarelo mostra que agora é ele. Agora eu abro a gaveta amarela, a da bandeira. Este bloco, com a mãozinha, é o Ao tocar. Ele fica esperando. Quando alguém toca no personagem, ele começa. Eu toco no bloco, e ele vai para a mesa. Olha o cachorro aqui dentro: este bloco é dele. Falta dizer o que ele vai fazer. Os sons moram na gaveta rosa, a da música. Eu toco no Som, o do alto-falante, e ele encaixa embaixo. Esta figura diz qual é o som. Ele veio com a palma. Eu toco na figura, e aparecem três: a palma, o sino e o bichinho. Eu vou escolher o bichinho, para combinar com o cachorro. No seu jogo, você pode escolher o som que quiser! Agora eu aperto Rodar, o botão verde com a bandeira, em cima do jogo. O jogo ligou, e o cachorro está quietinho. O que ele está esperando? O nosso toque! Eu toco nele, aqui no palco, e o som sai. Agora é a sua vez! Escolha o cachorro, embaixo do palco. Abra a gaveta amarela, a da bandeira. Toque no Ao tocar, o da mãozinha. Abra a gaveta rosa, a da música. Toque no Som, o do alto-falante. Toque na figura do som. Escolha o som que você quiser: pode ser o bichinho, como o meu, ou outro. Aperte Rodar, o botão verde. Depois, toque no cachorro, lá no palco. Ele fez o som? Toque em Verificar projeto, o botão lá embaixo, do lado direito.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a02-p02). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/cade-o-passaro.storyboard.md."
     },
     {
       "key": "ponte-parte-2",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Escolha o cachorro embaixo do palco. Em Quando, toque no Ao tocar. Em Som, toque no Som. Se quiser, escolha outro som. Aperte Rodar e toque no cachorro. Funcionou? Toque em Verificar projeto."
+        "text": "Escolha o cachorro, embaixo do palco. Na gaveta amarela, a da bandeira, toque no Ao tocar. Na gaveta rosa, a da música, toque no Som. Toque na figura dele e escolha o som que você quiser. Aperte Rodar. Toque no cachorro. Ele fez o som? Toque em Verificar projeto."
       }
     },
     {
       "key": "video-parte-3",
-      "plannedVideo": "Título: O pássaro também responde\n\nO cachorro já tem o programa dele. Se eu tocar no pássaro agora, acontece alguma coisa? Nada! O pássaro ainda não tem programa. Por isso, eu escolho o pássaro antes de pegar o bloco. Pego outro Ao tocar, e olha quem está dentro dele! Embaixo, o Pular. Agora os dois respondem, cada um do seu jeito. Agora é a sua vez! Escolha o pássaro. Na gaveta amarela, toque no Ao tocar. Na gaveta azul, toque no Pular. Aperte Rodar. Depois, toque nos dois. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a02-p03). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/cade-o-passaro.storyboard.md."
+      "plannedVideo": "Título: O pássaro também responde\n\nO nosso cachorro já responde ao toque. E se eu tocar no pássaro agora, acontece alguma coisa? Nada! Os blocos da mesa são só do cachorro. O pássaro precisa dos blocos dele. E a resposta dele vai ser um pulo! Primeiro, eu toco no pássaro, embaixo do palco. Agora a vez é dele. Abro a gaveta amarela, a da bandeira. Eu toco no Ao tocar, o da mãozinha, e começa outro grupo na mesa. Olha quem está dentro dele: o pássaro! O pulo mora na gaveta azul, a da seta. Este bloco, com a seta para cima e um risquinho embaixo, é o Pular. Com ele, o personagem pula e volta para o chão. Eu toco nele, e ele encaixa embaixo do bloco do pássaro. Agora a mesa tem dois grupos: um do cachorro e um do pássaro. Vou apertar Rodar e testar os dois. Eu toco no pássaro, e ele pula! Eu toco no cachorro, e ele faz o som! Agora é a sua vez! Escolha o pássaro, embaixo do palco. Abra a gaveta amarela, a da bandeira. Toque no Ao tocar, o da mãozinha. Abra a gaveta azul, a da seta. Toque no Pular, o do risquinho embaixo. Aperte Rodar, o botão verde. Toque no pássaro, lá no palco. Agora, toque no cachorro. Cada um respondeu do seu jeito? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a02-p03). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/cade-o-passaro.storyboard.md."
     },
     {
       "key": "ponte-parte-3",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Escolha o pássaro embaixo do palco. Em Quando, toque no Ao tocar. Em Mover, toque no Pular. Aperte Rodar e toque nos dois. Funcionou? Toque em Verificar projeto."
+        "text": "Escolha o pássaro, embaixo do palco. Na gaveta amarela, a da bandeira, toque no Ao tocar. Na gaveta azul, a da seta, toque no Pular. Aperte Rodar. Toque no pássaro e, depois, no cachorro. Cada um respondeu do seu jeito? Toque em Verificar projeto."
       }
     },
     {

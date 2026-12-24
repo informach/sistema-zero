@@ -81,6 +81,16 @@ export function internalRoutes(deps: InternalRoutesDeps) {
       },
       { body: ShowcaseByAuthorBody },
     )
+    .post('/family-withdraw', ({ body }) => deps.showcase.retirarPelaFamilia(body), {
+      body: t.Object(
+        {
+          profileId: t.String({ format: 'uuid' }),
+          playId: t.String({ format: 'uuid' }),
+          validUntil: t.String({ format: 'date-time' }),
+        },
+        { additionalProperties: false },
+      ),
+    })
     .post(
       // Validação do REMIX (members→hub S2S): o marco `studio_remix` do members só é
       // gravado p/ um playId REAL e visível — sem isto, POST direto com uuid aleatório

@@ -27,7 +27,9 @@ const CENAS={
  'cena-ferias':[1200,560,'0 0 1200 560',`<rect width="1200" height="560" fill="#a8dcff"/><circle cx="1040" cy="110" r="60" fill="#ffd45e"/><path d="M0 330H1200V420H0Z" fill="#4db7ec"/><path d="M0 400Q300 372 620 402T1200 396V560H0Z" fill="#f5d58d"/>`+nuvem(240,100,1)+P('dede-crianca',220,60,.7,{be:140,ae:-10,bd:16,me:'alto',boca:'E'})+P('debinha-crianca',480,60,.7,crianca)+`<g transform="translate(860 430)"><path d="M-34-74v-30h68v30" fill="none" stroke="#7a3c00" stroke-width="13" stroke-linejoin="round"/><rect x="-90" y="-74" width="180" height="140" rx="22" fill="#c8246f"/><path d="M-50-74v140M50-74v140" stroke="#8f1a50" stroke-width="12"/></g>`],
  'rosto-helena':rosto('helena','#ffe9c7'),'rosto-julio':rosto('julio','#dbe6f2'),'rosto-dede':rosto('dede-crianca','#d8e8ff'),'rosto-debinha':rosto('debinha-crianca','#ffdbe8'),
 }
-const quais=process.argv.slice(2),b=await chromium.launch(),p=await b.newPage()
+export {P,Z,conf,estrela,tela,sombra,nuvem,chao}
+/** Monta as cenas no navegador, põe braços e bocas na pose e fotografa em `pasta`. */
+export async function desenha(CENAS,quais=[],pasta='shots/flat'){const b=await chromium.launch(),p=await b.newPage()
 for(const [n,[w,h,vb,x]] of Object.entries(CENAS)){if(quais.length&&!quais.includes(n))continue
  await p.setViewportSize({width:w,height:h});await p.setContent(`<body style="margin:0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" style="display:block;width:100vw;height:100vh">${x}</svg>`)
  await p.evaluate(()=>{const N='http://www.w3.org/2000/svg',mk=(h)=>{const g=document.createElementNS(N,'g');g.innerHTML=h;return g}
@@ -45,5 +47,6 @@ for(const [n,[w,h,vb,x]] of Object.entries(CENAS)){if(quais.length&&!quais.inclu
    if(pose==='dorme'){arcos(false);semBoca('M241 278Q250 284 259 278')}
    if(pose==='pensa'){for(const [i,x] of [['009c958d',5],['c2324a73',5]]){nó(i).firstElementChild.setAttribute('transform',`translate(${x} -9)`)}semBoca('M240 280Q252 274 262 279');braco('M277 340C330 366 330 330 283 306',1,true)}
    if(pose==='moeda'){for(const e of z.querySelectorAll('[fill],[stroke]'))for(const a of ['fill','stroke']){const v=e.getAttribute(a);if(!v||v==='none')continue;let l=.8;if(v[0]==='#'){const k=v.length===4?[1,2,3].map(i=>parseInt(v[i]+v[i],16)):[1,3,5].map(i=>parseInt(v.slice(i,i+2),16));l=(k[0]*.3+k[1]*.59+k[2]*.11)/255}e.setAttribute(a,l<.12?'#6b4000':l<.35?'#b97400':l<.65?'#e39a00':l<.85?'#ffc02e':'#fff3c4')}}}})
- await p.screenshot({path:`shots/flat/${n}.png`,omitBackground:true});console.log(n)}
-await b.close()
+ await p.screenshot({path:`${pasta}/${n}.png`,omitBackground:true});console.log(n)}
+await b.close()}
+if(process.argv[1]?.replaceAll('\\','/').endsWith('/flat.mjs'))await desenha(CENAS,process.argv.slice(2))

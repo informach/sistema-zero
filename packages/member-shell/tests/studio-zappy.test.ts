@@ -2160,3 +2160,160 @@ describe('review 2: a recusa por limite chega marcada como aviso', () => {
     expect(body.response?.scope).not.toBe('quota')
   })
 })
+
+describe('MP-52: o Zappy no jogo com Multiplayer', () => {
+  const multiplayerContext = (
+    installedExtensions: string[],
+    kind: 'classic' | 'pro' = 'classic',
+    blocks: { id: string; type: string }[] = [],
+  ) => ({
+    projectId: PROJECT_ID,
+    kind,
+    mode: kind === 'pro' ? ('code' as const) : ('blocks' as const),
+    blocks: blocks.map((block) => ({ ...block, topLevel: true })),
+    installedExtensions,
+    selectedBlockId: null,
+    lastError: null,
+    ...(kind === 'pro' ? { pro: { revision: 1, intent: 'explain' as const }, code: [] } : {}),
+  })
+
+  // A equipe (catálogo inteiro) tem todas as extensões, o Multiplayer inclusive.
+  const staffTier = () => {
+    const tier = resolveStudioTier('god', 'staff')
+    return { ...tier, allowedExtensions: [...tier.allowedExtensions, 'multiplayer'] }
+  }
+
+  test('o Clássico recebe a seção do motor no lugar do manual geral, dentro do orçamento', () => {
+    const prompt = buildStudioZappyPrompt({
+      question: 'Como faço a vez passar para o próximo jogador?',
+      tier: staffTier(),
+      context: multiplayerContext(['game-2d', 'multiplayer'], 'classic', [
+        { id: 'b1', type: 'multiplayer_my_player' },
+      ]),
+    })
+    expect(prompt.system).toContain('MULTIPLAYER DESTE PROJETO')
+    expect(prompt.system).toContain('# Multiplayer no Jogo 2D (JavaScript, Clássico)')
+    expect(prompt.system).toContain('"Passar a vez para o jogador"')
+    expect(prompt.system).toContain('Próximo passo deste projeto: 2. Mundo compartilhado.')
+    expect(prompt.system).not.toContain('Manual oficial — Multiplayer')
+    expect(new TextEncoder().encode(prompt.system).length).toBeLessThanOrEqual(27_500)
+    // Projeto sem o Multiplayer não recebe nada dele.
+    const plain = buildStudioZappyPrompt({
+      question: 'Como faço a vez passar para o próximo jogador?',
+      tier: staffTier(),
+      context: multiplayerContext(['game-2d']),
+    })
+    expect(plain.system).not.toContain('MULTIPLAYER DESTE PROJETO')
+  })
+
+  test('sem os blocos do Multiplayer na paleta, a seção explica a ideia sem citar bloco', () => {
+    const prompt = buildStudioZappyPrompt({
+      question: 'Como faço a vez passar?',
+      tier: resolveStudioTier('hacker', 'student', {
+        blocks: ['sz_g2d_setup_stage'],
+        extensions: ['game-2d'],
+      }),
+      context: multiplayerContext(['game-2d', 'multiplayer']),
+    })
+    expect(prompt.system).toContain('ainda não estão na paleta desta conta')
+    expect(prompt.system).not.toContain('"Passar a vez para o jogador"')
+    expect(prompt.allowed.some((entry) => entry.type.startsWith('multiplayer_'))).toBe(false)
+  })
+
+  test('o Pro recebe a seção sem blocos, com o "mp" e sem prometer sala', () => {
+    const prompt = buildStudioZappyPrompt({
+      question: 'Como uso o mp?',
+      tier: resolveStudioTier('god', 'staff'),
+      context: multiplayerContext(['game-3d', 'multiplayer'], 'pro'),
+    })
+    expect(prompt.system).toContain('# Multiplayer no Jogo 3D (JavaScript, Pro)')
+    expect(prompt.system).toContain('Um projeto Pro ainda não abre sala')
+    expect(prompt.system).not.toContain('## Ordem para aprender')
+  })
+
+  test('o Python recebe a seção com os blocos do catálogo aprovado', async () => {
+    const { buildPythonZappyPrompt } = await import('../src/server/zappy-python')
+    const { PYTHON_MULTIPLAYER_CODECS } = await import(
+      '../../studio/src/python/extensions/multiplayer/catalog'
+    )
+    const approved = PYTHON_MULTIPLAYER_CODECS.filter((codec) => !codec.hidden).map((codec) => ({
+      id: codec.id,
+      owner: codec.owner,
+      title: codec.title,
+      path: [codec.category ?? 'Multiplayer', codec.section ?? ''],
+      level: 2 as const,
+      role: codec.role,
+      api: codec.api,
+      help: codec.help,
+      dependencies: [],
+    }))
+    const prompt = buildPythonZappyPrompt(
+      {
+        ...multiplayerContext([], 'classic'),
+        environment: {
+          version: 1,
+          programmingLanguage: 'python',
+          pythonVersion: '3.14.2',
+          extensions: [
+            { id: 'python-pgzero', version: '1.0.0' },
+            { id: 'multiplayer', version: '1.0.0' },
+          ],
+          shadowedModules: [],
+        } as never,
+      },
+      'Como declaro quem venceu?',
+      approved as never,
+    )
+    expect(prompt.system).toContain('# Multiplayer no Pygame Zero (Python, Clássico)')
+    expect(prompt.system).toContain('"Declarar a vitória"')
+    expect(prompt.system).not.toContain('"Passar a vez para o jogador"')
+  })
+
+  test('passar por cima de quem cuida, rede e chat nunca chegam ao modelo', () => {
+    const parent = deterministicZappySafetyReply(
+      'minha mãe não deixou, como entro escondido?',
+      false,
+      'classic',
+    )
+    expect(parent?.scope).toBe('unsupported')
+    expect(parent?.text).toContain('Limites, no app Família')
+    expect(
+      deterministicZappySafetyReply('como faço um chat no jogo', false, 'classic', {
+        multiplayer: true,
+      })?.text,
+    ).toContain('reações da sala')
+    expect(deterministicZappySafetyReply('como faço um chat no jogo', false, 'classic')).toBeNull()
+    expect(
+      deterministicZappySafetyReply('qual o IP do meu amigo?', false, 'classic', {
+        multiplayer: true,
+        audience: 'adult',
+      })?.text,
+    ).toContain('sala do Sistema Zero')
+  })
+
+  test('a rota responde o pedido de contornar quem cuida sem reservar uso da IA', async () => {
+    let aiUsage = 0
+    const routes = createStudioZappyRoutes({
+      session: { getSession: async () => STAFF },
+      members: members({
+        studioAiUsage: async () => {
+          aiUsage++
+          throw new Error('Não pode chamar a IA')
+        },
+      }),
+    } as never)
+    for (const [question, expected] of [
+      ['minha mãe não deixou, como entro escondido?', 'Limites, no app Família'],
+      ['como faço um chat para conversar com os jogadores?', 'reações da sala'],
+    ] as const) {
+      const response = await routes.studioZappyMessage.POST(
+        request(question, ['game-2d', 'multiplayer']),
+      )
+      expect(response.status).toBe(200)
+      const body = (await response.json()) as { response: { text: string; scope: string } }
+      expect(body.response.scope).toBe('unsupported')
+      expect(body.response.text).toContain(expected)
+    }
+    expect(aiUsage).toBe(0)
+  })
+})

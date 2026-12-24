@@ -1,27 +1,35 @@
-# Mural dos Criadores em staging
+# Jogos no Mural do Kids em staging
 
 ## Decisão de 24 de dezembro de 2026
 
-O piloto vale no Kids de staging, no Mural dos Criadores. O aceite inicial vigente no Família é obrigatório. A versão do termo é `staging-mural-13-v2`. Os aceites anteriores não valem para novos envios. O acesso da Faísca continua limitado a ver e jogar. O Clube, os espaços escolares e os projetos privados seguem as regras próprias.
+O piloto vale no Mural dos Criadores para perfis pessoais do Kids de até 17 anos, inclusive a Faísca. O direito ao Estúdio e ao Mural continua obrigatório. O Clube, as escolas e as publicações de adultos seguem suas próprias regras.
 
-| Situação | Decisão |
-| --- | --- |
-| Até 12 anos ou data de nascimento inconclusiva | A família aprova cada versão após a checagem. |
-| Dos 13 aos 17, versão reconhecida e apresentação predefinida | Pode entrar direto no Mural. O responsável vê o aviso em Minha família, na aba Semana da criança. |
-| Dos 13 aos 17, dúvida sobre conteúdo pessoal | O responsável decide antes de compartilhar. |
-| Infração identificada | O envio é interrompido. A família não pode dispensar a regra. |
-| Denúncia ou violação das regras | A equipe pode moderar o conteúdo. |
+Ao terminar o cadastro, a família pode liberar separadamente o Mural, o ditado de recados, a conversa com o Zappy e as gravações de personagens. As opções começam desligadas. Aprender, criar em particular e ouvir as falas prontas independem dessas escolhas. Câmera, transmissões e suporte continuam separados.
 
-A idade é a da sessão no Auth. A faixa que escolhe o desenho da tela não determina a permissão. A aprovação específica fica ligada à versão do jogo, ao texto, à capa e à autoria. O pedido não troca o jogo público. A criança volta a compartilhar a mesma versão depois da decisão. Uma alteração exige nova conferência.
+O botão de salvar registra as escolhas nas respectivas fontes. Cada aceite recebe um recibo. Se uma gravação falhar, a tela permite tentar novamente sem repetir os aceites já confirmados. Para alterar uma decisão anterior, abra Minha família → Permissões. Uma conta de suporte não pode decidir pela família.
 
-## Alcance da primeira verificação
+## Conversa com o Zappy em staging
 
-A identificação automática confere os arquivos públicos dos modelos de blocos Pong, Dino Corredor, Labirinto dos Robôs e Corrida Infinita com o convite pronto, sem capa própria. Só o identificador técnico local e os dois horários de edição ficam fora da comparação com o modelo. Alterações no conteúdo, mídias ou código levam o pedido para a família. Conferir o material de cada modelo antes de aceitar outro resumo SHA-256. O teste da galeria deve detectar mudanças no gerador.
+O termo staging-zappy-v1 também vale para os perfis que já tinham a conversa ligada. O controle da família, a disponibilidade por faixa, a regra da escola e o aceite vigente precisam permitir a conversa. O Members consulta o Auth para o Estúdio e o Pensa. Uma retirada interrompe novas chamadas, inclusive entre a reserva e o despacho. Se o Auth não responder, a conversa fica indisponível. A leitura de falas prontas, o ditado e as gravações de personagens são independentes.
 
-A checagem recusa links e formas de contato reconhecíveis na apresentação. A barreira de gravações de voz continua no Estúdio. A família deve conferir o jogo com a criança. O piloto não identifica todo possível abuso dentro de imagens ou programas, nem faz análise semântica de todos os jogos. Os avisos ficam no Família, sem e-mail. A aba Semana exibe até cinco avisos recentes.
+> Autorizo a criança a conversar com o Zappy no Estúdio e no Pensa, nas faixas em que ele estiver disponível. O assistente usa inteligência artificial e pode errar. Vou orientar a criança a evitar dados pessoais. Posso desligar a conversa em Permissões.
+
+## Termo staging-mural-v3
+
+> Autorizo a publicação de jogos no Mural do Kids após a checagem da plataforma. Outros participantes poderão jogar. Receberei avisos e poderei retirar um jogo ou pausar novas publicações quando quiser.
+
+A troca da versão exige novo aceite para compartilhar. Recusas e retiradas anteriores continuam registradas. Nenhum pedido da versão anterior substitui o aceite atual.
+
+## O que acontece com o jogo
+
+- O servidor confere a idade, a licença, o destino, o conteúdo e o aceite. Jogos aprovados podem aparecer sem pedido por versão. A aba Semana mostra até cinco avisos recentes. A família pode acompanhar os jogos em Comunidade → Mural → Da minha família.
+- Se a checagem não conseguir validar o conteúdo, a criação permanece privada para ajustes. O Estúdio recusa gravações próprias. A apresentação não pode incluir dados de contato. A equipe continua responsável por denúncias e infrações.
+- Retirar do Mural oculta o jogo e impede novas aberturas pelo link público. A criação original continua no Estúdio. Pausar a autorização impede novos envios e preserva as publicações anteriores.
+
+A checagem automática reconhece os modelos originais de blocos Pong, Dino Corredor, Labirinto dos Robôs e Corrida Infinita com o convite pronto e sem capa própria. Apenas o identificador local e os horários de edição ficam fora da comparação. Código alterado, textos livres, imagens ou outras mudanças exigem nova qualificação técnica do conteúdo. Para ampliar a lista, conferir o jogo inteiro e o teste da galeria antes de registrar seu resumo SHA-256.
 
 ## Operação
 
-Aplicar a migração aditiva 0349 do Members pelo deploy normal. Implantar Members e Hub antes das interfaces. Validar as duas faixas com perfis fictícios, conferir a recusa após revogação, editar a versão com o pedido aberto e confirmar que o aceite antigo não libera a nova. Conferir também que a tentativa com o nome de um modelo e código modificado não publica automaticamente.
+Manter a migração 0349 do Members. Verificar o termo no Auth e instalar Hub e Members antes das interfaces. Testar idades 6, 12, 13 e 17, falta de aceite, revogação, tentativa de enviar uma cópia modificada, acesso de outra família e retirada pelo responsável. Conferir a visibilidade depois da retirada pelo campo visible da consulta do jogo.
 
-A regra exige os identificadores de projeto e ambiente do Railway de staging. Não habilitar em produção sem nova decisão, qualificação da detecção de infrações, entrega durável dos avisos e revisão do termo. Em contingência, voltar primeiro o Kids à versão anterior com fila de moderação. Preservar os registros de decisões.
+O piloto exige o projeto e o ambiente oficiais do Railway de staging. O aviso interno é tentado duas vezes após a publicação. Antes de levar a regra para produção, implementar entrega durável dos avisos, qualificar a verificação de conteúdo e revisar o termo. Em contingência, suspender novos envios e preservar decisões e projetos.

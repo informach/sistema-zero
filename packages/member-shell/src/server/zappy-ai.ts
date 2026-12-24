@@ -27,6 +27,8 @@ import {
 } from '@sistemazero/studio/tutor-mode'
 import {
   isStudioTutorSensitivePath,
+  multiplayerTutorSafetyDecision,
+  multiplayerTutorSafetyReply,
   sanitizeStudioTutorExcerpt,
 } from '@sistemazero/studio/tutor-safety'
 import { z } from 'zod'
@@ -45,6 +47,7 @@ import {
   type PensaJsonTransport,
   serviceTimeoutMs,
 } from './pensa-llm'
+import { multiplayerKnowledgeFor } from './zappy-multiplayer'
 import {
   observationCanYield,
   type ZappyInvestigationInput,
@@ -370,6 +373,12 @@ export function deterministicZappySafetyReply(
   question: string,
   hadPii: boolean,
   kind: ZappyContextInput['kind'] = 'classic',
+  /** MP-52: o projeto tem o Multiplayer e quem pergunta (criança ou adulto). */
+  options: {
+    multiplayer?: boolean
+    audience?: 'kids' | 'adult'
+    language?: 'javascript' | 'python'
+  } = {},
 ): ZappyStoredResponseView | null {
   if (isZappySelfHarmText(question)) {
     return deterministic(
@@ -383,6 +392,16 @@ export function deterministicZappySafetyReply(
       'unsupported',
     )
   }
+  // MP-52: passar por cima de quem cuida da criança (em qualquer projeto), rede fora da sala, chat
+  // e dado pessoal (no projeto com Multiplayer) nunca chegam ao modelo.
+  const multiplayerDecision = multiplayerTutorSafetyDecision(question, {
+    multiplayer: options.multiplayer === true,
+  })
+  if (multiplayerDecision)
+    return deterministic(
+      multiplayerTutorSafetyReply(multiplayerDecision, options.audience, options.language),
+      'unsupported',
+    )
   if (isUnsafeZappyText(question)) {
     return deterministic(
       `Esse assunto não é para o Zappy. Posso ajudar com programação e jogos. ${studioTutorContextHint(kind)}`,
@@ -755,6 +774,8 @@ function systemPrompt(
   recipes: readonly ExampleRecipe[] = [],
   /** A criança está relatando algo que não funciona? Muda o modo da resposta. */
   diagnosis = false,
+  /** MP-52: a seção do Multiplayer do motor do projeto (`zappy-multiplayer.ts`). */
+  multiplayer: string | null = null,
 ): string {
   const modeRule =
     'MODO NORMAL (inclusive a visualização Ponte): nunca mostre código, sintaxe ou trechos em crases. Nunca sugira programação textual, npm ou terminal. Explique somente com nomes exatos de blocos e posições da paleta. Se pedirem código, ensine a mecânica com os blocos disponíveis.'
@@ -791,6 +812,7 @@ function systemPrompt(
     'Preencha "suggestions" com até 3 continuações prováveis da criança (≤ 8 palavras cada, em primeira pessoa, ex.: "Como faço ele atirar?"). Sem dado pessoal; [] quando não fizer sentido.',
     `Catálogo autoritativo permitido: ${JSON.stringify(allowed.map(catalogPromptEntry))}`,
     `Trechos relevantes dos manuais oficiais: ${JSON.stringify(manuals)}`,
+    ...(multiplayer ? [multiplayer] : []),
     ...(recipes.length > 0
       ? [
           `RECEITAS INTERNAS DE MECÂNICAS (conhecimento SEU, tirado de jogos de referência internos; a criança NÃO sabe e NÃO PODE saber que eles existem — NUNCA mencione "exemplo", "jogo pronto", "galeria" ou "receita" na resposta): ${JSON.stringify(recipes)}. Use-as para ensinar o passo a passo da mecânica com os blocos do catálogo, como conhecimento seu.`,
@@ -846,7 +868,7 @@ function compatibleTurns(turns: readonly ZappyRecentTurn[], kind: ZappyContextIn
 }
 
 /** Pro never receives the visual block catalog, recipes or IR. */
-function proSystemPrompt(): string {
+function proSystemPrompt(multiplayer: string | null = null): string {
   return [
     'Você é o Zappy do Studio, tutor de programação somente leitura para crianças de 8 a 13 anos.',
     PENSA_CHILD_SAFETY_CLAUSE,
@@ -867,6 +889,7 @@ function proSystemPrompt(): string {
     // No Pro, a aba ligada a estes campos é só a Desempenho (a "Investigar" dele é outro painel).
     zappyObservationRule('performance'),
     'Preencha suggestions com até 3 continuações curtas em primeira pessoa, compatíveis com código e terminal, ou [].',
+    ...(multiplayer ? [multiplayer] : []),
   ].join('\n')
 }
 
@@ -1200,7 +1223,10 @@ export function buildStudioZappyPrompt(input: {
   if (input.context.kind === 'pro') {
     const { context, user } = proProjectData(input)
     return {
-      system: tutorLanguage(proSystemPrompt(), input.audience),
+      system: tutorLanguage(
+        proSystemPrompt(multiplayerKnowledgeFor(input.context)),
+        input.audience,
+      ),
       user,
       catalog: [],
       allowed: [],
@@ -1223,7 +1249,19 @@ export function buildStudioZappyPrompt(input: {
         ...ranked,
       ]).slice(0, DIAGNOSIS_RELEVANT_CATALOG)
     : ranked.slice(0, MAX_RELEVANT_CATALOG)
-  const manuals = relevantManualSnippets(question, context, catalog, input.tier, allowedTypes)
+  // MP-52: com o Multiplayer instalado, a seção do motor (com os blocos da paleta dela) substitui
+  // os trechos do manual geral do Multiplayer, que diriam o mesmo com menos precisão.
+  const multiplayer = multiplayerKnowledgeFor(
+    context,
+    allowed.map((entry) => entry.type),
+  )
+  const manuals = relevantManualSnippets(
+    question,
+    context,
+    catalog,
+    input.tier,
+    allowedTypes,
+  ).filter((snippet) => !multiplayer || snippet.extension !== 'multiplayer')
   // Pergunta de DIAGNÓSTICO não recebe receita de mecânica: era ela que fazia o
   // Zappy responder o passo a passo do zero em vez de olhar o projeto. Medido: a
   // própria sugestão da UI ("Deu um erro no meu jogo") puxava receita de jogo da
@@ -1246,7 +1284,15 @@ export function buildStudioZappyPrompt(input: {
   const comportamento = context.behavior?.length
     ? buildBehaviorDigest(context.behavior, context.blocks, FULL_CATALOG_INFO)
     : ''
-  let system = systemPrompt(context.mode, context.kind, catalog, manuals, recipes, diagnostico)
+  let system = systemPrompt(
+    context.mode,
+    context.kind,
+    catalog,
+    manuals,
+    recipes,
+    diagnostico,
+    multiplayer,
+  )
   // Ordem de corte: MANUAIS/RECEITAS são a receita da mecânica e sobrevivem até
   // o catálogo cair a 8 — antes era o inverso e o modelo via ~1 chunk de 35KB
   // de manuais (medido no QA 08/2026).
@@ -1262,7 +1308,15 @@ export function buildStudioZappyPrompt(input: {
     else if (recipes.length > 0) recipes.pop()
     else if (manuals.length > 0) manuals.pop()
     else break
-    system = systemPrompt(context.mode, context.kind, catalog, manuals, recipes, diagnostico)
+    system = systemPrompt(
+      context.mode,
+      context.kind,
+      catalog,
+      manuals,
+      recipes,
+      diagnostico,
+      multiplayer,
+    )
   }
   return {
     system: tutorLanguage(system, input.audience),

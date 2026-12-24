@@ -7,11 +7,13 @@ import {
   PedidoMuralApelidoSchema,
   PedidosMuralDoResponsavelSchema,
 } from '@sistemazero/core/mural/pedidos'
+import { pilotoMural } from '@sistemazero/core/mural/triagem'
 import { captureGuardianActionWindow } from '../../domain/guardians/guardian-action-authorization'
 import { PedidoMuralNaoEncontradoError } from '../../domain/mural/pedido-mural.errors'
 import { ParentAuthorityUnavailableError } from '../../domain/parent-controls/errors'
 import type { AuthGateway } from '../../domain/ports/auth-gateway.port'
 import type { GuardianAuthorizationAuthority } from '../../domain/ports/guardian-authorization.port'
+import type { HubGateway } from '../../domain/ports/hub-gateway.port'
 import type { PedidoMuralRepository } from '../../domain/ports/pedido-mural-repository.port'
 import { authorizeGuardianAction } from './authorize-guardian-action'
 
@@ -31,6 +33,7 @@ import { authorizeGuardianAction } from './authorize-guardian-action'
 export class PedidosMuralDoResponsavelService {
   constructor(
     private readonly deps: {
+      hub?: Pick<HubGateway, 'retirarDoMural'>
       authority: GuardianAuthorizationAuthority | undefined
       pedidos: Pick<PedidoMuralRepository, 'pendentes' | 'decidir' | 'avisos'>
       clock: () => Date
@@ -101,6 +104,22 @@ export class PedidosMuralDoResponsavelService {
     }
   }
 
+  /** Retirada da publicação, sem alterar o projeto nem as outras escolhas. */
+  async retirar(actor: ParentProfileActor, profileId: string, playId: string) {
+    const retirar = this.deps.hub?.retirarDoMural
+    if (!pilotoMural(process.env) || !retirar) throw new ParentAuthorityUnavailableError()
+    const current = await this.autorizar(actor, profileId)
+    current.assertCurrent()
+    const { profileId: perfil, validUntil } = current.authorization
+    let retirado: boolean
+    try {
+      retirado = await retirar({ profileId: perfil, playId, validUntil })
+    } catch (cause) {
+      throw new ParentAuthorityUnavailableError(cause)
+    }
+    if (!retirado) throw new PedidoMuralNaoEncontradoError()
+    return { playId, retirado: true as const }
+  }
   /** Aprova ou recusa um pedido pendente da criança, com o recado curto opcional nos dois. */
   async decidir(actor: ParentProfileActor, profileId: string, id: string, input: unknown) {
     const parsed = DecisaoPedidoMuralSchema.safeParse(input)

@@ -6,7 +6,7 @@
   "blocks": [
     {
       "key": "video-parte-1",
-      "plannedVideo": "Título: Para cima também é caminho\n\nOi! Eu sou a Helena. O Zappy já está voando. Voar é comigo mesmo! Você vai montar um foguete que voa numa mesa 3D e pousa numa estrela. Vamos começar? O avião da Debinha precisa chegar até a bandeirinha. A caixa está no meio. Por onde o avião passa? Por cima! Sobe, passa e desce. Na mesa 3D, o foguete também sobe e desce. Toque na bandeira verde. Siga o foguete com o dedo e veja por onde ele passa.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a07-p01). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-foguete-na-mesa-3d.storyboard.md."
+      "plannedVideo": "Título: Para cima também é caminho\n\nOi! Eu sou a Helena. O Zappy já está voando. Voar é comigo mesmo! Você vai montar um foguete que voa numa mesa 3D e pousa numa estrela. Vamos começar? O avião da Debinha precisa chegar até a bandeirinha. Só que tem uma caixa bem no meio. Por onde o avião pode passar? Por cima! Olhe um movimento de cada vez. Primeiro, ele sobe. Depois, passa por cima da caixa. E, no fim, desce até a bandeirinha. O foguete da nossa mesa 3D também sobe e desce. Toque na bandeira verde. Siga o foguete com o dedo e veja por onde ele passa.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a07-p01). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-foguete-na-mesa-3d.storyboard.md."
     },
     {
       "key": "ponte-parte-1",
@@ -246,38 +246,38 @@
     },
     {
       "key": "video-parte-2",
-      "plannedVideo": "Título: Sobe!\n\nEsta é a nossa mesa 3D. Eu escolho o foguete. Pego o Começar. E o Andar. Olha quantas setas! Lados, frente, trás, subir e descer. Eu escolho subir e troco o número para dois. Se o foguete sobe, a sombra dele fica onde? A sombra continua na mesa. Assim a gente sabe em que casa ele está. Agora é a sua vez! Escolha o foguete. Na gaveta amarela, toque no Começar. Na azul, toque no Andar. Mude a seta para subir. Mude o número para dois. Aperte Rodar. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a07-p02). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-foguete-na-mesa-3d.storyboard.md."
+      "plannedVideo": "Título: Sobe!\n\nEsta é a nossa mesa 3D. Em cima dela estão o foguete, o cachorro e a estrela. O foguete quer chegar à estrela sem esbarrar no cachorro. Então, primeiro, ele sobe! Eu toco no foguete, embaixo do palco. Abro a gaveta amarela, a da bandeira. Toco no Começar, o da bandeirinha verde. Para mover o foguete, eu abro a gaveta azul, a da seta. Toco no Andar, o das duas pegadas. Agora vem a novidade da mesa 3D! Eu toco na seta do bloco, e aparecem seis setas. Estas quatro, meio inclinadas, andam pela mesa. Elas apontam para o mesmo lado que o foguete vai. Direita... esquerda... frente... e trás. Estas outras duas têm um risquinho embaixo. São as novas! Esta faz o foguete subir. E esta faz ele descer. Eu escolho a de subir. O número diz quanto ele sobe. Eu toco nele e escolho o dois. Ele só vai subir. Será que ele já chega à estrela? Eu aperto Rodar, o botão verde com a bandeira, em cima do jogo. Ele subiu! Mas continua em cima da mesma casa. Para chegar à estrela, ele vai precisar de outra ordem. É a próxima parte! Agora é a sua vez! Escolha o foguete, embaixo do palco. Abra a gaveta amarela, a da bandeira. Toque no Começar, o da bandeirinha verde. Abra a gaveta azul, a da seta. Toque no Andar, o das duas pegadas. Toque na seta do Andar. Escolha a seta de subir, a do risquinho embaixo. Agora, toque no número. Escolha o dois. Aperte Rodar, o botão verde. O foguete subiu? Toque em Verificar projeto, o botão lá embaixo, do lado direito.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a07-p02). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-foguete-na-mesa-3d.storyboard.md."
     },
     {
       "key": "ponte-parte-2",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Escolha o foguete. Em Quando, toque no Começar. Em Mover, toque no Andar. Troque a seta para subir e o número para dois. Aperte Rodar. Funcionou? Toque em Verificar projeto."
+        "text": "Escolha o foguete, embaixo do palco. Na gaveta amarela, a da bandeira, toque no Começar. Na gaveta azul, a da seta, toque no Andar. Toque na seta dele e escolha a de subir, a do risquinho embaixo. Toque no número e escolha o 2. Aperte Rodar. O foguete subiu? Toque em Verificar projeto."
       }
     },
     {
       "key": "video-parte-3",
-      "plannedVideo": "Título: Por cima do cachorro\n\nO foguete já está lá no alto. Outro Andar, com a seta para o lado da estrela. Quantas casas ele precisa andar para ficar em cima da estrela? Conte as casas pela sombra, lá na mesa. Quando a sombra fica embaixo dele e em cima da estrela, está no lugar. Agora é a sua vez! Na gaveta azul, toque no Andar. Conte as casas até a estrela. Mude o número do bloco. Aperte Rodar. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a07-p03). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-foguete-na-mesa-3d.storyboard.md."
+      "plannedVideo": "Título: Por cima do cachorro\n\nO nosso foguete já está lá no alto. Agora ele vai até a estrela! Eu abro a gaveta azul, a da seta. Toco no Andar, o das duas pegadas, e ele encaixa embaixo do primeiro. Olha a seta dele: ela aponta para a estrela. Então ela fica. Falta saber quantas casas são. No alto é difícil de contar. Eu toco em Começo, o botão azul. Agora, sim! A gente conta a partir do foguete. Conte comigo: uma... duas... três... quatro! São quatro casas. Eu toco no número deste bloco e escolho o quatro. Vou apertar Rodar. Ele passou por cima do cachorro e parou em cima da estrela! As bolinhas brancas na mesa mostram o caminho que ele fez. Agora é a sua vez! Abra a gaveta azul, a da seta. Toque no Andar, o das pegadas. Toque em Começo, o botão azul. Conte as casas do foguete até a estrela. Toque no número do segundo Andar. Escolha o quatro. Aperte Rodar, o botão verde. O foguete parou em cima da estrela? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a07-p03). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-foguete-na-mesa-3d.storyboard.md."
     },
     {
       "key": "ponte-parte-3",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Ponha outro Andar. Conte as casas até a estrela e troque o número. Aperte Rodar. Funcionou? Toque em Verificar projeto."
+        "text": "Na gaveta azul, a da seta, toque no Andar. Toque em Começo, o botão azul. Conte as casas do foguete até a estrela: 1, 2, 3, 4. Toque no número do segundo bloco e escolha o 4. Aperte Rodar. O foguete parou em cima da estrela? Toque em Verificar projeto."
       }
     },
     {
       "key": "video-parte-4",
-      "plannedVideo": "Título: O pouso\n\nO foguete está bem em cima da estrela. Ele subiu dois. Quantos precisa descer para encostar nela? Pego mais um Andar. A seta agora é a de descer, e o número é o mesmo da subida. Pousou! Agora é a sua vez! Na gaveta azul, toque no Andar. Mude a seta para descer. Mude o número para dois. Aperte Rodar. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a07-p04). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-foguete-na-mesa-3d.storyboard.md."
+      "plannedVideo": "Título: O pouso\n\nO nosso foguete já para em cima da estrela. Falta pousar! Ele subiu dois. Quantos ele precisa descer? Dois também! Ele desce o mesmo tanto que subiu. Eu abro a gaveta azul, a da seta. Toco no Andar, o das duas pegadas, e ele encaixa no fim da fila. Toco na seta e escolho a de descer: a que aponta para baixo, com o risquinho. Toco no número e escolho o dois. Olha a nossa fila de ordens. Primeiro, o foguete sobe dois. Depois, ele anda quatro casas, até a estrela. E, no fim, ele desce dois. Vou apertar Rodar. Pousou bem na estrela! Agora é a sua vez! Abra a gaveta azul, a da seta. Toque no Andar, o das pegadas. Toque na seta do último bloco. Escolha a seta de descer. Agora, toque no número dele. Escolha o dois. Aperte Rodar, o botão verde. O foguete pousou na estrela? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a07-p04). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-foguete-na-mesa-3d.storyboard.md."
     },
     {
       "key": "ponte-parte-4",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Ponha mais um Andar e troque a seta para descer. Quantas alturas ele precisa descer? Aperte Rodar. Funcionou? Toque em Verificar projeto."
+        "text": "Na gaveta azul, a da seta, toque no Andar. Toque na seta do último bloco e escolha a de descer. Toque no número dele e escolha o 2. Aperte Rodar. O foguete pousou na estrela? Toque em Verificar projeto."
       }
     },
     {
@@ -963,7 +963,7 @@
       "key": "passo-2",
       "title": "Por cima do cachorro",
       "intent": "application",
-      "objective": "Voar para o lado até ficar em cima da estrela.",
+      "objective": "Voar até ficar em cima da estrela.",
       "blockKeys": ["video-parte-3", "ponte-parte-3"],
       "workspaceKey": "projeto",
       "externalTool": null,

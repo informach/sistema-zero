@@ -40,7 +40,7 @@ const TOQUES: Record<number, (string | number[])[]> = {
   2: [
     ...DO_CACHORRO,
     'campo-som',
-    'item-som-2',
+    'item-som-0',
     'botao-rodar',
     CACHORRO,
     ...DO_CACHORRO,

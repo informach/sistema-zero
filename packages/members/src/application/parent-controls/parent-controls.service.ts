@@ -15,6 +15,7 @@ import {
   parseParentControlsPatch,
 } from '@sistemazero/core/parent-controls'
 import { ParentAuthorityUnavailableError } from '../../domain/parent-controls/errors'
+import type { ConsentAuthority } from '../../domain/ports/consent-authority.port'
 import type { GuardianAuthorizationAuthority } from '../../domain/ports/guardian-authorization.port'
 import type {
   ParentControlsAuthorization,
@@ -64,6 +65,8 @@ export class ParentControlsService {
      * "participar" ou "hospedar", ou o limite do dia, vale já). Não espera nem falha a gravação.
      */
     private readonly multiplayerNotice?: (profileId: string) => void,
+    /** Piloto de staging. Ausência de fonte configurada (null) fecha só a conversa. */
+    private readonly consentimentoZappy?: ConsentAuthority | null,
   ) {}
 
   /**
@@ -147,6 +150,37 @@ export class ParentControlsService {
     return (await this.repository.get(userId)) ?? DEFAULT_PARENT_CONTROLS
   }
 
+  /** Leitura da tela. Salas, ranking e permissões de voz não dependem desta consulta. */
+  async paraTelaKids(profileId: string): Promise<ParentControls> {
+    const controls = await this.forChild(profileId)
+    if (!controls.aiChat || !this.exigeAceite()) return controls
+    return { ...controls, aiChat: await this.conversaAutorizada(profileId) }
+  }
+
+  private exigeAceite() {
+    return this.consentimentoZappy !== undefined
+  }
+
+  private async conversaAutorizada(profileId: string) {
+    if (!this.consentimentoZappy) return false
+    try {
+      const result = await this.consentimentoZappy.current({
+        profileId,
+        purpose: 'conversational_ai',
+        context: { kind: 'platform' },
+      })
+      return (
+        result.state === 'allowed' &&
+        result.selection.profileId === profileId &&
+        result.selection.purpose === 'conversational_ai' &&
+        result.selection.context.kind === 'platform' &&
+        Date.parse(result.validUntil) > this.clock().getTime()
+      )
+    } catch {
+      return false
+    }
+  }
+
   /** As chaves da criança nas oficinas ao vivo (voz e chat), para o servidor da sala. */
   async liveControls(learnerId: string): Promise<{ voice: boolean; chat: boolean }> {
     const controls = await this.forChild(learnerId)
@@ -186,8 +220,18 @@ export class ParentControlsService {
     if (!(await this.forChild(actor.userId)).aiChat)
       return { by: 'parent', message: AI_CHAT_OFF_MESSAGE }
     const school = this.school ? await this.school.control(actor.userId) : null
-    if (!school || school.aiChat) return null
-    return { by: 'school', message: SCHOOL_AI_CHAT_REASON_LABELS[school.reason ?? 'indisponivel'] }
+    if (school && !school.aiChat)
+      return {
+        by: 'school',
+        message: SCHOOL_AI_CHAT_REASON_LABELS[school.reason ?? 'indisponivel'],
+      }
+    // A tela aberta, a reserva anterior e a preferência gravada não substituem o aceite atual.
+    if (this.exigeAceite() && !(await this.conversaAutorizada(actor.userId)))
+      return {
+        by: 'parent',
+        message: 'Para conversar com o Zappy, confira a autorização em Permissões com sua família.',
+      }
+    return null
   }
 
   /** Cada operação consulta Auth novamente; não há reserva por progresso ou cache de guarda. */

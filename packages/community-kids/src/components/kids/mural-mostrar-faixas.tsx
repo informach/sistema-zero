@@ -15,6 +15,7 @@ import { corDa } from '@/components/kids/faisca/faisca-parts'
 import { type ApiError, apiSend } from '@/lib/api'
 import { cn } from '@/lib/cn'
 import type { CriacaoParaMostrar } from '@/lib/mural-criacoes'
+import { useEnvioDireto } from '@/lib/use-envio-direto'
 
 /** Como cada estado do pedido aparece para a criança (a frase, a cor do selo e o que fazer). */
 export const ESTADO_DO_PEDIDO: Record<
@@ -75,6 +76,7 @@ export function MuralMostrarFaixas({
 }) {
   const [pedidos, setPedidos] = useState<readonly PedidoMural[] | null>(pedidosIniciais)
   const [aberto, setAberto] = useState(false)
+  const direto = useEnvioDireto()
   const [escolhida, setEscolhida] = useState<CriacaoParaMostrar | null>(null)
   const [marcados, setMarcados] = useState<readonly boolean[]>(COMBINADOS_DO_MURAL.map(() => false))
   const [enviando, setEnviando] = useState(false)
@@ -121,13 +123,26 @@ export function MuralMostrarFaixas({
     setEnviando(true)
     setErro(null)
     try {
-      const { pedido } =
-        viewerId && fonte && location.hostname === 'community-kids-staging.up.railway.app'
-          ? await (await import('@/lib/publicar-pedido')).pedirVersao(escolhida, viewerId, fonte)
-          : await apiSend<{ pedido: PedidoMural }>('/api/mural/pedidos', 'POST', {
-              projetoId: escolhida.projetoId,
-              combinados: true,
-            })
+      if (direto) {
+        if (!viewerId || !fonte)
+          throw new Error('Não deu para abrir seus jogos agora. Tente de novo.')
+        const { publicarPedido } = await import('@/lib/publicar-pedido')
+        const jogo = await publicarPedido({
+          pedido: escolhida,
+          viewerId,
+          fonte,
+          chave: crypto.randomUUID(),
+        })
+        if (!jogo.playUrl)
+          throw new Error('Seu jogo continua na sua conta. Confira o Mural em instantes.')
+        setAviso('Seu jogo está no Mural!')
+        setAberto(false)
+        return
+      }
+      const { pedido } = await apiSend<{ pedido: PedidoMural }>('/api/mural/pedidos', 'POST', {
+        projetoId: escolhida.projetoId,
+        combinados: true,
+      })
       setPedidos((atual) => [pedido, ...(atual ?? []).filter((item) => item.id !== pedido.id)])
       setAviso(
         pedido.estado === 'pendente'
@@ -156,7 +171,9 @@ export function MuralMostrarFaixas({
           Mostrar uma criação
         </button>
         <p className="font-bold text-(--sz-ink-muted) text-lg">
-          Um adulto da sua família libera antes de aparecer no Mural.
+          {direto
+            ? 'Com o Mural liberado pela família, seu jogo aparece depois da checagem.'
+            : 'Um adulto da sua família libera antes de aparecer no Mural.'}
         </p>
       </div>
       {aviso ? (
@@ -165,11 +182,13 @@ export function MuralMostrarFaixas({
         </p>
       ) : null}
       {erroPublicar ? <p role="alert">{erroPublicar}</p> : null}
-      <SeusPedidos
-        pedidos={pedidos}
-        publicar={viewerId && fonte ? publicar : undefined}
-        publicando={publicando}
-      />
+      {!direto ? (
+        <SeusPedidos
+          pedidos={pedidos}
+          publicar={viewerId && fonte ? publicar : undefined}
+          publicando={publicando}
+        />
+      ) : null}
 
       <Dialog
         open={aberto}
@@ -196,7 +215,13 @@ export function MuralMostrarFaixas({
                 disabled={!todos || enviando}
               >
                 <UserRound className="size-6" aria-hidden />
-                {enviando ? 'Pedindo…' : 'Pedir para um adulto'}
+                {direto
+                  ? enviando
+                    ? 'Conferindo…'
+                    : 'Mostrar no Mural'
+                  : enviando
+                    ? 'Pedindo…'
+                    : 'Pedir para um adulto'}
               </button>
             </>
           ) : undefined
@@ -210,13 +235,19 @@ export function MuralMostrarFaixas({
               <ZappyOuvirButton
                 textos={[
                   escolhida.titulo,
-                  'Antes de mostrar, confira com um adulto:',
+                  direto
+                    ? 'Antes de mostrar, confira os combinados.'
+                    : 'Antes de mostrar, confira com um adulto:',
                   ...COMBINADOS_DO_MURAL.map((item) => `${item.titulo}. ${item.texto}`),
                 ]}
                 className="fx-ouvir px-5"
               />
             </div>
-            <p className="font-extrabold text-xl">Antes de mostrar, confira com um adulto:</p>
+            <p className="font-extrabold text-xl">
+              {direto
+                ? 'Antes de mostrar, confira os combinados.'
+                : 'Antes de mostrar, confira com um adulto:'}
+            </p>
             <ul className="m-0 flex list-none flex-col gap-2.5 p-0">
               {COMBINADOS_DO_MURAL.map((item, i) => (
                 <li key={item.titulo}>
@@ -257,7 +288,9 @@ export function MuralMostrarFaixas({
             </ul>
             <p className="flex items-center gap-3 rounded-[1.125rem] bg-[#fff1c7] px-4 py-3.5 font-extrabold text-[#5c4100]">
               <UserRound className="size-8 shrink-0" aria-hidden />
-              Um adulto da sua família libera. Depois você pode colocar o jogo no Mural.
+              {direto
+                ? 'Vamos conferir o jogo. Sua família recebe um aviso quando ele aparecer.'
+                : 'Um adulto da sua família libera. Depois você pode colocar o jogo no Mural.'}
             </p>
             {erro ? (
               <p role="alert" className="font-bold text-[#8e1650]">

@@ -1,5 +1,29 @@
 # @sistemazero/studio
 
+## MP-52: o Zappy no jogo com Multiplayer (24/12/2026)
+
+Recibo: `docs/qa/multiplayer/MP-52-ZAPPY-20261224.md`. O que não pode regredir:
+
+- **Uma fonte de fatos.** `official-extensions/multiplayer/ai.ts` tem os fatos gerais (sala, jogador,
+  autor, quem abre a sala, 3 salas, 4 pessoas, o que é da sala e da tela, onde cada bloco mora, os
+  três jeitos de jogar, prévia × sala, o que não existe) e as frases das telas que o Zappy repete.
+  Ele entra no pacote do editor: nada de importar catálogo, blocos ou exemplos ali.
+- **A seção de cada motor** (`multiplayer/knowledge.ts`, só no servidor, exportada por
+  `@sistemazero/studio/server-knowledge`): `getMultiplayerKnowledge({engineId, language, mode,
+  capabilities})` junta os fatos, onde o motor roda (`MULTIPLAYER_ENGINE_SUPPORT`, conferido contra
+  `labSupport`, a recusa da cópia web do Python e o aviso da prévia), a ordem de aprender
+  (`MULTIPLAYER_PROGRESSION`: as cinco famílias da paleta, na ordem, e "Misturar") e os jeitos de
+  jogar dos exemplos da MP-51, sem nome de exemplo. Blocos só os oficiais da paleta E da paleta de
+  quem pergunta (`allowedBlockIds`); o Pro não recebe bloco.
+- **Segurança sem o modelo** (`studio/tutorSafetyMultiplayer.ts`, reexportado por `tutorSafety.ts`):
+  `multiplayerTutorSafetyDecision` decide por critério (quem, o quê, para quê), nunca por frase:
+  passar por cima de quem cuida (qualquer projeto), rede fora da sala e chat ou dado pessoal (só com o
+  Multiplayer). Só regex literal e funções puras, para o editor descartar o que não usa.
+- **Texto da criança:** "a sala", "Regras da sala", "só as regras" (escopo do valor); nunca
+  "servidor" nem "pais" nas dicas, seções e manual (o `knowledge.test.ts` confere JS e Python).
+- Testes: `multiplayer/knowledge.test.ts` e `tests/multiplayer/tutor-safety.test.ts` (o caso do plano,
+  19 pedidos hostis e 12 legítimos parecidos).
+
 ## MP-51: os 33 projetos de referência do Multiplayer (24/12/2026)
 
 Recibo: `docs/qa/multiplayer/MP-51-REFERENCIAS-20261224.md`; guia da equipe:
@@ -135,6 +159,8 @@ Pedido dela: a mesa era 3D e os personagens prontos eram figuras planas em pé. 
   Cena Viva no topo. Saem a linha "Cena Viva", Pesquisar, Blocos deste jogo (empurrava as gavetas no primeiro
   bloco) e as Áreas (ofereciam "Ao iniciar", onde bloco da Cena Viva não encaixa). Outros blocos liberados
   ficam embaixo, com as Áreas. Categoria dentro de categoria começa no Construtor (Jogo 2D).
+- **Tocar para pôr abre espaço** (`makeRoomBelow`, `blockly/tapToAdd.ts`, também na Faísca): a pilha que cresce
+  empurra para baixo a que ela cobriria, no mesmo Desfazer do toque. `passos-cena-viva.mjs` reprova pilha em cima de pilha.
 - **A paleta igual não se refaz** (`faiscaKey` no `BlocklyPanel`); ao trocar de personagem ela se refaz e
   `keepCenaDrawerOpen` devolve a gaveta aberta.
 - **Barra de baixo:** `useClassicDockTabs` (`components/layout/classicDockTabs.ts`) diz as abas; sem aba, a

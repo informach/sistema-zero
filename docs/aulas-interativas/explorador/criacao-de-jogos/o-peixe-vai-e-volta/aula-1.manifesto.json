@@ -6,7 +6,7 @@
   "blocks": [
     {
       "key": "video-parte-1",
-      "plannedVideo": "Título: De novo e uma vez só\n\nOi! Eu sou a Helena. O Zappy está animado. Hoje tem música, e eu vou dançar! Você vai montar um peixe que nada para lá e para cá e termina com uma música. Vamos começar? Dance com a gente: um passo para lá e um passo para cá! De novo! E, no fim, uma palma só. O que a gente repetiu: o passo ou a palma? O passo! A palma foi só no final. Toque na bandeira verde. Conte nos dedos quantas vezes o peixe vai e volta.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a03-p01). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-peixe-vai-e-volta.storyboard.md."
+      "plannedVideo": "Título: De novo e uma vez só\n\nOi! Eu sou a Helena. O Zappy está animado. Hoje tem música, e eu vou dançar! Você vai montar um peixe que nada para lá e para cá e termina com uma música. Vamos começar? Antes, uma dança bem fácil! Dance com a gente: um passo para lá e um passo para cá! De novo, junto com a gente! E, no fim, uma palma só. O que a gente fez de novo: os passos ou a palma? Os passos! A palma foi uma vez só, no final. O peixe do jogo faz uma dança parecida. Toque na bandeira verde. Conte nos dedos quantas vezes o peixe vai e volta.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a03-p01). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-peixe-vai-e-volta.storyboard.md."
     },
     {
       "key": "ponte-parte-1",
@@ -225,14 +225,14 @@
     },
     {
       "key": "video-parte-2",
-      "plannedVideo": "Título: O bloco que repete\n\nEste é o nosso peixe, e a mesa está vazia. Pego o Começar: quando eu aperto Rodar, o programa dele começa. Agora, o Repetir. Olha o espaço vazio: o que fica aqui dentro acontece de novo. Eu toco no Andar, e ele entra sozinho. Anda uma casa, e repete duas vezes. Quantas casas o peixe vai andar? Uma… duas! Agora é a sua vez! Na gaveta amarela, toque no Começar. Na gaveta laranja, toque no Repetir. Na gaveta azul, toque no Andar. Aperte Rodar e conte. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a03-p02). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-peixe-vai-e-volta.storyboard.md."
+      "plannedVideo": "Título: O bloco que repete\n\nEste é o nosso peixe. A mesa está vazia, e ele está paradinho na lagoa. Ele vai começar a nadar junto com o jogo. Por isso, eu abro a gaveta amarela, a da bandeira. Toco no Começar, o da bandeirinha verde. O peixe já vem dentro dele. Agora vem um bloco novo, que faz as coisas acontecerem de novo! Ele mora na gaveta laranja, a das setas que dão a volta. Este bloco, com as mesmas setas, é o Repetir. Eu toco nele, e ele encaixa embaixo do Começar. Olha o formato dele: tem um espaço vazio no meio. O que a gente põe aqui dentro acontece de novo. E este número diz quantas vezes. Ele já veio no dois. O que o peixe vai repetir é andar. Eu abro a gaveta azul, a da seta. Toco no Andar, o das duas pegadas, e ele entra sozinho no espaço vazio. Está escrito assim: ande uma casa para a direita, e faça isso duas vezes. Quantas casas o peixe vai andar? Vamos contar! Eu aperto Rodar, o botão verde com a bandeira, em cima do jogo. Uma... duas! Eu usei um Andar só, e ele andou duas casas. Quem fez isso foi o Repetir! Agora é a sua vez! Abra a gaveta amarela, a da bandeira. Toque no Começar, o da bandeirinha verde. Abra a gaveta laranja, a das setas que dão a volta. Toque no Repetir, o das setas. Abra a gaveta azul, a da seta. Toque no Andar, o das duas pegadas. Aperte Rodar, o botão verde, e conte as casas. O peixe andou duas casas? Toque em Verificar projeto, o botão lá embaixo, do lado direito.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a03-p02). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-peixe-vai-e-volta.storyboard.md."
     },
     {
       "key": "ponte-parte-2",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Em Quando, toque no Começar. Em Repetir e decidir, toque no Repetir. Em Mover, toque no Andar. Aperte Rodar e conte. Funcionou? Toque em Verificar projeto."
+        "text": "Na gaveta amarela, a da bandeira, toque no Começar. Na gaveta laranja, a das setas que dão a volta, toque no Repetir. Na gaveta azul, a da seta, toque no Andar. Aperte Rodar. Conte as casas. O peixe andou duas? Toque em Verificar projeto."
       }
     },
     {
@@ -285,14 +285,14 @@
     },
     {
       "key": "video-parte-3",
-      "plannedVideo": "Título: Vai e volta\n\nO peixe só vai. Agora ele também vai voltar! Pego outro Andar e mudo a seta para a esquerda. Olha onde ele ficou: do lado de fora do Repetir. Do lado de fora, quantas vezes o peixe volta? Uma só. Ele não chegou aonde começou. Então eu seguro o bloco, levo com o dedo e solto lá dentro. Agora sim: vai e volta, vai e volta! Agora é a sua vez! Na gaveta azul, toque no Andar. Mude a seta para a esquerda. Aperte Rodar para ver. Agora leve o bloco com o dedo para dentro do Repetir. Rode de novo. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a03-p03). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-peixe-vai-e-volta.storyboard.md."
+      "plannedVideo": "Título: Vai e volta\n\nO nosso peixe vai duas casas para a direita. Agora ele também vai voltar! Para voltar, ele precisa de outro Andar. Eu abro a gaveta azul, a da seta. Toco no Andar, o das duas pegadas. A seta deste Andar aponta para a direita. Para voltar, eu toco na seta e escolho a que aponta para a esquerda. Repare onde este bloco ficou: embaixo do Repetir, do lado de fora. Do lado de fora, quantas vezes o peixe vai voltar? Vamos ver o que acontece. Uma só! Ele foi duas e voltou uma. Não chegou aonde começou. A volta também precisa repetir. Então ela vai para dentro do Repetir! Eu ponho o dedo neste bloco, seguro e levo até embaixo do outro Andar. Quando ele chega lá dentro, eu solto. Encaixou! Vou apertar Rodar de novo. Vai e volta... vai e volta! Agora é a sua vez! Abra a gaveta azul, a da seta. Toque no Andar, o das pegadas. Toque na seta deste bloco. Escolha a seta para a esquerda. Aperte Rodar, o botão verde. Ele volta uma vez só. Leve o bloco com o dedo para dentro do Repetir, embaixo do outro Andar. Rode outra vez. O peixe foi e voltou duas vezes? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a03-p03). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-peixe-vai-e-volta.storyboard.md."
     },
     {
       "key": "ponte-parte-3",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Ponha outro Andar, com a seta para a esquerda. Aperte Rodar. Depois, leve esse Andar com o dedo para dentro do Repetir e rode de novo. Funcionou? Toque em Verificar projeto."
+        "text": "Na gaveta azul, a da seta, toque no Andar. Toque na seta dele e escolha a que aponta para a esquerda. Aperte Rodar. Agora, leve esse Andar com o dedo para dentro do Repetir, embaixo do outro. Rode de novo. O peixe foi e voltou duas vezes? Toque em Verificar projeto."
       }
     },
     {

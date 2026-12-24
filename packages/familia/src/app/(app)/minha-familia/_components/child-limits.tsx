@@ -10,6 +10,7 @@ import { type ReactNode, useEffect, useId, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { useBandNames } from '@/components/familia/band-names-provider'
 import { LinhaDaChave, NaoDeuParaLer } from '@/components/familia/crianca/partes'
+import { usePilotoDaFamilia } from '@/components/familia/crianca/piloto-da-familia'
 import {
   Carregando,
   FalhaParcial,
@@ -139,7 +140,7 @@ export function ChildLimits({
 export type Chaves = ReturnType<typeof useChaves>
 
 /** A leitura das chaves e do tempo de uso, a gravação de uma chave por vez e o "Desfazer". */
-function useChaves(
+export function useChaves(
   profileId: string,
   name: string,
   readUsage: boolean,
@@ -418,6 +419,7 @@ function ChavesDaCrianca({
   multiplayer: boolean
 }) {
   const names = useBandNames()
+  const piloto = usePilotoDaFamilia()
   if (chaves.leitura.state !== 'ok') return null
   const { controls, rankingDefault, zappyInTools, school } = chaves.leitura.value
   const ocupado = chaves.saving !== null
@@ -460,7 +462,9 @@ function ChavesDaCrianca({
           'aiChat',
           'Conversar com o Zappy',
           `Deixar ${name} conversar com o Zappy`,
-          `Ligado: ${name} pode pedir ajuda ao Zappy no Estúdio e no Pensa.`,
+          piloto
+            ? 'A conversa também precisa da autorização em Conversa com o Zappy e da liberação da faixa.'
+            : `Ligado: ${name} pode pedir ajuda ao Zappy no Estúdio e no Pensa.`,
           `Desligado: ${name} não conversa com o Zappy no Estúdio nem no Pensa.`,
           true,
         )}

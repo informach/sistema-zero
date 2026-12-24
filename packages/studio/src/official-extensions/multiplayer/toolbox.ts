@@ -40,7 +40,7 @@ export const MULTIPLAYER_PALETTE: ExtensionPaletteTree = [
         ],
       },
       {
-        name: 'Regras do servidor',
+        name: 'Regras da sala',
         types: [
           'multiplayer_define_shared',
           'multiplayer_define_action_rule',
@@ -58,7 +58,7 @@ export const MULTIPLAYER_PALETTE: ExtensionPaletteTree = [
         types: ['multiplayer_when_objective_completed', 'multiplayer_team_score'],
       },
       {
-        name: 'Regras do servidor',
+        name: 'Regras da sala',
         types: [
           'multiplayer_define_objective',
           'multiplayer_set_team',
@@ -75,7 +75,7 @@ export const MULTIPLAYER_PALETTE: ExtensionPaletteTree = [
         types: ['multiplayer_is_my_turn', 'multiplayer_current_player', 'multiplayer_submit_turn'],
       },
       {
-        name: 'Regras do servidor',
+        name: 'Regras da sala',
         types: ['multiplayer_start_round', 'multiplayer_pass_turn', 'multiplayer_end_round'],
       },
     ],
@@ -92,7 +92,7 @@ export const MULTIPLAYER_PALETTE: ExtensionPaletteTree = [
         ],
       },
       {
-        name: 'Regras do servidor',
+        name: 'Regras da sala',
         types: ['multiplayer_confirm_point', 'multiplayer_declare_winner'],
       },
     ],

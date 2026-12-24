@@ -20,8 +20,9 @@
 
 1. O placar do começo (vídeo, recado do Zappy e o Estúdio).
 2. Antes de tocar: quantas estrelas? (quiz ilustrado).
-3. Três e acabou (vídeo, recado do Zappy e o Estúdio).
-4. As suas regras (vídeo, recado do Zappy e o Estúdio, com o envio).
+3. A festa das três (vídeo, recado do Zappy e o Estúdio).
+4. Três e acabou (vídeo, recado do Zappy e o Estúdio).
+5. As suas regras (vídeo, recado do Zappy e o Estúdio, com o envio).
 
 ## Notas de produção
 

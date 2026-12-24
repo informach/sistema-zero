@@ -1,0 +1,23 @@
+# Pé do jogo
+
+Fica embaixo de todo jogo, com os mesmos três botões nos mesmos lugares.
+
+## Quando usar
+
+- **Usar:** Em todos os jogos das três matérias e no desafio final.
+- **Não usar:** Dica no alto, Conferir com outro nome, botão só com desenho.
+
+## Como é
+
+- **Partes:** Dica e Recomeçar à esquerda, Conferir à direita.
+- **Texto:** Dica, Recomeçar, Conferir. Depois do acerto, "Próxima rodada" e "Próxima parada".
+- **Para todos usarem:** Toda peça de arrastar também funciona tocando.
+
+## O que muda por faixa
+
+Só o tamanho. O jogo que roda algo tem "Testar" no palco, e o Conferir continua no pé.
+
+## No código
+
+- **Parte de:** GameStage (`faisca-game-stage.tsx`)
+- **Substitui:** Os pés da Vila, de Finanças, de Matemática e das sete Computações
