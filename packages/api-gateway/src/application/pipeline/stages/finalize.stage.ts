@@ -1,4 +1,4 @@
-import { isPlannedPauseResponse } from '@sistemazero/core/http'
+import { isPlannedPauseResponse, PLANNED_PAUSE_HEADER } from '@sistemazero/core/http'
 import { redactHeaders } from '../../../infrastructure/proxy/header-rules'
 import type { RateLimiter } from '../../rate-limit/rate-limiter'
 import { telemetryRequestId } from '../route-telemetry'
@@ -7,6 +7,8 @@ import type { Stage } from '../stage.port'
 /** Coletor de métricas (estruturalmente satisfeito pela MetricsRegistry). */
 export interface MetricsRecorder {
   record(status: number, latencyMs: number): void
+  /** A recusa de propósito de um upstream (pausa planejada; no Multiplayer, a capacidade cheia). */
+  recordPlannedPause?(marker: string): void
 }
 
 /**
@@ -48,6 +50,8 @@ export function createFinalizeStage(
       // `warn` sob ataque/429). O detalhe do erro está nos eventos dedicados. A pausa
       // planejada (virada das criações, lote V1) é um 503 esperado: fica em `warn`.
       const plannedPause = ctx.response ? isPlannedPauseResponse(ctx.response) : false
+      if (plannedPause && ctx.response)
+        metrics?.recordPlannedPause?.(ctx.response.headers.get(PLANNED_PAUSE_HEADER) ?? '')
       const level = plannedPause ? 'warn' : status >= 500 ? 'error' : 'info'
       ctx.logger[level]('gateway.access', {
         requestId: ctx.requestId,

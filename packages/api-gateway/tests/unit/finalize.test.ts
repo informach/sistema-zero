@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import { createFinalizeStage } from '../../src/application/pipeline/stages/finalize.stage'
 import type { RateLimiter } from '../../src/application/rate-limit/rate-limiter'
+import { MetricsRegistry } from '../../src/infrastructure/observability/metrics-registry'
 import { makeContext, recordingLogger } from '../helpers'
 
 const noopRateLimiter: RateLimiter = {
@@ -97,5 +98,21 @@ describe('finalize stage / access log', () => {
     await createFinalizeStage(noopRateLimiter).run(ctx)
 
     expect(rec.entries.some((e) => e.message === 'gateway.headers')).toBe(false)
+  })
+
+  test('MP-54: a recusa por capacidade do Multiplayer é contada por marcador, sem id', async () => {
+    const metrics = new MetricsRegistry()
+    for (const marker of ['multiplayer-capacity', 'multiplayer-capacity', 'outra-coisa']) {
+      const ctx = makeContext({ logger: recordingLogger().logger })
+      ctx.response = new Response(null, {
+        status: 503,
+        headers: { 'x-sz-planned-pause': marker },
+      })
+      await createFinalizeStage(noopRateLimiter, metrics).run(ctx)
+    }
+    expect(metrics.snapshot().plannedPauses).toEqual({ 'multiplayer-capacity': 2 })
+    expect(metrics.prometheus()).toContain(
+      'gateway_planned_pause_total{marker="multiplayer-capacity"} 2',
+    )
   })
 })

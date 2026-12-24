@@ -101,7 +101,7 @@ describe('MP-47: a borda das salas da criança para o responsável', () => {
 })
 
 describe('MP-48: a borda do Admin de Multiplayer', () => {
-  test('só as cinco operações cadastradas, sem curinga; ler é da equipe, agir é da moderação', () => {
+  test('só as operações cadastradas, sem curinga; ler é da equipe, agir é da moderação', () => {
     const admin = supervision().supervision.filter((route) =>
       route.id?.startsWith('multiplayer-admin-'),
     )
@@ -109,6 +109,8 @@ describe('MP-48: a borda do Admin de Multiplayer', () => {
       ['multiplayer-admin-rooms', ['GET'], '/multiplayer/v1/admin/rooms'],
       ['multiplayer-admin-reports', ['GET'], '/multiplayer/v1/admin/reports'],
       ['multiplayer-admin-usage', ['GET'], '/multiplayer/v1/admin/usage'],
+      // MP-54: a capacidade e o custo, leitura da equipe.
+      ['multiplayer-admin-capacity', ['GET'], '/multiplayer/v1/admin/capacity'],
       ['multiplayer-admin-room-close', ['POST'], '/multiplayer/v1/admin/rooms/:roomId/close'],
       [
         'multiplayer-admin-report-decision',
@@ -136,7 +138,12 @@ describe('MP-48: a borda do Admin de Multiplayer', () => {
       for (const route of admin) expect(route.authorize?.roles?.includes(role)).toBe(false)
     expect(
       admin.filter((route) => route.authorize?.roles?.includes('staff')).map((route) => route.id),
-    ).toEqual(['multiplayer-admin-rooms', 'multiplayer-admin-reports', 'multiplayer-admin-usage'])
+    ).toEqual([
+      'multiplayer-admin-rooms',
+      'multiplayer-admin-reports',
+      'multiplayer-admin-usage',
+      'multiplayer-admin-capacity',
+    ])
   })
 
   test('a criança e o convidado não alcançam o Admin de Multiplayer', () => {
@@ -151,6 +158,7 @@ describe('MP-48: a borda do Admin de Multiplayer', () => {
       ['GET', '/multiplayer/v1/admin/rooms'],
       ['GET', '/multiplayer/v1/admin/reports'],
       ['GET', '/multiplayer/v1/admin/usage'],
+      ['GET', '/multiplayer/v1/admin/capacity'],
       ['POST', `/multiplayer/v1/admin/rooms/${id}/close`],
       ['POST', `/multiplayer/v1/admin/reports/${id}/decision`],
     ] as const) {
