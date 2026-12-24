@@ -193,12 +193,15 @@ export function createHubHttpGateway(opts: HubHttpGatewayOptions): HubGateway {
         const body = (await res.json()) as {
           visible?: unknown
           authorId?: unknown
+          authorAccountId?: unknown
           audience?: unknown
         }
         if (audience === 'adult' && body.audience !== 'adult') return null
         return {
           visible: body.visible === true,
           authorId: typeof body.authorId === 'string' ? body.authorId : null,
+          // MP-26: a conta do autor (Hub antigo não manda: `null`, e o dono vem do registro).
+          authorAccountId: typeof body.authorAccountId === 'string' ? body.authorAccountId : null,
         }
       } catch (error) {
         // Indisponível → null: o chamador NÃO grava o marco (fail-closed do anti-farm).

@@ -158,24 +158,7 @@ export class SavedProjectResolver {
 
     const compiled = await this.deps.compile(document, this.deps.kernelHash, signal)
     if (signal.aborted) return unresolved
-    // O mapa do Mundo 3D (studio-runtime): em preparo, a criação é repetida depois; fora do ar,
-    // falha fechada; o mundo recusado é das regras, com a dica para a tela.
-    if (!compiled.ok && compiled.reason === 'world-map')
-      return compiled.state === 'world'
-        ? { ok: false, reason: 'RULES_INVALID', ...(compiled.hint ? { hint: compiled.hint } : {}) }
-        : {
-            ok: false,
-            reason: 'OWNERSHIP_UNRESOLVED',
-            ...(compiled.state === 'preparing' && compiled.retryAfterMs !== undefined
-              ? { retryAfterMs: compiled.retryAfterMs }
-              : {}),
-          }
-    if (!compiled.ok)
-      return compiled.reason === 'rules'
-        ? refused('RULES_INVALID')
-        : compiled.reason === 'document'
-          ? unresolved
-          : refused('ADAPTER_UNSUPPORTED')
+    if (!compiled.ok) return compiledRefusal(compiled)
     if (compiled.project.id !== request.projectId) return unresolved
     if (compiled.manifest.kernelHash !== this.deps.kernelHash) return refused('PROTOCOL_MISMATCH')
     const origin: SavedProjectRoomOrigin = {
@@ -213,6 +196,31 @@ export class SavedProjectResolver {
       },
     }
   }
+}
+
+/**
+ * O desfecho do compilador que não abre sala, o mesmo para o projeto salvo e a publicação (MP-27).
+ * O mapa do Mundo 3D (studio-runtime): em preparo, a criação é repetida depois; fora do ar, falha
+ * fechada; o mundo recusado é das regras, com a dica para a tela.
+ */
+export function compiledRefusal(
+  compiled: Extract<SavedProjectRules, { ok: false }>,
+): RoomOriginResolution {
+  if (compiled.reason === 'world-map')
+    return compiled.state === 'world'
+      ? { ok: false, reason: 'RULES_INVALID', ...(compiled.hint ? { hint: compiled.hint } : {}) }
+      : {
+          ok: false,
+          reason: 'OWNERSHIP_UNRESOLVED',
+          ...(compiled.state === 'preparing' && compiled.retryAfterMs !== undefined
+            ? { retryAfterMs: compiled.retryAfterMs }
+            : {}),
+        }
+  return compiled.reason === 'rules'
+    ? refused('RULES_INVALID')
+    : compiled.reason === 'document'
+      ? unresolved
+      : refused('ADAPTER_UNSUPPORTED')
 }
 
 /**

@@ -110,7 +110,7 @@ describe('abertura pela regra do editor', () => {
     })
   })
 
-  test('recusa sem perguntar: projeto de outro perfil, publicação e ator sem borda', async () => {
+  test('recusa sem perguntar: projeto ou publicação de outro perfil e ator sem borda', async () => {
     const { policy, seen } = policyWith(() => json({ allowed: true }))
     const ask = (actor: MultiplayerActor, origin: RoomOrigin) =>
       policy.authorizeRoom({ actor, origin, language: 'javascript', now: NOW })
@@ -127,7 +127,7 @@ describe('abertura pela regra do editor', () => {
           publicationId: OTHER,
           revision: 'b'.repeat(64),
           accountId: ACCOUNT,
-          profileId: PROFILE,
+          profileId: OTHER,
           audience: 'kids',
           ownershipVersion: 1,
           space: { kind: 'public', id: null },
@@ -135,6 +135,47 @@ describe('abertura pela regra do editor', () => {
       } as RoomOrigin),
     ).toMatchObject({ allowed: false, reason: 'HOSTING_UNAVAILABLE' })
     expect(seen).toEqual([])
+  })
+
+  test('MP-27: a sala da publicação do próprio autor pergunta a regra do editor pelo autor do post', async () => {
+    const { policy, seen } = policyWith(() =>
+      json({
+        allowed: true,
+        policyVersion: 2,
+        rightsEpoch: 1,
+        accessEnd: null,
+        recheckAt: null,
+      }),
+    )
+    const publication: RoomOrigin = {
+      kind: 'publication',
+      binding: {
+        publicationId: OTHER,
+        revision: 'b'.repeat(64),
+        accountId: ACCOUNT,
+        profileId: PROFILE,
+        audience: 'kids',
+        ownershipVersion: 1,
+        space: { kind: 'public', id: null },
+      },
+    }
+    await policy.authorizeRoom({
+      actor: child,
+      origin: publication,
+      language: 'javascript',
+      now: NOW,
+    })
+    await policy.authorizeContinuation({ origin: publication, language: 'javascript', now: NOW })
+    expect(seen).toHaveLength(2)
+    expect(seen[0]?.body).toMatchObject({
+      purpose: 'host',
+      author: { accountId: ACCOUNT, profileId: PROFILE, audience: 'kids' },
+    })
+    expect(seen[1]?.body).toMatchObject({
+      purpose: 'host',
+      author: { accountId: ACCOUNT, profileId: PROFILE, audience: 'kids' },
+      edge: null,
+    })
   })
 
   test('negado pelo Members não abre; Members fora ou resposta estranha é indisponível', async () => {

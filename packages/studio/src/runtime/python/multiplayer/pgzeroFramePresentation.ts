@@ -12,7 +12,10 @@ import {
   type RulesArtifact,
 } from '@sistemazero/core/multiplayer'
 import { z } from 'zod'
-import { pythonCanvasShapes } from '../../../official-extensions/multiplayer/adapters/pythonCanvasRuntimeBridge'
+import {
+  isPythonCanvasScenery,
+  pythonCanvasShapes,
+} from '../../../official-extensions/multiplayer/adapters/pythonCanvasRuntimeBridge'
 import {
   isPgzeroPresentationImage,
   isPgzeroPresentationKey,
@@ -195,8 +198,10 @@ function readCanvasFramePresentation(
     const item = data.appearance[index],
       definition = rules.entities[index]
     // The scenery the game draws itself is never painted by the layer: it needs no shape there.
-    if (!item || !definition || (!shapes[index] && !(item.role === 'item' && item.scenery)))
-      invalid()
+    if (!item || !definition) invalid()
+    if (item.role === 'item' && item.scenery) {
+      if (!isPythonCanvasScenery(dimension, definition)) invalid()
+    } else if (!shapes[index]) invalid()
     if (engine !== 'python-pgzero' && item.image !== undefined) invalid()
     if (item.role === 'player') {
       if (definition.owner !== 'player') invalid()

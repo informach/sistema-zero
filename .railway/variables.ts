@@ -732,11 +732,17 @@ const extra: Record<string, Record<string, string[]>> = {
       // Multiplayer, Etapa 5.2 (11/12/2026): `on` mostra as chaves de jogar online na aba Limites.
       // Só quando o Multiplayer abrir para as famílias (depois dos convites da 5.3).
       'MULTIPLAYER_FAMILY_CONTROLS',
+      // Multiplayer, MP-28 (24/12/2026): `enforced` liga a regra de hospedagem dos jogos do Mural
+      // (T + 12 meses) na staging; `observed` (o valor criado) só observa até a dona ver a prévia.
+      'MULTIPLAYER_HOSTED_PLAY_RULE',
     ],
     // O checkout de homologação usa a chave também no Funnel. O valor fica no Railway.
     funnel: ['FAMILY_COMMERCE_ENABLED'],
     // Cenários e regiões: controles independentes preservados nos dois ambientes (LG06).
     members: [
+      // Multiplayer, MP-28 (24/12/2026): `enforced` liga a regra de hospedagem dos jogos do Mural
+      // (T + 12 meses) na staging; `observed` (o valor criado) só observa até a dona ver a prévia.
+      'MULTIPLAYER_HOSTED_PLAY_RULE',
       'CENARIOS_MODO',
       'CENARIOS_REGIOES',
       'COURSE_PUBLICATION_PRODUCTION_ADMIN_URL',
@@ -770,6 +776,9 @@ const extra: Record<string, Record<string, string[]>> = {
       // Multiplayer, MP-45 (23/12/2026): `on` mostra à criança a aba "Jogar junto" e a sala de
       // jogo, a mesma chave do Família. Só quando o Multiplayer abrir para as famílias.
       'MULTIPLAYER_FAMILY_CONTROLS',
+      // Multiplayer, MP-28 (24/12/2026): `enforced` liga a regra de hospedagem dos jogos do Mural
+      // (T + 12 meses) na staging; `observed` (o valor criado) só observa até a dona ver a prévia.
+      'MULTIPLAYER_HOSTED_PLAY_RULE',
     ],
     'palco-gravacao': [],
     institutions: [],

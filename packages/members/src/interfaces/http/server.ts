@@ -29,6 +29,7 @@ import type { AuthorizeLiveRuntimeService } from '../../application/studio/autho
 import type { AuthorizeMultiplayerRoomRuntimeService } from '../../application/studio/authorize-multiplayer-room-runtime.service'
 import type { AuthorizePublicRuntimeService } from '../../application/studio/authorize-public-runtime.service'
 import type { AuthorizePythonAnalysisService } from '../../application/studio/authorize-python-analysis.service'
+import type { HostedPlayService } from '../../application/studio/hosted-play.service'
 import type { LiveBenefitsPort } from '../../domain/ports/live-benefits.port'
 import type { Env } from '../../infrastructure/config/env'
 import type { CloudflareSfuMediaProvider } from '../../infrastructure/live/cloudflare-sfu.provider'
@@ -189,6 +190,7 @@ import {
 import { studioAiAccountRoutes } from './routes/studio-ai-account.routes'
 import { studioAiUsageRoutes } from './routes/studio-ai-usage.routes'
 import { studioBuilderRoutes } from './routes/studio-builder.routes'
+import { studioHostedPlayRoutes } from './routes/studio-hosted-play.routes'
 import { studioMultiplayerRoomRuntimeRoutes } from './routes/studio-multiplayer-room-runtime.routes'
 import { studioPublicRuntimeRoutes } from './routes/studio-public-runtime.routes'
 import { studioPythonAnalysisRoutes } from './routes/studio-python-analysis.routes'
@@ -263,6 +265,8 @@ export interface HttpDeps {
   liveRuntime?: AuthorizeLiveRuntimeService
   livePublicationRuntime?: AuthorizeLivePublicationRuntimeService
   publicRuntime?: AuthorizePublicRuntimeService
+  /** MP-26: a regra comum dos players hospedados do Mural. */
+  hostedPlay?: HostedPlayService
   /** MP-45: o jogo Python da sala de jogo de quem entra. */
   multiplayerRoomRuntime?: AuthorizeMultiplayerRoomRuntimeService
   pythonAnalysis?: AuthorizePythonAnalysisService
@@ -643,6 +647,12 @@ export function createServer(deps: HttpDeps) {
   app.use(
     studioPublicRuntimeRoutes({
       service: deps.publicRuntime,
+      internalToken: deps.env.INTERNAL_API_TOKEN,
+    }),
+  )
+  app.use(
+    studioHostedPlayRoutes({
+      service: deps.hostedPlay,
       internalToken: deps.env.INTERNAL_API_TOKEN,
     }),
   )

@@ -1,11 +1,16 @@
 import { UnauthorizedError } from '@sistemazero/core/http'
 import {
+  PUBLICATION_AUTHOR_PATH,
+  PublicationAuthorRequestSchema,
+} from '@sistemazero/core/multiplayer/hosted-play'
+import {
   HOSTING_DECISIONS_PATH,
   HOSTING_DECISIONS_TOKEN_HEADER,
 } from '@sistemazero/core/multiplayer/hosting-decision'
 import { PLAY_PEOPLE_PATH } from '@sistemazero/core/multiplayer/invitation'
 import { safeEqual } from '@sistemazero/core/security'
 import { Elysia } from 'elysia'
+import type { HostedPlayService } from '../../../application/studio/hosted-play.service'
 import type { MultiplayerHostingService } from '../../../application/studio/multiplayer-hosting.service'
 import type { MultiplayerPlayPeopleService } from '../../../application/studio/multiplayer-play-people.service'
 
@@ -19,6 +24,8 @@ export function multiplayerHostingRoutes(deps: {
   token: string | undefined
   /** 5.3b: o apelido público e a guarda de quem é de outra família. Sem ela, a rota é 404. */
   people?: Pick<MultiplayerPlayPeopleService, 'answer'>
+  /** MP-27: o autor do post visível, para a sala de uma publicação. Sem ela, a rota é 404. */
+  publicationAuthor?: Pick<HostedPlayService, 'publicationAuthor'>
 }) {
   return new Elysia({ name: 'multiplayer-hosting' })
     .onTransform(({ headers }) => {
@@ -40,4 +47,16 @@ export function multiplayerHostingRoutes(deps: {
       }
       return deps.people.answer(body)
     })
+    .post(
+      PUBLICATION_AUTHOR_PATH,
+      async ({ body, set }) => {
+        set.headers['cache-control'] = 'private, no-store'
+        if (!deps.publicationAuthor) {
+          set.status = 404
+          return { error: { code: 'NOT_FOUND' } }
+        }
+        return deps.publicationAuthor.publicationAuthor(body)
+      },
+      { body: PublicationAuthorRequestSchema },
+    )
 }

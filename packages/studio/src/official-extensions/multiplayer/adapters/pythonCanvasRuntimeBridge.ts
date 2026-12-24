@@ -32,7 +32,7 @@
  *   o estado inteiro na próxima mudança;
  * - depois do descarte nada mais é enviado, pintado ou avisado.
  */
-import type { PlayerInput } from '@sistemazero/core/multiplayer'
+import type { EntityDefinition, PlayerInput, RulesArtifact } from '@sistemazero/core/multiplayer'
 import {
   isPgzeroPresentationImage,
   isPgzeroPresentationText,
@@ -228,6 +228,19 @@ const clampSize = (value: number, minimum = 1) =>
 
 const record = (value: unknown): value is Record<string, unknown> =>
   value !== null && typeof value === 'object' && !Array.isArray(value)
+
+/** Só o jogo desenha o cenário fixo em 3D. Sensores e corpos em movimento precisam do marcador. */
+export function isPythonCanvasScenery(
+  dimension: RulesArtifact['dimension'],
+  entity: EntityDefinition,
+): boolean {
+  return (
+    dimension === '3d' &&
+    entity.owner === 'world' &&
+    entity.bodyKind === 'static' &&
+    !entity.physics.sensor
+  )
+}
 
 /**
  * O formato do primeiro collider de cada definição das regras compiladas, na ordem de

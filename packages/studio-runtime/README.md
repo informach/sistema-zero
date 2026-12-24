@@ -1,5 +1,30 @@
 # Studio Runtime
 
+## Revisão retida por sala e `authorizeArtifact` (MP-27, 24/12/2026)
+
+Toda leitura de uma revisão publicada leva um contexto tipado
+(`@sistemazero/core/studio/artifact-authorization`) e a decisão só vale para a revisão EXATA dele
+(`src/room-pins.ts`, `authorizeArtifact`):
+- `public-play` (`GET /v1/published/...`, arquivos Pro): só a revisão ativa, e o host decide pela
+  regra comum da MP-26 (corpo `{ version: 1, context }` para `PUBLICATION_AUTHORIZATION_URL`; a
+  resposta precisa nomear a mesma revisão e um prazo de no máximo 30 s). Durante a onda de
+  publicação, a resposta antiga `{ visible: true }` ainda vale para a revisão ativa. Nada é
+  guardado entre pedidos: direito ou visibilidade mudou, o pedido seguinte (inclusive o
+  condicional) recebe a resposta nova.
+- `room-source`: a sala lê a fonte da revisão dela. `POST /v1/publications` com `room-pin` (só o
+  BFF, token do runtime) prende a revisão ATIVA à sala (`room-pins/<playId>/<roomId>.json`, prazo
+  de 24 h renovável) e devolve duas capacidades assinadas com o `INTERNAL_TOKEN` (a
+  `INTERNAL_TOKEN_NEXT` também confere): `GET /v1/room-sources/<token>` (a fonte exata, 10 min,
+  com `X-Studio-Revision` e `X-Studio-Source-Sha256`) e `POST`/`DELETE /v1/room-leases/<token>`
+  (renovar e soltar só aquele pin; soltar é idempotente). Publicar r2 não muda a sala em r1;
+  ninguém sem a sala lê r1.
+- Pin primeiro, conferência depois: gravado, o registro é relido; se a revisão saiu ou o link foi
+  desligado no meio, o pin sai e a sala não abre. O coletor lê o registro antes dos pins e segura
+  toda revisão presa por pin dentro do prazo (mesmo fora do histórico); pin vencido sai na mesma
+  rodada, pin ilegível segura a publicação inteira. Moderação e retirada da reserva apagam os pins.
+- Mudar `src/` ou `core/src/studio` muda o perfil: `bun run gen:validation-profile`.
+- Teste: `tests/retained-room-revision.test.ts`.
+
 Compilador isolado dos projetos Pro do Sistema Zero. Um BFF autorizado envia a árvore do projeto, o Worker aplica um catálogo fechado de dependências e o Cloudflare Sandbox executa o build sem acesso à internet. Somente o BFF chama o build; o navegador lê os arquivos compilados por um endereço temporário imprevisível, sem credenciais.
 
 ## Foto do mundo do Mundo 3D para a sala online (23/12/2026)
@@ -463,7 +488,7 @@ Os 14 modelos estão disponíveis para criação, assistência e publicação se
 - `previews/<id>/`: expira em 24 h; lifecycle de dois dias limpa restos.
 - `published/<playId>/<revision>/`: arquivos, captura, manifesto e fonte exata permanentes. **Não aplicar lifecycle por idade a este prefixo.**
 - `publications/<playId>/state.json`: ponteiro ativo, histórico limitado a 20 revisões, versão CAS e owner opaco. Trocas usam `onlyIf`/ETag; conflito não substitui o estado atual. Cada operação tem UUID e retry idempotente. Edição do post/capa original é independente da versão do jogo.
-- `GET /v1/published/<playId>/<revision>/<path>`: serve somente a revisão ativa, se o link não estiver desativado e o Mural confirmar visibilidade. A consulta vale também para ETag/304. Falha de autorização fecha o acesso. Não há compilação no dispositivo de quem joga.
+- `GET /v1/published/<playId>/<revision>/<path>`: serve somente a revisão ativa, se o link não estiver desativado e o host autorizar o contexto `public-play` (visibilidade no Mural e a regra de hospedagem da MP-26). A consulta vale também para ETag/304. Falha de autorização fecha o acesso. Não há compilação no dispositivo de quem joga.
 
 Configure no Worker `PUBLICATION_AUTHORIZATION_URL=https://<kids>/api/internal/studio-play` e `PUBLICATION_CLEANUP_URL=https://<kids>/api/internal/studio-publication-cleanup`. Ambos usam `INTERNAL_TOKEN`, equivalente a `STUDIO_PRO_RUNTIME_TOKEN` no BFF; são URLs fixas de operação, não fornecidas pelo projeto. Não seguem redirecionamentos. R2 permanece privado. Consultas simultâneas de visibilidade compartilham apenas a chamada em voo; não existe TTL de autorização que mantenha acesso depois de uma revogação confirmada.
 

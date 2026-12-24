@@ -5,7 +5,7 @@ import race2d from '../../../multiplayer-sim/tests/fixtures/2d-race.json'
 import type { RoomRuntimeStore } from '../../src/application/rooms/room-runtime.store'
 import { ROOM_CLOSE_CODES } from '../../src/infrastructure/colyseus/authoritative-room'
 import { dbTest } from '../helpers/db-test'
-import { key } from '../helpers/room-service'
+import { key, publicationRequest } from '../helpers/room-service'
 import {
   manifestFor,
   Player,
@@ -50,7 +50,7 @@ async function playing(harness: RoomsHarness) {
     harness,
     '/v1/rooms',
     host.actor,
-    { origin: { kind: 'publication', publicationId: binding.publicationId } },
+    { origin: publicationRequest(binding) },
     { 'idempotency-key': key() },
   )
   const { roomId, generation } = created.body.room

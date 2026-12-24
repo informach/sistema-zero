@@ -47,15 +47,16 @@ interface Reservation {
 }
 
 /**
- * As regras e o projeto conferidos de cada origem "projeto salvo", na memória do processo que
- * criou a sala (até a 6.6 a sala roda nele).
+ * As regras e o projeto conferidos de cada origem ("projeto salvo" e publicação), na memória do
+ * processo que criou a sala (até a 6.6 a sala roda nele).
  *
  * - O resolvedor só RESERVA o espaço (`reserve`); a entrada fica quando a sala nasce (`commit`,
  *   depois da transação). Criação recusada ou que falhou solta a reserva (`release`) e não guarda
  *   nada.
  * - Nada sai para dar lugar a outra origem: sem espaço (entradas ou bytes, contando as reservas
  *   pendentes), a origem nova é recusada. Só a varredura solta as entradas sem sala aberta.
- * - A publicação não tem nada aqui: as regras dela ficam com a MP-27.
+ * - A publicação (MP-27) usa o mesmo lugar: o projeto publicado lido no studio-runtime e as regras
+ *   que o serviço compilou dele, pela chave da revisão (`roomOriginKey`).
  */
 export class SavedProjectArtifacts implements RoomArtifactSource {
   readonly #items = new Map<string, Entry>()
@@ -86,7 +87,6 @@ export class SavedProjectArtifacts implements RoomArtifactSource {
     artifact: SavedProjectArtifact,
     bytes: number,
   ): RoomOriginHold | null {
-    if (origin.kind !== 'saved-project') return null
     const key = roomOriginKey(origin)
     const stored = this.#items.has(key)
     let entries = this.#items.size
@@ -117,7 +117,6 @@ export class SavedProjectArtifacts implements RoomArtifactSource {
   }
 
   artifact(origin: RoomOrigin): SavedProjectArtifact | null {
-    if (origin.kind !== 'saved-project') return null
     const entry = this.#items.get(roomOriginKey(origin))
     return entry
       ? {
