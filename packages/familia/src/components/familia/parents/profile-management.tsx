@@ -267,7 +267,8 @@ export function ProfileForm({
           {canonical ? (
             <p className="rounded-2xl bg-background p-4 text-muted-foreground text-xs">
               O perfil público, a fala e as outras escolhas de participação agora são autorizações
-              próprias. Elas ficam na aba Limites, na seção Autorizações.
+              próprias. Elas ficam na aba Autorizações. Para ditar mensagens à equipe, escolha Voz
+              para recados.
             </p>
           ) : (
             <>

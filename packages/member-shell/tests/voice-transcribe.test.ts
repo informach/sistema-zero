@@ -780,3 +780,20 @@ describe('POST /api/voice/transcribe', () => {
     }
   })
 })
+
+test('voz para recados só autoriza o ditado para a equipe e é relida antes de transcrever', async () => {
+  const response = {
+    status: 200,
+    body: { profile: perfil({ voiceInputEnabled: false, voiceMessagesEnabled: true }) },
+  }
+  const { routes, recebidos } = montar({ perfil: response })
+  const post = (headers: Record<string, string>) =>
+    routes.voiceTranscribe.POST(pedido(gravacao(), headers))
+  expect((await post({})).status).toBe(403)
+  const team = { 'x-sz-voice-team-message': '1', [SPOKEN_MAX_CHARS_HEADER]: '4000' }
+  expect((await post(team)).status).toBe(200)
+  expect(recebidos[0]?.maxChars).toBe(1000)
+  response.body.profile = perfil({ voiceInputEnabled: true, voiceMessagesEnabled: false })
+  expect((await post(team)).status).toBe(403)
+  expect(recebidos).toHaveLength(1)
+})

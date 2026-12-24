@@ -1546,6 +1546,7 @@ describe('a fala da criança no pedido de ajuda (14/10/2026)', () => {
     await parar()
     const caixa = screen.getByRole('textbox') as HTMLTextAreaElement
     expect(caixa.value).toBe('meu personagem não pula')
+    expect(microfone.envios[0]?.headers.get('x-sz-voice-team-message')).toBe('1')
     // O contexto da transcrição é a aula e a parte em que a criança está.
     expect(
       decodeURIComponent(microfone.envios[0]?.headers.get('x-sz-voice-context') ?? ''),

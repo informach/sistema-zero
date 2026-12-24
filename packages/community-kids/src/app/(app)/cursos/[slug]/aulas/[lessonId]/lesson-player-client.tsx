@@ -115,6 +115,7 @@ interface Props {
   /** O rascunho do Estúdio/Pinta da aula guardado na conta (10/10/2026). */
   lessonDraftsEnabled?: boolean
   /** A criança pode falar em vez de escrever para a equipe (14/10/2026). */
+  messageVoice?: boolean
   voiceInput?: boolean
   /** O gravador das falas da Cena Viva no Estúdio da aula (a chave dos pais, 07/12/2026). */
   recordedSpeech?: boolean
@@ -148,6 +149,7 @@ function ResumedLessonPlayer({
   shareUrl,
   lessonDraftsEnabled = false,
   voiceInput = false,
+  messageVoice = voiceInput,
   recordedSpeech = false,
   cenaViva,
   creatorBand,
@@ -341,7 +343,7 @@ function ResumedLessonPlayer({
       streakHidden,
       viewerWatermark,
       viewerId,
-      voiceInput,
+      voiceInput: messageVoice,
       recordedSpeech,
       cenaViva,
       creatorBand,
@@ -397,7 +399,7 @@ function ResumedLessonPlayer({
       course.slug,
       viewerWatermark,
       viewerId,
-      voiceInput,
+      messageVoice,
       recordedSpeech,
       cenaViva,
       creatorBand,

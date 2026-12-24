@@ -64,6 +64,7 @@ export function juntarFala(atual: string, falado: string, maxLength: number) {
 }
 
 export function VoiceInputButton({
+  teamMessage = false,
   viewerId,
   context,
   value,
@@ -79,6 +80,7 @@ export function VoiceInputButton({
   label = 'Falar',
   destaque = false,
 }: {
+  teamMessage?: boolean
   viewerId: string | null
   /** Onde a criança está (título da aula · parte); ajuda a acertar o vocabulário. */
   context?: string
@@ -116,6 +118,7 @@ export function VoiceInputButton({
   const valueRef = useRef(value)
   valueRef.current = value
   const voz = useVoiceRecorder({
+    teamMessage,
     viewerId,
     context,
     maxChars: transcriptMaxChars,
