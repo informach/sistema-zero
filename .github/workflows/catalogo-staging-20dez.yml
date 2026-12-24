@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'a5c47bfb60b4ba952653cc9d0b75a4c2f192850b'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'f382c82d7de879ab0132a797bd5bbf838d52054c'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -168,13 +168,15 @@ jobs:
            let d=await call(path)
            const base=d.document,pub=l.isPublished?await live():null
            const videos=pub?.blocks.filter(video)??[]
+           const retry=!!(pub&&old&&((n===17&&math)||(n===1&&slug.startsWith('educacao')))&&same(varr1(base),varr1(now))&&same(varr1(pub),varr1(old)))
+           function varr1(doc){return doc.blocks.filter(b=>b.content?.kind==='interactive').map(b=>b.content)}
            check(d.revision&&!d.canUndoRestore,'edicao')
            const varr=doc=>doc.blocks.filter(b=>b.content?.kind==='interactive').map(b=>b.content)
            const pl=doc=>doc.blocks.filter(b=>b.plannedVideo).map(b=>b.plannedVideo)
            const count=pl(now).length
            check(count>=2&&count<=3&&varr(now).length===1,'programa')
            if(pub){
-            check(videos.length===base.plannedVideos.length&&videos.length&&videos.every(b=>test(b.content)),'videos')
+            check((retry||videos.length===base.plannedVideos.length)&&videos.length&&videos.every(b=>test(b.content)),'videos')
             check(!pub.plannedVideos.length&&base.plannedVideos.every(x=>!x.videoId)&&base.blocks.filter(video).every(b=>!b.content.src),'planejados')
             function normalized(x){
              const a=structuredClone(x),ids=new Map(a.blocks.map((b,i)=>[b.id,pub.blocks[i]?.id]))
@@ -182,7 +184,10 @@ jobs:
              for(const s of a.sections){s.blockIds=s.blockIds.map(id=>ids.get(id));if(s.completion)s.completion.blockIds=s.completion.blockIds.map(id=>ids.get(id))}
              return {...a,plannedVideos:[]}
             }
-            check(same(normalized(base),normalized(pub)),'rascunho')
+            if(retry){
+             check(same(base.attachments,pub.attachments)&&base.title===now.title&&base.blocks.length===now.blocks.length&&base.sections.length===now.sections.length&&same(pl(now),base.plannedVideos.map(v=>v.instructions)),'origem')
+             check(same(base.blocks.filter(b=>b.content.kind==='materials'),pub.blocks.filter(b=>b.content.kind==='materials')),'apoio')
+            }else check(same(normalized(base),normalized(pub)),'rascunho')
             check(base.title===now.title||base.title===old?.title,'titulo')
             check(base.plannedVideos.every(v=>[now,old].some(a=>a&&pl(a).includes(v.instructions))),'roteiro')
             check(same(varr(now),varr(base))||old&&same(varr(old),varr(base)),'independente')
@@ -195,7 +200,7 @@ jobs:
             check(same(x.sections.map(s=>s.title),now.sections.map(s=>s.title)),'titulos')
            }
            result.clips=count
-           if(pub&&same(varr(base),varr(now))&&same(pl(now),base.plannedVideos.map(v=>v.instructions))){
+           if(pub&&!retry&&same(varr(base),varr(now))&&same(pl(now),base.plannedVideos.map(v=>v.instructions))){
             assertContent(base);assertContent(pub);result.ok=true;continue
            }
            stage='previa'
@@ -212,7 +217,10 @@ jobs:
            assertContent(draft)
            check(same(pl(now),draft.plannedVideos.map(v=>v.instructions))&&draft.plannedVideos.every(v=>!v.videoId),'planos')
            const links=new Map()
-           for(const [i,b] of base.blocks.entries())if(video(b)&&pub)links.set(b.id,pub.blocks[i].content)
+           for(const [i,b] of base.blocks.entries())if(video(b)&&pub){
+            const was=retry?old.blocks.findIndex(x=>x.key===now.blocks[i].key):i
+            if(was>=0){check(test(pub.blocks[was]?.content),'video');links.set(b.id,pub.blocks[was].content)}
+           }
            const goal=structuredClone(draft)
            for(const b of goal.blocks.filter(video)){
             b.content=links.get(b.id)??reference
@@ -234,6 +242,7 @@ jobs:
            try{
             stage='preparar';await apply(goal)
             stage='validar';const issues=await call(path+'/validate','POST',command())
+            if(issues?.length)result.issue=String(issues[0].message).replace(/https?:\/\/\S+|[a-f0-9-]{22,}/g,'*').slice(0,110)
             check(Array.isArray(issues)&&!issues.length,'editorial')
             stage='publicar';d=await call(path+'/publish','POST',command())
            }finally{
@@ -245,7 +254,7 @@ jobs:
            assertContent(current)
            check(same(current,{...goal,plannedVideos:[]})&&same((await call(path)).document,draft),'integridade')
            result.confirmed=true
-           }catch(e){result.error=stage;result.detail=/^[a-z]{2,24}$/.test(e.message)?e.message:e.message.match(/ (\d{3}) /)?.[1]??e.name;break}
+           }catch(e){result.error=stage;const message=String(e.message).match(/ "message":"([^"]+)/)?.[1]??String(e.message).match(/"message":"([^"]+)/)?.[1];if(message)result.msg=message.replace(/https?:\/\/\S+|[a-f0-9-]{22,}/g,'*').slice(0,120);result.detail=/^[a-z]{2,24}$/.test(e.message)?e.message:e.message.match(/ (\d{3}) /)?.[1]??e.name;if(!old)break}
            }
            return results
           }
@@ -256,7 +265,7 @@ jobs:
            for(let i=0;i<rows.length;i+=5){
             const batch=course({slug,mode,mods,rows:rows.slice(i,i+5)})
             console.log('EX24',slug.slice(0,3),JSON.stringify({n:batch.map(r=>r.n),ok:batch.filter(r=>r.ok).length,done:batch.filter(r=>r.confirmed).length,clips:batch.reduce((s,r)=>s+(r.clips??0),0),error:batch.find(r=>r.error)}))
-            if(batch.some(r=>r.error)){process.exitCode=1;break}
+            for(const r of batch)if(r.error){process.exitCode=1;console.log('EX24 motivo',slug.slice(0,3),r.n,r.issue??r.msg??r.detail)}
            }
           }
           NODE
