@@ -926,7 +926,7 @@
                 }
               ]
             },
-            "ceb00001-0000-4000-8000-000000000015": {
+            "ceb10001-0000-4000-8000-000000000015": {
               "formatVersion": 2,
               "projectTools": ["sz_cv_andar", "sz_cv_pular", "sz_cv_som", "sz_frame_cv_comecar"],
               "id": "o-robo-explorador-etapa-4",
@@ -1117,7 +1117,7 @@
             },
             "do-seu-jeito": {
               "entryExampleId": "ceb00001-0000-4000-8000-000000000014",
-              "solutionExampleId": "ceb00001-0000-4000-8000-000000000015"
+              "solutionExampleId": "ceb10001-0000-4000-8000-000000000015"
             }
           }
         }

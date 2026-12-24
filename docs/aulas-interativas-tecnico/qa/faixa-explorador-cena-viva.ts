@@ -1458,8 +1458,11 @@ export function etapasDoCurso(curso: CursoExplorador): Projeto[] {
   )
 }
 
-const exemploId = (curso: CursoExplorador, etapa: number) =>
-  `${curso.idBase}-0000-4000-8000-${String(etapa + 11).padStart(12, '0')}`
+const exemploId = (curso: CursoExplorador, etapa: number) => {
+  // A casa final do foguete mudou. Os exemplos já publicados são imutáveis.
+  const base = curso.idBase === 'ceb00001' && etapa === 4 ? 'ceb10001' : curso.idBase
+  return `${base}-0000-4000-8000-${String(etapa + 11).padStart(12, '0')}`
+}
 
 /** O número da parte (e do vídeo) de um passo: a parte 1 é conhecer o jogo; a 2 pode ser o Pinta. */
 export const parteDoPasso = (curso: CursoExplorador, passo: number) =>
