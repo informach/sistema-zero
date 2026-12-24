@@ -1,5 +1,17 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## A arte dos jogos das bibliotecas e o Saquinho (24/12/2026)
+
+Pedido dela: figuras fracas viraram flat 2D da família (cor chapada, sombra, brilho, rosto quando cabe) e
+**sem contorno preto**. Figura nova segue isso, e é sempre SVG fixo, nunca vindo do conteúdo:
+- `games/faisca-arte.tsx`: bichos, frutas, monstrinhos, crianças (`CriancaCorpo`), cenários e o `Rostinho`.
+  `faisca-fin-art.tsx` (produtos e cenário do dinheiro), `plano-pecas.tsx` e o `extra` de `decisao-mesa.tsx`
+  servem aos três níveis de Educação financeira e à trilha do Kids.
+- `games/saquinho.tsx` (`sorteio`, Faísca): uma pergunta por vez ("Vai sair estrela?"), três respostas com
+  desenho, palavra e voz ("Com certeza", "Pode ser", "Não tem como"), depois a criança tira as peças e vê. São
+  as mesmas três expressões em toda a biblioteca (core, manifesto e vozes): não volte a "impossível".
+- A demonstração da abertura ("Veja como joga") mora no Kids: CLAUDE.md do community-kids.
+
 ## O arraste das bibliotecas: vale o lugar da peça (24/12/2026)
 
 Pedido dela: encaixar peças estava muito ruim. As regras moram em `activity-library/games/arraste.ts` e valem para

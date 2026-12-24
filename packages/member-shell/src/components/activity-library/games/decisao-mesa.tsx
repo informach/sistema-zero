@@ -61,42 +61,49 @@ const names: Record<string, string> = {
 const extra: Record<string, ReactNode> = {
   book: (
     <>
-      <rect x="16" y="15" width="89" height="92" rx="10" fill="#fff" />
-      <rect x="16" y="10" width="89" height="86" rx="9" fill="#1b70fc" />
-      <path d="M32 12v82M44 34h47v21H44z" fill="white" />
-      <path d="M55 44h25" />
+      <path d="M16 20h92v78q0 12-12 12H28q-12 0-12-12Z" fill="#fff" />
+      <path d="M16 96q0-10 12-10h80v12q0 12-12 12H28q-12 0-12-14Z" fill="#d3deee" />
+      <path d="M28 8h68q12 0 12 12v70H28q-12 0-12 8V20Q16 8 28 8Z" fill="#2f7df6" />
+      <path d="M28 8h8v82h-8q-12 0-12 8V20Q16 8 28 8Z" fill="#1c55c4" />
+      <rect x="48" y="28" width="48" height="26" rx="6" fill="#fff" />
+      <path d="M57 41h30" stroke="#8aa0c2" strokeWidth={6} />
     </>
   ),
   pencil: (
-    <>
-      <g transform="rotate(36 60 60)">
-        <rect x="43" y="10" width="34" height="76" rx="6" fill="#ffbe22" />
-        <path d="M43 31h34v-14q0-9-8-9H51q-8 0-8 9z" fill="#fc7794" />
-        <path d="M43 84l17 28 17-28z" fill="#ffcfab" />
-        <path d="M60 36v47M55 104h10" />
-      </g>
-    </>
+    <g transform="rotate(36 60 60)">
+      <path d="M43 28h34v58H43z" fill="#ffc928" />
+      <path d="M66 28h11v58H66z" fill="#eda91c" />
+      <path d="M43 86h34L60 116Z" fill="#ffd9b0" />
+      <path d="M53 104h14l-7 12Z" fill="#24345c" />
+      <path d="M43 22h34v10H43z" fill="#c3d0e4" />
+      <path d="M43 22v-8q0-10 10-10h14q10 0 10 10v8z" fill="#f9669f" />
+    </g>
   ),
   rain: (
     <>
-      <path d="M30 76C0 76 2 37 26 35C37 2 79 8 85 36C120 33 118 76 91 76Z" fill="#d2ecff" />
-      <path d="M36 86l-8 16m33-16-8 16m33-16-8 16" stroke="#1b5cf3" strokeWidth="8" />
+      <path d="M36 84l-8 18m33-18-8 18m33-18-8 18" stroke="#38a3f5" strokeWidth={8} />
+      <path d="M30 78C-2 78 0 38 27 36 38 2 80 8 86 37 121 34 119 78 91 78Z" fill="#c3d5ec" />
+      <path d="M86 37c35-3 33 41 5 41H50q38-6 36-41Z" fill="#a6bfdf" />
+      <path d="M36 40q6-16 20-18" stroke="#fff" strokeWidth={6} opacity={0.8} />
     </>
   ),
   branch: (
     <>
-      <path d="M15 28h90v75H15z" fill="#ffd15a" />
-      <rect x="8" y="15" width="104" height="29" rx="7" fill="#25c38f" />
-      <path d="M42 103V63h36v40M60 64v36M9 104h102" fill="#fff" />
+      <path d="M15 40h90v68H15z" fill="#ffe3a0" />
+      <path d="M42 64h36v44H42z" fill="#2f6bea" />
+      <path d="M60 64v44" stroke="#8db4ff" />
+      <rect x="22" y="58" width="13" height="22" rx="3" fill="#bfe3ff" />
+      <rect x="85" y="58" width="13" height="22" rx="3" fill="#bfe3ff" />
+      <path d="M8 108h104" stroke="#c9a25a" strokeWidth={7} />
+      <rect x="6" y="14" width="108" height="34" rx="10" fill="#1f9d6c" />
       <text
         x="60"
-        y="36"
-        fontSize="19"
+        y="38"
+        fontSize="20"
         fontWeight="bold"
         textAnchor="middle"
         fontFamily="sans-serif"
-        fill="#0f1a33"
-        stroke="none"
+        fill="#fff"
       >
         BANCO
       </text>
@@ -117,7 +124,6 @@ export function face(k: string, size = 5) {
       ) : extra[k] ? (
         <svg
           viewBox="0 0 120 120"
-          stroke="#0f1a33"
           strokeWidth={4}
           strokeLinejoin="round"
           strokeLinecap="round"

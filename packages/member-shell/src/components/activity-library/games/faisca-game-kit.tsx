@@ -7,24 +7,7 @@ import type {
   FaiscaGamePlayOf,
 } from '@sistemazero/core/activity-games'
 import {
-  Apple,
-  Bean,
-  Bird,
-  Cat,
-  Egg,
-  Fish,
-  Flower2,
-  type LucideIcon,
-  Moon,
-  Sprout,
-  Star,
-  Sun,
-  Sunrise,
-  Sunset,
-  TreeDeciduous,
-  Worm,
-} from 'lucide-react'
-import {
+  type ComponentType,
   type CSSProperties,
   createContext,
   type ReactNode,
@@ -34,6 +17,25 @@ import {
   useState,
 } from 'react'
 import { cn } from '../../../lib/cn'
+import {
+  BorboletaArte,
+  BrotoArte,
+  CasuloArte,
+  EstrelaArte,
+  FlorArte,
+  GatoArte,
+  LagartaArte,
+  MacaArte,
+  ManhaArte,
+  MeioDiaArte,
+  NoiteArte,
+  OvosArte,
+  PeixeArte,
+  PintinhoArte,
+  PlantaArte,
+  SementeArte,
+  TardeArte,
+} from './faisca-arte'
 import type { FaiscaRound } from './faisca-av-kit'
 
 /**
@@ -88,22 +90,24 @@ export const PICTURE_NAMES: Record<FaiscaPicture, string> = {
   peixe: 'peixinho',
 }
 
-const PICTURE_ICONS: Partial<Record<FaiscaPicture, { icon: LucideIcon; color: string }>> = {
-  broto: { icon: Sprout, color: '#16a34a' },
-  planta: { icon: TreeDeciduous, color: '#15803d' },
-  flor: { icon: Flower2, color: '#db2777' },
-  manha: { icon: Sunrise, color: '#f59e0b' },
-  meiodia: { icon: Sun, color: '#eab308' },
-  tarde: { icon: Sunset, color: '#ea580c' },
-  noite: { icon: Moon, color: '#4f46e5' },
-  ovos: { icon: Egg, color: '#a16207' },
-  lagarta: { icon: Worm, color: '#65a30d' },
-  casulo: { icon: Bean, color: '#92400e' },
-  pintinho: { icon: Bird, color: '#ca8a04' },
-  maca: { icon: Apple, color: '#dc2626' },
-  estrela: { icon: Star, color: '#eab308' },
-  gato: { icon: Cat, color: '#ea580c' },
-  peixe: { icon: Fish, color: '#0284c7' },
+const PICTURE_ART: Record<FaiscaPicture, ComponentType<{ className?: string }>> = {
+  semente: SementeArte,
+  broto: BrotoArte,
+  planta: PlantaArte,
+  flor: FlorArte,
+  manha: ManhaArte,
+  meiodia: MeioDiaArte,
+  tarde: TardeArte,
+  noite: NoiteArte,
+  ovos: OvosArte,
+  lagarta: LagartaArte,
+  casulo: CasuloArte,
+  borboleta: BorboletaArte,
+  pintinho: PintinhoArte,
+  maca: MacaArte,
+  estrela: EstrelaArte,
+  gato: GatoArte,
+  peixe: PeixeArte,
 }
 
 /** Figura fixa da lista do core; nunca um desenho livre vindo do conteúdo. */
@@ -111,34 +115,8 @@ export function FaiscaPictureIcon({
   picture,
   className,
 }: Readonly<{ picture: FaiscaPicture; className?: string }>) {
-  if (picture === 'semente')
-    return (
-      <svg viewBox="0 0 24 24" className={cn('size-10', className)} aria-hidden="true">
-        <path d="M4 20h16" stroke="#92400e" strokeWidth="2.5" strokeLinecap="round" />
-        <ellipse cx="12" cy="15" rx="4" ry="3" fill="#a16207" />
-      </svg>
-    )
-  if (picture === 'borboleta')
-    return (
-      <svg viewBox="0 0 24 24" className={cn('size-10', className)} aria-hidden="true">
-        <ellipse cx="7" cy="9" rx="5" ry="4.5" fill="#a855f7" />
-        <ellipse cx="17" cy="9" rx="5" ry="4.5" fill="#a855f7" />
-        <ellipse cx="8" cy="16" rx="3.5" ry="3" fill="#ec4899" />
-        <ellipse cx="16" cy="16" rx="3.5" ry="3" fill="#ec4899" />
-        <rect x="11" y="6" width="2" height="13" rx="1" fill="#3f3f46" />
-      </svg>
-    )
-  const entry = PICTURE_ICONS[picture]
-  if (!entry) return null
-  const Icon = entry.icon
-  return (
-    <Icon
-      className={cn('size-10', className)}
-      style={{ color: entry.color }}
-      strokeWidth={2.2}
-      aria-hidden="true"
-    />
-  )
+  const Arte = PICTURE_ART[picture]
+  return Arte ? <Arte className={cn('size-10', className)} /> : null
 }
 
 /** Placas dos dias da semana (0 = domingo): cor e sigla, iguais na roda e no cartão. */

@@ -24,26 +24,40 @@ const ROSA_LINHA = '#e07aa6'
 const LARANJA_TEXTO = '#8a5a00'
 const OURO = '#e8a317'
 
+/** O miolo da bala embrulhada, numa caixa de 60 × 40. */
+function BalaMiolo({ cor }: Readonly<{ cor: string }>) {
+  return (
+    <>
+      <path
+        d="M2 7 Q8 12 17 20 Q8 28 2 33 Q6 20 2 7 Z M58 7 Q52 12 43 20 Q52 28 58 33 Q54 20 58 7 Z"
+        fill={cor}
+      />
+      <path
+        d="M8 16 L16 20 L8 24 M52 16 L44 20 L52 24"
+        stroke="#fff"
+        strokeWidth="2.5"
+        fill="none"
+        opacity=".55"
+      />
+      <ellipse cx="30" cy="20" rx="17" ry="14" fill={cor} />
+      <path d="M36 7 Q47 12 47 20 Q46 32 30 34 Q43 24 36 7 Z" fill="#0f1a33" opacity=".16" />
+      <path
+        d="M20 16 Q23 10 30 10"
+        stroke="#fff"
+        strokeWidth="3.5"
+        fill="none"
+        strokeLinecap="round"
+        opacity=".75"
+      />
+    </>
+  )
+}
+
 /** A bala embrulhada (viewBox 60 × 40). */
 function Bala({ cor }: Readonly<{ cor: string }>) {
   return (
     <svg width="100%" height="100%" viewBox="0 0 60 40" aria-hidden="true">
-      <path
-        d="M4 8 L16 20 L4 32 Z M56 8 L44 20 L56 32 Z"
-        fill={cor}
-        stroke={COR.tinta}
-        strokeWidth="2.5"
-        strokeLinejoin="round"
-      />
-      <ellipse cx="30" cy="20" rx="16" ry="13" fill={cor} stroke={COR.tinta} strokeWidth="2.5" />
-      <path
-        d="M24 12 q6 -3 12 0"
-        stroke="#fff"
-        strokeWidth="3"
-        fill="none"
-        strokeLinecap="round"
-        opacity=".7"
-      />
+      <BalaMiolo cor={cor} />
     </svg>
   )
 }
@@ -573,33 +587,28 @@ const BALAS_DO_POTE: readonly (readonly [number, number, string])[] = [
 function Pote() {
   return (
     <svg width="220" height="222" viewBox="0 0 220 222" aria-hidden="true">
-      <rect
-        x="58"
-        y="8"
-        width="104"
-        height="30"
-        rx="10"
-        fill="#c2410c"
-        stroke={COR.tinta}
-        strokeWidth="4"
+      <path
+        d="M50 38 L170 38 Q202 68 202 118 L202 190 Q202 216 176 216 L44 216 Q18 216 18 190 L18 118 Q18 68 50 38 Z"
+        fill="#cfe4fa"
       />
       <path
-        d="M50 40 L170 40 Q200 70 200 120 L200 196 Q200 214 182 214 L38 214 Q20 214 20 196 L20 120 Q20 70 50 40 Z"
-        fill="#e6f1ff"
-        stroke={COR.tinta}
-        strokeWidth="4"
+        d="M56 46 L164 46 Q192 74 192 120 L192 188 Q192 206 174 206 L46 206 Q28 206 28 188 L28 120 Q28 74 56 46 Z"
+        fill="#eef7ff"
       />
+      <rect x="52" y="8" width="116" height="34" rx="12" fill="#ef6a3a" />
+      <path d="M52 28 h116 v2 q0 12 -12 12 h-92 q-12 0 -12 -12 z" fill="#c94a20" />
       {BALAS_DO_POTE.map(([x, y, c]) => (
-        <g key={`${x}-${y}`} transform={`translate(${x} ${y})`}>
-          <path
-            d="M0 6 L9 15 L0 24 Z M42 6 L33 15 L42 24 Z"
-            fill={c}
-            stroke={COR.tinta}
-            strokeWidth="2"
-          />
-          <ellipse cx="21" cy="15" rx="12" ry="10" fill={c} stroke={COR.tinta} strokeWidth="2" />
+        <g key={`${x}-${y}`} transform={`translate(${x - 1} ${y}) scale(.74)`}>
+          <BalaMiolo cor={c} />
         </g>
       ))}
+      <path
+        d="M42 96 Q46 74 60 62"
+        stroke="#fff"
+        strokeWidth="10"
+        fill="none"
+        strokeLinecap="round"
+      />
     </svg>
   )
 }

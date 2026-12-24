@@ -70,14 +70,16 @@
     animation: fg-voa 0.7s ease-out 0.5s both;
   }
 
-  /* A prévia da abertura: a mãozinha que passeia pelas peças e toca nelas. */
+  /* A abertura: a mãozinha que joga na telinha e, no fim, o "Vamos!" que chama. */
   .fg-mao {
     z-index: 2;
     transition: translate 0.9s cubic-bezier(0.45, 0, 0.25, 1);
   }
-  .fg-toque {
-    animation: fg-toque 0.5s ease-in-out 0.95s both;
-    transform-origin: 30% 10%;
+  .fg-chama {
+    animation: fg-chama 1.3s ease-in-out infinite;
+  }
+  .fg-aponta {
+    animation: fg-aponta 1.3s ease-in-out infinite;
   }
 
   /* O confete que cai na tela de fim. */
@@ -237,13 +239,24 @@
   }
 }
 
-@keyframes fg-toque {
+@keyframes fg-chama {
   0%,
   100% {
-    transform: scale(1);
+    scale: 1;
+    outline: 0 solid rgb(255 192 46 / 0.55);
   }
-  45% {
-    transform: scale(0.82) translateY(4px);
+  50% {
+    scale: 1.025;
+    outline: 12px solid rgb(255 192 46 / 0);
+  }
+}
+@keyframes fg-aponta {
+  0%,
+  100% {
+    transform: translate(10px, 10px);
+  }
+  50% {
+    transform: translate(0, 0);
   }
 }
 @keyframes fg-cai {
@@ -340,7 +353,8 @@
   .fg-float,
   .fg-agora,
   .fg-pulso,
-  .fg-toque,
+  .fg-chama,
+  .fg-aponta,
   .fg-star {
     animation: none;
   }

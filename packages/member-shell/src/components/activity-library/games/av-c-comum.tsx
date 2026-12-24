@@ -3,6 +3,7 @@
 import type { FaiscaGamePlay } from '@sistemazero/core/activity-games'
 import type { CSSProperties, ReactNode } from 'react'
 import { cn } from '../../../lib/cn'
+import { CachorroArte, CoelhoArte, CriancaCorpo, GatoArte } from './faisca-arte'
 import type { FaiscaRound } from './faisca-av-kit'
 import { FAISCA_DAY_STYLE } from './faisca-game-kit'
 
@@ -348,79 +349,42 @@ export function PlacaDia({
 
 // ── Bichos e crianças (o desenho do jogo 10) ──────────────────────────────────────────────
 
-const olhos = (y: number) => circ(40, y, 4, 5) + circ(60, y, 4, 5)
+/** Os bichos das casas e das fotos. */
+export const BICHO = {
+  gato: GatoArte,
+  cachorro: CachorroArte,
+  coelho: CoelhoArte,
+} as const
 
-/** Os bichos das casas: formas no quadro 100 × 100, com a cor do traço de cada um. */
-export const BICHO: Record<'gato' | 'cachorro' | 'coelho', Forma[]> = {
-  gato: [
-    { d: 'M20 44 L26 8 L48 28 Z M80 44 L74 8 L52 28 Z', f: '#f08a24', s: '#9a4f10' },
-    { d: circ(50, 58, 33, 30), f: '#f6a043', s: '#9a4f10' },
-    { d: 'M27 34 L29 18 L40 28Z M73 34 L71 18 L60 28Z', f: '#ffd3b0', s: '#9a4f10' },
-    { d: olhos(54), f: '#0f1a33', s: '#9a4f10' },
-    { d: 'M45 64h10l-5 6z', f: '#e0567a', s: '#9a4f10' },
-    {
-      d: 'M10 64h22v2H10zM68 64h22v2H68zM12 72h20v2H12zM68 72h20v2H68z',
-      f: '#7a4f24',
-      s: '#9a4f10',
-    },
-  ],
-  cachorro: [
-    {
-      d: 'M14 28c-10 16-8 40 6 44l12-34zM86 28c10 16 8 40-6 44l-12-34z',
-      f: '#7a4f24',
-      s: '#5a3412',
-    },
-    { d: circ(50, 54, 30, 32), f: '#c98b4e', s: '#5a3412' },
-    { d: circ(64, 34, 9, 7), f: '#7a4f24', s: '#5a3412' },
-    { d: circ(50, 68, 15, 11), f: '#f1d3b0', s: '#5a3412' },
-    { d: olhos(48), f: '#0f1a33', s: '#5a3412' },
-    { d: 'M43 61h14l-7 7z', f: '#0f1a33', s: '#5a3412' },
-  ],
-  coelho: [
-    {
-      d: 'M30 44c-9-20-7-40 4-40s11 20 7 40zM70 44c9-20 7-40-4-40s-11 20-7 40z',
-      f: '#ece7f7',
-      s: '#6b5f8a',
-    },
-    {
-      d: 'M34 36c-4-14-2-26 2-26s5 13 2 26zM66 36c4-14 2-26-2-26s-5 13-2 26z',
-      f: '#f7b6cf',
-      s: '#6b5f8a',
-    },
-    { d: circ(50, 64, 31, 28), f: '#f8f6fc', s: '#6b5f8a' },
-    { d: olhos(60), f: '#0f1a33', s: '#6b5f8a' },
-    { d: 'M45 70h10l-5 6z', f: '#e0567a', s: '#6b5f8a' },
-    { d: 'M45 78h10v8H45z', f: '#fff', s: '#6b5f8a' },
-  ],
-}
-
-/** Uma criança (cabelo, rosto, roupa), como no jogo 10. */
-function crianca(cor: string, cabelo: string, longo: boolean): Forma[] {
-  const formas: Forma[] = []
-  if (longo) formas.push({ d: 'M24 44c-4 20 0 34 8 40h36c8-6 12-20 8-40z', f: cabelo })
-  formas.push(
-    { d: 'M18 100c0-22 14-32 32-32s32 10 32 32z', f: cor },
-    { d: circ(50, 44, 24), f: '#f1c7a0' },
-    { d: 'M26 42a24 24 0 0 1 48 0c-10-9-36-9-48 0z', f: cabelo },
-    { d: circ(42, 46, 3.2) + circ(58, 46, 3.2), f: '#0f1a33' },
-    { d: 'M44 56q6 5 12 0', f: 'none' },
-  )
-  return formas
-}
-
+/** As crianças das casas: cada uma com o seu cabelo, a sua pele e a sua roupa. */
 export const CRIANCA = {
-  lia: { nome: 'Lia', formas: crianca('#f368a6', '#7a3e1f', true) },
-  teo: { nome: 'Téo', formas: crianca('#1b5cf3', '#0f1a33', false) },
-  bia: { nome: 'Bia', formas: crianca('#0f9a55', '#e8a317', true) },
-  ana: { nome: 'Ana', formas: crianca('#ec4899', '#3b2414', true) },
-  caio: { nome: 'Caio', formas: crianca('#0ea5e9', '#7a3e1f', false) },
+  lia: { nome: 'Lia', indice: 0, roupa: '#f368a6' },
+  teo: { nome: 'Téo', indice: 1, roupa: '#1b5cf3' },
+  bia: { nome: 'Bia', indice: 2, roupa: '#0f9a55' },
+  ana: { nome: 'Ana', indice: 3, roupa: '#ec4899' },
+  caio: { nome: 'Caio', indice: 4, roupa: '#0ea5e9' },
 } as const
 
 export type ItemDeCasa = keyof typeof BICHO | keyof typeof CRIANCA
 export const ehBicho = (item: string): item is keyof typeof BICHO => item in BICHO
 
-export function formasDe(item: ItemDeCasa): readonly Forma[] {
-  return ehBicho(item) ? BICHO[item] : CRIANCA[item].formas
+/** O bicho ou a criança, num quadrado de `tamanho` (medida do canvas). */
+export function FiguraDaCasa({ item, tamanho }: Readonly<{ item: ItemDeCasa; tamanho: number }>) {
+  const lado = { width: px(tamanho), height: px(tamanho), display: 'block' }
+  if (ehBicho(item)) {
+    const Bicho = BICHO[item]
+    return (
+      <span style={lado}>
+        <Bicho className="size-full" />
+      </span>
+    )
+  }
+  const quem = CRIANCA[item]
+  return (
+    <svg viewBox="0 0 64 72" aria-hidden="true" style={lado}>
+      <CriancaCorpo indice={quem.indice} roupa={quem.roupa} />
+    </svg>
+  )
 }
 
 /** O nome falado: “gato”, “Lia”. */

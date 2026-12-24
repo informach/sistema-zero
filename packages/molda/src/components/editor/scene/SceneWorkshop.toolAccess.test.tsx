@@ -260,9 +260,10 @@ describe('a oficina no nível de entrada', () => {
     // Torus and Cone each add one visible shape control in Modelar.
     // A biblioteca de paletas acrescenta um único gatilho recolhido no Modelar.
     // O Raio-X pedido acrescenta uma alternância de vista, ao lado da grade.
-    expect(montadosVazio.length, montadosVazio.join(' | ')).toBeLessThanOrEqual(67)
+    // As carinhas pedidas acrescentam um gatilho recolhido no Modelar.
+    expect(montadosVazio.length, montadosVazio.join(' | ')).toBeLessThanOrEqual(68)
     // Cut, import, pivot and component selection are now explicit basic authoring actions.
-    expect(encaradosVazio.length, encaradosVazio.join(' | ')).toBeLessThanOrEqual(50)
+    expect(encaradosVazio.length, encaradosVazio.join(' | ')).toBeLessThanOrEqual(51)
     cleanup()
 
     const comPeca = mount(withPiece())
@@ -272,7 +273,7 @@ describe('a oficina no nível de entrada', () => {
     // Position, size, pivot and rotation contribute 12 inputs in the approved basic inspector.
     // Flip contributes one disclosure, three axis actions and the in-place option.
     expect(montadosPeca.length, montadosPeca.join(' | ')).toBeLessThanOrEqual(115)
-    expect(encaradosPeca.length, encaradosPeca.join(' | ')).toBeLessThanOrEqual(89)
+    expect(encaradosPeca.length, encaradosPeca.join(' | ')).toBeLessThanOrEqual(90)
   })
 
   test('nenhum controle de família trancada aparece, em nenhuma aba, nem abrindo tudo', async () => {

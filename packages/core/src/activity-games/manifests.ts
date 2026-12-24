@@ -96,7 +96,7 @@ const TEAM: Record<number, readonly [string, string, string]> = {
     'Observe se a criança usa uma pista de cada vez e se consegue explicar por que cada riscado saiu.',
   ],
   11: [
-    'A criança responde “com certeza”, “pode ser” ou “impossível” olhando o saquinho e depois testa tirando de verdade. Rodadas: só estrelas, estrelas e luas, e arrumar o saquinho para ter certeza de tirar estrela.',
+    'A criança responde “com certeza”, “pode ser” ou “não tem como” olhando o saquinho e depois testa tirando de verdade. Rodadas: só estrelas, estrelas e luas, e arrumar o saquinho para ter certeza de tirar estrela.',
     'Objetivo olímpico: primeiras ideias de probabilidade sem números e o raciocínio inverso de “o que mudar para ter certeza”, ligado ao princípio da casa dos pombos (OBMEP).',
     'Observe se a resposta muda depois das tiradas: a criança precisa entender que um resultado não muda o que é possível.',
   ],

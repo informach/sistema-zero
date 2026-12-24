@@ -178,11 +178,11 @@
 
 [cheerful, celebrating voice] Achou! E todo monstrinho tem boca: essa pista não tirou ninguém.
 
-[warm, playful voice] O Zappy vai tirar uma coisa do saquinho sem olhar. Vai sair estrela? E lua?
+[warm, playful voice] O Zappy vai tirar uma coisa do saquinho sem olhar. Vai sair estrela?
 
-[gentle, encouraging voice] Olhe dentro do saquinho: tem alguma lua?
+[gentle, encouraging voice] Olhe bem dentro do saquinho: o que tem lá?
 
-[cheerful, celebrating voice] Isso! Só tem estrela: estrela é certeza e lua é impossível.
+[cheerful, celebrating voice] Isso! Só tem estrela: vai sair estrela com certeza, e lua não tem como sair.
 
 [warm, playful voice] E agora, com estrelas e luas? Vai sair estrela?
 

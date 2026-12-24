@@ -8,8 +8,6 @@ import {
 import {
   ArrowDown,
   ArrowUp,
-  Bird,
-  Bus,
   Flag,
   Hand,
   Leaf,
@@ -20,10 +18,25 @@ import {
   Scissors,
   Star,
   Sun,
-  TrainFront,
 } from 'lucide-react'
 import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { cn } from '../../../lib/cn'
+import {
+  BarcoArte,
+  EstrelaArte,
+  GenteArte,
+  LocomotivaArte,
+  LuaArte,
+  MacaArte,
+  MelanciaArte,
+  MinhocaArte,
+  NinhoArte,
+  OnibusArte,
+  PassarinhoArte,
+  PintinhoArte,
+  SapoArte,
+  SolArte,
+} from './faisca-arte'
 import {
   AnswerCards,
   Dots,
@@ -95,11 +108,11 @@ function NinhosClassic({
         setPicked(picked === index ? null : index)
       })}
       className={cn(
-        'fg-pop relative flex size-16 touch-none items-center justify-center rounded-full bg-amber-100',
+        'fg-pop relative flex size-16 touch-none items-center justify-center rounded-full',
         picked === index && 'ring-4 ring-sky-400',
       )}
     >
-      <Bird className="size-10 text-amber-500" strokeWidth={2.4} aria-hidden="true" />
+      <PassarinhoArte className="size-16" />
       {together && counted.indexOf(index) !== -1 && counted.indexOf(index) < counting.count ? (
         <span
           className="fg-pop absolute -top-3 -right-2 flex size-8 items-center justify-center rounded-full bg-sky-600 text-lg font-black text-white"
@@ -120,7 +133,9 @@ function NinhosClassic({
           return (
             // biome-ignore lint/suspicious/noArrayIndexKey: o número é a identidade do ninho
             <div key={nest} className="flex flex-col items-center gap-1">
-              <div className="flex h-16 items-end">{owner !== -1 ? bird(owner) : null}</div>
+              <div className="relative z-10 -mb-5 flex h-16 items-end">
+                {owner !== -1 ? bird(owner) : null}
+              </div>
               <button
                 type="button"
                 data-fg-drop={`ninho-${nest}`}
@@ -130,10 +145,12 @@ function NinhosClassic({
                   picked !== null ? placeIn(picked, nest) : onSay('Toque num passarinho primeiro.')
                 }
                 className={cn(
-                  'h-12 w-24 rounded-b-[3rem] rounded-t-lg border-b-8 border-amber-800 bg-amber-600',
+                  'w-32 rounded-b-[4rem] rounded-t-2xl p-1',
                   picked !== null && owner === -1 && 'ring-4 ring-sky-300',
                 )}
-              />
+              >
+                <NinhoArte className="h-auto w-full" />
+              </button>
             </div>
           )
         })}
@@ -167,22 +184,7 @@ function NinhosClassic({
 // ── 02 · Barquinho ───────────────────────────────────────────────────────────────────────
 
 function Frog({ className }: Readonly<{ className?: string }>) {
-  return (
-    <svg viewBox="0 0 40 32" className={cn('h-10 w-12', className)} aria-hidden="true">
-      <ellipse cx="20" cy="20" rx="16" ry="11" fill="#22c55e" />
-      <circle cx="12" cy="9" r="6" fill="#22c55e" />
-      <circle cx="28" cy="9" r="6" fill="#22c55e" />
-      <circle cx="12" cy="9" r="2.6" fill="#111827" />
-      <circle cx="28" cy="9" r="2.6" fill="#111827" />
-      <path
-        d="M13 22 q7 5 14 0"
-        stroke="#14532d"
-        strokeWidth="2"
-        fill="none"
-        strokeLinecap="round"
-      />
-    </svg>
-  )
+  return <SapoArte className={cn('h-12 w-14', className)} />
 }
 
 function BarquinhoClassic({
@@ -233,7 +235,7 @@ function BarquinhoClassic({
         ) : null}
         <div className="relative flex min-h-28 min-w-56 flex-col items-center justify-end">
           <div
-            className="flex flex-wrap justify-center gap-1 px-4 pb-1"
+            className="flex flex-wrap justify-center gap-1 px-4 pt-5 pb-1"
             role="group"
             aria-label={shown ? `${inBoat} sapos no barco` : 'Sapos no barco'}
           >
@@ -261,8 +263,7 @@ function BarquinhoClassic({
               )
             })}
           </div>
-          <div className="h-12 w-64 rounded-b-[4rem] border-b-8 border-orange-800 bg-orange-500" />
-          <div className="h-3 w-80 rounded-full bg-sky-300" />
+          <BarcoArte className="-mt-2 h-auto w-80" />
         </div>
       </div>
       {mode === 'play' ? (
@@ -297,11 +298,29 @@ function BarquinhoClassic({
 function AppleButton({ label, ...rest }: Readonly<{ label: string } & Record<string, unknown>>) {
   return (
     <button type="button" aria-label={label} {...rest} className="fg-pop size-11 touch-none">
-      <svg viewBox="0 0 24 24" className="size-11" aria-hidden="true">
-        <circle cx="12" cy="14" r="8" fill="#ef4444" />
-        <path d="M12 6 q1 -4 4 -4" stroke="#15803d" strokeWidth="2" fill="none" />
-      </svg>
+      <MacaArte className="size-11" />
     </button>
+  )
+}
+
+/** A travessa em que os pratos se apoiam (gira junto) e o pé que fica parado. */
+function TravessaDaBalanca() {
+  return (
+    <span
+      className="absolute inset-x-12 bottom-0 h-4 rounded-full bg-[#5d6b88] before:absolute before:-top-4 before:left-5 before:h-5 before:w-3 before:bg-[#5d6b88] after:absolute after:-top-4 after:right-5 after:h-5 after:w-3 after:bg-[#5d6b88]"
+      aria-hidden="true"
+    />
+  )
+}
+
+function PeDaBalanca() {
+  return (
+    <svg viewBox="0 0 160 84" className="relative -mt-7 h-20 w-40" aria-hidden="true">
+      <path d="M80 6 L112 72 H48 Z" fill="#7b8aa8" />
+      <path d="M80 6 L112 72 H86 Z" fill="#5d6b88" />
+      <rect x="22" y="68" width="116" height="14" rx="7" fill="#45526e" />
+      <circle cx="80" cy="12" r="10" fill="#ffc02e" />
+    </svg>
   )
 }
 
@@ -325,7 +344,7 @@ function BalancaClassic({ config, play, disabled, onPlay }: FaiscaGameProps<'bal
   const pan = (side: 'left' | 'right') => (
     <div
       data-fg-drop={side}
-      className="flex min-h-28 w-40 flex-wrap content-end items-end justify-center gap-0.5 rounded-b-[3rem] border-b-8 border-slate-500 bg-slate-200 p-2"
+      className="flex min-h-28 w-40 flex-wrap content-end items-end justify-center gap-0.5 rounded-b-[3rem] border-b-8 border-[#e0a312] bg-[#ffe7a8] p-2"
       role="group"
       aria-label={`${side === 'left' ? 'Prato da esquerda' : 'Prato da direita'}: ${play[side]} maçãs`}
     >
@@ -343,11 +362,15 @@ function BalancaClassic({ config, play, disabled, onPlay }: FaiscaGameProps<'bal
   )
   return (
     <div className="flex flex-col items-center gap-4">
-      <div className="fg-beam flex items-end gap-6" style={{ transform: `rotate(${tilt}deg)` }}>
+      <div
+        className="fg-beam relative flex items-end gap-6 pb-5"
+        style={{ transform: `rotate(${tilt}deg)` }}
+      >
+        <TravessaDaBalanca />
         {pan('left')}
         {pan('right')}
       </div>
-      <div className="h-20 w-4 rounded-full bg-slate-500" aria-hidden="true" />
+      <PeDaBalanca />
       <p className="flex items-center gap-2 text-lg font-bold" aria-live="polite">
         <Hand className="size-7 text-amber-500" aria-hidden="true" />
         <span role="img" aria-label={`${play.moves} passadas`}>
@@ -525,33 +548,18 @@ export function ColarGame(props: FaiscaGameProps<'colar'>) {
 // ── 01 · Filhotes: cada um come duas (ou três) minhocas ──────────────────────────────────
 
 export function WormIcon({ className }: Readonly<{ className?: string }>) {
-  return (
-    <svg viewBox="0 0 40 24" className={cn('h-8 w-12', className)} aria-hidden="true">
-      <path
-        d="M4 16 q6 -10 12 0 t12 0 t8 -6"
-        stroke="#f472b6"
-        strokeWidth="6"
-        fill="none"
-        strokeLinecap="round"
-      />
-      <circle cx="35" cy="9" r="1.6" fill="#831843" />
-    </svg>
-  )
+  return <MinhocaArte className={cn('h-9 w-14', className)} />
 }
 
 export function ChickIcon({ full }: Readonly<{ full: boolean }>) {
   return (
-    <svg viewBox="0 0 64 56" className="h-14 w-16" aria-hidden="true">
-      <ellipse cx="32" cy="50" rx="28" ry="6" fill="#92400e" />
-      <ellipse cx="32" cy="34" rx="18" ry="16" fill="#fde047" />
-      <circle cx="26" cy="27" r="2.6" fill="#1f2937" />
-      <circle cx="38" cy="27" r="2.6" fill="#1f2937" />
-      {full ? (
-        <path d="M27 35 q5 5 10 0" stroke="#ea580c" strokeWidth="3" fill="none" />
-      ) : (
-        <path d="M26 33 l6 -3 l6 3 l-6 6 z" fill="#f97316" />
-      )}
-    </svg>
+    <span className="relative block h-20 w-24" aria-hidden="true">
+      <PintinhoArte
+        boca={full ? 'sorriso' : 'aberta'}
+        className="absolute inset-x-3 top-0 size-[4.5rem]"
+      />
+      <NinhoArte className="absolute inset-x-0 bottom-0 h-10 w-24" />
+    </span>
   )
 }
 
@@ -645,7 +653,7 @@ function FilhotesGame({
                   picked !== null ? placeIn(picked, nest) : onSay('Toque numa minhoca primeiro.')
                 }
                 className={cn(
-                  'flex min-h-16 w-28 items-center justify-center rounded-3xl bg-amber-50',
+                  'flex min-h-16 w-28 items-center justify-center rounded-3xl bg-amber-50 py-1',
                   picked !== null && !full && 'ring-4 ring-sky-300',
                   marks.has(`ninho-${nest}`) && 'fg-wrong ring-4 ring-rose-400',
                 )}
@@ -685,18 +693,8 @@ function FilhotesGame({
 
 // ── 02 · Ônibus: paradas em que gente entra e sai; e voltar o filme ──────────────────────
 
-const PASSENGER_COLORS = ['#ec4899', '#0ea5e9', '#f97316', '#8b5cf6', '#22c55e', '#eab308']
-
 function Passenger({ index, className }: Readonly<{ index: number; className?: string }>) {
-  const color = PASSENGER_COLORS[index % PASSENGER_COLORS.length]
-  return (
-    <svg viewBox="0 0 24 28" className={cn('h-8 w-7', className)} aria-hidden="true">
-      <circle cx="12" cy="8" r="6" fill="#fcd34d" />
-      <circle cx="10" cy="7.5" r="1" fill="#1f2937" />
-      <circle cx="14" cy="7.5" r="1" fill="#1f2937" />
-      <path d="M3 28 q0 -13 9 -13 t9 13 z" fill={color} />
-    </svg>
-  )
+  return <GenteArte indice={index} className={cn('h-11 w-9', className)} />
 }
 
 function ViagemGame({
@@ -890,7 +888,7 @@ function ViagemGame({
                 </span>
               </>
             ) : (
-              <Bus className="size-10 text-amber-500" aria-hidden="true" />
+              <OnibusArte className="size-14" />
             )}
           </li>
         ))}
@@ -931,26 +929,11 @@ function ViagemGame({
 // ── 03 · Melancia: trocar uma coisa por outra ────────────────────────────────────────────
 
 function MelonIcon({ className }: Readonly<{ className?: string }>) {
-  return (
-    <svg viewBox="0 0 48 36" className={cn('h-12 w-16', className)} aria-hidden="true">
-      <ellipse cx="24" cy="18" rx="22" ry="16" fill="#16a34a" />
-      <path
-        d="M10 6 q-4 12 0 24 M20 3 q-3 15 0 30 M30 3 q3 15 0 30 M38 6 q4 12 0 24"
-        stroke="#166534"
-        strokeWidth="2.4"
-        fill="none"
-      />
-    </svg>
-  )
+  return <MelanciaArte className={cn('h-14 w-[4.5rem]', className)} />
 }
 
 function AppleIcon({ className }: Readonly<{ className?: string }>) {
-  return (
-    <svg viewBox="0 0 24 24" className={cn('size-11', className)} aria-hidden="true">
-      <circle cx="12" cy="14" r="8" fill="#ef4444" />
-      <path d="M12 6 q1 -4 4 -4" stroke="#15803d" strokeWidth="2" fill="none" />
-    </svg>
-  )
+  return <MacaArte className={cn('size-11', className)} />
 }
 
 function MelanciaGame({ config, play, disabled, onPlay, onSay }: FaiscaGameProps<'balanca'>) {
@@ -1007,11 +990,12 @@ function MelanciaGame({ config, play, disabled, onPlay, onSay }: FaiscaGameProps
         </span>
       </div>
       <div
-        className="fg-beam flex items-end gap-3 sm:gap-6"
+        className="fg-beam relative flex items-end gap-3 pb-5 sm:gap-6"
         style={{ transform: `rotate(${tilt}deg)` }}
       >
+        <TravessaDaBalanca />
         <div
-          className="flex min-h-28 w-32 flex-wrap sm:w-44 content-end items-end justify-center gap-0.5 rounded-b-[3rem] border-b-8 border-slate-500 bg-slate-200 p-2"
+          className="flex min-h-28 w-32 flex-wrap sm:w-44 content-end items-end justify-center gap-0.5 rounded-b-[3rem] border-b-8 border-[#e0a312] bg-[#ffe7a8] p-2"
           role="img"
           aria-label={`Prato da esquerda: ${melons.count} ${melons.count === 1 ? 'melancia' : 'melancias'}${config.left ? ` e ${config.left} maçãs` : ''}`}
         >
@@ -1023,7 +1007,7 @@ function MelanciaGame({ config, play, disabled, onPlay, onSay }: FaiscaGameProps
         </div>
         <div
           data-fg-drop="right"
-          className="flex min-h-28 w-32 flex-wrap sm:w-44 content-end items-end justify-center gap-0.5 rounded-b-[3rem] border-b-8 border-slate-500 bg-slate-200 p-2"
+          className="flex min-h-28 w-32 flex-wrap sm:w-44 content-end items-end justify-center gap-0.5 rounded-b-[3rem] border-b-8 border-[#e0a312] bg-[#ffe7a8] p-2"
           role="group"
           aria-label={`Prato da direita: ${play.right} maçãs`}
         >
@@ -1043,7 +1027,7 @@ function MelanciaGame({ config, play, disabled, onPlay, onSay }: FaiscaGameProps
           ))}
         </div>
       </div>
-      <div className="h-16 w-4 rounded-full bg-slate-500" aria-hidden="true" />
+      <PeDaBalanca />
       <div
         data-fg-drop="cesta"
         className="flex min-h-20 min-w-48 flex-wrap items-center justify-center gap-1 rounded-b-[3rem] rounded-t-xl border-4 border-amber-700 bg-amber-200 p-3"
@@ -1080,13 +1064,11 @@ function TrainPicture({
   className,
 }: Readonly<{ color: (typeof FAISCA_BEAD_COLORS)[number]; className?: string }>) {
   const picture = FAISCA_TRAIN_PICTURES[color as TrainColor]
-  const Icon = picture === 'sol' ? Sun : picture === 'lua' ? Moon : Star
+  const Arte = picture === 'sol' ? SolArte : picture === 'lua' ? LuaArte : EstrelaArte
   return (
-    <Icon
-      className={cn('size-10', className)}
-      style={{ color: BEAD_HEX[color], fill: BEAD_HEX[color] }}
-      strokeWidth={2}
-      aria-hidden="true"
+    <Arte
+      cor={picture === 'estrela' ? '#ff7fae' : undefined}
+      className={cn('size-12', className)}
     />
   )
 }
@@ -1277,7 +1259,7 @@ function TremGame({
   return (
     <div className="flex flex-col items-center gap-6">
       <div className="flex flex-wrap items-end justify-center gap-2">
-        <TrainFront className="size-16 text-sky-700" aria-hidden="true" />
+        <LocomotivaArte className="h-24 w-28" />
         <div role="list" className="flex flex-wrap items-end gap-2" aria-label="Vagões à vista">
           {config.beads.flatMap((_, index) => [wagon(index), scissors(index)])}
         </div>

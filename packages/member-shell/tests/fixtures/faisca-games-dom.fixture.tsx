@@ -196,8 +196,8 @@ test('histórias: sequência, pistas e sorteio só com toques', async () => {
   ).toMatchObject({ result: 'passed' })
   expect(
     await play(round('o-que-vai-sair-do-saquinho', 0), async (tap) => {
-      await tap('Com certeza', 0)
-      await tap('Impossível', 1)
+      await tap('Com certeza')
+      await tap('Não tem como')
       for (let i = 0; i < 3; i++) await tap('Tirar do saquinho')
     }),
   ).toMatchObject({ result: 'passed' })

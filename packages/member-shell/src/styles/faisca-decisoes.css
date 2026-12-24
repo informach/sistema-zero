@@ -23,9 +23,6 @@
 .dec-demo .fp-decision {
   --unit: clamp(6px, 1.45cqw, 16px);
 }
-.dec-sample {
-  --unit: clamp(11px, 1.32vw, 16px);
-}
 .dec-art {
   aspect-ratio: 1;
   display: inline-flex;

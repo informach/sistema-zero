@@ -78,38 +78,6 @@ function demoState(s: CenaDecisao, frame: number) {
         : undefined
   return { moves, highlight, selected: select && frame === 1 }
 }
-export function AmostraDecisao({ config }: { config: Config }) {
-  const s = cenaDecisao(config)
-  const icons =
-    s.mode === 'bag' || s.mode === 'pay'
-      ? [...s.products.map((item) => item.icon), s.mode === 'bag' ? 'basket' : 'card']
-      : s.mode === 'split'
-        ? ['wallet', s.icons[0], s.goals[1] ? s.icons[1] : 'coin']
-        : s.mode === 'need'
-          ? ['lia', ...s.clues]
-          : s.mode === 'route'
-            ? ['paper', 'coin', s.recipient]
-            : s.mode === 'hold'
-              ? ['clock', 'jar', 'coin']
-              : s.mode === 'time'
-                ? ['chest', 'calendar', 'open']
-                : s.mode === 'path'
-                  ? ['coin', 'share', 'coin']
-                  : s.mode === 'goal'
-                    ? ['pig', 'coin', 'ball']
-                    : s.mode === 'trade'
-                      ? ['lia', 'share', 'leo']
-                      : s.mode === 'loan' || s.mode === 'pair'
-                        ? ['paper', 'coin', 'calendar']
-                        : [s.mode === 'deal' ? 'juice' : 'apple', 'coin', 'basket']
-  return (
-    <div className="fp-sample dec-sample" aria-hidden>
-      {icons.map((k, i) => (
-        <span key={k + (icons.indexOf(k) === i ? '' : '-fim')}>{face(k, 4.1)}</span>
-      ))}
-    </div>
-  )
-}
 export function DemoDecisao({ config }: { config: Config }) {
   const scene = cenaDecisao(config)
   const [frame, setFrame] = useState(0)

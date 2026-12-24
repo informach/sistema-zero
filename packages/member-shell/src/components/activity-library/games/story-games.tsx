@@ -1,16 +1,16 @@
 'use client'
 
 import {
-  type FAISCA_CHANCE_ANSWERS,
-  type FAISCA_CHANCE_ITEMS,
   type FaiscaGameConfigOf,
+  faiscaChanceAnswer,
   faiscaMonsterClueSpeech,
   faiscaMonsterMatches,
   faiscaMonsterOutReason,
 } from '@sistemazero/core/activity-games'
-import { Check, ChevronRight, Dices, Hand, Moon, RotateCcw, Star, X } from 'lucide-react'
+import { Check, ChevronRight, Hand, RotateCcw, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { cn } from '../../../lib/cn'
+import { MonstrinhoArte } from './faisca-arte'
 import {
   type FaiscaGameProps,
   FaiscaPictureIcon,
@@ -18,6 +18,7 @@ import {
   PICTURE_NAMES,
   useFaiscaDrag,
 } from './faisca-game-kit'
+import { ChanceIcon, type ChanceItem, PerguntaDoSaquinho, Saco } from './saquinho'
 
 // ── 09 · Sequência ───────────────────────────────────────────────────────────────────────
 
@@ -61,12 +62,12 @@ export function SequenciaGame({
           setPicked(picked === id ? null : id)
         })}
         className={cn(
-          'fg-pop flex size-20 touch-none items-center justify-center rounded-2xl border-4 border-white bg-white shadow-[0_5px_0_#e2e8f0]',
+          'fg-pop flex size-24 touch-none items-center justify-center rounded-2xl border-4 border-white bg-white shadow-[0_5px_0_#e2e8f0]',
           picked === id && 'ring-4 ring-sky-400',
           inSlot && marks.has(id) && 'fg-wrong border-rose-400',
         )}
       >
-        <FaiscaPictureIcon picture={entry.picture} className="size-12" />
+        <FaiscaPictureIcon picture={entry.picture} className="size-20" />
       </button>
     )
   }
@@ -82,7 +83,7 @@ export function SequenciaGame({
           <li key={slot} className="flex items-center gap-1">
             <div
               data-fg-drop={`casinha${slot}`}
-              className="flex size-24 items-center justify-center rounded-3xl border-4 border-dashed border-sky-300 bg-sky-50"
+              className="flex size-28 items-center justify-center rounded-3xl border-4 border-dashed border-sky-300 bg-sky-50"
             >
               {value ? (
                 card(value, true)
@@ -124,40 +125,16 @@ type PistasConfig = FaiscaGameConfigOf<'pistas'>
 type Monster = PistasConfig['monsters'][number]
 type Clue = PistasConfig['clues'][number]
 
-const MONSTER_HEX = { azul: '#3b82f6', verde: '#22c55e', rosa: '#ec4899' } as const
+const MONSTER_HEX = { azul: '#4b93f5', verde: '#45bd63', rosa: '#f2589b' } as const
 
 function MonsterArt({ monster }: Readonly<{ monster: Pick<Monster, 'color' | 'eyes' | 'horns'> }>) {
-  const fill = MONSTER_HEX[monster.color]
   return (
-    <svg viewBox="0 0 60 60" className="size-16" aria-hidden="true">
-      {monster.horns ? (
-        <>
-          <path d="M16 18 L12 4 L24 14 Z" fill="#facc15" />
-          <path d="M44 18 L48 4 L36 14 Z" fill="#facc15" />
-        </>
-      ) : null}
-      <rect x="8" y="12" width="44" height="42" rx="20" fill={fill} />
-      {monster.eyes === 1 ? (
-        <>
-          <circle cx="30" cy="28" r="8" fill="#fff" />
-          <circle cx="30" cy="29" r="4" fill="#111827" />
-        </>
-      ) : (
-        <>
-          <circle cx="22" cy="28" r="6" fill="#fff" />
-          <circle cx="38" cy="28" r="6" fill="#fff" />
-          <circle cx="22" cy="29" r="3" fill="#111827" />
-          <circle cx="38" cy="29" r="3" fill="#111827" />
-        </>
-      )}
-      <path
-        d="M22 43 q8 6 16 0"
-        stroke="#111827"
-        strokeWidth="3"
-        fill="none"
-        strokeLinecap="round"
-      />
-    </svg>
+    <MonstrinhoArte
+      cor={monster.color}
+      olhos={monster.eyes}
+      chifres={monster.horns}
+      className="size-24"
+    />
   )
 }
 
@@ -283,7 +260,7 @@ export function PistasGame({
                 onPlay({ ...play, crossed: [...play.crossed, monster.id], useless: null })
               }}
               className={cn(
-                'relative flex size-24 items-center justify-center rounded-3xl bg-white shadow-[0_5px_0_#e2e8f0]',
+                'relative flex size-28 items-center justify-center rounded-3xl bg-white shadow-[0_5px_0_#e2e8f0]',
                 crossed && 'opacity-40',
                 marks.has(monster.id) && 'fg-wrong ring-4 ring-rose-400',
               )}
@@ -301,24 +278,6 @@ export function PistasGame({
 }
 
 // ── 11 · Sorteio ─────────────────────────────────────────────────────────────────────────
-
-type ChanceItem = (typeof FAISCA_CHANCE_ITEMS)[number]
-type ChanceAnswer = (typeof FAISCA_CHANCE_ANSWERS)[number]
-
-function ChanceIcon({ item, className }: Readonly<{ item: ChanceItem; className?: string }>) {
-  return item === 'estrela' ? (
-    <Star className={cn('size-10 fill-yellow-300 text-yellow-500', className)} aria-hidden="true" />
-  ) : (
-    <Moon className={cn('size-10 fill-indigo-200 text-indigo-500', className)} aria-hidden="true" />
-  )
-}
-
-const ANSWERS: readonly { value: ChanceAnswer; label: string; tone: 'green' | 'amber' | 'rose' }[] =
-  [
-    { value: 'certeza', label: 'Com certeza', tone: 'green' },
-    { value: 'pode', label: 'Pode ser', tone: 'amber' },
-    { value: 'impossivel', label: 'Impossível', tone: 'rose' },
-  ]
 
 export function SorteioGame(props: FaiscaGameProps<'sorteio'>) {
   if (props.config.compareWith) return <DoisSaquinhos {...props} other={props.config.compareWith} />
@@ -352,10 +311,12 @@ function SaquinhoPerguntas({
   onSay,
 }: FaiscaGameProps<'sorteio'>) {
   const bag = config.bag.filter((_, index) => play.kept[index])
-  /** Uma pergunta por vez: a próxima aparece depois que a anterior foi respondida certa. */
-  const asked = (index: number) =>
-    index === 0 || play.answers[index] != null || marks.has(`pergunta-${index - 1}-certa`)
-  const answered = play.answers.every((value) => value !== null)
+  /** Uma pergunta por vez: a primeira que ainda não está certa. Todas certas, é hora de tirar. */
+  const atual = config.questions.findIndex(
+    (question, index) => play.answers[index] !== faiscaChanceAnswer(bag, question.target),
+  )
+  const pergunta = config.questions[atual]
+  const falta = config.draws - play.draws.length
   const draw = () => {
     if (bag.length === 0) {
       onSay('Saquinho vazio não dá nada! Ponha uma de volta.')
@@ -369,119 +330,112 @@ function SaquinhoPerguntas({
     onPlay({ ...play, draws: [...play.draws, item] })
     onSay(`Saiu ${item}! E ela volta pro saquinho.`)
   }
+  const nome = (item: ChanceItem) => (item === 'estrela' ? 'Estrela' : 'Lua')
+  const peca = (item: ChanceItem, index: number) => (
+    <button
+      key={index}
+      type="button"
+      disabled={disabled}
+      aria-label={`${nome(item)}${play.kept[index] ? ' no saquinho' : ' fora do saquinho'}`}
+      aria-pressed={play.kept[index]}
+      onClick={() =>
+        onPlay({
+          ...play,
+          kept: play.kept.map((value, i) => (i === index ? !value : value)),
+          draws: [],
+        })
+      }
+      className="fg-pop flex size-14 items-center justify-center rounded-full bg-white/90 shadow-[0_3px_0_rgb(0_0_0/0.15)]"
+    >
+      <ChanceIcon item={item} className="size-11" />
+    </button>
+  )
   return (
     <div className="flex flex-col items-center gap-5">
-      <div className="flex flex-wrap items-center justify-center gap-6">
-        <div
-          className="flex min-h-36 w-64 flex-wrap content-center items-center justify-center gap-2 rounded-b-[5rem] rounded-t-3xl bg-amber-700/90 p-4"
+      <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-5">
+        <Saco
           role="group"
           aria-label={config.arrange ? 'Saquinho: tocar tira ou põe de volta' : 'Saquinho'}
         >
           {config.bag.map((item, index) =>
             config.arrange ? (
-              <button
-                // biome-ignore lint/suspicious/noArrayIndexKey: a posição é a identidade da peça
-                key={index}
-                type="button"
-                disabled={disabled}
-                aria-label={`${item === 'estrela' ? 'Estrela' : 'Lua'}${play.kept[index] ? ' no saquinho' : ' fora do saquinho'}`}
-                aria-pressed={play.kept[index]}
-                onClick={() =>
-                  onPlay({
-                    ...play,
-                    kept: play.kept.map((value, i) => (i === index ? !value : value)),
-                    draws: [],
-                  })
-                }
-                className={cn(
-                  'rounded-full bg-amber-50 p-1',
-                  !play.kept[index] && 'opacity-30 grayscale',
-                )}
-              >
-                <ChanceIcon item={item} />
-              </button>
+              play.kept[index] ? (
+                peca(item, index)
+              ) : null
             ) : (
               <span
                 // biome-ignore lint/suspicious/noArrayIndexKey: a posição é a identidade da peça
                 key={index}
-                className="rounded-full bg-amber-50 p-1"
+                className="flex size-14 items-center justify-center rounded-full bg-white/90"
                 role="img"
-                aria-label={item === 'estrela' ? 'Estrela' : 'Lua'}
+                aria-label={nome(item)}
               >
-                <ChanceIcon item={item} />
+                <ChanceIcon item={item} className="size-11" />
               </span>
             ),
           )}
-        </div>
-        <div className="flex flex-col gap-4">
-          {config.questions.map((question, index) =>
-            !asked(index) ? null : (
-              <div
-                // biome-ignore lint/suspicious/noArrayIndexKey: a posição é a identidade da pergunta
-                key={index}
-                className={cn(
-                  'flex flex-wrap items-center gap-2 rounded-3xl bg-white p-2 shadow',
-                  marks.has(`pergunta-${index}`) && 'fg-wrong ring-4 ring-rose-300',
-                )}
-                role="group"
-                aria-label={`Vai sair ${question.target}?`}
-              >
-                <ChanceIcon item={question.target} />
-                {ANSWERS.map((answer) => (
-                  <GameButton
-                    key={answer.value}
-                    label={answer.label}
-                    tone={answer.tone}
-                    pressed={play.answers[index] === answer.value}
-                    disabled={disabled}
-                    onClick={() =>
-                      onPlay({
-                        ...play,
-                        answers: play.answers.map((value, i) =>
-                          i === index ? answer.value : value,
-                        ),
-                      })
-                    }
-                  >
-                    {answer.value === 'certeza' ? (
-                      <Check className="size-6" aria-hidden="true" />
-                    ) : null}
-                    {answer.value === 'impossivel' ? (
-                      <X className="size-6" aria-hidden="true" />
-                    ) : null}
-                    {answer.value === 'pode' ? <span className="text-xl font-black">?</span> : null}
-                  </GameButton>
-                ))}
-              </div>
-            ),
-          )}
-        </div>
+        </Saco>
+        {config.arrange ? (
+          <div
+            role="group"
+            aria-label="Fora do saquinho"
+            className="flex min-h-40 w-56 flex-wrap content-center items-center justify-center gap-2 rounded-3xl border-4 border-[#b9c6da] border-dashed bg-white/60 p-3"
+          >
+            {config.bag.map((item, index) => (play.kept[index] ? null : peca(item, index)))}
+          </div>
+        ) : null}
+        {pergunta ? (
+          <PerguntaDoSaquinho
+            key={atual}
+            item={pergunta.target}
+            nome={pergunta.target}
+            escolhida={play.answers[atual] ?? null}
+            errada={marks.has(`pergunta-${atual}`)}
+            disabled={disabled}
+            onSay={onSay}
+            onPick={(value) =>
+              onPlay({
+                ...play,
+                answers: play.answers.map((antes, i) => (i === atual ? value : antes)),
+              })
+            }
+          />
+        ) : null}
       </div>
-      {config.arrange && config.questions.length === 0 ? (
+      {config.arrange && config.questions.length === 0 && falta === config.draws ? (
         <ProntoButton disabled={disabled} onClick={() => (onDecide ?? onPlay)(play)} />
       ) : null}
-      {config.draws > 0 ? (
-        <div className="flex flex-wrap items-center justify-center gap-3">
+      {config.draws > 0 && !pergunta ? (
+        <div className="flex flex-wrap items-center justify-center gap-4">
           <GameButton
             label="Tirar do saquinho"
             tone="violet"
-            disabled={disabled || !answered || play.draws.length >= config.draws}
+            disabled={disabled || falta <= 0}
             onClick={draw}
+            className="min-h-16 px-6 text-xl"
           >
-            <Hand className="size-7" aria-hidden="true" /> Tirar
+            <Hand className="size-7" aria-hidden="true" /> Tirar uma
           </GameButton>
-          <ol className="flex gap-2" aria-label="O que saiu">
-            {play.draws.map((item, index) => (
-              <li
-                // biome-ignore lint/suspicious/noArrayIndexKey: a ordem é a identidade da tirada
-                key={index}
-                className="fg-pop rounded-full bg-white p-1 shadow"
-                role="img"
-                aria-label={item === 'estrela' ? 'Estrela' : 'Lua'}
-              >
-                <ChanceIcon item={item} />
-              </li>
-            ))}
+          <ol className="m-0 flex list-none gap-2 p-0" aria-label="O que saiu">
+            {Array.from({ length: config.draws }, (_, index) => {
+              const item = play.draws[index]
+              return (
+                <li
+                  // biome-ignore lint/suspicious/noArrayIndexKey: a ordem é a identidade da tirada
+                  key={index}
+                  className={cn(
+                    'flex size-16 items-center justify-center rounded-full',
+                    item
+                      ? 'fg-pop bg-white shadow-[0_4px_0_#dfe6f0]'
+                      : 'border-4 border-[#b9c6da] border-dashed',
+                  )}
+                  role="img"
+                  aria-label={item ? nome(item) : 'Ainda não saiu'}
+                >
+                  {item ? <ChanceIcon item={item} className="size-12" /> : null}
+                </li>
+              )
+            })}
           </ol>
         </div>
       ) : null}
@@ -588,7 +542,12 @@ function DoisSaquinhos({
       )
   }
   return (
-    <div className="flex flex-wrap items-start justify-center gap-8">
+    <div className="flex flex-wrap items-start justify-center gap-x-10 gap-y-5">
+      <p className="m-0 flex basis-full items-center justify-center gap-3 font-black text-2xl text-[#16213f]">
+        <span className="flex items-center gap-3 rounded-3xl bg-white px-5 py-2 shadow-[0_4px_0_#dfe6f0]">
+          Onde é mais fácil sair <ChanceIcon item="estrela" className="size-12" />?
+        </span>
+      </p>
       {bags.map((bag, index) => {
         const letter = BAG_LETTERS[index]
         const run = runs[index]
@@ -604,21 +563,25 @@ function DoisSaquinhos({
                 if (play.pick !== index) onSay(`Saquinho ${letter}.`)
               }}
               className={cn(
-                'relative flex min-h-40 w-56 flex-wrap content-center items-center justify-center gap-2 rounded-b-[5rem] rounded-t-3xl border-4 border-sky-200 bg-sky-50/70 p-4 pt-8 transition',
-                play.pick === index && 'border-amber-400 ring-4 ring-amber-300',
-                marks.has(`saquinho-${index}`) && 'fg-wrong border-rose-400',
+                'relative rounded-[2.5rem] p-2 transition',
+                play.pick === index && 'bg-amber-100 ring-4 ring-amber-400',
+                marks.has(`saquinho-${index}`) && 'fg-wrong ring-4 ring-rose-400',
               )}
             >
+              <Saco cor={index === 0 ? 'roxo' : 'verde'}>
+                {bag.map((item, position) => (
+                  // biome-ignore lint/suspicious/noArrayIndexKey: a posição é a identidade da peça
+                  <span key={position} className="rounded-full bg-white/90 p-1.5">
+                    <ChanceIcon item={item} className="size-11" />
+                  </span>
+                ))}
+              </Saco>
               <span
-                className="absolute left-1/2 top-1 flex size-8 -translate-x-1/2 items-center justify-center rounded-full bg-sky-500 text-lg font-black text-white"
+                className="absolute top-3 left-3 flex size-11 items-center justify-center rounded-full border-4 border-white bg-[#16213f] font-black text-white text-xl"
                 aria-hidden="true"
               >
                 {letter}
               </span>
-              {bag.map((item, position) => (
-                // biome-ignore lint/suspicious/noArrayIndexKey: a posição é a identidade da peça
-                <ChanceIcon key={position} item={item} />
-              ))}
             </button>
             <GameButton
               label={`Sortear 10 vezes no saquinho ${letter}`}
@@ -626,7 +589,7 @@ function DoisSaquinhos({
               disabled={disabled || running !== null}
               onClick={() => drawTen(index)}
             >
-              <Dices className="size-6" aria-hidden="true" /> 10
+              <Hand className="size-6" aria-hidden="true" /> Tirar 10 vezes
             </GameButton>
             {run ? (
               <div className="flex flex-col items-center gap-2">
@@ -696,7 +659,7 @@ function IgualarSaquinho({
       disabled={disabled}
       aria-label={`${entry.item === 'estrela' ? 'Estrela' : 'Lua'} ${entry.inside ? 'no saquinho' : 'na mesa'}`}
       onClick={entry.toggle}
-      className="fg-pop flex size-16 items-center justify-center rounded-full bg-white shadow-[0_4px_0_#e2e8f0]"
+      className="fg-pop flex size-14 items-center justify-center rounded-full bg-white/90 shadow-[0_3px_0_rgb(0_0_0/0.15)]"
     >
       <ChanceIcon item={entry.item} />
     </button>
@@ -704,13 +667,9 @@ function IgualarSaquinho({
   return (
     <div className="flex flex-col items-center gap-5">
       <div className="flex flex-wrap items-center justify-center gap-6">
-        <div
-          className="flex min-h-40 w-72 flex-wrap content-center items-center justify-center gap-2 rounded-b-[5rem] rounded-t-3xl border-4 border-sky-200 bg-sky-50/70 p-4"
-          role="group"
-          aria-label="Saquinho: tocar tira"
-        >
+        <Saco className="w-80" role="group" aria-label="Saquinho: tocar tira">
           {inside.map(piece)}
-        </div>
+        </Saco>
         <div className="flex flex-col items-center gap-2">
           <ChanceTally item="estrela" count={stars} />
           <ChanceTally item="lua" count={inside.length - stars} />
@@ -750,16 +709,14 @@ function SaquinhoFechado({
   if (mode === 'still')
     return (
       <div className="flex flex-col items-center gap-3">
-        <div
-          className="flex min-h-36 w-64 flex-wrap content-center items-center justify-center gap-2 rounded-b-[5rem] rounded-t-3xl border-4 border-sky-200 bg-sky-50/70 p-4"
-          role="img"
-          aria-label={`Saquinho com ${bagPhrase(config.bag)}`}
-        >
+        <Saco role="img" aria-label={`Saquinho com ${bagPhrase(config.bag)}`}>
           {config.bag.map((item, index) => (
             // biome-ignore lint/suspicious/noArrayIndexKey: a posição é a identidade da peça
-            <ChanceIcon key={index} item={item} />
+            <span key={index} className="rounded-full bg-white/90 p-1.5">
+              <ChanceIcon item={item} />
+            </span>
           ))}
-        </div>
+        </Saco>
       </div>
     )
 
@@ -802,15 +759,15 @@ function SaquinhoFechado({
   }
   return (
     <div className="flex flex-col items-center gap-5">
-      <div
-        className="flex h-36 w-56 items-center justify-center rounded-b-[5rem] rounded-t-3xl bg-amber-700/90"
+      <Saco
+        className="w-52"
         role="img"
         aria-label={`Saquinho fechado, com ${remaining.length} coisas dentro`}
       >
-        <span className="text-5xl font-black text-amber-100" aria-hidden="true">
+        <span className="font-black text-7xl text-white" aria-hidden="true">
           ?
         </span>
-      </div>
+      </Saco>
       <div className="flex flex-wrap items-center justify-center gap-3">
         <GameButton
           label="Tirar uma"
@@ -818,7 +775,7 @@ function SaquinhoFechado({
           disabled={disabled || unlucky || remaining.length === 0}
           onClick={drawOne}
         >
-          <Hand className="size-7" aria-hidden="true" /> 1
+          <Hand className="size-7" aria-hidden="true" /> Tirar uma
         </GameButton>
         <GameButton
           label="E se der azar?"
@@ -826,9 +783,7 @@ function SaquinhoFechado({
           disabled={disabled || unlucky}
           onClick={worst}
         >
-          <span className="text-2xl font-black" aria-hidden="true">
-            ?!
-          </span>
+          E se der azar?
         </GameButton>
         <GameButton
           label="Guardar tudo de volta"
@@ -836,7 +791,7 @@ function SaquinhoFechado({
           disabled={disabled || drawn.length === 0}
           onClick={putBack}
         >
-          <RotateCcw className="size-6" aria-hidden="true" />
+          <RotateCcw className="size-6" aria-hidden="true" /> Pôr de volta
         </GameButton>
       </div>
       <ol className="flex flex-wrap justify-center gap-3" aria-label="O que saiu, em ordem">

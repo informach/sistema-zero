@@ -7,6 +7,7 @@ import type {
 } from '@sistemazero/core/activity-games/explorador/m2'
 import { type CSSProperties, type ReactNode, useState } from 'react'
 import { cn } from '../../../../lib/cn'
+import { CriancaCorpo } from '../faisca-arte'
 import { useFaiscaDrag } from '../faisca-game-kit'
 import {
   BALOO,
@@ -193,14 +194,9 @@ function PessoaForma({ menina }: Readonly<{ menina: boolean }>) {
   return menina ? (
     <>
       <path d="M12 34 C 10 14, 50 14, 48 34 L 50 54 L 10 54 Z" fill="#6b3e1f" />
-      <circle cx="30" cy="32" r="16" fill="#f1c39a" stroke={TINTA} strokeWidth="2.5" />
+      <circle cx="30" cy="32" r="16" fill="#f1c39a" />
       <path d="M14 30 C 16 14, 44 14, 46 30 Q 30 22 14 30 Z" fill="#6b3e1f" />
-      <path
-        d="M40 14 l8 -6 l2 10 z M40 14 l-2 -10 l10 4 z"
-        fill="#f368a6"
-        stroke={TINTA}
-        strokeWidth="1.5"
-      />
+      <path d="M40 14 l8 -6 l2 10 z M40 14 l-2 -10 l10 4 z" fill="#f368a6" />
       <circle cx="24" cy="34" r="2.2" fill={TINTA} />
       <circle cx="36" cy="34" r="2.2" fill={TINTA} />
       <path
@@ -213,7 +209,7 @@ function PessoaForma({ menina }: Readonly<{ menina: boolean }>) {
     </>
   ) : (
     <>
-      <circle cx="30" cy="32" r="16" fill="#c98a5a" stroke={TINTA} strokeWidth="2.5" />
+      <circle cx="30" cy="32" r="16" fill="#c98a5a" />
       <path d="M14 30 C 14 12, 46 12, 46 30 Q 36 22 30 24 Q 22 22 14 30 Z" fill={TINTA} />
       <circle cx="24" cy="34" r="2.2" fill={TINTA} />
       <circle cx="36" cy="34" r="2.2" fill={TINTA} />
@@ -228,40 +224,12 @@ function PessoaForma({ menina }: Readonly<{ menina: boolean }>) {
   )
 }
 
-const PELE = [
-  '#f6c89a',
-  '#c98a5a',
-  '#8a5a3a',
-  '#f1d2b0',
-  '#e0a878',
-  '#6b4423',
-  '#f6c89a',
-  '#d9a06e',
-  '#a06a42',
-  '#f1d2b0',
-]
-const CABELO = [
-  '#2b1a0f',
-  '#f2c14e',
-  '#0f1a33',
-  '#b5501f',
-  '#6b3e1f',
-  '#0f1a33',
-  '#d9342b',
-  '#2b1a0f',
-  '#0f1a33',
-  '#8a5a2b',
-]
-
 /** O cartão de voto: o rostinho da criança e a fruta que ela escolheu. */
 function VotoSvg({
   index,
   fruta,
   className,
 }: Readonly<{ index: number; fruta: Fruta; className?: string }>) {
-  const cx = 36
-  const cy = 38
-  const r = 25
   return (
     <svg
       viewBox="0 0 140 72"
@@ -269,23 +237,9 @@ function VotoSvg({
       className={className}
       preserveAspectRatio="xMidYMid meet"
     >
-      <circle cx={cx} cy={cy} r={r} fill={PELE[index % 10]} stroke={TINTA} strokeWidth="2.5" />
-      <path
-        d={`M${cx - r} ${cy - 2} A${r} ${r} 0 0 1 ${cx + r} ${cy - 2} Q${cx} ${cy - r * 0.45} ${cx - r} ${cy - 2} Z`}
-        fill={CABELO[index % 10]}
-        stroke={TINTA}
-        strokeWidth="2.5"
-        strokeLinejoin="round"
-      />
-      <circle cx={cx - r * 0.35} cy={cy + r * 0.12} r={r * 0.11} fill={TINTA} />
-      <circle cx={cx + r * 0.35} cy={cy + r * 0.12} r={r * 0.11} fill={TINTA} />
-      <path
-        d={`M${cx - r * 0.35} ${cy + r * 0.45} Q${cx} ${cy + r * 0.75} ${cx + r * 0.35} ${cy + r * 0.45}`}
-        stroke={TINTA}
-        strokeWidth="2.5"
-        fill="none"
-        strokeLinecap="round"
-      />
+      <svg x="4" y="4" width="64" height="66" viewBox="9 0 46 47">
+        <CriancaCorpo indice={index} />
+      </svg>
       <svg x="76" y="8" width="56" height="56" viewBox="0 0 60 60">
         <FrutaForma fruta={fruta} />
       </svg>
@@ -298,27 +252,11 @@ function Figurinha({ dois, valor = 2 }: Readonly<{ dois?: boolean; valor?: numbe
   return (
     <span className="relative block h-full w-full">
       <svg viewBox="0 0 66 66" aria-hidden="true" className="h-full w-full">
-        <rect
-          x="3"
-          y="3"
-          width="60"
-          height="60"
-          rx="14"
-          fill="#ffe08a"
-          stroke={TINTA}
-          strokeWidth="3"
-        />
-        <circle cx="33" cy="35" r="17" fill="#f6c89a" stroke={TINTA} strokeWidth="2.5" />
-        <path d="M16 33 A17 17 0 0 1 50 33 Q33 26 16 33 Z" fill="#6b3e1f" />
-        <circle cx="27" cy="37" r="2.2" fill={TINTA} />
-        <circle cx="39" cy="37" r="2.2" fill={TINTA} />
-        <path
-          d="M27 43 Q33 48 39 43"
-          stroke={TINTA}
-          strokeWidth="2.2"
-          fill="none"
-          strokeLinecap="round"
-        />
+        <rect x="3" y="3" width="60" height="60" rx="14" fill="#ffe08a" />
+        <path d="M3 47v2q0 14 14 14h32q14 0 14-14v-2q0 11-14 11H17Q3 58 3 47z" fill="#eab94a" />
+        <svg x="8" y="6" width="50" height="52" viewBox="9 0 46 47">
+          <CriancaCorpo indice={0} />
+        </svg>
       </svg>
       {dois ? (
         <span

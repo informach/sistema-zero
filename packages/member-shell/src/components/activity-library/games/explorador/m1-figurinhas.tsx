@@ -330,7 +330,7 @@ function Loja({
               >
                 Quantas figurinhas?
               </span>
-              {cartas(100, 100, 46)}
+              {cartas(98, 100, 46)}
             </div>
           ) : null}
         </Quadro>

@@ -13,33 +13,21 @@ import {
   type FaiscaGameMechanic,
   type FaiscaPagina,
   faiscaPagina,
-  JOGOS_AVANCADOS,
 } from '@sistemazero/core/activity-games'
-import { createActivityInteractionState } from '@sistemazero/core/activity-interactions'
 import type { LearnerActivityContent } from '@sistemazero/core/activity-library'
 import { cataloguePageQuery } from '@sistemazero/member-shell/components/activity-library/catalogue-page'
-import {
-  AmostraDecisao,
-  DemoDecisao,
-} from '@sistemazero/member-shell/components/activity-library/games/decisao-stage'
 import {
   FAISCA_OUVIR_BARRA,
   FaiscaAdultDrawer,
   FaiscaGameBar,
   type FaiscaGameChrome,
 } from '@sistemazero/member-shell/components/activity-library/games/faisca-game-chrome'
-import { FaiscaGameFields } from '@sistemazero/member-shell/components/activity-library/games/faisca-game-fields'
-import { larguraQuePassa } from '@sistemazero/member-shell/components/activity-library/games/faisca-game-stage'
 import { MaoDaDemonstracao } from '@sistemazero/member-shell/components/activity-library/games/mao-da-demonstracao'
-import { PlanoDemo } from '@sistemazero/member-shell/components/activity-library/games/plano-game'
-import { FiguraPlano } from '@sistemazero/member-shell/components/activity-library/games/plano-pecas'
-import { ZappyStill } from '@sistemazero/member-shell/components/lesson-ui/mascot'
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
 import {
   Anchor,
   ArrowLeft,
   ArrowLeftRight,
-  ArrowRight,
   ArrowUp10,
   Axis3d,
   Backpack,
@@ -149,7 +137,7 @@ import {
   type ReactNode,
   useCallback,
   useEffect,
-  useLayoutEffect,
+  useMemo,
   useRef,
   useState,
 } from 'react'
@@ -161,6 +149,8 @@ import {
   faiscaTrilhaDaBiblioteca,
 } from '@/lib/faisca-biblioteca'
 import { KidsMascot } from '../mascot'
+import { DemonstracaoDoJogo } from './demonstracao-do-jogo'
+import { roteiroDaDemonstracao } from './demonstracoes'
 import { COR_DA_ILHA, faiscaCorDaParada, variaveisDaIlha } from './faisca-cores'
 import { FaiscaTrilhaBiblioteca, situacoesDaTrilha, useMapaDaBiblioteca } from './faisca-mapa'
 
@@ -575,256 +565,35 @@ export function FaiscaAdultoConteudo({
   )
 }
 
-/**
- * Encolhe o desenho para caber: o jogo é desenhado na largura `largura` e reduzido (nunca
- * aumentado) até caber na largura da caixa e na altura `alturaMax`, centralizado.
- */
-function Encaixe({
-  largura,
-  alturaMax,
-  children,
-  className,
-  onMedida,
-  aumentarAte = 1,
-}: {
-  largura: number
-  alturaMax: number
-  /** Quanto o desenho pode crescer, quando sobra lugar (a prévia grande da abertura). */
-  aumentarAte?: number
-  children: ReactNode
-  className?: string
-  /** Avisa a escala depois de cada medida (a mãozinha da prévia se posiciona por ela). */
-  onMedida?: (caixa: HTMLDivElement) => void
-}) {
-  const caixa = useRef<HTMLDivElement>(null)
-  const dentro = useRef<HTMLDivElement>(null)
-  const [medida, setMedida] = useState<{
-    escala: number
-    altura: number
-    esquerda: number
-    montagem: number
-  } | null>(null)
-  useLayoutEffect(() => {
+/** O único botão amarelo da abertura ("Vamos!", "Continuar o jogo"). */
+const BOTAO_VAMOS =
+  'fx-botao sz-display w-full !min-h-20 !rounded-[1.8rem] !bg-[#ffc02e] !text-[#0f1a33] !text-4xl shadow-[0_9px_0_#b98100] hover:!bg-[#ffcb52] sm:!min-h-24 sm:!text-5xl'
+/** O que o Zappy diz quando a demonstração acaba. */
+const CONVITE = {
+  start: 'Agora é a sua vez! Toque em Vamos!',
+  continue: 'Agora é a sua vez! Toque em Continuar o jogo!',
+} as const
+
+/** A altura da telinha: o "Vamos!" precisa caber na tela junto com ela. */
+function useAlturaDaTelinha(): number {
+  const [altura, setAltura] = useState(300)
+  useEffect(() => {
     const medir = () => {
-      const box = caixa.current
-      const inner = dentro.current
-      if (!box || !inner) return
-      // O desenho de largura fixa que não cabe em `largura` (as cobrinhas com as setas) é montado na
-      // largura de que precisa: senão as beiradas saíam cortadas.
-      const estiloAntes = inner.style.cssText
-      inner.style.width = `${largura}px`
-      inner.style.transform = 'none'
-      const montagem = largura + larguraQuePassa(inner)
-      inner.style.width = `${montagem}px`
-      const altura = inner.offsetHeight
-      inner.style.cssText = estiloAntes
-      if (!altura || !box.clientWidth) return
-      const escala = Math.min(aumentarAte, box.clientWidth / montagem, alturaMax / altura)
-      setMedida((antes) => {
-        const esquerda = Math.max(0, (box.clientWidth - montagem * escala) / 2)
-        return antes &&
-          Math.abs(antes.escala - escala) < 0.002 &&
-          Math.abs(antes.esquerda - esquerda) < 0.5 &&
-          antes.montagem === montagem &&
-          Math.abs(antes.altura - altura * escala) < 0.5
-          ? antes
-          : { escala, altura: altura * escala, esquerda, montagem }
-      })
+      const lado = window.innerWidth >= 1024 ? 410 : 540
+      setAltura(Math.min(400, Math.max(150, window.innerHeight - lado)))
     }
     medir()
-    if (typeof ResizeObserver === 'undefined') return
-    const observador = new ResizeObserver(medir)
-    if (caixa.current) observador.observe(caixa.current)
-    if (dentro.current) observador.observe(dentro.current)
-    return () => observador.disconnect()
-  }, [largura, alturaMax, aumentarAte])
-  useEffect(() => {
-    if (medida && caixa.current) onMedida?.(caixa.current)
-  }, [medida, onMedida])
-  return (
-    <div
-      ref={caixa}
-      className={cn('relative w-full overflow-hidden', className)}
-      style={{ height: medida ? medida.altura : alturaMax }}
-    >
-      <div
-        ref={dentro}
-        className="absolute top-0"
-        style={{
-          width: medida?.montagem ?? largura,
-          left: medida?.esquerda ?? 0,
-          transform: `scale(${medida?.escala ?? 0.0001})`,
-          transformOrigin: 'top left',
-        }}
-      >
-        {children}
-      </div>
-    </div>
-  )
-}
-
-const NENHUMA_MARCA: ReadonlySet<string> = new Set()
-
-/** Uma rodada desenhada pela própria configuração (sem mexer). */
-function RodadaDesenhada({
-  step,
-  mode,
-}: {
-  step: LearnerActivityContent['steps'][number]
-  mode: 'play' | 'still'
-}) {
-  const interaction = step.workspace.kind === 'interactive' ? step.workspace.interaction : null
-  if (interaction?.kind !== 'faisca_game') return null
-  const state = createActivityInteractionState(interaction)
-  if (state.kind !== 'faisca_game') return null
-  return (
-    <div className="fg-stage">
-      <FaiscaGameFields
-        id={`abertura-${step.id}`}
-        config={interaction.config}
-        state={state}
-        disabled={mode === 'still'}
-        marks={NENHUMA_MARCA}
-        mode={mode}
-        onChange={() => undefined}
-        onSay={() => undefined}
-      />
-    </div>
-  )
-}
-
-/**
- * "Assim é o jogo": a primeira rodada, grande, e uma mãozinha que passeia pelas peças e toca
- * nelas, mostrando onde mexer (sem escolher nada: o jogo da prévia não responde). Quem pede menos
- * movimento vê a mãozinha parada na primeira peça.
- */
-function PreviaDoJogo({ content }: { content: LearnerActivityContent }) {
-  const primeira = content.steps[0]
-  const figura = useRef<HTMLElement>(null)
-  const [alvos, setAlvos] = useState<readonly { x: number; y: number }[]>([])
-  const [agora, setAgora] = useState(0)
-  const celular = useAte(639)
-  const medir = useCallback((caixa: HTMLDivElement) => {
-    const base = (figura.current ?? caixa).getBoundingClientRect()
-    const botoes = Array.from(caixa.querySelectorAll<HTMLElement>('button')).filter((botao) => {
-      const box = botao.getBoundingClientRect()
-      return box.width > 8 && box.height > 8
-    })
-    // Até cinco peças, espalhadas pela lista (as cartas, os ninhos, as setas...).
-    const passo = Math.max(1, Math.floor(botoes.length / 5))
-    const escolhidos = botoes.filter((_, index) => index % passo === 0).slice(0, 5)
-    setAlvos(
-      escolhidos.map((botao) => {
-        const box = botao.getBoundingClientRect()
-        return { x: box.left - base.left + box.width / 2, y: box.top - base.top + box.height / 2 }
-      }),
-    )
+    window.addEventListener('resize', medir)
+    return () => window.removeEventListener('resize', medir)
   }, [])
-  useEffect(() => {
-    if (alvos.length < 2) return
-    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
-    const relogio = window.setInterval(() => setAgora((antes) => antes + 1), 1700)
-    return () => window.clearInterval(relogio)
-  }, [alvos.length])
-  if (!primeira) return null
-  const alvo = alvos.length ? alvos[agora % alvos.length] : null
-  return (
-    <figure
-      ref={figura}
-      aria-label="Assim é o jogo"
-      className="relative m-0 overflow-hidden rounded-[1.75rem] bg-white p-3 pb-12 sm:rounded-[2.25rem] sm:p-6 sm:pb-16"
-      style={{ boxShadow: '0 0 0 3px var(--fg-ilha-linha), 0 8px 0 3px var(--fg-ilha)' }}
-    >
-      <div inert aria-hidden className="pointer-events-none select-none">
-        <Encaixe
-          largura={celular ? 640 : 560}
-          alturaMax={celular ? 250 : 420}
-          aumentarAte={1.4}
-          onMedida={medir}
-        >
-          <RodadaDesenhada step={primeira} mode="play" />
-        </Encaixe>
-      </div>
-      {alvo ? (
-        <span
-          aria-hidden
-          className="fg-mao pointer-events-none absolute top-0 left-0"
-          style={{ translate: `${alvo.x - 10}px ${alvo.y - 4}px` }}
-        >
-          <span key={agora} className="fg-toque block">
-            <MaoDaDemonstracao className="size-14 drop-shadow" />
-          </span>
-        </span>
-      ) : null}
-      <figcaption className="absolute right-3 bottom-3 rounded-xl bg-[#0f1a33]/80 px-3 py-1.5 font-extrabold text-sm text-white sm:right-5 sm:bottom-5 sm:text-base">
-        Assim é o jogo
-      </figcaption>
-    </figure>
-  )
-}
-
-/** `true` em telas até `max` px de largura (começa `false`, como no servidor). */
-function useAte(max: number): boolean {
-  const [vale, setVale] = useState(false)
-  useEffect(() => {
-    const consulta = window.matchMedia?.(`(max-width: ${max}px)`)
-    if (!consulta) return
-    const mudar = () => setVale(consulta.matches)
-    mudar()
-    consulta.addEventListener('change', mudar)
-    return () => consulta.removeEventListener('change', mudar)
-  }, [max])
-  return vale
+  return altura
 }
 
 /**
- * O cartão A–E desenhado pequeno, para a lista de rodadas. No Explorador, como no canvas: a figura
- * do cartão (o ícone do jogo, na cor do acampamento) e as letras das cinco alternativas.
- */
-function CartaoPequeno({ explorador }: { explorador: FaiscaGameMechanic | null }) {
-  if (explorador) {
-    const Icone = MECANICA_ICONE[explorador]
-    return (
-      <span
-        aria-hidden
-        className="flex flex-col items-center gap-1 md:flex-row md:gap-2.5"
-        data-cartao-pequeno
-      >
-        <span className="grid size-8 shrink-0 place-items-center rounded-lg border-[2.5px] border-[#0f1a33] bg-[#fffdf6] md:size-12 md:rounded-[0.7rem] md:border-[3px]">
-          <Icone
-            className="size-5 md:size-7"
-            style={{ color: 'var(--fg-ilha)' }}
-            strokeWidth={2.4}
-          />
-        </span>
-        <span className="sz-display whitespace-nowrap text-[#0f1a33] text-sm tracking-[0.08em] md:text-xl">
-          A B C D E
-        </span>
-      </span>
-    )
-  }
-  return (
-    <span aria-hidden className="flex flex-wrap justify-center gap-1">
-      {['A', 'B', 'C', 'D', 'E'].map((letra) => (
-        <span
-          key={letra}
-          className="grid size-6 place-items-center rounded-md bg-violet-100 font-black text-violet-700 text-xs sm:size-7 sm:text-sm"
-        >
-          {letra}
-        </span>
-      ))}
-    </span>
-  )
-}
-
-/** O botão grande da cor da ilha ("Vamos!", "Continuar o jogo"). */
-const BOTAO_VAMOS =
-  'fx-botao sz-display w-full !min-h-24 !rounded-[1.9rem] !text-[2.6rem] lg:!min-h-28 lg:!rounded-[2rem] lg:!text-5xl'
-
-/**
- * A abertura do jogo (proposta "A tela é o jogo", 15/12/2026): a barra de jogo, o próprio jogo
- * grande se mexendo, as rodadas desenhadas, o "Vamos!", o Zappy com a fala do jogo e o adulto na
- * gaveta.
+ * A abertura do jogo (revista em 24/12/2026: a criança tentava jogar na prévia e não via o "Vamos!").
+ * O Zappy diz do que é o jogo, a telinha "Veja como joga" faz UMA jogada de exemplo e o "Vamos!",
+ * logo embaixo, é o único botão amarelo: quando a demonstração acaba, ele pulsa, a mãozinha aponta
+ * para ele e o Zappy chama. As rodadas são só estrelinhas, para não parecerem botões.
  */
 export function FaiscaJogoAbertura({
   content,
@@ -864,11 +633,20 @@ export function FaiscaJogoAbertura({
     first?.kind === 'interactive' && first.interaction.kind === 'faisca_game'
       ? first.interaction.config
       : null
-  const plano = config?.mechanic === 'planejamento' ? config : null
-  const scene = plano?.steps[0]
-  const decision = config?.mechanic === 'decisoes' ? config : null
+  const roteiro = useMemo(() => config && roteiroDaDemonstracao(config), [config])
+  const alturaDaTelinha = useAlturaDaTelinha()
+  /** A demonstração acabou (ou o jogo não tem uma): a hora de chamar para o "Vamos!". */
+  const [suaVez, setSuaVez] = useState(!roteiro)
+  const chamar = useCallback(() => setSuaVez(true), [])
+  const ouviu = useRef(false)
   return (
-    <article aria-labelledby="jogo-titulo" className="flex flex-col gap-4 sm:gap-6">
+    <article
+      aria-labelledby="jogo-titulo"
+      className="flex flex-col gap-4 sm:gap-5"
+      onClickCapture={(event) => {
+        if ((event.target as Element).closest?.('.sz-zappy-ouvir')) ouviu.current = true
+      }}
+    >
       <h1 id="jogo-titulo" className="sr-only">
         {content.title}
       </h1>
@@ -878,7 +656,12 @@ export function FaiscaJogoAbertura({
         exitLabel={back.label}
         onExit={back.onExit}
         onAdult={() => setAdulto(true)}
-        listen={[content.title, fala]}
+        listen={[
+          content.title,
+          fala,
+          ...(roteiro?.passos.map((passo) => passo.fala) ?? []),
+          ...(acao.kind === 'locked' ? [] : [CONVITE[acao.kind]]),
+        ]}
       />
 
       {withdrawn ? (
@@ -888,128 +671,86 @@ export function FaiscaJogoAbertura({
         </p>
       ) : null}
 
-      {(plano && scene) || decision ? (
-        <div className="fp-intro">
-          <div className="fp-story">
-            <div className="fp-awning" />
-            <small>Rodada 1 de 3 · Experimentar</small>
-            <ZappyStill expression="speaking" className="size-20 lg:size-24" />
-            <h2>
-              {decision
-                ? JOGOS_AVANCADOS[decision.game - 1]?.scene
-                : scene?.mode === 'cesta'
-                  ? 'A cesta do piquenique'
-                  : (pagina?.rodadas[0] ?? content.title)}
-            </h2>
-            <p className="fp-bubble">{fala}</p>
-            {decision ? (
-              <AmostraDecisao config={decision} />
-            ) : (
-              scene && (
-                <div className="fp-sample" aria-hidden>
-                  {scene.mode === 'cesta' ? (
-                    <>
-                      <FiguraPlano icon="maca" size={66} />
-                      <FiguraPlano icon="bolo" size={66} />
-                      <FiguraPlano icon="cesta" size={66} />
-                    </>
-                  ) : (
-                    (scene.scene.length ? scene.scene : scene.options.flatMap((o) => o.pieces))
-                      .slice(0, 3)
-                      .map((p, i) => (
-                        <FiguraPlano key={p.icon + String(i)} icon={p.icon} size={66} />
-                      ))
-                  )}
-                </div>
-              )
-            )}
-          </div>
-          {decision ? <DemoDecisao config={decision} /> : plano && <PlanoDemo config={plano} />}
-          <div className="fp-intro-foot">
-            <ol aria-label="Rodadas">
-              {['Experimentar', 'O que mudou?', 'Desafio'].map((t, n) => (
-                <li key={t}>
-                  <Star size={25} color="#56bb8f" />
-                  {n + 1} · {t}
-                </li>
-              ))}
-            </ol>
-            {acao.kind === 'locked' ? (
-              <p role="status">Este jogo não está liberado para você agora.</p>
-            ) : (
+      {/* O Zappy apresenta, a telinha mostra como se joga e o "Vamos!" vem logo embaixo dela. */}
+      <div className="grid items-center gap-4 sm:gap-5 lg:grid-cols-[17.5rem_minmax(0,1fr)] lg:gap-8">
+        <div className="flex items-center gap-3 lg:flex-col lg:gap-0">
+          <p
+            className="sz-display relative order-2 m-0 min-w-0 flex-1 rounded-[1.4rem] bg-white px-4 py-3 text-lg leading-[1.15] sm:text-2xl lg:order-1 lg:w-full lg:rounded-[1.8rem] lg:px-6 lg:py-5 lg:text-[1.7rem]"
+            style={{
+              boxShadow: '0 0 0 2px var(--fg-ilha-linha), 0 5px 0 2px var(--fg-ilha-linha)',
+            }}
+            aria-live="polite"
+          >
+            {suaVez && acao.kind !== 'locked' ? CONVITE[acao.kind] : fala}
+          </p>
+          <KidsMascot
+            expression={suaVez ? 'celebrating' : 'speaking'}
+            className="fg-float order-1 size-[4.75rem] shrink-0 sm:size-28 lg:order-2 lg:size-52"
+          />
+        </div>
+        <div className="mx-auto flex w-full max-w-[47rem] min-w-0 flex-col gap-4 sm:gap-5">
+          {roteiro ? (
+            <DemonstracaoDoJogo roteiro={roteiro} alturaMax={alturaDaTelinha} onFim={chamar} />
+          ) : null}
+          {message ? (
+            <p role="alert" className="m-0 rounded-2xl bg-white p-3 font-bold">
+              {message}
+            </p>
+          ) : null}
+          {acao.kind === 'locked' ? (
+            <p role="status" className="m-0 rounded-2xl bg-white p-4 text-center font-bold">
+              Este jogo não está liberado para você agora.
+            </p>
+          ) : (
+            <div className="relative">
               <button
                 type="button"
-                className="fp-go"
+                className={cn(BOTAO_VAMOS, suaVez && 'fg-chama')}
                 disabled={acao.kind === 'start' && acao.busy}
+                aria-busy={acao.kind === 'start' && acao.busy}
                 onClick={acao.kind === 'continue' ? acao.onContinue : acao.onStart}
               >
-                {acao.kind === 'continue'
-                  ? 'Continuar o jogo'
-                  : acao.busy
-                    ? 'Abrindo...'
-                    : 'Vamos!'}
-                <ArrowRight size={40} strokeWidth={3} />
+                <span className="grid size-12 shrink-0 place-items-center rounded-full bg-[#0f1a33] sm:size-14">
+                  <Play
+                    className="ml-1 size-6 text-[#ffc02e] sm:size-7"
+                    fill="currentColor"
+                    aria-hidden
+                  />
+                </span>
+                <span>
+                  {acao.kind === 'continue'
+                    ? 'Continuar o jogo'
+                    : acao.busy
+                      ? 'Abrindo...'
+                      : 'Vamos!'}
+                </span>
               </button>
-            )}
-          </div>
-          {message && <p role="alert">{message}</p>}
-          {botaoAdulto}
-        </div>
-      ) : (
-        <div className="grid items-start gap-4 sm:gap-6 md:grid-cols-[minmax(0,1fr)_17rem] lg:grid-cols-[minmax(0,1fr)_22.75rem] lg:gap-7">
-          <div className="flex min-w-0 flex-col gap-4 sm:gap-6">
-            <PreviaDoJogo content={content} />
-            <div className="flex items-center gap-2.5 sm:gap-5">
-              <KidsMascot
-                expression="speaking"
-                className="fg-float size-[4.75rem] shrink-0 sm:size-36"
-              />
-              <div
-                className="relative flex min-w-0 flex-1 items-center gap-3 rounded-[1.4rem] bg-white px-4 py-3 sm:rounded-[1.6rem] sm:py-4 sm:pr-4 sm:pl-6"
-                style={{
-                  boxShadow: '0 0 0 2px var(--fg-ilha-linha), 0 5px 0 2px var(--fg-ilha-linha)',
-                }}
-              >
-                <p className="sz-display m-0 min-w-0 flex-1 text-xl leading-[1.12] sm:text-3xl">
-                  {fala}
-                </p>
-                <ZappyOuvirButton
-                  textos={[fala]}
-                  rotulo="Ouvir de novo"
-                  className={cn(FAISCA_OUVIR_BARRA, 'max-sm:hidden')}
-                />
-              </div>
+              {suaVez ? (
+                <span
+                  aria-hidden
+                  className="fg-aponta pointer-events-none absolute top-1/2 left-[calc(50%+7rem)] sm:left-[calc(50%+9.5rem)]"
+                >
+                  <MaoDaDemonstracao className="size-14 drop-shadow sm:size-16" />
+                </span>
+              ) : null}
             </div>
-          </div>
-
-          <div className="flex flex-col gap-3 sm:gap-3.5">
+          )}
+          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 font-extrabold text-[#33405c] text-base">
             {explorador &&
             (naTrilha.parada?.trail.level === 'intermediario' ||
               naTrilha.parada?.trail.level === 'avancado') ? (
               // O selo dos canvas do Explorador: o Intermediário junta duas ideias; no Avançado a
               // ideia vale sempre.
-              <span
-                data-selo-nivel
-                className="self-start rounded-full bg-white px-3.5 py-1.5 font-black text-sm"
-                style={{
-                  color: 'var(--fg-ilha-escura)',
-                  boxShadow: '0 0 0 2px var(--fg-ilha-linha)',
-                }}
-              >
+              <span data-selo-nivel style={{ color: 'var(--fg-ilha-escura)' }}>
                 {naTrilha.parada?.trail.level === 'avancado'
-                  ? 'Avançado · vale sempre'
-                  : 'Intermediário · duas ideias'}
+                  ? 'Avançado · vale sempre ·'
+                  : 'Intermediário · duas ideias ·'}
               </span>
             ) : null}
-            <h2
-              className="sz-display text-xl sm:text-[1.65rem]"
-              style={{ color: 'var(--fg-ilha-escura)' }}
-            >
-              Hoje são {rodadas} rodadas
-            </h2>
+            <span>{rodadas} rodadas</span>
             <ol
               aria-label={`${rodadas} rodadas`}
-              className="m-0 grid list-none grid-cols-3 gap-2.5 p-0 md:grid-cols-1 md:gap-3.5"
+              className="m-0 flex list-none items-center gap-1.5 p-0"
             >
               {content.steps.map((step, index) => {
                 const rotulo = pagina?.rodadas[index] ?? (rodadaCartao(step) ? 'Cartão A–E' : null)
@@ -1017,77 +758,25 @@ export function FaiscaJogoAbertura({
                   <li
                     key={step.id}
                     aria-label={`Rodada ${index + 1}${rotulo ? `: ${rotulo}` : ''}`}
-                    className="flex min-w-0 flex-col items-center gap-1.5 rounded-[1.1rem] bg-white p-2 md:flex-row md:gap-3 md:rounded-[1.5rem] md:p-3"
-                    style={{
-                      boxShadow: '0 0 0 2px var(--fg-ilha-linha), 0 4px 0 2px var(--fg-ilha-linha)',
-                    }}
                   >
-                    <span
+                    <Star
                       aria-hidden
-                      className="sz-display grid size-9 shrink-0 place-items-center rounded-full text-lg text-white md:size-11 md:text-2xl"
-                      style={{ background: 'var(--fg-ilha)' }}
-                    >
-                      {index + 1}
-                    </span>
-                    <span
-                      aria-hidden
-                      className="flex w-full min-w-0 flex-1 flex-col items-center gap-1 md:items-start"
-                    >
-                      <span className="flex h-14 w-full items-center justify-center md:h-16">
-                        {rodadaCartao(step) ? (
-                          <CartaoPequeno explorador={explorador} />
-                        ) : (
-                          <Encaixe largura={560} alturaMax={64} className="pointer-events-none">
-                            <RodadaDesenhada step={step} mode="still" />
-                          </Encaixe>
-                        )}
-                      </span>
-                      {rotulo ? (
-                        <span className="line-clamp-2 text-center font-extrabold text-[#33405c] text-xs leading-tight md:text-left md:text-sm">
-                          {rotulo}
-                        </span>
-                      ) : null}
-                    </span>
+                      className="size-6"
+                      strokeWidth={2.2}
+                      style={{ color: 'var(--fg-ilha)' }}
+                    />
                   </li>
                 )
               })}
             </ol>
-            {message ? (
-              <p role="alert" className="rounded-2xl bg-white p-3 font-bold">
-                {message}
-              </p>
-            ) : null}
-            {acao.kind === 'continue' ? (
-              <button
-                type="button"
-                className={cn(BOTAO_VAMOS, 'mt-1 !text-3xl lg:!text-4xl')}
-                style={{ background: 'var(--fg-ilha)', boxShadow: '0 9px 0 var(--fg-ilha-escura)' }}
-                onClick={acao.onContinue}
-              >
-                <IconeVamos />
-                <span>Continuar o jogo</span>
-              </button>
-            ) : acao.kind === 'start' ? (
-              <button
-                type="button"
-                className={cn(BOTAO_VAMOS, 'mt-1')}
-                style={{ background: 'var(--fg-ilha)', boxShadow: '0 9px 0 var(--fg-ilha-escura)' }}
-                disabled={acao.busy}
-                aria-busy={acao.busy}
-                onClick={acao.onStart}
-              >
-                <IconeVamos />
-                <span>{acao.busy ? 'Abrindo...' : 'Vamos!'}</span>
-              </button>
-            ) : (
-              <p role="status" className="font-bold">
-                Este jogo não está liberado para você agora.
-              </p>
-            )}
-            {botaoAdulto}
           </div>
+          {botaoAdulto}
         </div>
-      )}
+      </div>
+      {suaVez && !ouviu.current && acao.kind !== 'locked' ? (
+        // O convite sai na voz do Zappy uma vez, para quem ainda não lê (se o navegador deixar).
+        <ZappyOuvirButton textos={[CONVITE[acao.kind]]} falarAoAbrir className="!hidden" />
+      ) : null}
 
       {adulto ? (
         <FaiscaAdultDrawer onClose={() => setAdulto(false)}>
@@ -1103,19 +792,6 @@ export function FaiscaJogoAbertura({
         </FaiscaAdultDrawer>
       ) : null}
     </article>
-  )
-}
-
-function IconeVamos() {
-  return (
-    <span className="grid size-14 shrink-0 place-items-center rounded-[1.1rem] bg-white lg:size-[4.4rem] lg:rounded-[1.4rem]">
-      <Play
-        className="size-7 lg:size-9"
-        style={{ color: 'var(--fg-ilha)' }}
-        fill="currentColor"
-        aria-hidden
-      />
-    </span>
   )
 }
 

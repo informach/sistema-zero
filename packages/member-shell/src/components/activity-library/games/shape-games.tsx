@@ -15,16 +15,12 @@ import {
   faiscaTracePath,
 } from '@sistemazero/core/activity-games'
 import {
-  Apple,
   ArrowDown,
   ArrowLeft,
   ArrowRight,
   ArrowUp,
   Crown,
   Delete,
-  Flower2,
-  House,
-  Mountain,
   Play,
   Plus,
   RotateCw,
@@ -33,7 +29,9 @@ import {
 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { cn } from '../../../lib/cn'
+import { ZappyStill } from '../../lesson-ui/mascot'
 import { BEAD_HEX } from './counting-games'
+import { CasaArte, COBRINHA_COR, CobrinhaGomo, FlorArte, MacaArte, PedraArte } from './faisca-arte'
 import { TRAIL_HEX } from './faisca-card'
 import { AnswerCards, type FaiscaGameProps, GameButton, useFaiscaDrag } from './faisca-game-kit'
 
@@ -209,8 +207,8 @@ const ARROWS: Record<PathCommand, { icon: typeof ArrowUp; label: string; key: st
 }
 
 const WAYPOINT_ICON = {
-  maca: { icon: Apple, label: 'maçã', color: 'text-red-600' },
-  flor: { icon: Flower2, label: 'flor', color: 'text-pink-600' },
+  maca: { icon: MacaArte, label: 'maçã' },
+  flor: { icon: FlorArte, label: 'flor' },
 } as const
 
 /** Letra da alternativa marcada em cada casa da malha (cartão de desafio). */
@@ -238,6 +236,8 @@ export function CaminhoGame({
   decide.current = onDecide
   /** Só com setas prontas: depois de voar, o Zappy fica onde parou. */
   const [landed, setLanded] = useState(false)
+  /** Chegou voando: o Zappy fica em casa, até a criança mexer nas setas. */
+  const [voou, setVoou] = useState(false)
   const given = config.given
   const commands = given ?? play.commands
   const trace = faiscaTracePath(config, commands)
@@ -254,7 +254,11 @@ export function CaminhoGame({
               ? 'Opa! O Zappy bateu.'
               : 'O Zappy parou aqui. Qual letra é essa casa?',
           )
-        } else if (mode === 'play' && decide.current) decide.current(play)
+          return
+        }
+        setVoou(trace.reached)
+        if (mode === 'play' && decide.current) decide.current(play)
+        else if (trace.reached) return
         else if (trace.blockedAt !== null) onSay('Opa! O Zappy bateu. Troque a seta vermelha.')
         else if (!trace.reached) onSay('Parou antes da casa. Falta caminho!')
       }, 600)
@@ -268,10 +272,12 @@ export function CaminhoGame({
       onSay(`Cabem só ${config.maxCommands} setas.`)
       return
     }
+    setVoou(false)
     onPlay({ ...play, commands: [...play.commands, command] })
   }
   const end = trace.points.at(-1) ?? config.start
-  const zappy = given && landed && step === null ? end : (trace.points[step ?? 0] ?? config.start)
+  const parado = (given ? landed : trace.reached && voou) && step === null
+  const zappy = parado ? end : (trace.points[step ?? 0] ?? config.start)
   const blocked = trace.blockedAt
   /** O caminho já percorrido acende; com setas prontas, só depois de voar (senão entrega). */
   const shown =
@@ -316,21 +322,25 @@ export function CaminhoGame({
               )}
             >
               {rock ? (
-                <Mountain className="size-[70%] max-w-8 text-stone-500" aria-label="pedra" />
+                <span role="img" aria-label="pedra" className="size-[92%]">
+                  <PedraArte className="size-full" />
+                </span>
               ) : null}
               {home ? (
-                <House className="size-[70%] max-w-8 text-rose-500" aria-label="casa" />
+                <span role="img" aria-label="casa" className="size-[96%]">
+                  <CasaArte className="size-full" />
+                </span>
               ) : null}
               {Waypoint && !here ? (
                 <span
                   className={cn(
-                    'flex size-[80%] max-w-9 items-center justify-center rounded-full',
+                    'flex size-[88%] items-center justify-center rounded-full',
                     walked && !still ? 'bg-amber-300 ring-2 ring-amber-500' : 'bg-white/70',
                   )}
                   role="img"
                   aria-label={`${Waypoint.label}${walked && !still ? ', visitada' : ''}`}
                 >
-                  <Waypoint.icon className={cn('size-[75%]', Waypoint.color)} aria-hidden="true" />
+                  <Waypoint.icon className="size-[82%]" />
                 </span>
               ) : null}
               {letter && !here ? (
@@ -344,11 +354,11 @@ export function CaminhoGame({
               ) : null}
               {here ? (
                 <span
-                  className="fg-pop flex size-[80%] max-w-9 items-center justify-center rounded-full bg-sky-500 text-xs font-black text-white"
+                  className="fg-pop absolute inset-0 flex items-center justify-center"
                   role="img"
                   aria-label={letter ? `Zappy, na casa ${letter}` : 'Zappy'}
                 >
-                  Z
+                  <ZappyStill className="size-[104%] max-w-none" />
                 </span>
               ) : null}
             </div>
@@ -724,7 +734,7 @@ export function MontagemGame({
 
 // ── 08 · Medir ───────────────────────────────────────────────────────────────────────────
 
-const SNAKE_HEX = { verde: '#22c55e', laranja: '#f97316' } as const
+const SNAKE_HEX = { verde: COBRINHA_COR.verde[0], laranja: COBRINHA_COR.laranja[0] } as const
 /** Bloco pequeno (1) amarelo e grande (2) azul, como na bandeja. */
 const BLOCK_STYLE = {
   1: { word: 'pequeno', plural: 'pequenos', hex: '#facc15', ink: '#713f12' },
@@ -800,10 +810,19 @@ function SnakesMedir({
                     <span
                       // biome-ignore lint/suspicious/noArrayIndexKey: blocos iguais
                       key={block}
-                      className="flex h-10 w-(--fg-u) items-center justify-center border-2 border-white text-[min(0.75rem,calc(var(--fg-u)*0.5))] font-black text-white first:rounded-l-full last:rounded-r-full"
-                      style={{ background: SNAKE_HEX[snake.color] }}
+                      className="relative h-12 w-(--fg-u)"
                     >
-                      {aligned ? block + 1 : ''}
+                      <CobrinhaGomo
+                        cor={snake.color}
+                        parte={
+                          block === 0 ? 'rabo' : block === snake.length - 1 ? 'cabeca' : 'meio'
+                        }
+                      />
+                      {aligned ? (
+                        <span className="fg-pop absolute inset-x-0 -bottom-3 mx-auto flex size-6 items-center justify-center rounded-full bg-[#16213f] font-black text-[0.8rem] text-white">
+                          {block + 1}
+                        </span>
+                      ) : null}
                     </span>
                   ))}
                 </span>
@@ -832,10 +851,11 @@ function SnakesMedir({
               onClick={() => onPlay({ ...play, bigger: snake.id })}
             >
               <Crown className="size-7" aria-hidden="true" />
-              <span
-                className="size-6 rounded-full border-2 border-white"
-                style={{ background: SNAKE_HEX[snake.color] }}
-              />
+              <span className="flex h-11 w-20">
+                <CobrinhaGomo cor={snake.color} parte="rabo" />
+                <CobrinhaGomo cor={snake.color} parte="meio" />
+                <CobrinhaGomo cor={snake.color} parte="cabeca" />
+              </span>
             </GameButton>
           ))}
         </div>
