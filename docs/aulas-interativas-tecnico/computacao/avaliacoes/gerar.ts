@@ -22,12 +22,18 @@ const niveis = {
 
 const posicoes = {
   faisca: [1, 2, 0, 2, 1, 0],
-  explorador: [2, 0, 3, 1, 0, 2, 3, 1, 3],
+  explorador: [2, 0, 1, 3, 0, 2, 3, 1, 0, 2, 1, 3, 0, 2, 1],
   construtor: [0, 3, 1, 0, 2, 1, 3, 0, 2],
   inventor: [3, 1, 0, 2, 1, 2, 3, 0, 1],
   arquiteto: [1, 0, 2, 3, 2, 0, 1, 2, 3],
   visionario: [2, 3, 1, 0, 3, 1, 0, 3, 2],
   realizador: [0, 2, 3, 1, 0, 3, 2, 1, 0],
+} as const
+
+// Quantas questões cada eixo tem, na ordem de `eixos`. O Explorador tem uma por habilidade do ano.
+const porEixo = {
+  faisca: [2, 2, 2],
+  explorador: [6, 4, 5],
 } as const
 
 const cenas = [
@@ -42,7 +48,10 @@ const check = process.argv.includes('--check')
 
 for (const band of Object.keys(niveis) as (keyof typeof niveis)[]) {
   const faisca = band === 'faisca'
-  const count = faisca ? 2 : 3
+  const partes = band === 'faisca' || band === 'explorador' ? porEixo[band] : [3, 3, 3]
+  const eixoDa = eixos.flatMap((eixo, i) => Array<string>(partes[i]!).fill(eixo))
+  // Conteúdo revisto depois da primeira importação sobe de versão.
+  const contentVersion = band === 'explorador' ? 2 : 1
   const nome = AGE_BAND_DEFINITIONS[band].defaultName
   const slug = 'computacao-' + band + (faisca ? '-desafio-final' : '-simulado-final')
   const title = faisca ? 'Desafio final de Computação' : 'Simulado final de Computação'
@@ -53,12 +62,12 @@ for (const band of Object.keys(niveis) as (keyof typeof niveis)[]) {
     ? ['Ouvir e apontar a escolha. Um adulto pode tocar na opção indicada pela criança.']
     : ['Leia ou ouça cada enunciado. Você pode pausar e retomar.']
   const expected = questoes[band].length
-  if (expected !== count * eixos.length) throw Error('Quantidade incorreta em ' + band)
+  if (expected !== eixoDa.length) throw Error('Quantidade incorreta em ' + band)
   const { minAge, maxAge } = AGE_BAND_DEFINITIONS[band]
   const [from, to] = niveis[band]
   const criteria = questoes[band].map(([code], i) => ({
     key: 'q-' + (i + 1),
-    statement: eixos[Math.floor(i / count)] + ' · ' + code,
+    statement: eixoDa[i] + ' · ' + code,
     verification: 'interactive_check',
     scope: 'creator_action',
     requiresAuthorialChange: false,
@@ -141,7 +150,7 @@ for (const band of Object.keys(niveis) as (keyof typeof niveis)[]) {
     kind: 'library',
     sourceNamespace: namespace,
     key: slug,
-    contentVersion: 1,
+    contentVersion,
     library: {
       slug,
       title: 'Computação · ' + nome + ' · ' + (faisca ? 'Desafio final' : 'Simulado final'),
@@ -152,7 +161,7 @@ for (const band of Object.keys(niveis) as (keyof typeof niveis)[]) {
       {
         sourceNamespace: namespace,
         key: slug,
-        contentVersion: 1,
+        contentVersion,
         content: {
           title,
           description: objective,
@@ -211,7 +220,7 @@ for (const band of Object.keys(niveis) as (keyof typeof niveis)[]) {
             requiredChanges: [],
             baseline: null,
             solution: null,
-            estimatedMinutes: faisca ? 15 : 35,
+            estimatedMinutes: faisca ? 15 : band === 'explorador' ? 45 : 35,
             prerequisites: [],
             supports,
             alternatives: ['Fazer uma pausa e voltar depois.'],

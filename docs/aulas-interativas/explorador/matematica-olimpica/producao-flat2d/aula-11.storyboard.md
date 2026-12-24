@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/11-composicao-de-figuras.rot
 
 ## Clipe video-11-ideia · Girar a peça para caber
 
-Duração estimada: 57 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: `quarto-da-debinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
+Duração estimada: 60 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: `quarto-da-debinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -17,7 +17,7 @@ Duração estimada: 57 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 | 5 | “E se a gente cortar o pedaço que sobra?” | superior | O Zappy aparece num canto do alto, longe do chão da casinha, e fala. | Zappy `falando` | peças | propor um jeito bobo que a cena desfaz |
 | 6 | “Nada de cortar, Zappy!” | superior | A peça gira e encaixa em pé; a segunda peça entra do mesmo jeito. | Zappy `pensando` | peça quadrada | mostrar o giro |
 | 7 | “Para conferir, olhe três coisas: não ficou buraco, nada passou da borda e nenhuma peça ficou em cima da outra.” | superior | Três marcas de conferido aparecem, uma a cada coisa falada: os cantos, a borda e as emendas. | só a voz da Helena | piso | conferir |
-| 8 | “E o chão tem quantos quadradinhos?” | superior | As duas linhas acendem; o 8 aparece grande. | só a voz da Helena | linhas | contar junto |
+| 8 | “E o chão tem quantos quadradinhos?” | superior | As duas linhas acendem; o 8 e a palavra área aparecem grandes. | só a voz da Helena | linhas | contar junto |
 | 9 | “Mostre com as mãos como a Debinha girou a peça.” | conjunto (corte) | Volta à casa de bonecas; a peça girada pulsa. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `girar-as-maos` (satisfeita), junto com quem assiste | tudo | passar a vez |
 
 **Voz do Zappy:** “E se a gente cortar o pedaço que sobra?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.

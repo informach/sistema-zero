@@ -95,6 +95,45 @@
                   "explanation": "Cada peça vale 4: 4 + 4 + 4 = 12."
                 }
               }
+            },
+            {
+              "key": "desafio",
+              "title": "Agora um desafio",
+              "rever": "No vídeo: do seis até o nove: sete, oito, nove.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Oito crianças correm. Lia está em 8º lugar e passa 3. Leve o pino até o lugar dela.",
+                "hints": [
+                  "Quem passa uma criança troca o 8º pelo 7º lugar.",
+                  "Dê um passo para cada criança que ela passou."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_ano",
+                  "quadro": {
+                    "tipo": "reta",
+                    "min": 1,
+                    "max": 8,
+                    "marcas": 1,
+                    "inicio": 8,
+                    "alvo": 5,
+                    "saltos": [1],
+                    "mostraAlvo": false
+                  },
+                  "depois": "Lia ficou em 5º lugar. Quantas crianças ainda estão na frente dela?",
+                  "cartas": ["3", "4", "5"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_ano",
+                  "resposta": 1,
+                  "porques": [
+                    "Três são as que ela passou. Olhe os lugares antes do 5º.",
+                    "",
+                    "O 5º lugar é o dela. Conte só quem está antes."
+                  ],
+                  "explanation": "Isso! 8º, 7º, 6º, 5º. Quem passa anda para a frente, e o número do lugar diminui."
+                }
+              }
             }
           ]
         }

@@ -164,7 +164,7 @@
       ["book", "Compra avulsa", "Você escolhe cada item."],
       ["pencil", "Kit", "Os produtos vêm juntos por um preço."]
     ],
-    "fact": "Conte só o que Lia precisa e compare o gasto total. Você escolhe cada item. Os produtos vêm juntos por um preço.",
+    "fact": "Conte só o que Lia precisa e compare o gasto total. Na compra separada, você escolhe cada item. No kit, os produtos vêm juntos por um preço só.",
     "intro": "Lia precisa só de um livro.",
     "whyHint": "Some o preço do livro ao novo preço do lápis.",
     "coach": "Quanto o lápis teria de custar para dar empate?"
@@ -214,7 +214,7 @@
       ["pig", "Compromisso", "Parte que já tem destino."],
       ["book", "Orçamento", "A lista do que entra e do que sai."]
     ],
-    "fact": "Tire do saldo o que já tem destino. Compare o que sobra com o preço. O total que você tem. Parte que já tem destino.",
+    "fact": "Tire do saldo o que já tem destino. Compare o que sobra com o preço. Saldo é o total que você tem. Compromisso é a parte que já tem destino.",
     "intro": "Há 9 moedas. Quatro já têm destino.",
     "whyHint": "Aponte a reserva e conte só o que ficou livre.",
     "coach": "O que aconteceria se a reserva voltasse a 5?"
@@ -368,7 +368,7 @@
       ["coin", "25%", "Uma de quatro partes iguais."],
       ["coin", "10%", "Uma de dez partes iguais."]
     ],
-    "fact": "Compare um grupo de cada coleção. Cada metade depende do total. Uma de duas partes iguais. Metade do total.",
+    "fact": "Compare um grupo de cada coleção. Cada metade depende do total. Metade é uma de duas partes iguais. Cinquenta por cento é a mesma coisa: metade do total.",
     "intro": "Lia divide 8 fichas. Léo divide 16.",
     "whyHint": "Confira o tamanho dos dois grupos antes de dividi-los.",
     "coach": "Quando metade de um pote vale mais do que metade do outro?"
@@ -417,7 +417,7 @@
       ["tag", "Desconto", "Quanto sai do preço."],
       ["basket", "Preço final", "Quanto vamos pagar."]
     ],
-    "fact": "A segunda etiqueta muda o preço que ficou depois da primeira. Quanto sai do preço. Quanto vamos pagar.",
+    "fact": "A segunda etiqueta muda o preço que ficou depois da primeira. Desconto é quanto sai do preço. Preço final é quanto vamos pagar.",
     "intro": "O preço cai 2 e depois sobe 2.",
     "whyHint": "Marque o começo e o fim. Quanto separa os dois preços?",
     "coach": "Qual aumento desfaz o desconto?"
@@ -733,7 +733,7 @@
         "Soma o valor dos bens e serviços finais produzidos em um lugar e período."
       ]
     ],
-    "fact": "Separe o número de pães do valor em moedas. Quantos pães saíram do forno. Soma o valor dos bens e serviços finais produzidos em um lugar e período.",
+    "fact": "Separe o número de pães do valor em moedas. Produção é quantos pães saíram do forno. O PIB soma o valor dos bens e serviços finais produzidos em um lugar e período.",
     "intro": "O valor da produção passou de 8 para 12.",
     "whyHint": "Conte os pães. Depois compare o preço de um pão em cada dia.",
     "coach": "O valor pode subir sem que a padaria faça mais pães?"
@@ -1034,7 +1034,7 @@
     "terms": ["Meta da Selic", "Poupança"],
     "labels": ["Ajuda a definir a regra", "Tem regra de rendimento"],
     "art": ["dial", "pig"],
-    "fact": "Para depósitos novos, acima de 8,5% ao ano o adicional é de 0,5% ao mês. Até 8,5%, usa 70% da meta anual da Selic, convertida para o mês. Soma-se a TR, a Taxa Referencial.",
+    "fact": "A poupança olha para a Selic. Com a Selic alta, o ganho tem um tamanho fixo. Com a Selic mais baixa, o ganho acompanha a Selic. Junta-se também a Taxa Referencial, a TR.",
     "dictionary": [
       ["dial", "Meta da Selic", "Ajuda a definir a regra."],
       ["pig", "Poupança", "Tem regra de rendimento."],
@@ -1653,7 +1653,7 @@
       ["wallet", "Depósito", "Dinheiro que você colocou."],
       ["plant", "Rendimento", "O que a aplicação ganhou."]
     ],
-    "fact": "Confira a origem de cada entrada antes de chamar tudo de ganho. Dinheiro que você colocou. O que a aplicação ganhou.",
+    "fact": "Confira a origem de cada entrada antes de chamar tudo de ganho. Depósito é o dinheiro que você colocou. Rendimento é o que a aplicação ganhou.",
     "intro": "Lia tinha 4 e fez um depósito de 2.",
     "whyHint": "Mostre de onde vieram as três moedas que entraram.",
     "coach": "Como o mesmo saldo pode ter duas histórias?"
@@ -2021,14 +2021,14 @@
     ],
     "story": [
       "Dois bancos podem fazer parte da mesma família de empresas.",
-      "Dois depósitos elegíveis da mesma pessoa.",
+      "Dois depósitos que estão na regra, da mesma pessoa.",
       "Lia substituiu o depósito do banco Lua."
     ],
     "title": "O limite do grupo",
     "terms": ["Instituição", "Conglomerado"],
     "labels": ["Pode emitir um depósito", "Grupo de instituições"],
     "art": ["bank", "people"],
-    "fact": "Instituição. Pode emitir um depósito. Conglomerado. Grupo de instituições.",
+    "fact": "Instituição é uma empresa, como um banco, e pode emitir um depósito. Conglomerado é um grupo de bancos e empresas do mesmo dono.",
     "dictionary": [
       ["bank", "Instituição", "Pode emitir um depósito."],
       ["people", "Conglomerado", "Grupo de instituições."],
@@ -2276,7 +2276,7 @@
       ["wallet", "Livre", "Pode ter outro destino."],
       ["pig", "Reservado", "Já tem uma finalidade."]
     ],
-    "fact": "Cada moeda vai para um lugar só. Veja o que ficou livre. Pode ter outro destino. Já tem uma finalidade.",
+    "fact": "Cada moeda vai para um lugar só. Veja o que ficou livre. Dinheiro livre ainda pode ter outro destino. Dinheiro separado já tem uma finalidade.",
     "intro": "Use 5 no almoço e guarde 2.",
     "whyHint": "Some o almoço e a meta. O total separado mudou?",
     "coach": "Quais outras divisões deixam a mesma sobra?"
@@ -2325,7 +2325,7 @@
       ["coin", "Azul", "Soma o mesmo grupo."],
       ["plant", "Verde", "Dobra o grupo atualizado."]
     ],
-    "fact": "O azul recebe um grupo fixo. O verde dobra o grupo atual. Soma o mesmo grupo. Dobra o grupo atualizado.",
+    "fact": "O azul recebe um grupo fixo. O verde dobra o grupo atual. O azul funciona como os juros simples. O verde, como os juros compostos.",
     "intro": "Comece com 2. A primeira parada é igual.",
     "whyHint": "Compare o que entrou em cada salto. Olhe além da primeira parada.",
     "coach": "As duas regras podem passar por um mesmo número e depois se afastar?"
@@ -2375,7 +2375,7 @@
       ["bread", "Poder de compra", "Quantos pães consigo levar?"],
       ["basket", "Poder de compra", "Quanto você consegue comprar com o dinheiro que tem."]
     ],
-    "fact": "Observe a quantidade de pães, inclusive quando sobra dinheiro. Quantas moedas tenho? Quantos pães consigo levar?",
+    "fact": "Observe a quantidade de pães, inclusive quando sobra dinheiro. Saldo é quantas moedas tenho. Poder de compra é quantos pães consigo levar.",
     "intro": "A carteira cresceu de 20 para 22.",
     "whyHint": "Aponte o preço de um pão antes e depois. Depois conte os pães.",
     "coach": "Quanto o pão poderia custar para a carteira maior comprar mais?"
@@ -2425,7 +2425,7 @@
       ["wallet", "Valor", "Tem moedas suficientes?"],
       ["open", "Liquidez", "A facilidade de transformar um recurso em dinheiro disponível."]
     ],
-    "fact": "Uma caixa com mais moedas pode abrir tarde demais. Abre até o dia da festa? Tem moedas suficientes?",
+    "fact": "Uma caixa com mais moedas pode abrir tarde demais. Olhe duas coisas: se a caixa abre até o dia da festa e se tem moedas suficientes.",
     "intro": "A festa será no dia 2.",
     "whyHint": "Confira primeiro as moedas da caixa A e depois o dia da caixa B.",
     "coach": "Se a festa passasse para o dia 4, qual caixa serviria?"
@@ -2474,7 +2474,7 @@
       ["basket", "Pacote", "Pode sobrar uma fruta."],
       ["car", "Entrega", "Conte uma vez por pedido."]
     ],
-    "fact": "Conte pacotes inteiros e some a entrega só uma vez. Pode sobrar uma fruta. Conte uma vez por pedido.",
+    "fact": "Conte pacotes inteiros e some a entrega só uma vez. No pacote fechado pode sobrar uma fruta. A entrega se conta uma vez por pedido.",
     "intro": "Precisamos de uma maçã.",
     "whyHint": "Confira quantas maçãs já estão nos dois pacotes e some o frete uma vez.",
     "coach": "Com que pedido a banca mais barata muda?"
@@ -2524,7 +2524,7 @@
       ["share", "Participar", "O sócio partilha os riscos do negócio."],
       ["share", "Ação", "É uma pequena parte de uma empresa."]
     ],
-    "fact": "Compare as duas possibilidades antes de fazer uma promessa. Quem toma o dinheiro deve pagar conforme o acordo. O sócio partilha os riscos do negócio.",
+    "fact": "Compare as duas possibilidades antes de fazer uma promessa. Na dívida, quem toma o dinheiro deve pagar conforme o acordo. Na ação, o sócio partilha os riscos do negócio.",
     "intro": "Lia virou sócia. A ação custou 5.",
     "whyHint": "Compare o preço de compra com o fim do caminho B.",
     "coach": "Por que o ganho em um caminho não garante ganho no outro?"

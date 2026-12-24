@@ -1126,7 +1126,7 @@
 
 [gentle, encouraging voice] De noite, some 12: 7 horas viram 19.
 
-[cheerful, celebrating voice] Isso! 19:35 mais 25 minutos são 20:00. Mais 5: 20:05.
+[cheerful, celebrating voice] Isso! 35 minutos antes eram 19:00. Volte mais 15: 18:45.
 
 [warm, playful voice] O relógio mostra 2 horas, 58 minutos e 40 segundos. Quantos segundos faltam para 2 horas e 59 minutos?
 
@@ -1194,7 +1194,7 @@
 
 [warm, playful voice] Separe os pares de dados pela soma.
 
-[gentle, encouraging voice] Escreva os jeitos de formar cada soma.
+[gentle, encouraging voice] Para dar 7, comece com 1 e 6. Que outros pares dão 7? E para dar 12?
 
 [gentle, encouraging voice] Sai com 6 e 6.
 
@@ -1242,11 +1242,11 @@
 
 [cheerful, celebrating voice] Isso! Caio tem o gato, Ana o cachorro, Duda o passarinho e Beto o peixe.
 
-[warm, playful voice] Junte as 21 estrelas em pares.
+[warm, playful voice] Complete o quadro. Em cada linha e em cada coluna, cada figura aparece uma vez só.
 
-[gentle, encouraging voice] Seis já formam 3 pares sozinhas.
+[gentle, encouraging voice] Procure uma casa em que só uma figura cabe.
 
-[cheerful, celebrating voice] Isso! As 6 novas formam pares entre elas, e a sozinha continua: ímpar mais par dá ímpar.
+[cheerful, celebrating voice] Isso! Cada casa que você fechou abriu a próxima. Nada se repete.
 
 [warm, playful voice] Quatro times jogam um campeonato. Cada time joga uma vez com cada um dos outros. Quantos jogos há?
 
@@ -1260,7 +1260,7 @@
 
 [gentle, encouraging voice] Quatro são os times.
 
-[gentle, encouraging voice] Escreva os jogos: A com B, A com C, A com D…
+[gentle, encouraging voice] Conte assim: A joga com B, C e D. B ainda joga com C e D. C ainda joga com D.
 
 [gentle, encouraging voice] Contou cada jogo duas vezes.
 

@@ -1,4 +1,4 @@
-"""Registro do terceiro momento do Faça você nas aulas 3, 10 e 11 (24/12/2026).
+"""Registro do terceiro momento do Faça você nas aulas 1, 3, 5, 7, 8, 9, 10, 11 e 12 (24/12/2026).
 
 Idempotente, na raiz do repositório:
 
@@ -6,14 +6,16 @@ Idempotente, na raiz do repositório:
 
 Completa as habilidades EF02CO03 (cada máquina, os seus comandos), EF03CO08 (diferentes formatos
 digitais) e EF03CO07 (diferentes navegadores e buscas), que estavam só em parte, e diz na aula 12 o
-que pode acontecer com o que se compartilha (EF03CO09):
+que pode acontecer com o que se compartilha (EF03CO09). As aulas 1, 5, 7, 8, 9 e 12 completam o que a
+explicação oficial da BNCC Computação pede em EF02CO01, EF03CO01, EF02CO04 e 05, EF03CO06, EF03CO05 e
+EF02CO06:
 
-- põe (ou regrava) o terceiro momento nos manifestos das aulas 3, 10 e 11;
-- nas aulas 10 e 11, põe também o terceiro vídeo planejado, com a seção dele, e o lugar do clipe no
+- põe (ou regrava) o terceiro momento nos manifestos dessas aulas;
+- fora a aula 3, põe também o terceiro vídeo planejado, com a seção dele, e o lugar do clipe no
   roteiro (a fala vem do dados.py);
 - na aula 3, o momento não tem clipe novo (a fala do vídeo 1 já ensina a ideia): a seção do roteiro
   sai daqui;
-- atualiza o objetivo das três aulas no manifesto, no roteiro e no modulos.md.
+- atualiza o objetivo dessas aulas no manifesto, no roteiro e no modulos.md.
 
 Rode o atividade_20261222.py antes e o gerar.py --escrever depois.
 """
@@ -34,11 +36,77 @@ OBJETIVO = {
         'Contar repetições de um par, prever o desenho produzido e dar a cada máquina o comando que ela conhece.'),
     10: ('Combinar figura e texto, salvar com um nome e recuperar a versão editada.',
          'Combinar figura e texto, salvar com um nome, recuperar a versão editada e contar a mesma mensagem em texto, som e animação.'),
-    11: ('Escolher termos de busca e comparar resultados e sugestões com uma fonte combinada.',
-         'Escolher termos de busca, pesquisar em dois navegadores e comparar sites e sugestões com uma fonte combinada.'),
+    11: ('Escolher termos de busca e comparar resultados e sugestões com um livro de quem estuda o assunto.',
+         'Escolher termos de busca, pesquisar em dois navegadores e comparar sites e sugestões com um livro de quem estuda o assunto.'),
+    1: ('Escolher quais pistas precisam aparecer em um mapa.',
+        'Escolher quais pistas precisam aparecer em um mapa e juntar objetos pelo que têm de igual.'),
+    5: ('Conferir uma frase e sua negação em uma cena concreta.',
+        'Conferir uma frase, a mesma frase com não e a frase que começa com não é verdade que.'),
+    7: ('Distinguir uma peça que se pode tocar de um programa que dá uma função ao aparelho.',
+        'Distinguir o aparelho (hardware) do programa (software) e escolher o aparelho pelo uso.'),
+    8: ('Relacionar a entrada de uma ação à saída produzida pelo aparelho.',
+        'Relacionar a entrada de uma ação à saída produzida pelo aparelho e dizer quais peças do computador são de entrada e quais são de saída.'),
+    9: ('Escolher uma forma de registrar uma observação e interpretar um número com sua legenda.',
+        'Escolher uma forma de registrar uma observação e interpretar um número com sua legenda e reconhecer que a imagem é feita de pixels e a data tem uma ordem.'),
+    12: ('Pedir permissão, respeitar a recusa e buscar um adulto diante de um pedido de dado pessoal.',
+        'Pedir permissão, respeitar a recusa e buscar um adulto diante de um pedido de dado pessoal e sair da conta ao terminar de usar um aparelho.'),
 }
 
 MOMENTO = {
+    1: dict(
+        prompt='Olhe os três veículos. O que eles têm de igual?',
+        depois='Agora a regra é: voa. Quem entra no grupo?',
+        hints=['Olhe embaixo dos três veículos.', 'Leia o cartão da regra: ela mudou.'],
+        cena='grupos', planos=[[1, 0]],
+        ajuste='Carro, ônibus e caminhão andam na rua. Olhe embaixo deles.',
+        tente='O barco anda na água. Quem anda pelo ar?',
+        explanation='Primeiro, o grupo era de quem tem roda. A regra mudou para quem voa, e o avião entrou.',
+    ),
+    5: dict(
+        prompt='A torre amarela é mais alta que a azul. Verdadeiro ou falso?',
+        depois='Não é verdade que a torre amarela é mais alta que a azul. E agora?',
+        hints=['Conte os blocos de cada torre.', 'Confira o resto da frase e depois troque a resposta.'],
+        cena='torres', planos=[[1, 0]],
+        ajuste='Conte de novo: a amarela tem 3 blocos, e a azul tem 5.',
+        tente='A amarela não é mais alta. A frase diz isso mesmo. Então ela é verdadeira ou falsa?',
+        explanation='A torre azul é a mais alta. A frase era falsa e, com não é verdade que, ficou verdadeira.',
+    ),
+    7: dict(
+        prompt='A turma vai tirar fotos na horta. Qual aparelho vai junto?',
+        depois='Agora estamos no mercado. Qual máquina lê o preço do pacote?',
+        hints=['Qual deles dá para carregar com uma mão?', 'Procure a máquina que olha as listrinhas do pacote.'],
+        cena='aparelhos', planos=[[0, 1]],
+        ajuste='Esse computador é grande e fica na mesa. Qual aparelho dá para carregar?',
+        tente='A televisão mostra programas. Qual máquina lê as listrinhas?',
+        explanation='O tablet é leve e tem câmera. No mercado, o leitor do caixa mostra o preço.',
+    ),
+    8: dict(
+        prompt='Mande o movimento da mão para o computador. Qual é a peça de entrada?',
+        depois='O desenho ficou pronto. Qual peça de saída põe o desenho numa folha?',
+        hints=['Qual peça você segura e arrasta na mesa?', 'Qual peça solta uma folha com tinta?'],
+        cena='computador', planos=[[1, 1]],
+        ajuste='A caixa de som traz a resposta: é saída. Qual peça vai com a sua mão?',
+        tente='O teclado manda letras: é entrada. Qual peça solta a folha pronta?',
+        explanation='O mouse é entrada: ele manda o movimento. A impressora é saída: ela traz o desenho.',
+    ),
+    9: dict(
+        prompt='Falta um pixel no coração. Qual é a cor dele?',
+        depois='A feira é no dia 5 do mês 8. Como a data fica guardada?',
+        hints=['Olhe a cor dos quadradinhos vizinhos.', 'Primeiro vem o dia, e depois vem o mês.'],
+        cena='formas', planos=[[1, 0]],
+        ajuste='Com um pixel azul, o coração fica com uma mancha. Que cor têm os vizinhos?',
+        tente='Nessa ordem, a feira é no dia 8 do mês 5. O dia vem primeiro.',
+        explanation='O desenho guarda uma cor em cada pixel. A data guarda dia, mês e ano, nessa ordem.',
+    ),
+    12: dict(
+        prompt='Você terminou de usar o tablet da turma. O que fazer antes de devolver?',
+        depois='O jogo pede um nome. Qual apelido não conta quem você é?',
+        hints=['A conta continua aberta quando a janela fecha?', 'Qual nome não diz a sua família nem a sua escola?'],
+        cena='sair', planos=[[1, 1]],
+        ajuste='A janela fechou, mas a conta ainda está aberta. O que falta?',
+        tente='Esse nome conta quem você é e onde estuda. Procure um apelido.',
+        explanation='A conta ficou fechada, e o apelido não conta quem você é. Seus desenhos continuam guardados.',
+    ),
     3: dict(
         titulo='Cada máquina, um comando',
         historia='A prensa só sabe carimbar, e o robô anda com setas. Cada máquina entende os seus próprios comandos. '

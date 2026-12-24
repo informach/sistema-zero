@@ -116,7 +116,7 @@
           },
           {
             "key": "questao-10",
-            "statement": "Questão 10: Caminhos que evitam um ponto.",
+            "statement": "Questão 10: Cada um com cada um.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -156,7 +156,7 @@
           },
           {
             "key": "questao-15",
-            "statement": "Questão 15: Horas que atravessam o relógio.",
+            "statement": "Questão 15: A hora em que começou.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -892,30 +892,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Da casa até a escola, andando só para a direita ou para cima, quantos caminhos não passam pela esquina fechada?",
+                    "prompt": "Cinco amigos se encontraram. Cada um deu um aperto de mão em cada um dos outros, uma vez só. Quantos apertos de mão foram?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "a",
-                          "label": "10"
-                        },
-                        {
-                          "id": "b",
-                          "label": "6"
-                        },
-                        {
-                          "id": "c",
-                          "label": "4"
-                        },
-                        {
-                          "id": "d",
                           "label": "5"
                         },
                         {
+                          "id": "b",
+                          "label": "20"
+                        },
+                        {
+                          "id": "c",
+                          "label": "10"
+                        },
+                        {
+                          "id": "d",
+                          "label": "8"
+                        },
+                        {
                           "id": "e",
-                          "label": "3"
+                          "label": "4"
                         },
                         {
                           "id": "blank",
@@ -927,28 +927,28 @@
                       "answerId": "c",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "a": "Contou também os caminhos que passam pela esquina fechada.",
-                        "b": "6 são os que passam pela esquina fechada.",
-                        "d": "Contou um a mais. Conte pelas esquinas.",
-                        "e": "Faltou um. Conte pelas esquinas."
+                        "a": "Cinco são os amigos. Conte os pares que se cumprimentam.",
+                        "b": "Contou cada aperto duas vezes: Ana com Beto é o mesmo que Beto com Ana.",
+                        "d": "Faltaram pares. Conte uma criança de cada vez.",
+                        "e": "4 são só os apertos da Ana."
                       },
-                      "explanation": "Conte pelas esquinas: cada uma soma a de baixo com a da esquerda, e a fechada fica com 0. A escola fica com 4."
+                      "explanation": "Ana aperta 4 mãos. Beto ainda aperta 3, Caio 2 e Duda 1. São 4 + 3 + 2 + 1 = 10."
                     },
                     "figure": {
                       "kind": "explorador",
-                      "title": "A malha das ruas",
-                      "description": "Uma malha de ruas com 3 quadras para a direita e 2 para cima. A casa fica embaixo, à esquerda, e a escola em cima, à direita. A esquina uma quadra à direita e uma para cima da casa está fechada.",
-                      "desenho": "caminhos",
+                      "title": "Os cinco amigos",
+                      "description": "Cinco crianças em fila: Ana, Beto, Caio, Duda e Eva.",
+                      "desenho": "ano-baloes",
                       "valores": {
-                        "colunas": 3,
-                        "linhas": 2,
-                        "bloqueio": [1, 1]
+                        "nomes": [],
+                        "falas": [],
+                        "calados": ["Ana", "Beto", "Caio", "Duda", "Eva"]
                       }
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "explorador-aula-10",
+                  "skillKey": "explorador-aula-07",
                   "problemFamilyKey": "simulado-explorador:mirim-1-fase-2",
                   "purpose": "assessment",
                   "domain": "common",
@@ -1254,30 +1254,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A aula de natação começa às 9h45 e dura 40 minutos. A que horas ela termina?",
+                    "prompt": "O filme durou 50 minutos e acabou na hora do relógio, de tarde. A que horas ele começou?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "a",
-                          "label": "9h85"
+                          "label": "5:00"
                         },
                         {
                           "id": "b",
-                          "label": "10h45"
+                          "label": "3:50"
                         },
                         {
                           "id": "c",
-                          "label": "10h25"
+                          "label": "3:20"
                         },
                         {
                           "id": "d",
-                          "label": "9h25"
+                          "label": "3:10"
                         },
                         {
                           "id": "e",
-                          "label": "10h15"
+                          "label": "3:40"
                         },
                         {
                           "id": "blank",
@@ -1289,28 +1289,27 @@
                       "answerId": "c",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "a": "Somou os minutos sem virar a hora: 60 minutos são 1 hora.",
-                        "b": "Somou 1 hora inteira. São só 40 minutos.",
-                        "d": "Passou das 10 e esqueceu de mudar a hora.",
-                        "e": "Das 9h45 às 10h são 15 minutos. Ainda faltam 25."
+                        "a": "Andou 50 minutos para a frente. O começo vem antes.",
+                        "b": "De 3:50 até 4:10 são só 20 minutos.",
+                        "d": "De 3:10 até 4:10 é uma hora inteira.",
+                        "e": "De 3:40 até 4:10 são só 30 minutos."
                       },
-                      "explanation": "Das 9h45 até as 10h são 15 minutos. Dos 40, ainda faltam 25: termina às 10h25."
+                      "explanation": "O relógio marca 4:10. Volte 10 minutos: 4:00. Faltam voltar 40: 3:20."
                     },
                     "figure": {
                       "kind": "explorador",
-                      "title": "O relógio",
-                      "description": "Um relógio de ponteiros marcando 9h45, com a legenda \"começa às 9h45\". Ao lado, \"dura 40 minutos\" e a pergunta: termina quando?",
-                      "desenho": "relogio-duracao",
+                      "title": "A hora em que o filme acabou",
+                      "description": "Um relógio de ponteiros. O ponteiro pequeno passou um pouco do 4. O ponteiro grande está no 2.",
+                      "desenho": "ano-relogio",
                       "valores": {
-                        "hora": 9,
-                        "minuto": 45,
-                        "dura": 40
+                        "h": 4,
+                        "m": 10
                       }
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "explorador-aula-17",
+                  "skillKey": "explorador-aula-28",
                   "problemFamilyKey": "simulado-explorador:mirim-1-fase-2",
                   "purpose": "assessment",
                   "domain": "common",
@@ -1362,16 +1361,16 @@
             "explorador-aula-02",
             "explorador-aula-04",
             "explorador-aula-05",
+            "explorador-aula-07",
             "explorador-aula-08",
             "explorador-aula-09",
-            "explorador-aula-10",
             "explorador-aula-11",
             "explorador-aula-12",
             "explorador-aula-14",
-            "explorador-aula-17",
             "explorador-aula-18",
             "explorador-aula-24",
             "explorador-aula-26",
+            "explorador-aula-28",
             "explorador-aula-29",
             "explorador-aula-32"
           ],

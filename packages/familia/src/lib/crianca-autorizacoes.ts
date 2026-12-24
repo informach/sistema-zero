@@ -100,7 +100,7 @@ export function paraQueServe(purpose: ConsentPurpose, name: string): string {
     case 'social_publication':
       return `${name} pede para mostrar um jogo no Mural, e você aprova cada pedido.`
     case 'voice_messages':
-      return `${name} pode gravar a pergunta em vez de escrever.`
+      return `${name} pode ditar dúvidas e recados para a equipe, inclusive ao enviar projetos. A gravação vira texto para conferir antes de enviar.`
     case 'conversational_ai':
       return `${name} conversa com o Zappy no Estúdio e no Pensa. As falas prontas das aulas não dependem desta autorização.`
     case 'live_microphone':

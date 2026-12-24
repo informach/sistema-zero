@@ -1,6 +1,6 @@
 # Aula 1 · O mapa do clube
 
-Objetivo observável: Escolher quais pistas precisam aparecer em um mapa. · BNCC: EF02CO01 · Faça você: Como no vídeo: guardar no bilhete só as pistas que ajudam a chegar à barraca. A novidade é mudar o destino para a flor.
+Objetivo observável: Escolher quais pistas precisam aparecer em um mapa e juntar objetos pelo que têm de igual. · BNCC: EF02CO01 · Faça você: Como no vídeo: guardar no bilhete só as pistas que ajudam a chegar à barraca. A novidade é mudar o destino para a flor. No fim, juntar os veículos pelo que têm de igual e mudar a regra do grupo.
 
 Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-1.md). Voz da professora: [aulas-explorador.elevenlabs.txt](../vozes/aulas-explorador.elevenlabs.txt). Acervo e poses: [README](README.md).
 
@@ -35,7 +35,7 @@ Duração estimada: 91 s (pela fala) · Elenco: Helena, Zappy, Dedé criança ·
 
 ## Clipe computacao-explorador-a01-p02 · Um novo destino
 
-Duração estimada: 57 s (pela fala) · Elenco: Helena, Debinha criança · Cenário: `planta-do-clube`
+Duração estimada: 52 s (pela fala) · Elenco: Helena, Debinha criança · Cenário: `planta-do-clube`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -49,10 +49,31 @@ Duração estimada: 57 s (pela fala) · Elenco: Helena, Debinha criança · Cen�
 | 8 | “A estante!” | detalhe | A estante sai do bilhete e o lugar dela fica vazio. | Helena `apontar-d` | corredor no bilhete | conferir |
 | 9 | “qual parte do clube precisa entrar no bilhete?” | comparação | Um bilhete novo com um espaço vazio pulsando, ao lado da planta. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | planta | pôr a pista nova |
 | 10 | “A pia!” | comparação | A pia entra no lugar vazio; o corredor continua no bilhete, e o caminho acende na planta. | Helena `apresentar`; Debinha `comemorar` | planta | conferir |
-| 11 | “Agora é a sua vez!” | médio da professora | Helena volta ao primeiro plano; ao fundo, a praça da feira com a ponte, a barraca e a flor, sem nenhum bilhete montado. | Helena `apresentar` | praça | passar a vez |
 
 **Voz da Debinha:** “Agora eu quero levar o meu copo até a pia!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
-**Termina em:** a praça da feira ao fundo, com a ponte, a barraca e a flor, e nenhum bilhete montado; Helena passa a vez.
+**Termina em:** o bilhete novo com o corredor e a pia, ao lado da planta; a Debinha sorri para a câmera.
 
 **Acervo usado:** `helena`, `debinha-crianca`; cenário `planta-do-clube`; objetos `planta-do-clube`, `corredor`, `estante-de-livros`, `pia`, `copo`, `bilhete`, `seta-tracejada`, `panorama-da-praca`.
+
+## Clipe computacao-explorador-a01-p03 · Um grupo, uma regra
+
+Duração estimada: 55 s (pela fala) · Elenco: Helena, Debinha criança · Cenário: `praca-da-feira`
+
+| # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | “a gente escolhe o que importa.” | médio da professora | O bilhete da corrida até a pia, pequeno, ao lado da Helena. | Helena `apresentar` | fundo | retomar a parte 2 |
+| 2 | “Olha os brinquedos da barraca:” | conjunto | Na barraca, quatro brinquedos entram um por vez, quando são nomeados: carrinho vermelho, barco, bicicleta azul e pipa. | Helena `apresentar` | barraca | situar |
+| 3 | “A Debinha quer juntar numa caixa” | próximo | A Debinha põe uma caixa vazia na mesa, com um cartão de uma roda na frente. | Debinha `apresentar` | brinquedos | dar a regra |
+| 4 | “Mostre nos dedos.” | conjunto | Os quatro brinquedos e a caixa vazia, tudo parado. **Pausa de 4 s.** | Helena `escuta`, boca em repouso; Debinha `pensar`, junto com a criança, de mãos fechadas até a resposta | tudo | agrupar |
+| 5 | “Dois: o carrinho e a bicicleta!” | detalhe | O carrinho e a bicicleta vão para a caixa; as rodas ganham um contorno. | Debinha `comemorar` | barco e pipa | conferir |
+| 6 | “a cor não importa.” | detalhe | Os dois brinquedos ficam cinza por um instante; só as rodas continuam coloridas. | Helena `apresentar` | caixa | separar o essencial |
+| 7 | “na caixa, só o que voa!” | próximo | Os brinquedos voltam para a mesa, e o cartão da roda dá lugar a um cartão de asas. | Debinha `apresentar` | mesa | mudar a regra |
+| 8 | “Quem entra desta vez?” | conjunto | A caixa vazia com o cartão de asas e os quatro brinquedos, tudo parado. **Pausa de 3 s.** | Helena `escuta`, boca em repouso | tudo | agrupar de novo |
+| 9 | “A pipa!” | detalhe | A pipa voa até a caixa. | Helena `apresentar`; Debinha `comemorar` | outros brinquedos | conferir |
+| 10 | “A regra mudou, e o grupo mudou junto.” | comparação | A caixa da roda e a caixa das asas, lado a lado. | Helena `apresentar` | as duas caixas | guardar a ideia |
+| 11 | “Agora é a sua vez!” | médio da professora | Helena volta ao primeiro plano; ao fundo, a praça da feira com a ponte, a barraca e a flor, sem nenhum bilhete montado. | Helena `apresentar` | praça | passar a vez |
+
+**Termina em:** a praça da feira ao fundo, com a ponte, a barraca e a flor, e nenhum bilhete montado; Helena passa a vez.
+
+**Acervo usado:** `helena`, `debinha-crianca`; cenário `praca-da-feira`; objetos `barraca`, `caixa-de-brinquedos`, `carrinho`, `bicicleta`, `barco-de-brinquedo`, `pipa`, `cartao-roda`, `cartao-voa`.

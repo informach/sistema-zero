@@ -1,12 +1,12 @@
-import { rodadaDoAno } from './ano-rodadas'
-import type { AulasFaiscaDoGrupo } from './aulas-tipos'
+import { rodadaDoAno, textos } from './ano-rodadas'
+import { type AulasExploradorDoGrupo, DESAFIO } from './aulas-tipos'
 
 /**
- * Os dois momentos de cada aula do grupo 2 do curso do Explorador (arquivo do agente deste grupo),
+ * Os momentos de cada aula do grupo 2 do curso do Explorador (arquivo do agente deste grupo),
  * com as falas, os números e os porquês dos protótipos do canvas de 17/12/2026: `E05-Regua`,
  * `E06-Direita`, `E07-Tabela`, `E08-Grafico` e `E09-Balanca`.
  */
-export const X2_AULAS: AulasFaiscaDoGrupo = {
+export const X2_AULAS: AulasExploradorDoGrupo = {
   // E05 · A fita na régua (aula 5, “O que uma medida realmente conta”)
   5: [
     {
@@ -192,6 +192,40 @@ export const X2_AULAS: AulasFaiscaDoGrupo = {
         ],
         explanation: 'Isso! 16 pares na tabela, menos o proibido: 15.',
       },
+    },
+    // Pergunta clássica do Canguru: que somas dão certo com o que se tem.
+    {
+      nome: DESAFIO,
+      prompt: 'Você tem uma nota de 2, uma de 5 e uma de 10. Que preços dá para pagar sem troco?',
+      hints: [
+        'Junte as notas duas a duas: 2 e 5, 2 e 10, 5 e 10.',
+        'Cada nota só pode ser usada uma vez.',
+      ],
+      rever: 'No vídeo: eu escolho um sabor e testo cada cobertura. Só depois troco o sabor.',
+      ...rodadaDoAno(
+        {
+          tipo: 'separar',
+          itens: textos('7 reais', '9 reais', '12 reais', '13 reais', '15 reais'),
+          destinos: textos('dá para pagar', 'não dá'),
+        },
+        'Isso! De duas em duas dão 7, 12 e 15. As três juntas dão 17.',
+        {
+          certo: [0, 1, 0, 1, 0],
+          porItem: [
+            'Junte a nota de 2 com a de 5.',
+            'Teste as notas de duas em duas. Alguma dupla dá 9?',
+            'Junte a nota de 2 com a de 10.',
+            'Teste as notas de duas em duas. Alguma dupla dá 13?',
+            'Junte a nota de 5 com a de 10.',
+          ],
+          depois: 'E com as três notas juntas, quanto dá para pagar?',
+          cartas: [
+            ['15 reais', 'Essas são só as notas de 5 e de 10.'],
+            ['17 reais', ''],
+            ['20 reais', 'Some de novo: 10 mais 5, mais 2.'],
+          ],
+        },
+      ),
     },
   ],
   // E08 · A tabela e o gráfico (aula 8, “Ler dados antes de calcular”)

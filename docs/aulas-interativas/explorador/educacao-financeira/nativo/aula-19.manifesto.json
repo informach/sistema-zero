@@ -40,7 +40,7 @@
                   "cena": 37,
                   "depois": "Uma mensagem pede a senha de Debinha para dar desconto. O que fazer?",
                   "leituras": [
-                    "Mesmo produto em duas lojas. Os valores são de brincadeira, em reais. Qual loja tem o menor custo completo? A ou B.",
+                    "Mesmo produto em duas lojas. Os valores são de brincadeira, em reais. Com tudo junto, qual loja custa menos? A ou B.",
                     "Parar e chamar um adulto de confiança ou Enviar a senha."
                   ],
                   "figura": "shop",
@@ -49,12 +49,12 @@
                     "tipo": "quadro",
                     "colunas": ["Preço", "Frete", "Total"],
                     "linhas": [["Loja A", "40", "+ 15", "55"], ["Loja B", "50", "+ 0", "50"]],
-                    "pergunta": "Qual loja tem o menor custo completo?",
+                    "pergunta": "Com tudo junto, qual loja custa menos?",
                     "opcoes": ["A", "B"],
                     "narracao": [
                       "Mesmo produto em duas lojas. Os valores são de brincadeira, em reais. Preço. Loja A, 40. Loja B, 50.",
                       "Frete. Loja A, mais 15. Loja B, mais 0.",
-                      "Total. Loja A, 55. Loja B, 50. Qual loja tem o menor custo completo? A ou B."
+                      "Total. Loja A, 55. Loja B, 50. Com tudo junto, qual loja custa menos? A ou B."
                     ]
                   },
                   "respostas": ["Parar e chamar um adulto de confiança", "Enviar a senha"]

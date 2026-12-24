@@ -74,7 +74,7 @@ O nome que acha a criação vem da garrafinha com etiqueta na caixa de achados e
 
 ### Aula 11 · Detetives da pesquisa (EF03CO07, EF02CO05)
 
-A pesquisa é sempre acompanhada ("Na pesquisa, um adulto fica junto e combina com você onde procurar.") e a busca por uma palavra só traz de tudo, até um bolo em forma de tartaruga; a criança explica por que o bolo não ajuda e diz em voz alta as palavras que juntaria. O vídeo 2 trata a inteligência artificial como o Guia pede (uma sugestão do computador pode não servir): o programa de palpites diz que o pinguim voa, a criança faz o joinha, e o livro de animais, achado pelo índice, explica que o pinguim tem asas, mas não voa. O coelho fica para a atividade. Título do vídeo 1: As palavras da busca.
+A pesquisa acontece num lugar já preparado e a busca por uma palavra só traz de tudo, até um bolo em forma de tartaruga; a criança explica por que o bolo não ajuda e diz em voz alta as palavras que juntaria. O vídeo 2 trata a inteligência artificial como o Guia pede (uma sugestão do computador pode não servir): o programa de palpites diz que o pinguim voa, a criança faz o joinha, e o livro de animais, achado pelo índice, explica que o pinguim tem asas, mas não voa. O coelho fica para a atividade. Título do vídeo 1: As palavras da busca.
 
 ### Aula 12 · O mural é de todos (EF02CO06, EF03CO09)
 
@@ -126,3 +126,18 @@ Leitura das 6 habilidades EF02CO e das 9 EF03CO no texto oficial (anexo do Parec
 - **Voz.** Nenhuma foi gerada. Precisam de gravação a10-p02, a10-p03, a11-p02, a11-p03, a12-p01 e a12-p02.
 - **Biblioteca.** As 15 habilidades já apareciam nos três níveis. A Busca no acervo, do avançado, agora chama as duas ferramentas de dois navegadores, na tela e no texto.
 - **Conferido na tela.** Os terceiros momentos das aulas 3, 10 e 11 em 1024, 768 e 390 px, jogados até o fim.
+
+## Segunda leitura com a BNCC Computação (24/12/2026)
+
+As quinze habilidades foram relidas com a explicação e os exemplos do anexo oficial, e não só com o enunciado. Seis estavam rasas. Cada uma ganhou um clipe e um momento na atividade (o curso passou de 26 para 32 clipes), com as falas no `dados.py` e os momentos no `atividade_20261224.py`:
+
+- **EF02CO01, aula 1.** Havia o mapa, mas não o agrupamento por característica. A Debinha junta o que tem roda e depois o que voa: a regra muda, e o grupo muda.
+- **EF03CO01, aula 5.** Havia só o "não" no meio da frase. Entrou "não é verdade que", em duas partes: conferir o resto e trocar.
+- **EF02CO04 e EF02CO05, aula 7.** Os nomes hardware e software entraram no primeiro clipe. O terceiro compara aparelhos pelo tamanho, pelas peças e pelo lugar de uso, inclusive o computador escondido no caixa do mercado.
+- **EF03CO06, aula 8.** O elevador e o micro-ondas explicam a ideia; faltavam as peças do computador. Agora a criança separa entradas (teclado, mouse, microfone) de saídas (tela, caixa de som, impressora).
+- **EF03CO05, aula 9.** Faltava mostrar que o dado tem estrutura: a imagem feita de pixels e a data na ordem dia, mês e ano.
+- **EF02CO06, aula 12.** Entraram sair da conta no aparelho que é de todos e usar apelido no jogo.
+
+**A criança faz sozinha.** Na aula 11 saiu "um adulto fica junto" e, da atividade, o convite para abrir dois navegadores com um adulto. A pesquisa inteira acontece na página. Continua o combinado de proteção da aula 12 (parar, não responder e contar a um adulto de confiança): ele é o conteúdo da aula, e não uma ajuda para concluir a tarefa.
+
+**Simulado.** Passou de 9 para 15 questões, uma por habilidade, com frases mais curtas.

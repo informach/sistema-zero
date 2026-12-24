@@ -1,6 +1,6 @@
 # Aula 16 · Quem devolve e quem protege
 
-**Objetivo observável:** Reconhecer a debênture como empréstimo para uma empresa e conferir na regra o que o FGC protege. · **BNCC:** EF02MA20, EF03MA27, EF15LP03 · **Faça você:** Como no vídeo: separar o empréstimo do pedacinho da empresa. A novidade é incluir o CDB e dizer quem devolve a debênture. Agora outro caso: separar os cartões com e sem o escudo do FGC e decidir se estar na mesma vitrine basta.
+**Objetivo observável:** Reconhecer a debênture como empréstimo para uma empresa e conferir na regra o que o FGC protege. · **BNCC:** EF02MA20, EF03MA27, EF15LP03 · **Faça você:** Como no vídeo: separar o empréstimo do pedacinho da empresa. A novidade é incluir o CDB e dizer quem devolve a debênture. Agora outro caso: separar os cartões com e sem o escudo do FGC e decidir se estar na mesma vitrine basta. No desafio: dizer qual escudo cuida de cada lugar, FGC, FGCoop ou nenhum.
 
 A fala vem de `roteiros/curso.json` e não é reescrita aqui. Cada âncora é um trecho exato da fala; o tempo vem do áudio gerado. Texto na cena só em números, letras de loja e rótulos curtos (no mínimo 56 px, até seis palavras); a fala explica.
 
@@ -28,7 +28,7 @@ Duração estimada: 58 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debin
 **Acervo usado:** elenco `helena`, `debinha-crianca`; cenário `cartoes-setas`; objetos `cartao-emprestimo`, `cartao-pedacinho`, `maquina-fabrica`, `fabrica-bicicletas`, `seta-emprestimo`, `seta-volta`, `seta-valor`, `meme-pizza`, `ficha`, `figurante-avo`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-explorador-fundamentos-a16-p02 · FGC: um escudo com regras
-Duração estimada: 67 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debinha criança · Cenário: vitrine de um banco da Vila
+Duração estimada: 60 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debinha criança · Cenário: vitrine de um banco da Vila
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -39,12 +39,31 @@ Duração estimada: 67 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debin
 | 5 | “esse escudo não protege tudo” | próximo | O escudo encolhe até o tamanho das fichas guardadas. | Helena `pensar`, expressão `atencao` | fichas | limite |
 | 6 | “É como o capacete da bicicleta” | conjunto | Debinha de bicicleta, com capacete. | Debinha `apontar-e` para o capacete, expressão `satisfeita` | calçada | analogia |
 | 7 | “põe também a joelheira” | conjunto | Debinha põe a joelheira e sai pedalando. | Debinha `comemorar` | capacete | consequência |
-| 8 | “E a cooperativa de crédito?” | conjunto | Uma casa da Vila com o nome cooperativa; as pessoas que guardam dinheiro lá, figurantes, dão as mãos em volta dela. | Helena `apresentar`, expressão `curiosa` | rua | outro lugar de guardar |
-| 9 | “Ela tem outro escudo, só das cooperativas” | comparação | Dois escudos lado a lado, de formas diferentes: um com a sigla FGC, sobre o banco, e outro sobre a cooperativa. | Helena `apontar-d`, expressão `atencao` | prédios | distinguir as proteções |
-| 10 | “Agora é a sua vez!” | conjunto | A vitrine do banco com três cartões virados, o escudo do FGC em cima e dois espaços vazios embaixo, um com o escudo e outro sem. | Helena `apresentar`, expressão `satisfeita`, olhando para a câmera | tudo | passar a vez |
+| 8 | “isto está na regra do FGC?” | comparação | O escudo do FGC em cima, com a regra desenhada, e quatro cartões embaixo: poupança, CDB, debênture e ação. | Helena `apresentar`, expressão `atencao` | escudo | a pergunta certa |
+| 9 | “A poupança e o CDB estão” | comparação | Os cartões da poupança e do CDB entram embaixo do escudo; o da debênture e o da ação ficam ao lado, fora dele. | Helena `apontar-d`, expressão `satisfeita` | escudo | dentro e fora |
 
 **Pausas de participação:** 1, somando 3 s. Nelas ninguém fala e nada se revela antes do fim; Helena fica em escuta, com a boca em repouso.
 
-**Último quadro:** Vitrine com três cartões virados, o escudo acima e dois espaços vazios.
+**Último quadro:** O escudo do FGC sobre a poupança e o CDB, com a debênture e a ação do lado de fora.
 
-**Acervo usado:** elenco `helena`, `debinha-crianca`; cenário `vitrine-banco`; objetos `cartao-emprestimo`, `predio-banco`, `seta-volta`, `ficha`, `escudo`, `capacete`, `joelheira`, `bicicleta`, `casa-cooperativa`, `cartao-vitrine`. O que ainda falta desenhar está no [README](README.md).
+**Acervo usado:** elenco `helena`, `debinha-crianca`; cenário `vitrine-banco`; objetos `cartao-emprestimo`, `predio-banco`, `seta-volta`, `ficha`, `escudo`, `capacete`, `joelheira`, `bicicleta`, `cartao-vitrine`. O que ainda falta desenhar está no [README](README.md).
+
+## Clipe olitef-explorador-fundamentos-a16-p03 · O escudo das cooperativas
+Duração estimada: 55 s (pela fala, com 3 s de pausas) · Elenco: Helena, Dedé criança · Cenário: vitrine de um banco da Vila
+
+| # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | “A avó de Dedé guarda o dinheiro num lugar que parece um banco” | conjunto | Uma casa da Vila com o nome cooperativa de crédito; a avó, figurante, entra com fichas, e Dedé vai junto. Helena entra pela esquerda. | Helena `apresentar`, expressão `satisfeita`; Dedé `curiosa` | rua | situar |
+| 2 | “É como um clube” | conjunto | As pessoas que guardam dinheiro lá, figurantes, dão as mãos em volta da casa. | Helena `apontar-d`, expressão `descoberta` | casa | analogia |
+| 3 | “E se a cooperativa fechar e não conseguir devolver?” | médio | A casa com a porta fechada; a seta de volta se apaga. | Helena `pensar`, expressão `duvida` | casa | o problema |
+| 4 | “que se chama FGCoop” | próximo | Um escudo de outra forma e outra cor desce sobre a casa, com o nome FGCoop. | Helena `apontar-d`, expressão `atencao` | casa | nomear |
+| 5 | “O FGC cuida dos bancos” | comparação | Os dois escudos lado a lado: o do FGC sobre o banco e o do FGCoop sobre a cooperativa. | Helena `apontar-e`, expressão `atencao` | prédios | comparar |
+| 6 | “Ele lembra o começo de qual palavra?” | próximo | O nome FGCoop grande, com as quatro últimas letras acesas. **Pausa de 3 s.** | Helena `escuta`, expressão `curiosa`; Dedé `pensar` | tudo | participação: achar a pista do nome |
+| 7 | “Cooperativa!” | próximo | As quatro letras acesas viram o começo da palavra cooperativa. | Helena `apresentar`, expressão `satisfeita`; Dedé `comemorar` | escudo | conferir |
+| 8 | “Agora é a sua vez!” | comparação | Os dois escudos em cima, sem prédio embaixo, e três cartões virados. | Helena `apresentar`, expressão `satisfeita`, olhando para a câmera | tudo | passar a vez |
+
+**Pausas de participação:** 1, somando 3 s. Nelas ninguém fala e nada se revela antes do fim; Helena fica em escuta, com a boca em repouso.
+
+**Último quadro:** Os dois escudos sem prédio embaixo e três cartões virados.
+
+**Acervo usado:** elenco `helena`, `dede-crianca`; cenário `vitrine-banco`; objetos `casa-cooperativa`, `predio-banco`, `escudo`, `escudo-cooperativa`, `ficha`, `figurante-avo`, `cartao-vitrine`. O que ainda falta desenhar está no [README](README.md).

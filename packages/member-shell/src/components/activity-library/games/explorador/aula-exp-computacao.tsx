@@ -6,11 +6,15 @@ import {
   Bird,
   BookOpen,
   Bot,
+  Bus,
   CakeSlice,
   Calculator,
+  CalendarDays,
   Camera,
+  Car,
   Carrot,
   Check,
+  CircleDot,
   CircleHelp,
   Clapperboard,
   Cloud,
@@ -24,28 +28,35 @@ import {
   KeyRound,
   Leaf,
   LockKeyhole,
+  LogOut,
   type LucideIcon,
   MapPin,
   Mic,
   Monitor,
   Mountain,
+  Mouse,
   Paintbrush,
   Palette,
   Pause,
   Image as Picture,
+  Plane,
   Play,
   Plus,
+  Printer,
   Rabbit,
   Repeat,
+  ScanBarcode,
   Search,
   Send,
   Ship,
   Sparkles,
+  Square,
   Star,
   Stethoscope,
   Store,
   Sun,
   Tablet,
+  Truck,
   Tv,
   Type,
   Undo2,
@@ -55,6 +66,7 @@ import {
   Waves,
   Wheat,
   X,
+  Zap,
 } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { registerLessonMedia, requestLessonMediaFocus } from '../../../../lib/lesson-media-focus'
@@ -222,6 +234,59 @@ const escolhas: Record<EmPartes, readonly [Dupla, Dupla, string]> = {
     ],
     'Feno todo dia, cenoura só um pouquinho',
   ],
+  grupos: [
+    [
+      [Bird, 'Todos voam'],
+      [CircleDot, 'Todos têm roda'],
+    ],
+    [
+      [Plane, 'Avião'],
+      [Ship, 'Barco'],
+    ],
+    'Mudou a regra, mudou o grupo',
+  ],
+  torres: [vf, vf, 'A torre azul é a mais alta'],
+  aparelhos: [
+    [
+      [Tablet, 'Tablet'],
+      [Monitor, 'Computador de mesa'],
+    ],
+    [
+      [Tv, 'Televisão'],
+      [ScanBarcode, 'Leitor do caixa'],
+    ],
+    'Cada aparelho no seu lugar',
+  ],
+  computador: [
+    [caixa, [Mouse, 'Mouse']],
+    [
+      [Keyboard, 'Teclado'],
+      [Printer, 'Impressora'],
+    ],
+    'Entrou pelo mouse e saiu pela impressora',
+  ],
+  formas: [
+    [
+      [Square, 'Azul'],
+      [Square, 'Vermelho'],
+    ],
+    [
+      [CalendarDays, '05/08'],
+      [CalendarDays, '08/05'],
+    ],
+    'Dia 5 do mês 8',
+  ],
+  sair: [
+    [
+      [X, 'Fechar a janela'],
+      [LogOut, 'Sair da conta'],
+    ],
+    [
+      [UserRound, 'Ana Lima, Escola Sol'],
+      [Zap, 'Raio Azul'],
+    ],
+    'Conta fechada e apelido no jogo',
+  ],
 }
 /** As duas páginas da pesquisa simulada: um navegador, uma busca e um site de cada lado. */
 const SITES = [
@@ -261,6 +326,18 @@ const LIDO: Partial<Record<EmPartes, readonly [string, string]>> = {
   segredo: ['A mensagem diz: mande a senha para ganhar!', 'A mensagem ficou sem resposta.'],
   maquinas: ['A calculadora mostra 2 e 3.', 'O robô está longe da bandeira.'],
   sites: [lerSites, lerSites],
+  grupos: ['No grupo há um carro, um ônibus e um caminhão.', 'A regra do grupo é: voa.'],
+  torres: [
+    'A torre amarela é mais alta que a azul.',
+    'Não é verdade que a torre amarela é mais alta que a azul.',
+  ],
+  aparelhos: ['Passeio da turma na horta.', 'O pacote chegou ao caixa do mercado.'],
+  computador: ['A mão quer mandar o movimento.', 'O desenho está pronto na tela.'],
+  formas: ['Falta um pixel no coração.', 'A data tem dia, mês e ano.'],
+  sair: [
+    'O tablet da turma está com a conta da Ana aberta.',
+    'O jogo pergunta: qual é o seu nome?',
+  ],
 }
 /** "Livro • pelos" vira "Livro, pelos" na fala. */
 const falada = (texto: string) => texto.replace(' • ', ', ')
@@ -292,6 +369,65 @@ function Robozinho() {
     <span className="ix-bot">
       <Bot strokeWidth={2.4} aria-hidden />
     </span>
+  )
+}
+/** O coração de pixels: cada letra é um quadradinho, e o "?" é o que falta. */
+const CORACAO = ['.rr.rr.', 'rrrrrrr', 'rrr?rrr', '.rrrrr.', '..rrr..', '...r...']
+function CoracaoDePixels({ completo }: { completo: boolean }) {
+  return (
+    <svg
+      className="ix-pixels"
+      viewBox="0 0 70 60"
+      role="img"
+      aria-label={
+        completo ? 'Coração de pixels vermelhos' : 'Coração de pixels vermelhos, com um pixel vazio'
+      }
+    >
+      {CORACAO.flatMap((linha, y) =>
+        linha
+          .split('')
+          .map((cor, x) =>
+            cor === '.' ? null : (
+              <rect
+                key={String(x) + '-' + String(y)}
+                x={x * 10 + 0.5}
+                y={y * 10 + 0.5}
+                width="9"
+                height="9"
+                rx="1"
+                data-vazio={cor === '?' && !completo}
+              />
+            ),
+          ),
+      )}
+    </svg>
+  )
+}
+function Torres() {
+  return (
+    <svg
+      className="ix-torres"
+      viewBox="0 0 150 112"
+      role="img"
+      aria-label="Torre azul com 5 blocos e torre amarela com 3 blocos"
+    >
+      <path d="M8 107H142" stroke="#498190" strokeWidth="5" strokeLinecap="round" />
+      {[5, 3].flatMap((blocos, t) =>
+        Array.from({ length: blocos }, (_, i) => (
+          <rect
+            key={String(t) + '-' + String(i)}
+            x={t ? 92 : 24}
+            y={85 - i * 20}
+            width="34"
+            height="19"
+            rx="4"
+            fill={t ? '#ffd23f' : '#3f8cff'}
+            stroke="#293352"
+            strokeWidth="2.5"
+          />
+        )),
+      )}
+    </svg>
   )
 }
 function CenaDupla({
@@ -408,6 +544,96 @@ function CenaDupla({
         <>
           <FolderOpen />
           {c === 'capa' ? 'Capas' : 'Convites'}
+        </>
+      )
+    case 'grupos':
+      return (
+        <>
+          <span className="ix-regra">
+            {depois ? <Bird aria-hidden /> : <CircleHelp aria-hidden />}
+            {depois ? 'Voa' : 'Regra?'}
+          </span>
+          {fim ? (
+            <Plane />
+          ) : depois ? (
+            <CircleHelp />
+          ) : (
+            <span className="ix-frota" role="img" aria-label="Carro, ônibus e caminhão">
+              <Car />
+              <Bus />
+              <Truck />
+            </span>
+          )}
+        </>
+      )
+    case 'torres':
+      return <Torres />
+    case 'aparelhos':
+      return depois ? (
+        <>
+          <div className="ix-pacote" role="img" aria-label="Pacote com listrinhas">
+            <Wheat />
+            <i />
+          </div>
+          <ArrowRight />
+          {fim ? <ScanBarcode /> : <CircleHelp />}
+          {fim && <strong>R$ 4</strong>}
+        </>
+      ) : (
+        <>
+          <Users />
+          <ArrowRight />
+          <span className="ix-frota" role="img" aria-label="Horta com cenoura e folhas">
+            <Carrot />
+            <Leaf />
+          </span>
+          <Camera />
+        </>
+      )
+    case 'computador':
+      return (
+        <>
+          <Hand />
+          {depois && <Mouse />}
+          <ArrowRight />
+          <div className="ix-monitor">{depois ? <Flower2 /> : <CircleHelp />}</div>
+          {depois && (
+            <>
+              <ArrowRight />
+              {fim ? <Printer /> : <CircleHelp />}
+            </>
+          )}
+        </>
+      )
+    case 'formas':
+      return (
+        <>
+          <CoracaoDePixels completo={depois} />
+          {depois && (
+            <div className="ix-data" role="img" aria-label="Espaços para o dia, o mês e o ano">
+              {['dia', 'mês', 'ano'].map((parte, i) => (
+                <span key={parte}>
+                  <b>{i === 2 ? '2027' : fim ? ['05', '08'][i] : '?'}</b>
+                  {parte}
+                </span>
+              ))}
+            </div>
+          )}
+        </>
+      )
+    case 'sair':
+      return (
+        <>
+          <div className="ix-monitor ix-conta-aberta">
+            {depois ? <LockKeyhole /> : <Picture />}
+            <span>{depois ? 'Conta fechada' : 'Conta da Ana'}</span>
+          </div>
+          {depois && (
+            <div className="ix-livro">
+              <span>Seu nome no jogo:</span>
+              <b>{fim ? 'Raio Azul' : '?'}</b>
+            </div>
+          )}
         </>
       )
     case 'maquinas':
@@ -670,6 +896,12 @@ function Oficina({ config, marks, play, onDecide, onPlay, disabled }: Props) {
         {c === 'dentro' || c === 'fora' ? (
           <div>O robô {negado && <mark>NÃO</mark>} está na caixa.</div>
         ) : null}
+        {c === 'torres' && (
+          <div>
+            {negado ? <mark>NÃO É VERDADE QUE</mark> : 'A'} {negado && 'a '}torre amarela é mais
+            alta que a azul.
+          </div>
+        )}
       </div>
       {c === 'capa' && (
         <>
@@ -696,12 +928,6 @@ function Oficina({ config, marks, play, onDecide, onPlay, disabled }: Props) {
             </div>
           )}
         </>
-      )}
-      {fim && c === 'sites' && (
-        <p className="ix-dupla">
-          Para fazer com um adulto: abram dois navegadores e façam a mesma busca. Quem escreveu cada
-          site?
-        </p>
       )}
       {fim && (c === 'som' || c === 'canto') && <SomDaOficina sino={c === 'som'} />}
       <div role="group" className="ix-trilha" aria-label="Suas ações">
@@ -735,7 +961,7 @@ function Oficina({ config, marks, play, onDecide, onPlay, disabled }: Props) {
                     .join(' '),
             ]}
           />
-          <div className="ix-par" ref={area}>
+          <div className="ix-par" ref={area} data-cores={c === 'formas' && !depois}>
             {op.map((item, i) => (
               <button
                 type="button"

@@ -4167,7 +4167,7 @@
       "clipe": "video-11-ideia",
       "aula": 11,
       "titulo": "Girar a peça para caber",
-      "duracaoEstimadaS": 57,
+      "duracaoEstimadaS": 60,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -4255,7 +4255,7 @@
           "ancora": "E o chão tem quantos quadradinhos?",
           "alvo": "linhas",
           "mecanismo": "contar",
-          "detalhe": "As duas linhas acendem; o 8 aparece grande."
+          "detalhe": "As duas linhas acendem; o 8 e a palavra área aparecem grandes."
         },
         {
           "ancora": "Mostre com as mãos como a Debinha girou a peça.",
@@ -4539,7 +4539,7 @@
       "clipe": "video-12-ideia",
       "aula": 12,
       "titulo": "O que chega a cada figura",
-      "duracaoEstimadaS": 46,
+      "duracaoEstimadaS": 53,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -4562,6 +4562,12 @@
           "ancora": "É como um trem que ganha dois vagões em cada estação.",
           "plano": "proximo",
           "alvo": "quadro-analogia",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Uma fila também pode diminuir: vinte, dezoito, dezesseis.",
+          "plano": "detalhe",
+          "alvo": "torres-que-diminuem",
           "transicao": "corte"
         },
         {
@@ -4641,6 +4647,12 @@
           "alvo": "helena",
           "pose": "repouso",
           "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Uma fila também pode diminuir: vinte, dezoito, dezesseis.",
+          "alvo": "torres-que-diminuem",
+          "mecanismo": "separar-juntar",
+          "detalhe": "Três torres de blocos, de 20, 18 e 16; dois blocos saem de uma para a outra e ficam apagados embaixo."
         },
         {
           "ancora": "Mostre nos dedos quantos bloquinhos chegam de cada vez.",
@@ -5206,7 +5218,7 @@
       "clipe": "video-13-conferir",
       "aula": 13,
       "titulo": "Olho no engano: deu certo não é certeza",
-      "duracaoEstimadaS": 38,
+      "duracaoEstimadaS": 44,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -5236,12 +5248,12 @@
           "alvo": "jogadas"
         },
         {
-          "ancora": "Ter certeza é dar certo até no caso mais azarado.",
+          "ancora": "Pode dar certo é quando às vezes dá e às vezes não.",
           "plano": "medio",
           "alvo": "cena"
         },
         {
-          "ancora": "Explique com as suas palavras a diferença entre pode dar certo e com certeza dá certo.",
+          "ancora": "Diga em voz alta: pode dar certo com duas meias.",
           "plano": "comparacao",
           "alvo": "jogadas"
         }
@@ -5294,18 +5306,18 @@
           "detalhe": "Lado a lado, na mesma escala: a jogada do Dedé com duas azuis e outra jogada possível com uma azul e uma branca."
         },
         {
-          "ancora": "Ter certeza é dar certo até no caso mais azarado.",
+          "ancora": "Pode dar certo é quando às vezes dá e às vezes não.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Ter certeza é dar certo até no caso mais azarado.",
+          "ancora": "Pode dar certo é quando às vezes dá e às vezes não.",
           "alvo": "dede-crianca",
           "pose": "surpresa"
         },
         {
-          "ancora": "Explique com as suas palavras a diferença entre pode dar certo e com certeza dá certo.",
+          "ancora": "Diga em voz alta: pode dar certo com duas meias.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
@@ -5990,7 +6002,7 @@
       "clipe": "video-16-aplicar",
       "aula": 16,
       "titulo": "Quanto ainda cabe",
-      "duracaoEstimadaS": 53,
+      "duracaoEstimadaS": 58,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -6108,6 +6120,12 @@
           "pose": "comemorar"
         },
         {
+          "ancora": "E se a cestinha aguentasse dois quilos?",
+          "alvo": "duas-barras",
+          "mecanismo": "separar-juntar",
+          "detalhe": "Uma segunda barra de 1000 g se junta à primeira; a etiqueta 2 kg vira 2000 g."
+        },
+        {
           "ancora": "Troque tudo para gramas e complete o que falta até o limite.",
           "alvo": "helena",
           "pose": "apresentar",
@@ -6139,7 +6157,7 @@
       "clipe": "video-17-ideia",
       "aula": 17,
       "titulo": "Até a hora cheia, e depois o resto",
-      "duracaoEstimadaS": 53,
+      "duracaoEstimadaS": 55,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -6207,7 +6225,7 @@
           "detalhe": "Uma linha do tempo aparece com a marca das 3h; um bloco de 15 minutos vai de 2h45 até 3h."
         },
         {
-          "ancora": "Meia hora são trinta minutos.",
+          "ancora": "Uma hora tem sessenta minutos, e meia hora tem trinta.",
           "alvo": "segundo-bloco",
           "mecanismo": "barra",
           "detalhe": "Um segundo bloco de 15 minutos aparece depois da marca das 3h."
@@ -6258,6 +6276,123 @@
         }
       ],
       "terminaEm": "a linha do tempo com os dois blocos de quinze minutos, um antes e um depois das três, enquanto quem assiste faz o gesto"
+    },
+    {
+      "clipe": "video-17-ideia-1",
+      "aula": 17,
+      "titulo": "A volta da semana e os meses",
+      "duracaoEstimadaS": 54,
+      "elenco": ["helena", "dede-crianca"],
+      "figurino": {
+        "helena": "helena-aula",
+        "dede-crianca": "dede-casa"
+      },
+      "cenario": "quarto-do-dede",
+      "objetos": ["roda-da-semana", "calendario", "cartao-de-mes"],
+      "planos": [
+        {
+          "ancora": "Hoje é terça, e o Dedé vai ao parque daqui a oito dias.",
+          "plano": "conjunto",
+          "alvo": "cena"
+        },
+        {
+          "ancora": "A semana tem sete dias.",
+          "plano": "detalhe",
+          "alvo": "pino"
+        },
+        {
+          "ancora": "O ano tem doze meses, e eles não são todos iguais.",
+          "plano": "detalhe",
+          "alvo": "meses-de-30",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Quando um mês acaba, o outro começa no dia primeiro.",
+          "plano": "medio",
+          "alvo": "calendario"
+        },
+        {
+          "ancora": "Diga em voz alta os sete dias da semana, começando no domingo.",
+          "plano": "conjunto",
+          "alvo": "cena",
+          "transicao": "corte"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Hoje é terça, e o Dedé vai ao parque daqui a oito dias.",
+          "alvo": "cena",
+          "mecanismo": "aparecer",
+          "detalhe": "Dedé no quarto diante de uma roda com os sete dias da semana; um pino está na terça. Helena à esquerda."
+        },
+        {
+          "ancora": "Hoje é terça, e o Dedé vai ao parque daqui a oito dias.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Hoje é terça, e o Dedé vai ao parque daqui a oito dias.",
+          "alvo": "dede-crianca",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Em que dia da semana vai cair?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3
+        },
+        {
+          "ancora": "Em que dia da semana vai cair?",
+          "alvo": "dede-crianca",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "A semana tem sete dias.",
+          "alvo": "pino",
+          "mecanismo": "trajeto",
+          "detalhe": "O pino dá a volta na roda, casa por casa, e para outra vez na terça."
+        },
+        {
+          "ancora": "De oito dias, falta andar um: quarta.",
+          "alvo": "pino",
+          "mecanismo": "mover",
+          "detalhe": "O pino anda mais uma casa e para na quarta."
+        },
+        {
+          "ancora": "O ano tem doze meses, e eles não são todos iguais.",
+          "alvo": "meses-de-30",
+          "mecanismo": "contorno",
+          "detalhe": "Doze cartões de mês numa grade; os quatro de 30 dias acendem na ordem da fala."
+        },
+        {
+          "ancora": "Fevereiro tem vinte e oito, e às vezes vinte e nove.",
+          "alvo": "outros-meses",
+          "mecanismo": "contorno",
+          "detalhe": "Fevereiro acende sozinho, com 28 ou 29; depois os sete de 31 dias acendem juntos."
+        },
+        {
+          "ancora": "Quando um mês acaba, o outro começa no dia primeiro.",
+          "alvo": "calendario",
+          "mecanismo": "troca-estado",
+          "detalhe": "A folha do dia 30 de abril vira, e aparece 1º de maio."
+        },
+        {
+          "ancora": "Quando um mês acaba, o outro começa no dia primeiro.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Diga em voz alta os sete dias da semana, começando no domingo.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "atencao",
+          "pausaS": 3
+        }
+      ],
+      "terminaEm": "a roda da semana parada, enquanto quem assiste diz os sete dias"
     },
     {
       "clipe": "video-17-aplicar",
@@ -6809,7 +6944,7 @@
       "clipe": "video-19-aplicar",
       "aula": 19,
       "titulo": "Qual número é maior",
-      "duracaoEstimadaS": 66,
+      "duracaoEstimadaS": 76,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -6926,6 +7061,12 @@
           "alvo": "quadro-de-casas",
           "mecanismo": "lugar-vazio",
           "detalhe": "O 1040 no quadro de quatro casas; os dois zeros piscam nas casas vazias."
+        },
+        {
+          "ancora": "E depois do cento e noventa e nove?",
+          "alvo": "quadro-de-casas",
+          "mecanismo": "separar-juntar",
+          "detalhe": "No quadro, o 199 ganha uma peça solta; as dez soltas viram um pacote, e os dez pacotes viram uma caixa: 200."
         },
         {
           "ancora": "Agora é a sua vez, com o número duzentos e quarenta e três.",
@@ -7652,7 +7793,7 @@
       "clipe": "video-22-aplicar",
       "aula": 22,
       "titulo": "Trocar a ordem não muda o total",
-      "duracaoEstimadaS": 72,
+      "duracaoEstimadaS": 78,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -7779,7 +7920,7 @@
           "ancora": "Quem junta essas contas é a tabuada.",
           "alvo": "tabuada",
           "mecanismo": "aparecer",
-          "detalhe": "Três linhas da tabuada aparecem, uma de cada vez: a do 2, a do 5 e a do 10."
+          "detalhe": "As linhas da tabuada do 3 e do 4 aparecem, uma de cada vez, com os saltos; depois a do 2, a do 5 e a do 10."
         },
         {
           "ancora": "Se você esquecer uma conta, monte os grupos e conte aos saltos.",
@@ -7819,7 +7960,7 @@
       "clipe": "video-23-ideia",
       "aula": 23,
       "titulo": "O mesmo tanto para cada um",
-      "duracaoEstimadaS": 52,
+      "duracaoEstimadaS": 59,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -7904,6 +8045,12 @@
           "alvo": "pratos",
           "mecanismo": "separar-juntar",
           "detalhe": "Os três pratos se juntam; ao lado, 3 × 5 = 15."
+        },
+        {
+          "ancora": "E se fossem dezesseis biscoitos?",
+          "alvo": "biscoito-que-sobra",
+          "mecanismo": "contorno",
+          "detalhe": "Um biscoito a mais aparece ao lado dos três pratos e fica de fora, com contorno."
         },
         {
           "ancora": "É como dar as cartas de um jogo: uma para cada, até o monte acabar.",
@@ -8354,7 +8501,7 @@
       "clipe": "video-25-ideia",
       "aula": 25,
       "titulo": "Rola, escorrega ou tem ponta",
-      "duracaoEstimadaS": 72,
+      "duracaoEstimadaS": 78,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -8396,7 +8543,7 @@
           "alvo": "cubo-e-bloco"
         },
         {
-          "ancora": "O cubo e o bloco retangular são prismas: a face de cima é igual à de baixo.",
+          "ancora": "O cubo e o bloco retangular são prismas: só têm faces planas, a de cima é igual à de baixo, e as dos lados são retângulos.",
           "plano": "detalhe",
           "alvo": "faces-iguais"
         },
@@ -8473,10 +8620,10 @@
           "detalhe": "O cubo e o bloco retangular lado a lado, com as faces acesas e os nomes."
         },
         {
-          "ancora": "O cubo e o bloco retangular são prismas: a face de cima é igual à de baixo.",
+          "ancora": "O cubo e o bloco retangular são prismas: só têm faces planas, a de cima é igual à de baixo, e as dos lados são retângulos.",
           "alvo": "faces-iguais",
           "mecanismo": "contorno",
-          "detalhe": "As faces de cima e de baixo do cubo e do bloco acendem juntas."
+          "detalhe": "As faces de cima e de baixo do cubo e do bloco acendem juntas; depois, as dos lados."
         },
         {
           "ancora": "A pirâmide é como o telhado de uma torre: embaixo, uma base, e em cima, uma ponta só.",
@@ -8512,7 +8659,7 @@
       "clipe": "video-25-aplicar",
       "aula": 25,
       "titulo": "A caixa aberta",
-      "duracaoEstimadaS": 61,
+      "duracaoEstimadaS": 68,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -8622,7 +8769,7 @@
           "ancora": "A pirâmide de base quadrada abre num quadrado e quatro triângulos.",
           "alvo": "planificacoes",
           "mecanismo": "comparar",
-          "detalhe": "As duas planificações aparecem lado a lado, cada uma com o seu sólido."
+          "detalhe": "As três planificações aparecem lado a lado, uma de cada vez, cada uma com o seu sólido."
         },
         {
           "ancora": "Onde duas faces se encontram há uma aresta.",
@@ -8656,7 +8803,7 @@
       "clipe": "video-26-ideia",
       "aula": 26,
       "titulo": "Olhe os lados, não a posição",
-      "duracaoEstimadaS": 53,
+      "duracaoEstimadaS": 59,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -8747,6 +8894,12 @@
           "alvo": "quadrado",
           "mecanismo": "mover",
           "detalhe": "O quadrado gira devagar até ficar reto e volta a ficar de ponta."
+        },
+        {
+          "ancora": "Cada canto da figura se chama vértice.",
+          "alvo": "vertices",
+          "mecanismo": "contorno",
+          "detalhe": "Os quatro cantos ganham um ponto, um de cada vez."
         },
         {
           "ancora": "Com três lados, é o triângulo.",
@@ -9326,7 +9479,7 @@
       "clipe": "video-28-aplicar",
       "aula": 28,
       "titulo": "Quanto falta para a hora",
-      "duracaoEstimadaS": 46,
+      "duracaoEstimadaS": 57,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -9431,6 +9584,12 @@
           "ancora": "Faltam vinte minutos.",
           "alvo": "debinha-crianca",
           "pose": "comemorar"
+        },
+        {
+          "ancora": "E para saber quando uma coisa começou, eu volto no relógio.",
+          "alvo": "volta-no-tempo",
+          "mecanismo": "trajeto",
+          "detalhe": "Na linha do tempo, um pino sai das 5 horas e volta dois saltos de dez, até 4h40."
         },
         {
           "ancora": "E cada minuto tem sessenta segundos.",
@@ -9589,7 +9748,7 @@
       "clipe": "video-29-aplicar",
       "aula": 29,
       "titulo": "Do milímetro ao metro",
-      "duracaoEstimadaS": 57,
+      "duracaoEstimadaS": 66,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -9632,6 +9791,11 @@
           "ancora": "Coisa grande, unidade grande.",
           "plano": "medio",
           "alvo": "cena"
+        },
+        {
+          "ancora": "Para uma sala, uso a trena: é uma fita comprida de medir.",
+          "plano": "detalhe",
+          "alvo": "instrumentos"
         },
         {
           "ancora": "Agora é a sua vez: encha a jarra até a marca de um litro.",
@@ -9720,6 +9884,12 @@
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Para uma sala, uso a trena: é uma fita comprida de medir.",
+          "alvo": "instrumentos",
+          "mecanismo": "aparecer",
+          "detalhe": "A trena se estica no chão da sala; depois aparecem a balança com uma maçã e o relógio."
         },
         {
           "ancora": "Agora é a sua vez: encha a jarra até a marca de um litro.",
@@ -10030,7 +10200,7 @@
       "clipe": "video-31-ideia",
       "aula": 31,
       "titulo": "Da pergunta ao gráfico",
-      "duracaoEstimadaS": 49,
+      "duracaoEstimadaS": 54,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -10114,7 +10284,7 @@
           "ancora": "A coluna mais alta é a da laranja: é o suco que mais aparece.",
           "alvo": "coluna-laranja",
           "mecanismo": "contorno",
-          "detalhe": "A coluna da laranja acende; o título \"Suco preferido da turma\" aparece em cima."
+          "detalhe": "A coluna da laranja acende, e depois a do limão; o título \"Suco preferido da turma\" aparece em cima."
         },
         {
           "ancora": "É como arrumar brinquedos em pilhas: na pilha certa, dá para ver de longe qual tem mais.",

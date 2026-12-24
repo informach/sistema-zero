@@ -13,6 +13,10 @@
       "plannedVideo": "Título: CDB: emprestar para o banco\n\nReconhecer o CDB como um empréstimo para o banco e comparar com o título público pela seta do dinheiro.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a15-p02"
     },
     {
+      "key": "video-3",
+      "plannedVideo": "Título: Três títulos da mesma loja\n\nLigar os nomes Tesouro Prefixado, Tesouro Selic e Tesouro IPCA+ à regra do ganho de cada um.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a15-p03"
+    },
+    {
       "key": "faca-voce",
       "content": {
         "kind": "interactive",
@@ -98,7 +102,8 @@
                   "painel": {
                     "tipo": "pares",
                     "itens": ["Título público", "CDB", "Educa+"],
-                    "destinos": ["O banco devolve", "O governo devolve"]
+                    "destinos": ["O banco devolve", "O governo devolve"],
+                    "figuras": ["paper", "bank", "school"]
                   },
                   "respostas": ["Desconto", "Renda fixa", "Frete"]
                 },
@@ -110,6 +115,51 @@
                   "ajuste": "O Educa+ também é um título público. Veja de novo quem pegou emprestado.",
                   "tente": "Lembre dos três bilhetes de Debinha, com a regra combinada no começo.",
                   "explanation": "O CDB e os títulos públicos são renda fixa: a regra do ganho é combinada no começo. O que muda é quem pegou emprestado e precisa devolver."
+                }
+              }
+            },
+            {
+              "key": "desafio",
+              "title": "Agora um desafio",
+              "rever": "O Prefixado é o do cadeado, o Tesouro Selic segue a Selic, e o IPCA+ segue os preços e soma mais. Toque num cartão e depois no grupo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Dê a cada regra o nome do título.",
+                "hints": [
+                  "Pré quer dizer antes: já está decidido.",
+                  "O nome do título conta o que ele segue."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 46,
+                  "depois": "No Tesouro Selic, quando a família sabe o ganho certo?",
+                  "leituras": [
+                    "Os três são títulos públicos. Cada nome conta uma regra. Cartões. Segue a Selic, Taxa decidida antes, Segue os preços e soma mais. Grupos. Tesouro Prefixado, Tesouro IPCA+, Tesouro Selic.",
+                    "Só depois ou No dia da compra."
+                  ],
+                  "figura": "treasury",
+                  "consulta": "Os três são títulos públicos. Cada nome conta uma regra.",
+                  "painel": {
+                    "tipo": "pares",
+                    "itens": [
+                      "Segue a Selic",
+                      "Taxa decidida antes",
+                      "Segue os preços e soma mais"
+                    ],
+                    "destinos": ["Tesouro Prefixado", "Tesouro IPCA+", "Tesouro Selic"],
+                    "figuras": ["dial", "tag", "basket"]
+                  },
+                  "respostas": ["Só depois", "No dia da compra"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 46,
+                  "inicio": [2, 0, 1],
+                  "fim": 0,
+                  "ajuste": "Procure no nome do título a palavra que combina com a regra.",
+                  "tente": "Ele é como o ponteiro: a Selic pode mudar no caminho.",
+                  "explanation": "O Tesouro Selic acompanha a Selic, que pode mudar. No Prefixado, a taxa já nasce decidida."
                 }
               }
             }
@@ -145,6 +195,20 @@
       "completion": {
         "version": 1,
         "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "parte-3",
+      "title": "Três títulos da mesma loja",
+      "objective": "Ligar os nomes Tesouro Prefixado, Tesouro Selic e Tesouro IPCA+ à regra do ganho de cada um.",
+      "intent": "explanation",
+      "blockKeys": ["video-3"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-3"]
       }
     },
     {

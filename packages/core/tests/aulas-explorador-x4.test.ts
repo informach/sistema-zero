@@ -45,7 +45,7 @@ const invalida = (item: AulaFaiscaMomento, patch: Record<string, unknown>) =>
   expect(() => parseFaiscaGameState(item.config, stateOf(item, patch))).toThrow()
 
 describe('aulas do Explorador, grupo 4 (E14–E18)', () => {
-  test('as cinco aulas têm os dois momentos, com as mecânicas das aulas', () => {
+  test('as cinco aulas têm os dois momentos das mecânicas e, em 14 e 17, os desafios', () => {
     expect(Object.keys(X4_AULAS).map(Number)).toEqual([14, 15, 16, 17, 18])
     const mecanicas = [
       'aula_exp_codigo',
@@ -57,9 +57,11 @@ describe('aulas do Explorador, grupo 4 (E14–E18)', () => {
     for (const [i, mechanic] of mecanicas.entries()) {
       const aula = 14 + i
       const pair = X4_AULAS[aula]
-      expect(pair).toHaveLength(2)
+      expect(pair).toHaveLength(aula === 17 ? 4 : aula === 14 ? 3 : 2)
+      // Os desafios usam o quadro do conteúdo do ano.
+      for (const item of (pair ?? []).slice(2)) expect(item.config.mechanic).toBe('aula_exp_ano')
       expect(AULAS_EXPLORADOR[aula]).toBe(pair as never)
-      for (const [index, item] of (pair ?? []).entries()) {
+      for (const [index, item] of (pair ?? []).slice(0, 2).entries()) {
         expect(item.config.mechanic).toBe(mechanic as never)
         expect(isAulaExploradorMechanic(item.config.mechanic)).toBe(true)
         expect(isAulaFaiscaMechanic(item.config.mechanic)).toBe(false)
@@ -70,7 +72,7 @@ describe('aulas do Explorador, grupo 4 (E14–E18)', () => {
 
   test('cada momento é válido, sem erro editorial, e o começo não conta como resposta', () => {
     for (const pair of Object.values(X4_AULAS))
-      for (const item of pair) {
+      for (const item of pair.slice(0, 2)) {
         const config = FaiscaGameConfigSchema.parse(item.config)
         const solution = FaiscaGameSolutionSchema.parse(item.solution)
         expect(faiscaGameSolutionIssue(config, solution)).toBeNull()
@@ -284,17 +286,20 @@ describe('E15 · Guardar em caixas', () => {
     })
   })
 
-  test('M2: 17 peças em caixas de 3; 5 deixa 2 fora, 17 são as peças, 6 vence', () => {
-    expect(check(m2, { caixas: cheias2 })).toMatchObject({ marks: ['etapa-2'] })
-    expect(check(m2, { caixas: cheias2, resposta: 5 })).toMatchObject({
-      feedback: 'Com 5 caixas, sobram 2 peças fora.',
-      marks: ['etapa-2', 'carta-5', 'caixa-5'],
+  test('M2: 17 peças em caixas de 3, quantas ficam cheias: 6 aponta a da sobra, 2 é o resto, 5 vence', () => {
+    expect(check(m2, { caixas: cheias2 })).toMatchObject({
+      feedback: 'Todas guardadas! Quantas caixas ficaram cheias?',
+      marks: ['etapa-2'],
     })
-    expect(check(m2, { caixas: cheias2, resposta: 17 })).toMatchObject({
-      feedback: '17 são as peças, não as caixas.',
-      marks: ['etapa-2', 'carta-17'],
+    expect(check(m2, { caixas: cheias2, resposta: 6 })).toMatchObject({
+      feedback: 'A 6ª não fica cheia: só tem 2.',
+      marks: ['etapa-2', 'carta-6', 'caixa-5'],
     })
-    expect(check(m2, { caixas: cheias2, resposta: 6 })).toMatchObject({ result: 'passed' })
+    expect(check(m2, { caixas: cheias2, resposta: 2 })).toMatchObject({
+      feedback: '2 são as peças que sobram.',
+      marks: ['etapa-2', 'carta-2'],
+    })
+    expect(check(m2, { caixas: cheias2, resposta: 5 })).toMatchObject({ result: 'passed' })
   })
 
   test('caixa cheia demais, duas começadas ou carta antes de guardar não são jogada', () => {
@@ -475,7 +480,7 @@ describe('E18 · O menor contorno', () => {
     })
     expect(check(m1, { linhas: 3, lista: lista1, escolha: 2 })).toMatchObject({
       result: 'passed',
-      feedback: 'Isso! 3 × 4 tem o menor contorno: 14. Conferimos todas as escolhas.',
+      feedback: 'Isso! 3 linhas de 4 têm o menor contorno: 14. Conferimos todas as escolhas.',
     })
   })
 

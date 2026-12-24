@@ -5,6 +5,7 @@ import { createServerPythonParser } from '@sistemazero/studio/server-python-pars
 import { drizzle } from 'drizzle-orm/postgres-js'
 import postgres from 'postgres'
 import { z } from 'zod'
+import { RequestBudgets } from './application/abuse/request-budgets'
 import { AdminRoomsService } from './application/admin/admin-rooms.service'
 import { InvitationService } from './application/invitations/invitation.service'
 import { type CapacityAlert, CapacityMonitor } from './application/operations/capacity-monitor'
@@ -21,6 +22,9 @@ import {
   NodeDrainService,
 } from './application/operations/drain-node.service'
 import { NodeRoutingService } from './application/operations/node-routing.service'
+import { redactingLog } from './application/privacy/log-redaction'
+import { SubjectPurgeService } from './application/privacy/purge.service'
+import { PrivacyRetentionService } from './application/privacy/retention.service'
 import {
   CHECKPOINT_FORMAT_VERSION,
   JOURNAL_FORMAT_VERSION,
@@ -104,6 +108,14 @@ const ARTIFACT_SWEEP_INTERVAL_MS = 30_000
 const ARTIFACT_LEASE_SWEEP_INTERVAL_MS = 30_000
 /** A retenção do diário (6.5): salas fechadas há mais de um dia e compactação das abertas. */
 const RETENTION_SWEEP_INTERVAL_MS = 10 * 60_000
+/**
+ * MP-55: a fila da exclusão (lápide sem primeiro apagamento, segunda varredura vencida, cópia fora
+ * do banco) a cada minuto; a guarda dos registros por prazo a cada hora; a volta das lápides
+ * copiadas (depois de restaurar um backup) na subida e a cada 6 h.
+ */
+const PURGE_SWEEP_INTERVAL_MS = 60_000
+const PRIVACY_RETENTION_INTERVAL_MS = 60 * 60_000
+const TOMBSTONE_RECONCILE_INTERVAL_MS = 6 * 60 * 60_000
 /** MP-54: a cada quanto o consumo do contêiner é lido (CPU e memória integrada no tempo). */
 const USAGE_SAMPLE_INTERVAL_MS = 10_000
 /** MP-54: a cada quanto o consumo medido vai para a linha da hora. */
@@ -163,6 +175,11 @@ export interface MultiplayerOverrides {
   school?: SchoolPlay
   /** Só testes: o lease do pin da revisão (o de produção fala com o studio-runtime). */
   artifactLeases?: RoomArtifactLeases
+  /**
+   * Só testes: os orçamentos por conta e sala (MP-55). `null` desliga, para os ensaios de ciclo e
+   * de carga que abrem centenas de salas da mesma conta em segundos; o orçamento tem prova própria.
+   */
+  budgets?: RequestBudgets | null
   /** Só testes: o consumo do contêiner (o de produção lê o cgroup). */
   resources?: { sample(): ResourceSample }
   /**
@@ -251,7 +268,9 @@ export function createApplication(
   env: Env,
   overrides: MultiplayerOverrides = {},
 ): MultiplayerApplication {
-  const baseLog = overrides.log ?? (() => {})
+  // MP-55: todo registro do serviço sai redigido (sem segredo, bilhete, código, nome nem
+  // contato); o MP-54 conta os bytes por cima.
+  const baseLog = redactingLog(overrides.log ?? (() => {}))
   const client = postgres(env.MP_DATABASE_URL, {
     max: env.DATABASE_POOL_MAX,
     onnotice() {},
@@ -493,7 +512,9 @@ export function createApplication(
   let started = false
   let draining = false
   let drained: Promise<DrainReport> | undefined
-  const accepting = () => started && !draining && (!heartbeat || heartbeat.fresh)
+  // MP-55: depois de restaurar um backup, o nó só fica pronto com as lápides de volta no banco.
+  let tombstonesReady = false
+  const accepting = () => started && tombstonesReady && !draining && (!heartbeat || heartbeat.fresh)
   const routing = new NodeRoutingService({
     store: baseRuntime,
     registry,
@@ -619,6 +640,34 @@ export function createApplication(
       body: { profileId },
     })
   }
+  // MP-55: a exclusão pedida pelo Members (lápide, revogação, apagamento e segunda varredura). A
+  // cópia da lápide fora do banco usa o armazenamento privado da retomada, quando ele lista.
+  const listableBlobs = blobs && canListBlobs(blobs) ? blobs : null
+  const purges = new SubjectPurgeService({
+    db,
+    clock: overrides.clock ?? (() => new Date()),
+    blobs: listableBlobs,
+    notify: {
+      locate: async (roomId) => {
+        const decision = await routing.owner(roomId)
+        const owner = decision.ok ? decision.owner : 'self'
+        return {
+          closed: () => onRoomClosed(roomId, owner),
+          removed: (profileId) => onParticipantRemoved(roomId, profileId, owner),
+        }
+      },
+    },
+    recheck: (notice) => revocations.notify(notice),
+    log,
+  })
+  const reconcileTombstones = async () => {
+    try {
+      await purges.reconcileTombstones()
+      tombstonesReady = true
+    } catch (error) {
+      log('privacy.reconcile_failed', { name: error instanceof Error ? error.name : 'unknown' })
+    }
+  }
   // MP-47: as salas da criança para o responsável dela (a guarda pelo Members, como os pedidos de
   // outra família). Encerrar e tirar avisam a sala aberta pelo mesmo caminho de quem hospeda.
   const guardianRooms = new GuardianRoomsService({
@@ -691,6 +740,8 @@ export function createApplication(
     rooms,
     invitations,
     revocations: { token: env.MP_REVOCATION_TOKEN, service: revocations },
+    purge: purges,
+    ...(overrides.budgets === null ? {} : { budgets: overrides.budgets ?? new RequestBudgets() }),
     connect: async (actor, input) => {
       if (!gateway) throw new Error('Sala ainda não está pronta.')
       const seat = await gateway.connect(actor, input)
@@ -886,6 +937,17 @@ export function createApplication(
       : null
   let retaining: Promise<unknown> | undefined
   let sweeping: Promise<void> | undefined
+  // MP-55: a guarda por prazo (o diário cifrado sai antes pelo `JournalRetentionService`).
+  const privacyRetention = new PrivacyRetentionService({
+    db,
+    clock: overrides.clock ?? (() => new Date()),
+    journalStored: Boolean(retention),
+  })
+  let purgeSweep: ReturnType<typeof setInterval> | undefined
+  let privacySweep: ReturnType<typeof setInterval> | undefined
+  let tombstoneSweep: ReturnType<typeof setInterval> | undefined
+  let purging: Promise<unknown> | undefined
+  let guarding: Promise<unknown> | undefined
   let usageSample: ReturnType<typeof setInterval> | undefined
   let usageFlush: ReturnType<typeof setInterval> | undefined
   let capacityCheck: ReturnType<typeof setInterval> | undefined
@@ -985,6 +1047,10 @@ export function createApplication(
         })
       await roomsServer.listen(env.PORT, env.HOST)
       binding = roomsServer.binding
+      // MP-55: as lápides copiadas fora do banco voltam antes de o nó ficar pronto. Falhou: o nó
+      // segue não pronto e a fila da exclusão tenta de novo a cada minuto.
+      if (listableBlobs) await reconcileTombstones()
+      else tombstonesReady = true
       started = true
       if (registry) heartbeat = new NodeHeartbeat({ registry, describe, log })
       // O primeiro anúncio antes de dizer "pronto"; falhou, o nó segue não pronto e tenta de novo.
@@ -1090,6 +1156,43 @@ export function createApplication(
             checkingBudget = false
           })
       }, BUDGET_CHECK_INTERVAL_MS)
+      purgeSweep = setInterval(() => {
+        if (purging || draining) return
+        purging = (async () => {
+          if (!tombstonesReady) await reconcileTombstones()
+          const { first, second, mirrored } = await purges.sweep()
+          if (first || second || mirrored) log('privacy.purge_swept', { first, second, mirrored })
+        })()
+          .catch((error) =>
+            log('privacy.purge_sweep_failed', {
+              name: error instanceof Error ? error.name : 'unknown',
+            }),
+          )
+          .finally(() => {
+            purging = undefined
+          })
+      }, PURGE_SWEEP_INTERVAL_MS)
+      privacySweep = setInterval(() => {
+        if (guarding || draining) return
+        guarding = privacyRetention
+          .sweep()
+          .then((report) => {
+            if (Object.values(report).some(Boolean)) log('privacy.retention_swept', { ...report })
+          })
+          .catch((error) =>
+            log('privacy.retention_failed', {
+              name: error instanceof Error ? error.name : 'unknown',
+            }),
+          )
+          .finally(() => {
+            guarding = undefined
+          })
+      }, PRIVACY_RETENTION_INTERVAL_MS)
+      if (listableBlobs)
+        tombstoneSweep = setInterval(() => {
+          if (draining) return
+          void reconcileTombstones()
+        }, TOMBSTONE_RECONCILE_INTERVAL_MS)
       log('app.started', {
         port: env.PORT,
         processId,
@@ -1107,6 +1210,9 @@ export function createApplication(
       if (artifactSweep) clearInterval(artifactSweep)
       if (retentionSweep) clearInterval(retentionSweep)
       if (leaseSweep) clearInterval(leaseSweep)
+      if (purgeSweep) clearInterval(purgeSweep)
+      if (privacySweep) clearInterval(privacySweep)
+      if (tombstoneSweep) clearInterval(tombstoneSweep)
       for (const timer of [usageSample, usageFlush, capacityCheck, budgetCheck])
         if (timer) clearInterval(timer)
       stopClosedRoomWatch?.()
@@ -1114,6 +1220,9 @@ export function createApplication(
         await Promise.race([leasing, new Promise((resolve) => setTimeout(resolve, 5_000))])
       if (retaining)
         await Promise.race([retaining, new Promise((resolve) => setTimeout(resolve, 5_000))])
+      for (const running of [purging, guarding])
+        if (running)
+          await Promise.race([running, new Promise((resolve) => setTimeout(resolve, 5_000))])
       await roomsServer?.stop()
       await pool?.dispose()
       // A varredura em curso termina antes de o banco fechar; prazo para não travar o desligamento.

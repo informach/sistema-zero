@@ -29,7 +29,7 @@ Duração estimada: 73 s (pela fala, com 4 s de pausas) · Elenco: Helena, Dedé
 **Acervo usado:** elenco `helena`, `dede-crianca`, `zappy`; cenário `banco-brincadeira`; objetos `ficha-azul`, `ficha-dourada`, `quadro-rodadas`, `figurante-caixa-banco`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-explorador-fundamentos-a07-p02 · Juros simples e juros compostos
-Duração estimada: 77 s (pela fala, com 3 s de pausas) · Elenco: Helena · Cenário: mesa com as duas trilhas de fichas
+Duração estimada: 80 s (pela fala, com 3 s de pausas) · Elenco: Helena · Cenário: mesa com as duas trilhas de fichas
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

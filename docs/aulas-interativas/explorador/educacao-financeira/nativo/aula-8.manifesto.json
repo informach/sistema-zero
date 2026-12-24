@@ -112,6 +112,48 @@
                   "explanation": "As mesmas dez fichas compravam cinco maçãs, e hoje compram duas: elas perderam poder de compra. Para falar de inflação, a gente olha muitos preços, e não uma fruta só."
                 }
               }
+            },
+            {
+              "key": "desafio",
+              "title": "Agora um desafio",
+              "rever": "À vista é tudo de uma vez. Em parcelas é um pouco por vez. No cartão, a conta chega depois. Toque num cartão e depois no grupo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Ligue cada pagamento ao nome dele.",
+                "hints": ["À vista é pagar tudo de uma vez.", "A fatura é a conta do cartão."],
+                "config": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 42,
+                  "depois": "A avó comprou um livro no cartão de crédito. Quando ela paga?",
+                  "leituras": [
+                    "A mesma compra pode ser paga de três jeitos. Cartões. Paga na fatura, Tudo hoje, de uma vez, Um pouco por mês. Grupos. À vista, Em parcelas, No cartão de crédito.",
+                    "Nunca, o cartão paga ou Quando chega a fatura ou Só quando o livro acaba."
+                  ],
+                  "figura": "card",
+                  "consulta": "A mesma compra pode ser paga de três jeitos.",
+                  "painel": {
+                    "tipo": "pares",
+                    "itens": ["Paga na fatura", "Tudo hoje, de uma vez", "Um pouco por mês"],
+                    "destinos": ["À vista", "Em parcelas", "No cartão de crédito"],
+                    "figuras": ["card", "coin", "calendar"]
+                  },
+                  "respostas": [
+                    "Nunca, o cartão paga",
+                    "Quando chega a fatura",
+                    "Só quando o livro acaba"
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 42,
+                  "inicio": [2, 0, 1],
+                  "fim": 1,
+                  "ajuste": "Olhe quando o dinheiro sai: hoje, aos poucos ou quando chega a conta.",
+                  "tente": "A loja já recebeu. O que chega depois para a família?",
+                  "explanation": "A loja recebe, e a família paga quando chega a fatura. O cartão não é dinheiro a mais."
+                }
+              }
             }
           ]
         }

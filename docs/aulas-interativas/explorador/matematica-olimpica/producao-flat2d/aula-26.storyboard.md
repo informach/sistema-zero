@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/26-figuras-planas-e-iguais.r
 
 ## Clipe video-26-ideia · Olhe os lados, não a posição
 
-Duração estimada: 53 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `quarto-do-dede` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
+Duração estimada: 59 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `quarto-do-dede` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -15,9 +15,10 @@ Duração estimada: 53 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 3 | “Será que ele ainda é um quadrado?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar` | tudo | prever |
 | 4 | “Vamos conferir: quatro lados do mesmo tamanho e quatro cantos retos, como o canto de uma folha.” | detalhe | Cada lado acende na contagem; uma folha encosta em cada canto e bate certinho. | só a voz da Helena | quadrado | conferir lados e cantos |
 | 5 | “Continua sendo um quadrado.” | detalhe | O quadrado gira devagar até ficar reto e volta a ficar de ponta. | só a voz da Helena | medidas | mostrar o resultado |
-| 6 | “Com três lados, é o triângulo.” | detalhe | O triângulo e o retângulo aparecem, com os lados acesos e os nomes. | só a voz da Helena | quadrado | dar nome às figuras |
-| 7 | “Lados paralelos são como dois trilhos: nunca se encontram.” | comparacao | Os lados paralelos de cada figura acendem na mesma cor, com trilhos ao lado. | só a voz da Helena | outras figuras | comparar os paralelos |
-| 8 | “Desenhe no ar, com o dedo, um quadrado de ponta para cima.” | conjunto (corte) | Volta ao quarto; o quadrado de papel parado. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `apontar-d` (satisfeita), junto com quem assiste | tudo | passar a vez |
+| 6 | “Cada canto da figura se chama vértice.” | detalhe | Os quatro cantos ganham um ponto, um de cada vez. | só a voz da Helena | lados | dar nome aos cantos |
+| 7 | “Com três lados, é o triângulo.” | detalhe | O triângulo e o retângulo aparecem, com os lados acesos e os nomes. | só a voz da Helena | quadrado | dar nome às figuras |
+| 8 | “Lados paralelos são como dois trilhos: nunca se encontram.” | comparacao | Os lados paralelos de cada figura acendem na mesma cor, com trilhos ao lado. | só a voz da Helena | outras figuras | comparar os paralelos |
+| 9 | “Desenhe no ar, com o dedo, um quadrado de ponta para cima.” | conjunto (corte) | Volta ao quarto; o quadrado de papel parado. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `apontar-d` (satisfeita), junto com quem assiste | tudo | passar a vez |
 
 **Voz do Dedé:** “Olha, agora ele virou um balão!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 

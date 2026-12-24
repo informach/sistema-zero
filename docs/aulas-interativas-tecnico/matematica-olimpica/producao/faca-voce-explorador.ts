@@ -4,7 +4,7 @@
  *
  * Roda DEPOIS do `gerar_conteudo.py` (que não escreve mais a pergunta de múltipla escolha do
  * Explorador: as alternativas saíam como "541.0"). Para cada aula: tira o bloco `verificacao` e a
- * seção `revisao` (se ainda existirem) e põe o bloco interativo `faca-voce` (o jogo com os dois
+ * seção `revisao` (se ainda existirem) e põe o bloco interativo `faca-voce` (o jogo com os
  * momentos do catálogo `AULAS_EXPLORADOR` do core) com a sua seção (intenção de aplicação,
  * concluída pelo jogo). Nas aulas 1 a 13 a seção entra antes do vídeo 3 (`conferir`, o engano comum
  * que fecha a aula); nas aulas 14 a 32, que não têm esse vídeo, depois do último. O rascunho que já
@@ -69,8 +69,8 @@ export function comFacaVoceExplorador(manifesto: Manifesto, numero: number): Man
       activity: {
         type: 'faisca-game',
         momentos: momentos.map((momento, i) => ({
-          key: MOMENTOS_EXPLORADOR[i]?.key ?? `momento-${i + 1}`,
-          title: MOMENTOS_EXPLORADOR[i]?.title ?? `Momento ${i + 1}`,
+          key: momento.nome?.key ?? MOMENTOS_EXPLORADOR[i]?.key ?? `momento-${i + 1}`,
+          title: momento.nome?.title ?? MOMENTOS_EXPLORADOR[i]?.title ?? `Momento ${i + 1}`,
           rever: momento.rever,
           interaction: {
             version: 1,

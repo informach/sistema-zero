@@ -1,6 +1,6 @@
 # Aula 19 · Números até o milhar
 
-Ler, montar e comparar números até a casa do milhar pelo valor de cada casa. · Faça você: Monte o número 243 com as peças. Depois, outro caso: Toque nos números do menor para o maior. · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
+Ler, montar e comparar números até a casa do milhar pelo valor de cada casa. · Faça você: Monte o número 243 com as peças. Depois, outro caso: Toque nos números do menor para o maior. No fim, para criar: Monte o número mil trezentos e cinco. · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/19-numeros-ate-o-milhar.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
@@ -26,7 +26,7 @@ Duração estimada: 61 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-19-aplicar · Qual número é maior
 
-Duração estimada: 66 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: `sala-mesa` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
+Duração estimada: 76 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: `sala-mesa` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -38,8 +38,9 @@ Duração estimada: 66 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 | 6 | “Agora as dezenas: oito dezenas são mais que uma.” | detalhe | As dezenas acendem; o 381 cresce um pouco. | só a voz da Helena | centenas | mostrar o resultado |
 | 7 | “E se eu juntar dez centenas?” | detalhe | Dez placas de cem se juntam num bloco de mil; a quarta casa aparece à esquerda. | só a voz da Helena | outras casas | mostrar a casa do milhar |
 | 8 | “Em mil e quarenta, há um milhar e quatro dezenas.” | detalhe | O 1040 no quadro de quatro casas; os dois zeros piscam nas casas vazias. | só a voz da Helena | quadro | mostrar o zero |
-| 9 | “Agora é a sua vez, com o número duzentos e quarenta e três.” | medio (fusao) | Fusão para o palco do jogo da aula 19: o quadro de casas vazio e as peças de cem, de dez e de um. | Helena `apresentar` (curiosa) | palco | ponte |
-| 10 | “Quantas peças de cada tipo você vai pôr?” | conjunto | Nenhuma peça entra no quadro. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 9 | “E depois do cento e noventa e nove?” | detalhe | No quadro, o 199 ganha uma peça solta; as dez soltas viram um pacote, e os dez pacotes viram uma caixa: 200. | só a voz da Helena | casas já cheias | mostrar as casas virando |
+| 10 | “Agora é a sua vez, com o número duzentos e quarenta e três.” | medio (fusao) | Fusão para o palco do jogo da aula 19: o quadro de casas vazio e as peças de cem, de dez e de um. | Helena `apresentar` (curiosa) | palco | ponte |
+| 11 | “Quantas peças de cada tipo você vai pôr?” | conjunto | Nenhuma peça entra no quadro. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
 **Voz do Zappy:** “O dezoito tem um oito no fim. Ele ganha?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 

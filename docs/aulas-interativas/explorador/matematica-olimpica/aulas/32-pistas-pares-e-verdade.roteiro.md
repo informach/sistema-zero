@@ -66,6 +66,8 @@ Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento
 
 1. **Como no vídeo:** Leia as pistas e descubra o bicho de cada criança. Rever: “No vídeo: a pista que só deixa um lugar vem primeiro.”
 2. **Agora outro caso:** Junte as meias em pares. Rever: “No vídeo: número par não deixa ninguém sozinho.”
+3. **Agora um desafio:** Complete o quadro. Em cada linha e em cada coluna, cada figura aparece uma vez só. Rever: “No vídeo: cada pista tirou um lugar, até sobrar um só.”
+4. **Mais um desafio:** A bola está numa destas caixas. Só uma placa é verdadeira. Leia as três. Rever: “No vídeo: suponha um caso, confira todas as frases e veja se combina.”
 
 **Verificação da apostila:** Três amigos escolheram uma cor cada um: azul, verde e roxo. Ana não escolheu azul. Beto escolheu verde. Qual é a cor de cada um? Referência para quem acompanha: Beto: verde. Ana não ficou com azul nem com verde: é roxo. Caio ficou com azul.
 

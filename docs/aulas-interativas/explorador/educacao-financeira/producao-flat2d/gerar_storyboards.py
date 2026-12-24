@@ -73,7 +73,7 @@ AULAS = {
 1: dict(
     objetivo='Mostrar por que a troca direta trava, pagar com fichas e acompanhar o dinheiro que muda de conta no Pix.',
     bncc='EF02MA20 · EF03MA24 · EF02MA06',
-    faca='Como no vídeo: pagar o livro com três das cinco fichas. A novidade é decidir se ainda dá para levar o jogo de três fichas. Agora outro caso: passar o lanche por Pix e dizer quanto ficou na conta quando o celular desliga.',
+    faca='Como no vídeo: pagar o livro com três das cinco fichas. A novidade é decidir se ainda dá para levar o jogo de três fichas. Agora outro caso: passar o lanche por Pix e dizer quanto ficou na conta quando o celular desliga. No desafio: separar o escambo das trocas com dinheiro.',
     clipes={
     K + 'a01-p01': dict(
         elenco=['helena', 'debinha-crianca', 'dede-crianca', 'zappy'], cenario='calcada-livraria',
@@ -87,6 +87,7 @@ AULAS = {
             L('Debinha tem uma bola e quer muito um livro de histórias', 'conjunto', 'Calçada da Vila: Debinha à esquerda com a bola e um balão de pensamento com o livro; Dedé à direita com o livro e um balão com o jogo de cartas. Helena entra pela esquerda.', 'Helena `apresentar`; Debinha olha o livro, expressão `curiosa`; Dedé segura o livro junto ao peito', 'calçada', 'situar', 'cena', 'aparecer', pose='apresentar'),
             L('Será que essa troca vai dar certo?', 'conjunto', 'Uma seta de troca tracejada liga a bola ao livro. **Pausa de 3 s.**', 'Helena `escuta`, expressão `curiosa`; Debinha e Dedé se olham, expressão `duvida`', 'tudo', 'participação: prever', 'seta-troca', 'contorno progressivo', pose='escuta', pausa=3),
             L('Não deu, porque Dedé não quer o que Debinha tem', 'conjunto', 'A metade da seta que chega a Dedé se apaga; o balão de Dedé continua mostrando o jogo de cartas.', 'Dedé balança a cabeça, expressão `duvida`; Helena `pensar`', 'bola e livro', 'a troca trava', 'seta-troca', 'troca de estado', pose='pensar'),
+            L('se chama escambo', 'conjunto', 'A palavra escambo aparece embaixo da seta de troca, com a bola de um lado e o livro do outro.', 'Helena `apontar-d`, expressão `atencao`', 'bola e livro', 'nomear', 'seta-troca', 'aparecer', pose='apontar-d'),
             L('É aí que o dinheiro ajuda', 'médio', 'Helena em plano médio; ao lado dela, uma ficha grande, amarela com estrela, a mesma do Faça você.', 'Helena `apresentar` a ficha', 'ficha', 'nomear a ideia', 'ficha', 'aparecer', pose='apresentar'),
             L('Aqui cada ficha vale um real de brincadeira', 'conjunto', 'Corte para a livraria: o livro na prateleira com três contornos de ficha ao lado e três lugares vazios no tampo do balcão; o livreiro, figurante, atrás do balcão.', 'Helena sai do quadro; Debinha chega ao balcão com a carteira aberta', 'livraria', 'mostrar o preço', 'balcao-lugares', 'aparecer'),
             L('Debinha tem cinco fichas', 'detalhe', 'Carteira aproximada com cinco fichas em fila.', 'sem personagem no quadro', 'fichas', 'localizar', 'carteira', 'aparecer', plano_alvo='carteira'),
@@ -116,7 +117,7 @@ AULAS = {
 2: dict(
     objetivo='Reconhecer as cédulas e as moedas do real, juntar moedas que valem o mesmo e montar o troco a partir do preço.',
     bncc='EF02MA20 · EF03MA24 · EF02MA06',
-    faca='Como no vídeo: juntar moedas de centavos até completar um real e montar o troco do pão de seis reais. A novidade é achar quanto valem dez moedas de dez centavos. Agora outro caso: escolher as cédulas ou moedas que valem o mesmo que o troco.',
+    faca='Como no vídeo: juntar moedas de centavos até completar um real e montar o troco do pão de seis reais. A novidade é achar quanto valem dez moedas de dez centavos. Agora outro caso: escolher as cédulas ou moedas que valem o mesmo que o troco. No desafio: ligar cada valor à etiqueta com R$ e vírgula.',
     clipes={
     K + 'a02-p01': dict(
         elenco=['helena', 'debinha-crianca', 'zappy'], cenario='mesa-dinheiro',
@@ -148,14 +149,29 @@ AULAS = {
             L('Quatro!', 'comparação', 'As quatro moedas acendem juntas e vão para a mão de Dedé.', 'Helena `apresentar`, expressão `satisfeita`; Dedé `comemorar`', 'etiqueta', 'conferir', 'moeda-real', 'mover', pose='apresentar'),
             L('duas cédulas de dois reais ou quatro moedas de um real', 'comparação', 'Dois grupos lado a lado: duas cédulas de 2 reais e quatro moedas de 1 real, com o sinal de igual.', 'Helena `apontar-d`, expressão `atencao`', 'balcão', 'mesmo valor', 'cedula-real', 'comparar lado a lado', pose='apontar-d'),
             L('Seis mais quatro dá dez', 'comparação', 'O preço 6 e o troco 4 se juntam e formam a cédula de 10.', 'Helena `apresentar`, expressão `satisfeita`', 'pão', 'conferir juntando', 'reta-do-troco', 'separar e juntar', pose='apresentar'),
-            L('Agora é a sua vez!', 'próximo', 'O balcão volta ao começo: o pão com a etiqueta 6, a cédula de 10 e o lugar do troco vazio.', 'Helena `apresentar`, expressão `satisfeita`, olhando para a câmera', 'tudo', 'passar a vez', 'reta-do-troco', 'troca de estado', pose='apresentar', plano_alvo='balcão'),
+            L('o troco está no bolso', 'próximo', 'Dedé guarda o troco no bolso e segura o pão; a etiqueta fica na vitrine do balcão.', 'Helena `apresentar`, expressão `satisfeita`; Dedé `comemorar`', 'etiqueta', 'fechar a compra', 'moeda-real', 'mover', pose='apresentar', plano_alvo='balcão'),
         ],
-        termina='O pão com a etiqueta 6 reais, a cédula de 10 e o lugar do troco vazio.'),
+        termina='Dedé com o pão e o troco no bolso, e a etiqueta do pão na vitrine do balcão.'),
+    K + 'a02-p03': dict(
+        elenco=['helena', 'dede-crianca'], cenario='balcao-padaria',
+        objetos=['pao', 'etiqueta', 'copo-suco', 'bala', 'moeda-real'],
+        linhas=[
+            L('Na padaria, Dedé leu os preços nas etiquetas', 'conjunto', 'Vitrine da padaria com três etiquetas viradas: a do pão, a do suco e a da bala. Dedé olha de perto; Helena entra pela esquerda.', 'Helena `apresentar`, expressão `satisfeita`; Dedé `curiosa`', 'vitrine', 'situar', 'cena', 'aparecer', pose='apresentar'),
+            L('um R, um cifrão e o número seis', 'próximo', 'A etiqueta do pão vira e se escreve aos poucos, uma peça por palavra falada: R, cifrão e 6.', 'Helena sai do quadro', 'pão', 'ler a etiqueta', 'etiqueta', 'contorno progressivo', plano_alvo='etiqueta do pão'),
+            L('querem dizer reais', 'próximo', 'O R e o cifrão ganham contorno, com a palavra reais embaixo.', 'sem personagem no quadro', 'etiqueta', 'o que o sinal diz', 'etiqueta', 'contorno progressivo', plano_alvo='etiqueta do pão'),
+            L('Na etiqueta do suco', 'próximo', 'A etiqueta do suco vira: R$ 2,50.', 'Dedé `apontar-d`', 'suco', 'outra etiqueta', 'copo-suco', 'aparecer', plano_alvo='etiqueta do suco'),
+            L('O que fica antes da vírgula são os reais', 'próximo', 'O 2 desce para um lugar com moedas de 1 real, e o 50 desce para um lugar com uma moeda de 50 centavos; a vírgula fica no meio.', 'Helena `apontar-d`, expressão `atencao`', 'etiqueta', 'separar as duas partes', 'etiqueta', 'separar e juntar', pose='apontar-d', plano_alvo='etiqueta do suco'),
+            L('Quanto custa o suco? Diga em voz alta.', 'comparação', 'A etiqueta R$ 2,50 parada, com as duas partes acesas. **Pausa de 4 s.**', 'Helena `escuta`, expressão `curiosa`; Dedé `pensar`', 'tudo', 'participação: ler o preço', 'etiqueta', 'lugar vazio pulsando', pose='escuta', pausa=4),
+            L('Dois reais e cinquenta centavos!', 'comparação', 'As duas moedas de 1 real e a de 50 centavos acendem, uma por vez.', 'Helena `apresentar`, expressão `satisfeita`; Dedé `comemorar`', 'etiqueta', 'conferir', 'moeda-real', 'contar', pose='apresentar'),
+            L('Nela está escrito zero vírgula cinquenta', 'próximo', 'A etiqueta da bala vira: R$ 0,50, com uma moeda de 50 centavos ao lado.', 'Helena `apontar-d`, expressão `atencao`', 'bala', 'só centavos', 'bala', 'aparecer', pose='apontar-d', plano_alvo='etiqueta da bala'),
+            L('Agora é a sua vez!', 'comparação', 'As três etiquetas voltam a ficar viradas; ao lado, moedas soltas e o lugar do troco vazio.', 'Helena `apresentar`, expressão `satisfeita`, olhando para a câmera', 'tudo', 'passar a vez', 'etiqueta', 'troca de estado', pose='apresentar'),
+        ],
+        termina='Três etiquetas viradas na vitrine, as moedas soltas e o lugar do troco vazio.'),
     }),
 3: dict(
     objetivo='Escolher pelo que protege agora e anotar o que entrou e o que saiu até reconhecer o saldo.',
     bncc='EF02MA20 · EF03MA06 · EF02MA06',
-    faca='Como no vídeo: separar a capa e a bola entre o que protege da chuva e o que pode esperar. A novidade é escolher de novo no dia do treino, com a bola do time furada. Agora outro caso: passar o lanche e o suco para os gastos e decidir se o saldo paga um caderno de quatro fichas.',
+    faca='Como no vídeo: separar a capa e a bola entre o que protege da chuva e o que pode esperar. A novidade é escolher de novo no dia do treino, com a bola do time furada. Agora outro caso: passar o lanche e o suco para os gastos e decidir se o saldo paga um caderno de quatro fichas. No desafio: dar nome à receita, à despesa e ao saldo e reconhecer um desejo.',
     clipes={
     K + 'a03-p01': dict(
         elenco=['helena', 'debinha-crianca'], cenario='vitrine-chuva',
@@ -170,6 +186,7 @@ AULAS = {
             L('Querer a bola é natural', 'médio', 'Helena em plano médio, sorrindo.', 'Helena `apresentar`, expressão `satisfeita`', 'vitrine ao fundo', 'acolher o desejo', 'helena', 'aparecer', pose='apresentar'),
             L('Mas Debinha já tem uma bola em casa', 'próximo', 'Um pequeno retrato da bola no quarto de Debinha abre no canto.', 'Helena `apontar-d` para o retrato', 'vitrine', 'informação nova', 'retrato-quarto', 'aparecer', pose='apontar-d'),
             L('é a capa que impede a roupa de molhar', 'conjunto', 'Debinha veste a capa e as gotas escorrem por ela.', 'Debinha `comemorar` curto, protegida', 'bola na vitrine', 'consequência', 'capa-chuva', 'troca de estado'),
+            L('é uma necessidade', 'comparação', 'A capa e a bola lado a lado; em cima da capa entra a palavra necessidade e, em cima da bola, a palavra desejo, uma por vez, quando são faladas.', 'Helena `apontar-e`, expressão `atencao`', 'vitrine', 'nomear', 'capa-chuva', 'comparar lado a lado', pose='apontar-e'),
             L('No outro dia, o sol apareceu', 'conjunto', 'Fusão para a mesma rua com sol: a turma, figurantes, de mochila; a capa pendurada num gancho.', 'Debinha `apresentar`, expressão `satisfeita`', 'rua', 'a situação muda', 'sol', 'troca de estado'),
             L('A capa ainda vem primeiro?', 'conjunto', 'A rua com sol e a capa pendurada, sem destaque. **Pausa de 3 s.**', 'Helena `escuta`, expressão `curiosa`; Debinha `pensar`', 'tudo', 'participação: escolher de novo', 'capa-chuva', 'lugar vazio pulsando', pose='escuta', pausa=3),
             L('Agora não!', 'conjunto', 'A capa fica no gancho; Debinha sai com a turma.', 'Debinha `comemorar`; Helena `apresentar`, expressão `descoberta`', 'rua', 'sintetizar', 'capa-chuva', 'troca de estado', pose='apresentar'),
@@ -181,6 +198,7 @@ AULAS = {
         linhas=[
             L('Dedé ganhou oito fichas da avó para o passeio', 'conjunto', 'Dedé à mesa com a carteira e oito fichas numa fileira. Helena entra pela esquerda.', 'Helena `apresentar`; Dedé `comemorar` curto', 'mesa', 'situar', 'cena', 'aparecer', pose='apresentar'),
             L('anotar tudo numa folha com duas colunas', 'superior', 'Vista de cima da folha: uma seta entrando no alto de uma coluna e uma seta saindo no alto da outra, sem palavras.', 'Helena sai do quadro', 'fichas', 'organizar', 'folha-colunas', 'aparecer', plano_alvo='folha'),
+            L('O que entra também se chama receita', 'superior', 'A palavra receita entra no alto da coluna do que entrou, e a palavra despesa, no alto da coluna do que saiu, uma por vez.', 'sem personagem no quadro', 'setas', 'nomear', 'folha-colunas', 'contorno progressivo', plano_alvo='folha'),
             L('o lanche custou três fichas', 'superior', 'Três fichas passam da carteira para a coluna do que saiu, uma por vez; o lanche aparece desenhado ao lado.', 'sem personagem no quadro', 'outras fichas', 'primeira saída', 'ficha', 'mover', plano_alvo='folha'),
             L('depois o suco custou mais duas', 'superior', 'Mais duas fichas passam para a mesma coluna, separadas das três por um pequeno espaço; o copo de suco aparece ao lado.', 'sem personagem no quadro', 'as três já movidas', 'segunda saída', 'ficha', 'mover', plano_alvo='folha'),
             L('Ih, as fichas sumiram!', 'superior', 'O Zappy pousa na beirada da folha, longe das colunas, e olha a carteira; as cinco fichas continuam à vista na coluna do que saiu.', 'Zappy fala, espantado; Helena, fora do quadro, de boca parada', 'fichas', 'engano comum do Zappy', 'zappy', 'mover', plano_alvo='folha', zappy='falando'),
@@ -348,14 +366,15 @@ AULAS = {
 8: dict(
     objetivo='Juntar parcelas e comparar com o preço para pagar hoje, ver que o mesmo dinheiro perde poder de compra quando o preço sobe e conhecer a inflação.',
     bncc='EF03MA07 · EF03MA24 · EF02MA06',
-    faca='Como no vídeo: passar as três parcelas e achar o total. A novidade é dizer quanto sai a mais. Agora outro caso: virar o dia na barraca e decidir se o preço de uma fruta basta para falar da feira inteira.',
+    faca='Como no vídeo: passar as três parcelas e achar o total. A novidade é dizer quanto sai a mais. Agora outro caso: virar o dia na barraca e decidir se o preço de uma fruta basta para falar da feira inteira. No desafio: ligar cada pagamento ao nome dele (à vista, em parcelas, no cartão de crédito) e dizer quando se paga a fatura.',
     clipes={
     K + 'a08-p01': dict(
         elenco=['helena', 'debinha-crianca'], cenario='loja-calendario',
-        objetos=['bicicleta-brinquedo', 'ficha', 'calendario-semanas', 'total-corrido'],
+        objetos=['bicicleta-brinquedo', 'ficha', 'calendario-semanas', 'total-corrido', 'cartao-credito', 'fatura'],
         linhas=[
             L('Debinha quer uma bicicleta de brinquedo', 'conjunto', 'Loja de brinquedos: Debinha diante da bicicleta. Helena entra pela esquerda.', 'Helena `apresentar`; Debinha `curiosa`', 'loja', 'situar', 'cena', 'aparecer', pose='apresentar'),
             L('ela custa seis fichas para pagar hoje', 'próximo', 'Seis fichas em fila ao lado da etiqueta.', 'Helena sai do quadro', 'bicicleta', 'preço à vista', 'ficha', 'aparecer', plano_alvo='etiqueta'),
+            L('Isso se chama pagar à vista', 'próximo', 'As palavras à vista entram embaixo das seis fichas em fila.', 'sem personagem no quadro', 'fichas', 'nomear', 'ficha', 'contorno progressivo', plano_alvo='etiqueta'),
             L('três parcelas de três fichas', 'comparação', 'Faixa de calendário com três semanas, cada uma com três lugares de ficha vazios.', 'sem personagem no quadro', 'fichas à vista', 'outro jeito de pagar', 'calendario-semanas', 'aparecer'),
             L('Três fichas por semana é pouquinho!', 'comparação', 'Debinha fala, apontando a faixa do calendário; os lugares das três semanas continuam vazios.', 'Debinha fala, expressão `satisfeita`', 'calendário', 'a opinião dela', 'debinha-crianca', 'troca de estado', voz='debinha-crianca', tom='[confident, clear, unhurried voice]'),
             L('quantas fichas vão sair até o fim?', 'comparação', 'Tudo parado. **Pausa de 3 s.**', 'Helena volta, `escuta`', 'tudo', 'participação: prever', 'calendario-semanas', 'lugar vazio pulsando', pose='escuta', pausa=3),
@@ -363,8 +382,11 @@ AULAS = {
             L('saem mais fichas do que pagando hoje', 'comparação', 'As seis fichas de hoje e as nove das parcelas lado a lado, na mesma escala.', 'Helena `apontar-d`, expressão `atencao`', 'calendário', 'comparar', 'ficha', 'comparar lado a lado', pose='apontar-d'),
             L('Debinha leva a bicicleta hoje', 'conjunto', 'Debinha sai com a bicicleta; as duas semanas seguintes do calendário continuam com os lugares marcados.', 'Debinha `comemorar` curto; Helena `pensar`', 'calendário', 'compromisso', 'calendario-semanas', 'troca de estado', pose='pensar'),
             L('Parcela é um compromisso', 'conjunto', 'As semanas do calendário ganham um laço que as liga à loja.', 'Helena `apresentar`, expressão `atencao`', 'bicicleta', 'nomear a ideia', 'calendario-semanas', 'contorno progressivo', pose='apresentar'),
+            L('E o cartão de crédito?', 'médio', 'Um cartão desenhado, sem marca, nome nem número, aparece ao lado de Helena.', 'Helena `apresentar`, expressão `curiosa`', 'calendário pequeno', 'outro jeito de pagar', 'cartao-credito', 'aparecer', pose='apresentar'),
+            L('que se chama fatura', 'comparação', 'As fichas do cartão chegam à loja; no mês seguinte do calendário aparece uma folha com a palavra fatura, e fichas saem da carteira da avó até ela.', 'Helena `apontar-d`, expressão `atencao`', 'loja', 'a conta vem depois', 'fatura', 'mover', pose='apontar-d'),
+            L('o cartão não é dinheiro a mais', 'comparação', 'O cartão de um lado e a fatura do outro, ligados por um laço.', 'Helena `apresentar`, expressão `atencao`', 'fatura', 'guardar a ideia', 'cartao-credito', 'contorno progressivo', pose='apresentar'),
         ],
-        termina='Debinha com a bicicleta e as semanas do calendário ligadas à loja por um laço.'),
+        termina='O cartão ligado à fatura por um laço, com o calendário das parcelas pequeno ao lado.'),
     K + 'a08-p02': dict(
         elenco=['helena', 'dede-crianca', 'zappy'], cenario='feira-frutas',
         objetos=['ficha', 'maca', 'etiqueta', 'sacola', 'foto-moldura', 'calendario-folhas', 'interrogacao', 'figurantes-feira'],
@@ -387,7 +409,7 @@ AULAS = {
 9: dict(
     objetivo='Reconhecer o IPCA como o número de uma cesta de muitos preços e a Selic como a taxa de referência dos juros, com a meta decidida pelo Copom.',
     bncc='EF03MA27 · EF35LP03 · EF02MA20',
-    faca='Como no vídeo: comparar o pão com a cesta inteira de um mês para o outro. A novidade é dizer que número acompanha a cesta. Agora outro caso: abrir a notícia da reunião do Copom, ver o que mudou e dizer quem decidiu.',
+    faca='Como no vídeo: comparar o pão com a cesta inteira de um mês para o outro. A novidade é dizer que número acompanha a cesta. Agora outro caso: abrir a notícia da reunião do Copom, ver o que mudou e dizer o que costuma acontecer com o empréstimo. No desafio: ligar IPCA, Selic e Copom ao que cada um conta e prever o empréstimo quando a Selic desce.',
     clipes={
     K + 'a09-p01': dict(
         elenco=['helena', 'debinha-crianca', 'zappy'], cenario='jornal-padaria',
@@ -402,23 +424,40 @@ AULAS = {
             L('Ela subiu, desceu ou ficou igual?', 'comparação', 'As duas cestas paradas, sem destaque. **Pausa de 3 s.**', 'Helena `escuta`, expressão `curiosa`; Debinha `pensar`', 'tudo', 'participação: comparar', 'total-cesta', 'lugar vazio pulsando', pose='escuta', pausa=3),
             L('Subiu!', 'comparação', 'O número 105 ganha contorno e uma seta para cima.', 'Helena `apontar-d`, expressão `satisfeita`; Debinha `comemorar`', 'cesta do mês passado', 'conferir', 'total-cesta', 'contorno progressivo', pose='apontar-d'),
             L('Ele se chama IPCA', 'conjunto', 'A cesta aparece sobre um mapa simples do Brasil com várias cidades marcadas, e a sigla IPCA fica embaixo dela.', 'Helena `apresentar`, expressão `atencao`', 'cesta', 'nomear', 'mapa-brasil', 'aparecer', pose='apresentar'),
-            L('está falando da cesta inteira', 'conjunto', 'O sorvete e o pão ficam pequenos ao lado da cesta grande, que pisca uma vez.', 'Helena `apresentar`, expressão `satisfeita`; Debinha fecha o jornal', 'mapa', 'guardar a ideia', 'cesta-ipca', 'comparar lado a lado', pose='apresentar'),
+            L('subiu cinco por cento', 'comparação', 'A cesta de 100 e a de 105 voltam lado a lado; os 5 reais a mais ganham contorno, com 5% ao lado.', 'Helena `apontar-d`, expressão `atencao`', 'cestas', 'ligar com por cento', 'total-cesta', 'contorno progressivo', pose='apontar-d'),
+            L('Ele fala da cesta inteira', 'conjunto', 'O sorvete e o pão ficam pequenos ao lado da cesta grande, que pisca uma vez.', 'Helena `apresentar`, expressão `satisfeita`; Debinha fecha o jornal', 'mapa', 'guardar a ideia', 'cesta-ipca', 'comparar lado a lado', pose='apresentar'),
         ],
         termina='A cesta grande com a sigla IPCA, e o sorvete e o pão pequenos ao lado.'),
     K + 'a09-p02': dict(
-        elenco=['helena', 'zappy'], cenario='predio-banco-central',
-        objetos=['cesta-ipca', 'jornal-vila', 'meme-maestro', 'predio-banco-central', 'mesa-reuniao', 'ponteiro', 'seta-emprestimo', 'etiqueta-pao', 'figurantes-reuniao'],
+        elenco=['helena', 'zappy'], cenario='mesa-noticias',
+        objetos=['cesta-ipca', 'jornal-vila', 'meme-maestro', 'ponteiro', 'seta-emprestimo'],
         linhas=[
             L('O IPCA conta como andam os preços', 'médio', 'A cesta com a sigla IPCA, pequena, ao lado de Helena.', 'Helena `apresentar`, expressão `satisfeita`', 'fundo', 'retomar a parte 1', 'cesta-ipca', 'aparecer', pose='apresentar'),
             L('nela aparece a palavra Selic', 'próximo', 'Outra página do jornal, com a palavra Selic e uma seta de dinheiro emprestado.', 'Helena sai do quadro', 'jornal', 'a palavra nova', 'jornal-vila', 'troca de estado', plano_alvo='jornal'),
             L('Selic é nome de bicho?', 'médio', 'O Zappy pousa ao lado do jornal, sem cobrir a palavra, e fala.', 'Zappy fala, curioso; Helena sorri, de boca parada', 'jornal', 'a pergunta do Zappy', 'zappy', 'mover', zappy='falando'),
-            L('como o maestro que marca o ritmo', 'médio', 'Meme vetorial de 2 a 3 s: um maestro mexe a batuta e a banda segue no mesmo ritmo.', 'Helena `apresentar`, expressão `descoberta`', 'fundo', 'analogia', 'meme-maestro', 'troca de estado', pose='apresentar'),
-            L('um grupo do Banco Central, chamado Copom', 'conjunto', 'Um prédio desenhado sem marca, com o nome Banco Central; por dentro, um grupo de figurantes em volta de uma mesa, com a palavra Copom.', 'Helena `apontar-d`, expressão `atencao`', 'prédio', 'quem decide', 'mesa-reuniao', 'aparecer', pose='apontar-d'),
-            L('ela passou de dez para doze por cento', 'comparação', 'Um ponteiro sai de 10% e para em 12%.', 'sem personagem no quadro', 'mesa', 'o que mudou', 'ponteiro', 'mover'),
-            L('pegar emprestado costuma ficar mais caro', 'comparação', 'Ao lado do ponteiro, um empréstimo com uma pilha de juro um pouco maior.', 'Helena `apontar-d`, expressão `atencao`', 'ponteiro', 'consequência', 'seta-emprestimo', 'comparar lado a lado', pose='apontar-d'),
-            L('costuma ficar mais caro ou mais barato?', 'comparação', 'O ponteiro volta para 10% e a pilha de juro fica escondida atrás de uma nuvem. **Pausa de 3 s.**', 'Helena `escuta`, expressão `curiosa`', 'tudo', 'participação: prever', 'seta-emprestimo', 'lugar vazio pulsando', pose='escuta', pausa=3),
-            L('Mais barato!', 'comparação', 'A nuvem sai e a pilha de juro aparece menor.', 'Helena `apresentar`, expressão `satisfeita`', 'ponteiro', 'conferir', 'seta-emprestimo', 'troca de estado', pose='apresentar'),
-            L('não escolhe o preço do pão', 'comparação', 'De um lado, a mesa do Copom com o ponteiro; do outro, o padeiro com a etiqueta do pão.', 'Helena `apontar-e`, expressão `atencao`', 'tudo', 'quem decide cada coisa', 'etiqueta-pao', 'comparar lado a lado', pose='apontar-e'),
+            L('como a banda olha para o maestro', 'médio', 'Meme vetorial de 2 a 3 s: um maestro mexe a batuta, e a banda segue no mesmo ritmo.', 'Helena `apresentar`, expressão `descoberta`', 'fundo', 'analogia', 'meme-maestro', 'troca de estado', pose='apresentar'),
+            L('E o que muda para quem pede dinheiro emprestado?', 'comparação', 'De um lado, um ponteiro com 10%; do outro, um empréstimo com uma pilha pequena de juro.', 'Helena `apresentar`, expressão `curiosa`', 'ponteiro', 'ligar os dois', 'seta-emprestimo', 'comparar lado a lado', pose='apresentar'),
+            L('a Selic passou de dez para doze por cento', 'comparação', 'O ponteiro sai de 10% e para em 12%.', 'sem personagem no quadro', 'pilha de juro', 'o que mudou', 'ponteiro', 'mover'),
+            L('pegar emprestado costuma ficar mais caro', 'comparação', 'Ao lado do ponteiro, a pilha de juro do empréstimo fica um pouco maior.', 'Helena `apontar-d`, expressão `atencao`', 'ponteiro', 'consequência', 'seta-emprestimo', 'troca de estado', pose='apontar-d'),
+            L('costuma ficar mais caro ou mais barato?', 'comparação', 'O ponteiro volta para 10%, e a pilha de juro fica escondida atrás de uma nuvem. **Pausa de 3 s.**', 'Helena `escuta`, expressão `curiosa`', 'tudo', 'participação: prever', 'seta-emprestimo', 'lugar vazio pulsando', pose='escuta', pausa=3),
+            L('Mais barato!', 'comparação', 'A nuvem sai, e a pilha de juro aparece menor.', 'Helena `apresentar`, expressão `satisfeita`', 'ponteiro', 'conferir', 'seta-emprestimo', 'troca de estado', pose='apresentar'),
+            L('os outros juros costumam subir com ela', 'comparação', 'Três ponteiros pequenos, sem número, sobem com o da Selic e depois descem com ele.', 'Helena `apontar-d`, expressão `atencao`', 'tudo', 'guardar a ideia', 'ponteiro', 'mover', pose='apontar-d'),
+            L('Mas quem será que decide esse número?', 'comparação', 'O ponteiro da Selic parado, com um ponto de interrogação em cima.', 'Helena `pensar`, expressão `curiosa`', 'ponteiros', 'abrir a próxima parte', 'ponteiro', 'lugar vazio pulsando', pose='pensar'),
+        ],
+        termina='O ponteiro da Selic parado, com um ponto de interrogação em cima.'),
+    K + 'a09-p03': dict(
+        elenco=['helena'], cenario='predio-banco-central',
+        objetos=['meme-maestro', 'predio-banco-central', 'mesa-reuniao', 'ponteiro', 'etiqueta-pao', 'figurantes-reuniao', 'cesta-ipca', 'jornal-vila'],
+        linhas=[
+            L('O maestro da banda é uma pessoa', 'médio', 'O maestro da parte anterior, pequeno, ao lado de Helena.', 'Helena `apresentar`, expressão `satisfeita`', 'fundo', 'retomar a parte 2', 'meme-maestro', 'aparecer', pose='apresentar'),
+            L('um banco diferente dos outros: o Banco Central', 'conjunto', 'Um prédio desenhado sem marca, com o nome Banco Central.', 'Helena `apontar-d`, expressão `atencao`', 'rua', 'quem é', 'predio-banco-central', 'aparecer', pose='apontar-d'),
+            L('Ele ajuda a cuidar do dinheiro do país inteiro', 'conjunto', 'Do prédio saem linhas finas até várias casas, lojas e bancos pequenos.', 'Helena `apresentar`, expressão `atencao`', 'prédio', 'para que serve', 'predio-banco-central', 'contorno progressivo', pose='apresentar'),
+            L('um grupo chamado Copom', 'conjunto', 'Dentro do prédio, um grupo de figurantes em volta de uma mesa, com a palavra Copom.', 'Helena sai do quadro', 'prédio', 'quem decide', 'mesa-reuniao', 'aparecer'),
+            L('sobe, desce ou fica igual', 'comparação', 'Em cima da mesa, o ponteiro da Selic com três setas: para cima, para baixo e parado, uma por palavra falada.', 'sem personagem no quadro', 'mesa', 'o que é decidido', 'ponteiro', 'contar'),
+            L('ele olha a inflação', 'comparação', 'A cesta com a sigla IPCA aparece na mesa da reunião.', 'Helena `apontar-d`, expressão `atencao`', 'ponteiro', 'antes de decidir', 'cesta-ipca', 'aparecer', pose='apontar-d'),
+            L('quem escolhe: o Copom ou a padaria?', 'comparação', 'De um lado, a mesa do Copom com o ponteiro; do outro, o padeiro com a etiqueta do pão em branco. **Pausa de 3 s.**', 'Helena `escuta`, expressão `curiosa`', 'tudo', 'participação: escolher', 'etiqueta-pao', 'lugar vazio pulsando', pose='escuta', pausa=3),
+            L('A padaria!', 'comparação', 'O padeiro escreve o preço na etiqueta do pão.', 'Helena `apontar-e`, expressão `satisfeita`', 'mesa do Copom', 'conferir', 'etiqueta-pao', 'troca de estado', pose='apontar-e'),
+            L('O IPCA mostra os preços, a Selic é a taxa, e o Copom decide a meta dela', 'comparação', 'Três desenhos entram um por vez, com o nome embaixo: a cesta com IPCA, o ponteiro com Selic e a mesa com Copom.', 'Helena `contar-dedos`, expressão `atencao`', 'tudo', 'juntar os três nomes', 'mesa-reuniao', 'contar', pose='contar-dedos'),
             L('Agora é a sua vez!', 'comparação', 'Duas notícias em branco: uma com o desenho da cesta e outra com o do ponteiro.', 'Helena `apresentar`, expressão `satisfeita`, olhando para a câmera', 'tudo', 'passar a vez', 'jornal-vila', 'troca de estado', pose='apresentar'),
         ],
         termina='Duas notícias em branco, uma com a cesta e outra com o ponteiro.'),
@@ -467,7 +506,7 @@ AULAS = {
 11: dict(
     objetivo='Dizer de onde veio o aumento do dinheiro guardado e escolher a caixa com a liquidez certa para o dia em que o dinheiro vai ser usado.',
     bncc='EF02MA06 · EF02MA18 · EF03MA22',
-    faca='Como no vídeo: separar das cinco fichas só o depósito novo. A novidade é dizer de onde vem o próximo aumento. Agora outro caso: avançar o calendário, achar a caixa com mais liquidez e dizer quais servem no dia cinco.',
+    faca='Como no vídeo: separar das cinco fichas só o depósito novo. A novidade é dizer de onde vem o próximo aumento. Agora outro caso: avançar o calendário, achar a caixa com mais liquidez e dizer quais servem no dia cinco. No desafio: separar a surpresa do plano com data e escolher onde fica a reserva de emergência.',
     clipes={
     K + 'a11-p01': dict(
         elenco=['helena', 'debinha-crianca'], cenario='mesa-cofrinho',
@@ -498,6 +537,7 @@ AULAS = {
             L('um líquido que corre fácil', 'médio', 'Meme vetorial de 2 s: a água sai fácil de um copo inclinado, e as fichas saem da caixa A do mesmo jeito.', 'Helena `apontar-d`, expressão `descoberta`', 'caixas', 'comparação do dia a dia', 'meme-agua', 'troca de estado', pose='apontar-d'),
             L('A caixa A tem mais liquidez do que a caixa B', 'comparação', 'As duas caixas lado a lado, uma aberta e a outra com o cadeado.', 'Helena `apontar-e`, expressão `atencao`', 'calendário', 'sintetizar', 'caixa-b-cadeado', 'comparar lado a lado', pose='apontar-e'),
             L('vale pensar no dia em que você vai usar', 'comparação', 'O bilhete do passeio para sobre um dia do calendário e pisca uma vez.', 'Helena `apontar-d`, expressão `atencao`; Dedé `pensar`', 'caixas', 'guardar a ideia', 'bilhete-passeio', 'trajeto', pose='apontar-d'),
+            L('se chama reserva de emergência', 'comparação', 'Uma torneira pingando e um punhado de fichas ao lado, com o nome reserva de emergência; as fichas vão para a caixa A, a que já abre.', 'Helena `apontar-e`, expressão `atencao`', 'caixa B', 'nomear', 'caixa-a-aberta', 'mover', pose='apontar-e'),
             L('Agora é a sua vez!', 'comparação', 'O calendário volta para hoje, com as duas caixas fechadas e a seta de avançar.', 'Helena `apresentar`, expressão `satisfeita`, olhando para a câmera', 'tudo', 'passar a vez', 'calendario-dias', 'troca de estado', pose='apresentar'),
         ],
         termina='O calendário em hoje, as duas caixas fechadas e a seta de avançar; nada é escolhido.'),
@@ -584,7 +624,7 @@ AULAS = {
 14: dict(
     objetivo='Separar quando dá para tirar o dinheiro da poupança e quando o rendimento chega, e seguir um empréstimo até o Tesouro Nacional.',
     bncc='EF02MA18 · EF03MA22 · EF02MA20',
-    faca='Como no vídeo: avançar o calendário da poupança até o aniversário e dizer o que se recebe no dia vinte. A novidade é decidir se guardar em casa também é poupar. Agora outro caso: levar cada plano para o título curto ou comprido e dizer quem recebeu o empréstimo.',
+    faca='Como no vídeo: avançar o calendário da poupança até o aniversário e dizer o que se recebe no dia vinte. A novidade é decidir se guardar em casa também é poupar. Agora outro caso: levar cada plano para o título curto ou comprido e dizer quem recebeu o empréstimo. No desafio: ver para onde vai o dinheiro em cada jeito de guardar e dizer o que é investir.',
     clipes={
     K + 'a14-p01': dict(
         elenco=['helena', 'debinha-crianca', 'dede-crianca', 'zappy'], cenario='casa-calendario',
@@ -614,6 +654,7 @@ AULAS = {
             L('O dinheiro sai da família', 'conjunto', 'As fichas percorrem a seta e chegam ao prédio.', 'Debinha `apontar-d`', 'família e prédio', 'seguir o dinheiro', 'ficha', 'trajeto'),
             L('que se chama Tesouro Nacional', 'próximo', 'Dentro do prédio, um cofre recebe as fichas, com o nome Tesouro Nacional.', 'Helena `apontar-d`, expressão `atencao`', 'prédio', 'nomear', 'cofre-tesouro', 'aparecer', pose='apontar-d', plano_alvo='cofre'),
             L('nessa data o dinheiro volta com um pouco a mais', 'comparação', 'Um calendário com uma data marcada e uma seta de volta tracejada, com uma ficha a mais.', 'Helena `apresentar`, expressão `atencao`', 'seta', 'a volta', 'calendario-data', 'aparecer', pose='apresentar'),
+            L('se chama investir', 'próximo', 'A ficha a mais acende, e a palavra investir aparece embaixo da seta de ida e da seta de volta.', 'Helena `apresentar`, expressão `atencao`', 'calendário', 'nomear', 'ficha', 'contorno progressivo', pose='apresentar', plano_alvo='calendário'),
             L('Tem combinado curto, de um ano', 'comparação', 'Duas linhas do tempo: uma curta, com uma marca, e outra comprida, com dez.', 'Helena `apontar-d`, expressão `atencao`', 'prédio', 'prazos', 'linhas-do-tempo', 'comparar lado a lado', pose='apontar-d'),
             L('Para uma viagem no ano que vem, qual deles serve?', 'comparação', 'As duas linhas do tempo paradas e uma mala desenhada. **Pausa de 3 s.**', 'Helena `escuta`, expressão `curiosa`; Debinha `pensar`', 'tudo', 'participação: escolher', 'linhas-do-tempo', 'lugar vazio pulsando', pose='escuta', pausa=3),
             L('O curto!', 'comparação', 'A mala vai para o fim da linha curta.', 'Helena `apontar-e`, expressão `satisfeita`; Debinha `comemorar`', 'linha comprida', 'conferir', 'mala', 'mover', pose='apontar-e'),
@@ -624,7 +665,7 @@ AULAS = {
 15: dict(
     objetivo='Conhecer o Tesouro Direto e o Educa+ e reconhecer o CDB como um empréstimo que o banco devolve.',
     bncc='EF03MA22 · EF03MA27 · EF02MA20',
-    faca='Como no vídeo: avançar os anos do Educa+ e achar quando o dinheiro volta mês a mês. A novidade é decidir se o título garante a vaga na faculdade. Agora outro caso: levar o título público, o CDB e o Educa+ para quem devolve e dizer o nome do que eles têm em comum.',
+    faca='Como no vídeo: avançar os anos do Educa+ e achar quando o dinheiro volta mês a mês. A novidade é decidir se o título garante a vaga na faculdade. Agora outro caso: levar o título público, o CDB e o Educa+ para quem devolve e dizer o nome do que eles têm em comum. No desafio: ligar cada regra ao nome do título, Prefixado, Selic ou IPCA+.',
     clipes={
     K + 'a15-p01': dict(
         elenco=['helena', 'dede-crianca'], cenario='computador-casa',
@@ -653,14 +694,27 @@ AULAS = {
             L('O banco! Foi ele', 'conjunto', 'Uma seta de volta tracejada sai do banco em direção à avó.', 'Helena `apontar-d`, expressão `satisfeita`; Debinha `comemorar`', 'seta de ida', 'conferir', 'seta-volta', 'contorno progressivo', pose='apontar-d'),
             L('No título público, a seta chega ao Tesouro Nacional', 'comparação', 'As duas setas lado a lado: uma chega ao banco, com CDB, e a outra chega ao cofre do governo, com título público.', 'Helena `apontar-e`, expressão `atencao`', 'tudo', 'comparar', 'cofre-tesouro', 'comparar lado a lado', pose='apontar-e'),
             L('Os dois são renda fixa', 'comparação', 'Um laço junta os dois cartões, com as palavras renda fixa.', 'Helena `apresentar`, expressão `satisfeita`', 'setas', 'sintetizar', 'calendario-data', 'contorno progressivo', pose='apresentar'),
-            L('Agora é a sua vez!', 'comparação', 'As duas setas de ida paradas e os lugares de quem devolve vazios.', 'Helena `apresentar`, expressão `satisfeita`, olhando para a câmera', 'tudo', 'passar a vez', 'seta-volta', 'troca de estado', pose='apresentar'),
         ],
-        termina='As setas até o banco e até o cofre do governo, com os lugares de quem devolve vazios.'),
+        termina='Os dois cartões, o do CDB e o do título público, juntos por um laço com as palavras renda fixa.'),
+    K + 'a15-p03': dict(
+        elenco=['helena', 'debinha-crianca'], cenario='cartoes-setas',
+        objetos=['cartao-titulo', 'cadeado', 'ponteiro', 'cesta-ipca', 'bilhetes-debinha', 'figurante-avo'],
+        linhas=[
+            L('Vamos voltar ao Tesouro Direto', 'médio', 'A loja desenhada do Tesouro Direto, com uma prateleira de três cartões virados, ao lado de Helena.', 'Helena `apresentar`, expressão `satisfeita`', 'fundo', 'retomar a parte 1', 'cartao-titulo', 'aparecer', pose='apresentar'),
+            L('as mesmas regras dos três bilhetes de Debinha', 'comparação', 'Debinha mostra os três bilhetes da aula dos combinados: o do cadeado, o do ponteiro e o dos dois juntos.', 'Debinha `apontar-d`, expressão `satisfeita`', 'prateleira', 'lembrar o que já sabe', 'bilhetes-debinha', 'aparecer'),
+            L('O primeiro é o Tesouro Prefixado', 'próximo', 'O primeiro cartão vira: um cadeado fechado e o nome Tesouro Prefixado.', 'Helena `apontar-d`, expressão `atencao`', 'outros dois cartões', 'primeira regra', 'cadeado', 'troca de estado', pose='apontar-d', plano_alvo='primeiro cartão'),
+            L('O segundo é o Tesouro Selic', 'próximo', 'O segundo cartão vira: um ponteiro que se mexe e o nome Tesouro Selic.', 'sem personagem no quadro', 'primeiro cartão', 'segunda regra', 'ponteiro', 'troca de estado', plano_alvo='segundo cartão'),
+            L('O terceiro mistura os dois', 'próximo', 'O terceiro cartão vira: a cesta de preços, o sinal de mais e um cadeado pequeno, com o nome Tesouro IPCA+.', 'Helena `apontar-d`, expressão `atencao`', 'dois primeiros cartões', 'terceira regra', 'cesta-ipca', 'troca de estado', pose='apontar-d', plano_alvo='terceiro cartão'),
+            L('Qual dos três serve?', 'comparação', 'Os três cartões lado a lado, com o mesmo destaque; a avó, figurante, olha para eles. **Pausa de 4 s.**', 'Helena `escuta`, expressão `curiosa`; Debinha `pensar`', 'tudo', 'participação: escolher', 'cartao-titulo', 'lugar vazio pulsando', pose='escuta', pausa=4),
+            L('O Prefixado!', 'comparação', 'O cartão do cadeado vai para a mão da avó.', 'Helena `apresentar`, expressão `satisfeita`; Debinha `comemorar`', 'outros cartões', 'conferir', 'cadeado', 'mover', pose='apresentar'),
+            L('Agora é a sua vez!', 'comparação', 'Os três cartões voltam para a prateleira sem os nomes, só com o cadeado, o ponteiro e a cesta.', 'Helena `apresentar`, expressão `satisfeita`, olhando para a câmera', 'tudo', 'passar a vez', 'cartao-titulo', 'troca de estado', pose='apresentar'),
+        ],
+        termina='A prateleira com os três cartões sem nome: o cadeado, o ponteiro e a cesta.'),
     }),
 16: dict(
     objetivo='Reconhecer a debênture como empréstimo para uma empresa e conferir na regra o que o FGC protege.',
     bncc='EF02MA20 · EF03MA27 · EF15LP03',
-    faca='Como no vídeo: separar o empréstimo do pedacinho da empresa. A novidade é incluir o CDB e dizer quem devolve a debênture. Agora outro caso: separar os cartões com e sem o escudo do FGC e decidir se estar na mesma vitrine basta.',
+    faca='Como no vídeo: separar o empréstimo do pedacinho da empresa. A novidade é incluir o CDB e dizer quem devolve a debênture. Agora outro caso: separar os cartões com e sem o escudo do FGC e decidir se estar na mesma vitrine basta. No desafio: dizer qual escudo cuida de cada lugar, FGC, FGCoop ou nenhum.',
     clipes={
     K + 'a16-p01': dict(
         elenco=['helena', 'debinha-crianca'], cenario='cartoes-setas',
@@ -681,7 +735,7 @@ AULAS = {
         termina='Os dois cartões da fábrica lado a lado: a debênture com a seta de volta e o pedacinho com a fatia.'),
     K + 'a16-p02': dict(
         elenco=['helena', 'debinha-crianca'], cenario='vitrine-banco',
-        objetos=['cartao-emprestimo', 'predio-banco', 'seta-volta', 'ficha', 'escudo', 'capacete', 'joelheira', 'bicicleta', 'casa-cooperativa', 'cartao-vitrine'],
+        objetos=['cartao-emprestimo', 'predio-banco', 'seta-volta', 'ficha', 'escudo', 'capacete', 'joelheira', 'bicicleta', 'cartao-vitrine'],
         linhas=[
             L('Na debênture, quem devolve é a empresa', 'médio', 'O cartão da debênture com a seta de volta, pequeno, ao lado de Helena.', 'Helena `apresentar`, expressão `satisfeita`', 'fundo', 'retomar a parte 1', 'cartao-emprestimo', 'aparecer', pose='apresentar'),
             L('Mas o que acontece se um banco fechar e não conseguir devolver?', 'médio', 'Um banco desenhado, sem nome nem logotipo, com a porta fechada; a seta de volta se apaga. **Pausa de 3 s.**', 'Helena `escuta`, expressão `duvida`', 'tudo', 'participação: prever', 'seta-volta', 'troca de estado', pose='escuta', pausa=3),
@@ -690,11 +744,24 @@ AULAS = {
             L('esse escudo não protege tudo', 'próximo', 'O escudo encolhe até o tamanho das fichas guardadas.', 'Helena `pensar`, expressão `atencao`', 'fichas', 'limite', 'escudo', 'troca de estado', pose='pensar', plano_alvo='fichas'),
             L('É como o capacete da bicicleta', 'conjunto', 'Debinha de bicicleta, com capacete.', 'Debinha `apontar-e` para o capacete, expressão `satisfeita`', 'calçada', 'analogia', 'capacete', 'aparecer'),
             L('põe também a joelheira', 'conjunto', 'Debinha põe a joelheira e sai pedalando.', 'Debinha `comemorar`', 'capacete', 'consequência', 'joelheira', 'aparecer'),
-            L('E a cooperativa de crédito?', 'conjunto', 'Uma casa da Vila com o nome cooperativa; as pessoas que guardam dinheiro lá, figurantes, dão as mãos em volta dela.', 'Helena `apresentar`, expressão `curiosa`', 'rua', 'outro lugar de guardar', 'casa-cooperativa', 'aparecer', pose='apresentar'),
-            L('Ela tem outro escudo, só das cooperativas', 'comparação', 'Dois escudos lado a lado, de formas diferentes: um com a sigla FGC, sobre o banco, e outro sobre a cooperativa.', 'Helena `apontar-d`, expressão `atencao`', 'prédios', 'distinguir as proteções', 'escudo', 'comparar lado a lado', pose='apontar-d'),
-            L('Agora é a sua vez!', 'conjunto', 'A vitrine do banco com três cartões virados, o escudo do FGC em cima e dois espaços vazios embaixo, um com o escudo e outro sem.', 'Helena `apresentar`, expressão `satisfeita`, olhando para a câmera', 'tudo', 'passar a vez', 'escudo', 'troca de estado', pose='apresentar'),
+            L('isto está na regra do FGC?', 'comparação', 'O escudo do FGC em cima, com a regra desenhada, e quatro cartões embaixo: poupança, CDB, debênture e ação.', 'Helena `apresentar`, expressão `atencao`', 'escudo', 'a pergunta certa', 'cartao-vitrine', 'aparecer', pose='apresentar'),
+            L('A poupança e o CDB estão', 'comparação', 'Os cartões da poupança e do CDB entram embaixo do escudo; o da debênture e o da ação ficam ao lado, fora dele.', 'Helena `apontar-d`, expressão `satisfeita`', 'escudo', 'dentro e fora', 'escudo', 'separar e juntar', pose='apontar-d'),
         ],
-        termina='Vitrine com três cartões virados, o escudo acima e dois espaços vazios.'),
+        termina='O escudo do FGC sobre a poupança e o CDB, com a debênture e a ação do lado de fora.'),
+    K + 'a16-p03': dict(
+        elenco=['helena', 'dede-crianca'], cenario='vitrine-banco',
+        objetos=['casa-cooperativa', 'predio-banco', 'escudo', 'escudo-cooperativa', 'ficha', 'figurante-avo', 'cartao-vitrine'],
+        linhas=[
+            L('A avó de Dedé guarda o dinheiro num lugar que parece um banco', 'conjunto', 'Uma casa da Vila com o nome cooperativa de crédito; a avó, figurante, entra com fichas, e Dedé vai junto. Helena entra pela esquerda.', 'Helena `apresentar`, expressão `satisfeita`; Dedé `curiosa`', 'rua', 'situar', 'casa-cooperativa', 'aparecer', pose='apresentar'),
+            L('É como um clube', 'conjunto', 'As pessoas que guardam dinheiro lá, figurantes, dão as mãos em volta da casa.', 'Helena `apontar-d`, expressão `descoberta`', 'casa', 'analogia', 'casa-cooperativa', 'contorno progressivo', pose='apontar-d'),
+            L('E se a cooperativa fechar e não conseguir devolver?', 'médio', 'A casa com a porta fechada; a seta de volta se apaga.', 'Helena `pensar`, expressão `duvida`', 'casa', 'o problema', 'casa-cooperativa', 'troca de estado', pose='pensar'),
+            L('que se chama FGCoop', 'próximo', 'Um escudo de outra forma e outra cor desce sobre a casa, com o nome FGCoop.', 'Helena `apontar-d`, expressão `atencao`', 'casa', 'nomear', 'escudo-cooperativa', 'aparecer', pose='apontar-d', plano_alvo='escudo'),
+            L('O FGC cuida dos bancos', 'comparação', 'Os dois escudos lado a lado: o do FGC sobre o banco e o do FGCoop sobre a cooperativa.', 'Helena `apontar-e`, expressão `atencao`', 'prédios', 'comparar', 'escudo', 'comparar lado a lado', pose='apontar-e'),
+            L('Ele lembra o começo de qual palavra?', 'próximo', 'O nome FGCoop grande, com as quatro últimas letras acesas. **Pausa de 3 s.**', 'Helena `escuta`, expressão `curiosa`; Dedé `pensar`', 'tudo', 'participação: achar a pista do nome', 'escudo-cooperativa', 'lugar vazio pulsando', pose='escuta', pausa=3, plano_alvo='escudo'),
+            L('Cooperativa!', 'próximo', 'As quatro letras acesas viram o começo da palavra cooperativa.', 'Helena `apresentar`, expressão `satisfeita`; Dedé `comemorar`', 'escudo', 'conferir', 'escudo-cooperativa', 'troca de estado', pose='apresentar', plano_alvo='escudo'),
+            L('Agora é a sua vez!', 'comparação', 'Os dois escudos em cima, sem prédio embaixo, e três cartões virados.', 'Helena `apresentar`, expressão `satisfeita`, olhando para a câmera', 'tudo', 'passar a vez', 'cartao-vitrine', 'troca de estado', pose='apresentar'),
+        ],
+        termina='Os dois escudos sem prédio embaixo e três cartões virados.'),
     }),
 17: dict(
     objetivo='Ver que o preço de uma ação pode subir ou cair, por isso ela é renda variável, e que o dividendo sai do lucro e não é garantido.',

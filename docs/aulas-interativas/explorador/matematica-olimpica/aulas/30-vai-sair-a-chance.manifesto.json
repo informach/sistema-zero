@@ -55,7 +55,7 @@
                     "",
                     "Quase todas as bolas são azuis."
                   ],
-                  "explanation": "Isso! Há só 1 vermelha entre 5 azuis: é pouco provável, mas pode acontecer."
+                  "explanation": "Isso! Mais azuis no saco, mais chance de sair azul. Com 1 vermelha entre 5 azuis, ela é pouco provável, mas pode sair."
                 }
               }
             },

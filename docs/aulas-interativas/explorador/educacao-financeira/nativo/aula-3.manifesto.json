@@ -35,7 +35,7 @@
                 "config": {
                   "mechanic": "aula_exp_financas",
                   "cena": 5,
-                  "depois": "Saiu o sol, e a bola do time furou. O que faz falta agora?",
+                  "depois": "Saiu o sol. O time vai treinar, e a bola furou. O que faz falta agora?",
                   "leituras": [
                     "Debinha vai sair na chuva. Já tem uma bola. A vitrine anuncia uma nova. Cartões. Bola nova, Capa de chuva. Grupos. Protege da chuva, Pode esperar.",
                     "Uma bola ou Uma capa."
@@ -45,7 +45,8 @@
                   "painel": {
                     "tipo": "pares",
                     "itens": ["Bola nova", "Capa de chuva"],
-                    "destinos": ["Protege da chuva", "Pode esperar"]
+                    "destinos": ["Protege da chuva", "Pode esperar"],
+                    "figuras": ["ball", "coat"]
                   },
                   "respostas": ["Uma bola", "Uma capa"]
                 },
@@ -56,7 +57,7 @@
                   "fim": 0,
                   "ajuste": "A promoção muda o preço. Veja se muda o que protege Debinha.",
                   "tente": "A capa resolveu a chuva. O que mudou no treino?",
-                  "explanation": "A bola podia esperar na chuva. No treino faz falta. A prioridade muda com a situação."
+                  "explanation": "Na chuva, a bola podia esperar. No treino, ela faz falta. O que vem primeiro muda quando a situação muda."
                 }
               }
             },
@@ -97,6 +98,47 @@
                   "ajuste": "As duas compras contam. Junte o lanche e o suco nos gastos.",
                   "tente": "Os gastos já foram pagos. Compare o saldo com o preço do caderno.",
                   "explanation": "Saíram cinco das oito fichas. Restaram três e o caderno custa quatro. Falta uma."
+                }
+              }
+            },
+            {
+              "key": "desafio",
+              "title": "Agora um desafio",
+              "rever": "Dedé anotou a receita, que é o que entra, e a despesa, que é o que sai. Toque num cartão e depois no grupo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Dê o nome certo a cada coisa do passeio.",
+                "hints": [
+                  "O que entra é receita. O que sai é despesa.",
+                  "Saldo é o que fica na carteira."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 41,
+                  "depois": "Dedé já tem uma mochila boa e quer outra, com luzinha. Isso é…",
+                  "leituras": [
+                    "Receita é o que entra. Despesa é o que sai. Saldo é o que fica. Cartões. Fichas da avó, Lanche do passeio, O que ficou na carteira. Grupos. Saldo, Receita, Despesa.",
+                    "Um desejo ou Uma necessidade."
+                  ],
+                  "figura": "paper",
+                  "consulta": "Receita é o que entra. Despesa é o que sai. Saldo é o que fica.",
+                  "painel": {
+                    "tipo": "pares",
+                    "itens": ["Fichas da avó", "Lanche do passeio", "O que ficou na carteira"],
+                    "destinos": ["Saldo", "Receita", "Despesa"],
+                    "figuras": ["coin", "bread", "wallet"]
+                  },
+                  "respostas": ["Um desejo", "Uma necessidade"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 41,
+                  "inicio": [1, 2, 0],
+                  "fim": 0,
+                  "ajuste": "Pergunte de cada cartão: entrou, saiu ou ficou?",
+                  "tente": "A mochila dele ainda serve. A nova faz falta agora ou pode esperar?",
+                  "explanation": "A mochila nova é um desejo: dá para querer e esperar. Necessidade é o que faz falta agora."
                 }
               }
             }

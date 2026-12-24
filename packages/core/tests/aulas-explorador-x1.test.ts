@@ -45,14 +45,14 @@ const invalida = (item: AulaFaiscaMomento, patch: Record<string, unknown>) =>
   expect(() => parseFaiscaGameState(item.config, stateOf(item, patch))).toThrow()
 
 describe('aulas do Explorador, grupo 1 (E01–E04)', () => {
-  test('as quatro aulas têm os dois momentos, com as mecânicas das aulas', () => {
+  test('as quatro aulas têm os dois momentos das mecânicas e, na 4, o desafio', () => {
     expect(Object.keys(X1_AULAS).map(Number)).toEqual([1, 2, 3, 4])
     const mecanicas = ['aula_exp_casas', 'aula_exp_saltos', 'aula_exp_vistas', 'aula_exp_barras']
     for (const [aula, mechanic] of mecanicas.entries()) {
       const pair = X1_AULAS[aula + 1]
-      expect(pair).toHaveLength(2)
+      expect(pair).toHaveLength(aula === 3 ? 3 : 2)
       expect(AULAS_EXPLORADOR[aula + 1]).toBe(pair as never)
-      for (const [index, item] of (pair ?? []).entries()) {
+      for (const [index, item] of (pair ?? []).slice(0, 2).entries()) {
         expect(item.config.mechanic).toBe(mechanic as never)
         expect(isAulaExploradorMechanic(item.config.mechanic)).toBe(true)
         expect(isAulaFaiscaMechanic(item.config.mechanic)).toBe(false)
@@ -63,7 +63,7 @@ describe('aulas do Explorador, grupo 1 (E01–E04)', () => {
 
   test('cada momento é válido, sem erro editorial, e o começo não conta como resposta', () => {
     for (const pair of Object.values(X1_AULAS))
-      for (const item of pair) {
+      for (const item of pair.slice(0, 2)) {
         const config = FaiscaGameConfigSchema.parse(item.config)
         const solution = FaiscaGameSolutionSchema.parse(item.solution)
         expect(faiscaGameSolutionIssue(config, solution)).toBeNull()

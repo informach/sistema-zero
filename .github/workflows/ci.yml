@@ -734,6 +734,12 @@ jobs:
           path: .cache/multiplayer-capacity/medicao.json
           if-no-files-found: error
           retention-days: 30
+      # MP-55: a volta longa do fuzz (socket da sala, quadro do kernel, corpo HTTP, bilhete, avisos e
+      # artefato da ABI). A volta curta roda junto com as suítes; esta só aumenta as voltas.
+      - name: Multiplayer (fuzz longo dos analisadores de entrada)
+        env:
+          MP_FUZZ_ITERATIONS: '20000'
+        run: bun --no-env-file test packages/multiplayer/tests/unit/abuse-fuzz.test.ts
 
   # Imagem do Studio Pro e Python hermético: a imagem construída aqui é a que os objetivos dos
   # kits, o cenário regional e os objetivos Python e 3D usam no sandbox sem rede. Tudo com o

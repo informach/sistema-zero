@@ -1,12 +1,12 @@
 import { rodadaDoAno } from './ano-rodadas'
-import type { AulasFaiscaDoGrupo } from './aulas-tipos'
+import { type AulasExploradorDoGrupo, DESAFIO } from './aulas-tipos'
 
 /**
- * Os dois momentos de cada aula do grupo 3 do curso do Explorador (arquivo do agente deste grupo),
+ * Os momentos de cada aula do grupo 3 do curso do Explorador (arquivo do agente deste grupo),
  * com as falas, os números e os porquês dos protótipos do canvas de 17/12/2026: `E10-Caminhos`,
  * `E11-Area`, `E12-Crescer` e `E13-Caixas`.
  */
-export const X3_AULAS: AulasFaiscaDoGrupo = {
+export const X3_AULAS: AulasExploradorDoGrupo = {
   // E10 · Os caminhos da malha
   10: [
     {
@@ -248,6 +248,37 @@ export const X3_AULAS: AulasFaiscaDoGrupo = {
         explanation: 'Isso! 9 saltos de 3 a partir do 4: a figura 10 tem 31 peças.',
       },
     },
+    // A fila que diminui e o número que falta (EF02MA09, EF02MA11, EF03MA10).
+    {
+      nome: DESAFIO,
+      prompt: 'Olhe a fila: 40, 36, 32, ?, 24. Leve o pino até o número que falta.',
+      hints: [
+        'De 40 para 36, quanto a fila mudou? E de 36 para 32?',
+        'Os números estão diminuindo. Ande para o lado do 24.',
+      ],
+      rever: 'No vídeo: uma fila também pode diminuir. Cada passo tira o mesmo tanto.',
+      ...rodadaDoAno(
+        {
+          tipo: 'reta',
+          min: 20,
+          max: 40,
+          marcas: 4,
+          inicio: 32,
+          alvo: 28,
+          saltos: [4],
+          mostraAlvo: false,
+        },
+        'Isso! 40, 36, 32, 28, 24. Cada passo tira 4.',
+        {
+          depois: 'Qual é a regra desta fila?',
+          cartas: [
+            ['juntar 4', 'Os números diminuem. A regra é de tirar.'],
+            ['tirar 2', 'De 40 para 36 não são só 2. Conte de novo.'],
+            ['tirar 4', ''],
+          ],
+        },
+      ),
+    },
   ],
   // E13 · O pior caso nas caixas
   13: [
@@ -264,7 +295,7 @@ export const X3_AULAS: AulasFaiscaDoGrupo = {
       },
     },
     {
-      prompt: 'Ponha o máximo de peças sem deixar 4 em nenhuma caixa.',
+      prompt: 'Ponha o máximo de peças sem deixar 3 em nenhuma caixa.',
       hints: [
         'Encha todas as caixas por igual: uma de cada vez.',
         'Quando todas estiverem no máximo, para onde vai a próxima peça?',
@@ -274,24 +305,24 @@ export const X3_AULAS: AulasFaiscaDoGrupo = {
         mechanic: 'aula_exp_caixas',
         momento: 2,
         caixas: 4,
-        limite: 3,
-        pecas: 16,
-        cartas: [12, 13, 16],
+        limite: 2,
+        pecas: 12,
+        cartas: [8, 9, 12],
       },
       solution: {
         mechanic: 'aula_exp_caixas',
-        espalhar: 'Com 4 numa caixa ficou fácil. Espalhe.',
-        proximo: 'Quantas peças, no mínimo, garantem 4 numa mesma caixa?',
-        resposta: 13,
+        espalhar: 'Com 3 numa caixa ficou fácil. Espalhe.',
+        proximo: 'Quantas peças, no mínimo, garantem 3 numa mesma caixa?',
+        resposta: 9,
         whys: [
-          { value: 12, text: 'Com 12 você deixou todas com 3.' },
+          { value: 8, text: 'Com 8 você deixou todas com 2.' },
           {
-            value: 16,
-            text: 'Com 16 também dá certo. Será que dá para garantir 4 numa caixa com menos peças?',
+            value: 12,
+            text: 'Com 12 também dá certo. Será que dá para garantir 3 numa caixa com menos peças?',
           },
         ],
         explanation:
-          'Isso! Com 12 dá para deixar 3 em cada caixa. A 13ª peça precisa entrar em uma delas.',
+          'Isso! Com 8 dá para deixar 2 em cada caixa. A 9ª peça precisa entrar em uma delas.',
       },
     },
   ],

@@ -9,7 +9,13 @@ import {
   type ProfileRevocation,
   ProfileRevocationSchema,
 } from '@sistemazero/core/multiplayer/profile-revocation'
+import {
+  SUBJECT_PURGE_PATH,
+  type SubjectPurgeCommand,
+  type SubjectPurgeReceipt,
+} from '@sistemazero/core/multiplayer/subject-purge'
 import { safeEqual } from '@sistemazero/core/security'
+import type { BudgetOperation, RequestBudgets } from '../../application/abuse/request-budgets'
 import type { InvitationService } from '../../application/invitations/invitation.service'
 import type {
   OwnerDecision,
@@ -18,6 +24,7 @@ import type {
 import type { RoomService } from '../../application/rooms/room.service'
 import type { MultiplayerActor } from '../../domain/actor'
 import { RoomOriginPreparing, RoomRefusal } from '../../domain/room-refusal'
+import { isSubjectPurgedError } from '../../infrastructure/persistence/drizzle/subject-fence'
 import type { TrustedNodeRoute } from '../../infrastructure/presence/node-registry'
 import { actorFromGateway, assertInternalCaller, HttpAuthError } from './identity'
 
@@ -222,6 +229,13 @@ export interface HttpApiDeps {
     token: string | undefined
     service: { notify(notice: ProfileRevocation): Promise<{ rooms: number }> }
   }
+  /**
+   * Exclusão (MP-55): o Members pede por `SUBJECT_PURGE_PATH` com o MESMO token do aviso imediato
+   * (quem o tem já é quem apaga contas). Sem token ou sem serviço, a rota não existe.
+   */
+  purge?: { purge(command: SubjectPurgeCommand): Promise<SubjectPurgeReceipt> }
+  /** Orçamentos por conta e por sala (MP-55), por cima dos limites da borda. */
+  budgets?: RequestBudgets
   /** Só testes: o prazo da leitura do corpo (padrão 5 s). */
   bodyDeadlineMs?: number
   ready: () => Promise<boolean>
@@ -255,6 +269,45 @@ export function createHttpApi(deps: HttpApiDeps) {
       headers: request.headers,
       body,
     })
+  }
+
+  /**
+   * Gasta a ficha da operação (conta e, quando há, sala). O pedido repassado por outro nó já gastou
+   * a ficha lá: não conta duas vezes.
+   */
+  function spend(
+    request: Request,
+    operation: BudgetOperation,
+    actor: MultiplayerActor,
+    roomId?: string,
+  ) {
+    if (!deps.budgets || request.headers.get(FORWARDED_HEADER)) return
+    if (
+      !deps.budgets.take(operation, {
+        account: actor.accountId,
+        ...(roomId ? { room: roomId } : {}),
+      })
+    )
+      throw new RoomRefusal('RATE_LIMITED')
+  }
+
+  /** A exclusão pedida pelo Members (MP-55): o token do aviso, corpo estrito, recibo. */
+  async function purgeRoute(request: Request): Promise<Response> {
+    const token = deps.revocations?.token
+    if (!token || !deps.purge) return json(404, { error: { code: 'NOT_FOUND' } })
+    const provided = request.headers.get(PROFILE_REVOCATION_TOKEN_HEADER)
+    if (!provided || !safeEqual(provided, token) || request.headers.has('authorization'))
+      return json(401, { error: { code: 'UNAUTHENTICATED' } })
+    if (request.method !== 'POST') return json(405, { error: { code: 'METHOD_NOT_ALLOWED' } })
+    try {
+      const body = await readBody(request, MAX_BODY_BYTES, deps.bodyDeadlineMs)
+      if (!body) return json(422, { error: { code: 'RULES_INVALID' } })
+      return json(200, await deps.purge.purge(body as SubjectPurgeCommand))
+    } catch (error) {
+      if (error instanceof RoomRefusal) return json(error.httpStatus, refusalBody(error))
+      deps.onError?.(error)
+      return json(503, UNAVAILABLE)
+    }
   }
 
   /** O aviso imediato do Members e do Auth (5.5c): token próprio, corpo estrito. */
@@ -390,6 +443,7 @@ export function createHttpApi(deps: HttpApiDeps) {
         if (verdict !== 'approve' && verdict !== 'deny')
           return json(404, { error: { code: 'NOT_FOUND' } })
         if (request.method !== 'POST') return json(405, { error: { code: 'METHOD_NOT_ALLOWED' } })
+        spend(request, 'room.moderate', actor)
         const body = GuardianAdmissionDecisionSchema.safeParse(
           await readBody(request, MAX_BODY_BYTES, deps.bodyDeadlineMs),
         )
@@ -399,11 +453,13 @@ export function createHttpApi(deps: HttpApiDeps) {
       const untrust = GUARDIAN_UNTRUST_ROUTE.exec(url.pathname)
       if (untrust) {
         if (request.method !== 'POST') return json(405, { error: { code: 'METHOD_NOT_ALLOWED' } })
+        spend(request, 'room.moderate', actor)
         return json(200, await service.untrust(actor, untrust[1] as string))
       }
       const reported = REPORT_ROUTE.exec(url.pathname)
       if (reported) {
         if (request.method !== 'POST') return json(405, { error: { code: 'METHOD_NOT_ALLOWED' } })
+        spend(request, 'room.report', actor, reported[1])
         const body = await readBody(request, MAX_BODY_BYTES, deps.bodyDeadlineMs)
         const report = RoomReportSchema.safeParse(body)
         if (!report.success) throw new RoomRefusal('RULES_INVALID')
@@ -418,6 +474,7 @@ export function createHttpApi(deps: HttpApiDeps) {
       if (kick) {
         if (request.method !== 'POST') return json(405, { error: { code: 'METHOD_NOT_ALLOWED' } })
         const [, roomId, profileId] = kick as unknown as [string, string, string]
+        spend(request, 'room.moderate', actor, roomId)
         const result = await service.kick(actor, roomId, profileId)
         // A sala aberta desconecta a pessoa (aqui ou no nó dono); o banco já a tirou e bloqueou.
         // A expulsão já está gravada: falha ao achar o dono não vira erro (a vigia do lugar a tira).
@@ -434,6 +491,7 @@ export function createHttpApi(deps: HttpApiDeps) {
       const cancelled = ADMISSION_CANCEL_ROUTE.exec(url.pathname)
       if (cancelled) {
         if (request.method !== 'POST') return json(405, { error: { code: 'METHOD_NOT_ALLOWED' } })
+        spend(request, 'room.moderate', actor)
         return json(200, await service.cancel(actor, cancelled[1] as string))
       }
       const roster = ROSTER_ROUTE.exec(url.pathname)
@@ -460,6 +518,7 @@ export function createHttpApi(deps: HttpApiDeps) {
           return json(200, await service.pending(actor, roomId))
         }
         if (request.method !== 'POST') return json(405, { error: { code: 'METHOD_NOT_ALLOWED' } })
+        spend(request, kind === 'invitations' ? 'invitation.issue' : 'room.moderate', actor, roomId)
         if (kind === 'invitations' && !requestId)
           return json(201, await service.issue(actor, roomId))
         // Só os dois verbos exatos: qualquer outra grafia não decide nada.
@@ -471,6 +530,7 @@ export function createHttpApi(deps: HttpApiDeps) {
       const body = await readBody(request, MAX_BODY_BYTES, deps.bodyDeadlineMs)
       if (!body) throw new RoomRefusal('RULES_INVALID')
       const operation = INVITE_ROUTE.exec(url.pathname)?.[1]
+      spend(request, 'invitation.code', actor)
       if (operation === 'resolve') return json(200, await service.resolve(body.code))
       return json(201, await service.request(actor, body.code))
     } catch (error) {
@@ -479,6 +539,8 @@ export function createHttpApi(deps: HttpApiDeps) {
         return json(error.status, {
           error: { code: error.status === 401 ? 'UNAUTHENTICATED' : 'FORBIDDEN' },
         })
+      // MP-55: a lápide recusou no banco (fora de uma transação de sala).
+      if (isSubjectPurgedError(error)) return json(403, { error: { code: 'SPACE_FORBIDDEN' } })
       deps.onError?.(error)
       return json(503, UNAVAILABLE)
     }
@@ -492,6 +554,7 @@ export function createHttpApi(deps: HttpApiDeps) {
         ? json(200, { ok: true })
         : json(503, { ok: false })
     if (url.pathname === PROFILE_REVOCATION_PATH) return revocationRoute(request)
+    if (url.pathname === SUBJECT_PURGE_PATH) return purgeRoute(request)
     if (url.pathname.startsWith('/internal/')) return internalRoute(request, url)
     const invite =
       INVITE_ROOM_ROUTE.exec(url.pathname) ??
@@ -532,6 +595,7 @@ export function createHttpApi(deps: HttpApiDeps) {
       if (isCreate) {
         // Drenando, ou sem o registro estável, o nó não abre sala nova (a sala nasce aqui).
         if (deps.accepting && !deps.accepting()) throw new RoomRefusal('SERVICE_UNAVAILABLE')
+        spend(request, 'room.create', actor)
         // O sinal do pedido: a borda que desiste (prazo de 10 s) cancela a leitura da cópia e a
         // transação antes do commit, e a sala não fica órfã.
         const created = await deps.rooms.create(
@@ -546,6 +610,7 @@ export function createHttpApi(deps: HttpApiDeps) {
       }
       const [, roomId] = roomRoute as RegExpExecArray
       const input = { roomId: roomId as string, generation: body.generation as number }
+      spend(request, action === 'close' ? 'room.moderate' : 'room.seat', actor, input.roomId)
       if (action === 'seats') return json(201, { seat: await deps.rooms.reserveSeat(actor, input) })
       if (action === 'connect') {
         if (!deps.connect) throw new RoomRefusal('SERVICE_UNAVAILABLE')
@@ -575,6 +640,7 @@ export function createHttpApi(deps: HttpApiDeps) {
         return json(error.status, {
           error: { code: error.status === 401 ? 'UNAUTHENTICATED' : 'FORBIDDEN' },
         })
+      if (isSubjectPurgedError(error)) return json(403, { error: { code: 'SPACE_FORBIDDEN' } })
       deps.onError?.(error)
       return json(503, { error: { code: 'SERVICE_UNAVAILABLE' } })
     }

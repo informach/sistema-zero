@@ -1,6 +1,6 @@
 # Aula 14 · Poupança e Tesouro Nacional
 
-**Objetivo observável:** Separar quando dá para tirar o dinheiro da poupança e quando o rendimento chega, e seguir um empréstimo até o Tesouro Nacional. · **BNCC:** EF02MA18, EF03MA22, EF02MA20 · **Faça você:** Como no vídeo: avançar o calendário da poupança até o aniversário e dizer o que se recebe no dia vinte. A novidade é decidir se guardar em casa também é poupar. Agora outro caso: levar cada plano para o título curto ou comprido e dizer quem recebeu o empréstimo.
+**Objetivo observável:** Separar quando dá para tirar o dinheiro da poupança e quando o rendimento chega, e seguir um empréstimo até o Tesouro Nacional. · **BNCC:** EF02MA18, EF03MA22, EF02MA20 · **Faça você:** Como no vídeo: avançar o calendário da poupança até o aniversário e dizer o que se recebe no dia vinte. A novidade é decidir se guardar em casa também é poupar. Agora outro caso: levar cada plano para o título curto ou comprido e dizer quem recebeu o empréstimo. No desafio: ver para onde vai o dinheiro em cada jeito de guardar e dizer o que é investir.
 
 A fala vem de `roteiros/curso.json` e não é reescrita aqui. Cada âncora é um trecho exato da fala; o tempo vem do áudio gerado. Texto na cena só em números, letras de loja e rótulos curtos (no mínimo 56 px, até seis palavras); a fala explica.
 
@@ -29,7 +29,7 @@ Duração estimada: 58 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debin
 **Acervo usado:** elenco `helena`, `debinha-crianca`, `dede-crianca`, `zappy`; cenário `casa-calendario`; objetos `cofrinho`, `ficha`, `caderneta`, `calendario-dois-meses`, `bolo-aniversario`, `figurante-avo`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-explorador-fundamentos-a14-p02 · Emprestar para o governo
-Duração estimada: 73 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debinha criança · Cenário: rua da Vila com o prédio do governo
+Duração estimada: 79 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debinha criança · Cenário: rua da Vila com o prédio do governo
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -41,10 +41,11 @@ Duração estimada: 73 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debin
 | 6 | “O dinheiro sai da família” | conjunto | As fichas percorrem a seta e chegam ao prédio. | Debinha `apontar-d` | família e prédio | seguir o dinheiro |
 | 7 | “que se chama Tesouro Nacional” | próximo | Dentro do prédio, um cofre recebe as fichas, com o nome Tesouro Nacional. | Helena `apontar-d`, expressão `atencao` | prédio | nomear |
 | 8 | “nessa data o dinheiro volta com um pouco a mais” | comparação | Um calendário com uma data marcada e uma seta de volta tracejada, com uma ficha a mais. | Helena `apresentar`, expressão `atencao` | seta | a volta |
-| 9 | “Tem combinado curto, de um ano” | comparação | Duas linhas do tempo: uma curta, com uma marca, e outra comprida, com dez. | Helena `apontar-d`, expressão `atencao` | prédio | prazos |
-| 10 | “Para uma viagem no ano que vem, qual deles serve?” | comparação | As duas linhas do tempo paradas e uma mala desenhada. **Pausa de 3 s.** | Helena `escuta`, expressão `curiosa`; Debinha `pensar` | tudo | participação: escolher |
-| 11 | “O curto!” | comparação | A mala vai para o fim da linha curta. | Helena `apontar-e`, expressão `satisfeita`; Debinha `comemorar` | linha comprida | conferir |
-| 12 | “Agora é a sua vez!” | conjunto | Os dois combinados soltos e, ao fundo, a seta da família até o prédio, sem destaque em ninguém. | Helena `apresentar`, expressão `satisfeita`, olhando para a câmera | tudo | passar a vez |
+| 9 | “se chama investir” | próximo | A ficha a mais acende, e a palavra investir aparece embaixo da seta de ida e da seta de volta. | Helena `apresentar`, expressão `atencao` | calendário | nomear |
+| 10 | “Tem combinado curto, de um ano” | comparação | Duas linhas do tempo: uma curta, com uma marca, e outra comprida, com dez. | Helena `apontar-d`, expressão `atencao` | prédio | prazos |
+| 11 | “Para uma viagem no ano que vem, qual deles serve?” | comparação | As duas linhas do tempo paradas e uma mala desenhada. **Pausa de 3 s.** | Helena `escuta`, expressão `curiosa`; Debinha `pensar` | tudo | participação: escolher |
+| 12 | “O curto!” | comparação | A mala vai para o fim da linha curta. | Helena `apontar-e`, expressão `satisfeita`; Debinha `comemorar` | linha comprida | conferir |
+| 13 | “Agora é a sua vez!” | conjunto | Os dois combinados soltos e, ao fundo, a seta da família até o prédio, sem destaque em ninguém. | Helena `apresentar`, expressão `satisfeita`, olhando para a câmera | tudo | passar a vez |
 
 **Pausas de participação:** 2, somando 7 s. Nelas ninguém fala e nada se revela antes do fim; Helena fica em escuta, com a boca em repouso. Na pausa de brincar (`junto`), Dedé e Debinha fazem o mesmo gesto da criança.
 

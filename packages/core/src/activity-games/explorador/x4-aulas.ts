@@ -1,12 +1,13 @@
-import type { AulasFaiscaDoGrupo } from './aulas-tipos'
+import { rodadaDoAno, textos } from './ano-rodadas'
+import { type AulasExploradorDoGrupo, DESAFIO, OUTRO_DESAFIO } from './aulas-tipos'
 
 /**
- * Os dois momentos de cada aula do grupo 4 do curso do Explorador (arquivo do agente deste grupo),
+ * Os momentos de cada aula do grupo 4 do curso do Explorador (arquivo do agente deste grupo),
  * com as falas, os números e os porquês dos protótipos do canvas de 17/12/2026: `E14-Codigo`,
  * `E15-Guardar`, `E16-Unidade`, `E17-Tempo` e `E18-Retangulos`. Nas aulas 14–18 a seção vem depois
  * do vídeo 2; o momento 1 é o exemplo do vídeo e o momento 2, o mesmo problema com um dado trocado.
  */
-export const X4_AULAS: AulasFaiscaDoGrupo = {
+export const X4_AULAS: AulasExploradorDoGrupo = {
   // E14 · O código dos símbolos
   14: [
     {
@@ -42,6 +43,39 @@ export const X4_AULAS: AulasFaiscaDoGrupo = {
         explanation: 'A estrela vale 6 e a lua vale 4. O mesmo valor nas duas pistas.',
       },
     },
+    // Pergunta clássica da OBMEP: duas compras parecidas.
+    {
+      nome: DESAFIO,
+      prompt: 'Quanto custa cada um? Leia as duas compras e leve cada coisa ao seu preço.',
+      hints: [
+        'Compare as compras: o que a segunda tem a mais?',
+        'São 2 lápis a mais e 6 reais a mais. Quanto custa um lápis?',
+      ],
+      rever: 'No vídeo: comece pela pista mais simples e leve o que descobriu para as outras.',
+      ...rodadaDoAno(
+        {
+          tipo: 'separar',
+          itens: textos('caderno', 'lápis'),
+          destinos: textos('3 reais', '6 reais', '9 reais'),
+          pistas: ['1 caderno e 1 lápis: 9 reais.', '1 caderno e 3 lápis: 15 reais.'],
+          unico: true,
+        },
+        'Isso! O lápis custa 3 e o caderno, 6. E 6 mais 6 mais 3 são 15.',
+        {
+          certo: [1, 0],
+          porItem: [
+            'Nove reais pagam o caderno e o lápis juntos. Tire o preço do lápis.',
+            'Dois lápis a mais custam 6 reais a mais. Reparta o 6 em dois.',
+          ],
+          depois: 'E 2 cadernos e 1 lápis, quanto custam?',
+          cartas: [
+            ['12 reais', 'Esses são só os cadernos. Falta o lápis.'],
+            ['15 reais', ''],
+            ['18 reais', 'Você juntou os dois preços e dobrou. É um lápis só.'],
+          ],
+        },
+      ),
+    },
   ],
   // E15 · Guardar em caixas
   15: [
@@ -68,29 +102,27 @@ export const X4_AULAS: AulasFaiscaDoGrupo = {
       },
     },
     {
-      prompt: 'Agora caixas menores. Toque nelas até guardar todas as peças.',
-      hints: [
-        'Toque nas caixas até acabar as peças.',
-        'Depois conte as caixas usadas, com a da sobra.',
-      ],
+      prompt: 'Agora caixas de 3. Guarde as peças e descubra quantas caixas ficam cheias.',
+      hints: ['Toque nas caixas até acabar as peças.', 'Conte só as caixas com 3 peças.'],
       rever:
-        'No vídeo: com os carrinhos, a sobra pediu mais uma garagem. Quem decide é a pergunta.',
+        'No vídeo: com os adesivos, a sobra não forma outro envelope. Quem decide é a pergunta.',
       config: {
         mechanic: 'aula_exp_guardar',
         momento: 2,
         pecas: 17,
         cabe: 3,
         caixas: 7,
-        cartas: [5, 6, 17],
+        pergunta: 'cheias',
+        cartas: [2, 5, 6],
       },
       solution: {
         mechanic: 'aula_exp_guardar',
-        caixas: 6,
+        caixas: 5,
         whys: [
-          { value: 5, text: 'Com 5 caixas, sobram 2 peças fora.' },
-          { value: 17, text: '17 são as peças, não as caixas.' },
+          { value: 6, text: 'A 6ª não fica cheia: só tem 2.' },
+          { value: 2, text: '2 são as peças que sobram.' },
         ],
-        explanation: 'Isso! 5 caixas guardam 15. As 2 que sobram precisam da caixa 6.',
+        explanation: 'Isso! 5 caixas de 3 são 15. As 2 que sobram não enchem outra.',
       },
     },
   ],
@@ -209,6 +241,73 @@ export const X4_AULAS: AulasFaiscaDoGrupo = {
         explanation: 'Isso! Do dia 3 ao dia 12 são 9 movimentos.',
       },
     },
+    // Os dias da semana (EF02MA18) e a pergunta de ontem e anteontem do Canguru.
+    {
+      nome: DESAFIO,
+      prompt: 'Hoje é sexta. Leve cada conta ao dia da semana certo.',
+      hints: [
+        'A semana tem 7 dias: daqui a 7 dias é sexta de novo.',
+        'Oito é 7 mais 1: um dia depois da sexta.',
+      ],
+      rever: 'No vídeo: daqui a sete dias, cai no mesmo dia da semana.',
+      ...rodadaDoAno(
+        {
+          tipo: 'separar',
+          itens: textos('daqui a 8 dias', 'daqui a 7 dias', 'daqui a 9 dias'),
+          destinos: textos('sexta', 'sábado', 'domingo'),
+          unico: true,
+        },
+        'Isso! Domingo, segunda, terça: hoje é terça. Amanhã é quarta, e depois, quinta.',
+        {
+          certo: [1, 0, 2],
+          porItem: [
+            'Sete dias voltam para a sexta. Falta mais 1.',
+            'A semana tem 7 dias. Em 7 dias ela dá a volta toda.',
+            'Sete dias voltam para a sexta. Faltam mais 2.',
+          ],
+          depois: 'Outra: anteontem foi domingo. Que dia será depois de amanhã?',
+          cartas: [
+            ['terça', 'Terça é hoje. Ande mais dois dias.'],
+            ['quarta', 'Quarta é amanhã. Ande mais um dia.'],
+            ['quinta', ''],
+          ],
+        },
+      ),
+    },
+    // Os meses e as datas (EF02MA18).
+    {
+      nome: OUTRO_DESAFIO,
+      prompt: 'Quantos dias tem cada mês? Leve cada um ao seu lugar.',
+      hints: [
+        'Só quatro meses têm 30 dias: abril, junho, setembro e novembro.',
+        'Fevereiro é o mês mais curto.',
+      ],
+      rever: 'No vídeo: fevereiro tem vinte e oito, e às vezes vinte e nove.',
+      ...rodadaDoAno(
+        {
+          tipo: 'separar',
+          itens: textos('abril', 'janeiro', 'fevereiro', 'junho', 'dezembro'),
+          destinos: textos('30 dias', '31 dias', '28 ou 29 dias'),
+        },
+        'Isso! 29, 30 e 31 de março. O quarto dia já é 1º de abril.',
+        {
+          certo: [0, 1, 2, 0, 1],
+          porItem: [
+            'Abril é um dos quatro meses de 30 dias.',
+            'Janeiro não está entre os quatro meses de 30 dias.',
+            'Fevereiro é o mês mais curto do ano.',
+            'Junho é um dos quatro meses de 30 dias.',
+            'Dezembro não está entre os quatro meses de 30 dias.',
+          ],
+          depois: 'Hoje é 28 de março. A festa é daqui a 4 dias. Que dia é a festa?',
+          cartas: [
+            ['31 de março', 'De 28 até 31 são só 3 dias. Falta um.'],
+            ['32 de março', 'Março tem 31 dias. Depois dele vem abril.'],
+            ['1º de abril', ''],
+          ],
+        },
+      ),
+    },
   ],
   // E18 · O menor contorno
   18: [
@@ -224,7 +323,7 @@ export const X4_AULAS: AulasFaiscaDoGrupo = {
       solution: {
         mechanic: 'aula_exp_retangulos',
         contorno: 14,
-        explanation: 'Isso! 3 × 4 tem o menor contorno: 14. Conferimos todas as escolhas.',
+        explanation: 'Isso! 3 linhas de 4 têm o menor contorno: 14. Conferimos todas as escolhas.',
       },
     },
     {
@@ -239,7 +338,7 @@ export const X4_AULAS: AulasFaiscaDoGrupo = {
       solution: {
         mechanic: 'aula_exp_retangulos',
         contorno: 16,
-        explanation: 'Isso! 4 × 4 tem o menor contorno: 16.',
+        explanation: 'Isso! 4 linhas de 4 têm o menor contorno: 16.',
       },
     },
   ],

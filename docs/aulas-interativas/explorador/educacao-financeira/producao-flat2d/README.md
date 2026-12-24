@@ -1,12 +1,12 @@
 # Educação financeira · Explorador · produção em flat 2D
 
-Trinta e oito clipes em dezenove aulas, animados no EdiSVG e montados no EdiAula, seguindo o contrato de [STORYBOARD-EDISVG.md](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md) e a [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). Duração estimada pela fala: 2492 s no total, de 52 a 88 s por clipe, já com 3 a 7 s de pausas de participação em cada um.
+Quarenta e dois clipes em dezenove aulas (as aulas 2, 9, 15 e 16 têm três; as outras, dois), animados no EdiSVG e montados no EdiAula, seguindo o contrato de [STORYBOARD-EDISVG.md](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md) e a [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). Duração estimada pela fala: 2782 s no total, de 52 a 95 s por clipe, já com 3 a 7 s de pausas de participação em cada um.
 
 | Arquivo | Para que serve |
 | --- | --- |
 | [REVIEW.md](REVIEW.md) | Review pedagógico do curso e de cada aula, com o que foi corrigido na fonte |
 | [aula-01.storyboard.md](aula-01.storyboard.md) a [aula-19.storyboard.md](aula-19.storyboard.md) | Storyboard de cada aula, com os dois clipes, âncoras na fala, pausas e último quadro |
-| [cenas.json](cenas.json) | Contrato de cena dos 38 clipes, para montar no EdiSVG |
+| [cenas.json](cenas.json) | Contrato de cena dos 42 clipes, para montar no EdiSVG |
 | [gerar_storyboards.py](gerar_storyboards.py) | Fonte dos storyboards, do `cenas.json` e dos lotes de voz do Zappy, do Dedé e da Debinha (`vozes/*-videos.elevenlabs.txt`): a cena, a atuação, as pausas e as falas de cada um, num só conjunto de dados |
 | [conferir.py](conferir.py) | Conferência dos roteiros, do `cenas.json` e dos storyboards, com as vozes (`zappy_no_video.py`) e as pausas (`pausas_no_video.py`) |
 | [alinhar_prerequisitos_vila.py](alinhar_prerequisitos_vila.py) | Alinha o pré-requisito das missões da Vila das Moedas ao título atual de cada parte (com `--check`, só confere) |
@@ -101,6 +101,9 @@ A ficha é a peça central: a mesma arte em todos os clipes e a mesma do Faça v
 | `cartaz-cdi`, `dois-amigos-andando` | 100% do CDI como dois amigos lado a lado e 50% como a metade do caminho | iguais, metade | 13 |
 | `cofre-tesouro`, `chapeu-formatura` | O Tesouro Nacional como o cofre do governo e o Educa+ mês a mês | seta de ida, seta de volta | 14, 15 |
 | `maquina-fabrica`, `casa-cooperativa` | Para que serve o dinheiro da debênture; a cooperativa de crédito, com outra proteção | parada, funcionando | 16 |
+| `cartao-credito`, `fatura` | O cartão que paga agora e a conta que chega depois | cartão sem marca; fatura com um total só | 8 |
+| `bala`, `bilhetes-debinha` | A bala de cinquenta centavos e os três bilhetes da mesma loja (Prefixado, Selic e IPCA+) | etiqueta com a vírgula; cadeado, ponteiro e os dois juntos | 2, 15 |
+| `escudo-cooperativa` | O escudo das cooperativas (FGCoop), parecido com o do FGC e de outra cor | parado, cobrindo | 16 |
 | `contas-da-loja`, `maquina-sorvete` | O lucro que sobra depois das contas e o dividendo | com lucro, sem lucro | 17 |
 
 ## Mecanismos do curso
@@ -125,6 +128,8 @@ A ficha é a peça central: a mesma arte em todos os clipes e a mesma do Faça v
 - Helena e o conteúdo não disputam a tela: quando a cena precisa do quadro inteiro, ela sai e a voz continua.
 
 ## Ligação com o Faça você
+
+Nas aulas 1, 2, 3, 8, 9, 11, 14, 15 e 16 há um terceiro momento, **Agora um desafio** (cenas 39 a 47), que retoma o assunto com um caso novo. Nas aulas 2, 9, 15 e 16 ele vem do terceiro clipe: o preço com vírgula, quem decide a Selic, os três títulos da mesma loja e o escudo das cooperativas.
 
 O momento Como no vídeo refaz o que o primeiro clipe modela; o momento Agora outro caso começa no que o segundo clipe mostra e termina na pergunta com que ele para, sem a resposta.
 

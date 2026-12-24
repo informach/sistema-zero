@@ -56,7 +56,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Ponha o máximo de peças sem deixar 4 em nenhuma caixa.",
+                "prompt": "Ponha o máximo de peças sem deixar 3 em nenhuma caixa.",
                 "hints": [
                   "Encha todas as caixas por igual: uma de cada vez.",
                   "Quando todas estiverem no máximo, para onde vai a próxima peça?"
@@ -65,26 +65,26 @@
                   "mechanic": "aula_exp_caixas",
                   "momento": 2,
                   "caixas": 4,
-                  "limite": 3,
-                  "pecas": 16,
-                  "cartas": [12, 13, 16]
+                  "limite": 2,
+                  "pecas": 12,
+                  "cartas": [8, 9, 12]
                 },
                 "solution": {
                   "mechanic": "aula_exp_caixas",
-                  "espalhar": "Com 4 numa caixa ficou fácil. Espalhe.",
-                  "proximo": "Quantas peças, no mínimo, garantem 4 numa mesma caixa?",
-                  "resposta": 13,
+                  "espalhar": "Com 3 numa caixa ficou fácil. Espalhe.",
+                  "proximo": "Quantas peças, no mínimo, garantem 3 numa mesma caixa?",
+                  "resposta": 9,
                   "whys": [
                     {
-                      "value": 12,
-                      "text": "Com 12 você deixou todas com 3."
+                      "value": 8,
+                      "text": "Com 8 você deixou todas com 2."
                     },
                     {
-                      "value": 16,
-                      "text": "Com 16 também dá certo. Será que dá para garantir 4 numa caixa com menos peças?"
+                      "value": 12,
+                      "text": "Com 12 também dá certo. Será que dá para garantir 3 numa caixa com menos peças?"
                     }
                   ],
-                  "explanation": "Isso! Com 12 dá para deixar 3 em cada caixa. A 13ª peça precisa entrar em uma delas."
+                  "explanation": "Isso! Com 8 dá para deixar 2 em cada caixa. A 9ª peça precisa entrar em uma delas."
                 }
               }
             }

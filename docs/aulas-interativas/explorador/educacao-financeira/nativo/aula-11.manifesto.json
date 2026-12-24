@@ -55,8 +55,8 @@
                   "inicio": [2],
                   "fim": 0,
                   "ajuste": "Cinco é o total. Mostre o que foi acrescentado às três de antes.",
-                  "tente": "O extrato mostra o que Debinha colocou. A caixa não criou fichas.",
-                  "explanation": "A ficha que Debinha traz é um depósito. Um rendimento apareceria em outro registro."
+                  "tente": "Debinha colocou fichas dela. O cofrinho não cria fichas.",
+                  "explanation": "A ficha que Debinha traz é um depósito. O rendimento apareceria numa linha separada, só dele."
                 }
               }
             },
@@ -109,6 +109,47 @@
                   "explanation": "A caixa A tem mais liquidez, porque abre logo. No dia cinco, as duas servem. Antes de guardar, pense no dia em que vai usar."
                 }
               }
+            },
+            {
+              "key": "desafio",
+              "title": "Agora um desafio",
+              "rever": "A reserva de emergência é para surpresas, e fica numa caixa que abre logo. Toque num cartão e depois no grupo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Separe as surpresas do plano que já tem dia.",
+                "hints": [
+                  "Surpresa é o que ninguém marcou no calendário.",
+                  "O passeio já tem dia marcado?"
+                ],
+                "config": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 44,
+                  "depois": "Em qual caixa a reserva de emergência precisa ficar?",
+                  "leituras": [
+                    "Reserva de emergência é o dinheiro guardado para as surpresas. Cartões. Conserto da bicicleta, Passeio já marcado, Conserto do telhado. Grupos. Plano com dia marcado, Reserva de emergência.",
+                    "Na que só abre em 10 anos ou Na que abre logo."
+                  ],
+                  "figura": "wallet",
+                  "consulta": "Reserva de emergência é o dinheiro guardado para as surpresas.",
+                  "painel": {
+                    "tipo": "pares",
+                    "itens": ["Conserto da bicicleta", "Passeio já marcado", "Conserto do telhado"],
+                    "destinos": ["Plano com dia marcado", "Reserva de emergência"],
+                    "figuras": ["bike", "calendar", "house"]
+                  },
+                  "respostas": ["Na que só abre em 10 anos", "Na que abre logo"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 44,
+                  "inicio": [1, 0, 1],
+                  "fim": 1,
+                  "ajuste": "Pergunte de cada cartão: dava para saber o dia antes?",
+                  "tente": "A surpresa pode chegar amanhã. Que caixa ajuda?",
+                  "explanation": "A surpresa não avisa o dia. Por isso, a reserva fica onde dá para usar logo: precisa de liquidez."
+                }
+              }
             }
           ]
         }
@@ -147,7 +188,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Leia um extrato e verifique se o dinheiro estará disponível a tempo.",
+      "objective": "Veja o que entrou no cofrinho e se o dinheiro estará livre a tempo.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

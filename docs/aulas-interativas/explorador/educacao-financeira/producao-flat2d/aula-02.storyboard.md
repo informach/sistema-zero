@@ -1,6 +1,6 @@
 # Aula 2 · Cédulas, moedas e troco
 
-**Objetivo observável:** Reconhecer as cédulas e as moedas do real, juntar moedas que valem o mesmo e montar o troco a partir do preço. · **BNCC:** EF02MA20, EF03MA24, EF02MA06 · **Faça você:** Como no vídeo: juntar moedas de centavos até completar um real e montar o troco do pão de seis reais. A novidade é achar quanto valem dez moedas de dez centavos. Agora outro caso: escolher as cédulas ou moedas que valem o mesmo que o troco.
+**Objetivo observável:** Reconhecer as cédulas e as moedas do real, juntar moedas que valem o mesmo e montar o troco a partir do preço. · **BNCC:** EF02MA20, EF03MA24, EF02MA06 · **Faça você:** Como no vídeo: juntar moedas de centavos até completar um real e montar o troco do pão de seis reais. A novidade é achar quanto valem dez moedas de dez centavos. Agora outro caso: escolher as cédulas ou moedas que valem o mesmo que o troco. No desafio: ligar cada valor à etiqueta com R$ e vírgula.
 
 A fala vem de `roteiros/curso.json` e não é reescrita aqui. Cada âncora é um trecho exato da fala; o tempo vem do áudio gerado. Texto na cena só em números, letras de loja e rótulos curtos (no mínimo 56 px, até seis palavras); a fala explica.
 
@@ -29,7 +29,7 @@ Duração estimada: 71 s (pela fala, com 4 s de pausas) · Elenco: Helena, Debin
 **Acervo usado:** elenco `helena`, `debinha-crianca`, `zappy`; cenário `mesa-dinheiro`; objetos `ficha`, `carteira`, `cedula-real`, `moeda-real`, `moeda-centavos`, `figurante-avo`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-explorador-fundamentos-a02-p02 · O troco da padaria
-Duração estimada: 66 s (pela fala, com 3 s de pausas) · Elenco: Helena, Dedé criança · Cenário: balcão da padaria com a etiqueta e a fila de números do troco
+Duração estimada: 64 s (pela fala, com 3 s de pausas) · Elenco: Helena, Dedé criança · Cenário: balcão da padaria com a etiqueta e a fila de números do troco
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -43,12 +43,33 @@ Duração estimada: 66 s (pela fala, com 3 s de pausas) · Elenco: Helena, Dedé
 | 8 | “Quatro!” | comparação | As quatro moedas acendem juntas e vão para a mão de Dedé. | Helena `apresentar`, expressão `satisfeita`; Dedé `comemorar` | etiqueta | conferir |
 | 9 | “duas cédulas de dois reais ou quatro moedas de um real” | comparação | Dois grupos lado a lado: duas cédulas de 2 reais e quatro moedas de 1 real, com o sinal de igual. | Helena `apontar-d`, expressão `atencao` | balcão | mesmo valor |
 | 10 | “Seis mais quatro dá dez” | comparação | O preço 6 e o troco 4 se juntam e formam a cédula de 10. | Helena `apresentar`, expressão `satisfeita` | pão | conferir juntando |
-| 11 | “Agora é a sua vez!” | próximo | O balcão volta ao começo: o pão com a etiqueta 6, a cédula de 10 e o lugar do troco vazio. | Helena `apresentar`, expressão `satisfeita`, olhando para a câmera | tudo | passar a vez |
+| 11 | “o troco está no bolso” | próximo | Dedé guarda o troco no bolso e segura o pão; a etiqueta fica na vitrine do balcão. | Helena `apresentar`, expressão `satisfeita`; Dedé `comemorar` | etiqueta | fechar a compra |
 
 **Voz do Dedé:** “Vou pagar com uma de dez!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Pausas de participação:** 1, somando 3 s. Nelas ninguém fala e nada se revela antes do fim; Helena fica em escuta, com a boca em repouso.
 
-**Último quadro:** O pão com a etiqueta 6 reais, a cédula de 10 e o lugar do troco vazio.
+**Último quadro:** Dedé com o pão e o troco no bolso, e a etiqueta do pão na vitrine do balcão.
 
 **Acervo usado:** elenco `helena`, `dede-crianca`; cenário `balcao-padaria`; objetos `cedula-real`, `moeda-real`, `pao`, `etiqueta`, `reta-do-troco`, `figurante-padeiro`. O que ainda falta desenhar está no [README](README.md).
+
+## Clipe olitef-explorador-fundamentos-a02-p03 · O preço na etiqueta
+Duração estimada: 62 s (pela fala, com 4 s de pausas) · Elenco: Helena, Dedé criança · Cenário: balcão da padaria com a etiqueta e a fila de números do troco
+
+| # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | “Na padaria, Dedé leu os preços nas etiquetas” | conjunto | Vitrine da padaria com três etiquetas viradas: a do pão, a do suco e a da bala. Dedé olha de perto; Helena entra pela esquerda. | Helena `apresentar`, expressão `satisfeita`; Dedé `curiosa` | vitrine | situar |
+| 2 | “um R, um cifrão e o número seis” | próximo | A etiqueta do pão vira e se escreve aos poucos, uma peça por palavra falada: R, cifrão e 6. | Helena sai do quadro | pão | ler a etiqueta |
+| 3 | “querem dizer reais” | próximo | O R e o cifrão ganham contorno, com a palavra reais embaixo. | sem personagem no quadro | etiqueta | o que o sinal diz |
+| 4 | “Na etiqueta do suco” | próximo | A etiqueta do suco vira: R$ 2,50. | Dedé `apontar-d` | suco | outra etiqueta |
+| 5 | “O que fica antes da vírgula são os reais” | próximo | O 2 desce para um lugar com moedas de 1 real, e o 50 desce para um lugar com uma moeda de 50 centavos; a vírgula fica no meio. | Helena `apontar-d`, expressão `atencao` | etiqueta | separar as duas partes |
+| 6 | “Quanto custa o suco? Diga em voz alta.” | comparação | A etiqueta R$ 2,50 parada, com as duas partes acesas. **Pausa de 4 s.** | Helena `escuta`, expressão `curiosa`; Dedé `pensar` | tudo | participação: ler o preço |
+| 7 | “Dois reais e cinquenta centavos!” | comparação | As duas moedas de 1 real e a de 50 centavos acendem, uma por vez. | Helena `apresentar`, expressão `satisfeita`; Dedé `comemorar` | etiqueta | conferir |
+| 8 | “Nela está escrito zero vírgula cinquenta” | próximo | A etiqueta da bala vira: R$ 0,50, com uma moeda de 50 centavos ao lado. | Helena `apontar-d`, expressão `atencao` | bala | só centavos |
+| 9 | “Agora é a sua vez!” | comparação | As três etiquetas voltam a ficar viradas; ao lado, moedas soltas e o lugar do troco vazio. | Helena `apresentar`, expressão `satisfeita`, olhando para a câmera | tudo | passar a vez |
+
+**Pausas de participação:** 1, somando 4 s. Nelas ninguém fala e nada se revela antes do fim; Helena fica em escuta, com a boca em repouso.
+
+**Último quadro:** Três etiquetas viradas na vitrine, as moedas soltas e o lugar do troco vazio.
+
+**Acervo usado:** elenco `helena`, `dede-crianca`; cenário `balcao-padaria`; objetos `pao`, `etiqueta`, `copo-suco`, `bala`, `moeda-real`. O que ainda falta desenhar está no [README](README.md).

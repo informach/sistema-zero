@@ -1613,6 +1613,81 @@ export function QuadroPares({ q, v, travado, parado, marks, mudar }: PropsDoQuad
   )
 }
 
+/** Linhas e colunas sem repetir: escolher a figura embaixo e tocar na casa (tocar de novo tira). */
+export function QuadroLatino({ q, v, travado, parado, marks, mudar }: PropsDoQuadro<'latino'>) {
+  const [mao, pegar] = useState(0)
+  const lado = q.figuras.length
+  const nome = (i: number) => (q.figuras[i] ? ANO_NOME[q.figuras[i]] : 'vazia')
+  const dada = (casa: number) => q.dadas.some(([c]) => c === casa)
+  return (
+    <div className="flex w-full flex-col items-center gap-4">
+      <div
+        className="grid w-full gap-2 p-3"
+        style={{
+          ...cartao,
+          maxWidth: lado * 100,
+          gridTemplateColumns: `repeat(${lado}, minmax(0, 1fr))`,
+        }}
+      >
+        {v.map((n, casa) => {
+          const figura = q.figuras[n]
+          const fixa = dada(casa)
+          return (
+            <button
+              // biome-ignore lint/suspicious/noArrayIndexKey: as casas não mudam de lugar
+              key={casa}
+              type="button"
+              aria-label={`Linha ${Math.floor(casa / lado) + 1}, coluna ${(casa % lado) + 1}: ${nome(n)}`}
+              disabled={travado || fixa}
+              onClick={() => mudar(troca(v, casa, n === mao ? -1 : mao))}
+              className={cn(
+                'grid aspect-square min-h-14 cursor-pointer place-items-center border-0 p-1',
+                marks.has(`casa-${casa}`) && 'fg-wrong',
+              )}
+              style={{
+                borderRadius: 16,
+                background: fixa ? COR.fundo3 : '#fff',
+                boxShadow: marks.has(`casa-${casa}`)
+                  ? `0 0 0 5px ${COR.vermelho}`
+                  : `inset 0 0 0 3px ${fixa ? COR.azulLinha : COR.borda}`,
+              }}
+            >
+              {figura ? <FiguraDoAno nome={figura} lado={56} /> : null}
+            </button>
+          )
+        })}
+      </div>
+      {parado ? null : (
+        <div className="flex flex-wrap justify-center gap-3" role="group" aria-label="Figuras">
+          {q.figuras.map((figura, i) => (
+            <button
+              key={figura}
+              type="button"
+              aria-label={`Escolher: ${ANO_NOME[figura]}`}
+              aria-pressed={mao === i}
+              disabled={travado}
+              onClick={() => pegar(i)}
+              className="grid cursor-pointer place-items-center border-0 p-2 transition active:translate-y-1"
+              style={{
+                minWidth: 76,
+                minHeight: 72,
+                borderRadius: 20,
+                background: mao === i ? COR.amareloClaro : '#fff',
+                boxShadow:
+                  mao === i
+                    ? `0 0 0 5px ${COR.amarelo}`
+                    : `inset 0 0 0 3px ${COR.borda}, 0 4px 0 ${COR.bordaFundo}`,
+              }}
+            >
+              <FiguraDoAno nome={figura} lado={50} />
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
+
 export function QuadroMostra({ q }: PropsDoQuadro<'mostra'>) {
   const lado = q.itens.length === 1 ? 210 : q.itens.length < 4 ? 140 : 104
   return (

@@ -68,7 +68,7 @@
           },
           {
             "key": "questao-04",
-            "statement": "Questão 4: Medir com a régua.",
+            "statement": "Questão 4: A cor com mais chance.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -76,7 +76,7 @@
           },
           {
             "key": "questao-05",
-            "statement": "Questão 5: Ler o gráfico de desenhos.",
+            "statement": "Questão 5: Medir com a régua.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -84,7 +84,7 @@
           },
           {
             "key": "questao-06",
-            "statement": "Questão 6: Cubos pela vista de cima.",
+            "statement": "Questão 6: Ler o gráfico de desenhos.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -92,7 +92,7 @@
           },
           {
             "key": "questao-07",
-            "statement": "Questão 7: Girar um quarto de volta.",
+            "statement": "Questão 7: A vista do outro lado.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -100,7 +100,7 @@
           },
           {
             "key": "questao-08",
-            "statement": "Questão 8: A caixa aberta e o sólido que ela forma.",
+            "statement": "Questão 8: Girar um quarto de volta.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -108,7 +108,7 @@
           },
           {
             "key": "questao-09",
-            "statement": "Questão 9: A figura inteira no espelho.",
+            "statement": "Questão 9: A caixa aberta e o sólido que ela forma.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -116,7 +116,7 @@
           },
           {
             "key": "questao-10",
-            "statement": "Questão 10: Grupos iguais.",
+            "statement": "Questão 10: A figura inteira no espelho.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -124,7 +124,7 @@
           },
           {
             "key": "questao-11",
-            "statement": "Questão 11: O relógio de ponteiros e a duração.",
+            "statement": "Questão 11: Grupos iguais.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -132,7 +132,7 @@
           },
           {
             "key": "questao-12",
-            "statement": "Questão 12: Partes que se comparam.",
+            "statement": "Questão 12: O relógio de ponteiros e a duração.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -140,7 +140,7 @@
           },
           {
             "key": "questao-13",
-            "statement": "Questão 13: A cor com mais chance.",
+            "statement": "Questão 13: Partes que se comparam.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -148,7 +148,7 @@
           },
           {
             "key": "questao-14",
-            "statement": "Questão 14: A reta numérica de 10 em 10.",
+            "statement": "Questão 14: Duas compras que se comparam.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -156,7 +156,7 @@
           },
           {
             "key": "questao-15",
-            "statement": "Questão 15: Dias da semana.",
+            "statement": "Questão 15: Ontem, hoje e amanhã.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -450,6 +450,78 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
+                    "prompt": "Dedé vai tirar uma bola deste saco sem olhar. Qual cor tem mais chance de sair?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "azul"
+                        },
+                        {
+                          "id": "b",
+                          "label": "amarela"
+                        },
+                        {
+                          "id": "c",
+                          "label": "verde"
+                        },
+                        {
+                          "id": "d",
+                          "label": "preta"
+                        },
+                        {
+                          "id": "e",
+                          "label": "vermelha"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "São só 2 azuis. Há cores com mais bolas.",
+                        "b": "São 3 amarelas. Outra cor tem mais.",
+                        "c": "Há 1 verde. É a cor com menos chance.",
+                        "d": "Não há bola preta no saco. É impossível ela sair."
+                      },
+                      "explanation": "Conte cada cor: 2 azuis, 3 amarelas, 1 verde e 5 vermelhas. A cor com mais bolas tem mais chance: a vermelha."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "As bolas do saco",
+                      "description": "Um saco com 2 bolas azuis, 3 amarelas, 1 verde e 5 vermelhas.",
+                      "desenho": "ano-saco",
+                      "valores": {
+                        "cores": ["azul", "amarela", "verde", "vermelha"],
+                        "quantos": [2, 3, 1, 5]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "explorador-aula-30",
+                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-1-fase-1.v2.4"
+                },
+                "criterionKeys": ["questao-04"],
+                "assets": []
+              },
+              {
+                "key": "questao-05",
+                "title": "Questão 5",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
                     "prompt": "O lápis está em cima da régua. Quantos centímetros ele mede?",
                     "hints": [],
                     "kind": "choice",
@@ -510,14 +582,14 @@
                   "problemFamilyKey": "simulado-explorador:mirim-1-fase-1",
                   "purpose": "assessment",
                   "domain": "common",
-                  "sourceItemId": "exam.mo.mirim-1-fase-1.v2.4"
+                  "sourceItemId": "exam.mo.mirim-1-fase-1.v2.5"
                 },
-                "criterionKeys": ["questao-04"],
+                "criterionKeys": ["questao-05"],
                 "assets": []
               },
               {
-                "key": "questao-05",
-                "title": "Questão 5",
+                "key": "questao-06",
+                "title": "Questão 6",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
@@ -584,43 +656,43 @@
                   "problemFamilyKey": "simulado-explorador:mirim-1-fase-1",
                   "purpose": "assessment",
                   "domain": "common",
-                  "sourceItemId": "exam.mo.mirim-1-fase-1.v2.5"
+                  "sourceItemId": "exam.mo.mirim-1-fase-1.v2.6"
                 },
-                "criterionKeys": ["questao-05"],
+                "criterionKeys": ["questao-06"],
                 "assets": []
               },
               {
-                "key": "questao-06",
-                "title": "Questão 6",
+                "key": "questao-07",
+                "title": "Questão 7",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na vista de cima, cada número diz quantos cubos há na torre. Quantos cubos tem a construção?",
+                    "prompt": "Bia colou três figuras no vidro da janela. De dentro, ela vê esta ordem. Dedé está do lado de fora. Que ordem ele vê, da esquerda para a direita?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "a",
-                          "label": "6"
+                          "label": "sol, estrela, coração"
                         },
                         {
                           "id": "b",
-                          "label": "3"
+                          "label": "estrela, sol, coração"
                         },
                         {
                           "id": "c",
-                          "label": "12"
+                          "label": "coração, sol, estrela"
                         },
                         {
                           "id": "d",
-                          "label": "10"
+                          "label": "coração, estrela, sol"
                         },
                         {
                           "id": "e",
-                          "label": "9"
+                          "label": "sol, coração, estrela"
                         },
                         {
                           "id": "blank",
@@ -632,20 +704,21 @@
                       "answerId": "d",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "a": "6 são as torres. Some os cubos de cada uma.",
-                        "b": "3 é a torre mais alta.",
-                        "c": "Conte de novo: 2 + 1 + 3 + 1 + 1 + 2.",
-                        "e": "Faltou uma torre de 1."
+                        "a": "Essa é a ordem que a Bia vê, do lado de dentro.",
+                        "b": "A estrela está no meio. Ela continua no meio para os dois.",
+                        "c": "As pontas trocaram, mas a estrela precisa ficar no meio.",
+                        "e": "O sol fica na ponta direita para quem está fora."
                       },
-                      "explanation": "Some as torres: 2 + 1 + 3 + 1 + 1 + 2 = 10 cubos."
+                      "explanation": "Do outro lado do vidro, esquerda e direita trocam. A figura do meio fica no meio. Dedé vê coração, estrela e sol."
                     },
                     "figure": {
                       "kind": "explorador",
-                      "title": "A vista de cima",
-                      "description": "Seis torres vistas de cima, em duas fileiras. Na fileira de trás: 2, 1 e 3 cubos. Na da frente: 1, 1 e 2 cubos.",
-                      "desenho": "vistas",
+                      "title": "As figuras no vidro",
+                      "description": "Uma janela vista de dentro, com três figuras no vidro. Da esquerda para a direita: sol, estrela e coração. A Bia está do lado de dentro.",
+                      "desenho": "ano-vidro",
                       "valores": {
-                        "torres": [[2, 1, 3], [1, 1, 2]]
+                        "formas": ["sol", "estrela", "coracao"],
+                        "nome": "Bia"
                       }
                     }
                   }
@@ -655,14 +728,14 @@
                   "problemFamilyKey": "simulado-explorador:mirim-1-fase-1",
                   "purpose": "assessment",
                   "domain": "common",
-                  "sourceItemId": "exam.mo.mirim-1-fase-1.v2.6"
+                  "sourceItemId": "exam.mo.mirim-1-fase-1.v2.7"
                 },
-                "criterionKeys": ["questao-06"],
+                "criterionKeys": ["questao-07"],
                 "assets": []
               },
               {
-                "key": "questao-07",
-                "title": "Questão 7",
+                "key": "questao-08",
+                "title": "Questão 8",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
@@ -746,14 +819,14 @@
                   "problemFamilyKey": "simulado-explorador:mirim-1-fase-1",
                   "purpose": "assessment",
                   "domain": "common",
-                  "sourceItemId": "exam.mo.mirim-1-fase-1.v2.7"
+                  "sourceItemId": "exam.mo.mirim-1-fase-1.v2.8"
                 },
-                "criterionKeys": ["questao-07"],
+                "criterionKeys": ["questao-08"],
                 "assets": []
               },
               {
-                "key": "questao-08",
-                "title": "Questão 8",
+                "key": "questao-09",
+                "title": "Questão 9",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
@@ -817,14 +890,14 @@
                   "problemFamilyKey": "simulado-explorador:mirim-1-fase-1",
                   "purpose": "assessment",
                   "domain": "common",
-                  "sourceItemId": "exam.mo.mirim-1-fase-1.v2.8"
+                  "sourceItemId": "exam.mo.mirim-1-fase-1.v2.9"
                 },
-                "criterionKeys": ["questao-08"],
+                "criterionKeys": ["questao-09"],
                 "assets": []
               },
               {
-                "key": "questao-09",
-                "title": "Questão 9",
+                "key": "questao-10",
+                "title": "Questão 10",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
@@ -890,14 +963,14 @@
                   "problemFamilyKey": "simulado-explorador:mirim-1-fase-1",
                   "purpose": "assessment",
                   "domain": "common",
-                  "sourceItemId": "exam.mo.mirim-1-fase-1.v2.9"
+                  "sourceItemId": "exam.mo.mirim-1-fase-1.v2.10"
                 },
-                "criterionKeys": ["questao-09"],
+                "criterionKeys": ["questao-10"],
                 "assets": []
               },
               {
-                "key": "questao-10",
-                "title": "Questão 10",
+                "key": "questao-11",
+                "title": "Questão 11",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
@@ -962,14 +1035,14 @@
                   "problemFamilyKey": "simulado-explorador:mirim-1-fase-1",
                   "purpose": "assessment",
                   "domain": "common",
-                  "sourceItemId": "exam.mo.mirim-1-fase-1.v2.10"
+                  "sourceItemId": "exam.mo.mirim-1-fase-1.v2.11"
                 },
-                "criterionKeys": ["questao-10"],
+                "criterionKeys": ["questao-11"],
                 "assets": []
               },
               {
-                "key": "questao-11",
-                "title": "Questão 11",
+                "key": "questao-12",
+                "title": "Questão 12",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
@@ -1034,14 +1107,14 @@
                   "problemFamilyKey": "simulado-explorador:mirim-1-fase-1",
                   "purpose": "assessment",
                   "domain": "common",
-                  "sourceItemId": "exam.mo.mirim-1-fase-1.v2.11"
+                  "sourceItemId": "exam.mo.mirim-1-fase-1.v2.12"
                 },
-                "criterionKeys": ["questao-11"],
+                "criterionKeys": ["questao-12"],
                 "assets": []
               },
               {
-                "key": "questao-12",
-                "title": "Questão 12",
+                "key": "questao-13",
+                "title": "Questão 13",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
@@ -1106,78 +1179,6 @@
                   "problemFamilyKey": "simulado-explorador:mirim-1-fase-1",
                   "purpose": "assessment",
                   "domain": "common",
-                  "sourceItemId": "exam.mo.mirim-1-fase-1.v2.12"
-                },
-                "criterionKeys": ["questao-12"],
-                "assets": []
-              },
-              {
-                "key": "questao-13",
-                "title": "Questão 13",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Dedé vai tirar uma bola deste saco sem olhar. Qual cor tem mais chance de sair?",
-                    "hints": [],
-                    "kind": "choice",
-                    "config": {
-                      "choices": [
-                        {
-                          "id": "a",
-                          "label": "azul"
-                        },
-                        {
-                          "id": "b",
-                          "label": "amarela"
-                        },
-                        {
-                          "id": "c",
-                          "label": "verde"
-                        },
-                        {
-                          "id": "d",
-                          "label": "preta"
-                        },
-                        {
-                          "id": "e",
-                          "label": "vermelha"
-                        },
-                        {
-                          "id": "blank",
-                          "label": "Deixar esta questão em branco"
-                        }
-                      ]
-                    },
-                    "solution": {
-                      "answerId": "e",
-                      "feedbackByChoiceId": {
-                        "blank": "Ficou em branco.",
-                        "a": "São só 2 azuis. Há cores com mais bolas.",
-                        "b": "São 3 amarelas. Outra cor tem mais.",
-                        "c": "Há 1 verde. É a cor com menos chance.",
-                        "d": "Não há bola preta no saco. É impossível ela sair."
-                      },
-                      "explanation": "Conte cada cor: 2 azuis, 3 amarelas, 1 verde e 5 vermelhas. A cor com mais bolas tem mais chance: a vermelha."
-                    },
-                    "figure": {
-                      "kind": "explorador",
-                      "title": "As bolas do saco",
-                      "description": "Um saco com 2 bolas azuis, 3 amarelas, 1 verde e 5 vermelhas.",
-                      "desenho": "ano-saco",
-                      "valores": {
-                        "cores": ["azul", "amarela", "verde", "vermelha"],
-                        "quantos": [2, 3, 1, 5]
-                      }
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "explorador-aula-30",
-                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-1",
-                  "purpose": "assessment",
-                  "domain": "common",
                   "sourceItemId": "exam.mo.mirim-1-fase-1.v2.13"
                 },
                 "criterionKeys": ["questao-13"],
@@ -1191,30 +1192,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A reta vai de 300 a 400, de 10 em 10. Em que número está a bandeira?",
+                    "prompt": "Os cadernos têm o mesmo preço, e os lápis também. Quanto custa um caderno?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "a",
-                          "label": "370"
+                          "label": "6 reais"
                         },
                         {
                           "id": "b",
-                          "label": "307"
+                          "label": "3 reais"
                         },
                         {
                           "id": "c",
-                          "label": "360"
+                          "label": "9 reais"
                         },
                         {
                           "id": "d",
-                          "label": "380"
+                          "label": "5 reais"
                         },
                         {
                           "id": "e",
-                          "label": "470"
+                          "label": "12 reais"
                         },
                         {
                           "id": "blank",
@@ -1226,29 +1227,27 @@
                       "answerId": "a",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "b": "Contou de 1 em 1. Cada salto vale 10.",
-                        "c": "Faltou um salto. Conte a partir do 300.",
-                        "d": "Contou um salto a mais.",
-                        "e": "A reta começa no 300, não no 400."
+                        "b": "3 reais é o preço do lápis.",
+                        "c": "9 reais pagam o caderno e o lápis juntos.",
+                        "d": "Com o caderno a 5, o lápis custaria 4. Então a segunda compra daria 17.",
+                        "e": "O caderno e o lápis juntos custam só 9."
                       },
-                      "explanation": "Do 300 até a bandeira são 7 saltos de 10: 310, 320, 330, 340, 350, 360, 370."
+                      "explanation": "A segunda compra tem 2 lápis a mais e custa 6 reais a mais. Cada lápis custa 3. O caderno custa 9 menos 3: 6 reais."
                     },
                     "figure": {
                       "kind": "explorador",
-                      "title": "A reta numérica",
-                      "description": "Uma reta com 11 risquinhos. No primeiro está escrito 300 e no último, 400. A bandeira está no risquinho que fica 7 saltos depois do 300.",
-                      "desenho": "ano-reta",
+                      "title": "As duas compras",
+                      "description": "Primeira compra: 1 caderno e 1 lápis, 9 reais. Segunda compra: 1 caderno e 3 lápis, 15 reais.",
+                      "desenho": "ano-compras",
                       "valores": {
-                        "de": 300,
-                        "ate": 400,
-                        "passo": 10,
-                        "marca": 370
+                        "lapis": [1, 3],
+                        "totais": [9, 15]
                       }
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "explorador-aula-20",
+                  "skillKey": "explorador-aula-14",
                   "problemFamilyKey": "simulado-explorador:mirim-1-fase-1",
                   "purpose": "assessment",
                   "domain": "common",
@@ -1265,22 +1264,22 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Hoje é segunda-feira. Que dia da semana vai ser daqui a 10 dias?",
+                    "prompt": "Anteontem foi domingo. Que dia da semana será depois de amanhã?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "a",
-                          "label": "quarta"
+                          "label": "terça"
                         },
                         {
                           "id": "b",
-                          "label": "sexta"
+                          "label": "quarta"
                         },
                         {
                           "id": "c",
-                          "label": "sábado"
+                          "label": "sexta"
                         },
                         {
                           "id": "d",
@@ -1288,7 +1287,7 @@
                         },
                         {
                           "id": "e",
-                          "label": "segunda"
+                          "label": "sábado"
                         },
                         {
                           "id": "blank",
@@ -1300,21 +1299,24 @@
                       "answerId": "d",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "a": "Quarta é daqui a 9 dias. Faltou um.",
-                        "b": "Sexta é daqui a 11 dias. Passou um.",
-                        "c": "Sábado é daqui a 12 dias. Passou dois.",
-                        "e": "Segunda é daqui a 7 dias. Ainda faltam 3."
+                        "a": "Terça é hoje. Ande mais dois dias.",
+                        "b": "Quarta é amanhã. Falta um dia.",
+                        "c": "Passou um dia. Conte uma casa por dia.",
+                        "e": "Passou dois dias. Conte uma casa por dia."
                       },
-                      "explanation": "Daqui a 7 dias é segunda de novo. Mais 3 dias: terça, quarta, quinta."
+                      "explanation": "Anteontem foi domingo, ontem foi segunda e hoje é terça. Amanhã é quarta, e depois de amanhã, quinta."
                     },
                     "figure": {
                       "kind": "explorador",
-                      "title": "A semana",
-                      "description": "Os dias da semana de segunda a domingo. Hoje é segunda. A pergunta: daqui a 10 dias.",
-                      "desenho": "calendario",
+                      "title": "Cinco dias seguidos",
+                      "description": "Cinco casas em fila: anteontem, ontem, hoje, amanhã e depois de amanhã. Na primeira está escrito domingo. Na última há um ponto de interrogação.",
+                      "desenho": "ano-dias",
                       "valores": {
-                        "hoje": "seg",
-                        "dias": 10
+                        "rotulos": ["anteontem", "ontem", "hoje", "amanhã", "depois de amanhã"],
+                        "dia": "domingo",
+                        "sabe": 0,
+                        "hoje": 2,
+                        "pergunta": 4
                       }
                     }
                   }
@@ -1376,9 +1378,9 @@
             "explorador-aula-05",
             "explorador-aula-06",
             "explorador-aula-08",
+            "explorador-aula-14",
             "explorador-aula-15",
             "explorador-aula-17",
-            "explorador-aula-20",
             "explorador-aula-22",
             "explorador-aula-25",
             "explorador-aula-27",

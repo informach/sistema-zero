@@ -295,7 +295,7 @@
       "clipe": "computacao-explorador-a01-p02",
       "aula": 1,
       "titulo": "Um novo destino",
-      "duracaoEstimadaS": 57,
+      "duracaoEstimadaS": 52,
       "elenco": ["helena", "debinha-crianca"],
       "cenario": "planta-do-clube",
       "objetos": [
@@ -352,10 +352,6 @@
         {
           "ancora": "A pia!",
           "plano": "comparacao"
-        },
-        {
-          "ancora": "Agora é a sua vez!",
-          "plano": "medio-da-professora"
         }
       ],
       "eventos": [
@@ -475,6 +471,202 @@
           "alvo": "debinha-crianca",
           "pose": "comemorar",
           "expressao": "satisfeita"
+        }
+      ],
+      "terminaEm": "o bilhete novo com o corredor e a pia, ao lado da planta; a Debinha sorri para a câmera"
+    },
+    {
+      "clipe": "computacao-explorador-a01-p03",
+      "aula": 1,
+      "titulo": "Um grupo, uma regra",
+      "duracaoEstimadaS": 55,
+      "elenco": ["helena", "debinha-crianca"],
+      "cenario": "praca-da-feira",
+      "objetos": [
+        "barraca",
+        "caixa-de-brinquedos",
+        "carrinho",
+        "bicicleta",
+        "barco-de-brinquedo",
+        "pipa",
+        "cartao-roda",
+        "cartao-voa"
+      ],
+      "planos": [
+        {
+          "ancora": "a gente escolhe o que importa.",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "Olha os brinquedos da barraca:",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "A Debinha quer juntar numa caixa",
+          "plano": "proximo",
+          "alvo": "cartao-roda"
+        },
+        {
+          "ancora": "Mostre nos dedos.",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Dois: o carrinho e a bicicleta!",
+          "plano": "detalhe",
+          "alvo": "caixa-de-brinquedos"
+        },
+        {
+          "ancora": "a cor não importa.",
+          "plano": "detalhe",
+          "alvo": "caixa-de-brinquedos"
+        },
+        {
+          "ancora": "na caixa, só o que voa!",
+          "plano": "proximo",
+          "alvo": "cartao-voa"
+        },
+        {
+          "ancora": "Quem entra desta vez?",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "A pipa!",
+          "plano": "detalhe",
+          "alvo": "pipa"
+        },
+        {
+          "ancora": "A regra mudou, e o grupo mudou junto.",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Agora é a sua vez!",
+          "plano": "medio-da-professora"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "a gente escolhe o que importa.",
+          "alvo": "bilhete",
+          "mecanismo": "aparecer",
+          "detalhe": "O bilhete da corrida até a pia, pequeno, ao lado da Helena"
+        },
+        {
+          "ancora": "a gente escolhe o que importa.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Olha os brinquedos da barraca:",
+          "alvo": "barraca",
+          "mecanismo": "contar",
+          "detalhe": "Na barraca, quatro brinquedos entram um por vez, quando são nomeados: carrinho vermelho, barco, bicicleta azul e pipa"
+        },
+        {
+          "ancora": "Olha os brinquedos da barraca:",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "A Debinha quer juntar numa caixa",
+          "alvo": "cartao-roda",
+          "mecanismo": "aparecer",
+          "detalhe": "A Debinha põe uma caixa vazia na mesa, com um cartão de uma roda na frente"
+        },
+        {
+          "ancora": "A Debinha quer juntar numa caixa",
+          "alvo": "debinha-crianca",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Mostre nos dedos.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 4,
+          "junto": true
+        },
+        {
+          "ancora": "Mostre nos dedos.",
+          "alvo": "debinha-crianca",
+          "pose": "pensar",
+          "expressao": "duvida",
+          "junto": true
+        },
+        {
+          "ancora": "Dois: o carrinho e a bicicleta!",
+          "alvo": "caixa-de-brinquedos",
+          "mecanismo": "mover",
+          "detalhe": "O carrinho e a bicicleta vão para a caixa; as rodas ganham um contorno"
+        },
+        {
+          "ancora": "Dois: o carrinho e a bicicleta!",
+          "alvo": "debinha-crianca",
+          "pose": "comemorar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "a cor não importa.",
+          "alvo": "caixa-de-brinquedos",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Os dois brinquedos ficam cinza por um instante; só as rodas continuam coloridas"
+        },
+        {
+          "ancora": "a cor não importa.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
+          "ancora": "na caixa, só o que voa!",
+          "alvo": "cartao-voa",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Os brinquedos voltam para a mesa, e o cartão da roda dá lugar a um cartão de asas"
+        },
+        {
+          "ancora": "na caixa, só o que voa!",
+          "alvo": "debinha-crianca",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Quem entra desta vez?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3
+        },
+        {
+          "ancora": "A pipa!",
+          "alvo": "pipa",
+          "mecanismo": "mover",
+          "detalhe": "A pipa voa até a caixa"
+        },
+        {
+          "ancora": "A pipa!",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "A pipa!",
+          "alvo": "debinha-crianca",
+          "pose": "comemorar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "A regra mudou, e o grupo mudou junto.",
+          "alvo": "caixa-de-brinquedos",
+          "mecanismo": "comparar-lado-a-lado",
+          "detalhe": "A caixa da roda e a caixa das asas, lado a lado"
+        },
+        {
+          "ancora": "A regra mudou, e o grupo mudou junto.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -1904,7 +2096,7 @@
       "clipe": "computacao-explorador-a05-p02",
       "aula": 5,
       "titulo": "A palavrinha não",
-      "duracaoEstimadaS": 57,
+      "duracaoEstimadaS": 53,
       "elenco": ["helena", "dede-crianca"],
       "cenario": "sala-do-clube",
       "objetos": [
@@ -1963,10 +2155,6 @@
         {
           "ancora": "Quando a cena muda, a resposta também pode mudar.",
           "plano": "comparacao"
-        },
-        {
-          "ancora": "Agora é a sua vez!",
-          "plano": "medio-da-professora"
         }
       ],
       "eventos": [
@@ -2090,6 +2278,185 @@
         },
         {
           "ancora": "Quando a cena muda, a resposta também pode mudar.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        }
+      ],
+      "terminaEm": "as duas cenas lado a lado, cada uma com o seu cartão; Helena sorri para a câmera"
+    },
+    {
+      "clipe": "computacao-explorador-a05-p03",
+      "aula": 5,
+      "titulo": "Não é verdade que",
+      "duracaoEstimadaS": 57,
+      "elenco": ["helena", "debinha-crianca"],
+      "cenario": "sala-do-clube",
+      "objetos": [
+        "balao-vermelho",
+        "balao-azul",
+        "cartao-verdadeiro",
+        "cartao-falso",
+        "frase-desenhada",
+        "cartao-nao-e-verdade"
+      ],
+      "planos": [
+        {
+          "ancora": "a frase diz o contrário.",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "Olha os dois balões da Debinha:",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "o balão vermelho é maior que o azul.",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Joinha para cima ou para baixo?",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Para cima!",
+          "plano": "detalhe",
+          "alvo": "cartao-verdadeiro"
+        },
+        {
+          "ancora": "não é verdade que o balão vermelho é maior.",
+          "plano": "detalhe",
+          "alvo": "cartao-nao-e-verdade"
+        },
+        {
+          "ancora": "como fica o joinha?",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Para baixo!",
+          "plano": "detalhe",
+          "alvo": "cartao-falso"
+        },
+        {
+          "ancora": "Primeiro, confira o resto da frase",
+          "plano": "detalhe",
+          "alvo": "frase-desenhada"
+        },
+        {
+          "ancora": "Depois, troque:",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Agora é a sua vez!",
+          "plano": "medio-da-professora"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "a frase diz o contrário.",
+          "alvo": "frase-desenhada",
+          "mecanismo": "aparecer",
+          "detalhe": "A frase da bola na cesta, com o cartão do não, pequena, ao lado da Helena"
+        },
+        {
+          "ancora": "a frase diz o contrário.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Olha os dois balões da Debinha:",
+          "alvo": "balao-vermelho",
+          "mecanismo": "aparecer",
+          "detalhe": "A Debinha segura dois balões: um vermelho grande e um azul pequeno"
+        },
+        {
+          "ancora": "Olha os dois balões da Debinha:",
+          "alvo": "debinha-crianca",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "o balão vermelho é maior que o azul.",
+          "alvo": "balao-vermelho",
+          "mecanismo": "comparar-lado-a-lado",
+          "detalhe": "Os dois balões lado a lado, com uma linha marcando a altura de cada um"
+        },
+        {
+          "ancora": "o balão vermelho é maior que o azul.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Joinha para cima ou para baixo?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Para cima!",
+          "alvo": "cartao-verdadeiro",
+          "mecanismo": "aparecer",
+          "detalhe": "O cartão do verdadeiro, com um visto, aparece embaixo dos balões"
+        },
+        {
+          "ancora": "Para cima!",
+          "alvo": "helena",
+          "pose": "joinha-cima",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "não é verdade que o balão vermelho é maior.",
+          "alvo": "cartao-nao-e-verdade",
+          "mecanismo": "aparecer",
+          "detalhe": "Uma moldura com um x no canto entra em volta da frase desenhada; os balões não mudam"
+        },
+        {
+          "ancora": "não é verdade que o balão vermelho é maior.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "como fica o joinha?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Para baixo!",
+          "alvo": "cartao-falso",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O cartão do verdadeiro vira o cartão do falso, com um x"
+        },
+        {
+          "ancora": "Para baixo!",
+          "alvo": "helena",
+          "pose": "joinha-baixo",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Primeiro, confira o resto da frase",
+          "alvo": "frase-desenhada",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A moldura se afasta, e a frase de dentro ganha um contorno"
+        },
+        {
+          "ancora": "Primeiro, confira o resto da frase",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Depois, troque:",
+          "alvo": "cartao-verdadeiro",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O cartão do verdadeiro e o do falso trocam de lugar"
+        },
+        {
+          "ancora": "Depois, troque:",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "descoberta"
@@ -2496,7 +2863,7 @@
       "clipe": "computacao-explorador-a07-p01",
       "aula": 7,
       "titulo": "O que dá para segurar",
-      "duracaoEstimadaS": 64,
+      "duracaoEstimadaS": 66,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "cenario": "mesa-do-computador",
       "objetos": [
@@ -2519,6 +2886,10 @@
           "alvo": "teclado"
         },
         {
+          "ancora": "O nome disso é hardware.",
+          "plano": "comparacao"
+        },
+        {
           "ancora": "ele abre um programa de música,",
           "plano": "proximo",
           "alvo": "tela-musica"
@@ -2535,6 +2906,10 @@
         },
         {
           "ancora": "o aparelho continuou o mesmo.",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "O nome do programa é software.",
           "plano": "comparacao"
         },
         {
@@ -2586,6 +2961,18 @@
           "expressao": "atencao"
         },
         {
+          "ancora": "O nome disso é hardware.",
+          "alvo": "computador",
+          "mecanismo": "aparecer",
+          "detalhe": "Ao lado do computador, um cartão com a palavra hardware e uma mão segurando uma peça"
+        },
+        {
+          "ancora": "O nome disso é hardware.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
           "ancora": "ele abre um programa de música,",
           "alvo": "tela-musica",
           "mecanismo": "troca-de-estado",
@@ -2623,6 +3010,18 @@
         },
         {
           "ancora": "o aparelho continuou o mesmo.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
+          "ancora": "O nome do programa é software.",
+          "alvo": "tela-musica",
+          "mecanismo": "aparecer",
+          "detalhe": "Um segundo cartão, com a palavra software e uma janela de programa, entra ao lado do primeiro"
+        },
+        {
+          "ancora": "O nome do programa é software.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "descoberta"
@@ -2684,7 +3083,7 @@
       "clipe": "computacao-explorador-a07-p02",
       "aula": 7,
       "titulo": "A peça que enxerga",
-      "duracaoEstimadaS": 62,
+      "duracaoEstimadaS": 56,
       "elenco": ["helena", "debinha-crianca"],
       "cenario": "horta-do-clube",
       "objetos": [
@@ -2752,10 +3151,6 @@
           "ancora": "Guardar a foto para ver depois!",
           "plano": "proximo",
           "alvo": "galeria-de-fotos"
-        },
-        {
-          "ancora": "Agora é a sua vez!",
-          "plano": "medio-da-professora"
         }
       ],
       "eventos": [
@@ -2898,6 +3293,187 @@
           "alvo": "debinha-crianca",
           "pose": "comemorar",
           "expressao": "satisfeita"
+        }
+      ],
+      "terminaEm": "a foto da horta na galeria do tablet; a Debinha sorri para a câmera"
+    },
+    {
+      "clipe": "computacao-explorador-a07-p03",
+      "aula": 7,
+      "titulo": "Cada aparelho no seu lugar",
+      "duracaoEstimadaS": 58,
+      "elenco": ["helena", "debinha-crianca"],
+      "cenario": "mesa-do-computador",
+      "objetos": [
+        "celular",
+        "mapa-do-onibus",
+        "computador",
+        "teclado",
+        "caixa-do-mercado",
+        "leitor-de-listrinhas",
+        "historia-comprida"
+      ],
+      "planos": [
+        {
+          "ancora": "Pede também o aparelho certo.",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "cabe no bolso.",
+          "plano": "proximo",
+          "alvo": "celular"
+        },
+        {
+          "ancora": "vê nele o mapa do ônibus.",
+          "plano": "detalhe",
+          "alvo": "mapa-do-onibus"
+        },
+        {
+          "ancora": "tem tela grande e teclado.",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "a máquina do caixa lê as listrinhas",
+          "plano": "detalhe",
+          "alvo": "caixa-do-mercado"
+        },
+        {
+          "ancora": "Qual aparelho vai junto?",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "O celular, que é leve!",
+          "plano": "proximo",
+          "alvo": "celular"
+        },
+        {
+          "ancora": "E para escrever a história comprida?",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "O computador!",
+          "plano": "proximo",
+          "alvo": "computador"
+        },
+        {
+          "ancora": "o tamanho, as peças e o lugar",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Agora é a sua vez!",
+          "plano": "medio-da-professora"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Pede também o aparelho certo.",
+          "alvo": "computador",
+          "mecanismo": "aparecer",
+          "detalhe": "Três silhuetas de aparelhos, uma pequena, uma média e uma grande, ao lado da Helena"
+        },
+        {
+          "ancora": "Pede também o aparelho certo.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "cabe no bolso.",
+          "alvo": "celular",
+          "mecanismo": "mover",
+          "detalhe": "Um celular entra no bolso de um casaco"
+        },
+        {
+          "ancora": "cabe no bolso.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "vê nele o mapa do ônibus.",
+          "alvo": "mapa-do-onibus",
+          "mecanismo": "aparecer",
+          "detalhe": "Um ponto de ônibus; na tela do celular, um mapa com o ônibus chegando"
+        },
+        {
+          "ancora": "vê nele o mapa do ônibus.",
+          "alvo": "debinha-crianca",
+          "pose": "apontar-d",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "tem tela grande e teclado.",
+          "alvo": "computador",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "O computador na mesa do clube; a tela e o teclado ganham contorno quando são nomeados"
+        },
+        {
+          "ancora": "tem tela grande e teclado.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "a máquina do caixa lê as listrinhas",
+          "alvo": "caixa-do-mercado",
+          "mecanismo": "trajeto",
+          "detalhe": "Um pacote passa na frente do leitor do caixa; as listrinhas acendem, e o preço aparece num visor"
+        },
+        {
+          "ancora": "a máquina do caixa lê as listrinhas",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
+          "ancora": "Qual aparelho vai junto?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 4
+        },
+        {
+          "ancora": "O celular, que é leve!",
+          "alvo": "celular",
+          "mecanismo": "mover",
+          "detalhe": "O celular vai para a mochila da Debinha"
+        },
+        {
+          "ancora": "O celular, que é leve!",
+          "alvo": "debinha-crianca",
+          "pose": "comemorar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "E para escrever a história comprida?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3
+        },
+        {
+          "ancora": "O computador!",
+          "alvo": "computador",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "As linhas da folha entram na tela grande do computador"
+        },
+        {
+          "ancora": "O computador!",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "o tamanho, as peças e o lugar",
+          "alvo": "celular",
+          "mecanismo": "comparar-lado-a-lado",
+          "detalhe": "Três figuras entram embaixo dos aparelhos: uma régua, um teclado e uma casinha com uma rua"
+        },
+        {
+          "ancora": "o tamanho, as peças e o lugar",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -3108,7 +3684,7 @@
       "clipe": "computacao-explorador-a08-p02",
       "aula": 8,
       "titulo": "Para os olhos e os ouvidos",
-      "duracaoEstimadaS": 58,
+      "duracaoEstimadaS": 53,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "cenario": "cozinha-do-clube",
       "objetos": [
@@ -3169,10 +3745,6 @@
           "ancora": "A luz de dentro ou os números do relógio!",
           "plano": "detalhe",
           "alvo": "visor-do-micro-ondas"
-        },
-        {
-          "ancora": "Agora é a sua vez!",
-          "plano": "medio-da-professora"
         }
       ],
       "eventos": [
@@ -3297,6 +3869,210 @@
           "alvo": "helena",
           "pose": "apontar-d",
           "expressao": "satisfeita"
+        }
+      ],
+      "terminaEm": "a luz e os números do micro-ondas acesos, com a Debinha ao lado"
+    },
+    {
+      "clipe": "computacao-explorador-a08-p03",
+      "aula": 8,
+      "titulo": "O computador recebe e responde",
+      "duracaoEstimadaS": 59,
+      "elenco": ["helena", "dede-crianca"],
+      "cenario": "mesa-do-computador",
+      "objetos": [
+        "computador",
+        "teclado",
+        "mouse",
+        "microfone",
+        "impressora",
+        "caixa-de-som",
+        "diagrama-entra-sai",
+        "notas-musicais"
+      ],
+      "planos": [
+        {
+          "ancora": "alguma coisa entra e alguma coisa sai.",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "E no computador do clube?",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "O teclado manda as letras.",
+          "plano": "detalhe",
+          "alvo": "teclado"
+        },
+        {
+          "ancora": "São as peças de entrada.",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "a tela mostra, a caixa de som toca,",
+          "plano": "detalhe",
+          "alvo": "caixa-de-som"
+        },
+        {
+          "ancora": "O Dedé vai cantar,",
+          "plano": "proximo",
+          "alvo": "microfone"
+        },
+        {
+          "ancora": "Por qual peça a voz dele entra?",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Pelo microfone!",
+          "plano": "detalhe",
+          "alvo": "microfone"
+        },
+        {
+          "ancora": "ela sai por onde?",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Pela caixa de som!",
+          "plano": "detalhe",
+          "alvo": "caixa-de-som"
+        },
+        {
+          "ancora": "Se a peça manda para o computador,",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Agora é a sua vez!",
+          "plano": "medio-da-professora"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "alguma coisa entra e alguma coisa sai.",
+          "alvo": "diagrama-entra-sai",
+          "mecanismo": "aparecer",
+          "detalhe": "O diagrama de entrar e sair, pequeno, ao lado da Helena"
+        },
+        {
+          "ancora": "alguma coisa entra e alguma coisa sai.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "E no computador do clube?",
+          "alvo": "computador",
+          "mecanismo": "aparecer",
+          "detalhe": "A mesa do computador com todas as peças; o Dedé sentado diante dela"
+        },
+        {
+          "ancora": "E no computador do clube?",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "E no computador do clube?",
+          "alvo": "dede-crianca",
+          "pose": "repouso",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "O teclado manda as letras.",
+          "alvo": "teclado",
+          "mecanismo": "trajeto",
+          "detalhe": "Uma seta sai do teclado e entra no computador; depois, a mesma coisa com o mouse e com o microfone, cada um na sua frase"
+        },
+        {
+          "ancora": "O teclado manda as letras.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "São as peças de entrada.",
+          "alvo": "teclado",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Teclado, mouse e microfone ficam juntos, com setas apontando para o computador"
+        },
+        {
+          "ancora": "São as peças de entrada.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
+          "ancora": "a tela mostra, a caixa de som toca,",
+          "alvo": "caixa-de-som",
+          "mecanismo": "trajeto",
+          "detalhe": "Setas saem do computador para a tela, para a caixa de som e para a impressora, uma de cada vez"
+        },
+        {
+          "ancora": "a tela mostra, a caixa de som toca,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "O Dedé vai cantar,",
+          "alvo": "microfone",
+          "mecanismo": "aparecer",
+          "detalhe": "O Dedé se ajeita na cadeira e respira fundo; todas as peças ficam apagadas"
+        },
+        {
+          "ancora": "O Dedé vai cantar,",
+          "alvo": "dede-crianca",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Por qual peça a voz dele entra?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Pelo microfone!",
+          "alvo": "microfone",
+          "mecanismo": "trajeto",
+          "detalhe": "Notas saem do Dedé, passam pelo microfone e entram no computador"
+        },
+        {
+          "ancora": "Pelo microfone!",
+          "alvo": "dede-crianca",
+          "pose": "comemorar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "ela sai por onde?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Pela caixa de som!",
+          "alvo": "caixa-de-som",
+          "mecanismo": "trajeto",
+          "detalhe": "As notas saem do computador pela caixa de som, e o Dedé balança a cabeça"
+        },
+        {
+          "ancora": "Pela caixa de som!",
+          "alvo": "dede-crianca",
+          "pose": "comemorar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Se a peça manda para o computador,",
+          "alvo": "diagrama-entra-sai",
+          "mecanismo": "comparar-lado-a-lado",
+          "detalhe": "As três entradas de um lado, as três saídas do outro e o computador no meio"
+        },
+        {
+          "ancora": "Se a peça manda para o computador,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -3500,7 +4276,7 @@
       "clipe": "computacao-explorador-a09-p02",
       "aula": 9,
       "titulo": "O bolo e a música",
-      "duracaoEstimadaS": 61,
+      "duracaoEstimadaS": 56,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "cenario": "sala-do-clube-em-festa",
       "objetos": [
@@ -3566,10 +4342,6 @@
           "ancora": "Dar um nome a cada registro",
           "plano": "detalhe",
           "alvo": "etiqueta"
-        },
-        {
-          "ancora": "Agora é a sua vez!",
-          "plano": "medio-da-professora"
         }
       ],
       "eventos": [
@@ -3700,6 +4472,204 @@
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
+        }
+      ],
+      "terminaEm": "o número com a etiqueta velas ao lado do bolo"
+    },
+    {
+      "clipe": "computacao-explorador-a09-p03",
+      "aula": 9,
+      "titulo": "Quadradinhos e datas",
+      "duracaoEstimadaS": 59,
+      "elenco": ["helena", "debinha-crianca"],
+      "cenario": "sala-do-clube-em-festa",
+      "objetos": [
+        "foto-do-bolo",
+        "quadradinhos-da-foto",
+        "lupa",
+        "calendario",
+        "cartao-data",
+        "bolo-com-velas"
+      ],
+      "planos": [
+        {
+          "ancora": "guardam coisas diferentes.",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "A Debinha olha a foto do bolo com uma lupa.",
+          "plano": "proximo",
+          "alvo": "lupa"
+        },
+        {
+          "ancora": "ela é feita de quadradinhos,",
+          "plano": "detalhe",
+          "alvo": "quadradinhos-da-foto"
+        },
+        {
+          "ancora": "Eles se chamam pixels.",
+          "plano": "detalhe",
+          "alvo": "quadradinhos-da-foto"
+        },
+        {
+          "ancora": "sempre na mesma ordem:",
+          "plano": "detalhe",
+          "alvo": "cartao-data"
+        },
+        {
+          "ancora": "no dia sete do mês quatro.",
+          "plano": "detalhe",
+          "alvo": "cartao-data"
+        },
+        {
+          "ancora": "que dia vira?",
+          "plano": "detalhe",
+          "alvo": "cartao-data"
+        },
+        {
+          "ancora": "Dia quatro do mês sete, outra data!",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "o que muda: a data ou a foto?",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "A foto!",
+          "plano": "detalhe",
+          "alvo": "quadradinhos-da-foto"
+        },
+        {
+          "ancora": "A foto guarda cores,",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Agora é a sua vez!",
+          "plano": "medio-da-professora"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "guardam coisas diferentes.",
+          "alvo": "cartoes-foto-gravacao-numero",
+          "mecanismo": "aparecer",
+          "detalhe": "Os três cartões da parte anterior, pequenos, ao lado da Helena"
+        },
+        {
+          "ancora": "guardam coisas diferentes.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "A Debinha olha a foto do bolo com uma lupa.",
+          "alvo": "lupa",
+          "mecanismo": "aparecer",
+          "detalhe": "A Debinha aproxima uma lupa da foto do bolo"
+        },
+        {
+          "ancora": "A Debinha olha a foto do bolo com uma lupa.",
+          "alvo": "debinha-crianca",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "ela é feita de quadradinhos,",
+          "alvo": "quadradinhos-da-foto",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Dentro da lupa, a cereja do bolo vira uma grade de quadradinhos coloridos"
+        },
+        {
+          "ancora": "ela é feita de quadradinhos,",
+          "alvo": "debinha-crianca",
+          "pose": "surpresa",
+          "expressao": "descoberta"
+        },
+        {
+          "ancora": "Eles se chamam pixels.",
+          "alvo": "quadradinhos-da-foto",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Um quadradinho ganha um contorno, e a palavra pixel aparece ao lado"
+        },
+        {
+          "ancora": "Eles se chamam pixels.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
+          "ancora": "sempre na mesma ordem:",
+          "alvo": "cartao-data",
+          "mecanismo": "contar",
+          "detalhe": "Três caixinhas em fila entram uma por vez: um sol para o dia, uma folha de calendário para o mês e um bolo para o ano"
+        },
+        {
+          "ancora": "sempre na mesma ordem:",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "no dia sete do mês quatro.",
+          "alvo": "cartao-data",
+          "mecanismo": "aparecer",
+          "detalhe": "As duas primeiras caixinhas recebem 07 e 04"
+        },
+        {
+          "ancora": "no dia sete do mês quatro.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "que dia vira?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Dia quatro do mês sete, outra data!",
+          "alvo": "calendario",
+          "mecanismo": "comparar-lado-a-lado",
+          "detalhe": "Dois calendários lado a lado, com dias diferentes marcados"
+        },
+        {
+          "ancora": "Dia quatro do mês sete, outra data!",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "o que muda: a data ou a foto?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 4
+        },
+        {
+          "ancora": "A foto!",
+          "alvo": "quadradinhos-da-foto",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Um quadradinho da cereja fica verde, e a foto grande ganha um pontinho verde"
+        },
+        {
+          "ancora": "A foto!",
+          "alvo": "debinha-crianca",
+          "pose": "comemorar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "A foto guarda cores,",
+          "alvo": "foto-do-bolo",
+          "mecanismo": "comparar-lado-a-lado",
+          "detalhe": "A grade de cores de um lado e as três caixinhas do outro"
+        },
+        {
+          "ancora": "A foto guarda cores,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -4350,7 +5320,7 @@
           "plano": "conjunto"
         },
         {
-          "ancora": "um adulto fica junto",
+          "ancora": "o lugar da pesquisa já está pronto,",
           "plano": "medio-da-professora"
         },
         {
@@ -4384,7 +5354,7 @@
           "alvo": "caixa-de-busca"
         },
         {
-          "ancora": "como o guia de animais que eu escolhi.",
+          "ancora": "como o guia de animais.",
           "plano": "detalhe",
           "alvo": "guia-de-animais"
         }
@@ -4403,13 +5373,13 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "um adulto fica junto",
+          "ancora": "o lugar da pesquisa já está pronto,",
           "alvo": "computador",
           "mecanismo": "aparecer",
-          "detalhe": "Helena senta ao lado do Dedé, diante da tela"
+          "detalhe": "A tela do computador do clube com uma estante de sites já separados; o Dedé diante dela"
         },
         {
-          "ancora": "um adulto fica junto",
+          "ancora": "o lugar da pesquisa já está pronto,",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
@@ -4489,13 +5459,13 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "como o guia de animais que eu escolhi.",
+          "ancora": "como o guia de animais.",
           "alvo": "guia-de-animais",
           "mecanismo": "aparecer",
           "detalhe": "Um guia de animais com uma tartaruga na capa aparece ao lado da tela"
         },
         {
-          "ancora": "como o guia de animais que eu escolhi.",
+          "ancora": "como o guia de animais.",
           "alvo": "helena",
           "pose": "apontar-d",
           "expressao": "atencao"
@@ -5118,7 +6088,7 @@
       "clipe": "computacao-explorador-a12-p02",
       "aula": 12,
       "titulo": "Pedido inesperado",
-      "duracaoEstimadaS": 66,
+      "duracaoEstimadaS": 60,
       "elenco": ["helena", "dede-crianca"],
       "cenario": "sala-do-clube",
       "objetos": [
@@ -5178,10 +6148,6 @@
         {
           "ancora": "Pode ser alguém da sua família",
           "plano": "conjunto"
-        },
-        {
-          "ancora": "Agora é a sua vez!",
-          "plano": "medio-da-professora"
         }
       ],
       "eventos": [
@@ -5313,6 +6279,204 @@
           "ancora": "Pode ser alguém da sua família",
           "alvo": "helena",
           "pose": "apresentar",
+          "expressao": "satisfeita"
+        }
+      ],
+      "terminaEm": "o Dedé e a Helena lado a lado, com o tablet parado na mesa"
+    },
+    {
+      "clipe": "computacao-explorador-a12-p03",
+      "aula": 12,
+      "titulo": "Antes de devolver",
+      "duracaoEstimadaS": 61,
+      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "cenario": "sala-do-clube",
+      "objetos": [
+        "tablet",
+        "desenhos-da-debinha",
+        "botao-sair",
+        "janela-fechada",
+        "cartao-apelido",
+        "cofre"
+      ],
+      "planos": [
+        {
+          "ancora": "A gente guarda bem a senha e o endereço.",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "O tablet do clube é de todos.",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "desenhou e foi brincar.",
+          "plano": "proximo",
+          "alvo": "tablet"
+        },
+        {
+          "ancora": "os desenhos dela estavam ali, abertos!",
+          "plano": "detalhe",
+          "alvo": "desenhos-da-debinha"
+        },
+        {
+          "ancora": "outra pessoa podia apagar tudo",
+          "plano": "detalhe",
+          "alvo": "desenhos-da-debinha"
+        },
+        {
+          "ancora": "O que a Debinha esqueceu de fazer?",
+          "plano": "proximo",
+          "alvo": "tablet"
+        },
+        {
+          "ancora": "Sair da conta!",
+          "plano": "detalhe",
+          "alvo": "botao-sair"
+        },
+        {
+          "ancora": "Fechar a janela não basta,",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "a gente põe um apelido.",
+          "plano": "detalhe",
+          "alvo": "cartao-apelido"
+        },
+        {
+          "ancora": "Raio Azul ou o seu nome e a sua escola?",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Raio Azul!",
+          "plano": "detalhe",
+          "alvo": "cartao-apelido"
+        },
+        {
+          "ancora": "Agora é a sua vez!",
+          "plano": "medio-da-professora"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "A gente guarda bem a senha e o endereço.",
+          "alvo": "cofre",
+          "mecanismo": "aparecer",
+          "detalhe": "O cofre da parte anterior, fechado, ao lado da Helena"
+        },
+        {
+          "ancora": "A gente guarda bem a senha e o endereço.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "O tablet do clube é de todos.",
+          "alvo": "tablet",
+          "mecanismo": "aparecer",
+          "detalhe": "O tablet do clube na mesa da sala, com um adesivo da lâmpada"
+        },
+        {
+          "ancora": "O tablet do clube é de todos.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "desenhou e foi brincar.",
+          "alvo": "tablet",
+          "mecanismo": "mover",
+          "detalhe": "A Debinha deixa o tablet ligado na mesa e sai do quadro"
+        },
+        {
+          "ancora": "desenhou e foi brincar.",
+          "alvo": "debinha-crianca",
+          "pose": "repouso",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "os desenhos dela estavam ali, abertos!",
+          "alvo": "desenhos-da-debinha",
+          "mecanismo": "aparecer",
+          "detalhe": "O Dedé pega o tablet; na tela, três desenhos da Debinha"
+        },
+        {
+          "ancora": "os desenhos dela estavam ali, abertos!",
+          "alvo": "dede-crianca",
+          "pose": "surpresa",
+          "expressao": "descoberta"
+        },
+        {
+          "ancora": "outra pessoa podia apagar tudo",
+          "alvo": "desenhos-da-debinha",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Os três desenhos somem um por um num balão de pensamento; na tela, continuam lá"
+        },
+        {
+          "ancora": "outra pessoa podia apagar tudo",
+          "alvo": "helena",
+          "pose": "pensar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "O que a Debinha esqueceu de fazer?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Sair da conta!",
+          "alvo": "botao-sair",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "O botão Sair ganha um contorno; a Debinha volta e toca nele, e os desenhos ficam guardados"
+        },
+        {
+          "ancora": "Sair da conta!",
+          "alvo": "debinha-crianca",
+          "pose": "comemorar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Fechar a janela não basta,",
+          "alvo": "janela-fechada",
+          "mecanismo": "comparar-lado-a-lado",
+          "detalhe": "De um lado, a janela fechada e os desenhos que voltam com um toque; do outro, a conta fechada com um cadeado"
+        },
+        {
+          "ancora": "Fechar a janela não basta,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "a gente põe um apelido.",
+          "alvo": "cartao-apelido",
+          "mecanismo": "aparecer",
+          "detalhe": "Um cartão de jogador com uma máscara no lugar do rosto e uma linha vazia para o nome"
+        },
+        {
+          "ancora": "a gente põe um apelido.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Raio Azul ou o seu nome e a sua escola?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Raio Azul!",
+          "alvo": "cartao-apelido",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O cartão do raio azul acende, e o do crachá vai para o cofre"
+        },
+        {
+          "ancora": "Raio Azul!",
+          "alvo": "dede-crianca",
+          "pose": "comemorar",
           "expressao": "satisfeita"
         },
         {

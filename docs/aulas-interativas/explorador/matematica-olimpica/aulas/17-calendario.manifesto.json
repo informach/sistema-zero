@@ -9,8 +9,12 @@
       "plannedVideo": "Título: Até a hora cheia, e depois o resto\n\nFala integral e direção visual no roteiro 17-calendario.roteiro.md, Parte 1."
     },
     {
+      "key": "video-17-ideia-1",
+      "plannedVideo": "Título: A volta da semana e os meses\n\nFala integral e direção visual no roteiro 17-calendario.roteiro.md, Parte 2."
+    },
+    {
       "key": "video-17-aplicar",
-      "plannedVideo": "Título: A casa de partida não conta\n\nFala integral e direção visual no roteiro 17-calendario.roteiro.md, Parte 2."
+      "plannedVideo": "Título: A casa de partida não conta\n\nFala integral e direção visual no roteiro 17-calendario.roteiro.md, Parte 3."
     },
     {
       "key": "faca-voce",
@@ -94,6 +98,135 @@
                   "explanation": "Isso! Do dia 3 ao dia 12 são 9 movimentos."
                 }
               }
+            },
+            {
+              "key": "desafio",
+              "title": "Agora um desafio",
+              "rever": "No vídeo: daqui a sete dias, cai no mesmo dia da semana.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Hoje é sexta. Leve cada conta ao dia da semana certo.",
+                "hints": [
+                  "A semana tem 7 dias: daqui a 7 dias é sexta de novo.",
+                  "Oito é 7 mais 1: um dia depois da sexta."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_ano",
+                  "quadro": {
+                    "tipo": "separar",
+                    "itens": [
+                      {
+                        "texto": "daqui a 8 dias"
+                      },
+                      {
+                        "texto": "daqui a 7 dias"
+                      },
+                      {
+                        "texto": "daqui a 9 dias"
+                      }
+                    ],
+                    "destinos": [
+                      {
+                        "texto": "sexta"
+                      },
+                      {
+                        "texto": "sábado"
+                      },
+                      {
+                        "texto": "domingo"
+                      }
+                    ],
+                    "unico": true
+                  },
+                  "depois": "Outra: anteontem foi domingo. Que dia será depois de amanhã?",
+                  "cartas": ["terça", "quarta", "quinta"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_ano",
+                  "certo": [1, 0, 2],
+                  "porItem": [
+                    "Sete dias voltam para a sexta. Falta mais 1.",
+                    "A semana tem 7 dias. Em 7 dias ela dá a volta toda.",
+                    "Sete dias voltam para a sexta. Faltam mais 2."
+                  ],
+                  "resposta": 2,
+                  "porques": [
+                    "Terça é hoje. Ande mais dois dias.",
+                    "Quarta é amanhã. Ande mais um dia.",
+                    ""
+                  ],
+                  "explanation": "Isso! Domingo, segunda, terça: hoje é terça. Amanhã é quarta, e depois, quinta."
+                }
+              }
+            },
+            {
+              "key": "outro-desafio",
+              "title": "Mais um desafio",
+              "rever": "No vídeo: fevereiro tem vinte e oito, e às vezes vinte e nove.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Quantos dias tem cada mês? Leve cada um ao seu lugar.",
+                "hints": [
+                  "Só quatro meses têm 30 dias: abril, junho, setembro e novembro.",
+                  "Fevereiro é o mês mais curto."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_ano",
+                  "quadro": {
+                    "tipo": "separar",
+                    "itens": [
+                      {
+                        "texto": "abril"
+                      },
+                      {
+                        "texto": "janeiro"
+                      },
+                      {
+                        "texto": "fevereiro"
+                      },
+                      {
+                        "texto": "junho"
+                      },
+                      {
+                        "texto": "dezembro"
+                      }
+                    ],
+                    "destinos": [
+                      {
+                        "texto": "30 dias"
+                      },
+                      {
+                        "texto": "31 dias"
+                      },
+                      {
+                        "texto": "28 ou 29 dias"
+                      }
+                    ]
+                  },
+                  "depois": "Hoje é 28 de março. A festa é daqui a 4 dias. Que dia é a festa?",
+                  "cartas": ["31 de março", "32 de março", "1º de abril"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_ano",
+                  "certo": [0, 1, 2, 0, 1],
+                  "porItem": [
+                    "Abril é um dos quatro meses de 30 dias.",
+                    "Janeiro não está entre os quatro meses de 30 dias.",
+                    "Fevereiro é o mês mais curto do ano.",
+                    "Junho é um dos quatro meses de 30 dias.",
+                    "Dezembro não está entre os quatro meses de 30 dias."
+                  ],
+                  "resposta": 2,
+                  "porques": [
+                    "De 28 até 31 são só 3 dias. Falta um.",
+                    "Março tem 31 dias. Depois dele vem abril.",
+                    ""
+                  ],
+                  "explanation": "Isso! 29, 30 e 31 de março. O quarto dia já é 1º de abril."
+                }
+              }
             }
           ]
         }
@@ -113,6 +246,20 @@
       "completion": {
         "version": 1,
         "blockIds": ["video-17-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "A volta da semana e os meses",
+      "objective": "Andar até a hora cheia para medir um intervalo e contar os dias sem contar o dia de partida.",
+      "intent": "explanation",
+      "blockKeys": ["video-17-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-17-ideia-1"]
       }
     },
     {

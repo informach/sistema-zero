@@ -8348,7 +8348,7 @@
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
         "professionalGuidance": [
-          "R1: Faltam 10 minutos para o meio-dia. Marque no relógio de ponteiros. → Isso! São 11:50. O ponteiro pequeno quase chega ao 12. R2: É de noite. Leia os ponteiros e acerte o relógio digital. → Isso! 19:35 mais 25 minutos são 20:00. Mais 5: 20:05. R3: O relógio mostra 2 horas, 58 minutos e 40 segundos. Quantos segundos faltam para 2 horas e 59 minutos? → Isso! 40 mais 20 são 60 segundos: completa 1 minuto.",
+          "R1: Faltam 10 minutos para o meio-dia. Marque no relógio de ponteiros. → Isso! São 11:50. O ponteiro pequeno quase chega ao 12. R2: É de noite. Leia os ponteiros e acerte o relógio digital. → Isso! 35 minutos antes eram 19:00. Volte mais 15: 18:45. R3: O relógio mostra 2 horas, 58 minutos e 40 segundos. Quantos segundos faltam para 2 horas e 59 minutos? → Isso! 40 mais 20 são 60 segundos: completa 1 minuto.",
           "Objetivo olímpico: relógio de ponteiros e digital, duração e segundos (EF02MA19, EF03MA22 e 23); hora e duração na Mirim 1 e no Canguru P.",
           "Observe: Lê o 5 do ponteiro grande como 5 minutos ou como 25? Ao passar de 60 minutos, muda a hora?"
         ],
@@ -8431,18 +8431,18 @@
                         "passo": 5,
                         "mostraAlvo": false
                       },
-                      "depois": "São 19:35. Que horas serão daqui a meia hora?",
-                      "cartas": ["19:65", "20:05", "20:35"]
+                      "depois": "O filme acabou agora, às 19:35, e durou 50 minutos. A que horas começou?",
+                      "cartas": ["19:00", "18:45", "20:25"]
                     },
                     "solution": {
                       "mechanic": "aula_exp_ano",
                       "resposta": 1,
                       "porques": [
-                        "Depois de 60 minutos, a hora vira.",
+                        "Assim o filme teria 35 minutos. Volte mais 15.",
                         "",
-                        "Isso é daqui a uma hora inteira."
+                        "Você andou para a frente. O começo vem antes."
                       ],
-                      "explanation": "Isso! 19:35 mais 25 minutos são 20:00. Mais 5: 20:05."
+                      "explanation": "Isso! 35 minutos antes eram 19:00. Volte mais 15: 18:45."
                     }
                   }
                 },
@@ -9061,7 +9061,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Jogo dois dados e somo. Por que a soma 7 sai mais que a soma 12?",
-                    "hints": ["Escreva os jeitos de formar cada soma."],
+                    "hints": [
+                      "Para dar 7, comece com 1 e 6. Que outros pares dão 7? E para dar 12?"
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "aula_exp_ano",
@@ -9560,7 +9562,7 @@
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
         "professionalGuidance": [
-          "R1: Descubra o bicho de cada criança. → Isso! Caio tem o gato, Ana o cachorro, Duda o passarinho e Beto o peixe. R2: Junte as 21 estrelas em pares. → Isso! As 6 novas formam pares entre elas, e a sozinha continua: ímpar mais par dá ímpar. R3: Quatro times jogam um campeonato. Cada time joga uma vez com cada um dos outros. Quantos jogos há? → Isso! 4 vezes 3 são 12, mas cada jogo foi contado duas vezes: são 6.",
+          "R1: Descubra o bicho de cada criança. → Isso! Caio tem o gato, Ana o cachorro, Duda o passarinho e Beto o peixe. R2: Complete o quadro. Em cada linha e em cada coluna, cada figura aparece uma vez só. → Isso! Cada casa que você fechou abriu a próxima. Nada se repete. R3: Quatro times jogam um campeonato. Cada time joga uma vez com cada um dos outros. Quantos jogos há? → Isso! 4 vezes 3 são 12, mas cada jogo foi contado duas vezes: são 6.",
           "Objetivo olímpico: dedução por pistas, planta e trajeto (EF02MA12 e 13, EF03MA12), par e ímpar, ordem e verdade ou mentira: os clássicos de lógica da Mirim 1 e do Canguru P.",
           "Observe: Confere todas as pistas no fim? Diz por que as outras respostas não servem?"
         ],
@@ -9666,24 +9668,20 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Junte as 21 estrelas em pares.",
-                    "hints": ["Seis já formam 3 pares sozinhas."],
+                    "prompt": "Complete o quadro. Em cada linha e em cada coluna, cada figura aparece uma vez só.",
+                    "hints": ["Procure uma casa em que só uma figura cabe."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "aula_exp_ano",
                       "quadro": {
-                        "tipo": "pares",
-                        "figura": "estrela",
-                        "quantos": 21
-                      },
-                      "depois": "21 é ímpar. Se chegarem mais 6, o total fica…",
-                      "cartas": ["par", "ímpar"]
+                        "tipo": "latino",
+                        "figuras": ["sol", "lua", "estrela", "bola"],
+                        "dadas": [[0, 0], [1, 1], [2, 2], [4, 2], [6, 0], [8, 3], [13, 0]]
+                      }
                     },
                     "solution": {
                       "mechanic": "aula_exp_ano",
-                      "resposta": 1,
-                      "porques": ["As 6 formam pares entre elas. E a que sobrou?", ""],
-                      "explanation": "Isso! As 6 novas formam pares entre elas, e a sozinha continua: ímpar mais par dá ímpar."
+                      "explanation": "Isso! Cada casa que você fechou abriu a próxima. Nada se repete."
                     }
                   }
                 },
@@ -9752,7 +9750,7 @@
                           "Esses são os jogos de um time só.",
                           "Quatro são os times.",
                           "",
-                          "Escreva os jogos: A com B, A com C, A com D…",
+                          "Conte assim: A joga com B, C e D. B ainda joga com C e D. C ainda joga com D.",
                           "Contou cada jogo duas vezes."
                         ]
                       }

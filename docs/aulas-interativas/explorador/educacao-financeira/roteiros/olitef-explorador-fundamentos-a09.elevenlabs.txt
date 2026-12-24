@@ -2,12 +2,20 @@
 
 [engaging, energetic, conversational voice] Para saber da inflação, é preciso olhar muitos preços juntos. É como encher uma cesta bem grande com o que as famílias usam: comida, roupa, ônibus, remédio. Depois, a gente anota quanto custa a cesta inteira. No mês passado, a cesta da brincadeira custava cem reais. Neste mês, custa cento e cinco. Ela subiu, desceu ou ficou igual? Subiu!
 
-[thoughtful] No Brasil, tem um número que acompanha uma cesta assim, em várias cidades, todo mês. Ele se chama IPCA. Quando o jornal diz que o IPCA subiu, ele não está falando do sorvete nem do pão: está falando da cesta inteira.
+[thoughtful] No Brasil, tem um número que acompanha uma cesta assim, em várias cidades, todo mês. Ele se chama IPCA. Na nossa brincadeira, a cesta passou de cem para cento e cinco reais: subiu cinco por cento. Então, quando o jornal dá o número do IPCA, ele não fala do sorvete nem do pão. Ele fala da cesta inteira.
 
 [long pause]
 
-[curious] O IPCA conta como andam os preços. Outra notícia do jornal conta como andam os juros, e nela aparece a palavra Selic. Selic é nome de bicho? Bicho não, Zappy! A Selic é uma taxa de juros. Ela é a referência do Brasil, como o maestro que marca o ritmo para a banda seguir.
+[curious] O IPCA conta como andam os preços. Outra notícia do jornal conta como andam os juros, e nela aparece a palavra Selic. Selic é nome de bicho? Bicho não, Zappy! A Selic é a taxa básica de juros do Brasil. As outras taxas olham para ela, como a banda olha para o maestro.
 
-[engaging, energetic, conversational voice] Quem decide esse ritmo é um grupo do Banco Central, chamado Copom. Ele se reúne de tempos em tempos e resolve se a meta da Selic sobe, desce ou fica igual. Na notícia de brincadeira, ela passou de dez para doze por cento. Quando a Selic sobe, pegar emprestado costuma ficar mais caro. E quando ela desce, costuma ficar mais caro ou mais barato? Mais barato!
+[engaging, energetic, conversational voice] E o que muda para quem pede dinheiro emprestado? Na notícia de brincadeira, a Selic passou de dez para doze por cento. Quando a Selic sobe, pegar emprestado costuma ficar mais caro, porque o juro a pagar fica maior. E quando ela desce, costuma ficar mais caro ou mais barato? Mais barato!
 
-[upbeat, encouraging voice] O Copom olha a inflação antes de decidir, mas não escolhe o preço do pão. Isso é a padaria que faz. Agora é a sua vez! Leia a notícia da cesta e a notícia da reunião e descubra o que mudou em cada uma.
+[upbeat, encouraging voice] Então guarde assim: quando a Selic sobe, os outros juros costumam subir com ela. Quando ela desce, eles costumam descer também. Mas quem será que decide esse número?
+
+[long pause]
+
+[upbeat, welcoming voice] O maestro da banda é uma pessoa. E na Selic, quem marca o ritmo? O Brasil tem um banco diferente dos outros: o Banco Central. A gente não abre conta nele nem leva o cofrinho para lá. Ele ajuda a cuidar do dinheiro do país inteiro.
+
+[curious] Dentro do Banco Central tem um grupo chamado Copom. De tempos em tempos, o grupo se reúne e resolve se a meta da Selic sobe, desce ou fica igual. Antes de decidir, ele olha a inflação. E o preço do pão, quem escolhe: o Copom ou a padaria? A padaria!
+
+[engaging, energetic, conversational voice] Então são três nomes, e cada um conta uma coisa. O IPCA mostra os preços, a Selic é a taxa, e o Copom decide a meta dela. Agora é a sua vez! Leia a notícia da cesta e a notícia da reunião e descubra o que mudou em cada uma.

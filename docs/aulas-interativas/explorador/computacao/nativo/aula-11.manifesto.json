@@ -6,15 +6,15 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: As palavras da busca\n\nEscolher termos de busca, pesquisar em dois navegadores e comparar sites e sugestões com uma fonte combinada.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a11-p01"
+      "plannedVideo": "Título: As palavras da busca\n\nEscolher termos de busca, pesquisar em dois navegadores e comparar sites e sugestões com um livro de quem estuda o assunto.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a11-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: O palpite da máquina\n\nEscolher termos de busca, pesquisar em dois navegadores e comparar sites e sugestões com uma fonte combinada.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a11-p02"
+      "plannedVideo": "Título: O palpite da máquina\n\nEscolher termos de busca, pesquisar em dois navegadores e comparar sites e sugestões com um livro de quem estuda o assunto.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a11-p02"
     },
     {
       "key": "video-3",
-      "plannedVideo": "Título: Dois sites, lado a lado\n\nEscolher termos de busca, pesquisar em dois navegadores e comparar sites e sugestões com uma fonte combinada.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a11-p03"
+      "plannedVideo": "Título: Dois sites, lado a lado\n\nEscolher termos de busca, pesquisar em dois navegadores e comparar sites e sugestões com um livro de quem estuda o assunto.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a11-p03"
     },
     {
       "key": "faca-voce",
@@ -30,7 +30,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Junte o nome do bicho com o que você quer saber, e confira na fonte que o adulto escolheu.",
+              "rever": "Junte o nome do bicho com o que você quer saber, e confira no guia de animais.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -42,7 +42,7 @@
                 "config": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "busca",
-                  "historia": "“Eu quero saber o que a tartaruga come!” O Dedé foi pesquisar comigo no computador do clube. Na pesquisa, um adulto fica junto e combina com você onde procurar. Primeiro o Dedé escreveu só tartaruga, e olha o que veio: tartaruga de brinquedo, desenho de tartaruga e até um bolo em forma de tartaruga! Por que esse bolo não ajuda na nossa pergunta? Porque ele não conta o que o bicho come. A busca não sabe o que a gente quer, então traz tudo o que tem aquela palavra. Que palavras você juntaria? Tartaruga e comida! Com o nome do bicho e o que a gente quer saber, a busca fica mais certeira. Depois, a gente confere a resposta numa fonte combinada, como o guia de animais que eu escolhi.",
+                  "historia": "“Eu quero saber o que a tartaruga come!” O Dedé foi pesquisar comigo no computador do clube. Aqui no curso, o lugar da pesquisa já está pronto, e você procura à vontade. Primeiro o Dedé escreveu só tartaruga, e olha o que veio: tartaruga de brinquedo, desenho de tartaruga e até um bolo em forma de tartaruga! Por que esse bolo não ajuda na nossa pergunta? Porque ele não conta o que o bicho come. A busca não sabe o que a gente quer, então traz tudo o que tem aquela palavra. Que palavras você juntaria? Tartaruga e comida! Com o nome do bicho e o que a gente quer saber, a busca fica mais certeira. Depois, a gente confere a resposta num livro de quem estuda o assunto, como o guia de animais.",
                   "titulo": "As palavras da busca",
                   "depois": "Qual resultado responde à pergunta?"
                 },
@@ -123,7 +123,7 @@
     {
       "key": "parte-1",
       "title": "As palavras da busca",
-      "objective": "Escolher termos de busca, pesquisar em dois navegadores e comparar sites e sugestões com uma fonte combinada.",
+      "objective": "Escolher termos de busca, pesquisar em dois navegadores e comparar sites e sugestões com um livro de quem estuda o assunto.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -137,7 +137,7 @@
     {
       "key": "parte-2",
       "title": "O palpite da máquina",
-      "objective": "Escolher termos de busca, pesquisar em dois navegadores e comparar sites e sugestões com uma fonte combinada.",
+      "objective": "Escolher termos de busca, pesquisar em dois navegadores e comparar sites e sugestões com um livro de quem estuda o assunto.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,
@@ -151,7 +151,7 @@
     {
       "key": "parte-3",
       "title": "Dois sites, lado a lado",
-      "objective": "Escolher termos de busca, pesquisar em dois navegadores e comparar sites e sugestões com uma fonte combinada.",
+      "objective": "Escolher termos de busca, pesquisar em dois navegadores e comparar sites e sugestões com um livro de quem estuda o assunto.",
       "intent": "explanation",
       "blockKeys": ["video-3"],
       "workspaceKey": null,
@@ -165,7 +165,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Escolher termos de busca, pesquisar em dois navegadores e comparar sites e sugestões com uma fonte combinada.",
+      "objective": "Escolher termos de busca, pesquisar em dois navegadores e comparar sites e sugestões com um livro de quem estuda o assunto.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

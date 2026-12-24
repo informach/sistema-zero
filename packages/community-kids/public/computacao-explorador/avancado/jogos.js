@@ -809,7 +809,7 @@ function info(kind) {
               '</p></details>',
           )
           .join('') +
-        '<p>O avançado trabalha cinco habilidades. O acervo é local. A prática extra de EF03CO07 em navegadores reais requer um adulto. O mapa da BNCC distingue o básico, o intermediário e o avançado.</p><p>' +
+        '<p>O avançado trabalha cinco habilidades. O acervo é local. A pesquisa em dois navegadores acontece dentro da página. O mapa da BNCC distingue o básico, o intermediário e o avançado.</p><p>' +
         (stored
           ? 'As estrelas ficam na conta. As jogadas em andamento ficam neste navegador.'
           : 'As estrelas ficam na conta. O navegador não permitiu guardar os rascunhos.') +

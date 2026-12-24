@@ -16,9 +16,15 @@ export function montarJogosDoAno(
 ): readonly FaiscaCatalogActivity[] {
   const paradas = paradasDoAno(nivel)
   if (paradas.length !== jogos.length) throw new Error('Uma lista de rodadas para cada parada.')
-  return paradas.map((parada, i) => {
+  return paradas.map((parada, i): FaiscaCatalogActivity => {
     const [slug, rodadas] = jogos[i] ?? ['', []]
     if (!parada.skill || !parada.home) throw new Error(`Parada sem guia: ${parada.number}`)
+    const [primeira, segunda, terceira] = rodadas
+    if (!primeira || !segunda || !terceira || rodadas.length !== 3)
+      throw new Error(`Esperadas três rodadas na parada ${parada.number}`)
+    function montar([prompt, hint, { config, solution }]: RodadaEscrita) {
+      return { prompt, hints: [hint], config, solution }
+    }
     return {
       number: parada.number,
       title: parada.title,
@@ -26,12 +32,7 @@ export function montarJogosDoAno(
       island: parada.island,
       home: parada.home,
       slug,
-      rounds: rodadas.map(([prompt, hint, { config, solution }]) => ({
-        prompt,
-        hints: [hint],
-        config,
-        solution,
-      })),
+      rounds: [montar(primeira), montar(segunda), montar(terceira)],
     }
   })
 }

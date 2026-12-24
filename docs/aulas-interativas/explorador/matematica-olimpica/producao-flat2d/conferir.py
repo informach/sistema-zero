@@ -2,7 +2,7 @@
 
     python docs/aulas-interativas/explorador/matematica-olimpica/producao-flat2d/conferir.py
 
-1. Os roteiros têm os clipes de `chaves` (3 nas aulas 1 a 13 e na 32, 2 nas outras), todos no cenas.json, e só eles.
+1. Os roteiros têm os clipes de `chaves` (3 nas aulas 1 a 13, na 17 e na 32, 2 nas outras), todos no cenas.json, e só eles.
 2. Toda âncora do cenas.json (planos e eventos) e do storyboard existe literalmente na fala do clipe.
 3. A fala de cada roteiro é igual ao .elevenlabs.txt (partes separadas por [long pause]), com uma tag de voz
    no começo de cada parte, e igual à fala montada da fonte (`explorador_video/`).
@@ -76,6 +76,9 @@ def numeros_da_resposta(interacao):
     solucao = interacao['solution']
     if solucao['mechanic'] == 'aula_exp_ano':
         # Aulas 19 a 32: `resposta` é o lugar da carta certa; o número está escrito na carta.
+        # Um quadro sem a segunda pergunta (o de linhas e colunas) não tem cartas.
+        if not interacao['config'].get('cartas'):
+            return set()
         certa = interacao['config']['cartas'][solucao['resposta']]
         return {certa} if certa.isdigit() else set()
     valores = set()

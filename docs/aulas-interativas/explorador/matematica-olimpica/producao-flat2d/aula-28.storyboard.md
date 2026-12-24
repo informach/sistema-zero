@@ -1,6 +1,6 @@
 # Aula 28 · Horas, minutos e segundos
 
-Ler o relógio de ponteiros e o digital e achar quanto falta para uma hora completa. · Faça você: Faça o relógio de ponteiros marcar 3:25. Depois, outro caso: Leia os ponteiros e acerte o relógio digital. · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
+Ler o relógio de ponteiros e o digital e achar quanto falta para uma hora completa. · Faça você: Faça o relógio de ponteiros marcar 3:25. Depois, outro caso: Leia os ponteiros e acerte o relógio digital. No fim, para criar: O filme acabou às 4:10 e durou 50 minutos. Volte o relógio até a hora do começo. · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/28-horas-e-minutos.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
@@ -27,7 +27,7 @@ Duração estimada: 56 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-28-aplicar · Quanto falta para a hora
 
-Duração estimada: 46 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `quarto-da-debinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
+Duração estimada: 57 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `quarto-da-debinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -37,9 +37,10 @@ Duração estimada: 46 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 | 4 | “Quantos minutos faltam?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `pensar` | tudo | prever |
 | 5 | “Uma hora tem 60 minutos.” | detalhe | Uma linha do tempo de 0 a 60; quarenta já cheios, dois saltos de dez até o 60. | só a voz da Helena | parte cheia | completar a hora |
 | 6 | “Faltam vinte minutos.” | detalhe | O 20 aparece sobre os dois saltos. | Debinha `comemorar` | linha do tempo | mostrar o resultado |
-| 7 | “E cada minuto tem sessenta segundos.” | detalhe | O ponteiro dos segundos dá uma volta; ao lado, duas mãos batem uma palma. | só a voz da Helena | linha do tempo | mostrar os segundos |
-| 8 | “Agora é a sua vez: o relógio marca três horas.” | medio (fusao) | Fusão para o palco do jogo da aula 28: o relógio de ponteiros em 3 horas. | Helena `apresentar` (curiosa) | palco | ponte |
-| 9 | “Em qual número o ponteiro grande vai parar?” | conjunto | Os ponteiros não andam. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 7 | “E para saber quando uma coisa começou, eu volto no relógio.” | detalhe | Na linha do tempo, um pino sai das 5 horas e volta dois saltos de dez, até 4h40. | só a voz da Helena | linha do tempo | achar a hora do começo |
+| 8 | “E cada minuto tem sessenta segundos.” | detalhe | O ponteiro dos segundos dá uma volta; ao lado, duas mãos batem uma palma. | só a voz da Helena | linha do tempo | mostrar os segundos |
+| 9 | “Agora é a sua vez: o relógio marca três horas.” | medio (fusao) | Fusão para o palco do jogo da aula 28: o relógio de ponteiros em 3 horas. | Helena `apresentar` (curiosa) | palco | ponte |
+| 10 | “Em qual número o ponteiro grande vai parar?” | conjunto | Os ponteiros não andam. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
 **Voz da Debinha:** “Falta muito para as três?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 

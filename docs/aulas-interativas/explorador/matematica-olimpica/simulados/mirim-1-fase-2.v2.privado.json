@@ -80,11 +80,11 @@
     },
     {
       "numero": 10,
-      "tema": "Caminhos que evitam um ponto",
-      "aula": 10,
-      "prompt": "Da casa até a escola, andando só para a direita ou para cima, quantos caminhos não passam pela esquina fechada?",
+      "tema": "Cada um com cada um",
+      "aula": 7,
+      "prompt": "Cinco amigos se encontraram. Cada um deu um aperto de mão em cada um dos outros, uma vez só. Quantos apertos de mão foram?",
       "correctChoice": "C",
-      "answer": "4"
+      "answer": "10"
     },
     {
       "numero": 11,
@@ -120,11 +120,11 @@
     },
     {
       "numero": 15,
-      "tema": "Horas que atravessam o relógio",
-      "aula": 17,
-      "prompt": "A aula de natação começa às 9h45 e dura 40 minutos. A que horas ela termina?",
+      "tema": "A hora em que começou",
+      "aula": 28,
+      "prompt": "O filme durou 50 minutos e acabou na hora do relógio, de tarde. A que horas ele começou?",
       "correctChoice": "C",
-      "answer": "10h25"
+      "answer": "3:20"
     }
   ]
 }

@@ -96,6 +96,45 @@
                   "explanation": "Isso! 9 saltos de 3 a partir do 4: a figura 10 tem 31 peças."
                 }
               }
+            },
+            {
+              "key": "desafio",
+              "title": "Agora um desafio",
+              "rever": "No vídeo: uma fila também pode diminuir. Cada passo tira o mesmo tanto.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Olhe a fila: 40, 36, 32, ?, 24. Leve o pino até o número que falta.",
+                "hints": [
+                  "De 40 para 36, quanto a fila mudou? E de 36 para 32?",
+                  "Os números estão diminuindo. Ande para o lado do 24."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_ano",
+                  "quadro": {
+                    "tipo": "reta",
+                    "min": 20,
+                    "max": 40,
+                    "marcas": 4,
+                    "inicio": 32,
+                    "alvo": 28,
+                    "saltos": [4],
+                    "mostraAlvo": false
+                  },
+                  "depois": "Qual é a regra desta fila?",
+                  "cartas": ["juntar 4", "tirar 2", "tirar 4"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_ano",
+                  "resposta": 2,
+                  "porques": [
+                    "Os números diminuem. A regra é de tirar.",
+                    "De 40 para 36 não são só 2. Conte de novo.",
+                    ""
+                  ],
+                  "explanation": "Isso! 40, 36, 32, 28, 24. Cada passo tira 4."
+                }
+              }
             }
           ]
         }

@@ -109,7 +109,7 @@
           },
           {
             "key": "questao-08",
-            "statement": "Questão 8: Tirar abrindo a centena e a dezena.",
+            "statement": "Questão 8: A unidade de medida.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -149,7 +149,7 @@
           },
           {
             "key": "questao-13",
-            "statement": "Questão 13: Quem está entre dois na fila.",
+            "statement": "Questão 13: O que é certeza e o que só pode ser.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -165,7 +165,7 @@
           },
           {
             "key": "questao-15",
-            "statement": "Questão 15: A unidade de medida.",
+            "statement": "Questão 15: Tirar abrindo a centena e a dezena.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -221,7 +221,7 @@
           },
           {
             "key": "questao-22",
-            "statement": "Questão 22: Metros que viram quilômetros.",
+            "statement": "Questão 22: Linhas e colunas sem repetir.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -246,7 +246,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "São 24 questões, em 3 trechos com uma pausa entre eles. O Zappy lê cada questão. Dá para pular e voltar antes de entregar. A correção aparece depois de entregar. Não tem relógio: leva uns 60 minutos, com as pausas.",
+        "startingInstructions": "Esta prova é para quem está no 3º ano. São 24 questões, em 3 trechos com uma pausa entre eles. O Zappy lê cada questão. Dá para pular e voltar antes de entregar. A correção aparece depois de entregar. Não tem relógio: leva uns 60 minutos, com as pausas.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -821,30 +821,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O álbum tem lugar para 203 figurinhas. Bia já colou 78. Quantas faltam?",
+                    "prompt": "A mesa mede 6 palmos do papai. Um palmo do papai é do tamanho de 2 palmos do Dedé. Quantos palmos do Dedé mede a mesa?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "a",
-                          "label": "135"
+                          "label": "3"
                         },
                         {
                           "id": "b",
-                          "label": "275"
+                          "label": "6"
                         },
                         {
                           "id": "c",
-                          "label": "225"
+                          "label": "8"
                         },
                         {
                           "id": "d",
-                          "label": "281"
+                          "label": "12"
                         },
                         {
                           "id": "e",
-                          "label": "125"
+                          "label": "4"
                         },
                         {
                           "id": "blank",
@@ -853,31 +853,32 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "e",
+                      "answerId": "d",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "a": "Abriu a dezena e esqueceu que ficou uma a menos.",
-                        "b": "Em cada casa, tirou o menor do maior. É o 78 que sai do 203.",
-                        "c": "Abriu a centena e esqueceu que ficou uma a menos.",
-                        "d": "Somou. Faltar é tirar o que já foi colado."
+                        "a": "Dividiu. O palmo do Dedé é menor, então cabe mais vezes.",
+                        "b": "O palmo do Dedé é menor que o do papai: cabe mais vezes na mesa.",
+                        "c": "Somou 6 e 2. Cada palmo do papai vira 2 do Dedé.",
+                        "e": "Tirou 2. Cada palmo do papai vira 2 do Dedé."
                       },
-                      "explanation": "De 78 até 80 são 2. De 80 até 200 são 120. De 200 até 203 são 3. 2 + 120 + 3 = 125."
+                      "explanation": "Cada palmo do papai vale 2 do Dedé. São 6 palmos do papai: 2 + 2 + 2 + 2 + 2 + 2 = 12."
                     },
                     "figure": {
                       "kind": "explorador",
-                      "title": "A conta do álbum",
-                      "description": "Uma conta armada: 203 menos 78. O resultado é um ponto de interrogação.",
-                      "desenho": "ano-conta",
+                      "title": "A mesa medida em palmos",
+                      "description": "Uma mesa medida com 6 palmos do papai. Embaixo, 1 palmo do papai é do tamanho de 2 palmos do Dedé.",
+                      "desenho": "cp-palmos",
                       "valores": {
-                        "a": 203,
-                        "b": 78,
-                        "sinal": "-"
+                        "grandes": 6,
+                        "cabem": 2,
+                        "nomeA": "papai",
+                        "nomeB": "Dedé"
                       }
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "explorador-aula-21",
+                  "skillKey": "explorador-aula-16",
                   "problemFamilyKey": "simulado-explorador:adaptado-canguru-p:3pts",
                   "purpose": "assessment",
                   "domain": "common",
@@ -1187,30 +1188,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na fila de 12 crianças, o Dedé é o 2º da frente e a Debinha é a 2ª de trás. Quantas crianças há entre os dois?",
+                    "prompt": "Quatro torres têm alturas diferentes. Cada uma tem 3, 4, 5 ou 6 cubos. Qual frase é verdadeira com certeza?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "a",
-                          "label": "9"
+                          "label": "Duas torres têm 4 cubos."
                         },
                         {
                           "id": "b",
-                          "label": "10"
+                          "label": "A maior torre tem 5 cubos."
                         },
                         {
                           "id": "c",
-                          "label": "2"
+                          "label": "A primeira torre tem 3 cubos."
                         },
                         {
                           "id": "d",
-                          "label": "11"
+                          "label": "As quatro juntas têm 20 cubos."
                         },
                         {
                           "id": "e",
-                          "label": "8"
+                          "label": "Uma das torres tem 5 cubos."
                         },
                         {
                           "id": "blank",
@@ -1222,30 +1223,27 @@
                       "answerId": "e",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "a": "Contou a Debinha junto: ela é a 11ª da frente.",
-                        "b": "Tirou só os 2 de um lado. Faltou tirar os 2 do outro.",
-                        "c": "2 é o lugar de cada um, não quantos há entre eles.",
-                        "d": "11 é o lugar da Debinha, contando da frente."
+                        "a": "As alturas são todas diferentes. Nenhuma se repete.",
+                        "b": "São quatro alturas diferentes, de 3 a 6. A maior tem 6.",
+                        "c": "Pode ser, mas não é certeza. A de 3 pode estar em outro lugar.",
+                        "d": "3 + 4 + 5 + 6 são 18."
                       },
-                      "explanation": "Tire o Dedé e quem está na frente dele: 2. Tire a Debinha e quem está atrás dela: 2. Sobram 12 − 4 = 8 crianças."
+                      "explanation": "São quatro torres diferentes e só quatro alturas: 3, 4, 5 e 6. Cada altura aparece uma vez. Então uma delas tem 5 cubos."
                     },
                     "figure": {
                       "kind": "explorador",
-                      "title": "A fila de 12",
-                      "description": "Uma fila de 12 crianças: a primeira, reticências, o Dedé, reticências, a Debinha, reticências e a última. O Dedé é o 2º da frente e a Debinha é a 2ª de trás.",
-                      "desenho": "cp-fila",
+                      "title": "As torres escondidas",
+                      "description": "Quatro torres cobertas por panos, cada uma com um ponto de interrogação. Em cima está escrito: alturas diferentes, de 3 a 6 cubos.",
+                      "desenho": "ano-torres",
                       "valores": {
-                        "total": 12,
-                        "nomeA": "Dedé",
-                        "rotuloA": "2º da frente",
-                        "nomeB": "Debinha",
-                        "rotuloB": "2ª de trás"
+                        "torres": 4,
+                        "legenda": "Alturas diferentes: 3 a 6 cubos"
                       }
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "explorador-aula-04",
+                  "skillKey": "explorador-aula-13",
                   "problemFamilyKey": "simulado-explorador:adaptado-canguru-p:4pts",
                   "purpose": "assessment",
                   "domain": "common",
@@ -1334,30 +1332,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A mesa mede 6 palmos do papai. Um palmo do papai é do tamanho de 2 palmos do Dedé. Quantos palmos do Dedé mede a mesa?",
+                    "prompt": "O álbum tem lugar para 203 figurinhas. Bia já colou 78. Quantas faltam?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "a",
-                          "label": "3"
+                          "label": "135"
                         },
                         {
                           "id": "b",
-                          "label": "6"
+                          "label": "275"
                         },
                         {
                           "id": "c",
-                          "label": "8"
+                          "label": "225"
                         },
                         {
                           "id": "d",
-                          "label": "12"
+                          "label": "281"
                         },
                         {
                           "id": "e",
-                          "label": "4"
+                          "label": "125"
                         },
                         {
                           "id": "blank",
@@ -1366,32 +1364,31 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "d",
+                      "answerId": "e",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "a": "Dividiu. O palmo do Dedé é menor, então cabe mais vezes.",
-                        "b": "O palmo do Dedé é menor que o do papai: cabe mais vezes na mesa.",
-                        "c": "Somou 6 e 2. Cada palmo do papai vira 2 do Dedé.",
-                        "e": "Tirou 2. Cada palmo do papai vira 2 do Dedé."
+                        "a": "Abriu a dezena e esqueceu que ficou uma a menos.",
+                        "b": "Em cada casa, tirou o menor do maior. É o 78 que sai do 203.",
+                        "c": "Abriu a centena e esqueceu que ficou uma a menos.",
+                        "d": "Somou. Faltar é tirar o que já foi colado."
                       },
-                      "explanation": "Cada palmo do papai vale 2 do Dedé. São 6 palmos do papai: 2 + 2 + 2 + 2 + 2 + 2 = 12."
+                      "explanation": "De 78 até 80 são 2. De 80 até 200 são 120. De 200 até 203 são 3. 2 + 120 + 3 = 125."
                     },
                     "figure": {
                       "kind": "explorador",
-                      "title": "A mesa medida em palmos",
-                      "description": "Uma mesa medida com 6 palmos do papai. Embaixo, 1 palmo do papai é do tamanho de 2 palmos do Dedé.",
-                      "desenho": "cp-palmos",
+                      "title": "A conta do álbum",
+                      "description": "Uma conta armada: 203 menos 78. O resultado é um ponto de interrogação.",
+                      "desenho": "ano-conta",
                       "valores": {
-                        "grandes": 6,
-                        "cabem": 2,
-                        "nomeA": "papai",
-                        "nomeB": "Dedé"
+                        "a": 203,
+                        "b": 78,
+                        "sinal": "-"
                       }
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "explorador-aula-16",
+                  "skillKey": "explorador-aula-21",
                   "problemFamilyKey": "simulado-explorador:adaptado-canguru-p:4pts",
                   "purpose": "assessment",
                   "domain": "common",
@@ -1846,30 +1843,46 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Da casa à escola são 500 metros. Dedé vai e volta a pé todo dia. Quanto ele anda em 5 dias?",
+                    "prompt": "Cada linha e cada coluna tem um sol, uma lua e uma estrela. O que vai no lugar do ponto de interrogação?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "a",
-                          "label": "2 km e meio"
+                          "label": "sol",
+                          "visual": {
+                            "kind": "forma",
+                            "shape": "sol"
+                          }
                         },
                         {
                           "id": "b",
-                          "label": "5 km"
+                          "label": "lua",
+                          "visual": {
+                            "kind": "forma",
+                            "shape": "lua"
+                          }
                         },
                         {
                           "id": "c",
-                          "label": "10 km"
+                          "label": "estrela",
+                          "visual": {
+                            "kind": "forma",
+                            "shape": "estrela"
+                          }
                         },
                         {
                           "id": "d",
-                          "label": "1 km"
+                          "label": "nuvem",
+                          "visual": {
+                            "kind": "forma",
+                            "shape": "nuvem"
+                          }
                         },
                         {
                           "id": "e",
-                          "label": "50 km"
+                          "label": "não dá para saber"
                         },
                         {
                           "id": "blank",
@@ -1881,26 +1894,26 @@
                       "answerId": "b",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "a": "Contou só a ida. Ele também volta.",
-                        "c": "Contou 1 km em cada ida. Cada ida tem meio quilômetro.",
-                        "d": "1 km é o que ele anda em um dia.",
-                        "e": "Errou na troca: 1000 metros fazem 1 km."
+                        "a": "O sol já está nessa linha.",
+                        "c": "A estrela vai na primeira casa dessa linha: a coluna já tem sol e lua.",
+                        "d": "A nuvem não está no jogo.",
+                        "e": "Dá, sim. Comece pela primeira coluna: só falta uma figura."
                       },
-                      "explanation": "Ida e volta: 500 + 500 = 1000 metros, que são 1 km. Em 5 dias, 5 km."
+                      "explanation": "Na primeira coluna há sol e lua: embaixo vai a estrela. A última linha fica com estrela, sol e, no lugar da pergunta, a lua."
                     },
                     "figure": {
                       "kind": "explorador",
-                      "title": "O caminho da escola",
-                      "description": "Uma casa e uma escola ligadas por uma rua de 500 metros, com uma seta de ida e uma de volta.",
-                      "desenho": "ano-ida-volta",
+                      "title": "O quadro das figuras",
+                      "description": "Um quadro de 3 linhas e 3 colunas. Primeira linha: sol e duas casas vazias. Segunda linha: lua e duas casas vazias. Terceira linha: casa vazia, sol e o ponto de interrogação.",
+                      "desenho": "ano-latino",
                       "valores": {
-                        "metros": 500
+                        "casas": ["sol", "-", "-", "lua", "-", "-", "-", "sol", "?"]
                       }
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "explorador-aula-29",
+                  "skillKey": "explorador-aula-32",
                   "problemFamilyKey": "simulado-explorador:adaptado-canguru-p:5pts",
                   "purpose": "assessment",
                   "domain": "common",
@@ -2114,7 +2127,6 @@
             "explorador-aula-17",
             "explorador-aula-21",
             "explorador-aula-23",
-            "explorador-aula-29",
             "explorador-aula-32"
           ],
           "prerequisiteKeys": [],

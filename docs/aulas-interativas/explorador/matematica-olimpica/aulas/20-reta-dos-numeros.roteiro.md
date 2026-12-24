@@ -54,6 +54,7 @@ Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento
 
 1. **Como no vídeo:** Leve o pino até o 340. Rever: “No vídeo: primeiro os saltos grandes, depois os pequenos.”
 2. **Agora outro caso:** Leve o pino até a bandeira. Conte os saltos. Rever: “No vídeo: os saltos contam o número.”
+3. **Agora um desafio:** Faça 45 mais 19 na reta. Dica: salte 20 e volte 1. Rever: “No vídeo: quarenta e cinco mais dezenove: salto vinte e volto um.”
 
 **Verificação da apostila:** Na reta, você sai do 400, dá 3 saltos de 100 para a direita e 2 saltos de 10 para a esquerda. Em que número chega? Referência para quem acompanha: 400, 500, 600, 700. Voltando 20: 680.
 

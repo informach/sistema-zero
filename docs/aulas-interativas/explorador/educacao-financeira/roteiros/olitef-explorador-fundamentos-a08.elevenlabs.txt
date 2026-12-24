@@ -1,8 +1,10 @@
-[upbeat, welcoming voice] Debinha quer uma bicicleta de brinquedo. Na loja, ela custa seis fichas para pagar hoje, de uma vez. Mas tem outro jeito: três parcelas de três fichas, uma por semana. Três fichas por semana é pouquinho! Mas quantas fichas vão sair até o fim?
+[upbeat, welcoming voice] Debinha quer uma bicicleta de brinquedo. Na loja, ela custa seis fichas para pagar hoje, de uma vez. Isso se chama pagar à vista. Mas tem outro jeito: três parcelas de três fichas, uma por semana. Três fichas por semana é pouquinho! Mas quantas fichas vão sair até o fim?
 
 [confident, clear, unhurried voice] Vamos juntar as parcelas no calendário. Conte comigo: primeira semana, três. Segunda semana, mais três, seis. Terceira semana, mais três, nove. Pagando aos poucos, saem mais fichas do que pagando hoje.
 
 [thoughtful] E tem mais uma coisa: Debinha leva a bicicleta hoje, mas as próximas semanas já têm fichas combinadas para a loja. Parcela é um compromisso. Por isso, antes de parcelar, vale olhar quanto vai sair ao todo.
+
+[engaging, energetic, conversational voice] E o cartão de crédito? Com ele, a loja recebe, e a família paga depois, quando chega a conta do cartão, que se chama fatura. Então o cartão não é dinheiro a mais: é um pagamento que ainda vai chegar.
 
 [long pause]
 

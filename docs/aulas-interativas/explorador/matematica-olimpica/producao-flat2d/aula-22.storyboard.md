@@ -1,6 +1,6 @@
 # Aula 22 · Vezes e a tabuada
 
-Ler uma multiplicação como grupos iguais e usar a tabuada para achar o total. · Faça você: Monte 4 grupos com 5 lápis em cada um. Depois, outro caso: Monte 3 grupos com 10 estrelas em cada um. No fim, para criar: Invente um problema para a conta 6 vezes 3. · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
+Ler uma multiplicação como grupos iguais e usar a tabuada para achar o total. · Faça você: Monte 4 grupos com 5 lápis em cada um. Depois, outro caso: Monte 4 grupos com 3 estrelas em cada um. No fim, para criar: Invente um problema para a conta 6 vezes 3. · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/22-grupos-iguais-e-tabuada.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
@@ -27,7 +27,7 @@ Duração estimada: 44 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-22-aplicar · Trocar a ordem não muda o total
 
-Duração estimada: 72 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `quarto-da-debinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
+Duração estimada: 78 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `quarto-da-debinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -37,7 +37,7 @@ Duração estimada: 72 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 | 4 | “Se ela virar a cartela, o total de adesivos muda?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `pensar` | tudo | prever |
 | 5 | “Antes, dois grupos de seis: seis, doze.” | comparacao | A cartela em pé e deitada, lado a lado; as fileiras acendem na contagem. | só a voz da Helena | adesivos | contar dos dois jeitos |
 | 6 | “Deu doze nos dois.” | comparacao | Embaixo de cada cartela: 2 × 6 = 12 e 6 × 2 = 12. | só a voz da Helena | cartelas | mostrar o resultado |
-| 7 | “Quem junta essas contas é a tabuada.” | detalhe | Três linhas da tabuada aparecem, uma de cada vez: a do 2, a do 5 e a do 10. | só a voz da Helena | cartelas | mostrar a tabuada |
+| 7 | “Quem junta essas contas é a tabuada.” | detalhe | As linhas da tabuada do 3 e do 4 aparecem, uma de cada vez, com os saltos; depois a do 2, a do 5 e a do 10. | só a voz da Helena | cartelas | mostrar a tabuada |
 | 8 | “Se você esquecer uma conta, monte os grupos e conte aos saltos.” | medio | A tabuada parada. | Helena `apresentar` (satisfeita) | desenho | nomear a ideia |
 | 9 | “E você também pode inventar um problema para a conta.” | detalhe | A conta 2 × 6 vira a história: duas cartelas com seis adesivos. | só a voz da Helena | tabuada | mostrar como se inventa |
 | 10 | “Agora é a sua vez: monte quatro grupos com cinco lápis em cada um.” | medio (fusao) | Fusão para o palco do jogo da aula 22: as fileiras vazias e os lápis ao lado. | Helena `apresentar` (curiosa) | palco | ponte |

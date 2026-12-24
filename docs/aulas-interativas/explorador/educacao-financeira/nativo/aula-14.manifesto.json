@@ -98,7 +98,8 @@
                   "painel": {
                     "tipo": "pares",
                     "itens": ["Viagem do ano que vem", "Festa daqui a 10 anos"],
-                    "destinos": ["Combinado comprido", "Combinado curto"]
+                    "destinos": ["Combinado comprido", "Combinado curto"],
+                    "figuras": ["car", "cake"]
                   },
                   "respostas": ["A escola", "A família", "O Tesouro Nacional"]
                 },
@@ -110,6 +111,47 @@
                   "ajuste": "O dinheiro precisa voltar antes do plano acontecer. Olhe os anos.",
                   "tente": "O dinheiro saiu da família. Siga a seta até o fim.",
                   "explanation": "Nos dois títulos públicos, o empréstimo foi para o Tesouro Nacional, o cofre do governo. O que muda é o tempo até o dinheiro voltar."
+                }
+              }
+            },
+            {
+              "key": "desafio",
+              "title": "Agora um desafio",
+              "rever": "Debinha guarda no cofrinho, a poupança fica no banco, e o título público empresta para o governo. Toque num cartão e depois no grupo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Para onde vai o dinheiro em cada jeito?",
+                "hints": [
+                  "No cofrinho, o dinheiro sai de casa?",
+                  "O título público é um empréstimo. Para quem?"
+                ],
+                "config": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 45,
+                  "depois": "A família põe o dinheiro num título, para tentar ganhar um pouco mais. Que nome isso tem?",
+                  "leituras": [
+                    "São três jeitos de deixar o dinheiro para depois. Cartões. Título público, Cofrinho, Poupança. Grupos. Fica em casa, Vai para o banco, Vai para o governo.",
+                    "Trocar ou Gastar ou Investir."
+                  ],
+                  "figura": "house",
+                  "consulta": "São três jeitos de deixar o dinheiro para depois.",
+                  "painel": {
+                    "tipo": "pares",
+                    "itens": ["Título público", "Cofrinho", "Poupança"],
+                    "destinos": ["Fica em casa", "Vai para o banco", "Vai para o governo"],
+                    "figuras": ["paper", "pig", "bank"]
+                  },
+                  "respostas": ["Trocar", "Gastar", "Investir"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 45,
+                  "inicio": [2, 0, 1],
+                  "fim": 2,
+                  "ajuste": "Siga a seta do dinheiro em cada cartão, da família até o fim.",
+                  "tente": "Ela não comprou nada para usar. Colocou o dinheiro para tentar ganhar mais.",
+                  "explanation": "Colocar o dinheiro para tentar ganhar um pouco mais é investir. No cofrinho, ele só fica guardado."
                 }
               }
             }

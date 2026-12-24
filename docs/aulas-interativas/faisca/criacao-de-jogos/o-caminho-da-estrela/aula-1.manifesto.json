@@ -163,13 +163,6 @@
       }
     },
     {
-      "key": "conheca-botoes",
-      "content": {
-        "kind": "conheca",
-        "tema": "botoes"
-      }
-    },
-    {
       "key": "video-parte-2",
       "plannedVideo": "Título: Duas casas para a direita\n\nAgora vamos montar o caminho do gato! O gato e a estrela já estão no palco. A mesa está vazia. Toque na bandeirinha clarinha da mesa. Apareceu o Começar, com o gato. Ele vai obedecer quando a gente tocar na bandeira verde. Abra a gaveta azul e toque em Andar. A seta aponta pra direita, pro lado da estrela. O número um é uma casa. Vou tocar na bandeira verde. Olha o gato! Andou uma casa. Ainda falta uma pra ficar bem embaixo da estrela. Em vez de pegar outro bloco, toque no um e escolha o dois. Bandeira verde de novo! Ele volta pro começo e anda... uma, duas casas! Aponta onde o gato parou. O que tem bem em cima dele? Agora é a sua vez! Toque na bandeirinha da mesa. Na gaveta azul, pegue o Andar. Mude o um pra dois. Toque na bandeira verde. Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a03-p02). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/o-caminho-da-estrela.storyboard.md."
     },
@@ -651,7 +644,7 @@
       "title": "Duas casas para a direita",
       "intent": "application",
       "objective": "Montar o Começar e usar um Andar com o número 2 para parar embaixo da estrela.",
-      "blockKeys": ["conheca-botoes", "video-parte-2", "ponte-parte-2"],
+      "blockKeys": ["video-parte-2", "ponte-parte-2"],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
