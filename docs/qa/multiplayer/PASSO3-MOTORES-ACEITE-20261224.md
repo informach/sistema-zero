@@ -1,0 +1,211 @@
+# Passo 3 do Multiplayer: motores (MP-30 a MP-43), aceite de 24/12/2026
+
+Levantamento item a item de
+[`04-editor-publicacao-e-mural.md`](../../superpowers/plans/2026-11-29-multiplayer-completo/04-editor-publicacao-e-mural.md)
+(MP-30 a 33), [`05-adaptadores-javascript.md`](../../superpowers/plans/2026-11-29-multiplayer-completo/05-adaptadores-javascript.md)
+(MP-34 a 38) e [`06-adaptadores-python.md`](../../superpowers/plans/2026-11-29-multiplayer-completo/06-adaptadores-python.md)
+(MP-39 a 43), com a [adequação](../../superpowers/plans/2026-11-29-multiplayer-completo/11-adequacao-familia-kids-escola.md)
+e o [plano do SDK Python](../../superpowers/plans/2026-12-05-multiplayer-sdk-python.md). Cada prova
+foi conferida na árvore da origin/staging `0465a29083`.
+
+Onde roda: `ci-estudio` (suíte do Estúdio com o kernel certificado: adaptadores, harness, Python no
+Bun), `studio-python-extensions` (CPython com pygame-ce e Raylib reais), `ci-pacotes`
+(`check:python-text-sources`, `check:pgzero-games`, `check:raylib-games`, `check:pygame-games`,
+exemplos 3D/Mundo), `ci-demais` (`check:pro-engine-copies`, `check:scene3d-runtime`),
+`studio-e2e-*` (Chromium, Firefox, Firefox WebGL, WebKit), `multiplayer-online-browser` (salas
+online pela borda real) e `ci-multiplayer` (servidor). Última staging com o CI inteiro verde:
+run `51572358215` (`f72743dc37`); de lá até `0465a29083` nada mudou em adaptadores, harness,
+`runtime/python` nem e2e. Run `51603057324` (`2bcb0cf308`): `ci-estudio`, `ci-multiplayer`,
+`studio-python-extensions`, `multiplayer-online-browser` e `studio-e2e-*` verdes.
+
+Classes: **a** provado; **b** feito, faltava a prova; **c** faltava implementar; **d** depende da
+dona; **sd** superado por decisão. Itens comuns aos dez motores (quinto jogador recusado, fim de
+direito no servidor, segredo da vaga, só o autor abre) são provados uma vez no servidor:
+`multiplayer/tests/integration/authoritative-room.test.ts::quatro jogadores, quinto recusado…`,
+`multiplayer/tests/unit/rights-watch.test.ts`, `multiplayer-client/tests/bridge-protocol.test.ts::o
+estado real do kernel contém somente o privado da própria vaga`, `members-hosting-policy.test.ts`.
+
+## MP-30 · Catálogo e codecs Python
+
+| Item | Prova | Situação |
+| --- | --- | --- |
+| O codec genérico não absorve `sz.request_action`; dono, ordem dos codecs | `studio/src/python/extensions/multiplayer/negatives.test.ts`; `catalog.test.ts::ids próprios do Python, dono Multiplayer…` | a |
+| Mesmas primitivas do JS; mapas de fonte | `catalog.test.ts::as 31 operações do contrato têm bloco Python…`; `sourceMap.test.ts` | a |
+| Instalar exige motor e release (recusa) | `extension.test.ts::instalar exige um motor, a versão exata e a liberação da release (MP-22)`; `editorHost/labPython.test.ts` | a |
+| Instalar com a release certa passa nos cinco motores (caso positivo) | sem teste | b |
+| Ida e volta nos cinco motores, bytes iguais ao JS | `roundtrip.test.ts` (5 regras × 5 motores) | a |
+| Ids aprovados na release; marcas e catálogo | `studio-runtime/tests/python-promotion.test.ts::a release that asks for Multiplayer declares it and approves exactly its blocks`; `objectives-python-releases.json` (`2026-12-24-multiplayer-raylib-1`) | a |
+| Publicar a release e o deploy do Worker | último `deploy-qualified-runtime` (`51492687258`) é anterior à release do Raylib | d |
+| A criança põe o Multiplayer num projeto Python | `PythonExtensionsPanel.tsx` não oferecia; o JS oferece | c |
+| Autoria Python no editor real (Frame e Worker) | `e2e-runtime/python-multiplayer-authoring.spec.ts`, fora de qualquer workflow | b |
+| Aula ou biblioteca não abre criação livre com o Multiplayer | sem teste em `course-unlocks` | b |
+
+## MP-31 · Formato do projeto e publicação imutável
+
+| Item | Prova | Situação |
+| --- | --- | --- |
+| Exportar e importar sem credenciais | `studio/src/state/multiplayerProjectFlows.test.ts` ("credenciais de sala nunca são guardadas") | a |
+| Formato futuro preserva os bytes; adulteração recusada | `src/core/multiplayer-project.test.ts`; `core/tests/studio-project-multiplayer.test.ts` | a |
+| Conversão para o formato 3 | código sem chamador: a sala compila o formato 2 no servidor ([FORMATO-2-SALA](FORMATO-2-SALA-20261224.md)) | sd (decisão 3) |
+| Servidor recompila e confere antes do recibo da sala | `multiplayer/tests/unit/publication-origin.test.ts`; `saved-project-origin.test.ts::bytes trocados no armazenamento não passam pelo recibo` | a |
+| Publicar r2 não altera as salas de r1 | `studio-runtime/tests/retained-room-revision.test.ts`; `member-shell/tests/multiplayer-publication-room.test.ts`; `multiplayer/tests/db/publication-artifact-lease.test.ts` | a (código) / d (deploy do Worker) |
+| Publicação de um jogo Multiplayer de verdade | `STUDIO_UNRELEASED_EXTENSION_IDS=['multiplayer']` recusa a publicação; tirar da lista é o lançamento | d |
+| A publicação guarda os hashes de regras, kernel e motor | a sala guarda `rulesHash`/`kernelHash` ao nascer; a publicação não | c (vem junto com o lançamento) |
+| Troca de motor com migração explícita de ids | só o diagnóstico ("o projeto continua abrindo") | c |
+| Parâmetros pedagógicos permitidos | sem contrato | sd (decisão 4) |
+| Fixtures Clássico/Python/Pro; duplicar não herda autoria; só o autor abre | `multiplayerProjectFlows.test.ts`; `publication-origin.test.ts::autor diferente de quem pede recusa…` | a |
+
+## MP-32 · Simulador local de quatro jogadores
+
+| Item | Prova | Situação |
+| --- | --- | --- |
+| Sala local e servidor dão o mesmo resultado | `multiplayer/tests/integration/local-room-parity.test.ts`; `simulator/parity.test.ts` | a |
+| Quatro telas, teclado, toque, acessibilidade, RTT e perda; cartas privadas | `studio/e2e/multiplayer-simulator.spec.ts`; `multiplayer-editor-four.spec.ts` (3 navegadores) | a |
+| Quatro telas nos motores JS | `e2e/multiplayer-editor-lab.spec.ts` (cinco motores, 3 navegadores) | a |
+| Quatro telas nos motores Python no navegador | só o Raylib no CI (`python-raylib-lab.spec.ts`); Turtle e Pygame Zero têm spec fora do CI; pygame-ce não tem | b |
+| Pausa, recomeço, encerramento | `editorHost/labSession.test.ts`; `multiplayer-editor-lab.spec.ts::a equipe abre as quatro telas, pausa, recomeça e encerra` | a |
+| Sem rede, sem slot, texto de teste local | texto conferido; nenhum teste de rede | b |
+| Memória em cem recomeços | `multiplayer-simulator.spec.ts::100 ciclos…`; `adapter-cycles.test.ts`; `python*Cycles.test.ts` | a |
+| Memória na troca de motor | sem teste | b |
+
+## MP-33 · Harness comum dos adaptadores
+
+| Item | Prova | Situação |
+| --- | --- | --- |
+| O harness pega o adaptador defeituoso; runner com código de saída | `studio/tests/multiplayer/adapter-harness.test.ts` | a |
+| Cenários comuns nos cinco motores JS, três modos e híbrido | `adapter-harness.test.ts::game-2d confirma a moeda uma vez nos três modos`; `mp35/mp36/mp38-integration-review.test.ts` | a |
+| Valores `choice` e `entity-ref` nos cenários | só `player-ref` nas fixtures | b |
+| Cenários comuns nos cinco motores Python | `OFFICIAL_ADAPTERS` só tem JS; a prova está nas suítes por motor (`adapters/python*Kernel.test.ts`) | c |
+| `adapter-support.json` gerado por SHA; catálogo só com o homologado | não existe | c |
+| Alvos `pro` e `web-export` | `adapter-harness-pro.test.ts` ([MP-44](MP-44-PRO-20261224.md)); `adapter-harness-web-export.test.ts` ([MP-50](MP-50-EXPORT-WEB-20261224.md)) | a |
+| Alvo `native-python` | coberto pelo runner da [MP-49](MP-49-PACOTE-LOCAL-20261224.md) (15/15 em Linux e Windows), não pelo harness | sd (decisão 1) |
+
+## MP-34 · Jogo 2D
+
+| Item | Prova | Situação |
+| --- | --- | --- |
+| Moeda concorrente nos três modos, no Bun e nos três navegadores | `adapter-harness.test.ts::game-2d confirma a moeda uma vez nos três modos`; `e2e/multiplayer-adapter-game2d.spec.ts` | a |
+| Entidade, geração, dono, transformação, colisão, replay; câmera local | checagens do harness; `game-2d/__tests__/multiplayerHost.test.ts` | a |
+| Nascer/sumir, pausa, recomeço, fase das regras, física individual intacta, aviso do bloco local | cenários do harness; `multiplayerHost.test.ts::the confirmed pose is the sprite pose…` | a |
+| Respawn no Jogo 2D | sem teste | b |
+| Cem ciclos, turnos no documento salvo, toque emulado no WebKit | `adapter-cycles.test.ts`; `multiplayer-editor-four.spec.ts` | a |
+| Online: cooperação nos três navegadores, queda da borda, Kids e escola | `e2e/multiplayer-editor-online.spec.ts`, `-kids.spec.ts`, `-school.spec.ts` | a |
+| Online em turnos e em ação | fixtures online só cooperativas | b |
+| Fim de direito com a tela aberta | só servidor | b |
+| Toque em aparelho físico; conferência logada | MP-57, conta de teste | d |
+
+## MP-35 · Jogo 2D Avançado
+
+| Item | Prova | Situação |
+| --- | --- | --- |
+| Plataforma móvel, salto, coleta; três modos e híbrido | `mp35-integration-review.test.ts`; `adapters/game2dAdvanced.test.ts` | a |
+| Parâmetros da campanha; hash muda com a física; respawn e perigos | `game2dAdvancedPhysics.test.ts`; `game2dAdvanced.test.ts::espinhos e respawn…` | a |
+| `controller-parity` (trajetória contra a campanha) e compilação dos blocos de campanha para o kernel | não existe (recibo MP-35 §48) | c |
+| Estágios da campanha (`goToStage`/`nextStage`) durante a partida | nada | c |
+| Online cooperação nos três navegadores | `multiplayer-editor-online.spec.ts` (`ENGINES`) | a |
+| Online em turnos/ação, reconexão online, fim de direito | sem teste | b |
+| Toque no navegador | só unidade | b |
+
+## MP-36 · Jogo 3D
+
+| Item | Prova | Situação |
+| --- | --- | --- |
+| Carregamento atrasado não muda a autoridade | `adapters/game3dKernel.test.ts::asset-delay-same-state…`; `e2e/multiplayer-adapter-game3d.spec.ts` | a |
+| Contrato completo nos três modos; câmera local; descarte | `mp36-integration-review.test.ts`; `game3dCycles.test.ts` | a |
+| Reconexão com entidade removida (local); laboratório; online cooperação | cenário `reconexao`; `multiplayer-editor-lab.spec.ts`; `multiplayer-editor-online.spec.ts` | a |
+| Online em turnos/ação, reconexão online, fim de direito | sem teste | b |
+| Toque | o motor individual também não tem | c |
+| Cenário do Molda e página com código | recusados com frase própria | c |
+
+## MP-37 · Jogo 3D Avançado
+
+| Item | Prova | Situação |
+| --- | --- | --- |
+| Referência de geração encerrada recusada; posse; projétil; rewind; efeito único | `adapters/game3dAdvancedKernel.test.ts` | a |
+| Três modos, replay com atraso e perda, cem ciclos, pausa de quem hospeda | `game3dAdvancedKernel.test.ts`; `game3dAdvancedCycles.test.ts`; `e2e/multiplayer-adapter-game3d-advanced.spec.ts` | a |
+| `nextLevel`/`loadScene` durante a partida | nada | c |
+| Sem prêmio da plataforma pelo resultado | por construção, sem teste | b |
+| Laboratório e online cooperação nos três navegadores | `multiplayer-editor-lab.spec.ts`; `multiplayer-editor-online.spec.ts` | a |
+| Online em turnos/ação, reconexão online, fim de direito | sem teste | b |
+| Toque | nada | c |
+
+## MP-38 · Mundo 3D
+
+| Item | Prova | Situação |
+| --- | --- | --- |
+| Mundo imutável, mapa fora do estado, chunk atrasado, troca de revisão, reconexão local | `adapters/world3dKernel.test.ts`; `mp38-integration-review.test.ts` | a |
+| Ferramentas, coleta, chegada, estado pessoal; cem ciclos | `world3dKernel.test.ts`; `world3dCycles.test.ts`; `e2e/multiplayer-adapter-world3d.spec.ts` | a |
+| Recusa acima do orçamento com lugar **e sugestão** | o teste afirma o lugar, não a sugestão | b |
+| Online: foto do mundo no studio-runtime, cooperação | `multiplayer-editor-online.spec.ts`; `studio-runtime/tests/world3d-map.test.ts` | a (ensaio) / d (deploy do Worker) |
+| Água, cenário do Molda, precisão do terreno no kernel | recusados (fail-closed) | c |
+| Toque | nada | c |
+| Online em turnos/ação, reconexão online, fim de direito | sem teste | b |
+
+## MP-39 · Turtle
+
+| Item | Prova | Situação |
+| --- | --- | --- |
+| Reconectar sem desenhar duas vezes; pose, dono, câmera; três modos e híbrido | `adapters/pythonTurtleKernel.test.ts`; `pythonTurtleNativeControls.test.ts`; `pythonTurtlePose.test.ts` | a |
+| `forward`/`goto` locais, `clear`/`reset`, `bye`, erro do interpretador | `pythonTurtleInterpreter.test.ts` (CPython real) | a |
+| Velocidade da animação não muda o resultado | indireto | b |
+| Paridade, limpeza e sala nova, cem ciclos | `pythonTurtleKernel.test.ts::replay determinístico…`; `server/savedProjectRules.test.ts`; `pythonTurtleCycles.test.ts` | a |
+| Lint Python | nenhum passo | c |
+| Runner comum do harness | ver MP-33 | c |
+| Online nos três navegadores e pelo tablet da escola | `e2e-runtime/python-turtle-online.spec.ts`; `python-online-kids.spec.ts` | a |
+| Quatro telas, três modos e cem recomeços no navegador | `python-multiplayer-lab.spec.ts`, fora do CI | b |
+| Reconexão online | sem caso Python | b |
+| Toque | o Turtle não tem controles de toque (registrado na 4.1) | sd |
+
+## MP-40 · Pygame Zero
+
+| Item | Prova | Situação |
+| --- | --- | --- |
+| FPS não dá velocidade; intenção a 30/s; Actor travado; colisão, recurso atrasado, respawn | `adapters/pythonPgzeroKernel.test.ts`; `pythonPgzeroRuntimeBridge.test.ts`; `runtime/python/multiplayer/pgzeroNative.test.ts` | a |
+| Fila limitada, sessão antiga, três modos e híbrido, replay, hooks preservados | `pythonPgzeroKernel.test.ts`; `backend.test.ts`; `pythonPgzeroInterpreter.test.ts` | a |
+| Online nos três navegadores e Kids | `python-pgzero-online.spec.ts`; `python-online-kids.spec.ts` | a |
+| Quatro telas, toque e cem ciclos no navegador | `python-pgzero-multiplayer.spec.ts`, fora do CI | b |
+| Reconexão online | sem caso | b |
+| Runner comum | ver MP-33 | c |
+
+## MP-41 · pygame-ce
+
+| Item | Prova | Situação |
+| --- | --- | --- |
+| `quit` e reinício sem envio antigo; cem ciclos | `pythonPygameCycles.test.ts`; `pygame_installer_test.py` | a |
+| Placar e competição com colliders; surface/fonte/som nunca na rede; paridade | `pythonPygameKernel.test.ts`; `pythonPygameRuntimeBridge.test.ts`; `savedProjectRules.test.ts` | a |
+| FPS do `tick`, turnos e híbrido jogados, replay, reconexão | só a compilação das variantes | b |
+| Online nos três navegadores | `python-pygame-online.spec.ts` | a |
+| Quatro telas e toque no navegador | sem spec | b |
+| Runner comum | ver MP-33 | c |
+
+## MP-42 · Raylib 2D
+
+| Item | Prova | Situação |
+| --- | --- | --- |
+| Toque normalizado, câmera, texture/sound fora da rede, `end_drawing`, pausa, competição, 2D sem 3D | `pythonRaylibRuntimeBridge.test.ts`; `raylib/nativeAdoption.test.ts`; `raylib_installer_test.py`; `raylibNativeProtocol.test.ts` | a |
+| Resolução não muda a colisão | o teste varia FPS e câmera, não a resolução | b |
+| Turnos e híbrido jogados, reconexão, replay, resize | sem teste | b |
+| Sala online e quatro telas no Chromium e Firefox | `python-raylib-online.spec.ts`, `python-raylib-lab.spec.ts` | a |
+| WebKit | os configs do Raylib não têm WebKit | b |
+| Runner comum | ver MP-33 | c |
+| Release `2026-12-24-multiplayer-raylib-1` no ar | preparada (run `51542058451`); deploy do Worker e catálogo do Members pendentes | d |
+
+## MP-43 · Raylib 3D
+
+| Item | Prova | Situação |
+| --- | --- | --- |
+| Mesma chegada confirmada pelo kernel; eixos, unidades, controlador; respawn; privado | `pythonRaylibKernel.test.ts`; `pythonRaylibRuntimeBridge.test.ts`; `nativeAdoption.test.ts` | a |
+| Rampa e orientação; reconexão; replay; vez | sem teste | b |
+| Perda do contexto WebGL | frase em `raylib/renderer.ts`, sem teste | b |
+| Navegador | igual à MP-42 (WebKit sem config) | a / b |
+| Gráfico fora da thread de rede nativa | da MP-49 | sd (decisão 1) |
+| Runner comum e release | iguais à MP-42 | c / d |
+
+## Decisões tomadas pela recomendação
+
+1. **Nativo é o pacote local (MP-33, 39 a 43).** Sem app de desktop nem certificado: o alvo `native-python` e o "gráfico fora da thread de rede" são provados pelo runner da MP-49; a "homologação assinada" é por hash, nunca por certificado.
+2. **Toque do Turtle.** O Turtle não tem controles de toque no motor individual; o critério vale para os motores que têm.
+3. **Formato 3 (MP-31).** A sala compila o formato 2 no servidor; a conversão para o formato 3 fica como código pronto, sem ser ligada.
+4. **Parâmetros pedagógicos (MP-31).** Saem do escopo: nenhum contrato os pede e os limites globais não mudam.
+5. **Simulador local é da equipe (MP-32).** A criança joga online ("Jogar junto"); as quatro telas locais ficam no laboratório da equipe, como na proposta das MP-45 a 48.
+6. **Só o autor abre a sala.** As provas online das MP-34 a 43 são com a autora abrindo o próprio projeto.
