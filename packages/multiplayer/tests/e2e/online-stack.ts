@@ -628,20 +628,12 @@ if (LESSON && escola && schoolInstitutions) {
  * Multiplayer (o modelo de aula não o traz; a autora o põe na aba "Jogar com a turma").
  */
 function lessonGame(): Record<string, unknown> {
+  // O documento do formato atual (3, com o ambiente JavaScript): só ele compila as regras da sala.
   const game = labProject()
   return {
-    formatVersion: 2,
+    ...game,
     id: SCHOOL_BLOCK,
     name: 'Coleta da turma',
-    createdAt: 1,
-    updatedAt: 1,
-    kind: 'classic',
-    mode: 'bridge',
-    programmingLanguage: 'javascript',
-    files: game.files,
-    assets: [],
-    ir: null,
-    blocksState: null,
     installedExtensions: [
       { id: gameTwoDManifest.id, version: gameTwoDManifest.version, installedAt: 1 },
     ],

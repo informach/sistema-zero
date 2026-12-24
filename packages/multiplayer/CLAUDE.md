@@ -310,6 +310,18 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   Members em `tests/e2e/kids-family.ts`; de mentira só o direito do editor, as chaves dos pais e o
   tempo do dia) e o build de produção do Kids atrás de uma porta única (páginas e socket na mesma
   origem: a CSP do Kids só deixa o socket sair por `'self'` ou `wss:`). O CI compila o Kids antes.
+- Ensaio da sala da turma (`studio/playwright.multiplayer-online-school.config.ts`): o mesmo
+  `online-stack.ts` com `MP_ONLINE_STACK_SCHOOL=1` e `MP_ONLINE_STACK_SCHOOL_LESSON=1`. Os alunos
+  entram pela entrada real do tablet (o Auth dá o código do tablet e o do crachá; nada de cookie
+  posto à mão: o `__Host-` recusa o `addCookies` com domínio). Na aula do tablet sobem também:
+  o Members real das aulas em processo e banco próprios
+  (`members/tests/support/serve-members-for-school-tablet.ts`, `tests/e2e/school-lesson.ts`: a Jornada
+  com a trava de sequência, a aula com o bloco do Estúdio e a vaga pelas rotas reais, pela borda com
+  o HMAC `institutions`); o VersityGW (`tests/e2e/s3-storage.ts`, imagem fixada por digest, confere
+  a assinatura SigV4) no lugar do bucket UGC, atrás da porta única do Kids no caminho `/<bucket>/`
+  (o `Host` assinado e o `Content-Length` passam intactos); e o serviço das escolas de mentira com
+  a atividade e a liberação da aula (`tests/e2e/school-class.ts`). Nesse modo a borda manda todo
+  `/members/*` ao Members das aulas, e a base das cópias do serviço de salas é o bucket do ensaio.
 
 ## Em aberto
 
