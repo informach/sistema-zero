@@ -643,6 +643,12 @@ const common: Record<string, string[]> = {
     // origin; sem os valores reais, a retomada fica desligada.
     'MP_CHECKPOINT_R2_BUCKET',
     'MP_JOURNAL_KEYS',
+    // MP-54 (capacidade e custo): a capacidade ativa global (só BAIXA o teto da versão: 21 salas
+    // sem certificado de carga; acima disso o serviço não sobe) e o orçamento mensal em reais dos
+    // alertas de 70/85/95% no Admin. Os dois são opcionais: ausentes (ou `pendente`), vale o teto e
+    // o painel fica sem orçamento. Criar no painel do staging depois de esta lista chegar à origin.
+    'MP_MAX_ACTIVE_ROOMS',
+    'MP_MONTHLY_BUDGET_BRL',
     // Etapa 6.6 (várias réplicas): o Redis da presença dos nós (`${{redis-multiplayer.REDIS_URL}}`),
     // o segredo da assinatura dos anúncios e o endereço interno anunciado (`auto`: o IP privado da
     // réplica). Criar no painel na ativação, antes da variável de repositório.

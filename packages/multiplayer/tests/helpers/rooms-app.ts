@@ -16,7 +16,11 @@ import {
 import { createTransportClient } from '@sistemazero/multiplayer-client/transport'
 import { signUpgradeProof } from '../../../api-gateway/src/application/multiplayer/upgrade-ticket'
 import type { RoomRuntimeStore } from '../../src/application/rooms/room-runtime.store'
-import { createApplication, type MultiplayerApplication } from '../../src/composition-root'
+import {
+  createApplication,
+  type MultiplayerApplication,
+  type MultiplayerOverrides,
+} from '../../src/composition-root'
 import type { MultiplayerActor } from '../../src/domain/actor'
 import type { CheckpointBlobStore } from '../../src/domain/ports/checkpoint-blob-store.port'
 import type { PlayPeople } from '../../src/domain/ports/play-people.port'
@@ -197,6 +201,8 @@ export async function startRooms(
     members?: { readonly url: string; readonly token: string }
     /** MP-47: o apelido e a guarda (o Members de mentira dos testes do responsável). */
     people?: PlayPeople
+    /** MP-54: o nó como a admissão por capacidade o vê (só para provar as defesas de baixo). */
+    capacityNode?: MultiplayerOverrides['capacityNode']
   } = {},
 ): Promise<RoomsHarness> {
   const shared = options.rig
@@ -245,6 +251,7 @@ export async function startRooms(
       kernel: options.kernel,
       checkpoints: options.checkpoints,
       ...(options.people ? { people: options.people } : {}),
+      ...(options.capacityNode ? { capacityNode: options.capacityNode } : {}),
     },
   )
   try {

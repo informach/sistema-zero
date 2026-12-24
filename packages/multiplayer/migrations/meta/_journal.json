@@ -176,6 +176,13 @@
       "when": 1798076317533,
       "tag": "0024_publication_artifact_lease_guard",
       "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1798093469317,
+      "tag": "0025_capacidade_e_custo",
+      "breakpoints": true
     }
   ]
 }

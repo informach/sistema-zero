@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import { type PublicationBinding, parseMultiplayerManifest } from '@sistemazero/core/multiplayer'
 import type { PublicationRoomRequest } from '@sistemazero/multiplayer-client/room-protocol'
+import { type CapacityNode, CapacityPolicy } from '../../src/application/operations/capacity-policy'
 import { RoomService } from '../../src/application/rooms/room.service'
 import type { MultiplayerActor } from '../../src/domain/actor'
 import type { HostingPolicy } from '../../src/domain/ports/hosting-policy.port'
@@ -110,6 +111,23 @@ export class RegisteredPublications implements RoomOriginResolver {
   }
 }
 
+/**
+ * A capacidade dos testes que não são de capacidade (MP-54): folgada, porque o banco compartilhado
+ * entre arquivos guarda salas de outros testes. Os testes de capacidade usam banco isolado e a
+ * política de verdade com o teto que querem provar.
+ */
+export function testCapacity(
+  options: { activeRooms?: number; node?: Partial<CapacityNode> } = {},
+): { policy: CapacityPolicy; node: () => CapacityNode } {
+  const policy = new CapacityPolicy({
+    activeRooms: options.activeRooms ?? 1_000_000,
+    basis: 'provisional',
+    certifiedRooms: null,
+  })
+  const node: CapacityNode = { state: 'ready', roomSlots: 1_000_000, memory: null, ...options.node }
+  return { policy, node: () => node }
+}
+
 export function roomService(
   rig: MultiplayerRig,
   options: {
@@ -118,9 +136,13 @@ export function roomService(
     clock?: () => Date
     /** O processo dono das salas criadas (o mesmo do `RoomRuntimeStore` que as abre). */
     processId?: string
+    capacity?: ReturnType<typeof testCapacity>
+    observe?: ConstructorParameters<typeof RoomService>[0]['observe']
   } = {},
 ) {
   return new RoomService({
+    capacity: options.capacity ?? testCapacity(),
+    ...(options.observe ? { observe: options.observe } : {}),
     db: rig.db.orm,
     policy: options.policy ?? new ConstructionTeamPolicy(),
     origins: options.publications ?? new RegisteredPublications(),

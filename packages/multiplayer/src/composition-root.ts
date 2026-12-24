@@ -7,6 +7,14 @@ import postgres from 'postgres'
 import { z } from 'zod'
 import { AdminRoomsService } from './application/admin/admin-rooms.service'
 import { InvitationService } from './application/invitations/invitation.service'
+import { type CapacityAlert, CapacityMonitor } from './application/operations/capacity-monitor'
+import {
+  type CapacityNode,
+  CapacityPolicy,
+  CERTIFIED_CAPACITY,
+  resolveActiveCapacity,
+} from './application/operations/capacity-policy'
+import { CapacityReportService } from './application/operations/capacity-report.service'
 import {
   type DrainingRoom,
   type DrainReport,
@@ -35,12 +43,17 @@ import type { RoomArtifactSource } from './domain/ports/room-artifact-source.por
 import type { RoomOriginResolver } from './domain/ports/room-origin-resolver.port'
 import type { SchoolPlay } from './domain/ports/school-play.port'
 import { RoomRefusal } from './domain/room-refusal'
+import type { RoomObserver } from './infrastructure/colyseus/authoritative-room'
 import {
   type RoomRecoveryStorage,
   RoomRuntimeFactory,
 } from './infrastructure/colyseus/room-runtime-factory'
 import { createRoomsServer, type RoomGateway } from './infrastructure/colyseus/server'
 import type { Env } from './infrastructure/config/env'
+import { MultiplayerMetrics } from './infrastructure/observability/metrics'
+import { containerResources, type ResourceSample } from './infrastructure/observability/resources'
+import { Tracer } from './infrastructure/observability/tracing'
+import { UsageLedger } from './infrastructure/observability/usage-ledger'
 import { DurableRoomArtifacts } from './infrastructure/origin/durable-room-artifacts'
 import { PublicationOriginSource } from './infrastructure/origin/publication.resolver'
 import { RoomOriginRouter } from './infrastructure/origin/room-origin.router'
@@ -72,6 +85,7 @@ import { RedisPresenceStore } from './infrastructure/presence/redis'
 import { loadCommittedKernel } from './infrastructure/simulation/committed-kernel'
 import { type KernelPoolOptions, KernelProcessPool } from './infrastructure/simulation/process-pool'
 import { SocketAdmission } from './infrastructure/socket/socket-admission'
+import { countingCheckpointStore } from './infrastructure/storage/counting-checkpoint-store'
 import { FileCheckpointStore } from './infrastructure/storage/file-checkpoint-store'
 import { JournalCipher, parseJournalKeys } from './infrastructure/storage/journal-cipher'
 import { R2CheckpointStore } from './infrastructure/storage/r2-checkpoint-store'
@@ -89,6 +103,14 @@ const ARTIFACT_SWEEP_INTERVAL_MS = 30_000
 const ARTIFACT_LEASE_SWEEP_INTERVAL_MS = 30_000
 /** A retenção do diário (6.5): salas fechadas há mais de um dia e compactação das abertas. */
 const RETENTION_SWEEP_INTERVAL_MS = 10 * 60_000
+/** MP-54: a cada quanto o consumo do contêiner é lido (CPU e memória integrada no tempo). */
+const USAGE_SAMPLE_INTERVAL_MS = 10_000
+/** MP-54: a cada quanto o consumo medido vai para a linha da hora. */
+const USAGE_FLUSH_INTERVAL_MS = 60_000
+/** MP-54: a cada quanto a capacidade global é contada (os alertas de 70/85/95%). */
+const CAPACITY_CHECK_INTERVAL_MS = 30_000
+/** MP-54: a cada quanto o custo do mês é comparado ao orçamento. */
+const BUDGET_CHECK_INTERVAL_MS = 10 * 60_000
 /** Prazo de um pedido entre os nós (repasse ao dono, retomada pedida, aviso de fim). */
 const PEER_TIMEOUT_MS = 5_000
 /** A retomada pedida a outro nó lê o diário inteiro: prazo maior que o repasse comum. */
@@ -140,6 +162,13 @@ export interface MultiplayerOverrides {
   school?: SchoolPlay
   /** Só testes: o lease do pin da revisão (o de produção fala com o studio-runtime). */
   artifactLeases?: RoomArtifactLeases
+  /** Só testes: o consumo do contêiner (o de produção lê o cgroup). */
+  resources?: { sample(): ResourceSample }
+  /**
+   * Só testes: o nó como a admissão por capacidade o vê (MP-54). Serve para provar as defesas de
+   * baixo (o kernel cheio no começo da partida), que a admissão normalmente não deixa acontecer.
+   */
+  capacityNode?: (node: CapacityNode) => CapacityNode
 }
 
 /** Pedido entre os nós: só o token interno; a identidade da borda vai quando é repasse. */
@@ -221,7 +250,7 @@ export function createApplication(
   env: Env,
   overrides: MultiplayerOverrides = {},
 ): MultiplayerApplication {
-  const log = overrides.log ?? (() => {})
+  const baseLog = overrides.log ?? (() => {})
   const client = postgres(env.MP_DATABASE_URL, {
     max: env.DATABASE_POOL_MAX,
     onnotice() {},
@@ -236,6 +265,31 @@ export function createApplication(
   })
   const db: MultiplayerDatabase = drizzle(client)
   const processId = randomUUID()
+  const clock = overrides.clock ?? (() => new Date())
+  // MP-54: métricas, consumo medido e rastros. O log conta os próprios bytes (o custo de log é
+  // medido à parte, mesmo sem tarifa hoje).
+  const resources = overrides.resources ?? containerResources()
+  const ledger = new UsageLedger({ db, resources, clock })
+  let lastSample: ResourceSample | null = null
+  let localLoad = { rooms: 0, clients: 0 }
+  const log = (event: string, details?: Record<string, unknown>) => {
+    baseLog(event, details)
+    let bytes: number
+    try {
+      bytes = Buffer.byteLength(JSON.stringify({ event, ...details }))
+    } catch {
+      // Detalhe que não vira JSON (o logger cuida dele): conta só o nome do evento.
+      bytes = Buffer.byteLength(event)
+    }
+    metrics.logBytes.inc(undefined, bytes)
+    ledger.log(bytes)
+  }
+  const tracer = new Tracer({ emit: (event, details) => log(event, details) })
+  const activeCapacity = resolveActiveCapacity({
+    configured: env.MP_MAX_ACTIVE_ROOMS,
+    certificate: CERTIFIED_CAPACITY,
+  })
+  const capacityPolicy = new CapacityPolicy(activeCapacity)
   // A origem "projeto salvo" (Etapa 6.4): a cópia selada lida nos endereços que o BFF assinou,
   // conferida e compilada aqui. Sem a base do armazenamento, o tipo fica recusado. A publicação
   // (MP-27) usa o mesmo lugar para as regras e o mesmo compilador.
@@ -312,6 +366,44 @@ export function createApplication(
     origins: overrides.origins ?? new RoomOriginRouter({ savedProject, publication }),
     clock: overrides.clock ?? (() => new Date()),
     processId,
+    // MP-54: a capacidade global. O nó diz se drena, quantos lugares o pool tem e a memória do
+    // contêiner AGORA (lida na hora da decisão).
+    capacity: {
+      policy: capacityPolicy,
+      node: () => {
+        const sample = resources.sample()
+        const node: CapacityNode = {
+          state: draining ? 'draining' : 'ready',
+          roomSlots: pool?.capacity ?? 0,
+          memory: { usedBytes: sample.memoryUsedBytes, limitBytes: sample.memoryLimitBytes },
+        }
+        return overrides.capacityNode ? overrides.capacityNode(node) : node
+      },
+    },
+    observe: (observation) => {
+      metrics.roomCreateMs.observe(observation.durationMs, { outcome: observation.outcome })
+      if (observation.code)
+        metrics.refusals.inc({ code: observation.code, cause: observation.capacityCause ?? 'none' })
+      if (observation.utilization !== undefined) monitor.observe(observation.utilization)
+      if (observation.capacityCause) {
+        const cause = observation.capacityCause
+        log('capacity.refused', { cause, utilization: observation.utilization ?? null })
+        void ledger.refused(cause).catch((error) =>
+          log('capacity.refusal_record_failed', {
+            name: error instanceof Error ? error.name : 'unknown',
+          }),
+        )
+      }
+      tracer.record('room.create', {
+        ids: { roomId: observation.roomId },
+        durationMs: observation.durationMs,
+        outcome: observation.outcome,
+        attributes: {
+          code: observation.code ?? null,
+          cause: observation.capacityCause ?? null,
+        },
+      })
+    },
   })
   const baseRuntime = new RoomRuntimeStore({
     db,
@@ -349,7 +441,15 @@ export function createApplication(
     : undefined
   // A retomada (6.5): objetos cifrados com o anel de chaves próprio do diário (a primeira cifra, as
   // anteriores decifram). Sem armazenamento ou sem chaves, nada é durável e a sala sem dono fecha.
-  const blobs = checkpointStore(env, overrides.checkpoints)
+  const plainBlobs = checkpointStore(env, overrides.checkpoints)
+  // MP-54: cada gravação no armazenamento privado conta (o provedor cobra escrita e GB guardado).
+  const blobs = plainBlobs
+    ? countingCheckpointStore(plainBlobs, (bytes) => {
+        metrics.journalBytes.inc(undefined, bytes)
+        metrics.journalWrites.inc()
+        ledger.journal(bytes)
+      })
+    : null
   const cipher = env.MP_JOURNAL_KEYS
     ? new JournalCipher(parseJournalKeys(env.MP_JOURNAL_KEYS))
     : null
@@ -390,6 +490,59 @@ export function createApplication(
   let recovery: RoomRecoveryService | undefined
   let gateway: RoomGateway | undefined
   let pool: KernelProcessPool | undefined
+  // MP-54: as métricas leem o que o processo já sabe (a última amostra, a última contagem).
+  const metrics = new MultiplayerMetrics({
+    localRooms: () => (started ? localLoad.rooms : null),
+    playersConnected: () => (started ? localLoad.clients : null),
+    kernelProcesses: () => pool?.stats().processes ?? null,
+    kernelInFlight: () => pool?.stats().inFlight ?? null,
+    memoryUsedBytes: () => lastSample?.memoryUsedBytes ?? null,
+    memoryLimitBytes: () => lastSample?.memoryLimitBytes ?? null,
+    cpuSeconds: () => lastSample?.cpuSeconds ?? null,
+    activeRooms: () => activeCapacity.activeRooms,
+    globalOpenRooms: () => monitor.openRooms,
+  })
+  const capacityReport = new CapacityReportService({
+    db,
+    clock,
+    capacity: activeCapacity,
+    self: async () => ({
+      node: processId,
+      state: draining ? 'draining' : 'ready',
+      rooms: (await gateway?.localRooms())?.length ?? 0,
+      slots: pool?.capacity ?? 0,
+    }),
+    peers: registry
+      ? async () =>
+          (await registry.live()).map((peer) => ({
+            node: peer.node,
+            state: peer.state,
+            rooms: peer.rooms,
+            slots: peer.capacity,
+          }))
+      : null,
+    budgetBrl: env.MP_MONTHLY_BUDGET_BRL ?? null,
+  })
+  // O destinatário do alerta é quem opera: `capacity.alert` sai em nível de aviso nos logs do
+  // provedor (`index.ts`) e o painel mostra o mesmo nível com a ação. Nada fecha sala.
+  const monitor = new CapacityMonitor({
+    activeRooms: activeCapacity.activeRooms,
+    openRooms: () => capacityReport.openRooms(),
+    status: () => capacityReport.status(),
+    alert: (alert: CapacityAlert) => {
+      metrics.capacityAlerts.inc({ level: alert.level })
+      log('capacity.alert', { ...alert })
+    },
+  })
+  const roomObserver: RoomObserver = {
+    tickStep: (ms) => metrics.tickStepMs.observe(ms),
+    ack: (ms) => metrics.ackLatencyMs.observe(ms),
+    reconnect: (ms) => metrics.reconnectMs.observe(ms),
+    snapshotSent: (bytes) => {
+      metrics.outputBytes.inc({ kind: 'snapshot' }, bytes)
+      ledger.egress('snapshot', bytes)
+    },
+  }
   let roomsServer: Awaited<ReturnType<typeof createRoomsServer>> | undefined
   // MP-20: o bilhete curto de upgrade sai daqui; o socket só entra com ele e a prova da borda.
   const admission = new SocketAdmission(env.INTERNAL_API_TOKEN)
@@ -514,6 +667,7 @@ export function createApplication(
     internalToken: env.INTERNAL_API_TOKEN,
     guardianRooms,
     adminRooms,
+    capacity: capacityReport,
     onError: (error) =>
       log('supervision.failed', { name: error instanceof Error ? error.name : 'unknown' }),
   })
@@ -592,6 +746,11 @@ export function createApplication(
         capacity: pool?.capacity ?? 0,
         kernelHash: pool?.kernelHash ?? null,
       }),
+      metrics: () => metrics.prometheus(),
+    },
+    onArtifactSent: (bytes) => {
+      metrics.outputBytes.inc({ kind: 'artifact' }, bytes)
+      ledger.egress('artifact', bytes)
     },
     // O jogo da sala (projeto salvo ou publicação), só para quem tem lugar (o projeto e as regras
     // conferidos).
@@ -711,6 +870,33 @@ export function createApplication(
       : null
   let retaining: Promise<unknown> | undefined
   let sweeping: Promise<void> | undefined
+  let usageSample: ReturnType<typeof setInterval> | undefined
+  let usageFlush: ReturnType<typeof setInterval> | undefined
+  let capacityCheck: ReturnType<typeof setInterval> | undefined
+  let budgetCheck: ReturnType<typeof setInterval> | undefined
+  let checkingCapacity = false
+  let checkingBudget = false
+  /** MP-54: lê o contêiner e as salas deste processo (as métricas e o consumo medido). */
+  const sampleUsage = () => {
+    try {
+      ledger.sample()
+      lastSample = resources.sample()
+    } catch (error) {
+      log('usage.sample_failed', { name: error instanceof Error ? error.name : 'unknown' })
+    }
+    void gateway
+      ?.localLoad()
+      .then((load) => {
+        localLoad = load
+      })
+      .catch(() => undefined)
+  }
+  const flushUsage = () =>
+    ledger
+      .flush()
+      .catch((error) =>
+        log('usage.flush_failed', { name: error instanceof Error ? error.name : 'unknown' }),
+      )
   return {
     processId,
     get binding() {
@@ -767,6 +953,7 @@ export function createApplication(
           clock: overrides.clock ?? (() => new Date()),
         }),
         log,
+        observe: roomObserver,
       })
       gateway = roomsServer.gateway
       const opened = roomsServer.gateway
@@ -857,7 +1044,43 @@ export function createApplication(
               retaining = undefined
             })
         }, RETENTION_SWEEP_INTERVAL_MS)
-      log('app.started', { port: env.PORT, processId, release })
+      // MP-54: o consumo medido, a contagem global e o orçamento (só avisam; nada fecha sala).
+      sampleUsage()
+      usageSample = setInterval(sampleUsage, USAGE_SAMPLE_INTERVAL_MS)
+      usageFlush = setInterval(() => void flushUsage(), USAGE_FLUSH_INTERVAL_MS)
+      capacityCheck = setInterval(() => {
+        if (checkingCapacity) return
+        checkingCapacity = true
+        void monitor
+          .checkCapacity()
+          .catch((error) =>
+            log('capacity.check_failed', { name: error instanceof Error ? error.name : 'unknown' }),
+          )
+          .finally(() => {
+            checkingCapacity = false
+          })
+      }, CAPACITY_CHECK_INTERVAL_MS)
+      budgetCheck = setInterval(() => {
+        if (checkingBudget || env.MP_MONTHLY_BUDGET_BRL === undefined) return
+        checkingBudget = true
+        void monitor
+          .checkBudget()
+          .catch((error) =>
+            log('capacity.budget_check_failed', {
+              name: error instanceof Error ? error.name : 'unknown',
+            }),
+          )
+          .finally(() => {
+            checkingBudget = false
+          })
+      }, BUDGET_CHECK_INTERVAL_MS)
+      log('app.started', {
+        port: env.PORT,
+        processId,
+        release,
+        activeRooms: activeCapacity.activeRooms,
+        capacityBasis: activeCapacity.basis,
+      })
     },
     drain: drainNode,
     async stop() {
@@ -868,6 +1091,8 @@ export function createApplication(
       if (artifactSweep) clearInterval(artifactSweep)
       if (retentionSweep) clearInterval(retentionSweep)
       if (leaseSweep) clearInterval(leaseSweep)
+      for (const timer of [usageSample, usageFlush, capacityCheck, budgetCheck])
+        if (timer) clearInterval(timer)
       stopClosedRoomWatch?.()
       if (leasing)
         await Promise.race([leasing, new Promise((resolve) => setTimeout(resolve, 5_000))])
@@ -878,6 +1103,9 @@ export function createApplication(
       // A varredura em curso termina antes de o banco fechar; prazo para não travar o desligamento.
       if (sweeping)
         await Promise.race([sweeping, new Promise((resolve) => setTimeout(resolve, 5_000))])
+      // O consumo medido até aqui vai para a linha da hora antes de o banco fechar.
+      ledger.sample()
+      await Promise.race([flushUsage(), new Promise((resolve) => setTimeout(resolve, 5_000))])
       await client.end({ timeout: 5 })
       if (presence instanceof RedisPresenceStore) presence.close()
     },

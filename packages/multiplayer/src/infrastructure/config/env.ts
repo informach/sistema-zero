@@ -1,5 +1,9 @@
 import { isAbsolute } from 'node:path'
 import { z } from 'zod'
+import {
+  CERTIFIED_CAPACITY,
+  resolveActiveCapacity,
+} from '../../application/operations/capacity-policy'
 import { parseJournalKeys } from '../storage/journal-cipher'
 
 /**
@@ -123,6 +127,25 @@ const EnvSchema = z
     RAILWAY_DEPLOYMENT_ID: z.string().trim().min(1).max(128).optional(),
     /** Quanto as salas sem durabilidade seguem na drenagem antes de fechar (ms). */
     MP_DRAIN_GRACE_MS: z.coerce.number().int().min(0).max(600_000).default(20_000),
+    /**
+     * MP-54: a capacidade ativa global (salas abertas ao mesmo tempo, somando os nós). Só BAIXA o
+     * teto da versão: 70% da carga certificada na MP-58, ou o provisório sem certificado (21).
+     * Ausente (ou `pendente`), vale o teto.
+     */
+    MP_MAX_ACTIVE_ROOMS: pendingAsAbsent(z.string().regex(/^\d{1,6}$/, 'use um inteiro'))
+      .transform((value) => (value === undefined ? undefined : Number(value)))
+      .refine((value) => value === undefined || value >= 1, 'a capacidade precisa ser ao menos 1')
+      .optional(),
+    /**
+     * MP-54: o orçamento mensal do Multiplayer em reais, para os alertas de 70/85/95% no painel.
+     * Ausente (ou `pendente`), o painel mostra o custo sem orçamento.
+     */
+    MP_MONTHLY_BUDGET_BRL: pendingAsAbsent(
+      z.string().regex(/^\d{1,7}(?:[.,]\d{1,2})?$/, 'use reais, como 100 ou 99,90'),
+    )
+      .transform((value) => (value === undefined ? undefined : Number(value.replace(',', '.'))))
+      .refine((value) => value === undefined || value > 0, 'o orçamento precisa ser maior que zero')
+      .optional(),
   })
   .refine((env) => !env.MP_REDIS_URL || Boolean(env.MP_NODE_REGISTRY_KEY && env.MP_NODE_ADDRESS), {
     message: 'O Redis dos nós exige MP_NODE_REGISTRY_KEY e MP_NODE_ADDRESS',
@@ -168,6 +191,20 @@ const EnvSchema = z
   .refine((env) => env.NODE_ENV !== 'production' || Boolean(env.INTERNAL_API_TOKEN), {
     message: 'Em produção é obrigatório: INTERNAL_API_TOKEN',
     path: ['INTERNAL_API_TOKEN'],
+  })
+  .superRefine((env, context) => {
+    try {
+      resolveActiveCapacity({
+        configured: env.MP_MAX_ACTIVE_ROOMS,
+        certificate: CERTIFIED_CAPACITY,
+      })
+    } catch (error) {
+      context.addIssue({
+        code: 'custom',
+        path: ['MP_MAX_ACTIVE_ROOMS'],
+        message: error instanceof Error ? error.message : 'capacidade inválida',
+      })
+    }
   })
   .refine((env) => env.NODE_ENV !== 'production' || Boolean(env.APP_ENV), {
     message: 'Em produção é obrigatório: APP_ENV',

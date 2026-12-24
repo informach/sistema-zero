@@ -35,6 +35,7 @@ const SERVED: readonly (readonly ['GET' | 'POST', string])[] = [
   ['POST', `/v1/guardian/trusted-links/${ID}/revoke`],
   ['POST', '/internal/v1/socket-route'],
   ['GET', '/internal/v1/node'],
+  ['GET', '/internal/v1/metrics'],
   ['POST', '/internal/v1/drain'],
   ['POST', `/internal/v1/rooms/${ID}/recover`],
   ['POST', `/internal/v1/rooms/${ID}/shutdown`],
