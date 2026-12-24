@@ -32,21 +32,21 @@
       "qualified": [
         {
           "variant": "sem-cenario-molda",
-          "sha256": "b40ff94c0678db3a5da6808b73c9dae911eb24e1857cbc093dd861bb46e4fbde"
+          "sha256": "804e3e3df856f8ccb5498d356cf8fcf59ca78983ab3e5b94d4f9d76c488ff534"
         },
         {
           "variant": "sem-kit-plataforma+sem-cenario-molda",
-          "sha256": "dd868d39802e5d3ef1b7cdb1c51b7d58986d8c1ec087cdbcb3f635d0f2421a33"
+          "sha256": "d64e11e73f025fde3701118fbfde4377378ea5990557663ac12a021aa05df544"
         }
       ],
       "scene": [
         {
           "variant": "completo",
-          "sha256": "d493e30cdbf614b9c3619ff4a82ba85cafc0bf1b40e6e725a0d0e057c7977e1d"
+          "sha256": "19c0abd5a186684e00c54a4154eade845ae2837e53754064678b5c7e27962fb9"
         },
         {
           "variant": "sem-kit-plataforma",
-          "sha256": "0fa5dd1bbaf68997a408dfd3c26bbbcc5222bf2e72a22c7b6803add0d5851920"
+          "sha256": "595976145355a73a254680cce06c682de2cffa952013263a6a6b025247dc8924"
         }
       ]
     },
@@ -54,13 +54,13 @@
       "qualified": [
         {
           "variant": "sem-cenario-molda",
-          "sha256": "3b4705aabff79001f547d91860f0d716caa3e2e1e7dc8e0b118ef7fe110ae562"
+          "sha256": "c3c019c5be860f08b53ee65b8871dcaf9e2e43524708c043d162bd75befcf862"
         }
       ],
       "scene": [
         {
           "variant": "completo",
-          "sha256": "43146b9310ee60f3d87b939df002ffee644c782f1b231e52f8573bf4890403da"
+          "sha256": "1caab7e1708e2734f0512f18398e002b6b268ff37ee6d18acb914ced577c260b"
         }
       ]
     },
@@ -68,13 +68,13 @@
       "qualified": [
         {
           "variant": "sem-cenario-molda",
-          "sha256": "96d3ebd52113deca3eb0353a3a62c56931cf9a9cd7a23c0db1d9bb104e597f79"
+          "sha256": "c0a681014453fe92c419f4a5ce2db6e67bb0d45dbbe7ed07d60520ab2e5cb783"
         }
       ],
       "scene": [
         {
           "variant": "completo",
-          "sha256": "7d6fb9c0777026340b795e1fa9801b8cfee4230378f91713d8bc749d1be8a5b0"
+          "sha256": "a03ce80daa149c026e8b5b69ac6c3c6d1c3d8d6118d78ecd4a865878bcaa9931"
         }
       ]
     }
