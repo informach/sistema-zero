@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '2d9df724a2b9a2e3a546f65ff36be1e055e16139'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'c49c5203999ce152687a89bd90db6a68d7e0c6e5'
     runs-on: ubuntu-24.04
     timeout-minutes: 4
     steps:
@@ -39,7 +39,11 @@ jobs:
               else:data=r.stdout.decode(errors='replace').splitlines()
               test=''
               n=0
-              for line in data:
+              for idx,line in enumerate(data):
+                  if '(fail) o que fica como estava > a galeria' in line:
+                      for x in data[max(0,idx-90):idx]:
+                          if '@sistemazero/pinta test:' in x and re.search(r'error|Expected:|Received:|exploradorEditorUi.test|timeout|[0-9]{3} \| |[Tt]imed out',x) and '(pass)' not in x:
+                              print('EX24 contexto',re.sub(r'https?:\S+|[a-zA-Z0-9_-]{30,}|\S+@\w+\.\S+','...',x[54:183].replace('::','-')))
                   s=re.sub(r'\x1b\[[0-9;]*m','',line[29:]).strip()
                   if re.search(r'\.(?:spec|test)\.[cm]?[jt]sx?:$',s):test=s
                   if re.search(r'[(]fail[)]|Test timed out|exited with code [1-9]|^Error:|AssertionError|error TS[0-9]+|[1-9][0-9]* fail$',s) and n<45:
