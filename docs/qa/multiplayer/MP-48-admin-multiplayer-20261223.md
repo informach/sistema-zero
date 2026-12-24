@@ -121,3 +121,37 @@ e o convidado não alcançam as rotas do Admin.
 
 O run do SHA final da ref de QA (`qa/multiplayer-familia-admin-20261223-e`) fica no relatório da
 entrega.
+
+## Fechamento contra o plano (24/12/2026)
+
+Conferência da MP-48 do subplano 07 com o que está na staging, na branch
+`feat/multiplayer-mp45-48-fechar-20261224` (worktree `D:/sz-mp-mp56-20261224`, base `origin/staging`
+`bdac6e7a47`, com a `origin/staging` `30c011fbf9` juntada). O CI completo da entrega original ficou
+verde no run [51357744356](https://github.com/informach/sistema-zero/actions/runs/51357744356) (ref
+`qa/multiplayer-familia-admin-20261223-f`, SHA `6707469914`; o run `-e` citado acima foi cancelado
+e superado por ele). O CI desta rodada está no fim.
+
+Nesta rodada entrou um teste novo, `multiplayer/tests/db/admin-rooms.test.ts` "muitas salas no mesmo
+instante": 48 salas, três por instante, percorridas de 7 em 7 pelo cursor `(created_at, id)`; todas
+aparecem uma vez só e o total não muda entre as páginas (Postgres real, no CI).
+
+| O plano pede | Onde está a prova | Situação |
+| --- | --- | --- |
+| Teste: o proxy só deixa as operações cadastradas | `admin/tests/multiplayer-admin-bff.test.ts` (`internal/grant-entitlement` recusado) | Feito |
+| Endpoint por operação, motivo obrigatório, ator/data/correlação, idempotente | `admin-rooms.service.ts`, `moderation_decisions`; `tests/db/admin-rooms.test.ts` | Feito |
+| Padding, vazio, carregando, erro, busca e filtros | `admin/tests/multiplayer-admin-tela.test.tsx`; pranchas `Admin-*` | Feito |
+| Uso sem fixtures de QA | as contas de teste marcadas em Negócio ficam de fora (`excludeAccountIds`) | Feito |
+| Autor, host, publicação/revisão, causa de fim e direito resolvido; PII restrita; denúncia com referência mínima; acesso excepcional auditado | a prancha `Admin-Salas` aprovada mostra sala, jogo, quem abriu, pessoas, aberta e estado; a denúncia mostra quem estava na sala e como entrou; nada de payload privado; decisões na Auditoria | **Parcial, seguindo a proposta:** a publicação/revisão, a causa de fim (a lista é das salas abertas) e o direito resolvido não estão nas pranchas aprovadas |
+| Sem edição livre do banco | o proxy só tem as cinco operações | Feito |
+| Nav, permissões, encerramento real pelo Admin | `admin/tests/nav.test.ts`; papéis no BFF, na borda e no serviço; `supervisao.spec.ts` encerra pelo Admin com a sala de verdade | Feito |
+| Acessibilidade | papéis e nomes acessíveis conferidos em `multiplayer-admin-tela.test.tsx` | **Parcial:** sem Axe no navegador para o Admin (o pacote do ensaio não tem o `@axe-core/playwright`; pôr a dependência mexia no lockfile de vários pacotes e na versão do Playwright do Família, então ficou de fora) |
+| Paginação com alta cardinalidade | o teste novo acima | Feito |
+
+**Caixa da matriz:** fica aberta. Falta a ela decidir se o Admin deve mostrar publicação/revisão,
+causa de fim e direito resolvido (prancha nova) e a acessibilidade automática no navegador do Admin.
+Custos em dinheiro ficam na MP-54, como diz o post-it.
+
+### Decisões tomadas pela recomendação (24/12)
+
+1. Onde o plano pede colunas que as pranchas aprovadas não mostram, vale a proposta.
+2. O teste de cardinalidade usa o serviço de verdade (48 salas), sem inserir linhas à mão no banco.

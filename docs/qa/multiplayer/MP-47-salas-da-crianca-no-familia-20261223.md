@@ -118,3 +118,37 @@ conta, a sessão sem sessão regular e o convidado não alcançam (serviço, bor
 crachá recusados no BFF; documento de outra sessão recusado (409); verbo desconhecido 404.
 
 CI completo: ver o recibo da MP-48 (um run só para as duas, no SHA final da ref de QA).
+
+## Fechamento contra o plano (24/12/2026)
+
+Conferência da MP-47 do subplano 07 com o que está na staging, na branch
+`feat/multiplayer-mp45-48-fechar-20261224` (worktree `D:/sz-mp-mp56-20261224`, base `origin/staging`
+`bdac6e7a47`, com a `origin/staging` `30c011fbf9` juntada). Nenhum código da MP-47 mudou nesta
+rodada; o CI completo da entrega original ficou verde no run
+[51357744356](https://github.com/informach/sistema-zero/actions/runs/51357744356) (ref
+`qa/multiplayer-familia-admin-20261223-f`, SHA `6707469914`), e o CI desta rodada está no fim.
+
+| O plano pede | Onde está a prova | Situação |
+| --- | --- | --- |
+| Teste: equipe não encerra sala de perfil de OUTRA escola | o aceite escolar próprio ([ESCOLA-MULTIPLAYER-20261223](ESCOLA-MULTIPLAYER-20261223.md)): professor de outra turma e coordenação de outra escola não veem, não encerram e não tiram (`institutions/tests/application/institution-school-game-rooms.service`, `tests/integration/school-game-rooms-routes`, `escola/tests/salas-de-jogo-bff`); a sala da turma só com a turma de agora (`multiplayer/tests/db/school-rooms`) | Feito no escopo **Escola** (aceite separado, como pede a seção 11 da adequação) |
+| Chaves participar/hospedar com padrão e descrição claros | Etapa 5.2 ([recibo](ETAPA-5-1-5-2-direitos-20261211.md)): `multiplayerParticipate` e `multiplayerHost`, desligadas no padrão, na aba Limites; prancha `Familia-Salas` | Feito |
+| Três salas somadas entre os jogos do perfil | "Abertas por Ana (2 de 3)" (`salas-de-jogo.tsx`; `salas-de-jogo.test.tsx`; ensaio `supervisao.spec.ts`) | Feito |
+| Prazos absolutos e estado guardado | — | **Divergência plano × proposta:** as pranchas aprovadas (`Familia-Salas`, `Familia-Encerrar`) não têm os prazos nem o estado guardado. Foi seguida a proposta; o jogo guardado aparece no próprio `/jogar` (MP-26) |
+| Aprovar/revogar convidados | "Convidados" (apagar revoga na hora, 5.4), "Pedidos de jogo" (5.3b) e "amigos de jogo" com desfazer | Feito |
+| Encerrar com confirmação objetiva | "Encerrar a sala"/"Tirar Ana da sala" com a janela da prancha `Familia-Encerrar` | Feito |
+| Autorização no backend, invalidada por chave, vínculo e licença | Members decide a cada pedido (`play-people`); o aviso imediato da troca de chave e da matrícula revogada ([5.5c](ETAPA-5-5c-aviso-imediato-20261221.md)); a reconferência com prova ([5.5b](ETAPA-5-5b-reconferencia-com-prova-20261221.md)) | Feito |
+| Família e escola sem editar o controle uma da outra | o combinado da turma é da escola e as chaves são da família; a sala da família nunca recebe o crachá (ESCOLA) | Feito |
+| De onde vem o direito, sem compras de terceiros | — | **Divergência plano × proposta:** as pranchas aprovadas não mostram a origem do direito no cartão das salas. Seguida a proposta |
+| E2E Família/Kids; escola/turma; desligar participação não apaga o jogo; desligar publicação encerra as salas | `familia/e2e-multiplayer/supervisao.spec.ts` (job `multiplayer-online-browser`); `studio/e2e/multiplayer-editor-online-school.spec.ts` (escola); as salas nunca mexem no projeto (a sala lê a cópia selada); desligar a chave de hospedar reconfere e fecha a sala pelo aviso imediato (5.5c) | Feito |
+
+**Caixa da matriz:** fica aberta. O resto do plano está provado, no escopo Família/Kids e no escopo
+Escola (aceite separado, seção 11). Faltam só os dois itens que as pranchas aprovadas não mostram
+(os prazos com o estado guardado e a origem do direito no cartão das salas): se ela quiser, é uma
+prancha nova; se ela confirmar que a proposta basta, a caixa pode ser marcada sem código novo.
+
+### Decisões tomadas pela recomendação (24/12)
+
+1. O aceite escolar da MP-47 é o da [ESCOLA-MULTIPLAYER-20261223](ESCOLA-MULTIPLAYER-20261223.md)
+   (a decisão de produto que faltava em 23/12 foi tomada por ela na proposta da escola).
+2. Onde o plano pede o que as pranchas aprovadas não mostram (prazos, origem do direito), vale a
+   proposta.
