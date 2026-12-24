@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'bc50975a9643baa52683553f98e655f144d712ca'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '5b8fe315625f24bae3632528c2f7bbe8f7735c55'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -91,18 +91,141 @@ jobs:
           const course=payload=>request(source,async(p,payload)=>run({ambienteId:p.environmentId,ator:p.actorId,payload}),payload)
           const dirGames=dir+'explorador/criacao-de-jogos/'
           async function assess(p,call){
-           const t=p.payload
-           if(t.faixa!=='explorador'||t.cursos.length!==8||t.area!=='criacao-de-jogos')throw Error('escopo')
-           const list=[]
-           for(let offset=0;offset<5000;offset+=100){
-            const page=await call('/courses?audience=kids&limit=100&offset='+offset)
-            list.push(...page.items)
-            if(page.items.length<100)break
-           }
-           const matched=list.filter(c=>t.cursos.some(k=>k.slug===c.slug||k.titulo===c.title)).map(c=>[c.slug,c.status,c.version])
-           const tracks=(await call('/band-tracks')).tracks.filter(x=>!x.archived&&x.audience==='kids'&&x.areaSlug===t.area&&x.ageBand===t.faixa).map(x=>[x.id,x.status])
-           return {matched,tracks}
+          const {meta,doc,mark,module,phase,scope}=p.payload
+          let stage='início'
+          try{
+          const check=(value,code)=>{if(!value)throw Error('controle '+code)}
+          const clean=obj=>JSON.stringify(obj,(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort(([a],[b])=>a.localeCompare(b))):v)
+          const same=(a,b)=>clean(a)===clean(b)
+          const {slug}=meta;const {index,total}=p.payload;const parts=doc.blocks.filter(b=>b.plannedVideo).length
+          check(scope.includes(slug)&&doc.courseSlug===slug&&doc.lessonSlug==='aula-'+index&&mark.ageBand==='explorador'&&mark.primaryArea==='criacao-de-jogos'&&meta.audience==='kids'&&meta.distribution==='kids'&&meta.status==='draft','escopo')
+          const bySlug=async s=>(await call('/courses?q='+s+'&limit=100&offset=0')).items.filter(c=>c.slug===s)
+          const find=async s=>{const cs=await bySlug(s);check(cs.length===1,'curso');return call('/courses/'+cs[0].id)}
+          const vids=d=>d.blocks.filter(t=>t.content.kind==='video')
+          const fin=await find('oi-gato')
+          const reference=fin.modules.flatMap(m=>m.lessons).find(l=>l.isPublished)
+          const control=vids((await call('/lessons/'+reference.id+'/draft/published')).document)
+          check(control.length>0&&control.every(t=>t.content.durationSeconds===2&&t.content.provider==='vimeo'&&/^https:\/\/player\.vimeo\.com\/video\/\d+(?:\?|$)/.test(t.content.src)&&t.content.src===control[0].content.src),'referencia')
+          const src=control[0].content.src,videoId=new URL(src).pathname.split('/').at(-1)
+          const existing=await bySlug(slug)
+          if(phase==='draft'&&!existing.length){
+           stage='criar curso'
+           await call('/courses','POST',meta)
           }
-          console.log('EX24',JSON.stringify(course(read(dirGames+'trilha.json'))))
+          let c=await find(slug)
+          const matching=c=>Object.entries(meta).every(([k,v])=>k==='status'||(k==='distribution'&&c.origin==='app_specific'&&c.destination==='kids')||(k==='studioUnlockBlocks'?same([...v].sort(),[...c[k]].sort()):same(c[k],v)))
+          check(matching(c),'metadados '+Object.keys(meta).filter(k=>k!=='status'&&!same(c[k],meta[k])).join(','))
+          stage='módulo'
+          if(phase==='draft'&&c.status==='draft'&&!c.modules.length){
+           await call('/courses/'+c.id+'/modules','POST',module);c=await find(slug)
+          }
+          check(c.modules.length===1&&c.modules[0].title===module.title&&c.modules[0].summary===module.summary,'módulo')
+          if(phase==='draft'&&c.status==='draft'&&c.modules[0].lessons.length===index-1){
+           stage='aula'
+           await call('/modules/'+c.modules[0].id+'/lessons','POST',{title:doc.title,slug:doc.lessonSlug})
+           c=await find(slug)
+          }
+          const lesson=c.modules[0].lessons[index-1]
+          check(c.modules[0].lessons.length<=total&&lesson?.slug===doc.lessonSlug&&lesson.title===doc.title,'aula')
+          stage='marcar'
+          const path='/lessons/'+lesson.id,edit=path+'/draft'
+          const markings=async()=>{const v=await call('/courses/'+c.id+'/band-markings');return {...v,supportCourseId:v.supportCourse?.id??null,bnccCodes:v.bncc.filter(b=>b.from==='course').map(b=>b.code)}}
+          const matchMark=v=>Object.entries(mark).every(([k,x])=>Array.isArray(x)?same([...x].sort(),[...v[k]].sort()):x===v[k])
+          let marks=await markings()
+          if(phase==='draft'&&c.status==='draft'&&!lesson.isPublished&&!matchMark(marks)){
+           check(!marks.ageBand&&!marks.primaryArea&&!marks.supportCourseId&&!marks.bnccCodes.length&&!marks.socioSkills.length,'marcações')
+           await call('/courses/'+c.id+'/band-markings','PUT',mark);marks=await markings()
+          }
+          check(matchMark(marks),'marcações')
+          let d=await call(edit)
+          const preview=async()=>call(path+'/import-preview','POST',{document:doc,mode:'preserve'})
+          stage='prévia'
+          let plan=await preview()
+          if(phase==='draft'&&c.status==='draft'&&!lesson.isPublished&&d.document.blocks.length===0&&!d.document.attachments.length&&!d.canUndoRestore){
+           check(d.revision===plan.fingerprint&&!plan.removedExamples.length&&plan.removedSections.length<=1&&!d.document.plannedVideos.length&&d.document.sections.every(s=>!s.blockIds.length&&!s.completion?.blockIds?.length),'revisão ')
+           stage='importar'
+           await call(path+'/import-learning','POST',{document:doc,mode:'preserve',expectedFingerprint:plan.fingerprint,operationId:crypto.randomUUID()})
+           d=await call(edit);plan=await preview()
+          }
+          const base=d.document
+          check(!d.canUndoRestore&&!base.attachments.length&&d.revision===plan.fingerprint&&plan.blocks.every(b=>b.action==='preserve')&&same(plan.sections,base.sections),'prévia '+plan.blocks.map(t=>t.action[0]).join('')+' b'+base.blocks.length)
+          check(vids(base).length===parts&&base.sections.length===doc.sections.length&&vids(base).every(t=>!t.content.src)&&base.plannedVideos.every(v=>!v.videoId)&&same(base.plannedVideos.map(v=>v.instructions),doc.blocks.filter(b=>b.plannedVideo).map(b=>b.plannedVideo)),'roteiros')
+          const verify=t=>same(t.sections,base.sections)&&same(t.blocks.filter(b=>b.content.kind!=='video'),base.blocks.filter(b=>b.content.kind!=='video'))&&vids(t).length===parts&&vids(t).every(v=>v.content.src===src&&v.content.durationSeconds===2)&&(t.plannedVideos??[]).every(v=>v.videoId===videoId)
+          if(lesson.isPublished){
+           check(verify((await call(edit+'/published')).document),'publicação anterior diferente')
+           return {confirmed:true,parts}
+          }
+          check(['draft','publish'].includes(phase)&&c.status==='draft'&&!lesson.isPublished,'rascunho');{
+           const patch=async change=>{d=await call(edit,'PATCH',{change,expectedRevision:d.revision,operationId:crypto.randomUUID()});check(d.revision,'revisao')}
+           const command=()=>({readyVideoIds:[videoId],operationId:crypto.randomUUID(),expectedRevision:d.revision})
+           stage='vídeos'
+           try{
+           for(const v of vids(base))await patch({type:'block',block:{...v,content:{...v.content,src,durationSeconds:2}}})
+           await patch({type:'planned-videos',plannedVideos:base.plannedVideos.map(v=>({...v,videoId}))})
+           stage='prévia atualizada';const temp=await call(edit);check(temp.revision===d.revision&&verify(temp.document),'edição')
+           stage='validar'
+           const issues=await call(edit+'/validate','POST',command())
+           check(!issues.length,'validação '+issues.map(x=>x.message.replace(/[^a-zA-ZÀ-ÿ .,-]/g,'').slice(0,108)).join(','))
+           if(phase==='publish'){
+             stage='publicar aula';d=await call(edit+'/publish','POST',command())
+           }
+           }finally{
+           const last=stage
+           stage='restaurar'
+           for(const block of vids(base))await patch({type:'block',block})
+           await patch({type:'planned-videos',plannedVideos:base.plannedVideos})
+           check(same((await call(edit)).document,base),'rascunho')
+           stage=last
+           }
+          }
+          if(phase==='publish') {
+            stage='reler publicação'
+            check(verify((await call(edit+'/published')).document),'publicação')
+            c=await find(slug)
+            check(c.modules[0].lessons[index-1].isPublished,'aula')
+            if(index===total&&c.status==='draft'){
+             check(c.modules[0].lessons.length===total&&c.modules[0].lessons.every(l=>l.isPublished)&&matching(c),'aulas')
+             stage='publicar curso'
+             const {slug,title,subtitle,description,version,audience,learner}=c
+             await call('/courses/'+c.id,'PATCH',{slug,title,subtitle,description,version,audience,learner,status:'published'})
+             c=await find(slug)
+             check(c.status==='published'&&matching(c)&&matchMark(await markings()),'leitura curso')
+            }
+           }
+          return {validated:1,parts,restored:1,published:phase==='publish'}
+          }catch(e){
+          const code=e.message.match(/ (\d{3}) /)?.[1]
+          return {error:stage,type:e.name,source:e.stack?.match(/:(\d+):(\d+)\)?(?:\n|$)/)?.slice(1),info:e.message.startsWith('controle ')?e.message.slice(0,238):[code,e.message.match(/"code":"([A-Za-z_0-9-]+)"/)?.[1],e.message.match(/"property":"([/\w-]+)"/)?.[1]]}
+          }
+          }
+
+
+          const t=read(dirGames+'trilha.json')
+          const scope=t.cursos.map(x=>x.slug)
+          if(scope.length!==8||t.publico!=='kids'||t.faixa!=='explorador'||t.area!=='criacao-de-jogos')throw Error('faixa')
+          const dados=[]
+          for(const {slug,titulo,bncc,competencias} of t.cursos){
+           const dir=dirGames+slug+'/'
+           const b=read(dir+'blocos.json')
+           const [track]=Object.keys(b)
+           const md=readFileSync(dir+'modulos.md','utf8')
+           const campo=x=>md.split('**'+x+':** ')[1]?.split('\n')[0].trim()
+           const meta={slug,title:titulo,subtitle:campo('Descrição curta'),description:campo('Descrição longa'),level:'iniciante',track,learner:'child',audience:'kids',distribution:'kids',status:'draft',studioUnlockBlocks:b[track]}
+           const module={title:md.split('## Módulo 1 · ')[1]?.split('\n')[0].trim(),summary:campo('Resumo')}
+           const mark={ageBand:t.faixa,allAges:false,primaryArea:t.area,supportCourseId:null,bnccCodes:bncc,socioSkills:competencias}
+           const total=md.split('### Aula ').length-1
+           if(!module.title||!module.summary||!meta.description||!meta.subtitle||!['2d','3d'].includes(track)||meta.title!==campo('Título do curso'))throw Error('dados '+slug)
+           for(let index=1;index<=total;index++){
+            const doc=read(dir+'aula-'+index+'.manifesto.json')
+            if(doc.courseSlug!==slug||doc.lessonSlug!=='aula-'+index||doc.sections.length!==doc.blocks.filter(x=>x.plannedVideo||x.content?.kind==='quiz').length)throw Error('manifesto')
+            dados.push({meta,doc,mark,module,scope,index,total})
+           }
+          }
+          if(dados.length!==15||dados.reduce((n,d)=>n+d.doc.blocks.filter(b=>b.plannedVideo).length,0)!==48||dados.reduce((n,d)=>n+d.doc.sections.length,0)!==54)throw Error('soma')
+          for(const phase of ['draft'])for(const d of dados){
+           const out=course({...d,phase})
+           console.log('EX24',phase,d.meta.slug,d.index,JSON.stringify(out))
+           if(out.error)throw Error('Operação interrompida')
+          }
 
           NODE
