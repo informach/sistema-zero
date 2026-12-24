@@ -113,7 +113,7 @@ entre elas. O porquê de cada escolha está em "Do Guia de Perfis Pedagógicos a
 ## Visionário, 15 a 17 anos
 
 - O visual é o do Arquiteto: o mesmo menu, as mesmas cores, o mesmo relevo e o Zappy.
-- Entram Proposta, Entrega e o portfólio. Cada lugar do mapa mostra uma barra de progresso.
+- Entram Proposta e Entrega. As criações do Estúdio, do Pinta, do Molda e do Pensa aparecem em cartões grandes, três por linha. Cada lugar do mapa mostra uma barra de progresso.
 - Dedé e Debinha passam a ter 16 anos.
 
 ## Realizador, 18 anos ou mais

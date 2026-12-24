@@ -1,0 +1,54 @@
+{
+"g-blocos": {
+"id": "c639836e4b9f64257f393c2398b9e42b",
+"sha": "d64957b57c45f476703df89771bec2b18229edc7a0045d74b06690e3f9f066cd"
+},
+"g-casas": {
+"id": "adf0e88c1f2ec1c5357438d010ad3f68",
+"sha": "693bd9d6c303a8402a0203d4b1fda633bf67d5fd0f5e6ac20ffa770a5a417d16"
+},
+"g-falta": {
+"id": "fd26538eda860bbd96368825da602d7c",
+"sha": "cee4b5bd09ba3b9301b5a719c4017584bfce62058062cc40ed5896a0f9ff3c92"
+},
+"g-gaveta-cena": {
+"id": "cb0664a4499e18abf1e0aae08cbbce84",
+"sha": "461514fd0c06ef1c8e6cb9d696af979b04b6352e68519937f5644706f8789146"
+},
+"g-gaveta-jeito": {
+"id": "4017f4c1640a2d38fe8d96ec392963bb",
+"sha": "1ca291ab1da9df57ce05a48c03726c67d954f5112e9dd3826c43a9c4ac5dd357"
+},
+"g-gaveta-mover": {
+"id": "6f11ff349385a23478260511ee89d5fa",
+"sha": "d8afe962f6d10fe7e20f7e6031b3b63ed075bc7d9c8ce0264fb3161a1dd02fc7"
+},
+"g-gaveta-quando": {
+"id": "4469c932aa4cc3cb35ef9cc60bf0fab9",
+"sha": "fdae5e4e2369db218d4d029eeb3b335f837089afff3b3a61ee730db227d1a480"
+},
+"g-gaveta-repetir": {
+"id": "3f7002d25f085595b1fa4849271be369",
+"sha": "2660d37f8cfc44df7dfafefed6b768c938150eb7a8f160ff580a8fd7ff28f3e2"
+},
+"g-gaveta-som": {
+"id": "8ce1f8d73dc79d9f46cb682a0ae89ce9",
+"sha": "9f919067ee2b53f55df5d09eb4d9032f92c5c21a21c3bfd6e381e3ddd56b6bf0"
+},
+"g-mesa": {
+"id": "838598d865a8931037d0085637be6cbc",
+"sha": "293e2fd8dc076144b21cfe329031f9785f9b6c553a90df5bccd357fbba7a9696"
+},
+"g-rodando": {
+"id": "f81b295e1faa897b9bae4c642e3ce1b2",
+"sha": "cd1a38b63eef27137b1991d637b20e5f6c6475026ab89c76a0acfd6b696e8c1e"
+},
+"g-setas": {
+"id": "8414cc57345fda085ee8ae35f2d0f592",
+"sha": "f0e4be7c7f83f7f647e769cfc34cb72e5a8c91deb06a17afb274f10cf54d5e2a"
+},
+"g-verificou": {
+"id": "31280a3dc1aba44abfaf77bc48ca83bc",
+"sha": "c30297fcfa91d1275b462f8b8616d322680c69b88bc45159a36086967e31c110"
+}
+}
