@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'c203ec9eb76003124424f7020379977726a572ac'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '8cf1884c9f1f2de5fd032a678584792c660794ae'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -37,7 +37,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           path: novo
-          ref: e54970e4621883d1207f5a97668e42b26c90d384
+          ref: 18c71b94e1f36fa9dbd09972fc828c4f7cbca637
           persist-credentials: false
           sparse-checkout: |
             docs/aulas-interativas/explorador/criacao-de-jogos
@@ -135,6 +135,18 @@ jobs:
            const videos=pub.blocks.filter(video),ids=[]
            check(videos.length===base.plannedVideos.length&&videos.length&&videos.every(b=>b.content.provider==='vimeo'&&b.content.durationSeconds===2&&new URL(b.content.src).origin==='https://player.vimeo.com'),'videos')
            check(!pub.plannedVideos.length&&base.plannedVideos.every(x=>!x.videoId)&&base.blocks.filter(video).every(b=>!b.content.src),'planejados')
+           const frog=slug==='o-resgate-do-sapo'
+           if(frog){
+            for(const doc of [draft,visible]){
+             const ex=doc.blocks.find(b=>b.content.kind==='studio').content.projectExamples
+             const remap=id=>id.replace(/^ceb00006-/,'ceb10006-')
+             check(Object.keys(ex.examples).every(id=>/^ceb[01]0006-0000-4000-8000-00000000001[1-6]$/.test(id)),'identidade')
+             const prev=Object.keys(ex.examples)
+             ex.examples=Object.fromEntries(Object.entries(ex.examples).map(([id,value])=>[remap(id),value]))
+             check(Object.keys(ex.examples).length===prev.length,'colisao')
+             for(const binding of Object.values(ex.sections))for(const k in binding)binding[k]=remap(binding[k])
+            }
+           }
            for(const [j,[keys,before,after]] of updates.entries()){
             stage='conferir-'+j
             if(keys[2]==='plannedVideo'){
@@ -179,7 +191,26 @@ jobs:
              for(const b of target.blocks){
               if(!same(b,d.document.blocks.find(x=>x.id===b.id))){
                 check(['dialogue','video','interactive','studio'].includes(b.content.kind),'tipo')
-                await patch({type:'block',block:b})
+                if(b.content.kind==='studio'){
+                 const {projectExamples:ex,...content}=b.content
+                 const current=()=>d.document.blocks.find(x=>x.id===b.id).content
+                 const {projectExamples:was,...oldContent}=current()
+                 check(ex&&was,'registro')
+                 if(!same(content,oldContent))await patch({type:'block',block:{id:b.id,content}})
+                 for(const [sectionId,binding] of Object.entries(ex.sections)){
+                  for(const [field,exampleId] of Object.entries(binding)){
+                   const prev=current().projectExamples
+                   if(prev.sections[sectionId]?.[field]===exampleId)continue
+                   check(frog&&['entryExampleId','solutionExampleId'].includes(field),'vinculo')
+                   const project=ex.examples[exampleId]
+                   const existing=prev.examples[exampleId]
+                   check(project&&(!existing||same(existing,project)),'versao')
+                   const action=existing?{type:'reuse',exampleId}:{type:'save',exampleId,project}
+                   await patch({type:'studio-example',blockId:b.id,sectionId,role:field==='entryExampleId'?'entry':'solution',action})
+                  }
+                 }
+                 check(same(current(),b.content),'exemplos')
+                }else await patch({type:'block',block:b})
               }
              }
              if(!same(target.sections,d.document.sections))await patch({type:"structure",sections:target.sections})
@@ -291,6 +322,10 @@ jobs:
           const rows=[]
           for(const file of paths){
            const old=read('antes/'+file),current=read('novo/'+file)
+           if(file.includes('/o-resgate-do-sapo/')){
+            const b=old.blocks.find(b=>b.content?.kind==='studio')
+            b.content.projectExamples=JSON.parse(JSON.stringify(b.content.projectExamples).replaceAll('ceb00006-','ceb10006-'))
+           }
            const updates=[]
            const slug=file.split('/').at(-2),lesson=file.split('/').at(-1).split('.')[0]
            if([current,old].some(x=>x.courseSlug!==slug||x.lessonSlug!==lesson))throw Error('alvo')
