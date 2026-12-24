@@ -101,10 +101,18 @@ function dedo(page, cdp) {
       anda: (x, y) => page.mouse.move(x, y),
       solta: () => page.mouse.up(),
     }
-  const manda = (type, touchPoints) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints })
+  // O toque não aceita ponto fora da tela.
+  const manda = (type, pontos) =>
+    cdp.send('Input.dispatchTouchEvent', {
+      type,
+      touchPoints: pontos.map((p) => ({ x: Math.max(1, p.x), y: Math.max(1, p.y) })),
+    })
+  // O navegador só entrega o movimento do dedo no quadro seguinte.
+  const quadro = () =>
+    page.evaluate(() => new Promise((ok) => requestAnimationFrame(() => setTimeout(ok))))
   return {
     desce: (x, y) => manda('touchStart', [{ x, y }]),
-    anda: (x, y) => manda('touchMove', [{ x, y }]),
+    anda: (x, y) => manda('touchMove', [{ x, y }]).then(quadro),
     solta: () => manda('touchEnd', []),
   }
 }
