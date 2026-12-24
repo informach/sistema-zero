@@ -1,35 +1,13 @@
 import {
-  brows,
   type CharacterFace,
   type Expression,
-  expressions,
-  eyes,
   faceUrl,
   home,
-  inkPath,
-  mouths,
   newFace,
-  pointLimit,
-  preset,
-  type Stroke,
-  strokeLimit,
-  styles,
 } from '@sistemazero/core/character-face'
+import { FaceChoices, FaceOptions, labels, type Tab } from '@sistemazero/ui/character-face'
 import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
-import {
-  Check,
-  Maximize2,
-  Move,
-  PenLine,
-  RotateCcw,
-  RotateCw,
-  Shapes,
-  SlidersHorizontal,
-  Smile,
-  Trash2,
-  Undo2,
-  X,
-} from 'lucide-react'
+import { Check, Maximize2, RotateCcw, RotateCw, Smile, Trash2, X } from 'lucide-react'
 import { type PointerEvent, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { activeShapesOf, flattenActiveOf } from '../../core/assetEdit'
 import {
@@ -41,30 +19,6 @@ import { bitmapToPngDataUrl } from '../../export/png'
 import { VectorFrameSvg } from '../../vector/VectorFrameSvg'
 import { useEditor, useEditorStores, useSession } from './editorContext'
 import { FaiscaOuvir } from './faisca/FaiscaZappy'
-
-const labels = {
-  normal: 'Normal',
-  feliz: 'Feliz',
-  triste: 'Triste',
-  bravo: 'Bravo',
-  surpreso: 'Surpreso',
-}
-const names = {
-  redonda: 'Redondinha',
-  cartum: 'Cartum',
-  bichinho: 'Bichinho',
-  robô: 'Robô',
-  ciclope: 'Ciclope',
-  perfil: 'De lado',
-}
-const palette = ['#30213f', '#164c82', '#93402a', '#107965', '#bd255e', '#fed454', '#ffffff']
-const tabs = [
-  ['Estilos', Shapes],
-  ['Detalhes', SlidersHorizontal],
-  ['Desenhar', PenLine],
-] as const
-type Tab = (typeof tabs)[number][0]
-
 export function CarinhasButton({ standalone = false }: { standalone?: boolean }) {
   const [open, setOpen] = useState(false)
   const sprite = useEditor((s) => isAnimatedSpriteKind(s.asset))
@@ -92,16 +46,6 @@ function Editor({ close }: { close: () => void }) {
   return isAnimatedSpriteKind(asset) ? <FaceDialog asset={asset} close={close} /> : null
 }
 
-function Badge({ face, emotion = 'normal' }: { face: CharacterFace; emotion?: Expression }) {
-  return (
-    <img
-      alt=""
-      draggable={false}
-      src={faceUrl({ ...face, x: 0.5, y: 0.53, size: 1, angle: 0 }, emotion)}
-    />
-  )
-}
-
 function FaceDialog({ asset, close }: { asset: AnimatedSpriteAsset; close: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const title = useId()
@@ -113,7 +57,7 @@ function FaceDialog({ asset, close }: { asset: AnimatedSpriteAsset; close: () =>
   const [tab, select] = useState<Tab>('Estilos')
   const [emotion, test] = useState<Expression>('normal')
   const [face, set] = useState(() => asset.carinha ?? newFace())
-  const [pen, color] = useState(face.ink)
+
   const { frameWidth: w, frameHeight: h } = asset
   const body = useMemo(() => {
     const ref = { animationId, frameIndex }
@@ -144,13 +88,6 @@ function FaceDialog({ asset, close }: { asset: AnimatedSpriteAsset; close: () =>
       x: clamp((event.clientX - rect.left) / rect.width),
       y: clamp((event.clientY - rect.top) / rect.height),
     })
-  }
-  const custom = face.drawings[emotion]
-  function update(strokes: Stroke[]) {
-    const drawings = { ...face.drawings }
-    if (strokes.length) drawings[emotion] = strokes
-    else delete drawings[emotion]
-    set({ ...face, drawings })
   }
   const hint =
     tab === 'Desenhar'
@@ -238,109 +175,17 @@ function FaceDialog({ asset, close }: { asset: AnimatedSpriteAsset; close: () =>
               <RotateCcw size={19} />
             </button>
           </div>
-          <fieldset className="pf-choices" aria-label="Testar expressões">
-            {expressions.map((item) => (
-              <button
-                type="button"
-                key={item}
-                aria-pressed={emotion === item}
-                aria-label={labels[item]}
-                onClick={() => test(item)}
-              >
-                <Badge face={face} emotion={item} />
-                {band !== 'faisca' && labels[item]}
-              </button>
-            ))}
-          </fieldset>
+          <FaceChoices face={face} emotion={emotion} test={test} band={band} />
         </section>
-        <section className="pf-options" aria-label="Editar rosto">
-          <div className="pf-tabs">
-            {tabs.map(([name, Icon]) => (
-              <button
-                key={name}
-                type="button"
-                aria-pressed={tab === name}
-                onClick={() => select(name)}
-              >
-                <Icon size={20} />
-                {name}
-              </button>
-            ))}
-          </div>
-          <p>
-            <Move size={17} />
-            {hint}
-          </p>
-          {custom && tab !== 'Desenhar' && (
-            <button className="pf-custom" type="button" onClick={() => select('Desenhar')}>
-              <PenLine size={18} /> {labels[emotion]} tem um desenho seu. Editar
-            </button>
-          )}
-          {tab === 'Estilos' && (
-            <div className="pf-styles">
-              {styles.map((style) => (
-                <button
-                  type="button"
-                  key={style}
-                  aria-pressed={face.style === style}
-                  onClick={() => {
-                    set({ ...face, ...preset(style) })
-                    if (custom) test(expressions.find((x) => !face.drawings[x]) ?? emotion)
-                  }}
-                >
-                  <Badge
-                    face={{ ...face, ...preset(style), drawings: {} }}
-                    emotion={custom ? 'normal' : emotion}
-                  />
-                  {names[style]}
-                </button>
-              ))}
-            </div>
-          )}
-          {tab === 'Detalhes' && (
-            <>
-              {(
-                [
-                  ['Olhos', 'eye', eyes],
-                  ['Sobrancelhas', 'brow', brows],
-                  ['Boca', 'mouth', mouths],
-                ] as const
-              ).map(([label, key, values]) => (
-                <div key={key} className="pf-mix">
-                  <strong>{label}</strong>
-                  {values.map((value) => (
-                    <button
-                      type="button"
-                      key={value}
-                      title={value}
-                      aria-label={`${label} · ${value}`}
-                      aria-pressed={face[key] === value}
-                      onClick={() => {
-                        set({ ...face, [key]: value })
-                        test('normal')
-                      }}
-                    >
-                      <Badge face={{ ...face, [key]: value, drawings: {} }} />
-                    </button>
-                  ))}
-                </div>
-              ))}
-              <Colors value={face.ink} change={(ink) => set({ ...face, ink })} />
-            </>
-          )}
-          {tab === 'Desenhar' && (
-            <>
-              <Paint
-                key={emotion}
-                strokes={custom ?? []}
-                update={update}
-                pen={pen}
-                label={labels[emotion]}
-              />
-              <Colors value={pen} change={color} />
-            </>
-          )}
-        </section>
+        <FaceOptions
+          face={face}
+          set={set}
+          emotion={emotion}
+          test={test}
+          tab={tab}
+          select={select}
+          hint={hint}
+        />
       </div>
       <footer>
         {asset.carinha && (
@@ -358,99 +203,5 @@ function FaceDialog({ asset, close }: { asset: AnimatedSpriteAsset; close: () =>
         </button>
       </footer>
     </dialog>
-  )
-}
-
-function Colors({ value, change }: { value: string; change: (ink: string) => void }) {
-  return (
-    <div className="pf-colors">
-      {palette.map((ink, i) => (
-        <button
-          type="button"
-          key={ink}
-          aria-label={['Uva', 'Azul', 'Marrom', 'Verde', 'Rosa', 'Amarelo', 'Branco'][i]}
-          aria-pressed={ink === value}
-          onClick={() => change(ink)}
-        >
-          <span style={{ backgroundColor: ink }} />
-        </button>
-      ))}
-    </div>
-  )
-}
-
-function Paint({
-  strokes,
-  pen,
-  update,
-  label,
-}: {
-  strokes: Stroke[]
-  pen: string
-  update: (lines: Stroke[]) => void
-  label: string
-}) {
-  const active = useRef<Stroke | null>(null)
-  function draw(e: PointerEvent<SVGSVGElement>) {
-    const line = active.current
-    if (!line || line.points.length >= pointLimit) return
-    const rect = e.currentTarget.getBoundingClientRect()
-    const coord = (v: number) => Math.max(0, Math.min(100, Math.round((v * 100) / rect.width)))
-    const pt: [number, number] = [coord(e.clientX - rect.left), coord(e.clientY - rect.top)]
-    const last = line.points.at(-1)
-    if (last && last[0] === pt[0] && last[1] === pt[1]) return
-    const next = { color: line.color, points: [...line.points, pt] }
-    active.current = next
-    update([...(last ? strokes.slice(0, -1) : strokes), next])
-  }
-  return (
-    <div className="pf-paint">
-      <svg
-        viewBox="0 0 100 100"
-        role="img"
-        aria-label={`Desenhe · ${label}`}
-        onPointerDown={(e) => {
-          if (!e.isPrimary || strokes.length >= strokeLimit) return
-          e.currentTarget.setPointerCapture(e.pointerId)
-          active.current = { color: pen, points: [] }
-          draw(e)
-        }}
-        onPointerMove={(e) => {
-          if (e.currentTarget.hasPointerCapture(e.pointerId)) draw(e)
-        }}
-        onLostPointerCapture={() => {
-          active.current = null
-        }}
-      >
-        <circle cx="50" cy="50" r="47" stroke="#aab5c8" fill="none" strokeDasharray="2 3" />
-        {strokes.map((s, index) => (
-          <path
-            // biome-ignore lint/suspicious/noArrayIndexKey: os traços só entram e saem no fim da pilha e podem ser idênticos.
-            key={index}
-            d={inkPath(s.points)}
-            stroke={s.color}
-            strokeWidth="4.5"
-            fill="none"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        ))}
-      </svg>
-      <div>
-        <strong>{label}</strong>
-        <button
-          type="button"
-          disabled={!strokes.length}
-          onClick={() => update(strokes.slice(0, -1))}
-        >
-          <Undo2 size={16} />
-          Desfazer
-        </button>
-        <button type="button" disabled={!strokes.length} onClick={() => update([])}>
-          Usar estilo
-        </button>
-        {strokes.length >= strokeLimit && <small>Limite de traços</small>}
-      </div>
-    </div>
   )
 }

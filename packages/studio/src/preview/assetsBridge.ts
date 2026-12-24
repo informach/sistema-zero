@@ -1,4 +1,5 @@
 import type { PintaScene } from '@sistemazero/core/studio/pinta-scene'
+import { carinhasRuntime } from '../core/carinhasRuntime'
 import { hasRegionalPintaReference, UNSUPPORTED_PINTA_REGION } from '../core/pintaRegionalReference'
 import { sanitizeSceneMeta } from '../core/projectAssets'
 import { resolverAssetsDoTransporte3D, type TransporteDeCenas3D } from '../core/scene3d/transporte'
@@ -245,6 +246,11 @@ export function buildAssetsRuntime(
   var CENAS3D = JSON.parse(${JSON.stringify(JSON.stringify(cenas3d))});
   Object.defineProperty(window, '__SZGAME_CENAS_3D', { value: CENAS3D, writable: false, configurable: true });`
     : ''
+  const facesBlock =
+    Object.values(safeMeta).some((entry) => entry.sprite?.faceRows) ||
+    Object.values(safe3D).some((entry) => entry.kind === 'model3d')
+      ? `window.SZCarinhas = ${carinhasRuntime};`
+      : ''
   const models3dBlock =
     Object.keys(safe3D).length > 0
       ? `
@@ -372,6 +378,6 @@ export function buildAssetsRuntime(
     Object.defineProperty(window, '__SZGAME_ASSETS', { value: ASSETS, writable: false, configurable: true });
   } catch (e) {
     try { window.__SZGAME_ASSETS = ASSETS; } catch (e2) {}
-  }${metaBlock}${soundsBlock}${models3dBlock}${cenas3dBlock}${assetFetchBlock}${imageSrcBlock}
+  }${metaBlock}${soundsBlock}${models3dBlock}${facesBlock}${cenas3dBlock}${assetFetchBlock}${imageSrcBlock}
 })();`
 }
