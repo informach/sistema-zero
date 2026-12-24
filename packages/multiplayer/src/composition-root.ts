@@ -1021,17 +1021,18 @@ export function createApplication(
             }
           : {}),
       })
+      const roomRights = new RoomRightsService({
+        policy,
+        store: runtime,
+        participants: invitations,
+        clock: overrides.clock ?? (() => new Date()),
+      })
       roomsServer = await createRoomsServer({
         store: runtime,
         factory,
         http: handle,
         admission,
-        rights: new RoomRightsService({
-          policy,
-          store: runtime,
-          participants: invitations,
-          clock: overrides.clock ?? (() => new Date()),
-        }),
+        rights: roomRights,
         log,
         observe: roomObserver,
         ...(overrides.wallClock ? { wallClock: overrides.wallClock } : {}),
@@ -1046,6 +1047,8 @@ export function createApplication(
           blobs: recoveryStorage.blobs,
           cipher: recoveryStorage.cipher,
           adopt: (recovered) => opened.adopt(recovered),
+          rights: roomRights,
+          ...(overrides.wallClock ? { wallClock: overrides.wallClock } : {}),
           log,
         })
       await roomsServer.listen(env.PORT, env.HOST)
