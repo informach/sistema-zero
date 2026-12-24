@@ -823,13 +823,31 @@ describe('a aba Jogar com a turma do tablet da escola (Multiplayer na escola)', 
       </StudioMultiplayerSchoolProvider>
     </StudioMultiplayerChildProvider>
   )
+  /** O jogo do formato atual (3, com o ambiente JavaScript) ou do antigo (2), com estes motores. */
   function withEngine(
     stores: ReturnType<typeof setup>['stores'],
     extensions: { id: string; version: string; installedAt: number }[],
+    format: 2 | 3 = 3,
   ) {
     const project = stores.project.getState().project
     if (!project) throw new Error('Projeto ausente.')
-    stores.project.setState({ project: { ...project, installedExtensions: extensions } })
+    stores.project.setState({
+      project: {
+        ...project,
+        installedExtensions: extensions,
+        ...(format === 3
+          ? {
+              formatVersion: 3,
+              programmingLanguage: 'javascript' as const,
+              runtime: {
+                profileId: 'javascript-web',
+                releaseId: 'javascript-web-1',
+                manifestSha256: 'a'.repeat(64),
+              },
+            }
+          : { formatVersion: 2 }),
+      },
+    })
   }
 
   it('o jogo sem motor que abre a sala online diz isso e não oferece o Multiplayer', async () => {
@@ -838,6 +856,17 @@ describe('a aba Jogar com a turma do tablet da escola (Multiplayer na escola)', 
     expect(tabNames().at(-1)).toBe('Jogar com a turma')
     fireEvent.click(screen.getByRole('tab', { name: 'Jogar com a turma' }))
     // O painel é baixado só ao abrir a aba (a primeira importação demora no bun test).
+    expect(
+      await screen.findByText('Este motor ainda não abre a sala online.', {}, { timeout: 30_000 }),
+    ).toBeTruthy()
+    expect(screen.queryByRole('button', { name: 'Pôr o Multiplayer' }) === null).toBe(true)
+  })
+
+  it('o jogo do formato antigo não ganha o Multiplayer: a sala dele não compilaria', async () => {
+    const { stores, wrap } = setup()
+    withEngine(stores, [{ id: 'game-2d', version: '2.1.0', installedAt: 1 }], 2)
+    render(wrap(school(<ClassicDock />)))
+    fireEvent.click(screen.getByRole('tab', { name: 'Jogar com a turma' }))
     expect(
       await screen.findByText('Este motor ainda não abre a sala online.', {}, { timeout: 30_000 }),
     ).toBeTruthy()

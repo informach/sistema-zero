@@ -7,6 +7,7 @@
  * Multiplayer na escola (prancha "Aluno: aba Jogar com a turma"): no Estúdio da aula do tablet, a
  * mesma seção na variante da escola, sem convite; a sala aparece para os colegas da turma.
  */
+import { STUDIO_PROJECT_SUPPORTED_FORMAT_VERSION } from '@sistemazero/core/studio/project-format'
 import type { JSX } from 'react'
 import { Button } from '#ui'
 import { installExtension } from '../../../state/extensionsAdapter'
@@ -25,13 +26,15 @@ const t = simulatorCopy('pt-BR')
 /**
  * Na escola, o Estúdio da aula não tem a loja de extensões: a aba "Jogar com a turma" oferece pôr o
  * Multiplayer no jogo JavaScript cujo motor abre a sala online (o mesmo complemento que a criança
- * põe pela loja em casa). Outro motor, a frase de sempre.
+ * põe pela loja em casa). Outro motor, a frase de sempre. ⚠️ Só o documento do formato atual (3)
+ * compila as regras no servidor (`compileMultiplayerProject` lê o `StudioProjectDocument`): o jogo
+ * do formato antigo (2) não ganha o botão, porque a sala dele nunca abriria.
  */
 function SchoolInstall(): JSX.Element {
   const store = useProjectStoreApi()
   const author = useStudioExecution().editingAccess === 'author'
   const installable = useProjectStore((s) =>
-    s.project
+    s.project && s.project.formatVersion === STUDIO_PROJECT_SUPPORTED_FORMAT_VERSION
       ? labSupport({
           ...s.project,
           installedExtensions: [...(s.project.installedExtensions ?? []), { id: 'multiplayer' }],
