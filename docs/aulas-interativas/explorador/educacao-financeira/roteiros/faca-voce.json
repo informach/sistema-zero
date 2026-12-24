@@ -56,6 +56,132 @@
         "fim": 2,
         "tente": "Desligar o celular não desfaz o Pix. Olhe as fichas da conta.",
         "explanation": "O banco registra seis reais. O celular só ajudou a fazer o Pix."
+      },
+      {
+        "cena": 39,
+        "prompt": "Separe o escambo das trocas com dinheiro.",
+        "hints": [
+          "Procure o cartão em que ninguém usa dinheiro.",
+          "Pix também é dinheiro: ele muda de conta."
+        ],
+        "rever": "Debinha queria trocar a bola pelo livro, sem dinheiro. Isso é escambo. Toque num cartão e depois no grupo.",
+        "config": {
+          "leituras": [
+            "Escambo é trocar uma coisa por outra, sem dinheiro. Cartões. Bola por livro, Livro por 3 reais, Lanche no Pix. Grupos. Com dinheiro, Escambo.",
+            "Pix ou Escambo ou Troco."
+          ],
+          "figura": "ball",
+          "consulta": "Escambo é trocar uma coisa por outra, sem dinheiro.",
+          "painel": {
+            "tipo": "pares",
+            "itens": ["Bola por livro", "Livro por 3 reais", "Lanche no Pix"],
+            "destinos": ["Com dinheiro", "Escambo"],
+            "figuras": ["ball", "book", "phone"]
+          },
+          "respostas": ["Pix", "Escambo", "Troco"]
+        },
+        "inicio": [1, 0, 0],
+        "ajuste": "No escambo, uma coisa vai e outra coisa vem. Veja se aparece dinheiro.",
+        "depois": "Dedé troca duas maçãs por um suco. Que nome isso tem?",
+        "fim": 1,
+        "tente": "Foi maçã por suco. Alguém usou dinheiro?",
+        "explanation": "Trocar uma coisa por outra, sem dinheiro, é escambo. Com fichas, cédulas ou Pix, tem dinheiro na troca."
+      }
+    ]
+  },
+  {
+    "objetivo": "Junte moedas que valem o mesmo e monte um troco.",
+    "casos": [
+      {
+        "cena": 3,
+        "prompt": "Leve cada grupo de moedas para o valor dele.",
+        "hints": [
+          "Cem centavos valem 1 real. Conte de cinquenta em cinquenta.",
+          "Vinte e cinco, cinquenta, setenta e cinco, cem. Quatro moedas chegam a 1 real."
+        ],
+        "rever": "Duas moedas de 50 centavos valem 1 real, e quatro de 25 também. Toque num cartão e depois no grupo.",
+        "config": {
+          "leituras": [
+            "Cem centavos valem 1 real. O número diz quanto vale cada moeda. Cartões. Duas de 50 centavos, Quatro de 50 centavos, Quatro de 25 centavos. Grupos. Vale 1 real, Vale 2 reais.",
+            "10 reais ou 10 centavos ou 1 real."
+          ],
+          "figura": "coin",
+          "consulta": "Cem centavos valem 1 real. O número diz quanto vale cada moeda.",
+          "painel": {
+            "tipo": "pares",
+            "itens": ["Duas de 50 centavos", "Quatro de 50 centavos", "Quatro de 25 centavos"],
+            "destinos": ["Vale 1 real", "Vale 2 reais"]
+          },
+          "respostas": ["10 reais", "10 centavos", "1 real"]
+        },
+        "inicio": [0, 1, 0],
+        "ajuste": "Junte os centavos de cada grupo. Cada vez que chegar em cem, é 1 real.",
+        "depois": "Debinha juntou dez moedas de 10 centavos. Quanto ela tem?",
+        "fim": 2,
+        "tente": "São dez moedas, e cada uma vale 10 centavos. Quantos centavos são ao todo?",
+        "explanation": "Dez moedas de 10 centavos dão cem centavos, e cem centavos valem 1 real. Tem mais moedas, mas o valor é o mesmo de uma só."
+      },
+      {
+        "cena": 4,
+        "prompt": "Passe para o troco o que volta para Dedé.",
+        "hints": [
+          "Conte a partir do preço: sete, oito, nove, dez.",
+          "Some o valor das cédulas ou das moedas."
+        ],
+        "rever": "O padeiro contou a partir do preço até chegar ao dinheiro entregue. Toque numa ficha para mudar de lado.",
+        "config": {
+          "leituras": [
+            "O pão custa 6 reais. Dedé pagou com uma cédula de 10. Cada ficha vale 1 real. De um lado, Fica na padaria. Do outro, Troco.",
+            "Uma cédula de 5 reais ou Duas cédulas de 2 reais ou Duas moedas de 1 real."
+          ],
+          "figura": "bread",
+          "consulta": "O pão custa 6 reais. Dedé pagou com uma cédula de 10. Cada ficha vale 1 real.",
+          "painel": {
+            "tipo": "moedas",
+            "total": 10,
+            "lados": ["Fica na padaria", "Troco"]
+          },
+          "respostas": ["Uma cédula de 5 reais", "Duas cédulas de 2 reais", "Duas moedas de 1 real"]
+        },
+        "inicio": [4],
+        "ajuste": "Na padaria ficam seis, o preço do pão. O resto é o troco.",
+        "depois": "Qual destes vale o mesmo que o troco?",
+        "fim": 1,
+        "tente": "O troco é de 4 reais. Some cada opção e compare.",
+        "explanation": "Seis do pão com quatro do troco dão dez. Duas cédulas de 2 reais valem 4 reais, igual ao troco."
+      },
+      {
+        "cena": 40,
+        "prompt": "Leve cada valor para a etiqueta certa.",
+        "hints": [
+          "Antes da vírgula ficam os reais. Depois, os centavos.",
+          "Zero antes da vírgula quer dizer só centavos."
+        ],
+        "rever": "Na etiqueta, os reais ficam antes da vírgula e os centavos, depois. Toque num cartão e depois no grupo.",
+        "config": {
+          "leituras": [
+            "O R com o cifrão quer dizer reais. Cartões. 2 reais e 50 centavos, 50 centavos, 5 reais. Grupos. R$ 5,00, R$ 2,50, R$ 0,50.",
+            "Uma de 1 real e uma de 50 centavos ou Uma de 1 real e uma de 25 centavos ou Uma de 25 centavos."
+          ],
+          "figura": "tag",
+          "consulta": "O R com o cifrão quer dizer reais.",
+          "painel": {
+            "tipo": "pares",
+            "itens": ["2 reais e 50 centavos", "50 centavos", "5 reais"],
+            "destinos": ["R$ 5,00", "R$ 2,50", "R$ 0,50"]
+          },
+          "respostas": [
+            "Uma de 1 real e uma de 50 centavos",
+            "Uma de 1 real e uma de 25 centavos",
+            "Uma de 25 centavos"
+          ]
+        },
+        "inicio": [1, 2, 0],
+        "ajuste": "Leia primeiro o número antes da vírgula. Ele diz quantos reais são.",
+        "depois": "A etiqueta diz R$ 1,25. Que moedas pagam certinho?",
+        "fim": 1,
+        "tente": "Um real antes da vírgula e vinte e cinco centavos depois. Junte as moedas.",
+        "explanation": "R$ 1,25 é 1 real e 25 centavos. Uma moeda de 1 real e uma de 25 centavos pagam certinho."
       }
     ]
   },
@@ -63,7 +189,7 @@
     "objetivo": "Escolha segundo a necessidade e confira as entradas e saídas.",
     "casos": [
       {
-        "cena": 3,
+        "cena": 5,
         "prompt": "Está chovendo. Leve cada cartão para o seu grupo.",
         "hints": ["O que impede a roupa de molhar?", "Pense no que o time usa no treino."],
         "rever": "Na chuva, Debinha pensou no que protege agora e no que pode esperar. Toque num cartão e depois no grupo.",
@@ -77,19 +203,20 @@
           "painel": {
             "tipo": "pares",
             "itens": ["Bola nova", "Capa de chuva"],
-            "destinos": ["Protege da chuva", "Pode esperar"]
+            "destinos": ["Protege da chuva", "Pode esperar"],
+            "figuras": ["ball", "coat"]
           },
           "respostas": ["Uma bola", "Uma capa"]
         },
         "inicio": [1, 0],
         "ajuste": "A promoção muda o preço. Veja se muda o que protege Debinha.",
-        "depois": "Saiu o sol, e a bola do time furou. O que faz falta agora?",
+        "depois": "Saiu o sol. O time vai treinar, e a bola furou. O que faz falta agora?",
         "fim": 0,
         "tente": "A capa resolveu a chuva. O que mudou no treino?",
-        "explanation": "A bola podia esperar na chuva. No treino faz falta. A prioridade muda com a situação."
+        "explanation": "Na chuva, a bola podia esperar. No treino, ela faz falta. O que vem primeiro muda quando a situação muda."
       },
       {
-        "cena": 4,
+        "cena": 6,
         "prompt": "Passe o lanche e o suco para os gastos.",
         "hints": [
           "Uma compra de cada vez. Leia o preço de cada uma.",
@@ -116,6 +243,33 @@
         "fim": 1,
         "tente": "Os gastos já foram pagos. Compare o saldo com o preço do caderno.",
         "explanation": "Saíram cinco das oito fichas. Restaram três e o caderno custa quatro. Falta uma."
+      },
+      {
+        "cena": 41,
+        "prompt": "Dê o nome certo a cada coisa do passeio.",
+        "hints": ["O que entra é receita. O que sai é despesa.", "Saldo é o que fica na carteira."],
+        "rever": "Dedé anotou a receita, que é o que entra, e a despesa, que é o que sai. Toque num cartão e depois no grupo.",
+        "config": {
+          "leituras": [
+            "Receita é o que entra. Despesa é o que sai. Saldo é o que fica. Cartões. Fichas da avó, Lanche do passeio, O que ficou na carteira. Grupos. Saldo, Receita, Despesa.",
+            "Um desejo ou Uma necessidade."
+          ],
+          "figura": "paper",
+          "consulta": "Receita é o que entra. Despesa é o que sai. Saldo é o que fica.",
+          "painel": {
+            "tipo": "pares",
+            "itens": ["Fichas da avó", "Lanche do passeio", "O que ficou na carteira"],
+            "destinos": ["Saldo", "Receita", "Despesa"],
+            "figuras": ["coin", "bread", "wallet"]
+          },
+          "respostas": ["Um desejo", "Uma necessidade"]
+        },
+        "inicio": [1, 2, 0],
+        "ajuste": "Pergunte de cada cartão: entrou, saiu ou ficou?",
+        "depois": "Dedé já tem uma mochila boa e quer outra, com luzinha. Isso é…",
+        "fim": 0,
+        "tente": "A mochila dele ainda serve. A nova faz falta agora ou pode esperar?",
+        "explanation": "A mochila nova é um desejo: dá para querer e esperar. Necessidade é o que faz falta agora."
       }
     ]
   },
@@ -123,7 +277,7 @@
     "objetivo": "Compare preços com entrega e acompanhe o prazo de uma meta.",
     "casos": [
       {
-        "cena": 5,
+        "cena": 7,
         "prompt": "Abra as colunas e compare os totais.",
         "hints": [
           "Avance até aparecer o total em reais.",
@@ -159,7 +313,7 @@
         "explanation": "Com entrega, B custava dois reais a menos. Com frete grátis nas duas, A custa quatro reais a menos."
       },
       {
-        "cena": 6,
+        "cena": 8,
         "prompt": "Avance semana a semana até a meta.",
         "hints": [
           "Procure dois números iguais na mesma coluna.",
@@ -200,7 +354,7 @@
     "objetivo": "Mostre a metade de um grupo e diferencie o desconto do preço pago.",
     "casos": [
       {
-        "cena": 7,
+        "cena": 9,
         "prompt": "Divida as fichas em duas partes iguais.",
         "hints": [
           "Uma para a azul, uma para a verde, e de novo.",
@@ -229,7 +383,7 @@
         "explanation": "Agora são cinco em cada lado. A metade de oito é quatro, e a metade de dez é cinco. O todo mudou, e a metade mudou junto."
       },
       {
-        "cena": 8,
+        "cena": 10,
         "prompt": "Passe para o desconto só o que a loja tirou.",
         "hints": [
           "Compare o preço a pagar com o preço da oferta.",
@@ -260,10 +414,73 @@
     ]
   },
   {
-    "objetivo": "Compare uma soma que se repete com outra que usa o saldo atualizado.",
+    "objetivo": "Ligue cada parte ao sinal de por cento e calcule um desconto.",
     "casos": [
       {
-        "cena": 9,
+        "cena": 11,
+        "prompt": "Leve cada parte do painel para o número dela.",
+        "hints": [
+          "O painel tem cem quadradinhos. Quantos cabem em cada parte?",
+          "Junte os cinquenta com os vinte e cinco."
+        ],
+        "rever": "No painel da escola, a turma pintou o inteiro, a metade e uma de quatro partes. Toque num cartão e depois no grupo.",
+        "config": {
+          "leituras": [
+            "O painel tem 100 quadradinhos. Por cento quer dizer: de cada cem. Cartões. Uma de quatro partes, O painel inteiro, A metade. Grupos. 25%, 50%, 100%.",
+            "25% ou 75% ou 100%."
+          ],
+          "figura": "flag",
+          "consulta": "O painel tem 100 quadradinhos. Por cento quer dizer: de cada cem.",
+          "painel": {
+            "tipo": "pares",
+            "itens": ["Uma de quatro partes", "O painel inteiro", "A metade"],
+            "destinos": ["25%", "50%", "100%"]
+          },
+          "respostas": ["25%", "75%", "100%"]
+        },
+        "inicio": [0, 2, 1],
+        "ajuste": "O inteiro tem cem quadradinhos. A metade tem cinquenta. Confira os cartões.",
+        "depois": "A turma pintou 50% e depois mais 25%. Quanto está pintado?",
+        "fim": 1,
+        "tente": "São cinquenta quadradinhos e mais vinte e cinco.",
+        "explanation": "Cinquenta com vinte e cinco dão setenta e cinco quadradinhos de cem: 75%. Ainda faltam 25% para o painel inteiro."
+      },
+      {
+        "cena": 12,
+        "prompt": "Passe para o desconto só os 10% do preço.",
+        "hints": [
+          "Divida os 10 reais em dez partes iguais.",
+          "Divida os 20 reais em dez partes iguais."
+        ],
+        "rever": "O preço virou dez partes iguais, e dez por cento foi uma delas. Toque numa ficha para mudar de lado.",
+        "config": {
+          "leituras": [
+            "O jogo custa 10 reais e tem 10% de desconto. Cada ficha vale 1 real. De um lado, Preço a pagar. Do outro, Desconto.",
+            "1 real ou 2 reais ou 10 reais."
+          ],
+          "figura": "tag",
+          "consulta": "O jogo custa 10 reais e tem 10% de desconto. Cada ficha vale 1 real.",
+          "painel": {
+            "tipo": "moedas",
+            "total": 10,
+            "lados": ["Preço a pagar", "Desconto"]
+          },
+          "respostas": ["1 real", "2 reais", "10 reais"]
+        },
+        "inicio": [1],
+        "ajuste": "Dez por cento é uma de dez partes iguais, e não dez reais.",
+        "depois": "Outro jogo custa 20 reais, com 10% de desconto. Quanto sai do preço?",
+        "fim": 1,
+        "tente": "O preço mudou. Reparta os 20 reais em dez partes iguais.",
+        "explanation": "Vinte reais em dez partes iguais dão 2 reais em cada uma. O por cento é o mesmo, mas a parte depende do preço."
+      }
+    ]
+  },
+  {
+    "objetivo": "Compare o juro simples com os juros compostos.",
+    "casos": [
+      {
+        "cena": 13,
         "prompt": "Avance as rodadas e conte só o juro.",
         "hints": [
           "Compare o valor a devolver com as dez iniciais.",
@@ -272,11 +489,11 @@
         "rever": "As dez do começo ficaram paradas, e as fichas de juro chegaram ao lado. Avance uma coluna por vez.",
         "config": {
           "leituras": [
-            "Empréstimo de 10 fichas. O juro é de 1 ficha por rodada. Quanto foi acrescentado em duas rodadas? 12 fichas ou 2 fichas ou 1 ficha.",
+            "Empréstimo de 10 fichas. A taxa é de 10% por rodada: 1 ficha de juro. Quanto foi acrescentado em duas rodadas? 12 fichas ou 2 fichas ou 1 ficha.",
             "12 ou 14 ou 13."
           ],
           "figura": "calendar",
-          "consulta": "Empréstimo de 10 fichas. O juro é de 1 ficha por rodada.",
+          "consulta": "Empréstimo de 10 fichas. A taxa é de 10% por rodada: 1 ficha de juro.",
           "painel": {
             "tipo": "quadro",
             "colunas": ["Início", "1ª", "2ª"],
@@ -284,7 +501,7 @@
             "pergunta": "Quanto foi acrescentado em duas rodadas?",
             "opcoes": ["12 fichas", "2 fichas", "1 ficha"],
             "narracao": [
-              "Empréstimo de 10 fichas. O juro é de 1 ficha por rodada. Início. Empréstimo, 10. A devolver, 10.",
+              "Empréstimo de 10 fichas. A taxa é de 10% por rodada: 1 ficha de juro. Início. Empréstimo, 10. A devolver, 10.",
               "1ª. Empréstimo, 10. A devolver, 11.",
               "2ª. Empréstimo, 10. A devolver, 12. Quanto foi acrescentado em duas rodadas? 12 fichas ou 2 fichas ou 1 ficha."
             ]
@@ -295,52 +512,52 @@
         "ajuste": "Separe as dez do começo das fichas que chegaram depois.",
         "depois": "Se passar mais uma rodada com a mesma regra, quanto Dedé devolve?",
         "fim": 2,
-        "tente": "A regra não muda. Olhe quanto entrou em cada rodada.",
-        "explanation": "Dez mais três dá treze. A cada rodada entra mais uma ficha de juro, e as dez do começo não mudam."
+        "tente": "A taxa não muda. Olhe quanto entrou em cada rodada.",
+        "explanation": "Dez mais três dá treze. A cada rodada entra mais uma ficha, porque a taxa olha só para as dez do começo. Esse é o juro simples."
       },
       {
-        "cena": 10,
+        "cena": 14,
         "prompt": "Avance as rodadas e compare as duas linhas.",
         "hints": [
           "Compare os dois números de cada coluna.",
-          "Na linha que dobra, veja quanto já tem agora."
+          "Na linha dos compostos, veja quanto já tem agora."
         ],
         "rever": "Na bola de neve, o que entra depende do que já se juntou. Avance uma coluna por vez.",
         "config": {
           "leituras": [
-            "Um grupo soma 2 por rodada. O outro dobra o que já tem. É uma brincadeira. Em qual rodada os totais ficaram diferentes? Na 1ª ou Na 2ª.",
+            "No juro simples entra sempre igual: aqui, 2 por rodada. Nos juros compostos, o que já entrou também conta: aqui, o grupo dobra. Em qual rodada os totais ficaram diferentes? Na 1ª ou Na 2ª.",
             "Mais 2 ou Mais 4 ou Mais 8."
           ],
           "figura": "plant",
-          "consulta": "Um grupo soma 2 por rodada. O outro dobra o que já tem. É uma brincadeira.",
+          "consulta": "No juro simples entra sempre igual: aqui, 2 por rodada. Nos juros compostos, o que já entrou também conta: aqui, o grupo dobra.",
           "painel": {
             "tipo": "quadro",
             "colunas": ["Início", "1ª", "2ª"],
-            "linhas": [["Soma 2", "2", "4", "6"], ["Dobra", "2", "4", "8"]],
+            "linhas": [["Simples", "2", "4", "6"], ["Compostos", "2", "4", "8"]],
             "pergunta": "Em qual rodada os totais ficaram diferentes?",
             "opcoes": ["Na 1ª", "Na 2ª"],
             "narracao": [
-              "Um grupo soma 2 por rodada. O outro dobra o que já tem. É uma brincadeira. Início. Soma 2, 2. Dobra, 2.",
-              "1ª. Soma 2, 4. Dobra, 4.",
-              "2ª. Soma 2, 6. Dobra, 8. Em qual rodada os totais ficaram diferentes? Na 1ª ou Na 2ª."
+              "No juro simples entra sempre igual: aqui, 2 por rodada. Nos juros compostos, o que já entrou também conta: aqui, o grupo dobra. Início. Simples, 2. Compostos, 2.",
+              "1ª. Simples, 4. Compostos, 4.",
+              "2ª. Simples, 6. Compostos, 8. Em qual rodada os totais ficaram diferentes? Na 1ª ou Na 2ª."
             ]
           },
           "respostas": ["Mais 2", "Mais 4", "Mais 8"]
         },
         "inicio": [1],
         "ajuste": "Olhe coluna por coluna. Em qual os números deixam de ser iguais?",
-        "depois": "Na próxima rodada, quanto entra na linha que dobra?",
+        "depois": "Na próxima rodada, quanto entra na linha dos juros compostos?",
         "fim": 2,
-        "tente": "Na linha que dobra, use o último total como ponto de partida.",
-        "explanation": "Oito mais oito dá dezesseis. Na bola de neve, o que entra depende do que já se juntou. Dobrar foi só a regra deste jogo."
+        "tente": "Na linha dos compostos, use o último total como ponto de partida.",
+        "explanation": "Oito mais oito dá dezesseis. Nos juros compostos, o que entra depende do que já se juntou, como na bola de neve. Dobrar foi só a regra deste jogo."
       }
     ]
   },
   {
-    "objetivo": "Junte parcelas e veja o que a mesma quantia consegue comprar.",
+    "objetivo": "Junte parcelas e veja o que acontece com o poder de compra.",
     "casos": [
       {
-        "cena": 11,
+        "cena": 15,
         "prompt": "Avance parcela por parcela.",
         "hints": ["A primeira linha acumula os pagamentos.", "Compare os dois números finais."],
         "rever": "Debinha juntou as parcelas no calendário, semana a semana. Avance uma coluna por vez.",
@@ -373,14 +590,14 @@
         "explanation": "Três parcelas de três dão nove. São três fichas a mais do que pagando hoje."
       },
       {
-        "cena": 12,
+        "cena": 16,
         "prompt": "Avance para hoje e compare as maçãs.",
         "hints": ["Leia a linha de baixo.", "Pense nos outros preços da feira."],
         "rever": "Com as mesmas dez fichas, Dedé separou um grupo de fichas para cada maçã. Avance uma coluna por vez.",
         "config": {
           "leituras": [
             "Dedé tem 10 fichas nos dois dias. São as mesmas maçãs. Quando as dez fichas compravam mais maçãs? Antes ou Hoje.",
-            "Sim ou É preciso ver mais preços."
+            "Sim, basta a maçã ou É preciso ver mais preços."
           ],
           "figura": "apple",
           "consulta": "Dedé tem 10 fichas nos dois dias. São as mesmas maçãs.",
@@ -395,58 +612,155 @@
               "Hoje. Cada maçã, 5. Pode levar, 2. Quando as dez fichas compravam mais maçãs? Antes ou Hoje."
             ]
           },
-          "respostas": ["Sim", "É preciso ver mais preços"]
+          "respostas": ["Sim, basta a maçã", "É preciso ver mais preços"]
         },
         "inicio": [0],
         "ajuste": "Leia a linha Pode levar nos dois dias.",
-        "depois": "Só a maçã mostra que tudo na Vila ficou mais caro?",
+        "depois": "O preço da maçã subiu. Isso já mostra que tem inflação na Vila?",
         "fim": 1,
         "tente": "A maçã mostra o que aconteceu com uma fruta. E os outros preços?",
-        "explanation": "As mesmas dez fichas compravam cinco maçãs, e hoje compram duas. Uma fruta só não conta a feira inteira. Para falar de inflação, a gente olha muitos preços."
+        "explanation": "As mesmas dez fichas compravam cinco maçãs, e hoje compram duas: elas perderam poder de compra. Para falar de inflação, a gente olha muitos preços, e não uma fruta só."
+      },
+      {
+        "cena": 42,
+        "prompt": "Ligue cada pagamento ao nome dele.",
+        "hints": ["À vista é pagar tudo de uma vez.", "A fatura é a conta do cartão."],
+        "rever": "À vista é tudo de uma vez. Em parcelas é um pouco por vez. No cartão, a conta chega depois. Toque num cartão e depois no grupo.",
+        "config": {
+          "leituras": [
+            "A mesma compra pode ser paga de três jeitos. Cartões. Paga na fatura, Tudo hoje, de uma vez, Um pouco por mês. Grupos. À vista, Em parcelas, No cartão de crédito.",
+            "Nunca, o cartão paga ou Quando chega a fatura ou Só quando o livro acaba."
+          ],
+          "figura": "card",
+          "consulta": "A mesma compra pode ser paga de três jeitos.",
+          "painel": {
+            "tipo": "pares",
+            "itens": ["Paga na fatura", "Tudo hoje, de uma vez", "Um pouco por mês"],
+            "destinos": ["À vista", "Em parcelas", "No cartão de crédito"],
+            "figuras": ["card", "coin", "calendar"]
+          },
+          "respostas": ["Nunca, o cartão paga", "Quando chega a fatura", "Só quando o livro acaba"]
+        },
+        "inicio": [2, 0, 1],
+        "ajuste": "Olhe quando o dinheiro sai: hoje, aos poucos ou quando chega a conta.",
+        "depois": "A avó comprou um livro no cartão de crédito. Quando ela paga?",
+        "fim": 1,
+        "tente": "A loja já recebeu. O que chega depois para a família?",
+        "explanation": "A loja recebe, e a família paga quando chega a fatura. O cartão não é dinheiro a mais."
       }
     ]
   },
   {
-    "objetivo": "Descubra o que mudou numa notícia e o que foi feito hoje.",
+    "objetivo": "Descubra o que a cesta de preços mostra e o que muda quando a Selic muda.",
     "casos": [
       {
-        "cena": 13,
-        "prompt": "Avance de ontem para hoje e veja o que mudou.",
+        "cena": 17,
+        "prompt": "Avance do mês passado para este mês.",
         "hints": [
-          "Olhe uma linha de cada vez. O número ficou igual?",
-          "Cada loja escolhe o preço do que ela vende."
+          "Um preço sozinho pode ficar parado. Olhe a outra linha.",
+          "Qual deles olha muitos preços juntos?"
         ],
-        "rever": "No jornal da Vila, a notícia falava do sorvete. Depois, olhamos o pão. Avance uma coluna por vez.",
+        "rever": "Um preço sozinho não mostra a inflação. A cesta junta muitos preços. Avance uma coluna por vez.",
         "config": {
           "leituras": [
-            "O jornal conta: o sorvete ficou mais caro. O que subiu? Só o pão ou Só o sorvete ou Os dois.",
-            "A sorveteria ou A padaria."
+            "A cesta da brincadeira junta muitos preços: comida, roupa, ônibus e remédio. Qual linha mostra a inflação? Pão ou Cesta inteira.",
+            "Só o preço do sorvete ou Um preço de cada loja ou O IPCA."
           ],
-          "figura": "candy",
-          "consulta": "O jornal conta: o sorvete ficou mais caro.",
+          "figura": "basket",
+          "consulta": "A cesta da brincadeira junta muitos preços: comida, roupa, ônibus e remédio.",
           "painel": {
             "tipo": "quadro",
-            "colunas": ["Ontem", "Hoje"],
-            "linhas": [["Sorvete", "2 reais", "3 reais"], ["Pão", "2 reais", "2 reais"]],
-            "pergunta": "O que subiu?",
-            "opcoes": ["Só o pão", "Só o sorvete", "Os dois"],
+            "colunas": ["Mês passado", "Este mês"],
+            "linhas": [["Pão", "2 reais", "2 reais"], ["Cesta inteira", "100 reais", "105 reais"]],
+            "pergunta": "Qual linha mostra a inflação?",
+            "opcoes": ["Pão", "Cesta inteira"],
             "narracao": [
-              "O jornal conta: o sorvete ficou mais caro. Ontem. Sorvete, 2 reais. Pão, 2 reais.",
-              "Hoje. Sorvete, 3 reais. Pão, 2 reais. O que subiu? Só o pão ou Só o sorvete ou Os dois."
+              "A cesta da brincadeira junta muitos preços: comida, roupa, ônibus e remédio. Mês passado. Pão, 2 reais. Cesta inteira, 100 reais.",
+              "Este mês. Pão, 2 reais. Cesta inteira, 105 reais. Qual linha mostra a inflação? Pão ou Cesta inteira."
             ]
           },
-          "respostas": ["A sorveteria", "A padaria"]
+          "respostas": ["Só o preço do sorvete", "Um preço de cada loja", "O IPCA"]
         },
         "inicio": [1],
-        "ajuste": "Compare ontem e hoje em cada linha.",
-        "depois": "Quem decidiu o preço novo do sorvete?",
-        "fim": 0,
-        "tente": "A padaria escolhe o preço do pão. E o do sorvete?",
-        "explanation": "O sorvete passou de dois para três reais, e quem decidiu foi a sorveteria. A padaria deixou o pão como estava."
+        "ajuste": "O pão é um preço só. Procure a linha que junta muitos preços.",
+        "depois": "No Brasil, que número acompanha uma cesta de muitos preços?",
+        "fim": 2,
+        "tente": "A inflação aparece quando a gente olha muitos preços juntos. Que sigla faz isso?",
+        "explanation": "O pão ficou igual, mas a cesta passou de cem para cento e cinco reais. O IPCA é o número que acompanha uma cesta de muitos preços no Brasil."
       },
       {
-        "cena": 14,
-        "prompt": "Separe o que foi feito hoje do que já existia.",
+        "cena": 18,
+        "prompt": "Avance a notícia e veja o que a reunião mudou.",
+        "hints": [
+          "Olhe uma linha de cada vez. O número ficou igual?",
+          "Se o juro fica maior, quem pede emprestado paga mais ou menos?"
+        ],
+        "rever": "A Selic marca o ritmo dos juros, como um maestro. Avance uma coluna por vez.",
+        "config": {
+          "leituras": [
+            "Notícia de brincadeira: o Copom se reuniu, e a meta da Selic subiu. O que a reunião mudou? A Selic ou O preço do pão.",
+            "Mais caro ou Mais barato ou De graça."
+          ],
+          "figura": "treasury",
+          "consulta": "Notícia de brincadeira: o Copom se reuniu, e a meta da Selic subiu.",
+          "painel": {
+            "tipo": "quadro",
+            "colunas": ["Antes", "Depois"],
+            "linhas": [["Selic", "10%", "12%"], ["Pão", "2 reais", "2 reais"]],
+            "pergunta": "O que a reunião mudou?",
+            "opcoes": ["A Selic", "O preço do pão"],
+            "narracao": [
+              "Notícia de brincadeira: o Copom se reuniu, e a meta da Selic subiu. Antes. Selic, 10%. Pão, 2 reais.",
+              "Depois. Selic, 12%. Pão, 2 reais. O que a reunião mudou? A Selic ou O preço do pão."
+            ]
+          },
+          "respostas": ["Mais caro", "Mais barato", "De graça"]
+        },
+        "inicio": [0],
+        "ajuste": "Compare antes e depois em cada linha. Só uma delas mudou.",
+        "depois": "A meta da Selic subiu. Pegar dinheiro emprestado costuma ficar como?",
+        "fim": 0,
+        "tente": "A Selic é a referência dos juros. Se ela sobe, para onde costumam ir os juros do empréstimo?",
+        "explanation": "Quando a Selic sobe, os juros dos empréstimos costumam subir também. Quem decide a meta é o Copom, do Banco Central. O preço do pão quem escolhe é a padaria."
+      },
+      {
+        "cena": 43,
+        "prompt": "Ligue cada nome ao que ele conta.",
+        "hints": [
+          "O IPCA é o número da cesta.",
+          "Quem se reúne para decidir é um grupo de pessoas."
+        ],
+        "rever": "O IPCA mostra os preços, a Selic é a taxa, e o Copom decide a meta dela. Toque num cartão e depois no grupo.",
+        "config": {
+          "leituras": [
+            "Três nomes do jornal: um dos preços, um da taxa e um do grupo. Cartões. Copom, IPCA, Selic. Grupos. Cesta de preços, Taxa básica de juros, Grupo que decide.",
+            "Mais barato ou Mais caro ou De graça."
+          ],
+          "figura": "paper",
+          "consulta": "Três nomes do jornal: um dos preços, um da taxa e um do grupo.",
+          "painel": {
+            "tipo": "pares",
+            "itens": ["Copom", "IPCA", "Selic"],
+            "destinos": ["Cesta de preços", "Taxa básica de juros", "Grupo que decide"],
+            "figuras": ["people", "basket", "dial"]
+          },
+          "respostas": ["Mais barato", "Mais caro", "De graça"]
+        },
+        "inicio": [2, 0, 1],
+        "ajuste": "Um deles é gente reunida, outro é uma cesta e outro é uma taxa.",
+        "depois": "A meta da Selic desceu. Pegar dinheiro emprestado costuma ficar…",
+        "fim": 0,
+        "tente": "Quando a Selic desce, os outros juros costumam ir para o mesmo lado.",
+        "explanation": "Com a Selic mais baixa, o empréstimo costuma ficar mais barato. De graça ele não fica: ainda tem juro."
+      }
+    ]
+  },
+  {
+    "objetivo": "Separe o que entra no PIB e ligue cada notícia ao número dela.",
+    "casos": [
+      {
+        "cena": 19,
+        "prompt": "Separe o que entra no PIB de hoje.",
         "hints": [
           "Pergunte de cada cartão: isso foi feito hoje?",
           "Pense em duas casas da Vila. Elas ganharam a mesma quantia?"
@@ -454,32 +768,63 @@
         "rever": "Na Vila, Debinha e Dedé viram o que foi feito hoje e o que já existia ontem. Toque num cartão e depois no grupo.",
         "config": {
           "leituras": [
-            "A Vila trabalhou hoje. Algumas coisas são novas. Outras já existiam. Cartões. Pão quentinho, Bola usada, Conserto da bicicleta. Grupos. Feito hoje, Já existia.",
-            "Sim, todas ganharam igual ou Não, esse quadro não mostra."
+            "O PIB soma o que foi feito num tempo, coisas e serviços. A Vila trabalhou hoje. Cartões. Pão quentinho, Bola usada, Conserto da bicicleta. Grupos. Entra no PIB de hoje, Já existia.",
+            "Sim, todas ganharam igual ou Não, o PIB não mostra isso."
           ],
           "figura": "village",
-          "consulta": "A Vila trabalhou hoje. Algumas coisas são novas. Outras já existiam.",
+          "consulta": "O PIB soma o que foi feito num tempo, coisas e serviços. A Vila trabalhou hoje.",
           "painel": {
             "tipo": "pares",
             "itens": ["Pão quentinho", "Bola usada", "Conserto da bicicleta"],
-            "destinos": ["Feito hoje", "Já existia"]
+            "destinos": ["Entra no PIB de hoje", "Já existia"],
+            "figuras": ["bread", "ball", "bike"]
           },
-          "respostas": ["Sim, todas ganharam igual", "Não, esse quadro não mostra"]
+          "respostas": ["Sim, todas ganharam igual", "Não, o PIB não mostra isso"]
         },
         "inicio": [0, 1, 0],
         "ajuste": "Um dos cartões fala de algo que já estava pronto antes. Procure qual.",
-        "depois": "A Vila fez muita coisa hoje. Dá para saber quanto cada família ganhou?",
+        "depois": "O PIB da Vila cresceu. Dá para saber quanto cada família ganhou?",
         "fim": 1,
-        "tente": "O quadro mostra o que foi feito. Ele mostra o dinheiro de cada casa?",
-        "explanation": "O pão e o conserto são trabalho de hoje, e a bola já existia. O quadro conta o que a Vila fez, mas não conta quanto cada família ganhou."
+        "tente": "O PIB conta o que foi feito. Ele mostra o dinheiro de cada casa?",
+        "explanation": "O pão e o conserto foram feitos hoje, e a bola já existia. O PIB conta o que foi produzido, mas não conta quanto cada família ganhou."
+      },
+      {
+        "cena": 20,
+        "prompt": "Leve cada notícia para o número dela.",
+        "hints": [
+          "Preços, juros ou produção? Decida isso antes da sigla.",
+          "O PIB fala de produção. A cesta fala de preços."
+        ],
+        "rever": "A cesta ficou com o IPCA, o maestro com a Selic e a padaria trabalhando com o PIB. Toque num cartão e depois no grupo.",
+        "config": {
+          "leituras": [
+            "IPCA acompanha preços. Selic é a taxa de referência dos juros. PIB conta a produção. Cartões. Os juros subiram, A Vila produziu mais, A cesta ficou mais cara. Grupos. IPCA, Selic, PIB.",
+            "Não, são contas diferentes ou Sim, sempre."
+          ],
+          "figura": "paper",
+          "consulta": "IPCA acompanha preços. Selic é a taxa de referência dos juros. PIB conta a produção.",
+          "painel": {
+            "tipo": "pares",
+            "itens": ["Os juros subiram", "A Vila produziu mais", "A cesta ficou mais cara"],
+            "destinos": ["IPCA", "Selic", "PIB"],
+            "figuras": ["dial", "factory", "basket"]
+          },
+          "respostas": ["Não, são contas diferentes", "Sim, sempre"]
+        },
+        "inicio": [1, 2, 0],
+        "ajuste": "Procure a palavra que decide: juros, produziu ou cesta.",
+        "depois": "O PIB cresceu. Isso quer dizer que a cesta ficou mais barata?",
+        "fim": 0,
+        "tente": "Um número conta produção. O outro conta preços. Um responde pelo outro?",
+        "explanation": "Cada número responde a uma pergunta. O PIB fala do que foi produzido, e quem acompanha a cesta de preços é o IPCA."
       }
     ]
   },
   {
-    "objetivo": "Leia um extrato e verifique se o dinheiro estará disponível a tempo.",
+    "objetivo": "Veja o que entrou no cofrinho e se o dinheiro estará livre a tempo.",
     "casos": [
       {
-        "cena": 15,
+        "cena": 21,
         "prompt": "Passe para o depósito só as fichas que Debinha trouxe.",
         "hints": ["As três de antes já estavam no cofrinho.", "Quem trouxe a ficha nova?"],
         "rever": "Debinha abriu o cofrinho, colocou fichas e fechou de novo. Toque numa ficha para mudar de lado.",
@@ -501,24 +846,24 @@
         "ajuste": "Cinco é o total. Mostre o que foi acrescentado às três de antes.",
         "depois": "Se amanhã Debinha juntar mais uma ficha, de onde vem o aumento?",
         "fim": 0,
-        "tente": "O extrato mostra o que Debinha colocou. A caixa não criou fichas.",
-        "explanation": "A ficha que Debinha traz é um depósito. Um rendimento apareceria em outro registro."
+        "tente": "Debinha colocou fichas dela. O cofrinho não cria fichas.",
+        "explanation": "A ficha que Debinha traz é um depósito. O rendimento apareceria numa linha separada, só dele."
       },
       {
-        "cena": 16,
+        "cena": 22,
         "prompt": "Avance os dias e ache a caixa que abre amanhã.",
         "hints": [
-          "Volte à coluna de amanhã e veja qual abre.",
+          "Compare as duas linhas: qual abre antes?",
           "Leia as duas linhas da última coluna."
         ],
         "rever": "Dedé guardou fichas em duas caixas: uma abre a qualquer hora, a outra tem cadeado. Avance uma coluna por vez.",
         "config": {
           "leituras": [
-            "Dedé precisa das fichas amanhã. As caixas mostram quando ele pode retirar. Qual caixa atende ao prazo de amanhã? Caixa B ou Caixa A.",
+            "Liquidez é poder usar o dinheiro logo. Dedé precisa das fichas amanhã. Qual caixa tem mais liquidez? Caixa B ou Caixa A.",
             "Só A ou Só B ou As duas."
           ],
           "figura": "chest",
-          "consulta": "Dedé precisa das fichas amanhã. As caixas mostram quando ele pode retirar.",
+          "consulta": "Liquidez é poder usar o dinheiro logo. Dedé precisa das fichas amanhã.",
           "painel": {
             "tipo": "quadro",
             "colunas": ["Hoje", "Amanhã", "Dia 5"],
@@ -526,30 +871,60 @@
               ["Caixa A", "Abre", "Abre", "Abre"],
               ["Caixa B", "Fechada", "Fechada", "Abre"]
             ],
-            "pergunta": "Qual caixa atende ao prazo de amanhã?",
+            "pergunta": "Qual caixa tem mais liquidez?",
             "opcoes": ["Caixa B", "Caixa A"],
             "narracao": [
-              "Dedé precisa das fichas amanhã. As caixas mostram quando ele pode retirar. Hoje. Caixa A, Abre. Caixa B, Fechada.",
+              "Liquidez é poder usar o dinheiro logo. Dedé precisa das fichas amanhã. Hoje. Caixa A, Abre. Caixa B, Fechada.",
               "Amanhã. Caixa A, Abre. Caixa B, Fechada.",
-              "Dia 5. Caixa A, Abre. Caixa B, Abre. Qual caixa atende ao prazo de amanhã? Caixa B ou Caixa A."
+              "Dia 5. Caixa A, Abre. Caixa B, Abre. Qual caixa tem mais liquidez? Caixa B ou Caixa A."
             ]
           },
           "respostas": ["Só A", "Só B", "As duas"]
         },
         "inicio": [1],
-        "ajuste": "Leia a coluna Amanhã nas duas linhas.",
+        "ajuste": "Veja qual caixa já abre hoje e amanhã.",
         "depois": "Se Dedé puder esperar até o dia 5, quais servem?",
         "fim": 2,
         "tente": "Confira cada caixa no dia 5.",
-        "explanation": "Amanhã, só a caixa A abre. No dia cinco, as duas servem. Antes de guardar, pense no dia em que vai usar."
+        "explanation": "A caixa A tem mais liquidez, porque abre logo. No dia cinco, as duas servem. Antes de guardar, pense no dia em que vai usar."
+      },
+      {
+        "cena": 44,
+        "prompt": "Separe as surpresas do plano que já tem dia.",
+        "hints": [
+          "Surpresa é o que ninguém marcou no calendário.",
+          "O passeio já tem dia marcado?"
+        ],
+        "rever": "A reserva de emergência é para surpresas, e fica numa caixa que abre logo. Toque num cartão e depois no grupo.",
+        "config": {
+          "leituras": [
+            "Reserva de emergência é o dinheiro guardado para as surpresas. Cartões. Conserto da bicicleta, Passeio já marcado, Conserto do telhado. Grupos. Plano com dia marcado, Reserva de emergência.",
+            "Na que só abre em 10 anos ou Na que abre logo."
+          ],
+          "figura": "wallet",
+          "consulta": "Reserva de emergência é o dinheiro guardado para as surpresas.",
+          "painel": {
+            "tipo": "pares",
+            "itens": ["Conserto da bicicleta", "Passeio já marcado", "Conserto do telhado"],
+            "destinos": ["Plano com dia marcado", "Reserva de emergência"],
+            "figuras": ["bike", "calendar", "house"]
+          },
+          "respostas": ["Na que só abre em 10 anos", "Na que abre logo"]
+        },
+        "inicio": [1, 0, 1],
+        "ajuste": "Pergunte de cada cartão: dava para saber o dia antes?",
+        "depois": "Em qual caixa a reserva de emergência precisa ficar?",
+        "fim": 1,
+        "tente": "A surpresa pode chegar amanhã. Que caixa ajuda?",
+        "explanation": "A surpresa não avisa o dia. Por isso, a reserva fica onde dá para usar logo: precisa de liquidez."
       }
     ]
   },
   {
-    "objetivo": "Veja o que já está decidido, o que pode mudar e o que cada número conta.",
+    "objetivo": "Veja o que já está decidido e dê nome a cada combinado de renda fixa.",
     "casos": [
       {
-        "cena": 17,
+        "cena": 23,
         "prompt": "Leve cada bilhete para o grupo dele.",
         "hints": [
           "Ache primeiro o bilhete que junta duas coisas.",
@@ -575,49 +950,111 @@
         "depois": "O bilhete está escrito. Quem prometeu sempre consegue cumprir?",
         "fim": 1,
         "tente": "O bilhete diz o que foi combinado. E se o time perder as fichas?",
-        "explanation": "O combinado mostra a regra. Mesmo assim, quem prometeu pode não conseguir pagar. Por isso, vale conhecer quem prometeu."
+        "explanation": "O combinado mostra a regra. Mesmo assim, quem prometeu pode não conseguir pagar. Essa chance de dar errado se chama risco."
       },
       {
-        "cena": 18,
-        "prompt": "Separe os cartões em preços e empréstimo.",
+        "cena": 24,
+        "prompt": "Dê o nome certo a cada combinado.",
         "hints": [
-          "Pergunte de cada cartão: isso é o preço de uma coisa?",
-          "A cesta de compras fala de preços."
+          "Pré é antes. Pós é depois. Híbrida mistura os dois.",
+          "Qual combinado segue a Selic, como um ponteiro?"
         ],
-        "rever": "Uns números contam preços, como uma cesta de compras. Outros contam um empréstimo, como uma seta que vai e volta. Toque num cartão e depois no grupo.",
+        "rever": "O cadeado é da prefixada, o ponteiro é da pós-fixada e os dois juntos são da híbrida. Toque num cartão e depois no grupo.",
         "config": {
           "leituras": [
-            "Preço é quanto uma coisa custa. Empréstimo é o que se pega e se devolve. Cartões. Ficha a mais na volta, Quanto custa o pão, Quanto custa o ônibus, Quanto falta devolver. Grupos. Preços, Empréstimo.",
-            "Nos preços ou No empréstimo."
+            "Prefixada: já decidido. Pós-fixada: segue outro número. Híbrida: os dois. Cartões. Segue a Selic, 10% ao ano, já decidido, IPCA e mais 5% ao ano. Grupos. Prefixada, Pós-fixada, Híbrida.",
+            "A prefixada ou A pós-fixada ou Nenhuma delas."
           ],
-          "figura": "basket",
-          "consulta": "Preço é quanto uma coisa custa. Empréstimo é o que se pega e se devolve.",
+          "figura": "pointer",
+          "consulta": "Prefixada: já decidido. Pós-fixada: segue outro número. Híbrida: os dois.",
           "painel": {
             "tipo": "pares",
-            "itens": [
-              "Ficha a mais na volta",
-              "Quanto custa o pão",
-              "Quanto custa o ônibus",
-              "Quanto falta devolver"
-            ],
-            "destinos": ["Preços", "Empréstimo"]
+            "itens": ["Segue a Selic", "10% ao ano, já decidido", "IPCA e mais 5% ao ano"],
+            "destinos": ["Prefixada", "Pós-fixada", "Híbrida"]
           },
-          "respostas": ["Nos preços", "No empréstimo"]
+          "respostas": ["A prefixada", "A pós-fixada", "Nenhuma delas"]
         },
-        "inicio": [1, 0, 0, 1],
-        "ajuste": "Cada grupo fica com dois cartões. Quem fala em custar? Quem fala em devolver?",
-        "depois": "Dedé quer saber se a cesta de compras ficou mais cara. Onde ele olha?",
-        "fim": 0,
-        "tente": "A cesta tem pão, leite e fruta. O que a gente paga por eles?",
-        "explanation": "Para saber se a cesta ficou mais cara, Dedé olha os preços do que vai dentro dela."
+        "inicio": [1, 0, 2],
+        "ajuste": "O número já está decidido, segue outro número ou mistura os dois?",
+        "depois": "A Selic subiu. Qual destes combinados vai junto com ela?",
+        "fim": 1,
+        "tente": "Um dos cartões diz que segue a Selic. Que nome você deu a ele?",
+        "explanation": "A pós-fixada segue outro número, e aqui ela segue a Selic. Na prefixada, o número já estava decidido e não muda."
       }
     ]
   },
   {
-    "objetivo": "Compare a data de tirar com a do rendimento e siga um empréstimo até o governo.",
+    "objetivo": "Calcule uma parte do CDI e separe preços de juros.",
     "casos": [
       {
-        "cena": 19,
+        "cena": 25,
+        "prompt": "Avance para ver quanto cada combinado rende.",
+        "hints": ["Cinquenta por cento é a metade.", "Cem por cento é igual ao CDI."],
+        "rever": "Cem por cento do CDI é render o mesmo que ele, lado a lado. Avance uma coluna por vez.",
+        "config": {
+          "leituras": [
+            "O CDI rendeu 10 fichas. Cada combinado segue uma parte dele. Qual combinado rende a metade do CDI? 100% do CDI ou 50% do CDI.",
+            "100 fichas ou 1 ficha ou 20 fichas."
+          ],
+          "figura": "graph",
+          "consulta": "O CDI rendeu 10 fichas. Cada combinado segue uma parte dele.",
+          "painel": {
+            "tipo": "quadro",
+            "colunas": ["CDI", "Combinado"],
+            "linhas": [["100% do CDI", "10", "10"], ["50% do CDI", "10", "5"]],
+            "pergunta": "Qual combinado rende a metade do CDI?",
+            "opcoes": ["100% do CDI", "50% do CDI"],
+            "narracao": [
+              "O CDI rendeu 10 fichas. Cada combinado segue uma parte dele. CDI. 100% do CDI, 10. 50% do CDI, 10.",
+              "Combinado. 100% do CDI, 10. 50% do CDI, 5. Qual combinado rende a metade do CDI? 100% do CDI ou 50% do CDI."
+            ]
+          },
+          "respostas": ["100 fichas", "1 ficha", "20 fichas"]
+        },
+        "inicio": [1],
+        "ajuste": "A metade de dez é cinco. Procure essa linha.",
+        "depois": "Em outro ano, o CDI rendeu 20 fichas. Quanto rende 100% do CDI?",
+        "fim": 2,
+        "tente": "Cem por cento do CDI anda lado a lado com ele. Quanto o CDI rendeu?",
+        "explanation": "Cem por cento do CDI quer dizer render o mesmo que ele: se o CDI rendeu vinte fichas, o combinado também rende vinte. Não quer dizer ganhar cem."
+      },
+      {
+        "cena": 26,
+        "prompt": "Separe os cartões em preços e juros.",
+        "hints": [
+          "Pergunte de cada cartão: ele acompanha preços ou juros?",
+          "A cesta de compras fala de preços."
+        ],
+        "rever": "A cesta fica com os números de preços, e a seta que vai e volta, com os de juros. Toque num cartão e depois no grupo.",
+        "config": {
+          "leituras": [
+            "Preço é quanto uma coisa custa. Juro é o que se paga por dinheiro emprestado. Cartões. CDI, Preço do pão, IPCA, Selic. Grupos. Preços, Juros.",
+            "A Selic ou O CDI ou O IPCA."
+          ],
+          "figura": "basket",
+          "consulta": "Preço é quanto uma coisa custa. Juro é o que se paga por dinheiro emprestado.",
+          "painel": {
+            "tipo": "pares",
+            "itens": ["CDI", "Preço do pão", "IPCA", "Selic"],
+            "destinos": ["Preços", "Juros"],
+            "figuras": ["bank", "bread", "basket", "dial"]
+          },
+          "respostas": ["A Selic", "O CDI", "O IPCA"]
+        },
+        "inicio": [1, 0, 0, 1],
+        "ajuste": "Cada grupo fica com dois cartões. A Selic é uma taxa de juros. O CDI vem dos juros entre bancos.",
+        "depois": "Dedé quer saber se a cesta de compras ficou mais cara. Que número ele procura?",
+        "fim": 2,
+        "tente": "A cesta tem pão, leite e fruta. Qual número acompanha preços?",
+        "explanation": "O IPCA acompanha uma cesta de muitos preços. A Selic e o CDI contam juros."
+      }
+    ]
+  },
+  {
+    "objetivo": "Compare a data de tirar com a do rendimento e siga um empréstimo até o Tesouro Nacional.",
+    "casos": [
+      {
+        "cena": 27,
         "prompt": "Avance o calendário até o aniversário.",
         "hints": [
           "No dia 20, olhe a linha da ficha a mais.",
@@ -656,7 +1093,7 @@
         "explanation": "Poupar é guardar para depois, em casa ou no banco. Na poupança do banco, a ficha a mais só chega no aniversário."
       },
       {
-        "cena": 20,
+        "cena": 28,
         "prompt": "Leve cada plano para o combinado certo.",
         "hints": [
           "Qual plano está mais perto de hoje?",
@@ -665,62 +1102,198 @@
         "rever": "A família de Debinha emprestou para o governo. Um combinado era curto e o outro, comprido. Toque num cartão e depois no grupo.",
         "config": {
           "leituras": [
-            "A família emprestou para o governo. O combinado curto volta em 1 ano. O comprido volta em 10 anos. Cartões. Viagem do ano que vem, Festa daqui a 10 anos. Grupos. Combinado comprido, Combinado curto.",
-            "A escola ou A família ou O governo."
+            "A família comprou títulos públicos. O combinado curto volta em 1 ano. O comprido volta em 10 anos. Cartões. Viagem do ano que vem, Festa daqui a 10 anos. Grupos. Combinado comprido, Combinado curto.",
+            "A escola ou A família ou O Tesouro Nacional."
           ],
           "figura": "treasury",
-          "consulta": "A família emprestou para o governo. O combinado curto volta em 1 ano. O comprido volta em 10 anos.",
+          "consulta": "A família comprou títulos públicos. O combinado curto volta em 1 ano. O comprido volta em 10 anos.",
           "painel": {
             "tipo": "pares",
             "itens": ["Viagem do ano que vem", "Festa daqui a 10 anos"],
-            "destinos": ["Combinado comprido", "Combinado curto"]
+            "destinos": ["Combinado comprido", "Combinado curto"],
+            "figuras": ["car", "cake"]
           },
-          "respostas": ["A escola", "A família", "O governo"]
+          "respostas": ["A escola", "A família", "O Tesouro Nacional"]
         },
         "inicio": [1, 0],
         "ajuste": "O dinheiro precisa voltar antes do plano acontecer. Olhe os anos.",
         "depois": "Nos dois combinados, quem recebeu o dinheiro emprestado?",
         "fim": 2,
         "tente": "O dinheiro saiu da família. Siga a seta até o fim.",
-        "explanation": "O governo recebeu o empréstimo nos dois combinados. O que muda é o tempo até o dinheiro voltar."
+        "explanation": "Nos dois títulos públicos, o empréstimo foi para o Tesouro Nacional, o cofre do governo. O que muda é o tempo até o dinheiro voltar."
+      },
+      {
+        "cena": 45,
+        "prompt": "Para onde vai o dinheiro em cada jeito?",
+        "hints": [
+          "No cofrinho, o dinheiro sai de casa?",
+          "O título público é um empréstimo. Para quem?"
+        ],
+        "rever": "Debinha guarda no cofrinho, a poupança fica no banco, e o título público empresta para o governo. Toque num cartão e depois no grupo.",
+        "config": {
+          "leituras": [
+            "São três jeitos de deixar o dinheiro para depois. Cartões. Título público, Cofrinho, Poupança. Grupos. Fica em casa, Vai para o banco, Vai para o governo.",
+            "Trocar ou Gastar ou Investir."
+          ],
+          "figura": "house",
+          "consulta": "São três jeitos de deixar o dinheiro para depois.",
+          "painel": {
+            "tipo": "pares",
+            "itens": ["Título público", "Cofrinho", "Poupança"],
+            "destinos": ["Fica em casa", "Vai para o banco", "Vai para o governo"],
+            "figuras": ["paper", "pig", "bank"]
+          },
+          "respostas": ["Trocar", "Gastar", "Investir"]
+        },
+        "inicio": [2, 0, 1],
+        "ajuste": "Siga a seta do dinheiro em cada cartão, da família até o fim.",
+        "depois": "A família põe o dinheiro num título, para tentar ganhar um pouco mais. Que nome isso tem?",
+        "fim": 2,
+        "tente": "Ela não comprou nada para usar. Colocou o dinheiro para tentar ganhar mais.",
+        "explanation": "Colocar o dinheiro para tentar ganhar um pouco mais é investir. No cofrinho, ele só fica guardado."
       }
     ]
   },
   {
-    "objetivo": "Descubra quem devolve e consulte a regra de uma proteção.",
+    "objetivo": "Acompanhe os pagamentos do Educa+ e descubra quem devolve um CDB.",
     "casos": [
       {
-        "cena": 21,
+        "cena": 29,
+        "prompt": "Avance os anos do Educa+.",
+        "hints": [
+          "Leia a linha de Dedé em cada coluna.",
+          "O título devolve dinheiro. A vaga vem de outro caminho."
+        ],
+        "rever": "No Educa+, a família guarda por anos e depois recebe mês a mês, por cinco anos. Avance uma coluna por vez.",
+        "config": {
+          "leituras": [
+            "A família de Dedé comprou o Educa+, um título público para os estudos. Quando o dinheiro volta mês a mês? Antes dos estudos ou Durante 5 anos ou Para sempre.",
+            "Sim, a vaga é certa ou Não, ele só ajuda a pagar."
+          ],
+          "figura": "school",
+          "consulta": "A família de Dedé comprou o Educa+, um título público para os estudos.",
+          "painel": {
+            "tipo": "quadro",
+            "colunas": ["Antes", "5 anos", "Depois"],
+            "linhas": [
+              ["Família", "Guarda", "Recebe por mês", "Já recebeu"],
+              ["Dedé", "Cresce", "Estuda", "Terminou"]
+            ],
+            "pergunta": "Quando o dinheiro volta mês a mês?",
+            "opcoes": ["Antes dos estudos", "Durante 5 anos", "Para sempre"],
+            "narracao": [
+              "A família de Dedé comprou o Educa+, um título público para os estudos. Antes. Família, Guarda. Dedé, Cresce.",
+              "5 anos. Família, Recebe por mês. Dedé, Estuda.",
+              "Depois. Família, Já recebeu. Dedé, Terminou. Quando o dinheiro volta mês a mês? Antes dos estudos ou Durante 5 anos ou Para sempre."
+            ]
+          },
+          "respostas": ["Sim, a vaga é certa", "Não, ele só ajuda a pagar"]
+        },
+        "inicio": [1],
+        "ajuste": "Procure a coluna em que a família recebe por mês.",
+        "depois": "O Educa+ garante a vaga de Dedé na faculdade?",
+        "fim": 1,
+        "tente": "O título devolve dinheiro. Dinheiro e vaga são a mesma coisa?",
+        "explanation": "O Educa+ devolve o dinheiro mês a mês durante cinco anos. Ele ajuda a pagar os estudos, mas a vaga Dedé conquista de outro jeito."
+      },
+      {
+        "cena": 30,
+        "prompt": "Siga a seta e mostre quem devolve.",
+        "hints": [
+          "Quem pegou emprestado é quem devolve.",
+          "Nos dois, a regra do ganho é combinada no começo."
+        ],
+        "rever": "A seta do título público chega ao Tesouro Nacional, e a do CDB chega ao banco. Toque num cartão e depois no grupo.",
+        "config": {
+          "leituras": [
+            "CDB é empréstimo para um banco. Título público é empréstimo para o governo. Cartões. Título público, CDB, Educa+. Grupos. O banco devolve, O governo devolve.",
+            "Desconto ou Renda fixa ou Frete."
+          ],
+          "figura": "bank",
+          "consulta": "CDB é empréstimo para um banco. Título público é empréstimo para o governo.",
+          "painel": {
+            "tipo": "pares",
+            "itens": ["Título público", "CDB", "Educa+"],
+            "destinos": ["O banco devolve", "O governo devolve"],
+            "figuras": ["paper", "bank", "school"]
+          },
+          "respostas": ["Desconto", "Renda fixa", "Frete"]
+        },
+        "inicio": [1, 0, 1],
+        "ajuste": "O Educa+ também é um título público. Veja de novo quem pegou emprestado.",
+        "depois": "A regra do ganho é combinada no começo. Que nome isso tem?",
+        "fim": 1,
+        "tente": "Lembre dos três bilhetes de Debinha, com a regra combinada no começo.",
+        "explanation": "O CDB e os títulos públicos são renda fixa: a regra do ganho é combinada no começo. O que muda é quem pegou emprestado e precisa devolver."
+      },
+      {
+        "cena": 46,
+        "prompt": "Dê a cada regra o nome do título.",
+        "hints": [
+          "Pré quer dizer antes: já está decidido.",
+          "O nome do título conta o que ele segue."
+        ],
+        "rever": "O Prefixado é o do cadeado, o Tesouro Selic segue a Selic, e o IPCA+ segue os preços e soma mais. Toque num cartão e depois no grupo.",
+        "config": {
+          "leituras": [
+            "Os três são títulos públicos. Cada nome conta uma regra. Cartões. Segue a Selic, Taxa decidida antes, Segue os preços e soma mais. Grupos. Tesouro Prefixado, Tesouro IPCA+, Tesouro Selic.",
+            "Só depois ou No dia da compra."
+          ],
+          "figura": "treasury",
+          "consulta": "Os três são títulos públicos. Cada nome conta uma regra.",
+          "painel": {
+            "tipo": "pares",
+            "itens": ["Segue a Selic", "Taxa decidida antes", "Segue os preços e soma mais"],
+            "destinos": ["Tesouro Prefixado", "Tesouro IPCA+", "Tesouro Selic"],
+            "figuras": ["dial", "tag", "basket"]
+          },
+          "respostas": ["Só depois", "No dia da compra"]
+        },
+        "inicio": [2, 0, 1],
+        "ajuste": "Procure no nome do título a palavra que combina com a regra.",
+        "depois": "No Tesouro Selic, quando a família sabe o ganho certo?",
+        "fim": 0,
+        "tente": "Ele é como o ponteiro: a Selic pode mudar no caminho.",
+        "explanation": "O Tesouro Selic acompanha a Selic, que pode mudar. No Prefixado, a taxa já nasce decidida."
+      }
+    ]
+  },
+  {
+    "objetivo": "Descubra quem devolve e consulte a regra do FGC.",
+    "casos": [
+      {
+        "cena": 31,
         "prompt": "Separe o empréstimo da parte da empresa.",
         "hints": [
           "Quem empresta espera a devolução.",
-          "O banco ou a avó: quem ficou com as fichas?"
+          "A fábrica, o banco ou a avó: quem ficou com as fichas?"
         ],
-        "rever": "A avó de Debinha emprestou para a padaria e comprou uma fatia da fábrica. Toque num cartão e depois no grupo.",
+        "rever": "A avó de Debinha emprestou para a fábrica e também comprou uma fatia dela. Toque num cartão e depois no grupo.",
         "config": {
           "leituras": [
-            "No empréstimo, alguém devolve. Quem compra uma parte vira um dos donos. Cartões. Uma fatia da fábrica, A padaria vai devolver, O banco vai devolver. Grupos. Empréstimo, Parte da empresa.",
-            "O banco ou A avó ou A fábrica."
+            "CDB e debênture são empréstimos: alguém devolve. Quem compra uma parte vira um dos donos. Cartões. Uma fatia da fábrica, Debênture da fábrica, CDB do banco. Grupos. Empréstimo, Parte da empresa.",
+            "O banco ou A fábrica ou A avó."
           ],
-          "figura": "bank",
-          "consulta": "No empréstimo, alguém devolve. Quem compra uma parte vira um dos donos.",
+          "figura": "factory",
+          "consulta": "CDB e debênture são empréstimos: alguém devolve. Quem compra uma parte vira um dos donos.",
           "painel": {
             "tipo": "pares",
-            "itens": ["Uma fatia da fábrica", "A padaria vai devolver", "O banco vai devolver"],
-            "destinos": ["Empréstimo", "Parte da empresa"]
+            "itens": ["Uma fatia da fábrica", "Debênture da fábrica", "CDB do banco"],
+            "destinos": ["Empréstimo", "Parte da empresa"],
+            "figuras": ["share", "factory", "bank"]
           },
-          "respostas": ["O banco", "A avó", "A fábrica"]
+          "respostas": ["O banco", "A fábrica", "A avó"]
         },
         "inicio": [1, 0, 0],
         "ajuste": "Procure os cartões em que alguém vai devolver.",
-        "depois": "A avó emprestou fichas ao banco. Quem precisa devolver?",
-        "fim": 0,
+        "depois": "A avó emprestou fichas à fábrica com uma debênture. Quem precisa devolver?",
+        "fim": 1,
         "tente": "A avó entregou as fichas. Quem pegou emprestado?",
-        "explanation": "Quem pegou emprestado foi o banco, então o banco devolve. A fatia da fábrica é diferente: ninguém combinou devolver."
+        "explanation": "Quem pegou emprestado foi a fábrica, então a fábrica devolve. A fatia é diferente: ninguém combinou devolver, e a avó virou uma das donas."
       },
       {
-        "cena": 22,
-        "prompt": "Use a regra do escudo para separar os cartões.",
+        "cena": 32,
+        "prompt": "Use a regra do FGC para separar os cartões.",
         "hints": [
           "Ouça a regra de novo. O que o escudo protege?",
           "Os cartões estão juntos. A regra é a mesma para todos?"
@@ -728,15 +1301,16 @@
         "rever": "O escudo tem uma regra: protege algumas coisas e outras ficam de fora, como o capacete. Toque num cartão e depois no grupo.",
         "config": {
           "leituras": [
-            "O escudo protege o dinheiro guardado no banco e na poupança. A fatia da fábrica fica de fora. Cartões. Guardado no banco, Fatia da fábrica, Guardado na poupança. Grupos. Com o escudo, Sem o escudo.",
+            "O FGC protege a poupança e o CDB, até um limite. Debênture e ação ficam de fora. Cartões. CDB, Debênture, Poupança. Grupos. Com o escudo, Sem o escudo.",
             "Sim, é a mesma vitrine ou Não, precisa ver a regra."
           ],
           "figura": "shield",
-          "consulta": "O escudo protege o dinheiro guardado no banco e na poupança. A fatia da fábrica fica de fora.",
+          "consulta": "O FGC protege a poupança e o CDB, até um limite. Debênture e ação ficam de fora.",
           "painel": {
             "tipo": "pares",
-            "itens": ["Guardado no banco", "Fatia da fábrica", "Guardado na poupança"],
-            "destinos": ["Com o escudo", "Sem o escudo"]
+            "itens": ["CDB", "Debênture", "Poupança"],
+            "destinos": ["Com o escudo", "Sem o escudo"],
+            "figuras": ["bank", "factory", "pig"]
           },
           "respostas": ["Sim, é a mesma vitrine", "Não, precisa ver a regra"]
         },
@@ -744,29 +1318,59 @@
         "ajuste": "A regra diz qual cartão fica de fora. Ouça de novo.",
         "depois": "Todos os cartões da vitrine do banco têm o escudo?",
         "fim": 1,
-        "tente": "A fatia da fábrica estava na mesma vitrine. Ela ganhou o escudo?",
-        "explanation": "Estar na mesma vitrine não basta. A regra diz o que o escudo protege e até que valor."
+        "tente": "A debênture estava na mesma vitrine. Ela ganhou o escudo?",
+        "explanation": "Estar na mesma vitrine não basta. A regra do FGC diz o que fica protegido e até que valor."
+      },
+      {
+        "cena": 47,
+        "prompt": "Que escudo cuida de cada lugar?",
+        "hints": [
+          "FGCoop lembra o começo de cooperativa.",
+          "A debênture é de uma empresa. Ela está na regra?"
+        ],
+        "rever": "O FGC cuida dos bancos, e o FGCoop cuida das cooperativas de crédito. Toque num cartão e depois no grupo.",
+        "config": {
+          "leituras": [
+            "O FGC cuida dos bancos. O FGCoop cuida das cooperativas de crédito. Cartões. Conta na cooperativa, Debênture da fábrica, Poupança no banco. Grupos. FGC, FGCoop, Sem escudo.",
+            "Sim, tudo ou Não, até um limite."
+          ],
+          "figura": "shield",
+          "consulta": "O FGC cuida dos bancos. O FGCoop cuida das cooperativas de crédito.",
+          "painel": {
+            "tipo": "pares",
+            "itens": ["Conta na cooperativa", "Debênture da fábrica", "Poupança no banco"],
+            "destinos": ["FGC", "FGCoop", "Sem escudo"],
+            "figuras": ["people", "factory", "bank"]
+          },
+          "respostas": ["Sim, tudo", "Não, até um limite"]
+        },
+        "inicio": [1, 2, 0],
+        "ajuste": "Olhe quem guarda o dinheiro: um banco, uma cooperativa ou uma empresa.",
+        "depois": "O escudo devolve qualquer valor, sem limite?",
+        "fim": 1,
+        "tente": "Lembre da regra: o escudo tem um tamanho.",
+        "explanation": "O FGC e o FGCoop devolvem até um limite. Passou dele, o resto fica sem proteção."
       }
     ]
   },
   {
-    "objetivo": "Compare dois caminhos de preço e separe um lugar de um número.",
+    "objetivo": "Compare dois caminhos do preço de uma ação e veja de onde vem o dividendo.",
     "casos": [
       {
-        "cena": 23,
+        "cena": 33,
         "prompt": "Abra o final e compare com o começo.",
         "hints": [
           "Compare o número de cada linha com as dez do começo.",
           "Lembre da sorveteria no verão e no frio."
         ],
-        "rever": "O pedacinho da sorveteria pode mudar de preço no verão e no frio. Avance uma coluna por vez.",
+        "rever": "O preço da ação da sorveteria pode mudar no verão e no frio. Avance uma coluna por vez.",
         "config": {
           "leituras": [
-            "Um pedacinho da sorveteria custa 10 fichas. Imagine dois caminhos. Em qual caminho o preço caiu? No frio ou No verão.",
+            "Uma ação da sorveteria custa 10 fichas. Imagine dois caminhos. Em qual caminho o preço caiu? No frio ou No verão.",
             "Só subir ou Só cair ou Subir, cair ou ficar igual."
           ],
           "figura": "share",
-          "consulta": "Um pedacinho da sorveteria custa 10 fichas. Imagine dois caminhos.",
+          "consulta": "Uma ação da sorveteria custa 10 fichas. Imagine dois caminhos.",
           "painel": {
             "tipo": "quadro",
             "colunas": ["Começo", "Depois"],
@@ -774,7 +1378,7 @@
             "pergunta": "Em qual caminho o preço caiu?",
             "opcoes": ["No frio", "No verão"],
             "narracao": [
-              "Um pedacinho da sorveteria custa 10 fichas. Imagine dois caminhos. Começo. No frio, 10. No verão, 10.",
+              "Uma ação da sorveteria custa 10 fichas. Imagine dois caminhos. Começo. No frio, 10. No verão, 10.",
               "Depois. No frio, 8. No verão, 12. Em qual caminho o preço caiu? No frio ou No verão."
             ]
           },
@@ -785,36 +1389,104 @@
         "depois": "Se o preço subiu hoje, o que pode acontecer amanhã?",
         "fim": 2,
         "tente": "O preço de hoje não decide o de amanhã.",
-        "explanation": "O preço de um pedacinho de empresa pode subir, cair ou ficar igual. Ninguém pode prometer ganho."
+        "explanation": "O preço de uma ação pode subir, cair ou ficar igual. Por isso ela é renda variável, e ninguém pode prometer ganho."
       },
       {
-        "cena": 24,
+        "cena": 34,
+        "prompt": "Avance do verão para o inverno.",
+        "hints": ["Olhe a linha do dividendo.", "O dividendo sai do lucro. E se não sobrar lucro?"],
+        "rever": "No verão sobrou lucro, e a sorveteria dividiu uma parte entre os donos. Avance uma coluna por vez.",
+        "config": {
+          "leituras": [
+            "Lucro é o que sobra depois de pagar tudo. Dividendo é a parte dividida entre os donos. Quando Debinha recebeu dividendo? No verão ou No inverno.",
+            "Sim, todo verão ou Não, depende da empresa."
+          ],
+          "figura": "ice",
+          "consulta": "Lucro é o que sobra depois de pagar tudo. Dividendo é a parte dividida entre os donos.",
+          "painel": {
+            "tipo": "quadro",
+            "colunas": ["Verão", "Inverno"],
+            "linhas": [["Lucro", "Teve", "Não teve"], ["Dividendo", "1 ficha", "Nada"]],
+            "pergunta": "Quando Debinha recebeu dividendo?",
+            "opcoes": ["No verão", "No inverno"],
+            "narracao": [
+              "Lucro é o que sobra depois de pagar tudo. Dividendo é a parte dividida entre os donos. Verão. Lucro, Teve. Dividendo, 1 ficha.",
+              "Inverno. Lucro, Não teve. Dividendo, Nada. Quando Debinha recebeu dividendo? No verão ou No inverno."
+            ]
+          },
+          "respostas": ["Sim, todo verão", "Não, depende da empresa"]
+        },
+        "inicio": [0],
+        "ajuste": "Procure a coluna em que aparece uma ficha de dividendo.",
+        "depois": "No próximo verão, o dividendo já é certo?",
+        "fim": 1,
+        "tente": "A sorveteria ainda não sabe quanto vai vender. Dá para ter certeza?",
+        "explanation": "O dividendo depende do lucro e do que a empresa decide dividir. Ele pode vir maior, menor ou nem vir."
+      }
+    ]
+  },
+  {
+    "objetivo": "Separe renda fixa de renda variável e a B3 do Ibovespa.",
+    "casos": [
+      {
+        "cena": 35,
+        "prompt": "Separe renda fixa de renda variável.",
+        "hints": [
+          "Em qual deles a regra do ganho é combinada no começo?",
+          "Lembre da sorveteria no verão e no frio."
+        ],
+        "rever": "O CDB e o título público têm regra combinada no começo. A ação pode subir ou cair. Toque num cartão e depois no grupo.",
+        "config": {
+          "leituras": [
+            "Renda fixa: a regra do ganho é combinada no começo. Renda variável: ninguém combina quanto vai render. Cartões. CDB, Ação, Título público. Grupos. Renda fixa, Renda variável.",
+            "No CDB ou No título público ou Na B3."
+          ],
+          "figura": "share",
+          "consulta": "Renda fixa: a regra do ganho é combinada no começo. Renda variável: ninguém combina quanto vai render.",
+          "painel": {
+            "tipo": "pares",
+            "itens": ["CDB", "Ação", "Título público"],
+            "destinos": ["Renda fixa", "Renda variável"],
+            "figuras": ["bank", "share", "paper"]
+          },
+          "respostas": ["No CDB", "No título público", "Na B3"]
+        },
+        "inicio": [0, 1, 0],
+        "ajuste": "O preço da ação da sorveteria mudava com o verão e o frio. Tinha regra combinada?",
+        "depois": "Debinha quer vender a ação dela. Onde quem vende encontra quem compra?",
+        "fim": 2,
+        "tente": "Ela precisa de um lugar, como a feira. Como se chama a bolsa do Brasil?",
+        "explanation": "Na B3, a bolsa do Brasil, quem quer vender ações encontra quem quer comprar. O CDB e o título público são renda fixa."
+      },
+      {
+        "cena": 36,
         "prompt": "Leve cada cartão para o grupo dele.",
         "hints": [
           "Em qual deles as pessoas se encontram?",
           "Pense no placar do time e em cada jogador."
         ],
-        "rever": "Na feira dos pedacinhos, quem quer vender encontra quem quer comprar. O placar conta como foi o time inteiro. Toque num cartão e depois no grupo.",
+        "rever": "A B3 é como a feira, e o Ibovespa é como o placar do time inteiro. Toque num cartão e depois no grupo.",
         "config": {
           "leituras": [
-            "A feira é um lugar para comprar e vender. O placar é um número que conta como foi o grupo. Cartões. Placar do grupo, Feira dos pedacinhos. Grupos. Lugar, Número.",
-            "Não, algum pode ter caído ou Sim, todos subiram."
+            "A B3 é um lugar para comprar e vender ações. O Ibovespa é um número que resume um grupo delas. Cartões. Ibovespa, B3. Grupos. Lugar, Número.",
+            "Não, alguma pode ter caído ou Sim, todas subiram."
           ],
           "figura": "market",
-          "consulta": "A feira é um lugar para comprar e vender. O placar é um número que conta como foi o grupo.",
+          "consulta": "A B3 é um lugar para comprar e vender ações. O Ibovespa é um número que resume um grupo delas.",
           "painel": {
             "tipo": "pares",
-            "itens": ["Placar do grupo", "Feira dos pedacinhos"],
-            "destinos": ["Lugar", "Número"]
+            "itens": ["Ibovespa", "B3"],
+            "destinos": ["Lugar", "Número"],
+            "figuras": ["graph", "market"]
           },
-          "respostas": ["Não, algum pode ter caído", "Sim, todos subiram"]
+          "respostas": ["Não, alguma pode ter caído", "Sim, todas subiram"]
         },
         "inicio": [1, 0],
-        "ajuste": "A feira tem barracas. O placar tem um número.",
-        "depois": "O placar do grupo subiu. Todos os pedacinhos subiram?",
+        "ajuste": "A B3 é o lugar do encontro. O Ibovespa é o placar.",
+        "depois": "O Ibovespa subiu. Todas as ações subiram?",
         "fim": 0,
         "tente": "O time pode ganhar mesmo quando um jogador vai mal.",
-        "explanation": "O placar resume o grupo inteiro. Ele pode subir mesmo quando um dos pedacinhos caiu."
+        "explanation": "O Ibovespa resume o grupo inteiro. Ele pode subir mesmo quando uma das ações caiu."
       }
     ]
   },
@@ -822,13 +1494,13 @@
     "objetivo": "Pare diante de uma pressão e confira exatamente o que foi perguntado.",
     "casos": [
       {
-        "cena": 25,
+        "cena": 37,
         "prompt": "Abra o frete e compare os totais.",
         "hints": ["Veja o que a entrega acrescentou.", "Desconfie de quem exige segredo e pressa."],
         "rever": "Com a avó, Debinha olhou o frete antes de correr atrás do anúncio. Avance uma coluna por vez.",
         "config": {
           "leituras": [
-            "Mesmo produto em duas lojas. Os valores são de brincadeira, em reais. Qual loja tem o menor custo completo? A ou B.",
+            "Mesmo produto em duas lojas. Os valores são de brincadeira, em reais. Com tudo junto, qual loja custa menos? A ou B.",
             "Parar e chamar um adulto de confiança ou Enviar a senha."
           ],
           "figura": "shop",
@@ -837,12 +1509,12 @@
             "tipo": "quadro",
             "colunas": ["Preço", "Frete", "Total"],
             "linhas": [["Loja A", "40", "+ 15", "55"], ["Loja B", "50", "+ 0", "50"]],
-            "pergunta": "Qual loja tem o menor custo completo?",
+            "pergunta": "Com tudo junto, qual loja custa menos?",
             "opcoes": ["A", "B"],
             "narracao": [
               "Mesmo produto em duas lojas. Os valores são de brincadeira, em reais. Preço. Loja A, 40. Loja B, 50.",
               "Frete. Loja A, mais 15. Loja B, mais 0.",
-              "Total. Loja A, 55. Loja B, 50. Qual loja tem o menor custo completo? A ou B."
+              "Total. Loja A, 55. Loja B, 50. Com tudo junto, qual loja custa menos? A ou B."
             ]
           },
           "respostas": ["Parar e chamar um adulto de confiança", "Enviar a senha"]
@@ -855,7 +1527,7 @@
         "explanation": "B custa cinco reais a menos. Mesmo com desconto, não compartilhe senhas. Pare e peça ajuda a um adulto de confiança."
       },
       {
-        "cena": 26,
+        "cena": 38,
         "prompt": "Mostre com as fichas quanto saiu.",
         "hints": [
           "Passe para o outro lado só o que saiu.",

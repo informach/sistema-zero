@@ -1,39 +1,39 @@
-# Quem devolve e quem protege
+# Guardar para usar depois
 
 Fonte de produção. Depois dos dois vídeos, a criança participa da seção Faça você.
 
-## Parte 1. Empréstimo ou pedacinho?
+## Parte 1. De onde veio o aumento?
 
-**Objetivo:** Seguir a seta até quem recebeu o dinheiro e separar o empréstimo, que precisa ser devolvido, do pedacinho de uma empresa.
+**Objetivo:** Mostrar que o dinheiro guardado aumenta com depósito ou com rendimento e que o cofrinho não cria fichas.
 
 **Clipe:** `olitef-explorador-fundamentos-a11-p01`
 
-**Na tela:** No "A avó de Debinha usou fichas de dois jeitos", mesa da casa: a avó, figurante, mostra dois cartões virados; Debinha se debruça na mesa. Helena entra pela esquerda. No "ela emprestou dez fichas para a padaria comprar um forno", o primeiro cartão vira e mostra a padaria com um forno. No "Olha a seta", uma seta sai da mão da avó carregando fichas e chega à padaria. No "Quem combinou devolver?", a avó de um lado e a padaria do outro, com o mesmo destaque. Pausa de 3 s. No "A padaria! Foi ela que pegou emprestado", uma seta de volta tracejada sai da padaria em direção à avó. No "O segundo jeito é diferente", o segundo cartão vira e mostra a fábrica de bicicletas. No "como uma pizza em fatias", meme vetorial de 2 s: a fábrica dividida em fatias, como uma pizza, e uma fatia saindo. No "Aqui ninguém combinou devolver", a avó segura a fatia; nenhuma seta de volta aparece. No "esse pedacinho pode valer mais", a fatia com uma seta para cima e, depois, com uma seta para baixo. No "a diferença é esta", os dois cartões lado a lado: um com a seta de volta, o outro com a fatia.
+**Na tela:** No "Debinha abre o cofrinho e encontra três fichas", mesa do quarto: o cofrinho aberto com três fichas; Debinha segura duas na mão. Helena entra pela esquerda. No "coloca lá dentro e fecha a tampa", as duas fichas entram pela fenda, com origem e chegada à vista, e a tampa fecha. No "Mostre nos dedos.", cofrinho fechado. Pausa de 4 s. No "Cinco!", a tampa abre e as fichas acendem uma por número, as três de antes num grupo e as duas novas noutro. No "O cofrinho não fabrica fichas", meme vetorial de 2 s: o cofrinho com chapéu de mágico e um X por cima. No "Num banco, às vezes o dinheiro guardado ganha um pouquinho a mais", um extrato desenhado com três linhas: o que tinha, depósito e rendimento, cada uma com um ícone. No "a linha do rendimento fica vazia", a linha do rendimento fica vazia.
 
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] A avó de Debinha usou fichas de dois jeitos. No primeiro, ela emprestou dez fichas para a padaria comprar um forno. Olha a seta: as fichas saem da avó e chegam à padaria. Quem combinou devolver? A padaria! Foi ela que pegou emprestado.
+[curious] Debinha abre o cofrinho e encontra três fichas. Ela traz mais duas na mão, coloca lá dentro e fecha a tampa. Quantas fichas tem no cofrinho agora? Mostre nos dedos.
 
-[engaging, energetic, conversational voice] O segundo jeito é diferente. A fábrica de bicicletas da Vila foi dividida em pedacinhos, como uma pizza em fatias, e a avó comprou uma fatia. Aqui ninguém combinou devolver. A avó ficou com um pedacinho da fábrica.
+[pleased, lively voice] Cinco! O aumento veio das duas fichas que Debinha colocou. O cofrinho não fabrica fichas, ele só guarda. Guardar uma parte para usar depois é poupar, e o dinheiro que a gente coloca para guardar se chama depósito.
 
-[thoughtful] Se a fábrica vai bem, esse pedacinho pode valer mais. Se ela vai mal, pode valer menos. Então a diferença é esta: no empréstimo, alguém precisa devolver, e quem compra um pedacinho vira um dos donos.
+[thoughtful] Num banco, às vezes o dinheiro guardado ganha um pouquinho a mais com o tempo, e esse ganho se chama rendimento. Ele aparece separado, numa linha só dele. No cofrinho de Debinha, a linha do rendimento fica vazia, porque ali ninguém paga nada a mais.
 ```
 
-## Parte 2. Uma proteção com regras
+## Parte 2. Dá para usar a tempo?
 
-**Objetivo:** Reconhecer que uma proteção vale para algumas coisas e não para outras e que a regra precisa ser conferida.
+**Objetivo:** Escolher onde guardar pelo dia em que o dinheiro vai ser usado e conhecer a palavra liquidez.
 
 **Clipe:** `olitef-explorador-fundamentos-a11-p02`
 
-**Na tela:** No "No empréstimo, alguém precisa devolver", o cartão da padaria com a seta de volta, pequeno, ao lado de Helena. No "Mas o que acontece se um banco fechar e não conseguir devolver?", um banco desenhado, sem nome nem logotipo, com a porta fechada; a seta de volta se apaga. Pausa de 3 s. No "Ela funciona como um escudo", um escudo grande desce e cobre as fichas guardadas; a seta de volta reaparece, saindo dele. No "esse escudo não protege tudo", o escudo encolhe até o tamanho das fichas guardadas. No "É como o capacete da bicicleta", Debinha de bicicleta, com capacete. No "põe também a joelheira", Debinha põe a joelheira e sai pedalando. No "Na vitrine de um banco da Vila", vitrine com três cartões virados, um ao lado do outro. No "Agora é a sua vez!", o escudo parado acima da vitrine e dois espaços vazios embaixo, um com o escudo e outro sem.
+**Na tela:** No "Poupar é guardar para depois", o cofrinho da parte anterior, pequeno, ao lado de uma folha de calendário. No "Dedé vai precisar de fichas amanhã", Dedé com o bilhete do passeio, desenhado com um ônibus. Helena entra pela esquerda. No "Oba, amanhã tem passeio!", Dedé fala e mostra o bilhete do passeio. No "Ele guardou fichas em duas caixas", duas caixas iguais: a A com a tampa aberta e a letra A, a B com cadeado e a letra B. No "hoje ainda é dia um", faixa de calendário com hoje, amanhã e dia cinco; hoje destacado. No "qual caixa ajuda Dedé?", o destaque passa para amanhã; as caixas paradas. Pausa de 3 s. No "A caixa A, porque ela já abre", Dedé tira fichas da caixa A. No "As fichas da caixa B existem, mas ainda estão presas", as fichas aparecem por uma janelinha da caixa B, com o cadeado fechado. No "a gente diz que ele tem liquidez", a palavra liquidez aparece em cima da caixa A. No "um líquido que corre fácil", meme vetorial de 2 s: a água sai fácil de um copo inclinado, e as fichas saem da caixa A do mesmo jeito. No "A caixa A tem mais liquidez do que a caixa B", as duas caixas lado a lado, uma aberta e a outra com o cadeado. No "vale pensar no dia em que você vai usar", o bilhete do passeio para sobre um dia do calendário e pisca uma vez. No "se chama reserva de emergência", uma torneira pingando e um punhado de fichas ao lado, com o nome reserva de emergência; as fichas vão para a caixa A, a que já abre. No "Agora é a sua vez!", o calendário volta para hoje, com as duas caixas fechadas e a seta de avançar.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] No empréstimo, alguém precisa devolver. No dinheiro guardado no banco, também. Mas o que acontece se um banco fechar e não conseguir devolver? Para isso existe uma proteção. Ela funciona como um escudo: se o banco não consegue, o escudo devolve o dinheiro guardado, até um limite.
+[upbeat, welcoming voice] Poupar é guardar para depois. E esse depois tem dia para chegar! Dedé vai precisar de fichas amanhã, para pagar o passeio. Oba, amanhã tem passeio! Ele guardou fichas em duas caixas. A caixa A abre a qualquer hora. A caixa B tem um cadeado que só abre no dia cinco, e hoje ainda é dia um.
 
-[engaging, energetic, conversational voice] Só que esse escudo não protege tudo, e a regra diz o que fica dentro e o que fica fora. É como o capacete da bicicleta: ele protege a cabeça, mas não protege o joelho. Quem anda de bicicleta sabe disso e põe também a joelheira.
+[curious] Então, amanhã, qual caixa ajuda Dedé? A caixa A, porque ela já abre. As fichas da caixa B existem, mas ainda estão presas. Quando dá para usar o dinheiro logo, sem perder uma parte dele, a gente diz que ele tem liquidez. Lembra a água, um líquido que corre fácil. A caixa A tem mais liquidez do que a caixa B.
 
-[upbeat, encouraging voice] Na vitrine de um banco da Vila aparecem vários cartões, um ao lado do outro. Para saber quais têm o escudo, é preciso conferir a regra. Agora é a sua vez! Ouça a regra do escudo e separe os cartões: com o escudo ou sem o escudo.
+[upbeat, encouraging voice] Por isso, antes de guardar, vale pensar no dia em que você vai usar. E as surpresas, como um conserto? O dinheiro guardado para elas se chama reserva de emergência, e precisa ficar numa caixa que abre logo. Agora é a sua vez! Avance os dias, veja quando cada caixa abre e ajude Dedé a escolher.
 ```

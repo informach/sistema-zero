@@ -9,19 +9,21 @@ import {
 } from '../src/learning/faisca-game-server'
 
 const planos = [
-  ['01 10', '02 20'],
+  ['01 10', '02 20', '10'],
   ['001 010 100', '100'],
-  ['01', '10'],
+  ['01', '10', '10'],
   ['12', '10'],
-  ['01', '10'],
+  ['01', '10', '10'],
   ['10', '01'],
-  ['00', '11'],
-  ['01', '10'],
-  ['10', '01'],
-  ['01 10', '01 11'],
-  ['11', '00'],
-  ['01', '10'],
+  ['00', '11', '01'],
+  ['01', '10', '11'],
+  ['10', '01', '10'],
+  ['01 10', '01 11', '213'],
+  ['11', '00', '10'],
+  ['01', '10', '11'],
 ]
+// Só a aula 3 tem um terceiro momento sem vídeo próprio.
+const comTerceiroVideo = [1, 5, 7, 8, 9, 10, 11, 12]
 const pasta = import.meta.dir + '/../../../docs/aulas-interativas/explorador/computacao/nativo/'
 const curso = JSON.parse(readFileSync(pasta + 'curso.json', 'utf8'))
 test('Computação · Explorador · o percurso cadastra as doze aulas na ordem dos vídeos', () => {
@@ -41,7 +43,12 @@ for (const [i, par] of planos.entries()) {
         manifesto.sections.map(
           (s: { completion: { blockIds: string[] } }) => s.completion.blockIds,
         ),
-      ).toEqual([['video-1'], ['video-2'], ['faca-voce']])
+      ).toEqual([
+        ['video-1'],
+        ['video-2'],
+        ...(comTerceiroVideo.includes(i + 1) ? [['video-3']] : []),
+        ['faca-voce'],
+      ])
       const block = manifesto.blocks.at(-1).content
       if (!isInteractiveBlock(block) || block.activity.type !== 'faisca-game')
         throw Error('Prática ausente')
@@ -55,7 +62,7 @@ for (const [i, par] of planos.entries()) {
         expect(isFaiscaGameActivityCompleta(incompleta)).toBe(false)
       }
       expect(JSON.stringify(publicInteractiveBlock(block))).not.toContain('"solution"')
-      expect(block.activity.momentos).toHaveLength(2)
+      expect(block.activity.momentos).toHaveLength(par.length)
       const anteriores: Record<string, string> = {}
       for (const [j, m] of block.activity.momentos.entries()) {
         const c = m.interaction.config
@@ -79,7 +86,7 @@ for (const [i, par] of planos.entries()) {
             momento: j,
             ['estado' + j]: JSON.stringify(estado),
           })
-          expect(r.momento?.result === 'passed').toBe(c.cena === 'capa')
+          expect(r.momento?.result === 'passed').toBe(c.cena === 'capa' || c.cena === 'formatos')
         }
         expect(avaliar(certa, 'outra').passed).toBe(false)
         expect(avaliar([0, 0, 0, 0]).passed).toBe(false)
@@ -88,16 +95,17 @@ for (const [i, par] of planos.entries()) {
           expect(avaliar([certa[0]!, -1]).momento?.feedback).toBe(c.depois)
           expect(avaliar([-1, certa[1]!]).momento?.result).not.toBe('passed')
         }
-        const opcoes = i === 3 ? 4 : 3
+        const opcoes = i === 3 || c.cena === 'formatos' ? 4 : 3
         for (let k = 0; k < opcoes ** n; k++) {
           const codigo = k.toString(opcoes).padStart(n, '0')
           const r = avaliar(codigo.split('').map(Number))
           expect(r.momento?.result === 'passed').toBe(boas.includes(codigo))
-          expect(r.passed).toBe(j === 1 && boas.includes(codigo))
+          expect(r.passed).toBe(j === par.length - 1 && boas.includes(codigo))
         }
-        if (j === 1)
+        if (j)
           expect(
-            evaluateLearningNoServidor(block, { momento: 1, estado1: resposta(certa) }).passed,
+            evaluateLearningNoServidor(block, { momento: j, ['estado' + j]: resposta(certa) })
+              .passed,
           ).toBe(false)
         anteriores['estado' + j] = resposta(certa)
       }

@@ -1,11 +1,12 @@
-import type { AulasFaiscaDoGrupo } from './aulas-tipos'
+import { rodadaDoAno, textos } from './ano-rodadas'
+import { type AulasExploradorDoGrupo, DESAFIO } from './aulas-tipos'
 
 /**
- * Os dois momentos de cada aula do grupo 2 do curso do Explorador (arquivo do agente deste grupo),
+ * Os momentos de cada aula do grupo 2 do curso do Explorador (arquivo do agente deste grupo),
  * com as falas, os números e os porquês dos protótipos do canvas de 17/12/2026: `E05-Regua`,
  * `E06-Direita`, `E07-Tabela`, `E08-Grafico` e `E09-Balanca`.
  */
-export const X2_AULAS: AulasFaiscaDoGrupo = {
+export const X2_AULAS: AulasExploradorDoGrupo = {
   // E05 · A fita na régua (aula 5, “O que uma medida realmente conta”)
   5: [
     {
@@ -104,6 +105,39 @@ export const X2_AULAS: AulasFaiscaDoGrupo = {
         explanation: 'Isso! A direita dele depende de para onde ele olha.',
       },
     },
+    // A planta de um ambiente conhecido (EF02MA13), feita na tela.
+    {
+      prompt: 'Monte a planta de um quarto, do seu jeito. Siga as duas pistas.',
+      hints: [
+        'Toque numa peça e depois num quadradinho. A parede é a beirada.',
+        'Ponha a cama primeiro. A mesa fica no quadradinho à direita dela.',
+      ],
+      rever: 'No vídeo: a planta mostra a porta, a janela e os móveis.',
+      ...rodadaDoAno(
+        {
+          tipo: 'planta',
+          modo: 'montar',
+          colunas: 6,
+          linhas: 4,
+          pecas: [
+            { nome: 'porta', desenho: 'porta', na: 'parede' },
+            { nome: 'janela', desenho: 'janela', na: 'parede' },
+            { nome: 'cama', desenho: 'cama' },
+            { nome: 'mesa', desenho: 'mesa', lado: 'direita', de: 2 },
+          ],
+          pistas: ['A porta e a janela ficam na parede.', 'A mesa fica logo à direita da cama.'],
+        },
+        'Isso! É a planta do quarto: o desenho de quem olha de cima.',
+        {
+          depois: 'Uma planta mostra o quarto visto de onde?',
+          cartas: [
+            ['De frente', 'De frente, a cama esconderia o que está atrás dela.'],
+            ['De cima', ''],
+            ['De baixo', 'De baixo, só daria para ver o chão.'],
+          ],
+        },
+      ),
+    },
   ],
   // E07 · A tabela das combinações (aula 7, “Contar com organização”)
   7: [
@@ -158,6 +192,40 @@ export const X2_AULAS: AulasFaiscaDoGrupo = {
         ],
         explanation: 'Isso! 16 pares na tabela, menos o proibido: 15.',
       },
+    },
+    // Pergunta clássica do Canguru: que somas dão certo com o que se tem.
+    {
+      nome: DESAFIO,
+      prompt: 'Você tem uma nota de 2, uma de 5 e uma de 10. Que preços dá para pagar sem troco?',
+      hints: [
+        'Junte as notas duas a duas: 2 e 5, 2 e 10, 5 e 10.',
+        'Cada nota só pode ser usada uma vez.',
+      ],
+      rever: 'No vídeo: eu escolho um sabor e testo cada cobertura. Só depois troco o sabor.',
+      ...rodadaDoAno(
+        {
+          tipo: 'separar',
+          itens: textos('7 reais', '9 reais', '12 reais', '13 reais', '15 reais'),
+          destinos: textos('dá para pagar', 'não dá'),
+        },
+        'Isso! De duas em duas dão 7, 12 e 15. As três juntas dão 17.',
+        {
+          certo: [0, 1, 0, 1, 0],
+          porItem: [
+            'Junte a nota de 2 com a de 5.',
+            'Teste as notas de duas em duas. Alguma dupla dá 9?',
+            'Junte a nota de 2 com a de 10.',
+            'Teste as notas de duas em duas. Alguma dupla dá 13?',
+            'Junte a nota de 5 com a de 10.',
+          ],
+          depois: 'E com as três notas juntas, quanto dá para pagar?',
+          cartas: [
+            ['15 reais', 'Essas são só as notas de 5 e de 10.'],
+            ['17 reais', ''],
+            ['20 reais', 'Some de novo: 10 mais 5, mais 2.'],
+          ],
+        },
+      ),
     },
   ],
   // E08 · A tabela e o gráfico (aula 8, “Ler dados antes de calcular”)
@@ -272,6 +340,27 @@ export const X2_AULAS: AulasFaiscaDoGrupo = {
         ],
         explanation: 'Isso! 2 caixas valem 8: cada caixa vale 4.',
       },
+    },
+    // Contas diferentes com o mesmo resultado (EF03MA11).
+    {
+      prompt: 'Monte três contas de mais diferentes. Todas precisam dar 12.',
+      hints: [
+        'Comece com 10. Quanto falta para 12?',
+        'Tire 1 do primeiro número e ponha 1 no segundo: o total não muda.',
+      ],
+      rever: 'No vídeo: contas diferentes, o mesmo resultado.',
+      ...rodadaDoAno(
+        { tipo: 'contas', op: '+', alvo: 12, quantas: 3, max: 12, passo: 1 },
+        'Isso! 10 mais 2 é igual a 9 mais 3: os dois lados valem 12.',
+        {
+          depois: '10 + 2 = 9 + 3. Por que dá para escrever assim?',
+          cartas: [
+            ['Os dois lados valem 12', ''],
+            ['Os números são os mesmos', 'Os números mudaram. O que ficou igual foi o total.'],
+            ['Depois do = vem a resposta', 'O sinal de igual diz que os dois lados valem o mesmo.'],
+          ],
+        },
+      ),
     },
   ],
 }

@@ -1,12 +1,12 @@
 # Aula 6 · Localizar, girar e mudar de perspectiva
 
-Contar os passos de um caminho na malha e reconhecer a direita de quem está de frente para nós. · Faça você: Leve a Debinha até a estrela pelas setas. Depois, outro caso: Para onde fica a direita DELE? Toque na seta. · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
+Contar os passos de um caminho na malha e reconhecer a direita de quem está de frente para nós. · Faça você: Leve a Debinha até a estrela pelas setas. Depois, outro caso: Para onde fica a direita DELE? Toque na seta. No fim, para criar: Monte a planta de um quarto, do seu jeito. Siga as duas pistas. · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/06-orientacao-espacial.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
 ## Clipe video-6-ideia · Passo a passo até o tesouro
 
-Duração estimada: 52 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `quintal-com-piso` · Figurino: Helena `helena-aula`, Dedé criança `dede-explorador`
+Duração estimada: 61 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `quintal-com-piso` · Figurino: Helena `helena-aula`, Dedé criança `dede-explorador`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -16,7 +16,8 @@ Duração estimada: 52 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 4 | “Um passo é ir de um quadradinho para o vizinho.” | superior | O pino anda quadradinho por quadradinho; cada passo ganha uma seta com o numeral. | só a voz da Helena | quadradinhos já andados | contar junto |
 | 5 | “Cinco passos, e o quadradinho de onde ele saiu não conta.” | superior | O quadradinho de partida fica cinza; o 5 aparece grande sobre o baú. | só a voz da Helena | tudo | mostrar o resultado |
 | 6 | “Num caminho na malha, conte um passo por quadradinho e junte os passos de cada direção.” | conjunto (corte) | Volta ao quintal; Dedé abre o baú. | Helena `apresentar` (satisfeita); Dedé `comemorar` | baú | nomear a ideia |
-| 7 | “Faça o caminho com o dedo no ar: três para a direita e dois para cima.” | superior (corte) | O caminho tracejado acende de novo, devagar. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `apontar-d` (satisfeita), junto com quem assiste | tudo | passar a vez |
+| 7 | “Um desenho visto de cima também mostra uma casa: é a planta.” | superior (corte) | O mapa do quintal desliza para o lado e aparece a planta de um quarto; a porta, a janela, a cama e a mesa acendem quando são faladas. | só a voz da Helena | mapa do quintal, pequeno ao lado | apresentar a planta |
+| 8 | “Faça o caminho com o dedo no ar: três para a direita e dois para cima.” | superior (corte) | O caminho tracejado acende de novo, devagar. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `apontar-d` (satisfeita), junto com quem assiste | tudo | passar a vez |
 
 **Último quadro:** o caminho do pino até o baú marcado no piso, enquanto quem assiste faz o caminho com o dedo no ar.
 

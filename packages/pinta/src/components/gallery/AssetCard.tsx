@@ -18,6 +18,8 @@
  * ações à vista e quando mudou. Sem faixa, no Explorador e do Inventor em diante, o cartão de
  * sempre (`card`). As ações e os nomes acessíveis são os mesmos nos três.
  */
+
+import { faceUrl } from '@sistemazero/core/character-face'
 import { creatorGalleryWhen } from '@sistemazero/ui/creator-gallery-band'
 import type { JSX } from 'react'
 import { memo, useEffect, useMemo, useRef, useState } from 'react'
@@ -347,6 +349,14 @@ export function AssetThumb({
           shapes={shapesDoc.shapes}
           className="relative h-full w-full"
           preserveAspectRatio={fit === 'cover' ? 'xMidYMid slice' : undefined}
+        />
+      ) : null}
+      {(asset.kind === 'vector-sprite' || asset.kind === 'pixel-sprite') && asset.carinha ? (
+        <img
+          alt=""
+          className="absolute inset-0 w-full h-full"
+          style={{ objectFit: fit }}
+          src={faceUrl(asset.carinha, 'normal', asset.frameWidth, asset.frameHeight)}
         />
       ) : null}
       {isWorkshopProjectedMap(asset) && paint ? (

@@ -60,6 +60,7 @@ const EM_DUAS_PARTES: ReadonlySet<string> = new Set([
   'aula_financas',
   'aula_exp_computacao',
   'aula_exp_financas',
+  'aula_exp_ano',
   'aula_ct_financas',
 ])
 /**
@@ -278,6 +279,7 @@ function GameStage({
     config.mechanic === 'aula_ct_computacao' ||
     config.mechanic === 'aula_financas' ||
     config.mechanic === 'aula_exp_financas' ||
+    config.mechanic === 'aula_exp_ano' ||
     config.mechanic === 'aula_ct_financas'
   const segundoGesto = aulaPorEtapas && result?.marks?.includes('etapa-2')
   const prever =
@@ -608,7 +610,9 @@ function GameStage({
           >
             <RotateCcw className="size-9 sm:size-10" aria-hidden="true" />
           </GameButton>
-          {delayed || faiscaGameHasCheckButton(config) ? (
+          {delayed ||
+          (faiscaGameHasCheckButton(config) &&
+            !(config.mechanic === 'aula_exp_ano' && segundoGesto)) ? (
             <GameButton
               label="Conferir"
               tone="ilha"

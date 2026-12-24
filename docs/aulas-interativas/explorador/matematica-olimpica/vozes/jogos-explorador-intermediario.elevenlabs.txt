@@ -286,7 +286,7 @@
 
 [warm, playful voice] Toque nas esquinas. Cada uma soma as duas que chegam nela. Vá até o B.
 
-[gentle, encouraging voice] Escreva em cada esquina a soma das duas que chegam nela.
+[gentle, encouraging voice] Cada esquina soma as duas que chegam nela. Comece pelas da borda, que valem 1.
 
 [gentle, encouraging voice] Seis é o tamanho de cada caminho, não quantos são.
 
@@ -537,3 +537,423 @@
 [gentle, encouraging voice] O menor é 205, não 270.
 
 [cheerful, celebrating voice] Isso! 752 menos 205 dá 547.
+
+[warm, playful voice] Monte o número 1205.
+
+[gentle, encouraging voice] Uma casa fica vazia. Qual é?
+
+[cheerful, celebrating voice] Isso! 1000 mais 200 mais 5. O zero guarda a casa vazia das dezenas.
+
+[warm, playful voice] Toque nos números do menor para o maior.
+
+[gentle, encouraging voice] Quem tem milhar é maior que quem só vai até as centenas.
+
+[cheerful, celebrating voice] Isso! 899, 989, 998, 1001. Compare pela casa que vale mais.
+
+[warm, playful voice] Um número tem 7 centenas, 12 dezenas e 4 unidades. Que número é?
+
+[warm, clear voice, reading options slowly] A, 23. B, 724. C, 824. D, 842. E, 7124.
+
+[warm, playful voice] Troque 10 dezenas por 1 centena e leia o número.
+
+[gentle, encouraging voice] 10 dezenas viram 1 centena.
+
+[gentle, encouraging voice] Somou os algarismos das casas.
+
+[gentle, encouraging voice] Perdeu a centena da troca.
+
+[gentle, encouraging voice] Trocou dezena com unidade.
+
+[gentle, encouraging voice] Escreveu 12 numa casa só.
+
+[cheerful, celebrating voice] Isso! 12 dezenas são 1 centena e 2 dezenas. Fica 824.
+
+[warm, playful voice] Leve o pino até o 730.
+
+[gentle, encouraging voice] Primeiro os saltos de 100, depois os de 10.
+
+[cheerful, celebrating voice] Isso! 7 saltos de 100 e 3 de 10.
+
+[warm, playful voice] Monte três contas de menos diferentes que dão 50.
+
+[gentle, encouraging voice] Comece com 100. Quanto precisa sair para sobrar 50?
+
+[cheerful, celebrating voice] Isso! 100 menos 50 é igual a 90 menos 40: os dois números diminuem 10, e a diferença fica igual.
+
+[warm, playful voice] Que número fica bem no meio do caminho entre 200 e 400?
+
+[warm, clear voice, reading options slowly] A, 200. B, 250. C, 300. D, 350. E, 600.
+
+[warm, playful voice] Leve o pino até ele ficar à mesma distância das duas pontas.
+
+[gentle, encouraging voice] A distância até o 200 e até o 400 precisa ser igual.
+
+[gentle, encouraging voice] Esse é o começo. A distância até ele é zero.
+
+[gentle, encouraging voice] Está mais perto do 200.
+
+[gentle, encouraging voice] Está mais perto do 400.
+
+[gentle, encouraging voice] Somou os dois números.
+
+[cheerful, celebrating voice] Isso! De 300 até 200 são 100, e de 300 até 400 também.
+
+[warm, playful voice] 156 mais 78. Faça as duas trocas.
+
+[gentle, encouraging voice] Troque 10 unidades. Depois olhe as dezenas: passaram de 9?
+
+[cheerful, celebrating voice] Isso! Uma dezena e uma centena vieram das trocas: 234.
+
+[warm, playful voice] De 203, tire 85. Não há dezenas: abra 1 centena.
+
+[gentle, encouraging voice] A centena vira 10 dezenas. Abra uma delas em 10 unidades.
+
+[cheerful, celebrating voice] Isso! 203 menos 85 são 118. E 118 mais 85 volta para 203.
+
+[warm, playful voice] A biblioteca tinha 245 livros. Chegaram 138 e depois 27 foram emprestados. Quantos ficaram?
+
+[warm, clear voice, reading options slowly] A, 218. B, 356. C, 366. D, 383. E, 410.
+
+[warm, playful voice] Já juntamos 245 e 138. Tire 2 dezenas e 7 unidades.
+
+[gentle, encouraging voice] São duas contas: uma junta e a outra tira.
+
+[gentle, encouraging voice] Faltou juntar os que chegaram.
+
+[gentle, encouraging voice] Confira as dezenas que saíram.
+
+[gentle, encouraging voice] Faltou tirar os emprestados.
+
+[gentle, encouraging voice] Os emprestados saíram. Não some.
+
+[cheerful, celebrating voice] Isso! 245 mais 138 são 383. Menos 27 ficam 356.
+
+[warm, playful voice] Monte 6 vezes 5.
+
+[gentle, encouraging voice] São 6 fileiras com 5 em cada uma.
+
+[cheerful, celebrating voice] Isso! 5, 10, 15, 20, 25, 30.
+
+[warm, playful voice] Monte 4 vezes 3.
+
+[gentle, encouraging voice] Quatro fileiras com 3 em cada uma.
+
+[cheerful, celebrating voice] Isso! O dobro de fileiras dá o dobro do total: 24.
+
+[warm, playful voice] Um teatro tem 8 fileiras com 5 cadeiras. Três cadeiras estão quebradas. Quantas dá para usar?
+
+[warm, clear voice, reading options slowly] A, dez. B, 16. C, 37. D, 40. E, 43.
+
+[warm, playful voice] Monte as 8 fileiras com 5 cadeiras. Depois pense nas quebradas.
+
+[gentle, encouraging voice] Primeiro todas as cadeiras. Depois tire as quebradas.
+
+[gentle, encouraging voice] Somou 8 e 5 e tirou 3. São 8 grupos de 5.
+
+[gentle, encouraging voice] Somou tudo. São 8 grupos de 5.
+
+[gentle, encouraging voice] Faltou tirar as quebradas.
+
+[gentle, encouraging voice] As quebradas saem da conta.
+
+[cheerful, celebrating voice] Isso! 8 vezes 5 são 40, menos 3 são 37.
+
+[warm, playful voice] Reparta 24 estrelas em 4 partes iguais. Cada uma é a quarta parte.
+
+[gentle, encouraging voice] Dê uma para cada parte, várias vezes.
+
+[cheerful, celebrating voice] Isso! A quarta parte de 24 é 6.
+
+[warm, playful voice] Invente um problema para a conta 30 dividido por 5.
+
+[gentle, encouraging voice] O total vem primeiro. Depois, em quantas partes repartir.
+
+[cheerful, celebrating voice] Isso! 5 vezes 6 são 30. Então 30 dividido por 5 é 6.
+
+[warm, playful voice] Téo tinha 18 livros e deu a terça parte. Com quantos ele ficou?
+
+[warm, clear voice, reading options slowly] A, seis. B, nove. C, doze. D, 15. E, 21.
+
+[warm, playful voice] Reparta em 3 montes iguais. Um monte vai embora.
+
+[gentle, encouraging voice] Reparta em 3 montes. Ele deu só um deles.
+
+[gentle, encouraging voice] Esse é o que ele deu.
+
+[gentle, encouraging voice] Essa é a metade.
+
+[gentle, encouraging voice] Tirou 3. A terça parte de 18 é maior.
+
+[gentle, encouraging voice] Ele deu livros. A quantidade diminui.
+
+[cheerful, celebrating voice] Isso! A terça parte é 6. De 18, saem 6 e ficam 12.
+
+[warm, playful voice] A barra tem 5 partes iguais. Pinte a quinta parte.
+
+[gentle, encouraging voice] Quinta parte: uma das cinco partes iguais.
+
+[cheerful, celebrating voice] Isso! Cinco quintas partes formam a barra inteira.
+
+[warm, playful voice] Agora a mesma barra tem 10 partes iguais. Pinte a décima parte.
+
+[gentle, encouraging voice] Mais partes na mesma barra: cada uma fica maior ou menor?
+
+[cheerful, celebrating voice] Isso! A quinta parte é maior. Cortar em mais partes deixa cada uma menor.
+
+[warm, playful voice] Um livro tem 20 páginas. Ana leu a quarta parte. Quantas páginas faltam?
+
+[warm, clear voice, reading options slowly] A, quatro. B, cinco. C, dez. D, 15. E, 16.
+
+[warm, playful voice] Cada fileira é uma quarta parte. Pinte as páginas lidas.
+
+[gentle, encouraging voice] Ache a quarta parte e veja o que sobra.
+
+[gentle, encouraging voice] Quatro são as partes.
+
+[gentle, encouraging voice] Essas ela já leu.
+
+[gentle, encouraging voice] Essa é a metade.
+
+[gentle, encouraging voice] Tirou 4. A quarta parte de 20 é outra.
+
+[cheerful, celebrating voice] Isso! A quarta parte de 20 é 5. Faltam 15.
+
+[warm, playful voice] Leve cada caixa aberta ao sólido que ela forma.
+
+[gentle, encouraging voice] Quadrados iguais, retângulos ou parte curva?
+
+[cheerful, celebrating voice] Isso! O papel aberto é a planificação do sólido.
+
+[warm, playful voice] Só faces planas ou com parte redonda? Separe os sólidos.
+
+[gentle, encouraging voice] Passe o dedo em volta. Ele faz curva?
+
+[cheerful, celebrating voice] Isso! A pirâmide de base quadrada tem 4 triângulos e 1 quadrado: 5 faces.
+
+[warm, playful voice] Tenho 6 faces, 8 vértices e 12 arestas. Nem todas as minhas faces são quadrados. Quem sou eu?
+
+[warm, clear voice, reading options slowly] A, bloco retangular. B, cubo. C, pirâmide. D, cilindro. E, cone.
+
+[warm, playful voice] Conte os cantos de cada sólido e separe.
+
+[gentle, encouraging voice] Quem tem 8 cantos é o cubo ou o bloco retangular.
+
+[gentle, encouraging voice] No cubo, todas as faces são quadrados.
+
+[gentle, encouraging voice] Ela tem 5 faces.
+
+[gentle, encouraging voice] Ele tem parte redonda.
+
+[gentle, encouraging voice] Ele tem parte redonda.
+
+[cheerful, celebrating voice] Isso! O bloco retangular tem 6 faces, 8 vértices e 12 arestas, como o cubo, mas as faces não são todas quadradas.
+
+[warm, playful voice] Quantos pares de lados paralelos? Separe as figuras.
+
+[gentle, encouraging voice] Se dois lados nunca se encontram, são paralelos.
+
+[cheerful, celebrating voice] Isso! O trapézio tem um par. Retângulo, quadrado e paralelogramo têm dois.
+
+[warm, playful voice] Deslize a figura 4 casas para a direita e 1 para baixo.
+
+[gentle, encouraging voice] Leve uma casa por vez, sempre com o mesmo caminho.
+
+[cheerful, celebrating voice] Isso! Deslizar não muda lados nem cantos: as figuras são congruentes.
+
+[warm, playful voice] Quantos lados têm, juntos, 2 triângulos e 1 trapézio?
+
+[warm, clear voice, reading options slowly] A, três. B, seis. C, sete. D, nove. E, dez.
+
+[warm, playful voice] Separe as figuras pelo número de lados e some.
+
+[gentle, encouraging voice] Conte os lados de cada figura e some.
+
+[gentle, encouraging voice] Três são as figuras.
+
+[gentle, encouraging voice] Contou só os triângulos.
+
+[gentle, encouraging voice] Faltou um triângulo.
+
+[gentle, encouraging voice] O trapézio tem 4 lados.
+
+[cheerful, celebrating voice] Isso! 3 mais 3 mais 4 são 10 lados.
+
+[warm, playful voice] O espelho está deitado. Pinte embaixo da linha.
+
+[gentle, encouraging voice] O que está perto da linha em cima fica perto embaixo.
+
+[cheerful, celebrating voice] Isso! O espelho deitado troca em cima por embaixo.
+
+[warm, playful voice] Dobrei o papel ao meio e fiz 3 furos. Marque os furos do outro lado.
+
+[gentle, encouraging voice] Conte as casas de cada furo até a dobra.
+
+[cheerful, celebrating voice] Isso! Cada furo aparece duas vezes: 3 viram 6.
+
+[warm, playful voice] Um papel foi dobrado ao meio duas vezes e furado uma vez. Quantos furos ele tem aberto?
+
+[warm, clear voice, reading options slowly] A, um. B, dois. C, três. D, quatro. E, oito.
+
+[warm, playful voice] Abra uma dobra: marque o outro furo. Ao abrir a segunda dobra, tudo dobra de novo.
+
+[gentle, encouraging voice] Uma dobra faz 2 camadas. E duas dobras?
+
+[gentle, encouraging voice] O furo atravessou mais de uma camada.
+
+[gentle, encouraging voice] Seriam 2 com uma dobra só.
+
+[gentle, encouraging voice] Cada dobra faz o dobro de camadas.
+
+[gentle, encouraging voice] Seriam 8 com três dobras.
+
+[cheerful, celebrating voice] Isso! Duas dobras fazem 4 camadas: 4 furos.
+
+[warm, playful voice] Faça o relógio de ponteiros marcar 8:35.
+
+[gentle, encouraging voice] Conte de 5 em 5 a partir do 12. O 35 fica em qual número?
+
+[cheerful, celebrating voice] Isso! 7 pulos de 5 minutos: o ponteiro grande fica no 7.
+
+[warm, playful voice] É de tarde. Leia os ponteiros e acerte o relógio digital.
+
+[gentle, encouraging voice] O ponteiro pequeno está quase no 5. O grande está no 10.
+
+[cheerful, celebrating voice] Isso! 16 horas são 4 da tarde: depois do meio-dia, some 12.
+
+[warm, playful voice] O trem sai às 9:40 e a viagem dura 35 minutos. A que horas ele chega?
+
+[warm, clear voice, reading options slowly] A, 9:75. B, 9:35. C, 10:05. D, 10:15. E, 10:35.
+
+[warm, playful voice] Ande 35 minutos, de 5 em 5.
+
+[gentle, encouraging voice] De 9:40 até as 10 faltam 20 minutos. Quanto resta dos 35?
+
+[gentle, encouraging voice] Depois de 60 minutos, a hora vira.
+
+[gentle, encouraging voice] O trem chega depois de sair.
+
+[gentle, encouraging voice] Andou só 25 minutos.
+
+[gentle, encouraging voice] Contou os 35 a partir das 10.
+
+[cheerful, celebrating voice] Isso! 20 minutos até as 10:00 e mais 15: 10:15.
+
+[warm, playful voice] Iguale a balança: 2 quilos e 500 gramas.
+
+[gentle, encouraging voice] Meio quilo são 500 gramas.
+
+[cheerful, celebrating voice] Isso! 1 grama tem 1000 miligramas. O sal de um biscoito é tão pouco que vem em miligramas.
+
+[warm, playful voice] Junte fitas até ficar do tamanho de 5 centímetros.
+
+[gentle, encouraging voice] Cada centímetro tem 10 milímetros.
+
+[cheerful, celebrating voice] Isso! 5 centímetros são 50 milímetros.
+
+[warm, playful voice] Uma garrafa tem 2 litros. Quantos copos de 250 mL ela enche?
+
+[warm, clear voice, reading options slowly] A, dois. B, quatro. C, oito. D, dez. E, 250.
+
+[warm, playful voice] Ponha copos até a marca de 2 litros e conte.
+
+[gentle, encouraging voice] 4 copos de 250 mL enchem 1 litro.
+
+[gentle, encouraging voice] Dois são os litros.
+
+[gentle, encouraging voice] Quatro copos enchem só 1 litro.
+
+[gentle, encouraging voice] Conte de novo: 4 copos para cada litro.
+
+[gentle, encouraging voice] Esse é o tamanho do copo.
+
+[cheerful, celebrating voice] Isso! 4 copos por litro: 8 copos em 2 litros.
+
+[warm, playful voice] Ponha 6 bolas. As três cores precisam ter a mesma chance.
+
+[gentle, encouraging voice] Reparta as 6 bolas entre as três cores.
+
+[cheerful, celebrating voice] Isso! Duas de cada cor: a mesma chance para todas.
+
+[warm, playful voice] Ponha 8 bolas. Verde pode sair, mas com menos chance que azul.
+
+[gentle, encouraging voice] Menos chance não é nenhuma.
+
+[cheerful, celebrating voice] Isso! Improvável quase nunca acontece. Impossível não pode acontecer.
+
+[warm, playful voice] Jogo um dado de 6 faces. O que é mais provável?
+
+[warm, clear voice, reading options slowly] A, sair o 6. B, sair o 7. C, sair um número par. D, sair 1 ou 2. E, sair menos que 6.
+
+[warm, playful voice] Cada parte é uma face do dado. Pinte as que são menores que 6.
+
+[gentle, encouraging voice] Conte quantas faces servem em cada caso.
+
+[gentle, encouraging voice] Só uma face serve.
+
+[gentle, encouraging voice] O dado não tem 7: é impossível.
+
+[gentle, encouraging voice] Três faces servem. Há um caso com mais.
+
+[gentle, encouraging voice] Duas faces servem. Há um caso com mais.
+
+[cheerful, celebrating voice] Isso! 1, 2, 3, 4 e 5 servem: são 5 das 6 faces.
+
+[warm, playful voice] Quantas crianças do 3º ano escolheram peixe? Toque no número da tabela.
+
+[gentle, encouraging voice] Siga a linha do peixe e a coluna do 3º ano até elas se encontrarem.
+
+[cheerful, celebrating voice] Isso! No 3º ano, 7 menos 4: são 3 a mais para o cachorro.
+
+[warm, playful voice] A turma votou na fruta do lanche. Monte o gráfico.
+
+[gentle, encouraging voice] Não escolheu banana: escolheu outra fruta.
+
+[cheerful, celebrating voice] Isso! 6 mais 5: 11 crianças não escolheram banana.
+
+[warm, playful voice] 8 crianças votaram em gato, 5 em cachorro e 4 em peixe. Quantos votos faltam para o peixe empatar com o gato?
+
+[warm, clear voice, reading options slowly] A, um. B, três. C, quatro. D, doze. E, 17.
+
+[warm, playful voice] Monte o gráfico e compare as colunas do gato e do peixe.
+
+[gentle, encouraging voice] Compare só as duas colunas da pergunta.
+
+[gentle, encouraging voice] Comparou com o cachorro.
+
+[gentle, encouraging voice] Comparou o gato com o cachorro.
+
+[gentle, encouraging voice] Somou as duas colunas.
+
+[gentle, encouraging voice] Esse é o total de votos.
+
+[cheerful, celebrating voice] Isso! De 4 até 8 faltam 4.
+
+[warm, playful voice] Cada criança rega a horta num dia. Descubra o dia de cada uma.
+
+[gentle, encouraging voice] Comece por quem foi antes de todos.
+
+[cheerful, celebrating voice] Isso! Ana na segunda, Duda na terça, Beto na quarta e Caio na quinta.
+
+[warm, playful voice] Trace o caminho da entrada até a saída. Passe pelo bebedouro e pela mesa.
+
+[gentle, encouraging voice] Toque num quadradinho vizinho de cada vez e desvie das árvores.
+
+[cheerful, celebrating voice] Isso! Os pontos de referência ajudam a explicar o caminho para outra pessoa.
+
+[warm, playful voice] Ana: “Foi o Beto.” Beto: “Não fui eu.” Caio: “Não fui eu.” Só um disse a verdade. Quem comeu o bolo?
+
+[warm, clear voice, reading options slowly] A, Ana. B, Beto. C, Caio. D, os três juntos. E, não dá para saber.
+
+[warm, playful voice] Suponha que foi o Caio e separe as três frases. Quantas são verdade?
+
+[gentle, encouraging voice] Suponha que foi cada um e conte as frases verdadeiras.
+
+[gentle, encouraging voice] Então Beto e Caio diriam a verdade: seriam dois.
+
+[gentle, encouraging voice] Então Ana e Caio diriam a verdade: seriam dois.
+
+[gentle, encouraging voice] As frases falam de uma pessoa só.
+
+[gentle, encouraging voice] Teste um por um. Só um caso deixa uma verdade.
+
+[cheerful, celebrating voice] Isso! Se foi o Caio, só a frase do Beto é verdade.

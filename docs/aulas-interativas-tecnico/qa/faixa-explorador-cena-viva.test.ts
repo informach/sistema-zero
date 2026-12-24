@@ -55,6 +55,21 @@ describe.each(CURSOS.map((curso) => [curso.slug, curso] as const))('%s', (_slug,
   const manifestos = aulas.map(({ numero }) => manifestoDoCurso(curso, numero).manifest)
   const obrigatorios = (i: number) => curso.passos[i]!.objetivos.filter((o) => !o.optional)
 
+  test('a aula abre direto no vídeo, sem o bloco de apresentação', () => {
+    for (const aula of manifestos) {
+      const videos = new Set(
+        aula.blocks.filter((b) => 'plannedVideo' in b && b.plannedVideo).map((b) => b.key),
+      )
+      expect(videos.has(aula.sections[0]!.blockKeys[0]!)).toBe(true)
+      for (const bloco of aula.blocks) {
+        if ('content' in bloco) expect(bloco.content).not.toMatchObject({ kind: 'conheca' })
+      }
+      for (const { blockKeys } of aula.sections) {
+        if (blockKeys.some((key) => videos.has(key))) expect(videos.has(blockKeys[0]!)).toBe(true)
+      }
+    }
+  })
+
   test('o manifesto de cada aula é válido e cabe na importação', () => {
     for (const daAula of manifestos) {
       expect(isLearningManifest(daAula)).toBe(true)
@@ -166,7 +181,8 @@ describe('a trilha Criação de Jogos · Explorador', () => {
         nome,
         igual: readFileSync(resolve(PASTA_CURSOS, APP_DA_FAIXA, nome), 'utf8') === texto,
       }).toEqual({ nome, igual: true })
-  })
+    // Refaz os oito cursos inteiros: passa dos 5 s do Bun numa máquina ocupada.
+  }, 60_000)
 
   test('toda entrega ocupa uma seção aceita na publicação, inclusive a do desenho', () => {
     for (const curso of CURSOS) {

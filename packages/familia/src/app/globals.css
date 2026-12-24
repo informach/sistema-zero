@@ -1256,8 +1256,15 @@ input[type="password"]::-webkit-strong-password-auto-fill-button {
   }
   /* A caixa rebaixada dentro do cartão (`.flat` da proposta): o chão mais fundo, sem linha. */
   .sz-flat {
+    /* As utilitárias de cada cartão ainda podem ajustar o respiro em cada eixo. */
+    padding: 1rem;
     border-radius: 14px;
     background: var(--chao-2);
+  }
+  @media (width < 48rem) {
+    .sz-flat {
+      padding: 0.75rem;
+    }
   }
   /* Os cartões da sala ao vivo e da aula são do Kids: sem o degrau do Estúdio à noite. */
   .sz-aula-adulto .sz-card-sm {

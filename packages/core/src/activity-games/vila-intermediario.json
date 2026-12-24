@@ -15,13 +15,17 @@
         "proof": []
       },
       {
-        "mode": "trade",
-        "p": [1],
-        "ask": "Teste o pão. Depois simule outra compra com moedas.",
-        "q": "De quantas formas Lia pode obter a maçã?",
-        "hint": "Veja se as duas propostas receberam um sinal verde.",
-        "opts": ["Nenhuma", "Uma", "Duas"],
-        "proof": []
+        "mode": "file",
+        "p": [],
+        "ask": "Abra as duas pistas e compare.",
+        "q": "Quem tem mais dinheiro?",
+        "hint": "Junte 50 centavos com 50 centavos.",
+        "opts": ["Léo", "Lia", "Os dois têm igual"],
+        "proof": [],
+        "cards": [
+          ["coin", "Moeda de Léo", "Vale 1 real."],
+          ["wallet", "Moedas de Lia", "São duas de 50 centavos."]
+        ]
       },
       {
         "mode": "bag",
@@ -35,7 +39,7 @@
     ],
     "story": [
       "Lia quer a maçã de Léo. Ele quer suco.",
-      "Hoje Léo quer o pão de Lia.",
+      "Léo tem uma moeda. Lia tem duas.",
       "A dupla quer dois lanches e precisa de 2 moedas para voltar."
     ],
     "icon": "basket",
@@ -43,7 +47,8 @@
     "fact": "Uma moeda aceita na feira facilita a compra mesmo quando as pessoas querem coisas diferentes.",
     "dictionary": [
       ["bread", "Troca direta", "Os dois aceitam trocar produtos."],
-      ["coin", "Dinheiro", "Pode ser usado em outra compra."]
+      ["coin", "Dinheiro", "Pode ser usado em outra compra."],
+      ["coin", "Centavo", "São necessários 100 para formar 1 real."]
     ]
   },
   {
@@ -207,7 +212,7 @@
     ],
     "icon": "wallet",
     "intro": "Lia abre a barraca. Vamos acompanhar o caixa?",
-    "fact": "Entradas aumentam o saldo. Saídas diminuem o que ficou no caixa.",
+    "fact": "Anotar o que entra e o que sai é fazer um orçamento. Entradas aumentam o saldo. Saídas diminuem o que ficou no caixa.",
     "dictionary": [
       ["wallet", "Entrada", "Dinheiro que chega."],
       ["basket", "Saída", "Dinheiro que vai embora."]
@@ -323,13 +328,17 @@
         "proof": []
       },
       {
-        "mode": "half",
-        "p": [12],
-        "ask": "Divida as 12 fichas em partes iguais.",
-        "q": "Quantas fichas são a metade de 12?",
-        "hint": "Compare os dois potes antes de conferir.",
-        "opts": ["6", "4", "12"],
-        "proof": []
+        "mode": "file",
+        "p": [],
+        "ask": "Abra as duas pistas e compare.",
+        "q": "Quanto é 10% de 20?",
+        "hint": "Reparta 20 fichas em dez grupos iguais. Conte um grupo.",
+        "opts": ["10", "5", "2"],
+        "proof": [],
+        "cards": [
+          ["jar", "A coleção toda", "As 20 fichas são 100%."],
+          ["coin", "Um dos grupos", "10% é uma de dez partes iguais."]
+        ]
       },
       {
         "mode": "half",
@@ -343,7 +352,7 @@
     ],
     "story": [
       "A dupla tem 8 fichas.",
-      "Agora a coleção tem 12 fichas.",
+      "Agora são 20 fichas em dez grupos iguais.",
       "Ontem eram 8 fichas. Hoje são 10."
     ],
     "icon": "jar",
@@ -351,7 +360,10 @@
     "fact": "A metade depende do total. Duas metades iguais recompõem a coleção.",
     "dictionary": [
       ["jar", "Metade", "Uma de duas partes iguais."],
-      ["coin", "50%", "Metade do total."]
+      ["coin", "50%", "Metade do total."],
+      ["jar", "100%", "O total inteiro."],
+      ["coin", "25%", "Uma de quatro partes iguais."],
+      ["coin", "10%", "Uma de dez partes iguais."]
     ]
   },
   {
@@ -442,10 +454,11 @@
     ],
     "icon": "coin",
     "intro": "O cofre ganha fichas a cada rodada.",
-    "fact": "Na regra simples deste jogo, cada rodada usa a quantidade inicial como referência.",
+    "fact": "Isto é juro simples: cada rodada usa a quantidade do começo, e o ganho é sempre igual.",
     "dictionary": [
       ["wallet", "Início", "O que já havia no cofre."],
-      ["coin", "Acréscimo", "O que entrou a mais."]
+      ["coin", "Acréscimo", "O que entrou a mais."],
+      ["graph", "Juro simples", "O cálculo usa sempre o valor do começo."]
     ]
   },
   {
@@ -489,10 +502,11 @@
     ],
     "icon": "plant",
     "intro": "Duas regras começam juntas e depois se separam.",
-    "fact": "Dobrar é acrescentar um grupo igual ao saldo atual. É uma regra de brinquedo.",
+    "fact": "O azul cresce como nos juros simples. O verde cresce como nos juros compostos: o ganho entra na conta seguinte. Dobrar é só neste jogo.",
     "dictionary": [
       ["coin", "Soma fixa", "Entra sempre o mesmo grupo."],
-      ["plant", "Dobro", "Entra um grupo igual ao saldo."]
+      ["plant", "Dobro", "Entra um grupo igual ao saldo."],
+      ["plant", "Juros compostos", "O cálculo usa o saldo que já cresceu."]
     ]
   },
   {
@@ -826,7 +840,7 @@
         "p": [],
         "ask": "Coloque as duas placas nos lugares certos.",
         "q": "",
-        "hint": "Como calcular o ganho. Número que pode variar.",
+        "hint": "Segue um número, como o CDI. Junta taxa fixa e um número.",
         "opts": [],
         "proof": []
       },
@@ -864,16 +878,16 @@
     ],
     "icon": "paper",
     "intro": "Descubra o que já está escrito no combinado.",
-    "terms": ["Regra", "Indicador"],
-    "art": ["paper", "dial"],
-    "labels": ["Como calcular o ganho", "Número que pode variar"],
+    "terms": ["Pós-fixada", "Híbrida"],
+    "art": ["dial", "basket"],
+    "labels": ["Segue um número, como o CDI", "Junta taxa fixa e um número"],
     "fact": "Na renda fixa, leia o combinado com calma. Algumas partes podem variar e existe risco de perda.",
     "dictionary": [
-      ["paper", "Regra", "Como calcular o ganho"],
-      ["dial", "Indicador", "Número que pode variar"],
+      ["dial", "Pós-fixada", "Segue um número, como o CDI."],
+      ["basket", "Híbrida", "Junta taxa fixa e um número."],
       ["tag", "Prefixada", "A taxa já está definida."],
-      ["dial", "Pós-fixada", "Segue um indicador."],
-      ["basket", "Híbrida", "Combina taxa fixa e indicador."]
+      ["paper", "Regra", "Como calcular o ganho."],
+      ["dial", "Indicador", "Número que pode variar."]
     ]
   },
   {
@@ -1048,12 +1062,14 @@
     "terms": ["Educa+", "RendA+"],
     "art": ["book", "people"],
     "labels": ["Pagamentos mensais por 5 anos", "Pagamentos mensais por 20 anos"],
-    "fact": "No Tesouro Direto, a pessoa empresta ao governo. O Educa+ prevê pagamentos mensais durante cinco anos a partir da data escolhida.",
+    "fact": "No Tesouro Direto, a pessoa empresta ao Tesouro Nacional, que cuida do dinheiro do governo. O Educa+ prevê pagamentos mensais durante cinco anos a partir da data escolhida.",
     "dictionary": [
       ["book", "Educa+", "Pagamentos mensais por 5 anos"],
       ["people", "RendA+", "Pagamentos mensais por 20 anos"],
       ["paper", "Título público", "É um empréstimo ao governo."],
-      ["calendar", "Vencimento", "É a data final do título."]
+      ["calendar", "Vencimento", "É a data final do título."],
+      ["treasury", "Tesouro Nacional", "Recebe o empréstimo e devolve."],
+      ["phone", "Tesouro Direto", "Programa para comprar títulos públicos pela internet."]
     ]
   },
   {
@@ -1215,10 +1231,11 @@
     ],
     "icon": "share",
     "intro": "Uma ação representa uma parte da loja.",
-    "fact": "Uma ação dá participação na empresa. O resultado depende da mudança do preço e do que a empresa distribui. Pode haver perda.",
+    "fact": "A ação é renda variável: o preço sobe e desce. O resultado depende do preço e do que a empresa distribui. Pode haver perda.",
     "dictionary": [
       ["share", "Ação", "Uma parte da empresa."],
-      ["coin", "Dividendos", "Lucro que pode ser distribuído."]
+      ["coin", "Dividendos", "Lucro que pode ser distribuído."],
+      ["graph", "Renda variável", "Ninguém sabe antes quanto vai render."]
     ]
   },
   {
@@ -1232,7 +1249,7 @@
         "p": [],
         "ask": "Coloque as duas placas nos lugares certos.",
         "q": "",
-        "hint": "Referência que mede um conjunto. Fundo que busca seguir um índice.",
+        "hint": "A bolsa de valores do Brasil. O placar de um grupo de ações.",
         "opts": [],
         "proof": []
       },
@@ -1264,21 +1281,21 @@
       }
     ],
     "story": [
-      "Uma cesta reúne vários investimentos.",
+      "A bolsa tem um lugar para negociar e um placar.",
       "Lia quer acompanhar um índice por meio de um fundo.",
       "O índice subiu. A cota subiu um pouco menos."
     ],
     "icon": "shop",
-    "intro": "Uma cesta reúne vários investimentos.",
-    "terms": ["Índice", "ETF"],
-    "art": ["graph", "basket"],
-    "labels": ["Referência que mede um conjunto", "Fundo que busca seguir um índice"],
-    "fact": "A bolsa é o lugar de negociação. Um índice serve de referência. Um ETF é um fundo que busca acompanhar um índice.",
+    "intro": "A bolsa tem um lugar para negociar e um placar.",
+    "terms": ["B3", "Ibovespa"],
+    "art": ["shop", "graph"],
+    "labels": ["A bolsa de valores do Brasil", "O placar de um grupo de ações"],
+    "fact": "Na B3 se negociam ações. O Ibovespa é um índice: mostra como foi um grupo de ações. Um ETF é um fundo que busca acompanhar um índice.",
     "dictionary": [
-      ["graph", "Índice", "Referência que mede um conjunto"],
-      ["basket", "ETF", "Fundo que busca seguir um índice"],
-      ["shop", "Bolsa", "Onde se negociam ações."],
-      ["graph", "Índice", "Referência para comparar."]
+      ["shop", "B3", "A bolsa de valores do Brasil."],
+      ["graph", "Ibovespa", "O placar de um grupo de ações."],
+      ["graph", "Índice", "Referência que mede um conjunto."],
+      ["basket", "ETF", "Fundo que busca seguir um índice."]
     ]
   },
   {
@@ -1322,7 +1339,7 @@
     ],
     "icon": "phone",
     "intro": "Uma mensagem diz que a oferta acaba agora. Vamos conferir todas as cobranças?",
-    "fact": "Se uma oferta pedir pressa, pare. Confira os custos com um adulto e nunca envie senhas ou códigos.",
+    "fact": "Se uma oferta pedir pressa, pare. Some todos os custos com calma e nunca envie senhas ou códigos.",
     "dictionary": [
       ["clock", "Pressa", "Pare e peça ajuda a um adulto."],
       ["shield", "Senha", "Guarde em segredo."]
@@ -1427,12 +1444,12 @@
     "terms": ["Banco Central", "CVM"],
     "art": ["bank", "graph"],
     "labels": ["Supervisiona bancos", "Supervisiona o mercado de ações"],
-    "fact": "Banco Central e CVM têm funções diferentes. A Susep supervisiona seguradoras. A Previc acompanha a previdência complementar fechada.",
+    "fact": "Banco Central e CVM têm funções diferentes. A Susep supervisiona seguradoras. A Previc cuida de alguns planos de aposentadoria.",
     "dictionary": [
       ["bank", "Banco Central", "Supervisiona bancos"],
       ["graph", "CVM", "Supervisiona o mercado de ações"],
       ["shield", "Susep", "Supervisiona seguradoras."],
-      ["people", "Previc", "Fiscaliza a previdência complementar fechada."]
+      ["people", "Previc", "Cuida de alguns planos de aposentadoria."]
     ]
   },
   {
@@ -1813,8 +1830,8 @@
         "mode": "proof",
         "p": [],
         "cards": [
-          ["people", "FGCoop", "Para créditos elegíveis em cooperativas."],
-          ["bank", "FGC", "Para créditos elegíveis em bancos associados."]
+          ["people", "FGCoop", "Protege depósitos em cooperativas, até um limite."],
+          ["bank", "FGC", "Protege depósitos em bancos, até um limite."]
         ],
         "ask": "Toque nas pistas ou leve a lupa até elas.",
         "q": "Que regras consultar para o RDC da cooperativa?",

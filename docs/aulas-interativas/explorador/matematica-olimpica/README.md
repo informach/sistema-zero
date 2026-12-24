@@ -33,11 +33,29 @@ Escolher uma estratégia, mostrar a contagem e explicar com fala, desenho ou apo
 - 16. [Comprimento, massa e capacidade: a unidade importa](aulas/16-medidas-unidades.roteiro.md)
 - 17. [Semanas, meses e intervalos de tempo](aulas/17-calendario.roteiro.md)
 - 18. [Como saber que não existe uma escolha melhor](aulas/18-extremos.roteiro.md)
+- 19. [Números até o milhar](aulas/19-numeros-ate-o-milhar.roteiro.md)
+- 20. [A reta dos números e a conta de cabeça](aulas/20-reta-dos-numeros.roteiro.md)
+- 21. [Somar e tirar com troca](aulas/21-somar-e-tirar-com-troca.roteiro.md)
+- 22. [Vezes e a tabuada](aulas/22-grupos-iguais-e-tabuada.roteiro.md)
+- 23. [Repartir, metade, dobro e triplo](aulas/23-repartir-metade-e-dobro.roteiro.md)
+- 24. [Metade, terça, quarta, quinta e décima parte](aulas/24-partes-do-inteiro.roteiro.md)
+- 25. [Sólidos e a caixa aberta](aulas/25-solidos-e-caixa-aberta.roteiro.md)
+- 26. [Figuras planas e figuras congruentes](aulas/26-figuras-planas-e-iguais.roteiro.md)
+- 27. [Espelho, dobra e deslize](aulas/27-espelho-dobra-e-deslize.roteiro.md)
+- 28. [Horas, minutos e segundos](aulas/28-horas-e-minutos.roteiro.md)
+- 29. [Litro, quilo e metro](aulas/29-litro-quilo-e-metro.roteiro.md)
+- 30. [Vai sair? A chance](aulas/30-vai-sair-a-chance.roteiro.md)
+- 31. [A pesquisa da turma](aulas/31-pesquisa-da-turma.roteiro.md)
+- 32. [Pistas, pares e verdade](aulas/32-pistas-pares-e-verdade.roteiro.md)
+
+As aulas 1 a 18 ensinam os jeitos de pensar da olimpíada. As aulas 19 a 32 completam o conteúdo do 2º e do 3º ano: o programa do Canguru P e da OBMEP Mirim e as habilidades da BNCC, uma por uma, em [ALINHAMENTO.md](../ALINHAMENTO.md). Tudo o que a criança faz acontece na tela; nenhuma atividade pede papel, tesoura ou material de casa.
 
 ## Materiais
 
 - [Apostila em Word](materiais/apostila.docx) · [PDF](materiais/apostila.pdf)
 - [Fonte editorial completa](curso-editorial.json)
+
+A apostila é um apoio opcional para o adulto e cobre as aulas 1 a 18. Ela sai do gerador completo, que também refaz as outras faixas, e ainda não foi refeita com as aulas 19 a 32.
 
 ## Estado de produção
 

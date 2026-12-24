@@ -1,0 +1,185 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-explorador",
+  "lessonSlug": "matematica-olimpica-explorador-20-reta-dos-numeros",
+  "title": "A reta dos números e a conta de cabeça",
+  "blocks": [
+    {
+      "key": "video-20-ideia",
+      "plannedVideo": "Título: Saltos na reta dos números\n\nFala integral e direção visual no roteiro 20-reta-dos-numeros.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-20-aplicar",
+      "plannedVideo": "Título: Perto de qual centena\n\nFala integral e direção visual no roteiro 20-reta-dos-numeros.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: primeiro os saltos grandes, depois os pequenos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Leve o pino até o 340.",
+                "hints": [
+                  "Ande de 100 em 100 até perto. Depois, de 10 em 10.",
+                  "Conte quanto falta para o 300 e quanto falta para o 400."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_ano",
+                  "quadro": {
+                    "tipo": "reta",
+                    "min": 0,
+                    "max": 500,
+                    "marcas": 100,
+                    "inicio": 0,
+                    "alvo": 340,
+                    "saltos": [100, 10],
+                    "mostraAlvo": false
+                  },
+                  "depois": "O 340 está mais perto de qual número?",
+                  "cartas": ["300", "400"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_ano",
+                  "resposta": 0,
+                  "porques": ["", "Do 340 ao 400 faltam 60. E do 340 ao 300?"],
+                  "explanation": "Isso! De 340 até 300 são 40. De 340 até 400 são 60. O 300 está mais perto."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: os saltos contam o número.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Leve o pino até a bandeira. Conte os saltos.",
+                "hints": ["Some os saltos de 100 que você deu.", "Agora junte os saltos de 10."],
+                "config": {
+                  "mechanic": "aula_exp_ano",
+                  "quadro": {
+                    "tipo": "reta",
+                    "min": 0,
+                    "max": 1000,
+                    "marcas": 100,
+                    "inicio": 0,
+                    "alvo": 680,
+                    "saltos": [100, 10],
+                    "mostraAlvo": true
+                  },
+                  "depois": "Que número está na bandeira?",
+                  "cartas": ["608", "680", "860"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_ano",
+                  "resposta": 1,
+                  "porques": [
+                    "Oito saltos de 10 são 80, não 8.",
+                    "",
+                    "Foram 6 saltos de 100, não 8."
+                  ],
+                  "explanation": "Isso! 6 saltos de 100 e 8 saltos de 10: 680."
+                }
+              }
+            },
+            {
+              "key": "desafio",
+              "title": "Agora um desafio",
+              "rever": "No vídeo: quarenta e cinco mais dezenove: salto vinte e volto um.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Faça 45 mais 19 na reta. Dica: salte 20 e volte 1.",
+                "hints": [
+                  "Um salto de 20 sai do 45 e chega ao 65.",
+                  "Você andou 1 a mais que 19. Volte 1."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_ano",
+                  "quadro": {
+                    "tipo": "reta",
+                    "min": 40,
+                    "max": 70,
+                    "marcas": 5,
+                    "inicio": 45,
+                    "alvo": 64,
+                    "saltos": [20, 1],
+                    "mostraAlvo": false
+                  },
+                  "depois": "Agora de cabeça: quanto é 45 mais 29?",
+                  "cartas": ["64", "74", "75"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_ano",
+                  "resposta": 1,
+                  "porques": [
+                    "Esse é 45 mais 19. Agora salte 30 e volte 1.",
+                    "",
+                    "Você saltou 30. Falta voltar 1."
+                  ],
+                  "explanation": "Isso! 45 mais 30 são 75. Volte 1: 74."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Saltos na reta dos números",
+      "objective": "Achar, somar e tirar na reta dos números com saltos e dizer de que centena um número está perto.",
+      "intent": "explanation",
+      "blockKeys": ["video-20-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-20-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Perto de qual centena",
+      "objective": "Achar, somar e tirar na reta dos números com saltos e dizer de que centena um número está perto.",
+      "intent": "explanation",
+      "blockKeys": ["video-20-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-20-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Achar, somar e tirar na reta dos números com saltos e dizer de que centena um número está perto.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

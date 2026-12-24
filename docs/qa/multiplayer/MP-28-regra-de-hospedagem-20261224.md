@@ -72,6 +72,27 @@ MP_PREVIEW_OUTPUT_DIRECTORY="$(mktemp -d)" bun --no-env-file scripts/multiplayer
 A prévia não ativa a regra. Uma eventual mudança para `enforced` depende da avaliação
 do resultado pela responsável e da decisão explícita para os três serviços de staging.
 
+### Resultado da prévia na staging e ligação (24/12/2026)
+
+Rodada às ~09h dentro do Members da staging (`railway ssh`, conexões só leitura pelo
+`DATABASE_URL` do próprio serviço), com o código da origin/staging `c9ac7a4d74` publicado:
+
+| Situação | Jogos |
+| --- | --- |
+| No ar | 12 |
+| No ar, na cauda dos 12 meses | 0 |
+| Adormeceria | 0 |
+| Ambíguo (sem fonte ou dono não comprovado; continua no ar) | 9 |
+| Fora do Mural | 0 |
+
+21 jogos do Mural, de 5 contas. SHA-256 do relatório:
+`5002e3f0d023f5e90e46fc71016b484608bed2feb89168d85bf99f0d24708596`. Os identificadores ficaram só
+no relatório dentro do serviço; aqui, só os totais.
+
+A dona viu a prévia e decidiu ligar ("sim"): `MULTIPLAYER_HOSTED_PLAY_RULE=enforced` no `members`,
+`community` e `community-kids` da staging, valendo a partir do deploy seguinte. Produção segue
+parada (MP-62).
+
 ## Decisões tomadas pela recomendação
 
 1. A regra só liga na staging com a chave `MULTIPLAYER_HOSTED_PLAY_RULE=enforced` (criada como `observed`), para a dona ver a prévia antes; fora da staging, sempre observada. (O agente tinha ligado só pelo nome do ambiente; mudei na integração, porque o plano pede a prévia antes de ligar e o banco da staging não tem acesso público para rodá-la antes.)

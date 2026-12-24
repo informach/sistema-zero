@@ -272,6 +272,7 @@ export function ConstrutorQuadros({
           >
             <VectorFrameSvg
               width={asset.frameWidth}
+              face={asset.carinha}
               height={asset.frameHeight}
               shapes={frame as VectorFrame}
               className="pin-faisca-quadro__svg"

@@ -33,6 +33,8 @@ export interface PintaSpriteHitbox {
 export interface PintaSpriteMeta {
   frameW: number
   frameH: number
+  /** Logical rows per expression bank (normal, feliz, triste, bravo, surpreso). */
+  faceRows?: number
   animations: PintaSpriteAnimMeta[]
   /** OMITIDA quando o desenho preenche o quadro inteiro (payload byte-idêntico). */
   hitbox?: PintaSpriteHitbox

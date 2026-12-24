@@ -192,6 +192,7 @@ export function LibrariesHome({ subjectKey }: { subjectKey: string }) {
             {catalog.page.items.map((library) => (
               <li key={library.libraryId}>
                 <Link
+                  prefetch={false}
                   href={`/bibliotecas/${library.libraryId}`}
                   className="kids-carta flex min-h-11 flex-col gap-1 p-4"
                 >
@@ -248,6 +249,7 @@ export function LibrariesHome({ subjectKey }: { subjectKey: string }) {
             {continuing.map((attempt) => (
               <li key={attempt.attemptId}>
                 <Link
+                  prefetch={false}
                   href={`/bibliotecas/tentativa/${attempt.attemptId}`}
                   className="kids-carta flex min-h-11 flex-col gap-1 p-4"
                 >

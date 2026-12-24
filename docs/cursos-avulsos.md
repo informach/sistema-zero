@@ -2,7 +2,36 @@
 
 Decisão de produto de 23/12/2026. Escopo de aplicação nesta rodada **somente staging**. A operação retroativa de produção continua pendente.
 
-## Qual acesso vale
+## Decisão comercial de 24/12/2026 para Kids e Família
+
+A assinatura familiar mensal ou anual inclui o catálogo do Kids e os cursos de responsáveis.
+Cada pessoa usa seu perfil. As faixas etárias, as vagas do plano, as permissões de publicação
+e os controles do responsável continuam valendo. Não há venda separada de curso infantil ou
+biblioteca. A Escola continua fora desta oferta. A linha Pro independente não foi modificada.
+
+A única alternativa avulsa no Família é um curso da Escola de Pais, por seis meses de
+calendário. Esses cursos também são cadastrados no público Kids. A lista editorial
+`PARENT_SCHOOL`, o SKU e o curso entregue precisam corresponder. Uma concessão manual da
+oferta completa Kids dá direito às bibliotecas durante a vigência, inclusive para famílias
+anteriores à entrega do catálogo digital. Vencimento ou revogação anterior encerra a cobertura.
+Não gerar licenças avulsas para substituir a assinatura.
+
+Em staging, os links comerciais antigos levam a `/kids/familia` ou à assinatura na conta.
+O Catálogo recusa cotações de curso infantil e de biblioteca, inclusive a reserva de uma
+cotação de biblioteca anterior. Uma repetição do mesmo pedido já reservado não cria cobrança.
+Termos, recibos, presentes, histórico e eventos de pagamentos já iniciados permanecem separados.
+
+### Antes de promover
+
+- Verificar que a porta familiar, as duas condições de assinatura, os termos de cada oferta
+  e os checkouts dos cursos de responsáveis estão ativos. Confirmar que o funil está com
+  `FAMILY_COMMERCE_ENABLED` ligado antes de direcionar tráfego ao pacote.
+- Testar links antigos, cotação direta com e sem cupom, recusa de nova reserva, pagamento
+  de responsável, renovação e fim da cobertura no mapa. Conferir campanhas e mensagens.
+- Não executar limpeza histórica por causa da retirada da vitrine. Conferir separadamente
+  a operação de seis meses abaixo. Nenhuma alteração de produção foi autorizada nesta rodada.
+
+## Duração das compras avulsas existentes e das que continuam à venda
 
 - Toda compra avulsa paga de um curso, anterior ou nova, dá **seis meses de calendário**. Vale também para cursos de responsáveis, Kids e adultos, com ou sem cupom. O prazo começa na liberação após a aprovação do pagamento. Uma renovação antecipada que já tenha início diferido respeita esse início.
 - Some seis meses em UTC, preservando a hora e usando o último dia do mês se necessário. Por exemplo, 31/08/2027 às 15h UTC vence em 29/02/2028 às 15h UTC. No instante do vencimento a compra deixa de dar acesso. O prazo independe do primeiro login e da data da migração.

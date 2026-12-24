@@ -3,11 +3,13 @@
 import { lessonCompletionRequirements } from '@sistemazero/core/learning'
 import { DialogueBlockView } from '@sistemazero/member-shell/components/dialogue-block'
 import {
+  type LessonGame,
+  type LessonGameSource,
   type LessonPlayerContextValue,
   LessonPlayerProvider,
   type ProjectCheckOutcome,
 } from '@sistemazero/member-shell/components/lesson-player-context'
-import { LessonResume } from '@sistemazero/member-shell/components/lesson-resume'
+import { LessonResume, type RereadLesson } from '@sistemazero/member-shell/components/lesson-resume'
 import {
   LessonSections,
   useLessonLearning,
@@ -21,7 +23,7 @@ import type { StudioCenaVivaMode } from '@sistemazero/member-shell/lib/cena-viva
 import { upToDateWorkspaceIds } from '@sistemazero/member-shell/lib/lesson-draft-cloud'
 import { schoolOriginLessonDraftCloudFor } from '@sistemazero/member-shell/lib/school-lesson-draft-transport'
 import { createStudioShareWalls } from '@sistemazero/member-shell/lib/studio-publication-adapter'
-import { useLessonRefresh } from '@sistemazero/member-shell/lib/use-lesson-refresh'
+import { useLessonRefresh, useLessonReread } from '@sistemazero/member-shell/lib/use-lesson-refresh'
 import videoGateVoice from '@sistemazero/member-shell/lib/zappy-video-gate-voice.json'
 import { Spinner } from '@sistemazero/ui/spinner'
 import { CheckCircle2, X } from 'lucide-react'
@@ -71,7 +73,7 @@ import { LessonCelebration } from '@/components/kids/lesson-celebration'
 import { useLessonCompletionRefresh } from '@/components/kids/lesson-completion-refresh'
 import { KidsMascotAnimated, prefetchZappyAnimation } from '@/components/kids/mascot-animated'
 import { useRegistrosDaAula } from '@/components/kids/texto-da-crianca'
-import { apiSend } from '@/lib/api'
+import { apiGet, apiSend } from '@/lib/api'
 import { bandTheme, bandVisual, jeitoDeProjeto, jeitoPequeno } from '@/lib/band-visual'
 import { cn } from '@/lib/cn'
 import { chaveDoDiario, lerDiario } from '@/lib/diario-de-testes'
@@ -83,6 +85,7 @@ import type {
   CourseDetailView,
   CourseProgressView,
   GamificationDelta,
+  GamificationMeView,
   LessonCompleteResult,
   LessonDetailView,
 } from '@/lib/types'
@@ -115,6 +118,7 @@ interface Props {
   /** O rascunho do Estúdio/Pinta da aula guardado na conta (10/10/2026). */
   lessonDraftsEnabled?: boolean
   /** A criança pode falar em vez de escrever para a equipe (14/10/2026). */
+  messageVoice?: boolean
   voiceInput?: boolean
   /** O gravador das falas da Cena Viva no Estúdio da aula (a chave dos pais, 07/12/2026). */
   recordedSpeech?: boolean
@@ -131,7 +135,7 @@ const SHARE_WALLS = createStudioShareWalls()
 export function LessonPlayer(props: Props) {
   return (
     <LessonResume lesson={props.lesson} viewerId={props.viewerId}>
-      {(lesson) => <ResumedLessonPlayer {...props} lesson={lesson} />}
+      {(lesson, reread) => <ResumedLessonPlayer {...props} lesson={lesson} reread={reread} />}
     </LessonResume>
   )
 }
@@ -148,16 +152,39 @@ function ResumedLessonPlayer({
   shareUrl,
   lessonDraftsEnabled = false,
   voiceInput = false,
+  messageVoice = voiceInput,
   recordedSpeech = false,
   cenaViva,
   creatorBand,
   ponteAberta = false,
   moedas = null,
-}: Props) {
+  reread,
+}: Props & { reread: RereadLesson }) {
   const router = useRouter()
-  // Junta os pedidos e espera a atividade ampliada fechar (ver `use-lesson-refresh`).
-  const refreshLesson = useLessonRefresh(() => router.refresh())
   const { lessonCompleted, celebrationClosed } = useLessonCompletionRefresh()
+  // As duas juntam os pedidos e esperam a atividade ampliada fechar (ver `use-lesson-refresh`). No
+  // meio da aula só a AULA é relida: refazer a página a cada resposta fazia a tela piscar.
+  const refreshPage = useLessonRefresh(() => router.refresh())
+  const [saldo, setSaldo] = useState(moedas)
+  useEffect(() => setSaldo(moedas), [moedas])
+  const refreshLesson = useLessonReread(reread, refreshPage, () => {
+    // XP, moedas e ferramentas do layout ficam para quando a criança sair da aula (ou fechar a festa).
+    lessonCompleted()
+    if (moedas === null) return
+    void apiGet<GamificationMeView>('/api/members/gamification/me')
+      .then((view) => {
+        if (view.coins && !view.coins.unlimited) setSaldo(view.coins.balance)
+      })
+      .catch(() => {})
+  })
+  // "Ver meu jogo" na festa: os blocos Estúdio da aula dizem o jogo de agora.
+  const jogos = useRef(new Map<string, LessonGameSource>())
+  const registerLessonGame = useCallback((blockId: string, game: LessonGameSource) => {
+    jogos.current.set(blockId, game)
+    return () => {
+      if (jogos.current.get(blockId) === game) jogos.current.delete(blockId)
+    }
+  }, [])
   const learning = useLessonLearning(lesson, viewerId)
   // Uma nuvem por perfil e por aba (ver `lessonDraftCloudFor`): sobrevive à troca de fase e ao
   // StrictMode. No servidor não há nuvem (e o bloco não desenha nada sem ela).
@@ -229,6 +256,7 @@ function ResumedLessonPlayer({
     progressAfter: CourseProgressView
     publicationPending: boolean
     gamification: GamificationDelta | null
+    jogo: LessonGame | null
   } | null>(null)
   const courseHref = `/cursos/${encodeURIComponent(course.slug)}`
   // A aula da Faísca e a do Explorador (propostas visuais de 11/12/2026, pranchas P5 a P7): barra de
@@ -314,6 +342,7 @@ function ResumedLessonPlayer({
           course.milestones?.showcased === false &&
           Boolean(course.showcaseLessonId),
         gamification: res?.gamification ?? null,
+        jogo: jogoDaAula(lesson, jogos.current),
       })
       // A celebração usa a resposta. O layout guarda a atualização até ela fechar ou a rota
       // mudar: navegar sozinho não rebusca o menu com XP, moedas e ferramentas conquistadas.
@@ -323,8 +352,7 @@ function ResumedLessonPlayer({
       setCompleting(false)
     }
   }, [
-    lesson.id,
-    lesson.sections,
+    lesson,
     secao?.index,
     course.progress,
     course.milestones?.showcased,
@@ -341,7 +369,7 @@ function ResumedLessonPlayer({
       streakHidden,
       viewerWatermark,
       viewerId,
-      voiceInput,
+      voiceInput: messageVoice,
       recordedSpeech,
       cenaViva,
       creatorBand,
@@ -361,6 +389,8 @@ function ResumedLessonPlayer({
       refreshAfterLearning: refreshLesson,
       refreshAfterQuiz: refreshLesson,
       refreshAfterStudio: refreshLesson,
+      refreshPage,
+      registerLessonGame,
       lessonDrafts,
       // C3b: em casa, o perfil assumido da escola envia o desenho do Pinta pelo objeto canônico
       // (revisão do C3b) e a galeria é a da aula (D3); antes da admissão, o editor não abre.
@@ -397,7 +427,7 @@ function ResumedLessonPlayer({
       course.slug,
       viewerWatermark,
       viewerId,
-      voiceInput,
+      messageVoice,
       recordedSpeech,
       cenaViva,
       creatorBand,
@@ -411,6 +441,8 @@ function ResumedLessonPlayer({
       aoVerificar,
       aoPrever,
       refreshLesson,
+      refreshPage,
+      registerLessonGame,
       lessonDrafts,
       draftSource,
       schoolOriginCreationSource,
@@ -508,7 +540,7 @@ function ResumedLessonPlayer({
                   cursoHref={courseHref}
                   cursoNome={course.title}
                   percentual={partesFeitas(lesson.sectionProgress, secao ?? posicaoInicial)}
-                  moedas={moedas}
+                  moedas={saldo}
                   aulaNome={construtor ? lesson.title : undefined}
                 />
               ) : faisca ? (
@@ -652,6 +684,7 @@ function ResumedLessonPlayer({
             ganhos={celebration.gamification}
             mostrarDias={!streakHidden}
             mostrarLiga={rankingShown}
+            jogo={celebration.jogo}
             feitos={(ultimaCumprida?.objectives ?? [])
               .filter((objetivo) => objetivo.passed)
               .map((objetivo) => objetivo.label)}
@@ -666,6 +699,7 @@ function ResumedLessonPlayer({
         ) : celebration && (explorador || construtor) ? (
           <ExploradorAulaConcluida
             ganhos={celebration.gamification}
+            jogo={celebration.jogo}
             casos={construtor && ultimaCumprida ? casosQueBatem(ultimaCumprida) : null}
             sequencia={construtor && !streakHidden}
             investigacao={inventor ? investigacaoDaAulaNoAparelho(viewerId, lesson.id) : null}
@@ -724,6 +758,7 @@ function ResumedLessonPlayer({
               .map((objetivo) => objetivo.label)}
             proximaHref={nextLessonHref}
             cursoHref={courseHref}
+            jogo={celebration.jogo}
             publicacaoPendente={celebration.publicationPending}
             onFechar={() => {
               setCelebration(null)
@@ -749,6 +784,25 @@ function ResumedLessonPlayer({
       </FaixaDaAula>
     </LessonPlayerProvider>
   )
+}
+
+/**
+ * O jogo que a festa mostra: o do último bloco Estúdio da aula, na ordem das partes. Aula sem
+ * Estúdio (Matemática, por exemplo) não tem.
+ */
+function jogoDaAula(
+  lesson: LessonDetailView,
+  jogos: ReadonlyMap<string, LessonGameSource>,
+): LessonGame | null {
+  const ordem = (lesson.sections ?? []).flatMap((parte) => [
+    ...parte.blockIds,
+    ...(parte.workspaceBlockId ? [parte.workspaceBlockId] : []),
+  ])
+  for (const id of ordem.length ? ordem.reverse() : [...jogos.keys()].reverse()) {
+    const jogo = jogos.get(id)?.read()
+    if (jogo) return jogo
+  }
+  return null
 }
 
 /** Os testes da aula no diário deste aparelho (as placas do fim do Inventor). */

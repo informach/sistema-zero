@@ -3,12 +3,12 @@
   "clips": [
     {
       "clipKey": "olitef-explorador-fundamentos-a05-p01",
-      "topic": "juros-simples",
+      "topic": "metade",
       "interventions": []
     },
     {
       "clipKey": "olitef-explorador-fundamentos-a05-p02",
-      "topic": "juros-compostos",
+      "topic": "descontos",
       "interventions": []
     }
   ],

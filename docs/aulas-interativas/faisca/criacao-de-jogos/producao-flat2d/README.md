@@ -2,7 +2,7 @@
 
 Comece pelo [guia de produção e revisão](../../../../../scripts/cursos/estudio/REVISAO-DAS-AULAS.md). Entregue os vídeos em `Vídeos/Sistema Zero - Estudio SVG/Faísca/Criação de Jogos/NN - Nome do jogo/` e mantenha os editáveis no acervo privado.
 
-São sete cursos curtos, com 36 clipes em 12 aulas, 480 planos e cerca de 36 minutos (tempo estimado pela fala). Eles seguem o [contrato de storyboard](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md) e a [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). A revisão que deu forma a esta versão está em [REVIEW.md](REVIEW.md).
+São sete cursos curtos, com 36 clipes em 13 aulas, 480 planos e cerca de 36 minutos (tempo estimado pela fala). Eles seguem o [contrato de storyboard](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md) e a [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). A revisão que deu forma a esta versão está em [REVIEW.md](REVIEW.md).
 
 | Ordem | Curso | A ideia | Vídeos | Tempo | Storyboard |
 | --- | --- | --- | --- | --- | --- |
@@ -347,16 +347,11 @@ As regras 1 a 5 e a 9 vieram da revisão de Oi, Gato! em 23/12/2026; a 17 e a 18
 
 Peças para desenhar junto do clipe que as usa: os quadrados no chão do quintal e a linha do trajeto (a03-p01), o interruptor, a lâmpada do teto e o chinelo (a05-p01) e as três estrelas de papel e a caixa com um coração (a06-p01).
 
-## "Conheça a aula"
+## Entrada da aula e acesso à atividade
 
-O bloco ensina a usar a página no momento em que a criança encontra cada coisa pela primeira vez. Não existe curso separado para isso.
+Comece cada parte diretamente pelo vídeo. Deixe o bloco “Conheça a aula” fora dos manifestos enquanto a apresentação estiver em revisão. Preserve a orientação do Zappy e a atividade da parte.
 
-| Tema | Onde entra | O que a criança acabou de encontrar |
-| --- | --- | --- |
-| O vídeo | Oi, Gato!, parte 1 | O primeiro vídeo da trilha |
-| O Estúdio | Oi, Gato!, parte 2 | A primeira montagem |
-| O jogo | Toca que eu pulo, parte 1 | Uma brincadeira de tocar |
-| Os botões | O caminho da estrela, parte 2 | Tentar de novo e desfazer |
+No Admin, ative **Trancar a atividade até o vídeo ser visto** nos sete cursos da Faísca. Confira com um perfil de aluno na primeira visita. O jogo interativo deve abrir aos 90% do vídeo da parte. O Estúdio fica disponível desde o início para a criança montar junto. Mantenha também a liberação de uma aula por vez.
 
 ## Pontos para conferir ao remontar os vídeos
 

@@ -58,7 +58,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Pagar com moedas ajuda a trocar coisas e comparar preços. Se o suco custa mais, o que sobra para a volta?",
+          "O dinheiro ajuda a trocar e a comparar preços. Duas moedas de 50 centavos valem 1 real. Quatro de 25 centavos também.",
           "Mostre uma escolha e peça à criança que a mude e confira o resultado."
         ],
         "professionalGuidance": [
@@ -313,7 +313,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "O saldo é o que há na conta. O Pix leva dinheiro entre contas de bancos ou de outras instituições. Confira o nome com um adulto.",
+          "O saldo é o que há na conta. O Pix leva dinheiro entre contas de bancos ou de outras instituições. Antes de enviar, confira o nome de quem vai receber.",
           "Mostre uma escolha e peça à criança que a mude e confira o resultado."
         ],
         "professionalGuidance": [
@@ -787,7 +787,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Saldo é o que fica depois das entradas e saídas. Confira se todas são do mesmo período.",
+          "Anotar o que entra e o que sai é fazer um orçamento. Saldo é o que fica no final do período.",
           "Mostre uma escolha e peça à criança que a mude e confira o resultado."
         ],
         "professionalGuidance": [
@@ -1496,7 +1496,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Duas metades iguais formam o todo. Se o total dobrar, cada metade também dobra.",
+          "O total é 100%. Metade é 50%. Uma de quatro partes iguais é 25%. Uma de dez é 10%.",
           "Mostre uma escolha e peça à criança que a mude e confira o resultado."
         ],
         "professionalGuidance": [
@@ -1518,7 +1518,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Metade de um grupo” do curso de educação financeira."
+              "Assista à parte de vídeo “Cem quadradinhos” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -1614,8 +1614,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Mova metade das fichas para o outro pote.",
-                    "hints": ["Metade é uma de duas partes iguais. Compare as fileiras."],
+                    "prompt": "Abra as duas pistas e pense nos quatro grupos.",
+                    "hints": ["Reparta as oito fichas em quatro grupos iguais. Conte um grupo."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "game": 7, "round": 3 },
                     "solution": {
@@ -1623,16 +1623,16 @@
                       "accepted": [
                         {
                           "mechanic": "vila",
-                          "a": 7,
-                          "b": 0,
+                          "a": 1,
+                          "b": 1,
                           "c": 0,
                           "links": [-1, -1],
-                          "answer": 4,
+                          "answer": 1,
                           "idea": -1
                         }
                       ],
-                      "explanation": "Dois grupos de 7 formam 14. Cada um tem metade do total.",
-                      "hint": "Metade é uma de duas partes iguais. Compare as fileiras."
+                      "explanation": "Oito fichas em quatro grupos iguais dão duas em cada um. Então 25% de 8 é 2.",
+                      "hint": "Reparta as oito fichas em quatro grupos iguais. Conte um grupo."
                     }
                   }
                 },
@@ -1733,7 +1733,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Um desconto tira parte do preço. O próximo aumento usa o preço que ficou.",
+          "Um desconto tira parte do preço. O próximo aumento usa o preço que ficou. 10% é uma de dez partes iguais.",
           "Mostre uma escolha e peça à criança que a mude e confira o resultado."
         ],
         "professionalGuidance": [
@@ -1771,8 +1771,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Aplique cada etiqueta ao preço que está na vitrine.",
-                    "hints": ["O sinal de menos tira. O de mais junta ao preço atual."],
+                    "prompt": "Aplique o desconto de 25% ao preço da vitrine.",
+                    "hints": ["25% é uma de quatro partes iguais. Uma parte de 8 vale 2."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "game": 8, "round": 1 },
                     "solution": {
@@ -1788,8 +1788,8 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "O preço começou em 8 e chegou a 6.",
-                      "hint": "O sinal de menos tira. O de mais junta ao preço atual."
+                      "explanation": "25% de 8 é 2. O preço foi de 8 para 6.",
+                      "hint": "25% é uma de quatro partes iguais. Uma parte de 8 vale 2."
                     }
                   }
                 },
@@ -1811,8 +1811,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Aplique cada etiqueta ao preço que está na vitrine.",
-                    "hints": ["O sinal de menos tira. O de mais junta ao preço atual."],
+                    "prompt": "Aplique o aumento de 10% ao preço da vitrine.",
+                    "hints": ["10% é uma de dez partes iguais. Uma parte de 10 vale 1."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "game": 8, "round": 2 },
                     "solution": {
@@ -1824,12 +1824,12 @@
                           "b": 0,
                           "c": 0,
                           "links": [-1, -1],
-                          "answer": 0,
+                          "answer": 2,
                           "idea": -1
                         }
                       ],
-                      "explanation": "O preço começou em 10 e chegou a 12.",
-                      "hint": "O sinal de menos tira. O de mais junta ao preço atual."
+                      "explanation": "10% de 10 é 1. O preço foi de 10 para 11.",
+                      "hint": "10% é uma de dez partes iguais. Uma parte de 10 vale 1."
                     }
                   }
                 },
@@ -1990,7 +1990,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “O juro de cada rodada” do curso de educação financeira."
+              "Assista à parte de vídeo “O juro e a taxa” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -2227,7 +2227,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “A bola de neve” do curso de educação financeira."
+              "Assista à parte de vídeo “Juros simples e juros compostos” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -2938,7 +2938,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “O que a notícia conta?” do curso de educação financeira."
+              "Assista à parte de vídeo “A Selic e o empréstimo” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -3179,7 +3179,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Feito hoje ou já existia?” do curso de educação financeira."
+              "Assista à parte de vídeo “O PIB: o que foi feito” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -3878,7 +3878,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "A regra pode usar uma taxa fixa, uma referência que muda ou as duas juntas. Renda fixa também tem riscos.",
+          "Prefixada já está decidida. Pós-fixada segue um número, como o CDI. Híbrida junta as duas. Renda fixa também tem riscos.",
           "Mostre uma escolha e peça à criança que a mude e confira o resultado."
         ],
         "professionalGuidance": [
@@ -3900,7 +3900,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “O que já está decidido?” do curso de educação financeira."
+              "Assista à parte de vídeo “Três bilhetes” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -3917,9 +3917,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Ligue cada placa ao desenho que combina com ela.",
-                    "hints": [
-                      "A taxa já está escrita no contrato. Depende de uma referência que muda."
-                    ],
+                    "hints": ["A taxa já foi decidida no começo. Segue um número que pode mudar."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "game": 17, "round": 1 },
                     "solution": {
@@ -3935,8 +3933,8 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "Você ligou as duas placas! Taxa definida. A taxa já está escrita no contrato. Taxa que acompanha. Depende de uma referência que muda.",
-                      "hint": "A taxa já está escrita no contrato. Depende de uma referência que muda."
+                      "explanation": "Você ligou as duas placas! Prefixada. A taxa já foi decidida no começo. Pós-fixada. Segue um número que pode mudar.",
+                      "hint": "A taxa já foi decidida no começo. Segue um número que pode mudar."
                     }
                   }
                 },
@@ -3960,7 +3958,7 @@
                     "version": 1,
                     "prompt": "Escolha um carimbo para cada recado.",
                     "hints": [
-                      "Taxa definida. A taxa já está escrita no contrato. Taxa que acompanha. Depende de uma referência que muda."
+                      "Prefixada. A taxa já foi decidida no começo. Pós-fixada. Segue um número que pode mudar."
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "game": 17, "round": 2 },
@@ -3977,8 +3975,8 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "As duas pistas conferem. Taxa definida. A taxa vale até o vencimento. Taxa que acompanha. A regra acompanha o CDI.",
-                      "hint": "Taxa definida. A taxa já está escrita no contrato. Taxa que acompanha. Depende de uma referência que muda."
+                      "explanation": "As duas pistas conferem. Prefixada. A taxa é de 5% ao ano até o fim. Pós-fixada. A regra acompanha o CDI.",
+                      "hint": "Prefixada. A taxa já foi decidida no começo. Pós-fixada. Segue um número que pode mudar."
                     }
                   }
                 },
@@ -4159,7 +4157,7 @@
                     "version": 1,
                     "prompt": "Ligue cada placa ao desenho que combina com ela.",
                     "hints": [
-                      "Acompanha preços do consumo das famílias. Inclui preços ao produtor, consumo e construção."
+                      "Acompanha preços do consumo das famílias. Junta preços de fábricas, de lojas e de obras."
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "game": 18, "round": 1 },
@@ -4176,8 +4174,8 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "Você ligou as duas placas! IPCA. Acompanha preços do consumo das famílias. IGP-M. Inclui preços ao produtor, consumo e construção.",
-                      "hint": "Acompanha preços do consumo das famílias. Inclui preços ao produtor, consumo e construção."
+                      "explanation": "Você ligou as duas placas! IPCA. Acompanha preços do consumo das famílias. IGP-M. Junta preços de fábricas, de lojas e de obras.",
+                      "hint": "Acompanha preços do consumo das famílias. Junta preços de fábricas, de lojas e de obras."
                     }
                   }
                 },
@@ -4201,7 +4199,7 @@
                     "version": 1,
                     "prompt": "Escolha um carimbo para cada recado.",
                     "hints": [
-                      "IPCA. Acompanha preços do consumo das famílias. IGP-M. Inclui preços ao produtor, consumo e construção."
+                      "IPCA. Acompanha preços do consumo das famílias. IGP-M. Junta preços de fábricas, de lojas e de obras."
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "game": 18, "round": 2 },
@@ -4219,7 +4217,7 @@
                         }
                       ],
                       "explanation": "As duas pistas conferem. IPCA. Pesquisa de preços para famílias. IGP-M. Pesquisa mais ampla com construção.",
-                      "hint": "IPCA. Acompanha preços do consumo das famílias. IGP-M. Inclui preços ao produtor, consumo e construção."
+                      "hint": "IPCA. Acompanha preços do consumo das famílias. IGP-M. Junta preços de fábricas, de lojas e de obras."
                     }
                   }
                 },
@@ -4599,7 +4597,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Ao comprar um título público federal, você empresta ao Tesouro Nacional. Cada título tem regras e prazos.",
+          "Quem compra um título público empresta ao Tesouro Nacional. O Tesouro Direto é o programa para comprar esses títulos pela internet.",
           "Mostre uma escolha e peça à criança que a mude e confira o resultado."
         ],
         "professionalGuidance": [
@@ -4720,7 +4718,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Compare os dois cartões para resolver o caso.",
-                    "hints": ["Separe o lugar da compra de quem recebeu o empréstimo."],
+                    "hints": ["Separe o caminho da compra de quem recebeu o empréstimo."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "game": 20, "round": 3 },
                     "solution": {
@@ -4736,8 +4734,8 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "O Tesouro Nacional é o devedor. O aplicativo é o caminho da compra.",
-                      "hint": "Separe o lugar da compra de quem recebeu o empréstimo."
+                      "explanation": "O Tesouro Nacional recebeu o empréstimo e devolve o dinheiro. O Tesouro Direto é o caminho da compra.",
+                      "hint": "Separe o caminho da compra de quem recebeu o empréstimo."
                     }
                   }
                 },
@@ -4838,7 +4836,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "No CDB, o banco que emite o papel recebe o empréstimo. O aplicativo pode ser só a vitrine.",
+          "No CDB, quem recebe o empréstimo é o banco que emite o papel. Na debênture, quem recebe é uma empresa.",
           "Mostre uma escolha e peça à criança que a mude e confira o resultado."
         ],
         "professionalGuidance": [
@@ -4860,7 +4858,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Empréstimo ou pedacinho?” do curso de educação financeira."
+              "Assista à parte de vídeo “CDB: emprestar para o banco” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -5079,7 +5077,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "As regras de proteção dizem quais produtos entram, quais instituições participam e até quanto se cobre.",
+          "O FGC é uma proteção com regras. Elas dizem quais produtos entram, quais instituições participam e até quanto ele cobre.",
           "Mostre uma escolha e peça à criança que a mude e confira o resultado."
         ],
         "professionalGuidance": [
@@ -5101,7 +5099,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Uma proteção com regras” do curso de educação financeira."
+              "Assista à parte de vídeo “FGC: um escudo com regras” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -5320,7 +5318,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Quem compra uma ação vira sócio. O preço pode cair ou subir. A empresa pode repartir lucros como dividendos.",
+          "Quem compra uma ação vira sócio. O preço sobe e desce: isso é renda variável. A empresa pode repartir lucros como dividendos.",
           "Mostre uma escolha e peça à criança que a mude e confira o resultado."
         ],
         "professionalGuidance": [
@@ -5342,7 +5340,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Um pedacinho da empresa” do curso de educação financeira."
+              "Assista à parte de vídeo “Ação: um pedacinho da empresa” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -5581,7 +5579,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “A feira e o placar” do curso de educação financeira."
+              "Assista à parte de vídeo “B3: a bolsa do Brasil” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -5793,7 +5791,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "A loja mandou uma mensagem. Lia vai olhar os detalhes com um adulto.",
+        "startingInstructions": "A loja mandou uma mensagem. Lia vai olhar os detalhes com calma.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -6272,7 +6270,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "O Banco Central supervisiona bancos. A CVM acompanha o mercado de valores mobiliários. Seguros ficam com a Susep e a previdência complementar fechada com a Previc.",
+          "O Banco Central supervisiona bancos. A CVM cuida do mercado de ações e de outros investimentos. A Susep cuida dos seguros. A Previc cuida de alguns planos de aposentadoria.",
           "Mostre uma escolha e peça à criança que a mude e confira o resultado."
         ],
         "professionalGuidance": [
@@ -6311,7 +6309,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Ligue cada placa ao desenho que combina com ela.",
-                    "hints": ["Supervisiona bancos. Acompanha o mercado de valores mobiliários."],
+                    "hints": [
+                      "Supervisiona bancos. Cuida do mercado de ações e de outros investimentos."
+                    ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "game": 27, "round": 1 },
                     "solution": {
@@ -6327,8 +6327,8 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "Você ligou as duas placas! Banco Central. Supervisiona bancos. CVM. Acompanha o mercado de valores mobiliários.",
-                      "hint": "Supervisiona bancos. Acompanha o mercado de valores mobiliários."
+                      "explanation": "Você ligou as duas placas! Banco Central. Supervisiona bancos. CVM. Cuida do mercado de ações e de outros investimentos.",
+                      "hint": "Supervisiona bancos. Cuida do mercado de ações e de outros investimentos."
                     }
                   }
                 },
@@ -6352,7 +6352,7 @@
                     "version": 1,
                     "prompt": "Escolha um carimbo para cada recado.",
                     "hints": [
-                      "Banco Central. Supervisiona bancos. CVM. Acompanha o mercado de valores mobiliários."
+                      "Banco Central. Supervisiona bancos. CVM. Cuida do mercado de ações e de outros investimentos."
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "game": 27, "round": 2 },
@@ -6370,7 +6370,7 @@
                         }
                       ],
                       "explanation": "As duas pistas conferem. Banco Central. Acompanha instituições bancárias. CVM. Supervisiona o mercado de ações.",
-                      "hint": "Banco Central. Supervisiona bancos. CVM. Acompanha o mercado de valores mobiliários."
+                      "hint": "Banco Central. Supervisiona bancos. CVM. Cuida do mercado de ações e de outros investimentos."
                     }
                   }
                 },
@@ -6409,7 +6409,7 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "A CVM acompanha o mercado de valores mobiliários. Cada supervisor tem seu campo.",
+                      "explanation": "A CVM cuida do mercado de ações e de outros investimentos. Cada supervisor tem seu campo.",
                       "hint": "Volte aos dois cartões. Procure o que mostra uma ação."
                     }
                   }
@@ -6509,7 +6509,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Cada sigla aponta uma referência. Descubra que referência a regra usa antes de comparar dois rendimentos.",
+          "Cada sigla aponta uma referência. A TR, a Taxa Referencial, é um número que entra na conta da poupança. Descubra a referência da regra antes de comparar dois rendimentos.",
           "Mostre uma escolha e peça à criança que a mude e confira o resultado."
         ],
         "professionalGuidance": [
@@ -7714,7 +7714,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Empréstimo ou pedacinho?” do curso de educação financeira."
+              "Assista à parte de vídeo “CDB: emprestar para o banco” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -7927,7 +7927,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "O RDC é um depósito cooperativo. No exemplo, o RDB é bancário. O FGCoop protege depósitos elegíveis de instituições cooperativas associadas.",
+          "O RDC é um depósito cooperativo. No exemplo, o RDB é bancário. O FGCoop protege, até um limite, os depósitos que a regra dele diz, nas cooperativas que fazem parte dele.",
           "Mostre uma escolha e peça à criança que a mude e confira o resultado."
         ],
         "professionalGuidance": [
@@ -7949,7 +7949,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Empréstimo ou pedacinho?” do curso de educação financeira."
+              "Assista à parte de vídeo “CDB: emprestar para o banco” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -8049,7 +8049,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O FGCoop protege depósitos elegíveis de cooperativas. Abra os recibos.",
+                    "prompt": "O FGCoop protege, até um limite, os depósitos que estão na regra dele. Abra os recibos.",
                     "hints": ["Procure o cartão das pessoas reunidas na cooperativa."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "game": 34, "round": 3 },
@@ -8188,7 +8188,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Uma proteção com regras” do curso de educação financeira."
+              "Assista à parte de vídeo “FGC: um escudo com regras” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -8427,7 +8427,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “A feira e o placar” do curso de educação financeira."
+              "Assista à parte de vídeo “B3: a bolsa do Brasil” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -8664,7 +8664,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “A feira e o placar” do curso de educação financeira."
+              "Assista à parte de vídeo “B3: a bolsa do Brasil” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -8903,7 +8903,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Um pedacinho da empresa” do curso de educação financeira."
+              "Assista à parte de vídeo “Ação: um pedacinho da empresa” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -9116,7 +9116,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "A moeda separada para a meta ainda é sua, mas não está livre para o almoço.",
+          "Decidir o lugar de cada moeda é fazer um orçamento. A moeda da meta ainda é sua, mas não está livre para o almoço.",
           "Mostre uma escolha e peça à criança que a mude e confira o resultado."
         ],
         "professionalGuidance": [
@@ -9364,7 +9364,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "O azul repete o grupo do início. O verde usa o saldo atualizado. Dobrar é uma regra deste jogo.",
+          "O azul usa sempre o começo, como nos juros simples. O verde usa o saldo de agora, como nos juros compostos. Dobrar é uma regra deste jogo.",
           "Mostre uma escolha e peça à criança que a mude e confira o resultado."
         ],
         "professionalGuidance": [
@@ -9386,7 +9386,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “A bola de neve” do curso de educação financeira."
+              "Assista à parte de vídeo “Juros simples e juros compostos” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -10336,7 +10336,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Um pedacinho da empresa” do curso de educação financeira."
+              "Assista à parte de vídeo “Ação: um pedacinho da empresa” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",

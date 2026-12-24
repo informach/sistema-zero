@@ -1,6 +1,6 @@
 # A prensa de estampas
 
-Contar repetições de um par e prever o desenho produzido.
+Contar repetições de um par, prever o desenho produzido e dar a cada máquina o comando que ela conhece.
 
 EF02CO02 · EF02CO03
 
@@ -27,6 +27,14 @@ computacao-explorador-a03-p02
 **Faça você.** Agora o pedido é outro. Copie a tira nova.
 
 **Pistas.** Compare o início dos dois carimbos. Quantos corações há no pedido?
+
+## Cada máquina, um comando
+
+Terceiro momento do Faça você, sem vídeo novo: retoma a ideia de A faixa da feira.
+
+**Faça você.** A calculadora quer juntar 2 e 3. Que comando ela entende?
+
+**Pistas.** Olhe a máquina: ela tem rodas ou tem números? O que cada máquina sabe fazer?
 
 ## Para observar
 

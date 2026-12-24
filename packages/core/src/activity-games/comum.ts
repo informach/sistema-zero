@@ -34,6 +34,59 @@ export const EXPLORADOR_ARROWS = ['cima', 'direita', 'baixo', 'esquerda', 'diago
 /** Explorador Avançado: para onde aponta o bico da bota (o giro de um quarto de volta). */
 export const EXPLORADOR_BOOT_DIRECTIONS = ['cima', 'direita', 'baixo', 'esquerda'] as const
 
+/** Explorador · o conteúdo do ano: as figuras que o quadro e o cartão desenham. */
+export const ANO_FIGURAS = [
+  'cubo',
+  'paralelepipedo',
+  'piramide',
+  'cone',
+  'cilindro',
+  'esfera',
+  'planta-cubo',
+  'planta-paralelepipedo',
+  'planta-piramide',
+  'planta-cone',
+  'planta-cilindro',
+  'triangulo',
+  'quadrado',
+  'retangulo',
+  'trapezio',
+  'paralelogramo',
+  'losango',
+  'pentagono',
+  'hexagono',
+  'circulo',
+  'caixa',
+  'dado',
+  'lata',
+  'bola',
+  'chapeu',
+  'maca',
+  'banana',
+  'uva',
+  'laranja',
+  'bolinha',
+  'flor',
+  'lapis',
+  'meia',
+  'peixe',
+  'estrela',
+  'sol',
+  'lua',
+  'gato',
+  'cachorro',
+  'passaro',
+  'coelho',
+  'livro',
+  'copo',
+  'seta',
+  'bandeira',
+  'letra-a',
+  'letra-f',
+  'letra-f-espelhada',
+] as const
+export type AnoFigura = (typeof ANO_FIGURAS)[number]
+
 const id = z.string().regex(/^[a-z][a-z0-9_-]{0,39}$/)
 const int = (min: number, max: number) => z.number().int().min(min).max(max)
 const unique = (values: readonly unknown[]) =>
@@ -98,6 +151,15 @@ const cardOption = z.discriminatedUnion('kind', [
    * Explorador Avançado: a bota depois de girar e espelhar. `aponta` é para onde vai o bico;
    * `espelhada` diz se ela passou pelo espelho em pé (o calcanhar troca de lado).
    */
+  z
+    .strictObject({
+      /** Explorador · o conteúdo do ano: o nome ou a medida escrita, com o desenho se ajudar. */
+      kind: z.literal('texto'),
+      label: z.string().trim().min(1).max(60),
+      figura: z.enum(ANO_FIGURAS).optional(),
+      gira: int(0, 345).optional(),
+    })
+    .readonly(),
   z
     .strictObject({
       kind: z.literal('bota'),

@@ -135,6 +135,7 @@ export function PixelQuadros({
           onClick={() => escolherQuadro(index)}
         >
           <PixelImagem
+            face={asset.carinha}
             bitmap={flattenCelsOrBlank(frame, asset.layers)}
             colors={colors}
             className="pin-faisca-quadro__svg"
@@ -197,6 +198,7 @@ export function PixelTocador(): JSX.Element | null {
       data-quadro={indice + 1}
     >
       <PixelImagem
+        face={dados.asset.carinha}
         bitmap={frame ? flattenCelsOrBlank(frame, dados.asset.layers) : null}
         colors={colors}
         rotulo={P.tocandoAria}

@@ -4,6 +4,15 @@ Três níveis de dificuldade, com perguntas autorais e seleção do acervo exist
 
 As atividades existentes conservam origem e chave. Importar um pacote local não comprova migração de bibliotecas persistidas; conferir a prévia antes de aplicar. Não apagar bibliotecas antigas nem retirar direitos ou tentativas. Itens reservados não entram na prática. Os exemplos didáticos dos cursos não usam as sementes dos simulados.
 
+## O conteúdo do ano: de 18 para 32 jogos (24/12/2026)
+
+Cada nível passa a ter **32 jogos de 3 rodadas (96 rodadas)**, um por aula do curso, em **8 acampamentos**. Os jogos 1 a 18 são os descritos abaixo. Os 14 novos (19 a 32) cobrem o que faltava do programa do Canguru P e da OBMEP Mirim e das habilidades da BNCC do 2º e do 3º ano: números até o milhar, reta e conta de cabeça, conta com troca, vezes, repartir, partes do inteiro, sólidos e caixa aberta, figuras congruentes, espelho e dobra, relógio, litro, quilo e metro, chance, pesquisa e pistas.
+
+- A rodada 3 continua sendo o cartão de A a E. Os três níveis têm os mesmos assuntos, com números e passos maiores.
+- Três brincadeiras são de criar, na tela: montar a **planta** de um lugar e traçar um caminho nela, montar **contas diferentes com o mesmo resultado** e **inventar um problema** escolhendo os pedaços da história. O servidor aceita toda resposta que cumpre a regra, não uma resposta só.
+- Fonte dos jogos novos: `packages/core/src/activity-games/catalog-explorador-ano-basico.ts`, `-intermediario.ts` e `-avancado.ts`. O quadro de cada rodada fica em `activity-games/explorador/aula-exp-ano.ts`; as capas, em `explorador-ano.ts`.
+- Teste: `packages/core/tests/explorador-conteudo-do-ano.test.ts` e `packages/member-shell/tests/aula-exp-ano.test.ts`, que joga todas as rodadas só com toques.
+
 Os tópicos ausentes no banco novo continuam cobertos por atividades curadas e pelas experiências; a matriz geral mostra as referências.
 
 ## Básico · versão 2: 18 jogos (16/12/2026)

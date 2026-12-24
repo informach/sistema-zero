@@ -109,7 +109,7 @@
           },
           {
             "key": "questao-08",
-            "statement": "Questão 8: A balança com pesos marcados.",
+            "statement": "Questão 8: A unidade de medida.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -149,7 +149,7 @@
           },
           {
             "key": "questao-13",
-            "statement": "Questão 13: Quem está entre dois na fila.",
+            "statement": "Questão 13: O que é certeza e o que só pode ser.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -165,7 +165,7 @@
           },
           {
             "key": "questao-15",
-            "statement": "Questão 15: A unidade de medida.",
+            "statement": "Questão 15: Tirar abrindo a centena e a dezena.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -189,7 +189,7 @@
           },
           {
             "key": "questao-18",
-            "statement": "Questão 18: Provar que é o menor.",
+            "statement": "Questão 18: Quem fala a verdade.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -221,7 +221,7 @@
           },
           {
             "key": "questao-22",
-            "statement": "Questão 22: A figura que cresce.",
+            "statement": "Questão 22: Linhas e colunas sem repetir.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -229,7 +229,7 @@
           },
           {
             "key": "questao-23",
-            "statement": "Questão 23: A vista de frente.",
+            "statement": "Questão 23: Juntar tudo e repartir.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -246,7 +246,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "São 24 questões, em 3 trechos com uma pausa entre eles. O Zappy lê cada questão. Dá para pular e voltar antes de entregar. A correção aparece depois de entregar. Não tem relógio: leva uns 60 minutos, com as pausas.",
+        "startingInstructions": "Esta prova é para quem está no 3º ano. São 24 questões, em 3 trechos com uma pausa entre eles. O Zappy lê cada questão. Dá para pular e voltar antes de entregar. A correção aparece depois de entregar. Não tem relógio: leva uns 60 minutos, com as pausas.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -821,30 +821,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um pacote e um peso de 2 quilos equilibram pesos de 5 e de 4 quilos. Quantos quilos pesa o pacote?",
+                    "prompt": "A mesa mede 6 palmos do papai. Um palmo do papai é do tamanho de 2 palmos do Dedé. Quantos palmos do Dedé mede a mesa?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "a",
-                          "label": "11"
-                        },
-                        {
-                          "id": "b",
-                          "label": "9"
-                        },
-                        {
-                          "id": "c",
                           "label": "3"
                         },
                         {
+                          "id": "b",
+                          "label": "6"
+                        },
+                        {
+                          "id": "c",
+                          "label": "8"
+                        },
+                        {
                           "id": "d",
-                          "label": "5"
+                          "label": "12"
                         },
                         {
                           "id": "e",
-                          "label": "7"
+                          "label": "4"
                         },
                         {
                           "id": "blank",
@@ -853,31 +853,32 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "e",
+                      "answerId": "d",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "a": "Somou todos os pesos, até o de 2, que está do lado do pacote.",
-                        "b": "9 é o outro lado inteiro. O pacote divide o lado dele com o peso de 2.",
-                        "c": "Tirou 2 só do peso de 5. O de 4 também está do outro lado.",
-                        "d": "5 é só um dos pesos do outro lado."
+                        "a": "Dividiu. O palmo do Dedé é menor, então cabe mais vezes.",
+                        "b": "O palmo do Dedé é menor que o do papai: cabe mais vezes na mesa.",
+                        "c": "Somou 6 e 2. Cada palmo do papai vira 2 do Dedé.",
+                        "e": "Tirou 2. Cada palmo do papai vira 2 do Dedé."
                       },
-                      "explanation": "Do outro lado há 5 + 4 = 9 quilos. Tirando o peso de 2, o pacote pesa 7."
+                      "explanation": "Cada palmo do papai vale 2 do Dedé. São 6 palmos do papai: 2 + 2 + 2 + 2 + 2 + 2 = 12."
                     },
                     "figure": {
                       "kind": "explorador",
-                      "title": "A balança em equilíbrio",
-                      "description": "Uma balança equilibrada. De um lado, um pacote com ponto de interrogação e um peso de 2 quilos. Do outro, pesos de 5 e de 4 quilos.",
-                      "desenho": "cp-balanca",
+                      "title": "A mesa medida em palmos",
+                      "description": "Uma mesa medida com 6 palmos do papai. Embaixo, 1 palmo do papai é do tamanho de 2 palmos do Dedé.",
+                      "desenho": "cp-palmos",
                       "valores": {
-                        "esquerda": ["?", 2],
-                        "direita": [5, 4],
-                        "unidade": "kg"
+                        "grandes": 6,
+                        "cabem": 2,
+                        "nomeA": "papai",
+                        "nomeB": "Dedé"
                       }
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "explorador-aula-09",
+                  "skillKey": "explorador-aula-16",
                   "problemFamilyKey": "simulado-explorador:adaptado-canguru-p:3pts",
                   "purpose": "assessment",
                   "domain": "common",
@@ -1187,30 +1188,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na fila de 12 crianças, o Dedé é o 2º da frente e a Debinha é a 2ª de trás. Quantas crianças há entre os dois?",
+                    "prompt": "Quatro torres têm alturas diferentes. Cada uma tem 3, 4, 5 ou 6 cubos. Qual frase é verdadeira com certeza?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "a",
-                          "label": "9"
+                          "label": "Duas torres têm 4 cubos."
                         },
                         {
                           "id": "b",
-                          "label": "10"
+                          "label": "A maior torre tem 5 cubos."
                         },
                         {
                           "id": "c",
-                          "label": "2"
+                          "label": "A primeira torre tem 3 cubos."
                         },
                         {
                           "id": "d",
-                          "label": "11"
+                          "label": "As quatro juntas têm 20 cubos."
                         },
                         {
                           "id": "e",
-                          "label": "8"
+                          "label": "Uma das torres tem 5 cubos."
                         },
                         {
                           "id": "blank",
@@ -1222,30 +1223,27 @@
                       "answerId": "e",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "a": "Contou a Debinha junto: ela é a 11ª da frente.",
-                        "b": "Tirou só os 2 de um lado. Faltou tirar os 2 do outro.",
-                        "c": "2 é o lugar de cada um, não quantos há entre eles.",
-                        "d": "11 é o lugar da Debinha, contando da frente."
+                        "a": "As alturas são todas diferentes. Nenhuma se repete.",
+                        "b": "São quatro alturas diferentes, de 3 a 6. A maior tem 6.",
+                        "c": "Pode ser, mas não é certeza. A de 3 pode estar em outro lugar.",
+                        "d": "3 + 4 + 5 + 6 são 18."
                       },
-                      "explanation": "Tire o Dedé e quem está na frente dele: 2. Tire a Debinha e quem está atrás dela: 2. Sobram 12 − 4 = 8 crianças."
+                      "explanation": "São quatro torres diferentes e só quatro alturas: 3, 4, 5 e 6. Cada altura aparece uma vez. Então uma delas tem 5 cubos."
                     },
                     "figure": {
                       "kind": "explorador",
-                      "title": "A fila de 12",
-                      "description": "Uma fila de 12 crianças: a primeira, reticências, o Dedé, reticências, a Debinha, reticências e a última. O Dedé é o 2º da frente e a Debinha é a 2ª de trás.",
-                      "desenho": "cp-fila",
+                      "title": "As torres escondidas",
+                      "description": "Quatro torres cobertas por panos, cada uma com um ponto de interrogação. Em cima está escrito: alturas diferentes, de 3 a 6 cubos.",
+                      "desenho": "ano-torres",
                       "valores": {
-                        "total": 12,
-                        "nomeA": "Dedé",
-                        "rotuloA": "2º da frente",
-                        "nomeB": "Debinha",
-                        "rotuloB": "2ª de trás"
+                        "torres": 4,
+                        "legenda": "Alturas diferentes: 3 a 6 cubos"
                       }
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "explorador-aula-04",
+                  "skillKey": "explorador-aula-13",
                   "problemFamilyKey": "simulado-explorador:adaptado-canguru-p:4pts",
                   "purpose": "assessment",
                   "domain": "common",
@@ -1334,30 +1332,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A mesa mede 6 palmos do papai. Um palmo do papai é do tamanho de 2 palmos do Dedé. Quantos palmos do Dedé mede a mesa?",
+                    "prompt": "O álbum tem lugar para 203 figurinhas. Bia já colou 78. Quantas faltam?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "a",
-                          "label": "3"
+                          "label": "135"
                         },
                         {
                           "id": "b",
-                          "label": "6"
+                          "label": "275"
                         },
                         {
                           "id": "c",
-                          "label": "8"
+                          "label": "225"
                         },
                         {
                           "id": "d",
-                          "label": "12"
+                          "label": "281"
                         },
                         {
                           "id": "e",
-                          "label": "4"
+                          "label": "125"
                         },
                         {
                           "id": "blank",
@@ -1366,32 +1364,31 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "d",
+                      "answerId": "e",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "a": "Dividiu. O palmo do Dedé é menor, então cabe mais vezes.",
-                        "b": "O palmo do Dedé é menor que o do papai: cabe mais vezes na mesa.",
-                        "c": "Somou 6 e 2. Cada palmo do papai vira 2 do Dedé.",
-                        "e": "Tirou 2. Cada palmo do papai vira 2 do Dedé."
+                        "a": "Abriu a dezena e esqueceu que ficou uma a menos.",
+                        "b": "Em cada casa, tirou o menor do maior. É o 78 que sai do 203.",
+                        "c": "Abriu a centena e esqueceu que ficou uma a menos.",
+                        "d": "Somou. Faltar é tirar o que já foi colado."
                       },
-                      "explanation": "Cada palmo do papai vale 2 do Dedé. São 6 palmos do papai: 2 + 2 + 2 + 2 + 2 + 2 = 12."
+                      "explanation": "De 78 até 80 são 2. De 80 até 200 são 120. De 200 até 203 são 3. 2 + 120 + 3 = 125."
                     },
                     "figure": {
                       "kind": "explorador",
-                      "title": "A mesa medida em palmos",
-                      "description": "Uma mesa medida com 6 palmos do papai. Embaixo, 1 palmo do papai é do tamanho de 2 palmos do Dedé.",
-                      "desenho": "cp-palmos",
+                      "title": "A conta do álbum",
+                      "description": "Uma conta armada: 203 menos 78. O resultado é um ponto de interrogação.",
+                      "desenho": "ano-conta",
                       "valores": {
-                        "grandes": 6,
-                        "cabem": 2,
-                        "nomeA": "papai",
-                        "nomeB": "Dedé"
+                        "a": 203,
+                        "b": 78,
+                        "sinal": "-"
                       }
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "explorador-aula-16",
+                  "skillKey": "explorador-aula-21",
                   "problemFamilyKey": "simulado-explorador:adaptado-canguru-p:4pts",
                   "purpose": "assessment",
                   "domain": "common",
@@ -1555,30 +1552,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um número de dois algarismos tem algarismos que somam 12. Qual é o menor número assim?",
+                    "prompt": "Uma destas crianças comeu o bolo. Ana: \"Não fui eu.\" Beto: \"Foi Caio.\" Caio: \"Não fui eu.\" Só um dos três diz a verdade. Quem comeu?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "a",
-                          "label": "93"
+                          "label": "Beto"
                         },
                         {
                           "id": "b",
-                          "label": "48"
+                          "label": "Caio"
                         },
                         {
                           "id": "c",
-                          "label": "39"
+                          "label": "Ana"
                         },
                         {
                           "id": "d",
-                          "label": "66"
+                          "label": "Duda"
                         },
                         {
                           "id": "e",
-                          "label": "29"
+                          "label": "Eva"
                         },
                         {
                           "id": "blank",
@@ -1590,27 +1587,28 @@
                       "answerId": "c",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "a": "93 é o maior número assim, não o menor.",
-                        "b": "4 + 8 = 12, mas existe um menor.",
-                        "d": "6 + 6 = 12, mas não é o menor.",
-                        "e": "2 + 9 = 11, não dá 12."
+                        "a": "Se fosse Beto, Ana e Caio diriam a verdade. Só um pode.",
+                        "b": "Se fosse Caio, Ana e Beto diriam a verdade. Só um pode.",
+                        "d": "Se fosse Duda, Ana e Caio diriam a verdade. Só um pode.",
+                        "e": "Se fosse Eva, Ana e Caio diriam a verdade. Só um pode."
                       },
-                      "explanation": "Para o número ser pequeno, a dezena tem que ser a menor possível. A unidade vai no máximo até 9, e 9 + 3 = 12: a dezena é 3. O menor é 39."
+                      "explanation": "Beto e Caio dizem o contrário um do outro: um deles é quem diz a verdade. Então Ana mentiu, e foi Ana."
                     },
                     "figure": {
                       "kind": "explorador",
-                      "title": "Dois algarismos escondidos",
-                      "description": "Duas cartas viradas, com ponto de interrogação. Legenda: os dois algarismos somam 12.",
-                      "desenho": "cp-cartas",
+                      "title": "O que cada criança diz",
+                      "description": "Três balões de fala. Ana diz: não fui eu. Beto diz: foi Caio. Caio diz: não fui eu. Duda e Eva não dizem nada.",
+                      "desenho": "ano-baloes",
                       "valores": {
-                        "cartas": ["?", "?"],
-                        "legenda": "os dois algarismos somam 12"
+                        "nomes": ["Ana", "Beto", "Caio"],
+                        "falas": ["Não fui eu.", "Foi Caio.", "Não fui eu."],
+                        "calados": ["Duda", "Eva"]
                       }
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "explorador-aula-18",
+                  "skillKey": "explorador-aula-32",
                   "problemFamilyKey": "simulado-explorador:adaptado-canguru-p:5pts",
                   "purpose": "assessment",
                   "domain": "common",
@@ -1845,30 +1843,46 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A escada cresce: a 1ª figura tem 1 quadradinho, a 2ª tem 3 e a 3ª tem 6. Quantos quadradinhos tem a 6ª figura?",
+                    "prompt": "Cada linha e cada coluna tem um sol, uma lua e uma estrela. O que vai no lugar do ponto de interrogação?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "a",
-                          "label": "12"
+                          "label": "sol",
+                          "visual": {
+                            "kind": "forma",
+                            "shape": "sol"
+                          }
                         },
                         {
                           "id": "b",
-                          "label": "21"
+                          "label": "lua",
+                          "visual": {
+                            "kind": "forma",
+                            "shape": "lua"
+                          }
                         },
                         {
                           "id": "c",
-                          "label": "15"
+                          "label": "estrela",
+                          "visual": {
+                            "kind": "forma",
+                            "shape": "estrela"
+                          }
                         },
                         {
                           "id": "d",
-                          "label": "28"
+                          "label": "nuvem",
+                          "visual": {
+                            "kind": "forma",
+                            "shape": "nuvem"
+                          }
                         },
                         {
                           "id": "e",
-                          "label": "20"
+                          "label": "não dá para saber"
                         },
                         {
                           "id": "blank",
@@ -1880,27 +1894,26 @@
                       "answerId": "b",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "a": "Dobrou a 3ª figura. A escada não cresce assim: cada degrau novo é mais alto.",
-                        "c": "Somou 3 a cada figura: 9, 12, 15. Mas cada degrau novo tem um quadradinho a mais.",
-                        "d": "28 é a 7ª figura. Passou um degrau.",
-                        "e": "Faltou um quadradinho no último degrau: 15 + 6 = 21."
+                        "a": "O sol já está nessa linha.",
+                        "c": "A estrela vai na primeira casa dessa linha: a coluna já tem sol e lua.",
+                        "d": "A nuvem não está no jogo.",
+                        "e": "Dá, sim. Comece pela primeira coluna: só falta uma figura."
                       },
-                      "explanation": "Cada figura ganha um degrau novo, mais alto que o último: 1, 1 + 2 = 3, 3 + 3 = 6, 6 + 4 = 10, 10 + 5 = 15, 15 + 6 = 21."
+                      "explanation": "Na primeira coluna há sol e lua: embaixo vai a estrela. A última linha fica com estrela, sol e, no lugar da pergunta, a lua."
                     },
                     "figure": {
                       "kind": "explorador",
-                      "title": "A escada que cresce",
-                      "description": "Três escadas de quadradinhos: a 1ª com 1 degrau, a 2ª com 2 degraus e a 3ª com 3 degraus. Depois, reticências e a pergunta: 6ª figura?",
-                      "desenho": "cp-escada",
+                      "title": "O quadro das figuras",
+                      "description": "Um quadro de 3 linhas e 3 colunas. Primeira linha: sol e duas casas vazias. Segunda linha: lua e duas casas vazias. Terceira linha: casa vazia, sol e o ponto de interrogação.",
+                      "desenho": "ano-latino",
                       "valores": {
-                        "mostra": 3,
-                        "pergunta": 6
+                        "casas": ["sol", "-", "-", "lua", "-", "-", "-", "sol", "?"]
                       }
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "explorador-aula-12",
+                  "skillKey": "explorador-aula-32",
                   "problemFamilyKey": "simulado-explorador:adaptado-canguru-p:5pts",
                   "purpose": "assessment",
                   "domain": "common",
@@ -1917,7 +1930,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na vista de cima, cada número diz quantos cubos há na torre. Olhando a construção de frente, quantos quadrados você vê?",
+                    "prompt": "Três amigos compraram 5 pacotes com 6 figurinhas cada. Eles vão repartir tudo igualmente. Quantas figurinhas cada um recebe?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -1928,19 +1941,19 @@
                         },
                         {
                           "id": "b",
-                          "label": "6"
+                          "label": "30"
                         },
                         {
                           "id": "c",
-                          "label": "8"
+                          "label": "10"
                         },
                         {
                           "id": "d",
-                          "label": "5"
+                          "label": "15"
                         },
                         {
                           "id": "e",
-                          "label": "3"
+                          "label": "6"
                         },
                         {
                           "id": "blank",
@@ -1952,26 +1965,28 @@
                       "answerId": "c",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "a": "11 são todos os cubos. De frente, uma torre esconde o que está atrás dela.",
-                        "b": "6 é o que se vê de cima: 6 torres.",
-                        "d": "Contou só a fileira da frente. A torre de trás mais alta aparece por cima.",
-                        "e": "3 é a torre mais alta. Cada coluna aparece de frente."
+                        "a": "Somou 5 e 6. São 5 pacotes de 6.",
+                        "b": "30 é o total. Falta repartir entre os três.",
+                        "d": "Repartiu entre 2. São 3 amigos.",
+                        "e": "6 é o que vem em um pacote."
                       },
-                      "explanation": "De frente, cada coluna mostra a sua torre mais alta: 2, 3 e 3. São 8 quadrados."
+                      "explanation": "5 pacotes de 6 são 30 figurinhas. Repartidas entre 3 amigos, são 10 para cada um: 10 + 10 + 10 = 30."
                     },
                     "figure": {
                       "kind": "explorador",
-                      "title": "A vista de cima",
-                      "description": "Seis torres vistas de cima, em duas fileiras. Na fileira de trás: 2, 1 e 3 cubos. Na da frente: 1, 3 e 1 cubo. A frente fica embaixo.",
-                      "desenho": "vistas",
+                      "title": "Os pacotes e os amigos",
+                      "description": "Cinco pacotes, cada um com o número 6, e três crianças embaixo.",
+                      "desenho": "ano-pacotes",
                       "valores": {
-                        "torres": [[2, 1, 3], [1, 3, 1]]
+                        "pacotes": 5,
+                        "cada": 6,
+                        "amigos": 3
                       }
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "explorador-aula-03",
+                  "skillKey": "explorador-aula-23",
                   "problemFamilyKey": "simulado-explorador:adaptado-canguru-p:5pts",
                   "purpose": "assessment",
                   "domain": "common",
@@ -2110,7 +2125,9 @@
             "explorador-aula-15",
             "explorador-aula-16",
             "explorador-aula-17",
-            "explorador-aula-18"
+            "explorador-aula-21",
+            "explorador-aula-23",
+            "explorador-aula-32"
           ],
           "prerequisiteKeys": [],
           "trackKeys": [],

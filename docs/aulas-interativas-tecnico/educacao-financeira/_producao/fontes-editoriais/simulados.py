@@ -45,26 +45,30 @@ def explorador():
     nome = 'Dedé'
     a, b, c = (23, 8, 6)
     meta, tem, por_vez = (28, 12, 4)
-    preco, desconto = (17, 3)
-    caixa, quantidade, avulso = (12, 3, 5)
+    preco, por_cento = (30, 10)
+    emprestado, taxa, meses = (100, 10, 2)
     saldo = a-b-c
     rodadas = (meta-tem)//por_vez
-    diferenca = quantidade*avulso-caixa
+    desconto = preco*por_cento//100
+    juro = emprestado*taxa//100
     return [
-        *conceitos('troca pix'),
+        *conceitos('ex-troco seguranca'),
         nq(f'{nome} tinha {a} reais. Pagou {b} reais por papel e {c} reais por tinta. Quanto sobrou?',
-           saldo, [a-b, a-c, b+c, a], f'Os dois pagamentos somam {b+c}. Sobram {saldo} reais.'),
-        nq(f'{nome} precisa de {quantidade} cadernos iguais. O pacote com essa quantidade sai por {caixa} reais. Um caderno avulso custa {avulso} reais. Quanto o pacote economiza?',
-           diferenca, [1, quantidade+1, avulso, caixa], f'Os avulsos custam {quantidade*avulso} reais. Tire os {caixa} reais do pacote para obter a economia.'),
-        nq(f'Um jogo custa {preco} reais. No caixa, o preço baixa {desconto} reais. Quanto se paga?',
-           preco-desconto, [preco, desconto, preco+desconto, preco-desconto-1], f'O desconto sai do preço: {preco} menos {desconto}.'),
-        *conceitos('seguranca'),
+           saldo, [a-b, a-c, b+c, a], f'Os dois pagamentos somam {b+c}. O saldo é de {saldo} reais.'),
+        *conceitos('ex-ipca'),
+        nq(f'Um jogo custa {preco} reais e está com {por_cento}% de desconto. Quanto se paga?',
+           preco-desconto, [preco, desconto, preco+desconto, preco-por_cento],
+           f'Divida {preco} em dez partes iguais. Cada parte vale {desconto} reais, e uma parte sai do preço.'),
+        *conceitos('ex-selic'),
         nq(f'{nome} quer juntar {meta} reais e já tem {tem}. Vai guardar {por_vez} reais por semana. Quantas semanas faltam?',
-           rodadas, [rodadas-1, rodadas+1, meta//por_vez, tem], f'Faltam {meta-tem} reais. Divida esse valor por {por_vez}.', 'semanas'),
-        nq(f'{nome} tem {a} reais. Quer separar {b} para um compromisso e gastar {b+c} em materiais. Quanto sobra ao fazer as duas coisas?',
-           abs(a-2*b-c), [0, abs(a-2*b-c)+1, c, a-b],
-           f'As duas partes somam {2*b+c} reais. Compare o total com os {a} reais disponíveis.'),
-        *conceitos('ex-governo ex-banco ex-dia ex-perguntar ex-protecao ex-pedacinho ex-cesta'),
+           rodadas, [rodadas-1, rodadas+1, meta//por_vez, tem], f'Faltam {meta-tem} reais. Conte de {por_vez} em {por_vez} até chegar lá.', 'semanas'),
+        nq(f'Um empréstimo de {emprestado} reais tem juro simples de {taxa}% ao mês. Ele será pago todo de uma vez, depois de {meses} meses. Quanto será devolvido?',
+           emprestado+meses*juro, [juro*meses, emprestado+meses, emprestado+juro, emprestado+meses*juro+1],
+           f'O juro simples é sempre igual: {juro} reais por mês. Em {meses} meses, são {meses*juro} reais a mais.'),
+        *conceitos('ex-aniversario ex-tesouro ex-prefixada'),
+        nq('O CDI rendeu 40 reais. Um combinado paga 50% do CDI. Quanto ele rendeu?',
+           20, [10, 40, 50, 90], 'Cinquenta por cento é a metade. A metade de 40 é 20.'),
+        *conceitos('ex-fgc ex-dividendo ex-ibovespa'),
     ]
 
 

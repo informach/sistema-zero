@@ -32,7 +32,7 @@
         "hint": "Veja o que sobrou para a volta."
       }
     ],
-    "fact": "Pagar com moedas ajuda a trocar coisas e comparar preços. Se o suco custa mais, o que sobra para a volta?",
+    "fact": "O dinheiro ajuda a trocar e a comparar preços. Duas moedas de 50 centavos valem 1 real. Quatro de 25 centavos também.",
     "story": [
       "Lia trouxe moedas para comprar o lanche.",
       "Lia pagou o suco com uma nota de cinco. E o troco?",
@@ -72,7 +72,7 @@
         "hint": "A soma das duas contas só muda se entrar ou sair dinheiro de fora."
       }
     ],
-    "fact": "O saldo é o que há na conta. O Pix leva dinheiro entre contas de bancos ou de outras instituições. Confira o nome com um adulto.",
+    "fact": "O saldo é o que há na conta. O Pix leva dinheiro entre contas de bancos ou de outras instituições. Antes de enviar, confira o nome de quem vai receber.",
     "story": [
       "Lia vai pagar a padaria. Vamos acompanhar as duas contas.",
       "A padaria já tinha dinheiro antes do Pix.",
@@ -160,7 +160,7 @@
         "hint": "Junte a venda ao início. Retire só o custo dos copos."
       }
     ],
-    "fact": "Saldo é o que fica depois das entradas e saídas. Confira se todas são do mesmo período.",
+    "fact": "Anotar o que entra e o que sai é fazer um orçamento. Saldo é o que fica no final do período.",
     "story": [
       "A barraca vendeu suco e precisou comprar copos.",
       "A barraca precisou de mais copos hoje.",
@@ -272,19 +272,23 @@
         "hint": "Metade é uma de duas partes iguais. Compare as fileiras."
       },
       {
-        "mode": "half",
-        "p": [14],
-        "ask": "Mova metade das fichas para o outro pote.",
-        "q": "Quanto é 50% de 14?",
-        "opts": ["8", "9", "5", "6", "7"],
-        "hint": "Metade é uma de duas partes iguais. Compare as fileiras."
+        "mode": "file",
+        "p": [],
+        "ask": "Abra as duas pistas e pense nos quatro grupos.",
+        "q": "Quanto é 25% de 8?",
+        "opts": ["4", "2", "8"],
+        "hint": "Reparta as oito fichas em quatro grupos iguais. Conte um grupo."
       }
     ],
-    "fact": "Duas metades iguais formam o todo. Se o total dobrar, cada metade também dobra.",
+    "fact": "O total é 100%. Metade é 50%. Uma de quatro partes iguais é 25%. Uma de dez é 10%.",
     "story": [
       "A turma quer dividir as fichas em dois grupos iguais.",
       "A turma recebeu mais fichas para dividir.",
-      "O grupo cresceu. Será que a metade também mudou?"
+      "Agora as fichas foram para quatro grupos iguais."
+    ],
+    "cards": [
+      ["jar", "O pote todo", "As 8 fichas são 100%."],
+      ["coin", "Um dos grupos", "25% é uma de quatro partes iguais."]
     ]
   },
   {
@@ -298,18 +302,18 @@
       {
         "mode": "discount",
         "p": [8, -2],
-        "ask": "Aplique cada etiqueta ao preço que está na vitrine.",
+        "ask": "Aplique o desconto de 25% ao preço da vitrine.",
         "q": "Qual é o preço final?",
         "opts": ["7", "5", "6"],
-        "hint": "O sinal de menos tira. O de mais junta ao preço atual."
+        "hint": "25% é uma de quatro partes iguais. Uma parte de 8 vale 2."
       },
       {
         "mode": "discount",
-        "p": [10, 2],
-        "ask": "Aplique cada etiqueta ao preço que está na vitrine.",
+        "p": [10, 1],
+        "ask": "Aplique o aumento de 10% ao preço da vitrine.",
         "q": "Qual é o preço final?",
         "opts": ["12", "13", "11"],
-        "hint": "O sinal de menos tira. O de mais junta ao preço atual."
+        "hint": "10% é uma de dez partes iguais. Uma parte de 10 vale 1."
       },
       {
         "mode": "discount",
@@ -320,11 +324,11 @@
         "hint": "O sinal de menos tira. O de mais junta ao preço atual."
       }
     ],
-    "fact": "Um desconto tira parte do preço. O próximo aumento usa o preço que ficou.",
+    "fact": "Um desconto tira parte do preço. O próximo aumento usa o preço que ficou. 10% é uma de dez partes iguais.",
     "story": [
-      "Um preço pode mudar mais de uma vez.",
-      "A loja trocou a etiqueta de desconto por um aumento.",
-      "Primeiro o preço cai. Depois sobe pela mesma porcentagem."
+      "A loja deu 25% de desconto num brinquedo de 8 moedas.",
+      "Agora um brinquedo de 10 moedas vai subir 10%.",
+      "Primeiro o preço cai 50%. Depois ele sobe 50%."
     ]
   },
   {
@@ -685,7 +689,7 @@
         "ask": "Ligue cada placa ao desenho que combina com ela.",
         "q": "",
         "opts": [],
-        "hint": "A taxa já está escrita no contrato. Depende de uma referência que muda."
+        "hint": "A taxa já foi decidida no começo. Segue um número que pode mudar."
       },
       {
         "mode": "stamp",
@@ -693,7 +697,7 @@
         "ask": "Escolha um carimbo para cada recado.",
         "q": "",
         "opts": [],
-        "hint": "Taxa definida. A taxa já está escrita no contrato. Taxa que acompanha. Depende de uma referência que muda."
+        "hint": "Prefixada. A taxa já foi decidida no começo. Pós-fixada. Segue um número que pode mudar."
       },
       {
         "mode": "file",
@@ -704,11 +708,11 @@
         "hint": "Procure o que os dois contratos informam desde o começo."
       }
     ],
-    "terms": ["Taxa definida", "Taxa que acompanha"],
+    "terms": ["Prefixada", "Pós-fixada"],
     "art": ["paper", "dial"],
-    "labels": ["A taxa já está escrita no contrato.", "Depende de uma referência que muda."],
-    "samples": ["A taxa vale até o vencimento.", "A regra acompanha o CDI."],
-    "fact": "A regra pode usar uma taxa fixa, uma referência que muda ou as duas juntas. Renda fixa também tem riscos.",
+    "labels": ["A taxa já foi decidida no começo.", "Segue um número que pode mudar."],
+    "samples": ["A taxa é de 5% ao ano até o fim.", "A regra acompanha o CDI."],
+    "fact": "Prefixada já está decidida. Pós-fixada segue um número, como o CDI. Híbrida junta as duas. Renda fixa também tem riscos.",
     "story": [
       "Na renda fixa, a regra do rendimento aparece logo no começo.",
       "Lia recebeu duas regras de rendimento.",
@@ -733,7 +737,7 @@
         "ask": "Ligue cada placa ao desenho que combina com ela.",
         "q": "",
         "opts": [],
-        "hint": "Acompanha preços do consumo das famílias. Inclui preços ao produtor, consumo e construção."
+        "hint": "Acompanha preços do consumo das famílias. Junta preços de fábricas, de lojas e de obras."
       },
       {
         "mode": "stamp",
@@ -741,7 +745,7 @@
         "ask": "Escolha um carimbo para cada recado.",
         "q": "",
         "opts": [],
-        "hint": "IPCA. Acompanha preços do consumo das famílias. IGP-M. Inclui preços ao produtor, consumo e construção."
+        "hint": "IPCA. Acompanha preços do consumo das famílias. IGP-M. Junta preços de fábricas, de lojas e de obras."
       },
       {
         "mode": "file",
@@ -756,9 +760,9 @@
     "art": ["basket", "shop"],
     "labels": [
       "Acompanha preços do consumo das famílias.",
-      "Inclui preços ao produtor, consumo e construção."
+      "Junta preços de fábricas, de lojas e de obras."
     ],
-    "samples": ["Pesquisa de preços para famílias.", "Pesquisa mais ampla com construção."],
+    "samples": ["Pesquisa de preços para famílias.", "Pesquisa com fábricas e obras."],
     "fact": "IPCA e IGP-M medem preços de formas diferentes. Selic e CDI são referências de juros.",
     "story": [
       "Os índices ajudam a observar mudanças nos preços.",
@@ -767,7 +771,7 @@
     ],
     "cards": [
       ["basket", "IPCA", "Pesquisa gastos de consumo das famílias."],
-      ["shop", "IGP-M", "Inclui também preços ao produtor e da construção."]
+      ["shop", "IGP-M", "Junta também preços das fábricas e das obras."]
     ]
   },
   {
@@ -846,23 +850,23 @@
         "mode": "file",
         "p": [],
         "ask": "Compare os dois cartões para resolver o caso.",
-        "q": "Lia comprou um título do Tesouro por um aplicativo. Quem assume a dívida?",
-        "opts": ["Tesouro Nacional", "Aplicativo", "Lia"],
-        "hint": "Separe o lugar da compra de quem recebeu o empréstimo."
+        "q": "Lia comprou um título pelo Tesouro Direto. Quem vai devolver o dinheiro?",
+        "opts": ["Tesouro Nacional", "O celular", "Lia"],
+        "hint": "Separe o caminho da compra de quem recebeu o empréstimo."
       }
     ],
     "terms": ["Quem empresta", "Tesouro Nacional"],
     "art": ["lia", "bank"],
     "labels": ["Compra o título com seus recursos.", "Recebe e assume o compromisso."],
     "samples": ["Lia comprou um título público.", "Representa o governo federal nessa dívida."],
-    "fact": "Ao comprar um título público federal, você empresta ao Tesouro Nacional. Cada título tem regras e prazos.",
+    "fact": "Quem compra um título público empresta ao Tesouro Nacional. O Tesouro Direto é o programa para comprar esses títulos pela internet.",
     "story": [
       "Em um título público federal, alguém empresta e o Tesouro recebe.",
       "Há duas pessoas nessa história. Quem ficou de pagar?",
-      "O aplicativo mostra o título. Vamos seguir o dinheiro."
+      "A compra foi pela internet. Vamos seguir o dinheiro."
     ],
     "cards": [
-      ["phone", "Aplicativo", "Mostrou o papel e recebeu o pedido."],
+      ["phone", "Tesouro Direto", "Lia usou esse caminho para comprar o título."],
       ["treasury", "Tesouro Nacional", "Emitiu o título e vai pagar a dívida."]
     ]
   },
@@ -903,7 +907,7 @@
     "art": ["branch", "bank"],
     "labels": ["Recebe o dinheiro de um CDB.", "Recebe o dinheiro de um título público federal."],
     "samples": ["Emitiu o CDB de Lia.", "Emitiu o título público de Léo."],
-    "fact": "No CDB, o banco que emite o papel recebe o empréstimo. O aplicativo pode ser só a vitrine.",
+    "fact": "No CDB, quem recebe o empréstimo é o banco que emite o papel. Na debênture, quem recebe é uma empresa.",
     "story": [
       "CDB é um papel que registra um empréstimo ao banco que o emitiu.",
       "Chegaram dois recibos. Quem emitiu cada um?",
@@ -951,7 +955,7 @@
     "art": ["shield", "cross"],
     "labels": ["O produto e a instituição atendem às regras.", "O produto não está na lista."],
     "samples": ["Dentro do limite e das regras.", "Produto excluído pelo regulamento."],
-    "fact": "As regras de proteção dizem quais produtos entram, quais instituições participam e até quanto se cobre.",
+    "fact": "O FGC é uma proteção com regras. Elas dizem quais produtos entram, quais instituições participam e até quanto ele cobre.",
     "story": [
       "Uma proteção pode ter condições e um limite de valor.",
       "O escudo tem regras para cada produto.",
@@ -999,7 +1003,7 @@
     "art": ["paper", "share"],
     "labels": ["Tem uma promessa de pagamento.", "É uma pequena parte da empresa."],
     "samples": ["Vai devolver o valor combinado.", "Lia virou sócia da empresa."],
-    "fact": "Quem compra uma ação vira sócio. O preço pode cair ou subir. A empresa pode repartir lucros como dividendos.",
+    "fact": "Quem compra uma ação vira sócio. O preço sobe e desce: isso é renda variável. A empresa pode repartir lucros como dividendos.",
     "story": [
       "A loja pode pedir emprestado ou receber um novo sócio.",
       "Uma loja pode pedir emprestado ou ter um novo sócio.",
@@ -1064,7 +1068,7 @@
     "skill": "Reconhecer custos ocultos, pressão comercial e pedidos de dados e comparar ofertas em simulação.",
     "title": "A oferta no celular",
     "icon": "phone",
-    "intro": "A loja mandou uma mensagem. Lia vai olhar os detalhes com um adulto.",
+    "intro": "A loja mandou uma mensagem. Lia vai olhar os detalhes com calma.",
     "rounds": [
       {
         "mode": "offer",
@@ -1093,7 +1097,7 @@
     ],
     "fact": "Antes de aceitar uma oferta, confira a entrega e se o custo se repete. Pare e chame um adulto se pedirem dados.",
     "story": [
-      "A loja mandou uma mensagem. Lia vai olhar os detalhes com um adulto.",
+      "A loja mandou uma mensagem. Lia vai olhar os detalhes com calma.",
       "A oferta pequena se repete por vários meses.",
       "Chegou uma mensagem apressada. Vale parar e conferir."
     ]
@@ -1152,7 +1156,7 @@
         "ask": "Ligue cada placa ao desenho que combina com ela.",
         "q": "",
         "opts": [],
-        "hint": "Supervisiona bancos. Acompanha o mercado de valores mobiliários."
+        "hint": "Supervisiona bancos. Cuida do mercado de ações e de outros investimentos."
       },
       {
         "mode": "stamp",
@@ -1160,7 +1164,7 @@
         "ask": "Escolha um carimbo para cada recado.",
         "q": "",
         "opts": [],
-        "hint": "Banco Central. Supervisiona bancos. CVM. Acompanha o mercado de valores mobiliários."
+        "hint": "Banco Central. Supervisiona bancos. CVM. Cuida do mercado de ações e de outros investimentos."
       },
       {
         "mode": "file",
@@ -1173,9 +1177,9 @@
     ],
     "terms": ["Banco Central", "CVM"],
     "art": ["branch", "share"],
-    "labels": ["Supervisiona bancos.", "Acompanha o mercado de valores mobiliários."],
+    "labels": ["Supervisiona bancos.", "Cuida do mercado de ações e de outros investimentos."],
     "samples": ["Acompanha instituições bancárias.", "Supervisiona o mercado de ações."],
-    "fact": "O Banco Central supervisiona bancos. A CVM acompanha o mercado de valores mobiliários. Seguros ficam com a Susep e a previdência complementar fechada com a Previc.",
+    "fact": "O Banco Central supervisiona bancos. A CVM cuida do mercado de ações e de outros investimentos. A Susep cuida dos seguros. A Previc cuida de alguns planos de aposentadoria.",
     "story": [
       "Há equipes diferentes para acompanhar cada área do mercado.",
       "As equipes da vila cuidam de assuntos diferentes.",
@@ -1185,7 +1189,7 @@
       [
         "people",
         "Susep e Previc",
-        "Uma acompanha seguros. A outra, a previdência complementar fechada."
+        "A Susep cuida dos seguros. A Previc cuida de alguns planos de aposentadoria."
       ],
       ["share", "CVM", "Acompanha o mercado de ações."]
     ]
@@ -1227,7 +1231,7 @@
     "art": ["dial", "basket"],
     "labels": ["Referência para juros.", "Índice de inflação."],
     "samples": ["Regra ligada aos juros entre bancos.", "Mudança de preços para as famílias."],
-    "fact": "Cada sigla aponta uma referência. Descubra que referência a regra usa antes de comparar dois rendimentos.",
+    "fact": "Cada sigla aponta uma referência. A TR, a Taxa Referencial, é um número que entra na conta da poupança. Descubra a referência da regra antes de comparar dois rendimentos.",
     "story": [
       "Um nome curto pode apontar uma regra diferente.",
       "Cada sigla é uma pista para entender a regra.",
@@ -1505,7 +1509,7 @@
       {
         "mode": "file",
         "p": [],
-        "ask": "O FGCoop protege depósitos elegíveis de cooperativas. Abra os recibos.",
+        "ask": "O FGCoop protege, até um limite, os depósitos que estão na regra dele. Abra os recibos.",
         "q": "Qual recibo veio da cooperativa?",
         "opts": ["RDB", "Ação", "RDC"],
         "hint": "Procure o cartão das pessoas reunidas na cooperativa."
@@ -1515,7 +1519,7 @@
     "art": ["people", "branch"],
     "labels": ["Depósito em cooperativa de crédito.", "Depósito bancário neste exemplo."],
     "samples": ["Recibo de depósito cooperativo.", "Recibo de depósito do banco."],
-    "fact": "O RDC é um depósito cooperativo. No exemplo, o RDB é bancário. O FGCoop protege depósitos elegíveis de instituições cooperativas associadas.",
+    "fact": "O RDC é um depósito cooperativo. No exemplo, o RDB é bancário. O FGCoop protege, até um limite, os depósitos que a regra dele diz, nas cooperativas que fazem parte dele.",
     "story": [
       "Duas letras trocadas mudam a instituição do nosso exemplo.",
       "Os recibos vieram de instituições diferentes.",
@@ -1749,7 +1753,7 @@
         "hint": "Os dois destinos já têm três. Você pode escolher onde pôr a última."
       }
     ],
-    "fact": "A moeda separada para a meta ainda é sua, mas não está livre para o almoço.",
+    "fact": "Decidir o lugar de cada moeda é fazer um orçamento. A moeda da meta ainda é sua, mas não está livre para o almoço.",
     "story": [
       "A mesma moeda só pode estar em um lugar de cada vez.",
       "A carteira mudou e o almoço ficou mais caro.",
@@ -1789,7 +1793,7 @@
         "hint": "O azul repete o início. O verde usa o saldo atualizado."
       }
     ],
-    "fact": "O azul repete o grupo do início. O verde usa o saldo atualizado. Dobrar é uma regra deste jogo.",
+    "fact": "O azul usa sempre o começo, como nos juros simples. O verde usa o saldo de agora, como nos juros compostos. Dobrar é uma regra deste jogo.",
     "story": [
       "No jogo, o azul soma o grupo inicial. O verde dobra o grupo atual.",
       "Os dois caminhos começam com três moedas.",

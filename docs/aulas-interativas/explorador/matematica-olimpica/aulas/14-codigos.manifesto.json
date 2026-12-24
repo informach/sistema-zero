@@ -84,6 +84,64 @@
                   "explanation": "A estrela vale 6 e a lua vale 4. O mesmo valor nas duas pistas."
                 }
               }
+            },
+            {
+              "key": "desafio",
+              "title": "Agora um desafio",
+              "rever": "No vídeo: comece pela pista mais simples e leve o que descobriu para as outras.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Quanto custa cada um? Leia as duas compras e leve cada coisa ao seu preço.",
+                "hints": [
+                  "Compare as compras: o que a segunda tem a mais?",
+                  "São 2 lápis a mais e 6 reais a mais. Quanto custa um lápis?"
+                ],
+                "config": {
+                  "mechanic": "aula_exp_ano",
+                  "quadro": {
+                    "tipo": "separar",
+                    "itens": [
+                      {
+                        "texto": "caderno"
+                      },
+                      {
+                        "texto": "lápis"
+                      }
+                    ],
+                    "destinos": [
+                      {
+                        "texto": "3 reais"
+                      },
+                      {
+                        "texto": "6 reais"
+                      },
+                      {
+                        "texto": "9 reais"
+                      }
+                    ],
+                    "pistas": ["1 caderno e 1 lápis: 9 reais.", "1 caderno e 3 lápis: 15 reais."],
+                    "unico": true
+                  },
+                  "depois": "E 2 cadernos e 1 lápis, quanto custam?",
+                  "cartas": ["12 reais", "15 reais", "18 reais"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_ano",
+                  "certo": [1, 0],
+                  "porItem": [
+                    "Nove reais pagam o caderno e o lápis juntos. Tire o preço do lápis.",
+                    "Dois lápis a mais custam 6 reais a mais. Reparta o 6 em dois."
+                  ],
+                  "resposta": 1,
+                  "porques": [
+                    "Esses são só os cadernos. Falta o lápis.",
+                    "",
+                    "Você juntou os dois preços e dobrou. É um lápis só."
+                  ],
+                  "explanation": "Isso! O lápis custa 3 e o caderno, 6. E 6 mais 6 mais 3 são 15."
+                }
+              }
             }
           ]
         }

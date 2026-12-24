@@ -6,12 +6,10 @@ import Link from 'next/link'
 import { PageBody } from '@/components/community/page'
 import { CabecalhoAprender } from '@/components/familia/aprender/cabecalho-aprender'
 import { LibrariesClient } from '@/components/familia/learn/libraries/libraries-client'
-import { LibraryOffers } from '@/components/familia/learn/libraries/library-offers'
 import { LIBRARY_PROMISE } from '@/components/familia/learn/libraries/library-promise'
 import { chosenLibraryChild, type LibraryChild } from '@/lib/activity-libraries'
 import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 import { canViewParentArea } from '@/lib/parent-view-session'
-import { isOwnCheckoutSession } from '@/server/own-checkout'
 import { readParentLearnerDirectory } from '@/server/parent-learner-directory'
 import { getSession } from '@/server/session'
 import { shell } from '@/server/shell-context'
@@ -56,7 +54,7 @@ export default async function LibrariesPage({
       <CabecalhoAprender
         atual="bibliotecas"
         titulo="Bibliotecas de atividades"
-        lead={`Atividades para fazer junto ou para a criança escolher no Kids. Sem XP, sem ranking e sem nota. ${LIBRARY_PROMISE}`}
+        lead={`Atividades para fazer junto ou para a criança escolher no Kids. Todas as bibliotecas estão incluídas na assinatura da família. Sem XP, sem ranking e sem nota. ${LIBRARY_PROMISE}`}
         temCrianca={children.length > 0 || directory?.kind !== 'ok'}
       />
       <PageBody>
@@ -98,7 +96,6 @@ export default async function LibrariesPage({
               viewerId={viewerId}
             />
             {/* A vitrine é da conta (a compra é da família): só a sessão regular própria compra. */}
-            {isOwnCheckoutSession(session) ? <LibraryOffers viewerId={viewerId} /> : null}
           </div>
         )}
       </PageBody>

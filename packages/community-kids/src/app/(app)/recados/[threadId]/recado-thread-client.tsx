@@ -323,6 +323,7 @@ export function RecadoThreadClient({
           </div>
           {voiceEnabled ? (
             <VoiceInputButton
+              teamMessage
               className="mt-2"
               viewerId={viewerId}
               value={reply}

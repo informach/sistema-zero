@@ -2,7 +2,10 @@
 
 import type { SectionProgressView } from '@sistemazero/core/learning'
 import type { LessonLearnerNote } from '@sistemazero/core/learning/lesson-learner-notes'
-import type { ProjectCheckOutcome } from '@sistemazero/member-shell/components/lesson-player-context'
+import type {
+  LessonGame,
+  ProjectCheckOutcome,
+} from '@sistemazero/member-shell/components/lesson-player-context'
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
 import {
   Check,
@@ -23,6 +26,7 @@ import { DesenhoNoFim } from '../desenho-da-crianca'
 import { corDa } from '../faisca/faisca-parts'
 import { KidsMascot } from '../mascot'
 import { ContarNoFim } from '../texto-da-crianca'
+import { ConviteVerMeuJogo, FaltaMostrarNoMural } from '../ver-meu-jogo'
 
 /**
  * A barra de cima da aula do Explorador (proposta visual de 11/12/2026, pranchas P5 a P7): o X que
@@ -314,7 +318,10 @@ export function ExploradorAulaConcluida({
   casos = null,
   sequencia = false,
   investigacao = null,
+  jogo = null,
 }: {
+  /** O jogo feito na aula, para o "Ver meu jogo". */
+  jogo?: LessonGame | null
   ganhos: GamificationDelta | null
   previsoes: { certas: number; total: number } | null
   /** Os casos que bateram na última verificação (Construtor). */
@@ -408,12 +415,15 @@ export function ExploradorAulaConcluida({
         ) : null}
       </div>
       {publicacaoPendente ? (
-        <p className="rounded-[1.25rem] bg-(--sz-yellow-surface) px-5 py-3 font-black text-[#5c4400] text-lg">
-          Falta mostrar seu jogo no Mural. Peça ajuda a um adulto.
-        </p>
+        <FaltaMostrarNoMural
+          cursoHref={cursoHref}
+          onFechar={onFechar}
+          botaoClassName="fx-botao--ex"
+        />
       ) : null}
       {conte}
       <footer className="fixed inset-x-0 bottom-0 flex items-center justify-end gap-4 bg-white px-6 py-5 shadow-[0_-2px_0_var(--sz-line)] md:px-11">
+        {jogo ? <ConviteVerMeuJogo jogo={jogo} botaoClassName="fx-botao--ex" /> : null}
         <Link
           href={proximaHref ?? cursoHref}
           prefetch={false}

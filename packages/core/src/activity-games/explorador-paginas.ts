@@ -1,3 +1,4 @@
+import { paginasDoAno } from './explorador-ano'
 import type { FaiscaPagina } from './paginas'
 
 /**
@@ -231,6 +232,7 @@ export const EXPLORADOR_BASICO_PAGINAS: Readonly<Record<number, FaiscaPagina>> =
       'Sabe que zero na frente não faz número de dois algarismos?',
     ],
   },
+  ...paginasDoAno('basico'),
 }
 
 /**
@@ -441,6 +443,7 @@ export const EXPLORADOR_INTERMEDIARIO_PAGINAS: Readonly<Record<number, FaiscaPag
     ],
     observar: ['Lembra da condição “par” depois de achar o maior?', 'Põe zero na frente do menor?'],
   },
+  ...paginasDoAno('intermediario'),
 }
 
 /**
@@ -696,4 +699,5 @@ export const EXPLORADOR_AVANCADO_PAGINAS: Readonly<Record<number, FaiscaPagina>>
       'Acredita que tirar sempre diminui?',
     ],
   },
+  ...paginasDoAno('avancado'),
 }

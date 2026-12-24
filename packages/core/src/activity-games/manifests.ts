@@ -12,6 +12,10 @@ import {
 import { FAISCA_BASICO_ACTIVITIES, type FaiscaCatalogActivity } from './catalog'
 import { FAISCA_AVANCADO_ACTIVITIES } from './catalog-avancado'
 import { EXPLORADOR_BASICO_ACTIVITIES } from './catalog-explorador'
+import { AREAS_DO_ANO, equipeDoAno } from './catalog-explorador-ano'
+import { EXPLORADOR_ANO_AVANCADO_ACTIVITIES } from './catalog-explorador-ano-avancado'
+import { EXPLORADOR_ANO_BASICO_ACTIVITIES } from './catalog-explorador-ano-basico'
+import { EXPLORADOR_ANO_INTERMEDIARIO_ACTIVITIES } from './catalog-explorador-ano-intermediario'
 import { EXPLORADOR_AVANCADO_ACTIVITIES } from './catalog-explorador-avancado'
 import { EXPLORADOR_INTERMEDIARIO_ACTIVITIES } from './catalog-explorador-intermediario'
 import { FAISCA_INTERMEDIARIO_ACTIVITIES } from './catalog-intermediario'
@@ -544,6 +548,7 @@ const AREAS_EXPLORADOR: Record<number, Area> = {
   16: { primaryArea: 'ma-medidas', skill: 'medidas-unidades', topic: 'Unidades de medida' },
   17: { primaryArea: 'ma-tempo-dinheiro', skill: 'calendario', topic: 'Calendário e relógio' },
   18: { primaryArea: 'pc-logica-decisoes', skill: 'extremos', topic: 'Extremos' },
+  ...AREAS_DO_ANO,
 }
 
 /** Orientação da equipe do Explorador · Básico: as rodadas, o objetivo olímpico e o que observar. */
@@ -638,6 +643,7 @@ const TEAM_EXPLORADOR: Record<number, readonly [string, string, string]> = {
     'Objetivo olímpico: maior e menor, e saber que não existe melhor.',
     'Observe: pôs a maior carta nas dezenas de primeira?',
   ],
+  ...equipeDoAno('basico', EXPLORADOR_ANO_BASICO_ACTIVITIES),
 }
 
 const EXPLORADOR_BASICO: Level = {
@@ -658,7 +664,7 @@ const EXPLORADOR_BASICO: Level = {
 }
 
 export const EXPLORADOR_BASICO_LIBRARY_KEY = 'matematica-explorador-basico'
-export const EXPLORADOR_BASICO_CONTENT_VERSION = 2
+export const EXPLORADOR_BASICO_CONTENT_VERSION = 3
 
 export function createExploradorBasicoManifest(): ActivityManifest {
   return ActivityManifestSchema.parse({
@@ -671,7 +677,7 @@ export function createExploradorBasicoManifest(): ActivityManifest {
       slug: EXPLORADOR_BASICO_LIBRARY_KEY,
       title: 'Matemática · Explorador · Básico',
       description:
-        '18 jogos para 7 e 8 anos, um por aula do curso “Detetives dos números e das formas”, com três rodadas cada: o objeto, o desenho e o número. Dezenas, padrões, formas, barras, medidas, direções, tabelas, balança, caminhos, área, certeza, códigos, grupos, unidades, calendário e o maior número. O jogo confere sozinho, com a voz do Zappy e sem teclado.',
+        '32 jogos para 7 e 8 anos, um por aula do curso “Detetives dos números e das formas”, com três rodadas cada: o objeto, o desenho e o número. Dezenas, padrões, formas, barras, medidas, direções, tabelas, balança, caminhos, área, certeza, códigos, grupos, unidades, calendário e o maior número. E o que a BNCC do 2º e do 3º ano e as provas pedem: contas com troca, tabuada, divisão, partes do inteiro, sólidos, figuras planas, simetria, horas e minutos, litro, quilo e metro, chance, pesquisa e lógica. O jogo confere sozinho, com a voz do Zappy e sem teclado.',
       curriculumFramework: null,
     },
     activities: EXPLORADOR_BASICO_ACTIVITIES.map((activity) =>
@@ -775,6 +781,7 @@ const TEAM_EXPLORADOR_INTERMEDIARIO: Record<number, readonly [string, string, st
     'Objetivo olímpico: Extremos com condição; achar todos para garantir o melhor.',
     'Observe: Lembra da condição “par” depois de achar o maior? Põe zero na frente do menor?',
   ],
+  ...equipeDoAno('intermediario', EXPLORADOR_ANO_INTERMEDIARIO_ACTIVITIES),
 }
 
 const EXPLORADOR_INTERMEDIARIO: Level = {
@@ -794,7 +801,7 @@ const EXPLORADOR_INTERMEDIARIO: Level = {
 }
 
 export const EXPLORADOR_INTERMEDIARIO_LIBRARY_KEY = 'matematica-explorador-intermediario'
-export const EXPLORADOR_INTERMEDIARIO_CONTENT_VERSION = 2
+export const EXPLORADOR_INTERMEDIARIO_CONTENT_VERSION = 3
 
 export function createExploradorIntermediarioManifest(): ActivityManifest {
   return ActivityManifestSchema.parse({
@@ -807,7 +814,7 @@ export function createExploradorIntermediarioManifest(): ActivityManifest {
       slug: EXPLORADOR_INTERMEDIARIO_LIBRARY_KEY,
       title: 'Matemática · Explorador · Intermediário',
       description:
-        '18 jogos para 7 e 8 anos, um por aula do curso “Detetives dos números e das formas”, com três rodadas cada. Cada jogo junta duas ideias e pede um passo a mais: duas etapas, achar todos, dois jeitos ou conferir a resposta do Dedé. Centenas, sequências, vistas, problemas de dois passos, metro e troco, giros, combinações, tabelas, balança, caminhos, dobras, padrões, certeza, pistas, grupos, quilo, calendário e relógio, e o melhor possível. O jogo confere sozinho, com a voz do Zappy e sem teclado.',
+        '32 jogos para 7 e 8 anos, um por aula do curso “Detetives dos números e das formas”, com três rodadas cada. Cada jogo junta duas ideias e pede um passo a mais: duas etapas, achar todos, dois jeitos ou conferir a resposta do Dedé. Centenas, sequências, vistas, problemas de dois passos, metro e troco, giros, combinações, tabelas, balança, caminhos, dobras, padrões, certeza, pistas, grupos, quilo, calendário e relógio, e o melhor possível. E o que a BNCC do 2º e do 3º ano e as provas pedem: contas com troca, tabuada, divisão, partes do inteiro, sólidos, figuras planas, simetria, horas e minutos, litro, quilo e metro, chance, pesquisa e lógica. O jogo confere sozinho, com a voz do Zappy e sem teclado.',
       curriculumFramework: null,
     },
     activities: EXPLORADOR_INTERMEDIARIO_ACTIVITIES.map((activity) =>
@@ -912,6 +919,7 @@ const TEAM_EXPLORADOR_AVANCADO: Record<number, readonly [string, string, string]
     'Objetivo olímpico: Otimização com verificação de todos os casos.',
     'Observe: Para no primeiro que acha? Testa larguras em ordem? Acredita que tirar sempre diminui?',
   ],
+  ...equipeDoAno('avancado', EXPLORADOR_ANO_AVANCADO_ACTIVITIES),
 }
 
 const EXPLORADOR_AVANCADO: Level = {
@@ -933,7 +941,7 @@ const EXPLORADOR_AVANCADO: Level = {
 }
 
 export const EXPLORADOR_AVANCADO_LIBRARY_KEY = 'matematica-explorador-avancado'
-export const EXPLORADOR_AVANCADO_CONTENT_VERSION = 2
+export const EXPLORADOR_AVANCADO_CONTENT_VERSION = 3
 
 export function createExploradorAvancadoManifest(): ActivityManifest {
   return ActivityManifestSchema.parse({
@@ -946,7 +954,7 @@ export function createExploradorAvancadoManifest(): ActivityManifest {
       slug: EXPLORADOR_AVANCADO_LIBRARY_KEY,
       title: 'Matemática · Explorador · Avançado',
       description:
-        '18 jogos para 7 e 8 anos, um por aula do curso “Detetives dos números e das formas”, com três rodadas cada. A ideia vale sempre: provar que não falta nenhum, derrubar com um caso a frase do Dedé, prever o caso longe e inventar o seu, escolhendo o porquê entre três cartões. Números com o zero e até o milhar, padrões, vistas com menos cubos, filas, medidas, giros e espelhos, códigos, a do meio e a nivelada, o triplo, caminhos pela praça, a metade do retângulo, toques e intervalos, o pior caso, pistas, o resto, unidades, dias e datas e o menor contorno. O jogo confere sozinho, com a voz do Zappy e sem teclado.',
+        '32 jogos para 7 e 8 anos, um por aula do curso “Detetives dos números e das formas”, com três rodadas cada. A ideia vale sempre: provar que não falta nenhum, derrubar com um caso a frase do Dedé, prever o caso longe e inventar o seu, escolhendo o porquê entre três cartões. Números com o zero e até o milhar, padrões, vistas com menos cubos, filas, medidas, giros e espelhos, códigos, a do meio e a nivelada, o triplo, caminhos pela praça, a metade do retângulo, toques e intervalos, o pior caso, pistas, o resto, unidades, dias e datas e o menor contorno. E o que a BNCC do 2º e do 3º ano e as provas pedem: contas com troca, tabuada, divisão, partes do inteiro, sólidos, figuras planas, simetria, horas e minutos, litro, quilo e metro, chance, pesquisa e lógica. O jogo confere sozinho, com a voz do Zappy e sem teclado.',
       curriculumFramework: null,
     },
     activities: EXPLORADOR_AVANCADO_ACTIVITIES.map((activity) =>

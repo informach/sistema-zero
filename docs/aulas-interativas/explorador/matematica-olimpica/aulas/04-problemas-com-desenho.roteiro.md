@@ -54,6 +54,7 @@ Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento
 
 1. **Como no vídeo:** Leve a barra de 5 para o começo do trilho. Rever: “No vídeo: repare no pedaço vazio no fim da barra de baixo. É ele que falta.”
 2. **Agora outro caso:** Quanto vale cada peça igual? Primeiro tire o 4 do trilho. Rever: “No vídeo: primeiro eu tiro as três soltas. Dez repartido igual em dois: cinco e cinco.”
+3. **Agora um desafio:** Oito crianças correm. Lia está em 8º lugar e passa 3. Leve o pino até o lugar dela. Rever: “No vídeo: do seis até o nove: sete, oito, nove.”
 
 **Verificação da apostila:** Dois potes iguais de tampinhas e mais 4 tampinhas soltas dão 12 tampinhas. Quantas tampinhas tem em cada pote? Referência para quem acompanha: Tire as 4 soltas: sobram 8. Reparta igual nos dois potes: 4 em cada um.
 

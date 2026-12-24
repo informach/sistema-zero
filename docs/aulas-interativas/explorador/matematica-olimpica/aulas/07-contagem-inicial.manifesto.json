@@ -95,6 +95,71 @@
                   "explanation": "Isso! 16 pares na tabela, menos o proibido: 15."
                 }
               }
+            },
+            {
+              "key": "desafio",
+              "title": "Agora um desafio",
+              "rever": "No vídeo: eu escolho um sabor e testo cada cobertura. Só depois troco o sabor.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Você tem uma nota de 2, uma de 5 e uma de 10. Que preços dá para pagar sem troco?",
+                "hints": [
+                  "Junte as notas duas a duas: 2 e 5, 2 e 10, 5 e 10.",
+                  "Cada nota só pode ser usada uma vez."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_ano",
+                  "quadro": {
+                    "tipo": "separar",
+                    "itens": [
+                      {
+                        "texto": "7 reais"
+                      },
+                      {
+                        "texto": "9 reais"
+                      },
+                      {
+                        "texto": "12 reais"
+                      },
+                      {
+                        "texto": "13 reais"
+                      },
+                      {
+                        "texto": "15 reais"
+                      }
+                    ],
+                    "destinos": [
+                      {
+                        "texto": "dá para pagar"
+                      },
+                      {
+                        "texto": "não dá"
+                      }
+                    ]
+                  },
+                  "depois": "E com as três notas juntas, quanto dá para pagar?",
+                  "cartas": ["15 reais", "17 reais", "20 reais"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_ano",
+                  "certo": [0, 1, 0, 1, 0],
+                  "porItem": [
+                    "Junte a nota de 2 com a de 5.",
+                    "Teste as notas de duas em duas. Alguma dupla dá 9?",
+                    "Junte a nota de 2 com a de 10.",
+                    "Teste as notas de duas em duas. Alguma dupla dá 13?",
+                    "Junte a nota de 5 com a de 10."
+                  ],
+                  "resposta": 1,
+                  "porques": [
+                    "Essas são só as notas de 5 e de 10.",
+                    "",
+                    "Some de novo: 10 mais 5, mais 2."
+                  ],
+                  "explanation": "Isso! De duas em duas dão 7, 12 e 15. As três juntas dão 17."
+                }
+              }
             }
           ]
         }

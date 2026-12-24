@@ -164,8 +164,10 @@ describe('motor da Cena Viva', () => {
     const base = buildGameTwoDRuntime(composeGameTwoDEngineSource('', cenaAudio))
     expect(gameTwoDRuntime).not.toContain('cena-clap')
     expect(cenaVivaRuntime.startsWith(base)).toBe(true)
+    // - 78.469: rostos 2D nas duas poses das nove figuras e do Zappy (24/12/2026).
+    //   O motor compõe os SVGs sob demanda. Teto de 79.300 (1,1%).
     const layer = cenaVivaRuntime.length - gameTwoDRuntime.length
-    expect(layer).toBeLessThanOrEqual(74_300)
+    expect(layer).toBeLessThanOrEqual(79_300)
     expect(layer).toBeGreaterThanOrEqual(19_000)
   })
 

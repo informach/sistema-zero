@@ -100,10 +100,11 @@ def montar_arquivos():
     for a in aulas:
         n = a['numero']
         fonte = EXPLORADOR_VIDEO[n]['clipes']
-        m1, m2 = (m['interaction']['prompt'] for m in a['jogo']['momentos'])
-        ordem = 'vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula)' if n <= 13 else 'vídeos 1 e 2 e Faça você (que fecha a aula)'
+        m1, m2, *m3 = (m['interaction']['prompt'] for m in a['jogo']['momentos'])
+        extra = f' No fim, para criar: {m3[0]}' if m3 else ''
+        ordem = 'vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula)' if n <= 13 else 'vídeos 1, 2 e 3 e Faça você (que fecha a aula)' if len(chaves(n)) == 3 else 'vídeos 1 e 2 e Faça você (que fecha a aula)'
         md = [f'# Aula {n} · {a["titulo"]}\n',
-              f'{a["objetivo"]} · Faça você: {m1} Depois, outro caso: {m2} · Ordem: {ordem}.\n',
+              f'{a["objetivo"]} · Faça você: {m1} Depois, outro caso: {m2}{extra} · Ordem: {ordem}.\n',
               f'Fala completa e Na tela: [roteiro da aula](../aulas/{n:02d}-{a["id"]}.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.\n']
         for parte, key, c in zip(a['partes'], chaves(n), fonte):
             chave = f'video-{n}-{key}'

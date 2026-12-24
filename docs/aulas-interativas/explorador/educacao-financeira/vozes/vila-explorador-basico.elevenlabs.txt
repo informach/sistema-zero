@@ -4,7 +4,7 @@
 
 [warm, playful voice] Escolha um lanche sem gastar o dinheiro da volta.
 
-[warm, playful voice] Pagar com moedas ajuda a trocar coisas e comparar preços. Se o suco custa mais, o que sobra para a volta?
+[warm, playful voice] O dinheiro ajuda a trocar e a comparar preços. Duas moedas de 50 centavos valem 1 real. Quatro de 25 centavos também.
 
 [warm, playful voice] Coloque a maçã na cesta e veja a carteira.
 
@@ -48,7 +48,7 @@
 
 [warm, playful voice] Duas contas mudam ao mesmo tempo. Será que o total muda?
 
-[warm, playful voice] O saldo é o que há na conta. O Pix leva dinheiro entre contas de bancos ou de outras instituições. Confira o nome com um adulto.
+[warm, playful voice] O saldo é o que há na conta. O Pix leva dinheiro entre contas de bancos ou de outras instituições. Antes de enviar, confira o nome de quem vai receber.
 
 [warm, playful voice] Envie 2 moedas da conta de Lia à padaria.
 
@@ -136,7 +136,7 @@
 
 [warm, playful voice] A venda foi maior. Quanto ficou no caixa?
 
-[warm, playful voice] Saldo é o que fica depois das entradas e saídas. Confira se todas são do mesmo período.
+[warm, playful voice] Anotar o que entra e o que sai é fazer um orçamento. Saldo é o que fica no final do período.
 
 [warm, playful voice] Receba a venda. Depois pague os copos.
 
@@ -206,9 +206,17 @@
 
 [warm, playful voice] A turma recebeu mais fichas para dividir.
 
-[warm, playful voice] O grupo cresceu. Será que a metade também mudou?
+[warm, playful voice] Agora as fichas foram para quatro grupos iguais.
 
-[warm, playful voice] Duas metades iguais formam o todo. Se o total dobrar, cada metade também dobra.
+[warm, playful voice] O total é 100%. Metade é 50%. Uma de quatro partes iguais é 25%. Uma de dez é 10%.
+
+[warm, playful voice] O pote todo
+
+[warm, playful voice] As 8 fichas são 100%.
+
+[warm, playful voice] Um dos grupos
+
+[warm, playful voice] 25% é uma de quatro partes iguais.
 
 [warm, playful voice] Mova metade das fichas para o outro pote.
 
@@ -222,31 +230,43 @@
 
 [warm, playful voice] Dois grupos de 5 formam 10. Cada um tem metade do total.
 
-[warm, playful voice] Quanto é 50% de 14?
+[warm, playful voice] Abra as duas pistas e pense nos quatro grupos.
 
-[warm, playful voice] Dois grupos de 7 formam 14. Cada um tem metade do total.
+[warm, playful voice] Quanto é 25% de 8?
 
-[warm, playful voice] Um preço pode mudar mais de uma vez.
+[warm, playful voice] Reparta as oito fichas em quatro grupos iguais. Conte um grupo.
 
-[warm, playful voice] A loja trocou a etiqueta de desconto por um aumento.
+[warm, playful voice] Oito fichas em quatro grupos iguais dão duas em cada um. Então 25% de 8 é 2.
 
-[warm, playful voice] Primeiro o preço cai. Depois sobe pela mesma porcentagem.
+[warm, playful voice] A loja deu 25% de desconto num brinquedo de 8 moedas.
 
-[warm, playful voice] Um desconto tira parte do preço. O próximo aumento usa o preço que ficou.
+[warm, playful voice] Agora um brinquedo de 10 moedas vai subir 10%.
 
-[warm, playful voice] Aplique cada etiqueta ao preço que está na vitrine.
+[warm, playful voice] Primeiro o preço cai 50%. Depois ele sobe 50%.
+
+[warm, playful voice] Um desconto tira parte do preço. O próximo aumento usa o preço que ficou. 10% é uma de dez partes iguais.
+
+[warm, playful voice] Aplique o desconto de 25% ao preço da vitrine.
 
 [warm, playful voice] Qual é o preço final?
 
-[warm, playful voice] O sinal de menos tira. O de mais junta ao preço atual.
+[warm, playful voice] 25% é uma de quatro partes iguais. Uma parte de 8 vale 2.
 
-[warm, playful voice] O preço começou em 8 e chegou a 6.
+[warm, playful voice] 25% de 8 é 2. O preço foi de 8 para 6.
+
+[warm, playful voice] Aplique o aumento de 10% ao preço da vitrine.
 
 [warm, playful voice] 12
 
 [warm, playful voice] 13
 
-[warm, playful voice] O preço começou em 10 e chegou a 12.
+[warm, playful voice] 10% é uma de dez partes iguais. Uma parte de 10 vale 1.
+
+[warm, playful voice] 10% de 10 é 1. O preço foi de 10 para 11.
+
+[warm, playful voice] Aplique cada etiqueta ao preço que está na vitrine.
+
+[warm, playful voice] O sinal de menos tira. O de mais junta ao preço atual.
 
 [warm, playful voice] Metade de oito é quatro. Metade de quatro é dois. O preço foi para seis.
 
@@ -514,7 +534,7 @@
 
 [warm, playful voice] Antes de assinar, procure o que já está combinado.
 
-[warm, playful voice] A regra pode usar uma taxa fixa, uma referência que muda ou as duas juntas. Renda fixa também tem riscos.
+[warm, playful voice] Prefixada já está decidida. Pós-fixada segue um número, como o CDI. Híbrida junta as duas. Renda fixa também tem riscos.
 
 [warm, playful voice] Papel de Lia
 
@@ -524,25 +544,25 @@
 
 [warm, playful voice] A regra segue um índice que pode mudar.
 
-[warm, playful voice] Taxa definida
+[warm, playful voice] Prefixada
 
-[warm, playful voice] Taxa que acompanha
+[warm, playful voice] Pós-fixada
 
-[warm, playful voice] A taxa já está escrita no contrato.
+[warm, playful voice] A taxa já foi decidida no começo.
 
-[warm, playful voice] Depende de uma referência que muda.
+[warm, playful voice] Segue um número que pode mudar.
 
-[warm, playful voice] A taxa vale até o vencimento.
+[warm, playful voice] A taxa é de 5% ao ano até o fim.
 
 [warm, playful voice] A regra acompanha o CDI.
 
-[warm, playful voice] A taxa já está escrita no contrato. Depende de uma referência que muda.
+[warm, playful voice] A taxa já foi decidida no começo. Segue um número que pode mudar.
 
-[warm, playful voice] Você ligou as duas placas! Taxa definida. A taxa já está escrita no contrato. Taxa que acompanha. Depende de uma referência que muda.
+[warm, playful voice] Você ligou as duas placas! Prefixada. A taxa já foi decidida no começo. Pós-fixada. Segue um número que pode mudar.
 
-[warm, playful voice] Taxa definida. A taxa já está escrita no contrato. Taxa que acompanha. Depende de uma referência que muda.
+[warm, playful voice] Prefixada. A taxa já foi decidida no começo. Pós-fixada. Segue um número que pode mudar.
 
-[warm, playful voice] As duas pistas conferem. Taxa definida. A taxa vale até o vencimento. Taxa que acompanha. A regra acompanha o CDI.
+[warm, playful voice] As duas pistas conferem. Prefixada. A taxa é de 5% ao ano até o fim. Pós-fixada. A regra acompanha o CDI.
 
 [warm, playful voice] Em dois papéis de renda fixa, o que dá para conhecer na contratação?
 
@@ -570,21 +590,21 @@
 
 [warm, playful voice] IGP-M
 
-[warm, playful voice] Inclui também preços ao produtor e da construção.
+[warm, playful voice] Junta também preços das fábricas e das obras.
 
 [warm, playful voice] Acompanha preços do consumo das famílias.
 
-[warm, playful voice] Inclui preços ao produtor, consumo e construção.
+[warm, playful voice] Junta preços de fábricas, de lojas e de obras.
 
 [warm, playful voice] Pesquisa de preços para famílias.
 
-[warm, playful voice] Pesquisa mais ampla com construção.
+[warm, playful voice] Pesquisa com fábricas e obras.
 
-[warm, playful voice] Acompanha preços do consumo das famílias. Inclui preços ao produtor, consumo e construção.
+[warm, playful voice] Acompanha preços do consumo das famílias. Junta preços de fábricas, de lojas e de obras.
 
-[warm, playful voice] Você ligou as duas placas! IPCA. Acompanha preços do consumo das famílias. IGP-M. Inclui preços ao produtor, consumo e construção.
+[warm, playful voice] Você ligou as duas placas! IPCA. Acompanha preços do consumo das famílias. IGP-M. Junta preços de fábricas, de lojas e de obras.
 
-[warm, playful voice] IPCA. Acompanha preços do consumo das famílias. IGP-M. Inclui preços ao produtor, consumo e construção.
+[warm, playful voice] IPCA. Acompanha preços do consumo das famílias. IGP-M. Junta preços de fábricas, de lojas e de obras.
 
 [warm, playful voice] As duas pistas conferem. IPCA. Pesquisa de preços para famílias. IGP-M. Pesquisa mais ampla com construção.
 
@@ -650,13 +670,13 @@
 
 [warm, playful voice] Há duas pessoas nessa história. Quem ficou de pagar?
 
-[warm, playful voice] O aplicativo mostra o título. Vamos seguir o dinheiro.
+[warm, playful voice] A compra foi pela internet. Vamos seguir o dinheiro.
 
-[warm, playful voice] Ao comprar um título público federal, você empresta ao Tesouro Nacional. Cada título tem regras e prazos.
+[warm, playful voice] Quem compra um título público empresta ao Tesouro Nacional. O Tesouro Direto é o programa para comprar esses títulos pela internet.
 
-[warm, playful voice] Aplicativo
+[warm, playful voice] Tesouro Direto
 
-[warm, playful voice] Mostrou o papel e recebeu o pedido.
+[warm, playful voice] Lia usou esse caminho para comprar o título.
 
 [warm, playful voice] Tesouro Nacional
 
@@ -680,13 +700,15 @@
 
 [warm, playful voice] As duas pistas conferem. Quem empresta. Lia comprou um título público. Tesouro Nacional. Representa o governo federal nessa dívida.
 
-[warm, playful voice] Lia comprou um título do Tesouro por um aplicativo. Quem assume a dívida?
+[warm, playful voice] Lia comprou um título pelo Tesouro Direto. Quem vai devolver o dinheiro?
+
+[warm, playful voice] O celular
 
 [warm, playful voice] Lia
 
-[warm, playful voice] Separe o lugar da compra de quem recebeu o empréstimo.
+[warm, playful voice] Separe o caminho da compra de quem recebeu o empréstimo.
 
-[warm, playful voice] O Tesouro Nacional é o devedor. O aplicativo é o caminho da compra.
+[warm, playful voice] O Tesouro Nacional recebeu o empréstimo e devolve o dinheiro. O Tesouro Direto é o caminho da compra.
 
 [warm, playful voice] CDB é um papel que registra um empréstimo ao banco que o emitiu.
 
@@ -694,7 +716,9 @@
 
 [warm, playful voice] O nome do aplicativo é diferente do nome do banco.
 
-[warm, playful voice] No CDB, o banco que emite o papel recebe o empréstimo. O aplicativo pode ser só a vitrine.
+[warm, playful voice] No CDB, quem recebe o empréstimo é o banco que emite o papel. Na debênture, quem recebe é uma empresa.
+
+[warm, playful voice] Aplicativo
 
 [warm, playful voice] Mostra títulos de vários bancos.
 
@@ -738,7 +762,7 @@
 
 [warm, playful voice] Há mais fichas do que espaços no escudo.
 
-[warm, playful voice] As regras de proteção dizem quais produtos entram, quais instituições participam e até quanto se cobre.
+[warm, playful voice] O FGC é uma proteção com regras. Elas dizem quais produtos entram, quais instituições participam e até quanto ele cobre.
 
 [warm, playful voice] Produto aceito
 
@@ -782,7 +806,7 @@
 
 [warm, playful voice] Lia comprou uma pequena parte de uma loja.
 
-[warm, playful voice] Quem compra uma ação vira sócio. O preço pode cair ou subir. A empresa pode repartir lucros como dividendos.
+[warm, playful voice] Quem compra uma ação vira sócio. O preço sobe e desce: isso é renda variável. A empresa pode repartir lucros como dividendos.
 
 [warm, playful voice] Empréstimo
 
@@ -870,7 +894,7 @@
 
 [warm, playful voice] O índice pode subir com algumas ações em queda. A B3 é a instituição.
 
-[warm, playful voice] A loja mandou uma mensagem. Lia vai olhar os detalhes com um adulto.
+[warm, playful voice] A loja mandou uma mensagem. Lia vai olhar os detalhes com calma.
 
 [warm, playful voice] A oferta pequena se repete por vários meses.
 
@@ -936,11 +960,11 @@
 
 [warm, playful voice] Chegou uma dúvida sobre o mercado de ações.
 
-[warm, playful voice] O Banco Central supervisiona bancos. A CVM acompanha o mercado de valores mobiliários. Seguros ficam com a Susep e a previdência complementar fechada com a Previc.
+[warm, playful voice] O Banco Central supervisiona bancos. A CVM cuida do mercado de ações e de outros investimentos. A Susep cuida dos seguros. A Previc cuida de alguns planos de aposentadoria.
 
 [warm, playful voice] Susep e Previc
 
-[warm, playful voice] Uma acompanha seguros. A outra, a previdência complementar fechada.
+[warm, playful voice] A Susep cuida dos seguros. A Previc cuida de alguns planos de aposentadoria.
 
 [warm, playful voice] CVM
 
@@ -950,17 +974,17 @@
 
 [warm, playful voice] Supervisiona bancos.
 
-[warm, playful voice] Acompanha o mercado de valores mobiliários.
+[warm, playful voice] Cuida do mercado de ações e de outros investimentos.
 
 [warm, playful voice] Acompanha instituições bancárias.
 
 [warm, playful voice] Supervisiona o mercado de ações.
 
-[warm, playful voice] Supervisiona bancos. Acompanha o mercado de valores mobiliários.
+[warm, playful voice] Supervisiona bancos. Cuida do mercado de ações e de outros investimentos.
 
-[warm, playful voice] Você ligou as duas placas! Banco Central. Supervisiona bancos. CVM. Acompanha o mercado de valores mobiliários.
+[warm, playful voice] Você ligou as duas placas! Banco Central. Supervisiona bancos. CVM. Cuida do mercado de ações e de outros investimentos.
 
-[warm, playful voice] Banco Central. Supervisiona bancos. CVM. Acompanha o mercado de valores mobiliários.
+[warm, playful voice] Banco Central. Supervisiona bancos. CVM. Cuida do mercado de ações e de outros investimentos.
 
 [warm, playful voice] As duas pistas conferem. Banco Central. Acompanha instituições bancárias. CVM. Supervisiona o mercado de ações.
 
@@ -972,7 +996,7 @@
 
 [warm, playful voice] Volte aos dois cartões. Procure o que mostra uma ação.
 
-[warm, playful voice] A CVM acompanha o mercado de valores mobiliários. Cada supervisor tem seu campo.
+[warm, playful voice] A CVM cuida do mercado de ações e de outros investimentos. Cada supervisor tem seu campo.
 
 [warm, playful voice] Um nome curto pode apontar uma regra diferente.
 
@@ -980,7 +1004,7 @@
 
 [warm, playful voice] Um novo recibo traz as letras T e R.
 
-[warm, playful voice] Cada sigla aponta uma referência. Descubra que referência a regra usa antes de comparar dois rendimentos.
+[warm, playful voice] Cada sigla aponta uma referência. A TR, a Taxa Referencial, é um número que entra na conta da poupança. Descubra a referência da regra antes de comparar dois rendimentos.
 
 [warm, playful voice] Letra T
 
@@ -1246,7 +1270,7 @@
 
 [warm, playful voice] A cooperativa enviou um aviso de proteção.
 
-[warm, playful voice] O RDC é um depósito cooperativo. No exemplo, o RDB é bancário. O FGCoop protege depósitos elegíveis de instituições cooperativas associadas.
+[warm, playful voice] O RDC é um depósito cooperativo. No exemplo, o RDB é bancário. O FGCoop protege, até um limite, os depósitos que a regra dele diz, nas cooperativas que fazem parte dele.
 
 [warm, playful voice] RDC
 
@@ -1272,7 +1296,7 @@
 
 [warm, playful voice] As duas pistas conferem. RDC. Recibo de depósito cooperativo. RDB. Recibo de depósito do banco.
 
-[warm, playful voice] O FGCoop protege depósitos elegíveis de cooperativas. Abra os recibos.
+[warm, playful voice] O FGCoop protege, até um limite, os depósitos que estão na regra dele. Abra os recibos.
 
 [warm, playful voice] Qual recibo veio da cooperativa?
 
@@ -1442,7 +1466,7 @@
 
 [warm, playful voice] Você decide onde vai a sétima moeda.
 
-[warm, playful voice] A moeda separada para a meta ainda é sua, mas não está livre para o almoço.
+[warm, playful voice] Decidir o lugar de cada moeda é fazer um orçamento. A moeda da meta ainda é sua, mas não está livre para o almoço.
 
 [warm, playful voice] Separe 3 para o almoço e 2 para a meta.
 
@@ -1468,7 +1492,7 @@
 
 [warm, playful voice] Depois de três rodadas, qual é a distância entre os saldos?
 
-[warm, playful voice] O azul repete o grupo do início. O verde usa o saldo atualizado. Dobrar é uma regra deste jogo.
+[warm, playful voice] O azul usa sempre o começo, como nos juros simples. O verde usa o saldo de agora, como nos juros compostos. Dobrar é uma regra deste jogo.
 
 [warm, playful voice] Qual grupo o verde usou na segunda rodada?
 

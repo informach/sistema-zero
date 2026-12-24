@@ -23,23 +23,28 @@ export const COR_DA_ILHA: Readonly<Record<IlhaVisual, CorDeIlha>> = {
 }
 
 /**
- * As cores dos 5 acampamentos do Explorador (canvas do Explorador Básico): A azul, B verde, C roxo,
- * D laranja e E vinho. Mesmo formato das ilhas da Faísca.
+ * As cores dos 8 acampamentos do Explorador (canvas do Explorador Básico): A azul, B verde, C roxo,
+ * D laranja e E vinho; os do conteúdo do ano, F petróleo, G ocre e H vermelho. Mesmo formato das
+ * ilhas da Faísca.
  */
-export const COR_DO_ACAMPAMENTO: Readonly<Record<1 | 2 | 3 | 4 | 5, CorDeIlha>> = {
+export const COR_DO_ACAMPAMENTO: Readonly<Record<FaiscaTrailStop['island'], CorDeIlha>> = {
   1: { cor: '#1b5cf3', degrau: '#1343b8', clara: '#dde7fb', linha: '#a9c0f0' },
   2: { cor: '#0b7a54', degrau: '#075c3f', clara: '#d9efe4', linha: '#9cd1b5' },
   3: { cor: '#6d3bf5', degrau: '#4b22c9', clara: '#e6e0f8', linha: '#c0b2ee' },
   4: { cor: '#c2410c', degrau: '#8f2f08', clara: '#fbe6d8', linha: '#eab08d' },
   5: { cor: '#a3195b', degrau: '#741040', clara: '#f7deea', linha: '#e0a0bf' },
+  6: { cor: '#0b6b84', degrau: '#074c5e', clara: '#d8edf3', linha: '#98cbd9' },
+  7: { cor: '#855700', degrau: '#5f3e00', clara: '#f6ebcf', linha: '#dcc07f' },
+  8: { cor: '#b4232c', degrau: '#82161d', clara: '#fae0e1', linha: '#e8a6aa' },
 }
 
 /** A ilha de uma parada no mapa: o desafio na parada dos cubos e na parada marcada como desafio. */
 export function faiscaIlhaVisual(
   stop: Pick<FaiscaTrailStop, 'island' | 'mechanic' | 'desafio'>,
 ): IlhaVisual {
-  if (stop.mechanic === 'cubos3d' || stop.desafio || stop.island === 5) return 'desafio'
-  return stop.island
+  const { island } = stop
+  if (stop.mechanic === 'cubos3d' || stop.desafio) return 'desafio'
+  return island === 1 || island === 2 || island === 3 || island === 4 ? island : 'desafio'
 }
 
 /** A cor de uma parada: a da ilha, ou a do desafio. No Explorador, a do acampamento. */

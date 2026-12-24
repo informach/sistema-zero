@@ -1,0 +1,146 @@
+{
+  "environment": "staging",
+  "checkedAt": "2026-12-24T12:32:26.716Z",
+  "state": "published-for-staging-homologation",
+  "courseStatus": "published",
+  "courseId": "18c10fd5-8b24-4f6c-ba07-8169fbaab0bd",
+  "courseSlug": "meu-jogo-na-mesa-3d",
+  "courseUrl": "https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/18c10fd5-8b24-4f6c-ba07-8169fbaab0bd",
+  "studentUrl": "https://community-kids-staging.up.railway.app/cursos/meu-jogo-na-mesa-3d",
+  "audience": "kids",
+  "learner": "child",
+  "profile": "faisca",
+  "trackId": "5c7f21c2-63d0-46a1-a845-dd48f651db5a",
+  "trackStatus": "published",
+  "trackUrl": "https://admin-staging-f8fe.up.railway.app/admin/faixas/trilhas/5c7f21c2-63d0-46a1-a845-dd48f651db5a",
+  "modules": [
+    {
+      "id": "06aa73ce-2d40-48ce-99f7-c71ce37f06cf",
+      "title": "Meu jogo na mesa 3D",
+      "lessons": 2
+    }
+  ],
+  "sequentialLock": true,
+  "studioUnlockBlocks": [
+    "sz_cv_andar",
+    "sz_cv_cara",
+    "sz_cv_estrela",
+    "sz_cv_pular",
+    "sz_cv_som",
+    "sz_frame_cv_comecar",
+    "sz_frame_cv_encostar",
+    "sz_frame_cv_tocar"
+  ],
+  "cover": "../capas/meu-jogo-na-mesa-3d/capa-do-curso.jpg",
+  "coverSha256": "b3d3f75a758e23e9fb6eb71f07d3ee5be179f3c5474b77019844c15da996b170",
+  "materials": {
+    "attachments": []
+  },
+  "lessons": [
+    {
+      "id": "8cdd532d-c9fe-45c0-87ec-19618d4cb073",
+      "slug": "aula-1",
+      "title": "O gato ganha a estrela",
+      "manifest": "aula-1.manifesto.json",
+      "manifestSha256": "fd513f7009d020490f3a3da058c6d5e49c6fd27891abcb7f2201c9aa276796aa",
+      "published": true,
+      "publishedRevision": "c175c3b763d6deabf96e79a72e41db688fd9b21e5c13287d28639f42c6ba4c6f",
+      "sections": 3,
+      "plannedVideos": 3,
+      "readyVideos": 3,
+      "attachments": [],
+      "videos": [
+        {
+          "part": 1,
+          "title": "Perto, longe e em cima",
+          "file": "A1-P1.mp4",
+          "sha256": "d9d4c55b53bddb28970cd982e9dd06e100490ecfdcdbda1685bf45f651d5052c",
+          "vimeoId": "1257803360",
+          "durationSeconds": 63,
+          "cover": "../capas/meu-jogo-na-mesa-3d/aula-01-parte-01.png",
+          "coverSha256": "3d8edbbeb8277e4da20946ae4263de7873881dfa5a5ef2b11685f1566c8dabd1"
+        },
+        {
+          "part": 2,
+          "title": "O gato chega à estrela",
+          "file": "A1-P2.mp4",
+          "sha256": "fa43169ac7fa4a9b55e2ec41900e158729eee9dd8df366953d829c51fc4db065",
+          "vimeoId": "1257803361",
+          "durationSeconds": 68,
+          "cover": "../capas/meu-jogo-na-mesa-3d/aula-01-parte-02.png",
+          "coverSha256": "63db6ae8bb997717108461b1325826825cac8f4a402a5f35a373728e988584c7"
+        },
+        {
+          "part": 3,
+          "title": "Encostou, ganhou",
+          "file": "A1-P3.mp4",
+          "sha256": "7b06f516d60cb6562a6c35fd5d1bae38d93bcfb05e9ebc82695424eb920f330a",
+          "vimeoId": "1257803434",
+          "durationSeconds": 62,
+          "cover": "../capas/meu-jogo-na-mesa-3d/aula-01-parte-03.png",
+          "coverSha256": "a825f2c04b5c80da7a952b1c1f278e35cb0be96c49bc2908bd70c1eaba2fa250"
+        }
+      ]
+    },
+    {
+      "id": "bebfbe75-6767-493b-8839-a89696648399",
+      "slug": "aula-2",
+      "title": "O jogo do seu jeito",
+      "manifest": "aula-2.manifesto.json",
+      "manifestSha256": "20ce3acfa225cf20ba4e9cd4bbeb1abb6507efc9416de8e0fb7b964a054c330a",
+      "published": true,
+      "publishedRevision": "00633f3ffafaa1b2784c1249cc9edfd7ade1fc9ad39d7991767e898499925db9",
+      "sections": 2,
+      "plannedVideos": 2,
+      "readyVideos": 2,
+      "attachments": [],
+      "videos": [
+        {
+          "part": 1,
+          "title": "O pulo na mesa",
+          "file": "A2-P1.mp4",
+          "sha256": "746e3f2c6c3664d24c7d7e5a60d3a0ae9b5bb944086f3bdf8e3130fb6da0491e",
+          "vimeoId": "1257803445",
+          "durationSeconds": 67,
+          "cover": "../capas/meu-jogo-na-mesa-3d/aula-02-parte-01.png",
+          "coverSha256": "86fb26fcfdad159b0b7147a8aae76d00ed9c7f71ccc833cea5eecf75ce96a1b2"
+        },
+        {
+          "part": 2,
+          "title": "O jogo é seu",
+          "file": "A2-P2.mp4",
+          "sha256": "6cdfcca4b0cf22c5029096c05f33fa61e43c8b85449830612bbe4a0647a6fb27",
+          "vimeoId": "1257803512",
+          "durationSeconds": 70,
+          "cover": "../capas/meu-jogo-na-mesa-3d/aula-02-parte-02.png",
+          "coverSha256": "2897c3eb92ae3ae2dccd75f0bd99b78d12ff649a59f07ab433ebfcf92a0c77c2"
+        }
+      ]
+    }
+  ],
+  "validation": {
+    "publishedManifests": 2,
+    "provisionalVideos": 0,
+    "customVimeoThumbnails": 5,
+    "publicImagesVerified": 6,
+    "playback": "Início de cada vídeo testado no Chrome em um player temporário incorporado no domínio de staging do Faísca.",
+    "progression": {
+      "simulatedStates": 3,
+      "checkedAccesses": 6,
+      "source": "Grade publicada em staging e regras de acesso do Members."
+    },
+    "zappy": {
+      "transcripts": 5,
+      "sourceErrors": 0,
+      "studentNotebook": false
+    },
+    "scriptMatching": "Para cada vídeo, a transcrição em português correspondeu melhor ao roteiro previsto do que a qualquer outro dos 36 roteiros da trilha.",
+    "videoFirst": {
+      "sections": 5,
+      "introBlocks": 0,
+      "interactiveUnlockFraction": 0.9,
+      "studioAvailableDuringVideo": true
+    }
+  },
+  "videoBeforeActivity": true
+}

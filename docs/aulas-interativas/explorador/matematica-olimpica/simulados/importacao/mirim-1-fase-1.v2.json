@@ -68,7 +68,7 @@
           },
           {
             "key": "questao-04",
-            "statement": "Questão 4: Medir com a régua.",
+            "statement": "Questão 4: A cor com mais chance.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -76,7 +76,7 @@
           },
           {
             "key": "questao-05",
-            "statement": "Questão 5: Ler o gráfico de desenhos.",
+            "statement": "Questão 5: Medir com a régua.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -84,7 +84,7 @@
           },
           {
             "key": "questao-06",
-            "statement": "Questão 6: Cubos pela vista de cima.",
+            "statement": "Questão 6: Ler o gráfico de desenhos.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -92,7 +92,7 @@
           },
           {
             "key": "questao-07",
-            "statement": "Questão 7: Girar um quarto de volta.",
+            "statement": "Questão 7: A vista do outro lado.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -100,7 +100,7 @@
           },
           {
             "key": "questao-08",
-            "statement": "Questão 8: Combinar sem esquecer.",
+            "statement": "Questão 8: Girar um quarto de volta.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -108,7 +108,7 @@
           },
           {
             "key": "questao-09",
-            "statement": "Questão 9: A balança em equilíbrio.",
+            "statement": "Questão 9: A caixa aberta e o sólido que ela forma.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -116,7 +116,7 @@
           },
           {
             "key": "questao-10",
-            "statement": "Questão 10: Caminhos na malha.",
+            "statement": "Questão 10: A figura inteira no espelho.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -124,7 +124,7 @@
           },
           {
             "key": "questao-11",
-            "statement": "Questão 11: Quando os sinais tocam juntos.",
+            "statement": "Questão 11: Grupos iguais.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -132,7 +132,7 @@
           },
           {
             "key": "questao-12",
-            "statement": "Questão 12: Partes que se comparam.",
+            "statement": "Questão 12: O relógio de ponteiros e a duração.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -140,7 +140,7 @@
           },
           {
             "key": "questao-13",
-            "statement": "Questão 13: Garantir no pior caso.",
+            "statement": "Questão 13: Partes que se comparam.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -148,7 +148,7 @@
           },
           {
             "key": "questao-14",
-            "statement": "Questão 14: A fila contada pelos dois lados.",
+            "statement": "Questão 14: Duas compras que se comparam.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -156,7 +156,7 @@
           },
           {
             "key": "questao-15",
-            "statement": "Questão 15: Dias da semana.",
+            "statement": "Questão 15: Ontem, hoje e amanhã.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -450,6 +450,78 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
+                    "prompt": "Dedé vai tirar uma bola deste saco sem olhar. Qual cor tem mais chance de sair?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "azul"
+                        },
+                        {
+                          "id": "b",
+                          "label": "amarela"
+                        },
+                        {
+                          "id": "c",
+                          "label": "verde"
+                        },
+                        {
+                          "id": "d",
+                          "label": "preta"
+                        },
+                        {
+                          "id": "e",
+                          "label": "vermelha"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "São só 2 azuis. Há cores com mais bolas.",
+                        "b": "São 3 amarelas. Outra cor tem mais.",
+                        "c": "Há 1 verde. É a cor com menos chance.",
+                        "d": "Não há bola preta no saco. É impossível ela sair."
+                      },
+                      "explanation": "Conte cada cor: 2 azuis, 3 amarelas, 1 verde e 5 vermelhas. A cor com mais bolas tem mais chance: a vermelha."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "As bolas do saco",
+                      "description": "Um saco com 2 bolas azuis, 3 amarelas, 1 verde e 5 vermelhas.",
+                      "desenho": "ano-saco",
+                      "valores": {
+                        "cores": ["azul", "amarela", "verde", "vermelha"],
+                        "quantos": [2, 3, 1, 5]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "explorador-aula-30",
+                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-1-fase-1.v2.4"
+                },
+                "criterionKeys": ["questao-04"],
+                "assets": []
+              },
+              {
+                "key": "questao-05",
+                "title": "Questão 5",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
                     "prompt": "O lápis está em cima da régua. Quantos centímetros ele mede?",
                     "hints": [],
                     "kind": "choice",
@@ -510,14 +582,14 @@
                   "problemFamilyKey": "simulado-explorador:mirim-1-fase-1",
                   "purpose": "assessment",
                   "domain": "common",
-                  "sourceItemId": "exam.mo.mirim-1-fase-1.v2.4"
+                  "sourceItemId": "exam.mo.mirim-1-fase-1.v2.5"
                 },
-                "criterionKeys": ["questao-04"],
+                "criterionKeys": ["questao-05"],
                 "assets": []
               },
               {
-                "key": "questao-05",
-                "title": "Questão 5",
+                "key": "questao-06",
+                "title": "Questão 6",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
@@ -584,43 +656,43 @@
                   "problemFamilyKey": "simulado-explorador:mirim-1-fase-1",
                   "purpose": "assessment",
                   "domain": "common",
-                  "sourceItemId": "exam.mo.mirim-1-fase-1.v2.5"
+                  "sourceItemId": "exam.mo.mirim-1-fase-1.v2.6"
                 },
-                "criterionKeys": ["questao-05"],
+                "criterionKeys": ["questao-06"],
                 "assets": []
               },
               {
-                "key": "questao-06",
-                "title": "Questão 6",
+                "key": "questao-07",
+                "title": "Questão 7",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na vista de cima, cada número diz quantos cubos há na torre. Quantos cubos tem a construção?",
+                    "prompt": "Bia colou três figuras no vidro da janela. De dentro, ela vê esta ordem. Dedé está do lado de fora. Que ordem ele vê, da esquerda para a direita?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "a",
-                          "label": "6"
+                          "label": "sol, estrela, coração"
                         },
                         {
                           "id": "b",
-                          "label": "3"
+                          "label": "estrela, sol, coração"
                         },
                         {
                           "id": "c",
-                          "label": "12"
+                          "label": "coração, sol, estrela"
                         },
                         {
                           "id": "d",
-                          "label": "10"
+                          "label": "coração, estrela, sol"
                         },
                         {
                           "id": "e",
-                          "label": "9"
+                          "label": "sol, coração, estrela"
                         },
                         {
                           "id": "blank",
@@ -632,20 +704,21 @@
                       "answerId": "d",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "a": "6 são as torres. Some os cubos de cada uma.",
-                        "b": "3 é a torre mais alta.",
-                        "c": "Conte de novo: 2 + 1 + 3 + 1 + 1 + 2.",
-                        "e": "Faltou uma torre de 1."
+                        "a": "Essa é a ordem que a Bia vê, do lado de dentro.",
+                        "b": "A estrela está no meio. Ela continua no meio para os dois.",
+                        "c": "As pontas trocaram, mas a estrela precisa ficar no meio.",
+                        "e": "O sol fica na ponta direita para quem está fora."
                       },
-                      "explanation": "Some as torres: 2 + 1 + 3 + 1 + 1 + 2 = 10 cubos."
+                      "explanation": "Do outro lado do vidro, esquerda e direita trocam. A figura do meio fica no meio. Dedé vê coração, estrela e sol."
                     },
                     "figure": {
                       "kind": "explorador",
-                      "title": "A vista de cima",
-                      "description": "Seis torres vistas de cima, em duas fileiras. Na fileira de trás: 2, 1 e 3 cubos. Na da frente: 1, 1 e 2 cubos.",
-                      "desenho": "vistas",
+                      "title": "As figuras no vidro",
+                      "description": "Uma janela vista de dentro, com três figuras no vidro. Da esquerda para a direita: sol, estrela e coração. A Bia está do lado de dentro.",
+                      "desenho": "ano-vidro",
                       "valores": {
-                        "torres": [[2, 1, 3], [1, 1, 2]]
+                        "formas": ["sol", "estrela", "coracao"],
+                        "nome": "Bia"
                       }
                     }
                   }
@@ -655,14 +728,14 @@
                   "problemFamilyKey": "simulado-explorador:mirim-1-fase-1",
                   "purpose": "assessment",
                   "domain": "common",
-                  "sourceItemId": "exam.mo.mirim-1-fase-1.v2.6"
+                  "sourceItemId": "exam.mo.mirim-1-fase-1.v2.7"
                 },
-                "criterionKeys": ["questao-06"],
+                "criterionKeys": ["questao-07"],
                 "assets": []
               },
               {
-                "key": "questao-07",
-                "title": "Questão 7",
+                "key": "questao-08",
+                "title": "Questão 8",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
@@ -746,78 +819,6 @@
                   "problemFamilyKey": "simulado-explorador:mirim-1-fase-1",
                   "purpose": "assessment",
                   "domain": "common",
-                  "sourceItemId": "exam.mo.mirim-1-fase-1.v2.7"
-                },
-                "criterionKeys": ["questao-07"],
-                "assets": []
-              },
-              {
-                "key": "questao-08",
-                "title": "Questão 8",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Há 4 sabores de sorvete e 2 tipos de casquinha. Quantos sorvetes diferentes dá para montar, com um sabor e uma casquinha?",
-                    "hints": [],
-                    "kind": "choice",
-                    "config": {
-                      "choices": [
-                        {
-                          "id": "a",
-                          "label": "8"
-                        },
-                        {
-                          "id": "b",
-                          "label": "6"
-                        },
-                        {
-                          "id": "c",
-                          "label": "4"
-                        },
-                        {
-                          "id": "d",
-                          "label": "2"
-                        },
-                        {
-                          "id": "e",
-                          "label": "16"
-                        },
-                        {
-                          "id": "blank",
-                          "label": "Deixar esta questão em branco"
-                        }
-                      ]
-                    },
-                    "solution": {
-                      "answerId": "a",
-                      "feedbackByChoiceId": {
-                        "blank": "Ficou em branco.",
-                        "b": "Somou 4 e 2. Cada sabor vai com cada casquinha.",
-                        "c": "4 são só os sabores.",
-                        "d": "2 são só as casquinhas.",
-                        "e": "Seriam 16 com 4 casquinhas. São só 2."
-                      },
-                      "explanation": "Cada sabor vai com as 2 casquinhas: 2 + 2 + 2 + 2 = 8 sorvetes."
-                    },
-                    "figure": {
-                      "kind": "explorador",
-                      "title": "Sabores e casquinhas",
-                      "description": "Quatro bolas de sorvete de cores diferentes e duas casquinhas diferentes.",
-                      "desenho": "sorvete",
-                      "valores": {
-                        "sabores": 4,
-                        "casquinhas": 2
-                      }
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "explorador-aula-07",
-                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-1",
-                  "purpose": "assessment",
-                  "domain": "common",
                   "sourceItemId": "exam.mo.mirim-1-fase-1.v2.8"
                 },
                 "criterionKeys": ["questao-08"],
@@ -831,30 +832,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas caixas iguais e 2 bolinhas pesam o mesmo que 8 bolinhas. Quantas bolinhas há em cada caixa?",
+                    "prompt": "A Debinha abriu uma caixa e viu este papel. Que sólido ele forma quando dobra de novo?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "a",
-                          "label": "4"
+                          "label": "pirâmide"
                         },
                         {
                           "id": "b",
-                          "label": "6"
+                          "label": "cubo"
                         },
                         {
                           "id": "c",
-                          "label": "2"
+                          "label": "cone"
                         },
                         {
                           "id": "d",
-                          "label": "5"
+                          "label": "cilindro"
                         },
                         {
                           "id": "e",
-                          "label": "3"
+                          "label": "esfera"
                         },
                         {
                           "id": "blank",
@@ -863,31 +864,29 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "e",
+                      "answerId": "a",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "a": "Com 4 em cada caixa, seriam 10 de um lado.",
-                        "b": "6 é o que as duas caixas têm juntas.",
-                        "c": "Com 2 em cada caixa, seriam 6 de um lado.",
-                        "d": "Com 5 em cada caixa, seriam 12 de um lado."
+                        "b": "O cubo aberto tem 6 quadrados. Aqui só há 1.",
+                        "c": "O cone também tem ponta, mas o lado dele é curvo. Aqui há triângulos.",
+                        "d": "O cilindro aberto tem 2 círculos. Aqui não há nenhum.",
+                        "e": "A esfera é toda redonda. Ela não se monta com triângulos."
                       },
-                      "explanation": "Tire 2 bolinhas dos dois lados: as duas caixas pesam 6. Cada caixa tem 3."
+                      "explanation": "Embaixo há 1 quadrado. Os 4 triângulos sobem e se juntam numa ponta. É a pirâmide."
                     },
                     "figure": {
                       "kind": "explorador",
-                      "title": "A balança em equilíbrio",
-                      "description": "Numa balança equilibrada, de um lado há duas caixas com ponto de interrogação e 2 bolinhas; do outro, 8 bolinhas.",
-                      "desenho": "balanca",
+                      "title": "A caixa aberta",
+                      "description": "Um papel com um quadrado no meio e quatro triângulos em volta, um em cada lado do quadrado.",
+                      "desenho": "ano-planificacao",
                       "valores": {
-                        "caixas": 2,
-                        "soltasEsq": 2,
-                        "direita": 8
+                        "figura": "planta-piramide"
                       }
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "explorador-aula-09",
+                  "skillKey": "explorador-aula-25",
                   "problemFamilyKey": "simulado-explorador:mirim-1-fase-1",
                   "purpose": "assessment",
                   "domain": "common",
@@ -904,30 +903,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Da casa até a escola, andando só para a direita ou para cima, quantos caminhos diferentes existem?",
+                    "prompt": "A linha rosa é um espelho. Quantos quadradinhos pintados a figura terá depois de completar o outro lado?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "a",
-                          "label": "4"
+                          "label": "7"
                         },
                         {
                           "id": "b",
-                          "label": "9"
+                          "label": "8"
                         },
                         {
                           "id": "c",
-                          "label": "3"
+                          "label": "12"
                         },
                         {
                           "id": "d",
-                          "label": "6"
+                          "label": "16"
                         },
                         {
                           "id": "e",
-                          "label": "5"
+                          "label": "14"
                         },
                         {
                           "id": "blank",
@@ -936,30 +935,31 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "d",
+                      "answerId": "e",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "a": "4 são as quadras da malha.",
-                        "b": "9 são as esquinas.",
-                        "c": "Esses são só os que começam para a direita.",
-                        "e": "Faltou um. Conte pelas esquinas."
+                        "a": "7 é só o lado que já está pintado.",
+                        "b": "O espelho repete todos os quadradinhos, não só um.",
+                        "c": "Contou 6 de cada lado. São 7.",
+                        "d": "Contou 8 de cada lado. São 7."
                       },
-                      "explanation": "Conte pelas esquinas: cada uma soma a de baixo com a da esquerda. A escola fica com 6."
+                      "explanation": "O espelho repete cada quadradinho do outro lado. São 7 de um lado e 7 do outro: 7 + 7 = 14."
                     },
                     "figure": {
                       "kind": "explorador",
-                      "title": "A malha das ruas",
-                      "description": "Uma malha de ruas com 2 quadras para a direita e 2 para cima. A casa fica embaixo, à esquerda, e a escola em cima, à direita.",
-                      "desenho": "caminhos",
+                      "title": "A metade da figura",
+                      "description": "Uma malha com um espelho em pé no meio. Do lado esquerdo há 7 quadradinhos pintados. O lado direito está vazio.",
+                      "desenho": "ano-espelho",
                       "valores": {
-                        "colunas": 2,
-                        "linhas": 2
+                        "colunas": 4,
+                        "linhas": 4,
+                        "pintadas": [3, 6, 7, 9, 10, 11, 15]
                       }
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "explorador-aula-10",
+                  "skillKey": "explorador-aula-27",
                   "problemFamilyKey": "simulado-explorador:mirim-1-fase-1",
                   "purpose": "assessment",
                   "domain": "common",
@@ -976,30 +976,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O sino toca a cada 3 minutos e a buzina, a cada 6. Agora tocaram juntos. Nos próximos 12 minutos, quantas vezes vão tocar juntos de novo?",
+                    "prompt": "Na festa há 6 mesas como esta. Quantas crianças cabem sentadas ao todo?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "a",
-                          "label": "4"
+                          "label": "10"
                         },
                         {
                           "id": "b",
-                          "label": "2"
+                          "label": "20"
                         },
                         {
                           "id": "c",
-                          "label": "6"
+                          "label": "28"
                         },
                         {
                           "id": "d",
-                          "label": "1"
+                          "label": "24"
                         },
                         {
                           "id": "e",
-                          "label": "3"
+                          "label": "16"
                         },
                         {
                           "id": "blank",
@@ -1008,32 +1008,30 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "b",
+                      "answerId": "d",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "a": "4 são os toques do sino.",
-                        "c": "6 é de quanto em quanto eles tocam juntos.",
-                        "d": "Faltou o minuto 12: ele também conta.",
-                        "e": "Contou o agora? A pergunta é depois dele."
+                        "a": "Somou 6 e 4. São 6 grupos de 4.",
+                        "b": "Contou só 5 mesas. São 6.",
+                        "c": "Contou 7 mesas. São 6.",
+                        "e": "Contou só 4 mesas. São 6."
                       },
-                      "explanation": "A buzina toca no 6 e no 12, e o sino também. Tocam juntos 2 vezes."
+                      "explanation": "São 6 grupos de 4: 4 + 4 + 4 + 4 + 4 + 4 = 24. Também se diz 6 vezes 4."
                     },
                     "figure": {
                       "kind": "explorador",
-                      "title": "A linha do tempo",
-                      "description": "Uma linha do tempo de 0 a 6 minutos: o sino toca no 0, no 3 e no 6; a buzina toca no 0 e no 6. Depois, reticências até o minuto 12, com um ponto de interrogação.",
-                      "desenho": "sinais",
+                      "title": "Uma das mesas",
+                      "description": "Uma mesa redonda com 4 cadeiras em volta. Embaixo está escrito: 6 mesas iguais.",
+                      "desenho": "ano-mesas",
                       "valores": {
-                        "a": 3,
-                        "b": 6,
-                        "mostra": 6,
-                        "ate": 12
+                        "mesas": 6,
+                        "lugares": 4
                       }
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "explorador-aula-12",
+                  "skillKey": "explorador-aula-22",
                   "problemFamilyKey": "simulado-explorador:mirim-1-fase-1",
                   "purpose": "assessment",
                   "domain": "common",
@@ -1045,6 +1043,78 @@
               {
                 "key": "questao-12",
                 "title": "Questão 12",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O desenho animado começa na hora do relógio e dura 30 minutos. A que horas ele acaba?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "2:70"
+                        },
+                        {
+                          "id": "b",
+                          "label": "3:10"
+                        },
+                        {
+                          "id": "c",
+                          "label": "2:10"
+                        },
+                        {
+                          "id": "d",
+                          "label": "3:40"
+                        },
+                        {
+                          "id": "e",
+                          "label": "3:00"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "O relógio não chega a 70 minutos. 60 minutos viram 1 hora.",
+                        "c": "Voltou 30 minutos. O desenho anda para a frente.",
+                        "d": "Somou 1 hora inteira. 30 minutos são meia hora.",
+                        "e": "Andou só 20 minutos. Faltam 10."
+                      },
+                      "explanation": "O relógio marca 2:40. Com 20 minutos chega a 3:00. Faltam 10 minutos: 3:10."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A hora do começo",
+                      "description": "Um relógio de ponteiros. O ponteiro pequeno está entre o 2 e o 3. O ponteiro grande está no 8.",
+                      "desenho": "ano-relogio",
+                      "valores": {
+                        "h": 2,
+                        "m": 40
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "explorador-aula-28",
+                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-1-fase-1.v2.12"
+                },
+                "criterionKeys": ["questao-12"],
+                "assets": []
+              },
+              {
+                "key": "questao-13",
+                "title": "Questão 13",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
@@ -1109,79 +1179,6 @@
                   "problemFamilyKey": "simulado-explorador:mirim-1-fase-1",
                   "purpose": "assessment",
                   "domain": "common",
-                  "sourceItemId": "exam.mo.mirim-1-fase-1.v2.12"
-                },
-                "criterionKeys": ["questao-12"],
-                "assets": []
-              },
-              {
-                "key": "questao-13",
-                "title": "Questão 13",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Na gaveta há meias azuis, vermelhas e verdes. Sem olhar, quantas meias você precisa tirar para ter certeza de pegar duas da mesma cor?",
-                    "hints": [],
-                    "kind": "choice",
-                    "config": {
-                      "choices": [
-                        {
-                          "id": "a",
-                          "label": "2"
-                        },
-                        {
-                          "id": "b",
-                          "label": "3"
-                        },
-                        {
-                          "id": "c",
-                          "label": "6"
-                        },
-                        {
-                          "id": "d",
-                          "label": "5"
-                        },
-                        {
-                          "id": "e",
-                          "label": "4"
-                        },
-                        {
-                          "id": "blank",
-                          "label": "Deixar esta questão em branco"
-                        }
-                      ]
-                    },
-                    "solution": {
-                      "answerId": "e",
-                      "feedbackByChoiceId": {
-                        "blank": "Ficou em branco.",
-                        "a": "Com 2, podem sair de cores diferentes.",
-                        "b": "Com 3, pode sair uma de cada cor.",
-                        "c": "Com 6 dá certo, mas dá com menos.",
-                        "d": "Com 5 dá certo, mas dá com menos."
-                      },
-                      "explanation": "No pior caso sai uma de cada cor: 3 meias diferentes. A 4ª repete uma cor."
-                    },
-                    "figure": {
-                      "kind": "explorador",
-                      "title": "A gaveta de meias",
-                      "description": "Uma gaveta com meias azuis, vermelhas e verdes misturadas.",
-                      "desenho": "meias",
-                      "valores": {
-                        "cores": ["azul", "vermelha", "verde"],
-                        "quantas": 9,
-                        "legenda": "azuis, vermelhas e verdes"
-                      }
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "explorador-aula-13",
-                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-1",
-                  "purpose": "assessment",
-                  "domain": "common",
                   "sourceItemId": "exam.mo.mirim-1-fase-1.v2.13"
                 },
                 "criterionKeys": ["questao-13"],
@@ -1195,30 +1192,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na fila, a Debinha é a 4ª da frente e a 3ª de trás. Quantas crianças há na fila?",
+                    "prompt": "Os cadernos têm o mesmo preço, e os lápis também. Quanto custa um caderno?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "a",
-                          "label": "6"
+                          "label": "6 reais"
                         },
                         {
                           "id": "b",
-                          "label": "7"
+                          "label": "3 reais"
                         },
                         {
                           "id": "c",
-                          "label": "5"
+                          "label": "9 reais"
                         },
                         {
                           "id": "d",
-                          "label": "4"
+                          "label": "5 reais"
                         },
                         {
                           "id": "e",
-                          "label": "12"
+                          "label": "12 reais"
                         },
                         {
                           "id": "blank",
@@ -1230,28 +1227,27 @@
                       "answerId": "a",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "b": "Somou 4 e 3: a Debinha foi contada duas vezes.",
-                        "c": "Faltou uma: antes dela há 3 e depois, 2.",
-                        "d": "4 é a posição dela, de frente.",
-                        "e": "Não é vezes: some e conte a Debinha uma vez só."
+                        "b": "3 reais é o preço do lápis.",
+                        "c": "9 reais pagam o caderno e o lápis juntos.",
+                        "d": "Com o caderno a 5, o lápis custaria 4. Então a segunda compra daria 17.",
+                        "e": "O caderno e o lápis juntos custam só 9."
                       },
-                      "explanation": "3 crianças antes dela, a Debinha e 2 depois: 3 + 1 + 2 = 6."
+                      "explanation": "A segunda compra tem 2 lápis a mais e custa 6 reais a mais. Cada lápis custa 3. O caderno custa 9 menos 3: 6 reais."
                     },
                     "figure": {
                       "kind": "explorador",
-                      "title": "A fila",
-                      "description": "Uma fila com a primeira criança, reticências, a Debinha, reticências e a última criança. A Debinha é a 4ª da frente e a 3ª de trás.",
-                      "desenho": "fila",
+                      "title": "As duas compras",
+                      "description": "Primeira compra: 1 caderno e 1 lápis, 9 reais. Segunda compra: 1 caderno e 3 lápis, 15 reais.",
+                      "desenho": "ano-compras",
                       "valores": {
-                        "frente": 4,
-                        "tras": 3,
-                        "nome": "Debinha"
+                        "lapis": [1, 3],
+                        "totais": [9, 15]
                       }
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "explorador-aula-04",
+                  "skillKey": "explorador-aula-14",
                   "problemFamilyKey": "simulado-explorador:mirim-1-fase-1",
                   "purpose": "assessment",
                   "domain": "common",
@@ -1268,22 +1264,22 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Hoje é segunda-feira. Que dia da semana vai ser daqui a 10 dias?",
+                    "prompt": "Anteontem foi domingo. Que dia da semana será depois de amanhã?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "a",
-                          "label": "quarta"
+                          "label": "terça"
                         },
                         {
                           "id": "b",
-                          "label": "sexta"
+                          "label": "quarta"
                         },
                         {
                           "id": "c",
-                          "label": "sábado"
+                          "label": "sexta"
                         },
                         {
                           "id": "d",
@@ -1291,7 +1287,7 @@
                         },
                         {
                           "id": "e",
-                          "label": "segunda"
+                          "label": "sábado"
                         },
                         {
                           "id": "blank",
@@ -1303,21 +1299,24 @@
                       "answerId": "d",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "a": "Quarta é daqui a 9 dias. Faltou um.",
-                        "b": "Sexta é daqui a 11 dias. Passou um.",
-                        "c": "Sábado é daqui a 12 dias. Passou dois.",
-                        "e": "Segunda é daqui a 7 dias. Ainda faltam 3."
+                        "a": "Terça é hoje. Ande mais dois dias.",
+                        "b": "Quarta é amanhã. Falta um dia.",
+                        "c": "Passou um dia. Conte uma casa por dia.",
+                        "e": "Passou dois dias. Conte uma casa por dia."
                       },
-                      "explanation": "Daqui a 7 dias é segunda de novo. Mais 3 dias: terça, quarta, quinta."
+                      "explanation": "Anteontem foi domingo, ontem foi segunda e hoje é terça. Amanhã é quarta, e depois de amanhã, quinta."
                     },
                     "figure": {
                       "kind": "explorador",
-                      "title": "A semana",
-                      "description": "Os dias da semana de segunda a domingo. Hoje é segunda. A pergunta: daqui a 10 dias.",
-                      "desenho": "calendario",
+                      "title": "Cinco dias seguidos",
+                      "description": "Cinco casas em fila: anteontem, ontem, hoje, amanhã e depois de amanhã. Na primeira está escrito domingo. Na última há um ponto de interrogação.",
+                      "desenho": "ano-dias",
                       "valores": {
-                        "hoje": "seg",
-                        "dias": 10
+                        "rotulos": ["anteontem", "ontem", "hoje", "amanhã", "depois de amanhã"],
+                        "dia": "domingo",
+                        "sabe": 0,
+                        "hoje": 2,
+                        "pergunta": 4
                       }
                     }
                   }
@@ -1378,14 +1377,15 @@
             "explorador-aula-04",
             "explorador-aula-05",
             "explorador-aula-06",
-            "explorador-aula-07",
             "explorador-aula-08",
-            "explorador-aula-09",
-            "explorador-aula-10",
-            "explorador-aula-12",
-            "explorador-aula-13",
+            "explorador-aula-14",
             "explorador-aula-15",
-            "explorador-aula-17"
+            "explorador-aula-17",
+            "explorador-aula-22",
+            "explorador-aula-25",
+            "explorador-aula-27",
+            "explorador-aula-28",
+            "explorador-aula-30"
           ],
           "prerequisiteKeys": [],
           "trackKeys": [],

@@ -137,7 +137,7 @@ const CORES_DO_SIMULADO = {
   '--fg-ilha-linha': '#a9c0f0',
 } as CSSProperties
 const JOGOS_DO_EXPLORADOR = Object.fromEntries(
-  Array.from({ length: 18 }, (_, i) => [i + 1, `#jogo-${String(i + 1).padStart(2, '0')}`]),
+  Array.from({ length: 32 }, (_, i) => [i + 1, `#jogo-${String(i + 1).padStart(2, '0')}`]),
 )
 const JOGOS_DO_CONSTRUTOR = Object.fromEntries(
   Array.from({ length: 25 }, (_, i) => [i + 1, `#jogo-${String(i + 1).padStart(2, '0')}`]),

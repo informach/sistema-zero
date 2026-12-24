@@ -339,16 +339,21 @@ export function ConteudoDaAlternativa({
   alternativa,
   tamanho,
   fonte,
-}: Readonly<{ alternativa: Alternativa; tamanho: number; fonte: number }>) {
+  largura,
+}: Readonly<{ alternativa: Alternativa; tamanho: number; fonte: number; largura?: number }>) {
   if (alternativa.visual)
     return <AlternativaDesenho visual={alternativa.visual} tamanho={tamanho} />
   const longo = alternativa.label.length > 10
+  const maiorPalavra = Math.max(...alternativa.label.split(' ').map((palavra) => palavra.length))
+  const daLinha = longo ? Math.round(fonte * 0.66) : fonte
+  // No cartão estreito, a palavra mais comprida cabe inteira ("vermelha" não se parte).
+  const letra = largura ? Math.min(daLinha, Math.floor((largura * 1.7) / maiorPalavra)) : daLinha
   return (
     <span
       aria-hidden="true"
       style={{
         ...BALOO,
-        fontSize: longo ? Math.round(fonte * 0.66) : fonte,
+        fontSize: letra,
         lineHeight: 1,
         color: T.noite,
         overflowWrap: 'anywhere',
@@ -359,20 +364,27 @@ export function ConteudoDaAlternativa({
   )
 }
 
+/** Alternativa em frase não cabe no cartão estreito: a questão usa linhas largas. */
+export const alternativasEmFrase = (alternativas: readonly Alternativa[]) =>
+  alternativas.some((a) => !a.visual && a.label.length > 12)
+
 /** Uma alternativa da questão: tocar marca (e dá para mudar). */
 export function CartaoDaAlternativa({
   alternativa,
   marcada,
   retrato,
+  emFrase,
   disabled,
   onEscolher,
 }: Readonly<{
   alternativa: Alternativa
   marcada: boolean
   retrato: boolean
+  emFrase?: boolean
   disabled?: boolean
   onEscolher: () => void
 }>) {
+  const linha = retrato && emFrase
   return (
     <button
       type="button"
@@ -382,12 +394,13 @@ export function CartaoDaAlternativa({
       onClick={onEscolher}
       className="relative flex cursor-pointer items-center active:translate-y-1 disabled:cursor-default"
       style={{
-        width: retrato ? 108 : '100%',
-        height: retrato ? 92 : 86,
+        width: retrato && !linha ? 108 : '100%',
+        height: linha ? 58 : retrato ? 92 : 86,
         border: 0,
         borderRadius: retrato ? 20 : 24,
-        padding: retrato ? 0 : '0 16px 0 84px',
-        justifyContent: retrato ? 'center' : 'flex-start',
+        padding: linha ? '0 10px 0 44px' : retrato ? '20px 4px 0' : '0 16px 0 84px',
+        justifyContent: retrato && !linha ? 'center' : 'flex-start',
+        textAlign: linha ? 'left' : undefined,
         background: marcada ? T.marcado : '#fff',
         boxShadow: marcada ? `0 0 0 5px ${T.azul}, 0 7px 0 5px ${T.degrau}` : SOMBRA_BRANCA,
       }}
@@ -398,7 +411,7 @@ export function CartaoDaAlternativa({
         style={{
           ...BALOO,
           left: retrato ? 7 : 16,
-          top: retrato ? 7 : 19,
+          top: linha ? 16 : retrato ? 7 : 19,
           width: retrato ? 26 : 48,
           height: retrato ? 26 : 48,
           borderRadius: '50%',
@@ -411,8 +424,9 @@ export function CartaoDaAlternativa({
       </span>
       <ConteudoDaAlternativa
         alternativa={alternativa}
-        tamanho={retrato ? 46 : 58}
+        tamanho={linha ? 40 : retrato ? 46 : 58}
         fonte={retrato ? 30 : 40}
+        largura={retrato && !linha ? 100 : undefined}
       />
     </button>
   )

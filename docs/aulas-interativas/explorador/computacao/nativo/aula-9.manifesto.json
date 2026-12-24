@@ -6,11 +6,15 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Cinco o quê?\n\nEscolher uma forma de registrar uma observação e interpretar um número com sua legenda.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a09-p01"
+      "plannedVideo": "Título: Cinco o quê?\n\nEscolher uma forma de registrar uma observação e interpretar um número com sua legenda e reconhecer que a imagem é feita de pixels e a data tem uma ordem.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a09-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: O bolo e a música\n\nEscolher uma forma de registrar uma observação e interpretar um número com sua legenda.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a09-p02"
+      "plannedVideo": "Título: O bolo e a música\n\nEscolher uma forma de registrar uma observação e interpretar um número com sua legenda e reconhecer que a imagem é feita de pixels e a data tem uma ordem.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a09-p02"
+    },
+    {
+      "key": "video-3",
+      "plannedVideo": "Título: Quadradinhos e datas\n\nEscolher uma forma de registrar uma observação e interpretar um número com sua legenda e reconhecer que a imagem é feita de pixels e a data tem uma ordem.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a09-p03"
     },
     {
       "key": "faca-voce",
@@ -61,7 +65,7 @@
                 "config": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "canto",
-                  "historia": "Um número com etiqueta é um registro. E existem outros! Hoje é aniversário do Dedé, e o clube fez uma festa. A Debinha tirou uma foto do bolo, com as velas acesas. A foto guarda o que os olhos veem: as cores, o bolo, o chapéu do Dedé. Mas dá para ouvir, na foto, o parabéns que todo mundo cantou? Não dá, a foto não toca música. Para guardar um som, a gente usa uma gravação, que guarda o que os ouvidos escutam. Cada registro guarda uma coisa: a foto, o que se vê; a gravação, o que se ouve; o número, quanto tem. E, para contar a um amigo quantas velas tinha o bolo, qual registro é mais rápido? O número, com a etiqueta velas! Dar um nome a cada registro ajuda a achar depois. Agora é a sua vez! Descubra como guardar quantas folhas o ramo tem.",
+                  "historia": "Um número com etiqueta é um registro. E existem outros! Hoje é aniversário do Dedé, e o clube fez uma festa. A Debinha tirou uma foto do bolo, com as velas acesas. A foto guarda o que os olhos veem: as cores, o bolo, o chapéu do Dedé. Mas dá para ouvir, na foto, o parabéns que todo mundo cantou? Não dá, a foto não toca música. Para guardar um som, a gente usa uma gravação, que guarda o que os ouvidos escutam. Cada registro guarda uma coisa: a foto, o que se vê; a gravação, o que se ouve; o número, quanto tem. E, para contar a um amigo quantas velas tinha o bolo, qual registro é mais rápido? O número, com a etiqueta velas! Dar um nome a cada registro ajuda a achar depois.",
                   "titulo": "O bolo e a música",
                   "depois": "Dê um nome à gravação do pássaro."
                 },
@@ -74,6 +78,35 @@
                   "explanation": "Uma gravação guarda o canto. A etiqueta ajuda a encontrá-lo."
                 }
               }
+            },
+            {
+              "key": "mais-um-caso",
+              "title": "Mais um caso",
+              "rever": "A foto é feita de pixels, que são quadradinhos de cor. A data guarda dia, mês e ano, nessa ordem.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Falta um pixel no coração. Qual é a cor dele?",
+                "hints": [
+                  "Olhe a cor dos quadradinhos vizinhos.",
+                  "Primeiro vem o dia, e depois vem o mês."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "formas",
+                  "historia": "A foto, a gravação e o número guardam coisas diferentes. E cada um é arrumado do seu jeito dentro do computador. A Debinha olha a foto do bolo com uma lupa. De bem perto, ela é feita de quadradinhos, e cada um tem uma cor. Eles se chamam pixels. De longe, a gente só vê o bolo! Já a data da festa usa três números, sempre na mesma ordem: o dia, o mês e o ano. A festa foi no dia sete do mês quatro. Se a gente trocar e escrever quatro e depois sete, que dia vira? Dia quatro do mês sete, outra data! E, se um pixel mudar de cor, o que muda: a data ou a foto? A foto! A foto guarda cores, e a data guarda números em ordem. Agora é a sua vez! Descubra como guardar quantas folhas o ramo tem.",
+                  "titulo": "Quadradinhos e datas",
+                  "depois": "A feira é no dia 5 do mês 8. Como a data fica guardada?"
+                },
+                "solution": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "formas",
+                  "planos": [[1, 0]],
+                  "ajuste": "Com um pixel azul, o coração fica com uma mancha. Que cor têm os vizinhos?",
+                  "tente": "Nessa ordem, a feira é no dia 8 do mês 5. O dia vem primeiro.",
+                  "explanation": "O desenho guarda uma cor em cada pixel. A data guarda dia, mês e ano, nessa ordem."
+                }
+              }
             }
           ]
         }
@@ -84,7 +117,7 @@
     {
       "key": "parte-1",
       "title": "Cinco o quê?",
-      "objective": "Escolher uma forma de registrar uma observação e interpretar um número com sua legenda.",
+      "objective": "Escolher uma forma de registrar uma observação e interpretar um número com sua legenda e reconhecer que a imagem é feita de pixels e a data tem uma ordem.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -98,7 +131,7 @@
     {
       "key": "parte-2",
       "title": "O bolo e a música",
-      "objective": "Escolher uma forma de registrar uma observação e interpretar um número com sua legenda.",
+      "objective": "Escolher uma forma de registrar uma observação e interpretar um número com sua legenda e reconhecer que a imagem é feita de pixels e a data tem uma ordem.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,
@@ -110,9 +143,23 @@
       }
     },
     {
+      "key": "parte-3",
+      "title": "Quadradinhos e datas",
+      "objective": "Escolher uma forma de registrar uma observação e interpretar um número com sua legenda e reconhecer que a imagem é feita de pixels e a data tem uma ordem.",
+      "intent": "explanation",
+      "blockKeys": ["video-3"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-3"]
+      }
+    },
+    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Escolher uma forma de registrar uma observação e interpretar um número com sua legenda.",
+      "objective": "Escolher uma forma de registrar uma observação e interpretar um número com sua legenda e reconhecer que a imagem é feita de pixels e a data tem uma ordem.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

@@ -1,51 +1,77 @@
-# Aula 9 · Combinados e números
+# Aula 9 · Notícias de preços e de juros
 
-**Objetivo observável:** Ligar três bilhetes ao que já está decidido, ao que pode mudar ou aos dois juntos e separar números de preço dos de empréstimo. · **BNCC:** EF03MA27, EF02MA21, EF02MA20 · **Faça você:** Como no vídeo: ligar cada bilhete ao que já está decidido, ao que pode mudar ou aos dois juntos. A novidade é pensar se todo combinado é cumprido. Agora outro caso: separar os cartões de preço dos de empréstimo e achar onde procurar o preço da cesta.
+**Objetivo observável:** Reconhecer o IPCA como o número de uma cesta de muitos preços e a Selic como a taxa de referência dos juros, com a meta decidida pelo Copom. · **BNCC:** EF03MA27, EF35LP03, EF02MA20 · **Faça você:** Como no vídeo: comparar o pão com a cesta inteira de um mês para o outro. A novidade é dizer que número acompanha a cesta. Agora outro caso: abrir a notícia da reunião do Copom, ver o que mudou e dizer o que costuma acontecer com o empréstimo. No desafio: ligar IPCA, Selic e Copom ao que cada um conta e prever o empréstimo quando a Selic desce.
 
 A fala vem de `roteiros/curso.json` e não é reescrita aqui. Cada âncora é um trecho exato da fala; o tempo vem do áudio gerado. Texto na cena só em números, letras de loja e rótulos curtos (no mínimo 56 px, até seis palavras); a fala explica.
 
-## Clipe olitef-explorador-fundamentos-a09-p01 · O que já está decidido?
-Duração estimada: 62 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debinha criança · Cenário: quadra da Vila e mesa com os três bilhetes
+## Clipe olitef-explorador-fundamentos-a09-p01 · A cesta do IPCA
+Duração estimada: 76 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: jornal da Vila, sorveteria e padaria
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “O time da Vila pediu a bola de Debinha emprestada” | conjunto | Quadra da Vila: o time, figurantes, recebe a bola de Debinha. Helena entra pela esquerda. | Helena `apresentar`, expressão `satisfeita`; Debinha `apresentar`, expressão `satisfeita` | quadra | situar |
-| 2 | “Ela abriu três bilhetes” | superior | Vista de cima da mesa: três bilhetes fechados; as mãos de Debinha abrem o primeiro. | Helena sai do quadro | mesa | as opções |
-| 3 | “No primeiro estão desenhadas três fichas” | superior | O primeiro bilhete mostra três fichas. | sem personagem no quadro | outros bilhetes | número decidido |
-| 4 | “como se tivesse um cadeado” | superior | Um cadeado fecha ao lado das três fichas. | Helena `apontar-d`, expressão `atencao` | três fichas | imagem da ideia |
-| 5 | “No segundo bilhete, é uma ficha para cada gol” | superior | O segundo bilhete mostra uma bola no gol, uma seta e uma ficha. | sem gesto novo | primeiro bilhete | número que muda |
-| 6 | “quantas fichas Debinha ganha?” | superior | Dois gols desenhados ao lado do segundo bilhete, com dois lugares vazios de ficha escondidos numa nuvem. **Pausa de 3 s.** | Helena `escuta`, expressão `curiosa` | tudo | participação: prever |
-| 7 | “Duas!” | superior | Uma ficha aparece para cada gol, uma por vez. | Helena `contar-dedos`, expressão `satisfeita`; Debinha `comemorar` | bilhetes | conferir |
-| 8 | “Esse número pode mudar, como um ponteiro” | superior | Um ponteiro oscila ao lado do segundo bilhete. | Helena `pensar`, expressão `atencao` | primeiro bilhete | imagem da ideia |
-| 9 | “duas fichas certas e mais uma por gol” | superior | O terceiro bilhete mostra duas fichas com o cadeado e uma ficha com o ponteiro. | sem gesto novo | dois bilhetes | mistura |
-| 10 | “Os adultos também combinam assim” | médio | Dois adultos, figurantes, apertam as mãos ao lado dos três bilhetes. | Helena `apresentar`, expressão `satisfeita` | bilhetes | ligar à vida |
-| 11 | “também conhecer quem prometeu” | conjunto | O time e Debinha com a bola, e os três bilhetes embaixo. | Debinha `pensar`; Helena `apontar-d`, expressão `atencao` | bilhetes | guardar a ideia |
+| 1 | “Chegou o jornal da Vila, com uma notícia” | conjunto | Debinha abre o jornal da Vila no banco da praça; na página, só o desenho de um sorvete com uma seta para cima. Helena entra pela esquerda. | Helena `apresentar`, expressão `satisfeita`; Debinha segura o jornal, expressão `curiosa` | praça | situar |
+| 2 | “Então isso já é inflação?” | médio | O Zappy pousa no canto do jornal, longe do desenho, e fala. | Zappy fala, curioso; Helena sorri, de boca parada | jornal | a pergunta do Zappy |
+| 3 | “O sorvete custava dois reais” | comparação | A etiqueta do sorvete, antes com 2 e agora com 3, lado a lado. | Helena sai do quadro | jornal | o que mudou |
+| 4 | “Mas olhe a padaria” | comparação | Embaixo, a etiqueta do pão, 2 antes e 2 agora, na mesma posição. | Debinha `apontar-d`, expressão `atencao` | etiqueta do sorvete | o que ficou igual |
+| 5 | “É como encher uma cesta bem grande” | próximo | Uma cesta grande recebe comida, uma camiseta, um ônibus pequeno e uma caixa de remédio, um por palavra falada. | Helena `apontar-d`, expressão `atencao` | etiquetas | juntar muitos preços |
+| 6 | “a cesta da brincadeira custava cem reais” | comparação | A mesma cesta duas vezes, com as mesmas coisas: mês passado com 100 e este mês com 105. | sem personagem no quadro | coisas da cesta | comparar dois meses |
+| 7 | “Ela subiu, desceu ou ficou igual?” | comparação | As duas cestas paradas, sem destaque. **Pausa de 3 s.** | Helena `escuta`, expressão `curiosa`; Debinha `pensar` | tudo | participação: comparar |
+| 8 | “Subiu!” | comparação | O número 105 ganha contorno e uma seta para cima. | Helena `apontar-d`, expressão `satisfeita`; Debinha `comemorar` | cesta do mês passado | conferir |
+| 9 | “Ele se chama IPCA” | conjunto | A cesta aparece sobre um mapa simples do Brasil com várias cidades marcadas, e a sigla IPCA fica embaixo dela. | Helena `apresentar`, expressão `atencao` | cesta | nomear |
+| 10 | “subiu cinco por cento” | comparação | A cesta de 100 e a de 105 voltam lado a lado; os 5 reais a mais ganham contorno, com 5% ao lado. | Helena `apontar-d`, expressão `atencao` | cestas | ligar com por cento |
+| 11 | “Ele fala da cesta inteira” | conjunto | O sorvete e o pão ficam pequenos ao lado da cesta grande, que pisca uma vez. | Helena `apresentar`, expressão `satisfeita`; Debinha fecha o jornal | mapa | guardar a ideia |
+
+**Voz do Zappy:** “Então isso já é inflação?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Pausas de participação:** 1, somando 3 s. Nelas ninguém fala e nada se revela antes do fim; Helena fica em escuta, com a boca em repouso.
 
-**Último quadro:** Os três bilhetes abertos, com o cadeado, o ponteiro e os dois juntos, e o time ao fundo com a bola.
+**Último quadro:** A cesta grande com a sigla IPCA, e o sorvete e o pão pequenos ao lado.
 
-**Acervo usado:** elenco `helena`, `debinha-crianca`; cenário `quadra-bilhetes`; objetos `bola`, `bilhete`, `ficha`, `cadeado`, `ponteiro`, `figurantes-time`, `figurantes-adultos`. O que ainda falta desenhar está no [README](README.md).
+**Acervo usado:** elenco `helena`, `debinha-crianca`, `zappy`; cenário `jornal-padaria`; objetos `jornal-vila`, `etiqueta-sorvete`, `etiqueta-pao`, `cesta-ipca`, `total-cesta`, `mapa-brasil`. O que ainda falta desenhar está no [README](README.md).
 
-## Clipe olitef-explorador-fundamentos-a09-p02 · A cesta e a seta
-Duração estimada: 60 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debinha criança · Cenário: mesa com os cartões, a cesta e a seta
+## Clipe olitef-explorador-fundamentos-a09-p02 · A Selic e o empréstimo
+Duração estimada: 61 s (pela fala, com 3 s de pausas) · Elenco: Helena, Zappy · Cenário: mesa com os três cartões de siglas e o jornal da Vila
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Um combinado pode ter números que ficam” | médio | O cadeado e o ponteiro da parte anterior, pequenos, ao lado de Helena. | Helena `apresentar`, expressão `satisfeita` | fundo | retomar a parte 1 |
-| 2 | “veio cheio de cartões com números” | conjunto | Vários cartões com um desenho e um número saem do jornal, misturados. Debinha segura o jornal. | Debinha `surpresa`, expressão `descoberta`; Helena `apontar-d` | mesa | situar |
-| 3 | “Parece sopa de números!” | médio | Meme vetorial de 2 s: os números dos cartões boiando numa tigela de sopa; Debinha fala, olhando a tigela. | Debinha fala; Helena sorri, de boca parada | cartões | humor |
-| 4 | “Alguns contam preços” | superior | Uma cesta de compras aparece num espaço vazio; uma maçã com etiqueta entra nela. | Helena sai do quadro | cartões | grupo dos preços |
-| 5 | “Outros contam um empréstimo” | superior | Uma seta que vai e volta aparece no outro espaço, com fichas passando de uma mão para outra. | sem personagem no quadro | cesta | grupo do empréstimo |
-| 6 | “o leite custa quatro reais” | superior | Um cartão com o leite e o número 4 vai para o meio da mesa. | sem personagem no quadro | cesta e seta | o caso |
-| 7 | “Ele vai para a cesta ou para a seta?” | superior | O cartão do leite parado, à mesma distância da cesta e da seta. **Pausa de 3 s.** | Helena `escuta`, expressão `curiosa`; Debinha `pensar` | tudo | participação: escolher |
-| 8 | “Para a cesta, porque conta um preço!” | superior | O cartão do leite entra na cesta. | Helena `apontar-e`, expressão `satisfeita`; Debinha `comemorar` | seta | conferir |
-| 9 | “Agora é a sua vez!” | superior | Quatro cartões virados para baixo no meio da mesa, com a cesta e a seta dos lados. | Helena `apresentar`, expressão `satisfeita`, olhando para a câmera | tudo | passar a vez |
+| 1 | “O IPCA conta como andam os preços” | médio | A cesta com a sigla IPCA, pequena, ao lado de Helena. | Helena `apresentar`, expressão `satisfeita` | fundo | retomar a parte 1 |
+| 2 | “nela aparece a palavra Selic” | próximo | Outra página do jornal, com a palavra Selic e uma seta de dinheiro emprestado. | Helena sai do quadro | jornal | a palavra nova |
+| 3 | “Selic é nome de bicho?” | médio | O Zappy pousa ao lado do jornal, sem cobrir a palavra, e fala. | Zappy fala, curioso; Helena sorri, de boca parada | jornal | a pergunta do Zappy |
+| 4 | “como a banda olha para o maestro” | médio | Meme vetorial de 2 a 3 s: um maestro mexe a batuta, e a banda segue no mesmo ritmo. | Helena `apresentar`, expressão `descoberta` | fundo | analogia |
+| 5 | “E o que muda para quem pede dinheiro emprestado?” | comparação | De um lado, um ponteiro com 10%; do outro, um empréstimo com uma pilha pequena de juro. | Helena `apresentar`, expressão `curiosa` | ponteiro | ligar os dois |
+| 6 | “a Selic passou de dez para doze por cento” | comparação | O ponteiro sai de 10% e para em 12%. | sem personagem no quadro | pilha de juro | o que mudou |
+| 7 | “pegar emprestado costuma ficar mais caro” | comparação | Ao lado do ponteiro, a pilha de juro do empréstimo fica um pouco maior. | Helena `apontar-d`, expressão `atencao` | ponteiro | consequência |
+| 8 | “costuma ficar mais caro ou mais barato?” | comparação | O ponteiro volta para 10%, e a pilha de juro fica escondida atrás de uma nuvem. **Pausa de 3 s.** | Helena `escuta`, expressão `curiosa` | tudo | participação: prever |
+| 9 | “Mais barato!” | comparação | A nuvem sai, e a pilha de juro aparece menor. | Helena `apresentar`, expressão `satisfeita` | ponteiro | conferir |
+| 10 | “os outros juros costumam subir com ela” | comparação | Três ponteiros pequenos, sem número, sobem com o da Selic e depois descem com ele. | Helena `apontar-d`, expressão `atencao` | tudo | guardar a ideia |
+| 11 | “Mas quem será que decide esse número?” | comparação | O ponteiro da Selic parado, com um ponto de interrogação em cima. | Helena `pensar`, expressão `curiosa` | ponteiros | abrir a próxima parte |
 
-**Voz da Debinha:** “Parece sopa de números!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
+**Voz do Zappy:** “Selic é nome de bicho?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Pausas de participação:** 1, somando 3 s. Nelas ninguém fala e nada se revela antes do fim; Helena fica em escuta, com a boca em repouso.
 
-**Último quadro:** A cesta de um lado, a seta do outro e quatro cartões virados no meio.
+**Último quadro:** O ponteiro da Selic parado, com um ponto de interrogação em cima.
 
-**Acervo usado:** elenco `helena`, `debinha-crianca`; cenário `mesa-cartoes`; objetos `jornal-vila`, `cartao-numero`, `meme-sopa-numeros`, `cesta-compras`, `seta-vai-e-volta`, `cadeado`, `ponteiro`. O que ainda falta desenhar está no [README](README.md).
+**Acervo usado:** elenco `helena`, `zappy`; cenário `mesa-noticias`; objetos `cesta-ipca`, `jornal-vila`, `meme-maestro`, `ponteiro`, `seta-emprestimo`. O que ainda falta desenhar está no [README](README.md).
+
+## Clipe olitef-explorador-fundamentos-a09-p03 · Quem decide a Selic
+Duração estimada: 66 s (pela fala, com 3 s de pausas) · Elenco: Helena · Cenário: prédio do Banco Central, sem marca, com a mesa de reunião do Copom
+
+| # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | “O maestro da banda é uma pessoa” | médio | O maestro da parte anterior, pequeno, ao lado de Helena. | Helena `apresentar`, expressão `satisfeita` | fundo | retomar a parte 2 |
+| 2 | “um banco diferente dos outros: o Banco Central” | conjunto | Um prédio desenhado sem marca, com o nome Banco Central. | Helena `apontar-d`, expressão `atencao` | rua | quem é |
+| 3 | “Ele ajuda a cuidar do dinheiro do país inteiro” | conjunto | Do prédio saem linhas finas até várias casas, lojas e bancos pequenos. | Helena `apresentar`, expressão `atencao` | prédio | para que serve |
+| 4 | “um grupo chamado Copom” | conjunto | Dentro do prédio, um grupo de figurantes em volta de uma mesa, com a palavra Copom. | Helena sai do quadro | prédio | quem decide |
+| 5 | “sobe, desce ou fica igual” | comparação | Em cima da mesa, o ponteiro da Selic com três setas: para cima, para baixo e parado, uma por palavra falada. | sem personagem no quadro | mesa | o que é decidido |
+| 6 | “ele olha a inflação” | comparação | A cesta com a sigla IPCA aparece na mesa da reunião. | Helena `apontar-d`, expressão `atencao` | ponteiro | antes de decidir |
+| 7 | “quem escolhe: o Copom ou a padaria?” | comparação | De um lado, a mesa do Copom com o ponteiro; do outro, o padeiro com a etiqueta do pão em branco. **Pausa de 3 s.** | Helena `escuta`, expressão `curiosa` | tudo | participação: escolher |
+| 8 | “A padaria!” | comparação | O padeiro escreve o preço na etiqueta do pão. | Helena `apontar-e`, expressão `satisfeita` | mesa do Copom | conferir |
+| 9 | “O IPCA mostra os preços, a Selic é a taxa, e o Copom decide a meta dela” | comparação | Três desenhos entram um por vez, com o nome embaixo: a cesta com IPCA, o ponteiro com Selic e a mesa com Copom. | Helena `contar-dedos`, expressão `atencao` | tudo | juntar os três nomes |
+| 10 | “Agora é a sua vez!” | comparação | Duas notícias em branco: uma com o desenho da cesta e outra com o do ponteiro. | Helena `apresentar`, expressão `satisfeita`, olhando para a câmera | tudo | passar a vez |
+
+**Pausas de participação:** 1, somando 3 s. Nelas ninguém fala e nada se revela antes do fim; Helena fica em escuta, com a boca em repouso.
+
+**Último quadro:** Duas notícias em branco, uma com a cesta e outra com o ponteiro.
+
+**Acervo usado:** elenco `helena`; cenário `predio-banco-central`; objetos `meme-maestro`, `predio-banco-central`, `mesa-reuniao`, `ponteiro`, `etiqueta-pao`, `figurantes-reuniao`, `cesta-ipca`, `jornal-vila`. O que ainda falta desenhar está no [README](README.md).

@@ -3,17 +3,21 @@
  * dos contextos do Arquiteto). Pinta 1:1 e a folha de estilo amplia sem suavizar
  * (`image-rendering: pixelated`). No happy-dom não há canvas 2D: o elemento existe, sem pintura.
  */
+
+import type { CharacterFace } from '@sistemazero/core/character-face'
 import { type JSX, useEffect, useRef } from 'react'
 import type { PintaBitmap } from '../../../../core/project'
-import { paintBitmap } from '../../../../pixel/render'
+import { paintCharacter } from '../../../../pixel/render'
 
 export function PixelImagem({
+  face,
   bitmap,
   colors,
   fundo,
   rotulo,
   className,
 }: {
+  face?: CharacterFace | undefined
   bitmap: PintaBitmap | null
   colors: readonly string[]
   /** A cor atrás do desenho (o céu de uma prévia); sem ela, transparente. */
@@ -27,15 +31,14 @@ export function PixelImagem({
     const canvas = ref.current
     if (!canvas) return
     if (bitmap) {
-      paintBitmap(canvas, bitmap, colors)
-      return
+      return paintCharacter(canvas, bitmap, colors, face)
     }
     try {
       canvas.getContext('2d')?.clearRect(0, 0, canvas.width, canvas.height)
     } catch {
       // Sem canvas 2D (happy-dom): nada a limpar.
     }
-  }, [bitmap, colors])
+  }, [bitmap, colors, face])
   return (
     <canvas
       ref={ref}

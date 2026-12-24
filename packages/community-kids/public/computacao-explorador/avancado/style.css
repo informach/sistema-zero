@@ -1539,6 +1539,7 @@ dialog a {
   gap: 0.63rem;
 }
 .dots {
+  white-space: nowrap;
   margin-left: auto;
   letter-spacing: 0.08em;
   font-size: 0.82rem;

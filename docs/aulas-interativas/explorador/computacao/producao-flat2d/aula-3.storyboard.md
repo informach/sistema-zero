@@ -1,6 +1,6 @@
 # Aula 3 · A prensa de estampas
 
-Objetivo observável: Contar repetições de um par e prever o desenho produzido. · BNCC: EF02CO02 · EF02CO03 · Faça você: Como no vídeo: olhar o começo da faixa e contar os pares, agora com estrela e coração. A novidade é o pedido que começa pelo coração.
+Objetivo observável: Contar repetições de um par, prever o desenho produzido e dar a cada máquina o comando que ela conhece. · BNCC: EF02CO02 · EF02CO03 · Faça você: Como no vídeo: olhar o começo da faixa e contar os pares, agora com estrela e coração. A novidade é o pedido que começa pelo coração. No fim, dar a cada máquina o comando que ela conhece: a calculadora e o robô.
 
 Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-3.md). Voz da professora: [aulas-explorador.elevenlabs.txt](../vozes/aulas-explorador.elevenlabs.txt). Acervo e poses: [README](README.md).
 

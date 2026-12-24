@@ -1,3 +1,4 @@
+import { CarinhasButton } from '../Carinhas'
 /**
  * O Pinta do Inventor (17/12/2026, prancha 2 do canvas "Pinta e Molda para o Inventor"): a tela
  * do personagem e do cenário VETORIAIS da faixa de 11 e 12 anos. O `FaiscaVectorEditor` a monta
@@ -666,6 +667,7 @@ function InventorTela({
         >
           <IconeRefazer />
         </button>
+        <CarinhasButton />
         <span className="pin-faisca-espaco" />
         {BOTOES_DA_BARRA.map((botao) => (
           <button

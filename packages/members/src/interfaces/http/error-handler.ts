@@ -65,6 +65,8 @@ const DOMAIN_STATUS: Record<string, number> = {
   HUB_MODERATION_DELIVERY_UNAVAILABLE: 503,
   // MP-26: o Hub ou o registro não responderam; o jogo hospedado nunca abre por isso.
   HOSTED_PLAY_UNAVAILABLE: 503,
+  // MP-55: o Multiplayer não confirmou a exclusão; quem pediu repete (tudo é idempotente).
+  MULTIPLAYER_PURGE_UNAVAILABLE: 503,
   CANONICAL_RETIREMENT_CONFLICT: 409,
   CANONICAL_RETIREMENT_UNAVAILABLE: 503,
   CREATION_SUBJECT_ERASURE_CONFLICT: 409,

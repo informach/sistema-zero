@@ -586,7 +586,9 @@ dbTest(
 dbTest(
   'cem ciclos de abrir, jogar e fechar sem sobrar sala, processo, lugar ou slot',
   async () => {
-    const harness = await rooms()
+    // Cem salas da mesma conta em segundos passam do orçamento por conta (MP-55), que tem prova
+    // própria (`privacy-http.test.ts`): aqui a prova é de vazamento, não de abuso.
+    const harness = await rooms({ budgets: null })
     const host = new Player(harness)
     const guest = new Player(harness)
     for (let cycle = 0; cycle < 100; cycle++) {

@@ -316,7 +316,8 @@ export function CreatorStudioBlock({
   // Pelo agendador do player quando há um (junta pedidos e espera a atividade ampliada fechar).
   function closeShare() {
     setShared(null)
-    if (player?.refreshAfterStudio) player.refreshAfterStudio()
+    if (player?.refreshPage) player.refreshPage()
+    else if (player?.refreshAfterStudio) player.refreshAfterStudio()
     else router.refresh()
   }
   return (

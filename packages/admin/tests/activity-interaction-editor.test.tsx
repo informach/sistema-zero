@@ -506,7 +506,7 @@ test('jogo da Faísca: as 39 rodadas do Avançado carregam, valem e o cartão co
   } finally {
     await editor.close()
   }
-})
+}, 30_000)
 
 test('jogo do Explorador: as rodadas prontas do catálogo carregam, valem e o cartão aceita formas e setas', async () => {
   const { EXPLORADOR_BASICO_ACTIVITIES } = await import(
@@ -563,6 +563,7 @@ test('jogo do Explorador: as rodadas prontas do catálogo carregam, valem e o ca
           'folha',
           'caixa',
           'bota',
+          'texto',
         ])
         rodadas++
       }
@@ -575,9 +576,10 @@ test('jogo do Explorador: as rodadas prontas do catálogo carregam, valem e o ca
   } finally {
     await editor.close()
   }
-})
+  // 96 rodadas abertas uma a uma no editor: passa dos 5 s de costume.
+}, 30_000)
 
-test('jogo do Explorador Intermediário: as 54 rodadas prontas do catálogo carregam e valem', async () => {
+test('jogo do Explorador Intermediário: as 96 rodadas prontas do catálogo carregam e valem', async () => {
   const { EXPLORADOR_INTERMEDIARIO_ACTIVITIES } = await import(
     '@sistemazero/core/activity-games/catalog-explorador-intermediario'
   )
@@ -609,13 +611,14 @@ test('jogo do Explorador Intermediário: as 54 rodadas prontas do catálogo carr
         expect(editor.container.textContent).toContain('Brincadeira do Explorador')
         rodadas++
       }
-    expect(rodadas).toBe(54)
+    expect(rodadas).toBe(96)
   } finally {
     await editor.close()
   }
-})
+  // 96 rodadas abertas uma a uma no editor: passa dos 5 s de costume.
+}, 30_000)
 
-test('jogo do Explorador Avançado: as 54 rodadas prontas do catálogo carregam e valem', async () => {
+test('jogo do Explorador Avançado: as 96 rodadas prontas do catálogo carregam e valem', async () => {
   const { EXPLORADOR_AVANCADO_ACTIVITIES } = await import(
     '@sistemazero/core/activity-games/catalog-explorador-avancado'
   )
@@ -647,8 +650,9 @@ test('jogo do Explorador Avançado: as 54 rodadas prontas do catálogo carregam 
         expect(editor.container.textContent).toContain('Brincadeira do Explorador')
         rodadas++
       }
-    expect(rodadas).toBe(54)
+    expect(rodadas).toBe(96)
   } finally {
     await editor.close()
   }
-})
+  // 96 rodadas abertas uma a uma no editor: passa dos 5 s de costume.
+}, 30_000)

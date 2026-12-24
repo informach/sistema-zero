@@ -1,39 +1,39 @@
-# Parcelas e preços que mudam
+# Por cento: uma parte de cem
 
 Fonte de produção. Depois dos dois vídeos, a criança participa da seção Faça você.
 
-## Parte 1. Parcelas são um compromisso
+## Parte 1. Cem quadradinhos
 
-**Objetivo:** Juntar as parcelas, comparar o total com o preço para pagar hoje e reconhecer que parcelar é um compromisso com datas.
+**Objetivo:** Ler o sinal de por cento como uma parte de cem e ligar 100% ao inteiro, 50% à metade e 25% a uma de quatro partes iguais.
 
 **Clipe:** `olitef-explorador-fundamentos-a06-p01`
 
-**Na tela:** No "Debinha quer uma bicicleta de brinquedo", loja de brinquedos: Debinha diante da bicicleta. Helena entra pela esquerda. No "ela custa seis fichas para pagar hoje", seis fichas em fila ao lado da etiqueta. No "três parcelas de três fichas", faixa de calendário com três semanas, cada uma com três lugares de ficha vazios. No "Três fichas por semana é pouquinho!", Debinha fala, apontando a faixa do calendário; os lugares das três semanas continuam vazios. No "quantas fichas vão sair até o fim?", tudo parado. Pausa de 3 s. No "Vamos juntar as parcelas no calendário", cada semana se enche com três fichas quando é falada; um total corre embaixo: 3, 6, 9. No "saem mais fichas do que pagando hoje", as seis fichas de hoje e as nove das parcelas lado a lado, na mesma escala. No "Debinha leva a bicicleta hoje", Debinha sai com a bicicleta; as duas semanas seguintes do calendário continuam com os lugares marcados. No "Parcela é um compromisso", as semanas do calendário ganham um laço que as liga à loja.
+**Na tela:** No "Nas vitrines e no jornal aparece muito este sinal", uma vitrine e um jornal passam atrás de Helena, e o sinal de por cento fica grande no meio. No "dois círculos pequenos e um risquinho no meio", o sinal se desenha: um círculo, o risco e o outro círculo. No "de cada cem", pátio da escola: Debinha e a turma, figurantes, diante de um painel de dez fileiras com dez quadradinhos. No "pintou cem por cento, o painel inteiro", as dez fileiras se enchem de cor e 100% aparece embaixo. No "Agora a turma pintou só a metade", o painel recomeça em branco e cinco fileiras se enchem; 50% aparece embaixo. No "Então cinquenta por cento é a mesma coisa que metade!", o Zappy pousa no alto do painel, sem cobrir os quadradinhos, e fala. No "são dois jeitos de dizer a mesma parte", a palavra metade e o número 50% lado a lado, embaixo da parte pintada. No "dividir o painel em quatro partes iguais e pintar uma", duas linhas dividem o painel em quatro partes iguais de cinco por cinco quadradinhos; uma se enche de cor e 25% aparece embaixo. No "Mostre nos dedos.", o painel dividido em quatro, com uma parte pintada. Pausa de 4 s. No "Quatro! Quatro partes", as quatro partes se pintam uma por vez e 100% aparece embaixo.
 
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] Debinha quer uma bicicleta de brinquedo. Na loja, ela custa seis fichas para pagar hoje, de uma vez. Mas tem outro jeito: três parcelas de três fichas, uma por semana. Três fichas por semana é pouquinho! Mas quantas fichas vão sair até o fim?
+[upbeat, welcoming voice] Nas vitrines e no jornal aparece muito este sinal: dois círculos pequenos e um risquinho no meio. A gente lê por cento, e isso quer dizer: de cada cem. Olha o painel da escola, com cem quadradinhos iguais. Se a turma de Debinha pintar todos, pintou cem por cento, o painel inteiro.
 
-[confident, clear, unhurried voice] Vamos juntar as parcelas no calendário. Conte comigo: primeira semana, três. Segunda semana, mais três, seis. Terceira semana, mais três, nove. Pagando aos poucos, saem mais fichas do que pagando hoje.
+[engaging, energetic, conversational voice] Agora a turma pintou só a metade. São cinquenta quadradinhos de cem: cinquenta por cento. Então cinquenta por cento é a mesma coisa que metade! Isso, Zappy: são dois jeitos de dizer a mesma parte.
 
-[thoughtful] E tem mais uma coisa: Debinha leva a bicicleta hoje, mas as próximas semanas já têm fichas combinadas para a loja. Parcela é um compromisso. Por isso, antes de parcelar, vale olhar quanto vai sair ao todo.
+[curious] E se a turma dividir o painel em quatro partes iguais e pintar uma? São vinte e cinco quadradinhos: vinte e cinco por cento. Quantas partes dessas formam o painel inteiro? Mostre nos dedos. Quatro! Quatro partes de vinte e cinco por cento dão cem por cento.
 ```
 
-## Parte 2. O mesmo dinheiro compra a mesma coisa?
+## Parte 2. Dez por cento de desconto
 
-**Objetivo:** Ver que, quando o preço sobe, o mesmo dinheiro compra menos e conhecer a palavra inflação.
+**Objetivo:** Achar 10% dividindo o todo em dez partes iguais e usar essa parte num desconto.
 
 **Clipe:** `olitef-explorador-fundamentos-a06-p02`
 
-**Na tela:** No "Parcelas pequenas também somam", o calendário das três parcelas aparece pequeno ao lado de Helena. No "Dedé foi à feira com dez fichas", feira de rua: Dedé na barraca de frutas com dez fichas na mão; as maçãs com a etiqueta 2; a feirante, figurante, atrás da barraca. Helena entra pela esquerda. No "ele separa um par de fichas", as fichas se juntam em pares e cada par puxa uma maçã para a sacola, um par por número falado. No "Couberam cinco maçãs na sacola", a sacola com cinco maçãs vai para o canto esquerdo, numa moldura de foto. No "Meses depois", as folhas do calendário viram; a mesma barraca, agora com a etiqueta 5. No "Mesmas dez fichas, mesmas cinco maçãs!", o Zappy pousa no toldo da barraca, longe da etiqueta, e fala; a etiqueta 5 continua à vista. No "Com dez fichas, quantas maçãs ele leva?", as dez fichas em fila e a etiqueta 5; a foto da sacola de antes no canto. Pausa de 4 s. No "Só duas!", as dez fichas formam dois grupos de cinco e cada grupo puxa uma maçã; a sacola de hoje fica ao lado da foto. No "O dinheiro é o mesmo, mas comprou menos", as duas sacolas lado a lado, na mesma escala. No "isso tem um nome: inflação", o quadro abre para a feira inteira, com várias barracas e etiquetas sem destaque. No "Agora é a sua vez!", a barraca volta ao começo, com a etiqueta 2 e a seta de avançar para hoje.
+**Na tela:** No "Cem por cento é o inteiro", dois painéis pequenos ao lado de Helena: um todo pintado, com 100%, e outro pintado até a metade, com 50%. No "Dedé quer um jogo que custa dez reais", loja de jogos: Dedé diante da caixa do jogo, com a etiqueta 10 reais e um cartaz com 10%. No "Vou ganhar dez reais de desconto!", Dedé fala, apontando o cartaz. No "o jogo sairia de graça", a etiqueta vira zero por um instante, treme e volta para 10 reais. No "uma fileira, de dez fileiras iguais", o painel de cem quadradinhos volta, e só a primeira fileira se pinta; 10% aparece embaixo. No "Os dez reais viram dez partes iguais", dez moedas de 1 real em fila, cada uma embaixo de uma fileira do painel. No "De quantos reais é o desconto?", as dez moedas em fila e um espaço vazio com a palavra desconto. Pausa de 3 s. No "De um real!", uma moeda vai para o espaço do desconto; as nove que ficam acendem uma vez. No "Ele diz o tamanho da parte", o sinal de por cento ao lado de duas fileiras pintadas de tamanhos diferentes: um preço pequeno e um preço grande. No "Agora é a sua vez!", o painel em branco e as dez moedas de volta em fila, com o espaço do desconto vazio.
 
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] Parcelas pequenas também somam. E o preço das coisas pode mudar com o tempo. Dedé foi à feira com dez fichas para comprar maçãs. Cada maçã custava duas fichas. Então, para cada maçã, ele separa um par de fichas: um par, dois, três, quatro, cinco pares. Couberam cinco maçãs na sacola.
+[curious] Cem por cento é o inteiro, e cinquenta por cento é a metade. Agora vem uma parte menor. Dedé quer um jogo que custa dez reais, e o cartaz da loja diz: dez por cento de desconto. Vou ganhar dez reais de desconto! Se fosse assim, o jogo sairia de graça.
 
-[curious] Meses depois, Dedé voltou com as mesmas dez fichas. Mesmas dez fichas, mesmas cinco maçãs! Olha a etiqueta, Zappy: agora cada maçã custa cinco. Com dez fichas, quantas maçãs ele leva? Só duas! O dinheiro é o mesmo, mas comprou menos.
+[engaging, energetic, conversational voice] Volte ao painel dos cem quadradinhos. Dez por cento são dez de cada cem: uma fileira, de dez fileiras iguais. Com o preço a gente faz igual. Os dez reais viram dez partes iguais, e dez por cento é uma dessas partes. De quantos reais é o desconto? De um real! Dedé paga nove.
 
-[upbeat, encouraging voice] Quando muitos preços sobem ao mesmo tempo, isso tem um nome: inflação. Agora é a sua vez! Compare a feira de antes com a de hoje e veja quando as dez fichas compravam mais.
+[upbeat, encouraging voice] Então o número com o sinal de por cento não é dinheiro. Ele diz o tamanho da parte, e a parte depende do preço. Agora é a sua vez! Descubra quanto vale cada parte do painel e depois separe o desconto do jogo.
 ```

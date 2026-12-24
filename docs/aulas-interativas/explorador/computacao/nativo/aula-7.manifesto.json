@@ -6,11 +6,15 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: O que dá para segurar\n\nDistinguir uma peça que se pode tocar de um programa que dá uma função ao aparelho.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a07-p01"
+      "plannedVideo": "Título: O que dá para segurar\n\nDistinguir o aparelho (hardware) do programa (software) e escolher o aparelho pelo uso.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a07-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: A peça que enxerga\n\nDistinguir uma peça que se pode tocar de um programa que dá uma função ao aparelho.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a07-p02"
+      "plannedVideo": "Título: A peça que enxerga\n\nDistinguir o aparelho (hardware) do programa (software) e escolher o aparelho pelo uso.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a07-p02"
+    },
+    {
+      "key": "video-3",
+      "plannedVideo": "Título: Cada aparelho no seu lugar\n\nDistinguir o aparelho (hardware) do programa (software) e escolher o aparelho pelo uso.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a07-p03"
     },
     {
       "key": "faca-voce",
@@ -26,7 +30,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "O aparelho é o que dá para segurar. O programa dá um trabalho para ele.",
+              "rever": "O aparelho é o que dá para segurar: é o hardware. O programa dá um trabalho para ele: é o software.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -38,7 +42,7 @@
                 "config": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "pintar",
-                  "historia": "Este é o computador do clube. Dá para tocar nele: a tela, o teclado, o mouse. Tudo o que dá para segurar com as mãos é aparelho, ou peça do aparelho. Agora olha o que o Dedé faz: ele abre um programa de música, e o computador toca uma canção. Depois ele fecha e abre um jogo de corrida, e o mesmo computador vira um jogo. “Ué, alguém trocou o computador por outro?” Não, Zappy: o aparelho continuou o mesmo. O que mudou foi o programa, que são as instruções que dão um trabalho para o aparelho. É como um violão: ele é o mesmo, e a música muda conforme o que a gente toca. Aponte uma coisa nesta mesa que dá para segurar. O mouse, por exemplo! E, quando a música virou jogo, o que mudou: o aparelho ou o programa? O programa! O aparelho ficou na mesa, com um trabalho novo.",
+                  "historia": "Este é o computador do clube. Dá para tocar nele: a tela, o teclado, o mouse. Tudo o que dá para segurar com as mãos é aparelho, ou peça do aparelho. O nome disso é hardware. Agora olha o que o Dedé faz: ele abre um programa de música, e o computador toca uma canção. Depois ele fecha e abre um jogo de corrida, e o mesmo computador vira um jogo. “Ué, alguém trocou o computador por outro?” Não, Zappy: o aparelho continuou o mesmo. O que mudou foi o programa, as instruções que dão um trabalho para o aparelho. O nome do programa é software. É como um violão: ele é o mesmo, e a música muda. Aponte uma coisa nesta mesa que dá para segurar. O mouse, por exemplo! E, quando a música virou jogo, o que mudou: o aparelho ou o programa? O programa! O aparelho ficou na mesa, com um trabalho novo.",
                   "titulo": "O que dá para segurar",
                   "depois": "Agora abra o programa para pintar o cartaz."
                 },
@@ -48,7 +52,7 @@
                   "planos": [[0, 0]],
                   "ajuste": "A caixa toca sons. Para desenhar, procure a tela.",
                   "tente": "O gravador guarda sons. Procure o pincel.",
-                  "explanation": "O tablet é o aparelho. O programa de pintura criou o desenho."
+                  "explanation": "O tablet é o aparelho, o hardware. A pintura é o programa, o software, que criou o desenho."
                 }
               }
             },
@@ -64,7 +68,7 @@
                 "config": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "gravar",
-                  "historia": "Cada trabalho pede um programa. E algumas peças do aparelho recebem coisas do mundo. Quando a Debinha tira uma foto da horta do clube, tem uma peça pequenininha que enxerga as plantas: a câmera. Só que a câmera, sozinha, não guarda nada. Quem guarda a foto é o programa de fotos, que coloca a imagem na galeria. Então, para cada trabalho, o aparelho precisa da peça certa e do programa certo. Em casa e na escola é assim: tem peça que recebe as letras, peça que recebe o som, peça que recebe o toque do dedo. Aponte, no tablet da Debinha, a peça que enxerga. A câmera, essa bolinha nas costas do tablet! E qual é o trabalho do programa de fotos? Guardar a foto para ver depois! Agora é a sua vez! Escolha o aparelho para desenhar um cartaz com o dedo.",
+                  "historia": "Cada trabalho pede um programa. E algumas peças do aparelho recebem coisas do mundo. Quando a Debinha tira uma foto da horta do clube, tem uma peça pequenininha que enxerga as plantas: a câmera. Só que a câmera, sozinha, não guarda nada. Quem guarda a foto é o programa de fotos, que coloca a imagem na galeria. Então, para cada trabalho, o aparelho precisa da peça certa e do programa certo. Em casa e na escola é assim: tem peça que recebe as letras, peça que recebe o som, peça que recebe o toque do dedo. Aponte, no tablet da Debinha, a peça que enxerga. A câmera, essa bolinha nas costas do tablet! E qual é o trabalho do programa de fotos? Guardar a foto para ver depois!",
                   "titulo": "A peça que enxerga",
                   "depois": "Escolha o programa para gravar o convite."
                 },
@@ -77,6 +81,35 @@
                   "explanation": "O microfone recebe a voz e o gravador guarda o som."
                 }
               }
+            },
+            {
+              "key": "mais-um-caso",
+              "title": "Mais um caso",
+              "rever": "Para escolher o aparelho, olhe o tamanho, as peças e o lugar em que ele vai ser usado.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "A turma vai tirar fotos na horta. Qual aparelho vai junto?",
+                "hints": [
+                  "Qual deles dá para carregar com uma mão?",
+                  "Procure a máquina que olha as listrinhas do pacote."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "aparelhos",
+                  "historia": "Cada trabalho pede a peça e o programa certos. Pede também o aparelho certo. O celular é pequeno e cabe no bolso. A mãe da Debinha leva o dela para a rua e vê nele o mapa do ônibus. Já o computador do clube tem tela grande e teclado. Ele fica na mesa e ajuda a escrever uma história comprida. E tem computador onde a gente nem repara! No mercado, a máquina do caixa lê as listrinhas do pacote e mostra o preço. Agora pense: a Debinha vai passear e quer um mapa. Qual aparelho vai junto? O celular, que é leve! E para escrever a história comprida? O computador! A gente olha o tamanho, as peças e o lugar em que vai usar. Agora é a sua vez! Escolha o aparelho para desenhar um cartaz com o dedo.",
+                  "titulo": "Cada aparelho no seu lugar",
+                  "depois": "Agora estamos no mercado. Qual máquina lê o preço do pacote?"
+                },
+                "solution": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "aparelhos",
+                  "planos": [[0, 1]],
+                  "ajuste": "Esse computador é grande e fica na mesa. Qual aparelho dá para carregar?",
+                  "tente": "A televisão mostra programas. Qual máquina lê as listrinhas?",
+                  "explanation": "O tablet é leve e tem câmera. No mercado, o leitor do caixa mostra o preço."
+                }
+              }
             }
           ]
         }
@@ -87,7 +120,7 @@
     {
       "key": "parte-1",
       "title": "O que dá para segurar",
-      "objective": "Distinguir uma peça que se pode tocar de um programa que dá uma função ao aparelho.",
+      "objective": "Distinguir o aparelho (hardware) do programa (software) e escolher o aparelho pelo uso.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -101,7 +134,7 @@
     {
       "key": "parte-2",
       "title": "A peça que enxerga",
-      "objective": "Distinguir uma peça que se pode tocar de um programa que dá uma função ao aparelho.",
+      "objective": "Distinguir o aparelho (hardware) do programa (software) e escolher o aparelho pelo uso.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,
@@ -113,9 +146,23 @@
       }
     },
     {
+      "key": "parte-3",
+      "title": "Cada aparelho no seu lugar",
+      "objective": "Distinguir o aparelho (hardware) do programa (software) e escolher o aparelho pelo uso.",
+      "intent": "explanation",
+      "blockKeys": ["video-3"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-3"]
+      }
+    },
+    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Distinguir uma peça que se pode tocar de um programa que dá uma função ao aparelho.",
+      "objective": "Distinguir o aparelho (hardware) do programa (software) e escolher o aparelho pelo uso.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

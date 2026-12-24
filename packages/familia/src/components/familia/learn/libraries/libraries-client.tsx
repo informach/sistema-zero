@@ -418,8 +418,8 @@ function ViewerLibrariesClient({
             <div className="sz-card flex flex-col items-start gap-3 p-6">
               <p>Nenhuma biblioteca de atividades liberada para {child.name} agora.</p>
               <p className="text-[0.9rem] text-muted-foreground">
-                A assinatura do pacote inclui todas as bibliotecas para as crianças da família. Quem
-                não assina pode comprar uma biblioteca avulsa.
+                A assinatura da família inclui todas as bibliotecas do Kids e os cursos para
+                responsáveis.
               </p>
               <Link href="/pacote" prefetch={false} className="sz-btn-outline min-h-11">
                 Ver o pacote

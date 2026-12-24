@@ -6,10 +6,17 @@ import {
   Bird,
   BookOpen,
   Bot,
+  Bus,
   CakeSlice,
+  Calculator,
+  CalendarDays,
   Camera,
+  Car,
+  Carrot,
   Check,
+  CircleDot,
   CircleHelp,
+  Clapperboard,
   Cloud,
   CloudRain,
   Flag,
@@ -21,34 +28,47 @@ import {
   KeyRound,
   Leaf,
   LockKeyhole,
+  LogOut,
   type LucideIcon,
   MapPin,
   Mic,
   Monitor,
   Mountain,
+  Mouse,
   Paintbrush,
   Palette,
   Pause,
   Image as Picture,
+  Plane,
   Play,
+  Plus,
+  Printer,
   Rabbit,
   Repeat,
+  ScanBarcode,
   Search,
   Send,
   Ship,
   Sparkles,
+  Square,
   Star,
+  Stethoscope,
   Store,
   Sun,
   Tablet,
+  Truck,
+  Tv,
+  Type,
   Undo2,
   UserRound,
   Users,
   Volume2,
   Waves,
+  Wheat,
   X,
+  Zap,
 } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { registerLessonMedia, requestLessonMediaFocus } from '../../../../lib/lesson-media-focus'
 import { ZappyOuvirButton } from '../../../zappy-ouvir-button'
 import { useFaiscaDrag } from '../faisca-game-kit'
@@ -61,7 +81,7 @@ type Escolha = readonly [LucideIcon, string]
 type Dupla = readonly [Escolha, Escolha]
 type EmPartes = Exclude<
   Cena,
-  'ponte' | 'flor' | 'entrega' | 'obra' | 'faixa' | 'selo' | 'parada' | 'partida'
+  'ponte' | 'flor' | 'entrega' | 'obra' | 'faixa' | 'selo' | 'parada' | 'partida' | 'formatos'
 >
 const vf: Dupla = [
   [Check, 'Verdadeiro'],
@@ -78,6 +98,10 @@ const capas: Dupla = [
 const gravador: Escolha = [AudioLines, 'Gravador']
 const pincel: Escolha = [Paintbrush, 'Pintura']
 const caixa: Escolha = [Volume2, 'Caixa de som']
+const comandos: Dupla = [
+  [ArrowRight, 'Avançar'],
+  [Plus, 'Somar'],
+]
 const livro: Escolha = [BookOpen, 'Guia de animais']
 const escolhas: Record<EmPartes, readonly [Dupla, Dupla, string]> = {
   dentro: [vf, vf, 'Dentro da caixa'],
@@ -198,7 +222,94 @@ const escolhas: Record<EmPartes, readonly [Dupla, Dupla, string]> = {
     ],
     'Senha protegida',
   ],
+  maquinas: [comandos, comandos, 'Cada máquina com o seu comando'],
+  sites: [
+    [
+      [Carrot, 'Cenoura o dia todo'],
+      [Wheat, 'Come feno'],
+    ],
+    [
+      [Stethoscope, 'Clínica dos Bichos'],
+      [Tv, 'Fã de Desenhos'],
+    ],
+    'Feno todo dia, cenoura só um pouquinho',
+  ],
+  grupos: [
+    [
+      [Bird, 'Todos voam'],
+      [CircleDot, 'Todos têm roda'],
+    ],
+    [
+      [Plane, 'Avião'],
+      [Ship, 'Barco'],
+    ],
+    'Mudou a regra, mudou o grupo',
+  ],
+  torres: [vf, vf, 'A torre azul é a mais alta'],
+  aparelhos: [
+    [
+      [Tablet, 'Tablet'],
+      [Monitor, 'Computador de mesa'],
+    ],
+    [
+      [Tv, 'Televisão'],
+      [ScanBarcode, 'Leitor do caixa'],
+    ],
+    'Cada aparelho no seu lugar',
+  ],
+  computador: [
+    [caixa, [Mouse, 'Mouse']],
+    [
+      [Keyboard, 'Teclado'],
+      [Printer, 'Impressora'],
+    ],
+    'Entrou pelo mouse e saiu pela impressora',
+  ],
+  formas: [
+    [
+      [Square, 'Azul'],
+      [Square, 'Vermelho'],
+    ],
+    [
+      [CalendarDays, '05/08'],
+      [CalendarDays, '08/05'],
+    ],
+    'Dia 5 do mês 8',
+  ],
+  sair: [
+    [
+      [X, 'Fechar a janela'],
+      [LogOut, 'Sair da conta'],
+    ],
+    [
+      [UserRound, 'Ana Lima, Escola Sol'],
+      [Zap, 'Raio Azul'],
+    ],
+    'Conta fechada e apelido no jogo',
+  ],
 }
+/** As duas páginas da pesquisa simulada: um navegador, uma busca e um site de cada lado. */
+const SITES = [
+  {
+    navegador: 'Navegador Azul',
+    busca: 'Busca Lupa',
+    site: 'Clínica dos Bichos',
+    Marca: Stethoscope,
+    autor: 'Rita, veterinária',
+    texto: 'O coelho come feno todo dia. Cenoura, só um pouquinho.',
+    cenouras: 1,
+  },
+  {
+    navegador: 'Navegador Verde',
+    busca: 'Busca Foguete',
+    site: 'Fã de Desenhos',
+    Marca: Tv,
+    autor: 'não diz',
+    texto: 'O coelho come feno. E cenoura o dia todo, igual no desenho!',
+    cenouras: 4,
+  },
+] as const
+const lerSites = SITES.map((s) => `${s.site}. Quem escreveu: ${s.autor}. ${s.texto}`).join(' ')
 /** O que está escrito na cena, em cada passo, para quem ainda não lê sozinho. */
 const LIDO: Partial<Record<EmPartes, readonly [string, string]>> = {
   dentro: ['O robô está na caixa.', 'O robô não está na caixa.'],
@@ -213,6 +324,20 @@ const LIDO: Partial<Record<EmPartes, readonly [string, string]>> = {
   ],
   mural: ['Foto da turma.', 'Um colega disse: prefiro que não.'],
   segredo: ['A mensagem diz: mande a senha para ganhar!', 'A mensagem ficou sem resposta.'],
+  maquinas: ['A calculadora mostra 2 e 3.', 'O robô está longe da bandeira.'],
+  sites: [lerSites, lerSites],
+  grupos: ['No grupo há um carro, um ônibus e um caminhão.', 'A regra do grupo é: voa.'],
+  torres: [
+    'A torre amarela é mais alta que a azul.',
+    'Não é verdade que a torre amarela é mais alta que a azul.',
+  ],
+  aparelhos: ['Passeio da turma na horta.', 'O pacote chegou ao caixa do mercado.'],
+  computador: ['A mão quer mandar o movimento.', 'O desenho está pronto na tela.'],
+  formas: ['Falta um pixel no coração.', 'A data tem dia, mês e ano.'],
+  sair: [
+    'O tablet da turma está com a conta da Ana aberta.',
+    'O jogo pergunta: qual é o seu nome?',
+  ],
 }
 /** "Livro • pelos" vira "Livro, pelos" na fala. */
 const falada = (texto: string) => texto.replace(' • ', ', ')
@@ -244,6 +369,65 @@ function Robozinho() {
     <span className="ix-bot">
       <Bot strokeWidth={2.4} aria-hidden />
     </span>
+  )
+}
+/** O coração de pixels: cada letra é um quadradinho, e o "?" é o que falta. */
+const CORACAO = ['.rr.rr.', 'rrrrrrr', 'rrr?rrr', '.rrrrr.', '..rrr..', '...r...']
+function CoracaoDePixels({ completo }: { completo: boolean }) {
+  return (
+    <svg
+      className="ix-pixels"
+      viewBox="0 0 70 60"
+      role="img"
+      aria-label={
+        completo ? 'Coração de pixels vermelhos' : 'Coração de pixels vermelhos, com um pixel vazio'
+      }
+    >
+      {CORACAO.flatMap((linha, y) =>
+        linha
+          .split('')
+          .map((cor, x) =>
+            cor === '.' ? null : (
+              <rect
+                key={String(x) + '-' + String(y)}
+                x={x * 10 + 0.5}
+                y={y * 10 + 0.5}
+                width="9"
+                height="9"
+                rx="1"
+                data-vazio={cor === '?' && !completo}
+              />
+            ),
+          ),
+      )}
+    </svg>
+  )
+}
+function Torres() {
+  return (
+    <svg
+      className="ix-torres"
+      viewBox="0 0 150 112"
+      role="img"
+      aria-label="Torre azul com 5 blocos e torre amarela com 3 blocos"
+    >
+      <path d="M8 107H142" stroke="#498190" strokeWidth="5" strokeLinecap="round" />
+      {[5, 3].flatMap((blocos, t) =>
+        Array.from({ length: blocos }, (_, i) => (
+          <rect
+            key={String(t) + '-' + String(i)}
+            x={t ? 92 : 24}
+            y={85 - i * 20}
+            width="34"
+            height="19"
+            rx="4"
+            fill={t ? '#ffd23f' : '#3f8cff'}
+            stroke="#293352"
+            strokeWidth="2.5"
+          />
+        )),
+      )}
+    </svg>
   )
 }
 function CenaDupla({
@@ -362,6 +546,111 @@ function CenaDupla({
           {c === 'capa' ? 'Capas' : 'Convites'}
         </>
       )
+    case 'grupos':
+      return (
+        <>
+          <span className="ix-regra">
+            {depois ? <Bird aria-hidden /> : <CircleHelp aria-hidden />}
+            {depois ? 'Voa' : 'Regra?'}
+          </span>
+          {fim ? (
+            <Plane />
+          ) : depois ? (
+            <CircleHelp />
+          ) : (
+            <span className="ix-frota" role="img" aria-label="Carro, ônibus e caminhão">
+              <Car />
+              <Bus />
+              <Truck />
+            </span>
+          )}
+        </>
+      )
+    case 'torres':
+      return <Torres />
+    case 'aparelhos':
+      return depois ? (
+        <>
+          <div className="ix-pacote" role="img" aria-label="Pacote com listrinhas">
+            <Wheat />
+            <i />
+          </div>
+          <ArrowRight />
+          {fim ? <ScanBarcode /> : <CircleHelp />}
+          {fim && <strong>R$ 4</strong>}
+        </>
+      ) : (
+        <>
+          <Users />
+          <ArrowRight />
+          <span className="ix-frota" role="img" aria-label="Horta com cenoura e folhas">
+            <Carrot />
+            <Leaf />
+          </span>
+          <Camera />
+        </>
+      )
+    case 'computador':
+      return (
+        <>
+          <Hand />
+          {depois && <Mouse />}
+          <ArrowRight />
+          <div className="ix-monitor">{depois ? <Flower2 /> : <CircleHelp />}</div>
+          {depois && (
+            <>
+              <ArrowRight />
+              {fim ? <Printer /> : <CircleHelp />}
+            </>
+          )}
+        </>
+      )
+    case 'formas':
+      return (
+        <>
+          <CoracaoDePixels completo={depois} />
+          {depois && (
+            <div className="ix-data" role="img" aria-label="Espaços para o dia, o mês e o ano">
+              {['dia', 'mês', 'ano'].map((parte, i) => (
+                <span key={parte}>
+                  <b>{i === 2 ? '2027' : fim ? ['05', '08'][i] : '?'}</b>
+                  {parte}
+                </span>
+              ))}
+            </div>
+          )}
+        </>
+      )
+    case 'sair':
+      return (
+        <>
+          <div className="ix-monitor ix-conta-aberta">
+            {depois ? <LockKeyhole /> : <Picture />}
+            <span>{depois ? 'Conta fechada' : 'Conta da Ana'}</span>
+          </div>
+          {depois && (
+            <div className="ix-livro">
+              <span>Seu nome no jogo:</span>
+              <b>{fim ? 'Raio Azul' : '?'}</b>
+            </div>
+          )}
+        </>
+      )
+    case 'maquinas':
+      return (
+        <>
+          <div className="ix-monitor ix-conta" role="img" aria-label="Calculadora com 2 e 3">
+            <Calculator />
+            {depois ? '2 + 3 = 5' : '2 e 3'}
+          </div>
+          {depois && (
+            <div className="ix-pista" role="img" aria-label="Robô e bandeira" data-chegou={fim}>
+              <Robozinho />
+              <Flag />
+            </div>
+          )}
+        </>
+      )
     case 'segredo':
       return fim ? (
         <>
@@ -438,22 +727,103 @@ function CenaDupla({
       )
   }
 }
+/**
+ * A mesma pesquisa em dois navegadores, lado a lado. Tudo mora na página: nada abre a internet. As
+ * escolhas só ligam depois que a criança pesquisa nos dois.
+ */
+function DoisSites({
+  buscou,
+  disabled,
+  onBuscar,
+}: {
+  buscou: readonly boolean[]
+  disabled: boolean
+  onBuscar: (i: number) => void
+}) {
+  const [imagens, mostrar] = useState<readonly boolean[]>([false, false])
+  return (
+    <div className="ix-sites">
+      {SITES.map((s, i) => (
+        <section key={s.site} className="ix-site" data-nav={i} aria-label={s.navegador}>
+          <b className="ix-aba">{s.navegador}</b>
+          <span className="ix-campo">
+            <Search aria-hidden />
+            coelho comida
+          </span>
+          {buscou[i] ? (
+            <>
+              <div className="ix-filtro" role="group" aria-label={`Filtro da ${s.busca}`}>
+                {['Textos', 'Imagens'].map((nome, k) => (
+                  <button
+                    key={nome}
+                    type="button"
+                    aria-pressed={imagens[i] === (k === 1)}
+                    onClick={() => mostrar((v) => v.map((x, j) => (j === i ? k === 1 : x)))}
+                  >
+                    {nome}
+                  </button>
+                ))}
+              </div>
+              <div className="ix-pagina">
+                <b>
+                  <s.Marca aria-hidden />
+                  {s.site}
+                </b>
+                {imagens[i] ? (
+                  <span
+                    className="ix-foto"
+                    role="img"
+                    aria-label={
+                      s.cenouras > 1
+                        ? 'Coelho, feno e muitas cenouras'
+                        : 'Coelho, muito feno e uma cenoura'
+                    }
+                  >
+                    <Rabbit />
+                    <Wheat />
+                    {s.cenouras === 1 && <Wheat />}
+                    {Array.from({ length: s.cenouras }, (_, k) => (
+                      <Carrot key={'cenoura' + String(k)} />
+                    ))}
+                  </span>
+                ) : (
+                  <span>{s.texto}</span>
+                )}
+                <small>Quem escreveu: {s.autor}</small>
+              </div>
+            </>
+          ) : (
+            <button
+              type="button"
+              className="ix-buscar"
+              disabled={disabled}
+              onClick={() => onBuscar(i)}
+            >
+              <Search aria-hidden />
+              {s.busca}
+            </button>
+          )}
+        </section>
+      ))}
+    </div>
+  )
+}
 // A criança decide quando ouvir. A indicação visual permanece sem áudio.
 function SomDaOficina({ sino }: { sino: boolean }) {
   const audio = useRef<AudioContext | null>(null)
   const dono = useRef(Symbol('som-oficina'))
-  function parar() {
+  const parar = useCallback(() => {
     const a = audio.current
     audio.current = null
     if (a && a.state !== 'closed') void a.close()
-  }
+  }, [])
   useEffect(() => {
     const remover = registerLessonMedia(dono.current, parar)
     return () => {
       remover()
       parar()
     }
-  }, [])
+  }, [parar])
   if (typeof window === 'undefined' || !window.AudioContext) return null
   function tocar() {
     parar()
@@ -484,56 +854,6 @@ function SomDaOficina({ sino }: { sino: boolean }) {
     </button>
   )
 }
-function Maquinas({ disabled }: { disabled: boolean }) {
-  const [robo, selecionar] = useState(true)
-  const [saida, executar] = useState<'passo' | 'par' | null>(null)
-  const andou = saida === 'passo' && robo
-  const imprimiu = saida === 'par' && !robo
-  return (
-    <details className="ix-extra">
-      <summary>O robô e a prensa entendem os mesmos comandos?</summary>
-      <p>Escolha a máquina. Experimente os dois comandos.</p>
-      <div>
-        {['Robô', 'Prensa'].map((nome, i) => (
-          <button
-            key={nome}
-            type="button"
-            disabled={disabled}
-            aria-pressed={robo === (i === 0)}
-            onClick={() => {
-              selecionar(i === 0)
-              executar(null)
-            }}
-          >
-            {nome}
-          </button>
-        ))}
-      </div>
-      <div className="ix-maquina" data-andou={andou}>
-        {robo ? <Robozinho /> : imprimiu ? <Pares v={0} n={1} /> : <span className="ix-papel" />}
-      </div>
-      <p role="status">
-        {!saida
-          ? 'Qual comando vai funcionar?'
-          : andou
-            ? 'O robô avançou uma casa.'
-            : imprimiu
-              ? 'A prensa imprimiu um par.'
-              : robo
-                ? 'O robô não tem carimbo.'
-                : 'A prensa não tem rodas.'}
-      </p>
-      <div>
-        <button type="button" disabled={disabled} onClick={() => executar('passo')}>
-          Avançar
-        </button>
-        <button type="button" disabled={disabled} onClick={() => executar('par')}>
-          Carimbar
-        </button>
-      </div>
-    </details>
-  )
-}
 function Oficina({ config, marks, play, onDecide, onPlay, disabled }: Props) {
   const c = config.cena as EmPartes
   const fim = marks.has('concluida')
@@ -553,15 +873,35 @@ function Oficina({ config, marks, play, onDecide, onPlay, disabled }: Props) {
   const op = depois ? b : a
   const cartaz = play.cartaz ?? 0
   const Figura = primeira[0]
+  // Quem volta à página com a primeira escolha feita já tinha pesquisado nos dois.
+  const [buscou, buscar] = useState<readonly boolean[]>([depois, depois])
+  const falta = c === 'sites' && !depois && buscou.includes(false)
   return (
     <div className="ix-oficina">
       <div className="ix-paisagem" data-cena={c} data-fim={fim}>
-        <div key={fim ? 'fim' : depois ? 'segunda' : 'inicio'} className="ix-desenho">
-          <CenaDupla c={c} primeira={primeira} depois={depois} fim={fim} />
+        <div
+          key={c === 'sites' ? c : fim ? 'fim' : depois ? 'segunda' : 'inicio'}
+          className="ix-desenho"
+        >
+          {c === 'sites' ? (
+            <DoisSites
+              buscou={depois ? [true, true] : buscou}
+              disabled={disabled}
+              onBuscar={(i) => buscar((v) => v.map((x, j) => x || j === i))}
+            />
+          ) : (
+            <CenaDupla c={c} primeira={primeira} depois={depois} fim={fim} />
+          )}
         </div>
         {c === 'dentro' || c === 'fora' ? (
           <div>O robô {negado && <mark>NÃO</mark>} está na caixa.</div>
         ) : null}
+        {c === 'torres' && (
+          <div>
+            {negado ? <mark>NÃO É VERDADE QUE</mark> : 'A'} {negado && 'a '}torre amarela é mais
+            alta que a azul.
+          </div>
+        )}
       </div>
       {c === 'capa' && (
         <>
@@ -589,12 +929,6 @@ function Oficina({ config, marks, play, onDecide, onPlay, disabled }: Props) {
           )}
         </>
       )}
-      {fim && c === 'sugestao' && (
-        <p className="ix-dupla">
-          Para fazer com um adulto: procurem o que o coelho come em dois sites que ele escolher.
-          Quem escreveu cada um?
-        </p>
-      )}
       {fim && (c === 'som' || c === 'canto') && <SomDaOficina sino={c === 'som'} />}
       <div role="group" className="ix-trilha" aria-label="Suas ações">
         {[a, b].map((par, i) => {
@@ -620,17 +954,19 @@ function Oficina({ config, marks, play, onDecide, onPlay, disabled }: Props) {
             className="ix-escolhas-ouvir"
             rotulo="Ouvir as escolhas"
             textos={[
-              [LIDO[c]?.[depois ? 1 : 0], ouvirEscolhas(op.map((o) => o[1]))]
-                .filter(Boolean)
-                .join(' '),
+              falta
+                ? 'Toque na busca de cada navegador para ver os dois sites.'
+                : [LIDO[c]?.[depois ? 1 : 0], ouvirEscolhas(op.map((o) => o[1]))]
+                    .filter(Boolean)
+                    .join(' '),
             ]}
           />
-          <div className="ix-par" ref={area}>
+          <div className="ix-par" ref={area} data-cores={c === 'formas' && !depois}>
             {op.map((item, i) => (
               <button
                 type="button"
                 key={String(depois) + item[1]}
-                disabled={disabled}
+                disabled={disabled || falta}
                 data-op={i}
                 onClick={() => {
                   ;(onDecide ?? onPlay)({
@@ -713,6 +1049,7 @@ const EXEMPLO: Partial<Record<Cena, number>> = {
   selo: 0,
   parada: 0,
   partida: 0,
+  formatos: 0,
 }
 function percorrer(p: readonly number[], n: number, obra: boolean) {
   let pos = 3
@@ -752,6 +1089,82 @@ function Caminho({ p, n, obra }: { p: readonly number[]; n: number; obra: boolea
           {i === pos && <Robozinho />}
         </div>
       ))}
+    </div>
+  )
+}
+/** Os programas do convite e o lugar que cada formato ocupa no mural. */
+const PROGRAMAS: readonly Escolha[] = [
+  [Picture, 'Desenho'],
+  [Mic, 'Gravador'],
+  [Type, 'Texto'],
+  [Clapperboard, 'Animação'],
+]
+const PARA = ['Para ler', 'Para ouvir', 'Para ver mexer'] as const
+/** O mesmo convite em três formatos: cada lugar mostra o que o programa escolhido produz. */
+function Mural({
+  p,
+  n,
+  cartaz,
+  fim,
+  disabled,
+  onCartaz,
+}: {
+  p: readonly number[]
+  n: number
+  cartaz: number
+  fim: boolean
+  disabled: boolean
+  onCartaz: (v: number) => void
+}) {
+  const frase = cartaz < 2 ? 'Feira do clube' : 'Vem brincar!'
+  const Figura = cartaz % 2 ? Sun : Star
+  return (
+    <div className="ix-convites">
+      {!fim && (
+        <>
+          <p className="ix-convite">
+            <Figura aria-hidden />
+            <b>{frase}</b>
+          </p>
+          <div className="ix-par ix-editor">
+            {(['Mudar figura', 'Mudar frase'] as const).map((nome, i) => (
+              <button
+                key={nome}
+                type="button"
+                disabled={disabled}
+                onClick={() => onCartaz(cartaz ^ (i + 1))}
+              >
+                {nome}
+              </button>
+            ))}
+          </div>
+        </>
+      )}
+      <div className="ix-mural">
+        {PARA.map((para, i) => {
+          const v = i < n ? p[i] : -1
+          return (
+            <div key={para} data-formato={v}>
+              <small>{para}</small>
+              {v === 2 ? (
+                <b>{frase}</b>
+              ) : v === 1 ? (
+                fim ? (
+                  <ZappyOuvirButton className="ix-ouvir" rotulo="Ouvir" textos={[frase]} />
+                ) : (
+                  <AudioLines role="img" aria-label="Som gravado" />
+                )
+              ) : v === 0 ? (
+                <Figura role="img" aria-label="Desenho parado" />
+              ) : v === 3 ? (
+                <Figura className="ix-pula" role="img" aria-label="Desenho que se mexe" />
+              ) : (
+                <CircleHelp aria-hidden />
+              )}
+            </div>
+          )
+        })}
+      </div>
     </div>
   )
 }
@@ -818,17 +1231,21 @@ function Laboratorio({ config, play, marks, disabled, onPlay, onDecide }: Props)
   const rota = c === 'entrega' || c === 'obra'
   const faixa = c === 'faixa' || c === 'selo'
   const trem = c === 'parada' || c === 'partida'
-  const livre = rota || mapa
+  const formatos = c === 'formatos'
+  const livre = rota || mapa || formatos
+  const unica = mapa || formatos
   const op: readonly Escolha[] = mapa
     ? [
         [MapPin, 'Ponte'],
         [Store, 'Barraca'],
         [Flower2, 'Flor'],
       ]
-    : [
-        [ArrowRight, 'Direita'],
-        [ArrowUp, 'Cima'],
-      ]
+    : formatos
+      ? PROGRAMAS
+      : [
+          [ArrowRight, 'Direita'],
+          [ArrowUp, 'Cima'],
+        ]
   const p = play.passos
   const [historico, hist] = useState<readonly (readonly number[])[]>([])
   const [demo, mostrar] = useState(0)
@@ -880,7 +1297,7 @@ function Laboratorio({ config, play, marks, disabled, onPlay, onDecide }: Props)
   function editar(i: number, v: number) {
     if (trava || i < 0 || i >= p.length || p[i] === v) return
     const novo = [...p]
-    if (mapa && v !== -1 && p.includes(v)) novo[p.indexOf(v)] = p[i] ?? -1
+    if (unica && v !== -1 && p.includes(v)) novo[p.indexOf(v)] = p[i] ?? -1
     novo[i] = v
     hist((h) => [...h.slice(-10), p])
     if (livre) lembrar(v === -1 ? (p[i] ?? -1) : v)
@@ -891,11 +1308,19 @@ function Laboratorio({ config, play, marks, disabled, onPlay, onDecide }: Props)
   const regras = trem ? ['Andar 3', 'Até a bandeira'] : ['Estrela primeiro', 'Coração primeiro']
   return (
     <div className="ix-lab" ref={quadro}>
-      {c === 'faixa' && !fim && <Maquinas disabled={trava} />}
       {mapa ? (
         <Praca />
       ) : rota ? (
         <Caminho p={p} n={n} obra={c === 'obra'} />
+      ) : formatos ? (
+        <Mural
+          p={p}
+          n={n}
+          cartaz={play.cartaz ?? 0}
+          fim={fim}
+          disabled={trava}
+          onCartaz={(cartaz) => onPlay({ ...play, cartaz })}
+        />
       ) : faixa ? (
         <div className="ix-prensa">
           <div>
@@ -916,7 +1341,7 @@ function Laboratorio({ config, play, marks, disabled, onPlay, onDecide }: Props)
       )}
       {livre ? (
         <>
-          <div className="ix-lugares">
+          <div className="ix-lugares" data-nomes={formatos}>
             {amostra.map((v, i) => {
               const item = op[v]
               return (
@@ -931,24 +1356,28 @@ function Laboratorio({ config, play, marks, disabled, onPlay, onDecide }: Props)
                     (etapa && n === i + 1) ||
                     (!pronto && alvo === i && !demo)
                   }
-                  aria-label={'Lugar ' + (i + 1) + (item ? ', tirar ' + item[1] : ', vazio')}
+                  aria-label={
+                    (formatos ? PARA[i] : 'Lugar ' + (i + 1)) +
+                    (item ? ', tirar ' + item[1] : ', vazio')
+                  }
                   onClick={() => editar(i, -1)}
                 >
+                  {formatos && <small>{PARA[i]}</small>}
                   {item ? (
                     <span data-ficha={v}>
                       <Icone item={item} />
                     </span>
                   ) : (
-                    <strong>{i + 1}</strong>
+                    !formatos && <strong>{i + 1}</strong>
                   )}
                 </button>
               )
             })}
           </div>
           {!fim && (
-            <div className="ix-pecas">
+            <div className="ix-pecas" data-nomes={formatos}>
               {op.map((item, i) => {
-                const usada = mapa && amostra.includes(i)
+                const usada = unica && amostra.includes(i)
                 const bloqueada = trava || usada || (pronto && (!erro || p[marcado] === i))
                 return (
                   <button
@@ -1015,7 +1444,9 @@ function Laboratorio({ config, play, marks, disabled, onPlay, onDecide }: Props)
           rotulo={livre ? 'Ouvir as peças' : 'Ouvir as escolhas'}
           textos={[
             livre
-              ? `As peças são: ${op.map((o) => o[1]).join(', ')}.`
+              ? (formatos
+                  ? 'O mural tem três lugares: para ler, para ouvir e para ver mexer. '
+                  : '') + `As peças são: ${op.map((o) => o[1]).join(', ')}.`
               : faixa
                 ? 'Primeiro, escolha o carimbo: estrela primeiro ou coração primeiro. Depois, escolha quantas batidas.'
                 : 'Primeiro, escolha a regra: andar 3 ou até a bandeira. Depois, diga quantos passos o trem vai dar.',

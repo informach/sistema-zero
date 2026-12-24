@@ -1,0 +1,118 @@
+{
+  "runner": "test:multiplayer-adapters",
+  "scope": "local",
+  "passed": true,
+  "evidences": [
+    {
+      "engineId": "python-raylib-3d",
+      "mode": "cooperative",
+      "target": "web-export",
+      "passed": true,
+      "stateHashes": {},
+      "checks": [
+        {
+          "name": "export-python-refused",
+          "scenario": "python",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "target-supported",
+          "scenario": "registro",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "checks-complete",
+          "scenario": "registro",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "artifactHashes": {},
+      "environment": "bun-window-falsa",
+      "scope": "local",
+      "adapter": "export",
+      "pending": [
+        "A partida online da cópia acontece no player oficial da plataforma: os cenários dela são os do alvo browser, e a regra de hospedagem é a da MP-26.",
+        "A sala a partir do player da publicação (criar, convidar e entrar) é da MP-45.",
+        "Cópia web Python com Multiplayer: recusada até o ambiente Python da cópia ter o sz exportado (nova release do ambiente e deploy do studio-runtime).",
+        "Navegador real (Chromium, Firefox e WebKit): o e2e de export roda no CI; aqui a página é uma janela falsa do Bun."
+      ]
+    },
+    {
+      "engineId": "python-raylib-3d",
+      "mode": "turn-based",
+      "target": "web-export",
+      "passed": true,
+      "stateHashes": {},
+      "checks": [
+        {
+          "name": "export-python-refused",
+          "scenario": "python",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "target-supported",
+          "scenario": "registro",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "checks-complete",
+          "scenario": "registro",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "artifactHashes": {},
+      "environment": "bun-window-falsa",
+      "scope": "local",
+      "adapter": "export",
+      "pending": [
+        "A partida online da cópia acontece no player oficial da plataforma: os cenários dela são os do alvo browser, e a regra de hospedagem é a da MP-26.",
+        "A sala a partir do player da publicação (criar, convidar e entrar) é da MP-45.",
+        "Cópia web Python com Multiplayer: recusada até o ambiente Python da cópia ter o sz exportado (nova release do ambiente e deploy do studio-runtime).",
+        "Navegador real (Chromium, Firefox e WebKit): o e2e de export roda no CI; aqui a página é uma janela falsa do Bun."
+      ]
+    },
+    {
+      "engineId": "python-raylib-3d",
+      "mode": "competitive-action",
+      "target": "web-export",
+      "passed": true,
+      "stateHashes": {},
+      "checks": [
+        {
+          "name": "export-python-refused",
+          "scenario": "python",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "target-supported",
+          "scenario": "registro",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "checks-complete",
+          "scenario": "registro",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "artifactHashes": {},
+      "environment": "bun-window-falsa",
+      "scope": "local",
+      "adapter": "export",
+      "pending": [
+        "A partida online da cópia acontece no player oficial da plataforma: os cenários dela são os do alvo browser, e a regra de hospedagem é a da MP-26.",
+        "A sala a partir do player da publicação (criar, convidar e entrar) é da MP-45.",
+        "Cópia web Python com Multiplayer: recusada até o ambiente Python da cópia ter o sz exportado (nova release do ambiente e deploy do studio-runtime).",
+        "Navegador real (Chromium, Firefox e WebKit): o e2e de export roda no CI; aqui a página é uma janela falsa do Bun."
+      ]
+    }
+  ]
+}

@@ -52,7 +52,7 @@ for (const band of Object.keys(questoes) as (keyof typeof questoes)[]) {
       expect(deriveCompletionPolicy(content, variant.id)?.interactionMode).toBe(
         faisca ? 'practice' : 'assessment',
       )
-      expect(variant.steps).toHaveLength(faisca ? 6 : 9)
+      expect(variant.steps).toHaveLength(questoes[band].length)
       const learner = toLearnerActivityContent(content, variant.id)
       const review = toActivityAssessmentReview(content, variant.id)
       expect(review).toHaveLength(faisca ? 0 : variant.steps.length)

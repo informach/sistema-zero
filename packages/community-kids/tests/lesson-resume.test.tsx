@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test } from 'bun:test'
 import type { LessonDetailView } from '@sistemazero/member-shell/lib/types'
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { LessonResume } from '../../member-shell/src/components/lesson-resume'
 
 const originalFetch = globalThis.fetch
@@ -136,6 +136,41 @@ describe('retomada da aula ao reabrir', () => {
       Response.json({ ...lesson, learningProgress: { sectionId: 'parte-dos-pais', blocks: [] } }),
     )
     await waitFor(() => expect(screen.queryByText('parte-dos-pais')).toBeNull())
+  })
+
+  test('a releitura troca a aula sem remontar; a que falha deixa a de agora', async () => {
+    let secao = 'parte-1'
+    let falha = false
+    globalThis.fetch = Object.assign(
+      async () =>
+        falha
+          ? Response.json({ error: { code: 'X', message: 'x' } }, { status: 503 })
+          : Response.json({ ...lesson, learningProgress: { sectionId: secao, blocks: [] } }),
+      { preconnect: originalFetch.preconnect },
+    )
+    let reler: () => Promise<boolean> = async () => false
+    render(
+      <LessonResume lesson={lesson} viewerId="crianca">
+        {(current, reread) => {
+          reler = reread
+          return (
+            <>
+              <span>{current.learningProgress?.sectionId}</span>
+              <input aria-label="Rascunho" defaultValue="" />
+            </>
+          )
+        }}
+      </LessonResume>,
+    )
+    await waitFor(() => expect(screen.getByText('parte-1')).toBeTruthy())
+    fireEvent.change(screen.getByRole('textbox'), { target: { value: 'Meu trabalho' } })
+    secao = 'parte-2'
+    await act(async () => expect(await reler()).toBe(true))
+    expect(screen.getByText('parte-2')).toBeTruthy()
+    falha = true
+    await act(async () => expect(await reler()).toBe(false))
+    expect(screen.getByText('parte-2')).toBeTruthy()
+    expect((screen.getByRole('textbox') as HTMLInputElement).value).toBe('Meu trabalho')
   })
 
   test('falha ao ler o progresso avisa e não começa a aula do zero', async () => {

@@ -1,0 +1,147 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-explorador",
+  "lessonSlug": "matematica-olimpica-explorador-30-vai-sair-a-chance",
+  "title": "Vai sair? A chance",
+  "blocks": [
+    {
+      "key": "video-30-ideia",
+      "plannedVideo": "Título: Mais chance não é certeza\n\nFala integral e direção visual no roteiro 30-vai-sair-a-chance.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-30-aplicar",
+      "plannedVideo": "Título: Certo e impossível\n\nFala integral e direção visual no roteiro 30-vai-sair-a-chance.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: mais chance não quer dizer certeza.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Ponha 6 bolas no saco. Azul precisa ter mais chance de sair que vermelho.",
+                "hints": [
+                  "Mais bolas de uma cor, mais chance dela.",
+                  "Ainda há uma bola vermelha no saco? Ela pode sair?"
+                ],
+                "config": {
+                  "mechanic": "aula_exp_ano",
+                  "quadro": {
+                    "tipo": "saco",
+                    "cores": ["azul", "vermelho"],
+                    "total": 6,
+                    "regra": "mais",
+                    "cor": 0
+                  },
+                  "depois": "Num saco com 5 azuis e 1 vermelha, sair vermelha é…",
+                  "cartas": ["impossível", "pouco provável", "muito provável"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_ano",
+                  "resposta": 1,
+                  "porques": [
+                    "Há uma vermelha no saco. Ela pode sair.",
+                    "",
+                    "Quase todas as bolas são azuis."
+                  ],
+                  "explanation": "Isso! Mais azuis no saco, mais chance de sair azul. Com 1 vermelha entre 5 azuis, ela é pouco provável, mas pode sair."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: impossível é o que não pode acontecer.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Ponha 5 bolas no saco. Tem de ser impossível sair verde.",
+                "hints": [
+                  "Impossível: não há nenhuma daquela cor.",
+                  "Que cores estão no saco? Pode sair alguma outra?"
+                ],
+                "config": {
+                  "mechanic": "aula_exp_ano",
+                  "quadro": {
+                    "tipo": "saco",
+                    "cores": ["azul", "amarelo", "verde"],
+                    "total": 5,
+                    "regra": "impossivel",
+                    "cor": 2
+                  },
+                  "depois": "E sair uma bola que não seja verde?",
+                  "cartas": ["é certo", "talvez", "é impossível"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_ano",
+                  "resposta": 0,
+                  "porques": [
+                    "",
+                    "Há alguma verde no saco para atrapalhar?",
+                    "Todas as bolas do saco servem."
+                  ],
+                  "explanation": "Isso! Sem verde no saco, só pode sair azul ou amarelo: é certo."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Mais chance não é certeza",
+      "objective": "Dizer o que pode sair e classificar em certo, impossível, com mais ou com menos chance.",
+      "intent": "explanation",
+      "blockKeys": ["video-30-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-30-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Certo e impossível",
+      "objective": "Dizer o que pode sair e classificar em certo, impossível, com mais ou com menos chance.",
+      "intent": "explanation",
+      "blockKeys": ["video-30-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-30-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Dizer o que pode sair e classificar em certo, impossível, com mais ou com menos chance.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

@@ -140,10 +140,16 @@ test('proxy Admin só permite operações explicitamente cadastradas', () => {
 
 **Interface:** os mesmos nomes pedagógicos `mp.*` do navegador. O servidor escuta só na rede local, mostra o endereço na tela e aceita até quatro pessoas; o quinto recebe recusa clara. Mensagens com versão, tamanho máximo e só ações do jogo: nada de URL, comando de shell, código ou leitura de arquivo. O kernel é o mesmo arquivo `.wasm` da revisão, com hash conferido, carregado pelo pacote pip `wasmtime` com memória e fuel limitados.
 
-- [ ] Criar teste com o servidor local real e quatro clientes, incluindo reconexão sem placar duplicado e kernel com hash diferente recusado. Nenhum endereço do servidor da plataforma aparece no pacote.
-- [ ] Implementar o servidor em Python puro, legível para quem baixou, com a sala rodando o kernel e a mesma ordem de comandos do servidor da plataforma. Não reimplementar regras ou física em Python.
-- [ ] Adaptar os downloads de fonte dos cinco motores, com dependências (`wasmtime` e a biblioteca gráfica de cada motor) e instruções em português. Qualificar CPython com as wheels reais em Windows, macOS e Linux; falta de wheel exige caminho qualificado, não retirada silenciosa do alvo.
-- [ ] Rodar `scripts/test-local-multiplayer.ts` nos cinco motores e três modos. Verificar o download individual sem Multiplayer e a ausência de segredos no zip. Registrar MP-49 e comitar.
+- [x] Criar teste com o servidor local real e quatro clientes, incluindo reconexão sem placar duplicado e kernel com hash diferente recusado. Nenhum endereço do servidor da plataforma aparece no pacote.
+- [x] Implementar o servidor em Python puro, legível para quem baixou, com a sala rodando o kernel e a mesma ordem de comandos do servidor da plataforma. Não reimplementar regras ou física em Python.
+- [x] Adaptar os downloads de fonte dos cinco motores, com dependências (`wasmtime` e a biblioteca gráfica de cada motor) e instruções em português. Qualificar CPython com as wheels reais em Windows, macOS e Linux; falta de wheel exige caminho qualificado, não retirada silenciosa do alvo.
+- [x] Rodar `scripts/test-local-multiplayer.ts` nos cinco motores e três modos. Verificar o download individual sem Multiplayer e a ausência de segredos no zip. Registrar MP-49 e comitar.
+
+**Estado (24/12/2026):** implementada na branch `feat/multiplayer-mp49-pacote-local-20261224`, com
+o [recibo, as provas e as decisões](../../../qa/multiplayer/MP-49-PACOTE-LOCAL-20261224.md). Raylib com
+janela no macOS fica fora do CI (runner sem placa de vídeo; caminho sem janela qualificado), e o
+botão "Baixar" no navegador e quatro computadores numa rede de casa de verdade ficam para a
+conferência da dona.
 
 ## MP-50 · Exportação web JavaScript, Python e Pro
 
@@ -153,7 +159,7 @@ test('proxy Admin só permite operações explicitamente cadastradas', () => {
 
 **Interface:** `buildMultiplayerExport({project,manifest,publicationBinding}):ExportFiles`; inclui manifesto e fontes, nenhum ticket. `openAuthorizedSession` do launcher usa domínio oficial fixado e pareamento/convite da plataforma, sem aceitar callback de URL arbitrária do projeto.
 
-- [ ] Testar export em outra origem e direito vencido:
+- [x] Testar export em outra origem e direito vencido ([recibo](../../../qa/multiplayer/MP-50-EXPORT-WEB-20261224.md)):
 
 ```ts
 test('export guardado não fornece execução online sem autorização atual', async () => {
@@ -164,9 +170,9 @@ test('export guardado não fornece execução online sem autorização atual', a
 })
 ```
 
-- [ ] Rodar teste; gerar launcher que autentica em contexto confiável da plataforma e estabelece canal restrito, com validação de origem/nonce e sem enviar segredo ao projeto. Fonte baixada pode rodar offline conforme suas dependências, mas não força acesso ao serviço. Browser não recebe permissão CORS wildcard.
-- [ ] Implementar aviso de dependência online, fallback explícito de teste local, bootstrap de SDK/kernel pinados e retomada por pareamento seguro. Não liberar rede no sandbox para fazer export funcionar. Cópia do export não vira nova publicação nem muda cota do autor.
-- [ ] Rodar harness web-export para dez motores e Pro para cinco JS, nos três modos; testar arquivo local, origem externa HTTPS, pop-up bloqueado e revogação. Regressão de exportação individual obrigatória. Registrar MP-50 e comitar.
+- [x] Rodar teste; gerar launcher que autentica em contexto confiável da plataforma e estabelece canal restrito, com validação de origem/nonce e sem enviar segredo ao projeto. Fonte baixada pode rodar offline conforme suas dependências, mas não força acesso ao serviço. Browser não recebe permissão CORS wildcard. Em 24/12/2026: o lançador abre só o player oficial da publicação (origens fixas, caminho exato), corta o `opener` e não recebe nada de volta (os apps têm COOP `same-origin`); a autenticação e a regra de hospedagem são as do player (MP-26).
+- [ ] Implementar aviso de dependência online, fallback explícito de teste local, bootstrap de SDK/kernel pinados e retomada por pareamento seguro. Não liberar rede no sandbox para fazer export funcionar. Cópia do export não vira nova publicação nem muda cota do autor. Em 24/12/2026: aviso fora do jogo, teste local apontado para o laboratório do Estúdio, manifesto com `rulesHash` e `kernelHash` (a cópia não roda partida, então não leva SDK nem kernel), sem rede nem publicação; a retomada e a sala a partir do player são da MP-45, e a cópia web Python está recusada até uma release do ambiente com o `sz` da cópia.
+- [ ] Rodar harness web-export para dez motores e Pro para cinco JS, nos três modos; testar arquivo local, origem externa HTTPS, pop-up bloqueado e revogação. Regressão de exportação individual obrigatória. Registrar MP-50 e comitar. Em 24/12/2026: harness `--target=web-export` nos dez motores e três modos (Pro dos cinco JS dentro de cada um; Python = recusa), e2e em arquivo local, origem HTTPS externa e quadro sem pop-up; a ponte do Pro com o host segue aberta (MP-44).
 
 ## MP-51 · Trinta projetos de referência, combinações e progressão pedagógica
 

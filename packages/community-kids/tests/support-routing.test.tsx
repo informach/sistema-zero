@@ -1,6 +1,13 @@
 import { afterEach, describe, expect, mock, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import {
+  desinstalarMicrofone,
+  falar,
+  instalarMicrofone,
+  microfone,
+  parar,
+} from './helpers/fake-microphone'
 
 /**
  * P1-14 no Kids: central de ajuda da criança (dúvida geral, pedido guardado e relato protegido) e
@@ -349,5 +356,33 @@ describe('BFFs da ajuda', () => {
         })
       ).status,
     ).toBe(403)
+  })
+})
+
+describe('ditado para a equipe na central de ajuda', () => {
+  afterEach(desinstalarMicrofone)
+  test('Explorador pode conferir o texto antes de enviar, sem oferecer o microfone no relato protegido', async () => {
+    instalarMicrofone(async () => Response.json({ requests: [] }))
+    render(<HelpCenter visual="explorador" voiceViewerId={randomUUID()} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Preciso de ajuda' }))
+    await falar(2)
+    expect((screen.getByRole('button', { name: 'Enviar' }) as HTMLButtonElement).disabled).toBe(
+      true,
+    )
+    await parar()
+    expect((screen.getByRole('textbox') as HTMLTextAreaElement).value).toBe(
+      'meu personagem não pula',
+    )
+    expect(microfone.envios[0]?.headers.get('x-sz-voice-team-message')).toBe('1')
+    fireEvent.click(screen.getByRole('button', { name: 'Quero contar algo que me incomodou' }))
+    expect(screen.queryByRole('button', { name: 'Falar em vez de escrever' })).toBeNull()
+    expect((screen.getByRole('textbox') as HTMLTextAreaElement).value).toBe('')
+  })
+  test('sem a autorização do perfil, o campo continua disponível só para escrever', () => {
+    instalarMicrofone(async () => Response.json({ requests: [] }))
+    render(<HelpCenter visual="explorador" />)
+    fireEvent.click(screen.getByRole('button', { name: 'Preciso de ajuda' }))
+    expect(screen.queryByRole('button', { name: 'Falar em vez de escrever' })).toBeNull()
+    expect(screen.getByRole('textbox')).toBeTruthy()
   })
 })

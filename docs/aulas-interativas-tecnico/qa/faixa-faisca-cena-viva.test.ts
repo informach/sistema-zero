@@ -31,9 +31,24 @@ import { arquivoDaTrilha, arquivosDoCurso } from './gerar-faixa-faisca-cena-viva
  * gabarito da anterior, sem estar cumprida, e termina cumprida.
  */
 describe.each(CURSOS.map((curso) => [curso.slug, curso] as const))('%s', (_slug, curso) => {
-  const { manifest, etapas, jogo, paleta } = manifestoDoCurso(curso)
+  const { etapas, jogo, paleta } = manifestoDoCurso(curso)
   const aulas = aulasDoCurso(curso)
   const manifestos = aulas.map(({ numero }) => manifestoDoCurso(curso, numero).manifest)
+
+  test('a aula abre direto no vídeo, sem o bloco de apresentação', () => {
+    for (const aula of manifestos) {
+      const videos = new Set(
+        aula.blocks.filter((b) => 'plannedVideo' in b && b.plannedVideo).map((b) => b.key),
+      )
+      expect(videos.has(aula.sections[0]!.blockKeys[0]!)).toBe(true)
+      for (const bloco of aula.blocks) {
+        if ('content' in bloco) expect(bloco.content).not.toMatchObject({ kind: 'conheca' })
+      }
+      for (const { blockKeys } of aula.sections) {
+        if (blockKeys.some((key) => videos.has(key))) expect(videos.has(blockKeys[0]!)).toBe(true)
+      }
+    }
+  })
 
   test('o manifesto de cada aula é válido e cabe na importação', () => {
     for (const daAula of manifestos) {
@@ -82,23 +97,6 @@ describe.each(CURSOS.map((curso) => [curso.slug, curso] as const))('%s', (_slug,
       // escolha livre: confere que o que já funcionava continua funcionando.
       expect(conferidas.at(-1)?.antes).toBe(passo.livre === true)
       if (passo.livre) expect(conferidas.every(({ antes }) => antes)).toBe(true)
-    }
-  })
-
-  test('o "Conheça a aula" fica numa parte que tem o que ele mostra', () => {
-    const porChave = new Map(manifest.blocks.map((bloco) => [bloco.key, bloco]))
-    const temas = manifest.sections.flatMap((secao) =>
-      secao.blockKeys
-        .filter((chave) => chave.startsWith('conheca-'))
-        .map((chave) => [secao, chave] as const),
-    )
-    expect(temas).toHaveLength(Object.keys(curso.conheca ?? {}).length)
-    for (const [secao, chave] of temas) {
-      expect(porChave.get(chave)?.content).toEqual({ kind: 'conheca', tema: chave.slice(8) })
-      if (chave === 'conheca-jogo') expect(secao.blockKeys).toContain('jogo-pronto')
-      if (chave === 'conheca-estudio' || chave === 'conheca-botoes')
-        expect(secao.workspaceKey).toBe('projeto')
-      expect(secao.completion.blockIds).not.toContain(chave)
     }
   })
 

@@ -13,7 +13,7 @@ export type FaiscaFinCatalogActivity = Readonly<{
   slug: string
   title: string
   skill: string
-  island: 1 | 2 | 3 | 4 | 5
+  island: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8
   desafio: boolean
   home: string
   rounds: readonly [FaiscaCatalogRound, FaiscaCatalogRound, FaiscaCatalogRound]

@@ -2,15 +2,15 @@
   "version": 5,
   "courseSlug": "educacao-financeira-explorador",
   "lessonSlug": "educacao-financeira-explorador-aula-3",
-  "title": "Comparar e planejar",
+  "title": "Escolher e anotar",
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: O preço com tudo junto\n\nComparar duas lojas pelo total, juntando a entrega ao preço, antes de escolher.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a03-p01"
+      "plannedVideo": "Título: O que importa nesta escolha?\n\nEscolher entre o que protege agora e o que pode esperar, perceber a força de um anúncio e ver que a situação muda a escolha.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a03-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Quanto falta e em quanto tempo?\n\nVer quanto falta para uma meta e fazer um plano de guardar um pouco por semana.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a03-p02"
+      "plannedVideo": "Título: O que entrou e o que saiu\n\nFazer um orçamento simples: anotar o que entrou e o que saiu, juntar as saídas e reconhecer o que ficou como saldo.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a03-p02"
     },
     {
       "key": "faca-voce",
@@ -26,94 +26,119 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Debinha juntou o preço e a entrega antes de comparar as lojas. Avance uma coluna por vez.",
+              "rever": "Na chuva, Debinha pensou no que protege agora e no que pode esperar. Toque num cartão e depois no grupo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra as colunas e compare os totais.",
-                "hints": [
-                  "Avance até aparecer o total em reais.",
-                  "Sem a entrega, olhe só a coluna do preço."
-                ],
+                "prompt": "Está chovendo. Leve cada cartão para o seu grupo.",
+                "hints": ["O que impede a roupa de molhar?", "Pense no que o time usa no treino."],
                 "config": {
                   "mechanic": "aula_exp_financas",
                   "cena": 5,
-                  "depois": "A entrega de A ficou grátis. Qual loja custa menos agora?",
+                  "depois": "Saiu o sol. O time vai treinar, e a bola furou. O que faz falta agora?",
                   "leituras": [
-                    "Duas caixas iguais de suco. Compare com a entrega. Onde o total é menor? Loja A ou Loja B.",
-                    "A, por 10 ou B, por 14 ou As duas empatam."
+                    "Debinha vai sair na chuva. Já tem uma bola. A vitrine anuncia uma nova. Cartões. Bola nova, Capa de chuva. Grupos. Protege da chuva, Pode esperar.",
+                    "Uma bola ou Uma capa."
                   ],
-                  "figura": "juice",
-                  "consulta": "Duas caixas iguais de suco. Compare com a entrega.",
+                  "figura": "liaRain",
+                  "consulta": "Debinha vai sair na chuva. Já tem uma bola. A vitrine anuncia uma nova.",
                   "painel": {
-                    "tipo": "quadro",
-                    "colunas": ["Preço", "Entrega", "Total"],
-                    "linhas": [["Loja A", "10", "+ 6", "16"], ["Loja B", "14", "+ 0", "14"]],
-                    "pergunta": "Onde o total é menor?",
-                    "opcoes": ["Loja A", "Loja B"],
-                    "narracao": [
-                      "Duas caixas iguais de suco. Compare com a entrega. Preço. Loja A, 10. Loja B, 14.",
-                      "Entrega. Loja A, mais 6. Loja B, mais 0.",
-                      "Total. Loja A, 16. Loja B, 14. Onde o total é menor? Loja A ou Loja B."
-                    ]
+                    "tipo": "pares",
+                    "itens": ["Bola nova", "Capa de chuva"],
+                    "destinos": ["Protege da chuva", "Pode esperar"],
+                    "figuras": ["ball", "coat"]
                   },
-                  "respostas": ["A, por 10", "B, por 14", "As duas empatam"]
+                  "respostas": ["Uma bola", "Uma capa"]
                 },
                 "solution": {
                   "mechanic": "aula_exp_financas",
                   "cena": 5,
-                  "inicio": [1],
+                  "inicio": [1, 0],
                   "fim": 0,
-                  "ajuste": "Na loja A, some a entrega ao preço. Veja a última coluna.",
-                  "tente": "Sem entrega, compare só os preços das caixas.",
-                  "explanation": "Com entrega, B custava dois reais a menos. Com frete grátis nas duas, A custa quatro reais a menos."
+                  "ajuste": "A promoção muda o preço. Veja se muda o que protege Debinha.",
+                  "tente": "A capa resolveu a chuva. O que mudou no treino?",
+                  "explanation": "Na chuva, a bola podia esperar. No treino, ela faz falta. O que vem primeiro muda quando a situação muda."
                 }
               }
             },
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Dedé contou os lugares vazios do cofrinho e guardou fichas toda semana. Avance uma coluna por vez.",
+              "rever": "Dedé anotou o que entrou e o que saiu. As fichas mudaram de coluna, uma de cada vez. Toque numa ficha para mudar de lado.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Avance semana a semana até a meta.",
+                "prompt": "Passe o lanche e o suco para os gastos.",
                 "hints": [
-                  "Procure dois números iguais na mesma coluna.",
-                  "Nessa semana não entra nenhuma ficha."
+                  "Uma compra de cada vez. Leia o preço de cada uma.",
+                  "Compare o saldo com o preço do caderno."
                 ],
                 "config": {
                   "mechanic": "aula_exp_financas",
                   "cena": 6,
-                  "depois": "E se Dedé pular uma semana e depois continuar?",
+                  "depois": "Com o saldo, dá para comprar um caderno de 4 fichas?",
                   "leituras": [
-                    "O livro custa 6 fichas. Já há 2 no cofrinho. Dedé guarda mais 2 por semana. Quando Dedé alcança a meta? Hoje ou Na 1ª semana ou Na 2ª semana.",
-                    "Termina antes ou Leva mais uma semana."
+                    "Chegaram 8 fichas. O lanche custou 3 e o suco, mais 2. De um lado, Saldo. Do outro, Gastos.",
+                    "Sim, sobra 1 ou Não, falta 1."
                   ],
-                  "figura": "pig",
-                  "consulta": "O livro custa 6 fichas. Já há 2 no cofrinho. Dedé guarda mais 2 por semana.",
+                  "figura": "wallet",
+                  "consulta": "Chegaram 8 fichas. O lanche custou 3 e o suco, mais 2.",
                   "painel": {
-                    "tipo": "quadro",
-                    "colunas": ["Hoje", "1ª semana", "2ª semana"],
-                    "linhas": [["Guardou", "2", "4", "6"], ["Meta", "6", "6", "6"]],
-                    "pergunta": "Quando Dedé alcança a meta?",
-                    "opcoes": ["Hoje", "Na 1ª semana", "Na 2ª semana"],
-                    "narracao": [
-                      "O livro custa 6 fichas. Já há 2 no cofrinho. Dedé guarda mais 2 por semana. Hoje. Guardou, 2. Meta, 6.",
-                      "1ª semana. Guardou, 4. Meta, 6.",
-                      "2ª semana. Guardou, 6. Meta, 6. Quando Dedé alcança a meta? Hoje ou Na 1ª semana ou Na 2ª semana."
-                    ]
+                    "tipo": "moedas",
+                    "total": 8,
+                    "lados": ["Saldo", "Gastos"]
                   },
-                  "respostas": ["Termina antes", "Leva mais uma semana"]
+                  "respostas": ["Sim, sobra 1", "Não, falta 1"]
                 },
                 "solution": {
                   "mechanic": "aula_exp_financas",
                   "cena": 6,
-                  "inicio": [2],
+                  "inicio": [5],
                   "fim": 1,
-                  "ajuste": "Procure a coluna em que o guardado fica igual à meta.",
-                  "tente": "O preço continua em seis. Um depósito ficou para depois.",
-                  "explanation": "São dois depósitos de duas fichas. Com uma pausa, Dedé chega às seis na terceira semana."
+                  "ajuste": "As duas compras contam. Junte o lanche e o suco nos gastos.",
+                  "tente": "Os gastos já foram pagos. Compare o saldo com o preço do caderno.",
+                  "explanation": "Saíram cinco das oito fichas. Restaram três e o caderno custa quatro. Falta uma."
+                }
+              }
+            },
+            {
+              "key": "desafio",
+              "title": "Agora um desafio",
+              "rever": "Dedé anotou a receita, que é o que entra, e a despesa, que é o que sai. Toque num cartão e depois no grupo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Dê o nome certo a cada coisa do passeio.",
+                "hints": [
+                  "O que entra é receita. O que sai é despesa.",
+                  "Saldo é o que fica na carteira."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 41,
+                  "depois": "Dedé já tem uma mochila boa e quer outra, com luzinha. Isso é…",
+                  "leituras": [
+                    "Receita é o que entra. Despesa é o que sai. Saldo é o que fica. Cartões. Fichas da avó, Lanche do passeio, O que ficou na carteira. Grupos. Saldo, Receita, Despesa.",
+                    "Um desejo ou Uma necessidade."
+                  ],
+                  "figura": "paper",
+                  "consulta": "Receita é o que entra. Despesa é o que sai. Saldo é o que fica.",
+                  "painel": {
+                    "tipo": "pares",
+                    "itens": ["Fichas da avó", "Lanche do passeio", "O que ficou na carteira"],
+                    "destinos": ["Saldo", "Receita", "Despesa"],
+                    "figuras": ["coin", "bread", "wallet"]
+                  },
+                  "respostas": ["Um desejo", "Uma necessidade"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 41,
+                  "inicio": [1, 2, 0],
+                  "fim": 0,
+                  "ajuste": "Pergunte de cada cartão: entrou, saiu ou ficou?",
+                  "tente": "A mochila dele ainda serve. A nova faz falta agora ou pode esperar?",
+                  "explanation": "A mochila nova é um desejo: dá para querer e esperar. Necessidade é o que faz falta agora."
                 }
               }
             }
@@ -125,8 +150,8 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "O preço com tudo junto",
-      "objective": "Comparar duas lojas pelo total, juntando a entrega ao preço, antes de escolher.",
+      "title": "O que importa nesta escolha?",
+      "objective": "Escolher entre o que protege agora e o que pode esperar, perceber a força de um anúncio e ver que a situação muda a escolha.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -139,8 +164,8 @@
     },
     {
       "key": "parte-2",
-      "title": "Quanto falta e em quanto tempo?",
-      "objective": "Ver quanto falta para uma meta e fazer um plano de guardar um pouco por semana.",
+      "title": "O que entrou e o que saiu",
+      "objective": "Fazer um orçamento simples: anotar o que entrou e o que saiu, juntar as saídas e reconhecer o que ficou como saldo.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,
@@ -154,7 +179,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Compare preços com entrega e acompanhe o prazo de uma meta.",
+      "objective": "Escolha segundo a necessidade e confira as entradas e saídas.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

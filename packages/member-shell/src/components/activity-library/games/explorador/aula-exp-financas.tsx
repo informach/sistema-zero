@@ -68,6 +68,37 @@ export function AulaExpFinancas({ play, config, marks, disabled, onPlay, onDecid
   function decidir(inicio: readonly number[]) {
     if (!travado) (onDecide ?? onPlay)({ ...play, inicio, fim: null })
   }
+  // O retorno marca só o cartão que precisa mudar; tocar em qualquer peça limpa a marca.
+  const rever = (i: number) => marks.has(`cartao-${i}`)
+  // O "Ver como" usa outros cartões, então eles aparecem sem os desenhos da cena.
+  const cartoes = exemplo ? ['Maçã', 'Lápis'] : t.tipo === 'pares' ? t.itens : []
+  const figura = (i: number) =>
+    exemplo ? ['apple', 'pencil'][i] : t.tipo === 'pares' ? t.figuras?.[i] : undefined
+  const legenda = demo
+    ? demo === 3
+      ? t.tipo === 'quadro'
+        ? 'A coluna se fechou de novo. Agora é a sua vez.'
+        : 'O exemplo voltou ao começo. Agora é a sua vez.'
+      : t.tipo === 'pares'
+        ? demo === 1
+          ? 'Exemplo: toque no cartão Maçã.'
+          : 'Depois toque no grupo Fruta. A maçã foi para lá.'
+        : t.tipo === 'moedas'
+          ? demo === 1
+            ? 'Exemplo: toque numa ficha.'
+            : `A ficha passou para ${t.lados[1]}. Outro toque a traz de volta.`
+          : demo === 1
+            ? `Exemplo: o botão ${t.colunas[1] ?? ''} abre a próxima coluna.`
+            : 'A próxima coluna apareceu.'
+    : t.tipo === 'pares'
+      ? escolha !== null
+        ? 'Toque no grupo para colocar o cartão.'
+        : 'Toque num cartão e depois no grupo dele.'
+      : t.tipo === 'moedas'
+        ? 'Toque ou arraste. Para devolver, toque de novo.'
+        : coluna < t.colunas.length - 1
+          ? 'O que será que vai aparecer?'
+          : 'Compare as duas linhas.'
   function alternativas(opcoes: readonly string[], final: boolean) {
     return (
       <div className="ex-opcoes">
@@ -75,17 +106,19 @@ export function AulaExpFinancas({ play, config, marks, disabled, onPlay, onDecid
           const marcado = (final ? play.fim : play.inicio?.[0]) === i
           const erro = marcado && marks.has('ajustar')
           return (
-            <button
-              key={op}
-              type="button"
-              aria-pressed={marcado}
-              data-erro={erro}
-              disabled={disabled}
-              onClick={() => (final ? (onDecide ?? onPlay)({ ...play, fim: i }) : decidir([i]))}
-            >
-              {marcado && (erro ? <X aria-hidden /> : feito ? <Check aria-hidden /> : null)}
-              {op}
-            </button>
+            <span className="ex-opcao" key={op}>
+              <button
+                type="button"
+                aria-pressed={marcado}
+                data-erro={erro}
+                disabled={disabled}
+                onClick={() => (final ? (onDecide ?? onPlay)({ ...play, fim: i }) : decidir([i]))}
+              >
+                {marcado && (erro ? <X aria-hidden /> : feito ? <Check aria-hidden /> : null)}
+                {op}
+              </button>
+              <ZappyOuvirButton rotulo={`Ouvir ${op}`} textos={[op]} compacto />
+            </span>
           )
         })}
       </div>
@@ -144,17 +177,20 @@ export function AulaExpFinancas({ play, config, marks, disabled, onPlay, onDecid
         <>
           {!segunda && (
             <div className="ex-cartoes">
-              {(exemplo ? ['Maçã', 'Lápis'] : t.itens).map((nome, i) => (
+              {cartoes.map((nome, i) => (
                 <button
                   key={nome}
                   type="button"
                   disabled={travado}
                   aria-pressed={selecionado === i}
+                  data-erro={rever(i)}
                   {...drag.bind(String(i), travado)}
                   onClick={drag.tap(() => selecionar(i === escolha ? null : i))}
                 >
-                  {pecas[i] !== -1 && <ArrowRight aria-hidden />}
+                  {rever(i) ? <X aria-hidden /> : pecas[i] !== -1 && <ArrowRight aria-hidden />}
+                  {figura(i) && <img src={imagem(figura(i) ?? '')} alt="" draggable={false} />}
                   {nome}
+                  {rever(i) && <span className="sr-only"> Reveja este cartão.</span>}
                 </button>
               ))}
             </div>
@@ -178,8 +214,12 @@ export function AulaExpFinancas({ play, config, marks, disabled, onPlay, onDecid
                 <b>{nome}</b>
                 <span aria-live="polite">
                   {pecas.includes(destino) ? (
-                    (exemplo ? ['Maçã', 'Lápis'] : t.itens).map((item, i) =>
-                      pecas[i] === destino ? <span key={item}>{item}</span> : null,
+                    cartoes.map((item, i) =>
+                      pecas[i] === destino ? (
+                        <span key={item} data-erro={rever(i)}>
+                          {item}
+                        </span>
+                      ) : null,
                     )
                   ) : (
                     <span className="ex-vazio">+</span>
@@ -273,34 +313,21 @@ export function AulaExpFinancas({ play, config, marks, disabled, onPlay, onDecid
         </div>
       )}
       {!segunda && (
-        <small role="status">
-          {/* O "Ver como" diz o que a cena mostra em cada passo, com os nomes da tela. */}
-          {demo
-            ? demo === 3
-              ? t.tipo === 'quadro'
-                ? 'A coluna se fechou de novo. Agora é a sua vez.'
-                : 'O exemplo voltou ao começo. Agora é a sua vez.'
-              : t.tipo === 'pares'
-                ? demo === 1
-                  ? 'Exemplo: toque no cartão Maçã.'
-                  : 'Depois toque no grupo Fruta. A maçã foi para lá.'
-                : t.tipo === 'moedas'
-                  ? demo === 1
-                    ? 'Exemplo: toque numa ficha.'
-                    : `A ficha passou para ${t.lados[1]}. Outro toque a traz de volta.`
-                  : demo === 1
-                    ? `Exemplo: o botão ${t.colunas[1] ?? ''} abre a próxima coluna.`
-                    : 'A próxima coluna apareceu.'
-            : t.tipo === 'pares'
-              ? escolha !== null
-                ? 'Toque no grupo para colocar o cartão.'
-                : 'Toque num cartão e depois no grupo dele.'
-              : t.tipo === 'moedas'
-                ? 'Toque ou arraste. Para devolver, toque de novo.'
-                : coluna < t.colunas.length - 1
-                  ? 'O que será que vai aparecer?'
-                  : 'Compare as duas linhas.'}
-        </small>
+        <div className="ex-legenda">
+          <small role="status">{legenda}</small>
+          {/* Com um cartão na mão, o Ouvir diz o nome dele antes do próximo passo. */}
+          <ZappyOuvirButton
+            rotulo={
+              escolha !== null && !demo ? 'Ouvir o cartão escolhido' : 'Ouvir o que fazer agora'
+            }
+            textos={
+              t.tipo === 'pares' && escolha !== null && !demo
+                ? [t.itens[escolha] ?? '', legenda]
+                : [legenda]
+            }
+            compacto
+          />
+        </div>
       )}
     </div>
   )

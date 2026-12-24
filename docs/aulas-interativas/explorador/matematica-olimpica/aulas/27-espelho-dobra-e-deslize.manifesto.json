@@ -1,0 +1,145 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-explorador",
+  "lessonSlug": "matematica-olimpica-explorador-27-espelho-dobra-e-deslize",
+  "title": "Espelho, dobra e deslize",
+  "blocks": [
+    {
+      "key": "video-27-ideia",
+      "plannedVideo": "Título: O outro lado do espelho\n\nFala integral e direção visual no roteiro 27-espelho-dobra-e-deslize.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-27-aplicar",
+      "plannedVideo": "Título: O papel dobrado\n\nFala integral e direção visual no roteiro 27-espelho-dobra-e-deslize.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: a mesma distância, do outro lado da linha.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "A linha rosa é o espelho. Pinte o outro lado.",
+                "hints": [
+                  "Conte quantas casas há entre o azul e a linha. Do outro lado é igual.",
+                  "No espelho, o que está perto da linha continua perto."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_ano",
+                  "quadro": {
+                    "tipo": "malha",
+                    "modo": "espelho",
+                    "colunas": 8,
+                    "linhas": 4,
+                    "modelo": [2, 3, 10, 18, 25, 26],
+                    "eixo": "v"
+                  },
+                  "depois": "Uma seta aponta para a esquerda. No espelho, para onde ela aponta?",
+                  "cartas": ["para a direita", "para a esquerda"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_ano",
+                  "resposta": 0,
+                  "porques": ["", "O espelho em pé troca esquerda e direita."],
+                  "explanation": "Isso! O espelho troca a esquerda pela direita. A linha é o eixo de simetria."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: o furo passa pelas duas camadas.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "O papel foi dobrado na linha e furado. Marque os furos do outro lado.",
+                "hints": [
+                  "Dobrar é como o espelho: conte as casas até a linha.",
+                  "Cada furo atravessou as duas camadas do papel."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_ano",
+                  "quadro": {
+                    "tipo": "malha",
+                    "modo": "dobra",
+                    "colunas": 6,
+                    "linhas": 4,
+                    "modelo": [2, 13],
+                    "eixo": "v"
+                  },
+                  "depois": "Foram 2 furos no papel dobrado. Quantos há no papel aberto?",
+                  "cartas": ["2", "3", "4"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_ano",
+                  "resposta": 2,
+                  "porques": [
+                    "O papel estava com duas camadas.",
+                    "Cada furo aparece duas vezes. Conte os dois.",
+                    ""
+                  ],
+                  "explanation": "Isso! Cada furo aparece duas vezes: 2 furos viram 4."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "O outro lado do espelho",
+      "objective": "Completar uma figura no espelho, prever os furos de um papel dobrado e deslizar uma figura.",
+      "intent": "explanation",
+      "blockKeys": ["video-27-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-27-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "O papel dobrado",
+      "objective": "Completar uma figura no espelho, prever os furos de um papel dobrado e deslizar uma figura.",
+      "intent": "explanation",
+      "blockKeys": ["video-27-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-27-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Completar uma figura no espelho, prever os furos de um papel dobrado e deslizar uma figura.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

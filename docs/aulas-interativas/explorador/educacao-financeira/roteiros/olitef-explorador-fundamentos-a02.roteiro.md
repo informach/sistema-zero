@@ -1,39 +1,57 @@
-# Escolher e anotar
+# Cédulas, moedas e troco
 
-Fonte de produção. Depois dos dois vídeos, a criança participa da seção Faça você.
+Fonte de produção. Depois dos três vídeos, a criança participa da seção Faça você.
 
-## Parte 1. O que importa nesta escolha?
+## Parte 1. Cédulas e moedas do Brasil
 
-**Objetivo:** Escolher entre o que protege agora e o que pode esperar, perceber a força de um anúncio e ver que a situação muda a escolha.
+**Objetivo:** Reconhecer as cédulas e as moedas do real pelo número e juntar moedas que valem o mesmo que uma moeda de um real.
 
 **Clipe:** `olitef-explorador-fundamentos-a02-p01`
 
-**Na tela:** No "Está chovendo na Vila", rua com chuva; Debinha com um capuz improvisado diante da vitrine. Helena entra pela esquerda, de guarda-chuva. No "uma capa de chuva do tamanho dela e uma bola nova", na vitrine, a capa e a bola lado a lado, do mesmo tamanho. No "uma placa piscando", a placa de desconto pisca uma única vez sobre a bola. No "Eu quero a bola nova!", Debinha fala, de olho na bola; a capa e a bola continuam lado a lado na vitrine. No "O que ajuda agora?", capa e bola paradas na vitrine, com o mesmo destaque. Pausa de 3 s. No "A capa!", a capa ganha um contorno na vitrine. No "Querer a bola é natural", Helena em plano médio, sorrindo. No "Mas Debinha já tem uma bola em casa", um pequeno retrato da bola no quarto de Debinha abre no canto. No "é a capa que impede a roupa de molhar", Debinha veste a capa e as gotas escorrem por ela. No "No outro dia, o sol apareceu", fusão para a mesma rua com sol: a turma, figurantes, de mochila; a capa pendurada num gancho. No "A capa ainda vem primeiro?", a rua com sol e a capa pendurada, sem destaque. Pausa de 3 s. No "Agora não!", a capa fica no gancho; Debinha sai com a turma.
+**Na tela:** No "a ficha faz de conta que é dinheiro", mesa da casa: Debinha segura uma ficha, e a avó, figurante, tem uma carteira. Helena entra pela esquerda. No "As de papel são as cédulas", as sete cédulas saem da carteira e param em fila, em desenho simplificado, com a cor e o número grande de cada uma; cada número acende quando é falado. No "As de metal são as moedas", embaixo das cédulas aparecem as moedas de 1 real e de 5, 10, 25 e 50 centavos, com o número grande. No "cem centavos juntos valem um real", a moeda de 1 real vai para o alto, com o número 100 e a palavra centavos ao lado. No "Então a moeda maior é sempre a que vale mais?", o Zappy pousa na borda da mesa, longe das moedas, e fala. No "quem diz o valor é o número escrito nela", duas moedas de tamanhos diferentes lado a lado; o contorno passa só pelos números. No "duas moedas de cinquenta centavos valem um real", duas moedas de 50 centavos de um lado e uma de 1 real do outro, com o sinal de igual no meio. No "Mostre nos dedos.", a moeda de 1 real de um lado e um espaço vazio do outro, com uma moeda de 25 centavos na borda. Pausa de 4 s. No "Quatro! Vinte e cinco, cinquenta", quatro moedas de 25 centavos entram uma por número falado, e um total corre embaixo: 25, 50, 75, 100. No "Muda a quantidade de moedas", três jeitos em fila: uma de 1 real, duas de 50 e quatro de 25 centavos, com o sinal de igual entre eles.
 
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] Está chovendo na Vila, e Debinha precisa ir a pé até a casa da avó. Na vitrine tem uma capa de chuva do tamanho dela e uma bola nova, com uma placa piscando: desconto na bola! Eu quero a bola nova! Só que as fichas de Debinha dão para uma coisa só. O que ajuda agora?
+[upbeat, welcoming voice] Nas nossas brincadeiras, a ficha faz de conta que é dinheiro. Mas qual é o dinheiro de verdade que fica na carteira da avó de Debinha? As de papel são as cédulas, e o número diz quanto cada uma vale: dois, cinco, dez, vinte, cinquenta, cem e duzentos reais.
 
-[engaging, energetic, conversational voice] A capa! Querer a bola é natural, e a placa piscando chama mesmo a atenção. Mas Debinha já tem uma bola em casa, e é a capa que impede a roupa de molhar no caminho. Por isso, hoje a capa vem primeiro, e a bola pode esperar.
+[curious] As de metal são as moedas. Tem a de um real e tem as de centavos: cinco, dez, vinte e cinco e cinquenta. O centavo é um pedacinho do real, e cem centavos juntos valem um real. Então a moeda maior é sempre a que vale mais? Calma, Zappy: quem diz o valor é o número escrito nela, e não o tamanho.
 
-[curious] No outro dia, o sol apareceu, e Debinha vai passear com a turma. A capa ainda vem primeiro? Agora não! Sem chuva, a capa é que pode esperar. O que vem primeiro muda quando a situação muda.
+[engaging, energetic, conversational voice] Olha só: duas moedas de cinquenta centavos valem um real. E quantas moedas de vinte e cinco centavos valem um real? Mostre nos dedos. Quatro! Vinte e cinco, cinquenta, setenta e cinco, cem. Muda a quantidade de moedas, e o valor é o mesmo.
 ```
 
-## Parte 2. O que entrou e o que saiu
+## Parte 2. O troco da padaria
 
-**Objetivo:** Anotar o que entrou e o que saiu, juntar as saídas e reconhecer o que ficou como saldo.
+**Objetivo:** Pagar com uma cédula maior que o preço, contar o troco a partir do preço e conferir juntando o preço com o troco.
 
 **Clipe:** `olitef-explorador-fundamentos-a02-p02`
 
-**Na tela:** No "Dedé ganhou oito fichas da avó para o passeio", Dedé à mesa com a carteira e oito fichas numa fileira. Helena entra pela esquerda. No "anotar tudo numa folha com duas colunas", vista de cima da folha: uma seta entrando no alto de uma coluna e uma seta saindo no alto da outra, sem palavras. No "o lanche custou três fichas", três fichas passam da carteira para a coluna do que saiu, uma por vez; o lanche aparece desenhado ao lado. No "depois o suco custou mais duas", mais duas fichas passam para a mesma coluna, separadas das três por um pequeno espaço; o copo de suco aparece ao lado. No "Ih, as fichas sumiram!", o Zappy pousa na beirada da folha, longe das colunas, e olha a carteira; as cinco fichas continuam à vista na coluna do que saiu. No "Quantas fichas saíram ao todo?", as três e as duas na coluna do que saiu, separadas por um pequeno espaço. Pausa de 4 s. No "Três do lanche e duas do suco: cinco!", as três acendem, depois as duas, e as cinco ficam juntas. No "têm um nome: saldo", contorno nas fichas que ficaram na carteira, sem número. No "Na volta, Dedé viu um caderno na vitrine", o caderno aparece na vitrine, sem preço à vista; Dedé olha a carteira. No "Agora é a sua vez!", as oito fichas voltam à carteira; o lanche e o suco esperam na coluna do que saiu.
+**Na tela:** No "Moedas diferentes podem valer o mesmo", ao lado de Helena, duas cédulas de 5 reais, o sinal de igual e uma cédula de 10. No "Hoje Dedé foi à padaria", balcão da padaria: Dedé, o padeiro, figurante, e o pão com a etiqueta 6 reais. Helena entra pela esquerda. No "Vou pagar com uma de dez!", Dedé fala e entrega a cédula de 10 reais ao padeiro. No "uma parte volta para ele", a cédula de 10 fica no balcão, ao lado da etiqueta 6, e uma seta tracejada volta para Dedé. No "Essa parte que volta se chama troco", a palavra troco aparece em cima da seta. No "sete, oito, nove, dez", uma fila de números de 6 a 10; a cada número falado, uma moeda de 1 real cai no lugar. No "Quantos reais ele contou?", a fila de 6 a 10 com as moedas no lugar, paradas. Pausa de 3 s. No "Quatro!", as quatro moedas acendem juntas e vão para a mão de Dedé. No "duas cédulas de dois reais ou quatro moedas de um real", dois grupos lado a lado: duas cédulas de 2 reais e quatro moedas de 1 real, com o sinal de igual. No "Seis mais quatro dá dez", o preço 6 e o troco 4 se juntam e formam a cédula de 10. No "o troco está no bolso", Dedé guarda o troco no bolso e segura o pão; a etiqueta fica na vitrine do balcão.
 
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] Para escolher o que vem primeiro, ajuda saber quanto dinheiro a gente tem. Dedé ganhou oito fichas da avó para o passeio e resolveu anotar tudo numa folha com duas colunas: de um lado o que entrou, do outro o que saiu.
+[engaging, energetic, conversational voice] Moedas diferentes podem valer o mesmo, e com as cédulas também é assim: duas de cinco reais valem uma de dez. Hoje Dedé foi à padaria. O pão custa seis reais, e na carteira dele só tem uma cédula. Vou pagar com uma de dez! Dez é mais do que o pão custa, então uma parte volta para ele.
 
-[engaging, energetic, conversational voice] No passeio, o lanche custou três fichas, e depois o suco custou mais duas. Ih, as fichas sumiram! Calma, Zappy: as fichas não somem, elas mudam de coluna, uma de cada vez. Quantas fichas saíram ao todo? Três do lanche e duas do suco: cinco!
+[curious] Essa parte que volta se chama troco. O padeiro conta a partir do preço até chegar ao dinheiro que Dedé entregou. Conte comigo, a partir do seis: sete, oito, nove, dez. Quantos reais ele contou? Quatro! O troco pode ser duas cédulas de dois reais ou quatro moedas de um real.
 
-[upbeat, encouraging voice] E as fichas que ficaram na carteira têm um nome: saldo. Na volta, Dedé viu um caderno na vitrine. Antes de comprar, ele olha o saldo. Agora é a sua vez! Passe o lanche e o suco para os gastos e veja o que sobrou.
+[upbeat, encouraging voice] Para conferir, junte o preço com o troco. Seis mais quatro dá dez, o mesmo que Dedé entregou. Deu certo: o pão está pago, e o troco está no bolso.
+```
+
+## Parte 3. O preço na etiqueta
+
+**Objetivo:** Ler um preço escrito com R$ e vírgula, separando os reais dos centavos.
+
+**Clipe:** `olitef-explorador-fundamentos-a02-p03`
+
+**Na tela:** No "Na padaria, Dedé leu os preços nas etiquetas", vitrine da padaria com três etiquetas viradas: a do pão, a do suco e a da bala. Dedé olha de perto; Helena entra pela esquerda. No "um R, um cifrão e o número seis", a etiqueta do pão vira e se escreve aos poucos, uma peça por palavra falada: R, cifrão e 6. No "querem dizer reais", o R e o cifrão ganham contorno, com a palavra reais embaixo. No "Na etiqueta do suco", a etiqueta do suco vira: R$ 2,50. No "O que fica antes da vírgula são os reais", o 2 desce para um lugar com moedas de 1 real, e o 50 desce para um lugar com uma moeda de 50 centavos; a vírgula fica no meio. No "Quanto custa o suco? Diga em voz alta.", a etiqueta R$ 2,50 parada, com as duas partes acesas. Pausa de 4 s. No "Dois reais e cinquenta centavos!", as duas moedas de 1 real e a de 50 centavos acendem, uma por vez. No "Nela está escrito zero vírgula cinquenta", a etiqueta da bala vira: R$ 0,50, com uma moeda de 50 centavos ao lado. No "Agora é a sua vez!", as três etiquetas voltam a ficar viradas; ao lado, moedas soltas e o lugar do troco vazio.
+
+**Fala para ElevenLabs:**
+
+```text
+[upbeat, welcoming voice] Na padaria, Dedé leu os preços nas etiquetas. Na do pão estava escrito assim: um R, um cifrão e o número seis. O cifrão é aquele S com um risquinho. Juntos, o R e o cifrão querem dizer reais. Então leia comigo: seis reais.
+
+[curious] Na etiqueta do suco tem o R, o cifrão, um dois, uma vírgula e um cinquenta. O que fica antes da vírgula são os reais, e o que fica depois são os centavos. Quanto custa o suco? Diga em voz alta. Dois reais e cinquenta centavos!
+
+[engaging, energetic, conversational voice] E a bala? Nela está escrito zero vírgula cinquenta. Zero reais, então são só os centavos: cinquenta centavos, a metade de um real. Agora é a sua vez! Troque moedas que valem o mesmo, monte o troco do pão e leia as etiquetas.
 ```

@@ -1,0 +1,165 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-explorador",
+  "lessonSlug": "matematica-olimpica-explorador-31-pesquisa-da-turma",
+  "title": "A pesquisa da turma",
+  "blocks": [
+    {
+      "key": "video-31-ideia",
+      "plannedVideo": "Título: Da pergunta ao gráfico\n\nFala integral e direção visual no roteiro 31-pesquisa-da-turma.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-31-aplicar",
+      "plannedVideo": "Título: O gráfico responde perguntas\n\nFala integral e direção visual no roteiro 31-pesquisa-da-turma.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: conte cada resposta uma vez só.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Conte as respostas da turma e monte o gráfico.",
+                "hints": [
+                  "Toque numa resposta para marcar que já contou.",
+                  "Olhe a coluna da maçã e a da uva. Quanto uma passa da outra?"
+                ],
+                "config": {
+                  "mechanic": "aula_exp_ano",
+                  "quadro": {
+                    "tipo": "pesquisa",
+                    "categorias": [
+                      {
+                        "figura": "maca"
+                      },
+                      {
+                        "figura": "banana"
+                      },
+                      {
+                        "figura": "uva"
+                      }
+                    ],
+                    "respostas": [0, 0, 0, 1, 2, 0, 0, 1, 2, 0, 0, 1, 1]
+                  },
+                  "depois": "Quantas crianças escolheram maçã a mais que uva?",
+                  "cartas": ["5", "7", "9"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_ano",
+                  "resposta": 0,
+                  "porques": [
+                    "",
+                    "Sete é o total da maçã. A pergunta é quantas a mais.",
+                    "Você juntou as duas colunas."
+                  ],
+                  "explanation": "Isso! 7 menos 2 dá 5: são 5 crianças a mais."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: a linha diz o jeito de ir, e a coluna diz a turma.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Quantas crianças da manhã vêm a pé? Toque no número da tabela.",
+                "hints": [
+                  "Ache a linha “a pé” e a coluna “manhã”.",
+                  "Siga com o dedo até a linha e a coluna se encontrarem."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_ano",
+                  "quadro": {
+                    "tipo": "tabela",
+                    "linhas": [
+                      {
+                        "texto": "a pé"
+                      },
+                      {
+                        "texto": "de ônibus"
+                      },
+                      {
+                        "texto": "de bicicleta"
+                      }
+                    ],
+                    "colunas": ["manhã", "tarde"],
+                    "valores": [[7, 4], [5, 6], [2, 3]]
+                  },
+                  "depois": "E ao todo, quantas crianças vêm a pé?",
+                  "cartas": ["7", "11", "14"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_ano",
+                  "certo": [0, 0],
+                  "resposta": 1,
+                  "porques": [
+                    "Essas são só as da manhã. Junte as da tarde.",
+                    "",
+                    "Você juntou a coluna da manhã. Siga a linha “a pé”."
+                  ],
+                  "explanation": "Isso! 7 da manhã mais 4 da tarde: 11 crianças vêm a pé."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Da pergunta ao gráfico",
+      "objective": "Fazer uma pesquisa, contar cada resposta uma vez, montar o gráfico e comparar as colunas.",
+      "intent": "explanation",
+      "blockKeys": ["video-31-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-31-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "O gráfico responde perguntas",
+      "objective": "Fazer uma pesquisa, contar cada resposta uma vez, montar o gráfico e comparar as colunas.",
+      "intent": "explanation",
+      "blockKeys": ["video-31-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-31-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Fazer uma pesquisa, contar cada resposta uma vez, montar o gráfico e comparar as colunas.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

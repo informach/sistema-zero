@@ -31,8 +31,8 @@
             "idea": -1
           }
         ],
-        "explanation": "Hoje os dois querem o que o outro tem. A troca direta também funciona.",
-        "hint": "Veja se as duas propostas receberam um sinal verde."
+        "explanation": "50 centavos com 50 centavos formam 1 real. O valor é igual, com mais moedas na mão de Lia.",
+        "hint": "Junte 50 centavos com 50 centavos."
       },
       {
         "mechanic": "vila",
@@ -357,16 +357,16 @@
         "accepted": [
           {
             "mechanic": "vila",
-            "a": 6,
-            "b": 0,
+            "a": 1,
+            "b": 1,
             "c": 0,
             "links": [-1, -1],
-            "answer": 0,
+            "answer": 2,
             "idea": -1
           }
         ],
-        "explanation": "Seis com seis formam doze.",
-        "hint": "Compare os dois potes antes de conferir."
+        "explanation": "Vinte fichas em dez grupos iguais dão duas em cada um. Então 10% de 20 é 2.",
+        "hint": "Reparta 20 fichas em dez grupos iguais. Conte um grupo."
       },
       {
         "mechanic": "vila",
@@ -889,8 +889,8 @@
             "idea": -1
           }
         ],
-        "explanation": "As duas placas conferem! Regra. Como calcular o ganho. Indicador. Número que pode variar.",
-        "hint": "Como calcular o ganho. Número que pode variar."
+        "explanation": "As duas placas conferem! Pós-fixada. Segue um número, como o CDI. Híbrida. Junta taxa fixa e um número.",
+        "hint": "Segue um número, como o CDI. Junta taxa fixa e um número."
       },
       {
         "mechanic": "vila",
@@ -1267,8 +1267,8 @@
             "idea": -1
           }
         ],
-        "explanation": "As duas placas conferem! Índice. Referência que mede um conjunto. ETF. Fundo que busca seguir um índice.",
-        "hint": "Referência que mede um conjunto. Fundo que busca seguir um índice."
+        "explanation": "As duas placas conferem! B3. A bolsa de valores do Brasil. Ibovespa. O placar de um grupo de ações.",
+        "hint": "A bolsa de valores do Brasil. O placar de um grupo de ações."
       },
       {
         "mechanic": "vila",
@@ -1840,7 +1840,7 @@
             "why": 0
           }
         ],
-        "explanation": "O FGCoop tem regras e limites para créditos elegíveis em cooperativas.",
+        "explanation": "O FGCoop cuida das cooperativas de crédito. Ele tem regra e tem limite.",
         "hint": "Identifique primeiro a instituição."
       }
     ]

@@ -128,6 +128,7 @@ function SubjectToDoList({ subjectKey }: { subjectKey: string }) {
           {catalog.page?.items.map((suggestion) => (
             <li key={suggestion.suggestionId}>
               <Link
+                prefetch={false}
                 href={suggestionHref(suggestion)}
                 className="kids-carta flex min-h-11 flex-col gap-1 p-4"
               >

@@ -1,0 +1,247 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-explorador",
+  "lessonSlug": "matematica-olimpica-explorador-23-repartir-metade-e-dobro",
+  "title": "Repartir, metade, dobro e triplo",
+  "blocks": [
+    {
+      "key": "video-23-ideia",
+      "plannedVideo": "Título: O mesmo tanto para cada um\n\nFala integral e direção visual no roteiro 23-repartir-metade-e-dobro.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-23-aplicar",
+      "plannedVideo": "Título: Metade, dobro e triplo\n\nFala integral e direção visual no roteiro 23-repartir-metade-e-dobro.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: repartir é dar o mesmo tanto para cada um.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Reparta 12 maçãs em 3 pratos iguais.",
+                "hints": [
+                  "Dê uma maçã para cada prato, até acabar.",
+                  "Olhe quantas maçãs há num prato só."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_ano",
+                  "quadro": {
+                    "tipo": "partes",
+                    "figura": "maca",
+                    "total": 12,
+                    "partes": 3
+                  },
+                  "depois": "Quanto é a terça parte de 12?",
+                  "cartas": ["3", "4", "9"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_ano",
+                  "resposta": 1,
+                  "porques": [
+                    "Três são os pratos. Conte as maçãs de um prato.",
+                    "",
+                    "Esse é 12 menos 3. Aqui você repartiu."
+                  ],
+                  "explanation": "Isso! 12 dividido por 3 dá 4. Quatro é a terça parte de 12."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: a metade reparte em dois, e o dobro junta dois iguais.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Reparta 14 estrelas em 2 partes iguais.",
+                "hints": [
+                  "Dê uma para cada parte, até acabar.",
+                  "O dobro é duas vezes o mesmo tanto."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_ano",
+                  "quadro": {
+                    "tipo": "partes",
+                    "figura": "estrela",
+                    "total": 14,
+                    "partes": 2
+                  },
+                  "depois": "A metade de 14 é 7. E o dobro de 14?",
+                  "cartas": ["7", "16", "28"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_ano",
+                  "resposta": 2,
+                  "porques": [
+                    "Sete é a metade. O dobro é maior que 14.",
+                    "Esse é 14 mais 2. O dobro é 14 mais 14.",
+                    ""
+                  ],
+                  "explanation": "Isso! A metade de 14 é 7. O dobro de 14 é 14 mais 14: 28."
+                }
+              }
+            },
+            {
+              "key": "desafio",
+              "title": "Agora um desafio",
+              "rever": "No vídeo: o que sobra se chama resto.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte o triplo de 4: são 3 grupos com 4 maçãs.",
+                "hints": [
+                  "O triplo junta três grupos iguais.",
+                  "Com 14 maçãs, ponha 4 em cada prato. Quantas ficam de fora?"
+                ],
+                "config": {
+                  "mechanic": "aula_exp_ano",
+                  "quadro": {
+                    "tipo": "grupos",
+                    "figura": "maca",
+                    "grupos": 3,
+                    "cada": 4,
+                    "mexe": "ambos"
+                  },
+                  "depois": "O triplo de 4 é 12. E 14 maçãs em 3 pratos iguais? Qual é o resto?",
+                  "cartas": ["0", "2", "4"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_ano",
+                  "resposta": 1,
+                  "porques": [
+                    "14 tem 2 a mais que 12. Essas ficam de fora.",
+                    "",
+                    "4 é quanto fica em cada prato."
+                  ],
+                  "explanation": "Isso! 3 pratos com 4 usam 12 maçãs. De 14, sobram 2: o resto é 2."
+                }
+              }
+            },
+            {
+              "key": "crie-o-seu",
+              "title": "Agora crie o seu",
+              "rever": "No vídeo: você também pode inventar um problema para a conta.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Invente um problema para a conta 20 dividido por 4.",
+                "hints": [
+                  "Primeiro, o total que vai ser repartido.",
+                  "Pergunte quanto cada um ganha."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_ano",
+                  "quadro": {
+                    "tipo": "problema",
+                    "partes": [
+                      {
+                        "opcoes": ["A Debinha", "O Dedé", "A Lia"]
+                      },
+                      {
+                        "texto": "repartiu"
+                      },
+                      {
+                        "opcoes": ["4", "20"]
+                      },
+                      {
+                        "opcoes": ["figurinhas", "bolinhas", "conchas"]
+                      },
+                      {
+                        "texto": "igualmente entre"
+                      },
+                      {
+                        "opcoes": ["4 amigos", "20 amigos"]
+                      },
+                      {
+                        "texto": "."
+                      },
+                      {
+                        "opcoes": ["Quantas cada um ganhou?", "Quantas são ao todo?"]
+                      }
+                    ]
+                  },
+                  "depois": "Qual é a resposta do seu problema?",
+                  "cartas": ["16", "24", "5"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_ano",
+                  "porItem": [
+                    "",
+                    "O primeiro número da conta é o total que vai ser repartido.",
+                    "",
+                    "O segundo número diz em quantas partes iguais repartir.",
+                    "O total você já contou. Pergunte quanto cada um ganhou."
+                  ],
+                  "aceita": [[0, 1, 2], [1], [0, 1, 2], [0], [0]],
+                  "resposta": 2,
+                  "porques": [
+                    "Tirou 4 de 20. Aqui a conta é repartir em 4 partes iguais.",
+                    "Juntou 20 e 4. Aqui a conta é repartir.",
+                    ""
+                  ],
+                  "explanation": "Isso! O problema é seu: 20 repartidos por 4 dão 5 para cada um."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "O mesmo tanto para cada um",
+      "objective": "Repartir em partes iguais e ligar a divisão à metade, à terça parte, ao dobro e ao triplo.",
+      "intent": "explanation",
+      "blockKeys": ["video-23-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-23-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Metade, dobro e triplo",
+      "objective": "Repartir em partes iguais e ligar a divisão à metade, à terça parte, ao dobro e ao triplo.",
+      "intent": "explanation",
+      "blockKeys": ["video-23-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-23-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Repartir em partes iguais e ligar a divisão à metade, à terça parte, ao dobro e ao triplo.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

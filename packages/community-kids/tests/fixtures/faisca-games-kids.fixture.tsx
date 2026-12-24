@@ -539,13 +539,35 @@ test('a biblioteca do Avançado vira o mapa lilás, com as 13 paradas e a fala d
   ).toBeTruthy()
 })
 
-test('a biblioteca do Explorador vira o mapa da expedição: 18 paradas, 5 acampamentos e o Dedé', async () => {
+/** Uma página do acervo, de 20 em 20, como o servidor manda. */
+function paginaDoAcervo<T extends { activityId: string }>(url: string, items: readonly T[]) {
+  const depois = new URL(url, 'http://kids.test').searchParams.get('after')
+  const inicio = depois ? items.findIndex((i) => i.activityId === JSON.parse(depois).id) + 1 : 0
+  const pagina = items.slice(inicio, inicio + 20)
+  const ultimo = pagina.at(-1)
+  const hasMore = inicio + 20 < items.length
+  return {
+    items: pagina,
+    hasMore,
+    nextCursor:
+      hasMore && ultimo
+        ? {
+            kind: 'activities',
+            libraryId: '9d000000-0000-4000-8000-000000000001',
+            createdAt: '2026-12-15T00:00:00.000000Z',
+            id: ultimo.activityId,
+          }
+        : null,
+  }
+}
+
+test('a biblioteca do Explorador vira o mapa da expedição: 32 paradas, 8 acampamentos e o Dedé', async () => {
   // O mesmo nível (Básico) da Faísca: a trilha vem do perfil, reconhecida pelos títulos.
   const items = [...EXPLORADOR_BASICO_STOPS].reverse().map((stop) => item(stop.number, stop.title))
   network((url) =>
     url === '/api/bibliotecas'
       ? Response.json(casa([]))
-      : Response.json({ items, hasMore: false, nextCursor: null }),
+      : Response.json(paginaDoAcervo(url, items)),
   )
   const { container } = render(<LibraryActivities subjectKey="child" libraryId={EXPLORADOR} />)
   await screen.findByRole('list', { name: 'Paradas da trilha' })
@@ -557,8 +579,17 @@ test('a biblioteca do Explorador vira o mapa da expedição: 18 paradas, 5 acamp
   expect(paradas()).toHaveLength(EXPLORADOR_BASICO_STOPS.length)
   const [primeira] = EXPLORADOR_BASICO_STOPS
   expect(paradas()[0]).toBe(`Parada 1: ${primeira?.title}, a próxima, 0 de 3 estrelas`)
-  // Cada acampamento com a sua cor (azul, verde, roxo, laranja e vinho).
-  const cores = ['#1b5cf3', '#0b7a54', '#6d3bf5', '#c2410c', '#a3195b']
+  // Cada acampamento com a sua cor.
+  const cores = [
+    '#1b5cf3',
+    '#0b7a54',
+    '#6d3bf5',
+    '#c2410c',
+    '#a3195b',
+    '#0b6b84',
+    '#855700',
+    '#b4232c',
+  ]
   for (const stop of EXPLORADOR_BASICO_STOPS) {
     const link = screen.getByRole('link', { name: new RegExp(`^Parada ${stop.number}:`) })
     expect(link.getAttribute('style')).toContain(cores[stop.island - 1] ?? 'sem cor')

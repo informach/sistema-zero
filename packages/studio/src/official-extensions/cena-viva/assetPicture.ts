@@ -1,4 +1,5 @@
 import { characterPlacement } from '@sistemazero/core/cena-art'
+import { expressions } from '@sistemazero/core/character-face'
 import { drawingPictureReady } from '../../blockly/fields/actorPictures'
 import type { ProjectAsset } from '../../core/projectAssets'
 import { miniaturasDosModelos } from '../../three/modelThumbnails'
@@ -91,20 +92,42 @@ function singlePose(body: string, pose: number, card = false) {
   return poseSvg(`<g transform="${turn}${transform}">${back}${body}</g>`)
 }
 
-export function drawingPoseCount({ width, height, sprite }: Drawing) {
-  if (!width || !height || !sprite?.frameW || !sprite.frameH) return 1
-  const cells = Math.floor(width / sprite.frameW) * Math.floor(height / sprite.frameH)
-  const used = sprite.animations.reduce((end, animation) => Math.max(end, animation.to + 1), 0)
-  return Math.max(1, Math.min(4, cells, used || cells))
+/** Só o primeiro grupo de quadros contém poses. Os outros repetem as poses com outro rosto. */
+function poseLayout({ width, height, sprite }: Drawing) {
+  if (!width || !height || !sprite?.frameW || !sprite.frameH) return
+  const { frameW: w, frameH: h, faceRows } = sprite
+  const cols = Math.floor(width / w)
+  const rows = Math.floor(height / h)
+  const faces = faceRows && faceRows * expressions.length === rows ? faceRows : null
+  return { width, height, w, h, cols, cells: cols * (faces ?? rows), faces }
 }
 
-function poseFrame({ width, height, sprite }: Drawing, pose: number) {
-  if (!width || !height || !sprite?.frameW || !sprite.frameH) return
-  const { frameW: w, frameH: h } = sprite
-  const cols = Math.floor(width / w)
-  if (cols * Math.floor(height / h) < Math.max(2, pose)) return
-  const index = pose - 1
-  return { x: (index % cols) * w, y: Math.floor(index / cols) * h, w, h, width, height }
+export function drawingPoseCount(asset: Drawing) {
+  const layout = poseLayout(asset)
+  if (!layout || !asset.sprite) return 1
+  const used = asset.sprite.animations.reduce(
+    (end, animation) => Math.max(end, animation.to + 1),
+    0,
+  )
+  return Math.max(1, Math.min(4, layout.cells, used || layout.cells))
+}
+
+function poseFrame(asset: Drawing, pose: number) {
+  const layout = poseLayout(asset)
+  if (!layout) return
+  const { width, height, w, h, cols, cells, faces } = layout
+  // Mesmo uma pose única precisa de recorte para não exibir as cinco expressões empilhadas.
+  if (cells < Math.max(2, pose) && !(faces && cells === 1)) return
+  const index = cells === 1 ? 0 : pose - 1
+  return {
+    x: (index % cols) * w,
+    y: Math.floor(index / cols) * h,
+    w,
+    h,
+    width,
+    height,
+    single: cells === 1,
+  }
 }
 
 /** Uma leitura por imagem. Uma folha com mais poses preserva a posição
@@ -220,5 +243,6 @@ export function cenaActorPoseArt(
   }
   if (asset.kind !== 'image' || !asset.dataUrl) return null
   const frame = poseFrame(asset, pose)
-  return singlePose(actorPicture(asset.dataUrl, frame), frame ? 1 : pose, !frame)
+  const single = !frame || frame.single
+  return singlePose(actorPicture(asset.dataUrl, frame), single ? pose : 1, single)
 }

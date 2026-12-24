@@ -3,9 +3,18 @@ import { LessonGalleryDelivery } from '@sistemazero/member-shell/components/less
 import { LessonPlayerProvider } from '@sistemazero/member-shell/components/lesson-player-context'
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 
+import {
+  desinstalarMicrofone,
+  falar,
+  instalarMicrofone,
+  microfone,
+  parar,
+} from './helpers/fake-microphone'
+
 const original = globalThis.fetch
 afterEach(() => {
   cleanup()
+  desinstalarMicrofone()
   globalThis.fetch = original
 })
 
@@ -34,12 +43,15 @@ test('selecting Pinta drawings stays pending; failed confirmation preserves sele
     },
     { preconnect: original.preconnect },
   )
+  const transport = globalThis.fetch
+  instalarMicrofone((url, init) => transport(url, init))
   render(
     <LessonPlayerProvider
       value={{
         lessonId: 'lesson',
         courseSlug: 'course',
         viewerId: 'child',
+        voiceInput: true,
         viewerWatermark: null,
         initialPositionSeconds: null,
         refreshAfterLearning: () => {
@@ -65,6 +77,10 @@ test('selecting Pinta drawings stays pending; failed confirmation preserves sele
   expect(screen.queryByText('Paletas')).toBeNull()
   fireEvent.click(screen.getByLabelText('Meu Dino'))
   fireEvent.click(screen.getByLabelText('Meu cacto'))
+  await falar(2)
+  await parar()
+  expect(microfone.envios[0]?.headers.get('x-sz-voice-team-message')).toBe('1')
+  expect(screen.getByDisplayValue('meu personagem não pula')).toBeDefined()
   expect(submissions).toHaveLength(0)
   expect(refreshed).toBe(0)
   fireEvent.click(screen.getByRole('button', { name: 'Enviar (2)' }))

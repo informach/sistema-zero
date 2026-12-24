@@ -1,0 +1,143 @@
+{
+  "environment": "staging",
+  "checkedAt": "2026-12-24T12:32:26.708Z",
+  "state": "published-for-staging-homologation",
+  "courseStatus": "published",
+  "courseId": "adda2ed3-3d4c-4fd5-bb5e-782b405526a2",
+  "courseSlug": "o-caminho-da-estrela",
+  "courseUrl": "https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/adda2ed3-3d4c-4fd5-bb5e-782b405526a2",
+  "studentUrl": "https://community-kids-staging.up.railway.app/cursos/o-caminho-da-estrela",
+  "audience": "kids",
+  "learner": "child",
+  "profile": "faisca",
+  "trackId": "5c7f21c2-63d0-46a1-a845-dd48f651db5a",
+  "trackStatus": "published",
+  "trackUrl": "https://admin-staging-f8fe.up.railway.app/admin/faixas/trilhas/5c7f21c2-63d0-46a1-a845-dd48f651db5a",
+  "modules": [
+    {
+      "id": "6e600212-e1c5-4b25-888b-075484cffa68",
+      "title": "O caminho da estrela",
+      "lessons": 2
+    }
+  ],
+  "sequentialLock": true,
+  "studioUnlockBlocks": [
+    "sz_cv_andar",
+    "sz_cv_cara",
+    "sz_cv_som",
+    "sz_frame_cv_comecar",
+    "sz_frame_cv_encostar"
+  ],
+  "cover": "../capas/o-caminho-da-estrela/capa-do-curso.jpg",
+  "coverSha256": "5531cbe711b1672aee4033313dc3277c57cf1333ea6cd796dcbe27cc0bc4acd2",
+  "materials": {
+    "attachments": []
+  },
+  "lessons": [
+    {
+      "id": "61a7bbbb-ac35-4318-97d6-cbec18a80804",
+      "slug": "aula-1",
+      "title": "O caminho do gato",
+      "manifest": "aula-1.manifesto.json",
+      "manifestSha256": "f5dbb79add2b3909758b9c6525120eb0e2c28f5cc9d734e023f5a012d304fc2e",
+      "published": true,
+      "publishedRevision": "2123030dbe59e905ae72cdf2e59cf12d32b4a8ee18ca149778ec1f4ac379b9e1",
+      "sections": 3,
+      "plannedVideos": 3,
+      "readyVideos": 3,
+      "attachments": [],
+      "videos": [
+        {
+          "part": 1,
+          "title": "Um passo de cada vez",
+          "file": "A1-P1.mp4",
+          "sha256": "607fc9e041e367fa03966da884e67726ae30af088aea19b7ed3e1934da6cd3ed",
+          "vimeoId": "1257802640",
+          "durationSeconds": 42,
+          "cover": "../capas/o-caminho-da-estrela/aula-01-parte-01.png",
+          "coverSha256": "2fc05ef725c7d73437b7435b56675f0fd395d88dc263e06aef48b3007a754b65"
+        },
+        {
+          "part": 2,
+          "title": "Duas casas para a direita",
+          "file": "A1-P2.mp4",
+          "sha256": "0e17cf12e39b4e82ec84dbac3d24101bb73d1e480f1c2cba5c3c4bdb2e0d771e",
+          "vimeoId": "1257802639",
+          "durationSeconds": 65,
+          "cover": "../capas/o-caminho-da-estrela/aula-01-parte-02.png",
+          "coverSha256": "745ec63060e6f1d22a4259040593c9a2d7139741edf70d81050d32409bd954e2"
+        },
+        {
+          "part": 3,
+          "title": "Uma casa para cima",
+          "file": "A1-P3.mp4",
+          "sha256": "72ef775b52374f01e25be375c19b6712e33c6e4e8cfb6691be46394488243261",
+          "vimeoId": "1257802684",
+          "durationSeconds": 67,
+          "cover": "../capas/o-caminho-da-estrela/aula-01-parte-03.png",
+          "coverSha256": "634159930c94703858bf36540a9bfff04bae64611e526bd959a8150168888e1f"
+        }
+      ]
+    },
+    {
+      "id": "30c57975-bd3b-49e0-b222-505419e7bb59",
+      "slug": "aula-2",
+      "title": "A festa da chegada",
+      "manifest": "aula-2.manifesto.json",
+      "manifestSha256": "957185cec1207be50fe1677fb557b84367fbf43cd44d77c3d50700148fd6f1e2",
+      "published": true,
+      "publishedRevision": "47e6085ea442b9ccd264b4c6422e9e6dc0a12334aa82227bf5a32e1978955db6",
+      "sections": 2,
+      "plannedVideos": 2,
+      "readyVideos": 2,
+      "attachments": [],
+      "videos": [
+        {
+          "part": 1,
+          "title": "O som da estrela",
+          "file": "A2-P1.mp4",
+          "sha256": "4fdba61cc6650c3a1ad3d6e2783c946d7000d224d552bddb4b0a7fa3183f794c",
+          "vimeoId": "1257802693",
+          "durationSeconds": 65,
+          "cover": "../capas/o-caminho-da-estrela/aula-02-parte-01.png",
+          "coverSha256": "9ba072834184463c153f44c6d8cca9f65703528c30bf4fb85e385240c27293ef"
+        },
+        {
+          "part": 2,
+          "title": "O sorriso do gato",
+          "file": "A2-P2.mp4",
+          "sha256": "fccc6d5d8365d1c60ab954217b4c967cbdc7778caf5e86913ce49cc50009591b",
+          "vimeoId": "1257802737",
+          "durationSeconds": 60,
+          "cover": "../capas/o-caminho-da-estrela/aula-02-parte-02.png",
+          "coverSha256": "a2231775ceb5fa7ee8b5ed9cc832b07cbd4c3e4930465c084480acde0a40ead9"
+        }
+      ]
+    }
+  ],
+  "validation": {
+    "publishedManifests": 2,
+    "provisionalVideos": 0,
+    "customVimeoThumbnails": 5,
+    "publicImagesVerified": 6,
+    "playback": "Início de cada vídeo testado no Chrome em um player temporário incorporado no domínio de staging do Faísca.",
+    "progression": {
+      "simulatedStates": 3,
+      "checkedAccesses": 6,
+      "source": "Grade publicada em staging e regras de acesso do Members."
+    },
+    "zappy": {
+      "transcripts": 5,
+      "sourceErrors": 0,
+      "studentNotebook": false
+    },
+    "scriptMatching": "Para cada vídeo, a transcrição em português correspondeu melhor ao roteiro previsto do que a qualquer outro dos 36 roteiros da trilha.",
+    "videoFirst": {
+      "sections": 5,
+      "introBlocks": 0,
+      "interactiveUnlockFraction": 0.9,
+      "studioAvailableDuringVideo": true
+    }
+  },
+  "videoBeforeActivity": true
+}

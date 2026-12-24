@@ -14,6 +14,8 @@ import { Spinner } from './LoadingViews'
 export interface ExportDialogProps {
   open: boolean
   onClose: () => void
+  /** O id do post no Mural, quando o host o informou (MP-50: o player da cópia com Multiplayer). */
+  publicationPlayId?: string
 }
 
 function stepLabel(step: ExportStep, t: Translator): string {
@@ -29,7 +31,11 @@ function stepLabel(step: ExportStep, t: Translator): string {
   }
 }
 
-export function ExportDialog({ open, onClose }: ExportDialogProps): JSX.Element | null {
+export function ExportDialog({
+  open,
+  onClose,
+  publicationPlayId,
+}: ExportDialogProps): JSX.Element | null {
   const t = useT()
   // Lê o projeto da store POR INSTÂNCIA (hook com seletor) — não a estática.
   const project = useProjectStore((s) => s.project)
@@ -39,6 +45,9 @@ export function ExportDialog({ open, onClose }: ExportDialogProps): JSX.Element 
   const operation = useRef<AbortController | null>(null)
   const isPro = project?.kind === 'pro'
   const isPython = project?.programmingLanguage === 'python'
+  // MP-50: a cópia do Multiplayer avisa da partida online; a cópia web Python ainda não o leva.
+  const hasMultiplayer = !!project?.installedExtensions.some((item) => item.id === 'multiplayer')
+  const pythonMultiplayer = isPython && hasMultiplayer
   useEffect(() => {
     if (!open || environment?.signal?.aborted) operation.current?.abort()
     return () => {
@@ -69,6 +78,8 @@ export function ExportDialog({ open, onClose }: ExportDialogProps): JSX.Element 
       const result = await prepareWebDownload(store, pending ?? undefined, controller.signal, {
         runtimeEnvironment: environment,
         minify: isPro ? undefined : minify,
+        platformOrigin: window.location.origin,
+        ...(publicationPlayId ? { publicationPlayId } : {}),
         onProgress: (step) => setLabel(stepLabel(step, t)),
       })
       controller.signal.throwIfAborted()
@@ -105,7 +116,12 @@ export function ExportDialog({ open, onClose }: ExportDialogProps): JSX.Element 
         variant="primary"
         size="sm"
         onClick={() => void handleExport()}
-        disabled={working || !project || (isPython && !environment?.resolvePythonWebExport)}
+        disabled={
+          working ||
+          !project ||
+          pythonMultiplayer ||
+          (isPython && !environment?.resolvePythonWebExport)
+        }
       >
         {working ? (
           <span className="flex items-center gap-1.5">
@@ -147,6 +163,11 @@ export function ExportDialog({ open, onClose }: ExportDialogProps): JSX.Element 
           />
           {t('export.minify')}
         </label>
+      )}
+      {hasMultiplayer && (
+        <p className="mt-3 text-sz-fg-soft" data-sz-export-multiplayer="">
+          {t(pythonMultiplayer ? 'export.pythonMultiplayer' : 'export.multiplayerNote')}
+        </p>
       )}
       {error && (
         <p className="mt-3 text-sz-error" role="alert">

@@ -651,7 +651,7 @@ const grafico = defineExplorador(
     label: 'Aula 8 · A tabela e o gráfico',
     guide: {
       skill: 'Ler tabela e gráfico juntos e somar as frequências',
-      home: 'Contem as frutas da fruteira por tipo, façam uma tabela e um gráfico com tampinhas empilhadas. Se chegar mais uma banana, qual pilha muda?',
+      home: 'Joguem de novo uma rodada e, antes de conferir, digam qual barra vai mudar e por quê.',
     },
     configIssue(config) {
       const cartao = semCartao(config)
@@ -866,7 +866,7 @@ const balanca = defineExplorador(
     label: 'Aula 9 · A balança',
     guide: {
       skill: 'Tirar o mesmo dos dois lados de uma igualdade',
-      home: 'Com objetos iguais nas duas mãos: tirem um de cada lado e vejam que continua igual. Dois pacotes iguais e 4 tampinhas pesam como 12 tampinhas: quanto vale cada pacote?',
+      home: 'Joguem de novo uma rodada e, antes de cada toque, digam o que vai sair dos dois lados. A balança continua igual?',
     },
     configIssue(config) {
       const cartao = semCartao(config)

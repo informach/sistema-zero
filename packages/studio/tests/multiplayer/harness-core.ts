@@ -87,7 +87,7 @@ export interface AdapterEvidence {
 export const PENDING_VERIFICATIONS: readonly string[] = [
   'Servidor real, filas e deduplicação durável (MP-18).',
   'Ponte do Estúdio, SDK mp/sz e prévias reais (MP-21/22): o runtime não executa mp.*.',
-  'Alvos Pro, export web e Python nativo (MP-44/50).',
+  'Python nativo (MP-49). Pro e export web têm alvos próprios (MP-44 e MP-50).',
   'Homologação online e adapter-support.json assinado: não gerados por resultados locais.',
 ]
 
@@ -98,7 +98,7 @@ export const PENDING_VERIFICATIONS: readonly string[] = [
 export const PRO_PENDING_VERIFICATIONS: readonly string[] = [
   'Servidor real, filas e deduplicação durável (MP-18).',
   'Prévia, laboratório e sala online do Pro no navegador: a troca das cópias pela porta nativa e pelo SDK no host (MP-50).',
-  'Export web e Python nativo (MP-49/50).',
+  'Python nativo (MP-49). O export web tem alvo próprio (MP-50).',
   'Homologação online e adapter-support.json assinado: não gerados por resultados locais.',
 ]
 
@@ -946,7 +946,9 @@ export async function runAdapterVerification(
       'registro',
       request.target === 'browser' || request.target === 'pro'
         ? `O ambiente foi preparado para ${prepared}, não para ${request.target}; nada foi verificado.`
-        : `O alvo ${request.target} ainda não tem harness (MP-49/50); nada foi verificado.`,
+        : request.target === 'web-export'
+          ? 'O alvo web-export roda em verifyWebExport (MP-50), sem cenários; nada foi verificado.'
+          : `O alvo ${request.target} ainda não tem harness (MP-49); nada foi verificado.`,
     )
     return evidence(request, ledger, stateHashes)
   }
@@ -1000,6 +1002,7 @@ export async function runAdapterVerification(
         name !== 'deterministic-replay' &&
         !(name === 'immutable-world-reset' && request.engineId !== 'world-3d') &&
         !(request.target !== 'pro' && PRO_TARGET_CHECKS.some((check) => check === name)) &&
+        !name.startsWith('export-') &&
         !seen.has(name),
     )
     ledger.expect(

@@ -3275,6 +3275,9 @@ a alocação por perfil ou a retirada de conteúdo. Antes da promoção, conferi
 
 O pacote familiar emite um grant `{kind:'digital_catalog', audience:'family'}`
 (`family-benefit-grants.ts`, ações de aprendizagem) em vez de um grant por curso ou biblioteca.
+- Desde 24/12/2026, o fim da oferta encerra também a retomada de tentativas de biblioteca
+  pelo catálogo digital. O recibo permanece, sem criar mais 30 ou 90 dias de acesso à atividade.
+  A regra das criações próprias e de outras fontes independentes continua separada.
 - `licenseCoverage` (decisão), a continuidade 30/90 (`work-continuity.ts`, que aceita o kind) e a
   cobertura comercial (`family-commerce-coverage.repository.ts`) casam pela regra do Core
   `grantResourceCovers`; os filtros SQL (`access-rights.repository.ts` e
@@ -8018,6 +8021,15 @@ que não passou pela borda → 403). Rotas em `interfaces/http/routes/admin.rout
   `members-admin-user-purge` (DELETE, `roles:['superadmin']`). O painel chama ANTES de apagar a
   identidade no auth. O worker consome por `POST /members/internal/creation-cleanups/{claim,
   :id/complete,:id/fail}` via gateway HMAC; claim usa lease + `FOR UPDATE SKIP LOCKED`.
+- **Multiplayer na exclusão (MP-55, 24/12/2026):** as três exclusões chamam o serviço de salas
+  (`MultiplayerSubjectPurge`, `infrastructure/gateways/multiplayer-subject-purge-http.gateway.ts`,
+  contrato `@sistemazero/core/multiplayer/subject-purge`) com o MESMO endereço e token do aviso
+  imediato (`MULTIPLAYER_REVOCATION_URL`/`_TOKEN`; sem URL = ambiente sem Multiplayer, nada é
+  chamado). A purga legada chama ANTES dos DELETEs (conta + perfis; falhou → 503
+  `MULTIPLAYER_PURGE_UNAVAILABLE`, nada apagado aqui); a `finalize` repete. Os pares V2 (adulto:
+  só a conta, as crianças NÃO entram) e da criança (só o perfil) chamam DEPOIS da purga daqui
+  (fora da janela de 2 s do propósito): falhou, o recibo não sai e o Auth repete o par (a purga
+  daqui devolve o recibo gravado). Teste: `tests/unit/multiplayer-subject-purge.test.ts`.
 
 **Autoria de conteúdo** (`interfaces/http/routes/content.routes.ts`, prefixo `/members/admin`,
 coexiste com `admin.routes`). Porta de escrita SEPARADA (`ContentAdminRepository` +

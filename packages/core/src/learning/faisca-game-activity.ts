@@ -38,7 +38,7 @@ export interface PublicFaiscaGameActivity {
   momentos: PublicFaiscaGameMomento[]
 }
 
-export const FAISCA_GAME_MOMENTOS_MAX = 3
+export const FAISCA_GAME_MOMENTOS_MAX = 4
 const KEY = /^[a-z][a-z0-9-]{0,39}$/
 
 /** A resposta da aula: o momento conferido agora e o estado (JSON) de cada momento. */

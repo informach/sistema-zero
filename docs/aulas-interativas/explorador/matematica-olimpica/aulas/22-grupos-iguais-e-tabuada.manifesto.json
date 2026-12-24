@@ -1,0 +1,210 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-explorador",
+  "lessonSlug": "matematica-olimpica-explorador-22-grupos-iguais-e-tabuada",
+  "title": "Vezes e a tabuada",
+  "blocks": [
+    {
+      "key": "video-22-ideia",
+      "plannedVideo": "Título: Vezes conta grupos iguais\n\nFala integral e direção visual no roteiro 22-grupos-iguais-e-tabuada.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-22-aplicar",
+      "plannedVideo": "Título: Trocar a ordem não muda o total\n\nFala integral e direção visual no roteiro 22-grupos-iguais-e-tabuada.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: vezes conta grupos iguais.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte 4 grupos com 5 lápis em cada um.",
+                "hints": [
+                  "Cada fileira é um grupo. Ponha 4 fileiras.",
+                  "Conte de 5 em 5, uma vez por fileira."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_ano",
+                  "quadro": {
+                    "tipo": "grupos",
+                    "figura": "lapis",
+                    "grupos": 4,
+                    "cada": 5,
+                    "mexe": "ambos"
+                  },
+                  "depois": "Quanto é 4 vezes 5?",
+                  "cartas": ["9", "20", "25"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_ano",
+                  "resposta": 1,
+                  "porques": [
+                    "Você somou 4 mais 5. São 4 grupos de 5.",
+                    "",
+                    "Esse é 5 vezes 5. Aqui são 4 grupos."
+                  ],
+                  "explanation": "Isso! 5, 10, 15, 20. Quatro vezes 5 são 20."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: trocar a ordem não muda o total.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte 4 grupos com 3 estrelas em cada um.",
+                "hints": [
+                  "Conte de 3 em 3, uma vez por fileira.",
+                  "Vire as fileiras de lado: a quantidade de estrelas mudou?"
+                ],
+                "config": {
+                  "mechanic": "aula_exp_ano",
+                  "quadro": {
+                    "tipo": "grupos",
+                    "figura": "estrela",
+                    "grupos": 4,
+                    "cada": 3,
+                    "mexe": "ambos"
+                  },
+                  "depois": "Quatro vezes 3 são 12. E 3 vezes 4?",
+                  "cartas": ["7", "12", "16"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_ano",
+                  "resposta": 1,
+                  "porques": [
+                    "Esse é 3 mais 4. São 3 grupos de 4.",
+                    "",
+                    "Esse é 4 vezes 4. Aqui são 3 grupos."
+                  ],
+                  "explanation": "Isso! 4 vezes 3 e 3 vezes 4 dão 12. A ordem muda, o total não."
+                }
+              }
+            },
+            {
+              "key": "crie-o-seu",
+              "title": "Agora crie o seu",
+              "rever": "No vídeo: você também pode inventar um problema para a conta.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Invente um problema para a conta 6 vezes 3.",
+                "hints": ["São 6 grupos iguais. O que cada grupo tem?", "Pergunte pelo total."],
+                "config": {
+                  "mechanic": "aula_exp_ano",
+                  "quadro": {
+                    "tipo": "problema",
+                    "partes": [
+                      {
+                        "opcoes": ["A Debinha", "O Dedé", "A Lia"]
+                      },
+                      {
+                        "texto": "tem"
+                      },
+                      {
+                        "opcoes": ["2 potes", "6 potes"]
+                      },
+                      {
+                        "texto": "com"
+                      },
+                      {
+                        "opcoes": ["3", "9"]
+                      },
+                      {
+                        "opcoes": ["figurinhas", "bolinhas", "conchas"]
+                      },
+                      {
+                        "texto": "em cada um."
+                      },
+                      {
+                        "opcoes": ["Quantas são ao todo?", "Quantas sobraram?"]
+                      }
+                    ]
+                  },
+                  "depois": "Qual é a resposta do seu problema?",
+                  "cartas": ["9", "18", "63"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_ano",
+                  "porItem": [
+                    "",
+                    "A conta diz 6 vezes: são 6 grupos.",
+                    "O segundo número da conta diz quantas há em cada grupo.",
+                    "",
+                    "Nada saiu dos potes. Pergunte pelo total."
+                  ],
+                  "aceita": [[0, 1, 2], [1], [0], [0, 1, 2], [0]],
+                  "resposta": 1,
+                  "porques": [
+                    "Somou 6 e 3. São 6 grupos de 3.",
+                    "",
+                    "Juntou os algarismos. Conte de 3 em 3, seis vezes."
+                  ],
+                  "explanation": "Isso! O problema é seu: 6 grupos de 3 são 18."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Vezes conta grupos iguais",
+      "objective": "Ler uma multiplicação como grupos iguais e usar a tabuada para achar o total.",
+      "intent": "explanation",
+      "blockKeys": ["video-22-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-22-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Trocar a ordem não muda o total",
+      "objective": "Ler uma multiplicação como grupos iguais e usar a tabuada para achar o total.",
+      "intent": "explanation",
+      "blockKeys": ["video-22-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-22-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Ler uma multiplicação como grupos iguais e usar a tabuada para achar o total.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}
