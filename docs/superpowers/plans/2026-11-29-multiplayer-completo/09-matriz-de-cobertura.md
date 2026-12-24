@@ -124,7 +124,7 @@ O estado abaixo acompanha a implementação autorizada em 29/11/2026. Dependênc
 | MP-47 | Painéis de supervisão | 14,25,26,45 | [ ] |
 | MP-48 | Admin e moderação | 19,24-27 | [ ] |
 | MP-49 | Pacote local do "Baixar fonte" | 22,39-43 | [ ] |
-| MP-50 | Web export/Pro | 21,22,27,31,44,49 | [ ] |
+| MP-50 | Web export/Pro | 21,22,27,31,44,49 | [ ] [Cópia exportada e lançador](../../../qa/multiplayer/MP-50-EXPORT-WEB-20261224.md): a cópia (clássico e Pro) não fala com as salas, avisa da dependência online e abre só o player oficial da publicação; harness `--target=web-export` nos dez motores e três modos e e2e em origem externa, arquivo local e quadro sem pop-up. Falta a sala a partir do player (MP-45), a cópia web Python (recusada até uma release do ambiente com o `sz` da cópia) e a ponte do Pro com o host (prévia, laboratório, sala e publicação com o SDK real). |
 | MP-51 | Trinta exemplos | 34-44,49,50 | [ ] |
 | MP-52 | Zappy e ajuda | 29,30,51 | [ ] |
 | MP-53 | Artefatos verificáveis | 01,49,50 | [ ] |
