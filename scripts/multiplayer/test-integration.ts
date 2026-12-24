@@ -12,7 +12,6 @@
  * comando existe para repetir a MP-56 inteira com uma semente, em qualquer máquina com Docker.
  */
 import { resolve } from 'node:path'
-import postgres from 'postgres'
 import { createDisposableServices } from './disposable-services'
 import { buildVerifiedChildEnvironment } from './test-env'
 
@@ -90,11 +89,11 @@ if (!process.argv.includes('--sem-banco')) {
   try {
     // O Members só aceita um banco local identificado (`/sistemazero`) e cria os próprios bancos
     // descartáveis a partir dele.
-    const admin = postgres(services.databaseUrl, { max: 1, onnotice: () => {} })
+    const admin = new Bun.SQL(services.databaseUrl)
     try {
       await admin.unsafe('create database sistemazero')
     } finally {
-      await admin.end({ timeout: 5 })
+      await admin.close()
     }
     const members = new URL(services.databaseUrl)
     members.pathname = '/sistemazero'
