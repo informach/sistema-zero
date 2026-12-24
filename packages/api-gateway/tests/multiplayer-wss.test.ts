@@ -687,12 +687,15 @@ describe('MP-20: a borda WSS do Multiplayer', () => {
       up.sockets[0]?.send(chunk)
       if (sent % 16 === 15) await Bun.sleep(5)
     }
-    await until(() => up.closes.length === 1, 'o processo dono soube do fechamento', 15_000)
-    expect(up.closes[0]?.code).toBe(1000)
     await until(
       () => gw.logs.some((entry) => JSON.stringify(entry).includes('client-backpressure')),
-      'motivo da lentidão no registro',
+      'a borda fechou pela lentidão do cliente',
+      15_000,
     )
+    // O processo dono perde o túnel (no meio da rajada, o aperto de mão do fechamento pode não
+    // completar: 1000 ou 1006), e nada mais vai ao cliente lento.
+    await until(() => up.closes.length === 1, 'o processo dono soube do fechamento', 15_000)
+    expect([1000, 1006]).toContain(up.closes[0]?.code ?? 0)
   }, 30_000)
 
   test('cliente mudo (sem pong nem bytes): a borda fecha no prazo ocioso e avisa o processo dono', async () => {
