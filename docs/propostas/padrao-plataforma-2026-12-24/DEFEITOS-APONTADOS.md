@@ -39,3 +39,10 @@ Carinhas (Pinta e Molda) entram em todas as faixas, com a mesma janela: a fonte 
 - Janela "Enviar o seu projeto?" do Explorador (`studio-block.tsx`): a pergunta passou a ser "Como foi montar o seu jogo?
   (opcional)", e o vídeo de O robô explorador mostra essa frase. Na prancha AulaEnviar, usar a mesma pergunta. Antes de
   redesenhar a janela, avisar a sessão de O robô explorador, porque a cena do vídeo precisa ser recapturada.
+
+## Ferramentas no Realizador (24/12/2026)
+
+- No Realizador, as **quatro** ferramentas (Estúdio, Pinta, Molda e Pensa) são as originais, sem personalização de faixa,
+  com a galeria original. Hoje o app faz isso em Estúdio, Pinta e Molda (`creatorToolIsOriginalForBand`); o Pensa ainda
+  abre com a tabela da faixa e passa a abrir no original.
+- Toda função nova das ferramentas entra também na tela original (exemplo: Carinhas no Pinta e no Molda).
