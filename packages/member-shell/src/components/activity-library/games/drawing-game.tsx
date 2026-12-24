@@ -2,7 +2,6 @@
 
 import {
   FAISCA_DRAW_HEIGHT,
-  FAISCA_DRAW_POINTS_MAX,
   FAISCA_DRAW_REACH,
   FAISCA_DRAW_STROKES_MAX,
   FAISCA_DRAW_WIDTH,
@@ -21,6 +20,7 @@ import {
   GameButton,
   PICTURE_NAMES,
 } from './faisca-game-kit'
+import { bichinhoPerto, crescerTraco, foiSoUmToque, type Traco } from './traco'
 
 type Point = [number, number]
 
@@ -90,14 +90,19 @@ export function DesenhoGame({
   const shown = ([x, y]: readonly [number, number]): Point => (upright ? [y, x] : [x, y])
   const viewWidth = upright ? FAISCA_DRAW_HEIGHT : FAISCA_DRAW_WIDTH
   const viewHeight = upright ? FAISCA_DRAW_WIDTH : FAISCA_DRAW_HEIGHT
-  const [drawing, setDrawing] = useState<Point[] | null>(null)
+  /**
+   * O traço na mão mora na ref: entre um desenho da tela e outro chegam vários pontos, e pelo estado
+   * os do dedo rápido se perdiam. O estado só mostra.
+   */
+  const gesto = useRef<{ dedo: number; traco: Traco } | null>(null)
+  const [drawing, setDrawing] = useState<Traco | null>(null)
   const [chosen, setChosen] = useState<string[]>([])
   /** Depois do Mostrar, a pergunta de quantas sobraram fica na tela. */
   const [showed, setShowed] = useState(false)
   const groups = config.rule.kind === 'grupos'
   const rule = config.rule
 
-  const toView = (event: PointerEvent): Point => {
+  const toView = (event: Readonly<{ clientX: number; clientY: number }>): Point => {
     const box = svg.current?.getBoundingClientRect()
     if (!box || box.width === 0) return [0, 0]
     return clampPoint(
@@ -137,55 +142,65 @@ export function DesenhoGame({
   const pairsNow = rule.kind === 'pares' ? linked(play.strokes).pairs : 0
   const um = (picture: string) => (faiscaPictureIsFeminine(picture) ? 'uma' : 'um')
   const PAIR_WORDS = ['Um par!', 'Dois pares!', 'Três pares!', 'Quatro pares!', 'Cinco pares!']
-  const addStroke = (stroke: Point[]) => {
-    if (stroke.length < 2) return
+  const ligar = (stroke: Traco) => {
+    if (rule.kind !== 'pares') return
+    // Como no canvas: cada linha é conferida ao levantar o dedo; a errada não fica.
+    const first = stroke[0]
+    const last = stroke[stroke.length - 1]
+    const a = first ? bichinhoPerto(first, config.items) : null
+    const b = last ? bichinhoPerto(last, config.items) : null
+    if (!a || !b || a.id === b.id) {
+      onSay('Comece num bichinho e termine no outro.')
+      return
+    }
+    if (a.picture === b.picture) {
+      const other = a.picture === rule.from ? rule.to : rule.from
+      onSay(
+        a.picture === rule[fewer]
+          ? `Ligue ${um(a.picture)} ${PICTURE_NAMES[a.picture]} a ${um(other)} ${PICTURE_NAMES[other]}.`
+          : `Ligue ${um(a.picture)} ${PICTURE_NAMES[a.picture]} a ${um(other)} ${PICTURE_NAMES[other]}, não a outro ${PICTURE_NAMES[a.picture]}.`,
+      )
+      return
+    }
+    const before = linked(play.strokes)
+    if (before.used.has(a.id) || before.used.has(b.id)) {
+      onSay('Esse já tem par! Escolha outro.')
+      return
+    }
+    // As pontas se prendem ao meio dos dois bichinhos: nada solto na tela nem para o servidor.
+    const presa = [clampPoint([a.x, a.y]), ...stroke.slice(1, -1), clampPoint([b.x, b.y])]
+    onPlay({ ...play, strokes: [...play.strokes, presa] })
+    const pairs = before.pairs + 1
+    const few = rule[fewer]
+    onSay(
+      pairs >= expectedPairs
+        ? `Tod${faiscaPictureIsFeminine(few) ? 'as as' : 'os os'} ${faiscaPicturePlural(few)} têm par. Sobrou alguém? Então, quem tem mais?`
+        : (PAIR_WORDS[pairs - 1] ?? `${pairs} pares!`),
+    )
+  }
+  const cercar = (stroke: Traco) => {
+    if (rule.kind !== 'grupos') return
+    const dentro = inside(stroke)
+    const [figura] = config.items
+    if (dentro.length === 0 && figura) {
+      const f = faiscaPictureIsFeminine(figura.picture)
+      onSay(`Passe o dedo em volta d${f ? 'as' : 'os'} ${faiscaPicturePlural(figura.picture)}.`)
+      return
+    }
+    onPlay({ ...play, strokes: [...play.strokes, stroke] })
+    onSay(
+      dentro.length === rule.size
+        ? `Isso, uma rodinha com ${dentro.length}!`
+        : `Essa rodinha tem ${dentro.length}. As rodinhas são de ${rule.size}!`,
+    )
+  }
+  const addStroke = (stroke: Traco) => {
     if (play.strokes.length >= FAISCA_DRAW_STROKES_MAX) {
       onSay('Já tem traço demais. Apague um pouco.')
       return
     }
-    if (rule.kind === 'pares') {
-      // Como no canvas: cada linha é conferida ao levantar o dedo; a errada não fica.
-      const first = stroke[0] ?? [0, 0]
-      const last = stroke[stroke.length - 1] ?? first
-      const a = config.items[faiscaNearestItem(first, config.items, FAISCA_DRAW_REACH)]
-      const b = config.items[faiscaNearestItem(last, config.items, FAISCA_DRAW_REACH)]
-      if (!a || !b || a.id === b.id) {
-        onSay('Comece num bichinho e termine no outro.')
-        return
-      }
-      if (a.picture === b.picture) {
-        const other = a.picture === rule.from ? rule.to : rule.from
-        onSay(
-          a.picture === rule[fewer]
-            ? `Ligue ${um(a.picture)} ${PICTURE_NAMES[a.picture]} a ${um(other)} ${PICTURE_NAMES[other]}.`
-            : `Ligue ${um(a.picture)} ${PICTURE_NAMES[a.picture]} a ${um(other)} ${PICTURE_NAMES[other]}, não a outro ${PICTURE_NAMES[a.picture]}.`,
-        )
-        return
-      }
-      const before = linked(play.strokes)
-      if (before.used.has(a.id) || before.used.has(b.id)) {
-        onSay('Esse já tem par! Escolha outro.')
-        return
-      }
-      onPlay({ ...play, strokes: [...play.strokes, stroke] })
-      const pairs = before.pairs + 1
-      const few = rule[fewer]
-      onSay(
-        pairs >= expectedPairs
-          ? `Tod${faiscaPictureIsFeminine(few) ? 'as as' : 'os os'} ${faiscaPicturePlural(few)} têm par. Sobrou alguém? Então, quem tem mais?`
-          : (PAIR_WORDS[pairs - 1] ?? `${pairs} pares!`),
-      )
-      return
-    }
-    onPlay({ ...play, strokes: [...play.strokes, stroke] })
-    if (groups && rule.kind === 'grupos') {
-      const count = inside(stroke).length
-      onSay(
-        count === rule.size
-          ? `Isso, uma rodinha com ${count}!`
-          : `Essa rodinha tem ${count}. As rodinhas são de ${rule.size}!`,
-      )
-    }
+    if (groups) cercar(stroke)
+    else ligar(stroke)
   }
   const tapItem = (id: string) => {
     if (disabled) return
@@ -196,13 +211,37 @@ export function DesenhoGame({
     const next = chosen.includes(id) ? [] : [...chosen, id]
     if (next.length === 2) {
       const [a, b] = next.map((value) => config.items.find((item) => item.id === value))
-      if (a && b && a.picture !== b.picture)
-        addStroke([clampPoint([a.x, a.y]), clampPoint([b.x, b.y])])
-      else if (a && b) addStroke([clampPoint([a.x, a.y]), clampPoint([b.x, b.y])])
+      if (a && b) addStroke([clampPoint([a.x, a.y]), clampPoint([b.x, b.y])])
       setChosen([])
       return
     }
     setChosen(next)
+  }
+  const soltar = (event: PointerEvent, cancelado = false) => {
+    const atual = gesto.current
+    if (!atual || atual.dedo !== event.pointerId) return
+    gesto.current = null
+    setDrawing(null)
+    if (disabled) return
+    // Cancelado (o aparelho tomou o toque): o ponto do aviso não é o do dedo.
+    const traco = cancelado ? atual.traco : crescerTraco(atual.traco, toView(event))
+    const [inicio] = traco
+    if (inicio && foiSoUmToque(traco)) {
+      const tocado = cancelado ? null : bichinhoPerto(inicio, config.items)
+      if (tocado) tapItem(tocado.id)
+      return
+    }
+    setChosen([])
+    addStroke(traco)
+  }
+  /** Quem a linha na mão já pegou: o do começo e, chegando perto, o do fim. */
+  const acesos = new Set<string>()
+  if (!groups && drawing) {
+    const pontas = [drawing[0], drawing[drawing.length - 1]]
+    for (const ponta of pontas) {
+      const item = ponta ? bichinhoPerto(ponta, config.items) : null
+      if (item) acesos.add(item.id)
+    }
   }
 
   return (
@@ -215,22 +254,24 @@ export function DesenhoGame({
         aria-label={groups ? 'Folha para fazer rodinhas' : 'Folha para ligar os pares'}
         onPointerDown={(event) => {
           if (disabled || event.button !== 0) return
+          // Com uma linha na mão, a palma ou outro dedo que encosta não mexe nela.
+          if (gesto.current && !foiSoUmToque(gesto.current.traco)) return
           event.currentTarget.setPointerCapture?.(event.pointerId)
-          setDrawing([toView(event)])
+          const traco = [toView(event)]
+          gesto.current = { dedo: event.pointerId, traco }
+          setDrawing(traco)
         }}
         onPointerMove={(event) => {
-          if (!drawing) return
-          const point = toView(event)
-          const last = drawing[drawing.length - 1]
-          if (last && Math.hypot(point[0] - last[0], point[1] - last[1]) < 10) return
-          if (drawing.length >= FAISCA_DRAW_POINTS_MAX) return
-          setDrawing([...drawing, point])
+          const atual = gesto.current
+          if (!atual || atual.dedo !== event.pointerId) return
+          // O dedo rápido junta vários pontos num aviso só.
+          const juntos = event.nativeEvent.getCoalescedEvents?.() ?? []
+          for (const ponto of juntos.length ? juntos : [event])
+            atual.traco = crescerTraco(atual.traco, toView(ponto))
+          setDrawing(atual.traco)
         }}
-        onPointerUp={() => {
-          if (drawing && drawing.length >= 4) addStroke(drawing)
-          setDrawing(null)
-        }}
-        onPointerCancel={() => setDrawing(null)}
+        onPointerUp={(event) => soltar(event)}
+        onPointerCancel={(event) => soltar(event, true)}
       >
         {play.strokes.map((stroke, index) => {
           const good = groups
@@ -274,17 +315,27 @@ export function DesenhoGame({
           return (
             // 112 unidades: no celular (pista de ~300px) a figura ainda fica grande para tocar.
             // As figuras do catálogo ficam a 120 unidades ou mais umas das outras.
-            <foreignObject key={item.id} x={x - 56} y={y - 56} width={112} height={112}>
+            <foreignObject
+              key={item.id}
+              x={x - 56}
+              y={y - 56}
+              width={112}
+              height={112}
+              className="overflow-visible"
+            >
               <button
                 type="button"
                 disabled={disabled}
                 aria-label={`${PICTURE_NAMES[item.picture]}${chosen.includes(item.id) ? ', escolhido' : ''}`}
                 aria-pressed={chosen.includes(item.id)}
-                onPointerDown={(event) => event.stopPropagation()}
-                onClick={() => tapItem(item.id)}
+                data-fg-alvo={acesos.has(item.id) || undefined}
+                // O dedo e o mouse já foram atendidos pela folha; aqui, o teclado e o leitor de tela.
+                onClick={(event) => {
+                  if (event.detail === 0) tapItem(item.id)
+                }}
                 className={cn(
-                  'flex size-[112px] items-center justify-center rounded-full',
-                  chosen.includes(item.id) && 'bg-amber-200',
+                  'flex size-[112px] select-none items-center justify-center rounded-full',
+                  (chosen.includes(item.id) || acesos.has(item.id)) && 'bg-amber-200',
                   marks.has(item.id) && 'fg-wrong bg-rose-200',
                 )}
               >

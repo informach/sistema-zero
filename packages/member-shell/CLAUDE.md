@@ -29,6 +29,9 @@ todos os jogos (`useFaiscaDrag`; no Explorador, `explorador/use-arrasto.ts`, que
   prontos não contavam como prontos.
 - O desenho mais largo que o cartão é montado na largura de que precisa e encolhe (`larguraQuePassa`,
   `faisca-game-stage.tsx`). A mão das demonstrações é uma só, preenchida: `mao-da-demonstracao.tsx`.
+- Linhas e rodinhas (`desenho`, `games/traco.ts`): a folha inteira ouve o dedo, inclusive em cima do bichinho. O traço
+  mora numa ref (pelo estado o dedo rápido perdia pontos), afina ao passar do limite e prende as pontas no meio dos dois.
+  Toque é o traço que não saiu do lugar. Prova com mouse e dedo: `tests/visual/ligar-pares.mjs [--toque]`.
 - Conferência em navegador (Kids, `tests/visual/`, com `serve-activity-interactive-preview.ts` no ar; ele monta o
   pacote ao subir, então suba de novo depois de editar): `arrastar-atividades.mjs --so=<nivel> [--toque]
   [--parte=1/2]` pega cada peça por três pontos; `varrer-atividades.mjs --so=<nivel>` acha o que passa do cartão.
