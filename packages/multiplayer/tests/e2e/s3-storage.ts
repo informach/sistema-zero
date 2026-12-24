@@ -159,14 +159,14 @@ export async function startS3Storage(): Promise<S3Storage> {
           headers,
           body,
           redirect: 'manual',
+          // Os bytes como o armazenamento mandou: o tamanho e a codificação seguem iguais (o BFF
+          // confere o `Content-Length` do objeto, como no R2).
+          decompress: false,
         })
-        const back = new Headers(upstream.headers)
-        back.delete('content-encoding')
-        back.delete('content-length')
-        return new Response(request.method === 'HEAD' ? null : upstream.body, {
-          status: upstream.status,
-          headers: back,
-        })
+        // O corpo inteiro (os objetos do ensaio são pequenos): o tamanho volta exato.
+        const bytes =
+          request.method === 'HEAD' ? null : new Uint8Array(await upstream.arrayBuffer())
+        return new Response(bytes, { status: upstream.status, headers: upstream.headers })
       },
       stop,
     }
