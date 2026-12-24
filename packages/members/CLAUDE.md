@@ -14,6 +14,10 @@ interseção com a vaga). A conta é a de `resolveHostedPlayRule` (Core). `dorma
 `observed` e o jogo segue aberto. Hub ou registro fora: `HOSTED_PLAY_UNAVAILABLE` (503), nunca "pode".
 MP-27: a mesma leitura do autor responde `POST /members/internal/multiplayer/publication-author`
 (token do Multiplayer), para a sala de uma publicação. Testes: `tests/unit/studio-hosted-play.test.ts`.
+MP-28: a prévia somente leitura (`application/studio/hosting-rule-preview.ts`, comando
+`scripts/multiplayer/preview-hosting-rule.ts` na raiz, corpo em `scripts/preview-hosting-rule.ts`) roda a
+mesma `HostedPlayService` com a regra ligada sobre cada jogo do Mural, por conexões
+`default_transaction_read_only`. Teste: `tests/unit/hosting-rule-preview.test.ts`.
 
 ## Os modelos do Molda e as ideias do Pensa com as marcas (19/12/2026, galerias da Faísca, migration 0345)
 
