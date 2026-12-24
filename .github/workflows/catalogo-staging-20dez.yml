@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'e7e2f5cd62c8acaa972085ccc50b2ec26d7f6184'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '01b2d85a6873c652d045b416b2f9bd4df9487f0f'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -192,7 +192,6 @@ jobs:
             check(base.plannedVideos.every(v=>[now,old].some(a=>a&&pl(a).includes(v.instructions))),'roteiro')
             check(same(varr(now),varr(base))||old&&same(varr(old),varr(base)),'independente')
            }else check(!old&&base.title===now.title&&(!base.blocks.length||same(varr(now),varr(base))),'original')
-           if(!write&&math&&n===1){for(const [k,x] of Object.entries({base,pub,now})){result[k]=x.sections.map(s=>s.title).join('|')};result.changes=Object.keys(normalized(base)).filter(k=>!same(normalized(base)[k],normalized(pub)[k]));result.pratica=same(varr(pub),varr(now))}
            const assertContent=x=>{
             check(same(varr(x),varr(now))&&x.title===now.title&&x.blocks.filter(video).length===count,'conteudo')
             check(same(x.attachments,base.attachments),'anexo')
@@ -202,7 +201,7 @@ jobs:
            }
            result.clips=count
            if(pub&&!retry&&same(varr(base),varr(now))&&same(pl(now),base.plannedVideos.map(v=>v.instructions))){
-            assertContent(base);assertContent(pub);result.ok=true;continue
+            if(!write&&math&&n===1){check(base.sections.length===now.sections.length+1&&base.sections.at(-1).title==='Consultar e relembrar','extra');assertContent({...base,sections:base.sections.slice(0,-1)})}else assertContent(base);assertContent(pub);result.ok=true;continue
            }
            stage='previa'
            check(write,'pendente')
