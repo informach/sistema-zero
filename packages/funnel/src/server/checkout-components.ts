@@ -1599,12 +1599,24 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
             period,
             notifyAccountIds: order ? [order.accountId] : [],
           })
+          // Entregue aqui e desconhecida no ledger de direitos do Members: é o ingresso da oficina
+          // (a vaga é confirmada pelo serviço das oficinas, P1-16). O estorno não a libera.
+          const outsideLedger =
+            receipt.status === 'not_delivered' && operation.state === 'completed'
           results.push({
             orderId: operation.orderId,
             componentId: operation.componentId,
             generation: operation.generation,
-            status: receipt.status === 'completed' ? receipt.effect : receipt.status,
-            reason: receipt.status === 'needs_review' ? receipt.reason : null,
+            status: outsideLedger
+              ? 'needs_review'
+              : receipt.status === 'completed'
+                ? receipt.effect
+                : receipt.status,
+            reason: outsideLedger
+              ? 'Entrega fora dos direitos do Members (ingresso de oficina): conferir a vaga.'
+              : receipt.status === 'needs_review'
+                ? receipt.reason
+                : null,
           })
         } catch (error) {
           if (!(error instanceof DeliveryRefusedError)) throw error
