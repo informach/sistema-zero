@@ -92,25 +92,27 @@ export function startSchoolInstitutions(): SchoolInstitutions {
       const classId = classOf(request.headers.get('x-auth-user-id') ?? '')
       const listed: SchoolStudentActivityView[] = activities
         .filter((activity) => activity.classId === classId)
-        .map((activity) => ({
-          id: activity.activityId,
-          className: activity.className,
-          content: {
-            kind: 'jornada_aula',
-            id: activity.lessonId,
-            revisionId: activity.activityId,
-            title: activity.lessonTitle,
-            parentId: activity.courseId,
-            parentTitle: activity.courseTitle,
-            number: 2,
-          },
-          instruction: null,
-          dueAt: null,
-          dueOn: null,
-          mayContinueAtHome: false,
-          teacherName: 'Carla',
-          unreadMessages: 0,
-        }))
+        .map(
+          (activity): SchoolStudentActivityView => ({
+            id: activity.activityId,
+            className: activity.className,
+            content: {
+              kind: 'jornada_aula',
+              id: activity.lessonId,
+              revisionId: activity.activityId,
+              title: activity.lessonTitle,
+              parentId: activity.courseId,
+              parentTitle: activity.courseTitle,
+              number: 2,
+            },
+            instruction: null,
+            dueAt: null,
+            dueOn: null,
+            mayContinueAtHome: false,
+            teacherName: 'Carla',
+            unreadMessages: 0,
+          }),
+        )
       return Response.json({ activities: listed })
     }
     if (url.pathname === '/institutions/school-student/class-ranking' && request.method === 'GET')
