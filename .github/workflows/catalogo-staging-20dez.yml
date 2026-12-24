@@ -7,7 +7,7 @@ permissions:
   actions: read
 jobs:
   nomes:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '1e9e72db95179f2ba56fa17ed23743338ff295e7'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '7a316fab03f6480aa5536f5f1fabc7a4be69bc77'
     runs-on: ubuntu-24.04
     timeout-minutes: 4
     steps:
@@ -16,9 +16,9 @@ jobs:
           script: |
             const key={owner:context.repo.owner,repo:context.repo.repo}
             for(const job_id of [159576876975,159576877363]){
-              const {data:job}=await github.rest.actions.getJob({...key,job_id})
+              const {data:job}=await github.request('GET /repos/{owner}/{repo}/actions/jobs/{job_id}',{...key,job_id})
               if(job.run_id!==51626673155||job.head_branch!=='staging'||job.conclusion!=='failure')throw Error('alvo')
-              const {data}=await github.rest.actions.downloadJobLogsForWorkflowRun({...key,job_id})
+              const {data}=await github.request('GET /repos/{owner}/{repo}/actions/jobs/{job_id}/logs',{...key,job_id})
               const logs=Buffer.from(data).toString('utf8').replace(/\x1b\[[0-9;]*m/g,'').split('\n')
               const files=new Set()
               for(let i=0;i<logs.length;i++){
