@@ -121,8 +121,8 @@ export const resposta = (f, bom, t, s, b, w = 1440) => `<div role="status" class
 export const barraEditor = (f, { t = 'Meu sapinho', meio = '', dir, vo = 'Voltar para Pinta', guarda, pronto = 'Pronto!' } = {}, w = 1440) => `<header style="display:flex;align-items:center;gap:calc(var(--fx-vao)*.45);padding:calc(var(--fx-vao)*.4) calc(var(--fx-vao)*.7);background:var(--sz-surface);box-shadow:0 2px 0 var(--sz-line);position:relative;z-index:2">${voltar(vo)}<b class="d t3" style="white-space:nowrap">${t}</b>${w < 500 ? '' : guarda ?? `<span role="status">${selo('Guardado', 'var(--guardado-suave)', 'var(--guardado-texto)', 'check')}</span>`}${meio}<span class="solto linha" style="gap:calc(var(--fx-vao)*.4)">${dir ?? `${n(f) < 4 && w > 900 ? ajuda(n(f) < 2 ? 'Me ajuda' : 'Ajuda') : ''}<button type="button" class="qd" aria-label="Desfazer">${ic('undo-2')}</button><button type="button" class="qd" aria-label="Refazer">${ic('redo-2')}</button>`}${botao('verde', 'check', pronto)}</span></header>`
 /* ── registro das pranchas ── */
 export const TELAS = [], PAGINAS = []
-/** pr('InicioT', 'Início no tablet', 834, (f, w) => html, { faixas, nota }). titulo e nota podem ser função da faixa. */
-export const pr = (arq, titulo, w, html, { faixas = FX, nota } = {}) => { if (TELAS.some((t) => t.arq === arq)) throw Error('repetida ' + arq); TELAS.push({ arq, titulo, w, html, faixas, nota }) }
+/** pr('InicioT', 'Início no tablet', 834, (f, w) => html, { faixas, nota }). titulo e nota podem ser função da faixa. css: só para tela que não usa as peças (a entrada). */
+export const pr = (arq, titulo, w, html, { faixas = FX, nota, css } = {}) => { if (TELAS.some((t) => t.arq === arq)) throw Error('repetida ' + arq); TELAS.push({ arq, titulo, w, html, faixas, nota, css }) }
 /** Uma página do canvas: pg('inicio', '2. Início', [['Título da fileira', 'Arq1 Arq2'], ...]). */
 export const pg = (ordem, id, nomeP, fileiras) => PAGINAS.push({ ordem, id, nome: nomeP, fileiras })
 /** A definição escrita de uma página-modelo. Vai para a parte "Páginas" do design system, com as sete faixas lado a lado.
@@ -144,7 +144,7 @@ export const doc = (f, t, html, h) => `<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&amp;family=Nunito:wght@700;800;900&amp;display=swap" rel="stylesheet">
 <style>
-${CSS(f)}
+${t.css ?? CSS(f)}
 </style>
 </helmet>
 ${html}

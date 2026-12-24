@@ -14,7 +14,7 @@ const fb = RAIZ + 'gen/blobs.json'
 export const BLOB = existsSync(fb) ? JSON.parse(readFileSync(fb, 'utf8')) : {}
 const TAM_FIXO = { 's-oi-gato': 3026, 's-toca-que-eu-pulo': 3181, 's-o-caminho-da-estrela': 2530, 's-pega-tres-estrelas': 4935, 's-computacao-faisca-basico': 1932, 'marca-h': 12164, 'marca-v': 12679, 'icone-kids': 1153, logo: 12165, 'an-speaking': 46280, 'an-happy': 209622, 'an-thinking': 182352, 'an-celebrating': 125954, 'an-sleeping': 275844, 'rosto-helena': 11882, 'rosto-julio': 9716, 'rosto-dede': 11896, 'rosto-debinha': 13118, 'k-estrela': 42794 }
 const TAM = new Proxy(TAM_FIXO, { get: (o, n) => o[n] ?? statSync(arqArte(n)).size })
-export const ARQ = (id) => { const n = Object.keys(BLOB).find((k) => BLOB[k] === id) ?? id; try { return arqArte(n) } catch { return null } }
+export const ARQ = (id) => { const pg = Object.keys(PB).find((k) => PB[k].id === id) ?? id; if (pg.startsWith('pag-')) return `${RAIZ}paginas/${pg.slice(4)}.webp`; const n = Object.keys(BLOB).find((k) => BLOB[k] === id) ?? id; try { return arqArte(n) } catch { return null } }
 comArte((n, st) => `<img src="/_blob/${BLOB[n] ?? n}" alt="" style="${st}">`)
 const LETRAS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&amp;family=Nunito:wght@700;800;900&amp;display=swap" rel="stylesheet">'
 const EXEMPLO = `
@@ -73,9 +73,24 @@ Arranjo: sete colunas que sobem da esquerda para a direita, uma para cada faixa.
 Padrão: a escadinha, a regra 2 do README, com o degrau que toda peça tem embaixo.
 Medidas: cantos raio-carta-faisca a raio-carta-realizador; degrau relevo da Faísca. --><rect class="noite" x="480" width="480" height="288"/>${cor.map((c, i) => { const h = 52 + i * 26, x = x0 + i * (L + V), y = 248 - h; return `<rect class="${c}-d r${i}" x="${x}" y="${y + 8}" width="${L}" height="${h}"/><rect class="${c} r${i}" x="${x}" y="${y}" width="${L}" height="${h}"/>` }).join('')}</svg><div class="nome"><b>Sistema<br>Zero Kids</b><span>Um padrão só, em sete tamanhos.</span></div></div>
 ` }
+/** As páginas inteiras, com as sete faixas lado a lado. Vêm de gen/paginas.mjs (fotos em paginas/ e textos em gen/paginas.json). */
+const fp = RAIZ + 'gen/paginas.json', fpb = PROP + 'faixas-no-padrao-2026-12-24/gen/blobs/design-system.json'
+export const PAGINAS = existsSync(fp) ? JSON.parse(readFileSync(fp, 'utf8')) : []
+const PB = existsSync(fpb) ? JSON.parse(readFileSync(fpb, 'utf8')) : {}
+const paginaMD = (p) => `${p.para}
+
+## De cima para baixo
+
+${p.ordem.map((x, i) => `${i + 1}. ${x}`).join('\n')}
+
+## O que muda por faixa
+
+${T.tabela(['Faixa', 'O que muda'], FAIXAS.map((x) => [x.nome, p.muda[x.id] ?? 'Igual à faixa anterior.']))}
+${p.regras.length ? `\n## Regras\n\n${p.regras.map((x) => '- ' + x).join('\n')}\n` : ''}${p.estados.length ? `\n## Outros estados desta página\n\n${p.estados.map((x) => '- ' + x).join('\n')}\n\nEles estão desenhados no canvas de cada faixa.\n` : ''}`
+const paginaHTML = (p) => `<div class="folha c2">${FAIXAS.map((x) => { const c = p.fotos[x.id]; return `<figure class="faixa" style="margin:0"><b>${x.nome}<span>${x.idade}</span></b>${c ? `<span style="display:block;overflow:hidden;aspect-ratio:${p.larg}/${c.h};background:#e9eef6"><img src="/_blob/${PB['pag-' + p.arq]?.id ?? 'pag-' + p.arq}" alt="${p.nome} na faixa ${x.nome}" style="display:block;width:100%;height:auto;margin-top:-${(c.y / p.larg * 100).toFixed(4)}%"></span>` : `<span style="display:grid;place-items:center;min-height:120px;padding:20px;background:#e9eef6;font-weight:800;color:#46536e">Esta faixa não tem esta página.</span>`}</figure>` }).join('')}</div>`
 export async function escreve() {
   const w = (p, x) => { const f = SAIDA + p; mkdirSync(f.slice(0, f.lastIndexOf('/')), { recursive: true }); writeFileSync(f, x.endsWith('\n') ? x : x + '\n') }
-  if (existsSync(SAIDA + 'components')) for (const d of readdirSync(SAIDA + 'components')) if (d !== 'bundle.css' && d !== 'Cover' && !FICHAS.some((f) => f.id === d)) rmSync(SAIDA + 'components/' + d, { recursive: true })
+  if (existsSync(SAIDA + 'components')) for (const d of readdirSync(SAIDA + 'components')) if (d !== 'bundle.css' && d !== 'Cover' && !FICHAS.some((f) => f.id === d) && !PAGINAS.some((p) => p.id === d)) rmSync(SAIDA + 'components/' + d, { recursive: true })
   const t = tokens(); w('tokens.json', JSON.stringify(t, null, 1)); writeFileSync(RAIZ + 'gen/.tokens-de-prova.css', compila(t))
   w('README.md', T.README); w('1-faixas.md', T.FAIXAS_MD); w('2-telas.md', T.TELAS_MD); w('3-palavras.md', T.PALAVRAS_MD); w('4-acabamento.md', T.ACABAMENTO_MD)
   w('components/bundle.css', `/* Peças da plataforma Kids. Gerado por docs/propostas/padrao-plataforma-2026-12-24/gen/ds.mjs */\n${medidasCSS(true)}\n${PECAS}${EXEMPLO}`)
@@ -83,10 +98,14 @@ export async function escreve() {
     w(`components/${f.id}/README.md`, `# ${nome(f)}\n\n${fichaMD(f)}`)
     w(`components/${f.id}/preview.html`, `<!-- @dsCard group="${g}" height=${ALT[f.id] ?? 400} width=1180 subtitle="${f.rot ? nome(f) + ': ' + f.rot : nome(f)}" -->\n${LETRAS}\n${folha(f)}`)
   }
+  for (const p of PAGINAS) {
+    w(`components/${p.id}/README.md`, `# ${p.nome}\n\n${paginaMD(p)}`)
+    w(`components/${p.id}/preview.html`, `<!-- @dsCard page group="Páginas: ${p.grupo}" height=${p.alt} width=1180 subtitle="${p.nome}, nas sete faixas" -->\n${LETRAS}\n${paginaHTML(p)}`)
+  }
   const reg = (n, arq, dir) => [arq, { name: arq, blob: BLOB[n], size: TAM[n], type: arq.endsWith('svg') ? 'image/svg+xml' : 'image/webp' }]
   const grupo = (name, tile, xs) => ({ name, tile, order: xs.map((x) => x[1]), files: Object.fromEntries(xs.map(([n, a]) => reg(n, a))) })
   const LEIA = {
-    Marca: ['l', [['marca-h', 'horizontal-fundo-claro.svg'], ['marca-v', 'vertical-fundo-claro.svg'], ['icone-kids', 'icone.svg'], ['logo', 'horizontal-fundo-escuro.svg']], 'A marca do Kids. Use a horizontal no menu e na entrada, a vertical em capas e o ícone na aba do navegador. A de fundo escuro tem letra branca e vai no menu marinho; a de fundo claro vai no menu claro do Realizador. Não mude cor nem proporção.'],
+    Marca: ['l', [['marca-h', 'horizontal-fundo-claro.svg'], ['marca-v', 'vertical-fundo-claro.svg'], ['icone-kids', 'icone.svg'], ['logo', 'horizontal-fundo-escuro.svg']], 'A marca do Kids. Use a horizontal no menu e na entrada, a vertical em capas e o ícone na aba do navegador. A de fundo escuro tem letra branca e vai no menu, que é marinho nas sete faixas; a de fundo claro vai em certificado e página branca. Não mude cor nem proporção.'],
     Zappy: ['l', [['an-speaking', 'fala.webp'], ['an-happy', 'chama.webp'], ['an-thinking', 'pensa.webp'], ['an-celebrating', 'comemora.webp'], ['an-sleeping', 'dorme.webp']], 'O Zappy animado, em cinco movimentos: fala nos balões, chama no começo e nos vazios, pensa na espera e no erro, comemora no fim, dorme quando o tempo acaba. No app ele é o componente ZappyAnimated; estes arquivos servem para telas de proposta. Não use o desenho 3D antigo.'],
     Familia: ['l', [['rosto-helena', 'helena.webp'], ['rosto-julio', 'julio.webp'], ['rosto-dede', 'dede.webp'], ['rosto-debinha', 'debinha.webp']], 'Helena, Júlio, Dedé e Debinha em flat 2D. Helena ensina, ajuda e escreve os Recados. Júlio mostra a oficina. Dedé e Debinha brincam junto e ocupam o lugar das crianças genéricas.'],
     Trilha: ['m', [['an-chest', 'bau-fechado.webp'], ['an-chestOpen', 'bau-aberto.webp'], ['s-oi-gato', 'selo-oi-gato.svg'], ['s-toca-que-eu-pulo', 'selo-toca-que-eu-pulo.svg'], ['s-o-caminho-da-estrela', 'selo-caminho-da-estrela.svg'], ['s-pega-tres-estrelas', 'selo-tres-estrelas.svg'], ['s-computacao-faisca-basico', 'selo-farol.svg']], 'O baú do ediSVG, fechado e aberto, e alguns selos das etapas. No app o baú é animado (artes chest e chestOpen de packages/edisvg). A coleção de selos da Faísca, com 22 desenhos, fica em docs/aulas-interativas/faisca/selos.'],
@@ -105,11 +124,12 @@ ${T.README}
 
 ${[T.FAIXAS_MD, T.TELAS_MD, T.PALAVRAS_MD, T.ACABAMENTO_MD].map((x) => x.replace(/^(#+) /gm, '#$1 ')).join('\n\n')}
 
+${PAGINAS.length ? `## As páginas\n\n${PAGINAS.map((p) => `### ${p.nome}\n\n${paginaMD(p).replace(/^## /gm, '#### ')}`).join('\n')}\n` : ''}
 ## Os componentes
 
 ${GRUPOS.map((g) => `### ${g}\n\n` + FICHAS.filter((f) => f.grupo === g).map((f) => `#### ${nome(f)}\n\n${fichaMD(f, '#####')}`).join('\n')).join('\n')}
 ${T.LEVAR_MD.replace(/^(#+) /gm, '#$1 ')}
 `)
 }
-if (process.argv[1]?.endsWith('ds.mjs')) { await escreve(); console.log(FICHAS.length, 'componentes') }
+if (process.argv[1]?.endsWith('ds.mjs')) { await escreve(); console.log(FICHAS.length, 'componentes', PAGINAS.length, 'páginas') }
 export { coresCSS }
