@@ -334,7 +334,7 @@ function Escolhas({
         {opcao(
           MessageCircle,
           'Conversar com o Zappy',
-          impedimento ?? 'Pedir dicas à inteligência artificial no Estúdio e no Pensa.',
+          impedimento ?? 'Pedir dicas ao Zappy no Estúdio e no Pensa.',
           ai,
           setAi,
           !!impedimento,

@@ -115,8 +115,7 @@ describe('percurso parental por guarda', () => {
     )
     // Sem acompanhar a semana, a página abre na primeira aba que a guarda alcança.
     expect(abas()).toEqual([
-      ['LimitesLimites e aparelhos', true],
-      ['Autorizações1 esperando sua decisão', false],
+      ['Permissões1 esperando sua decisão', true],
       ['Perfil', false],
     ])
     expect(screen.getByRole('switch', { name: /conversar com o Zappy/ })).toBeTruthy()
