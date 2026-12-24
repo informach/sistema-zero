@@ -164,7 +164,7 @@ export async function studioContentFingerprint(project: unknown): Promise<string
 }
 
 /** Campos do desenho que não são o desenho: quem é e quando foi mexido. */
-const PINTA_IDENTITY_FIELDS = new Set(['id', 'name', 'createdAt', 'updatedAt'])
+const PINTA_IDENTITY_FIELDS = new Set(['id', 'name', 'title', 'createdAt', 'updatedAt'])
 
 /**
  * A impressão de um desenho do Pinta no formato de transporte (`pintaAssetToWire`). Renomear o

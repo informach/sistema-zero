@@ -50,9 +50,9 @@ export function EmbeddedAppLoadingBody({
 }: {
   label: string
   /**
-   * De quem é a espera. Na Faísca (Kids), a espera vira a peça da faixa ("Abrindo o Pinta", a
-   * figura e os pontinhos, `EsperaDaFaixa`); nas outras faixas, o `label` de sempre. A rota e o
-   * client passam a MESMA ferramenta, senão as duas esperas ficam diferentes.
+   * De quem é a espera. No Kids, ela vira a cena da faixa ("Abrindo o Pinta", `EsperaDaFaixa`);
+   * fora dele, o `label`. A rota e o client passam a MESMA ferramenta, senão as duas esperas
+   * ficam diferentes.
    */
   ferramenta?: FerramentaDoEstado
 }): JSX.Element {

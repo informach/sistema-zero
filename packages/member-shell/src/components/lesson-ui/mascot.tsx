@@ -1,15 +1,19 @@
-import { BUILTIN_ART } from '@sistemazero/edisvg/builtins'
 import type { ZappyFalaInfo } from '@sistemazero/member-shell/components/zappy-fala-context'
 import { cn } from '../../lib/cn'
 
 export type ZappyExpression = 'happy' | 'celebrating' | 'thinking' | 'sleeping' | 'speaking'
 export const ZAPPY_POSE_DA_FALA: ZappyExpression = 'speaking'
+/**
+ * O Zappy PARADO, em flat 2D como nos cursos (24/12/2026). Os arquivos saem de `assets/lesson` pelo
+ * `sync-lesson-assets` (Kids, Família e Escola). O Zappy animado e o pôster dele continuam no
+ * `BUILTIN_ART` (`mascot-animated.tsx`): trocar o pôster faria o Zappy mudar de desenho ao se mexer.
+ */
 export const ZAPPY_SRC: Record<ZappyExpression, string> = {
-  happy: BUILTIN_ART.happy.poster.url,
-  celebrating: BUILTIN_ART.celebrating.poster.url,
-  thinking: BUILTIN_ART.thinking.poster.url,
-  sleeping: BUILTIN_ART.sleeping.poster.url,
-  speaking: BUILTIN_ART.speaking.poster.url,
+  happy: '/zappy/happy.webp',
+  celebrating: '/zappy/celebrating.webp',
+  thinking: '/zappy/thinking.webp',
+  sleeping: '/zappy/sleeping.webp',
+  speaking: '/zappy/speaking.webp',
 }
 
 export function tocandoDoZappy(
@@ -20,7 +24,7 @@ export function tocandoDoZappy(
   return fala.falando
 }
 
-/** Export-derived static pose. No player or animation clock is loaded. */
+/** A pose parada: só a imagem, sem o player nem o relógio da animação. */
 export function ZappyStill({
   expression = 'happy',
   className,

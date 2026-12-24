@@ -122,6 +122,11 @@ export const PedidoMuralSchema = z.strictObject({
   recado: recado.nullable(),
   criadoEm: InstantSchema,
   decididoEm: InstantSchema.nullable(),
+  /**
+   * O jogo publicado deste pedido (só no `publicado`), para o "Ver no Mural". Opcional desde
+   * 24/12/2026: o Members de antes não o manda.
+   */
+  playId: IdentityUuidSchema.nullable().optional(),
 })
 export type PedidoMural = z.infer<typeof PedidoMuralSchema>
 

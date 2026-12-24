@@ -217,6 +217,13 @@ export default defineConfig({
               test: /[\\/](?:studio[\\/]src[\\/](?:state[\\/](?:editableProjectValidation|projectValidation|proTree)|preview[\\/](?:permissionGuard|csp)|core[\\/]proAssistance)|core[\\/]src[\\/]studio[\\/](?:pro-assistance|project-pro-metadata|project-document|project-multiplayer)|core[\\/]src[\\/]multiplayer[\\/]manifest-schema)\.ts$/,
             },
             {
+              // The Pro runtime bridge and the two contracts the project player also reads. The
+              // Explorador gallery plays a game without the editor (24/12/2026); as a second lazy
+              // consumer it split each contract into its own request in the Code mode.
+              name: 'studio-pro-runtime-bridge',
+              test: /[\\/]core[\\/]src[\\/]studio[\\/](?:pro-console|pro-dependencies|pro-publication|pro-runtime-bridge|pro-storage)\.ts$/,
+            },
+            {
               // Blockly-only presentation remains absent from source-only modes.
               name: 'studio-blockly-presentation',
               test: /(?:[\\/]studio[\\/]src[\\/](?:blockly[\\/](?:theme|themeColors|blocks[\\/]mutatorEvents|fields[\\/]declaringBlocks)|components[\\/]blocks[\\/]blocklyHistory)\.ts$|[\\/]blockly[\\/]msg[\\/]pt-br\.m?js$)/,

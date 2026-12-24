@@ -8,14 +8,18 @@ import {
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { useModalA11y } from '@sistemazero/ui/use-modal-a11y'
-import { Archive, RefreshCw } from 'lucide-react'
+import { Archive, Play, RefreshCw } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { useRef, useState } from 'react'
 import { toast } from 'sonner'
+import { bandVisual } from '@/lib/band-visual'
 import { cn } from '@/lib/cn'
 import { ChestClosedFallback, ChestIcon } from '../chest-icon'
 import { ChestReward } from '../chest-reward'
+import { JanelaDoExplorador } from '../explorador/janela'
+import { corDa, FaiscaBotao } from '../faisca/faisca-parts'
 import { KidsMascot } from '../mascot'
+import { usePlatformBand } from '../platform-supports'
 import { UnitAnimationThumb } from './unit-animation'
 
 /**
@@ -32,6 +36,23 @@ export interface TrackChestTarget {
 }
 
 type ChestClaim = { xpAwarded?: number; coinsAwarded?: number }
+
+/** O que falta para o baú abrir, para a janela do baú fechado no Explorador. */
+export interface FaltaParaOBau {
+  readonly quantos: number
+  /** Tudo o que falta é curso ("Faltam 3 cursos"); senão, "etapas". */
+  readonly soCursos: boolean
+  readonly proximo: { readonly titulo: string; readonly href: string | null } | null
+}
+
+/** "Faltam 3 cursos. O próximo é “Guarda-estrelas”." */
+export function frasesDoQueFalta({ quantos, soCursos, proximo }: FaltaParaOBau): string[] {
+  const nome = soCursos ? 'curso' : 'etapa'
+  return [
+    quantos === 1 ? `Falta 1 ${nome}.` : `Faltam ${quantos} ${nome}s.`,
+    ...(proximo ? [`O próximo é “${proximo.titulo}”.`] : []),
+  ]
+}
 
 /** O baú como nó do caminho da trilha: o diâmetro do nó e de que lado fica o nome. */
 export interface BauNoCaminho {
@@ -95,6 +116,7 @@ export function TrackChest({
   big = false,
   readOnly = false,
   faisca = false,
+  falta = null,
   no,
 }: {
   target: TrackChestTarget
@@ -106,6 +128,8 @@ export function TrackChest({
   readOnly?: boolean
   /** A Faísca: a falha vira o recado parado ao lado do baú (com o Ouvir), não o aviso do canto. */
   faisca?: boolean
+  /** O que falta para abrir. No Explorador, tocar no baú fechado conta isso (24/12/2026). */
+  falta?: FaltaParaOBau | null
   /**
    * No caminho da trilha, o baú é o último nó da unidade, desenhado como o baú do módulo na página
    * do curso (`kids-node--chest`), com o nome e a linha ao lado como os nomes das etapas.
@@ -116,9 +140,12 @@ export function TrackChest({
   const [abrindo, setAbrindo] = useState(false)
   const [abertoAgora, setAbertoAgora] = useState(false)
   const [falhou, setFalhou] = useState(false)
+  const explorador = bandVisual(usePlatformBand()) === 'explorador' && !sober
+  const [contando, setContando] = useState(false)
+  const contaOQueFalta = explorador && estadoDoBau(abertoAgora, chest) === 'fechado' && falta
   const [premio, setPremio] = useState<{ xp: number; coins: number } | null>(null)
   const raiz = useRef<HTMLDivElement>(null)
-  const estado = abertoAgora ? 'aberto' : chest.state
+  const estado = estadoDoBau(abertoAgora, chest)
   const { title, line } = chestLabels(target, { ...chest, state: estado }, sober)
 
   async function abrir() {
@@ -166,6 +193,61 @@ export function TrackChest({
         }
       />
     ) : null
+
+  const janelas = (
+    <>
+      {contando && falta ? (
+        <JanelaDoExplorador
+          titulo="O baú abre quando a unidade terminar."
+          texto={frasesDoQueFalta(falta).join(' ')}
+          arte={<ChestClosedFallback className="size-32" />}
+          onClose={() => setContando(false)}
+          acoes={(fecharJanela) =>
+            falta.proximo?.href ? (
+              <FaiscaBotao
+                href={falta.proximo.href}
+                className="fx-botao--ex flex-1"
+                icone={<Play className="size-6" fill="currentColor" aria-hidden />}
+              >
+                {falta.soCursos ? 'Continuar o curso' : 'Continuar'}
+              </FaiscaBotao>
+            ) : (
+              <button
+                type="button"
+                onClick={fecharJanela}
+                className="fx-botao fx-botao--ex flex-1"
+                style={corDa('aprender')}
+              >
+                Voltar à trilha
+              </button>
+            )
+          }
+        />
+      ) : null}
+      {explorador && falhou && estado === 'pronto' ? (
+        <JanelaDoExplorador
+          alerta
+          titulo={`${BAU_NAO_ABRIU}.`}
+          texto={BAU_PREMIO_CONTINUA}
+          arte={<ChestClosedFallback className="size-32" />}
+          onClose={() => setFalhou(false)}
+          acoes={
+            <button
+              type="button"
+              data-bau-nao-abriu
+              onClick={() => void abrir()}
+              disabled={abrindo}
+              className="fx-botao fx-botao--ex flex-1"
+              style={corDa('aprender')}
+            >
+              <RefreshCw className="size-6" strokeWidth={2.75} aria-hidden />
+              {abrindo ? 'Abrindo…' : 'Tentar de novo'}
+            </button>
+          }
+        />
+      ) : null}
+    </>
+  )
 
   if (no) {
     const podeAbrir = estado === 'pronto' && !readOnly
@@ -215,7 +297,7 @@ export function TrackChest({
       </span>
     )
     const recado =
-      falhou && podeAbrir ? (
+      falhou && podeAbrir && !explorador ? (
         <div
           role="alert"
           data-trail-obstacle
@@ -256,6 +338,17 @@ export function TrackChest({
               {disco}
               {nome}
             </button>
+          ) : contaOQueFalta ? (
+            <button
+              type="button"
+              onClick={() => setContando(true)}
+              aria-haspopup="dialog"
+              aria-label={`${title}: ver o que falta`}
+              className="kids-node-link relative flex items-center rounded-full border-0 bg-transparent p-0 text-left focus-visible:outline-4 focus-visible:outline-(--sz-ink) focus-visible:outline-offset-4"
+            >
+              {disco}
+              {nome}
+            </button>
           ) : (
             <>
               {disco}
@@ -264,6 +357,7 @@ export function TrackChest({
           )}
         </div>
         {festa}
+        {janelas}
       </>
     )
   }
@@ -299,7 +393,17 @@ export function TrackChest({
           </span>
           <span className="font-bold text-(--sz-ink-muted) text-sm">{line}</span>
         </span>
-        {falhou && estado === 'pronto' && !readOnly ? (
+        {contaOQueFalta ? (
+          <button
+            type="button"
+            onClick={() => setContando(true)}
+            aria-haspopup="dialog"
+            className="fx-botao fx-botao--ex fx-botao--branco ml-auto text-(--sz-ink)"
+          >
+            Ver o que falta
+          </button>
+        ) : null}
+        {falhou && estado === 'pronto' && !readOnly && !explorador ? (
           <div role="alert" data-bau-nao-abriu className="flex flex-wrap items-center gap-3">
             <BauNaoAbriuFala />
             <BauTentarDeNovo abrindo={abrindo} onClick={() => void abrir()} />
@@ -317,8 +421,13 @@ export function TrackChest({
         ) : null}
       </div>
       {festa}
+      {janelas}
     </>
   )
+}
+
+function estadoDoBau(abertoAgora: boolean, chest: LearnerTrackChestView) {
+  return abertoAgora ? 'aberto' : chest.state
 }
 
 /** O Zappy pensando e as duas frases do baú que não abriu, com o Ouvir. */

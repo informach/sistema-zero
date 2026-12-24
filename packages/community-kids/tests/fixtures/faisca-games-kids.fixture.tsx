@@ -600,9 +600,15 @@ test('a biblioteca do Explorador vira o mapa da expedição: 32 paradas, 8 acamp
   expect(
     container.querySelector('img[src="/ilustra/dede-flat.webp"]')?.getAttribute('alt') ?? null,
   ).toBe('')
-  expect(
-    screen.getByRole('heading', { level: 1, name: 'Detetives dos números e das formas' }),
-  ).toBeTruthy()
+  expect(screen.getByRole('heading', { level: 1, name: 'Expedição dos Números' })).toBeTruthy()
+  expect(screen.getByText('Matemática · Explorador · Básico')).toBeTruthy()
+  // O Começar abre a parada de agora, a mesma do link dela no mapa.
+  const comecar = screen.getByRole('link', { name: `Começar: ${primeira?.title}` })
+  expect(comecar.getAttribute('href')).toBe(
+    screen.getByRole('link', { name: /^Parada 1:/ }).getAttribute('href'),
+  )
+  fireEvent.click(screen.getByRole('button', { name: 'Para o adulto' }))
+  expect(screen.getByText('O que cada parada treina')).toBeTruthy()
   // Sem o seletor de nível: o Explorador só tem o Básico e não se mistura com a Faísca.
   expect(screen.queryByRole('navigation', { name: 'Nível' })).toBeNull()
   expect(

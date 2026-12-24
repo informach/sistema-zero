@@ -43,6 +43,7 @@ import type {
   DeleteOwnCommentInput,
   DeleteOwnCommentOutcome,
   FirstVisibleCommentsOpts,
+  JogoCitado,
   ListCommentsOpts,
   ListThreadsOpts,
   MoveShowcaseThreadInput,
@@ -164,9 +165,33 @@ const toComment = (r: CommentRow): Comment => ({
   body: r.body,
   status: r.status,
   replyToId: r.replyToId,
+  playId: r.playId ?? null,
   createdAt: r.createdAt,
   editedAt: r.editedAt,
 })
+
+/** Os jogos do Mural citados numa conversa que ainda estão no ar (24/12/2026). */
+export async function readCitedGames(
+  db: Pick<Database, 'select'>,
+  playIds: readonly string[],
+  audience: 'adult' | 'kids',
+): Promise<JogoCitado[]> {
+  const rows = await db
+    .select({ playId: threads.playId, titulo: threads.title, capa: threads.coverImageUrl })
+    .from(threads)
+    .innerJoin(channels, eq(channels.id, threads.channelId))
+    .innerJoin(spaces, eq(spaces.id, channels.spaceId))
+    .where(
+      and(
+        inArray(threads.playId, [...new Set(playIds)]),
+        eq(threads.isShowcase, true),
+        eq(threads.status, 'visible'),
+        isNull(spaces.institutionId),
+        eq(spaces.audience, audience),
+      ),
+    )
+  return rows.flatMap((row) => (row.playId ? [{ ...row, playId: row.playId }] : []))
+}
 
 /**
  * Clínica (lote 17): só o conteúdo de quem é participante AGORA do servidor. Tirar a autorização
@@ -740,6 +765,14 @@ export class DrizzleThreadRepository implements ThreadRepository {
         return result
       },
     )
+  }
+
+  async citedShowcaseGames(
+    playIds: readonly string[],
+    audience: 'adult' | 'kids',
+    _context?: HubActorIdentityContext,
+  ): Promise<JogoCitado[]> {
+    return playIds.length === 0 ? [] : readCitedGames(this.db, playIds, audience)
   }
 
   async hasVisibleShowcasePlayId(
@@ -1634,6 +1667,7 @@ export class DrizzleThreadRepository implements ThreadRepository {
           body: input.body,
           status: input.status,
           replyToId: input.replyToId,
+          playId: input.playId ?? null,
           createdAt: input.now,
           editedAt: null,
         })

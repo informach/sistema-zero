@@ -1,4 +1,5 @@
 import type { AgeBand } from '@sistemazero/core/age-bands'
+import { FerramentaForaDoAcesso, PortaDoExplorador } from './explorador/ferramenta-fechada'
 import { KidsLockedProduct } from './kids-locked-product'
 
 /** Gostinho do que a criança encontra no Pinta quando liberar. */
@@ -22,13 +23,15 @@ export function KidsLockedPinta({
   earned?: boolean
 }) {
   return (
-    <KidsLockedProduct
-      product="pinta"
-      opensAt={opensAt}
-      earned={earned}
-      title="Pinta"
-      intro="O Pinta é o ateliê onde você desenha os personagens, cenários e peças dos seus jogos! 🎨✨"
-      preview={PREVIEW}
-    />
+    <PortaDoExplorador porta={<FerramentaForaDoAcesso ferramenta="pinta" earned={earned} />}>
+      <KidsLockedProduct
+        product="pinta"
+        opensAt={opensAt}
+        earned={earned}
+        title="Pinta"
+        intro="O Pinta é o ateliê onde você desenha os personagens, cenários e peças dos seus jogos! 🎨✨"
+        preview={PREVIEW}
+      />
+    </PortaDoExplorador>
   )
 }

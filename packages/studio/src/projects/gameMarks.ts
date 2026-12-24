@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCaixaDosTirados } from '@sistemazero/ui/creator-gallery-band-caixa'
+import { useCallback, useEffect, useRef } from 'react'
 
 /**
  * As marcas dos jogos guardadas pelo host (galeria do Estúdio da Faísca, 18/12/2026). Decisões
@@ -16,11 +17,9 @@ export interface StudioGameMarksAdapter {
   }>
   /** Guarda a marca do jogo tirado. Lança quando não gravou (o jogo volta à galeria). */
   remove(itemId: string, name: string): Promise<void>
-  /** O aparelho apagou de vez (`deleted`) ou aplicou o nome novo (`applied`). */
-  resolve(markId: string, resolution: 'deleted' | 'applied'): Promise<void>
+  /** Apagou de vez (`deleted`), aplicou o nome novo (`applied`) ou a criança trouxe de volta. */
+  resolve(markId: string, resolution: 'deleted' | 'applied' | 'restored'): Promise<void>
 }
-
-const EMPTY: ReadonlySet<string> = new Set()
 
 /**
  * Lê as marcas uma vez por lista montada, depois da primeira leitura dos projetos: esconde os
@@ -32,7 +31,7 @@ export function useStudioGameMarks(
   projectIds: readonly string[] | null,
   onChanged: (projectId?: string) => void,
 ) {
-  const [hidden, setHidden] = useState<ReadonlySet<string>>(EMPTY)
+  const { hidden, tirados, ler, guardar, trazer } = useCaixaDosTirados(adapter)
   const changedRef = useRef(onChanged)
   changedRef.current = onChanged
   const ready = adapter !== undefined && projectIds !== null
@@ -53,7 +52,7 @@ export function useStudioGameMarks(
       const here = new Set(idsRef.current ?? [])
       // Nunca usar o relógio do aparelho para decidir uma exclusão definitiva.
       const now = Date.parse(marks.checkedAt ?? '')
-      setHidden(new Set(marks.removed.map((mark) => mark.itemId)))
+      ler(marks.removed)
       const expired = marks.removed.filter(
         (mark) => here.has(mark.itemId) && Date.parse(mark.expiresAt) <= now,
       )
@@ -86,16 +85,16 @@ export function useStudioGameMarks(
     return () => {
       alive = false
     }
-  }, [ready, adapter])
+  }, [ready, adapter, ler])
 
   const remove = useCallback(
     async (itemId: string, name: string) => {
       if (!adapter) return
       await adapter.remove(itemId, name)
-      setHidden((current) => new Set(current).add(itemId))
+      guardar(itemId)
     },
-    [adapter],
+    [adapter, guardar],
   )
 
-  return { hidden, remove: adapter ? remove : null }
+  return { hidden, tirados, remove: adapter ? remove : null, restore: trazer }
 }

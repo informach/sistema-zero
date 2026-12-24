@@ -15,7 +15,20 @@ export const ROOM_FOCUS_ZOOM = 4
  */
 export interface RoomZoomRequest {
   id: number
-  kind: 'in' | 'out' | 'reset' | 'focus'
+  /** `turn`: vira a vista para o próximo ângulo (o Explorador, 24/12/2026). */
+  kind: 'in' | 'out' | 'reset' | 'focus' | 'turn'
   target?: [number, number, number]
   factor?: number
+}
+
+/** O quarto só tem duas paredes de fundo: a vista vira até aqui para cada lado (radianos). */
+export const ROOM_TURN = 0.5
+/** Os três ângulos de "Girar o quarto", na ordem: do meio para a direita, a esquerda e o meio. */
+export function nextRoomTurn(azimuth: number): number {
+  const middle = Math.PI / 4
+  const stops = [middle, middle + ROOM_TURN, middle - ROOM_TURN]
+  let near = 0
+  for (let i = 1; i < stops.length; i++)
+    if (Math.abs((stops[i] ?? 0) - azimuth) < Math.abs((stops[near] ?? 0) - azimuth)) near = i
+  return stops[(near + 1) % stops.length] ?? middle
 }

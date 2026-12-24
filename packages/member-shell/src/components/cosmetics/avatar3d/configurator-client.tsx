@@ -3,7 +3,7 @@
 import type { MoldeDoVestuario } from '@sistemazero/arquipelago-contracts'
 import dynamic from 'next/dynamic'
 import type { AvatarReturnPath } from '../../../lib/avatar-return'
-import { KidsMascot } from '../presentation'
+import { EsperaDaFaixa } from '../../estados/estados-da-faixa'
 import type { CosmeticsSkin } from '../skin'
 
 /**
@@ -22,6 +22,12 @@ const AdultAvatarConfiguratorLoader = dynamic(
   { ssr: false, loading: () => <AdultConfiguratorLoading /> },
 )
 
+/** A tela do Explorador (24/12/2026) mora num módulo próprio: as outras faixas não a baixam. */
+const AvatarConfiguratorExplorador = dynamic(
+  () => import('./configurator-explorador').then((m) => m.AvatarConfiguratorExplorador),
+  { ssr: false, loading: () => <ConfiguratorLoading /> },
+)
+
 function AdultConfiguratorLoading() {
   return (
     <div className="sz-cos-av" data-state="loading">
@@ -37,10 +43,7 @@ function ConfiguratorLoading() {
     // Espelha a raiz do configurador: imersivo no celular, em fluxo a partir do `md` (senão o
     // esqueleto cobriria a barra da esquerda enquanto o 3D carrega).
     <div className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-3 bg-background md:static md:z-auto md:h-full md:min-h-0 md:flex-1">
-      <KidsMascot expression="thinking" className="size-24 animate-pulse" />
-      <p className="[font-family:var(--font-display)] font-bold text-muted-foreground">
-        Preparando seu avatar 3D…
-      </p>
+      <EsperaDaFaixa ferramenta="personagem" />
     </div>
   )
 }
@@ -51,11 +54,17 @@ export function AvatarConfiguratorClient({
   skin = 'kids',
   onReturn,
   festa,
+  visual,
+  rostos,
 }: {
   returnTo: AvatarReturnPath
   skin?: CosmeticsSkin
   onReturn?: (saved: boolean) => void
   festa?: MoldeDoVestuario['festa']
+  /** O desenho da faixa, quando ela tem o seu. */
+  visual?: 'explorador'
+  /** Os rostos da pergunta "Quais roupas você quer ver?" (as imagens moram no app). */
+  rostos?: { menina: string; menino: string }
 }) {
   // Fundo da cena casa com o tema DA COMUNIDADE (hoje só claro), não com a
   // preferência do SO — igual ao Estúdio (`studio-full-client`). Cosmético; `resolvedTheme` pode
@@ -70,6 +79,15 @@ export function AvatarConfiguratorClient({
         returnTo={returnTo}
         onReturn={onReturn}
         festa={festa}
+      />
+    )
+  if (visual === 'explorador')
+    return (
+      <AvatarConfiguratorExplorador
+        returnTo={returnTo}
+        onReturn={onReturn}
+        festa={festa}
+        rostos={rostos}
       />
     )
   return <AvatarConfigurator dark={false} returnTo={returnTo} onReturn={onReturn} festa={festa} />

@@ -65,9 +65,12 @@ const loadSceneWorkshop = () =>
 function InitialAssetOpener({
   id,
   onOpen,
+  onMissing,
 }: {
   id: string | undefined
   onOpen: (id: string) => void
+  /** `true` = a galeria já conta que a criação sumiu, sem o aviso flutuante. */
+  onMissing: () => boolean
 }): null {
   const ready = useGallery((state) => state.loaded && !state.syncing)
   const exists = useGallery((state) => id !== undefined && state.assets.some((a) => a.id === id))
@@ -84,8 +87,9 @@ function InitialAssetOpener({
     if (exists && !unreadable) onOpen(id)
     // Criação que não está neste aparelho (nem desceu da nuvem): a galeria abre e AVISA,
     // em vez de ficar muda (o "Editar" do Estúdio chega por aqui).
-    else showToast(unreadable ? COPY.gallery.recoveryHint : COPY.gallery.creationGone)
-  }, [id, ready, exists, unreadable, onOpen, showToast])
+    else if (unreadable || !onMissing())
+      showToast(unreadable ? COPY.gallery.recoveryHint : COPY.gallery.creationGone)
+  }, [id, ready, exists, unreadable, onOpen, onMissing, showToast])
   return null
 }
 
@@ -219,9 +223,23 @@ export function MoldaApp({
     })
   }, [gallery, onChange])
 
+  // O Explorador tem a página "Este modelo não está mais aqui", com o caminho para a caixa.
+  const contaQueSumiu = adapterValue.presentation?.band === 'explorador'
+  const [missingModel, setMissingModel] = useState(false)
+  const onMissing = useCallback(() => {
+    setMissingModel(contaQueSumiu)
+    return contaQueSumiu
+  }, [contaQueSumiu])
   const context = useMemo(
-    () => ({ adapter: adapterValue, gallery, persistence: persist, scene }),
-    [adapterValue, gallery, persist, scene],
+    () => ({
+      adapter: adapterValue,
+      gallery,
+      persistence: persist,
+      scene,
+      missingModel,
+      forgetMissingModel: () => setMissingModel(false),
+    }),
+    [adapterValue, gallery, persist, scene, missingModel],
   )
 
   return (
@@ -272,7 +290,11 @@ export function MoldaApp({
                     onBack={() => setScreen({ type: 'gallery' })}
                   />
                 )}
-                <InitialAssetOpener id={adapterValue.initialAssetId} onOpen={open} />
+                <InitialAssetOpener
+                  id={adapterValue.initialAssetId}
+                  onOpen={open}
+                  onMissing={onMissing}
+                />
                 <InitialModelOpener model={initialModel} onOpen={openMolde} />
               </ToastProvider>
             </MoldaToolAccessProvider>

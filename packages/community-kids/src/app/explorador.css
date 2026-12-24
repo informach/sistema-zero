@@ -1,0 +1,34 @@
+/*
+ * O que é comum às páginas do Explorador (proposta de 24/12/2026).
+ *
+ * O Ouvir: branco, com a letra e o desenho maiores. Fica fora de camada porque as utilitárias do botão
+ * da `ui` (fundo, letra e tamanho do ícone) ganham da regra em camada do `fx-ouvir`.
+ */
+html[data-sz-faixa-plataforma="explorador"] .sz-zappy-ouvir.fx-ouvir {
+  border: 0;
+  background: #fff;
+  color: var(--sz-action);
+  font-weight: 900;
+  font-size: 1.1875rem;
+}
+html[data-sz-faixa-plataforma="explorador"] .sz-zappy-ouvir.fx-ouvir svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+/* No alto da página, no celular, o Ouvir é só o desenho; a palavra fica para o leitor de tela. */
+@media (width < 40rem) {
+  html[data-sz-faixa-plataforma="explorador"] .sz-zappy-ouvir.fx-ouvir--topo {
+    width: 3.25rem;
+    height: 3.25rem;
+    padding: 0;
+  }
+  html[data-sz-faixa-plataforma="explorador"] .sz-zappy-ouvir.fx-ouvir--topo > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

@@ -94,7 +94,7 @@ try {
       const key = `${family.family}.${family.modes[0].id}`
       await page.getByLabel('Modelo da prova', { exact: true }).selectOption(key)
       await page.locator(`[data-mode="${key}"] [aria-label="Montagem do laboratório"]`).waitFor()
-      await page.getByText('Preparando a ferramenta…', { exact: true }).waitFor({ state: 'hidden' })
+      await page.getByText('Preparando as peças', { exact: true }).waitFor({ state: 'hidden' })
       assert.equal(
         await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
         true,

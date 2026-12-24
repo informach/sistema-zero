@@ -259,10 +259,10 @@ export const JavaScriptProjectPlayer = forwardRef<HTMLIFrameElement, StudioProje
         loadState.status === 'ready' &&
         confirmedProGeneration !== loadState.generation)
     const statusMessage = loading
-      ? 'Carregando o motor do jogo…'
+      ? 'Preparando o jogo'
       : loadState.status === 'ready'
         ? 'Jogo pronto.'
-        : 'Não foi possível carregar o motor deste jogo.'
+        : 'O jogo não abriu.'
 
     return (
       <>

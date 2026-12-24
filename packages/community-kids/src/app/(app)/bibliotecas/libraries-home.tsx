@@ -17,6 +17,7 @@ import {
   cataloguePageQuery,
   useCataloguePage,
 } from '@sistemazero/member-shell/components/activity-library/catalogue-page'
+import { EsperaDaFaixa } from '@sistemazero/member-shell/components/estados/estados-da-faixa'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { Button } from '@sistemazero/ui/button'
 import { BookOpen, Users } from 'lucide-react'
@@ -27,7 +28,6 @@ import { z } from 'zod'
 import {
   FAISCA_ATIVIDADES_ABRINDO,
   FAISCA_ATIVIDADES_NAO_VIERAM,
-  FaiscaEspera,
   FaiscaNaoAbriu,
   FaiscaPedacoNaoVeio,
   FaiscaVazio,
@@ -168,12 +168,11 @@ export function LibrariesHome({ subjectKey }: { subjectKey: string }) {
       <KidsAccessUnavailable title="Não deu para abrir as bibliotecas" onRetry={load} />
     )
   if (!home || !catalog.page)
-    return faisca ? (
-      <FaiscaEspera frase={FAISCA_ATIVIDADES_ABRINDO} zappy tentarDeNovo={() => void load()} />
-    ) : (
-      <p role="status" aria-busy="true">
-        Carregando as bibliotecas...
-      </p>
+    return (
+      <EsperaDaFaixa
+        ferramenta="mapa"
+        frase={faisca ? FAISCA_ATIVIDADES_ABRINDO : 'Abrindo as bibliotecas'}
+      />
     )
   const continuing = home.attempts.filter((attempt) => OPEN.has(attempt.state))
   return (

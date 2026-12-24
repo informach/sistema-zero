@@ -1,9 +1,12 @@
 import { muralExigePedido } from '@sistemazero/core/mural/pedidos'
 import { saoPauloDayKey } from '@sistemazero/core/time'
-import { MuralMostrarExplorador } from '@/components/kids/explorador/mural-mostrar'
+import { MuralFechado } from '@/components/kids/explorador/convivio-fechado'
+import { abrirDoEndereco } from '@/components/kids/explorador/convivio-tipos'
 import { KidsLockedMural } from '@/components/kids/kids-locked-mural'
 import { KidsSpaceViewClient } from '@/components/kids/kids-space-view-client'
+import { MuralMostrarFaixas } from '@/components/kids/mural-mostrar-faixas'
 import { bandTheme, bandVisual, jeitoDeProjeto } from '@/lib/band-visual'
+import { convivioDoMural } from '@/server/convivio'
 import { getChallengeReadonly } from '@/server/members'
 import { criacoesParaMostrar, pedidosDoMural } from '@/server/mural-pedidos'
 import { getKidsPlatformContext } from '@/server/platform-context'
@@ -19,7 +22,11 @@ export const dynamic = 'force-dynamic'
  * o hub devolve BLOQUEADO (teaser) e mostramos `KidsLockedMural`. O Mural é independente
  * do Clube (produto próprio, dado de bônus no desafio do 1º jogo).
  */
-export default async function MuralPage() {
+export default async function MuralPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>
+}) {
   // Posse do Estúdio Completo + RANK do aluno → "Fazer a minha versão" (remix) nos
   // cards (`loadRemixTier`). O tema do DESAFIO do mês alimenta a prateleira do topo — visível a
   // quem vê o Mural (participar é que exige Clube+Estúdio; ver não).
@@ -39,8 +46,15 @@ export default async function MuralPage() {
           .catch(() => false)
       : false
   const faixa = bandVisual(platform.presentationBand)
+  // O Mural próprio do Explorador (24/12/2026): mostrar uma criação sempre passa por um adulto.
+  const convivio =
+    faixa === 'explorador'
+      ? await convivioDoMural(session, abrirDoEndereco(await searchParams))
+      : null
+  // Nas outras faixas o pedido vale pela idade: menos de 13 anos, ou sem a data de nascimento.
   const profile = mine?.status === 200 ? mine.body?.profile : null
   const [criacoes, pedidos] =
+    !convivio &&
     session?.kids?.kind === 'student' &&
     !session.act &&
     muralExigePedido(profile?.id === session.id ? profile.birthDate : null, saoPauloDayKey())
@@ -62,15 +76,16 @@ export default async function MuralPage() {
         session && !session.kids && ['superadmin', 'admin', 'staff'].includes(session.role ?? ''),
       )}
       mode="wall"
-      lockedView={<KidsLockedMural />}
+      lockedView={faixa === 'explorador' ? <MuralFechado /> : <KidsLockedMural />}
       unavailableTitle="Mural dos Criadores"
       remixTier={remixTier}
       challenge={challenge}
       turma={turma}
       construtor={jeitoDeProjeto(faixa)}
       faixa={faixa}
+      convivio={convivio}
       mostrarNoMural={
-        criacoes ? <MuralMostrarExplorador criacoes={criacoes} pedidosIniciais={pedidos} /> : null
+        criacoes ? <MuralMostrarFaixas criacoes={criacoes} pedidosIniciais={pedidos} /> : null
       }
     />
   )

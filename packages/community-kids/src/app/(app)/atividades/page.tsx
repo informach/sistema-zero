@@ -1,5 +1,7 @@
 import { redirect } from 'next/navigation'
 import { KidsBackButton } from '@/components/kids/back-button'
+import { ParaFazerDoExplorador } from '@/components/kids/explorador/explorador-pedidos'
+import { ExploradorTopo } from '@/components/kids/explorador/pagina'
 import { KidsBand } from '@/components/kids/kids-band'
 import { backToSection } from '@/components/kids/nav'
 import { type ParaFazerLook, ParaFazerPagina } from '@/components/kids/para-fazer/para-fazer'
@@ -34,6 +36,20 @@ export default async function ParaFazerPage() {
       : visual
         ? { kind: 'faixa', visual }
         : { kind: 'kids' }
+  if (visual === 'explorador')
+    return (
+      <KidsBand tone="creme" innerClassName="flex flex-col gap-8">
+        <ExploradorTopo
+          titulo="Pedidos para você"
+          fala={[
+            'Pedidos para você.',
+            'O que a escola e a sua família pediram, e o que você começou.',
+          ]}
+          voltar={{ href: '/trilhas', rotulo: 'Voltar para Aprender' }}
+        />
+        <ParaFazerDoExplorador view={view} courseSlugs={courseSlugs} />
+      </KidsBand>
+    )
   return (
     <KidsBand tone="creme" innerClassName="flex flex-col gap-6">
       <header className="flex flex-col gap-2">

@@ -803,6 +803,21 @@ Molda, Pensa e Estúdio da aula passam por elas. O arquivo da espera continua se
 Estúdio da aula só usa a peça quando não há cópia a recuperar. Sem o provedor (Família, Escola,
 testes), nada muda.
 
+Esperas de todas as faixas (24/12/2026): nenhum `<p>Carregando…</p>` solto. `EsperaDaFaixa` recebe o
+momento em `ferramenta` (`MomentoDaEspera`, com a frase em `FRASE_DA_ESPERA`), o `lugar` (`tela`,
+`parte`, `linha`) e, se precisar, outra `frase`. No Kids vira a cena da faixa; sem provedor e sem
+`padrao`, a frase com os pontinhos (`EsperaSimples`). Lista chegando usa `EsqueletoDeCriacoes` ou
+`EsqueletoDeLinhas` (`esqueletos-de-lista.tsx`). O `LessonResume` desenha `RetomarAula` (cartão sóbrio
+com a linha das partes no Família e na Escola; cena no Kids) e recebe `voltar` (o endereço do curso)
+e `capa`. Toda espera tem `aria-busy="true"`: é por ele que o robô de gravação sabe esperar.
+
+Aula do Explorador (24/12/2026): o app pode desenhar o "Preciso de ajuda" pelo `renderHelpForm` do
+player (`LessonHelpFormView`; o envio continua no `LessonSections`, que recebe o texto em `send`) e
+abrir de fora pelo `helpOpener`; sem ele, tudo como antes. `LessonSectionStatus` com `ouvir` mostra só
+o que falta. A avaliação do curso (`avaliar-curso-explorador.tsx`) grava passo a passo pela mesma rota.
+A "outra versão" vira duas cartas com a hora (`duas-versoes-explorador.tsx`, sob demanda) no Estúdio,
+no Pinta e no Molda da aula: "O daqui" só fecha e "O outro" chama a mesma troca das outras faixas.
+
 Parte 2 (16/12/2026): `SeloDeSalvarDaFaixa` (peça opcional `Selo` do provedor) embrulha a pílula do
 `lesson-draft-status.tsx` nos blocos do Pinta, Molda, Estúdio e Pensa. `estadoDoSelo` traduz o
 estado do rascunho (`guardando`, `guardado`, `aqui`, `nao-guardou`, `atualizar`), os blocos passam
@@ -7072,3 +7087,29 @@ e o teste `tests/conheca.test.ts` pegam). A experiência desenha DENTRO da tela 
 ampliada (`hospedeDoTour`), sem `aria-modal` (o vídeo flutuante se esconderia). Estilos em
 `styles/conheca.css`, importado pelo Kids, Família, Escola e Admin (regere o `globals.generated.css`
 da Família e da Escola).
+
+## Quarto e personagem do Explorador (24/12/2026)
+
+`MoradaRoomBuilder` continua dono das regras e entrega `controls` (`MoradaRoomControls`) à View. As
+telas antigas ignoram esse campo; `RoomBuilderViewExplorador` desenha tudo por ele.
+
+- Motivo novo de recusa no core pede uma linha em `fraseDoQuarto`; sem ela, aparece a frase do editor.
+- `nomeDaPeca` tira as marcas do catálogo, e `coresQueMudam` nunca pinta madeira nem metal.
+- `gridOnlyWhenPlacing` mostra a grade só com peça na mão. A foto do quarto é baixada no aparelho e
+  não vai ao servidor.
+- `AvatarConfiguratorClient visual="explorador"` usa o mesmo `useAvatarEditor`. Parte nova da loja
+  precisa entrar em um grupo de `lib/personagem-explorador.ts` (o teste cobra).
+- `live/live-explorador.tsx` tem `PrepararOficina` e `FimDaOficina`. Entrar não depende do teste de
+  microfone, câmera e som.
+- `OwnCertificates` aceita `render` para a tela da faixa.
+
+## Convivência e sessão no Explorador (24/12/2026)
+
+`createComment` repassa `playId` (o jogo citado na resposta do Clube, tipo `HubJogoCitado`); a recusa da
+frase livre é do hub e a rota só repassa o erro. `DocumentSessionBoundary` aceita `janela`, o desenho que o
+host põe no lugar do aviso padrão quando a criança da sessão mudou.
+
+## Galerias do Explorador (24/12/2026)
+
+`components/creator/explorador-host.tsx` entrega às galerias do Explorador a voz, os links e "Ver os cursos"; os
+clientes das quatro ferramentas o montam só nessa faixa. `lib/studio-game-marks.ts` aceita a resolução `restored`.

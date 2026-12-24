@@ -107,8 +107,43 @@ describe('Aprender numa coluna só', () => {
     expect(aprenderDesafios(visao('arquiteto'), 'realizador')).toEqual([])
   })
 
+  // O Explorador tem o desenho próprio desde 24/12/2026: um convite só para os desafios.
+  test('explorador: Para fazer, a trilha em andamento, as outras, o desafio e Para relembrar', () => {
+    const html = renderToStaticMarkup(
+      <AprenderLista
+        look={LOOKS.explorador}
+        band="explorador"
+        view={visao('explorador')}
+        catalog={null}
+        paraFazer={<section id="destaque-para-fazer">Para fazer</section>}
+      />,
+    )
+    const ordem = [
+      'Criação de jogos',
+      'Agora: Etapa 4',
+      'destaque-para-fazer',
+      'Outras trilhas',
+      'Missão Saber',
+      'Arte em quadros',
+      'Quer um desafio?',
+      'Para relembrar',
+    ].map((texto) => html.indexOf(texto))
+    expect(ordem.every((posicao) => posicao >= 0)).toBe(true)
+    expect(ordem).toEqual([...ordem].sort((a, b) => a - b))
+    expect(html).toContain('São da faixa Construtor.')
+    expect(html).toContain('href="/trilhas/desafio"')
+    expect(html).toContain('href="/trilhas/r"')
+    // Um só botão amarelo por página, e o nome sem a faixa que é a da própria criança.
+    expect(html.match(/fx-botao--amarelo/g)).toHaveLength(1)
+    expect(html).not.toContain('· Explorador')
+    for (const fora of ['Missões do dia', 'Liga', 'Para o adulto'])
+      expect([fora, html.includes(fora)]).toEqual([fora, false])
+  })
+
   // A Faísca tem a página própria (tests/faisca-aprender.test.tsx).
-  for (const band of (Object.keys(LOOKS) as AgeBand[]).filter((b) => b !== 'faisca'))
+  for (const band of (Object.keys(LOOKS) as AgeBand[]).filter(
+    (b) => b !== 'faisca' && b !== 'explorador',
+  ))
     test(`${band}: a ordem é Para fazer, trilhas, desafio por último e Para relembrar no fim`, () => {
       const html = renderToStaticMarkup(
         <AprenderLista
@@ -182,7 +217,8 @@ describe('Aprender numa coluna só', () => {
       expect(html).toContain('src="/capa-a-0.png"')
       expect(html).toContain(visao(band).official[0]?.objective ?? '')
       expect(html).toContain('0 de 6 etapas')
-      expect(html).toMatch(/fx-botao[^"]*w-full[^"]*"[^>]*>.*?Começar/)
+      // No Explorador o cartão inteiro é o botão (24/12/2026).
+      if (band !== 'explorador') expect(html).toMatch(/fx-botao[^"]*w-full[^"]*"[^>]*>.*?Começar/)
     })
 
   test('curso só aparece dentro de trilha: sem "Para todas as idades" nem cursos soltos', () => {

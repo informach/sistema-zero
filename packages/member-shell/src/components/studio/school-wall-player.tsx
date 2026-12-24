@@ -8,6 +8,7 @@ import {
   type SchoolWallRuntimeInput,
   schoolWallRuntimeHost,
 } from '../../lib/school-wall-runtime-host'
+import { EsperaDaFaixa } from '../estados/estados-da-faixa'
 
 /**
  * C4 (Sistema Zero Escola, S03): o jogo do mural da escola. O BFF já leu os bytes da versão do
@@ -65,7 +66,7 @@ export function SchoolWallPlayer(props: {
         : null,
     [postId, userId, revision, contentFingerprint, send],
   )
-  if (!project) return <p role="status">Carregando o jogo…</p>
+  if (!project) return <EsperaDaFaixa ferramenta="jogo" lugar="parte" />
   return (
     <StudioProjectPlayer
       project={project}

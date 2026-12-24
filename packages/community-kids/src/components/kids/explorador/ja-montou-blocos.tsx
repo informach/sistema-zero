@@ -1,8 +1,10 @@
 'use client'
 
+import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
 import { Blocks } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { type CSSProperties, useState } from 'react'
+import { cn } from '@/lib/cn'
 import { savePlatformPreference } from '@/lib/save-platform-preference'
 
 /**
@@ -50,12 +52,20 @@ export function JaMontouBlocos({
     >
       <span
         aria-hidden
-        className="grid size-15 shrink-0 place-items-center rounded-[1.1rem] bg-(--sz-over-action) text-(--sz-action)"
+        className={cn(
+          'grid size-15 shrink-0 place-items-center rounded-[1.1rem]',
+          construtor
+            ? 'bg-(--sz-over-action) text-(--sz-action)'
+            : 'bg-(--sz-yellow) text-(--sz-ink) shadow-[inset_0_-4px_0_rgb(0_0_0/0.18)]',
+        )}
       >
         <Blocks className="size-8" />
       </span>
       <div className="min-w-0 flex-1">
-        <h2 id="ja-montou-blocos" className="font-black text-xl">
+        <h2
+          id="ja-montou-blocos"
+          className={construtor ? 'font-black text-xl' : 'sz-display text-2xl leading-tight'}
+        >
           {construtor
             ? 'Você já fez jogos com blocos?'
             : 'Você já montou blocos de programação antes?'}
@@ -68,6 +78,14 @@ export function JaMontouBlocos({
               : 'Assim a gente sabe por onde começar.'}
         </p>
       </div>
+      {construtor ? null : (
+        <ZappyOuvirButton
+          textos={['Você já montou blocos de programação antes?']}
+          rotulo="Ouvir a pergunta"
+          compacto
+          className="fx-ouvir"
+        />
+      )}
       <div className="flex flex-wrap gap-3" role="group" aria-label="Sua resposta">
         {[
           { valor: false, texto: 'Ainda não' },

@@ -308,7 +308,9 @@ for (const variant of [
     const view = render(createElement(LiveClassroom, props))
     expect(slots).toEqual([])
     expect(screen.queryByRole('textbox', { name: 'Código em edição' })).toBeNull()
-    expect(screen.getByText('Preparando seu projeto…').getAttribute('role')).toBe('status')
+    // A professora vê a espera; o aluno, o palco no lugar com o nome para o leitor de tela.
+    const espera = variant.teacher ? 'Abrindo o Estúdio' : 'Preparando seu projeto…'
+    expect(screen.getByText(espera).closest('[role="status"]') !== null).toBe(true)
     await act(async () => device.resolve('device-ready'))
     await screen.findByRole('textbox', { name: 'Código em edição' })
     expect(slots.length).toBeGreaterThan(0)
@@ -359,12 +361,13 @@ for (const teacher of [false, true]) {
         },
       }),
     )
-    expect(screen.getByText('Preparando seu projeto…')).toBeDefined()
+    const espera = teacher ? 'Abrindo o Estúdio' : 'Preparando seu projeto…'
+    expect(screen.getByText(espera)).toBeDefined()
     await act(async () => device.reject(new Error('Device initialization failed')))
     await screen.findByText(
       'Não conseguimos preparar este computador para a sala. Recarregue a página para tentar de novo.',
     )
-    expect(screen.queryByText('Preparando seu projeto…')).toBeNull()
+    expect(screen.queryByText(espera)).toBeNull()
     expect(screen.queryByText('Aula aberta')).toBeNull()
     expect(slots).toEqual([])
   })

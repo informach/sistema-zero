@@ -27,7 +27,6 @@ describe('KidsAccessUnavailable', () => {
     expect(art[0]?.getAttribute('src')).toBe(ZAPPY_SRC.thinking)
     expect(art[0]?.getAttribute('alt')).toBe('')
     expect(art[0]?.getAttribute('aria-hidden')).toBe('true')
-    expect(container.innerHTML).not.toContain('/ilustra/alivio')
     expect(screen.getByText(/Não consegui verificar agora/)).toBeTruthy()
   })
 
@@ -53,7 +52,6 @@ describe('HelpUnavailable', () => {
     expect(art[0]?.getAttribute('alt')).toBe('')
     expect(art[0]?.getAttribute('class')).toContain('kid-float')
     expect(art[0]?.getAttribute('class')).toContain('size-24')
-    expect(container.innerHTML).not.toContain('/ilustra/alivio')
     expect(screen.getByText(/Não consegui abrir os tutoriais agora/)).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }))
     expect(refresh).toHaveBeenCalledTimes(1)

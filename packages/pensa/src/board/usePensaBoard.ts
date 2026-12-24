@@ -10,7 +10,7 @@ import {
   PensaBoardViewSchema,
 } from '@sistemazero/core/pensa'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import type { PensaTransport } from '../core/types'
+import { PensaApiError, type PensaTransport } from '../core/types'
 
 /** One mounted identity, one serialized save. Failed attempts retain their exact request ID. */
 export function usePensaBoard(
@@ -42,6 +42,10 @@ export function usePensaBoard(
   const [busy, setBusy] = useState(false),
     [loading, setLoading] = useState(true),
     [error, setError] = useState<string | null>(null)
+  // O endereço pedia um quadro que não existe mais (só a galeria do Explorador mostra).
+  /** A lista já veio pelo menos uma vez. */
+  const [listed, setListed] = useState(false)
+  const [missing, setMissing] = useState(false)
   const [conflict, setConflict] = useState<PensaBoardView | null>(null)
   const pending = useRef<{ id: string; input: PensaBoardSave; covered?: boolean } | null>(null),
     active = useRef(true),
@@ -51,7 +55,9 @@ export function usePensaBoard(
   const refresh = useCallback(async () => {
     if (singleBoard) return
     const rows = PensaBoardListSchema.parse(await transport.request('/boards'))
-    if (active.current) setItems(rows)
+    if (!active.current) return
+    setItems(rows)
+    setListed(true)
   }, [transport, singleBoard])
   useEffect(() => {
     active.current = true
@@ -66,8 +72,10 @@ export function usePensaBoard(
             confirmDocument(JSON.stringify(found.document))
           }
         }
-      } catch {
-        if (mounted) setError('O quadro não abriu agora. Tente novamente.')
+      } catch (cause) {
+        if (!mounted) return
+        setMissing(cause instanceof PensaApiError && cause.status === 404)
+        setError('O quadro não abriu agora. Tente novamente.')
       } finally {
         if (mounted) setLoading(false)
       }
@@ -198,6 +206,38 @@ export function usePensaBoard(
     setUndo([])
     setRedo([])
   }
+  /**
+   * Uma ideia nova que só abre depois de guardada (a galeria do Explorador mostra a espera e o
+   * que fazer quando não deu). `false` = não foi criada, e nada mudou na tela.
+   */
+  async function createSaved(document: PensaBoardDocument): Promise<boolean> {
+    if (singleBoard || readOnly || dirty || lock.current) return false
+    lock.current = true
+    try {
+      const result = PensaBoardSaveResultSchema.parse(
+        await transport.request(`/boards/${crypto.randomUUID()}`, {
+          method: 'PUT',
+          body: {
+            requestId: crypto.randomUUID(),
+            baseRevision: 0,
+            document: PensaBoardDocumentSchema.parse(document),
+          },
+        }),
+      )
+      if (!active.current) return true
+      if (result.conflict) return false
+      setError(null)
+      setBoard(result.board)
+      confirmDocument(JSON.stringify(result.board.document))
+      setUndo([])
+      setRedo([])
+      return true
+    } catch {
+      return false
+    } finally {
+      lock.current = false
+    }
+  }
   function back() {
     if (singleBoard || dirty || lock.current) return
     setBoard(null)
@@ -275,21 +315,25 @@ export function usePensaBoard(
   async function writeById(
     id: string,
     edit: (document: PensaBoardDocument) => PensaBoardDocument,
-    fresh = false,
+    /** `true` (ou o id novo) = grava como outro quadro. */
+    fresh: boolean | string = false,
   ): Promise<boolean> {
     if (singleBoard || readOnly) return false
     try {
       const source = PensaBoardViewSchema.parse(await transport.request(`/boards/${id}`))
       const document = PensaBoardDocumentSchema.parse(edit(source.document))
       const result = PensaBoardSaveResultSchema.parse(
-        await transport.request(`/boards/${fresh ? crypto.randomUUID() : id}`, {
-          method: 'PUT',
-          body: {
-            requestId: crypto.randomUUID(),
-            baseRevision: fresh ? 0 : source.revision,
-            document,
+        await transport.request(
+          `/boards/${typeof fresh === 'string' ? fresh : fresh ? crypto.randomUUID() : id}`,
+          {
+            method: 'PUT',
+            body: {
+              requestId: crypto.randomUUID(),
+              baseRevision: fresh ? 0 : source.revision,
+              document,
+            },
           },
-        }),
+        ),
       )
       if (active.current) await refresh().catch(() => {})
       return !result.conflict
@@ -326,6 +370,14 @@ export function usePensaBoard(
     blocked: readOnly || busy || pending.current !== null || conflict !== null,
     change,
     create,
+    createSaved,
+    listed,
+    missing,
+    clearError: () => setError(null),
+    forgetMissing() {
+      setMissing(false)
+      setError(null)
+    },
     open,
     back,
     save,

@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import type { MoradaRoomControls } from './morada-room-controls'
 import type { RoomBuilderTab } from './room-builder-model'
 
 /** As duas abas do painel do quarto Kids (26/11/2026): a loja e as peças que já estão nele. */
@@ -37,4 +38,6 @@ export interface MoradaRoomViewProps {
   build?: ReactNode
   /** O selo do salvar sozinho (Kids): sem ele, a pele mostra o botão "Salvar". */
   saveState?: 'idle' | 'saving' | 'saved' | 'error'
+  /** Só no Kids: os dados e os gestos, para a tela que desenha tudo (o Explorador, 24/12/2026). */
+  controls?: MoradaRoomControls
 }

@@ -332,7 +332,7 @@ export function EspacoTopoDaFaixa({
   viewerId: string
   channelIds: string[]
   onOpenThreadById: (id: string) => void
-  /** O "Mostrar uma criação" do Explorador e os pedidos da criança, logo abaixo dos filtros. */
+  /** O "Mostrar uma criação" (pedido ao adulto) e os pedidos da criança, logo abaixo dos filtros. */
   acao?: ReactNode
 }) {
   const frase = space.description || kidsPageCopy(space.audienceBand ?? null).community
@@ -395,7 +395,7 @@ export function EspacoFechamentoDaFaixa({
   wall: boolean
   canPublish: boolean
   canInteract: boolean
-  /** Explorador: mostrar passa pelo pedido ao adulto (o botão fica no topo, não aqui). */
+  /** Mostrar passa pelo pedido ao adulto (o botão fica no topo, não aqui). */
   pedidoAoAdulto?: boolean
 }) {
   const tam = tamanhoFx(faixa ?? null) ? `fx-botao--${tamanhoFx(faixa ?? null)}` : ''

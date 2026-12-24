@@ -1,5 +1,6 @@
 'use client'
 import type { ActivityCataloguePage } from '@sistemazero/core/activity-attempts'
+import { EsperaDaFaixa } from '@sistemazero/member-shell/components/estados/estados-da-faixa'
 import { useNarracaoZappy } from '@sistemazero/member-shell/components/use-narracao-zappy'
 import { useRouter } from 'next/navigation'
 import { type ReactNode, useEffect, useRef, useState } from 'react'
@@ -29,6 +30,7 @@ export function ConstructorMap({
   const narracao = hospedada && temVoz
   const frame = useRef<HTMLIFrameElement>(null)
   const [failure, fail] = useState(false)
+  const [pronto, setPronto] = useState(false)
   const [retry, reload] = useState(0)
   useEffect(() => {
     const controller = new AbortController()
@@ -133,6 +135,7 @@ export function ConstructorMap({
       node.onload = () => {
         if (signal.aborted) return
         node.onload = null
+        setPronto(true)
         node.contentWindow?.postMessage(
           {
             progress,
@@ -163,6 +166,7 @@ export function ConstructorMap({
     })
     return () => {
       controller.abort()
+      setPronto(false)
       parar()
       host.onload = null
       channel.port1.close()
@@ -181,12 +185,17 @@ export function ConstructorMap({
     )
   return (
     <>
-      <iframe
-        ref={frame}
-        sandbox="allow-scripts"
-        title={`Matemática · ${band} · ${levelNames[level]}`}
-        className="block w-full border-0 h-[calc(100dvh-9.5rem)] md:h-dvh"
-      />
+      <div className="relative overflow-hidden">
+        {pronto ? null : <EsperaDaFaixa ferramenta="mapa" />}
+        {/* Só invisível enquanto carrega: escondido, o quadro teria largura zero e o mapa mediria
+            errado (a mesma regra do mapa de Computação). */}
+        <iframe
+          ref={frame}
+          sandbox="allow-scripts"
+          title={`Matemática · ${band} · ${levelNames[level]}`}
+          className={`w-full border-0 h-[calc(100dvh-9.5rem)] md:h-dvh ${pronto ? 'block' : 'invisible absolute inset-0'}`}
+        />
+      </div>
       {extra}
     </>
   )

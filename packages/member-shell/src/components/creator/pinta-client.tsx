@@ -42,6 +42,7 @@ import { PINTA_WORKSHOP_CAPABILITIES } from '../../lib/pinta-workshop-capabiliti
 import { createStudioGameMarks, PINTA_DRAWING_MARKS_API } from '../../lib/studio-game-marks'
 import { NaoAbriuDaFaixa } from '../estados/estados-da-faixa'
 import { EMBEDDED_APP_FRAME, EmbeddedAppLoadingBody } from './embedded-app-loading'
+import { ExploradorHostDaFerramenta } from './explorador-host'
 import { useFaiscaEditorHost } from './faisca-editor-help'
 import { quietGuardianInbox } from './faisca-tool-host'
 import { useFocusMode } from './focus-mode'
@@ -643,19 +644,26 @@ export function PintaClient({
           <HostChromeAnnouncer text={announcement} />
           {/* O wrapper dá ao `h-full` do Pinta uma altura definida. */}
           <div className="flex min-h-0 flex-1 flex-col">
-            <mod.PintaHostChromeProvider value={pintaChrome}>
-              <mod.PintaApp
-                key={`${loadKey}:${handoff?.mission.id ?? 'free'}`}
-                adapter={adapter}
-                // Só a missão que conclui pela oficina (Arquipélago) pede o controle; sem ela, a
-                // galeria pode abrir o cenário grande pela janela focal.
-                {...(onCompletionControlChange
-                  ? { onCompletionControlChange: registrarControle }
-                  : {})}
-                onWorkspaceChange={onWorkspaceChange}
-                {...(persistence ? { persistence } : {})}
-              />
-            </mod.PintaHostChromeProvider>
+            <ExploradorHostDaFerramenta
+              viewerId={viewerId}
+              enabled={audience === 'kids'}
+              voice={voiceInputEnabled}
+              context="Pinta: o nome do meu desenho"
+            >
+              <mod.PintaHostChromeProvider value={pintaChrome}>
+                <mod.PintaApp
+                  key={`${loadKey}:${handoff?.mission.id ?? 'free'}`}
+                  adapter={adapter}
+                  // Só a missão que conclui pela oficina (Arquipélago) pede o controle; sem ela, a
+                  // galeria pode abrir o cenário grande pela janela focal.
+                  {...(onCompletionControlChange
+                    ? { onCompletionControlChange: registrarControle }
+                    : {})}
+                  onWorkspaceChange={onWorkspaceChange}
+                  {...(persistence ? { persistence } : {})}
+                />
+              </mod.PintaHostChromeProvider>
+            </ExploradorHostDaFerramenta>
           </div>
         </>
       )}

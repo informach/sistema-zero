@@ -92,7 +92,8 @@ await runSchoolTabletBrowser(
     await page.waitForFunction(
       () =>
         !document.body.innerText.includes('Carregando o Estúdio') &&
-        !document.body.innerText.includes('Preparando o ambiente Python'),
+        !document.body.innerText.includes('Abrindo o Estúdio') &&
+        !document.body.innerText.includes('Preparando o jogo'),
       undefined,
       { timeout: 60_000 },
     )

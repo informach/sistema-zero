@@ -3,6 +3,7 @@ import { learnerTools } from '@sistemazero/member-shell/lib/learner-tools'
 import { readScoreboard } from '@sistemazero/member-shell/lib/scoreboard'
 import { Trophy } from 'lucide-react'
 import { redirect } from 'next/navigation'
+import { LigaDoExplorador } from '@/components/kids/explorador/espaco/liga'
 import { ConstrutorTopo } from '@/components/kids/explorador/explorador-parts'
 import { FaiscaCabecalho } from '@/components/kids/faisca/faisca-parts'
 import { FocusRefresh } from '@/components/kids/focus-refresh'
@@ -68,6 +69,28 @@ export default async function RankingPage() {
   )
 
   const visual = bandVisual(band)
+  // O Explorador tem a liga em uma tela própria (proposta de 24/12/2026): a liga primeiro, a linha
+  // de quem sobe na lista e o recado da família quando está desligada.
+  if (visual === 'explorador') {
+    const desligada =
+      rankingRead.state === 'hidden-by-parent' || leagueRead.state === 'hidden-by-parent'
+    const fora = rankingRead.state === 'not-in-plan' || leagueRead.state === 'not-in-plan'
+    const conferir =
+      rankingRead.state === 'classification-required' ||
+      leagueRead.state === 'classification-required'
+    return (
+      <>
+        <FocusRefresh />
+        <LigaDoExplorador
+          key={frame.key}
+          estado={desligada ? 'desligada' : fora ? 'fora' : conferir ? 'conferir' : 'ok'}
+          ranking={ranking}
+          liga={league}
+          podePublicar={canPublish}
+        />
+      </>
+    )
+  }
   const frase = `No ranking do mês vale o XP confirmado de ${month ?? 'cada mês'}. Na sua liga, a disputa recomeça toda semana. Você disputa com quem também está na ${bandLabel ? `faixa ${bandLabel}` : 'sua faixa'}.`
   return (
     <>
@@ -102,12 +125,8 @@ export default async function RankingPage() {
         }
         canPublish={canPublish}
         bandLabel={bandLabel}
-        // As divisões e a zona de subida marcada: Explorador, Construtor, Inventor e Arquiteto.
-        divisoes={
-          bandVisual(band) === 'explorador' ||
-          jeitoDeProjeto(bandVisual(band)) ||
-          bandTheme(band) === 'arquiteto'
-        }
+        // As divisões e a zona de subida marcada: Construtor, Inventor e Arquiteto.
+        divisoes={jeitoDeProjeto(bandVisual(band)) || bandTheme(band) === 'arquiteto'}
         descida={jeitoDeProjeto(bandVisual(band))}
       />
     </>

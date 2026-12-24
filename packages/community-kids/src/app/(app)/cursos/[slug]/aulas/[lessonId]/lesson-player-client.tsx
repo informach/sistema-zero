@@ -5,6 +5,7 @@ import { DialogueBlockView } from '@sistemazero/member-shell/components/dialogue
 import {
   type LessonGame,
   type LessonGameSource,
+  type LessonHelpFormView,
   type LessonPlayerContextValue,
   LessonPlayerProvider,
   type ProjectCheckOutcome,
@@ -15,6 +16,7 @@ import {
   useLessonLearning,
 } from '@sistemazero/member-shell/components/lesson-sections'
 import { LessonOutlineContent } from '@sistemazero/member-shell/components/lesson-ui/outline'
+import { badgeInfo, isStreakBadge } from '@sistemazero/member-shell/lib/badge-info'
 import {
   creationSourceFromServer,
   lessonDraftCloudForSource,
@@ -45,6 +47,7 @@ import {
   chaveDaPrevisao,
 } from '@/components/kids/construtor/construtor-aula'
 import type { RatingViewer } from '@/components/kids/course-rating-flow'
+import { AjudaDaAula } from '@/components/kids/explorador/ajuda-da-aula'
 import {
   ExploradorAulaConcluida,
   ExploradorAulaTopo,
@@ -134,9 +137,17 @@ const SHARE_WALLS = createStudioShareWalls()
 
 export function LessonPlayer(props: Props) {
   return (
-    <LessonResume lesson={props.lesson} viewerId={props.viewerId}>
-      {(lesson, reread) => <ResumedLessonPlayer {...props} lesson={lesson} reread={reread} />}
-    </LessonResume>
+    // A retomada fala na faixa da aula, como os blocos dela.
+    <FaixaDaAula band={props.creatorBand ?? null}>
+      <LessonResume
+        lesson={props.lesson}
+        viewerId={props.viewerId}
+        voltar={`/cursos/${encodeURIComponent(props.course.slug)}`}
+        capa={props.course.coverImageUrl}
+      >
+        {(lesson, reread) => <ResumedLessonPlayer {...props} lesson={lesson} reread={reread} />}
+      </LessonResume>
+    </FaixaDaAula>
   )
 }
 
@@ -297,6 +308,19 @@ function ResumedLessonPlayer({
     if (outcome.passed) setUltimaCumprida(outcome)
   }, [])
 
+  const helpOpener = useRef<(() => void) | null>(null)
+  // A barra do Explorador: um pedaço por parte. A de agora é a que está na tela, mesmo já feita.
+  const partesDaBarra = useMemo(() => {
+    const agora = (secao ?? posicaoInicial)?.index ?? 0
+    return (lesson.sections ?? []).map((parte, index) =>
+      index === agora
+        ? ('agora' as const)
+        : lesson.sectionProgress?.sections.find((p) => p.id === parte.id)?.status === 'completed'
+          ? ('feito' as const)
+          : ('depois' as const),
+    )
+  }, [lesson.sections, lesson.sectionProgress, secao, posicaoInicial])
+
   // Numeração global da aula nos círculos da mini-trilha.
   const flatLessons = useMemo(() => course.modules.flatMap((m) => m.lessons), [course.modules])
 
@@ -383,6 +407,15 @@ function ResumedLessonPlayer({
       shareWalls: SHARE_WALLS,
       // P1-14: a ajuda da criança passa pelo roteamento.
       helpRouting: true,
+      // O Explorador pede ajuda pelo botão amarelo do alto, numa janela com respostas de tocar.
+      ...(explorador
+        ? {
+            helpOpener,
+            renderHelpForm: (form: LessonHelpFormView) => (
+              <AjudaDaAula form={form} curso={course.title} />
+            ),
+          }
+        : {}),
       initialPositionSeconds: lesson.positionSeconds,
       learningProgress: learning.progress,
       onLearningProgress: learning.onProgress,
@@ -425,6 +458,7 @@ function ResumedLessonPlayer({
       learning.progress,
       learning.onProgress,
       course.slug,
+      course.title,
       viewerWatermark,
       viewerId,
       messageVoice,
@@ -505,7 +539,7 @@ function ResumedLessonPlayer({
   return (
     <LessonPlayerProvider value={playerContext}>
       {/* A espera e a falha dos blocos de criar na faixa da aula (estados da Faísca, 16/12/2026). */}
-      <FaixaDaAula visual={visual}>
+      <FaixaDaAula band={creatorBand ?? null}>
         <div
           className="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-0"
           // A faixa da proposta visual pinta as peças comuns da aula (`app/faixa-aula.css`).
@@ -542,6 +576,12 @@ function ResumedLessonPlayer({
                   percentual={partesFeitas(lesson.sectionProgress, secao ?? posicaoInicial)}
                   moedas={saldo}
                   aulaNome={construtor ? lesson.title : undefined}
+                  partes={explorador ? partesDaBarra : undefined}
+                  aoPedirAjuda={() => {
+                    if (!helpOpener.current) return false
+                    helpOpener.current()
+                    return true
+                  }}
                 />
               ) : faisca ? (
                 <FaiscaAulaTopo
@@ -698,6 +738,31 @@ function ResumedLessonPlayer({
           />
         ) : celebration && (explorador || construtor) ? (
           <ExploradorAulaConcluida
+            ouvir={explorador}
+            depois={
+              explorador
+                ? {
+                    // Só as que têm apresentação; a de dias seguidos some quando os pais a esconderam.
+                    conquistas: (celebration.gamification?.badgesUnlocked ?? [])
+                      .map((badge) => badge.slug)
+                      .filter(
+                        (slug) =>
+                          badgeInfo(slug) !== null && !(streakHidden && isStreakBadge(slug)),
+                      ),
+                    curso:
+                      celebration.progressAfter.percent === 100 &&
+                      celebration.progress.percent < 100 &&
+                      !celebration.publicationPending
+                        ? {
+                            titulo: course.title,
+                            entrega: course.deliverable ?? null,
+                            capa: course.coverImageUrl,
+                            certificado: course.hasCertificate === true,
+                          }
+                        : null,
+                  }
+                : null
+            }
             ganhos={celebration.gamification}
             jogo={celebration.jogo}
             casos={construtor && ultimaCumprida ? casosQueBatem(ultimaCumprida) : null}
@@ -731,7 +796,6 @@ function ResumedLessonPlayer({
                   viewerId={viewerId}
                   contexto={lesson.title}
                   voz={voiceInput}
-                  desenhar
                 />
               )
             }

@@ -3,11 +3,25 @@
 import { UserAvatar } from '@sistemazero/member-shell/components/user-avatar'
 import { Button } from '@sistemazero/ui/button'
 import { Dialog } from '@sistemazero/ui/dialog'
-import { Award, ExternalLink, LogOut, ShieldCheck, User, Users } from 'lucide-react'
+import {
+  Award,
+  Check,
+  ExternalLink,
+  LogOut,
+  type LucideIcon,
+  RefreshCw,
+  Shield,
+  ShieldCheck,
+  Smartphone,
+  User,
+  Users,
+  X,
+} from 'lucide-react'
 import Link from 'next/link'
-import { useEffect, useRef, useState } from 'react'
+import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { toast } from 'sonner'
+import { bandVisual } from '@/lib/band-visual'
 import { cn } from '@/lib/cn'
 import { profileMenuSubtitle } from '@/lib/gamification-label'
 import { endRenovationVisits } from '@/lib/platform-renovation-visit'
@@ -15,6 +29,11 @@ import { leaveStudy, studyRequest } from '@/lib/study-access-client'
 import type { GamificationMeView, SessionUserWithAvatar } from '@/lib/types'
 import { getUserDisplayName } from '@/lib/user-display'
 import { AvatarWithAura } from './avatar-with-aura'
+import { JanelaDoExplorador } from './explorador/janela'
+import { Ladrilho } from './explorador/pagina'
+import { corDa, type FaiscaParte } from './faisca/faisca-parts'
+import { KidsMascot } from './mascot'
+import { usePlatformBand } from './platform-supports'
 
 /**
  * As iniciais do responsável (sessão da CONTA, sem foto) no `UserAvatar` do member-shell são
@@ -66,6 +85,9 @@ export function UserMenu({
   const [open, setOpen] = useState(false)
   const [busy, setBusy] = useState(false)
   const [confirmLogout, setConfirmLogout] = useState(false)
+  // O Explorador diz a falha numa janela, com o "Tentar de novo" (24/12/2026).
+  const [naoSaiu, setNaoSaiu] = useState<{ forget: boolean } | null>(null)
+  const explorador = bandVisual(usePlatformBand()) === 'explorador' && !user.act
   const ref = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -95,8 +117,11 @@ export function UserMenu({
       }
       await leaveStudy(destination, forget ? user.id : undefined)
     } catch {
-      toast.error('Não foi possível sair agora. Confira a conexão e tente novamente.')
       setBusy(false)
+      if (explorador) {
+        setConfirmLogout(false)
+        setNaoSaiu({ forget })
+      } else toast.error('Não foi possível sair agora. Confira a conexão e tente novamente.')
     }
   }
 
@@ -182,7 +207,85 @@ export function UserMenu({
           {avatar('sm')}
         </button>
       )}
-      {open ? (
+      {open && explorador ? (
+        <MenuDoExplorador
+          nome={displayName}
+          faixa={bandLabel}
+          avatar={avatar('md')}
+          parentAreaHref={parentAreaHref}
+          busy={busy}
+          className={cn(
+            card ? 'bottom-0 left-full ml-7' : 'right-0 mt-2',
+            !card && direction === 'up' && 'bottom-full left-0 mb-2',
+          )}
+          onClose={() => setOpen(false)}
+          onSair={() => void leave('/login')}
+          onEsquecer={() => setConfirmLogout(true)}
+        />
+      ) : null}
+      {confirmLogout && explorador ? (
+        <JanelaDoExplorador
+          titulo="Esquecer este aparelho?"
+          texto="Para entrar de novo, você vai precisar de um código da sua família. Nada do que você fez some."
+          arte={<Ladrilho icone={Smartphone} cor="#46536e" className="size-20" />}
+          onClose={() => setConfirmLogout(false)}
+          acoes={(fechar) => (
+            <>
+              <button
+                type="button"
+                disabled={busy}
+                onClick={fechar}
+                className="fx-botao fx-botao--ex flex-1"
+                style={corDa('inicio')}
+              >
+                <Check className="size-6" strokeWidth={3} aria-hidden />
+                Continuar aqui
+              </button>
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => void leave('/login', true)}
+                className="fx-botao fx-botao--ex fx-botao--branco text-(--sz-ink)"
+              >
+                <LogOut className="size-6" aria-hidden />
+                {busy ? 'Saindo…' : 'Esquecer'}
+              </button>
+            </>
+          )}
+        />
+      ) : null}
+      {naoSaiu ? (
+        <JanelaDoExplorador
+          alerta
+          titulo="Não deu para sair agora."
+          texto="Confira a internet e tente de novo."
+          arte={<KidsMascot expression="thinking" className="size-24" />}
+          onClose={() => setNaoSaiu(null)}
+          acoes={(fechar) => (
+            <>
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => void leave('/login', naoSaiu.forget)}
+                className="fx-botao fx-botao--ex flex-1"
+                style={corDa('inicio')}
+              >
+                <RefreshCw className="size-6" strokeWidth={2.75} aria-hidden />
+                {busy ? 'Saindo…' : 'Tentar de novo'}
+              </button>
+              <button
+                type="button"
+                disabled={busy}
+                onClick={fechar}
+                className="fx-botao fx-botao--ex fx-botao--branco text-(--sz-ink)"
+              >
+                Continuar aqui
+              </button>
+            </>
+          )}
+        />
+      ) : null}
+      {open && !explorador ? (
         <div
           className={cn(
             'absolute z-50 overflow-hidden rounded-2xl border border-border bg-popover text-popover-foreground shadow-lg',
@@ -265,7 +368,7 @@ export function UserMenu({
       {/* ⚠️ No `<body>`, por portal (10/10/2026): montado aqui dentro, o diálogo herdava o
           empilhamento do menu (barra lateral ou de cima) e ficava POR BAIXO do rodapé fixo da
           aula. Só existe aberto, então nunca vai ao HTML do servidor. */}
-      {confirmLogout
+      {confirmLogout && !explorador
         ? createPortal(
             <Dialog
               open={confirmLogout}
@@ -298,6 +401,106 @@ export function UserMenu({
             document.body,
           )
         : null}
+    </div>
+  )
+}
+
+/**
+ * O menu do perfil no Explorador (24/12/2026, prancha MenuPerfil): cinco linhas grandes, cada uma
+ * com a figura na cor da área. Os certificados moram em Meu espaço.
+ */
+function MenuDoExplorador({
+  nome,
+  faixa,
+  avatar,
+  parentAreaHref,
+  busy,
+  className,
+  onClose,
+  onSair,
+  onEsquecer,
+}: {
+  nome: string
+  faixa: string | null
+  avatar: ReactNode
+  parentAreaHref: string
+  busy: boolean
+  className?: string
+  onClose: () => void
+  onSair: () => void
+  onEsquecer: () => void
+}) {
+  const linha =
+    'flex min-h-16 w-full items-center gap-4 rounded-[1.25rem] bg-(--sz-ground-alt) px-3.5 text-left font-black text-lg text-(--sz-ink) disabled:opacity-60'
+  const figura = (icone: LucideIcon, cor: FaiscaParte | `#${string}`) => (
+    <Ladrilho icone={icone} cor={cor} />
+  )
+  return (
+    <div
+      className={cn(
+        'absolute z-50 flex w-[min(26rem,calc(100vw-1.5rem))] flex-col gap-3 rounded-[1.75rem] bg-white p-5 text-(--sz-ink) shadow-[0_0_0_2px_var(--sz-line),0_6px_0_#16213d]',
+        className,
+      )}
+    >
+      <div className="flex items-center gap-4 pb-1">
+        {avatar}
+        <div className="min-w-0 flex-1">
+          <p className="sz-display m-0 truncate text-[1.75rem] leading-tight">{nome}</p>
+          {faixa ? <p className="m-0 font-bold text-(--sz-ink-muted)">{faixa}</p> : null}
+        </div>
+        <button
+          type="button"
+          aria-label="Fechar"
+          onClick={onClose}
+          className="grid size-13 shrink-0 place-items-center rounded-2xl bg-(--sz-ground-alt)"
+        >
+          <X className="size-7" strokeWidth={3} aria-hidden />
+        </button>
+      </div>
+      <Link href="/perfil" onClick={onClose} className={linha}>
+        {figura(User, 'espaco')}
+        Meu espaço
+      </Link>
+      <Link href="/perfis" onClick={onClose} className={linha}>
+        {figura(Users, 'inicio')}
+        Trocar de perfil
+      </Link>
+      <a
+        href={parentAreaHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={onClose}
+        className={linha}
+      >
+        {figura(Shield, 'aprender')}
+        Área da família
+        <ExternalLink className="ml-auto size-5 text-(--sz-ink-muted)" aria-hidden />
+        <span className="sr-only">(abre em outra aba)</span>
+      </a>
+      <button
+        type="button"
+        disabled={busy}
+        className={linha}
+        onClick={() => {
+          onClose()
+          onEsquecer()
+        }}
+      >
+        {figura(Smartphone, '#46536e')}
+        Esquecer este aparelho
+      </button>
+      <button
+        type="button"
+        disabled={busy}
+        className={linha}
+        onClick={() => {
+          onClose()
+          onSair()
+        }}
+      >
+        {figura(LogOut, '#46536e')}
+        Sair
+      </button>
     </div>
   )
 }

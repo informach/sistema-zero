@@ -1,6 +1,7 @@
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
 import { Mail } from 'lucide-react'
 import { redirect } from 'next/navigation'
+import { ExploradorRecados } from '@/components/kids/explorador/convivio-recados'
 import { ConstrutorTopo } from '@/components/kids/explorador/explorador-parts'
 import { FaiscaPedacoNaoVeio } from '@/components/kids/faisca/faisca-estados'
 import { FaiscaCabecalho } from '@/components/kids/faisca/faisca-parts'
@@ -11,6 +12,7 @@ import { KidsSectionHeader } from '@/components/kids/kids-section-header'
 import { KidsStepCard } from '@/components/kids/kids-step-card'
 import { backToSection } from '@/components/kids/nav'
 import { bandVisual, jeitoDeProjeto } from '@/lib/band-visual'
+import { figurasDosRecados } from '@/server/convivio'
 import { listTeacherThreadsReadonly } from '@/server/members'
 import { messageVoiceFor } from '@/server/message-voice'
 import { getKidsPlatformContext } from '@/server/platform-context'
@@ -52,15 +54,23 @@ export default async function RecadosPage() {
   const young = platform.presentationBand === 'faisca' || platform.presentationBand === 'explorador'
   const threads = res.status === 200 ? (res.body?.threads ?? []) : []
   const visual = bandVisual(platform.presentationBand)
+  if (visual === 'explorador')
+    // Os Recados próprios do Explorador (24/12/2026): o pedido de ajuda e o "Algo me incomodou" têm
+    // página, e cada recado mostra a figura do que ele fala.
+    return (
+      <ExploradorRecados
+        recados={res.status === 200 ? threads : null}
+        proxima={res.status === 200 ? (res.body?.nextCursor ?? null) : null}
+        figuras={await figurasDosRecados(threads)}
+      />
+    )
   if (visual) {
     // Os Recados no jeito da faixa (redesenho por faixa, 11/12/2026): o topo da faixa, o pedido de
     // ajuda em botões grandes, as conversas em cartões e o "como funciona" em três passos.
     const frase =
       visual === 'faisca'
         ? 'A equipe fala com você aqui.'
-        : visual === 'explorador'
-          ? 'Veja a resposta da equipe. Você pode responder e pedir ajuda de novo.'
-          : 'Suas dúvidas, devolutivas e conversas com a equipe ficam guardadas aqui.'
+        : 'Suas dúvidas, devolutivas e conversas com a equipe ficam guardadas aqui.'
     return (
       <KidsBand tone="creme" innerClassName="flex flex-col gap-8">
         {jeitoDeProjeto(visual) ? (

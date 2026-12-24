@@ -56,6 +56,36 @@ function challengeItem(view: LearnerTracksView | null, id: string) {
   return items.find((item) => item.id === id) ?? null
 }
 
+/** A trilha e o troféu que veio com ela, para a festa de cada faixa. */
+export function dadosDaTrilha(
+  reward: TrackRewardView,
+  view: LearnerTracksView | null,
+  badges: Badges,
+) {
+  return {
+    trilha: findTrack(view, reward.id),
+    trofeu: unlockedWith(badges, ['track-complete'], reward.at) !== null,
+  }
+}
+
+/** A faixa de onde o desafio vem (só à frente da faixa de agora) e a conquista que nasceu junto. */
+export function dadosDoDesafio(
+  reward: TrackRewardView,
+  view: LearnerTracksView | null,
+  catalog: AgeBandsCatalog | null,
+  badges: Badges,
+) {
+  const faixa = challengeItem(view, reward.id)?.ageBand ?? null
+  const atual = view?.band.band ?? null
+  return {
+    faixaDoDesafio:
+      faixa && (atual === null || compareAgeBands(faixa, atual) > 0)
+        ? bandName(faixa, catalog)
+        : null,
+    conquista: unlockedWith(badges, WENT_BEYOND, reward.at),
+  }
+}
+
 /**
  * A moldura das três festas (pranchas GK-FaixaNova, GK-Trilha e GK-FoiAlem): o cartão no meio da
  * tela com o confete, o selo pequeno em cima, o título, a frase, as pílulas do que entrou e os

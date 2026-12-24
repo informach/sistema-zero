@@ -31,6 +31,7 @@ import {
   type LiveScheduleState,
   liveScheduleState,
 } from '../../lib/live/schedule'
+import { EsqueletoDeLinhas } from '../estados/esqueletos-de-lista'
 import { LiveContentPlanParts } from './live-content-plan-notice'
 import { LiveHomeCopies } from './live-home-copies'
 import {
@@ -91,6 +92,32 @@ const STATE_LABEL: Record<LiveScheduleState, string> = {
   expired: 'Prazo encerrado',
 }
 
+/** Um encontro pronto para desenhar (o Explorador, proposta de 24/12/2026). */
+export interface LearnerMeeting {
+  id: string
+  title: string
+  /** "Hoje, às 16h". */
+  when: string
+  /** "Hoje" ou "13 de dezembro", para o cartão pequeno. */
+  day: string
+  teacher: string | null
+  state: LiveScheduleState
+  recordingPublished: boolean
+  /** Navegação completa (`<a>`): a sala libera a câmera pelos cabeçalhos dela. */
+  href: string
+}
+
+/** A agenda da criança para quem desenha a própria tela (`renderLearner`). */
+export interface LearnerCatalogView {
+  /** `null` enquanto nada chegou. */
+  meetings: readonly LearnerMeeting[] | null
+  error: string | null
+  hasMore: boolean
+  loadingMore: boolean
+  reload: () => void
+  loadMore: () => void
+}
+
 /**
  * A agenda das oficinas ao vivo (redesenho do full review de 14/10/2026). Quem desenha o
  * cabeçalho é a página (Kids e área dos pais), com as peças de cada área.
@@ -100,6 +127,7 @@ export function LiveCatalog({
   empty,
   prepareHref,
   skin = 'kids',
+  renderLearner,
 }: {
   mode?: 'learner' | 'parent' | 'teacher'
   /** Estado vazio da área (com o Zappy, no Kids). */
@@ -108,22 +136,45 @@ export function LiveCatalog({
   prepareHref?: string
   /** A comunidade adulta não tem as classes do Kids. */
   skin?: 'kids' | 'adult'
+  /** Desenha a agenda da criança no lugar do desenho comum; a leitura continua daqui. */
+  renderLearner?: (view: LearnerCatalogView) => ReactNode
 }) {
   return (
     <SkinContext.Provider value={SKINS[skin]}>
-      <Catalog mode={mode} empty={empty} prepareHref={prepareHref} />
+      <Catalog mode={mode} empty={empty} prepareHref={prepareHref} renderLearner={renderLearner} />
     </SkinContext.Provider>
   )
+}
+
+function learnerMeetings(data: LiveCatalogView): LearnerMeeting[] {
+  return [...data.sessions].sort(sortByStart).map((session) => {
+    const cohort = data.cohorts.find((item) => item.id === session.cohortId)
+    const zone = cohort?.timeZone ?? 'America/Sao_Paulo'
+    const start = session.occurrenceStartsAt ?? session.startsAt
+    const when = friendlyWhen(start, zone)
+    return {
+      id: session.id,
+      title: session.title,
+      when,
+      day: /^(Hoje|Amanhã|Ontem),/.exec(when)?.[1] ?? friendlyDay(start, zone),
+      teacher: teacherOf(cohort),
+      state: liveScheduleState(session, zone),
+      recordingPublished: session.recordingPublished === true,
+      href: roomHref('learner', session),
+    }
+  })
 }
 
 function Catalog({
   mode,
   empty,
   prepareHref,
+  renderLearner,
 }: {
   mode: 'learner' | 'parent' | 'teacher'
   empty?: ReactNode
   prepareHref?: string
+  renderLearner?: ((view: LearnerCatalogView) => ReactNode) | undefined
 }) {
   const { card: cardSkin } = useContext(SkinContext)
   const [data, setData] = useState<LiveCatalogView | null>(null)
@@ -168,6 +219,15 @@ function Catalog({
       setLoadingMore(false)
     }
   }
+  if (renderLearner)
+    return renderLearner({
+      meetings: data ? learnerMeetings(data) : null,
+      error,
+      hasMore: Boolean(data?.nextCursor),
+      loadingMore,
+      reload: () => setReload((value) => value + 1),
+      loadMore: () => void loadMore(),
+    })
   if (error && !data)
     return (
       <div role="alert" className={`${cardSkin} space-y-3 p-6`}>
@@ -177,12 +237,7 @@ function Catalog({
         </Button>
       </div>
     )
-  if (!data)
-    return (
-      <p role="status" className={`${cardSkin} p-6 font-semibold`}>
-        Buscando as oficinas…
-      </p>
-    )
+  if (!data) return <EsqueletoDeLinhas frase="Buscando as oficinas" />
   const cohortOf = (session: LiveSessionSummary) =>
     data.cohorts.find((item) => item.id === session.cohortId)
   const zoneOf = (session: LiveSessionSummary) => cohortOf(session)?.timeZone ?? 'America/Sao_Paulo'

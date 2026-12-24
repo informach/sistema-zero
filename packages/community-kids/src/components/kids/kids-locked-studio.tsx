@@ -1,4 +1,5 @@
 import type { AgeBand } from '@sistemazero/core/age-bands'
+import { FerramentaForaDoAcesso, PortaDoExplorador } from './explorador/ferramenta-fechada'
 import { KidsLockedProduct } from './kids-locked-product'
 
 /** Gostinho do que a criança encontra no Estúdio quando liberar. */
@@ -22,13 +23,15 @@ export function KidsLockedStudio({
   earned?: boolean
 }) {
   return (
-    <KidsLockedProduct
-      product="estudio"
-      opensAt={opensAt}
-      earned={earned}
-      title="Estúdio Completo"
-      intro="O Estúdio Completo é onde você cria os seus próprios jogos e apps, do seu jeito! 🎮✨"
-      preview={PREVIEW}
-    />
+    <PortaDoExplorador porta={<FerramentaForaDoAcesso ferramenta="estudio" earned={earned} />}>
+      <KidsLockedProduct
+        product="estudio"
+        opensAt={opensAt}
+        earned={earned}
+        title="Estúdio Completo"
+        intro="O Estúdio Completo é onde você cria os seus próprios jogos e apps, do seu jeito! 🎮✨"
+        preview={PREVIEW}
+      />
+    </PortaDoExplorador>
   )
 }

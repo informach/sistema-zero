@@ -8960,3 +8960,13 @@ bloco (`learning-progress`) aceita SÓ `answers: { conheca: <tema do bloco> }`: 
 "feito") é o que deixa `readConhecaTemasFeitos` ler "já fez este tema" em qualquer aula sem cruzar
 com `lesson_blocks`. A leitura só roda quando a aula tem o bloco e marca `conhecaJaFeito` no bloco
 nos DOIS caminhos da aula (`LearningService.read` e os fatos do `LearnerLessonViewService`).
+
+## Pedido do Mural com o jogo publicado (24/12/2026)
+
+`vistaDoPedido` devolve `playId` só quando o pedido está `publicado` (é o que liga "Ver no Mural" ao jogo);
+antes disso o campo é nulo. O irmão continua sem ver nem usar o pedido da irmã. Cobertura:
+`tests/unit/mural-pedidos.test.ts`.
+
+## "Trazer de volta" pela criança (24/12/2026)
+
+A rota de marcas aceita `restored` (a criança tira a criação da caixa "Tirei daqui" dentro dos 30 dias), sem migration.

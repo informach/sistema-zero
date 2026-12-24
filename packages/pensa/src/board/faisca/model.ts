@@ -29,6 +29,7 @@ import {
 } from '@sistemazero/core/pensa'
 import { isFaiscaPintaSketchId } from '@sistemazero/core/pensa/faisca'
 import type { PensaPintaSketchOrigin } from '../../core/types'
+import { quadroDoGrupo } from '../explorador/nomesDosQuadros'
 
 export const FAISCA_SLOT_IDS = PENSA_FAISCA_SLOTS
 export type FaiscaSlotId = (typeof FAISCA_SLOT_IDS)[number]
@@ -238,7 +239,10 @@ export function freeBoardArt(doc: PensaBoardDocument) {
     doc.nodes
       .filter(
         (n) =>
-          n.kind === 'group' && FAISCA_SLOT_IDS.some((id) => n.labels.includes(SLOT_LABEL(id))),
+          n.kind === 'group' &&
+          (FAISCA_SLOT_IDS.some((id) => n.labels.includes(SLOT_LABEL(id))) ||
+            // Os três quadros do Explorador: a história pronta já traz quem e onde.
+            quadroDoGrupo(n.text) !== null),
       )
       .map((n) => n.id),
   )

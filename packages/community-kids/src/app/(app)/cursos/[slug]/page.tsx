@@ -8,19 +8,24 @@ import { ArquitetoCurso } from '@/components/kids/arquiteto/arquiteto-curso'
 import { KidsBackButton } from '@/components/kids/back-button'
 import { CourseList } from '@/components/kids/course-list'
 import { CourseTrail } from '@/components/kids/course-trail'
-import { ExploradorCurso } from '@/components/kids/explorador/explorador-curso'
+import { CursoDoExplorador, JogoNoMural } from '@/components/kids/explorador/curso-do-explorador'
+import { aulasDoCurso, ExploradorCurso } from '@/components/kids/explorador/explorador-curso'
+import type { ParteDaAula } from '@/components/kids/explorador/explorador-parts'
 import { FaiscaCursoHeroi } from '@/components/kids/faisca/faisca-curso-heroi'
 import { FaiscaAulasDoCurso } from '@/components/kids/faixa/curso-faixa'
 import { KidsBand } from '@/components/kids/kids-band'
 import { LearningOrientation } from '@/components/kids/learning-orientation'
 import { LearningView } from '@/components/kids/learning-view'
 import { PublicationStatus } from '@/components/kids/publication-status'
+import { nomeCurtoDaTrilha } from '@/lib/band-tracks'
 import { bandTheme, bandVisual, jeitoDeProjeto } from '@/lib/band-visual'
 import { coursePublicationLesson } from '@/lib/course-badge'
 import { resolveCourseBack } from '@/lib/course-return'
 import { courseMuralHref } from '@/lib/kids-walls-screens'
+import type { StudyCourseDetailView } from '@/lib/types'
 import { getMyWallsReadonly } from '@/server/hub'
 import { bandTrackReadonly, bandTracksReadonly, getMyCourse } from '@/server/members'
+import { lerPartesDaAula } from '@/server/partes-da-aula'
 import { getKidsPlatformContext } from '@/server/platform-context'
 import { getPlatformPreferences } from '@/server/platform-preferences'
 import { getSession } from '@/server/session'
@@ -71,8 +76,8 @@ export default async function CoursePage({
       ? courseMuralHref(await getMyWallsReadonly())
       : undefined
   const back = resolveCourseBack(de)
-  // A Faísca abre o curso com o herói da cena e o Explorador com a capa, as aulas em cartões e o
-  // que o curso dá (propostas visuais de 11/12/2026, pranchas P4).
+  // A Faísca abre o curso com o herói da cena; o Explorador, com o herói das partes, as aulas em
+  // cartões e o que o curso dá (24/12/2026).
   const visual = bandVisual(platform.presentationBand)
   const faisca = visual === 'faisca'
   // O Construtor usa o Curso do Explorador um passo menor (prancha P4 da proposta dele).
@@ -100,14 +105,19 @@ export default async function CoursePage({
             readOnly={isReadonlyImpersonation(session)}
           />
         </KidsBand>
-      ) : explorador ? (
+      ) : visual === 'explorador' ? (
+        <KidsBand tone="creme" innerClassName="flex flex-col gap-6 pt-6 md:pt-8">
+          <CursoDoExplorador
+            course={course}
+            voltar={back}
+            posicao={await posicaoNaTrilha(de, course.slug, true)}
+            partes={await partesDaAulaDeAgora(course)}
+          />
+        </KidsBand>
+      ) : jeitoDeProjeto(visual) ? (
         <KidsBand tone="creme" innerClassName="flex flex-col gap-6 pt-6 md:pt-8">
           <KidsBackButton href={back.href} label={back.label} showLabel className="shrink-0" />
-          <ExploradorCurso
-            course={course}
-            faixa={jeitoDeProjeto(visual) ? visual : 'explorador'}
-            antesDeComecar={relembrar}
-          />
+          <ExploradorCurso course={course} faixa={visual} antesDeComecar={relembrar} />
         </KidsBand>
       ) : faisca ? (
         <KidsBand tone="creme" innerClassName="flex flex-col gap-6 pt-6 pb-2 md:pt-8">
@@ -152,6 +162,13 @@ export default async function CoursePage({
       {pendingPublication && (deliveryState === 'pending' || deliveryState === 'delivered') ? (
         <KidsBand tone="amarelo">
           <PublicationStatus state={deliveryState} muralHref={muralHref} />
+        </KidsBand>
+      ) : pendingPublication && visual === 'explorador' && publicationLessonId ? (
+        <KidsBand tone="creme">
+          <JogoNoMural
+            href={`/cursos/${encodeURIComponent(course.slug)}/aulas/${encodeURIComponent(publicationLessonId)}`}
+            conferindo={deliveryState == null}
+          />
         </KidsBand>
       ) : pendingPublication ? (
         <KidsBand tone={visual ? 'creme' : 'amarelo'}>
@@ -216,12 +233,27 @@ export default async function CoursePage({
   )
 }
 
-/** "Curso 4 de 9" quando a criança veio de uma trilha (`?de=trilha-<id>`); `null` sem ela. */
-async function posicaoNaTrilha(de: string | undefined, slug: string): Promise<string | null> {
+/** As partes da aula em que a criança está (o herói do Explorador); vazias com o curso terminado. */
+async function partesDaAulaDeAgora(course: StudyCourseDetailView): Promise<ParteDaAula[]> {
+  const agora = aulasDoCurso(course).find((aula) => aula.estado === 'agora')
+  return agora ? lerPartesDaAula(course.slug, agora.id) : []
+}
+
+/**
+ * "Curso 4 de 9" quando a criança veio de uma trilha (`?de=trilha-<id>`); `null` sem ela. Com o
+ * nome da trilha, "Criação de Jogos · curso 4 de 9".
+ */
+async function posicaoNaTrilha(
+  de: string | undefined,
+  slug: string,
+  comNome = false,
+): Promise<string | null> {
   const id = de?.startsWith('trilha-') ? de.slice('trilha-'.length) : null
   if (!id || !/^[0-9a-f-]{36}$/i.test(id)) return null
   const track = await bandTrackReadonly(id).catch(() => null)
   if (!track || track === 'not-found') return null
   const index = track.items.findIndex((item) => item.kind === 'course' && item.slug === slug)
-  return index >= 0 ? `Curso ${index + 1} de ${track.items.length}` : null
+  if (index < 0) return null
+  const posicao = `${index + 1} de ${track.items.length}`
+  return comNome ? `${nomeCurtoDaTrilha(track.name)} · curso ${posicao}` : `Curso ${posicao}`
 }
