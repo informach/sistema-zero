@@ -1,1 +1,9 @@
-{ "design-system": "fa9525cf-082d-4b90-b6cf-df773cb3d496" }
+{
+  "design-system": "fa9525cf-082d-4b90-b6cf-df773cb3d496",
+  "explorador": "f6cb42a0-7c6e-483a-a3ce-7462ce7858b1",
+  "construtor": "766256db-819c-4889-bbaf-ba3f59c4b6e1",
+  "inventor": "e2053c08-3b2d-48d8-b483-463df4a7c27f",
+  "arquiteto": "9e15a426-4ce3-4024-9a74-9ed55e7572cf",
+  "visionario": "6aead539-79d2-48f9-b70e-17e7aa5099f2",
+  "realizador": "589fbd7f-bfc1-44e0-a09c-fa7828537b00"
+}

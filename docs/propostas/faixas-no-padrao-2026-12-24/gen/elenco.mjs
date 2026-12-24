@@ -32,7 +32,7 @@ const DUPLA = { crianca: ['dede-crianca', 'debinha-crianca', 680, .84], ...Objec
 const evolucao = Object.fromEntries(Object.entries(DUPLA).map(([k, [d, b, pe, s]]) => ['elenco-' + k, [560, 760, '0 0 560 760', sombra(280, 742, 230) + P(d, 150 - 240 * s, 742 - pe * s, s) + P(b, 410 - 240 * s, 742 - pe * s, s)]]))
 /** Colegas do Mural, do Clube e da turma: o personagem que cada um montou no app. São retratos de exemplo, com pele, cabelo, roupa e óculos
     diferentes, na idade da faixa. Dedé e Debinha são personagens da casa e não fazem papel de colega. */
-const PELE = ['#edb38b', '#e3a47d', '#c48662', '#d69972', '#bc7757', '#b97350', '#bc7c5b', '#b8755d', '#dd8c7b', '#925940', '#9b584c'], CABELO = ['#2c221c', '#54433a', '#483022', '#4b342d', '#593a29', '#805334', '#7a4b2b', '#36261f']
+const PELE = ['#edb38b', '#e3a47d', '#c48662', '#d69972', '#bc7757', '#b97350', '#bc7c5b', '#b8755d', '#dd8c7b', '#925940', '#9b584c'], CABELO = ['#1f1814', '#3d2a20', '#2c221c', '#54433a', '#483022', '#4b342d', '#593a29', '#805334', '#7a4b2b', '#36261f']
 const tom = (h, m) => '#' + [1, 3, 5].map((k, i) => Math.max(0, Math.min(255, Math.round(parseInt(h.slice(k, k + 2), 16) * m[i]))).toString(16).padStart(2, '0')).join('')
 const PES = { crianca: { quem: ['dede-crianca', 'debinha-crianca'], dede: [240, 134, 1], debinha: [240, 138, .96], roupas: ['#213c61', '#ec97a6'] } }
 /** [de quem é o corpo, pele, cabelo, roupa, óculos, fundo] */
@@ -41,7 +41,7 @@ const colegas = (id) => { const q = PES[id] ?? ELENCO[id], suf = id === 'crianca
   return Object.fromEntries(COLEGAS.map(([g, pele, cab, roupa, oculos, fundo], i) => { const s = rosto(q.quem[g], g ? q.debinha : q.dede, fundo); let x = s[3]
     if (!oculos) x = x.replace(/<g data-part="oculos">[\s\S]*?<\/g>/, '')
     x = x.replace(/#[0-9a-f]{6}/gi, (h) => PELE.includes(h.toLowerCase()) ? tom(h, pele) : CABELO.includes(h.toLowerCase()) ? tom(h, cab) : (q.roupas?.[g] ?? (g ? q.roupa : '')) === h.toLowerCase() ? roupa : h)
-    return [`colega-${i + 1}${suf}`, [s[0], s[1], s[2], x]] })) }
+    return [`rosto-colega-${i + 1}${suf}`, [s[0], s[1], s[2], x]] })) }
 if (process.argv[1]?.replaceAll('\\', '/').endsWith('/elenco.mjs')) {
   const sharp = createRequire(RAIZ + '../../../package.json')('sharp'), quer = process.argv.slice(2); mkdirSync(OUT, { recursive: true })
   const tudo = { ...evolucao }; for (const f of Object.keys(ELENCO)) if (!quer.length || quer.includes(f)) for (const [n, c] of Object.entries(cenas(f))) tudo[`${n}-${f}`] = c

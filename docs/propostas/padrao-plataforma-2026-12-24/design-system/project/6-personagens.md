@@ -27,6 +27,12 @@ para uma criança pequena. A evolução é a mesma das aulas animadas.
 - A voz tem a idade da faixa, como nos vídeos.
 - Nos cursos para a família aparecem Debinha criança e Dedé com 11 anos.
 
+## Quem são os colegas
+
+- No Mural, no Clube, na turma, nas oficinas e no ranking aparece o personagem que cada pessoa montou, na idade da faixa dela.
+- Dedé e Debinha são personagens da casa. Eles nunca fazem o papel de um colega.
+- Nos exemplos, os colegas são pessoas diferentes entre si: pele, cabelo, roupa e óculos variam. O mesmo nome tem sempre o mesmo rosto.
+
 ## Os arquivos
 
 O nome termina com a versão: `rosto-dede` é a criança, e `rosto-dede-inventor`, `rosto-dede-arquiteto`, `rosto-dede-visionario` e

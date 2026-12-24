@@ -306,7 +306,8 @@ describe.skipIf(!accessRightsDatabaseUrl)('mural por perfil, fonte e espaço rea
     expect(paid.access.familyTool).toBe(true)
     expect(paid.access.hasMaster).toBe(false)
     expect(paid.nextChangeAt).toEqual(new Date(at + 1000))
-    expect(paid.coverage['adult-pinta']).toEqual(paid.nextChangeAt)
+    // A resposta vale até a prova (1 s); a cobertura acaba no fim do pacote, não na janela.
+    expect(paid.coverage['adult-pinta']).toEqual(end)
     expect((await readTools([])).access.communities).toEqual([])
     expect((await readTools([randomUUID()])).access.communities).toEqual([])
     expect((await readTools([familyId], randomUUID())).access.communities).toEqual([])

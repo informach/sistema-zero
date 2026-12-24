@@ -191,3 +191,55 @@ test('MP-56: compra só para os pais (curso da Escola de Pais) não dá o Estúd
   const both = await service.executeQualified(account, ['estudio-completo'])
   expect(both.coverage['estudio-completo']?.getTime()).toBe(base + 30 * DAY)
 })
+
+test('adulto só com o pacote da Família: o fim é o do pacote, não a janela da prova (~2 s)', async () => {
+  const account = randomUUID()
+  const familyId = randomUUID()
+  const packageEnd = base + 30 * DAY
+  const service = new AccessCheckService(
+    { listActiveByUser: async () => [] },
+    () => new Date(base),
+    controls,
+    undefined,
+    {
+      authority: {
+        async adultCommunityScope(accountId: string) {
+          return {
+            op: 'adult_community_scope' as const,
+            accountId,
+            familyIds: [familyId],
+            checkedAt: new Date(base).toISOString(),
+            validUntil: new Date(base + 2000).toISOString(),
+          }
+        },
+      },
+      reader: {
+        async read(window, work) {
+          window.assertCurrent()
+          return work({
+            access: {
+              executeQualified: async () => {
+                throw new Error('consulta inesperada')
+              },
+            },
+            controls: {
+              forChild: async () => {
+                throw new Error('perfil inesperado')
+              },
+            },
+            async adultCommunityUntil(ids: string[]) {
+              expect(ids).toEqual([familyId])
+              return packageEnd
+            },
+          })
+        },
+      },
+    },
+  )
+  const ref = 'adult-estudio-completo'
+  const read = await service.executeQualified(account, [ref], undefined, { adultTools: true })
+  expect(read.access.communities).toEqual([ref])
+  // A resposta vale até a prova da família; a cobertura (o fim da sala) é o do pacote.
+  expect(read.nextChangeAt?.getTime()).toBe(base + 2000)
+  expect(read.coverage[ref]?.getTime()).toBe(packageEnd)
+})

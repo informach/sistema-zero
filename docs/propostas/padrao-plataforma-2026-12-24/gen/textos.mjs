@@ -113,7 +113,7 @@ entre elas. O porquê de cada escolha está em "Do Guia de Perfis Pedagógicos a
 ## Visionário, 15 a 17 anos
 
 - O visual é o do Arquiteto: o mesmo menu, as mesmas cores, o mesmo relevo e o Zappy.
-- Entram Proposta, Entrega e o portfólio. Cada lugar do mapa mostra uma barra de progresso.
+- Entram Proposta e Entrega. As criações do Estúdio, do Pinta, do Molda e do Pensa aparecem em cartões grandes, três por linha. Cada lugar do mapa mostra uma barra de progresso.
 - Dedé e Debinha passam a ter 16 anos.
 
 ## Realizador, 18 anos ou mais
@@ -315,6 +315,12 @@ ${tabela(['Faixa', 'Quem aparece', 'Ele veste', 'Ela veste', 'Como se mostram'],
 - No Realizador, o texto também muda: escreve-se André e Débora.
 - A voz tem a idade da faixa, como nos vídeos.
 - Nos cursos para a família aparecem Debinha criança e Dedé com 11 anos.
+
+## Quem são os colegas
+
+- No Mural, no Clube, na turma, nas oficinas e no ranking aparece o personagem que cada pessoa montou, na idade da faixa dela.
+- Dedé e Debinha são personagens da casa. Eles nunca fazem o papel de um colega.
+- Nos exemplos, os colegas são pessoas diferentes entre si: pele, cabelo, roupa e óculos variam. O mesmo nome tem sempre o mesmo rosto.
 
 ## Os arquivos
 

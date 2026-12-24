@@ -218,19 +218,18 @@ export class AccessCheckService {
         (ref) => adultToolRefs.has(ref) && !owned.has(ref) && !communities.includes(ref),
       )
       if (missing.length) {
-        const until = await this.adultPackageUntil(
-          userId,
-          this.family.authority,
-          this.family.reader,
-        )
+        const pkg = await this.adultPackageUntil(userId, this.family.authority, this.family.reader)
         const now = this.clock().getTime()
         if (boundaries.some((end) => end <= now)) throw new LearningIdentityUnavailableError()
-        if (until !== null && until > now) {
-          boundaries.push(until)
+        if (pkg !== null && pkg.proofUntil > now && pkg.end > now) {
+          // A resposta vale até a prova da família (`proofUntil`, ~2 s): é o próximo ponto de
+          // reconferência. O FIM da cobertura é o do pacote: quem guarda a decisão (a sala do
+          // Multiplayer) acaba nele, e não na janela da prova (5.1, o mesmo da criança).
+          boundaries.push(Math.min(pkg.proofUntil, pkg.end))
           access.familyTool = true
           for (const ref of missing) {
             communities.push(ref)
-            coverage[ref] = new Date(until)
+            coverage[ref] = new Date(pkg.end)
           }
         }
       }
@@ -258,7 +257,8 @@ export class AccessCheckService {
   }
 
   /** O pacote completo exige freeTools junto de digitalCatalog. A mesma leitura do
-   * Mural exclui avulsa, adicional isolado, compra pendente, vencida ou revogada. */
+   * Mural exclui avulsa, adicional isolado, compra pendente, vencida ou revogada. Devolve o fim do
+   * pacote (`end`) e o prazo da prova da família (`proofUntil`), separados. */
   private async adultPackageUntil(
     accountId: string,
     authority: AdultCommunityAuthority,
@@ -284,7 +284,7 @@ export class AccessCheckService {
       { validUntil: scope.validUntil, assertCurrent },
       async (session) => session.adultCommunityUntil?.(scope.familyIds) ?? null,
     )
-    return end !== null && Number.isFinite(end) ? Math.min(deadline, end) : null
+    return end !== null && Number.isFinite(end) ? { end, proofUntil: deadline } : null
   }
 
   private async clubeOf(profileId: string): Promise<boolean> {

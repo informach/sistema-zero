@@ -1041,6 +1041,34 @@ export function CobrinhaGomo({
   )
 }
 
+/** A curva da cobrinha enrolada: dois gomos, o do fim da fileira de cima e o do começo da de baixo. */
+export function CobrinhaCurva({
+  cor,
+  className,
+}: ArteProps & Readonly<{ cor: keyof typeof COBRINHA_COR }>) {
+  const [base, sombra, luz] = COBRINHA_COR[cor]
+  return (
+    <svg
+      viewBox="0 0 34 96"
+      className={cn('size-full', className)}
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <path d="M0 8 h4 a29 40 0 0 1 0 80 h-4 v-32 a8 8 0 0 0 0 -16 z" fill={base} />
+      <path d="M0 30 q9 0 11 9 l-4 5 a8 8 0 0 0 -7 -4 z" fill={sombra} />
+      <path d="M0 78 h4 q20 0 28 -22 a29 40 0 0 1 -28 32 h-4 z" fill={sombra} />
+      <path
+        d="M12 15 q12 6 14 20"
+        stroke={luz}
+        strokeWidth="4.6"
+        strokeLinecap="round"
+        fill="none"
+      />
+      <path d="M0.5 9 v30 M8 48 h25 M0.5 57 v30" stroke={sombra} strokeWidth="1.6" />
+    </svg>
+  )
+}
+
 /** Um bonequinho de busto (os passageiros). */
 export function GenteArte({ indice, className }: ArteProps & Readonly<{ indice: number }>) {
   const roupas = ['#f0569b', '#2f9ade', '#f2793b', '#8b64ea', '#3fae62', '#e5ab1a']

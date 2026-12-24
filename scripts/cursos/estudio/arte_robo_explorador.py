@@ -2,8 +2,8 @@
 
     python -B scripts/cursos/estudio/arte_robo_explorador.py
 
-A sala do Explorador (azul, com mapa, bússola e luneta), o corredor da escola com o piso de quadrados, a poça e a
-porta, o Dedé dando passos e os contornos dos botões. Escreve art/aulas/estudio/explorador-cv-robo-*.svg.
+A sala do Explorador (azul, com mapa, bússola e luneta), o corredor da escola com duas fileiras de quadrados, a poça, a
+mochila, o Dedé dando um passo de cada vez, as setas do chão e os contornos dos botões. Escreve art/aulas/estudio/explorador-cv-robo-*.svg.
 """
 import json
 import re
@@ -15,7 +15,7 @@ from arte_explorador import MEDIDAS
 from arte_oi_gato import dentro
 
 DEDE = 'dede-inventor'
-# O piso: a linha de trás passa pela porta, e a da frente é a do desvio.
+# O piso: duas fileiras de quadrados, uma em cima da outra na tela. A do caminho direto é a de baixo, e a volta é a de cima.
 COLUNAS = [685, 1015, 1345, 1675]
 LADO = 330
 LINHAS = [(622, 148), (770, 172)]        # topo e altura
@@ -84,20 +84,6 @@ def sala():
     A.grava('robo-sala', s + rodape(818), 1920, 1080)
 
 
-def porta(aberta):
-    """A porta do corredor, com a moldura. Aberta, mostra o jardim."""
-    s = caixa(0, 0, 268, 452, 20, '#fff') + '<path d="M20 452V32a12 12 0 0 1 12-12H236a12 12 0 0 1 12 12V452Z" fill="#a9e2fb"/>'
-    if aberta:
-        s += bola(186, 96, 27, '#ffcf3f') + '<path d="M20 300Q90 250 160 292T248 276V452H20Z" fill="#7dcf8c"/><path d="M96 452Q128 372 146 308H172Q172 380 206 452Z" fill="#f6dfae"/>'
-        s += bola(66, 296, 34, '#3f9f64') + bola(42, 316, 28, '#4fb673') + bola(232, 300, 28, '#3f9f64')
-        s += '<path d="M20 20H34L82 52V472L34 452H20Z" fill="#1f8f84"/><path d="M44 74L70 88V230L44 222Z" fill="#c9f1f4"/>' + bola(70, 292, 8, '#ffcf3f')
-    else:
-        s += '<path d="M20 452V32a12 12 0 0 1 12-12H236a12 12 0 0 1 12 12V452Z" fill="#27a899"/>'
-        s += caixa(62, 62, 144, 142, 16, '#1c8579') + caixa(72, 72, 124, 122, 10, '#c9f1f4') + traco('M94 160L154 90M130 170L176 116', '#ffffff', 11, 'opacity=".8"')
-        s += caixa(62, 252, 144, 160, 14, '#1f9286') + caixa(74, 264, 120, 136, 10, '#27a899') + bola(222, 262, 14, '#e2a417') + bola(222, 259, 14, '#ffcf3f')
-    return s
-
-
 def corredor():
     chao = 604
     s = parede_azul(chao) + f'<rect y="404" width="1920" height="{chao - 404}" fill="#bfd9fa"/><rect y="394" width="1920" height="14" fill="#ffffff"/>'
@@ -110,24 +96,43 @@ def corredor():
     ]:
         s += f'<g transform="translate({x} {y}) rotate({g})">{caixa(0, 0, 108, 124, 8, fundo)}{figura}{bola(54, 6, 7, "#e5643f")}</g>'
     s += '</g>'
-    # O bebedouro pinga: é dele que vem a poça.
     s += '<g transform="translate(1116 326)">' + caixa(-6, 8, 168, 168, 18, '#8fb0dc') + caixa(-6, 0, 168, 168, 18, '#f4f8ff') + caixa(8, 22, 140, 38, 14, '#b9cbe6') + caixa(20, 30, 116, 20, 10, '#7fa3d8')
     s += traco('M112 24V2Q112-14 94-14', '#7d93b5', 11) + caixa(52, 88, 52, 34, 10, '#4a7fe0') + '</g>'
-    # A gota que escapa.
-    s += '<path d="M1160 504q15 21 0 32q-16-11 0-32Z" fill="#54b9ee"/><path d="M1160 552q11 16 0 24q-12-8 0-24Z" fill="#54b9ee"/>'
     s += f'<rect y="{chao}" width="1920" height="{1080 - chao}" fill="#f7ead2"/>' + rodape(chao - 14)
-    for j, (y, h) in enumerate([*LINHAS, (942, 190)]):
-        for i in range(-2, 5):
-            x = 520 + LADO * i
+    # Só as duas fileiras do caminho, com quatro quadrados cada, como as casas do jogo.
+    for j, (y, h) in enumerate(LINHAS):
+        for i, coluna in enumerate(COLUNAS):
+            x = coluna - LADO // 2
             cor = ('#fff6e4', '#f5e0bb')[(i + j) % 2]
             s += f'<rect x="{x + 4}" y="{y + 4}" width="{LADO - 8}" height="{h - 8}" rx="16" fill="{cor}"/>'
-    A.grava('robo-porta-fechada', porta(False), 268, 452)
     A.grava('robo-corredor', s, 1920, 1080)
-    A.grava('robo-porta-aberta', porta(True), 268, 474)
-    poca = '<path d="M30 74C-6 42 62 24 116 32C160 4 268 4 306 26C372 10 452 30 436 62C460 92 392 118 330 106C286 128 190 124 152 108C102 122 32 108 30 74Z" fill="#54b9ee"/>'
-    poca += '<path d="M62 70C50 52 96 44 130 50C172 26 262 28 296 44C348 36 404 44 402 62C408 82 360 92 318 86C270 102 196 98 160 88C118 98 70 90 62 70Z" fill="#8bd5f8"/>'
-    poca += traco('M120 66Q150 56 184 62M262 74Q300 82 336 70', '#e4f7ff', 8)
-    A.grava('robo-poca', poca, 460, 126)
+
+
+def poca():
+    """A garrafa caiu e a água se espalhou: a poça ocupa os dois quadrados do meio da fileira de baixo."""
+    s = '<path d="M34 78C-6 46 74 26 138 34C190 6 330 6 376 26C456 12 556 32 540 64C564 94 486 122 410 110C356 132 238 128 190 112C128 126 38 112 34 78Z" fill="#54b9ee"/>'
+    s += '<path d="M72 74C58 56 116 48 156 53C206 30 322 32 364 47C430 40 504 46 500 66C508 86 444 96 392 90C332 104 242 101 198 92C146 102 82 94 72 74Z" fill="#8bd5f8"/>'
+    s += traco('M152 71Q188 60 230 66M324 78Q370 86 416 74', '#e4f7ff', 8)
+    # A garrafa deitada, com a boca virada para a água.
+    s += '<g transform="translate(470 6) rotate(9)">' + caixa(0, 9, 132, 50, 18, '#d9731c') + caixa(0, 0, 132, 50, 18, '#ff9a3c') + caixa(10, 8, 96, 11, 6, '#ffc489')
+    s += caixa(52, 0, 30, 50, 4, '#fff4d8') + caixa(-22, 11, 24, 28, 7, '#e07f22') + caixa(-34, 8, 15, 34, 6, '#27a899') + '</g>'
+    A.grava('robo-poca', s, 606, 134)
+
+
+def desenho_da_mochila():
+    """A mochila em pé, com 150 × 176. A alça fica no alto, e é por ela que o Dedé pega."""
+    s = traco('M56 30V18Q56 5 75 5T94 18V30', '#14776c', 10)
+    s += caixa(0, 86, 26, 66, 12, '#14776c') + caixa(124, 86, 26, 66, 12, '#14776c') + caixa(0, 80, 26, 64, 12, '#1c8f82') + caixa(124, 80, 26, 64, 12, '#1c8f82')
+    s += '<path d="M14 172V68C14 38 40 24 75 24S136 38 136 68V160A16 16 0 0 1 120 176H30A16 16 0 0 1 14 160Z" fill="#1c8579"/>'
+    s += '<path d="M14 160V68C14 38 40 24 75 24S136 38 136 68V152A16 16 0 0 1 120 168H30A16 16 0 0 1 14 152Z" fill="#2ab7a6"/>'
+    s += traco('M30 82Q30 44 75 44T120 82', '#ffcf3f', 7) + bola(120, 88, 7, '#ffcf3f')
+    s += caixa(32, 100, 86, 56, 14, '#1c8f82') + caixa(32, 94, 86, 56, 14, '#5fd3c5') + traco('M44 112H106', '#ffcf3f', 7) + caixa(98, 110, 9, 20, 4, '#ffcf3f')
+    s += '<path d="M26 74Q30 42 58 34" fill="none" stroke="#7fe0d4" stroke-width="8" stroke-linecap="round"/>'
+    return s
+
+
+def mochila():
+    A.grava('robo-mochila', desenho_da_mochila(), 150, 178)
 
 
 def setas():
@@ -135,6 +140,7 @@ def setas():
         d = 'M10 34H58V12L100 50L58 88V66H10Z'
         s = f'<g transform="rotate({graus} 55 50)"><path d="{d}" fill="#1b56f5" stroke="#fff" stroke-width="9" stroke-linejoin="round"/></g>'
         A.grava(f'robo-seta-{nome}', s, 110, 100)
+        A.grava(f'robo-seta-{nome}-apagada', f'<g opacity=".3">{s}</g>', 110, 100)
 
 
 def juntar(no, m=''):
@@ -153,19 +159,27 @@ def juntar(no, m=''):
 
 def dede():
     """A figura que anda no corredor. É separada do avatar que reage: os nomes internos mudam para um não mexer no outro."""
-    for nome, d in (('parado', None), ('passo-1', 1), ('passo-2', -1)):
+    for nome, d in (('parado', None), ('passo-1', 1), ('passo-2', -1), ('mochila', 0)):
         s = dentro(f'../flat-2d/prototipos/{DEDE}')
         s = re.sub(r'<title.*?</desc>', '', s, flags=re.S).replace(f'{DEDE}-', f'dede-{nome}-')
-        if d:
+        if d is not None:
             braco = lambda lado, graus: re.compile(rf'(data-part="braco-{lado}".*?rotate\()(-?[\d.]+)(\))')
-            for lado, graus in (('e', 10 + 20 * d + 8), ('d', -10 + 20 * d - 8)):
+            # Na chegada, um braço comemora no alto e o outro segura a mochila.
+            for lado, graus in (('e', 10 + 20 * d + 8), ('d', -10 + 20 * d - 8)) if d else (('e', 152), ('d', -16)):
                 s = braco(lado, graus).sub(lambda m, g=graus: f'{m.group(1)}{g}{m.group(3)}', s, 1)
+        if d:
             s = s.replace('translate(210.0 430)', f'translate(210 {430 - 13 * (d > 0)}) rotate({7 if d > 0 else 3})')
             s = s.replace('translate(270.0 430)', f'translate(270 {430 - 13 * (d < 0)}) rotate({-7 if d < 0 else -3})')
+        boca = 'E' if nome == 'mochila' else 'rest'
+        if boca == 'E':
+            s = f'<g transform="translate(266 420) scale(1.06)">{desenho_da_mochila()}</g>' + s
         raiz = ET.fromstring('<svg>' + s + '</svg>')
+        for forma in raiz.iter():
+            if forma.get('data-viseme') == boca:
+                forma.attrib.pop('style', None)
         for grupo in raiz.iter():
             for filho in list(grupo):
-                if filho.get('data-viseme', 'rest') != 'rest' or 'display:none' in filho.get('style', '').replace(' ', ''):
+                if filho.get('data-viseme', boca) != boca or 'display:none' in filho.get('style', '').replace(' ', ''):
                     grupo.remove(filho)
             for chave in [c for c in grupo.attrib if c.startswith('data-')]:
                 del grupo.attrib[chave]
@@ -181,7 +195,7 @@ def contornos():
     m = json.loads(MEDIDAS.read_text(encoding='utf8'))['o-robo-explorador']
     for nome, medida, raio in [('verificar', 'botao-verificar', 24), ('enviar', 'botao-enviar', 22),
                                ('confirmar', 'botao-confirmar', 22), ('gaveta', 'escolhida-quando', 22), ('seta', 'campo-seta-setas-1', 24),
-                               ('numero', 'campo-casas-setas-1', 24), ('numero-largo', 'campo-casas-casas-quatro-2', 24), ('casas', 'item-casas-2-3', 24), ('item', 'item-setas-1-2-cima', 24)]:
+                               ('palco', 'palco', 30), ('numero', 'campo-casas-setas-1', 24), ('numero-largo', 'campo-casas-casas-quatro-2', 24), ('casas', 'item-casas-2-3', 24), ('item', 'item-setas-1-2-cima', 24)]:
         _, _, w, h = m['o-robo-explorador-' + medida]
         contorno(nome, round(w, 2), round(h, 2), raio)
     k = m['cena'][2]
@@ -198,6 +212,16 @@ def contornos():
                 round(w * 6, 2), h)
     numeros(w)
     contorno('pular', 162, 76, 24)
+    # Dentro dos blocos: o robô do Começar e as palmas do Som. No meio da tela, a mesa vazia. No chão do corredor, a seta, a mochila e a poça.
+    contorno('figura', 56, 60, 20)
+    contorno('mesa', 400, 560, 30)
+    contorno('seta-do-chao', 100, 90, 26)
+    contorno('mochila', 128, 150, 28)
+    contorno('poca', 616, 138, 60)
+    # As bolinhas brancas que o palco deixa por onde o robô passou: as medidas são as do jogo de verdade.
+    for i in range(1, 7):
+        A.grava(f'robo-pegada-{i}', f'<circle cx="16" cy="16" r="13" fill="#fff" fill-opacity="{A.n(.3 + .5 * i / 6)}"/>', 32, 32)
+    contorno('pegada', 28, 28, 20)
     # A pergunta do envio e a caixinha dela, num contorno só.
     px, py, *_ = m['o-robo-explorador-pergunta-do-envio']
     cx, cy, cw, ch = m['o-robo-explorador-caixa-do-envio']
@@ -251,6 +275,8 @@ def gerar():
     parede()
     sala()
     corredor()
+    poca()
+    mochila()
     setas()
     dede()
     contornos()

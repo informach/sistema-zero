@@ -1,6 +1,6 @@
 import { afterAll, afterEach, describe, expect, mock, test } from 'bun:test'
 import { LESSON_GALLERY_WORKS_COPY } from '@sistemazero/member-shell/components/lesson-gallery-works'
-import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { IDBFactory, IDBKeyRange } from 'fake-indexeddb'
 import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
 import { PathnameContext } from 'next/dist/shared/lib/hooks-client-context.shared-runtime'
@@ -70,9 +70,22 @@ const editor = (id: string, kind: 'pinta' | 'molda', extra: Record<string, unkno
 
 const calls: string[] = []
 const originalFetch = globalThis.fetch
-afterEach(() => {
-  globalThis.fetch = originalFetch
-  calls.length = 0
+// Desmontar pode iniciar a última gravação. Espere o descarte ainda com o BFF
+// do próprio caso, inclusive quando só se verificou a releitura da aula.
+async function encerrarPlayer() {
+  cleanup()
+  const { disposeSchoolOriginLessonDraftCloudsForTests } = await import(
+    '@sistemazero/member-shell/lib/school-lesson-draft-transport'
+  )
+  await disposeSchoolOriginLessonDraftCloudsForTests()
+}
+afterEach(async () => {
+  try {
+    await encerrarPlayer()
+  } finally {
+    globalThis.fetch = originalFetch
+    calls.length = 0
+  }
 })
 
 function mount(lesson: LessonDetailView) {
@@ -236,9 +249,6 @@ describe('revisão do C3b: o player de casa do perfil assumido da escola', () =>
     const { resetPageSessionIdForTests } = await import(
       '@sistemazero/member-shell/lib/session-fetch'
     )
-    const { disposeSchoolOriginLessonDraftCloudsForTests } = await import(
-      '@sistemazero/member-shell/lib/school-lesson-draft-transport'
-    )
     const SESSAO = '44444444-cccc-4444-8444-444444444444'
     const draft = `/api/aulas/${data.AULA}/rascunhos/lesson-pinta/${data.BLOCO_PINTA}`
     const seen: { url: string; method: string; session: string | null; viewer: string | null }[] =
@@ -317,7 +327,7 @@ describe('revisão do C3b: o player de casa do perfil assumido da escola', () =>
     } finally {
       // A nuvem do rascunho de casa sobrevive ao player: desligada aqui, com o `fetch` deste caso,
       // a nova tentativa da subida recusada não sai no arquivo seguinte (run 47756432413).
-      await disposeSchoolOriginLessonDraftCloudsForTests()
+      await encerrarPlayer()
       meta.remove()
       resetPageSessionIdForTests()
       happy.setURL(previousUrl)
@@ -411,14 +421,6 @@ describe('galeria da aula em casa: a galeria de sempre com a fonte em canonical'
     )
     return seen
   }
-
-  afterEach(async () => {
-    // A nuvem do rascunho de casa sobrevive ao player: desligada aqui, com o `fetch` deste caso.
-    const { disposeSchoolOriginLessonDraftCloudsForTests } = await import(
-      '@sistemazero/member-shell/lib/school-lesson-draft-transport'
-    )
-    await disposeSchoolOriginLessonDraftCloudsForTests()
-  })
 
   test('as opções do player pelos dois campos da leitura (os três casos)', () => {
     // canonical: a galeria de sempre do canônico; o envio do desenho segue pelo BFF de casa (C3b).
