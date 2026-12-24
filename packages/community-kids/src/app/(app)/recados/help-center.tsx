@@ -1,5 +1,6 @@
 'use client'
 
+import { VoiceInputButton } from '@sistemazero/member-shell/components/voice-input/voice-input-button'
 import { HeartHandshake, MessageCircleQuestion, RotateCcw, X } from 'lucide-react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
@@ -80,7 +81,13 @@ function estilosDaFaixa(visual: BandVisual | null) {
       }
 }
 
-export function HelpCenter({ visual = null }: { visual?: BandVisual | null } = {}) {
+export function HelpCenter({
+  visual = null,
+  voiceViewerId = null,
+}: {
+  visual?: BandVisual | null
+  voiceViewerId?: string | null
+} = {}) {
   const estilo = estilosDaFaixa(visual)
   const router = useRouter()
   const [requests, setRequests] = useState<HelpRequest[] | null>(null)
@@ -93,6 +100,7 @@ export function HelpCenter({ visual = null }: { visual?: BandVisual | null } = {
   const faisca = visual === 'faisca'
   const [partes, setPartes] = useState<AjudaEmTresPartes>(AJUDA_VAZIA)
   const [about, setAbout] = useState<(typeof ABOUT)[number]['value']>('adult')
+  const [dictating, setDictating] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   const [status, setStatus] = useState<{
     tone: 'ok' | 'error'
@@ -127,7 +135,7 @@ export function HelpCenter({ visual = null }: { visual?: BandVisual | null } = {
   }
 
   async function sendHelp() {
-    if (!text.trim() || busy) return
+    if (!text.trim() || busy || dictating) return
     setBusy(true)
     setStatus(null)
     try {
@@ -258,10 +266,38 @@ export function HelpCenter({ visual = null }: { visual?: BandVisual | null } = {
   }
 
   const open = (next: 'help' | 'report') => {
+    if (busy || dictating || next === mode) return
+    setPartes(AJUDA_VAZIA)
     setMode(next)
     setStatus(null)
     setText('')
     operation.current = null
+  }
+
+  function updatePart(campo: keyof AjudaEmTresPartes, value: string) {
+    const next = { ...partes, [campo]: value.slice(0, 2000) }
+    setPartes(next)
+    setText(textoDaAjuda(next))
+  }
+
+  function microphone(id: string, campo?: keyof AjudaEmTresPartes) {
+    if (!voiceViewerId || mode !== 'help') return null
+    return (
+      <VoiceInputButton
+        teamMessage
+        viewerId={voiceViewerId}
+        textareaId={id}
+        value={campo ? partes[campo] : text}
+        maxLength={campo ? 2000 : 8000}
+        onChange={(value) => (campo ? updatePart(campo, value) : setText(value))}
+        onSpoken={() => {}}
+        onBusyChange={(recording) =>
+          setDictating((active) => (recording ? id : active === id ? null : active))
+        }
+        disabled={busy || (dictating !== null && dictating !== id)}
+        destaque={faisca}
+      />
+    )
   }
 
   return (
@@ -274,6 +310,7 @@ export function HelpCenter({ visual = null }: { visual?: BandVisual | null } = {
           type="button"
           className={estilo.principal}
           style={estilo.principalCor}
+          disabled={busy || Boolean(dictating)}
           onClick={() => open('help')}
           aria-expanded={mode === 'help'}
         >
@@ -283,6 +320,7 @@ export function HelpCenter({ visual = null }: { visual?: BandVisual | null } = {
         <button
           type="button"
           className={estilo.secundario}
+          disabled={busy || Boolean(dictating)}
           onClick={() => open('report')}
           aria-expanded={mode === 'report'}
         >
@@ -354,14 +392,12 @@ export function HelpCenter({ visual = null }: { visual?: BandVisual | null } = {
                   <textarea
                     id={i === 0 ? 'ajuda-texto' : `ajuda-${campo}`}
                     value={partes[campo]}
-                    onChange={(event) => {
-                      const proximas = { ...partes, [campo]: event.target.value.slice(0, 2000) }
-                      setPartes(proximas)
-                      setText(textoDaAjuda(proximas))
-                    }}
+                    onChange={(event) => updatePart(campo, event.target.value)}
+                    maxLength={2000}
                     rows={2}
                     className="w-full rounded-lg border border-border bg-background p-3"
                   />
+                  {microphone(i === 0 ? 'ajuda-texto' : `ajuda-${campo}`, campo)}
                 </div>
               ))}
             </div>
@@ -375,11 +411,12 @@ export function HelpCenter({ visual = null }: { visual?: BandVisual | null } = {
               className="w-full rounded-lg border border-border bg-background p-3"
             />
           )}
+          {!inventor && microphone('ajuda-texto')}
           <button
             type="submit"
             className={estilo.enviar}
             style={estilo.enviarCor}
-            disabled={busy || !text.trim()}
+            disabled={busy || !!dictating || !text.trim()}
           >
             {busy ? 'Enviando…' : 'Enviar'}
           </button>

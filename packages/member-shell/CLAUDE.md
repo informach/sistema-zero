@@ -3743,8 +3743,10 @@ tudo continua sendo texto, com uma marca de que veio da fala (o chip "falado" do
 - **`routes/voice.ts`** (`POST /api/voice/transcribe`, dentro do matcher do proxy): sessão de
   CRIANÇA (`kids.kind === 'student'`), nenhuma sessão de suporte (nem em modo de escrita),
   `x-sz-viewer` estrito, interruptor, `Content-Type: audio/*`, a escolha dos pais RELIDA a cada
-  pedido (`auth.getMyProfile()`, só `voiceInputEnabled === true` liga; desligar vale no pedido
-  seguinte), leitura em fluxo com teto de 2 MB, bytes mágicos e, POR ÚLTIMO, os limites: UMA
+  pedido (`auth.getMyProfile()`). Para ajuda e recados à equipe, `teamMessage` envia
+  `x-sz-voice-team-message: 1` e exige `voiceMessagesEnabled` do perfil, com teto de 1000 caracteres.
+  Só na ausência do campo vale a resposta antiga `voiceInputEnabled`. Os demais usos continuam
+  separados. Desligar vale no pedido seguinte. Leitura em fluxo com teto de 2 MB, bytes mágicos e, POR ÚLTIMO, os limites: UMA
   transcrição por vez por perfil (`inflight`), depois minuto (6) → hora (40) → global (600/h), em
   `globalThis`. ⚠️⚠️ A ordem é do mais estreito para o mais largo porque `check` CONSOME: com o
   global primeiro, as recusas do minuto de UMA criança insistindo gastavam a cota de todas e

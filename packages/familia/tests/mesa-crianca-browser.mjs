@@ -109,12 +109,28 @@ async function cabecalhoNaCorDaFaixa(page, onde) {
   assert.equal(bolinha, faixa, `${onde}: a bolinha na cor da faixa`)
 }
 
+async function conferirEspaco(page, texto, onde) {
+  const caixa = page.locator('.sz-flat').filter({ hasText: texto })
+  assert.equal(await caixa.count(), 1, onde)
+  const lados = await caixa.evaluate((el) => {
+    const estilo = getComputedStyle(el)
+    return [estilo.paddingTop, estilo.paddingRight, estilo.paddingBottom, estilo.paddingLeft].map(
+      (v) => Number.parseFloat(v),
+    )
+  })
+  assert.ok(
+    lados.every((v) => v >= 12),
+    `${onde}: caixa sem espaço interno (${lados})`,
+  )
+}
+
 const pedidos = []
 await runFamiliaComponentBrowser(
   {
     entry: 'tests/fixtures/mesa-crianca-browser.tsx',
     cache: 'familia-mesa',
     artifacts: 'crianca',
+    css: 'generated',
     sessionId: '77777777-aaaa-4777-8777-777777777777',
     async api(request, url, send) {
       pedidos.push(`${request.method} ${url.pathname}`)
@@ -257,6 +273,7 @@ await runFamiliaComponentBrowser(
       await page.getByRole('heading', { name: 'Tudo o que Theo pode fazer' }).waitFor()
       await page.getByText('Aguardando sua decisão').first().waitFor()
       await page.getByText('Rafael').first().waitFor()
+      await conferirEspaco(page, /Mudou de ideia/, onde)
       await foto('autorizacoes', onde)
 
       // Criações.
@@ -290,6 +307,10 @@ await runFamiliaComponentBrowser(
       await page.getByRole('heading', { name: 'Dados de Theo' }).waitFor()
       await page.getByRole('heading', { name: /^Por que Theo está na faixa/ }).waitFor()
       await foto('perfil', onde)
+      onde = `perfil com guarda a ${largura}`
+      await abrir('?aba=perfil&guarda=1', onde)
+      await conferirEspaco(page, /Quer só parar/, onde)
+      await foto('perfil-guarda', onde)
     }
 
     // As pranchas abertas no mesmo navegador (com a folha da proposta), para olhar lado a lado.

@@ -21,7 +21,7 @@ export const FAISCA_FINANCAS_BASICO_CONTENT_VERSION = 3
 export const FAISCA_FINANCAS_TRACK_KEY = 'educacao-financeira-faisca'
 
 /** A habilidade de cada ilha (a chave editorial da trilha de aprendizagem). */
-const SKILL_OF_ISLAND: Record<FaiscaFinCatalogActivity['island'], string> = {
+const SKILL_OF_ISLAND: Partial<Record<FaiscaFinCatalogActivity['island'], string>> = {
   1: 'ef-pagar',
   2: 'ef-escolher',
   3: 'ef-guardar',
@@ -92,6 +92,7 @@ export function financasActivityEntry(
     : TEAM[activity.number]
   if (!team) throw new Error(`Atividade sem orientação: ${activity.number}`)
   const skill = activity.objective ?? SKILL_OF_ISLAND[activity.island]
+  if (!skill) throw new Error(`Atividade sem habilidade na ilha ${activity.island}`)
   const key = activity.key ?? `ef.faisca.jogo.basic.${String(activity.number).padStart(2, '0')}`
   const criteria = activity.rounds.map((_, index) => `rodada-${index + 1}`)
   return {

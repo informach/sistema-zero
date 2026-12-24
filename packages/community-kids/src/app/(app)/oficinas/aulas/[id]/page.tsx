@@ -1,7 +1,7 @@
 import { loadLiveRoomInitial } from '@sistemazero/member-shell/server/live-room-initial'
-import { isVoiceInputConfigured } from '@sistemazero/member-shell/server/voice-transcribe'
 import { bandVisual } from '@/lib/band-visual'
 import { getEnv } from '@/lib/env'
+import { messageVoiceFor } from '@/server/message-voice'
 import { getKidsPlatformContext } from '@/server/platform-context'
 import { getSession } from '@/server/session'
 import { shell } from '@/server/shell-context'
@@ -38,12 +38,7 @@ export default async function LiveLessonPage({ params }: { params: Promise<{ id:
       helpRequests={session?.kids?.kind === 'student'}
       // O Inventor pergunta só para quem conduz (prancha P12).
       perguntaParaQuemConduz={bandVisual(platform?.presentationBand) === 'inventor'}
-      voiceInput={
-        activeProfile?.voiceInputEnabled === true &&
-        session?.kids?.kind === 'student' &&
-        !session.act &&
-        isVoiceInputConfigured()
-      }
+      voiceInput={await messageVoiceFor(session, activeProfile ?? null)}
     />
   )
 }

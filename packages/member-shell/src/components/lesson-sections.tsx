@@ -1213,6 +1213,7 @@ function LessonSectionsContent({
       />
       {player?.voiceInput ? (
         <VoiceInputButton
+          teamMessage
           viewerId={player.viewerId}
           context={section ? `${lesson.title} · ${section.title}` : lesson.title}
           value={help}

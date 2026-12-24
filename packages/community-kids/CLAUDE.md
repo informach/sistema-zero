@@ -1575,10 +1575,13 @@ A lógica mora no member-shell (ver a seção de lá); aqui moram a porta e o la
 - **Railway:** `VOICE_INPUT_ENABLED` está em `.railway/variables.ts`, e a regra da casa é CRIAR a
   variável no painel ANTES de o nome chegar à lista (o portão recusa mudança em variável). Crie
   `VOICE_INPUT_ENABLED=false` em staging e produção antes do merge; ligar é trocar o valor.
-- **Quem vê o botão:** a página da fase passa `voiceInput` = perfil com `voiceInputEnabled`,
-  sessão de criança, sem suporte e `isVoiceInputConfigured()`; os Recados passam `voiceEnabled`
-  pela mesma régua ("Escreva ou fale uma resposta…").
-- **Os pais ligam por criança, e a escolha nasce DESLIGADA** (a Política promete a opção mais
+- **Voz para recados (24/12/2026).** Em Minha família → criança → Autorizações, o responsável
+  decide por perfil. O Auth lê o consentimento vigente `voice_messages` de plataforma e devolve
+  `voiceMessagesEnabled` em `/auth/me`. O Kids usa `messageVoiceFor` em aulas, oficinas, ajuda e
+  respostas à equipe. Só na sessão de estudante, sem suporte, com o serviço habilitado. A rota
+  confere a autorização novamente antes de transcrever. A criança pode editar o texto e escolhe
+  quando enviar. Não autoriza relatos protegidos, ditado pessoal nem falas de personagens.
+- **Nos perfis legados**, a escolha `voiceInputEnabled` nasce desligada (a Política promete a opção mais
   protetiva por padrão): caixa "Falar em vez de escrever (recomendado)" no `ProfileForm`, logo
   abaixo do perfil público, dizendo quem vê o quê (só a equipe lê o texto; a gravação não fica
   guardada pela Empresa, e a fala vai a um serviço fora do Brasil: é o consentimento para a

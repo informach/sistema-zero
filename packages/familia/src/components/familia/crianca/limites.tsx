@@ -29,7 +29,7 @@ export function LimitesAba({ pagina }: { pagina: CriancaPagina }) {
   }
   const aparelhos =
     crianca.pendente && permissoes.organiza ? (
-      <section className="sz-card flex flex-col gap-2">
+      <section className="sz-card flex min-w-0 flex-col gap-2 p-5 max-md:p-4">
         <h2 className="sz-h3">Aparelhos</h2>
         <p>Quando o perfil estiver ativo, você poderá autorizar um aparelho para entrar no Kids.</p>
         <Link

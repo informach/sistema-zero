@@ -542,8 +542,8 @@ function ChavesDaCrianca({
           'recordedVoices',
           'Gravar a própria voz nos projetos',
           `Deixar ${name} gravar a própria voz nos projetos`,
-          `Ligado: as falas ficam só no projeto de ${name}.`,
-          `Desligado: ${name} não grava falas para os personagens.`,
+          `Ligado: as falas ficam só no projeto de ${name}. Para ditar mensagens à equipe, veja Voz para recados na aba Autorizações.`,
+          `Desligado: ${name} não grava falas para os personagens. O ditado para a equipe fica em Autorizações, em Voz para recados.`,
           true,
         )}
         {multiplayer ? (

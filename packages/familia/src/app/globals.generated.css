@@ -1,5 +1,5 @@
 /* Gerado por packages/ui/scripts/lesson-theme.mjs. Não editar.
- * Fontes SHA-256: 831ca1401ab25b93dbda0608e161bcf6b00e276be676d0a0933062bf9ca453d5
+ * Fontes SHA-256: 41a7b3b9e658cdbddd0661c25d1e4af5dfc96edbfcc071fda99b9d5d8c2080ea
  */
 @import "tailwindcss";
 /* Tokens + @theme do Estúdio DENTRO do pipeline Tailwind (registra as cores sz para o
@@ -1279,8 +1279,15 @@ html:has(.sz-app[data-embedded="true"] [data-sz-tool-notice]) :where(.sz-communi
   }
   /* A caixa rebaixada dentro do cartão (`.flat` da proposta): o chão mais fundo, sem linha. */
   :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-flat {
+    /* As utilitárias de cada cartão ainda podem ajustar o respiro em cada eixo. */
+    padding: calc(1 * var(--sz-community-rem, 1rem));
     border-radius: 14px;
     background: var(--chao-2);
+  }
+  @media (width < 48rem) {
+    :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-flat {
+      padding: calc(0.75 * var(--sz-community-rem, 1rem));
+    }
   }
   /* Os cartões da sala ao vivo e da aula são do Kids: sem o degrau do Estúdio à noite. */
   :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-aula-adulto .sz-card-sm {

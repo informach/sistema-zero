@@ -356,14 +356,18 @@ const DIRECAO = {
   embaixo: [0, 1],
 } as const
 /** A casa ao lado, ou -1 fora da planta. */
-function aoLado(q: Pick<Planta, 'colunas' | 'linhas'>, casa: number, dx: number, dy: number) {
+function aoLado(
+  q: Pick<Planta, 'colunas' | 'linhas'>,
+  casa: number,
+  [dx, dy]: readonly [number, number],
+) {
   const x = (casa % q.colunas) + dx
   const y = Math.floor(casa / q.colunas) + dy
   return x < 0 || y < 0 || x >= q.colunas || y >= q.linhas ? -1 : y * q.colunas + x
 }
 const vizinhas = (q: Pick<Planta, 'colunas' | 'linhas'>, casa: number) =>
   Object.values(DIRECAO)
-    .map(([dx, dy]) => aoLado(q, casa, dx, dy))
+    .map((delta) => aoLado(q, casa, delta))
     .filter((c) => c >= 0)
 const naParede = (q: Pick<Planta, 'colunas' | 'linhas'>, casa: number) =>
   vizinhas(q, casa).length < 4
@@ -767,7 +771,7 @@ function falta(
             marks: [`peca-${i}`, `casa-${casa}`],
           }
         const de = peca.de === undefined ? undefined : v[peca.de]
-        if (peca.lado && de !== undefined && aoLado(q, de, ...DIRECAO[peca.lado]) !== casa)
+        if (peca.lado && de !== undefined && aoLado(q, de, DIRECAO[peca.lado]) !== casa)
           return {
             fala: `Leia a pista de novo e confira o lugar desta peça: ${peca.nome}.`,
             marks: [`peca-${i}`, `casa-${casa}`],
@@ -905,8 +909,7 @@ export function jogadaCertaDoAno(
         for (let casa = 0; casa < q.colunas * q.linhas; casa++) {
           if (v.includes(casa) || (peca?.na && !naParede(q, casa))) continue
           const de = peca?.de === undefined ? undefined : v[peca.de]
-          if (peca?.lado && de !== undefined && aoLado(q, de, ...DIRECAO[peca.lado]) !== casa)
-            continue
+          if (peca?.lado && de !== undefined && aoLado(q, de, DIRECAO[peca.lado]) !== casa) continue
           const fim = achar([...v, casa])
           if (fim) return fim
         }

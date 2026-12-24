@@ -12,6 +12,7 @@ import { KidsStepCard } from '@/components/kids/kids-step-card'
 import { backToSection } from '@/components/kids/nav'
 import { bandVisual, jeitoDeProjeto } from '@/lib/band-visual'
 import { listTeacherThreadsReadonly } from '@/server/members'
+import { messageVoiceFor } from '@/server/message-voice'
 import { getKidsPlatformContext } from '@/server/platform-context'
 import { getSession } from '@/server/session'
 import { HelpCenter } from './help-center'
@@ -43,7 +44,8 @@ const PASSOS = [
 export default async function RecadosPage() {
   const session = await getSession()
   if (!session) redirect('/login')
-  const [res, platform] = await Promise.all([
+  const [voice, res, platform] = await Promise.all([
+    messageVoiceFor(session),
     listTeacherThreadsReadonly(),
     getKidsPlatformContext(),
   ])
@@ -69,7 +71,7 @@ export default async function RecadosPage() {
             fala={['Recados da equipe', frase, 'Abra uma conversa para ver a resposta.']}
           />
         )}
-        <HelpCenter visual={visual} />
+        <HelpCenter voiceViewerId={voice ? session.id : null} visual={visual} />
         {res.status === 200 ? (
           <RecadosClient
             initialThreads={threads}
@@ -138,7 +140,7 @@ export default async function RecadosPage() {
         />
       </KidsBand>
       <KidsBand tone="ceu">
-        <HelpCenter />
+        <HelpCenter voiceViewerId={voice ? session.id : null} />
         {res.status === 200 ? (
           <RecadosClient
             initialThreads={threads}

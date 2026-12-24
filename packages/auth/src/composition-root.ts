@@ -309,14 +309,12 @@ export async function createApplication(env: Env): Promise<Application> {
 
   const signing = await loadSigningMaterial(env, logger)
   // Suporte na área da criança: guarda + autorização `support_access`, conferidas a cada pedido.
-  const supportChildView = new DrizzleSupportChildViewRepository(
+  const consentRepository = new DrizzleConsentRepository(
     db,
-    new DrizzleConsentRepository(
-      db,
-      () => new Date(),
-      () => crypto.randomUUID(),
-    ),
+    () => new Date(),
+    () => crypto.randomUUID(),
   )
+  const supportChildView = new DrizzleSupportChildViewRepository(db, consentRepository)
   const tokenIssuer = createJoseTokenIssuer({
     validateDesktopSession: (claims) =>
       claims.desktop
@@ -402,7 +400,11 @@ export async function createApplication(env: Env): Promise<Application> {
     multiplayerNotice({ accountId, profileIds: [], reason: 'session_ended' }),
   )
   const getMe = new GetMeService(users)
-  const getOwnProfile = new GetOwnProfileService(profilesRepo, studyAccessRepository)
+  const getOwnProfile = new GetOwnProfileService(
+    profilesRepo,
+    studyAccessRepository,
+    consentRepository,
+  )
   // Reset/definição de senha + self-service de perfil.
   const createPasswordToken = new CreatePasswordTokenService(users, passwordResetTokens, {
     ttlMinutes: env.RESET_TOKEN_TTL_MINUTES,
@@ -859,13 +861,7 @@ export async function createApplication(env: Env): Promise<Application> {
       parentLearnerDirectory,
       familyMembership,
     ),
-    consents: new ConsentService(
-      new DrizzleConsentRepository(
-        db,
-        () => new Date(),
-        () => crypto.randomUUID(),
-      ),
-    ),
+    consents: new ConsentService(consentRepository),
     familyAuthority: new DrizzleFamilyAuthorityRepository(db),
     activityDemoNoticeRecipient: new DrizzleActivityDemoNoticeRecipientReader(db),
     familyCommerceAuthority,

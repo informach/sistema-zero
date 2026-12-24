@@ -8,7 +8,7 @@ import { childPlaceOf, childTabOf } from '../../src/app/(app)/minha-familia/pare
 import { CommunityFrame } from '../../src/components/community/community-frame'
 import { CriancaPaginaView } from '../../src/components/familia/crianca/crianca-pagina'
 import { KidsOriginProvider } from '../../src/components/familia/parents/kids-origin'
-import { paginaDoTheo } from './crianca-pagina'
+import { guardaDoTheo, paginaDoTheo } from './crianca-pagina'
 
 /**
  * A página da criança da Mesa da família (lote 3) com os componentes reais, dentro da moldura,
@@ -29,6 +29,14 @@ const user = {
 } as never
 
 const pagina = paginaDoTheo({
+  guarda: search.has('guarda')
+    ? guardaDoTheo('principal', [
+        'read_progress',
+        'organize_activities',
+        'manage_consents',
+        'communicate',
+      ])
+    : undefined,
   aba: childTabOf(search.get('aba')),
   onde: childPlaceOf(search.get('aba'), search.get('onde')),
   pedido: search.get('pedido') ?? undefined,

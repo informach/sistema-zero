@@ -3,7 +3,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { registerLessonMedia, requestLessonMediaFocus } from '../lesson-media-focus'
 import { sessionFetch } from '../session-fetch'
-import { SPOKEN_MAX_CHARS_HEADER, SPOKEN_TEXT_MAX_CHARS } from './transcription'
+import {
+  SPOKEN_MAX_CHARS_HEADER,
+  SPOKEN_TEXT_MAX_CHARS,
+  TEAM_MESSAGE_HEADER,
+} from './transcription'
 
 /**
  * O gravador da fala da criança (14/10/2026): grava no navegador, confere que houve voz, manda
@@ -135,12 +139,14 @@ export interface UseVoiceRecorder {
 }
 
 export function useVoiceRecorder({
+  teamMessage = false,
   viewerId,
   context,
   maxChars,
   onText,
   onAudio,
 }: {
+  teamMessage?: boolean
   viewerId: string | null
   /** Onde a criança está (título da aula · parte), para o modelo acertar o vocabulário. */
   context?: string
@@ -166,8 +172,8 @@ export function useVoiceRecorder({
   const upload = useRef<AbortController | null>(null)
   const owner = useRef(Symbol('voz-da-crianca'))
   // Refs para os callbacks lerem o valor de agora sem refazer os efeitos.
-  const live = useRef({ viewerId, context, maxChars, onText, onAudio })
-  live.current = { viewerId, context, maxChars, onText, onAudio }
+  const live = useRef({ viewerId, context, maxChars, onText, onAudio, teamMessage })
+  live.current = { viewerId, context, maxChars, onText, onAudio, teamMessage }
 
   useEffect(() => setSupported(voiceRecordingSupported()), [])
 
@@ -196,6 +202,7 @@ export function useVoiceRecorder({
         .slice(0, 200)
         .join('')
       if (lugar) headers['x-sz-voice-context'] = encodeURIComponent(lugar)
+      if (live.current.teamMessage) headers[TEAM_MESSAGE_HEADER] = '1'
       const teto = live.current.maxChars
       if (teto && teto > SPOKEN_TEXT_MAX_CHARS) headers[SPOKEN_MAX_CHARS_HEADER] = String(teto)
       const res = await sessionFetch('/api/voice/transcribe', {
