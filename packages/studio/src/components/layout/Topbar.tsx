@@ -268,9 +268,12 @@ export function Topbar({ onExit, onPromoteToPro, canToggleTheme }: TopbarProps):
   // O projeto já tem post no Mural? O botão diz "Atualizar no Mural". Consulta leve
   // (sem comparar o jogo), refeita ao trocar de projeto e ao fechar o diálogo.
   const [sharePublished, setSharePublished] = useState(false)
+  // O id do post (MP-50): a cópia exportada de um jogo com Multiplayer aponta o player oficial dele.
+  const [sharePlayId, setSharePlayId] = useState<string | undefined>(undefined)
   // biome-ignore lint/correctness/useExhaustiveDependencies: o projeto é lido da store na hora; trocar de projeto (projectId) refaz a consulta.
   useEffect(() => {
     setSharePublished(false)
+    setSharePlayId(undefined)
     const status = share?.status
     if (!status || showShare) return
     const project = (stores?.project ?? useProjectStore).getState().project
@@ -278,7 +281,9 @@ export function Topbar({ onExit, onPromoteToPro, canToggleTheme }: TopbarProps):
     const abort = new AbortController()
     status({ project, compare: false }, abort.signal)
       .then((value) => {
-        if (!abort.signal.aborted) setSharePublished(value.published)
+        if (abort.signal.aborted) return
+        setSharePublished(value.published)
+        setSharePlayId(value.published ? value.playId : undefined)
       })
       .catch(() => {})
     return () => abort.abort()
@@ -350,7 +355,11 @@ export function Topbar({ onExit, onPromoteToPro, canToggleTheme }: TopbarProps):
         store,
         stores?.pendingEditorEdits,
         controller.signal,
-        { runtimeCatalog: runtimeEnvironment?.catalog },
+        {
+          runtimeCatalog: runtimeEnvironment?.catalog,
+          platformOrigin: window.location.origin,
+          ...(sharePlayId ? { publicationPlayId: sharePlayId } : {}),
+        },
       )
       controller.signal.throwIfAborted()
       triggerDownload(blob, filename)
@@ -817,7 +826,7 @@ export function Topbar({ onExit, onPromoteToPro, canToggleTheme }: TopbarProps):
             </Modal>
           }
         >
-          <ExportDialog open onClose={() => setShowExport(false)} />
+          <ExportDialog open onClose={() => setShowExport(false)} publicationPlayId={sharePlayId} />
         </Suspense>
       )}
       <ConfirmDialog

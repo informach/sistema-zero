@@ -402,6 +402,10 @@ export const ptBR: Record<string, string> = {
   'export.minify': 'Minificar o código (recomendado)',
   'export.proNote':
     'Projeto profissional: o build com a minificação roda no Railway durante o deploy.',
+  'export.multiplayerNote':
+    'Este jogo usa o Multiplayer. A cópia baixada abre sem a partida online e mostra um aviso com o caminho para jogar junto no Sistema Zero.',
+  'export.pythonMultiplayer':
+    'A cópia web de um jogo Python com Multiplayer ainda não roda fora do Sistema Zero. Para jogar junto, use o Sistema Zero; para guardar o código, use Baixar fonte.',
   'export.action': 'Exportar',
   'export.cancel': 'Cancelar',
   'export.working': 'Preparando o pacote…',

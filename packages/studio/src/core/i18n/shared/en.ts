@@ -364,6 +364,10 @@ export const en: Record<string, string> = {
     'Creates a ZIP ready to publish on Railway, including the site, Dockerfile, and instructions.',
   'export.minify': 'Minify code (recommended)',
   'export.proNote': 'Professional project: Railway runs the minified build during deployment.',
+  'export.multiplayerNote':
+    'This game uses Multiplayer. The downloaded copy opens without the online match and shows a notice with the way to play together on Sistema Zero.',
+  'export.pythonMultiplayer':
+    'The web copy of a Python game with Multiplayer does not run outside Sistema Zero yet. To play together, use Sistema Zero; to keep the code, use Download source.',
   'export.action': 'Export',
   'export.cancel': 'Cancel',
   'export.working': 'Preparing package…',
