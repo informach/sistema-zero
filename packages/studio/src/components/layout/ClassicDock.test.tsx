@@ -825,7 +825,7 @@ describe('a aba Jogar com a turma do tablet da escola (Multiplayer na escola)', 
       </StudioMultiplayerSchoolProvider>
     </StudioMultiplayerChildProvider>
   )
-  /** O jogo do formato atual (3, com o ambiente JavaScript) ou do antigo (2), com estes motores. */
+  /** O jogo do formato 3 (com o ambiente JavaScript) ou do 2 (o que o Estúdio grava), com estes motores. */
   function withEngine(
     stores: ReturnType<typeof setup>['stores'],
     extensions: { id: string; version: string; installedAt: number }[],
@@ -863,15 +863,28 @@ describe('a aba Jogar com a turma do tablet da escola (Multiplayer na escola)', 
     expect(screen.queryByRole('button', { name: 'Pôr o Multiplayer' }) === null).toBe(true)
   })
 
-  it('o jogo do formato antigo não ganha o Multiplayer: a sala dele não compilaria', async () => {
+  it('o jogo do formato 2 (o que o Estúdio grava no JavaScript) também ganha o Multiplayer', async () => {
+    // O compilador das regras lê o formato 2 (`compiler/document.ts`): a sala dele abre.
     const { stores, wrap } = setup()
     withEngine(stores, [{ id: 'game-2d', version: '2.1.0', installedAt: 1 }], 2)
     render(wrap(school(<ClassicDock />)))
     fireEvent.click(screen.getByRole('tab', { name: 'Jogar com a turma' }))
     expect(
-      await screen.findByText('Este motor ainda não abre a sala online.', {}, { timeout: 30_000 }),
+      await screen.findByText(
+        'Para jogar com a turma, este jogo precisa do Multiplayer.',
+        {},
+        { timeout: 30_000 },
+      ),
     ).toBeTruthy()
-    expect(screen.queryByRole('button', { name: 'Pôr o Multiplayer' }) === null).toBe(true)
+    fireEvent.click(screen.getByRole('button', { name: 'Pôr o Multiplayer' }))
+    const project = stores.project.getState().project
+    expect(project?.installedExtensions?.map((extension) => extension.id)).toEqual([
+      'game-2d',
+      'multiplayer',
+    ])
+    // Nada convertido: o jogo segue no formato 2.
+    expect(project?.formatVersion).toBe(2)
+    expect(await screen.findByRole('region', { name: 'Jogar com a turma' })).toBeTruthy()
   })
 
   it('sem a loja na aula, a aba põe o Multiplayer no jogo e então mostra a sala da turma', async () => {
