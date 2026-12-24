@@ -5,10 +5,18 @@ Vistos nos jogos de Computação da Faísca. Causas lidas no código da `origin/
 | Defeito | Causa | Regra no padrão |
 | --- | --- | --- |
 | O "check" do Conferir sai preenchido | `packages/community-kids/public/computacao-faisca/style.css:544`: a regra que pinta o ícone de botões só com ícone também pega o Conferir, porque texto solto não conta como elemento | Ícone de traço nunca recebe preenchimento |
-| Zappy no desenho 3D antigo | `packages/community-kids/src/components/kids/computacao/tela.ts:66`: os jogos carregam `/zappy/*.webp`, o desenho antigo | Zappy sempre flat 2D, animado quando couber |
+| Zappy no desenho 3D antigo | A imagem no servidor já é a flat 2D desde `90fd55bc7e` (24/12, 09h14). O navegador guarda a antiga por um dia, porque o endereço `/zappy/*.webp` não mudou | Zappy sempre flat 2D. Imagem trocada ganha endereço novo |
 | Bico do balão solto | `packages/community-kids/public/computacao-faisca/style.css:376`: a ponta é um quadrado girado sem borda | O bico tem a mesma borda do balão |
 | A voz muda no meio do jogo | Provável, ainda não confirmado: quando o áudio da frase não vem do servidor, `use-narracao-zappy.tsx` usa a voz do navegador | Nenhuma fala do Zappy sai em outra voz; as falas dos jogos ficam geradas antes |
 | A Bia em outro desenho | Cena própria do jogo "A campainha" (Intermediário) | Nas cenas entram Dedé e Debinha em flat 2D |
 
 Os jogos de Computação são pacotes separados em `public/computacao-*`, com estilo próprio, fora das peças do app.
 É por isso que consertar um não conserta os outros.
+
+## Desafio final das trilhas (Computação, Faísca)
+
+| Defeito | Causa | Regra no padrão |
+| --- | --- | --- |
+| Lista, ficha e tentativa em três desenhos, com dois "Começar" e três "Voltar" | O desafio não é reconhecido como jogo (`activity-sheet.tsx:354`) e cai na página genérica; a lista é a de `band-tracks/library-step.tsx` | A etapa abre direto na tela de jogo da faixa, com um "Vamos!" só |
+| A tela pisca depois do Começar | Entram duas esperas diferentes, uma depois da outra: o esqueleto geral das páginas (`app/(app)/loading.tsx`, que não tem o desenho desta tela) e a espera da atividade (`activity-sheet.tsx:219`, fundo creme). Só então vem a ficha. Lido no código, falta ver rodando | Uma espera só, na mesma moldura da tela que vai abrir |
+| Cartões só com texto e "Níveis 0 a 1", "Em andamento", "Situação 1" | `activity-player.tsx` mostra dados da equipe | Na Faísca, figura em toda opção e nenhuma palavra técnica |

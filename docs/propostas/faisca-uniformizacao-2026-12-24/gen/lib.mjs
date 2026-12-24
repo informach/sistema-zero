@@ -31,7 +31,7 @@ export const CSS = `body{margin:0}a{color:inherit;text-decoration:none}button{fo
 .bl{border-radius:32px;color:#fff;box-shadow:0 8px 0 var(--g);background:var(--c);position:relative;overflow:hidden}
 .pi{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:99px;font-weight:900;font-size:18px;white-space:nowrap}
 .mu{color:#46536e}.ba{position:relative;background:#fff;border-radius:24px;box-shadow:0 0 0 2px #d6deea,0 5px 0 2px #b9c6d9}
-.ba::before{content:"";position:absolute;left:-11px;top:50%;margin-top:-11px;width:22px;height:22px;background:#fff;transform:rotate(45deg);box-shadow:-2px 2px 0 0 #d6deea}
+.ba::before{content:"";position:absolute;left:-11px;top:50%;margin-top:-11px;width:22px;height:22px;background:inherit;transform:rotate(45deg);box-shadow:-2px 2px 0 0 #d6deea}
 .mi{display:flex;align-items:center;gap:16px;min-height:68px;padding:8px 10px;border-radius:20px;font-weight:800;font-size:20px;color:#cbd4e8}`
 export const lad = (i, c, s = 52) => `<span class="la" style="background:${COR[c]?.[0] ?? c};color:${claro(c) ? '#0f1a33' : '#fff'};width:${s}px;height:${s}px;border-radius:${Math.round(s * .3)}px">${ic(i, Math.round(s * .56), 2.5)}</span>`
 /* ── Os botões: o nome diz a função; cor, ícone e tamanho vêm junto ── */
