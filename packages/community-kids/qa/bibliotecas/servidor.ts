@@ -217,7 +217,9 @@ function interagir(t: Tentativa, command: Record<string, unknown> & { stepId: st
     ...(apoio.support ? { support: apoio.support } : {}),
     recordedAt: agora(),
   })
-  if (a && (emProva || a.result === 'passed' || a.result === 'recorded')) t.feitas.add(step.id)
+  // No treino livre (`practice`, os desafios da Faísca) basta conferir; no domínio, é preciso acertar.
+  const basta = emProva || variante(t).interactionPolicy?.mode === 'practice'
+  if (a && (basta || a.result === 'passed' || a.result === 'recorded')) t.feitas.add(step.id)
   else if (emProva && !entregou) t.feitas.delete(step.id)
   t.estado = 'in_progress'
   t.versao++
@@ -265,11 +267,17 @@ async function api(request: Request, url: URL, sessao: Map<string, Tentativa>) {
     request.method === 'POST'
       ? ((await request.json().catch(() => ({}))) as Record<string, never>)
       : null
-  if (!tipo)
+  if (!tipo) {
+    // A tela lê até 20 bibliotecas por página: vão as da mesma faixa e matéria da última tentativa.
+    const grupo = [...sessao.values()].at(-1)?.biblioteca.nome.split('/').slice(0, 2).join('/')
+    const visiveis = bibliotecas
+      .filter((b) => !grupo || b.nome.startsWith(`${grupo}/`))
+      .slice(0, 20)
     return json({
-      libraries: { items: bibliotecas.map(daBiblioteca), hasMore: false, nextCursor: null },
+      libraries: { items: visiveis.map(daBiblioteca), hasMore: false, nextCursor: null },
       attempts: [...sessao.values()].map(cartao),
     })
+  }
   if (tipo === 'acesso') {
     const b = bibliotecas.find((each) => each.libraryId === id)
     return b ? json(daBiblioteca(b)) : json({ error: { code: 'NOT_FOUND' } }, 404)
