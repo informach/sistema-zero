@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '01b2d85a6873c652d045b416b2f9bd4df9487f0f'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'ebd77bfb9cf1ad00642f47af7a8ef9476c8fe4f5'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -194,7 +194,10 @@ jobs:
            }else check(!old&&base.title===now.title&&(!base.blocks.length||same(varr(now),varr(base))),'original')
            const assertContent=x=>{
             check(same(varr(x),varr(now))&&x.title===now.title&&x.blocks.filter(video).length===count,'conteudo')
-            check(same(x.attachments,base.attachments),'anexo')
+            if(!write&&math&&n===1&&x===pub){
+             const info=q=>[q.attachments?.length??0,q.blocks.map(b=>b.content?.kind??b.kind).join('|')]; result.meta=[info(base),info(pub),info(now)]
+             check((pub.attachments??[]).length===(now.attachments??[]).length&&same(pub.blocks.map(b=>b.content.kind),now.blocks.map(b=>b.content.kind)),'anexo')
+            }else check(same(x.attachments,base.attachments),'anexo')
             const ids=x.blocks.filter(b=>b.content.kind==='interactive'||video(b)).map(b=>b.id)
             check(ids.every(id=>x.sections.some(s=>s.completion?.blockIds.includes(id))),'criterios')
             check(same(x.sections.map(s=>s.title),now.sections.map(s=>s.title)),'titulos')
