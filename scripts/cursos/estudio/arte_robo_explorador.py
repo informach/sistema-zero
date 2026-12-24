@@ -179,7 +179,7 @@ def contorno(nome, w, h, raio):
 
 def contornos():
     m = json.loads(MEDIDAS.read_text(encoding='utf8'))['o-robo-explorador']
-    for nome, medida, raio in [('expandir', 'botao-expandir', 22), ('verificar', 'botao-verificar', 24), ('enviar', 'botao-enviar', 22),
+    for nome, medida, raio in [('verificar', 'botao-verificar', 24), ('enviar', 'botao-enviar', 22),
                                ('confirmar', 'botao-confirmar', 22), ('gaveta', 'escolhida-quando', 22), ('seta', 'campo-seta-setas-1', 24),
                                ('numero', 'campo-casas-setas-1', 24), ('item', 'item-setas-1-2-cima', 24)]:
         _, _, w, h = m['o-robo-explorador-' + medida]

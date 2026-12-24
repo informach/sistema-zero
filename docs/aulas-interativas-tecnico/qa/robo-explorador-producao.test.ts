@@ -30,7 +30,6 @@ function pecas(parte: number): Peca[] {
 const BLOCO = [112, 155, 350, 90]
 const TOQUES: Record<number, (string | number[])[]> = {
   2: [
-    'botao-expandir',
     'escolhida-quando',
     BLOCO,
     'escolhida-mover',
@@ -52,7 +51,6 @@ const TOQUES: Record<number, (string | number[])[]> = {
     'escolhida-mover',
     BLOCO,
     'botao-rodar',
-    'botao-expandir',
     'escolhida-mover',
     BLOCO,
     'campo-casas-casas-2',
@@ -67,7 +65,6 @@ const TOQUES: Record<number, (string | number[])[]> = {
     'escolhida-som',
     BLOCO,
     'botao-rodar',
-    'botao-expandir',
     'escolhida-mover',
     BLOCO,
     'campo-seta-setas-3',
@@ -85,7 +82,6 @@ const TOQUES: Record<number, (string | number[])[]> = {
     'item-setas-baixo-3-2-cima',
     'botao-rodar',
     'escolhida-mover',
-    'botao-expandir',
     'botao-comeco',
     'palco',
     'botao-rodar',
@@ -108,9 +104,12 @@ describe('O robô explorador · da narração até o toque no player', () => {
     const robo = passos(/^ator-robo-pronto/)
     const toque = lista.find((p) => p.id.startsWith('toque'))!.de as number
     expect(robo[0]!.em).toBeGreaterThan(toque)
-    // Uma casa para baixo, quatro para a direita e uma para cima.
+    // O caminho da aula, por cima do cachorro: uma casa para cima, quatro para a direita e uma para baixo.
     expect(robo.length).toBe(6)
-    expect(robo[0]!.y).toBeGreaterThan(robo[5]!.y)
+    expect(robo[0]!.y).toBeLessThan(robo[5]!.y)
+    expect(robo[0]!.y).toBeLessThan(
+      pecas(1).find((p) => p.id.startsWith('ator-cachorro-pronto'))!.y,
+    )
     expect(robo[4]!.x).toBeGreaterThan(robo[0]!.x)
     expect(robo[5]!.x).toBe(robo[4]!.x)
     const dedo = passos(/^mao/)
