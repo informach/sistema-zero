@@ -179,7 +179,27 @@ test('plano manual da conta abre a comunidade só para o aluno, sem transformar 
     [{ offerId: null, accessType: 'course', courseRef: 'curso-pais' }, false],
     [{ offerId: null, accessType: 'all_courses' }, false],
     [{ offerId: null, expiresAt: clock() }, false],
-    [{ snapshot: { ...base.snapshot, sku: 'comunidade-dos-criadores' } }, true],
+    [
+      {
+        snapshot: {
+          ...base.snapshot,
+          offerSlug: 'comunidade-dos-criadores-mensal',
+          offerId: base.offerId as string,
+          productId: base.productId,
+        },
+      },
+      true,
+    ],
+    [
+      {
+        snapshot: {
+          ...base.snapshot,
+          sku: 'comunidade-dos-criadores',
+          offerSlug: 'comunidade-dos-criadores-mensal',
+        },
+      },
+      false,
+    ],
     [{}, false],
   ] as const) {
     const repo = new InMemoryEntitlementRepository()

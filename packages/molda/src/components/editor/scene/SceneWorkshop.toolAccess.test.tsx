@@ -260,7 +260,8 @@ describe('a oficina no nível de entrada', () => {
     // Torus and Cone each add one visible shape control in Modelar.
     // A biblioteca de paletas acrescenta um único gatilho recolhido no Modelar.
     // O Raio-X pedido acrescenta uma alternância de vista, ao lado da grade.
-    // As carinhas pedidas acrescentam um gatilho recolhido no Modelar.
+    // Carinhas soma um botão na abertura e com peça selecionada. As opções ficam no diálogo.
+    expect(vazio.view.getByRole('button', { name: 'Carinhas', exact: true })).toBeDefined()
     expect(montadosVazio.length, montadosVazio.join(' | ')).toBeLessThanOrEqual(68)
     // Cut, import, pivot and component selection are now explicit basic authoring actions.
     expect(encaradosVazio.length, encaradosVazio.join(' | ')).toBeLessThanOrEqual(51)
@@ -270,9 +271,10 @@ describe('a oficina no nível de entrada', () => {
     choosePiece(comPeca.view.container)
     const montadosPeca = controlInventory(comPeca.view.container)
     const encaradosPeca = frontControls(comPeca.view.container)
+    expect(encaradosPeca).toContain('button: Carinhas')
     // Position, size, pivot and rotation contribute 12 inputs in the approved basic inspector.
     // Flip contributes one disclosure, three axis actions and the in-place option.
-    expect(montadosPeca.length, montadosPeca.join(' | ')).toBeLessThanOrEqual(115)
+    expect(montadosPeca.length, montadosPeca.join(' | ')).toBeLessThanOrEqual(112)
     expect(encaradosPeca.length, encaradosPeca.join(' | ')).toBeLessThanOrEqual(90)
   })
 
