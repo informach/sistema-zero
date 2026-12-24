@@ -203,6 +203,7 @@ function SceneContents({
   dark,
   onReady,
   framing,
+  background,
 }: {
   slots: Slots
   pose: string
@@ -211,6 +212,7 @@ function SceneContents({
   dark: boolean
   onReady: (c: CaptureFn) => void
   framing?: PhotoFraming
+  background?: string
 }) {
   const charRef = useRef<THREE.Group>(null)
   const completeRef = useRef(false)
@@ -220,7 +222,7 @@ function SceneContents({
 
   return (
     <>
-      <color attach="background" args={[dark ? '#0d1117' : '#eaf4f7']} />
+      <color attach="background" args={[background ?? (dark ? '#0d1117' : '#eaf4f7')]} />
       <ambientLight intensity={0.75} />
       {/* A sombra do boneco no pódio e a de um braço no corpo. A caixa da sombra é do tamanho do
           pódio com o boneco (não os 10 m de fábrica: cada ponto do mapa cobria 1 cm e as peças
@@ -299,6 +301,7 @@ export function AvatarScene({
   pose = PACK_IDLE_POSE,
   poseTake,
   framing,
+  background,
 }: {
   slots: Slots
   onReady: (c: CaptureFn) => void
@@ -309,6 +312,8 @@ export function AvatarScene({
   poseTake?: number
   /** Cabine: o enquadramento escolhido, que a prévia mostra antes da foto. */
   framing?: PhotoFraming
+  /** A cor atrás do personagem, que também sai na foto (o Explorador, 24/12/2026). */
+  background?: string
 }) {
   return (
     <Canvas
@@ -328,6 +333,7 @@ export function AvatarScene({
         dark={dark}
         onReady={onReady}
         framing={framing}
+        background={background}
       />
     </Canvas>
   )

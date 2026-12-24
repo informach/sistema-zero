@@ -5142,3 +5142,20 @@ Bun são globais ao processo: não recolocar mocks parciais de Next/mascote nos 
 removem exports e propriedades de outros testes. Os casos/asserções das fixtures continuam
 obrigatórios; o wrapper confere execução efetiva, saída zero e prazo, drenando logs limitados.
 Os wrappers HTTP/SSR que já instalam seu próprio DOM mantêm seu protocolo específico.
+
+## Meu espaço do Explorador (24/12/2026)
+
+Telas em `components/kids/explorador/espaco/`; as páginas escolhem pela faixa, e as outras faixas não
+mudam. `perfil/{conquistas,dias,do-meu-jeito}` e `criar/acervo` só existem no Explorador
+(`exigirExplorador`).
+
+- Acervo (`lib/acervo-explorador.ts`): junta os índices de Estúdio, Pinta e Molda (um cursor cada) e
+  as ideias do Pensa. Ferramenta sem resposta não esconde as outras, e a frase deixa de dar número.
+- Conquistas (`lib/conquistas-explorador.ts`): conquista nova precisa de `ganhou` e `como`. Com a
+  sequência escondida pela família, as `streak-*` somem.
+- O certificado acha a capa pelo título do curso.
+- O Ouvir só lê frase da plataforma, nunca nome de criança ou de criação.
+- Quarto e personagem: os wrappers de `room/` e `avatar3d/` trocam a tela quando `bandVisual` é
+  `explorador`.
+- Prova: `node tests/explorador-espaco-browser.mjs [--fotos] [--so=quarto,liga]`. As peças 3D viram
+  cubos ali; o desenho real se confere na staging.

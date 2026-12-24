@@ -22,6 +22,12 @@ const AdultAvatarConfiguratorLoader = dynamic(
   { ssr: false, loading: () => <AdultConfiguratorLoading /> },
 )
 
+/** A tela do Explorador (24/12/2026) mora num módulo próprio: as outras faixas não a baixam. */
+const AvatarConfiguratorExplorador = dynamic(
+  () => import('./configurator-explorador').then((m) => m.AvatarConfiguratorExplorador),
+  { ssr: false, loading: () => <ConfiguratorLoading /> },
+)
+
 function AdultConfiguratorLoading() {
   return (
     <div className="sz-cos-av" data-state="loading">
@@ -48,11 +54,17 @@ export function AvatarConfiguratorClient({
   skin = 'kids',
   onReturn,
   festa,
+  visual,
+  rostos,
 }: {
   returnTo: AvatarReturnPath
   skin?: CosmeticsSkin
   onReturn?: (saved: boolean) => void
   festa?: MoldeDoVestuario['festa']
+  /** O desenho da faixa, quando ela tem o seu. */
+  visual?: 'explorador'
+  /** Os rostos da pergunta "Quais roupas você quer ver?" (as imagens moram no app). */
+  rostos?: { menina: string; menino: string }
 }) {
   // Fundo da cena casa com o tema DA COMUNIDADE (hoje só claro), não com a
   // preferência do SO — igual ao Estúdio (`studio-full-client`). Cosmético; `resolvedTheme` pode
@@ -67,6 +79,15 @@ export function AvatarConfiguratorClient({
         returnTo={returnTo}
         onReturn={onReturn}
         festa={festa}
+      />
+    )
+  if (visual === 'explorador')
+    return (
+      <AvatarConfiguratorExplorador
+        returnTo={returnTo}
+        onReturn={onReturn}
+        festa={festa}
+        rostos={rostos}
       />
     )
   return <AvatarConfigurator dark={false} returnTo={returnTo} onReturn={onReturn} festa={festa} />

@@ -7028,3 +7028,18 @@ e o teste `tests/conheca.test.ts` pegam). A experiência desenha DENTRO da tela 
 ampliada (`hospedeDoTour`), sem `aria-modal` (o vídeo flutuante se esconderia). Estilos em
 `styles/conheca.css`, importado pelo Kids, Família, Escola e Admin (regere o `globals.generated.css`
 da Família e da Escola).
+
+## Quarto e personagem do Explorador (24/12/2026)
+
+`MoradaRoomBuilder` continua dono das regras e entrega `controls` (`MoradaRoomControls`) à View. As
+telas antigas ignoram esse campo; `RoomBuilderViewExplorador` desenha tudo por ele.
+
+- Motivo novo de recusa no core pede uma linha em `fraseDoQuarto`; sem ela, aparece a frase do editor.
+- `nomeDaPeca` tira as marcas do catálogo, e `coresQueMudam` nunca pinta madeira nem metal.
+- `gridOnlyWhenPlacing` mostra a grade só com peça na mão. A foto do quarto é baixada no aparelho e
+  não vai ao servidor.
+- `AvatarConfiguratorClient visual="explorador"` usa o mesmo `useAvatarEditor`. Parte nova da loja
+  precisa entrar em um grupo de `lib/personagem-explorador.ts` (o teste cobra).
+- `live/live-explorador.tsx` tem `PrepararOficina` e `FimDaOficina`. Entrar não depende do teste de
+  microfone, câmera e som.
+- `OwnCertificates` aceita `render` para a tela da faixa.

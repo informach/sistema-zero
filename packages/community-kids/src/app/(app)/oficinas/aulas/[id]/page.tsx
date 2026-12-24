@@ -2,6 +2,7 @@ import { loadLiveRoomInitial } from '@sistemazero/member-shell/server/live-room-
 import { isVoiceInputConfigured } from '@sistemazero/member-shell/server/voice-transcribe'
 import { bandVisual } from '@/lib/band-visual'
 import { getEnv } from '@/lib/env'
+import { getAvatarReadonly } from '@/server/members'
 import { getKidsPlatformContext } from '@/server/platform-context'
 import { getSession } from '@/server/session'
 import { shell } from '@/server/shell-context'
@@ -24,6 +25,8 @@ export default async function LiveLessonPage({ params }: { params: Promise<{ id:
     getKidsPlatformContext().catch(() => null),
   ])
   const mine = profileRes.status === 200 ? profileRes.body.profile : null
+  const visual = bandVisual(platform?.presentationBand)
+  const avatar = visual === 'explorador' ? await getAvatarReadonly().catch(() => null) : null
   const activeProfile = mine && mine.id === session?.id ? mine : undefined
   return (
     <LiveRoomClient
@@ -37,7 +40,9 @@ export default async function LiveLessonPage({ params }: { params: Promise<{ id:
       }
       helpRequests={session?.kids?.kind === 'student'}
       // O Inventor pergunta só para quem conduz (prancha P12).
-      perguntaParaQuemConduz={bandVisual(platform?.presentationBand) === 'inventor'}
+      perguntaParaQuemConduz={visual === 'inventor'}
+      explorador={visual === 'explorador'}
+      avatarPhotoUrl={avatar?.status === 200 ? (avatar.body?.photoUrl ?? null) : null}
       voiceInput={
         activeProfile?.voiceInputEnabled === true &&
         session?.kids?.kind === 'student' &&

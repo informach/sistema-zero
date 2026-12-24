@@ -15,12 +15,15 @@ export function RoomBuilder({
   avatarPhotoUrl,
   trophyHints,
   view,
+  gridOnlyWhenPlacing,
 }: {
   avatarPhotoUrl?: string | null
   skin?: CosmeticsSkin
   trophyHints?: Readonly<Record<string, string>>
   header?: ReactNode
   view?: ComponentType<MoradaRoomViewProps>
+  /** A grade do chão só com uma peça na mão (o Explorador). */
+  gridOnlyWhenPlacing?: boolean
 }) {
   return (
     <MoradaRoomBuilder
@@ -29,6 +32,7 @@ export function RoomBuilder({
       avatarPhotoUrl={avatarPhotoUrl}
       trophyHints={trophyHints}
       view={view}
+      gridOnlyWhenPlacing={gridOnlyWhenPlacing}
     />
   )
 }
