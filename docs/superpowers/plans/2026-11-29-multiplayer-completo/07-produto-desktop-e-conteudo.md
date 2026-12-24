@@ -140,10 +140,16 @@ test('proxy Admin só permite operações explicitamente cadastradas', () => {
 
 **Interface:** os mesmos nomes pedagógicos `mp.*` do navegador. O servidor escuta só na rede local, mostra o endereço na tela e aceita até quatro pessoas; o quinto recebe recusa clara. Mensagens com versão, tamanho máximo e só ações do jogo: nada de URL, comando de shell, código ou leitura de arquivo. O kernel é o mesmo arquivo `.wasm` da revisão, com hash conferido, carregado pelo pacote pip `wasmtime` com memória e fuel limitados.
 
-- [ ] Criar teste com o servidor local real e quatro clientes, incluindo reconexão sem placar duplicado e kernel com hash diferente recusado. Nenhum endereço do servidor da plataforma aparece no pacote.
-- [ ] Implementar o servidor em Python puro, legível para quem baixou, com a sala rodando o kernel e a mesma ordem de comandos do servidor da plataforma. Não reimplementar regras ou física em Python.
-- [ ] Adaptar os downloads de fonte dos cinco motores, com dependências (`wasmtime` e a biblioteca gráfica de cada motor) e instruções em português. Qualificar CPython com as wheels reais em Windows, macOS e Linux; falta de wheel exige caminho qualificado, não retirada silenciosa do alvo.
-- [ ] Rodar `scripts/test-local-multiplayer.ts` nos cinco motores e três modos. Verificar o download individual sem Multiplayer e a ausência de segredos no zip. Registrar MP-49 e comitar.
+- [x] Criar teste com o servidor local real e quatro clientes, incluindo reconexão sem placar duplicado e kernel com hash diferente recusado. Nenhum endereço do servidor da plataforma aparece no pacote.
+- [x] Implementar o servidor em Python puro, legível para quem baixou, com a sala rodando o kernel e a mesma ordem de comandos do servidor da plataforma. Não reimplementar regras ou física em Python.
+- [x] Adaptar os downloads de fonte dos cinco motores, com dependências (`wasmtime` e a biblioteca gráfica de cada motor) e instruções em português. Qualificar CPython com as wheels reais em Windows, macOS e Linux; falta de wheel exige caminho qualificado, não retirada silenciosa do alvo.
+- [x] Rodar `scripts/test-local-multiplayer.ts` nos cinco motores e três modos. Verificar o download individual sem Multiplayer e a ausência de segredos no zip. Registrar MP-49 e comitar.
+
+**Estado (24/12/2026):** implementada na branch `feat/multiplayer-mp49-pacote-local-20261224`, com
+o [recibo, as provas e as decisões](../../../qa/multiplayer/MP-49-PACOTE-LOCAL-20261224.md). Raylib com
+janela no macOS fica fora do CI (runner sem placa de vídeo; caminho sem janela qualificado), e o
+botão "Baixar" no navegador e quatro computadores numa rede de casa de verdade ficam para a
+conferência da dona.
 
 ## MP-50 · Exportação web JavaScript, Python e Pro
 

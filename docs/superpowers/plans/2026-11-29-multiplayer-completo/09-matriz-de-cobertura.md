@@ -123,7 +123,7 @@ O estado abaixo acompanha a implementação autorizada em 29/11/2026. Dependênc
 | MP-46 | Onboarding patrocinado | 15,19,45 | [ ] |
 | MP-47 | Painéis de supervisão | 14,25,26,45 | [ ] |
 | MP-48 | Admin e moderação | 19,24-27 | [ ] |
-| MP-49 | Pacote local do "Baixar fonte" | 22,39-43 | [ ] |
+| MP-49 | Pacote local do "Baixar fonte" | 22,39-43 | [ ] [Servidor da sala, `sz`, kernel pelo wasmtime e os cinco motores nos três modos (Windows, Linux; macOS com o Raylib sem janela)](../../../qa/multiplayer/MP-49-PACOTE-LOCAL-20261224.md); falta a conferência da dona: o botão "Baixar" no navegador, quatro computadores numa rede de casa e o Raylib com janela num Mac |
 | MP-50 | Web export/Pro | 21,22,27,31,44,49 | [ ] |
 | MP-51 | Trinta exemplos | 34-44,49,50 | [ ] |
 | MP-52 | Zappy e ajuda | 29,30,51 | [ ] |
