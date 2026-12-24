@@ -35,7 +35,7 @@ const escolhas = [
     'conversational_ai',
     MessageCircle,
     'Conversar com o Zappy',
-    'O Zappy usa inteligência artificial para responder e pode errar. Evite dados pessoais.',
+    'O Zappy é um assistente virtual. Ele responde automaticamente e pode errar. Oriente a criança a não contar dados pessoais.',
   ],
   [
     'recordedVoices',
@@ -137,7 +137,18 @@ export function EscolhasIniciais({
               (!r.canAllow && !(r.reauthenticationRequired && r.custody === 'family_account')) ||
               r.versionChange ||
               r.ownDecision))))
-    const salvo = !!gravadas[k] || ativa
+    const motivo =
+      ia && restrita
+        ? dados?.zappyInTools === false
+          ? 'A conversa ainda não está disponível nesta faixa. As falas prontas continuam disponíveis.'
+          : 'A escola restringe a conversa ou ainda não confirmou a regra.'
+        : null
+    const salvo =
+      !!gravadas[k] ||
+      (ativa &&
+        !restrita &&
+        r?.effective.state !== 'denied' &&
+        r?.ownDecision?.decision !== 'withdraw')
     const versao = r?.policy?.id ?? 'controle'
     const ligar = !lendo && !indisponivel && !salvo
     return {
@@ -145,6 +156,7 @@ export function EscolhasIniciais({
       precisaTermo,
       lendo,
       indisponivel,
+      motivo,
       salvo,
       ligar,
       versao,
@@ -254,7 +266,7 @@ export function EscolhasIniciais({
               </p>
             ) : o.indisponivel ? (
               <p className="mt-2 text-sm">
-                Confira a disponibilidade e as decisões anteriores em Permissões.
+                {o.motivo ?? 'Confira a disponibilidade e as decisões anteriores em Permissões.'}
               </p>
             ) : o.r?.policy && o.precisaTermo ? (
               <details className="mt-2 text-sm" open={o.marcado}>

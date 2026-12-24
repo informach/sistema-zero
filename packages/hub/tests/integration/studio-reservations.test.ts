@@ -279,6 +279,11 @@ test('piloto do Mural exige a decisão vigente e confere a apresentação final 
             }
           : {}),
       }
+      if (tipo === 'familia') {
+        // A aprovação de uma versão no piloto anterior não vale como verificação do jogo.
+        expect((await f.request('/prepare', body)).status).toBe(403)
+        continue
+      }
       if (tipo === 'outro') process.env.RAILWAY_ENVIRONMENT_ID = 'outro'
       const reservation = await readStudioReserved(await f.request('/prepare', body))
       const final = {
