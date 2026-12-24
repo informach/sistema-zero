@@ -1,0 +1,129 @@
+name: Conferência editorial exclusiva de staging
+on:
+  push:
+    branches: ['ops/catalogo-staging-20dez']
+    paths: ['.github/workflows/catalogo-staging-20dez.yml']
+permissions:
+  contents: read
+concurrency:
+  group: operacao-catalogo-staging-20dez
+  cancel-in-progress: false
+jobs:
+  catalogo:
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '9997cb27469f90be732530eb0b23dd78d9cf9351'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: 1536170d71eb31bc10d4b3596f880f02d45f6e79
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-railway
+            .railway
+            scripts/ci
+            scripts/release
+            docs/aulas-interativas/faisca/selos
+      - uses: ./.github/actions/setup-railway
+      - name: Conferir só a cobertura de QA da comunidade, em leitura em staging
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+          RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
+          RAILWAY_SSH_KNOWN_HOSTS: ${{ secrets.RAILWAY_SSH_KNOWN_HOSTS }}
+        run: |
+          node --input-type=module <<'NODE'
+          import {execFileSync} from 'node:child_process'
+          import {prepareSsh} from './scripts/ci/kids-journey-rollout.mjs'
+          import {stagingJourney as target} from './scripts/release/kids-journey-targets.mjs'
+          function remote(cmd,input,retry=0){
+           const ssh=prepareSsh(process.env)
+           const env={HOME:process.env.HOME,PATH:process.env.PATH,RAILWAY_API_TOKEN:process.env.RAILWAY_TOKEN}
+           try{
+            let output=''
+            try{
+             output=execFileSync('railway',['ssh','-p',target.project,'-e',target.environment,'-s',target.members,'-i',ssh.identity,'--','bun','-e',cmd],{env,input,encoding:'utf8',stdio:["pipe","pipe","pipe"],timeout:170000,maxBuffer:10485760})
+            }catch(e){
+             output=String(e.stdout??'')
+             const seconds=Number(String(e.stderr??'').match(/You are being ratelimited. Try again in (\d+) seconds/)?.[1])
+             if(!output&&seconds>0&&seconds<2700&&retry<3){
+               console.log('CATALOGO espera',seconds)
+               execFileSync('sleep',[String(seconds+8)])
+               return remote(cmd,input,retry+1)
+             }
+             const codes=(String(e.stderr??'')+' '+output).match(/rate limit|ECONNRESET|handshake|WebSocket|not found|timed out|closed|ssh connection|unavailable|too many|forbidden|cannot connect|unauthorized|permission denied|refused|no active|no running|service not|failed to|invalid|token expired|limit exceeded|broken pipe|connection reset|\b[45]\d\d\b/ig)||[]
+            }
+            const result=output.split(/\r?\n/).find(l=>l.startsWith('SZ_CATALOGO='))
+            if(!result)throw Error(output.match(/SZ_FALHA=[A-Za-z0-9_ ]{1,55}/)?.[0]??'Sem recibo de staging')
+            return JSON.parse(result.slice(12))
+           }finally{ssh.dispose()}
+          }
+
+          function authRead(cmd,input,retry=0){
+           const ssh=prepareSsh(process.env)
+           const env={HOME:process.env.HOME,PATH:process.env.PATH,RAILWAY_API_TOKEN:process.env.RAILWAY_TOKEN}
+           try{
+            let output=''
+            try{
+             output=execFileSync('railway',['ssh','-p',target.project,'-e',target.environment,'-s',target.auth,'-i',ssh.identity,'--','bun','-e',cmd],{env,input,encoding:'utf8',stdio:["pipe","pipe","pipe"],timeout:170000,maxBuffer:10485760})
+            }catch(e){
+             output=String(e.stdout??'')
+             const seconds=Number(String(e.stderr??'').match(/You are being ratelimited. Try again in (\d+) seconds/)?.[1])
+             if(!output&&seconds>0&&seconds<2700&&retry<3){
+               console.log('CATALOGO espera',seconds)
+               execFileSync('sleep',[String(seconds+8)])
+               return authRead(cmd,input,retry+1)
+             }
+             const codes=(String(e.stderr??'')+' '+output).match(/rate limit|ECONNRESET|handshake|WebSocket|not found|timed out|closed|ssh connection|unavailable|too many|forbidden|cannot connect|unauthorized|permission denied|refused|no active|no running|service not|failed to|invalid|token expired|limit exceeded|broken pipe|connection reset|\b[45]\d\d\b/ig)||[]
+            }
+            const result=output.split(/\r?\n/).find(l=>l.startsWith('SZ_CATALOGO='))
+            if(!result)throw Error(output.match(/SZ_FALHA=[A-Za-z0-9_ ]{1,55}/)?.[0]??'Sem recibo de staging')
+            return JSON.parse(result.slice(12))
+           }finally{ssh.dispose()}
+          }
+          async function profile(){
+           const e=process.env
+           if(e.RAILWAY_ENVIRONMENT_ID!=='f634cff6-aafb-4804-8b69-172fad4e946e'||e.RAILWAY_PROJECT_ID!=='415d5a1c-5f75-432c-8445-b395d0977ce3'||e.RAILWAY_SERVICE_ID!=='8c57d71d-3a8e-48f1-9627-63f1528b9a48') throw Error('scope')
+           const sql=new Bun.SQL(e.DATABASE_URL)
+           try{
+           return await sql.begin('read only',async tx=>{
+
+           return await tx`select p.id,not exists (select 1 from auth.institution_learner_profiles i where i.provisional_profile_id=p.id) as familiar,f.legacy_owner_user_id=p.account_user_id owner,f.state family_state,p.account_user_id as account,p.family_id as family,p.custody_kind as custody,u.role::text in ('admin','staff','superadmin') as team from auth.profiles p join auth.users u on p.account_user_id=u.id left join auth.family_accounts f on f.id=p.family_id where encode(sha256(convert_to(p.id::text,'UTF8')),'hex')='0485800fe2f2b0d5e83813d57220cb312d3a767e81e80cdf0a6d8b3b0d0b33db' and p.status='active' limit 3`
+           })
+           }finally{await sql.close()}
+          }
+          const profiles=authRead('('+profile.toString()+')().then(x=>console.log("SZ_CATALOGO="+JSON.stringify(x))).catch(()=>console.log("SZ_FALHA=perfil"))','')
+          console.log('CATALOGO perfis',profiles.length)
+          if(!profiles.length||profiles.length!==1)throw Error('quantidade')
+          async function check(){
+           const d=JSON.parse(await Bun.stdin.text())
+           const e=process.env
+           if(e.RAILWAY_ENVIRONMENT_ID!=='f634cff6-aafb-4804-8b69-172fad4e946e'||e.RAILWAY_PROJECT_ID!=='415d5a1c-5f75-432c-8445-b395d0977ce3'||e.RAILWAY_SERVICE_ID!=='aa282801-ffba-477c-af6d-394b2f4f9af9') throw Error('scope')
+           const sql=new Bun.SQL(e.DATABASE_URL)
+           try{
+           return await sql.begin('read only',async tx=>{
+
+           return await tx`select s.kind, s.state, a.state as seat, a.beneficiary_id=${d.family}::uuid as samefamily,
+           a.starts_at<=now() and (a.ends_at is null or a.ends_at>now()) as currentseat,
+           g.policy_version as policy,g.source_version=s.version as version,g.status,
+           g.actions @> '["read","start"]'::jsonb as actions,
+           g.resource='{"kind":"digital_catalog","audience":"family"}'::jsonb as catalog,
+           g.starts_at<=now() and g.ends_at>now() as active,
+           p.source_id is not null as period,p.base_source_id is null as base,
+           p.period_starts_at<=now() and p.period_ends_at>g.starts_at as periodok
+           from members.profile_allocations a
+           join members.access_grant_sources s on s.kind=a.source_kind and s.id=a.source_id
+           join members.access_grants g on g.source_kind=s.kind and g.source_id=s.id and g.resource->>'kind'='digital_catalog'
+           left join members.purchase_source_periods p on p.source_kind=s.kind and p.source_id=s.id
+           where a.profile_id=${d.id}::uuid and a.beneficiary_kind='family' limit 5`
+           })
+           }finally{await sql.close()}
+          }
+          const cmd='('+check.toString()+')().then(x=>console.log("SZ_CATALOGO="+JSON.stringify(x))).catch(()=>console.log("SZ_FALHA=consulta"))'
+          const d=profiles[0]
+          if(!d.familiar)throw Error('scope')
+          console.log('CATALOGO familiar',d.custody,d.owner,d.family_state)
+          for(const row of remote(cmd,JSON.stringify({id:d.id,family:d.family}))){
+            if(!/^[a-zA-Z0-9._-]{1,55}$/.test(row.policy))row.policy='outra'
+            console.log('CATALOGO cobertura',JSON.stringify(row))
+          }
+          NODE
