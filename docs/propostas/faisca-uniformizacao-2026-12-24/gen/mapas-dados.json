@@ -1,0 +1,555 @@
+{
+ "basico": {
+  "paradas": [
+   [
+    "Cada passarinho no seu ninho",
+    1
+   ],
+   [
+    "O barquinho dos sapos",
+    1
+   ],
+   [
+    "A balança das maçãs",
+    1
+   ],
+   [
+    "O colar que se repete",
+    1
+   ],
+   [
+    "Gira e encaixa",
+    2
+   ],
+   [
+    "Zappy volta pra casa",
+    2
+   ],
+   [
+    "Duas peças, um quadrado",
+    2
+   ],
+   [
+    "Qual cobrinha é maior?",
+    2
+   ],
+   [
+    "O que vem primeiro?",
+    3
+   ],
+   [
+    "Quem é o monstrinho?",
+    3
+   ],
+   [
+    "O que vai sair do saquinho?",
+    3
+   ],
+   [
+    "Mostre do seu jeito",
+    3
+   ],
+   [
+    "Quantos cubinhos?",
+    3
+   ]
+  ],
+  "icones": [
+   "M4 14c0 4 4 6 8 6s8-2 8-6M8 10a4 4 0 1 1 8 0M3 14h18",
+   "M3 14h18l-3 5H6zM12 4v10M12 5l6 6h-6",
+   "M12 4v16M5 8h14M5 8l-3 6h6zM19 8l-3 6h6zM8 20h8",
+   "M3 12a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0M9.5 12a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0M16 12a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0",
+   "M20 12a8 8 0 1 1-3-6M20 4v5h-5",
+   "M4 18h6v-6h6V6M13 9l3-3 3 3",
+   "M4 4h16v16H4zM12 4v16",
+   "M3 9h18v6H3zM7 9v3M11 9v3M15 9v3M19 9v3",
+   "M12 20v-8M12 12c0-4-4-6-7-6 0 4 3 6 7 6zM12 14c0-3 3-5 6-5 0 3-3 5-6 5",
+   "M10 10m-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0M15 15l5 5",
+   "M7 8h10l2 12H5zM9 8c0-3 6-3 6 0",
+   "M4 20l4-1 11-11-3-3L5 16zM14 6l3 3",
+   "M12 3l8 4v10l-8 4-8-4V7zM12 11l8-4M12 11v10M12 11L4 7"
+  ]
+ },
+ "intermediario": {
+  "paradas": [
+   [
+    "Duas minhocas para cada filhote",
+    1
+   ],
+   [
+    "O ônibus da Debinha",
+    1
+   ],
+   [
+    "A balança da melancia",
+    1
+   ],
+   [
+    "O trem das figuras",
+    1
+   ],
+   [
+    "A borboleta do espelho",
+    2
+   ],
+   [
+    "Zappy passa pela maçã",
+    2
+   ],
+   [
+    "A peça que sobra",
+    2
+   ],
+   [
+    "Medir com dois blocos",
+    2
+   ],
+   [
+    "A roda dos dias",
+    3
+   ],
+   [
+    "Quem mora em cada casa?",
+    3
+   ],
+   [
+    "Os dois saquinhos",
+    3
+   ],
+   [
+    "Todas as roupas do Zappy",
+    3
+   ],
+   [
+    "Quantos faltam para o cubão?",
+    3
+   ]
+  ],
+  "icones": [
+   "M4 14c0 4 4 6 8 6s8-2 8-6M8 10a4 4 0 1 1 8 0M3 14h18",
+   "M4 6h16v10H4zM4 11h16M7 19a1.5 1.5 0 1 0 0-.1M17 19a1.5 1.5 0 1 0 0-.1",
+   "M12 4v16M5 8h14M5 8l-3 6h6zM19 8l-3 6h6zM8 20h8",
+   "M4 7h7v8H4zM13 7h7v8h-7zM4 18h16M6 18v1M18 18v1",
+   "M12 3v18M10 6L4 9v6l6 3M14 6l6 3v6l-6 3",
+   "M4 18h6v-6h6V6M13 9l3-3 3 3",
+   "M4 4h10v6h6v10H4zM14 4h6v6",
+   "M3 9h18v6H3zM7 9v3M11 9v3M15 9v3M19 9v3",
+   "M12 3a9 9 0 1 0 .1 0M12 7v5l3 2",
+   "M3 11l5-5 5 5v8H3zM13 11l4-4 4 4v8h-8",
+   "M3 9h7l1 10H2zM5 9c0-3 3-3 3 0M14 9h7l1 10h-9zM16 9c0-3 3-3 3 0",
+   "M8 4l-5 3 2 4 3-1v10h8V10l3 1 2-4-5-3a4 4 0 0 1-8 0z",
+   "M12 3l8 4v10l-8 4-8-4V7zM12 11l8-4M12 11v10M12 11L4 7"
+  ]
+ },
+ "avancado": {
+  "paradas": [
+   [
+    "Ninguém fica de fora",
+    1
+   ],
+   [
+    "O elevador da Debinha",
+    1
+   ],
+   [
+    "As balanças do mercado",
+    1
+   ],
+   [
+    "A figura que cresce",
+    1
+   ],
+   [
+    "Quantos quadrados você vê?",
+    2
+   ],
+   [
+    "O programa com defeito",
+    2
+   ],
+   [
+    "Dá ou não dá?",
+    2
+   ],
+   [
+    "A régua quebrada",
+    2
+   ],
+   [
+    "Quantas noites faltam?",
+    3
+   ],
+   [
+    "A pista que falta",
+    3
+   ],
+   [
+    "As meias no escuro",
+    3
+   ],
+   [
+    "Todas as bandeiras",
+    3
+   ],
+   [
+    "Visto de cima",
+    3
+   ]
+  ],
+  "icones": [
+   "M3 15h18M5 15l2-6h10l2 6M7 18a1.5 1.5 0 1 0 0-.1M17 18a1.5 1.5 0 1 0 0-.1",
+   "M6 3h12v18H6zM12 3v18M9 8l1.5-2 1.5 2M12 16l1.5 2 1.5-2",
+   "M12 4v16M5 8h14M5 8l-3 6h6zM19 8l-3 6h6zM8 20h8",
+   "M4 20h4v-4H4zM4 16h4v-4H4zM8 20h4v-4H8zM4 12h4V8H4zM12 20h4v-4h-4z",
+   "M4 4h16v16H4zM12 4v16M4 12h16",
+   "M4 18h6v-6h6V6M13 9l3-3 3 3M6 6l4 4M10 6l-4 4",
+   "M4 6h8v12H4zM12 6h8v12h-8zM8 9v0M16 15v0",
+   "M3 9h18v6H3zM7 9v3M11 9v3M15 9v3M19 9v3",
+   "M15 4a8 8 0 1 0 5 13 7 7 0 0 1-5-13z",
+   "M11 4a7 7 0 1 0 .1 0M16 16l5 5M11 8v4M11 15v.1",
+   "M8 3h6v9l4 4a3 3 0 0 1-4 4l-6-6z",
+   "M5 21V4M5 4h13v5H5M5 9h13v5H5",
+   "M12 3l8 4v10l-8 4-8-4V7zM12 11l8-4M12 11v10M12 11L4 7"
+  ]
+ },
+ "financas-basico": {
+  "paradas": [
+   [
+    "Troca-troca",
+    1
+   ],
+   [
+    "Mercadinho do piquenique",
+    1
+   ],
+   [
+    "Preciso agora?",
+    2
+   ],
+   [
+    "Duas barracas",
+    2
+   ],
+   [
+    "Cofrinho da bola",
+    3
+   ],
+   [
+    "Agora ou depois?",
+    3
+   ],
+   [
+    "Cada moedinha num lugar",
+    4
+   ],
+   [
+    "Lista do lanche",
+    4
+   ],
+   [
+    "Desafio da Faísca",
+    5
+   ]
+  ],
+  "icones": [
+   "M4 8h13M14 5l3 3-3 3M20 16H7M10 13l-3 3 3 3",
+   "M3 10h18l-2 9H5zM8 10l3-6M16 10l-3-6M9 14v2M15 14v2",
+   "M7 8h10a2 2 0 0 1 2 2v10H5V10a2 2 0 0 1 2-2zM9 8V6a3 3 0 0 1 6 0v2M8 14h8",
+   "M3 8h7l-1-3H4zM14 8h7l-1-3h-5zM4 8v11h5V8M15 8v11h5V8",
+   "M5 12a7 6 0 1 0 14 0a7 6 0 1 0-14 0M12 6V3M8 18v3M16 18v3M19 11h2",
+   "M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9",
+   "M3 9h5v10H3zM9.5 9h5v10h-5zM16 9h5v10h-5zM4 9V7h3v2M10.5 9V7h3v2M17 9V7h3v2",
+   "M6 3h12v18H6zM9 8h6M9 12h6M9 16h4",
+   "M4 10h16v10H4zM4 10a8 6 0 0 1 16 0M4 14h16M12 12v4"
+  ]
+ },
+ "financas-intermediario": {
+  "paradas": [
+   [
+    "Mercadinho",
+    1
+   ],
+   [
+    "Duas para a viagem",
+    1
+   ],
+   [
+    "Cartão e saldo",
+    1
+   ],
+   [
+    "Chuva no parque",
+    1
+   ],
+   [
+    "O suco e a entrega",
+    2
+   ],
+   [
+    "Os pacotes",
+    2
+   ],
+   [
+    "Quanto falta para a bola?",
+    2
+   ],
+   [
+    "Guardar para depois",
+    2
+   ],
+   [
+    "Dois destinos",
+    3
+   ],
+   [
+    "Chega a tempo?",
+    3
+   ],
+   [
+    "As duas caixas",
+    3
+   ],
+   [
+    "O combinado",
+    3
+   ],
+   [
+    "Para onde vai?",
+    4
+   ],
+   [
+    "Sobe ou desce?",
+    4
+   ],
+   [
+    "Na bolsa",
+    4
+   ],
+   [
+    "Dois combinados",
+    4
+   ],
+   [
+    "Meu plano para o parque",
+    5
+   ]
+  ],
+  "icones": [
+   "M3 10h18l-2 9H5zM8 10l3-6M16 10l-3-6M9 14v2M15 14v2",
+   "M3 5h18v14H3zM3 10h18M7 15h3",
+   "M3 8h7l-1-3H4zM14 8h7l-1-3h-5zM4 8v11h5V8M15 8v11h5V8",
+   "M5 12a7 6 0 1 0 14 0a7 6 0 1 0-14 0M12 6V3M8 18v3M16 18v3M19 11h2",
+   "M3 9h7v10H3zM14 9h7v10h-7M4 6h5M15 6h5",
+   "M4 5h16v15H4zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4",
+   "M3 9l9-6 9 6zM6 11v7M12 11v7M18 11v7M3 21h18",
+   "M3 19V4M3 19h18M6 14l4-6 4 4 7-8",
+   "M4 10h16v10H4zM4 10a8 6 0 0 1 16 0M4 14h16M12 12v4"
+  ]
+ },
+ "financas-avancado": {
+  "paradas": [
+   [
+    "Mercadinho · Moedinhas e planos",
+    1
+   ],
+   [
+    "De volta pra casa · Moedinhas e planos",
+    1
+   ],
+   [
+    "Cartão e saldo · Moedinhas e planos",
+    1
+   ],
+   [
+    "Na mochila · Moedinhas e planos",
+    1
+   ],
+   [
+    "Duas barracas · Moedinhas e planos",
+    2
+   ],
+   [
+    "Os pacotes · Moedinhas e planos",
+    2
+   ],
+   [
+    "Cofrinho da bola · Moedinhas e planos",
+    2
+   ],
+   [
+    "Guardar para depois · Moedinhas e planos",
+    2
+   ],
+   [
+    "Dois destinos · Moedinhas e planos",
+    3
+   ],
+   [
+    "Chega a tempo? · Moedinhas e planos",
+    3
+   ],
+   [
+    "As duas caixas · Moedinhas e planos",
+    3
+   ],
+   [
+    "O combinado · Moedinhas e planos",
+    3
+   ],
+   [
+    "Para onde vai? · Moedinhas e planos",
+    4
+   ],
+   [
+    "Sobe ou desce? · Moedinhas e planos",
+    4
+   ],
+   [
+    "Na bolsa · Moedinhas e planos",
+    4
+   ],
+   [
+    "Dois combinados · Moedinhas e planos",
+    4
+   ],
+   [
+    "Desafio da Faísca · Moedinhas e planos",
+    5
+   ]
+  ],
+  "icones": [
+   "M3 10h18l-2 9H5zM8 10l3-6M16 10l-3-6M9 14v2M15 14v2",
+   "M3 5h18v14H3zM3 10h18M7 15h3",
+   "M3 8h7l-1-3H4zM14 8h7l-1-3h-5zM4 8v11h5V8M15 8v11h5V8",
+   "M5 12a7 6 0 1 0 14 0a7 6 0 1 0-14 0M12 6V3M8 18v3M16 18v3M19 11h2",
+   "M3 9h7v10H3zM14 9h7v10h-7M4 6h5M15 6h5",
+   "M4 5h16v15H4zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4",
+   "M3 9l9-6 9 6zM6 11v7M12 11v7M18 11v7M3 21h18",
+   "M3 19V4M3 19h18M6 14l4-6 4 4 7-8",
+   "M4 10h16v10H4zM4 10a8 6 0 0 1 16 0M4 14h16M12 12v4"
+  ]
+ },
+ "comp-basico": {
+  "ilhas": [
+   "Ilha dos passos",
+   "Ilha das descobertas",
+   "Ilha do cuidado"
+  ],
+  "paradas": [
+   [
+    "Acenda o farol",
+    1
+   ],
+   [
+    "Prepare a mesa",
+    1
+   ],
+   [
+    "Onde guardar?",
+    2
+   ],
+   [
+    "Está ligado?",
+    2
+   ],
+   [
+    "Posso mostrar?",
+    3
+   ],
+   [
+    "A festa do farol",
+    4
+   ]
+  ],
+  "icones": [
+   "<path d=\"M4 22h16M8 22 10 10h4l2 12M7 10h10M9 10V5l3-3 3 3v5M2 4l3 2m14 0 3-2M9 16l6 2\"/>",
+   "<path d=\"M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2\"/><path d=\"M7 2v20\"/><path d=\"M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7\"/>",
+   "<path d=\"M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\"/><circle cx=\"17.5\" cy=\"17.5\" r=\"3.5\"/>",
+   "<path d=\"M12 2v10\"/><path d=\"M18.4 6.6a9 9 0 1 1-12.77.04\"/>",
+   "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/>",
+   "<path d=\"M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978\"/><path d=\"M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978\"/><path d=\"M18 9h1.5a1 1 0 0 0 0-5H18\"/><path d=\"M4 22h16\"/><path d=\"M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z\"/><path d=\"M6 9H4.5a1 1 0 0 1 0-5H6\"/>"
+  ]
+ },
+ "comp-intermediario": {
+  "ilhas": [
+   "Ilha do ritmo",
+   "Ilha dos sons",
+   "Ilha do encontro"
+  ],
+  "paradas": [
+   [
+    "A batida que volta",
+    1
+   ],
+   [
+    "Luzes da festa",
+    1
+   ],
+   [
+    "A campainha",
+    2
+   ],
+   [
+    "Um som de dois jeitos",
+    2
+   ],
+   [
+    "Pausa combinada",
+    3
+   ],
+   [
+    "O recado viajou",
+    4
+   ]
+  ],
+  "icones": [
+   "<path d=\"m2 2 8 8\"/><path d=\"m22 2-8 8\"/><ellipse cx=\"12\" cy=\"9\" rx=\"10\" ry=\"5\"/><path d=\"M7 13.4v7.9\"/><path d=\"M12 14v8\"/><path d=\"M17 13.4v7.9\"/><path d=\"M2 9v8a10 5 0 0 0 20 0V9\"/>",
+   "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2\"/><path d=\"M12 20v2\"/><path d=\"m4.93 4.93 1.41 1.41\"/><path d=\"m17.66 17.66 1.41 1.41\"/><path d=\"M2 12h2\"/><path d=\"M20 12h2\"/><path d=\"m6.34 17.66-1.41 1.41\"/><path d=\"m19.07 4.93-1.41 1.41\"/>",
+   "<path d=\"M10.268 21a2 2 0 0 0 3.464 0\"/><path d=\"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326\"/>",
+   "<path d=\"M10 8h.01\"/><path d=\"M12 12h.01\"/><path d=\"M14 8h.01\"/><path d=\"M16 12h.01\"/><path d=\"M18 8h.01\"/><path d=\"M6 8h.01\"/><path d=\"M7 16h10\"/><path d=\"M8 12h.01\"/><rect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"2\"/>",
+   "<path d=\"m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17Z\"/><path d=\"M12 22v-3\"/>",
+   "<path d=\"m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7\"/><rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\"/>"
+  ]
+ },
+ "comp-avancado": {
+  "ilhas": [
+   "Ilha dos caminhos",
+   "Ilha dos sinais",
+   "Ilha do cuidado"
+  ],
+  "paradas": [
+   [
+    "A ponte muda",
+    1
+   ],
+   [
+    "Saídas do jardim",
+    1
+   ],
+   [
+    "O sino da porta",
+    2
+   ],
+   [
+    "Sinal de saída",
+    2
+   ],
+   [
+    "Aviso à turma",
+    3
+   ],
+   [
+    "Meu nome fica comigo",
+    4
+   ]
+  ],
+  "icones": [
+   "<circle cx=\"6\" cy=\"19\" r=\"3\"/><path d=\"M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15\"/><circle cx=\"18\" cy=\"5\" r=\"3\"/>",
+   "<path d=\"M12 13v7a2 2 0 0 0 4 0\"/><path d=\"M12 2v2\"/><path d=\"M20.992 13a1 1 0 0 0 .97-1.274 10.284 10.284 0 0 0-19.923 0A1 1 0 0 0 3 13z\"/>",
+   "<path d=\"M10.268 21a2 2 0 0 0 3.464 0\"/><path d=\"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326\"/>",
+   "<path d=\"M12 13v8\"/><path d=\"M12 3v3\"/><path d=\"M18 6a2 2 0 0 1 1.387.56l2.307 2.22a1 1 0 0 1 0 1.44l-2.307 2.22A2 2 0 0 1 18 13H6a2 2 0 0 1-1.387-.56l-2.306-2.22a1 1 0 0 1 0-1.44l2.306-2.22A2 2 0 0 1 6 6z\"/>",
+   "<path d=\"M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z\"/><path d=\"M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14\"/><path d=\"M8 6v8\"/>",
+   "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/>"
+  ]
+ }
+}
