@@ -1,5 +1,23 @@
 # @sistemazero/studio
 
+## O Estúdio do Explorador com o desenho novo da Faísca (24/12/2026)
+
+Pedido dela: a tela do Explorador estava diferente da da Faísca. Vale no Estúdio livre e no bloco de aula.
+- **Igual nas duas** (`cenaDrawerCss`, escopo `ambas`): mesa com pontinhos, coluna branca de cantos redondos,
+  zoom em botões redondos (o Explorador tem também o "centralizar", `dressZoomButtons`), lixeira sem cartão, o
+  retorno do encaixe e o "Começar" tracejado na mesa vazia (`attachExploradorEditor`: com a palavra e sem falar
+  sozinho).
+- **Próprio do Explorador:** o nome embaixo da gaveta (quadrado de 72 px; 64 em tela baixa), a palavra nas
+  miniaturas, Blocos e Ponte, Zappy, Versões, ⋯ e "Mais blocos".
+- ⚠️ **A barra de cima tem duas camadas de regra.** Na plataforma o `<html data-band>` aplica as regras
+  `[data-band] .sz-bar …`, mais fortes que as da faixa: por isso as do Explorador usam `.sz-bar.sz-bar` e vêm
+  depois. O playground não tem `data-band`: conferir a tela só nele engana. Ponha
+  `document.documentElement.dataset.band` e o `faixa-tokens.css` do Kids antes de olhar.
+- **"Uma mudança, um teste" é uma linha** (`.sz-lembrete`): frase curta e dois botões redondos (Ouvir, Versões).
+- **Painel de arrumação:** as duas faixas usam `.sz-cena-arrumacao--faixa`; tirar o cenário fica no cartão. No
+  tablet deitado (`--explorador`) os títulos vão ao lado das figuras, e nada rola em 1024 × 768.
+- ⚠️ O "Começar" pulsa sem parar: no Playwright, toque no ponto da tela (`page.mouse.click`).
+
 ## MP-50: a cópia exportada de um jogo com Multiplayer (24/12/2026)
 
 Recibo: `docs/qa/multiplayer/MP-50-EXPORT-WEB-20261224.md`. O que não pode regredir:
@@ -474,8 +492,8 @@ palavra) e as palavras TAMBÉM na Faísca (antes a Faísca era só figura e voz)
   das gavetas branca com os cantos da direita redondos e gavetas de 86 px. O zoom vira botões
   redondos desenhados ATRÁS da figura do Blockly, dentro do grupo de cada botão
   (`dressZoomButtons` em `blockly/workspaceControls.ts`; a figura fica transparente e continua
-  recebendo o toque), com um traço até a lixeira (`sz-dock-traco`) e sem o cartão (o Explorador
-  segue com o cartão: o desenho redondo é escondido fora da Faísca).
+  recebendo o toque), com um traço até a lixeira (`sz-dock-traco`) e sem o cartão (desde 24/12/2026
+  também no Explorador).
 - **Barra de cima da Faísca** (`Topbar.tsx` + `[data-sz-faisca] .sz-bar` em `studio.css`): os apoios
   (`CreatorPresentationControls lado="fim"`) saem da esquerda e vão para a direita, entre o som e o
   desfazer; quadrados brancos de cantos 16 com fio e degrau; marca de 2rem; nome e "Salvo" em

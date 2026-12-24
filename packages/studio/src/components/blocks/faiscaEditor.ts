@@ -111,6 +111,22 @@ export function attachCenaHold(
   })
 }
 
+/**
+ * O retorno do encaixe e o "Começar" da bancada vazia no Explorador (24/12/2026): os da Faísca, com
+ * a palavra escrita e sem falar sozinho (quem lê ouve segurando o botão).
+ */
+export function attachExploradorEditor(
+  workspace: Blockly.WorkspaceSvg,
+  options: FaiscaEditorOptions = {},
+): () => void {
+  const detachSnap = attachSnapFeedback(workspace, { isMuted: options.isMuted ?? (() => false) })
+  const detachGhost = attachCenaStarterGhost(workspace, { word: 'Começar' })
+  return () => {
+    detachSnap()
+    detachGhost()
+  }
+}
+
 export function attachFaiscaEditor(
   workspace: Blockly.WorkspaceSvg,
   options: FaiscaEditorOptions = {},
@@ -191,6 +207,8 @@ function chosenOf(workspace: Blockly.WorkspaceSvg): string | undefined {
 }
 
 export interface CenaStarterGhostOptions {
+  /** A palavra escrita no botão (Explorador). Com ela, o botão não fala sozinho ao aparecer. */
+  word?: string
   /** A voz do aparelho (os testes trocam). */
   speak?: (text: string) => void
   /** O que o toque faz (os testes trocam): põe o "Quando começar". */
@@ -233,6 +251,12 @@ export function attachCenaStarterGhost(
   hand.style.setProperty('--sz-cv-mao', `url("${CENA_ICONS.toque}")`)
   hand.setAttribute('aria-hidden', 'true')
   ghost.append(icon, figure, hand)
+  if (options.word) {
+    const word = document.createElement('span')
+    word.className = `${CENA_GHOST_CLASS}__palavra`
+    word.textContent = options.word
+    figure.after(word)
+  }
   ghost.hidden = true
 
   let holdTimer = 0
@@ -280,7 +304,7 @@ export function attachCenaStarterGhost(
     if (!show) return
     if (!spoken) {
       spoken = true
-      say(CENA_GHOST_SPEECH)
+      if (!options.word) say(CENA_GHOST_SPEECH)
     }
     const chosen = chosenOf(workspace)
     if (chosen !== figureOf) {

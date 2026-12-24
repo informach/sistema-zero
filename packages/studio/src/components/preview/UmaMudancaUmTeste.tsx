@@ -1,4 +1,5 @@
 import { type JSX, useEffect, useRef, useState } from 'react'
+import { cn, IconHistory, IconSpeaker } from '#ui'
 import { speak, speechAvailable } from '../../core/deviceSpeech'
 import { javaScriptProject } from '../../core/editableProject'
 import { useProjectStore } from '../../state/projectStore'
@@ -12,7 +13,8 @@ import { useStudioConfig } from '../../studio/config'
  * escolher um personagem não contam) e sugere rodar depois de cada uma, como o guia do Explorador
  * pede (depuração guiada, uma correção de cada vez). Com as Versões ligadas, leva a elas ("Voltar
  * a uma versão"). Na aula, que manda pôr dois ou três blocos e só então rodar, o lembrete não
- * corrige quem seguiu a instrução: só convida a rodar (24/12/2026).
+ * corrige quem seguiu a instrução: só convida a rodar (24/12/2026). É uma linha só, com o Ouvir e as
+ * Versões em botões redondos: a altura do palco é do jogo, dos personagens e dos cenários.
  *
  * Só no jeito do Explorador (`features.explorador`, que o host liga só num projeto da Cena Viva).
  * Textos em português, como a dica do Zappy da faixa: o Explorador é das plataformas em português.
@@ -21,12 +23,15 @@ export function UmaMudancaUmTeste(): JSX.Element | null {
   return useStudioConfig().explorador ? <Lembrete /> : null
 }
 
-/** A frase de agora, pela quantidade de mudanças desde o último Rodar. */
+/**
+ * A frase de agora, pela quantidade de mudanças desde o último Rodar. Curta, para caber na linha
+ * única do lembrete (24/12/2026); a voz diz a mesma frase.
+ */
 export function fraseDoTeste(mudancas: number, aula = false): string {
-  if (mudancas <= 0) return 'Mude uma coisa e aperte Rodar para ver o que ela fez.'
-  if (mudancas === 1) return 'Você mudou 1 coisa. Aperte Rodar para ver o que ela fez.'
-  if (aula) return `Você mudou ${mudancas} coisas. Aperte Rodar para ver o que elas fizeram.`
-  return `Você mudou ${mudancas} coisas sem rodar. Rode depois de cada mudança: fica fácil achar o que mudou.`
+  if (mudancas <= 0) return 'Mude uma coisa e aperte Rodar.'
+  if (mudancas === 1) return 'Você mudou 1 coisa. Aperte Rodar.'
+  if (aula) return `Você mudou ${mudancas} coisas. Aperte Rodar.`
+  return `${mudancas} mudanças. Rode depois de cada uma.`
 }
 
 /**
@@ -72,31 +77,31 @@ function Lembrete(): JSX.Element {
       aria-label="Uma mudança, um teste"
       data-sz-uma-mudanca=""
       data-mudancas={mudancas}
-      className={[
-        'flex flex-wrap items-center gap-x-3 gap-y-1.5 border-b border-sz-border px-3 py-2',
-        alerta ? 'bg-amber-50' : 'bg-sz-panel',
-      ].join(' ')}
+      className={cn('sz-lembrete', alerta && 'sz-lembrete--alerta')}
     >
-      <p className="m-0 font-black text-sm">Uma mudança, um teste</p>
-      <p role="status" className="m-0 min-w-0 flex-[1_1_14rem] font-bold text-sm text-sz-fg-soft">
+      <p role="status" className="sz-lembrete__frase">
         {frase}
       </p>
       {speechAvailable() ? (
         <button
           type="button"
-          className="sz-pro-btn sz-pro-btn--sm"
+          className="sz-lembrete__btn"
+          aria-label="Ouvir"
+          title="Ouvir"
           onClick={() => speak(frase, { fixa: true })}
         >
-          Ouvir
+          <IconSpeaker />
         </button>
       ) : null}
       {config.extensions ? (
         <button
           type="button"
-          className="sz-pro-btn sz-pro-btn--sm"
+          className="sz-lembrete__btn"
+          aria-label="Voltar a uma versão"
+          title="Voltar a uma versão"
           onClick={() => ui.setState({ versoesAbertas: true })}
         >
-          Voltar a uma versão
+          <IconHistory />
         </button>
       ) : null}
     </section>

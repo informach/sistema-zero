@@ -26,6 +26,13 @@ sobre a staging que já tinha o visual da Faísca (`fx-*`, `components/kids/fais
 | L10 | Molda: Tamanho, Mover e Girar por toque, sem números de posição, medidas e espelho por eixo; vistas em botões. |
 | L11 | Pensa: quadro inicial do plano do jogo (Começo, Acontece, Final, Do que preciso, O que eu quero fazer, Meus passos). |
 
+## O Estúdio com o desenho novo da Faísca (24/12/2026)
+
+A mesa, a coluna das gavetas, a barra de cima, o zoom, a lixeira, a mesa vazia e o lado do jogo seguem o canvas
+da Faísca de 15/12/2026, no Estúdio livre e no bloco de aula. Ficam do Explorador os nomes, as Versões, a Ponte e
+"Uma mudança, um teste", agora em uma linha. Detalhes: `packages/studio/CLAUDE.md`. O vídeo de "O robô
+explorador" foi gravado com a tela anterior.
+
 ## Feito depois (branch do Construtor)
 
 - Molda: letras e números nas bordas do chão (`SceneGroundLabels`) e o "Onde está" da peça ("Na casa B2").

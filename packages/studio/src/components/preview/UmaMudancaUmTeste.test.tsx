@@ -57,7 +57,7 @@ describe('"Uma mudança, um teste" do Explorador (L8)', () => {
     codigo('eu.andar("direita", 1);')
     codigo('eu.andar("esquerda", 1);')
     expect(lembrete()?.dataset.mudancas).toBe('2')
-    expect(screen.getByRole('status').textContent).toContain('Rode depois de cada mudança')
+    expect(screen.getByRole('status').textContent).toBe('2 mudanças. Rode depois de cada uma.')
     rodar()
     expect(lembrete()?.dataset.mudancas).toBe('0')
   })
@@ -82,10 +82,8 @@ describe('"Uma mudança, um teste" do Explorador (L8)', () => {
     const { codigo } = palco({ explorador: true, extensions: false })
     codigo('eu.andar("direita", 1);')
     codigo('eu.andar("cima", 1);')
-    expect(screen.getByRole('status').textContent).toBe(
-      'Você mudou 2 coisas. Aperte Rodar para ver o que elas fizeram.',
-    )
-    expect(lembrete()?.className).not.toContain('bg-amber-50')
+    expect(screen.getByRole('status').textContent).toBe('Você mudou 2 coisas. Aperte Rodar.')
+    expect(lembrete()?.className).not.toContain('sz-lembrete--alerta')
   })
 
   it('o "Voltar a uma versão" abre as Versões só no Estúdio livre', () => {

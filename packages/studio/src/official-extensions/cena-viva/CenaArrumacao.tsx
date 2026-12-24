@@ -213,7 +213,7 @@ export function CenaArrumacao(): JSX.Element | null {
 
   // A escolha do cenário muda só o cartão. Os blocos continuam no personagem.
   const scene =
-    config.faisca && sceneSelected && !table
+    jeito && sceneSelected && !table
       ? visibleScenes.find((figure) => figure.value === stage.inicio)
       : null
   const chosenFigure = scene ?? (chosen ? figureOf(chosen, assets) : null)
@@ -304,7 +304,7 @@ export function CenaArrumacao(): JSX.Element | null {
     <section
       className={cn(
         'sz-cena-arrumacao',
-        config.faisca && 'sz-cena-arrumacao--faisca',
+        jeito && `sz-cena-arrumacao--faixa sz-cena-arrumacao--${jeito}`,
         cast.length >= 4 && 'sz-cena-arrumacao--cheio',
         cast.length >= 9 && 'sz-cena-arrumacao--lotado',
       )}
@@ -392,7 +392,7 @@ export function CenaArrumacao(): JSX.Element | null {
                         pushStage({ acao: 'inicio', cena: figure.value })
                     }}
                   />
-                  {!config.faisca &&
+                  {!jeito &&
                   !readOnly &&
                   figure.value === stage.inicio &&
                   visibleScenes.length > 1 ? (
