@@ -237,11 +237,12 @@ class ClipeRobo(Clipe):
             salvar_json(RAIZ / f'art/aulas/receitas/{self.pasta}/{nome}.json', self.r)
 
 
-# Enquadramentos da tela: centro e largura no quadro.
+# Enquadramentos da tela: centro na tela e largura no quadro (a tela entra com escala 0,8). Nenhum corta gaveta ou nome.
 TODA = (683, 478, 1330)
-PALCO, PERTO = (1020, 456, 620), (1057, 499, 480)
+PALCO, PERTO = (1020, 462, 600), (1057, 512, 480)
 BLOCOS = (420, 300, 640)
 GAVETAS = (275, 300, 560)
+PROGRAMA = 424            # o centro que deixa a coluna das gavetas de fora, com 480 de largura
 BAIXO = (1120, 830, 560)
 
 # O canto do primeiro bloco na gaveta aberta e o de cada bloco no programa.
@@ -441,7 +442,7 @@ def parte2():
     c.dedo(q, 23.25, id='mao-azul')
     c.dedo([*r, c.rodar(39.48)], 39.75, id='mao-seta', entra=37.45)
     c.anda([(39.7, 0, 1)])
-    c.corta((7.8, *TODA), (9.12, *PALCO), (10.7, *GAVETAS), (12, *GAVETAS), (12.9, *GAVETAS), (13.86, *BLOCOS), (17.68, 352, 235, 480), (19.26, *PALCO), (21.12, *BLOCOS), (23.48, 362, 285, 480),
+    c.corta((7.8, *TODA), (9.12, *PALCO), (10.7, *GAVETAS), (12, *GAVETAS), (12.9, *GAVETAS), (13.86, *BLOCOS), (17.68, PROGRAMA, 235, 480), (19.26, *PALCO), (21.12, *BLOCOS), (23.48, PROGRAMA, 285, 480),
             (27.76, *PALCO), (30.3, *PERTO), (32.62, 'H'), (37.41, 412, 445, 700), (38.9, *PALCO), (40.16, *PERTO))
     k.gesto('helena', 32.8, 'e-agora', 1.4)
     k.gesto('helena', 34.7, 'cara-curiosa', 2.6, junto=True)
@@ -489,8 +490,8 @@ def parte3():
     c.foco('numero', 'campo-casas-casas-2', 27.2, 28.45)
     for i, em in enumerate((30.55, 31.05, 31.6, 32.1)):
         c.conta(i + 1, 1, em)
-    c.corta((.62, *PALCO), (3.24, *PERTO), (8.06, *BLOCOS), (11.8, 362, 315, 480), (16.98, 392, 385, 480), (18.4, 'H'), (22.58, *PALCO), (23.86, *PERTO),
-            (25.28, 382, 315, 520), (28.5, *PERTO))
+    c.corta((.62, *PALCO), (3.24, *PERTO), (8.06, *BLOCOS), (11.8, PROGRAMA, 315, 480), (16.98, PROGRAMA, 385, 480), (18.4, 'H'), (22.58, *PALCO), (23.86, *PERTO),
+            (25.28, PROGRAMA, 315, 480), (28.5, *PERTO))
     k.gesto('helena', 18.5, 'e-agora', 1.05)
     k.gesto('helena', 19.9, 'cara-curiosa', 2.6, junto=True)
 
@@ -514,7 +515,7 @@ def parte3():
     c.parte('menu-casas', 'menu-casas-2', de=abre, ate=42)
     c.dedo([*p, *conta, (abre, *c.centro('campo-casas-casas-2')), c.rodar(42.56)], 42.86)
     c.anda([(42.76, 0, 1)])
-    c.corta((34.56, *BLOCOS), (37.1, *PALCO), (40.12, 462, 415, 640), (42, *PALCO))
+    c.corta((34.56, *BLOCOS), (37.1, *PALCO), (40.12, 400, 415, 640), (42, *PALCO))
     pergunta(k, 43.36, 45.46)
     c = k.cena(45.46, None).montar('passo-2')
     c.anda([])
@@ -559,7 +560,7 @@ def parte4():
     c.dedo([c.rodar(18.0)], 18.25, id='mao-roda')
     c.anda([*caminho(.85, .33, *VAI), (17.4, 0, 2, .2), (18.4, 0, 1, .4), *caminho(19.0, .22, *VAI[1:]), (19.98, 4, 2, .4)])
     k.som(20.55, 'palma-do-jogo', .8)
-    c.corta((.64, *PALCO), (2.62, *PERTO), (3.94, 'H'), (8.71, *PERTO), (9.72, *BLOCOS), (11.3, 422, 605, 760), (14.0, 422, 365, 760), (16.2, 392, 455, 560), (17.62, *PALCO), (19.9, *PERTO))
+    c.corta((.64, *PALCO), (2.62, *PERTO), (3.94, 'H'), (8.71, *PERTO), (9.72, *BLOCOS), (11.3, 422, 605, 760), (14.0, 422, 365, 760), (16.2, 370, 455, 560), (17.62, *PALCO), (19.9, *PERTO))
     k.gesto('helena', 4.1, 'e-agora', 1.4)
     k.gesto('helena', 6.0, 'cara-curiosa', 2.5, junto=True)
 

@@ -1537,7 +1537,7 @@
       "alvo": "cena-2",
       "zoom": 4.0,
       "centroX": 1545.6,
-      "centroY": 523.2,
+      "centroY": 533.6,
       "entradaS": 0,
       "saidaS": 0,
       "compor": [
@@ -1553,9 +1553,9 @@
     {
       "plano": "proximo",
       "alvo": "palco-2",
-      "zoom": 3.097,
+      "zoom": 3.2,
       "centroX": 1516.0,
-      "centroY": 488.8,
+      "centroY": 493.6,
       "entradaS": 0,
       "saidaS": 0,
       "compor": [
@@ -1573,7 +1573,7 @@
       "alvo": "cena-2",
       "zoom": 4.0,
       "centroX": 1545.6,
-      "centroY": 523.2,
+      "centroY": 533.6,
       "entradaS": 0,
       "saidaS": 0,
       "compor": [
@@ -1625,9 +1625,9 @@
     {
       "plano": "proximo",
       "alvo": "palco-2",
-      "zoom": 3.097,
+      "zoom": 3.2,
       "centroX": 1516.0,
-      "centroY": 488.8,
+      "centroY": 493.6,
       "entradaS": 0,
       "saidaS": 0,
       "compor": [
@@ -1663,7 +1663,7 @@
       "alvo": "cena-2",
       "zoom": 4.0,
       "centroX": 1545.6,
-      "centroY": 523.2,
+      "centroY": 533.6,
       "entradaS": 0,
       "saidaS": 0,
       "compor": [
@@ -1697,9 +1697,9 @@
     {
       "plano": "proximo",
       "alvo": "palco-2",
-      "zoom": 3.097,
+      "zoom": 3.2,
       "centroX": 1516.0,
-      "centroY": 488.8,
+      "centroY": 493.6,
       "entradaS": 0,
       "saidaS": 0,
       "compor": [
@@ -1810,9 +1810,9 @@
     {
       "plano": "proximo",
       "alvo": "palco-2",
-      "zoom": 3.097,
+      "zoom": 3.2,
       "centroX": 1516.0,
-      "centroY": 488.8,
+      "centroY": 493.6,
       "entradaS": 0,
       "saidaS": 0,
       "compor": [
@@ -1830,7 +1830,7 @@
       "alvo": "cena-2",
       "zoom": 4.0,
       "centroX": 1545.6,
-      "centroY": 523.2,
+      "centroY": 533.6,
       "entradaS": 0,
       "saidaS": 0,
       "compor": [
@@ -1846,9 +1846,9 @@
     {
       "plano": "proximo",
       "alvo": "palco-2",
-      "zoom": 3.097,
+      "zoom": 3.2,
       "centroX": 1516.0,
-      "centroY": 488.8,
+      "centroY": 493.6,
       "entradaS": 0,
       "saidaS": 0,
       "compor": [
@@ -1884,7 +1884,7 @@
       "alvo": "cena-2",
       "zoom": 4.0,
       "centroX": 1545.6,
-      "centroY": 523.2,
+      "centroY": 533.6,
       "entradaS": 0,
       "saidaS": 0,
       "compor": [
