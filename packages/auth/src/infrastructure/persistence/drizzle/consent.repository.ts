@@ -35,7 +35,7 @@ import { ProfileNotFoundError } from '../../../domain/profile/profile.errors'
 import { ParentReauthenticationRequiredError } from '../../../domain/study-access/errors'
 import { isRecentParentAuth } from '../../../domain/study-access/policy'
 import { activeAccountPredicate } from './account-deletion-state'
-import type { Database } from './db'
+import type { Database, DbTransaction } from './db'
 import { readGuardian } from './family.repository'
 import { guardianAuthorityMatchesActivation } from './guardian-authority-state'
 import { readCurrentParentSession, readCurrentSupportSession } from './parent-session-state'
@@ -303,8 +303,9 @@ export class DrizzleConsentRepository implements ConsentRepository {
     })
   }
 
-  async current(input: ConsentSelection): Promise<CurrentConsentState> {
+  async current(input: ConsentSelection, tx?: DbTransaction): Promise<CurrentConsentState> {
     const selection = ConsentSelectionSchema.parse(input)
+    if (tx) return (await this.readState(tx, selection)).state
     return this.db.transaction(async (tx) => (await this.readState(tx, selection)).state, {
       isolationLevel: 'repeatable read',
       accessMode: 'read only',
