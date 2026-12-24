@@ -248,7 +248,7 @@ export function EntradaDoConvidado({ buscar = fetch as Buscar }: { buscar?: Busc
             aria-describedby={erro ? erroId : undefined}
           />
           {erro ? (
-            <p id={erroId} role="alert" className="font-bold text-destructive">
+            <p id={erroId} role="alert" className="font-bold text-(--sz-estado-erro)">
               {erro}
             </p>
           ) : null}
@@ -288,7 +288,7 @@ export function EntradaDoConvidado({ buscar = fetch as Buscar }: { buscar?: Busc
           aria-describedby={erro ? erroId : undefined}
         />
         {erro ? (
-          <p id={erroId} role="alert" className="font-bold text-destructive">
+          <p id={erroId} role="alert" className="font-bold text-(--sz-estado-erro)">
             {erro}
           </p>
         ) : null}

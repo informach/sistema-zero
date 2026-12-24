@@ -482,7 +482,7 @@ export function SalaDeJogo({
           <button
             type="button"
             onClick={() => setJanela('denunciar')}
-            className="inline-flex min-h-11 items-center gap-2 self-start rounded-xl px-1.5 font-extrabold text-[0.94rem] text-destructive outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            className="inline-flex min-h-11 items-center gap-2 self-start rounded-xl px-1.5 font-extrabold text-[0.94rem] text-(--sz-estado-erro) outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             <Flag className="size-5" aria-hidden />
             Denunciar
