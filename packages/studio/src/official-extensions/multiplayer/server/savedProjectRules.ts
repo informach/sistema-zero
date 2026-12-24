@@ -4,6 +4,9 @@
  * chama esta entrada. Mesmo compilador, mesmo descritor do motor e mesmo kernel do laboratório do
  * editor (`editorHost/labCompile.ts`), então a sala online e a local rodam as mesmas regras.
  *
+ * O jogo JavaScript do formato 2 (o que o Estúdio grava) compila como o do formato 3, sem conversão
+ * (`compiler/document.ts`): a sala leva o documento como foi guardado.
+ *
  * Motores JavaScript e, com o analisador Python confiável do serviço (MP-22), o Turtle e o Pygame
  * Zero: o `analyzer.py` roda no CPython 3.14.2 que a configuração do serviço aponta e só devolve a
  * árvore, sem executar o programa da criança (plano, `00-contratos-e-decisoes.md`). O descritor do
