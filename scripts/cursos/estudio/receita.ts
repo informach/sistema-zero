@@ -258,8 +258,6 @@ export const recipe = z.strictObject({
       z.strictObject({
         ...span,
         alvo: id,
-        // O plano pode trocar de alvo no tempo de ver, enquanto o resultado do passo aparece.
-        junto: z.literal(true).optional(),
         plano: z.enum(tipos).optional(),
         compor: z.array(composicao).optional(),
         entradaS: z.number().min(0).max(2).optional(),
