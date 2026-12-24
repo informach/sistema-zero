@@ -2,6 +2,7 @@
 import { existsSync, readdirSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { resolve } from 'node:path'
+import { GET as figuraDaAula } from '@sistemazero/member-shell/server/lesson-visuals'
 import tailwind from '@tailwindcss/postcss'
 
 const app = resolve(import.meta.dir, '../..')
@@ -98,6 +99,17 @@ if (!trailScript) throw new Error('Bundle da trilha não foi gerado')
  * `<faixa>/matematica-olimpica/aulas/<nn>-<nome>.manifesto.json`. Só nomes desta lista e números.
  */
 function manifestoDaAula(path: string): string | null {
+  const jogo = path.match(
+    /^\/manifesto\/(faisca|explorador)\/criacao-de-jogos\/([a-z0-9-]+)\/(\d{1,2})$/,
+  )
+  if (jogo) {
+    const [, faixa, curso, n] = jogo
+    const arquivo = resolve(
+      app,
+      `../../docs/aulas-interativas/${faixa}/criacao-de-jogos/${curso}/aula-${Number(n)}.manifesto.json`,
+    )
+    return existsSync(arquivo) ? arquivo : null
+  }
   const achado = path.match(
     /^\/manifesto\/(?:(faisca|explorador|construtor|inventor|arquiteto|visionario|realizador)\/)?(computacao|educacao-financeira|matematica-olimpica)\/(\d{1,2})$/,
   )
@@ -187,6 +199,10 @@ Bun.serve({
     const manifesto = manifestoDaAula(path)
     if (manifesto) return new Response(Bun.file(manifesto))
     if (path.startsWith('/manifesto/')) return new Response(null, { status: 404 })
+    if (path.startsWith('/api/lesson-visuals/'))
+      return figuraDaAula(request, {
+        params: Promise.resolve({ name: path.slice('/api/lesson-visuals/'.length) }),
+      })
     if (path === '/zappy/assista-ao-video-v1.mp3')
       return new Response(Bun.file(resolve(app, `public${path}`)))
     // Only owned content-addressed generated artwork is served by this local fixture.

@@ -25,12 +25,18 @@ const NOME_DO_CENARIO: Record<CenaVivaPrevisaoCenario, string> = {
   praia: 'Praia',
   floresta: 'Floresta',
   noite: 'Noite',
+  lagoa: 'Lagoa',
 }
 const NOME_DO_PERSONAGEM: Record<CenaVivaPrevisaoPersonagem, string> = {
   gato: 'Gato',
   peixe: 'Peixe',
   estrela: 'Estrela',
   lampada: 'Lâmpada',
+  sapo: 'Sapo',
+  cachorro: 'Cachorro',
+  passaro: 'Pássaro',
+  robo: 'Robô',
+  foguete: 'Foguete',
 }
 const numeros = (quantos: number) => Array.from({ length: quantos }, (_, i) => i)
 
@@ -162,6 +168,23 @@ export function CenaVivaPrevisaoEditor({
           <Plus className="size-4" /> Pôr personagem
         </Button>
       </fieldset>
+      <Field
+        label="Luz"
+        htmlFor={`${id}-luz`}
+        hint="Apagada escurece a cena e apaga a lâmpada, para perguntas sobre a luz."
+      >
+        <Select
+          id={`${id}-luz`}
+          value={value.escuro ? 'apagada' : 'acesa'}
+          onChange={(e) => {
+            const { escuro: _antes, ...resto } = value
+            onChange(e.target.value === 'apagada' ? { ...resto, escuro: true } : resto)
+          }}
+        >
+          <option value="acesa">Acesa</option>
+          <option value="apagada">Apagada</option>
+        </Select>
+      </Field>
       <Field
         label="Estrelas no placar"
         htmlFor={`${id}-estrelas`}

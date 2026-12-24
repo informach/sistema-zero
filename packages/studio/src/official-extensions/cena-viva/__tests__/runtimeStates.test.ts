@@ -411,6 +411,23 @@ describe('Cena Viva: repetir até com término e interrupção', () => {
       expect(h.warnings.length).toBe(0)
     })
 
+  test('a pergunta do começo vê a luz que outro programa apagou, em qualquer ordem', () => {
+    const apaga = on('comecar', (eu) => eu.luz('apagar'), [], FISH)
+    const pergunta = on('comecar', (eu) => {
+      eu.repetirAte('luz-acesa', () => eu.esperar(1))
+      eu.cara('feliz')
+    })
+    for (const ordem of [
+      [apaga, pergunta],
+      [pergunta, apaga],
+    ]) {
+      const h = harness(ordem)
+      h.advance(600)
+      expect(h.api.estado().luz).toBe(false)
+      expect(h.api.estado().rodando).toBe(1)
+    }
+  })
+
   test('reinício descarta o tempo/aviso anterior e não duplica a repetição', () => {
     const h = harness([on('comecar', (eu) => eu.repetirAte('luz-apagada', () => eu.esperar(3)))])
     h.advance(CENA_MAX_UNTIL_ACTIVE_MS)

@@ -1,0 +1,13 @@
+{
+  "2d": [
+    "sz_cv_acrescentar_estrelas",
+    "sz_cv_fim",
+    "sz_cv_iniciar_estrelas",
+    "sz_cv_reiniciar_estrelas",
+    "sz_cv_retirar_estrelas",
+    "sz_cv_som",
+    "sz_frame_cv_comecar",
+    "sz_frame_cv_juntar",
+    "sz_frame_cv_tocar"
+  ]
+}

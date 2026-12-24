@@ -101,7 +101,8 @@ Numa execução com a máquina livre, o corpo lido deu 0,15 ms (1 KiB) e 7,6 ms 
   - 403 e 404 sem ler o corpo, seguidos de outro pedido: nenhum 400 e nada misturado (6 rodadas).
   - Corpo de 3 MiB recusado cedo, seguido de outro pedido.
   - Upload de 5 MiB em stream chega inteiro (sha256), com `Content-Length` e sem chunked no upstream.
-  - Teto da rota no corpo chunked: 413, e o corpo que cabe passa.
+  - O teto da rota vale para o corpo em bytes e para o texto UTF-8 já lido pela auditoria.
+    Com ou sem Content-Length, o limite exato passa e um byte a mais devolve 413.
   - Cliente que cai no meio do corpo, numa rota comum e numa auditada: nada chega ao upstream.
   - A resposta do upstream continua em stream, e o POST sem corpo passa.
   - Ao parar a borda, nenhum pedido fica pendente.

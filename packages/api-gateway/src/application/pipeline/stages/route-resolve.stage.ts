@@ -119,7 +119,7 @@ export function createRouteResolveStage(deps: RouteResolveDeps): Stage {
       }
 
       // Teto de corpo POR ROTA (afina o global, já checado acima). Vale para o
-      // Content-Length declarado; chunked é capado pelo maxRequestBodySize global.
+      // Content-Length declarado. O proxy também mede os bytes após a leitura.
       const routeCap = match.route.maxBodyBytes
       if (routeCap !== undefined && Number.isFinite(declared) && declared > routeCap) {
         return errorResponse(

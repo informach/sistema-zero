@@ -415,3 +415,14 @@ mensagem para disfarçar ou mexer no motor para ignorar o pedido repetido.
 - **O objetivo confere a causa, não só o efeito.** "Quando tocar, pula" exige o Pular embaixo do Ao tocar. O mesmo bloco em outro "Quando" não cumpre.
 - **O bloco "Conheça a aula" entra quando a coisa aparece pela primeira vez**, um tema por vez. Ele não vira curso separado, porque a criança pequena não guarda uma instrução para usar depois.
 - **A tela do vídeo é a da atividade.** As peças saem do editor e o último plano mostra o que ela vai encontrar.
+
+## Explorador: trilha de jogos no Estúdio, direção de 23/12/2026
+
+- **Sempre pode chegar alguém que não sabe nada.** Vale para a trilha de qualquer faixa: mesa vazia, passo a passo e todo bloco apresentado na primeira vez.
+- **A trilha traz as ideias da faixa anterior e vai além delas.** Quem começa direto no Explorador não passou pela Faísca; quem passou precisa de novidade. Um ou dois cursos de primeiros passos no começo bastam. Do terceiro em diante, todo curso ensina algo que a faixa anterior não ensinou.
+- **O desafio extra é opcional e aparece separado.** Ele nunca segura a parte.
+- **O quiz é bem ilustrado.** O programa vem desenhado em blocos, cada resposta é uma figura e a cena roda depois da resposta. A palavra embaixo da figura é apoio, e o Ouvir lê a pergunta e as respostas.
+- **Ouvir em praticamente tudo:** recado, quiz, objetivos, janela de envio e, segurando, o próprio bloco.
+- **No Explorador as gavetas começam fechadas.** A primeira montagem de cada aula manda tocar na linha Cena Viva.
+- **Mudar um personagem de casa pede o jogo parado.** A fala manda tocar em Começo antes de arrastar.
+- **Teste a fala no Estúdio antes de gravar a voz.** `scripts/cursos/estudio/conferir-passos-explorador.ts` faz só os toques que a fala manda e confere os objetivos.

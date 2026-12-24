@@ -6,6 +6,7 @@ import {
 } from '@sistemazero/core/learning'
 import { cenaReadyArt, svgDataUrl } from '@sistemazero/studio/cena-viva-arte'
 import { Star } from 'lucide-react'
+import { escurecer, LAMPADA_APAGADA } from '../lib/luz-apagada'
 
 /**
  * ⭐ A Cena Viva no bloco de previsão (Explorador, 11/12/2026, prancha P5 "Aula · prever"): o palco
@@ -14,8 +15,9 @@ import { Star } from 'lucide-react'
  * `@sistemazero/studio/cena-viva-arte` e as medidas de `runtimeView2D.ts`: 1180 × 600, 6 × 4 casas
  * de 176 × 130 a partir de (60, 40), figuras de 110 px), numa imagem só, sem carregar o motor.
  *
- * Não anima o resultado: a resposta chega na correção e a criança roda o programa no Estúdio. O
- * palco fica o mesmo antes e depois de "Ver o que acontece".
+ * Depois de "Ver o que acontece", a figura da resposta certa aparece RODANDO no lugar do palco
+ * parado (`depois`, 23/12/2026), quando ela é uma figura nossa (`resultadoEmMovimento`). Sem essa
+ * figura, o palco fica o mesmo antes e depois, e a criança roda o programa no Estúdio.
  */
 const LARGURA = 1180
 const ALTURA = 600
@@ -31,6 +33,7 @@ const NOME_DO_CENARIO: Record<CenaVivaPrevisaoCenario, string> = {
   praia: 'na praia',
   floresta: 'na floresta',
   noite: 'na noite',
+  lagoa: 'na lagoa',
 }
 
 function arte(id: string): { svg: string; label: string } {
@@ -64,11 +67,13 @@ export function palcoDaPrevisaoDataUrl(stage: CenaVivaPredictionStage): string {
     .map(({ quem, coluna, linha }) => {
       const x = ESQUERDA + CASA_L * coluna + CASA_L / 2
       const y = TOPO + CASA_A * linha + CASA_A / 2
-      return `<g transform="translate(${x} ${y}) scale(${escala})">${miolo(arte(quem).svg)}</g>`
+      // A arte pronta da lâmpada é acesa: no escuro a criança leria "luz acesa".
+      const apagada = stage.escuro && quem === 'lampada' ? ` style="${LAMPADA_APAGADA}"` : ''
+      return `<g${apagada} transform="translate(${x} ${y}) scale(${escala})">${miolo(arte(quem).svg)}</g>`
     })
     .join('')
   return svgDataUrl(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="${LARGURA}" height="${ALTURA}" viewBox="0 0 ${LARGURA} ${ALTURA}">${miolo(arte(stage.cenario).svg)}${grade()}${figuras}</svg>`,
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${LARGURA}" height="${ALTURA}" viewBox="0 0 ${LARGURA} ${ALTURA}">${miolo(arte(stage.cenario).svg)}${grade()}${stage.escuro ? escurecer(LARGURA, ALTURA) : ''}${figuras}</svg>`,
   )
 }
 
@@ -86,19 +91,41 @@ export function descricaoDoPalco(stage: CenaVivaPredictionStage): string {
     stage.estrelas === undefined
       ? ''
       : ` Estrelas: ${stage.estrelas === 0 ? 'nenhuma' : stage.estrelas}.`
-  return `O palco da Cena Viva parado ${NOME_DO_CENARIO[stage.cenario]}: ${quem}.${estrelas}`
+  const luz = stage.escuro ? ' A luz está apagada.' : ''
+  return `O palco da Cena Viva parado ${NOME_DO_CENARIO[stage.cenario]}: ${quem}.${luz}${estrelas}`
 }
 
 export function CenaVivaQuizScene({
   stage,
   result,
+  depois = null,
+  onSemFigura,
 }: {
   stage: CenaVivaPredictionStage | undefined
   result: boolean
+  /** O que aconteceu, em movimento: a figura da resposta certa. */
+  depois?: { src: string; alt: string } | null
+  /** A figura não veio: quem chama tira o `depois`, e o palco parado volta com o rótulo dele. */
+  onSemFigura?: () => void
 }) {
   // O members recusa a cena sem palco; um conteúdo antigo ou torto não pode derrubar a aula.
   if (!isCenaVivaPredictionStage(stage))
     return <p className="p-5 text-base">Observe a situação antes de escolher a resposta.</p>
+  if (result && depois)
+    return (
+      <figure className="sz-cena-viva-previsao m-0" data-sz-cena-viva-previsao data-result>
+        <img
+          src={depois.src}
+          alt={`Depois de rodar: ${depois.alt}`}
+          width={960}
+          height={540}
+          className="block h-auto w-full rounded-2xl"
+          data-sz-cena-viva-depois
+          onError={onSemFigura}
+          draggable={false}
+        />
+      </figure>
+    )
   return (
     <figure
       className="sz-cena-viva-previsao m-0 flex flex-col gap-2"

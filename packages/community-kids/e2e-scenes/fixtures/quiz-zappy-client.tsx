@@ -15,13 +15,21 @@ import { KidsLessonBlocks } from '../../src/components/kids/kids-lesson-blocks'
  * A parte do quiz como a página de fase a monta (07/10/2026): uma fala do Zappy, um vídeo e o
  * quiz, pelo MESMO `KidsLessonBlocks` da página real. A pergunta do quiz é uma fala do Zappy, e o
  * Zappy dela tem de aparecer inteiro, como o da fala de cima. A Nave preserva o quiz clássico;
- * o Cadê usa a nova previsão. Os dois documentos reais entram sem gabarito.
+ * o Cadê usa a nova previsão. `?explorador=<curso>/<aula>` abre o quiz ilustrado de um curso de
+ * jogos do Explorador, na tela da faixa. Os documentos reais entram sem gabarito.
  */
 type QuestaoComGabarito = Record<string, unknown> & {
   correctChoiceIds?: unknown
   explanation?: unknown
 }
-const manifesto = new URLSearchParams(location.search).get('flow') === 'prediction' ? cade : nave
+const pedido = new URLSearchParams(location.search)
+const doExplorador = pedido.get('explorador')
+type Manifesto = { courseSlug: string; blocks: { content?: { kind?: string } }[] }
+const manifesto: Manifesto = doExplorador
+  ? await (await fetch(`/manifesto/explorador/criacao-de-jogos/${doExplorador}`)).json()
+  : pedido.get('flow') === 'prediction'
+    ? cade
+    : nave
 const conteudo = manifesto.blocks.find((block) => block.content?.kind === 'quiz')?.content as
   | { kind: string; questions: QuestaoComGabarito[] }
   | undefined
@@ -72,12 +80,16 @@ const lesson = {
 function Fixture() {
   const learning = useLessonLearning(lesson, 'crianca')
   return (
-    <main className="kids-aula mx-auto max-w-[1400px] p-4">
+    <main
+      className="kids-aula mx-auto max-w-[1400px] p-4"
+      data-sz-faixa={doExplorador ? 'explorador' : undefined}
+    >
       <LessonPlayerProvider
         value={{
           lessonId: lesson.id,
           courseSlug: lesson.courseSlug,
           viewerId: 'crianca',
+          creatorBand: doExplorador ? 'explorador' : undefined,
           viewerWatermark: null,
           initialPositionSeconds: null,
           showActivityRequirement: false,

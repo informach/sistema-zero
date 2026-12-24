@@ -8,7 +8,8 @@
  * aceitam o id que tem desenho; uma cena sem desenho mostraria à criança a demonstração de outra
  * pergunta. A Cena Viva entra como UM id a mais, o primeiro que não é de um curso: ela é da extensão
  * do Estúdio que a Faísca e o Explorador usam, e o palco vem do bloco (`predictionStage`), não do
- * código. Ela não anima o resultado: a criança compara a previsão com a resposta e roda no Estúdio.
+ * código. O palco daqui é o de ANTES. O depois é a figura da resposta certa: com uma figura nossa
+ * (`resultadoEmMovimento`, no member-shell), ela aparece rodando; sem ela, o palco fica como está.
  *
  * O vocabulário é o do palco da Cena Viva (`studio/src/official-extensions/cena-viva`): 6 casas de
  * largura e 4 de altura (coluna 0 à esquerda, linha 0 em cima), as artes prontas (`art.ts`, o
@@ -30,9 +31,19 @@ export const CENA_VIVA_PREVISAO_MAX_ELENCO = 6
 export const CENA_VIVA_PREVISAO_MAX_ESTRELAS = 3
 
 /** Os cenários prontos da Cena Viva (sem o `pronta:` que o projeto guarda). */
-export const CENA_VIVA_PREVISAO_CENARIOS = ['praia', 'floresta', 'noite'] as const
+export const CENA_VIVA_PREVISAO_CENARIOS = ['praia', 'floresta', 'noite', 'lagoa'] as const
 /** Os personagens prontos da Cena Viva. */
-export const CENA_VIVA_PREVISAO_PERSONAGENS = ['gato', 'peixe', 'estrela', 'lampada'] as const
+export const CENA_VIVA_PREVISAO_PERSONAGENS = [
+  'gato',
+  'peixe',
+  'estrela',
+  'lampada',
+  'sapo',
+  'cachorro',
+  'passaro',
+  'robo',
+  'foguete',
+] as const
 
 export type CenaVivaPrevisaoCenario = (typeof CENA_VIVA_PREVISAO_CENARIOS)[number]
 export type CenaVivaPrevisaoPersonagem = (typeof CENA_VIVA_PREVISAO_PERSONAGENS)[number]
@@ -52,6 +63,8 @@ export interface CenaVivaPredictionStage {
   elenco: CenaVivaPrevisaoAtor[]
   /** O placar de estrelas (0 a 3). Ausente: a pergunta não usa estrelas e o placar não aparece. */
   estrelas?: number
+  /** A luz está apagada: a cena escurece e a lâmpada aparece apagada. Ausente: acesa. */
+  escuro?: true
 }
 
 /** O palco com que a escolha da Cena Viva nasce no admin: a praia e o gato na casa do começo. */
@@ -72,7 +85,8 @@ const soAsChaves = (v: Record<string, unknown>, chaves: readonly string[]) =>
  * palco do Estúdio também não deixa).
  */
 export function isCenaVivaPredictionStage(v: unknown): v is CenaVivaPredictionStage {
-  if (!record(v) || !soAsChaves(v, ['cenario', 'elenco', 'estrelas'])) return false
+  if (!record(v) || !soAsChaves(v, ['cenario', 'elenco', 'estrelas', 'escuro'])) return false
+  if (v.escuro !== undefined && v.escuro !== true) return false
   if (!(CENA_VIVA_PREVISAO_CENARIOS as readonly unknown[]).includes(v.cenario)) return false
   if (v.estrelas !== undefined && !inteiro(v.estrelas, CENA_VIVA_PREVISAO_MAX_ESTRELAS))
     return false
@@ -107,5 +121,6 @@ export function copiaDoPalcoDaPrevisao(stage: CenaVivaPredictionStage): CenaViva
     cenario: stage.cenario,
     elenco: stage.elenco.map(({ quem, coluna, linha }) => ({ quem, coluna, linha })),
     ...(stage.estrelas !== undefined ? { estrelas: stage.estrelas } : {}),
+    ...(stage.escuro ? { escuro: true as const } : {}),
   }
 }

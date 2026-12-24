@@ -21,3 +21,19 @@ export function figuraDaAlternativa(label: string): FiguraDaAlternativa {
   const texto = label.replace(achada[0], '').replace(/\s+/g, ' ').trim()
   return { figura: { src: achada[2], alt: (achada[1] ?? '').trim() }, texto }
 }
+
+const PREVISAO =
+  /^\/api\/lesson-visuals\/previsao-cena-viva-(?![a-z0-9-]*-(?:programa|roda)-v)[a-z0-9-]+-v\d+\.svg$/
+
+/**
+ * A mesma figura em movimento, para depois da resposta (Explorador, 23/12/2026). Só as nossas têm
+ * esse par: `previsao-cena-viva-…-v1.svg` e `previsao-cena-viva-…-roda-v1.svg`
+ * (`figuras-cena-viva.ts`), e só a resposta certa da própria pergunta: noutra pergunta o par pode
+ * não existir, e a cena volta ao palco parado (`onSemFigura`, `quiz-cena-viva-scene.tsx`).
+ * `null`: a alternativa não tem figura, ou é uma imagem do autor.
+ */
+export function resultadoEmMovimento(label: string): { src: string; alt: string } | null {
+  const { figura, texto } = figuraDaAlternativa(label)
+  if (!figura || !PREVISAO.test(figura.src)) return null
+  return { src: figura.src.replace(/-v(\d+)\.svg$/, '-roda-v$1.svg'), alt: texto || figura.alt }
+}

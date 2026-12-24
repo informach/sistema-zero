@@ -6,7 +6,7 @@
 
 O preparatório de **matemática olímpica** reúne cursos, bibliotecas interativas e materiais de apoio por perfil. [Abrir a preparação Canguru, OBMEP e Mirim](matematica-olimpica/README.md).
 
-Posto de jogos de alvo em Python: Acerte o Alvo / Galeria de Alvos; missão Resgate dos Vagalumes. Conteúdo planejado na [Jornada do Criador](../../jornada-do-criador.md). Ainda sem cursos autorados nesta pasta.
+[Criação de Jogos](criacao-de-jogos/README.md): oito cursos na Cena Viva, do primeiro bloco ao jogo com o próprio desenho, com quizzes ilustrados. Serve a quem começa hoje e a quem veio da Faísca. Os roteiros e as cenas dos vídeos estão prontos; a gravação ainda não começou.
 
 [Todos os postos](../README.md)
 
