@@ -1,6 +1,8 @@
 import { describe, expect, test } from 'bun:test'
-import { resolveHostedPlayRule } from '@sistemazero/core/multiplayer/hosted-play'
-import type { RightsInterval } from '@sistemazero/core/multiplayer/hosting-policy'
+import {
+  type RightsInterval,
+  resolveHostedPlayRule,
+} from '@sistemazero/core/multiplayer/hosted-play'
 import { unzipSync } from 'fflate'
 import type { EditableStudioProject } from '../core/editableProject'
 import { MULTIPLAYER_EXPORT_TEXT } from '../official-extensions/multiplayer/exportCopy'

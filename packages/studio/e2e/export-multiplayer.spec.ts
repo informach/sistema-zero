@@ -26,7 +26,7 @@ async function exportedFiles(): Promise<ExportFileMap> {
     ...createEmptyProject('export-multiplayer', 'Corrida dos criadores'),
     files: {
       'index.html':
-        '<!doctype html><html><body><canvas></canvas><script src="script.js"></script></body></html>',
+        '<!doctype html><html><head><title>Corrida</title></head><body><canvas></canvas><script src="script.js"></script></body></html>',
       'style.css': '',
       'script.js': "mp.rules.configure({ mode: 'cooperative' });\nwindow.__depois = true;\n",
     },
@@ -72,8 +72,12 @@ test('origem HTTPS de outra pessoa: sem rede, aviso fora do jogo e só o player 
   page,
 }) => {
   const files = await exportedFiles()
-  const errors: string[] = []
-  page.on('pageerror', (error) => errors.push(error.message))
+  // Os erros que a própria página viu (o `pageerror` do WebKit chega depois do aviso).
+  await page.addInitScript(() => {
+    const seen: string[] = []
+    Object.defineProperty(window, '__erros', { value: seen })
+    window.addEventListener('error', (event) => seen.push(String(event.error?.name)))
+  })
   await context.route(`${COPY}/**`, async (route) => {
     const path = new URL(route.request().url()).pathname.slice(1) || 'index.html'
     const body = files[`public/${path}`]
@@ -96,7 +100,9 @@ test('origem HTTPS de outra pessoa: sem rede, aviso fora do jogo e só o player 
   const notice = page.getByRole('region', { name: 'Jogo para jogar junto' })
   await expect(notice).toBeVisible()
   // O código do aluno parou na primeira chamada mp.* com o aviso.
-  expect(errors.some((message) => message.includes('não abre a partida online'))).toBe(true)
+  await expect
+    .poll(() => page.evaluate(() => (window as unknown as { __erros: string[] }).__erros))
+    .toContain('MultiplayerUnavailable')
   expect(await page.evaluate(() => (window as { __depois?: boolean }).__depois)).toBeUndefined()
   const [popup] = await Promise.all([
     context.waitForEvent('page'),
@@ -127,7 +133,7 @@ test('quadro sem pop-up: o endereço aparece para abrir à mão, sem rede', asyn
   await context.route('https://portal-de-jogos.test/**', (route) =>
     route.fulfill({
       contentType: 'text/html',
-      body: `<!doctype html><iframe sandbox="allow-scripts" src="${COPY}/index.html" style="width:800px;height:600px"></iframe>`,
+      body: `<!doctype html><iframe sandbox="allow-scripts allow-same-origin" src="${COPY}/index.html" style="width:800px;height:600px"></iframe>`,
     }),
   )
   const foreign = watch(page, 'https://')
