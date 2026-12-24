@@ -9,6 +9,8 @@ export const COURSE_MODEL_LOADERS: Readonly<Record<string, () => Promise<{ defau
     import('./m-041261defe6b98aba436bee2558e6287d79b9d62622691951780344c1a31155f.generated'),
   '045d626ba955908947e2b7feb5ba61ace18c45072006247096c0379d0b0d299a': () =>
     import('./m-045d626ba955908947e2b7feb5ba61ace18c45072006247096c0379d0b0d299a.generated'),
+  '06eccacd2acafea8d21522cb4325d9646a6cb81c5edfac8c8e11928bb5e62fee': () =>
+    import('./m-06eccacd2acafea8d21522cb4325d9646a6cb81c5edfac8c8e11928bb5e62fee.generated'),
   '07afb147527aa1c6a1ce224a39212ea9d74c32a79bf7bed9cb177415c1dc8757': () =>
     import('./m-07afb147527aa1c6a1ce224a39212ea9d74c32a79bf7bed9cb177415c1dc8757.generated'),
   '08945a926817a46016a29dff8864b3c809402a93f734bbba7b67b1425eafe2e1': () =>
@@ -63,6 +65,8 @@ export const COURSE_MODEL_LOADERS: Readonly<Record<string, () => Promise<{ defau
     import('./m-42d175e834fa3587f6c76a3be64643d05a348e4f005f3cb9bab6f1b4752c53fa.generated'),
   '4435899c84d1e60efdd898abdc32badb24dfca7a835706cfa5f09e2c86701c85': () =>
     import('./m-4435899c84d1e60efdd898abdc32badb24dfca7a835706cfa5f09e2c86701c85.generated'),
+  '4811c36f6a76bbe854c9492ac14034905d6923470dbdef8a1eaac80a3c63c93c': () =>
+    import('./m-4811c36f6a76bbe854c9492ac14034905d6923470dbdef8a1eaac80a3c63c93c.generated'),
   '48e7ae10862e3529d57a77dac7849601995534a83939a0060782892581334a50': () =>
     import('./m-48e7ae10862e3529d57a77dac7849601995534a83939a0060782892581334a50.generated'),
   '491036916ee0913af487230a060da5e8f6973624884800dc715802e88a107b3f': () =>
@@ -77,6 +81,8 @@ export const COURSE_MODEL_LOADERS: Readonly<Record<string, () => Promise<{ defau
     import('./m-4e1942d8c478b3ca6035b22bba68f304db159ff2e98e702586f26a2e08c41022.generated'),
   '4e1a0f1c52920e658e3d9b307aa26dee05cdc189fb5a9ccbcc84bb9936a9a5bc': () =>
     import('./m-4e1a0f1c52920e658e3d9b307aa26dee05cdc189fb5a9ccbcc84bb9936a9a5bc.generated'),
+  '4f540725ebcb84009fe5076d192de567d7bc50c21938c2f8db831d3b795c89bc': () =>
+    import('./m-4f540725ebcb84009fe5076d192de567d7bc50c21938c2f8db831d3b795c89bc.generated'),
   '512654325c01d72ac25cd8d8339e84ceb0757834c36e17929193ad9b68dc5c7b': () =>
     import('./m-512654325c01d72ac25cd8d8339e84ceb0757834c36e17929193ad9b68dc5c7b.generated'),
   '55f6077b90524602de013c823e20e12d76f02210be8dbd6a49608b63bf4e12f0': () =>
@@ -103,6 +109,8 @@ export const COURSE_MODEL_LOADERS: Readonly<Record<string, () => Promise<{ defau
     import('./m-6789ee2f8213bd71a11d8ee8f240ea11a0e0f35b334e7a7c9a938d7f16b16405.generated'),
   '6dc2b91a0472c05826556eb4ded6e1fe71b60846b4300819fb1d8b1bcb172682': () =>
     import('./m-6dc2b91a0472c05826556eb4ded6e1fe71b60846b4300819fb1d8b1bcb172682.generated'),
+  '6ef1bef6d05e33a20c33ca5e675ff896af204ec2dfb2d2c9f6fbace6e173f1b7': () =>
+    import('./m-6ef1bef6d05e33a20c33ca5e675ff896af204ec2dfb2d2c9f6fbace6e173f1b7.generated'),
   '6fcb11ff13af332fe478dd07ea35da3963c5cb07d6040c541ac7d91553bb0513': () =>
     import('./m-6fcb11ff13af332fe478dd07ea35da3963c5cb07d6040c541ac7d91553bb0513.generated'),
   '7039fffe6df97a17f678e82b11009cba9c792c30971726f3a1f6892305b11e3b': () =>
@@ -137,6 +145,8 @@ export const COURSE_MODEL_LOADERS: Readonly<Record<string, () => Promise<{ defau
     import('./m-893ba2eb4826eda3b658648d5772ad5be1e3d3260c3cbe93e288f76e8cc0ffde.generated'),
   '89d537975cbbf0416dbe1f65262f3e85240b6fa81235c073d9989b43f1b00067': () =>
     import('./m-89d537975cbbf0416dbe1f65262f3e85240b6fa81235c073d9989b43f1b00067.generated'),
+  '8a04e5f88abcbb1f2641911d1d2e5401326b4423a698c9a40cb4cdf2107fa89d': () =>
+    import('./m-8a04e5f88abcbb1f2641911d1d2e5401326b4423a698c9a40cb4cdf2107fa89d.generated'),
   '8a09955da9abd6ee32b566f7604db12d155208c7af7b167da15a5db3d8c7177c': () =>
     import('./m-8a09955da9abd6ee32b566f7604db12d155208c7af7b167da15a5db3d8c7177c.generated'),
   '8bd6eb4613f22f162a3d0be00eeec0afdbd245d4856a730986761719bdf732d9': () =>
@@ -145,8 +155,12 @@ export const COURSE_MODEL_LOADERS: Readonly<Record<string, () => Promise<{ defau
     import('./m-8f368b212c38424d142a340078e252879a594a80319a42c1423f02e883f00093.generated'),
   '90c7bea3cff22808a8af04996db2caab82b0b2ec42369fbadaf74b4891367a04': () =>
     import('./m-90c7bea3cff22808a8af04996db2caab82b0b2ec42369fbadaf74b4891367a04.generated'),
+  '94f9827362917093e674868e3b887273a486bdab4d24a52015652b59142089a4': () =>
+    import('./m-94f9827362917093e674868e3b887273a486bdab4d24a52015652b59142089a4.generated'),
   '99f72136d2e868efb83bd3953dc509a0eaa7a95e8302e9c9e2bc70715f0261ef': () =>
     import('./m-99f72136d2e868efb83bd3953dc509a0eaa7a95e8302e9c9e2bc70715f0261ef.generated'),
+  '9a18ef9d5e746a96c02403b6f4970490fcf4a57cfa329e50731160194fe97b6c': () =>
+    import('./m-9a18ef9d5e746a96c02403b6f4970490fcf4a57cfa329e50731160194fe97b6c.generated'),
   '9a9cd8727a2361f6e8e996baa1cfa1f4dc29632f3c4d823ecff8fd4ae2c5a27e': () =>
     import('./m-9a9cd8727a2361f6e8e996baa1cfa1f4dc29632f3c4d823ecff8fd4ae2c5a27e.generated'),
   '9ce128cef616f414c1eabdc71bb1b706eb8aa96572b44c7eeaa24a9b4cc6a92a': () =>
@@ -245,10 +259,14 @@ export const COURSE_MODEL_LOADERS: Readonly<Record<string, () => Promise<{ defau
     import('./m-de050666a6e1ebbeb8590ca2db87a6f3d71d1fa95faf4c2fcf7fe8a03b346f4a.generated'),
   e058ad95d87c2e681e3facc12ce8c9b9810f588ae6b6c92523a1a6acb26b6e98: () =>
     import('./m-e058ad95d87c2e681e3facc12ce8c9b9810f588ae6b6c92523a1a6acb26b6e98.generated'),
+  e0f2ee01eb9e75a7507c972ae292c26680944d8bbd7b7ab72beb25cffa41aff5: () =>
+    import('./m-e0f2ee01eb9e75a7507c972ae292c26680944d8bbd7b7ab72beb25cffa41aff5.generated'),
   e2b5035ef0a0c3c44de39978f0828258ee04e6ae2fd845f5777e02827005aa35: () =>
     import('./m-e2b5035ef0a0c3c44de39978f0828258ee04e6ae2fd845f5777e02827005aa35.generated'),
   e45c4403e837872060f2a2e1f7872d0e2ae39cb3897bcb6dd0b91ea5d8de784e: () =>
     import('./m-e45c4403e837872060f2a2e1f7872d0e2ae39cb3897bcb6dd0b91ea5d8de784e.generated'),
+  e56607bcb33e3fb0285337bfb4b9b1ef8360aad0d28831c9a9f535843e9e136a: () =>
+    import('./m-e56607bcb33e3fb0285337bfb4b9b1ef8360aad0d28831c9a9f535843e9e136a.generated'),
   ecff8f7cee580caa17e8075826c91e7d47155b29cbe6bdb7798d1af4af29f75b: () =>
     import('./m-ecff8f7cee580caa17e8075826c91e7d47155b29cbe6bdb7798d1af4af29f75b.generated'),
   ed0fdf9e67a270603b1a890f389f2ab79231a02f65ebc504a4adeab6f58aedd0: () =>

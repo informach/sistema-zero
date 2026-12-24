@@ -1,0 +1,691 @@
+[upbeat, welcoming voice] Oi! Eu sou a Helena. Este é o Zappy, o vaga-lume. Hoje eu quero ajudar um robô!
+
+[engaging, energetic, conversational voice] Você vai montar um jogo em que um robô atravessa a floresta e chega ao foguete.
+
+[upbeat, encouraging voice] Vamos começar?
+
+[interested, animated voice] Olha o Dedé: ele quer chegar até a porta.
+
+[curious] Tem uma poça bem no meio. Por onde ele passa?
+
+[pleased, lively voice] Um passo para o lado, três para a frente e um de volta!
+
+[interested, animated voice] O robô também precisa de um caminho. Só que ele não escolhe: quem dá as ordens é você.
+
+[upbeat, encouraging voice] Toque em Rodar. Siga o robô com o dedo e descubra por onde ele passa.
+
+[long pause]
+
+[pleased, lively voice] Agora o jogo é nosso, e a mesa está vazia.
+
+[confident, clear, unhurried voice] Os blocos moram aqui, em Cena Viva. O primeiro bloco é o Começar, na gaveta amarela. O robô está dentro dele: este programa é do robô.
+
+[confident, clear, unhurried voice] Na gaveta azul mora o Andar. A seta diz para que lado. O número diz quantas casas.
+
+[curious] O cachorro está dormindo logo ali na frente. Para que lado o robô vai primeiro?
+
+[pleased, lively voice] Eu escolho para cima! Rodar! O robô subiu uma casa.
+
+[upbeat, encouraging voice] Agora é a sua vez! Toque em Cena Viva para abrir as gavetas. Na gaveta amarela, toque no Começar. Na azul, toque no Andar. Mude a seta para cima. Aperte Rodar. Funcionou? Toque em Verificar projeto.
+
+[long pause]
+
+[pleased, lively voice] O robô já subiu.
+
+[interested, animated voice] Agora falta passar por cima do cachorro e parar em cima do foguete.
+
+[confident, clear, unhurried voice] Eu pego outro Andar, e ele encaixa embaixo do primeiro. O robô lê de cima para baixo: primeiro sobe, depois vai para o lado.
+
+[curious] Se eu deixar o número um, onde ele para? Uma casa só. Ainda está longe!
+
+[confident, clear, unhurried voice] Não preciso de mais blocos. Eu conto as casas até o foguete e troco o número.
+
+[upbeat, encouraging voice] Agora é a sua vez! Na gaveta azul, toque no Andar. Conte as casas até ficar em cima do foguete. Mude o número do bloco. Aperte Rodar. Funcionou? Toque em Verificar projeto.
+
+[long pause]
+
+[pleased, lively voice] O robô está bem em cima do foguete.
+
+[curious] Que ordem falta para ele chegar?
+
+[confident, clear, unhurried voice] Falta descer. Mais um Andar! Desta vez, a seta aponta para baixo.
+
+[interested, animated voice] E na gaveta rosa tem o Som, para comemorar a chegada. Rodar! Subiu, passou, desceu e tocou.
+
+[upbeat, encouraging voice] Agora é a sua vez! Na gaveta azul, toque no Andar. Mude a seta para baixo. Na gaveta rosa, toque no Som. Aperte Rodar. Funcionou? Toque em Verificar projeto.
+
+[long pause]
+
+[pleased, lively voice] O seu robô chega ao foguete!
+
+[interested, animated voice] Para mudar alguém de lugar, primeiro eu toco em Começo. Agora o foguete vai mudar de lugar.
+
+[curious] O programa continua igual. O robô chega? Ele parou no lugar antigo.
+
+[reassuring, encouraging voice] Errar faz parte! Eu olho onde ele parou e mudo uma coisa só. Agora chegou!
+
+[interested, animated voice] Se quiser um desafio extra, faça o robô pular na chegada.
+
+[upbeat, encouraging voice] Agora é a sua vez! Toque em Começo, o botão azul. Leve o foguete com o dedo para outra casa. Aperte Rodar e veja o que falta. Mude uma coisa por vez, até ele chegar. Quando gostar do resultado, toque em Enviar meu projeto. Depois, toque em Enviar.
+
+[pleased, lively voice] Este caminho quem planejou foi você!
+
+[long pause]
+
+[upbeat, welcoming voice] Oi! Eu sou a Helena. O Zappy também veio. Eu adoro brincar de esconder!
+
+[engaging, energetic, conversational voice] Você vai montar um jogo com um cachorro que responde e um pássaro que some e aparece.
+
+[upbeat, encouraging voice] Vamos começar?
+
+[interested, animated voice] O Dedé e a Debinha fizeram um combinado: cada um tem a sua plaquinha.
+
+[pleased, lively voice] Eu toco no sapato, e o Dedé pula.
+
+[curious] E se eu tocar na mão aberta, quem responde?
+
+[pleased, lively voice] A Debinha bate palma, e o Dedé fica quieto.
+
+[interested, animated voice] No jogo é igual: cada personagem tem a sua resposta.
+
+[upbeat, encouraging voice] Toque em Rodar e espere o pássaro voltar. Depois, toque no cachorro e no pássaro.
+
+[long pause]
+
+[pleased, lively voice] Vamos montar o nosso, começando pelo cachorro.
+
+[confident, clear, unhurried voice] Primeiro, eu escolho quem vai responder. Abro as gavetas em Cena Viva. Este é o Ao tocar: ele espera um toque no personagem. E este é o Som. Eu posso escolher o som: palma, sino, bichinho.
+
+[curious] Eu apertei Rodar. O cachorro já faz o som? Ainda não! Ele espera o meu toque.
+
+[upbeat, encouraging voice] Agora é a sua vez! Escolha o cachorro. Toque em Cena Viva para abrir as gavetas. Na gaveta amarela, toque no Ao tocar. Na gaveta rosa, toque no Som. Aperte Rodar. Depois, toque no cachorro. Funcionou? Toque em Verificar projeto.
+
+[long pause]
+
+[pleased, lively voice] O cachorro já tem o programa dele.
+
+[curious] Se eu tocar no pássaro agora, acontece alguma coisa? Nada! O pássaro ainda não tem programa.
+
+[confident, clear, unhurried voice] Por isso, eu escolho o pássaro antes de pegar o bloco. Pego outro Ao tocar, e olha quem está dentro dele! Embaixo, o Pular. Agora os dois respondem, cada um do seu jeito.
+
+[upbeat, encouraging voice] Agora é a sua vez! Escolha o pássaro. Na gaveta amarela, toque no Ao tocar. Na gaveta azul, toque no Pular. Aperte Rodar. Depois, toque nos dois. Funcionou? Toque em Verificar projeto.
+
+[long pause]
+
+[upbeat, welcoming voice] Oi!
+
+[pleased, lively voice] O nosso jogo já responde ao toque.
+
+[interested, animated voice] Agora o pássaro vai brincar de esconder!
+
+[confident, clear, unhurried voice] Escolho o pássaro. Abro as gavetas de novo. Pego o Começar, porque ele some assim que o jogo começa. Na gaveta roxa está o Aparecer. O olho aberto mostra. O olho riscado esconde. Rodar! Sumiu!
+
+[curious] E agora, ele volta sozinho?
+
+[thoughtful] Não voltou. O programa acabou no sumir. Daqui a pouco a gente resolve!
+
+[upbeat, encouraging voice] Agora é a sua vez! Escolha o pássaro. Toque em Cena Viva para abrir as gavetas. Na gaveta amarela, toque no Começar. Na gaveta roxa, toque no Aparecer. Mude para o olho riscado. Aperte Rodar. Funcionou? Toque em Verificar projeto.
+
+[long pause]
+
+[thoughtful] O pássaro sumiu e não voltou.
+
+[curious] Que bloco faz ele voltar?
+
+[confident, clear, unhurried voice] Outro Aparecer, com o olho aberto! Mas antes ele precisa esperar. Este bloco com o reloginho é o Esperar. E agora, o Aparecer.
+
+[engaging, energetic, conversational voice] Rodar! Sumiu… Apareceu!
+
+[upbeat, encouraging voice] Agora é a sua vez! Primeiro, toque no bloco de sumir. Na gaveta laranja, toque no Esperar. Na gaveta roxa, toque no Aparecer. Aperte Rodar. Funcionou? Toque em Verificar projeto.
+
+[long pause]
+
+[pleased, lively voice] O esconde-esconde está pronto! Eu levo o maior susto!
+
+[confident, clear, unhurried voice] O pássaro também pode mostrar o que sente. Eu toco no Pular do pássaro e ponho a Carinha embaixo. E no Esperar, eu escolho se é pouco ou bastante tempo.
+
+[curious] Com bastante tempo, o susto fica maior ou menor?
+
+[interested, animated voice] Se quiser um desafio extra, faça o pássaro aparecer em outro lugar.
+
+[upbeat, encouraging voice] Agora é a sua vez! Toque no Pular do pássaro. Na gaveta roxa, toque na Carinha. Escolha a carinha que você quiser. Aperte Rodar e brinque. Quando gostar do resultado, toque em Enviar meu projeto. Depois, toque em Enviar.
+
+[pleased, lively voice] Este esconde-esconde quem fez foi você!
+
+[long pause]
+
+[upbeat, welcoming voice] Oi! Eu sou a Helena. O Zappy está animado. Hoje tem música, e eu vou dançar!
+
+[engaging, energetic, conversational voice] Você vai montar um peixe que nada para lá e para cá e termina com uma música.
+
+[upbeat, encouraging voice] Vamos começar?
+
+[interested, animated voice] Dance com a gente: um passo para lá e um passo para cá!
+
+[pleased, lively voice] De novo! E, no fim, uma palma só.
+
+[curious] O que a gente repetiu: o passo ou a palma?
+
+[pleased, lively voice] O passo! A palma foi só no final.
+
+[upbeat, encouraging voice] Toque em Rodar. Conte nos dedos quantas vezes o peixe vai e volta.
+
+[long pause]
+
+[pleased, lively voice] Este é o nosso peixe, e a mesa está vazia.
+
+[confident, clear, unhurried voice] Eu abro Cena Viva. Pego o Começar: quando eu aperto Rodar, o programa dele começa. Agora, o Repetir. Olha o espaço vazio: o que fica aqui dentro acontece de novo. Eu toco no Andar, e ele entra sozinho.
+
+[curious] Anda uma casa, e repete duas vezes. Quantas casas o peixe vai andar?
+
+[pleased, lively voice] Uma… duas!
+
+[upbeat, encouraging voice] Agora é a sua vez! Toque em Cena Viva para abrir as gavetas. Na gaveta amarela, toque no Começar. Na gaveta laranja, toque no Repetir. Na gaveta azul, toque no Andar. Aperte Rodar e conte. Funcionou? Toque em Verificar projeto.
+
+[long pause]
+
+[pleased, lively voice] O peixe só vai. Agora ele também vai voltar!
+
+[confident, clear, unhurried voice] Pego outro Andar e mudo a seta para a esquerda. Olha onde ele ficou: do lado de fora do Repetir.
+
+[curious] Do lado de fora, quantas vezes o peixe volta? Uma só. Ele não chegou aonde começou.
+
+[confident, clear, unhurried voice] Então eu seguro o bloco, levo com o dedo e solto lá dentro.
+
+[pleased, lively voice] Agora sim: vai e volta, vai e volta!
+
+[upbeat, encouraging voice] Agora é a sua vez! Na gaveta azul, toque no Andar. Mude a seta para a esquerda. Aperte Rodar para ver. Agora leve o bloco com o dedo para dentro do Repetir. Rode de novo. Funcionou? Toque em Verificar projeto.
+
+[long pause]
+
+[upbeat, welcoming voice] Oi!
+
+[pleased, lively voice] O nosso peixe já vai e volta.
+
+[curious] Repare na volta. O que está engraçado?
+
+[pleased, lively voice] Ele está nadando de ré!
+
+[confident, clear, unhurried voice] Eu abro as gavetas. Na roxa está o Virar: ele olha para o outro lado. Eu levo o Virar para dentro, embaixo do primeiro Andar. E ponho outro Virar no fim, para ele começar a volta seguinte do lado certo. Vai, vira, volta, vira!
+
+[upbeat, encouraging voice] Agora é a sua vez! Toque em Cena Viva para abrir as gavetas. Na gaveta roxa, toque no Virar. Leve o bloco para baixo do primeiro Andar. Ponha outro Virar embaixo do segundo Andar. Aperte Rodar. Funcionou? Toque em Verificar projeto.
+
+[long pause]
+
+[pleased, lively voice] O peixe já sabe nadar. Falta a música!
+
+[confident, clear, unhurried voice] Na gaveta rosa está o Tocar, com os sinos. Cada sino tem uma nota. Eu ponho dois, um diferente do outro.
+
+[curious] Os sinos estão do lado de fora. Quantas vezes a música vai tocar?
+
+[pleased, lively voice] Uma vez só, depois do nado!
+
+[upbeat, encouraging voice] Agora é a sua vez! Na gaveta rosa, toque no Tocar. Toque de novo, para ter dois. Mude o segundo sino. Aperte Rodar e escute. Funcionou? Toque em Verificar projeto.
+
+[long pause]
+
+[pleased, lively voice] O peixe nada, vira e toca!
+
+[curious] Se eu mudar o número do Repetir para três, o que muda?
+
+[pleased, lively voice] O nado fica mais comprido, e a música continua no fim.
+
+[confident, clear, unhurried voice] Uma mudança por vez deixa ver o que mudou.
+
+[interested, animated voice] Se quiser um desafio extra, faça o peixe trocar de pose enquanto nada.
+
+[upbeat, encouraging voice] Agora é a sua vez! Mude um número ou um sino. Aperte Rodar para ver o que mudou. Quando gostar do resultado, toque em Enviar meu projeto. Depois, toque em Enviar.
+
+[pleased, lively voice] Este nado quem criou foi você!
+
+[long pause]
+
+[upbeat, welcoming voice] Oi! Eu sou a Helena. E o Zappy trouxe uma ideia. Vamos juntar estrelas!
+
+[engaging, energetic, conversational voice] Você vai montar um jogo com um placar que sobe e desce, e escolher quando ele acaba.
+
+[upbeat, encouraging voice] Vamos começar?
+
+[interested, animated voice] O Dedé acertou uma bola na cesta: ganhou uma estrela de papel. Acertou outra: agora são duas.
+
+[thoughtful] Errou uma: devolve uma estrela.
+
+[curious] Com quantas ele ficou?
+
+[pleased, lively voice] Uma! O placar do jogo faz a mesma conta.
+
+[upbeat, encouraging voice] Toque em Rodar. Depois, toque na estrela e no pássaro e olhe o placar.
+
+[long pause]
+
+[pleased, lively voice] Vamos montar o nosso placar.
+
+[confident, clear, unhurried voice] Quem vai dar estrelas é a estrela, então eu escolho ela. Abro Cena Viva. O Ao tocar espera um toque na estrela. Na gaveta verde está o Mais estrelas. O número um quer dizer: soma uma.
+
+[curious] Se eu tocar duas vezes na estrela, como fica o placar?
+
+[pleased, lively voice] Uma… duas!
+
+[upbeat, encouraging voice] Agora é a sua vez! Escolha a estrela. Toque em Cena Viva para abrir as gavetas. Na gaveta amarela, toque no Ao tocar. Na gaveta verde, toque no Mais estrelas. Aperte Rodar. Depois, toque na estrela do palco. Funcionou? Toque em Verificar projeto.
+
+[long pause]
+
+[pleased, lively voice] Ganhar está fácil demais!
+
+[interested, animated voice] O pássaro pode atrapalhar!
+
+[confident, clear, unhurried voice] Boa ideia. Eu escolho o pássaro. Ponho um Ao tocar para ele. E este é o Menos estrelas: ele tira uma.
+
+[curious] Tenho duas estrelas e toco no pássaro. Com quantas eu fico? Fiquei com uma.
+
+[upbeat, encouraging voice] Agora é a sua vez! Escolha o pássaro. Na gaveta amarela, toque no Ao tocar. Na gaveta verde, toque no Menos estrelas. Aperte Rodar e ganhe duas estrelas. Depois, toque no pássaro do palco. Funcionou? Toque em Verificar projeto.
+
+[long pause]
+
+[upbeat, welcoming voice] Oi!
+
+[pleased, lively voice] O nosso placar já sobe e desce.
+
+[interested, animated voice] Toda partida começa do zero. Mas isso também é uma regra, e regra a gente escolhe!
+
+[confident, clear, unhurried voice] Eu escolho o gato: ele vai cuidar do placar. Abro as gavetas. Pego o Começar. Na gaveta verde, pego o Começar com. Ele diz com quantas estrelas o jogo abre. Rodar! O placar já abriu com uma.
+
+[curious] Com uma estrela de presente, o jogo fica mais fácil ou mais difícil?
+
+[pleased, lively voice] Mais fácil: falta menos para encher!
+
+[upbeat, encouraging voice] Agora é a sua vez! Escolha o gato. Toque em Cena Viva para abrir as gavetas. Na gaveta amarela, toque no Começar. Na gaveta verde, ponha o Começar com. Mude para uma estrela. Aperte Rodar e olhe o placar. Funcionou? Toque em Verificar projeto.
+
+[long pause]
+
+[pleased, lively voice] O placar já tem um começo. Falta o final!
+
+[confident, clear, unhurried voice] Com o gato escolhido, eu volto à gaveta amarela. Este é o Juntar: ele espera o placar chegar a um número. A nossa meta é três. Embaixo, um Som para a festa. E o Fim, que termina o jogo.
+
+[curious] O jogo começa com uma. Quantas estrelas faltam para acabar?
+
+[engaging, energetic, conversational voice] Duas! Uma… duas… acabou!
+
+[upbeat, encouraging voice] Agora é a sua vez! Na gaveta amarela, toque no Juntar. Mude o número para três. Na gaveta rosa, toque no Som. Na verde, toque no Fim. Aperte Rodar e encha o placar. Funcionou? Toque em Verificar projeto.
+
+[long pause]
+
+[pleased, lively voice] O jogo tem começo, regras e fim!
+
+[curious] E se o pássaro tirar duas de uma vez?
+
+[thoughtful] O placar voltou ao zero. Ficou mais difícil!
+
+[confident, clear, unhurried voice] O jogo é seu: você decide se fica fácil ou difícil.
+
+[interested, animated voice] Se quiser um desafio extra, faça o gato devolver o placar do começo.
+
+[upbeat, encouraging voice] Agora é a sua vez! Mude um número do placar. Aperte Rodar e jogue de novo. Quando gostar do resultado, toque em Enviar meu projeto. Depois, toque em Enviar.
+
+[pleased, lively voice] Estas regras quem inventou foi você!
+
+[long pause]
+
+[upbeat, welcoming voice] Oi! Eu sou a Helena. Hoje o Zappy ilumina o caminho. No escuro, pode contar comigo!
+
+[engaging, energetic, conversational voice] Você vai montar um foguete que só sobe quando a luz está acesa.
+
+[upbeat, encouraging voice] Vamos começar?
+
+[interested, animated voice] Para entrar no clube, a Debinha faz uma pergunta: está com o crachá?
+
+[pleased, lively voice] O Dedé está. Ele entra!
+
+[curious] O ursinho chegou sem crachá. O que acontece?
+
+[thoughtful] A porta fica fechada. Ele espera.
+
+[interested, animated voice] O foguete do jogo também faz uma pergunta antes de subir.
+
+[upbeat, encouraging voice] Toque em Rodar. Depois, toque no foguete e descubra o que ele está esperando.
+
+[long pause]
+
+[pleased, lively voice] A nossa mesa está vazia, e a luz está acesa.
+
+[confident, clear, unhurried voice] Eu escolho a lâmpada. Abro Cena Viva. Pego o Começar. Na gaveta roxa está o Acender. Ele tem duas figuras: a lâmpada acesa e a apagada.
+
+[curious] Eu escolhi a apagada. Como o jogo vai começar? Tudo escuro!
+
+[upbeat, encouraging voice] Agora é a sua vez! Escolha a lâmpada. Toque em Cena Viva para abrir as gavetas. Na gaveta amarela, toque no Começar. Na gaveta roxa, toque no Acender. Mude para a lâmpada apagada. Aperte Rodar. Funcionou? Toque em Verificar projeto.
+
+[long pause]
+
+[thoughtful] O jogo está no escuro.
+
+[curious] Que bloco espera um toque?
+
+[confident, clear, unhurried voice] O Ao tocar! Ele entra com a lâmpada. Embaixo dele, outro Acender. Este fica com a lâmpada acesa.
+
+[pleased, lively voice] Rodar, e toco na lâmpada. Fez-se a luz!
+
+[upbeat, encouraging voice] Agora é a sua vez! Escolha a lâmpada embaixo do palco. Na gaveta amarela, toque no Ao tocar. Na gaveta roxa, toque no Acender. Aperte Rodar. Depois, toque na lâmpada do palco. Funcionou? Toque em Verificar projeto.
+
+[long pause]
+
+[pleased, lively voice] A luz já acende com um toque.
+
+[interested, animated voice] O pássaro também pode perceber quando ela acende.
+
+[confident, clear, unhurried voice] Eu escolho o pássaro. Este bloco é o Ao acender: ele espera a luz. E a Carinha mostra o que ele sente.
+
+[curious] Eu vou tocar na lâmpada, não no pássaro. Ele muda de carinha?
+
+[pleased, lively voice] Mudou! Ele esperava a luz, não o toque.
+
+[upbeat, encouraging voice] Agora é a sua vez! Escolha o pássaro. Na gaveta amarela, toque no Ao acender. Na gaveta roxa, toque na Carinha. Aperte Rodar. Depois, toque na lâmpada. Funcionou? Toque em Verificar projeto.
+
+[long pause]
+
+[upbeat, welcoming voice] Oi!
+
+[pleased, lively voice] O nosso jogo começa no escuro e acende com um toque.
+
+[interested, animated voice] Agora é a vez do foguete. Ele só pode subir no claro.
+
+[confident, clear, unhurried voice] Eu escolho o foguete. Abro as gavetas. Ponho um Ao tocar. E este é o Se. Ele faz uma pergunta. Ele pergunta se a luz está acesa. Só quando a resposta é sim, ele faz o que está dentro. Dentro dele, o Andar. Seta para cima, três casas.
+
+[curious] Com a luz acesa, o que acontece quando eu toco no foguete?
+
+[pleased, lively voice] Decolou!
+
+[upbeat, encouraging voice] Agora é a sua vez! Escolha o foguete. Toque em Cena Viva para abrir as gavetas. Na gaveta amarela, toque no Ao tocar. Na laranja, toque no Se. Na azul, toque no Andar. Mude a seta para cima e o número para três. Aperte Rodar. Toque na lâmpada e, em seguida, no foguete. Funcionou? Toque em Verificar projeto.
+
+[long pause]
+
+[pleased, lively voice] O foguete já sabe perguntar.
+
+[interested, animated voice] O pássaro podia chamar a luz pulando!
+
+[confident, clear, unhurried voice] Eu escolho o pássaro. Ponho o Começar. Este é o Repetir até. Ele não tem número. Ele repete até a luz acender. Dentro, o Pular.
+
+[curious] Quando a luz acender, o que o pássaro faz?
+
+[pleased, lively voice] Ele parou de pular!
+
+[upbeat, encouraging voice] Agora é a sua vez! Escolha o pássaro. Na gaveta amarela, toque no Começar. Na laranja, toque no Repetir até. Na azul, toque no Pular. Aperte Rodar. Depois, toque na lâmpada. Funcionou? Toque em Verificar projeto.
+
+[long pause]
+
+[pleased, lively voice] Está tudo pronto para decolar!
+
+[confident, clear, unhurried voice] Dá para mudar a altura do foguete. Dá para mudar a carinha.
+
+[curious] O que você quer que aconteça de outro jeito?
+
+[interested, animated voice] Se quiser um desafio extra, faça o foguete avisar com um som quando está escuro.
+
+[upbeat, encouraging voice] Agora é a sua vez! Mude uma coisa só. Aperte Rodar para ver a diferença. Quando gostar do resultado, toque em Enviar meu projeto. Depois, toque em Enviar.
+
+[pleased, lively voice] Esta decolagem quem programou foi você!
+
+[long pause]
+
+[upbeat, welcoming voice] Oi! Eu sou a Helena. O Zappy está atento. Tem alguém precisando de ajuda!
+
+[engaging, energetic, conversational voice] Você vai montar uma história: o sapo pede ajuda, e o robô vai buscar.
+
+[upbeat, encouraging voice] Vamos começar?
+
+[interested, animated voice] A Debinha está longe do Dedé. Ela levanta um coração de papel.
+
+[pleased, lively voice] O Dedé viu o coração e foi até ela.
+
+[curious] Se ela levantar um sol, e o Dedé estiver esperando um coração, ele vai?
+
+[thoughtful] Não vai. O combinado era o coração.
+
+[interested, animated voice] No jogo, um personagem também avisa o outro.
+
+[upbeat, encouraging voice] Toque em Rodar. Depois, toque só no sapo e veja o que o robô faz.
+
+[long pause]
+
+[pleased, lively voice] Uma história grande a gente monta em pedaços. O primeiro pedaço é o sapo pedindo ajuda.
+
+[confident, clear, unhurried voice] Eu escolho o sapo. Abro Cena Viva. Ponho o Ao tocar. Um Som, para ele chamar. E este é o Enviar: ele manda uma figura para os outros. Eu escolho o coração. Rodar, e toco no sapo.
+
+[curious] O coração saiu. O robô fez alguma coisa?
+
+[thoughtful] Ainda não. Ninguém está esperando o coração.
+
+[upbeat, encouraging voice] Agora é a sua vez! Escolha o sapo. Toque em Cena Viva para abrir as gavetas. Na gaveta amarela, toque no Ao tocar. Na rosa, toque no Som. Na verde, toque no Enviar. Mude a figura para o coração. Aperte Rodar. Depois, toque no sapo do palco. Funcionou? Toque em Verificar projeto.
+
+[long pause]
+
+[pleased, lively voice] O sapo já envia o coração. O segundo pedaço é o robô.
+
+[confident, clear, unhurried voice] Eu escolho o robô. Este bloco é o Receber: ele espera uma figura chegar.
+
+[curious] O sapo manda um coração. Que figura o robô precisa esperar?
+
+[pleased, lively voice] O coração também. As duas figuras são iguais!
+
+[confident, clear, unhurried voice] Agora, o Ir até. Ele leva o robô até alguém. E esse alguém é o sapo. Eu toco no sapo, e quem anda é o robô!
+
+[upbeat, encouraging voice] Agora é a sua vez! Escolha o robô. Na gaveta amarela, toque no Receber. Mude a figura para o coração. Na azul, toque no Ir até. Escolha o sapo no bloco. Aperte Rodar. Depois, toque no sapo do palco. Funcionou? Toque em Verificar projeto.
+
+[long pause]
+
+[upbeat, welcoming voice] Oi!
+
+[pleased, lively voice] O robô já chega até o sapo.
+
+[interested, animated voice] Agora ele leva o sapo para casa!
+
+[confident, clear, unhurried voice] Isso! Eu escolho o robô. Abro as gavetas. O Encostar espera os dois ficarem juntinhos. Ele precisa encostar no sapo. E o Mudar cena troca o lugar da história. Eu escolho a floresta.
+
+[curious] Em que momento a floresta aparece?
+
+[pleased, lively voice] Na hora do encontro!
+
+[upbeat, encouraging voice] Agora é a sua vez! Escolha o robô. Toque em Cena Viva para abrir as gavetas. Na gaveta amarela, toque no Encostar. Escolha o sapo no bloco. Na verde, toque no Mudar cena. Mude para a floresta. Aperte Rodar. Depois, toque no sapo do palco. Funcionou? Toque em Verificar projeto.
+
+[long pause]
+
+[pleased, lively voice] Eles chegaram à floresta! Falta o último pedaço: a festa.
+
+[confident, clear, unhurried voice] Eu escolho o sapo. Este é o Na cena: ele espera um lugar aparecer. O lugar é a floresta. E, quando ela aparece, o sapo pula.
+
+[curious] O que acontece primeiro: o robô anda, a floresta aparece ou o sapo pula?
+
+[pleased, lively voice] O robô anda. A floresta aparece. O sapo pula!
+
+[upbeat, encouraging voice] Agora é a sua vez! Escolha o sapo. Na gaveta amarela, toque no Na cena. Mude para a floresta. Na azul, toque no Pular. Aperte Rodar. Depois, toque no sapo do palco. Funcionou? Toque em Verificar projeto.
+
+[long pause]
+
+[pleased, lively voice] A sua história já vai do começo ao fim!
+
+[confident, clear, unhurried voice] Chamar, ir, encontrar, comemorar: quatro pedaços.
+
+[curious] Qual pedaço você quer mudar?
+
+[interested, animated voice] O final pode ter uma carinha, outro som ou outro lugar. Se quiser um desafio extra, faça o robô comemorar também.
+
+[upbeat, encouraging voice] Agora é a sua vez! Escolha um pedaço da história para mudar. Aperte Rodar e veja do começo ao fim. Quando gostar do resultado, toque em Enviar meu projeto. Depois, toque em Enviar.
+
+[pleased, lively voice] Esta história quem contou foi você!
+
+[long pause]
+
+[upbeat, welcoming voice] Oi! Eu sou a Helena. O Zappy já está voando. Voar é comigo mesmo!
+
+[engaging, energetic, conversational voice] Você vai montar um foguete que voa numa mesa 3D e pousa numa estrela.
+
+[upbeat, encouraging voice] Vamos começar?
+
+[interested, animated voice] O avião da Debinha precisa chegar até a bandeirinha.
+
+[curious] A caixa está no meio. Por onde o avião passa?
+
+[pleased, lively voice] Por cima! Sobe, passa e desce.
+
+[interested, animated voice] Na mesa 3D, o foguete também sobe e desce.
+
+[upbeat, encouraging voice] Toque em Rodar. Siga o foguete com o dedo e veja por onde ele passa.
+
+[long pause]
+
+[pleased, lively voice] Esta é a nossa mesa 3D.
+
+[confident, clear, unhurried voice] Eu escolho o foguete. Abro Cena Viva. Pego o Começar. E o Andar. Olha quantas setas! Lados, frente, trás, subir e descer. Eu escolho subir e troco o número para dois.
+
+[curious] Se o foguete sobe, a sombra dele fica onde? A sombra continua na mesa. Assim a gente sabe em que casa ele está.
+
+[upbeat, encouraging voice] Agora é a sua vez! Escolha o foguete. Toque em Cena Viva para abrir as gavetas. Na gaveta amarela, toque no Começar. Na azul, toque no Andar. Mude a seta para subir. Mude o número para dois. Aperte Rodar. Funcionou? Toque em Verificar projeto.
+
+[long pause]
+
+[pleased, lively voice] O foguete já está lá no alto.
+
+[confident, clear, unhurried voice] Outro Andar, com a seta para o lado da estrela.
+
+[curious] Quantas casas ele precisa andar para ficar em cima da estrela?
+
+[reassuring, encouraging voice] Conte as casas pela sombra, lá na mesa. Quando a sombra fica embaixo dele e em cima da estrela, está no lugar.
+
+[upbeat, encouraging voice] Agora é a sua vez! Na gaveta azul, toque no Andar. Conte as casas até a estrela. Mude o número do bloco. Aperte Rodar. Funcionou? Toque em Verificar projeto.
+
+[long pause]
+
+[pleased, lively voice] O foguete está bem em cima da estrela.
+
+[curious] Ele subiu dois. Quantos precisa descer para encostar nela?
+
+[confident, clear, unhurried voice] Pego mais um Andar. A seta agora é a de descer, e o número é o mesmo da subida.
+
+[pleased, lively voice] Pousou!
+
+[upbeat, encouraging voice] Agora é a sua vez! Na gaveta azul, toque no Andar. Mude a seta para descer. Mude o número para dois. Aperte Rodar. Funcionou? Toque em Verificar projeto.
+
+[long pause]
+
+[upbeat, welcoming voice] Oi!
+
+[pleased, lively voice] O nosso foguete já pousa. E a gente ganha o quê?
+
+[confident, clear, unhurried voice] Uma estrela no placar. E o jogo termina! Eu escolho o foguete. Abro as gavetas. O Encostar espera o foguete tocar na estrela. Embaixo, o Ganhar estrela. Um Som de festa. E o Fim.
+
+[curious] Quando a estrela vai para o placar: na subida ou no pouso?
+
+[pleased, lively voice] No pouso, quando os dois se encostam!
+
+[upbeat, encouraging voice] Agora é a sua vez! Escolha o foguete. Toque em Cena Viva para abrir as gavetas. Na gaveta amarela, toque no Encostar. Na verde, toque no Ganhar estrela. Na rosa, toque no Som. Volte à verde e toque no Fim. Aperte Rodar. Funcionou? Toque em Verificar projeto.
+
+[long pause]
+
+[pleased, lively voice] Missão completa!
+
+[interested, animated voice] Eu toco em Começo, para o jogo parar. Agora a estrela vai mudar de lugar. O foguete pousa no lugar errado.
+
+[curious] Que seta falta para chegar até ela?
+
+[confident, clear, unhurried voice] A da frente! Eu ponho o Andar antes de descer.
+
+[interested, animated voice] Se quiser um desafio extra, toque sinos antes da subida, como uma contagem.
+
+[upbeat, encouraging voice] Agora é a sua vez! Toque em Começo, o botão azul. Leve a estrela para outra casa. Aperte Rodar e veja o que falta. Mude uma coisa por vez, até o pouso dar certo. Quando gostar do resultado, toque em Enviar meu projeto. Depois, toque em Enviar.
+
+[pleased, lively voice] Este voo quem pilotou foi você!
+
+[long pause]
+
+[upbeat, welcoming voice] Oi! Eu sou a Helena. E o Zappy não ia perder este dia. Quero ver o seu personagem!
+
+[engaging, energetic, conversational voice] Hoje você vai desenhar um personagem e fazer um jogo inteiro com ele.
+
+[upbeat, encouraging voice] Vamos começar?
+
+[interested, animated voice] O Dedé e a Debinha brincam de alcançar uma estrela de papel.
+
+[pleased, lively voice] Toda vez que ele encosta, a estrela foge!
+
+[curious] O Dedé pode brincar para sempre. O que falta para a brincadeira terminar?
+
+[interested, animated voice] Falta combinar um final!
+
+[upbeat, encouraging voice] Toque em Rodar. Depois, toque várias vezes no robô e descubra quando o jogo termina.
+
+[long pause]
+
+[pleased, lively voice] Este é o Pinta, o lugar de desenhar.
+
+[confident, clear, unhurried voice] Aqui ficam as formas prontas. Aqui, o pincel e as cores.
+
+[interested, animated voice] Eu começo com uma bola bem grande. É o corpo! Dois olhos, uma boca, e já tem alguém aqui.
+
+[curious] Quem vai morar no seu jogo?
+
+[reassuring, encouraging voice] Pode ser gente, bicho ou uma invenção só sua.
+
+[confident, clear, unhurried voice] Desenhe grande, no meio da folha, para aparecer bem no jogo.
+
+[upbeat, encouraging voice] Agora é a sua vez! Escolha uma cor e desenhe o seu personagem. Quando gostar, toque em Enviar desenho.
+
+[long pause]
+
+[pleased, lively voice] Olha quem chegou ao palco: o seu desenho!
+
+[interested, animated voice] Aqui eu uso o meu. No seu Estúdio aparece o que você desenhou.
+
+[confident, clear, unhurried voice] Eu escolho o personagem. Abro Cena Viva. Ponho o Ao tocar. E o Andar.
+
+[curious] A cada toque, quantas casas ele anda?
+
+[pleased, lively voice] Uma! E lá vai ele.
+
+[upbeat, encouraging voice] Agora é a sua vez! Escolha o seu personagem. Toque em Cena Viva para abrir as gavetas. Na gaveta amarela, toque no Ao tocar. Na azul, toque no Andar. Aperte Rodar. Depois, toque no seu desenho. Funcionou? Toque em Verificar projeto.
+
+[long pause]
+
+[upbeat, welcoming voice] Oi!
+
+[pleased, lively voice] O seu personagem já anda com um toque.
+
+[interested, animated voice] Agora vem a regra: encostou, ganhou, e a estrela foge.
+
+[confident, clear, unhurried voice] Quem foge é a estrela, então eu escolho ela. Abro as gavetas. Pego o Encostar. E escolho em quem ela encosta: no personagem. Embaixo, o Ganhar estrela. E o Andar, de duas casas.
+
+[curious] Por que duas casas, e não uma?
+
+[pleased, lively voice] Para dar tempo de correr atrás dela!
+
+[upbeat, encouraging voice] Agora é a sua vez! Escolha a estrela. Toque em Cena Viva para abrir as gavetas. Na gaveta amarela, toque no Encostar. Escolha o seu personagem no bloco. Na verde, toque no Ganhar estrela. Na azul, toque no Andar. Mude o número para dois. Aperte Rodar e jogue. Funcionou? Toque em Verificar projeto.
+
+[long pause]
+
+[pleased, lively voice] Já tem personagem e já tem regra. Falta a festa do final!
+
+[confident, clear, unhurried voice] Eu escolho o personagem. O Juntar espera o placar chegar a um número. Eu escolho três. Uma Carinha feliz. Um Som. E o Fim, sempre por último.
+
+[curious] Se o Fim ficasse em cima do Som, a gente ouviria a festa?
+
+[thoughtful] Não! O jogo terminaria antes do som.
+
+[pleased, lively voice] Uma, duas, três estrelas! Fim de jogo!
+
+[upbeat, encouraging voice] Agora é a sua vez! Escolha o seu personagem. Na gaveta amarela, toque no Juntar. Mude o número para três. Na roxa, toque na Carinha. Na rosa, toque no Som. Na verde, toque no Fim. Aperte Rodar e jogue até o final. Funcionou? Toque em Verificar projeto.
+
+[long pause]
+
+[pleased, lively voice] O jogo está completo!
+
+[interested, animated voice] Quem faz jogos sempre volta para melhorar alguma coisa.
+
+[confident, clear, unhurried voice] Eu troco só o cenário e aperto Rodar.
+
+[curious] O jogo ainda funciona?
+
+[pleased, lively voice] Funciona! Então essa mudança fica.
+
+[interested, animated voice] Se quiser um desafio extra, faça a estrela mudar de tamanho quando foge.
+
+[upbeat, encouraging voice] Agora é a sua vez! Escolha uma coisa para melhorar. Mude só ela. Aperte Rodar e jogue até o final para testar. Quando gostar do resultado, toque em Enviar meu projeto. Depois, toque em Enviar.
+
+[pleased, lively voice] Você desenhou, programou e testou. Este jogo é todo seu!

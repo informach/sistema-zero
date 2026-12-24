@@ -14,13 +14,19 @@
  *   tempo do dia (sem limite).
  * - App Kids: o build de produção (`next build`, standalone) do `packages/community-kids`.
  * - Porta única: o app Kids e o socket da sala na MESMA origem. A política do app (`connect-src
- *   'self' https:`) só deixa o socket ir à borda por `wss:` (o `https:` cobre o `wss:`), e o ensaio
- *   é http em loopback; em vez de desligar a política no navegador, a porta repassa as páginas ao
- *   app e o socket à borda (o túnel só abre o lado do navegador depois que a borda aceitou).
+ *   'self' https:`) só deixa o socket ir à borda por `wss:` (o `https:` cobre o `wss:`); em vez de
+ *   desligar a política no navegador, a porta repassa as páginas ao app e o socket à borda (o túnel
+ *   só abre o lado do navegador depois que a borda aceitou).
+ * - HTTPS, como em produção: a porta única serve o app com um certificado do próprio ensaio
+ *   (`openssl`, só para 127.0.0.1, sorteado a cada ensaio; o navegador do teste o aceita com
+ *   `ignoreHTTPSErrors`). Em HTTP, o WebKit não guarda os cookies `Secure`/`__Host-` do app (o
+ *   aparelho da criança) e sobe para HTTPS os pedidos da página (`upgrade-insecure-requests`).
  */
 
 import { randomBytes, randomUUID } from 'node:crypto'
-import { resolve } from 'node:path'
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join, resolve } from 'node:path'
 import { HOSTING_DECISIONS_PATH } from '@sistemazero/core/multiplayer/hosting-decision'
 import { PLAY_PEOPLE_PATH } from '@sistemazero/core/multiplayer/invitation'
 import postgres from 'postgres'
@@ -262,6 +268,51 @@ export async function startPlayMembers(
   }
 }
 
+/**
+ * O certificado do ensaio, só para 127.0.0.1. Com o certificado de teste do executor Python
+ * (`MP_ONLINE_STACK_PYTHON_TLS_*`, o ensaio Python do app Kids), o app usa o mesmo: o Chromium
+ * confia só nele, pela chave pública. Sem ele, um certificado de um dia, sorteado a cada ensaio.
+ */
+function loopbackCertificate(): { cert: string; key: string } {
+  const cert = process.env.MP_ONLINE_STACK_PYTHON_TLS_CERT
+  const key = process.env.MP_ONLINE_STACK_PYTHON_TLS_KEY
+  if (cert && key) return { cert: readFileSync(cert, 'utf8'), key: readFileSync(key, 'utf8') }
+  const dir = mkdtempSync(join(tmpdir(), 'sz-ensaio-tls-'))
+  try {
+    const made = Bun.spawnSync(
+      [
+        'openssl',
+        'req',
+        '-x509',
+        '-newkey',
+        'ec',
+        '-pkeyopt',
+        'ec_paramgen_curve:prime256v1',
+        '-nodes',
+        '-days',
+        '1',
+        '-subj',
+        '/CN=127.0.0.1',
+        '-addext',
+        'subjectAltName=IP:127.0.0.1',
+        '-keyout',
+        join(dir, 'key.pem'),
+        '-out',
+        join(dir, 'cert.pem'),
+      ],
+      { stdout: 'pipe', stderr: 'pipe' },
+    )
+    if (made.exitCode !== 0)
+      throw new Error(`O certificado do ensaio não saiu: ${made.stderr.toString()}`)
+    return {
+      cert: readFileSync(join(dir, 'cert.pem'), 'utf8'),
+      key: readFileSync(join(dir, 'key.pem'), 'utf8'),
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+}
+
 export interface KidsApp {
   /** A origem do app Kids no navegador (a porta única). */
   readonly origin: string
@@ -313,7 +364,7 @@ export async function startKidsApp(input: {
    */
   readonly storage?: S3Storage
 }): Promise<KidsApp> {
-  const origin = `http://127.0.0.1:${input.publicPort}`
+  const origin = `https://127.0.0.1:${input.publicPort}`
   const port = await availablePort()
   const app = Bun.spawn(['node', 'scripts/serve-e2e.mjs'], {
     cwd: KIDS_DIR,
@@ -360,6 +411,7 @@ export async function startKidsApp(input: {
   const door = Bun.serve<Tunnel, never>({
     port: input.publicPort,
     hostname: '127.0.0.1',
+    tls: loopbackCertificate(),
     idleTimeout: 120,
     async fetch(request, server) {
       const url = new URL(request.url)
@@ -396,7 +448,7 @@ export async function startKidsApp(input: {
       }
       const headers = new Headers(request.headers)
       headers.set('x-forwarded-host', url.host)
-      headers.set('x-forwarded-proto', 'http')
+      headers.set('x-forwarded-proto', 'https')
       // O corpo volta sem compressão: o `fetch` daqui descomprime e o navegador não pode de novo.
       headers.set('accept-encoding', 'identity')
       const upstream = await fetch(`${inner}${url.pathname}${url.search}`, {

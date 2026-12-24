@@ -19,4 +19,12 @@ Os cursos, na ordem da trilha:
 - [vozes/](vozes/): as falas para o ElevenLabs.
 - [trilha.json](trilha.json): a ordem dos cursos no Admin.
 
+## Capas
+
+Abra a [galeria das 43 capas](capas/index.html) no navegador. Cada pasta em `capas/` tem o nome do curso no Admin. A imagem do curso é `capa-do-curso.jpg` (1920 × 1152, sem texto). Cada vídeo usa `aula-NN-parte-NN.png` (1920 × 1080, só o título). Os arquivos editáveis ficam em `svg/`.
+
+Para associar as imagens aos vídeos finais, confira o curso, a aula e o título da parte no manifesto. A numeração das partes recomeça em cada aula. Por exemplo, “O som da estrela” é a quarta parte do roteiro do curso e usa [aula-02-parte-01.png](capas/o-caminho-da-estrela/aula-02-parte-01.png).
+
+Para ajustar uma cena, edite [o gerador das capas](../../../../scripts/cursos/estudio/capas-jogos-faisca.ts). Na raiz do repositório, execute `node scripts/cursos/estudio/capas-jogos-faisca.ts` para conferir os títulos contra os roteiros e manifestos e gerar as imagens e a galeria. Para redesenhar apenas um curso, acrescente o identificador dele ao comando, por exemplo `oi-gato`. A geração é local e sobrescreve os SVGs exportados.
+
 [Voltar para a Faísca](../README.md)

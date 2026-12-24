@@ -212,6 +212,7 @@ for (const mode of ['network', 'abort', 'circuit'] as const)
             getTargets: () => [{ id: canary, baseUrl: 'http://upstream.test', weight: 1 }],
             getLoadBalancer: () => new RoundRobinLoadBalancer(),
             via: 'test',
+            maxBodyBytes: 10240,
           }),
         ],
         [createFinalizeStage(rate, undefined, true)],

@@ -1,0 +1,14 @@
+{
+  "2d": [
+    "sz_cv_andar",
+    "sz_cv_cara",
+    "sz_cv_luz",
+    "sz_cv_pular",
+    "sz_cv_repetir_ate",
+    "sz_cv_se",
+    "sz_cv_som",
+    "sz_frame_cv_acender",
+    "sz_frame_cv_comecar",
+    "sz_frame_cv_tocar"
+  ]
+}

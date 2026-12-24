@@ -1,12 +1,12 @@
 import { defineConfig, devices } from '@playwright/test'
 
 /**
- * A sala online do Jogo 2D no editor de verdade, no Chromium e no Firefox (job
- * `multiplayer-online-browser` do CI; o WebKit roda no macOS, sem Docker para a sala): duas
- * janelas do editor, cada uma como uma pessoa da equipe, abrem e jogam a mesma sala pela borda e
- * pelo serviço de salas de verdade. Dois servidores: o editor (build de produção, como a suíte do
- * Estúdio) e a sala online do ensaio (`multiplayer/tests/e2e/online-stack.ts`, com Postgres e Redis
- * descartáveis em Docker e o kernel certificado em `.cache/multiplayer-sim`).
+ * A sala online dos motores JavaScript no editor de verdade, no Chromium, no Firefox e no WebKit
+ * (job `multiplayer-online-browser` do CI, no runner Linux: a sala precisa do Docker, que o runner
+ * macOS não tem): duas janelas do editor, cada uma como uma pessoa da equipe, abrem e jogam a mesma
+ * sala pela borda e pelo serviço de salas de verdade. Dois servidores: o editor (build de produção,
+ * como a suíte do Estúdio) e a sala online do ensaio (`multiplayer/tests/e2e/online-stack.ts`, com
+ * Postgres e Redis descartáveis em Docker e o kernel certificado em `.cache/multiplayer-sim`).
  */
 const editorPort = Number(process.env.E2E_PORT ?? 5196)
 const stackPort = Number(process.env.MP_ONLINE_STACK_PORT ?? 5410)
@@ -36,13 +36,29 @@ export default defineConfig({
         ...devices['Desktop Firefox'],
         viewport: { width: 1440, height: 1000 },
         // As mesmas preferências da suíte do Estúdio: isolar todo site, como o Firefox de mesa, e
-        // o WebGL por software do runner sem placa de vídeo (`playwright.config.ts`).
+        // o WebGL por software do runner sem placa de vídeo (`playwright.config.ts`). O WebGL do
+        // Firefox sem janela não abre no CI: com `PLAYWRIGHT_WEBGL_WINDOW=1`, ele abre com janela
+        // (xvfb), como no job `studio-e2e-firefox-webgl`.
+        headless: process.env.PLAYWRIGHT_WEBGL_WINDOW !== '1',
         launchOptions: {
           firefoxUserPrefs: {
             'fission.webContentIsolationStrategy': 1,
             'webgl.force-enabled': true,
           },
         },
+      },
+    },
+    {
+      // O motor do iPad e do Safari. No runner Linux sem placa de vídeo, o WebKit sem janela desenha
+      // o WebGL com pausas de até 4,8 s (p90 3,1 s) e a ponte com a tela do jogo passava do prazo de
+      // 10 s; com janela, no xvfb com o GL do Mesa (como o Firefox do laboratório 3D), as pausas
+      // ficam abaixo de 1,7 s (docs/qa/multiplayer/WEBKIT-ONLINE-20261223.md). O CI liga a janela
+      // com `PLAYWRIGHT_WEBGL_WINDOW=1` sob o `xvfb-run`.
+      name: 'webkit',
+      use: {
+        ...devices['Desktop Safari'],
+        viewport: { width: 1440, height: 1000 },
+        headless: process.env.PLAYWRIGHT_WEBGL_WINDOW !== '1',
       },
     },
   ],

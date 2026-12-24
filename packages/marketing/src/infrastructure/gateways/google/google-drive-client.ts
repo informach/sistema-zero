@@ -214,6 +214,11 @@ export class GoogleDriveClient implements DriveClient {
           body: input.body as unknown as RequestInit['body'],
           // fetch com stream de request exige half-duplex.
           duplex: 'half',
+          // Conexão só deste PUT: no Bun 1.3.11, se o Drive responde antes do fim do vídeo (403 de
+          // quota, sessão expirada), o fetch devolve a conexão ao pool sem o resto do corpo e o
+          // pedido seguinte nela vira resto do vídeo (docs/qa/borda-corpo-conexao-20261223.md).
+          // Um handshake a mais num upload de até 2 GB não pesa.
+          keepalive: false,
         } as RequestInit,
         UPLOAD_TIMEOUT_MS,
       )

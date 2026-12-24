@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 160 160" stroke-linejoin="round" stroke-linecap="round">
+  <title>Caminho até a estrela</title>
+  <defs>
+    <linearGradient id="bg" x2="0" y2="1">
+      <stop stop-color="#c1ffdf"/>
+      <stop offset="1" stop-color="#32ddbc"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="160" height="160" rx="0" fill="url(#bg)"/>
+  <g opacity=".17">
+    <path d="M0 41Q47 23 68 53T160 48V0H0Z" fill="#fff"/>
+    <path d="M0 137Q37 104 82 120T160 99V160H0Z" fill="#fff"/>
+  </g>
+  <g transform="translate(24 96)">
+    <path d="M0 -10Q1 -1 10 0Q1 1 0 10Q-1 1 -10 0Q-1 -1 0 -10" fill="#fff"/>
+  </g>
+  <circle cx="131" cy="69" r="2.5" fill="#fff"/>
+  <g id="arte">
+    <path d="M15 161C13 93 133 117 111 94C97 78 35 103 54 56L75 52C52 81 133 56 143 93C156 136 55 125 68 167" fill="#fff9d8" stroke="#20234e" stroke-width="4.5"/>
+    <path d="M42 145L53 136M75 125L91 121M111 115L121 110M126 92L121 89" fill="none" stroke="#f3a049" stroke-width="6"/>
+    <g transform="translate(60 54) rotate(-10) scale(0.91)">
+      <path d="M-6 -38Q0 -50 6 -38L16 -20L37 -17Q50 -15 41 -5L26 10L29 32Q30 44 19 39L0 29L-19 39Q-30 44 -29 32L-26 10L-41 -5Q-50 -15 -37 -17L-16 -20Z" fill="#ffce36" stroke="#20234e" stroke-width="5.4945054945054945"/>
+      <path d="M-26 10L-19 14L-21 30L1 20L21 30L26 10L29 32Q30 44 19 39L0 29L-19 39Q-30 44 -29 32Z" fill="#ff9925"/>
+      <path d="M-6 -38Q0 -50 6 -38L16 -20L37 -17Q50 -15 41 -5L26 10L29 32Q30 44 19 39L0 29L-19 39Q-30 44 -29 32L-26 10L-41 -5Q-50 -15 -37 -17L-16 -20Z" fill="none" stroke="#20234e" stroke-width="5.4945054945054945"/>
+      <path d="M-28 -10L-14 -12L-5 -26" fill="none" stroke="#fffab5" stroke-width="6"/>
+      <g transform="translate(0 0)">
+        <ellipse cx="-13" cy="0" rx="4.1" ry="5.7" fill="#20234e"/>
+        <circle cx="-14" cy="-2" r="1.55" fill="#fff"/>
+        <ellipse cx="13" cy="0" rx="4.1" ry="5.7" fill="#20234e"/>
+        <circle cx="12" cy="-2" r="1.55" fill="#fff"/>
+      </g>
+      <g transform="translate(0 9)">
+        <path d="M-6 0Q0 7 6 0" fill="none" stroke="#20234e" stroke-width="3.5"/>
+      </g>
+      <ellipse cx="-21" cy="9" rx="4" ry="3" fill="#ff8463"/>
+      <ellipse cx="21" cy="9" rx="4" ry="3" fill="#ff8463"/>
+    </g>
+    <path d="M104 36L111 26M111 52L126 48" fill="none" stroke="#fff" stroke-width="5"/>
+  </g>
+</svg>

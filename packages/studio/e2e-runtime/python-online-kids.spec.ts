@@ -108,6 +108,18 @@ interface Person {
   readonly errors: string[]
 }
 
+/**
+ * A janela de quem entra pelo app Kids (HTTPS com o certificado de teste do ensaio). O Chromium
+ * confia só nesse certificado, pela chave pública (`playwright.python-online-kids.config.ts`); o
+ * WebKit não tem essa confiança e aceita o certificado de teste nesta janela.
+ */
+const kidsWindow = async (browser: Browser) =>
+  (
+    await browser.newContext(
+      browser.browserType().name() === 'webkit' ? { ignoreHTTPSErrors: true } : {},
+    )
+  ).newPage()
+
 /** A bancada do laboratório como a pessoa da equipe (uma conta do Auth no ensaio). */
 async function openBench(browser: Browser, person: string, engine: Engine): Promise<Person> {
   const page = await (await browser.newContext()).newPage()
@@ -177,7 +189,7 @@ async function childJoins(browser: Browser, host: Person, code: string) {
   const child = await ensaio<{ origin: string; nickname: string; code: string }>(
     '/ensaio/kids/crianca',
   )
-  const page = await (await browser.newContext()).newPage()
+  const page = await kidsWindow(browser)
   const errors = watch(page, 'criança')
   await page.goto(`${child.origin}/sala#${code}`)
   const invited = page.getByRole('heading', { name: 'Você recebeu um convite para jogar' })
@@ -209,7 +221,7 @@ async function guestJoins(browser: Browser, host: Person, code: string) {
   const guest = await ensaio<{ origin: string; nickname: string; code: string }>(
     '/ensaio/kids/convidado',
   )
-  const page = await (await browser.newContext()).newPage()
+  const page = await kidsWindow(browser)
   const errors = watch(page, 'convidado')
   await page.goto(`${guest.origin}/convidado#${guest.code}`)
   await page.getByRole('button', { name: 'Entrar', exact: true }).click()

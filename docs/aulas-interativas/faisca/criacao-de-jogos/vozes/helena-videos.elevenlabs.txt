@@ -538,9 +538,13 @@
 
 [pleased, lively voice] Ficou perto! Eu mudei a bola de lugar, e o ursinho nem saiu dali.
 
+[upbeat, encouraging voice] Agora, mostra com os braços comigo: bem perto... e bem longe!
+
 [engaging, energetic, conversational voice] Hoje o seu jogo também vai ficar em cima de uma mesa. É o mesmo gato, a mesma estrela e os mesmos blocos.
 
-[upbeat, encouraging voice] Toque na bandeira verde e, depois, toque no gato. Descubra se ele fica perto ou longe da estrela.
+[interested, animated voice] Olha o gato: ele está longe da estrela.
+
+[upbeat, encouraging voice] Toque na bandeira verde e, depois, toque no gato. Agora é a sua vez de brincar!
 
 [long pause]
 
@@ -592,6 +596,8 @@
 
 [engaging, energetic, conversational voice] Vamos testar! Primeiro, a bandeira verde. O gato anda e ganha a estrela. Agora, eu toco nele. Pulou! Toco de novo. Pulou outra vez!
 
+[upbeat, encouraging voice] Agora, pula comigo, igual ao gato!
+
 [upbeat, encouraging voice] Agora é a sua vez! Na gaveta amarela, pegue a mãozinha. Na azul, pegue o Pular. Toque na bandeira verde. Depois, toque no gato. Ele pulou? Toque em Verificar projeto.
 
 [long pause]
@@ -604,7 +610,7 @@
 
 [pleased, lively voice] Bandeira verde. E agora, um toque no gato. Pulou e sorriu!
 
-[interested, animated voice] Você também pode trocar o som ou fazer o gato pular de novo.
+[curious] E se eu quiser outro som? [short pause] Boa ideia, Zappy! É só tocar na palma e escolher outro. Ou pôr mais um Pular!
 
 [curious] Conta para quem está perto de você: o que você quer mudar no seu jogo?
 

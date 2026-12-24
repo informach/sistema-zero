@@ -1,0 +1,1329 @@
+{
+  "version": 5,
+  "courseSlug": "guarda-estrelas",
+  "lessonSlug": "aula-2",
+  "title": "O começo e a meta",
+  "blocks": [
+    {
+      "key": "video-parte-4",
+      "plannedVideo": "Título: O placar do começo\n\nOi! O nosso placar já sobe e desce. Toda partida começa do zero. Mas isso também é uma regra, e regra a gente escolhe! Eu escolho o gato: ele vai cuidar do placar. Abro as gavetas. Pego o Começar. Na gaveta verde, pego o Começar com. Ele diz com quantas estrelas o jogo abre. Rodar! O placar já abriu com uma. Com uma estrela de presente, o jogo fica mais fácil ou mais difícil? Mais fácil: falta menos para encher! Agora é a sua vez! Escolha o gato. Toque em Cena Viva para abrir as gavetas. Na gaveta amarela, toque no Começar. Na gaveta verde, ponha o Começar com. Mude para uma estrela. Aperte Rodar e olhe o placar. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a04-p04). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/guarda-estrelas.storyboard.md."
+    },
+    {
+      "key": "ponte-parte-4",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Toque em Cena Viva para abrir as gavetas. Escolha o gato. Ponha o Começar e, em Cena, o Começar com. Troque para uma estrela. Aperte Rodar e olhe o placar. Funcionou? Toque em Verificar projeto."
+      }
+    },
+    {
+      "key": "ponte-previsao",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "O placar começa com uma estrela. Conte o que o toque faz e escolha um placar."
+      }
+    },
+    {
+      "key": "previsao",
+      "content": {
+        "kind": "quiz",
+        "passingScore": 100,
+        "questions": [
+          {
+            "id": "previsao-placar",
+            "predictionScene": "cena-viva",
+            "predictionStage": {
+              "cenario": "praia",
+              "elenco": [
+                {
+                  "quem": "gato",
+                  "coluna": 1,
+                  "linha": 2
+                },
+                {
+                  "quem": "estrela",
+                  "coluna": 3,
+                  "linha": 1
+                }
+              ],
+              "estrelas": 1
+            },
+            "prompt": "Você toca na estrela uma vez. Como fica o placar?\n\n![O programa do gato: Começar com uma estrela. O programa da estrela: Ao tocar, mais uma estrela. Você toca na estrela uma vez.](/api/lesson-visuals/previsao-cena-viva-placar-programa-v1.svg)",
+            "choices": [
+              {
+                "id": "1-estrelas",
+                "label": "![Uma estrela](/api/lesson-visuals/previsao-cena-viva-placar-1-estrelas-v1.svg)"
+              },
+              {
+                "id": "2-estrelas",
+                "label": "![Duas estrelas](/api/lesson-visuals/previsao-cena-viva-placar-2-estrelas-v1.svg)"
+              },
+              {
+                "id": "3-estrelas",
+                "label": "![Três estrelas](/api/lesson-visuals/previsao-cena-viva-placar-3-estrelas-v1.svg)"
+              }
+            ],
+            "correctChoiceIds": ["2-estrelas"],
+            "explanation": "O jogo começou com uma estrela. O toque deu mais uma. Uma mais uma são duas."
+          }
+        ]
+      }
+    },
+    {
+      "key": "video-parte-5",
+      "plannedVideo": "Título: Três e acabou\n\nO placar já tem um começo. Falta o final! Com o gato escolhido, eu volto à gaveta amarela. Este é o Juntar: ele espera o placar chegar a um número. A nossa meta é três. Embaixo, um Som para a festa. E o Fim, que termina o jogo. O jogo começa com uma. Quantas estrelas faltam para acabar? Duas! Uma… duas… acabou! Agora é a sua vez! Na gaveta amarela, toque no Juntar. Mude o número para três. Na gaveta rosa, toque no Som. Na verde, toque no Fim. Aperte Rodar e encha o placar. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a04-p05). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/guarda-estrelas.storyboard.md."
+    },
+    {
+      "key": "ponte-parte-5",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Com o gato escolhido, ponha o Juntar e troque para três. Embaixo dele, o Som e o Fim. Aperte Rodar e encha o placar. Funcionou? Toque em Verificar projeto."
+      }
+    },
+    {
+      "key": "video-parte-6",
+      "plannedVideo": "Título: As suas regras\n\nO jogo tem começo, regras e fim! E se o pássaro tirar duas de uma vez? O placar voltou ao zero. Ficou mais difícil! O jogo é seu: você decide se fica fácil ou difícil. Se quiser um desafio extra, faça o gato devolver o placar do começo. Agora é a sua vez! Mude um número do placar. Aperte Rodar e jogue de novo. Quando gostar do resultado, toque em Enviar meu projeto. Depois, toque em Enviar. Estas regras quem inventou foi você!\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a04-p06). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/guarda-estrelas.storyboard.md."
+    },
+    {
+      "key": "ponte-parte-6",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Mude um número do placar e jogue de novo. Ficou mais fácil ou mais difícil? Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar."
+      }
+    },
+    {
+      "key": "projeto",
+      "content": {
+        "kind": "studio",
+        "purpose": "submission",
+        "chain": "guarda-estrelas-2d",
+        "level": "iniciante-2d",
+        "allowedModes": ["blocks"],
+        "allowLevelReveal": false,
+        "allowBlocks": [
+          "sz_cv_acrescentar_estrelas",
+          "sz_cv_fim",
+          "sz_cv_iniciar_estrelas",
+          "sz_cv_reiniciar_estrelas",
+          "sz_cv_retirar_estrelas",
+          "sz_cv_som",
+          "sz_frame_cv_comecar",
+          "sz_frame_cv_juntar",
+          "sz_frame_cv_tocar"
+        ],
+        "initialProject": {
+          "formatVersion": 2,
+          "projectTools": [
+            "sz_cv_acrescentar_estrelas",
+            "sz_cv_retirar_estrelas",
+            "sz_frame_cv_tocar"
+          ],
+          "id": "guarda-estrelas-etapa-2",
+          "name": "Guarda-estrelas",
+          "createdAt": 1796644800000,
+          "updatedAt": 1796644800000,
+          "mode": "blocks",
+          "files": {
+            "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Guarda-estrelas</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+            "style.css": "",
+            "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:praia\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 1, linha: 2 },\n      { quem: \"pronta:estrela\", coluna: 3, linha: 1 },\n      { quem: \"pronta:passaro\", coluna: 5, linha: 1 },\n    ],\n    roteiros: [\n      {\n        quando: \"tocar\",\n        quem: \"pronta:estrela\",\n        com: [],\n        fazer: function (eu) {\n          eu.acrescentarEstrelas(1);\n        },\n      },\n      {\n        quando: \"tocar\",\n        quem: \"pronta:passaro\",\n        com: [],\n        fazer: function (eu) {\n          eu.retirarEstrelas(1);\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+          },
+          "extraFiles": [],
+          "assets": [],
+          "ir": {
+            "version": 2,
+            "html": [],
+            "css": [],
+            "behavior": {
+              "start": [
+                {
+                  "type": "cv:scene",
+                  "stage": {
+                    "palco": "2d",
+                    "inicio": "pronta:praia",
+                    "elenco": [
+                      {
+                        "quem": "pronta:gato",
+                        "coluna": 1,
+                        "linha": 2
+                      },
+                      {
+                        "quem": "pronta:estrela",
+                        "coluna": 3,
+                        "linha": 1
+                      },
+                      {
+                        "quem": "pronta:passaro",
+                        "coluna": 5,
+                        "linha": 1
+                      }
+                    ]
+                  },
+                  "scripts": [
+                    {
+                      "quando": "tocar",
+                      "quem": "pronta:estrela",
+                      "com": [],
+                      "body": [
+                        {
+                          "type": "cv:command",
+                          "method": "acrescentarEstrelas",
+                          "args": ["1"]
+                        }
+                      ]
+                    },
+                    {
+                      "quando": "tocar",
+                      "quem": "pronta:passaro",
+                      "com": [],
+                      "body": [
+                        {
+                          "type": "cv:command",
+                          "method": "retirarEstrelas",
+                          "args": ["1"]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "events": [],
+              "loops": []
+            },
+            "extensions": [
+              {
+                "extensionId": "cena-viva"
+              }
+            ]
+          },
+          "blocksState": {
+            "szCenaViva": {
+              "palco": "2d",
+              "inicio": "pronta:praia",
+              "casas": [
+                {
+                  "quem": "pronta:gato",
+                  "coluna": 1,
+                  "linha": 2
+                },
+                {
+                  "quem": "pronta:estrela",
+                  "coluna": 3,
+                  "linha": 1
+                },
+                {
+                  "quem": "pronta:passaro",
+                  "coluna": 5,
+                  "linha": 1
+                }
+              ]
+            },
+            "blocks": {
+              "languageVersion": 0,
+              "blocks": [
+                {
+                  "type": "sz_frame_cv_tocar",
+                  "fields": {
+                    "QUEM": "pronta:estrela"
+                  },
+                  "next": {
+                    "block": {
+                      "type": "sz_cv_acrescentar_estrelas",
+                      "fields": {
+                        "N": "1"
+                      }
+                    }
+                  },
+                  "x": 32,
+                  "y": 32
+                },
+                {
+                  "type": "sz_frame_cv_tocar",
+                  "fields": {
+                    "QUEM": "pronta:passaro"
+                  },
+                  "next": {
+                    "block": {
+                      "type": "sz_cv_retirar_estrelas",
+                      "fields": {
+                        "N": "1"
+                      }
+                    }
+                  },
+                  "x": 32,
+                  "y": 268
+                }
+              ]
+            },
+            "szBehaviorAreasVersion": 7
+          },
+          "installedExtensions": [
+            {
+              "id": "cena-viva",
+              "version": "0.2.0",
+              "installedAt": 1796644800000
+            }
+          ]
+        },
+        "projectExamples": {
+          "version": 1,
+          "examples": {
+            "ceb00004-0000-4000-8000-000000000013": {
+              "formatVersion": 2,
+              "projectTools": [
+                "sz_cv_acrescentar_estrelas",
+                "sz_cv_retirar_estrelas",
+                "sz_frame_cv_tocar"
+              ],
+              "id": "guarda-estrelas-etapa-2",
+              "name": "Guarda-estrelas",
+              "createdAt": 1796644800000,
+              "updatedAt": 1796644800000,
+              "mode": "blocks",
+              "files": {
+                "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Guarda-estrelas</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+                "style.css": "",
+                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:praia\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 1, linha: 2 },\n      { quem: \"pronta:estrela\", coluna: 3, linha: 1 },\n      { quem: \"pronta:passaro\", coluna: 5, linha: 1 },\n    ],\n    roteiros: [\n      {\n        quando: \"tocar\",\n        quem: \"pronta:estrela\",\n        com: [],\n        fazer: function (eu) {\n          eu.acrescentarEstrelas(1);\n        },\n      },\n      {\n        quando: \"tocar\",\n        quem: \"pronta:passaro\",\n        com: [],\n        fazer: function (eu) {\n          eu.retirarEstrelas(1);\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+              },
+              "extraFiles": [],
+              "assets": [],
+              "ir": {
+                "version": 2,
+                "html": [],
+                "css": [],
+                "behavior": {
+                  "start": [
+                    {
+                      "type": "cv:scene",
+                      "stage": {
+                        "palco": "2d",
+                        "inicio": "pronta:praia",
+                        "elenco": [
+                          {
+                            "quem": "pronta:gato",
+                            "coluna": 1,
+                            "linha": 2
+                          },
+                          {
+                            "quem": "pronta:estrela",
+                            "coluna": 3,
+                            "linha": 1
+                          },
+                          {
+                            "quem": "pronta:passaro",
+                            "coluna": 5,
+                            "linha": 1
+                          }
+                        ]
+                      },
+                      "scripts": [
+                        {
+                          "quando": "tocar",
+                          "quem": "pronta:estrela",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "acrescentarEstrelas",
+                              "args": ["1"]
+                            }
+                          ]
+                        },
+                        {
+                          "quando": "tocar",
+                          "quem": "pronta:passaro",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "retirarEstrelas",
+                              "args": ["1"]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "events": [],
+                  "loops": []
+                },
+                "extensions": [
+                  {
+                    "extensionId": "cena-viva"
+                  }
+                ]
+              },
+              "blocksState": {
+                "szCenaViva": {
+                  "palco": "2d",
+                  "inicio": "pronta:praia",
+                  "casas": [
+                    {
+                      "quem": "pronta:gato",
+                      "coluna": 1,
+                      "linha": 2
+                    },
+                    {
+                      "quem": "pronta:estrela",
+                      "coluna": 3,
+                      "linha": 1
+                    },
+                    {
+                      "quem": "pronta:passaro",
+                      "coluna": 5,
+                      "linha": 1
+                    }
+                  ]
+                },
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": [
+                    {
+                      "type": "sz_frame_cv_tocar",
+                      "fields": {
+                        "QUEM": "pronta:estrela"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_acrescentar_estrelas",
+                          "fields": {
+                            "N": "1"
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 32
+                    },
+                    {
+                      "type": "sz_frame_cv_tocar",
+                      "fields": {
+                        "QUEM": "pronta:passaro"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_retirar_estrelas",
+                          "fields": {
+                            "N": "1"
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 268
+                    }
+                  ]
+                },
+                "szBehaviorAreasVersion": 7
+              },
+              "installedExtensions": [
+                {
+                  "id": "cena-viva",
+                  "version": "0.2.0",
+                  "installedAt": 1796644800000
+                }
+              ]
+            },
+            "ceb00004-0000-4000-8000-000000000014": {
+              "formatVersion": 2,
+              "projectTools": [
+                "sz_cv_acrescentar_estrelas",
+                "sz_cv_iniciar_estrelas",
+                "sz_cv_retirar_estrelas",
+                "sz_frame_cv_comecar",
+                "sz_frame_cv_tocar"
+              ],
+              "id": "guarda-estrelas-etapa-3",
+              "name": "Guarda-estrelas",
+              "createdAt": 1796644800000,
+              "updatedAt": 1796644800000,
+              "mode": "blocks",
+              "files": {
+                "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Guarda-estrelas</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+                "style.css": "",
+                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:praia\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 1, linha: 2 },\n      { quem: \"pronta:estrela\", coluna: 3, linha: 1 },\n      { quem: \"pronta:passaro\", coluna: 5, linha: 1 },\n    ],\n    roteiros: [\n      {\n        quando: \"tocar\",\n        quem: \"pronta:estrela\",\n        com: [],\n        fazer: function (eu) {\n          eu.acrescentarEstrelas(1);\n        },\n      },\n      {\n        quando: \"tocar\",\n        quem: \"pronta:passaro\",\n        com: [],\n        fazer: function (eu) {\n          eu.retirarEstrelas(1);\n        },\n      },\n      {\n        quando: \"comecar\",\n        quem: \"pronta:gato\",\n        com: [],\n        fazer: function (eu) {\n          eu.iniciarEstrelas(1);\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+              },
+              "extraFiles": [],
+              "assets": [],
+              "ir": {
+                "version": 2,
+                "html": [],
+                "css": [],
+                "behavior": {
+                  "start": [
+                    {
+                      "type": "cv:scene",
+                      "stage": {
+                        "palco": "2d",
+                        "inicio": "pronta:praia",
+                        "elenco": [
+                          {
+                            "quem": "pronta:gato",
+                            "coluna": 1,
+                            "linha": 2
+                          },
+                          {
+                            "quem": "pronta:estrela",
+                            "coluna": 3,
+                            "linha": 1
+                          },
+                          {
+                            "quem": "pronta:passaro",
+                            "coluna": 5,
+                            "linha": 1
+                          }
+                        ]
+                      },
+                      "scripts": [
+                        {
+                          "quando": "tocar",
+                          "quem": "pronta:estrela",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "acrescentarEstrelas",
+                              "args": ["1"]
+                            }
+                          ]
+                        },
+                        {
+                          "quando": "tocar",
+                          "quem": "pronta:passaro",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "retirarEstrelas",
+                              "args": ["1"]
+                            }
+                          ]
+                        },
+                        {
+                          "quando": "comecar",
+                          "quem": "pronta:gato",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "iniciarEstrelas",
+                              "args": ["1"]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "events": [],
+                  "loops": []
+                },
+                "extensions": [
+                  {
+                    "extensionId": "cena-viva"
+                  }
+                ]
+              },
+              "blocksState": {
+                "szCenaViva": {
+                  "palco": "2d",
+                  "inicio": "pronta:praia",
+                  "casas": [
+                    {
+                      "quem": "pronta:gato",
+                      "coluna": 1,
+                      "linha": 2
+                    },
+                    {
+                      "quem": "pronta:estrela",
+                      "coluna": 3,
+                      "linha": 1
+                    },
+                    {
+                      "quem": "pronta:passaro",
+                      "coluna": 5,
+                      "linha": 1
+                    }
+                  ]
+                },
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": [
+                    {
+                      "type": "sz_frame_cv_tocar",
+                      "fields": {
+                        "QUEM": "pronta:estrela"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_acrescentar_estrelas",
+                          "fields": {
+                            "N": "1"
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 32
+                    },
+                    {
+                      "type": "sz_frame_cv_tocar",
+                      "fields": {
+                        "QUEM": "pronta:passaro"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_retirar_estrelas",
+                          "fields": {
+                            "N": "1"
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 268
+                    },
+                    {
+                      "type": "sz_frame_cv_comecar",
+                      "fields": {
+                        "QUEM": "pronta:gato"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_iniciar_estrelas",
+                          "fields": {
+                            "N": "1"
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 504
+                    }
+                  ]
+                },
+                "szBehaviorAreasVersion": 7
+              },
+              "installedExtensions": [
+                {
+                  "id": "cena-viva",
+                  "version": "0.2.0",
+                  "installedAt": 1796644800000
+                }
+              ]
+            },
+            "ceb00004-0000-4000-8000-000000000015": {
+              "formatVersion": 2,
+              "projectTools": [
+                "sz_cv_acrescentar_estrelas",
+                "sz_cv_fim",
+                "sz_cv_iniciar_estrelas",
+                "sz_cv_retirar_estrelas",
+                "sz_cv_som",
+                "sz_frame_cv_comecar",
+                "sz_frame_cv_juntar",
+                "sz_frame_cv_tocar"
+              ],
+              "id": "guarda-estrelas-etapa-4",
+              "name": "Guarda-estrelas",
+              "createdAt": 1796644800000,
+              "updatedAt": 1796644800000,
+              "mode": "blocks",
+              "files": {
+                "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Guarda-estrelas</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+                "style.css": "",
+                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:praia\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 1, linha: 2 },\n      { quem: \"pronta:estrela\", coluna: 3, linha: 1 },\n      { quem: \"pronta:passaro\", coluna: 5, linha: 1 },\n    ],\n    roteiros: [\n      {\n        quando: \"tocar\",\n        quem: \"pronta:estrela\",\n        com: [],\n        fazer: function (eu) {\n          eu.acrescentarEstrelas(1);\n        },\n      },\n      {\n        quando: \"tocar\",\n        quem: \"pronta:passaro\",\n        com: [],\n        fazer: function (eu) {\n          eu.retirarEstrelas(1);\n        },\n      },\n      {\n        quando: \"comecar\",\n        quem: \"pronta:gato\",\n        com: [],\n        fazer: function (eu) {\n          eu.iniciarEstrelas(1);\n        },\n      },\n      {\n        quando: \"juntar\",\n        quem: \"pronta:gato\",\n        com: [\"3\"],\n        fazer: function (eu) {\n          eu.som(\"palma\");\n          eu.fim();\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+              },
+              "extraFiles": [],
+              "assets": [],
+              "ir": {
+                "version": 2,
+                "html": [],
+                "css": [],
+                "behavior": {
+                  "start": [
+                    {
+                      "type": "cv:scene",
+                      "stage": {
+                        "palco": "2d",
+                        "inicio": "pronta:praia",
+                        "elenco": [
+                          {
+                            "quem": "pronta:gato",
+                            "coluna": 1,
+                            "linha": 2
+                          },
+                          {
+                            "quem": "pronta:estrela",
+                            "coluna": 3,
+                            "linha": 1
+                          },
+                          {
+                            "quem": "pronta:passaro",
+                            "coluna": 5,
+                            "linha": 1
+                          }
+                        ]
+                      },
+                      "scripts": [
+                        {
+                          "quando": "tocar",
+                          "quem": "pronta:estrela",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "acrescentarEstrelas",
+                              "args": ["1"]
+                            }
+                          ]
+                        },
+                        {
+                          "quando": "tocar",
+                          "quem": "pronta:passaro",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "retirarEstrelas",
+                              "args": ["1"]
+                            }
+                          ]
+                        },
+                        {
+                          "quando": "comecar",
+                          "quem": "pronta:gato",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "iniciarEstrelas",
+                              "args": ["1"]
+                            }
+                          ]
+                        },
+                        {
+                          "quando": "juntar",
+                          "quem": "pronta:gato",
+                          "com": ["3"],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "som",
+                              "args": ["palma"]
+                            },
+                            {
+                              "type": "cv:command",
+                              "method": "fim",
+                              "args": []
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "events": [],
+                  "loops": []
+                },
+                "extensions": [
+                  {
+                    "extensionId": "cena-viva"
+                  }
+                ]
+              },
+              "blocksState": {
+                "szCenaViva": {
+                  "palco": "2d",
+                  "inicio": "pronta:praia",
+                  "casas": [
+                    {
+                      "quem": "pronta:gato",
+                      "coluna": 1,
+                      "linha": 2
+                    },
+                    {
+                      "quem": "pronta:estrela",
+                      "coluna": 3,
+                      "linha": 1
+                    },
+                    {
+                      "quem": "pronta:passaro",
+                      "coluna": 5,
+                      "linha": 1
+                    }
+                  ]
+                },
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": [
+                    {
+                      "type": "sz_frame_cv_tocar",
+                      "fields": {
+                        "QUEM": "pronta:estrela"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_acrescentar_estrelas",
+                          "fields": {
+                            "N": "1"
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 32
+                    },
+                    {
+                      "type": "sz_frame_cv_tocar",
+                      "fields": {
+                        "QUEM": "pronta:passaro"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_retirar_estrelas",
+                          "fields": {
+                            "N": "1"
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 268
+                    },
+                    {
+                      "type": "sz_frame_cv_comecar",
+                      "fields": {
+                        "QUEM": "pronta:gato"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_iniciar_estrelas",
+                          "fields": {
+                            "N": "1"
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 504
+                    },
+                    {
+                      "type": "sz_frame_cv_juntar",
+                      "fields": {
+                        "QUEM": "pronta:gato",
+                        "N": "3"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_som",
+                          "fields": {
+                            "SOM": "palma"
+                          },
+                          "next": {
+                            "block": {
+                              "type": "sz_cv_fim",
+                              "fields": {}
+                            }
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 740
+                    }
+                  ]
+                },
+                "szBehaviorAreasVersion": 7
+              },
+              "installedExtensions": [
+                {
+                  "id": "cena-viva",
+                  "version": "0.2.0",
+                  "installedAt": 1796644800000
+                }
+              ]
+            },
+            "ceb00004-0000-4000-8000-000000000016": {
+              "formatVersion": 2,
+              "projectTools": [
+                "sz_cv_acrescentar_estrelas",
+                "sz_cv_fim",
+                "sz_cv_iniciar_estrelas",
+                "sz_cv_reiniciar_estrelas",
+                "sz_cv_retirar_estrelas",
+                "sz_cv_som",
+                "sz_frame_cv_comecar",
+                "sz_frame_cv_juntar",
+                "sz_frame_cv_tocar"
+              ],
+              "id": "guarda-estrelas-etapa-5",
+              "name": "Guarda-estrelas",
+              "createdAt": 1796644800000,
+              "updatedAt": 1796644800000,
+              "mode": "blocks",
+              "files": {
+                "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Guarda-estrelas</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+                "style.css": "",
+                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:praia\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 1, linha: 2 },\n      { quem: \"pronta:estrela\", coluna: 3, linha: 1 },\n      { quem: \"pronta:passaro\", coluna: 5, linha: 1 },\n    ],\n    roteiros: [\n      {\n        quando: \"tocar\",\n        quem: \"pronta:estrela\",\n        com: [],\n        fazer: function (eu) {\n          eu.acrescentarEstrelas(1);\n        },\n      },\n      {\n        quando: \"tocar\",\n        quem: \"pronta:passaro\",\n        com: [],\n        fazer: function (eu) {\n          eu.retirarEstrelas(2);\n        },\n      },\n      {\n        quando: \"comecar\",\n        quem: \"pronta:gato\",\n        com: [],\n        fazer: function (eu) {\n          eu.iniciarEstrelas(1);\n        },\n      },\n      {\n        quando: \"juntar\",\n        quem: \"pronta:gato\",\n        com: [\"3\"],\n        fazer: function (eu) {\n          eu.som(\"palma\");\n          eu.fim();\n        },\n      },\n      {\n        quando: \"tocar\",\n        quem: \"pronta:gato\",\n        com: [],\n        fazer: function (eu) {\n          eu.reiniciarEstrelas();\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+              },
+              "extraFiles": [],
+              "assets": [],
+              "ir": {
+                "version": 2,
+                "html": [],
+                "css": [],
+                "behavior": {
+                  "start": [
+                    {
+                      "type": "cv:scene",
+                      "stage": {
+                        "palco": "2d",
+                        "inicio": "pronta:praia",
+                        "elenco": [
+                          {
+                            "quem": "pronta:gato",
+                            "coluna": 1,
+                            "linha": 2
+                          },
+                          {
+                            "quem": "pronta:estrela",
+                            "coluna": 3,
+                            "linha": 1
+                          },
+                          {
+                            "quem": "pronta:passaro",
+                            "coluna": 5,
+                            "linha": 1
+                          }
+                        ]
+                      },
+                      "scripts": [
+                        {
+                          "quando": "tocar",
+                          "quem": "pronta:estrela",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "acrescentarEstrelas",
+                              "args": ["1"]
+                            }
+                          ]
+                        },
+                        {
+                          "quando": "tocar",
+                          "quem": "pronta:passaro",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "retirarEstrelas",
+                              "args": ["2"]
+                            }
+                          ]
+                        },
+                        {
+                          "quando": "comecar",
+                          "quem": "pronta:gato",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "iniciarEstrelas",
+                              "args": ["1"]
+                            }
+                          ]
+                        },
+                        {
+                          "quando": "juntar",
+                          "quem": "pronta:gato",
+                          "com": ["3"],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "som",
+                              "args": ["palma"]
+                            },
+                            {
+                              "type": "cv:command",
+                              "method": "fim",
+                              "args": []
+                            }
+                          ]
+                        },
+                        {
+                          "quando": "tocar",
+                          "quem": "pronta:gato",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "reiniciarEstrelas",
+                              "args": []
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "events": [],
+                  "loops": []
+                },
+                "extensions": [
+                  {
+                    "extensionId": "cena-viva"
+                  }
+                ]
+              },
+              "blocksState": {
+                "szCenaViva": {
+                  "palco": "2d",
+                  "inicio": "pronta:praia",
+                  "casas": [
+                    {
+                      "quem": "pronta:gato",
+                      "coluna": 1,
+                      "linha": 2
+                    },
+                    {
+                      "quem": "pronta:estrela",
+                      "coluna": 3,
+                      "linha": 1
+                    },
+                    {
+                      "quem": "pronta:passaro",
+                      "coluna": 5,
+                      "linha": 1
+                    }
+                  ]
+                },
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": [
+                    {
+                      "type": "sz_frame_cv_tocar",
+                      "fields": {
+                        "QUEM": "pronta:estrela"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_acrescentar_estrelas",
+                          "fields": {
+                            "N": "1"
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 32
+                    },
+                    {
+                      "type": "sz_frame_cv_tocar",
+                      "fields": {
+                        "QUEM": "pronta:passaro"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_retirar_estrelas",
+                          "fields": {
+                            "N": "2"
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 268
+                    },
+                    {
+                      "type": "sz_frame_cv_comecar",
+                      "fields": {
+                        "QUEM": "pronta:gato"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_iniciar_estrelas",
+                          "fields": {
+                            "N": "1"
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 504
+                    },
+                    {
+                      "type": "sz_frame_cv_juntar",
+                      "fields": {
+                        "QUEM": "pronta:gato",
+                        "N": "3"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_som",
+                          "fields": {
+                            "SOM": "palma"
+                          },
+                          "next": {
+                            "block": {
+                              "type": "sz_cv_fim",
+                              "fields": {}
+                            }
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 740
+                    },
+                    {
+                      "type": "sz_frame_cv_tocar",
+                      "fields": {
+                        "QUEM": "pronta:gato"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_reiniciar_estrelas",
+                          "fields": {}
+                        }
+                      },
+                      "x": 32,
+                      "y": 1064
+                    }
+                  ]
+                },
+                "szBehaviorAreasVersion": 7
+              },
+              "installedExtensions": [
+                {
+                  "id": "cena-viva",
+                  "version": "0.2.0",
+                  "installedAt": 1796644800000
+                }
+              ]
+            }
+          },
+          "sections": {
+            "passo-3": {
+              "entryExampleId": "ceb00004-0000-4000-8000-000000000013",
+              "solutionExampleId": "ceb00004-0000-4000-8000-000000000014"
+            },
+            "passo-4": {
+              "entryExampleId": "ceb00004-0000-4000-8000-000000000014",
+              "solutionExampleId": "ceb00004-0000-4000-8000-000000000015"
+            },
+            "do-seu-jeito": {
+              "entryExampleId": "ceb00004-0000-4000-8000-000000000015",
+              "solutionExampleId": "ceb00004-0000-4000-8000-000000000016"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "passo-3",
+      "title": "O placar do começo",
+      "intent": "application",
+      "objective": "Escolher com quantas estrelas o jogo começa.",
+      "blockKeys": ["video-parte-4", "ponte-parte-4"],
+      "workspaceKey": "projeto",
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-parte-4"],
+        "projectChecks": [
+          {
+            "id": "estrela-aumenta-parte-4",
+            "label": "O toque na estrela aumenta o placar.",
+            "hint": "Escolha a estrela embaixo do palco. Ponha o Ao tocar e, embaixo, o Mais estrelas.",
+            "rule": {
+              "type": "cenaVivaResult",
+              "tap": {
+                "who": "pronta:estrela",
+                "steps": [
+                  {
+                    "does": "star",
+                    "who": "pronta:estrela",
+                    "when": "tocar"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "passaro-diminui-parte-4",
+            "label": "O toque no pássaro diminui o placar.",
+            "hint": "Escolha o pássaro embaixo do palco. Ele precisa do Ao tocar dele, com o Menos estrelas embaixo.",
+            "rule": {
+              "type": "usesBlock",
+              "blockType": "sz_cv_retirar_estrelas",
+              "withinBlock": "sz_frame_cv_tocar"
+            }
+          },
+          {
+            "id": "placar-comeca-com",
+            "label": "O placar já começa com estrela.",
+            "hint": "Escolha o gato. Ponha o Começar e o Começar com. Troque o número para uma estrela.",
+            "rule": {
+              "type": "usesBlock",
+              "blockType": "sz_cv_iniciar_estrelas",
+              "withinBlock": "sz_frame_cv_comecar",
+              "fieldOptions": {
+                "N": ["1", "2"]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "antes-de-rodar",
+      "title": "Antes de tocar: quantas estrelas?",
+      "intent": "explanation",
+      "objective": "Prever o que o programa faz e comparar com o que acontece.",
+      "blockKeys": ["ponte-previsao", "previsao"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["previsao"]
+      }
+    },
+    {
+      "key": "passo-4",
+      "title": "Três e acabou",
+      "intent": "application",
+      "objective": "Fazer uma festa e terminar o jogo com três estrelas.",
+      "blockKeys": ["video-parte-5", "ponte-parte-5"],
+      "workspaceKey": "projeto",
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-parte-5"],
+        "projectChecks": [
+          {
+            "id": "estrela-aumenta-parte-5",
+            "label": "O toque na estrela aumenta o placar.",
+            "hint": "Escolha a estrela embaixo do palco. Ponha o Ao tocar e, embaixo, o Mais estrelas.",
+            "rule": {
+              "type": "cenaVivaResult",
+              "tap": {
+                "who": "pronta:estrela",
+                "steps": [
+                  {
+                    "does": "star",
+                    "who": "pronta:estrela",
+                    "when": "tocar"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "passaro-diminui-parte-5",
+            "label": "O toque no pássaro diminui o placar.",
+            "hint": "Escolha o pássaro embaixo do palco. Ele precisa do Ao tocar dele, com o Menos estrelas embaixo.",
+            "rule": {
+              "type": "usesBlock",
+              "blockType": "sz_cv_retirar_estrelas",
+              "withinBlock": "sz_frame_cv_tocar"
+            }
+          },
+          {
+            "id": "meta-de-tres",
+            "label": "A meta do jogo é três.",
+            "hint": "Toque no número do Juntar e escolha três.",
+            "rule": {
+              "type": "usesBlock",
+              "blockType": "sz_frame_cv_juntar",
+              "fields": {
+                "N": "3"
+              }
+            }
+          },
+          {
+            "id": "tres-e-acabou",
+            "label": "Com três estrelas, o jogo acaba.",
+            "hint": "O Juntar mora na gaveta Quando. Troque o número dele para três e ponha o Fim embaixo.",
+            "rule": {
+              "type": "usesBlock",
+              "blockType": "sz_cv_fim",
+              "withinBlock": "sz_frame_cv_juntar"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "do-seu-jeito",
+      "title": "As suas regras",
+      "intent": "delivery",
+      "objective": "Mudar uma regra do placar e enviar.",
+      "blockKeys": ["video-parte-6", "ponte-parte-6", "projeto"],
+      "workspaceKey": "projeto",
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-parte-6", "projeto"],
+        "projectChecks": [
+          {
+            "id": "estrela-aumenta-parte-6",
+            "label": "O toque na estrela aumenta o placar.",
+            "hint": "Escolha a estrela embaixo do palco. Ponha o Ao tocar e, embaixo, o Mais estrelas.",
+            "rule": {
+              "type": "cenaVivaResult",
+              "tap": {
+                "who": "pronta:estrela",
+                "steps": [
+                  {
+                    "does": "star",
+                    "who": "pronta:estrela",
+                    "when": "tocar"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "passaro-diminui-parte-6",
+            "label": "O toque no pássaro diminui o placar.",
+            "hint": "Escolha o pássaro embaixo do palco. Ele precisa do Ao tocar dele, com o Menos estrelas embaixo.",
+            "rule": {
+              "type": "usesBlock",
+              "blockType": "sz_cv_retirar_estrelas",
+              "withinBlock": "sz_frame_cv_tocar"
+            }
+          },
+          {
+            "id": "meta-de-tres-parte-6",
+            "label": "A meta do jogo é três.",
+            "hint": "Toque no número do Juntar e escolha três.",
+            "rule": {
+              "type": "usesBlock",
+              "blockType": "sz_frame_cv_juntar",
+              "fields": {
+                "N": "3"
+              }
+            }
+          },
+          {
+            "id": "tres-e-acabou-parte-6",
+            "label": "Com três estrelas, o jogo acaba.",
+            "hint": "O Juntar mora na gaveta Quando. Troque o número dele para três e ponha o Fim embaixo.",
+            "rule": {
+              "type": "usesBlock",
+              "blockType": "sz_cv_fim",
+              "withinBlock": "sz_frame_cv_juntar"
+            }
+          },
+          {
+            "id": "gato-recomeca",
+            "label": "O toque no gato devolve o placar do começo.",
+            "hint": "Escolha o gato. O bloco Estrelas do começo fica embaixo do Ao tocar dele.",
+            "rule": {
+              "type": "usesBlock",
+              "blockType": "sz_cv_reiniciar_estrelas",
+              "withinBlock": "sz_frame_cv_tocar"
+            },
+            "optional": true
+          }
+        ],
+        "submissionUpToDate": true
+      }
+    }
+  ]
+}

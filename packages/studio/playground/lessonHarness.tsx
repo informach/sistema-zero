@@ -23,6 +23,7 @@ const MANIFESTOS = import.meta.glob<{ default: unknown }>([
   '../../../docs/aulas-interativas/arquivados/cade-todo-mundo/*.manifesto.json',
   '../../../docs/aulas-interativas/arquivados/desafio-primeiro-jogo/*.manifesto.json',
   '../../../docs/aulas-interativas/faisca/criacao-de-jogos/*/*.manifesto.json',
+  '../../../docs/aulas-interativas/explorador/criacao-de-jogos/*/*.manifesto.json',
 ])
 
 // O `StudioLesson` é o `StudioCore` com os recursos da aula desligados. Aqui a aula entra pela
@@ -280,11 +281,15 @@ export function LessonHarness(): JSX.Element {
           allowedModes={content.allowedModes}
           allowLevelReveal={content.allowLevelReveal}
           // Os mesmos cortes que a página da aula faz para o aluno.
-          // `&faixa=faisca` abre os cursos da Cena Viva no jeito da Faísca, como `cenaVivaEditorSetup`.
+          // `&faixa=faisca` e `&faixa=explorador` abrem os cursos da Cena Viva no jeito da faixa, como
+          // `cenaVivaEditorSetup`.
           features={{
             ...LESSON_DEFAULT_FEATURES,
             extensions: false,
             faisca: PLAYGROUND_PEDAGOGICAL_BAND === 'faisca',
+            explorador:
+              PLAYGROUND_PEDAGOGICAL_BAND === 'explorador' &&
+              content.initialProject.installedExtensions.some(({ id }) => id === 'cena-viva'),
             blockWords: true,
           }}
           persistence="none"

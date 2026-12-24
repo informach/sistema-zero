@@ -1798,7 +1798,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           l(
             'conte os pulos dele.',
             'próximo',
-            'O contorno passa para o sapo, que fica parado.',
+            'Depois do toque, a câmera acompanha os três pulos do sapo na lagoa. Cada pouso tem som. A criança conta.',
             [h('escuta')],
             'lagoa',
             'o que observar',
@@ -1806,7 +1806,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
             'palco',
           ),
         ],
-        terminaEm: 'sapo parado na lagoa e bandeira verde pulsando',
+        terminaEm: 'sapo de volta à margem após o terceiro pulo',
       },
       {
         titulo: 'Dentro do Repetir',
@@ -1843,7 +1843,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           l(
             'O sapo quer pular e pular de novo.',
             'próximo',
-            'O palco com o sapo parado na margem da lagoa. A Helena ao lado.',
+            'A câmera mostra os dois pulos de perto. A Helena volta ao lado do Estúdio, com a mesa ainda vazia.',
             [h('apontar-d')],
             'lagoa',
             'situar',
@@ -1933,7 +1933,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           l(
             'Dois!',
             'conjunto',
-            'Só depois da pausa, a mão toca na bandeira verde. O sapo pula duas vezes, com os números 1 e 2 ao lado, e o Pular acende em cada pulo.',
+            'Só depois da pausa, a mão toca na bandeira verde. A câmera mostra o sapo dando dois pulos, com os números 1 e 2 ao lado.',
             [],
             'mesa',
             'a resposta vem do palco',
@@ -2015,7 +2015,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           l(
             'Pulou, e pulou de novo!',
             'conjunto',
-            'O Estúdio com Repetir 2 e Pular. O sapo dá dois pulos.',
+            'A mão toca na bandeira e a câmera mostra os dois pulos de perto antes de voltar à Helena.',
             [h('comemorar')],
             'blocos',
             'retomar',
@@ -2332,7 +2332,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           l(
             'Pula e toca, pula e toca, pula e toca!',
             'conjunto',
-            'A mão toca na bandeira verde. No palco, cada pulo vem com um sino: três de cada. Na mesa, o bloco que está acontecendo acende.',
+            'A mão toca na bandeira verde. A câmera aproxima o sapo. Uma nota musical aparece e o sino toca a cada pouso. São três pulos e três sons.',
             [],
             'os outros blocos',
             'ver e ouvir a diferença',
@@ -3020,7 +3020,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           l(
             'uma brincadeira com estrelas de papel.',
             'conjunto',
-            'Quintal com três estrelas de papel penduradas e uma caixa com três lugares marcados. O Dedé e a Debinha ao lado.',
+            'Quintal com três estrelas de papel e uma caixa com um coração. O Dedé e a Debinha ao lado.',
             [h('apresentar')],
             'quintal',
             'situar',
@@ -3082,7 +3082,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           l(
             'O jogo do gato tem o mesmo combinado.',
             'próximo',
-            'Corte para o palco: o gato, a estrela e os três lugares do placar, vazios.',
+            'O gato encosta na estrela. Ela foge uma casa e o primeiro ponto se acende no alto. O jogo volta ao início para a criança contar.',
             [],
             'gato e estrela',
             'ligar a ideia ao jogo',
@@ -3102,15 +3102,15 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           l(
             'conte as estrelas que ele ganha.',
             'próximo',
-            'O contorno passa para os três lugares do placar, ainda vazios. **Pausa de 2 s.**',
-            [h('escuta', 2)],
+            'Após o toque, o gato corre e pula, a estrela foge a cada encontro e o placar se enche. A festa vem no terceiro ponto. **Pausa de 2 s na fala.**',
+            [junto(2)],
             'gato',
             'o que observar',
             ['placar-de-estrelas', 'contorno-progressivo'],
             'palco',
           ),
         ],
-        terminaEm: 'gato e estrela parados e os três lugares do placar vazios',
+        terminaEm: 'festa do gato com três pontos no placar',
       },
       {
         titulo: 'Anda de novo',
@@ -3154,7 +3154,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           etapa(
             'Uma casa, e mais uma.',
             'gato',
-            'Duas setinhas tracejadas saem do gato, uma para cada casa. Ele ainda não anda.',
+            'A câmera aproxima o palco. O gato anda uma casa a cada seta. A mesa volta vazia para montar o caminho.',
           ),
           etapa(
             'Toque na bandeirinha clarinha',
@@ -3254,7 +3254,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           etapa(
             'O gato já anda duas casas.',
             'mesa',
-            'O Começar, o Repetir com o 2 e o Andar dentro dele. O gato no começo do palco.',
+            'O gato anda duas casas. A prévia da dança mostra o que a criança vai programar, um pulo depois de cada passo. A mesa volta ao programa que só anda.',
           ),
           etapa('Abra a gaveta azul', 'gaveta-mover', 'A gaveta azul abre. A mão toca em Pular.'),
           etapa(
@@ -3889,10 +3889,15 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
 
 [pleased, lively voice] Ficou perto! Eu mudei a bola de lugar, e o ursinho nem saiu dali.
 
+[upbeat, encouraging voice] Agora, mostra com os braços comigo: bem perto... e bem longe!
+
 [engaging, energetic, conversational voice] Hoje o seu jogo também vai ficar em cima de uma mesa. É o mesmo gato, a mesma estrela e os mesmos blocos.
 
-[upbeat, encouraging voice] Toque na bandeira verde e, depois, toque no gato. Descubra se ele fica perto ou longe da estrela.`,
+[interested, animated voice] Olha o gato: ele está longe da estrela.
+
+[upbeat, encouraging voice] Toque na bandeira verde e, depois, toque no gato. Agora é a sua vez de brincar!`,
         linhas: [
+          OI,
           l(
             'Olha a minha mesa:',
             'conjunto',
@@ -3942,9 +3947,19 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
             'mesa',
           ),
           l(
+            'bem perto... e bem longe!',
+            'médio da professora',
+            'A Helena faz com a criança: junta as mãos na frente do corpo para o perto e abre bem os braços para o longe. **Pausa de 4 s na fala.**',
+            [junto(4)],
+            'fundo',
+            'sentir perto e longe no corpo',
+            undefined,
+            HELENA,
+          ),
+          l(
             'É o mesmo gato, a mesma estrela e os mesmos blocos.',
             'próximo',
-            'Corte para o palco da mesa 3D, com a câmera do jogo: o gato e a estrela nas casas.',
+            'Corte para o palco da mesa 3D, com a câmera do jogo: o gato e a estrela nas casas. Em “os mesmos blocos”, o Começar e o Andar aparecem no canto.',
             [],
             'gato e estrela',
             'reconhecer no palco novo',
@@ -3952,33 +3967,43 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
             'palco',
           ),
           l(
-            'Toque na bandeira verde e, depois,',
+            'ele está longe da estrela.',
             'próximo',
-            'A bandeira verde, em cima do jogo, ganha um contorno e pulsa.',
+            'O gato e, depois, a estrela ganham um contorno. Ela fica três casas à frente dele.',
             [],
-            'gato',
-            'como o jogo começa',
-            ['bandeira-verde', 'contorno-progressivo'],
             'palco',
-          ),
-          l(
-            'toque no gato.',
-            'próximo',
-            'O contorno sai da bandeira e passa para o gato, na mesa 3D.',
-            [],
-            'bandeira',
-            'o segundo toque',
+            'ligar longe ao jogo',
             ['gato', 'contorno-progressivo'],
             'palco',
           ),
           l(
-            'Descubra se ele fica perto ou longe da estrela.',
+            'Toque na bandeira verde',
             'próximo',
-            'O gato continua parado. **Pausa de 2 s.**',
-            [h('escuta', 2)],
+            'O jogo pronto roda inteiro. A mão toca na bandeira verde. O gato anda três casas, com as patinhas se mexendo, e chega ao lado da estrela. A estrela voa para o placar e a palma toca. **Pausa de 3 s na fala.**',
+            [junto(3)],
+            'gato',
+            'ver o jogo acontecer',
+            ['gato', 'mover'],
             'palco',
-            'prever',
-            undefined,
+          ),
+          l(
+            'e, depois, toque no gato.',
+            'próximo',
+            'A mão toca no gato, que está ao lado da estrela, e ele pula. **Pausa de 1,4 s na fala.**',
+            [junto(1.4)],
+            'palco',
+            'o segundo toque',
+            ['gato', 'mover'],
+            'palco',
+          ),
+          l(
+            'Agora é a sua vez de brincar!',
+            'conjunto',
+            'A Helena ao lado do jogo, que voltou ao começo. A bandeira verde ganha um contorno.',
+            [h('apresentar')],
+            'palco',
+            'convidar',
+            ['bandeira-verde', 'contorno-progressivo'],
             'palco',
           ),
         ],
@@ -4220,6 +4245,8 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
 
 [engaging, energetic, conversational voice] Vamos testar! Primeiro, a bandeira verde. O gato anda e ganha a estrela. Agora, eu toco nele. Pulou! Toco de novo. Pulou outra vez!
 
+[upbeat, encouraging voice] Agora, pula comigo, igual ao gato!
+
 [upbeat, encouraging voice] Agora é a sua vez! Na gaveta amarela, pegue a mãozinha. Na azul, pegue o Pular. Toque na bandeira verde. Depois, toque no gato. Ele pulou? Toque em Verificar projeto.`,
         linhas: [
           OI,
@@ -4268,6 +4295,14 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
             'A mão toca no gato duas vezes. Ele pula em cada toque, e o Ao tocar brilha.',
             'movimento',
           ),
+          l(
+            'pula comigo, igual ao gato!',
+            'conjunto',
+            'A Helena pula duas vezes com a criança, com o som do pé no chão. **Pausa de 3 s na fala.**',
+            [junto(3)],
+            'fundo',
+            'brincar junto',
+          ),
           etapa(
             'Agora é a sua vez!',
             'mesa',
@@ -4292,7 +4327,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
       },
       {
         titulo: 'O jogo é seu',
-        elenco: [HELENA],
+        elenco: [HELENA, ZAPPY, DEDE, DEBINHA],
         cenario: ESTUDIO,
         objetos: [
           'grupo-comecar',
@@ -4300,7 +4335,9 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           'grupo-ao-tocar',
           'bloco-pular',
           'gaveta-jeito',
-          'gavetas',
+          'bloco-som',
+          'menu-de-sons',
+          'gaveta-mover',
           'gato',
           'mesa',
           'bandeira-verde',
@@ -4317,7 +4354,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
 
 [pleased, lively voice] Bandeira verde. E agora, um toque no gato. Pulou e sorriu!
 
-[interested, animated voice] Você também pode trocar o som ou fazer o gato pular de novo.
+[curious] E se eu quiser outro som? [short pause] Boa ideia, Zappy! É só tocar na palma e escolher outro. Ou pôr mais um Pular!
 
 [curious] Conta para quem está perto de você: o que você quer mudar no seu jogo?
 
@@ -4361,10 +4398,26 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
             'Depois da bandeira verde, a mão toca no gato da mesa. Ele pula e sorri.',
             'movimento',
           ),
+          l(
+            'E se eu quiser outro som?',
+            'conjunto',
+            'O Zappy chega ao lado da Helena e pergunta. Ela olha para ele.',
+            [
+              [ZAPPY, 'falando'],
+              [HELENA, 'olhar'],
+            ],
+            'fundo',
+            'mostrar que o jogo aceita outras ideias',
+          ),
           etapa(
-            'Você também pode trocar o som',
-            'gavetas',
-            'O Som e, depois, a gaveta laranja ganham um contorno, um em cada ideia. Nada é escolhido.',
+            'É só tocar na palma e escolher outro.',
+            'bloco-som',
+            'A mão toca na palma, dentro do bloco Som, e o menu abre com os outros sons. Ela toca no sino, e ele entra no lugar da palma.',
+          ),
+          etapa(
+            'Ou pôr mais um Pular!',
+            'gaveta-mover',
+            'A gaveta azul abre, e o Pular ganha um contorno.',
           ),
           l(
             'o que você quer mudar no seu jogo?',
@@ -4377,22 +4430,24 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           etapa(
             'Mude uma coisa de cada vez',
             'bandeira-verde',
-            'A bandeira verde pulsa, ao lado dos blocos.',
+            'A mão toca na bandeira verde. O gato anda, ganha a estrela, e agora quem toca na chegada é o sino.',
           ),
-          etapa('Agora é a sua vez!', 'mesa', 'A Carinha some. Ficam os três grupos da criança.'),
+          etapa(
+            'Agora é a sua vez!',
+            'mesa',
+            'A mesa volta a ter só os três grupos da criança, sem a Carinha e com a palma.',
+          ),
           ...ENVIO,
           l(
             'Este jogo quem fez foi você!',
             'conjunto',
-            'A janela fecha. O palco da mesa 3D fica grande ao lado da Helena, que comemora.',
-            [h('comemorar')],
+            'A janela fecha. O Zappy, o Dedé e a Debinha comemoram com a Helena.',
+            [h('comemorar'), [ZAPPY, 'celebrando'], [DEDE, 'comemorar'], [DEBINHA, 'comemorar']],
             'blocos',
             'fechar o percurso',
-            ['palco', 'troca-de-estado'],
-            'palco',
           ),
         ],
-        terminaEm: 'o jogo da mesa 3D ao lado da Helena, sorrindo para a câmera',
+        terminaEm: 'a Helena, o Zappy, o Dedé e a Debinha comemorando, de frente para a câmera',
       },
     ],
   },

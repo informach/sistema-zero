@@ -1,5 +1,36 @@
 # @sistemazero/studio
 
+## Os personagens prontos em 3D na mesa da Cena Viva (23/12/2026)
+
+Pedido dela: a mesa era 3D e os personagens prontos eram figuras planas em pé. Agora os nove têm modelo.
+- **Troca automática** (`cena-viva/readyModels.ts`): `pronta:<nome>` segue nos blocos e no projeto. Na mesa 3D, a
+  prévia, a capa e a exportação acrescentam o modelo da biblioteca dos cursos (`modelo-curso:<sha>`) de quem está em
+  cena. No palco 2D nada muda. Jogos antigos na mesa ganham os modelos sem migração. Desenho do Pinta continua plano.
+- **Vista** (`runtimeView3D.ts`): `playClip` toca `parado`, `andar` e `pular`; `dress` liga a pose do Trocar pose e o
+  rosto do Carinha. O balão roxo só aparece em quem não tem aquele rosto (Molda e Zappy).
+- **Dois na mesma casa** ficam lado a lado (`sideBySide`, `LADO_A_LADO`), cada um do lado de onde veio. É só o
+  desenho: a casa, o Encostar e o estado são os de sempre.
+- ⚠️ `runtimeStage.ts` e `runtimeView3D.ts` viram UM texto só, no mesmo escopo: função com o mesmo nome nas duas
+  substitui a outra em silêncio (um `animate` da vista apagou a estrela que voa e o pulso dos botões).
+- ⚠️ No Windows, o Chromium do Playwright trava quando é aberto pelo Bun: os roteiros de navegador rodam no Node.
+- Modelos, folha de conferência e desenhos para os vídeos: `arte/cena-viva-mesa/README.md`. Testes:
+  `cena-viva/__tests__/readyModels.test.ts` e o caso "quem chega na casa de outro" em `stage3d.test.ts`.
+
+## A trilha de jogos do Explorador na Cena Viva (23/12/2026)
+
+- **Pergunta por último:** um "Começar" cujo primeiro passo é Se ou Repetir até arranca depois dos outros
+  "Começar" (`later` duas vezes, `runtimeEngine.ts`). Sem isso, "apagar a luz" e "pular até acender" davam
+  resultados diferentes conforme a ordem na mesa. O simulador dos objetivos
+  (`core/learning/cena-viva-result.ts`) segue a mesma regra: mudou um, mude o outro.
+- **Segurar para ouvir** também no Explorador: `attachCenaHold` (`components/blocks/faiscaEditor.ts`), ligado
+  pelo `BlocklyPanel` com `keepTouchMenu`: no toque, segurar um bloco da bancada fala e, logo depois, o menu
+  dele abre (sem mouse, duplicar, colar e perguntar ao Zappy só existem ali). Na Faísca, só fala.
+- `sz_cv_andar` no `SERVER_BLOCK_CATALOG` aceita `subir` e `descer` (`ALTURA`): sem elas a autoria recusava
+  objetivo da mesa 3D.
+- **Quem está rodando não muda de casa:** arrastar no palco pede o jogo parado (Começo ou Parar). A fala da
+  aula precisa mandar esse toque.
+- Prova dos toques de cada aula no editor: `scripts/cursos/estudio/conferir-passos-explorador.ts`.
+
 ## O jogo pronto da aula espera a bandeira verde (23/12/2026)
 
 `StudioProjectPlayer` ganhou `waitForFlag` (só vale em projeto com a extensão `cena-viva`): injeta

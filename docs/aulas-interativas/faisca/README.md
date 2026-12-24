@@ -1,11 +1,15 @@
 # Faísca (5 e 6 anos)
 
+Para produzir ou revisar um vídeo de qualquer curso do Faísca, use o [guia de produção das aulas animadas](../../../scripts/cursos/estudio/REVISAO-DAS-AULAS.md).
+
 | Área | O que tem |
 | --- | --- |
 | [Computação](computacao/producao-flat2d/README.md) | Curso em vídeos animados flat 2D, com Faça você |
 | [Matemática olímpica](matematica-olimpica/README.md) | Curso em vídeos animados flat 2D, com Faça você |
 | [Educação financeira](educacao-financeira/README.md) | Curso em vídeos animados flat 2D, com Faça você |
 | [Criação de Jogos](criacao-de-jogos/README.md) | Sete cursos de jogos com a Cena Viva do Estúdio |
+
+Os [selos das trilhas](selos/README.md) identificam os cursos e as bibliotecas no mapa do Faísca.
 
 ## Publicação das aulas em flat 2D
 

@@ -42,7 +42,7 @@ export interface GatewayContext {
   // Requisição de saída (mutável por transforms/resign antes do proxy)
   upstreamPath: string
   upstreamHeaders: Headers
-  upstreamBody: RequestInit['body']
+  upstreamBody: ReadableStream<Uint8Array> | ArrayBuffer | string | null
   rawBody?: string
 
   // Resposta

@@ -10,7 +10,7 @@ import { sessionFetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { Gamepad2 } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
-/** As salas da turma são relidas a cada 5 s enquanto a página está aberta. */
+/** As salas da turma são relidas a cada 5 s enquanto a página está visível. */
 const RELER_A_CADA_MS = 5_000
 const CARD =
   'flex flex-col gap-4 rounded-[20px] border-2 border-border bg-card p-5 shadow-sm sm:flex-row sm:items-center'
@@ -48,22 +48,41 @@ export function SchoolClassRoomsView({
   const [desligou, setDesligou] = useState(false)
 
   useEffect(() => {
-    let vivo = true
-    const timer = setInterval(async () => {
+    if (desligou) return
+    let ativo = true
+    let consulta: AbortController | undefined
+    async function atualizar() {
+      // Em uma rede lenta a resposta anterior não pode sobrescrever as vagas mais recentes.
+      if (!ativo || document.hidden || consulta) return
+      const controller = new AbortController()
+      consulta = controller
+      const limite = setTimeout(() => controller.abort(), 3 * RELER_A_CADA_MS)
       try {
-        const response = await buscar('/api/escola/salas', { cache: 'no-store' })
+        const response = await buscar('/api/escola/salas', {
+          cache: 'no-store',
+          signal: controller.signal,
+        })
         if (!response.ok) return
         const body = (await response.json()) as { enabled?: boolean; rooms?: SchoolClassRoom[] }
-        if (!vivo) return
+        if (controller.signal.aborted) return
         if (body.enabled === false) setDesligou(true)
         else if (Array.isArray(body.rooms)) setRooms(body.rooms)
-      } catch {}
-    }, RELER_A_CADA_MS)
-    return () => {
-      vivo = false
-      clearInterval(timer)
+      } catch {
+        // A próxima consulta visível tenta novamente.
+      } finally {
+        clearTimeout(limite)
+        consulta = undefined
+      }
     }
-  }, [buscar])
+    const timer = setInterval(atualizar, RELER_A_CADA_MS)
+    document.addEventListener('visibilitychange', atualizar)
+    return () => {
+      ativo = false
+      clearInterval(timer)
+      document.removeEventListener('visibilitychange', atualizar)
+      consulta?.abort()
+    }
+  }, [buscar, desligou])
 
   function entrar(room: { roomId: string; generation: number }) {
     navigate(`/escola/sala/${encodeURIComponent(room.roomId)}?g=${room.generation}`)

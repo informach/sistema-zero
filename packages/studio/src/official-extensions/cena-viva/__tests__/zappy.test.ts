@@ -6,9 +6,9 @@ import {
   COURSE_MODEL_LIB_PREFIX,
   courseModelSha,
   isCourseModelStub,
-  knownCourseModels,
 } from '../../../core/courseModels'
 import { readGlbSummary } from '../../../core/glbSummary'
+import { knownCourseModels } from '../../../core/knownCourseModels'
 import { sanitizeProjectAssets } from '../../../core/projectAssets'
 import { CENA_STARTER_ACTOR } from '../stageGrid'
 import { cenaVivaStarterAssets } from '../starter'

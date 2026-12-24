@@ -1,5 +1,7 @@
 import { expect, test } from 'bun:test'
 import { renderToStaticMarkup } from 'react-dom/server'
+import { CENA_DRAWERS } from '../../studio/src/official-extensions/cena-viva/catalog'
+import { CORES, figurasDaCenaViva } from '../src/lib/figuras-cena-viva'
 import { renderMarkdown, renderUgcMarkdown, stripImageMarkdown } from '../src/lib/markdown'
 import { GET } from '../src/server/lesson-visuals'
 
@@ -26,4 +28,24 @@ test('reviewed lesson illustrations render with alt text, but UGC cannot embed t
       })
     ).status,
   ).toBe(404)
+})
+
+test('as figuras do quiz ilustrado são servidas, leves e com movimento que respeita o aparelho', async () => {
+  const figuras = figurasDaCenaViva()
+  expect(new Set(figuras.map(([nome]) => nome)).size).toBe(figuras.length)
+  for (const [name, svg] of figuras) {
+    const response = await GET(new Request('http://localhost'), {
+      params: Promise.resolve({ name }),
+    })
+    expect(response.status).toBe(200)
+    expect(await response.text()).toBe(svg)
+    expect(svg.length).toBeLessThan(12_000)
+    if (name.includes('-roda-')) expect(svg).toContain('prefers-reduced-motion')
+  }
+})
+
+test('os blocos desenhados no quiz têm a cor das gavetas do Estúdio', () => {
+  expect(CORES).toEqual(
+    Object.fromEntries(CENA_DRAWERS.map(({ id, colour }) => [id, colour])) as typeof CORES,
+  )
 })

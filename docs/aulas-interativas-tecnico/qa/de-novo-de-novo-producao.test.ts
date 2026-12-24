@@ -3,7 +3,15 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { clipesDoCurso, CURSO_DOS_VIDEOS as curso } from './faixa-faisca-cena-viva-videos'
 
-type Peca = { id: string; arte: string; x: number; y: number; escala: number; de?: unknown }
+type Peca = {
+  id: string
+  arte: string
+  x: number
+  y: number
+  escala: number
+  de?: Tempo
+  mover?: { em: Tempo; y: number }[]
+}
 type Tempo = { fala: string; offset: number; vez: number }
 type Plano = {
   de: Tempo
@@ -103,6 +111,26 @@ describe('De novo, de novo! · da narração até o toque no player', () => {
     expect(vezes(5, 'na bandeira verde e')).toBe(3)
   })
 
+  test('a bandeira inicia três pulos visíveis e a retomada mostra dois', () => {
+    for (const [parte, cena, n] of [
+      [1, 6, 3],
+      [2, 1, 2],
+    ] as const) {
+      const { pecas, camera } = receita(parte)
+      const sapo = pecas.find((p) => p.id === 'ator-sapo-' + cena)!
+      const caminho = sapo.mover!
+      const pousos = caminho.filter(
+        (m, i) => i > 0 && Math.abs(m.y - sapo.y) < 0.1 && caminho[i - 1]!.y < sapo.y - 1,
+      )
+      expect(pousos).toHaveLength(n)
+      expect(camera.some((c) => c.alvo === sapo.id && c.plano === 'proximo')).toBe(true)
+      if (parte === 1) {
+        const toque = pecas.find((p) => p.id.startsWith('toque') && p.id.endsWith('-6'))!.de!
+        expect(toque.fala).toBe(caminho[0]!.em.fala)
+        expect(toque.offset).toBeLessThan(caminho[0]!.em.offset)
+      }
+    }
+  })
   test('a mesa começa vazia: o Começar só entra depois do toque na bandeira que pisca', () => {
     const { pecas } = receita(2)
     const antes = pecas.filter((p) => p.id === 'fantasma-1' || p.id === 'bloco-comecar-1')

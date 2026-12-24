@@ -352,7 +352,11 @@ export function playCenaViva(project: unknown) {
       signal: signal ? { trail: [...signal.trail, script], budget: signal.budget } : null,
     }
     threads.push(thread)
-    later(() => advance(thread), 0)
+    // Quem começa por uma pergunta olha depois que os outros arrumaram a cena (igual ao motor).
+    const first = script.steps[0]
+    const asks = script.quando === 'comecar' && first !== undefined && 'condition' in first
+    const go = () => advance(thread)
+    later(asks ? () => later(go, 0) : go, 0)
     return true
   }
   function fire(

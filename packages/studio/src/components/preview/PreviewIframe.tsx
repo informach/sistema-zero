@@ -17,7 +17,6 @@ import {
   type InstalledExtension,
   type Project,
   type ProjectAsset,
-  preloadCourseModels,
   soundManifest,
 } from '#core'
 import {
@@ -45,6 +44,7 @@ import { criarTransporteDeCenas3D } from '../../core/scene3d/transporte'
 import { resolveCoverAsset } from '../../cover/coverAsset'
 import { rememberProjectSnapshot } from '../../cover/latestSnapshot'
 import { useDebounced } from '../../hooks/useDebounced'
+import { preloadPlayModels } from '../../official-extensions/cena-viva/readyModels'
 import {
   CENA_VIVA_EXPLORADOR_HINT,
   CENA_VIVA_FAISCA_HINT,
@@ -792,12 +792,12 @@ export function PreviewIframe(): JSX.Element {
   } | null>(null)
   useEffect(() => {
     let active = true
-    void preloadCourseModels(courseModelRequest.assets, courseModelRequest.code).then(
-      () => {
+    void preloadPlayModels(courseModelRequest.assets, courseModelRequest.code).then(
+      (models) => {
         if (active)
           setCourseModelState({
             request: courseModelRequest,
-            manifest: asset3DManifest(courseModelRequest.assets),
+            manifest: asset3DManifest(models),
             error: null,
           })
       },

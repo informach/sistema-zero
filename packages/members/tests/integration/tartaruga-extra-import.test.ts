@@ -92,6 +92,8 @@ for (const audience of ['kids', 'adult'] as const)
       })
       expect(res.status).toBe(200)
       const issues = (await res.json()) as { message: string }[]
+      expect(issues.some((issue) => /vídeo pendente/i.test(issue.message))).toBe(true)
+      expect(issues.some((issue) => issue.message.includes('Em Material do curso'))).toBe(false)
       expect(
         issues.filter((i) => /objetivo|projeto|python|estúdio/i.test(i.message)),
         JSON.stringify(issues),

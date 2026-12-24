@@ -25,7 +25,7 @@ def clipe(familia=False, zappy=False):
     return k
 
 
-def fechar(k,parte,acao,id):
+def fechar(k,parte,acao,id,prefixo=ID):
     if parte>1:
         # A mesma mesa e os mesmos blocos já montados persistem nos cortes do Estúdio.
         for nome in ['moldura','base','palco','cena']:
@@ -45,7 +45,7 @@ def fechar(k,parte,acao,id):
                         if plano['alvo']==p['id']:
                             plano['alvo']=primeiro['id']
     k.r['situacoes']=[dict(acao=acao,ilustracao=id)]
-    k.fechar(ID+str(parte))
+    k.fechar(prefixo+str(parte))
 
 
 def parte1():
@@ -82,14 +82,35 @@ def parte1():
     c=k.cena(t(34.89),None,elenco=[H])
     lisa(c)
     c.peca('jogo-pronto','estrela-pronto',676,116,1.2)
-    for i,nome in enumerate(['gato','estrela']):
-        x=676+1.2*(CENA_EM[0]+K*CASA[0]*(i+.5))
-        y=116+1.2*(CENA_EM[1]+K*CASA[1]*1.5)
-        c.peca('ator-'+nome,'ator-'+nome,x-55*K*1.2,y-54*K*1.2,K*1.2)
-    for i,(a,b,px,py,r) in enumerate([(37.7,39.38,x,y,1.15),(41.73,43.34,1658,176,.68),(43.56,46.22,743,176,1)]):
-        c.peca('contorno-pista'+str(i),'contorno-redondo',px-r*60,py-r*60,r,de=t(a),ate=t(b),seca=True)
+    # Um encontro em câmera lenta. Depois, a bandeira reinicia o jogo inteiro.
+    escala=1.2*K
+    def pos(col):
+        return (676+1.2*CENA_EM[0]+escala*(CASA[0]*(col+.5)-55),
+                116+1.2*CENA_EM[1]+escala*(CASA[1]*1.5-54))
+    for rodada,tempos in enumerate([[39.86],[45.12,46.29,47.46]]):
+        inicio=t(44.55) if rodada else None
+        fim=None if rodada else t(44.55)
+        gato,estrela=[],[]
+        for i,a in enumerate(tempos,1):
+            x,y=pos(i)
+            gato.append(mov(a-.42,(x,y),.4))
+            gato+=salto(x,y,x,y,95,t(a+.04),.52)
+            estrela.append(mov(a+.08,pos(i+1),.42))
+            ponto= a+.26 if rodada else 41.82
+            c.peca(f'ator-ponto{rodada}-{i}','tres-ponto',676+1.2*(796+52*(i-1)),149.6,1.1,
+                   de=t(ponto),ate=fim,seca=True,junto=True)
+            k.som(t(ponto),'palma-do-jogo',.69,junto=True)
+        for j,(nome,passos) in enumerate([('gato',gato),('estrela',estrela)]):
+            c.peca('ator-'+nome+str(rodada),'ator-'+nome,*pos(j),escala,
+                   de=inicio,ate=fim,seca=True,mover=passos,junto=True)
+    c.peca('ator-festa','tres-ponto',1060,352,8,de=t(48.11),seca=True,junto=True)
+    k.som(t(48.11),'sinal',.43,junto=True)
+    c.peca('contorno-ponto','contorno-redondo',1616,134,.7,de=t(41.74),ate=t(43.46),seca=True)
+    c.peca('contorno-bandeira','contorno-redondo',683,116,1,de=t(43.6),ate=t(44.71),seca=True)
+    c.mao(t(43.88),(t(44.55),(743,176),True),sai=t(44.65),fora=(519,1120))
     c.plano('conjunto',H,de=t(34.89),ate=t(37.42))
-    c.plano('proximo','jogo-pronto',*quadro(k,1200,478,1350),de=t(37.42))
+    c.plano('proximo','ator-estrela0',*quadro(k,1037,430,882),de=t(37.42),ate=t(41.38))
+    c.plano('proximo','jogo-pronto',*quadro(k,1200,478,1350),de=t(41.38))
     k.gesto(H,t(35.3),'apresentar',1.46)
     fechar(k,1,'Contar encontros e guardar as estrelas','cartao-caixa-1')
 
@@ -151,6 +172,34 @@ def jogar(c,n,verde,passos,pulos=(),festa=None):
     return [(verde,765,199),(verde+.58,682,480,False)]
 
 
+def previa(c,tempos,voltar,*,pula=True,foge=True,pontos=False):
+    # Prévia do jogo. Ao voltar à mesa, começar do zero.
+    def antepor(nome,passos):
+        p=next(o for o in c.k.r['pecas'] if o['id']==f'ator-{nome}-{c.n}')
+        p.setdefault('mover',[])[:0]=passos+[mov(voltar,(p['x'],p['y']),.04)]
+    gato,estrela=[],[]
+    for i,em in enumerate(tempos,1):
+        x,y=c.casa(i,1)
+        gato.append(mov(em-.37,(x,y),.36))
+        if pula:
+            gato+=salto(x,y,x,y,51*c.e,t(em+.02),.44)
+        if foge:
+            estrela.append(mov(em+.04,c.casa(i+1,1),.31))
+        if pontos:
+            c.peca(f'ator-previa-{i}','tres-ponto',*c.p(1120+49.5*(i-1),177),.9167*c.e,
+                   de=t(em+.19),ate=t(voltar),seca=True)
+    antepor('gato',gato)
+    if estrela:
+        antepor('estrela',estrela)
+
+
+def contar(c,tempos):
+    for i,a in enumerate(tempos,1):
+        x,y=alvo(c,i,1)
+        c.peca(f'sai-conta-{i}',f'conta-{i}',*c.p(x-27,y-139),.38*c.e,
+               de=t(a),ate=t(tempos[i] if i<len(tempos) else a+.71),seca=True)
+
+
 def caminho(c,flag,laranja,repetir,azul,andar,verde,passos):
     c.parte('fantasma',A+'-fantasma',ate=t(flag))
     anel(c,'iniciar',202,153,flag-.79,flag,.82)
@@ -167,11 +216,16 @@ def parte2():
     k=clipe()
     c=editor(k,2,fim=61.15)
     p=caminho(c,19.02,23.57,24.88,34.54,36.12,54.25,[55,56.39])
+    contar(c,[55,56.39])
+    previa(c,[15.22,16.45],17.0,pula=False,foge=False)
     mao(c,[p[0],(19.75,540,384,False),*p[1:3],(25.62,560,400,False),*p[3:5],(36.86,602,501,False),*p[5:]],55.03)
     anel(c,'gato',*alvo(c,0,1),8.14,8.77,.56)
     anel(c,'estrela',*alvo(c,1,1),8.82,9.82,.56)
     for i in [1,2]:
-        anel(c,'casa'+str(i),*alvo(c,i,1),13.64+1.17*i,16.94,.63)
+        x,y=alvo(c,i,1)
+        c.peca('ator-seta'+str(i),'estrela-direita',*c.p(x-70,y-15),.61*c.e,
+               de=t(13.64+1.17*i),ate=t(16.94),seca=True)
+        anel(c,'casa'+str(i),x,y,13.64+1.17*i,16.94,.54)
     anel(c,'quem',353,149,20.86,22.1,.62)
     anel(c,'vezes',365,219,30.25,32.21,.64)
     anel(c,'seta',352,292,38.64,40.25,.65)
@@ -244,9 +298,12 @@ def parte3():
     # O dedo segura a peça até chegar ao encaixe.
     dedo=c.k.r['pecas'][-1]['mover'][6]
     dedo.update(em=t(32.27),duracao=.90)
-    k.gesto(H,t(2.35),'apresentar',1.29)
-    c.plano('conjunto',H,ate=t(5.83))
-    corte(c,'bloco-andar',329,251,516,5.83,8.68)
+    previa(c,[6.26,7.91],8.62,foge=False)
+    previa(c,[2.28,3.07],3.78,pula=False,foge=False)
+    contar(c,[43.16,44.72,46.49])
+    corte(c,'ator-estrela',905,338,497,ate=3.8)
+    corte(c,'bloco-andar',329,251,516,3.8,5.76)
+    corte(c,'ator-estrela',905,338,497,5.76,8.68)
     corte(c,'bloco-inicio',285,259,691,8.68,11.37)
     corte(c,'bloco-pular',315,303,582,11.37,16.18)
     c.plano('conjunto',H,de=t(16.18),ate=t(21.63))
@@ -297,6 +354,13 @@ def fugir(c,selecao,amarela,encosta,azul,anda,verde,passos):
 
 def parte4():
     k=clipe()
+    # A vogal de "Olha" começa em 45,65 s na tomada, antes do silêncio indicado pelo alinhador.
+    # Corrigir os fonemas antes da pausa mantém a palavra inteira e desloca a ação seguinte em 0,49 s.
+    k.r['tratamentoVoz'] = dict(
+        sha256='329496d1decd4d6b422d6bfe73f7322fadebfce75e3e7c6050c0328912ecd5e2',
+        tempos=[[45.32, 45.32], [46.139999, 45.65], [46.16, 45.75], [46.18, 45.81],
+                [46.25, 45.93], [46.32, 46.03], [46.360001, 46.27], [46.450001, 46.42],
+                [46.599998, 46.599998]])
     oi(k,4.31)
     c=editor(k,4,4.31,12.68)
     percurso(c)
@@ -304,34 +368,35 @@ def parte4():
     corte(c,'palco',980,341,749,ate=6.08)
     corte(c,'ator-estrela',920,345,526,6.08)
     anel(c,'parada',*alvo(c,1,1),9.58,12.3,.62)
-    c=editor(k,4,12.68,58.42)
-    p=fugir(c,22.14,26.56,28.11,35.58,36.93,51.91,[52.82,54.58,56.33])
-    mao(c,[*p[:7],(37.68,602,698,False),*p[7:]],52.73)
-    anel(c,'quem',*alvo(c,1,1),17.6,19.36,.59)
+    c=editor(k,4,12.68,58.91)
+    p=fugir(c,22.14,26.56,28.11,35.58,36.93,52.40,[53.31,55.07,56.82])
+    previa(c,[16.06],19.65)
+    mao(c,[*p[:7],(37.68,602,698,False),*p[7:]],53.22)
+    anel(c,'quem',*alvo(c,2,1),17.6,19.36,.59)
     anel(c,'personagem',381,493,29.53,30.28,.57)
     anel(c,'gato',487,493,30.35,31.22,.57)
     anel(c,'direita',336,561,42.25,43.67,.64)
-    c.plano('conjunto',H,ate=t(17.2))
+    c.plano('conjunto',H,ate=t(14.91))
     k.gesto(H,t(13.07),'apresentar',1.6)
-    corte(c,'ator-estrela',906,343,500,17.2,19.64)
+    corte(c,'ator-estrela',906,343,500,14.91,19.64)
     corte(c,'ator-estrela',956,488,642,19.64,25.23)
     corte(c,'bloco-inicio',310,319,861,25.23,28.67)
     corte(c,'bloco-contato',362,502,513,28.67,33.72)
     corte(c,'bloco-contato',294,357,959,33.72,37.47)
     corte(c,'bloco-fuga',363,540,507,37.47,43.82)
-    c.plano('conjunto',H,de=t(43.82),ate=t(50.31))
+    c.plano('conjunto',H,de=t(43.82),ate=t(50.80))
     k.gesto(H,t(44.35),'cara-curiosa',5.38,junto=True)
-    corte(c,'palco',982,340,735,50.31,52.38)
-    corte(c,'ator-estrela',958,345,522,52.38)
-    c=editor(k,4,58.42)
-    p=fugir(c,61.48,63.56,64.7,65.94,66.77,68.18,[68.61,69.4,70.19])
-    c.plano('conjunto',H,ate=t(60.14))
-    k.gesto(H,t(58.67),'apresentar',1.13)
-    corte(c,'ator-estrela',956,488,642,60.14,62.54)
-    corte(c,'bloco-inicio',309,323,847,62.54,65.22)
-    corte(c,'bloco-contato',304,363,932,65.22,67.43)
-    corte(c,'palco',978,340,738,67.43,70.58)
-    verificar(c,p,71.81)
+    corte(c,'palco',982,340,735,50.80,52.87)
+    corte(c,'ator-estrela',958,345,522,52.87)
+    c=editor(k,4,58.91)
+    p=fugir(c,61.97,64.05,65.19,66.43,67.26,68.67,[69.10,69.89,70.68])
+    c.plano('conjunto',H,ate=t(60.63))
+    k.gesto(H,t(59.16),'apresentar',1.13)
+    corte(c,'ator-estrela',956,488,642,60.63,63.03)
+    corte(c,'bloco-inicio',309,323,847,63.03,65.71)
+    corte(c,'bloco-contato',304,363,932,65.71,67.92)
+    corte(c,'palco',978,340,738,67.92,71.07)
+    verificar(c,p,72.30)
     fechar(k,4,'Dar à estrela uma reação ao encontro com o gato','bloco-contato-3')
 
 
@@ -357,14 +422,18 @@ def parte5():
     k=clipe()
     c=editor(k,5,fim=47.49)
     p=encontro(c,5,22.62,28.55,30.25,41.86,[42.95,44.54,46.52])
+    c.parte('selo-retomada',A+'-selo-rodando',ate=t(5.42))
+    c.parte('selo-exemplo',A+'-selo-rodando',de=t(12.21),ate=t(15.25))
+    previa(c,[12.64],15.25)
+    previa(c,[2.21,3.19,4.15],5.42)
     mao(c,[*p[:4],(31.01,602,704,False),*p[4:]],42.65)
     for i in range(3):
         anel(c,'vazio'+str(i),1142+49*i,199,6+.43*i,8.32,.39)
     anel(c,'alvo',*alvo(c,1,1),9.47,12.98,.61)
     anel(c,'premio',1142,199,13.43,15.24,.41)
     anel(c,'quando',190,461,18.9,21.15,.68)
-    c.plano('conjunto',H,ate=t(5.63))
-    k.gesto(H,t(4.14),'cara-curiosa',1.27)
+    corte(c,'ator-estrela',953,338,508,ate=4.29)
+    corte(c,'palco',981,342,747,4.29,5.63)
     corte(c,'palco',981,342,747,5.63,8.63)
     corte(c,'ator-estrela',913,339,494,8.63,11.34)
     corte(c,'palco',981,342,747,11.34,15.3)
@@ -391,11 +460,13 @@ def parte6():
     k=clipe()
     c=editor(k,6,fim=29.14)
     p=encontro(c,6,9.77,15.85,16.99,25.89,[26.42,27.26,28.31])
+    c.parte('selo-retomada',A+'-selo-rodando',ate=t(6.06))
+    previa(c,[2.04,2.91,3.78],6.06,pontos=True)
     mao(c,[*p[:4],(17.71,595,726,False),*p[4:]],26.63)
     anel(c,'som-escolhido',296,670,18.04,18.88,.66)
-    c.plano('conjunto',H,ate=t(8.41))
-    k.gesto(H,t(2.02),'apresentar',1.39)
-    k.gesto(H,t(4.04),'cara-curiosa',1.67)
+    corte(c,'palco',981,342,729,ate=6.07)
+    c.plano('conjunto',H,de=t(6.07),ate=t(8.41))
+    k.gesto(H,t(6.32),'apresentar',1.52)
     corte(c,'bloco-ganho',359,555,574,8.41,14.12)
     corte(c,'bloco-ganho',310,403,1084,14.12,17.52)
     corte(c,'bloco-palma',322,622,512,17.52,19.06)
