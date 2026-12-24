@@ -168,6 +168,31 @@ describe('MP-58: avaliador do relatório de carga', () => {
     ).toBe(false)
   })
 
+  test('etapa de caos: valem os invariantes e as falhas; a CPU do nó derrubado não é cobrada', () => {
+    const chaos = withinBudgetStage({
+      name: 'caos-kill-9',
+      kind: 'caos',
+      kernelWorkMs: {},
+      eventLoopLagMs: [],
+      admissionMs: ['error', 300],
+      chaos: [
+        {
+          kind: 'kill-9',
+          recoveryMs: 12_000,
+          closedClearly: true,
+          lostConfirmedCommands: 0,
+          doubleOwned: 0,
+          unaffectedMaxGapMs: 0,
+        },
+      ],
+    })
+    expect(evaluateLoadReport({ formatVersion: 1, stages: [chaos] }).passed).toBe(true)
+    const lost = { ...chaos, invariants: { ...chaos.invariants, lostConfirmedCommands: 2 } }
+    expect(evaluateLoadReport({ formatVersion: 1, stages: [lost] }).failures).toEqual([
+      { stage: 'caos-kill-9', budget: 'ações confirmadas perdidas', value: 2, limit: 0 },
+    ])
+  })
+
   test('invariantes e caos: ação confirmada perdida, dono duplo, volta lenta e rollback longo reprovam', () => {
     const base = withinBudgetStage()
     const bad = evaluateLoadReport({

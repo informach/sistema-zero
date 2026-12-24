@@ -25,19 +25,20 @@ import { ManifestPublications, manifestFor, RegisteredArtifacts } from '../tests
 import { loadScenarios, type ScenarioName } from './scenarios'
 
 const env = loadEnv(process.env)
-const publicationIds = JSON.parse(process.env.LOAD_PUBLICATION_IDS ?? '{}') as Record<
+const catalog = JSON.parse(process.env.LOAD_PUBLICATIONS ?? '{}') as Record<
   ScenarioName,
-  string
+  { publicationId: string; accountId: string; profileId: string }[]
 >
 const kernel = await loadCommittedKernel()
 const publications = new ManifestPublications()
 const artifacts = new RegisteredArtifacts()
 for (const scenario of Object.values(loadScenarios())) {
-  const publicationId = publicationIds[scenario.name]
-  if (!publicationId) throw new Error(`LOAD_PUBLICATION_IDS sem ${scenario.name}`)
+  const list = catalog[scenario.name]
+  if (!list?.length) throw new Error(`LOAD_PUBLICATIONS sem ${scenario.name}`)
   const manifest = manifestFor(scenario.rules, kernel.hash)
   artifacts.register(manifest.rulesHash, scenario.rules)
-  publications.register(manifest, { publicationId }, scenario.name)
+  // Cada publicação com o próprio autor (o mesmo em todos os nós).
+  for (const item of list) publications.register(manifest, item, scenario.name)
 }
 
 /** As falhas ligadas agora (a porta de controle troca). */
@@ -95,7 +96,24 @@ function faultyStore(store: ReturnType<typeof baseStore>): CheckpointBlobStore {
   return wrapped
 }
 
-const blobs = faultyStore(baseStore())
+const base = baseStore()
+// O armazenamento do ensaio precisa responder antes de qualquer sala (falha aqui é da pilha, não
+// do serviço): grava, relê e apaga um objeto de prova.
+{
+  const probe = `rooms/00000000-0000-4000-8000-000000000000/probe-${process.pid}`
+  try {
+    await base.put(probe, new Uint8Array([1, 2, 3]))
+    const read = await base.get(probe)
+    if (read?.byteLength !== 3) throw new Error(`releitura com ${read?.byteLength ?? 'nada'}`)
+    await base.delete(probe)
+  } catch (error) {
+    process.stderr.write(
+      `${JSON.stringify({ event: 'load.storage_failed', error: String(error) })}\n`,
+    )
+    process.exit(5)
+  }
+}
+const blobs = faultyStore(base)
 /**
  * A comparação da escolha do diário (MP-58): `r2-por-lote` refaz o caminho de antes (até a MP-54),
  * na mesma fronteira: cada lote vai ao armazenamento, é relido e só então o banco registra (sem os
@@ -140,7 +158,11 @@ const app = createApplication(env, {
       },
     }),
   log: (event, details) => {
-    if (/failed|refused|drain|recover|transfer|lost|exceeded|ended|fenced|capacity/.test(event))
+    if (
+      /failed|refused|drain|recover|transfer|lost|exceeded|ended|fenced|capacity|error|artifact|origin|unavailable/.test(
+        event,
+      )
+    )
       process.stderr.write(`${JSON.stringify({ at: Date.now(), event, ...details })}\n`)
   },
 })

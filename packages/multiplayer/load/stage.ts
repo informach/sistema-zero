@@ -58,6 +58,8 @@ export interface StageSpec {
   memoryEverySeconds?: number
   /** Salas por borda (o rollback abre cada sala num nó escolhido). */
   gatewayOf?: (index: number) => number
+  /** Qual publicação cada sala usa (o rollback: a única que o nó N-1 conhece). */
+  publicationOf?: (index: number) => number
   chaos?: (context: ChaosContext) => Promise<ChaosPlan[]>
 }
 
@@ -136,7 +138,11 @@ export async function runStage(
   const configs: WorkerConfig[] = Array.from({ length: spec.workers }, (_, worker) => ({
     worker,
     gateways,
-    publicationIds: stack.publicationIds,
+    publications: {
+      'coop-2d': stack.publications['coop-2d'].map((item) => item.publicationId),
+      'turnos-privados': stack.publications['turnos-privados'].map((item) => item.publicationId),
+      'acao-3d-limite': stack.publications['acao-3d-limite'].map((item) => item.publicationId),
+    },
     rooms: [],
     outFile: resolve(outDir, `${spec.name.replace(/[^a-z0-9@-]/gi, '_')}-w${worker}.json`),
     concurrency: spec.concurrency,
@@ -144,6 +150,7 @@ export async function runStage(
   for (const [index, scenario] of scenarios.entries())
     configs[index % spec.workers]!.rooms.push({
       scenario,
+      index: spec.publicationOf ? spec.publicationOf(index) : index,
       ...(spec.gatewayOf ? { gateway: spec.gatewayOf(index) } : {}),
     })
   const ready = new Set<number>()
@@ -222,6 +229,8 @@ export async function runStage(
   for (const { config } of children)
     workers.push(JSON.parse(await readFile(config.outFile, 'utf8')) as WorkerResult)
   const seconds = (after.at - before.at) / 1000
+  // Nó que caiu e voltou recomeça a contar do zero: a diferença negativa é o valor novo inteiro.
+  const grew = (now: number, then: number) => (now >= then ? now - then : now)
 
   const dimensions = [
     ...new Set(scenarios.map((scenario) => DIMENSION_OF[scenario as ScenarioName])),
@@ -253,26 +262,29 @@ export async function runStage(
   // Saída por sala: a média por nó (bytes do nó / salas dele / segundos), uma amostra por nó.
   const finalRooms = await roomsByNode()
   const roomOutputBytesPerSecond = [...after.texts].map(([name, text]) => {
-    const sent =
-      counterValue(text, 'mp_output_bytes_total', { kind: 'snapshot' }) -
-      (before.texts.has(name)
+    const sent = grew(
+      counterValue(text, 'mp_output_bytes_total', { kind: 'snapshot' }),
+      before.texts.has(name)
         ? counterValue(before.texts.get(name)!, 'mp_output_bytes_total', { kind: 'snapshot' })
-        : 0)
+        : 0,
+    )
     const rooms = Math.max(1, finalRooms.get(name)?.length ?? 1)
     return sent / rooms / seconds
   })
   const totalOutput = [...after.texts].reduce(
     (total, [name, text]) =>
       total +
-      counterValue(text, 'mp_output_bytes_total', { kind: 'snapshot' }) -
-      (before.texts.has(name)
-        ? counterValue(before.texts.get(name)!, 'mp_output_bytes_total', { kind: 'snapshot' })
-        : 0),
+      grew(
+        counterValue(text, 'mp_output_bytes_total', { kind: 'snapshot' }),
+        before.texts.has(name)
+          ? counterValue(before.texts.get(name)!, 'mp_output_bytes_total', { kind: 'snapshot' })
+          : 0,
+      ),
     0,
   )
   const sumCounter = (key: 'r2Puts' | 'r2Gets') =>
     [...after.counters].reduce(
-      (total, [name, value]) => total + value[key] - (before.counters.get(name)?.[key] ?? 0),
+      (total, [name, value]) => total + grew(value[key], before.counters.get(name)?.[key] ?? 0),
       0,
     )
   const roomHours = roomSeconds / 3600
@@ -284,6 +296,9 @@ export async function runStage(
   const gaps = mergeHistograms(workers.map((worker) => worker.gaps))
   const report: StageReport = {
     name: spec.name,
+    // Etapa com falha injetada: valem os invariantes e o resultado de cada falha; os orçamentos de
+    // carga (CPU, laço, admissão) são da carga sem falha (um nó morto leva o histograma junto).
+    ...(spec.chaos ? { kind: 'caos' as const } : {}),
     scenario: spec.scenario,
     dimensions,
     rooms: spec.rooms,

@@ -33,9 +33,10 @@ import { type LoadScenario, loadScenarios, type ScenarioName } from './scenarios
 export interface WorkerConfig {
   worker: number
   gateways: string[]
-  publicationIds: Record<ScenarioName, string>
+  /** As publicações de cada jogo (autores diferentes): a sala `index` usa a `index % n`. */
+  publications: Record<ScenarioName, string[]>
   /** `gateway`: a borda por onde a sala nasce (o nó dela); sem ele, rodízio. */
-  rooms: { scenario: ScenarioName; gateway?: number }[]
+  rooms: { scenario: ScenarioName; index: number; gateway?: number }[]
   outFile: string
   /** Quantas salas abrem ao mesmo tempo (a rampa). */
   concurrency: number
@@ -297,7 +298,8 @@ async function run(config: WorkerConfig): Promise<WorkerResult> {
     const host = players[0]!
     let created: { roomId: string; generation: number }
     try {
-      created = await host.create(config.publicationIds[spec.scenario])
+      const list = config.publications[spec.scenario]
+      created = await host.create(list[spec.index % list.length]!)
     } catch (error) {
       failed++
       admissionMs.push(/prazo|timeout|abort/i.test(String(error)) ? 'timeout' : 'error')
@@ -332,6 +334,10 @@ async function run(config: WorkerConfig): Promise<WorkerResult> {
             : 'error',
       )
     if (joined.some((result) => result.status === 'rejected')) {
+      const reason = joined.find((result) => result.status === 'rejected') as PromiseRejectedResult
+      process.stderr.write(
+        `${JSON.stringify({ event: 'load.join_failed', error: String(reason.reason).slice(0, 400) })}\n`,
+      )
       failed++
       room.closed = true
       return

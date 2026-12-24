@@ -41,6 +41,12 @@ export interface ChaosResult {
 
 export interface StageReport {
   name: string
+  /**
+   * `caos`: a etapa tem falha injetada. Valem os invariantes e o resultado de cada falha; os
+   * orçamentos de carga (CPU por tick, laço, admissão, saída, memória) são conferidos na carga sem
+   * falha (o nó derrubado leva os próprios histogramas junto).
+   */
+  kind?: 'carga' | 'caos'
   scenario: string
   /** O orçamento de CPU por tick depende da dimensão; o mix tem as duas. */
   dimensions: ('2d' | '3d')[]
@@ -203,13 +209,14 @@ export function evaluateLoadReport(report: LoadReport): LoadEvaluation {
     failures.push({ stage, budget, value, limit })
   if (!report.stages.length) fail('relatório', 'etapas', 0, '≥ 1')
   for (const stage of report.stages) {
+    const load = stage.kind !== 'caos'
     const admissionP95 = percentile(stage.admissionMs, 0.95)
     const ackP95 = percentile(stage.ackMs, 0.95)
     const gapP99 = histogramQuantile(stage.snapshotGaps, 0.99)
-    if (admissionP95 > LOAD_BUDGETS.admissionP95Ms)
+    if (load && admissionP95 > LOAD_BUDGETS.admissionP95Ms)
       fail(stage.name, 'admissão p95 (ms)', admissionP95, LOAD_BUDGETS.admissionP95Ms)
     const kernel: StageMetrics['kernelWorkP95Ms'] = {}
-    for (const dimension of stage.dimensions) {
+    for (const dimension of load ? stage.dimensions : []) {
       const histogram = stage.kernelWorkMs[dimension]
       const p95 = histogram ? histogramQuantile(histogram, 0.95) : null
       kernel[dimension] = p95
@@ -222,14 +229,14 @@ export function evaluateLoadReport(report: LoadReport): LoadEvaluation {
     const loopP99 = loops.length
       ? Math.max(...loops.map((value) => value ?? Number.POSITIVE_INFINITY))
       : null
-    if (loopP99 === null)
+    if (load && loopP99 === null)
       fail(stage.name, 'laço de eventos p99 (ms)', 'sem medição', LOAD_BUDGETS.eventLoopP99Ms)
-    else if (loopP99 > LOAD_BUDGETS.eventLoopP99Ms)
+    else if (load && loopP99 !== null && loopP99 > LOAD_BUDGETS.eventLoopP99Ms)
       fail(stage.name, 'laço de eventos p99 (ms)', loopP99, LOAD_BUDGETS.eventLoopP99Ms)
     const maxOutput = stage.roomOutputBytesPerSecond.length
       ? Math.max(...stage.roomOutputBytesPerSecond)
       : 0
-    if (maxOutput > LOAD_BUDGETS.roomOutputBytesPerSecond)
+    if (load && maxOutput > LOAD_BUDGETS.roomOutputBytesPerSecond)
       fail(
         stage.name,
         'saída por sala (bytes/s)',

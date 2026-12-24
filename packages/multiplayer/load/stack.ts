@@ -18,6 +18,22 @@ import type { HistogramSnapshot, MemorySample } from './report'
 import type { ScenarioName } from './scenarios'
 
 const NODE_SCRIPT = resolve(import.meta.dir, 'node.ts')
+/** Autores por jogo: 64 × 3 salas cobrem a etapa de cem salas de um jogo só. */
+const PUBLICATIONS_PER_SCENARIO = 64
+
+export interface LoadPublication {
+  publicationId: string
+  accountId: string
+  profileId: string
+}
+
+function publicationsFor(count: number): LoadPublication[] {
+  return Array.from({ length: count }, () => ({
+    publicationId: randomUUID(),
+    accountId: randomUUID(),
+    profileId: randomUUID(),
+  }))
+}
 const REGISTRY_KEY = randomBytes(24).toString('hex')
 
 export interface LoadNode {
@@ -50,10 +66,23 @@ export interface NodeOptions {
 export class LoadStack {
   readonly nodes = new Map<string, LoadNode>()
   readonly gateways = new Map<string, GatewayProcess>()
-  readonly publicationIds: Record<ScenarioName, string> = {
-    'coop-2d': randomUUID(),
-    'turnos-privados': randomUUID(),
-    'acao-3d-limite': randomUUID(),
+  /**
+   * As publicações de cada jogo, cada uma com o próprio autor: o limite de três salas por autor mora
+   * no banco, e cem salas do mesmo jogo precisam de autores diferentes (como famílias diferentes
+   * publicando o mesmo modelo). Os nós registram a mesma lista (o mesmo autor em todos).
+   */
+  readonly publications: Record<ScenarioName, LoadPublication[]> = {
+    'coop-2d': publicationsFor(PUBLICATIONS_PER_SCENARIO),
+    'turnos-privados': publicationsFor(PUBLICATIONS_PER_SCENARIO),
+    'acao-3d-limite': publicationsFor(PUBLICATIONS_PER_SCENARIO),
+  }
+  /** A primeira publicação de cada jogo (o caos e o rollback abrem salas avulsas). */
+  get publicationIds(): Record<ScenarioName, string> {
+    return {
+      'coop-2d': this.publications['coop-2d'][0]!.publicationId,
+      'turnos-privados': this.publications['turnos-privados'][0]!.publicationId,
+      'acao-3d-limite': this.publications['acao-3d-limite'][0]!.publicationId,
+    }
   }
   readonly namespace = `mp_carga_${randomBytes(6).toString('hex')}`
 
@@ -112,7 +141,7 @@ export class LoadStack {
         MP_RELEASE: release,
         MP_DRAIN_GRACE_MS: '5000',
         LOAD_CONTROL_PORT: String(control),
-        LOAD_PUBLICATION_IDS: JSON.stringify(this.publicationIds),
+        LOAD_PUBLICATIONS: JSON.stringify(this.publications),
         LOAD_KERNEL_PROCESSES: String(options.kernelProcesses ?? 4),
         ...(options.clockSkewMs ? { LOAD_CLOCK_SKEW_MS: String(options.clockSkewMs) } : {}),
         ...(options.checkpointDir

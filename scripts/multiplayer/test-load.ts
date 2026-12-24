@@ -69,7 +69,14 @@ async function withStack<T>(work: (stack: LoadStack) => Promise<T>, nodes = 2): 
 
 async function stage(stack: LoadStack, spec: StageSpec, config?: Record<string, unknown>) {
   process.stdout.write(`\n▶ ${spec.name} (${spec.rooms} salas, ${spec.durationSeconds} s)\n`)
-  const result = await runStage(stack, spec, outDir)
+  let result: Awaited<ReturnType<typeof runStage>>
+  try {
+    result = await runStage(stack, spec, outDir)
+  } finally {
+    // O registro de cada nó vai junto com o relatório (as recusas e quedas com o motivo).
+    for (const [name, node] of stack.nodes)
+      await writeFile(join(outDir, `${spec.name}-${name}.log`), `${node.stderr.join('\n')}\n`)
+  }
   const evaluation = evaluateLoadReport({ formatVersion: 1, stages: [result.report] })
   const outcome = {
     report: result.report,

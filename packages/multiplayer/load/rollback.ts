@@ -48,7 +48,9 @@ export async function runRollback(
       {
         name: `rollback-${direction}`,
         scenario: 'coop-2d',
-        rooms: 4,
+        // Três salas: o nó N-1 só conhece uma publicação (um autor, três salas por autor).
+        rooms: 3,
+        publicationOf: () => 0,
         durationSeconds: 110,
         warmupSeconds: 5,
         workers: 1,
