@@ -8,6 +8,12 @@ Ao terminar o cadastro, a família pode liberar separadamente o Mural, o ditado 
 
 O botão de salvar registra as escolhas nas respectivas fontes. Cada aceite recebe um recibo. Se uma gravação falhar, a tela permite tentar novamente sem repetir os aceites já confirmados. Para alterar uma decisão anterior, abra Minha família → Permissões. Uma conta de suporte não pode decidir pela família.
 
+## Conversa com o Zappy em staging
+
+O termo staging-zappy-v1 também vale para os perfis que já tinham a conversa ligada. O controle da família, a disponibilidade por faixa, a regra da escola e o aceite vigente precisam permitir a conversa. O Members consulta o Auth para o Estúdio e o Pensa. Uma retirada interrompe novas chamadas, inclusive entre a reserva e o despacho. Se o Auth não responder, a conversa fica indisponível. A leitura de falas prontas, o ditado e as gravações de personagens são independentes.
+
+> Autorizo a criança a conversar com o Zappy no Estúdio e no Pensa, nas faixas em que ele estiver disponível. O assistente usa inteligência artificial e pode errar. Vou orientar a criança a evitar dados pessoais. Posso desligar a conversa em Permissões.
+
 ## Termo staging-mural-v3
 
 > Autorizo a publicação de jogos no Mural do Kids após a checagem da plataforma. Outros participantes poderão jogar. Receberei avisos e poderei retirar um jogo ou pausar novas publicações quando quiser.

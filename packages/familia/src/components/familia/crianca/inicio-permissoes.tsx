@@ -130,6 +130,7 @@ function Escolhas({
   fechar,
 }: Props & { dados: ControlesDaCrianca; fechar: (sucesso: boolean) => void }) {
   const tone = useChildTone(crianca.band)
+  const piloto = usePilotoDaFamilia()
   const [ai, setAi] = useState(dados.controls.aiChat)
   const [gravar, setGravar] = useState(dados.controls.recordedVoices)
   const [ditar, setDitar] = useState(false)
@@ -147,11 +148,12 @@ function Escolhas({
   const zappy = itens.find((item) => item.purpose === 'conversational_ai')
   const escola = dados.school
   const escolaBloqueia = escola && (schoolTurnsZappyOff(escola) || schoolZappyUnconfirmed(escola))
+  const precisaAceite = piloto && zappy?.state !== 'allowed'
   const impedimento = escolaBloqueia
     ? 'A escola restringe a conversa ou ainda não confirmou a regra.'
     : dados.zappyInTools === false
       ? 'A conversa ainda não está disponível nesta faixa.'
-      : zappy?.state === 'denied' || zappy?.state === 'withdrawn'
+      : precisaAceite || zappy?.state === 'denied' || zappy?.state === 'withdrawn'
         ? 'Veja a decisão em Conversa com o Zappy.'
         : null
   const [podeLer] = useState(() => voz?.state === 'pending' && !voz.versionChanged)
@@ -339,10 +341,23 @@ function Escolhas({
           MessageCircle,
           'Conversar com o Zappy',
           impedimento ?? 'Pedir dicas ao Zappy no Estúdio e no Pensa.',
-          ai,
+          piloto ? ai && !impedimento : ai,
           setAi,
           !!impedimento,
         )}
+        {precisaAceite && zappy && !escolaBloqueia && dados.zappyInTools === true ? (
+          <button
+            type="button"
+            className="sz-btn-outline mb-4 min-h-11 text-sm"
+            disabled={salvando || mudarVoz || !!liberarDitado}
+            onClick={() => {
+              fechar(false)
+              decidir(zappy)
+            }}
+          >
+            Ver autorização da conversa
+          </button>
+        ) : null}
         {opcao(
           AudioLines,
           'Gravar a voz dos personagens',
