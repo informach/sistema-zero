@@ -608,8 +608,15 @@ await runKidsComponentBrowser(
         .getByRole('heading', { name: 'Preparar', exact: true })
         .waitFor({ state: 'attached' })
       assert.equal(navigations.length, beforeNavigation + 2)
-      await next.focus()
+      // O resultado anterior é desmontado na troca otimista. Use a ação da
+      // própria mensagem e espere o registro no servidor, não só a troca local.
+      const retry = page.getByRole('alert').getByRole('button', { name: 'Tentar novamente' })
+      const registered = page.waitForResponse(
+        (r) => r.url().endsWith('/faisca-navigation/navigation') && r.ok(),
+      )
+      await retry.focus()
       await page.keyboard.press('Enter')
+      await registered
       await page
         .getByRole('heading', { name: 'Melhorar', exact: true })
         .waitFor({ state: 'attached' })
