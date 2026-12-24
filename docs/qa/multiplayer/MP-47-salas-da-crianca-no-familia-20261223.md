@@ -152,3 +152,12 @@ prancha nova; se ela confirmar que a proposta basta, a caixa pode ser marcada se
    (a decisão de produto que faltava em 23/12 foi tomada por ela na proposta da escola).
 2. Onde o plano pede o que as pranchas aprovadas não mostram (prazos, origem do direito), vale a
    proposta.
+
+### CI desta rodada (24/12/2026)
+
+Run completo [51585597997](https://github.com/informach/sistema-zero/actions/runs/51585597997), ref
+`qa/multiplayer-mp45-48-20261224-f`, SHA `9507b75a7563da59656fee16e229813d340db56a`: **verde na
+primeira tentativa** (34 jobs; `deploy-staging` pulado fora da staging). O ensaio
+`familia/e2e-multiplayer/supervisao.spec.ts` passou nos quatro casos no Chromium e no WebKit, e o
+teste novo "muitas salas no mesmo instante" passou no `ci-multiplayer` (Postgres real).
+

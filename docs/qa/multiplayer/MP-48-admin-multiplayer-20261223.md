@@ -155,3 +155,12 @@ Custos em dinheiro ficam na MP-54, como diz o post-it.
 
 1. Onde o plano pede colunas que as pranchas aprovadas não mostram, vale a proposta.
 2. O teste de cardinalidade usa o serviço de verdade (48 salas), sem inserir linhas à mão no banco.
+
+### CI desta rodada (24/12/2026)
+
+Run completo [51585597997](https://github.com/informach/sistema-zero/actions/runs/51585597997), ref
+`qa/multiplayer-mp45-48-20261224-f`, SHA `9507b75a7563da59656fee16e229813d340db56a`: **verde na
+primeira tentativa** (34 jobs; `deploy-staging` pulado fora da staging). O ensaio
+`familia/e2e-multiplayer/supervisao.spec.ts` passou nos quatro casos no Chromium e no WebKit, e o
+teste novo "muitas salas no mesmo instante" passou no `ci-multiplayer` (Postgres real).
+

@@ -170,4 +170,26 @@ A caixa da MP-45 na matriz fica aberta por esses itens.
 
 ## CI
 
-(preenchido no fim desta entrega)
+Run completo [51585597997](https://github.com/informach/sistema-zero/actions/runs/51585597997) na ref
+`qa/multiplayer-mp45-48-20261224-f`, SHA `9507b75a7563da59656fee16e229813d340db56a` (todo o código
+desta entrega e os recibos, com a `origin/staging` `e633732370` juntada): **verde na primeira
+tentativa**, 34 jobs aprovados e o `deploy-staging` pulado fora da staging. No
+`multiplayer-online-browser`, o ensaio da criança e do convidado pelo app Kids (com o Axe e as
+chamadas diretas do convidado) passou no Chromium e no WebKit, e o das telas do responsável e do
+Admin também; os quatro runners de tipos verdes; `ci-multiplayer` com o teste novo de muitas salas.
+
+Rodadas anteriores, superadas:
+
+- `-a` (run 51563477818) e `-b` (run 51563751611), canceladas: o `-b` mostrou o formato da página
+  da sala (Biome), corrigido; os tipos passaram nos quatro runners.
+- `-c` (run 51567085623, `c47bbbcde0`): o Axe achou o contraste do "Denunciar" (`929cd92c53`).
+- `-d` (run 51572642039, `929cd92c53`): o Axe passou no Chromium; no WebKit, a análise antes do
+  balão da reação deixava o balão sumir (3 s) da tela do convidado; a análise foi para depois
+  (`66d3c48097`). Os outros jobs do `-d` passaram.
+- `-e` (run 51582677060, `520690e9e0`, com a `origin/staging` que já trazia `f72c2f3f99`): reprovou os quatro runners de tipos, `ci-demais`, `arquipelago`, `ci-banco`,
+  `ci-pacotes`, `community-kids-e2e` e a compilação do Kids do ensaio, todos nos arquivos novos do
+  Explorador em `core/src/activity-games` (`aula-exp-ano.ts`, `x2-aulas.ts`, `x3-aulas.ts`,
+  `catalog-explorador-ano.ts`), que chegaram pela staging em `f72c2f3f99` e foram consertados na
+  própria staging depois (`6e062c0473`). Nada disso é desta entrega; o run foi cancelado.
+
+Os "CI focado" disparados pelos pushes foram cancelados e as refs antigas apagadas.

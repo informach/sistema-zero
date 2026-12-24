@@ -98,4 +98,9 @@ A caixa da MP-46 na matriz fica aberta pelo primeiro item.
 
 ## CI
 
-(preenchido no fim desta entrega)
+O mesmo run da MP-45: [51585597997](https://github.com/informach/sistema-zero/actions/runs/51585597997),
+ref `qa/multiplayer-mp45-48-20261224-f`, SHA `9507b75a7563da59656fee16e229813d340db56a`, **verde na
+primeira tentativa** (34 jobs; `deploy-staging` pulado fora da staging). O ensaio com as chamadas
+diretas do convidado passou no Chromium e no WebKit; `multiplayer-convidado`, `guest-access` e
+`sponsored-play` (Postgres real) passaram nos seus jobs. As rodadas anteriores estão no recibo da
+[MP-45](MP-45-sala-nas-telas-kids-e-adulto-20261224.md).
