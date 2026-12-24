@@ -657,6 +657,7 @@ function WorkspaceEditor({
             if (publication.current?.key !== key)
               publication.current = { key, id: crypto.randomUUID() }
             const form = new FormData()
+            if (input.familyRequest) form.set('familyRequest', '1')
             form.set('liveWorkspaceId', current.id)
             form.set('liveRevision', String(current.revision))
             form.set('title', input.title)
@@ -671,6 +672,11 @@ function WorkspaceEditor({
               signal: AbortSignal.timeout(60_000),
             })
             const result = await response.json()
+            if (response.status === 403 && result?.error?.code === 'MURAL_PEDIDO_DA_ATIVIDADE')
+              return { familyReview: 'required' as const }
+            if (response.ok && result?.familyReview === 'requested')
+              return { familyReview: 'requested' as const }
+            if (response.ok && input.familyRequest) throw new Error('Confira seu pedido no Mural.')
             if (!response.ok)
               throw new Error(
                 showcaseErrorMessage(
@@ -679,6 +685,7 @@ function WorkspaceEditor({
                 ),
               )
             return {
+              ...(result.awaitingModeration === true ? { awaitingModeration: true } : {}),
               muralUrl: result.muralUrl,
               playUrl: result.playUrl,
               ...(result.publicationId ? { publicationId: result.publicationId } : {}),

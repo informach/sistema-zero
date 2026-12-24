@@ -19,7 +19,7 @@ import {
 //    está na conta); quem põe o desenho na fila é o "Enviar", que guarda na conta o que está na tela
 //    antes de enviar. O V1 responde 503 `CREATION_SOURCE_MIGRATING`; a pílula diz, com calma, que o
 //    trabalho está guardado neste aparelho; quando a pausa acaba desfeita (o descongelamento), a fila
-//    esvazia no V1 sozinha, a pílula volta a "Guardado na sua conta" e o envio segue pela entrega de
+//    esvazia no V1 sozinha, sai o aviso de migração e o envio segue pela entrega de
 //    sempre.
 // 3. `canonical_subject` (a virada simulada): o rascunho vai ao transporte de todo sujeito
 //    (`/api/criacoes/aulas/...`), com o MESMO bloco e a base que este aparelho já conhecia (as marcas
@@ -260,7 +260,10 @@ await runKidsComponentBrowser(
       () => calls.slice(before).some((c) => c.path === `${V1}/commit` && c.mode === 'legacy'),
       60_000,
     )
-    await page.getByText('Guardado na sua conta').first().waitFor({ timeout: 60_000 })
+    // No Pinta da aula só avisos da nuvem ficam na barra. O "Salvo" local não
+    // prova sincronização. Confira a retirada do aviso e a revisão gravada na conta.
+    await page.getByText(MIGRANDO).first().waitFor({ state: 'hidden', timeout: 60_000 })
+    assert.ok(state.revision > legacyRevision, 'a conta confirmou a revisão depois da pausa')
     // O envio apertado na pausa termina sozinho, pela entrega de sempre.
     await page.getByText(/^Desenho enviado!/).waitFor({ timeout: 60_000 })
     assert.ok(

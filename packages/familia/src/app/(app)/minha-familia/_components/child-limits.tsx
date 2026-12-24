@@ -49,6 +49,7 @@ export function ChildLimits({
   readUsage = true,
   multiplayerControls = false,
   inicial,
+  inicio,
   aparelhos,
   arquipelago,
   irmaos,
@@ -59,6 +60,7 @@ export function ChildLimits({
   readUsage?: boolean
   /** Multiplayer aberto para as famílias (Etapa 5.2): mostra as chaves de jogar com outras pessoas. */
   multiplayerControls?: boolean
+  inicio?: (chaves: Chaves) => ReactNode
   inicial?: { controles: LeituraDasChaves; uso: Read<ChildUsageView> | null }
   /** O cartão dos aparelhos (coluna da esquerda, depois do tempo). */
   aparelhos?: ReactNode
@@ -71,7 +73,8 @@ export function ChildLimits({
   const { leitura } = chaves
   return (
     <div className="flex flex-col gap-5">
-      <p className="flex items-start gap-2.5">
+      {inicio?.(chaves)}
+      <p id="tempo-e-aparelhos" className="scroll-mt-24 flex items-start gap-2.5">
         <RotateCcw className="mt-1 size-5 shrink-0 text-(--ok)" aria-hidden />
         <span>
           <b>Tudo aqui volta atrás com um toque.</b>{' '}
@@ -133,7 +136,7 @@ export function ChildLimits({
   )
 }
 
-type Chaves = ReturnType<typeof useChaves>
+export type Chaves = ReturnType<typeof useChaves>
 
 /** A leitura das chaves e do tempo de uso, a gravação de uma chave por vez e o "Desfazer". */
 function useChaves(
@@ -542,8 +545,8 @@ function ChavesDaCrianca({
           'recordedVoices',
           'Gravar a própria voz nos projetos',
           `Deixar ${name} gravar a própria voz nos projetos`,
-          `Ligado: as falas ficam só no projeto de ${name}. Para ditar mensagens à equipe, veja Voz para recados na aba Autorizações.`,
-          `Desligado: ${name} não grava falas para os personagens. O ditado para a equipe fica em Autorizações, em Voz para recados.`,
+          `Ligado: as falas ficam só no projeto de ${name}. Para ditar mensagens à equipe, veja Voz para recados em Permissões.`,
+          `Desligado: ${name} não grava falas para os personagens. Para ditar mensagens à equipe, veja Voz para recados em Permissões.`,
           true,
         )}
         {multiplayer ? (

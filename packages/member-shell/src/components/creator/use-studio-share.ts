@@ -117,6 +117,7 @@ export function useStudioShare(
         }
         const res = await fetch('/api/studio/publish-standalone', { method: 'POST', body: form })
         const body = (await res.json().catch(() => null)) as {
+          awaitingModeration?: boolean
           muralUrl?: string
           playUrl?: string
           publicationId?: string
@@ -126,6 +127,7 @@ export function useStudioShare(
         } | null
         if (!res.ok) throw new Error(showcaseErrorMessage(body))
         return {
+          ...(body?.awaitingModeration === true ? { awaitingModeration: true } : {}),
           muralUrl: body?.muralUrl,
           playUrl: body?.playUrl,
           publicationId: body?.publicationId,
