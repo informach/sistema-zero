@@ -14,7 +14,12 @@ import { FirstStepsTour } from './FirstStepsTour'
 function mount(tour: boolean, explorador = false) {
   const stores = createStudioStores({ persistence: 'none' })
   stores.project.setState({
-    project: createEmptyProject('01J0000000000000000000TOUR', 'Meu jogo'),
+    project: {
+      ...createEmptyProject('01J0000000000000000000TOUR', 'Meu jogo'),
+      ...(explorador
+        ? { installedExtensions: [{ id: 'cena-viva', version: '0.1.0', installedAt: 1 }] }
+        : {}),
+    },
     editingAccess: 'author',
   } as never)
   const wrap = (node: ReactElement) => (
@@ -43,6 +48,7 @@ describe('FirstStepsTour', () => {
     mount(true, true)
     await wait(1400)
     expect(screen.getByRole('dialog').textContent).toContain('1 de 2')
+    expect(screen.getByRole('dialog').textContent).toContain('Abra uma gaveta colorida')
     fireEvent.click(screen.getByRole('button', { name: 'Próximo' }))
     expect(screen.getByRole('dialog').textContent).toContain('Rodar')
     expect(screen.queryByRole('button', { name: 'Próximo' })).toBeNull()

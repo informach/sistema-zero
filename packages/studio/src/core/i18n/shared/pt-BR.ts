@@ -88,6 +88,7 @@ export const ptBR: Record<string, string> = {
   'tour.skip': 'Pular',
   'tour.next': 'Próximo',
   'tour.done': 'Começar!',
+  'tour.drawers': 'Abra uma gaveta colorida. Toque no bloco que você quer usar no seu jogo.',
   'tour.palette':
     'Os blocos moram aqui. Abra uma categoria e arraste um bloco para a área de montagem.',
   'tour.areas':

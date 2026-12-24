@@ -62,6 +62,32 @@ describe('"Uma mudança, um teste" do Explorador (L8)', () => {
     expect(lembrete()?.dataset.mudancas).toBe('0')
   })
 
+  it('escolher um personagem não conta como mudança', () => {
+    const { codigo } = palco({ explorador: true })
+    const cena = (quem: string, passo = '') =>
+      `SZCenaViva.cena({\n  palco: "2d",\n  escolhido: "${quem}",\n  elenco: [],\n${passo}});\n`
+    codigo(cena('pronta:gato'))
+    const antes = lembrete()?.dataset.mudancas
+    codigo(cena('pronta:estrela'))
+    expect(lembrete()?.dataset.mudancas).toBe(antes)
+    // A primeira edição do projeto da aula acrescenta o comentário do alto.
+    codigo(`// Gerado pelo Sistema Zero Studio\n\n${cena('pronta:gato')}`)
+    expect(lembrete()?.dataset.mudancas).toBe(antes)
+    codigo(cena('pronta:estrela'))
+    codigo(cena('pronta:estrela', '  roteiros: [],\n'))
+    expect(lembrete()?.dataset.mudancas).toBe(String(Number(antes) + 1))
+  })
+
+  it('na aula, quem pôs os blocos que ela pediu só é convidado a rodar', () => {
+    const { codigo } = palco({ explorador: true, extensions: false })
+    codigo('eu.andar("direita", 1);')
+    codigo('eu.andar("cima", 1);')
+    expect(screen.getByRole('status').textContent).toBe(
+      'Você mudou 2 coisas. Aperte Rodar para ver o que elas fizeram.',
+    )
+    expect(lembrete()?.className).not.toContain('bg-amber-50')
+  })
+
   it('o "Voltar a uma versão" abre as Versões só no Estúdio livre', () => {
     const { stores } = palco({ explorador: true, extensions: true })
     act(() => screen.getByRole('button', { name: 'Voltar a uma versão' }).click())

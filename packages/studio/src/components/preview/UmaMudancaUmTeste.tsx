@@ -8,9 +8,11 @@ import { useStudioConfig } from '../../studio/config'
 /**
  * "Uma mudança, um teste" (proposta visual do Explorador de 11/12/2026, prancha F2; L8): o lembrete
  * curto embaixo do cabeçalho do palco, perto do Rodar. Conta as mudanças no programa desde o
- * último Rodar (cada código novo que os blocos geram; arrastar sem mudar o que o jogo faz não
- * conta) e sugere rodar depois de cada uma, como o guia do Explorador pede (depuração guiada, uma
- * correção de cada vez). Com as Versões ligadas, leva a elas ("Voltar a uma versão").
+ * último Rodar (cada código novo que os blocos geram; arrastar sem mudar o que o jogo faz e
+ * escolher um personagem não contam) e sugere rodar depois de cada uma, como o guia do Explorador
+ * pede (depuração guiada, uma correção de cada vez). Com as Versões ligadas, leva a elas ("Voltar
+ * a uma versão"). Na aula, que manda pôr dois ou três blocos e só então rodar, o lembrete não
+ * corrige quem seguiu a instrução: só convida a rodar (24/12/2026).
  *
  * Só no jeito do Explorador (`features.explorador`, que o host liga só num projeto da Cena Viva).
  * Textos em português, como a dica do Zappy da faixa: o Explorador é das plataformas em português.
@@ -20,17 +22,27 @@ export function UmaMudancaUmTeste(): JSX.Element | null {
 }
 
 /** A frase de agora, pela quantidade de mudanças desde o último Rodar. */
-export function fraseDoTeste(mudancas: number): string {
+export function fraseDoTeste(mudancas: number, aula = false): string {
   if (mudancas <= 0) return 'Mude uma coisa e aperte Rodar para ver o que ela fez.'
   if (mudancas === 1) return 'Você mudou 1 coisa. Aperte Rodar para ver o que ela fez.'
+  if (aula) return `Você mudou ${mudancas} coisas. Aperte Rodar para ver o que elas fizeram.`
   return `Você mudou ${mudancas} coisas sem rodar. Rode depois de cada mudança: fica fácil achar o que mudou.`
 }
+
+/**
+ * O código sem o que não muda o jogo: quem está escolhido no palco e o comentário do alto, que a
+ * primeira edição acrescenta ao projeto da aula.
+ */
+const doJogo = (code: string) =>
+  code.replace(/^(?:\/\/.*\n|\s*\n)+/, '').replace(/^ *escolhido: ".*",\n/m, '')
 
 function Lembrete(): JSX.Element {
   const config = useStudioConfig()
   const ui = useUIStoreApi()
   const projectId = useProjectStore((s) => s.project?.id ?? null)
-  const code = useProjectStore((s) => javaScriptProject(s.project)?.files['script.js'] ?? '')
+  const code = useProjectStore((s) =>
+    doJogo(javaScriptProject(s.project)?.files['script.js'] ?? ''),
+  )
   const rodadas = useUIStore((s) => s.cenaRodadas)
   const [mudancas, setMudancas] = useState(0)
   const ultimo = useRef(code)
@@ -51,8 +63,10 @@ function Lembrete(): JSX.Element {
     setMudancas(0)
   }, [rodadas])
 
-  const frase = fraseDoTeste(mudancas)
-  const alerta = mudancas > 1
+  // O Estúdio da aula é o que não tem a loja de extensões (`studio-block` do member-shell).
+  const aula = !config.extensions
+  const frase = fraseDoTeste(mudancas, aula)
+  const alerta = mudancas > 1 && !aula
   return (
     <section
       aria-label="Uma mudança, um teste"

@@ -13,7 +13,7 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Com o robô escolhido, ponha o Encostar e escolha o sapo. Embaixo, o Mudar cena com a floresta. Aperte Rodar e toque no sapo. Funcionou? Toque em Verificar projeto."
+        "text": "Com o robô escolhido, ponha o Encostar e escolha o sapo. Em Cena, toque no Mudar cena e escolha a floresta. Aperte Rodar e toque no sapo. Funcionou? Toque em Verificar projeto."
       }
     },
     {
@@ -25,7 +25,7 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Escolha o sapo. Ponha o Na cena e troque para a floresta. Embaixo, o Pular. Aperte Rodar e toque no sapo. Funcionou? Toque em Verificar projeto."
+        "text": "Escolha o sapo. Em Quando, toque no Na cena e troque para a floresta. Embaixo, o Pular. Aperte Rodar e toque no sapo. Funcionou? Toque em Verificar projeto."
       }
     },
     {

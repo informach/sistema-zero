@@ -83,6 +83,7 @@ export const en: Record<string, string> = {
   'tour.skip': 'Skip',
   'tour.next': 'Next',
   'tour.done': "Let's go!",
+  'tour.drawers': 'Open a colorful drawer. Tap the block you want to use in your game.',
   'tour.palette': 'The blocks live here. Open a category and drag a block to the workspace.',
   'tour.areas':
     'Each area runs in its own way: When it starts runs once, When it happens waits, While running repeats non-stop.',
