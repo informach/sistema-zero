@@ -596,8 +596,12 @@ com120s e o job com20min. O fluxo padrão local continua build+preview no mesmo 
 - O Estúdio da aula não tem a loja: no jogo JavaScript cujo motor abre a sala e ainda sem o
   Multiplayer, a aba aparece e oferece "Pôr o Multiplayer" (`installExtension`); outro motor mostra
   "Este motor ainda não abre a sala online."; no Python sem o Multiplayer, a aba não aparece.
-- Playground: `?multiplayer-escola=<aula>.<bloco>&multiplayer-online=…&pessoa=a` (o ensaio
-  `e2e/multiplayer-editor-online-school.spec.ts`, `playwright.multiplayer-online-school.config.ts`).
+- Ensaio no navegador: `e2e/multiplayer-editor-online-school.spec.ts`
+  (`playwright.multiplayer-online-school.config.ts`). A autora abre a sala pela página REAL do
+  Estúdio da aula do tablet no app Kids (não pelo playground), depois de pôr o Multiplayer; os alunos
+  entram pela entrada real do tablet (`e2e/fixtures/school-tablet-entry.ts`). O Turtle da escola
+  segue na bancada do Python (`e2e-runtime/python-online-kids.spec.ts`, `&escola=`): no Python
+  sem o Multiplayer a aba não aparece, e o modelo de aula não traz o Multiplayer.
 
 ## A aba "Jogar junto" da criança e a sala de quem entra (MP-45, 23/12/2026)
 
