@@ -1,5 +1,20 @@
 # CLAUDE.md — @sistemazero/members
 
+## Jogo hospedado do Mural: T + 12 meses (MP-26, 24/12/2026)
+
+`POST /members/internal/studio/hosted-play` (token interno + consumidor member-shell, sem gateway;
+`HostedPlayService`, contrato `@sistemazero/core/multiplayer/hosted-play`). O BFF pergunta antes de
+entregar qualquer coisa que execute um jogo do Mural. O dono vem do post visível no Hub
+(`/hub/internal/play-check`, agora com `authorAccountId`) e, na criança, do registro dos perfis
+(`kidsRegistry`): conta divergente ou perfil fora do registro = dono não comprovado (`ambiguous`).
+As fontes: TODAS as matrículas da conta (pendente não conta; vencida até a marca de vencida;
+revogada até a revogação) e, na criança, as licenças confirmadas do perfil (`profileEvidence`, na
+interseção com a vaga). A conta é a de `resolveHostedPlayRule` (Core). `dormant` só nega quando
+`hostedPlayRuleMode(process.env)` é `enforced` (só a staging); nos outros ambientes a resposta é
+`observed` e o jogo segue aberto. Hub ou registro fora: `HOSTED_PLAY_UNAVAILABLE` (503), nunca "pode".
+MP-27: a mesma leitura do autor responde `POST /members/internal/multiplayer/publication-author`
+(token do Multiplayer), para a sala de uma publicação. Testes: `tests/unit/studio-hosted-play.test.ts`.
+
 ## Os modelos do Molda e as ideias do Pensa com as marcas (19/12/2026, galerias da Faísca, migration 0345)
 
 As regras dos jogos do Estúdio e dos desenhos do Pinta (seções abaixo) valem também para os modelos

@@ -92,6 +92,9 @@ export function internalRoutes(deps: InternalRoutesDeps) {
         return {
           visible: res.visible,
           authorId: res.visible ? res.authorId : null,
+          // MP-26: a conta do autor (a regra de hospedagem do Members). Post antigo sem a conta
+          // guardada: `null`, e o Members trata o dono como não comprovado.
+          authorAccountId: res.visible ? res.authorAccountId : null,
           ...(body.audience === 'adult' ? { audience: 'adult' as const } : {}),
         }
       },

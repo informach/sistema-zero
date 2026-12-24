@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import { ADULT_AGE_BAND } from '@sistemazero/core/age-bands'
 import { createLogger, type Logger, serializeError } from '@sistemazero/core/logging'
+import { hostedPlayRuleMode } from '@sistemazero/core/multiplayer/hosted-play'
 import {
   type ProfileRevocation,
   sendProfileRevocation,
@@ -182,6 +183,7 @@ import { AuthorizeMultiplayerRoomRuntimeService } from './application/studio/aut
 import { AuthorizePublicRuntimeService } from './application/studio/authorize-public-runtime.service'
 import { AuthorizePythonAnalysisService } from './application/studio/authorize-python-analysis.service'
 import { FreeStudioAccessService } from './application/studio/free-studio-access.service'
+import { HostedPlayService } from './application/studio/hosted-play.service'
 import { PythonObjectiveNamespaceService } from './application/studio/python-objective-namespace.service'
 import { PythonObjectiveSourceAnalysisService } from './application/studio/python-objective-source-analysis.service'
 import { PythonProjectCheckerService } from './application/studio/python-project-checker.service'
@@ -2195,6 +2197,17 @@ export async function createApplication(env: Env): Promise<Application> {
     store: new DrizzlePensaBoardRepository(db, clock),
   })
   const multiplayerProof = multiplayerSessionProof(env, clock)
+  // MP-26/27: a regra comum dos jogos hospedados do Mural (T + 12 meses) e o autor da publicação
+  // para a sala. A regra só decide na staging (`hostedPlayRuleMode`); nos outros, é observada.
+  const accessRightsRows = new DrizzleAccessRightsRepository(db)
+  const hostedPlay = new HostedPlayService({
+    hub,
+    kidsRegistry,
+    entitlements,
+    profileEvidence: (profileId) => accessRightsRows.profileEvidence(profileId),
+    clock,
+    rule: hostedPlayRuleMode(process.env),
+  })
   const server = createServer({
     ...accessRightsHttpDeps(accessRights, env),
     multiplayerHosting: {
@@ -2214,7 +2227,9 @@ export async function createApplication(env: Env): Promise<Application> {
         publicNicknames: multiplayerProof.publicNicknames,
         standing: multiplayerProof.standing,
       }),
+      publicationAuthor: hostedPlay,
     },
+    hostedPlay,
     ...(adultRemovalPeer
       ? { adultRemovalPeer: { service: adultRemovalPeer, internalToken: env.INTERNAL_API_TOKEN } }
       : {}),
