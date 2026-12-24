@@ -111,6 +111,7 @@ export function Dialog({
   title,
   children,
   wide = false,
+  spacious = false,
   returnFocusTo,
 }: {
   open: boolean
@@ -118,6 +119,7 @@ export function Dialog({
   title: string
   children: ReactNode
   wide?: boolean
+  spacious?: boolean
   /** Quem recebe o foco ao fechar, no lugar de "quem estava focado ao abrir". */
   returnFocusTo?: RefObject<HTMLElement | null>
 }): JSX.Element | null {
@@ -172,7 +174,7 @@ export function Dialog({
         // saber que há um modal aberto (o `role` um painel do host também usa).
         data-molda-dialog=""
         tabIndex={-1}
-        className={`w-full ${wide ? 'max-w-2xl' : 'max-w-md'} max-h-full overflow-y-auto overscroll-contain rounded-2xl border-2 border-mld-border bg-mld-surface p-6 shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mld-accent`}
+        className={`w-full ${spacious ? 'max-w-5xl' : wide ? 'max-w-2xl' : 'max-w-md'} max-h-full overflow-y-auto overscroll-contain rounded-2xl border-2 border-mld-border bg-mld-surface p-6 shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mld-accent`}
       >
         <div className="flex items-start justify-between gap-3">
           <h2 id={titleId} className="mld-display text-xl text-mld-text">

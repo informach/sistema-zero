@@ -8,43 +8,45 @@
 
 [curious] Tem uma poça bem no meio. Por onde ele passa?
 
-[pleased, lively voice] Um passo para o lado, três para a frente e um de volta!
+[pleased, lively voice] Boa: ele dá a volta! Um passo para o lado, três para a frente e um de volta.
 
-[interested, animated voice] O robô também precisa de um caminho. Só que ele não escolhe: quem dá as ordens é você.
+[interested, animated voice] No jogo, um cachorro está bem no caminho do robô. Este jogo já está pronto, com o caminho planejado.
 
-[upbeat, encouraging voice] Toque em Rodar. Siga o robô com o dedo e descubra por onde ele passa.
+[upbeat, encouraging voice] Toque na bandeira verde. Siga o robô com o dedo e descubra por onde ele passa.
 
 [long pause]
 
-[pleased, lively voice] Agora o jogo é nosso, e a mesa está vazia.
+[pleased, lively voice] Oi! Lembra do robô que deu a volta no cachorro? Agora vamos montar o nosso jogo, e quem dá as ordens é você.
 
-[confident, clear, unhurried voice] Os blocos moram nestas gavetas coloridas. O primeiro bloco é o Começar, na gaveta amarela. O robô está dentro dele: este programa é do robô.
+[confident, clear, unhurried voice] Primeiro, toque em Expandir. Pronto: os blocos de um lado e o jogo do outro!
 
-[confident, clear, unhurried voice] Na gaveta azul mora o Andar. A seta diz para que lado. O número diz quantas casas.
+[confident, clear, unhurried voice] Os blocos moram nestas gavetas coloridas. O primeiro bloco é o Começar, na gaveta amarela. Olha o robô dentro dele: as ordens são para o robô.
 
-[curious] O cachorro está dormindo logo ali na frente. Para que lado o robô vai primeiro?
+[confident, clear, unhurried voice] Na gaveta azul mora o Andar. A seta diz para que lado. O número diz quantas casas. Cada quadrado do jogo é uma casa.
+
+[curious] O cachorro está logo ali na frente. Para que lado o robô vai primeiro?
 
 [pleased, lively voice] Eu escolho para cima! Rodar! O robô subiu uma casa.
 
-[upbeat, encouraging voice] Agora é a sua vez! Na gaveta amarela, toque no Começar. Na azul, toque no Andar. Mude a seta para cima. Aperte Rodar. Funcionou? Toque em Verificar projeto.
+[upbeat, encouraging voice] Agora é a sua vez! Na gaveta amarela, toque no Começar. Na azul, toque no Andar. Mude a seta para cima. Aperte Rodar, a bandeira verde. O robô subiu? Toque em Verificar projeto.
 
 [long pause]
 
-[pleased, lively voice] O robô já subiu.
+[pleased, lively voice] Oi! O nosso robô já sobe uma casa.
 
-[interested, animated voice] Agora falta passar por cima do cachorro e parar em cima do foguete.
+[interested, animated voice] Agora ele vai passar por cima do cachorro e parar em cima do foguete.
 
 [confident, clear, unhurried voice] Eu pego outro Andar, e ele encaixa embaixo do primeiro. O robô lê de cima para baixo: primeiro sobe, depois vai para o lado.
 
 [curious] Se eu deixar o número um, onde ele para? Uma casa só. Ainda está longe!
 
-[confident, clear, unhurried voice] Não preciso de mais blocos. Eu conto as casas até o foguete e troco o número.
+[confident, clear, unhurried voice] Não preciso de mais blocos: eu troco este número. Para descobrir quantas casas, eu conto cada uma em que ele vai pisar.
 
-[upbeat, encouraging voice] Agora é a sua vez! Na gaveta azul, toque no Andar. Conte as casas até ficar em cima do foguete. Mude o número do bloco. Aperte Rodar. Funcionou? Toque em Verificar projeto.
+[upbeat, encouraging voice] Agora é a sua vez! Toque em Expandir. Na gaveta azul, toque no Andar. Conte as casas até ficar em cima do foguete. Mude o número do bloco. Aperte Rodar. Ele parou em cima do foguete? Toque em Verificar projeto.
 
 [long pause]
 
-[pleased, lively voice] O robô está bem em cima do foguete.
+[pleased, lively voice] Oi! O nosso robô já para bem em cima do foguete.
 
 [curious] Que ordem falta para ele chegar?
 
@@ -52,11 +54,11 @@
 
 [interested, animated voice] E na gaveta rosa tem o Som, para comemorar a chegada. Rodar! Subiu, passou, desceu e tocou.
 
-[upbeat, encouraging voice] Agora é a sua vez! Na gaveta azul, toque no Andar. Mude a seta para baixo. Na gaveta rosa, toque no Som. Aperte Rodar. Funcionou? Toque em Verificar projeto.
+[upbeat, encouraging voice] Agora é a sua vez! Toque em Expandir. Na gaveta azul, toque no Andar. Mude a seta para baixo. Na gaveta rosa, toque no Som. Aperte Rodar. Ele chegou e tocou? Toque em Verificar projeto.
 
 [long pause]
 
-[pleased, lively voice] O seu robô chega ao foguete!
+[pleased, lively voice] Oi! O seu robô chega ao foguete!
 
 [interested, animated voice] Para mudar alguém de lugar, primeiro eu toco em Começo. Agora o foguete vai mudar de lugar.
 
@@ -66,7 +68,7 @@
 
 [interested, animated voice] Se quiser um desafio extra, faça o robô pular na chegada.
 
-[upbeat, encouraging voice] Agora é a sua vez! Toque em Começo, o botão azul. Leve o foguete com o dedo para outra casa. Aperte Rodar e veja o que falta. Mude uma coisa por vez, até ele chegar. Quando gostar do resultado, toque em Enviar meu projeto. Depois, toque em Enviar.
+[upbeat, encouraging voice] Agora é a sua vez! Toque em Expandir. Toque em Começo, o botão azul. Leve o foguete com o dedo para outra casa. Aperte Rodar e veja o que falta. Mude uma coisa por vez, até ele chegar. Quando gostar do resultado, toque em Enviar meu projeto. Depois, toque em Enviar.
 
 [pleased, lively voice] Este caminho quem planejou foi você!
 

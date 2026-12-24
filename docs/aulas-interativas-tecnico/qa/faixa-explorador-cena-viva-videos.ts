@@ -18,6 +18,8 @@ export const CURSO_DOS_VIDEOS = 'criacao-de-jogos-explorador'
 const HELENA = 'helena'
 const ZAPPY = 'zappy'
 const DEDE = 'dede-crianca'
+/** O Dedé de 12 anos, a idade dele na turma do Explorador. O robô explorador já foi gravado com ele. */
+const DEDE_12 = 'dede-inventor'
 const DEBINHA = 'debinha-crianca'
 const ESTUDIO = 'estudio-cena-viva'
 
@@ -216,11 +218,11 @@ const ENVIO: Parte[] = [
   },
 ]
 /** O fim do curso: o Estúdio sai e a turma comemora. */
-const festa = (diz: string): Batida =>
+const festa = (diz: string, dede = DEDE): Batida =>
   cena(
     diz,
     'A janela fecha. A Helena, o Dedé e a Debinha comemoram de frente para a câmera.',
-    [h('comemorar'), [DEDE, 'comemorar'], [DEBINHA, 'comemorar']],
+    [h('comemorar'), [dede, 'comemorar'], [DEBINHA, 'comemorar']],
     'fechar o curso',
   )
 const FIM_VERIFICAR =
@@ -246,13 +248,13 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
       {
         titulo: 'O caminho mais esperto',
         cenario: 'corredor-da-escola',
-        terminaEm: 'o jogo parado, com o contorno em Rodar',
+        terminaEm: 'o jogo parado, com o contorno no robô e a bandeira verde à vista',
         partes: [
           ...abertura('Este é o Zappy, o vaga-lume.', 'Hoje eu quero ajudar um robô!'),
           ENERGIA,
           cena(
             'Você vai montar um jogo em que um robô atravessa a floresta e chega ao foguete.',
-            'O palco do jogo entra ao lado da Helena: o robô, o cachorro dormindo no meio e o foguete.',
+            'O palco do jogo entra ao lado da Helena: o robô, o cachorro no meio e o foguete.',
             [h('apresentar')],
             'mostrar o que ela vai fazer',
             ['palco-floresta', 'aparecer'],
@@ -261,51 +263,74 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           VIVA,
           cena(
             'Olha o Dedé: ele quer chegar até a porta.',
-            'O Dedé numa ponta do corredor, a porta na outra. Uma poça no meio, com um rodo ao lado.',
-            [[DEDE, 'apontar-d']],
+            'O Dedé numa ponta do corredor, a porta na outra. Uma poça no meio do piso de quadrados.',
+            [[DEDE_12, 'apontar-d']],
             'situar',
             ['porta', 'contorno-progressivo'],
           ),
           CURIOSA,
           pensa(
             'Tem uma poça bem no meio. Por onde ele passa?',
-            'O Dedé olha para a poça e fica parado, pensando.',
+            'O Dedé olha para a poça e pensa. Nenhum caminho aparece no chão.',
           ),
           ALEGRE,
           cena(
-            'Um passo para o lado, três para a frente e um de volta!',
-            'O Dedé contorna a poça. Uma seta fica no chão a cada passo. A mochila balança.',
-            [[DEDE, 'andar']],
+            'Boa: ele dá a volta!',
+            'O Dedé aponta para o lado da poça, perto da câmera.',
+            [[DEDE_12, 'comemorar']],
+            'confirmar a ideia da criança',
+          ),
+          cena(
+            'Um passo para o lado, três para a frente e um de volta.',
+            'O Dedé contorna a poça, um quadrado por vez. Uma seta fica no chão a cada passo.',
+            [[DEDE_12, 'andar']],
             'mostrar o desvio',
-            ['dede-crianca', 'trajeto'],
+            [DEDE_12, 'trajeto'],
           ),
           VIVA,
-          'O robô também precisa de um caminho.',
           ve(
-            'Só que ele não escolhe: quem dá as ordens é você.',
-            'palco-floresta',
-            'O palco do jogo pronto em cheio. O robô parado, o cachorro dormindo no meio, o foguete no fim.',
+            'No jogo, um cachorro está bem no caminho do robô.',
+            'cachorro',
+            'O palco do jogo pronto em cheio. O robô parado, o cachorro no meio, o foguete no fim.',
           ),
+          'Este jogo já está pronto, com o caminho planejado.',
           ANIMA,
           ve(
-            'Toque em Rodar.',
+            'Toque na bandeira verde.',
             'botao-rodar',
-            'Rodar, o botão verde em cima do palco, ganha um contorno.',
+            'A bandeira verde, em cima do palco, ganha um contorno, e o dedo toca nela. O jogo pronto não escreve o nome do botão.',
           ),
-          ve(
+          roda(
             'Siga o robô com o dedo e descubra por onde ele passa.',
             'robo',
-            'O contorno passa para o robô, que continua parado.',
+            'O jogo pronto roda: o robô desce, passa por baixo do cachorro, sobe até o foguete e toca o sino. O dedo segue junto.',
           ),
         ],
       },
       montagem(
         'A primeira ordem',
         ALEGRE,
+        OI_DE_NOVO,
+        roda(
+          'Lembra do robô que deu a volta no cachorro?',
+          'robo',
+          'O jogo pronto da primeira parte: o robô passa por baixo do cachorro e chega ao foguete.',
+        ),
         ve(
-          'Agora o jogo é nosso, e a mesa está vazia.',
+          'Agora vamos montar o nosso jogo, e quem dá as ordens é você.',
           'mesa',
-          'O Estúdio inteiro: a coluna da esquerda, a mesa vazia no meio e o palco à direita.',
+          'O Estúdio da aula, com a mesa vazia.',
+        ),
+        CALMA,
+        ve(
+          'Primeiro, toque em Expandir.',
+          'botao-expandir',
+          'O Estúdio como a aula mostra. A mão toca em Expandir, o botão em cima do Estúdio, à direita.',
+        ),
+        ve(
+          'Pronto: os blocos de um lado e o jogo do outro!',
+          'mesa',
+          'O Estúdio ocupa a tela: a coluna das gavetas, a mesa vazia no meio e o palco à direita.',
         ),
         CALMA,
         ve(
@@ -319,7 +344,11 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           'Começar',
           'Ele aparece na mesa, com o robô dentro.',
         ),
-        'O robô está dentro dele: este programa é do robô.',
+        ve(
+          'Olha o robô dentro dele: as ordens são para o robô.',
+          'bloco-comecar',
+          'A câmera aproxima o bloco, e o robô ganha um contorno.',
+        ),
         CALMA,
         pega('Na gaveta azul mora o Andar.', 'mover', 'Andar'),
         ve(
@@ -327,10 +356,15 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           'bloco-andar',
           'A seta do bloco ganha um contorno e, depois, o número 1.',
         ),
+        ve(
+          'Cada quadrado do jogo é uma casa.',
+          'palco-floresta',
+          'O palco de perto. Algumas casas da grade ganham um contorno, uma de cada vez.',
+        ),
         CURIOSA,
         pensa(
-          'O cachorro está dormindo logo ali na frente. Para que lado o robô vai primeiro?',
-          'O palco com o robô parado. Uma seta para cada lado aparece em volta dele.',
+          'O cachorro está logo ali na frente. Para que lado o robô vai primeiro?',
+          'O palco com o robô parado. Nenhuma seta aparece.',
         ),
         ALEGRE,
         ve(
@@ -343,28 +377,38 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           'robo',
           'A mão toca em Rodar. O robô sobe uma casa, e o bloco Andar acende junto.',
         ),
-        ...vez(
-          'O robô volta ao começo e a mesa fica vazia, como a da criança.',
-          pega('Na gaveta amarela, toque no Começar.', 'quando', 'Começar', 'Ele aparece na mesa.'),
-          pega('Na azul, toque no Andar.', 'mover', 'Andar'),
-          ve(
-            'Mude a seta para cima.',
-            'menu-de-setas',
-            'A mão toca na seta do bloco e escolhe a que aponta para cima.',
-          ),
-          rodar('Aperte Rodar.', 'O robô sobe uma casa.'),
+        ANIMA,
+        ve(
+          'Agora é a sua vez!',
+          'mesa',
+          'A mesa volta a ficar vazia, e o robô volta ao começo, como no jogo da criança.',
         ),
+        pega('Na gaveta amarela, toque no Começar.', 'quando', 'Começar', 'Ele aparece na mesa.'),
+        pega('Na azul, toque no Andar.', 'mover', 'Andar'),
+        ve(
+          'Mude a seta para cima.',
+          'menu-de-setas',
+          'A mão toca na seta do bloco e escolhe a que aponta para cima.',
+        ),
+        rodar('Aperte Rodar, a bandeira verde.', 'O robô sobe uma casa.'),
+        ve('O robô subiu?', 'robo', 'O robô uma casa acima, no palco de perto.'),
+        VERIFICAR,
       ),
       montagem(
         'Por cima do cachorro',
         ALEGRE,
+        OI_DE_NOVO,
         ve(
-          'O robô já subiu.',
+          'O nosso robô já sobe uma casa.',
           'palco-floresta',
-          'O robô uma casa acima, com o cachorro dormindo embaixo.',
+          'O Estúdio com o Começar e o primeiro Andar. O robô está uma casa acima, com o cachorro mais à frente.',
         ),
         VIVA,
-        'Agora falta passar por cima do cachorro e parar em cima do foguete.',
+        ve(
+          'Agora ele vai passar por cima do cachorro e parar em cima do foguete.',
+          'palco-floresta',
+          'O palco de perto. O cachorro ganha um contorno e, depois, a casa em cima do foguete.',
+        ),
         CALMA,
         pega(
           'Eu pego outro Andar, e ele encaixa embaixo do primeiro.',
@@ -375,12 +419,12 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
         ve(
           'O robô lê de cima para baixo: primeiro sobe, depois vai para o lado.',
           'grupo-comecar',
-          'Um contorno passa pelos blocos, um de cada vez, de cima para baixo.',
+          'Um contorno passa pelos dois Andar, um de cada vez, de cima para baixo.',
         ),
         CURIOSA,
         pensa(
           'Se eu deixar o número um, onde ele para?',
-          'O robô em cima da primeira casa. O bloco mostra a seta para a direita e o número 1.',
+          'O robô no começo. O bloco mostra a seta para a direita e o número 1.',
         ),
         roda(
           'Uma casa só. Ainda está longe!',
@@ -388,40 +432,62 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           'A mão toca em Rodar. O robô sobe, anda uma casa e para antes do cachorro.',
         ),
         CALMA,
-        'Não preciso de mais blocos.',
         ve(
-          'Eu conto as casas até o foguete e troco o número.',
+          'Não preciso de mais blocos: eu troco este número.',
+          'numero-do-andar',
+          'O número do segundo Andar ganha um contorno.',
+        ),
+        ve(
+          'Para descobrir quantas casas, eu conto cada uma em que ele vai pisar.',
+          'palco-floresta',
+          'Com o robô em cima da primeira casa, os quadrados até o foguete acendem, um a um. Nenhum número aparece.',
+        ),
+        ANIMA,
+        ve(
+          'Agora é a sua vez!',
+          'mesa',
+          'O segundo Andar some, como na mesa da criança. O Estúdio está grande: ela já tocou em Expandir.',
+        ),
+        ve(
+          'Toque em Expandir.',
+          'botao-expandir',
+          'O botão em cima do Estúdio, à direita. A mão toca nele.',
+        ),
+        pega('Na gaveta azul, toque no Andar.', 'mover', 'Andar'),
+        ve(
+          'Conte as casas até ficar em cima do foguete.',
+          'palco-floresta',
+          'O dedo passa pelas casas, no ar, sem número escrito.',
+        ),
+        ve(
+          'Mude o número do bloco.',
           'menu-de-casas',
-          'As casas até o foguete acendem, uma a uma. Depois a mão toca no número do bloco, e o menu abre.',
+          'A mão toca no número do segundo Andar. O menu abre, com um a cinco, e nenhum fica marcado.',
         ),
-        ...vez(
-          'O segundo Andar some, como na mesa da criança.',
-          pega('Na gaveta azul, toque no Andar.', 'mover', 'Andar'),
-          ve(
-            'Conte as casas até ficar em cima do foguete.',
-            'palco-floresta',
-            'As casas entre o robô e o foguete piscam, sem número escrito.',
-          ),
-          ve(
-            'Mude o número do bloco.',
-            'menu-de-casas',
-            'A mão toca no número do segundo Andar. O menu abre, com um a cinco, e nenhum fica marcado.',
-          ),
-          rodar('Aperte Rodar.', 'O robô sobe e começa a andar. A câmera volta para a mão.'),
+        rodar(
+          'Aperte Rodar.',
+          'A bandeira verde ganha um contorno. O número continua com a criança.',
         ),
+        ve(
+          'Ele parou em cima do foguete?',
+          'casa-em-cima-do-foguete',
+          'O contorno marca a casa de cima do foguete, sem o robô: a resposta está no jogo da criança.',
+        ),
+        VERIFICAR,
       ),
       montagem(
         'A chegada',
         ALEGRE,
+        OI_DE_NOVO,
         ve(
-          'O robô está bem em cima do foguete.',
+          'O nosso robô já para bem em cima do foguete.',
           'palco-floresta',
-          'O robô uma casa acima do foguete. O cachorro continua dormindo.',
+          'O Estúdio com os dois Andar. O robô está uma casa acima do foguete, e o cachorro continua no lugar dele.',
         ),
         CURIOSA,
         pensa(
           'Que ordem falta para ele chegar?',
-          'Um contorno passa pelo robô e pelo foguete, embaixo dele.',
+          'O palco de perto, com o robô e o foguete embaixo dele. Nenhuma seta aparece.',
         ),
         CALMA,
         pega('Falta descer. Mais um Andar!', 'mover', 'Andar'),
@@ -440,27 +506,34 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
         roda(
           'Rodar! Subiu, passou, desceu e tocou.',
           'robo',
-          'A mão toca em Rodar. O robô faz o caminho inteiro, encosta no foguete, e ondas de som saem dele.',
+          'A mão toca em Rodar. O robô faz o caminho inteiro, encosta no foguete, e as palmas tocam.',
         ),
-        ...vez(
-          'Os dois últimos blocos somem, como na mesa da criança.',
-          pega('Na gaveta azul, toque no Andar.', 'mover', 'Andar'),
-          ve(
-            'Mude a seta para baixo.',
-            'menu-de-setas',
-            'A mão toca na seta do bloco novo e escolhe a que aponta para baixo.',
-          ),
-          pega('Na gaveta rosa, toque no Som.', 'som', 'Som'),
-          rodar('Aperte Rodar.', 'O robô chega ao foguete, e o som toca.'),
+        ANIMA,
+        ve('Agora é a sua vez!', 'mesa', 'Os dois últimos blocos somem, como na mesa da criança.'),
+        ve(
+          'Toque em Expandir.',
+          'botao-expandir',
+          'O botão em cima do Estúdio, à direita. A mão toca nele.',
         ),
+        pega('Na gaveta azul, toque no Andar.', 'mover', 'Andar'),
+        ve(
+          'Mude a seta para baixo.',
+          'menu-de-setas',
+          'A mão toca na seta do bloco novo e escolhe a que aponta para baixo.',
+        ),
+        pega('Na gaveta rosa, toque no Som.', 'som', 'Som'),
+        rodar('Aperte Rodar.', 'O robô chega ao foguete, e o som toca.'),
+        ve('Ele chegou e tocou?', 'robo', 'O robô com o foguete, no palco de perto.'),
+        VERIFICAR,
       ),
       doSeuJeito(
         'O caminho do seu jeito',
         ALEGRE,
+        OI_DE_NOVO,
         ve(
           'O seu robô chega ao foguete!',
           'palco-floresta',
-          'O robô ao lado do foguete, no fim do caminho.',
+          'O Estúdio com o programa inteiro. O robô está com o foguete, no fim do caminho.',
         ),
         VIVA,
         comeco(
@@ -483,9 +556,8 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           'A mão toca em Rodar. O robô faz o caminho antigo e para longe do foguete.',
         ),
         APOIO,
-        'Errar faz parte!',
         ve(
-          'Eu olho onde ele parou e mudo uma coisa só.',
+          'Errar faz parte! Eu olho onde ele parou e mudo uma coisa só.',
           'grupo-comecar',
           'O último Andar ganha um contorno. A mão troca a seta dele para cima.',
         ),
@@ -506,16 +578,18 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           'mesa',
           'O foguete volta ao lugar de antes, como no jogo da criança.',
         ),
+        ve(
+          'Toque em Expandir.',
+          'botao-expandir',
+          'O botão em cima do Estúdio, à direita. A mão toca nele.',
+        ),
         comeco('Toque em Começo, o botão azul.', 'O robô volta para a primeira casa.'),
         ve(
           'Leve o foguete com o dedo para outra casa.',
           'foguete',
-          'A mão segura o foguete e mostra várias casas livres, sem soltar.',
+          'A mão segura o foguete e mostra uma casa livre. A escolha é da criança.',
         ),
-        rodar(
-          'Aperte Rodar e veja o que falta.',
-          'O robô sai do lugar. A câmera volta para a mesa.',
-        ),
+        rodar('Aperte Rodar e veja o que falta.', 'O robô sai do lugar.'),
         ve(
           'Mude uma coisa por vez, até ele chegar.',
           'grupo-comecar',
@@ -523,7 +597,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
         ),
         ...ENVIO,
         ALEGRE,
-        festa('Este caminho quem planejou foi você!'),
+        festa('Este caminho quem planejou foi você!', DEDE_12),
       ),
     ],
   },
@@ -2838,7 +2912,7 @@ function montar(rascunho: Rascunho): Omit<ClipeDaAula, 'id' | 'aula' | 'parte' |
       linhas.push({ ancora: diz, ...linha })
     }
   }
-  const elenco = [HELENA, ZAPPY, DEDE, DEBINHA].filter(
+  const elenco = [HELENA, ZAPPY, DEDE, DEDE_12, DEBINHA].filter(
     (id) => id === HELENA || linhas.some((l) => l.poses.some(([quem]) => quem === id)),
   )
   const objetos = [

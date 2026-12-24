@@ -1,3 +1,4 @@
+import { facePatch, faceSize, faceSkin, sheetWidth } from '../model/expressions'
 import { sceneFormatVersionWithoutArquiteto } from '../scene/arquitetoFormat'
 import type { MoldaSceneDocument } from '../scene/document'
 import { buildSceneGeometry } from '../scene/geometry'
@@ -8,7 +9,7 @@ import { SceneGlbMaterials } from './SceneGlbMaterials'
 import { prepareSceneGlbAnimations } from './sceneGlbAnimations'
 import { renameSceneGlbBones } from './sceneGlbBoneNames'
 import { prepareSceneGlbGeometry } from './sceneGlbGeometry'
-import { prepareSceneGlbHierarchy } from './sceneGlbHierarchy'
+import { MAX_SCENE_GLB_NODES, prepareSceneGlbHierarchy } from './sceneGlbHierarchy'
 import { type SceneGlbIssue, SceneGlbLossError } from './sceneGlbReport'
 import { prepareSceneGlbSkin } from './sceneGlbSkin'
 
@@ -130,6 +131,64 @@ export function encodeSceneGlb(
     }
     for (const target of bindings) {
       hierarchy.nodes[target]!.mesh = mesh
+      let faceNode: number | undefined
+      const parent = hierarchy.nodes[target]!
+      if (node.expressionFace && !parent.extras.molda.mirrorId) {
+        const patch = facePatch(sourceGeometry, node.expressionFace, geometry.built)
+        requireScene(
+          !!patch,
+          'export.face',
+          'Toque na peça e recoloque a carinha antes de exportar.',
+        )
+        const count = patch.positions.length / 3
+        requireScene(
+          count <= 65535 && hierarchy.nodes.length < MAX_SCENE_GLB_NODES,
+          'export.face',
+          'Simplifique a peça com a carinha para exportar.',
+        )
+        faceNode = hierarchy.nodes.length
+        const skin = portableSkin
+          ? faceSkin(patch, portableSkin.draw.indices, portableSkin.draw.weights)
+          : null
+        parent.children ??= []
+        parent.children.push(hierarchy.nodes.length)
+        hierarchy.nodes.push({
+          name: 'molda-carinha',
+          translation: [0, 0, 0],
+          rotation: [0, 0, 0, 1],
+          scale: [1, 1, 1],
+          mesh: meshes.length,
+          extras: { molda: { sourceId, role: 'node' }, szCarinha: 1, szSemContato: true },
+        })
+        meshes.push({
+          name: 'Carinha',
+          primitives: [
+            {
+              attributes: {
+                ...(skin
+                  ? {
+                      JOINTS_0: binary.joints(skin.indices),
+                      WEIGHTS_0: binary.floats(skin.weights, 'VEC4', false, 34962),
+                    }
+                  : {}),
+                POSITION: binary.floats(Float32Array.from(patch.positions), 'VEC3', true, 34962),
+                NORMAL: binary.floats(Float32Array.from(patch.normals), 'VEC3', false, 34962),
+                TEXCOORD_0: binary.floats(
+                  Float32Array.from(patch.uvs, (v, i) => (i % 2 ? v : (v * faceSize) / sheetWidth)),
+                  'VEC2',
+                  false,
+                  34962,
+                ),
+              },
+              indices: binary.indices(Uint16Array.from({ length: count }, (_, i) => i)),
+              material: materials.face(sourceId, node.expressionFace),
+              mode: 4,
+            },
+          ],
+        })
+        triangles += count / 3
+        drawCalls++
+      }
       const placement = hierarchy.skins.get(target)
       if (placement && portableSkin) {
         const key = JSON.stringify([placement.binding.id, placement.joints])
@@ -146,6 +205,7 @@ export function encodeSceneGlb(
           })
         }
         hierarchy.nodes[target]!.skin = skin
+        if (faceNode !== undefined) hierarchy.nodes[faceNode]!.skin = skin
       }
     }
     triangles += geometry.triangles * bindings.length

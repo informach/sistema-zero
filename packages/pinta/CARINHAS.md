@@ -17,8 +17,10 @@ As poses usam a mesma posição, escala e inclinação de rosto. Ao desenhar uma
 - O núcleo `@sistemazero/core/character-face` define o estilo, as opções e a ordem fixa dos conjuntos. `sprite.faceRows` indica as linhas de um conjunto. A ordem é normal, feliz, triste, bravo e surpreso. O primeiro conjunto continua utilizável por leitores que só reproduzem animações. Uma folha com carinhas não deve oferecer quatro poses novas.
 - As expressões não afetam a área de colisão do corpo. Quadros pequenos são ampliados por fator inteiro na ponte para dar nitidez ao rosto. Os limites de transferência do Estúdio continuam valendo.
 - O Cena Viva 2D recorta a pose na expressão ativa. Em 3D a textura da figura plana também depende da expressão. Um desenho sem configuração mantém a arte original e recebe um balão. Os personagens oficiais com expressões próprias continuam usando a arte do catálogo.
-- Para os modelos nativos 3D, consulte a [proposta do Molda](../molda/CARINHAS.md).
+- Para os modelos nativos 3D, consulte o [guia do Molda](../molda/CARINHAS.md).
 
 ## Conferência
 
 Crie duas poses com o corpo diferente, personalize uma emoção e mantenha as demais automáticas. Salve, reabra e teste no Cena Viva 2D e 3D. Confira a troca de pose, espelho, reinício e um desenho sem carinha no mesmo palco. Confira ainda a remoção e o desfazer, a cópia de segurança e o envio do personagem atualizado.
+
+Para usar em código, veja [Carinhas no Studio Pro e em outras extensões](../studio/CARINHAS.md). A edição de sprites também está disponível no bloco de aula.

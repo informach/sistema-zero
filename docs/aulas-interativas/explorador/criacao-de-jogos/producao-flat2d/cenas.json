@@ -6,10 +6,10 @@
       "clipe": "criacao-de-jogos-explorador-a01-p01",
       "aula": 1,
       "titulo": "O caminho mais esperto",
-      "duracaoEstimadaS": 47,
-      "elenco": ["helena", "zappy", "dede-crianca"],
+      "duracaoEstimadaS": 50,
+      "elenco": ["helena", "zappy", "dede-inventor"],
       "cenario": "corredor-da-escola",
-      "objetos": ["palco-floresta", "porta", "botao-rodar", "robo"],
+      "objetos": ["palco-floresta", "porta", "cachorro", "botao-rodar", "robo"],
       "planos": [
         {
           "ancora": "Oi! Eu sou a Helena.",
@@ -40,22 +40,26 @@
           "plano": "conjunto"
         },
         {
-          "ancora": "Um passo para o lado, três para a frente e um de volta!",
+          "ancora": "Boa: ele dá a volta!",
           "plano": "conjunto"
         },
         {
-          "ancora": "Só que ele não escolhe: quem dá as ordens é você.",
-          "plano": "detalhe",
-          "alvo": "palco-floresta"
+          "ancora": "Um passo para o lado, três para a frente e um de volta.",
+          "plano": "conjunto"
         },
         {
-          "ancora": "Toque em Rodar.",
+          "ancora": "No jogo, um cachorro está bem no caminho do robô.",
+          "plano": "detalhe",
+          "alvo": "cachorro"
+        },
+        {
+          "ancora": "Toque na bandeira verde.",
           "plano": "detalhe",
           "alvo": "botao-rodar"
         },
         {
           "ancora": "Siga o robô com o dedo e descubra por onde ele passa.",
-          "plano": "detalhe",
+          "plano": "proximo",
           "alvo": "robo"
         }
       ],
@@ -95,7 +99,7 @@
           "ancora": "Você vai montar um jogo em que um robô atravessa a floresta e chega ao foguete.",
           "alvo": "palco-floresta",
           "mecanismo": "aparecer",
-          "detalhe": "O palco do jogo entra ao lado da Helena: o robô, o cachorro dormindo no meio e o foguete."
+          "detalhe": "O palco do jogo entra ao lado da Helena: o robô, o cachorro no meio e o foguete."
         },
         {
           "ancora": "Vamos começar?",
@@ -105,14 +109,14 @@
         },
         {
           "ancora": "Olha o Dedé: ele quer chegar até a porta.",
-          "alvo": "dede-crianca",
+          "alvo": "dede-inventor",
           "pose": "apontar-d"
         },
         {
           "ancora": "Olha o Dedé: ele quer chegar até a porta.",
           "alvo": "porta",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O Dedé numa ponta do corredor, a porta na outra. Uma poça no meio, com um rodo ao lado."
+          "detalhe": "O Dedé numa ponta do corredor, a porta na outra. Uma poça no meio do piso de quadrados."
         },
         {
           "ancora": "Tem uma poça bem no meio. Por onde ele passa?",
@@ -121,59 +125,86 @@
           "pausaS": 3
         },
         {
-          "ancora": "Um passo para o lado, três para a frente e um de volta!",
-          "alvo": "dede-crianca",
+          "ancora": "Boa: ele dá a volta!",
+          "alvo": "dede-inventor",
+          "pose": "comemorar"
+        },
+        {
+          "ancora": "Um passo para o lado, três para a frente e um de volta.",
+          "alvo": "dede-inventor",
           "pose": "andar"
         },
         {
-          "ancora": "Um passo para o lado, três para a frente e um de volta!",
-          "alvo": "dede-crianca",
+          "ancora": "Um passo para o lado, três para a frente e um de volta.",
+          "alvo": "dede-inventor",
           "mecanismo": "trajeto",
-          "detalhe": "O Dedé contorna a poça. Uma seta fica no chão a cada passo. A mochila balança."
+          "detalhe": "O Dedé contorna a poça, um quadrado por vez. Uma seta fica no chão a cada passo."
         },
         {
-          "ancora": "Só que ele não escolhe: quem dá as ordens é você.",
-          "alvo": "palco-floresta",
+          "ancora": "No jogo, um cachorro está bem no caminho do robô.",
+          "alvo": "cachorro",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O palco do jogo pronto em cheio. O robô parado, o cachorro dormindo no meio, o foguete no fim."
+          "detalhe": "O palco do jogo pronto em cheio. O robô parado, o cachorro no meio, o foguete no fim."
         },
         {
-          "ancora": "Toque em Rodar.",
+          "ancora": "Toque na bandeira verde.",
           "alvo": "botao-rodar",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "Rodar, o botão verde em cima do palco, ganha um contorno."
+          "detalhe": "A bandeira verde, em cima do palco, ganha um contorno, e o dedo toca nela. O jogo pronto não escreve o nome do botão."
         },
         {
           "ancora": "Siga o robô com o dedo e descubra por onde ele passa.",
           "alvo": "robo",
-          "mecanismo": "contorno-progressivo",
-          "detalhe": "O contorno passa para o robô, que continua parado."
+          "mecanismo": "mover",
+          "detalhe": "O jogo pronto roda: o robô desce, passa por baixo do cachorro, sobe até o foguete e toca o sino. O dedo segue junto."
         }
       ],
-      "terminaEm": "o jogo parado, com o contorno em Rodar"
+      "terminaEm": "o jogo parado, com o contorno no robô e a bandeira verde à vista"
     },
     {
       "clipe": "criacao-de-jogos-explorador-a01-p02",
       "aula": 1,
       "titulo": "A primeira ordem",
-      "duracaoEstimadaS": 48,
+      "duracaoEstimadaS": 64,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
+        "robo",
         "mesa",
+        "botao-expandir",
         "gavetas",
         "gaveta-quando",
+        "bloco-comecar",
         "gaveta-mover",
         "bloco-andar",
+        "palco-floresta",
         "menu-de-setas",
-        "robo",
         "botao-rodar",
         "botao-verificar",
         "mao-crianca"
       ],
       "planos": [
         {
-          "ancora": "Agora o jogo é nosso, e a mesa está vazia.",
+          "ancora": "Oi!",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "Lembra do robô que deu a volta no cachorro?",
+          "plano": "proximo",
+          "alvo": "robo"
+        },
+        {
+          "ancora": "Agora vamos montar o nosso jogo, e quem dá as ordens é você.",
+          "plano": "detalhe",
+          "alvo": "mesa"
+        },
+        {
+          "ancora": "Primeiro, toque em Expandir.",
+          "plano": "detalhe",
+          "alvo": "botao-expandir"
+        },
+        {
+          "ancora": "Pronto: os blocos de um lado e o jogo do outro!",
           "plano": "detalhe",
           "alvo": "mesa"
         },
@@ -188,6 +219,11 @@
           "alvo": "gaveta-quando"
         },
         {
+          "ancora": "Olha o robô dentro dele: as ordens são para o robô.",
+          "plano": "detalhe",
+          "alvo": "bloco-comecar"
+        },
+        {
           "ancora": "Na gaveta azul mora o Andar.",
           "plano": "detalhe",
           "alvo": "gaveta-mover"
@@ -198,7 +234,12 @@
           "alvo": "bloco-andar"
         },
         {
-          "ancora": "O cachorro está dormindo logo ali na frente. Para que lado o robô vai primeiro?",
+          "ancora": "Cada quadrado do jogo é uma casa.",
+          "plano": "detalhe",
+          "alvo": "palco-floresta"
+        },
+        {
+          "ancora": "O cachorro está logo ali na frente. Para que lado o robô vai primeiro?",
           "plano": "conjunto"
         },
         {
@@ -232,9 +273,14 @@
           "alvo": "menu-de-setas"
         },
         {
-          "ancora": "Aperte Rodar.",
+          "ancora": "Aperte Rodar, a bandeira verde.",
           "plano": "detalhe",
           "alvo": "botao-rodar"
+        },
+        {
+          "ancora": "O robô subiu?",
+          "plano": "detalhe",
+          "alvo": "robo"
         },
         {
           "ancora": "Toque em Verificar projeto.",
@@ -244,10 +290,33 @@
       ],
       "eventos": [
         {
-          "ancora": "Agora o jogo é nosso, e a mesa está vazia.",
+          "ancora": "Oi!",
+          "alvo": "helena",
+          "pose": "aceno"
+        },
+        {
+          "ancora": "Lembra do robô que deu a volta no cachorro?",
+          "alvo": "robo",
+          "mecanismo": "mover",
+          "detalhe": "O jogo pronto da primeira parte: o robô passa por baixo do cachorro e chega ao foguete."
+        },
+        {
+          "ancora": "Agora vamos montar o nosso jogo, e quem dá as ordens é você.",
           "alvo": "mesa",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O Estúdio inteiro: a coluna da esquerda, a mesa vazia no meio e o palco à direita."
+          "detalhe": "O Estúdio da aula, com a mesa vazia."
+        },
+        {
+          "ancora": "Primeiro, toque em Expandir.",
+          "alvo": "botao-expandir",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "O Estúdio como a aula mostra. A mão toca em Expandir, o botão em cima do Estúdio, à direita."
+        },
+        {
+          "ancora": "Pronto: os blocos de um lado e o jogo do outro!",
+          "alvo": "mesa",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "O Estúdio ocupa a tela: a coluna das gavetas, a mesa vazia no meio e o palco à direita."
         },
         {
           "ancora": "Os blocos moram nestas gavetas coloridas.",
@@ -262,6 +331,12 @@
           "detalhe": "A mão abre a gaveta amarela, Quando, e toca no bloco Começar. Ele aparece na mesa, com o robô dentro."
         },
         {
+          "ancora": "Olha o robô dentro dele: as ordens são para o robô.",
+          "alvo": "bloco-comecar",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A câmera aproxima o bloco, e o robô ganha um contorno."
+        },
+        {
           "ancora": "Na gaveta azul mora o Andar.",
           "alvo": "gaveta-mover",
           "mecanismo": "contorno-progressivo",
@@ -274,7 +349,13 @@
           "detalhe": "A seta do bloco ganha um contorno e, depois, o número 1."
         },
         {
-          "ancora": "O cachorro está dormindo logo ali na frente. Para que lado o robô vai primeiro?",
+          "ancora": "Cada quadrado do jogo é uma casa.",
+          "alvo": "palco-floresta",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "O palco de perto. Algumas casas da grade ganham um contorno, uma de cada vez."
+        },
+        {
+          "ancora": "O cachorro está logo ali na frente. Para que lado o robô vai primeiro?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
@@ -295,7 +376,7 @@
           "ancora": "Agora é a sua vez!",
           "alvo": "mesa",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O robô volta ao começo e a mesa fica vazia, como a da criança."
+          "detalhe": "A mesa volta a ficar vazia, e o robô volta ao começo, como no jogo da criança."
         },
         {
           "ancora": "Na gaveta amarela, toque no Começar.",
@@ -316,10 +397,16 @@
           "detalhe": "A mão toca na seta do bloco e escolhe a que aponta para cima."
         },
         {
-          "ancora": "Aperte Rodar.",
+          "ancora": "Aperte Rodar, a bandeira verde.",
           "alvo": "botao-rodar",
           "mecanismo": "contorno-progressivo",
           "detalhe": "A mão toca em Rodar, o botão verde em cima do palco. O robô sobe uma casa."
+        },
+        {
+          "ancora": "O robô subiu?",
+          "alvo": "robo",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "O robô uma casa acima, no palco de perto."
         },
         {
           "ancora": "Toque em Verificar projeto.",
@@ -334,7 +421,7 @@
       "clipe": "criacao-de-jogos-explorador-a01-p03",
       "aula": 1,
       "titulo": "Por cima do cachorro",
-      "duracaoEstimadaS": 48,
+      "duracaoEstimadaS": 55,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -342,15 +429,27 @@
         "gaveta-mover",
         "grupo-comecar",
         "robo",
-        "menu-de-casas",
+        "numero-do-andar",
         "mesa",
+        "botao-expandir",
+        "menu-de-casas",
         "botao-rodar",
+        "casa-em-cima-do-foguete",
         "botao-verificar",
         "mao-crianca"
       ],
       "planos": [
         {
-          "ancora": "O robô já subiu.",
+          "ancora": "Oi!",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "O nosso robô já sobe uma casa.",
+          "plano": "detalhe",
+          "alvo": "palco-floresta"
+        },
+        {
+          "ancora": "Agora ele vai passar por cima do cachorro e parar em cima do foguete.",
           "plano": "detalhe",
           "alvo": "palco-floresta"
         },
@@ -374,14 +473,24 @@
           "alvo": "robo"
         },
         {
-          "ancora": "Eu conto as casas até o foguete e troco o número.",
+          "ancora": "Não preciso de mais blocos: eu troco este número.",
           "plano": "detalhe",
-          "alvo": "menu-de-casas"
+          "alvo": "numero-do-andar"
+        },
+        {
+          "ancora": "Para descobrir quantas casas, eu conto cada uma em que ele vai pisar.",
+          "plano": "detalhe",
+          "alvo": "palco-floresta"
         },
         {
           "ancora": "Agora é a sua vez!",
           "plano": "detalhe",
           "alvo": "mesa"
+        },
+        {
+          "ancora": "Toque em Expandir.",
+          "plano": "detalhe",
+          "alvo": "botao-expandir"
         },
         {
           "ancora": "Na gaveta azul, toque no Andar.",
@@ -404,6 +513,11 @@
           "alvo": "botao-rodar"
         },
         {
+          "ancora": "Ele parou em cima do foguete?",
+          "plano": "detalhe",
+          "alvo": "casa-em-cima-do-foguete"
+        },
+        {
           "ancora": "Toque em Verificar projeto.",
           "plano": "proximo",
           "alvo": "botao-verificar"
@@ -411,10 +525,21 @@
       ],
       "eventos": [
         {
-          "ancora": "O robô já subiu.",
+          "ancora": "Oi!",
+          "alvo": "helena",
+          "pose": "aceno"
+        },
+        {
+          "ancora": "O nosso robô já sobe uma casa.",
           "alvo": "palco-floresta",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O robô uma casa acima, com o cachorro dormindo embaixo."
+          "detalhe": "O Estúdio com o Começar e o primeiro Andar. O robô está uma casa acima, com o cachorro mais à frente."
+        },
+        {
+          "ancora": "Agora ele vai passar por cima do cachorro e parar em cima do foguete.",
+          "alvo": "palco-floresta",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "O palco de perto. O cachorro ganha um contorno e, depois, a casa em cima do foguete."
         },
         {
           "ancora": "Eu pego outro Andar, e ele encaixa embaixo do primeiro.",
@@ -426,7 +551,7 @@
           "ancora": "O robô lê de cima para baixo: primeiro sobe, depois vai para o lado.",
           "alvo": "grupo-comecar",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "Um contorno passa pelos blocos, um de cada vez, de cima para baixo."
+          "detalhe": "Um contorno passa pelos dois Andar, um de cada vez, de cima para baixo."
         },
         {
           "ancora": "Se eu deixar o número um, onde ele para?",
@@ -441,16 +566,28 @@
           "detalhe": "A mão toca em Rodar. O robô sobe, anda uma casa e para antes do cachorro."
         },
         {
-          "ancora": "Eu conto as casas até o foguete e troco o número.",
-          "alvo": "menu-de-casas",
+          "ancora": "Não preciso de mais blocos: eu troco este número.",
+          "alvo": "numero-do-andar",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "As casas até o foguete acendem, uma a uma. Depois a mão toca no número do bloco, e o menu abre."
+          "detalhe": "O número do segundo Andar ganha um contorno."
+        },
+        {
+          "ancora": "Para descobrir quantas casas, eu conto cada uma em que ele vai pisar.",
+          "alvo": "palco-floresta",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Com o robô em cima da primeira casa, os quadrados até o foguete acendem, um a um. Nenhum número aparece."
         },
         {
           "ancora": "Agora é a sua vez!",
           "alvo": "mesa",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O segundo Andar some, como na mesa da criança."
+          "detalhe": "O segundo Andar some, como na mesa da criança. O Estúdio está grande: ela já tocou em Expandir."
+        },
+        {
+          "ancora": "Toque em Expandir.",
+          "alvo": "botao-expandir",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "O botão em cima do Estúdio, à direita. A mão toca nele."
         },
         {
           "ancora": "Na gaveta azul, toque no Andar.",
@@ -462,7 +599,7 @@
           "ancora": "Conte as casas até ficar em cima do foguete.",
           "alvo": "palco-floresta",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "As casas entre o robô e o foguete piscam, sem número escrito."
+          "detalhe": "O dedo passa pelas casas, no ar, sem número escrito."
         },
         {
           "ancora": "Mude o número do bloco.",
@@ -474,7 +611,13 @@
           "ancora": "Aperte Rodar.",
           "alvo": "botao-rodar",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca em Rodar, o botão verde em cima do palco. O robô sobe e começa a andar. A câmera volta para a mão."
+          "detalhe": "A mão toca em Rodar, o botão verde em cima do palco. A bandeira verde ganha um contorno. O número continua com a criança."
+        },
+        {
+          "ancora": "Ele parou em cima do foguete?",
+          "alvo": "casa-em-cima-do-foguete",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "O contorno marca a casa de cima do foguete, sem o robô: a resposta está no jogo da criança."
         },
         {
           "ancora": "Toque em Verificar projeto.",
@@ -489,7 +632,7 @@
       "clipe": "criacao-de-jogos-explorador-a01-p04",
       "aula": 1,
       "titulo": "A chegada",
-      "duracaoEstimadaS": 35,
+      "duracaoEstimadaS": 38,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -499,13 +642,18 @@
         "gaveta-som",
         "robo",
         "mesa",
+        "botao-expandir",
         "botao-rodar",
         "botao-verificar",
         "mao-crianca"
       ],
       "planos": [
         {
-          "ancora": "O robô está bem em cima do foguete.",
+          "ancora": "Oi!",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "O nosso robô já para bem em cima do foguete.",
           "plano": "detalhe",
           "alvo": "palco-floresta"
         },
@@ -539,6 +687,11 @@
           "alvo": "mesa"
         },
         {
+          "ancora": "Toque em Expandir.",
+          "plano": "detalhe",
+          "alvo": "botao-expandir"
+        },
+        {
           "ancora": "Na gaveta azul, toque no Andar.",
           "plano": "detalhe",
           "alvo": "gaveta-mover"
@@ -559,6 +712,11 @@
           "alvo": "botao-rodar"
         },
         {
+          "ancora": "Ele chegou e tocou?",
+          "plano": "detalhe",
+          "alvo": "robo"
+        },
+        {
           "ancora": "Toque em Verificar projeto.",
           "plano": "proximo",
           "alvo": "botao-verificar"
@@ -566,10 +724,15 @@
       ],
       "eventos": [
         {
-          "ancora": "O robô está bem em cima do foguete.",
+          "ancora": "Oi!",
+          "alvo": "helena",
+          "pose": "aceno"
+        },
+        {
+          "ancora": "O nosso robô já para bem em cima do foguete.",
           "alvo": "palco-floresta",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O robô uma casa acima do foguete. O cachorro continua dormindo."
+          "detalhe": "O Estúdio com os dois Andar. O robô está uma casa acima do foguete, e o cachorro continua no lugar dele."
         },
         {
           "ancora": "Que ordem falta para ele chegar?",
@@ -599,13 +762,19 @@
           "ancora": "Rodar! Subiu, passou, desceu e tocou.",
           "alvo": "robo",
           "mecanismo": "mover",
-          "detalhe": "A mão toca em Rodar. O robô faz o caminho inteiro, encosta no foguete, e ondas de som saem dele."
+          "detalhe": "A mão toca em Rodar. O robô faz o caminho inteiro, encosta no foguete, e as palmas tocam."
         },
         {
           "ancora": "Agora é a sua vez!",
           "alvo": "mesa",
           "mecanismo": "contorno-progressivo",
           "detalhe": "Os dois últimos blocos somem, como na mesa da criança."
+        },
+        {
+          "ancora": "Toque em Expandir.",
+          "alvo": "botao-expandir",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "O botão em cima do Estúdio, à direita. A mão toca nele."
         },
         {
           "ancora": "Na gaveta azul, toque no Andar.",
@@ -632,6 +801,12 @@
           "detalhe": "A mão toca em Rodar, o botão verde em cima do palco. O robô chega ao foguete, e o som toca."
         },
         {
+          "ancora": "Ele chegou e tocou?",
+          "alvo": "robo",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "O robô com o foguete, no palco de perto."
+        },
+        {
           "ancora": "Toque em Verificar projeto.",
           "alvo": "botao-verificar",
           "mecanismo": "contorno-progressivo",
@@ -644,8 +819,8 @@
       "clipe": "criacao-de-jogos-explorador-a01-p05",
       "aula": 1,
       "titulo": "O caminho do seu jeito",
-      "duracaoEstimadaS": 52,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "duracaoEstimadaS": 54,
+      "elenco": ["helena", "dede-inventor", "debinha-crianca"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-floresta",
@@ -655,6 +830,7 @@
         "grupo-comecar",
         "gaveta-mover",
         "mesa",
+        "botao-expandir",
         "botao-rodar",
         "botao-enviar",
         "janela-do-envio",
@@ -662,6 +838,10 @@
         "mao-crianca"
       ],
       "planos": [
+        {
+          "ancora": "Oi!",
+          "plano": "medio-da-professora"
+        },
         {
           "ancora": "O seu robô chega ao foguete!",
           "plano": "detalhe",
@@ -687,7 +867,7 @@
           "alvo": "robo"
         },
         {
-          "ancora": "Eu olho onde ele parou e mudo uma coisa só.",
+          "ancora": "Errar faz parte! Eu olho onde ele parou e mudo uma coisa só.",
           "plano": "detalhe",
           "alvo": "grupo-comecar"
         },
@@ -705,6 +885,11 @@
           "ancora": "Agora é a sua vez!",
           "plano": "detalhe",
           "alvo": "mesa"
+        },
+        {
+          "ancora": "Toque em Expandir.",
+          "plano": "detalhe",
+          "alvo": "botao-expandir"
         },
         {
           "ancora": "Toque em Começo, o botão azul.",
@@ -743,10 +928,15 @@
       ],
       "eventos": [
         {
+          "ancora": "Oi!",
+          "alvo": "helena",
+          "pose": "aceno"
+        },
+        {
           "ancora": "O seu robô chega ao foguete!",
           "alvo": "palco-floresta",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O robô ao lado do foguete, no fim do caminho."
+          "detalhe": "O Estúdio com o programa inteiro. O robô está com o foguete, no fim do caminho."
         },
         {
           "ancora": "Para mudar alguém de lugar, primeiro eu toco em Começo.",
@@ -773,7 +963,7 @@
           "detalhe": "A mão toca em Rodar. O robô faz o caminho antigo e para longe do foguete."
         },
         {
-          "ancora": "Eu olho onde ele parou e mudo uma coisa só.",
+          "ancora": "Errar faz parte! Eu olho onde ele parou e mudo uma coisa só.",
           "alvo": "grupo-comecar",
           "mecanismo": "contorno-progressivo",
           "detalhe": "O último Andar ganha um contorno. A mão troca a seta dele para cima."
@@ -797,6 +987,12 @@
           "detalhe": "O foguete volta ao lugar de antes, como no jogo da criança."
         },
         {
+          "ancora": "Toque em Expandir.",
+          "alvo": "botao-expandir",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "O botão em cima do Estúdio, à direita. A mão toca nele."
+        },
+        {
           "ancora": "Toque em Começo, o botão azul.",
           "alvo": "botao-comeco",
           "mecanismo": "contorno-progressivo",
@@ -806,13 +1002,13 @@
           "ancora": "Leve o foguete com o dedo para outra casa.",
           "alvo": "foguete",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão segura o foguete e mostra várias casas livres, sem soltar."
+          "detalhe": "A mão segura o foguete e mostra uma casa livre. A escolha é da criança."
         },
         {
           "ancora": "Aperte Rodar e veja o que falta.",
           "alvo": "botao-rodar",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca em Rodar, o botão verde em cima do palco. O robô sai do lugar. A câmera volta para a mesa."
+          "detalhe": "A mão toca em Rodar, o botão verde em cima do palco. O robô sai do lugar."
         },
         {
           "ancora": "Mude uma coisa por vez, até ele chegar.",
@@ -839,7 +1035,7 @@
         },
         {
           "ancora": "Este caminho quem planejou foi você!",
-          "alvo": "dede-crianca",
+          "alvo": "dede-inventor",
           "pose": "comemorar"
         },
         {

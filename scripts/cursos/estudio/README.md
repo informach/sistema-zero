@@ -18,6 +18,8 @@ Para o Faísca, use `Vídeos/Sistema Zero - Estudio SVG/Faísca/` e escolha a pa
 | 06 - Pega três estrelas! | pega-tres-estrelas |
 | 07 - Meu jogo na mesa 3D | meu-jogo-na-mesa-3d |
 
+No Explorador, a pasta é `Vídeos/Sistema Zero - Estudio SVG/Explorador/Criação de Jogos/`, com uma subpasta por jogo: `01 - O robô explorador` é o `o-robo-explorador`.
+
 Mantenha na pasta uma única versão final de cada MP4. Use o mesmo nome de arquivo na legenda `.pt-BR.vtt` e links relativos na revisão. Preserve os projetos em `Projetos` e os pacotes em `Editaveis`. Ao substituir um vídeo, compare o arquivo entregue com a montagem, abra o ZIP e teste a reprodução no destino.
 
 ### Conferência do palco
@@ -165,6 +167,8 @@ bun scripts/cursos/estudio/editavel.ts ensaio olitef-faisca-fundamentos 1
 ## Vídeos que se passam no Estúdio da Cena Viva
 
 Para os cursos de Criação de Jogos da Faísca, a tela do editor existe em peças SVG extraídas dele. O passo a passo, as regras e os dois clipes de modelo estão em [Criação de Jogos · produção](../../../docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/README.md). O comando `filme-mudo` gera um vídeo do ensaio sem voz, para conferir gesto e câmera antes de gravar.
+
+Para os cursos do Explorador, a tela vem do player da aula (`captura-explorador.mjs` e `arte_explorador.py`), e a receita de modelo é a de O robô explorador (`receita_robo_explorador.py`). O passo a passo está em [Criação de Jogos do Explorador · produção](../../../docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/README.md).
 
 ## Revisão 9
 
