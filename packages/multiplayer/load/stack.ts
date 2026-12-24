@@ -18,6 +18,8 @@ import type { HistogramSnapshot, MemorySample } from './report'
 import type { ScenarioName } from './scenarios'
 
 const NODE_SCRIPT = resolve(import.meta.dir, 'node.ts')
+/** A região do S3 local da carga (ver `startS3Storage`). */
+export const S3_REGION = 'us-east-1'
 /** Autores por jogo: 64 × 3 salas cobrem a etapa de cem salas de um jogo só. */
 const PUBLICATIONS_PER_SCENARIO = 64
 
@@ -100,7 +102,7 @@ export class LoadStack {
     process.env.MP_TEST_REDIS_URL = services.redisUrl
     process.env.MP_TEST_NAMESPACE = services.namespace
     const rig = await createMultiplayerRig({ isolatedDatabase: true })
-    const s3 = await startS3Storage()
+    const s3 = await startS3Storage({ region: S3_REGION })
     return new LoadStack(rig, services.redisUrl, s3, services)
   }
 
@@ -148,6 +150,7 @@ export class LoadStack {
           ? { MP_CHECKPOINT_DIR: options.checkpointDir }
           : {
               LOAD_S3_ENDPOINT: this.s3.endpoint,
+              LOAD_S3_REGION: S3_REGION,
               LOAD_S3_BUCKET: this.s3.bucket,
               LOAD_S3_ACCESS_KEY_ID: this.s3.accessKeyId,
               LOAD_S3_SECRET_ACCESS_KEY: this.s3.secretAccessKey,

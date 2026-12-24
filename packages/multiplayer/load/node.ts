@@ -59,6 +59,7 @@ function baseStore(): CheckpointBlobStore & {
   if (process.env.LOAD_S3_ENDPOINT)
     return new R2CheckpointStore({
       endpoint: process.env.LOAD_S3_ENDPOINT,
+      region: process.env.LOAD_S3_REGION ?? 'us-east-1',
       accountId: 'ensaio',
       bucket: process.env.LOAD_S3_BUCKET ?? '',
       accessKeyId: process.env.LOAD_S3_ACCESS_KEY_ID ?? '',
@@ -108,7 +109,7 @@ const base = baseStore()
     await base.delete(probe)
   } catch (error) {
     process.stderr.write(
-      `${JSON.stringify({ event: 'load.storage_failed', error: String(error) })}\n`,
+      `${JSON.stringify({ event: 'load.storage_failed', error: String(error), code: (error as { code?: unknown }).code })}\n`,
     )
     process.exit(5)
   }
