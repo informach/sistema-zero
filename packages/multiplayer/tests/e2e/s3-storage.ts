@@ -134,7 +134,10 @@ export async function startS3Storage(options: { region?: string } = {}): Promise
         'PUT',
         `/${bucket}`,
         credentials,
-        `<CreateBucketConfiguration xmlns="http://s3.amazonaws.com/doc/2006-03-01/"><LocationConstraint>${region}</LocationConstraint></CreateBucketConfiguration>`,
+        // No S3, a região padrão (`us-east-1`) não se declara: o corpo vai vazio.
+        region === 'us-east-1'
+          ? ''
+          : `<CreateBucketConfiguration xmlns="http://s3.amazonaws.com/doc/2006-03-01/"><LocationConstraint>${region}</LocationConstraint></CreateBucketConfiguration>`,
       ).catch(() => null)
       if (!created) await Bun.sleep(200)
     }
