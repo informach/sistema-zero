@@ -1,0 +1,222 @@
+[
+  {
+    "area": "educacao-financeira",
+    "tipo": "course",
+    "slug": "educacao-financeira-faisca",
+    "titulo": "Educação financeira • Faísca: Dinheiro nas pequenas escolhas",
+    "arte": "Carteira com moedinhas",
+    "sugestaoAnterior": "ficha",
+    "trailBadge": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/badges/601e9a48-5a27-4a4b-91dc-0afeb795e238.webp",
+    "sha256": "d492905945e523fbaf8f5f6d946ad5fd119f2ab98beba4d08e8c7c63461b27f4"
+  },
+  {
+    "area": "educacao-financeira",
+    "tipo": "library",
+    "slug": "educacao-financeira-faisca-basico",
+    "titulo": "Educação financeira • Faísca • Básico",
+    "arte": "Pagar pelo picolé",
+    "sugestaoAnterior": "picole",
+    "trailBadge": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/badges/27f5f023-2943-45ca-963c-922c2f9dee67.webp",
+    "sha256": "a95a25e476ccf92b47cbb39271c15a605a48ac62d9c36eb5640856a972f9445b"
+  },
+  {
+    "area": "educacao-financeira",
+    "tipo": "library",
+    "slug": "educacao-financeira-faisca-intermediario",
+    "titulo": "Educação financeira • Faísca • Intermediário",
+    "arte": "Mercadinho de frutas",
+    "sugestaoAnterior": "feira",
+    "trailBadge": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/badges/8142e12b-61a7-4dcc-b265-163b156ae42b.webp",
+    "sha256": "7feca8ab149132d07c39ab1f35798c194787696c237aa5ae87bb6b3cc9339dfa"
+  },
+  {
+    "area": "educacao-financeira",
+    "tipo": "library",
+    "slug": "educacao-financeira-faisca-avancado",
+    "titulo": "Educação financeira • Faísca • Avançado",
+    "arte": "Cofrinho para guardar",
+    "sugestaoAnterior": "bola",
+    "trailBadge": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/badges/56c04985-947c-44a1-aa72-e5fd4125b9a9.webp",
+    "sha256": "50c601ed9e71d67881a88b8529bae6d60f358380325bf29cae9fece9fbf016b6"
+  },
+  {
+    "area": "educacao-financeira",
+    "tipo": "library",
+    "slug": "educacao-financeira-faisca-desafio",
+    "titulo": "Educação financeira • Faísca • Pequenas escolhas",
+    "arte": "Baú das pequenas escolhas",
+    "sugestaoAnterior": "ficha",
+    "trailBadge": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/badges/f155c3f1-c577-4b1c-b48e-416af1c62b64.webp",
+    "sha256": "42c43242538216caffd9eec7a17cd263ae390b8d1f0ce9f10e396dfae75a7baf"
+  },
+  {
+    "area": "matematica",
+    "tipo": "course",
+    "slug": "matematica-olimpica-faisca",
+    "titulo": "Um mundo de descobertas matemáticas",
+    "arte": "Ábaco de contar",
+    "sugestaoAnterior": "maths",
+    "trailBadge": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/badges/91d6f8ed-67cd-4b6c-92b6-6a266a2a7f9e.webp",
+    "sha256": "02ecbad26f944fd0952269726d1ef0d6b2395dbb291e96dbad916260ed829168"
+  },
+  {
+    "area": "matematica",
+    "tipo": "library",
+    "slug": "matematica-faisca-basico",
+    "titulo": "Matemática · Faísca · Básico",
+    "arte": "Casinha de formas",
+    "sugestaoAnterior": "blocks",
+    "trailBadge": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/badges/7bab1eb5-7992-4462-adbb-1ffd14c98179.webp",
+    "sha256": "7b9f2cb633220dc561258fe51df8f5acf0f102b30dc479884099fc4e52a0473f"
+  },
+  {
+    "area": "matematica",
+    "tipo": "library",
+    "slug": "matematica-faisca-intermediario",
+    "titulo": "Matemática · Faísca · Intermediário",
+    "arte": "Asas no espelho",
+    "sugestaoAnterior": "goal",
+    "trailBadge": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/badges/18795fa2-6d6c-4354-b1dc-800bebfb48db.webp",
+    "sha256": "299f485b5e1b2cfec6e4235bed53ef42080c1a498206cf51dadac1b62d296555"
+  },
+  {
+    "area": "matematica",
+    "tipo": "library",
+    "slug": "matematica-faisca-avancado",
+    "titulo": "Matemática · Faísca · Avançado",
+    "arte": "Balança de comparar",
+    "sugestaoAnterior": "rocket",
+    "trailBadge": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/badges/738a5448-621b-4bc3-a606-57edc7b6c85e.webp",
+    "sha256": "06ab6c981d9c6621871407be94ee0d7916060dc2fc70489d38067ecba1f9b6e8"
+  },
+  {
+    "area": "matematica",
+    "tipo": "library",
+    "slug": "matematica-faisca-desafio-final",
+    "titulo": "Matemática · Faísca · Desafio final",
+    "arte": "Feira das brincadeiras",
+    "sugestaoAnterior": "maths",
+    "trailBadge": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/badges/714ffec9-6cf8-42e0-8c84-a385e292dbcf.webp",
+    "sha256": "70b3a12d41e95f355ca6da400dc1facc14bda320130df4412043e34fa36514ce"
+  },
+  {
+    "area": "computacao",
+    "tipo": "course",
+    "slug": "computacao-faisca",
+    "titulo": "Computação • Faísca: O jardim das ideias",
+    "arte": "A abelha no computador",
+    "sugestaoAnterior": "code",
+    "trailBadge": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/badges/156456ad-bc2f-426c-b881-fe2ab30cc280.webp",
+    "sha256": "e9ca976727016a07b9b6946e98c5b46754d4d9bca9a346067eb7b87cead3fbe2"
+  },
+  {
+    "area": "computacao",
+    "tipo": "library",
+    "slug": "computacao-faisca-basico",
+    "titulo": "Computação • Faísca • Básico",
+    "arte": "Acenda o farol",
+    "sugestaoAnterior": "blocks",
+    "trailBadge": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/badges/0f119cb7-6f32-4e23-8296-9346215609c7.webp",
+    "sha256": "6922f29c99040aa5a510bdea6c97c0f34339634ed86fbfb4d9303541f523011b"
+  },
+  {
+    "area": "computacao",
+    "tipo": "library",
+    "slug": "computacao-faisca-intermediario",
+    "titulo": "Computação • Faísca • Intermediário",
+    "arte": "Tambor de ritmos",
+    "sugestaoAnterior": "goal",
+    "trailBadge": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/badges/6327361d-a7ae-4e41-970a-c70c09dca7e1.webp",
+    "sha256": "b8eecc79576c882b88d9b2151f8aaa1455919ff07268dc41e8b5871cc88c26cc"
+  },
+  {
+    "area": "computacao",
+    "tipo": "library",
+    "slug": "computacao-faisca-avancado",
+    "titulo": "Computação • Faísca • Avançado",
+    "arte": "Escolha do caminho",
+    "sugestaoAnterior": "rocket",
+    "trailBadge": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/badges/174958f5-e42a-4dc5-8613-4585e61605fd.webp",
+    "sha256": "ebe8bd7dbd96c87bd102809a50f58d3a7a72cb1debb388c4952a137e53ee627a"
+  },
+  {
+    "area": "computacao",
+    "tipo": "library",
+    "slug": "computacao-faisca-desafio-final",
+    "titulo": "Computação · Faísca · Desafio final",
+    "arte": "Cuidado com as telas",
+    "sugestaoAnterior": "code",
+    "trailBadge": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/badges/ae758a0c-8b32-4fe6-9ae7-db91c70d3b91.webp",
+    "sha256": "284bb8669e613cd616b6c1254a14bb9f96bc3ec6ccfb2eb5dae1808b8e40058c"
+  },
+  {
+    "area": "criacao-de-jogos",
+    "tipo": "course",
+    "slug": "oi-gato",
+    "titulo": "Oi, Gato!",
+    "arte": "Oi do gato",
+    "sugestaoAnterior": "estrela",
+    "trailBadge": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/badges/d9b91e09-7214-4529-955d-f83233a6a132.webp",
+    "sha256": "d8dc01d8aeee14a95c9a021466ef8d5c34b03a2fde10701ff137cb8cb1e8a757"
+  },
+  {
+    "area": "criacao-de-jogos",
+    "tipo": "course",
+    "slug": "toca-que-eu-pulo",
+    "titulo": "Toca que eu pulo",
+    "arte": "Toque para o gato pular",
+    "sugestaoAnterior": "estrela",
+    "trailBadge": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/badges/83922b8b-23c0-431c-86c8-cf447631aae0.webp",
+    "sha256": "c98ffd9083d2fbd1d1b034e6a96a54f0f73fae566e9cd2bd73cf5557edc8fd7a"
+  },
+  {
+    "area": "criacao-de-jogos",
+    "tipo": "course",
+    "slug": "o-caminho-da-estrela",
+    "titulo": "O caminho da estrela",
+    "arte": "Caminho até a estrela",
+    "sugestaoAnterior": "estrela",
+    "trailBadge": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/badges/70f86ce3-f81e-4e0c-be88-7d70a22939dd.webp",
+    "sha256": "9d48e798cad3e6e2e230a4f00854ed996584592aaec8689055aa54360c84c64c"
+  },
+  {
+    "area": "criacao-de-jogos",
+    "tipo": "course",
+    "slug": "de-novo-de-novo",
+    "titulo": "De novo, de novo!",
+    "arte": "O pulo do sapo",
+    "sugestaoAnterior": "estrela",
+    "trailBadge": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/badges/6037d0c4-354e-4898-887a-649ae16fcc99.webp",
+    "sha256": "456f235ae390eec94ae0c3b2ff308a28f1d4f053781eb7d8d9ba395a5aed9ca6"
+  },
+  {
+    "area": "criacao-de-jogos",
+    "tipo": "course",
+    "slug": "acende-e-apaga",
+    "titulo": "Acende e apaga",
+    "arte": "A lâmpada acesa",
+    "sugestaoAnterior": "estrela",
+    "trailBadge": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/badges/c6757ae1-87d5-4101-87bf-bbc6947855f2.webp",
+    "sha256": "af1c67ec257f67703b6ffdc9332717a31173de8b605c596ff9a265dd6b078aa9"
+  },
+  {
+    "area": "criacao-de-jogos",
+    "tipo": "course",
+    "slug": "pega-tres-estrelas",
+    "titulo": "Pega três estrelas!",
+    "arte": "Três estrelas",
+    "sugestaoAnterior": "estrela",
+    "trailBadge": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/badges/93587a30-3215-41b7-b9be-7aa54b2260cb.webp",
+    "sha256": "8390215ba0a0250d2a4a77e23f595f6d1c81d8b13d2431a7ff7a08a09c13157b"
+  },
+  {
+    "area": "criacao-de-jogos",
+    "tipo": "course",
+    "slug": "meu-jogo-na-mesa-3d",
+    "titulo": "Meu jogo na mesa 3D",
+    "arte": "O gato na mesa 3D",
+    "sugestaoAnterior": "games",
+    "trailBadge": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/badges/19bef993-5a81-4bb9-ba48-613fe00464eb.webp",
+    "sha256": "ef118187cc692322d38dede135a4bad1f1d76a860ceb99d737e77bca197d0e5b"
+  }
+]

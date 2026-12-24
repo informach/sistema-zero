@@ -23,7 +23,7 @@ export const cenaView3DSource = `
 
   var W = 1180, H = 600;
   var VIEW = { kind: '3d' };
-  var V = { renderer: null, scene: null, camera: null, board: null, tiles: [], items: {}, ring: null, overlay: null, octx: null, particles: [], disposed: false, cancelRecovery: null, sceneKey: '', lightKey: '' };
+  var V = { lados: {}, renderer: null, scene: null, camera: null, board: null, tiles: [], items: {}, ring: null, overlay: null, octx: null, particles: [], disposed: false, cancelRecovery: null, sceneKey: '', lightKey: '' };
   var warned = {};
   function warn(message) { try { console.warn('[Cena Viva] ' + message); } catch (e) { /* sem console */ } }
   function warnOnce(key, message) { if (warned[key]) return; warned[key] = true; warn(message || key); }
@@ -321,7 +321,16 @@ export const cenaView3DSource = `
     return true;
   }
 
-  /** O que representa cada personagem na cena: uma figura em pé ou a peça do Molda. */
+  /** A figura em pé (desenho do Pinta, ou a arte pronta sem modelo). */
+  function standing(a, it) {
+    var material = new THREE.SpriteMaterial({ transparent: true, alphaTest: 0.05, depthWrite: false });
+    it.sprite = new THREE.Sprite(material);
+    it.sprite.center.set(0.5, 0);
+    it.sprite.userData.szActor = a.quem;
+    it.sprite.visible = false;
+    it.root.add(it.sprite);
+  }
+  /** O que representa cada personagem na cena: uma figura em pé, a peça do Molda ou o personagem pronto em 3D. */
   function item(a) {
     var it = V.items[a.quem];
     if (it) return it;
@@ -332,17 +341,37 @@ export const cenaView3DSource = `
     it.shadow.rotation.x = -Math.PI / 2;
     V.scene.add(it.shadow);
     if (isModel(a.quem)) {
-      // Um cubo no lugar enquanto a peça chega (e se ela não chegar), como a miniatura da fileira.
-      it.reserve = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.7, 0.7), new THREE.MeshLambertMaterial({ color: 0x9b7bff, transparent: true, opacity: 0.6 }));
-      it.reserve.position.y = 0.35;
-      it.reserve.userData.szActor = a.quem;
-      it.root.add(it.reserve);
+      // Enquanto a peça chega (e se ela não chegar): a figura em pé do personagem pronto, ou um cubo,
+      // como a miniatura da fileira.
+      if (imageUrl(a.quem)) standing(a, it);
+      else {
+        it.reserve = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.7, 0.7), new THREE.MeshLambertMaterial({ color: 0x9b7bff, transparent: true, opacity: 0.6 }));
+        it.reserve.position.y = 0.35;
+        it.reserve.userData.szActor = a.quem;
+        it.root.add(it.reserve);
+      }
       var attach = function (hit) {
         if (V.disposed || !hit || V.items[a.quem] !== it) return;
         var clone = models.instantiate(hit, { ownMaterials: true, shadows: false });
         if (!clone) return;
-        models.fit(clone, hit, { mode: 'longest', anchor: 'floor', size: 0.9 });
-        clone.traverse(function (node) { node.userData.szActor = a.quem; });
+        // O personagem pronto já vem do tamanho da casa, com os pés no zero (encaixar pela caixa o
+        // encolheria pelos raios da lâmpada, que só aparecem no desenho 2).
+        if (!READY[a.quem]) models.fit(clone, hit, { mode: 'longest', anchor: 'floor', size: 0.9 });
+        // O personagem pronto traz as malhas que se revezam: pose1-* e pose2-* no "trocar desenho"
+        // e um rosto por carinha (cara-normal-*, cara-feliz-*...), no lugar do balão.
+        it.poses = [];
+        it.caras = {};
+        it.mats = [];
+        clone.traverse(function (node) {
+          node.userData.szActor = a.quem;
+          var pose = /^pose([12])/.exec(node.name || '');
+          if (pose) it.poses.push({ node: node, frame: +pose[1] });
+          var cara = /^cara-([a-z]+)-/.exec(node.name || '');
+          if (cara) (it.caras[cara[1]] = it.caras[cara[1]] || []).push(node);
+          (Array.isArray(node.material) ? node.material : node.material ? [node.material] : []).forEach(function (m) {
+            it.mats.push({ m: m, opacity: m.opacity, transparent: m.transparent });
+          });
+        });
         it.model = clone;
         // A peça olha para a câmera, como as figuras em pé (o Zappy com as asas à vista, não de
         // perfil). O giro fica num grupo próprio: o encaixe do fit não sai do centro da casa.
@@ -351,8 +380,8 @@ export const cenaView3DSource = `
         facing.add(clone);
         it.root.add(facing);
         it.facing = facing;
-        // Uma peça com os movimentos parado e voar (o Zappy) bate as asas na mesa: parado no
-        // lugar, voar enquanto anda. Sem esses nomes, a peça fica como veio.
+        // Uma peça com os movimentos do personagem se mexe na mesa: parado no lugar, voar (o Zappy)
+        // ou andar enquanto anda e pular no pulo. Sem esses nomes, a peça fica como veio.
         var anim = models.animator(clone, hit, { owner: 'o personagem "' + a.quem + '"' });
         if (anim && hit.clipNames && hit.clipNames.indexOf('parado') >= 0) it.anim = anim;
         else if (anim) anim.dispose();
@@ -362,16 +391,16 @@ export const cenaView3DSource = `
           it.reserve.material.dispose();
           it.reserve = null;
         }
+        if (it.sprite) {
+          it.root.remove(it.sprite);
+          it.sprite.material.dispose();
+          it.sprite = null;
+        }
       };
       var hit = models.load(a.quem, attach);
       if (hit) attach(hit);
     } else {
-      var material = new THREE.SpriteMaterial({ transparent: true, alphaTest: 0.05, depthWrite: false });
-      it.sprite = new THREE.Sprite(material);
-      it.sprite.center.set(0.5, 0);
-      it.sprite.userData.szActor = a.quem;
-      it.sprite.visible = false;
-      it.root.add(it.sprite);
+      standing(a, it);
     }
     return it;
   }
@@ -380,6 +409,19 @@ export const cenaView3DSource = `
     var list = it.anim.clips;
     for (var i = 0; i < list.length; i++) if (list[i] && list[i].name === clip) return true;
     return false;
+  }
+  /** O movimento da vez: o pulo segue o relógio do palco (que sobe e desce o personagem). */
+  function playClip(a, it, t) {
+    var hop = a.jumpDur > 0 ? (t - a.jump0) / a.jumpDur : 1;
+    if (hop < 1 && hasClip(it, 'pular')) {
+      it.anim.play('pular', { fade: 0.06, speed: 0 });
+      var action = it.anim.action();
+      if (action) action.time = Math.max(0, hop) * action.getClip().duration * 0.999;
+    } else {
+      var going = a.dur > 0 && t - a.t0 < a.dur ? (hasClip(it, 'voar') ? 'voar' : hasClip(it, 'andar') ? 'andar' : '') : '';
+      it.anim.play(going || 'parado', { speed: 1 });
+    }
+    it.anim.update(V.lastT ? Math.max(0, Math.min(0.1, (t - V.lastT) / 1000)) : 0);
   }
   function updateSprite(a, it) {
     if (!it.sprite) return;
@@ -399,9 +441,21 @@ export const cenaView3DSource = `
     it.sprite.scale.set(tall * Math.min(1.3, hit.aspect), tall * Math.min(1.3, hit.aspect) / hit.aspect, 1);
     it.sprite.visible = true;
   }
-  /** A cara num balão roxo (como no palco 2D), em pé ao lado da cabeça. */
+  /** O desenho 1 ou 2 e o rosto da vez do personagem pronto. */
+  function dress(a, it) {
+    if (!it.poses) return;
+    var second = a.frame === 2, cara = it.caras[a.face] ? a.face : second && it.caras.outra ? 'outra' : 'normal';
+    var key = cara + second;
+    if (it.dressed === key) return;
+    it.dressed = key;
+    it.poses.forEach(function (p) { p.node.visible = p.frame === (second ? 2 : 1); });
+    Object.keys(it.caras).forEach(function (name) {
+      it.caras[name].forEach(function (node) { node.visible = name === cara; });
+    });
+  }
+  /** A cara num balão roxo (como no palco 2D), em pé ao lado da cabeça de quem não troca de rosto. */
   function updateFace(a, it) {
-    var key = a.face && FACES[a.face] ? a.face : '';
+    var key = a.face && FACES[a.face] && !(it.caras && it.caras[a.face]) ? a.face : '';
     if (key === it.faceKey) return;
     it.faceKey = key;
     if (it.face) {
@@ -453,11 +507,31 @@ export const cenaView3DSource = `
     return ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), hit) ? hit : null;
   }
 
+  // Dois na mesma casa ficam lado a lado (o gato que chega na estrela), sem um corpo entrar no
+  // outro: cada um se afasta para o lado da tela de onde veio. Só o desenho: a casa não muda.
+  var LADO_A_LADO = 0.8;
+  function sideBySide(spots) {
+    spots.forEach(function (p, i) {
+      for (var j = i + 1; j < spots.length; j++) {
+        var q = spots[j], dx = q.at.x - p.at.x, dz = q.at.z - p.at.z, d = Math.sqrt(dx * dx + dz * dz);
+        var key = p.quem + '|' + q.quem;
+        if (d >= LADO_A_LADO || p.level !== q.level) { V.lados[key] = dx - dz < -0.001 ? -1 : 1; continue; }
+        var push = (LADO_A_LADO - d) * 0.5 * Math.SQRT1_2 * (V.lados[key] || 1);
+        p.x -= push; p.z += push; q.x += push; q.z -= push;
+      }
+    });
+  }
+
   function viewDraw(t) {
     if (!V.renderer || V.disposed) return;
     paintScene();
     // Reserva espaço acima da mesa quando alguém voa. Mantém a borda de baixo fixa.
-    var dark = !P.light, extra = 0;
+    var dark = !P.light, extra = 0, spots = {};
+    P.order.forEach(function (name) {
+      var a = P.actors[name], at = actorCell(a, t), c = cellCenter(at.col, at.row);
+      if (a.visible && !(P.drag && P.drag.quem === name)) spots[name] = { quem: name, at: c, x: c.x, z: c.z, level: at.level };
+    });
+    sideBySide(Object.keys(spots).map(function (name) { return spots[name]; }));
     P.order.forEach(function (name) {
       var a = P.actors[name], it = item(a);
       // Sem arrasto, null não esconde o grupo: o Three.js exige visible === false.
@@ -468,7 +542,7 @@ export const cenaView3DSource = `
         pos = f ? { x: f.x, z: f.z, y: 0.25 } : null;
       }
       if (!pos) {
-        var at = actorCell(a, t), c = cellCenter(at.col, at.row);
+        var at = actorCell(a, t), c = spots[name] || cellCenter(at.col, at.row);
         pos = { x: c.x + shake(a, t) * 0.02, z: c.z, y: at.level * 0.32 + at.hop * 0.9 };
       }
       if (a.visible && !dragging) extra = Math.max(extra, at.level * 0.32 * 0.87);
@@ -487,11 +561,8 @@ export const cenaView3DSource = `
         it.facing.rotation.z = -poseTilt(a);
         it.facing.rotation.y = AZIMUTH + (a.flip ? -TURN : TURN);
       }
-      if (it.anim) {
-        var moving = a.dur > 0 && t - a.t0 < a.dur && hasClip(it, 'voar');
-        it.anim.play(moving ? 'voar' : 'parado');
-        it.anim.update(V.lastT ? Math.max(0, Math.min(0.1, (t - V.lastT) / 1000)) : 0);
-      }
+      if (it.anim) playClip(a, it, t);
+      dress(a, it);
       if (it.face && !it.face.userData.szPainted) it.face.userData.szPainted = it.face.userData.szPaint();
       // Apagada, a cena escurece e as figuras ficam na sombra, ainda à vista; escondido e parado,
       // a figura aparece clarinha para a criança poder arrastar.
@@ -499,6 +570,14 @@ export const cenaView3DSource = `
       if (it.sprite) {
         it.sprite.material.color.setScalar(dark ? 0.55 : 1);
         it.sprite.material.opacity = opacity;
+      }
+      if (it.mats && it.opacity !== opacity) {
+        it.opacity = opacity;
+        it.mats.forEach(function (s) {
+          s.m.opacity = s.opacity * opacity;
+          s.m.transparent = s.transparent || opacity < 1;
+          s.m.needsUpdate = true;
+        });
       }
     });
     V.lastT = t;

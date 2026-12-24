@@ -1,5 +1,21 @@
 # @sistemazero/studio
 
+## Os personagens prontos em 3D na mesa da Cena Viva (23/12/2026)
+
+Pedido dela: a mesa era 3D e os personagens prontos eram figuras planas em pé. Agora os nove têm modelo.
+- **Troca automática** (`cena-viva/readyModels.ts`): `pronta:<nome>` segue nos blocos e no projeto. Na mesa 3D, a
+  prévia, a capa e a exportação acrescentam o modelo da biblioteca dos cursos (`modelo-curso:<sha>`) de quem está em
+  cena. No palco 2D nada muda. Jogos antigos na mesa ganham os modelos sem migração. Desenho do Pinta continua plano.
+- **Vista** (`runtimeView3D.ts`): `playClip` toca `parado`, `andar` e `pular`; `dress` liga a pose do Trocar pose e o
+  rosto do Carinha. O balão roxo só aparece em quem não tem aquele rosto (Molda e Zappy).
+- **Dois na mesma casa** ficam lado a lado (`sideBySide`, `LADO_A_LADO`), cada um do lado de onde veio. É só o
+  desenho: a casa, o Encostar e o estado são os de sempre.
+- ⚠️ `runtimeStage.ts` e `runtimeView3D.ts` viram UM texto só, no mesmo escopo: função com o mesmo nome nas duas
+  substitui a outra em silêncio (um `animate` da vista apagou a estrela que voa e o pulso dos botões).
+- ⚠️ No Windows, o Chromium do Playwright trava quando é aberto pelo Bun: os roteiros de navegador rodam no Node.
+- Modelos, folha de conferência e desenhos para os vídeos: `arte/cena-viva-mesa/README.md`. Testes:
+  `cena-viva/__tests__/readyModels.test.ts` e o caso "quem chega na casa de outro" em `stage3d.test.ts`.
+
 ## O jogo pronto da aula espera a bandeira verde (23/12/2026)
 
 `StudioProjectPlayer` ganhou `waitForFlag` (só vale em projeto com a extensão `cena-viva`): injeta

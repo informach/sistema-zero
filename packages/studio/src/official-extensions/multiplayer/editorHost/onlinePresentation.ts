@@ -7,7 +7,6 @@
  * mapa publicado pelo servidor (`engineData`) e confere o próprio mundo contra ele.
  */
 import type { StudioRuntimeSelection } from '@sistemazero/core/studio/project-environment'
-import type { BridgeCloseReason } from '@sistemazero/multiplayer-client/bridge'
 import type { HostSession } from '@sistemazero/multiplayer-client/host'
 import { isPythonProject, javaScriptProject } from '../../../core/editableProject'
 import type { StudioRuntimeEnvironment } from '../../../runtime/environment'
@@ -20,7 +19,7 @@ import { bindLoadedMultiplayerFrame } from '../bridge/window'
 import { simulatorCopy } from '../simulator/panelCopy'
 import { simulatorControls } from '../simulator/rulesControls'
 import { isLabPythonEngine, labAppearance, labSupport } from './labInputs'
-import { type OnlineRoomArtifact, OnlineRoomRefusal } from './labOnline'
+import { type OnlineLabPresentation, type OnlineRoomArtifact, OnlineRoomRefusal } from './labOnline'
 import { labPythonPresentation, pythonReleaseOpensMultiplayer } from './labPython'
 import { attachedExecution } from './labSession'
 import { createPythonMultiplayerScreen } from './pythonScreen'
@@ -83,7 +82,7 @@ export async function presentOnlineRoomGame(input: {
   readonly signal: AbortSignal
   readonly security: OnlinePreviewSecurity
   readonly python?: OnlinePythonHost
-}): Promise<{ close(reason: BridgeCloseReason): Promise<void> }> {
+}): Promise<OnlineLabPresentation> {
   const { target, session: host, artifact, signal, security, python } = input
   const prepared = await prepareEditableStudioProject(artifact.project)
   if (!prepared) throw new OnlineRoomRefusal('document')
@@ -130,7 +129,7 @@ export async function presentOnlineRoomGame(input: {
   if ('unavailable' in result || !result.execution) throw new OnlineRoomRefusal('loading')
   const made = result.execution
   await mountOnlineFrame(target, result.document, made)
-  return { close: (reason) => made.close(reason) }
+  return { close: (reason) => made.close(reason), closed: made.closed }
 }
 
 /**
@@ -152,7 +151,7 @@ async function presentPython(
   artifact: { readonly rules: unknown; readonly declarationRules: unknown },
   signal: AbortSignal,
   python: OnlinePythonHost,
-): Promise<{ close(reason: BridgeCloseReason): Promise<void> }> {
+): Promise<OnlineLabPresentation> {
   const support = labSupport(project)
   if (!support.ok || !isLabPythonEngine(support.engineId)) throw new OnlineRoomRefusal('engine')
   const engine = support.engineId
@@ -211,10 +210,16 @@ async function presentPython(
     await controller.dispose().catch(() => undefined)
     throw error
   }
+  const execution = made as LocalMultiplayerExecution | null
+  if (!execution) {
+    await controller.dispose().catch(() => undefined)
+    throw new OnlineRoomRefusal('loading')
+  }
   return {
     async close(reason) {
-      await (made as LocalMultiplayerExecution | null)?.close(reason)
+      await execution.close(reason)
       await controller.dispose()
     },
+    closed: execution.closed,
   }
 }

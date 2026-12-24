@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import type { ConfirmedSnapshot } from '@sistemazero/core/multiplayer'
+import type { BridgeCloseReason } from '@sistemazero/multiplayer-client/bridge'
 import type {
   HostCloseReason,
   HostSession,
@@ -121,7 +122,7 @@ function rig(overrides: Partial<OnlineLabDeps> = {}) {
   const states: OnlineLabState[] = []
   let project: { id: string; key?: string } | null = { id: PROJECT }
   const projectListeners = new Set<() => void>()
-  const executions: { closed: string | null }[] = []
+  const executions: { closed: string | null; end(reason: BridgeCloseReason): void }[] = []
   const deps: OnlineLabDeps = {
     online: {
       async createRoom(input) {
@@ -162,13 +163,19 @@ function rig(overrides: Partial<OnlineLabDeps> = {}) {
     },
     projectKey: (value) => ('key' in value && typeof value.key === 'string' ? value.key : 'k1'),
     async present(input) {
-      const record: { closed: string | null } = { closed: null }
+      let end: (reason: BridgeCloseReason) => void = () => {}
+      const closed = new Promise<BridgeCloseReason>((resolve) => {
+        end = resolve
+      })
+      const record = { closed: null as string | null, end }
       executions.push(record)
       mounted.push(`${input.roomId}:${input.artifact.project && 'p'}`)
       return {
         async close(reason) {
           record.closed = reason
+          end(reason)
         },
+        closed,
       }
     },
     unmount: () => unmounted.push(1),
@@ -275,6 +282,46 @@ describe('laboratório online no editor (só a equipe): abrir, entrar, jogar e r
     expect(r.executions[0]!.closed).toBe('replaced')
     expect(r.mounted).toHaveLength(2)
     await session.leave()
+  })
+
+  test('a tela que sai da partida sozinha não fica parada: a sala sai com o motivo', async () => {
+    const r = rig()
+    const session = createOnlineLabSession(r.deps)
+    await session.join(`${ROOM}.1`)
+    const fake = r.sessions[0]!
+    fake.room({ status: 'running', players: [1, 2], ready: [1, 2] })
+    fake.state(confirmedSnapshot())
+    await settle()
+    await settle()
+    expect(session.state.phase).toBe('playing')
+    // A ponte com a tela parou de responder: a execução da tela acaba sem ninguém pedir.
+    r.executions[0]!.end('transport')
+    await settle()
+    await settle()
+    expect(session.state).toMatchObject({
+      phase: 'failed',
+      room: null,
+      problem: { code: 'screen-closed', detail: 'transport' },
+    })
+    expect(r.unmounted).toEqual([1])
+  })
+
+  test('o fim pedido por aqui (outra rodada, sair) não vira problema da tela', async () => {
+    const r = rig()
+    const session = createOnlineLabSession(r.deps)
+    await session.join(`${ROOM}.1`)
+    const fake = r.sessions[0]!
+    fake.room({ status: 'running', players: [1, 2], ready: [1, 2] })
+    fake.state(confirmedSnapshot())
+    await settle()
+    await settle()
+    fake.state(confirmedSnapshot({ simulationId: 'a0000000-0000-4000-8000-000000000099' }))
+    await settle()
+    await settle()
+    expect(r.executions[0]!.closed).toBe('replaced')
+    expect(session.state.phase).toBe('playing')
+    await session.leave()
+    expect(session.state).toMatchObject({ phase: 'closed', problem: null })
   })
 
   test('pronto e começar vão pela sessão; começar só para quem hospeda', async () => {
@@ -684,7 +731,7 @@ describe('laboratório online no editor (só a equipe): abrir, entrar, jogar e r
       },
       async present(input) {
         seen.push(input.artifact.engineData)
-        return { async close() {} }
+        return { async close() {}, closed: new Promise<BridgeCloseReason>(() => {}) }
       },
     })
     const session = createOnlineLabSession(r.deps)

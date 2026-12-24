@@ -203,6 +203,22 @@ describe('mesa 3D da Cena Viva', () => {
     expect(leftEdge('pronta:gato')).toBe(0)
   })
 
+  test('quem chega na casa de outro fica ao lado dele, do lado de onde veio', async () => {
+    boot(SOURCE.replace('coluna: 4, linha: 0', 'coluna: 3, linha: 2'))
+    await wait(1600)
+    const at = (quem: string) =>
+      drawn?.scene.children.find((o) => o.userData.szActor === quem)?.position as REAL_THREE.Vector3
+    const gato = at('pronta:gato')
+    const peixe = at('pronta:peixe')
+    const casa = center(3, 2)
+    expect(gato.distanceTo(peixe)).toBeCloseTo(0.8, 2)
+    // O gato veio da esquerda da tela (x menor, z maior), e os dois continuam em volta da casa.
+    expect(gato.x).toBeLessThan(peixe.x)
+    expect(gato.z).toBeGreaterThan(peixe.z)
+    expect((gato.x + peixe.x) / 2).toBeCloseTo(casa.x, 5)
+    expect((gato.z + peixe.z) / 2).toBeCloseTo(casa.z, 5)
+  })
+
   test('o rastro: discos no chão nas casas por onde o personagem passou', async () => {
     boot()
     await wait(1600)

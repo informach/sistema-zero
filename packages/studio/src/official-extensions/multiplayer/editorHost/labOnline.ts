@@ -62,6 +62,13 @@ export interface OnlineRoomArtifact {
   readonly engineData?: unknown
 }
 
+/** A tela do jogo da sala, montada com a execução online. */
+export interface OnlineLabPresentation {
+  close(reason: BridgeCloseReason): Promise<void>
+  /** O fim da execução da tela, pedido por aqui ou não (a ponte com a tela parou, o motor caiu). */
+  readonly closed: Promise<BridgeCloseReason>
+}
+
 export interface OnlineLabDeps {
   readonly online: StudioMultiplayerOnline
   /** A sessão do host do navegador (`createHostSession` com a entrada pela borda). */
@@ -73,13 +80,16 @@ export interface OnlineLabDeps {
   readonly subscribeProject: (listener: () => void) => () => void
   /** A chave das fontes do projeto aberto (`projectSourceKey`). */
   readonly projectKey: (project: { readonly id: string }) => string
-  /** Monta a tela do jogo da sala com a execução online; devolve como revogar a apresentação. */
+  /**
+   * Monta a tela do jogo da sala com a execução online; devolve como revogar a apresentação e o
+   * fim dela (`closed`), que também chega quando a tela sai da partida sozinha.
+   */
   present(input: {
     readonly roomId: string
     readonly session: HostSession
     readonly artifact: OnlineRoomArtifact
     readonly signal: AbortSignal
-  }): Promise<{ close(reason: BridgeCloseReason): Promise<void> }>
+  }): Promise<OnlineLabPresentation>
   /** Tira a tela (a execução já foi revogada). */
   readonly unmount: () => void
   readonly onChange: (state: OnlineLabState) => void
@@ -191,7 +201,7 @@ export function createOnlineLabSession(deps: OnlineLabDeps): OnlineLabSession {
     stopProject: () => void
     stopSession: () => void
     artifact: Promise<OnlineRoomArtifact> | null
-    presentation: { close(reason: BridgeCloseReason): Promise<void> } | null
+    presentation: OnlineLabPresentation | null
     presentedSimulation: string | null
     closing: 'idle' | 'pending' | 'ended'
   } | null = null
@@ -261,6 +271,21 @@ export function createOnlineLabSession(deps: OnlineLabDeps): OnlineLabSession {
         return
       }
       active.presentation = presentation
+      // Uma tela que sai da partida sozinha (a ponte com ela parou de responder, o motor caiu)
+      // não fica parada como se jogasse: a sala sai com o motivo, como na sala local. O fim
+      // pedido por aqui (outra rodada, sair) solta a apresentação antes; o fim da sessão e a
+      // saída pela própria partida têm o caminho deles.
+      void presentation.closed.then((reason) => {
+        if (
+          current !== active ||
+          active.presentation !== presentation ||
+          active.session.status === 'closed' ||
+          reason === 'replaced' ||
+          reason === 'left'
+        )
+          return
+        void teardown('failed', { code: 'screen-closed', detail: reason })
+      })
       set({ phase: 'playing' })
     } catch (error) {
       if (current !== active) return

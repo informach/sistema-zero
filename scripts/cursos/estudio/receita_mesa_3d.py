@@ -7,7 +7,7 @@ As posições dos blocos, das gavetas e da mesa foram lidas no Estúdio de 1280 
 from math import degrees
 
 from arte_barra_estudio import CONFIRMAR, ENVIAR
-from arte_mesa_3d import FIGURA, JANELA, PE, ZOOM, casa, no_cartao
+from arte_mesa_3d import AO_LADO, CARTAO, FIGURA, JANELA, PE, TOPO, ZOOM, casa
 from receita_cena_viva import ClipeJogo, GUIA, lisa, quadro
 from receita_estrela import DESVIOS, anel, corte, mao, mov, t, verificar
 from receita_pega_tres import fechar as fechar_partes
@@ -29,15 +29,15 @@ SUBIU = {k: (x, y - 20) for k, (x, y) in AULA2.items()}
 CARA = {k: (x, y - 18) for k, (x, y) in SUBIU.items()} | {CARINHA: (153, 701)}
 TODOS = [COMECAR, ANDAR, ENCOSTAR, GANHAR, SOM, TOCAR, PULAR]
 FORA = 1140                   # a mão espera embaixo, fora do quadro
-GATO = (1041, 381)            # onde a mão toca no gato que chegou à estrela
+GATO = (1018, 380)            # onde a mão toca no gato, ao lado da estrela
 
 
 # As marcas de tempo de cada tomada, conferidas pelo som: a boca, a legenda e a pausa seguem a palavra inteira.
 VOZES = {
-    1: dict(sha256='2b0509f8fe0617e689b72515d8bb903614dfad30605ad73ec7c4dce0ac205149', tempos=[
+    1: dict(sha256='e2e02011b8f34c12a24b85d45b7051595ef24d705d8aae3bebd4d58ed1d1736e', tempos=[
         [0, 0], [0.19, 0.04], [0.5, 0.5], [4.78, 4.78], [4.94, 5.35], [5.35, 5.36], [15.03, 15.03], [15.72, 15.45],
         [15.78, 15.78], [17.79, 17.79], [18.12, 18.58], [18.58, 18.59], [28.1, 28.1], [28.51, 28.73], [29.1, 29.1], [42.27, 42.27],
-        [42.69, 42.77], [42.89, 42.89], [44.81, 44.81], [45.15, 45.3], [45.47, 45.47], [47.04, 47.04],
+        [42.69, 42.77], [42.89, 42.89], [45.63, 45.63], [45.72, 45.88], [45.79, 46.14], [46.2, 46.2], [47.34, 47.34],
     ]),
     2: dict(sha256='7bb07a34feff7ad7298e8f24a820f9d63af9e88b5c33ae9fcc230abd4e7ed2a0', tempos=[
         [0, 0], [0.5, 0.05], [0.61, 0.61], [7.59, 7.59], [8.28, 8.06], [8.65, 8.65], [9.07, 9.07], [9.4, 9.58],
@@ -66,7 +66,7 @@ VOZES = {
     5: dict(sha256='80156a29b588d96450896085f51052fbf08106a55f981140e4af7736c9e50d5b', tempos=[
         [0, 0], [0.09, 0.09], [0.15, 1.01], [1.11, 1.11], [1.53, 1.53], [1.68, 1.82], [2.3, 2.3], [5.01, 5.01],
         [5.12, 5.64], [5.73, 5.73], [7.71, 7.71], [7.79, 8.22], [8.39, 8.39], [11.2, 11.2], [11.33, 11.69], [12.08, 12.08],
-        [15.66, 15.66], [16.05, 16.13], [16.3, 16.3], [22.44, 22.44], [22.65, 22.93], [23.2, 23.2], [26.37, 26.37], [27.01, 26.7],
+        [15.66, 15.66], [16.05, 16.13], [16.3, 16.3], [22.44, 22.44], [22.89, 22.93], [23.2, 23.2], [26.37, 26.37], [26.67, 26.7],
         [27.37, 27.37], [27.64, 27.64], [27.91, 28], [28.38, 28.38], [33.78, 33.78], [34.41, 34.13], [34.6, 34.6], [36.19, 36.19],
         [36.26, 36.65], [36.65, 36.66], [41.6, 41.6], [41.89, 42], [42.05, 42.05], [47.12, 47.12], [47.51, 47.31], [47.64, 47.64],
         [50.88, 50.88], [51.1, 51.1], [53.03, 53.03], [53.45, 53.45], [58.24, 58.24],
@@ -75,11 +75,19 @@ VOZES = {
 
 
 # Quanto a fala andou, em segundos, a partir de cada instante, depois de corrigir as marcas acima.
-FALA = {2: [(15.3, .2)], 3: [(31.95, .09)], 4: [(15.2, .18), (46.65, .11)], 5: [(29.5, -.083)]}
+FALA = {2: [(15.3, .2)], 3: [(31.95, .09)], 4: [(15.2, .18), (46.65, .11)], 5: [(27.4, .66), (29.5, -.083)]}
+
+
+# Tempo do filme em que uma cena entra no corte, por parte.
+CORTES = {1: [36.92], 4: [.55, 48.47]}
 
 
 def fechar(k, parte, acao, id):
     k.r['tratamentoVoz'] = VOZES[parte]
+    # Na cena que só entra no corte (`antes`), tudo aparece de uma vez. Sem isso, o quarto pisca atrás da parede que surge.
+    for p in k.r['pecas']:
+        if p.get('de') in CORTES.get(parte, []) and p['id'].startswith(('fundo-', 'moldura-', 'cena-', 'ator-estrela-', 'jogo-pronto-')):
+            p['seca'] = True
     fechar_partes(k, parte, acao, id, ID)
 
 
@@ -127,21 +135,59 @@ def gaveta(c, arte, onde, abre, toca):
     return [(abre, 65, y), (toca, 180, dentro + 36)]
 
 
+Q = 1 / 30
+
+
+def quadro_de(s):
+    return round(t(s) * 30)
+
+
+def trilha(f0, f1, onde):
+    """O trajeto quadro a quadro, de `f0` a `f1`: a figura anda na mesma velocidade e não para entre as casas."""
+    return [dict(em=round((f - 1) * Q, 4), x=round(x, 2), y=round(y, 2), duracao=.033, arco=0)
+            for f in range(f0 + 1, f1 + 1) for x, y in [onde((f - f0) / (f1 - f0))]]
+
+
+class NoCartao:
+    """A mesma mesa dentro do cartão do jogo pronto."""
+    def __init__(self, c, x, y, k):
+        self.c, self.x, self.y, self.z, self.e = c, x, y, k, ZOOM * k
+        self.placar = (x + 795 * k, y + 26 * k)
+
+    def p(self, x, y):
+        return tuple(o + self.z * (q + ZOOM * (v - topo)) for o, q, v, topo in zip((self.x, self.y), CARTAO, (x, y), TOPO))
+
+    def __getattr__(self, nome):
+        return getattr(self.c, nome)
+
+
 class Jogo:
-    """O que acontece na mesa 3D de uma cena, na ordem em que o motor desenha."""
-    def __init__(self, c, col=1, lin=1):
-        self.c, self.col, self.lin = c, col, lin
-        self.trechos = [dict(de=None, col=col, mover=[])]
+    """O que acontece na mesa 3D de uma cena, na ordem em que o motor desenha.
+
+    O gato é um desenho por pose. Cada desenho entra uma vez na cena e encolhe até sumir enquanto outra pose aparece:
+    assim o filme cabe no limite de objetos do editor.
+    """
+    def __init__(self, c, col=1, lin=1, estrela=3):
+        self.c, self.comeco, self.col, self.lin, self.estrela = c, col, col, lin, estrela
+        self.trechos = [dict(de=None, pose='gato', em=self.chao(col), passos=[])]
         self.passos, self.agindo, self.frente = [], [], []
-        self.voltas, self.selos = [], []
+        self.voltas, self.selos, self.encontros, self.passada = [], [], [], 0
 
-    def canto(self, col, sobe=0):
+    def chao(self, col):
+        """Onde o gato pisa. Na casa da estrela, ele para ao lado dela."""
         x, y = casa(col, self.lin)
-        return self.c.p(x - PE[0] * FIGURA, y - PE[1] * FIGURA - sobe)
+        return x - AO_LADO * (col == self.estrela), y
 
-    def roda(self, col):
-        x, y = casa(col, self.lin)
-        return self.c.p(x - 50, y - 25 - 86)
+    def canto(self, ponto):
+        return self.c.p(ponto[0] - PE[0] * FIGURA, ponto[1] - PE[1] * FIGURA)
+
+    def roda(self, ponto):
+        return self.c.p(ponto[0] - 50, ponto[1] - 25 - 86)
+
+    def poe(self, de, pose, em, onde=None, ate=None):
+        """O gato troca de pose no quadro `de`. Com `onde`, ele se move até o quadro `ate`."""
+        self.trechos = [q for q in self.trechos if q['de'] is None or q['de'] < de]
+        self.trechos.append(dict(de=de, pose=pose, em=em, passos=trilha(de, ate, lambda u: self.canto(onde(u))) if onde else []))
 
     def comeca(self, s, roda=True):
         """A bandeira verde: tudo volta ao começo. Sem `roda`, é a volta à mesa para montar: o palco fica parado."""
@@ -150,30 +196,40 @@ class Jogo:
             self.selos.append([s, None])
         elif not roda and self.selos and not self.selos[-1][1]:
             self.selos[-1][1] = s
-        self.trechos.append(dict(de=s, col=self.trechos[0]['col'], mover=[]))
-        self.col = self.trechos[0]['col']
+        self.col = self.comeco
+        self.poe(quadro_de(s), 'gato', self.chao(self.col))
 
     def anda(self, *chegadas):
-        inicio = chegadas[0] - .36
-        roda = dict(de=inicio, ate=chegadas[-1] + .34, nome='andar', col=self.col, mover=[])
+        roda = dict(de=chegadas[0] - .36, ate=chegadas[-1] + .34, nome='andar', em=self.chao(self.col), mover=[])
         for s in chegadas:
+            a, b = self.chao(self.col), self.chao(self.col + 1)
             self.passos.append((self.col, s - .3))
             self.col += 1
-            self.trechos[-1]['mover'].append(mov(s - .34, self.canto(self.col), .34))
-            roda['mover'].append(mov(s - .34, self.roda(self.col), .34))
+            onde = lambda u, a=a, b=b: (a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u)
+            f1 = quadro_de(s)
+            f0, meio = f1 - 10, f1 - 5
+            # Uma passada abre as patas da frente, a outra abre as de trás. No meio delas, o gato junta as patas.
+            self.poe(f0, 'gato-anda-' + '13'[self.passada % 2], a, lambda u: onde(u / 2), meio)
+            self.poe(meio, 'gato-anda-2', onde(.5), lambda u: onde(.5 + u / 2), f1)
+            self.poe(f1, 'gato', b)
+            self.passada += 1
+            roda['mover'] += trilha(f0, f1, lambda u: self.roda(onde(u)))
+            if self.col == self.estrela:
+                self.encontros.append(f1)
             self.c.k.som(t(s - .06), 'passo', .5)
         self.agindo.append(roda)
 
     def ganha(self, s):
         c, e = self.c, self.c.e
-        x, y = c.p(1041 - 36, 352 - 36)
-        fim = c.p(1120, 177)
+        x, y = c.p(1041 - 36, 352 - 36) if not hasattr(c, 'placar') else c.p(casa(self.col, self.lin)[0] - 36, casa(self.col, self.lin)[1] - 92)
+        # No cartão, as estrelas do placar são menores perto da mesa do que no Estúdio.
+        fim, k = getattr(c, 'placar', c.p(1120, 177)), .9167 * (1.04 / ZOOM if hasattr(c, 'placar') else 1)
         self.frente.append(lambda: c.peca(f'ator-ganha{len(c.ids)}', 'tres-ponto', x, y, round(1.5 * e, 4), de=t(s), ate=t(s + .52), seca=True,
-                                          mover=[dict(mov(s + .06, fim, .45), proporcao=.6111)]))
+                                          mover=[dict(mov(s + .06, fim, .45), proporcao=round(k / 1.5, 4))]))
 
         def ponto():
             volta = next((v for v in self.voltas if v > s), None)
-            c.peca(f'ator-ponto{len(c.ids)}', 'tres-ponto', *fim, round(.9167 * e, 4), de=t(s + .5), ate=t(volta) if volta else None, seca=True)
+            c.peca(f'ator-ponto{len(c.ids)}', 'tres-ponto', *fim, round(k * e, 4), de=t(s + .5), ate=t(volta) if volta else None, seca=True)
         self.frente.append(ponto)
         c.k.som(t(s + .42), 'sinal', .4)
 
@@ -181,28 +237,33 @@ class Jogo:
         self.toca(s, 'palma', 'palma-do-jogo')
 
     def toca(self, s, nome, som):
-        self.agindo.append(dict(de=s, ate=s + .72, nome=nome, col=self.col, mover=[]))
+        self.agindo.append(dict(de=s, ate=s + .72, nome=nome, em=self.chao(self.col), mover=[]))
         self.c.k.som(t(s), som, .69)
 
     def pula(self, s, dur=.52, alto=47):
-        c, x, y = self.c, *self.canto(self.col)
-        self.trechos.append(dict(de=s, col=self.col, pula=True, mover=salto(x, y, x, y, alto * c.e, t(s), dur)))
-        self.trechos.append(dict(de=s + dur, col=self.col, mover=[]))
-        rx, ry = self.roda(self.col)
-        self.agindo.append(dict(de=s, ate=s + dur + .2, nome='pular', col=self.col, mover=salto(rx, ry, rx, ry, alto * c.e, t(s), dur)))
-        cx, cy = casa(self.col, self.lin)
-        self.passos.append(('sombra', s, s + dur, c.p(cx - 17, cy - 8)))
-        c.k.som(t(s + dur - .03), 'passo', .5)
+        x, y = self.chao(self.col)
+        no_ar = lambda u: (x, y - 4 * alto * u * (1 - u))
+        f0 = quadro_de(s)
+        n = round(dur * 30)
+        meio = n // 2
+        self.poe(f0, 'gato-pula-1', (x, y), lambda u: no_ar(u * meio / n), f0 + meio)
+        self.poe(f0 + meio, 'gato-pula-2', no_ar(meio / n), lambda u: no_ar((meio + u * (n - meio)) / n), f0 + n)
+        # As patas dobram um instante quando ele pousa.
+        self.poe(f0 + n, 'gato-pula-3', (x, y))
+        self.poe(f0 + n + 3, 'gato', (x, y))
+        self.agindo.append(dict(de=s, ate=s + dur + .2, nome='pular', em=(x, y), mover=trilha(f0, f0 + n, lambda u: self.roda(no_ar(u)))))
+        self.passos.append(('sombra', s, s + dur, self.c.p(x - 17, y - 8)))
+        self.c.k.som(t(s + dur - .03), 'passo', .5)
 
     def sorri(self, s):
-        cx, cy = casa(self.col, self.lin)
-        self.frente.append(lambda: self.c.peca('ator-sorriso', 'mesa-sorriso', *self.c.p(cx + 5, cy - 63), self.c.e, de=t(s), entrada='crescer'))
-        self.c.k.som(t(s), 'sinal', .3)
+        self.poe(quadro_de(s), 'gato-feliz', self.chao(self.col))
+        self.toca(s, 'cara', 'sinal')
 
-    def desenha(self, estrela=3):
+    def desenha(self):
         c = self.c
-        for i, (de, ate) in enumerate(self.selos):
-            c.parte(f'selo-jogo{i or ""}', A + '-selo-rodando', de=t(de), ate=t(ate) if ate else None)
+        if not hasattr(c, 'placar'):
+            for i, (de, ate) in enumerate(self.selos):
+                c.parte(f'selo-jogo{i or ""}', A + '-selo-rodando', de=t(de), ate=t(ate) if ate else None)
         # As marcas de por onde o gato passou, no chão. A mais nova é a mais forte.
         for i, p in enumerate(self.passos):
             if p[0] == 'sombra':
@@ -216,20 +277,42 @@ class Jogo:
             if outro:
                 c.peca(f'ator-passo{i}b', 'mesa-passo-antigo', *c.p(x - 11, y - 6), c.e, de=t(outro), ate=t(volta) if volta else None, seca=True)
 
-        def gato(i, q):
-            fim = self.trechos[i + 1]['de'] if i + 1 < len(self.trechos) else None
-            c.peca(f'ator-gato{i or ""}', 'mesa-gato', *self.canto(q['col']), round(FIGURA * c.e, 5), de=t(q['de']) if q['de'] else None,
-                   ate=t(fim) if fim else None, seca=True, mover=q['mover'])
-        for i, q in enumerate(self.trechos):
-            if not q.get('pula'):
-                gato(i, q)
-        c.peca('ator-estrela', 'mesa-estrela', *self.canto(estrela), round(FIGURA * c.e, 5))
+        escala = round(FIGURA * c.e, 5)
+        ate = [q['de'] for q in self.trechos[1:]] + [None]
+
+        def pose(nome):
+            meus = [(q, fim) for q, fim in zip(self.trechos, ate) if q['pose'] == nome]
+            if not meus:
+                return
+            primeiro, x0, y0 = meus[0][0], *self.canto(meus[0][0]['em'])
+            vai = lambda f, x, y: dict(em=round((f - 1) * Q, 4), x=round(x, 2), y=round(y, 2), duracao=.033, arco=0)
+            mover = []
+            for i, (q, fim) in enumerate(meus):
+                if i:
+                    mover.append(dict(vai(q['de'], *self.canto(q['em'])), proporcao=1))
+                mover += [m for m in q['passos'] if fim is None or round(m['em'] * 30) + 1 < fim]
+                if fim is not None and i + 1 < len(meus) and meus[i + 1][0]['de'] > fim:
+                    mover.append(dict(vai(fim, x0, y0), proporcao=.001))
+            fim = meus[-1][1]
+            c.peca('ator-' + nome, 'mesa-' + nome, x0, y0, escala, de=round(primeiro['de'] * Q, 4) if primeiro['de'] is not None else None,
+                   ate=round(fim * Q, 4) if fim is not None else None, seca=True, mover=mover)
+        for nome in ('gato', 'gato-anda-1', 'gato-anda-2', 'gato-anda-3', 'gato-feliz'):
+            pose(nome)
+        # A estrela chega um pouco para o lado quando o gato entra na casa dela, e volta com a bandeira.
+        x, y = casa(self.estrela, self.lin)
+        mover = []
+        for f in self.encontros:
+            mover += trilha(f - 7, f, lambda u: self.canto((x + AO_LADO * u, y)))
+            volta = next((quadro_de(v) for v in self.voltas if quadro_de(v) > f), None)
+            if volta:
+                mover += trilha(volta - 1, volta, lambda u: self.canto((x, y)))
+        c.peca('ator-estrela', 'mesa-estrela', *self.canto((x, y)), escala, mover=mover)
         # No alto do pulo, o gato fica na frente da estrela.
-        for i, q in enumerate(self.trechos):
-            if q.get('pula'):
-                gato(i, q)
+        for nome in ('gato-pula-1', 'gato-pula-2', 'gato-pula-3'):
+            pose(nome)
         for i, q in enumerate(self.agindo):
-            c.peca(f'ator-agindo{i}', 'mesa-agindo-' + q['nome'], *self.roda(q['col']), c.e, de=t(q['de']), ate=t(q['ate']), seca=True, mover=q['mover'])
+            c.peca(f'ator-agindo{i}', 'mesa-agindo-' + q['nome'], *self.roda(q['em']), c.e, de=round(quadro_de(q['de']) * Q, 4),
+                   ate=round(quadro_de(q['ate']) * Q, 4), seca=True, mover=q['mover'])
         for faz in self.frente:
             faz()
 
@@ -309,23 +392,41 @@ def parte1():
     lisa(c)
     jx, jy, jk = 676, 116, 1.2
     c.peca('jogo-pronto', 'mesa-pronto', jx, jy, jk)
-    f = FIGURA * ZOOM * jk
-    ponto = lambda col, lin: tuple(o + jk * v for o, v in zip((jx, jy), no_cartao(col, lin)))
-    for nome, col in (('gato', 0), ('estrela', 3)):
-        x, y = ponto(col, 2)
-        c.peca('ator-' + nome, 'mesa-' + nome, x - PE[0] * f, y - PE[1] * f, round(f, 5))
-    gx, gy = ponto(0, 2)
-    ex, ey = ponto(3, 2)
-    for i, (a, b, x, y, r) in enumerate([(42.45, 43.0, gx, gy - 62, 1.72), (43.4, 44.2, ex, ey - 62, 1.3), (46.1, 47.0, gx, gy - 62, 1.72), (48.0, 48.8, ex, ey - 62, 1.3),
-                                         (49.4, 51.4, jx + 56 * jk, jy + 50 * jk, .98), (51.55, 54.4, gx, gy - 62, 1.72)]):
+    mesa = NoCartao(c, jx, jy, jk)
+    j = Jogo(mesa, 0, 2)
+    (gx, gy), (ex, ey) = (mesa.p(*casa(col, 2)) for col in (0, 3))
+    verde = (jx + 56 * jk, jy + 50 * jk)
+    # O jogo pronto roda inteiro: a bandeira, as três casas, a estrela, a palma e o pulo.
+    bandeira_verde, toca_no_gato, sua_vez = 50.2, 55.1, 56.74
+    j.comeca(bandeira_verde)
+    j.anda(50.85, 51.19, 51.53)
+    j.ganha(51.6)
+    j.palma(51.95)
+    j.pula(toca_no_gato + .12)
+    j.comeca(sua_vez, roda=False)
+    j.desenha()
+    perto = mesa.p(GATO[0] - casa(3, 1)[0] + casa(3, 2)[0], GATO[1] - casa(3, 1)[1] + casa(3, 2)[1])
+    for i, (a, b, x, y, r) in enumerate([(42.45, 43.0, gx, gy - 55, 1.6), (43.4, 44.2, ex, ey - 55, 1.3), (46.1, 47.0, gx, gy - 55, 1.6), (48.0, 48.8, ex, ey - 55, 1.3),
+                                         (49.3, bandeira_verde + .12, *verde, .98), (54.45, toca_no_gato + .1, *perto, 1.5), (sua_vez + .2, 59.8, *verde, .98)]):
         c.peca('contorno-pista' + str(i), 'contorno-redondo', x - r * 60, y - r * 60, r, de=t(a), ate=t(b), seca=True)
     for i, arte in enumerate((COMECAR, 'mesa-andar-tres')):
         c.peca(f'bloco-mesmo{i}', arte, 698, 698 + 59.5 * i, .85, de=t(44.35), ate=t(46.0))
-    c.mao(t(49.0), (t(49.75), (jx + 56 * jk, jy + 56 * jk), False), (t(51.75), (gx + 4, gy - 40), False), sai=t(52.5), fora=(jx + 420, 1120))
+    fora = (jx + 420, 1120)
+    c.mao(t(49.2), (t(bandeira_verde), (verde[0], verde[1] + 6), True), (t(bandeira_verde + .7), fora, False), (t(toca_no_gato), perto, True), sai=t(toca_no_gato + .25), fora=fora)
     c.plano('conjunto', H, de=t(38.42), ate=t(41.7))
     c.plano('proximo', 'ator-gato', *quadro(k, 1230, 520, 1180), de=t(41.7), ate=t(48.75))
-    c.plano('proximo', 'jogo-pronto', *quadro(k, 1200, 478, 1350), de=t(48.75))
+    c.plano('proximo', 'jogo-pronto', *quadro(k, 1200, 478, 1350), de=t(48.75), ate=t(sua_vez))
+    c.plano('conjunto', H, de=t(sua_vez))
+    # A fala espera, e o jogo continua.
+    for q in k.r['pecas']:
+        if q['id'].endswith(f'-{c.n}') and (q.get('mover') or q['id'].startswith(('ator-', 'toque'))):
+            q['junto'] = True
+    for som in k.r['som']['efeitos']:
+        if som['em'] > t(bandeira_verde) - .01:
+            som['junto'] = True
     k.gesto(H, t(38.7), 'apresentar', 1.7)
+    k.gesto(H, t(sua_vez + .35), 'cara-feliz', 2.2)
+    k.gesto(H, t(sua_vez + .35), 'apresentar', 1.4)
     fechar(k, 1, 'Comparar perto e longe na mesa de brinquedos', 'cartao-ursinho-1')
 
 
@@ -366,7 +467,7 @@ def parte2():
         c.peca('ator-casa' + str(i), f'mesa-casa-{i}', *c.p(x - 44, y - 24), c.e, de=t(s), ate=t(20.0), seca=True)
         k.som(t(s), 'sinal', .28)
     c.peca('ator-falta', 'mesa-casa-1', *c.p(x2 - 44, y2 - 24), c.e, de=t(39.2), ate=t(40.75), seca=True)
-    c.peca('ator-seta', 'mesa-seta', *c.p(casa(1, 1)[0] + 14, casa(1, 1)[1] + 2), .82 * c.e, de=t(29.75), ate=t(31.3), seca=True)
+    c.peca('ator-seta', 'mesa-seta', *c.p(casa(1, 1)[0] + 12, casa(1, 1)[1] + 2), .6 * c.e, de=t(29.75), ate=t(31.3), seca=True)
     j.desenha()
     anel(c, 'gato', 958, 340, 3.2, 3.82, .6)
     anel(c, 'estrela', 1040, 375, 3.86, 4.42, .52)
@@ -505,7 +606,7 @@ def parte4():
     k = clipe()
     so_helena(k, None, 2.05)
     k.gesto(H, .1, 'aceno', .5)
-    c = editor(k, 4, 2.05, 44.05)
+    c = editor(k, 4, 2.05, 44.05, antes=2.05)
     j = Jogo(c)
     inicio = bandeira(c, j, 5.02)
     j.anda(6.35, 7.15)
@@ -591,6 +692,34 @@ def persistir(k, c, ids, aparece, ate=None):
                 plano['compor'].append(dict(ids=ids, ocultar=True, firme=True))
 
 
+def mesmo_gato(k, cenas):
+    """O gato e a estrela de várias cenas viram os mesmos desenhos, para o filme caber no limite de objetos do editor."""
+    vai = lambda f, q, tamanho: dict(em=round((f - 1) * Q, 4), x=q['x'], y=q['y'], duracao=.033, arco=0, proporcao=tamanho)
+    nomes = []
+    for nome in ('gato', 'gato-anda-1', 'gato-anda-2', 'gato-anda-3', 'estrela', 'gato-pula-1', 'gato-pula-2', 'gato-pula-3'):
+        iguais = [(q, c) for c in cenas for q in k.r['pecas'] if q['id'] == f'ator-{nome}-{c.n}']
+        um, dona = iguais[0]
+        assert dona is cenas[0]
+        for q, c in [*iguais[1:], (None, None)]:
+            if 'ate' in um:
+                um['mover'].append(vai(round(um.pop('ate') * 30), um, .001))
+            if q:
+                comeca = q.get('de', c.de)
+                um['mover'] += [vai(round(comeca * 30), q, 1), *q['mover']]
+                if q.get('ate') is not None:
+                    um['ate'] = q['ate']
+                k.r['pecas'].remove(q)
+                c.ids.remove(q['id'])
+        for c in cenas:
+            for plano in c.planos:
+                if plano['alvo'] == f'ator-{nome}-{c.n}':
+                    plano['alvo'] = um['id']
+        nomes.append('ator-' + nome)
+    # As marcas do chão ficam embaixo do gato em todas as cenas.
+    k.r['pecas'].sort(key=lambda q: not q['id'].startswith(('ator-passo', 'ator-sombra')))
+    return nomes
+
+
 def parte5():
     DESVIOS[:] = FALA.get(5, [])
     k = clipe(True)
@@ -632,23 +761,24 @@ def parte5():
             if q['id'] == f"bloco-{arte.split('-')[-1]}-{primeira.n}":
                 q['mover'] = [mov(encaixa, c.p(*CARA[arte]), .034)]
     j = Jogo(c)
-    p += bandeira(c, j, 24.2)
-    j.anda(24.65, 25.05)
-    j.ganha(25.15)
-    j.palma(25.6)
-    p += tocar_no_gato(c, 26.35)
-    j.pula(26.5, .46)
-    j.sorri(27.0)
+    p += bandeira(c, j, 23.9)
+    j.anda(24.2, 24.55)
+    j.ganha(24.62)
+    j.palma(24.95)
+    p += tocar_no_gato(c, 25.75)
+    j.pula(25.87, .46)
+    # O gato sorri antes do "Pulou e sorriu!" e fica assim até o corte: a criança precisa de tempo para ver a carinha.
+    j.sorri(26.37)
     j.desenha()
-    mao(c, p[:-1], 26.85)
+    mao(c, p[:-1], 26.2)
     c.plano('conjunto', H, ate=t(16.4))
     k.gesto(H, t(13.6), 'apresentar', 1.3)
     corte(c, 'bloco-tocar', 340, 660, 640, 16.4, 20.45)
     c.planos[-1]['alvo'] = f'bloco-tocar-{primeira.n}'
     corte(c, 'bloco-encostar', 330, 372, 1050, 20.45, encaixa)
     c.planos[-1]['alvo'] = f'bloco-encostar-{primeira.n}'
-    corte(c, 'palco', 981, 342, 742, encaixa, 25.95)
-    corte(c, 'ator-estrela', 1010, 370, 540, 25.95)
+    corte(c, 'palco', 981, 342, 742, encaixa, 25.35)
+    corte(c, 'ator-estrela', 1010, 370, 540, 25.35)
 
     c = k.cena(t(27.42), t(31.15), elenco=[H, Z])
     lisa(c)
@@ -727,6 +857,7 @@ def parte5():
     mudado = lambda cena, plano: cena in (troca, envio) and plano is not fala and not da_crianca(cena, plano)
     persistir(k, primeira, ['bloco-comecar'], lambda cena, plano: cena is primeira or (cena is monta and antes(plano)) or da_crianca(cena, plano))
     persistir(k, primeira, ['bloco-' + a.split('-')[-1] for a in TODOS[1:]], lambda cena, plano: cena in (primeira, monta, troca, envio) and plano is not fala)
+    persistir(k, primeira, mesmo_gato(k, [primeira, monta, troca, envio]), lambda cena, plano: cena in (primeira, monta, troca, envio) and plano is not fala)
     persistir(k, monta, ['bloco-comecar-cortado', 'bloco-cara'], lambda cena, plano: mudado(cena, plano) or (cena is monta and not antes(plano)), sua_vez - .3)
     persistir(k, troca, ['bloco-som-sino'], mudado, sua_vez - .3)
 # A mesa do Estúdio é uma só no filme inteiro, com o nome da primeira cena.

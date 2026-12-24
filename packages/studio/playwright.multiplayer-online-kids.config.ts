@@ -6,7 +6,8 @@ import { defineConfig, devices } from '@playwright/test'
  * REAL do app Kids (o build de produção do `community-kids`, compilado antes pelo CI). Atrás: o
  * Auth de verdade (que emite todas as sessões), a borda, o serviço de salas com a regra do Members
  * e o BFF dos apps (`multiplayer/tests/e2e/online-stack.ts` com `MP_ONLINE_STACK_KIDS=1`).
- * Só Chromium: o app Kids e a sala já rodam nos dois navegadores nos outros ensaios.
+ * No Chromium e no WebKit (o Safari do iPad, onde a criança mais joga). As contas do ensaio são
+ * fixas e o caso muda a sala delas: cada navegador roda com o seu ensaio (`--project`).
  */
 const editorPort = Number(process.env.E2E_PORT ?? 5196)
 const stackPort = Number(process.env.MP_ONLINE_STACK_PORT ?? 5412)
@@ -30,6 +31,10 @@ export default defineConfig({
     {
       name: 'chromium',
       use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 1000 } },
+    },
+    {
+      name: 'webkit',
+      use: { ...devices['Desktop Safari'], viewport: { width: 1440, height: 1000 } },
     },
   ],
   webServer: [

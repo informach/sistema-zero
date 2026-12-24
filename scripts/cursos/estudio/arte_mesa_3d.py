@@ -3,6 +3,7 @@
 A mesa do jogo usa as medidas do palco de verdade, na tela de 1280 × 800: TOPO é o canto de cima do chão em casas,
 COLUNA e LINHA são o passo de uma casa. O `arte_cena_viva.py` chama este arquivo no fim.
 """
+from pathlib import Path
 import re
 
 from arte_cena_viva import SAIDA, grava, n
@@ -10,8 +11,12 @@ from arte_oi_gato import dentro
 
 A = 'faisca-cv-meu-jogo-na-mesa-3d-'
 TOPO, COLUNA, LINHA = (957.9, 308.4), (41.17, 20), (-41.5, 20.1)
-FIGURA = .589                 # tamanho da figura em pé na casa
-PE = (55, 108)                # o ponto da figura que fica no meio da casa
+# O gato e a estrela saem dos modelos 3D da mesa, desenhados por `packages/studio/arte/cena-viva-mesa/desenhar.sh`.
+MODELOS = Path(__file__).resolve().parents[3] / 'packages/studio/arte/cena-viva-mesa/desenhos'
+POSES = ('gato', 'gato-anda-1', 'gato-anda-2', 'gato-anda-3', 'gato-pula-1', 'gato-pula-2', 'gato-pula-3', 'gato-feliz', 'estrela')
+FIGURA = .388                 # tamanho do desenho em pé na casa: 58,2 pontos da tela por casa, 150 no desenho
+PE = (120, 188)               # o ponto do desenho que fica no meio da casa
+AO_LADO = 23                  # quem divide a casa fica um de cada lado do meio
 JANELA = (719, 235, 561, 299)  # a parte do palco que a mesa ocupa
 CARTAO, ZOOM = (403, 146), 1.9  # onde fica o canto TOPO no jogo pronto e o aumento
 CLARO, ESCURO = '#88c874', '#82c46e'
@@ -47,9 +52,9 @@ def tabuleiro():
 def palco():
     x, y, w, h = JANELA
     grava('cenario-mesa-do-jogo', f'<rect width="{w}" height="{h}" fill="#1b2547"/><g transform="translate({n(TOPO[0] - x)} {n(TOPO[1] - y)})">{tabuleiro()}</g>', w, h)
-    for nome in ('gato', 'estrela'):
-        # Em pé na mesa, sem a sombra do chão do jogo plano.
-        grava(f'mesa-{nome}', re.sub(r'<ellipse[^>]*/>', '', dentro(f'faisca-cv-ator-{nome}'), count=1), 110, 114)
+    for nome in POSES:
+        svg = (MODELOS / f'{nome}.svg').read_text(encoding='utf8')
+        grava(f'mesa-{nome}', re.sub(r'^<svg[^>]*>|</svg>\s*$', '', svg.strip()), 240, 240)
     for nome, forca in (('', 1), ('-antigo', .55)):
         grava(f'mesa-passo{nome}', f'<g opacity="{forca}"><ellipse cx="11" cy="6" rx="9.4" ry="4.6" fill="#f3f8ef" stroke="#3b5a38" stroke-width="1.3"/></g>', 22, 12)
     grava('mesa-sombra-pulo', '<ellipse cx="17" cy="8" rx="16" ry="7" fill="#0f1a33" opacity=".45"/>', 34, 16)
@@ -59,12 +64,13 @@ def palco():
         pular='<path d="M24 34V8"/><path d="M14 18l10-10 10 10"/><path d="M8 42h32"/>',
         palma='<path d="M14 30l10-16a3 3 0 0 1 5 3l-4 8 8-12a3 3 0 0 1 5 3l-8 13c-3 5-9 7-14 5z"/><path d="M8 14l4 3M12 8l2 5M20 6v5" stroke-width="3"/>',
         sino='<path d="M14 34V22a10 10 0 0 1 20 0v12l4 4H10z"/><path d="M21 42a3 3 0 0 0 6 0"/>')
+    roda = ''.join(f'<circle cx="50" cy="86" r="34" fill="none" stroke="#ffd34d" stroke-width="{w}" opacity="{o}"/>' for w, o in ((14, .1), (8, .2), (2.9, 1)))
     for nome, desenho in icones.items():
-        s = ''.join(f'<circle cx="50" cy="86" r="34" fill="none" stroke="#ffd34d" stroke-width="{w}" opacity="{o}"/>' for w, o in ((14, .1), (8, .2), (2.9, 1)))
-        s += '<circle cx="50" cy="35" r="14.3" fill="#1b2540"/><path d="M45 47L50 55L55 47Z" fill="#1b2540"/>'
+        s = roda + '<circle cx="50" cy="35" r="14.3" fill="#1b2540"/><path d="M45 47L50 55L55 47Z" fill="#1b2540"/>'
         s += f'<g transform="translate(40.5 25.5) scale(.396)" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">{desenho}</g>'
         grava(f'mesa-agindo-{nome}', s, 100, 130)
-    grava('mesa-sorriso', '<circle cx="13" cy="13" r="12" fill="#7d4fd6"/><g transform="translate(4.4 4.4) scale(.36)" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="17"/><path d="M17 20h.5M31 20h.5" stroke-width="5"/><path d="M15 28c3 5 15 5 18 0"/></g>', 26, 26)
+    # A Carinha muda o próprio rosto do gato: a roda aparece sem balão.
+    grava('mesa-agindo-cara', roda, 100, 130)
     # A casa contada: o losango do chão e o número na ponta de baixo.
     for q, numero in ((1, 'M-1.6-3.2L.7-4.8V4.8'), (2, 'M-2.7-2.4C-2.2-5.6 2.9-5.6 2.7-2.1C2.6 .1-.6 2-2.8 4.6H3')):
         s = f'<g transform="translate(44 4)"><path d="{losango(0, 0, 1, .05)}" fill="#ffd34d" fill-opacity=".45" stroke="#ffc02e" stroke-width="2.6" stroke-linejoin="round"/></g>'
