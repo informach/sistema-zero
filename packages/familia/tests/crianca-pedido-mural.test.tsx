@@ -85,7 +85,7 @@ test('o pedido abre o diálogo; aprovar sem recado vai sem o campo e tira da lis
     name: 'Theo quer mostrar um jogo no Mural dos Criadores',
   })
   expect(within(dialog).getByText('Gato Veloz', { exact: false })).toBeTruthy()
-  expect(dialog.textContent).toContain('Nunca aparecem o nome completo')
+  expect(dialog.textContent).toContain('Confiram juntos se o jogo e a capa')
   // Não há como jogar antes de publicar: o botão da prancha fica de fora.
   expect(within(dialog).queryByRole('button', { name: /Jogar/ }) === null).toBe(true)
   fireEvent.click(within(dialog).getByRole('button', { name: 'Aprovar' }))
@@ -162,4 +162,27 @@ test('sem pedido o cartão não aparece; a leitura que falhou diz que não deu p
   expect(screen.getByText('Não deu para ler agora')).toBeTruthy()
   fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }))
   expect(refreshes).toBe(1)
+})
+
+test('um aviso automático na Semana informa sem pedir uma segunda aprovação', () => {
+  const base = lista()
+  render(
+    <PedidosDoMural
+      crianca={crianca}
+      pedidos={{
+        ...base,
+        value: {
+          ...base.value,
+          pedidos: [],
+          avisos: [
+            { titulo: 'Jogo de teste', playId: pedidoId, publicadoEm: '2026-12-11T15:00:00.000Z' },
+          ],
+        },
+      }}
+    />,
+  )
+  expect(screen.getByText(/Publicações automáticas de Theo/)).toBeTruthy()
+  expect(screen.getByText(/Jogo de teste/)).toBeTruthy()
+  expect(screen.queryByText('Precisa de você')).toBeNull()
+  expect(screen.queryByRole('button', { name: /Aprovar|Ver o pedido/ })).toBeNull()
 })

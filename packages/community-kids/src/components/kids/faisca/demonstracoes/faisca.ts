@@ -344,11 +344,14 @@ export const DEMONSTRACOES_DA_FAISCA: RoteirosPorMecanica = {
     ],
   }),
   medir: (config) =>
-    config.fill
+    config.fill && config.snakes
       ? {
           exemplo: {
             ...config,
-            snakes: config.snakes.map((cobra) => ({ ...cobra, length: 4 })),
+            snakes: [
+              { ...config.snakes[0], length: 4 },
+              { ...config.snakes[1], length: 4 },
+            ],
             options: [1, 2, 3],
           },
           passos: [

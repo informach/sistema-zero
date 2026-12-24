@@ -132,7 +132,9 @@ await runKidsComponentBrowser(
         await quadro.getByRole('button', { name: 'Começar' }).click()
         await quadro.locator('.stage').waitFor()
         await page.waitForFunction(
-          () => !document.querySelector('nav[aria-label="Menu"]')?.offsetWidth,
+          () =>
+            document.documentElement.hasAttribute('data-faisca-tela-cheia') &&
+            !document.querySelector('nav[aria-label="Menu"]')?.offsetWidth,
         )
         const caixa = await page.locator('iframe').boundingBox()
         assert.deepEqual(

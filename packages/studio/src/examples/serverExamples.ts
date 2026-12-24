@@ -27,3 +27,29 @@ export interface ServerExampleIndexEntry {
 }
 
 export { SERVER_EXAMPLES_INDEX } from './__gen_serverExamplesIndex'
+
+/**
+ * Os projetos de referência do Multiplayer (MP-51), sem o código: o que cada um ensina, os passos,
+ * os blocos e o que o executor de referência confere. O arquivo é GERADO a partir do catálogo
+ * (`examples/multiplayer/catalog.ts`) por `bun run gen:multiplayer-examples`.
+ */
+export interface MultiplayerReferenceIndexEntry {
+  id: string
+  engineId: string
+  language: 'javascript' | 'python'
+  mode: 'cooperative' | 'turn-based' | 'competitive-action'
+  enabledModes: readonly ('cooperative' | 'turn-based' | 'competitive-action')[]
+  hybrid: boolean
+  order: number
+  name: string
+  summary: string
+  steps: readonly string[]
+  learningGoals: readonly string[]
+  sharedState: readonly string[]
+  localState: readonly string[]
+  players: { min: number; max: number }
+  requiredBlocks: readonly string[]
+  expectedChecks: readonly string[]
+}
+
+export { MULTIPLAYER_REFERENCE_INDEX } from './__gen_multiplayerReferenceIndex'

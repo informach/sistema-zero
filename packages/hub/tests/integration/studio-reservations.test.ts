@@ -11,8 +11,14 @@ import {
   TEST_INTERNAL_API_TOKEN,
 } from '../helpers'
 
-async function fixture(kind: 'lesson' | 'free' | 'live' = 'free') {
-  const ctx = buildApp({ fixturePersonalBand: 'construtor' })
+async function fixture(
+  kind: 'lesson' | 'free' | 'live' = 'free',
+  consent?: () => Promise<'allowed' | 'denied'>,
+) {
+  const ctx = buildApp({
+    fixturePersonalBand: 'construtor',
+    ...(consent ? { publicationConsent: { current: consent } } : {}),
+  })
   const authorId = randomUUID(),
     accountId = randomUUID()
   const space = await ctx.repo.createSpace({
@@ -246,4 +252,59 @@ test('cover reconciliation retains an open reservation without adopting or compa
   )
   expect(response.status).toBe(200)
   expect(await response.json()).toEqual({ status: 'pending', coverImageUrl: null })
+})
+
+test('piloto do Mural exige a decisão vigente e confere a apresentação final mesmo com modelo oficial', async () => {
+  const prev = [process.env.RAILWAY_ENVIRONMENT_ID, process.env.RAILWAY_PROJECT_ID]
+  try {
+    process.env.RAILWAY_ENVIRONMENT_ID = 'f634cff6-aafb-4804-8b69-172fad4e946e'
+    process.env.RAILWAY_PROJECT_ID = '415d5a1c-5f75-432c-8445-b395d0977ce3'
+    const { conviteDoJogo, modelosDoMural } = await import('@sistemazero/core/mural/triagem')
+    const [title, modelo] = modelosDoMural[0]
+    for (const tipo of ['modelo', 'familia', 'revogado', 'outro', 'semProva']) {
+      let liberado = true
+      const f = await fixture('free', async () => (liberado ? 'allowed' : 'denied'))
+      const body = {
+        ...f.body,
+        title,
+        description: conviteDoJogo,
+        sourceProjectId: 'meu_jogo',
+        studioMeta: { programmingLanguage: 'javascript', extensions: [], pro: false },
+        ...(tipo !== 'semProva'
+          ? {
+              triagem: {
+                versao: 'c'.repeat(64),
+                ...(tipo === 'familia' ? { pedido: randomUUID() } : { modelo }),
+              },
+            }
+          : {}),
+      }
+      if (tipo === 'outro') process.env.RAILWAY_ENVIRONMENT_ID = 'outro'
+      const reservation = await readStudioReserved(await f.request('/prepare', body))
+      const final = {
+        ...body,
+        playId: reservation.playId,
+        reservationId: reservation.reservationId,
+      }
+      if (tipo === 'modelo')
+        expect(
+          (await f.request('', { ...final, coverImageUrl: 'https://example.test/file.jpg' }))
+            .status,
+        ).toBe(403)
+      if (tipo === 'revogado') liberado = false
+      const response = await f.request('', final)
+      if (!liberado) expect(response.status).toBe(403)
+      else
+        expect((await readStudioPublication(response)).thread.status).toBe(
+          ['semProva', 'outro'].includes(tipo) ? 'pending' : 'visible',
+        )
+      process.env.RAILWAY_ENVIRONMENT_ID = 'f634cff6-aafb-4804-8b69-172fad4e946e'
+    }
+  } finally {
+    const keys = ['RAILWAY_ENVIRONMENT_ID', 'RAILWAY_PROJECT_ID']
+    keys.forEach((key, i) => {
+      if (prev[i]) process.env[key] = prev[i]
+      else delete process.env[key]
+    })
+  }
 })

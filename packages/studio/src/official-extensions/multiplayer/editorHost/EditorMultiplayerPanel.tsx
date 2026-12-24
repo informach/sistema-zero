@@ -7,7 +7,7 @@
  * módulo é baixado só quando a aba abre.
  */
 import type { StudioRuntimeSelection } from '@sistemazero/core/studio/project-environment'
-import { type JSX, useContext, useEffect, useMemo, useRef, useState } from 'react'
+import { type JSX, lazy, Suspense, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { Button, Modal } from '#ui'
 import { useProjectStore } from '../../../state/projectStore'
 import { StudioStoresContext } from '../../../state/storesContext'
@@ -39,6 +39,9 @@ import { createPythonMultiplayerScreen } from './pythonScreen'
 
 const t = simulatorCopy('pt-BR')
 
+// MP-51: os exemplos de referência só baixam quando a seção aparece (e o catálogo, no clique).
+const LazyReferenceExamples = lazy(() => import('./ReferenceExamplesSection'))
+
 function problemText(problem: LabProblem) {
   return t(`lab.problem.${problem.code}`, problem.params)
 }
@@ -50,6 +53,11 @@ export function EditorMultiplayerPanel(): JSX.Element {
     if (!s.project) return null
     const result = labSupport(s.project)
     return result.ok ? 'ok' : result.code
+  })
+  const engineId = useProjectStore((s) => {
+    if (!s.project) return null
+    const result = labSupport(s.project)
+    return result.ok ? result.engineId : null
   })
   const [open, setOpen] = useState(false)
   const [state, setState] = useState<LabState>({ phase: 'idle', problem: null, snapshot: null })
@@ -243,6 +251,11 @@ export function EditorMultiplayerPanel(): JSX.Element {
         </Button>
       </div>
       {online ? <OnlineRoomSection online={online} supported={support === 'ok'} /> : null}
+      {engineId ? (
+        <Suspense fallback={null}>
+          <LazyReferenceExamples engineId={engineId} />
+        </Suspense>
+      ) : null}
       <Modal
         open={open}
         onClose={() => void close()}

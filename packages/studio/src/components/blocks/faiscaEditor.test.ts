@@ -182,15 +182,15 @@ describe('o encaixe da Faísca (L3, A3)', () => {
   test('o quique e a lixeira respeitam quem pediu menos movimento', () => {
     const css = cenaDrawerCss()
     expect(css).toContain(
-      `@media (prefers-reduced-motion:no-preference){[data-sz-faisca] .${SNAP_BOUNCE_CLASS}{`,
+      `@media (prefers-reduced-motion:no-preference){:is([data-sz-faisca],[data-sz-explorador]) .${SNAP_BOUNCE_CLASS}{`,
     )
     expect(css).toContain(`.blocklyTrash.${TRASH_NEAR_CLASS}`)
     // O bloco arrastado (camada própria por cima de tudo) fica translúcido sobre a lixeira.
     expect(css).toContain(
-      `[data-sz-faisca] .injectionDiv.${OVER_TRASH_CLASS} .blocklyBlockDragSurface{opacity:.4}`,
+      `:is([data-sz-faisca],[data-sz-explorador]) .injectionDiv.${OVER_TRASH_CLASS} .blocklyBlockDragSurface{opacity:.4}`,
     )
     expect(css).toContain(
-      '@media (prefers-reduced-motion:no-preference){[data-sz-faisca] .blocklyBlockDragSurface{transition',
+      '@media (prefers-reduced-motion:no-preference){:is([data-sz-faisca],[data-sz-explorador]) .blocklyBlockDragSurface{transition',
     )
   })
 
@@ -285,6 +285,22 @@ describe('o "Começar" fantasma com a figura, a mão e a voz (F8 do canvas)', ()
     storeExtensionWorkspaceData(workspace, CENA_STAGE_DATA_KEY, { escolhido: 'meu-desenho' })
     changed()
     expect(figure.hidden).toBe(true)
+    detach()
+    host.remove()
+  })
+
+  test('no Explorador mostra a palavra "Começar" e não fala sozinho', () => {
+    registerExtensionBlocks(cenaVivaBlocks)
+    const { host, workspace } = liveWorkspace()
+    const said: string[] = []
+    const detach = attachCenaStarterGhost(workspace, {
+      word: 'Começar',
+      speak: (text) => said.push(text),
+    })
+    const ghost = host.querySelector(`.${CENA_GHOST_CLASS}`) as HTMLButtonElement
+    expect(ghost.hidden).toBe(false)
+    expect(ghost.querySelector(`.${CENA_GHOST_CLASS}__palavra`)?.textContent).toBe('Começar')
+    expect(said).toEqual([])
     detach()
     host.remove()
   })

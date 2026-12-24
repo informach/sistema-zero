@@ -34,10 +34,12 @@ export function ZappyDicaDaFaixa({
     return () => observer.disconnect()
   }, [workspace, visivel])
   if (!visivel) return null
+  // No celular a paleta fica em cima e o Rodar flutua embaixo: a dica sobe para não o cobrir.
+  const deitada = workspace?.horizontalLayout === true
   return (
     <aside
       aria-label="Dica do Zappy"
-      className="pointer-events-auto absolute bottom-4 right-28 z-10 flex max-h-[80%] max-w-sm flex-wrap items-center gap-x-3 gap-y-1 overflow-y-auto rounded-2xl bg-white px-4 py-3 text-sz-fg shadow-[0_0_0_2px_var(--sz-line,#dfe5ef),0_4px_0_2px_var(--sz-card-step,#c9d3e3)]"
+      className={`pointer-events-auto absolute ${deitada ? 'bottom-24' : 'bottom-4'} right-28 z-10 flex max-h-[80%] max-w-sm flex-wrap items-center gap-x-3 gap-y-1 overflow-y-auto rounded-2xl bg-white px-4 py-3 text-sz-fg shadow-[0_0_0_2px_var(--sz-line,#dfe5ef),0_4px_0_2px_var(--sz-card-step,#c9d3e3)]`}
       style={{ left: `calc(${recuo}px + 1rem)` }}
       data-sz-zappy-dica=""
     >

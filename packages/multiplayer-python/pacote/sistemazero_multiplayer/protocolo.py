@@ -16,6 +16,11 @@ import struct
 from .limites import LIMITES
 
 VERSAO = 1
+# As versões do protocolo que esta biblioteca entende: a dela e a do lançamento anterior (política
+# N/N-1 do `versao.json`). Outra versão recebe a recusa clara `outra-versao`, não "mensagem fora".
+VERSOES_ACEITAS = frozenset((1,))
+FRASE_OUTRA_VERSAO = ('Este computador tem outra versão do pacote de rede do Sistema Zero. Baixe o '
+                      'mesmo projeto pelo Estúdio em todos os computadores.')
 # O que um jogador pode mandar: o envelope de controle da plataforma (4 KiB).
 LIMITE_DO_JOGADOR = LIMITES['maxControlEnvelopeBytes']
 # O que a sala manda: o estado confirmado de um jogador cabe no buffer do kernel (2 MiB).
@@ -33,6 +38,10 @@ _CABECALHO = struct.Struct('>I')
 
 class ErroDeProtocolo(ValueError):
     """A mensagem não é do protocolo da sala."""
+
+
+class VersaoDiferente(ErroDeProtocolo):
+    """O envelope está certo, mas é de outra versão do protocolo (outro lançamento do pacote)."""
 
 
 def _inteiro(valor, minimo=0, maximo=None):
@@ -94,14 +103,18 @@ def codificar(tipo, dados):
 
 
 def decodificar(corpo, tipos):
-    """Lê o envelope `{v, tipo, dados}`. Versão diferente ou tipo fora da lista é recusado."""
+    """Lê o envelope `{v, tipo, dados}`. Versão não aceita ou tipo fora da lista é recusado."""
     try:
         mensagem = json.loads(corpo.decode('utf-8'), parse_constant=_sem_constante)
     except (UnicodeDecodeError, ValueError, RecursionError):
         raise ErroDeProtocolo('json') from None
-    if (type(mensagem) is not dict or set(mensagem) != {'v', 'tipo', 'dados'} or
-            mensagem['v'] != VERSAO or type(mensagem['v']) is not int or
-            mensagem['tipo'] not in tipos):
+    if type(mensagem) is not dict or set(mensagem) != {'v', 'tipo', 'dados'}:
+        raise ErroDeProtocolo('envelope')
+    if type(mensagem['v']) is not int:
+        raise ErroDeProtocolo('envelope')
+    if mensagem['v'] not in VERSOES_ACEITAS:
+        raise VersaoDiferente(f"versão {mensagem['v']}")
+    if mensagem['tipo'] not in tipos:
         raise ErroDeProtocolo('envelope')
     return mensagem['tipo'], mensagem['dados']
 

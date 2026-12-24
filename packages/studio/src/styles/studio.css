@@ -846,8 +846,9 @@
   /* ── A barra da Faísca no desenho do canvas "Cena Viva: blocos e palco redesenhados"
      (15/12/2026, prancha B0): quadrados brancos de cantos 16 com fio e degrau cinza-azulado,
      marca grande, nome e Salvo em pílulas, e o Compartilhar amarelo com degrau. Os botões da
-     direita são um pouco mais largos que altos (62 × 54). ── */
-  [data-sz-faisca] .sz-bar {
+     direita são um pouco mais largos que altos (62 × 54). Vale também no Explorador (24/12/2026), com as
+     medidas dele depois da barra das faixas, no fim deste arquivo. ── */
+  :is([data-sz-faisca], [data-sz-explorador]) .sz-bar {
     --sz-faisca-ink: #0f1a33;
     --sz-faisca-edge: #dfe5f0;
     gap: 0.875rem;
@@ -856,10 +857,10 @@
     border-bottom: 2px solid #e3e8f2;
     background: #fff;
   }
-  [data-sz-faisca] .sz-bar .sz-bar-back__circle,
-  [data-sz-faisca] .sz-bar .sz-bar-icon-btn,
-  [data-sz-faisca] .sz-bar .sz-bar-pill--soft.sz-bar-pill--icon,
-  [data-sz-faisca] .sz-bar .sz-tool-btn-menu {
+  :is([data-sz-faisca], [data-sz-explorador]) .sz-bar .sz-bar-back__circle,
+  :is([data-sz-faisca], [data-sz-explorador]) .sz-bar .sz-bar-icon-btn,
+  :is([data-sz-faisca], [data-sz-explorador]) .sz-bar .sz-bar-pill--soft.sz-bar-pill--icon,
+  :is([data-sz-faisca], [data-sz-explorador]) .sz-bar .sz-tool-btn-menu {
     width: 3.875rem;
     height: 3.375rem;
     min-height: 3.375rem;
@@ -871,42 +872,44 @@
       0 0 0 2px var(--sz-faisca-edge),
       0 3px 0 var(--sz-faisca-edge);
   }
-  [data-sz-faisca] .sz-bar .sz-bar-back__circle {
+  :is([data-sz-faisca], [data-sz-explorador]) .sz-bar .sz-bar-back__circle {
     width: 3.375rem;
   }
-  [data-sz-faisca] .sz-bar .sz-bar-back__circle > svg,
-  [data-sz-faisca] .sz-bar .sz-tool-btn-menu > svg {
+  :is([data-sz-faisca], [data-sz-explorador]) .sz-bar .sz-bar-back__circle > svg,
+  :is([data-sz-faisca], [data-sz-explorador]) .sz-bar .sz-tool-btn-menu > svg {
     width: 1.625rem;
     height: 1.625rem;
   }
-  [data-sz-faisca]
+  :is([data-sz-faisca], [data-sz-explorador])
     .sz-bar
     :is(.sz-bar-icon-btn, .sz-bar-pill--soft.sz-bar-pill--icon, .sz-tool-btn-menu):hover:not(
       :disabled
     ),
-  [data-sz-faisca] .sz-bar .sz-bar-back:hover .sz-bar-back__circle {
+  :is([data-sz-faisca], [data-sz-explorador]) .sz-bar .sz-bar-back:hover .sz-bar-back__circle {
     background: #f1f5fc;
   }
-  [data-sz-faisca] .sz-bar .sz-bar-icon-btn:disabled {
+  :is([data-sz-faisca], [data-sz-explorador]) .sz-bar .sz-bar-icon-btn:disabled {
     box-shadow: 0 0 0 2px var(--sz-faisca-edge);
   }
-  [data-sz-faisca] .sz-bar .sz-bar-pill--soft.sz-bar-pill--icon[aria-pressed="true"] {
+  :is([data-sz-faisca], [data-sz-explorador])
+    .sz-bar
+    .sz-bar-pill--soft.sz-bar-pill--icon[aria-pressed="true"] {
     background: #fff4f4;
     color: #b42b2b;
   }
-  [data-sz-faisca] .sz-bar .sz-bar-brand {
+  :is([data-sz-faisca], [data-sz-explorador]) .sz-bar .sz-bar-brand {
     margin-inline-start: 0.375rem;
     font-family: var(--font-baloo, sz-none), "Baloo 2", Nunito, sans-serif;
     font-size: 2rem;
     color: var(--sz-faisca-ink);
   }
-  [data-sz-faisca] .sz-bar .sz-bar-divider {
+  :is([data-sz-faisca], [data-sz-explorador]) .sz-bar .sz-bar-divider {
     width: 2px;
     height: 2.5rem;
     margin-inline: 0.375rem;
     background: #e3e8f2;
   }
-  [data-sz-faisca] .sz-bar .sz-bar-name {
+  :is([data-sz-faisca], [data-sz-explorador]) .sz-bar .sz-bar-name {
     min-height: 3.125rem;
     padding-inline: 1.125rem;
     background: #e9eef8;
@@ -915,26 +918,26 @@
     font-size: 1.3125rem;
     font-weight: 800;
   }
-  [data-sz-faisca] .sz-bar .sz-bar-name > svg {
+  :is([data-sz-faisca], [data-sz-explorador]) .sz-bar .sz-bar-name > svg {
     width: 1.25rem;
     height: 1.25rem;
   }
-  [data-sz-faisca] .sz-bar .sz-bar-seal {
+  :is([data-sz-faisca], [data-sz-explorador]) .sz-bar .sz-bar-seal {
     min-height: 2.75rem;
     padding-inline: 1rem;
     font-family: var(--font-baloo, sz-none), "Baloo 2", Nunito, sans-serif;
     font-size: 1.25rem;
   }
-  [data-sz-faisca] .sz-bar .sz-bar-seal > svg {
+  :is([data-sz-faisca], [data-sz-explorador]) .sz-bar .sz-bar-seal > svg {
     width: 1.25rem;
     height: 1.25rem;
   }
-  [data-sz-faisca] .sz-bar .sz-bar-seal--ok {
+  :is([data-sz-faisca], [data-sz-explorador]) .sz-bar .sz-bar-seal--ok {
     background: #dff5e6;
     box-shadow: 0 0 0 2px #b8e6c8;
     color: #1c7a42;
   }
-  [data-sz-faisca] .sz-bar .sz-bar-pill--joy {
+  :is([data-sz-faisca], [data-sz-explorador]) .sz-bar .sz-bar-pill--joy {
     min-height: 3.625rem;
     padding-inline: 1.375rem;
     border-radius: 1.125rem;
@@ -944,10 +947,12 @@
     font-family: var(--font-baloo, sz-none), "Baloo 2", Nunito, sans-serif;
     font-size: 1.375rem;
   }
-  [data-sz-faisca] .sz-bar .sz-bar-pill--joy:hover:not([aria-disabled="true"]) {
+  :is([data-sz-faisca], [data-sz-explorador])
+    .sz-bar
+    .sz-bar-pill--joy:hover:not([aria-disabled="true"]) {
     background: #ffcb52;
   }
-  [data-sz-faisca] .sz-bar .sz-tool-supports {
+  :is([data-sz-faisca], [data-sz-explorador]) .sz-bar .sz-tool-supports {
     display: inline-flex;
     gap: 0.875rem;
   }
@@ -2936,8 +2941,7 @@
  * - UMA ação colorida com relevo: o Rodar no Jogo 2D (e no Pro); na Cena Viva (sem Rodar e Parar
  *   na barra: o jogo se controla pelo palco, `data-sz-cena-viva`) é o Compartilhar.
  * - O nome do projeto inteiro a partir de 1280px (quem cede espaço são os vãos).
- * - Os botões dos painéis (cabeçalho "Jogo", gaveta, "Uma mudança, um teste") no mesmo
- *   secundário, planos; dentro do editor nada tem o degrau de cartão.
+ * - Os botões dos painéis (cabeçalho "Jogo", gaveta) no mesmo secundário, planos; dentro do editor nada tem o degrau de cartão.
  */
 @layer components {
   [data-band] .sz-bar {
@@ -2997,8 +3001,113 @@
       text-overflow: clip;
     }
   }
+  /* Faísca e Explorador: o fio e o degrau do canvas de 15/12/2026 em todos os botões da barra (a
+     regra das faixas aí em cima os deixava planos, só o de Apoios com o degrau). */
+  :is([data-sz-faisca], [data-sz-explorador])
+    .sz-bar.sz-bar
+    :is(.sz-bar-back__circle, .sz-bar-icon-btn:not(:disabled), .sz-bar-pill--soft, .sz-bar-modes) {
+    box-shadow:
+      0 0 0 2px var(--sz-faisca-edge),
+      0 3px 0 var(--sz-faisca-edge);
+  }
+  /* O Explorador tem mais botões (Blocos e Ponte, Zappy, Versões, ⋯): quadrados de 52px, que cabem
+     num tablet deitado, com os mesmos cantos, fio e degrau. */
+  [data-sz-explorador] .sz-bar.sz-bar {
+    gap: 0.625rem;
+    min-height: 5rem;
+    padding-inline: 1rem;
+  }
+  [data-sz-explorador] .sz-bar.sz-bar :is(.sz-bar__start, .sz-bar__end) {
+    gap: 0.625rem;
+  }
+  [data-sz-explorador]
+    .sz-bar.sz-bar
+    :is(.sz-bar-back__circle, .sz-bar-icon-btn, .sz-tool-btn-menu, .sz-bar-pill--icon) {
+    width: 3.25rem;
+    height: 3.25rem;
+    min-height: 3.25rem;
+    padding: 0;
+    border-radius: 1rem;
+  }
+  [data-sz-explorador] .sz-bar.sz-bar :is(.sz-bar-icon-btn, .sz-bar-pill, .sz-bar-mode) svg {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+  /* Com os nomes escritos em todos os botões, a marca só cabe em tela bem larga. */
+  [data-sz-explorador] .sz-bar.sz-bar .sz-bar-brand {
+    font-size: 1.5rem;
+  }
+  @media (max-width: 1799px) {
+    [data-sz-explorador] .sz-bar.sz-bar :is(.sz-bar-brand, .sz-bar-divider) {
+      display: none;
+    }
+  }
+  [data-sz-explorador] .sz-bar.sz-bar .sz-bar-name {
+    min-height: 3rem;
+    font-size: 1.1875rem;
+  }
+  [data-sz-explorador] .sz-bar.sz-bar .sz-bar-seal {
+    min-height: 2.5rem;
+    padding-inline: 0.875rem;
+    font-size: 1.0625rem;
+  }
+  [data-sz-explorador] .sz-bar.sz-bar .sz-bar-modes {
+    gap: 0.25rem;
+    padding: 0.25rem;
+    border-radius: 1rem;
+  }
+  [data-sz-explorador] .sz-bar.sz-bar .sz-bar-mode {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    border-radius: 0.75rem;
+    font-size: 1.0625rem;
+  }
+  [data-sz-explorador] .sz-bar.sz-bar .sz-bar-pill:not(.sz-bar-pill--icon) {
+    min-height: 3.25rem;
+    border-radius: 1rem;
+    font-size: 1.125rem;
+  }
+  /* Tablet deitado: botões de 48px, para o nome e "Alterações não salvas" caberem inteiros. */
+  @media (max-width: 1100px) {
+    [data-sz-explorador] .sz-bar.sz-bar,
+    [data-sz-explorador] .sz-bar.sz-bar :is(.sz-bar__start, .sz-bar__end) {
+      gap: 0.4375rem;
+    }
+    [data-sz-explorador]
+      .sz-bar.sz-bar
+      :is(.sz-bar-back__circle, .sz-bar-icon-btn, .sz-tool-btn-menu, .sz-bar-pill--icon) {
+      width: 3rem;
+      height: 3rem;
+      min-height: 3rem;
+    }
+    [data-sz-explorador] .sz-bar.sz-bar .sz-bar-name {
+      padding-inline: 0.75rem;
+    }
+    [data-sz-explorador] .sz-bar.sz-bar .sz-bar-seal {
+      padding-inline: 0.625rem;
+      font-size: 0.9375rem;
+    }
+  }
+  /* No celular são botões demais para uma linha: a barra vira duas, em vez de um por cima do outro. */
+  [data-sz-explorador] .sz-bar.sz-bar--compact {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0.5rem 0.625rem;
+  }
+  [data-sz-explorador] .sz-bar.sz-bar--compact :is(.sz-bar__start, .sz-bar__end) {
+    flex: 1 0 100%;
+    justify-content: space-between;
+    gap: 0.375rem;
+  }
+  [data-sz-explorador]
+    .sz-bar.sz-bar--compact
+    :is(.sz-bar-back__circle, .sz-bar-icon-btn, .sz-tool-btn-menu, .sz-bar-pill--icon) {
+    width: 3rem;
+    height: 3rem;
+    min-height: 3rem;
+  }
   /* Os botões dos painéis do editor: o mesmo secundário, plano e no toque da faixa. */
-  [data-band] :is(.sz-pro-stage, .sz-pro-dock, [data-sz-uma-mudanca]) .sz-pro-btn {
+  [data-band] :is(.sz-pro-stage, .sz-pro-dock) .sz-pro-btn {
     min-height: var(--fx-toque, 2.5rem);
     border: 0;
     background: var(--sz-tool-surface, var(--color-sz-panel));
@@ -3172,6 +3281,57 @@
   .sz-pro-stage__head.sz-pro-stage__head--cena .sz-pro-btn--sm > svg {
     width: 1.25rem;
     height: 1.25rem;
+  }
+  /* No Explorador o cabeçalho do jogo guarda os 48px do desenho: a altura que sobra é dos
+     personagens e dos cenários, embaixo. */
+  [data-sz-explorador] .sz-pro-stage__head.sz-pro-stage__head--cena .sz-pro-btn--sm {
+    min-height: 3rem;
+  }
+  /* "Uma mudança, um teste" (Explorador): uma linha só, com os dois botões redondos na ponta
+     (24/12/2026; em duas ou três linhas ele empurrava o jogo e cortava os cenários). */
+  .sz-lembrete {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 3.25rem;
+    padding: 0.25rem 0.75rem 0.25rem 1rem;
+    border-bottom: 2px solid #e3e8f2;
+    background: #ffffff;
+    color: #0f1a33;
+  }
+  .sz-lembrete--alerta {
+    background: #fff4d6;
+  }
+  .sz-lembrete__frase {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+    font: 800 1rem / 1.2 var(--font-family-display);
+  }
+  .sz-lembrete__btn {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 0;
+    border-radius: 999px;
+    background: #e9eef8;
+    color: #0f1a33;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .sz-lembrete__btn:hover {
+    background: #dbe4f5;
+  }
+  .sz-lembrete__btn:focus-visible {
+    outline: 3px solid #1f6bff;
+    outline-offset: 2px;
+  }
+  .sz-lembrete__btn > svg {
+    width: 1.375rem;
+    height: 1.375rem;
   }
   .sz-pro-stage__sep {
     width: 2px;
@@ -3451,56 +3611,97 @@
       grid-template-columns: repeat(2, auto);
     }
   }
-  /* Na Faísca a ação de tirar fica no cartão. Em um tablet, três cenários
+  /* Na Faísca e no Explorador a ação de tirar fica no cartão. Em um tablet, três cenários
      por linha deixam o cartão visível mesmo depois de trazer um desenho. */
   @container (min-width: 25rem) and (max-width: 42rem) {
-    .sz-cena-arrumacao--faisca {
+    .sz-cena-arrumacao--faixa {
       --sz-cena-thumb: 3.25rem;
       padding: 0.75rem;
     }
-    .sz-cena-arrumacao--faisca .sz-cena-row--cenas {
+    .sz-cena-arrumacao--faixa .sz-cena-row--cenas {
       padding-left: 0.75rem;
     }
-    .sz-cena-arrumacao--faisca .sz-cena-row--cenas .sz-cena-row__items {
+    .sz-cena-arrumacao--faixa .sz-cena-row--cenas .sz-cena-row__items {
       grid-template-columns: repeat(3, auto);
     }
-    .sz-cena-arrumacao--faisca .sz-cena-card {
+    .sz-cena-arrumacao--faixa .sz-cena-card {
       margin-top: 0.625rem;
       padding-top: 0.625rem;
     }
   }
   /* Com o plano do Pensa aberto, a bandeja pode ter só 140px de altura.
      Reserve espaço para Personagens e use o restante para os fundos e o +. */
-  .sz-cena-arrumacao-slot:has(> .sz-cena-arrumacao--faisca) {
+  .sz-cena-arrumacao-slot:has(> .sz-cena-arrumacao--faixa) {
     container-type: size;
   }
   @container (min-width: 31rem) and (max-height: 16rem) {
-    .sz-cena-arrumacao--faisca {
+    .sz-cena-arrumacao--faixa {
       --sz-cena-thumb: 3rem;
       padding: 0.25rem 0.5rem;
     }
-    .sz-cena-arrumacao--faisca .sz-cena-arrumacao__rows {
+    .sz-cena-arrumacao--faixa .sz-cena-arrumacao__rows {
       column-gap: 0.5rem;
     }
-    .sz-cena-arrumacao--faisca .sz-cena-row {
+    .sz-cena-arrumacao--faixa .sz-cena-row {
       gap: 0.25rem;
     }
-    .sz-cena-arrumacao--faisca .sz-cena-row--cenas {
+    .sz-cena-arrumacao--faixa .sz-cena-row--cenas {
       padding-left: 0.5rem;
     }
-    .sz-cena-arrumacao--faisca .sz-cena-row__items {
+    .sz-cena-arrumacao--faixa .sz-cena-row__items {
       gap: 0.375rem;
     }
-    .sz-cena-arrumacao--faisca .sz-cena-row--cenas .sz-cena-row__items {
+    .sz-cena-arrumacao--faixa .sz-cena-row--cenas .sz-cena-row__items {
       display: flex;
       max-width: calc(100cqw - 10rem);
     }
-    .sz-cena-arrumacao--faisca .sz-cena-thumb--wide {
+    .sz-cena-arrumacao--faixa .sz-cena-thumb--wide {
       width: var(--sz-cena-thumb);
     }
-    .sz-cena-arrumacao--faisca .sz-cena-card {
+    .sz-cena-arrumacao--faixa .sz-cena-card {
       margin-top: 0.25rem;
       padding-top: 0.25rem;
+    }
+  }
+  /* O Explorador lê o nome embaixo de cada figura: a miniatura do jeito baixo é um pouco maior. */
+  @container (min-width: 25rem) and (max-height: 16rem) {
+    .sz-cena-arrumacao--explorador {
+      --sz-cena-thumb: 3.5rem;
+    }
+    .sz-cena-arrumacao--explorador .sz-cena-thumb {
+      padding: 0.25rem;
+    }
+  }
+  /* Tablet deitado: as duas fileiras empilham, com o título ao lado das figuras, para o cartão do
+     escolhido aparecer sem rolar. */
+  @container (max-width: 30.99rem) and (max-height: 16rem) {
+    .sz-cena-arrumacao--explorador {
+      --sz-cena-thumb: 3.25rem;
+      padding: 0.375rem 0.625rem;
+    }
+    .sz-cena-arrumacao--explorador .sz-cena-arrumacao__rows {
+      row-gap: 0.375rem;
+    }
+    .sz-cena-arrumacao--explorador .sz-cena-row,
+    .sz-cena-arrumacao--explorador .sz-cena-row--cenas {
+      display: grid;
+      grid-template-columns: 5.75rem minmax(0, 1fr);
+      gap: 0.375rem;
+      align-items: center;
+      padding-left: 0;
+    }
+    .sz-cena-arrumacao--explorador .sz-cena-row__items {
+      gap: 0.25rem;
+    }
+    .sz-cena-arrumacao--explorador .sz-cena-thumb--wide {
+      width: var(--sz-cena-thumb);
+    }
+    .sz-cena-arrumacao--explorador .sz-cena-row > :first-child {
+      font-size: 0.9375rem;
+    }
+    .sz-cena-arrumacao--explorador .sz-cena-card {
+      margin-top: 0.375rem;
+      padding-top: 0.375rem;
     }
   }
   /* Bem estreito: as fileiras uma embaixo da outra, sem o traço, e os cenários em linha. O cartão

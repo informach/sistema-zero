@@ -76,7 +76,7 @@ const DOCK_WEIGHT = 10
 class DockCard implements Blockly.IPositionable {
   readonly id = 'szDockCard'
   readonly element: SVGRectElement
-  /** O traço entre o zoom e a lixeira (só a Faísca o mostra, pelo CSS). */
+  /** O traço entre o zoom e a lixeira (Faísca e Explorador, pelo CSS). */
   private readonly line: SVGLineElement
 
   constructor(private readonly workspace: Blockly.WorkspaceSvg) {
@@ -136,29 +136,27 @@ class DockCard implements Blockly.IPositionable {
 }
 
 /**
- * O desenho dos botões de zoom da Faísca (canvas "Cena Viva: blocos e palco redesenhados",
+ * O desenho dos botões de zoom da Faísca e do Explorador (canvas "Cena Viva: blocos e palco redesenhados",
  * 15/12/2026): círculo branco com fio e o sinal azul-escuro, desenhado ATRÁS da figura do Blockly,
- * dentro do grupo de cada botão (anda com ele). O CSS da Faísca deixa a figura transparente (ela
- * continua recebendo o toque); nas outras faixas o desenho fica escondido.
+ * dentro do grupo de cada botão (anda com ele). O CSS das duas deixa a figura transparente (ela
+ * continua recebendo o toque). O Explorador tem também o "centralizar", com a mira.
  */
 function dressZoomButtons(workspace: Blockly.WorkspaceSvg): void {
   const zoom = workspace.zoomControls_ as unknown as {
     zoomInGroup?: SVGGElement | null
     zoomOutGroup?: SVGGElement | null
+    zoomResetGroup?: SVGGElement | null
   } | null
-  const buttons: [SVGGElement | null | undefined, boolean][] = [
-    [zoom?.zoomInGroup, true],
-    [zoom?.zoomOutGroup, false],
+  const buttons: [SVGGElement | null | undefined, string][] = [
+    [zoom?.zoomInGroup, 'M16 10v12M10 16h12'],
+    [zoom?.zoomOutGroup, 'M10 16h12'],
+    [zoom?.zoomResetGroup, 'M16 7v5M16 20v5M7 16h5M20 16h5M16 15.9v.2'],
   ]
-  for (const [group, plus] of buttons) {
+  for (const [group, d] of buttons) {
     if (!group || group.querySelector(':scope > .sz-dock-botao')) continue
     const face = Blockly.utils.dom.createSvgElement(Blockly.utils.Svg.G, { class: 'sz-dock-botao' })
     Blockly.utils.dom.createSvgElement(Blockly.utils.Svg.CIRCLE, { cx: 16, cy: 16, r: 15 }, face)
-    Blockly.utils.dom.createSvgElement(
-      Blockly.utils.Svg.PATH,
-      { d: plus ? 'M16 10v12M10 16h12' : 'M10 16h12' },
-      face,
-    )
+    Blockly.utils.dom.createSvgElement(Blockly.utils.Svg.PATH, { d }, face)
     group.insertBefore(face, group.firstChild)
   }
 }

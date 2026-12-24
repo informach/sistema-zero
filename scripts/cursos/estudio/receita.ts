@@ -152,6 +152,7 @@ export const recipe = z.strictObject({
               'vento',
               'palma-do-jogo',
               'sino-do-jogo',
+              'bichinho-do-jogo',
             ]),
             volume: z.number().min(0).max(1),
             junto: z.literal(true).optional(),
@@ -261,6 +262,8 @@ export const recipe = z.strictObject({
         compor: z.array(composicao).optional(),
         entradaS: z.number().min(0).max(2).optional(),
         saidaS: z.number().min(0).max(2).optional(),
+        // A câmera pode trocar de plano na pausa de fazer junto. Na de pensar, continua parada.
+        junto: z.literal(true).optional(),
         centroX: z.number().min(0).max(1920).optional(),
         centroY: z.number().min(0).max(1080).optional(),
         zoom: z.number().min(1).max(4),
@@ -1035,8 +1038,8 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
         end > b.end
       )
         throw Error('Plano inválido ' + c.alvo)
-      check(start - entrada, start + 1 / 30, c.alvo)
-      check(end, end + Math.max(1 / 30, saida), c.alvo)
+      check(start - entrada, start + 1 / 30, c.alvo, c.junto)
+      check(end, end + Math.max(1 / 30, saida), c.alvo, c.junto)
       const pos = positions
         .get(c.alvo)!
         .filter((v) => v.t <= start)

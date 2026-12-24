@@ -140,6 +140,8 @@ export function ExploradorMural({
   if (mostrando)
     return (
       <MostrarNoMural
+        viewerId={viewerId}
+        fonte={convivio.fonte}
         criacoes={convivio.criacoes}
         onVoltar={() => setMostrando(false)}
         onPedido={(pedido) => {

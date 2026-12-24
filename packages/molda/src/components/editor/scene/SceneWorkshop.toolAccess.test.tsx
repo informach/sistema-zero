@@ -261,7 +261,7 @@ describe('a oficina no nível de entrada', () => {
     // A biblioteca de paletas acrescenta um único gatilho recolhido no Modelar.
     // O Raio-X pedido acrescenta uma alternância de vista, ao lado da grade.
     // Carinhas soma um botão na abertura e com peça selecionada. As opções ficam no diálogo.
-    expect(vazio.view.getByRole('button', { name: 'Carinhas', exact: true })).toBeDefined()
+    expect(vazio.view.getByRole('button', { name: /^Carinhas$/ })).toBeDefined()
     expect(montadosVazio.length, montadosVazio.join(' | ')).toBeLessThanOrEqual(68)
     // Cut, import, pivot and component selection are now explicit basic authoring actions.
     expect(encaradosVazio.length, encaradosVazio.join(' | ')).toBeLessThanOrEqual(51)

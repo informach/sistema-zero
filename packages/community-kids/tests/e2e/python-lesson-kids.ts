@@ -183,7 +183,7 @@ export async function runPythonLessonKids() {
     assert(accessCode, 'Família generated no device code')
     await page.goto(`${origin}/login/aluno?perfil=${learnerId}`)
     await page.getByLabel('Código de acesso', { exact: true }).fill(accessCode)
-    await page.getByRole('button', { name: 'Entrar para criar', exact: true }).click()
+    await page.getByRole('button', { name: 'Entrar', exact: true }).click()
     await page.waitForURL(
       (url) =>
         url.origin === origin &&

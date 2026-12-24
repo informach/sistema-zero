@@ -129,6 +129,8 @@
     "gen:pygame-games": "bun --no-env-file scripts/generate-pygame-games.ts",
     "check:pygame-games": "bun --no-env-file scripts/generate-pygame-games.ts --check",
     "gen:server-examples": "bun scripts/gen-server-examples.ts",
+    "gen:multiplayer-examples": "bun scripts/gen-multiplayer-examples.ts",
+    "check:multiplayer-examples": "bun scripts/gen-multiplayer-examples.ts --check",
     "gen:game-2d-recipes": "bun scripts/gen-game-2d-recipes.ts",
     "check:game-2d-recipes": "bun scripts/gen-game-2d-recipes.ts --check",
     "gen:game-2d-advanced-recipes": "bun scripts/gen-game-2d-advanced-recipes.ts",

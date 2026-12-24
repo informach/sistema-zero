@@ -1,0 +1,5 @@
+project/*
+!project/canvas.json
+shots/
+*.png
+alturas.json

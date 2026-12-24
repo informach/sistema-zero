@@ -109,6 +109,7 @@ function doAno(config: Ano): RoteiroDaDemonstracao {
       }
     case 'medidas': {
       const [maior] = quadro.pecas
+      if (!maior) return { exemplo: config, passos: [] }
       return {
         exemplo: com({ alvo: maior.valor * 2, rotulo: DOBRO[maior.rotulo] ?? maior.rotulo }),
         passos: [toca(/^Pôr: /, 'Toque no mais para pôr.')],
@@ -155,6 +156,7 @@ const soQuadro = (quadro: unknown) =>
   ({ mechanic: 'aula_exp_ano', quadro }) as FaiscaGameConfigOf<'aula_exp_ano'>
 
 /** Nestes jogos o brinquedo só abre depois do palpite: a mão começa pela placa. */
+const PLACA_DE_EXEMPLO = { quem: 'debinha', sim: 'Vale sempre', nao: 'Não vale' } as const
 const PALPITE = toca(/^Não vale/, 'Primeiro, dê o seu palpite. Errar aqui não tem problema!')
 
 /** As demonstrações do Explorador (7–8 anos). */
@@ -177,7 +179,7 @@ export const DEMONSTRACOES_DO_EXPLORADOR: RoteirosPorMecanica = {
   formas: (config) => ({
     exemplo: {
       ...config,
-      shapes: [config.shapes[1], config.shapes[2], config.shapes[3]].filter((x) => x !== undefined),
+      shapes: config.shapes?.slice(1, 4) ?? [],
     },
     passos: [
       toca(/^forma verde/, 'Toque numa forma e veja os lados.'),
@@ -199,7 +201,7 @@ export const DEMONSTRACOES_DO_EXPLORADOR: RoteirosPorMecanica = {
     passos: [toca('Encostar na parede', 'Toque aqui: as fitas encostam na parede.')],
   }),
   robo: (config) => ({
-    exemplo: { ...config, robot: { ...config.robot, at: [0, 3] }, goal: [0, 2] },
+    exemplo: { ...config, robot: { facing: 'cima', at: [0, 3] }, goal: [0, 2] },
     passos: [
       toca('Frente', 'Toque num cartão. Ele entra no programa.'),
       toca('Andar', 'Toque em Andar. O robô vai!', 1600),
@@ -304,7 +306,7 @@ export const DEMONSTRACOES_DO_EXPLORADOR: RoteirosPorMecanica = {
     passos: [toca('Mais um copo na jarra alta', 'Toque aqui: a jarra ganha um copo.')],
   }),
   calendario: (config) => ({
-    exemplo: { ...config, calendar: { ...config.calendar, today: 5, party: 9 } },
+    exemplo: { ...config, calendar: { days: 30, firstWeekday: 0, today: 5, party: 9 } },
     passos: [toca('Pular um dia', 'Toque aqui: o sapo pula um dia.')],
   }),
   algarismos: (config) => ({
@@ -359,7 +361,7 @@ export const DEMONSTRACOES_DO_EXPLORADOR: RoteirosPorMecanica = {
     passos: [toca('Carta 5', 'Toque numa carta.'), toca('Casa das dezenas', 'Toque na casa dela.')],
   }),
   pesquisa: (config) => ({
-    exemplo: { ...config, fichas: [[1, 1], ...config.fichas.slice(1)] },
+    exemplo: { ...config, fichas: [[1, 1], ...(config.fichas?.slice(1) ?? [])] },
     passos: [toca(/^Turma B, banana/, 'Camiseta amarela e banana. Toque nesta casa!')],
   }),
   trocas: (config) => ({
@@ -426,7 +428,10 @@ export const DEMONSTRACOES_DO_EXPLORADOR: RoteirosPorMecanica = {
     passos: [toca(/^200 gramas na mesa/, 'Toque num peso. Ele vai para o prato!')],
   }),
   virada: (config) => ({
-    exemplo: { ...config, calendar: { ...config.calendar, today: 27, jumps: 5 } },
+    exemplo: {
+      ...config,
+      calendar: { month: 4, firstWeekday: 3, event: 'A viagem', today: 27, jumps: 5 },
+    },
     passos: [toca('Pular um dia', 'Toque aqui: o sapo pula um dia.')],
   }),
   melhor: (config) => ({
@@ -450,7 +455,10 @@ export const DEMONSTRACOES_DO_EXPLORADOR: RoteirosPorMecanica = {
       ...config,
       frente: [1, 1],
       lado: [1, 1],
-      placa: { ...config.placa, texto: 'com essas vistas, precisa de 4 cubos.' },
+      placa: {
+        ...(config.placa ?? PLACA_DE_EXEMPLO),
+        texto: 'com essas vistas, precisa de 4 cubos.',
+      },
     },
     passos: [
       PALPITE,
@@ -463,7 +471,7 @@ export const DEMONSTRACOES_DO_EXPLORADOR: RoteirosPorMecanica = {
       fila: 6,
       lugar: 3,
       direita: 5,
-      placa: { ...config.placa, texto: 'é só somar. A fila tem 8.' },
+      placa: { ...(config.placa ?? PLACA_DE_EXEMPLO), texto: 'é só somar. A fila tem 8.' },
     },
     passos: [aponta(/^Vale sempre/, 'Pense e olhe a fila.'), PALPITE],
   }),
@@ -496,7 +504,7 @@ export const DEMONSTRACOES_DO_EXPLORADOR: RoteirosPorMecanica = {
       passa: 2,
       inicio: 3,
       placa: {
-        ...config.placa,
+        ...(config.placa ?? PLACA_DE_EXEMPLO),
         texto: 'se um pote tem o triplo do outro, passar 2 sempre deixa iguais.',
       },
     },
@@ -515,7 +523,10 @@ export const DEMONSTRACOES_DO_EXPLORADOR: RoteirosPorMecanica = {
       ...config,
       toques: 3,
       segundos: 2,
-      placa: { ...config.placa, texto: 'é só fazer 3 vezes 2. Passam 6 segundos.' },
+      placa: {
+        ...(config.placa ?? PLACA_DE_EXEMPLO),
+        texto: 'é só fazer 3 vezes 2. Passam 6 segundos.',
+      },
       cartas: [4, 6, 8, 5],
     },
     passos: [PALPITE, toca(/^Sino/, 'Agora teste: toque no sino.', 1600)],
@@ -524,7 +535,10 @@ export const DEMONSTRACOES_DO_EXPLORADOR: RoteirosPorMecanica = {
     exemplo: {
       ...config,
       caixas: 3,
-      placa: { ...config.placa, texto: 'com 6 bolinhas, sempre fica uma caixa com 3.' },
+      placa: {
+        ...(config.placa ?? PLACA_DE_EXEMPLO),
+        texto: 'com 6 bolinhas, sempre fica uma caixa com 3.',
+      },
     },
     passos: [PALPITE, toca(/^Caixa 1/, 'Agora teste: toque numa caixa e entra uma bolinha.')],
   }),
@@ -537,7 +551,10 @@ export const DEMONSTRACOES_DO_EXPLORADOR: RoteirosPorMecanica = {
       ...config,
       grupo: 4,
       total: 12,
-      placa: { ...config.placa, texto: '2 pratos de 4 e sobram 4. Pronto, terminei.' },
+      placa: {
+        ...(config.placa ?? PLACA_DE_EXEMPLO),
+        texto: '2 pratos de 4 e sobram 4. Pronto, terminei.',
+      },
       opcoes: [
         { pratos: 3, sobram: 0 },
         { pratos: 2, sobram: 4 },
@@ -557,7 +574,7 @@ export const DEMONSTRACOES_DO_EXPLORADOR: RoteirosPorMecanica = {
       partida: { month: 4, day: 29 },
       chegada: { month: 5, day: 2 },
       placa: {
-        ...config.placa,
+        ...(config.placa ?? PLACA_DE_EXEMPLO),
         texto: 'de 29 de abril a 2 de maio são 4 dias, porque são 4 datas.',
       },
       options: [3, 4, 5, 2],

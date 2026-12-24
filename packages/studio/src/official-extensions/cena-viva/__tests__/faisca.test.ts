@@ -198,6 +198,16 @@ describe('gavetas com nome (faixa Explorador)', () => {
     expect(css).toContain('[data-sz-explorador] .sz-cv-gaveta{')
     expect(css).toContain('[data-sz-explorador] .sz-cv-gaveta-palavra{')
   })
+
+  test('a mesa, a coluna branca e o zoom redondo valem na Faísca e no Explorador', () => {
+    const css = cenaDrawerCss()
+    const nasDuas = ':is([data-sz-faisca],[data-sz-explorador])'
+    for (const peca of ['.injectionDiv .blocklySvg{', '.injectionDiv .blocklyToolbox{']) {
+      expect(css).toContain(`${nasDuas} ${peca}`)
+    }
+    expect(css).toContain(`${nasDuas} .sz-dock-card{display:none}`)
+    expect(css).toContain(`${nasDuas} .sz-dock-botao{display:inline}`)
+  })
 })
 
 describe('palavras ao lado das figuras (faixa Explorador)', () => {

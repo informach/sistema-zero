@@ -40,6 +40,8 @@ function phrase(error: unknown): string {
       return 'este editor não tem o ambiente Python do projeto.'
     case 'kernel':
       return 'não deu para carregar o kernel da partida. Tente baixar de novo.'
+    case 'kernel-tampered':
+      return 'o kernel da partida que chegou não é o desta versão do Estúdio (o arquivo foi alterado). Recarregue a página e baixe de novo.'
     default:
       return 'não deu para ler as regras do Python agora. Tente baixar de novo em instantes.'
   }

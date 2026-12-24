@@ -1,0 +1,34 @@
+{
+  "versao": "1.0.0",
+  "protocoloLocal": 1,
+  "protocolosLocaisAceitos": [
+    1
+  ],
+  "kernel": "8d3671312581272abae87319061a9b45574074bbf82a8fa6331c4453e0a32480",
+  "python": {
+    "minimo": "3.14.2",
+    "qualificados": [
+      "3.14.2"
+    ]
+  },
+  "sistemas": [
+    {
+      "sistema": "linux",
+      "arquitetura": "x64",
+      "imagem": "Ubuntu 24.04.5 LTS (ubuntu-24.04 20261129.29.1)",
+      "limites": null
+    },
+    {
+      "sistema": "windows",
+      "arquitetura": "x64",
+      "imagem": "Windows Server 2025 10.0.26100 (windows-2025-vs2026 20261213.340.1)",
+      "limites": null
+    },
+    {
+      "sistema": "macos",
+      "arquitetura": "arm64",
+      "imagem": "macOS 26.7.3 (macos-26-arm64 20261215.0569.1)",
+      "limites": "Raylib 2D e 3D qualificados sem janela: o runner não tem placa de vídeo."
+    }
+  ]
+}

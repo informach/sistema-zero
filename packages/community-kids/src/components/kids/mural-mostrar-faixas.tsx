@@ -60,9 +60,14 @@ function Capa({ capa, className }: { capa: string | null; className?: string }) 
  * estado de cada um.
  */
 export function MuralMostrarFaixas({
+  viewerId,
+  fonte,
   criacoes,
   pedidosIniciais,
 }: {
+  viewerId?: string
+  fonte?: import('@sistemazero/member-shell/lib/canonical-creations-cloud').CreationSource
+
   /** Os jogos do Estúdio guardados na conta (nome e miniatura). */
   criacoes: readonly CriacaoParaMostrar[]
   /** Os pedidos recentes; `null` = não deu para ler agora. */
@@ -75,6 +80,31 @@ export function MuralMostrarFaixas({
   const [enviando, setEnviando] = useState(false)
   const [erro, setErro] = useState<string | null>(null)
   const [aviso, setAviso] = useState<string | null>(null)
+  const [publicando, setPublicando] = useState<string | null>(null)
+  const [erroPublicar, setErroPublicar] = useState<string | null>(null)
+  async function publicar(pedido: PedidoMural) {
+    if (!viewerId || !fonte || publicando) return
+    setPublicando(pedido.id)
+    setErroPublicar(null)
+    try {
+      const jogo = await (await import('@/lib/publicar-pedido')).publicarPedido({
+        pedido,
+        viewerId,
+        fonte,
+        chave: pedido.id,
+      })
+      setPedidos(
+        (atual) =>
+          atual?.map((item) =>
+            item.id === pedido.id ? { ...item, estado: 'publicado', playId: jogo.playId } : item,
+          ) ?? null,
+      )
+    } catch (error) {
+      setErroPublicar(error instanceof Error ? error.message : 'Tente novamente.')
+    } finally {
+      setPublicando(null)
+    }
+  }
   const todos = marcados.every(Boolean)
 
   function abrir() {
@@ -91,10 +121,13 @@ export function MuralMostrarFaixas({
     setEnviando(true)
     setErro(null)
     try {
-      const { pedido } = await apiSend<{ pedido: PedidoMural }>('/api/mural/pedidos', 'POST', {
-        projetoId: escolhida.projetoId,
-        combinados: true,
-      })
+      const { pedido } =
+        viewerId && fonte && location.hostname === 'community-kids-staging.up.railway.app'
+          ? await (await import('@/lib/publicar-pedido')).pedirVersao(escolhida, viewerId, fonte)
+          : await apiSend<{ pedido: PedidoMural }>('/api/mural/pedidos', 'POST', {
+              projetoId: escolhida.projetoId,
+              combinados: true,
+            })
       setPedidos((atual) => [pedido, ...(atual ?? []).filter((item) => item.id !== pedido.id)])
       setAviso(
         pedido.estado === 'pendente'
@@ -131,7 +164,12 @@ export function MuralMostrarFaixas({
           {aviso}
         </p>
       ) : null}
-      <SeusPedidos pedidos={pedidos} />
+      {erroPublicar ? <p role="alert">{erroPublicar}</p> : null}
+      <SeusPedidos
+        pedidos={pedidos}
+        publicar={viewerId && fonte ? publicar : undefined}
+        publicando={publicando}
+      />
 
       <Dialog
         open={aberto}
@@ -219,7 +257,7 @@ export function MuralMostrarFaixas({
             </ul>
             <p className="flex items-center gap-3 rounded-[1.125rem] bg-[#fff1c7] px-4 py-3.5 font-extrabold text-[#5c4100]">
               <UserRound className="size-8 shrink-0" aria-hidden />
-              Um adulto da sua família libera. Depois você coloca no Mural pelo Estúdio.
+              Um adulto da sua família libera. Depois você pode colocar o jogo no Mural.
             </p>
             {erro ? (
               <p role="alert" className="font-bold text-[#8e1650]">
@@ -269,7 +307,15 @@ export function MuralMostrarFaixas({
  * Os pedidos da criança, com o estado de cada um (no máximo os seis mais recentes). O recado do
  * adulto aparece na recusa e, desde 16/12/2026, também no aprovado e no publicado.
  */
-export function SeusPedidos({ pedidos }: { pedidos: readonly PedidoMural[] | null }) {
+export function SeusPedidos({
+  pedidos,
+  publicar,
+  publicando,
+}: {
+  pedidos: readonly PedidoMural[] | null
+  publicar?: (item: PedidoMural) => void
+  publicando?: string | null
+}) {
   if (pedidos === null)
     return (
       <p role="status" className="font-bold text-(--sz-ink-muted)">
@@ -308,7 +354,16 @@ export function SeusPedidos({ pedidos }: { pedidos: readonly PedidoMural[] | nul
                   </p>
                 ) : null}
                 {pedido.estado === 'aprovado' ? (
-                  /^sz_(aula|oficina)_/.test(pedido.projetoId) ? (
+                  pedido.galeria && publicar ? (
+                    <button
+                      type="button"
+                      className="fx-botao self-start"
+                      disabled={!!publicando}
+                      onClick={() => publicar(pedido)}
+                    >
+                      {publicando === pedido.id ? 'Publicando…' : 'Colocar no Mural'}
+                    </button>
+                  ) : /^sz_(aula|oficina)_/.test(pedido.projetoId) ? (
                     <p>
                       Volte à {pedido.projetoId.startsWith('sz_aula_') ? 'aula' : 'oficina'} e toque
                       em Compartilhar.

@@ -31,6 +31,18 @@ MP-49) e a revisão de 07/12/2026 no topo do plano. Recibo: `docs/qa/multiplayer
   endereços privados/loopback e mensagens da lista de `protocolo.py`.
 - **Regras preparadas pelo Estúdio:** mudar um `.py` depois da exportação impede jogar em rede
   (`jogo.py`, `fontes` do `partida.json`); a frase manda baixar de novo.
+- **Lançamento (MP-53):** `sistemazero_multiplayer/versao.json`, `DEPENDENCIAS.json` e
+  `LICENCAS.txt` são gerados pelo `gerar.ts` do lançamento atual
+  (`packages/multiplayer-sim/releases/<versão>.json`) e do mesmo lock dos artefatos
+  (`scripts/multiplayer/sdk-release-deps.ts`). O `jogo.py` recusa kernel que não seja o do
+  `versao.json` e o `versao.py` recusa Python mais antigo que o mínimo testado (3.14.2). Mudou
+  qualquer arquivo de `pacote/` (ou o SDK do navegador, o kernel, o lock)? Rode
+  `bun scripts/multiplayer/release-artifacts.ts --python <CPython 3.14.2> --gravar`: o job
+  `multiplayer-pacote-local` reprova quando o SHA-256 dos artefatos não é o do manifesto. Guia:
+  `docs/operacao/multiplayer/pacote-local.md`.
+- **Protocolo:** `protocolo.VERSOES_ACEITAS` acompanha `acceptedProtocolVersions.local` do
+  lançamento; outra versão na entrada recebe a recusa `outra-versao` (frase própria), não "mensagem
+  fora do protocolo".
 - **Testes:** `bun test tests` (sem Python). Com o CPython 3.14.2 e o wasmtime:
   `bun scripts/testar-nativo.ts --python <exe>` (servidor, `sz`, paridade) e, na raiz,
   `bun scripts/test-local-multiplayer.ts` (os cinco motores e os três modos, um venv por motor

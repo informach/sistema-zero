@@ -3,6 +3,7 @@ import { createHash, randomUUID } from 'node:crypto'
 import { readdirSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { deriveCompletionPolicy } from '../../../packages/core/src/activity-attempts'
+import { AULAS_EXPLORADOR } from '../../../packages/core/src/activity-games/aulas-explorador'
 import { evaluateActivityInteraction } from '../../../packages/core/src/activity-interactions/evaluate'
 import { ActivityPublicationContentSchema } from '../../../packages/core/src/activity-library/content'
 import { toLearnerActivityContent } from '../../../packages/core/src/activity-library/learner'
@@ -423,7 +424,11 @@ test('faísca: cada aula tem o "Faça você" do catálogo e nenhuma pergunta de 
 test('explorador: cada aula tem o "Faça você" do catálogo, no lugar certo, e nenhuma pergunta de múltipla escolha', () => {
   const dir = resolve(root, 'docs/aulas-interativas/explorador/matematica-olimpica/aulas')
   const nomes = readdirSync(dir).filter((nome) => nome.endsWith('.manifesto.json'))
-  expect(nomes).toHaveLength(18)
+  expect(nomes.map((nome) => Number(nome.slice(0, 2))).sort((a, b) => a - b)).toEqual(
+    Object.keys(AULAS_EXPLORADOR)
+      .map(Number)
+      .sort((a, b) => a - b),
+  )
   for (const nome of nomes) {
     const numero = Number(nome.slice(0, 2))
     const manifesto = read(resolve(dir, nome))
@@ -434,12 +439,14 @@ test('explorador: cada aula tem o "Faça você" do catálogo, no lugar certo, e 
     const chaves = manifesto.sections.map((s: { key: string }) => s.key)
     // Flat 2D (22/12/2026). Aulas 1–13: dois vídeos, o Faça você e o vídeo 3 (o engano comum, que
     // fecha a aula); os vídeos 3 a 6 antigos (exemplos resolvidos) saem pelo retireBlockKeys.
-    // Aulas 14–18: dois vídeos e o Faça você.
+    // Da aula 14 em diante, as aulas 17 e 32 têm uma segunda parte de ideia antes de aplicar.
     if (numero <= 13) {
       expect(chaves).toEqual(['ideia', 'ideia-1', 'faca-voce', 'conferir'])
       expect(manifesto.retireBlockKeys).toEqual(
         expect.arrayContaining([2, 3, 4, 5].map((k) => `video-${numero}-ideia-${k}`)),
       )
+    } else if (numero === 17 || numero === 32) {
+      expect(chaves).toEqual(['ideia', 'ideia-1', 'aplicar', 'faca-voce'])
     } else expect(chaves).toEqual(['ideia', 'aplicar', 'faca-voce'])
   }
 })

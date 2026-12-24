@@ -125,6 +125,7 @@ import { createBlocklyHistory, forgetBlocklyHistory } from './blocklyHistory'
 import {
   attachCenaHold,
   attachCenaTap,
+  attachExploradorEditor,
   attachFaiscaEditor,
   keepCenaDrawerOpen,
   setCenaLitBlocks,
@@ -1770,7 +1771,9 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
     if (blockWordsRef.current || exploradorRef.current) ensureCenaDrawerStyle()
     const detachFaisca = faiscaRef.current
       ? attachFaiscaEditor(injected, { isMuted: () => mutedRef.current })
-      : () => {}
+      : exploradorRef.current
+        ? attachExploradorEditor(injected, { isMuted: () => mutedRef.current })
+        : () => {}
     // Miniaturas de sprite NO BLOCO: refresh automático quando um declarador de
     // sprite muda (watcher de eventos do workspace) e quando os ASSETS do projeto
     // mudam (renomear/trocar imagem na aba "Imagens" não gera evento Blockly —

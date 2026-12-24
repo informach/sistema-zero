@@ -182,7 +182,7 @@ test('export guardado não fornece execução online sem autorização atual', a
 
 **Interface:** `MultiplayerExample={id,engineId,mode,enabledModes,project,learningGoals,requiredBlocks,expectedChecks}`; catálogo único, sem exemplos paralelos com slug igual. Índices `referenceExamples` e `hybridReferenceExamples` separam só a prova de cobertura, não duplicam projetos.
 
-- [ ] Testar completude e execução real:
+- [x] Testar completude e execução real ([recibo](../../../qa/multiplayer/MP-51-REFERENCIAS-20261224.md)):
 
 ```ts
 test('cada motor possui exemplos executáveis para os três modos', async () => {
@@ -197,9 +197,9 @@ test('cada motor possui exemplos executáveis para os três modos', async () => 
 })
 ```
 
-- [ ] Rodar runner Studio; criar cooperação com objetivo único, turnos com vez/regra válida e ação com resultado autoritativo em cada motor. Nos três híbridos, alternar essas regras na mesma sala com equipes, valores de escolha/referência e transições confirmadas. Turtle usa desafios de desenho/movimento adequados; não forçar shooter em todos os motores para preencher tabela.
-- [ ] Revisar vocabulário infantil, instrução passo a passo, estados local/compartilhado e testes com até quatro pessoas. Exemplos são independentes dos cursos; não substituir Ilha/Chave/Jardim/Cadê automaticamente. Publicações QA ficam em ambiente de teste e são removidas ao fim.
-- [ ] Rodar geração/check de exemplos e execução nas matrizes browser/desktop/export/Pro aplicáveis. Revisão pedagógica verifica compreensão, não apenas build. Registrar MP-51 e comitar.
+- [x] Rodar runner Studio; criar cooperação com objetivo único, turnos com vez/regra válida e ação com resultado autoritativo em cada motor. Nos três híbridos, alternar essas regras na mesma sala com equipes, valores de escolha/referência e transições confirmadas. Turtle usa desafios de desenho/movimento adequados; não forçar shooter em todos os motores para preencher tabela. Em 24/12/2026: catálogo único em `packages/studio/src/examples/multiplayer/`, quatro arquétipos (objetivo único, vez e regra válida, resultado da sala, três fases com equipes), Turtle desenhando e correndo, nenhum tiro; o executor `tests/multiplayer/reference-examples.ts` joga cada exemplo na sala local do laboratório com o kernel qualificado.
+- [x] Revisar vocabulário infantil, instrução passo a passo, estados local/compartilhado e testes com até quatro pessoas. Exemplos são independentes dos cursos; não substituir Ilha/Chave/Jardim/Cadê automaticamente. Publicações QA ficam em ambiente de teste e são removidas ao fim. Em 24/12/2026: passo a passo, estados da sala e da tela e teste de vocabulário no catálogo; partidas com 4 e com 2 pessoas; nenhuma publicação feita. A conferência com crianças fica para a equipe.
+- [ ] Rodar geração/check de exemplos e execução nas matrizes browser/desktop/export/Pro aplicáveis. Revisão pedagógica verifica compreensão, não apenas build. Registrar MP-51 e comitar. Em 24/12/2026: `gen:multiplayer-examples`/`check:multiplayer-examples`; cada exemplo passa pelo Pro e pela cópia web (JavaScript) e pela recusa da cópia web e o pacote local (Python), no Bun. Falta a tela de cada exemplo no navegador (e2e), a execução nativa dos exemplos no pacote local e a revisão de compreensão com crianças.
 
 ## MP-52 · Zappy, ajuda contextual e paletas progressivas
 
@@ -232,6 +232,14 @@ Avaliação usa critérios estruturados e exemplos revisados, sem testar frase l
 
 **Interface:** `SdkReleaseManifest={version,protocolVersion,kernelHashes,artifacts:{target,url,sha256}[]}`. As versões mínimas de Python e de sistema vêm de execução certificada da MP-49; não escrever uma versão que o CI nunca testou.
 
-- [ ] Criar teste de artefato adulterado: o pacote local e o navegador recusam kernel com hash diferente do manifesto, com mensagem clara.
-- [ ] Gerar o pacote local e o SDK do navegador do mesmo lock, com checksums, licenças e lista de dependências. Nenhum segredo no repositório, no artefato ou no download do aluno.
-- [ ] Testar versão N/N-1 contra protocolo e kernels retidos e um download antigo aberto depois de uma atualização. Registrar MP-53 e comitar.
+- [x] Criar teste de artefato adulterado: o pacote local e o navegador recusam kernel com hash diferente do manifesto, com mensagem clara.
+- [x] Gerar o pacote local e o SDK do navegador do mesmo lock, com checksums, licenças e lista de dependências. Nenhum segredo no repositório, no artefato ou no download do aluno.
+- [x] Testar versão N/N-1 contra protocolo e kernels retidos e um download antigo aberto depois de uma atualização. Registrar MP-53 e comitar.
+
+**Estado (24/12/2026):** implementada na branch `feat/multiplayer-mp53-artefatos-20261224`, com o
+[recibo, as provas e as decisões](../../../qa/multiplayer/MP-53-ARTEFATOS-20261224.md): manifesto
+`packages/multiplayer-sim/releases/1.0.0.json`, `scripts/multiplayer/release-artifacts.ts`,
+`packages/multiplayer-python/scripts/build.py` e o guia
+[`docs/operacao/multiplayer/pacote-local.md`](../../../operacao/multiplayer/pacote-local.md). Python mínimo
+3.14.2 (o único que o CI da MP-49 rodou). Publicar os artefatos num endereço definitivo é um passo de
+lançamento, fora desta etapa.

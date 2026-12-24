@@ -5,13 +5,12 @@ import { Dialog } from '@sistemazero/ui/dialog'
 import { Archive, ArrowRight, LifeBuoy, type LucideIcon, Route, Volume2 } from 'lucide-react'
 import Link from 'next/link'
 import { createContext, type ReactNode, useContext, useEffect, useMemo, useState } from 'react'
-import { bandVisual } from '@/lib/band-visual'
 import { dismissRenovation, isRenovationDismissed } from '@/lib/platform-renovation-visit'
 import { JanelaDoExplorador } from './explorador/janela'
 import { Ladrilho } from './explorador/pagina'
 import { corDa, FaiscaBotao, type FaiscaParte } from './faisca/faisca-parts'
+import { useFaixaDosEstados } from './faixa/estados-da-faixa-kids'
 import { KidsMascot } from './mascot'
-import { usePlatformBand } from './platform-supports'
 
 const OverlayContext = createContext({
   noticePending: false,
@@ -51,7 +50,8 @@ export function PlatformRenovationNotice({
   }
 
   const aberta = noticePending && decision?.profileId === profileId
-  const explorador = bandVisual(usePlatformBand()) === 'explorador'
+  // O aviso mora fora do `PlatformSupports`: a faixa vem da raiz da página.
+  const explorador = useFaixaDosEstados() === 'explorador'
 
   return (
     <OverlayContext.Provider value={overlays}>

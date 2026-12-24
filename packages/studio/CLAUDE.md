@@ -1,5 +1,50 @@
 # @sistemazero/studio
 
+## MP-51: os 33 projetos de referência do Multiplayer (24/12/2026)
+
+Recibo: `docs/qa/multiplayer/MP-51-REFERENCIAS-20261224.md`; guia da equipe:
+`docs/estudio-evolucao/multiplayer/guia-pedagogico.md`. O que não pode regredir:
+
+- **Um catálogo só** (`src/examples/multiplayer/catalog.ts`): dez motores × cooperação, turnos e
+  ação, mais três híbridos (Jogo 2D, Jogo 3D, Pygame Zero). `referenceExamples` e
+  `hybridReferenceExamples` são recortes do mesmo array. As regras saem dos arquétipos de
+  `rules.ts` e viram código pelos construtores do contrato (`source.ts`: `mp.rules.setShared`,
+  `sz.rules.declare_winner`...); a parte da tela sai de `programs.ts`, só com APIs que os exemplos
+  oficiais de cada motor já usam e sem arte nova.
+- **Prova:** `tests/multiplayer/reference-examples.test.ts` (o teste do plano) roda cada exemplo
+  pelo executor `reference-examples.ts`: abre no editor (Ponte no JavaScript; analisador CPython
+  3.14.2 e blocos no Python), compila pelo compilador da MP-08 e confere as regras byte a byte com
+  o catálogo, joga na sala local do laboratório com o kernel qualificado (4 pessoas; turnos e
+  híbridos também com 2) e passa pelos alvos (Pro e cópia web no JS; cópia web recusada e pacote
+  local no Python). Mudou um arquétipo, um texto ou um motor: rode o arquivo (sandbox desligado) e
+  `bun run gen:multiplayer-examples` (o índice leve do servidor e os dados do editor, conferidos no
+  CI por `check:multiplayer-examples`).
+- **Só a equipe vê:** a seção "Exemplos de referência" mora na aba "Quatro jogadores"
+  (`multiplayerLab`) e ainda pede `useStudioExamplesVisible` (`ReferenceExamplesSection.tsx`, `lazy`
+  no painel). ⚠️ Ela baixa SÓ `examples/multiplayer/__gen_editorData.ts` (gerado, sem import) e a
+  entrada que a galeria já usa (`projects/projectFromIR`). Importar sob demanda a Ponte, o gerador ou
+  os blocos daqui reprovou o `initialBundleBudget` (BlocksMode com 23 arquivos, teto 20): import
+  dinâmico de um módulo que o modo já carrega vira um pedaço próprio.
+- Texto da tela da criança: "a sala", "a sua vez", sem "servidor" nem "pais" (o teste confere).
+
+## O Estúdio do Explorador com o desenho novo da Faísca (24/12/2026)
+
+Pedido dela: a tela do Explorador estava diferente da da Faísca. Vale no Estúdio livre e no bloco de aula.
+- **Igual nas duas** (`cenaDrawerCss`, escopo `ambas`): mesa com pontinhos, coluna branca de cantos redondos,
+  zoom em botões redondos (o Explorador tem também o "centralizar", `dressZoomButtons`), lixeira sem cartão, o
+  retorno do encaixe e o "Começar" tracejado na mesa vazia (`attachExploradorEditor`: com a palavra e sem falar
+  sozinho).
+- **Próprio do Explorador:** o nome embaixo da gaveta (quadrado de 72 px; 64 em tela baixa), a palavra nas
+  miniaturas, Blocos e Ponte, Zappy, Versões, ⋯ e "Mais blocos".
+- ⚠️ **A barra de cima tem duas camadas de regra.** Na plataforma o `<html data-band>` aplica as regras
+  `[data-band] .sz-bar …`, mais fortes que as da faixa: por isso as do Explorador usam `.sz-bar.sz-bar` e vêm
+  depois. O playground não tem `data-band`: conferir a tela só nele engana. Ponha
+  `document.documentElement.dataset.band` e o `faixa-tokens.css` do Kids antes de olhar.
+- **"Uma mudança, um teste" é uma linha** (`.sz-lembrete`): frase curta e dois botões redondos (Ouvir, Versões).
+- **Painel de arrumação:** as duas faixas usam `.sz-cena-arrumacao--faixa`; tirar o cenário fica no cartão. No
+  tablet deitado (`--explorador`) os títulos vão ao lado das figuras, e nada rola em 1024 × 768.
+- ⚠️ O "Começar" pulsa sem parar: no Playwright, toque no ponto da tela (`page.mouse.click`).
+
 ## MP-50: a cópia exportada de um jogo com Multiplayer (24/12/2026)
 
 Recibo: `docs/qa/multiplayer/MP-50-EXPORT-WEB-20261224.md`. O que não pode regredir:
@@ -474,8 +519,8 @@ palavra) e as palavras TAMBÉM na Faísca (antes a Faísca era só figura e voz)
   das gavetas branca com os cantos da direita redondos e gavetas de 86 px. O zoom vira botões
   redondos desenhados ATRÁS da figura do Blockly, dentro do grupo de cada botão
   (`dressZoomButtons` em `blockly/workspaceControls.ts`; a figura fica transparente e continua
-  recebendo o toque), com um traço até a lixeira (`sz-dock-traco`) e sem o cartão (o Explorador
-  segue com o cartão: o desenho redondo é escondido fora da Faísca).
+  recebendo o toque), com um traço até a lixeira (`sz-dock-traco`) e sem o cartão (desde 24/12/2026
+  também no Explorador).
 - **Barra de cima da Faísca** (`Topbar.tsx` + `[data-sz-faisca] .sz-bar` em `studio.css`): os apoios
   (`CreatorPresentationControls lado="fim"`) saem da esquerda e vão para a direita, entre o som e o
   desfazer; quadrados brancos de cantos 16 com fio e degrau; marca de 2rem; nome e "Salvo" em

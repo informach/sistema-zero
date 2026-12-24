@@ -60,21 +60,24 @@ test('a correção de Computação só aparece após a entrega e diferencia acer
   const simulado = lerSimulado(inProgress.content)
   if (!simulado) throw Error('O simulado de Computação não abriu na tela do Explorador')
   expect(simulado.materia).toBe('computacao')
-  expect(simulado.questoes).toHaveLength(9)
-  expect(simulado.trechos).toEqual([{ inicio: 0, fim: 8 }])
+  expect(simulado.questoes).toHaveLength(15)
+  expect(simulado.trechos).toEqual([{ inicio: 0, fim: 14 }])
   expect(simulado.questoes.every((q) => q.emFrases && q.alternativas.length === 4)).toBe(true)
   // O código da BNCC é do adulto: a criança vê só o tema.
   expect(new Set(simulado.questoes.map((q) => q.tema))).toEqual(
     new Set(['Pensamento Computacional', 'Mundo Digital', 'Cultura Digital']),
   )
   const abertura = textosDaAbertura(simulado, false)
-  expect(abertura.cartoes[0]).toEqual(['9 questões', 'Você vai no seu tempo.'])
-  expect(abertura.relogio).toBe('Não tem relógio na tela. Leva uns 35 minutos.')
+  expect(abertura.cartoes[0]).toEqual(['15 questões', 'Você vai no seu tempo.'])
+  expect(abertura.relogio).toBe('Não tem relógio na tela. Leva uns 45 minutos.')
   expect(abertura.convite).not.toContain('olimpíada')
   expect(corrigir(simulado, inProgress)).toBeNull()
   const correcao = corrigir(simulado, done)
   if (!correcao) throw Error('O simulado entregue ficou sem correção')
-  expect(correcao.map((c) => c.acertou)).toEqual([true, ...Array(8).fill(false)])
+  expect(correcao.map((c) => c.acertou)).toEqual([
+    true,
+    ...Array(simulado.questoes.length - 1).fill(false),
+  ])
   expect(correcao[1]?.escolha).toBe(wrong!.id)
   expect(correcao[2]?.escolha).toBeNull()
   expect(correcao.every((c) => c.certa && c.comoPensar && c.aula === null)).toBe(true)

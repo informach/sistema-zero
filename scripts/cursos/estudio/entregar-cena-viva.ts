@@ -1,18 +1,25 @@
 /** Uma entrega editável e um MP4 por manifesto, mesmo com vários no mesmo curso. */
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import {
-  CURSO_DOS_VIDEOS,
-  clipesDoCurso,
-} from '../../../docs/aulas-interativas-tecnico/qa/faixa-faisca-cena-viva-videos'
+import * as explorador from '../../../docs/aulas-interativas-tecnico/qa/faixa-explorador-cena-viva-videos'
+import * as faisca from '../../../docs/aulas-interativas-tecnico/qa/faixa-faisca-cena-viva-videos'
 import { type Entry, refresh } from './catalogo'
 import { assemble } from './unidade'
 
+const FAIXAS = { faisca, explorador }
+
 export function separarAulas(slug: string, entries: Entry[]) {
+  const faixa = (Object.keys(FAIXAS) as (keyof typeof FAIXAS)[]).find((f) =>
+    FAIXAS[f].CLIPES.some((c) => c.slug === slug),
+  )
+  if (!faixa) throw Error('Curso sem vídeos da Cena Viva: ' + slug)
+  const { CURSO_DOS_VIDEOS, clipesDoCurso } = FAIXAS[faixa]
   const clipes = clipesDoCurso(slug)
   const pasta = resolve(
     import.meta.dir,
-    '../../../docs/aulas-interativas/faisca/criacao-de-jogos',
+    '../../../docs/aulas-interativas',
+    faixa,
+    'criacao-de-jogos',
     slug,
   )
   const aulas: Entry[][] = []
@@ -24,6 +31,8 @@ export function separarAulas(slug: string, entries: Entry[]) {
       throw Error(`Manifesto inválido ${nome}`)
     const partes: Entry[] = []
     for (const secao of m.sections) {
+      // Uma parte só de perguntas não tem vídeo.
+      if (!secao.blockKeys.some((k: string) => k.startsWith('video-parte-'))) continue
       const clipe = clipes[i++]
       const e = entries.find((e) => e.id === `${CURSO_DOS_VIDEOS}/${clipe?.id}`)
       if (
@@ -35,6 +44,7 @@ export function separarAulas(slug: string, entries: Entry[]) {
         throw Error(`Revise a ordem dos vídeos de ${nome} · ${secao.title}`)
       partes.push(e)
     }
+    if (!partes.length) throw Error(`${nome} está sem vídeo`)
     aulas.push(partes)
   }
   return aulas

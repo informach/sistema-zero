@@ -2,6 +2,9 @@ import type { PedidoMuralEstado } from '@sistemazero/core/mural/pedidos'
 
 /** Um pedido do Mural do Explorador como está na conta (`mural_requests`). */
 export interface PedidoMuralGuardado {
+  revisao?:
+    | (import('@sistemazero/core/mural/pedidos').RevisaoMural & { automatico?: boolean })
+    | null
   id: string
   profileId: string
   projetoId: string
@@ -25,7 +28,10 @@ export interface PedidoMuralRepository {
    * Abre o pedido do perfil para o projeto. Já havendo um aberto (`pendente` ou `aprovado`) para o
    * mesmo projeto, devolve esse, sem trocar nada (`criado: false`).
    */
+  avisos?(profileId: string): Promise<PedidoMuralGuardado[]>
   abrir(input: {
+    revisao?: import('@sistemazero/core/mural/pedidos').RevisaoMural
+    aviso?: string
     profileId: string
     projetoId: string
     titulo: string

@@ -66,6 +66,7 @@ bun run --cwd packages/studio check:pinta-region-runtime
 bun run --cwd packages/studio check:pro-engine-copies   # muda com qualquer motor JS do Estúdio ou o Multiplayer (MP-44)
 bun run --cwd packages/molda-cenarios conferir:runtime
 bun run --cwd packages/pinta check:region-phaser
+bun scripts/multiplayer/release-artifacts.ts --python <CPython 3.14.2>   # MP-53: muda com o SDK do navegador (multiplayer-client e o Core que ele usa), o pacote local Python, o kernel ou o lock; --gravar atualiza o manifesto
 ```
 
 ## Arquitetura
@@ -134,6 +135,11 @@ bun run --cwd packages/pinta check:region-phaser
   conteúdo nem termo cobrado na prova. A plataforma é digital: tudo o que a criança faz acontece na
   tela, sem depender de papel, inclusive o que a BNCC pede para desenhar, montar ou inventar, e no Kids a criança faz tudo sozinha, sem
   depender de um adulto. Por enquanto nenhum curso usa o bloco "Conheça a aula". Regra completa: `docs/aulas-interativas-tecnico/DIRETRIZES-PEDAGOGICAS.md`.
+- **Vídeos das aulas (decisão de 24/12/2026):** antes de gravar CADA curso, conferir tudo de novo e ajustar na fonte: artes, jogo
+  funcionando, passo a passo igual ao jogo, didática clara e simplicidade para a criança. No vídeo, a aula vai com calma: depois de cada
+  passo a fala para (2 s; 3 s em bloco novo), com a mão e o resultado na tela. Não é falar devagar. Critérios e tempos em
+  "Conferir tudo antes de gravar, e o ritmo do vídeo" de `docs/aulas-interativas-tecnico/DIRETRIZES-PEDAGOGICAS.md`; a lista de revisão é
+  `scripts/cursos/estudio/REVISAO-DAS-AULAS.md`.
 - Configuração do Railway em `.railway/` (Dockerfile, preDeploy e healthcheck por serviço em
   `services/*.json`). Variável nova criada no painel precisa entrar em `.railway/variables.ts`.
   O preDeploy do serviço roda `db:migrate`.

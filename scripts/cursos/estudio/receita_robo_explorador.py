@@ -3,7 +3,8 @@
     python -B scripts/cursos/estudio/receita_robo_explorador.py
 
 Os tempos são os segundos da fala alinhada com as pausas já somadas, sem o segundo e meio que sobra antes e depois
-de cada parte. A tela é a do Kids (arte_explorador.py): uma mesa só por parte, e a câmera anda sobre ela.
+de cada parte. Depois de cada passo a voz faz um respiro (`respira`, na fonte das falas): a ação termina ali, devagar, e
+o resultado fica parado na tela antes do passo seguinte. A tela é a do Kids (arte_explorador.py): uma mesa só por parte, e a câmera anda sobre ela.
 """
 import json
 import re
@@ -84,10 +85,20 @@ class Mesa(Tela):
         self.peca('casa' + str(len(self.ids)), 'robo-foco-casa', *self.p(cx + CASA[0] * col * k - 14, cy + CASA[1] * lin * k - 14), self.e, de, ate, seca=True)
 
     def conta(self, col, lin, de, ate=None):
-        """Uma casa contada fica pintada por dentro."""
+        """Uma casa contada fica pintada por dentro, com o número dela (`col`) logo acima."""
         cx, cy, k = M['cena']
         self.peca('casa' + str(len(self.ids)), 'robo-casa-contada', *self.p(cx + CASA[0] * col * k, cy + CASA[1] * lin * k), self.e, de, ate, seca=True)
+        self.peca('casa-numero' + str(len(self.ids)), f'robo-numero-{col}', *self.p(cx + CASA[0] * col * k, cy + CASA[1] * lin * k - 64), self.e, de, ate, seca=True)
         self.k.som(de, 'clique', .3)
+
+    def contagem(self, tempos, ate, entra, sai, id):
+        """Conta junto com a voz, da segunda coluna em diante: o dedo chega em cada casa na hora do número dela."""
+        k = M['cena'][2]
+        for i, em in enumerate(tempos):
+            self.conta(i + 1, 1, em, ate)
+        pontos = [(em, self.alvo(i + 1, 1)) for i, em in enumerate(tempos)]
+        x, y = self.alvo(0, 1)
+        self.dedo([(entra + .7, x + 30, y + CASA[1] * .4 * k, False, .6), *((em, a, b + CASA[1] * .4 * k, False, .45) for em, (a, b) in pontos)], sai, id=id, entra=entra)
 
     def dedo(self, passos, sai, id='mao', entra=None, fora=(965, 1110)):
         """A mão. `passos`: (instante, x, y[, toca?[, segundos do trajeto]]) na tela."""
@@ -106,30 +117,34 @@ class Mesa(Tela):
     def rodar(self, em, anel=True):
         """A bandeira verde: o contorno antes, e o selo depois do toque."""
         if anel:
-            self.anel(816, 328, .66, em - .75, em + .15)
+            self.anel(*self.centro('botao-rodar', .5, .5), .66, em - .75, em + .15)
         self.parte('selo-jogo' + str(len(self.ids)), 'selo-rodando', de=em)
-        return (em, 816, 334)
+        return (em, *self.centro('botao-rodar'))
 
-    def gaveta(self, nome, abre, toca, bloco, destino, contorno, antes=.7):
+    def gaveta(self, nome, abre, toca, bloco, destino, contorno, antes=.9, pega=None):
         """Abre a gaveta, toca no bloco e ele encaixa. `bloco`: a arte que chega; `destino`: o canto dela."""
         self.foco('gaveta', 'escolhida-' + nome, abre - antes, abre)
         self.parte('gaveta-' + str(len(self.ids)), 'gaveta-' + nome, de=abre, ate=toca)
-        self.foco(contorno, (119, 153), abre + .08, toca)
+        pega = pega or PEGA
+        self.foco(contorno, pega, abre + .08, toca)
         x, y = destino
-        self.peca('sai-' + str(len(self.ids)), CURSO + bloco, *self.p(119, 153), self.e, toca, toca + .46, seca=True, mover=[mov(toca + .04, self.p(x, y), .41)])
+        self.peca('sai-' + str(len(self.ids)), CURSO + bloco, *self.p(*pega), self.e, toca, toca + .46, seca=True, mover=[mov(toca + .04, self.p(x, y), .41)])
         self.k.som(toca + .44, 'madeira', .43)
-        return [(abre, *self.centro('escolhida-' + nome)), (toca, 119 + 90, 153 + 50)]
+        return [(abre, *self.centro('escolhida-' + nome)), (toca, pega[0] + 90, pega[1] + 50)]
 
     def menu(self, abre, escolhe, campo, menu, item):
-        """O menu de um campo do bloco: toca no campo e na opção."""
-        tipo = 'numero' if campo.startswith('campo-casas') else 'seta'
-        self.foco(tipo, campo, abre - .6, abre)
+        """O menu de um campo do bloco: toca no campo, espera embaixo com todas as opções à vista e sobe até a certa."""
+        casas = campo.startswith('campo-casas')
+        tipo = 'numero-largo' if campo.startswith('campo-casas-casas-quatro') else 'numero' if casas else 'seta'
+        self.foco(tipo, campo, abre - .7, abre)
         self.parte('menu-' + str(len(self.ids)), menu, de=abre, ate=round(escolhe + .1, 3))
-        self.foco('item', item, abre + .1, escolhe)
-        return [(abre, *self.centro(campo)), (escolhe, *self.centro(item))]
+        self.foco('casas' if casas else 'item', item, abre + .1, escolhe)
+        x, _ = self.centro(item)
+        _, y, _, h = M[CURSO + menu]
+        return [(abre, *self.centro(campo)), (abre + .7, x, y + h + 24, False, .45), (escolhe, *self.centro(item))]
 
     def verificar(self, toca):
-        self.foco('verificar', 'botao-verificar', toca - .85)
+        self.foco('verificar', 'botao-verificar', toca - 1.4)
         return (toca, *self.centro('botao-verificar', .7, .7))
 
     def corta(self, *cortes, fim=None):
@@ -215,7 +230,34 @@ class ClipeRobo(Clipe):
                     anda(v)
         anda(self.r)
 
-    def fechar(self, nome, atraso=None):
+    def ritmo(self, *trechos):
+        """Encaixa os respiros numa parte pronta. `trechos`: (de, ate, mais). O que cai no trecho anda mais devagar."""
+        def passo(t):
+            soma = 0
+            for de, ate, mais in trechos:
+                if t >= ate:
+                    soma += mais
+                elif t > de:
+                    return t + soma + mais * (t - de) / (ate - de), 1 + mais / (ate - de)
+            return t + soma, 1
+
+        def anda(o):
+            if isinstance(o, dict):
+                if isinstance(o.get('em'), (int, float)) and 'duracao' in o:
+                    o['duracao'] = round(o['duracao'] * passo(o['em'])[1], 3)
+                for k, v in o.items():
+                    if k in ('de', 'ate', 'em') and isinstance(v, (int, float)):
+                        o[k] = round(passo(v)[0], 3)
+                    elif k == 'pulsar':
+                        o[k] = [round(passo(t)[0], 3) for t in v]
+                    else:
+                        anda(v)
+            elif isinstance(o, list):
+                for v in o:
+                    anda(v)
+        anda(self.r)
+
+    def fechar(self, nome, atraso=None, ritmo=()):
         self.fundir()
         posicao = lambda p: max((len(o), i) for i, o in enumerate(ORDEM) if p['id'].startswith(o))[1]
         self.r['pecas'].sort(key=posicao)
@@ -232,22 +274,31 @@ class ClipeRobo(Clipe):
                 for j, (t0, t1, alvo) in enumerate(self.alvos(c, de, ate, x, y, z)):
                     c.plano('proximo', alvo if alvo in self.comuns else alvo.rsplit('-', 1)[0], z, x, y, de=t0, ate=t1, entra=entra[0] if entra and not j else 0)
         Clipe.fechar(self, nome)
+        if ritmo:
+            self.ritmo(*ritmo)
         if atraso:
             self.atrasar(*atraso)
-            salvar_json(RAIZ / f'art/aulas/receitas/{self.pasta}/{nome}.json', self.r)
+        # Os respiros da fala são para a ação terminar com calma. Nas perguntas de pensar, o montador continua recusando movimento.
+        for o in (*self.r['pecas'], *self.r['gestos'], *self.r['som']['efeitos'], *self.r['camera']):
+            o['junto'] = True
+        salvar_json(RAIZ / f'art/aulas/receitas/{self.pasta}/{nome}.json', self.r)
 
 
-# Enquadramentos da tela: centro e largura no quadro.
+# Enquadramentos da tela: centro na tela e largura no quadro (a tela entra com escala 0,8). Nenhum corta gaveta ou nome.
 TODA = (683, 478, 1330)
-PALCO, PERTO = (1020, 492, 620), (1057, 535, 480)
-BLOCOS = (400, 300, 640)
-GAVETAS = (250, 300, 520)
+PALCO, PERTO = (1020, 462, 600), (1057, 512, 480)
+BLOCOS = (420, 300, 640)
+GAVETAS = (275, 300, 560)
+PROGRAMA = 424            # o centro que deixa a coluna das gavetas de fora, com 480 de largura
 BAIXO = (1120, 830, 560)
 
-COMECAR, UM, DOIS, TRES, SOM = (146, 189), (146, 269.5), (146, 354.6), (146, 439.7), (146, 524.8)
+# O canto do primeiro bloco na gaveta aberta e o de cada bloco no programa.
+PEGA = (140, 147)
+COMECAR, UM, DOIS, TRES, SOM = (168, 184), (168, 265), (168, 350), (168, 435), (168, 520)
 B_COMECAR, B_DIREITA, B_CIMA = 'bloco-um-0-sz-frame-cv-comecar', 'bloco-um-1-sz-cv-andar', 'bloco-dois-1-sz-cv-andar'
-B_DOIS, B_QUATRO = 'bloco-dois-2-sz-cv-andar', 'bloco-chega-2-sz-cv-andar'
+B_DOIS, B_QUATRO, B_PERTO = 'bloco-dois-2-sz-cv-andar', 'bloco-chega-2-sz-cv-andar', 'bloco-perto-2-sz-cv-andar'
 B_TRES, B_BAIXO, B_SOBE, B_SOM = 'bloco-tres-3-sz-cv-andar', 'bloco-chega-3-sz-cv-andar', 'bloco-jeito-3-sz-cv-andar', 'bloco-chega-4-sz-cv-som'
+B_PULAR, PEGA_PULAR, PULAR = 'bloco-pulo-4-sz-cv-pular', (140, 269), (168, 605)
 
 
 def caminho(comeca, passo, *casas):
@@ -262,7 +313,7 @@ CAMINHO = [(0, 1), (1, 1), (2, 1), (3, 1), (4, 1), (4, 2)]
 def pronto(c, x, y, k, robo=(), tudo=True):
     """O jogo pronto da primeira parte. Devolve onde ficam a bandeira e as casas."""
     c.peca('palco-pronto', CURSO + 'pronto', x, y, k)
-    dx, dy, s = CENA_PRONTA[0] - 727, CENA_PRONTA[1] - 204, CENA_PRONTA[2]
+    dx, dy, s = CENA_PRONTA[0] - M[CURSO + 'pronto'][0], CENA_PRONTA[1] - M[CURSO + 'pronto'][1], CENA_PRONTA[2]
     c.peca('cena-pronta', 'cenario-floresta', x + dx * k, y + dy * k, round(s * k, 5))
     centro = lambda col, lin: (x + k * (dx + s * CASA[0] * (col + .5)), y + k * (dy + s * CASA[1] * (lin + .5)))
     canto = lambda col, lin: tuple(a - b * s * k for a, b in zip(centro(col, lin), (55, 54)))
@@ -338,7 +389,7 @@ def parte1():
     k.som(35.55, 'sinal', .3)
     k.r['situacoes'] = [dict(acao='dar a volta na poça, um quadrado por vez', ilustracao='poca-5'),
                         dict(acao='seguir o robô no jogo pronto', ilustracao='palco-pronto-6')]
-    k.fechar(ID + '1', atraso=(6.5, .21))
+    k.fechar(ID + '1', atraso=(6.5, .21), ritmo=[(24.86, 28.3, 1.67), (31.99, 32, .55), (37.2, 40.6, 1.24)])
 
 
 def corredor(k):
@@ -355,9 +406,12 @@ def corredor(k):
     for i, ((em, dur, col, lin), (nome, x, y)) in enumerate(zip(passos, setas)):
         if em - parou > .05:
             parado(None if i == 0 else parou, em)
-        c.peca('anda-passo' + str(i), f'robo-dede-passo-{1 + i % 2}', *canto(*onde), s, em, round(em + dur, 3), seca=True,
+        fim = round(em + dur, 3)
+        if i + 1 < len(passos) and passos[i + 1][0] - fim <= .05:
+            fim = passos[i + 1][0]       # sem um quadro vazio entre dois passos seguidos
+        c.peca('anda-passo' + str(i), f'robo-dede-passo-{1 + i % 2}', *canto(*onde), s, em, fim, seca=True,
                mover=[mov(em + .03, canto(col, lin), round(dur - .05, 3), 14)])
-        onde, parou = (col, lin), round(em + dur, 3)
+        onde, parou = (col, lin), fim
         c.peca('seta-' + str(i), 'robo-seta-' + nome, x - 55 * .86, y - 50 * .86, .86, round(em + dur * .55, 3), seca=True)
         k.som(round(em + dur - .06, 3), 'passo', .55)
     parado(parou, None)
@@ -389,7 +443,9 @@ def corredor(k):
 
 
 # ── Parte 2 ─────────────────────────────────────────────────────────────────────────────────
-def primeira_ordem(c, amarela, comecar, azul, andar, seta, cima, antes=.7):
+def primeira_ordem(c, amarela, comecar, azul, andar, seta, cima, antes=.9):
+    # Com a mesa vazia, o Estúdio mostra o lugar do Começar tracejado.
+    c.parte('bloco-tracejado', 'fantasma', ate=comecar)
     p = c.gaveta('quando', amarela, comecar, B_COMECAR, COMECAR, 'ordem-comecar', antes)
     c.parte('bloco-comecar', B_COMECAR, de=comecar + .45)
     q = c.gaveta('mover', azul, andar, B_DIREITA, UM, 'ordem')
@@ -403,121 +459,121 @@ def parte2():
     k = ClipeRobo()
     k.oi(.66)
 
-    c = k.cena(.66, 3.42)
+    c = k.cena(.66, 4.62)
     c.lisa()
-    robo = caminho(.9, .36, *CAMINHO)
+    robo = caminho(1.1, .52, *CAMINHO)
     _, centro = pronto(c, 700, 160, 1.85, robo)
     for em, *_ in robo:
         k.som(em + .1, 'passo', .3)
     c.plano('proximo', 'palco-pronto', *quadro(k, 1241, 500, 1330))
 
-    c = k.cena(3.42, 5.62)
+    c = k.cena(4.62, 6.8)
     canto = nosso_jogo(c)
     for nome, col in (('robo', 0), ('cachorro', 2), ('foguete', 4)):
         c.peca('grande-' + nome, 'ator-' + nome, *canto(col, 2, 1.5), 1.5)
     c.plano('conjunto', 'helena')
-    c = k.cena(5.62, 7.8)
+    c = k.cena(6.8, 9.05)
     c.plano('medio-da-professora', 'helena', *quadro(k, 960, 380, 1240), atores=[('helena', 960, 53, 1.16)])
-    k.gesto('helena', 3.6, 'apresentar', 1.7)
-    k.gesto('helena', 5.8, 'bracos-abertos', 1.7)
+    k.gesto('helena', 4.85, 'apresentar', 1.7)
+    k.gesto('helena', 7.05, 'bracos-abertos', 1.7)
 
-    c = k.cena(7.8, 42.06).montar('passo-1')
-    for nome, de, ate in (('quando', 10.7, 12), ('mover', 12, 12.9), ('som', 12.9, 13.86)):
+    c = k.cena(9.05, 55.1).montar('passo-1')
+    for nome, de, ate in (('quando', 13.7, 14.7), ('mover', 14.7, 15.7), ('som', 15.7, 16.7)):
         c.foco('gaveta', 'escolhida-' + nome, de, ate)
-    abre, toca = 14.9, 17.22
-    p, q, r = primeira_ordem(c, abre, toca, 21.86, 22.9, 38, 38.7, 1.04)
-    c.anel(407, 230, .72, 17.9, 19.2)
-    c.anel(*c.alvo(0, 2), .62, 19.5, 21)
-    c.foco('seta', 'campo-seta-setas-1', 23.7, 25.45)
-    c.foco('numero', 'campo-casas-setas-1', 25.6, 27.7)
+    p, q, r = primeira_ordem(c, 19.7, 20.8, 27.4, 28.4, 47.6, 48.9)
+    c.anel(429, 225, .72, 22.4, 23.4)
+    c.anel(*c.alvo(0, 2), .62, 24.0, 25.9)
+    c.foco('seta', 'campo-seta-setas-1', 30.4, 32.6)
+    c.foco('numero', 'campo-casas-setas-1', 33.0, 35.5)
     for i, casa in enumerate([(1, 0), (3, 1), (5, 1)]):
-        c.marca(*casa, 28.1 + i * .6, 30.25)
-    c.anel(*c.alvo(2, 2), .62, 30.5, 32.5)
-    c.dedo(p, 17.5)
-    c.dedo(q, 23.25, id='mao-azul')
-    c.dedo([*r, c.rodar(39.48)], 39.75, id='mao-seta', entra=37.45)
-    c.anda([(39.7, 0, 1)])
-    c.corta((7.8, *TODA), (9.12, *PALCO), (10.7, *GAVETAS), (12, *GAVETAS), (12.9, *GAVETAS), (13.86, *BLOCOS), (17.68, 330, 240, 480), (19.26, *PALCO), (21.12, *BLOCOS), (23.48, 340, 290, 480),
-            (27.76, *PALCO), (30.3, *PERTO), (32.62, 'H'), (37.41, 390, 450, 700), (38.9, *PALCO), (40.16, *PERTO))
-    k.gesto('helena', 32.8, 'e-agora', 1.4)
-    k.gesto('helena', 34.7, 'cara-curiosa', 2.6, junto=True)
+        c.marca(*casa, 36.2 + i * .75, 39.35)
+    c.anel(*c.alvo(2, 2), .62, 39.8, 41.6)
+    c.dedo(p, 21.3)
+    c.dedo(q, 28.95, id='mao-azul')
+    c.dedo([*r, c.rodar(51.15)], 51.75, id='mao-seta', entra=46.8)
+    c.anda([(51.45, 0, 1, .6)])
+    c.anel(*c.alvo(0, 1), .62, 52.7, 54.6)
+    c.corta((9.05, *TODA), (10.5, *PALCO), (13.1, *GAVETAS), (16.85, *BLOCOS), (21.95, PROGRAMA, 235, 480), (23.6, *PALCO), (26.05, *BLOCOS), (30.05, PROGRAMA, 285, 480),
+            (35.75, *PALCO), (39.5, *PERTO), (41.85, 'H'), (46.6, 412, 445, 700), (50.45, *PALCO), (52.3, *PERTO))
+    k.gesto('helena', 42.0, 'e-agora', 1.4)
+    k.gesto('helena', 43.8, 'cara-curiosa', 2.6)
 
-    c = k.cena(42.06, None).montar('passo-1')
-    p, q, r = primeira_ordem(c, 44.36, 45.48, 46.8, 47.8, 49, 49.66, .86)
-    c.dedo([*p, *q, *r, c.rodar(50.92)], 51.1)
-    c.dedo([c.verificar(54.7)], 55, id='mao-verifica')
-    c.anda([(51.1, 0, 1)])
-    c.anel(*c.alvo(0, 1), .62, 52.8, 53.8)
-    c.corta((42.06, 'H'), (43.5, *BLOCOS), (48.4, 390, 450, 700), (50.2, *PALCO), (52.64, *PERTO), (53.86, *BAIXO))
-    k.gesto('helena', 42.25, 'apresentar', 1.2)
+    c = k.cena(55.1, None).montar('passo-1')
+    p, q, r = primeira_ordem(c, 57.7, 59.1, 61.9, 63.0, 65.5, 66.8)
+    c.dedo(p, 59.7)
+    c.dedo(q, 63.55, id='mao-azul')
+    c.dedo([*r, c.rodar(70.2)], 70.8, id='mao-seta')
+    c.dedo([c.verificar(75.0)], 75.35, id='mao-verifica')
+    c.anda([(70.5, 0, 1, .6)])
+    c.anel(*c.alvo(0, 1), .62, 72.3, 73.7)
+    c.corta((55.1, 'H'), (56.62, *BLOCOS), (64.4, 412, 445, 700), (68.1, *PALCO), (71.3, *PERTO), (73.9, *BAIXO))
+    k.gesto('helena', 55.3, 'apresentar', 1.2)
     k.r['situacoes'] = [dict(acao='escolher a seta que manda o robô para cima', ilustracao='bloco-cima-6')]
     k.fechar(ID + '2')
 
 
 # ── Parte 3 ─────────────────────────────────────────────────────────────────────────────────
-def pergunta(k, de, ate):
-    """A Helena pergunta de perto. O resultado certo é a criança que descobre."""
-    c = k.cena(de, ate)
-    c.plano('medio-da-professora', 'helena', *quadro(k, 960, 380, 1240), atores=[('helena', 960, 53, 1.16)])
-    k.gesto('helena', round(de + .1, 2), 'e-agora', 1.4)
-    k.gesto('helena', round(de + .1, 2), 'cara-curiosa', round(ate - de - .2, 2))
+def conta_e_escolhe(c, abre, quatro):
+    """Toca no número do segundo Andar e escolhe o quatro: o bloco muda na frente da criança."""
+    c.parte('bloco-dois-novo', B_QUATRO, de=quatro)
+    c.foco('ordem-larga', DOIS, quatro + .2, quatro + 1.3)
+    return c.menu(abre, quatro, 'campo-casas-casas-2', 'menu-casas-2', 'item-casas-2-3')
 
 
 def parte3():
     k = ClipeRobo()
-    k.oi(.62)
-    c = k.cena(.62, 32.94).montar('passo-2')
+    k.oi(.82)
+    c = k.cena(.82, 57.52).montar('passo-2')
     c.parte('bloco-comecar', B_COMECAR)
     c.parte('bloco-cima', B_CIMA)
-    c.dedo([c.rodar(1.45, False)], 1.7, id='mao-roda', entra=.82)
-    # O programa mudou: o robô volta para a primeira casa.
-    c.anda([(1.75, 0, 1), (9.86, 0, 2, .3), (23.2, 0, 1, .28), (23.52, 1, 1, .28), (25.5, 0, 1, .3)])
-    c.anel(*c.alvo(2, 2), .62, 4.4, 5.72)
-    c.marca(4, 1, 5.9, 7.98)
-    p = c.gaveta('mover', 8.62, 9.36, B_DOIS, DOIS, 'ordem')
-    c.parte('bloco-dois', B_DOIS, de=9.81)
-    c.dedo(p, 9.65)
-    c.foco('ordem', UM, 14.1, 15.2)
-    c.foco('ordem', DOIS, 15.25, 16.9)
-    c.foco('numero', 'campo-casas-casas-2', 17.5, 18.55)
-    c.dedo([c.rodar(23.02, False) + (True, .34)], 23.2, id='mao-teste', entra=22.6)
-    c.anel(*c.alvo(4, 2), .62, 24.2, 25.2)
-    c.foco('numero', 'campo-casas-casas-2', 27.2, 28.45)
-    for i, em in enumerate((30.55, 31.05, 31.6, 32.1)):
-        c.conta(i + 1, 1, em)
-    c.corta((.62, *PALCO), (3.24, *PERTO), (8.06, *BLOCOS), (11.8, 340, 320, 480), (16.98, 370, 390, 480), (18.4, 'H'), (22.58, *PALCO), (23.86, *PERTO),
-            (25.28, 360, 320, 520), (28.5, *PERTO))
-    k.gesto('helena', 18.5, 'e-agora', 1.05)
-    k.gesto('helena', 19.9, 'cara-curiosa', 2.6, junto=True)
+    c.dedo([c.rodar(1.6, False)], 2.0, id='mao-roda', entra=.95)
+    # O programa mudou: o robô volta para a primeira casa. Na contagem ele espera na casa de cima, de onde vai andar.
+    c.anda([(1.9, 0, 1, .6), (12.1, 0, 2, .3), (26.45, 0, 1, .55), (27.15, 1, 1, .55), (32.5, 0, 1, .5), (47.2, 0, 2, .3), (49.3, 0, 1, .55),
+            *((em, i + 1, 1, .6) for i, em in enumerate((50.32, 51.1, 52.1, 53.04)))])
+    c.anel(*c.alvo(2, 2), .62, 5.4, 6.7)
+    c.marca(4, 1, 6.9, 9.6)
+    p = c.gaveta('mover', 10.7, 11.7, B_DOIS, DOIS, 'ordem')
+    c.parte('bloco-dois', B_DOIS, de=12.15, ate=46.9)
+    c.dedo(p, 12.3)
+    c.foco('ordem', UM, 16.75, 17.85)
+    c.foco('ordem', DOIS, 17.9, 20.05)
+    c.foco('numero', 'campo-casas-casas-2', 20.45, 21.5)
+    # Três segundos para pensar. Só então o robô mostra onde para.
+    c.dedo([c.rodar(26.2)], 26.7, id='mao-teste')
+    c.anel(*c.alvo(1, 1), .62, 28.6, 29.6)
+    c.anel(*c.alvo(4, 2), .62, 29.75, 31.8)
+    c.contagem((36.54, 37.45, 38.57, 39.52), None, 34.5, 40.8, 'mao-conta')
+    c.marca(4, 1, 41.8, 43.8)
+    c.dedo([*conta_e_escolhe(c, 45.0, 46.9), c.rodar(48.95)], 49.5, id='mao-numero', entra=44.05)
+    c.marca(4, 1, 54.5, 57.3)
+    c.corta((.82, *PALCO), (4.28, *PERTO), (9.68, *BLOCOS), (14.32, PROGRAMA, 315, 480), (20.18, PROGRAMA, 385, 480), (21.55, 'H'), (25.9, *PALCO), (27.8, *PERTO),
+            (43.95, 400, 415, 640), (48.3, *PALCO), (49.95, *PERTO))
+    k.gesto('helena', 21.65, 'e-agora', 1.05)
+    k.gesto('helena', 23.0, 'cara-curiosa', 2.6)
 
-    c = k.cena(32.94, 34.56).montar('passo-2')
+    c = k.cena(57.52, 59.1).montar('passo-2')
     c.parte('bloco-comecar', B_COMECAR)
     c.parte('bloco-cima', B_CIMA)
     c.anda([])
-    c.corta((32.94, 'H'))
-    k.gesto('helena', 33.1, 'apresentar', 1.25)
+    c.corta((57.52, 'H'))
+    k.gesto('helena', 57.7, 'apresentar', 1.2)
 
-    c = k.cena(34.56, 43.36).montar('passo-2')
+    # A vez da criança mostra cada toque até o fim, com a mesma contagem.
+    c = k.cena(59.1, None).montar('passo-2')
     c.parte('bloco-comecar', B_COMECAR)
     c.parte('bloco-cima', B_CIMA)
-    p = c.gaveta('mover', 35.3, 36.26, B_DOIS, DOIS, 'ordem')
-    c.parte('bloco-dois', B_DOIS, de=36.71)
-    # O dedo conta no ar, sem número escrito. A resposta fica com a criança.
-    conta = [(em, *c.alvo(i + 1, 1), False, .34) for i, em in enumerate((37.86, 38.31, 38.76, 39.21))]
-    c.marca(4, 1, 39.21, 40.21)
-    abre = 40.82
-    c.foco('numero', 'campo-casas-casas-2', 40.24, abre)
-    c.parte('menu-casas', 'menu-casas-2', de=abre, ate=42)
-    c.dedo([*p, *conta, (abre, *c.centro('campo-casas-casas-2')), c.rodar(42.56)], 42.86)
-    c.anda([(42.76, 0, 1)])
-    c.corta((34.56, *BLOCOS), (37.1, *PALCO), (40.12, 440, 420, 640), (42, *PALCO))
-    pergunta(k, 43.36, 45.46)
-    c = k.cena(45.46, None).montar('passo-2')
-    c.anda([])
-    c.dedo([c.verificar(46.28)], 46.56)
-    c.corta((45.46, *BAIXO))
-    k.r['situacoes'] = [dict(acao='trocar o número do Andar para passar o cachorro', ilustracao='bloco-dois-2')]
-    k.fechar(ID + '3')
+    p = c.gaveta('mover', 60.3, 61.4, B_DOIS, DOIS, 'ordem')
+    c.parte('bloco-dois', B_DOIS, de=61.85, ate=72.3)
+    c.dedo(p, 61.95)
+    c.contagem((64.4, 65.12, 66.17, 66.92), None, 63.05, 68.0, 'mao-conta')
+    c.dedo(conta_e_escolhe(c, 69.95, 72.3), 72.9, id='mao-numero', entra=69.0)
+    c.dedo([c.rodar(74.7)], 75.2, id='mao-roda')
+    c.anda([(73.0, 0, 2, .3), (74.98, 0, 1, .45), *caminho(75.5, .5, *((i, 1) for i in range(1, 5)))], inicio=(0, 1))
+    c.marca(4, 1, 77.95, 80.3)
+    c.dedo([c.verificar(81.5)], 81.9, id='mao-verifica')
+    c.corta((59.1, *BLOCOS), (62.98, *PERTO), (68.8, 400, 415, 640), (73.88, *PALCO), (75.4, *PERTO), (80.35, *BAIXO))
+    k.r['situacoes'] = [dict(acao='contar as casas em voz alta e escolher o mesmo número no bloco', ilustracao='bloco-dois-novo-2')]
+    k.fechar(ID + '3', ritmo=[(12.9, 13.2, -.1), (48.31, 48.79, .17), (53.1, 53.6, .23)])
 
 
 # ── Parte 4 ─────────────────────────────────────────────────────────────────────────────────
@@ -543,50 +599,57 @@ def chegada(c, azul, andar, seta, baixo, rosa, som):
 def parte4():
     k = ClipeRobo()
     k.oi(.64)
-    c = k.cena(.64, 21.82).montar('passo-3')
+    c = k.cena(.64, 29.8).montar('passo-3')
     tres_blocos(c)
-    p = chegada(c, 10.02, 10.72, 12.2, 13.24, 14.72, 15.7)
-    c.anel(*c.alvo(4, 1), .62, 2.7, 3.9)
-    c.marca(4, 2, 8.95, 9.7)
-    c.foco('ordem-som', SOM, 16.2, 17.5)
-    c.dedo(p[:2], 10.95, entra=9.25)
-    c.dedo(p[2:4], 13.5, id='mao-seta', entra=11.56)
-    c.dedo(p[4:], 15.95, id='mao-som')
-    c.dedo([c.rodar(18.0)], 18.25, id='mao-roda')
-    c.anda([*caminho(.85, .33, *VAI), (17.4, 0, 2, .2), (18.4, 0, 1, .4), *caminho(19.0, .22, *VAI[1:]), (19.98, 4, 2, .4)])
-    k.som(20.55, 'palma-do-jogo', .8)
-    c.corta((.64, *PALCO), (2.62, *PERTO), (3.94, 'H'), (8.71, *PERTO), (9.72, *BLOCOS), (11.3, 400, 610, 760), (14.0, 400, 370, 760), (16.2, 370, 460, 560), (17.62, *PALCO), (19.9, *PERTO))
-    k.gesto('helena', 4.1, 'e-agora', 1.4)
-    k.gesto('helena', 6.0, 'cara-curiosa', 2.5, junto=True)
+    p = chegada(c, 10.8, 11.6, 14.0, 15.6, 18.7, 20.0)
+    c.anel(*c.alvo(4, 1), .62, 3.1, 4.4)
+    c.marca(4, 2, 9.1, 9.95)
+    c.foco('ordem-som', SOM, 21.1, 22.5)
+    c.dedo(p[:2], 12.2)
+    c.dedo(p[2:5], 16.2, id='mao-seta')
+    c.dedo(p[5:], 20.6, id='mao-som')
+    c.dedo([c.rodar(23.25)], 23.8, id='mao-roda')
+    # Cada palavra tem o seu passo: subiu, passou, desceu e tocou.
+    c.anda([*caminho(.8, .4, *VAI), (21.4, 0, 2, .2), (24.12, 0, 1, .6), *caminho(24.95, .5, *VAI[1:]), (27.12, 4, 2, .6)])
+    k.som(28.15, 'palma-do-jogo', .8)
+    c.corta((.64, *PALCO), (2.95, *PERTO), (4.5, 'H'), (8.87, *PERTO), (9.98, *BLOCOS), (12.88, 422, 605, 760), (17.4, 422, 365, 760), (20.75, 370, 455, 560), (22.62, *PALCO), (24.0, *PERTO))
+    k.gesto('helena', 4.6, 'e-agora', 1.2)
+    k.gesto('helena', 6.0, 'cara-curiosa', 2.5)
 
-    c = k.cena(21.82, 23.4).montar('passo-3')
+    c = k.cena(29.8, 31.4).montar('passo-3')
     tres_blocos(c)
     c.anda([])
-    c.corta((21.82, 'H'))
-    k.gesto('helena', 21.95, 'apresentar', 1.2)
+    c.corta((29.8, 'H'))
+    k.gesto('helena', 29.95, 'apresentar', 1.2)
 
-    c = k.cena(23.4, None).montar('passo-3')
+    c = k.cena(31.4, None).montar('passo-3')
     tres_blocos(c)
-    p = chegada(c, 24.14, 25.24, 26.54, 27.26, 28.76, 29.74)
-    c.dedo(p[:2], 25.46)
-    c.dedo(p[2:4], 27.49, id='mao-seta')
-    c.dedo([*p[4:], c.rodar(30.96)], 31.19, id='mao-som')
-    c.dedo([c.verificar(33.7)], 33.99, id='mao-verifica')
-    c.anda([(31.09, 0, 1, .2), *caminho(31.31, .17, *VAI[1:]), (32, 4, 2, .2)])
-    k.som(32.24, 'palma-do-jogo', .8)
-    c.corta((23.4, *BLOCOS), (25.78, 400, 610, 760), (27.84, 400, 370, 760), (30.3, *PALCO), (31.74, *PERTO), (32.94, *BAIXO))
+    p = chegada(c, 32.6, 33.7, 36.5, 37.7, 40.1, 41.2)
+    c.dedo(p[:2], 34.3)
+    c.dedo(p[2:5], 38.3, id='mao-seta')
+    c.dedo(p[5:], 41.8, id='mao-som')
+    c.dedo([c.rodar(43.75)], 44.25, id='mao-roda')
+    c.dedo([c.verificar(50.2)], 50.65, id='mao-verifica')
+    c.anda([(44.0, 0, 1, .4), *caminho(44.42, .4, *VAI[1:]), (46.05, 4, 2, .4)])
+    k.som(46.5, 'palma-do-jogo', .8)
+    c.anel(*c.alvo(4, 2), .62, 47.0, 48.7)
+    c.corta((31.4, *BLOCOS), (35.4, 422, 605, 760), (39.0, 422, 365, 760), (42.85, *PALCO), (44.4, *PERTO), (48.88, *BAIXO))
     k.r['situacoes'] = [dict(acao='escolher a seta que faz o robô descer até o foguete', ilustracao='bloco-baixo-2')]
-    k.fechar(ID + '4')
+    k.fechar(ID + '4', ritmo=[(4.65, 5.8, .62)])
 
 
 # ── Parte 5 ─────────────────────────────────────────────────────────────────────────────────
-def programa(c, troca=None):
-    """O programa inteiro. `troca`: quando a última seta passa de baixo para cima."""
-    tres_blocos(c)
-    c.parte('bloco-baixo', B_BAIXO, ate=troca)
+def programa(c, sobe=None, tres=None):
+    """O programa inteiro. `sobe`: quando a última seta passa de baixo para cima; `tres`: quando o quatro vira três."""
+    c.parte('bloco-comecar', B_COMECAR)
+    c.parte('bloco-cima', B_CIMA)
+    c.parte('bloco-quatro', B_QUATRO, ate=tres)
+    c.parte('bloco-baixo', B_BAIXO, ate=sobe)
     c.parte('bloco-som', B_SOM)
-    if troca:
-        c.parte('bloco-sobe', B_SOBE, de=troca)
+    if sobe:
+        c.parte('bloco-sobe', B_SOBE, de=sobe)
+    if tres:
+        c.parte('bloco-perto', B_PERTO, de=tres)
 
 
 def leva(c, pega, solta, de, para, dur):
@@ -599,66 +662,85 @@ def leva(c, pega, solta, de, para, dur):
 
 
 def parte5():
-    k = ClipeRobo(dict(id=DEDE, x=560, y=150, escala=1.12, de=44.51), dict(id=DEBINHA, x=1370, y=216, escala=1.08, de=44.51))
-    k.oi(.62)
-    c = k.cena(.62, 27.34).montar('do-seu-jeito', None)
-    programa(c, 21.1)
-    comeco, novo = c.centro('botao-comeco', .5, .55), (4, 0)
-    c.anel(*c.centro('botao-comeco', .5, .5), .66, 4.8, 6.1)
-    # As idas do robô: a chegada, a volta ao começo, o teste que para no lugar antigo e o teste que chega.
-    c.anda([(.9, 4, 1, .3), (1.35, 4, 2, .36), (5.96, 0, 2, .3),
-            (15.5, 0, 1, .16), *caminho(15.68, .16, *VAI[1:]), (16.34, 4, 2, .2),
-            (20.0, 0, 2, .2), (21.58, 0, 1, .1), *caminho(21.68, .1, *VAI[1:]), (22.09, 4, 0, .15)], inicio=(3, 1))
-    c.dedo([(5.9, *comeco), *leva(c, 7.45, 8.62, (4, 2), novo, .8)], 8.95, entra=5.0)
-    c.dedo([c.rodar(15.44, False) + (True, .28)], 15.6, id='mao-teste', entra=15.09)
-    c.anel(*c.alvo(4, 2), .62, 18.75, 20.0)
-    c.dedo([*c.menu(20.54, 21.1, 'campo-seta-setas-baixo-3', 'menu-setas-baixo-3', 'item-setas-baixo-3-2-cima'), c.rodar(21.5, False) + (True, .34)], 21.65, id='mao-troca', entra=19.98)
-    k.som(22.35, 'palma-do-jogo', .7)
-    # O desafio extra só mostra onde o Pular mora.
-    c.foco('gaveta', 'escolhida-mover', 23.6, 24.42)
-    c.parte('gaveta-extra', 'gaveta-mover', de=24.42)
-    c.foco('pular', (118, 272), 25.0)
-    c.dedo([(24.42, *c.centro('escolhida-mover'))], 24.7, id='mao-extra', entra=23.7)
-    c.corta((.62, *PERTO), (2.96, *PALCO), (7.0, *PERTO), (9.26, 400, 400, 700), (11.06, 'H'), (15.09, *PALCO), (16.86, 'H'), (18.44, *PERTO), (19.98, 400, 610, 760),
-            (21.24, *PALCO), (23.0, 390, 330, 700))
-    k.gesto('helena', 11.15, 'e-agora', .9)
-    k.gesto('helena', 12.4, 'cara-curiosa', 2.5, junto=True)
-    k.gesto('helena', 17.0, 'bracos-abertos', 1.3)
+    k = ClipeRobo(dict(id=DEDE, x=560, y=150, escala=1.12, de=91.3), dict(id=DEBINHA, x=1370, y=216, escala=1.08, de=91.3))
+    k.oi(.74)
+    c = k.cena(.74, 62.44).montar('do-seu-jeito', None)
+    programa(c, tres=42.2)
+    botao = c.centro('botao-comeco', .5, .55)
+    azul = lambda de, ate: c.anel(*c.centro('botao-comeco', .5, .5), .66, de, ate)
+    # As idas do robô: a chegada, a volta ao começo, o teste que passa do foguete, a contagem, o três e o pulo.
+    c.anda([(.9, 4, 1, .4), (1.45, 4, 2, .5), (8.55, 0, 2, .5),
+            (21.95, 0, 1, .45), *caminho(22.45, .5, *VAI[1:]), (24.5, 4, 2, .5),
+            (28.5, 0, 2, .5), (31.2, 0, 1, .5), (42.5, 0, 2, .3),
+            (44.6, 0, 1, .45), *caminho(45.08, .45, (1, 1), (2, 1), (3, 1)), (46.45, 3, 2, .45),
+            (54.6, 0, 2, .3), (56.25, 0, 1, .45), *caminho(56.73, .45, (1, 1), (2, 1), (3, 1)), (58.1, 3, 2, .45), (59.2, 3, 1.5, .32), (59.55, 3, 2, .3)], inicio=(3, 1))
+    c.anel(*c.alvo(4, 2), .62, 4.7, 6.8)
+    azul(7.4, 8.4)
+    c.dedo([(8.4, *botao)], 9.1)
+    c.dedo(leva(c, 11.9, 13.7, (4, 2), (3, 2), 1.3), 14.3, id='mao-leva')
+    c.marca(3, 2, 13.75, 15.3)
+    # Três segundos para pensar. Só então o robô faz o caminho antigo.
+    c.dedo([c.rodar(21.65)], 22.2, id='mao-teste')
+    c.anel(*c.alvo(4, 2), .62, 25.2, 26.2)
+    c.anel(*c.alvo(3, 2), .62, 26.2, 27.4)
+    azul(27.5, 28.35)
+    c.dedo([(28.35, *botao)], 28.95, id='mao-volta')
+    c.contagem((32.72, 33.54, 34.6), 48.95, 30.95, 35.7, 'mao-conta')
+    c.marca(3, 1, 36.9, 39.05)
+    c.dedo([*c.menu(40.3, 42.2, 'campo-casas-casas-quatro-2', 'menu-casas-quatro-2', 'item-casas-quatro-2-2'), c.rodar(44.3)], 44.9, id='mao-troca')
+    c.foco('ordem-tres', DOIS, 42.45, 43.6)
+    k.som(46.95, 'palma-do-jogo', .5)
+    c.anel(*c.alvo(3, 2), .62, 47.2, 48.8)
+    p = c.gaveta('mover', 52.2, 53.45, B_PULAR, PULAR, 'pular', pega=PEGA_PULAR)
+    c.parte('bloco-pular', B_PULAR, dy=PULAR[1] - M[CURSO + B_PULAR][1], de=53.9)
+    c.foco('pular', PULAR, 54.2, 55.2)
+    c.dedo(p, 54.05, id='mao-extra')
+    c.dedo([c.rodar(55.95)], 56.5, id='mao-pula')
+    k.som(58.6, 'palma-do-jogo', .5)
+    c.anel(*c.alvo(3, 2), .62, 60.3, 62.3)
+    c.corta((.74, *PERTO), (6.95, *PALCO), (10.5, *PERTO), (15.4, 422, 395, 700), (17.15, 'H'), (21.3, *PALCO), (22.45, *PERTO), (27.4, *PALCO), (29.5, 'H'), (30.9, *PERTO),
+            (39.18, 400, 415, 640), (43.82, *PALCO), (45.05, *PERTO), (48.95, 412, 325, 700), (53.47, 422, 500, 760), (55.32, *PALCO), (56.7, *PERTO))
+    k.gesto('helena', 17.3, 'e-agora', .75)
+    k.gesto('helena', 18.4, 'cara-curiosa', 2.6)
+    k.gesto('helena', 29.65, 'bracos-abertos', 1.1)
 
-    c = k.cena(27.34, 29.03).montar('do-seu-jeito')
+    c = k.cena(62.44, 64.08).montar('do-seu-jeito')
     programa(c)
-    c.anda([])
-    c.corta((27.34, 'H'))
-    k.gesto('helena', 27.5, 'apresentar', 1.2)
+    c.anda([], inicio=(4, 2))
+    c.corta((62.44, 'H'))
+    k.gesto('helena', 62.6, 'apresentar', 1.2)
 
-    # O foguete da criança pode ir para qualquer casa: aqui ele vai para uma diferente da explicação.
-    c = k.cena(29.03, 45.93).montar('do-seu-jeito', None)
-    programa(c)
-    c.anel(*c.centro('botao-comeco', .5, .5), .66, 29.21, 31.31)
-    c.anda([(30.05, 0, 2, .3), (35.03, 0, 1, .24), *caminho(35.29, .24, *VAI[1:]), (36.27, 4, 2, .24), (38.61, 0, 2, .1), (38.83, 0, 1, .22), *caminho(39.07, .22, (0, 0), (1, 0), (2, 0), (3, 0))], inicio=(4, 2))
-    leve = leva(c, 32.31, 33.61, (4, 2), (3, 0), .9)
-    c.dedo([(29.97, *comeco)], 30.26)
-    c.dedo([*leve, c.rodar(34.89)], 35.16, id='mao-leva')
-    for i, (arte, onde) in enumerate((('ordem', UM), ('ordem-larga', DOIS), ('ordem', TRES))):
-        c.foco(arte, onde, 36.86 + i * .57, 37.43 + i * .57)
-    k.som(40.03, 'palma-do-jogo', .5)
-    abre, confirma = 42.93, 45.21
-    c.foco('enviar', 'botao-enviar', 41.51, abre)
+    # O foguete da criança pode ir para qualquer casa: aqui ele sobe, e quem muda é a última seta.
+    c = k.cena(64.08, 93.08).montar('do-seu-jeito', None)
+    programa(c, sobe=80.6)
+    c.anel(*c.centro('botao-comeco', .5, .5), .66, 64.5, 66.0)
+    c.anda([(66.15, 0, 2, .5), (73.2, 0, 1, .4), *caminho(73.62, .4, *VAI[1:]), (75.25, 4, 2, .4), (80.95, 0, 2, .2), (82.45, 0, 1, .4), *caminho(82.87, .4, *VAI[1:]), (84.5, 4, 0, .4)], inicio=(4, 2))
+    c.dedo([(66.0, *botao)], 66.7)
+    c.dedo(leva(c, 69.0, 70.9, (4, 2), (4, 0), 1.3), 71.5, id='mao-leva')
+    c.dedo([c.rodar(72.95)], 73.5, id='mao-testa')
+    c.anel(*c.alvo(4, 0), .62, 76.0, 77.1)
+    c.foco('seta', 'campo-seta-setas-baixo-3', 77.65, 78.25)
+    c.foco('numero', 'campo-casas-setas-baixo-3', 78.3, 78.9)
+    c.dedo(c.menu(79.2, 80.6, 'campo-seta-setas-baixo-3', 'menu-setas-baixo-3', 'item-setas-baixo-3-2-cima'), 81.0, id='mao-muda')
+    c.dedo([c.rodar(82.2)], 82.75, id='mao-roda')
+    k.som(84.95, 'palma-do-jogo', .5)
+    abre, confirma = 88.8, 92.0
+    c.foco('enviar', 'botao-enviar', 87.0, abre)
     c.peca('escuro', 'robo-escurecer', *c.p(0, 0), c.e, abre, seca=True)
     c.parte('envio', 'envio', de=abre)
-    c.foco('confirmar', 'botao-confirmar', 44.31, id='janela-foco')
-    c.dedo([(42.81, *c.centro('botao-enviar', .6, .7)), (confirma, *c.centro('botao-confirmar', .6, .7))], 45.41, id='mao-envia')
-    c.corta((29.03, *PALCO), (31.51, *PERTO), (34.21, *PALCO), (36.81, 370, 340, 620), (38.57, *PERTO), (41.51, 1130, 90, 560), (43.51, 683, 530, 800))
+    c.foco('confirmar', 'botao-confirmar', 90.4, id='janela-foco')
+    c.dedo([(88.6, *c.centro('botao-enviar', .6, .7)), (confirma, *c.centro('botao-confirmar', .6, .7), True, .8)], 92.45, id='mao-envia')
+    c.corta((64.08, *PALCO), (67.6, *PERTO), (71.9, *PALCO), (73.55, *PERTO), (77.15, 422, 605, 760), (81.4, *PALCO), (82.8, *PERTO), (86.6, 1130, 90, 560), (89.4, 683, 482, 900))
 
     # A janela fecha e a turma comemora de frente.
-    c = k.cena(45.93, None, elenco=('helena', DEDE, DEBINHA))
+    c = k.cena(93.08, None, elenco=('helena', DEDE, DEBINHA))
     c.plano('conjunto', 'helena', atores=[('helena', 960, 78, 1.16)])
-    for quem, em in (('helena', 46.31), (DEDE, 46.56), (DEBINHA, 46.76)):
+    for quem, em in (('helena', 93.4), (DEDE, 93.62), (DEBINHA, 93.8)):
         k.gesto(quem, em, 'comemorar', 1.5)
-        k.gesto(quem, em, 'cara-feliz', 2.2)
-    k.som(46.51, 'motivo-tres-notas', .35)
-    k.r['situacoes'] = [dict(acao='mudar uma ordem e testar de novo', ilustracao='bloco-sobe-2')]
-    k.fechar(ID + '5')
+        k.gesto(quem, em, 'cara-feliz', 1.9)
+    k.som(93.6, 'motivo-tres-notas', .35)
+    k.r['situacoes'] = [dict(acao='mudar uma ordem e testar de novo', ilustracao='bloco-sobe-4')]
+    k.fechar(ID + '5', ritmo=[(43.86, 44.34, .22), (47.1, 47.7, .26)])
 
 
 def gerar():

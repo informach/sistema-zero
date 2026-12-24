@@ -36,13 +36,14 @@ def sha256(dados):
     return hashlib.sha256(dados).hexdigest()
 
 
+FRASE_KERNEL_ALTERADO = ('O arquivo do kernel (o motor da partida) foi alterado: ele não é o que '
+                         'veio com este jogo. Baixe o projeto de novo pelo Estúdio.')
+
+
 def conferir_kernel(dados, hash_esperado):
     """Recusa qualquer arquivo diferente do kernel que o Estúdio exportou."""
     if type(dados) is not bytes or sha256(dados) != hash_esperado:
-        raise ErroDoKernel(
-            'PROTOCOL_MISMATCH',
-            'O arquivo do kernel não é o que veio com este jogo. Baixe o projeto de novo pelo Estúdio.',
-        )
+        raise ErroDoKernel('PROTOCOL_MISMATCH', FRASE_KERNEL_ALTERADO)
 
 
 def _codificar(valor):

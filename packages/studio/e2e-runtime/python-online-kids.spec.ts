@@ -197,7 +197,7 @@ async function childJoins(browser: Browser, host: Person, code: string) {
   await page.getByRole('link', { name: 'Entrar com a minha conta' }).click()
   await page.getByRole('link', { name: /Eu sou criador\(a\)/ }).click()
   await page.getByLabel('Código de acesso').fill(child.code)
-  const enter = page.getByRole('button', { name: 'Entrar para criar' })
+  const enter = page.getByRole('button', { name: 'Entrar', exact: true })
   await expect(enter).toBeEnabled({ timeout: 30_000 })
   await enter.click()
   await page.waitForURL(`${child.origin}/sala`, { timeout: 30_000 })

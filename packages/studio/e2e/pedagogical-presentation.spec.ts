@@ -6,7 +6,7 @@ test.use({ viewport: { width: 1280, height: 900 } })
 // A galeria do playground também segue a faixa. Conferir o nome acessível em cada uma.
 const startByBand = {
   faisca: 'Criar um jogo',
-  explorador: 'Novo jogo',
+  explorador: 'Começar: Começar do zero',
   construtor: 'Novo projeto',
   inventor: 'Novo projeto',
   arquiteto: '+ Novo projeto',
@@ -23,15 +23,20 @@ for (const band of AGE_BANDS) {
     const criaNoPalco = band === 'faisca' || band === 'explorador'
     if (criaNoPalco) {
       // Nas duas faixas, a criança escolhe o palco e o Estúdio dá o nome inicial.
-      await page
-        .getByRole('dialog', { name: 'Onde vai ser o seu jogo?' })
-        .getByRole('button', { name: /^No palco\b/ })
-        .click()
+      // Na Faísca a pergunta é uma janela; no Explorador, uma página da galeria, com o nome depois.
+      const onde =
+        band === 'faisca'
+          ? page.getByRole('dialog', { name: 'Onde vai ser o seu jogo?' })
+          : page.locator('body')
+      await onde.getByRole('button', { name: /^No palco/ }).click()
+      if (band === 'explorador') await page.getByRole('button', { name: 'Criar e abrir' }).click()
     } else {
       await page.getByRole('dialog').getByRole('textbox').fill('minha-ideia')
       await page.getByRole('button', { name: 'Criar e abrir', exact: true }).click()
     }
     await page.locator('.blocklySvg').first().waitFor()
+    // O "Começar" tracejado só aparece com o editor pronto para receber blocos.
+    if (criaNoPalco) await page.locator('.sz-cv-fantasma').waitFor()
     if (!criaNoPalco)
       await expect(
         page.locator('.blocklyToolboxCategory').filter({ hasText: 'Programação' }),

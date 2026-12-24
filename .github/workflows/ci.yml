@@ -328,6 +328,7 @@ jobs:
           bun run check:world-3d-examples
           bun run check:game-2d-recipes
           bun run check:game-2d-advanced-recipes
+          bun run check:multiplayer-examples
 
       - name: Verificar fontes, regras e exports dos kits de jogos
         working-directory: packages/studio
@@ -1174,6 +1175,20 @@ jobs:
         env:
           STUDIO_MULTIPLAYER_PYTHON: python
         run: bun --no-env-file packages/multiplayer-python/scripts/testar-nativo.ts --python python
+      # MP-53: os dois artefatos do lançamento (SDK do navegador e pacote local) montados do mesmo
+      # lock, com SHA256SUMS, dependências e licenças, varridos atrás de segredo e iguais, byte a
+      # byte, ao SHA-256 do manifesto versionado, nos três sistemas.
+      - name: Artefatos do lançamento do Multiplayer iguais ao manifesto
+        run: bun --no-env-file scripts/multiplayer/release-artifacts.ts --python python --saida .cache/multiplayer-sdk-release
+      - name: Guardar os artefatos do lançamento
+        if: always() && matrix.os == 'ubuntu-24.04'
+        uses: actions/upload-artifact@v4
+        with:
+          name: multiplayer-sdk-release-${{ github.sha }}
+          path: .cache/multiplayer-sdk-release
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 14
       - name: Cinco motores e três modos com as wheels reais
         env:
           STUDIO_MULTIPLAYER_PYTHON: python

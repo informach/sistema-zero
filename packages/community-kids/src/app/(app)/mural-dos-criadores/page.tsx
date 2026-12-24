@@ -1,5 +1,7 @@
 import { muralExigePedido } from '@sistemazero/core/mural/pedidos'
+import { pilotoMural } from '@sistemazero/core/mural/triagem'
 import { saoPauloDayKey } from '@sistemazero/core/time'
+import { creationSourceFromServer } from '@sistemazero/member-shell/lib/canonical-creations-cloud'
 import { MuralFechado } from '@/components/kids/explorador/convivio-fechado'
 import { abrirDoEndereco } from '@/components/kids/explorador/convivio-tipos'
 import { KidsLockedMural } from '@/components/kids/kids-locked-mural'
@@ -7,7 +9,7 @@ import { KidsSpaceViewClient } from '@/components/kids/kids-space-view-client'
 import { MuralMostrarFaixas } from '@/components/kids/mural-mostrar-faixas'
 import { bandTheme, bandVisual, jeitoDeProjeto } from '@/lib/band-visual'
 import { convivioDoMural } from '@/server/convivio'
-import { getChallengeReadonly } from '@/server/members'
+import { checkCreativeToolsAccessReadonly, getChallengeReadonly } from '@/server/members'
 import { criacoesParaMostrar, pedidosDoMural } from '@/server/mural-pedidos'
 import { getKidsPlatformContext } from '@/server/platform-context'
 import { loadRemixTier } from '@/server/remix-tier'
@@ -53,12 +55,16 @@ export default async function MuralPage({
       : null
   // Nas outras faixas o pedido vale pela idade: menos de 13 anos, ou sem a data de nascimento.
   const profile = mine?.status === 200 ? mine.body?.profile : null
-  const [criacoes, pedidos] =
+  const [criacoes, pedidos, ferramentas] =
     !convivio &&
     session?.kids?.kind === 'student' &&
     !session.act &&
     muralExigePedido(profile?.id === session.id ? profile.birthDate : null, saoPauloDayKey())
-      ? await Promise.all([criacoesParaMostrar(), pedidosDoMural()])
+      ? await Promise.all([
+          criacoesParaMostrar(),
+          pedidosDoMural(),
+          pilotoMural(process.env) ? checkCreativeToolsAccessReadonly().catch(() => null) : null,
+        ])
       : [null, null]
   const challenge =
     challengeRes?.status === 200 && challengeRes.body
@@ -85,7 +91,14 @@ export default async function MuralPage({
       faixa={faixa}
       convivio={convivio}
       mostrarNoMural={
-        criacoes ? <MuralMostrarFaixas criacoes={criacoes} pedidosIniciais={pedidos} /> : null
+        criacoes ? (
+          <MuralMostrarFaixas
+            viewerId={session?.id}
+            fonte={creationSourceFromServer(ferramentas?.body?.creationSource)}
+            criacoes={criacoes}
+            pedidosIniciais={pedidos}
+          />
+        ) : null
       }
     />
   )

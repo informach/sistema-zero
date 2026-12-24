@@ -224,7 +224,7 @@
         "projectExamples": {
           "version": 1,
           "examples": {
-            "ceb00006-0000-4000-8000-000000000013": {
+            "ceb10006-0000-4000-8000-000000000013": {
               "formatVersion": 2,
               "projectTools": [
                 "sz_cv_enviar_sinal",
@@ -384,7 +384,7 @@
                 }
               ]
             },
-            "ceb00006-0000-4000-8000-000000000014": {
+            "ceb10006-0000-4000-8000-000000000014": {
               "formatVersion": 2,
               "projectTools": [
                 "sz_cv_enviar_sinal",
@@ -575,7 +575,7 @@
                 }
               ]
             },
-            "ceb00006-0000-4000-8000-000000000015": {
+            "ceb10006-0000-4000-8000-000000000015": {
               "formatVersion": 2,
               "projectTools": [
                 "sz_cv_enviar_sinal",
@@ -795,7 +795,7 @@
                 }
               ]
             },
-            "ceb00006-0000-4000-8000-000000000016": {
+            "ceb10006-0000-4000-8000-000000000016": {
               "formatVersion": 2,
               "projectTools": [
                 "sz_cv_cara",
@@ -1061,16 +1061,16 @@
           },
           "sections": {
             "passo-3": {
-              "entryExampleId": "ceb00006-0000-4000-8000-000000000013",
-              "solutionExampleId": "ceb00006-0000-4000-8000-000000000014"
+              "entryExampleId": "ceb10006-0000-4000-8000-000000000013",
+              "solutionExampleId": "ceb10006-0000-4000-8000-000000000014"
             },
             "passo-4": {
-              "entryExampleId": "ceb00006-0000-4000-8000-000000000014",
-              "solutionExampleId": "ceb00006-0000-4000-8000-000000000015"
+              "entryExampleId": "ceb10006-0000-4000-8000-000000000014",
+              "solutionExampleId": "ceb10006-0000-4000-8000-000000000015"
             },
             "do-seu-jeito": {
-              "entryExampleId": "ceb00006-0000-4000-8000-000000000015",
-              "solutionExampleId": "ceb00006-0000-4000-8000-000000000016"
+              "entryExampleId": "ceb10006-0000-4000-8000-000000000015",
+              "solutionExampleId": "ceb10006-0000-4000-8000-000000000016"
             }
           }
         }
