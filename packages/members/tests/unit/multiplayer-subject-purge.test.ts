@@ -233,7 +233,11 @@ describe('pedido HTTP ao Multiplayer', () => {
       calls++
       return new Response('{}', { status: 503 })
     }) as unknown as typeof fetch
-    const command = { accountId: randomUUID(), profileIds: [], source: 'account_purge' } as const
+    const command: SubjectPurgeCommand = {
+      accountId: randomUUID(),
+      profileIds: [],
+      source: 'account_purge',
+    }
     await createMultiplayerSubjectPurgeHttpGateway({
       url: undefined,
       token: 't'.repeat(40),

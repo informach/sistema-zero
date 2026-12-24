@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import {
   SUBJECT_PURGE_PATH,
   SUBJECT_PURGE_TOKEN_HEADER,
+  type SubjectPurgeCommand,
   SubjectPurgeCommandSchema,
   SubjectPurgeUnavailable,
   sendSubjectPurge,
@@ -78,7 +79,11 @@ describe('exclusão no Multiplayer (MP-55)', () => {
   })
 
   test('URL sem token, resposta diferente de 200, recibo fora do formato e rede caída sobem', async () => {
-    const command = { accountId: ACCOUNT, profileIds: [CHILD], source: 'account_purge' } as const
+    const command: SubjectPurgeCommand = {
+      accountId: ACCOUNT,
+      profileIds: [CHILD],
+      source: 'account_purge',
+    }
     expect(
       (await failure(
         sendSubjectPurge({ url: 'http://mp.test', token: undefined }, command),
