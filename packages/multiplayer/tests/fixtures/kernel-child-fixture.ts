@@ -10,15 +10,36 @@ import {
 } from '../../src/infrastructure/simulation/ipc-protocol'
 import { KERNEL_SETUP_OPERATIONS } from '../../src/infrastructure/simulation/watchdog'
 
+/** O quadro traz alguma ação (o quadro chega sem tipo pelo protocolo; aqui só a forma importa). */
+function hasCommand(frame: unknown): boolean {
+  return (
+    typeof frame === 'object' &&
+    frame !== null &&
+    'commands' in frame &&
+    Array.isArray(frame.commands) &&
+    frame.commands.length > 0
+  )
+}
+
 /**
  * Processo de kernel DE TESTE para os prazos do pool: abre a sala com o kernel real e, no passo,
  * ou trava (laço sem fim, como um WASM preso) ou responde com um trabalho medido inventado:
  * `slow` diz 150 ms em todo passo; `pause` diz 400 ms só no primeiro passo (a pausa isolada do
- * WebKit em 09/12) e 2 ms nos outros; `ceiling` diz 1 500 ms no primeiro passo.
- * Só o teste do pool o usa; a produção roda `kernel-process.ts`.
+ * WebKit em 09/12) e 2 ms nos outros; `ceiling` diz 1 500 ms no primeiro passo;
+ * `hang-on-command` trava só no passo que traz uma ação (MP-18: a sala que mandou a ação derruba o
+ * processo e a vizinha, que só anda, retoma num processo novo; este processo também restaura).
+ * Só os testes do pool e da sala o usam; a produção roda `kernel-process.ts`.
  */
 export async function runFixtureChild(
-  mode: 'hang' | 'slow' | 'pause' | 'ceiling' | 'garbage' | 'slow-checkpoint' | 'checkpoint-wait',
+  mode:
+    | 'hang'
+    | 'hang-on-command'
+    | 'slow'
+    | 'pause'
+    | 'ceiling'
+    | 'garbage'
+    | 'slow-checkpoint'
+    | 'checkpoint-wait',
 ) {
   let steps = 0
   const [kernelPath, kernelHash] = process.argv.slice(2)
@@ -31,7 +52,7 @@ export async function runFixtureChild(
     for (const raw of reader.push(chunk)) {
       const request = KernelRequestSchema.parse(raw)
       const base = { v: 1, seq: request.seq, room: request.room, generation: request.generation }
-      if (request.op === 'open') {
+      if (request.op === 'open' || request.op === 'restore') {
         const sim = await createSimulation({
           rules: request.payload.rules,
           kernelHash: kernelHash as string,
@@ -41,6 +62,9 @@ export async function runFixtureChild(
           players: request.payload.players as PlayerSlot[],
           hostSlot: request.payload.hostSlot as PlayerSlot,
         })
+        // A retomada da rodada (MP-18) restaura o checkpoint de verdade, como o processo real.
+        if (request.op === 'restore')
+          sim.restore(new Uint8Array(Buffer.from(request.payload.checkpoint, 'base64')))
         sims.set(request.room, sim)
         writer.write(
           encodeFrame(
@@ -54,7 +78,9 @@ export async function runFixtureChild(
           ),
         )
       } else if (request.op === 'step') {
-        if (mode === 'hang') while (true) {}
+        // `hang-on-command`: só a rodada que recebe uma ação trava (a vizinha segue no processo).
+        if (mode === 'hang' || (mode === 'hang-on-command' && hasCommand(request.payload.frame)))
+          while (true) {}
         if (mode === 'garbage') {
           writer.write(
             encodeFrame({ ...base, seq: request.seq + 7, ok: true }, MAX_REPLY_FRAME_BYTES),
@@ -67,7 +93,10 @@ export async function runFixtureChild(
         const stepMs =
           mode === 'slow'
             ? 150
-            : steps > 1 || mode === 'slow-checkpoint' || mode === 'checkpoint-wait'
+            : steps > 1 ||
+                mode === 'slow-checkpoint' ||
+                mode === 'checkpoint-wait' ||
+                mode === 'hang-on-command'
               ? 2
               : mode === 'pause'
                 ? 400
