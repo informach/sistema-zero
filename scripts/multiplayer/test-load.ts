@@ -39,7 +39,7 @@ const argument = (name: string, fallback?: string) => {
 const mode = argument('mode', 'carga') as 'carga' | 'soak' | 'caos' | 'diario' | 'rollback'
 const outDir = resolve(argument('out', '.cache/multiplayer-carga')!)
 const duration = Number(argument('duration', '180'))
-const levels = (argument('rooms', '10,30,100') ?? '').split(',').map(Number)
+const levels = (argument('rooms', '4,8,10,20,30,100') ?? '').split(',').map(Number)
 const workers = Number(argument('workers', '3'))
 await mkdir(outDir, { recursive: true })
 
