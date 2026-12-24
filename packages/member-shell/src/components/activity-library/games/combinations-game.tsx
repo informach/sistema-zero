@@ -4,6 +4,8 @@ import type { FAISCA_COMBO_ITEMS } from '@sistemazero/core/activity-games'
 import { Camera } from 'lucide-react'
 import { useState } from 'react'
 import { cn } from '../../../lib/cn'
+import { ZAPPY_SRC } from '../../lesson-ui/mascot'
+import { Rostinho } from './faisca-arte'
 import { type FaiscaGameProps, GameButton } from './faisca-game-kit'
 
 // ── Todas as roupas do Zappy (combinações) ───────────────────────────────────────────────
@@ -32,29 +34,37 @@ function Hat({ item }: Readonly<{ item: ComboItem }>) {
   if (item === 'cartola')
     return (
       <g>
-        <rect x="26" y="2" width="28" height="22" rx="3" fill="#1e293b" />
-        <rect x="26" y="17" width="28" height="4" fill="#ef4444" />
-        <rect x="18" y="22" width="44" height="6" rx="3" fill="#0f172a" />
+        <path d="M27 5 q13 -4 26 0 l-2 20 h-22 z" fill="#2b3550" />
+        <path d="M44 3 q5 .4 9 2 l-2 20 h-7 z" fill="#1b2338" />
+        <path d="M28.2 17 h23.6 l-.5 5 h-22.6 z" fill="#f0445c" />
+        <rect x="17" y="23" width="46" height="6.4" rx="3.2" fill="#1b2338" />
       </g>
     )
   return (
     <g>
-      <path d="M22 26 q0 -18 18 -18 q18 0 18 18 z" fill={COMBO_STYLE.bone.color} />
-      <path d="M50 24 h20 q2 0 2 3 q0 3 -3 3 h-19 z" fill="#b91c1c" />
-      <circle cx="40" cy="8" r="2.5" fill="#b91c1c" />
+      <path d="M21 27 q0 -19 19 -19 q19 0 19 19 z" fill="#f0445c" />
+      <path d="M46 8.8 q13 3.4 13 18.2 h-10 q2 -10 -3 -18.2 z" fill="#c92b45" />
+      <path d="M33 9 q-6 8 -5 18" stroke="#ffb3bf" strokeWidth="1.8" fill="none" />
+      <path d="M50 24 h20 q3.4 .6 3.4 3.4 q0 3 -4 3 h-22 z" fill="#a91f38" />
+      <circle cx="40" cy="8" r="3" fill="#a91f38" />
     </g>
   )
 }
 
 function Shirt({ color }: Readonly<{ color: string }>) {
   return (
-    <path
-      d="M24 62 l-14 8 l6 14 l8 -4 v34 h32 v-34 l8 4 l6 -14 l-14 -8 q-8 6 -16 0 z"
-      fill={color}
-      stroke="#0f172a"
-      strokeOpacity="0.15"
-      strokeWidth="2"
-    />
+    <g>
+      <path
+        d="M27 61 l-17 9 l7 15 l8 -4 v31 q0 3 3 3 h24 q3 0 3 -3 v-31 l8 4 l7 -15 l-17 -9 q-13 9 -26 0 z"
+        fill={color}
+      />
+      <path
+        d="M50 63 l3 -2 l17 9 l-7 15 l-8 -4 v31 q0 3 -3 3 h-8 q8 -24 6 -52 z"
+        fill="#000"
+        opacity="0.13"
+      />
+      <path d="M27 61 q13 9 26 0 l2 1.4 q-14 11 -30 0 z" fill="#fff" opacity="0.75" />
+    </g>
   )
 }
 
@@ -76,10 +86,34 @@ export function ComboFigure({
   if (theme === 'sorvete')
     return (
       <svg viewBox="0 0 80 120" className={cn('h-32 w-24', className)} aria-hidden="true">
-        <path d="M18 56 L40 116 L62 56 Z" fill="#f59e0b" />
-        <path d="M24 66 L56 66 M28 78 L52 78 M32 90 L48 90" stroke="#b45309" strokeWidth="2" />
+        <path d="M19 56 h42 l-18.6 58 q-2.4 4 -4.8 0 z" fill="#f2b45c" />
+        <path d="M48 56 h13 l-18.6 58 q-1 2 -2.4 2 q8 -30 8 -60 z" fill="#d98f34" />
+        <path
+          d="M23 68 l30 14 M29 86 l18 9 M57 68 l-30 14 M51 86 l-18 9"
+          stroke="#b9722a"
+          strokeWidth="1.8"
+        />
         {row ? (
-          <circle cx="40" cy="42" r="24" fill={COMBO_STYLE[row].color} />
+          <g>
+            <path
+              d="M14 46 a26 26 0 0 1 52 0 q1 9 -6 9 q-4 0 -6 -3 q-3 7 -8 7 t-7 -5 q-4 6 -9 5 t-6 -7 q-10 4 -10 -6 z"
+              fill={COMBO_STYLE[row].color}
+            />
+            <path
+              d="M50 22 a26 26 0 0 1 16 24 q1 9 -6 9 q-4 0 -6 -3 q4 -14 -4 -30 z"
+              fill="#000"
+              opacity="0.12"
+            />
+            <path
+              d="M22 38 q3 -9 11 -12"
+              stroke="#fff"
+              strokeWidth="3.4"
+              strokeLinecap="round"
+              fill="none"
+              opacity="0.7"
+            />
+            <Rostinho x={40} y={44} abre={7} raio={2.8} sorriso={4.4} />
+          </g>
         ) : (
           <circle
             cx="40"
@@ -93,7 +127,7 @@ export function ComboFigure({
         )}
         {row && column === 'calda' ? (
           <path
-            d="M17 36 q23 -16 46 0 v6 q-4 6 -6 0 q-4 8 -8 0 q-4 10 -9 0 q-4 8 -8 0 q-5 6 -8 0 z"
+            d="M16 36 q6 -17 24 -17 t24 17 q-4 6 -8 0 q-4 7 -8 0 q-4 8 -9 0 q-4 7 -8 0 q-5 6 -15 0 z"
             fill={COMBO_STYLE.calda.color}
           />
         ) : null}
@@ -102,45 +136,44 @@ export function ComboFigure({
               <rect
                 key={color}
                 x={24 + (index % 3) * 12}
-                y={28 + Math.floor(index / 3) * 12 + (index % 2) * 3}
+                y={23 + Math.floor(index / 3) * 7 + (index % 2) * 3}
                 width="7"
                 height="3"
                 rx="1.5"
                 fill={color}
-                transform={`rotate(${index * 37} ${27 + (index % 3) * 12} ${30 + Math.floor(index / 3) * 12})`}
+                transform={`rotate(${index * 37} ${27 + (index % 3) * 12} ${25 + Math.floor(index / 3) * 7})`}
               />
             ))
           : null}
       </svg>
     )
   return (
-    <svg viewBox="0 0 80 120" className={cn('h-32 w-24', className)} aria-hidden="true">
-      {column ? (
-        <Shirt color={COMBO_STYLE[column].color} />
-      ) : (
-        <path
-          d="M24 62 l-14 8 l6 14 l8 -4 v34 h32 v-34 l8 4 l6 -14 l-14 -8 q-8 6 -16 0 z"
-          fill="#f8fafc"
-          stroke="#94a3b8"
-          strokeWidth="3"
-          strokeDasharray="6 5"
-        />
-      )}
-      <circle cx="40" cy="42" r="17" fill="#38bdf8" />
-      <circle cx="34" cy="40" r="4" fill="#fff" />
-      <circle cx="46" cy="40" r="4" fill="#fff" />
-      <circle cx="34" cy="41" r="2" fill="#0f172a" />
-      <circle cx="46" cy="41" r="2" fill="#0f172a" />
-      <path d="M34 49 q6 5 12 0" stroke="#0f172a" strokeWidth="2.5" fill="none" />
-      <g transform="translate(0 4)">
+    <svg viewBox="20 6 60 84" className={cn('h-36 w-28', className)} aria-hidden="true">
+      <image href={ZAPPY_SRC.happy} width="100" height="100" />
+      <g transform="translate(29 32.6) scale(0.525 0.43)">
+        {column ? (
+          <Shirt color={COMBO_STYLE[column].color} />
+        ) : (
+          <path
+            d="M27 61 l-17 9 l7 15 l8 -4 v34 h30 v-34 l8 4 l7 -15 l-17 -9 q-13 9 -26 0 z"
+            fill="#fff"
+            fillOpacity="0.75"
+            stroke="#7b8aa8"
+            strokeWidth="3.4"
+            strokeDasharray="6 5"
+          />
+        )}
+      </g>
+      <g transform="translate(17 10) scale(0.82)">
         {row ? (
           <Hat item={row} />
         ) : (
           <path
-            d="M22 26 q0 -18 18 -18 q18 0 18 18 z"
-            fill="#f8fafc"
-            stroke="#94a3b8"
-            strokeWidth="3"
+            d="M22 28 q0 -20 18 -20 q18 0 18 20 z"
+            fill="#fff"
+            fillOpacity="0.75"
+            stroke="#7b8aa8"
+            strokeWidth="2.4"
             strokeDasharray="5 4"
           />
         )}
@@ -168,7 +201,17 @@ function PieceArt({
   if (side === 'row')
     return (
       <svg viewBox="0 0 50 50" className="size-12" aria-hidden="true">
-        <circle cx="25" cy="25" r="20" fill={COMBO_STYLE[item].color} />
+        <circle cx="25" cy="25" r="21" fill={COMBO_STYLE[item].color} />
+        <path d="M34 6 a21 21 0 0 1 -9 40 q18 -14 9 -40 z" fill="#000" opacity="0.12" />
+        <path
+          d="M11 21 q2 -7 9 -9"
+          stroke="#fff"
+          strokeWidth="3"
+          strokeLinecap="round"
+          fill="none"
+          opacity="0.7"
+        />
+        <Rostinho x={25} y={26} abre={6} raio={2.4} sorriso={3.8} />
       </svg>
     )
   return item === 'calda' ? (

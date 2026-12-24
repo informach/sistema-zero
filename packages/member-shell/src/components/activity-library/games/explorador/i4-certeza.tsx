@@ -10,6 +10,7 @@ import {
 } from '@sistemazero/core/activity-games/explorador/i4'
 import { useEffect, useRef, useState } from 'react'
 import { cn } from '../../../../lib/cn'
+import { SaquinhoArte } from '../faisca-arte'
 import {
   BALOO4,
   Botao4,
@@ -87,42 +88,7 @@ export function Bola({ cor, size }: Readonly<{ cor: CertezaCor; size: number }>)
 }
 
 function Saco() {
-  return (
-    <svg width="100%" height="100%" viewBox="0 0 340 300" aria-hidden="true">
-      <path
-        d="M120 70C80 90 40 150 44 210C48 268 100 290 170 290C240 290 292 268 296 210C300 150 260 90 220 70Z"
-        fill="#c98d4a"
-        stroke="#7a5428"
-        strokeWidth="7"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M120 46C140 66 200 66 220 46L228 72H112Z"
-        fill="#b9793a"
-        stroke="#7a5428"
-        strokeWidth="6"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M150 60C160 40 180 40 190 60"
-        stroke="#cf3f36"
-        strokeWidth="8"
-        fill="none"
-        strokeLinecap="round"
-      />
-      <text
-        x="170"
-        y="228"
-        textAnchor="middle"
-        fontWeight="800"
-        fontSize="120"
-        style={{ fontFamily: BALOO4.fontFamily, fill: '#7a5428' }}
-        opacity=".5"
-      >
-        ?
-      </text>
-    </svg>
-  )
+  return <SaquinhoArte segredo className="size-full" />
 }
 
 export function CertezaGame(props: ExploradorGameProps<'certeza'>) {

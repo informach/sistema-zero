@@ -200,13 +200,16 @@ function Ligar({ config, play, disabled, onPlay, onSay }: ExploradorGameProps<'a
     }
     ligar(sel, id)
   }
-  const drag = useFaiscaDrag((item, alvo) => {
-    const outra = alvo.slice('peca-'.length)
-    if (!alvo.startsWith('peca-') || outra[0] === item[0]) return
-    if (parDe(item) >= 0) return jaTem(item)
-    if (parDe(outra) >= 0) return jaTem(outra)
-    ligar(item, outra)
-  })
+  const drag = useFaiscaDrag(
+    (item, alvo) => {
+      const outra = alvo.slice('peca-'.length)
+      if (!alvo.startsWith('peca-') || outra[0] === item[0]) return
+      if (parDe(item) >= 0) return jaTem(item)
+      if (parDe(outra) >= 0) return jaTem(outra)
+      ligar(item, outra)
+    },
+    { pode: (item, alvo) => alvo.startsWith('peca-') && alvo['peca-'.length] !== item[0] },
+  )
   const ids = [
     ...Array.from({ length: cima }, (_, k) => `t${k}`),
     ...Array.from({ length: baixo }, (_, k) => `b${k}`),

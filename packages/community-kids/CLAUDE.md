@@ -2,6 +2,19 @@
 
 > **Orientação de entrada em 19/12/2026.** O aviso montado no aplicativo é `PlatformRenovationNotice`. O componente `ChildGuide` descrito no histórico não está montado. Para alterar a experiência atual, confira também `/ajuda/entrar`, `/como-fazer` e os tutoriais de [Como fazer](../../docs/como-fazer/README.md). O conteúdo editorial precisa de publicação própria.
 
+## A abertura dos jogos das bibliotecas: "Veja como joga" (24/12/2026)
+
+Pedido dela: a demonstração parecia o próprio jogo, e a criança tentava jogar ali.
+- A demonstração é uma telinha menor (`faisca/demonstracao-do-jogo.tsx`, `inert`), com o jogo de verdade
+  dentro, encolhido por `encaixe.tsx`. "Vamos!" fica grande e amarelo logo abaixo, pulsa quando ela acaba, e o
+  Zappy diz "Agora é a sua vez! Toque em Vamos". Um só "Ouvir"; as rodadas são só um sinal pequeno.
+- Os passos moram em `faisca/demonstracoes/` (`faisca.ts`, `explorador.ts`): a mão faz UMA jogada, do começo ao
+  fim (de 1 a 3 passos, cada um com fala), num exemplo DIFERENTE de todas as rodadas, para não dar a resposta.
+  Jogo novo precisa da sua: `tests/faisca-demonstracoes.test.ts` cobra isso nos nove níveis.
+- Conferência em navegador: `tests/visual/varrer-aberturas.mjs --so=<nivel>` (a mão acha a peça, o toque muda a
+  tela, o "Vamos!" cabe) e `varrer-atividades.mjs` (nada passa do cartão), com o
+  `serve-activity-interactive-preview.ts` no ar.
+
 ## A festa do fim da aula mostra o jogo (24/12/2026)
 
 Pedido dela: "Mostre para um adulto o que você fez" não dizia como. A frase saiu.

@@ -484,7 +484,7 @@ describe('Ilha 3: tempo, pistas e todas as chances', () => {
       'Com lua dentro, pode sair lua! Tire as luas.',
     )
     expect(check(box, { box: ['estrela'] }).feedback).toBe(
-      'Só estrela: assim é certo, não só pode. Ponha outra coisa junto.',
+      'Só estrela: assim sai com certeza, e aqui é só “pode ser”. Ponha outra coisa junto.',
     )
     expect(check(box, { box: [] }).feedback).toBe('A caixa está vazia. Ponha coisas dentro!')
     const socks = at(11, 1)

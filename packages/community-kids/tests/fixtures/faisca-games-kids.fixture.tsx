@@ -121,7 +121,7 @@ test('a atividade de jogo abre com a brincadeira, as 3 rodadas, o Vamos! e a gav
   // A gaveta do adulto fala de raciocínio; o objetivo olímpico fica só com a equipe.
   // A tela de jogo: a parada da trilha na barra e o próprio jogo parado no lugar do ícone.
   expect(screen.getByText('Ilha 3 · Tempo, pistas e descobertas')).toBeTruthy()
-  expect(screen.getByRole('figure', { name: 'Assim é o jogo' })).toBeTruthy()
+  expect(screen.getByRole('figure', { name: 'Veja como joga' })).toBeTruthy()
   expect(screen.getByRole('button', { name: 'Voltar ao mapa da trilha' })).toBeTruthy()
   expect(screen.queryByText('Bibliotecas')).toBeNull()
   // Na abertura há dois: na barra (computador) e embaixo (celular).
@@ -438,7 +438,7 @@ test('o Intermediário abre com o que a parada treina, o cartão A–E e o jogo 
   )
   render(<ActivitySheet {...props} />)
   await screen.findByRole('button', { name: 'Vamos!' })
-  expect(screen.getByText('Cartão A–E')).toBeTruthy()
+  expect(screen.getByLabelText(/Cartão A–E/)).toBeTruthy()
   // Na abertura há dois: na barra (computador) e embaixo (celular).
   fireEvent.click(screen.getAllByRole('button', { name: 'Para o adulto' })[0] as HTMLElement)
   const adulto = screen.getByRole('dialog', { name: 'Para o adulto' })
@@ -494,7 +494,7 @@ test('o Avançado abre com o que a parada treina, o cartão A–E e o jogo do In
   expect(
     screen.getByText('Cada dominó cobre duas casas. Será que sempre dá para cobrir tudo?'),
   ).toBeTruthy()
-  expect(screen.getByText('Cartão A–E')).toBeTruthy()
+  expect(screen.getByLabelText(/Cartão A–E/)).toBeTruthy()
   fireEvent.click(screen.getAllByRole('button', { name: 'Para o adulto' })[0] as HTMLElement)
   const adulto = screen.getByRole('dialog', { name: 'Para o adulto' })
   expect(adulto.textContent).toContain('cartão de desafio')
@@ -625,7 +625,7 @@ test('o jogo do Explorador abre no acampamento, com a fala da parada e o cartão
       ? Response.json([])
       : Response.json(gameSheet(loja as never, 'Arrume as figurinhas.')),
   )
-  const { container } = render(<ActivitySheet {...props} />)
+  render(<ActivitySheet {...props} />)
   await screen.findByRole('button', { name: 'Vamos!' })
   const acampamento = EXPLORADOR_BASICO_ISLANDS.find(
     (each) => each.number === EXPLORADOR_BASICO_STOPS[0]?.island,
@@ -637,7 +637,7 @@ test('o jogo do Explorador abre no acampamento, com a fala da parada e o cartão
   expect(
     within(screen.getByRole('list', { name: '3 rodadas' })).getAllByRole('listitem'),
   ).toHaveLength(3)
-  expect(container.querySelector('[data-cartao-pequeno]')).toBeTruthy()
+  expect(screen.getByLabelText(/Cartão A–E/)).toBeTruthy()
   expect(JSON.stringify(gameSheet(loja as never))).not.toContain('"solution"')
 })
 

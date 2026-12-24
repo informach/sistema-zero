@@ -292,7 +292,9 @@ test('11 R1: duas caixas em que estrela pode sair; a lua e a caixa repetida', as
   expect(game.said.at(-1)).toStartWith('Com lua dentro, pode sair lua!')
   await game.tap('Lua na caixa: tirar')
   await game.tap('Conferir a caixa')
-  expect(game.said.at(-1)).toBe('Só estrela: assim é certo, não só pode. Ponha outra coisa junto.')
+  expect(game.said.at(-1)).toBe(
+    'Só estrela: assim sai com certeza, e aqui é só “pode ser”. Ponha outra coisa junto.',
+  )
   await game.tap('Pôr coração na caixa')
   expect(game.state().play).toMatchObject({ box: ['estrela', 'coracao'] })
   await game.tap('Conferir a caixa')

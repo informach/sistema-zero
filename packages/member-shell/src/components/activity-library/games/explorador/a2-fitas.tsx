@@ -134,17 +134,23 @@ export function FitasJogo({ config, play, disabled, marks, onPlay, onDecide, onS
     setSel('monte')
     onSay('Agora toque na fita que vai ganhar o bloco.')
   }
+  /** Debaixo de que fita o bloco do monte cai. */
+  function alvoDe(item: string, dx: number, dy: number): number | null {
+    if (item !== 'monte') return null
+    const cx = SAI.x + dx + 43
+    const cy = SAI.y + dy + 28
+    const k = cx > 36 && cx < 836 ? ys.findIndex((y) => Math.abs(cy - (y + 96)) < 75) : -1
+    return k < 0 ? null : k
+  }
   const drag = useA2Arrasto((item, dx, dy) => {
     if (item === 'monte') {
-      const cx = SAI.x + dx + 43
-      const cy = SAI.y + dy + 28
-      const k = cx > 36 && cx < 836 ? ys.findIndex((y) => Math.abs(cy - (y + 96)) < 75) : -1
-      if (k < 0) {
+      const k = alvoDe(item, dx, dy)
+      if (k === null) {
         onSay('Solte o bloco debaixo de uma fita.')
         return
       }
       poeBloco(k)
-      return
+      return true
     }
     const i = Number(item.slice('fita-'.length))
     const tamanho = config.fitas[i]?.tamanho ?? 0
@@ -156,6 +162,7 @@ export function FitasJogo({ config, play, disabled, marks, onPlay, onDecide, onS
     const onde = Math.min((AULA_FITAS_MESA - tamanho) * 10, Math.round(((x - L) / U) * 10))
     onPlay({ ...play, onde: play.onde.map((valor, k) => (k === i ? onde : valor)) })
   })
+  const aceso = drag.previa(alvoDe)
 
   const passou = disabled && !marks.size
   const contas = fase === 'pergunta'
@@ -305,6 +312,7 @@ export function FitasJogo({ config, play, disabled, marks, onPlay, onDecide, onS
             <span
               // biome-ignore lint/suspicious/noArrayIndexKey: as duas fitas são fixas
               key={`trilho-${k}`}
+              data-fg-alvo={aceso === k ? '' : undefined}
               aria-hidden="true"
               className="absolute rounded-[12px]"
               style={{

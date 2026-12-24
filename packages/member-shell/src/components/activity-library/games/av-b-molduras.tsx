@@ -1,7 +1,12 @@
 'use client'
 
-import { faiscaFramePlacements, faiscaMissingFrames } from '@sistemazero/core/activity-games'
-import { type PointerEvent as ReactPointerEvent, useRef, useState } from 'react'
+import {
+  faiscaCantoMaisPerto,
+  faiscaCasasDoRetangulo,
+  faiscaFramePlacements,
+  faiscaMissingFrames,
+} from '@sistemazero/core/activity-games'
+import { useState } from 'react'
 import { cn } from '../../../lib/cn'
 import {
   Achado,
@@ -55,7 +60,6 @@ export function MoldurasAv({
   const [sel, setSel] = useState<number | null>(null)
   const [ultimo, setUltimo] = useState<number | null>(null)
   const [repetido, tremer] = useTreme<number>()
-  const grab = useRef({ x: 0, y: 0 })
   const fileira = config.noun === 'fileira'
 
   function guardar(index: number, gx: number, gy: number) {
@@ -84,16 +88,37 @@ export function MoldurasAv({
     onSay(FALAS_GUARDEI[next.length % 3] ?? 'Guardei!')
   }
 
-  const drag = useFaiscaDrag((item, target) => {
-    const index = Number(item)
-    const frame = config.frames[index]
-    const [tx, ty] = target.split(',').map(Number) as [number, number]
-    if (!frame) return
-    const gx = tx - grab.current.x
-    const gy = ty - grab.current.y
-    if (gx >= 0 && gy >= 0 && gx + frame[0] <= cols && gy + frame[1] <= rows) guardar(index, gx, gy)
-    else onSay('A moldura tem que ficar toda em cima da figura.')
-  })
+  const drag = useFaiscaDrag(
+    (item, target) => {
+      if (target === 'fora') return onSay('A moldura tem que ficar toda em cima da figura.')
+      const [x = 0, y = 0] = target.split(',').map(Number)
+      guardar(Number(item), x, y)
+    },
+    {
+      cai: (item, peca, casas) => {
+        const frame = config.frames[Number(item)]
+        const canto = casas.get('0,0')
+        if (!frame || !canto) return null
+        const x = (peca.left - canto.left) / canto.width
+        const y = (peca.top - canto.top) / canto.height
+        if (x + frame[0] < 0.2 || y + frame[1] < 0.2 || x > cols - 0.2 || y > rows - 0.2)
+          return null
+        const [gx, gy] = faiscaCantoMaisPerto(
+          x,
+          y,
+          (cx, cy) => cx >= 0 && cy >= 0 && cx + frame[0] <= cols && cy + frame[1] <= rows,
+        )
+        if (gx < 0 || gy < 0 || gx + frame[0] > cols || gy + frame[1] > rows)
+          return { alvo: 'fora', casas: [] }
+        return {
+          alvo: `${gx},${gy}`,
+          casas: faiscaCasasDoRetangulo(gx, gy, frame[0], frame[1]).map(
+            ([cx, cy]) => `${cx},${cy}`,
+          ),
+        }
+      },
+    },
+  )
 
   function tocarCasa(x: number, y: number) {
     if (disabled) return
@@ -226,22 +251,7 @@ export function MoldurasAv({
                 aria-pressed={on}
                 disabled={disabled}
                 {...handlers}
-                onPointerDown={(event: ReactPointerEvent<HTMLButtonElement>) => {
-                  const box = event.currentTarget.getBoundingClientRect()
-                  grab.current = {
-                    x: Math.min(
-                      w - 1,
-                      Math.max(0, Math.floor(((event.clientX - box.left) / (box.width || 1)) * w)),
-                    ),
-                    y: Math.min(
-                      h - 1,
-                      Math.max(0, Math.floor(((event.clientY - box.top) / (box.height || 1)) * h)),
-                    ),
-                  }
-                  handlers.onPointerDown(event)
-                }}
                 onClick={drag.tap(() => {
-                  grab.current = { x: 0, y: 0 }
                   setSel(on ? null : index)
                   if (!on) onSay('Agora toque na figura, onde a moldura vai.')
                 })}

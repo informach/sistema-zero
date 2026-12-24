@@ -307,11 +307,17 @@ function BalancaGame({
     onPlay({ ...play, achados, prato: [] })
     onSay(`${key} faz ${alvo} gramas! Ache outro jeito.`)
   }
-  const drag = useFaiscaDrag((item, target) => {
-    const i = Number(item.slice(5))
-    const noPrato = play.prato.includes(i)
-    if ((target === 'prato' && !noPrato) || (target === 'mesa' && noPrato)) porTirar(i)
-  })
+  const drag = useFaiscaDrag(
+    (item, target) => {
+      const i = Number(item.slice(5))
+      const noPrato = play.prato.includes(i)
+      if ((target === 'prato' && !noPrato) || (target === 'mesa' && noPrato)) porTirar(i)
+    },
+    {
+      pode: (item, alvo) =>
+        alvo === (play.prato.includes(Number(item.slice(5))) ? 'mesa' : 'prato'),
+    },
+  )
   const W = retrato ? PALCO.retrato.W : PALCO.largo.W
   const bw = 2 * L.half + 30
   const [ax, ay, aw, ah] = L.ach

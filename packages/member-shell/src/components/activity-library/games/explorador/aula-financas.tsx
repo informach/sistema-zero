@@ -255,10 +255,13 @@ function Transferir({
       fim: null,
     })
   }
-  const drag = useFaiscaDrag((item, target) => {
-    const id = Number(item)
-    if (target === (moved.includes(id) ? 'fonte' : 'destino')) mover(id)
-  })
+  const drag = useFaiscaDrag(
+    (item, target) => {
+      const id = Number(item)
+      if (target === (moved.includes(id) ? 'fonte' : 'destino')) mover(id)
+    },
+    { pode: (item, alvo) => alvo === (moved.includes(Number(item)) ? 'fonte' : 'destino') },
+  )
   const soltas = numeros.slice(0, total).filter((i) => !moved.includes(i))
   function ficha(id: number) {
     const devolver = moved.includes(id)

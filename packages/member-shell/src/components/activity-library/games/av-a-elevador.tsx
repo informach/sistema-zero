@@ -4,6 +4,7 @@ import { faiscaNumberWord } from '@sistemazero/core/activity-games'
 import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from 'react'
 import { cn } from '../../../lib/cn'
 import { BALOO, BotaoDaCena, CartasDeNumero, Cena, COR, Encolhe, Selo } from './av-a-pecas'
+import { Rostinho } from './faisca-arte'
 import { type FaiscaAvGameProps, useGuardarJeito } from './faisca-av-kit'
 import { FAISCA_PACE } from './faisca-game-kit'
 
@@ -26,8 +27,8 @@ export const ROUPA = [
   '#46536e',
   '#1343b8',
 ]
-export const PELE = ['#f1c7a3', '#8d5a3b', '#d9a27a', '#5c3a24', '#f5d0b5', '#b27a55']
-export const CAB = ['#6b3e1f', '#0f1a33', '#c98d00', '#0f1a33', '#8a5a2b', '#3b2412']
+const PELE = ['#f1c7a3', '#8d5a3b', '#d9a27a', '#5c3a24', '#f5d0b5', '#b27a55']
+const CAB = ['#6b3e1f', '#0f1a33', '#c98d00', '#0f1a33', '#8a5a2b', '#3b2412']
 
 export const ICONE = {
   entra: 'M3 12h11M10 7l5 5-5 5M19 5v14',
@@ -35,7 +36,35 @@ export const ICONE = {
   gente: 'M12 3.5a3.5 3.5 0 1 0 0.01 0zM5.5 21v-4a6.5 6.5 0 0 1 13 0v4',
 } as const
 
-/** A pessoa do elevador (60 × 84 no canvas). */
+/** A pessoa do elevador (60 × 84): adultos e crianças, cada um com o seu cabelo. */
+export function PessoaCorpo({ id }: Readonly<{ id: number }>) {
+  const roupa = ROUPA[id % 10]
+  const pele = PELE[id % 6]
+  const cabelo = CAB[(id + 2) % 6]
+  return (
+    <g>
+      {id % 2 === 0 ? <path d="M12 20 q-3 20 4 24 h28 q7 -4 4 -24 z" fill={cabelo} /> : null}
+      <rect x="18" y="64" width="10" height="20" rx="4" fill="#3a4a70" />
+      <rect x="32" y="64" width="10" height="20" rx="4" fill="#3a4a70" />
+      <path
+        d="M16 44 q-7 6 -6 16 M44 44 q7 6 6 16"
+        stroke={pele}
+        strokeWidth="6"
+        strokeLinecap="round"
+        fill="none"
+      />
+      <path d="M30 36 q16 0 17 14 v22 h-34 v-22 q1 -14 17 -14 z" fill={roupa} />
+      <path d="M37 37 q9 2 10 13 v22 h-11 q6 -18 1 -35 z" fill="#000" opacity="0.14" />
+      <circle cx="30" cy="21" r="18" fill={pele} />
+      <path
+        d="M11.4 21 q-2 -20 18.6 -20.5 q20.6 0.5 18.6 20.5 q-7 -3 -9 -11 q-10 8 -28.2 11 z"
+        fill={cabelo}
+      />
+      <Rostinho x={30} y={22} abre={7} raio={2.7} sorriso={3.8} />
+    </g>
+  )
+}
+
 export function Pessoa({
   id,
   width,
@@ -43,20 +72,7 @@ export function Pessoa({
 }: Readonly<{ id: number; width: number; height: number }>) {
   return (
     <svg width={width} height={height} viewBox="0 0 60 84" aria-hidden="true">
-      <rect x="14" y="34" width="32" height="40" rx="12" fill={ROUPA[id % 10]} />
-      <rect x="18" y="70" width="9" height="14" rx="4" fill="#0f1a33" />
-      <rect x="33" y="70" width="9" height="14" rx="4" fill="#0f1a33" />
-      <circle cx="30" cy="20" r="17" fill={PELE[id % 6]} />
-      <path d="M13 19 a17 17 0 0 1 34 0 q -17 -9 -34 0z" fill={CAB[(id + 2) % 6]} />
-      <circle cx="24" cy="22" r="2.6" fill="#0f1a33" />
-      <circle cx="36" cy="22" r="2.6" fill="#0f1a33" />
-      <path
-        d="M24 28 q6 5 12 0"
-        stroke="#0f1a33"
-        strokeWidth="2.4"
-        fill="none"
-        strokeLinecap="round"
-      />
+      <PessoaCorpo id={id} />
     </svg>
   )
 }

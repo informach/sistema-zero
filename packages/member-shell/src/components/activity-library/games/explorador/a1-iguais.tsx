@@ -120,12 +120,15 @@ export function IguaisGame({
       return onSay('Esse morango já está nesse prato. Toque no outro prato.')
     passa(marcados, lado)
   }
-  const drag = useFaiscaDrag((item, target) => {
-    const id = Number(item.replace('morango-', ''))
-    const para = target === 'prato-0' ? 0 : target === 'prato-1' ? 1 : null
-    if (para === null || parado || lados[id] === para) return
-    passa([id, ...marcados.filter((k) => k !== id && lados[k] === lados[id])], para)
-  })
+  const drag = useFaiscaDrag(
+    (item, target) => {
+      const id = Number(item.replace('morango-', ''))
+      const para = target === 'prato-0' ? 0 : target === 'prato-1' ? 1 : null
+      if (para === null || parado || lados[id] === para) return
+      passa([id, ...marcados.filter((k) => k !== id && lados[k] === lados[id])], para)
+    },
+    { pode: (item, alvo) => alvo !== `prato-${lados[Number(item.replace('morango-', ''))]}` },
+  )
 
   // Os pares, como no protótipo: cada morango da esquerda liga um da direita, em arcos.
   const pares = iguais

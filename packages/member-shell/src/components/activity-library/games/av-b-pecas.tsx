@@ -3,6 +3,7 @@
 import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from 'react'
 import { cn } from '../../../lib/cn'
 import { ZappyStill } from '../../lesson-ui/mascot'
+import { CasaArte, Encaixada, PedraArte } from './faisca-arte'
 
 /**
  * Peças de desenho dos jogos 05–08 do Faísca Avançado (grupo B), com o visual dos protótipos do
@@ -161,10 +162,9 @@ export function CasaSvg({ size, style }: Readonly<{ size: number; style?: CSSPro
       className="pointer-events-none absolute"
       style={style}
     >
-      <path d="M14 44 L 46 16 L 78 44 Z" fill="#cf3f36" />
-      <rect x="22" y="42" width="48" height="36" rx="4" fill="#ffc02e" />
-      <rect x="40" y="54" width="14" height="24" rx="3" fill="#8a5a2b" />
-      <circle cx="62" cy="30" r="5" fill="#fff" />
+      <Encaixada x={7} y={5} lado={78}>
+        <CasaArte className="size-full" />
+      </Encaixada>
     </svg>
   )
 }
@@ -181,9 +181,9 @@ export function PedraSvg({ size, style }: Readonly<{ size: number; style?: CSSPr
       className="pointer-events-none absolute"
       style={style}
     >
-      <path d="M12 70 C 8 44, 26 22, 48 22 C 72 22, 86 44, 80 70 Z" fill="#8a94a8" />
-      <path d="M12 70 L 80 70" stroke="#5f6878" strokeWidth="6" strokeLinecap="round" />
-      <ellipse cx="38" cy="38" rx="10" ry="6" fill="#b3bccc" />
+      <Encaixada x={8} y={6} lado={76}>
+        <PedraArte className="size-full" />
+      </Encaixada>
     </svg>
   )
 }

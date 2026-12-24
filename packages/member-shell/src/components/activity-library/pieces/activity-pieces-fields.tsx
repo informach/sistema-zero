@@ -50,6 +50,16 @@ export function ActivityPiecesFields({
   const [requestedView, setView] = useState<PieceView>('isometric')
   const view = spatial ? requestedView : 'top'
   const [notice, setNotice] = useState('')
+  const [naMao, setNaMao] = useState<string | null>(null)
+  // Onde a peça vai cair se for solta agora: a mesa mostra o lugar antes de a criança soltar.
+  const queda =
+    naMao && challenge.tipo === 'livre-plano'
+      ? mesa(
+          challenge,
+          { montagem: state.arrangement, selecionada: naMao, movimentos: 0 },
+          { tipo: 'soltar', id: naMao },
+        ).montagem
+      : null
   const current = useRef(state)
   current.current = state
   const selectedPiece = challenge.pecas.find((piece) => piece.id === selected)
@@ -91,7 +101,7 @@ export function ActivityPiecesFields({
       pieceId,
     )
     if (action.tipo === 'mover' && challenge.tipo === 'livre-plano')
-      act({ tipo: 'soltar', id: pieceId }, pieceId)
+      act({ tipo: 'soltar', id: pieceId, teclado: true }, pieceId)
   }
   const button = 'min-h-11 rounded-xl px-3'
   const locked = disabled || !selectedPiece
@@ -134,8 +144,16 @@ export function ActivityPiecesFields({
         disabled={disabled}
         onSelect={setSelection}
         onKeyAction={keyboard}
-        onDrag={(pieceId, x, y) => act({ tipo: 'arrastar', id: pieceId, x, y }, pieceId)}
-        onDrop={(pieceId) => act({ tipo: 'soltar', id: pieceId }, pieceId)}
+        inHand={naMao}
+        landing={queda === state.arrangement ? null : queda}
+        onDrag={(pieceId, x, y) => {
+          setNaMao(pieceId)
+          act({ tipo: 'arrastar', id: pieceId, x, y }, pieceId)
+        }}
+        onDrop={(pieceId) => {
+          setNaMao(null)
+          act({ tipo: 'soltar', id: pieceId }, pieceId)
+        }}
       />
       <p className="text-sm text-muted-foreground">
         Escolha uma peça e use os controles.{' '}

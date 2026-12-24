@@ -8,11 +8,12 @@ import {
   movimentoVazio,
   prontoNoPlano,
 } from '@sistemazero/core/activity-games'
-import { ArrowLeft, ArrowRight, Pause, Play, Plus, Pointer, RotateCcw, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Pause, Play, Plus, RotateCcw, X } from 'lucide-react'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { cn } from '../../../lib/cn'
 import { ZappyOuvirButton } from '../../zappy-ouvir-button'
 import { type FaiscaGameProps, useFaiscaDrag } from './faisca-game-kit'
+import { MaoDaDemonstracao } from './mao-da-demonstracao'
 import { FiguraPlano, PecasPlano, Preco } from './plano-pecas'
 
 type Config = FaiscaGameConfigOf<'planejamento'>
@@ -92,15 +93,25 @@ function Board({ step, move, id, disabled, still, onMove }: Props) {
       : moveItem(step, move, index)
     onMove(next, text)
   }
-  const drag = useFaiscaDrag((source, to) => {
-    if (!to.startsWith(`${id}-`)) return
-    const dest = to.slice(id.length + 1)
-    if (source.startsWith('money') && dest.startsWith('target')) choose(Number(dest.slice(6)))
-    if (source.startsWith('undo') && dest === 'wallet')
-      choose(Number(source.slice(4).split(':')[0]), -1)
-    if (source.startsWith('buy') && dest === 'basket') choose(Number(source.slice(3)))
-    if (source.startsWith('back') && dest === 'shelf') choose(Number(source.slice(4)))
-  })
+  const drag = useFaiscaDrag(
+    (source, to) => {
+      if (!to.startsWith(`${id}-`)) return
+      const dest = to.slice(id.length + 1)
+      if (source.startsWith('money') && dest.startsWith('target')) choose(Number(dest.slice(6)))
+      if (source.startsWith('undo') && dest === 'wallet')
+        choose(Number(source.slice(4).split(':')[0]), -1)
+      if (source.startsWith('buy') && dest === 'basket') choose(Number(source.slice(3)))
+      if (source.startsWith('back') && dest === 'shelf') choose(Number(source.slice(4)))
+    },
+    {
+      pode: (source, to) => {
+        const dest = to.startsWith(`${id}-`) ? to.slice(id.length + 1) : ''
+        if (source.startsWith('money')) return dest.startsWith('target')
+        if (source.startsWith('undo')) return dest === 'wallet'
+        return dest === (source.startsWith('buy') ? 'basket' : 'shelf')
+      },
+    },
+  )
   const container = useRef<HTMLDivElement>(null)
   const prev = useRef<Map<string, DOMRect>>(new Map())
   useLayoutEffect(() => {
@@ -544,7 +555,7 @@ export function PlanoDemo({ config, initial = 0 }: { config: Config; initial?: n
     <div className="fp-demo" data-demo={frame}>
       <div className="fp-demo-window" inert>
         <Board id="amostra" step={step} move={move} disabled onMove={() => undefined} />
-        {step.mode === 'cesta' && <Pointer className="fp-pointer" fill="white" aria-hidden />}
+        {step.mode === 'cesta' && <MaoDaDemonstracao className="fp-pointer" />}
       </div>
       <div className="fp-demo-caption">
         <button

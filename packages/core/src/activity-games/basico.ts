@@ -85,7 +85,7 @@ export const FAISCA_GAME_MECHANIC_GUIDE: Readonly<
   },
   sorteio: {
     skill: 'Chance',
-    home: 'Certo, pode ser e impossível são as primeiras ideias de chance. Brinquem com um saquinho de verdade e prevejam juntos.',
+    home: 'Com certeza, pode ser e não tem como são as primeiras ideias de chance. Brinquem com um saquinho de verdade e prevejam juntos.',
   },
   desenho: {
     skill: 'Desenhar o raciocínio',

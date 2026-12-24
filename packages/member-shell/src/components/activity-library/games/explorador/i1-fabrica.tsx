@@ -190,10 +190,13 @@ function Fabrica({
     onPlay({ ...play, pacotes: pacotes - mesa.caixaAberta })
     onSay('Os envelopes voltaram para o monte.')
   }
-  const drag = useFaiscaDrag((item, target) => {
-    if (item === 'soltas' && target === 'aEnv') tocarSoltas()
-    if (item === 'envs' && target === 'aCaixa') tocarEnvs()
-  })
+  const drag = useFaiscaDrag(
+    (item, target) => {
+      if (item === 'soltas' && target === 'aEnv') tocarSoltas()
+      if (item === 'envs' && target === 'aCaixa') tocarEnvs()
+    },
+    { pode: (item, alvo) => alvo === (item === 'soltas' ? 'aEnv' : 'aCaixa') },
+  )
 
   const fs = retrato ? { w: 22, h: 28 } : { w: 42, h: 52 }
   const es = retrato ? { w: 34, h: 23 } : { w: 60, h: 40 }

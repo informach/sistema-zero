@@ -141,18 +141,20 @@ export function VisFuncionalGame({
     if (sel === null) return onSay(visFuncionalFala.semCartao)
     coloca(sel, k)
   }
+  /** Em que entrada o cartão cai se for solto agora: a mais perto. */
+  function alvoDe(item: string, dx: number, dy: number): Lugar | null {
+    const [hx, hy] = HOME[Number(item.replace('cartao-', ''))] ?? [0, 0]
+    const longe = (l: Lugar) =>
+      Math.hypot(hx + dx + 42 - (SLOT[l][0] + 44), hy + dy + 42 - (SLOT[l][1] + 44))
+    const [lugar] = [...LUGARES].sort((a, b) => longe(a) - longe(b))
+    return lugar && longe(lugar) < 80 ? lugar : null
+  }
   const arrasto = useX2Arrasto((item, dx, dy) => {
-    const id = Number(item.replace('cartao-', ''))
-    const [hx, hy] = HOME[id] ?? [0, 0]
-    const cx = hx + dx + 42
-    const cy = hy + dy + 42
-    const k = LUGARES.find((l) => {
-      const [sx, sy] = SLOT[l]
-      return Math.hypot(cx - (sx + 44), cy - (sy + 44)) < 80
-    })
-    if (k) coloca(id, k)
+    const k = alvoDe(item, dx, dy)
+    if (k) coloca(Number(item.replace('cartao-', '')), k)
     else setSel(null)
   })
+  const aceso = arrasto.previa(alvoDe)
 
   const passo = acertou
     ? (config.plano?.length ?? 3)
@@ -324,6 +326,7 @@ export function VisFuncionalGame({
           <button
             key={k}
             type="button"
+            data-fg-alvo={aceso === k ? '' : undefined}
             aria-label={`Entrada ${k}, ${cheio ? v : 'vazia'}`}
             disabled={parado}
             onClick={() => tocaLugar(k)}
