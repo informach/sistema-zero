@@ -1,12 +1,14 @@
 import { defineMiddleware } from 'astro:middleware'
 import { clientIp } from './lib/client-ip'
 import { getEnv } from './lib/env'
+import { funnelLinkWithAttribution } from './lib/lead-attribution'
 import { ORIGIN_COOKIE, originCookieFor } from './lib/lead-origin'
 import { rateLimit } from './lib/rate-limit'
 import { isRateLimitedGetPath } from './lib/rate-limit-paths'
 import { captureError } from './lib/sentry'
 import { redirectCandidate } from './server/campaign-redirect'
 import { getDeps } from './server/deps'
+import { familySalesDestination } from './server/kids-sales'
 
 // NOTA: TODAS as páginas são SSR (full review 06/2026: quiz/políticas deixaram o
 // prerender) — a middleware cobre o site inteiro com os security headers. Se uma
@@ -114,6 +116,25 @@ export const onRequest = defineMiddleware(async (ctx, next) => {
           },
         },
       )
+    }
+  }
+
+  if (
+    (method === 'GET' || method === 'HEAD') &&
+    !ctx.isPrerendered &&
+    ctx.url.pathname.startsWith('/kids')
+  ) {
+    const destination = familySalesDestination(ctx.url.pathname)
+    if (destination && getEnv().FAMILY_COMMERCE_ENABLED) {
+      const response = new Response(null, {
+        status: 302,
+        headers: {
+          location: funnelLinkWithAttribution(destination, ctx.url),
+          'cache-control': 'no-store',
+        },
+      })
+      applySecurityHeaders(response.headers)
+      return response
     }
   }
 

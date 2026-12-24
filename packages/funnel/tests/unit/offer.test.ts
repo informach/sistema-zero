@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { clearOfferCache } from '../../src/server/catalog'
+import { familySalesDestination } from '../../src/server/kids-sales'
 import { makeResolveOffer } from '../../src/server/offer'
 import {
   clearPrimaryOfferCache,
@@ -180,4 +181,23 @@ describe('lote 14: o plano pelo código nunca abre no checkout público', () => 
     expect(await resolvePageOffer(gw.gateway, CADE)).toBeNull()
     expect(await isPageOffer(gw.gateway, CADE, 'plano-familia-codigo-mensal')).toBe(false)
   })
+})
+
+test('links antigos levam à assinatura sem alterar recibos, presentes, cursos de pais e Pro', () => {
+  for (const path of [
+    '/kids',
+    '/kids/desafio-primeiro-jogo/checkout',
+    '/kids/cade-todo-mundo/oferta',
+    '/kids/comunidade-dos-criadores/oferta/tecnologia/',
+  ])
+    expect(familySalesDestination(path)).toBe('/kids/familia')
+  for (const path of [
+    '/kids/familia',
+    '/kids/vilao-em-aliado/checkout',
+    '/kids/cade-todo-mundo/obrigado',
+    '/kids/desafio-primeiro-jogo/termos',
+    '/pro/cade-todo-mundo/checkout',
+    '/kids/inexistente',
+  ])
+    expect(familySalesDestination(path)).toBeNull()
 })

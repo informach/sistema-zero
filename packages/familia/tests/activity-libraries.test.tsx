@@ -486,6 +486,7 @@ describe('a aba das bibliotecas de um filho', () => {
     expect(
       await screen.findByText('Nenhuma biblioteca de atividades liberada para Theo agora.'),
     ).toBeTruthy()
+    expect(screen.queryByText(/biblioteca avulsa/i)).toBeNull()
     expect(screen.getByRole('link', { name: 'Ver o pacote' }).getAttribute('href')).toBe('/pacote')
   })
 

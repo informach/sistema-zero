@@ -1,4 +1,5 @@
 import type { Logger } from '@sistemazero/core/logging'
+import { allowsCourseSale } from '../../domain/offer/family-sale'
 import type { OfferAggregate } from '../../domain/offer/offer.aggregate'
 import { OfferNotAvailableError } from '../../domain/offer/offer.errors'
 import type { OfferRepository } from '../../domain/ports/offer-repository.port'
@@ -127,7 +128,8 @@ export class GetOfferService {
     const product = await this.products.findById(offer.productId)
     if (!product) throw new ProductNotFoundError('Produto principal da oferta não encontrado')
     const resolved = await this.resolver.execute(offer)
-    return toOfferView(offer, toProductSummary(product), resolved.map(toEntitlementItemView))
+    const view = toOfferView(offer, toProductSummary(product), resolved.map(toEntitlementItemView))
+    return allowsCourseSale(product, offer, resolved) ? view : { ...view, isAvailable: false }
   }
 }
 
