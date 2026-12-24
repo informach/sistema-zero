@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'd6e0f16b40b8020e8c675c8f788ae0400c9e7142'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '2d9df724a2b9a2e3a546f65ff36be1e055e16139'
     runs-on: ubuntu-24.04
     timeout-minutes: 4
     steps:
@@ -27,6 +27,7 @@ jobs:
               assert info['run_id']==51655795841 and info['head_branch']=='staging' and info['head_sha']=='7c4f9096048cbad64bf663389dc78e0ce45d1afe' and info['conclusion']=='failure'
               r=subprocess.run(['gh','api',path+'/logs'],capture_output=True)
               if r.returncode:
+                  print('EX24 canal',re.sub(r'https?://\S+|[a-zA-Z0-9_-]{22,}','...',r.stderr.decode(errors='replace'))[:160])
                   print('EX24 falha', r.returncode,re.findall(r'HTTP [0-9]+|not found|Forbidden|expired|timed out|Unauthorized|Too Many Requests|too large|ENOSPC',r.stderr.decode(errors='replace'),re.I))
                   import zipfile,io
                   all_logs=subprocess.run(['gh','api',f'repos/informach/sistema-zero/actions/runs/{info["run_id"]}/logs'],capture_output=True)
