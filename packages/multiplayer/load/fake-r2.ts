@@ -24,7 +24,7 @@ const xmlEscape = (value: string) =>
 
 export function startFakeR2(): FakeR2 {
   const bucket = 'sz-carga'
-  const objects = new Map<string, Uint8Array>()
+  const objects = new Map<string, Uint8Array<ArrayBuffer>>()
   const requests: Record<string, number> = {}
   const notFound = () =>
     new Response(
