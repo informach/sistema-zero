@@ -41,7 +41,11 @@ export function buildTrocaSemPiscarRuntime(parentOrigin: string): string {
   var ORIGEM = ${JSON.stringify(parentOrigin)};
   var COPIAR = ['display', 'position', 'left', 'top', 'right', 'bottom', 'zIndex', 'transform', 'transformOrigin',
     'margin', 'border', 'borderRadius', 'boxShadow', 'objectFit', 'opacity', 'background', 'flex', 'alignSelf', 'imageRendering', 'filter'];
-  function avisar(d) { try { window.parent.postMessage(d, ORIGEM); } catch (e) { /* sem Estúdio */ } }
+  function avisar(d) {
+    // Não transferir uma imagem que o editor já descartaria por tamanho.
+    if (d.svg && d.svg.length > ${MAX_CHARS}) d.svg = '';
+    try { window.parent.postMessage(d, ORIGEM); } catch (e) { /* sem Estúdio */ }
+  }
   // No tamanho em que aparece e em JPEG quando não há transparência: comprimir o canvas inteiro em
   // WebP levou 0,5 s na medida de 24/12/2026, e a foto precisa chegar antes da troca.
   function figura(tela, r) {

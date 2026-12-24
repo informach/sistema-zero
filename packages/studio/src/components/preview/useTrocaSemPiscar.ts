@@ -35,7 +35,18 @@ export function useTrocaSemPiscar(
   const segurado = useRef<string | null>(null)
   const relogio = useRef<{ documento: string; timer: ReturnType<typeof setTimeout> } | null>(null)
   const identidadeRef = useRef(identidade)
-  identidadeRef.current = identidade
+  // O iframe pode ser reutilizado entre projetos. Descartar inclusive a decodificação
+  // em andamento antes de aceitar respostas do novo projeto.
+  useLayoutEffect(() => {
+    if (identidadeRef.current === identidade) return
+    identidadeRef.current = identidade
+    pedido.current = null
+    guardada.current = null
+    if (relogio.current) clearTimeout(relogio.current.timer)
+    relogio.current = null
+    setFoto(null)
+    setResolvido(null)
+  }, [identidade])
 
   const pedir = useCallback(() => {
     const agora = Date.now()
@@ -68,7 +79,12 @@ export function useTrocaSemPiscar(
   // Sem dependências de propósito: quem decide se há troca é o render (`segurar`).
   useLayoutEffect(() => {
     const documento = segurado.current
-    if (documento === null || relogio.current?.documento === documento) return
+    if (documento === null) {
+      if (relogio.current) clearTimeout(relogio.current.timer)
+      relogio.current = null
+      return
+    }
+    if (relogio.current?.documento === documento) return
     if (guardada.current && Date.now() - guardada.current.em < FOTO_VALE_MS) {
       liberar(documento)
       return
@@ -97,7 +113,8 @@ export function useTrocaSemPiscar(
       const atual = pedido.current
       if (!atual || atual.id !== recebida.id) return true
       const chegou = (imagem: HTMLImageElement | null) => {
-        if (pedido.current?.id === atual.id) pedido.current = null
+        if (pedido.current?.id !== atual.id) return
+        pedido.current = null
         if (imagem) guardada.current = { imagem, em: Date.now(), identidade: atual.identidade }
         if (relogio.current) liberar(relogio.current.documento)
       }

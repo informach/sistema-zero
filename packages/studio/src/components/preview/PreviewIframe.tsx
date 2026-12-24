@@ -1032,6 +1032,8 @@ export function PreviewIframe(): JSX.Element {
     cenaLive.montou(built, documentJs, debouncedJs)
     return built
   }, [
+    cenaLive.codigoDoDocumento,
+    cenaLive.montou,
     previewRunning,
     previewPaused,
     currentProjectHasRun,
@@ -1378,7 +1380,9 @@ export function PreviewIframe(): JSX.Element {
   }, [execution.muted])
 
   const docIsLive = doc !== PAUSED_PREVIEW_DOC
-  cenaLive.useArrumar(docIsLive && loadedSrcDoc === doc ? loadedSrcDoc : null)
+  const { arrumar } = cenaLive
+  const documentoAberto = docIsLive && loadedSrcDoc === doc ? loadedSrcDoc : null
+  useEffect(() => arrumar(documentoAberto), [arrumar, documentoAberto])
   // A foto da troca sai já na edição, enquanto ela assenta: a troca não espera por ela.
   const editPending =
     (trialJs ?? js) !== settledJs ||
@@ -1669,7 +1673,7 @@ export function PreviewIframe(): JSX.Element {
     }
     window.addEventListener('message', handler)
     return () => window.removeEventListener('message', handler)
-  }, [pushLog, scheduleStorageFlush, shell, ui, cenaHighlight])
+  }, [pushLog, scheduleStorageFlush, shell, ui, cenaHighlight, swapReceive, cenaLiveReceive])
 
   // Descarrega o estado salvo pendente quando a aba/IDE fecha — a última jogada
   // antes de um F5 não pode se perder na janela do throttle. (O unmount/troca de
