@@ -171,6 +171,11 @@ export function buildWorkContinuity(input: WorkContinuityCommand, at: Date) {
   )
     fail()
 
+  // A tentativa do pacote familiar termina com a cobertura. Preservamos o recibo
+  // e o histórico, sem reabrir a atividade pelo prazo das criações próprias.
+  if (grant.resource.kind === 'digital_catalog' && receipt.resource.kind === 'activity_attempt')
+    return Object.freeze([])
+
   const build = (id: string, actions: AccessAction[], days: number) =>
     AccessGrantSchema.parse({
       id,
