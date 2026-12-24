@@ -268,8 +268,7 @@ const THREE_RENDER_BUDGET_TEMPLATE = `
       }
       if (budget.probeT > SZ_RENDER_PROBE_UNTIL) {
         budget.decided = true;
-        var fps = budget.fpsN / Math.max(0.001, budget.fpsAcc);
-        if (fps < SZ_RENDER_PROBE_MIN_FPS) setTier('leve');
+        if (budget.fpsN < SZ_RENDER_PROBE_MIN_FPS * budget.fpsAcc) setTier('leve');
       }
     }
 
