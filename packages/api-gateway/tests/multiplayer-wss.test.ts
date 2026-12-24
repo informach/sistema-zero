@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, test } from 'bun:test'
 import { createHmac, randomUUID } from 'node:crypto'
+import { type Socket, connect as tcpConnect } from 'node:net'
 import type { Logger } from '@sistemazero/core/logging'
 import type { KidsSessionClaim } from '@sistemazero/core/security'
 import type { ServerWebSocket } from 'bun'
@@ -301,6 +302,48 @@ async function handshakeStatus(
   const text = await response.promise
   socket.end()
   return Number(/^HTTP\/1\.1 (\d{3})/.exec(text)?.[1] ?? 0)
+}
+
+/**
+ * Um cliente WebSocket cru (TCP) que faz o handshake e depois NÃO lê nem responde nada: o pong
+ * nunca sai e, pausado, a fila do sistema enche. Prova a fila de envio e o prazo ocioso da borda.
+ */
+async function silentClient(port: number, path: string) {
+  const socket: Socket = tcpConnect({ host: '127.0.0.1', port })
+  await new Promise<void>((resolve, reject) => {
+    socket.once('connect', () => resolve())
+    socket.once('error', reject)
+  })
+  const closed = new Promise<void>((resolve) => socket.once('close', () => resolve()))
+  socket.on('error', () => {})
+  const head = Promise.withResolvers<string>()
+  let buffer = ''
+  const onData = (chunk: Buffer) => {
+    buffer += chunk.toString('latin1')
+    if (buffer.includes('\r\n\r\n')) head.resolve(buffer)
+  }
+  socket.on('data', onData)
+  socket.write(
+    [
+      `GET ${path} HTTP/1.1`,
+      `host: 127.0.0.1:${port}`,
+      'connection: Upgrade',
+      'upgrade: websocket',
+      'sec-websocket-version: 13',
+      `sec-websocket-key: ${Buffer.from(randomUUID().slice(0, 16)).toString('base64')}`,
+      `origin: ${ORIGIN}`,
+      '',
+      '',
+    ].join('\r\n'),
+  )
+  const status = Number(/^HTTP\/1\.1 (\d{3})/.exec(await head.promise)?.[1] ?? 0)
+  // Daqui em diante o cliente não lê mais nada (nem os pings).
+  socket.off('data', onData)
+  socket.pause()
+  cleanup.push(() => {
+    socket.destroy()
+  })
+  return { status, closed, socket }
 }
 
 async function until(check: () => boolean, message: string, timeoutMs = 5_000) {
@@ -629,6 +672,43 @@ describe('MP-20: a borda WSS do Multiplayer', () => {
     up.stop()
     expect((await stayer.closed).code).toBe(SOCKET_CLOSE_CODES.unavailable)
   })
+
+  test('cliente que não lê: a fila de envio passa de 256 KiB e a borda fecha os dois lados', async () => {
+    const up = upstream()
+    cleanup.push(() => up.stop())
+    const gw = await gateway(configFor(up.port))
+    const { claims, value } = ticket()
+    const slow = await silentClient(gw.port, socketPath(claims, value))
+    expect(slow.status).toBe(101)
+    await until(() => up.sockets.length === 1, 'socket no processo dono')
+    // O processo dono manda bem mais do que cabe na fila e nos buffers do sistema.
+    const chunk = new Uint8Array(64 * 1024)
+    for (let sent = 0; sent < 256 && up.closes.length === 0; sent++) {
+      up.sockets[0]?.send(chunk)
+      if (sent % 16 === 15) await Bun.sleep(5)
+    }
+    await until(() => up.closes.length === 1, 'o processo dono soube do fechamento', 15_000)
+    expect(up.closes[0]?.code).toBe(1000)
+    await until(
+      () => gw.logs.some((entry) => JSON.stringify(entry).includes('client-backpressure')),
+      'motivo da lentidão no registro',
+    )
+  }, 30_000)
+
+  test('cliente mudo (sem pong nem bytes): a borda fecha no prazo ocioso e avisa o processo dono', async () => {
+    const up = upstream()
+    cleanup.push(() => up.stop())
+    const gw = await gateway(configFor(up.port, { limits: { idleTimeoutSeconds: 10 } }))
+    const { claims, value } = ticket()
+    const mute = await silentClient(gw.port, socketPath(claims, value))
+    expect(mute.status).toBe(101)
+    await until(() => up.sockets.length === 1, 'socket no processo dono')
+    const openedAt = Date.now()
+    await until(() => up.closes.length === 1, 'o túnel fechou pelo prazo ocioso', 40_000)
+    // Nem antes do prazo, nem muito depois dele (o ping sai no meio; sem pong, fecha).
+    expect(Date.now() - openedAt).toBeGreaterThanOrEqual(5_000)
+    expect(Date.now() - openedAt).toBeLessThan(35_000)
+  }, 60_000)
 
   test('processo dono fora do ar: o cliente fecha com SERVICE_UNAVAILABLE, sem tentar de novo por conta própria', async () => {
     // O serviço responde que o dono é outro nó, mas esse nó já não escuta (caiu depois do anúncio).
