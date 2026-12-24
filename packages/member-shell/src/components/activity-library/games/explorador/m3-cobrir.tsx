@@ -1,6 +1,11 @@
 'use client'
 
-import type { FaiscaGameConfigOf, FaiscaGamePlayOf } from '@sistemazero/core/activity-games'
+import {
+  type FaiscaGameConfigOf,
+  type FaiscaGamePlayOf,
+  faiscaCantoMaisPerto,
+  faiscaCantoPelaCasa,
+} from '@sistemazero/core/activity-games'
 import {
   type EXPLORADOR_COBRIR_CORES,
   exploradorCobrirCells,
@@ -120,37 +125,70 @@ function Montar({ config, play, disabled, marks, onPlay, onSay }: ExploradorGame
     setSel(i)
     onSay(`Peça ${pieces[i]?.name}. Toque no lugar onde ela vai.`)
   }
-  const colocar = (i: number, gx: number, gy: number) => {
+  /** A peça cabe ali: toda no retângulo tracejado, sem ficar em cima de outra. */
+  const cabeEm = (i: number) => (gx: number, gy: number) =>
+    exploradorCobrirTurn(pieces[i]?.cells ?? [], play.turns[i] ?? 0).every(([x, y]) => {
+      const casa = `${gx + x},${gy + y}`
+      return alvo.has(casa) && !(ocupa.get(casa) ?? []).some((outra) => outra !== i)
+    })
+  const colocar = (i: number, canto: Casa) => {
     const turns = play.turns[i] ?? 0
-    const cells = exploradorCobrirTurn(pieces[i]?.cells ?? [], turns)
-      .slice()
-      .sort((a, b) => a[1] - b[1] || a[0] - b[0])
-    const [ax = 0, ay = 0] = cells[0] ?? []
     setSel(i)
-    mudar(i, turns, dentro(i, turns, [gx - ax, gy - ay]))
+    mudar(i, turns, dentro(i, turns, canto))
   }
   const tocarCasa = (x: number, y: number) => {
     if (sel === null) {
       onSay('Toque numa peça primeiro.')
       return
     }
-    colocar(sel, x, y)
+    const cells = exploradorCobrirTurn(pieces[sel]?.cells ?? [], play.turns[sel] ?? 0)
+      .slice()
+      .sort((a, b) => a[1] - b[1] || a[0] - b[0])
+    colocar(sel, faiscaCantoPelaCasa(cells, [x, y], cabeEm(sel)))
   }
   const devolver = () => {
     if (sel === null) return
     mudar(sel, play.turns[sel] ?? 0, null)
     setSel(null)
   }
-  const drag = useFaiscaDrag((item, target) => {
-    const i = Number(item.slice('peca-'.length))
-    if (target.startsWith('casa-')) {
-      const [x, y] = target.slice('casa-'.length).split('-').map(Number)
-      colocar(i, x ?? 0, y ?? 0)
-    } else if (target === 'bandeja') {
-      mudar(i, play.turns[i] ?? 0, null)
-      setSel(null)
-    }
-  })
+  const drag = useFaiscaDrag(
+    (item, target) => {
+      const i = Number(item.slice('peca-'.length))
+      if (target.startsWith('casa-')) {
+        const [x, y] = target.slice('casa-'.length).split('-').map(Number)
+        colocar(i, [x ?? 0, y ?? 0])
+      } else if (target === 'bandeja') {
+        mudar(i, play.turns[i] ?? 0, null)
+        setSel(null)
+      }
+    },
+    {
+      emPartes: true,
+      cai: (item, peca, lugares) => {
+        const i = Number(item.slice('peca-'.length))
+        const turns = play.turns[i] ?? 0
+        const canto = lugares.get('casa-0-0')
+        if (!canto) return undefined
+        // A peça da bandeja é menor que a da malha: vale o meio dela.
+        const cells = exploradorCobrirTurn(pieces[i]?.cells ?? [], turns)
+        const [w = 1, h = 1] = tamanho(cells)
+        const passo = (lugares.get('casa-1-0')?.left ?? canto.left + canto.width) - canto.left
+        const meioX = (peca.left + peca.width / 2 - canto.left) / passo
+        const meioY = (peca.top + peca.height / 2 - canto.top) / passo
+        if (meioX < -0.4 || meioY < -0.4 || meioX > cols + 0.4 || meioY > rows + 0.4)
+          return undefined
+        const [x, y] = dentro(
+          i,
+          turns,
+          faiscaCantoMaisPerto(meioX - w / 2, meioY - h / 2, cabeEm(i)),
+        )
+        return {
+          alvo: `casa-${x}-${y}`,
+          casas: cells.map(([cx, cy]) => `casa-${x + cx}-${y + cy}`),
+        }
+      },
+    },
+  )
 
   const casas: ReactNode[] = []
   for (let y = 0; y < rows; y++)

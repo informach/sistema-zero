@@ -156,13 +156,19 @@ export function ReaBarrasGame({
     if (sel === null) return onSay(reaBarrasFala.semBloco)
     coloca(sel)
   }
+  /** O bloco está na faixa do desenho. */
+  function alvoDe(item: string, dx: number, dy: number): true | null {
+    const de = lugar[Number(item)]
+    if (!de) return null
+    const x = de.x + dx
+    const cy = de.y + dy + BH / 2
+    return cy > DY - 50 && cy < DY + 110 && x > BX - 80 && x < BX + total * U ? true : null
+  }
   const arrasto = useX2Arrasto((item, dx, dy) => {
     const id = Number(item)
     const de = lugar[id]
     if (!de || parado || acertou) return
-    const x = de.x + dx
-    const cy = de.y + dy + BH / 2
-    const naFaixa = cy > DY - 50 && cy < DY + 110 && x > BX - 80 && x < BX + total * U
+    const naFaixa = alvoDe(item, dx, dy) !== null
     if (etapa === 'montar') {
       if (desenho.includes(id)) {
         if (!naFaixa) volta(id)
@@ -174,6 +180,7 @@ export function ReaBarrasGame({
     }
     if (etapa === 'tirar' && desenho.includes(id) && !naFaixa) tira(id)
   })
+  const aceso = etapa === 'montar' && arrasto.previa(alvoDe)
 
   const passo = acertou ? 3 : fora !== null ? (m1 && !ok(0) ? 1 : 2) : completo ? 1 : 0
   const valor = (i: number) => (acertou ? (m1 ? [sobra, cada][i] : cada) : play.registro[i])
@@ -284,6 +291,7 @@ export function ReaBarrasGame({
         {/* A faixa do desenho */}
         <button
           type="button"
+          data-fg-alvo={aceso ? '' : undefined}
           aria-label="O desenho: toque aqui para pôr o bloco escolhido"
           disabled={parado}
           onClick={tocaTrilho}

@@ -29,6 +29,8 @@ import {
   type FaiscaGameChrome,
 } from '@sistemazero/member-shell/components/activity-library/games/faisca-game-chrome'
 import { FaiscaGameFields } from '@sistemazero/member-shell/components/activity-library/games/faisca-game-fields'
+import { larguraQuePassa } from '@sistemazero/member-shell/components/activity-library/games/faisca-game-stage'
+import { MaoDaDemonstracao } from '@sistemazero/member-shell/components/activity-library/games/mao-da-demonstracao'
 import { PlanoDemo } from '@sistemazero/member-shell/components/activity-library/games/plano-game'
 import { FiguraPlano } from '@sistemazero/member-shell/components/activity-library/games/plano-pecas'
 import { ZappyStill } from '@sistemazero/member-shell/components/lesson-ui/mascot'
@@ -100,7 +102,6 @@ import {
   Percent,
   PiggyBank,
   Play,
-  Pointer,
   Puzzle,
   Repeat,
   RotateCcw,
@@ -597,25 +598,37 @@ function Encaixe({
 }) {
   const caixa = useRef<HTMLDivElement>(null)
   const dentro = useRef<HTMLDivElement>(null)
-  const [medida, setMedida] = useState<{ escala: number; altura: number; esquerda: number } | null>(
-    null,
-  )
+  const [medida, setMedida] = useState<{
+    escala: number
+    altura: number
+    esquerda: number
+    montagem: number
+  } | null>(null)
   useLayoutEffect(() => {
     const medir = () => {
       const box = caixa.current
       const inner = dentro.current
       if (!box || !inner) return
+      // O desenho de largura fixa que não cabe em `largura` (as cobrinhas com as setas) é montado na
+      // largura de que precisa: senão as beiradas saíam cortadas.
+      const estiloAntes = inner.style.cssText
+      inner.style.width = `${largura}px`
+      inner.style.transform = 'none'
+      const montagem = largura + larguraQuePassa(inner)
+      inner.style.width = `${montagem}px`
       const altura = inner.offsetHeight
+      inner.style.cssText = estiloAntes
       if (!altura || !box.clientWidth) return
-      const escala = Math.min(aumentarAte, box.clientWidth / largura, alturaMax / altura)
+      const escala = Math.min(aumentarAte, box.clientWidth / montagem, alturaMax / altura)
       setMedida((antes) => {
-        const esquerda = Math.max(0, (box.clientWidth - largura * escala) / 2)
+        const esquerda = Math.max(0, (box.clientWidth - montagem * escala) / 2)
         return antes &&
           Math.abs(antes.escala - escala) < 0.002 &&
           Math.abs(antes.esquerda - esquerda) < 0.5 &&
+          antes.montagem === montagem &&
           Math.abs(antes.altura - altura * escala) < 0.5
           ? antes
-          : { escala, altura: altura * escala, esquerda }
+          : { escala, altura: altura * escala, esquerda, montagem }
       })
     }
     medir()
@@ -638,7 +651,7 @@ function Encaixe({
         ref={dentro}
         className="absolute top-0"
         style={{
-          width: largura,
+          width: medida?.montagem ?? largura,
           left: medida?.esquerda ?? 0,
           transform: `scale(${medida?.escala ?? 0.0001})`,
           transformOrigin: 'top left',
@@ -739,7 +752,7 @@ function PreviaDoJogo({ content }: { content: LearnerActivityContent }) {
           style={{ translate: `${alvo.x - 10}px ${alvo.y - 4}px` }}
         >
           <span key={agora} className="fg-toque block">
-            <Pointer className="size-12 fill-white text-[#0f1a33] drop-shadow" strokeWidth={1.8} />
+            <MaoDaDemonstracao className="size-14 drop-shadow" />
           </span>
         </span>
       ) : null}

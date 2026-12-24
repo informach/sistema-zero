@@ -169,10 +169,13 @@ function Fila({
     setSel(quem)
     onSay(`Agora toque na criança onde ${quem === 'dede' ? 'o Dedé' : 'a Debinha'} está.`)
   }
-  const drag = useFaiscaDrag((item, target) => {
-    if ((item === 'dede' || item === 'debinha') && target.startsWith('kid-'))
-      porTag(item, Number(target.slice(4)))
-  })
+  const drag = useFaiscaDrag(
+    (item, target) => {
+      if ((item === 'dede' || item === 'debinha') && target.startsWith('kid-'))
+        porTag(item, Number(target.slice(4)))
+    },
+    { pode: (_item, alvo) => alvo.startsWith('kid-') },
+  )
 
   const trilha = (() => {
     if (!retrato) return `M${36 + 33} ${200 + 64} L${36 + (line - 1) * 72 + 33} ${200 + 64}`

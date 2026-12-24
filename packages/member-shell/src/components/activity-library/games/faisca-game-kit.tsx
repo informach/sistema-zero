@@ -28,7 +28,6 @@ import {
   type CSSProperties,
   createContext,
   type ReactNode,
-  type PointerEvent as ReactPointerEvent,
   useContext,
   useEffect,
   useRef,
@@ -289,77 +288,8 @@ export function GameButton({
   )
 }
 
-/**
- * Arraste com ponteiro que termina num alvo `[data-fg-drop]`. É sempre um atalho: os jogos
- * oferecem tocar-e-tocar (e teclado) para a mesma ação.
- */
-/**
- * Quanto o palco aumentou o desenho (a área do jogo cresce até o fim da tela). O arraste divide
- * o movimento do dedo por ela, para a peça acompanhar o dedo.
- */
-export const FaiscaEscala = createContext(1)
-
-export function useFaiscaDrag(onDrop: (item: string, target: string) => void) {
-  const escala = useContext(FaiscaEscala)
-  const [dragging, setDragging] = useState<{ item: string; dx: number; dy: number } | null>(null)
-  const start = useRef<{ x: number; y: number; moved: boolean } | null>(null)
-  const suppress = useRef(false)
-  /** O clique que o navegador manda depois de um arraste não conta como toque. */
-  function tap(action: () => void) {
-    return () => {
-      if (suppress.current) return
-      action()
-    }
-  }
-  function bind(item: string, disabled: boolean) {
-    return {
-      onPointerDown(event: ReactPointerEvent<HTMLElement | SVGElement>) {
-        if (disabled || event.button !== 0) return
-        start.current = { x: event.clientX, y: event.clientY, moved: false }
-        event.currentTarget.setPointerCapture?.(event.pointerId)
-      },
-      onPointerMove(event: ReactPointerEvent<HTMLElement | SVGElement>) {
-        const origin = start.current
-        if (!origin) return
-        const dx = event.clientX - origin.x
-        const dy = event.clientY - origin.y
-        if (!origin.moved && Math.hypot(dx, dy) < 8) return
-        origin.moved = true
-        setDragging({ item, dx: dx / escala, dy: dy / escala })
-      },
-      onPointerUp(event: ReactPointerEvent<HTMLElement | SVGElement>) {
-        const origin = start.current
-        start.current = null
-        setDragging(null)
-        if (!origin?.moved) return
-        suppress.current = true
-        setTimeout(() => {
-          suppress.current = false
-        }, 0)
-        const element = event.currentTarget as HTMLElement
-        const previous = element.style.pointerEvents
-        element.style.pointerEvents = 'none'
-        const below = document.elementFromPoint?.(event.clientX, event.clientY)
-        element.style.pointerEvents = previous
-        const target = below?.closest?.('[data-fg-drop]')?.getAttribute('data-fg-drop')
-        if (target) onDrop(item, target)
-      },
-      onPointerCancel() {
-        start.current = null
-        setDragging(null)
-      },
-      style:
-        dragging?.item === item
-          ? {
-              transform: `translate(${dragging.dx}px, ${dragging.dy}px)`,
-              zIndex: 30,
-              position: 'relative' as const,
-            }
-          : undefined,
-    }
-  }
-  return { bind, tap, dragging: dragging?.item ?? null }
-}
+/** O arraste mora em `arraste.ts`; os jogos continuam a pegá-lo daqui. */
+export { FaiscaEscala, useFaiscaDrag } from './arraste'
 
 /**
  * O ritmo das animações que falam (contar junto, a viagem parada por parada), como no canvas.

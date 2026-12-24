@@ -71,11 +71,14 @@ function NinhosClassic({
     onPlay({ ...play, nestOf: play.nestOf.map((value, index) => (index === bird ? nest : value)) })
     setPicked(null)
   }
-  const drag = useFaiscaDrag((item, target) => {
-    if (target.startsWith('ninho-')) placeIn(Number(item), Number(target.slice(6)))
-    if (target === 'chao')
-      onPlay({ ...play, nestOf: play.nestOf.map((v, i) => (i === Number(item) ? null : v)) })
-  })
+  const drag = useFaiscaDrag(
+    (item, target) => {
+      if (target.startsWith('ninho-')) placeIn(Number(item), Number(target.slice(6)))
+      if (target === 'chao')
+        onPlay({ ...play, nestOf: play.nestOf.map((v, i) => (i === Number(item) ? null : v)) })
+    },
+    { pode: (item, alvo) => alvo.startsWith('ninho-') || play.nestOf[Number(item)] !== null },
+  )
   const bird = (index: number) => (
     <button
       key={index}
@@ -311,10 +314,13 @@ function BalancaClassic({ config, play, disabled, onPlay }: FaiscaGameProps<'bal
         : { ...play, left: play.left + 1, right: play.right - 1, moves: play.moves + 1 },
     )
   }
-  const drag = useFaiscaDrag((item, target) => {
-    const from = item.startsWith('left') ? 'left' : 'right'
-    if (target !== from) move(from)
-  })
+  const drag = useFaiscaDrag(
+    (item, target) => {
+      const from = item.startsWith('left') ? 'left' : 'right'
+      if (target !== from) move(from)
+    },
+    { pode: (item, alvo) => !item.startsWith(alvo) },
+  )
   const tilt = Math.max(-18, Math.min(18, (play.right - play.left) * 3.5))
   const pan = (side: 'left' | 'right') => (
     <div
@@ -573,10 +579,13 @@ function FilhotesGame({
     onPlay({ ...play, nestOf: play.nestOf.map((value, index) => (index === worm ? nest : value)) })
     setPicked(null)
   }
-  const drag = useFaiscaDrag((item, target) => {
-    if (target.startsWith('ninho-')) placeIn(Number(item), Number(target.slice(6)))
-    if (target === 'chao') toGround(Number(item))
-  })
+  const drag = useFaiscaDrag(
+    (item, target) => {
+      if (target.startsWith('ninho-')) placeIn(Number(item), Number(target.slice(6)))
+      if (target === 'chao') toGround(Number(item))
+    },
+    { pode: (item, alvo) => alvo.startsWith('ninho-') || play.nestOf[Number(item)] !== null },
+  )
   const worm = (index: number) => (
     <button
       key={index}
@@ -963,10 +972,13 @@ function MelanciaGame({ config, play, disabled, onPlay, onSay }: FaiscaGameProps
     onPlay({ ...play, right: play.right - 1, moves: play.moves + 1 })
     onSay(play.right - 1 === 1 ? 'Uma maçã.' : `${play.right - 1} maçãs.`)
   }
-  const drag = useFaiscaDrag((item, target) => {
-    if (item.startsWith('cesta') && target === 'right') put()
-    if (item.startsWith('prato') && target === 'cesta') takeBack()
-  })
+  const drag = useFaiscaDrag(
+    (item, target) => {
+      if (item.startsWith('cesta') && target === 'right') put()
+      if (item.startsWith('prato') && target === 'cesta') takeBack()
+    },
+    { pode: (item, alvo) => alvo === (item.startsWith('cesta') ? 'right' : 'cesta') },
+  )
   const tilt = Math.max(-18, Math.min(18, (play.right - heavy) * 3.5))
   const melonRow = (count: number, size?: string) =>
     Array.from({ length: count }, (_, index) => (

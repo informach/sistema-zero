@@ -557,10 +557,13 @@ function Pictograma({ config, play, disabled, marks, onPlay }: ExploradorGamePro
   const picto = config.pictogram ?? { scale: 2, rows: [], fill: 0, children: 0, bank: 0 }
   const fruta = picto.rows[picto.fill]?.fruit ?? 'banana'
   const dois = marks.has('vale')
-  const drag = useFaiscaDrag((item, target) => {
-    if (item === 'banco' && target === 'linha') dar()
-    if (item.startsWith('na-') && target === 'banco') tirar()
-  })
+  const drag = useFaiscaDrag(
+    (item, target) => {
+      if (item === 'banco' && target === 'linha') dar()
+      if (item.startsWith('na-') && target === 'banco') tirar()
+    },
+    { pode: (item, alvo) => alvo === (item === 'banco' ? 'linha' : 'banco') },
+  )
   const soltas = picto.bank - play.stickers
 
   function dar() {

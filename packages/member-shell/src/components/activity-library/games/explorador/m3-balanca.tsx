@@ -432,12 +432,22 @@ export function PesosGame({
     mexer({ ...play, pan: play.pan + (por ? 1 : -1) })
   }
 
-  const drag = useFaiscaDrag((item, alvo) => {
-    if (item === 'laranja-cesta' && alvo === 'prato') laranja(true)
-    else if (item === 'laranja-prato' && alvo === 'cesta') laranja(false)
-    else if (item.startsWith('cubo-') && alvo.startsWith('escondido-'))
-      encher(Number(alvo.slice('escondido-'.length)))
-  })
+  const drag = useFaiscaDrag(
+    (item, alvo) => {
+      if (item.startsWith('laranja-cesta') && alvo === 'prato') laranja(true)
+      else if (item.startsWith('laranja-prato') && alvo === 'cesta') laranja(false)
+      else if (item.startsWith('cubo-') && alvo.startsWith('escondido-'))
+        encher(Number(alvo.slice('escondido-'.length)))
+    },
+    {
+      pode: (item, alvo) =>
+        item.startsWith('laranja-cesta')
+          ? alvo === 'prato'
+          : item.startsWith('laranja-prato')
+            ? alvo === 'cesta'
+            : alvo.startsWith('escondido-'),
+    },
+  )
 
   // ── O desenho (com as medidas do canvas, ou em retrato) ──
   const status = dif === 0
@@ -531,7 +541,7 @@ export function PesosGame({
         peca(`l${k}`, p.x, p.y, g.cubo, g.cubo, <Laranja size={g.cubo} />, {
           label: 'Laranja no prato, toque para tirar',
           onTap: () => laranja(false),
-          drag: k === play.pan - 1 ? 'laranja-prato' : undefined,
+          drag: `laranja-prato-${k}`,
         })
       }
     } else {
@@ -901,8 +911,7 @@ export function PesosGame({
             }}
           >
             {Array.from({ length: naCesta }, (_, k) => {
-              const bind = drag.bind('laranja-cesta', disabled)
-              const solta = k === naCesta - 1
+              const bind = drag.bind(`laranja-cesta-${k}`, disabled)
               return (
                 <button
                   // biome-ignore lint/suspicious/noArrayIndexKey: laranjas iguais da cesta
@@ -910,10 +919,10 @@ export function PesosGame({
                   type="button"
                   aria-label="Laranja na cesta, toque para pôr no prato"
                   disabled={disabled}
-                  {...(solta ? bind : {})}
+                  {...bind}
                   onClick={drag.tap(() => laranja(true))}
                   className="grid size-14 touch-none place-items-center rounded-2xl border-0 bg-transparent p-0 @max-[599px]/m3:size-[48px]"
-                  style={solta ? bind.style : undefined}
+                  style={bind.style}
                 >
                   <Laranja />
                 </button>

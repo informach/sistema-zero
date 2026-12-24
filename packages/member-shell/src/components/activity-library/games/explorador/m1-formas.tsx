@@ -126,10 +126,13 @@ function Varal({ config, play, disabled, marks, onPlay, onSay }: ExploradorGameP
     onPlay({ ...play, inBox: [...inBox, id] })
     setSel(null)
   }
-  const drag = useFaiscaDrag((item, target) => {
-    if (target === 'caixa' && !inBox.includes(item)) guardar(item)
-    if (target === 'varal' && inBox.includes(item)) pegar(item)
-  })
+  const drag = useFaiscaDrag(
+    (item, target) => {
+      if (target === 'caixa' && !inBox.includes(item)) guardar(item)
+      if (target === 'varal' && inBox.includes(item)) pegar(item)
+    },
+    { pode: (item, alvo) => alvo === (inBox.includes(item) ? 'varal' : 'caixa') },
+  )
   const [medida, retrato] = useRetrato()
   // Em pé (celular): o varal em duas cordas de 4 formas e a caixa embaixo, com duas fileiras.
   const W = retrato ? 500 : 1152

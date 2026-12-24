@@ -278,11 +278,14 @@ export function BalancaFrutasView({
           : 'Ficou reta! Conte as frutas e escolha no cartão.',
       )
   }
-  const drag = useFaiscaDrag((item, target) => {
-    const [lado, tipo] = item.split('-')
-    if (lado === 'cesta' && target === 'prato') mudar(Number(tipo), 1)
-    if (lado === 'prato' && target === 'cesta') mudar(Number(tipo), -1)
-  })
+  const drag = useFaiscaDrag(
+    (item, target) => {
+      const [lado, tipo] = item.split('-')
+      if (lado === 'cesta' && target === 'prato') mudar(Number(tipo), 1)
+      if (lado === 'prato' && target === 'cesta') mudar(Number(tipo), -1)
+    },
+    { pode: (item, alvo) => alvo === (item.startsWith('cesta') ? 'prato' : 'cesta') },
+  )
 
   // As peças da cesta e do prato: a k-ésima de cada tipo está no prato se k < pan[tipo].
   type Item = { tipo: number; k: number; noPrato: boolean; x: number; y: number }

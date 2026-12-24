@@ -1,51 +1,34 @@
 'use client'
 
 import {
-  type MouseEvent,
   type PointerEvent as ReactPointerEvent,
   useContext,
+  useLayoutEffect,
   useRef,
   useState,
 } from 'react'
-import { FaiscaEscala } from '../faisca-game-kit'
+import {
+  type Caixa,
+  deslizarAte,
+  escalaNaTela,
+  FaiscaEscala,
+  useToqueAposArrasto,
+} from '../arraste'
 
-/**
- * O click do próprio arrasto pode chegar depois de um temporizador, ou nunca chegar.
- * Um novo pointerdown inicia outro gesto. Teclado e ativação assistiva (detail 0)
- * continuam disponíveis mesmo que o navegador não tenha enviado o click do arrasto.
- */
-export function useToqueAposArrasto() {
-  const alvo = useRef<HTMLElement | null>(null)
-  const toque = (action: () => void) => (event: MouseEvent<HTMLElement>) => {
-    const doArrasto = event.detail > 0 && alvo.current === event.currentTarget
-    alvo.current = null
-    if (!doArrasto) action()
-  }
-  return { alvo, toque }
-}
-
-/**
- * Quanto o desenho encolheu (ou cresceu) na tela, medido na caixa em que a peça está. O contexto não
- * basta: o jogo chama o arraste antes de abrir a prancha, e a escala dela só existe lá dentro. Sem
- * essa conta a peça andava menos que o dedo e caía antes do lugar.
- */
-export function escalaNaTela(peca: HTMLElement, doContexto: number): number {
-  const caixa = peca.offsetParent
-  if (caixa instanceof HTMLElement && caixa.offsetWidth > 0) {
-    const medida = caixa.getBoundingClientRect().width / caixa.offsetWidth
-    if (Number.isFinite(medida) && medida > 0) return medida
-  }
-  return doContexto || 1
-}
+export { useToqueAposArrasto } from '../arraste'
 
 /**
  * Arrastar no desenho, em pixels do protótipo: a peça acompanha o dedo (`arrasto.dx/dy`); `onAnda`
  * recebe cada passo do dedo (o lápis que anda de ponto em ponto) e `onSolta` o deslocamento final.
  * Tocar sem arrastar é outro gesto (o `onClick` do botão); o clique que o navegador manda depois de
  * um arraste não conta (`toque`).
+ *
+ * A conta de onde a peça cai é uma função só do jogo (`alvoDe`): o soltar a usa, e `previa` a usa
+ * enquanto a peça está na mão, para o lugar acender antes (`data-fg-alvo`).
+ * `onSolta` devolve `true` quando a peça foi entregue e a que está no lugar já é outra (um monte).
  */
 export function useArrasto(
-  onSolta: (item: string, dx: number, dy: number) => void,
+  onSolta: (item: string, dx: number, dy: number) => unknown,
   onAnda?: (item: string, dx: number, dy: number) => void,
 ) {
   const escala = useContext(FaiscaEscala)
@@ -58,6 +41,13 @@ export function useArrasto(
     moved: boolean
   } | null>(null)
   const { alvo, toque } = useToqueAposArrasto()
+  const pouso = useRef<{ peca: HTMLElement; de: Caixa; escala: number } | null>(null)
+  // A peça solta desliza da mão até onde o jogo a pôs, sem voltar antes para a casa antiga.
+  useLayoutEffect(() => {
+    const solto = pouso.current
+    pouso.current = null
+    if (solto?.peca.isConnected && !arrasto) deslizarAte([solto.peca], solto.de, solto.escala)
+  }, [arrasto])
   const solta = useRef(onSolta)
   solta.current = onSolta
   const anda = useRef(onAnda)
@@ -92,7 +82,17 @@ export function useArrasto(
         setArrasto(null)
         if (!o?.moved) return
         alvo.current = event.currentTarget
-        solta.current(item, (event.clientX - o.x) / o.escala, (event.clientY - o.y) / o.escala)
+        const solto = {
+          peca: event.currentTarget,
+          de: event.currentTarget.getBoundingClientRect(),
+          escala: o.escala,
+        }
+        const entregue = solta.current(
+          item,
+          (event.clientX - o.x) / o.escala,
+          (event.clientY - o.y) / o.escala,
+        )
+        pouso.current = entregue === true ? null : solto
       },
       onPointerCancel() {
         origem.current = null
@@ -100,5 +100,8 @@ export function useArrasto(
       },
     }
   }
-  return { bind, toque, arrasto }
+  function previa<T>(alvoDe: (item: string, dx: number, dy: number) => T | null): T | null {
+    return arrasto ? alvoDe(arrasto.item, arrasto.dx, arrasto.dy) : null
+  }
+  return { bind, toque, arrasto, previa }
 }

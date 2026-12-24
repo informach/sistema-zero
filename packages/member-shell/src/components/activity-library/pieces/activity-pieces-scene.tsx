@@ -1,7 +1,7 @@
 'use client'
 
 import type { ActivityPiecesConfig, ActivityPiecesState } from '@sistemazero/core/activity-pieces'
-import { type KeyboardEvent, type PointerEvent, useMemo, useRef } from 'react'
+import { type KeyboardEvent, type PointerEvent, useLayoutEffect, useMemo, useRef } from 'react'
 import {
   type PieceView,
   pieceDepth,
@@ -19,6 +19,10 @@ type Props = {
   view: PieceView
   selected: string | null
   disabled: boolean
+  /** A peça que está na mão: ela passa por cima das outras. */
+  inHand?: string | null
+  /** A montagem como fica se a peça for solta agora (o contorno do lugar). */
+  landing?: ActivityPiecesState['arrangement'] | null
   onSelect: (id: string) => void
   onKeyAction: (id: string, event: KeyboardEvent<SVGGElement>) => void
   onDrag: (id: string, x: number, y: number) => void
@@ -33,6 +37,8 @@ export function ActivityPiecesScene({
   view,
   selected,
   disabled,
+  inHand = null,
+  landing = null,
   onSelect,
   onKeyAction,
   onDrag,
@@ -86,16 +92,48 @@ export function ActivityPiecesScene({
     drag.current = null
     if (event.currentTarget.hasPointerCapture(event.pointerId))
       event.currentTarget.releasePointerCapture(event.pointerId)
+    const de = canto(current.id)
+    if (de) pouso.current = { id: current.id, de }
     if (!disabled) onDrop(current.id)
   }
   const faceDepth = (face: (typeof scene.target)[number]) =>
     face.reduce((sum, point) => sum + pieceDepth(point, view), 0) / Math.max(1, face.length)
   const ordered = [...scene.pieces].sort(
-    (a, b) => faceDepth(a.faces.flat()) - faceDepth(b.faces.flat()),
+    (a, b) =>
+      (view === 'top' ? Number(a.id === inHand) - Number(b.id === inHand) : 0) ||
+      faceDepth(a.faces.flat()) - faceDepth(b.faces.flat()),
   )
+  const lugar = landing
+    ? piecesSceneGeometry(config.challenge, landing).pieces.find((piece) => piece.id === inHand)
+    : undefined
+  // A peça solta desliza até o encaixe, em vez de pular.
+  const root = useRef<SVGSVGElement>(null)
+  const pouso = useRef<{ id: string; de: ScenePoint } | null>(null)
+  const canto = (id: string): ScenePoint | null => {
+    const point = scene.pieces.find((piece) => piece.id === id)?.faces[0]?.[0]
+    return point ? projectPiecePoint(point, view) : null
+  }
+  useLayoutEffect(() => {
+    const solto = pouso.current
+    if (!solto || inHand) return
+    pouso.current = null
+    const para = canto(solto.id)
+    const peca = [...(root.current?.querySelectorAll<SVGGElement>('[data-piece]') ?? [])].find(
+      (el) => el.dataset.piece === solto.id,
+    )
+    if (!para || !peca || typeof peca.animate !== 'function') return
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
+    const [dx, dy] = [solto.de[0] - para[0], solto.de[1] - para[1]]
+    if (Math.hypot(dx, dy) < 0.01) return
+    peca.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'translate(0, 0)' }], {
+      duration: 170,
+      easing: 'cubic-bezier(.2,.8,.3,1)',
+    })
+  })
 
   return (
     <svg
+      ref={root}
       viewBox={viewBox}
       role="group"
       aria-labelledby={`${id}-scene-title ${id}-scene-help`}
@@ -130,9 +168,25 @@ export function ActivityPiecesScene({
           <polygon key={`target-${pieceFaceKey(face)}`} points={polygon(face)} />
         ))}
       </g>
+      {lugar ? (
+        <g
+          data-piece-landing=""
+          pointerEvents="none"
+          fill="#ffc02e"
+          fillOpacity={0.35}
+          stroke="#e8a317"
+          strokeWidth={0.08}
+          strokeLinejoin="round"
+        >
+          {lugar.faces.map((face) => (
+            <polygon key={`landing-${pieceFaceKey(face)}`} points={polygon(face)} />
+          ))}
+        </g>
+      ) : null}
       {ordered.map((piece) => (
         <g
           key={piece.id}
+          data-piece={piece.id}
           role="button"
           tabIndex={disabled ? -1 : 0}
           aria-label={`Selecionar ${piece.name}`}

@@ -1,5 +1,26 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## O arraste das bibliotecas: vale o lugar da peça (24/12/2026)
+
+Pedido dela: encaixar peças estava muito ruim. As regras moram em `activity-library/games/arraste.ts` e valem para
+todos os jogos (`useFaiscaDrag`; no Explorador, `explorador/use-arrasto.ts`, que devolve `previa`):
+- Vale o lugar da PEÇA, nunca o do dedo (ele só desempata). Solta perto, ela desliza até o lugar mais próximo
+  (`FOLGA_DO_IMA`). O lugar acende antes de soltar (`data-fg-alvo`). O ímã não sabe a resposta: lugar errado
+  continua errado.
+- `pode(item, alvo)` diz quais lugares servem para a peça; sem ele, o ímã puxa para um lugar que recusa.
+  Jogo novo com `useArrasto` tem UMA função `alvoDe`, usada pelo soltar e pela `previa`.
+- Num monte de peças iguais, TODAS se arrastam (nome próprio por peça: `cubo-0`, `cubo-1`). Só a de cima
+  arrastável parece quebrado.
+- Malhas: `faiscaCantoMaisPerto` e `faiscaCantoPelaCasa` (core). Tangram e parentes: `assentar`
+  (`core/activity-pieces/mesa-estado.ts`); a peça na mão passa por cima das outras, prende primeiro na figura e
+  puxa as que ainda estavam soltas. As posições têm seis casas decimais: com três, a cruz grega e o T de quatro
+  prontos não contavam como prontos.
+- O desenho mais largo que o cartão é montado na largura de que precisa e encolhe (`larguraQuePassa`,
+  `faisca-game-stage.tsx`). A mão das demonstrações é uma só, preenchida: `mao-da-demonstracao.tsx`.
+- Conferência em navegador (Kids, `tests/visual/`, com `serve-activity-interactive-preview.ts` no ar; ele monta o
+  pacote ao subir, então suba de novo depois de editar): `arrastar-atividades.mjs --so=<nivel> [--toque]
+  [--parte=1/2]` pega cada peça por três pontos; `varrer-atividades.mjs --so=<nivel>` acha o que passa do cartão.
+
 ## Trocar de parte na hora e a releitura só da aula (24/12/2026)
 
 Pedido dela: ir para a próxima parte ou a anterior demorava e piscava. Medido no navegador, com 600 ms de

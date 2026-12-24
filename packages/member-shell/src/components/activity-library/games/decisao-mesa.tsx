@@ -10,6 +10,7 @@ import {
 import { BUILTIN_ART } from '@sistemazero/edisvg/builtins'
 import { ArrowRight, Check, RotateCcw, Undo2 } from 'lucide-react'
 import { type PointerEvent, type ReactNode, useLayoutEffect, useRef } from 'react'
+import { type Caixa, deslocar, escolherLugar } from './arraste'
 import { FaiscaFinArt } from './faisca-fin-art'
 import { FiguraPlano } from './plano-pecas'
 
@@ -195,6 +196,9 @@ export function MesaDecisao({
     ghost: HTMLElement | null
     from: string
     action: number
+    caixa: Caixa
+    lugares: { el: HTMLElement; valor: string; caixa: Caixa }[]
+    aceso: HTMLElement | null
   } | null>(null)
   const skip = useRef(false)
   const { counts } = mesaDecisao(s, moves)
@@ -219,7 +223,41 @@ export function MesaDecisao({
     if (!e.isPrimary || e.button !== 0 || disabled) return
     skip.current = false
     e.currentTarget.setPointerCapture(e.pointerId)
-    drag.current = { x: e.clientX, y: e.clientY, ghost: null, from, action: i }
+    const arte = e.currentTarget.querySelector('.dec-art') ?? e.currentTarget
+    drag.current = {
+      x: e.clientX,
+      y: e.clientY,
+      ghost: null,
+      from,
+      action: i,
+      caixa: arte.getBoundingClientRect(),
+      lugares: [],
+      aceso: null,
+    }
+  }
+  /** O lugar em que a peça cai se for solta agora: vale o lugar da peça, com o mesmo ímã dos jogos. */
+  function lugarDe(e: PointerEvent) {
+    const d = drag.current
+    if (!d) return null
+    const tipo = { source: 'place', shelf: 'basket', basket: 'return' }[d.from]
+    if (!d.lugares.length)
+      d.lugares = [...(root.current?.querySelectorAll<HTMLElement>('[data-drop]') ?? [])]
+        .filter((el) => el.dataset.drop === tipo)
+        .map((el, i) => ({ el, valor: String(i), caixa: el.getBoundingClientRect() }))
+    const lugar = escolherLugar({
+      peca: deslocar(d.caixa, e.clientX - d.x, e.clientY - d.y),
+      origem: d.caixa,
+      dedo: { x: e.clientX, y: e.clientY },
+      lugares: d.lugares,
+    })
+    return lugar ? (d.lugares[Number(lugar.valor)]?.el ?? null) : null
+  }
+  function acende(el: HTMLElement | null) {
+    const d = drag.current
+    if (!d || d.aceso === el) return
+    d.aceso?.removeAttribute('data-fg-alvo')
+    el?.setAttribute('data-fg-alvo', '')
+    d.aceso = el
   }
   function move(e: PointerEvent) {
     const d = drag.current
@@ -232,25 +270,26 @@ export function MesaDecisao({
       root.current?.append(ghost)
       d.ghost = ghost
     }
-    if (d.ghost)
-      d.ghost.style.transform = `translate(${e.clientX}px,${e.clientY}px) translate(-50%,-50%)`
+    if (d.ghost) {
+      // A figura anda de onde estava, no mesmo ponto em que a criança a pegou.
+      const x = d.caixa.left + d.caixa.width / 2 + e.clientX - d.x
+      const y = d.caixa.top + d.caixa.height / 2 + e.clientY - d.y
+      d.ghost.style.transform = `translate(${x}px,${y}px) translate(-50%,-50%)`
+      acende(lugarDe(e))
+    }
   }
   function end(e: PointerEvent) {
     if (!e.isPrimary) return
     const d = drag.current
+    const target = d?.ghost ? lugarDe(e) : null
+    acende(null)
     drag.current = null
     if (!d?.ghost) return
     d.ghost.remove()
     skip.current = true
     if (e.type === 'pointercancel') return
-    const target = document
-      .elementFromPoint(e.clientX, e.clientY)
-      ?.closest<HTMLElement>('[data-drop]')
-    if (!target || !root.current?.contains(target)) return
-    const to = target.dataset.drop
-    if (d.from === 'source' && to === 'place') act(Number(target.dataset.action))
-    if ((d.from === 'shelf' && to === 'basket') || (d.from === 'basket' && to === 'return'))
-      act(d.action)
+    if (!target) return
+    act(d.from === 'source' ? Number(target.dataset.action) : d.action)
   }
   const tile = (i: number, content: ReactNode, cls = '', from = '', label = '', drop = false) => (
     <button

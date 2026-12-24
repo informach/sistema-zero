@@ -363,3 +363,10 @@
     transition: none;
   }
 }
+
+/* O lugar em que a peça vai cair, enquanto ela está na mão (`games/arraste.ts`). */
+[data-fg-alvo] {
+  outline: 6px solid #ffc02e;
+  outline-offset: -3px;
+  box-shadow: 0 0 0 9px rgb(255 192 46 / 0.35);
+}

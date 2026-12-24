@@ -600,7 +600,6 @@ button.fp-wallet {
   left: 25%;
   width: 6cqw;
   height: 6cqw;
-  stroke-width: 1.6;
   transition: all 0.55s;
   filter: drop-shadow(0 3px 2px #0f1a3320);
 }

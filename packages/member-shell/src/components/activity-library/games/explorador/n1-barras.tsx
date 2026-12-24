@@ -117,6 +117,12 @@ export function InvBarrasGame({
       if (dist < 90) devolver()
     } else if (dist > 50) tirar()
   })
+  /** O pedaço que está fora caiu perto do lugar dele na barra. */
+  const aceso = arrasto.previa((_item, dx, dy) =>
+    play.pedaco === 'fora' && Math.hypot(fora.x + dx - casa.x, fora.y + dy - casa.y) < 90
+      ? true
+      : null,
+  )
 
   const semPeca = pedaco === 'fora' && D > 0
   const tremeIguais = treme === 'iguais' || marks.has('iguais')
@@ -204,8 +210,9 @@ export function InvBarrasGame({
           {v2 !== null || acertou ? m : '?'}
         </span>
       ))}
-      {pedaco === 'fora' && D > 0 && v2 !== null ? (
+      {pedaco === 'fora' && D > 0 && (v2 !== null || aceso) ? (
         <span
+          data-fg-alvo={aceso ? '' : undefined}
           aria-hidden="true"
           style={{
             ...em(casa.x, Y1, D * u, BH),

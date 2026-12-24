@@ -101,11 +101,14 @@ export function CarrinhosView({
     setPicked(null)
     mudar(play.nestOf.map((v, i) => (i === kid ? null : v)))
   }
-  const drag = useFaiscaDrag((item, target) => {
-    const kid = Number(item)
-    if (target.startsWith('carro-')) sentar(kid, Number(target.slice(6)))
-    else if (target === 'chao' && play.nestOf[kid] !== null) descer(kid)
-  })
+  const drag = useFaiscaDrag(
+    (item, target) => {
+      const kid = Number(item)
+      if (target.startsWith('carro-')) sentar(kid, Number(target.slice(6)))
+      else if (target === 'chao' && play.nestOf[kid] !== null) descer(kid)
+    },
+    { pode: (kid, alvo) => alvo.startsWith('carro-') || play.nestOf[Number(kid)] !== null },
+  )
 
   /** A criança e o toque dela: no chão, 92 × 92 (o vão entre elas conta); no carro, o lugar todo. */
   const crianca = (kid: number, toque: Readonly<{ width: number; height: number }>) => {

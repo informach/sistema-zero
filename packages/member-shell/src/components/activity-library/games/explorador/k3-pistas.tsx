@@ -278,14 +278,21 @@ function Momento1({
     }
     colocar(sel)
   }
-  const drag = useX3Arrasto((item, dx, dy) => {
-    const desenho = item.slice('desenho-'.length) as Pintura
-    const [x, y] = CASA[AULA_CON_PINTURAS.indexOf(desenho)] ?? [0, 0]
+  /** O desenho está em cima da lacuna do registro. */
+  function alvoDe(item: string, dx: number, dy: number): true | null {
+    const [x, y] = CASA[AULA_CON_PINTURAS.indexOf(item.slice('desenho-'.length) as Pintura)] ?? [
+      0, 0,
+    ]
     const cx = x + dx + 70
     const cy = y + dy + 56
-    if (Math.abs(cx - (BOX.x + BOX.w / 2)) < 110 && Math.abs(cy - (BOX.y + BOX.h / 2)) < 100)
-      colocar(desenho)
+    return Math.abs(cx - (BOX.x + BOX.w / 2)) < 110 && Math.abs(cy - (BOX.y + BOX.h / 2)) < 100
+      ? true
+      : null
+  }
+  const drag = useX3Arrasto((item, dx, dy) => {
+    if (alvoDe(item, dx, dy)) colocar(item.slice('desenho-'.length) as Pintura)
   })
+  const aceso = drag.previa(alvoDe)
   const placaAcesa = !base.leu && !parado
   const cartaoAceso = base.leu && !base.olhou && !parado
   const desenhoErrado = play.desenho !== null && marks.has(`desenho-${play.desenho}`)
@@ -496,6 +503,7 @@ function Momento1({
           </span>
           <button
             type="button"
+            data-fg-alvo={aceso ? '' : undefined}
             aria-label="Lacuna do registro"
             disabled={parado}
             onClick={tocarLacuna}

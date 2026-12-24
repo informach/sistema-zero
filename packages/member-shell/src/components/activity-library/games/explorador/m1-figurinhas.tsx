@@ -406,11 +406,14 @@ function Comparar({
   const dar = (barra: boolean) => mudar(barra ? { tens: tens + 1, ones } : { tens, ones: ones + 1 })
   const devolver = (barra: boolean) =>
     mudar(barra ? { tens: tens - 1, ones } : { tens, ones: ones - 1 })
-  const drag = useFaiscaDrag((item, target) => {
-    const [de, tipo] = item.split('-')
-    if (de === 'loja' && target === 'debinha') dar(tipo === 'barra')
-    if (de === 'deb' && target === 'loja') devolver(tipo === 'barra')
-  })
+  const drag = useFaiscaDrag(
+    (item, target) => {
+      const [de, tipo] = item.split('-')
+      if (de === 'loja' && target === 'debinha') dar(tipo === 'barra')
+      if (de === 'deb' && target === 'loja') devolver(tipo === 'barra')
+    },
+    { pode: (item, alvo) => alvo === (item.startsWith('loja') ? 'debinha' : 'loja') },
+  )
 
   type Item = { key: string; x: number; y: number; barra: boolean }
   const fixos: (Item & { cor: string })[] = []
