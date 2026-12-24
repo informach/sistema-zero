@@ -196,6 +196,8 @@ test('a sala da turma: abre no Estúdio da aula, o colega entra, a outra turma n
   await expect(room.locator('[data-online-status]')).toContainText('Na sala: 2 de 4', {
     timeout: 30_000,
   })
+  // O jogo da sala chegou à página do colega (o nome no topo sai da mesma leitura da partida).
+  await expect(colega.page.getByText('Coleta da turma')).toBeVisible({ timeout: 30_000 })
   const generation = Number(new URL(colega.page.url()).searchParams.get('g'))
 
   // A rota do ambiente Python da escola, pela página real do tablet: com lugar e a geração certa,
@@ -236,13 +238,15 @@ test('a sala da turma: abre no Estúdio da aula, o colega entra, a outra turma n
     {},
     outra.sessionId,
   )
-  expect(asked.status).toBe(403)
+  // A sala de outra turma não existe para ela (a mesma recusa de uma sala que acabou).
+  expect(asked).toEqual({ status: 404, code: 'INVITE_INVALID' })
   const python = await fromTablet(
     outra.page,
     `/api/escola/salas/${opened.roomId}/ambiente-python`,
     { generation },
     outra.sessionId,
   )
+  console.log(`[ensaio] ambiente Python da outra turma: ${JSON.stringify(python)}`)
   expect([403, 404], `ambiente Python da outra turma: ${JSON.stringify(python)}`).toContain(
     python.status,
   )
