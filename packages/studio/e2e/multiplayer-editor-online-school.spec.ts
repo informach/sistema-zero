@@ -81,7 +81,8 @@ function fromTablet(page: Page, path: string, body: unknown, session: string) {
 /** Um aluno da escola num tablet novo do navegador, depois da entrada real. */
 async function pupilTablet(browser: Browser, who: 'colega' | 'outra') {
   const pupil = await ensaio<SchoolTabletPupil>(`/ensaio/escola/aluno?quem=${who}`)
-  const page = await (await browser.newContext()).newPage()
+  // O app Kids do ensaio é HTTPS com o certificado do próprio ensaio (`kids-family.ts`).
+  const page = await (await browser.newContext({ ignoreHTTPSErrors: true })).newPage()
   watch(page, who)
   const sessionId = await enterSchoolTablet(page, pupil)
   return { page, pupil, sessionId }
@@ -98,7 +99,7 @@ test('a sala da turma: abre no Estúdio da aula, o colega entra, a outra turma n
 
   // A autora entra no tablet e abre a aula pela atividade que a professora mandou.
   const author = await (
-    await browser.newContext({ viewport: { width: 1440, height: 1000 } })
+    await browser.newContext({ viewport: { width: 1440, height: 1000 }, ignoreHTTPSErrors: true })
   ).newPage()
   watch(author, 'autora')
   await enterSchoolTablet(author, autora)

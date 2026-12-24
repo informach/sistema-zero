@@ -269,11 +269,25 @@ export async function startPlayMembers(
 }
 
 /**
+ * O certificado do app Kids do ensaio (`MP_ONLINE_STACK_KIDS_TLS_*`), quando quem sobe o ensaio o
+ * gerou antes: os servidores do ensaio confiam nele pelo `NODE_EXTRA_CA_CERTS` (a aula do tablet: o
+ * BFF e o serviço de salas leem o armazenamento pela porta única). Sem ele, `loopbackCertificate`.
+ */
+function trustedKidsCertificate(): { cert: string; key: string; certFile: string } | null {
+  const certFile = process.env.MP_ONLINE_STACK_KIDS_TLS_CERT
+  const key = process.env.MP_ONLINE_STACK_KIDS_TLS_KEY
+  if (!certFile || !key) return null
+  return { cert: readFileSync(certFile, 'utf8'), key: readFileSync(key, 'utf8'), certFile }
+}
+
+/**
  * O certificado do ensaio, só para 127.0.0.1. Com o certificado de teste do executor Python
  * (`MP_ONLINE_STACK_PYTHON_TLS_*`, o ensaio Python do app Kids), o app usa o mesmo: o Chromium
  * confia só nele, pela chave pública. Sem ele, um certificado de um dia, sorteado a cada ensaio.
  */
 function loopbackCertificate(): { cert: string; key: string } {
+  const trusted = trustedKidsCertificate()
+  if (trusted) return { cert: trusted.cert, key: trusted.key }
   const cert = process.env.MP_ONLINE_STACK_PYTHON_TLS_CERT
   const key = process.env.MP_ONLINE_STACK_PYTHON_TLS_KEY
   if (cert && key) return { cert: readFileSync(cert, 'utf8'), key: readFileSync(key, 'utf8') }
@@ -311,6 +325,16 @@ function loopbackCertificate(): { cert: string; key: string } {
   } finally {
     rmSync(dir, { recursive: true, force: true })
   }
+}
+
+/** O arquivo do certificado em que o app confia para ler o armazenamento pela porta única. */
+function storageTrust(): string {
+  const trusted = trustedKidsCertificate()
+  if (!trusted)
+    throw new Error(
+      'A aula do tablet precisa do certificado do app Kids do ensaio (MP_ONLINE_STACK_KIDS_TLS_*).',
+    )
+  return trusted.certFile
 }
 
 export interface KidsApp {
@@ -391,6 +415,8 @@ export async function startKidsApp(input: {
       MULTIPLAYER_SOCKET_URL: origin,
       ...(input.storage
         ? {
+            // O S3 do ensaio fica atrás da porta única (HTTPS com o certificado do ensaio).
+            NODE_EXTRA_CA_CERTS: storageTrust(),
             R2_ACCOUNT_ID: 'ensaio',
             R2_ACCESS_KEY_ID: input.storage.accessKeyId,
             R2_SECRET_ACCESS_KEY: input.storage.secretAccessKey,

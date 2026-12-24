@@ -1,3 +1,7 @@
+import { execFileSync } from 'node:child_process'
+import { mkdtempSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { defineConfig, devices } from '@playwright/test'
 
 /**
@@ -16,6 +20,43 @@ const stackPort = Number(process.env.MP_ONLINE_STACK_PORT ?? 5412)
 const kidsPort = Number(process.env.MP_ONLINE_STACK_KIDS_PORT ?? 5420)
 const baseURL = `http://127.0.0.1:${editorPort}`
 const outputDir = process.env.PLAYWRIGHT_OUTPUT_DIR ?? './.cache/multiplayer-online-school-results'
+
+/**
+ * O certificado do app Kids do ensaio (HTTPS na porta única, só 127.0.0.1, um dia), gerado uma vez
+ * por execução no processo principal: o ensaio serve o app com ele e o BFF do app e o serviço de
+ * salas confiam nele (`NODE_EXTRA_CA_CERTS`) para ler o armazenamento S3 atrás da porta.
+ */
+function kidsCertificate(): { cert: string; key: string } {
+  const cert = process.env.MP_ONLINE_STACK_KIDS_TLS_CERT
+  const key = process.env.MP_ONLINE_STACK_KIDS_TLS_KEY
+  if (cert && key) return { cert, key }
+  const dir = mkdtempSync(join(tmpdir(), 'sz-ensaio-escola-tls-'))
+  const made = { cert: join(dir, 'cert.pem'), key: join(dir, 'key.pem') }
+  execFileSync('openssl', [
+    'req',
+    '-x509',
+    '-newkey',
+    'ec',
+    '-pkeyopt',
+    'ec_paramgen_curve:prime256v1',
+    '-nodes',
+    '-days',
+    '1',
+    '-subj',
+    '/CN=127.0.0.1',
+    '-addext',
+    'subjectAltName=IP:127.0.0.1',
+    '-keyout',
+    made.key,
+    '-out',
+    made.cert,
+  ])
+  // Os processos de teste herdam: o certificado é o mesmo em toda a execução.
+  process.env.MP_ONLINE_STACK_KIDS_TLS_CERT = made.cert
+  process.env.MP_ONLINE_STACK_KIDS_TLS_KEY = made.key
+  return made
+}
+const tls = kidsCertificate()
 
 export default defineConfig({
   testDir: './e2e',
@@ -44,6 +85,9 @@ export default defineConfig({
         MP_ONLINE_STACK_KIDS: '1',
         MP_ONLINE_STACK_SCHOOL: '1',
         MP_ONLINE_STACK_SCHOOL_LESSON: '1',
+        MP_ONLINE_STACK_KIDS_TLS_CERT: tls.cert,
+        MP_ONLINE_STACK_KIDS_TLS_KEY: tls.key,
+        NODE_EXTRA_CA_CERTS: tls.cert,
         MP_ONLINE_STACK_KIDS_PORT: String(kidsPort),
         MULTIPLAYER_REQUIRE_QUALIFIED_KERNEL: '1',
       },

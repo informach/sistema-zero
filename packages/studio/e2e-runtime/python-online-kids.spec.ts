@@ -445,7 +445,7 @@ test('o colega da turma joga pelo tablet a sala do Turtle aberta na aba "Jogar c
 
   // O colega da turma: entra pela entrada real do tablet (o Auth emite a sessão do crachá).
   const pupil = await ensaio<SchoolTabletPupil>('/ensaio/escola/aluno?quem=colega')
-  const colega = await (await browser.newContext()).newPage()
+  const colega = await kidsWindow(browser)
   const colegaErrors = watch(colega, 'colega')
   await enterSchoolTablet(colega, pupil)
   await colega.goto(`${pupil.origin}/escola/salas`)
