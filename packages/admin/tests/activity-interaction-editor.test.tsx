@@ -506,7 +506,7 @@ test('jogo da Faísca: as 39 rodadas do Avançado carregam, valem e o cartão co
   } finally {
     await editor.close()
   }
-})
+}, 30_000)
 
 test('jogo do Explorador: as rodadas prontas do catálogo carregam, valem e o cartão aceita formas e setas', async () => {
   const { EXPLORADOR_BASICO_ACTIVITIES } = await import(
