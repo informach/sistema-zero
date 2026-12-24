@@ -42,6 +42,7 @@ import { Dialog, isMoldaDialogOpen } from '../../ui/Dialog'
 import { Crosshair, Focus, Ghost } from '../../ui/icons'
 import { isTypingTarget } from '../../ui/interaction'
 import { DeferredModule } from '../DeferredEditor'
+import { SceneFaceTool } from '../model/Carinhas3D'
 import { WorkspaceInspector } from '../model/WorkspaceInspector'
 import { type ResyncToStudio, useStudioResync } from '../useStudioResync'
 import type { SceneBooleanPreview } from './SceneBooleanPanel'
@@ -711,7 +712,17 @@ export function SceneWorkshop({
       <SceneWorkshopBar
         frame={frame}
         requestTransition={workshop.requestTransition}
-        help={<SceneFirstSteps key={document.id} compact inline context={mode} />}
+        help={
+          <>
+            <SceneFaceTool
+              disabled={!can('model.pieces')}
+              model={document}
+              selected={selected}
+              run={run}
+            />
+            <SceneFirstSteps key={document.id} compact inline context={mode} />
+          </>
+        }
         editor={editor}
         name={document.name}
         tabs={

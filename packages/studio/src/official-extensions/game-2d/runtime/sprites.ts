@@ -143,7 +143,7 @@ export function composeGameTwoDSpritesRuntime(nativeHost: boolean): string {
     }
     if (imageCache[url]) return imageCache[url];
     /** @type {{ img: HTMLImageElement | null, loaded: boolean, failed: boolean, url: string }} */
-    var handle = { img: null, loaded: false, failed: false, url: url };
+    var handle = { img: null, loaded: false, failed: false, url: url, assetName: known ? source : '' };
     try {
       var im = new Image();
       handle.img = im;
@@ -616,7 +616,7 @@ export function composeGameTwoDSpritesRuntime(nativeHost: boolean): string {
    * Desenha UM quadro (índice) de uma spritesheet na posição/tamanho dados.
    * Placeholder cinza se a imagem ainda não carregou.
    */
-  function drawFrame(ctx, sheet, index, x, y, width, height) {
+  function drawFrame(ctx, sheet, index, x, y, width, height, carinha) {
     if (!ctx) return;
     var dx = _finiteNumber(x, 0), dy = _finiteNumber(y, 0);
     var img = sheet && sheet.image && sheet.image.loaded ? sheet.image.img : null;
@@ -631,6 +631,8 @@ export function composeGameTwoDSpritesRuntime(nativeHost: boolean): string {
     var i = Math.max(0, Math.floor(_finiteNumber(index, 0)));
     var sx = (i % cols) * fw;
     var sy = Math.floor(i / cols) * fh;
+    var q = window.SZCarinhas && window.SZCarinhas.quadro(ASSET_META[sheet.assetName], img, carinha, i);
+    if (q) { sx = q.sx; sy = q.sy; fw = q.sw; fh = q.sh; }
     var dw = _finiteNumber(width, fw);
     var dh = _finiteNumber(height, fh);
     _crispDraw(ctx, _isVectorImage(sheet.image) ? 0 : fw, dw, function () { ctx.drawImage(img, sx, sy, fw, fh, dx, dy, dw, dh); });
@@ -722,13 +724,14 @@ export function composeGameTwoDSpritesRuntime(nativeHost: boolean): string {
       // UMA VEZ trava no ultimo quadro; a normal da a volta (o "%" era a unica
       // coisa que existia aqui, e era o que tornava TODA animacao um loop).
       var idx = a.from + (a.once ? Math.min(frames - 1, passo) : passo % frames);
-      drawFrame(ctx, a.sheet, idx, sprite.x, sprite.y, sprite.w, sprite.h);
+      drawFrame(ctx, a.sheet, idx, sprite.x, sprite.y, sprite.w, sprite.h, sprite.carinha);
       return;
     }
     if (sprite.image && sprite.image.loaded && sprite.image.img) {
       var fimg = sprite.image.img;
       var okDraw = _crispDraw(ctx, _isVectorImage(sprite.image) ? 0 : (fimg.naturalWidth || sprite.w), sprite.w, function () {
-        ctx.drawImage(fimg, sprite.x, sprite.y, sprite.w, sprite.h);
+        if (!window.SZCarinhas || !window.SZCarinhas.desenhar(ctx, ASSET_META[sprite.image.assetName], fimg, sprite.carinha, sprite.x, sprite.y, sprite.w, sprite.h, 0))
+          ctx.drawImage(fimg, sprite.x, sprite.y, sprite.w, sprite.h);
       });
       if (okDraw) return;
     }

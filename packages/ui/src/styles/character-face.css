@@ -1,0 +1,289 @@
+:is([data-pinta-theme], [data-molda-theme]) .pin-face-launch,
+:is([data-pinta-theme], [data-molda-theme]) .pin-faces button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.38rem;
+  border-radius: var(--pf-radius, 0.65rem);
+  min-height: var(--pf-hit, 2.5rem);
+  padding: 0.35rem 0.6rem;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  border: 1px solid var(--color-pin-border, var(--sz-tool-line, #ddd9d1));
+  background: var(--color-pin-surface, var(--sz-tool-surface, #fffdf9));
+}
+:is([data-pinta-theme], [data-molda-theme]) .pin-faces {
+  --pf-radius: 0.72rem;
+  --pf-hit: 2.6rem;
+  --pf-tint: color-mix(
+    in oklab,
+    var(--color-pin-accent, var(--sz-tool-accent, #165dbb)) 11%,
+    var(--color-pin-surface, var(--sz-tool-surface, #fffdf9))
+  );
+  margin: auto;
+  width: min(58rem, 96vw);
+  max-width: 96vw;
+  max-height: 95dvh;
+  overflow: auto;
+  background: var(--color-pin-surface, var(--sz-tool-surface, #fffdf9));
+  color: var(--color-pin-text, var(--sz-tool-ink, #161929));
+  padding: 0;
+  font: inherit;
+  font-size: 0.92rem;
+  border: 1px solid var(--color-pin-border, var(--sz-tool-line, #ddd9d1));
+  border-radius: calc(var(--pf-radius) * 1.6);
+  box-shadow: 0 22px 72px #07163245;
+}
+.pin-faces::backdrop {
+  background: #06193080;
+  backdrop-filter: blur(4px);
+}
+:is([data-pinta-theme], [data-molda-theme])
+  .pin-faces:is([data-band="faisca"], [data-band="explorador"]) {
+  --pf-radius: 1.1rem;
+  --pf-hit: 2.85rem;
+  font-size: 1rem;
+}
+.pin-faces :is(header, footer),
+.pf-tools,
+.pf-choices,
+.pf-tabs,
+.pf-colors,
+.pf-mix,
+.pf-paint,
+.pf-options p,
+.pf-tools label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.pin-faces header,
+.pin-faces footer {
+  padding: 0.75rem 1.15rem;
+  background: var(--color-pin-surface, var(--sz-tool-surface, #fffdf9));
+}
+.pin-faces header {
+  border-bottom: 1px solid var(--color-pin-border, var(--sz-tool-line, #ddd9d1));
+  background: var(--pf-tint);
+}
+.pin-faces h2 {
+  font-size: 1.28rem;
+  font-weight: 850;
+  margin: 0 auto 0 0;
+}
+.pin-faces footer {
+  border-top: 1px solid var(--color-pin-border, var(--sz-tool-line, #ddd9d1));
+  justify-content: flex-end;
+}
+.pin-faces footer button[aria-label] {
+  margin-right: auto;
+}
+:is([data-pinta-theme], [data-molda-theme]) .pin-faces button:hover:not(:disabled) {
+  border-color: var(--color-pin-accent, var(--sz-tool-accent, #165dbb));
+}
+:is([data-pinta-theme], [data-molda-theme]) .pin-faces button[aria-pressed="true"] {
+  background: var(--pf-tint);
+  color: var(--color-pin-accent, var(--sz-tool-accent, #165dbb));
+  border-color: var(--color-pin-accent, var(--sz-tool-accent, #165dbb));
+  box-shadow: inset 0 0 0 1.5px var(--color-pin-accent, var(--sz-tool-accent, #165dbb));
+}
+:is([data-pinta-theme], [data-molda-theme]) .pin-faces button.pf-save {
+  background: var(--color-pin-accent, var(--sz-tool-accent, #165dbb));
+  color: var(--color-pin-accent-fg, var(--sz-tool-on-accent, white));
+  border-color: transparent;
+  padding-inline: 1.4rem;
+}
+.pin-faces button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.pin-faces button:focus-visible,
+.pf-paper:focus-visible {
+  outline: 3px solid var(--color-pin-accent, var(--sz-tool-accent, #165dbb));
+  outline-offset: 2px;
+}
+.pf-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  padding: 1.1rem;
+}
+.pf-preview,
+.pf-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.72rem;
+  min-width: 0;
+}
+.pf-board {
+  container-type: size;
+  display: grid;
+  place-items: center;
+  flex: 1;
+  min-height: clamp(13rem, 35dvh, 22rem);
+  border-radius: var(--pf-radius);
+  overflow: hidden;
+  background: var(--color-pin-bg, var(--sz-tool-bg, #faf8ef));
+  border: 1px solid var(--color-pin-border, var(--sz-tool-line, #ddd9d1));
+}
+:is([data-pinta-theme], [data-molda-theme]) .pin-faces button.pf-paper,
+.pf-paint > svg {
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  min-height: 0;
+  touch-action: none;
+  position: relative;
+  cursor: move;
+  background-color: #fff;
+  background-image: repeating-conic-gradient(#eff3f8 0 25%, transparent 0 50%);
+  background-size: 22px 22px;
+}
+.pf-paper > * {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.pf-tools label {
+  min-width: 0;
+  flex: 1;
+  padding: 0.52rem;
+  background: var(--color-pin-bg, var(--sz-tool-bg, #faf8ef));
+  border-radius: var(--pf-radius);
+}
+.pf-tools input {
+  width: 100%;
+  min-width: 0;
+  accent-color: var(--color-pin-accent, var(--sz-tool-accent, #165dbb));
+}
+.pin-faces :is(button, label, p) > svg {
+  flex: none;
+}
+.pf-options p {
+  min-height: 2.6rem;
+  font-size: 0.93em;
+  line-height: 1.35;
+  margin: 0;
+  color: var(--color-pin-text-soft, var(--sz-tool-muted, #536076));
+}
+.pf-choices,
+.pf-tabs,
+.pf-colors {
+  gap: 0.3rem;
+}
+:is([data-pinta-theme], [data-molda-theme])
+  .pin-faces
+  :is(.pf-choices, .pf-tabs, .pf-colors, .pf-mix)
+  button {
+  flex: 1;
+  min-width: 0;
+  padding: 0.25rem;
+  font-size: 0.85em;
+}
+:is([data-pinta-theme], [data-molda-theme]) .pin-faces .pf-choices button,
+.pin-faces .pf-styles button {
+  flex-direction: column;
+  font-size: 0.8em;
+  gap: 0.12rem;
+}
+.pf-choices img,
+.pf-styles img,
+.pf-mix img {
+  border-radius: 50%;
+  width: 2.55rem;
+  background: #ffdb72;
+  box-shadow: inset 0 -3px #61280012;
+}
+.pf-choices button:nth-child(3) img,
+.pf-styles button:nth-child(4) img {
+  background: #9bdeff;
+}
+.pf-choices button:nth-child(4) img,
+.pf-styles button:nth-child(3) img {
+  background: #ffac88;
+}
+.pf-choices button:nth-child(5) img,
+.pf-styles button:nth-child(5) img {
+  background: #d3bfff;
+}
+.pf-styles button:nth-child(2) img {
+  background: #95efce;
+}
+.pf-styles button:nth-child(6) img {
+  background: #ffbfdf;
+}
+.pf-styles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+  flex: 1;
+}
+.pf-styles img {
+  width: min(100%, 5rem);
+}
+.pf-mix strong {
+  width: 32%;
+  font-size: 0.88em;
+}
+.pf-colors span {
+  border-radius: 50%;
+  width: 1.6rem;
+  aspect-ratio: 1;
+  box-shadow: 0 0 0 1px #0002;
+}
+.pf-paint {
+  justify-content: center;
+}
+.pf-paint > svg {
+  cursor: crosshair;
+  width: min(62%, 14rem);
+  border-radius: var(--pf-radius);
+  border: 1px solid var(--color-pin-border, var(--sz-tool-line, #ddd9d1));
+}
+.pf-paint div {
+  display: grid;
+  gap: 0.5rem;
+  text-align: center;
+  font-size: 0.85em;
+}
+@media (max-width: 780px) {
+  .pf-body {
+    grid-template-columns: 1fr;
+    gap: 0.7rem;
+    padding: 0.75rem;
+  }
+  .pf-board {
+    min-height: clamp(9rem, 25dvh, 16rem);
+  }
+  .pf-styles img {
+    width: 3.2rem;
+  }
+  .pf-preview,
+  .pf-options {
+    gap: 0.4rem;
+  }
+  .pin-faces footer {
+    position: sticky;
+    bottom: 0;
+    padding: 0.5rem;
+    z-index: 1;
+  }
+  .pin-faces .pf-options p {
+    font-size: 0.84em;
+    min-height: auto;
+  }
+  :is([data-pinta-theme], [data-molda-theme]) .pin-faces .pf-choices button {
+    font-size: 0.66rem;
+  }
+  :is([data-pinta-theme], [data-molda-theme]) .pin-faces .pf-tabs button {
+    font-size: 0.75rem;
+    gap: 0.12rem;
+  }
+  :is([data-pinta-theme], [data-molda-theme]) .pin-faces button.pf-save {
+    padding-inline: 0.6rem;
+  }
+}
