@@ -164,3 +164,16 @@ a qualidade. Os modos manuais, os passos de simulação e o limite de atraso da 
 O teste em `world-3d/__tests__/runtimeRobustness.test.ts` reproduz uma pausa seguida de
 quatro quadros por segundo e verifica o ajuste de resolução. A prova da sala continua exigindo
 que a seta mova o personagem dentro dos mesmos 20 segundos nos três navegadores.
+
+## Saída de participante durante o clique em 24/12
+
+Na [execução 51512277753](https://github.com/informach/sistema-zero/actions/runs/51512277753/job/159205691930)
+o Mundo 3D respondeu à seta nos três navegadores. No WebKit, a primeira confirmação levou
+1.408 ms. No Jogo 2D, depois da reconexão, o clique em “Encerrar a sala” coincidiu com a
+atualização da lista de participantes. O vídeo e a rede do Playwright mostram que a lista
+perdeu uma linha entre o início e o fim do clique. O navegador não chegou a enviar o pedido.
+
+Os controles e o jogo ficam antes das listas que mudam durante a partida. A prova com duas
+pessoas mede a posição do botão no painel antes e depois de o convidado sair. Na interface
+anterior, a diferença foi de 40 pixels. A prova continua verificando o encerramento da sala
+e a abertura de outra com código diferente.
