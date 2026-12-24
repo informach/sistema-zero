@@ -328,7 +328,13 @@ export class RoomJournalWriter implements RoomDurability {
     since: number
   }[] = []
   #chain: Promise<unknown> = Promise.resolve()
-  #tailSince: number | null = null
+  /**
+   * Os lotes duráveis que nenhum checkpoint cobre ainda: a última posição de cada um e quando ficou
+   * durável (a idade da cauda conta do mais antigo).
+   */
+  #tail: { lastSeq: number; at: number }[] = []
+  /** O checkpoint periódico em curso (um por vez: o R2 lento não empilha capturas). */
+  #periodic: Promise<void> | null = null
 
   constructor(
     private readonly deps: {
@@ -353,7 +359,7 @@ export class RoomJournalWriter implements RoomDurability {
   }
 
   get tailSince(): number | null {
-    return this.#tailSince
+    return this.#tail[0]?.at ?? null
   }
 
   get pendingSince(): number | null {
@@ -398,12 +404,23 @@ export class RoomJournalWriter implements RoomDurability {
       this.#required.push({ capture, captured: null, since: this.deps.now() })
       return this.#serialized(() => this.#drainRequired())
     }
-    return this.#serialized(async () => {
-      await this.#drainRequired()
-      const captured = await capture()
-      await this.#flush(captured.snapshot.seq)
-      await this.#writeCheckpoint(captured)
+    // MP-58: o periódico só passa pela fila do diário para capturar e descarregar até a posição
+    // dele; o envio ao armazenamento (R2) corre FORA da fila, para o R2 lento não segurar os ACKs
+    // (eles dependem só do banco). Um por vez: enquanto um voa, o seguinte não nasce.
+    this.#periodic ??= (async () => {
+      const captured = await this.#serialized(async () => {
+        await this.#drainRequired()
+        const taken = await capture()
+        await this.#flush(taken.snapshot.seq)
+        return taken
+      })
+      const blob = await this.#uploadCheckpoint(captured)
+      // O registro volta à fila: nunca cruza com uma gravação do diário da mesma sala.
+      await this.#serialized(() => this.#recordCheckpoint(captured, blob))
+    })().finally(() => {
+      this.#periodic = null
     })
+    return this.#periodic
   }
 
   async #upload(key: (hash: string) => string, plain: Uint8Array) {
@@ -441,14 +458,18 @@ export class RoomJournalWriter implements RoomDurability {
       commands: commandsOf(ready),
     })
     this.#durableSeq = ready.at(-1)!.seq
-    this.#tailSince ??= this.deps.now()
+    this.#tail.push({ lastSeq: this.#durableSeq, at: this.deps.now() })
     this.#frames = this.#frames.filter((frame) => frame.seq > this.#durableSeq)
     this.#pendingSince = this.#frames.length ? this.deps.now() : null
   }
 
   async #writeCheckpoint(captured: { snapshot: AuthoritySnapshot; kernel: Uint8Array | null }) {
+    await this.#recordCheckpoint(captured, await this.#uploadCheckpoint(captured))
+  }
+
+  #uploadCheckpoint(captured: { snapshot: AuthoritySnapshot; kernel: Uint8Array | null }) {
     const { roomId, generation } = this.deps
-    const blob = await this.#upload(
+    return this.#upload(
       (hash) => blobKeys.checkpoint(roomId, generation, captured.snapshot.seq, hash),
       encodeCheckpoint({
         roomId,
@@ -458,6 +479,13 @@ export class RoomJournalWriter implements RoomDurability {
         kernel: captured.kernel,
       }),
     )
+  }
+
+  async #recordCheckpoint(
+    captured: { snapshot: AuthoritySnapshot; kernel: Uint8Array | null },
+    blob: SealedBlobRow,
+  ) {
+    const { roomId, generation } = this.deps
     await this.deps.store.recordCheckpoint({
       roomId,
       generation,
@@ -465,9 +493,8 @@ export class RoomJournalWriter implements RoomDurability {
       blob,
     })
     this.#durableSeq = Math.max(this.#durableSeq, captured.snapshot.seq)
-    // O checkpoint cobre a cauda até ele; o que ficou durável depois dele (nada, na fila serial)
-    // continuaria contando.
-    if (this.#durableSeq <= captured.snapshot.seq) this.#tailSince = null
+    // O checkpoint cobre a cauda até ele; o que ficou durável depois dele continua contando.
+    this.#tail = this.#tail.filter((entry) => entry.lastSeq > captured.snapshot.seq)
     this.deps.afterCheckpoint?.(roomId)
   }
 }

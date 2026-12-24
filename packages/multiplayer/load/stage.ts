@@ -403,6 +403,11 @@ async function settleChaos(
         stall.to >= plan.faultAt &&
         stall.from <= plan.endAt + 10_000,
     )
+  // O mesmo buraco ANTES da falha (a régua da máquina disputada, sem falha nenhuma).
+  const baseline = workers
+    .flatMap((worker) => worker.stalls)
+    .filter((stall) => stall.to < plan.faultAt)
+    .reduce((max, stall) => Math.max(max, stall.to - stall.from), 0)
   const checked = plan.check ? await plan.check() : null
   const recoveryMs =
     checked && checked.recoveryMs !== undefined
@@ -425,6 +430,7 @@ async function settleChaos(
       plan.notes,
       checked?.notes,
       notBack.length ? `fechadas: ${[...reasons.values()].join(', ')}` : '',
+      `maior buraco antes da falha: ${Math.round(baseline)} ms`,
     ]
       .filter(Boolean)
       .join(' · '),

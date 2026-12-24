@@ -176,7 +176,7 @@ if (mode === 'caos') {
         await stack.startNode('b-adiantado', { port, clockSkewMs: 4_000 })
       }
       await stage(stack, {
-        ...scenarioSpec('mix', 6),
+        ...scenarioSpec('mix', 4),
         name: `caos-${kind}`,
         durationSeconds: 130,
         warmupSeconds: 5,

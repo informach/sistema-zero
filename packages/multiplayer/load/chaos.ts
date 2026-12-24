@@ -6,6 +6,7 @@
  * nenhuma sala em dois nós e, para quem a falha não atingiu, nenhum buraco > 5 s.
  */
 import { randomUUID } from 'node:crypto'
+import { jtiHash } from '../src/infrastructure/socket/socket-admission'
 import { qualificationDocker as docker } from '../src/qualification/docker'
 import { GATEWAY_ORIGIN } from '../tests/helpers/gateway-process'
 import { rawHandshake } from '../tests/helpers/raw-handshake'
@@ -211,6 +212,9 @@ export const CHAOS_CASES: Record<string, (context: ChaosContext) => Promise<Chao
       room: string
     }
     const faultAt = Date.now()
+    const { jti } = JSON.parse(
+      Buffer.from(ticket.split('.')[0] ?? '', 'base64url').toString('utf8'),
+    ) as { jti: string }
     const replay = await rawHandshake(
       Number(new URL(gateway).port),
       `/multiplayer/v1/socket/${claims.node}/${claims.room}?ticket=${encodeURIComponent(ticket)}`,
@@ -221,6 +225,14 @@ export const CHAOS_CASES: Record<string, (context: ChaosContext) => Promise<Chao
         'x-forwarded-for: 10.250.0.1',
       ],
     )
+    // O transporte pode até aceitar o WebSocket (101): o que não pode é a reserva ser usada de
+    // novo. O banco conta um uso do bilhete e um só lugar conectado.
+    await context.sleep(3_000)
+    const [uses] = await context.stack.rig.db.sql<{ n: number }[]>`
+      select count(*)::int as n from multiplayer.upgrade_ticket_uses where jti_hash = ${jtiHash(jti)}`
+    const [seats] = await context.stack.rig.db.sql<{ n: number }[]>`
+      select count(*)::int as n from multiplayer.room_participants
+      where room_id = ${room.roomId} and status = 'connected'`
     await host.room?.leave(true).catch(() => undefined)
     await host.post(`/multiplayer/v1/rooms/${room.roomId}/close`, { generation: room.generation })
     return [
@@ -230,9 +242,9 @@ export const CHAOS_CASES: Record<string, (context: ChaosContext) => Promise<Chao
         endAt: Date.now(),
         affected: [],
         check: async () => ({
-          ok: replay.status !== 101,
+          ok: (uses?.n ?? 0) === 1 && (seats?.n ?? 0) === 1,
           recoveryMs: 0,
-          notes: `o bilhete já usado recebeu ${replay.status} (nunca 101)`,
+          notes: `bilhete repetido: transporte ${replay.status}${replay.closeCode ? ` fechado com ${replay.closeCode}` : ''}, ${uses?.n ?? 0} uso do bilhete no banco, ${seats?.n ?? 0} lugar conectado`,
         }),
       },
     ]

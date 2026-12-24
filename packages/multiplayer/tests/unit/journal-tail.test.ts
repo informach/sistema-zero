@@ -188,6 +188,11 @@ async function playUntilCrash(crashAt: number) {
   return { db, storage, acked, hashes, durableSeq: writer.durableSeq, lost, writer }
 }
 
+async function until(check: () => boolean) {
+  for (let n = 0; n < 200 && !check(); n++) await Bun.sleep(5)
+  if (!check()) throw new Error('prazo')
+}
+
 async function recover(db: MemoryJournal, blobs: CheckpointBlobStore) {
   const loaded = await loadJournal({
     roomId: ROOM,
@@ -285,6 +290,64 @@ describe('MP-58: cauda do diário no banco', () => {
     const { resumed } = await recover(played.db, played.storage.blobs)
     expect(resumed.seq).toBe(before)
     await resumed.dispose()
+  }, 60_000)
+
+  test('R2 lento não segura o diário: o commit sai enquanto o checkpoint periódico ainda envia', async () => {
+    const room = await authority()
+    room.occupy(1, `${PROFILE(1)}:1`)
+    room.occupy(2, `${PROFILE(2)}:1`)
+    await room.start()
+    const objects = new Map<string, Uint8Array>()
+    const gate: { release: (() => void) | null } = { release: null }
+    let slow = false
+    let puts = 0
+    const blobs: CheckpointBlobStore = {
+      async put(key, bytes) {
+        puts++
+        if (slow)
+          await new Promise<void>((resolve) => {
+            gate.release = resolve
+          })
+        objects.set(key, bytes)
+      },
+      get: async (key) => objects.get(key) ?? null,
+      delete: async (key) => {
+        objects.delete(key)
+      },
+    }
+    const db = new MemoryJournal()
+    const writer = new RoomJournalWriter({
+      roomId: ROOM,
+      generation: 1,
+      rulesHash: RULES_HASH,
+      kernelHash: (await inProcessKernels()).kernelHash,
+      store: db,
+      blobs,
+      cipher: new JournalCipher(parseJournalKeys(journalRing('k-cauda'))),
+      durableSeq: 0,
+      now: () => 0,
+    })
+    await writer.checkpoint(() => room.capture(), true)
+    const step = async () => {
+      const report = await room.step()
+      if (report?.journal) writer.record(report.journal)
+    }
+    await step()
+    slow = true
+    const periodic = writer.checkpoint(() => room.capture())
+    // Um por vez: o segundo pedido é o mesmo envio em curso (não empilha capturas).
+    expect(writer.checkpoint(() => room.capture())).toBe(periodic)
+    await until(() => gate.release !== null)
+    // Com o envio parado, o diário segue durável no banco.
+    await step()
+    await writer.commit()
+    expect(writer.durableSeq).toBe(room.seq)
+    expect(db.checkpoints.length).toBe(1)
+    gate.release?.()
+    await periodic
+    expect(db.checkpoints.length).toBe(2)
+    expect(puts).toBe(2)
+    await room.dispose()
   }, 60_000)
 
   test('sem checkpoint novo, a cauda envelhece; o checkpoint que a cobre zera a idade', async () => {
