@@ -19,7 +19,7 @@ export interface FakeR2 {
   stop(): void
 }
 
-const escape = (value: string) =>
+const xmlEscape = (value: string) =>
   value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 
 export function startFakeR2(): FakeR2 {
@@ -52,12 +52,14 @@ export function startFakeR2(): FakeR2 {
         const body = [
           '<?xml version="1.0" encoding="UTF-8"?>',
           '<ListBucketResult xmlns="http://s3.amazonaws.com/doc/2006-03-01/">',
-          `<Name>${bucket}</Name><Prefix>${escape(prefix)}</Prefix><KeyCount>${page.length}</KeyCount>`,
+          `<Name>${bucket}</Name><Prefix>${xmlEscape(prefix)}</Prefix><KeyCount>${page.length}</KeyCount>`,
           `<MaxKeys>${max}</MaxKeys><IsTruncated>${truncated}</IsTruncated>`,
-          truncated ? `<NextContinuationToken>${escape(page.at(-1)!)}</NextContinuationToken>` : '',
+          truncated
+            ? `<NextContinuationToken>${xmlEscape(page.at(-1)!)}</NextContinuationToken>`
+            : '',
           ...page.map(
             (item) =>
-              `<Contents><Key>${escape(item)}</Key><Size>${objects.get(item)?.byteLength ?? 0}</Size></Contents>`,
+              `<Contents><Key>${xmlEscape(item)}</Key><Size>${objects.get(item)?.byteLength ?? 0}</Size></Contents>`,
           ),
           '</ListBucketResult>',
         ].join('')
