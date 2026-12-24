@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '1b5281c42962f3dd8ff690b3aa18f810a237253c'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '8a2ed4edb7bb77897c4a3bdbdf976f2e8ecf7577'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -25,8 +25,10 @@ jobs:
             scripts/release
             docs/aulas-interativas/explorador/criacao-de-jogos
             scripts/cursos/remoto
+            packages
+            patches
       - uses: ./.github/actions/setup-railway
-      - name: Conferir a trilha de jogos do Explorador em staging
+      - name: Jogos do Explorador em staging
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
           RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
@@ -79,7 +81,7 @@ jobs:
           function request(source,fn,payload){
            const body=JSON.stringify({payload,mail})
            const cmd=source+'\n'+verified.toString()+'\nconst data=JSON.parse(new TextDecoder().decode(Bun.gunzipSync(Buffer.from("'+gzipSync(body).toString('base64')+'","base64"))));try{const p=await verified(data.mail);const result=await ('+fn.toString()+')(p,data.payload);console.log("SZ_CATALOGO="+JSON.stringify(result))}catch(e){console.log("SZ_FALHA="+(e.message==="Sem administrador ativo correspondente"?e.message:"Operacao recusada "+(e.code||"")));process.exitCode=1}'
-           if(Buffer.byteLength(cmd)>82000){
+           if(true){
              const b64=gzipSync(body).toString('base64')
              return remote(cmd.replace('"'+b64+'"','(await Bun.stdin.text()).trim()'),b64)
            }
@@ -141,14 +143,37 @@ jobs:
           const preview=async()=>call(path+'/import-preview','POST',{document:doc,mode:'preserve'})
           stage='prévia'
           let plan=await preview()
-          if(phase==='draft'&&c.status==='draft'&&!lesson.isPublished&&d.document.blocks.length===0&&!d.document.attachments.length&&!d.canUndoRestore){
-           check(d.revision===plan.fingerprint&&!plan.removedExamples.length&&plan.removedSections.length<=1&&!d.document.plannedVideos.length&&d.document.sections.every(s=>!s.blockIds.length&&!s.completion?.blockIds?.length),'revisão ')
+
+          const art=doc.blocks.find(b=>b.key==='desenho')?.content
+          const model=p.payload.model
+          check(slug==='meu-jogo-de-explorador'&&index===1&&art?.kind==='pinta'&&same(art.initialAsset,p.payload.asset)&&model.root.id===art.initialAsset.id,'desenho')
+          if(phase==='draft'&&c.status==='draft'&&!lesson.isPublished&&d.document.blocks.length<=1&&!d.document.attachments.length&&!d.canUndoRestore){
+           const at=doc.blocks.findIndex(b=>b.key==='desenho')
+           const id=plan.blocks[at].id
+           const patch=async(change,modelSourceURL)=>{
+             const r=await call(edit,'PATCH',{change,modelSourceURL,expectedRevision:d.revision,operationId:crypto.randomUUID()})
+             d=await call(edit);check(r.revision===d.revision,'versão Pinta')
+           }
+           check(d.revision===plan.fingerprint&&!plan.removedExamples.length&&plan.removedSections.length<=1&&!d.document.plannedVideos.length,'revisão')
+           if(!d.document.blocks.length){
+            stage='bloco Pinta'
+            await patch({type:'block',block:{id,content:{...art,initialAsset:null}}})
+           }
+           const only=d.document.blocks[0]
+           check(only.id===id&&only.content.kind==='pinta'&&same({...only.content,initialAsset:null},{...art,initialAsset:null}),'alvo Pinta')
+           if(only.content.initialAsset===null){
+            stage='conferir arquivo nativo'
+            await patch({type:'pinta-model',blockId:id,model},p.payload.sourceURL)
+           }
+           check(same(d.document.blocks[0].content.initialAsset,model),'modelo')
+           plan=await preview()
+           check(d.revision===plan.fingerprint&&!plan.removedExamples.length&&plan.removedSections.length<=1&&plan.blocks.every(b=>b.id===id||b.action==='create'),'plano final')
            stage='importar'
            await call(path+'/import-learning','POST',{document:doc,mode:'preserve',expectedFingerprint:plan.fingerprint,operationId:crypto.randomUUID()})
            d=await call(edit);plan=await preview()
           }
           const base=d.document
-          check(!d.canUndoRestore&&!base.attachments.length&&d.revision===plan.fingerprint&&plan.blocks.every(b=>b.action==='preserve')&&same(plan.sections,base.sections),'prévia '+plan.blocks.map(t=>t.action[0]).join('')+' b'+base.blocks.length)
+          check(same(base.blocks.find(b=>b.content.kind==='pinta')?.content.initialAsset,model),'preservar modelo');check(!d.canUndoRestore&&!base.attachments.length&&d.revision===plan.fingerprint&&plan.blocks.every(b=>b.action==='preserve')&&same(plan.sections,base.sections),'prévia '+plan.blocks.map(t=>t.action[0]).join('')+' b'+base.blocks.length)
           check(vids(base).length===parts&&base.sections.length===doc.sections.length&&vids(base).every(t=>!t.content.src)&&base.plannedVideos.every(v=>!v.videoId)&&same(base.plannedVideos.map(v=>v.instructions),doc.blocks.filter(b=>b.plannedVideo).map(b=>b.plannedVideo)),'roteiros')
           const verify=t=>same(t.sections,base.sections)&&same(t.blocks.filter(b=>b.content.kind!=='video'),base.blocks.filter(b=>b.content.kind!=='video'))&&vids(t).length===parts&&vids(t).every(v=>v.content.src===src&&v.content.durationSeconds===2)&&(t.plannedVideos??[]).every(v=>v.videoId===videoId)
           if(lesson.isPublished){
@@ -222,8 +247,44 @@ jobs:
            }
           }
           if(dados.length!==15||dados.reduce((n,d)=>n+d.doc.blocks.filter(b=>b.plannedVideo).length,0)!==48||dados.reduce((n,d)=>n+d.doc.sections.length,0)!==54)throw Error('soma')
+          function storage(cmd,input){
+           const ssh=prepareSsh(process.env)
+           const env={HOME:process.env.HOME,PATH:process.env.PATH,RAILWAY_API_TOKEN:process.env.RAILWAY_TOKEN}
+           try{
+            let output=''
+            try{
+             output=execFileSync('railway',['ssh','-p',target.project,'-e',target.environment,'-s','e00eca0b-5323-4424-9b58-fdb073cfce82','-i',ssh.identity,'--','node','-e',cmd],{env,input,encoding:'utf8',stdio:["pipe","pipe","pipe"],timeout:170000,maxBuffer:10485760})
+            }catch(e){output=String(e.stdout??'')}
+            const result=output.split(/\r?\n/).find(l=>l.startsWith('SZ_CATALOGO='))
+            if(!result)throw Error(output.match(/SZ_FALHA=[A-Za-z0-9_ ]{1,55}/)?.[0]??'Sem recibo de staging')
+            return JSON.parse(result.slice(12))
+           }finally{ssh.dispose()}
+          }
+          async function upload(){
+           const e=process.env
+           if(e.RAILWAY_SERVICE_NAME!=='admin'||e.RAILWAY_SERVICE_ID!=='e00eca0b-5323-4424-9b58-fdb073cfce82'||e.RAILWAY_PROJECT_ID!=='415d5a1c-5f75-432c-8445-b395d0977ce3'||e.RAILWAY_ENVIRONMENT_ID!=='f634cff6-aafb-4804-8b69-172fad4e946e'||e.RAILWAY_ENVIRONMENT_NAME!=='staging'||(e.COURSE_PUBLICATION_ENVIRONMENT&&e.COURSE_PUBLICATION_ENVIRONMENT!=='staging'))throw Error('alvo')
+           const {readFileSync}=require('node:fs')
+           const {createHash}=require('node:crypto')
+           const {gunzipSync}=require('node:zlib')
+
+           const {bundle,model,file}=JSON.parse(gunzipSync(Buffer.from(readFileSync(0,'utf8').trim(),'base64')))
+           const body=Buffer.from(file,'base64')
+           const sha=createHash('sha256').update(body).digest('hex')
+           const key='admin/pinta-lesson-models/'+sha+'.pinta-lesson.gz'
+           if(sha!==model.sha256||model.storageRef!=='r2priv:'+key||body.length!==model.bytes||model.root.id!=='meu-heroi-desenho')throw Error('arquivo')
+           const adapter={exports:{}}
+           new Function('module','exports','require',bundle)(adapter,adapter.exports,require)
+           const api=adapter.exports
+           await api.r2TeachingModelStorage.create({key,body,contentType:'application/gzip'})
+           const sourceURL=await api.r2PresignTeachingModelGet(key)
+           if(!sourceURL.startsWith('https://'))throw Error('assinatura')
+           return {sourceURL}
+          }
+          const cmd='('+upload.toString()+')().then(r=>console.log("SZ_CATALOGO="+JSON.stringify(r))).catch(()=>console.log("SZ_FALHA=arquivo"))'
+          const {model,file,asset}={"model":{"kind":"pinta-lesson-model","version":1,"formatVersion":8,"sha256":"6b080dd7b24054e27bdb86b3bae5de9e4456f6744ef9958398a6c2b16f64dda5","bytes":204,"root":{"id":"meu-heroi-desenho","name":"meu-heroi","kind":"vector-sprite"},"contentFingerprint":"v1:6b62c942e667f0faec12073e96d326805e6df9cbf4b4a295d49684b325411c37","storageRef":"r2priv:admin/pinta-lesson-models/6b080dd7b24054e27bdb86b3bae5de9e4456f6744ef9958398a6c2b16f64dda5.pinta-lesson.gz"},"file":"H4sIAAAAAAAAA3WOQWrDQAxF7/LXY0ihlDC77NoTdBGyEBk5FvWMBo0cCCZ3DyZp4xaKVk+f/6QZvVomR0SV4tSN3JoWBJzZmmhBfAkwVf9IiMg8dQObSpe4cRkUAScaR7YL4vzX9Z38llFr7A1xP0P+c35JWaIzH12ta9XEGQGFMq8bCDgak3PaOeImYKppRb1R5k9JPiC+vT74neU0+H1BRTK5aFm9U8ko6fPYD/e1IW4DRtWK6Dbxw7iU94fDdZnrDd+VDvlRAQAA","asset":{"id":"meu-heroi-desenho","kind":"vector-sprite","name":"meu-heroi","createdAt":0,"updatedAt":0,"frameWidth":64,"frameHeight":64,"animations":[{"id":"parado","name":"parado","fps":8,"loop":true,"frames":[[]]}]}}
+          const {sourceURL}=storage(cmd,gzipSync(JSON.stringify({bundle:readFileSync('/tmp/admin-catalogo.cjs','utf8'),model,file})).toString('base64'))
           for(const phase of ['draft'])for(const d of dados.filter(d=>d.meta.slug==='meu-jogo-de-explorador'&&d.index===1)){
-           const out=course({...d,phase})
+           const out=course({...d,phase,model,asset,sourceURL})
            console.log('EX24',phase,d.meta.slug,d.index,JSON.stringify(out))
            if(out.error)throw Error('Operação interrompida')
           }
