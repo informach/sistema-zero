@@ -458,8 +458,9 @@ dbTest(
       await two2.join(roomId, 2)
       await until(() => host2.snapshots.length > 0, 'estado retomado')
       const resumed = host2.snapshots[0]!.publicState.tick
-      // A retomada volta no máximo o prefixo não durável (o diário descia a cada segundo).
-      expect(resumed).toBeGreaterThanOrEqual(atFailure - limits.authoritativeHz - 1)
+      // A retomada volta no máximo o prefixo não durável. Antes da falha o diário descia a cada
+      // segundo, conferido pela limpeza (também de segundo em segundo): até 2 s atrás da tela.
+      expect(resumed).toBeGreaterThanOrEqual(atFailure - 2 * limits.authoritativeHz - 1)
       expect(seen - resumed).toBeLessThanOrEqual(window)
       // A ação confirmada antes da falha está no estado retomado, uma vez.
       await until(() => coins(host2) === 1, 'coleta confirmada retomada')
