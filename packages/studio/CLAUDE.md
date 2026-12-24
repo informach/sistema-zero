@@ -6851,3 +6851,15 @@ Lumis do Arquipélago, que mora no member-shell (`components/arquipelago-rotina/
 morar aqui como `./lumi-editor` e saiu no mesmo dia: o Estúdio não depende de pacote de jogo
 (`@sistemazero/arquipelago-contracts` saiu das dependências). Ferramenta de jogo que precisar de
 Blockly fica na plataforma e pede só o visual por esta entrada.
+
+## "Meus jogos" do Explorador (24/12/2026)
+
+- Mora em `src/projects/explorador/` e chega por `lazy` no `ProjectList`; só com `bandVisual === 'explorador'`.
+- `ExploradorGamesGallery` monta a galeria comum de `@sistemazero/ui/creator-gallery-band-explorador-galeria`.
+- `ExploradorPlay` tem "Ver um pronto" e "Só jogar" (blocos e JavaScript clássico; Python e Pro não).
+- "Tirar daqui" usa `gameMarks.ts`: a marca `removed` esconde por 30 dias; "Trazer de volta" resolve com `restored`.
+- A leitura do arquivo importado mora em `components/projects/importProjectFile.ts`, sob demanda, por causa do
+  `initialBundleBudget` (120.000 bytes gzip). Não a traga de volta para o `ImportButton`. Teste que importa
+  arquivo pré-carrega esse módulo, senão o `act` não o alcança.
+- Consumidor novo sob demanda pode partir pedaços dos modos (teto de 20 arquivos): ver os grupos em
+  `playground/vite.config.ts`.

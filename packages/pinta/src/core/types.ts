@@ -310,7 +310,7 @@ export interface PintaDrawingMarks {
   /** Guarda a marca do desenho tirado. Lança quando não gravou (o desenho volta à galeria). */
   remove(itemId: string, name: string): Promise<void>
   /** O aparelho apagou de vez (`deleted`) ou aplicou o nome novo (`applied`). */
-  resolve(markId: string, resolution: 'deleted' | 'applied'): Promise<void>
+  resolve(markId: string, resolution: 'deleted' | 'applied' | 'restored'): Promise<void>
 }
 
 /** Um arquivo que o responsável mandou (`.pinta.json` ou `.zip` do Pinta). */

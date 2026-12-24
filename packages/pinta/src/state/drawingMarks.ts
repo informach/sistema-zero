@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCaixaDosTirados } from '@sistemazero/ui/creator-gallery-band-caixa'
+import { useCallback, useEffect, useRef } from 'react'
 import { normalizeAssetName } from '../core/projectConfig'
 import type { PintaDrawingMarks } from '../core/types'
 import { uniqueName } from './importPlan'
@@ -13,10 +14,9 @@ export interface DrawingMarksGallery {
   /** Apaga de vez. `false` = não deu (um mapa usa, ou o armazenamento recusou). */
   remove(id: string): Promise<boolean>
   /** Renomeia como dono. `false` = não deu. */
-  rename(id: string, name: string): Promise<boolean>
+  /** `title` é o nome como o responsável escreveu (o Explorador guarda o acento). */
+  rename(id: string, name: string, title: string): Promise<boolean>
 }
-
-const VAZIO: ReadonlySet<string> = new Set()
 
 /**
  * As marcas dos desenhos (galeria do Pinta da Faísca, 19/12/2026), o molde do `useStudioGameMarks`
@@ -30,7 +30,7 @@ export function usePintaDrawingMarks(
   loaded: boolean,
   gallery: DrawingMarksGallery,
 ) {
-  const [hidden, setHidden] = useState<ReadonlySet<string>>(VAZIO)
+  const { hidden, tirados, ler, guardar, trazer } = useCaixaDosTirados(adapter)
   const galleryRef = useRef(gallery)
   galleryRef.current = gallery
   const ready = adapter !== undefined && loaded
@@ -46,7 +46,7 @@ export function usePintaDrawingMarks(
         return
       }
       if (!alive) return
-      setHidden(new Set(marks.removed.map((mark) => mark.itemId)))
+      ler(marks.removed)
       const here = new Map(galleryRef.current.drawings().map((d) => [d.id, d.name]))
       // Nunca o relógio do aparelho para uma exclusão definitiva (sem `checkedAt`, só esconde).
       const now = Date.parse(marks.checkedAt ?? '')
@@ -76,7 +76,7 @@ export function usePintaDrawingMarks(
                 .map((d) => d.name),
             )
             const name = uniqueName(target, taken)
-            if (!(await galleryRef.current.rename(mark.itemId, name))) continue
+            if (!(await galleryRef.current.rename(mark.itemId, name, mark.name))) continue
           }
           await adapter.resolve(mark.id, 'applied')
         } catch {
@@ -87,16 +87,16 @@ export function usePintaDrawingMarks(
     return () => {
       alive = false
     }
-  }, [ready, adapter])
+  }, [ready, adapter, ler])
 
   const remove = useCallback(
     async (itemId: string, name: string) => {
       if (!adapter) return
       await adapter.remove(itemId, name)
-      setHidden((current) => new Set(current).add(itemId))
+      guardar(itemId)
     },
-    [adapter],
+    [adapter, guardar],
   )
 
-  return { hidden, remove: adapter ? remove : null }
+  return { hidden, tirados, remove: adapter ? remove : null, restore: trazer }
 }

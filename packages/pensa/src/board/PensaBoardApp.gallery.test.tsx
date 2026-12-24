@@ -128,14 +128,15 @@ describe('Pensa: a tela inicial por faixa', () => {
     await waitFor(() => expect(paths.some((path) => path.startsWith('PUT /boards/'))).toBe(true))
   })
 
-  test('Explorador: a frase e o "Nova ideia" grande, com os cartões de sempre', async () => {
-    setup('explorador')
-    await waitFor(() => expect(screen.queryByText('Castelo') !== null).toBe(true))
-    expect(screen.getByText('Junte imagens e palavras e ligue suas ideias.')).toBeTruthy()
-    expect(screen.getByRole('button', { name: 'Nova ideia' }).className).toContain(
-      'sz-tool-band-start',
+  test('Explorador (24/12/2026): "Minhas ideias" com o Continuar, os começos e a mais nova primeiro', async () => {
+    const { paths } = setup('explorador')
+    await waitFor(() =>
+      expect(screen.queryByRole('button', { name: 'Continuar Aventura' }) !== null).toBe(true),
     )
-    expect(screen.getAllByRole('button', { name: 'Abrir quadro' })).toHaveLength(2)
+    expect(screen.getByRole('heading', { level: 1, name: 'Minhas ideias' })).toBeTruthy()
+    expect(document.querySelector('.sz-tool-bands') === null).toBe(true)
+    fireEvent.click(screen.getByRole('button', { name: 'Continuar Aventura' }))
+    await waitFor(() => expect(paths.includes(`/boards/${QUADROS[1]?.id}`)).toBe(true))
   })
 
   test('Construtor: "Na sua faixa: Com o Zappy", a tabela e o "Ordenar"', async () => {
@@ -160,7 +161,7 @@ describe('Pensa: a tela inicial por faixa', () => {
   })
 
   test('a galeria na casca comum das outras ferramentas (sz-tool-bands)', async () => {
-    setup('explorador')
+    setup('construtor')
     await waitFor(() => expect(screen.queryByText('Castelo') !== null).toBe(true))
     expect(document.querySelector('.pz-screen')?.className).toContain('sz-tool-bands')
   })
@@ -203,10 +204,11 @@ describe('Pensa: a tela inicial por faixa', () => {
     cleanup()
     setup('explorador', [])
     await waitFor(() =>
-      expect(screen.queryByText('Toque em Nova ideia para começar o primeiro.') !== null).toBe(
+      expect(screen.queryByRole('heading', { level: 1, name: 'Minhas ideias' }) !== null).toBe(
         true,
       ),
     )
+    expect(document.querySelector('.sz-tool-empty--zappy')).toBeNull()
     cleanup()
     setup('visionario', [])
     await waitFor(() =>
@@ -219,13 +221,8 @@ describe('Pensa: a tela inicial por faixa', () => {
     const miniatura =
       'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%2F%3E'
     // A Faísca desenha a capa com o Quem e o Onde do resumo (FaiscaGallery), não a miniatura.
-    for (const band of [
-      'explorador',
-      'construtor',
-      'arquiteto',
-      'visionario',
-      'realizador',
-    ] as const) {
+    // O Explorador mostra os três quadros da ideia (ExploradorIdeasGallery), lidos do documento.
+    for (const band of ['construtor', 'arquiteto', 'visionario', 'realizador'] as const) {
       setup(band, [{ ...QUADROS[0], thumb: miniatura }, QUADROS[1]])
       await waitFor(() => expect(screen.queryByText('Castelo') !== null).toBe(true))
       const imagens = document.querySelectorAll('img[data-miniatura-do-quadro]')

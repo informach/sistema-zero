@@ -90,6 +90,12 @@ const LazyFaiscaModelsGallery = lazy(async () => {
   return { default: module.FaiscaModelsGallery }
 })
 
+// A do Explorador (24/12/2026): outro pedaço, só nessa faixa.
+const LazyExploradorModelsGallery = lazy(async () => {
+  const module = await import('./explorador/ExploradorModelsGallery')
+  return { default: module.ExploradorModelsGallery }
+})
+
 const KIND_FILTERS: readonly GalleryKindFilter[] = ['all', ...MOLDA_ASSET_KINDS]
 const GALLERY_PAGE_SIZE = 60
 
@@ -115,9 +121,10 @@ export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX
   const { adapter, gallery, persistence, scene } = useMoldaApp()
   const bandVisual = useCreatorGalleryBand()
   const faisca = bandVisual === 'faisca'
+  const explorador = bandVisual === 'explorador'
   // Trazer e baixar arquivos é do responsável na Faísca e, desde 17/12/2026, no Explorador (a área
   // do responsável). O `creatorBandVisual` devolve a própria faixa nessas duas.
-  const adultFiles = bandVisual === 'faisca' || bandVisual === 'explorador'
+  const adultFiles = faisca || explorador
   // No Construtor (17/12/2026, com a tela nova: `CONSTRUTOR_FORMATO.grava`) só o "Importar
   // projeto" sai: trazer arquivo de fora é do responsável; baixar continua com a criança.
   const presentationBand = useCreatorPresentation()?.band
@@ -517,6 +524,45 @@ export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX
     </div>
   )
 
+  // "Tirar daqui" depois do Desfazer: com as marcas do host, guarda por 30 dias (a criação fica
+  // neste aparelho, escondida); sem elas, o Molda apaga como antes.
+  const tirarModelo = async (id: string): Promise<boolean> => {
+    if (modelMarks.remove) {
+      const name = allAssets.find((asset) => asset.id === id)?.name ?? id
+      try {
+        await modelMarks.remove(id, name)
+        return true
+      } catch {
+        return false
+      }
+    }
+    return (await gallery.getState().remove(id)).ok
+  }
+
+  if (explorador)
+    // O Explorador (24/12/2026): a galeria comum das quatro ferramentas, com os começos do Molda.
+    return (
+      <div className="flex min-h-0 flex-1 flex-col">
+        <div data-mld-scroll-root="" className="min-h-0 flex-1 overflow-y-auto">
+          <Suspense fallback={null}>
+            <LazyExploradorModelsGallery
+              assets={[...assets].sort((a, b) => b.updatedAt - a.updatedAt)}
+              allAssets={allAssets}
+              previews={previews}
+              ready={ready}
+              failed={Boolean(error)}
+              onRetry={() => void gallery.getState().load()}
+              onOpen={onOpen}
+              removed={modelMarks.tirados}
+              onRestore={modelMarks.restore}
+              onRemove={tirarModelo}
+              issues={readIssues}
+            />
+          </Suspense>
+        </div>
+      </div>
+    )
+
   if (faisca) {
     // A galeria "Meus modelos" da Faísca (19/12/2026): só desenha. Criar, copiar, tirar e a caixa
     // do responsável continuam aqui.
@@ -541,20 +587,6 @@ export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX
       if (result.asset.kind === 'model') newModelIntent.mark(result.asset.id)
       onOpen(result.asset.id)
       return true
-    }
-    // "Tirar daqui" depois do Desfazer: com as marcas do host, guarda por 30 dias (a criação fica
-    // neste aparelho, escondida); sem elas, o Molda apaga como antes.
-    const tirarModelo = async (id: string): Promise<boolean> => {
-      if (modelMarks.remove) {
-        const name = allAssets.find((asset) => asset.id === id)?.name ?? id
-        try {
-          await modelMarks.remove(id, name)
-          return true
-        } catch {
-          return false
-        }
-      }
-      return (await gallery.getState().remove(id)).ok
     }
     const recentes = [...assets].sort((a, b) => b.updatedAt - a.updatedAt)
     return (

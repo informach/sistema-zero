@@ -36,6 +36,7 @@ import { createStudioGameMarks, PENSA_IDEA_MARKS_API } from '../../lib/studio-ga
 import { NaoAbriuDaFaixa } from '../estados/estados-da-faixa'
 import { ZAPPY_SRC } from '../lesson-ui/mascot'
 import { EMBEDDED_APP_FRAME, EmbeddedAppLoadingBody } from './embedded-app-loading'
+import { ExploradorHostDaFerramenta } from './explorador-host'
 import { useFocusMode } from './focus-mode'
 import { useCreatorPresentationState } from './use-creator-presentation-state'
 import { useHostChrome } from './use-host-chrome'
@@ -55,6 +56,7 @@ export function PensaClient({
   supportReadOnly = false,
   band,
   aiAllowed = false,
+  aiOff,
   initialBoardId = null,
   initialPlanner = false,
   studioIdeas = false,
@@ -74,6 +76,8 @@ export function PensaClient({
   supportReadOnly?: boolean
   band?: AgeBand | null
   aiAllowed?: boolean
+  /** Quem combinou de desligar a conversa com o Zappy, quando foi por isso que ela não vale. */
+  aiOff?: 'familia' | 'escola'
   initialBoardId?: string | null
   initialPlanner?: boolean
   /**
@@ -189,6 +193,7 @@ export function PensaClient({
       theme: 'light',
       readOnly: supportReadOnly,
       aiAllowed,
+      ...(aiOff && !aiAllowed ? { aiOff } : {}),
       renderListen:
         narrationEnabled && viewerId
           ? (reference) => <PrivateZappyVoice viewerId={viewerId} reference={reference} />
@@ -321,6 +326,7 @@ export function PensaClient({
       audience,
       supportReadOnly,
       aiAllowed,
+      aiOff,
       studioIdeas,
       studioCreationSource,
       pintaDrawings,
@@ -340,33 +346,40 @@ export function PensaClient({
       ) : module ? (
         <CreatorPresentationProvider value={presentation}>
           <CreatorPresentationActionsProvider value={presentationControls ?? null}>
-            <module.PensaHostChromeProvider value={chrome}>
-              {planner ? (
-                <module.PensaApp
-                  onOpenBoards={() => setPlanner(false)}
-                  adapter={adapter}
-                  initialProjectId={initialProjectId}
-                  initialHelpMissionId={initialHelpMissionId}
-                  onWorkspaceChange={setWorkspaceActive}
-                />
-              ) : audience === 'adult' ? (
-                <module.PensaAdultApp
-                  adapter={adapter}
-                  aiAllowed={aiAllowed}
-                  initialBoardId={initialBoardId}
-                  onWorkspaceChange={setWorkspaceActive}
-                />
-              ) : (
-                <module.PensaBoardApp
-                  adapter={adapter}
-                  presentation={presentation}
-                  aiAllowed={aiAllowed}
-                  initialBoardId={initialBoardId}
-                  onOpenPlanner={() => setPlanner(true)}
-                  onWorkspaceChange={setWorkspaceActive}
-                />
-              )}
-            </module.PensaHostChromeProvider>
+            <ExploradorHostDaFerramenta
+              viewerId={viewerId}
+              enabled={audience === 'kids'}
+              voice={voiceEnabled}
+              context="Pensa: o nome da minha ideia"
+            >
+              <module.PensaHostChromeProvider value={chrome}>
+                {planner ? (
+                  <module.PensaApp
+                    onOpenBoards={() => setPlanner(false)}
+                    adapter={adapter}
+                    initialProjectId={initialProjectId}
+                    initialHelpMissionId={initialHelpMissionId}
+                    onWorkspaceChange={setWorkspaceActive}
+                  />
+                ) : audience === 'adult' ? (
+                  <module.PensaAdultApp
+                    adapter={adapter}
+                    aiAllowed={aiAllowed}
+                    initialBoardId={initialBoardId}
+                    onWorkspaceChange={setWorkspaceActive}
+                  />
+                ) : (
+                  <module.PensaBoardApp
+                    adapter={adapter}
+                    presentation={presentation}
+                    aiAllowed={aiAllowed}
+                    initialBoardId={initialBoardId}
+                    onOpenPlanner={() => setPlanner(true)}
+                    onWorkspaceChange={setWorkspaceActive}
+                  />
+                )}
+              </module.PensaHostChromeProvider>
+            </ExploradorHostDaFerramenta>
           </CreatorPresentationActionsProvider>
         </CreatorPresentationProvider>
       ) : (

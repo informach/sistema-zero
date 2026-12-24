@@ -3218,3 +3218,8 @@ quando a parte não tem o controle do tema. Entra no manifesto v5 (`isManifestCo
 tela oferece estas frases e o hub confere as do Mural (`ehFraseDoMural`): mudar uma delas muda a regra do
 servidor, então o hub sai junto com o Kids. `PedidoMuralSchema.playId` é opcional e só vem no pedido já
 publicado.
+
+## Marcas das criações (24/12/2026)
+
+`parent-controls/guardian-studio-games`: a criança resolve a marca com `deleted`, `applied` ou `restored`
+(`STUDIO_GAME_MARK_CHILD_RESOLUTIONS`). `creations/content-fingerprint` ignora o `title` do Pinta, como ignora o nome.

@@ -2,6 +2,7 @@ import type { AgeBand } from '@sistemazero/core/age-bands'
 import { defaultBandName } from '@sistemazero/member-shell/lib/learner-tools'
 import { BookOpen, Sparkles } from 'lucide-react'
 import Link from 'next/link'
+import { FerramentaDeOutraFaixa, PortaDoExplorador } from './explorador/ferramenta-fechada'
 import { KidsRecado } from './kids-recado'
 import { KidsMascot } from './mascot'
 
@@ -42,35 +43,44 @@ export function bandLockedTitle(tool: BandLockedTool, opensAt: AgeBand | null): 
 export function KidsBandLockedTool({
   tool,
   opensAt,
+  moldaAberto = false,
 }: {
   tool: BandLockedTool
+  /** O Molda abre para a criança: no Explorador, é a sugestão da tela. */
+  moldaAberto?: boolean
   /** A faixa em que a ferramenta chega (`toolOpensAtBand`); `null` = nenhuma faixa à frente traz. */
   opensAt: AgeBand | null
 }) {
   const { name, intro } = BAND_LOCKED_TOOLS[tool]
   return (
-    <KidsRecado
-      art={<KidsMascot expression="sleeping" className="kid-float size-24" />}
-      chip="Próxima faixa"
-      chipIcon={Sparkles}
-      title={bandLockedTitle(tool, opensAt)}
-      actions={
-        <Link href="/trilhas" className="sz-btn-gradient">
-          <BookOpen className="size-4" aria-hidden /> Ver as minhas trilhas
-        </Link>
-      }
-      footnote={
-        tool === 'estudio'
-          ? 'Nas aulas, você continua usando o Estúdio normalmente para aprender e praticar.'
-          : undefined
+    <PortaDoExplorador
+      porta={
+        <FerramentaDeOutraFaixa ferramenta={tool} opensAt={opensAt} moldaAberto={moldaAberto} />
       }
     >
-      <p>{intro}</p>
-      <p className="text-[0.9375rem]">
-        {opensAt
-          ? `Cada faixa traz ferramentas novas. Quando você chegar à faixa ${defaultBandName(opensAt)}, o ${name} abre aqui. Até lá, continue criando com o que você já tem.`
-          : 'Cada faixa traz ferramentas novas. Continue criando com as ferramentas que você já tem.'}
-      </p>
-    </KidsRecado>
+      <KidsRecado
+        art={<KidsMascot expression="sleeping" className="kid-float size-24" />}
+        chip="Próxima faixa"
+        chipIcon={Sparkles}
+        title={bandLockedTitle(tool, opensAt)}
+        actions={
+          <Link href="/trilhas" className="sz-btn-gradient">
+            <BookOpen className="size-4" aria-hidden /> Ver as minhas trilhas
+          </Link>
+        }
+        footnote={
+          tool === 'estudio'
+            ? 'Nas aulas, você continua usando o Estúdio normalmente para aprender e praticar.'
+            : undefined
+        }
+      >
+        <p>{intro}</p>
+        <p className="text-[0.9375rem]">
+          {opensAt
+            ? `Cada faixa traz ferramentas novas. Quando você chegar à faixa ${defaultBandName(opensAt)}, o ${name} abre aqui. Até lá, continue criando com o que você já tem.`
+            : 'Cada faixa traz ferramentas novas. Continue criando com as ferramentas que você já tem.'}
+        </p>
+      </KidsRecado>
+    </PortaDoExplorador>
   )
 }

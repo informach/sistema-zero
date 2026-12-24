@@ -36,6 +36,7 @@ import { pintaHiddenDrawings } from '../../lib/pinta-hidden-drawings'
 import { createStudioGameMarks, MOLDA_MODEL_MARKS_API } from '../../lib/studio-game-marks'
 import { EsperaDaFaixa, NaoAbriuDaFaixa } from '../estados/estados-da-faixa'
 import { EMBEDDED_APP_FRAME, EmbeddedAppLoadingBody } from './embedded-app-loading'
+import { ExploradorHostDaFerramenta } from './explorador-host'
 import { useFaiscaEditorHost } from './faisca-editor-help'
 import { quietGuardianInbox } from './faisca-tool-host'
 import { useFocusMode } from './focus-mode'
@@ -85,6 +86,7 @@ export function MoldaClient({
   onCompletionControlChange,
   initialModel,
   voiceInputEnabled = false,
+  pintaAvailable = false,
   authorNickname = null,
 }: {
   viewerId: string | null
@@ -110,6 +112,8 @@ export function MoldaClient({
    * usos (a fala ligada pelos pais no próprio perfil, fora da sessão de suporte). Padrão desligado.
    */
   voiceInputEnabled?: boolean
+  /** O Pinta abre para esta pessoa: a saída do Explorador quando o 3D não abre no aparelho. */
+  pintaAvailable?: boolean
   /** O apelido público da sessão de perfil (autoria no Arquivo do Inventor); nunca o nome completo. */
   authorNickname?: string | null
 }) {
@@ -578,15 +582,23 @@ export function MoldaClient({
             {/* O wrapper dá ao `h-full` do Molda uma altura definida. ⚠️ O Provider vem do MESMO
                 módulo do `import()` que montou o app: dois módulos seriam dois contextos. */}
             <div className="flex min-h-0 flex-1 flex-col">
-              <mod.MoldaHostChromeProvider value={hostChrome}>
-                <mod.MoldaApp
-                  onCompletionControlChange={registerControl}
-                  key={openRequest.revision}
-                  adapter={adapter}
-                  onWorkspaceChange={onWorkspaceChange}
-                  {...(persistence ? { persistence } : {})}
-                />
-              </mod.MoldaHostChromeProvider>
+              <ExploradorHostDaFerramenta
+                viewerId={viewerId}
+                enabled={audience === 'kids'}
+                voice={voiceInputEnabled}
+                context="Molda: o nome do meu modelo"
+                pinta={pintaAvailable}
+              >
+                <mod.MoldaHostChromeProvider value={hostChrome}>
+                  <mod.MoldaApp
+                    onCompletionControlChange={registerControl}
+                    key={openRequest.revision}
+                    adapter={adapter}
+                    onWorkspaceChange={onWorkspaceChange}
+                    {...(persistence ? { persistence } : {})}
+                  />
+                </mod.MoldaHostChromeProvider>
+              </ExploradorHostDaFerramenta>
             </div>
           </PensaMissionLayout>
         </>

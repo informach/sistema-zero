@@ -24,7 +24,16 @@ import {
   sortCreatorGallery,
 } from '@sistemazero/ui/creator-gallery-band'
 import { CreatorGalleryOrderChoice } from '@sistemazero/ui/creator-gallery-order'
-import { type Ref, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
+import {
+  lazy,
+  type Ref,
+  Suspense,
+  useEffect,
+  useImperativeHandle,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 import { ConfirmDialog } from '../components/ConfirmDialog'
 import {
   CardIcon,
@@ -56,6 +65,12 @@ import { faiscaStarterBoard } from './faiscaStarterBoard'
 import { inventorStarterBoard } from './inventorStarterBoard'
 import { NodeEditor } from './NodeEditor'
 import { usePensaBoard } from './usePensaBoard'
+
+// Só baixa quando a faixa é a do Explorador.
+const LazyExploradorIdeasGallery = lazy(async () => {
+  const module = await import('./explorador/ExploradorIdeasGallery')
+  return { default: module.ExploradorIdeasGallery }
+})
 
 export function PensaBoardApp(props: {
   adapter: PensaHostAdapter
@@ -128,7 +143,9 @@ function BoardWorkspace({
   const [inStudio, setInStudio] = useState<ReadonlySet<string>>(() => new Set())
   const ideasInStudio = adapter.ideasInStudio
   const faiscaGallery = bandVisual === 'faisca' && !lesson
-  const boardIdsKey = faiscaGallery ? state.items.map((item) => item.id).join(',') : ''
+  const exploradorGallery = bandVisual === 'explorador' && !lesson
+  const boardIdsKey =
+    faiscaGallery || exploradorGallery ? state.items.map((item) => item.id).join(',') : ''
   useEffect(() => {
     if (!ideasInStudio || !boardIdsKey) {
       setInStudio(new Set())
@@ -516,6 +533,17 @@ function BoardWorkspace({
             },
           })
       : undefined
+  // Com as marcas do host, "Tirar daqui" guarda por 30 dias; sem elas, apaga.
+  const tirarIdeia = async (id: string): Promise<boolean> => {
+    if (!ideaMarks.remove) return state.removeById(id)
+    const title = state.items.find((item) => item.id === id)?.title ?? id
+    try {
+      await ideaMarks.remove(id, title)
+      return true
+    } catch {
+      return false
+    }
+  }
   const alerts = (
     <>
       {adapter.readOnly ? (
@@ -604,6 +632,42 @@ function BoardWorkspace({
       ) : null}
     </>
   )
+  // "Minhas ideias" do Explorador (24/12/2026): a galeria comum das quatro ferramentas. Com um
+  // quadro aberto, a tela de sempre.
+  if (exploradorGallery && !doc)
+    return (
+      <div className={`pensa-planner pensa-theme-${adapter.theme ?? 'light'} pz-board`}>
+        {adapter.readOnly ? alerts : null}
+        <Suspense fallback={null}>
+          <LazyExploradorIdeasGallery
+            items={shownItems}
+            allItems={state.items}
+            loading={!state.listed && state.loading}
+            failed={Boolean(state.error) && !state.listed && !state.loading}
+            onRetry={state.back}
+            openError={Boolean(state.error) && state.listed && !state.missing}
+            onDismissError={state.clearError}
+            missing={state.missing}
+            onForgetMissing={state.forgetMissing}
+            onRead={state.read}
+            onOpen={state.open}
+            onCreate={state.createSaved}
+            onRename={(id, title) => state.writeById(id, (document) => ({ ...document, title }))}
+            onCopy={async (id, title) => {
+              const copia = crypto.randomUUID()
+              const deu = await state.writeById(id, (document) => ({ ...document, title }), copia)
+              return deu ? copia : null
+            }}
+            onRemove={tirarIdeia}
+            removed={ideaMarks.tirados}
+            onRestore={ideaMarks.remove ? ideaMarks.restore : null}
+            inStudio={inStudio}
+            onOpenStudio={adapter.onOpenStudio}
+            onOpenPlanner={onOpenPlanner}
+          />
+        </Suspense>
+      </div>
+    )
   return (
     <div
       className={`pensa-planner pensa-theme-${adapter.theme ?? 'light'} pz-board`}
@@ -711,17 +775,7 @@ function BoardWorkspace({
               if (historia) state.create(quadroDaHistoria(historia))
             }}
             onOpen={(id) => void state.open(id)}
-            onDelete={async (id) => {
-              // Com as marcas do host, "Tirar daqui" guarda por 30 dias; sem elas, apaga.
-              if (!ideaMarks.remove) return state.removeById(id)
-              const title = state.items.find((item) => item.id === id)?.title ?? id
-              try {
-                await ideaMarks.remove(id, title)
-                return true
-              } catch {
-                return false
-              }
-            }}
+            onDelete={tirarIdeia}
             onDuplicate={(id) =>
               state.writeById(
                 id,

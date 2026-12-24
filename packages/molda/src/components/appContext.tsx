@@ -53,7 +53,7 @@ export interface MoldaModelMarks {
   /** Guarda a marca do modelo tirado. Lança quando não gravou (o modelo volta à galeria). */
   remove(itemId: string, name: string): Promise<void>
   /** O aparelho apagou de vez (`deleted`) ou aplicou o nome novo (`applied`). */
-  resolve(markId: string, resolution: 'deleted' | 'applied'): Promise<void>
+  resolve(markId: string, resolution: 'deleted' | 'applied' | 'restored'): Promise<void>
 }
 
 /** O "Ouvir" da plataforma (a voz do Zappy no Kids); o mesmo formato do Pensa. */
@@ -160,6 +160,9 @@ export interface MoldaAppContextValue {
   persistence: MoldaPersistence
   /** A geração seguinte, para o que a galeria precisa dela além da lista. */
   scene: GallerySceneSource
+  /** O endereço pedia uma criação que não está mais aqui (só a galeria do Explorador mostra). */
+  missingModel?: boolean
+  forgetMissingModel?(): void
 }
 
 const MoldaAppContext = createContext<MoldaAppContextValue | null>(null)

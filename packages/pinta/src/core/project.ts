@@ -45,6 +45,7 @@ import { retainedAssetBytes } from './assetMemory'
 import { type EncodedBitmap, sanitizeEncodedBitmap } from './bitmapCodec'
 import { normalizeHex } from './color'
 import { COPY } from './copy'
+import { drawingTitleField } from './freeName'
 import { newId } from './id'
 import { regionDocumentMetadata, sameMapDocumentMetadata } from './mapDocumentBoundary'
 import { sanitizeMapResourceVersions } from './mapResourceVersions'
@@ -195,6 +196,11 @@ interface PintaAssetBase {
    * referenciam.
    */
   name: string
+  /**
+   * O nome livre da criança ("Gato herói"), só para ler na galeria do Explorador. Vale enquanto
+   * combina com o `name` (`core/freeName.ts`); ausente = a tela mostra o `name`.
+   */
+  title?: string
   createdAt: number
   updatedAt: number
   /** Projeto do Pensa dono deste desenho (agrupamento da galeria). */
@@ -1561,6 +1567,7 @@ function sanitizeBase(raw: Record<string, unknown>): PintaAssetBase | null {
   return {
     id: raw.id,
     name,
+    ...drawingTitleField(raw.title, name),
     ...sanitizeTimestamps(raw),
     ...(projectRef ? { projectRef } : {}),
     ...(sourceRef ? { sourceRef } : {}),

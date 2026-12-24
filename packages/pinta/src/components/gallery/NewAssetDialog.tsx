@@ -44,7 +44,7 @@ import {
 } from './customSize'
 import { TemplatePicker } from './TemplatePicker'
 
-const TILEMAP_SIZES = [
+export const TILEMAP_SIZES = [
   { cols: 12, rows: 9 },
   { cols: 20, rows: 15 },
   { cols: 40, rows: 30 },
@@ -186,7 +186,8 @@ function quadro(sizeKey: string): [number, number] {
   return [w, Number.isFinite(h) && h ? h : w]
 }
 
-function buildInput(
+/** Também monta os desenhos da galeria do Explorador. */
+export function buildInput(
   kind: PintaAssetKind,
   sizeKey: string,
   name: string,

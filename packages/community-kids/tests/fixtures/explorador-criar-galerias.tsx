@@ -1,0 +1,383 @@
+import type { ReactNode } from 'react'
+import { MoldaHostChromeProvider } from '../../../molda/src/components/hostChrome'
+import { MoldaApp } from '../../../molda/src/components/MoldaApp'
+import { createMemoryPersistence as createMoldaMemory } from '../../../molda/src/state/memoryPersistence'
+import { findTemplate as findMoldaTemplate } from '../../../molda/src/templates/catalog'
+import '../../../molda/src/styles/molda.css'
+import { type PensaBoardDocument, pensaBoardNode } from '@sistemazero/core/pensa'
+import {
+  HISTORIAS_DO_EXPLORADOR,
+  ideiaDaHistoria,
+} from '../../../pensa/src/board/explorador/quadros'
+import { PensaBoardApp } from '../../../pensa/src/board/PensaBoardApp'
+import { PensaHostChromeProvider } from '../../../pensa/src/components/hostChrome'
+import { PensaApp } from '../../../pensa/src/components/PensaApp'
+import { PensaApiError, type PensaHostAdapter } from '../../../pensa/src/core/types'
+import '../../../pensa/src/styles/pensa.css'
+import { PintaHostChromeProvider } from '../../../pinta/src/components/hostChrome'
+import { PintaApp } from '../../../pinta/src/components/PintaApp'
+import { PintaStorageBudgetError } from '../../../pinta/src/core/localStorageErrors'
+import type { PintaAsset } from '../../../pinta/src/core/project'
+import { createMemoryPersistence } from '../../../pinta/src/state/memoryPersistence'
+import { findTemplate, type PintaTemplateId } from '../../../pinta/src/templates/catalog'
+import { montarModeloDaCenaViva } from '../../../pinta/src/templates/cenaViva'
+import '../../../pinta/src/styles/pinta.css'
+import { creatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
+import { createEmptyProject } from '../../../studio/src/core/project'
+import { ProjectList } from '../../../studio/src/projects/ProjectList'
+import { persistProject, setStorageNamespace } from '../../../studio/src/state/persistence'
+import { StudioHostChromeProvider } from '../../../studio/src/studio/host-chrome'
+
+const DIA = 86_400_000
+const AGORA = Date.now()
+const chrome = {
+  menu: null,
+  status: null,
+  back: { label: 'Voltar para Criar', href: '/criar', onNavigate() {} },
+  account: { label: 'Guardado na sua conta' },
+}
+
+/** As marcas de um servidor de mentira: tirar guarda por 30 dias, trazer de volta apaga a marca. */
+function marcasDeMentira(tirados: readonly string[] = []) {
+  let removed = tirados.map((itemId, i) => ({
+    id: `marca-${itemId}`,
+    itemId,
+    expiresAt: new Date(AGORA + (30 - i * 12) * DIA).toISOString(),
+  }))
+  return {
+    list: async () => ({ checkedAt: new Date(AGORA).toISOString(), removed, renames: [] }),
+    remove: async (itemId: string) => {
+      removed = [
+        { id: `marca-${itemId}`, itemId, expiresAt: new Date(AGORA + 30 * DIA).toISOString() },
+        ...removed.filter((m) => m.itemId !== itemId),
+      ]
+    },
+    resolve: async (id: string) => {
+      removed = removed.filter((m) => m.id !== id)
+    },
+  }
+}
+
+/* ------------------------------------------------------------------ Pinta */
+function doCatalogo(id: PintaTemplateId): PintaAsset[] {
+  return findTemplate(id)?.build().assets ?? []
+}
+function desenhos(): PintaAsset[] {
+  const lista: [PintaAsset | undefined, string, string, number][] = [
+    [montarModeloDaCenaViva('sapo'), 'dragao-verde', 'Dragão verde', 1],
+    [montarModeloDaCenaViva('gato'), 'gato-laranja', 'Gato laranja', 2],
+    [doCatalogo('fantasminha')[0], 'fantasminha', 'Fantasminha', 3],
+    [doCatalogo('heroi')[0], 'heroi-corajoso', 'Herói corajoso', 4],
+    [doCatalogo('slime')[0], 'slime-feliz', 'Slime feliz', 5],
+    [doCatalogo('ceu-com-sol')[0], 'meu-ceu', 'Meu céu', 6],
+    [montarModeloDaCenaViva('peixe'), 'peixe-torto', '', 9],
+  ]
+  const saida = lista.flatMap(([asset, name, title, dias]) =>
+    asset ? [{ ...asset, name, ...(title ? { title } : {}), updatedAt: AGORA - dias * DIA }] : [],
+  )
+  const fase = doCatalogo('fase-plataforma').map((asset, i) => ({
+    ...asset,
+    updatedAt: AGORA - (7 + i) * DIA,
+  }))
+  return [...saida, ...fase]
+}
+
+function pinta(cena: string): ReactNode {
+  const todos = cena === 'vazia' ? [] : desenhos()
+  const base = createMemoryPersistence(
+    cena === 'muitos'
+      ? [
+          ...todos,
+          ...Array.from({ length: 9 }, (_, i) => ({
+            ...montarModeloDaCenaViva('estrela'),
+            name: `estrela-${i + 1}`,
+            updatedAt: AGORA - (20 + i) * DIA,
+          })),
+        ]
+      : todos,
+  )
+  const tirado = todos.find((a) => a.name === 'peixe-torto')?.id
+  const persistence =
+    cena === 'falha'
+      ? {
+          ...base,
+          listGalleryIndex: async () => {
+            throw new Error('sem rede')
+          },
+          listAllAssets: async () => {
+            throw new Error('sem rede')
+          },
+        }
+      : cena === 'naocriou' || cena === 'cheio'
+        ? {
+            ...base,
+            persistAsset: async () => {
+              throw cena === 'cheio' ? new PintaStorageBudgetError() : new Error('não gravou')
+            },
+          }
+        : base
+  return (
+    <PintaHostChromeProvider value={chrome}>
+      <PintaApp
+        persistence={persistence}
+        adapter={{
+          presentation: creatorPedagogicalPresentation('pinta', 'explorador'),
+          studioOwned: true,
+          onOpenStudio() {},
+          sendToStudio: async () => ({ ok: true }),
+          drawingMarks: marcasDeMentira(tirado ? [tirado] : []),
+          ...(cena === 'sumiu' ? { initialAssetId: 'nao-existe' } : {}),
+          ...(cena === 'missao'
+            ? {
+                initialIntent: {
+                  projectRef: { id: 'plano', name: 'O robô e o foguete' },
+                  artKind: 'sprite' as const,
+                  style: 'either' as const,
+                },
+              }
+            : {}),
+        }}
+      />
+    </PintaHostChromeProvider>
+  )
+}
+
+/* ---------------------------------------------------------------- Estúdio */
+async function estudio(cena: string): Promise<ReactNode> {
+  const nomes = [
+    'O robô e o foguete',
+    'Chuva de estrelas',
+    'O gato e a bola',
+    'Festa dos peixes',
+    'Pulo do sapo',
+    'Corre, robô!',
+    'Jogo velho',
+  ]
+  const ids = nomes.map((_, i) => `01J0000000000000000000GA${String(i).padStart(2, '0')}`)
+  // Um armazenamento novo a cada cena: apagar deixaria a marca de apagado no caminho.
+  setStorageNamespace(`prova-${Date.now()}`)
+  if (cena !== 'vazia')
+    for (const [i, nome] of nomes.entries()) {
+      const id = ids[i]
+      if (id)
+        await persistProject({
+          ...createEmptyProject(id, nome),
+          updatedAt: AGORA - (i + 1) * DIA,
+        })
+    }
+  const ultimo = ids[ids.length - 1]
+  return (
+    <StudioHostChromeProvider value={chrome}>
+      <div className="sz-studio-root min-h-0 flex-1 overflow-y-auto">
+        <ProjectList
+          onOpenProject={() => {}}
+          theme="light"
+          cenaVivaCreation="explorador"
+          allowedExtensions={['cena-viva', 'game-2d', 'game-3d']}
+          gameMarks={marcasDeMentira(cena === 'vazia' || !ultimo ? [] : [ultimo])}
+        />
+      </div>
+    </StudioHostChromeProvider>
+  )
+}
+
+/* ------------------------------------------------------------------ Molda */
+function molda(cena: string): ReactNode {
+  const nomes = ['casa-da-praia', 'carro-azul', 'arvore-grande', 'foguete-veloz', 'meus-cristais']
+  const ordem = ['casa', 'carro', 'arvore', 'nave', 'cristal', 'personagem'] as const
+  const modelos =
+    cena === 'vazia'
+      ? []
+      : ordem.flatMap((id, i) => {
+          const modelo = findMoldaTemplate(id)?.build()
+          return modelo
+            ? [{ ...modelo, name: nomes[i] ?? 'teste-do-bloco', updatedAt: AGORA - (i + 1) * DIA }]
+            : []
+        })
+  const base = createMoldaMemory(modelos)
+  const tirado = modelos.find((m) => m.name === 'teste-do-bloco')?.id
+  const persistence = {
+    ...base,
+    ...(cena === 'falha'
+      ? {
+          listSummaries: async () => {
+            throw new Error('sem rede')
+          },
+          loadAll: async () => {
+            throw new Error('sem rede')
+          },
+        }
+      : {}),
+    ...(cena === 'naocriou'
+      ? {
+          save: async () => {
+            throw new Error('não gravou')
+          },
+        }
+      : {}),
+    ...(cena === 'guardadas' || cena === 'versao'
+      ? {
+          getReadIssues: () => [
+            {
+              id: 'quebrada',
+              name: 'casa-do-gato',
+              status: cena === 'versao' ? ('unsupported' as const) : ('invalid' as const),
+            },
+          ],
+        }
+      : {}),
+  }
+  return (
+    <MoldaHostChromeProvider value={chrome}>
+      <MoldaApp
+        persistence={persistence}
+        adapter={{
+          presentation: creatorPedagogicalPresentation('molda', 'explorador'),
+          studioOwned: true,
+          onOpenStudio() {},
+          modelMarks: marcasDeMentira(tirado ? [tirado] : []),
+          ...(cena === 'sumiu' ? { initialAssetId: 'nao-existe' } : {}),
+        }}
+      />
+    </MoldaHostChromeProvider>
+  )
+}
+
+/* ------------------------------------------------------------------ Pensa */
+const uuid = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`
+function comFigura(doc: PensaBoardDocument, quadro: string, figura: string): PensaBoardDocument {
+  const grupo = doc.nodes.find((node) => node.kind === 'group' && node.text === quadro)
+  if (!grupo) throw new Error(quadro)
+  return {
+    ...doc,
+    nodes: [
+      ...doc.nodes,
+      {
+        ...pensaBoardNode('text', grupo.x + 40, 200),
+        labels: [`figura:${figura}`],
+        groupId: grupo.id,
+      },
+    ],
+  }
+}
+function historia(i: number, titulo: string, acontece?: string, final?: string) {
+  const pronta = HISTORIAS_DO_EXPLORADOR[i]
+  if (!pronta) throw new Error('história')
+  let doc = ideiaDaHistoria(pronta, titulo)
+  if (acontece) doc = comFigura(doc, 'Acontece', acontece)
+  if (final) doc = comFigura(doc, 'Final', final)
+  return doc
+}
+function pensa(cena: string): ReactNode {
+  const docs =
+    cena === 'vazia'
+      ? []
+      : [
+          historia(0, 'O sapo e o robô', 'robo'),
+          historia(1, 'Gato na praia', 'estrela', 'gato'),
+          historia(2, 'Foguete à noite', 'foguete'),
+          historia(3, 'O cachorro sumiu'),
+          historia(0, 'Festa dos peixes', 'peixe', 'estrela'),
+          historia(1, 'Ideia velha'),
+        ]
+  if (cena === 'pronta') docs.unshift(docs.splice(4, 1)[0] as PensaBoardDocument)
+  const quadros = new Map(
+    docs.map((document, i) => [
+      uuid(i + 1),
+      {
+        id: uuid(i + 1),
+        revision: 1,
+        updatedAt: new Date(AGORA - (i + 1) * DIA).toISOString(),
+        document,
+      },
+    ]),
+  )
+  const plano = (n: number, name: string, feitas: number, amigos: number) => ({
+    project: {
+      id: uuid(100 + n),
+      name,
+      status: 'active',
+      paused: false,
+      metadataRevision: 1,
+      ownerProfileId: uuid(200),
+      teamRevision: 1,
+      executionRevision: 1,
+      createdAt: new Date(AGORA - DIA).toISOString(),
+      updatedAt: new Date(AGORA - DIA).toISOString(),
+    },
+    summary: null,
+    completedMissions: feitas,
+    totalMissions: 5,
+    needsReview: 0,
+    lifecycle: 'building',
+    memberCount: amigos,
+  })
+  const transport = {
+    async request<T>(path: string, init?: { method?: string; body?: unknown }): Promise<T> {
+      const responder = (valor: unknown) => valor as T
+      if (path === '/boards') {
+        if (cena === 'falha') throw new PensaApiError('fora', 503, 'X')
+        return responder(
+          [...quadros.values()].map(({ document, ...q }) => ({
+            ...q,
+            title: document.title,
+            thumb: null,
+            faisca: null,
+          })),
+        )
+      }
+      if (path.startsWith('/boards/')) {
+        const id = path.slice(8)
+        if (init?.method === 'PUT') {
+          if (cena === 'naocriou') throw new PensaApiError('fora', 503, 'X')
+          const { document } = init.body as { document: PensaBoardDocument }
+          const board = { id, revision: 1, updatedAt: new Date(AGORA).toISOString(), document }
+          quadros.set(id, board)
+          return responder({ board, conflict: false })
+        }
+        const quadro = quadros.get(id)
+        if (!quadro) throw new PensaApiError('não achei', 404, 'NOT_FOUND')
+        return responder(quadro)
+      }
+      if (path === '/projects/join') throw new PensaApiError('não vale', 404, 'NOT_FOUND')
+      if (path.startsWith('/projects?status=active'))
+        return responder([
+          plano(1, 'Chuva de estrelas', 1, 0),
+          plano(2, 'A volta do cachorro', 3, 1),
+        ])
+      if (path.startsWith('/projects?')) return responder([])
+      throw new PensaApiError('fora', 503, 'X')
+    },
+  }
+  const adapter: PensaHostAdapter = {
+    transport,
+    viewerId: 'prova',
+    mode: 'kids',
+    theme: 'light',
+    aiAllowed: cena !== 'desligado',
+    ...(cena === 'desligado' ? { aiOff: 'familia' as const } : {}),
+    onOpenMission() {},
+    onOpenGame() {},
+    onOpenStudio: async () => {},
+    ideasInStudio: async () => [uuid(2)],
+    ideaMarks: marcasDeMentira(cena === 'vazia' ? [] : [uuid(6)]),
+  }
+  return (
+    <PensaHostChromeProvider value={chrome}>
+      {cena === 'planos' || cena === 'desligado' ? (
+        <PensaApp adapter={adapter} onOpenBoards={() => {}} />
+      ) : (
+        <PensaBoardApp
+          adapter={adapter}
+          presentation={creatorPedagogicalPresentation('pensa', 'explorador')}
+          aiAllowed
+          initialBoardId={cena === 'sumiu' ? uuid(99) : null}
+          onOpenPlanner={() => {}}
+        />
+      )}
+    </PensaHostChromeProvider>
+  )
+}
+
+export const TELAS_DAS_GALERIAS: Record<string, (cena: string) => ReactNode | Promise<ReactNode>> =
+  { estudio, pinta, molda, pensa }

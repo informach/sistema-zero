@@ -338,3 +338,12 @@ final), cada um com UM item e um balão. Sem schema novo: tudo é `PensaBoardDoc
   playground imita o "Ouvir" e o "Falar" do host com a mesma estrutura, tem dois desenhos do Pinta de
   mentira (`PLAYGROUND_DRAWINGS`; `?desenhos=0` dá a lista vazia) e `?estudio=1` marca todas as
   ideias como "No Estúdio".
+
+## "Minhas ideias" do Explorador (24/12/2026)
+
+- Galeria em `src/board/explorador/`; planos prontos em `src/components/explorador/ExploradorPlanos.tsx`. O quadro
+  aberto continua o de sempre.
+- Quem, onde e o passo saem da leitura de cada quadro (2 por vez, quando o cartão aparece), pelo nome do grupo.
+- `aiOff` esconde a ajuda da IA.
+- As figuras ficam em `FigurasDosQuadros.tsx`: não crie `Quadros.tsx`, que no Windows colide com `quadros.ts`.
+- Ícones vêm de `@sistemazero/ui/creator-gallery-band-icones`; `zod` não é dependência daqui.

@@ -141,7 +141,17 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         now += GUARDIAN_STUDIO_REMOVED_MS - 1
         expect(await marks.resolveForChild(context(), mark.id, 'deleted')).toBeNull()
         expect(await marks.openForChild(context())).toHaveLength(1)
+        // A criança traz de volta até o último instante; depois, só o apagar de vez.
+        const volta = await marks.removeForChild(
+          context(),
+          { id: randomUUID(), itemId: 'volta', name: 'Volta' },
+          10,
+        )
+        expect(await marks.resolveForChild(context(), volta.id, 'restored')).toBe('resolved')
+        expect(await marks.resolveForChild(context(), volta.id, 'restored')).toBe('already')
+        expect((await marks.openForChild(context())).map((row) => row.itemId)).toEqual(['praia'])
         now++
+        expect(await marks.resolveForChild(context(), mark.id, 'restored')).toBeNull()
         expect(await marks.resolveForChild(context(), mark.id, 'deleted')).toBe('resolved')
         expect(await marks.resolveForChild(context(), mark.id, 'deleted')).toBe('already')
       })

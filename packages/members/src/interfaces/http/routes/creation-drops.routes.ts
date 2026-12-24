@@ -79,7 +79,9 @@ export function creationDropsRoutes(deps: {
     { additionalProperties: false },
   )
   const resolveBody = t.Object(
-    { resolution: t.Union([t.Literal('deleted'), t.Literal('applied')]) },
+    {
+      resolution: t.Union([t.Literal('deleted'), t.Literal('applied'), t.Literal('restored')]),
+    },
     { additionalProperties: false },
   )
   const context = async (headers: Record<string, string | undefined>) => {

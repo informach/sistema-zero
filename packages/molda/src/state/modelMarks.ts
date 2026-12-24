@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCaixaDosTirados } from '@sistemazero/ui/creator-gallery-band-caixa'
+import { useCallback, useEffect, useRef } from 'react'
 import type { MoldaModelMarks } from '../components/appContext'
 import { normalizeAssetName, uniqueAssetName } from '../core/names'
 
@@ -15,8 +16,6 @@ export interface ModelMarksGallery {
   rename(id: string, name: string): Promise<boolean>
 }
 
-const VAZIO: ReadonlySet<string> = new Set()
-
 /**
  * As marcas dos modelos (galeria "Meus modelos" da Faísca, 19/12/2026), cópia por valor do
  * `usePintaDrawingMarks` do Pinta: lê UMA vez por galeria montada, depois da primeira leitura;
@@ -29,7 +28,7 @@ export function useMoldaModelMarks(
   loaded: boolean,
   gallery: ModelMarksGallery,
 ) {
-  const [hidden, setHidden] = useState<ReadonlySet<string>>(VAZIO)
+  const { hidden, tirados, ler, guardar, trazer } = useCaixaDosTirados(adapter)
   const galleryRef = useRef(gallery)
   galleryRef.current = gallery
   const ready = adapter !== undefined && loaded
@@ -45,7 +44,7 @@ export function useMoldaModelMarks(
         return
       }
       if (!alive) return
-      setHidden(new Set(marks.removed.map((mark) => mark.itemId)))
+      ler(marks.removed)
       const here = new Map(galleryRef.current.assets().map((a) => [a.id, a.name]))
       // Nunca o relógio do aparelho para uma exclusão definitiva (sem `checkedAt`, só esconde).
       const now = Date.parse(marks.checkedAt ?? '')
@@ -86,16 +85,16 @@ export function useMoldaModelMarks(
     return () => {
       alive = false
     }
-  }, [ready, adapter])
+  }, [ready, adapter, ler])
 
   const remove = useCallback(
     async (itemId: string, name: string) => {
       if (!adapter) return
       await adapter.remove(itemId, name)
-      setHidden((current) => new Set(current).add(itemId))
+      guardar(itemId)
     },
-    [adapter],
+    [adapter, guardar],
   )
 
-  return { hidden, remove: adapter ? remove : null }
+  return { hidden, tirados, remove: adapter ? remove : null, restore: trazer }
 }

@@ -8929,3 +8929,7 @@ nos DOIS caminhos da aula (`LearningService.read` e os fatos do `LearnerLessonVi
 `vistaDoPedido` devolve `playId` só quando o pedido está `publicado` (é o que liga "Ver no Mural" ao jogo);
 antes disso o campo é nulo. O irmão continua sem ver nem usar o pedido da irmã. Cobertura:
 `tests/unit/mural-pedidos.test.ts`.
+
+## "Trazer de volta" pela criança (24/12/2026)
+
+A rota de marcas aceita `restored` (a criança tira a criação da caixa "Tirei daqui" dentro dos 30 dias), sem migration.

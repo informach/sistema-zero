@@ -5204,3 +5204,11 @@ Toda página usa `LinhaDoTopo` (`explorador/pagina.tsx`): `ExploradorTopo`, `Esp
 só a volta de cada uma. No celular o Ouvir e os Apoios ficam só com o desenho e o resto do lado direito desce.
 O Ouvir do Explorador é pintado em `explorador.css`, fora de camada: as utilitárias do botão da ui ganham da
 regra em camada do `fx-ouvir`. As cores das "Outras trilhas" vêm de `coresDasTrilhas`, sem repetir.
+
+## Criar e as galerias do Explorador (24/12/2026)
+
+- `components/kids/explorador/criar.tsx` e `ferramenta-fechada.tsx` (vale para as quatro ferramentas).
+- CSS em `app/explorador-criar.css`, em `@layer components`; figuras em `public/ilustra/explorador/`.
+- `server/voz-do-nome.ts`: o "Falar" do nome segue a escolha da família. Nome de criação só é lido pela voz do
+  aparelho; a voz do Zappy, só em frases fixas.
+- Prova: `node tests/explorador-criar-browser.mjs [--fotos] [--so=pinta]`, em 1280, 768 e 390.

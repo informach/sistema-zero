@@ -62,7 +62,7 @@ function TilesetStrip({ tileset }: { tileset: AnyTilesetAsset }): JSX.Element {
   )
 }
 
-function TemplateThumb({
+export function TemplateThumb({
   assets,
   primaryIndex,
 }: {
