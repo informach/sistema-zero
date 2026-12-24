@@ -211,11 +211,12 @@ describe('inventário da oficina: o que a criança alcança', () => {
     // Torus and Cone each add one visible shape control in Modelar.
     // A biblioteca de paletas acrescenta um único gatilho recolhido no Modelar.
     // O Raio-X pedido acrescenta uma alternância de vista, ao lado da grade.
-    expect(controlInventory(vazio.view.container).length).toBeLessThanOrEqual(72)
+    // As Carinhas (24/12/2026) acrescentam um gatilho recolhido.
+    expect(controlInventory(vazio.view.container).length).toBeLessThanOrEqual(73)
     expect(
       encaradosVazio.length,
       `encarados na abertura: ${encaradosVazio.join(' | ')}`,
-    ).toBeLessThanOrEqual(52)
+    ).toBeLessThanOrEqual(53)
     cleanup()
 
     const comPeca = mount(withPiece())
@@ -227,7 +228,7 @@ describe('inventário da oficina: o que a criança alcança', () => {
     expect(
       encaradosPeca.length,
       `encarados com uma peça escolhida: ${encaradosPeca.join(' | ')}`,
-    ).toBeLessThanOrEqual(92)
+    ).toBeLessThanOrEqual(93)
   })
 
   /**
