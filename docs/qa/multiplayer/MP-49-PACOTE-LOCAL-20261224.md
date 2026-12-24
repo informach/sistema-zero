@@ -7,11 +7,17 @@ seção MP-49, com a revisão de 07/12/2026 (sem desktop, broker, binário assin
 
 ## Resultado
 
-- **Código verificado:** `57338fbd58ca8331204e4767c67b4552d1999e19` (ref `qa/multiplayer-mp49-20261224-c`).
-- **CI completo:** run [`51520543528`](https://github.com/informach/sistema-zero/actions/runs/51520543528),
-  35 jobs verdes na primeira tentativa; o `ci-banco` reprovou por tempo (o `beforeAll` de "os
-  registros da aula no Postgres", Members, 5 s) e passou no rerun só do job falho (attempt 2), sem
-  mudança de código. O mesmo job passa na origin/staging (`51512277753`).
+- **Código verificado:** `57338fbd58ca8331204e4767c67b4552d1999e19` (ref `qa/multiplayer-mp49-20261224-c`),
+  run [`51520543528`](https://github.com/informach/sistema-zero/actions/runs/51520543528): 35 jobs verdes
+  na primeira tentativa; o `ci-banco` reprovou por tempo (o `beforeAll` de "os registros da aula no
+  Postgres", Members, 5 s) e passou no rerun só do job falho (attempt 2), sem mudança de código.
+- **Junção com a origin/staging (sem conflito de código desta entrega) e o recibo:** `704eb0b739df2c38bca7d95155ba333875e4dcbc` (ref
+  `qa/multiplayer-mp49-20261224-d`), run [`51532714873`](https://github.com/informach/sistema-zero/actions/runs/51532714873):
+  de novo 35 jobs verdes na primeira tentativa (os três `multiplayer-pacote-local` inclusive) e o
+  `ci-banco` reprovado por tempo noutro `beforeAll` do Members ("lembretes do curso e dias de
+  surpresa", 5 s); rerun só do job falho (attempt 2): verde, run inteiro `success`. O `ci-banco` passa na
+  origin/staging (`51512277753`, `c9ac7a4d74`); nada do Members mudou nesta branch. Depois dele, só
+  este recibo mudou (commit seguinte, documentação).
 - **Matriz do pacote local** (`multiplayer-pacote-local`, CPython 3.14.2, wheels reais):
 
 | Sistema | Job | Servidor, `sz` e paridade | Motores × modos | Teclado do Turtle |
