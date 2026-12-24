@@ -7,7 +7,7 @@ permissions:
   actions: read
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '68fac1f1e31b931a40fe9c5d3617a51fc8907c29'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '76f56ff09ff06e065dbc06384313d1aed1890f8d'
     runs-on: ubuntu-24.04
     timeout-minutes: 4
     steps:
@@ -42,7 +42,7 @@ jobs:
               if f:files[pkg]=f[1]
               if not re.search(r'\(fail\)|[1-9]\d* fail$|^Exited with code [1-9]|^error: |\[error\]|::error |^error in |^Failed to |command failed|^Bun has crashed|^panic|^Killed|^Signaled',s):continue
               failures+=1
-              if failures<=25:
+              if failures>24 or '(fail)' in s or 'Exited with' in s or '::error' in s:
                   hints=[k for k in ['timeout','timed out','SIGKILL','failed','crash','exit code','expect(','toEqual','toBe','not found','ENOENT','Cannot find','out of memory','forbidden','SIGSEGV','Killed','mismatch'] if k.lower() in s.lower()]
                   title=re.sub(r'[^a-zA-ZÀ-ÿ0-9 ,.-]',' ',s[7:115]) if s.startswith('(fail) ') else ''
                   print('SUITE',i,pkg,files.get(pkg),title,hints,flush=True)
