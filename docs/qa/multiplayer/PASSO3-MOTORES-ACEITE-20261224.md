@@ -209,3 +209,35 @@ estado real do kernel contém somente o privado da própria vaga`, `members-host
 4. **Parâmetros pedagógicos (MP-31).** Saem do escopo: nenhum contrato os pede e os limites globais não mudam.
 5. **Simulador local é da equipe (MP-32).** A criança joga online ("Jogar junto"); as quatro telas locais ficam no laboratório da equipe, como na proposta das MP-45 a 48.
 6. **Só o autor abre a sala.** As provas online das MP-34 a 43 são com a autora abrindo o próprio projeto.
+
+## O que esta rodada fechou
+
+Nada de motor mudou nesta rodada. Os itens do passo 3 que dependem do servidor foram tratados no
+passo 1 (fim do direito em T, retomada). O lint Python (MP-39 a 43, item "lint") entrou no CI pelo
+passo 1 (MP-22).
+
+## O que falta (passo 3)
+
+| MP | Item | Classe | Estimativa |
+| --- | --- | --- | --- |
+| MP-30 | A criança põe o Multiplayer num projeto Python (painel de extensões e "Jogar junto") | c | 6–8 h |
+| MP-30 | Instalação positiva nos cinco motores; aula ou biblioteca não abre criação livre | b | 4 h |
+| MP-30, 32, 39, 40 | Ensaios Python fora do CI (`python-multiplayer-authoring`, `-lab`, `python-turtle-multiplayer`, `python-pgzero-multiplayer`) num job | b | 4 h + CI |
+| MP-30, 42, 43 | Publicar a release `2026-12-24-multiplayer-raylib-1` e o deploy do Worker | d | release/deploy |
+| MP-31 | Publicação de um jogo Multiplayer (tirar da lista de "em construção", compilar e guardar os hashes na publicação) | d (lançamento), depois c | 8–12 h |
+| MP-31 | Troca de motor com migração de ids | c | 8 h |
+| MP-31 | Publicar r2 sem mexer na r1 no ar | d | deploy do Worker (MP-27) |
+| MP-32 | Pygame-ce nas quatro telas; sem rede e sem slot; troca de motor sem vazar memória | b | 7 h |
+| MP-33 | Cenários comuns do harness nos cinco motores Python | c | 16–24 h |
+| MP-33 | `adapter-support.json` por SHA e catálogo só com o homologado | c | 12–16 h |
+| MP-33 | Valores `choice` e `entity-ref` nos cenários | b | 4 h |
+| MP-34 a 38 | Online em turnos e em ação, reconexão online e fim de direito com a tela aberta | b | 12–16 h |
+| MP-34 | Respawn no Jogo 2D | b | 2–3 h |
+| MP-35 | Física de campanha compilada para o kernel e `controller-parity`; estágios durante a partida | c | 22–34 h |
+| MP-36 a 38 | Toque nos motores 3D (o individual também não tem) | c | 8–12 h |
+| MP-36, 38 | Cenário do Molda, água e precisão do terreno no kernel | c | 24 h+ |
+| MP-37 | `nextLevel`/`loadScene` durante a partida | c | 6–10 h |
+| MP-38 | Sugestão na recusa do mundo grande demais | b | 1–2 h |
+| MP-38 | Deploy do Worker com a foto do mundo | d | deploy |
+| MP-39 a 43 | Reconexão, turnos, replay, resolução, WebKit e perda do WebGL nos motores Python | b | 15–20 h |
+| todos | Toque em aparelho real, conferência logada | d | aparelhos e conta de teste |

@@ -128,3 +128,28 @@ dona; **sd** superado por decisão.
 4. **Convidado (MP-15).** Nunca hospeda; o adulto que joga é a própria conta (`adult_account`).
 5. **Convidado virar aluno preservando o ID.** Fica fora: o convidado é criado pelo responsável numa tabela própria e não vira perfil de aprendizagem. Se um dia virar aluno, ganha um perfil novo.
 6. **Escola.** "Licença sobreposta" não se aplica: a sala da escola é só da turma.
+
+## O que esta rodada fechou
+
+| MP | Item | O que foi feito | Prova |
+| --- | --- | --- | --- |
+| MP-11/MP-14 | Adulto coberto só pelo pacote da Família | **corrigido**: o fim da cobertura era o menor entre o fim do pacote e a janela da prova (~2 s), e a sala do adulto fecharia em segundos. A janela continua sendo o próximo ponto de reconferência (`nextChangeAt`); a cobertura passa a ser o fim do pacote, como a revisão da 5.1 fez para a criança | `members/src/application/access-check/access-check.service.ts`; `members/tests/unit/multiplayer-hosting-coverage.test.ts::adulto só com o pacote da Família…` (8/8 aqui); `members/tests/db/profile-hub-access.test.ts` ajustado (cobertura = fim do pacote) |
+| MP-14 | Participar e hospedar independentes | teste | `members/tests/unit/multiplayer-hosting.test.ts::MP-14: desligar "participar" não tira a hospedagem…` (25/25 aqui) |
+
+## O que falta (passo 2)
+
+| MP | Item | Classe | Estimativa |
+| --- | --- | --- | --- |
+| MP-09 | Autor tipado nas cotas (`author_room_slots` por sujeito, sem colisão adulto/perfil), migration gerada | c | 4–6 h |
+| MP-10 | Criança que muda de família conserva a autoria da publicação | c | 3–4 h |
+| MP-10 | Post adulto com id de perfil infantil não vira dono | b | 1 h |
+| MP-11 | Fontes do pacote familiar no T do jogo hospedado (`HostedPlayService.intervalsOf`) | c | 4–6 h |
+| MP-11 | T por escopo, não a união de todas as fontes da conta (11 §4 contra a decisão 2 da MP-26) | c | 4 h depois da escolha |
+| MP-11 | Edição até T+30 e consulta/exportação até T+90 no projeto do Estúdio | c | 8–12 h |
+| MP-12 | Compra sandbox do pacote familiar | d | credenciais de sandbox |
+| MP-13 | Ciclo da criança extra depois do encerramento a pedido | c | 4–6 h |
+| MP-13 | O que o estorno revoga (integral, parcial, garantia de 7 dias) e o produtor | d, depois c | regra + 4–8 h |
+| MP-14 | Limite do dia tira só aquela pessoa na sala viva | b | 3–4 h |
+| MP-14 | Segundo adulto no Multiplayer; terceiro responsável sem vaga | b | 2–3 h |
+| MP-15 | Zero direitos do convidado; convite girado derruba o pedido do convidado | b | 2–3 h |
+| MP-15 | Retenção e purga dos convidados apagados (Auth e Multiplayer) | c | 3–4 h |

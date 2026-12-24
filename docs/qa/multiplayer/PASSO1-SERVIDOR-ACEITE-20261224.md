@@ -161,3 +161,49 @@ Caminhos abreviados: `mp/` = `packages/multiplayer/tests/`, `gw/` = `packages/ap
 
 Os itens b e c são tratados nesta rodada, dos mais baratos para os mais caros. O resultado de cada
 um entra na seção seguinte, com o teste e a run.
+
+## O que esta rodada fechou
+
+Branch `feat/multiplayer-matriz-passos1-3-20261224` (worktree `D:/sz-mp-mp58-20261224`). Testes
+rodados aqui um arquivo por vez (sandbox desligado) e no CI completo (ver o fim do recibo).
+
+| MP | Item | O que foi feito | Prova |
+| --- | --- | --- | --- |
+| MP-17 | Reenvio de r1 depois da r2 | teste | `mp/db/room-concurrency.test.ts::MP-17: o reenvio do pedido de r1 depois de publicada a r2 devolve a mesma sala, na r1` |
+| MP-18 | Prontidão | teste | `mp/integration/authoritative-room.test.ts::MP-18: prontidão; o anfitrião não começa enquanto alguém na sala não disse que está pronto` |
+| MP-19 | Força bruta de código | teste | `mp/unit/privacy-http.test.ts::MP-19: força bruta de código de convite…` (10/10 aqui) |
+| MP-19 | Desempate por `profileId` | teste | `mp/db/invitations.test.ts::MP-19: no empate de chegada, a vez de anfitrião vai ao menor profileId` |
+| MP-19 | Silenciar reações | teste | `community-kids/tests/game-room-reactions.test.tsx` (1/1 aqui) |
+| MP-20 | Fila de envio de 256 KiB | teste com cliente TCP que não lê | `gw/multiplayer-wss.test.ts::cliente que não lê: a fila de envio passa de 256 KiB e a borda fecha os dois lados` |
+| MP-20 | Ping e prazo ocioso | teste com cliente mudo | `gw/multiplayer-wss.test.ts::cliente mudo (sem pong nem bytes)…` (32/32 no arquivo aqui) |
+| MP-22 | `sz` sem o complemento | teste no CPython 3.14.2 | `studio/src/runtime/python/multiplayer/__tests__/interpreter_owner_test.py::test_program_using_sz_without_the_complement_fails_clearly_and_opens_nothing` (20/20 aqui) |
+| MP-22 | Lint Python | passo novo no job `studio-python-extensions`: Ruff 0.14.0 (`F`, `E9`) nos módulos do Multiplayer | `.github/workflows/ci.yml`, "Lint dos módulos Python do Multiplayer" |
+| MP-23 | Revalidar antes de reabrir | **implementado**: a retomada fecha com `access-ended` se T passou e reconfere a regra do autor (revogação perdida com o processo) antes de ler o diário; grava o prazo novo | `src/application/recovery/recover-room.service.ts`; `mp/unit/recover-room-rights.test.ts` (4/4 aqui) |
+| MP-25 | Comando exatamente em T | **implementado**: cada mensagem e cada passo conferem a vigia da sala e do lugar (antes, só a limpeza de 1 s) | `src/infrastructure/colyseus/authoritative-room.ts` (`#pastAccessEnd`); `mp/integration/access-cutoff.test.ts::comando exatamente em T…` |
+| MP-25 | Caso real curto; sockets fechados, slot e vaga devolvidos | teste sem relógio de mentira | `mp/integration/access-cutoff.test.ts::caso real curto, sem relógio de mentira…` |
+| MP-25 | Reinício na fronteira de T | coberto pela retomada acima | `mp/unit/recover-room-rights.test.ts::passou de T durante a queda…` |
+| MP-25 | Relógio desalinhado | **implementado**: a cada 30 s o nó compara o relógio com o `clock_timestamp()` do banco; acima de 2 s registra `clock.skew_detected` e não fica pronto | `src/application/operations/clock-skew.ts`; `mp/unit/clock-skew.test.ts` (2/2 aqui) |
+
+Para os testes da sala, o harness (`tests/helpers/rooms-app.ts`) e a composição aceitam a regra e o
+relógio de parede dos direitos (`policy`, `wallClock`; só testes).
+
+## O que falta (passo 1)
+
+| MP | Item | Classe | Estimativa |
+| --- | --- | --- | --- |
+| MP-17 | Duas réplicas reais com o processo morto depois de cada etapa da reserva (criar, lugar, bilhete, consumo, abrir); os 20 concorrentes em duas réplicas | b | 8–10 h |
+| MP-18 | Retomar as salas vizinhas quando o processo do kernel morre (hoje fecham com `kernel-failed`) | c | 8–12 h |
+| MP-18 | Cliente lento num socket real da sala; descarte de cem ciclos conferindo as salas do Colyseus e os recursos ativos | b | 4–6 h |
+| MP-19 | Prazos da sala vazia (120 s) e do lobby parado (300 s): exige relógio monotônico injetável na sala | b | 3 h |
+| MP-20 | Proxy do Railway e conexão de 30 minutos na staging | d | conta de teste |
+| MP-21 | Suspensão e retorno de aba no host (`visibilitychange`/`pageshow`) | c | 6 h |
+| MP-21 | Ponte online no navegador: projeto trocado, iframe hostil, seq antigo, mensagem grande, recarregar 20 vezes, zero socket/timer sobrando, CSP do quadro online | b | 6 h |
+| MP-22 | Executor antigo não muda o placar no servidor (Turtle online) | b | 4 h |
+| MP-22 | Publicar a release Python com o Multiplayer | d | release |
+| MP-23 | `R2CheckpointStore` real (VersityGW) na retomada | b | 3 h |
+| MP-23 | Vitória por chegada sem comando preservada na retomada | b | 3 h |
+| MP-23 | Prefixo durável de 5 s, `durability-lost` em 60 s, falha de 10 s seguida de queda | b | 4 h |
+| MP-23 | A vez de turno em tempo real não pausa durante a retomada | c | 4–6 h |
+| MP-24 | Redeploy com sala aberta e queda forçada na staging | d | conta de teste |
+| MP-25 | Retirada de visibilidade e moderação fecham as salas da publicação (aviso novo no contrato do Core) | c | 6 h |
+| MP-25 | Aviso de revogação até o socket fechado em 15 s, de ponta a ponta, com métrica | b | 3 h |
