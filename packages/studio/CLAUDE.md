@@ -67,6 +67,9 @@ Pedido dela: a mesa era 3D e os personagens prontos eram figuras planas em pé. 
   barra não existe. No Explorador, nos blocos, só sobra a de jogar junto; na Ponte tem todas. O
   `FirstStepsTour` tem dois balões na faixa.
 - **Palco com 44% da largura** (`BlocksMode`), como na Faísca: com 35% as estrelas saíam cortadas no tablet.
+  Em prévia estreita (celular, Ponte) os botões e as estrelas do Explorador encolhem (`runtimeStage.ts`).
+- **"Uma mudança, um teste"** não conta escolher personagem nem o comentário do alto do código (`doJogo`), e
+  na aula (`features.extensions` desligado) só convida a rodar: a aula manda pôr dois ou três blocos antes.
 
 ## A trilha de jogos do Explorador na Cena Viva (23/12/2026)
 

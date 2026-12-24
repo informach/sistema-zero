@@ -470,7 +470,7 @@ export function CenaArrumacao(): JSX.Element | null {
               {speechAvailable() ? (
                 <button
                   type="button"
-                  className={cn('sz-cena-btn', !words && 'sz-cena-btn--redondo')}
+                  className={cn('sz-cena-btn sz-cena-btn--ouvir', !words && 'sz-cena-btn--redondo')}
                   aria-label={`Ouvir: ${chosenFigure.label}`}
                   onClick={() => say(chosenFigure.label, chosenFigure.value)}
                 >

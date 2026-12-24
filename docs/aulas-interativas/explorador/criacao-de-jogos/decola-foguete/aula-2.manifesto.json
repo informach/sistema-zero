@@ -13,7 +13,7 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Escolha o foguete. Ponha o Ao tocar, o Se e o Andar. Troque a seta para cima e o número para três. Aperte Rodar, acenda a luz e toque no foguete. Funcionou? Toque em Verificar projeto."
+        "text": "Escolha o foguete. Ponha o Ao tocar. Em Repetir e decidir, toque no Se. Dentro dele, ponha o Andar. Troque a seta para cima e o número para três. Aperte Rodar, acenda a luz e toque no foguete. Funcionou? Toque em Verificar projeto."
       }
     },
     {
@@ -75,7 +75,7 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Escolha o pássaro. Ponha o Começar, o Repetir até e o Pular. Aperte Rodar. Quando você acender a luz, ele para? Funcionou? Toque em Verificar projeto."
+        "text": "Escolha o pássaro. Ponha o Começar. Em Repetir e decidir, toque no Repetir até. Dentro dele, ponha o Pular. Aperte Rodar. Quando você acender a luz, ele para? Funcionou? Toque em Verificar projeto."
       }
     },
     {
