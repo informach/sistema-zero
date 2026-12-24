@@ -1,12 +1,12 @@
 import { creativeToolAccessRef, creatorCommunityAccessRef } from '@sistemazero/core/creations'
 import { isCurrentFamilyCommerceProof } from '@sistemazero/core/family-commerce'
 import {
-  COMMUNITY_KIDS_PRODUCT_SKU,
   type FamilyTier,
   type FamilyTierView,
   familyTierOrigin,
   institutionEntitlementOrigin,
 } from '@sistemazero/core/family-tier'
+import { activeKidsCommunityOffer } from '../../domain/entitlement/community-offer'
 import {
   familyTierEntitlementOf,
   familyTierOfEntitlements,
@@ -245,7 +245,7 @@ export class AccessCheckService {
         return (
           familyTierOrigin(tier) === 'outra' &&
           !snapshot.sourceId.startsWith('scholarship:') &&
-          (tier.productSku === COMMUNITY_KIDS_PRODUCT_SKU ||
+          (activeKidsCommunityOffer([snapshot], at) !== null ||
             (snapshot.sourceKind === 'manual' && snapshot.offerId === null))
         )
       })

@@ -354,6 +354,50 @@ describe.skipIf(!accessRightsDatabaseUrl)('mural por perfil, fonte e espaço rea
     await rights.release({ operationId: randomUUID(), allocationId, expectedVersion: 1 }, clock())
     expect((await learner()).access.familyCommunity).toBeUndefined()
     await allocate()
+    const extra = { kind: 'purchase' as const, id: randomUUID(), version: 1 },
+      extraId = randomUUID()
+    const extraEnd = new Date(at + 1200)
+    await rights.applySource(
+      {
+        operationId: randomUUID(),
+        expectedVersion: 0,
+        source: extra,
+        state: 'confirmed',
+        beneficiary,
+        profileCapacity: 1,
+        grants: [
+          {
+            id: randomUUID(),
+            source: extra,
+            beneficiary,
+            resource: { kind: 'digital_catalog', audience: 'family' },
+            actions: ['start', 'read'],
+            startsAt: clock().toISOString(),
+            endsAt: extraEnd.toISOString(),
+            policyVersion: PURCHASE_FULFILLMENT_POLICY,
+            status: 'active',
+          },
+        ],
+      },
+      clock(),
+    )
+    await rights.allocate(
+      { operationId: randomUUID(), allocationId: randomUUID(), source: extra, profileId: extraId },
+      clock(),
+    )
+    expect((await learner(extraId)).access.familyCommunity).toBeUndefined()
+    await db.insert(purchaseSourcePeriods).values({
+      sourceKind: extra.kind,
+      sourceId: extra.id,
+      periodStartsAt: clock(),
+      periodEndsAt: extraEnd,
+      pricingMode: 'one_time',
+      baseSourceId: source.id,
+      additionalProfiles: 1,
+      operationId: randomUUID(),
+      recordedAt: clock(),
+    })
+    expect((await learner(extraId)).access.familyCommunity).toBe(true)
     const answer = await read([randomUUID(), familyId])
     expect(answer.access.communities).toEqual([club, full])
     expect((await read([familyId], 'adult_account', [club])).access.communities).toEqual([club])
@@ -364,6 +408,10 @@ describe.skipIf(!accessRightsDatabaseUrl)('mural por perfil, fonte e espaço rea
     expect((await readTools()).nextChangeAt).toEqual(end)
     expect((await read([familyId])).validUntil).toEqual(end.toISOString())
     expect((await learner()).validUntil).toEqual(end.toISOString())
+    expect((await learner(extraId)).validUntil).toEqual(extraEnd.toISOString())
+    now = at + 1200
+    expect((await learner(extraId)).access.familyCommunity).toBeUndefined()
+    expect((await learner()).access.familyCommunity).toBe(true)
     now = at + 1500
     expect((await learner()).access.familyCommunity).toBeUndefined()
     expect((await readTools()).access.communities).toEqual([])
@@ -376,6 +424,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('mural por perfil, fonte e espaço rea
       .set({ state: 'revoked', version: 2 })
       .where(eq(accessGrantSources.id, source.id))
     expect((await learner()).access.familyCommunity).toBeUndefined()
+    expect((await learner(extraId)).access.familyCommunity).toBeUndefined()
     await expect(reserveAgain()).rejects.toThrow('Seu acesso atual não permite reservar')
     expect((await readTools()).access.communities).toEqual([])
     expect(await school(account)).toBeNull()

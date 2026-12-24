@@ -4,7 +4,10 @@ import { licenseCoverage } from '../../src/domain/access-rights/access-decision'
 import { familyCourseSupplements } from '../../src/domain/access-rights/access-facts'
 import { TRIAL_MS } from '../../src/domain/access-rights/family-trial'
 import { DrizzleAccessRightsRepository } from '../../src/infrastructure/persistence/drizzle/access-rights.repository'
-import { adultFamilyPackageUntilOn } from '../../src/infrastructure/persistence/drizzle/adult-family-package'
+import {
+  adultFamilyPackageUntilOn,
+  learnerFamilyPackageUntilOn,
+} from '../../src/infrastructure/persistence/drizzle/adult-family-package'
 import { DrizzleFamilyProfileSourcesReader } from '../../src/infrastructure/persistence/drizzle/family-profile-sources.reader'
 import { createFamilyTrial } from '../../src/infrastructure/persistence/drizzle/family-trial'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
@@ -70,6 +73,15 @@ test.skipIf(!accessRightsDatabaseUrl)(
       })
       const adultAccess = (ids: string[], at: number, lock = false) =>
         db.transaction((tx) => adultFamilyPackageUntilOn(tx, ids, new Date(at).toISOString(), lock))
+      const learnerAccess = (profileId: string, at: number) =>
+        db.transaction((tx) =>
+          learnerFamilyPackageUntilOn(tx, familyId, profileId, new Date(at).toISOString()),
+        )
+      expect(await learnerAccess(randomUUID(), now)).toBeNull()
+      for (const id of profileIds) {
+        expect(await learnerAccess(id, now)).toBe(now + TRIAL_MS)
+        expect(await learnerAccess(id, now + TRIAL_MS)).toBeNull()
+      }
       expect(await trial(actor, 'read')).toEqual(a)
       expect(await adultAccess([familyId], now - 1)).toBeNull()
       expect(await adultAccess([randomUUID()], now)).toBeNull()
