@@ -8,9 +8,13 @@ nem certificado (MP-16 retirada): a "sessão de aparelho" do serviço é o lugar
 gravada e o bilhete de socket que só se troca por ele.
 
 - **Onde:** worktree `D:/sz-mp-mp55-20261224`, branch `feat/multiplayer-mp55-seguranca-20261224`,
-  base origin/staging `bdac6e7a47`, com a origin/staging `e633732370` juntada (`git merge`).
+  base origin/staging `bdac6e7a47`, com a origin/staging juntada três vezes (`git merge`), a última
+  em `f72743dc37` (traz a MP-54 e a MP-49).
 - **Commits:** `4ce7fb9494` (contrato no Core), `942face979` (serviço, migrations e testes),
-  `adfb87fe67` (Members), `bc12f8c8ae` (passo do fuzz no CI) e o deste recibo e dos documentos.
+  `adfb87fe67` (Members), `bc12f8c8ae` (passo do fuzz no CI), `cd91feb88a` (documentos),
+  `b3b37f9d19` (corrida do teste), `291c54747b` (tipos dos testes), `f2a5a99638` (orçamento
+  desligado só no ensaio dos cem ciclos), as junções `98a4499b66`, `cc2544c669` (migrations
+  regeneradas depois da 0027 da MP-54) e `c2024cbe8f`, e o deste fechamento.
 - **Documentos:** [`docs/operacao/multiplayer/privacidade-retencao.md`](../../operacao/multiplayer/privacidade-retencao.md)
   (dados, finalidade, base, prazos, responsáveis, exclusão e backups) e
   [`docs/operacao/multiplayer/ameacas.md`](../../operacao/multiplayer/ameacas.md) (riscos, controles,
@@ -88,7 +92,19 @@ O diário cifrado da sala fechada continua saindo em 24 h (`JournalRetentionServ
 
 ## CI do GitHub
 
-Preenchido abaixo, no fim da entrega.
+- **Final, verde:** run [51582131364](https://github.com/informach/sistema-zero/actions/runs/51582131364)
+  (`ci.yml` completo, `workflow_dispatch`) na ref `qa/multiplayer-mp55-20261224-c`, SHA
+  `c2024cbe8fb6ccfc98c940e668598ac1271f0e53`: todos os jobs `success` (o `deploy-staging` pula fora
+  da staging), inclusive `typecheck-0..3`, `ci-banco`, `ci-multiplayer` (as 7 provas de
+  `privacy-purge`, a de `privacy-retention` e o passo novo do fuzz longo com 20 000 voltas),
+  `multiplayer-online-browser`, `multiplayer-pacote-local-*` e o agregador `ci`. Depois desse SHA só
+  mudou este recibo.
+- **Runs superados:** `51564987347` (ref `-a`, cancelado): o typecheck reprovou o `as const` dos
+  testes novos do Core e do Members, e o ensaio "cem ciclos" bateu no orçamento por conta
+  (`RATE_LIMITED`); as provas de banco da MP-55 já passavam. `51571051931` (ref `-b`): tudo verde
+  menos o `ci-demais`, pelo Biome em `packages/funnel/src/pages/index.astro`, a mesma reprovação do
+  run `51569761620` da origin/staging em `29bff90d72`; a staging consertou em `f72743dc37`, que a
+  ref `-c` juntou. Os "CI focado" das três refs foram cancelados; as refs `-a` e `-b` foram apagadas.
 
 ## Decisões tomadas pela recomendação
 
