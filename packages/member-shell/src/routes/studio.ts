@@ -15,6 +15,11 @@ import {
   isStudioPythonPublication,
   studioProPublicationUrl,
 } from '@sistemazero/core/studio'
+import {
+  STUDIO_PUBLIC_ARTIFACT_DECISION_MS,
+  type StudioPublicArtifactAuthorizationReply,
+  StudioPublicArtifactAuthorizationRequestSchema,
+} from '@sistemazero/core/studio/artifact-authorization'
 import { isStudioPortablePath } from '@sistemazero/core/studio/portable-path'
 import {
   type StudioPublicProjectMetadata,
@@ -79,6 +84,11 @@ import {
   readStudioCoverReceipt,
 } from '../server/studio-cover-candidates'
 import { generateProjectDescription } from '../server/studio-description'
+import {
+  authorizeHostedPlay,
+  hostedPlayDeadline,
+  hostedPlayDormantBody,
+} from '../server/studio-hosted-play'
 import {
   StudioProRuntimeInputError,
   StudioProRuntimeUpstreamError,
@@ -1739,7 +1749,8 @@ export function createStudioRoutes(deps: {
       if (viewer?.kids?.kind === 'support')
         return NextResponse.json({ error: { code: 'IMPERSONATION_READONLY' } }, { status: 403 })
       const wouldCount = !remix && peekCountPlay(ip, id)
-      const playable = await hub.resolveStudioPlay(id, wouldCount)
+      // MP-26: a jogada só conta DEPOIS da autorização (abaixo); aqui só a visibilidade.
+      const playable = await hub.resolveStudioPlay(id, false)
       if (playable.status >= 500) {
         return NextResponse.json(playable.body ?? { error: { code: 'SERVICE_UNAVAILABLE' } }, {
           status: playable.status,
@@ -1752,8 +1763,6 @@ export function createStudioRoutes(deps: {
       ) {
         return NextResponse.json({ error: { code: 'NOT_FOUND' } }, { status: 404 })
       }
-      // Visível confirmado → grava o dedupe (não polui o mapa com playIds inexistentes/ocultos).
-      if (wouldCount) commitCountPlay(ip, id)
       try {
         const obj = await r2GetObjectPrivate(PLAY_KEY(id))
         const bytes = await bufferFromStream(obj.body, PROJECT_MAX_BYTES)
@@ -1766,6 +1775,9 @@ export function createStudioRoutes(deps: {
         let compiledUrl: string | undefined
         let compiledRevision: string | undefined
         let pythonRevision: string | undefined
+        // A revisão EXATA que vai sair (a ativa do serviço de versões); `null` = o primeiro retrato
+        // de um clássico sem histórico.
+        let servedRevision: string | null = null
         if (project?.programmingLanguage === 'python' || project?.kind === 'pro') {
           const published = await callStudioPublication(
             { operation: 'resolve', playId: id },
@@ -1784,6 +1796,7 @@ export function createStudioRoutes(deps: {
             )
               throw new ProjectDocumentError('invalid-document', 'Publicação Python inválida.')
             pythonRevision = published.publication.activeRevision
+            servedRevision = pythonRevision
           } else {
             if (
               project?.programmingLanguage === 'python' ||
@@ -1792,6 +1805,7 @@ export function createStudioRoutes(deps: {
             )
               throw new ProjectDocumentError('invalid-document', 'Publicação Pro inválida.')
             compiledRevision = published.publication.activeRevision
+            servedRevision = compiledRevision
             compiledUrl = studioProPublicationUrl(
               new URL(getEnv().STUDIO_PRO_RUNTIME_URL!).origin,
               id,
@@ -1822,6 +1836,7 @@ export function createStudioRoutes(deps: {
               project = await prepareEditableStudioProject(JSON.parse(published.source))
               if (project?.programmingLanguage === 'python' || project?.kind === 'pro')
                 throw new ProjectDocumentError('invalid-document', 'Publicação clássica inválida.')
+              servedRevision = published.publication.activeRevision
             } else {
               const status = await callStudioPublication(
                 { operation: 'resolve-status', playId: id },
@@ -1840,11 +1855,36 @@ export function createStudioRoutes(deps: {
         // Segunda barreira da voz gravada da criança, sobre o que vai mesmo para jogar e copiar: a
         // versão ativa do serviço de versões (que pode ser uma reativada) ou o retrato antigo.
         if (studioProjectHasRecordedVoice(project)) return recordedVoice('viewer')
+        // MP-26: a regra comum dos players hospedados, sobre a revisão exata que vai sair, antes
+        // de qualquer byte executável (o jogo, a cópia do remix, o endereço do Pro).
+        const hosted = await authorizeHostedPlay({
+          members,
+          playId: id,
+          audience,
+          revision: servedRevision,
+          surface: remix ? 'remix' : 'play',
+        })
+        if (hosted.kind === 'unavailable')
+          return NextResponse.json({ error: { code: 'NOT_FOUND' } }, { status: 404 })
+        if (hosted.kind === 'dormant')
+          return NextResponse.json(hostedPlayDormantBody(hosted.decision), {
+            status: 403,
+            headers: { 'Cache-Control': 'private, no-store', 'X-Content-Type-Options': 'nosniff' },
+          })
+        // Autorizado → conta a jogada (o 1º acesso por ip:playId na janela). A contagem é do Mural:
+        // falhar nela não tira o jogo de ninguém.
+        if (wouldCount) {
+          const counted = await hub.resolveStudioPlay(id, true).catch(() => null)
+          if (counted?.status === 200 && counted.body?.visible === true) commitCountPlay(ip, id)
+        }
         const headers: Record<string, string> = {
           'Content-Type': 'application/json; charset=utf-8',
           'Cache-Control': 'private, no-store',
           'X-Content-Type-Options': 'nosniff',
         }
+        // O player aberto pergunta de novo quando a cauda dos 12 meses acabar.
+        const hostingUntil = hostedPlayDeadline(hosted)
+        if (hostingUntil) headers['X-Studio-Hosting-Until'] = hostingUntil
         if (remix) {
           // A autoria é a do perfil da sessão, nunca a do responsável ou de um
           // parâmetro do cliente. Sem recibo antigo, não liberar os originais.
@@ -2052,19 +2092,46 @@ export function createStudioRoutes(deps: {
       if (!token || supplied.length !== expected.length || !timingSafeEqual(supplied, expected))
         return NextResponse.json({ visible: false }, { status: 401 })
       try {
-        const parsed = z
-          .object({ playId: z.string().uuid() })
-          .strict()
-          .safeParse(await readJsonBodyWithLimit(request, 1024))
-        if (!parsed.success) return invalid()
-        const result = await hub.resolveStudioPlay(parsed.data.playId, false)
-        return NextResponse.json(
-          { visible: result.status === 200 && result.body?.visible === true },
-          { status: result.status >= 500 ? 503 : 200, headers: { 'Cache-Control': 'no-store' } },
-        )
+        // MP-27: o contexto tipado (`public-play`, revisão exata). O Worker anterior mandava só
+        // `{ playId }` (a revisão ativa); a forma antiga vale durante a onda de publicação.
+        const raw = await readJsonBodyWithLimit(request, 1024)
+        const typed = StudioPublicArtifactAuthorizationRequestSchema.safeParse(raw)
+        const legacy = z.object({ playId: z.string().uuid() }).strict().safeParse(raw)
+        if (!typed.success && !legacy.success) return invalid()
+        const playId = typed.success ? typed.data.context.playId : (legacy.data?.playId ?? '')
+        const revision = typed.success ? typed.data.context.revision : null
+        const reply = (body: StudioPublicArtifactAuthorizationReply, status = 200): NextResponse =>
+          NextResponse.json(body, { status, headers: { 'Cache-Control': 'no-store' } })
+        const denied = { visible: false, allowed: false, revision, expiresAt: null }
+        const result = await hub.resolveStudioPlay(playId, false)
+        if (result.status >= 500) return reply(denied, 503)
+        if (result.status !== 200 || result.body?.visible !== true) return reply(denied)
+        // MP-26: os arquivos Pro só saem para quem a regra comum deixa jogar, na revisão pedida.
+        const hosted = await authorizeHostedPlay({
+          members,
+          playId,
+          audience,
+          revision,
+          surface: 'pro-artifact',
+        })
+        if (hosted.kind !== 'playable') return reply(denied)
+        const access = hosted.decision?.artifactAccess
+        return reply({
+          visible: true,
+          allowed: true,
+          revision,
+          expiresAt:
+            revision === null
+              ? null
+              : access && access.revision === revision
+                ? access.expiresAt
+                : // Regra observada com o Members fora: a mesma janela curta de sempre.
+                  Date.now() + STUDIO_PUBLIC_ARTIFACT_DECISION_MS,
+        })
       } catch {
+        // Hub ou Members fora (com a regra ligada): indisponível, nunca "pode servir".
         return NextResponse.json(
-          { visible: false },
+          { visible: false, allowed: false, revision: null, expiresAt: null },
           { status: 503, headers: { 'Cache-Control': 'no-store' } },
         )
       }
@@ -2261,7 +2328,7 @@ export function createStudioRoutes(deps: {
     }
   }
   return {
-    studioPublicRuntime: createStudioPublicRuntimeRoute({ hub, members }),
+    studioPublicRuntime: createStudioPublicRuntimeRoute({ hub, members, audience }),
     studioExampleFiles: createStudioExampleFilesRoute({
       requireSession: (request) => media.requireUploadSession(request),
     }),

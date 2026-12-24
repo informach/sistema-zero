@@ -28,6 +28,7 @@ import type {
   SavedCourseView,
   UnsaveCourseResponse,
 } from '@sistemazero/core/learning-identity'
+import type { HostedPlayRequest } from '@sistemazero/core/multiplayer/hosted-play'
 import type { AdultProfilePreferences } from '@sistemazero/core/profiles'
 import 'server-only'
 import type { StudioAiAccountView, StudioAiPolicyInput } from '@sistemazero/core/ai-credits'
@@ -1795,6 +1796,13 @@ export function createMembersClient(
     },
     authorizePublicRuntime(input: StudioPublicRuntimeRequest): Promise<GatewayResponse<unknown>> {
       return gw.gatewayFetchHmac('/members/internal/studio/public-runtime', {
+        method: 'POST',
+        body: input,
+      })
+    },
+    /** MP-26: a regra comum de todo player hospedado do Mural (antes de entregar o que executa). */
+    authorizeHostedPlay(input: HostedPlayRequest): Promise<GatewayResponse<unknown>> {
+      return gw.gatewayFetchHmac('/members/internal/studio/hosted-play', {
         method: 'POST',
         body: input,
       })

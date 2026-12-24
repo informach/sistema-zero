@@ -7,6 +7,7 @@ import { describeProjectControls, type InternalPadMode } from '@sistemazero/stud
 import { BrandLogo } from '@sistemazero/ui/brand-logo'
 import {
   AlertCircle,
+  Archive,
   ArrowUpRight,
   Gamepad2,
   Keyboard,
@@ -42,6 +43,34 @@ type PlayerComponent = ComponentType<
 // A "Sistema Zero Kids" no rodapé leva à oferta do Desafio do 1º jogo. Por ora,
 // a home do site (a usuária troca pela URL da oferta quando tiver).
 const SITE_URL = 'https://sistemazero.com.br'
+/** MP-26: o jogo guardado pela regra de hospedagem (o mesmo código da resposta do `/jogar`). */
+const DORMANT_CODE = 'STUDIO_PLAY_DORMANT'
+const DORMANT_TITLE = 'Este jogo está guardado.'
+const DORMANT_TEXT =
+  'O jogo e o link continuam salvos e voltam a abrir quando o acesso de quem criou voltar.'
+/** O maior atraso que o `setTimeout` aceita; prazos maiores são reagendados em etapas. */
+const MAX_TIMER_MS = 2_147_000_000
+
+type PlayerStatus = 'loading' | 'ready' | 'error' | 'dormant'
+
+/** A resposta do servidor diz que o jogo está guardado (403 com o código da regra). */
+async function isDormantResponse(response: Response): Promise<boolean> {
+  if (response.status !== 403) return false
+  try {
+    const body: unknown = await response.clone().json()
+    return Boolean(
+      body &&
+        typeof body === 'object' &&
+        'error' in body &&
+        body.error &&
+        typeof body.error === 'object' &&
+        'code' in body.error &&
+        body.error.code === DORMANT_CODE,
+    )
+  } catch {
+    return false
+  }
+}
 
 // Ritmo com que perguntamos o formato do palco ao jogo. Rajada curta no começo
 // (o caso comum: o canvas nasce no "Ao iniciar", em menos de um segundo) e, se
@@ -140,7 +169,9 @@ function PublicPlayerForProject({
   const [project, setProject] = useState<EditableStudioProject | null>(null)
   const [published, setPublished] = useState<StudioProjectPlayerProps['published']>()
   const [author, setAuthor] = useState<string | null>(null)
-  const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading')
+  const [status, setStatus] = useState<PlayerStatus>('loading')
+  // MP-26: até quando o jogo aberto roda sem perguntar de novo (fim da cauda dos 12 meses).
+  const [hostingUntil, setHostingUntil] = useState<number | null>(null)
   const [runtimeError, setRuntimeError] = useState<string | null>(null)
   const [reloadKey, setReloadKey] = useState(0)
   const [muted, setMuted] = useState(false)
@@ -161,6 +192,10 @@ function PublicPlayerForProject({
         body: JSON.stringify(input),
         signal: AbortSignal.any([signal, AbortSignal.timeout(15_000)]),
       })
+      if (await isDormantResponse(response)) {
+        setStatus('dormant')
+        throw Object.assign(new Error(DORMANT_TITLE), { status: 403 })
+      }
       const body: unknown = await readJsonBodyWithLimit(response, 2_000_000)
       if (!response.ok)
         throw Object.assign(
@@ -189,9 +224,11 @@ function PublicPlayerForProject({
         ])
         if (!active) return
         if (!res.ok) {
-          setStatus('error')
+          setStatus((await isDormantResponse(res)) ? 'dormant' : 'error')
           return
         }
+        const until = Date.parse(res.headers.get('X-Studio-Hosting-Until') ?? '')
+        setHostingUntil(Number.isFinite(until) ? until : null)
         const rawAuthor = res.headers.get('X-Author-Name')
         const raw: unknown = await res.json()
         let proj: EditableStudioProject
@@ -249,6 +286,24 @@ function PublicPlayerForProject({
       controller.abort()
     }
   }, [id, reloadKey])
+
+  // MP-26: o player já aberto pergunta de novo no fim da cauda dos 12 meses. Renovado, o jogo
+  // recomeça igual; sem renovação, a resposta é o estado guardado.
+  useEffect(() => {
+    if (status !== 'ready' || hostingUntil === null) return
+    let timer: ReturnType<typeof setTimeout>
+    const schedule = () => {
+      const wait = hostingUntil - Date.now()
+      if (wait <= 0) {
+        setStatus('loading')
+        setReloadKey((key) => key + 1)
+        return
+      }
+      timer = setTimeout(schedule, Math.min(wait, MAX_TIMER_MS))
+    }
+    schedule()
+    return () => clearTimeout(timer)
+  }, [status, hostingUntil])
 
   // ⚠️ No desktop o teclado É o controle, e ele não chegava ao jogo: o foco nasce
   // na página de fora, então a criança abria o link, apertava a seta e não
@@ -523,7 +578,8 @@ function PublicPlayerForProject({
                   ? error.message.slice(0, 2000)
                   : null,
               )
-              setStatus('error')
+              // O ambiente Python recusado pela regra já pôs o estado guardado.
+              setStatus((current) => (current === 'dormant' ? current : 'error'))
             }}
             title={title}
           />
@@ -543,6 +599,18 @@ function PublicPlayerForProject({
                 <p className="font-bold [font-family:var(--font-display)] text-muted-foreground">
                   Preparando o jogo…
                 </p>
+              </div>
+            ) : status === 'dormant' ? (
+              <div
+                role="status"
+                data-hosting-state="dormant"
+                className="flex flex-1 flex-col items-center justify-center gap-2 px-6 text-center"
+              >
+                <KidsMascot expression="sleeping" className="size-16" />
+                <p className="font-bold [font-family:var(--font-display)] text-lg">
+                  {DORMANT_TITLE}
+                </p>
+                <p className="max-w-xs text-muted-foreground text-sm">{DORMANT_TEXT}</p>
               </div>
             ) : (
               <div className="flex flex-1 flex-col items-center justify-center gap-2 text-center">
@@ -714,7 +782,7 @@ function AdultStatus({
   runtimeError,
   onReload,
 }: {
-  status: 'loading' | 'ready' | 'error'
+  status: PlayerStatus
   runtimeError: string | null
   onReload: () => void
 }) {
@@ -724,6 +792,16 @@ function AdultStatus({
         <div role="status" className="flex flex-col items-center gap-3">
           <Loader2 aria-hidden="true" className="size-10 animate-spin" />
           <p className="m-0 font-bold text-[20px] text-white">Preparando o jogo…</p>
+        </div>
+      ) : status === 'dormant' ? (
+        <div
+          role="status"
+          data-hosting-state="dormant"
+          className="flex max-w-md flex-col items-center gap-3"
+        >
+          <Archive aria-hidden="true" className="size-10" />
+          <p className="m-0 font-bold text-[20px] text-white">{DORMANT_TITLE}</p>
+          <p className="m-0">{DORMANT_TEXT}</p>
         </div>
       ) : (
         <div role="alert" className="flex max-w-md flex-col items-center gap-3">

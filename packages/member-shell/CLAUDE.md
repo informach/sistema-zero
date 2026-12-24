@@ -1,5 +1,24 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## A regra comum dos jogos hospedados do Mural (MP-26, 24/12/2026)
+
+`server/studio-hosted-play.ts` (`authorizeHostedPlay`): TODO caminho que entrega algo que executa um
+jogo do Mural pergunta ao Members (`POST /members/internal/studio/hosted-play`) ANTES, sobre a revisão
+EXATA que vai sair. Hoje: o `studioPlay` (o `/jogar` clássico com e sem histórico, Python e Pro, e o
+`?remix=1`), o ambiente Python público (`authorizeStudioPublicPython`, antes do Members do ambiente) e
+o `studioPublicationAuthorize` (o Worker pedindo para servir os arquivos Pro; contexto tipado
+`StudioPublicArtifactAuthorizationRequestSchema`, com a forma antiga `{ playId }` aceita durante a onda).
+- Guardado (`dormant`): 403 `STUDIO_PLAY_DORMANT` com a frase "Este jogo está guardado...", sem o jogo.
+  O `PublicPlayer` mostra o estado guardado (Kids com o mascote dormindo, adulto com o ícone) e, quando
+  o `/jogar` manda `X-Studio-Hosting-Until` (fim da cauda dos 12 meses, só com a regra ligada), reconfere
+  nesse instante sem recarregar a página.
+- A jogada só conta depois do "pode": `resolveStudioPlay(id, false)` primeiro, `(id, true)` depois.
+- Onde a regra decide (staging, `hostedPlayRuleMode`), Members fora ou resposta de outra revisão = 503.
+  Fora da staging, a falha não muda o que o jogo fazia (registro no log).
+- Capa e endereço não passam por aqui: não executam código e ficam no ar mesmo com o jogo guardado.
+- Testes: `tests/studio-hosted-play.test.ts`, `studio-public-python.test.ts` (guardado sem ambiente) e
+  `community-kids/tests/public-player.test.tsx` (a tela).
+
 ## A sala da turma no tablet (Multiplayer na escola, 23/12/2026)
 
 - `routes/school-multiplayer.ts` (`shell.routes.schoolMultiplayer.*`): o BFF da sala da turma pela

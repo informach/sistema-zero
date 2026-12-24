@@ -64,7 +64,9 @@ export class StudioPublicationError extends Error {
     readonly code?:
       | typeof STUDIO_RUNTIME_PUBLISH_NOT_ALLOWED
       | typeof STUDIO_PINTA_READER_OUTDATED
-      | typeof STUDIO_RECORDED_VOICE,
+      | typeof STUDIO_RECORDED_VOICE
+      /** MP-26: o jogo está guardado pela regra de hospedagem. */
+      | 'STUDIO_PLAY_DORMANT',
   ) {
     super(message)
   }
