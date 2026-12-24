@@ -231,6 +231,7 @@ describe('a Cena Viva no bloco de previsão (Explorador, 11/12/2026)', () => {
       { quem: 'estrela' as const, coluna: 3, linha: 2 },
     ],
     estrelas: 1,
+    escuro: true as const,
   }
   const comCena = (q: Partial<QuizBlock['questions'][number]>): QuizBlock => ({
     kind: 'quiz',
@@ -261,7 +262,7 @@ describe('a Cena Viva no bloco de previsão (Explorador, 11/12/2026)', () => {
     const pergunta = doQuiz?.properties?.questions?.items?.properties
     expect((pergunta?.predictionScene?.anyOf ?? []).map((v) => v.const)).toContain('cena-viva')
     const doPalco = pergunta?.predictionStage?.properties
-    expect(Object.keys(doPalco ?? {}).sort()).toEqual(['cenario', 'elenco', 'estrelas'])
+    expect(Object.keys(doPalco ?? {}).sort()).toEqual(['cenario', 'elenco', 'escuro', 'estrelas'])
     expect(Object.keys(doPalco?.elenco?.items?.properties ?? {}).sort()).toEqual([
       'coluna',
       'linha',

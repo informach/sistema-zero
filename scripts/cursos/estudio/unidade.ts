@@ -9,6 +9,7 @@ import {
 } from 'node:fs'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
+import { emendasCortadas } from './emenda'
 import { read, save, sha, work } from './kit'
 import { summary } from './medidas'
 import { build, film, paths, published, refresh, report, root } from './producao'
@@ -185,6 +186,11 @@ export async function assemble(entries: Entry[], key: Entry) {
   const blocked = rows.filter((r) => !r.filme || r.pendencias.length)
   if (blocked.length)
     throw Error(blocked.map((r) => r.parte + ' · ' + r.pendencias.join(', ')).join('\n'))
+  const cortadas = (await Promise.all(groupRows.map(emendasCortadas))).flat()
+  if (cortadas.length)
+    throw Error(
+      cortadas.join('\n') + '\nAlinhe a tomada de novo, com o corte na pausa (`alinha.py`).',
+    )
   const name = 'aula-' + key.c.aula
   const parent = join(
     homedir(),

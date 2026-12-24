@@ -23,6 +23,12 @@ const COLORS: Record<number, [number, number, number]> = {
   3: [17, 34, 170],
   4: [17, 170, 34],
 }
+/** Cada navegador com a sua dupla (a mesma sala do ensaio serve os três). */
+const PAIRS: Record<string, readonly [string, string]> = {
+  chromium: ['a', 'b'],
+  firefox: ['c', 'd'],
+  webkit: ['e', 'f'],
+}
 let root: string, server: PreviewServer
 let configuration: string, distribution: string, skeleton: string
 
@@ -156,7 +162,9 @@ test('duas pessoas da equipe jogam a sala online do Turtle salvo, com o Python d
 }, info) => {
   test.setTimeout(600_000)
   // Cada navegador com a sua dupla: uma pessoa só hospeda uma sala por vez.
-  const [host, guest] = info.project.name === 'firefox' ? ['c', 'd'] : ['a', 'b']
+  const pair = PAIRS[info.project.name]
+  if (!pair) throw new Error(`Sem dupla para ${info.project.name}`)
+  const [host, guest] = pair
   const a = await openBench(browser, host)
   const b = await openBench(browser, guest)
 

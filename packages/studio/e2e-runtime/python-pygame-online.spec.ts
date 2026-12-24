@@ -22,6 +22,12 @@ const probe = `http://127.0.0.1:${process.env.PYTHON_PROBE_PORT ?? '5298'}`
 const stack = `http://127.0.0.1:${process.env.MP_ONLINE_STACK_PORT ?? '5411'}`
 const benchPort = Number(process.env.MULTIPLAYER_PYTHON_ONLINE_PORT ?? '5308')
 const COLORS = PYTHON_PGZERO_AUTHORING_COLORS
+/** Cada navegador com a sua dupla (a mesma sala do ensaio serve os três). */
+const PAIRS: Record<string, readonly [string, string]> = {
+  chromium: ['e', 'f'],
+  firefox: ['g', 'h'],
+  webkit: ['i', 'j'],
+}
 let root: string, server: PreviewServer
 let configuration: string, distribution: string, skeleton: string
 
@@ -165,7 +171,9 @@ test('duas pessoas da equipe jogam a sala online do pygame-ce salvo, com o Sprit
 }, info) => {
   test.setTimeout(600_000)
   // Cada navegador com a sua dupla: uma pessoa só hospeda uma sala por vez.
-  const [host, guest] = info.project.name === 'firefox' ? ['g', 'h'] : ['e', 'f']
+  const pair = PAIRS[info.project.name]
+  if (!pair) throw new Error(`Sem dupla para ${info.project.name}`)
+  const [host, guest] = pair
   const a = await openBench(browser, host)
   const b = await openBench(browser, guest)
 

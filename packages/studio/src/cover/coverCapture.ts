@@ -3,7 +3,6 @@ import {
   assetManifest,
   assetMetaManifest,
   type Project,
-  preloadCourseModels,
   soundManifest,
 } from '#core'
 import { extensionBootstrapContext } from '#extensions'
@@ -19,6 +18,7 @@ import {
   UNSUPPORTED_PINTA_REGION,
 } from '../core/pintaRegionalReference'
 import { criarTransporteDeCenas3D } from '../core/scene3d/transporte'
+import { preloadPlayModels } from '../official-extensions/cena-viva/readyModels'
 import { resolveGameUiFontId } from '../official-extensions/gameUiFonts/resolve'
 import { buildDomRasterizerRuntime } from '../preview/domRasterizerRuntime'
 import type { StudioRuntimeCapture } from '../runtime/capture'
@@ -91,7 +91,7 @@ async function runCapture(
     !!cenas3d,
     regional,
   )
-  await preloadCourseModels(project.assets, project.files['script.js'])
+  const models = await preloadPlayModels(project.assets, project.files['script.js'])
   const parentOrigin = window.location.origin
   const warmupMs = opts.warmupMs ?? DEFAULT_WARMUP_MS
   const timeoutMs = opts.timeoutMs ?? warmupMs + 4_000
@@ -107,7 +107,7 @@ async function runCapture(
     assets: assetManifest(project.assets, regional?.proof),
     assetsMeta: assetMetaManifest(project.assets, bootstrapContext, regional?.proof),
     sounds: soundManifest(project.assets),
-    models3d: asset3DManifest(project.assets),
+    models3d: asset3DManifest(models),
     cenas3d,
     parentOrigin,
     fetchAllowedOrigins: opts.fetchAllowedOrigins,

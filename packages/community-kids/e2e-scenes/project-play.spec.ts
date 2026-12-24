@@ -32,6 +32,15 @@ const JOGOS_PRONTOS = [
   'acende-e-apaga',
   'pega-tres-estrelas',
   'meu-jogo-na-mesa-3d',
+  // A trilha do Explorador, com a tela da faixa dela.
+  'explorador=o-robo-explorador',
+  'explorador=cade-o-passaro',
+  'explorador=o-peixe-vai-e-volta',
+  'explorador=guarda-estrelas',
+  'explorador=decola-foguete',
+  'explorador=o-resgate-do-sapo',
+  'explorador=o-foguete-na-mesa-3d',
+  'explorador=meu-jogo-de-explorador',
 ]
 for (const tela of ['computador', 'tablet'] as const)
   test.describe(tela, () => {

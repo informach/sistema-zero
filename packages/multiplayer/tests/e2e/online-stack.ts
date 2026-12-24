@@ -38,6 +38,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { STUDIO_SEALED_STORAGE_READER } from '@sistemazero/core/creations/studio-sealed-storage'
+import { MULTIPLAYER_LIMITS_V1 } from '@sistemazero/core/multiplayer'
 import { createDisposableServices } from '../../../../scripts/multiplayer/disposable-services'
 import type { CallOpts, GatewayResponse } from '../../../member-shell/src/server/gateway'
 import { labProject } from '../../../studio/e2e/fixtures/multiplayer-editor-lab/labProject'
@@ -50,6 +51,7 @@ import {
   WORLD3D_MAP_ROUTE,
   world3dMapRequestToken,
 } from '../../../studio-runtime/src/world3d-map'
+import { RoomAuthority } from '../../src/application/rooms/room-authority'
 import type { MultiplayerActor } from '../../src/domain/actor'
 import {
   type GatewayAuth,
@@ -93,7 +95,7 @@ const REVISION = 1
 /** As telas da criança: o Auth, o Members da sala e o app Kids de verdade (`kids-family.ts`). */
 const KIDS = process.env.MP_ONLINE_STACK_KIDS === '1'
 const kidsPort = Number(process.env.MP_ONLINE_STACK_KIDS_PORT ?? 5420)
-const kidsOrigin = `http://127.0.0.1:${kidsPort}`
+const kidsOrigin = `https://127.0.0.1:${kidsPort}`
 
 const cleanups: (() => Promise<void>)[] = []
 async function shutdown(code: number): Promise<never> {
@@ -183,6 +185,21 @@ cleanups.push(async () => {
   worldRuntime.stop(true)
 })
 
+/**
+ * Diagnóstico do ensaio: a entrada de movimento que chega à sala com mais de 1 s de atraso (o tick
+ * que a tela mandou contra o tick da sala) e quantas a sala já descartou por velhas (a janela é de
+ * 2 s). Uma tela atrasada demais tem a entrada descartada sem aviso; aqui o atraso fica no registro.
+ */
+const LATE_INPUT_TICKS = MULTIPLAYER_LIMITS_V1.authoritativeHz
+const receiveInput = RoomAuthority.prototype.receiveInput
+RoomAuthority.prototype.receiveInput = function (this: RoomAuthority, slot, seatEpoch, message) {
+  if (this.tick - message.tick > LATE_INPUT_TICKS)
+    console.log(
+      `[ensaio online] entrada atrasada do jogador ${slot}: seq ${message.seq}, tick da tela ${message.tick}, tick da sala ${this.tick} (atraso ${this.tick - message.tick}), descartadas até aqui ${this.staleInputs}`,
+    )
+  return receiveInput.call(this, slot, seatEpoch, message)
+}
+
 /** O R2 de mentira: as cópias seladas entram aqui quando o editor pede a sala. */
 const objects = new Map<string, Uint8Array>()
 const storage = startSealedStorage(objects)
@@ -249,14 +266,17 @@ function dropGateway(ms: number) {
 }
 
 /**
- * As pessoas da equipe do ensaio. Cada navegador usa a sua dupla (Chromium `a`/`b`, Firefox
- * `c`/`d`): uma pessoa só hospeda uma sala por vez, e a sala de um navegador não pode barrar o
- * outro.
+ * As pessoas da equipe do ensaio. Cada navegador usa a sua dupla (no Jogo 2D, Chromium `a`/`b`,
+ * Firefox `c`/`d` e WebKit `o`/`p`): uma pessoa só hospeda uma sala por vez, e a sala de um
+ * navegador não pode barrar o outro.
  */
 const people = new Map<string, MultiplayerActor>()
-/** A pessoa do ensaio pelo nome (uma letra), criada na primeira vez: cada caso usa a sua dupla. */
+/**
+ * A pessoa do ensaio pelo nome (uma ou duas letras), criada na primeira vez: cada caso usa a sua
+ * dupla.
+ */
 function personNamed(name: string): MultiplayerActor | null {
-  if (!/^[a-z]$/.test(name)) return null
+  if (!/^[a-z]{1,2}$/.test(name)) return null
   let actor = people.get(name)
   if (!actor) {
     actor = teamActor()
@@ -275,7 +295,7 @@ interface TeamSession {
 const kidsTeam = new Map<string, Promise<TeamSession>>()
 /** Nas telas da criança, a pessoa da equipe é uma conta `staff` do Auth, com a sessão do login. */
 function teamSessionOf(name: string): Promise<TeamSession> | null {
-  if (!/^[a-z]$/.test(name)) return null
+  if (!/^[a-z]{1,2}$/.test(name)) return null
   if (!KIDS || !auth) {
     const actor = personNamed(name)
     if (!actor) return null

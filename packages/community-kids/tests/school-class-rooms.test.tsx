@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, test } from 'bun:test'
+import { afterEach, describe, expect, spyOn, test } from 'bun:test'
 import type { SchoolClassRoom } from '@sistemazero/core/multiplayer/school-rooms'
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { SchoolClassRoomsView } from '../src/components/escola/school-class-rooms-view'
@@ -44,6 +44,62 @@ function buscar(respostas: Record<string, Resposta>) {
 afterEach(() => cleanup())
 
 describe('Salas da turma no tablet', () => {
+  test('não sobrepõe consultas lentas, pausa em segundo plano e para se a escola desligar', async () => {
+    const intervalo = spyOn(globalThis, 'setInterval')
+    const visibilidade = Object.getOwnPropertyDescriptor(document, 'hidden')
+    try {
+      const resposta = Promise.withResolvers<Response>()
+      let chamadas = 0
+      render(
+        <SchoolClassRoomsView
+          className="5º A"
+          rooms={salas}
+          buscar={() => {
+            chamadas++
+            return resposta.promise
+          }}
+        />,
+      )
+      const tick = intervalo.mock.calls.find(([, ms]) => ms === 5000)?.[0]
+      if (typeof tick !== 'function') throw Error('Faltou a atualização das salas')
+      Object.defineProperty(document, 'hidden', { configurable: true, value: true })
+      tick()
+      expect(chamadas).toBe(0)
+      Object.defineProperty(document, 'hidden', { configurable: true, value: false })
+      document.dispatchEvent(new Event('visibilitychange'))
+      tick()
+      tick()
+      expect(chamadas).toBe(1)
+      resposta.resolve(Response.json({ enabled: false }))
+      await screen.findByText('As salas de jogo da turma estão desligadas')
+      document.dispatchEvent(new Event('visibilitychange'))
+      tick()
+      expect(chamadas).toBe(1)
+    } finally {
+      intervalo.mockRestore()
+      if (visibilidade) Object.defineProperty(document, 'hidden', visibilidade)
+      else Reflect.deleteProperty(document, 'hidden')
+    }
+  })
+
+  test('sair da página cancela a consulta da turma em andamento', () => {
+    const sinais: (AbortSignal | undefined | null)[] = []
+    const { unmount } = render(
+      <SchoolClassRoomsView
+        className="5º A"
+        rooms={salas}
+        buscar={async (_, init) => {
+          sinais.push(init?.signal)
+          return Response.json({ rooms: [] })
+        }}
+      />,
+    )
+    document.dispatchEvent(new Event('visibilitychange'))
+    expect(sinais[0]?.aborted).toBe(false)
+    unmount()
+    expect(sinais[0]?.aborted).toBe(true)
+  })
+
   test('lista as salas com a copy da prancha: o nome do crachá, o jogo e os lugares', () => {
     render(<SchoolClassRoomsView className="5º A" rooms={salas} buscar={buscar({}).fn} />)
     expect(screen.getByRole('heading', { name: 'Salas da turma 5º A' }) !== null).toBe(true)

@@ -9,6 +9,8 @@ Para produzir ou revisar um vídeo de qualquer curso do Faísca, use o [guia de 
 | [Educação financeira](educacao-financeira/README.md) | Curso em vídeos animados flat 2D, com Faça você |
 | [Criação de Jogos](criacao-de-jogos/README.md) | Sete cursos de jogos com a Cena Viva do Estúdio |
 
+Os [selos das trilhas](selos/README.md) identificam os cursos e as bibliotecas no mapa do Faísca.
+
 ## Publicação das aulas em flat 2D
 
 A criança precisa conseguir começar, brincar e concluir sem saber ler. Mostre cada ação na tela e explique em voz alta. Use o recurso **Ouvir** nas atividades. Antes de publicar, faça o percurso sem depender do texto.

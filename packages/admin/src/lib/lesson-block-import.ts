@@ -113,6 +113,7 @@ const QuizQuestionImportSchema = z
           .min(1, 'Ponha ao menos um personagem no palco.')
           .max(CENA_VIVA_PREVISAO_MAX_ELENCO),
         estrelas: z.number().int().min(0).max(CENA_VIVA_PREVISAO_MAX_ESTRELAS).optional(),
+        escuro: z.literal(true).optional(),
       })
       .optional(),
     prompt: nonBlankMarkdown(5_000, 'Informe o enunciado.'),

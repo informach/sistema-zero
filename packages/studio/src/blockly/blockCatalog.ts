@@ -1,6 +1,7 @@
 import type { BlockCatalogArea } from '../core/behaviorAreas'
 import type { ExtensionToolboxCategory } from '../extensions/toolboxTypes'
 import { cenaVivaBlocks, cenaVivaToolboxCategory } from '../official-extensions/cena-viva/blocks'
+import { CENA_TABLE_DIRECTIONS } from '../official-extensions/cena-viva/catalog'
 import { gameTwoDBlocks, gameTwoDToolboxCategory } from '../official-extensions/game-2d/blocks'
 import {
   gameKitBlocks,
@@ -215,6 +216,11 @@ function dropdownOptions(raw: unknown): [string, string][] | undefined {
     return typeof alt === 'string' && alt ? [[alt, value]] : []
   })
 }
+
+/** As duas setas que só existem na mesa 3D da Cena Viva. */
+const ALTURA = CENA_TABLE_DIRECTIONS.filter(
+  ({ value }) => value === 'subir' || value === 'descer',
+).map(({ label, value }): [string, string] => [label, value])
 
 // Cada array de blocos sob o RÓTULO de categoria que o aluno vê (DOM = Página e Eventos;
 // JS = Programação; extensões = Jogo 2D/3D). A ordem segue a da paleta.
@@ -443,7 +449,12 @@ export const SERVER_BLOCK_CATALOG: readonly ServerBlockCatalogEntry[] = GROUPS.f
               // Os campos dos blocos com figura da Cena Viva (só neles: os nomes são curtos).
               ...(extensionFor(block.type) === 'cena-viva' ? CENA_FIELD_LABELS : {}),
             }
-            const options = dropdownOptions(data.options)
+            const drawn = dropdownOptions(data.options)
+            // Na mesa 3D, a seta do Andar também sobe e desce (o menu do palco 2D não mostra).
+            const options =
+              block.type === 'sz_cv_andar' && arg.name === 'SETA'
+                ? [...(drawn ?? []), ...ALTURA]
+                : drawn
             return [
               {
                 name: arg.name,

@@ -92,9 +92,9 @@ function ProjectPlayFixture() {
   )
 }
 
-type ManifestoDaFaisca = { lessonSlug: string; blocks: Array<{ key: string; content?: unknown }> }
+type ManifestoDaCenaViva = { lessonSlug: string; blocks: Array<{ key: string; content?: unknown }> }
 
-const CRIACAO_DE_JOGOS: Record<string, ManifestoDaFaisca> = {
+const CRIACAO_DE_JOGOS: Record<string, ManifestoDaCenaViva> = {
   'oi-gato': oiGato,
   'toca-que-eu-pulo': tocaQueEuPulo,
   'o-caminho-da-estrela': oCaminhoDaEstrela,
@@ -104,8 +104,19 @@ const CRIACAO_DE_JOGOS: Record<string, ManifestoDaFaisca> = {
   'meu-jogo-na-mesa-3d': meuJogoNaMesa3d,
 }
 
-/** O jogo pronto de um curso da Faísca, com a tela da faixa: `?ilha` ou `?<curso>` da Criação de Jogos. */
-function JogoDaFaisca({ curso, manifesto }: { curso: string; manifesto: ManifestoDaFaisca }) {
+/**
+ * O jogo pronto de um curso, com a tela da faixa: `?ilha`, `?<curso>` da Criação de Jogos da Faísca
+ * ou `?explorador=<curso>`.
+ */
+function JogoDaFaixa({
+  curso,
+  manifesto,
+  faixa = 'faisca',
+}: {
+  curso: string
+  manifesto: ManifestoDaCenaViva
+  faixa?: 'faisca' | 'explorador'
+}) {
   const [answers, setAnswers] = useState<LearningAnswers>({})
   const jogo = manifesto.blocks.find((item) => item.key === 'jogo-pronto')?.content
   if (!isInteractiveBlock(jogo) || jogo.activity.type !== 'project-play')
@@ -113,7 +124,7 @@ function JogoDaFaisca({ curso, manifesto }: { curso: string; manifesto: Manifest
   return (
     <LessonPlayerProvider
       value={{
-        creatorBand: 'faisca',
+        creatorBand: faixa,
         courseSlug: curso,
         lessonId: manifesto.lessonSlug,
         viewerId: null,
@@ -128,14 +139,20 @@ function JogoDaFaisca({ curso, manifesto }: { curso: string; manifesto: Manifest
 }
 
 const doCurso = CRIACAO_DE_JOGOS[location.search.slice(1)]
+const cursoDoExplorador = new URLSearchParams(location.search).get('explorador')
+const doExplorador: ManifestoDaCenaViva | null = cursoDoExplorador
+  ? await (await fetch(`/manifesto/explorador/criacao-de-jogos/${cursoDoExplorador}/1`)).json()
+  : null
 
 // O vocabulário da criança, como o `KidsLessonCopy` em volta da área logada do app.
 createRoot(root).render(
   <LessonCopyProvider value={KIDS_LESSON_COPY}>
     {location.search === '?ilha' ? (
-      <JogoDaFaisca curso="a-ilha-do-farol" manifesto={ilha} />
+      <JogoDaFaixa curso="a-ilha-do-farol" manifesto={ilha} />
+    ) : doExplorador ? (
+      <JogoDaFaixa curso={doExplorador.lessonSlug} manifesto={doExplorador} faixa="explorador" />
     ) : doCurso ? (
-      <JogoDaFaisca curso={doCurso.lessonSlug} manifesto={doCurso} />
+      <JogoDaFaixa curso={doCurso.lessonSlug} manifesto={doCurso} />
     ) : (
       <ProjectPlayFixture />
     )}

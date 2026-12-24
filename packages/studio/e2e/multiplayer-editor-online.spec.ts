@@ -1,6 +1,13 @@
 import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
-import { type Browser, expect, type Frame, type Page, test } from '@playwright/test'
+import {
+  type Browser,
+  type BrowserContext,
+  expect,
+  type Frame,
+  type Page,
+  test,
+} from '@playwright/test'
 
 /**
  * A sala ONLINE do Jogo 2D no editor de verdade (`playwright.multiplayer-online.config.ts`): duas
@@ -20,14 +27,26 @@ test.beforeAll(() => {
   )
 })
 
+/**
+ * As janelas de cada caso fecham no fim dele: senão os editores dos casos anteriores continuam
+ * abertos (com os jogos deles) e o caso seguinte divide o computador com eles.
+ */
+const opened: BrowserContext[] = []
+test.afterEach(async () => {
+  for (const context of opened.splice(0)) await context.close()
+})
+
 interface Person {
   readonly page: Page
   readonly errors: string[]
+  /** As mensagens de movimento (`mp.input`) que a janela mandou pela rede, para o diagnóstico. */
+  readonly socket: { inputs: number }
 }
 
 /** Uma pessoa da equipe com o editor aberto no projeto Jogo 2D e a aba do laboratório. */
 async function openEditor(browser: Browser, person: string, source = project): Promise<Person> {
   const context = await browser.newContext()
+  opened.push(context)
   const page = await context.newPage()
   const errors: string[] = []
   page.on('console', (message) => {
@@ -35,6 +54,12 @@ async function openEditor(browser: Browser, person: string, source = project): P
       errors.push(`[${person}] ${message.text()}`)
   })
   page.on('pageerror', (error) => errors.push(`[${person}] ${error.message}`))
+  const socket = { inputs: 0 }
+  page.on('websocket', (ws) =>
+    ws.on('framesent', ({ payload }) => {
+      if (Buffer.from(payload).includes('mp.input')) socket.inputs++
+    }),
+  )
   await page.goto(
     `/?multiplayer-lab=1&multiplayer-online=${encodeURIComponent(stack)}&pessoa=${person}`,
   )
@@ -46,7 +71,7 @@ async function openEditor(browser: Browser, person: string, source = project): P
   await expect(page).toHaveURL(/\/editor\//, { timeout: 30_000 })
   await page.getByRole('tab', { name: 'Quatro jogadores' }).click()
   await expect(online(page)).toBeVisible()
-  return { page, errors }
+  return { page, errors, socket }
 }
 
 const online = (page: Page) => page.getByRole('region', { name: 'Sala online da equipe' })
@@ -116,7 +141,14 @@ test('duas pessoas da equipe jogam a mesma sala online do Jogo 2D pelo editor', 
 }, testInfo) => {
   test.setTimeout(300_000)
   // Cada navegador com a sua dupla: uma pessoa só hospeda uma sala por vez (o BFF do ensaio).
-  const [host, guest] = testInfo.project.name === 'firefox' ? ['c', 'd'] : ['a', 'b']
+  const pairs: Record<string, readonly [string, string]> = {
+    chromium: ['a', 'b'],
+    firefox: ['c', 'd'],
+    webkit: ['o', 'p'],
+  }
+  const pair = pairs[testInfo.project.name]
+  if (!pair) throw new Error(`Sem dupla para ${testInfo.project.name}`)
+  const [host, guest] = pair
   const a = await openEditor(browser, host)
   const b = await openEditor(browser, guest)
 
@@ -201,26 +233,116 @@ test('duas pessoas da equipe jogam a mesma sala online do Jogo 2D pelo editor', 
   await expect(status(b.page)).toHaveText('A sala foi encerrada.')
 })
 
+/**
+ * Conta o que chega à tela do jogo (para o diagnóstico de `sample`): teclas, foco, as marcas que
+ * o projeto escreve no corpo (o vínculo é escrito de novo a cada entrada em "jogando") e se o
+ * personagem ainda é o mesmo objeto.
+ */
+const watchScreen = (frame: Frame) =>
+  frame.evaluate(() => {
+    const scope = window as unknown as {
+      __diagnostico?: Record<string, number>
+      __heroiAntes?: unknown
+      heroi?: unknown
+    }
+    const counts: Record<string, number> = {}
+    scope.__diagnostico = counts
+    scope.__heroiAntes = scope.heroi
+    const count = (name: string) => {
+      counts[name] = (counts[name] ?? 0) + 1
+    }
+    for (const type of ['keydown', 'keyup', 'blur', 'focus', 'visibilitychange'])
+      window.addEventListener(type, () => count(type), true)
+    new MutationObserver((records) => {
+      for (const record of records) count(record.attributeName ?? 'atributo')
+    }).observe(document.body, { attributes: true })
+  })
+
+/**
+ * O que a tela do jogo vê agora: quadros desenhados em 500 ms (o `requestAnimationFrame`, com
+ * corte em 2 s se a página não desenha), foco, teclas recebidas e as marcas do corpo.
+ */
+const sample = (frame: Frame) =>
+  frame
+    .evaluate(
+      () =>
+        new Promise<Record<string, unknown>>((resolve) => {
+          const start = performance.now()
+          let frames = 0
+          const finish = () =>
+            resolve({
+              frames,
+              frameMs: Math.round(performance.now() - start),
+              focus: document.hasFocus(),
+              active: document.activeElement?.tagName ?? null,
+              events: (window as unknown as { __diagnostico?: unknown }).__diagnostico ?? null,
+              engine: (() => {
+                const scope = window as unknown as Record<
+                  string,
+                  { state?: () => unknown; isPaused?: () => unknown } | undefined
+                >
+                for (const name of ['SZGameKit3D', 'SZGame3D', 'SZWorld3D']) {
+                  const api = scope[name]
+                  if (!api) continue
+                  const read = (get?: () => unknown) => {
+                    try {
+                      return get ? get() : null
+                    } catch (error) {
+                      return String(error).slice(0, 60)
+                    }
+                  }
+                  return { name, state: read(api.state), paused: read(api.isPaused) }
+                }
+                return null
+              })(),
+              session: (() => {
+                // A sessão da criança na tela: depois de revogada, a API do `mp` recusa.
+                try {
+                  return (window as unknown as { mp: { playerCount(): number } }).mp.playerCount()
+                } catch (error) {
+                  return String(error).slice(0, 80)
+                }
+              })(),
+              sameHero:
+                (window as unknown as { heroi?: unknown; __heroiAntes?: unknown }).heroi ===
+                (window as unknown as { __heroiAntes?: unknown }).__heroiAntes,
+              visibility: document.visibilityState,
+              body: { ...document.body.dataset },
+            })
+          const cut = setTimeout(finish, 2_000)
+          const tick = () => {
+            frames++
+            if (performance.now() - start < 500) requestAnimationFrame(tick)
+            else {
+              clearTimeout(cut)
+              finish()
+            }
+          }
+          requestAnimationFrame(tick)
+        }),
+    )
+    .catch((error: unknown) => ({ sampleError: String(error).slice(0, 200) }))
+
 /** Os outros motores JavaScript do laboratório, pelo mesmo caminho online (passo 3). */
 const ENGINES = [
   {
     name: '2D Avançado',
     fixture: 'multiplayer-editor-lab-advanced',
-    people: { chromium: ['e', 'f'], firefox: ['k', 'l'] },
+    people: { chromium: ['e', 'f'], firefox: ['k', 'l'], webkit: ['q', 'r'] },
     webgl: false,
     heroX: () => (window as unknown as { heroi: { x: number } }).heroi.x,
   },
   {
     name: '3D',
     fixture: 'multiplayer-editor-lab-3d',
-    people: { chromium: ['g', 'h'] },
+    people: { chromium: ['g', 'h'], firefox: ['fa', 'fb'], webkit: ['s', 't'] },
     webgl: true,
     heroX: () => (window as unknown as { heroi: { position: { x: number } } }).heroi.position.x,
   },
   {
     name: '3D Avançado',
     fixture: 'multiplayer-editor-lab-3d-advanced',
-    people: { chromium: ['i', 'j'] },
+    people: { chromium: ['i', 'j'], firefox: ['fc', 'fd'], webkit: ['u', 'v'] },
     webgl: true,
     heroX: () =>
       (window as unknown as { heroi: { mesh: { position: { x: number } } } }).heroi.mesh.position.x,
@@ -231,7 +353,7 @@ const ENGINES = [
   {
     name: 'Mundo 3D',
     fixture: 'multiplayer-editor-lab-world-3d',
-    people: { chromium: ['m', 'n'] },
+    people: { chromium: ['m', 'n'], firefox: ['fe', 'ff'], webkit: ['w', 'x'] },
     webgl: true,
     heroX: () =>
       (window as unknown as { SZWorld3D: { playerPos(axis: 'x'): number } }).SZWorld3D.playerPos(
@@ -245,10 +367,11 @@ for (const engine of ENGINES)
     browser,
     browserName,
   }, testInfo) => {
-    // O WebGL do Firefox no CI só abre com janela (xvfb), no job próprio do laboratório 3D.
+    // O WebGL do Firefox sem janela não abre no runner sem placa de vídeo. O CI roda o Firefox com
+    // janela (`PLAYWRIGHT_WEBGL_WINDOW=1`, sob o xvfb), e o 3D roda nele também.
     test.skip(
-      engine.webgl && browserName !== 'chromium',
-      'WebGL do Firefox no CI: só com janela (job studio-e2e-firefox-webgl)',
+      engine.webgl && browserName === 'firefox' && process.env.PLAYWRIGHT_WEBGL_WINDOW !== '1',
+      'WebGL do Firefox sem janela: rode com PLAYWRIGHT_WEBGL_WINDOW=1 sob o xvfb',
     )
     test.setTimeout(300_000)
     const source = execFileSync(
@@ -288,15 +411,58 @@ for (const engine of ENGINES)
     const screenA = await screenOf(a)
     await screenOf(b)
     const before = await screenA.evaluate(engine.heroX)
-    await online(a.page).locator('iframe[data-online-screen]').click()
+    await watchScreen(screenA)
+    // Se a tela sair da partida antes do clique, a falha diz o que a sala mostrou.
+    await online(a.page)
+      .locator('iframe[data-online-screen]')
+      .click({ timeout: 30_000 })
+      .catch(async (error: unknown) => {
+        await expectPhase(a, 'playing', 1_000)
+        throw error
+      })
     await a.page.keyboard.down('ArrowRight')
+    // Uma amostra da tela a cada leitura, ANTES do prazo: a falha diz o que a tela via.
+    const samples: string[] = []
+    const pressed = Date.now()
+    const sentBefore = a.socket.inputs
     try {
       await expect
-        .poll(() => screenA.evaluate(engine.heroX), { timeout: 20_000 })
+        .poll(
+          async () => {
+            const x = await screenA.evaluate(engine.heroX)
+            samples.push(
+              JSON.stringify({
+                ms: Date.now() - pressed,
+                x,
+                sentInputs: a.socket.inputs - sentBefore,
+                ...(await sample(screenA)),
+              }),
+            )
+            return x
+          },
+          { timeout: 20_000 },
+        )
         .toBeGreaterThan(before)
+    } catch (error) {
+      const shown = await status(a.page)
+        .textContent()
+        .catch(() => null)
+      // Só diagnóstico, depois da falha: soltar e apertar de novo diz se a entrada se perdeu (a
+      // partida volta a andar) ou se a partida não anda de jeito nenhum.
+      await a.page.keyboard.up('ArrowRight')
+      await a.page.keyboard.down('ArrowRight')
+      await a.page.waitForTimeout(5_000)
+      const again = await screenA.evaluate(engine.heroX).catch((reason: unknown) => String(reason))
+      throw new Error(
+        `${String(error)}\nTela: ${shown ?? '(sem texto)'}\nAntes: ${before}\nApertando de novo, 5 s depois: ${again}\nJanelas abertas no navegador: ${browser.contexts().length}\nAmostras:\n${samples.join('\n')}\n${a.errors
+          .filter((line) => !line.includes('404'))
+          .slice(-12)
+          .join('\n')}`,
+      )
     } finally {
       await a.page.keyboard.up('ArrowRight')
     }
+    console.log(`[${testInfo.project.name}] ${engine.name}: ${samples.at(-1)}`)
 
     await online(a.page).getByRole('button', { name: 'Encerrar a sala' }).click()
     await expectPhase(a, 'closed')

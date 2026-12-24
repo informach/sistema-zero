@@ -34,11 +34,14 @@ const atuacao = (linha: LinhaDaCena): string =>
     )
     .join('; ') || 'só a voz da Helena'
 
-export function cenasDosVideos() {
+export const cenasDosVideos = () => cenasDosClipes(CURSO_DOS_VIDEOS, CLIPES)
+
+/** O `cenas.json` de uma trilha (a do Explorador usa a mesma forma). */
+export function cenasDosClipes(curso: string, lista: readonly ClipeDaAula[]) {
   return {
-    curso: CURSO_DOS_VIDEOS,
+    curso,
     versao: 1,
-    clipes: CLIPES.map((clipe) => ({
+    clipes: lista.map((clipe) => ({
       clipe: clipe.id,
       aula: clipe.aula,
       titulo: clipe.titulo,
@@ -87,8 +90,14 @@ const vozes = (clipe: ClipeDaAula) =>
       }),
   )
 
-export function storyboardDoCurso(curso: CursoCenaViva): string {
-  const clipes = clipesDoCurso(curso.slug)
+export const storyboardDoCurso = (curso: CursoCenaViva): string =>
+  storyboardDe(curso, clipesDoCurso(curso.slug), 'gerar-faixa-faisca-cena-viva.ts')
+
+export function storyboardDe(
+  curso: Pick<CursoCenaViva, 'slug' | 'titulo' | 'ideia' | 'bncc' | 'oQueFaz'>,
+  clipes: readonly ClipeDaAula[],
+  gerador: string,
+): string {
   const corpo = clipes.map((clipe) => {
     const linhas = clipe.linhas.map(
       (linha, i) =>
@@ -109,7 +118,7 @@ ${[...vozes(clipe), `**Termina em:** ${clipe.terminaEm}.`, `**Acervo usado:** ${
 
 A ideia: ${curso.ideia} · BNCC: ${curso.bncc.join(', ')} · Na aula: ${curso.oQueFaz}.
 
-Fala: [roteiro](../roteiros/${curso.slug}.md). Voz da Helena: [helena-videos.elevenlabs.txt](../vozes/helena-videos.elevenlabs.txt). Acervo, Estúdio em SVG e poses: [README](README.md). Gerado por \`gerar-faixa-faisca-cena-viva.ts\`; não editar à mão.
+Fala: [roteiro](../roteiros/${curso.slug}.md). Voz da Helena: [helena-videos.elevenlabs.txt](../vozes/helena-videos.elevenlabs.txt). Acervo, Estúdio em SVG e poses: [README](README.md). Gerado por \`${gerador}\`; não editar à mão.
 
 ${corpo.join('\n')}`
 }

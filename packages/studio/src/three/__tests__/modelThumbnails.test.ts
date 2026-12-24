@@ -3,8 +3,8 @@ import {
   COURSE_MODEL_LIB_PREFIX,
   clearCourseModelCacheForTests,
   courseModelStub,
-  knownCourseModels,
 } from '../../core/courseModels'
+import { knownCourseModels } from '../../core/knownCourseModels'
 import { criarMiniaturas, type DesenharMiniatura, recorteDoDesenho } from '../modelThumbnails'
 
 /**

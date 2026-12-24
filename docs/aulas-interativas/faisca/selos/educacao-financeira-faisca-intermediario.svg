@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 160 160" stroke-linejoin="round" stroke-linecap="round">
+  <title>Mercadinho de frutas</title>
+  <defs>
+    <linearGradient id="bg" x2="0" y2="1">
+      <stop stop-color="#fff9b2"/>
+      <stop offset="1" stop-color="#ffb64b"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="160" height="160" rx="0" fill="url(#bg)"/>
+  <g opacity=".17">
+    <path d="M0 41Q47 23 68 53T160 48V0H0Z" fill="#fff"/>
+    <path d="M0 137Q37 104 82 120T160 99V160H0Z" fill="#fff"/>
+  </g>
+  <g transform="translate(27 50)">
+    <path d="M0 -10Q1 -1 10 0Q1 1 0 10Q-1 1 -10 0Q-1 -1 0 -10" fill="#fff"/>
+  </g>
+  <g transform="translate(132 97) scale(0.83)">
+    <path d="M0 -10Q1 -1 10 0Q1 1 0 10Q-1 1 -10 0Q-1 -1 0 -10" fill="#fff"/>
+  </g>
+  <circle cx="122" cy="29" r="2.5" fill="#fff"/>
+  <g id="arte">
+    <g transform="translate(80 80) scale(0.94)">
+      <g transform="translate(-80 -80)">
+        <rect x="31" y="54" width="98" height="60" rx="3" fill="#6557ac" stroke="#20234e" stroke-width="4.5"/>
+        <rect x="34" y="59" width="92" height="50" rx="0" fill="#433982"/>
+        <rect x="34" y="61" width="9" height="50" rx="0" fill="#ffc878"/>
+        <rect x="117" y="61" width="9" height="50" rx="0" fill="#ffc878"/>
+        <g transform="translate(55 91) scale(0.88)">
+          <g transform="translate(0 -12) rotate(64) scale(0.7)">
+            <path d="M0 0Q-20 -21 -2 -33Q15 -19 0 0" fill="#8ddd4c" stroke="#20234e" stroke-width="3.8"/>
+          </g>
+          <path d="M0 -10L-3 -24" fill="none" stroke="#20234e" stroke-width="3.7"/>
+          <path d="M0 -12C18 -24 29 7 7 17Q0 14 -7 17C-29 7 -18 -24 0 -12Z" fill="#8ddd4c" stroke="#20234e" stroke-width="3.7"/>
+          <path d="M-11 1L-9 -3" fill="none" stroke="#fff" stroke-width="3.4"/>
+        </g>
+        <g transform="translate(107 90) scale(0.88)">
+          <g transform="translate(0 -12) rotate(64) scale(0.7)">
+            <path d="M0 0Q-20 -21 -2 -33Q15 -19 0 0" fill="#8ddd4c" stroke="#20234e" stroke-width="3.8"/>
+          </g>
+          <path d="M0 -10L-3 -24" fill="none" stroke="#20234e" stroke-width="3.7"/>
+          <path d="M0 -12C18 -24 29 7 7 17Q0 14 -7 17C-29 7 -18 -24 0 -12Z" fill="#ff913c" stroke="#20234e" stroke-width="3.7"/>
+          <path d="M-11 1L-9 -3" fill="none" stroke="#fff" stroke-width="3.4"/>
+        </g>
+        <g transform="translate(81 90)">
+          <g transform="translate(0 -12) rotate(64) scale(0.7)">
+            <path d="M0 0Q-20 -21 -2 -33Q15 -19 0 0" fill="#8ddd4c" stroke="#20234e" stroke-width="3.8"/>
+          </g>
+          <path d="M0 -10L-3 -24" fill="none" stroke="#20234e" stroke-width="3.7"/>
+          <path d="M0 -12C18 -24 29 7 7 17Q0 14 -7 17C-29 7 -18 -24 0 -12Z" fill="#ff5565" stroke="#20234e" stroke-width="3.7"/>
+          <path d="M-11 1L-9 -3" fill="none" stroke="#fff" stroke-width="3.4"/>
+        </g>
+        <rect x="29" y="104" width="102" height="26" rx="6" fill="#18ceb1" stroke="#20234e" stroke-width="4.5"/>
+        <rect x="24" y="99" width="112" height="12" rx="5" fill="#92ffe1" stroke="#20234e" stroke-width="4"/>
+        <path d="M43 120H115" fill="none" stroke="#098997" stroke-width="4"/>
+        <path d="M37 32H54L45.2 56v4a11.6 11.6 0 0 1 -23.2 0v-4Z" fill="#ff5565" stroke="#20234e" stroke-width="3.8"/>
+        <path d="M54 32H71L68.4 56v4a11.6 11.6 0 0 1 -23.2 0v-4Z" fill="#fff4d7" stroke="#20234e" stroke-width="3.8"/>
+        <path d="M71 32H88L91.6 56v4a11.6 11.6 0 0 1 -23.2 0v-4Z" fill="#ff5565" stroke="#20234e" stroke-width="3.8"/>
+        <path d="M88 32H105L114.8 56v4a11.6 11.6 0 0 1 -23.2 0v-4Z" fill="#fff4d7" stroke="#20234e" stroke-width="3.8"/>
+        <path d="M105 32H122L138.0 56v4a11.6 11.6 0 0 1 -23.2 0v-4Z" fill="#ff5565" stroke="#20234e" stroke-width="3.8"/>
+        <path d="M23 56H137" fill="none" stroke="#20234e" stroke-width="3.5"/>
+      </g>
+    </g>
+  </g>
+</svg>

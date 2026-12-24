@@ -135,6 +135,11 @@ async function harness(
     received,
     outcomes,
     refreshed: () => refreshed,
+    /** A mesma faixa de objetivos noutra faixa etária. */
+    replaceBand: async (creatorBand: LessonPlayerContextValue['creatorBand']) => {
+      player = { ...player, creatorBand }
+      await render()
+    },
     replaceRevision: async () => {
       player = {
         ...player,
@@ -536,3 +541,35 @@ for (const variant of ['current', 'old-revision', 'failed', 'retired'] as const)
       await h.close()
     }
   })
+
+test('os objetivos têm Ouvir na Faísca e no Explorador, e só nelas', async () => {
+  // O botão só existe com alguma voz: aqui, a do aparelho.
+  const voz = {
+    speechSynthesis: {
+      getVoices: () => [{ lang: 'pt-BR', name: 'Voz do aparelho' }],
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      cancel: () => {},
+      speak: () => {},
+    },
+    SpeechSynthesisUtterance: class {},
+  }
+  Object.assign(window, voz)
+  const h = await harness()
+  const ouvir = () => h.host.querySelectorAll('[aria-label="Ouvir os objetivos do projeto"]').length
+  try {
+    expect(ouvir()).toBe(0)
+    for (const [faixa, botoes] of [
+      ['explorador', 1],
+      ['faisca', 1],
+      ['construtor', 0],
+      ['inventor', 0],
+    ] as const) {
+      await h.replaceBand(faixa)
+      expect(ouvir()).toBe(botoes)
+    }
+  } finally {
+    await h.close()
+    for (const nome of Object.keys(voz)) Reflect.deleteProperty(window, nome)
+  }
+})

@@ -162,6 +162,7 @@ export async function gerarCapas({
   disciplina,
   nome,
   linhaTitulo = 828,
+  destino = `${curso}/capas`,
   partes,
   capa,
 }: {
@@ -169,10 +170,11 @@ export async function gerarCapas({
   disciplina: string
   nome: string
   linhaTitulo?: number
-  partes: readonly { titulo: string; desenhar: () => string }[]
+  destino?: string
+  partes: readonly { titulo: string; desenhar: () => string; aula?: number; parte?: number }[]
   capa: () => string
 }) {
-  const dir = `${curso}/capas`
+  const dir = destino
   const vetores = `${dir}/svg`
   for (const d of [dir, vetores]) mkdirSync(d, { recursive: true })
   writeFileSync(
@@ -191,8 +193,8 @@ export async function gerarCapas({
     for (let i = -1; i < partes.length; i++) {
       const main = i < 0,
         h = main ? 960 : 900
-      const a = Math.floor(i / 2) + 1,
-        b = (i % 2) + 1
+      const a = partes[i]?.aula ?? Math.floor(i / 2) + 1,
+        b = partes[i]?.parte ?? (i % 2) + 1
       const name = main ? 'capa-do-curso' : `aula-${two(a)}-parte-${two(b)}`
       const file = name + (main ? '.jpg' : '.png')
       const title = (main ? nome : partes[i].titulo)

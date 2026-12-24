@@ -1,0 +1,68 @@
+{
+  "versao": 1,
+  "publico": "kids",
+  "faixa": "explorador",
+  "area": "criacao-de-jogos",
+  "nome": "Criação de Jogos · Explorador",
+  "objetivo": "Criar jogos curtos com uma regra e um final: planejar caminhos, repetir grupos de passos, contar pontos, decidir com uma pergunta, fazer personagens conversarem e usar a altura na mesa 3D.",
+  "metas": [
+    "Planejar um caminho e consertar o que não deu certo",
+    "Dar a cada personagem uma resposta diferente",
+    "Repetir um grupo de passos na ordem certa",
+    "Criar um placar que sobe, desce e tem uma meta",
+    "Fazer o programa decidir com uma pergunta",
+    "Fazer um personagem avisar o outro e mudar a cena",
+    "Voar e pousar na mesa 3D",
+    "Fazer um jogo completo com o próprio desenho"
+  ],
+  "cursos": [
+    {
+      "slug": "o-robo-explorador",
+      "titulo": "O robô explorador",
+      "bncc": ["EF02CO02", "EF02MA12", "EF03MA12"],
+      "competencias": ["persistir-diante-do-erro", "rever-uma-decisao"]
+    },
+    {
+      "slug": "cade-o-passaro",
+      "titulo": "Cadê o pássaro?",
+      "bncc": ["EF02CO02", "EF03CO06", "EF15AR26"],
+      "competencias": ["esperar-a-vez", "reconhecer-o-que-sente"]
+    },
+    {
+      "slug": "o-peixe-vai-e-volta",
+      "titulo": "O peixe vai e volta",
+      "bncc": ["EF02CO02", "EF02MA10", "EF03MA07", "EF15AR26"],
+      "competencias": ["persistir-diante-do-erro", "rever-uma-decisao"]
+    },
+    {
+      "slug": "guarda-estrelas",
+      "titulo": "Guarda-estrelas",
+      "bncc": ["EF02MA06", "EF03MA06", "EF03CO01", "EF15LP05"],
+      "competencias": ["rever-uma-decisao", "considerar-o-outro"]
+    },
+    {
+      "slug": "decola-foguete",
+      "titulo": "Decola, foguete!",
+      "bncc": ["EF03CO01", "EF03CO02", "EF15AR26"],
+      "competencias": ["esperar-a-vez", "persistir-diante-do-erro"]
+    },
+    {
+      "slug": "o-resgate-do-sapo",
+      "titulo": "O resgate do sapo",
+      "bncc": ["EF03CO03", "EF03CO08", "EF15LP13", "EF12LP05"],
+      "competencias": ["pedir-ajuda", "considerar-o-outro"]
+    },
+    {
+      "slug": "o-foguete-na-mesa-3d",
+      "titulo": "O foguete na mesa 3D",
+      "bncc": ["EF03MA12", "EF02MA12", "EF02CO02"],
+      "competencias": ["persistir-diante-do-erro", "pedir-ajuda"]
+    },
+    {
+      "slug": "meu-jogo-de-explorador",
+      "titulo": "Meu jogo de explorador",
+      "bncc": ["EF03CO03", "EF03CO08", "EF15AR04", "EF15AR26"],
+      "competencias": ["rever-uma-decisao", "reconhecer-o-que-sente"]
+    }
+  ]
+}

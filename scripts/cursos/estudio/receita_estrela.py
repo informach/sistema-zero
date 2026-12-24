@@ -12,8 +12,11 @@ ID = 'criacao-de-jogos-faisca-a03-p0'
 D = 'debinha-crianca'
 
 
+DESVIOS = []  # (a partir de quando, segundos): a fala que mudou de lugar depois de corrigir as marcas da tomada
+
+
 def t(s):
-    return round(s - 1.5, 3)
+    return round(s - 1.5 + sum(d for em, d in DESVIOS if s >= em), 3)
 
 
 def clipe(familia=False):

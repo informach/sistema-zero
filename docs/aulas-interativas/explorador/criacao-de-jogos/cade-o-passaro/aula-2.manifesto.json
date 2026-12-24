@@ -1,0 +1,1178 @@
+{
+  "version": 5,
+  "courseSlug": "cade-o-passaro",
+  "lessonSlug": "aula-2",
+  "title": "O esconde-esconde",
+  "blocks": [
+    {
+      "key": "video-parte-4",
+      "plannedVideo": "Título: O pássaro some\n\nOi! O nosso jogo já responde ao toque. Agora o pássaro vai brincar de esconder! Escolho o pássaro. Abro as gavetas de novo. Pego o Começar, porque ele some assim que o jogo começa. Na gaveta roxa está o Aparecer. O olho aberto mostra. O olho riscado esconde. Rodar! Sumiu! E agora, ele volta sozinho? Não voltou. O programa acabou no sumir. Daqui a pouco a gente resolve! Agora é a sua vez! Escolha o pássaro. Toque em Cena Viva para abrir as gavetas. Na gaveta amarela, toque no Começar. Na gaveta roxa, toque no Aparecer. Mude para o olho riscado. Aperte Rodar. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a02-p04). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/cade-o-passaro.storyboard.md."
+    },
+    {
+      "key": "ponte-parte-4",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Toque em Cena Viva para abrir as gavetas. Escolha o pássaro. Ponha o Começar e, em Jeito, o Aparecer. Toque no olho e escolha o riscado. Aperte Rodar. Funcionou? Toque em Verificar projeto."
+      }
+    },
+    {
+      "key": "video-parte-5",
+      "plannedVideo": "Título: E aparece de novo\n\nO pássaro sumiu e não voltou. Que bloco faz ele voltar? Outro Aparecer, com o olho aberto! Mas antes ele precisa esperar. Este bloco com o reloginho é o Esperar. E agora, o Aparecer. Rodar! Sumiu… Apareceu! Agora é a sua vez! Primeiro, toque no bloco de sumir. Na gaveta laranja, toque no Esperar. Na gaveta roxa, toque no Aparecer. Aperte Rodar. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a02-p05). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/cade-o-passaro.storyboard.md."
+    },
+    {
+      "key": "ponte-parte-5",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Toque no bloco de sumir. Em Repetir e decidir, toque no Esperar. Em Jeito, toque no Aparecer. Aperte Rodar. Funcionou? Toque em Verificar projeto."
+      }
+    },
+    {
+      "key": "video-parte-6",
+      "plannedVideo": "Título: O susto do seu jeito\n\nO esconde-esconde está pronto! Eu levo o maior susto! O pássaro também pode mostrar o que sente. Eu toco no Pular do pássaro e ponho a Carinha embaixo. E no Esperar, eu escolho se é pouco ou bastante tempo. Com bastante tempo, o susto fica maior ou menor? Se quiser um desafio extra, faça o pássaro aparecer em outro lugar. Agora é a sua vez! Toque no Pular do pássaro. Na gaveta roxa, toque na Carinha. Escolha a carinha que você quiser. Aperte Rodar e brinque. Quando gostar do resultado, toque em Enviar meu projeto. Depois, toque em Enviar. Este esconde-esconde quem fez foi você!\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a02-p06). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/cade-o-passaro.storyboard.md."
+    },
+    {
+      "key": "ponte-parte-6",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Toque no Pular do pássaro e ponha a Carinha. Escolha a que você quiser. Se quiser, mude o Esperar. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar."
+      }
+    },
+    {
+      "key": "projeto",
+      "content": {
+        "kind": "studio",
+        "purpose": "submission",
+        "chain": "cade-o-passaro-2d",
+        "level": "iniciante-2d",
+        "allowedModes": ["blocks"],
+        "allowLevelReveal": false,
+        "allowBlocks": [
+          "sz_cv_andar",
+          "sz_cv_cara",
+          "sz_cv_esperar",
+          "sz_cv_mostrar",
+          "sz_cv_pular",
+          "sz_cv_som",
+          "sz_frame_cv_comecar",
+          "sz_frame_cv_tocar"
+        ],
+        "initialProject": {
+          "formatVersion": 2,
+          "projectTools": ["sz_cv_pular", "sz_cv_som", "sz_frame_cv_tocar"],
+          "id": "cade-o-passaro-etapa-2",
+          "name": "Cadê o pássaro?",
+          "createdAt": 1796644800000,
+          "updatedAt": 1796644800000,
+          "mode": "blocks",
+          "files": {
+            "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Cadê o pássaro?</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+            "style.css": "",
+            "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"pronta:cachorro\", coluna: 1, linha: 2 },\n      { quem: \"pronta:passaro\", coluna: 4, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"tocar\",\n        quem: \"pronta:cachorro\",\n        com: [],\n        fazer: function (eu) {\n          eu.som(\"bicho\");\n        },\n      },\n      {\n        quando: \"tocar\",\n        quem: \"pronta:passaro\",\n        com: [],\n        fazer: function (eu) {\n          eu.pular();\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+          },
+          "extraFiles": [],
+          "assets": [],
+          "ir": {
+            "version": 2,
+            "html": [],
+            "css": [],
+            "behavior": {
+              "start": [
+                {
+                  "type": "cv:scene",
+                  "stage": {
+                    "palco": "2d",
+                    "inicio": "pronta:floresta",
+                    "elenco": [
+                      {
+                        "quem": "pronta:cachorro",
+                        "coluna": 1,
+                        "linha": 2
+                      },
+                      {
+                        "quem": "pronta:passaro",
+                        "coluna": 4,
+                        "linha": 2
+                      }
+                    ]
+                  },
+                  "scripts": [
+                    {
+                      "quando": "tocar",
+                      "quem": "pronta:cachorro",
+                      "com": [],
+                      "body": [
+                        {
+                          "type": "cv:command",
+                          "method": "som",
+                          "args": ["bicho"]
+                        }
+                      ]
+                    },
+                    {
+                      "quando": "tocar",
+                      "quem": "pronta:passaro",
+                      "com": [],
+                      "body": [
+                        {
+                          "type": "cv:command",
+                          "method": "pular",
+                          "args": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "events": [],
+              "loops": []
+            },
+            "extensions": [
+              {
+                "extensionId": "cena-viva"
+              }
+            ]
+          },
+          "blocksState": {
+            "szCenaViva": {
+              "palco": "2d",
+              "inicio": "pronta:floresta",
+              "casas": [
+                {
+                  "quem": "pronta:cachorro",
+                  "coluna": 1,
+                  "linha": 2
+                },
+                {
+                  "quem": "pronta:passaro",
+                  "coluna": 4,
+                  "linha": 2
+                }
+              ]
+            },
+            "blocks": {
+              "languageVersion": 0,
+              "blocks": [
+                {
+                  "type": "sz_frame_cv_tocar",
+                  "fields": {
+                    "QUEM": "pronta:cachorro"
+                  },
+                  "next": {
+                    "block": {
+                      "type": "sz_cv_som",
+                      "fields": {
+                        "SOM": "bicho"
+                      }
+                    }
+                  },
+                  "x": 32,
+                  "y": 32
+                },
+                {
+                  "type": "sz_frame_cv_tocar",
+                  "fields": {
+                    "QUEM": "pronta:passaro"
+                  },
+                  "next": {
+                    "block": {
+                      "type": "sz_cv_pular",
+                      "fields": {}
+                    }
+                  },
+                  "x": 32,
+                  "y": 268
+                }
+              ]
+            },
+            "szBehaviorAreasVersion": 7
+          },
+          "installedExtensions": [
+            {
+              "id": "cena-viva",
+              "version": "0.2.0",
+              "installedAt": 1796644800000
+            }
+          ]
+        },
+        "projectExamples": {
+          "version": 1,
+          "examples": {
+            "ceb00002-0000-4000-8000-000000000013": {
+              "formatVersion": 2,
+              "projectTools": ["sz_cv_pular", "sz_cv_som", "sz_frame_cv_tocar"],
+              "id": "cade-o-passaro-etapa-2",
+              "name": "Cadê o pássaro?",
+              "createdAt": 1796644800000,
+              "updatedAt": 1796644800000,
+              "mode": "blocks",
+              "files": {
+                "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Cadê o pássaro?</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+                "style.css": "",
+                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"pronta:cachorro\", coluna: 1, linha: 2 },\n      { quem: \"pronta:passaro\", coluna: 4, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"tocar\",\n        quem: \"pronta:cachorro\",\n        com: [],\n        fazer: function (eu) {\n          eu.som(\"bicho\");\n        },\n      },\n      {\n        quando: \"tocar\",\n        quem: \"pronta:passaro\",\n        com: [],\n        fazer: function (eu) {\n          eu.pular();\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+              },
+              "extraFiles": [],
+              "assets": [],
+              "ir": {
+                "version": 2,
+                "html": [],
+                "css": [],
+                "behavior": {
+                  "start": [
+                    {
+                      "type": "cv:scene",
+                      "stage": {
+                        "palco": "2d",
+                        "inicio": "pronta:floresta",
+                        "elenco": [
+                          {
+                            "quem": "pronta:cachorro",
+                            "coluna": 1,
+                            "linha": 2
+                          },
+                          {
+                            "quem": "pronta:passaro",
+                            "coluna": 4,
+                            "linha": 2
+                          }
+                        ]
+                      },
+                      "scripts": [
+                        {
+                          "quando": "tocar",
+                          "quem": "pronta:cachorro",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "som",
+                              "args": ["bicho"]
+                            }
+                          ]
+                        },
+                        {
+                          "quando": "tocar",
+                          "quem": "pronta:passaro",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "pular",
+                              "args": []
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "events": [],
+                  "loops": []
+                },
+                "extensions": [
+                  {
+                    "extensionId": "cena-viva"
+                  }
+                ]
+              },
+              "blocksState": {
+                "szCenaViva": {
+                  "palco": "2d",
+                  "inicio": "pronta:floresta",
+                  "casas": [
+                    {
+                      "quem": "pronta:cachorro",
+                      "coluna": 1,
+                      "linha": 2
+                    },
+                    {
+                      "quem": "pronta:passaro",
+                      "coluna": 4,
+                      "linha": 2
+                    }
+                  ]
+                },
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": [
+                    {
+                      "type": "sz_frame_cv_tocar",
+                      "fields": {
+                        "QUEM": "pronta:cachorro"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_som",
+                          "fields": {
+                            "SOM": "bicho"
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 32
+                    },
+                    {
+                      "type": "sz_frame_cv_tocar",
+                      "fields": {
+                        "QUEM": "pronta:passaro"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_pular",
+                          "fields": {}
+                        }
+                      },
+                      "x": 32,
+                      "y": 268
+                    }
+                  ]
+                },
+                "szBehaviorAreasVersion": 7
+              },
+              "installedExtensions": [
+                {
+                  "id": "cena-viva",
+                  "version": "0.2.0",
+                  "installedAt": 1796644800000
+                }
+              ]
+            },
+            "ceb00002-0000-4000-8000-000000000014": {
+              "formatVersion": 2,
+              "projectTools": [
+                "sz_cv_mostrar",
+                "sz_cv_pular",
+                "sz_cv_som",
+                "sz_frame_cv_comecar",
+                "sz_frame_cv_tocar"
+              ],
+              "id": "cade-o-passaro-etapa-3",
+              "name": "Cadê o pássaro?",
+              "createdAt": 1796644800000,
+              "updatedAt": 1796644800000,
+              "mode": "blocks",
+              "files": {
+                "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Cadê o pássaro?</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+                "style.css": "",
+                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"pronta:cachorro\", coluna: 1, linha: 2 },\n      { quem: \"pronta:passaro\", coluna: 4, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"tocar\",\n        quem: \"pronta:cachorro\",\n        com: [],\n        fazer: function (eu) {\n          eu.som(\"bicho\");\n        },\n      },\n      {\n        quando: \"tocar\",\n        quem: \"pronta:passaro\",\n        com: [],\n        fazer: function (eu) {\n          eu.pular();\n        },\n      },\n      {\n        quando: \"comecar\",\n        quem: \"pronta:passaro\",\n        com: [],\n        fazer: function (eu) {\n          eu.mostrar(\"sumir\");\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+              },
+              "extraFiles": [],
+              "assets": [],
+              "ir": {
+                "version": 2,
+                "html": [],
+                "css": [],
+                "behavior": {
+                  "start": [
+                    {
+                      "type": "cv:scene",
+                      "stage": {
+                        "palco": "2d",
+                        "inicio": "pronta:floresta",
+                        "elenco": [
+                          {
+                            "quem": "pronta:cachorro",
+                            "coluna": 1,
+                            "linha": 2
+                          },
+                          {
+                            "quem": "pronta:passaro",
+                            "coluna": 4,
+                            "linha": 2
+                          }
+                        ]
+                      },
+                      "scripts": [
+                        {
+                          "quando": "tocar",
+                          "quem": "pronta:cachorro",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "som",
+                              "args": ["bicho"]
+                            }
+                          ]
+                        },
+                        {
+                          "quando": "tocar",
+                          "quem": "pronta:passaro",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "pular",
+                              "args": []
+                            }
+                          ]
+                        },
+                        {
+                          "quando": "comecar",
+                          "quem": "pronta:passaro",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "mostrar",
+                              "args": ["sumir"]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "events": [],
+                  "loops": []
+                },
+                "extensions": [
+                  {
+                    "extensionId": "cena-viva"
+                  }
+                ]
+              },
+              "blocksState": {
+                "szCenaViva": {
+                  "palco": "2d",
+                  "inicio": "pronta:floresta",
+                  "casas": [
+                    {
+                      "quem": "pronta:cachorro",
+                      "coluna": 1,
+                      "linha": 2
+                    },
+                    {
+                      "quem": "pronta:passaro",
+                      "coluna": 4,
+                      "linha": 2
+                    }
+                  ]
+                },
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": [
+                    {
+                      "type": "sz_frame_cv_tocar",
+                      "fields": {
+                        "QUEM": "pronta:cachorro"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_som",
+                          "fields": {
+                            "SOM": "bicho"
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 32
+                    },
+                    {
+                      "type": "sz_frame_cv_tocar",
+                      "fields": {
+                        "QUEM": "pronta:passaro"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_pular",
+                          "fields": {}
+                        }
+                      },
+                      "x": 32,
+                      "y": 268
+                    },
+                    {
+                      "type": "sz_frame_cv_comecar",
+                      "fields": {
+                        "QUEM": "pronta:passaro"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_mostrar",
+                          "fields": {
+                            "MODO": "sumir"
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 504
+                    }
+                  ]
+                },
+                "szBehaviorAreasVersion": 7
+              },
+              "installedExtensions": [
+                {
+                  "id": "cena-viva",
+                  "version": "0.2.0",
+                  "installedAt": 1796644800000
+                }
+              ]
+            },
+            "ceb00002-0000-4000-8000-000000000015": {
+              "formatVersion": 2,
+              "projectTools": [
+                "sz_cv_esperar",
+                "sz_cv_mostrar",
+                "sz_cv_pular",
+                "sz_cv_som",
+                "sz_frame_cv_comecar",
+                "sz_frame_cv_tocar"
+              ],
+              "id": "cade-o-passaro-etapa-4",
+              "name": "Cadê o pássaro?",
+              "createdAt": 1796644800000,
+              "updatedAt": 1796644800000,
+              "mode": "blocks",
+              "files": {
+                "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Cadê o pássaro?</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+                "style.css": "",
+                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"pronta:cachorro\", coluna: 1, linha: 2 },\n      { quem: \"pronta:passaro\", coluna: 4, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"tocar\",\n        quem: \"pronta:cachorro\",\n        com: [],\n        fazer: function (eu) {\n          eu.som(\"bicho\");\n        },\n      },\n      {\n        quando: \"tocar\",\n        quem: \"pronta:passaro\",\n        com: [],\n        fazer: function (eu) {\n          eu.pular();\n        },\n      },\n      {\n        quando: \"comecar\",\n        quem: \"pronta:passaro\",\n        com: [],\n        fazer: function (eu) {\n          eu.mostrar(\"sumir\");\n          eu.esperar(1);\n          eu.mostrar(\"aparecer\");\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+              },
+              "extraFiles": [],
+              "assets": [],
+              "ir": {
+                "version": 2,
+                "html": [],
+                "css": [],
+                "behavior": {
+                  "start": [
+                    {
+                      "type": "cv:scene",
+                      "stage": {
+                        "palco": "2d",
+                        "inicio": "pronta:floresta",
+                        "elenco": [
+                          {
+                            "quem": "pronta:cachorro",
+                            "coluna": 1,
+                            "linha": 2
+                          },
+                          {
+                            "quem": "pronta:passaro",
+                            "coluna": 4,
+                            "linha": 2
+                          }
+                        ]
+                      },
+                      "scripts": [
+                        {
+                          "quando": "tocar",
+                          "quem": "pronta:cachorro",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "som",
+                              "args": ["bicho"]
+                            }
+                          ]
+                        },
+                        {
+                          "quando": "tocar",
+                          "quem": "pronta:passaro",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "pular",
+                              "args": []
+                            }
+                          ]
+                        },
+                        {
+                          "quando": "comecar",
+                          "quem": "pronta:passaro",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "mostrar",
+                              "args": ["sumir"]
+                            },
+                            {
+                              "type": "cv:command",
+                              "method": "esperar",
+                              "args": ["1"]
+                            },
+                            {
+                              "type": "cv:command",
+                              "method": "mostrar",
+                              "args": ["aparecer"]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "events": [],
+                  "loops": []
+                },
+                "extensions": [
+                  {
+                    "extensionId": "cena-viva"
+                  }
+                ]
+              },
+              "blocksState": {
+                "szCenaViva": {
+                  "palco": "2d",
+                  "inicio": "pronta:floresta",
+                  "casas": [
+                    {
+                      "quem": "pronta:cachorro",
+                      "coluna": 1,
+                      "linha": 2
+                    },
+                    {
+                      "quem": "pronta:passaro",
+                      "coluna": 4,
+                      "linha": 2
+                    }
+                  ]
+                },
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": [
+                    {
+                      "type": "sz_frame_cv_tocar",
+                      "fields": {
+                        "QUEM": "pronta:cachorro"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_som",
+                          "fields": {
+                            "SOM": "bicho"
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 32
+                    },
+                    {
+                      "type": "sz_frame_cv_tocar",
+                      "fields": {
+                        "QUEM": "pronta:passaro"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_pular",
+                          "fields": {}
+                        }
+                      },
+                      "x": 32,
+                      "y": 268
+                    },
+                    {
+                      "type": "sz_frame_cv_comecar",
+                      "fields": {
+                        "QUEM": "pronta:passaro"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_mostrar",
+                          "fields": {
+                            "MODO": "sumir"
+                          },
+                          "next": {
+                            "block": {
+                              "type": "sz_cv_esperar",
+                              "fields": {
+                                "T": "1"
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "sz_cv_mostrar",
+                                  "fields": {
+                                    "MODO": "aparecer"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 504
+                    }
+                  ]
+                },
+                "szBehaviorAreasVersion": 7
+              },
+              "installedExtensions": [
+                {
+                  "id": "cena-viva",
+                  "version": "0.2.0",
+                  "installedAt": 1796644800000
+                }
+              ]
+            },
+            "ceb00002-0000-4000-8000-000000000016": {
+              "formatVersion": 2,
+              "projectTools": [
+                "sz_cv_andar",
+                "sz_cv_cara",
+                "sz_cv_esperar",
+                "sz_cv_mostrar",
+                "sz_cv_pular",
+                "sz_cv_som",
+                "sz_frame_cv_comecar",
+                "sz_frame_cv_tocar"
+              ],
+              "id": "cade-o-passaro-etapa-5",
+              "name": "Cadê o pássaro?",
+              "createdAt": 1796644800000,
+              "updatedAt": 1796644800000,
+              "mode": "blocks",
+              "files": {
+                "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Cadê o pássaro?</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+                "style.css": "",
+                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"pronta:cachorro\", coluna: 1, linha: 2 },\n      { quem: \"pronta:passaro\", coluna: 4, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"tocar\",\n        quem: \"pronta:cachorro\",\n        com: [],\n        fazer: function (eu) {\n          eu.som(\"bicho\");\n        },\n      },\n      {\n        quando: \"tocar\",\n        quem: \"pronta:passaro\",\n        com: [],\n        fazer: function (eu) {\n          eu.pular();\n          eu.cara(\"surpreso\");\n        },\n      },\n      {\n        quando: \"comecar\",\n        quem: \"pronta:passaro\",\n        com: [],\n        fazer: function (eu) {\n          eu.mostrar(\"sumir\");\n          eu.esperar(3);\n          eu.andar(\"esquerda\", 1);\n          eu.mostrar(\"aparecer\");\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+              },
+              "extraFiles": [],
+              "assets": [],
+              "ir": {
+                "version": 2,
+                "html": [],
+                "css": [],
+                "behavior": {
+                  "start": [
+                    {
+                      "type": "cv:scene",
+                      "stage": {
+                        "palco": "2d",
+                        "inicio": "pronta:floresta",
+                        "elenco": [
+                          {
+                            "quem": "pronta:cachorro",
+                            "coluna": 1,
+                            "linha": 2
+                          },
+                          {
+                            "quem": "pronta:passaro",
+                            "coluna": 4,
+                            "linha": 2
+                          }
+                        ]
+                      },
+                      "scripts": [
+                        {
+                          "quando": "tocar",
+                          "quem": "pronta:cachorro",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "som",
+                              "args": ["bicho"]
+                            }
+                          ]
+                        },
+                        {
+                          "quando": "tocar",
+                          "quem": "pronta:passaro",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "pular",
+                              "args": []
+                            },
+                            {
+                              "type": "cv:command",
+                              "method": "cara",
+                              "args": ["surpreso"]
+                            }
+                          ]
+                        },
+                        {
+                          "quando": "comecar",
+                          "quem": "pronta:passaro",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "mostrar",
+                              "args": ["sumir"]
+                            },
+                            {
+                              "type": "cv:command",
+                              "method": "esperar",
+                              "args": ["3"]
+                            },
+                            {
+                              "type": "cv:command",
+                              "method": "andar",
+                              "args": ["esquerda", "1"]
+                            },
+                            {
+                              "type": "cv:command",
+                              "method": "mostrar",
+                              "args": ["aparecer"]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "events": [],
+                  "loops": []
+                },
+                "extensions": [
+                  {
+                    "extensionId": "cena-viva"
+                  }
+                ]
+              },
+              "blocksState": {
+                "szCenaViva": {
+                  "palco": "2d",
+                  "inicio": "pronta:floresta",
+                  "casas": [
+                    {
+                      "quem": "pronta:cachorro",
+                      "coluna": 1,
+                      "linha": 2
+                    },
+                    {
+                      "quem": "pronta:passaro",
+                      "coluna": 4,
+                      "linha": 2
+                    }
+                  ]
+                },
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": [
+                    {
+                      "type": "sz_frame_cv_tocar",
+                      "fields": {
+                        "QUEM": "pronta:cachorro"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_som",
+                          "fields": {
+                            "SOM": "bicho"
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 32
+                    },
+                    {
+                      "type": "sz_frame_cv_tocar",
+                      "fields": {
+                        "QUEM": "pronta:passaro"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_pular",
+                          "fields": {},
+                          "next": {
+                            "block": {
+                              "type": "sz_cv_cara",
+                              "fields": {
+                                "CARA": "surpreso"
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 268
+                    },
+                    {
+                      "type": "sz_frame_cv_comecar",
+                      "fields": {
+                        "QUEM": "pronta:passaro"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_mostrar",
+                          "fields": {
+                            "MODO": "sumir"
+                          },
+                          "next": {
+                            "block": {
+                              "type": "sz_cv_esperar",
+                              "fields": {
+                                "T": "3"
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "sz_cv_andar",
+                                  "fields": {
+                                    "SETA": "esquerda",
+                                    "CASAS": "1"
+                                  },
+                                  "next": {
+                                    "block": {
+                                      "type": "sz_cv_mostrar",
+                                      "fields": {
+                                        "MODO": "aparecer"
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 592
+                    }
+                  ]
+                },
+                "szBehaviorAreasVersion": 7
+              },
+              "installedExtensions": [
+                {
+                  "id": "cena-viva",
+                  "version": "0.2.0",
+                  "installedAt": 1796644800000
+                }
+              ]
+            }
+          },
+          "sections": {
+            "passo-3": {
+              "entryExampleId": "ceb00002-0000-4000-8000-000000000013",
+              "solutionExampleId": "ceb00002-0000-4000-8000-000000000014"
+            },
+            "passo-4": {
+              "entryExampleId": "ceb00002-0000-4000-8000-000000000014",
+              "solutionExampleId": "ceb00002-0000-4000-8000-000000000015"
+            },
+            "do-seu-jeito": {
+              "entryExampleId": "ceb00002-0000-4000-8000-000000000015",
+              "solutionExampleId": "ceb00002-0000-4000-8000-000000000016"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "passo-3",
+      "title": "O pássaro some",
+      "intent": "application",
+      "objective": "Fazer o pássaro sumir quando o jogo começa.",
+      "blockKeys": ["video-parte-4", "ponte-parte-4"],
+      "workspaceKey": "projeto",
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-parte-4"],
+        "projectChecks": [
+          {
+            "id": "cachorro-responde-parte-4",
+            "label": "O cachorro faz um som quando você toca nele.",
+            "hint": "Escolha o cachorro embaixo do palco. Ponha o Ao tocar e, embaixo, o Som.",
+            "rule": {
+              "type": "cenaVivaResult",
+              "tap": {
+                "who": "pronta:cachorro",
+                "steps": [
+                  {
+                    "does": "sound",
+                    "who": "pronta:cachorro",
+                    "when": "tocar"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "passaro-some",
+            "label": "O pássaro some quando o jogo começa.",
+            "hint": "O bloco Aparecer mora na gaveta Jeito. Toque no olho dele e escolha o olho riscado.",
+            "rule": {
+              "type": "usesBlock",
+              "blockType": "sz_cv_mostrar",
+              "withinBlock": "sz_frame_cv_comecar",
+              "fields": {
+                "MODO": "sumir"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "passo-4",
+      "title": "E aparece de novo",
+      "intent": "application",
+      "objective": "Pôr o Esperar e outro Aparecer para o pássaro voltar.",
+      "blockKeys": ["video-parte-5", "ponte-parte-5"],
+      "workspaceKey": "projeto",
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-parte-5"],
+        "projectChecks": [
+          {
+            "id": "cachorro-responde-parte-5",
+            "label": "O cachorro faz um som quando você toca nele.",
+            "hint": "Escolha o cachorro embaixo do palco. Ponha o Ao tocar e, embaixo, o Som.",
+            "rule": {
+              "type": "cenaVivaResult",
+              "tap": {
+                "who": "pronta:cachorro",
+                "steps": [
+                  {
+                    "does": "sound",
+                    "who": "pronta:cachorro",
+                    "when": "tocar"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "passaro-responde-parte-5",
+            "label": "O pássaro pula quando você toca nele.",
+            "hint": "Escolha o pássaro embaixo do palco. Ele precisa do Ao tocar dele, com o Pular embaixo.",
+            "rule": {
+              "type": "cenaVivaResult",
+              "tap": {
+                "who": "pronta:passaro",
+                "steps": [
+                  {
+                    "does": "jump",
+                    "who": "pronta:passaro",
+                    "when": "tocar"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "passaro-volta",
+            "label": "O pássaro some, espera e aparece.",
+            "hint": "A ordem é: sumir, Esperar e, no fim, outro Aparecer com o olho aberto.",
+            "rule": {
+              "type": "usesBlock",
+              "blockType": "sz_cv_mostrar",
+              "withinBlock": "sz_frame_cv_comecar",
+              "fields": {
+                "MODO": "sumir"
+              },
+              "beforePattern": {
+                "blockType": "sz_cv_esperar",
+                "beforePattern": {
+                  "blockType": "sz_cv_mostrar",
+                  "fields": {
+                    "MODO": "aparecer"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "do-seu-jeito",
+      "title": "O susto do seu jeito",
+      "intent": "delivery",
+      "objective": "Escolher a carinha do pássaro e quanto tempo ele some. Depois, enviar.",
+      "blockKeys": ["video-parte-6", "ponte-parte-6", "projeto"],
+      "workspaceKey": "projeto",
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-parte-6", "projeto"],
+        "projectChecks": [
+          {
+            "id": "cachorro-responde-parte-6",
+            "label": "O cachorro faz um som quando você toca nele.",
+            "hint": "Escolha o cachorro embaixo do palco. Ponha o Ao tocar e, embaixo, o Som.",
+            "rule": {
+              "type": "cenaVivaResult",
+              "tap": {
+                "who": "pronta:cachorro",
+                "steps": [
+                  {
+                    "does": "sound",
+                    "who": "pronta:cachorro",
+                    "when": "tocar"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "passaro-volta-parte-6",
+            "label": "O pássaro some, espera e aparece.",
+            "hint": "A ordem é: sumir, Esperar e, no fim, outro Aparecer com o olho aberto.",
+            "rule": {
+              "type": "usesBlock",
+              "blockType": "sz_cv_mostrar",
+              "withinBlock": "sz_frame_cv_comecar",
+              "fields": {
+                "MODO": "sumir"
+              },
+              "beforePattern": {
+                "blockType": "sz_cv_esperar",
+                "beforePattern": {
+                  "blockType": "sz_cv_mostrar",
+                  "fields": {
+                    "MODO": "aparecer"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "id": "passaro-faz-carinha",
+            "label": "O pássaro pula e muda de carinha.",
+            "hint": "Toque no Pular do pássaro. Depois, abra a gaveta Jeito e toque na Carinha.",
+            "rule": {
+              "type": "cenaVivaResult",
+              "tap": {
+                "who": "pronta:passaro",
+                "steps": [
+                  {
+                    "does": "jump",
+                    "who": "pronta:passaro",
+                    "when": "tocar"
+                  },
+                  {
+                    "does": "face",
+                    "who": "pronta:passaro",
+                    "when": "tocar"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "aparece-em-outro-lugar",
+            "label": "O pássaro aparece em outro lugar.",
+            "hint": "Ponha um Andar entre o Esperar e o último Aparecer.",
+            "rule": {
+              "type": "cenaVivaResult",
+              "start": [
+                {
+                  "does": "walk",
+                  "who": "pronta:passaro",
+                  "when": "comecar"
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "submissionUpToDate": true
+      }
+    }
+  ]
+}

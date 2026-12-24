@@ -1245,6 +1245,7 @@ const QuizBlockSchema = t.Object({
             { minItems: 1, maxItems: CENA_VIVA_PREVISAO_MAX_ELENCO },
           ),
           estrelas: t.Optional(t.Integer({ minimum: 0, maximum: CENA_VIVA_PREVISAO_MAX_ESTRELAS })),
+          escuro: t.Optional(t.Literal(true)),
         }),
       ),
       prompt: t.String({ minLength: 1, maxLength: 5000 }),

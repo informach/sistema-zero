@@ -25,7 +25,7 @@ def clipe(familia=False, zappy=False):
     return k
 
 
-def fechar(k,parte,acao,id):
+def fechar(k,parte,acao,id,prefixo=ID):
     if parte>1:
         # A mesma mesa e os mesmos blocos já montados persistem nos cortes do Estúdio.
         for nome in ['moldura','base','palco','cena']:
@@ -45,7 +45,7 @@ def fechar(k,parte,acao,id):
                         if plano['alvo']==p['id']:
                             plano['alvo']=primeiro['id']
     k.r['situacoes']=[dict(acao=acao,ilustracao=id)]
-    k.fechar(ID+str(parte))
+    k.fechar(prefixo+str(parte))
 
 
 def parte1():
