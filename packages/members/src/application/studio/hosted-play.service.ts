@@ -180,7 +180,8 @@ export class HostedPlayService {
     }
   }
 
-  private async intervalsOf(
+  /** As fontes do autor como a regra as lê (a prévia da MP-28 mostra cada uma). */
+  async intervalsOf(
     audience: 'kids' | 'adult',
     authorId: string,
     accountId: string,
