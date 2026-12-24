@@ -63,6 +63,12 @@ export function FirstStepsTour(): JSX.Element | null {
   const t = useT()
   const { firstStepsTour: enabled, explorador } = useStudioConfig()
   const steps = explorador ? EXPLORADOR_STEPS : STEPS
+  const hasDrawers = useProjectStore((s) =>
+    Boolean(
+      explorador &&
+        s.project?.installedExtensions?.some((extension) => extension.id === 'cena-viva'),
+    ),
+  )
   const eligible = useProjectStore(
     (s) =>
       s.editingAccess === 'author' &&
@@ -158,7 +164,11 @@ export function FirstStepsTour(): JSX.Element | null {
         {t('tour.title')} · {t('tour.step', { n: step + 1, total: steps.length })}
       </p>
       <p className="sz-tour__text">
-        {step === 0 && presentation ? presentation.help : t(current.key)}
+        {step === 0
+          ? hasDrawers
+            ? t('tour.drawers')
+            : (presentation?.help ?? t(current.key))
+          : t(current.key)}
       </p>
       <div className="sz-tour__actions">
         {!last ? (
