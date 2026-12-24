@@ -153,6 +153,11 @@ export interface MultiplayerOverrides {
   school?: SchoolPlay
   /** Só testes: o lease do pin da revisão (o de produção fala com o studio-runtime). */
   artifactLeases?: RoomArtifactLeases
+  /**
+   * Só testes: os orçamentos por conta e sala (MP-55). `null` desliga, para os ensaios de ciclo e
+   * de carga que abrem centenas de salas da mesma conta em segundos; o orçamento tem prova própria.
+   */
+  budgets?: RequestBudgets | null
 }
 
 /** Pedido entre os nós: só o token interno; a identidade da borda vai quando é repasse. */
@@ -581,7 +586,7 @@ export function createApplication(
     invitations,
     revocations: { token: env.MP_REVOCATION_TOKEN, service: revocations },
     purge: purges,
-    budgets: new RequestBudgets(),
+    ...(overrides.budgets === null ? {} : { budgets: overrides.budgets ?? new RequestBudgets() }),
     connect: async (actor, input) => {
       if (!gateway) throw new Error('Sala ainda não está pronta.')
       const seat = await gateway.connect(actor, input)

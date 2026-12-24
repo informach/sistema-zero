@@ -15,6 +15,7 @@ import {
 } from '@sistemazero/multiplayer-client/room-protocol'
 import { createTransportClient } from '@sistemazero/multiplayer-client/transport'
 import { signUpgradeProof } from '../../../api-gateway/src/application/multiplayer/upgrade-ticket'
+import type { RequestBudgets } from '../../src/application/abuse/request-budgets'
 import type { RoomRuntimeStore } from '../../src/application/rooms/room-runtime.store'
 import { createApplication, type MultiplayerApplication } from '../../src/composition-root'
 import type { MultiplayerActor } from '../../src/domain/actor'
@@ -202,6 +203,8 @@ export async function startRooms(
      * do par (`MP_INSTITUTIONS_URL` e `MP_SCHOOL_TOKEN`, que também abre a API interna da escola).
      */
     school?: { readonly institutionsUrl: string; readonly token: string }
+    /** MP-55: os orçamentos por conta e sala (`null` desliga, só nos ensaios de ciclo). */
+    budgets?: RequestBudgets | null
   } = {},
 ): Promise<RoomsHarness> {
   const shared = options.rig
@@ -256,6 +259,7 @@ export async function startRooms(
       kernel: options.kernel,
       checkpoints: options.checkpoints,
       ...(options.people ? { people: options.people } : {}),
+      ...(options.budgets !== undefined ? { budgets: options.budgets } : {}),
     },
   )
   try {
