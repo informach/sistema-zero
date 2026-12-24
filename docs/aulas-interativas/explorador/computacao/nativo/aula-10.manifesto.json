@@ -6,11 +6,15 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: O nome na garrafinha\n\nCombinar figura e texto, salvar com um nome e recuperar a versão editada.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a10-p01"
+      "plannedVideo": "Título: O nome na garrafinha\n\nCombinar figura e texto, salvar com um nome, recuperar a versão editada e contar a mesma mensagem em texto, som e animação.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a10-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: A cópia nova\n\nCombinar figura e texto, salvar com um nome e recuperar a versão editada.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a10-p02"
+      "plannedVideo": "Título: A cópia nova\n\nCombinar figura e texto, salvar com um nome, recuperar a versão editada e contar a mesma mensagem em texto, som e animação.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a10-p02"
+    },
+    {
+      "key": "video-3",
+      "plannedVideo": "Título: Quatro jeitos de dizer parabéns\n\nCombinar figura e texto, salvar com um nome, recuperar a versão editada e contar a mesma mensagem em texto, som e animação.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a10-p03"
     },
     {
       "key": "faca-voce",
@@ -64,7 +68,7 @@
                 "config": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "edicao",
-                  "historia": "Com um nome, a gente acha o que guardou. A Debinha desenhou um gato para o convite da feira e gostou muito. Só que agora ela quer colocar um chapéu de festa no gato, e também quer guardar o desenho do jeito que estava. “Eu desenharia o chapéu direto no gato e pronto!” Aí o gato de antes ia sumir, Zappy. Ela faz uma cópia. O original fica guardado, quietinho, e a mudança vai só para a cópia. É como fazer uma cópia de um desenho na impressora da escola e colorir só a cópia. Agora a Debinha tem duas versões: o gato de antes e o gato com chapéu. Aponte a versão nova. A do chapéu! E, se amanhã ela quiser o gato de antes, ele ainda existe? Existe, sim! O original continua do jeitinho que estava. Agora é a sua vez! Escolha uma capa para salvar.",
+                  "historia": "Com um nome, a gente acha o que guardou. A Debinha desenhou um gato para o convite da feira e gostou muito. Só que agora ela quer colocar um chapéu de festa no gato, e também quer guardar o desenho do jeito que estava. “Eu desenharia o chapéu direto no gato e pronto!” Aí o gato de antes ia sumir, Zappy. Ela faz uma cópia. O original fica guardado, quietinho, e a mudança vai só para a cópia. É como fazer uma cópia de um desenho na impressora da escola e colorir só a cópia. Agora a Debinha tem duas versões: o gato de antes e o gato com chapéu. Aponte a versão nova. A do chapéu! E, se amanhã ela quiser o gato de antes, ele ainda existe? Existe, sim! O original continua do jeitinho que estava.",
                   "titulo": "A cópia nova",
                   "depois": "Agora abra o desenho com a sua mudança."
                 },
@@ -77,6 +81,34 @@
                   "explanation": "Você abriu a cópia com a estrela. O original ficou guardado."
                 }
               }
+            },
+            {
+              "key": "mais-um-caso",
+              "title": "Mais um caso",
+              "rever": "A mesma mensagem pode ser texto, imagem, som ou animação. Escolha o formato pensando em quem vai receber.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Ponha o convite no mural em três formatos: para ler, para ouvir e para ver mexer.",
+                "hints": [
+                  "Leia o nome de cada lugar. O que cada pessoa vai fazer ali?",
+                  "Qual programa guarda a voz? Qual faz o desenho se mexer?"
+                ],
+                "config": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "formatos",
+                  "historia": "Com o nome e a cópia, as criações ficam bem guardadas. E uma ideia só pode virar criações bem diferentes! A vovó da Debinha faz aniversário e mora longe. No programa de texto, a Debinha escreve: parabéns, vovó! No programa de desenho, ela faz um bolo. No gravador, ela canta. E, no programa de animação, o bolo dança. O que essas quatro criações dizem igual? Todas dizem parabéns! O que muda é o formato: texto, imagem, som ou animação. Agora pense: a vovó está sem os óculos e não enxerga direito a tela. Qual formato chega bem até ela? O som, que ela escuta! A gente escolhe o formato pensando em quem vai receber. Agora é a sua vez! Escolha uma capa para salvar.",
+                  "titulo": "Quatro jeitos de dizer parabéns"
+                },
+                "solution": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "formatos",
+                  "planos": [[2, 1, 3]],
+                  "ajuste": "Esse programa não faz palavras. Qual faz um convite para ler?",
+                  "tente": "Olhe o lugar marcado: é para ouvir ou para ver mexer? Troque o programa.",
+                  "explanation": "O mesmo convite virou texto, som e animação. Quem lê, quem ouve e quem olha recebe a mensagem."
+                }
+              }
             }
           ]
         }
@@ -87,7 +119,7 @@
     {
       "key": "parte-1",
       "title": "O nome na garrafinha",
-      "objective": "Combinar figura e texto, salvar com um nome e recuperar a versão editada.",
+      "objective": "Combinar figura e texto, salvar com um nome, recuperar a versão editada e contar a mesma mensagem em texto, som e animação.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -101,7 +133,7 @@
     {
       "key": "parte-2",
       "title": "A cópia nova",
-      "objective": "Combinar figura e texto, salvar com um nome e recuperar a versão editada.",
+      "objective": "Combinar figura e texto, salvar com um nome, recuperar a versão editada e contar a mesma mensagem em texto, som e animação.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,
@@ -113,9 +145,23 @@
       }
     },
     {
+      "key": "parte-3",
+      "title": "Quatro jeitos de dizer parabéns",
+      "objective": "Combinar figura e texto, salvar com um nome, recuperar a versão editada e contar a mesma mensagem em texto, som e animação.",
+      "intent": "explanation",
+      "blockKeys": ["video-3"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-3"]
+      }
+    },
+    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Combinar figura e texto, salvar com um nome e recuperar a versão editada.",
+      "objective": "Combinar figura e texto, salvar com um nome, recuperar a versão editada e contar a mesma mensagem em texto, som e animação.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

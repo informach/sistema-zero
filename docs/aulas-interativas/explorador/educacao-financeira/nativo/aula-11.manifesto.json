@@ -2,15 +2,15 @@
   "version": 5,
   "courseSlug": "educacao-financeira-explorador",
   "lessonSlug": "educacao-financeira-explorador-aula-11",
-  "title": "Quem devolve e quem protege",
+  "title": "Guardar para usar depois",
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Empréstimo ou pedacinho?\n\nSeguir a seta até quem recebeu o dinheiro e separar o empréstimo, que precisa ser devolvido, do pedacinho de uma empresa.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a11-p01"
+      "plannedVideo": "Título: De onde veio o aumento?\n\nMostrar que o dinheiro guardado aumenta com depósito ou com rendimento e que o cofrinho não cria fichas.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a11-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Uma proteção com regras\n\nReconhecer que uma proteção vale para algumas coisas e não para outras e que a regra precisa ser conferida.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a11-p02"
+      "plannedVideo": "Título: Dá para usar a tempo?\n\nEscolher onde guardar pelo dia em que o dinheiro vai ser usado e conhecer a palavra liquidez.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a11-p02"
     },
     {
       "key": "faca-voce",
@@ -26,84 +26,87 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "A avó de Debinha emprestou para a padaria e comprou uma fatia da fábrica. Toque num cartão e depois no grupo.",
+              "rever": "Debinha abriu o cofrinho, colocou fichas e fechou de novo. Toque numa ficha para mudar de lado.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Separe o empréstimo da parte da empresa.",
-                "hints": [
-                  "Quem empresta espera a devolução.",
-                  "O banco ou a avó: quem ficou com as fichas?"
-                ],
+                "prompt": "Passe para o depósito só as fichas que Debinha trouxe.",
+                "hints": ["As três de antes já estavam no cofrinho.", "Quem trouxe a ficha nova?"],
                 "config": {
                   "mechanic": "aula_exp_financas",
                   "cena": 21,
-                  "depois": "A avó emprestou fichas ao banco. Quem precisa devolver?",
+                  "depois": "Se amanhã Debinha juntar mais uma ficha, de onde vem o aumento?",
                   "leituras": [
-                    "No empréstimo, alguém devolve. Quem compra uma parte vira um dos donos. Cartões. Uma fatia da fábrica, A padaria vai devolver, O banco vai devolver. Grupos. Empréstimo, Parte da empresa.",
-                    "O banco ou A avó ou A fábrica."
+                    "Debinha tinha 3 fichas e depositou mais 2. Não houve rendimento. De um lado, Saldo de antes. Do outro, Depósito novo.",
+                    "De um depósito ou De um rendimento."
                   ],
-                  "figura": "bank",
-                  "consulta": "No empréstimo, alguém devolve. Quem compra uma parte vira um dos donos.",
+                  "figura": "account",
+                  "consulta": "Debinha tinha 3 fichas e depositou mais 2. Não houve rendimento.",
                   "painel": {
-                    "tipo": "pares",
-                    "itens": [
-                      "Uma fatia da fábrica",
-                      "A padaria vai devolver",
-                      "O banco vai devolver"
-                    ],
-                    "destinos": ["Empréstimo", "Parte da empresa"]
+                    "tipo": "moedas",
+                    "total": 5,
+                    "lados": ["Saldo de antes", "Depósito novo"]
                   },
-                  "respostas": ["O banco", "A avó", "A fábrica"]
+                  "respostas": ["De um depósito", "De um rendimento"]
                 },
                 "solution": {
                   "mechanic": "aula_exp_financas",
                   "cena": 21,
-                  "inicio": [1, 0, 0],
+                  "inicio": [2],
                   "fim": 0,
-                  "ajuste": "Procure os cartões em que alguém vai devolver.",
-                  "tente": "A avó entregou as fichas. Quem pegou emprestado?",
-                  "explanation": "Quem pegou emprestado foi o banco, então o banco devolve. A fatia da fábrica é diferente: ninguém combinou devolver."
+                  "ajuste": "Cinco é o total. Mostre o que foi acrescentado às três de antes.",
+                  "tente": "O extrato mostra o que Debinha colocou. A caixa não criou fichas.",
+                  "explanation": "A ficha que Debinha traz é um depósito. Um rendimento apareceria em outro registro."
                 }
               }
             },
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "O escudo tem uma regra: protege algumas coisas e outras ficam de fora, como o capacete. Toque num cartão e depois no grupo.",
+              "rever": "Dedé guardou fichas em duas caixas: uma abre a qualquer hora, a outra tem cadeado. Avance uma coluna por vez.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Use a regra do escudo para separar os cartões.",
+                "prompt": "Avance os dias e ache a caixa que abre amanhã.",
                 "hints": [
-                  "Ouça a regra de novo. O que o escudo protege?",
-                  "Os cartões estão juntos. A regra é a mesma para todos?"
+                  "Compare as duas linhas: qual abre antes?",
+                  "Leia as duas linhas da última coluna."
                 ],
                 "config": {
                   "mechanic": "aula_exp_financas",
                   "cena": 22,
-                  "depois": "Todos os cartões da vitrine do banco têm o escudo?",
+                  "depois": "Se Dedé puder esperar até o dia 5, quais servem?",
                   "leituras": [
-                    "O escudo protege o dinheiro guardado no banco e na poupança. A fatia da fábrica fica de fora. Cartões. Guardado no banco, Fatia da fábrica, Guardado na poupança. Grupos. Com o escudo, Sem o escudo.",
-                    "Sim, é a mesma vitrine ou Não, precisa ver a regra."
+                    "Liquidez é poder usar o dinheiro logo. Dedé precisa das fichas amanhã. Qual caixa tem mais liquidez? Caixa B ou Caixa A.",
+                    "Só A ou Só B ou As duas."
                   ],
-                  "figura": "shield",
-                  "consulta": "O escudo protege o dinheiro guardado no banco e na poupança. A fatia da fábrica fica de fora.",
+                  "figura": "chest",
+                  "consulta": "Liquidez é poder usar o dinheiro logo. Dedé precisa das fichas amanhã.",
                   "painel": {
-                    "tipo": "pares",
-                    "itens": ["Guardado no banco", "Fatia da fábrica", "Guardado na poupança"],
-                    "destinos": ["Com o escudo", "Sem o escudo"]
+                    "tipo": "quadro",
+                    "colunas": ["Hoje", "Amanhã", "Dia 5"],
+                    "linhas": [
+                      ["Caixa A", "Abre", "Abre", "Abre"],
+                      ["Caixa B", "Fechada", "Fechada", "Abre"]
+                    ],
+                    "pergunta": "Qual caixa tem mais liquidez?",
+                    "opcoes": ["Caixa B", "Caixa A"],
+                    "narracao": [
+                      "Liquidez é poder usar o dinheiro logo. Dedé precisa das fichas amanhã. Hoje. Caixa A, Abre. Caixa B, Fechada.",
+                      "Amanhã. Caixa A, Abre. Caixa B, Fechada.",
+                      "Dia 5. Caixa A, Abre. Caixa B, Abre. Qual caixa tem mais liquidez? Caixa B ou Caixa A."
+                    ]
                   },
-                  "respostas": ["Sim, é a mesma vitrine", "Não, precisa ver a regra"]
+                  "respostas": ["Só A", "Só B", "As duas"]
                 },
                 "solution": {
                   "mechanic": "aula_exp_financas",
                   "cena": 22,
-                  "inicio": [0, 1, 0],
-                  "fim": 1,
-                  "ajuste": "A regra diz qual cartão fica de fora. Ouça de novo.",
-                  "tente": "A fatia da fábrica estava na mesma vitrine. Ela ganhou o escudo?",
-                  "explanation": "Estar na mesma vitrine não basta. A regra diz o que o escudo protege e até que valor."
+                  "inicio": [1],
+                  "fim": 2,
+                  "ajuste": "Veja qual caixa já abre hoje e amanhã.",
+                  "tente": "Confira cada caixa no dia 5.",
+                  "explanation": "A caixa A tem mais liquidez, porque abre logo. No dia cinco, as duas servem. Antes de guardar, pense no dia em que vai usar."
                 }
               }
             }
@@ -115,8 +118,8 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Empréstimo ou pedacinho?",
-      "objective": "Seguir a seta até quem recebeu o dinheiro e separar o empréstimo, que precisa ser devolvido, do pedacinho de uma empresa.",
+      "title": "De onde veio o aumento?",
+      "objective": "Mostrar que o dinheiro guardado aumenta com depósito ou com rendimento e que o cofrinho não cria fichas.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -129,8 +132,8 @@
     },
     {
       "key": "parte-2",
-      "title": "Uma proteção com regras",
-      "objective": "Reconhecer que uma proteção vale para algumas coisas e não para outras e que a regra precisa ser conferida.",
+      "title": "Dá para usar a tempo?",
+      "objective": "Escolher onde guardar pelo dia em que o dinheiro vai ser usado e conhecer a palavra liquidez.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,
@@ -144,7 +147,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Descubra quem devolve e consulte a regra de uma proteção.",
+      "objective": "Leia um extrato e verifique se o dinheiro estará disponível a tempo.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

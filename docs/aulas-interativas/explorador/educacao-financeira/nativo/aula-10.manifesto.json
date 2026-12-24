@@ -2,15 +2,15 @@
   "version": 5,
   "courseSlug": "educacao-financeira-explorador",
   "lessonSlug": "educacao-financeira-explorador-aula-10",
-  "title": "Poupança e empréstimo ao governo",
+  "title": "O que um lugar produz",
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Poupar e poupança\n\nDistinguir o hábito de poupar da caderneta de poupança e ler num calendário quando o rendimento chega.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a10-p01"
+      "plannedVideo": "Título: O PIB: o que foi feito\n\nSeparar o que foi produzido no período, coisas e serviços, do que já existia e reconhecer o PIB como o número que soma essa produção.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a10-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Emprestar para o governo\n\nSeguir a seta de um empréstimo até o governo e ver que os combinados podem ser curtos ou compridos.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a10-p02"
+      "plannedVideo": "Título: Três números do jornal\n\nLigar cada notícia ao número certo: IPCA para preços, Selic para juros e PIB para produção.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a10-p02"
     },
     {
       "key": "faca-voce",
@@ -26,90 +26,84 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "A família de Dedé guardou dinheiro na poupança no dia 5 e olhou o calendário até o aniversário. Avance uma coluna por vez.",
+              "rever": "Na Vila, Debinha e Dedé viram o que foi feito hoje e o que já existia ontem. Toque num cartão e depois no grupo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Avance o calendário até o aniversário.",
+                "prompt": "Separe o que entra no PIB de hoje.",
                 "hints": [
-                  "No dia 20, olhe a linha da ficha a mais.",
-                  "Poupar é o que você faz. Poupança é um lugar no banco."
+                  "Pergunte de cada cartão: isso foi feito hoje?",
+                  "Pense em duas casas da Vila. Elas ganharam a mesma quantia?"
                 ],
                 "config": {
                   "mechanic": "aula_exp_financas",
                   "cena": 19,
-                  "depois": "Guardar fichas em casa também é poupar?",
+                  "depois": "O PIB da Vila cresceu. Dá para saber quanto cada família ganhou?",
                   "leituras": [
-                    "A família guardou fichas na poupança no dia 5. A ficha a mais chega no próximo dia 5. Se tirar tudo no dia 20, o que a família leva? Só o que guardou ou O que guardou e a ficha a mais.",
-                    "Não, só no banco ou Sim, é guardar para depois."
+                    "O PIB soma o que foi feito num tempo, coisas e serviços. A Vila trabalhou hoje. Cartões. Pão quentinho, Bola usada, Conserto da bicicleta. Grupos. Entra no PIB de hoje, Já existia.",
+                    "Sim, todas ganharam igual ou Não, o PIB não mostra isso."
                   ],
-                  "figura": "calendar",
-                  "consulta": "A família guardou fichas na poupança no dia 5. A ficha a mais chega no próximo dia 5.",
+                  "figura": "village",
+                  "consulta": "O PIB soma o que foi feito num tempo, coisas e serviços. A Vila trabalhou hoje.",
                   "painel": {
-                    "tipo": "quadro",
-                    "colunas": ["Dia 5", "Dia 20", "Próximo dia 5"],
-                    "linhas": [
-                      ["Pode tirar?", "Sim", "Sim", "Sim"],
-                      ["Ficha a mais", "Ainda não", "Ainda não", "Chegou"]
-                    ],
-                    "pergunta": "Se tirar tudo no dia 20, o que a família leva?",
-                    "opcoes": ["Só o que guardou", "O que guardou e a ficha a mais"],
-                    "narracao": [
-                      "A família guardou fichas na poupança no dia 5. A ficha a mais chega no próximo dia 5. Dia 5. Pode tirar? Sim. Ficha a mais, Ainda não.",
-                      "Dia 20. Pode tirar? Sim. Ficha a mais, Ainda não.",
-                      "Próximo dia 5. Pode tirar? Sim. Ficha a mais, Chegou. Se tirar tudo no dia 20, o que a família leva? Só o que guardou ou O que guardou e a ficha a mais."
-                    ]
+                    "tipo": "pares",
+                    "itens": ["Pão quentinho", "Bola usada", "Conserto da bicicleta"],
+                    "destinos": ["Entra no PIB de hoje", "Já existia"]
                   },
-                  "respostas": ["Não, só no banco", "Sim, é guardar para depois"]
+                  "respostas": ["Sim, todas ganharam igual", "Não, o PIB não mostra isso"]
                 },
                 "solution": {
                   "mechanic": "aula_exp_financas",
                   "cena": 19,
-                  "inicio": [0],
+                  "inicio": [0, 1, 0],
                   "fim": 1,
-                  "ajuste": "Tirar pode. Veja se a ficha a mais já chegou no dia 20.",
-                  "tente": "Debinha guarda fichas no cofrinho dela. Isso é guardar para depois?",
-                  "explanation": "Poupar é guardar para depois, em casa ou no banco. Na poupança do banco, a ficha a mais só chega no aniversário."
+                  "ajuste": "Um dos cartões fala de algo que já estava pronto antes. Procure qual.",
+                  "tente": "O PIB conta o que foi feito. Ele mostra o dinheiro de cada casa?",
+                  "explanation": "O pão e o conserto foram feitos hoje, e a bola já existia. O PIB conta o que foi produzido, mas não conta quanto cada família ganhou."
                 }
               }
             },
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "A família de Debinha emprestou para o governo. Um combinado era curto e o outro, comprido. Toque num cartão e depois no grupo.",
+              "rever": "A cesta ficou com o IPCA, o maestro com a Selic e a padaria trabalhando com o PIB. Toque num cartão e depois no grupo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Leve cada plano para o combinado certo.",
+                "prompt": "Leve cada notícia para o número dela.",
                 "hints": [
-                  "Qual plano está mais perto de hoje?",
-                  "Siga a seta do vídeo: para onde vai o dinheiro?"
+                  "Preços, juros ou produção? Decida isso antes da sigla.",
+                  "O PIB fala de produção. A cesta fala de preços."
                 ],
                 "config": {
                   "mechanic": "aula_exp_financas",
                   "cena": 20,
-                  "depois": "Nos dois combinados, quem recebeu o dinheiro emprestado?",
+                  "depois": "O PIB cresceu. Isso quer dizer que a cesta ficou mais barata?",
                   "leituras": [
-                    "A família emprestou para o governo. O combinado curto volta em 1 ano. O comprido volta em 10 anos. Cartões. Viagem do ano que vem, Festa daqui a 10 anos. Grupos. Combinado comprido, Combinado curto.",
-                    "A escola ou A família ou O governo."
+                    "IPCA acompanha preços. Selic é a taxa de referência dos juros. PIB conta a produção. Cartões. Os juros subiram, A Vila produziu mais, A cesta ficou mais cara. Grupos. IPCA, Selic, PIB.",
+                    "Não, são contas diferentes ou Sim, sempre."
                   ],
-                  "figura": "treasury",
-                  "consulta": "A família emprestou para o governo. O combinado curto volta em 1 ano. O comprido volta em 10 anos.",
+                  "figura": "paper",
+                  "consulta": "IPCA acompanha preços. Selic é a taxa de referência dos juros. PIB conta a produção.",
                   "painel": {
                     "tipo": "pares",
-                    "itens": ["Viagem do ano que vem", "Festa daqui a 10 anos"],
-                    "destinos": ["Combinado comprido", "Combinado curto"]
+                    "itens": [
+                      "Os juros subiram",
+                      "A Vila produziu mais",
+                      "A cesta ficou mais cara"
+                    ],
+                    "destinos": ["IPCA", "Selic", "PIB"]
                   },
-                  "respostas": ["A escola", "A família", "O governo"]
+                  "respostas": ["Não, são contas diferentes", "Sim, sempre"]
                 },
                 "solution": {
                   "mechanic": "aula_exp_financas",
                   "cena": 20,
-                  "inicio": [1, 0],
-                  "fim": 2,
-                  "ajuste": "O dinheiro precisa voltar antes do plano acontecer. Olhe os anos.",
-                  "tente": "O dinheiro saiu da família. Siga a seta até o fim.",
-                  "explanation": "O governo recebeu o empréstimo nos dois combinados. O que muda é o tempo até o dinheiro voltar."
+                  "inicio": [1, 2, 0],
+                  "fim": 0,
+                  "ajuste": "Procure a palavra que decide: juros, produziu ou cesta.",
+                  "tente": "Um número conta produção. O outro conta preços. Um responde pelo outro?",
+                  "explanation": "Cada número responde a uma pergunta. O PIB fala do que foi produzido, e quem acompanha a cesta de preços é o IPCA."
                 }
               }
             }
@@ -121,8 +115,8 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Poupar e poupança",
-      "objective": "Distinguir o hábito de poupar da caderneta de poupança e ler num calendário quando o rendimento chega.",
+      "title": "O PIB: o que foi feito",
+      "objective": "Separar o que foi produzido no período, coisas e serviços, do que já existia e reconhecer o PIB como o número que soma essa produção.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -135,8 +129,8 @@
     },
     {
       "key": "parte-2",
-      "title": "Emprestar para o governo",
-      "objective": "Seguir a seta de um empréstimo até o governo e ver que os combinados podem ser curtos ou compridos.",
+      "title": "Três números do jornal",
+      "objective": "Ligar cada notícia ao número certo: IPCA para preços, Selic para juros e PIB para produção.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,
@@ -150,7 +144,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Compare a data de tirar com a do rendimento e siga um empréstimo até o governo.",
+      "objective": "Separe o que entra no PIB e ligue cada notícia ao número dela.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

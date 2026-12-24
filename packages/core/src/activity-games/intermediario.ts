@@ -18,7 +18,7 @@ export type FaiscaTrailStop = Readonly<{
   number: number
   title: string
   mechanic: FaiscaGameMechanic
-  island: 1 | 2 | 3 | 4 | 5
+  island: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8
   /** A parada do baú: o desafio que junta as ilhas (só na Educação financeira). */
   desafio?: true
   /** O que treina, quando difere do guia da mecânica. */

@@ -3,12 +3,12 @@
   "clips": [
     {
       "clipKey": "olitef-explorador-fundamentos-a09-p01",
-      "topic": "renda-fixa",
+      "topic": "ipca",
       "interventions": []
     },
     {
       "clipKey": "olitef-explorador-fundamentos-a09-p02",
-      "topic": "indexadores",
+      "topic": "selic",
       "interventions": []
     }
   ],

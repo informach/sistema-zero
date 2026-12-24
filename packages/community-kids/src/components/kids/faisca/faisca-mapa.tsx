@@ -684,11 +684,21 @@ export function FaiscaMapaBarra({
 }
 
 /** O seletor de nível (só quando a criança tem mais de um nível do mesmo perfil). */
-function NiveisDoMapa({ niveis }: { niveis: readonly FaiscaNivel[] }) {
+function NiveisDoMapa({
+  niveis,
+  expedicao = false,
+}: {
+  niveis: readonly FaiscaNivel[]
+  /** No mapa da expedição o título é comprido: os níveis só sobem para a linha dele em telas largas. */
+  expedicao?: boolean
+}) {
   return niveis.length > 1 ? (
     <nav
       aria-label="Nível"
-      className="order-last flex min-w-[14rem] flex-1 gap-1 rounded-[1.4rem] bg-white/55 p-1.5 sm:gap-1.5 md:order-none md:flex-none"
+      className={cn(
+        'order-last flex min-w-[14rem] flex-1 gap-1 rounded-[1.4rem] bg-white/55 p-1.5 sm:gap-1.5',
+        expedicao ? 'lg:order-none lg:flex-none' : 'md:order-none md:flex-none',
+      )}
     >
       {niveis.map((nivel) => (
         <Link
@@ -911,7 +921,7 @@ export function FaiscaBibliotecaMapaTela({
             voltar={voltar}
             rotulo={rotuloDaExpedicao(qual.level)}
             titulo={CURSO_DO_EXPLORADOR[qual.level] ?? tituloDaBiblioteca(qual)}
-            niveis={<NiveisDoMapa niveis={niveis} />}
+            niveis={<NiveisDoMapa niveis={niveis} expedicao />}
             estrelas={ganhas}
             total={paradas.length * 3}
             fala={fala}

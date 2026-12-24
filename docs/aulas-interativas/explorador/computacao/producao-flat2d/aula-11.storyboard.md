@@ -1,6 +1,6 @@
 # Aula 11 · Detetives da pesquisa
 
-Objetivo observável: Escolher termos de busca e comparar resultados e sugestões com uma fonte combinada. · BNCC: EF03CO07 · EF02CO05 · Faça você: Como no vídeo: juntar o bicho e o que se quer saber, agora com o coelho. A novidade é achar a página certa e conferir o palpite da máquina.
+Objetivo observável: Escolher termos de busca, pesquisar em dois navegadores e comparar sites e sugestões com uma fonte combinada. · BNCC: EF03CO07 · EF02CO05 · Faça você: Como no vídeo: juntar o bicho e o que se quer saber, agora com o coelho. A novidade é achar a página certa e conferir o palpite da máquina. No fim, a mesma pesquisa em dois navegadores e a comparação dos dois sites, lado a lado.
 
 Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-11.md). Voz da professora: [aulas-explorador.elevenlabs.txt](../vozes/aulas-explorador.elevenlabs.txt). Acervo e poses: [README](README.md).
 
@@ -28,7 +28,7 @@ Duração estimada: 59 s (pela fala) · Elenco: Helena, Dedé criança · Cenár
 
 ## Clipe computacao-explorador-a11-p02 · O palpite da máquina
 
-Duração estimada: 60 s (pela fala) · Elenco: Helena, Debinha criança, Zappy · Cenário: `cantinho-de-leitura`
+Duração estimada: 55 s (pela fala) · Elenco: Helena, Debinha criança, Zappy · Cenário: `cantinho-de-leitura`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -42,10 +42,31 @@ Duração estimada: 60 s (pela fala) · Elenco: Helena, Debinha criança, Zappy 
 | 8 | “o pinguim tem asas, mas não voa.” | detalhe | A página do livro: o pinguim nadando debaixo d'água. | Helena `apresentar` | índice | conferir |
 | 9 | “Joinha para baixo!” | médio da professora | O balão do palpite ganha um x, com o pinguim nadando ao lado. | Helena `joinha-baixo` | livro | conferir |
 | 10 | “O palpite e o livro disseram coisas diferentes,” | comparação | O palpite e a página do livro lado a lado; a página ganha um visto. | Helena `apresentar` | os dois | nomear a ideia |
-| 11 | “Agora é a sua vez!” | médio da professora | Helena volta ao primeiro plano; o livro fechado ao fundo. | Helena `apresentar` | livro | passar a vez |
 
 **Voz do Zappy:** “Mas a resposta veio com tanta certeza!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Termina em:** livro de animais fechado ao fundo e o tablet apagado; Helena passa a vez.
+**Termina em:** a página do livro com o visto e o palpite com o x, lado a lado; Helena sorri para a câmera.
 
 **Acervo usado:** `helena`, `debinha-crianca`, `zappy`; cenário `cantinho-de-leitura`; objetos `tablet`, `balao-de-palpite`, `pinguim-voando`, `palavras-figura`, `livro-de-animais`, `indice-com-figuras`, `pinguim-nadando`.
+
+## Clipe computacao-explorador-a11-p03 · Dois sites, lado a lado
+
+Duração estimada: 60 s (pela fala) · Elenco: Helena, Dedé criança · Cenário: `cantinho-de-leitura`
+
+| # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | “O livro ajudou a conferir um palpite.” | médio da professora | O livro de animais, pequeno, ao lado da Helena. | Helena `apresentar` | fundo | retomar a parte 2 |
+| 2 | “Eu abri dois,” | conjunto | Na tela do computador, duas janelas lado a lado, uma azul e outra verde, cada uma com a sua caixa de busca. | Helena `apontar-d` | cantinho | dois navegadores |
+| 3 | “o Dedé pesquisou nos dois” | detalhe | A figura da tartaruga e a do casco entram na busca da janela azul e, igual, na da verde. | Dedé `apontar-d` | moldura das janelas | a mesma pesquisa |
+| 4 | “faz parte do corpo dela.” | detalhe | Na janela azul, uma página com o desenho da tartaruga e o casco preso ao corpo. | Helena `apresentar` | janela verde | primeiro site |
+| 5 | “ela sai dele para tomar banho.” | detalhe | Na janela verde, uma tartaruga de touca na banheira, com o casco pendurado num cabide. | Helena `surpresa` | janela azul | segundo site |
+| 6 | “O que os dois sites dizem igual?” | comparação | As duas páginas lado a lado, sem destaque. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | comparar |
+| 7 | “Que o casco é duro!” | comparação | O casco ganha o mesmo contorno nas duas páginas. | Helena `apontar-d`; Dedé `comemorar` | resto das páginas | conferir |
+| 8 | “a gente olha quem escreveu:” | comparação | Embaixo de cada página entra uma figura: uma lupa e um caderno de campo na azul, um livro de contos com estrelas na verde. | Helena `apontar-d` | páginas | quem escreveu |
+| 9 | “Em qual você confia para aprender sobre bichos?” | comparação | As duas páginas, cada uma com a figura de quem escreveu, sem destaque. **Pausa de 3 s.** | Helena `escuta`, boca em repouso | tudo | escolher a fonte |
+| 10 | “No da bióloga!” | detalhe | A página azul ganha um visto; ao lado do computador, a tartaruga do aquário anda com o casco. | Helena `apresentar` | janela verde | conferir |
+| 11 | “Agora é a sua vez!” | médio da professora | Helena volta ao primeiro plano; as duas janelas vazias ao fundo. | Helena `apresentar` | computador | passar a vez |
+
+**Termina em:** as duas janelas com a busca vazia ao fundo; Helena passa a vez.
+
+**Acervo usado:** `helena`, `dede-crianca`; cenário `cantinho-de-leitura`; objetos `computador`, `dois-navegadores`, `site-da-biologa`, `site-da-historia`, `casco`, `tartaruga`.

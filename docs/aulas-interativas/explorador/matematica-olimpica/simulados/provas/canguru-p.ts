@@ -203,27 +203,26 @@ export const ADAPTADO_CANGURU_P: ProvaDoExplorador = {
       comoPensar: 'Começando com 1: 13 e 15. Com 3: 31 e 35. Com 5: 51 e 53. São 6 números.',
     },
     {
-      tema: 'A balança com pesos marcados',
-      aula: 9,
+      tema: 'Tirar abrindo a centena e a dezena',
+      aula: 21,
       pontos: 3,
-      enunciado:
-        'Um pacote e um peso de 2 quilos equilibram pesos de 5 e de 4 quilos. Quantos quilos pesa o pacote?',
+      enunciado: 'O álbum tem lugar para 203 figurinhas. Bia já colou 78. Quantas faltam?',
       figura: {
-        desenho: 'cp-balanca',
-        titulo: 'A balança em equilíbrio',
-        descricao:
-          'Uma balança equilibrada. De um lado, um pacote com ponto de interrogação e um peso de 2 quilos. Do outro, pesos de 5 e de 4 quilos.',
-        valores: { esquerda: ['?', 2], direita: [5, 4], unidade: 'kg' },
+        desenho: 'ano-conta',
+        titulo: 'A conta do álbum',
+        descricao: 'Uma conta armada: 203 menos 78. O resultado é um ponto de interrogação.',
+        valores: { a: 203, b: 78, sinal: '-' },
       },
-      alternativas: ['11', '9', '3', '5', '7'],
+      alternativas: ['135', '275', '225', '281', '125'],
       certa: 4,
       porques: {
-        0: 'Somou todos os pesos, até o de 2, que está do lado do pacote.',
-        1: '9 é o outro lado inteiro. O pacote divide o lado dele com o peso de 2.',
-        2: 'Tirou 2 só do peso de 5. O de 4 também está do outro lado.',
-        3: '5 é só um dos pesos do outro lado.',
+        0: 'Abriu a dezena e esqueceu que ficou uma a menos.',
+        1: 'Em cada casa, tirou o menor do maior. É o 78 que sai do 203.',
+        2: 'Abriu a centena e esqueceu que ficou uma a menos.',
+        3: 'Somou. Faltar é tirar o que já foi colado.',
       },
-      comoPensar: 'Do outro lado há 5 + 4 = 9 quilos. Tirando o peso de 2, o pacote pesa 7.',
+      comoPensar:
+        'De 78 até 80 são 2. De 80 até 200 são 120. De 200 até 203 são 3. 2 + 120 + 3 = 125.',
     },
     // 9–16 · 4 pontos
     {
@@ -451,28 +450,32 @@ export const ADAPTADO_CANGURU_P: ProvaDoExplorador = {
         'A estrela e o sol vão nas 4 molduras: 8 cartões. A lua vai em 3 molduras: mais 3. São 11.',
     },
     {
-      tema: 'Provar que é o menor',
-      aula: 18,
+      tema: 'Quem fala a verdade',
+      aula: 32,
       pontos: 5,
       enunciado:
-        'Um número de dois algarismos tem algarismos que somam 12. Qual é o menor número assim?',
+        'Uma destas crianças comeu o bolo. Ana: "Não fui eu." Beto: "Foi Caio." Caio: "Não fui eu." Só um dos três diz a verdade. Quem comeu?',
       figura: {
-        desenho: 'cp-cartas',
-        titulo: 'Dois algarismos escondidos',
+        desenho: 'ano-baloes',
+        titulo: 'O que cada criança diz',
         descricao:
-          'Duas cartas viradas, com ponto de interrogação. Legenda: os dois algarismos somam 12.',
-        valores: { cartas: ['?', '?'], legenda: 'os dois algarismos somam 12' },
+          'Três balões de fala. Ana diz: não fui eu. Beto diz: foi Caio. Caio diz: não fui eu. Duda e Eva não dizem nada.',
+        valores: {
+          nomes: ['Ana', 'Beto', 'Caio'],
+          falas: ['Não fui eu.', 'Foi Caio.', 'Não fui eu.'],
+          calados: ['Duda', 'Eva'],
+        },
       },
-      alternativas: ['93', '48', '39', '66', '29'],
+      alternativas: ['Beto', 'Caio', 'Ana', 'Duda', 'Eva'],
       certa: 2,
       porques: {
-        0: '93 é o maior número assim, não o menor.',
-        1: '4 + 8 = 12, mas existe um menor.',
-        3: '6 + 6 = 12, mas não é o menor.',
-        4: '2 + 9 = 11, não dá 12.',
+        0: 'Se fosse Beto, Ana e Caio diriam a verdade. Só um pode.',
+        1: 'Se fosse Caio, Ana e Beto diriam a verdade. Só um pode.',
+        3: 'Se fosse Duda, Ana e Caio diriam a verdade. Só um pode.',
+        4: 'Se fosse Eva, Ana e Caio diriam a verdade. Só um pode.',
       },
       comoPensar:
-        'Para o número ser pequeno, a dezena tem que ser a menor possível. A unidade vai no máximo até 9, e 9 + 3 = 12: a dezena é 3. O menor é 39.',
+        'Beto e Caio dizem o contrário um do outro: um deles é quem diz a verdade. Então Ana mentiu, e foi Ana.',
     },
     {
       tema: 'O triplo e a troca na balança',
@@ -554,56 +557,50 @@ export const ADAPTADO_CANGURU_P: ProvaDoExplorador = {
         'Três luas valem 12: cada lua vale 4. Tirando a lua dos 10, os dois sóis valem 6. Cada sol vale 3.',
     },
     {
-      tema: 'A figura que cresce',
-      aula: 12,
+      tema: 'Metros que viram quilômetros',
+      aula: 29,
       pontos: 5,
       enunciado:
-        'A escada cresce: a 1ª figura tem 1 quadradinho, a 2ª tem 3 e a 3ª tem 6. Quantos quadradinhos tem a 6ª figura?',
+        'Da casa à escola são 500 metros. Dedé vai e volta a pé todo dia. Quanto ele anda em 5 dias?',
       figura: {
-        desenho: 'cp-escada',
-        titulo: 'A escada que cresce',
+        desenho: 'ano-ida-volta',
+        titulo: 'O caminho da escola',
         descricao:
-          'Três escadas de quadradinhos: a 1ª com 1 degrau, a 2ª com 2 degraus e a 3ª com 3 degraus. Depois, reticências e a pergunta: 6ª figura?',
-        valores: { mostra: 3, pergunta: 6 },
+          'Uma casa e uma escola ligadas por uma rua de 500 metros, com uma seta de ida e uma de volta.',
+        valores: { metros: 500 },
       },
-      alternativas: ['12', '21', '15', '28', '20'],
+      alternativas: ['2 km e meio', '5 km', '10 km', '1 km', '50 km'],
       certa: 1,
       porques: {
-        0: 'Dobrou a 3ª figura. A escada não cresce assim: cada degrau novo é mais alto.',
-        2: 'Somou 3 a cada figura: 9, 12, 15. Mas cada degrau novo tem um quadradinho a mais.',
-        3: '28 é a 7ª figura. Passou um degrau.',
-        4: 'Faltou um quadradinho no último degrau: 15 + 6 = 21.',
+        0: 'Contou só a ida. Ele também volta.',
+        2: 'Contou 1 km em cada ida. Cada ida tem meio quilômetro.',
+        3: '1 km é o que ele anda em um dia.',
+        4: 'Errou na troca: 1000 metros fazem 1 km.',
       },
-      comoPensar:
-        'Cada figura ganha um degrau novo, mais alto que o último: 1, 1 + 2 = 3, 3 + 3 = 6, 6 + 4 = 10, 10 + 5 = 15, 15 + 6 = 21.',
+      comoPensar: 'Ida e volta: 500 + 500 = 1000 metros, que são 1 km. Em 5 dias, 5 km.',
     },
     {
-      tema: 'A vista de frente',
-      aula: 3,
+      tema: 'Juntar tudo e repartir',
+      aula: 23,
       pontos: 5,
       enunciado:
-        'Na vista de cima, cada número diz quantos cubos há na torre. Olhando a construção de frente, quantos quadrados você vê?',
+        'Três amigos compraram 5 pacotes com 6 figurinhas cada. Eles vão repartir tudo igualmente. Quantas figurinhas cada um recebe?',
       figura: {
-        desenho: 'vistas',
-        titulo: 'A vista de cima',
-        descricao:
-          'Seis torres vistas de cima, em duas fileiras. Na fileira de trás: 2, 1 e 3 cubos. Na da frente: 1, 3 e 1 cubo. A frente fica embaixo.',
-        valores: {
-          torres: [
-            [2, 1, 3],
-            [1, 3, 1],
-          ],
-        },
+        desenho: 'ano-pacotes',
+        titulo: 'Os pacotes e os amigos',
+        descricao: 'Cinco pacotes, cada um com o número 6, e três crianças embaixo.',
+        valores: { pacotes: 5, cada: 6, amigos: 3 },
       },
-      alternativas: ['11', '6', '8', '5', '3'],
+      alternativas: ['11', '30', '10', '15', '6'],
       certa: 2,
       porques: {
-        0: '11 são todos os cubos. De frente, uma torre esconde o que está atrás dela.',
-        1: '6 é o que se vê de cima: 6 torres.',
-        3: 'Contou só a fileira da frente. A torre de trás mais alta aparece por cima.',
-        4: '3 é a torre mais alta. Cada coluna aparece de frente.',
+        0: 'Somou 5 e 6. São 5 pacotes de 6.',
+        1: '30 é o total. Falta repartir entre os três.',
+        3: 'Repartiu entre 2. São 3 amigos.',
+        4: '6 é o que vem em um pacote.',
       },
-      comoPensar: 'De frente, cada coluna mostra a sua torre mais alta: 2, 3 e 3. São 8 quadrados.',
+      comoPensar:
+        '5 pacotes de 6 são 30 figurinhas. Repartidas entre 3 amigos, são 10 para cada um: 10 + 10 + 10 = 30.',
     },
     {
       tema: 'Dois passos: tirar a diferença e repartir',

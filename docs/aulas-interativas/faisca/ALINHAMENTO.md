@@ -56,7 +56,7 @@ A BNCC não tem Educação financeira como matéria. Ela é um tema contemporân
 
 **Quem pode fazer a prova.** A OLITEF de 2026 vai do 6º ano ao Ensino Médio, e a de 2027 passa a receber do 3º ao 5º ano. A Faísca ainda não participa: é **preparação de base** para os três temas da olimpíada (educação financeira básica, renda fixa e renda variável), sem nomear produto, sem taxa e sem promessa de ganho.
 
-**Limite por causa do Guia.** Empréstimo ao governo e parte de um negócio aparecem só como história de combinar, devolver e "talvez". Nomes técnicos ficam para as faixas seguintes.
+**Limite por causa do Guia.** Empréstimo ao governo e parte de um negócio aparecem só como história de combinar, devolver e "talvez". Nomes técnicos ficam para as faixas seguintes, porque o 1º ano ainda não faz essa prova. A partir do Explorador, a prova e a BNCC do ano mandam no conteúdo ([alinhamento do Explorador](../explorador/ALINHAMENTO.md)).
 
 ## Criação de Jogos · BNCC Computação e Matemática
 

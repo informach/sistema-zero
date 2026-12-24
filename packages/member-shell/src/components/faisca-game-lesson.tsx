@@ -68,6 +68,7 @@ function estadoDo(
         config.mechanic === 'aula_ct_computacao' ||
         config.mechanic === 'aula_financas' ||
         config.mechanic === 'aula_exp_financas' ||
+        config.mechanic === 'aula_exp_ano' ||
         config.mechanic === 'aula_ct_financas'
       )
         return parseFaiscaGameState(config, state)
@@ -319,6 +320,7 @@ export function FaiscaGameMomentos({
             momento.interaction.config.mechanic === 'aula_ct_computacao' ||
             momento.interaction.config.mechanic === 'aula_financas' ||
             momento.interaction.config.mechanic === 'aula_exp_financas' ||
+            momento.interaction.config.mechanic === 'aula_exp_ano' ||
             momento.interaction.config.mechanic === 'aula_ct_financas'
           ) {
             reiniciar((n) => n + 1)

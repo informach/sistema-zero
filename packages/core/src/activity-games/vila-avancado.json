@@ -16,14 +16,17 @@
         "notes": [[2, 2, 2], [5]]
       },
       {
-        "mode": "notes",
-        "p": [2, 1],
-        "ask": "Some as notas de cada carteira.",
-        "q": "Como ficou o valor depois da troca?",
-        "opts": ["Ficou igual", "Aumentou", "Diminuiu"],
-        "hint": "O valor de duas notas de 2 chega a 5?",
+        "mode": "file",
+        "p": [],
+        "ask": "Abra as duas pistas e compare.",
+        "q": "Quem tem mais dinheiro?",
+        "opts": ["Lia", "Léo", "Os dois têm igual"],
+        "hint": "Junte as moedas de duas em duas. 25 com 25 são 50 centavos.",
         "proof": [],
-        "notes": [[2, 2], [5]]
+        "cards": [
+          ["wallet", "Moedas de Lia", "São quatro de 25 centavos."],
+          ["coin", "Moeda de Léo", "Vale 1 real."]
+        ]
       },
       {
         "mode": "notes",
@@ -38,13 +41,14 @@
     ],
     "story": [
       "Lia trocou três notas por uma.",
-      "Agora Lia entrega só duas notas.",
+      "Lia tem quatro moedas. Léo tem uma.",
       "Lia recebeu uma nota de 10."
     ],
     "title": "Quanto vale a carteira?",
     "dictionary": [
       ["wallet", "Nota", "O número mostra quanto ela vale."],
-      ["coin", "Total", "Some o valor das notas."]
+      ["coin", "Total", "Some o valor das notas."],
+      ["coin", "Centavo", "São necessários 100 para formar 1 real."]
     ],
     "fact": "Olhe o valor escrito em cada nota. O número mostra quanto ela vale. Some o valor das notas.",
     "intro": "Lia trocou três notas por uma.",
@@ -207,7 +211,8 @@
     "title": "O dinheiro já reservado",
     "dictionary": [
       ["wallet", "Saldo", "O total que você tem."],
-      ["pig", "Compromisso", "Parte que já tem destino."]
+      ["pig", "Compromisso", "Parte que já tem destino."],
+      ["book", "Orçamento", "A lista do que entra e do que sai."]
     ],
     "fact": "Tire do saldo o que já tem destino. Compare o que sobra com o preço. O total que você tem. Parte que já tem destino.",
     "intro": "Há 9 moedas. Quatro já têm destino.",
@@ -328,13 +333,17 @@
         "proof": []
       },
       {
-        "mode": "halves",
-        "p": [12, 24],
-        "ask": "Divida cada coleção em dois grupos iguais.",
-        "q": "Quanto vale metade de 24?",
-        "opts": ["12", "24", "6"],
-        "hint": "Aperte os dois potes. Veja um grupo da coleção de 24.",
-        "proof": []
+        "mode": "file",
+        "p": [],
+        "ask": "Abra as duas pistas e compare.",
+        "q": "Quantas fichas Lia tirou?",
+        "opts": ["3", "6", "4"],
+        "hint": "25% é uma de quatro partes iguais. Também é metade da metade.",
+        "proof": [],
+        "cards": [
+          ["jar", "Parte de Lia", "25% de 12 fichas."],
+          ["jar", "Parte de Léo", "50% de 12 fichas."]
+        ]
       },
       {
         "mode": "halves",
@@ -348,13 +357,16 @@
     ],
     "story": [
       "Lia divide 8 fichas. Léo divide 16.",
-      "Agora os potes têm 12 e 24 fichas.",
+      "Os dois tiraram uma parte de um pote de 12 fichas.",
       "Léo devolveu 12 das suas 24 fichas."
     ],
     "title": "Metades de dois potes",
     "dictionary": [
       ["jar", "Metade", "Uma de duas partes iguais."],
-      ["coin", "50%", "Metade do total."]
+      ["coin", "50%", "Metade do total."],
+      ["jar", "100%", "O total inteiro."],
+      ["coin", "25%", "Uma de quatro partes iguais."],
+      ["coin", "10%", "Uma de dez partes iguais."]
     ],
     "fact": "Compare um grupo de cada coleção. Cada metade depende do total. Uma de duas partes iguais. Metade do total.",
     "intro": "Lia divide 8 fichas. Léo divide 16.",
@@ -452,9 +464,10 @@
     "title": "Saltos do mesmo tamanho",
     "dictionary": [
       ["wallet", "Início", "O que já havia no cofre."],
-      ["coin", "Acréscimo", "O que entrou a mais."]
+      ["coin", "Acréscimo", "O que entrou a mais."],
+      ["graph", "Juro simples", "O cálculo usa sempre o valor do começo."]
     ],
-    "fact": "Compare o que entrou em cada passo com o total do grupo. O que já havia no cofre. O que entrou a mais.",
+    "fact": "Isto é juro simples: o cálculo usa sempre o valor do começo, e cada salto tem o mesmo tamanho.",
     "intro": "Comece com 3. Veja quanto entra a cada vez.",
     "whyHint": "Mostre o que entrou no primeiro salto e no segundo.",
     "coach": "Mudar o início também muda o tamanho do salto?"
@@ -501,9 +514,10 @@
     "title": "Dobrar ou somar?",
     "dictionary": [
       ["coin", "Soma fixa", "Entra sempre o mesmo grupo."],
-      ["plant", "Dobro", "Entra um grupo igual ao saldo."]
+      ["plant", "Dobro", "Entra um grupo igual ao saldo."],
+      ["plant", "Juros compostos", "O cálculo usa o saldo que já cresceu."]
     ],
-    "fact": "Na verde, o grupo inteiro vira o tamanho do próximo salto. Entra sempre o mesmo grupo. Entra um grupo igual ao saldo.",
+    "fact": "A trilha azul cresce como nos juros simples. A verde, como nos juros compostos: o grupo inteiro entra na conta do próximo salto.",
     "intro": "A trilha verde dobra a cada passo.",
     "whyHint": "Compare cada grupo verde com o grupo verde anterior.",
     "coach": "O segundo salto vale tanto quanto o primeiro?"
@@ -893,7 +907,9 @@
     "dictionary": [
       ["calendar", "Vencimento", "Data final combinada."],
       ["tag", "Venda antes", "Usa o preço do dia."],
-      ["paper", "Prefixado", "A taxa é combinada no início para quem fica até o vencimento."]
+      ["paper", "Prefixado", "A taxa é combinada no início para quem fica até o vencimento."],
+      ["dial", "Pós-fixado", "Segue um número que pode mudar, como o CDI."],
+      ["basket", "Híbrido", "Junta uma taxa fixa e um número, como o IPCA."]
     ],
     "intro": "Léo pode esperar até o fim ou vender hoje.",
     "whyHint": "Veja qual valor alguém oferece agora e qual era o da data final.",
@@ -1023,7 +1039,8 @@
       ["dial", "Meta da Selic", "Ajuda a definir a regra."],
       ["pig", "Poupança", "Tem regra de rendimento."],
       ["graph", "Até 8,5% ao ano", "A parte adicional acompanha a meta da Selic."],
-      ["graph", "TR", "É a Taxa Referencial. Também entra no cálculo da poupança."]
+      ["graph", "TR", "É a Taxa Referencial. Também entra no cálculo da poupança."],
+      ["calendar", "Aniversário", "O dia do mês em que o rendimento da poupança entra."]
     ],
     "intro": "Lia quer descobrir como a poupança rende.",
     "whyHint": "Localize 8 e 9 na régua. De que lado da marca de 8,5 fica cada um?",
@@ -1078,15 +1095,16 @@
       "Léo quer retirar à noite."
     ],
     "title": "Cada título, seu relógio",
-    "terms": ["Tesouro", "Resgate"],
+    "terms": ["Tesouro Nacional", "Resgate"],
     "labels": ["Recebe o empréstimo", "Hora de retirar o valor"],
     "art": ["treasury", "clock"],
-    "fact": "Tesouro. Recebe o empréstimo. Resgate. Hora de retirar o valor.",
+    "fact": "Tesouro Nacional. Recebe o empréstimo. Resgate. Hora de retirar o valor. O Tesouro Direto é o programa para comprar esses títulos pela internet.",
     "dictionary": [
-      ["treasury", "Tesouro", "Recebe o empréstimo."],
+      ["treasury", "Tesouro Nacional", "Recebe o empréstimo."],
       ["clock", "Resgate", "Hora de retirar o valor."],
       ["paper", "Tesouro Reserva", "Um título com suas próprias condições de resgate."],
-      ["graph", "Tesouro Selic", "Segue a Selic e tem regras próprias de resgate."]
+      ["graph", "Tesouro Selic", "Segue a Selic e tem regras próprias de resgate."],
+      ["phone", "Tesouro Direto", "Programa para comprar títulos públicos pela internet."]
     ],
     "intro": "Léo vai emprestar ao governo. Quando pode retirar?",
     "whyHint": "Aponte em qual cartão é possível retirar agora.",
@@ -1270,9 +1288,10 @@
     "dictionary": [
       ["share", "Ação", "Uma parte da empresa."],
       ["coin", "Dividendos", "Lucro que pode ser distribuído."],
-      ["people", "Sócio", "É dono de uma parte do negócio e pode ganhar ou perder."]
+      ["people", "Sócio", "É dono de uma parte do negócio e pode ganhar ou perder."],
+      ["graph", "Renda variável", "Ninguém sabe antes quanto vai render."]
     ],
-    "fact": "Compare cada preço com o valor do começo. Uma parte da empresa. Lucro que pode ser distribuído.",
+    "fact": "A ação é renda variável: compare cada preço com o valor do começo. O dono tem uma parte da empresa e pode receber lucros, os dividendos.",
     "intro": "O cartão começou valendo 5.",
     "whyHint": "Confira se os dois caminhos terminam acima do preço de compra.",
     "coach": "O que muda se o preço final for igual ao da compra?"
@@ -1281,7 +1300,7 @@
     "id": 24,
     "source": "Bolsa, índices e diferentes fundos",
     "skill": "Distinguir ambiente e indicador e reconhecer os exemplos com apoio de imagens.",
-    "icon": "house",
+    "icon": "graph",
     "rounds": [
       {
         "mode": "match",
@@ -1289,57 +1308,49 @@
         "ask": "Escolha uma placa e encaixe no desenho.",
         "q": "",
         "opts": [],
-        "hint": "Fundo ligado a imóveis. Fundo ligado ao agronegócio.",
+        "hint": "A bolsa de valores do Brasil. O placar de um grupo de ações.",
         "proof": []
       },
       {
         "mode": "file",
         "p": [],
         "ask": "Abra as duas pistas e compare.",
-        "q": "Qual combina com o Fiagro?",
-        "opts": ["Cesta A", "As duas", "Cesta B"],
-        "hint": "Procure o agronegócio.",
+        "q": "O Ibovespa pode subir com uma ação em queda?",
+        "opts": ["Nunca", "Pode", "Só se a loja fechar"],
+        "hint": "O placar junta muitas ações. A loja é só uma delas.",
         "proof": [],
-        "cards": [
-          ["house", "Cesta A", "Tem negócios de prédios."],
-          ["plant", "Cesta B", "Tem negócios do campo."]
-        ]
+        "cards": [["graph", "Ibovespa", "Subiu hoje."], ["share", "Ação da loja", "Caiu hoje."]]
       },
       {
         "mode": "proof",
         "p": [],
         "ask": "Investigue o novo caso com a lupa.",
-        "q": "Qual combina com o FII?",
-        "opts": ["Nenhuma", "Cesta A", "Cesta B"],
-        "hint": "Procure os imóveis urbanos.",
-        "proof": ["A cesta veio primeiro", "A cesta reúne imóveis"],
-        "cards": [
-          ["plant", "Cesta A", "Agora reúne negócios agrícolas."],
-          ["house", "Cesta B", "Agora reúne imóveis urbanos."]
-        ]
+        "q": "O que o Ibovespa mostra?",
+        "opts": ["Só a padaria", "Todas as ações iguais", "Um grupo de ações"],
+        "hint": "Compare os dois cartões. Eles mudaram do mesmo jeito?",
+        "proof": ["A padaria foi por outro caminho", "O placar copia a padaria"],
+        "cards": [["graph", "Ibovespa", "Caiu um pouco."], ["share", "Ação da padaria", "Subiu."]]
       }
     ],
     "story": [
-      "Um fundo tem prédios e o outro tem plantações.",
-      "Duas cestas de investimentos chegaram.",
-      "A cesta do campo mudou de lugar."
+      "Na bolsa há um lugar para negociar e um placar.",
+      "O placar subiu. E a ação da loja?",
+      "Hoje o placar caiu um pouco. Veja a padaria."
     ],
-    "title": "Prédio ou plantação?",
-    "terms": ["FII", "Fiagro"],
-    "labels": ["Fundo ligado a imóveis", "Fundo ligado ao agronegócio"],
-    "art": ["house", "plant"],
-    "fact": "FII. Fundo ligado a imóveis. Fiagro. Fundo ligado ao agronegócio.",
+    "title": "O placar da bolsa",
+    "terms": ["B3", "Ibovespa"],
+    "labels": ["A bolsa de valores do Brasil", "O placar de um grupo de ações"],
+    "art": ["shop", "graph"],
+    "fact": "A B3 é a bolsa de valores do Brasil. O Ibovespa mostra como foi um grupo de ações. Uma ação do grupo pode seguir outro caminho.",
     "dictionary": [
-      ["house", "FII", "Fundo ligado a imóveis."],
-      ["plant", "Fiagro", "Fundo ligado ao agronegócio."]
+      ["shop", "B3", "A bolsa de valores do Brasil."],
+      ["graph", "Ibovespa", "O placar de um grupo de ações."],
+      ["share", "Ação", "Um pedacinho de uma empresa."]
     ],
-    "intro": "Um fundo tem prédios e o outro tem plantações.",
-    "whyHint": "Compare o que há dentro de cada fundo. Ignore a posição das cestas.",
-    "coach": "Como você reconheceria o fundo se as cestas trocassem de lugar?",
-    "compare": [
-      ["Cesta A", "Prédios.", "Agronegócio."],
-      ["Cesta B", "Agronegócio.", "Imóveis urbanos."]
-    ]
+    "intro": "Na bolsa há um lugar para negociar e um placar.",
+    "whyHint": "Compare a mudança do placar com a mudança da padaria.",
+    "coach": "Se o placar subir, dá para saber o que houve com uma ação sozinha?",
+    "compare": [["Ibovespa", "Subiu.", "Caiu um pouco."], ["Uma ação", "Caiu.", "Subiu."]]
   },
   {
     "id": 25,

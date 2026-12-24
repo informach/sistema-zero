@@ -63,6 +63,7 @@ AULAS = {
     F('n', 'Um passo é ir de um quadradinho para o vizinho. Para a direita: um, dois, três. Para cima: quatro, cinco.', 'superior', 'O pino anda quadradinho por quadradinho; cada passo ganha uma seta com o numeral.', '', 'quadradinhos já andados', 'contar junto', 'trajeto', 'pino'),
     F('p', 'Cinco passos, e o quadradinho de onde ele saiu não conta.', 'superior', 'O quadradinho de partida fica cinza; o 5 aparece grande sobre o baú.', '', 'tudo', 'mostrar o resultado', 'troca-estado', 'partida'),
     F('e', 'Num caminho na malha, conte um passo por quadradinho e junte os passos de cada direção.', 'conjunto', 'Volta ao quintal; Dedé abre o baú.', 'h:apresentar/satisfeita d:comemorar', 'baú', 'nomear a ideia', 'nenhum', 'cena', transicao='corte'),
+    F('e', 'Um desenho visto de cima também mostra uma casa: é a planta. A planta mostra a porta, a janela e os móveis.', 'superior', 'O mapa do quintal desliza para o lado e aparece a planta de um quarto; a porta, a janela, a cama e a mesa acendem quando são faladas.', '', 'mapa do quintal, pequeno ao lado', 'apresentar a planta', 'aparecer', 'planta-do-quarto', transicao='corte'),
     F('u', 'Faça o caminho com o dedo no ar: três para a direita e dois para cima.', 'superior', 'O caminho tracejado acende de novo, devagar.', 'h:escuta/atencao', 'tudo', 'passar a vez', 'trajeto', 'caminho', pausa=3, junto='apontar-d', transicao='corte'),
     X('u', 'Agora clique em Próxima parte.'),
    ]),

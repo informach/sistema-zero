@@ -275,12 +275,15 @@ export function rotuloDaExpedicao(level: FaiscaTrail['level']): string {
 }
 
 /** O nome curto de cada acampamento do Explorador, nos rótulos do mapa (canvas). */
-export const ACAMPAMENTO_CURTO: Readonly<Record<1 | 2 | 3 | 4 | 5, string>> = {
+export const ACAMPAMENTO_CURTO: Readonly<Record<Acampamento, string>> = {
   1: 'Acampamento 1 · Contar e comparar',
   2: 'Acampamento 2 · Medir e organizar',
   3: 'Acampamento 3 · Igualdades e caminhos',
   4: 'Acampamento 4 · Garantir e operar',
-  5: 'Acampamento 5 · Tempo e extremos',
+  5: 'Acampamento 5 · Tempo e números grandes',
+  6: 'Acampamento 6 · Contas e partes',
+  7: 'Acampamento 7 · Formas e horas',
+  8: 'Acampamento 8 · Medidas e pistas',
 }
 
 /** A matéria de cada trilha: o título da barra do mapa. */
@@ -420,7 +423,7 @@ export function iconeDaParada({ perfil, level }: QualMapa, numero: number): stri
  * o médio (tablet em pé) tem uma fileira por acampamento (4 paradas) e o alto (celular), 2 paradas
  * por fileira. As posições saem da trilha (o acampamento de cada parada), não de números fixos.
  */
-export type Acampamento = 1 | 2 | 3 | 4 | 5
+export type Acampamento = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8
 export type ZonaDoAcampamento = Readonly<{
   x: number
   y: number
@@ -533,7 +536,7 @@ function serpentina(acampamentos: readonly Acampamento[], regra: Regra): Desenho
     }
   }
   // Um acampamento em fileiras com as mesmas colunas (o médio e o alto) vira um bloco só.
-  const blocos = ([1, 2, 3, 4, 5] as const).flatMap((acampamento) => {
+  const blocos = ([1, 2, 3, 4, 5, 6, 7, 8] as const).flatMap((acampamento) => {
     const dele = zonas.filter((zona) => zona.acampamento === acampamento)
     const primeira = dele[0]
     if (!primeira) return []
@@ -638,17 +641,17 @@ const ALTO_EM_FILEIRAS_DA_EXPEDICAO: Regra = {
   largura: 360,
   xs: [50, 137, 223, 310],
   topo: 100,
-  passo: 132,
+  passo: 148,
   salto: 0,
   parada: 56,
   nome: 86,
   letra: 12,
   rotulo: 12,
   dede: 60,
-  zona: { lado: 44, cima: 70, baixo: 56 },
+  zona: { lado: 44, cima: 70, baixo: 72 },
   onda: 16,
   volta: 56,
-  rodape: 70,
+  rodape: 86,
   zappy: false,
 }
 

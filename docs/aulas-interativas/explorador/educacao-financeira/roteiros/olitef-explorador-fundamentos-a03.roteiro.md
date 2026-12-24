@@ -1,39 +1,39 @@
-# Comparar e planejar
+# Escolher e anotar
 
 Fonte de produção. Depois dos dois vídeos, a criança participa da seção Faça você.
 
-## Parte 1. O preço com tudo junto
+## Parte 1. O que importa nesta escolha?
 
-**Objetivo:** Comparar duas lojas pelo total, juntando a entrega ao preço, antes de escolher.
+**Objetivo:** Escolher entre o que protege agora e o que pode esperar, perceber a força de um anúncio e ver que a situação muda a escolha.
 
 **Clipe:** `olitef-explorador-fundamentos-a03-p01`
 
-**Na tela:** No "Debinha vai fazer um piquenique", Debinha com uma cesta de piquenique e um balão com a caixa de suco. Helena entra pela esquerda. No "Ela achou a mesma caixa em duas lojas da Vila", duas vitrines lado a lado, a mesma caixa nas duas, as letras A e B nos toldos. No "Na loja A custa dez reais", etiqueta 10 embaixo da caixa da loja A; na fala da loja B, etiqueta 14. No "Qual parece mais barata?", as duas etiquetas paradas. Pausa de 3 s. No "Dez é menos que catorze, eu levo a da loja A!", o Zappy pousa no toldo da loja A, longe das etiquetas, e fala; as etiquetas 10 e 14 continuam paradas. No "tem mais um número embaixo do preço", aproximar a etiqueta da loja A: embaixo, um caminhãozinho de entrega com 6. No "a loja B entrega sem cobrar nada", o caminhãozinho da loja B com 0. No "Vamos juntar na loja A", quadro com preço, entrega e total, uma coluna por vez. Na contagem a partir do dez, o número falado aparece grande e uma ficha acende a cada um, até dezesseis. No "qual loja custa menos?", totais 16 e 14 lado a lado, na mesma escala. Pausa de 3 s. No "A loja B!", contorno no total da loja B. No "Antes de escolher, olhe sempre o preço com tudo junto", volta às duas vitrines com as etiquetas e os caminhõezinhos, com o total de cada uma.
+**Na tela:** No "Está chovendo na Vila", rua com chuva; Debinha com um capuz improvisado diante da vitrine. Helena entra pela esquerda, de guarda-chuva. No "uma capa de chuva do tamanho dela e uma bola nova", na vitrine, a capa e a bola lado a lado, do mesmo tamanho. No "uma placa piscando", a placa de desconto pisca uma única vez sobre a bola. No "Eu quero a bola nova!", Debinha fala, de olho na bola; a capa e a bola continuam lado a lado na vitrine. No "O que ajuda agora?", capa e bola paradas na vitrine, com o mesmo destaque. Pausa de 3 s. No "A capa!", a capa ganha um contorno na vitrine. No "Querer a bola é natural", Helena em plano médio, sorrindo. No "Mas Debinha já tem uma bola em casa", um pequeno retrato da bola no quarto de Debinha abre no canto. No "é a capa que impede a roupa de molhar", Debinha veste a capa e as gotas escorrem por ela. No "No outro dia, o sol apareceu", fusão para a mesma rua com sol: a turma, figurantes, de mochila; a capa pendurada num gancho. No "A capa ainda vem primeiro?", a rua com sol e a capa pendurada, sem destaque. Pausa de 3 s. No "Agora não!", a capa fica no gancho; Debinha sai com a turma.
 
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] Debinha vai fazer um piquenique e quer uma caixa de suco. Ela achou a mesma caixa em duas lojas da Vila. Na loja A custa dez reais, e na loja B custa catorze. Qual parece mais barata?
+[upbeat, welcoming voice] Está chovendo na Vila, e Debinha precisa ir a pé até a casa da avó. Na vitrine tem uma capa de chuva do tamanho dela e uma bola nova, com uma placa piscando: desconto na bola! Eu quero a bola nova! Só que as fichas de Debinha dão para uma coisa só. O que ajuda agora?
 
-[thoughtful] Dez é menos que catorze, eu levo a da loja A! Espera aí, Zappy, tem mais um número embaixo do preço. A loja A cobra mais seis reais para entregar a caixa em casa, e a loja B entrega sem cobrar nada. A entrega também sai do bolso, então ela entra na conta.
+[engaging, energetic, conversational voice] A capa! Querer a bola é natural, e a placa piscando chama mesmo a atenção. Mas Debinha já tem uma bola em casa, e é a capa que impede a roupa de molhar no caminho. Por isso, hoje a capa vem primeiro, e a bola pode esperar.
 
-[confident, clear, unhurried voice] Vamos juntar na loja A: dez e mais seis. Conte comigo a partir do dez: onze, doze, treze, catorze, quinze, dezesseis. A loja B continua em catorze. Agora, com tudo junto, qual loja custa menos? A loja B! Antes de escolher, olhe sempre o preço com tudo junto.
+[curious] No outro dia, o sol apareceu, e Debinha vai passear com a turma. A capa ainda vem primeiro? Agora não! Sem chuva, a capa é que pode esperar. O que vem primeiro muda quando a situação muda.
 ```
 
-## Parte 2. Quanto falta e em quanto tempo?
+## Parte 2. O que entrou e o que saiu
 
-**Objetivo:** Ver quanto falta para uma meta e fazer um plano de guardar um pouco por semana.
+**Objetivo:** Fazer um orçamento simples: anotar o que entrou e o que saiu, juntar as saídas e reconhecer o que ficou como saldo.
 
 **Clipe:** `olitef-explorador-fundamentos-a03-p02`
 
-**Na tela:** No "Dedé quer um livro de dinossauros", Dedé diante da estante; o livro com seis contornos de ficha ao lado. Helena entra pela esquerda. No "Olha o cofrinho com seis lugares", cofrinho transparente visto de frente, seis lugares em fila, dois com ficha. No "Mostre nos dedos.", os lugares vazios pulsam devagar, todos juntos. Pausa de 4 s. No "Faltam quatro, os quatro lugares vazios", os quatro lugares vazios acendem, um por vez. No "Toda semana eu vou guardar mais duas fichas!", Dedé fala, com duas fichas na mão; uma faixa de calendário com hoje, primeira semana e segunda semana aparece embaixo do cofrinho. No "O dinheiro que a gente coloca para juntar se chama depósito", Helena ao lado do cofrinho. No "Na primeira semana, mais dois lugares se enchem", duas fichas entram juntas pela fenda e ocupam o terceiro e o quarto lugares; a primeira semana ganha um traço. No "Com o plano, dá para descobrir o dia do livro", a faixa do calendário inteira, com o livro numa nuvem de pensamento sobre Dedé. No "Agora é a sua vez!", o cofrinho volta a ter dois lugares cheios, e o calendário volta para hoje, com a seta de avançar.
+**Na tela:** No "Dedé ganhou oito fichas da avó para o passeio", Dedé à mesa com a carteira e oito fichas numa fileira. Helena entra pela esquerda. No "anotar tudo numa folha com duas colunas", vista de cima da folha: uma seta entrando no alto de uma coluna e uma seta saindo no alto da outra, sem palavras. No "o lanche custou três fichas", três fichas passam da carteira para a coluna do que saiu, uma por vez; o lanche aparece desenhado ao lado. No "depois o suco custou mais duas", mais duas fichas passam para a mesma coluna, separadas das três por um pequeno espaço; o copo de suco aparece ao lado. No "Ih, as fichas sumiram!", o Zappy pousa na beirada da folha, longe das colunas, e olha a carteira; as cinco fichas continuam à vista na coluna do que saiu. No "Quantas fichas saíram ao todo?", as três e as duas na coluna do que saiu, separadas por um pequeno espaço. Pausa de 4 s. No "Três do lanche e duas do suco: cinco!", as três acendem, depois as duas, e as cinco ficam juntas. No "têm um nome: saldo", contorno nas fichas que ficaram na carteira, sem número. No "Na volta, Dedé viu um caderno na vitrine", o caderno aparece na vitrine, sem preço à vista; Dedé olha a carteira. No "Agora é a sua vez!", as oito fichas voltam à carteira; o lanche e o suco esperam na coluna do que saiu.
 
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] Quem sabe o preço com tudo junto consegue fazer um plano. Dedé quer um livro de dinossauros que custa seis fichas, e ele já guardou duas no cofrinho. Olha o cofrinho com seis lugares: dois estão cheios. Quantas fichas ainda faltam? Mostre nos dedos.
+[upbeat, welcoming voice] Para escolher o que vem primeiro, ajuda saber quanto dinheiro a gente tem. Dedé ganhou oito fichas da avó para o passeio e resolveu anotar tudo numa folha com duas colunas: de um lado o que entrou, do outro o que saiu. Uma folha assim tem nome: orçamento.
 
-[engaging, energetic, conversational voice] Faltam quatro, os quatro lugares vazios. Então Dedé fez um plano. Toda semana eu vou guardar mais duas fichas! O dinheiro que a gente coloca para juntar se chama depósito. Na primeira semana, mais dois lugares se enchem.
+[engaging, energetic, conversational voice] No passeio, o lanche custou três fichas, e depois o suco custou mais duas. Ih, as fichas sumiram! Calma, Zappy: as fichas não somem, elas mudam de coluna, uma de cada vez. Quantas fichas saíram ao todo? Três do lanche e duas do suco: cinco!
 
-[upbeat, encouraging voice] Com o plano, dá para descobrir o dia do livro antes de ele chegar: é só olhar o calendário, uma semana de cada vez. Agora é a sua vez! Avance as semanas e descubra quando o cofrinho fica cheio.
+[upbeat, encouraging voice] E as fichas que ficaram na carteira têm um nome: saldo. Na volta, Dedé viu um caderno na vitrine. Antes de comprar, ele olha o saldo. Agora é a sua vez! Passe o lanche e o suco para os gastos e veja o que sobrou.
 ```

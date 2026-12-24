@@ -1,0 +1,178 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-explorador",
+  "lessonSlug": "matematica-olimpica-explorador-32-pistas-pares-e-verdade",
+  "title": "Pistas, pares e verdade",
+  "blocks": [
+    {
+      "key": "video-32-ideia",
+      "plannedVideo": "Título: A pista que vem primeiro\n\nFala integral e direção visual no roteiro 32-pistas-pares-e-verdade.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-32-ideia-1",
+      "plannedVideo": "Título: Par ou ímpar\n\nFala integral e direção visual no roteiro 32-pistas-pares-e-verdade.roteiro.md, Parte 2."
+    },
+    {
+      "key": "video-32-aplicar",
+      "plannedVideo": "Título: Quem fala a verdade\n\nFala integral e direção visual no roteiro 32-pistas-pares-e-verdade.roteiro.md, Parte 3."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: a pista que só deixa um lugar vem primeiro.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Leia as pistas e descubra o bicho de cada criança.",
+                "hints": [
+                  "Comece pela pista que diz tudo sobre uma criança.",
+                  "Qual pista você conseguiu usar sem olhar as outras?"
+                ],
+                "config": {
+                  "mechanic": "aula_exp_ano",
+                  "quadro": {
+                    "tipo": "separar",
+                    "itens": [
+                      {
+                        "texto": "Ana"
+                      },
+                      {
+                        "texto": "Beto"
+                      },
+                      {
+                        "texto": "Caio"
+                      }
+                    ],
+                    "destinos": [
+                      {
+                        "figura": "gato"
+                      },
+                      {
+                        "figura": "cachorro"
+                      },
+                      {
+                        "figura": "peixe"
+                      }
+                    ],
+                    "pistas": ["O bicho da Ana mora na água.", "O bicho do Beto não é o gato."],
+                    "unico": true
+                  },
+                  "depois": "Qual pista resolveu uma criança sozinha?",
+                  "cartas": ["pista 1", "pista 2"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_ano",
+                  "certo": [2, 1, 0],
+                  "porItem": [
+                    "Que bicho mora na água?",
+                    "O bicho do Beto não é o gato. E o peixe já tem quem cuide.",
+                    "Veja o bicho que sobrou."
+                  ],
+                  "resposta": 0,
+                  "porques": ["", "Ela só diz o que não é. Ainda ficam dois bichos."],
+                  "explanation": "Isso! A pista 1 já dá o peixe à Ana. Para o Beto sobra o cachorro, e para o Caio, o gato."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: número par não deixa ninguém sozinho.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Junte as meias em pares.",
+                "hints": ["Toque em Formar par até não dar mais.", "Sobrou uma sem par?"],
+                "config": {
+                  "mechanic": "aula_exp_ano",
+                  "quadro": {
+                    "tipo": "pares",
+                    "figura": "meia",
+                    "quantos": 13
+                  },
+                  "depois": "O número 13 é par ou ímpar?",
+                  "cartas": ["par", "ímpar"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_ano",
+                  "resposta": 1,
+                  "porques": ["Num número par não sobra ninguém.", ""],
+                  "explanation": "Isso! Sobrou 1: 13 é ímpar. Se o número é par, todos têm par."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "A pista que vem primeiro",
+      "objective": "Usar pistas na ordem certa, separar par de ímpar e testar quem fala a verdade.",
+      "intent": "explanation",
+      "blockKeys": ["video-32-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-32-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Par ou ímpar",
+      "objective": "Usar pistas na ordem certa, separar par de ímpar e testar quem fala a verdade.",
+      "intent": "explanation",
+      "blockKeys": ["video-32-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-32-ideia-1"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Quem fala a verdade",
+      "objective": "Usar pistas na ordem certa, separar par de ímpar e testar quem fala a verdade.",
+      "intent": "explanation",
+      "blockKeys": ["video-32-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-32-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Usar pistas na ordem certa, separar par de ímpar e testar quem fala a verdade.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

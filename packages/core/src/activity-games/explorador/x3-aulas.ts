@@ -1,3 +1,4 @@
+import { rodadaDoAno } from './ano-rodadas'
 import type { AulasFaiscaDoGrupo } from './aulas-tipos'
 
 /**
@@ -58,6 +59,41 @@ export const X3_AULAS: AulasFaiscaDoGrupo = {
         repetido: 'Esse caminho já está guardado. Faça um diferente.',
         explanation: 'Seis caminhos diferentes, todos com 4 passos.',
       },
+    },
+    // O trajeto com pontos de referência (EF03MA12 e EF02MA13).
+    {
+      prompt: 'Trace o caminho da entrada até a saída da escola. Passe pelo bebedouro.',
+      hints: [
+        'Toque num quadradinho vizinho de cada vez. Não dá para atravessar as árvores.',
+        'Chegue primeiro ao bebedouro. Depois procure a saída.',
+      ],
+      rever: 'No vídeo: para explicar um caminho, diga por onde você passa.',
+      ...rodadaDoAno(
+        {
+          tipo: 'planta',
+          modo: 'caminho',
+          colunas: 7,
+          linhas: 5,
+          fixos: [
+            { nome: 'entrada', desenho: 'portao', casa: 28, papel: 'entrada' },
+            { nome: 'saída', desenho: 'portao', casa: 6, papel: 'saida' },
+            { nome: 'bebedouro', desenho: 'bebedouro', casa: 17, papel: 'passa' },
+            { nome: 'árvore', desenho: 'arvore', casa: 15, papel: 'movel' },
+            { nome: 'árvore', desenho: 'arvore', casa: 24, papel: 'movel' },
+            { nome: 'mesa', desenho: 'mesa', casa: 12, papel: 'movel' },
+            { nome: 'mesa', desenho: 'mesa', casa: 2, papel: 'movel' },
+          ],
+        },
+        'Isso! Entrada, bebedouro, saída: os pontos conhecidos explicam o caminho.',
+        {
+          depois: 'Neste mapa, onde fica a saída, olhando do bebedouro?',
+          cartas: [
+            ['À esquerda e para baixo', 'Para esse lado fica a entrada.'],
+            ['À direita e para cima', ''],
+            ['À direita e para baixo', 'O lado está certo. Agora olhe: é para cima ou para baixo?'],
+          ],
+        },
+      ),
     },
   ],
   // E11 · Cobrir e contar a área

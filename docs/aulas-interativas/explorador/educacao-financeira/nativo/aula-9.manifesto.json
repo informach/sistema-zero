@@ -2,15 +2,15 @@
   "version": 5,
   "courseSlug": "educacao-financeira-explorador",
   "lessonSlug": "educacao-financeira-explorador-aula-9",
-  "title": "Combinados e números",
+  "title": "Notícias de preços e de juros",
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: O que já está decidido?\n\nReconhecer, em três bilhetes, um número já decidido, um número que pode mudar e a mistura dos dois.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a09-p01"
+      "plannedVideo": "Título: A cesta do IPCA\n\nPerceber que um preço sozinho não mostra a inflação e reconhecer o IPCA como o número que acompanha muitos preços.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a09-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: A cesta e a seta\n\nSeparar números que contam preços dos números que contam um empréstimo.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a09-p02"
+      "plannedVideo": "Título: A Selic e a reunião do Copom\n\nReconhecer a Selic como a taxa que serve de referência para os juros e saber que o Copom, do Banco Central, decide a meta dela.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a09-p02"
     },
     {
       "key": "faca-voce",
@@ -26,89 +26,95 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Debinha abriu três bilhetes: um com cadeado, um com ponteiro e um com os dois juntos. Toque num cartão e depois no grupo.",
+              "rever": "Um preço sozinho não mostra a inflação. A cesta junta muitos preços. Avance uma coluna por vez.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Leve cada bilhete para o grupo dele.",
+                "prompt": "Avance do mês passado para este mês.",
                 "hints": [
-                  "Ache primeiro o bilhete que junta duas coisas.",
-                  "Pense em quem prometeu as fichas."
+                  "Um preço sozinho pode ficar parado. Olhe a outra linha.",
+                  "Qual deles olha muitos preços juntos?"
                 ],
                 "config": {
                   "mechanic": "aula_exp_financas",
                   "cena": 17,
-                  "depois": "O bilhete está escrito. Quem prometeu sempre consegue cumprir?",
+                  "depois": "No Brasil, que número acompanha uma cesta de muitos preços?",
                   "leituras": [
-                    "O time vai dar fichas a Debinha. Veja o que cada bilhete combina. Cartões. Uma ficha por gol, Duas certas e uma por gol, Sempre três fichas. Grupos. Já decidido, Pode mudar, Os dois juntos.",
-                    "Sim, sempre ou Não, algo pode dar errado."
+                    "A cesta da brincadeira junta muitos preços: comida, roupa, ônibus e remédio. Qual linha mostra a inflação? Pão ou Cesta inteira.",
+                    "Só o preço do sorvete ou Um preço de cada loja ou O IPCA."
                   ],
-                  "figura": "ball",
-                  "consulta": "O time vai dar fichas a Debinha. Veja o que cada bilhete combina.",
+                  "figura": "basket",
+                  "consulta": "A cesta da brincadeira junta muitos preços: comida, roupa, ônibus e remédio.",
                   "painel": {
-                    "tipo": "pares",
-                    "itens": [
-                      "Uma ficha por gol",
-                      "Duas certas e uma por gol",
-                      "Sempre três fichas"
+                    "tipo": "quadro",
+                    "colunas": ["Mês passado", "Este mês"],
+                    "linhas": [
+                      ["Pão", "2 reais", "2 reais"],
+                      ["Cesta inteira", "100 reais", "105 reais"]
                     ],
-                    "destinos": ["Já decidido", "Pode mudar", "Os dois juntos"]
+                    "pergunta": "Qual linha mostra a inflação?",
+                    "opcoes": ["Pão", "Cesta inteira"],
+                    "narracao": [
+                      "A cesta da brincadeira junta muitos preços: comida, roupa, ônibus e remédio. Mês passado. Pão, 2 reais. Cesta inteira, 100 reais.",
+                      "Este mês. Pão, 2 reais. Cesta inteira, 105 reais. Qual linha mostra a inflação? Pão ou Cesta inteira."
+                    ]
                   },
-                  "respostas": ["Sim, sempre", "Não, algo pode dar errado"]
+                  "respostas": ["Só o preço do sorvete", "Um preço de cada loja", "O IPCA"]
                 },
                 "solution": {
                   "mechanic": "aula_exp_financas",
                   "cena": 17,
-                  "inicio": [1, 2, 0],
-                  "fim": 1,
-                  "ajuste": "Pergunte: dá para saber o número antes do jogo? Se só uma parte já dá, são os dois juntos.",
-                  "tente": "O bilhete diz o que foi combinado. E se o time perder as fichas?",
-                  "explanation": "O combinado mostra a regra. Mesmo assim, quem prometeu pode não conseguir pagar. Por isso, vale conhecer quem prometeu."
+                  "inicio": [1],
+                  "fim": 2,
+                  "ajuste": "O pão é um preço só. Procure a linha que junta muitos preços.",
+                  "tente": "A inflação aparece quando a gente olha muitos preços juntos. Que sigla faz isso?",
+                  "explanation": "O pão ficou igual, mas a cesta passou de cem para cento e cinco reais. O IPCA é o número que acompanha uma cesta de muitos preços no Brasil."
                 }
               }
             },
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Uns números contam preços, como uma cesta de compras. Outros contam um empréstimo, como uma seta que vai e volta. Toque num cartão e depois no grupo.",
+              "rever": "A Selic marca o ritmo dos juros, como um maestro. Avance uma coluna por vez.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Separe os cartões em preços e empréstimo.",
+                "prompt": "Avance a notícia e veja o que a reunião mudou.",
                 "hints": [
-                  "Pergunte de cada cartão: isso é o preço de uma coisa?",
-                  "A cesta de compras fala de preços."
+                  "Olhe uma linha de cada vez. O número ficou igual?",
+                  "Quem se reúne para decidir os juros?"
                 ],
                 "config": {
                   "mechanic": "aula_exp_financas",
                   "cena": 18,
-                  "depois": "Dedé quer saber se a cesta de compras ficou mais cara. Onde ele olha?",
+                  "depois": "Quem decide a meta da Selic?",
                   "leituras": [
-                    "Preço é quanto uma coisa custa. Empréstimo é o que se pega e se devolve. Cartões. Ficha a mais na volta, Quanto custa o pão, Quanto custa o ônibus, Quanto falta devolver. Grupos. Preços, Empréstimo.",
-                    "Nos preços ou No empréstimo."
+                    "Notícia de brincadeira: o Copom se reuniu, e a meta da Selic subiu. O que a reunião mudou? A Selic ou O preço do pão.",
+                    "A padaria ou O Copom, do Banco Central ou Quem pega emprestado."
                   ],
-                  "figura": "basket",
-                  "consulta": "Preço é quanto uma coisa custa. Empréstimo é o que se pega e se devolve.",
+                  "figura": "treasury",
+                  "consulta": "Notícia de brincadeira: o Copom se reuniu, e a meta da Selic subiu.",
                   "painel": {
-                    "tipo": "pares",
-                    "itens": [
-                      "Ficha a mais na volta",
-                      "Quanto custa o pão",
-                      "Quanto custa o ônibus",
-                      "Quanto falta devolver"
-                    ],
-                    "destinos": ["Preços", "Empréstimo"]
+                    "tipo": "quadro",
+                    "colunas": ["Antes", "Depois"],
+                    "linhas": [["Selic", "10%", "12%"], ["Pão", "2 reais", "2 reais"]],
+                    "pergunta": "O que a reunião mudou?",
+                    "opcoes": ["A Selic", "O preço do pão"],
+                    "narracao": [
+                      "Notícia de brincadeira: o Copom se reuniu, e a meta da Selic subiu. Antes. Selic, 10%. Pão, 2 reais.",
+                      "Depois. Selic, 12%. Pão, 2 reais. O que a reunião mudou? A Selic ou O preço do pão."
+                    ]
                   },
-                  "respostas": ["Nos preços", "No empréstimo"]
+                  "respostas": ["A padaria", "O Copom, do Banco Central", "Quem pega emprestado"]
                 },
                 "solution": {
                   "mechanic": "aula_exp_financas",
                   "cena": 18,
-                  "inicio": [1, 0, 0, 1],
-                  "fim": 0,
-                  "ajuste": "Cada grupo fica com dois cartões. Quem fala em custar? Quem fala em devolver?",
-                  "tente": "A cesta tem pão, leite e fruta. O que a gente paga por eles?",
-                  "explanation": "Para saber se a cesta ficou mais cara, Dedé olha os preços do que vai dentro dela."
+                  "inicio": [0],
+                  "fim": 1,
+                  "ajuste": "Compare antes e depois em cada linha. Só uma delas mudou.",
+                  "tente": "A padaria escolhe o preço do pão. E a taxa que é referência para os juros?",
+                  "explanation": "A Selic passou de 10% para 12%, e quem decidiu foi o Copom, um grupo do Banco Central. O preço do pão quem escolhe é a padaria."
                 }
               }
             }
@@ -120,8 +126,8 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "O que já está decidido?",
-      "objective": "Reconhecer, em três bilhetes, um número já decidido, um número que pode mudar e a mistura dos dois.",
+      "title": "A cesta do IPCA",
+      "objective": "Perceber que um preço sozinho não mostra a inflação e reconhecer o IPCA como o número que acompanha muitos preços.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -134,8 +140,8 @@
     },
     {
       "key": "parte-2",
-      "title": "A cesta e a seta",
-      "objective": "Separar números que contam preços dos números que contam um empréstimo.",
+      "title": "A Selic e a reunião do Copom",
+      "objective": "Reconhecer a Selic como a taxa que serve de referência para os juros e saber que o Copom, do Banco Central, decide a meta dela.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,
@@ -149,7 +155,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Veja o que já está decidido, o que pode mudar e o que cada número conta.",
+      "objective": "Descubra o que a cesta de preços mostra e o que a reunião dos juros decide.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

@@ -1,6 +1,6 @@
 # Aula 10 · Salvei, e agora?
 
-Objetivo observável: Combinar figura e texto, salvar com um nome e recuperar a versão editada. · BNCC: EF03CO08 · Faça você: Como no vídeo: salvar com um nome e achar de novo por ele. A novidade é abrir a cópia nova de um convite.
+Objetivo observável: Combinar figura e texto, salvar com um nome, recuperar a versão editada e contar a mesma mensagem em texto, som e animação. · BNCC: EF03CO08 · Faça você: Como no vídeo: salvar com um nome e achar de novo por ele. A novidade é abrir a cópia nova de um convite. No fim, pôr o mesmo convite em três formatos: para ler, para ouvir e para ver mexer.
 
 Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-10.md). Voz da professora: [aulas-explorador.elevenlabs.txt](../vozes/aulas-explorador.elevenlabs.txt). Acervo e poses: [README](README.md).
 
@@ -29,7 +29,7 @@ Duração estimada: 59 s (pela fala) · Elenco: Helena, Debinha criança, Dedé 
 
 ## Clipe computacao-explorador-a10-p02 · A cópia nova
 
-Duração estimada: 61 s (pela fala) · Elenco: Helena, Debinha criança, Zappy · Cenário: `mesa-do-computador`
+Duração estimada: 58 s (pela fala) · Elenco: Helena, Debinha criança, Zappy · Cenário: `mesa-do-computador`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -45,10 +45,33 @@ Duração estimada: 61 s (pela fala) · Elenco: Helena, Debinha criança, Zappy 
 | 10 | “A do chapéu!” | comparação | O gato com chapéu ganha um contorno. | Helena `apontar-d` | original | conferir |
 | 11 | “ele ainda existe?” | comparação | Os dois gatos continuam lado a lado, sem destaque. **Pausa de 3 s.** | Helena `escuta`, boca em repouso | tudo | pensar no original |
 | 12 | “Existe, sim!” | detalhe | O gato sem chapéu abre grande na tela, igual ao do começo. | Debinha `comemorar` | cópia | conferir |
-| 13 | “Agora é a sua vez!” | médio da professora | Helena volta ao primeiro plano; os dois gatos ao fundo. | Helena `apresentar` | desenhos | passar a vez |
 
 **Voz do Zappy:** “Eu desenharia o chapéu direto no gato e pronto!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Termina em:** os dois gatos lado a lado ao fundo, sem etiqueta; Helena passa a vez.
+**Termina em:** o gato sem chapéu aberto na tela e a cópia pequena ao lado; a Debinha sorri para a câmera.
 
 **Acervo usado:** `helena`, `debinha-crianca`, `zappy`; cenário `mesa-do-computador`; objetos `tablet`, `desenho-gato`, `desenho-gato-com-chapeu`, `balao-de-pensamento`, `impressora`, `folha-copia`.
+
+## Clipe computacao-explorador-a10-p03 · Quatro jeitos de dizer parabéns
+
+Duração estimada: 57 s (pela fala) · Elenco: Helena, Debinha criança · Cenário: `mesa-do-computador`
+
+| # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | “Com o nome e a cópia,” | médio da professora | Os dois gatos com nome, pequenos, ao lado da Helena. | Helena `apresentar` | fundo | retomar a parte 2 |
+| 2 | “A vovó da Debinha faz aniversário e mora longe.” | conjunto | A Debinha senta diante do computador do clube, com a tela vazia. | Debinha `apresentar` | mesa | situar |
+| 3 | “No programa de texto,” | detalhe | Na tela, as letras entram uma a uma: Parabéns, vovó! | Debinha `apresentar` | mesa | texto |
+| 4 | “No programa de desenho,” | detalhe | Um bolo com uma vela é desenhado na tela. | Debinha `apresentar` | mesa | imagem |
+| 5 | “No gravador, ela canta.” | próximo | A Debinha perto do microfone; uma onda de som sobe e desce na tela. | Debinha `apresentar` | mesa | som |
+| 6 | “o bolo dança.” | detalhe | O mesmo bolo balança de um lado para o outro na tela. | Helena `apresentar` | mesa | animação |
+| 7 | “O que essas quatro criações dizem igual?” | comparação | Quatro cartões lado a lado: as letras, o bolo parado, a onda de som e o bolo com marcas de movimento. Nenhum em destaque. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | achar a mensagem |
+| 8 | “Todas dizem parabéns!” | comparação | Um contorno igual passa pelos quatro cartões. | Helena `apresentar`; Debinha `comemorar` | cartões | conferir |
+| 9 | “O que muda é o formato:” | comparação | Cada cartão pula quando a Helena diz o formato dele. | Helena `apontar-d` | os outros cartões | nomear a ideia |
+| 10 | “a vovó está sem os óculos” | detalhe | Um par de óculos esquecido em cima de uma almofada; a tela, ao fundo, fica embaçada. | Helena `pensar` | cartões | o problema |
+| 11 | “Qual formato chega bem até ela?” | comparação | Os quatro cartões, sem destaque. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | escolher o formato |
+| 12 | “O som, que ela escuta!” | detalhe | O cartão do som cresce, e a onda sobe e desce. | Helena `apontar-d` | os outros cartões | conferir |
+| 13 | “Agora é a sua vez!” | médio da professora | Helena volta ao primeiro plano; os quatro cartões ao fundo. | Helena `apresentar` | cartões | passar a vez |
+
+**Termina em:** os quatro cartões parados ao fundo; Helena passa a vez.
+
+**Acervo usado:** `helena`, `debinha-crianca`; cenário `mesa-do-computador`; objetos `computador`, `mensagem-parabens`, `desenho-bolo`, `onda-de-som`, `animacao-bolo`, `quatro-formatos`, `oculos`.

@@ -2,15 +2,15 @@
   "version": 5,
   "courseSlug": "educacao-financeira-explorador",
   "lessonSlug": "educacao-financeira-explorador-aula-7",
-  "title": "Ler uma notícia",
+  "title": "O tempo e os juros",
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: O que a notícia conta?\n\nAchar numa notícia o que mudou e o que ficou igual e perceber que cada loja decide o preço do que vende.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a07-p01"
+      "plannedVideo": "Título: O juro e a taxa\n\nAcompanhar um empréstimo com uma ficha de juro por rodada, separar o emprestado do acrescentado e conhecer a taxa como a regra do juro.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a07-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Feito hoje ou já existia?\n\nSeparar o que foi produzido hoje, coisas e serviços, do que já existia e só trocou de dono.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a07-p02"
+      "plannedVideo": "Título: Juros simples e juros compostos\n\nComparar o juro simples, que soma sempre o mesmo, com o juro composto, que conta também o que já entrou.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a07-p02"
     },
     {
       "key": "faca-voce",
@@ -26,86 +26,94 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No jornal da Vila, a notícia falava do sorvete. Depois, olhamos o pão. Avance uma coluna por vez.",
+              "rever": "As dez do começo ficaram paradas, e as fichas de juro chegaram ao lado. Avance uma coluna por vez.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Avance de ontem para hoje e veja o que mudou.",
+                "prompt": "Avance as rodadas e conte só o juro.",
                 "hints": [
-                  "Olhe uma linha de cada vez. O número ficou igual?",
-                  "Cada loja escolhe o preço do que ela vende."
+                  "Compare o valor a devolver com as dez iniciais.",
+                  "Veja quanto o total cresce a cada rodada."
                 ],
                 "config": {
                   "mechanic": "aula_exp_financas",
                   "cena": 13,
-                  "depois": "Quem decidiu o preço novo do sorvete?",
+                  "depois": "Se passar mais uma rodada com a mesma regra, quanto Dedé devolve?",
                   "leituras": [
-                    "O jornal conta: o sorvete ficou mais caro. O que subiu? Só o pão ou Só o sorvete ou Os dois.",
-                    "A sorveteria ou A padaria."
+                    "Empréstimo de 10 fichas. A taxa é de 10% por rodada: 1 ficha de juro. Quanto foi acrescentado em duas rodadas? 12 fichas ou 2 fichas ou 1 ficha.",
+                    "12 ou 14 ou 13."
                   ],
-                  "figura": "candy",
-                  "consulta": "O jornal conta: o sorvete ficou mais caro.",
+                  "figura": "calendar",
+                  "consulta": "Empréstimo de 10 fichas. A taxa é de 10% por rodada: 1 ficha de juro.",
                   "painel": {
                     "tipo": "quadro",
-                    "colunas": ["Ontem", "Hoje"],
-                    "linhas": [["Sorvete", "2 reais", "3 reais"], ["Pão", "2 reais", "2 reais"]],
-                    "pergunta": "O que subiu?",
-                    "opcoes": ["Só o pão", "Só o sorvete", "Os dois"],
+                    "colunas": ["Início", "1ª", "2ª"],
+                    "linhas": [["Empréstimo", "10", "10", "10"], ["A devolver", "10", "11", "12"]],
+                    "pergunta": "Quanto foi acrescentado em duas rodadas?",
+                    "opcoes": ["12 fichas", "2 fichas", "1 ficha"],
                     "narracao": [
-                      "O jornal conta: o sorvete ficou mais caro. Ontem. Sorvete, 2 reais. Pão, 2 reais.",
-                      "Hoje. Sorvete, 3 reais. Pão, 2 reais. O que subiu? Só o pão ou Só o sorvete ou Os dois."
+                      "Empréstimo de 10 fichas. A taxa é de 10% por rodada: 1 ficha de juro. Início. Empréstimo, 10. A devolver, 10.",
+                      "1ª. Empréstimo, 10. A devolver, 11.",
+                      "2ª. Empréstimo, 10. A devolver, 12. Quanto foi acrescentado em duas rodadas? 12 fichas ou 2 fichas ou 1 ficha."
                     ]
                   },
-                  "respostas": ["A sorveteria", "A padaria"]
+                  "respostas": ["12", "14", "13"]
                 },
                 "solution": {
                   "mechanic": "aula_exp_financas",
                   "cena": 13,
                   "inicio": [1],
-                  "fim": 0,
-                  "ajuste": "Compare ontem e hoje em cada linha.",
-                  "tente": "A padaria escolhe o preço do pão. E o do sorvete?",
-                  "explanation": "O sorvete passou de dois para três reais, e quem decidiu foi a sorveteria. A padaria deixou o pão como estava."
+                  "fim": 2,
+                  "ajuste": "Separe as dez do começo das fichas que chegaram depois.",
+                  "tente": "A taxa não muda. Olhe quanto entrou em cada rodada.",
+                  "explanation": "Dez mais três dá treze. A cada rodada entra mais uma ficha, porque a taxa olha só para as dez do começo. Esse é o juro simples."
                 }
               }
             },
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Na Vila, Debinha e Dedé viram o que foi feito hoje e o que já existia ontem. Toque num cartão e depois no grupo.",
+              "rever": "Na bola de neve, o que entra depende do que já se juntou. Avance uma coluna por vez.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Separe o que foi feito hoje do que já existia.",
+                "prompt": "Avance as rodadas e compare as duas linhas.",
                 "hints": [
-                  "Pergunte de cada cartão: isso foi feito hoje?",
-                  "Pense em duas casas da Vila. Elas ganharam a mesma quantia?"
+                  "Compare os dois números de cada coluna.",
+                  "Na linha dos compostos, veja quanto já tem agora."
                 ],
                 "config": {
                   "mechanic": "aula_exp_financas",
                   "cena": 14,
-                  "depois": "A Vila fez muita coisa hoje. Dá para saber quanto cada família ganhou?",
+                  "depois": "Na próxima rodada, quanto entra na linha dos juros compostos?",
                   "leituras": [
-                    "A Vila trabalhou hoje. Algumas coisas são novas. Outras já existiam. Cartões. Pão quentinho, Bola usada, Conserto da bicicleta. Grupos. Feito hoje, Já existia.",
-                    "Sim, todas ganharam igual ou Não, esse quadro não mostra."
+                    "No juro simples entra sempre igual: aqui, 2 por rodada. Nos juros compostos, o que já entrou também conta: aqui, o grupo dobra. Em qual rodada os totais ficaram diferentes? Na 1ª ou Na 2ª.",
+                    "Mais 2 ou Mais 4 ou Mais 8."
                   ],
-                  "figura": "village",
-                  "consulta": "A Vila trabalhou hoje. Algumas coisas são novas. Outras já existiam.",
+                  "figura": "plant",
+                  "consulta": "No juro simples entra sempre igual: aqui, 2 por rodada. Nos juros compostos, o que já entrou também conta: aqui, o grupo dobra.",
                   "painel": {
-                    "tipo": "pares",
-                    "itens": ["Pão quentinho", "Bola usada", "Conserto da bicicleta"],
-                    "destinos": ["Feito hoje", "Já existia"]
+                    "tipo": "quadro",
+                    "colunas": ["Início", "1ª", "2ª"],
+                    "linhas": [["Simples", "2", "4", "6"], ["Compostos", "2", "4", "8"]],
+                    "pergunta": "Em qual rodada os totais ficaram diferentes?",
+                    "opcoes": ["Na 1ª", "Na 2ª"],
+                    "narracao": [
+                      "No juro simples entra sempre igual: aqui, 2 por rodada. Nos juros compostos, o que já entrou também conta: aqui, o grupo dobra. Início. Simples, 2. Compostos, 2.",
+                      "1ª. Simples, 4. Compostos, 4.",
+                      "2ª. Simples, 6. Compostos, 8. Em qual rodada os totais ficaram diferentes? Na 1ª ou Na 2ª."
+                    ]
                   },
-                  "respostas": ["Sim, todas ganharam igual", "Não, esse quadro não mostra"]
+                  "respostas": ["Mais 2", "Mais 4", "Mais 8"]
                 },
                 "solution": {
                   "mechanic": "aula_exp_financas",
                   "cena": 14,
-                  "inicio": [0, 1, 0],
-                  "fim": 1,
-                  "ajuste": "Um dos cartões fala de algo que já estava pronto antes. Procure qual.",
-                  "tente": "O quadro mostra o que foi feito. Ele mostra o dinheiro de cada casa?",
-                  "explanation": "O pão e o conserto são trabalho de hoje, e a bola já existia. O quadro conta o que a Vila fez, mas não conta quanto cada família ganhou."
+                  "inicio": [1],
+                  "fim": 2,
+                  "ajuste": "Olhe coluna por coluna. Em qual os números deixam de ser iguais?",
+                  "tente": "Na linha dos compostos, use o último total como ponto de partida.",
+                  "explanation": "Oito mais oito dá dezesseis. Nos juros compostos, o que entra depende do que já se juntou, como na bola de neve. Dobrar foi só a regra deste jogo."
                 }
               }
             }
@@ -117,8 +125,8 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "O que a notícia conta?",
-      "objective": "Achar numa notícia o que mudou e o que ficou igual e perceber que cada loja decide o preço do que vende.",
+      "title": "O juro e a taxa",
+      "objective": "Acompanhar um empréstimo com uma ficha de juro por rodada, separar o emprestado do acrescentado e conhecer a taxa como a regra do juro.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -131,8 +139,8 @@
     },
     {
       "key": "parte-2",
-      "title": "Feito hoje ou já existia?",
-      "objective": "Separar o que foi produzido hoje, coisas e serviços, do que já existia e só trocou de dono.",
+      "title": "Juros simples e juros compostos",
+      "objective": "Comparar o juro simples, que soma sempre o mesmo, com o juro composto, que conta também o que já entrou.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,
@@ -146,7 +154,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Descubra o que mudou numa notícia e o que foi feito hoje.",
+      "objective": "Compare o juro simples com os juros compostos.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

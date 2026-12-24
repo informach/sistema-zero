@@ -46,7 +46,36 @@
 
 ## Módulo 5 · Semanas, meses e intervalos de tempo
 
-**Resumo:** Aplicar e justificar a relação apresentada no complemento. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.
+**Resumo:** Contar intervalos de tempo, comparar todas as escolhas e ler e montar números até o milhar, com a reta para conferir a conta de cabeça.
 
 - [Semanas, meses e intervalos de tempo](aulas/17-calendario.roteiro.md)
 - [Como saber que não existe uma escolha melhor](aulas/18-extremos.roteiro.md)
+- [Números até o milhar](aulas/19-numeros-ate-o-milhar.roteiro.md)
+- [A reta dos números e a conta de cabeça](aulas/20-reta-dos-numeros.roteiro.md)
+
+## Módulo 6 · Contas e partes
+
+**Resumo:** Somar e tirar com troca, montar grupos iguais, repartir e dar nome às partes de um inteiro. A criança também inventa os próprios problemas.
+
+- [Somar e tirar com troca](aulas/21-somar-e-tirar-com-troca.roteiro.md)
+- [Vezes e a tabuada](aulas/22-grupos-iguais-e-tabuada.roteiro.md)
+- [Repartir, metade, dobro e triplo](aulas/23-repartir-metade-e-dobro.roteiro.md)
+- [Metade, terça, quarta, quinta e décima parte](aulas/24-partes-do-inteiro.roteiro.md)
+
+## Módulo 7 · Figuras, tempo e medidas
+
+**Resumo:** Reconhecer sólidos e figuras planas em qualquer posição, usar o espelho e ler o relógio.
+
+- [Sólidos e a caixa aberta](aulas/25-solidos-e-caixa-aberta.roteiro.md)
+- [Figuras planas e figuras congruentes](aulas/26-figuras-planas-e-iguais.roteiro.md)
+- [Espelho, dobra e deslize](aulas/27-espelho-dobra-e-deslize.roteiro.md)
+- [Horas, minutos e segundos](aulas/28-horas-e-minutos.roteiro.md)
+
+## Módulo 8 · Medidas, chance e pistas
+
+**Resumo:** Medir em litro, quilo e metro, falar de chance, fazer uma pesquisa e resolver casos por pistas.
+
+- [Litro, quilo e metro](aulas/29-litro-quilo-e-metro.roteiro.md)
+- [Vai sair? A chance](aulas/30-vai-sair-a-chance.roteiro.md)
+- [A pesquisa da turma](aulas/31-pesquisa-da-turma.roteiro.md)
+- [Pistas, pares e verdade](aulas/32-pistas-pares-e-verdade.roteiro.md)

@@ -5,6 +5,7 @@ import { aqPcConfig, aqPcLogica, aqPcPlay, aqPcSolution } from './aula-aq-comput
 import { pcConfig, pcLogica, pcPlay, pcSolution } from './aula-computacao'
 import { ctPcConfig, ctPcLogica, ctPcPlay, ctPcSolution } from './aula-ct-computacao'
 import { ctConfig, ctLogica, ctPlay, ctSolution } from './aula-ct-financas'
+import { anoConfig, anoLogica, anoPlay, anoSolution } from './aula-exp-ano'
 import { pxConfig, pxLogica, pxPlay, pxSolution } from './aula-exp-computacao'
 import { expFinConfig, expFinLogica, expFinPlay, expFinSolution } from './aula-exp-financas'
 import { finConfig, finLogica, finPlay, finSolution } from './aula-financas'
@@ -81,6 +82,7 @@ export const EXPLORADOR_MECHANICS = [
   'aula_ct_computacao',
   'aula_financas',
   'aula_exp_financas',
+  'aula_exp_ano',
   'aula_ct_financas',
   ...X1_MECHANICS,
   ...X2_MECHANICS,
@@ -134,6 +136,7 @@ export const EXPLORADOR_CONFIGS = [
   ctPcConfig,
   finConfig,
   expFinConfig,
+  anoConfig,
   ctConfig,
   ...X1_CONFIGS,
   ...X2_CONFIGS,
@@ -185,6 +188,7 @@ export const EXPLORADOR_PLAYS = [
   ctPcPlay,
   finPlay,
   expFinPlay,
+  anoPlay,
   ctPlay,
   ...X1_PLAYS,
   ...X2_PLAYS,
@@ -236,6 +240,7 @@ export const EXPLORADOR_SOLUTIONS = [
   ctPcSolution,
   finSolution,
   expFinSolution,
+  anoSolution,
   ctSolution,
   ...X1_SOLUTIONS,
   ...X2_SOLUTIONS,
@@ -291,6 +296,7 @@ export const EXPLORADOR_LOGICA: Readonly<
   aula_ct_computacao: ctPcLogica,
   aula_financas: finLogica,
   aula_exp_financas: expFinLogica,
+  aula_exp_ano: anoLogica,
   aula_ct_financas: ctLogica,
   ...X1_LOGICA,
   ...X2_LOGICA,

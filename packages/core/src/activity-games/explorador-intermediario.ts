@@ -1,9 +1,10 @@
+import { EXPLORADOR_ANO_ISLANDS, paradasDoAno } from './explorador-ano'
 import type { FaiscaTrailStop } from './intermediario'
 
 /**
  * A trilha PÚBLICA da Matemática · Explorador · Intermediário (versão 2, proposta do canvas
- * “Matemática · Explorador · Intermediário — proposta interativa”): os mesmos cinco acampamentos do
- * curso “Detetives dos números e das formas” e 18 paradas, uma por aula. Como na Faísca, não traz
+ * “Matemática · Explorador · Intermediário — proposta interativa”): os mesmos oito acampamentos do
+ * curso “Detetives dos números e das formas” e 32 paradas, uma por aula. Como na Faísca, não traz
  * rodada, solução nem o objetivo olímpico.
  *
  * A regra do nível: cada jogo junta duas ideias numa mesma situação e pede um passo a mais
@@ -16,7 +17,8 @@ export const EXPLORADOR_INTERMEDIARIO_ISLANDS = [
   { number: 2, title: 'Medir e organizar' },
   { number: 3, title: 'Igualdades e caminhos' },
   { number: 4, title: 'Garantir e operar' },
-  { number: 5, title: 'Tempo e extremos' },
+  { number: 5, title: 'Tempo, extremos e números grandes' },
+  ...EXPLORADOR_ANO_ISLANDS,
 ] as const
 
 export const EXPLORADOR_INTERMEDIARIO_STOPS: readonly FaiscaTrailStop[] = [
@@ -182,4 +184,5 @@ export const EXPLORADOR_INTERMEDIARIO_STOPS: readonly FaiscaTrailStop[] = [
     home: 'Com 12 tampinhas, montem todos os retângulos possíveis e contem o contorno.',
     basico: 18,
   },
+  ...paradasDoAno('intermediario').map((parada) => ({ ...parada, basico: parada.number })),
 ]

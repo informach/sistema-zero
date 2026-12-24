@@ -1,0 +1,149 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-explorador",
+  "lessonSlug": "matematica-olimpica-explorador-28-horas-e-minutos",
+  "title": "Horas, minutos e segundos",
+  "blocks": [
+    {
+      "key": "video-28-ideia",
+      "plannedVideo": "Título: Dois ponteiros, duas contagens\n\nFala integral e direção visual no roteiro 28-horas-e-minutos.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-28-aplicar",
+      "plannedVideo": "Título: Quanto falta para a hora\n\nFala integral e direção visual no roteiro 28-horas-e-minutos.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: o ponteiro pequeno diz a hora, e o grande conta os minutos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Faça o relógio de ponteiros marcar 3:25.",
+                "hints": [
+                  "De um número para o outro, o ponteiro grande anda 5 minutos.",
+                  "Conte de 5 em 5 até o número 5."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_ano",
+                  "quadro": {
+                    "tipo": "relogio",
+                    "modo": "ponteiros",
+                    "inicio": 180,
+                    "alvo": 205,
+                    "passo": 5,
+                    "mostraAlvo": true
+                  },
+                  "depois": "O ponteiro grande está no número 5. Quantos minutos são?",
+                  "cartas": ["5", "25", "50"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_ano",
+                  "resposta": 1,
+                  "porques": [
+                    "De um número para o outro passam 5 minutos.",
+                    "",
+                    "O 50 fica no número 10."
+                  ],
+                  "explanation": "Isso! 5, 10, 15, 20, 25. No número 5 são 25 minutos."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: uma hora tem 60 minutos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Leia os ponteiros e acerte o relógio digital.",
+                "hints": [
+                  "O ponteiro pequeno já passou do 10. O grande está no 9: conte de 5 em 5.",
+                  "Conte do ponteiro grande até o 12."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_ano",
+                  "quadro": {
+                    "tipo": "relogio",
+                    "modo": "digital",
+                    "inicio": 600,
+                    "alvo": 645,
+                    "passo": 5,
+                    "mostraAlvo": false
+                  },
+                  "depois": "São 10:45. Quantos minutos faltam para as 11 horas?",
+                  "cartas": ["15", "45", "55"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_ano",
+                  "resposta": 0,
+                  "porques": [
+                    "",
+                    "45 já passaram. Quanto falta para 60?",
+                    "45 mais 55 passa de 60."
+                  ],
+                  "explanation": "Isso! São 10:45. Com mais 15 minutos completa 60 e chega às 11."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Dois ponteiros, duas contagens",
+      "objective": "Ler o relógio de ponteiros e o digital e achar quanto falta para uma hora completa.",
+      "intent": "explanation",
+      "blockKeys": ["video-28-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-28-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Quanto falta para a hora",
+      "objective": "Ler o relógio de ponteiros e o digital e achar quanto falta para uma hora completa.",
+      "intent": "explanation",
+      "blockKeys": ["video-28-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-28-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Ler o relógio de ponteiros e o digital e achar quanto falta para uma hora completa.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

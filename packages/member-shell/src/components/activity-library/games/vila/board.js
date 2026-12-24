@@ -410,10 +410,12 @@ export function mountVila(element, host) {
     const day = (a) => row(art('calendar', 35), flag('Dia ' + a, 'blue'))
     const marker = (label, b = 'blue') => flag(label, b)
     const call = {
+      1: [['4 × 25 centavos', '1 real']],
       2: [
         ['CDB', 'Selic'],
         ['Oferta nova', 'Mesma meta'],
       ],
+      7: [['25%', '50%']],
       13: [
         ['8%', '12%'],
         ['8%', '8%'],
@@ -447,8 +449,8 @@ export function mountVila(element, host) {
         ['Empresa', 'Cota'],
       ],
       24: [
-        ['Imóveis', 'Campo'],
-        ['Campo', 'Imóveis'],
+        ['Subiu', 'Caiu'],
+        ['Caiu um pouco', 'Subiu'],
       ],
       25: [
         ['Segredo', 'Código'],

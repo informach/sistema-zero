@@ -3,11 +3,11 @@
   "kind": "library",
   "sourceNamespace": "sistemazero.matematica.olimpica",
   "key": "matematica-explorador-intermediario",
-  "contentVersion": 2,
+  "contentVersion": 3,
   "library": {
     "slug": "matematica-explorador-intermediario",
     "title": "Matemática · Explorador · Intermediário",
-    "description": "18 jogos para 7 e 8 anos, um por aula do curso “Detetives dos números e das formas”, com três rodadas cada. Cada jogo junta duas ideias e pede um passo a mais: duas etapas, achar todos, dois jeitos ou conferir a resposta do Dedé. Centenas, sequências, vistas, problemas de dois passos, metro e troco, giros, combinações, tabelas, balança, caminhos, dobras, padrões, certeza, pistas, grupos, quilo, calendário e relógio, e o melhor possível. O jogo confere sozinho, com a voz do Zappy e sem teclado.",
+    "description": "32 jogos para 7 e 8 anos, um por aula do curso “Detetives dos números e das formas”, com três rodadas cada. Cada jogo junta duas ideias e pede um passo a mais: duas etapas, achar todos, dois jeitos ou conferir a resposta do Dedé. Centenas, sequências, vistas, problemas de dois passos, metro e troco, giros, combinações, tabelas, balança, caminhos, dobras, padrões, certeza, pistas, grupos, quilo, calendário e relógio, e o melhor possível. E o que a BNCC do 2º e do 3º ano e as provas pedem: contas com troca, tabuada, divisão, partes do inteiro, sólidos, figuras planas, simetria, horas e minutos, litro, quilo e metro, chance, pesquisa e lógica. O jogo confere sozinho, com a voz do Zappy e sem teclado.",
     "curriculumFramework": null
   },
   "activities": [
@@ -5357,6 +5357,4213 @@
           "sourceNamespace": "sistemazero.matematica.olimpica",
           "sourceKey": "mo.explorador.jogo.intermediate.18",
           "skillKeys": ["extremos"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 2,
+            "to": 3
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.explorador.jogo.intermediate.19",
+      "contentVersion": 1,
+      "content": {
+        "title": "O depósito de mil",
+        "description": "Centenas e milhar: três rodadas para brincar, pensar e conferir.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Resolver as três rodadas de “O depósito de mil”, testando e conferindo cada ideia.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver a rodada 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver a rodada 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver a rodada 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["raciocinar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Dez centenas formam 1 milhar. Vamos montar números bem maiores?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Cada casa vale dez vezes a casa da direita. Escrevam números de placas e de casas e digam quanto vale cada algarismo.",
+          "Deixe a criança tocar e errar: o jogo mostra onde olhar de novo. Se ela pedir, toque em Dica juntos; não conte a resposta.",
+          "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
+        ],
+        "professionalGuidance": [
+          "R1: Monte o número 1205. → Isso! 1000 mais 200 mais 5. O zero guarda a casa vazia das dezenas. R2: Toque nos números do menor para o maior. → Isso! 899, 989, 998, 1001. Compare pela casa que vale mais. R3: Um número tem 7 centenas, 12 dezenas e 4 unidades. Que número é? → Isso! 12 dezenas são 1 centena e 2 dezenas. Fica 824.",
+          "Objetivo olímpico: valor de cada algarismo e ordem dos números (EF02MA01 a 03, EF03MA01 e 02); maior número com cartões e soma dos algarismos na OBMEP Mirim 1.",
+          "Observe: Diz quanto o algarismo vale na casa dele ou só o nome do algarismo? Compara pela casa que vale mais ou pelo último algarismo?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
+            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Rodada 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Monte o número 1205.",
+                    "hints": ["Uma casa fica vazia. Qual é?"],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "aula_exp_ano",
+                      "quadro": {
+                        "tipo": "blocos",
+                        "inicio": [0, 0, 0, 0],
+                        "alvo": 1205,
+                        "casas": 4
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "aula_exp_ano",
+                      "explanation": "Isso! 1000 mais 200 mais 5. O zero guarda a casa vazia das dezenas."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "decimal",
+                  "problemFamilyKey": "mo:jogo:deposito-de-mil",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.explorador.jogo.intermediate.19:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Rodada 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Toque nos números do menor para o maior.",
+                    "hints": ["Quem tem milhar é maior que quem só vai até as centenas."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "aula_exp_ano",
+                      "quadro": {
+                        "tipo": "ordenar",
+                        "itens": [
+                          {
+                            "texto": "989"
+                          },
+                          {
+                            "texto": "1001"
+                          },
+                          {
+                            "texto": "899"
+                          },
+                          {
+                            "texto": "998"
+                          }
+                        ]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "aula_exp_ano",
+                      "certo": [2, 0, 3, 1],
+                      "explanation": "Isso! 899, 989, 998, 1001. Compare pela casa que vale mais."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "decimal",
+                  "problemFamilyKey": "mo:jogo:deposito-de-mil",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.explorador.jogo.intermediate.19:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Rodada 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um número tem 7 centenas, 12 dezenas e 4 unidades. Que número é?",
+                    "hints": ["10 dezenas viram 1 centena."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "aula_exp_ano",
+                      "quadro": {
+                        "tipo": "blocos",
+                        "inicio": [0, 7, 12, 4],
+                        "alvo": 824,
+                        "casas": 3
+                      },
+                      "card": {
+                        "options": [
+                          {
+                            "kind": "numero",
+                            "value": 23
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 724
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 824
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 842
+                          },
+                          {
+                            "kind": "texto",
+                            "label": "7124"
+                          }
+                        ],
+                        "toyPrompt": "Troque 10 dezenas por 1 centena e leia o número."
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "aula_exp_ano",
+                      "explanation": "Isso! 12 dezenas são 1 centena e 2 dezenas. Fica 824.",
+                      "card": {
+                        "answer": 2,
+                        "reasons": [
+                          "Somou os algarismos das casas.",
+                          "Perdeu a centena da troca.",
+                          "",
+                          "Trocou dezena com unidade.",
+                          "Escreveu 12 numa casa só."
+                        ]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "decimal",
+                  "problemFamilyKey": "mo:jogo:deposito-de-mil",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.explorador.jogo.intermediate.19:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "ma-contagem-numeracao",
+          "secondaryAreas": [],
+          "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Números até 1000",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Cada jogo junta duas ideias numa mesma situação e pede um passo a mais: resolver em duas etapas, achar todos ou dois jeitos, ou conferir a resposta do Dedé ou da Debinha. Números até 999 e cada etapa visível no material. A rodada 1 mexe nas peças, a 2 mostra o mesmo problema desenhado e a 3 é o cartão de desafio com cinco alternativas, no formato das olimpíadas.",
+              "objective": "Resolver e conferir as rodadas de “O depósito de mil”.",
+              "prerequisites": ["O jogo do Básico da mesma aula: “O depósito de blocos”."],
+              "supports": [
+                "Voz do Zappy, frases curtas, números em algarismos (sem teclado), cartão com cinco alternativas lidas em voz alta, brinquedo para testar, alternativa por toque para todo arraste e telas próprias para o celular em pé."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.explorador.jogo.intermediate.19",
+          "skillKeys": ["decimal"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 2,
+            "to": 3
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.explorador.jogo.intermediate.20",
+      "contentVersion": 1,
+      "content": {
+        "title": "A estrada dos números",
+        "description": "A reta dos números: três rodadas para brincar, pensar e conferir.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Resolver as três rodadas de “A estrada dos números”, testando e conferindo cada ideia.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver a rodada 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver a rodada 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver a rodada 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["raciocinar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "A estrada vai do 0 ao 1000. Você sabe onde o ônibus para?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Na reta, o lugar conta o número. Risquem uma reta no papel, marquem o começo e o fim e adivinhem onde ficam outros números.",
+          "Deixe a criança tocar e errar: o jogo mostra onde olhar de novo. Se ela pedir, toque em Dica juntos; não conte a resposta.",
+          "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
+        ],
+        "professionalGuidance": [
+          "R1: Leve o pino até o 730. → Isso! 7 saltos de 100 e 3 de 10. R2: Monte três contas de menos diferentes que dão 50. → Isso! 100 menos 50 é igual a 90 menos 40: os dois números diminuem 10, e a diferença fica igual. R3: Que número fica bem no meio do caminho entre 200 e 400? → Isso! De 300 até 200 são 100, e de 300 até 400 também.",
+          "Objetivo olímpico: número e lugar na reta, vizinhos, estimativa e contas diferentes com o mesmo resultado (EF02MA02, EF03MA04 e 11); distância e meio do caminho no Canguru P.",
+          "Observe: Usa primeiro o salto grande e depois o pequeno? Olha de quanto em quanto vão as marcas antes de começar?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
+            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Rodada 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Leve o pino até o 730.",
+                    "hints": ["Primeiro os saltos de 100, depois os de 10."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "aula_exp_ano",
+                      "quadro": {
+                        "tipo": "reta",
+                        "min": 0,
+                        "max": 1000,
+                        "marcas": 100,
+                        "inicio": 0,
+                        "alvo": 730,
+                        "saltos": [100, 10],
+                        "mostraAlvo": false
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "aula_exp_ano",
+                      "explanation": "Isso! 7 saltos de 100 e 3 de 10."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "decimal",
+                  "problemFamilyKey": "mo:jogo:estrada-dos-numeros",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.explorador.jogo.intermediate.20:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Rodada 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Monte três contas de menos diferentes que dão 50.",
+                    "hints": ["Comece com 100. Quanto precisa sair para sobrar 50?"],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "aula_exp_ano",
+                      "quadro": {
+                        "tipo": "contas",
+                        "op": "-",
+                        "alvo": 50,
+                        "quantas": 3,
+                        "max": 150,
+                        "passo": 10
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "aula_exp_ano",
+                      "explanation": "Isso! 100 menos 50 é igual a 90 menos 40: os dois números diminuem 10, e a diferença fica igual."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "decimal",
+                  "problemFamilyKey": "mo:jogo:estrada-dos-numeros",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.explorador.jogo.intermediate.20:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Rodada 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Que número fica bem no meio do caminho entre 200 e 400?",
+                    "hints": ["A distância até o 200 e até o 400 precisa ser igual."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "aula_exp_ano",
+                      "quadro": {
+                        "tipo": "reta",
+                        "min": 200,
+                        "max": 400,
+                        "marcas": 50,
+                        "inicio": 200,
+                        "alvo": 300,
+                        "saltos": [50],
+                        "mostraAlvo": false
+                      },
+                      "card": {
+                        "options": [
+                          {
+                            "kind": "numero",
+                            "value": 200
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 250
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 300
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 350
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 600
+                          }
+                        ],
+                        "toyPrompt": "Leve o pino até ele ficar à mesma distância das duas pontas."
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "aula_exp_ano",
+                      "explanation": "Isso! De 300 até 200 são 100, e de 300 até 400 também.",
+                      "card": {
+                        "answer": 2,
+                        "reasons": [
+                          "Esse é o começo. A distância até ele é zero.",
+                          "Está mais perto do 200.",
+                          "",
+                          "Está mais perto do 400.",
+                          "Somou os dois números."
+                        ]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "decimal",
+                  "problemFamilyKey": "mo:jogo:estrada-dos-numeros",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.explorador.jogo.intermediate.20:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "ma-contagem-numeracao",
+          "secondaryAreas": [],
+          "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Reta numérica",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Cada jogo junta duas ideias numa mesma situação e pede um passo a mais: resolver em duas etapas, achar todos ou dois jeitos, ou conferir a resposta do Dedé ou da Debinha. Números até 999 e cada etapa visível no material. A rodada 1 mexe nas peças, a 2 mostra o mesmo problema desenhado e a 3 é o cartão de desafio com cinco alternativas, no formato das olimpíadas.",
+              "objective": "Resolver e conferir as rodadas de “A estrada dos números”.",
+              "prerequisites": ["O jogo do Básico da mesma aula: “O pino na reta”."],
+              "supports": [
+                "Voz do Zappy, frases curtas, números em algarismos (sem teclado), cartão com cinco alternativas lidas em voz alta, brinquedo para testar, alternativa por toque para todo arraste e telas próprias para o celular em pé."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.explorador.jogo.intermediate.20",
+          "skillKeys": ["decimal"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 2,
+            "to": 3
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.explorador.jogo.intermediate.21",
+      "contentVersion": 1,
+      "content": {
+        "title": "Duas trocas na conta",
+        "description": "Somar e tirar com troca: três rodadas para brincar, pensar e conferir.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Resolver as três rodadas de “Duas trocas na conta”, testando e conferindo cada ideia.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver a rodada 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver a rodada 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver a rodada 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["raciocinar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Agora a máquina pode trocar duas vezes na mesma conta. Vamos?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Na conta armada, dez de uma casa viram um da casa ao lado. Façam a conta com notas de 10 e moedas de 1 antes de escrever.",
+          "Deixe a criança tocar e errar: o jogo mostra onde olhar de novo. Se ela pedir, toque em Dica juntos; não conte a resposta.",
+          "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
+        ],
+        "professionalGuidance": [
+          "R1: 156 mais 78. Faça as duas trocas. → Isso! Uma dezena e uma centena vieram das trocas: 234. R2: De 203, tire 85. Não há dezenas: abra 1 centena. → Isso! 203 menos 85 são 118. E 118 mais 85 volta para 203. R3: A biblioteca tinha 245 livros. Chegaram 138 e depois 27 foram emprestados. Quantos ficaram? → Isso! 245 mais 138 são 383. Menos 27 ficam 356.",
+          "Objetivo olímpico: adição e subtração com troca, conferência e estimativa (EF02MA05 e 06, EF03MA03, 05 e 06); problemas de uma e de duas contas na Mirim 1 e no Canguru P.",
+          "Observe: Troca dez unidades por uma dezena ou escreve dois algarismos numa casa só? Quando falta unidade para tirar, abre uma dezena ou inverte os algarismos?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
+            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Rodada 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "156 mais 78. Faça as duas trocas.",
+                    "hints": ["Troque 10 unidades. Depois olhe as dezenas: passaram de 9?"],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "aula_exp_ano",
+                      "quadro": {
+                        "tipo": "blocos",
+                        "inicio": [0, 1, 12, 14],
+                        "alvo": 234,
+                        "casas": 3,
+                        "conta": {
+                          "a": 156,
+                          "b": 78,
+                          "op": "+"
+                        }
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "aula_exp_ano",
+                      "explanation": "Isso! Uma dezena e uma centena vieram das trocas: 234."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "operacoes",
+                  "problemFamilyKey": "mo:jogo:duas-trocas-na-conta",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.explorador.jogo.intermediate.21:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Rodada 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "De 203, tire 85. Não há dezenas: abra 1 centena.",
+                    "hints": ["A centena vira 10 dezenas. Abra uma delas em 10 unidades."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "aula_exp_ano",
+                      "quadro": {
+                        "tipo": "blocos",
+                        "inicio": [0, 2, 0, 3],
+                        "alvo": 118,
+                        "casas": 3,
+                        "conta": {
+                          "a": 203,
+                          "b": 85,
+                          "op": "-"
+                        }
+                      },
+                      "depois": "Que conta confere o resultado?",
+                      "cartas": ["118 + 85 = 203", "203 + 85 = 288", "203 + 118 = 321"]
+                    },
+                    "solution": {
+                      "mechanic": "aula_exp_ano",
+                      "resposta": 0,
+                      "porques": [
+                        "",
+                        "Junte o que ficou com o que saiu.",
+                        "O 203 já é o total do começo."
+                      ],
+                      "explanation": "Isso! 203 menos 85 são 118. E 118 mais 85 volta para 203."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "operacoes",
+                  "problemFamilyKey": "mo:jogo:duas-trocas-na-conta",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.explorador.jogo.intermediate.21:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Rodada 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A biblioteca tinha 245 livros. Chegaram 138 e depois 27 foram emprestados. Quantos ficaram?",
+                    "hints": ["São duas contas: uma junta e a outra tira."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "aula_exp_ano",
+                      "quadro": {
+                        "tipo": "blocos",
+                        "inicio": [0, 3, 7, 13],
+                        "alvo": 356,
+                        "casas": 3
+                      },
+                      "card": {
+                        "options": [
+                          {
+                            "kind": "numero",
+                            "value": 218
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 356
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 366
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 383
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 410
+                          }
+                        ],
+                        "toyPrompt": "Já juntamos 245 e 138. Tire 2 dezenas e 7 unidades."
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "aula_exp_ano",
+                      "explanation": "Isso! 245 mais 138 são 383. Menos 27 ficam 356.",
+                      "card": {
+                        "answer": 1,
+                        "reasons": [
+                          "Faltou juntar os que chegaram.",
+                          "",
+                          "Confira as dezenas que saíram.",
+                          "Faltou tirar os emprestados.",
+                          "Os emprestados saíram. Não some."
+                        ]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "operacoes",
+                  "problemFamilyKey": "mo:jogo:duas-trocas-na-conta",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.explorador.jogo.intermediate.21:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "ma-operacoes-calculo",
+          "secondaryAreas": [],
+          "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Adição e subtração",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Cada jogo junta duas ideias numa mesma situação e pede um passo a mais: resolver em duas etapas, achar todos ou dois jeitos, ou conferir a resposta do Dedé ou da Debinha. Números até 999 e cada etapa visível no material. A rodada 1 mexe nas peças, a 2 mostra o mesmo problema desenhado e a 3 é o cartão de desafio com cinco alternativas, no formato das olimpíadas.",
+              "objective": "Resolver e conferir as rodadas de “Duas trocas na conta”.",
+              "prerequisites": ["O jogo do Básico da mesma aula: “A máquina de trocar”."],
+              "supports": [
+                "Voz do Zappy, frases curtas, números em algarismos (sem teclado), cartão com cinco alternativas lidas em voz alta, brinquedo para testar, alternativa por toque para todo arraste e telas próprias para o celular em pé."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.explorador.jogo.intermediate.21",
+          "skillKeys": ["operacoes"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 2,
+            "to": 3
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.explorador.jogo.intermediate.22",
+      "contentVersion": 1,
+      "content": {
+        "title": "A fábrica de fileiras",
+        "description": "Grupos iguais e tabuada: três rodadas para brincar, pensar e conferir.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Resolver as três rodadas de “A fábrica de fileiras”, testando e conferindo cada ideia.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver a rodada 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver a rodada 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver a rodada 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["raciocinar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "A fábrica faz fileiras iguais o dia todo. Vamos usar a tabuada?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Vezes conta grupos do mesmo tamanho. Procurem fileiras iguais em casa: ovos, azulejos, rodas de carrinhos.",
+          "Deixe a criança tocar e errar: o jogo mostra onde olhar de novo. Se ela pedir, toque em Dica juntos; não conte a resposta.",
+          "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
+        ],
+        "professionalGuidance": [
+          "R1: Monte 6 vezes 5. → Isso! 5, 10, 15, 20, 25, 30. R2: Monte 4 vezes 3. → Isso! O dobro de fileiras dá o dobro do total: 24. R3: Um teatro tem 8 fileiras com 5 cadeiras. Três cadeiras estão quebradas. Quantas dá para usar? → Isso! 8 vezes 5 são 40, menos 3 são 37.",
+          "Objetivo olímpico: grupos iguais, tabuada e problema inventado (EF02MA07, EF03MA03 e 07); mesas, rodas e fileiras na Mirim 1 e no Canguru P.",
+          "Observe: Separa a quantidade de grupos da quantidade em cada grupo? Conta de um em um ou já conta de grupo em grupo?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
+            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Rodada 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Monte 6 vezes 5.",
+                    "hints": ["São 6 fileiras com 5 em cada uma."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "aula_exp_ano",
+                      "quadro": {
+                        "tipo": "grupos",
+                        "figura": "estrela",
+                        "grupos": 6,
+                        "cada": 5,
+                        "mexe": "ambos"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "aula_exp_ano",
+                      "explanation": "Isso! 5, 10, 15, 20, 25, 30."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "operacoes",
+                  "problemFamilyKey": "mo:jogo:fabrica-de-fileiras",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.explorador.jogo.intermediate.22:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Rodada 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Monte 4 vezes 3.",
+                    "hints": ["Quatro fileiras com 3 em cada uma."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "aula_exp_ano",
+                      "quadro": {
+                        "tipo": "grupos",
+                        "figura": "flor",
+                        "grupos": 4,
+                        "cada": 3,
+                        "mexe": "ambos"
+                      },
+                      "depois": "4 vezes 3 são 12. E 8 vezes 3?",
+                      "cartas": ["15", "24", "11"]
+                    },
+                    "solution": {
+                      "mechanic": "aula_exp_ano",
+                      "resposta": 1,
+                      "porques": [
+                        "Somou uma fileira só. São mais 4 fileiras.",
+                        "",
+                        "Esse é 8 mais 3."
+                      ],
+                      "explanation": "Isso! O dobro de fileiras dá o dobro do total: 24."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "operacoes",
+                  "problemFamilyKey": "mo:jogo:fabrica-de-fileiras",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.explorador.jogo.intermediate.22:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Rodada 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um teatro tem 8 fileiras com 5 cadeiras. Três cadeiras estão quebradas. Quantas dá para usar?",
+                    "hints": ["Primeiro todas as cadeiras. Depois tire as quebradas."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "aula_exp_ano",
+                      "quadro": {
+                        "tipo": "grupos",
+                        "figura": "quadrado",
+                        "grupos": 8,
+                        "cada": 5,
+                        "mexe": "ambos"
+                      },
+                      "card": {
+                        "options": [
+                          {
+                            "kind": "numero",
+                            "value": 10
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 16
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 37
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 40
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 43
+                          }
+                        ],
+                        "toyPrompt": "Monte as 8 fileiras com 5 cadeiras. Depois pense nas quebradas."
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "aula_exp_ano",
+                      "explanation": "Isso! 8 vezes 5 são 40, menos 3 são 37.",
+                      "card": {
+                        "answer": 2,
+                        "reasons": [
+                          "Somou 8 e 5 e tirou 3. São 8 grupos de 5.",
+                          "Somou tudo. São 8 grupos de 5.",
+                          "",
+                          "Faltou tirar as quebradas.",
+                          "As quebradas saem da conta."
+                        ]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "operacoes",
+                  "problemFamilyKey": "mo:jogo:fabrica-de-fileiras",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.explorador.jogo.intermediate.22:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "ma-operacoes-calculo",
+          "secondaryAreas": [],
+          "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Multiplicação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Cada jogo junta duas ideias numa mesma situação e pede um passo a mais: resolver em duas etapas, achar todos ou dois jeitos, ou conferir a resposta do Dedé ou da Debinha. Números até 999 e cada etapa visível no material. A rodada 1 mexe nas peças, a 2 mostra o mesmo problema desenhado e a 3 é o cartão de desafio com cinco alternativas, no formato das olimpíadas.",
+              "objective": "Resolver e conferir as rodadas de “A fábrica de fileiras”.",
+              "prerequisites": ["O jogo do Básico da mesma aula: “A horta em fileiras”."],
+              "supports": [
+                "Voz do Zappy, frases curtas, números em algarismos (sem teclado), cartão com cinco alternativas lidas em voz alta, brinquedo para testar, alternativa por toque para todo arraste e telas próprias para o celular em pé."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.explorador.jogo.intermediate.22",
+          "skillKeys": ["operacoes"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 2,
+            "to": 3
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.explorador.jogo.intermediate.23",
+      "contentVersion": 1,
+      "content": {
+        "title": "A partilha dos piratas",
+        "description": "Dividir, dobro, metade e terça parte: três rodadas para brincar, pensar e conferir.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Resolver as três rodadas de “A partilha dos piratas”, testando e conferindo cada ideia.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver a rodada 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver a rodada 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver a rodada 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["raciocinar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Os piratas repartem o tesouro sem briga: tudo igual. Você ajuda?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Repartir é dar o mesmo tanto para cada um. Dividam frutas ou lápis e digam o nome da parte: metade, terça parte, quarta parte.",
+          "Deixe a criança tocar e errar: o jogo mostra onde olhar de novo. Se ela pedir, toque em Dica juntos; não conte a resposta.",
+          "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
+        ],
+        "professionalGuidance": [
+          "R1: Reparta 24 estrelas em 4 partes iguais. Cada uma é a quarta parte. → Isso! A quarta parte de 24 é 6. R2: Invente um problema para a conta 30 dividido por 5. → Isso! 5 vezes 6 são 30. Então 30 dividido por 5 é 6. R3: Téo tinha 18 livros e deu a terça parte. Com quantos ele ficou? → Isso! A terça parte é 6. De 18, saem 6 e ficam 12.",
+          "Objetivo olímpico: dividir em partes iguais, dobro, metade, triplo, terça parte e problema inventado (EF02MA08, EF03MA08 e 09); “ficou com a metade do que sobrou” na Mirim 1.",
+          "Observe: As partes ficam iguais? Troca a quantidade de partes pela quantidade dentro de cada parte?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
+            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Rodada 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Reparta 24 estrelas em 4 partes iguais. Cada uma é a quarta parte.",
+                    "hints": ["Dê uma para cada parte, várias vezes."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "aula_exp_ano",
+                      "quadro": {
+                        "tipo": "partes",
+                        "figura": "estrela",
+                        "total": 24,
+                        "partes": 4
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "aula_exp_ano",
+                      "explanation": "Isso! A quarta parte de 24 é 6."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "operacoes",
+                  "problemFamilyKey": "mo:jogo:partilha-dos-piratas",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.explorador.jogo.intermediate.23:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Rodada 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Invente um problema para a conta 30 dividido por 5.",
+                    "hints": ["O total vem primeiro. Depois, em quantas partes repartir."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "aula_exp_ano",
+                      "quadro": {
+                        "tipo": "problema",
+                        "partes": [
+                          {
+                            "opcoes": ["A pirata Lia", "O pirata Téo", "A pirata Bia"]
+                          },
+                          {
+                            "texto": "repartiu"
+                          },
+                          {
+                            "opcoes": ["5", "30"]
+                          },
+                          {
+                            "opcoes": ["moedas", "pérolas", "conchas"]
+                          },
+                          {
+                            "texto": "igualmente em"
+                          },
+                          {
+                            "opcoes": ["30 baús", "5 baús"]
+                          },
+                          {
+                            "texto": "."
+                          },
+                          {
+                            "opcoes": ["Quantas há em cada baú?", "Quantas são ao todo?"]
+                          }
+                        ]
+                      },
+                      "depois": "Que conta de vezes confere a resposta?",
+                      "cartas": ["5 × 6 = 30", "5 × 5 = 25", "30 × 5 = 150"]
+                    },
+                    "solution": {
+                      "mechanic": "aula_exp_ano",
+                      "porItem": [
+                        "",
+                        "O primeiro número da conta é o total que vai ser repartido.",
+                        "",
+                        "O segundo número diz em quantas partes iguais repartir.",
+                        "O total já está na história. Pergunte quanto fica em cada baú."
+                      ],
+                      "aceita": [[0, 1, 2], [1], [0, 1, 2], [1], [0]],
+                      "resposta": 0,
+                      "porques": [
+                        "",
+                        "Com 5 em cada baú, ainda sobram moedas.",
+                        "O 30 é o total. Quantas em cada baú, 5 vezes, dão 30?"
+                      ],
+                      "explanation": "Isso! 5 vezes 6 são 30. Então 30 dividido por 5 é 6."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "operacoes",
+                  "problemFamilyKey": "mo:jogo:partilha-dos-piratas",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.explorador.jogo.intermediate.23:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Rodada 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Téo tinha 18 livros e deu a terça parte. Com quantos ele ficou?",
+                    "hints": ["Reparta em 3 montes. Ele deu só um deles."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "aula_exp_ano",
+                      "quadro": {
+                        "tipo": "partes",
+                        "figura": "livro",
+                        "total": 18,
+                        "partes": 3
+                      },
+                      "card": {
+                        "options": [
+                          {
+                            "kind": "numero",
+                            "value": 6
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 9
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 12
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 15
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 21
+                          }
+                        ],
+                        "toyPrompt": "Reparta em 3 montes iguais. Um monte vai embora."
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "aula_exp_ano",
+                      "explanation": "Isso! A terça parte é 6. De 18, saem 6 e ficam 12.",
+                      "card": {
+                        "answer": 2,
+                        "reasons": [
+                          "Esse é o que ele deu.",
+                          "Essa é a metade.",
+                          "",
+                          "Tirou 3. A terça parte de 18 é maior.",
+                          "Ele deu livros. A quantidade diminui."
+                        ]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "operacoes",
+                  "problemFamilyKey": "mo:jogo:partilha-dos-piratas",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.explorador.jogo.intermediate.23:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "ma-operacoes-calculo",
+          "secondaryAreas": [],
+          "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Divisão",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Cada jogo junta duas ideias numa mesma situação e pede um passo a mais: resolver em duas etapas, achar todos ou dois jeitos, ou conferir a resposta do Dedé ou da Debinha. Números até 999 e cada etapa visível no material. A rodada 1 mexe nas peças, a 2 mostra o mesmo problema desenhado e a 3 é o cartão de desafio com cinco alternativas, no formato das olimpíadas.",
+              "objective": "Resolver e conferir as rodadas de “A partilha dos piratas”.",
+              "prerequisites": ["O jogo do Básico da mesma aula: “O lanche repartido”."],
+              "supports": [
+                "Voz do Zappy, frases curtas, números em algarismos (sem teclado), cartão com cinco alternativas lidas em voz alta, brinquedo para testar, alternativa por toque para todo arraste e telas próprias para o celular em pé."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.explorador.jogo.intermediate.23",
+          "skillKeys": ["operacoes"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 2,
+            "to": 3
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.explorador.jogo.intermediate.24",
+      "contentVersion": 1,
+      "content": {
+        "title": "A barra de chocolate",
+        "description": "Metade, terça, quarta, quinta e décima parte: três rodadas para brincar, pensar e conferir.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Resolver as três rodadas de “A barra de chocolate”, testando e conferindo cada ideia.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver a rodada 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver a rodada 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver a rodada 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["raciocinar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Quinta parte, décima parte: em quantos pedaços a barra foi cortada?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "O nome da parte diz em quantos pedaços iguais o inteiro foi cortado. Dobrem papéis e comparem: quanto mais pedaços, menor cada um.",
+          "Deixe a criança tocar e errar: o jogo mostra onde olhar de novo. Se ela pedir, toque em Dica juntos; não conte a resposta.",
+          "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
+        ],
+        "professionalGuidance": [
+          "R1: A barra tem 5 partes iguais. Pinte a quinta parte. → Isso! Cinco quintas partes formam a barra inteira. R2: Agora a mesma barra tem 10 partes iguais. Pinte a décima parte. → Isso! A quinta parte é maior. Cortar em mais partes deixa cada uma menor. R3: Um livro tem 20 páginas. Ana leu a quarta parte. Quantas páginas faltam? → Isso! A quarta parte de 20 é 5. Faltam 15.",
+          "Objetivo olímpico: metade, terça, quarta, quinta e décima parte de um inteiro e de uma coleção (EF03MA09); metade e um terço no Canguru P.",
+          "Observe: Acha que a quarta parte é maior que a metade porque 4 é maior que 2? Numa coleção, reparte antes de contar a parte?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
+            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Rodada 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A barra tem 5 partes iguais. Pinte a quinta parte.",
+                    "hints": ["Quinta parte: uma das cinco partes iguais."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "aula_exp_ano",
+                      "quadro": {
+                        "tipo": "pintar",
+                        "forma": "barra",
+                        "partes": 5,
+                        "alvo": 1
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "aula_exp_ano",
+                      "explanation": "Isso! Cinco quintas partes formam a barra inteira."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "operacoes",
+                  "problemFamilyKey": "mo:jogo:barra-de-chocolate",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.explorador.jogo.intermediate.24:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Rodada 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Agora a mesma barra tem 10 partes iguais. Pinte a décima parte.",
+                    "hints": ["Mais partes na mesma barra: cada uma fica maior ou menor?"],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "aula_exp_ano",
+                      "quadro": {
+                        "tipo": "pintar",
+                        "forma": "barra",
+                        "partes": 10,
+                        "alvo": 1
+                      },
+                      "depois": "Na mesma barra, qual pedaço é maior?",
+                      "cartas": ["a quinta parte", "a décima parte"]
+                    },
+                    "solution": {
+                      "mechanic": "aula_exp_ano",
+                      "resposta": 0,
+                      "porques": ["", "Dez pedaços na mesma barra ficam menores que cinco."],
+                      "explanation": "Isso! A quinta parte é maior. Cortar em mais partes deixa cada uma menor."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "operacoes",
+                  "problemFamilyKey": "mo:jogo:barra-de-chocolate",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.explorador.jogo.intermediate.24:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Rodada 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um livro tem 20 páginas. Ana leu a quarta parte. Quantas páginas faltam?",
+                    "hints": ["Ache a quarta parte e veja o que sobra."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "aula_exp_ano",
+                      "quadro": {
+                        "tipo": "pintar",
+                        "forma": "malha",
+                        "partes": 20,
+                        "alvo": 5,
+                        "colunas": 5
+                      },
+                      "card": {
+                        "options": [
+                          {
+                            "kind": "numero",
+                            "value": 4
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 5
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 10
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 15
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 16
+                          }
+                        ],
+                        "toyPrompt": "Cada fileira é uma quarta parte. Pinte as páginas lidas."
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "aula_exp_ano",
+                      "explanation": "Isso! A quarta parte de 20 é 5. Faltam 15.",
+                      "card": {
+                        "answer": 3,
+                        "reasons": [
+                          "Quatro são as partes.",
+                          "Essas ela já leu.",
+                          "Essa é a metade.",
+                          "",
+                          "Tirou 4. A quarta parte de 20 é outra."
+                        ]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "operacoes",
+                  "problemFamilyKey": "mo:jogo:barra-de-chocolate",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.explorador.jogo.intermediate.24:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "ma-operacoes-calculo",
+          "secondaryAreas": [],
+          "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Partes do inteiro",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Cada jogo junta duas ideias numa mesma situação e pede um passo a mais: resolver em duas etapas, achar todos ou dois jeitos, ou conferir a resposta do Dedé ou da Debinha. Números até 999 e cada etapa visível no material. A rodada 1 mexe nas peças, a 2 mostra o mesmo problema desenhado e a 3 é o cartão de desafio com cinco alternativas, no formato das olimpíadas.",
+              "objective": "Resolver e conferir as rodadas de “A barra de chocolate”.",
+              "prerequisites": ["O jogo do Básico da mesma aula: “Pizza em partes iguais”."],
+              "supports": [
+                "Voz do Zappy, frases curtas, números em algarismos (sem teclado), cartão com cinco alternativas lidas em voz alta, brinquedo para testar, alternativa por toque para todo arraste e telas próprias para o celular em pé."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.explorador.jogo.intermediate.24",
+          "skillKeys": ["operacoes"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 2,
+            "to": 3
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.explorador.jogo.intermediate.25",
+      "contentVersion": 1,
+      "content": {
+        "title": "A fábrica de embalagens",
+        "description": "Sólidos e planificações: três rodadas para brincar, pensar e conferir.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Resolver as três rodadas de “A fábrica de embalagens”, testando e conferindo cada ideia.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver a rodada 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver a rodada 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver a rodada 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["raciocinar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Toda caixa começa como um papel aberto. Que sólido cada um forma?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Abram caixas vazias e olhem o papel aberto: é a planificação. Contem as faces e tentem fechar de novo.",
+          "Deixe a criança tocar e errar: o jogo mostra onde olhar de novo. Se ela pedir, toque em Dica juntos; não conte a resposta.",
+          "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
+        ],
+        "professionalGuidance": [
+          "R1: Leve cada caixa aberta ao sólido que ela forma. → Isso! O papel aberto é a planificação do sólido. R2: Só faces planas ou com parte redonda? Separe os sólidos. → Isso! A pirâmide de base quadrada tem 4 triângulos e 1 quadrado: 5 faces. R3: Tenho 6 faces, 8 vértices e 12 arestas. Nem todas as minhas faces são quadrados. Quem sou eu? → Isso! O bloco retangular tem 6 faces, 8 vértices e 12 arestas, como o cubo, mas as faces não são todas quadradas.",
+          "Objetivo olímpico: sólidos, faces e planificação (EF02MA14, EF03MA13 e 14); dado, blocos e pirâmides na Mirim 1 e no Canguru P.",
+          "Observe: Reconhece o sólido pelas faces ou só pelo objeto? Conta também as faces escondidas atrás e embaixo?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
+            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Rodada 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Leve cada caixa aberta ao sólido que ela forma.",
+                    "hints": ["Quadrados iguais, retângulos ou parte curva?"],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "aula_exp_ano",
+                      "quadro": {
+                        "tipo": "separar",
+                        "itens": [
+                          {
+                            "figura": "planta-cone"
+                          },
+                          {
+                            "figura": "planta-paralelepipedo"
+                          },
+                          {
+                            "figura": "planta-cubo"
+                          }
+                        ],
+                        "destinos": [
+                          {
+                            "texto": "cubo",
+                            "figura": "cubo"
+                          },
+                          {
+                            "texto": "bloco retangular",
+                            "figura": "paralelepipedo"
+                          },
+                          {
+                            "texto": "cone",
+                            "figura": "cone"
+                          }
+                        ]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "aula_exp_ano",
+                      "certo": [2, 1, 0],
+                      "porItem": [
+                        "Um círculo só e uma parte que se enrola.",
+                        "São 6 retângulos.",
+                        "São 6 quadrados iguais."
+                      ],
+                      "explanation": "Isso! O papel aberto é a planificação do sólido."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "cubos",
+                  "problemFamilyKey": "mo:jogo:fabrica-de-embalagens",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.explorador.jogo.intermediate.25:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Rodada 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Só faces planas ou com parte redonda? Separe os sólidos.",
+                    "hints": ["Passe o dedo em volta. Ele faz curva?"],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "aula_exp_ano",
+                      "quadro": {
+                        "tipo": "separar",
+                        "itens": [
+                          {
+                            "figura": "cubo"
+                          },
+                          {
+                            "figura": "cone"
+                          },
+                          {
+                            "figura": "piramide"
+                          },
+                          {
+                            "figura": "cilindro"
+                          },
+                          {
+                            "figura": "esfera"
+                          }
+                        ],
+                        "destinos": [
+                          {
+                            "texto": "só faces planas"
+                          },
+                          {
+                            "texto": "com parte redonda"
+                          }
+                        ]
+                      },
+                      "depois": "Quantas faces tem a pirâmide de base quadrada?",
+                      "cartas": ["4", "5", "6"]
+                    },
+                    "solution": {
+                      "mechanic": "aula_exp_ano",
+                      "certo": [0, 1, 0, 1, 1],
+                      "resposta": 1,
+                      "porques": ["Faltou o quadrado de baixo.", "", "Seis são as faces do cubo."],
+                      "explanation": "Isso! A pirâmide de base quadrada tem 4 triângulos e 1 quadrado: 5 faces."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "cubos",
+                  "problemFamilyKey": "mo:jogo:fabrica-de-embalagens",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.explorador.jogo.intermediate.25:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Rodada 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Tenho 6 faces, 8 vértices e 12 arestas. Nem todas as minhas faces são quadrados. Quem sou eu?",
+                    "hints": ["Quem tem 8 cantos é o cubo ou o bloco retangular."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "aula_exp_ano",
+                      "quadro": {
+                        "tipo": "separar",
+                        "itens": [
+                          {
+                            "figura": "cubo"
+                          },
+                          {
+                            "figura": "paralelepipedo"
+                          },
+                          {
+                            "figura": "piramide"
+                          }
+                        ],
+                        "destinos": [
+                          {
+                            "texto": "8 vértices"
+                          },
+                          {
+                            "texto": "5 vértices"
+                          }
+                        ]
+                      },
+                      "card": {
+                        "options": [
+                          {
+                            "kind": "texto",
+                            "label": "bloco retangular",
+                            "figura": "paralelepipedo"
+                          },
+                          {
+                            "kind": "texto",
+                            "label": "cubo",
+                            "figura": "cubo"
+                          },
+                          {
+                            "kind": "texto",
+                            "label": "pirâmide",
+                            "figura": "piramide"
+                          },
+                          {
+                            "kind": "texto",
+                            "label": "cilindro",
+                            "figura": "cilindro"
+                          },
+                          {
+                            "kind": "texto",
+                            "label": "cone",
+                            "figura": "cone"
+                          }
+                        ],
+                        "toyPrompt": "Conte os cantos de cada sólido e separe."
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "aula_exp_ano",
+                      "certo": [0, 0, 1],
+                      "explanation": "Isso! O bloco retangular tem 6 faces, 8 vértices e 12 arestas, como o cubo, mas as faces não são todas quadradas.",
+                      "card": {
+                        "answer": 0,
+                        "reasons": [
+                          "",
+                          "No cubo, todas as faces são quadrados.",
+                          "Ela tem 5 faces.",
+                          "Ele tem parte redonda.",
+                          "Ele tem parte redonda."
+                        ]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "cubos",
+                  "problemFamilyKey": "mo:jogo:fabrica-de-embalagens",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.explorador.jogo.intermediate.25:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "ma-formas-transformacoes",
+          "secondaryAreas": [],
+          "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Sólidos e planificação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Cada jogo junta duas ideias numa mesma situação e pede um passo a mais: resolver em duas etapas, achar todos ou dois jeitos, ou conferir a resposta do Dedé ou da Debinha. Números até 999 e cada etapa visível no material. A rodada 1 mexe nas peças, a 2 mostra o mesmo problema desenhado e a 3 é o cartão de desafio com cinco alternativas, no formato das olimpíadas.",
+              "objective": "Resolver e conferir as rodadas de “A fábrica de embalagens”.",
+              "prerequisites": ["O jogo do Básico da mesma aula: “O museu das formas”."],
+              "supports": [
+                "Voz do Zappy, frases curtas, números em algarismos (sem teclado), cartão com cinco alternativas lidas em voz alta, brinquedo para testar, alternativa por toque para todo arraste e telas próprias para o celular em pé."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.explorador.jogo.intermediate.25",
+          "skillKeys": ["cubos"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 2,
+            "to": 3
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.explorador.jogo.intermediate.26",
+      "contentVersion": 1,
+      "content": {
+        "title": "O quebra-cabeça dos lados",
+        "description": "Figuras planas e congruentes: três rodadas para brincar, pensar e conferir.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Resolver as três rodadas de “O quebra-cabeça dos lados”, testando e conferindo cada ideia.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver a rodada 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver a rodada 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver a rodada 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["raciocinar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Lados paralelos nunca se encontram. Quem tem um par? Quem tem dois?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Olhem os lados e os cantos, não a posição. Recortem figuras, girem e ponham uma sobre a outra: se combinam, são congruentes.",
+          "Deixe a criança tocar e errar: o jogo mostra onde olhar de novo. Se ela pedir, toque em Dica juntos; não conte a resposta.",
+          "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
+        ],
+        "professionalGuidance": [
+          "R1: Quantos pares de lados paralelos? Separe as figuras. → Isso! O trapézio tem um par. Retângulo, quadrado e paralelogramo têm dois. R2: Deslize a figura 4 casas para a direita e 1 para baixo. → Isso! Deslizar não muda lados nem cantos: as figuras são congruentes. R3: Quantos lados têm, juntos, 2 triângulos e 1 trapézio? → Isso! 3 mais 3 mais 4 são 10 lados.",
+          "Objetivo olímpico: figuras planas, lados paralelos e congruência (EF02MA15, EF03MA15 e 16); contar e compor figuras na Mirim 1 e no Canguru P.",
+          "Observe: Muda o nome da figura quando ela está girada? Confere os lados e os cantos para dizer que duas figuras são iguais?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
+            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Rodada 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quantos pares de lados paralelos? Separe as figuras.",
+                    "hints": ["Se dois lados nunca se encontram, são paralelos."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "aula_exp_ano",
+                      "quadro": {
+                        "tipo": "separar",
+                        "itens": [
+                          {
+                            "figura": "trapezio"
+                          },
+                          {
+                            "figura": "retangulo"
+                          },
+                          {
+                            "figura": "paralelogramo"
+                          },
+                          {
+                            "figura": "trapezio",
+                            "gira": 180
+                          },
+                          {
+                            "figura": "quadrado"
+                          }
+                        ],
+                        "destinos": [
+                          {
+                            "texto": "1 par"
+                          },
+                          {
+                            "texto": "2 pares"
+                          }
+                        ]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "aula_exp_ano",
+                      "certo": [0, 1, 1, 0, 1],
+                      "explanation": "Isso! O trapézio tem um par. Retângulo, quadrado e paralelogramo têm dois."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "formas-e-posicoes",
+                  "problemFamilyKey": "mo:jogo:quebra-cabeca-dos-lados",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.explorador.jogo.intermediate.26:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Rodada 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Deslize a figura 4 casas para a direita e 1 para baixo.",
+                    "hints": ["Leve uma casa por vez, sempre com o mesmo caminho."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "aula_exp_ano",
+                      "quadro": {
+                        "tipo": "malha",
+                        "modo": "deslizar",
+                        "colunas": 9,
+                        "linhas": 5,
+                        "modelo": [1, 9, 10, 11, 20],
+                        "desloca": [4, 1]
+                      },
+                      "depois": "A figura nova é como em relação à azul?",
+                      "cartas": ["congruente a ela", "maior que ela", "menor que ela"]
+                    },
+                    "solution": {
+                      "mechanic": "aula_exp_ano",
+                      "resposta": 0,
+                      "porques": ["", "Conte as casas das duas.", "Conte as casas das duas."],
+                      "explanation": "Isso! Deslizar não muda lados nem cantos: as figuras são congruentes."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "formas-e-posicoes",
+                  "problemFamilyKey": "mo:jogo:quebra-cabeca-dos-lados",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.explorador.jogo.intermediate.26:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Rodada 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quantos lados têm, juntos, 2 triângulos e 1 trapézio?",
+                    "hints": ["Conte os lados de cada figura e some."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "aula_exp_ano",
+                      "quadro": {
+                        "tipo": "separar",
+                        "itens": [
+                          {
+                            "figura": "triangulo"
+                          },
+                          {
+                            "figura": "trapezio"
+                          },
+                          {
+                            "figura": "triangulo"
+                          }
+                        ],
+                        "destinos": [
+                          {
+                            "texto": "3 lados"
+                          },
+                          {
+                            "texto": "4 lados"
+                          }
+                        ]
+                      },
+                      "card": {
+                        "options": [
+                          {
+                            "kind": "numero",
+                            "value": 3
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 6
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 7
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 9
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 10
+                          }
+                        ],
+                        "toyPrompt": "Separe as figuras pelo número de lados e some."
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "aula_exp_ano",
+                      "certo": [0, 1, 0],
+                      "explanation": "Isso! 3 mais 3 mais 4 são 10 lados.",
+                      "card": {
+                        "answer": 4,
+                        "reasons": [
+                          "Três são as figuras.",
+                          "Contou só os triângulos.",
+                          "Faltou um triângulo.",
+                          "O trapézio tem 4 lados.",
+                          ""
+                        ]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "formas-e-posicoes",
+                  "problemFamilyKey": "mo:jogo:quebra-cabeca-dos-lados",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.explorador.jogo.intermediate.26:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "ma-formas-transformacoes",
+          "secondaryAreas": [],
+          "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Figuras planas",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Cada jogo junta duas ideias numa mesma situação e pede um passo a mais: resolver em duas etapas, achar todos ou dois jeitos, ou conferir a resposta do Dedé ou da Debinha. Números até 999 e cada etapa visível no material. A rodada 1 mexe nas peças, a 2 mostra o mesmo problema desenhado e a 3 é o cartão de desafio com cinco alternativas, no formato das olimpíadas.",
+              "objective": "Resolver e conferir as rodadas de “O quebra-cabeça dos lados”.",
+              "prerequisites": ["O jogo do Básico da mesma aula: “O ateliê das figuras”."],
+              "supports": [
+                "Voz do Zappy, frases curtas, números em algarismos (sem teclado), cartão com cinco alternativas lidas em voz alta, brinquedo para testar, alternativa por toque para todo arraste e telas próprias para o celular em pé."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.explorador.jogo.intermediate.26",
+          "skillKeys": ["formas-e-posicoes"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 2,
+            "to": 3
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.explorador.jogo.intermediate.27",
+      "contentVersion": 1,
+      "content": {
+        "title": "O papel dobrado",
+        "description": "Espelho, dobra e simetria: três rodadas para brincar, pensar e conferir.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Resolver as três rodadas de “O papel dobrado”, testando e conferindo cada ideia.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver a rodada 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver a rodada 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver a rodada 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["raciocinar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Um furo no papel dobrado aparece mais de uma vez. Onde?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "No espelho, cada ponto fica à mesma distância da linha, do outro lado. Dobrem um papel, recortem e adivinhem antes de abrir.",
+          "Deixe a criança tocar e errar: o jogo mostra onde olhar de novo. Se ela pedir, toque em Dica juntos; não conte a resposta.",
+          "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
+        ],
+        "professionalGuidance": [
+          "R1: O espelho está deitado. Pinte embaixo da linha. → Isso! O espelho deitado troca em cima por embaixo. R2: Dobrei o papel ao meio e fiz 3 furos. Marque os furos do outro lado. → Isso! Cada furo aparece duas vezes: 3 viram 6. R3: Um papel foi dobrado ao meio duas vezes e furado uma vez. Quantos furos ele tem aberto? → Isso! Duas dobras fazem 4 camadas: 4 furos.",
+          "Objetivo olímpico: reflexão, translação e papel dobrado (EF03MA16); espelho, dobra e furo na Mirim 1 e no Canguru P.",
+          "Observe: Copia o desenho para o lado em vez de virar? Lembra que o furo atravessa todas as camadas do papel?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
+            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Rodada 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O espelho está deitado. Pinte embaixo da linha.",
+                    "hints": ["O que está perto da linha em cima fica perto embaixo."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "aula_exp_ano",
+                      "quadro": {
+                        "tipo": "malha",
+                        "modo": "espelho",
+                        "colunas": 6,
+                        "linhas": 6,
+                        "modelo": [1, 7, 8, 13, 14, 15],
+                        "eixo": "h"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "aula_exp_ano",
+                      "explanation": "Isso! O espelho deitado troca em cima por embaixo."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "transformacoes",
+                  "problemFamilyKey": "mo:jogo:papel-dobrado",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.explorador.jogo.intermediate.27:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Rodada 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Dobrei o papel ao meio e fiz 3 furos. Marque os furos do outro lado.",
+                    "hints": ["Conte as casas de cada furo até a dobra."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "aula_exp_ano",
+                      "quadro": {
+                        "tipo": "malha",
+                        "modo": "dobra",
+                        "colunas": 8,
+                        "linhas": 4,
+                        "modelo": [3, 9, 26],
+                        "eixo": "v"
+                      },
+                      "depois": "Quantos furos há no papel aberto?",
+                      "cartas": ["3", "6", "9"]
+                    },
+                    "solution": {
+                      "mechanic": "aula_exp_ano",
+                      "resposta": 1,
+                      "porques": [
+                        "O papel tinha duas camadas.",
+                        "",
+                        "Cada furo aparece duas vezes, não três."
+                      ],
+                      "explanation": "Isso! Cada furo aparece duas vezes: 3 viram 6."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "transformacoes",
+                  "problemFamilyKey": "mo:jogo:papel-dobrado",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.explorador.jogo.intermediate.27:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Rodada 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um papel foi dobrado ao meio duas vezes e furado uma vez. Quantos furos ele tem aberto?",
+                    "hints": ["Uma dobra faz 2 camadas. E duas dobras?"],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "aula_exp_ano",
+                      "quadro": {
+                        "tipo": "malha",
+                        "modo": "dobra",
+                        "colunas": 8,
+                        "linhas": 4,
+                        "modelo": [10],
+                        "eixo": "v"
+                      },
+                      "card": {
+                        "options": [
+                          {
+                            "kind": "numero",
+                            "value": 1
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 2
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 3
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 4
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 8
+                          }
+                        ],
+                        "toyPrompt": "Abra uma dobra: marque o outro furo. Ao abrir a segunda dobra, tudo dobra de novo."
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "aula_exp_ano",
+                      "explanation": "Isso! Duas dobras fazem 4 camadas: 4 furos.",
+                      "card": {
+                        "answer": 3,
+                        "reasons": [
+                          "O furo atravessou mais de uma camada.",
+                          "Seriam 2 com uma dobra só.",
+                          "Cada dobra faz o dobro de camadas.",
+                          "",
+                          "Seriam 8 com três dobras."
+                        ]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "transformacoes",
+                  "problemFamilyKey": "mo:jogo:papel-dobrado",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.explorador.jogo.intermediate.27:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "ma-formas-transformacoes",
+          "secondaryAreas": [],
+          "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Simetria e translação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Cada jogo junta duas ideias numa mesma situação e pede um passo a mais: resolver em duas etapas, achar todos ou dois jeitos, ou conferir a resposta do Dedé ou da Debinha. Números até 999 e cada etapa visível no material. A rodada 1 mexe nas peças, a 2 mostra o mesmo problema desenhado e a 3 é o cartão de desafio com cinco alternativas, no formato das olimpíadas.",
+              "objective": "Resolver e conferir as rodadas de “O papel dobrado”.",
+              "prerequisites": ["O jogo do Básico da mesma aula: “A sala dos espelhos”."],
+              "supports": [
+                "Voz do Zappy, frases curtas, números em algarismos (sem teclado), cartão com cinco alternativas lidas em voz alta, brinquedo para testar, alternativa por toque para todo arraste e telas próprias para o celular em pé."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.explorador.jogo.intermediate.27",
+          "skillKeys": ["transformacoes"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 2,
+            "to": 3
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.explorador.jogo.intermediate.28",
+      "contentVersion": 1,
+      "content": {
+        "title": "A estação de trem",
+        "description": "Horas, minutos e segundos: três rodadas para brincar, pensar e conferir.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Resolver as três rodadas de “A estação de trem”, testando e conferindo cada ideia.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver a rodada 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver a rodada 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver a rodada 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["raciocinar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Na estação, cada minuto conta. Vamos ler os dois relógios?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "O ponteiro pequeno diz a hora e o grande conta os minutos de 5 em 5. Comparem o relógio de ponteiros com o do celular.",
+          "Deixe a criança tocar e errar: o jogo mostra onde olhar de novo. Se ela pedir, toque em Dica juntos; não conte a resposta.",
+          "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
+        ],
+        "professionalGuidance": [
+          "R1: Faça o relógio de ponteiros marcar 8:35. → Isso! 7 pulos de 5 minutos: o ponteiro grande fica no 7. R2: É de tarde. Leia os ponteiros e acerte o relógio digital. → Isso! 16 horas são 4 da tarde: depois do meio-dia, some 12. R3: O trem sai às 9:40 e a viagem dura 35 minutos. A que horas ele chega? → Isso! 20 minutos até as 10:00 e mais 15: 10:15.",
+          "Objetivo olímpico: relógio de ponteiros e digital, duração e segundos (EF02MA19, EF03MA22 e 23); hora e duração na Mirim 1 e no Canguru P.",
+          "Observe: Lê o 5 do ponteiro grande como 5 minutos ou como 25? Ao passar de 60 minutos, muda a hora?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
+            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Rodada 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Faça o relógio de ponteiros marcar 8:35.",
+                    "hints": ["Conte de 5 em 5 a partir do 12. O 35 fica em qual número?"],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "aula_exp_ano",
+                      "quadro": {
+                        "tipo": "relogio",
+                        "modo": "ponteiros",
+                        "inicio": 480,
+                        "alvo": 515,
+                        "passo": 5,
+                        "mostraAlvo": true
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "aula_exp_ano",
+                      "explanation": "Isso! 7 pulos de 5 minutos: o ponteiro grande fica no 7."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "relogio",
+                  "problemFamilyKey": "mo:jogo:estacao-de-trem",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.explorador.jogo.intermediate.28:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Rodada 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "É de tarde. Leia os ponteiros e acerte o relógio digital.",
+                    "hints": ["O ponteiro pequeno está quase no 5. O grande está no 10."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "aula_exp_ano",
+                      "quadro": {
+                        "tipo": "relogio",
+                        "modo": "digital",
+                        "inicio": 960,
+                        "alvo": 1010,
+                        "passo": 5,
+                        "mostraAlvo": false
+                      },
+                      "depois": "16:50 é o mesmo que…",
+                      "cartas": ["4:50 da tarde", "6:50 da tarde", "4:50 da manhã"]
+                    },
+                    "solution": {
+                      "mechanic": "aula_exp_ano",
+                      "resposta": 0,
+                      "porques": ["", "16 menos 12 é 4.", "Depois do meio-dia é de tarde."],
+                      "explanation": "Isso! 16 horas são 4 da tarde: depois do meio-dia, some 12."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "relogio",
+                  "problemFamilyKey": "mo:jogo:estacao-de-trem",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.explorador.jogo.intermediate.28:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Rodada 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O trem sai às 9:40 e a viagem dura 35 minutos. A que horas ele chega?",
+                    "hints": ["De 9:40 até as 10 faltam 20 minutos. Quanto resta dos 35?"],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "aula_exp_ano",
+                      "quadro": {
+                        "tipo": "relogio",
+                        "modo": "ponteiros",
+                        "inicio": 580,
+                        "alvo": 615,
+                        "passo": 5,
+                        "mostraAlvo": false
+                      },
+                      "card": {
+                        "options": [
+                          {
+                            "kind": "texto",
+                            "label": "9:75"
+                          },
+                          {
+                            "kind": "texto",
+                            "label": "9:35"
+                          },
+                          {
+                            "kind": "texto",
+                            "label": "10:05"
+                          },
+                          {
+                            "kind": "texto",
+                            "label": "10:15"
+                          },
+                          {
+                            "kind": "texto",
+                            "label": "10:35"
+                          }
+                        ],
+                        "toyPrompt": "Ande 35 minutos, de 5 em 5."
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "aula_exp_ano",
+                      "explanation": "Isso! 20 minutos até as 10:00 e mais 15: 10:15.",
+                      "card": {
+                        "answer": 3,
+                        "reasons": [
+                          "Depois de 60 minutos, a hora vira.",
+                          "O trem chega depois de sair.",
+                          "Andou só 25 minutos.",
+                          "",
+                          "Contou os 35 a partir das 10."
+                        ]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "relogio",
+                  "problemFamilyKey": "mo:jogo:estacao-de-trem",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.explorador.jogo.intermediate.28:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Horas, minutos e segundos",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Cada jogo junta duas ideias numa mesma situação e pede um passo a mais: resolver em duas etapas, achar todos ou dois jeitos, ou conferir a resposta do Dedé ou da Debinha. Números até 999 e cada etapa visível no material. A rodada 1 mexe nas peças, a 2 mostra o mesmo problema desenhado e a 3 é o cartão de desafio com cinco alternativas, no formato das olimpíadas.",
+              "objective": "Resolver e conferir as rodadas de “A estação de trem”.",
+              "prerequisites": ["O jogo do Básico da mesma aula: “A oficina de relógios”."],
+              "supports": [
+                "Voz do Zappy, frases curtas, números em algarismos (sem teclado), cartão com cinco alternativas lidas em voz alta, brinquedo para testar, alternativa por toque para todo arraste e telas próprias para o celular em pé."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.explorador.jogo.intermediate.28",
+          "skillKeys": ["relogio"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 2,
+            "to": 3
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.explorador.jogo.intermediate.29",
+      "contentVersion": 1,
+      "content": {
+        "title": "O laboratório das medidas",
+        "description": "Litro, quilo, metro e as partes deles: três rodadas para brincar, pensar e conferir.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Resolver as três rodadas de “O laboratório das medidas”, testando e conferindo cada ideia.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver a rodada 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver a rodada 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver a rodada 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["raciocinar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "No laboratório, 5 centímetros também são 50 milímetros. Vamos medir?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leiam embalagens: 1 litro são 1000 mL, 1 quilo são 1000 g e 1 metro são 100 cm. Escolham a unidade que combina com o que vão medir.",
+          "Deixe a criança tocar e errar: o jogo mostra onde olhar de novo. Se ela pedir, toque em Dica juntos; não conte a resposta.",
+          "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
+        ],
+        "professionalGuidance": [
+          "R1: Iguale a balança: 2 quilos e 500 gramas. → Isso! 1 grama tem 1000 miligramas. O sal de um biscoito é tão pouco que vem em miligramas. R2: Junte fitas até ficar do tamanho de 5 centímetros. → Isso! 5 centímetros são 50 milímetros. R3: Uma garrafa tem 2 litros. Quantos copos de 250 mL ela enche? → Isso! 4 copos por litro: 8 copos em 2 litros.",
+          "Objetivo olímpico: comprimento, capacidade e massa com as unidades usuais (EF02MA16 e 17, EF03MA17 a 21); km, m, cm, kg e g no Canguru P.",
+          "Observe: Escolhe a unidade que combina com o que está medindo? Põe tudo na mesma unidade antes de comparar?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
+            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Rodada 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Iguale a balança: 2 quilos e 500 gramas.",
+                    "hints": ["Meio quilo são 500 gramas."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "aula_exp_ano",
+                      "quadro": {
+                        "tipo": "medidas",
+                        "desenho": "balanca",
+                        "alvo": 2500,
+                        "rotulo": "2 kg e 500 g",
+                        "pecas": [
+                          {
+                            "valor": 1000,
+                            "rotulo": "1 kg"
+                          },
+                          {
+                            "valor": 500,
+                            "rotulo": "500 g"
+                          }
+                        ]
+                      },
+                      "depois": "No rótulo do biscoito, quanto sal faz sentido?",
+                      "cartas": ["90 quilos", "90 gramas", "90 miligramas"]
+                    },
+                    "solution": {
+                      "mechanic": "aula_exp_ano",
+                      "resposta": 2,
+                      "porques": [
+                        "Noventa quilos é o peso de uma pessoa grande.",
+                        "Seriam muitas colheradas de sal num biscoito.",
+                        ""
+                      ],
+                      "explanation": "Isso! 1 grama tem 1000 miligramas. O sal de um biscoito é tão pouco que vem em miligramas."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "medidas-unidades",
+                  "problemFamilyKey": "mo:jogo:laboratorio-das-medidas",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.explorador.jogo.intermediate.29:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Rodada 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Junte fitas até ficar do tamanho de 5 centímetros.",
+                    "hints": ["Cada centímetro tem 10 milímetros."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "aula_exp_ano",
+                      "quadro": {
+                        "tipo": "medidas",
+                        "desenho": "regua",
+                        "alvo": 50,
+                        "rotulo": "5 cm",
+                        "pecas": [
+                          {
+                            "valor": 20,
+                            "rotulo": "20 mm"
+                          },
+                          {
+                            "valor": 10,
+                            "rotulo": "10 mm"
+                          }
+                        ]
+                      },
+                      "depois": "Quantos milímetros há em 5 centímetros?",
+                      "cartas": ["15", "50", "500"]
+                    },
+                    "solution": {
+                      "mechanic": "aula_exp_ano",
+                      "resposta": 1,
+                      "porques": [
+                        "Não some 10: são 5 grupos de 10.",
+                        "",
+                        "Cada centímetro tem 10 milímetros, não 100."
+                      ],
+                      "explanation": "Isso! 5 centímetros são 50 milímetros."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "medidas-unidades",
+                  "problemFamilyKey": "mo:jogo:laboratorio-das-medidas",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.explorador.jogo.intermediate.29:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Rodada 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma garrafa tem 2 litros. Quantos copos de 250 mL ela enche?",
+                    "hints": ["4 copos de 250 mL enchem 1 litro."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "aula_exp_ano",
+                      "quadro": {
+                        "tipo": "medidas",
+                        "desenho": "jarra",
+                        "alvo": 2000,
+                        "rotulo": "2 L",
+                        "pecas": [
+                          {
+                            "valor": 250,
+                            "rotulo": "250 mL"
+                          }
+                        ]
+                      },
+                      "card": {
+                        "options": [
+                          {
+                            "kind": "numero",
+                            "value": 2
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 4
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 8
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 10
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 250
+                          }
+                        ],
+                        "toyPrompt": "Ponha copos até a marca de 2 litros e conte."
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "aula_exp_ano",
+                      "explanation": "Isso! 4 copos por litro: 8 copos em 2 litros.",
+                      "card": {
+                        "answer": 2,
+                        "reasons": [
+                          "Dois são os litros.",
+                          "Quatro copos enchem só 1 litro.",
+                          "",
+                          "Conte de novo: 4 copos para cada litro.",
+                          "Esse é o tamanho do copo."
+                        ]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "medidas-unidades",
+                  "problemFamilyKey": "mo:jogo:laboratorio-das-medidas",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.explorador.jogo.intermediate.29:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "ma-medidas",
+          "secondaryAreas": [],
+          "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Medidas e unidades",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Cada jogo junta duas ideias numa mesma situação e pede um passo a mais: resolver em duas etapas, achar todos ou dois jeitos, ou conferir a resposta do Dedé ou da Debinha. Números até 999 e cada etapa visível no material. A rodada 1 mexe nas peças, a 2 mostra o mesmo problema desenhado e a 3 é o cartão de desafio com cinco alternativas, no formato das olimpíadas.",
+              "objective": "Resolver e conferir as rodadas de “O laboratório das medidas”.",
+              "prerequisites": ["O jogo do Básico da mesma aula: “A cozinha das medidas”."],
+              "supports": [
+                "Voz do Zappy, frases curtas, números em algarismos (sem teclado), cartão com cinco alternativas lidas em voz alta, brinquedo para testar, alternativa por toque para todo arraste e telas próprias para o celular em pé."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.explorador.jogo.intermediate.29",
+          "skillKeys": ["medidas-unidades"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 2,
+            "to": 3
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.explorador.jogo.intermediate.30",
+      "contentVersion": 1,
+      "content": {
+        "title": "O sorteio da feira",
+        "description": "A chance de acontecer: três rodadas para brincar, pensar e conferir.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Resolver as três rodadas de “O sorteio da feira”, testando e conferindo cada ideia.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver a rodada 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver a rodada 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver a rodada 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["raciocinar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Antes do sorteio, pense: o que pode sair?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Certo, talvez, impossível: usem essas palavras no dia a dia. Tirem bolinhas de um saco e anotem o que saiu.",
+          "Deixe a criança tocar e errar: o jogo mostra onde olhar de novo. Se ela pedir, toque em Dica juntos; não conte a resposta.",
+          "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
+        ],
+        "professionalGuidance": [
+          "R1: Ponha 6 bolas. As três cores precisam ter a mesma chance. → Isso! Duas de cada cor: a mesma chance para todas. R2: Ponha 8 bolas. Verde pode sair, mas com menos chance que azul. → Isso! Improvável quase nunca acontece. Impossível não pode acontecer. R3: Jogo um dado de 6 faces. O que é mais provável? → Isso! 1, 2, 3, 4 e 5 servem: são 5 das 6 faces.",
+          "Objetivo olímpico: o que é certo, provável, pouco provável e impossível (EF02MA21, EF03MA25).",
+          "Observe: Diz “é certo” quando só há mais chance? Conta as bolas de cada cor ou escolhe a cor preferida?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
+            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Rodada 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Ponha 6 bolas. As três cores precisam ter a mesma chance.",
+                    "hints": ["Reparta as 6 bolas entre as três cores."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "aula_exp_ano",
+                      "quadro": {
+                        "tipo": "saco",
+                        "cores": ["azul", "vermelho", "amarelo"],
+                        "total": 6,
+                        "regra": "igual",
+                        "cor": 0
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "aula_exp_ano",
+                      "explanation": "Isso! Duas de cada cor: a mesma chance para todas."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "dados",
+                  "problemFamilyKey": "mo:jogo:sorteio-da-feira",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.explorador.jogo.intermediate.30:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Rodada 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Ponha 8 bolas. Verde pode sair, mas com menos chance que azul.",
+                    "hints": ["Menos chance não é nenhuma."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "aula_exp_ano",
+                      "quadro": {
+                        "tipo": "saco",
+                        "cores": ["azul", "verde"],
+                        "total": 8,
+                        "regra": "menos",
+                        "cor": 1
+                      },
+                      "depois": "Num pote com 99 bolas verdes e 1 azul, sair azul é…",
+                      "cartas": ["impossível", "muito provável", "improvável"]
+                    },
+                    "solution": {
+                      "mechanic": "aula_exp_ano",
+                      "resposta": 2,
+                      "porques": [
+                        "Há uma azul no pote. Ela pode sair.",
+                        "Quase todas são verdes.",
+                        ""
+                      ],
+                      "explanation": "Isso! Improvável quase nunca acontece. Impossível não pode acontecer."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "dados",
+                  "problemFamilyKey": "mo:jogo:sorteio-da-feira",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.explorador.jogo.intermediate.30:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Rodada 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Jogo um dado de 6 faces. O que é mais provável?",
+                    "hints": ["Conte quantas faces servem em cada caso."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "aula_exp_ano",
+                      "quadro": {
+                        "tipo": "pintar",
+                        "forma": "barra",
+                        "partes": 6,
+                        "alvo": 5
+                      },
+                      "card": {
+                        "options": [
+                          {
+                            "kind": "texto",
+                            "label": "sair o 6"
+                          },
+                          {
+                            "kind": "texto",
+                            "label": "sair o 7"
+                          },
+                          {
+                            "kind": "texto",
+                            "label": "sair um número par"
+                          },
+                          {
+                            "kind": "texto",
+                            "label": "sair 1 ou 2"
+                          },
+                          {
+                            "kind": "texto",
+                            "label": "sair menos que 6"
+                          }
+                        ],
+                        "toyPrompt": "Cada parte é uma face do dado. Pinte as que são menores que 6."
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "aula_exp_ano",
+                      "explanation": "Isso! 1, 2, 3, 4 e 5 servem: são 5 das 6 faces.",
+                      "card": {
+                        "answer": 4,
+                        "reasons": [
+                          "Só uma face serve.",
+                          "O dado não tem 7: é impossível.",
+                          "Três faces servem. Há um caso com mais.",
+                          "Duas faces servem. Há um caso com mais.",
+                          ""
+                        ]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "dados",
+                  "problemFamilyKey": "mo:jogo:sorteio-da-feira",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.explorador.jogo.intermediate.30:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "ma-acaso-chances",
+          "secondaryAreas": [],
+          "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Chance",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Cada jogo junta duas ideias numa mesma situação e pede um passo a mais: resolver em duas etapas, achar todos ou dois jeitos, ou conferir a resposta do Dedé ou da Debinha. Números até 999 e cada etapa visível no material. A rodada 1 mexe nas peças, a 2 mostra o mesmo problema desenhado e a 3 é o cartão de desafio com cinco alternativas, no formato das olimpíadas.",
+              "objective": "Resolver e conferir as rodadas de “O sorteio da feira”.",
+              "prerequisites": ["O jogo do Básico da mesma aula: “O saco das surpresas”."],
+              "supports": [
+                "Voz do Zappy, frases curtas, números em algarismos (sem teclado), cartão com cinco alternativas lidas em voz alta, brinquedo para testar, alternativa por toque para todo arraste e telas próprias para o celular em pé."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.explorador.jogo.intermediate.30",
+          "skillKeys": ["dados"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 2,
+            "to": 3
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.explorador.jogo.intermediate.31",
+      "contentVersion": 1,
+      "content": {
+        "title": "A redação da escola",
+        "description": "Pesquisa, tabela e gráfico: três rodadas para brincar, pensar e conferir.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Resolver as três rodadas de “A redação da escola”, testando e conferindo cada ideia.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver a rodada 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver a rodada 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver a rodada 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["raciocinar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "A notícia de hoje é uma pesquisa. Vamos montar o gráfico?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Façam uma pergunta para a família, anotem as respostas e montem um gráfico. Depois inventem perguntas que o gráfico responde.",
+          "Deixe a criança tocar e errar: o jogo mostra onde olhar de novo. Se ela pedir, toque em Dica juntos; não conte a resposta.",
+          "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
+        ],
+        "professionalGuidance": [
+          "R1: Quantas crianças do 3º ano escolheram peixe? Toque no número da tabela. → Isso! No 3º ano, 7 menos 4: são 3 a mais para o cachorro. R2: A turma votou na fruta do lanche. Monte o gráfico. → Isso! 6 mais 5: 11 crianças não escolheram banana. R3: 8 crianças votaram em gato, 5 em cachorro e 4 em peixe. Quantos votos faltam para o peixe empatar com o gato? → Isso! De 4 até 8 faltam 4.",
+          "Objetivo olímpico: coletar, organizar e ler dados em tabelas e gráficos (EF02MA22 e 23, EF03MA26 a 28); gráfico e “a mais” na Mirim 1.",
+          "Observe: Conta cada resposta uma vez só? Separa “quantos” de “quantos a mais”?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
+            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Rodada 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quantas crianças do 3º ano escolheram peixe? Toque no número da tabela.",
+                    "hints": [
+                      "Siga a linha do peixe e a coluna do 3º ano até elas se encontrarem."
+                    ],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "aula_exp_ano",
+                      "quadro": {
+                        "tipo": "tabela",
+                        "linhas": [
+                          {
+                            "figura": "gato"
+                          },
+                          {
+                            "figura": "cachorro"
+                          },
+                          {
+                            "figura": "peixe"
+                          }
+                        ],
+                        "colunas": ["2º ano", "3º ano"],
+                        "valores": [[6, 4], [8, 7], [3, 5]]
+                      },
+                      "depois": "No 3º ano, quantas escolheram cachorro a mais que gato?",
+                      "cartas": ["2", "3", "11"]
+                    },
+                    "solution": {
+                      "mechanic": "aula_exp_ano",
+                      "certo": [2, 1],
+                      "resposta": 1,
+                      "porques": [
+                        "Essa é a diferença do 2º ano. Olhe a outra coluna.",
+                        "",
+                        "Você juntou as duas. A pergunta é quantas a mais."
+                      ],
+                      "explanation": "Isso! No 3º ano, 7 menos 4: são 3 a mais para o cachorro."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "dados",
+                  "problemFamilyKey": "mo:jogo:redacao-da-escola",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.explorador.jogo.intermediate.31:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Rodada 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A turma votou na fruta do lanche. Monte o gráfico.",
+                    "hints": ["Não escolheu banana: escolheu outra fruta."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "aula_exp_ano",
+                      "quadro": {
+                        "tipo": "pesquisa",
+                        "categorias": [
+                          {
+                            "figura": "maca"
+                          },
+                          {
+                            "figura": "banana"
+                          },
+                          {
+                            "figura": "uva"
+                          }
+                        ],
+                        "respostas": [0, 0, 1, 2, 2, 0, 0, 1, 2, 2, 0, 0, 1, 2]
+                      },
+                      "depois": "Quantas crianças não escolheram banana?",
+                      "cartas": ["3", "11", "14"]
+                    },
+                    "solution": {
+                      "mechanic": "aula_exp_ano",
+                      "resposta": 1,
+                      "porques": ["Essas escolheram banana.", "", "Essas são todas as crianças."],
+                      "explanation": "Isso! 6 mais 5: 11 crianças não escolheram banana."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "dados",
+                  "problemFamilyKey": "mo:jogo:redacao-da-escola",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.explorador.jogo.intermediate.31:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Rodada 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "8 crianças votaram em gato, 5 em cachorro e 4 em peixe. Quantos votos faltam para o peixe empatar com o gato?",
+                    "hints": ["Compare só as duas colunas da pergunta."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "aula_exp_ano",
+                      "quadro": {
+                        "tipo": "pesquisa",
+                        "categorias": [
+                          {
+                            "figura": "gato"
+                          },
+                          {
+                            "figura": "cachorro"
+                          },
+                          {
+                            "figura": "peixe"
+                          }
+                        ],
+                        "respostas": [0, 0, 0, 1, 1, 2, 0, 0, 0, 1, 2, 2, 0, 0, 1, 1, 2]
+                      },
+                      "card": {
+                        "options": [
+                          {
+                            "kind": "numero",
+                            "value": 1
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 3
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 4
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 12
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 17
+                          }
+                        ],
+                        "toyPrompt": "Monte o gráfico e compare as colunas do gato e do peixe."
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "aula_exp_ano",
+                      "explanation": "Isso! De 4 até 8 faltam 4.",
+                      "card": {
+                        "answer": 2,
+                        "reasons": [
+                          "Comparou com o cachorro.",
+                          "Comparou o gato com o cachorro.",
+                          "",
+                          "Somou as duas colunas.",
+                          "Esse é o total de votos."
+                        ]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "dados",
+                  "problemFamilyKey": "mo:jogo:redacao-da-escola",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.explorador.jogo.intermediate.31:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "ma-dados-graficos",
+          "secondaryAreas": [],
+          "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Pesquisa e gráficos",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Cada jogo junta duas ideias numa mesma situação e pede um passo a mais: resolver em duas etapas, achar todos ou dois jeitos, ou conferir a resposta do Dedé ou da Debinha. Números até 999 e cada etapa visível no material. A rodada 1 mexe nas peças, a 2 mostra o mesmo problema desenhado e a 3 é o cartão de desafio com cinco alternativas, no formato das olimpíadas.",
+              "objective": "Resolver e conferir as rodadas de “A redação da escola”.",
+              "prerequisites": ["O jogo do Básico da mesma aula: “O jornal da turma”."],
+              "supports": [
+                "Voz do Zappy, frases curtas, números em algarismos (sem teclado), cartão com cinco alternativas lidas em voz alta, brinquedo para testar, alternativa por toque para todo arraste e telas próprias para o celular em pé."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.explorador.jogo.intermediate.31",
+          "skillKeys": ["dados"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 2,
+            "to": 3
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.explorador.jogo.intermediate.32",
+      "contentVersion": 1,
+      "content": {
+        "title": "O clube dos detetives",
+        "description": "Pistas, par e ímpar, verdade e mentira: três rodadas para brincar, pensar e conferir.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Resolver as três rodadas de “O clube dos detetives”, testando e conferindo cada ideia.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver a rodada 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver a rodada 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver a rodada 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["raciocinar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Detetive bom confere todas as pistas. Vamos resolver?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Comecem pela pista que resolve um lugar sozinha. Brinquem de “quem é quem” com três pessoas e três objetos da casa.",
+          "Deixe a criança tocar e errar: o jogo mostra onde olhar de novo. Se ela pedir, toque em Dica juntos; não conte a resposta.",
+          "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
+        ],
+        "professionalGuidance": [
+          "R1: Cada criança rega a horta num dia. Descubra o dia de cada uma. → Isso! Ana na segunda, Duda na terça, Beto na quarta e Caio na quinta. R2: Trace o caminho da entrada até a saída. Passe pelo bebedouro e pela mesa. → Isso! Os pontos de referência ajudam a explicar o caminho para outra pessoa. R3: Ana: “Foi o Beto.” Beto: “Não fui eu.” Caio: “Não fui eu.” Só um disse a verdade. Quem comeu o bolo? → Isso! Se foi o Caio, só a frase do Beto é verdade.",
+          "Objetivo olímpico: dedução por pistas, planta e trajeto (EF02MA12 e 13, EF03MA12), par e ímpar, ordem e verdade ou mentira: os clássicos de lógica da Mirim 1 e do Canguru P.",
+          "Observe: Confere todas as pistas no fim? Diz por que as outras respostas não servem?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
+            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Rodada 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Cada criança rega a horta num dia. Descubra o dia de cada uma.",
+                    "hints": ["Comece por quem foi antes de todos."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "aula_exp_ano",
+                      "quadro": {
+                        "tipo": "separar",
+                        "itens": [
+                          {
+                            "texto": "Ana"
+                          },
+                          {
+                            "texto": "Beto"
+                          },
+                          {
+                            "texto": "Caio"
+                          },
+                          {
+                            "texto": "Duda"
+                          }
+                        ],
+                        "destinos": [
+                          {
+                            "texto": "segunda"
+                          },
+                          {
+                            "texto": "terça"
+                          },
+                          {
+                            "texto": "quarta"
+                          },
+                          {
+                            "texto": "quinta"
+                          }
+                        ],
+                        "pistas": [
+                          "Ana regou antes de todos.",
+                          "Duda regou no dia seguinte ao da Ana.",
+                          "Beto não regou na quinta."
+                        ],
+                        "unico": true
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "aula_exp_ano",
+                      "certo": [0, 2, 3, 1],
+                      "porItem": [
+                        "Quem vem antes de todos fica no primeiro dia.",
+                        "Beto não fica na quinta. Que outro dia sobrou?",
+                        "Caio fica com o dia que sobrou.",
+                        "O dia seguinte ao da Ana."
+                      ],
+                      "explanation": "Isso! Ana na segunda, Duda na terça, Beto na quarta e Caio na quinta."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "logica",
+                  "problemFamilyKey": "mo:jogo:clube-dos-detetives",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.explorador.jogo.intermediate.32:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Rodada 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Trace o caminho da entrada até a saída. Passe pelo bebedouro e pela mesa.",
+                    "hints": ["Toque num quadradinho vizinho de cada vez e desvie das árvores."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "aula_exp_ano",
+                      "quadro": {
+                        "tipo": "planta",
+                        "modo": "caminho",
+                        "colunas": 7,
+                        "linhas": 5,
+                        "fixos": [
+                          {
+                            "nome": "entrada",
+                            "desenho": "portao",
+                            "casa": 0,
+                            "papel": "entrada"
+                          },
+                          {
+                            "nome": "saída",
+                            "desenho": "portao",
+                            "casa": 34,
+                            "papel": "saida"
+                          },
+                          {
+                            "nome": "bebedouro",
+                            "desenho": "bebedouro",
+                            "casa": 22,
+                            "papel": "passa"
+                          },
+                          {
+                            "nome": "mesa",
+                            "desenho": "mesa",
+                            "casa": 11,
+                            "papel": "passa"
+                          },
+                          {
+                            "nome": "árvore",
+                            "desenho": "arvore",
+                            "casa": 8,
+                            "papel": "movel"
+                          },
+                          {
+                            "nome": "árvore",
+                            "desenho": "arvore",
+                            "casa": 16,
+                            "papel": "movel"
+                          },
+                          {
+                            "nome": "árvore",
+                            "desenho": "arvore",
+                            "casa": 24,
+                            "papel": "movel"
+                          },
+                          {
+                            "nome": "árvore",
+                            "desenho": "arvore",
+                            "casa": 26,
+                            "papel": "movel"
+                          }
+                        ]
+                      },
+                      "depois": "Neste mapa, onde fica a mesa, olhando do bebedouro?",
+                      "cartas": [
+                        "À direita e para cima",
+                        "À esquerda e para cima",
+                        "À direita e para baixo"
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "aula_exp_ano",
+                      "resposta": 0,
+                      "porques": [
+                        "",
+                        "À esquerda fica a parede do lado da entrada.",
+                        "O lado está certo. Agora olhe: é para cima ou para baixo?"
+                      ],
+                      "explanation": "Isso! Os pontos de referência ajudam a explicar o caminho para outra pessoa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "logica",
+                  "problemFamilyKey": "mo:jogo:clube-dos-detetives",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.explorador.jogo.intermediate.32:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Rodada 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Ana: “Foi o Beto.” Beto: “Não fui eu.” Caio: “Não fui eu.” Só um disse a verdade. Quem comeu o bolo?",
+                    "hints": ["Suponha que foi cada um e conte as frases verdadeiras."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "aula_exp_ano",
+                      "quadro": {
+                        "tipo": "separar",
+                        "itens": [
+                          {
+                            "texto": "Ana: “Foi o Beto.”"
+                          },
+                          {
+                            "texto": "Beto: “Não fui eu.”"
+                          },
+                          {
+                            "texto": "Caio: “Não fui eu.”"
+                          }
+                        ],
+                        "destinos": [
+                          {
+                            "texto": "verdade"
+                          },
+                          {
+                            "texto": "mentira"
+                          }
+                        ]
+                      },
+                      "card": {
+                        "options": [
+                          {
+                            "kind": "texto",
+                            "label": "Ana"
+                          },
+                          {
+                            "kind": "texto",
+                            "label": "Beto"
+                          },
+                          {
+                            "kind": "texto",
+                            "label": "Caio"
+                          },
+                          {
+                            "kind": "texto",
+                            "label": "os três juntos"
+                          },
+                          {
+                            "kind": "texto",
+                            "label": "não dá para saber"
+                          }
+                        ],
+                        "toyPrompt": "Suponha que foi o Caio e separe as três frases. Quantas são verdade?"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "aula_exp_ano",
+                      "certo": [1, 0, 1],
+                      "explanation": "Isso! Se foi o Caio, só a frase do Beto é verdade.",
+                      "card": {
+                        "answer": 2,
+                        "reasons": [
+                          "Então Beto e Caio diriam a verdade: seriam dois.",
+                          "Então Ana e Caio diriam a verdade: seriam dois.",
+                          "",
+                          "As frases falam de uma pessoa só.",
+                          "Teste um por um. Só um caso deixa uma verdade."
+                        ]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "logica",
+                  "problemFamilyKey": "mo:jogo:clube-dos-detetives",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.explorador.jogo.intermediate.32:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "pc-logica-decisoes",
+          "secondaryAreas": [],
+          "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Pistas e paridade",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Cada jogo junta duas ideias numa mesma situação e pede um passo a mais: resolver em duas etapas, achar todos ou dois jeitos, ou conferir a resposta do Dedé ou da Debinha. Números até 999 e cada etapa visível no material. A rodada 1 mexe nas peças, a 2 mostra o mesmo problema desenhado e a 3 é o cartão de desafio com cinco alternativas, no formato das olimpíadas.",
+              "objective": "Resolver e conferir as rodadas de “O clube dos detetives”.",
+              "prerequisites": ["O jogo do Básico da mesma aula: “O caso das pistas”."],
+              "supports": [
+                "Voz do Zappy, frases curtas, números em algarismos (sem teclado), cartão com cinco alternativas lidas em voz alta, brinquedo para testar, alternativa por toque para todo arraste e telas próprias para o celular em pé."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.explorador.jogo.intermediate.32",
+          "skillKeys": ["logica"],
           "prerequisiteKeys": [],
           "trackKeys": [],
           "stage": "practice",

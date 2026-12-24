@@ -64,35 +64,35 @@
     },
     {
       "numero": 8,
-      "tema": "Combinar sem esquecer",
-      "aula": 7,
-      "prompt": "Há 4 sabores de sorvete e 2 tipos de casquinha. Quantos sorvetes diferentes dá para montar, com um sabor e uma casquinha?",
+      "tema": "A caixa aberta e o sólido que ela forma",
+      "aula": 25,
+      "prompt": "A Debinha abriu uma caixa e viu este papel. Que sólido ele forma quando dobra de novo?",
       "correctChoice": "A",
-      "answer": "8"
+      "answer": "pirâmide"
     },
     {
       "numero": 9,
-      "tema": "A balança em equilíbrio",
-      "aula": 9,
-      "prompt": "Duas caixas iguais e 2 bolinhas pesam o mesmo que 8 bolinhas. Quantas bolinhas há em cada caixa?",
+      "tema": "A figura inteira no espelho",
+      "aula": 27,
+      "prompt": "A linha rosa é um espelho. Quantos quadradinhos pintados a figura terá depois de completar o outro lado?",
       "correctChoice": "E",
-      "answer": "3"
+      "answer": "14"
     },
     {
       "numero": 10,
-      "tema": "Caminhos na malha",
-      "aula": 10,
-      "prompt": "Da casa até a escola, andando só para a direita ou para cima, quantos caminhos diferentes existem?",
+      "tema": "Grupos iguais",
+      "aula": 22,
+      "prompt": "Na festa há 6 mesas como esta. Quantas crianças cabem sentadas ao todo?",
       "correctChoice": "D",
-      "answer": "6"
+      "answer": "24"
     },
     {
       "numero": 11,
-      "tema": "Quando os sinais tocam juntos",
-      "aula": 12,
-      "prompt": "O sino toca a cada 3 minutos e a buzina, a cada 6. Agora tocaram juntos. Nos próximos 12 minutos, quantas vezes vão tocar juntos de novo?",
+      "tema": "O relógio de ponteiros e a duração",
+      "aula": 28,
+      "prompt": "O desenho animado começa na hora do relógio e dura 30 minutos. A que horas ele acaba?",
       "correctChoice": "B",
-      "answer": "2"
+      "answer": "3:10"
     },
     {
       "numero": 12,
@@ -104,19 +104,19 @@
     },
     {
       "numero": 13,
-      "tema": "Garantir no pior caso",
-      "aula": 13,
-      "prompt": "Na gaveta há meias azuis, vermelhas e verdes. Sem olhar, quantas meias você precisa tirar para ter certeza de pegar duas da mesma cor?",
+      "tema": "A cor com mais chance",
+      "aula": 30,
+      "prompt": "Dedé vai tirar uma bola deste saco sem olhar. Qual cor tem mais chance de sair?",
       "correctChoice": "E",
-      "answer": "4"
+      "answer": "vermelha"
     },
     {
       "numero": 14,
-      "tema": "A fila contada pelos dois lados",
-      "aula": 4,
-      "prompt": "Na fila, a Debinha é a 4ª da frente e a 3ª de trás. Quantas crianças há na fila?",
+      "tema": "A reta numérica de 10 em 10",
+      "aula": 20,
+      "prompt": "A reta vai de 300 a 400, de 10 em 10. Em que número está a bandeira?",
       "correctChoice": "A",
-      "answer": "6"
+      "answer": "370"
     },
     {
       "numero": 15,

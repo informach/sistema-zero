@@ -1,0 +1,157 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-explorador",
+  "lessonSlug": "matematica-olimpica-explorador-19-numeros-ate-o-milhar",
+  "title": "Números até o milhar",
+  "blocks": [
+    {
+      "key": "video-19-ideia",
+      "plannedVideo": "Título: Quanto vale cada casa\n\nFala integral e direção visual no roteiro 19-numeros-ate-o-milhar.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-19-aplicar",
+      "plannedVideo": "Título: Qual número é maior\n\nFala integral e direção visual no roteiro 19-numeros-ate-o-milhar.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: cada casa vale dez vezes a casa da direita.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte o número 243 com as peças.",
+                "hints": [
+                  "Comece pelas centenas: quantos cem tem o 243?",
+                  "Veja em que casa está o 4: ele conta dezenas."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_ano",
+                  "quadro": {
+                    "tipo": "blocos",
+                    "inicio": [0, 0, 0, 0],
+                    "alvo": 243,
+                    "casas": 3
+                  },
+                  "depois": "No número 243, quanto vale o algarismo 4?",
+                  "cartas": ["4", "40", "400"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_ano",
+                  "resposta": 1,
+                  "porques": [
+                    "O 4 não está sozinho: ele está na casa das dezenas.",
+                    "",
+                    "Na casa das centenas está o 2, não o 4."
+                  ],
+                  "explanation": "Isso! 243 são 200 mais 40 mais 3. O 4 está na casa das dezenas: vale 40."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: para comparar, comece pela casa que vale mais.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Toque nos números do menor para o maior.",
+                "hints": [
+                  "Compare primeiro as centenas.",
+                  "Centenas iguais? Compare as dezenas. Depois do 399, todas as casas de 9 viram."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_ano",
+                  "quadro": {
+                    "tipo": "ordenar",
+                    "itens": [
+                      {
+                        "texto": "532"
+                      },
+                      {
+                        "texto": "325"
+                      },
+                      {
+                        "texto": "523"
+                      },
+                      {
+                        "texto": "352"
+                      }
+                    ]
+                  },
+                  "depois": "Que número vem logo depois do 399?",
+                  "cartas": ["390", "400", "3910"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_ano",
+                  "certo": [1, 3, 2, 0],
+                  "resposta": 1,
+                  "porques": [
+                    "O 390 vem antes do 399.",
+                    "",
+                    "Dez unidades viram 1 dezena. Não escreva o 10 numa casa só."
+                  ],
+                  "explanation": "Isso! 399 mais 1 dá 400: dez unidades viram dezena e dez dezenas viram centena."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Quanto vale cada casa",
+      "objective": "Ler, montar e comparar números até a casa do milhar pelo valor de cada casa.",
+      "intent": "explanation",
+      "blockKeys": ["video-19-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-19-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Qual número é maior",
+      "objective": "Ler, montar e comparar números até a casa do milhar pelo valor de cada casa.",
+      "intent": "explanation",
+      "blockKeys": ["video-19-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-19-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Ler, montar e comparar números até a casa do milhar pelo valor de cada casa.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

@@ -6,11 +6,15 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: As palavras da busca\n\nEscolher termos de busca e comparar resultados e sugestões com uma fonte combinada.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a11-p01"
+      "plannedVideo": "Título: As palavras da busca\n\nEscolher termos de busca, pesquisar em dois navegadores e comparar sites e sugestões com uma fonte combinada.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a11-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: O palpite da máquina\n\nEscolher termos de busca e comparar resultados e sugestões com uma fonte combinada.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a11-p02"
+      "plannedVideo": "Título: O palpite da máquina\n\nEscolher termos de busca, pesquisar em dois navegadores e comparar sites e sugestões com uma fonte combinada.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a11-p02"
+    },
+    {
+      "key": "video-3",
+      "plannedVideo": "Título: Dois sites, lado a lado\n\nEscolher termos de busca, pesquisar em dois navegadores e comparar sites e sugestões com uma fonte combinada.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a11-p03"
     },
     {
       "key": "faca-voce",
@@ -67,7 +71,7 @@
                 "config": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "sugestao",
-                  "historia": "Depois de pesquisar, a gente confere. A Debinha quis saber se o pinguim voa, e eu perguntei com ela para um programa de inteligência artificial, que dá palpites. A resposta veio rapidinho: sim, o pinguim voa bem alto. Faça o joinha: para cima se você acha que o palpite está certo, ou para baixo se acha que não. “Mas a resposta veio com tanta certeza!” Pois é, Zappy, só que esse programa junta palavras que costumam aparecer juntas, e às vezes erra. Por isso a Debinha abriu o livro de animais, procurou pinguim no índice e achou a página: o pinguim tem asas, mas não voa. Ele nada muito bem. Joinha para baixo! O palpite e o livro disseram coisas diferentes, e quem tinha a explicação era o livro. Agora é a sua vez! Escolha as palavras para pesquisar o que o coelho come.",
+                  "historia": "Depois de pesquisar, a gente confere. A Debinha quis saber se o pinguim voa, e eu perguntei com ela para um programa de inteligência artificial, que dá palpites. A resposta veio rapidinho: sim, o pinguim voa bem alto. Faça o joinha: para cima se você acha que o palpite está certo, ou para baixo se acha que não. “Mas a resposta veio com tanta certeza!” Pois é, Zappy, só que esse programa junta palavras que costumam aparecer juntas, e às vezes erra. Por isso a Debinha abriu o livro de animais, procurou pinguim no índice e achou a página: o pinguim tem asas, mas não voa. Ele nada muito bem. Joinha para baixo! O palpite e o livro disseram coisas diferentes, e quem tinha a explicação era o livro.",
                   "titulo": "O palpite da máquina",
                   "depois": "Compare: qual resposta o livro confirma?"
                 },
@@ -80,6 +84,35 @@
                   "explanation": "O palpite não servia. O livro ajudou a conferir a resposta."
                 }
               }
+            },
+            {
+              "key": "mais-um-caso",
+              "title": "Mais um caso",
+              "rever": "Faça a mesma pesquisa em dois navegadores. Veja o que os sites dizem igual e quem escreveu cada um.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Faça a pesquisa nos dois navegadores. O que os dois sites dizem igual?",
+                "hints": [
+                  "Procure o que aparece nas duas páginas.",
+                  "Veja embaixo de cada site quem escreveu."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "sites",
+                  "historia": "O livro ajudou a conferir um palpite. Na internet, a gente confere comparando os sites. Navegador é o programa que abre os sites, e existe mais de um. Eu abri dois, cada um com a sua busca, e o Dedé pesquisou nos dois se a tartaruga sai do casco. Um site diz que o casco é duro e faz parte do corpo dela. O outro diz que o casco é duro e que ela sai dele para tomar banho. O que os dois sites dizem igual? Que o casco é duro! O resto é diferente. Aí a gente olha quem escreveu: o primeiro é de uma bióloga, e o segundo é uma história inventada. Em qual você confia para aprender sobre bichos? No da bióloga! A tartaruga nunca sai do casco. Agora é a sua vez! Escolha as palavras para pesquisar o que o coelho come.",
+                  "titulo": "Dois sites, lado a lado",
+                  "depois": "Os sites discordam da cenoura. Em qual você confia?"
+                },
+                "solution": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "sites",
+                  "planos": [[1, 0]],
+                  "ajuste": "Só um site diz isso. O que está escrito nos dois?",
+                  "tente": "Olhe quem escreveu cada site. Quem conhece coelhos de verdade?",
+                  "explanation": "Os dois sites falam do feno. Sobre a cenoura, vale a veterinária, que cuida de coelhos."
+                }
+              }
             }
           ]
         }
@@ -90,7 +123,7 @@
     {
       "key": "parte-1",
       "title": "As palavras da busca",
-      "objective": "Escolher termos de busca e comparar resultados e sugestões com uma fonte combinada.",
+      "objective": "Escolher termos de busca, pesquisar em dois navegadores e comparar sites e sugestões com uma fonte combinada.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -104,7 +137,7 @@
     {
       "key": "parte-2",
       "title": "O palpite da máquina",
-      "objective": "Escolher termos de busca e comparar resultados e sugestões com uma fonte combinada.",
+      "objective": "Escolher termos de busca, pesquisar em dois navegadores e comparar sites e sugestões com uma fonte combinada.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,
@@ -116,9 +149,23 @@
       }
     },
     {
+      "key": "parte-3",
+      "title": "Dois sites, lado a lado",
+      "objective": "Escolher termos de busca, pesquisar em dois navegadores e comparar sites e sugestões com uma fonte combinada.",
+      "intent": "explanation",
+      "blockKeys": ["video-3"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-3"]
+      }
+    },
+    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Escolher termos de busca e comparar resultados e sugestões com uma fonte combinada.",
+      "objective": "Escolher termos de busca, pesquisar em dois navegadores e comparar sites e sugestões com uma fonte combinada.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
