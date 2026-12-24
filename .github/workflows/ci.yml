@@ -328,6 +328,7 @@ jobs:
           bun run check:world-3d-examples
           bun run check:game-2d-recipes
           bun run check:game-2d-advanced-recipes
+          bun run check:multiplayer-examples
 
       - name: Verificar fontes, regras e exports dos kits de jogos
         working-directory: packages/studio
