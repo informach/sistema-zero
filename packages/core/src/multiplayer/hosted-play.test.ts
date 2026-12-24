@@ -163,10 +163,35 @@ describe('contrato S2S', () => {
 })
 
 describe('onde a regra decide (MP-28)', () => {
-  test('só a staging exata liga; produção e o computador local observam', () => {
-    expect(hostedPlayRuleMode({ RAILWAY_ENVIRONMENT_NAME: 'staging' })).toBe('enforced')
-    expect(hostedPlayRuleMode({ RAILWAY_ENVIRONMENT_NAME: 'production' })).toBe('observed')
-    expect(hostedPlayRuleMode({ RAILWAY_ENVIRONMENT_NAME: 'Staging' })).toBe('observed')
+  test('só a staging exata com a chave ligada decide; o resto observa', () => {
+    const on = 'enforced'
+    expect(
+      hostedPlayRuleMode({ RAILWAY_ENVIRONMENT_NAME: 'staging', MULTIPLAYER_HOSTED_PLAY_RULE: on }),
+    ).toBe('enforced')
+    // Sem a chave, a staging só observa: a dona liga depois de ver a prévia.
+    expect(hostedPlayRuleMode({ RAILWAY_ENVIRONMENT_NAME: 'staging' })).toBe('observed')
+    expect(
+      hostedPlayRuleMode({
+        RAILWAY_ENVIRONMENT_NAME: 'staging',
+        MULTIPLAYER_HOSTED_PLAY_RULE: 'observed',
+      }),
+    ).toBe('observed')
+    expect(
+      hostedPlayRuleMode({
+        RAILWAY_ENVIRONMENT_NAME: 'staging',
+        MULTIPLAYER_HOSTED_PLAY_RULE: 'on',
+      }),
+    ).toBe('observed')
+    expect(
+      hostedPlayRuleMode({
+        RAILWAY_ENVIRONMENT_NAME: 'production',
+        MULTIPLAYER_HOSTED_PLAY_RULE: on,
+      }),
+    ).toBe('observed')
+    expect(
+      hostedPlayRuleMode({ RAILWAY_ENVIRONMENT_NAME: 'Staging', MULTIPLAYER_HOSTED_PLAY_RULE: on }),
+    ).toBe('observed')
+    expect(hostedPlayRuleMode({ MULTIPLAYER_HOSTED_PLAY_RULE: on })).toBe('observed')
     expect(hostedPlayRuleMode({})).toBe('observed')
   })
 })

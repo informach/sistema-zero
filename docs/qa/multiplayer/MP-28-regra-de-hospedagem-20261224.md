@@ -43,19 +43,25 @@ mesmo jogo, no mesmo endereço").
 
 ## Ligação na staging
 
-`hostedPlayRuleMode` (Core) liga a regra só quando o Railway chama o ambiente exatamente de
-`staging` (`RAILWAY_ENVIRONMENT_NAME`, a variável que o próprio Railway põe). Members e BFF usam a
-mesma função. Produção (MP-62, parada) e o computador local ficam com a regra OBSERVADA: a resposta
-diz o que aconteceria e nada muda para quem joga. **Nenhuma variável nova.** A regra passa a valer na
-staging quando este código chegar lá (merge na staging e deploy do Members e dos BFFs).
+`hostedPlayRuleMode` (Core) só liga a regra com as DUAS condições: o Railway chama o ambiente
+exatamente de `staging` (`RAILWAY_ENVIRONMENT_NAME`, que o próprio Railway põe) E a chave
+`MULTIPLAYER_HOSTED_PLAY_RULE` vale exatamente `enforced`. Members e BFF (Família e Kids) usam a
+mesma função. Sem a chave, com `observed`, em produção (MP-62, parada) e no computador local, a
+regra fica OBSERVADA: a resposta diz o que aconteceria e nada muda para quem joga.
 
-**Ordem combinada com o subplano:** rodar a prévia com as leituras da staging e mostrar à dona antes
-de levar este código à staging. Esta sessão não tem credencial nem acesso ao Railway: a prévia da
-staging NÃO foi rodada aqui. O comando acima é o que falta rodar.
+A chave está declarada em `.railway/variables.ts` (staging do `members`, `community` e
+`community-kids`) e foi criada no painel com `observed`. Assim o código entra na staging sem mudar
+o que os jogos fazem, como manda o subplano: a dona vê a prévia antes de ligar.
+
+**Prévia da staging:** o Postgres da staging não tem acesso público (o endereço público está vazio),
+e abrir um proxy TCP expõe o banco na internet, o que fica para a dona decidir. Com o código na
+staging, a prévia roda DENTRO do serviço Members do Railway (`railway ssh`), com o endereço interno
+e a sessão somente leitura do próprio script. Depois de ela ver a prévia, ligar é trocar a chave para
+`enforced` nos três serviços.
 
 ## Decisões tomadas pela recomendação
 
-1. A regra liga pela variável que o Railway já põe (sem variável nova); fora da staging, observada.
+1. A regra só liga na staging com a chave `MULTIPLAYER_HOSTED_PLAY_RULE=enforced` (criada como `observed`), para a dona ver a prévia antes; fora da staging, sempre observada. (O agente tinha ligado só pelo nome do ambiente; mudei na integração, porque o plano pede a prévia antes de ligar e o banco da staging não tem acesso público para rodá-la antes.)
 2. A prévia é um script que lê os bancos (em vez de uma rota nova), com sessão somente leitura.
 3. "Ambíguo" agrupa sem fonte e sem dono comprovado; continua no ar.
 

@@ -15,11 +15,14 @@ const { createStudioRoutes } = await import('../src/routes/studio')
 
 const originalFetch = globalThis.fetch
 const originalEnvironment = process.env.RAILWAY_ENVIRONMENT_NAME
+const originalRule = process.env.MULTIPLAYER_HOSTED_PLAY_RULE
 afterEach(() => {
   mock.restore()
   globalThis.fetch = originalFetch
   if (originalEnvironment === undefined) delete process.env.RAILWAY_ENVIRONMENT_NAME
   else process.env.RAILWAY_ENVIRONMENT_NAME = originalEnvironment
+  if (originalRule === undefined) delete process.env.MULTIPLAYER_HOSTED_PLAY_RULE
+  else process.env.MULTIPLAYER_HOSTED_PLAY_RULE = originalRule
 })
 
 /** Marcador único dentro do jogo: se aparecer na resposta, o código executável saiu. */
@@ -170,6 +173,7 @@ async function fixture(options: { answer: Answer; history?: 'up' | 'down' }) {
 describe('MP-26 no /jogar: negativos primeiro', () => {
   test('falha de versões não executa snapshot sem direito', async () => {
     process.env.RAILWAY_ENVIRONMENT_NAME = 'staging'
+    process.env.MULTIPLAYER_HOSTED_PLAY_RULE = 'enforced'
     const f = await fixture({ answer: 'dormant', history: 'down' })
     const response = await f.play()
     const body = await response.text()
@@ -187,6 +191,7 @@ describe('MP-26 no /jogar: negativos primeiro', () => {
 
   test('link com histórico: a pergunta leva a revisão ativa exata e o guardado não sai', async () => {
     process.env.RAILWAY_ENVIRONMENT_NAME = 'staging'
+    process.env.MULTIPLAYER_HOSTED_PLAY_RULE = 'enforced'
     const f = await fixture({ answer: 'dormant' })
     const response = await f.play()
     expect(response.status).toBe(403)
@@ -197,6 +202,7 @@ describe('MP-26 no /jogar: negativos primeiro', () => {
 
   test('remix (cópia para outra pessoa) do jogo guardado também é recusado', async () => {
     process.env.RAILWAY_ENVIRONMENT_NAME = 'staging'
+    process.env.MULTIPLAYER_HOSTED_PLAY_RULE = 'enforced'
     const f = await fixture({ answer: 'dormant' })
     const response = await f.play('?remix=1')
     expect(response.status).toBe(403)
@@ -206,6 +212,7 @@ describe('MP-26 no /jogar: negativos primeiro', () => {
 
   test('com a regra ligada, Members fora do ar recusa com 503 e nada executável', async () => {
     process.env.RAILWAY_ENVIRONMENT_NAME = 'staging'
+    process.env.MULTIPLAYER_HOSTED_PLAY_RULE = 'enforced'
     const f = await fixture({ answer: 'down' })
     const response = await f.play()
     expect(response.status).toBe(503)
@@ -215,6 +222,7 @@ describe('MP-26 no /jogar: negativos primeiro', () => {
 
   test('resposta do Members de outra revisão não vale', async () => {
     process.env.RAILWAY_ENVIRONMENT_NAME = 'staging'
+    process.env.MULTIPLAYER_HOSTED_PLAY_RULE = 'enforced'
     const f = await fixture({ answer: 'mismatch' })
     const response = await f.play()
     expect(response.status).toBe(503)
@@ -223,6 +231,7 @@ describe('MP-26 no /jogar: negativos primeiro', () => {
 
   test('fora do Mural para o Members: 404, como link sem jogo', async () => {
     process.env.RAILWAY_ENVIRONMENT_NAME = 'staging'
+    process.env.MULTIPLAYER_HOSTED_PLAY_RULE = 'enforced'
     const f = await fixture({ answer: 'unavailable' })
     const response = await f.play()
     expect(response.status).toBe(404)
@@ -233,6 +242,7 @@ describe('MP-26 no /jogar: negativos primeiro', () => {
 describe('MP-26 no /jogar: jogo no ar', () => {
   test('visitante joga e a jogada conta só depois de autorizar', async () => {
     process.env.RAILWAY_ENVIRONMENT_NAME = 'staging'
+    process.env.MULTIPLAYER_HOSTED_PLAY_RULE = 'enforced'
     const f = await fixture({ answer: 'playable' })
     const response = await f.play()
     expect(response.status).toBe(200)
@@ -243,11 +253,21 @@ describe('MP-26 no /jogar: jogo no ar', () => {
 
   test('na cauda dos 12 meses o player recebe até quando reconferir', async () => {
     process.env.RAILWAY_ENVIRONMENT_NAME = 'staging'
+    process.env.MULTIPLAYER_HOSTED_PLAY_RULE = 'enforced'
     const f = await fixture({ answer: 'tail' })
     const response = await f.play()
     expect(response.status).toBe(200)
     const until = Date.parse(response.headers.get('X-Studio-Hosting-Until') ?? '')
     expect(until).toBeGreaterThan(Date.now())
+  })
+
+  test('staging sem a chave ligada só observa: Members fora do ar não muda o que o jogo fazia', async () => {
+    process.env.RAILWAY_ENVIRONMENT_NAME = 'staging'
+    delete process.env.MULTIPLAYER_HOSTED_PLAY_RULE
+    const f = await fixture({ answer: 'down' })
+    const response = await f.play()
+    expect(response.status).toBe(200)
+    expect(await response.text()).toContain(MARKER)
   })
 
   test('regra observada (fora da staging): Members fora do ar não muda o que o jogo fazia', async () => {
@@ -267,6 +287,7 @@ describe('MP-26/27 na URL direta dos arquivos Pro (o Worker pergunta ao host)', 
   ) => {
     if (environment === undefined) delete process.env.RAILWAY_ENVIRONMENT_NAME
     else process.env.RAILWAY_ENVIRONMENT_NAME = environment
+    process.env.MULTIPLAYER_HOSTED_PLAY_RULE = 'enforced'
     const f = await fixture({ answer })
     const response = await f.routes.studioPublicationAuthorize.POST(
       new Request('https://kids.test/api/internal/studio-play', {

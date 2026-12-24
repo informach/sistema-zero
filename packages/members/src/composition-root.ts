@@ -2198,7 +2198,8 @@ export async function createApplication(env: Env): Promise<Application> {
   })
   const multiplayerProof = multiplayerSessionProof(env, clock)
   // MP-26/27: a regra comum dos jogos hospedados do Mural (T + 12 meses) e o autor da publicação
-  // para a sala. A regra só decide na staging (`hostedPlayRuleMode`); nos outros, é observada.
+  // para a sala. A regra só decide na staging com `MULTIPLAYER_HOSTED_PLAY_RULE=enforced`
+  // (`hostedPlayRuleMode`); sem a chave e nos outros ambientes, é observada.
   const accessRightsRows = new DrizzleAccessRightsRepository(db)
   const hostedPlay = new HostedPlayService({
     hub,

@@ -205,12 +205,17 @@ export type PublicationAuthorReply = z.infer<typeof PublicationAuthorReplySchema
 
 /**
  * MP-28: onde a regra DECIDE. Só no ambiente que o Railway chama exatamente `staging` (a variável
- * que ele mesmo põe, como o corte das criações); em qualquer outro (produção, MP-62 parada, e o
- * computador de quem desenvolve) a regra é OBSERVADA: a resposta diz o que aconteceria e o jogo
- * continua aberto. Members e BFF usam a mesma função, sem variável nova.
+ * que ele mesmo põe, como o corte das criações) E com a chave `MULTIPLAYER_HOSTED_PLAY_RULE`
+ * exatamente `enforced`, que a dona liga depois de ver a prévia da staging (o plano pede a prévia
+ * antes de ligar). Em qualquer outro caso (chave ausente ou `observed`, produção com a MP-62
+ * parada, o computador de quem desenvolve) a regra é OBSERVADA: a resposta diz o que aconteceria e
+ * o jogo continua aberto. Members e BFF usam a mesma função.
  */
 export function hostedPlayRuleMode(
   env: Readonly<Record<string, string | undefined>>,
 ): 'enforced' | 'observed' {
-  return env.RAILWAY_ENVIRONMENT_NAME === 'staging' ? 'enforced' : 'observed'
+  return env.RAILWAY_ENVIRONMENT_NAME === 'staging' &&
+    env.MULTIPLAYER_HOSTED_PLAY_RULE === 'enforced'
+    ? 'enforced'
+    : 'observed'
 }
