@@ -21,7 +21,6 @@ import Link from 'next/link'
 import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { toast } from 'sonner'
-import { bandVisual } from '@/lib/band-visual'
 import { cn } from '@/lib/cn'
 import { profileMenuSubtitle } from '@/lib/gamification-label'
 import { endRenovationVisits } from '@/lib/platform-renovation-visit'
@@ -32,8 +31,8 @@ import { AvatarWithAura } from './avatar-with-aura'
 import { JanelaDoExplorador } from './explorador/janela'
 import { Ladrilho } from './explorador/pagina'
 import { corDa, type FaiscaParte } from './faisca/faisca-parts'
+import { useFaixaDosEstados } from './faixa/estados-da-faixa-kids'
 import { KidsMascot } from './mascot'
-import { usePlatformBand } from './platform-supports'
 
 /**
  * As iniciais do responsável (sessão da CONTA, sem foto) no `UserAvatar` do member-shell são
@@ -87,7 +86,8 @@ export function UserMenu({
   const [confirmLogout, setConfirmLogout] = useState(false)
   // O Explorador diz a falha numa janela, com o "Tentar de novo" (24/12/2026).
   const [naoSaiu, setNaoSaiu] = useState<{ forget: boolean } | null>(null)
-  const explorador = bandVisual(usePlatformBand()) === 'explorador' && !user.act
+  // O menu mora fora do `PlatformSupports`: a faixa vem da raiz da página.
+  const explorador = useFaixaDosEstados() === 'explorador' && !user.act
   const ref = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
