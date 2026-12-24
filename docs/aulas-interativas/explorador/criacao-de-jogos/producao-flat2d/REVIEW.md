@@ -35,4 +35,19 @@ Cada parte foi montada no editor só com os toques que a Helena manda.
 ## Ainda depende de gente
 
 - O ensaio com crianças de 7 e 8 anos, num tablet de verdade. Olhar se elas acham a gaveta certa pelo nome e pela cor e se o quiz é lido sem ajuda.
-- As vozes e os vídeos.
+- As vozes e os vídeos a partir da aula 2 de Cadê o pássaro?.
+
+## Ficha · Cadê o pássaro?, aula 1 (24/12/2026)
+
+| O que registrar | Evidência da aula |
+| --- | --- |
+| Curso, aula, partes, versão | Cadê o pássaro?, aula 1, partes 1 a 3 (`a02-p01` a `a02-p03`). A parte 4 é o quiz desenhado, sem vídeo. Montagem `2026-12-24T17-53-59-620Z-2e5fae`, 3 min 07 s |
+| Promessa, primeiro gesto e resultado testado | "Cada personagem tem a sua resposta." O jogo pronto e os cinco passos da mesa foram refeitos no Estúdio de verdade (`conferir-jogos-prontos.mjs` e `conferir-passos-explorador.ts`) |
+| Erro proposital e conclusão | Parte 2: rodar e ver que o cachorro espera o toque. Parte 3: tocar no pássaro sem programa e nada acontecer |
+| Pergunta, pausa e resposta | 0:28, 1:23 e 2:07, cada uma com 3 s de silêncio antes da resposta |
+| Tempo de ver | 1 a 2 s sem fala depois de cada passo, com o resultado na tela. A velocidade da fala não mudou |
+| Vozes, boca e efeitos | Helena e Zappy. O Zappy fala só em 0:05. Uma palma por contato das mãos da Debinha |
+| Cortes, volume e fim | 33 cortes vistos quadro a quadro, emendas de 3 s em 0:50 e 1:58, −18,3 LUFS e pico de −2,6 dBFS |
+| Entrega | MP4 e legenda na pasta `Explorador/Criação de Jogos/02 - Cadê o pássaro`; editável e tomadas no acervo privado |
+| Problemas corrigidos na fonte | A Debinha levantava as mãos antes do toque na plaquinha; a mão que esperava saía do quadro; o contorno passava do corte; o nome Pássaro aparecia por cima de Cachorro |
+| Pendências antes da publicação | O ensaio com crianças de 7 e 8 anos. O vídeo ainda não está no Vimeo nem no Admin |

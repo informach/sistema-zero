@@ -51,7 +51,9 @@ def gerar(slug, pecas):
     m = {'cena': CENA, 'cena-pronta': CENA_PRONTA}
     comeco = next(c for n, c in pecas.items() if n.startswith('bloco-um-0'))
     x0, y0, *_ = A.contorno(comeco['d'][0])
-    dx, dy = ENTRADA[0] - x0, ENTRADA[1] - y0
+    # A coluna larga das gavetas empurra a mesa junto.
+    folga = max(0, pecas['escolhida-Quando']['w'] - 72)
+    dx, dy = ENTRADA[0] + folga - x0, ENTRADA[1] - y0
     for nome, c in pecas.items():
         inteiro = f'{slug}-{A.simples(nome)}'
         solto = nome.split('-')[0] in ('bloco', 'menu', 'campo', 'item')
@@ -69,9 +71,15 @@ def gerar(slug, pecas):
         elif nome.startswith('gaveta-'):
             # Aberta, a gaveta ganha o anel azul em volta do quadrado dela, na coluna.
             q = pecas['escolhida-' + nome.split('-', 1)[1]]
-            x, y, lado = q['x'], q['y'] + 2, q['w']
+            # O nome comprido alarga a coluna: o quadrado tem 72 px e fica no meio dela.
+            lado = min(q['w'], 72)
+            x, y = q['x'] + (q['w'] - lado) / 2, q['y'] + 2
             anel = ''.join(f'<rect x="{A.n(x - d)}" y="{A.n(y - d)}" width="{A.n(lado + 2 * d)}" height="{A.n(lado + 2 * d)}" rx="{20 + d}" fill="none" stroke="{cor}" stroke-width="3"/>' for d, cor in ((1.5, '#ffffff'), (4.5, '#1f6bff')))
             A.da_tela(inteiro, c, m, caixa=(x - 8, c['y'], c['x'] + c['w'] - x + 8, c['h']), depois=anel)
+        elif nome.startswith('arrumacao-'):
+            # O painel não traz o fundo dele: sem isso, o nome do personagem de antes aparece por baixo do novo.
+            fundo = f'<rect x="{A.n(c["x"])}" y="{A.n(c["y"])}" width="{A.n(c["w"])}" height="{A.n(c["h"])}" fill="#1b2547"/>'
+            A.da_tela(inteiro, c, m, antes=fundo)
         elif nome in ('palco', 'pronto'):
             fundo = [q for q in c['d'] if q['t'] == 'caixa' and q['w'] > 500]
             c['d'] = [*fundo[:1], fundo[-1], *[q for q in c['d'] if q not in fundo]]

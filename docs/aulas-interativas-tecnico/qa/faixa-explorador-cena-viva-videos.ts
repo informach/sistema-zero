@@ -781,10 +781,13 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           ),
           pega('Na gaveta azul, toque no Pular.', 'mover', 'Pular'),
           rodar('Aperte Rodar.', 'O jogo começa.'),
-          ve(
-            'Depois, toque nos dois.',
-            'palco-floresta',
-            'A mão toca no pássaro e, depois, no cachorro.',
+          calma(
+            3,
+            ve(
+              'Depois, toque nos dois.',
+              'palco-floresta',
+              'A mão toca no pássaro e, depois, no cachorro.',
+            ),
           ),
         ),
       ),

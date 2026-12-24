@@ -139,7 +139,7 @@ function readmeDaProducao(): string {
   const planos = CLIPES.reduce((s, c) => s + c.linhas.length, 0)
   return `# Criação de Jogos · Explorador · produção em flat 2D
 
-O robô explorador está gravado e montado; os outros sete cursos esperam a gravação. Aqui está tudo o que ela pede: ${CLIPES.length} clipes em ${planos} planos, com o tempo estimado pela fala. Comece pelo [guia de produção e revisão](../../../../../scripts/cursos/estudio/REVISAO-DAS-AULAS.md) e pelo [contrato de storyboard](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md).
+O robô explorador e a aula 1 de Cadê o pássaro? estão gravados e montados; o resto da trilha espera a gravação. Aqui está tudo o que ela pede: ${CLIPES.length} clipes em ${planos} planos, com o tempo estimado pela fala. Comece pelo [guia de produção e revisão](../../../../../scripts/cursos/estudio/REVISAO-DAS-AULAS.md) e pelo [contrato de storyboard](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md).
 
 ${tabelaDosVideos()}
 
@@ -183,9 +183,9 @@ O robô explorador é o modelo. Todos os comandos partem da raiz.
 
 1. Tela do editor: suba o player com \`PORT=5209 bun packages/community-kids/e2e-scenes/fixtures/aula-cena-viva/serve.ts\`. Depois, \`captura-explorador.mjs\` extrai as gavetas, os blocos, os menus, o palco e as janelas, e \`arte_explorador.py\` grava as peças SVG e as medidas (\`explorador-medidas.json\`).
 2. Grave as falas de [vozes](../vozes/) e alinhe cada tomada com \`alinha.py\`, com um corte em cada pausa. Confira o "Oi!" do começo: se ele sair com menos de 0,2 s, corte a tomada logo depois dele.
-3. Receita: parta de \`receita_robo_explorador.py\`, com a arte só daquele curso em um arquivo próprio, como \`arte_robo_explorador.py\`. O EdiSVG aceita até 2.000 objetos por projeto e 4.000 vértices por traçado.
-4. Monte, renderize e una com \`producao.ts\` e \`unidade.ts unir\`. Reveja o MP4 com \`cortes.py\` e \`revisar-camera.ts\`.
-5. Escreva o teste dos toques, como em \`robo-explorador-producao.test.ts\`: cada toque cai dentro do controle que a fala cita.
+3. Receita: parta de \`receita_robo_explorador.py\`, com a arte só daquele curso em um arquivo próprio, como \`arte_robo_explorador.py\`. Em \`receita_cade_passaro.py\` está o modelo do ritmo com calma: cada passo espera o tempo de ver, e a câmera e a mão só andam nele com \`junto\`. O EdiSVG aceita até 2.000 objetos por projeto e 4.000 vértices por traçado.
+4. Monte e renderize com \`producao.ts\`. Una com \`bun scripts/cursos/estudio/entregar-cena-viva.ts <curso> <aula>\`, que junta só os vídeos daquela aula e pula as partes que são quiz. Reveja o MP4 com \`cortes.py\` e \`revisar-camera.ts\`.
+5. Escreva o teste dos toques, como em \`robo-explorador-producao.test.ts\` e \`cade-passaro-producao.test.ts\`: cada toque cai dentro do controle que a fala cita.
 
 ## Conferir
 

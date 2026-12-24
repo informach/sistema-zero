@@ -258,6 +258,8 @@ export const recipe = z.strictObject({
       z.strictObject({
         ...span,
         alvo: id,
+        // O plano pode trocar de alvo no tempo de ver, enquanto o resultado do passo aparece.
+        junto: z.literal(true).optional(),
         plano: z.enum(tipos).optional(),
         compor: z.array(composicao).optional(),
         entradaS: z.number().min(0).max(2).optional(),
@@ -1036,8 +1038,8 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
         end > b.end
       )
         throw Error('Plano inválido ' + c.alvo)
-      check(start - entrada, start + 1 / 30, c.alvo)
-      check(end, end + Math.max(1 / 30, saida), c.alvo)
+      check(start - entrada, start + 1 / 30, c.alvo, c.junto)
+      check(end, end + Math.max(1 / 30, saida), c.alvo, c.junto)
       const pos = positions
         .get(c.alvo)!
         .filter((v) => v.t <= start)

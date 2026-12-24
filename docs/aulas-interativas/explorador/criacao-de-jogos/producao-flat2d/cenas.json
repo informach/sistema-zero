@@ -1563,7 +1563,7 @@
       "clipe": "criacao-de-jogos-explorador-a02-p03",
       "aula": 2,
       "titulo": "O pássaro também responde",
-      "duracaoEstimadaS": 72,
+      "duracaoEstimadaS": 73,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -1857,14 +1857,14 @@
           "ancora": "Depois, toque nos dois.",
           "alvo": "helena",
           "pose": "escuta",
-          "pausaS": 2,
+          "pausaS": 3,
           "junto": true
         },
         {
           "ancora": "Depois, toque nos dois.",
           "alvo": "palco-floresta",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca no pássaro e, depois, no cachorro. Tempo de ver: 2 s sem fala."
+          "detalhe": "A mão toca no pássaro e, depois, no cachorro. Tempo de ver: 3 s sem fala."
         },
         {
           "ancora": "Toque em Verificar projeto.",

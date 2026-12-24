@@ -61,7 +61,7 @@ Duração estimada: 71 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 
 ## Clipe criacao-de-jogos-explorador-a02-p03 · O pássaro também responde
 
-Duração estimada: 72 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
+Duração estimada: 73 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -80,7 +80,7 @@ Duração estimada: 72 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 | 13 | “Na gaveta azul,” | detalhe | A mão abre a gaveta azul, Mover. **Tempo de ver: 1,5 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
 | 14 | “toque no Pular.” | detalhe | A mão toca no bloco Pular. Ele encaixa embaixo do programa. **Tempo de ver: 2 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
 | 15 | “Aperte Rodar.” | detalhe | A mão toca em Rodar, o botão verde em cima do palco. O jogo começa. **Tempo de ver: 2 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
-| 16 | “Depois, toque nos dois.” | detalhe | A mão toca no pássaro e, depois, no cachorro. **Tempo de ver: 2 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
+| 16 | “Depois, toque nos dois.” | detalhe | A mão toca no pássaro e, depois, no cachorro. **Tempo de ver: 3 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
 | 17 | “Toque em Verificar projeto.” | próximo | A câmera acompanha a mão até Verificar projeto, à direita na faixa Objetivos do projeto, embaixo do editor. A mão toca o botão. | só a voz da Helena | Estúdio | como terminar a parte |
 
 **Termina em:** o resultado no palco e Verificar projeto em destaque, à direita na faixa Objetivos do projeto.
