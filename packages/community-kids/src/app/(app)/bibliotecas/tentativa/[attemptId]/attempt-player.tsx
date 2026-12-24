@@ -25,6 +25,12 @@ import { SimuladoNaTentativa } from '@/components/kids/explorador/simulado-tela'
 import { VilaAttempt } from '@/components/kids/explorador/vila'
 import { vilaGame } from '@/components/kids/explorador/vila-progress'
 import {
+  enderecoDaTentativa,
+  origemDaAtividade,
+  voltaDaAtividade,
+  voltaDeAprender,
+} from '@/components/kids/explorador/volta-ao-mapa'
+import {
   FaiscaTelaDeJogo,
   faiscaGameMechanic,
   faiscaTelaDoJogo,
@@ -38,9 +44,7 @@ import { ehSimuladoDoRealizador } from '@/components/kids/realizador/simulado'
 import { SimuladoDoRealizadorNaTentativa } from '@/components/kids/realizador/simulado-tela'
 import { ehSimuladoDoVisionario } from '@/components/kids/visionario/simulado'
 import { SimuladoDoVisionarioNaTentativa } from '@/components/kids/visionario/simulado-tela'
-import { activityAttemptHref, activityBackTarget, activityOrigin } from '@/lib/activity-return'
 import { bandTheme } from '@/lib/band-visual'
-import { resolveCourseBack } from '@/lib/course-return'
 
 /** Player da tentativa no Kids, sobre o BFF `/api/bibliotecas`. */
 export function AttemptPlayer({
@@ -79,8 +83,8 @@ export function AttemptPlayer({
   useEffect(() => {
     void load()
   }, [load])
-  const origin = activityOrigin(from)
-  const courseBack = origin ? resolveCourseBack(origin) : null
+  const origin = origemDaAtividade(from)
+  const courseBack = voltaDeAprender(origin)
   if (failure || !view)
     return (
       <KidsBand tone="creme">
@@ -110,7 +114,7 @@ export function AttemptPlayer({
       api={api}
       workspace={ActivityStudioWorkspace}
       playStage={ActivityStudioPlayStage}
-      onRestarted={(next) => router.push(activityAttemptHref(next, from))}
+      onRestarted={(next) => router.push(enderecoDaTentativa(next, from))}
       comoConferiu={comoConferiu}
       game={game}
     />
@@ -128,7 +132,7 @@ export function AttemptPlayer({
       <SimuladoNaTentativa
         initial={view}
         api={api}
-        back={activityBackTarget(view.attempt.libraryId, origin).href}
+        back={voltaDaAtividade(view.attempt.libraryId, origin).href}
         pularAbertura={level !== undefined}
       />
     )
@@ -139,7 +143,7 @@ export function AttemptPlayer({
       <SimuladoDoConstrutorNaTentativa
         initial={view}
         api={api}
-        back={activityBackTarget(view.attempt.libraryId, origin).href}
+        back={voltaDaAtividade(view.attempt.libraryId, origin).href}
         pularAbertura={level !== undefined}
       />
     )
@@ -150,7 +154,7 @@ export function AttemptPlayer({
       <SimuladoDoInventorNaTentativa
         initial={view}
         api={api}
-        back={activityBackTarget(view.attempt.libraryId, origin).href}
+        back={voltaDaAtividade(view.attempt.libraryId, origin).href}
         pularAbertura={level !== undefined}
         viewerId={viewerId}
         gravarFala={gravarFala}
@@ -163,7 +167,7 @@ export function AttemptPlayer({
       <SimuladoDoArquitetoNaTentativa
         initial={view}
         api={api}
-        back={activityBackTarget(view.attempt.libraryId, origin).href}
+        back={voltaDaAtividade(view.attempt.libraryId, origin).href}
         pularAbertura={level !== undefined}
         viewerId={viewerId}
         gravarFala={gravarFala}
@@ -176,7 +180,7 @@ export function AttemptPlayer({
       <SimuladoDoVisionarioNaTentativa
         initial={view}
         api={api}
-        back={activityBackTarget(view.attempt.libraryId, origin).href}
+        back={voltaDaAtividade(view.attempt.libraryId, origin).href}
         pularAbertura={level !== undefined}
         viewerId={viewerId}
         gravarFala={gravarFala}
@@ -190,7 +194,7 @@ export function AttemptPlayer({
       <SimuladoDoRealizadorNaTentativa
         initial={view}
         api={api}
-        back={activityBackTarget(view.attempt.libraryId, origin).href}
+        back={voltaDaAtividade(view.attempt.libraryId, origin).href}
         pularAbertura={level !== undefined}
         viewerId={viewerId}
         gravarFala={gravarFala}
@@ -246,7 +250,7 @@ export function AttemptPlayer({
     mechanic !== 'fin_arquiteto' &&
     mechanic !== 'fin_inventor'
   ) {
-    const libraryBack = activityBackTarget(view.attempt.libraryId, origin)
+    const libraryBack = voltaDaAtividade(view.attempt.libraryId, origin)
     const back = origin ? libraryBack : { ...libraryBack, label: 'Voltar ao mapa da trilha' }
     const tela = faiscaTelaDoJogo(view, mechanic, {
       back,

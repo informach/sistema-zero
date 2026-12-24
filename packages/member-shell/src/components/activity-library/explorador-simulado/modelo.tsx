@@ -85,6 +85,8 @@ export type Questao = Readonly<{
   partes?: readonly PromptDaParte[]
   /** Realizador, na de escolha e na de número: "Ler em partes" (`config.readingParts`). */
   leitura?: LeituraEmPartes
+  /** Computação: as alternativas são frases, em linhas inteiras (e não números em ladrilhos). */
+  emFrases?: true
 }>
 /** "Ler em partes" (Realizador): o que a pessoa já sabe e o que a pergunta pede. */
 export type LeituraEmPartes = Readonly<{ sei: readonly string[]; pede: string }>
@@ -96,6 +98,8 @@ export type Simulado = Readonly<{
   minutos: number
   questoes: readonly Questao[]
   trechos: readonly Trecho[]
+  /** O simulado final de Computação do Explorador; sem ela, o de Matemática. */
+  materia?: 'computacao'
 }>
 
 /**
@@ -111,13 +115,31 @@ export function trechosDaProva(total: number): readonly Trecho[] {
 }
 
 const TEMA = /^Questão\s+\d+\s*:\s*/i
+/** O código da BNCC no fim do critério ("Mundo Digital · EF02CO04") é do adulto, não da criança. */
+const CODIGO_DA_BNCC = /\s*·\s*EF\d{2}[A-Z]{2}\d{2}\s*$/
 function temaDo(statement: string | undefined): string | null {
   if (!statement) return null
   const tema = statement
     .replace(TEMA, '')
+    .replace(CODIGO_DA_BNCC, '')
     .replace(/\.\s*$/, '')
     .trim()
   return tema || null
+}
+
+/**
+ * O simulado final de Computação do Explorador. A faixa só vem no conteúdo da criança quando a
+ * publicação tem classificação pedagógica; sem ela, vale a BNCC dos critérios: a prova inteira é do
+ * 2º e do 3º ano (7 e 8 anos).
+ */
+const COMPUTACAO_DO_2_E_3_ANO = /·\s*EF0[23]CO\d{2}\s*$/
+export function computacaoDoExplorador(content: LearnerActivityContent): boolean {
+  if (content.assessmentSubject !== 'computacao') return false
+  if (content.ageBand) return content.ageBand === 'explorador'
+  return (
+    content.criteria.length > 0 &&
+    content.criteria.every(({ statement }) => COMPUTACAO_DO_2_E_3_ANO.test(statement))
+  )
 }
 
 /** As faixas com a 2ª fase em itens (a questão explicada é o item c). */
@@ -138,9 +160,14 @@ const CINCO_ALTERNATIVAS = new Set([
  * questão de número) é o detector do app.
  */
 export function lerSimulado(content: LearnerActivityContent): Simulado | null {
-  if (content.assessmentSubject === 'computacao') return null
+  const computacao = content.assessmentSubject === 'computacao'
+  // Só o Explorador faz o simulado de Computação nesta tela; as outras faixas, no player geral.
+  if (computacao && !computacaoDoExplorador(content)) return null
   if (!content.steps.length) return null
-  const trechos = trechosDaProva(content.steps.length)
+  // São 9 questões curtas: uma prova só, sem pausa no meio.
+  const trechos = computacao
+    ? [{ inicio: 0, fim: content.steps.length - 1 }]
+    : trechosDaProva(content.steps.length)
   const criterios = new Map(content.criteria.map((item) => [item.id, item.statement]))
   const questoes: Questao[] = []
   for (const [index, step] of content.steps.entries()) {
@@ -211,6 +238,7 @@ export function lerSimulado(content: LearnerActivityContent): Simulado | null {
       tipo: 'escolha',
       alternativas,
       unidade: null,
+      ...(computacao ? { emFrases: true as const } : {}),
       ...(faixas ? { estimativa: [faixas[0], faixas[1], faixas[2]] as const } : {}),
       ...(leitura ? { leitura: { sei: [...leitura.know], pede: leitura.asks } } : {}),
     })
@@ -222,6 +250,7 @@ export function lerSimulado(content: LearnerActivityContent): Simulado | null {
     minutos: content.estimatedMinutes,
     questoes: lidas,
     trechos,
+    ...(computacao ? { materia: 'computacao' as const } : {}),
   }
 }
 

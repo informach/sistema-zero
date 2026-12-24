@@ -25,6 +25,7 @@ import {
 } from '@/components/kids/construtor/matematica/tentativas'
 import { VilaMap } from '@/components/kids/explorador/vila'
 import { vilaTier } from '@/components/kids/explorador/vila-progress'
+import { origemDoMapa } from '@/components/kids/explorador/volta-ao-mapa'
 import {
   FAISCA_ATIVIDADES_ABRINDO,
   FAISCA_ATIVIDADES_NAO_VIERAM,
@@ -43,14 +44,16 @@ import { PedagogicalDifficultyBadges } from '@/components/kids/pedagogical-diffi
 import { faiscaTrilhaDaBiblioteca } from '@/lib/faisca-biblioteca'
 
 const activityKey = (item: { activityId: string }) => item.activityId
-const activityHref = (libraryId: string) => (item: { activityId: string; revisionId: string }) =>
-  `/bibliotecas/atividade/${item.activityId}?revisao=${item.revisionId}&biblioteca=${libraryId}`
+const activityHref =
+  (libraryId: string, origem?: string) => (item: { activityId: string; revisionId: string }) =>
+    `/bibliotecas/atividade/${item.activityId}?revisao=${item.revisionId}&biblioteca=${libraryId}${origem ? `&de=${origem}` : ''}`
 export function LibraryActivities({
   libraryId,
   subjectKey,
   avaliacoes,
   jogo = null,
-  voltar = '/trilhas',
+  trilhaId,
+  voltar = trilhaId ? `/trilhas/${trilhaId}` : '/trilhas',
 }: {
   libraryId: string
   subjectKey: string
@@ -58,8 +61,11 @@ export function LibraryActivities({
   avaliacoes?: ReactNode
   /** O mapa do Básico do Construtor, do Inventor e do Arquiteto abre direto neste jogo (`?jogo=NN`, o Treinar do simulado). */
   jogo?: number | null
+  /** O mapa aberto por dentro de uma trilha: a saída é a trilha e cada jogo volta para o mapa. */
+  trilhaId?: string
   voltar?: string
 }) {
+  const origem = trilhaId ? origemDoMapa(trilhaId) : undefined
   const load = useCallback(
     async (cursor: ActivityCatalogueCursor | null, signal: AbortSignal) => {
       const response = await fetch(
@@ -135,13 +141,23 @@ export function LibraryActivities({
     items.length === 44 &&
     new Set(items.map((i) => i.title)).size === 44
   )
-    return <VilaMap tier={vila} library={libraryId} items={items} extra={avaliacoes} />
+    return (
+      <VilaMap
+        tier={vila}
+        library={libraryId}
+        items={items}
+        extra={avaliacoes}
+        voltar={trilhaId ? voltar : undefined}
+        origin={origem}
+      />
+    )
   if (trilha && !catalog.page?.hasMore)
     return (
       <FaiscaBibliotecaMapa
         paradas={trilha}
         libraryId={libraryId}
-        href={activityHref(libraryId)}
+        href={activityHref(libraryId, origem)}
+        voltar={trilhaId ? { href: voltar, label: 'Voltar à trilha' } : undefined}
         depois={avaliacoes}
       />
     )

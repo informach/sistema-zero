@@ -22,13 +22,13 @@ import { EsperaDaFaixa } from '@sistemazero/member-shell/components/estados/esta
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { useRouter } from 'next/navigation'
 import { type ReactNode, useEffect, useRef, useState } from 'react'
-import { activityAttemptHref, activityBackTarget } from '@/lib/activity-return'
 import { vilaNumber, vilaProgress } from './vila-progress'
+import { enderecoDaTentativa, trilhaDoMapa, voltaDaAtividade } from './volta-ao-mapa'
 
 const api = createActivityPlayerApi('/api/bibliotecas')
 type Item = ActivityCataloguePage['items'][number]
-const href = (library: string, item: Item) =>
-  `/bibliotecas/atividade/${item.activityId}?revisao=${item.revisionId}&biblioteca=${library}`
+const href = (library: string, item: Item, origin?: string) =>
+  `/bibliotecas/atividade/${item.activityId}?revisao=${item.revisionId}&biblioteca=${library}${origin ? `&de=${origin}` : ''}`
 const empty = (): VilaProgress => ({ won: [], drafts: {} })
 const loading = <EsperaDaFaixa ferramenta="mapa" />
 
@@ -79,11 +79,17 @@ export function VilaMap({
   tier,
   items,
   extra,
+  voltar = '/bibliotecas',
+  origin,
 }: {
   library: string
   tier: VilaTier
   items: readonly Item[]
   extra?: ReactNode
+  /** A saída do mapa: as Bibliotecas ou, por dentro de uma trilha, a trilha. */
+  voltar?: string
+  /** O `?de=` das missões (o mapa aberto por dentro de uma trilha). */
+  origin?: string
 }) {
   const router = useRouter()
   const [state, set] = useState<VilaProgress | null>(null)
@@ -112,10 +118,11 @@ export function VilaMap({
       message={
         warning ? 'Não deu para mostrar as estrelas agora. Seu progresso continua guardado.' : null
       }
-      exit={() => router.push('/bibliotecas')}
+      exit={() => router.push(voltar)}
+      exitLabel={origin ? 'Voltar à trilha' : undefined}
       open={(game) => {
         const item = items.find((i) => vilaNumber(i.title) === game)
-        if (item) router.push(href(library, item))
+        if (item) router.push(href(library, item, origin))
       }}
     />
   )
@@ -189,7 +196,7 @@ async function otherWins(libraryId: string, game: number) {
         : []
     })
 }
-async function nextMission(library: string, game: number) {
+async function nextMission(library: string, game: number, origin?: string) {
   let cursor: ActivityCatalogueCursor | null = null
   do {
     const response = await fetch(
@@ -199,10 +206,10 @@ async function nextMission(library: string, game: number) {
     if (!response.ok) throw Error('Não deu para abrir a próxima missão. Tente de novo.')
     const page: ActivityCataloguePage = ActivityCataloguePageSchema.parse(await response.json())
     const found = page.items.find((i) => vilaNumber(i.title) === game)
-    if (found) return href(library, found)
+    if (found) return href(library, found, origin)
     cursor = page.nextCursor
   } while (cursor)
-  return activityBackTarget(library, undefined).href
+  return voltaDaAtividade(library, origin).href
 }
 
 export function VilaAttempt({
@@ -228,7 +235,7 @@ export function VilaAttempt({
   const [round, setRound] = useState(level ?? 0)
   const [finished, finish] = useState(initial.attempt.state === 'completed')
   useActivityMeasurement(api, id, initial.content.steps[round]?.id ?? '', finished)
-  const back = activityBackTarget(libraryId, origin).href
+  const back = voltaDaAtividade(libraryId, origin).href
   function operationId(key: string) {
     if (key !== operation.current.key) operation.current = { key, id: crypto.randomUUID() }
     return operation.current.id
@@ -289,7 +296,8 @@ export function VilaAttempt({
       game={game}
       tier={tier}
       level={level}
-      noNext={!!origin}
+      // Quem veio direto da trilha volta para ela; quem veio do mapa segue para a próxima missão.
+      noNext={!!origin && !trilhaDoMapa(origin)}
       completed={finished}
       progress={progress}
       onRound={setRound}
@@ -309,9 +317,9 @@ export function VilaAttempt({
       restart={async () => {
         await complete()
         const next = await api.restart(id, current.current.attempt.version, operationId('restart'))
-        router.push(activityAttemptHref(next.attempt.id, origin))
+        router.push(enderecoDaTentativa(next.attempt.id, origin))
       }}
-      open={async (next) => router.push(await nextMission(libraryId, next))}
+      open={async (next) => router.push(await nextMission(libraryId, next, origin))}
       exit={async () => {
         await complete()
         const { state, version } = current.current.attempt

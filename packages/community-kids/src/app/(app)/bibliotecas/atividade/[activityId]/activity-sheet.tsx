@@ -19,6 +19,11 @@ import { ehSimuladoDoExplorador } from '@/components/kids/explorador/simulado'
 import { SimuladoNaFicha } from '@/components/kids/explorador/simulado-tela'
 import { VilaSheet } from '@/components/kids/explorador/vila'
 import { vilaGame } from '@/components/kids/explorador/vila-progress'
+import {
+  enderecoDaTentativa,
+  origemDaAtividade,
+  voltaDaAtividade,
+} from '@/components/kids/explorador/volta-ao-mapa'
 import { FaiscaVazio } from '@/components/kids/faisca/faisca-estados'
 import {
   FaiscaJogoAbertura,
@@ -37,7 +42,6 @@ import { ehSimuladoDoRealizador } from '@/components/kids/realizador/simulado'
 import { SimuladoDoRealizadorNaFicha } from '@/components/kids/realizador/simulado-tela'
 import { ehSimuladoDoVisionario } from '@/components/kids/visionario/simulado'
 import { SimuladoDoVisionarioNaFicha } from '@/components/kids/visionario/simulado-tela'
-import { activityAttemptHref, activityBackTarget, activityOrigin } from '@/lib/activity-return'
 
 type Sheet = {
   activityId: string
@@ -94,7 +98,7 @@ export function ActivitySheet(props: {
   const faisca = useFaixaDosEstados() === 'faisca'
   const router = useRouter()
   const sequence = useRef(0)
-  const origin = activityOrigin(props.from)
+  const origin = origemDaAtividade(props.from)
   const scope = `${props.subjectKey}:${props.activityId}:${props.revisionId}:${props.libraryId}:${props.initialVariantId ?? ''}:${origin ?? ''}`
   const current = useRef<{
     scope: string
@@ -194,7 +198,7 @@ export function ActivitySheet(props: {
     }
   }, [load])
 
-  const back = activityBackTarget(props.libraryId, origin)
+  const back = voltaDaAtividade(props.libraryId, origin)
   if (failure)
     return (
       <PaginaComum back={back}>
@@ -253,7 +257,7 @@ export function ActivitySheet(props: {
       if (!isCurrent()) return
       if (!response.ok || !body?.attempt)
         throw new Error(body?.error?.message ?? 'Não deu para começar agora.')
-      router.push(activityAttemptHref(body.attempt.id, origin, level))
+      router.push(enderecoDaTentativa(body.attempt.id, origin, level))
     } catch (error) {
       if (isCurrent())
         setMutation({
@@ -290,12 +294,12 @@ export function ActivitySheet(props: {
     const acao = open
       ? {
           rotulo: 'Continuar',
-          onClick: () => router.push(activityAttemptHref(open.attemptId, origin, 0)),
+          onClick: () => router.push(enderecoDaTentativa(open.attemptId, origin, 0)),
         }
       : entregue
         ? {
             rotulo: 'Ver o resultado',
-            onClick: () => router.push(activityAttemptHref(entregue.attemptId, origin)),
+            onClick: () => router.push(enderecoDaTentativa(entregue.attemptId, origin)),
           }
         : license && !sheet.withdrawn
           ? {
@@ -365,7 +369,7 @@ export function ActivitySheet(props: {
             : null)
         }
         start={(level) =>
-          open ? router.push(activityAttemptHref(open.attemptId, origin, level)) : void start(level)
+          open ? router.push(enderecoDaTentativa(open.attemptId, origin, level)) : void start(level)
         }
       />
     )
@@ -393,7 +397,7 @@ export function ActivitySheet(props: {
             open
               ? {
                   kind: 'continue',
-                  onContinue: () => router.push(activityAttemptHref(open.attemptId, origin)),
+                  onContinue: () => router.push(enderecoDaTentativa(open.attemptId, origin)),
                 }
               : license && !sheet.withdrawn
                 ? { kind: 'start', busy: busy || variantPending, onStart: () => void start() }
@@ -466,7 +470,7 @@ export function ActivitySheet(props: {
         ) : null}
         <div className="flex flex-wrap gap-2">
           {open ? (
-            <Button onClick={() => router.push(activityAttemptHref(open.attemptId, origin))}>
+            <Button onClick={() => router.push(enderecoDaTentativa(open.attemptId, origin))}>
               Continuar de onde parei
             </Button>
           ) : license && !sheet.withdrawn ? (

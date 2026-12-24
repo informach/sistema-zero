@@ -9,6 +9,7 @@ import {
   CartaoDaAlternativa,
   ConteudoDaAlternativa,
   DedeEDebinha,
+  FraseDaAlternativa,
   Rotulo,
   T,
 } from './pecas'
@@ -21,20 +22,33 @@ export function textosDaAbertura(simulado: Simulado, retrato: boolean) {
   const trechos = simulado.trechos.length
   const tamanho = simulado.trechos[0] ? simulado.trechos[0].fim + 1 : total
   const iguais = simulado.trechos.every((t) => t.fim - t.inicio + 1 === tamanho)
+  const computacao = simulado.materia === 'computacao'
   const cartoes: [string, string][] = [
     [
       trechos > 1
         ? `${total} questões, em ${trechos} trechos${iguais ? ` de ${tamanho}` : ''}`
         : `${total} questões`,
-      trechos > 1 ? 'Entre um trecho e outro, uma pausa.' : 'Uma de cada vez, no seu tempo.',
+      trechos > 1
+        ? 'Entre um trecho e outro, uma pausa.'
+        : computacao
+          ? 'Você vai no seu tempo.'
+          : 'Uma de cada vez, no seu tempo.',
     ],
     ['Eu leio para você', 'Toque em Ouvir quando quiser.'],
     ['Pode pular e voltar', 'Antes de entregar, você vê todas.'],
     ['Ninguém diz se acertou', 'A correção vem depois de entregar.'],
   ]
-  const relogio = `Não tem relógio na tela. Leva uns ${simulado.minutos} minutos${retrato ? '.' : ', com as pausas.'}`
-  const ouvir = ['Hoje é dia de simulado!', ...cartoes.map(([a, b]) => `${a}. ${b}`), relogio]
-  return { cartoes, relogio, ouvir }
+  const relogio = `Não tem relógio na tela. Leva uns ${simulado.minutos} minutos${retrato || computacao ? '.' : ', com as pausas.'}`
+  const convite = computacao
+    ? 'Você mostra o que já sabe de Computação. Escolha uma resposta ou deixe em branco.'
+    : 'É como a prova da olimpíada, com as questões no mesmo jeito do cartão de desafio dos jogos.'
+  const ouvir = [
+    'Hoje é dia de simulado!',
+    ...(computacao ? [convite] : []),
+    ...cartoes.map(([a, b]) => `${a}. ${b}`),
+    relogio,
+  ]
+  return { cartoes, relogio, ouvir, convite }
 }
 
 /** "A, a certa!" / "B. Trocou dezenas e unidades…" / "ficou em branco. Tudo bem!" */
@@ -42,6 +56,8 @@ export function textoDaSuaResposta(questao: Questao, corr: Correcao) {
   if (!corr.escolha) return 'ficou em branco. Tudo bem!'
   const letra = questao.alternativas.find((a) => a.id === corr.escolha)?.letra ?? corr.escolha
   if (corr.acertou) return `${letra}, a certa!`
+  // Em Computação o porquê é um só, e já aparece em "Como pensar".
+  if (questao.emFrases) return `${letra}. Essa não é a certa.`
   return `${letra}. ${corr.porque || 'Essa não é a certa.'}`
 }
 
@@ -90,12 +106,15 @@ export function TelaAbertura({
   retrato,
   cartoes,
   relogio,
+  convite,
   acao,
   mensagem,
 }: Readonly<{
   retrato: boolean
   cartoes: readonly (readonly [string, string])[]
   relogio: string
+  /** A frase embaixo do título (no computador). */
+  convite: string
   acao: Readonly<{ rotulo: string; onClick: () => void; disabled?: boolean }> | null
   mensagem?: string | null
 }>) {
@@ -161,10 +180,7 @@ export function TelaAbertura({
     <div className="flex flex-1 gap-7">
       <div className="flex min-w-0 flex-1 flex-col gap-[14px]">
         <h1 style={titulo(false, 44, 28)}>Hoje é dia de simulado!</h1>
-        <span style={textoCinza(false, 19, 15)}>
-          É como a prova da olimpíada, com as questões no mesmo jeito do cartão de desafio dos
-          jogos.
-        </span>
+        <span style={textoCinza(false, 19, 15)}>{convite}</span>
         {lista}
         <span style={textoCinza(false, 17, 14)}>{relogio}</span>
         {aviso}
@@ -260,6 +276,7 @@ export function TelaQuestao({
           alternativa={alternativa}
           marcada={escolha === alternativa.id}
           retrato={retrato}
+          emFrases={questao.emFrases}
           disabled={disabled}
           onEscolher={() => onEscolher(alternativa.id)}
         />
@@ -584,10 +601,12 @@ function AlternativaCorrigida({
   alternativa,
   correcao,
   retrato,
+  emFrases,
 }: Readonly<{
   alternativa: Questao['alternativas'][number]
   correcao: Correcao
   retrato: boolean
+  emFrases?: boolean
 }>) {
   const certa = alternativa.id === correcao.certa
   const sua = alternativa.id === correcao.escolha
@@ -621,6 +640,33 @@ function AlternativaCorrigida({
     </span>
   )
   const nome = `${alternativa.letra}: ${alternativa.label}${tag ? ` (${tag})` : ''}`
+  if (emFrases)
+    return (
+      <li
+        aria-label={nome}
+        className="relative flex items-center gap-3"
+        style={{
+          minHeight: 52,
+          borderRadius: 16,
+          padding: retrato ? '8px 12px 8px 30px' : '8px 16px 8px 66px',
+          ...caixa,
+        }}
+      >
+        {letra}
+        <span className="min-w-0 flex-1">
+          <FraseDaAlternativa texto={alternativa.label} tamanho={retrato ? 16 : 20} />
+        </span>
+        {tag ? (
+          <span
+            aria-hidden="true"
+            className="shrink-0"
+            style={{ fontSize: retrato ? 13 : 16, fontWeight: 900, color: corDaTag }}
+          >
+            {tag}
+          </span>
+        ) : null}
+      </li>
+    )
   if (retrato)
     return (
       <li aria-label={nome} className="flex flex-col items-center gap-[3px]" style={{ width: 62 }}>
@@ -689,9 +735,11 @@ export function TelaCorrecao({
     <ul
       aria-label="Alternativas"
       className={
-        retrato ? 'm-0 flex list-none justify-between p-0' : 'm-0 flex list-none flex-col p-0'
+        retrato && !questao.emFrases
+          ? 'm-0 flex list-none justify-between p-0'
+          : 'm-0 flex list-none flex-col p-0'
       }
-      style={{ gap: retrato ? 4 : 6 }}
+      style={{ gap: retrato && !questao.emFrases ? 4 : 6 }}
     >
       {questao.alternativas.map((alternativa) => (
         <AlternativaCorrigida
@@ -699,6 +747,7 @@ export function TelaCorrecao({
           alternativa={alternativa}
           correcao={correcao}
           retrato={retrato}
+          emFrases={questao.emFrases}
         />
       ))}
     </ul>

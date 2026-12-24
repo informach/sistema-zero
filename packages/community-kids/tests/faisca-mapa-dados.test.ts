@@ -14,7 +14,9 @@ import {
   ilhaCurta,
   ilhasDaLegenda,
   materiaDoNivel,
+  NOME_DA_EXPEDICAO,
   NOME_DO_NIVEL,
+  tituloDaBiblioteca,
 } from '../src/components/kids/faisca/faisca-mapa-dados'
 
 const TRILHAS = [
@@ -147,12 +149,11 @@ test('expedição Intermediário no celular: uma fileira por acampamento e parad
   expect(new Set(desenhoDaExpedicao(360, acampamentos).paradas.map((p) => p.y)).size).toBe(16)
 })
 
-test('expedição Avançado: a terceira expedição, uma fileira por acampamento no celular', async () => {
-  const { rotuloDaExpedicao, CURSO_DO_EXPLORADOR } = await import(
-    '../src/components/kids/faisca/faisca-mapa-dados'
+test('expedição Avançado: o mesmo lugar com o nível no nome da biblioteca, uma fileira por acampamento no celular', () => {
+  expect(NOME_DA_EXPEDICAO).toBe('Expedição dos Números')
+  expect(tituloDaBiblioteca({ perfil: 'explorador', level: 'avancado' })).toBe(
+    'Matemática · Explorador · Avançado',
   )
-  expect(rotuloDaExpedicao('avancado')).toBe('Matemática · Avançado · a terceira expedição')
-  expect(CURSO_DO_EXPLORADOR.avancado).toBe('Detetives dos números e das formas')
   const doAvancado = EXPLORADOR_AVANCADO_STOPS.map((stop) => stop.island as Acampamento)
   const mapa = desenhoDaExpedicao(360, doAvancado, 'avancado')
   expect(mapa.parada).toBe(56)

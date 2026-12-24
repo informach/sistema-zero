@@ -1,5 +1,5 @@
 import { notFound, redirect } from 'next/navigation'
-import { activityOrigin } from '@/lib/activity-return'
+import { origemDaAtividade } from '@/components/kids/explorador/volta-ao-mapa'
 import { studioRecordedSpeechAllowed } from '@/lib/recorded-speech'
 import { getGamificationReadonly } from '@/server/members'
 import { getSession } from '@/server/session'
@@ -21,7 +21,7 @@ export default async function TentativaPage({
   const { attemptId } = await params
   if (!UUID.test(attemptId)) notFound()
   const { de, rodada } = await searchParams
-  const origin = activityOrigin(de)
+  const origin = origemDaAtividade(de)
   // O "Falar" do item c do simulado do Inventor e do Arquiteto: a chave "Falas gravadas" dos pais, a mesma régua do
   // Estúdio. A leitura é a do layout (a mesma requisição, em cache).
   const gamification = await getGamificationReadonly({ withRanking: true }).catch(() => null)
