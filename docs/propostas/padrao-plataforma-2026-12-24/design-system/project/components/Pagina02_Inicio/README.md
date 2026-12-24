@@ -4,7 +4,7 @@ Mostrar por onde continuar e o que já foi feito.
 
 ## De cima para baixo
 
-1. Alto: "Oi, nome!", Ouvir, números e Apoios
+1. Alto: "Oi, nome!" ("Olá, nome!" do Construtor em diante), Ouvir, números e Apoios
 2. Destaque com a aula de agora e um botão amarelo
 3. O que a faixa precisa para se organizar: o dia, a semana ou o que ficou para retomar
 4. Minhas criações, com "Ver todas"
@@ -16,8 +16,8 @@ Mostrar por onde continuar e o que já foi feito.
 | Faixa | O que muda |
 | --- | --- |
 | Faísca | Sem números no alto e sem missões. Uma figura grande por parte. |
-| Explorador | Entram dias seguidos, moedas, XP, missões e liga. As partes da aula aparecem numeradas. |
-| Construtor | Cada parte da aula ganha nome. Entram "Últimos lançamentos" e o Tema do mês. |
+| Explorador | Entram dias seguidos, moedas, XP, missões e liga. As partes da aula aparecem com número e nome. |
+| Construtor | Entram a frase embaixo da saudação, "Últimos lançamentos" e o Tema do mês. As partes viram uma lista, com o nome ao lado do número. |
 | Inventor | Entram a hipótese em aberto e a meta do dia. O botão diz "Continuar o teste". |
 | Arquiteto | O destaque passa para um cartão branco, com a próxima parte e o objetivo dela. Entram "Para retomar", "Sua trilha agora" e "Quer ir além?". O dia vira a semana. |
 | Visionário | Sem missões, sem liga e sem semana. "Para retomar" e as criações ajudam a pessoa a escolher em que trabalhar. Entram "Outros trabalhos" e "Explorar outros percursos". |

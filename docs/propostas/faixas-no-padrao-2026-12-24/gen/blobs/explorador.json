@@ -127,6 +127,10 @@
 "id": "751cc51c900034191734986413c9a14c",
 "sha": "dd11433f33ccff401a3fe45e6c5041ebf0b4ced43d8b8fbfdfa85cb025cde42e"
 },
+"cv-estrela": {
+"id": "931fb5a3c59afceb7cf4e81b2fb4cfd3",
+"sha": "7cd6709a724f01cd66e7941ad372a386c1cf876e9e919071a8c7ffb14abf9447"
+},
 "cv-floresta": {
 "id": "883569fff2278a9fa1c6f0eb4c44198d",
 "sha": "0215a98f3853e3aea5578e6d1730b1fae4021bb01708af113532021d12e1a33d"
@@ -135,13 +139,29 @@
 "id": "922be5ae5d7ca768f68b799749870b9d",
 "sha": "cff870f4b5787fe428164af2118626d33c38fea3952ac4e9daf16365f227958f"
 },
+"cv-gato": {
+"id": "5db80a012e7c130bb8f7b7d890acef7f",
+"sha": "fe51125c24c00e2724ac4beef2062b2b92433a5c0454c8edea1f0188f775f13e"
+},
 "cv-lagoa": {
 "id": "17b96394bb667988392f826f2a0ffec7",
 "sha": "557891b58bf3151a4c35797691bd6375d7b86b23fc9941362ee173c6d5ca398a"
 },
+"cv-lampada": {
+"id": "32d757d66a4722d425762aca7d5135dc",
+"sha": "18d81aa4d30772dc614f3dbf565c7096c13b205eed8f594087783d9b1b12d70b"
+},
 "cv-noite": {
 "id": "9c089881e04f9af229b2e8d7b55328da",
 "sha": "04dad8db009e33b4003c24142884f9d3b5d7ec8daf8fb396ff1d30bc4fd1c33a"
+},
+"cv-passaro": {
+"id": "0bb6d2340ebd000da418d4f5205d3755",
+"sha": "f5cd7a8379f6adc1a94dee57ea9dbbcf87c713629c27c33884159bc9f9346d80"
+},
+"cv-peixe": {
+"id": "19f2ecdf0050b74222704f661f28062a",
+"sha": "59f9ed2a0681146b2aa2bd4bda3887a0cd010b68669e01fce86594ad97338b77"
 },
 "cv-praia": {
 "id": "63e558cbedd6980896afa13db0b2a97b",
@@ -150,6 +170,10 @@
 "cv-robo": {
 "id": "3400c81678abd2d71b5602ad545c8b75",
 "sha": "177e1b14850bf659d96ed4d0e0e7d904e2da1f8452230997bc2a97669bdf7375"
+},
+"cv-sapo": {
+"id": "1f696683022dcfb3727e9ee176c217df",
+"sha": "1ee67d15c5c4dd1b7d645dfd823647b3daad1aac1a0abbc1fcb4d186ea657860"
 },
 "d-castelo": {
 "id": "c66650e6a2ddf064dcb5b92166e6145e",

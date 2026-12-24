@@ -16,7 +16,7 @@ Resolver uma rodada mexendo no palco e conferir a resposta.
 | --- | --- |
 | Faísca | Instrução curta, Dica e Conferir. |
 | Explorador | Entram “Ver como”, o Recomeçar com nome e a segunda linha da plaquinha. Em Educação financeira, também a Descoberta. |
-| Construtor | Entram Desfazer e tocar na estrela para ir à rodada. Em Educação financeira, a Descoberta vira caderno de palavras. |
+| Construtor | Entram Desfazer e tocar na estrela para ir à rodada. Em Educação financeira, do Intermediário em diante, a Descoberta vira caderno de palavras. |
 | Inventor | O diário de testes entra nas três matérias. Entra escrever a resposta. |
 | Arquiteto | Entra guardar um teste para comparar. |
 | Visionário | Igual à anterior, com casos mais difíceis. |

@@ -4,7 +4,7 @@ Mostrar o caminho de uma matéria e levar para a próxima parada.
 
 ## De cima para baixo
 
-1. Barra: Voltar, placa com o nome do mapa, estrelas, caderno ou diário, "Para o adulto" e Ouvir
+1. Barra: Voltar, placa com o título do mapa e a matéria embaixo, estrelas, caderno ou diário, "Para o adulto" e Ouvir
 2. Convite para a próxima parada, com o botão amarelo
 3. Níveis, quando a pessoa tem mais de um
 4. "Todas as paradas", em Matemática e Educação financeira

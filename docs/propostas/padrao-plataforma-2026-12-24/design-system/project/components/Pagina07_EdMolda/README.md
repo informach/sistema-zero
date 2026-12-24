@@ -25,8 +25,9 @@ Montar em 3D em tela toda, com as peças sempre no mesmo lugar.
 
 ## Regras
 
-- Nenhuma opção fica por cima do modelo, fora os botões de aumentar e diminuir.
+- Nenhum botão fica por cima do modelo. No Realizador, os de aproximar e afastar ficam no canto da mesa.
 - O painel aberto pela barra fica no lugar da coluna da direita.
+- No Arquiteto e no Visionário, as partes da coluna abrem e fecham, com o título sempre à vista.
 - A vista muda só de onde se olha. O modelo não muda.
 - Carinhas tem o rosto e o nome escrito.
 
