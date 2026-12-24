@@ -16,6 +16,7 @@ import { cenaVivaBlocks } from '../../official-extensions/cena-viva/blocks'
 import { cenaDrawerCss } from '../../official-extensions/cena-viva/faisca'
 import { CENA_VENDO_CLASS } from '../../official-extensions/cena-viva/stageWorkspace'
 import {
+  attachCenaHold,
   attachCenaStarterGhost,
   CENA_GHOST_CLASS,
   CENA_GHOST_SPEECH,
@@ -312,5 +313,27 @@ describe('o "Começar" fantasma com a figura, a mão e a voz (F8 do canvas)', ()
     expect(said.length).toBe(1)
     detach()
     host.remove()
+  })
+})
+
+describe('segurar para ouvir, na Faísca e no Explorador', () => {
+  test('liga no toque dentro do editor e solta tudo ao desmontar', () => {
+    const root = document.createElement('div')
+    const ouvintes: string[] = []
+    const { addEventListener, removeEventListener } = root
+    root.addEventListener = ((tipo: string, ...resto: unknown[]) => {
+      ouvintes.push(`+${tipo}`)
+      Reflect.apply(addEventListener, root, [tipo, ...resto])
+    }) as typeof root.addEventListener
+    root.removeEventListener = ((tipo: string, ...resto: unknown[]) => {
+      ouvintes.push(`-${tipo}`)
+      Reflect.apply(removeEventListener, root, [tipo, ...resto])
+    }) as typeof root.removeEventListener
+    const soltar = attachCenaHold({
+      getInjectionDiv: () => root,
+    } as unknown as Blockly.WorkspaceSvg)
+    expect(ouvintes).toEqual(['+pointerdown'])
+    soltar()
+    expect(ouvintes).toEqual(['+pointerdown', '-pointerdown'])
   })
 })

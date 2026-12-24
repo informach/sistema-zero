@@ -1,5 +1,6 @@
 'use client'
 
+import { creatorBandVisual } from '@sistemazero/core/creator-tools/band-visual'
 import { awaitWithSignal } from '@sistemazero/core/http'
 import type {
   ProjectObjectiveResult,
@@ -25,6 +26,7 @@ import { codigoDoErro } from '../../lib/lesson-copy'
 import type { GamificationDelta } from '../../lib/types'
 import { useLessonCopy } from '../lesson-copy-context'
 import { useLessonPlayer } from '../lesson-player-context'
+import { ZappyOuvirButton } from '../zappy-ouvir-button'
 
 /** O que o bloco avisa quando o projeto muda (o `onChange` do Estúdio, que traz o `updatedAt`). */
 export type ProjectChangeSubscriber = (
@@ -135,6 +137,25 @@ function ObjectivesCard({
   const extras = objectives.filter((o) => o.optional)
   const progressItems = required.length > 0 ? required : extras
   const completed = progressItems.filter((o) => estadoDe(o.id) === 'passed').length
+  // Na Faísca e no Explorador a criança ainda está aprendendo a ler: a faixa conta em voz alta o que
+  // está na tela (23/12/2026, pedido dela: "manter o botão de ouvir em praticamente tudo").
+  const faixa = creatorBandVisual(player?.creatorBand)
+  const ouvir = faixa === 'faisca' || faixa === 'explorador'
+  const falas = [
+    verificacao.objetivos,
+    ...objectives.map((o) => {
+      const estado = estadoDe(o.id)
+      const situacao =
+        estado === 'passed'
+          ? verificacao.estadoCumprido
+          : estado === 'failed'
+            ? verificacao.estadoFalta
+            : null
+      const dica = estado === 'failed' && o.hint ? `${verificacao.dica}: ${o.hint}` : ''
+      return [o.label, situacao ? `${situacao}.` : '', dica].filter(Boolean).join(' ')
+    }),
+    feedback?.text ?? '',
+  ].filter(Boolean)
   // "O jogo faz algo" e "a função responde certo" abrem o jogo num navegador do servidor.
   const runsGame = objectives.some(
     (o) => o.kind === 'game' || o.kind === 'function' || o.kind === 'script',
@@ -344,6 +365,15 @@ function ObjectivesCard({
           </button>
         </h3>
         <div className="flex flex-wrap items-center gap-3">
+          {ouvir ? (
+            // Uma fala por frase: a voz guardada do Zappy é procurada frase por frase.
+            <ZappyOuvirButton
+              key={falas.join('|')}
+              compacto
+              textos={falas}
+              rotulo="Ouvir os objetivos do projeto"
+            />
+          ) : null}
           <Button
             className="sz-lesson-objectives-action"
             variant={stale || !shown ? 'default' : 'outline'}

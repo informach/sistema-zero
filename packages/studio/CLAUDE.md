@@ -16,6 +16,20 @@ Pedido dela: a mesa era 3D e os personagens prontos eram figuras planas em pé. 
 - Modelos, folha de conferência e desenhos para os vídeos: `arte/cena-viva-mesa/README.md`. Testes:
   `cena-viva/__tests__/readyModels.test.ts` e o caso "quem chega na casa de outro" em `stage3d.test.ts`.
 
+## A trilha de jogos do Explorador na Cena Viva (23/12/2026)
+
+- **Pergunta por último:** um "Começar" cujo primeiro passo é Se ou Repetir até arranca depois dos outros
+  "Começar" (`later` duas vezes, `runtimeEngine.ts`). Sem isso, "apagar a luz" e "pular até acender" davam
+  resultados diferentes conforme a ordem na mesa. O simulador dos objetivos
+  (`core/learning/cena-viva-result.ts`) segue a mesma regra: mudou um, mude o outro.
+- **Segurar para ouvir** também no Explorador: `attachCenaHold` (`components/blocks/faiscaEditor.ts`), ligado
+  pelo `BlocklyPanel`.
+- `sz_cv_andar` no `SERVER_BLOCK_CATALOG` aceita `subir` e `descer` (`ALTURA`): sem elas a autoria recusava
+  objetivo da mesa 3D.
+- **Quem está rodando não muda de casa:** arrastar no palco pede o jogo parado (Começo ou Parar). A fala da
+  aula precisa mandar esse toque.
+- Prova dos toques de cada aula no editor: `scripts/cursos/estudio/conferir-passos-explorador.ts`.
+
 ## O jogo pronto da aula espera a bandeira verde (23/12/2026)
 
 `StudioProjectPlayer` ganhou `waitForFlag` (só vale em projeto com a extensão `cena-viva`): injeta

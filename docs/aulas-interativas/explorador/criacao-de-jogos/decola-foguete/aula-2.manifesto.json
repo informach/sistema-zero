@@ -1,0 +1,1600 @@
+{
+  "version": 5,
+  "courseSlug": "decola-foguete",
+  "lessonSlug": "aula-2",
+  "title": "O foguete decide",
+  "blocks": [
+    {
+      "key": "video-parte-5",
+      "plannedVideo": "Título: A pergunta do foguete\n\nOi! O nosso jogo começa no escuro e acende com um toque. Agora é a vez do foguete. Ele só pode subir no claro. Eu escolho o foguete. Abro as gavetas. Ponho um Ao tocar. E este é o Se. Ele faz uma pergunta. Ele pergunta se a luz está acesa. Só quando a resposta é sim, ele faz o que está dentro. Dentro dele, o Andar. Seta para cima, três casas. Com a luz acesa, o que acontece quando eu toco no foguete? Decolou! Agora é a sua vez! Escolha o foguete. Toque em Cena Viva para abrir as gavetas. Na gaveta amarela, toque no Ao tocar. Na laranja, toque no Se. Na azul, toque no Andar. Mude a seta para cima e o número para três. Aperte Rodar. Toque na lâmpada e, em seguida, no foguete. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a05-p05). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/decola-foguete.storyboard.md."
+    },
+    {
+      "key": "ponte-parte-5",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Toque em Cena Viva para abrir as gavetas. Escolha o foguete. Ponha o Ao tocar, o Se e o Andar. Troque a seta para cima e o número para três. Aperte Rodar, acenda a luz e toque no foguete. Funcionou? Toque em Verificar projeto."
+      }
+    },
+    {
+      "key": "ponte-previsao",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "A lâmpada está apagada. Olhe a figura do Se e escolha o que acontece."
+      }
+    },
+    {
+      "key": "previsao",
+      "content": {
+        "kind": "quiz",
+        "passingScore": 100,
+        "questions": [
+          {
+            "id": "previsao-foguete",
+            "predictionScene": "cena-viva",
+            "predictionStage": {
+              "cenario": "noite",
+              "elenco": [
+                {
+                  "quem": "lampada",
+                  "coluna": 1,
+                  "linha": 2
+                },
+                {
+                  "quem": "foguete",
+                  "coluna": 4,
+                  "linha": 3
+                }
+              ]
+            },
+            "prompt": "A luz está apagada e você toca no foguete. O que ele faz?\n\n![O programa do foguete: Ao tocar. Se a luz está acesa: Andar três casas para cima. A luz está apagada.](/api/lesson-visuals/previsao-cena-viva-foguete-programa-v1.svg)",
+            "choices": [
+              {
+                "id": "sobe",
+                "label": "![O foguete sobe](/api/lesson-visuals/previsao-cena-viva-foguete-sobe-v1.svg)"
+              },
+              {
+                "id": "espera",
+                "label": "![O foguete fica parado](/api/lesson-visuals/previsao-cena-viva-foguete-espera-v1.svg)"
+              }
+            ],
+            "correctChoiceIds": ["espera"],
+            "explanation": "O Se perguntou: a luz está acesa? A resposta foi não. O Andar que está dentro dele não aconteceu."
+          }
+        ]
+      }
+    },
+    {
+      "key": "video-parte-6",
+      "plannedVideo": "Título: Pula até a luz acender\n\nO foguete já sabe perguntar. O pássaro podia chamar a luz pulando! Eu escolho o pássaro. Ponho o Começar. Este é o Repetir até. Ele não tem número. Ele repete até a luz acender. Dentro, o Pular. Quando a luz acender, o que o pássaro faz? Ele parou de pular! Agora é a sua vez! Escolha o pássaro. Na gaveta amarela, toque no Começar. Na laranja, toque no Repetir até. Na azul, toque no Pular. Aperte Rodar. Depois, toque na lâmpada. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a05-p06). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/decola-foguete.storyboard.md."
+    },
+    {
+      "key": "ponte-parte-6",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Escolha o pássaro. Ponha o Começar, o Repetir até e o Pular. Aperte Rodar. Quando você acender a luz, ele para? Funcionou? Toque em Verificar projeto."
+      }
+    },
+    {
+      "key": "video-parte-7",
+      "plannedVideo": "Título: A decolagem do seu jeito\n\nEstá tudo pronto para decolar! Dá para mudar a altura do foguete. Dá para mudar a carinha. O que você quer que aconteça de outro jeito? Se quiser um desafio extra, faça o foguete avisar com um som quando está escuro. Agora é a sua vez! Mude uma coisa só. Aperte Rodar para ver a diferença. Quando gostar do resultado, toque em Enviar meu projeto. Depois, toque em Enviar. Esta decolagem quem programou foi você!\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a05-p07). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/decola-foguete.storyboard.md."
+    },
+    {
+      "key": "ponte-parte-7",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Mude uma coisa: a altura do foguete, a carinha ou o que o pássaro faz no escuro. Aperte Rodar. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar."
+      }
+    },
+    {
+      "key": "projeto",
+      "content": {
+        "kind": "studio",
+        "purpose": "submission",
+        "chain": "decola-foguete-2d",
+        "level": "iniciante-2d",
+        "allowedModes": ["blocks"],
+        "allowLevelReveal": false,
+        "allowBlocks": [
+          "sz_cv_andar",
+          "sz_cv_cara",
+          "sz_cv_luz",
+          "sz_cv_pular",
+          "sz_cv_repetir_ate",
+          "sz_cv_se",
+          "sz_cv_som",
+          "sz_frame_cv_acender",
+          "sz_frame_cv_comecar",
+          "sz_frame_cv_tocar"
+        ],
+        "initialProject": {
+          "formatVersion": 2,
+          "projectTools": [
+            "sz_cv_cara",
+            "sz_cv_luz",
+            "sz_frame_cv_acender",
+            "sz_frame_cv_comecar",
+            "sz_frame_cv_tocar"
+          ],
+          "id": "decola-foguete-etapa-3",
+          "name": "Decola, foguete!",
+          "createdAt": 1796644800000,
+          "updatedAt": 1796644800000,
+          "mode": "blocks",
+          "files": {
+            "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Decola, foguete!</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+            "style.css": "",
+            "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:noite\",\n    elenco: [\n      { quem: \"pronta:lampada\", coluna: 1, linha: 1 },\n      { quem: \"pronta:foguete\", coluna: 4, linha: 3 },\n      { quem: \"pronta:passaro\", coluna: 2, linha: 3 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:lampada\",\n        com: [],\n        fazer: function (eu) {\n          eu.luz(\"apagar\");\n        },\n      },\n      {\n        quando: \"tocar\",\n        quem: \"pronta:lampada\",\n        com: [],\n        fazer: function (eu) {\n          eu.luz(\"acender\");\n        },\n      },\n      {\n        quando: \"acender\",\n        quem: \"pronta:passaro\",\n        com: [],\n        fazer: function (eu) {\n          eu.cara(\"feliz\");\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+          },
+          "extraFiles": [],
+          "assets": [],
+          "ir": {
+            "version": 2,
+            "html": [],
+            "css": [],
+            "behavior": {
+              "start": [
+                {
+                  "type": "cv:scene",
+                  "stage": {
+                    "palco": "2d",
+                    "inicio": "pronta:noite",
+                    "elenco": [
+                      {
+                        "quem": "pronta:lampada",
+                        "coluna": 1,
+                        "linha": 1
+                      },
+                      {
+                        "quem": "pronta:foguete",
+                        "coluna": 4,
+                        "linha": 3
+                      },
+                      {
+                        "quem": "pronta:passaro",
+                        "coluna": 2,
+                        "linha": 3
+                      }
+                    ]
+                  },
+                  "scripts": [
+                    {
+                      "quando": "comecar",
+                      "quem": "pronta:lampada",
+                      "com": [],
+                      "body": [
+                        {
+                          "type": "cv:command",
+                          "method": "luz",
+                          "args": ["apagar"]
+                        }
+                      ]
+                    },
+                    {
+                      "quando": "tocar",
+                      "quem": "pronta:lampada",
+                      "com": [],
+                      "body": [
+                        {
+                          "type": "cv:command",
+                          "method": "luz",
+                          "args": ["acender"]
+                        }
+                      ]
+                    },
+                    {
+                      "quando": "acender",
+                      "quem": "pronta:passaro",
+                      "com": [],
+                      "body": [
+                        {
+                          "type": "cv:command",
+                          "method": "cara",
+                          "args": ["feliz"]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "events": [],
+              "loops": []
+            },
+            "extensions": [
+              {
+                "extensionId": "cena-viva"
+              }
+            ]
+          },
+          "blocksState": {
+            "szCenaViva": {
+              "palco": "2d",
+              "inicio": "pronta:noite",
+              "casas": [
+                {
+                  "quem": "pronta:lampada",
+                  "coluna": 1,
+                  "linha": 1
+                },
+                {
+                  "quem": "pronta:foguete",
+                  "coluna": 4,
+                  "linha": 3
+                },
+                {
+                  "quem": "pronta:passaro",
+                  "coluna": 2,
+                  "linha": 3
+                }
+              ]
+            },
+            "blocks": {
+              "languageVersion": 0,
+              "blocks": [
+                {
+                  "type": "sz_frame_cv_comecar",
+                  "fields": {
+                    "QUEM": "pronta:lampada"
+                  },
+                  "next": {
+                    "block": {
+                      "type": "sz_cv_luz",
+                      "fields": {
+                        "LUZ": "apagar"
+                      }
+                    }
+                  },
+                  "x": 32,
+                  "y": 32
+                },
+                {
+                  "type": "sz_frame_cv_tocar",
+                  "fields": {
+                    "QUEM": "pronta:lampada"
+                  },
+                  "next": {
+                    "block": {
+                      "type": "sz_cv_luz",
+                      "fields": {
+                        "LUZ": "acender"
+                      }
+                    }
+                  },
+                  "x": 32,
+                  "y": 268
+                },
+                {
+                  "type": "sz_frame_cv_acender",
+                  "fields": {
+                    "QUEM": "pronta:passaro"
+                  },
+                  "next": {
+                    "block": {
+                      "type": "sz_cv_cara",
+                      "fields": {
+                        "CARA": "feliz"
+                      }
+                    }
+                  },
+                  "x": 32,
+                  "y": 504
+                }
+              ]
+            },
+            "szBehaviorAreasVersion": 7
+          },
+          "installedExtensions": [
+            {
+              "id": "cena-viva",
+              "version": "0.2.0",
+              "installedAt": 1796644800000
+            }
+          ]
+        },
+        "projectExamples": {
+          "version": 1,
+          "examples": {
+            "ceb00005-0000-4000-8000-000000000014": {
+              "formatVersion": 2,
+              "projectTools": [
+                "sz_cv_cara",
+                "sz_cv_luz",
+                "sz_frame_cv_acender",
+                "sz_frame_cv_comecar",
+                "sz_frame_cv_tocar"
+              ],
+              "id": "decola-foguete-etapa-3",
+              "name": "Decola, foguete!",
+              "createdAt": 1796644800000,
+              "updatedAt": 1796644800000,
+              "mode": "blocks",
+              "files": {
+                "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Decola, foguete!</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+                "style.css": "",
+                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:noite\",\n    elenco: [\n      { quem: \"pronta:lampada\", coluna: 1, linha: 1 },\n      { quem: \"pronta:foguete\", coluna: 4, linha: 3 },\n      { quem: \"pronta:passaro\", coluna: 2, linha: 3 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:lampada\",\n        com: [],\n        fazer: function (eu) {\n          eu.luz(\"apagar\");\n        },\n      },\n      {\n        quando: \"tocar\",\n        quem: \"pronta:lampada\",\n        com: [],\n        fazer: function (eu) {\n          eu.luz(\"acender\");\n        },\n      },\n      {\n        quando: \"acender\",\n        quem: \"pronta:passaro\",\n        com: [],\n        fazer: function (eu) {\n          eu.cara(\"feliz\");\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+              },
+              "extraFiles": [],
+              "assets": [],
+              "ir": {
+                "version": 2,
+                "html": [],
+                "css": [],
+                "behavior": {
+                  "start": [
+                    {
+                      "type": "cv:scene",
+                      "stage": {
+                        "palco": "2d",
+                        "inicio": "pronta:noite",
+                        "elenco": [
+                          {
+                            "quem": "pronta:lampada",
+                            "coluna": 1,
+                            "linha": 1
+                          },
+                          {
+                            "quem": "pronta:foguete",
+                            "coluna": 4,
+                            "linha": 3
+                          },
+                          {
+                            "quem": "pronta:passaro",
+                            "coluna": 2,
+                            "linha": 3
+                          }
+                        ]
+                      },
+                      "scripts": [
+                        {
+                          "quando": "comecar",
+                          "quem": "pronta:lampada",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "luz",
+                              "args": ["apagar"]
+                            }
+                          ]
+                        },
+                        {
+                          "quando": "tocar",
+                          "quem": "pronta:lampada",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "luz",
+                              "args": ["acender"]
+                            }
+                          ]
+                        },
+                        {
+                          "quando": "acender",
+                          "quem": "pronta:passaro",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "cara",
+                              "args": ["feliz"]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "events": [],
+                  "loops": []
+                },
+                "extensions": [
+                  {
+                    "extensionId": "cena-viva"
+                  }
+                ]
+              },
+              "blocksState": {
+                "szCenaViva": {
+                  "palco": "2d",
+                  "inicio": "pronta:noite",
+                  "casas": [
+                    {
+                      "quem": "pronta:lampada",
+                      "coluna": 1,
+                      "linha": 1
+                    },
+                    {
+                      "quem": "pronta:foguete",
+                      "coluna": 4,
+                      "linha": 3
+                    },
+                    {
+                      "quem": "pronta:passaro",
+                      "coluna": 2,
+                      "linha": 3
+                    }
+                  ]
+                },
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": [
+                    {
+                      "type": "sz_frame_cv_comecar",
+                      "fields": {
+                        "QUEM": "pronta:lampada"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_luz",
+                          "fields": {
+                            "LUZ": "apagar"
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 32
+                    },
+                    {
+                      "type": "sz_frame_cv_tocar",
+                      "fields": {
+                        "QUEM": "pronta:lampada"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_luz",
+                          "fields": {
+                            "LUZ": "acender"
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 268
+                    },
+                    {
+                      "type": "sz_frame_cv_acender",
+                      "fields": {
+                        "QUEM": "pronta:passaro"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_cara",
+                          "fields": {
+                            "CARA": "feliz"
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 504
+                    }
+                  ]
+                },
+                "szBehaviorAreasVersion": 7
+              },
+              "installedExtensions": [
+                {
+                  "id": "cena-viva",
+                  "version": "0.2.0",
+                  "installedAt": 1796644800000
+                }
+              ]
+            },
+            "ceb00005-0000-4000-8000-000000000015": {
+              "formatVersion": 2,
+              "projectTools": [
+                "sz_cv_andar",
+                "sz_cv_cara",
+                "sz_cv_luz",
+                "sz_cv_se",
+                "sz_frame_cv_acender",
+                "sz_frame_cv_comecar",
+                "sz_frame_cv_tocar"
+              ],
+              "id": "decola-foguete-etapa-4",
+              "name": "Decola, foguete!",
+              "createdAt": 1796644800000,
+              "updatedAt": 1796644800000,
+              "mode": "blocks",
+              "files": {
+                "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Decola, foguete!</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+                "style.css": "",
+                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:noite\",\n    elenco: [\n      { quem: \"pronta:lampada\", coluna: 1, linha: 1 },\n      { quem: \"pronta:foguete\", coluna: 4, linha: 3 },\n      { quem: \"pronta:passaro\", coluna: 2, linha: 3 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:lampada\",\n        com: [],\n        fazer: function (eu) {\n          eu.luz(\"apagar\");\n        },\n      },\n      {\n        quando: \"tocar\",\n        quem: \"pronta:lampada\",\n        com: [],\n        fazer: function (eu) {\n          eu.luz(\"acender\");\n        },\n      },\n      {\n        quando: \"acender\",\n        quem: \"pronta:passaro\",\n        com: [],\n        fazer: function (eu) {\n          eu.cara(\"feliz\");\n        },\n      },\n      {\n        quando: \"tocar\",\n        quem: \"pronta:foguete\",\n        com: [],\n        fazer: function (eu) {\n          eu.se(\"luz-acesa\", function () {\n            eu.andar(\"cima\", 3);\n          });\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+              },
+              "extraFiles": [],
+              "assets": [],
+              "ir": {
+                "version": 2,
+                "html": [],
+                "css": [],
+                "behavior": {
+                  "start": [
+                    {
+                      "type": "cv:scene",
+                      "stage": {
+                        "palco": "2d",
+                        "inicio": "pronta:noite",
+                        "elenco": [
+                          {
+                            "quem": "pronta:lampada",
+                            "coluna": 1,
+                            "linha": 1
+                          },
+                          {
+                            "quem": "pronta:foguete",
+                            "coluna": 4,
+                            "linha": 3
+                          },
+                          {
+                            "quem": "pronta:passaro",
+                            "coluna": 2,
+                            "linha": 3
+                          }
+                        ]
+                      },
+                      "scripts": [
+                        {
+                          "quando": "comecar",
+                          "quem": "pronta:lampada",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "luz",
+                              "args": ["apagar"]
+                            }
+                          ]
+                        },
+                        {
+                          "quando": "tocar",
+                          "quem": "pronta:lampada",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "luz",
+                              "args": ["acender"]
+                            }
+                          ]
+                        },
+                        {
+                          "quando": "acender",
+                          "quem": "pronta:passaro",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "cara",
+                              "args": ["feliz"]
+                            }
+                          ]
+                        },
+                        {
+                          "quando": "tocar",
+                          "quem": "pronta:foguete",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "se",
+                              "args": ["luz-acesa"],
+                              "body": [
+                                {
+                                  "type": "cv:command",
+                                  "method": "andar",
+                                  "args": ["cima", "3"]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "events": [],
+                  "loops": []
+                },
+                "extensions": [
+                  {
+                    "extensionId": "cena-viva"
+                  }
+                ]
+              },
+              "blocksState": {
+                "szCenaViva": {
+                  "palco": "2d",
+                  "inicio": "pronta:noite",
+                  "casas": [
+                    {
+                      "quem": "pronta:lampada",
+                      "coluna": 1,
+                      "linha": 1
+                    },
+                    {
+                      "quem": "pronta:foguete",
+                      "coluna": 4,
+                      "linha": 3
+                    },
+                    {
+                      "quem": "pronta:passaro",
+                      "coluna": 2,
+                      "linha": 3
+                    }
+                  ]
+                },
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": [
+                    {
+                      "type": "sz_frame_cv_comecar",
+                      "fields": {
+                        "QUEM": "pronta:lampada"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_luz",
+                          "fields": {
+                            "LUZ": "apagar"
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 32
+                    },
+                    {
+                      "type": "sz_frame_cv_tocar",
+                      "fields": {
+                        "QUEM": "pronta:lampada"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_luz",
+                          "fields": {
+                            "LUZ": "acender"
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 268
+                    },
+                    {
+                      "type": "sz_frame_cv_acender",
+                      "fields": {
+                        "QUEM": "pronta:passaro"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_cara",
+                          "fields": {
+                            "CARA": "feliz"
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 504
+                    },
+                    {
+                      "type": "sz_frame_cv_tocar",
+                      "fields": {
+                        "QUEM": "pronta:foguete"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_se",
+                          "fields": {
+                            "COND": "luz-acesa"
+                          },
+                          "inputs": {
+                            "FAZER": {
+                              "block": {
+                                "type": "sz_cv_andar",
+                                "fields": {
+                                  "SETA": "cima",
+                                  "CASAS": "3"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 740
+                    }
+                  ]
+                },
+                "szBehaviorAreasVersion": 7
+              },
+              "installedExtensions": [
+                {
+                  "id": "cena-viva",
+                  "version": "0.2.0",
+                  "installedAt": 1796644800000
+                }
+              ]
+            },
+            "ceb00005-0000-4000-8000-000000000016": {
+              "formatVersion": 2,
+              "projectTools": [
+                "sz_cv_andar",
+                "sz_cv_cara",
+                "sz_cv_luz",
+                "sz_cv_pular",
+                "sz_cv_repetir_ate",
+                "sz_cv_se",
+                "sz_frame_cv_acender",
+                "sz_frame_cv_comecar",
+                "sz_frame_cv_tocar"
+              ],
+              "id": "decola-foguete-etapa-5",
+              "name": "Decola, foguete!",
+              "createdAt": 1796644800000,
+              "updatedAt": 1796644800000,
+              "mode": "blocks",
+              "files": {
+                "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Decola, foguete!</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+                "style.css": "",
+                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:noite\",\n    elenco: [\n      { quem: \"pronta:lampada\", coluna: 1, linha: 1 },\n      { quem: \"pronta:foguete\", coluna: 4, linha: 3 },\n      { quem: \"pronta:passaro\", coluna: 2, linha: 3 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:lampada\",\n        com: [],\n        fazer: function (eu) {\n          eu.luz(\"apagar\");\n        },\n      },\n      {\n        quando: \"tocar\",\n        quem: \"pronta:lampada\",\n        com: [],\n        fazer: function (eu) {\n          eu.luz(\"acender\");\n        },\n      },\n      {\n        quando: \"acender\",\n        quem: \"pronta:passaro\",\n        com: [],\n        fazer: function (eu) {\n          eu.cara(\"feliz\");\n        },\n      },\n      {\n        quando: \"tocar\",\n        quem: \"pronta:foguete\",\n        com: [],\n        fazer: function (eu) {\n          eu.se(\"luz-acesa\", function () {\n            eu.andar(\"cima\", 3);\n          });\n        },\n      },\n      {\n        quando: \"comecar\",\n        quem: \"pronta:passaro\",\n        com: [],\n        fazer: function (eu) {\n          eu.repetirAte(\"luz-acesa\", function () {\n            eu.pular();\n          });\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+              },
+              "extraFiles": [],
+              "assets": [],
+              "ir": {
+                "version": 2,
+                "html": [],
+                "css": [],
+                "behavior": {
+                  "start": [
+                    {
+                      "type": "cv:scene",
+                      "stage": {
+                        "palco": "2d",
+                        "inicio": "pronta:noite",
+                        "elenco": [
+                          {
+                            "quem": "pronta:lampada",
+                            "coluna": 1,
+                            "linha": 1
+                          },
+                          {
+                            "quem": "pronta:foguete",
+                            "coluna": 4,
+                            "linha": 3
+                          },
+                          {
+                            "quem": "pronta:passaro",
+                            "coluna": 2,
+                            "linha": 3
+                          }
+                        ]
+                      },
+                      "scripts": [
+                        {
+                          "quando": "comecar",
+                          "quem": "pronta:lampada",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "luz",
+                              "args": ["apagar"]
+                            }
+                          ]
+                        },
+                        {
+                          "quando": "tocar",
+                          "quem": "pronta:lampada",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "luz",
+                              "args": ["acender"]
+                            }
+                          ]
+                        },
+                        {
+                          "quando": "acender",
+                          "quem": "pronta:passaro",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "cara",
+                              "args": ["feliz"]
+                            }
+                          ]
+                        },
+                        {
+                          "quando": "tocar",
+                          "quem": "pronta:foguete",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "se",
+                              "args": ["luz-acesa"],
+                              "body": [
+                                {
+                                  "type": "cv:command",
+                                  "method": "andar",
+                                  "args": ["cima", "3"]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "quando": "comecar",
+                          "quem": "pronta:passaro",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "repetirAte",
+                              "args": ["luz-acesa"],
+                              "body": [
+                                {
+                                  "type": "cv:command",
+                                  "method": "pular",
+                                  "args": []
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "events": [],
+                  "loops": []
+                },
+                "extensions": [
+                  {
+                    "extensionId": "cena-viva"
+                  }
+                ]
+              },
+              "blocksState": {
+                "szCenaViva": {
+                  "palco": "2d",
+                  "inicio": "pronta:noite",
+                  "casas": [
+                    {
+                      "quem": "pronta:lampada",
+                      "coluna": 1,
+                      "linha": 1
+                    },
+                    {
+                      "quem": "pronta:foguete",
+                      "coluna": 4,
+                      "linha": 3
+                    },
+                    {
+                      "quem": "pronta:passaro",
+                      "coluna": 2,
+                      "linha": 3
+                    }
+                  ]
+                },
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": [
+                    {
+                      "type": "sz_frame_cv_comecar",
+                      "fields": {
+                        "QUEM": "pronta:lampada"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_luz",
+                          "fields": {
+                            "LUZ": "apagar"
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 32
+                    },
+                    {
+                      "type": "sz_frame_cv_tocar",
+                      "fields": {
+                        "QUEM": "pronta:lampada"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_luz",
+                          "fields": {
+                            "LUZ": "acender"
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 268
+                    },
+                    {
+                      "type": "sz_frame_cv_acender",
+                      "fields": {
+                        "QUEM": "pronta:passaro"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_cara",
+                          "fields": {
+                            "CARA": "feliz"
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 504
+                    },
+                    {
+                      "type": "sz_frame_cv_tocar",
+                      "fields": {
+                        "QUEM": "pronta:foguete"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_se",
+                          "fields": {
+                            "COND": "luz-acesa"
+                          },
+                          "inputs": {
+                            "FAZER": {
+                              "block": {
+                                "type": "sz_cv_andar",
+                                "fields": {
+                                  "SETA": "cima",
+                                  "CASAS": "3"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 740
+                    },
+                    {
+                      "type": "sz_frame_cv_comecar",
+                      "fields": {
+                        "QUEM": "pronta:passaro"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_repetir_ate",
+                          "fields": {
+                            "COND": "luz-acesa"
+                          },
+                          "inputs": {
+                            "FAZER": {
+                              "block": {
+                                "type": "sz_cv_pular",
+                                "fields": {}
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 1117
+                    }
+                  ]
+                },
+                "szBehaviorAreasVersion": 7
+              },
+              "installedExtensions": [
+                {
+                  "id": "cena-viva",
+                  "version": "0.2.0",
+                  "installedAt": 1796644800000
+                }
+              ]
+            },
+            "ceb00005-0000-4000-8000-000000000017": {
+              "formatVersion": 2,
+              "projectTools": [
+                "sz_cv_andar",
+                "sz_cv_cara",
+                "sz_cv_luz",
+                "sz_cv_pular",
+                "sz_cv_repetir_ate",
+                "sz_cv_se",
+                "sz_cv_som",
+                "sz_frame_cv_acender",
+                "sz_frame_cv_comecar",
+                "sz_frame_cv_tocar"
+              ],
+              "id": "decola-foguete-etapa-6",
+              "name": "Decola, foguete!",
+              "createdAt": 1796644800000,
+              "updatedAt": 1796644800000,
+              "mode": "blocks",
+              "files": {
+                "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Decola, foguete!</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+                "style.css": "",
+                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:noite\",\n    elenco: [\n      { quem: \"pronta:lampada\", coluna: 1, linha: 1 },\n      { quem: \"pronta:foguete\", coluna: 4, linha: 3 },\n      { quem: \"pronta:passaro\", coluna: 2, linha: 3 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:lampada\",\n        com: [],\n        fazer: function (eu) {\n          eu.luz(\"apagar\");\n        },\n      },\n      {\n        quando: \"tocar\",\n        quem: \"pronta:lampada\",\n        com: [],\n        fazer: function (eu) {\n          eu.luz(\"acender\");\n        },\n      },\n      {\n        quando: \"acender\",\n        quem: \"pronta:passaro\",\n        com: [],\n        fazer: function (eu) {\n          eu.cara(\"feliz\");\n        },\n      },\n      {\n        quando: \"tocar\",\n        quem: \"pronta:foguete\",\n        com: [],\n        fazer: function (eu) {\n          eu.se(\"luz-acesa\", function () {\n            eu.andar(\"cima\", 3);\n          });\n          eu.se(\"luz-apagada\", function () {\n            eu.som(\"sino\");\n          });\n        },\n      },\n      {\n        quando: \"comecar\",\n        quem: \"pronta:passaro\",\n        com: [],\n        fazer: function (eu) {\n          eu.repetirAte(\"luz-acesa\", function () {\n            eu.pular();\n          });\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+              },
+              "extraFiles": [],
+              "assets": [],
+              "ir": {
+                "version": 2,
+                "html": [],
+                "css": [],
+                "behavior": {
+                  "start": [
+                    {
+                      "type": "cv:scene",
+                      "stage": {
+                        "palco": "2d",
+                        "inicio": "pronta:noite",
+                        "elenco": [
+                          {
+                            "quem": "pronta:lampada",
+                            "coluna": 1,
+                            "linha": 1
+                          },
+                          {
+                            "quem": "pronta:foguete",
+                            "coluna": 4,
+                            "linha": 3
+                          },
+                          {
+                            "quem": "pronta:passaro",
+                            "coluna": 2,
+                            "linha": 3
+                          }
+                        ]
+                      },
+                      "scripts": [
+                        {
+                          "quando": "comecar",
+                          "quem": "pronta:lampada",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "luz",
+                              "args": ["apagar"]
+                            }
+                          ]
+                        },
+                        {
+                          "quando": "tocar",
+                          "quem": "pronta:lampada",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "luz",
+                              "args": ["acender"]
+                            }
+                          ]
+                        },
+                        {
+                          "quando": "acender",
+                          "quem": "pronta:passaro",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "cara",
+                              "args": ["feliz"]
+                            }
+                          ]
+                        },
+                        {
+                          "quando": "tocar",
+                          "quem": "pronta:foguete",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "se",
+                              "args": ["luz-acesa"],
+                              "body": [
+                                {
+                                  "type": "cv:command",
+                                  "method": "andar",
+                                  "args": ["cima", "3"]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "cv:command",
+                              "method": "se",
+                              "args": ["luz-apagada"],
+                              "body": [
+                                {
+                                  "type": "cv:command",
+                                  "method": "som",
+                                  "args": ["sino"]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "quando": "comecar",
+                          "quem": "pronta:passaro",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "repetirAte",
+                              "args": ["luz-acesa"],
+                              "body": [
+                                {
+                                  "type": "cv:command",
+                                  "method": "pular",
+                                  "args": []
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "events": [],
+                  "loops": []
+                },
+                "extensions": [
+                  {
+                    "extensionId": "cena-viva"
+                  }
+                ]
+              },
+              "blocksState": {
+                "szCenaViva": {
+                  "palco": "2d",
+                  "inicio": "pronta:noite",
+                  "casas": [
+                    {
+                      "quem": "pronta:lampada",
+                      "coluna": 1,
+                      "linha": 1
+                    },
+                    {
+                      "quem": "pronta:foguete",
+                      "coluna": 4,
+                      "linha": 3
+                    },
+                    {
+                      "quem": "pronta:passaro",
+                      "coluna": 2,
+                      "linha": 3
+                    }
+                  ]
+                },
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": [
+                    {
+                      "type": "sz_frame_cv_comecar",
+                      "fields": {
+                        "QUEM": "pronta:lampada"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_luz",
+                          "fields": {
+                            "LUZ": "apagar"
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 32
+                    },
+                    {
+                      "type": "sz_frame_cv_tocar",
+                      "fields": {
+                        "QUEM": "pronta:lampada"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_luz",
+                          "fields": {
+                            "LUZ": "acender"
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 268
+                    },
+                    {
+                      "type": "sz_frame_cv_acender",
+                      "fields": {
+                        "QUEM": "pronta:passaro"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_cara",
+                          "fields": {
+                            "CARA": "feliz"
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 504
+                    },
+                    {
+                      "type": "sz_frame_cv_tocar",
+                      "fields": {
+                        "QUEM": "pronta:foguete"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_se",
+                          "fields": {
+                            "COND": "luz-acesa"
+                          },
+                          "inputs": {
+                            "FAZER": {
+                              "block": {
+                                "type": "sz_cv_andar",
+                                "fields": {
+                                  "SETA": "cima",
+                                  "CASAS": "3"
+                                }
+                              }
+                            }
+                          },
+                          "next": {
+                            "block": {
+                              "type": "sz_cv_se",
+                              "fields": {
+                                "COND": "luz-apagada"
+                              },
+                              "inputs": {
+                                "FAZER": {
+                                  "block": {
+                                    "type": "sz_cv_som",
+                                    "fields": {
+                                      "SOM": "sino"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 740
+                    },
+                    {
+                      "type": "sz_frame_cv_comecar",
+                      "fields": {
+                        "QUEM": "pronta:passaro"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_repetir_ate",
+                          "fields": {
+                            "COND": "luz-acesa"
+                          },
+                          "inputs": {
+                            "FAZER": {
+                              "block": {
+                                "type": "sz_cv_pular",
+                                "fields": {}
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 1346
+                    }
+                  ]
+                },
+                "szBehaviorAreasVersion": 7
+              },
+              "installedExtensions": [
+                {
+                  "id": "cena-viva",
+                  "version": "0.2.0",
+                  "installedAt": 1796644800000
+                }
+              ]
+            }
+          },
+          "sections": {
+            "passo-4": {
+              "entryExampleId": "ceb00005-0000-4000-8000-000000000014",
+              "solutionExampleId": "ceb00005-0000-4000-8000-000000000015"
+            },
+            "passo-5": {
+              "entryExampleId": "ceb00005-0000-4000-8000-000000000015",
+              "solutionExampleId": "ceb00005-0000-4000-8000-000000000016"
+            },
+            "do-seu-jeito": {
+              "entryExampleId": "ceb00005-0000-4000-8000-000000000016",
+              "solutionExampleId": "ceb00005-0000-4000-8000-000000000017"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "passo-4",
+      "title": "A pergunta do foguete",
+      "intent": "application",
+      "objective": "Usar o Se para o foguete subir só com a luz acesa.",
+      "blockKeys": ["video-parte-5", "ponte-parte-5"],
+      "workspaceKey": "projeto",
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-parte-5"],
+        "projectChecks": [
+          {
+            "id": "comeca-no-escuro-parte-5",
+            "label": "O jogo começa no escuro.",
+            "hint": "O Acender mora na gaveta Jeito. Toque na lâmpada do bloco e escolha a apagada.",
+            "rule": {
+              "type": "cenaVivaResult",
+              "start": [
+                {
+                  "does": "light-off",
+                  "who": "pronta:lampada",
+                  "when": "comecar"
+                }
+              ]
+            }
+          },
+          {
+            "id": "toque-acende-parte-5",
+            "label": "O toque na lâmpada acende a luz.",
+            "hint": "Ponha o Ao tocar da lâmpada. Embaixo dele, o Acender com a lâmpada acesa.",
+            "rule": {
+              "type": "cenaVivaResult",
+              "tap": {
+                "who": "pronta:lampada",
+                "steps": [
+                  {
+                    "does": "light-on",
+                    "when": "tocar"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "foguete-so-com-luz",
+            "label": "O foguete só sobe se a luz está acesa.",
+            "hint": "O Andar precisa ficar dentro do Se, com a lâmpada acesa e a seta para cima.",
+            "rule": {
+              "type": "usesBlock",
+              "blockType": "sz_cv_se",
+              "withinBlock": "sz_frame_cv_tocar",
+              "fields": {
+                "COND": "luz-acesa"
+              },
+              "inputBlocks": {
+                "FAZER": {
+                  "blockType": "sz_cv_andar",
+                  "fields": {
+                    "SETA": "cima"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "antes-de-rodar",
+      "title": "Antes de tocar: ele sobe?",
+      "intent": "explanation",
+      "objective": "Prever o que o programa faz e comparar com o que acontece.",
+      "blockKeys": ["ponte-previsao", "previsao"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["previsao"]
+      }
+    },
+    {
+      "key": "passo-5",
+      "title": "Pula até a luz acender",
+      "intent": "application",
+      "objective": "Usar o Repetir até para o pássaro pular enquanto está escuro.",
+      "blockKeys": ["video-parte-6", "ponte-parte-6"],
+      "workspaceKey": "projeto",
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-parte-6"],
+        "projectChecks": [
+          {
+            "id": "toque-acende-parte-6",
+            "label": "O toque na lâmpada acende a luz.",
+            "hint": "Ponha o Ao tocar da lâmpada. Embaixo dele, o Acender com a lâmpada acesa.",
+            "rule": {
+              "type": "cenaVivaResult",
+              "tap": {
+                "who": "pronta:lampada",
+                "steps": [
+                  {
+                    "does": "light-on",
+                    "when": "tocar"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "foguete-so-com-luz-parte-6",
+            "label": "O foguete só sobe se a luz está acesa.",
+            "hint": "O Andar precisa ficar dentro do Se, com a lâmpada acesa e a seta para cima.",
+            "rule": {
+              "type": "usesBlock",
+              "blockType": "sz_cv_se",
+              "withinBlock": "sz_frame_cv_tocar",
+              "fields": {
+                "COND": "luz-acesa"
+              },
+              "inputBlocks": {
+                "FAZER": {
+                  "blockType": "sz_cv_andar",
+                  "fields": {
+                    "SETA": "cima"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "id": "repete-ate-a-luz",
+            "label": "O pássaro pula até a luz acender.",
+            "hint": "Escolha o pássaro. No Começar dele, ponha o Repetir até, com a lâmpada acesa e o Pular dentro.",
+            "rule": {
+              "type": "usesBlock",
+              "blockType": "sz_cv_repetir_ate",
+              "withinBlock": "sz_frame_cv_comecar",
+              "fields": {
+                "COND": "luz-acesa"
+              },
+              "inputBlocks": {
+                "FAZER": {
+                  "blockType": "sz_cv_pular"
+                }
+              }
+            }
+          },
+          {
+            "id": "pulando-no-escuro",
+            "label": "No escuro, o pássaro pula sem parar.",
+            "hint": "O pássaro parou logo? O jogo precisa começar com a luz apagada.",
+            "rule": {
+              "type": "cenaVivaResult",
+              "start": [
+                {
+                  "does": "jump",
+                  "who": "pronta:passaro",
+                  "when": "comecar",
+                  "times": 3
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "do-seu-jeito",
+      "title": "A decolagem do seu jeito",
+      "intent": "delivery",
+      "objective": "Mudar uma coisa na decolagem e enviar.",
+      "blockKeys": ["video-parte-7", "ponte-parte-7", "projeto"],
+      "workspaceKey": "projeto",
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-parte-7", "projeto"],
+        "projectChecks": [
+          {
+            "id": "comeca-no-escuro-parte-7",
+            "label": "O jogo começa no escuro.",
+            "hint": "O Acender mora na gaveta Jeito. Toque na lâmpada do bloco e escolha a apagada.",
+            "rule": {
+              "type": "cenaVivaResult",
+              "start": [
+                {
+                  "does": "light-off",
+                  "who": "pronta:lampada",
+                  "when": "comecar"
+                }
+              ]
+            }
+          },
+          {
+            "id": "toque-acende-parte-7",
+            "label": "O toque na lâmpada acende a luz.",
+            "hint": "Ponha o Ao tocar da lâmpada. Embaixo dele, o Acender com a lâmpada acesa.",
+            "rule": {
+              "type": "cenaVivaResult",
+              "tap": {
+                "who": "pronta:lampada",
+                "steps": [
+                  {
+                    "does": "light-on",
+                    "when": "tocar"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "foguete-so-com-luz-parte-7",
+            "label": "O foguete só sobe se a luz está acesa.",
+            "hint": "O Andar precisa ficar dentro do Se, com a lâmpada acesa e a seta para cima.",
+            "rule": {
+              "type": "usesBlock",
+              "blockType": "sz_cv_se",
+              "withinBlock": "sz_frame_cv_tocar",
+              "fields": {
+                "COND": "luz-acesa"
+              },
+              "inputBlocks": {
+                "FAZER": {
+                  "blockType": "sz_cv_andar",
+                  "fields": {
+                    "SETA": "cima"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "id": "repete-ate-a-luz-parte-7",
+            "label": "O pássaro pula até a luz acender.",
+            "hint": "Escolha o pássaro. No Começar dele, ponha o Repetir até, com a lâmpada acesa e o Pular dentro.",
+            "rule": {
+              "type": "usesBlock",
+              "blockType": "sz_cv_repetir_ate",
+              "withinBlock": "sz_frame_cv_comecar",
+              "fields": {
+                "COND": "luz-acesa"
+              },
+              "inputBlocks": {
+                "FAZER": {
+                  "blockType": "sz_cv_pular"
+                }
+              }
+            }
+          },
+          {
+            "id": "foguete-avisa-no-escuro",
+            "label": "No escuro, o foguete avisa com um som.",
+            "hint": "Ponha outro Se embaixo do primeiro. Escolha a lâmpada apagada e ponha um Som dentro.",
+            "rule": {
+              "type": "cenaVivaResult",
+              "tap": {
+                "who": "pronta:foguete",
+                "steps": [
+                  {
+                    "does": "sound",
+                    "who": "pronta:foguete",
+                    "when": "tocar"
+                  }
+                ]
+              }
+            },
+            "optional": true
+          }
+        ],
+        "submissionUpToDate": true
+      }
+    }
+  ]
+}

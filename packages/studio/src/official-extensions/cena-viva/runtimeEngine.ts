@@ -240,7 +240,11 @@ export const cenaEngineSource = `
     var thread = { script: script, alive: true, frames: [{ steps: script.steps, i: 0, left: 1 }], path: [],
       signal: signal ? { trail: signal.trail.concat([script]), budget: signal.budget } : null };
     S.threads.push(thread);
-    later(function () { advance(thread); }, 0);
+    // Quem começa por uma pergunta olha depois que os outros arrumaram a cena (a lâmpada que
+    // apaga no Começar), em qualquer ordem dos programas na mesa.
+    var asks = script.quando === 'comecar' && script.steps[0] && script.steps[0].condition;
+    function go() { advance(thread); }
+    later(asks ? function () { later(go, 0); } : go, 0);
     return true;
   }
 

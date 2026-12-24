@@ -290,6 +290,10 @@ Primeiro curso de uma trilha nova: os 7 cursos da Cena Viva na trilha **Criaçã
 (`faisca/criacao-de-jogos/`: oi-gato, toca-que-eu-pulo, o-caminho-da-estrela, de-novo-de-novo, acende-e-apaga,
 pega-tres-estrelas e meu-jogo-na-mesa-3d, nessa ordem).
 
+A trilha **Criação de Jogos · Explorador** segue o mesmo caminho, com os oito cursos de
+`explorador/criacao-de-jogos/trilha.json`. Ela tem duas aulas por curso (menos O robô explorador, com uma) e
+precisa da versão da plataforma de 23/12/2026 no ambiente antes da importação: o quiz usa cenas e personagens novos.
+
 1. **Importar.** Cadastrar cada curso no Kids do ambiente (Etapa 1, passos 1 a 3, ou o
    `cadastrar-curso.ts`), importando o `aula-1.manifesto.json`. O slug do curso é o `courseSlug`
    do manifesto.

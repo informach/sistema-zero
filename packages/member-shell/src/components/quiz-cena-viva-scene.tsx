@@ -14,8 +14,9 @@ import { Star } from 'lucide-react'
  * `@sistemazero/studio/cena-viva-arte` e as medidas de `runtimeView2D.ts`: 1180 × 600, 6 × 4 casas
  * de 176 × 130 a partir de (60, 40), figuras de 110 px), numa imagem só, sem carregar o motor.
  *
- * Não anima o resultado: a resposta chega na correção e a criança roda o programa no Estúdio. O
- * palco fica o mesmo antes e depois de "Ver o que acontece".
+ * Depois de "Ver o que acontece", a figura da resposta certa aparece RODANDO no lugar do palco
+ * parado (`depois`, 23/12/2026), quando ela é uma figura nossa (`resultadoEmMovimento`). Sem essa
+ * figura, o palco fica o mesmo antes e depois, e a criança roda o programa no Estúdio.
  */
 const LARGURA = 1180
 const ALTURA = 600
@@ -31,6 +32,7 @@ const NOME_DO_CENARIO: Record<CenaVivaPrevisaoCenario, string> = {
   praia: 'na praia',
   floresta: 'na floresta',
   noite: 'na noite',
+  lagoa: 'na lagoa',
 }
 
 function arte(id: string): { svg: string; label: string } {
@@ -92,13 +94,30 @@ export function descricaoDoPalco(stage: CenaVivaPredictionStage): string {
 export function CenaVivaQuizScene({
   stage,
   result,
+  depois = null,
 }: {
   stage: CenaVivaPredictionStage | undefined
   result: boolean
+  /** O que aconteceu, em movimento: a figura da resposta certa. */
+  depois?: { src: string; alt: string } | null
 }) {
   // O members recusa a cena sem palco; um conteúdo antigo ou torto não pode derrubar a aula.
   if (!isCenaVivaPredictionStage(stage))
     return <p className="p-5 text-base">Observe a situação antes de escolher a resposta.</p>
+  if (result && depois)
+    return (
+      <figure className="sz-cena-viva-previsao m-0" data-sz-cena-viva-previsao data-result>
+        <img
+          src={depois.src}
+          alt={`Depois de rodar: ${depois.alt}`}
+          width={960}
+          height={540}
+          className="block h-auto w-full rounded-2xl"
+          data-sz-cena-viva-depois
+          draggable={false}
+        />
+      </figure>
+    )
   return (
     <figure
       className="sz-cena-viva-previsao m-0 flex flex-col gap-2"

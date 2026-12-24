@@ -30,6 +30,7 @@ import {
   creatorBandDeProjeto,
   creatorBandIsInventor,
 } from '@sistemazero/core/creator-tools'
+import { creatorBandVisual } from '@sistemazero/core/creator-tools/band-visual'
 import type {
   EditableStudioProject as Project,
   StudioHandle,
@@ -1753,6 +1754,18 @@ function LessonStudioBlockView({
           {submitted ? estudio.vaiReceberDeNovo : estudio.vaiReceber} Você pode continuar editando e
           enviar de novo quando quiser.
         </p>
+        {creatorBandVisual(player?.creatorBand) === 'explorador' ? (
+          // Quem ainda está aprendendo a ler ouve a janela antes de enviar.
+          <ZappyOuvirButton
+            className="mt-3"
+            textos={[
+              submitted ? estudio.confirmarReenviar : estudio.confirmarEnviar,
+              submitted ? estudio.vaiReceberDeNovo : estudio.vaiReceber,
+              'Você pode continuar editando e enviar de novo quando quiser.',
+            ]}
+            rotulo="Ouvir antes de enviar"
+          />
+        ) : null}
         {templateWarning ? (
           <p className="mt-3 text-sm font-medium text-destructive">{estudio.avisoProjetoInicial}</p>
         ) : null}

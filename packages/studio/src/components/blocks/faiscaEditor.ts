@@ -107,13 +107,9 @@ export function attachCenaTap(workspace: Blockly.WorkspaceSvg): () => void {
   })
 }
 
-export function attachFaiscaEditor(
-  workspace: Blockly.WorkspaceSvg,
-  options: FaiscaEditorOptions = {},
-): () => void {
-  ensureCenaDrawerStyle()
-  const releaseSnap = holdSnapRadius()
-  const detachHold = attachHoldToHear(workspace, {
+/** Segurar para ouvir os blocos e as gavetas, na Faísca e no Explorador (23/12/2026). */
+export function attachCenaHold(workspace: Blockly.WorkspaceSvg): () => void {
+  return attachHoldToHear(workspace, {
     blockText: (block) => {
       const values = Object.fromEntries(
         cenaBlockFieldNames(block.type).map((name) => [name, String(block.getFieldValue(name))]),
@@ -128,6 +124,15 @@ export function attachFaiscaEditor(
       return text ? { text, fixa: true } : null
     },
   })
+}
+
+export function attachFaiscaEditor(
+  workspace: Blockly.WorkspaceSvg,
+  options: FaiscaEditorOptions = {},
+): () => void {
+  ensureCenaDrawerStyle()
+  const releaseSnap = holdSnapRadius()
+  const detachHold = attachCenaHold(workspace)
   const detachTap = attachCenaTap(workspace)
   const detachSnap = attachSnapFeedback(workspace, { isMuted: options.isMuted ?? (() => false) })
   const detachGhost = attachCenaStarterGhost(workspace)

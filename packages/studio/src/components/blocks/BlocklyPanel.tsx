@@ -122,6 +122,7 @@ import { STUDIO_COMPACT_MAX_PX } from '../layout/layoutBreakpoints'
 import { AssemblerPanel } from './AssemblerPanel'
 import { createBlocklyHistory, forgetBlocklyHistory } from './blocklyHistory'
 import {
+  attachCenaHold,
   attachCenaTap,
   attachFaiscaEditor,
   keepCenaDrawerOpen,
@@ -643,7 +644,13 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
   )
   const exploradorActor = exploradorRef.current && cenaInstalled ? chosenActor : undefined
   useEffect(() => {
-    if (workspace && exploradorRef.current && cenaInstalled) return attachCenaTap(workspace)
+    if (!workspace || !exploradorRef.current || !cenaInstalled) return
+    const detachTap = attachCenaTap(workspace)
+    const detachHold = attachCenaHold(workspace)
+    return () => {
+      detachTap()
+      detachHold()
+    }
   }, [workspace, cenaInstalled])
   const regularToolbox = useMemo(() => {
     const ids = installedIdsKey === '' ? [] : installedIdsKey.split('\n')

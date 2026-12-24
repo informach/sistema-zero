@@ -8,7 +8,8 @@
  * aceitam o id que tem desenho; uma cena sem desenho mostraria à criança a demonstração de outra
  * pergunta. A Cena Viva entra como UM id a mais, o primeiro que não é de um curso: ela é da extensão
  * do Estúdio que a Faísca e o Explorador usam, e o palco vem do bloco (`predictionStage`), não do
- * código. Ela não anima o resultado: a criança compara a previsão com a resposta e roda no Estúdio.
+ * código. O palco daqui é o de ANTES. O depois é a figura da resposta certa: com uma figura nossa
+ * (`resultadoEmMovimento`, no member-shell), ela aparece rodando; sem ela, o palco fica como está.
  *
  * O vocabulário é o do palco da Cena Viva (`studio/src/official-extensions/cena-viva`): 6 casas de
  * largura e 4 de altura (coluna 0 à esquerda, linha 0 em cima), as artes prontas (`art.ts`, o
@@ -30,9 +31,19 @@ export const CENA_VIVA_PREVISAO_MAX_ELENCO = 6
 export const CENA_VIVA_PREVISAO_MAX_ESTRELAS = 3
 
 /** Os cenários prontos da Cena Viva (sem o `pronta:` que o projeto guarda). */
-export const CENA_VIVA_PREVISAO_CENARIOS = ['praia', 'floresta', 'noite'] as const
+export const CENA_VIVA_PREVISAO_CENARIOS = ['praia', 'floresta', 'noite', 'lagoa'] as const
 /** Os personagens prontos da Cena Viva. */
-export const CENA_VIVA_PREVISAO_PERSONAGENS = ['gato', 'peixe', 'estrela', 'lampada'] as const
+export const CENA_VIVA_PREVISAO_PERSONAGENS = [
+  'gato',
+  'peixe',
+  'estrela',
+  'lampada',
+  'sapo',
+  'cachorro',
+  'passaro',
+  'robo',
+  'foguete',
+] as const
 
 export type CenaVivaPrevisaoCenario = (typeof CENA_VIVA_PREVISAO_CENARIOS)[number]
 export type CenaVivaPrevisaoPersonagem = (typeof CENA_VIVA_PREVISAO_PERSONAGENS)[number]

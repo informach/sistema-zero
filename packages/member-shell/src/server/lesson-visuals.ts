@@ -1,3 +1,5 @@
+import { figurasDaCenaViva } from '../lib/figuras-cena-viva'
+
 /** Reviewed, public curriculum illustrations. No uploaded SVG or arbitrary file path is served. */
 const dino =
   '<path d="M-22 -8V-33H-12V-51H20V-30H4V-20H18V-13H-1V0H-11V-9H-18V0H-27V-12L-39 -24V-36L-22 -22Z" fill="#285ce8"/><rect x="9" y="-44" width="5" height="5" fill="white"/>'
@@ -29,6 +31,8 @@ const images = new Map<string, string>([
       `<g transform="translate(130 200)">${dino}</g><g transform="translate(195 200)">${cactus}</g><g transform="translate(450 200)">${dino}</g><g transform="translate(515 200)">${cactus}</g><g fill="none" stroke-width="3" stroke-dasharray="5 3"><path d="M106 146H154V200H106Z M177 140H213V200H177Z" stroke="#315f92"/><path d="M400 146H500V200H400Z M497 140H533V200H497Z" stroke="#ae3e2c"/></g>`,
     ),
   ],
+  // O quiz ilustrado da trilha de jogos do Explorador, com a arte da Cena Viva.
+  ...figurasDaCenaViva(),
 ])
 
 export async function GET(_request: Request, context: { params: Promise<{ name: string }> }) {

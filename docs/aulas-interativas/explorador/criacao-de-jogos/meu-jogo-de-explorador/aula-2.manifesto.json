@@ -1,0 +1,1198 @@
+{
+  "version": 5,
+  "courseSlug": "meu-jogo-de-explorador",
+  "lessonSlug": "aula-2",
+  "title": "A regra e o final",
+  "blocks": [
+    {
+      "key": "video-parte-4",
+      "plannedVideo": "Título: A estrela foge\n\nOi! O seu personagem já anda com um toque. Agora vem a regra: encostou, ganhou, e a estrela foge. Quem foge é a estrela, então eu escolho ela. Abro as gavetas. Pego o Encostar. E escolho em quem ela encosta: no personagem. Embaixo, o Ganhar estrela. E o Andar, de duas casas. Por que duas casas, e não uma? Para dar tempo de correr atrás dela! Agora é a sua vez! Escolha a estrela. Toque em Cena Viva para abrir as gavetas. Na gaveta amarela, toque no Encostar. Escolha o seu personagem no bloco. Na verde, toque no Ganhar estrela. Na azul, toque no Andar. Mude o número para dois. Aperte Rodar e jogue. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a08-p04). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/meu-jogo-de-explorador.storyboard.md."
+    },
+    {
+      "key": "ponte-parte-4",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Toque em Cena Viva para abrir as gavetas. Escolha a estrela. Ponha o Encostar e escolha o seu personagem. Embaixo, o Ganhar estrela e o Andar de duas casas. Aperte Rodar e jogue. Funcionou? Toque em Verificar projeto."
+      }
+    },
+    {
+      "key": "video-parte-5",
+      "plannedVideo": "Título: O final do jogo\n\nJá tem personagem e já tem regra. Falta a festa do final! Eu escolho o personagem. O Juntar espera o placar chegar a um número. Eu escolho três. Uma Carinha feliz. Um Som. E o Fim, sempre por último. Se o Fim ficasse em cima do Som, a gente ouviria a festa? Não! O jogo terminaria antes do som. Uma, duas, três estrelas! Fim de jogo! Agora é a sua vez! Escolha o seu personagem. Na gaveta amarela, toque no Juntar. Mude o número para três. Na roxa, toque na Carinha. Na rosa, toque no Som. Na verde, toque no Fim. Aperte Rodar e jogue até o final. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a08-p05). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/meu-jogo-de-explorador.storyboard.md."
+    },
+    {
+      "key": "ponte-parte-5",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Escolha o seu personagem. Ponha o Juntar e troque para três. Embaixo, a Carinha, o Som e o Fim. Aperte Rodar e jogue até o final. Funcionou? Toque em Verificar projeto."
+      }
+    },
+    {
+      "key": "video-parte-6",
+      "plannedVideo": "Título: Uma mudança, um teste\n\nO jogo está completo! Quem faz jogos sempre volta para melhorar alguma coisa. Eu troco só o cenário e aperto Rodar. O jogo ainda funciona? Funciona! Então essa mudança fica. Se quiser um desafio extra, faça a estrela mudar de tamanho quando foge. Agora é a sua vez! Escolha uma coisa para melhorar. Mude só ela. Aperte Rodar e jogue até o final para testar. Quando gostar do resultado, toque em Enviar meu projeto. Depois, toque em Enviar. Você desenhou, programou e testou. Este jogo é todo seu!\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a08-p06). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/meu-jogo-de-explorador.storyboard.md."
+    },
+    {
+      "key": "ponte-parte-6",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Escolha uma coisa para melhorar: o cenário, um som ou uma carinha. Mude só ela e aperte Rodar. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar."
+      }
+    },
+    {
+      "key": "projeto",
+      "content": {
+        "kind": "studio",
+        "purpose": "submission",
+        "chain": "meu-jogo-de-explorador-2d",
+        "level": "iniciante-2d",
+        "allowedModes": ["blocks"],
+        "allowLevelReveal": false,
+        "allowBlocks": [
+          "sz_cv_andar",
+          "sz_cv_cara",
+          "sz_cv_estrela",
+          "sz_cv_fim",
+          "sz_cv_som",
+          "sz_cv_tamanho",
+          "sz_frame_cv_encostar",
+          "sz_frame_cv_juntar",
+          "sz_frame_cv_tocar"
+        ],
+        "initialProject": {
+          "formatVersion": 2,
+          "projectTools": ["sz_cv_andar", "sz_frame_cv_tocar"],
+          "id": "meu-jogo-de-explorador-etapa-1",
+          "name": "Meu jogo de explorador",
+          "createdAt": 1796644800000,
+          "updatedAt": 1796644800000,
+          "mode": "blocks",
+          "files": {
+            "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Meu jogo de explorador</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+            "style.css": "",
+            "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"meu-heroi\", coluna: 0, linha: 2 },\n      { quem: \"pronta:estrela\", coluna: 1, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"tocar\",\n        quem: \"meu-heroi\",\n        com: [],\n        fazer: function (eu) {\n          eu.andar(\"direita\", 1);\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+          },
+          "extraFiles": [],
+          "assets": [
+            {
+              "id": "meu-heroi-lugar",
+              "name": "meu-heroi",
+              "kind": "image",
+              "source": "upload",
+              "dataUrl": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22256%22%20height%3D%22256%22%20viewBox%3D%220%200%20256%20256%22%3E%3Ccircle%20cx%3D%22128%22%20cy%3D%2288%22%20r%3D%2258%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%232f6fe0%22%20stroke-width%3D%2210%22%20stroke-dasharray%3D%2222%2016%22%2F%3E%3Cpath%20d%3D%22M44%20236c0-54%2036-84%2084-84s84%2030%2084%2084z%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%232f6fe0%22%20stroke-width%3D%2210%22%20stroke-dasharray%3D%2222%2016%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+              "width": 256,
+              "height": 256
+            }
+          ],
+          "ir": {
+            "version": 2,
+            "html": [],
+            "css": [],
+            "behavior": {
+              "start": [
+                {
+                  "type": "cv:scene",
+                  "stage": {
+                    "palco": "2d",
+                    "inicio": "pronta:floresta",
+                    "elenco": [
+                      {
+                        "quem": "meu-heroi",
+                        "coluna": 0,
+                        "linha": 2
+                      },
+                      {
+                        "quem": "pronta:estrela",
+                        "coluna": 1,
+                        "linha": 2
+                      }
+                    ]
+                  },
+                  "scripts": [
+                    {
+                      "quando": "tocar",
+                      "quem": "meu-heroi",
+                      "com": [],
+                      "body": [
+                        {
+                          "type": "cv:command",
+                          "method": "andar",
+                          "args": ["direita", "1"]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "events": [],
+              "loops": []
+            },
+            "extensions": [
+              {
+                "extensionId": "cena-viva"
+              }
+            ]
+          },
+          "blocksState": {
+            "szCenaViva": {
+              "palco": "2d",
+              "inicio": "pronta:floresta",
+              "casas": [
+                {
+                  "quem": "meu-heroi",
+                  "coluna": 0,
+                  "linha": 2
+                },
+                {
+                  "quem": "pronta:estrela",
+                  "coluna": 1,
+                  "linha": 2
+                }
+              ]
+            },
+            "blocks": {
+              "languageVersion": 0,
+              "blocks": [
+                {
+                  "type": "sz_frame_cv_tocar",
+                  "fields": {
+                    "QUEM": "meu-heroi"
+                  },
+                  "next": {
+                    "block": {
+                      "type": "sz_cv_andar",
+                      "fields": {
+                        "SETA": "direita",
+                        "CASAS": "1"
+                      }
+                    }
+                  },
+                  "x": 32,
+                  "y": 32
+                }
+              ]
+            },
+            "szBehaviorAreasVersion": 7
+          },
+          "installedExtensions": [
+            {
+              "id": "cena-viva",
+              "version": "0.2.0",
+              "installedAt": 1796644800000
+            }
+          ]
+        },
+        "artSlots": [
+          {
+            "name": "heroi-da-crianca",
+            "mode": "replace"
+          }
+        ],
+        "projectExamples": {
+          "version": 1,
+          "examples": {
+            "ceb00008-0000-4000-8000-000000000012": {
+              "formatVersion": 2,
+              "projectTools": ["sz_cv_andar", "sz_frame_cv_tocar"],
+              "id": "meu-jogo-de-explorador-etapa-1",
+              "name": "Meu jogo de explorador",
+              "createdAt": 1796644800000,
+              "updatedAt": 1796644800000,
+              "mode": "blocks",
+              "files": {
+                "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Meu jogo de explorador</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+                "style.css": "",
+                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"meu-heroi\", coluna: 0, linha: 2 },\n      { quem: \"pronta:estrela\", coluna: 1, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"tocar\",\n        quem: \"meu-heroi\",\n        com: [],\n        fazer: function (eu) {\n          eu.andar(\"direita\", 1);\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+              },
+              "extraFiles": [],
+              "assets": [
+                {
+                  "id": "meu-heroi-lugar",
+                  "name": "meu-heroi",
+                  "kind": "image",
+                  "source": "upload",
+                  "dataUrl": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22256%22%20height%3D%22256%22%20viewBox%3D%220%200%20256%20256%22%3E%3Ccircle%20cx%3D%22128%22%20cy%3D%2288%22%20r%3D%2258%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%232f6fe0%22%20stroke-width%3D%2210%22%20stroke-dasharray%3D%2222%2016%22%2F%3E%3Cpath%20d%3D%22M44%20236c0-54%2036-84%2084-84s84%2030%2084%2084z%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%232f6fe0%22%20stroke-width%3D%2210%22%20stroke-dasharray%3D%2222%2016%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+                  "width": 256,
+                  "height": 256
+                }
+              ],
+              "ir": {
+                "version": 2,
+                "html": [],
+                "css": [],
+                "behavior": {
+                  "start": [
+                    {
+                      "type": "cv:scene",
+                      "stage": {
+                        "palco": "2d",
+                        "inicio": "pronta:floresta",
+                        "elenco": [
+                          {
+                            "quem": "meu-heroi",
+                            "coluna": 0,
+                            "linha": 2
+                          },
+                          {
+                            "quem": "pronta:estrela",
+                            "coluna": 1,
+                            "linha": 2
+                          }
+                        ]
+                      },
+                      "scripts": [
+                        {
+                          "quando": "tocar",
+                          "quem": "meu-heroi",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "andar",
+                              "args": ["direita", "1"]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "events": [],
+                  "loops": []
+                },
+                "extensions": [
+                  {
+                    "extensionId": "cena-viva"
+                  }
+                ]
+              },
+              "blocksState": {
+                "szCenaViva": {
+                  "palco": "2d",
+                  "inicio": "pronta:floresta",
+                  "casas": [
+                    {
+                      "quem": "meu-heroi",
+                      "coluna": 0,
+                      "linha": 2
+                    },
+                    {
+                      "quem": "pronta:estrela",
+                      "coluna": 1,
+                      "linha": 2
+                    }
+                  ]
+                },
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": [
+                    {
+                      "type": "sz_frame_cv_tocar",
+                      "fields": {
+                        "QUEM": "meu-heroi"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_andar",
+                          "fields": {
+                            "SETA": "direita",
+                            "CASAS": "1"
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 32
+                    }
+                  ]
+                },
+                "szBehaviorAreasVersion": 7
+              },
+              "installedExtensions": [
+                {
+                  "id": "cena-viva",
+                  "version": "0.2.0",
+                  "installedAt": 1796644800000
+                }
+              ]
+            },
+            "ceb00008-0000-4000-8000-000000000013": {
+              "formatVersion": 2,
+              "projectTools": [
+                "sz_cv_andar",
+                "sz_cv_estrela",
+                "sz_frame_cv_encostar",
+                "sz_frame_cv_tocar"
+              ],
+              "id": "meu-jogo-de-explorador-etapa-2",
+              "name": "Meu jogo de explorador",
+              "createdAt": 1796644800000,
+              "updatedAt": 1796644800000,
+              "mode": "blocks",
+              "files": {
+                "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Meu jogo de explorador</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+                "style.css": "",
+                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"meu-heroi\", coluna: 0, linha: 2 },\n      { quem: \"pronta:estrela\", coluna: 1, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"tocar\",\n        quem: \"meu-heroi\",\n        com: [],\n        fazer: function (eu) {\n          eu.andar(\"direita\", 1);\n        },\n      },\n      {\n        quando: \"encostar\",\n        quem: \"pronta:estrela\",\n        com: [\"meu-heroi\"],\n        fazer: function (eu) {\n          eu.estrela();\n          eu.andar(\"direita\", 2);\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+              },
+              "extraFiles": [],
+              "assets": [
+                {
+                  "id": "meu-heroi-lugar",
+                  "name": "meu-heroi",
+                  "kind": "image",
+                  "source": "upload",
+                  "dataUrl": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22256%22%20height%3D%22256%22%20viewBox%3D%220%200%20256%20256%22%3E%3Ccircle%20cx%3D%22128%22%20cy%3D%2288%22%20r%3D%2258%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%232f6fe0%22%20stroke-width%3D%2210%22%20stroke-dasharray%3D%2222%2016%22%2F%3E%3Cpath%20d%3D%22M44%20236c0-54%2036-84%2084-84s84%2030%2084%2084z%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%232f6fe0%22%20stroke-width%3D%2210%22%20stroke-dasharray%3D%2222%2016%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+                  "width": 256,
+                  "height": 256
+                }
+              ],
+              "ir": {
+                "version": 2,
+                "html": [],
+                "css": [],
+                "behavior": {
+                  "start": [
+                    {
+                      "type": "cv:scene",
+                      "stage": {
+                        "palco": "2d",
+                        "inicio": "pronta:floresta",
+                        "elenco": [
+                          {
+                            "quem": "meu-heroi",
+                            "coluna": 0,
+                            "linha": 2
+                          },
+                          {
+                            "quem": "pronta:estrela",
+                            "coluna": 1,
+                            "linha": 2
+                          }
+                        ]
+                      },
+                      "scripts": [
+                        {
+                          "quando": "tocar",
+                          "quem": "meu-heroi",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "andar",
+                              "args": ["direita", "1"]
+                            }
+                          ]
+                        },
+                        {
+                          "quando": "encostar",
+                          "quem": "pronta:estrela",
+                          "com": ["meu-heroi"],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "estrela",
+                              "args": []
+                            },
+                            {
+                              "type": "cv:command",
+                              "method": "andar",
+                              "args": ["direita", "2"]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "events": [],
+                  "loops": []
+                },
+                "extensions": [
+                  {
+                    "extensionId": "cena-viva"
+                  }
+                ]
+              },
+              "blocksState": {
+                "szCenaViva": {
+                  "palco": "2d",
+                  "inicio": "pronta:floresta",
+                  "casas": [
+                    {
+                      "quem": "meu-heroi",
+                      "coluna": 0,
+                      "linha": 2
+                    },
+                    {
+                      "quem": "pronta:estrela",
+                      "coluna": 1,
+                      "linha": 2
+                    }
+                  ]
+                },
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": [
+                    {
+                      "type": "sz_frame_cv_tocar",
+                      "fields": {
+                        "QUEM": "meu-heroi"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_andar",
+                          "fields": {
+                            "SETA": "direita",
+                            "CASAS": "1"
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 32
+                    },
+                    {
+                      "type": "sz_frame_cv_encostar",
+                      "fields": {
+                        "QUEM": "pronta:estrela",
+                        "EM": "meu-heroi"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_estrela",
+                          "fields": {},
+                          "next": {
+                            "block": {
+                              "type": "sz_cv_andar",
+                              "fields": {
+                                "SETA": "direita",
+                                "CASAS": "2"
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 268
+                    }
+                  ]
+                },
+                "szBehaviorAreasVersion": 7
+              },
+              "installedExtensions": [
+                {
+                  "id": "cena-viva",
+                  "version": "0.2.0",
+                  "installedAt": 1796644800000
+                }
+              ]
+            },
+            "ceb00008-0000-4000-8000-000000000014": {
+              "formatVersion": 2,
+              "projectTools": [
+                "sz_cv_andar",
+                "sz_cv_cara",
+                "sz_cv_estrela",
+                "sz_cv_fim",
+                "sz_cv_som",
+                "sz_frame_cv_encostar",
+                "sz_frame_cv_juntar",
+                "sz_frame_cv_tocar"
+              ],
+              "id": "meu-jogo-de-explorador-etapa-3",
+              "name": "Meu jogo de explorador",
+              "createdAt": 1796644800000,
+              "updatedAt": 1796644800000,
+              "mode": "blocks",
+              "files": {
+                "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Meu jogo de explorador</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+                "style.css": "",
+                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"meu-heroi\", coluna: 0, linha: 2 },\n      { quem: \"pronta:estrela\", coluna: 1, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"tocar\",\n        quem: \"meu-heroi\",\n        com: [],\n        fazer: function (eu) {\n          eu.andar(\"direita\", 1);\n        },\n      },\n      {\n        quando: \"encostar\",\n        quem: \"pronta:estrela\",\n        com: [\"meu-heroi\"],\n        fazer: function (eu) {\n          eu.estrela();\n          eu.andar(\"direita\", 2);\n        },\n      },\n      {\n        quando: \"juntar\",\n        quem: \"meu-heroi\",\n        com: [\"3\"],\n        fazer: function (eu) {\n          eu.cara(\"feliz\");\n          eu.som(\"palma\");\n          eu.fim();\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+              },
+              "extraFiles": [],
+              "assets": [
+                {
+                  "id": "meu-heroi-lugar",
+                  "name": "meu-heroi",
+                  "kind": "image",
+                  "source": "upload",
+                  "dataUrl": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22256%22%20height%3D%22256%22%20viewBox%3D%220%200%20256%20256%22%3E%3Ccircle%20cx%3D%22128%22%20cy%3D%2288%22%20r%3D%2258%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%232f6fe0%22%20stroke-width%3D%2210%22%20stroke-dasharray%3D%2222%2016%22%2F%3E%3Cpath%20d%3D%22M44%20236c0-54%2036-84%2084-84s84%2030%2084%2084z%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%232f6fe0%22%20stroke-width%3D%2210%22%20stroke-dasharray%3D%2222%2016%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+                  "width": 256,
+                  "height": 256
+                }
+              ],
+              "ir": {
+                "version": 2,
+                "html": [],
+                "css": [],
+                "behavior": {
+                  "start": [
+                    {
+                      "type": "cv:scene",
+                      "stage": {
+                        "palco": "2d",
+                        "inicio": "pronta:floresta",
+                        "elenco": [
+                          {
+                            "quem": "meu-heroi",
+                            "coluna": 0,
+                            "linha": 2
+                          },
+                          {
+                            "quem": "pronta:estrela",
+                            "coluna": 1,
+                            "linha": 2
+                          }
+                        ]
+                      },
+                      "scripts": [
+                        {
+                          "quando": "tocar",
+                          "quem": "meu-heroi",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "andar",
+                              "args": ["direita", "1"]
+                            }
+                          ]
+                        },
+                        {
+                          "quando": "encostar",
+                          "quem": "pronta:estrela",
+                          "com": ["meu-heroi"],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "estrela",
+                              "args": []
+                            },
+                            {
+                              "type": "cv:command",
+                              "method": "andar",
+                              "args": ["direita", "2"]
+                            }
+                          ]
+                        },
+                        {
+                          "quando": "juntar",
+                          "quem": "meu-heroi",
+                          "com": ["3"],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "cara",
+                              "args": ["feliz"]
+                            },
+                            {
+                              "type": "cv:command",
+                              "method": "som",
+                              "args": ["palma"]
+                            },
+                            {
+                              "type": "cv:command",
+                              "method": "fim",
+                              "args": []
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "events": [],
+                  "loops": []
+                },
+                "extensions": [
+                  {
+                    "extensionId": "cena-viva"
+                  }
+                ]
+              },
+              "blocksState": {
+                "szCenaViva": {
+                  "palco": "2d",
+                  "inicio": "pronta:floresta",
+                  "casas": [
+                    {
+                      "quem": "meu-heroi",
+                      "coluna": 0,
+                      "linha": 2
+                    },
+                    {
+                      "quem": "pronta:estrela",
+                      "coluna": 1,
+                      "linha": 2
+                    }
+                  ]
+                },
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": [
+                    {
+                      "type": "sz_frame_cv_tocar",
+                      "fields": {
+                        "QUEM": "meu-heroi"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_andar",
+                          "fields": {
+                            "SETA": "direita",
+                            "CASAS": "1"
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 32
+                    },
+                    {
+                      "type": "sz_frame_cv_encostar",
+                      "fields": {
+                        "QUEM": "pronta:estrela",
+                        "EM": "meu-heroi"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_estrela",
+                          "fields": {},
+                          "next": {
+                            "block": {
+                              "type": "sz_cv_andar",
+                              "fields": {
+                                "SETA": "direita",
+                                "CASAS": "2"
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 268
+                    },
+                    {
+                      "type": "sz_frame_cv_juntar",
+                      "fields": {
+                        "QUEM": "meu-heroi",
+                        "N": "3"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_cara",
+                          "fields": {
+                            "CARA": "feliz"
+                          },
+                          "next": {
+                            "block": {
+                              "type": "sz_cv_som",
+                              "fields": {
+                                "SOM": "palma"
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "sz_cv_fim",
+                                  "fields": {}
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 592
+                    }
+                  ]
+                },
+                "szBehaviorAreasVersion": 7
+              },
+              "installedExtensions": [
+                {
+                  "id": "cena-viva",
+                  "version": "0.2.0",
+                  "installedAt": 1796644800000
+                }
+              ]
+            },
+            "ceb00008-0000-4000-8000-000000000015": {
+              "formatVersion": 2,
+              "projectTools": [
+                "sz_cv_andar",
+                "sz_cv_cara",
+                "sz_cv_estrela",
+                "sz_cv_fim",
+                "sz_cv_som",
+                "sz_cv_tamanho",
+                "sz_frame_cv_encostar",
+                "sz_frame_cv_juntar",
+                "sz_frame_cv_tocar"
+              ],
+              "id": "meu-jogo-de-explorador-etapa-4",
+              "name": "Meu jogo de explorador",
+              "createdAt": 1796644800000,
+              "updatedAt": 1796644800000,
+              "mode": "blocks",
+              "files": {
+                "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Meu jogo de explorador</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+                "style.css": "",
+                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:praia\",\n    elenco: [\n      { quem: \"meu-heroi\", coluna: 0, linha: 2 },\n      { quem: \"pronta:estrela\", coluna: 1, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"tocar\",\n        quem: \"meu-heroi\",\n        com: [],\n        fazer: function (eu) {\n          eu.andar(\"direita\", 1);\n        },\n      },\n      {\n        quando: \"encostar\",\n        quem: \"pronta:estrela\",\n        com: [\"meu-heroi\"],\n        fazer: function (eu) {\n          eu.estrela();\n          eu.andar(\"direita\", 2);\n          eu.tamanho(\"crescer\");\n        },\n      },\n      {\n        quando: \"juntar\",\n        quem: \"meu-heroi\",\n        com: [\"3\"],\n        fazer: function (eu) {\n          eu.cara(\"feliz\");\n          eu.som(\"palma\");\n          eu.fim();\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+              },
+              "extraFiles": [],
+              "assets": [
+                {
+                  "id": "meu-heroi-lugar",
+                  "name": "meu-heroi",
+                  "kind": "image",
+                  "source": "upload",
+                  "dataUrl": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22256%22%20height%3D%22256%22%20viewBox%3D%220%200%20256%20256%22%3E%3Ccircle%20cx%3D%22128%22%20cy%3D%2288%22%20r%3D%2258%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%232f6fe0%22%20stroke-width%3D%2210%22%20stroke-dasharray%3D%2222%2016%22%2F%3E%3Cpath%20d%3D%22M44%20236c0-54%2036-84%2084-84s84%2030%2084%2084z%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%232f6fe0%22%20stroke-width%3D%2210%22%20stroke-dasharray%3D%2222%2016%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+                  "width": 256,
+                  "height": 256
+                }
+              ],
+              "ir": {
+                "version": 2,
+                "html": [],
+                "css": [],
+                "behavior": {
+                  "start": [
+                    {
+                      "type": "cv:scene",
+                      "stage": {
+                        "palco": "2d",
+                        "inicio": "pronta:praia",
+                        "elenco": [
+                          {
+                            "quem": "meu-heroi",
+                            "coluna": 0,
+                            "linha": 2
+                          },
+                          {
+                            "quem": "pronta:estrela",
+                            "coluna": 1,
+                            "linha": 2
+                          }
+                        ]
+                      },
+                      "scripts": [
+                        {
+                          "quando": "tocar",
+                          "quem": "meu-heroi",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "andar",
+                              "args": ["direita", "1"]
+                            }
+                          ]
+                        },
+                        {
+                          "quando": "encostar",
+                          "quem": "pronta:estrela",
+                          "com": ["meu-heroi"],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "estrela",
+                              "args": []
+                            },
+                            {
+                              "type": "cv:command",
+                              "method": "andar",
+                              "args": ["direita", "2"]
+                            },
+                            {
+                              "type": "cv:command",
+                              "method": "tamanho",
+                              "args": ["crescer"]
+                            }
+                          ]
+                        },
+                        {
+                          "quando": "juntar",
+                          "quem": "meu-heroi",
+                          "com": ["3"],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "cara",
+                              "args": ["feliz"]
+                            },
+                            {
+                              "type": "cv:command",
+                              "method": "som",
+                              "args": ["palma"]
+                            },
+                            {
+                              "type": "cv:command",
+                              "method": "fim",
+                              "args": []
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "events": [],
+                  "loops": []
+                },
+                "extensions": [
+                  {
+                    "extensionId": "cena-viva"
+                  }
+                ]
+              },
+              "blocksState": {
+                "szCenaViva": {
+                  "palco": "2d",
+                  "inicio": "pronta:praia",
+                  "casas": [
+                    {
+                      "quem": "meu-heroi",
+                      "coluna": 0,
+                      "linha": 2
+                    },
+                    {
+                      "quem": "pronta:estrela",
+                      "coluna": 1,
+                      "linha": 2
+                    }
+                  ]
+                },
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": [
+                    {
+                      "type": "sz_frame_cv_tocar",
+                      "fields": {
+                        "QUEM": "meu-heroi"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_andar",
+                          "fields": {
+                            "SETA": "direita",
+                            "CASAS": "1"
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 32
+                    },
+                    {
+                      "type": "sz_frame_cv_encostar",
+                      "fields": {
+                        "QUEM": "pronta:estrela",
+                        "EM": "meu-heroi"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_estrela",
+                          "fields": {},
+                          "next": {
+                            "block": {
+                              "type": "sz_cv_andar",
+                              "fields": {
+                                "SETA": "direita",
+                                "CASAS": "2"
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "sz_cv_tamanho",
+                                  "fields": {
+                                    "TAM": "crescer"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 268
+                    },
+                    {
+                      "type": "sz_frame_cv_juntar",
+                      "fields": {
+                        "QUEM": "meu-heroi",
+                        "N": "3"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_cara",
+                          "fields": {
+                            "CARA": "feliz"
+                          },
+                          "next": {
+                            "block": {
+                              "type": "sz_cv_som",
+                              "fields": {
+                                "SOM": "palma"
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "sz_cv_fim",
+                                  "fields": {}
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 680
+                    }
+                  ]
+                },
+                "szBehaviorAreasVersion": 7
+              },
+              "installedExtensions": [
+                {
+                  "id": "cena-viva",
+                  "version": "0.2.0",
+                  "installedAt": 1796644800000
+                }
+              ]
+            }
+          },
+          "sections": {
+            "passo-2": {
+              "entryExampleId": "ceb00008-0000-4000-8000-000000000012",
+              "solutionExampleId": "ceb00008-0000-4000-8000-000000000013"
+            },
+            "passo-3": {
+              "entryExampleId": "ceb00008-0000-4000-8000-000000000013",
+              "solutionExampleId": "ceb00008-0000-4000-8000-000000000014"
+            },
+            "do-seu-jeito": {
+              "entryExampleId": "ceb00008-0000-4000-8000-000000000014",
+              "solutionExampleId": "ceb00008-0000-4000-8000-000000000015"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "passo-2",
+      "title": "A estrela foge",
+      "intent": "application",
+      "objective": "Ganhar uma estrela no encontro e fazer a estrela fugir.",
+      "blockKeys": ["video-parte-4", "ponte-parte-4"],
+      "workspaceKey": "projeto",
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-parte-4"],
+        "projectChecks": [
+          {
+            "id": "heroi-anda-parte-4",
+            "label": "O seu personagem anda quando você toca nele.",
+            "hint": "Escolha o seu personagem embaixo do palco. Ponha o Ao tocar e o Andar.",
+            "rule": {
+              "type": "cenaVivaResult",
+              "tap": {
+                "who": "meu-heroi",
+                "steps": [
+                  {
+                    "does": "walk",
+                    "who": "meu-heroi",
+                    "when": "tocar"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "ganha-e-foge",
+            "label": "Encostou, ganhou uma estrela, e a estrela fugiu.",
+            "hint": "Escolha a estrela. No Encostar dela, escolha o seu personagem. Embaixo: Ganhar estrela e Andar.",
+            "rule": {
+              "type": "cenaVivaResult",
+              "tap": {
+                "who": "meu-heroi",
+                "steps": [
+                  {
+                    "does": "meet",
+                    "who": "meu-heroi",
+                    "near": "pronta:estrela"
+                  },
+                  {
+                    "does": "star",
+                    "who": "pronta:estrela",
+                    "when": "encostar"
+                  },
+                  {
+                    "does": "walk",
+                    "who": "pronta:estrela",
+                    "when": "encostar"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "passo-3",
+      "title": "O final do jogo",
+      "intent": "application",
+      "objective": "Comemorar e terminar o jogo com três estrelas.",
+      "blockKeys": ["video-parte-5", "ponte-parte-5"],
+      "workspaceKey": "projeto",
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-parte-5"],
+        "projectChecks": [
+          {
+            "id": "ganha-e-foge-parte-5",
+            "label": "Encostou, ganhou uma estrela, e a estrela fugiu.",
+            "hint": "Escolha a estrela. No Encostar dela, escolha o seu personagem. Embaixo: Ganhar estrela e Andar.",
+            "rule": {
+              "type": "cenaVivaResult",
+              "tap": {
+                "who": "meu-heroi",
+                "steps": [
+                  {
+                    "does": "meet",
+                    "who": "meu-heroi",
+                    "near": "pronta:estrela"
+                  },
+                  {
+                    "does": "star",
+                    "who": "pronta:estrela",
+                    "when": "encostar"
+                  },
+                  {
+                    "does": "walk",
+                    "who": "pronta:estrela",
+                    "when": "encostar"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "tres-estrelas",
+            "label": "A meta é três estrelas.",
+            "hint": "Toque no número do Juntar e escolha três.",
+            "rule": {
+              "type": "usesBlock",
+              "blockType": "sz_frame_cv_juntar",
+              "fields": {
+                "N": "3"
+              }
+            }
+          },
+          {
+            "id": "fim-com-tres",
+            "label": "Com três estrelas, o jogo termina.",
+            "hint": "Escolha o seu personagem. Ponha o Juntar, troque para três e termine com o Fim.",
+            "rule": {
+              "type": "usesBlock",
+              "blockType": "sz_cv_fim",
+              "withinBlock": "sz_frame_cv_juntar"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "do-seu-jeito",
+      "title": "Uma mudança, um teste",
+      "intent": "delivery",
+      "objective": "Melhorar o jogo com uma mudança, testar e enviar.",
+      "blockKeys": ["video-parte-6", "ponte-parte-6", "projeto"],
+      "workspaceKey": "projeto",
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-parte-6", "projeto"],
+        "projectChecks": [
+          {
+            "id": "heroi-anda-parte-6",
+            "label": "O seu personagem anda quando você toca nele.",
+            "hint": "Escolha o seu personagem embaixo do palco. Ponha o Ao tocar e o Andar.",
+            "rule": {
+              "type": "cenaVivaResult",
+              "tap": {
+                "who": "meu-heroi",
+                "steps": [
+                  {
+                    "does": "walk",
+                    "who": "meu-heroi",
+                    "when": "tocar"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "ganha-e-foge-parte-6",
+            "label": "Encostou, ganhou uma estrela, e a estrela fugiu.",
+            "hint": "Escolha a estrela. No Encostar dela, escolha o seu personagem. Embaixo: Ganhar estrela e Andar.",
+            "rule": {
+              "type": "cenaVivaResult",
+              "tap": {
+                "who": "meu-heroi",
+                "steps": [
+                  {
+                    "does": "meet",
+                    "who": "meu-heroi",
+                    "near": "pronta:estrela"
+                  },
+                  {
+                    "does": "star",
+                    "who": "pronta:estrela",
+                    "when": "encostar"
+                  },
+                  {
+                    "does": "walk",
+                    "who": "pronta:estrela",
+                    "when": "encostar"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "tres-estrelas-parte-6",
+            "label": "A meta é três estrelas.",
+            "hint": "Toque no número do Juntar e escolha três.",
+            "rule": {
+              "type": "usesBlock",
+              "blockType": "sz_frame_cv_juntar",
+              "fields": {
+                "N": "3"
+              }
+            }
+          },
+          {
+            "id": "fim-com-tres-parte-6",
+            "label": "Com três estrelas, o jogo termina.",
+            "hint": "Escolha o seu personagem. Ponha o Juntar, troque para três e termine com o Fim.",
+            "rule": {
+              "type": "usesBlock",
+              "blockType": "sz_cv_fim",
+              "withinBlock": "sz_frame_cv_juntar"
+            }
+          },
+          {
+            "id": "estrela-muda-de-tamanho",
+            "label": "A estrela muda de tamanho quando foge.",
+            "hint": "O Crescer mora na gaveta Jeito. Ele fica embaixo do Encostar da estrela.",
+            "rule": {
+              "type": "usesBlock",
+              "blockType": "sz_cv_tamanho",
+              "withinBlock": "sz_frame_cv_encostar"
+            },
+            "optional": true
+          }
+        ],
+        "submissionUpToDate": true
+      }
+    }
+  ]
+}

@@ -25,12 +25,18 @@ const NOME_DO_CENARIO: Record<CenaVivaPrevisaoCenario, string> = {
   praia: 'Praia',
   floresta: 'Floresta',
   noite: 'Noite',
+  lagoa: 'Lagoa',
 }
 const NOME_DO_PERSONAGEM: Record<CenaVivaPrevisaoPersonagem, string> = {
   gato: 'Gato',
   peixe: 'Peixe',
   estrela: 'Estrela',
   lampada: 'Lâmpada',
+  sapo: 'Sapo',
+  cachorro: 'Cachorro',
+  passaro: 'Pássaro',
+  robo: 'Robô',
+  foguete: 'Foguete',
 }
 const numeros = (quantos: number) => Array.from({ length: quantos }, (_, i) => i)
 

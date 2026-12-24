@@ -1,0 +1,203 @@
+/**
+ * Os arquivos de produção dos vídeos da trilha de jogos do Explorador, tirados de
+ * `faixa-explorador-cena-viva-videos.ts`. A forma do `cenas.json` e dos storyboards é a da Faísca.
+ */
+import {
+  aulasDoCurso,
+  CURSOS,
+  type CursoExplorador,
+  divisaoDoCurso,
+  parteDoPasso,
+  ponteDoPasso,
+} from './faixa-explorador-cena-viva'
+import { CLIPES, CURSO_DOS_VIDEOS, clipesDoCurso } from './faixa-explorador-cena-viva-videos'
+import { cenasDosClipes, storyboardDe } from './faixa-faisca-cena-viva-producao'
+import { duracaoEstimada } from './faixa-faisca-cena-viva-videos'
+import { formatarJson } from './formatar-json'
+
+/** O que a página mostra em cada vídeo: o recado do Zappy, a tarefa e a conferência. */
+function naPagina(curso: CursoExplorador, parte: number) {
+  if (parte === 1) return { recado: curso.ponteAbertura, tarefa: curso.jogoPronto.instrucoes }
+  const i = curso.passos.findIndex((_, passo) => parteDoPasso(curso, passo) === parte)
+  const passo = curso.passos[i]
+  if (!passo) return { recado: curso.desenho!.ponte, tarefa: curso.desenho!.objetivo }
+  return {
+    recado: ponteDoPasso(curso, i),
+    tarefa: passo.objetivo,
+    confere: passo.objetivos.filter((o) => !o.optional).map((o) => o.label),
+    extra: passo.objetivos.filter((o) => o.optional).map((o) => o.label),
+    quiz: passo.quiz,
+  }
+}
+
+export function roteiroDoCurso(curso: CursoExplorador): string {
+  const partes = clipesDoCurso(curso.slug).map((clipe) => {
+    const pagina = naPagina(curso, clipe.parte)
+    const tela = clipe.linhas
+      .map(
+        (linha) =>
+          `No "${linha.ancora}", ${linha.imagem.charAt(0).toLowerCase()}${linha.imagem.slice(1)}`,
+      )
+      .join(' ')
+    const notas = [
+      `**Na tela.** ${tela}`,
+      `**Recado do Zappy na página.** ${pagina.recado}`,
+      `**Na aula.** ${pagina.tarefa}`,
+      ...(pagina.confere ? [`**O que o Estúdio confere.** ${pagina.confere.join(' ')}`] : []),
+      ...(pagina.extra?.length ? [`**Desafio extra, opcional.** ${pagina.extra.join(' ')}`] : []),
+      ...(pagina.quiz
+        ? [
+            `**Depois, o quiz ilustrado.** ${pagina.quiz.titulo} Zappy: ${pagina.quiz.fala} Pergunta: ${pagina.quiz.pergunta} Depois da resposta: ${pagina.quiz.explicacao}`,
+          ]
+        : []),
+    ]
+    return `## ${clipe.titulo}\n\n${clipe.id}\n\n${clipe.fala}\n\n${notas.join('\n\n')}\n`
+  })
+  return `# ${curso.titulo}
+
+${divisaoDoCurso(curso)} Cada vídeo termina na vez da criança. Gerado por \`gerar-faixa-explorador-cena-viva.ts\`; não editar à mão.
+
+${partes.join('\n')}
+## Para observar
+
+- ${curso.comoObservar}.
+- Longe da tela: ${curso.foraDaTela}
+`
+}
+
+const minutos = (segundos: number) =>
+  `${Math.floor(segundos / 60)} min ${String(segundos % 60).padStart(2, '0')} s`
+
+/** O tempo de um curso, com os 3 s entre as partes de cada aula. */
+export function tempoDoCurso(curso: CursoExplorador): number {
+  const clipes = clipesDoCurso(curso.slug)
+  return (
+    clipes.reduce((s, c) => s + duracaoEstimada(c), 0) +
+    3 * (clipes.length - aulasDoCurso(curso).length)
+  )
+}
+
+/** As tabelas dos dois READMEs, com os números de agora. */
+export function tabelaDosVideos(): string {
+  const linhas = CURSOS.map(
+    (c) =>
+      `| ${c.item} | ${c.titulo} | ${c.ideia} | ${clipesDoCurso(c.slug).length} | ${minutos(tempoDoCurso(c))} | [storyboard](${c.slug}.storyboard.md) |`,
+  )
+  const total = CURSOS.reduce((s, c) => s + tempoDoCurso(c), 0)
+  return `| Ordem | Curso | A ideia | Vídeos | Tempo estimado | Storyboard |
+| --- | --- | --- | --- | --- | --- |
+${linhas.join('\n')}
+| | **Total** | | **${CLIPES.length}** | **${minutos(total)}** | |`
+}
+
+export function tabelaDosCursos(): string {
+  return `| Ordem | Curso | O que a criança faz | Blocos novos | Novo depois da Faísca | Aulas | Vídeos |
+| --- | --- | --- | --- | --- | --- | --- |
+${CURSOS.map(
+  (c) =>
+    `| ${c.item} | [${c.titulo}](${c.slug}/README.md) | ${c.oQueFaz} | ${c.blocosNovos} | ${c.novidade} | ${aulasDoCurso(c).length} | ${clipesDoCurso(c.slug).length} |`,
+).join('\n')}`
+}
+
+/** A porta de entrada da trilha, com os números de agora. */
+function readmeDaTrilha(): string {
+  const aulas = CURSOS.reduce((s, c) => s + aulasDoCurso(c).length, 0)
+  const quizzes = CURSOS.flatMap((c) => c.passos).filter((p) => p.quiz).length
+  return `# Criação de Jogos do Explorador
+
+Criar jogos curtos com uma regra e um final, para 7 e 8 anos. São ${CURSOS.length} cursos, ${aulas} aulas, ${CLIPES.length} vídeos e ${quizzes} quizzes ilustrados.
+
+A trilha serve a quem começa hoje, sem saber nada, e a quem veio da [Faísca](../../faisca/criacao-de-jogos/README.md):
+
+- **Do zero.** A mesa começa vazia, cada bloco é apresentado na primeira vez e todas as ideias da Faísca aparecem aqui.
+- **Com novidade.** Os cursos 1 e 2 são primeiros passos. Do 3 em diante, todo curso traz um bloco que a Faísca não usa.
+- **Com desafio extra.** Cada curso tem um desafio opcional para quem já tem prática. Ele nunca segura a aula.
+- **Com Ouvir.** A pergunta, os recados, os objetivos e o envio têm o botão Ouvir. Segurar um bloco também diz o que ele faz.
+
+${tabelaDosCursos()}
+
+- Na pasta de cada curso: os manifestos das aulas, os módulos, os blocos liberados e o projeto do Estúdio, no começo e pronto.
+- [roteiros/](roteiros/): o que a Helena fala e o que aparece na tela, parte por parte.
+- [producao-flat2d/](producao-flat2d/README.md): storyboards, câmera e o que falta para gravar.
+- [vozes/](vozes/): as falas para o ElevenLabs, uma lista por pessoa.
+- [trilha.json](trilha.json): a ordem dos cursos no Admin.
+- [Alinhamento](producao-flat2d/ALINHAMENTO.md) com o Guia de Perfis e a BNCC, e a [revisão](producao-flat2d/REVIEW.md) que deu forma à trilha.
+
+Os arquivos saem de \`docs/aulas-interativas-tecnico/qa/gerar-faixa-explorador-cena-viva.ts\`. Mude a fonte e rode o gerador.
+
+[Voltar para o Explorador](../README.md)
+`
+}
+
+function readmeDaProducao(): string {
+  const planos = CLIPES.reduce((s, c) => s + c.linhas.length, 0)
+  return `# Criação de Jogos · Explorador · produção em flat 2D
+
+Nenhum vídeo foi gravado. Aqui está tudo o que a gravação pede: ${CLIPES.length} clipes em ${planos} planos, com o tempo estimado pela fala. Comece pelo [guia de produção e revisão](../../../../../scripts/cursos/estudio/REVISAO-DAS-AULAS.md) e pelo [contrato de storyboard](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md).
+
+${tabelaDosVideos()}
+
+No estúdio de vídeo os oito formam um curso só, \`${CURSO_DOS_VIDEOS}\`, com o número de produção na ordem da tabela. Entregue um MP4 por aula, com 3 s entre as partes.
+
+## O que vale em todos os vídeos
+
+- **Abertura:** a Helena se apresenta, o Zappy fala uma frase com a voz dele e o jogo pronto roda na tela. A abertura só promete o que o jogo daquele curso faz.
+- **Mesa vazia:** nenhum bloco vem pronto. O palco mostra como está antes e como fica depois de cada bloco.
+- **Primeiro toque:** no Estúdio do Explorador as gavetas ficam dentro da linha amarela Cena Viva. A fala manda abrir essa linha na primeira montagem de cada aula.
+- **Mudar alguém de lugar** pede o jogo parado: primeiro Começo, o botão azul, depois o dedo no personagem.
+- **Pausas:** a pergunta termina, vem o silêncio, e só depois a resposta aparece. Na pausa de brincar, os personagens fazem o gesto junto com a criança.
+- **Botões:** Verificar projeto fica à direita na faixa Objetivos do projeto, embaixo do editor. Enviar meu projeto fica na barra de cima, ao lado de Reduzir. Eles nunca aparecem soltos.
+- **Quiz:** não tem vídeo. A página faz a pergunta, com o programa desenhado e uma figura por resposta.
+
+## Personagens
+
+- **Helena:** a professora, com o crachá à vista.
+- **Zappy:** voz própria, uma frase por aparição. A Helena responde pelo nome.
+- **Dedé:** moletom azul-marinho com estrela, jeans, tênis vermelho e óculos.
+- **Debinha:** blusa rosa de manga comprida, jardineira jeans, presilha rosa e tênis branco de cadarço rosa.
+- As crianças são cerca de 8% mais altas que na Faísca. Quem fala é a Helena; o Dedé ou a Debinha diz uma frase curta, no máximo uma vez por aula.
+
+## Tela
+
+1920 × 1080, 30 fps. Tudo o que importa fica entre x 84 e 1836 e entre y 92 e 1008.
+
+## O que falta para gravar
+
+1. Extrair do editor aberto a tela do Explorador: a linha Cena Viva, as gavetas, os blocos, os menus, o palco e a faixa de objetivos (o caminho está em \`scripts/cursos/estudio/captura-cena-viva.mjs\`, hoje só com os cursos da Faísca).
+2. Gravar as falas de [vozes](../vozes/).
+3. Montar as receitas a partir dos storyboards e revisar cada aula inteira.
+
+## Conferir
+
+\`\`\`bash
+bun docs/aulas-interativas-tecnico/qa/gerar-faixa-explorador-cena-viva.ts     # regrava tudo e confere as falas
+bun test docs/aulas-interativas-tecnico/qa/faixa-explorador-cena-viva.test.ts
+\`\`\`
+
+O teste dos toques monta cada parte no Estúdio de verdade, só com o que a fala manda, e confere os objetivos. Divida em dois grupos de quatro cursos para levar cerca de um minuto cada:
+
+\`\`\`bash
+bun run --cwd packages/studio dev -- --port 5193 --host 127.0.0.1 --strictPort
+bun scripts/cursos/estudio/conferir-passos-explorador.ts o-robo-explorador cade-o-passaro
+\`\`\`
+`
+}
+
+/** Os arquivos de produção, a partir da pasta da trilha. */
+export function arquivosDeProducao(): Record<string, string> {
+  return {
+    'README.md': readmeDaTrilha(),
+    'producao-flat2d/README.md': readmeDaProducao(),
+    'producao-flat2d/cenas.json': formatarJson(cenasDosClipes(CURSO_DOS_VIDEOS, CLIPES)),
+    'vozes/helena-videos.elevenlabs.txt': `${CLIPES.map((c) => c.fala).join('\n\n[long pause]\n\n')}\n`,
+    ...Object.fromEntries(
+      CURSOS.flatMap((curso) => [
+        [`roteiros/${curso.slug}.md`, roteiroDoCurso(curso)],
+        [
+          `producao-flat2d/${curso.slug}.storyboard.md`,
+          storyboardDe(curso, clipesDoCurso(curso.slug), 'gerar-faixa-explorador-cena-viva.ts'),
+        ],
+      ]),
+    ),
+  }
+}

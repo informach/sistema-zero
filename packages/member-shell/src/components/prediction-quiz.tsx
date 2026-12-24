@@ -9,7 +9,7 @@ import { falaDaExplicacaoDoQuiz, falaDaQuestaoDoQuiz } from '@sistemazero/core/l
 import { ArrowRight, Check, CheckCircle2, Hand, Play, RotateCcw, Sparkles, X } from 'lucide-react'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { type ApiError, apiSend } from '../lib/api'
-import { figuraDaAlternativa } from '../lib/figura-da-alternativa'
+import { figuraDaAlternativa, resultadoEmMovimento } from '../lib/figura-da-alternativa'
 import { renderInline, renderMarkdown } from '../lib/markdown'
 import { PendingLearningOperation } from '../lib/pending-learning-operation'
 import type {
@@ -302,7 +302,8 @@ function PredictionQuizSession({
   const correct = feedback?.correct === true
   const selectedIndex = question.choices.findIndex((c) => c.id === selected)
   const rovingIndex = Math.max(selectedIndex, 0)
-  // A Cena Viva mostra o palco parado ANTES de rodar, e ele não muda na correção.
+  // A Cena Viva mostra o palco parado ANTES de rodar. Na correção, a figura da resposta certa roda
+  // no lugar dele, quando ela é uma figura nossa.
   const cenaViva = question.predictionScene === CENA_VIVA_PREDICTION_SCENE
   const letraDe = (choiceId: string) => {
     const i = question.choices.findIndex((c) => c.id === choiceId)
@@ -311,6 +312,8 @@ function PredictionQuizSession({
   }
   const escolhida = selected ? letraDe(selected) : null
   const aconteceu = (feedback?.correctChoiceIds ?? []).flatMap((id) => letraDe(id) ?? [])
+  const certa = question.choices.find((c) => feedback?.correctChoiceIds?.includes(c.id))
+  const depois = checked && cenaViva && certa ? resultadoEmMovimento(certa.label) : null
   return (
     <div
       className="sz-garden-quiz rounded-[1.25rem] bg-background p-5 md:p-6"
@@ -390,7 +393,9 @@ function PredictionQuizSession({
           >
             {checked ? <CheckCircle2 size={16} aria-hidden /> : <Hand size={16} aria-hidden />}
             {cenaViva
-              ? 'Antes de rodar'
+              ? depois
+                ? 'Depois de rodar'
+                : 'Antes de rodar'
               : question.predictionScene
                 ? checked
                   ? 'Resultado da experiência'
@@ -407,6 +412,7 @@ function PredictionQuizSession({
               key={question.id}
               stage={question.predictionStage}
               result={checked}
+              depois={depois}
             />
           ) : question.predictionScene.startsWith('simbolos-') ? (
             <SimbolosQuizScene

@@ -9,6 +9,7 @@ import { cenaReadyArt } from '@sistemazero/studio/cena-viva-arte'
 import type { ReactNode } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { figuraDaAlternativa } from '../src/lib/figura-da-alternativa'
+import { PERGUNTAS_DESENHADAS, urlDaResposta } from '../src/lib/figuras-cena-viva'
 import type { QuizBlock } from '../src/lib/types'
 
 // ⚠️ A suíte do member-shell roda num processo só: o happy-dom ligado aqui troca `fetch`,
@@ -187,7 +188,7 @@ describe('o PredictionQuiz no jeito do Explorador', () => {
     expect(html).not.toContain('data-figura')
   })
 
-  async function responder(band: AgeBand, escolha: number) {
+  async function responder(band: AgeBand, escolha: number, content = QUIZ) {
     const host = document.createElement('div')
     document.body.append(host)
     const root = createRoot(host)
@@ -209,7 +210,7 @@ describe('o PredictionQuiz no jeito do Explorador', () => {
         comFaixa(
           band,
           <LessonPreviewProvider value={rehearsal}>
-            <PredictionQuiz blockId="previsao" content={QUIZ} quizState={null} />
+            <PredictionQuiz blockId="previsao" content={content} quizState={null} />
           </LessonPreviewProvider>,
         ),
       ),
@@ -229,6 +230,8 @@ describe('o PredictionQuiz no jeito do Explorador', () => {
         [...par.children].map((parte) => parte.textContent?.trim()).join(' = '),
       ),
       escolhidas: host.querySelectorAll('[role="radio"][aria-checked="true"]').length,
+      depois: host.querySelector('[data-sz-cena-viva-depois]')?.getAttribute('src') ?? null,
+      titulo: host.textContent?.includes('Depois de rodar') ?? false,
     }
     await act(async () => root.unmount())
     host.remove()
@@ -255,6 +258,41 @@ describe('o PredictionQuiz no jeito do Explorador', () => {
       'Você achou = B · O gato três casas adiante Anda 3 casas',
       'Aconteceu = B · O gato três casas adiante Anda 3 casas',
     ])
+  })
+
+  test('com as figuras da casa, a resposta certa aparece rodando, e só depois', async () => {
+    const desenhada = PERGUNTAS_DESENHADAS[0]!
+    const base = (QUIZ as unknown as { questions: Record<string, unknown>[] }).questions[0]!
+    const ilustrado = {
+      ...QUIZ,
+      questions: [
+        {
+          ...base,
+          choices: desenhada.respostas.map((r) => ({
+            id: r.id,
+            label: `![${r.texto}](${urlDaResposta(desenhada.id, r.id)})`,
+          })),
+          correctChoiceIds: [desenhada.certa],
+        },
+      ],
+    } as unknown as QuizBlock
+    const antes = renderToStaticMarkup(
+      comFaixa(
+        'explorador',
+        <PredictionQuiz blockId="previsao" content={ilustrado} quizState={null} />,
+      ),
+    )
+    expect(antes).not.toContain('-roda-')
+    expect(antes.split('data-figura="true"').length - 1).toBe(desenhada.respostas.length)
+    for (const escolha of [0, 1]) {
+      const { depois, titulo } = await responder('explorador', escolha, ilustrado)
+      expect(depois).toBe(
+        `/api/lesson-visuals/previsao-cena-viva-${desenhada.id}-${desenhada.certa}-roda-v1.svg`,
+      )
+      expect(titulo).toBe(true)
+    }
+    // Uma imagem do autor não tem o par em movimento: o palco parado continua.
+    expect((await responder('explorador', 1)).depois).toBeNull()
   })
 
   test('nas outras faixas o retorno é o de antes', async () => {

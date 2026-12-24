@@ -20,7 +20,7 @@ arquivados/             cursos do processo anterior
 | Pasta | Cursos |
 | --- | --- |
 | [Faísca](faisca/README.md) | Computação, Matemática olímpica, Educação financeira e [Criação de Jogos](faisca/criacao-de-jogos/README.md) |
-| [Explorador](explorador/README.md) | Computação, Matemática olímpica e Educação financeira |
+| [Explorador](explorador/README.md) | Computação, Matemática olímpica, Educação financeira e [Criação de Jogos](explorador/criacao-de-jogos/README.md) |
 | [Construtor](construtor/README.md) | Computação, Matemática olímpica, Educação financeira e os cursos de jogos (Nave Contra Asteroides, Patrulha Espacial, O Jogo do Meu Jeito e outros) |
 | [Inventor](inventor/README.md) | Computação, Matemática olímpica, Educação financeira e Corre, Dino! |
 | [Arquiteto](arquiteto/README.md) | Computação, Matemática olímpica e Educação financeira |
