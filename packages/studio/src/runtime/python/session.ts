@@ -588,7 +588,7 @@ export function preparePythonFrameSession(options: {
           if (!isPythonNativeFrameEngine(engine))
             throw new StudioRuntimeUnavailableError(
               'multiplayer-unsupported',
-              'Esta partida precisa do Turtle, do Pygame Zero ou do pygame-ce neste ambiente Python.',
+              'Esta partida precisa do Turtle, do Pygame Zero, do pygame-ce ou do Raylib neste ambiente Python.',
             )
           const feature = PYTHON_MULTIPLAYER_ENGINE_FEATURES[engine]
           if (!feature || !host.features.includes(feature))

@@ -1,4 +1,4 @@
-"""Execution-owned native controller of the Python canvas engines (Pygame Zero and pygame-ce).
+"""Execution-owned native controller of the Python canvas engines (Pygame Zero, pygame-ce, Raylib).
 
 No game domain or renderer lives in Python.
 """
@@ -9,13 +9,16 @@ from weakref import ref
 
 _CLOSED = 'Este Actor não está mais disponível nesta partida.'
 _INVALID = 'A resposta das referências desta partida não confere.'
+# The confirmed pose of a 2D engine (pixels and the z/w rotation); Raylib 3D adds z and qx/qy.
+_POSE_2D = ('x', 'y', 'qz', 'qw')
+_BINDING = frozenset(('token', 'status', 'entityId', 'generation', 'definitionId'))
 
 
 class _Capture:
     __slots__ = ('object', 'visual', 'pose', 'model', 'token', 'binding', 'retired')
 
-    def __init__(self, obj, reference, model, token):
-        self.object = ref(obj)
+    def __init__(self, obj, reference, model, token, hold=ref):
+        self.object = hold(obj)
         self.visual = self.pose = reference
         self.model, self.token = model, token
         self.binding = None
@@ -30,7 +33,9 @@ class PgzeroNativeController:
     this class neither opens a room nor derives authorization from project metadata.
     The engine calls `guard_local_motion` and `suppresses_draw` from the real Actor code
     (Pygame Zero) or `motion_state` from the real Sprite/Rect code (pygame-ce, whose engine
-    is `pygame_native.PygameNativeEngine`; `closed_message` names its Sprite).
+    is `pygame_native.PygameNativeEngine`; `closed_message` names its Sprite) or struct code
+    (Raylib, `raylib_native.RaylibNativeEngine`). An engine may declare its own confirmed-pose
+    fields (`pose_fields`) and how a capture holds its object (`reference`, weak by default).
     """
     def __init__(self, engine, *, request, status, wait, limits, closed_message=_CLOSED):
         keys = {'models', 'chars', 'coordinate'}
@@ -45,6 +50,16 @@ class PgzeroNativeController:
         self._request, self._status, self._wait = request, status, wait
         self._constructing = engine.is_constructing
         self._registry = engine.references()
+        pose_fields = getattr(engine, 'pose_fields', _POSE_2D)
+        if (type(pose_fields) is not tuple or not 4 <= len(pose_fields) <= 7 or
+                any(type(name) is not str for name in pose_fields) or
+                len(set(pose_fields)) != len(pose_fields) or _BINDING & set(pose_fields)):
+            raise TypeError('O executor não forneceu as referências desta partida.')
+        self._pose_fields = pose_fields
+        self._bound_keys = _BINDING | set(pose_fields)
+        self._hold = getattr(engine, 'reference', ref)
+        if not callable(self._hold):
+            raise TypeError('O executor não forneceu as referências desta partida.')
         self._getframe = sys._getframe
         self._decode = json.loads
         self._encode = json.JSONEncoder(ensure_ascii=False, allow_nan=False, separators=(',', ':')).encode
@@ -144,7 +159,7 @@ class PgzeroNativeController:
             token = self._token(self._call({'op': 'capture', 'source': model}))
             if token in self._tokens or not self.ready():
                 raise ValueError(_INVALID)
-            capture = _Capture(obj, reference, model, token)
+            capture = _Capture(obj, reference, model, token, self._hold)
             self._objects[id(obj)] = capture
             self._tokens[token] = capture
             return token
@@ -171,7 +186,7 @@ class PgzeroNativeController:
                 if set(item) != {'token', 'status'}:
                     raise ValueError(_INVALID)
             elif kind == 'bound':
-                if (set(item) != {'token', 'status', 'entityId', 'generation', 'definitionId', 'x', 'y', 'qz', 'qw'} or
+                if (set(item) != self._bound_keys or
                         any(type(item[key]) is not int or not 0 < item[key] <= (1 << 53) - 1
                             for key in ('entityId', 'generation')) or
                         type(item['definitionId']) is not str or not 1 <= len(item['definitionId']) <= 128):
@@ -193,7 +208,7 @@ class PgzeroNativeController:
             if capture.binding is None:
                 self._registry.claim(capture.pose)
                 capture.binding = binding
-            self._registry.apply_pose(capture.pose, item['x'], item['y'], item['qz'], item['qw'])
+            self._registry.apply_pose(capture.pose, *(item[name] for name in self._pose_fields))
         for token, capture in self._tokens.items():
             if token not in seen:
                 capture.retired = True

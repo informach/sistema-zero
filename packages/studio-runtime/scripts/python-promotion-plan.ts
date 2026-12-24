@@ -136,6 +136,13 @@ export const PythonPromotionInputSchema = z
        * a marca não existe, nenhuma entrada pode pedir o pygame-ce.
        */
       multiplayerPygame: z.literal(true).optional(),
+      /**
+       * O mesmo pedido para o Raylib 2D e o Raylib 3D (MP-42/MP-43): os bytes precisam trazer a
+       * execução protegida de cada extensão, pelas marcas do Core em
+       * `PYTHON_MULTIPLAYER_ENGINE_FEATURES` (uma marca por extensão, nunca uma pela outra).
+       */
+      multiplayerRaylib2d: z.literal(true).optional(),
+      multiplayerRaylib3d: z.literal(true).optional(),
     }),
     baseline: configurationSchema,
   })
@@ -162,6 +169,14 @@ export const PythonPromotionInputSchema = z
   .refine(({ release }) => !release.multiplayerPygame || release.multiplayer, {
     path: ['release', 'multiplayerPygame'],
     message: 'O pygame-ce só abre na partida de uma release que declara o Multiplayer.',
+  })
+  .refine(({ release }) => !release.multiplayerRaylib2d || release.multiplayer, {
+    path: ['release', 'multiplayerRaylib2d'],
+    message: 'O Raylib 2D só abre na partida de uma release que declara o Multiplayer.',
+  })
+  .refine(({ release }) => !release.multiplayerRaylib3d || release.multiplayer, {
+    path: ['release', 'multiplayerRaylib3d'],
+    message: 'O Raylib 3D só abre na partida de uma release que declara o Multiplayer.',
   })
   .refine(
     ({ environment, target }) =>
@@ -256,7 +271,14 @@ export async function preparePythonPromotion(raw: unknown, baseDirectory = proce
     ].some((feature) => !distribution.features.includes(feature))
   )
     throw new Error('A distribuição não contém todos os recursos de análise privada.')
-  const { multiplayer, multiplayerPgzero, multiplayerPygame, ...releaseIdentity } = input.release
+  const {
+    multiplayer,
+    multiplayerPgzero,
+    multiplayerPygame,
+    multiplayerRaylib2d,
+    multiplayerRaylib3d,
+    ...releaseIdentity
+  } = input.release
   // O complemento só é declarado sobre bytes que trazem a ponte Python do Multiplayer.
   if (multiplayer && !distribution.features.includes(PYTHON_MULTIPLAYER_TURTLE_FEATURE))
     throw new Error(
@@ -287,6 +309,24 @@ export async function preparePythonPromotion(raw: unknown, baseDirectory = proce
     throw new Error(
       'A distribuição abriria o pygame-ce na partida, mas a entrada revisada não pede (multiplayerPygame).',
     )
+  // Raylib 2D e 3D: a mesma conferência, uma marca do Core por extensão.
+  for (const [engineId, asked, name, field] of [
+    ['python-raylib-2d', multiplayerRaylib2d, 'Raylib 2D', 'multiplayerRaylib2d'],
+    ['python-raylib-3d', multiplayerRaylib3d, 'Raylib 3D', 'multiplayerRaylib3d'],
+  ] as const) {
+    const feature = PYTHON_MULTIPLAYER_ENGINE_FEATURES[engineId]
+    const bytes = feature !== null && distribution.features.includes(feature)
+    if (asked && !bytes)
+      throw new Error(
+        feature
+          ? `A distribuição não contém o recurso Python do Multiplayer do ${name} (${feature}).`
+          : `O Core ainda não tem a marca da execução protegida do ${name}: a release não abre o ${name} na partida.`,
+      )
+    if (multiplayer && bytes && !asked)
+      throw new Error(
+        `A distribuição abriria o ${name} na partida, mas a entrada revisada não pede (${field}).`,
+      )
+  }
   const distributedPaths = new Set(distribution.files.map(({ path }) => path))
   for (const path of PYGAME_MODULE_FILES)
     if (!distributedPaths.has(`pygame/${path}`))

@@ -5,6 +5,7 @@ import {
 } from '../../../python/extensions/multiplayer/__tests__/harness'
 import { pgzeroProjectSource } from '../adapters/__fixtures__/pgzero/rules'
 import { pygameProjectSource } from '../adapters/__fixtures__/pygame/rules'
+import { raylib2dProjectSource, raylib3dProjectSource } from '../adapters/__fixtures__/raylib/rules'
 import { turtleProjectSource } from '../adapters/__fixtures__/turtle/rules'
 import { compileMultiplayerProject, MultiplayerPythonParserFailure } from '../compiler'
 import { compileForLab } from './labCompile'
@@ -135,10 +136,35 @@ describe('laboratório do Multiplayer: regras do Turtle', () => {
     ])
   })
 
-  test('outro motor Python é recusado antes de compilar', async () => {
-    const raylib = pythonDocument(turtleProjectSource('cooperative'), 'python-raylib-2d', 'bridge')
+  test('o Raylib 2D e o 3D compilam pelo mesmo caminho, cada um com a sua dimensão', async () => {
+    const two = await compileForLab(
+      pythonDocument(raylib2dProjectSource('cooperative'), 'python-raylib-2d', 'bridge'),
+      kernelHash,
+      new AbortController().signal,
+      undefined,
+      pythonParser,
+    )
+    expect(two.rules.dimension).toBe('2d')
+    expect(two.rules.entities.map((entity) => entity.id)).toEqual(['nave', 'estrela', 'perigo'])
+    const three = await compileForLab(
+      pythonDocument(raylib3dProjectSource('cooperative'), 'python-raylib-3d', 'bridge'),
+      kernelHash,
+      new AbortController().signal,
+      undefined,
+      pythonParser,
+    )
+    expect(three.rules.dimension).toBe('3d')
+    expect(three.rules.entities[0]?.id).toBe('hero')
+  }, 60_000)
+
+  test('Python sem extensão de tela é recusado antes de compilar', async () => {
+    const document = pythonDocument(turtleProjectSource('cooperative'), 'python-turtle', 'bridge')
+    const plain = {
+      ...document,
+      installedExtensions: document.installedExtensions.filter((item) => item.id === 'multiplayer'),
+    }
     const error = await compileForLab(
-      raylib,
+      plain,
       kernelHash,
       new AbortController().signal,
       undefined,

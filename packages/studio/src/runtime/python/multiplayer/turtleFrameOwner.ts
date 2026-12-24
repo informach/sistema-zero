@@ -13,6 +13,7 @@ import { PresentationError } from '../../../official-extensions/multiplayer/adap
 import type { PythonTurtleRuntimeHost } from '../../../official-extensions/multiplayer/adapters/pythonTurtleRuntimeBridge'
 import { PgzeroNativeAppearanceError, readPgzeroNativeAppearance } from '../pgzero/nativeAppearance'
 import { PygameNativeAppearanceError, readPygameNativeAppearance } from '../pygame/nativeAppearance'
+import { RaylibNativeAppearanceError, readRaylibNativeAppearance } from '../raylib/nativeAppearance'
 import { readTurtleNativeAppearance, TurtleNativeAppearanceError } from '../turtle/nativeAppearance'
 import type { TurtleRenderer } from '../turtle/renderer'
 import type { TurtleNativeCommand, TurtleNativeResult } from './nativeProtocol'
@@ -144,6 +145,36 @@ export function createPygameFrameOwner<H extends NativeFrameBase>(options: {
       readModel: (raw) => ({ actorId: readPygameNativeAppearance(raw).spriteId }),
       isModelError: (error) => error instanceof PygameNativeAppearanceError,
       tokenPrefix: 'pygame',
+    },
+  })
+}
+
+/**
+ * Raylib 2D e 3D (MP-42/MP-43, a mesma camada, por cima do WebGL do Raylib): o struct vinculado da
+ * criança continua desenhado pelo jogo, na pose confirmada; a camada deixa de pintar o corpo
+ * daquele ator. A janela do Raylib nunca é trocada dentro de uma execução: a época é constante.
+ */
+export function createRaylibFrameOwner<H extends NativeFrameBase>(options: {
+  readonly base: H
+  readonly presentation: {
+    adoptRaylib(layer: number, id: number, raw: string): NativeFrameBinding
+  }
+  readonly playerSlot: PlayerSlot
+  readonly seatEpoch: number
+  readonly tokenPrefix: 'raylib2d' | 'raylib3d'
+}) {
+  const adopt = options.presentation.adoptRaylib.bind(options.presentation)
+  return createNativeFrameOwner(options.base, {
+    playerSlot: options.playerSlot,
+    seatEpoch: options.seatEpoch,
+    engine: {
+      native: {
+        epoch: () => 1,
+        adopt: (_epoch, layer, id, raw) => adopt(layer, id, raw),
+      },
+      readModel: (raw) => ({ actorId: readRaylibNativeAppearance(raw).objectId }),
+      isModelError: (error) => error instanceof RaylibNativeAppearanceError,
+      tokenPrefix: options.tokenPrefix,
     },
   })
 }

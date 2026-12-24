@@ -8,6 +8,10 @@ import {
 } from '../../../scripts/build-python-runtime'
 import { PGZERO_EXTENSION } from '../../../src/runtime/python/pgzero/contract'
 import { PYGAME_EXTENSION } from '../../../src/runtime/python/pygame/contract'
+import {
+  RAYLIB_2D_EXTENSION,
+  RAYLIB_3D_EXTENSION,
+} from '../../../src/runtime/python/raylib/contract'
 import { TURTLE_EXTENSION } from '../../../src/runtime/python/turtle/contract'
 
 const distribution = await buildPythonRuntimeDistribution(PYTHON_RELEASE_BUILD_OPTIONS)
@@ -25,6 +29,9 @@ const release = await createStudioRuntimeRelease({
     { id: PGZERO_EXTENSION.id, versions: [PGZERO_EXTENSION.version] },
     // O pygame-ce online: abre só quando a distribuição traz a marca da execução protegida do Sprite.
     { id: PYGAME_EXTENSION.id, versions: [PYGAME_EXTENSION.version] },
+    // O Raylib 2D e o 3D online (MP-42/MP-43): abrem só com as marcas da execução protegida.
+    { id: RAYLIB_2D_EXTENSION.id, versions: [RAYLIB_2D_EXTENSION.version] },
+    { id: RAYLIB_3D_EXTENSION.id, versions: [RAYLIB_3D_EXTENSION.version] },
     { id: 'multiplayer', versions: [MULTIPLAYER_AUTHORING_VERSION] },
   ],
   sourceTargets: ['browser', 'desktop'],

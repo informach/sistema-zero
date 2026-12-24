@@ -31,6 +31,7 @@ import multiplayerSource from './multiplayer/authoring.py'
 import pgzeroControllerSource from './multiplayer/pgzero_controller.py'
 import pgzeroReferenceSource from './multiplayer/pgzero_native.py'
 import pygameReferenceSource from './multiplayer/pygame_native.py'
+import raylibReferenceSource from './multiplayer/raylib_native.py'
 import turtleControllerSource from './multiplayer/turtle_controller.py'
 import turtleReferenceSource from './multiplayer/turtle_native.py'
 import type { PythonNativeWorkerOwner } from './multiplayer/turtleWorkerOwner'
@@ -49,6 +50,7 @@ import { PYGAME_NATIVE_MODEL_LIMITS } from './pygame/nativeAppearance'
 import { createPygameScreen, installSdlWorkerGlobals, takeScreenPixels } from './pygame/sdlScreen'
 import { RAYLIB_2D_EXTENSION } from './raylib/contract'
 import { loadRaylibModuleSources } from './raylib/moduleSources'
+import { RAYLIB_NATIVE_MODEL_LIMITS } from './raylib/nativeAppearance'
 import { isPythonSavedFile, isPythonSavedFilePath } from './savedFiles'
 import { loadTurtleModuleSources } from './turtle/moduleSources'
 import { TURTLE_NATIVE_MODEL_LIMITS } from './turtle/nativeAppearance'
@@ -414,7 +416,9 @@ export async function createPythonInterpreter(options: {
           (admittedOwner &&
             canvas !== 'python-turtle' &&
             canvas !== 'python-pgzero' &&
-            canvas !== 'python-pygame') ||
+            canvas !== 'python-pygame' &&
+            canvas !== 'python-raylib-2d' &&
+            canvas !== 'python-raylib-3d') ||
           snapshot.configuration.python.dependencyLock.packages.length ||
           snapshot.configuration.extensions.length > (canvas ? 1 : 0) + (companion ? 1 : 0)
         )
@@ -786,68 +790,93 @@ export async function createPythonInterpreter(options: {
               if (!inProject(path)) throw new Error('O arquivo precisa estar dentro do projeto.')
               return runtime.FS.readFile(path)
             }
-            installRaylib(
-              directory,
-              (raw: unknown, payload: unknown) => {
-                // O pedido curto de quem espera com o programa pausado (aba Investigar).
-                if (raw === PYTHON_HOLD_REQUEST) return options.graphics!(raw, []).then(pythonReply)
-                if (resources.kind === 'python-raylib-2d' && isPintaTextureRequest(raw)) {
-                  return options.graphics!(
-                    raw,
-                    pintaTextureAttachments(raw, payload, RAYLIB_LIMITS.textures),
-                  ).then(pythonReply)
-                }
-                const header = readRaylibFrameHeader(raw)
+            const raylibExchange = (raw: unknown, payload: unknown) => {
+              // O pedido curto de quem espera com o programa pausado (aba Investigar).
+              if (raw === PYTHON_HOLD_REQUEST) return options.graphics!(raw, []).then(pythonReply)
+              if (resources.kind === 'python-raylib-2d' && isPintaTextureRequest(raw)) {
+                return options.graphics!(
+                  raw,
+                  pintaTextureAttachments(raw, payload, RAYLIB_LIMITS.textures),
+                ).then(pythonReply)
+              }
+              const header = readRaylibFrameHeader(raw)
+              if (
+                !(payload instanceof Uint8Array) ||
+                !(payload.buffer instanceof ArrayBuffer) ||
+                payload.byteLength > RAYLIB_LIMITS.listBytes + RAYLIB_LIMITS.frameAttachmentBytes
+              )
+                throw new Error('Quadro do Raylib acima do limite.')
+              // Python hands over a Uint8Array copy (to_js): its buffer is transferred as is.
+              const attachments: { id: number; bytes: Uint8Array<ArrayBuffer> }[] = [
+                {
+                  id: 0,
+                  bytes:
+                    payload.byteOffset === 0 && payload.byteLength === payload.buffer.byteLength
+                      ? (payload as Uint8Array<ArrayBuffer>)
+                      : new Uint8Array(payload),
+                },
+              ]
+              let total = payload.byteLength
+              for (const entry of header.textures) {
+                if (entry[1] !== 'f') continue
+                const source = projectFile(entry[2])
+                total += source.byteLength
                 if (
-                  !(payload instanceof Uint8Array) ||
-                  !(payload.buffer instanceof ArrayBuffer) ||
-                  payload.byteLength > RAYLIB_LIMITS.listBytes + RAYLIB_LIMITS.frameAttachmentBytes
+                  source.byteLength > RAYLIB_LIMITS.fileBytes ||
+                  total > RAYLIB_LIMITS.frameAttachmentBytes * 2
                 )
-                  throw new Error('Quadro do Raylib acima do limite.')
-                // Python hands over a Uint8Array copy (to_js): its buffer is transferred as is.
-                const attachments: { id: number; bytes: Uint8Array<ArrayBuffer> }[] = [
-                  {
-                    id: 0,
-                    bytes:
-                      payload.byteOffset === 0 && payload.byteLength === payload.buffer.byteLength
-                        ? (payload as Uint8Array<ArrayBuffer>)
-                        : new Uint8Array(payload),
-                  },
-                ]
-                let total = payload.byteLength
-                for (const entry of header.textures) {
-                  if (entry[1] !== 'f') continue
-                  const source = projectFile(entry[2])
-                  total += source.byteLength
-                  if (
-                    source.byteLength > RAYLIB_LIMITS.fileBytes ||
-                    total > RAYLIB_LIMITS.frameAttachmentBytes * 2
-                  )
-                    throw new Error('As imagens do jogo passaram do limite de bytes.')
-                  attachments.push({ id: entry[0], bytes: new Uint8Array(source) })
-                }
-                for (const entry of header.fonts) {
-                  const source = projectFile(entry[1])
-                  total += source.byteLength
-                  if (
-                    source.byteLength > 8 * 1024 * 1024 ||
-                    total > RAYLIB_LIMITS.frameAttachmentBytes * 2
-                  )
-                    throw new Error('A fonte é grande demais.')
-                  attachments.push({
-                    id: RAYLIB_FONT_ATTACHMENT_BASE + entry[0],
-                    bytes: new Uint8Array(source),
-                  })
-                }
-                return options.graphics!(raw as string, attachments).then(pythonReply)
-              },
-              (path: unknown) => {
-                if (typeof path !== 'string' || !inProject(path))
-                  throw new Error('A imagem precisa estar dentro do projeto.')
-                return decodeProjectImage(new Uint8Array(runtime.FS.readFile(path)), path)
-              },
-              resources.kind === 'python-raylib-3d' ? '3d' : '2d',
-            )
+                  throw new Error('As imagens do jogo passaram do limite de bytes.')
+                attachments.push({ id: entry[0], bytes: new Uint8Array(source) })
+              }
+              for (const entry of header.fonts) {
+                const source = projectFile(entry[1])
+                total += source.byteLength
+                if (
+                  source.byteLength > 8 * 1024 * 1024 ||
+                  total > RAYLIB_LIMITS.frameAttachmentBytes * 2
+                )
+                  throw new Error('A fonte é grande demais.')
+                attachments.push({
+                  id: RAYLIB_FONT_ATTACHMENT_BASE + entry[0],
+                  bytes: new Uint8Array(source),
+                })
+              }
+              return options.graphics!(raw as string, attachments).then(pythonReply)
+            }
+            const raylibDecode = (path: unknown) => {
+              if (typeof path !== 'string' || !inProject(path))
+                throw new Error('A imagem precisa estar dentro do projeto.')
+              return decodeProjectImage(new Uint8Array(runtime.FS.readFile(path)), path)
+            }
+            const mode = resources.kind === 'python-raylib-3d' ? '3d' : '2d'
+            if (admittedOwner) {
+              // The protected execution: the real struct controller is installed before the
+              // program, only after the Frame and the room confirmed this execution.
+              await awaitWithSignal(() => admittedOwner.ready, resourceScope.signal)
+              resourceScope.signal.throwIfAborted()
+              prepareMultiplayer()
+              installRaylib(
+                directory,
+                raylibExchange,
+                raylibDecode,
+                mode,
+                admittedOwner.native,
+                raylibReferenceSource,
+                pgzeroControllerSource,
+                JSON.stringify({
+                  models: RAYLIB_NATIVE_MODEL_LIMITS.models,
+                  chars: RAYLIB_NATIVE_MODEL_LIMITS.chars,
+                  coordinate: RAYLIB_NATIVE_MODEL_LIMITS.coordinate,
+                }),
+              )
+              installMultiplayer(
+                multiplayerSource,
+                admittedOwner.backend,
+                JSON.stringify(admittedOwner.limits),
+                admittedOwner.dispose,
+              )
+              admittedOwner.start()
+            } else installRaylib(directory, raylibExchange, raylibDecode, mode)
           }
         }
         prepared = true

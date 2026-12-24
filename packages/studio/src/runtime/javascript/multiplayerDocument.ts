@@ -69,12 +69,7 @@ export async function buildSavedMultiplayerDocument(
       )
     if (
       MULTIPLAYER_PREVIEW_LOADING[roles.primaryId] === 'module' &&
-      [
-        snapshot.files['index.html'],
-        ...(snapshot.extraFiles ?? [])
-          .filter((file) => file.language === 'html')
-          .map((file) => file.content),
-      ].some((html) => typeof html === 'string' && pageRunsCodeWhileParsing(html))
+      pageRunsCodeWhileParsing(snapshot.files['index.html'], snapshot.extraFiles)
     )
       throw new Error(
         'Este projeto tem código na página (index.html), que ainda não abre a partida com quatro jogadores neste motor. Seu projeto foi preservado.',

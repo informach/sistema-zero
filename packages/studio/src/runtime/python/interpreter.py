@@ -849,16 +849,25 @@ class _StudioExecution:
         engine.install(owner.motion_state)
         return owner
 
-    def install_raylib(self, directory, exchange, decode, mode):
+    def install_raylib(self, directory, exchange, decode, mode, native=None, reference_source=None,
+                       controller_source=None, native_limits_json=None):
         # pyray/raylib like `pip install raylib` on the desktop: the program draws in its own
         # loop and each end_drawing() is one exchange with the browser. One module serves the
         # two extensions; `mode` ("2d" or "3d") says which one the project installed.
-        # Author modules keep precedence (sys.path[0] is the project).
+        # Author modules keep precedence (sys.path[0] is the project) when alone; in the protected
+        # multiplayer execution the project's pyray/raylib/_szraylib are refused.
         if self._main is None or '_szraylib' in sys.modules:
             raise RuntimeError('O Raylib não pode ser preparado nesta execução.')
         if mode not in ('2d', '3d'):
             raise RuntimeError('Extensão Raylib desconhecida.')
+        if self._multiplayer_requested and native is None:
+            raise RuntimeError('O executor não forneceu as referências reais desta partida.')
+        if native is not None and (not self._multiplayer_requested or self._started or
+                                   self._multiplayer_native is not None):
+            raise RuntimeError('As referências desta partida não podem ser substituídas.')
         sys.path.insert(1, directory)
+        if native is not None:
+            self._check_raylib_origin(directory)
         import _szraylib
 
         def transport(header, payload):
@@ -872,6 +881,50 @@ class _StudioExecution:
 
         _szraylib.configure(transport, decoder, str(Path.cwd()), mode,
                            checkpoint=self._checkpoint if self._mission is not None or self._multiplayer_requested else None)
+        if native is not None:
+            self._multiplayer_native = self._install_raylib_native(
+                mode, native, reference_source, controller_source, native_limits_json)
+
+    @staticmethod
+    def _check_raylib_origin(directory):
+        # Preserve the normal import priority. A learner's pyray.py/raylib.py (or a copy of the
+        # Studio module) wins alone; multiplayer refuses it before evaluating the learner module,
+        # never overrides it.
+        from importlib.util import find_spec
+        for name in ('pyray', 'raylib', '_szraylib'):
+            spec = find_spec(name)
+            expected = (Path(directory) / name / '__init__.py').resolve()
+            if (spec is None or type(spec.origin) is not str or
+                    Path(spec.origin).resolve() != expected or
+                    type(spec.loader) is not SourceFileLoader or
+                    [str(Path(item).resolve()) for item in spec.submodule_search_locations or ()]
+                    != [str(expected.parent)]):
+                raise RuntimeError('O arquivo ' + name +
+                                   ' do projeto não pode substituir o motor desta partida.')
+
+    def _install_raylib_native(self, mode, native, reference_source, controller_source, limits_json):
+        # Sources/capability are supplied only by the admitted Worker owner. Never read them
+        # from a project file or accept a replacement for a source that was already installed.
+        if (any(type(source) is not str or not 0 < len(source) <= 262144
+                for source in (reference_source, controller_source)) or
+                type(limits_json) is not str or len(limits_json) > 16384):
+            raise TypeError('O executor não forneceu o controlador completo da partida.')
+        from _szraylib import _rt, _structs
+        references = {'__name__': '_sz_raylib_execution_references'}
+        controller = {'__name__': '_sz_raylib_execution_controller'}
+        exec(compile(reference_source, '<referências Raylib do Estúdio>', 'exec', dont_inherit=True), references)
+        exec(compile(controller_source, '<controlador Raylib do Estúdio>', 'exec', dont_inherit=True), controller)
+        limits = json.loads(limits_json)
+        engine = references['RaylibNativeEngine'](_rt, _structs, mode,
+                  coordinate_limit=limits['coordinate'], binding_limit=limits['models'])
+        owner = controller['PgzeroNativeController'](engine, request=native.request,
+                  status=native.status, wait=run_sync, limits=limits,
+                  closed_message=references['CLOSED_MESSAGE'])
+        if not owner.ready():
+            owner.revoke()
+            raise RuntimeError('A partida ainda não confirmou as referências desta execução.')
+        engine.install(owner.motion_state)
+        return owner
 
     def install_audio(self, directory, exchange):
         # Author modules keep precedence. This adds media, not an unofficial turtle method.

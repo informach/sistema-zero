@@ -27,6 +27,12 @@ A trilha serve a quem começa hoje, sem saber nada, e a quem veio da [Faísca](.
 - [trilha.json](trilha.json): a ordem dos cursos no Admin.
 - [Alinhamento](producao-flat2d/ALINHAMENTO.md) com o Guia de Perfis e a BNCC, e a [revisão](producao-flat2d/REVIEW.md) que deu forma à trilha.
 
+## Importação do desenho
+
+Na primeira aula de **Meu jogo de explorador**, crie o bloco do Pinta e confirme o modelo didático completo da folha vetorial em branco antes da primeira importação. O modelo usa o nome `meu-heroi`, com 64 × 64 e uma animação vazia. Use a importação com preservação para manter o arquivo privado verificado pelo Admin. A referência parcial do manifesto não substitui essa confirmação.
+
+A criança envia o desenho na segunda parte. No fechamento, ela testa o personagem no Estúdio e precisa fazê-lo andar ao toque. Na segunda aula, ela continua o mesmo jogo e entrega o projeto.
+
 Os arquivos saem de `docs/aulas-interativas-tecnico/qa/gerar-faixa-explorador-cena-viva.ts`. Mude a fonte e rode o gerador.
 
 [Voltar para o Explorador](../README.md)

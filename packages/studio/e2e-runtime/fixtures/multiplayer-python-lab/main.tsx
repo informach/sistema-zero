@@ -45,11 +45,12 @@ async function main() {
   ])
   const query = new URL(location.href).searchParams
   const mode = query.get('mode') ?? 'bridge'
-  // `?engine=pgzero` ou `?engine=pygame`: o projeto clássico do motor (o esqueleto vem do spec)
-  // com as naves.
+  // `?engine=pgzero`, `pygame`, `raylib2d` ou `raylib3d`: o projeto clássico do motor (o
+  // esqueleto vem do spec) com as naves (no Raylib 3D, o parque).
   const engine = query.get('engine')
   const pgzero = engine === 'pgzero'
   const pygame = engine === 'pygame'
+  const raylib = engine === 'raylib2d' || engine === 'raylib3d' ? engine : null
   // A sala online (MP-22): `?online=<sala do ensaio>&pessoa=a` liga o painel ao BFF do ensaio,
   // como o host da equipe liga às rotas do app.
   const onlineBase = query.get('online')
@@ -121,7 +122,9 @@ async function main() {
       ? 'multiplayer-lab-pgzero'
       : pygame
         ? 'multiplayer-lab-pygame'
-        : 'multiplayer-lab-turtle',
+        : raylib
+          ? `multiplayer-lab-${raylib}`
+          : 'multiplayer-lab-turtle',
     mode,
     installedExtensions: [
       ...skeleton.installedExtensions,
@@ -131,7 +134,15 @@ async function main() {
         installedAt: skeleton.createdAt,
       },
     ],
-    files: { 'main.py': pgzero ? source.pgzero : pygame ? source.pygame : source['main.py'] },
+    files: {
+      'main.py': pgzero
+        ? source.pgzero
+        : pygame
+          ? source.pygame
+          : raylib
+            ? source[raylib]
+            : source['main.py'],
+    },
     assets: pgzero ? PYTHON_PGZERO_AUTHORING_ASSETS : [],
   })
   const stores = createStudioStores()

@@ -4,11 +4,15 @@ import { readQualifiedKernel } from '../../../../scripts/multiplayer/qualified-k
 import { createRecipientSnapshot } from '../../../multiplayer-sim/src/recipient'
 import { createSimulation } from '../../../multiplayer-sim/src/session'
 import base from '../../../multiplayer-sim/tests/fixtures/2d-race.json'
+import base3d from '../../../multiplayer-sim/tests/fixtures/3d-race.json'
 import type { BridgeContext } from '../../src/bridge/protocol'
 
-/** Real rules, authority and recipient projection, with no synthetic positive confirmations. */
-export async function authoringFixture() {
-  const raw = structuredClone(base)
+/**
+ * Real rules, authority and recipient projection, with no synthetic positive confirmations. The
+ * 2D race by default; `dimension: '3d'` uses the 3D race (the Raylib 3D engine, MP-43).
+ */
+export async function authoringFixture(options: { readonly dimension?: '2d' | '3d' } = {}) {
+  const raw = structuredClone(options.dimension === '3d' ? base3d : base)
   const rules = validateRules({
     ...raw,
     phases: raw.phases.map((phase) => ({ ...phase, joinPolicy: 'safe-checkpoint' })),

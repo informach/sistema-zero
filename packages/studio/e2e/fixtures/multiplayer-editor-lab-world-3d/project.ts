@@ -3,10 +3,13 @@
  * pelo vínculo nativo, nas quatro telas do laboratório. O mundo é o neutro dos cenários comuns
  * (`tests/multiplayer/world3dProject.ts`), que o laboratório fotografa antes das telas.
  */
+import { createBlankProjectSnapshot } from '../../../src/core/blankProject'
 import { familyProject } from '../../../tests/multiplayer/fixtures'
 
 const project = familyProject('cooperative', 'world-3d')
-project.files['index.html'] = ''
+project.files['index.html'] = createBlankProjectSnapshot(project.id, project.name).files[
+  'index.html'
+]
 project.files['script.js'] += `
 window.eu = SZWorld3D.person('#f97316', 'bone');
 mp.bindPlayer(window.eu, mp.myPlayer());

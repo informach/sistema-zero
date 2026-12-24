@@ -30,6 +30,15 @@ import {
   createPythonPygameRuntimeBridge,
   pythonPygameShapes,
 } from '../../../official-extensions/multiplayer/adapters/pythonPygameRuntimeBridge'
+import {
+  PYTHON_RAYLIB2D_PRESENTATION,
+  PYTHON_RAYLIB3D_PRESENTATION,
+} from '../../../official-extensions/multiplayer/adapters/pythonRaylibPresentation'
+import {
+  createPythonRaylib2dRuntimeBridge,
+  createPythonRaylib3dRuntimeBridge,
+  pythonRaylibShapes,
+} from '../../../official-extensions/multiplayer/adapters/pythonRaylibRuntimeBridge'
 import { PYTHON_TURTLE_PRESENTATION } from '../../../official-extensions/multiplayer/adapters/pythonTurtlePresentation'
 import { createPythonTurtleRuntimeBridge } from '../../../official-extensions/multiplayer/adapters/pythonTurtleRuntimeBridge'
 import {
@@ -39,19 +48,28 @@ import {
 import { simulatorControls } from '../../../official-extensions/multiplayer/simulator/rulesControls'
 import type { StudioExecutionIdentity } from '../../types'
 import type { PgzeroRenderer } from '../pgzero/renderer'
+import type { RaylibRenderer } from '../raylib/renderer'
 import type { TurtleRenderer } from '../turtle/renderer'
 import { createTurtleNativeReceiver } from './nativeChannel'
 import {
   PGZERO_NATIVE,
   PYGAME_NATIVE,
   type PythonNativeProtocol,
+  RAYLIB2D_NATIVE,
+  RAYLIB3D_NATIVE,
   TURTLE_NATIVE,
 } from './nativeProtocol'
-import { readPgzeroFramePresentation, readPygameFramePresentation } from './pgzeroFramePresentation'
+import {
+  readPgzeroFramePresentation,
+  readPygameFramePresentation,
+  readRaylib2dFramePresentation,
+  readRaylib3dFramePresentation,
+} from './pgzeroFramePresentation'
 import { readPythonMultiplayerInitialization } from './protocol'
 import {
   createPgzeroFrameOwner,
   createPygameFrameOwner,
+  createRaylibFrameOwner,
   createTurtleFrameOwner,
 } from './turtleFrameOwner'
 import { readTurtleFramePresentation } from './turtleFramePresentation'
@@ -92,7 +110,12 @@ interface FrameSessionParts {
   readonly movement: MovementLayout | null
 }
 interface FrameSessionEngine {
-  readonly engineId: 'python-turtle' | 'python-pgzero' | 'python-pygame'
+  readonly engineId:
+    | 'python-turtle'
+    | 'python-pgzero'
+    | 'python-pygame'
+    | 'python-raylib-2d'
+    | 'python-raylib-3d'
   readonly protocol: PythonNativeProtocol
   readonly descriptor: AdapterPresentationDescriptor
   build(
@@ -229,6 +252,64 @@ export function preparePygameFrameSession(
         presentation: layer,
         playerSlot: initialization.context.playerSlot,
         seatEpoch: initialization.context.seatEpoch,
+      })
+      return { owner, movement: presentation.controls.movement }
+    },
+  })
+}
+
+/**
+ * Raylib 2D and Raylib 3D: the same protected composition, with the MP-40 layer over the Raylib
+ * WebGL screen (2D in the game's Camera2D, 3D projected with the game's camera) and the child's
+ * real struct adopted by its own layer actor: the game keeps drawing it at the confirmed pose, the
+ * layer stops painting that actor's body.
+ */
+export function prepareRaylibFrameSession(
+  options: FrameSessionOptions & {
+    readonly renderer: RaylibRenderer
+    readonly engineId: 'python-raylib-2d' | 'python-raylib-3d'
+  },
+) {
+  const layer = options.renderer.presentation
+  if (!layer) throw new Error('A camada da partida não está disponível neste jogo.')
+  const world = options.engineId === 'python-raylib-3d'
+  const descriptor = world ? PYTHON_RAYLIB3D_PRESENTATION : PYTHON_RAYLIB2D_PRESENTATION
+  return prepareNativeFrameSession(options, {
+    engineId: options.engineId,
+    protocol: world ? RAYLIB3D_NATIVE : RAYLIB2D_NATIVE,
+    descriptor,
+    build(initialization, raw, fail) {
+      const presentation = (world ? readRaylib3dFramePresentation : readRaylib2dFramePresentation)(
+        raw,
+        initialization.rules,
+      )
+      const bridgeOptions = {
+        target: layer,
+        definitions: initialization.rules.entities.map((entity) => entity.id),
+        appearance: presentation.appearance,
+        shapes: pythonRaylibShapes(initialization.rules),
+        palette: presentation.palette,
+        descriptor,
+        controls: {
+          dimension: world ? ('3d' as const) : ('2d' as const),
+          movement: presentation.controls.movement,
+          buttons: presentation.controls.buttons,
+          choiceLabel: simulatorControls(initialization.rules).choiceLabel,
+        },
+        buttons: presentation.controls.keys,
+        authoringControls: true,
+        systemHud: false,
+        onError: fail,
+      }
+      const base = world
+        ? createPythonRaylib3dRuntimeBridge(bridgeOptions)
+        : createPythonRaylib2dRuntimeBridge(bridgeOptions)
+      const owner = createRaylibFrameOwner({
+        base,
+        presentation: layer,
+        playerSlot: initialization.context.playerSlot,
+        seatEpoch: initialization.context.seatEpoch,
+        tokenPrefix: world ? 'raylib3d' : 'raylib2d',
       })
       return { owner, movement: presentation.controls.movement }
     },

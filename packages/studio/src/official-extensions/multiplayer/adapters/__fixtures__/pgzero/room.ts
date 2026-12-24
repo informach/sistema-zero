@@ -30,6 +30,7 @@ import {
 } from '../../../simulator/types'
 import {
   createPythonCanvasRuntimeBridge,
+  type PythonCanvasBridgeOptions,
   type PythonCanvasEngineId,
   type PythonCanvasRuntimeHost,
   pythonCanvasShapes,
@@ -38,6 +39,12 @@ import { createPythonPgzeroAdapter } from '../../pythonPgzero'
 import { PYTHON_PGZERO_PRESENTATION } from '../../pythonPgzeroPresentation'
 import { createPythonPygameAdapter } from '../../pythonPygame'
 import { PYTHON_PYGAME_PRESENTATION } from '../../pythonPygamePresentation'
+import { createPythonRaylib2dAdapter } from '../../pythonRaylib2d'
+import { createPythonRaylib3dAdapter } from '../../pythonRaylib3d'
+import {
+  PYTHON_RAYLIB2D_PRESENTATION,
+  PYTHON_RAYLIB3D_PRESENTATION,
+} from '../../pythonRaylibPresentation'
 import { PYGAME_APPEARANCE } from '../pygame/appearance'
 import {
   PGZERO_APPEARANCE,
@@ -97,10 +104,34 @@ export interface PgzeroRoomOptions {
   /** Outra tela para uma vaga (por exemplo, a do jogo Python real). */
   screens?(slot: PlayerSlot): PgzeroScreen | null
   /**
-   * O motor de canvas da partida (padrão: o Pygame Zero). O pygame-ce usa a mesma camada e o mesmo
-   * renderizador, com a aparência sem imagem.
+   * O motor de canvas da partida (padrão: o Pygame Zero). O pygame-ce e o Raylib usam a mesma
+   * camada (aqui no renderizador do Pygame Zero, que a hospeda no Bun), com a aparência sem imagem.
    */
   engine?: PythonCanvasEngineId
+  /** Outras definições e aparências (o parque 3D do Raylib 3D); padrão: as naves. */
+  definitions?: readonly string[]
+  appearance?: PythonCanvasBridgeOptions['appearance']
+  teams?: PythonCanvasBridgeOptions['teams']
+  privateField?: PythonCanvasBridgeOptions['privateField']
+}
+
+const DESCRIPTORS = {
+  'python-pgzero': PYTHON_PGZERO_PRESENTATION,
+  'python-pygame': PYTHON_PYGAME_PRESENTATION,
+  'python-raylib-2d': PYTHON_RAYLIB2D_PRESENTATION,
+  'python-raylib-3d': PYTHON_RAYLIB3D_PRESENTATION,
+} as const
+function adapterFor(engine: PythonCanvasEngineId, bridge: PythonCanvasRuntimeHost): Adapter {
+  switch (engine) {
+    case 'python-pygame':
+      return createPythonPygameAdapter(bridge as PythonCanvasRuntimeHost<'python-pygame'>)
+    case 'python-raylib-2d':
+      return createPythonRaylib2dAdapter(bridge as PythonCanvasRuntimeHost<'python-raylib-2d'>)
+    case 'python-raylib-3d':
+      return createPythonRaylib3dAdapter(bridge as PythonCanvasRuntimeHost<'python-raylib-3d'>)
+    default:
+      return createPythonPgzeroAdapter(bridge as PythonCanvasRuntimeHost<'python-pgzero'>)
+  }
 }
 
 export async function openPgzeroRoom(options: PgzeroRoomOptions): Promise<PgzeroRoom> {
@@ -115,7 +146,7 @@ export async function openPgzeroRoom(options: PgzeroRoomOptions): Promise<Pgzero
   const controls = simulatorControls(options.rules)
   const shapes = pythonCanvasShapes(options.rules)
   const engine = options.engine ?? 'python-pgzero'
-  const pygame = engine === 'python-pygame'
+  const pixels = engine !== 'python-pgzero'
   const seats = new Map<PlayerSlot, PgzeroSeat>()
   const subscriptions = new Map<PlayerSlot, () => void>()
   const away = new Set<PlayerSlot>()
@@ -156,20 +187,18 @@ export async function openPgzeroRoom(options: PgzeroRoomOptions): Promise<Pgzero
     const errors: unknown[] = []
     const bridge = createPythonCanvasRuntimeBridge(engine, {
       target: screen.target,
-      definitions: PGZERO_DEFINITIONS,
-      appearance: pygame ? PYGAME_APPEARANCE : PGZERO_APPEARANCE,
+      definitions: options.definitions ?? PGZERO_DEFINITIONS,
+      appearance: options.appearance ?? (pixels ? PYGAME_APPEARANCE : PGZERO_APPEARANCE),
       shapes,
       palette: PGZERO_PALETTE,
-      descriptor: pygame ? PYTHON_PYGAME_PRESENTATION : PYTHON_PGZERO_PRESENTATION,
+      descriptor: DESCRIPTORS[engine],
       controls,
-      teams: PGZERO_TEAMS,
-      privateField: PGZERO_PRIVATE_FIELD,
+      teams: options.teams ?? PGZERO_TEAMS,
+      privateField: options.privateField ?? PGZERO_PRIVATE_FIELD,
       onError: (error) => errors.push(error),
       clock,
     })
-    const adapter = pygame
-      ? createPythonPygameAdapter(bridge as PythonCanvasRuntimeHost<'python-pygame'>)
-      : createPythonPgzeroAdapter(bridge as PythonCanvasRuntimeHost<'python-pgzero'>)
+    const adapter = adapterFor(engine, bridge)
     await adapter.attach({ playerSlot: slot, rules: options.rules })
     return {
       slot,

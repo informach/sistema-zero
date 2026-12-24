@@ -18,14 +18,21 @@ import {
 } from '@sistemazero/multiplayer-client/bridge'
 import { pgzeroNativePose } from '../../../official-extensions/multiplayer/adapters/pythonPgzeroPose'
 import { pygameNativePose } from '../../../official-extensions/multiplayer/adapters/pythonPygamePose'
+import {
+  raylib2dNativePose,
+  raylib3dNativePose,
+} from '../../../official-extensions/multiplayer/adapters/pythonRaylibPose'
 import { turtleNativePose } from '../../../official-extensions/multiplayer/adapters/pythonTurtlePose'
 import type { StudioExecutionIdentity } from '../../types'
 import { preparePythonAuthoringSession } from './backend'
+import type { PythonNativeFrameEngine } from './frameBootstrap'
 import { createTurtleNativeRequester } from './nativeChannel'
 import {
   PGZERO_NATIVE,
   PYGAME_NATIVE,
   type PythonNativeProtocol,
+  RAYLIB2D_NATIVE,
+  RAYLIB3D_NATIVE,
   readTurtleNativeRequest,
   TURTLE_NATIVE,
   type TurtleNativeCommand,
@@ -48,16 +55,30 @@ function seal<T extends object>(value: T): Readonly<T> {
   setPrototype(value, null)
   return freeze(value)
 }
-/** The protected engine: its id, native protocol and confirmed-pose convention. */
+/**
+ * The protected engine: its id, native protocol and confirmed-pose convention. The 2D engines send
+ * x/y and the z/w rotation; Raylib 3D sends x/y/z and the whole quaternion (its controller reads
+ * exactly those fields).
+ */
 export interface PythonNativeWorkerEngine {
-  readonly engineId: 'python-turtle' | 'python-pgzero' | 'python-pygame'
+  readonly engineId: PythonNativeFrameEngine
   readonly protocol: PythonNativeProtocol
-  readonly pose: (entity: EntityStateView) => {
-    readonly x: number
-    readonly y: number
-    readonly qz: number
-    readonly qw: number
-  }
+  readonly pose: (entity: EntityStateView) =>
+    | {
+        readonly x: number
+        readonly y: number
+        readonly qz: number
+        readonly qw: number
+      }
+    | {
+        readonly x: number
+        readonly y: number
+        readonly z: number
+        readonly qx: number
+        readonly qy: number
+        readonly qz: number
+        readonly qw: number
+      }
 }
 export const TURTLE_WORKER_ENGINE: PythonNativeWorkerEngine = Object.freeze({
   engineId: 'python-turtle',
@@ -73,6 +94,16 @@ export const PYGAME_WORKER_ENGINE: PythonNativeWorkerEngine = Object.freeze({
   engineId: 'python-pygame',
   protocol: PYGAME_NATIVE,
   pose: pygameNativePose,
+})
+export const RAYLIB2D_WORKER_ENGINE: PythonNativeWorkerEngine = Object.freeze({
+  engineId: 'python-raylib-2d',
+  protocol: RAYLIB2D_NATIVE,
+  pose: raylib2dNativePose,
+})
+export const RAYLIB3D_WORKER_ENGINE: PythonNativeWorkerEngine = Object.freeze({
+  engineId: 'python-raylib-3d',
+  protocol: RAYLIB3D_NATIVE,
+  pose: raylib3dNativePose,
 })
 interface Reference {
   readonly token: string
