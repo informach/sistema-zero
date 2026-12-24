@@ -60,7 +60,11 @@
 
 [pleased, lively voice] Oi! O seu robô chega ao foguete!
 
-[interested, animated voice] Agora vamos mudar o foguete de lugar. Primeiro, eu toco em Começo. Depois, levo o foguete com o dedo para esta casa.
+[interested, animated voice] Agora é você quem vai escolher o lugar do foguete!
+
+[confident, clear, unhurried voice] Olhe primeiro como eu faço. Eu toco em Começo. Depois, levo o foguete com o dedo. Eu vou deixar nesta casa.
+
+[interested, animated voice] Mas, no seu jogo, você pode escolher a casa que quiser!
 
 [curious] O programa continua igual. O robô chega? Ele passou do foguete!
 
@@ -68,9 +72,13 @@
 
 [confident, clear, unhurried voice] Agora são três casas. Eu toco no número e escolho o três. Rodar! Agora chegou!
 
-[interested, animated voice] Agora, um desafio extra! Na gaveta azul, eu toco no Pular. Rodar! Ele chegou e pulou!
+[upbeat, encouraging voice] Agora é a sua vez! Toque em Começo, o botão azul. Leve o foguete com o dedo para a casa que você quiser. Pode ser a mesma casa que eu escolhi ou outra. Aperte Rodar.
 
-[upbeat, encouraging voice] Agora é a sua vez! Toque em Começo, o botão azul. Leve o foguete com o dedo para outra casa. Aperte Rodar. Se ele não chegar, mude uma seta ou um número. Rode de novo! Quando gostar do resultado, toque em Enviar meu projeto. Depois, toque em Enviar.
+[confident, clear, unhurried voice] Se ele não chegar, conte as casas até o foguete. Depois, mude o número ou a seta. Rode de novo!
+
+[interested, animated voice] Se quiser um desafio extra, abra a gaveta azul e toque no Pular. Aperte Rodar, e o robô comemora!
+
+[upbeat, encouraging voice] Quando gostar do resultado, toque em Enviar meu projeto. Se quiser, conte como foi montar o seu jogo. Depois, toque em Enviar.
 
 [pleased, lively voice] Este caminho quem planejou foi você!
 
@@ -98,11 +106,11 @@
 
 [pleased, lively voice] Vamos montar o nosso, começando pelo cachorro.
 
-[confident, clear, unhurried voice] Primeiro, eu escolho quem vai responder. Este é o Ao tocar: ele espera um toque no personagem. E este é o Som. Eu posso escolher o som: palma, sino, bichinho.
+[confident, clear, unhurried voice] Primeiro, eu escolho quem vai responder. Este é o Ao tocar: ele espera um toque no personagem. E este é o Som. Eu posso escolher o som: palma, sino, bichinho. Eu vou deixar a palma. No seu jogo, você pode escolher o som que quiser!
 
 [curious] Eu apertei Rodar. O cachorro já faz o som? Ainda não! Ele espera o meu toque.
 
-[upbeat, encouraging voice] Agora é a sua vez! Escolha o cachorro. Na gaveta amarela, toque no Ao tocar. Na gaveta rosa, toque no Som. Aperte Rodar. Depois, toque no cachorro. Funcionou? Toque em Verificar projeto.
+[upbeat, encouraging voice] Agora é a sua vez! Escolha o cachorro. Na gaveta amarela, toque no Ao tocar. Na gaveta rosa, toque no Som. Pode ser a palma ou outro som. Aperte Rodar. Depois, toque no cachorro. Funcionou? Toque em Verificar projeto.
 
 [long pause]
 

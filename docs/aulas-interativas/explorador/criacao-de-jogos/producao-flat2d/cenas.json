@@ -1245,21 +1245,21 @@
       "clipe": "criacao-de-jogos-explorador-a01-p05",
       "aula": 1,
       "titulo": "O caminho do seu jeito",
-      "duracaoEstimadaS": 102,
+      "duracaoEstimadaS": 135,
       "elenco": ["helena", "dede-inventor", "debinha-crianca"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-floresta",
         "foguete",
+        "mesa",
         "botao-comeco",
         "robo",
         "menu-de-casas",
         "botao-rodar",
         "gaveta-mover",
-        "mesa",
-        "menu-de-setas",
         "botao-enviar",
         "janela-do-envio",
+        "pergunta-do-envio",
         "botao-confirmar",
         "mao-crianca"
       ],
@@ -1274,19 +1274,34 @@
           "alvo": "palco-floresta"
         },
         {
-          "ancora": "Agora vamos mudar o foguete de lugar.",
+          "ancora": "Agora é você quem vai escolher o lugar do foguete!",
           "plano": "detalhe",
           "alvo": "foguete"
         },
         {
-          "ancora": "Primeiro, eu toco em Começo.",
+          "ancora": "Olhe primeiro como eu faço.",
+          "plano": "detalhe",
+          "alvo": "mesa"
+        },
+        {
+          "ancora": "Eu toco em Começo.",
           "plano": "detalhe",
           "alvo": "botao-comeco"
         },
         {
-          "ancora": "Depois, levo o foguete com o dedo para esta casa.",
+          "ancora": "Depois, levo o foguete com o dedo.",
           "plano": "detalhe",
           "alvo": "foguete"
+        },
+        {
+          "ancora": "Eu vou deixar nesta casa.",
+          "plano": "detalhe",
+          "alvo": "foguete"
+        },
+        {
+          "ancora": "Mas, no seu jogo, você pode escolher a casa que quiser!",
+          "plano": "detalhe",
+          "alvo": "palco-floresta"
         },
         {
           "ancora": "O programa continua igual. O robô chega?",
@@ -1323,21 +1338,6 @@
           "alvo": "robo"
         },
         {
-          "ancora": "Na gaveta azul, eu toco no Pular.",
-          "plano": "detalhe",
-          "alvo": "gaveta-mover"
-        },
-        {
-          "ancora": "Pular. Rodar!",
-          "plano": "detalhe",
-          "alvo": "botao-rodar"
-        },
-        {
-          "ancora": "Ele chegou e pulou!",
-          "plano": "proximo",
-          "alvo": "robo"
-        },
-        {
           "ancora": "Agora é a sua vez!",
           "plano": "detalhe",
           "alvo": "mesa"
@@ -1348,9 +1348,14 @@
           "alvo": "botao-comeco"
         },
         {
-          "ancora": "Leve o foguete com o dedo para outra casa.",
+          "ancora": "Leve o foguete com o dedo para a casa que você quiser.",
           "plano": "detalhe",
           "alvo": "foguete"
+        },
+        {
+          "ancora": "Pode ser a mesma casa que eu escolhi ou outra.",
+          "plano": "detalhe",
+          "alvo": "palco-floresta"
         },
         {
           "ancora": "Aperte Rodar.",
@@ -1358,9 +1363,14 @@
           "alvo": "botao-rodar"
         },
         {
-          "ancora": "Se ele não chegar, mude uma seta ou um número.",
+          "ancora": "Se ele não chegar, conte as casas até o foguete.",
           "plano": "detalhe",
-          "alvo": "menu-de-setas"
+          "alvo": "palco-floresta"
+        },
+        {
+          "ancora": "Depois, mude o número ou a seta.",
+          "plano": "detalhe",
+          "alvo": "menu-de-casas"
         },
         {
           "ancora": "Rode de novo!",
@@ -1368,9 +1378,24 @@
           "alvo": "botao-rodar"
         },
         {
+          "ancora": "Se quiser um desafio extra, abra a gaveta azul e toque no Pular.",
+          "plano": "detalhe",
+          "alvo": "gaveta-mover"
+        },
+        {
+          "ancora": "Aperte Rodar, e o robô comemora!",
+          "plano": "detalhe",
+          "alvo": "botao-rodar"
+        },
+        {
           "ancora": "Quando gostar do resultado, toque em Enviar meu projeto.",
           "plano": "proximo",
           "alvo": "botao-enviar"
+        },
+        {
+          "ancora": "Se quiser, conte como foi montar o seu jogo.",
+          "plano": "proximo",
+          "alvo": "janela-do-envio"
         },
         {
           "ancora": "Depois, toque em Enviar.",
@@ -1402,43 +1427,82 @@
           "detalhe": "O Estúdio com o programa inteiro. O robô está com o foguete, no fim do caminho. Respiro de 1 s na fala: a ação termina com calma, e o resultado fica na tela."
         },
         {
-          "ancora": "Agora vamos mudar o foguete de lugar.",
+          "ancora": "Agora é você quem vai escolher o lugar do foguete!",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 1,
           "junto": true
         },
         {
-          "ancora": "Agora vamos mudar o foguete de lugar.",
+          "ancora": "Agora é você quem vai escolher o lugar do foguete!",
           "alvo": "foguete",
           "mecanismo": "contorno-progressivo",
           "detalhe": "O foguete ganha um contorno. Respiro de 1 s na fala: a ação termina com calma, e o resultado fica na tela."
         },
         {
-          "ancora": "Primeiro, eu toco em Começo.",
+          "ancora": "Olhe primeiro como eu faço.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 1,
+          "junto": true
+        },
+        {
+          "ancora": "Olhe primeiro como eu faço.",
+          "alvo": "mesa",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A Helena ao lado do Estúdio aponta para ele. Respiro de 1 s na fala: a ação termina com calma, e o resultado fica na tela."
+        },
+        {
+          "ancora": "Eu toco em Começo.",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 1.5,
           "junto": true
         },
         {
-          "ancora": "Primeiro, eu toco em Começo.",
+          "ancora": "Eu toco em Começo.",
           "alvo": "botao-comeco",
           "mecanismo": "contorno-progressivo",
           "detalhe": "A mão toca em Começo, o botão azul em cima do palco, ao lado de Parar. O robô volta para a primeira casa, e o jogo para. Respiro de 1,5 s na fala: a ação termina com calma, e o resultado fica na tela."
         },
         {
-          "ancora": "Depois, levo o foguete com o dedo para esta casa.",
+          "ancora": "Depois, levo o foguete com o dedo.",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 1.5,
           "junto": true
         },
         {
-          "ancora": "Depois, levo o foguete com o dedo para esta casa.",
+          "ancora": "Depois, levo o foguete com o dedo.",
           "alvo": "foguete",
           "mecanismo": "contorno-progressivo",
           "detalhe": "Com o jogo parado, a mão segura o foguete e leva uma casa para trás. Respiro de 1,5 s na fala: a ação termina com calma, e o resultado fica na tela."
+        },
+        {
+          "ancora": "Eu vou deixar nesta casa.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 1.2,
+          "junto": true
+        },
+        {
+          "ancora": "Eu vou deixar nesta casa.",
+          "alvo": "foguete",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A casa nova do foguete acende, com um contorno. Respiro de 1,2 s na fala: a ação termina com calma, e o resultado fica na tela."
+        },
+        {
+          "ancora": "Mas, no seu jogo, você pode escolher a casa que quiser!",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 2.2,
+          "junto": true
+        },
+        {
+          "ancora": "Mas, no seu jogo, você pode escolher a casa que quiser!",
+          "alvo": "palco-floresta",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Outras casas livres acendem, uma de cada vez: no chão e no alto. O foguete continua na casa da Helena. Respiro de 2,2 s na fala: a ação termina com calma, e o resultado fica na tela."
         },
         {
           "ancora": "O programa continua igual. O robô chega?",
@@ -1526,49 +1590,17 @@
           "detalhe": "O robô com o foguete, com um contorno. Respiro de 1,2 s na fala: a ação termina com calma, e o resultado fica na tela."
         },
         {
-          "ancora": "Na gaveta azul, eu toco no Pular.",
-          "alvo": "helena",
-          "pose": "escuta",
-          "pausaS": 2,
-          "junto": true
-        },
-        {
-          "ancora": "Na gaveta azul, eu toco no Pular.",
-          "alvo": "gaveta-mover",
-          "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão abre a gaveta azul, Mover, e toca no bloco Pular. Ele encaixa embaixo do Som. Respiro de 2 s na fala: a ação termina com calma, e o resultado fica na tela."
-        },
-        {
-          "ancora": "Pular. Rodar!",
-          "alvo": "helena",
-          "pose": "escuta",
-          "pausaS": 4.2,
-          "junto": true
-        },
-        {
-          "ancora": "Pular. Rodar!",
-          "alvo": "botao-rodar",
-          "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca em Rodar, o botão verde em cima do palco. O robô chega ao foguete, as palmas tocam, e ele pula. Respiro de 4,2 s na fala: a ação termina com calma, e o resultado fica na tela."
-        },
-        {
-          "ancora": "Ele chegou e pulou!",
+          "ancora": "Agora é a sua vez!",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 1,
           "junto": true
         },
         {
-          "ancora": "Ele chegou e pulou!",
-          "alvo": "robo",
-          "mecanismo": "mover",
-          "detalhe": "O robô com o foguete, com um contorno. Respiro de 1 s na fala: a ação termina com calma, e o resultado fica na tela."
-        },
-        {
           "ancora": "Agora é a sua vez!",
           "alvo": "mesa",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O foguete volta ao lugar de antes, como no jogo da criança."
+          "detalhe": "O foguete volta ao lugar de antes, e o número volta a 4, como no jogo da criança. Respiro de 1 s na fala: a ação termina com calma, e o resultado fica na tela."
         },
         {
           "ancora": "Toque em Começo, o botão azul.",
@@ -1584,17 +1616,30 @@
           "detalhe": "A mão toca em Começo, o botão azul em cima do palco, ao lado de Parar. O robô volta para a primeira casa. Respiro de 1,5 s na fala: a ação termina com calma, e o resultado fica na tela."
         },
         {
-          "ancora": "Leve o foguete com o dedo para outra casa.",
+          "ancora": "Leve o foguete com o dedo para a casa que você quiser.",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 1.8,
           "junto": true
         },
         {
-          "ancora": "Leve o foguete com o dedo para outra casa.",
+          "ancora": "Leve o foguete com o dedo para a casa que você quiser.",
           "alvo": "foguete",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão segura o foguete e leva para uma casa lá em cima. A escolha é da criança. Respiro de 1,8 s na fala: a ação termina com calma, e o resultado fica na tela."
+          "detalhe": "A mão leva o foguete para a mesma casa que a Helena escolheu antes. Respiro de 1,8 s na fala: a ação termina com calma, e o resultado fica na tela."
+        },
+        {
+          "ancora": "Pode ser a mesma casa que eu escolhi ou outra.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 2,
+          "junto": true
+        },
+        {
+          "ancora": "Pode ser a mesma casa que eu escolhi ou outra.",
+          "alvo": "palco-floresta",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A casa do foguete acende. Depois, as outras casas livres acendem, as mesmas de antes. Respiro de 2 s na fala: a ação termina com calma, e o resultado fica na tela."
         },
         {
           "ancora": "Aperte Rodar.",
@@ -1607,20 +1652,33 @@
           "ancora": "Aperte Rodar.",
           "alvo": "botao-rodar",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca em Rodar, o botão verde em cima do palco. O robô faz o caminho antigo e para longe do foguete. Respiro de 2,9 s na fala: a ação termina com calma, e o resultado fica na tela."
+          "detalhe": "A mão toca em Rodar, o botão verde em cima do palco. O robô passa do foguete, como antes. Respiro de 2,9 s na fala: a ação termina com calma, e o resultado fica na tela."
         },
         {
-          "ancora": "Se ele não chegar, mude uma seta ou um número.",
+          "ancora": "Se ele não chegar, conte as casas até o foguete.",
           "alvo": "helena",
           "pose": "escuta",
-          "pausaS": 2.4,
+          "pausaS": 3.2,
           "junto": true
         },
         {
-          "ancora": "Se ele não chegar, mude uma seta ou um número.",
-          "alvo": "menu-de-setas",
+          "ancora": "Se ele não chegar, conte as casas até o foguete.",
+          "alvo": "palco-floresta",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca na seta do último Andar e escolhe a que aponta para cima. Respiro de 2,4 s na fala: a ação termina com calma, e o resultado fica na tela."
+          "detalhe": "O robô volta para a primeira casa. O dedo toca em uma casa de cada vez, e os números 1, 2 e 3 aparecem. Respiro de 3,2 s na fala: a ação termina com calma, e o resultado fica na tela."
+        },
+        {
+          "ancora": "Depois, mude o número ou a seta.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 2.8,
+          "junto": true
+        },
+        {
+          "ancora": "Depois, mude o número ou a seta.",
+          "alvo": "menu-de-casas",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "O número e a seta ganham um contorno, um de cada vez. A mão toca no número 4 e escolhe o 3. Respiro de 2,8 s na fala: a ação termina com calma, e o resultado fica na tela."
         },
         {
           "ancora": "Rode de novo!",
@@ -1633,33 +1691,72 @@
           "ancora": "Rode de novo!",
           "alvo": "botao-rodar",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca em Rodar, o botão verde em cima do palco. O robô sobe até o foguete. Respiro de 2,9 s na fala: a ação termina com calma, e o resultado fica na tela."
+          "detalhe": "A mão toca em Rodar, o botão verde em cima do palco. O robô anda três casas e desce no foguete. Respiro de 2,9 s na fala: a ação termina com calma, e o resultado fica na tela."
+        },
+        {
+          "ancora": "Se quiser um desafio extra, abra a gaveta azul e toque no Pular.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 2,
+          "junto": true
+        },
+        {
+          "ancora": "Se quiser um desafio extra, abra a gaveta azul e toque no Pular.",
+          "alvo": "gaveta-mover",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A mão abre a gaveta azul, Mover, e toca no bloco Pular. Ele encaixa embaixo do Som. Respiro de 2 s na fala: a ação termina com calma, e o resultado fica na tela."
+        },
+        {
+          "ancora": "Aperte Rodar, e o robô comemora!",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 4,
+          "junto": true
+        },
+        {
+          "ancora": "Aperte Rodar, e o robô comemora!",
+          "alvo": "botao-rodar",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A mão toca em Rodar, o botão verde em cima do palco. O robô chega ao foguete, as palmas tocam, e ele pula. Respiro de 4 s na fala: a ação termina com calma, e o resultado fica na tela."
         },
         {
           "ancora": "Quando gostar do resultado, toque em Enviar meu projeto.",
           "alvo": "helena",
           "pose": "escuta",
-          "pausaS": 1.2,
+          "pausaS": 1.6,
           "junto": true
         },
         {
           "ancora": "Quando gostar do resultado, toque em Enviar meu projeto.",
           "alvo": "botao-enviar",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A câmera aproxima a barra superior do Estúdio, com os botões vizinhos à vista. A mão toca Enviar meu projeto, ao lado de Reduzir. Respiro de 1,2 s na fala: a ação termina com calma, e o resultado fica na tela."
+          "detalhe": "A câmera aproxima a barra superior do Estúdio, com os botões vizinhos à vista. A mão toca Enviar meu projeto, ao lado de Reduzir. Respiro de 1,6 s na fala: a ação termina com calma, e o resultado fica na tela."
+        },
+        {
+          "ancora": "Se quiser, conte como foi montar o seu jogo.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 1.6,
+          "junto": true
+        },
+        {
+          "ancora": "Se quiser, conte como foi montar o seu jogo.",
+          "alvo": "pergunta-do-envio",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A janela de confirmação abre com a pergunta “Como foi montar o seu jogo?” e a caixinha. A pergunta ganha um contorno. O botão Falar, que só existe com autorização da família, fica sem destaque. Respiro de 1,6 s na fala: a ação termina com calma, e o resultado fica na tela."
         },
         {
           "ancora": "Depois, toque em Enviar.",
           "alvo": "helena",
           "pose": "escuta",
-          "pausaS": 1.2,
+          "pausaS": 1.6,
           "junto": true
         },
         {
           "ancora": "Depois, toque em Enviar.",
           "alvo": "botao-confirmar",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "Na janela de confirmação, a mão toca Enviar. O recado, que é opcional, fica vazio e sem destaque. Respiro de 1,2 s na fala: a ação termina com calma, e o resultado fica na tela."
+          "detalhe": "Na janela de confirmação, a mão toca Enviar, com a caixinha ainda vazia. Respiro de 1,6 s na fala: a ação termina com calma, e o resultado fica na tela."
         },
         {
           "ancora": "Este caminho quem planejou foi você!",
@@ -1892,7 +1989,7 @@
       "clipe": "criacao-de-jogos-explorador-a02-p02",
       "aula": 2,
       "titulo": "O cachorro responde",
-      "duracaoEstimadaS": 71,
+      "duracaoEstimadaS": 84,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -1903,6 +2000,7 @@
         "menu-de-sons",
         "cachorro",
         "mesa",
+        "campo-som",
         "botao-rodar",
         "botao-verificar",
         "mao-crianca"
@@ -1949,6 +2047,16 @@
           "alvo": "menu-de-sons"
         },
         {
+          "ancora": "Eu vou deixar a palma.",
+          "plano": "detalhe",
+          "alvo": "menu-de-sons"
+        },
+        {
+          "ancora": "No seu jogo, você pode escolher o som que quiser!",
+          "plano": "detalhe",
+          "alvo": "menu-de-sons"
+        },
+        {
           "ancora": "Eu apertei Rodar. O cachorro já faz o som?",
           "plano": "conjunto"
         },
@@ -1986,6 +2094,11 @@
           "ancora": "toque no Som.",
           "plano": "detalhe",
           "alvo": "gaveta-som"
+        },
+        {
+          "ancora": "Pode ser a palma ou outro som.",
+          "plano": "detalhe",
+          "alvo": "campo-som"
         },
         {
           "ancora": "Aperte Rodar.",
@@ -2099,14 +2212,40 @@
           "ancora": "bichinho.",
           "alvo": "helena",
           "pose": "escuta",
-          "pausaS": 2,
+          "pausaS": 1.2,
           "junto": true
         },
         {
           "ancora": "bichinho.",
           "alvo": "menu-de-sons",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O bichinho ganha um contorno, e o som dele toca. A mão toca nele, e o bloco mostra o bichinho. Tempo de ver: 2 s sem fala."
+          "detalhe": "O bichinho ganha um contorno, e o som dele toca. Tempo de ver: 1,2 s sem fala."
+        },
+        {
+          "ancora": "Eu vou deixar a palma.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 1,
+          "junto": true
+        },
+        {
+          "ancora": "Eu vou deixar a palma.",
+          "alvo": "menu-de-sons",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A palma ganha um contorno, e a mão aponta para ela. O menu continua aberto. Tempo de ver: 1 s sem fala."
+        },
+        {
+          "ancora": "No seu jogo, você pode escolher o som que quiser!",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 2,
+          "junto": true
+        },
+        {
+          "ancora": "No seu jogo, você pode escolher o som que quiser!",
+          "alvo": "menu-de-sons",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "As três figuras do menu, palma, sino e bichinho, ganham um contorno juntas. Depois, a mão toca na palma, o menu fecha, e o bloco continua com a palma. Tempo de ver: 2 s sem fala."
         },
         {
           "ancora": "Eu apertei Rodar. O cachorro já faz o som?",
@@ -2204,6 +2343,19 @@
           "alvo": "gaveta-som",
           "mecanismo": "contorno-progressivo",
           "detalhe": "A mão toca no bloco Som. Ele encaixa embaixo do programa. Tempo de ver: 2 s sem fala."
+        },
+        {
+          "ancora": "Pode ser a palma ou outro som.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 2,
+          "junto": true
+        },
+        {
+          "ancora": "Pode ser a palma ou outro som.",
+          "alvo": "campo-som",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "O bloco mostra a palma. A figura do Som ganha um contorno. Tempo de ver: 2 s sem fala."
         },
         {
           "ancora": "Aperte Rodar.",

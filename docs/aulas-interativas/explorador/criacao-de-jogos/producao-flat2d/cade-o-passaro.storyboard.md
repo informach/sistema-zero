@@ -31,7 +31,7 @@ Duração estimada: 56 s (pela fala) · Elenco: Helena, Zappy, Dedé criança, D
 
 ## Clipe criacao-de-jogos-explorador-a02-p02 · O cachorro responde
 
-Duração estimada: 71 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
+Duração estimada: 84 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -42,22 +42,25 @@ Duração estimada: 71 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 | 5 | “Eu posso escolher o som:” | detalhe | A mão toca na figura do Som, e o menu abre. **Tempo de ver: 1 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
 | 6 | “palma,” | detalhe | A palma ganha um contorno, e o som dela toca. **Tempo de ver: 1,2 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
 | 7 | “sino,” | detalhe | O sino ganha um contorno, e o som dele toca. **Tempo de ver: 1,2 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
-| 8 | “bichinho.” | detalhe | O bichinho ganha um contorno, e o som dele toca. A mão toca nele, e o bloco mostra o bichinho. **Tempo de ver: 2 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
-| 9 | “Eu apertei Rodar. O cachorro já faz o som?” | conjunto | O jogo está rodando, e o cachorro está parado. Rodar ficou apagado, e a pílula diz Rodando. **Pausa de 3 s.** | Helena `escuta` | tudo | dar tempo de pensar |
-| 10 | “Ainda não! Ele espera o meu toque.” | próximo | A mão toca no cachorro, e só então as ondas de som saem dele. **Tempo de ver: 2 s sem fala.** | Helena `escuta` | Estúdio | mostrar o resultado no palco |
-| 11 | “Agora é a sua vez!” | detalhe | A mesa volta a ficar vazia. **Tempo de ver: 1 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
-| 12 | “Escolha o cachorro.” | detalhe | Embaixo do palco, na fileira Personagens, a mão toca no cachorro. A miniatura ganha o contorno dourado. **Tempo de ver: 2 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
-| 13 | “Na gaveta amarela,” | detalhe | A mão abre a gaveta amarela, Quando. **Tempo de ver: 1,5 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
-| 14 | “toque no Ao tocar.” | detalhe | A mão toca no bloco Ao tocar. Ele aparece na mesa. **Tempo de ver: 2 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
-| 15 | “Na gaveta rosa,” | detalhe | A mão abre a gaveta rosa, Som. **Tempo de ver: 1,5 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
-| 16 | “toque no Som.” | detalhe | A mão toca no bloco Som. Ele encaixa embaixo do programa. **Tempo de ver: 2 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
-| 17 | “Aperte Rodar.” | detalhe | A mão toca em Rodar, o botão verde em cima do palco. O jogo começa, e nada acontece ainda. **Tempo de ver: 2 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
-| 18 | “Depois, toque no cachorro.” | detalhe | A mão toca no cachorro, no palco, e o som sai. **Tempo de ver: 2 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
-| 19 | “Toque em Verificar projeto.” | próximo | A câmera acompanha a mão até Verificar projeto, à direita na faixa Objetivos do projeto, embaixo do editor. A mão toca o botão. | só a voz da Helena | Estúdio | como terminar a parte |
+| 8 | “bichinho.” | detalhe | O bichinho ganha um contorno, e o som dele toca. **Tempo de ver: 1,2 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
+| 9 | “Eu vou deixar a palma.” | detalhe | A palma ganha um contorno, e a mão aponta para ela. O menu continua aberto. **Tempo de ver: 1 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
+| 10 | “No seu jogo, você pode escolher o som que quiser!” | detalhe | As três figuras do menu, palma, sino e bichinho, ganham um contorno juntas. Depois, a mão toca na palma, o menu fecha, e o bloco continua com a palma. **Tempo de ver: 2 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
+| 11 | “Eu apertei Rodar. O cachorro já faz o som?” | conjunto | O jogo está rodando, e o cachorro está parado. Rodar ficou apagado, e a pílula diz Rodando. **Pausa de 3 s.** | Helena `escuta` | tudo | dar tempo de pensar |
+| 12 | “Ainda não! Ele espera o meu toque.” | próximo | A mão toca no cachorro, e só então as ondas de som saem dele. **Tempo de ver: 2 s sem fala.** | Helena `escuta` | Estúdio | mostrar o resultado no palco |
+| 13 | “Agora é a sua vez!” | detalhe | A mesa volta a ficar vazia. **Tempo de ver: 1 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
+| 14 | “Escolha o cachorro.” | detalhe | Embaixo do palco, na fileira Personagens, a mão toca no cachorro. A miniatura ganha o contorno dourado. **Tempo de ver: 2 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
+| 15 | “Na gaveta amarela,” | detalhe | A mão abre a gaveta amarela, Quando. **Tempo de ver: 1,5 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
+| 16 | “toque no Ao tocar.” | detalhe | A mão toca no bloco Ao tocar. Ele aparece na mesa. **Tempo de ver: 2 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
+| 17 | “Na gaveta rosa,” | detalhe | A mão abre a gaveta rosa, Som. **Tempo de ver: 1,5 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
+| 18 | “toque no Som.” | detalhe | A mão toca no bloco Som. Ele encaixa embaixo do programa. **Tempo de ver: 2 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
+| 19 | “Pode ser a palma ou outro som.” | detalhe | O bloco mostra a palma. A figura do Som ganha um contorno. **Tempo de ver: 2 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
+| 20 | “Aperte Rodar.” | detalhe | A mão toca em Rodar, o botão verde em cima do palco. O jogo começa, e nada acontece ainda. **Tempo de ver: 2 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
+| 21 | “Depois, toque no cachorro.” | detalhe | A mão toca no cachorro, no palco, e o som sai. **Tempo de ver: 2 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
+| 22 | “Toque em Verificar projeto.” | próximo | A câmera acompanha a mão até Verificar projeto, à direita na faixa Objetivos do projeto, embaixo do editor. A mão toca o botão. | só a voz da Helena | Estúdio | como terminar a parte |
 
 **Termina em:** o resultado no palco e Verificar projeto em destaque, à direita na faixa Objetivos do projeto.
 
-**Acervo usado:** `palco-floresta`, `cachorro-na-fileira`, `gaveta-quando`, `gaveta-som`, `menu-de-sons`, `cachorro`, `mesa`, `botao-rodar`, `botao-verificar`, `mao-crianca`.
+**Acervo usado:** `palco-floresta`, `cachorro-na-fileira`, `gaveta-quando`, `gaveta-som`, `menu-de-sons`, `cachorro`, `mesa`, `campo-som`, `botao-rodar`, `botao-verificar`, `mao-crianca`.
 
 ## Clipe criacao-de-jogos-explorador-a02-p03 · O pássaro também responde
 

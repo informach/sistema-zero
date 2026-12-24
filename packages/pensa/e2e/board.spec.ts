@@ -13,8 +13,13 @@ for (const band of AGE_BANDS.filter((band) => band !== 'faisca'))
     // cartões Dúvida, Hipótese, Verifiquei e Fonte (9 lugares).
     const inicio =
       band === 'explorador' ? 15 : band === 'construtor' ? 14 : band === 'inventor' ? 9 : 0
-    // A galeria da faixa tem o botão grande da faixa (`CREATOR_GALLERY_BAND_COPY` do ui).
-    const novo = band === 'construtor' || band === 'inventor' ? 'Novo projeto' : 'Nova ideia'
+    // Na primeira visita, o Explorador começa pelos três quadros da ideia.
+    const novo =
+      band === 'explorador'
+        ? 'Pensar a minha ideia'
+        : band === 'construtor' || band === 'inventor'
+          ? 'Novo projeto'
+          : 'Nova ideia'
     // A galeria comum junta a frase ao nome do cartão: só o botão grande da faixa é exato.
     await page
       .getByRole('button', { name: novo, exact: novo !== 'Nova ideia' })
@@ -59,7 +64,7 @@ for (const band of AGE_BANDS.filter((band) => band !== 'faisca'))
     expect(await page.locator('body').evaluate((el) => el.scrollWidth <= innerWidth)).toBe(true)
     await page.reload()
     await page
-      .getByRole('button', { name: /^Abrir quadro/ })
+      .getByRole('button', { name: band === 'explorador' ? /^Continuar / : /^Abrir quadro/ })
       .first()
       .click()
     await expect(page.locator('[data-node-id]')).toHaveCount(inicio + 2)

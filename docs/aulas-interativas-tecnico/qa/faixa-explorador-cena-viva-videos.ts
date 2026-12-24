@@ -240,6 +240,25 @@ const ENVIO: Parte[] = [
     muda: ['botao-confirmar', 'contorno-progressivo'],
   },
 ]
+/** O envio com a pergunta da janela do Explorador, que é opcional. */
+const ENVIO_COM_PERGUNTA: Batida[] = [
+  ENVIO[0] as Batida,
+  {
+    diz: 'Se quiser, conte como foi montar o seu jogo.',
+    plano: 'próximo',
+    alvo: 'janela-do-envio',
+    imagem:
+      'A janela de confirmação abre com a pergunta “Como foi montar o seu jogo?” e a caixinha. A pergunta ganha um contorno. O botão Falar, que só existe com autorização da família, fica sem destaque.',
+    poses: [],
+    parado: 'Estúdio, atrás da janela',
+    funcao: 'contar só se quiser',
+    muda: ['pergunta-do-envio', 'contorno-progressivo'],
+  },
+  {
+    ...(ENVIO[1] as Batida),
+    imagem: 'Na janela de confirmação, a mão toca Enviar, com a caixinha ainda vazia.',
+  },
+]
 /** O fim do curso: o Estúdio sai e a turma comemora. */
 const festa = (diz: string, dede = DEDE): Batida =>
   cena(
@@ -669,23 +688,46 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
         ),
         VIVA,
         respira(
-          ve('Agora vamos mudar o foguete de lugar.', 'foguete', 'O foguete ganha um contorno.'),
+          ve(
+            'Agora é você quem vai escolher o lugar do foguete!',
+            'foguete',
+            'O foguete ganha um contorno.',
+          ),
+          1,
+        ),
+        CALMA,
+        respira(
+          ve('Olhe primeiro como eu faço.', 'mesa', 'A Helena ao lado do Estúdio aponta para ele.'),
           1,
         ),
         respira(
-          comeco(
-            'Primeiro, eu toco em Começo.',
-            'O robô volta para a primeira casa, e o jogo para.',
+          comeco('Eu toco em Começo.', 'O robô volta para a primeira casa, e o jogo para.'),
+          1.5,
+        ),
+        respira(
+          ve(
+            'Depois, levo o foguete com o dedo.',
+            'foguete',
+            'Com o jogo parado, a mão segura o foguete e leva uma casa para trás.',
           ),
           1.5,
         ),
         respira(
           ve(
-            'Depois, levo o foguete com o dedo para esta casa.',
+            'Eu vou deixar nesta casa.',
             'foguete',
-            'Com o jogo parado, a mão segura o foguete e leva uma casa para trás.',
+            'A casa nova do foguete acende, com um contorno.',
           ),
-          1.5,
+          1.2,
+        ),
+        VIVA,
+        respira(
+          ve(
+            'Mas, no seu jogo, você pode escolher a casa que quiser!',
+            'palco-floresta',
+            'Outras casas livres acendem, uma de cada vez: no chão e no alto. O foguete continua na casa da Helena.',
+          ),
+          2.2,
         ),
         CURIOSA,
         pensaETesta(
@@ -736,30 +778,14 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           2.9,
         ),
         respira(roda('Agora chegou!', 'robo', 'O robô com o foguete, com um contorno.'), 1.2),
-        VIVA,
-        'Agora, um desafio extra!',
-        respira(
-          pega(
-            'Na gaveta azul, eu toco no Pular.',
-            'mover',
-            'Pular',
-            'Ele encaixa embaixo do Som.',
-          ),
-          2,
-        ),
-        respira(
-          {
-            ...rodar('Rodar!', 'O robô chega ao foguete, as palmas tocam, e ele pula.'),
-            ancora: 'Pular. Rodar!',
-          },
-          4.2,
-        ),
-        respira(roda('Ele chegou e pulou!', 'robo', 'O robô com o foguete, com um contorno.'), 1),
         ANIMA,
-        ve(
-          'Agora é a sua vez!',
-          'mesa',
-          'O foguete volta ao lugar de antes, como no jogo da criança.',
+        respira(
+          ve(
+            'Agora é a sua vez!',
+            'mesa',
+            'O foguete volta ao lugar de antes, e o número volta a 4, como no jogo da criança.',
+          ),
+          1,
         ),
         respira(
           comeco('Toque em Começo, o botão azul.', 'O robô volta para a primeira casa.'),
@@ -767,26 +793,58 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
         ),
         respira(
           ve(
-            'Leve o foguete com o dedo para outra casa.',
+            'Leve o foguete com o dedo para a casa que você quiser.',
             'foguete',
-            'A mão segura o foguete e leva para uma casa lá em cima. A escolha é da criança.',
+            'A mão leva o foguete para a mesma casa que a Helena escolheu antes.',
           ),
           1.8,
         ),
         respira(
-          rodar('Aperte Rodar.', 'O robô faz o caminho antigo e para longe do foguete.'),
-          2.9,
+          ve(
+            'Pode ser a mesma casa que eu escolhi ou outra.',
+            'palco-floresta',
+            'A casa do foguete acende. Depois, as outras casas livres acendem, as mesmas de antes.',
+          ),
+          2,
+        ),
+        respira(rodar('Aperte Rodar.', 'O robô passa do foguete, como antes.'), 2.9),
+        CALMA,
+        respira(
+          ve(
+            'Se ele não chegar, conte as casas até o foguete.',
+            'palco-floresta',
+            'O robô volta para a primeira casa. O dedo toca em uma casa de cada vez, e os números 1, 2 e 3 aparecem.',
+          ),
+          3.2,
         ),
         respira(
           ve(
-            'Se ele não chegar, mude uma seta ou um número.',
-            'menu-de-setas',
-            'A mão toca na seta do último Andar e escolhe a que aponta para cima.',
+            'Depois, mude o número ou a seta.',
+            'menu-de-casas',
+            'O número e a seta ganham um contorno, um de cada vez. A mão toca no número 4 e escolhe o 3.',
           ),
-          2.4,
+          2.8,
         ),
-        respira(rodar('Rode de novo!', 'O robô sobe até o foguete.'), 2.9),
-        ...ENVIO.map((parte) => (typeof parte === 'string' ? parte : respira(parte, 1.2))),
+        respira(rodar('Rode de novo!', 'O robô anda três casas e desce no foguete.'), 2.9),
+        VIVA,
+        respira(
+          pega(
+            'Se quiser um desafio extra, abra a gaveta azul e toque no Pular.',
+            'mover',
+            'Pular',
+            'Ele encaixa embaixo do Som.',
+          ),
+          2,
+        ),
+        respira(
+          rodar(
+            'Aperte Rodar, e o robô comemora!',
+            'O robô chega ao foguete, as palmas tocam, e ele pula.',
+          ),
+          4,
+        ),
+        ANIMA,
+        ...ENVIO_COM_PERGUNTA.map((parte) => respira(parte, 1.6)),
         ALEGRE,
         festa('Este caminho quem planejou foi você!', DEDE_12),
       ),
@@ -906,10 +964,22 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
         ),
         calma(1.2, ve('palma,', 'menu-de-sons', 'A palma ganha um contorno, e o som dela toca.')),
         calma(1.2, ve('sino,', 'menu-de-sons', 'O sino ganha um contorno, e o som dele toca.')),
+        calma(
+          1.2,
+          ve('bichinho.', 'menu-de-sons', 'O bichinho ganha um contorno, e o som dele toca.'),
+        ),
+        calma(
+          1,
+          ve(
+            'Eu vou deixar a palma.',
+            'menu-de-sons',
+            'A palma ganha um contorno, e a mão aponta para ela. O menu continua aberto.',
+          ),
+        ),
         ve(
-          'bichinho.',
+          'No seu jogo, você pode escolher o som que quiser!',
           'menu-de-sons',
-          'O bichinho ganha um contorno, e o som dele toca. A mão toca nele, e o bloco mostra o bichinho.',
+          'As três figuras do menu, palma, sino e bichinho, ganham um contorno juntas. Depois, a mão toca na palma, o menu fecha, e o bloco continua com a palma.',
         ),
         CURIOSA,
         pensa(
@@ -931,6 +1001,11 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
             'Ele aparece na mesa.',
           ),
           pega('Na gaveta rosa, toque no Som.', 'som', 'Som'),
+          ve(
+            'Pode ser a palma ou outro som.',
+            'campo-som',
+            'O bloco mostra a palma. A figura do Som ganha um contorno.',
+          ),
           rodar('Aperte Rodar.', 'O jogo começa, e nada acontece ainda.'),
           ve(
             'Depois, toque no cachorro.',
@@ -3165,8 +3240,9 @@ function abreEToca(batida: Batida, frases: string): Batida[] {
  */
 function comTempoDeVer(partes: readonly Parte[]): Parte[] {
   const frases = partes.map((p) => (typeof p === 'string' ? p : p.diz)).join(' ')
-  const soltas = partes.flatMap((p) => (typeof p === 'string' ? [p] : abreEToca(p, frases)))
-  const ultima = soltas.findLastIndex((p) => typeof p !== 'string')
+  const soltas = partes.flatMap<Parte>((p) => (typeof p === 'string' ? [p] : abreEToca(p, frases)))
+  let ultima = soltas.length - 1
+  while (ultima >= 0 && typeof soltas[ultima] === 'string') ultima--
   return soltas.map((p, i) => {
     if (typeof p === 'string' || !p.ver || i === ultima || p.poses.some(([, , s]) => s)) return p
     return {

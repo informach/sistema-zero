@@ -171,6 +171,12 @@ const ROBO = {
     'Olhe onde o robô parou. Para que lado falta andar? Confira a seta do último Andar.',
     { does: 'meet', who: 'pronta:robo', near: 'pronta:foguete' },
   ),
+  chegaDoSeuJeito: naBandeira(
+    'chega-na-casa-escolhida',
+    'O robô chegou ao foguete.',
+    'Conte as casas até o foguete e mude o número. Se o foguete está lá em cima, mude também a seta do último Andar.',
+    { does: 'meet', who: 'pronta:robo', near: 'pronta:foguete' },
+  ),
   som: naBandeira(
     'som-da-chegada',
     'A chegada faz um som.',
@@ -726,18 +732,19 @@ export const CURSOS: readonly CursoExplorador[] = [
         titulo: 'O caminho do seu jeito',
         livre: true,
         objetivo: 'Mudar o foguete de lugar, consertar o caminho e enviar.',
-        ponte: `Toque em Começo, o botão azul. Leve o foguete com o dedo para outra casa. Aperte Rodar. Se ele não chegar, mude uma seta ou um número e rode de novo. ${ENVIAR}`,
+        ponte:
+          'Toque em Começo, o botão azul. Leve o foguete com o dedo para a casa que você quiser. Aperte Rodar. Se ele não chegar, conte as casas, mude o número ou a seta e rode de novo. Quando ficar do seu jeito, toque em Enviar meu projeto. Se quiser, conte como foi. Depois, toque em Enviar.',
         depois: trilhaDoRobo(
           [
             andar('cima', 1),
-            andar('direita', 4),
-            andar('cima', 1),
+            andar('direita', 3),
+            andar('baixo', 1),
             'eu.som("palma");',
             'eu.pular();',
           ],
-          ['foguete', 4, 0],
+          ['foguete', 3, 2],
         ),
-        objetivos: [ROBO.chega, ROBO.som, ROBO.pulo],
+        objetivos: [ROBO.chegaDoSeuJeito, ROBO.som, ROBO.pulo],
       },
     ],
   },

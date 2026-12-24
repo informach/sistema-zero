@@ -1,0 +1,161 @@
+{
+ "v": 3,
+ "layout": "files",
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-24T18:37:02.993Z"
+ },
+ "title": "Sistema Zero Kids",
+ "namespace": "SistemaZeroKids",
+ "libraries": [],
+ "sections": {},
+ "groups": [
+  "Marca",
+  "Zappy",
+  "Familia",
+  "Exemplos"
+ ],
+ "assetGroups": {
+  "Marca": {
+   "name": "Marca",
+   "tile": "l",
+   "order": [
+    "horizontal-fundo-claro.svg",
+    "vertical-fundo-claro.svg",
+    "icone.svg",
+    "horizontal-fundo-escuro.svg"
+   ],
+   "files": {
+    "horizontal-fundo-claro.svg": {
+     "name": "horizontal-fundo-claro.svg",
+     "blob": "1d9d9ab91c7433181d8fcab0ad4fbc24",
+     "size": 12164,
+     "type": "image/svg+xml"
+    },
+    "vertical-fundo-claro.svg": {
+     "name": "vertical-fundo-claro.svg",
+     "blob": "c403804f5ab502f2d0da92b91892dcf8",
+     "size": 12679,
+     "type": "image/svg+xml"
+    },
+    "icone.svg": {
+     "name": "icone.svg",
+     "blob": "d72ee7b17c023e8ef4bf6769788842ce",
+     "size": 1153,
+     "type": "image/svg+xml"
+    },
+    "horizontal-fundo-escuro.svg": {
+     "name": "horizontal-fundo-escuro.svg",
+     "blob": "a0352bfb01e8f04fdbef3afe24d084a4",
+     "size": 12165,
+     "type": "image/svg+xml"
+    }
+   }
+  },
+  "Zappy": {
+   "name": "Zappy",
+   "tile": "l",
+   "order": [
+    "fala.webp",
+    "chama.webp",
+    "pensa.webp",
+    "comemora.webp",
+    "dorme.webp"
+   ],
+   "files": {
+    "fala.webp": {
+     "name": "fala.webp",
+     "blob": "346624d82ed5a466a52f22e6315eed72",
+     "size": 46280,
+     "type": "image/webp"
+    },
+    "chama.webp": {
+     "name": "chama.webp",
+     "blob": "650758ecaf6086adc485dc5d8bb0c44b",
+     "size": 209622,
+     "type": "image/webp"
+    },
+    "pensa.webp": {
+     "name": "pensa.webp",
+     "blob": "00d75f4976bc40fee10c9e751aa43b38",
+     "size": 182352,
+     "type": "image/webp"
+    },
+    "comemora.webp": {
+     "name": "comemora.webp",
+     "blob": "16262547ccc338b1959f40ff08481cf1",
+     "size": 125954,
+     "type": "image/webp"
+    },
+    "dorme.webp": {
+     "name": "dorme.webp",
+     "blob": "09c7e4acc7aa5f4c53dedf1a4e3b8b6b",
+     "size": 275844,
+     "type": "image/webp"
+    }
+   }
+  },
+  "Familia": {
+   "name": "Família",
+   "tile": "l",
+   "order": [
+    "helena.webp",
+    "julio.webp",
+    "dede.webp",
+    "debinha.webp"
+   ],
+   "files": {
+    "helena.webp": {
+     "name": "helena.webp",
+     "blob": "b16d115db178aae4e9120e6df171c548",
+     "size": 11882,
+     "type": "image/webp"
+    },
+    "julio.webp": {
+     "name": "julio.webp",
+     "blob": "485c3d7403f7fdb8577f3e90c27dfd3f",
+     "size": 9716,
+     "type": "image/webp"
+    },
+    "dede.webp": {
+     "name": "dede.webp",
+     "blob": "e654e01fa6d82168c35ede77422b7138",
+     "size": 11896,
+     "type": "image/webp"
+    },
+    "debinha.webp": {
+     "name": "debinha.webp",
+     "blob": "5c34cbaa5c006de9d7ecdae5a4f13fdb",
+     "size": 13118,
+     "type": "image/webp"
+    }
+   }
+  },
+  "Exemplos": {
+   "name": "Exemplos",
+   "tile": "m",
+   "order": [
+    "pega-estrela.webp"
+   ],
+   "files": {
+    "pega-estrela.webp": {
+     "name": "pega-estrela.webp",
+     "blob": "73147fa2e3fbea0ebf65ac42fac38212",
+     "size": 42794,
+     "type": "image/webp"
+    }
+   }
+  }
+ },
+ "blobs": {},
+ "docs": {
+  "readme": "project/README.md",
+  "sections": []
+ },
+ "lastChange": {
+  "by": "Claude",
+  "at": "2026-12-24T18:37:02.993Z",
+  "via": "Claude Code",
+  "note": "Padrão da plataforma nas sete faixas"
+ }
+}

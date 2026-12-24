@@ -87,14 +87,14 @@ const TOQUES: Record<number, (string | number[])[]> = {
     'campo-casas-casas-quatro-2',
     'item-casas-quatro-2-2',
     'botao-rodar',
-    'escolhida-mover',
-    PULAR,
-    'botao-rodar',
     'botao-comeco',
     'palco',
     'botao-rodar',
-    'campo-seta-setas-baixo-3',
-    'item-setas-baixo-3-2-cima',
+    'campo-casas-casas-quatro-2',
+    'item-casas-quatro-2-2',
+    'botao-rodar',
+    'escolhida-mover',
+    PULAR,
     'botao-rodar',
     'botao-enviar',
     'botao-confirmar',
@@ -126,7 +126,21 @@ describe('O robô explorador · da narração até o toque no player', () => {
     const contagem = (parte: number) =>
       pecas(parte).flatMap((p) => /robo-numero-(\d)$/.exec(p.arte)?.[1] ?? [])
     expect(contagem(3).join('')).toBe('12341234')
-    expect(contagem(5).join('')).toBe('123')
+    expect(contagem(5).join('')).toBe('123123')
+  })
+  test('na vez da criança, o foguete vai para a mesma casa, e a fala diz que ela pode escolher', () => {
+    const lista = pecas(5)
+    const fins = lista
+      .filter((p) => p.id.startsWith('ator-foguete') && p.mover?.length)
+      .map((p) => (p.mover as Passo[]).at(-1)!)
+      .map(({ x, y }) => [x, y])
+    expect(fins.length).toBe(2)
+    expect(fins[1]).toEqual(fins[0]!)
+    // As quatro fileiras de casas livres acendem nas duas vezes.
+    expect(lista.filter((p) => /robo-casas-livres-\d$/.test(p.arte)).length).toBe(8)
+    const falas = clipes[4]!.linhas.map((l) => falaLimpa(l.ancora)).join(' ')
+    expect(falas).toMatch(/você pode escolher a casa que quiser/)
+    expect(falas).toMatch(/a mesma casa que eu escolhi ou outra/)
   })
   test('o jogo pronto roda depois do toque na bandeira, e o dedo segue o robô', () => {
     const lista = pecas(1)

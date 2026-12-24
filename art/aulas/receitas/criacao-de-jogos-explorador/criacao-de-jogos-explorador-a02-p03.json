@@ -1764,7 +1764,8 @@
       "ator": "helena",
       "em": 0.3,
       "pose": "apresentar",
-      "segundos": 1.4
+      "segundos": 1.4,
+      "junto": true
     },
     {
       "ator": "helena",

@@ -1,7 +1,7 @@
 # Faísca (5–6 anos): tudo no mesmo padrão
 
 Proposta visual de 24/12/2026, aguardando avaliação. Nada mudou no app.
-Canvas: https://claude.ai/artifact/3F4CDBMWSVBqWLsPH3jEkz (206 telas, 12 páginas).
+Canvas: https://claude.ai/artifact/3F4CDBMWSVBqWLsPH3jEkz (246 telas, 12 páginas).
 
 ## O que ela propõe
 
@@ -23,3 +23,12 @@ Canvas: https://claude.ai/artifact/3F4CDBMWSVBqWLsPH3jEkz (206 telas, 12 página
 `gen/blobs.json` liga cada arte ao arquivo que subiu para o canvas. As artes que não estão em `assets/` vêm da
 proposta do Explorador (`../explorador-plataforma-2026-12-24/assets`). Os três `inventario-*.md` são a varredura
 das telas e dos botões de hoje que originou a proposta.
+
+## Segunda rodada (24/12/2026)
+
+- `gen/comum.mjs`: o que é igual em todas as faixas (entrada, aula, festas, menu). A entrada e a aula são as do app.
+- `gen/moldura.mjs`: a tela de jogo e as peças dos jogos. O menu lateral fica visível nos mapas, jogos e atividades.
+- `gen/ilhas.mjs`: os nove mapas das três bibliotecas, no mesmo padrão.
+- `cab()` em `gen/lib.mjs`: o alto de toda página (Voltar, nome ou plaquinha, Ouvir).
+- Montar em partes: `node gen/monta.mjs 0/3`, `1/3` e `2/3` ao mesmo tempo.
+- O padrão das sete faixas e o design system ficam em `docs/propostas/padrao-plataforma-2026-12-24`.

@@ -28,7 +28,7 @@ const PROMESSAS: Record<string, [passo: number, oQue: string, codigo: RegExp][]>
   'cade-o-passaro': [
     [4, 'Some, espera e aparece.', /"sumir"\);\s*eu\.esperar\(1\);\s*eu\.mostrar/],
   ],
-  'o-robo-explorador': [[4, 'O foguete mudou de casa.', /pronta:foguete", coluna: 4, linha: 0/]],
+  'o-robo-explorador': [[4, 'O foguete mudou de casa.', /pronta:foguete", coluna: 3, linha: 2/]],
   'meu-jogo-de-explorador': [[4, 'O jogo muda para a praia.', /inicio: "pronta:praia"/]],
 }
 
