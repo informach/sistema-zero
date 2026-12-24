@@ -30,6 +30,7 @@ import {
   testCapacity,
 } from '../helpers/room-service'
 import {
+  canonical,
   emptyState,
   generateScenario,
   invariantViolations,
@@ -189,7 +190,9 @@ async function execute(w: World, op: Op): Promise<Outcome> {
   }
 }
 
-const time = (w: World, value: Date | null) => (value === null ? null : value.getTime() - w.base)
+/** O banco devolve o instante como texto ou data, conforme o tipo; o mundo conta desde a base. */
+const time = (w: World, value: Date | string | null) =>
+  value === null ? null : new Date(value).getTime() - w.base
 
 /** O estado do mundo lido do banco, no formato do oráculo. */
 async function snapshot(rig: MultiplayerRig, w: World): Promise<ModelState> {
@@ -210,8 +213,8 @@ async function snapshot(rig: MultiplayerRig, w: World): Promise<ModelState> {
         status: RoomStatus
         generation: number
         process_id: string
-        lease_until: Date
-        recovery_deadline: Date | null
+        lease_until: Date | string
+        recovery_deadline: Date | string | null
         close_reason: string | null
       }[]
     >`select id, author_profile_id, host_profile_id, author_slot, status,
@@ -243,8 +246,8 @@ async function snapshot(rig: MultiplayerRig, w: World): Promise<ModelState> {
         slot: number
         seat_epoch: number
         reservation_id: string | null
-        reservation_until: Date | null
-        reconnect_until: Date | null
+        reservation_until: Date | string | null
+        reconnect_until: Date | string | null
       }[]
     >`select room_id, profile_id, status, slot, seat_epoch::integer as seat_epoch, reservation_id,
              reservation_until, reconnect_until
@@ -287,17 +290,6 @@ async function snapshot(rig: MultiplayerRig, w: World): Promise<ModelState> {
     state.hostLeases[people.get(row.host_profile_id)!] =
       w.roomKeys.get(row.room_id) ?? `?${row.room_id}`
   return state
-}
-
-/** Texto estável (chaves em ordem), para comparar estados montados em ordens diferentes. */
-function canonical(value: unknown): string {
-  if (Array.isArray(value)) return `[${value.map(canonical).join(',')}]`
-  if (value && typeof value === 'object')
-    return `{${Object.keys(value)
-      .sort()
-      .map((key) => `${JSON.stringify(key)}:${canonical((value as Record<string, unknown>)[key])}`)
-      .join(',')}}`
-  return JSON.stringify(value)
 }
 
 /** O modelo guarda autores sem sala como objeto vazio; o banco, como ausência. */

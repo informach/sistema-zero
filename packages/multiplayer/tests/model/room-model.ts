@@ -454,6 +454,17 @@ export function invariantViolations(state: ModelState): string[] {
   return problems
 }
 
+/** Texto estável (chaves em ordem), para comparar estados montados em ordens diferentes. */
+export function canonical(value: unknown): string {
+  if (Array.isArray(value)) return `[${value.map(canonical).join(',')}]`
+  if (value && typeof value === 'object')
+    return `{${Object.keys(value)
+      .sort()
+      .map((key) => `${JSON.stringify(key)}:${canonical((value as Record<string, unknown>)[key])}`)
+      .join(',')}}`
+  return JSON.stringify(value)
+}
+
 /** Mudanças que nunca podem acontecer entre dois estados (geração volta, fechada reabre…). */
 export function transitionViolations(before: ModelState, after: ModelState): string[] {
   const problems: string[] = []
@@ -467,7 +478,7 @@ export function transitionViolations(before: ModelState, after: ModelState): str
     if (now.generation > old.generation + 1) problems.push(`sala ${key}: a geração pulou`)
     if (now.generation !== old.generation && now.process === old.process)
       problems.push(`sala ${key}: geração nova no mesmo processo`)
-    if (old.status === 'closed' && JSON.stringify(now) !== JSON.stringify(old))
+    if (old.status === 'closed' && canonical(now) !== canonical(old))
       problems.push(`sala fechada ${key} mudou`)
     if (now.author !== old.author || now.slot !== old.slot)
       problems.push(`sala ${key}: vínculo do autor mudou`)
