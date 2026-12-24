@@ -26,6 +26,7 @@ import { readPythonNativeFrameData } from './multiplayer/frameBootstrap'
 import {
   preparePgzeroFrameSession,
   preparePygameFrameSession,
+  prepareRaylibFrameSession,
   prepareTurtleFrameSession,
 } from './multiplayer/turtleFrameSession'
 import { closePythonBootstrapPorts } from './multiplayer/workerBootstrap'
@@ -614,15 +615,39 @@ async function initialize(event: MessageEvent<unknown>) {
       )
         .then((module: typeof import('./raylib/renderer')) => {
           if (closed) return
-          renderer = module.createRaylibRenderer(document.body, {
+          const raylib = module.createRaylibRenderer(document.body, {
             focus,
             pintaRegional,
+            // A camada da partida só na execução protegida: a execução solo continua com o
+            // canvas do jogo e nada mais.
+            ...(multiplayerData ? { presentation: true as const } : {}),
             onAudio: pgzeroAudio,
             takeEndedVoices: (limit) => audio.takeEnded(limit),
             onTitle: (title) => {
               if (document.title !== title) document.title = title
             },
           })
+          renderer = raylib
+          if (multiplayerData) {
+            // A execução protegida: o quadro é o dono da camada e da partida; nada vai ao
+            // anfitrião além da porta da sala.
+            if (!roomPort || multiplayerData.engineId !== canvas)
+              throw new Error('Não foi possível abrir os controles desta partida.')
+            multiplayer = prepareRaylibFrameSession({
+              engineId: canvas,
+              initialization: multiplayerData.initialization,
+              presentation: multiplayerData.presentation,
+              identity,
+              outerPort: roomPort,
+              renderer: raylib,
+              signal: roomScope.signal,
+              onError: rendererFailed,
+              onExecutionEnded() {
+                supervisor?.endMultiplayer()
+              },
+            })
+            resolveNative(multiplayer)
+          }
           ready()
         })
         .catch(rendererFailed)

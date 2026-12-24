@@ -52,8 +52,24 @@ export const MULTIPLAYER_PREVIEW_LOADING: Readonly<
  * início preparado e a entrega da porta pelo motor, com o registrador da partida ainda aberto e os
  * intrínsecos do motor ainda não presos; por isso a partida desses motores recusa a página assim.
  */
-export function pageRunsCodeWhileParsing(html: string): boolean {
-  return /<script\b|\son[a-z]+\s*=/i.test(html)
+export function pageRunsCodeWhileParsing(
+  index: unknown,
+  extras: readonly { language?: string; content?: unknown }[] = [],
+): boolean {
+  const executable = /<script\b|\son[a-z]+\s*=/i
+  // O gerador e o projeto em branco terminam o corpo com esta referência. splitHtml
+  // (preview/bootstrap) a retira antes de inserir o programa uma única vez, depois
+  // do motor. A exceção não vale no head, em páginas extras ou com outros atributos.
+  if (typeof index === 'string') {
+    const marker = /<script src="script\.js"><\/script>\s*<\/body>\s*<\/html>\s*$/.exec(index)
+    const before = marker ? index.slice(0, marker.index) : index
+    if (executable.test(before)) return true
+    if (marker && (!before.includes('<body>') || /<\/body>|<\/html>/i.test(before))) return true
+  }
+  return extras.some(
+    (file) =>
+      file.language === 'html' && typeof file.content === 'string' && executable.test(file.content),
+  )
 }
 
 export function isMultiplayerPreviewEngine(id: unknown): id is MultiplayerPreviewEngineId {

@@ -15,6 +15,8 @@ import {
   PYGAME_WORKER_ENGINE,
   type PythonNativeWorkerOwner,
   preparePythonNativeWorkerOwner,
+  RAYLIB2D_WORKER_ENGINE,
+  RAYLIB3D_WORKER_ENGINE,
   TURTLE_WORKER_ENGINE,
 } from './multiplayer/turtleWorkerOwner'
 import { closePythonBootstrapPorts, readPythonWorkerBootstrap } from './multiplayer/workerBootstrap'
@@ -389,7 +391,11 @@ export async function startPythonWorker(options: { canvas?: PythonCanvasExtensio
               ? PGZERO_WORKER_ENGINE
               : nativeCanvas === 'python-pygame'
                 ? PYGAME_WORKER_ENGINE
-                : TURTLE_WORKER_ENGINE
+                : nativeCanvas === 'python-raylib-2d'
+                  ? RAYLIB2D_WORKER_ENGINE
+                  : nativeCanvas === 'python-raylib-3d'
+                    ? RAYLIB3D_WORKER_ENGINE
+                    : TURTLE_WORKER_ENGINE
           const bootstrap = readPythonWorkerBootstrap(
             'multiplayer' in message ? message.multiplayer : undefined,
             event.ports,

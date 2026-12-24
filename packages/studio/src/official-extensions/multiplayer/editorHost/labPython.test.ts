@@ -4,8 +4,11 @@ import { familyRules } from '../../../../tests/multiplayer/fixtures'
 import {
   readPgzeroFramePresentation,
   readPygameFramePresentation,
+  readRaylib2dFramePresentation,
+  readRaylib3dFramePresentation,
 } from '../../../runtime/python/multiplayer/pgzeroFramePresentation'
 import { readTurtleFramePresentation } from '../../../runtime/python/multiplayer/turtleFramePresentation'
+import { game3dRules } from '../adapters/__fixtures__/game3d/rules'
 import { pgzeroRules } from '../adapters/__fixtures__/pgzero/rules'
 import { PYTHON_PGZERO_PRESENTATION } from '../adapters/pythonPgzeroPresentation'
 import {
@@ -17,6 +20,15 @@ import {
   createPythonPygameRuntimeBridge,
   pythonPygameShapes,
 } from '../adapters/pythonPygameRuntimeBridge'
+import {
+  PYTHON_RAYLIB2D_PRESENTATION,
+  PYTHON_RAYLIB3D_PRESENTATION,
+} from '../adapters/pythonRaylibPresentation'
+import {
+  createPythonRaylib2dRuntimeBridge,
+  createPythonRaylib3dRuntimeBridge,
+  pythonRaylibShapes,
+} from '../adapters/pythonRaylibRuntimeBridge'
 import { simulatorControls } from '../simulator/rulesControls'
 import { LabProblem } from './labInputs'
 import {
@@ -24,6 +36,7 @@ import {
   labPygamePresentation,
   labPythonDescriptor,
   labPythonPresentation,
+  labRaylibPresentation,
   labTurtlePresentation,
   PYTHON_MULTIPLAYER_ENGINE_FEATURES,
   pythonReleaseOpensMultiplayer,
@@ -382,5 +395,111 @@ describe('laboratório do Multiplayer: pygame-ce', () => {
     })
     expect(bridge.engineId).toBe('python-pygame')
     bridge.dispose()
+  })
+})
+
+describe('laboratório do Multiplayer: Raylib 2D e 3D', () => {
+  function checked(raw: unknown) {
+    const result = validateRules(raw)
+    if (!result.ok) throw new Error('Regras da fixture inválidas.')
+    return result.value
+  }
+
+  test('cada extensão abre só pela própria marca, nunca pela do outro motor', async () => {
+    const { createStudioRuntimeCatalog, createStudioRuntimeRelease } = await import(
+      '@sistemazero/core/studio/runtime-catalog'
+    )
+    const { MULTIPLAYER_AUTHORING_VERSION } = await import(
+      '@sistemazero/core/multiplayer/compiler-contract'
+    )
+    async function opens(features: string[]) {
+      const release = await createStudioRuntimeRelease({
+        manifestVersion: 1,
+        profileId: 'python-lab',
+        releaseId: 'r1',
+        programmingLanguage: 'python',
+        kinds: ['classic'],
+        modes: ['blocks', 'bridge'],
+        capabilities: ['edit', 'execute'],
+        extensions: [
+          { id: 'python-raylib-2d', versions: ['1.0.0'] },
+          { id: 'python-raylib-3d', versions: ['1.0.0'] },
+          { id: 'multiplayer', versions: [MULTIPLAYER_AUTHORING_VERSION] },
+        ],
+        sourceTargets: ['browser'],
+        requiredBrowserFeatures: [],
+        artifacts: [{ path: 'frame.html', sha256: 'a'.repeat(64) }],
+        python: { version: '3.14.2', packages: [], providedModules: [], features },
+      } as never)
+      const catalog = await createStudioRuntimeCatalog({
+        releases: [release],
+        profiles: [
+          {
+            id: 'python-lab',
+            languages: ['python'],
+            kinds: ['classic'],
+            modes: ['blocks', 'bridge'],
+            levels: [],
+            releases: [{ id: 'r1', manifestSha256: release.manifestSha256 }],
+          },
+        ],
+      })
+      const runtime = {
+        profileId: 'python-lab',
+        releaseId: 'r1',
+        manifestSha256: release.manifestSha256,
+      }
+      return [
+        pythonReleaseOpensMultiplayer(catalog, runtime, 'python-raylib-2d'),
+        pythonReleaseOpensMultiplayer(catalog, runtime, 'python-raylib-3d'),
+      ]
+    }
+    const base = ['python-multiplayer-turtle-v1', 'python-multiplayer-pygame-v1']
+    expect(await opens(base)).toEqual([false, false])
+    expect(await opens([...base, 'python-multiplayer-raylib2d-v1'])).toEqual([true, false])
+    expect(await opens([...base, 'python-multiplayer-raylib3d-v1'])).toEqual([false, true])
+    expect(PYTHON_MULTIPLAYER_ENGINE_FEATURES['python-raylib-2d']).toBe(
+      'python-multiplayer-raylib2d-v1',
+    )
+    expect(PYTHON_MULTIPLAYER_ENGINE_FEATURES['python-raylib-3d']).toBe(
+      'python-multiplayer-raylib3d-v1',
+    )
+  })
+
+  test('a apresentação sai das regras, sem imagem, e a ponte de cada extensão aceita', () => {
+    for (const [engineId, compiled, read, create, descriptor] of [
+      [
+        'python-raylib-2d',
+        checked(pgzeroRules('cooperative')),
+        readRaylib2dFramePresentation,
+        createPythonRaylib2dRuntimeBridge,
+        PYTHON_RAYLIB2D_PRESENTATION,
+      ],
+      [
+        'python-raylib-3d',
+        checked(game3dRules('cooperative')),
+        readRaylib3dFramePresentation,
+        createPythonRaylib3dRuntimeBridge,
+        PYTHON_RAYLIB3D_PRESENTATION,
+      ],
+    ] as const) {
+      const raw = labRaylibPresentation(compiled)
+      expect(labPythonPresentation(engineId, compiled)).toBe(raw)
+      const presentation = read(raw, compiled)
+      for (const item of presentation.appearance) expect(item.image).toBeUndefined()
+      const bridge = create({
+        target: { apply: () => {}, subscribeInput: () => () => {} },
+        definitions: compiled.entities.map((entity) => entity.id),
+        appearance: presentation.appearance,
+        shapes: pythonRaylibShapes(compiled),
+        palette: presentation.palette,
+        descriptor,
+        controls: simulatorControls(compiled),
+        buttons: presentation.controls.keys,
+      })
+      expect(bridge.engineId).toBe(engineId)
+      bridge.dispose()
+      expect(labPythonDescriptor(engineId, '1.0.0', 'c'.repeat(64))).toMatchObject({ engineId })
+    }
   })
 })

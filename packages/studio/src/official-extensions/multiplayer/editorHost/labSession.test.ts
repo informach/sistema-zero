@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import { type RulesArtifact, validateRules } from '@sistemazero/core/multiplayer'
 import { familyProject, familyRules } from '../../../../tests/multiplayer/fixtures'
+import { createBlankProjectSnapshot } from '../../../core/blankProject'
 import type { PreviewDocumentFactory } from '../../../state/previewDocumentFactory'
 import type { LocalMultiplayerExecution } from '../bridge/localExecution'
 import type { LocalRoomClient } from '../simulator/roomClient'
@@ -567,6 +568,16 @@ describe('laboratório do Multiplayer: Mundo 3D, achados da revisão', () => {
     )
     return { h: inner, builds: () => built }
   }
+
+  test('a referência padrão a script.js não impede a foto no laboratório', async () => {
+    const { h } = photoHarness(() => {})
+    const edited = structuredClone(h.project)
+    edited.files['index.html'] = createBlankProjectSnapshot('id', 'Mundo').files['index.html']
+    h.edit(edited)
+    await h.session.start()
+    expect(h.session.state.phase).toBe('playing')
+    await h.session.stop()
+  })
 
   test('código na página: a frase é a da página, não a das regras', async () => {
     const h = harness({ captureFrame: photoFrameFor({ ok: true, map: PHOTO }) }, 'world-3d')

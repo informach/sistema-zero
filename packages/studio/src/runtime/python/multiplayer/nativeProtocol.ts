@@ -1,13 +1,15 @@
 /**
- * Local, transient Frame/Worker commands of the protected Python engines (Turtle, Pygame Zero
- * and pygame-ce). Never a room-admission or project format. Each engine has its own message
- * types and its own reader of the native model, so a command of one engine is never another's.
+ * Local, transient Frame/Worker commands of the protected Python engines (Turtle, Pygame Zero,
+ * pygame-ce, Raylib 2D and Raylib 3D). Never a room-admission or project format. Each engine has
+ * its own message types and its own reader of the native model, so a command of one engine is
+ * never another's (a Raylib 2D command is not a Raylib 3D one, even with the same model reader).
  */
 import { MULTIPLAYER_LIMITS_V1 } from '@sistemazero/core/multiplayer'
 import type { StudioExecutionIdentity } from '../../types'
 import { readPythonExecutionIdentity, samePythonExecutionIdentity } from '../frameProtocol'
 import { PGZERO_NATIVE_MODEL_LIMITS, readPgzeroNativeAppearance } from '../pgzero/nativeAppearance'
 import { PYGAME_NATIVE_MODEL_LIMITS, readPygameNativeAppearance } from '../pygame/nativeAppearance'
+import { RAYLIB_NATIVE_MODEL_LIMITS, readRaylibNativeAppearance } from '../raylib/nativeAppearance'
 import { readTurtleNativeAppearance, TURTLE_NATIVE_MODEL_LIMITS } from '../turtle/nativeAppearance'
 
 export const TURTLE_NATIVE_PROTOCOL = 1
@@ -17,7 +19,7 @@ export const TURTLE_NATIVE_WIRE_CHARS = TURTLE_NATIVE_MODEL_LIMITS.chars * 2 + 4
 
 /** One protected engine: its message names, its native model reader and its wire bound. */
 export interface PythonNativeProtocol {
-  readonly engine: 'turtle' | 'pgzero' | 'pygame'
+  readonly engine: 'turtle' | 'pgzero' | 'pygame' | 'raylib2d' | 'raylib3d'
   readonly request: string
   readonly result: string
   readonly wireChars: number
@@ -44,6 +46,20 @@ export const PYGAME_NATIVE: PythonNativeProtocol = Object.freeze({
   result: 'pygame-native-result',
   wireChars: PYGAME_NATIVE_MODEL_LIMITS.chars * 2 + 4096,
   readSource: readPygameNativeAppearance,
+})
+export const RAYLIB2D_NATIVE: PythonNativeProtocol = Object.freeze({
+  engine: 'raylib2d',
+  request: 'raylib2d-native-request',
+  result: 'raylib2d-native-result',
+  wireChars: RAYLIB_NATIVE_MODEL_LIMITS.chars * 2 + 4096,
+  readSource: readRaylibNativeAppearance,
+})
+export const RAYLIB3D_NATIVE: PythonNativeProtocol = Object.freeze({
+  engine: 'raylib3d',
+  request: 'raylib3d-native-request',
+  result: 'raylib3d-native-result',
+  wireChars: RAYLIB_NATIVE_MODEL_LIMITS.chars * 2 + 4096,
+  readSource: readRaylibNativeAppearance,
 })
 const parse = JSON.parse
 const stringify = JSON.stringify
@@ -76,7 +92,12 @@ export type TurtleNativeCommand =
     }
   | { readonly op: 'use-controls' | 'follow-player' | 'release'; readonly token: string }
 export interface TurtleNativeRequest {
-  readonly type: 'turtle-native-request' | 'pgzero-native-request' | 'pygame-native-request'
+  readonly type:
+    | 'turtle-native-request'
+    | 'pgzero-native-request'
+    | 'pygame-native-request'
+    | 'raylib2d-native-request'
+    | 'raylib3d-native-request'
   readonly version: 1
   readonly identity: StudioExecutionIdentity
   readonly sequence: number
@@ -86,7 +107,12 @@ export type TurtleNativeResult =
   | { readonly ok: true; readonly token: string | null }
   | { readonly ok: false; readonly reason: 'invalid' | 'unavailable' }
 export interface TurtleNativeReply {
-  readonly type: 'turtle-native-result' | 'pgzero-native-result' | 'pygame-native-result'
+  readonly type:
+    | 'turtle-native-result'
+    | 'pgzero-native-result'
+    | 'pygame-native-result'
+    | 'raylib2d-native-result'
+    | 'raylib3d-native-result'
   readonly version: 1
   readonly identity: StudioExecutionIdentity
   readonly sequence: number

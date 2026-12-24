@@ -683,6 +683,30 @@ com120s e o job com20min. O fluxo padrão local continua build+preview no mesmo 
   `multiplayer/__tests__/pygame_*_test.py` (job `studio-python-extensions`). Registro:
   `docs/qa/multiplayer/MP-41-PYGAME-CE-20261223.md`.
 
+## Raylib 2D e 3D na partida: o struct da criança (MP-42 e MP-43, 23/12/2026)
+
+- A corrente do pygame-ce com os motores `python-raylib-2d` e `python-raylib-3d`: a mesma ponte de
+  canvas (`pythonRaylibRuntimeBridge.ts` é fino), `RAYLIB2D_NATIVE`/`RAYLIB3D_NATIVE` (uma mensagem
+  de uma extensão nunca vale na outra), `createRaylibFrameOwner`, `prepareRaylibFrameSession`,
+  `RAYLIB2D_WORKER_ENGINE`/`RAYLIB3D_WORKER_ENGINE` e `install_raylib` com o controlador real
+  (`multiplayer/raylib_native.py` + o controlador comum `pgzero_controller.py`).
+- O personagem é o struct do pyray em que a criança guarda o lugar dele: `Vector2` ou `Rectangle`
+  no 2D (pixels do centro da janela, y para baixo; o `Rectangle` mantém o tamanho), `Vector3` no 3D
+  (unidades do mundo, y para cima, como o kernel). A trava troca `__setattr__`/`_assign` das classes
+  do `_szraylib._structs` só na partida; o ponto seguro é o `end_drawing()`. Os structs não têm
+  `__weakref__`: o controlador guarda a referência forte (`engine.reference`, até o limite).
+- A camada (`pgzero/hostPresentation.ts`, `adoptRaylib`) é um canvas 2D por cima do WebGL do
+  Raylib (`raylib/renderer.ts`, `presentation: true` só na execução protegida). No 2D desenha na
+  Camera2D do último quadro pintado; no 3D projeta cada ator com a câmera do jogo (o ator leva `z`
+  e o tamanho em unidades). A vista "seguir" (C ou `follow_player`) é a câmera do JOGO, nunca um
+  zoom só da camada: no 2D a Camera2D do `begin_mode_2d` centraliza o próprio personagem (sem
+  `begin_mode_2d`, nada se move), no 3D a câmera 3D mira nele (`Raylib3DHost.follow`). O toque 2D
+  chega à ponte no mundo do jogo (a Camera2D desfeita). O cenário sólido parado do 3D (`scenery`)
+  fica só com o jogo.
+- Marcas `python-multiplayer-raylib2d-v1` e `python-multiplayer-raylib3d-v1` (`engineFeatures.ts`,
+  promoção com `multiplayerRaylib2d`/`multiplayerRaylib3d`). Provas CPython:
+  `multiplayer/__tests__/raylib_*_test.py`. Registros: `docs/qa/multiplayer/MP-42-*.md` e `MP-43-*.md`.
+
 ## Oferta de extensões JavaScript (L0, 08/12/2026)
 
 - `extensionPresentation` em `StudioProps`, `LearningConfig` e `ProjectListProps` só organiza

@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import { COMMITTED_KERNEL_HASH } from '@sistemazero/multiplayer-sim/committed-kernel'
 import { familyProject } from '../../../../tests/multiplayer/fixtures'
+import { generateHTML } from '../../../generators/html'
 import {
   pythonDocument,
   pythonParser,
@@ -9,6 +10,7 @@ import { prepareEditableStudioProject } from '../../../state/editableProjectVali
 import { flatWorld3dMap } from '../__tests__/world3dMap'
 import { pgzeroProjectSource } from '../adapters/__fixtures__/pgzero/rules'
 import { pygameProjectSource } from '../adapters/__fixtures__/pygame/rules'
+import { raylib2dProjectSource, raylib3dProjectSource } from '../adapters/__fixtures__/raylib/rules'
 import { turtleProjectSource } from '../adapters/__fixtures__/turtle/rules'
 import { compileForLab } from '../editorHost/labCompile'
 import { LAB_WORLD_CAPTURE_MESSAGE } from '../world3dCapture'
@@ -129,9 +131,13 @@ describe('regras do projeto salvo, compiladas no servidor (sala online, Etapa 6.
   })
 
   test('o documento da foto do servidor é o da prévia, com o script confiável antes do código da criança', async () => {
-    const project = await prepareEditableStudioProject(familyProject('cooperative', 'world-3d'))
+    const source = familyProject('cooperative', 'world-3d')
+    source.files['index.html'] = generateHTML({ title: 'Meu mundo', body: [] })
+    expect(source.files['index.html']).toContain('<script src="script.js"></script>')
+    const project = await prepareEditableStudioProject(source)
     const nonce = '0123456789abcdef0123456789abcdef'
     const built = await buildWorld3dCaptureDocument(project, nonce)
+    expect(built.document).not.toContain('<script src="script.js"></script>')
     expect(built.projectHash).toBe(world3dCaptureProjectHash(project))
     const trusted = built.document.indexOf(JSON.stringify(nonce))
     // O script.js da criança vai no fim, como na prévia (um script com endereço `data:`).
@@ -232,13 +238,47 @@ describe('regras do projeto salvo, compiladas no servidor (sala online, Etapa 6.
         pythonParser,
       }),
     ).toMatchObject({ ok: false, reason: 'rules' })
-    const raylib = pythonDocument(turtleProjectSource('cooperative'), 'python-raylib-2d', 'bridge')
+    // Python sem extensão de tela não tem personagem: recusado antes de compilar.
+    const withTurtle = pythonDocument(turtleProjectSource('cooperative'), 'python-turtle', 'bridge')
+    const plain = {
+      ...withTurtle,
+      installedExtensions: withTurtle.installedExtensions.filter(
+        (item) => item.id === 'multiplayer',
+      ),
+    }
     expect(
-      await compileSavedMultiplayerProject(raylib, COMMITTED_KERNEL_HASH, signal(), {
+      await compileSavedMultiplayerProject(plain, COMMITTED_KERNEL_HASH, signal(), {
         pythonParser,
       }),
     ).toMatchObject({ ok: false, reason: 'python' })
   })
+
+  test('o Raylib 2D e o 3D salvos compilam no servidor com o mesmo resultado do laboratório', async () => {
+    for (const [engineId, source, dimension] of [
+      ['python-raylib-2d', raylib2dProjectSource('cooperative'), '2d'],
+      ['python-raylib-3d', raylib3dProjectSource('cooperative'), '3d'],
+    ] as const) {
+      const raw = pythonDocument(source, engineId, 'bridge')
+      const result = await compileSavedMultiplayerProject(raw, COMMITTED_KERNEL_HASH, signal(), {
+        pythonParser,
+      })
+      if (!result.ok) throw new Error(`recusado: ${result.reason} ${result.detail ?? ''}`)
+      const lab = await compileForLab(
+        await prepareEditableStudioProject(raw),
+        COMMITTED_KERNEL_HASH,
+        signal(),
+        undefined,
+        pythonParser,
+      )
+      expect(result.manifest.rulesHash).toBe(lab.rulesHash)
+      expect(result.manifest.engine).toMatchObject({ engineId, language: 'python' })
+      expect(result.rules.dimension).toBe(dimension)
+      expect(
+        await compileSavedMultiplayerProject(raw, COMMITTED_KERNEL_HASH, signal()),
+      ).toMatchObject({ ok: false, reason: 'python' })
+    }
+    // Quatro compilações (servidor e laboratório, nas duas extensões).
+  }, 60_000)
 
   test('o pygame-ce salvo compila no servidor com o analisador confiável e o mesmo resultado do laboratório', async () => {
     const raw = pythonDocument(pygameProjectSource('cooperative'), 'python-pygame', 'bridge')

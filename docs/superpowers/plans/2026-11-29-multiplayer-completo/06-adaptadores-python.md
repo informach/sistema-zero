@@ -87,6 +87,12 @@ test('quit e reinício não deixam envio antigo nem personagem duplicado', async
 
 ## MP-42 · Raylib 2D
 
+**Estado (23/12/2026):** laboratório, simulador de quatro telas, sala online, execução protegida do
+`Vector2`/`Rectangle` da criança, release por motor e a camada da partida por cima do WebGL do
+Raylib na branch `feat/multiplayer-raylib-20261223`, com a marca do Core
+`python-multiplayer-raylib2d-v1` aprovada; abre na partida com a próxima release Python. Registro:
+[MP-42-RAYLIB-2D-20261223](../../../qa/multiplayer/MP-42-RAYLIB-2D-20261223.md).
+
 **Arquivos:** criar `multiplayer/adapters/pythonRaylib2d.ts`, `pythonRaylib2d.test.ts`; modificar `runtime/python/raylib/_szraylib/`, `protocol.ts`, `moduleSources.ts`, `contract.ts`, diferenciando operações 2D e 3D pelo descritor.
 
 **Interface:** `createPythonRaylib2dAdapter(bridge:PythonRaylib2dBridge):Adapter`; posição/collider pertencem à entidade do kernel, draw calls locais consomem transformação e assets aprovados.
@@ -105,6 +111,12 @@ test('resolução e câmera locais não alteram colisão compartilhada', async (
 - [ ] Rodar três modos, resize, fullscreen e reconnect; `check:raylib-games` e checks de fontes. Validar que projeto Raylib 2D não ganha acesso a objetos 3D por confusão de handle. Registrar MP-42 e comitar.
 
 ## MP-43 · Raylib 3D
+
+**Estado (23/12/2026):** a mesma corrente da MP-42 com o `Vector3` da criança, a camada projetada
+pela câmera 3D do jogo e a vista "seguir" na câmera do jogo, na branch
+`feat/multiplayer-raylib-20261223`, com a marca do Core `python-multiplayer-raylib3d-v1` aprovada;
+abre na partida com a próxima release Python. Execução nativa na MP-49. Registro:
+[MP-43-RAYLIB-3D-20261223](../../../qa/multiplayer/MP-43-RAYLIB-3D-20261223.md).
 
 **Arquivos:** criar `multiplayer/adapters/pythonRaylib3d.ts`, `pythonRaylib3d.test.ts`; modificar bridge e módulos fornecidos de Raylib em `runtime/python/raylib/`, mantendo operações específicas 3D em unidades canônicas.
 

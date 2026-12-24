@@ -65,15 +65,23 @@ export class LabProblem extends Error {
  */
 export type LabJavaScriptEngineId = MultiplayerPreviewEngineId
 /**
- * Os motores Python do laboratório (Etapa 4): o Turtle, o Pygame Zero e o pygame-ce (MP-41), que
- * abrem cada tela num quadro protegido da distribuição Python. A Raylib continua recusada. Abrir de fato depende da
- * release do projeto trazer a execução protegida do motor (`pythonReleaseOpensMultiplayer`).
+ * Os motores Python do laboratório (Etapa 4): o Turtle, o Pygame Zero, o pygame-ce (MP-41), o
+ * Raylib 2D (MP-42) e o Raylib 3D (MP-43), que abrem cada tela num quadro protegido da
+ * distribuição Python. Abrir de fato depende da release do projeto trazer a execução protegida do
+ * motor (`pythonReleaseOpensMultiplayer`).
  */
-export type LabPythonEngineId = 'python-turtle' | 'python-pgzero' | 'python-pygame'
+export type LabPythonEngineId =
+  | 'python-turtle'
+  | 'python-pgzero'
+  | 'python-pygame'
+  | 'python-raylib-2d'
+  | 'python-raylib-3d'
 const LAB_PYTHON_ENGINES: readonly string[] = Object.freeze([
   'python-turtle',
   'python-pgzero',
   'python-pygame',
+  'python-raylib-2d',
+  'python-raylib-3d',
 ])
 /** Os motores do laboratório: os JavaScript da tabela e os Python acima. */
 export type LabEngineId = LabJavaScriptEngineId | LabPythonEngineId
@@ -101,8 +109,7 @@ export type LabSupport =
 
 /**
  * Decide pelo projeto aberto, sem compilar: clássico, com um motor JavaScript da tabela ou, no
- * Python, com o Turtle, o Pygame Zero ou o pygame-ce. A Raylib ainda não tem a porta nativa e
- * fica recusada.
+ * Python, com o Turtle, o Pygame Zero, o pygame-ce ou o Raylib (2D e 3D).
  */
 export function labSupport(project: {
   readonly kind?: string

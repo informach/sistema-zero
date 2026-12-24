@@ -2,6 +2,7 @@ import { expect, test } from 'bun:test'
 import vm from 'node:vm'
 import { familyProject } from '../../../tests/multiplayer/fixtures'
 import { WORLD_FAMILY_SOURCE } from '../../../tests/multiplayer/world3dProject'
+import { createBlankProjectSnapshot } from '../../core/blankProject'
 import type { ProjectAsset } from '../../core/projectAssets'
 import { photographHeadless } from '../../official-extensions/multiplayer/adapters/__fixtures__/world3d/headless'
 import {
@@ -9,6 +10,7 @@ import {
   type LocalMultiplayerExecution,
 } from '../../official-extensions/multiplayer/bridge/localExecution'
 import { compileMultiplayerProject } from '../../official-extensions/multiplayer/compiler'
+import { pageRunsCodeWhileParsing } from '../../official-extensions/multiplayer/preview/enginePreludes'
 import { qualifiedKernel } from '../../official-extensions/multiplayer/simulator/__tests__/kernel'
 import { roomConfig } from '../../official-extensions/multiplayer/simulator/__tests__/scenarios'
 import {
@@ -296,6 +298,22 @@ test('the Advanced 3D Game document installs the bootstrap first and loads the n
   expect(modules[0]?.includes('_multiplayerEntityCreated')).toBe(true)
 }, 20000)
 
+test('só a referência padrão no final do corpo é retirada antes da partida', () => {
+  const page = createBlankProjectSnapshot('id', 'Mundo').files['index.html']
+  const tag = '<script src="script.js"></script>'
+  expect(pageRunsCodeWhileParsing(page)).toBe(false)
+  expect(pageRunsCodeWhileParsing(page, [{ language: 'html', content: page }])).toBe(true)
+  for (const changed of [
+    page.replace(tag, '').replace('</head>', `${tag}</head>`),
+    page.replace(tag, tag + tag),
+    page.replace('src=', 'async src='),
+    page.replace('script.js', 'outro.js'),
+    page.replace(tag, `<img onerror="void 0">${tag}`),
+    page.replace(tag, `<script>1</script>${tag}`),
+  ])
+    expect(pageRunsCodeWhileParsing(changed)).toBe(true)
+})
+
 test('a module engine refuses a page that runs code before the engine delivers its port', async () => {
   for (const [engine, page] of [
     ['game-3d', '<script>window.__SZ_MULTIPLAYER_ENGINE_BOOTSTRAP</script>'],
@@ -313,7 +331,10 @@ test('a module engine refuses a page that runs code before the engine delivers i
 }, 20000)
 
 test('the 3D World document carries the published map and loads the native-port engine module', async () => {
-  const { result, captured, prepared } = await buildFor('world-3d')
+  const { result, captured, prepared } = await buildFor(
+    'world-3d',
+    createBlankProjectSnapshot('id', 'Mundo').files['index.html'],
+  )
   expect(prepared).toBe(1)
   if (!('document' in result)) throw new Error('The saved document was not built')
   expect(result.execution).toBe(captured.execution)

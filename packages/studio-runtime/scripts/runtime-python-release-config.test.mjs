@@ -52,6 +52,8 @@ function fixture(release = objectives) {
               ...(release.multiplayer ? ['python-multiplayer-turtle-v1'] : []),
               ...(release.multiplayerPgzero ? ['python-multiplayer-pgzero-v1'] : []),
               ...(release.multiplayerPygame ? ['python-multiplayer-pygame-v1'] : []),
+              ...(release.multiplayerRaylib2d ? ['python-multiplayer-raylib2d-v1'] : []),
+              ...(release.multiplayerRaylib3d ? ['python-multiplayer-raylib3d-v1'] : []),
             ],
           },
         },
@@ -198,4 +200,28 @@ test('pygame-ce opens in the match exactly when the reviewed entry asks, per eng
     prove(fixture(objectives), 'production', false, { ...objectives, multiplayerPygame: true }),
   )
   assert.throws(() => prove(fixture(pgzeroRelease), 'production', false, pygameRelease))
+})
+
+test('Raylib 2D and Raylib 3D open in the match exactly when the reviewed entry asks, per extension', () => {
+  const raylibRelease = {
+    releaseId: '2026-12-23-multiplayer-raylib-1',
+    multiplayer: true,
+    multiplayerRaylib2d: true,
+    multiplayerRaylib3d: true,
+  }
+  assert.deepEqual(Object.keys(prove(fixture(raylibRelease), 'production', false, raylibRelease)), [
+    'STUDIO_PYTHON_DISTRIBUTIONS_SHA256',
+  ])
+  // Bytes with the Raylib execution under an entry that did not ask for it.
+  assert.throws(() => prove(fixture(raylibRelease), 'production', false, multiplayerRelease))
+  // An entry that asks for it over bytes without it.
+  assert.throws(() => prove(fixture(multiplayerRelease), 'production', false, raylibRelease))
+  // One extension's mark is never the other's.
+  const only2d = { ...raylibRelease, multiplayerRaylib3d: undefined }
+  assert.throws(() => prove(fixture(only2d), 'production', false, raylibRelease))
+  assert.throws(() => prove(fixture(raylibRelease), 'production', false, only2d))
+  // Raylib never opens without the Multiplayer itself.
+  assert.throws(() =>
+    prove(fixture(objectives), 'production', false, { ...objectives, multiplayerRaylib2d: true }),
+  )
 })

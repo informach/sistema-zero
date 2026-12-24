@@ -3,7 +3,12 @@ import { MULTIPLAYER_AUTHORING_VERSION } from '@sistemazero/core/multiplayer'
 import type { StudioExecutionIdentity } from '../../types'
 import { pythonCanvasExtension } from '../canvasExtension'
 import type { PythonExecutionSnapshot } from '../protocol'
-import { readPgzeroFramePresentation, readPygameFramePresentation } from './pgzeroFramePresentation'
+import {
+  readPgzeroFramePresentation,
+  readPygameFramePresentation,
+  readRaylib2dFramePresentation,
+  readRaylib3dFramePresentation,
+} from './pgzeroFramePresentation'
 import { readPythonMultiplayerInitialization } from './protocol'
 import { readTurtleFramePresentation } from './turtleFramePresentation'
 
@@ -11,8 +16,16 @@ export interface PythonTurtleFrameData {
   readonly initialization: ReturnType<typeof readPythonMultiplayerInitialization>
   readonly presentation: string
 }
-/** The engines whose protected execution exists (the native turtle, Actor or Sprite binding). */
-export type PythonNativeFrameEngine = 'python-turtle' | 'python-pgzero' | 'python-pygame'
+/**
+ * The engines whose protected execution exists (the native turtle, Actor, Sprite or pyray struct
+ * binding).
+ */
+export type PythonNativeFrameEngine =
+  | 'python-turtle'
+  | 'python-pgzero'
+  | 'python-pygame'
+  | 'python-raylib-2d'
+  | 'python-raylib-3d'
 export interface PythonNativeFrameData extends PythonTurtleFrameData {
   readonly engineId: PythonNativeFrameEngine
 }
@@ -22,6 +35,19 @@ const NEEDS: Record<PythonNativeFrameEngine, string> = {
   'python-pgzero':
     'Esta partida precisa do Pygame Zero e do Multiplayer disponíveis neste ambiente.',
   'python-pygame': 'Esta partida precisa do pygame-ce e do Multiplayer disponíveis neste ambiente.',
+  'python-raylib-2d':
+    'Esta partida precisa do Raylib 2D e do Multiplayer disponíveis neste ambiente.',
+  'python-raylib-3d':
+    'Esta partida precisa do Raylib 3D e do Multiplayer disponíveis neste ambiente.',
+}
+const PRESENTATIONS: Record<
+  Exclude<PythonNativeFrameEngine, 'python-turtle'>,
+  typeof readPgzeroFramePresentation
+> = {
+  'python-pgzero': readPgzeroFramePresentation,
+  'python-pygame': readPygameFramePresentation,
+  'python-raylib-2d': readRaylib2dFramePresentation,
+  'python-raylib-3d': readRaylib3dFramePresentation,
 }
 
 function read(
@@ -56,11 +82,9 @@ function read(
     engineId,
   })
   const presentation =
-    engineId === 'python-pgzero'
-      ? readPgzeroFramePresentation(fields.presentation.value, initialization.rules)
-      : engineId === 'python-pygame'
-        ? readPygameFramePresentation(fields.presentation.value, initialization.rules)
-        : readTurtleFramePresentation(fields.presentation.value, initialization.rules)
+    engineId === 'python-turtle'
+      ? readTurtleFramePresentation(fields.presentation.value, initialization.rules)
+      : PRESENTATIONS[engineId](fields.presentation.value, initialization.rules)
   return Object.freeze({ engineId, initialization, presentation: JSON.stringify(presentation) })
 }
 
@@ -78,8 +102,9 @@ export function readPythonTurtleFrameData(
 }
 
 /**
- * The protected engines (Turtle, Pygame Zero and pygame-ce). The engine comes only from the validated
- * snapshot's canvas extension; the transient initialization must name that same engine.
+ * The protected engines (Turtle, Pygame Zero, pygame-ce, Raylib 2D and Raylib 3D). The engine comes
+ * only from the validated snapshot's canvas extension; the transient initialization must name that
+ * same engine.
  */
 export function readPythonNativeFrameData(
   raw: unknown,
@@ -87,5 +112,11 @@ export function readPythonNativeFrameData(
   identity: StudioExecutionIdentity,
   snapshot: PythonExecutionSnapshot,
 ): PythonNativeFrameData | undefined {
-  return read(raw, ports, identity, snapshot, ['python-turtle', 'python-pgzero', 'python-pygame'])
+  return read(raw, ports, identity, snapshot, [
+    'python-turtle',
+    'python-pgzero',
+    'python-pygame',
+    'python-raylib-2d',
+    'python-raylib-3d',
+  ])
 }
