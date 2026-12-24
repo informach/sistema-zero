@@ -1313,6 +1313,28 @@ describe('gateway.config.ts (configuração real)', () => {
     })
   })
 
+  test('MP-26/MP-56: a regra do jogo hospedado existe na borda, só para o BFF assinado', () => {
+    expect(
+      realConfig.routes.find((route) => route.id === 'members-studio-hosted-play'),
+    ).toMatchObject({
+      methods: ['POST'],
+      pathPattern: '/members/internal/studio/hosted-play',
+      service: 'members',
+      auth: { required: true, strategies: ['hmac'], allowedConsumers: ['member-shell'] },
+      maxBodyBytes: 4_096,
+      rateLimit: { max: 600, windowMs: 60_000, by: 'json-field', field: 'playId' },
+    })
+    const registry = new RouteRegistry(
+      realConfig.routes.map((route) => routeConfigSchema.parse(route)),
+    )
+    expect(registry.resolve('POST', '/members/internal/studio/hosted-play', 'v1')?.route.id).toBe(
+      'members-studio-hosted-play',
+    )
+    expect(
+      registry.resolve('GET', '/members/internal/studio/hosted-play', 'v1')?.route.id,
+    ).not.toBe('members-studio-hosted-play')
+  })
+
   test('MP-45: o ambiente Python da sala de jogo é só do BFF assinado, com cota por sala', () => {
     expect(
       realConfig.routes.find((route) => route.id === 'members-studio-multiplayer-room-runtime'),

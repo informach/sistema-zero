@@ -31,6 +31,7 @@ import type { PathfinderOp } from '../../../vector/pathfinder'
 import { usePintaApp } from '../../appContext'
 import { isPlainClick, usePintaHostChrome } from '../../hostChrome'
 import { useToast } from '../../ui/Toast'
+import { CarinhasButton } from '../Carinhas'
 import { useEditor, useEditorStores, useSession } from '../editorContext'
 import { useStudioResync } from '../useStudioResync'
 import { useVectorEditor } from '../vector/VectorEditorScope'
@@ -1097,6 +1098,7 @@ function VisionarioTela({
         >
           <IconeRefazer />
         </button>
+        <CarinhasButton />
         <span className="pin-faisca-espaco" />
         {BOTOES_DA_BARRA.map((botao) => (
           <button

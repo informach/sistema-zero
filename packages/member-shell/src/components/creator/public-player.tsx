@@ -8,6 +8,7 @@ import { BrandLogo } from '@sistemazero/ui/brand-logo'
 import {
   AlertCircle,
   Archive,
+  ArrowLeft,
   ArrowUpRight,
   Gamepad2,
   Keyboard,
@@ -51,6 +52,13 @@ const DORMANT_TEXT =
   'O jogo e o link continuam salvos e voltam a abrir quando o acesso de quem criou voltar.'
 /** O maior atraso que o `setTimeout` aceita; prazos maiores são reagendados em etapas. */
 const MAX_TIMER_MS = 2_147_000_000
+
+/** O jogo que já está na página (a festa do fim da aula): não busca nada nem mostra autor. */
+export interface LocalPlayerGame {
+  project: EditableStudioProject
+  pythonRuntimeEnvironment?: StudioProjectPlayerProps['pythonRuntimeEnvironment']
+  proBuild?: StudioProjectPlayerProps['proBuild']
+}
 
 type PlayerStatus = 'loading' | 'ready' | 'error' | 'dormant'
 
@@ -161,18 +169,40 @@ export function PublicPlayer({
   )
 }
 
+/**
+ * O jogo da própria criança em tela cheia, com o mesmo palco da página de jogar (proporção do jogo,
+ * controles na tela do toque, foco no jogo). Sem link para fora: a saída é o Voltar.
+ */
+export function LocalGamePlayer({ game, onBack }: { game: LocalPlayerGame; onBack: () => void }) {
+  return (
+    <PublicPlayerForProject
+      id="local"
+      brandLabel=""
+      skin="kids"
+      embedded
+      jogarJunto={null}
+      local={game}
+      onBack={onBack}
+    />
+  )
+}
+
 function PublicPlayerForProject({
   id,
   brandLabel,
   skin,
   embedded,
   jogarJunto,
+  local,
+  onBack,
 }: {
   id: string
   brandLabel: string
   skin: 'kids' | 'adult'
   embedded: boolean
   jogarJunto: string | null
+  local?: LocalPlayerGame
+  onBack?: () => void
 }) {
   const adult = skin === 'adult'
   const [Player, setPlayer] = useState<PlayerComponent | null>(null)
@@ -225,6 +255,14 @@ function PublicPlayerForProject({
     setRuntimeError(null)
     void (async () => {
       try {
+        if (local) {
+          const mod = await import('@sistemazero/studio/player')
+          if (!active) return
+          setPlayer(() => mod.StudioProjectPlayer)
+          setProject(local.project)
+          setStatus('ready')
+          return
+        }
         const [mod, res] = await Promise.all([
           import('@sistemazero/studio/player'),
           fetch(`/api/studio/play/${encodeURIComponent(id)}?reload=${reloadKey}`, {
@@ -295,7 +333,7 @@ function PublicPlayerForProject({
       active = false
       controller.abort()
     }
-  }, [id, reloadKey])
+  }, [id, reloadKey, local])
 
   // MP-26: o player já aberto pergunta de novo no fim da cauda dos 12 meses. Renovado, o jogo
   // recomeça igual; sem renovação, a resposta é o estado guardado.
@@ -333,7 +371,8 @@ function PublicPlayerForProject({
     // ⚠️ Só se ninguém tiver o foco ainda: quem chegou de Tab e está no cabeçalho
     // não pode ser puxado para o jogo no meio da navegação.
     const atual = document.activeElement
-    if (atual && atual !== document.body && atual !== iframe) return
+    // O contêiner do jogo com o foco (o diálogo que acabou de abrir) não conta como alguém.
+    if (atual && atual !== document.body && !atual.contains(iframe)) return
     iframe.focus({ preventScroll: true })
   }, [])
 
@@ -420,13 +459,18 @@ function PublicPlayerForProject({
   const runtime = useMemo(() => (project ? publicRuntimeLabel(project) : null), [project])
   // Tela sensível ao toque OU janela estreita pedem o console. Medido AO VIVO: a
   // versão lida uma vez no mount ficava velha assim que o aparelho girava.
-  const automaticGamepad = viewport.coarse || (viewport.w > 0 && viewport.w < 768)
+  // A Cena Viva se joga tocando no palco e não lê tecla nenhuma: o console só tomaria a tela dela.
+  const semTeclas = project?.installedExtensions?.some(({ id }) => id === 'cena-viva') ?? false
+  const automaticGamepad = !semTeclas && (viewport.coarse || (viewport.w > 0 && viewport.w < 768))
   const gamepadVisible = resolveGamepadVisibility(automaticGamepad, gamepadOverride)
   const landscape = viewport.w > viewport.h
   // Sem os controles o palco pode girar para usar o lado comprido do aparelho.
   // Com eles não: o console em pé já preenche a tela, e girar deitaria o direcional.
   padDesejadoRef.current = gamepadVisible ? 'off' : (controls.ownPadMode ?? 'off')
+  // Na festa o cabeçalho fica fora do palco (ver embaixo), e a Cena Viva já cabe em pé: não giram.
   const rotated =
+    !local &&
+    !semTeclas &&
     !gamepadVisible &&
     shouldRotateStage({
       viewportW: viewport.w,
@@ -480,6 +524,19 @@ function PublicPlayerForProject({
       fullscreen={telaCheia}
       onToggleFullscreen={alternarTelaCheia}
     />
+  ) : local ? (
+    <header className="relative z-10 flex shrink-0 items-center justify-between gap-3 px-4 py-2 sm:px-6 sm:py-3">
+      <button type="button" onClick={onBack} className={LOCAL_BUTTON}>
+        <ArrowLeft className="size-6" strokeWidth={3} aria-hidden />
+        Voltar
+      </button>
+      {status === 'ready' ? (
+        <button type="button" onClick={handleRestart} className={LOCAL_BUTTON}>
+          <RotateCcw className="size-6" strokeWidth={3} aria-hidden />
+          Jogar de novo
+        </button>
+      ) : null}
+    </header>
   ) : (
     <header
       className={`relative z-10 flex shrink-0 items-center justify-between gap-3 px-4 ${
@@ -577,6 +634,9 @@ function PublicPlayerForProject({
         />
       )}
 
+      {/* O Voltar da festa fica no mesmo lugar do carregando ao jogo: dentro do palco ele nascia de
+          novo quando o jogo abria, e um toque nesse instante se perdia. */}
+      {local ? header : null}
       {status === 'ready' && Player && project ? (
         <PublicStage
           rootRef={stageRootRef}
@@ -590,7 +650,7 @@ function PublicPlayerForProject({
           landscape={landscape}
           stageAspect={stageAspect}
           controls={controls}
-          header={header}
+          header={local ? null : header}
           frameClassName={adult ? 'rounded-2xl border-2 border-(--topo-borda) bg-black' : undefined}
         >
           <Player
@@ -600,6 +660,8 @@ function PublicPlayerForProject({
             muted={muted}
             published={published}
             pythonRuntimeRequest={pythonRuntimeRequest}
+            pythonRuntimeEnvironment={local?.pythonRuntimeEnvironment}
+            proBuild={local?.proBuild}
             onReady={focarJogo}
             onError={(error) => {
               setRuntimeError(
@@ -620,7 +682,7 @@ function PublicPlayerForProject({
         </>
       ) : (
         <>
-          {header}
+          {local ? null : header}
           <div className="relative z-10 flex min-h-0 flex-1 flex-col">
             {status === 'loading' ? (
               <div className="flex flex-1 flex-col items-center justify-center gap-3 text-center">
@@ -647,10 +709,15 @@ function PublicPlayerForProject({
                 <p className="font-bold [font-family:var(--font-display)] text-lg">
                   {runtimeError
                     ? 'Não foi possível executar este jogo.'
-                    : 'Não encontramos este jogo.'}
+                    : local
+                      ? 'O jogo não abriu agora.'
+                      : 'Não encontramos este jogo.'}
                 </p>
                 <p className="max-w-xs text-muted-foreground text-sm">
-                  {runtimeError ?? 'O link pode estar errado ou o jogo não está mais disponível.'}
+                  {runtimeError ??
+                    (local
+                      ? 'Ele continua guardado na sua aula.'
+                      : 'O link pode estar errado ou o jogo não está mais disponível.')}
                 </p>
               </div>
             )}
@@ -680,6 +747,9 @@ function PublicPlayerForProject({
     </main>
   )
 }
+
+const LOCAL_BUTTON =
+  'inline-flex min-h-14 items-center gap-2 rounded-2xl border-2 border-border bg-card px-5 font-extrabold text-foreground text-lg [font-family:var(--font-display)] focus-visible:outline-3 focus-visible:outline-ring'
 
 const ADULT_BUTTON =
   'inline-flex min-h-12 items-center gap-2 rounded-xl px-4 font-bold text-[17px] focus-visible:outline-3 focus-visible:outline-(--sz-community-action-light) focus-visible:outline-offset-2'

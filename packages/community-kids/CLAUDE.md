@@ -2,6 +2,17 @@
 
 > **Orientação de entrada em 19/12/2026.** O aviso montado no aplicativo é `PlatformRenovationNotice`. O componente `ChildGuide` descrito no histórico não está montado. Para alterar a experiência atual, confira também `/ajuda/entrar`, `/como-fazer` e os tutoriais de [Como fazer](../../docs/como-fazer/README.md). O conteúdo editorial precisa de publicação própria.
 
+## A festa do fim da aula mostra o jogo (24/12/2026)
+
+Pedido dela: "Mostre para um adulto o que você fez" não dizia como. A frase saiu.
+- **"Ver meu jogo"** (`kids/ver-meu-jogo.tsx`) no rodapé fixo da Faísca, do Explorador, do Construtor e do
+  Inventor, e entre os botões do Arquiteto: abre em tela cheia o jogo do último bloco Estúdio da aula
+  (`jogoDaAula`), com Voltar e Jogar de novo. "Quer mostrar para alguém?" é convite: nunca trava. Aula sem
+  jogo não tem botão nem convite. O rodapé é fixo porque no tablet deitado os botões caíam abaixo da dobra.
+- **"Mostrar no Mural"** ao lado do aviso de que falta publicar: leva a `<curso>#publicar`, onde moram os
+  passos. A autorização da família não mudou.
+- Testes: `tests/ver-meu-jogo.test.tsx`, `lesson-sections.test.tsx` ("trocar de parte é na hora").
+
 ## A sala da turma no tablet (Multiplayer na escola, 23/12/2026)
 
 - **Início do tablet:** o cartão "Salas da turma" só com o combinado da turma ligado

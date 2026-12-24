@@ -54,3 +54,43 @@ export function useLessonRefresh(refresh: () => void): () => void {
 
   return agendar
 }
+
+/** As novas tentativas da releitura antes de atualizar a página inteira. */
+const TENTATIVAS_DA_RELEITURA_MS = [1_500, 4_000]
+
+/**
+ * A atualização no MEIO da aula (24/12/2026): relê só a aula (`LessonResume`), sem refazer a página.
+ * O `router.refresh()` refaz a página inteira no servidor e, com um build novo publicado desde que a
+ * aba abriu, vira recarregamento: a aula piscava depois de cada resposta. Ele fica para quando a
+ * releitura não vem. `onReread` roda depois de cada leitura que deu certo.
+ */
+export function useLessonReread(
+  reread: () => Promise<boolean>,
+  refreshPage: () => void,
+  onReread?: () => void,
+): () => void {
+  // Cada resposta substitui a tentativa anterior. Um retorno atrasado (até um pedido
+  // abortado por LessonResume) não deve buscar moedas nem recarregar a página de novo.
+  const ultima = useRef(0)
+  useEffect(() => {
+    return () => {
+      ultima.current++
+    }
+  }, [])
+  return useLessonRefresh(() => {
+    const leitura = ++ultima.current
+    void (async () => {
+      for (const espera of [0, ...TENTATIVAS_DA_RELEITURA_MS]) {
+        if (espera > 0) await new Promise((resolve) => setTimeout(resolve, espera))
+        if (leitura !== ultima.current) return
+        const sucesso = await reread()
+        if (leitura !== ultima.current) return
+        if (sucesso) {
+          onReread?.()
+          return
+        }
+      }
+      refreshPage()
+    })()
+  })
+}

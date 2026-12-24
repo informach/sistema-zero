@@ -68,6 +68,7 @@ import { visibleShapes } from '../vector/model'
 import { vectorToPortableSvg } from '../vector/portableSvg'
 import { svgToPngDataUrl } from '../vector/rasterize'
 import { collectAssetBundle } from './assetJson'
+import { faceThumb } from './faceSheet'
 import { bitmapToPngDataUrl } from './png'
 import { mapAtlasSourceSize, spritesheetSourceSize, tilesetSourceSize } from './portableImageData'
 import { validateStudioPayloadSize } from './studioBridge'
@@ -601,7 +602,7 @@ async function thumbFor(
     case 'pixel-sprite': {
       const frame = asset.animations[0]?.frames[0]
       const flat = frame ? flattenCels(frame, asset.layers) : null
-      return flat ? bitmapToPngDataUrl(flat, resolveAssetPalette(asset)) : null
+      return faceThumb(asset, flat ? bitmapToPngDataUrl(flat, resolveAssetPalette(asset)) : null)
     }
     case 'pixel-background': {
       const flat = flattenCels(asset.cels, asset.layers)
@@ -618,7 +619,7 @@ async function thumbFor(
         height: asset.frameHeight,
         shapes: frame,
       })
-      return svgThumb(svg, asset.frameWidth, asset.frameHeight)
+      return faceThumb(asset, await svgThumb(svg, asset.frameWidth, asset.frameHeight))
     }
     case 'vector-background': {
       const svg = await vectorToPortableSvg({

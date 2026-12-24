@@ -130,7 +130,7 @@ O estado abaixo acompanha a implementação autorizada em 29/11/2026. Dependênc
 | MP-53 | Artefatos verificáveis | 01,49,50 | [ ] |
 | MP-54 | Métricas/capacidade/custo | 18,24,48 | [ ] [Recibo](../../../qa/multiplayer/MP-54-CAPACIDADE-20261224.md): admissão por capacidade global, métricas, custo medido e painel com CI verde; falta, depois do deploy na staging, conferir o consumo por hora com o provedor; capacidade provisória (21) até a MP-58 |
 | MP-55 | Privacidade e abuso | 15,16,19,23,25 | [x] [Exclusão com lápide e segunda varredura, retenção por prazo, orçamentos por conta e sala, redação e fuzz](../../../qa/multiplayer/MP-55-SEGURANCA-20261224.md); documentos em `docs/operacao/multiplayer/` ([ameaças](../../../operacao/multiplayer/ameacas.md), [privacidade e retenção](../../../operacao/multiplayer/privacidade-retencao.md)). Rodar de novo exclusão e abuso no ambiente da abertura pertence à MP-62. |
-| MP-56 | Integração e modelos | 13,17,23,25-28 | [ ] |
+| MP-56 | Integração e modelos | 13,17,23,25-28 | [ ] [Recibo](../../../qa/multiplayer/MP-56-INTEGRACAO-20261224.md): modelos de direitos e das salas (10 000 interleavings contra o Postgres), ordem e reentrega do ciclo de vida da Família e seis contratos HTTP/HMAC com CI verde; quatro defeitos corrigidos (rota da regra do jogo hospedado na borda, ciclo pago depois do encerramento a pedido, 500 nas rotas privadas, id da entrega do webhook). Falta o produtor do estorno (estorno ainda não revoga acesso na staging) e a ordem dos ciclos da criança extra depois do encerramento |
 | MP-57 | E2E/dispositivos reais | 34-53 | [ ] |
 | MP-58 | Carga, soak e caos | 23,24,54,56 | [ ] |
 | MP-59 | Infraestrutura | 20,24,27,54 | [ ] |
