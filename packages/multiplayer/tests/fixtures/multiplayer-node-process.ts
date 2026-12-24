@@ -9,7 +9,8 @@ import { ManifestPublications, manifestFor, RegisteredArtifacts } from '../helpe
  * então dois nós são dois processos, como duas réplicas no Railway. Mesmo banco, mesmo Redis, mesmo
  * armazenamento privado (diretório) e anel de chaves, vindos do ambiente. A única coisa de teste é
  * a fonte da origem: a publicação `MP_TEST_PUBLICATION_ID` com a corrida 2D (a fonte real das
- * publicações chega na MP-27). SIGTERM drena e para, como o `src/index.ts`.
+ * publicações chega na MP-27), do autor `MP_TEST_PUBLICATION_AUTHOR` quando o teste fixa um (o
+ * mesmo nos dois nós). SIGTERM drena e para, como o `src/index.ts`.
  */
 const env = loadEnv(process.env)
 const publicationId = process.env.MP_TEST_PUBLICATION_ID
@@ -19,7 +20,12 @@ const publications = new ManifestPublications()
 const artifacts = new RegisteredArtifacts()
 const manifest = manifestFor(race2d, kernel.hash)
 artifacts.register(manifest.rulesHash, race2d)
-publications.register(manifest, { publicationId })
+// MP-17: o mesmo autor nos dois nós (a cota de três salas é por autor), quando o teste pede.
+const author = process.env.MP_TEST_PUBLICATION_AUTHOR
+publications.register(manifest, {
+  publicationId,
+  ...(author ? { profileId: author, accountId: author } : {}),
+})
 
 const app = createApplication(env, {
   origins: publications,
