@@ -34,7 +34,8 @@ describe('Tangram e parentes: arrastar, soltar e girar', () => {
           const alvo = certo.poses[id]
           if (!alvo || !('angulo' in alvo)) throw new Error('Pose plana esperada')
           // A peça já girada, solta a até 0,2 do lugar (na caixa justa, em que nada prende, 0,05).
-          montagem = { ...montagem, poses: { ...montagem.poses, [id]: { ...alvo, x: 40, y: 40 } } }
+          const girada = { ...montagem.poses, [id]: { ...alvo, x: 40, y: 40 } }
+          montagem = { ...montagem, poses: girada as typeof montagem.poses }
           const volta = s() * Math.PI * 2
           const longe = s() * (challenge.modo === 'caber' ? 0.05 : 0.2)
           for (const acao of [

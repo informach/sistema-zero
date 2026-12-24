@@ -103,7 +103,7 @@ export function larguraQuePassa(inner: HTMLElement): number {
   for (const peca of inner.querySelectorAll<HTMLElement | SVGSVGElement>(
     'button, div, svg, span',
   )) {
-    if (peca.ownerSVGElement) continue
+    if ('ownerSVGElement' in peca && peca.ownerSVGElement) continue
     const r = peca.getBoundingClientRect()
     if (r.width < 6 || r.height < 6) continue
     const passa = Math.max(caixa.left - r.left, r.right - caixa.right)

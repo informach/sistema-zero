@@ -379,7 +379,6 @@ export function SacolaView({
             type="button"
             aria-label={nomeDoItem(item)}
             aria-pressed={sel === item.id}
-            data-fg-item={item.id}
             disabled={travado}
             className={cn(treme && 'fg-wrong')}
             {...bound}
