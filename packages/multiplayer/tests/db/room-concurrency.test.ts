@@ -104,7 +104,10 @@ dbTest(
         }),
       ),
     ).toBe('RULES_INVALID')
-    // A mesma chave pedindo outra revisão é outro pedido, não o reenvio do primeiro.
+    // A mesma chave pedindo outra revisão é outro pedido, não o reenvio do primeiro. A revisão
+    // nova está publicada (é a ativa agora): só a idempotência a recusa, não a conferência da
+    // revisão presa.
+    publications.register({ ...binding, revision: 'a'.repeat(64) })
     expect(
       await refusalCode(
         rooms.create(host, {

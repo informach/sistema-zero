@@ -14,6 +14,7 @@ import {
 } from '@sistemazero/studio/multiplayer-saved-project'
 import { familyProject } from '../../../studio/tests/multiplayer/fixtures'
 import type { MultiplayerActor } from '../../src/domain/actor'
+import type { RoomOriginResolution } from '../../src/domain/ports/room-origin-resolver.port'
 import {
   PublicationOriginSource,
   publicationReceiptHash,
@@ -60,7 +61,7 @@ function setup(
   options: {
     actor?: MultiplayerActor
     author?: (actor: MultiplayerActor) => Response
-    source?: (bytes: Uint8Array, request: PublicationRoomRequest) => Response
+    source?: (bytes: Uint8Array<ArrayBuffer>, request: PublicationRoomRequest) => Response
     maxSourceBytes?: number
     compile?: (raw: unknown, kernelHash: string, signal: AbortSignal) => Promise<SavedProjectRules>
     artifacts?: SavedProjectArtifacts
@@ -144,7 +145,7 @@ function setup(
   return { actor, project, bytes, revision, hits, request, artifacts, source, resolve, base }
 }
 
-const unresolved = { ok: false, reason: 'OWNERSHIP_UNRESOLVED' }
+const unresolved: RoomOriginResolution = { ok: false, reason: 'OWNERSHIP_UNRESOLVED' }
 
 describe('origem "publicação" (MP-27): recusas antes de qualquer regra', () => {
   test('fonte ou lease fora da origem do studio-runtime recusa sem nenhum pedido de rede', async () => {
@@ -265,22 +266,23 @@ describe('origem "publicação" (MP-27): recusas antes de qualquer regra', () =>
       [STUDIO_ROOM_SOURCE_REVISION_HEADER]: revision,
       [STUDIO_ROOM_SOURCE_HASH_HEADER]: hash,
     })
-    const cases: ((bytes: Uint8Array, request: PublicationRoomRequest) => Response)[] = [
-      (bytes, request) =>
-        new Response(bytes, { headers: headers('d'.repeat(64), request.pin.sourceHash) }),
-      (bytes, request) =>
-        new Response(bytes, { headers: headers(request.revision, 'e'.repeat(64)) }),
-      (bytes, request) =>
-        new Response(new Uint8Array([...bytes, 32]), {
-          headers: headers(request.revision, request.pin.sourceHash),
-        }),
-      (bytes, request) =>
-        new Response(bytes, {
-          status: 203,
-          headers: headers(request.revision, request.pin.sourceHash),
-        }),
-      (bytes) => new Response(bytes),
-    ]
+    const cases: ((bytes: Uint8Array<ArrayBuffer>, request: PublicationRoomRequest) => Response)[] =
+      [
+        (bytes, request) =>
+          new Response(bytes, { headers: headers('d'.repeat(64), request.pin.sourceHash) }),
+        (bytes, request) =>
+          new Response(bytes, { headers: headers(request.revision, 'e'.repeat(64)) }),
+        (bytes, request) =>
+          new Response(new Uint8Array([...bytes, 32]), {
+            headers: headers(request.revision, request.pin.sourceHash),
+          }),
+        (bytes, request) =>
+          new Response(bytes, {
+            status: 203,
+            headers: headers(request.revision, request.pin.sourceHash),
+          }),
+        (bytes) => new Response(bytes),
+      ]
     for (const source of cases) {
       const s = setup({ source })
       expect(await s.resolve()).toEqual(unresolved)
@@ -327,7 +329,7 @@ describe('origem "publicação" (MP-27): recusas antes de qualquer regra', () =>
   })
 
   test('os desfechos do compilador são os do projeto salvo (Mundo 3D em preparo repete)', async () => {
-    const outcomes: [SavedProjectRules, unknown][] = [
+    const outcomes: [SavedProjectRules, RoomOriginResolution][] = [
       [
         { ok: false, reason: 'world-map', state: 'preparing', retryAfterMs: 2_000 },
         { ok: false, reason: 'OWNERSHIP_UNRESOLVED', retryAfterMs: 2_000 },
@@ -348,7 +350,7 @@ describe('origem "publicação" (MP-27): recusas antes de qualquer regra', () =>
     ]
     for (const [compiled, expected] of outcomes) {
       const s = setup({ compile: async () => compiled })
-      expect(await s.resolve()).toEqual(expected as never)
+      expect(await s.resolve()).toEqual(expected)
       expect(s.artifacts.size).toBe(0)
     }
   })

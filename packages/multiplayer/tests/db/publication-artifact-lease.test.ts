@@ -63,17 +63,28 @@ class RecordingLeases implements RoomArtifactLeases {
   }
 }
 
+/**
+ * A linha do pin, lida em SQL cru: o postgres.js devolve `timestamptz` como texto aqui, então o
+ * prazo e o solto voltam a `Date` (e na escrita crua o instante vai como ISO, nunca `Date`).
+ */
 async function leaseRow(rig: MultiplayerRig, roomId: string) {
   const rows = await rig.db.sql<
     {
       status: string
       url: string | null
-      until: Date | null
-      released: Date | null
+      until: Date | string | null
+      released: Date | string | null
     }[]
   >`select status, artifact_lease_url as url, artifact_lease_until as until, artifact_released_at as released from multiplayer.rooms where id = ${roomId}`
-  return rows[0]
+  const row = rows[0]
+  if (!row) return undefined
+  const instant = (value: Date | string | null) =>
+    value === null ? null : value instanceof Date ? value : new Date(value)
+  return { ...row, until: instant(row.until), released: instant(row.released) }
 }
+
+/** O instante como o SQL cru aceita no parâmetro (texto ISO; `Date` quebra o bind). */
+const iso = (at: number) => new Date(at).toISOString()
 
 function setup(rig: MultiplayerRig) {
   const publications = new PinnedPublications()
@@ -168,11 +179,11 @@ dbTest(
       expect(
         await sqlRejection(
           rig.db
-            .sql`update multiplayer.rooms set artifact_lease_until = ${new Date(until.getTime() - 1)} where id = ${open}`,
+            .sql`update multiplayer.rooms set artifact_lease_until = ${iso(until.getTime() - 1)} where id = ${open}`,
         ),
       ).toEqual({ code: '23514', constraint: 'room_durable_monotonic' })
       await rig.db
-        .sql`update multiplayer.rooms set artifact_lease_until = ${new Date(until.getTime() + 1)} where id = ${open}`
+        .sql`update multiplayer.rooms set artifact_lease_until = ${iso(until.getTime() + 1)} where id = ${open}`
 
       const closedAt = new Date()
       const closed = await rig.db.insertRoom(
@@ -188,7 +199,7 @@ dbTest(
       expect(
         await sqlRejection(
           rig.db
-            .sql`update multiplayer.rooms set artifact_lease_until = ${new Date(until.getTime() + 1)} where id = ${closed}`,
+            .sql`update multiplayer.rooms set artifact_lease_until = ${iso(until.getTime() + 1)} where id = ${closed}`,
         ),
       ).toEqual({ code: '23514', constraint: 'room_closed_terminal' })
       expect(
