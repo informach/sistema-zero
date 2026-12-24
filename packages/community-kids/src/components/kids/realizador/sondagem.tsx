@@ -21,6 +21,7 @@ import {
 } from '@sistemazero/member-shell/components/activity-library/explorador-simulado/pecas-construtor'
 import { ZappyGrande } from '@sistemazero/member-shell/components/activity-library/explorador-simulado/pecas-inventor'
 import { useRetrato } from '@sistemazero/member-shell/components/activity-library/games/explorador/m1-pecas'
+import { EsperaDaFaixa } from '@sistemazero/member-shell/components/estados/estados-da-faixa'
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
 import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from 'react'
 
@@ -496,9 +497,7 @@ export function SondagemDoRealizadorTela({
           </span>
         </div>
         {indo ? (
-          <span aria-live="polite" style={{ fontSize: 15, fontWeight: 800, color: C.acaoEscura }}>
-            Abrindo a prova…
-          </span>
+          <EsperaDaFaixa ferramenta="atividade" lugar="linha" frase="Abrindo a prova" />
         ) : null}
       </div>
     )
