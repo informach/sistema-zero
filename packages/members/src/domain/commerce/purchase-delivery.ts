@@ -377,13 +377,15 @@ export function stoppedSubscriptionGrants(
   command: Pick<ComponentFulfillmentCommand, 'component'>,
   periods: readonly Readonly<{ startsAt: string; endsAt: string }>[],
   version: number,
+  /** A cobertura vigente da fonte (já cortada ou não): nunca diminui. */
+  current: readonly AccessGrant[] = [],
 ): AccessGrant[] | null {
   if (periods.length === 0) return null
   const graced = command.component.duration.kind === 'billing_cycle'
   const source = { ...plan.source, version }
-  const funded = fundedPurchaseGrants(
-    { ...plan, source, grants: [] },
-    periods.flatMap((period) =>
+  const funded = fundedPurchaseGrants({ ...plan, source, grants: [] }, [
+    ...current,
+    ...periods.flatMap((period) =>
       plan.grants.map((template) => ({
         ...template,
         source,
@@ -391,7 +393,7 @@ export function stoppedSubscriptionGrants(
         endsAt: graced ? familyGraceAccessEnd(period.endsAt) : period.endsAt,
       })),
     ),
-  )
+  ])
   const paidEnd = Math.max(...periods.map((period) => Date.parse(period.endsAt)))
   const paidEndsAt = new Date(paidEnd).toISOString()
   const capped = funded

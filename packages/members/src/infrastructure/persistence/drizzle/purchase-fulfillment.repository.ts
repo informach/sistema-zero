@@ -16,6 +16,7 @@ import {
   SubscriptionEndCommandSchema,
   SubscriptionEndReceiptSchema,
 } from '@sistemazero/core/commerce/family-order'
+import { canonicalJson } from '@sistemazero/core/creations'
 import { sha256Hex } from '@sistemazero/core/security'
 import { and, eq, gt, inArray, isNull, lt, lte, ne, sql } from 'drizzle-orm'
 import type { z } from 'zod'
@@ -466,13 +467,15 @@ async function recordReceipt(
   })
 }
 
-/** Reuses the rights ledger/locks and projection; no provider call or identity lookup under locks. */
-/** A base (ou a base da criança extra) teve a assinatura encerrada a pedido (MP-56). */
+/**
+ * A base familiar cobrada por ciclo teve a assinatura encerrada a pedido (MP-56). Só a base: a
+ * criança extra segue a entrega de sempre (ela acompanha a versão da base e vai para revisão).
+ */
 async function subscriptionEndedFor(tx: AccessSourceTransaction, term: PurchaseSourceTerm) {
   const [ended] = await tx
     .select({ baseSourceId: purchaseSubscriptionEnds.baseSourceId })
     .from(purchaseSubscriptionEnds)
-    .where(eq(purchaseSubscriptionEnds.baseSourceId, term.baseSourceId ?? term.sourceId))
+    .where(eq(purchaseSubscriptionEnds.baseSourceId, term.sourceId))
     .limit(1)
   return ended !== undefined
 }
@@ -511,26 +514,6 @@ async function deliverAfterSubscriptionEnd(
         eq(purchaseSourcePeriods.sourceId, plan.source.id),
       ),
     )
-  const version = currentVersion + 1
-  const grants = stoppedSubscriptionGrants(
-    plan,
-    command,
-    periods.map((period) => ({
-      startsAt: period.startsAt.toISOString(),
-      endsAt: period.endsAt.toISOString(),
-    })),
-    version,
-  )
-  if (!grants) throw new EntitlementConflictError('Ciclo sem período pago depois do encerramento.')
-  // P1-10: como na entrega de sempre, biblioteca só de biblioteca publicada e vigente.
-  const libraryIds = grants.flatMap((grant) =>
-    grant.resource.kind === 'activity_library' ? [grant.resource.libraryId] : [],
-  )
-  const publishable = await lockPublishableActivityLibraries(tx, libraryIds)
-  if (libraryIds.some((id) => !publishable.has(id.toLowerCase())))
-    throw new EntitlementConflictError(
-      'A biblioteca desta compra não está publicada; a entrega precisa de revisão.',
-    )
   const current = currentVersion
     ? await tx
         .select()
@@ -543,12 +526,51 @@ async function deliverAfterSubscriptionEnd(
             eq(accessGrants.status, 'active'),
           ),
         )
+        .limit(1_001)
     : []
+  if (current.length > 1_000)
+    throw new EntitlementConflictError('Cobertura adquirida excede o limite; revisão necessária.')
+  const version = currentVersion + 1
+  // A cobertura vigente entra junto (nunca some o que já vale, inclusive de antes dos períodos
+  // gravados); os períodos pagos devolvem a carência entre ciclos que um corte anterior tirou.
+  const grants = stoppedSubscriptionGrants(
+    plan,
+    command,
+    periods.map((period) => ({
+      startsAt: period.startsAt.toISOString(),
+      endsAt: period.endsAt.toISOString(),
+    })),
+    version,
+    current.map((row) =>
+      AccessGrantSchema.parse({
+        id: row.id,
+        source: { kind: row.sourceKind, id: row.sourceId, version: row.sourceVersion },
+        beneficiary: plan.beneficiary,
+        resource: row.resource,
+        actions: row.actions,
+        startsAt: row.startsAt.toISOString(),
+        endsAt: row.endsAt?.toISOString() ?? null,
+        policyVersion: row.policyVersion,
+        status: row.status,
+      }),
+    ),
+  )
+  if (!grants) throw new EntitlementConflictError('Ciclo sem período pago depois do encerramento.')
+  // P1-10: como na entrega de sempre, biblioteca só de biblioteca publicada e vigente.
+  const libraryIds = grants.flatMap((grant) =>
+    grant.resource.kind === 'activity_library' ? [grant.resource.libraryId] : [],
+  )
+  const publishable = await lockPublishableActivityLibraries(tx, libraryIds)
+  if (libraryIds.some((id) => !publishable.has(id.toLowerCase())))
+    throw new EntitlementConflictError(
+      'A biblioteca desta compra não está publicada; a entrega precisa de revisão.',
+    )
   const coverage = (
     items: readonly { resource: unknown; startsAt: string; endsAt: string | null }[],
   ) =>
     JSON.stringify(
-      items.map((grant) => JSON.stringify([grant.resource, grant.startsAt, grant.endsAt])).sort(),
+      // O jsonb devolve as chaves em outra ordem: compara pelo JSON canônico.
+      items.map((grant) => canonicalJson([grant.resource, grant.startsAt, grant.endsAt])).sort(),
     )
   const unchanged =
     current.length > 0 &&
@@ -575,7 +597,8 @@ async function deliverAfterSubscriptionEnd(
       now,
     )
   const allocationIds: string[] = []
-  if (command.generation === 1 && currentVersion === 0)
+  // A geração 1 pode chegar depois de outras (fora de ordem): a escolha dela entra sempre.
+  if (command.generation === 1)
     for (const profileId of [...plan.preselected].sort()) {
       const allocationId = stableAccessId(
         'purchase-allocation',
@@ -601,6 +624,7 @@ async function deliverAfterSubscriptionEnd(
   return receipt
 }
 
+/** Reuses the rights ledger/locks and projection; no provider call or identity lookup under locks. */
 export class DrizzlePurchaseFulfillmentRepository implements PurchaseFulfillment {
   constructor(private readonly db: Database) {}
 
@@ -627,7 +651,12 @@ export class DrizzlePurchaseFulfillmentRepository implements PurchaseFulfillment
       // MP-56: a assinatura já foi encerrada a pedido. O ciclo pago antes do encerramento pode
       // chegar depois dele (reentrega fora de ordem): entra pelos períodos pagos, sem a carência.
       const term = purchaseSourceTerm(command, plan.source.id)
-      if (term && (await subscriptionEndedFor(tx, term)))
+      if (
+        term &&
+        term.baseSourceId === null &&
+        command.component.duration.kind === 'billing_cycle' &&
+        (await subscriptionEndedFor(tx, term))
+      )
         return deliverAfterSubscriptionEnd(tx, {
           command,
           plan,

@@ -107,6 +107,25 @@ describe('MP-56: cobertura da assinatura encerrada a pedido', () => {
       ).toEqual(expected)
   })
 
+  test('a cobertura vigente (até de antes dos períodos gravados) nunca diminui', () => {
+    const legacy = {
+      ...plan.grants[0]!,
+      startsAt: '2026-10-01T12:05:00.000Z',
+      endsAt: '2026-11-01T12:05:00.000Z',
+    }
+    const grants = stoppedSubscriptionGrants(plan, command, periods, 3, [legacy])
+    expect(windows(grants)).toContain('2026-10-01T12:05:00.000Z → 2026-11-01T12:05:00.000Z')
+    // Nada passa do maior fim pago, mesmo com a cobertura vigente.
+    const beyond = {
+      ...legacy,
+      startsAt: '2027-04-01T00:00:00.000Z',
+      endsAt: '2027-06-01T00:00:00.000Z',
+    }
+    expect(windows(stoppedSubscriptionGrants(plan, command, periods, 3, [beyond])).at(-1)).toBe(
+      '2027-03-20T12:05:00.000Z → 2027-04-20T12:05:00.000Z',
+    )
+  })
+
   test('sem período pago, nada a entregar', () => {
     expect(stoppedSubscriptionGrants(plan, command, [], 1)).toBeNull()
   })
