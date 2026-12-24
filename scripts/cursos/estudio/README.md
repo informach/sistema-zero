@@ -170,6 +170,8 @@ Para os cursos de Criação de Jogos da Faísca, a tela do editor existe em peç
 
 Para os cursos do Explorador, a tela vem do player da aula (`captura-explorador.mjs` e `arte_explorador.py`), e a receita de modelo é a de O robô explorador (`receita_robo_explorador.py`). O passo a passo está em [Criação de Jogos do Explorador · produção](../../../docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/README.md).
 
+A mão que toca na tela, em todo vídeo novo, de qualquer faixa, é a `explorador-cv-mao`: vista pelas costas, com o indicador esticado e só o alto dos outros três dedos. A antiga (`faisca-cv-mao`) fica apenas nas sete aulas de Criação de Jogos do Faísca gravadas com ela. O `mao.test.ts` reprova a antiga em qualquer outra receita.
+
 ## Revisão 9
 
 Na sala de pilotos, abra **Conferir os gestos dos 13 avatares**. O recorte mostra Helena e Debinha no primeiro filme a ¼ da velocidade. Use **Movimento** para conferir 25 quadros de cada personagem. Observe a passagem dos punhos por fora dos cachos, o enquadramento das mãos, a continuidade das mangas e a descida. Na primeira parte, confira também os instantes 26,6 s e 30,2 s. Ao alterar uma silhueta, rode `bun scripts/cursos/estudio/gestos.ts` e os testes. Preserve o contato das palmas e a posição de repouso quando alterar outro gesto.
