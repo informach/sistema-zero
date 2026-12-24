@@ -15,7 +15,8 @@ const outputDir = process.env.PLAYWRIGHT_OUTPUT_DIR ?? './.cache/multiplayer-onl
 
 export default defineConfig({
   testDir: './e2e',
-  testMatch: 'multiplayer-editor-online.spec.ts',
+  // A ponte online (MP-21) usa a mesma pilha, com pessoas próprias.
+  testMatch: ['multiplayer-editor-online.spec.ts', 'multiplayer-online-bridge.spec.ts'],
   outputDir,
   forbidOnly: !!process.env.CI,
   retries: 0,

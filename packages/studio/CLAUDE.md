@@ -835,6 +835,14 @@ com120s e o job com20min. O fluxo padrão local continua build+preview no mesmo 
   noutra sala, ao perder o direito e ao sair. A tela usa `buildSavedMultiplayerDocument` com o
   projeto que o servidor conferiu e a execução online (`bridge/onlineExecution.ts`, a mesma
   interface de `localExecution.ts`). O bootstrap do iframe não mudou.
+- A volta da sala ao lobby (`info.status === 'lobby'`: o Recomeçar, ou a rodada que o servidor tirou
+  do ar) revoga a tela da rodada que acabou e tira o quadro, sem sair da sala; a tela nova só monta
+  quando a sala diz que a rodada começou (no lobby, o último estado guardado ainda é o da rodada
+  velha). Até 24/12/2026 a tela ficava "Jogando" no lobby e ninguém conseguia dizer "Estou pronto".
+- Provas da ponte online no navegador (MP-21): `e2e/multiplayer-online-bridge.spec.ts`, na pilha do
+  `playwright.multiplayer-online.config.ts` (fora do `playwright.config.ts`, pelo `testIgnore`), com
+  a sonda só de teste `e2e/fixtures/multiplayer-online-probe/bridgeProbe.ts` (init script: guarda a
+  porta e a função de cada execução do lado do host, forja pacotes e conta timers por ciclo).
 - `@sistemazero/studio/multiplayer-saved-project`: as regras do projeto salvo compiladas no
   servidor (o mesmo compilador, descritor e kernel do laboratório; sem DOM; só JavaScript).
 
