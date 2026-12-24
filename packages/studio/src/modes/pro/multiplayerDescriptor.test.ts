@@ -278,3 +278,38 @@ test('a tabela gerada é a do motor de agora (rode gen:pro-engine-copies)', asyn
   for (const engine of PRO_MULTIPLAYER_ENGINE_IDS)
     expect(PRO_MULTIPLAYER_COPIES.engines[engine].qualified.length).toBeGreaterThan(0)
 })
+
+test('a declaração de attachRun mantém o reconhecimento da cópia anterior intacta', async () => {
+  const { tree } = await proFixture({ engine: 'world-3d' })
+  const path = proMultiplayerCopyPaths('world-3d').sdk
+  const file = tree[path]
+  if (file?.kind !== 'file') throw Error('Falta o Multiplayer')
+  const previous = file.content.replace('    /** @param {unknown} context */\n', '')
+  expect(previous).not.toBe(file.content)
+  expect(PRO_MULTIPLAYER_COPIES.sdk).toContain(digest(previous))
+  expect(PRO_MULTIPLAYER_COPIES.sdk).not.toContain(digest(`${previous} `))
+})
+
+test('o Multiplayer convertido para o Pro passa no checkJs estrito da imagem', async () => {
+  const ts = await import('typescript')
+  const { tree } = await proFixture({ engine: 'world-3d' })
+  const path = proMultiplayerCopyPaths('world-3d').sdk
+  const file = tree[path]
+  if (file?.kind !== 'file') throw Error('Falta o Multiplayer')
+  const options = {
+    strict: true,
+    allowJs: true,
+    checkJs: true,
+    skipLibCheck: true,
+    noEmit: true,
+    types: [],
+    target: ts.ScriptTarget.ESNext,
+  }
+  const host = ts.createCompilerHost(options)
+  const read = host.readFile
+  host.readFile = (name) => (name === path ? file.content : read(name))
+  const program = ts.createProgram([path], options, host)
+  const source = program.getSourceFile(path)
+  expect(source?.text).toBe(file.content)
+  expect(program.getSemanticDiagnostics(source).map((d) => d.messageText)).toEqual([])
+}, 20000)

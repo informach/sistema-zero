@@ -196,6 +196,11 @@ async function currentProMultiplayerEngineCopies(
 export async function currentProMultiplayerInventory(): Promise<ProMultiplayerInventory> {
   const multiplayer = findExtension('multiplayer')
   if (!multiplayer) throw new Error('O Multiplayer não está disponível neste Estúdio.')
+  const sdk = await studioProDigest(await loadExtensionBootstrapScript(multiplayer))
+  // Antes do JSDoc de attachRun, a conversão gravava o mesmo programa sem a anotação.
+  // Só reconheça essa cópia enquanto o programa de hoje for o registrado com a anotação.
+  const annotated = '6dca9ff86e5b1fb51b53e5a20dede6710bf1f46025c3cfc3227bd7ebb0251a98'
+  const previous = '38cca829e86e2b6fb21d2235fd3ce6ae9330185e20564b5fed273741d4d6c65e'
   return {
     engines: {
       'game-2d': await currentProMultiplayerEngineCopies('game-2d'),
@@ -204,7 +209,7 @@ export async function currentProMultiplayerInventory(): Promise<ProMultiplayerIn
       'game-3d-advanced': await currentProMultiplayerEngineCopies('game-3d-advanced'),
       'world-3d': await currentProMultiplayerEngineCopies('world-3d'),
     },
-    sdk: [await studioProDigest(await loadExtensionBootstrapScript(multiplayer))],
+    sdk: sdk === annotated ? [sdk, previous] : [sdk],
   }
 }
 
