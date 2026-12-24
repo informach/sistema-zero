@@ -74,6 +74,9 @@ const conteudo =
 
 const root = document.getElementById('root')
 if (!root) throw Error('Missing visual qualification root')
+// A faixa na raiz, como o menu faz no app: o CSS comum das faixas depende dela.
+document.documentElement.dataset.szFaixaPlataforma = 'explorador'
+
 createRoot(root).render(
   <AppRouterContext.Provider value={router}>
     <PlatformSupports band="explorador" viewerId="11111111-1111-4111-8111-111111111111" readOnly>

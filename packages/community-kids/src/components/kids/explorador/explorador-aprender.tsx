@@ -14,7 +14,7 @@ import {
 } from '@/lib/band-tracks'
 import { fromTrack } from '@/lib/course-return'
 import { cenaComposta } from '../faisca/cena-art'
-import { corDaAreaFaisca, outrasTrilhas, trilhaDoHeroi } from '../faisca/faisca-aprender'
+import { outrasTrilhas, trilhaDoHeroi } from '../faisca/faisca-aprender'
 import { FaiscaBotao } from '../faisca/faisca-parts'
 import { areaIcone } from '../faixa/aprender-faixa'
 import { KidsMascot } from '../mascot'
@@ -46,6 +46,7 @@ export function AprenderExplorador({
 }) {
   const heroi = trilhaDoHeroi(view)
   const outras = outrasTrilhas(view, heroi)
+  const cores = coresDasTrilhas(outras)
   const desafios = aprenderDesafios(view, 'explorador')
   const faixaDoDesafio = desafios[0] ? bandName(desafios[0].band, catalog) : null
   const frasesDoDesafio = faixaDoDesafio
@@ -79,9 +80,9 @@ export function AprenderExplorador({
             />
           }
         >
-          <ul className="m-0 grid list-none gap-6 p-0 sm:grid-cols-2 lg:grid-cols-3">
-            {outras.map((track) => (
-              <OutraTrilha key={track.id} track={track} />
+          <ul className="m-0 grid list-none gap-6 p-0 sm:grid-cols-2 md:grid-cols-3">
+            {outras.map((track, i) => (
+              <OutraTrilha key={track.id} track={track} cor={cores[i] ?? '#1b5cf3'} />
             ))}
           </ul>
         </ExploradorSecao>
@@ -195,8 +196,37 @@ function SuaTrilha({ track }: { track: LearnerTrackView }) {
   )
 }
 
+/** A cor de cada área no Aprender; o verde é da trilha da criança, no alto. */
+const COR_DA_AREA: Readonly<Record<string, `#${string}`>> = {
+  'criacao-de-jogos': '#0b7a54',
+  matematica: '#1b5cf3',
+  computacao: '#6d3bf5',
+  'educacao-financeira': '#b55a00',
+  'lingua-portuguesa': '#c8246f',
+  ciencias: '#0e7c86',
+}
+const CORES_LIVRES = ['#1b5cf3', '#6d3bf5', '#b55a00', '#0e7c86', '#c8246f'] as const
+
+/** Uma cor por trilha, sem repetir enquanto houver cor: duas da mesma área não ficam iguais. */
+export function coresDasTrilhas(
+  tracks: readonly Pick<LearnerTrackView, 'areaSlug'>[],
+): `#${string}`[] {
+  const usadas = new Set<string>()
+  return tracks.map(({ areaSlug }, i) => {
+    const daArea = areaSlug ? COR_DA_AREA[areaSlug] : undefined
+    const cor =
+      daArea && !usadas.has(daArea)
+        ? daArea
+        : (CORES_LIVRES.find((livre) => !usadas.has(livre)) ??
+          CORES_LIVRES[i % CORES_LIVRES.length] ??
+          '#1b5cf3')
+    usadas.add(cor)
+    return cor
+  })
+}
+
 /** Uma das outras trilhas: o bloco de cor inteiro abre o caminho dela. */
-function OutraTrilha({ track }: { track: LearnerTrackView }) {
+function OutraTrilha({ track, cor }: { track: LearnerTrackView; cor: `#${string}` }) {
   const Icone = areaIcone(track.areaSlug)
   const capa = track.items.find((item) => item.coverImageUrl)?.coverImageUrl ?? null
   return (
@@ -205,7 +235,7 @@ function OutraTrilha({ track }: { track: LearnerTrackView }) {
         href={`/trilhas/${track.id}`}
         prefetch={false}
         className="fx-bloco w-full"
-        style={tom(corDaAreaFaisca(track.areaSlug) as `#${string}`)}
+        style={tom(cor)}
       >
         {capa ? (
           <img src={capa} alt="" className="block h-44 w-full bg-white object-cover" />

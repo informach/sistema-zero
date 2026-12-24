@@ -2,7 +2,7 @@ import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouv
 import type { ZappyGreeting } from '@sistemazero/member-shell/lib/zappy-greeting'
 import { ArrowLeft, ChevronRight, type LucideIcon } from 'lucide-react'
 import Link from 'next/link'
-import type { CSSProperties, ReactNode } from 'react'
+import type { CSSProperties, ReactNode, Ref } from 'react'
 import { cn } from '@/lib/cn'
 import { FaiscaApoios } from '../faisca/faisca-apoios'
 import { corDa, type FaiscaParte } from '../faisca/faisca-parts'
@@ -57,24 +57,94 @@ export function ExploradorTopo({
   saudacao,
   voltar,
   direita,
+  direitaSoNoLargo = false,
 }: {
   titulo: string
   fala: readonly string[]
   saudacao?: ZappyGreeting | null | undefined
   voltar?: { href: string; rotulo: string } | undefined
   direita?: ReactNode
+  /** O que fica à direita some no celular e no tablet (os números do Início, que voltam nos cartões). */
+  direitaSoNoLargo?: boolean
 }) {
   return (
+    <LinhaDoTopo
+      volta={voltar ? <VoltarPara {...voltar} soSeta /> : null}
+      titulo={titulo}
+      fala={fala}
+      saudacao={saudacao}
+      direita={direita}
+      direitaSoNoLargo={direitaSoNoLargo}
+    />
+  )
+}
+
+/**
+ * A linha do alto, a mesma em toda página do Explorador: a volta, o título, o Ouvir, o que a tela
+ * puser à direita e os Apoios. No celular o título divide a linha com a volta, o Ouvir e os Apoios,
+ * os três só com o desenho, e o resto do lado direito desce para a linha de baixo. O título nunca
+ * parte uma palavra comum ao meio; a palavra enorme de um nome inventado pode.
+ */
+export function LinhaDoTopo({
+  volta,
+  titulo,
+  fala,
+  saudacao,
+  direita,
+  direitaSoNoLargo = false,
+  semApoios = false,
+  menor = false,
+  tituloRef,
+}: {
+  volta?: ReactNode
+  titulo: string
+  /** Só frases da plataforma: um nome escrito pela criança não entra no Ouvir. */
+  fala: readonly string[]
+  saudacao?: ZappyGreeting | null | undefined
+  direita?: ReactNode
+  direitaSoNoLargo?: boolean
+  semApoios?: boolean
+  /** O título de uma tela aberta dentro da mesma página (um jogo, uma conversa). */
+  menor?: boolean
+  /** Quem troca de tela sem trocar de página leva o foco para o título. */
+  tituloRef?: Ref<HTMLHeadingElement>
+}) {
+  const maior = Math.max(...titulo.split(/\s+/).map((palavra) => palavra.length))
+  const palavraEnorme = maior > 14
+  return (
     <header>
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
-        {voltar ? <VoltarPara {...voltar} soSeta /> : null}
-        <h1 className="sz-display min-w-0 text-4xl break-words md:text-5xl" data-explorador-titulo>
+      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-3 sm:gap-x-4">
+        {volta}
+        <h1
+          ref={tituloRef}
+          tabIndex={tituloRef ? -1 : undefined}
+          className={cn(
+            'sz-display m-0 max-w-full leading-tight outline-none break-words max-sm:flex-1',
+            maior > 11 ? 'text-[1.5rem]' : 'text-[1.875rem]',
+            menor ? 'sm:text-3xl md:text-4xl' : 'sm:text-4xl md:text-5xl',
+            palavraEnorme ? 'min-w-0 max-sm:basis-full' : 'max-sm:min-w-min sm:min-w-0',
+          )}
+          data-explorador-titulo
+        >
           {titulo}
         </h1>
-        <ZappyOuvirButton textos={fala} saudacao={saudacao} className="fx-ouvir min-h-13 px-5" />
-        <div className="ml-auto flex flex-wrap items-center justify-end gap-1.5 sm:gap-2.5">
-          {direita}
-          <FaiscaApoios compactoNoCelular />
+        <ZappyOuvirButton
+          textos={fala}
+          saudacao={saudacao}
+          className="fx-ouvir fx-ouvir--topo min-h-13 shrink-0 px-5"
+        />
+        <div className="contents sm:ml-auto sm:flex sm:min-w-0 sm:flex-wrap sm:items-center sm:justify-end sm:gap-2.5">
+          {direita ? (
+            <div
+              className={cn(
+                'order-last w-full flex-wrap items-center gap-2 sm:order-none sm:w-auto sm:gap-2.5',
+                direitaSoNoLargo ? 'hidden lg:flex' : 'flex',
+              )}
+            >
+              {direita}
+            </div>
+          ) : null}
+          {semApoios ? null : <FaiscaApoios compactoNoCelular />}
         </div>
       </div>
     </header>
@@ -211,7 +281,7 @@ export function ExploradorHeroi({
   return (
     <section
       aria-labelledby={id}
-      className="fx-hero flex flex-col-reverse md:grid md:min-h-[24rem] md:grid-cols-2"
+      className="fx-hero flex flex-col-reverse lg:grid lg:min-h-[24rem] lg:grid-cols-2"
       style={corDa(parte)}
     >
       <div className="flex min-w-0 flex-col justify-center gap-4 p-5 pb-6 md:gap-[1.125rem] md:p-8">
@@ -238,7 +308,7 @@ export function ExploradorHeroi({
           {acoes}
         </div>
       </div>
-      <div className="relative min-h-44 md:min-h-72">
+      <div className="relative min-h-44 md:min-h-80 lg:min-h-72">
         <img src={arte} alt="" className="absolute inset-0 size-full object-cover" />
         {fala ? (
           <div className="absolute top-3 left-3 flex max-w-[calc(100%-1.5rem)] items-center gap-3 md:top-5 md:left-5">

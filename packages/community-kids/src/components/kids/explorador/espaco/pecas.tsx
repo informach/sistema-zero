@@ -1,12 +1,10 @@
-import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
 import { ArrowLeft, ChevronRight, Flame, Heart, type LucideIcon } from 'lucide-react'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { cn } from '@/lib/cn'
-import { FaiscaApoios } from '../../faisca/faisca-apoios'
 import type { FaiscaParte } from '../../faisca/faisca-parts'
 import { FAISCA_FAMILY_WATCH_TEXT } from '../../family-watch-notice'
-import { Ladrilho, OuvirRedondo } from '../pagina'
+import { Ladrilho, LinhaDoTopo, OuvirRedondo } from '../pagina'
 
 /**
  * As peças do Meu espaço, da liga, da ajuda e das oficinas do Explorador (proposta de 24/12/2026,
@@ -44,24 +42,13 @@ export function EspacoTopo({
   semApoios?: boolean
 }) {
   return (
-    <header className="flex flex-wrap items-center gap-x-3.5 gap-y-3">
-      {voltar ? <VoltarQuadrado {...voltar} /> : null}
-      <h1
-        data-explorador-titulo
-        className={cn(
-          'sz-display min-w-0 text-4xl [overflow-wrap:anywhere] md:text-5xl',
-          // No celular o título fica com a linha toda; o Ouvir e os Apoios descem.
-          voltar ? 'max-md:basis-[calc(100%-5rem)]' : 'max-md:basis-full',
-        )}
-      >
-        {titulo}
-      </h1>
-      <ZappyOuvirButton textos={fala} className="fx-ouvir min-h-13 px-5" />
-      <div className="ml-auto flex flex-wrap items-center justify-end gap-2.5">
-        {direita}
-        {semApoios ? null : <FaiscaApoios compactoNoCelular />}
-      </div>
-    </header>
+    <LinhaDoTopo
+      volta={voltar ? <VoltarQuadrado {...voltar} /> : null}
+      titulo={titulo}
+      fala={fala}
+      direita={direita}
+      semApoios={semApoios}
+    />
   )
 }
 

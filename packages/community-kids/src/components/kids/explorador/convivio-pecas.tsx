@@ -16,12 +16,11 @@ import {
 import Link from 'next/link'
 import { type ReactNode, useEffect, useId, useRef, useState } from 'react'
 import { AvatarWithAura } from '@/components/kids/avatar-with-aura'
-import { FaiscaApoios } from '@/components/kids/faisca/faisca-apoios'
 import type { FaiscaParte } from '@/components/kids/faisca/faisca-parts'
 import { KidsMascot, type MascotExpression } from '@/components/kids/mascot'
 import { type AuthorItem, authorText } from '@/components/kids/space-author'
 import { cn } from '@/lib/cn'
-import { Ladrilho, OuvirRedondo, tom } from './pagina'
+import { Ladrilho, LinhaDoTopo, OuvirRedondo, tom } from './pagina'
 
 /**
  * As peças do Mural, do Clube e dos Recados do Explorador (7 e 8 anos, proposta de 24/12/2026): a
@@ -55,8 +54,13 @@ export function TopoConvivio({
     window.scrollTo?.({ top: 0 })
   }, [])
   return (
-    <header>
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
+    <LinhaDoTopo
+      menor
+      tituloRef={ref}
+      titulo={titulo}
+      fala={fala}
+      direita={direita}
+      volta={
         <button
           type="button"
           onClick={onVoltar}
@@ -66,20 +70,8 @@ export function TopoConvivio({
         >
           <ArrowLeft className="size-6" strokeWidth={3} aria-hidden />
         </button>
-        <h1
-          ref={ref}
-          tabIndex={-1}
-          className="sz-display m-0 min-w-0 text-3xl outline-none [overflow-wrap:anywhere] md:text-4xl"
-        >
-          {titulo}
-        </h1>
-        <ZappyOuvirButton textos={fala} className="fx-ouvir min-h-13 px-5" />
-        <div className="ml-auto flex min-w-0 flex-wrap items-center justify-end gap-2.5">
-          {direita}
-          <FaiscaApoios compactoNoCelular />
-        </div>
-      </div>
-    </header>
+      }
+    />
   )
 }
 

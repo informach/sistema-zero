@@ -5197,3 +5197,10 @@ tentativas param a tela (`pinRefused`); erro de conexão nunca marca o campo.
 - Texto escrito por pessoa usa `OuvirTexto` (voz do aparelho), nunca o serviço de voz.
 - CSS em `explorador-convivio.css`; o que disputa com o botão da ui fica fora de camada.
 - Prova: `node tests/explorador-convivio-browser.mjs --fotos [--so=clube]`.
+
+## O alto das páginas do Explorador (24/12/2026)
+
+Toda página usa `LinhaDoTopo` (`explorador/pagina.tsx`): `ExploradorTopo`, `EspacoTopo` e `TopoConvivio` são
+só a volta de cada uma. No celular o Ouvir e os Apoios ficam só com o desenho e o resto do lado direito desce.
+O Ouvir do Explorador é pintado em `explorador.css`, fora de camada: as utilitárias do botão da ui ganham da
+regra em camada do `fx-ouvir`. As cores das "Outras trilhas" vêm de `coresDasTrilhas`, sem repetir.

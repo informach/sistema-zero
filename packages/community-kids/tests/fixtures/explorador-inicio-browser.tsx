@@ -523,6 +523,9 @@ const TELAS: Record<string, () => ReactNode> = {
 const root = document.getElementById('root')
 if (!root) throw Error('Missing visual qualification root')
 const Tela = TELAS[tela]
+// A faixa na raiz, como o menu faz no app: o CSS comum das faixas depende dela.
+document.documentElement.dataset.szFaixaPlataforma = 'explorador'
+
 createRoot(root).render(
   <AppRouterContext.Provider value={router}>
     <SearchParamsContext.Provider value={new URLSearchParams()}>

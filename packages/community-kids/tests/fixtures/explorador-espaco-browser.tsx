@@ -496,6 +496,9 @@ const TELAS: Record<string, () => ReactNode> = {
 
 const raiz = document.getElementById('root')
 if (!raiz) throw new Error('Falta a raiz da prova do Meu espaço.')
+// A faixa na raiz, como o menu faz no app: o CSS comum das faixas depende dela.
+document.documentElement.dataset.szFaixaPlataforma = 'explorador'
+
 createRoot(raiz).render(
   <AppRouterContext.Provider value={router as never}>
     <PlatformSupports band="explorador" viewerId={EU} readOnly={false}>

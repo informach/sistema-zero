@@ -109,6 +109,7 @@ export function ExploradorInicio({
               : 'Vamos continuar de onde você parou?',
         ]}
         direita={!primeiraVez && numeros ? <NumerosDoAlto numeros={numeros} /> : null}
+        direitaSoNoLargo
       />
       {live ? <EncontroDeHoje live={live} /> : null}
       {faltouOQueFazer ? (
@@ -411,7 +412,9 @@ function SeuDiaEmCartoes({
       <div
         className={cn(
           'grid gap-5',
-          quantos === 3 ? 'md:grid-cols-2 xl:grid-cols-3' : quantos === 2 && 'md:grid-cols-2',
+          quantos === 3
+            ? 'md:grid-cols-2 md:max-xl:[&>:last-child]:col-span-2 xl:grid-cols-3'
+            : quantos === 2 && 'md:grid-cols-2',
         )}
       >
         {dias ? (
@@ -558,30 +561,34 @@ export function CriacaoDoExplorador({ creation }: { creation: HomeCreation }) {
   const ferramenta = creation.tool ? FAISCA_FERRAMENTA[creation.tool] : null
   const parte = ferramenta?.parte ?? 'criar'
   const Icone = ferramenta?.Icone ?? Shapes
+  const tipo = (creation.tool && TIPO_DA_CRIACAO[creation.tool]) ?? 'Jogo'
   return (
     <Link
       href={creation.href}
       prefetch={false}
-      className="fx-carta flex h-full flex-col p-2.5 transition-transform hover:-translate-y-0.5 motion-reduce:transition-none"
+      className="fx-carta flex h-full items-center p-2.5 transition-transform sm:flex-col sm:items-stretch hover:-translate-y-0.5 motion-reduce:transition-none"
     >
-      <span className="relative block aspect-[4/3] overflow-hidden rounded-[1.25rem] bg-(--sz-ground-alt)">
+      <span className="relative block aspect-[4/3] overflow-hidden max-sm:w-28 max-sm:shrink-0 rounded-[1.25rem] bg-(--sz-ground-alt)">
         {creation.coverImageUrl ? (
           <img src={creation.coverImageUrl} alt="" className="size-full bg-white object-contain" />
         ) : (
           <span className="grid size-full place-items-center">
-            <ToolArt tool={creation.tool ?? 'estudio-completo'} className="size-24" />
+            <ToolArt tool={creation.tool ?? 'estudio-completo'} className="size-16 sm:size-24" />
           </span>
         )}
         <span
-          className="absolute top-2.5 left-2.5 inline-flex min-h-8 items-center gap-1.5 rounded-full bg-(--fx-cor) px-3 font-black text-sm text-white shadow-[0_0_0_2px_#fff]"
+          className="absolute top-2.5 left-2.5 hidden sm:inline-flex min-h-8 items-center gap-1.5 rounded-full bg-(--fx-cor) px-3 font-black text-sm text-white shadow-[0_0_0_2px_#fff]"
           style={corDa(parte)}
         >
           <Icone className="size-4" strokeWidth={2.6} aria-hidden />
-          {(creation.tool && TIPO_DA_CRIACAO[creation.tool]) ?? 'Jogo'}
+          {tipo}
         </span>
       </span>
-      <span className="sz-display px-2 pt-4 pb-2.5 text-[1.375rem] leading-tight [overflow-wrap:anywhere]">
-        {creation.title}
+      <span className="min-w-0 max-sm:flex-1 max-sm:px-3.5 sm:px-2 sm:pt-4 sm:pb-2.5">
+        <span className="sz-display block text-[1.375rem] leading-tight [overflow-wrap:anywhere]">
+          {creation.title}
+        </span>
+        <span className="mt-0.5 block font-bold text-(--sz-ink-muted) sm:hidden">{tipo}</span>
       </span>
     </Link>
   )
@@ -602,7 +609,7 @@ function MinhasCriacoes({
       verMais={creations.length ? { href: '/criar', rotulo: 'Ver todas' } : null}
     >
       {creations.length ? (
-        <ul className="m-0 grid list-none gap-5 p-0 sm:grid-cols-2 md:grid-cols-3">
+        <ul className="m-0 grid list-none gap-3.5 p-0 sm:grid-cols-2 sm:gap-5 md:grid-cols-3">
           {creations.slice(0, 3).map((creation) => (
             <li key={`${creation.href}|${creation.title}`} className="sm:max-md:nth-3:hidden">
               <CriacaoDoExplorador creation={creation} />
