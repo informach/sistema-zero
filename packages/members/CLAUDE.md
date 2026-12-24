@@ -3242,6 +3242,25 @@ extra numa base vigente termina junto do acesso da base (`existingBaseTemplates`
 fim pago + carência). Teste: o bloco "proposta Família: carência de 7 dias após o fim pago" em
 `tests/unit/purchase-delivery-existing-base.test.ts`.
 
+## Oferta completa da Comunidade Kids nas bibliotecas (24/12/2026)
+
+Nas famílias antigas, o Auth identifica a conta que sustenta o direito (`family_legacy`).
+Na ausência de cobertura específica (`not_covered`), o player consulta uma vez por operação
+a oferta mensal ou anual da Comunidade Kids dessa conta. A matrícula de todos os cursos Kids
+e a oferta precisam coincidir no snapshot, estar vigentes e sem revogação. Vale igualmente para
+concessão manual, pagamento e assinatura. Apenas o SKU ou a chave de cursos não basta.
+
+A listagem, a ficha e o início e a retomada individuais usam a mesma prova. A chave de
+abertura é específica da matrícula, perfil e biblioteca. Não gera licença adicional nem
+prorrogação. No instante do vencimento, ou se revogada antes, a oferta deixa de valer inclusive
+para tentativas abertas. O histórico continua guardado. Sem vencimento registrado, vale até
+revogação. Outros direitos independentes conservam as próprias datas. A auditoria da consulta de
+licença específica pode registrar `not_covered` antes da verificação da oferta completa.
+
+Não se aplica a contas de instituição, duplas, nem substitui os controles do responsável,
+a alocação por perfil ou a retirada de conteúdo. Antes da promoção, conferir com
+`tests/db/activity-attempts.test.ts` e os fluxos do mapa no Kids.
+
 ## Catálogo digital da assinatura familiar (04/12/2026)
 
 O pacote familiar emite um grant `{kind:'digital_catalog', audience:'family'}`

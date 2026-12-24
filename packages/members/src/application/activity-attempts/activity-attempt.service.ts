@@ -240,6 +240,10 @@ export class ActivityAttemptService {
       library: Library
       catalogue: ActivityCatalogueReader
       studyOrigin?: LearnerLegacyAccessOriginAuthority
+      communityOffer?: (
+        accountId: string,
+        now: Date,
+      ) => Promise<{ id: string; expiresAt: Date | null } | null>
       access: AccessReader & { forLibraryPage?(): AccessReader }
       continuity?: Pick<WorkContinuityService, 'prepareStart'>
       rules: ActivityRuleSource
@@ -268,38 +272,61 @@ export class ActivityAttemptService {
     )
   }
 
-  // A decisão normal vem primeiro. Só a ausência de cobertura comercial permite consultar
-  // o vínculo atual da equipe. O identificador de estudo é restrito à conta, perfil e biblioteca.
-  // Não é uma concessão transferível nem produz continuidade 30/90.
-  private readonly studyProofs = new WeakMap<ActivityLearner, Promise<boolean>>()
+  // Somente após not_covered. A origem do Auth e a oferta são lidas uma vez por
+  // operação, nunca reutilizadas em outra requisição (inclusive ao retomar).
+  private readonly studyProofs = new WeakMap<
+    ActivityLearner,
+    Promise<{ kind: 'team' | 'family'; source: string } | null>
+  >()
 
-  async teamLibraryKey(learner: ActivityLearner, libraryId: string) {
+  private async resolveStudyProof(learner: ActivityLearner) {
     const authority = this.deps.studyOrigin
+    if (!authority) return null
+    const origin = await resolveRecordedLearningOrigin(
+      captureLearningStorageWindow(learner.storage, this.deps.clock),
+      authority,
+    )
+    learner.limitTo(origin.deadline)
     if (
-      !authority ||
-      !learner.teamCandidate ||
-      learner.actor.userId !== learner.accountId ||
-      learner.context.scope.verifiedActor.supportCaseId !== null
+      learner.teamCandidate &&
+      learner.actor.userId === learner.accountId &&
+      learner.context.scope.verifiedActor.supportCaseId === null &&
+      origin.teamAccess?.accountId === learner.accountId
     )
+      return { kind: 'team' as const, source: learner.accountId }
+    // A família com alocação por perfil continua precisando do vínculo próprio.
+    if (!origin.familyLegacy || !origin.accountId || !learner.familyId || !this.deps.communityOffer)
       return null
+    const offer = await this.deps.communityOffer(origin.accountId, this.deps.clock())
+    if (!offer) return null
+    if (offer.expiresAt) learner.limitTo(offer.expiresAt.getTime())
+    return { kind: 'family' as const, source: offer.id }
+  }
+
+  private async supplement(learner: ActivityLearner, libraryId: string, listed = false) {
     learner.assertCurrent()
-    let proof = this.studyProofs.get(learner)
-    if (!proof) {
-      proof = resolveRecordedLearningOrigin(
-        captureLearningStorageWindow(learner.storage, this.deps.clock),
-        authority,
-      ).then((origin) => {
-        learner.limitTo(origin.deadline)
-        return origin.teamAccess?.accountId === learner.accountId
-      })
-      this.studyProofs.set(learner, proof)
+    let pending = this.studyProofs.get(learner)
+    if (!pending) {
+      pending = this.resolveStudyProof(learner)
+      this.studyProofs.set(learner, pending)
     }
-    if (!(await proof) || !(await this.deps.catalogue.library(learner, libraryId))) return null
+    const proof = await pending
+    if (!proof || (!listed && !(await this.deps.catalogue.library(learner, libraryId)))) return null
     learner.assertCurrent()
-    return deterministicSourceId(
-      'c2584458-d05b-43d5-bbdd-92b16e808c64',
-      [learner.accountId, learner.profileId, libraryId].join(':'),
-    )
+    // Chave de abertura, não um grant transferível. Não cria extensão de 30/90 dias.
+    return {
+      kind: proof.kind,
+      key: deterministicSourceId(
+        proof.kind === 'team'
+          ? 'c2584458-d05b-43d5-bbdd-92b16e808c64'
+          : 'f3e4dd67-1280-4426-a742-d824a8d828a7',
+        [proof.source, learner.profileId, libraryId].join(':'),
+      ),
+    }
+  }
+
+  async supplementalLibraryKey(learner: ActivityLearner, libraryId: string) {
+    return (await this.supplement(learner, libraryId))?.key ?? null
   }
 
   /**
@@ -314,7 +341,7 @@ export class ActivityAttemptService {
     attemptId: string | null,
   ) {
     const admission = await this.individualAccess(learner, libraryId, action, attemptId, false)
-    if ('teamKey' in admission) throw new ActivityAccessDeniedError()
+    if ('supplement' in admission) throw new ActivityAccessDeniedError()
     return admission
   }
 
@@ -345,8 +372,8 @@ export class ActivityAttemptService {
       return learner.admit(library)
     }
     if (solo && library.status === 'denied' && library.reason === 'not_covered') {
-      const teamKey = await this.teamLibraryKey(learner, libraryId)
-      if (teamKey) return { teamKey }
+      const supplement = await this.supplement(learner, libraryId)
+      if (supplement) return { supplement }
     }
     if (attemptId && action !== 'start') {
       const work = await this.deps.access.decide({
@@ -405,7 +432,7 @@ export class ActivityAttemptService {
     const cards = await qualifyCataloguePage(
       page.items,
       async (library): Promise<LearnerLibraryCard | null> => {
-        const license = await this.resolveLicense(learner, library.libraryId, access)
+        const license = await this.resolveLicense(learner, library.libraryId, access, true)
         return license ? { ...library, libraryLicenseId: license } : null
       },
     )
@@ -425,6 +452,7 @@ export class ActivityAttemptService {
     learner: ActivityLearner,
     libraryId: string,
     access: AccessReader,
+    listed = false,
   ): Promise<string | null> {
     learner.assertCurrent()
     const decision = await access.decide({
@@ -434,7 +462,9 @@ export class ActivityAttemptService {
     })
     if (decision.status === 'temporarily_unavailable') throw new ActivityAccessUnavailableError()
     if (decision.status !== 'allowed')
-      return decision.reason === 'not_covered' ? this.teamLibraryKey(learner, libraryId) : null
+      return decision.reason === 'not_covered'
+        ? ((await this.supplement(learner, libraryId, listed))?.key ?? null)
+        : null
     if (!decision.actions.includes('read')) throw new ActivityAccessUnavailableError()
     learner.admit(decision)
     const license = decision.sourceGrantIds[0]
@@ -448,7 +478,7 @@ export class ActivityAttemptService {
     const library = await this.deps.catalogue.library(learner, libraryId)
     if (!library) throw attemptErrors.notFound()
     const decision = await this.individualAccess(learner, libraryId, 'start', null)
-    const license = 'teamKey' in decision ? decision.teamKey : decision.sourceGrantIds[0]
+    const license = 'supplement' in decision ? decision.supplement.key : decision.sourceGrantIds[0]
     if (!license) throw new ActivityAccessUnavailableError()
     learner.assertCurrent()
     return LearnerLibraryAccessSchema.parse({ ...library, libraryLicenseId: license })
@@ -588,15 +618,19 @@ export class ActivityAttemptService {
     const pinned = await this.startable(command.revisionId, command.variantId)
     const decision = await this.individualAccess(learner, pinned.revision.libraryId, 'start', null)
     if (
-      'teamKey' in decision
-        ? decision.teamKey !== licenseId
+      'supplement' in decision
+        ? decision.supplement.key !== licenseId
         : !decision.sourceGrantIds.includes(licenseId)
     )
       throw new ActivityAccessDeniedError()
-    const source = this.soloOrigin(learner, licenseId, 'teamKey' in decision)
+    const source = this.soloOrigin(
+      learner,
+      licenseId,
+      'supplement' in decision && decision.supplement.kind === 'team',
+    )
     const policy = this.policy(pinned, command.variantId)
     const originalStart =
-      'teamKey' in decision
+      'supplement' in decision
         ? null
         : await this.prepareStart(
             learner,
@@ -692,16 +726,20 @@ export class ActivityAttemptService {
     const pinned = await this.startable(currentId, nextVariant)
     const decision = await this.individualAccess(learner, pinned.revision.libraryId, 'start', null)
     const licenseId =
-      'teamKey' in decision
-        ? decision.teamKey
+      'supplement' in decision
+        ? decision.supplement.key
         : decision.sourceGrantIds.includes(previous.libraryLicenseId)
           ? previous.libraryLicenseId
           : decision.sourceGrantIds[0]
     if (!licenseId) throw new ActivityAccessDeniedError()
-    const source = this.soloOrigin(learner, licenseId, 'teamKey' in decision)
+    const source = this.soloOrigin(
+      learner,
+      licenseId,
+      'supplement' in decision && decision.supplement.kind === 'team',
+    )
     const policy = this.policy(pinned, nextVariant)
     const originalStart =
-      'teamKey' in decision
+      'supplement' in decision
         ? null
         : await this.prepareStart(
             learner,
