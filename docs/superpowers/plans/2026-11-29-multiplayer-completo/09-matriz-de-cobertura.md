@@ -102,7 +102,7 @@ O estado abaixo acompanha a implementação autorizada em 29/11/2026. Dependênc
 | MP-25 | Corte temporal e revogações | 13,14,18,23,24 | [ ] |
 | MP-26 | Todos os players | 10,11,21,25 | [x] [Recibo](../../../qa/multiplayer/MP-26-autorizacao-comum-20261224.md); a regra decide na staging e é observada fora dela |
 | MP-27 | Revisões retidas no runtime | 18,23,26 | [x] [Recibo](../../../qa/multiplayer/MP-27-revisao-retida-20261224.md); código do Worker sem deploy |
-| MP-28 | Regra de hospedagem sem transição (sem clientes reais) | 10-13,26,27 | [ ] [Prévia e ligação prontas](../../../qa/multiplayer/MP-28-regra-de-hospedagem-20261224.md); falta rodar a prévia da staging e mostrá-la à dona |
+| MP-28 | Regra de hospedagem sem transição (sem clientes reais) | 10-13,26,27 | [x] [Prévia da staging mostrada à dona e regra ligada na staging em 24/12](../../../qa/multiplayer/MP-28-regra-de-hospedagem-20261224.md) |
 | MP-29 | Blocos e JS | 02,03,08 | [x] [Aceite local e revisão](../../../qa/multiplayer/MP-29.md), `9aa81f884` |
 | MP-30 | Catálogo/codecs Python | 08,22,29 | [ ] [Integração parcial e achados](../../../qa/multiplayer/MP-30.md); [namespace e backend comum qualificados](../../../qa/multiplayer/MP-30-sdk-python-20261205.md); [fundação de execução qualificada](../../../qa/multiplayer/MP-30-runtime-fundacao-20261205.md); [referências e adoção Turtle qualificadas](../../../qa/multiplayer/MP-30-turtle-adocao-20261205.md). Donos protegidos, controlador Turtle e entrada privada no interpretador foram qualificados; [composição e correções](../../../qa/multiplayer/MP-30-turtle-instalacao-interpretador-20261205.md). [Composição protegida do Frame Turtle](../../../qa/multiplayer/MP-30-turtle-sessao-frame-20261205.md) qualificada e incorporada. [Supervisor/Worker e callbacks serializados](../../../qa/multiplayer/MP-30-turtle-worker-ciclo-20261205.md) incorporados como componente. [Bootstrap real Turtle e uma execução Pyodide qualificados](../../../qa/multiplayer/MP-30-turtle-bootstrap-pyodide-20261205.md), `51777f1abf`. Entrada real do editor, quatro Frames, aceites completos, demais motores e release permanecem pendentes. [Repasse após parada solicitada](../../../qa/multiplayer/REPASSE-MP30-MP38-20261205.md). |
 | MP-31 | Formato e publicação | 02,08,27,29,30 | [ ] [Persistência local e revisão da integração](../../../qa/multiplayer/integracao-editor-20261202.md) |
@@ -123,8 +123,8 @@ O estado abaixo acompanha a implementação autorizada em 29/11/2026. Dependênc
 | MP-46 | Onboarding patrocinado | 15,19,45 | [ ] |
 | MP-47 | Painéis de supervisão | 14,25,26,45 | [ ] |
 | MP-48 | Admin e moderação | 19,24-27 | [ ] |
-| MP-49 | Pacote local do "Baixar fonte" | 22,39-43 | [ ] |
-| MP-50 | Web export/Pro | 21,22,27,31,44,49 | [ ] |
+| MP-49 | Pacote local do "Baixar fonte" | 22,39-43 | [ ] [Servidor da sala, `sz`, kernel pelo wasmtime e os cinco motores nos três modos (Windows, Linux; macOS com o Raylib sem janela)](../../../qa/multiplayer/MP-49-PACOTE-LOCAL-20261224.md); falta a conferência da dona: o botão "Baixar" no navegador, quatro computadores numa rede de casa e o Raylib com janela num Mac |
+| MP-50 | Web export/Pro | 21,22,27,31,44,49 | [ ] [Cópia exportada e lançador](../../../qa/multiplayer/MP-50-EXPORT-WEB-20261224.md): a cópia (clássico e Pro) não fala com as salas, avisa da dependência online e abre só o player oficial da publicação; harness `--target=web-export` nos dez motores e três modos e e2e em origem externa, arquivo local e quadro sem pop-up. Falta a sala a partir do player (MP-45), a cópia web Python (recusada até uma release do ambiente com o `sz` da cópia) e a ponte do Pro com o host (prévia, laboratório, sala e publicação com o SDK real). |
 | MP-51 | Trinta exemplos | 34-44,49,50 | [ ] |
 | MP-52 | Zappy e ajuda | 29,30,51 | [ ] |
 | MP-53 | Artefatos verificáveis | 01,49,50 | [ ] |

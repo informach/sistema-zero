@@ -13,6 +13,7 @@
     "Conferir declarações portáteis da conversão Pro",
     "Conferir cópias dos motores que abrem a partida no Pro",
     "Conferir bootstrap portátil do Multiplayer",
+    "Conferir o pacote local do Multiplayer Python",
     "Verificar barreira de manutenção",
     "Conferir SIGTERM dos serviços nos runtimes implantados",
     "Auditar dependências da imagem do Studio Pro",

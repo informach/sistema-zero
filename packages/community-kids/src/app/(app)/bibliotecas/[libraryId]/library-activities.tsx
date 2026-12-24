@@ -198,6 +198,7 @@ function Lista({
           {catalog.page.items.map((item) => (
             <li key={item.activityId}>
               <Link
+                prefetch={false}
                 href={activityHref(libraryId)(item)}
                 className="kids-carta flex min-h-11 flex-col gap-1 p-4"
               >

@@ -7,6 +7,7 @@
     "./authoring": "./src/authoring/index.ts",
     "./bridge": "./src/bridge/index.ts",
     "./effects": "./src/prediction/effects.ts",
+    "./export-launcher": "./src/export-launcher.ts",
     "./transport": "./src/transport.ts",
     "./host": "./src/host.ts",
     "./room-protocol": "./src/room-protocol.ts",

@@ -13,6 +13,12 @@ export function prepareSourceDownload(
 ) {
   const runtimeCatalog = captureSourceExportCatalog(options.runtimeCatalog)
   return prepareProjectDownload(store, pending, signal, (snapshot, combined) =>
-    exportProjectSource(snapshot, { signal: combined, runtimeCatalog }),
+    exportProjectSource(snapshot, {
+      signal: combined,
+      runtimeCatalog,
+      pythonMultiplayer: options.pythonMultiplayer,
+      ...(options.platformOrigin ? { platformOrigin: options.platformOrigin } : {}),
+      ...(options.publicationPlayId ? { publicationPlayId: options.publicationPlayId } : {}),
+    }),
   )
 }

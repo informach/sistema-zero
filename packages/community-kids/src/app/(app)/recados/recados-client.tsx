@@ -105,6 +105,7 @@ export function RecadosClient({
           {threads.map((t) => (
             <li key={t.id}>
               <Link
+                prefetch={false}
                 href={`/recados/${t.id}`}
                 className={cn(
                   'fx-carta flex items-center gap-4 p-4 md:p-5',
@@ -160,6 +161,7 @@ export function RecadosClient({
           {threads.map((t) => (
             <li key={t.id}>
               <Link
+                prefetch={false}
                 href={`/recados/${t.id}`}
                 className="kids-carta kid-pop flex items-center gap-4 rounded-[1.25rem] p-5 transition-shadow hover:ring-2 hover:ring-primary"
               >

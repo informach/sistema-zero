@@ -24,7 +24,7 @@ import { simulatorCopy } from '../simulator/panelCopy'
 import { openLocalRoom } from '../simulator/roomClient'
 import type { PlayerSlot } from '../simulator/types'
 import { compileForLab } from './labCompile'
-import { LabProblem, labSupport, loadCommittedKernel } from './labInputs'
+import { type LabProblem, labSupport, loadCommittedKernel } from './labInputs'
 import { pythonReleaseOpensMultiplayer } from './labPython'
 import {
   createLabSession,
@@ -140,7 +140,6 @@ export function EditorMultiplayerPanel(): JSX.Element {
     /** As telas Python: uma execução protegida por vaga, com a admissão da partida. */
     function pythonHost(): LabPythonHost | undefined {
       if (!stores) return undefined
-      const store = stores.project
       return {
         supports(project, engineId) {
           return pythonReleaseOpensMultiplayer(
@@ -156,50 +155,16 @@ export function EditorMultiplayerPanel(): JSX.Element {
           return (await preparePythonExecutionSnapshot(project, { signal })).revision
         },
         async parser(project, revision, signal) {
-          const current = host.current.environment
-          const manifest = (project as { runtime?: { manifestSha256?: string } }).runtime
-            ?.manifestSha256
-          if (!current || !manifest)
-            throw new LabProblem(
-              'python-editor',
-              'O editor não tem o ambiente Python deste projeto.',
-            )
-          const resolved = await current.resolvePythonAnalysis(
-            project as Parameters<typeof current.resolvePythonAnalysis>[0],
+          const { openPythonAnalysisParser } = await import('./analysisParserHost')
+          return openPythonAnalysisParser({
+            environment: host.current.environment,
+            project,
+            revision,
             signal,
-          )
-          const [{ preparePythonAnalysisSession }, { createAnalysisPythonParser }] =
-            await Promise.all([
-              import('../../../python/language/session'),
-              import('../../../python/language/analysisParser'),
-            ])
-          const frame = window.document.createElement('iframe')
-          frame.title = t('lab.analysis')
-          frame.hidden = true
-          window.document.body.append(frame)
-          try {
-            const session = await preparePythonAnalysisSession({
-              frame,
-              ...resolved,
-              runtimeManifestSha256: manifest,
-              signal,
-            })
-            return {
-              parser: createAnalysisPythonParser({
-                session,
-                projectId: project.id,
-                revision,
-                instanceId: 'multiplayer-lab',
-              }),
-              dispose() {
-                session.dispose()
-                frame.remove()
-              },
-            }
-          } catch (error) {
-            frame.remove()
-            throw error
-          }
+            title: t('lab.analysis'),
+            instanceId: 'multiplayer-lab',
+            document: window.document,
+          })
         },
         mount(slot, admission, report, compiled) {
           void (async () => {
