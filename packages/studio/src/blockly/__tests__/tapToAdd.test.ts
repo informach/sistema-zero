@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { DOCK_RESERVE_PX, freeColumnSpot, revealBox } from '../tapToAdd'
+import { DOCK_RESERVE_PX, freeColumnSpot, makeRoomBelow, revealBox } from '../tapToAdd'
 
 const box = (left: number, top: number, right: number, bottom: number) => ({
   left,
@@ -53,5 +53,40 @@ describe('tocar para pôr: a pilha à vista (F5)', () => {
     const shown = revealBox(tall, view, 1)
     expect(shown.bottom).toBe(1500)
     expect(shown.bottom - shown.top).toBe(600 - 32)
+  })
+})
+
+describe('tocar para pôr: a pilha que cresce não cobre a vizinha', () => {
+  test('quem não é alcançada fica onde a criança deixou', () => {
+    expect(makeRoomBelow(box(40, 40, 300, 200), [box(40, 210, 300, 400)])).toEqual([null])
+  })
+
+  test('a de baixo desce e guarda o vão de sempre', () => {
+    const grown = box(40, 40, 300, 260)
+    expect(makeRoomBelow(grown, [box(40, 240, 300, 400)])).toEqual([{ dx: 0, dy: 60 }])
+  })
+
+  test('a que desceu empurra a seguinte, e a coluna do lado não se mexe', () => {
+    const others = [box(40, 440, 300, 600), box(400, 40, 600, 700), box(40, 240, 300, 400)]
+    expect(makeRoomBelow(box(40, 40, 300, 260), others)).toEqual([
+      { dx: 0, dy: 60 },
+      null,
+      { dx: 0, dy: 60 },
+    ])
+  })
+
+  test('a que desceu não para em cima de quem já estava lá', () => {
+    // A segunda é larga, começa mais no alto e fica no caminho de quem desce.
+    const others = [box(40, 240, 300, 300), box(200, 270, 600, 500)]
+    const [first, second] = makeRoomBelow(box(40, 40, 190, 260), others)
+    const at = { top: 240 + first!.dy, bottom: 300 + first!.dy }
+    const wide = { top: 270 + (second?.dy ?? 0), bottom: 500 + (second?.dy ?? 0) }
+    expect(at.bottom <= wide.top || at.top >= wide.bottom).toBe(true)
+  })
+
+  test('na mesma altura, a vizinha vai para a direita', () => {
+    expect(makeRoomBelow(box(40, 40, 380, 200), [box(340, 40, 600, 200)])).toEqual([
+      { dx: 80, dy: 0 },
+    ])
   })
 })

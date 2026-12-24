@@ -135,6 +135,8 @@ Pedido dela: a mesa era 3D e os personagens prontos eram figuras planas em pé. 
   Cena Viva no topo. Saem a linha "Cena Viva", Pesquisar, Blocos deste jogo (empurrava as gavetas no primeiro
   bloco) e as Áreas (ofereciam "Ao iniciar", onde bloco da Cena Viva não encaixa). Outros blocos liberados
   ficam embaixo, com as Áreas. Categoria dentro de categoria começa no Construtor (Jogo 2D).
+- **Tocar para pôr abre espaço** (`makeRoomBelow`, `blockly/tapToAdd.ts`, também na Faísca): a pilha que cresce
+  empurra para baixo a que ela cobriria, no mesmo Desfazer do toque. `passos-cena-viva.mjs` reprova pilha em cima de pilha.
 - **A paleta igual não se refaz** (`faiscaKey` no `BlocklyPanel`); ao trocar de personagem ela se refaz e
   `keepCenaDrawerOpen` devolve a gaveta aberta.
 - **Barra de baixo:** `useClassicDockTabs` (`components/layout/classicDockTabs.ts`) diz as abas; sem aba, a
