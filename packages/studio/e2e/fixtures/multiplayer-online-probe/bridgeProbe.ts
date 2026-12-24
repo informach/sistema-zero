@@ -59,10 +59,11 @@ export interface BridgeProbeApi {
 
 export function bridgeProbe(options: BridgeProbeOptions): void {
   const HEADER = 30
-  const nativeSetTimeout = window.setTimeout.bind(window)
-  const nativeSetInterval = window.setInterval.bind(window)
-  const nativeClearTimeout = window.clearTimeout.bind(window)
-  const nativeClearInterval = window.clearInterval.bind(window)
+  // As assinaturas do DOM (o id é um número), não as do Bun.
+  const nativeSetTimeout: Window['setTimeout'] = window.setTimeout.bind(window)
+  const nativeSetInterval: Window['setInterval'] = window.setInterval.bind(window)
+  const nativeClearTimeout: Window['clearTimeout'] = window.clearTimeout.bind(window)
+  const nativeClearInterval: Window['clearInterval'] = window.clearInterval.bind(window)
 
   if (window !== window.top) {
     // Um quadro do jogo (srcdoc, origem `null`). Só a janela hostil silencia o jogo.
@@ -134,7 +135,8 @@ export function bridgeProbe(options: BridgeProbeOptions): void {
     timer: number | null
   }
   const channels: Channel[] = []
-  const wrappers = new WeakMap<MessagePort, Map<Listener, EventListener>>()
+  type Wrapper = (this: MessagePort, event: Event) => unknown
+  const wrappers = new WeakMap<MessagePort, Map<Listener, Wrapper>>()
   const forged = new WeakSet<Uint8Array>()
   const nativeAdd = MessagePort.prototype.addEventListener
   const nativeRemove = MessagePort.prototype.removeEventListener
@@ -178,7 +180,7 @@ export function bridgeProbe(options: BridgeProbeOptions): void {
       return Reflect.apply(nativeAdd, this, [type, listener, options])
     const original = listener as Listener
     let channel: Channel | null = null
-    const wrapper = function (this: MessagePort, event: Event) {
+    const wrapper: Wrapper = function (this: MessagePort, event: Event) {
       const data: unknown = (event as MessageEvent).data
       if (!isPacket(data)) return original.call(this, event as MessageEvent)
       if (!channel) {
