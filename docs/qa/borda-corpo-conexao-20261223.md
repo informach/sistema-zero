@@ -111,3 +111,19 @@ Numa execução com a máquina livre, o corpo lido deu 0,15 ms (1 KiB) e 7,6 ms 
   (`integration/*`, `multiplayer-wss`, `audit-stage`, `auth-*`, `hmac-consumer-routes`, `pipeline`,
   `transforms`, `proxy-cancellation`, `protected-route-telemetry`) passaram. O typecheck do
   api-gateway e o do marketing passaram, e o Biome também.
+
+## Decisões tomadas pela recomendação
+
+Nada aqui precisou do `packages/core`. Para conferir:
+
+1. Ler o corpo na borda antes de repassar, em vez de `keepalive: false` em todo pedido com corpo. As
+   duas corrigem, mas o `keepalive: false` dobra a latência dos pedidos pequenos (medida acima).
+2. O `maxBodyBytes` da rota passa a valer também para o corpo chunked (413). Antes ele só valia
+   para o `Content-Length` declarado, e o corpo chunked maior que o teto da rota chegava ao serviço.
+3. O `ensureRawBody` passou a ler pelo `Response`, porque o pedido do cliente que cai no meio do
+   corpo ficava pendente para sempre. É um defeito do mesmo lugar, achado no teste.
+4. O PUT do upload ao Drive (`marketing`) vai com `keepalive: false`, e não com o corpo lido: o
+   vídeo chega a 2 GB.
+5. Corpo em bytes continua sem retry, como era em stream. Não ampliei o retry dos PUT/DELETE.
+6. Os dois JSON de aula sem formatação que reprovam o `ci-demais` (Biome) são da outra frente e
+   também reprovam na origin/staging. Não mexi neles.
