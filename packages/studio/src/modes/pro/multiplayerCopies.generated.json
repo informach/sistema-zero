@@ -1,0 +1,83 @@
+{
+  "engines": {
+    "game-2d": {
+      "qualified": [
+        {
+          "variant": "sem-cenario-pinta",
+          "sha256": "a85ebaaa2f1d499c36d8ca7e809144559ef487cfd76a08ba282286072b8b5ba7"
+        }
+      ],
+      "scene": [
+        {
+          "variant": "completo",
+          "sha256": "ee0f18f52eb2b8373b22b8e4b4b04c8504dbb58d2db956a283b66bd711ab2f62"
+        }
+      ]
+    },
+    "game-2d-advanced": {
+      "qualified": [
+        {
+          "variant": "sem-cenario-pinta",
+          "sha256": "c66790b4ed0231aae477594b518433a8919368f96d8fade442deb29c2f916270"
+        }
+      ],
+      "scene": [
+        {
+          "variant": "completo",
+          "sha256": "b9ae6b4e552de30e8d4c38829b33c8ce9020d9088748614dcaf7d3887cc8c216"
+        }
+      ]
+    },
+    "game-3d": {
+      "qualified": [
+        {
+          "variant": "sem-cenario-molda",
+          "sha256": "b40ff94c0678db3a5da6808b73c9dae911eb24e1857cbc093dd861bb46e4fbde"
+        },
+        {
+          "variant": "sem-kit-plataforma+sem-cenario-molda",
+          "sha256": "dd868d39802e5d3ef1b7cdb1c51b7d58986d8c1ec087cdbcb3f635d0f2421a33"
+        }
+      ],
+      "scene": [
+        {
+          "variant": "completo",
+          "sha256": "d493e30cdbf614b9c3619ff4a82ba85cafc0bf1b40e6e725a0d0e057c7977e1d"
+        },
+        {
+          "variant": "sem-kit-plataforma",
+          "sha256": "0fa5dd1bbaf68997a408dfd3c26bbbcc5222bf2e72a22c7b6803add0d5851920"
+        }
+      ]
+    },
+    "game-3d-advanced": {
+      "qualified": [
+        {
+          "variant": "sem-cenario-molda",
+          "sha256": "3b4705aabff79001f547d91860f0d716caa3e2e1e7dc8e0b118ef7fe110ae562"
+        }
+      ],
+      "scene": [
+        {
+          "variant": "completo",
+          "sha256": "43146b9310ee60f3d87b939df002ffee644c782f1b231e52f8573bf4890403da"
+        }
+      ]
+    },
+    "world-3d": {
+      "qualified": [
+        {
+          "variant": "sem-cenario-molda",
+          "sha256": "96d3ebd52113deca3eb0353a3a62c56931cf9a9cd7a23c0db1d9bb104e597f79"
+        }
+      ],
+      "scene": [
+        {
+          "variant": "completo",
+          "sha256": "7d6fb9c0777026340b795e1fa9801b8cfee4230378f91713d8bc749d1be8a5b0"
+        }
+      ]
+    }
+  },
+  "sdk": ["38cca829e86e2b6fb21d2235fd3ce6ae9330185e20564b5fed273741d4d6c65e"]
+}
