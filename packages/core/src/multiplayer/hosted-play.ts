@@ -177,3 +177,25 @@ export function resolveHostedPlayRule(input: {
     recheckAt,
   }
 }
+
+/**
+ * MP-27: o serviço de salas confere o autor de uma publicação antes de abrir uma sala dela (rota
+ * privada do Members, sem gateway, com o `HOSTING_DECISIONS_TOKEN_HEADER`). O Members lê o post
+ * visível no Mural (Hub) e devolve só quem é o autor; não decide hospedagem nem direito.
+ */
+export const PUBLICATION_AUTHOR_PATH = '/members/internal/multiplayer/publication-author'
+export const PublicationAuthorRequestSchema = z.strictObject({
+  publicationId: IdentityUuidSchema,
+  audience: z.enum(['kids', 'adult']),
+})
+export type PublicationAuthorRequest = z.infer<typeof PublicationAuthorRequestSchema>
+export const PublicationAuthorReplySchema = z.discriminatedUnion('visible', [
+  z.strictObject({
+    visible: z.literal(true),
+    authorId: IdentityUuidSchema,
+    /** `null` em post antigo de criança sem a conta guardada: a sala não abre (dono não comprovado). */
+    accountId: IdentityUuidSchema.nullable(),
+  }),
+  z.strictObject({ visible: z.literal(false), authorId: z.null(), accountId: z.null() }),
+])
+export type PublicationAuthorReply = z.infer<typeof PublicationAuthorReplySchema>
