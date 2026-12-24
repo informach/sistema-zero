@@ -190,7 +190,7 @@ test('CI and deployment budgets preserve individual proofs and other job deadlin
     'ci-estudio': 60,
     'ci-pacotes': 45,
     'ci-banco': 45,
-    'ci-multiplayer': 30,
+    'ci-multiplayer': 40,
     'ci-sandbox': 40,
     'ci-demais': 30,
     arquipelago: 20,

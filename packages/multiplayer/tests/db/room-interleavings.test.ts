@@ -58,7 +58,7 @@ const TOTAL = (() => {
   return value
 })()
 /** Rigs (cada um com quatro conexões) e mundos em paralelo por rig. */
-const RIGS = 4
+const RIGS = 6
 const WORLDS_PER_RIG = 4
 
 const rigs: MultiplayerRig[] = []
@@ -194,101 +194,113 @@ async function execute(w: World, op: Op): Promise<Outcome> {
 const time = (w: World, value: Date | string | null) =>
   value === null ? null : new Date(value).getTime() - w.base
 
-/** O estado do mundo lido do banco, no formato do oráculo. */
+interface SnapshotRows {
+  rooms: {
+    id: string
+    author_profile_id: string
+    host_profile_id: string
+    author_slot: number
+    status: RoomStatus
+    generation: number
+    process_id: string
+    lease_until: string
+    recovery_deadline: string | null
+    close_reason: string | null
+  }[]
+  seats: {
+    room_id: string
+    profile_id: string
+    status: SeatStatus
+    slot: number
+    seat_epoch: number
+    reservation_id: string | null
+    reservation_until: string | null
+    reconnect_until: string | null
+  }[]
+  epochs: { room_id: string; slot: number; seat_epoch: number }[]
+  slots: { profile_id: string; slot: number; room_id: string }[]
+  leases: { host_profile_id: string; room_id: string }[]
+}
+
+/**
+ * O estado do mundo lido do banco, no formato do oráculo. Uma ida só ao banco por fase (as cinco
+ * tabelas num único `select`, com `json_agg`), para os dez mil cenários caberem no passo do CI.
+ */
 async function snapshot(rig: MultiplayerRig, w: World): Promise<ModelState> {
   const state = emptyState()
-  const ids = [...w.roomIds.values()]
+  // Sem sala ainda, a lista leva um id que não existe (o `in ()` vazio não é SQL válido).
+  const ids = w.roomIds.size ? [...w.roomIds.values()] : ['00000000-0000-4000-8000-000000000000']
   const people = new Map(w.people.map((actor, index) => [actor.subjectId.toLowerCase(), index]))
   const authors = new Map(w.authors.map((author, index) => [author.binding.profileId, index]))
   const processes = new Map(
     (Object.entries(w.processes) as [ProcessName, string][]).map(([name, id]) => [id, name]),
   )
-  if (ids.length) {
-    const rooms = await rig.db.sql<
-      {
-        id: string
-        author_profile_id: string
-        host_profile_id: string
-        author_slot: number
-        status: RoomStatus
-        generation: number
-        process_id: string
-        lease_until: Date | string
-        recovery_deadline: Date | string | null
-        close_reason: string | null
-      }[]
-    >`select id, author_profile_id, host_profile_id, author_slot, status,
-             generation::integer as generation, process_id, lease_until, recovery_deadline,
-             close_reason
-        from multiplayer.rooms where id in ${rig.db.sql(ids)}`
-    for (const row of rooms) {
-      const key = w.roomKeys.get(row.id)!
-      state.rooms[key] = {
-        key,
-        author: authors.get(row.author_profile_id)!,
-        host: people.get(row.host_profile_id)!,
-        slot: row.author_slot,
-        status: row.status,
-        generation: row.generation,
-        process: processes.get(row.process_id) ?? (`?${row.process_id}` as ProcessName),
-        leaseUntil: time(w, row.lease_until)!,
-        recoveryDeadline: time(w, row.recovery_deadline),
-        closeReason: row.close_reason,
-        seats: {},
-        seatEpochs: [0, 0, 0, 0],
-      } satisfies ModelRoom
-    }
-    const seats = await rig.db.sql<
-      {
-        room_id: string
-        profile_id: string
-        status: SeatStatus
-        slot: number
-        seat_epoch: number
-        reservation_id: string | null
-        reservation_until: Date | string | null
-        reconnect_until: Date | string | null
-      }[]
-    >`select room_id, profile_id, status, slot, seat_epoch::integer as seat_epoch, reservation_id,
-             reservation_until, reconnect_until
-        from multiplayer.room_participants where room_id in ${rig.db.sql(ids)}`
-    for (const row of seats) {
-      const room = state.rooms[w.roomKeys.get(row.room_id)!]!
-      room.seats[people.get(row.profile_id)!] = {
-        status: row.status,
-        slot: row.slot,
-        seatEpoch: row.seat_epoch,
-        reservation:
-          row.reservation_id === null
-            ? null
-            : (w.reservationOps.get(row.reservation_id) ?? `?${row.reservation_id}`),
-        reservationUntil: time(w, row.reservation_until),
-        reconnectUntil: time(w, row.reconnect_until),
-      } satisfies ModelSeat
-    }
-    const epochs = await rig.db.sql<{ room_id: string; slot: number; seat_epoch: number }[]>`
-      select room_id, slot, seat_epoch::integer as seat_epoch
-        from multiplayer.room_seats where room_id in ${rig.db.sql(ids)}`
-    for (const row of epochs)
-      state.rooms[w.roomKeys.get(row.room_id)!]!.seatEpochs[row.slot - 1] = row.seat_epoch
-  }
   const authorIds = w.authors.map((author) => author.binding.profileId)
-  const slots = await rig.db.sql<{ profile_id: string; slot: number; room_id: string | null }[]>`
-    select profile_id, slot, room_id from multiplayer.author_room_slots
-     where profile_id in ${rig.db.sql(authorIds)} and room_id is not null`
-  for (const row of slots) {
-    const author = authors.get(row.profile_id)!
+  const hostIds = w.people.map((actor) => actor.subjectId.toLowerCase())
+  const sql = rig.db.sql
+  const [row] = await sql<SnapshotRows[]>`
+    select
+      coalesce((select json_agg(r) from (
+        select id, author_profile_id, host_profile_id, author_slot, status,
+               generation::integer as generation, process_id, lease_until, recovery_deadline,
+               close_reason
+          from multiplayer.rooms where id in ${sql(ids)}) r), '[]'::json) as rooms,
+      coalesce((select json_agg(p) from (
+        select room_id, profile_id, status, slot, seat_epoch::integer as seat_epoch,
+               reservation_id, reservation_until, reconnect_until
+          from multiplayer.room_participants where room_id in ${sql(ids)}) p), '[]'::json) as seats,
+      coalesce((select json_agg(e) from (
+        select room_id, slot, seat_epoch::integer as seat_epoch
+          from multiplayer.room_seats where room_id in ${sql(ids)}) e), '[]'::json) as epochs,
+      coalesce((select json_agg(s) from (
+        select profile_id, slot, room_id from multiplayer.author_room_slots
+         where profile_id in ${sql(authorIds)} and room_id is not null) s), '[]'::json) as slots,
+      coalesce((select json_agg(l) from (
+        select host_profile_id, room_id from multiplayer.host_room_leases
+         where host_profile_id in ${sql(hostIds)}) l), '[]'::json) as leases`
+  if (!row) throw new Error('A leitura do estado do mundo não voltou.')
+  for (const room of row.rooms) {
+    const key = w.roomKeys.get(room.id)!
+    state.rooms[key] = {
+      key,
+      author: authors.get(room.author_profile_id)!,
+      host: people.get(room.host_profile_id)!,
+      slot: room.author_slot,
+      status: room.status,
+      generation: room.generation,
+      process: processes.get(room.process_id) ?? (`?${room.process_id}` as ProcessName),
+      leaseUntil: time(w, room.lease_until)!,
+      recoveryDeadline: time(w, room.recovery_deadline),
+      closeReason: room.close_reason,
+      seats: {},
+      seatEpochs: [0, 0, 0, 0],
+    } satisfies ModelRoom
+  }
+  for (const seat of row.seats) {
+    const room = state.rooms[w.roomKeys.get(seat.room_id)!]!
+    room.seats[people.get(seat.profile_id)!] = {
+      status: seat.status,
+      slot: seat.slot,
+      seatEpoch: seat.seat_epoch,
+      reservation:
+        seat.reservation_id === null
+          ? null
+          : (w.reservationOps.get(seat.reservation_id) ?? `?${seat.reservation_id}`),
+      reservationUntil: time(w, seat.reservation_until),
+      reconnectUntil: time(w, seat.reconnect_until),
+    } satisfies ModelSeat
+  }
+  for (const epoch of row.epochs)
+    state.rooms[w.roomKeys.get(epoch.room_id)!]!.seatEpochs[epoch.slot - 1] = epoch.seat_epoch
+  for (const slot of row.slots) {
+    const author = authors.get(slot.profile_id)!
     const authorSlots = state.slots[author] ?? {}
     state.slots[author] = authorSlots
-    authorSlots[row.slot] = w.roomKeys.get(row.room_id ?? '') ?? `?${row.room_id}`
+    authorSlots[slot.slot] = w.roomKeys.get(slot.room_id) ?? `?${slot.room_id}`
   }
-  const hostIds = w.people.map((actor) => actor.subjectId.toLowerCase())
-  const leases = await rig.db.sql<{ host_profile_id: string; room_id: string }[]>`
-    select host_profile_id, room_id from multiplayer.host_room_leases
-     where host_profile_id in ${rig.db.sql(hostIds)}`
-  for (const row of leases)
-    state.hostLeases[people.get(row.host_profile_id)!] =
-      w.roomKeys.get(row.room_id) ?? `?${row.room_id}`
+  for (const lease of row.leases)
+    state.hostLeases[people.get(lease.host_profile_id)!] =
+      w.roomKeys.get(lease.room_id) ?? `?${lease.room_id}`
   return state
 }
 
