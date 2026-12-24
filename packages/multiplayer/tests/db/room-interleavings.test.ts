@@ -1,0 +1,446 @@
+/**
+ * MP-56: dez mil interleavings gerados de slot do autor, vaga de anfitrião, lugares, posse, cerca,
+ * fechamento e retomada contra o serviço de VERDADE (`RoomService` e `RoomRuntimeStore` sobre o
+ * Postgres descartável), comparados ao oráculo puro (`tests/model/room-model.ts`).
+ *
+ * - Cada cenário é um mundo próprio (dois autores, quatro anfitriões, sete pessoas, três
+ *   processos e um relógio só dele), então os cenários correm em paralelo sem se tocar.
+ * - Fase de uma operação: o desfecho e o estado do banco têm de ser os do oráculo.
+ * - Fase simultânea (duas ou três operações ao mesmo tempo): alguma ordem delas tem de explicar os
+ *   desfechos e o estado (linearizabilidade).
+ * - Depois de CADA fase: as invariantes no banco (três salas por autor, uma por anfitrião, quatro
+ *   lugares, slot e vaga presos só a sala aberta, geração só sobe, sala fechada não muda).
+ * - Falha: a semente base e o número do caso (`MP56_SEED`, `MP56_CASE`) repetem o cenário.
+ *   `MP56_ROOM_INTERLEAVINGS` muda a quantidade (padrão 10 000).
+ */
+import { afterAll, beforeAll, describe, expect } from 'bun:test'
+import { randomUUID } from 'node:crypto'
+import { RoomService } from '../../src/application/rooms/room.service'
+import { RoomRuntimeStore } from '../../src/application/rooms/room-runtime.store'
+import type { MultiplayerActor } from '../../src/domain/actor'
+import { RoomRefusal } from '../../src/domain/room-refusal'
+import { ConstructionTeamPolicy } from '../../src/infrastructure/policy/construction-team.policy'
+import { dbTest } from '../helpers/db-test'
+import { createMultiplayerRig, type MultiplayerRig } from '../helpers/rig'
+import {
+  publicationBinding,
+  publicationRequest,
+  RegisteredPublications,
+  teamActor,
+  testCapacity,
+} from '../helpers/room-service'
+import {
+  emptyState,
+  generateScenario,
+  invariantViolations,
+  linearizations,
+  type ModelRoom,
+  type ModelSeat,
+  type ModelState,
+  type Op,
+  type Outcome,
+  type ProcessName,
+  ROOM_SCENARIO_STEPS,
+  type RoomStatus,
+  type SeatStatus,
+  transitionViolations,
+  WORLD,
+} from '../model/room-model'
+import { caseIndexes, caseSeed, MP56_BASE_SEED, Rng, SeededCaseFailure } from '../model/seeded'
+
+const TOTAL = (() => {
+  const raw = process.env.MP56_ROOM_INTERLEAVINGS
+  if (raw === undefined || raw === '') return 10_000
+  const value = Number(raw)
+  if (!Number.isSafeInteger(value) || value < 1)
+    throw new Error('MP56_ROOM_INTERLEAVINGS inválida.')
+  return value
+})()
+/** Rigs (cada um com quatro conexões) e mundos em paralelo por rig. */
+const RIGS = 4
+const WORLDS_PER_RIG = 4
+
+const rigs: MultiplayerRig[] = []
+beforeAll(async () => {
+  if (!process.env.MP_TEST_DATABASE_URL) return
+  for (let n = 0; n < RIGS; n++) rigs.push(await createMultiplayerRig())
+}, 120_000)
+afterAll(async () => {
+  await Promise.all(rigs.splice(0).map((rig) => rig.dispose()))
+}, 60_000)
+
+interface World {
+  base: number
+  now: number
+  authors: { binding: ReturnType<typeof publicationBinding> }[]
+  people: MultiplayerActor[]
+  processes: Record<ProcessName, string>
+  rooms: RoomService
+  stores: Record<ProcessName, RoomRuntimeStore>
+  /** Sala do modelo (operação que criou) → id real, e o caminho de volta. */
+  roomIds: Map<string, string>
+  roomKeys: Map<string, string>
+  /** Reserva real → operação que a emitiu. */
+  reservationOps: Map<string, string>
+  reservationIds: Map<string, string>
+}
+
+function world(rig: MultiplayerRig): World {
+  const publications = new RegisteredPublications()
+  // Um instante redondo por mundo (o relógio do mundo só anda pelas operações `advance`).
+  const base = Math.floor(Date.now() / 1000) * 1000
+  const w = {
+    base,
+    now: 0,
+    authors: Array.from({ length: WORLD.authors }, () => ({
+      binding: publications.register(publicationBinding()),
+    })),
+    people: Array.from({ length: WORLD.players }, () => teamActor()),
+    processes: { X: randomUUID(), Y: randomUUID(), Z: randomUUID() },
+    roomIds: new Map(),
+    roomKeys: new Map(),
+    reservationOps: new Map(),
+    reservationIds: new Map(),
+  } as Omit<World, 'rooms' | 'stores'> & Partial<Pick<World, 'rooms' | 'stores'>>
+  const clock = () => new Date(w.base + w.now)
+  w.rooms = new RoomService({
+    capacity: testCapacity(),
+    db: rig.db.orm,
+    policy: new ConstructionTeamPolicy(),
+    origins: publications,
+    clock,
+    processId: w.processes.X,
+  })
+  const store = (name: ProcessName) =>
+    new RoomRuntimeStore({ db: rig.db.orm, clock, processId: w.processes[name] })
+  w.stores = { X: store('X'), Y: store('Y'), Z: store('Z') }
+  return w as World
+}
+
+async function execute(w: World, op: Op): Promise<Outcome> {
+  if (op.kind === 'advance') return 'ok'
+  if (op.kind !== 'create' && !w.roomIds.has(op.room)) return 'skipped'
+  try {
+    switch (op.kind) {
+      case 'create': {
+        const created = await w.rooms.create(w.people[op.host]!, {
+          origin: publicationRequest(w.authors[op.author]!.binding),
+          idempotencyKey: `k-${randomUUID()}`,
+        })
+        w.roomIds.set(op.id, created.roomId)
+        w.roomKeys.set(created.roomId, op.id)
+        return `created:${created.authorSlot}`
+      }
+      case 'open':
+        await w.stores[op.process].open(w.roomIds.get(op.room)!)
+        return 'lobby'
+      case 'reserveSeat': {
+        const grant = await w.rooms.reserveSeat(w.people[op.player]!, {
+          roomId: w.roomIds.get(op.room)!,
+          generation: op.generation,
+        })
+        w.reservationOps.set(grant.reservationId, op.id)
+        w.reservationIds.set(op.id, grant.reservationId)
+        return `seat:${grant.playerSlot}:g${grant.generation}`
+      }
+      case 'consume': {
+        const seat = await w.stores[op.process].consume({
+          roomId: w.roomIds.get(op.room)!,
+          generation: op.generation,
+          reservationId: w.reservationIds.get(op.reservation) ?? randomUUID(),
+        })
+        return `connected:${seat.slot}:e${seat.seatEpoch}`
+      }
+      case 'dropped': {
+        const until = await w.stores[op.process].dropped(
+          w.roomIds.get(op.room)!,
+          w.people[op.player]!.subjectId,
+        )
+        return until ? 'reconnecting' : 'none'
+      }
+      case 'left':
+        return String(
+          await w.stores[op.process].left(w.roomIds.get(op.room)!, w.people[op.player]!.subjectId),
+        )
+      case 'renew':
+        return String(await w.stores[op.process].renew(w.roomIds.get(op.room)!, op.generation))
+      case 'release':
+        return String(await w.stores[op.process].release(w.roomIds.get(op.room)!, op.generation))
+      case 'markRunning':
+        await w.stores[op.process].markRunning(w.roomIds.get(op.room)!, op.generation)
+        return 'ok'
+      case 'close':
+        await w.rooms.close(w.people[op.actor]!, {
+          roomId: w.roomIds.get(op.room)!,
+          generation: op.generation,
+        })
+        return 'closed'
+      case 'claimRecovery':
+        return (await w.stores[op.process].claimRecovery(w.roomIds.get(op.room)!, op.generation))
+          .kind
+      case 'finishRecovery':
+        return String(
+          await w.stores[op.process].finishRecovery(w.roomIds.get(op.room)!, op.generation, op.to),
+        )
+    }
+  } catch (error) {
+    if (error instanceof RoomRefusal) return error.code
+    throw error
+  }
+}
+
+const time = (w: World, value: Date | null) => (value === null ? null : value.getTime() - w.base)
+
+/** O estado do mundo lido do banco, no formato do oráculo. */
+async function snapshot(rig: MultiplayerRig, w: World): Promise<ModelState> {
+  const state = emptyState()
+  const ids = [...w.roomIds.values()]
+  const people = new Map(w.people.map((actor, index) => [actor.subjectId.toLowerCase(), index]))
+  const authors = new Map(w.authors.map((author, index) => [author.binding.profileId, index]))
+  const processes = new Map(
+    (Object.entries(w.processes) as [ProcessName, string][]).map(([name, id]) => [id, name]),
+  )
+  if (ids.length) {
+    const rooms = await rig.db.sql<
+      {
+        id: string
+        author_profile_id: string
+        host_profile_id: string
+        author_slot: number
+        status: RoomStatus
+        generation: number
+        process_id: string
+        lease_until: Date
+        recovery_deadline: Date | null
+        close_reason: string | null
+      }[]
+    >`select id, author_profile_id, host_profile_id, author_slot, status,
+             generation::integer as generation, process_id, lease_until, recovery_deadline,
+             close_reason
+        from multiplayer.rooms where id in ${rig.db.sql(ids)}`
+    for (const row of rooms) {
+      const key = w.roomKeys.get(row.id)!
+      state.rooms[key] = {
+        key,
+        author: authors.get(row.author_profile_id)!,
+        host: people.get(row.host_profile_id)!,
+        slot: row.author_slot,
+        status: row.status,
+        generation: row.generation,
+        process: processes.get(row.process_id) ?? (`?${row.process_id}` as ProcessName),
+        leaseUntil: time(w, row.lease_until)!,
+        recoveryDeadline: time(w, row.recovery_deadline),
+        closeReason: row.close_reason,
+        seats: {},
+        seatEpochs: [0, 0, 0, 0],
+      } satisfies ModelRoom
+    }
+    const seats = await rig.db.sql<
+      {
+        room_id: string
+        profile_id: string
+        status: SeatStatus
+        slot: number
+        seat_epoch: number
+        reservation_id: string | null
+        reservation_until: Date | null
+        reconnect_until: Date | null
+      }[]
+    >`select room_id, profile_id, status, slot, seat_epoch::integer as seat_epoch, reservation_id,
+             reservation_until, reconnect_until
+        from multiplayer.room_participants where room_id in ${rig.db.sql(ids)}`
+    for (const row of seats) {
+      const room = state.rooms[w.roomKeys.get(row.room_id)!]!
+      room.seats[people.get(row.profile_id)!] = {
+        status: row.status,
+        slot: row.slot,
+        seatEpoch: row.seat_epoch,
+        reservation:
+          row.reservation_id === null
+            ? null
+            : (w.reservationOps.get(row.reservation_id) ?? `?${row.reservation_id}`),
+        reservationUntil: time(w, row.reservation_until),
+        reconnectUntil: time(w, row.reconnect_until),
+      } satisfies ModelSeat
+    }
+    const epochs = await rig.db.sql<{ room_id: string; slot: number; seat_epoch: number }[]>`
+      select room_id, slot, seat_epoch::integer as seat_epoch
+        from multiplayer.room_seats where room_id in ${rig.db.sql(ids)}`
+    for (const row of epochs)
+      state.rooms[w.roomKeys.get(row.room_id)!]!.seatEpochs[row.slot - 1] = row.seat_epoch
+  }
+  const authorIds = w.authors.map((author) => author.binding.profileId)
+  const slots = await rig.db.sql<{ profile_id: string; slot: number; room_id: string | null }[]>`
+    select profile_id, slot, room_id from multiplayer.author_room_slots
+     where profile_id in ${rig.db.sql(authorIds)} and room_id is not null`
+  for (const row of slots) {
+    const author = authors.get(row.profile_id)!
+    const authorSlots = state.slots[author] ?? {}
+    state.slots[author] = authorSlots
+    authorSlots[row.slot] = w.roomKeys.get(row.room_id ?? '') ?? `?${row.room_id}`
+  }
+  const hostIds = w.people.map((actor) => actor.subjectId.toLowerCase())
+  const leases = await rig.db.sql<{ host_profile_id: string; room_id: string }[]>`
+    select host_profile_id, room_id from multiplayer.host_room_leases
+     where host_profile_id in ${rig.db.sql(hostIds)}`
+  for (const row of leases)
+    state.hostLeases[people.get(row.host_profile_id)!] =
+      w.roomKeys.get(row.room_id) ?? `?${row.room_id}`
+  return state
+}
+
+/** Texto estável (chaves em ordem), para comparar estados montados em ordens diferentes. */
+function canonical(value: unknown): string {
+  if (Array.isArray(value)) return `[${value.map(canonical).join(',')}]`
+  if (value && typeof value === 'object')
+    return `{${Object.keys(value)
+      .sort()
+      .map((key) => `${JSON.stringify(key)}:${canonical((value as Record<string, unknown>)[key])}`)
+      .join(',')}}`
+  return JSON.stringify(value)
+}
+
+/** O modelo guarda autores sem sala como objeto vazio; o banco, como ausência. */
+function normalized(state: ModelState): ModelState {
+  const copy = structuredClone(state)
+  for (const [author, slots] of Object.entries(copy.slots))
+    if (Object.keys(slots).length === 0) delete copy.slots[Number(author)]
+  return copy
+}
+
+export interface InterleavingTally {
+  scenarios: number
+  phases: number
+  concurrentPhases: number
+  operations: number
+  outcomes: Map<string, number>
+}
+
+async function runScenario(rig: MultiplayerRig, index: number, tally: InterleavingTally) {
+  const seed = caseSeed(MP56_BASE_SEED, index)
+  const scenario = generateScenario(new Rng(seed), { steps: ROOM_SCENARIO_STEPS })
+  const w = world(rig)
+  let model = emptyState()
+  let previous = emptyState()
+  try {
+    for (const [phaseIndex, phase] of scenario.phases.entries()) {
+      for (const op of phase) if (op.kind === 'advance') w.now += op.ms
+      const observed: Record<string, Outcome> = {}
+      if (phase.length === 1) observed[phase[0]!.id] = await execute(w, phase[0]!)
+      else {
+        const settled = await Promise.allSettled(phase.map((op) => execute(w, op)))
+        for (const [n, result] of settled.entries()) {
+          if (result.status === 'rejected') throw result.reason
+          observed[phase[n]!.id] = result.value
+        }
+      }
+      const actual = normalized(await snapshot(rig, w))
+      const candidates = linearizations(model, phase, w.now)
+      const match = candidates.find(
+        (candidate) =>
+          canonical(candidate.outcomes) === canonical(observed) &&
+          canonical(normalized(candidate.state)) === canonical(actual),
+      )
+      if (!match) {
+        const first = candidates[0]!
+        throw new Error(
+          `fase ${phaseIndex} (${phase.map((op) => JSON.stringify(op)).join(' | ')}) não bate com o oráculo.\n` +
+            `desfechos reais: ${JSON.stringify(observed)}\n` +
+            `desfechos do oráculo (1ª ordem): ${JSON.stringify(first.outcomes)}\n` +
+            `estado real: ${canonical(actual)}\n` +
+            `estado do oráculo (1ª ordem): ${canonical(normalized(first.state))}`,
+        )
+      }
+      const violations = [...invariantViolations(actual), ...transitionViolations(previous, actual)]
+      if (violations.length)
+        throw new Error(
+          `fase ${phaseIndex}: invariantes violadas no banco: ${violations.join('; ')}`,
+        )
+      model = match.state
+      previous = actual
+      tally.phases++
+      if (phase.length > 1) tally.concurrentPhases++
+      for (const op of phase) {
+        tally.operations++
+        const label = `${op.kind}:${observed[op.id]}`
+        tally.outcomes.set(label, (tally.outcomes.get(label) ?? 0) + 1)
+      }
+    }
+    // Fim do cenário: o dono de cada sala aberta a encerra pelo caminho de sempre, e a contagem
+    // global da capacidade (todas as salas abertas do banco) não cresce com os cenários.
+    for (const room of Object.values(model.rooms))
+      if (room.status !== 'closed') {
+        const closed = await w.stores[room.process].close(
+          w.roomIds.get(room.key)!,
+          room.generation,
+          'mp56-fim',
+        )
+        if (!closed) throw new Error(`a sala ${room.key} não fechou no fim do cenário`)
+      }
+    const final = await snapshot(rig, w)
+    if (Object.values(final.slots).some((slots) => Object.keys(slots).length > 0))
+      throw new Error('slot do autor preso depois de fechar todas as salas')
+    if (Object.keys(final.hostLeases).length > 0)
+      throw new Error('vaga de anfitrião presa depois de fechar todas as salas')
+  } catch (error) {
+    throw new SeededCaseFailure('room-interleavings', index, seed, error)
+  }
+  tally.scenarios++
+}
+
+describe('MP-56: interleavings das salas contra o banco', () => {
+  dbTest(
+    `${TOTAL} interleavings de slot, vaga, posse, cerca, fechamento e retomada`,
+    async () => {
+      const indexes = caseIndexes(TOTAL)
+      const tally: InterleavingTally = {
+        scenarios: 0,
+        phases: 0,
+        concurrentPhases: 0,
+        operations: 0,
+        outcomes: new Map(),
+      }
+      let next = 0
+      let failure: unknown = null
+      const started = performance.now()
+      const lane = async (rig: MultiplayerRig) => {
+        while (failure === null && next < indexes.length) {
+          const index = indexes[next++]!
+          try {
+            await runScenario(rig, index, tally)
+          } catch (error) {
+            failure ??= error
+          }
+        }
+      }
+      await Promise.all(
+        rigs.flatMap((rig) => Array.from({ length: WORLDS_PER_RIG }, () => lane(rig))),
+      )
+      const seconds = ((performance.now() - started) / 1000).toFixed(1)
+      const histogram = [...tally.outcomes.entries()].sort(([a], [b]) => a.localeCompare(b))
+      console.info(
+        `[MP-56 room-interleavings] ${tally.scenarios} interleavings, ${tally.phases} fases ` +
+          `(${tally.concurrentPhases} simultâneas), ${tally.operations} operações em ${seconds}s, ` +
+          `semente base ${MP56_BASE_SEED}\n${histogram.map(([k, v]) => `  ${k}: ${v}`).join('\n')}`,
+      )
+      if (failure) throw failure
+      expect(tally.scenarios).toBe(indexes.length)
+      if (indexes.length === TOTAL && TOTAL >= 10_000)
+        for (const needed of [
+          'create:AUTHOR_ROOM_LIMIT',
+          'create:HOST_ROOM_LIMIT',
+          'reserveSeat:PLAYER_LIMIT',
+          'consume:TICKET_INVALID',
+          'claimRecovery:claimed',
+          'claimRecovery:closed',
+          'finishRecovery:true',
+          'close:closed',
+        ])
+          expect({ needed, seen: (tally.outcomes.get(needed) ?? 0) > 0 }).toEqual({
+            needed,
+            seen: true,
+          })
+    },
+    1_200_000,
+  )
+})
