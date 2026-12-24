@@ -74,11 +74,11 @@ describe('os jogos do Estúdio na área do responsável (18/12/2026)', () => {
     ).toBe(true)
   })
 
-  test('o aparelho só resolve apagando ou aplicando o nome (trazer de volta é do adulto)', () => {
-    expect(StudioGameMarkResolveInputSchema.safeParse({ resolution: 'deleted' }).success).toBe(true)
-    expect(StudioGameMarkResolveInputSchema.safeParse({ resolution: 'restored' }).success).toBe(
-      false,
-    )
+  test('o lado da criança: apagar de vez, aplicar o nome e trazer de volta; desistir é do adulto', () => {
+    for (const resolution of ['deleted', 'applied', 'restored'])
+      expect(StudioGameMarkResolveInputSchema.safeParse({ resolution }).success).toBe(true)
+    for (const resolution of ['canceled', 'replaced'])
+      expect(StudioGameMarkResolveInputSchema.safeParse({ resolution }).success).toBe(false)
   })
 })
 

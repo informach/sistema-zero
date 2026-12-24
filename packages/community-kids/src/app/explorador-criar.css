@@ -1681,3 +1681,27 @@
   animation: none;
   transition: none;
 }
+
+@layer components {
+  /* No celular, o Ouvir do alto é só o desenho, ao lado do título (como nas outras páginas). */
+  @media (width < 40rem) {
+    .xg-topo > .xg-titulo {
+      flex: 1 1 auto;
+      /* Sobra o lugar da volta e do Ouvir; o selo de guardar desce para a linha de baixo. */
+      max-width: calc(100% - 8.25rem);
+    }
+    .xg-topo > .xg-ouvir {
+      width: 3.25rem;
+      height: 3.25rem;
+      padding: 0 !important;
+    }
+    .xg-topo > .xg-ouvir > span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+}

@@ -431,7 +431,7 @@ export function CriarDoExplorador({
             <OuvirRedondo textos={[O_QUE_FAZER]} rotulo="Ouvir a pergunta" />
           </div>
         )}
-        <ul className="m-0 grid list-none grid-cols-2 gap-3 p-0 sm:gap-6">
+        <ul className="m-0 grid list-none grid-cols-2 gap-x-3 gap-y-5 p-0 sm:gap-6">
           {escolhas.map((escolha) => (
             <li key={escolha.id} className={escolha.estado === 'abre' ? '' : 'max-md:col-span-2'}>
               {escolha.estado === 'abre' ? (
