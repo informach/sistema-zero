@@ -1,4 +1,4 @@
-import copies3D from './pro-3d-copies.generated.json'
+import copies3D from './pro-3d-copies.generated.json' with { type: 'json' }
 import type { StudioProPlatformFiles } from './pro-build'
 import {
   STUDIO_PRO_ENGINE_COPIES,
