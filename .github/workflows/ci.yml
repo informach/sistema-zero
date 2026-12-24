@@ -1146,6 +1146,9 @@ jobs:
         run: |
           mkdir -p .cache/multiplayer-pacote-local
           comando=(bun --no-env-file scripts/test-local-multiplayer.ts --python python --pasta "$RUNNER_TEMP/mp49" --relatorio ".cache/multiplayer-pacote-local/${{ matrix.os }}.json")
+          # macOS do GitHub sem placa de vídeo: o GLFW do raylib exige OpenGL acelerado ali, então o
+          # Raylib vai pelo caminho sem janela (wheels e porta do motor reais); os outros, com janela.
+          if [ "$RUNNER_OS" = macOS ]; then comando+=(--raylib-sem-janela); fi
           if [ "$RUNNER_OS" = Linux ]; then xvfb-run -a -s "-screen 0 1280x1024x24" "${comando[@]}"; else "${comando[@]}"; fi
       - name: Guardar o relatório dos motores
         if: always()

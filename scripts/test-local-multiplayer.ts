@@ -178,7 +178,50 @@ const visual: Record<string, string> = {
   SDL_AUDIODRIVER: 'dummy',
 }
 
-for (const motor of motores)
+/**
+ * Raylib onde não há OpenGL (runners macOS do GitHub, sem placa de vídeo: o GLFW do raylib exige
+ * OpenGL acelerado no macOS). Caminho qualificado, explícito no relatório: a exportação e o venv
+ * pelo LEIA-ME de verdade, e a porta do motor com o raylib real sem abrir janela
+ * (`packages/multiplayer-python/testes/raylib_sem_janela.py`). Nunca vale para Linux e Windows.
+ */
+const raylibSemJanela = process.argv.includes('--raylib-sem-janela')
+const semJanela: { motor: string; saida: string }[] = []
+
+for (const motor of motores) {
+  if (raylibSemJanela && (motor === 'python-raylib-2d' || motor === 'python-raylib-3d')) {
+    console.log(`\n=== ${motor} · sem janela ===`)
+    const pasta = join(trabalho, `${motor}-sem-janela`)
+    try {
+      await montarEnsaio({ motor, modo: 'cooperative', programa: '', destino: pasta })
+      const py = ambiente(motor, pasta)
+      const prova = spawnSync(
+        py,
+        [
+          '-I',
+          '-B',
+          '-X',
+          'utf8',
+          resolve(import.meta.dir, '../packages/multiplayer-python/testes/raylib_sem_janela.py'),
+          motor === 'python-raylib-3d' ? '3d' : '2d',
+        ],
+        {
+          cwd: pasta,
+          env: { ...process.env, SZ_MP_ENSAIO: pasta },
+          encoding: 'utf8',
+          timeout: 120_000,
+        },
+      )
+      const saida = `${prova.stdout}${prova.stderr}`
+      if (prova.status !== 0 || !saida.includes('RAYLIB SEM JANELA OK'))
+        throw new Error(`A porta do Raylib sem janela falhou (${prova.status}):\n${saida}`)
+      semJanela.push({ motor, saida: saida.trim().split('\n').at(-1) ?? '' })
+      console.log('ok sem janela')
+    } catch (erro) {
+      console.error(erro)
+      falhas.push({ motor, modo: 'sem-janela', erro: String(erro).slice(0, 2000) })
+    }
+    continue
+  }
   for (const modo of modos) {
     const inicio = Date.now()
     const pasta = join(trabalho, `${motor}-${modo}`)
@@ -263,6 +306,7 @@ for (const motor of motores)
       falhas.push({ motor, modo, erro: String(erro).slice(0, 2000) })
     }
   }
+}
 
 const saida = argumento('relatorio')
 const resumo = {
@@ -272,6 +316,7 @@ const resumo = {
     encoding: 'utf8',
   }).stdout.trim(),
   resultados,
+  raylibSemJanela: raylibSemJanela ? semJanela : null,
   falhas,
 }
 if (saida) writeFileSync(saida, `${JSON.stringify(resumo, null, 2)}\n`)

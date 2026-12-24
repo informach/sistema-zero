@@ -114,8 +114,9 @@ def main(argv=None):
         while True:
             # O jogo roda num processo filho, com o mesmo modo de texto deste (acentos certos).
             modo = ['-X', 'utf8'] if sys.flags.utf8_mode else []
+            # `--chave=...` junto: uma chave pode começar com '-' e não pode virar outra opção.
             processo = subprocess.run([sys.executable, *modo, str(Path(__file__).resolve()),
-                                       argumentos.endereco, '--chave', chave], env=os.environ.copy())
+                                       argumentos.endereco, f'--chave={chave}'], env=os.environ.copy())
             if processo.returncode != RECOMECAR:
                 return processo.returncode
             print('A rodada recomeçou. Abrindo o jogo de novo...')
