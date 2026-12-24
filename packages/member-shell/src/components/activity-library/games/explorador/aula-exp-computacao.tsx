@@ -56,7 +56,7 @@ import {
   Wheat,
   X,
 } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { registerLessonMedia, requestLessonMediaFocus } from '../../../../lib/lesson-media-focus'
 import { ZappyOuvirButton } from '../../../zappy-ouvir-button'
 import { useFaiscaDrag } from '../faisca-game-kit'
@@ -586,18 +586,18 @@ function DoisSites({
 function SomDaOficina({ sino }: { sino: boolean }) {
   const audio = useRef<AudioContext | null>(null)
   const dono = useRef(Symbol('som-oficina'))
-  function parar() {
+  const parar = useCallback(() => {
     const a = audio.current
     audio.current = null
     if (a && a.state !== 'closed') void a.close()
-  }
+  }, [])
   useEffect(() => {
     const remover = registerLessonMedia(dono.current, parar)
     return () => {
       remover()
       parar()
     }
-  }, [])
+  }, [parar])
   if (typeof window === 'undefined' || !window.AudioContext) return null
   function tocar() {
     parar()

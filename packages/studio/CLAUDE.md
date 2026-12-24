@@ -1,5 +1,34 @@
 # @sistemazero/studio
 
+## MP-50: a cópia exportada de um jogo com Multiplayer (24/12/2026)
+
+Recibo: `docs/qa/multiplayer/MP-50-EXPORT-WEB-20261224.md`. O que não pode regredir:
+
+- **A cópia nunca fala com o servidor das salas.** "Baixar para publicar" e "Baixar o código" (clássico
+  e Pro) trocam, SÓ na cópia, o runtime do Multiplayer da plataforma (`runtime.ts`) pelo runtime da
+  cópia (`official-extensions/multiplayer/exportCopy.ts`): mesmo contrato (`SZMultiplayer.attachRun`,
+  `mp` que o aluno não troca), `mp.*` para com o aviso, aviso fixo fora do código do jogo, e nada de
+  `fetch`/socket/XHR/`EventSource`/beacon nem escuta de `message`. Sem bilhete, sala, convite,
+  segredo ou endereço da borda no pacote.
+- **O botão abre só o player oficial da publicação** (`https://<origem oficial>/jogar/<id>`, lançador em
+  `multiplayer-client/src/export-launcher.ts`, quatro origens fixas). A origem vem do app em que o
+  Estúdio está aberto (`platformOrigin` = `window.location.origin`, passado pelo `ExportDialog` e pela
+  `Topbar`) e só vale se for oficial; o id é o link do Mural do projeto. A janela nova perde o `opener`
+  (e os apps têm COOP `same-origin`): nenhum canal volta para a cópia. Quem decide se joga é a
+  plataforma, na hora (MP-26). Janela bloqueada mostra o endereço para abrir à mão.
+- **A fonte fica como está.** O mapa clássico recebe a cópia por `options.multiplayer` (a conversão
+  para o Pro recusa a opção: ela precisa da cópia da plataforma, que a MP-44 confere pelo hash). No
+  Pro, só a cópia INTACTA da plataforma é trocada (`applyProMultiplayerExport`); uma cópia alterada
+  pelo aluno vai como está, com aviso, e o projeto não muda. `sz-multiplayer/manifesto.json` leva o
+  registro conferido (motor, mínimo, `rulesHash`, manifesto da compilação) e o player; o PWA o conhece.
+- **Python:** a cópia web com Multiplayer é RECUSADA (`PYTHON_MULTIPLAYER_EXPORT_REFUSAL`, botão
+  desligado no diálogo): o executor do ambiente Python recusa o Multiplayer sem a ponte da
+  plataforma, e o pacote não rodaria. Falta uma release do ambiente com o `sz` da cópia.
+- **Harness `--target=web-export`** (`tests/multiplayer/webExportTarget.ts`): sem cenários (a partida da
+  cópia é a do player oficial, alvo `browser`); confere manifesto, fonte, motor igual ao da plataforma,
+  origem externa, arquivo local com janela bloqueada, ausência de segredo e o Pro convertido. Python:
+  a recusa. E2E: `e2e/export-multiplayer.spec.ts` (Chromium, Firefox e WebKit).
+
 ## MP-44: o Multiplayer no Pro JavaScript, provado pelos bytes das cópias (24/12/2026)
 
 Recibo: `docs/qa/multiplayer/MP-44-PRO-20261224.md`. O que não pode regredir:
@@ -2291,6 +2320,13 @@ Quatro guardas ortogonais ao sandbox do iframe, todas testadas (`src/preview/__t
   RAIZ (index.html/style.css/script.js + `sz-ext/<id>.js` dos runtimes de extensão + `sz-assets.js` das
   imagens embutidas) + `LEIA-ME.txt`, SEM Dockerfile/railway. Pro → árvore Vite (`buildProFileMap`). Nome
   `<slug>.zip` (sem `-deploy`). Roda e edita; é o "abrir no editor", distinto do "Exportar" (publicar).
+  - **Python com Multiplayer (MP-49, `export/pythonMultiplayerLocal.ts`):** o zip leva o pacote local
+    (`packages/multiplayer-python`, gerado em `multiplayerPythonPackage.generated.ts`): sala da rede de
+    casa, `jogar_em_rede.py`, o kernel qualificado e o `partida.json` (regras compiladas no editor pela
+    porta `editorHost/pythonDownloadPort.ts`, o mesmo compilador/analisador do laboratório, e o hash de
+    cada `.py` do zip). Sem a porta (outro host), no Pro ou com nome ocupado, a fonte sai e um aviso
+    diz por que o pacote não entrou. Projeto sem Multiplayer: nada muda (a porta nunca é chamada). Nada
+    de URL, conta ou token no zip (teste `export/__tests__/pythonMultiplayerLocal.test.ts`).
 - **Exportar/Importar JSON (lista de projetos)** (`ProjectCard.downloadAsJSON` → `*.szproject.json` = o
   `Project` inteiro: files/extras/assets `data:`URL/extensões/ir/blocksState/tree; `importProjectFromJSON`
   no `projectStore`): o import cria um projeto NOVO (ulid novo, `createdAt`/`updatedAt` zerados) e SANEIA

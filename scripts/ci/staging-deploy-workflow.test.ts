@@ -195,6 +195,7 @@ test('CI and deployment budgets preserve individual proofs and other job deadlin
     'ci-demais': 30,
     arquipelago: 20,
     'studio-python-extensions': 15,
+    'multiplayer-pacote-local': 60,
     'studio-storage-macos': 15,
     'desktop-windows': 20,
     'community-kids-e2e': 45,
