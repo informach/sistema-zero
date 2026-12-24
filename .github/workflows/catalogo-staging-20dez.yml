@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'f382c82d7de879ab0132a797bd5bbf838d52054c'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'd969b97e102af48f28febe684fa54d51d4c78744'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -168,7 +168,7 @@ jobs:
            let d=await call(path)
            const base=d.document,pub=l.isPublished?await live():null
            const videos=pub?.blocks.filter(video)??[]
-           const retry=!!(pub&&old&&((n===17&&math)||(n===1&&slug.startsWith('educacao')))&&same(varr1(base),varr1(now))&&same(varr1(pub),varr1(old)))
+           const retry=!!(pub&&old&&((n===17&&math)||(n<=13&&slug.startsWith('educacao')))&&same(varr1(base),varr1(now))&&same(varr1(pub),varr1(old)))
            function varr1(doc){return doc.blocks.filter(b=>b.content?.kind==='interactive').map(b=>b.content)}
            check(d.revision&&!d.canUndoRestore,'edicao')
            const varr=doc=>doc.blocks.filter(b=>b.content?.kind==='interactive').map(b=>b.content)
@@ -206,7 +206,7 @@ jobs:
            stage='previa'
            check(write,'pendente')
            const preview=await call('/lessons/'+l.id+'/import-preview','POST',{document:now,mode:'preserve'})
-           check(preview.fingerprint===d.revision&&!preview.removedSections.length&&!preview.removedExamples?.length,'previa')
+           check(preview.fingerprint===d.revision&&(!preview.removedSections.length||!pub&&!base.blocks.length&&!old)&&!preview.removedExamples?.length,'previa')
            check(preview.blocks.every(b=>['create','update','preserve'].includes(b.action)),'retirada')
            check(base.blocks.every(b=>preview.blocks.some(a=>a.id===b.id)),'bloco')
            stage='importar'
@@ -216,15 +216,23 @@ jobs:
            const draft=d.document
            assertContent(draft)
            check(same(pl(now),draft.plannedVideos.map(v=>v.instructions))&&draft.plannedVideos.every(v=>!v.videoId),'planos')
-           const links=new Map()
+           const links=new Map(),pairs=new Map()
            for(const [i,b] of base.blocks.entries())if(video(b)&&pub){
             const was=retry?old.blocks.findIndex(x=>x.key===now.blocks[i].key):i
-            if(was>=0){check(test(pub.blocks[was]?.content),'video');links.set(b.id,pub.blocks[was].content)}
+            if(was>=0){check(test(pub.blocks[was]?.content),'video');links.set(b.id,pub.blocks[was].content);pairs.set(b.id,pub.blocks[was].id)}
            }
            const goal=structuredClone(draft)
            for(const b of goal.blocks.filter(video)){
             b.content=links.get(b.id)??reference
             goal.plannedVideos.find(p=>p.blockId===b.id).videoId=new URL(b.content.src).pathname.slice(7)
+           }
+           const remap=id=>pairs.get(id)??id
+           for(const b of goal.blocks)b.id=remap(b.id)
+           check(new Set(goal.blocks.map(b=>b.id)).size===goal.blocks.length,'repetido')
+           for(const v of goal.plannedVideos)v.blockId=remap(v.blockId)
+           for(const section of goal.sections){
+            section.blockIds=section.blockIds.map(remap)
+            if(section.completion)section.completion.blockIds=section.completion.blockIds.map(remap)
            }
            const patch=async change=>{
             const ack=await call(path,'PATCH',{change,expectedRevision:d.revision,operationId:crypto.randomUUID()})
@@ -232,6 +240,13 @@ jobs:
             check(d.revision===ack.revision,'concorrencia')
            }
            const apply=async target=>{
+            if(!same(d.document.blocks.map(b=>b.id),target.blocks.map(b=>b.id))){
+             const start=d.document.blocks.findIndex((b,i)=>b.id!==target.blocks[i].id)
+             check(start>=0&&d.document.blocks.length===target.blocks.length,'ordem')
+             for(const b of d.document.blocks.slice(start).reverse())await patch({type:'remove-block',blockId:b.id})
+             for(const b of target.blocks.slice(start))await patch({type:'block',block:b,sectionId:target.sections.find(s=>s.blockIds.includes(b.id)).id})
+             await patch({type:'structure',sections:target.sections})
+            }
             for(const b of target.blocks.filter(video)){
              if(!same(b,d.document.blocks.find(x=>x.id===b.id)))await patch({type:'block',block:b})
             }
@@ -242,7 +257,7 @@ jobs:
            try{
             stage='preparar';await apply(goal)
             stage='validar';const issues=await call(path+'/validate','POST',command())
-            if(issues?.length)result.issue=String(issues[0].message).replace(/https?:\/\/\S+|[a-f0-9-]{22,}/g,'*').slice(0,110)
+            if(issues?.length)result.issue=goal.blocks.find(b=>b.id===issues[0].blockId)?.content?.kind+' '+String(issues[0].message).replace(/https?:\/\/\S+|[a-f0-9-]{22,}/g,'*').slice(0,110)
             check(Array.isArray(issues)&&!issues.length,'editorial')
             stage='publicar';d=await call(path+'/publish','POST',command())
            }finally{
