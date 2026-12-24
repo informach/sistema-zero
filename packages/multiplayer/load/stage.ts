@@ -78,6 +78,8 @@ export interface StageExtra {
   roomsFailed: number
   ackServerP95Ms: number | null
   poolRoomsPerProcess: number[][]
+  /** O p95 do tempo de parede do passo no kernel (a CPU por tick é o orçamento). */
+  kernelWallP95Ms: Partial<Record<'2d' | '3d', number | null>>
 }
 
 const DIMENSION_OF: Record<ScenarioName, '2d' | '3d'> = {
@@ -222,6 +224,8 @@ export async function runStage(
   }
   const plans = await chaos
   const after = await scrape(stack)
+  // As salas de cada nó no fim da janela (antes de os jogadores saírem e fecharem).
+  const finalRooms = await roomsByNode()
   tell('stop')
   const stopDeadline = performance.now() + 180_000
   while (done.size < children.length && performance.now() < stopDeadline) await Bun.sleep(500)
@@ -236,14 +240,23 @@ export async function runStage(
   const dimensions = [
     ...new Set(scenarios.map((scenario) => DIMENSION_OF[scenario as ScenarioName])),
   ]
+  // A CPU por tick é a CPU do passo no processo do kernel (`mp_kernel_cpu_ms`); o tempo de parede
+  // (`mp_kernel_work_ms`, que sobe com a máquina disputada) vai junto no relatório.
   const kernelWorkMs: StageReport['kernelWorkMs'] = {}
+  const kernelWallP95Ms: Partial<Record<'2d' | '3d', number | null>> = {}
   for (const dimension of dimensions) {
     const merged = mergeHistograms(
+      delta(after.texts, before.texts, (text) =>
+        parseHistogram(text, 'mp_kernel_cpu_ms', { dimension }),
+      ),
+    )
+    if (merged) kernelWorkMs[dimension] = merged
+    const wall = mergeHistograms(
       delta(after.texts, before.texts, (text) =>
         parseHistogram(text, 'mp_kernel_work_ms', { dimension }),
       ),
     )
-    if (merged) kernelWorkMs[dimension] = merged
+    kernelWallP95Ms[dimension] = wall ? histogramQuantileOrNull(wall, 0.95) : null
   }
   const eventLoopLagMs = delta(after.texts, before.texts, (text) =>
     parseHistogram(text, 'mp_event_loop_lag_ms'),
@@ -261,7 +274,6 @@ export async function runStage(
   const roomsStarted = workers.reduce((total, worker) => total + worker.roomsStarted, 0)
   const roomSeconds = Math.max(1, roomsStarted * seconds)
   // Saída por sala: a média por nó (bytes do nó / salas dele / segundos), uma amostra por nó.
-  const finalRooms = await roomsByNode()
   const roomOutputBytesPerSecond = [...after.texts].map(([name, text]) => {
     const sent = grew(
       counterValue(text, 'mp_output_bytes_total', { kind: 'snapshot' }),
@@ -340,6 +352,7 @@ export async function runStage(
     poolRoomsPerProcess: [...after.counters.values()].map(
       (value) => value.pool?.roomsPerProcess ?? [],
     ),
+    kernelWallP95Ms,
   }
   // Espera as salas fecharem antes da etapa seguinte (cada etapa começa do zero).
   const closeDeadline = performance.now() + 90_000

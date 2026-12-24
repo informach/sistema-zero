@@ -216,10 +216,17 @@ export class MultiplayerMetrics {
     'Gravações no armazenamento privado (os checkpoints; o diário vai ao banco, MP-58).',
   )
   readonly logBytes = new Counter('mp_log_bytes_total', 'Bytes de log escritos pelo serviço.')
-  /** MP-58: a CPU por tick da sala (o passo dentro do kernel), por dimensão do jogo. */
+  /** MP-58: o tempo de parede do passo dentro do kernel, por dimensão do jogo. */
   readonly kernelWorkMs = new Histogram(
     'mp_kernel_work_ms',
-    'Passo dentro do kernel por tick, sem a ida e volta ao processo (ms).',
+    'Passo dentro do kernel por tick (parede), sem a ida e volta ao processo (ms).',
+    FINE_MS_BUCKETS,
+    { dimension: ['2d', '3d'] },
+  )
+  /** MP-58: a CPU por tick da sala (a CPU do passo no processo do kernel), por dimensão. */
+  readonly kernelCpuMs = new Histogram(
+    'mp_kernel_cpu_ms',
+    'CPU do passo de jogo no processo do kernel, por tick (ms).',
     FINE_MS_BUCKETS,
     { dimension: ['2d', '3d'] },
   )
@@ -262,6 +269,7 @@ export class MultiplayerMetrics {
       this.journalWrites,
       this.logBytes,
       this.kernelWorkMs,
+      this.kernelCpuMs,
       this.eventLoopLagMs,
       ...this.gauges,
     ]

@@ -17,6 +17,8 @@ export type RoomKernelStep = Omit<SimulationStepResult, 'authoritativeFrame'> & 
    * sem a ida e volta ao processo. É a "CPU por tick" da sala na certificação de carga.
    */
   readonly workMs?: number
+  /** MP-58: a CPU do passo no processo do kernel (ms), sem a espera pela máquina disputada. */
+  readonly cpuMs?: number
 }
 
 export interface RoomKernelOpen {

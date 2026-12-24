@@ -585,6 +585,7 @@ export function createApplication(
   const roomObserver: RoomObserver = {
     tickStep: (ms) => metrics.tickStepMs.observe(ms),
     kernelWork: (ms, dimension) => metrics.kernelWorkMs.observe(ms, { dimension }),
+    kernelCpu: (ms, dimension) => metrics.kernelCpuMs.observe(ms, { dimension }),
     ack: (ms) => metrics.ackLatencyMs.observe(ms),
     reconnect: (ms) => metrics.reconnectMs.observe(ms),
     snapshotSent: (bytes) => {

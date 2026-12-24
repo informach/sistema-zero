@@ -102,8 +102,10 @@ export interface AuthoritativeRoomDeps {
 export interface RoomObserver {
   /** O passo do kernel do tick, ida e volta ao processo do pool (ms). */
   tickStep?(ms: number): void
-  /** MP-58: o tempo do passo dentro do kernel (ms), a CPU por tick da sala. */
+  /** MP-58: o tempo de parede do passo dentro do kernel (ms). */
   kernelWork?(ms: number, dimension: '2d' | '3d'): void
+  /** MP-58: a CPU do passo no processo do kernel (ms), a CPU por tick da sala. */
+  kernelCpu?(ms: number, dimension: '2d' | '3d'): void
   /** Da chegada da ação ao ACK depois do diário durável (ms). */
   ack?(ms: number): void
   /** Da queda da conexão à volta da mesma pessoa (ms). */
@@ -879,6 +881,8 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
         observe.tickStep?.(now() - stepStartedAt)
         if (report?.kernelWorkMs !== undefined)
           observe.kernelWork?.(report.kernelWorkMs, runtime.dimension)
+        if (report?.kernelCpuMs !== undefined)
+          observe.kernelCpu?.(report.kernelCpuMs, runtime.dimension)
         if (report && !this.#ending) {
           if (report.journal) runtime.durability.record(report.journal)
           if (report.irreversible || this.#queue.length) {

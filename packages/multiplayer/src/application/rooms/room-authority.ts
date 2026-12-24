@@ -90,6 +90,8 @@ export interface TickReport {
   irreversible: boolean
   /** MP-58: o tempo do passo dentro do kernel (ms), quando o kernel o informa. */
   kernelWorkMs?: number
+  /** MP-58: a CPU do passo no processo do kernel (ms). */
+  kernelCpuMs?: number
 }
 
 /** Resposta à ação recebida: entrou na fila, já espera, ou já está confirmada (reenvio). */
@@ -720,6 +722,7 @@ export class RoomAuthority {
             result.effects.length > 0 ||
             result.outcomes.length > 0,
           ...(result.workMs === undefined ? {} : { kernelWorkMs: result.workMs }),
+          ...(result.cpuMs === undefined ? {} : { kernelCpuMs: result.cpuMs }),
         }
         this.#settleEvents(result, report)
         const recipients = [...this.#seats]

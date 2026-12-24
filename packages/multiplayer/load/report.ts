@@ -64,6 +64,7 @@ export interface StageReport {
   snapshotGaps: HistogramSnapshot
   /** Bytes que cada sala mandou às telas por segundo (uma amostra por sala por janela). */
   roomOutputBytesPerSecond: number[]
+  /** A CPU por tick (`mp_kernel_cpu_ms`): a CPU do passo de jogo no processo do kernel. */
   kernelWorkMs: Partial<Record<'2d' | '3d', HistogramSnapshot>>
   /** Um histograma por nó: o pior nó decide. */
   eventLoopLagMs: HistogramSnapshot[]

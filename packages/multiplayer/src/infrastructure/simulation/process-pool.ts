@@ -341,6 +341,7 @@ class PooledKernel implements RoomKernel {
       diagnostics: wire.diagnostics as RoomKernelStep['diagnostics'],
       publicHash: wire.publicHash,
       workMs: reply.work.stepMs,
+      ...(reply.work.stepCpuMs === undefined ? {} : { cpuMs: reply.work.stepCpuMs }),
     }
   }
 

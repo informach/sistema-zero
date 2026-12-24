@@ -89,6 +89,11 @@ export type KernelRequest = z.infer<typeof KernelRequestSchema>
 const work = z.strictObject({
   setupMs: z.number().finite().min(0),
   stepMs: z.number().finite().min(0),
+  /**
+   * MP-58: a CPU que o passo de jogo gastou no processo do kernel (o `stepMs` é tempo de parede,
+   * que sobe quando a máquina está disputada). É a "CPU por tick" da certificação de carga.
+   */
+  stepCpuMs: z.number().finite().min(0).optional(),
 })
 
 export const KernelReplySchema = z.union([
