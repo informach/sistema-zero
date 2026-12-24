@@ -1114,6 +1114,18 @@
         "typescript": "5.9.3",
       },
     },
+    "packages/multiplayer-python": {
+      "name": "@sistemazero/multiplayer-python",
+      "version": "0.1.0",
+      "dependencies": {
+        "@sistemazero/core": "workspace:*",
+        "@sistemazero/multiplayer-client": "workspace:*",
+      },
+      "devDependencies": {
+        "@types/bun": "1.3.11",
+        "typescript": "5.9.3",
+      },
+    },
     "packages/multiplayer-sim": {
       "name": "@sistemazero/multiplayer-sim",
       "version": "0.1.0",
@@ -2454,6 +2466,8 @@
     "@sistemazero/multiplayer": ["@sistemazero/multiplayer@workspace:packages/multiplayer"],
 
     "@sistemazero/multiplayer-client": ["@sistemazero/multiplayer-client@workspace:packages/multiplayer-client"],
+
+    "@sistemazero/multiplayer-python": ["@sistemazero/multiplayer-python@workspace:packages/multiplayer-python"],
 
     "@sistemazero/multiplayer-sim": ["@sistemazero/multiplayer-sim@workspace:packages/multiplayer-sim"],
 

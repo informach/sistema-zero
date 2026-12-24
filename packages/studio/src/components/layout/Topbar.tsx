@@ -350,7 +350,19 @@ export function Topbar({ onExit, onPromoteToPro, canToggleTheme }: TopbarProps):
         store,
         stores?.pendingEditorEdits,
         controller.signal,
-        { runtimeCatalog: runtimeEnvironment?.catalog },
+        {
+          runtimeCatalog: runtimeEnvironment?.catalog,
+          // MP-49: só um projeto Python com Multiplayer chama (o pacote de rede de casa).
+          pythonMultiplayer: async () => {
+            const { createPythonMultiplayerDownloadPort } = await import(
+              '../../official-extensions/multiplayer/editorHost/pythonDownloadPort'
+            )
+            return createPythonMultiplayerDownloadPort({
+              environment: () => runtimeEnvironment,
+              document: window.document,
+            })
+          },
+        },
       )
       controller.signal.throwIfAborted()
       triggerDownload(blob, filename)

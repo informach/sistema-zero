@@ -4,6 +4,7 @@ import { isPythonProject, type EditableStudioProject as Project } from '../core/
 import { buildClassicFileMap, buildProFileMap, type ExportFileMap } from './fileMap'
 import { identityMinifiers } from './minify'
 import { proSourceInstructions } from './proSourceInstructions'
+import type { PythonMultiplayerExportPort } from './pythonMultiplayerLocal'
 import { sanitizeBaseFilename } from './sanitize'
 import { captureSourceExportCatalog } from './sourceRuntimeCatalog'
 import { zipFiles } from './zip'
@@ -24,6 +25,11 @@ export interface SourceExportOptions {
   signal?: AbortSignal
   /** Host-owned metadata only; absence must not prevent rescuing the source snapshot. */
   runtimeCatalog?: StudioRuntimeCatalog | null
+  /**
+   * MP-49: só o editor compila as regras e entrega o kernel para o pacote de rede de casa de um
+   * projeto Python com Multiplayer. Chamada apenas nesses projetos.
+   */
+  pythonMultiplayer?: () => Promise<PythonMultiplayerExportPort>
 }
 
 /**
@@ -84,7 +90,10 @@ export async function buildSourceFiles(
     const captured = copyStudioProjectJson(project)
     const runtimeCatalog = captureSourceExportCatalog(options.runtimeCatalog)
     const { buildPythonSourceFiles } = await import('./pythonSource')
-    return buildPythonSourceFiles(captured, runtimeCatalog, { signal: options.signal })
+    return buildPythonSourceFiles(captured, runtimeCatalog, {
+      signal: options.signal,
+      multiplayer: options.pythonMultiplayer,
+    })
   }
   const isPro = project.kind === 'pro' && !!project.tree
   const warnings: string[] = []

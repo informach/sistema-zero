@@ -17,6 +17,10 @@ import {
 } from '../state/pythonProjectValidation'
 import type { ExportFileMap } from './fileMap'
 import { browserSvgRasterizer, hasPgzeroExtension, type SvgRasterizer } from './pgzeroDesktop'
+import type {
+  PythonMultiplayerExportPort,
+  PythonMultiplayerLocalPackage,
+} from './pythonMultiplayerLocal'
 import { buildPythonSourceMetadata } from './pythonSourceMetadata'
 import { buildRaylibDesktopFiles, hasRaylibExtension } from './raylibDesktop'
 import type { SourceFilesResult } from './sourceExport'
@@ -26,7 +30,12 @@ import { captureSourceExportCatalog } from './sourceRuntimeCatalog'
 export async function buildPythonSourceFiles(
   raw: unknown,
   catalog?: StudioRuntimeCatalog | null,
-  options: { rasterizeSvg?: SvgRasterizer; signal?: AbortSignal } = {},
+  options: {
+    rasterizeSvg?: SvgRasterizer
+    signal?: AbortSignal
+    /** MP-49: o editor compila as regras e entrega o kernel para o pacote de rede de casa. */
+    multiplayer?: () => Promise<PythonMultiplayerExportPort>
+  } = {},
 ): Promise<SourceFilesResult> {
   const runtimeCatalog = captureSourceExportCatalog(catalog)
   const { project, regionalMaterials } = await preparePythonProjectMaterials(raw, {
@@ -125,6 +134,36 @@ export async function buildPythonSourceFiles(
     Object.assign(files, desktop.files)
     pygameFiles = desktop.generated
   }
+  let multiplayer: {
+    package: PythonMultiplayerLocalPackage | null
+    warning: string | null
+  } | null = null
+  if (project.installedExtensions.some((extension) => extension.id === 'multiplayer')) {
+    const local = await import('./pythonMultiplayerLocal')
+    multiplayer = { package: null, warning: null }
+    if (project.kind === 'pro')
+      multiplayer.warning =
+        'O pacote para jogar em rede de casa não foi incluído: o Multiplayer do Python roda nos projetos de Blocos, Ponte e Código, não no Pro.'
+    else if (!options.multiplayer)
+      multiplayer.warning =
+        'O pacote para jogar em rede de casa não foi incluído: esta exportação não teve o compilador das regras da partida. Baixe a fonte pelo editor do Estúdio.'
+    else
+      try {
+        multiplayer.package = await local.buildPythonMultiplayerLocalPackage({
+          project: raw,
+          files,
+          directories,
+          entrypoint: project.python.entrypoint,
+          port: await options.multiplayer(),
+          signal: options.signal,
+        })
+        Object.assign(files, multiplayer.package.files)
+      } catch (error) {
+        options.signal?.throwIfAborted()
+        if (!(error instanceof local.PythonMultiplayerLocalProblem)) throw error
+        multiplayer.warning = `O pacote para jogar em rede de casa não foi incluído: ${error.message}`
+      }
+  }
   const metadata = await buildPythonSourceMetadata({
     project,
     sourceFiles,
@@ -136,8 +175,13 @@ export async function buildPythonSourceFiles(
     raylib,
     pygameFiles,
     pintaSceneFiles,
+    multiplayer,
   })
   Object.assign(files, metadata.files)
+  if (multiplayer?.package) {
+    const { finishPythonMultiplayerLocalPackage } = await import('./pythonMultiplayerLocal')
+    await finishPythonMultiplayerLocalPackage(multiplayer.package, files)
+  }
   for (const path of directories) files[`${path}/`] = new Uint8Array()
   return { files, warnings: metadata.warnings }
 }
