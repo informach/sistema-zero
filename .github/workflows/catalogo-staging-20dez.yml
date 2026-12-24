@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '8e2ba3f5e99df10755933ae7d77d5356d58f056f'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '564b81bbf4a6fbf61c5c86c025e9e1b1ba7a3388'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -101,20 +101,25 @@ jobs:
            if(course.status!=='published'||course.slug!==slug||course.audience!=='kids')throw Error('curso')
            const marks=await call('/courses/'+course.id+'/band-markings')
            const lessons=course.modules.flatMap(m=>m.lessons)
-           const stats=[]
+           const stats=[],sources=[]
            for(const l of lessons){
             const url='/lessons/'+l.id+'/draft'
             const base=await call(url),pub=(await call(url+'/published')).document
             const v=pub.blocks.filter(b=>b.content.kind==='video')
+            sources.push(...v.map(t=>t.content.src))
             const stable=x=>JSON.stringify(x.blocks.filter(b=>b.content.kind!=='video'))
             stats.push([v.length,v.filter(b=>b.content.posterUrl).length,v.every(b=>b.content.durationSeconds===2&&b.content.provider==='vimeo'),stable(base.document)===stable(pub),base.canUndoRestore])
            }
-           return {previous:course.coverImageUrl??null,stats,marks:[marks.ageBand,marks.primaryArea],version:course.version}
+           return {previous:course.coverImageUrl??null,sources,stats,marks:[marks.ageBand,marks.primaryArea],version:course.version}
           }
-          for(const [slug,sha] of Object.entries(expected)){
-           const {previous,...data}=course({slug})
+          const refs=[];for(const [slug,sha] of Object.entries(expected)){
+           const {previous,sources,...data}=course({slug});refs.push(...sources)
            const path=previous?new URL(previous).pathname:''
+           if(!path.includes(sha)||!path.includes('/staging/')||!previous.startsWith('https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/'))throw Error('endereço da capa')
+           const r=await fetch(previous,{signal:AbortSignal.timeout(15000),redirect:'error'})
+           if(!r.ok||createHash('sha256').update(new Uint8Array(await r.arrayBuffer())).digest('hex')!==sha) throw Error('arte diferente')
            console.log('CAPA24 '+slug+' '+JSON.stringify({...data,hash:createHash('sha256').update(previous??'').digest('hex'),staging:path.includes('/staging/'),empty:!path,current:path.includes(sha)}))
           }
+          console.log('CONFERIDO24',refs.length,new Set(refs).size,Object.keys(expected).length)
 
           NODE
