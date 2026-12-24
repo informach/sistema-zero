@@ -21,6 +21,8 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.svgLib.path import parse_path
 from fontTools.ttLib import TTFont
 
+from json_editorial import salvar_json
+
 RAIZ = Path(__file__).resolve().parents[3]
 SAIDA = RAIZ / 'art/aulas/estudio'
 MEDIDAS = RAIZ / 'scripts/cursos/estudio/cena-viva-medidas.json'
@@ -275,7 +277,7 @@ def main():
         if so == 'meu-jogo-na-mesa-3d':
             import arte_mesa_3d
             arte_mesa_3d.gerar()
-        MEDIDAS.write_text(json.dumps(medidas, ensure_ascii=False, indent=1) + '\n', encoding='utf8', newline='\n')
+        salvar_json(MEDIDAS, medidas)
         return
     do_palco()
     da_cena()
@@ -295,7 +297,7 @@ def main():
     arte_pega_tres.gerar()
     import arte_mesa_3d
     arte_mesa_3d.gerar()
-    MEDIDAS.write_text(json.dumps(medidas, ensure_ascii=False, indent=1) + '\n', encoding='utf8', newline='\n')
+    salvar_json(MEDIDAS, medidas)
     print(len(list(SAIDA.glob('faisca-cv-*.svg'))), 'peças')
 
 
