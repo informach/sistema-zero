@@ -1,0 +1,282 @@
+/**
+ * A aula de jogos do Explorador, no player de verdade, em desenhos: a tela da aula, o Estúdio expandido
+ * de cada parte, as gavetas, os blocos, os menus, o palco e a janela do envio. Quem vira SVG do acervo é
+ * o `arte_explorador.py`.
+ *
+ *   bun packages/community-kids/e2e-scenes/fixtures/aula-cena-viva/serve.ts
+ *   node scripts/cursos/estudio/captura-explorador.mjs .cache/estudio-aulas/explorador.json [curso]
+ *
+ * Mudou o editor ou a tela da aula, rode de novo.
+ */
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
+import { dirname, resolve } from 'node:path'
+import { desenhar } from './desenho-da-tela.mjs'
+
+const { chromium } = createRequire(resolve('packages/studio/package.json'))('@playwright/test')
+const base = process.env.AULA_CENA_VIVA ?? 'http://127.0.0.1:5208'
+const [saida = '.cache/estudio-aulas/explorador.json', so] = process.argv.slice(2)
+/** A tela em que o palco e os blocos ficam lado a lado, com o palco grande. */
+const TELA = { width: 1366, height: 965 }
+
+const anda = (seta, casas) => `eu.andar("${seta}", ${casas});`
+const robo = (passos, foguete = [4, 2]) =>
+  `SZCenaViva.cena({\n  palco: "2d",\n  inicio: "pronta:floresta",\n  elenco: [\n    { quem: "pronta:robo", coluna: 0, linha: 2 },\n    { quem: "pronta:cachorro", coluna: 2, linha: 2 },\n    { quem: "pronta:foguete", coluna: ${foguete[0]}, linha: ${foguete[1]} },\n  ],\n  roteiros: [\n    {\n      quando: "comecar",\n      quem: "pronta:robo",\n      com: [],\n      fazer: function (eu) {\n${passos.map((p) => `        ${p}`).join('\n')}\n      },\n    },\n  ],\n});\n`
+const PALMA = 'eu.som("palma");'
+
+const CURSOS = {
+  'o-robo-explorador': {
+    pronto: 'conheca-o-jogo',
+    partes: ['passo-1', 'passo-2', 'passo-3', 'do-seu-jeito'],
+    comEnvio: 'do-seu-jeito',
+    gavetas: ['Quando', 'Mover', 'Som'],
+    /** Cada programa mostra os blocos num estado. O menu abre no bloco Andar de número `n` (0 é o primeiro). */
+    programas: [
+      { nome: 'um', codigo: robo([anda('direita', 1)]), menus: [['setas-1', 0, 0]] },
+      {
+        nome: 'dois',
+        codigo: robo([anda('cima', 1), anda('direita', 1)]),
+        menus: [['casas-2', 1, 1]],
+      },
+      {
+        nome: 'tres',
+        codigo: robo([anda('cima', 1), anda('direita', 4), anda('direita', 1), PALMA]),
+        menus: [['setas-3', 2, 0]],
+      },
+      {
+        nome: 'chega',
+        codigo: robo([anda('cima', 1), anda('direita', 4), anda('baixo', 1), PALMA]),
+        menus: [['setas-baixo-3', 2, 0]],
+      },
+      {
+        nome: 'jeito',
+        codigo: robo([anda('cima', 1), anda('direita', 4), anda('cima', 1), PALMA], [4, 0]),
+        menus: [],
+      },
+      {
+        // O desafio extra: o robô pula na chegada, antes do som.
+        nome: 'pulo',
+        codigo: robo(
+          [anda('cima', 1), anda('direita', 4), anda('cima', 1), 'eu.pular();', PALMA],
+          [4, 0],
+        ),
+        menus: [],
+      },
+    ],
+  },
+}
+const MESA = '.blocklyWorkspace .blocklyBlockCanvas'
+const FORA = [
+  '.blocklyBlockCanvas',
+  '.blocklyBubbleCanvas',
+  '.blocklyFlyout',
+  '.blocklyScrollbarHorizontal',
+  '.blocklyScrollbarVertical',
+  '.blocklyMainWorkspaceScrollbar',
+  '.blocklyWidgetDiv',
+  '.blocklyDropDownDiv',
+  '.blocklyTooltipDiv',
+  '.blocklyTrash',
+  '.sz-cv-fantasma',
+  'iframe',
+  '[data-fora-da-captura]',
+]
+
+const navegador = await chromium.launch()
+async function pagina(busca, projeto = true) {
+  const p = await navegador.newPage({ viewport: TELA, hasTouch: true })
+  await p.goto(`${base}/?${new URLSearchParams(busca)}`, { timeout: 60000 })
+  const pronta = projeto ? p.getByRole('treeitem').first() : p.locator('iframe').first()
+  await pronta.waitFor({ timeout: 60000 })
+  await p.waitForTimeout(1800)
+  await p.addStyleTag({ content: '*{animation:none!important;transition:none!important}' })
+  // O botão do ensaio e a linha solta do rodapé não são da tela da criança.
+  await p.evaluate(() => {
+    for (const el of document.querySelectorAll('button, p, a'))
+      if (
+        /^(Sair do ensaio|Envie o seu projeto para concluir a aula\.)$/.test(el.textContent.trim())
+      )
+        el.setAttribute('data-fora-da-captura', '')
+  })
+  return p
+}
+const ler = (p, o) => p.evaluate(desenhar, o)
+const quadro = (p) =>
+  p.frames().find((f) => f !== p.mainFrame() && f.url() !== 'about:blank') ?? p.frames().at(-1)
+const parar = async (p) => {
+  await quadro(p).locator('button').nth(1).click({ force: true })
+  await p.waitForTimeout(500)
+}
+const expandir = async (p) => {
+  await p.getByRole('button', { name: 'Expandir', exact: true }).tap()
+  await p.waitForTimeout(700)
+  const dica = p.getByRole('button', { name: 'Esconder', exact: true })
+  if (await dica.count()) await dica.tap()
+  await p.waitForTimeout(400)
+  // Expandido, o Estúdio cobre a aula inteira: só ele entra no desenho.
+  await p.getByRole('button', { name: 'Verificar projeto' }).evaluate((el) => {
+    el.closest('.fixed.inset-0').setAttribute('data-estudio', '')
+    let lista = [...document.querySelectorAll('*')].findLast(
+      (e) => e.childElementCount === 0 && e.textContent.trim() === 'Personagens',
+    )
+    while (lista && !/auto|scroll|hidden|clip/.test(getComputedStyle(lista).overflowY))
+      lista = lista.parentElement
+    lista?.setAttribute('data-lista', '')
+  })
+}
+const lugar = async (alvo) => {
+  const { x, y, width: w, height: h } = await alvo.boundingBox()
+  return { x, y, w, h, d: [] }
+}
+const palco = async (p) => {
+  const moldura = await p.locator('iframe').first().boundingBox()
+  const lido = await quadro(p).evaluate(desenhar, { seletor: 'body' })
+  return Object.assign(lido, { dx: moldura.x, dy: moldura.y })
+}
+/** Lê um elemento só, sem os blocos encaixados nele. */
+const soEle = async (p, alvo) => {
+  await alvo.evaluate((el) => el.setAttribute('data-captura', ''))
+  const lido = await ler(p, {
+    seletor: '[data-captura]',
+    fora: ['[data-captura] .blocklyDraggable'],
+  })
+  await alvo.evaluate((el) => el.removeAttribute('data-captura'))
+  return lido
+}
+
+async function daParte(curso, c, parte) {
+  const pecas = {}
+  const p = await pagina({ curso, parte })
+  const envio = parte === c.comEnvio
+  // Na aula inteira, Enviar só existe na última parte.
+  if (!envio)
+    await p.evaluate(() => {
+      for (const b of document.querySelectorAll('button'))
+        if (b.textContent.trim() === 'Enviar meu projeto') b.style.display = 'none'
+    })
+  if (parte === c.partes[0]) {
+    pecas.aula = await ler(p, { seletor: 'body', fora: [...FORA, 'footer', '.rotate-45'] })
+    pecas['botao-expandir'] = await lugar(p.getByRole('button', { name: 'Expandir', exact: true }))
+  }
+  await expandir(p)
+  if (!envio)
+    await p.evaluate(() => {
+      for (const b of document.querySelectorAll('button'))
+        if (b.textContent.trim() === 'Enviar meu projeto') b.style.display = 'none'
+    })
+  await parar(p)
+  pecas[`base-${parte}`] = await ler(p, {
+    seletor: '[data-estudio]',
+    fora: [...FORA, '.sz-pro-pill'],
+    recortar: ['[data-lista]'],
+  })
+  pecas['botao-verificar'] = await lugar(p.getByRole('button', { name: 'Verificar projeto' }))
+  if (envio) {
+    pecas['botao-enviar'] = await lugar(p.getByRole('button', { name: 'Enviar meu projeto' }))
+    await p.getByRole('button', { name: 'Enviar meu projeto' }).tap()
+    await p.waitForTimeout(700)
+    await p
+      .locator('[role="dialog"]')
+      .filter({ hasText: 'Enviar o seu projeto?' })
+      .last()
+      .evaluate((el) => el.setAttribute('data-janela', ''))
+    pecas.envio = await ler(p, { seletor: '[data-janela]' })
+    pecas['botao-confirmar'] = await lugar(
+      p.locator('[role="dialog"]').getByRole('button', { name: 'Enviar', exact: true }),
+    )
+  }
+  if (parte === c.partes[0]) {
+    pecas['selo-parado'] = await ler(p, { seletor: '.sz-pro-pill' })
+    pecas.palco = await palco(p)
+    for (const [i, nome] of ['rodar', 'parar', 'comeco'].entries())
+      pecas[`botao-${nome}`] = await lugar(quadro(p).locator('button').nth(i))
+    await quadro(p).locator('button').first().click({ force: true })
+    await p.waitForTimeout(500)
+    pecas['selo-rodando'] = await ler(p, { seletor: '.sz-pro-pill' })
+    pecas.lixeira = await lugar(p.locator('.blocklyTrash').first())
+    for (const g of c.gavetas) {
+      await p.getByRole('treeitem', { name: g, exact: true }).tap()
+      await p.waitForTimeout(450)
+      pecas[`escolhida-${g}`] = await lugar(
+        p
+          .locator('.blocklyToolboxSelected .sz-cv-gaveta, .sz-cv-gaveta.blocklyToolboxSelected')
+          .first(),
+      )
+      const indice = await p
+        .locator('.blocklyFlyout')
+        .evaluateAll((l) => l.findIndex((e) => e.getBoundingClientRect().width > 0))
+      pecas[`gaveta-${g}`] = await ler(p, { seletor: '.blocklyFlyout', indice })
+      await p.touchscreen.tap(600, 830)
+      await p.waitForTimeout(250)
+    }
+  }
+  await p.close()
+  return pecas
+}
+async function doPrograma(curso, { nome, codigo, menus }) {
+  const pecas = {}
+  const p = await pagina({ curso, parte: 'do-seu-jeito', codigo })
+  await expandir(p)
+  await parar(p)
+  const blocos = p.locator(`${MESA} .blocklyDraggable`)
+  const tipos = await blocos.evaluateAll((l) =>
+    l.map((e) => [
+      [...e.classList].find((c) => c.startsWith('sz_')),
+      !!e.closest('.blocklyFlyout'),
+    ]),
+  )
+  let vez = 0
+  for (const [i, [tipo, naGaveta]] of tipos.entries())
+    if (!naGaveta) pecas[`bloco-${nome}-${vez++}-${tipo}`] = await soEle(p, blocos.nth(i))
+  for (const [menu, n, campo] of menus) {
+    const bloco = p.locator(`${MESA} g.sz_cv_andar`).nth(n)
+    // O bloco de baixo mora dentro do de cima: valem só os campos do próprio bloco.
+    await bloco.evaluate((el) => {
+      for (const c of document.querySelectorAll('[data-campo]')) c.removeAttribute('data-campo')
+      for (const c of el.querySelectorAll('.blocklyDropdownField'))
+        if (c.closest('.blocklyDraggable') === el) c.setAttribute('data-campo', '')
+    })
+    const campos = p.locator('[data-campo]')
+    pecas[`campo-seta-${menu}`] = await lugar(campos.nth(0))
+    pecas[`campo-casas-${menu}`] = await lugar(campos.nth(1))
+    await campos.nth(campo).tap()
+    await p.waitForTimeout(450)
+    pecas[`menu-${menu}`] = await ler(p, { seletor: '.blocklyDropDownDiv' })
+    const itens = p.locator(
+      '.blocklyDropDownDiv [role="menuitem"], .blocklyDropDownDiv [role="option"], .blocklyDropDownDiv [role="gridcell"], .blocklyDropDownDiv button',
+    )
+    for (let i = 0; i < (await itens.count()); i++) {
+      const el = itens.nth(i)
+      const rotulo = await el.evaluate((e) =>
+        (e.getAttribute('aria-label') || e.textContent).trim(),
+      )
+      pecas[`item-${menu}-${i}-${rotulo}`] = await lugar(el)
+    }
+  }
+  await p.close()
+  return pecas
+}
+async function doPronto(curso, c) {
+  const p = await pagina({ curso, parte: c.pronto }, false)
+  await p.waitForTimeout(900)
+  const pecas = { pronto: await palco(p) }
+  pecas['pronto-rodar'] = await lugar(quadro(p).locator('button').first())
+  await p.close()
+  return pecas
+}
+
+const tudo = so && existsSync(saida) ? JSON.parse(readFileSync(saida, 'utf8')) : {}
+for (const [curso, c] of Object.entries(CURSOS)) {
+  if (so && so !== curso) continue
+  const lidas = await Promise.all([
+    ...c.partes.map((parte) => daParte(curso, c, parte)),
+    doPronto(curso, c),
+  ])
+  lidas.push(...(await Promise.all(c.programas.map((x) => doPrograma(curso, x)))))
+  tudo[curso] = Object.assign({}, ...lidas)
+  for (const [n, v] of Object.entries(tudo[curso]))
+    console.log(n, v ? `${v.d.length} [${[v.x, v.y, v.w, v.h].map(Math.round)}]` : 'nada')
+}
+await navegador.close()
+mkdirSync(dirname(resolve(saida)), { recursive: true })
+writeFileSync(saida, JSON.stringify(tudo))

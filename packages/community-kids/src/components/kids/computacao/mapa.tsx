@@ -1,5 +1,6 @@
 'use client'
 
+import { EsperaDaFaixa } from '@sistemazero/member-shell/components/estados/estados-da-faixa'
 import { useNarracaoZappy } from '@sistemazero/member-shell/components/use-narracao-zappy'
 import { useFallbackNavegador } from '@sistemazero/member-shell/components/voz-zappy-plataforma'
 import { useRouter } from 'next/navigation'
@@ -81,6 +82,18 @@ export function MapaComputacao({
   const frame = useRef<HTMLIFrameElement>(null)
   const router = useRouter()
   const [failure, fail] = useState(false)
+  const [pronto, setPronto] = useState(false)
+  // Explorador: enquanto um jogo está aberto, o menu do Kids sai e o jogo ocupa a tela toda
+  // (a mesma marca no <html> da `useTelaCheia` dos jogos de Matemática).
+  const doExplorador = nivel?.startsWith('explorador-') ?? false
+  const [jogando, setJogando] = useState(false)
+  const telaCheia = doExplorador && jogando && !failure
+  useEffect(() => {
+    if (!telaCheia) return
+    const raiz = document.documentElement
+    raiz.setAttribute('data-faisca-tela-cheia', '')
+    return () => raiz.removeAttribute('data-faisca-tela-cheia')
+  }, [telaCheia])
 
   useEffect(() => {
     const node = frame.current
@@ -314,6 +327,10 @@ export function MapaComputacao({
           }
           return
         }
+        if (data.type === 'tela' && nivel.startsWith('explorador-')) {
+          setJogando(data.jogo === true)
+          return
+        }
         if (data.type === 'exit') {
           router.push(voltar)
           return
@@ -358,6 +375,7 @@ export function MapaComputacao({
       host.onload = () => {
         if (signal.aborted) return
         host.onload = null
+        setPronto(true)
         host.contentWindow?.postMessage(
           {
             stars: session.stars,
@@ -387,6 +405,8 @@ export function MapaComputacao({
       active.current = null
       latest.current.parar()
       controller.abort()
+      setJogando(false)
+      setPronto(false)
       node.onload = null
       channel.port1.close()
       channel.port2.close()
@@ -432,11 +452,16 @@ export function MapaComputacao({
       />
     )
   return (
-    <iframe
-      ref={frame}
-      sandbox="allow-scripts"
-      title={nivel ? 'Computação · ' + nomes[nivel] : 'Computação'}
-      className={`block w-full border-0 h-[calc(100dvh-9.5rem)] md:h-dvh ${nivel?.startsWith('realizador-') || nivel?.startsWith('visionario-') || nivel?.startsWith('arquiteto-') || nivel?.startsWith('inventor-') || nivel?.startsWith('construtor-') || nivel === 'explorador-avancado' ? 'portrait:min-h-[568px] landscape:min-h-[320px]' : ''}`}
-    />
+    <div className="relative overflow-hidden">
+      {pronto ? null : <EsperaDaFaixa ferramenta="mapa" />}
+      {/* Enquanto os desenhos chegam, a tela é a espera da faixa. O quadro fica só invisível: escondido,
+          ele teria largura zero e o mapa mediria errado. */}
+      <iframe
+        ref={frame}
+        sandbox="allow-scripts"
+        title={nivel ? 'Computação · ' + nomes[nivel] : 'Computação'}
+        className={`w-full border-0 ${pronto ? 'block' : 'invisible absolute inset-0'} ${telaCheia ? 'h-dvh' : 'h-[calc(100dvh-9.5rem)] md:h-dvh'} ${nivel?.startsWith('realizador-') || nivel?.startsWith('visionario-') || nivel?.startsWith('arquiteto-') || nivel?.startsWith('inventor-') || nivel?.startsWith('construtor-') || nivel === 'explorador-avancado' ? 'portrait:min-h-[568px] landscape:min-h-[320px]' : ''}`}
+      />
+    </div>
   )
 }

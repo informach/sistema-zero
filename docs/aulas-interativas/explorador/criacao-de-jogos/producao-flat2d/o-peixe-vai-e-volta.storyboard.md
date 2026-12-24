@@ -19,8 +19,8 @@ Duração estimada: 46 s (pela fala) · Elenco: Helena, Zappy, Dedé criança, D
 | 7 | “De novo! E, no fim, uma palma só.” | conjunto | Eles repetem os dois passos e batem uma palma juntos. | Helena `palma`; Dedé criança `palma`; Debinha criança `palma` | cenário | o que repete e o que acontece uma vez |
 | 8 | “O que a gente repetiu: o passo ou a palma?” | conjunto | No chão, as pegadas de um lado e o desenho de uma palma do outro. Todos esperam. **Pausa de 3 s.** | Helena `escuta` | tudo | dar tempo de pensar |
 | 9 | “O passo! A palma foi só no final.” | conjunto | As pegadas se copiam. O desenho da palma continua um só. | Helena `apresentar` | cenário | separar dentro e fora |
-| 10 | “Toque em Rodar.” | detalhe | O jogo pronto em cheio. Rodar, o botão verde, ganha um contorno. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 11 | “Conte nos dedos quantas vezes o peixe vai e volta.” | detalhe | O contorno passa para o peixe, que ainda está parado. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 10 | “Toque na bandeira verde.” | detalhe | O jogo pronto em cheio. A mão toca na bandeira verde. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 11 | “Conte nos dedos quantas vezes o peixe vai e volta.” | detalhe | O jogo pronto roda: o peixe vai e volta duas vezes e toca as duas notas no fim. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
 
 **Voz do Zappy:** “Hoje tem música, e eu vou dançar!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 

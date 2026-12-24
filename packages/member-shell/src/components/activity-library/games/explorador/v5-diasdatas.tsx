@@ -268,6 +268,10 @@ function Calendario({
   const verPular = !placaAberta && !porqueVisivel
   const nomeDe = (mes: 0 | 1, dia: number) => `${dia} de ${viradaNome(mes ? mesB : mesA)}`
   const lista0 = celulas(config, retrato)
+  // Um mês de seis semanas empurra o que fica embaixo do calendário.
+  const desce = retrato
+    ? 0
+    : Math.max(0, ...lista0.map((c) => c.y - (L.meses[0].y0 + 4 * (L.ch + L.gy))))
 
   const responder = (veredito: 'certo' | 'errado') => {
     if (bloqueado) return
@@ -545,7 +549,7 @@ function Calendario({
         tremePulos && 'fg-wrong',
       )}
       style={{
-        ...(retrato ? em(250, 2, 104, 46) : em(28, 382, 196, 154)),
+        ...(retrato ? em(250, 2, 104, 46) : em(28, 382 + desce, 196, 154)),
         borderRadius: retrato ? 16 : 24,
         boxShadow: tremePulos ? M5_ANEL_ERRO : `0 0 0 3px ${M5_COR.linha}`,
       }}
@@ -559,7 +563,7 @@ function Calendario({
 
   return (
     <div ref={medida} className="overflow-hidden">
-      <Quadro largura={L.W} altura={L.H} fundo="transparent" borda={false}>
+      <Quadro largura={L.W} altura={L.H + desce} fundo="transparent" borda={false}>
         {retrato ? (
           <div className="flex flex-col gap-1" style={{ ...NUNITO, ...em(8, 2, 236) }}>
             {[
@@ -602,8 +606,8 @@ function Calendario({
         <svg
           aria-hidden="true"
           width={L.W}
-          height={L.H}
-          viewBox={`0 0 ${L.W} ${L.H}`}
+          height={L.H + desce}
+          viewBox={`0 0 ${L.W} ${L.H + desce}`}
           className="pointer-events-none"
           style={{ position: 'absolute', left: 0, top: 0, zIndex: 15 }}
         >
@@ -648,7 +652,7 @@ function Calendario({
             <Sapo size="100%" />
           </span>
         ) : null}
-        {painelPulos}
+        {placaAberta ? null : painelPulos}
         {verPular ? (
           <BotaoCheio
             label="Pular um dia"
@@ -657,7 +661,7 @@ function Calendario({
             style={
               retrato
                 ? { ...em(10, 282, 346, 72), fontSize: 26, gap: 10, borderRadius: 22 }
-                : { ...em(240, 382, 316, 84), fontSize: 30, gap: 12, borderRadius: 26 }
+                : { ...em(240, 382 + desce, 316, 84), fontSize: 30, gap: 12, borderRadius: 26 }
             }
           >
             <span style={{ width: retrato ? 42 : 52, height: retrato ? 42 : 52 }}>
@@ -671,7 +675,7 @@ function Calendario({
             <span
               style={{
                 ...BALOO,
-                ...(retrato ? em(8, 364, 350) : em(688, 392, 440)),
+                ...(retrato ? em(8, 364, 350) : em(688, 392 + desce, 440)),
                 fontSize: retrato ? 19 : 26,
                 color: M5_COR.funda,
               }}
@@ -685,7 +689,7 @@ function Calendario({
               disabled={bloqueado}
               onPick={escolher}
               left={retrato ? 8 : 596}
-              top={retrato ? 394 : 444}
+              top={retrato ? 394 : 444 + desce}
               w={retrato ? 80 : 116}
               h={retrato ? 70 : 92}
               gap={retrato ? 10 : 14}
@@ -694,7 +698,7 @@ function Calendario({
           </>
         ) : null}
         {placaAberta && config.placa ? (
-          <div style={{ ...(retrato ? em(8, 282, 350) : em(24, 384, 1104)), zIndex: 35 }}>
+          <div style={{ ...(retrato ? em(8, 282, 350) : em(24, 384 + desce, 1104)), zIndex: 35 }}>
             <PlacaConferir
               className="[&_button]:whitespace-nowrap"
               placa={config.placa}
@@ -706,7 +710,10 @@ function Calendario({
         {porqueVisivel && config.porque ? (
           <div
             className="flex flex-col"
-            style={{ ...(retrato ? em(0, 278, 366, 274) : em(0, 377, 1152, 175)), zIndex: 36 }}
+            style={{
+              ...(retrato ? em(0, 278, 366, 274) : em(0, 377 + desce, 1152, 175)),
+              zIndex: 36,
+            }}
           >
             <PainelPorque
               className="h-full"

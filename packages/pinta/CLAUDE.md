@@ -5111,3 +5111,11 @@ As provas CE/Wasm compõem o código no fonte do projeto QA; isso não instala
 novos módulos no runtime público nem homologa PGZero/Raylib do navegador.
 O fix de elipse subnormal deve conferir no gerador do pygame legado. Provas:
 `docs/pinta-cenarios/missao-completa-2026-11-18/qa/adaptadores-python-regionais-2026-11-22/`.
+
+## "Meus desenhos" do Explorador (24/12/2026)
+
+- Galeria em `src/components/gallery/explorador/`, sobre as peças comuns de `@sistemazero/ui`.
+- Nome livre: a criança escreve qualquer nome; `core/freeName.ts` deriva o nome do arquivo e o projeto guarda `title?`.
+- `title` entra na impressão digital do conteúdo; aba antiga recusa a chave e pede para atualizar.
+- `MudancaGuardada` + `versoesGuardadas.ts`: escolha entre duas versões, com figura e data.
+- Leitura que falha com a lista vazia mostra o erro, nunca "a primeira vez".

@@ -6,14 +6,14 @@
   "blocks": [
     {
       "key": "video-parte-1",
-      "plannedVideo": "Título: Só se for sim\n\nOi! Eu sou a Helena. Hoje o Zappy ilumina o caminho. No escuro, pode contar comigo! Você vai montar um foguete que só sobe quando a luz está acesa. Vamos começar? Para entrar no clube, a Debinha faz uma pergunta: está com o crachá? O Dedé está. Ele entra! O ursinho chegou sem crachá. O que acontece? A porta fica fechada. Ele espera. O foguete do jogo também faz uma pergunta antes de subir. Toque em Rodar. Depois, toque no foguete e descubra o que ele está esperando.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a05-p01). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/decola-foguete.storyboard.md."
+      "plannedVideo": "Título: Só se for sim\n\nOi! Eu sou a Helena. Hoje o Zappy ilumina o caminho. No escuro, pode contar comigo! Você vai montar um foguete que só sobe quando a luz está acesa. Vamos começar? Para entrar no clube, a Debinha faz uma pergunta: está com o crachá? O Dedé está. Ele entra! O ursinho chegou sem crachá. O que acontece? A porta fica fechada. Ele espera. O foguete do jogo também faz uma pergunta antes de subir. Toque na bandeira verde. Depois, toque no foguete e descubra o que ele está esperando.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a05-p01). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/decola-foguete.storyboard.md."
     },
     {
       "key": "ponte-parte-1",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Toque em Rodar e toque no foguete. Ele subiu? O que será que ele está esperando?"
+        "text": "Toque na bandeira verde e toque no foguete. Ele subiu? O que será que ele está esperando?"
       }
     },
     {
@@ -22,7 +22,7 @@
         "kind": "interactive",
         "title": "O foguete e a luz",
         "required": true,
-        "instructions": "Toque em Rodar. Toque no foguete. Depois, toque na lâmpada e no foguete de novo.",
+        "instructions": "Toque na bandeira verde. Toque no foguete. Depois, toque na lâmpada e no foguete de novo.",
         "hints": [],
         "activity": {
           "type": "project-play",
@@ -47,7 +47,7 @@
             "files": {
               "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Decola, foguete!</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
               "style.css": "",
-              "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:noite\",\n    elenco: [\n      { quem: \"pronta:lampada\", coluna: 4, linha: 1 },\n      { quem: \"pronta:foguete\", coluna: 1, linha: 3 },\n      { quem: \"pronta:passaro\", coluna: 3, linha: 3 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:lampada\",\n        com: [],\n        fazer: function (eu) {\n          eu.luz(\"apagar\");\n        },\n      },\n      {\n        quando: \"tocar\",\n        quem: \"pronta:lampada\",\n        com: [],\n        fazer: function (eu) {\n          eu.luz(\"acender\");\n        },\n      },\n      {\n        quando: \"acender\",\n        quem: \"pronta:passaro\",\n        com: [],\n        fazer: function (eu) {\n          eu.cara(\"feliz\");\n        },\n      },\n      {\n        quando: \"tocar\",\n        quem: \"pronta:foguete\",\n        com: [],\n        fazer: function (eu) {\n          eu.se(\"luz-acesa\", function () {\n            eu.andar(\"cima\", 3);\n          });\n        },\n      },\n      {\n        quando: \"comecar\",\n        quem: \"pronta:passaro\",\n        com: [],\n        fazer: function (eu) {\n          eu.repetirAte(\"luz-acesa\", function () {\n            eu.pular();\n          });\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+              "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:noite\",\n    elenco: [\n      { quem: \"pronta:lampada\", coluna: 1, linha: 1 },\n      { quem: \"pronta:foguete\", coluna: 4, linha: 3 },\n      { quem: \"pronta:passaro\", coluna: 2, linha: 3 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:lampada\",\n        com: [],\n        fazer: function (eu) {\n          eu.luz(\"apagar\");\n        },\n      },\n      {\n        quando: \"tocar\",\n        quem: \"pronta:lampada\",\n        com: [],\n        fazer: function (eu) {\n          eu.luz(\"acender\");\n        },\n      },\n      {\n        quando: \"acender\",\n        quem: \"pronta:passaro\",\n        com: [],\n        fazer: function (eu) {\n          eu.cara(\"feliz\");\n        },\n      },\n      {\n        quando: \"tocar\",\n        quem: \"pronta:foguete\",\n        com: [],\n        fazer: function (eu) {\n          eu.se(\"luz-acesa\", function () {\n            eu.andar(\"cima\", 3);\n          });\n        },\n      },\n      {\n        quando: \"comecar\",\n        quem: \"pronta:passaro\",\n        com: [],\n        fazer: function (eu) {\n          eu.repetirAte(\"luz-acesa\", function () {\n            eu.pular();\n          });\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
             },
             "extraFiles": [],
             "assets": [],
@@ -65,17 +65,17 @@
                       "elenco": [
                         {
                           "quem": "pronta:lampada",
-                          "coluna": 4,
+                          "coluna": 1,
                           "linha": 1
                         },
                         {
                           "quem": "pronta:foguete",
-                          "coluna": 1,
+                          "coluna": 4,
                           "linha": 3
                         },
                         {
                           "quem": "pronta:passaro",
-                          "coluna": 3,
+                          "coluna": 2,
                           "linha": 3
                         }
                       ]
@@ -174,17 +174,17 @@
                 "casas": [
                   {
                     "quem": "pronta:lampada",
-                    "coluna": 4,
+                    "coluna": 1,
                     "linha": 1
                   },
                   {
                     "quem": "pronta:foguete",
-                    "coluna": 1,
+                    "coluna": 4,
                     "linha": 3
                   },
                   {
                     "quem": "pronta:passaro",
-                    "coluna": 3,
+                    "coluna": 2,
                     "linha": 3
                   }
                 ]

@@ -46,7 +46,8 @@ export type { PlanoDoSimulado } from './plano-do-simulado'
  * O player de prova (o simulado) do fim da trilha de Matemática. A faixa escolhe a casca:
  * - `explorador` (7 e 8 anos, padrão): fiel ao protótipo do canvas de 17/12/2026 (abertura,
  *   questão, pausa entre os trechos, as questões, resultado e correção), só questões de escolha,
- *   sem relógio na tela e sem teclado;
+ *   sem relógio na tela e sem teclado. O simulado final de Computação usa a mesma casca, num trecho
+ *   só e com as alternativas em frases (24/12/2026);
  * - `construtor` (9 e 10 anos): a casca do Construtor (`simulado-do-construtor.tsx`), com o plano
  *   da prova, a bandeirinha, o rabisco na figura e a questão de número;
  * - `inventor` (11 e 12 anos): a casca do Inventor (`simulado-do-inventor.tsx`), com "Conferi" e
@@ -135,6 +136,21 @@ const FALAS_DO_EXPLORADOR: FalasDoSimulado = {
   bandeira: () => '',
 }
 
+/** O nome no alto: o da prova publicada; em Computação, a matéria e "Simulado final". */
+function nomeDoSimulado(simulado: Simulado) {
+  return simulado.materia === 'computacao'
+    ? { olho: 'Computação · Explorador', titulo: 'Simulado final' }
+    : { titulo: simulado.titulo }
+}
+
+/** As bolinhas se separam a cada trecho; na prova de um trecho só (Computação), de 5 em 5. */
+function comecaGrupo(simulado: Simulado, i: number) {
+  if (i === 0) return false
+  return simulado.materia === 'computacao'
+    ? i % 5 === 0
+    : simulado.trechos.some((t) => t.inicio === i)
+}
+
 // ── O player ──────────────────────────────────────────────────────────────────────────────
 
 function Player({
@@ -197,7 +213,7 @@ function Player({
           ? 'pulada'
           : 'vazia',
     atual: comQuestao && q === i,
-    inicioDeTrecho: i > 0 && simulado.trechos.some((t) => t.inicio === i),
+    inicioDeTrecho: comecaGrupo(simulado, i),
   }))
   const abertura = textosDaAbertura(simulado, retrato)
   const pausaTitulo = `Fim do trecho ${pausaDoTrecho + 1} de ${trechos}!`
@@ -244,6 +260,7 @@ function Player({
         retrato={retrato}
         cartoes={abertura.cartoes}
         relogio={abertura.relogio}
+        convite={abertura.convite}
         acao={{ rotulo: 'Começar', onClick: () => irQuestao(0) }}
       />
     ) : tela === 'questao' ? (
@@ -364,7 +381,7 @@ function Player({
     >
       <BarraDoSimulado
         retrato={retrato}
-        titulo={simulado.titulo}
+        {...nomeDoSimulado(simulado)}
         contador={comQuestao ? `${q + 1}/${total}` : null}
         contadorLongo={comQuestao ? `Questão ${q + 1} de ${total}` : `${total} questões`}
         pontos={pontos}
@@ -472,13 +489,13 @@ function AberturaDoExplorador({
     >
       <BarraDoSimulado
         retrato={retrato}
-        titulo={simulado.titulo}
+        {...nomeDoSimulado(simulado)}
         contador={null}
         contadorLongo={`${total} questões`}
         pontos={simulado.questoes.map((_, i) => ({
           estado: 'vazia',
           atual: false,
-          inicioDeTrecho: i > 0 && simulado.trechos.some((t) => t.inicio === i),
+          inicioDeTrecho: comecaGrupo(simulado, i),
         }))}
         ouvir={abertura.ouvir}
         ouvirChave="ficha"
@@ -490,6 +507,7 @@ function AberturaDoExplorador({
           retrato={retrato}
           cartoes={abertura.cartoes}
           relogio={abertura.relogio}
+          convite={abertura.convite}
           acao={acao}
           mensagem={mensagem}
         />

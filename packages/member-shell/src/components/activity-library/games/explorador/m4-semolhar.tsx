@@ -8,6 +8,7 @@ import {
 } from '@sistemazero/core/activity-games/explorador/m4'
 import { useEffect, useRef, useState } from 'react'
 import { cn } from '../../../../lib/cn'
+import { SaquinhoArte } from '../faisca-arte'
 import { BALOO_M4, FiguraM4, M4, MaisMenos, PalcoM4 } from './m4-comum'
 import type { ExploradorGameProps } from './tipos'
 
@@ -62,44 +63,7 @@ function Peca({
 }
 
 function Saco() {
-  return (
-    <svg width="100%" height="100%" viewBox="0 0 340 300" aria-hidden="true">
-      <path
-        d="M120 70C80 90 40 150 44 210C48 268 100 290 170 290C240 290 292 268 296 210C300 150 260 90 220 70Z"
-        fill="#c98d4a"
-        stroke="#7a5428"
-        strokeWidth="7"
-        strokeLinejoin="round"
-      />
-      <path d="M112 72C130 54 210 54 228 72" stroke="#7a5428" strokeWidth="7" fill="none" />
-      <path
-        d="M120 46C140 66 200 66 220 46L228 72H112Z"
-        fill="#b9793a"
-        stroke="#7a5428"
-        strokeWidth="6"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M150 60C160 40 180 40 190 60"
-        stroke="#cf3f36"
-        strokeWidth="8"
-        fill="none"
-        strokeLinecap="round"
-      />
-      <text
-        x="170"
-        y="220"
-        textAnchor="middle"
-        style={{ fontFamily: "var(--font-baloo, 'Baloo 2'), sans-serif" }}
-        fontWeight="800"
-        fontSize="110"
-        fill="#7a5428"
-        opacity=".55"
-      >
-        ?
-      </text>
-    </svg>
-  )
+  return <SaquinhoArte segredo className="size-full" />
 }
 
 function Gaveta() {

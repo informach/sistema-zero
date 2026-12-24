@@ -79,7 +79,10 @@ export class StudioGameMarksService {
     }
   }
 
-  /** O aparelho apagou o jogo de vez (`deleted`) ou aplicou o nome novo (`applied`). */
+  /**
+   * O aparelho apagou o jogo de vez (`deleted`), aplicou o nome novo (`applied`) ou a criança o
+   * trouxe de volta da caixa (`restored`).
+   */
   async resolve(context: LearningStorageContext, markId: string, input: unknown) {
     const parsed = StudioGameMarkResolveInputSchema.safeParse(input)
     if (!parsed.success) throw new StudioGameMarkNotFoundError()

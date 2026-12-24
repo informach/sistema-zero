@@ -112,7 +112,8 @@ export function VisRecorrenciaGame({
     if (sel === null) return onSay(visRecorrenciaFala.semTermo)
     carrega(sel, j)
   }
-  const arrasto = useX2Arrasto((item, dx, dy) => {
+  /** Em que entrada da máquina o termo cai se for solto agora. */
+  function alvoDe(item: string, dx: number, dy: number): number | null {
     const id = Number(item.replace('termo-', ''))
     const cx = CX0 + id * CW + 68 + dx
     const cy = CY + 56 + dy
@@ -125,8 +126,13 @@ export function VisRecorrenciaGame({
         melhor = j
       }
     })
-    if (melhor >= 0 && dist < 95) carrega(id, melhor)
+    return melhor >= 0 && dist < 95 ? melhor : null
+  }
+  const arrasto = useX2Arrasto((item, dx, dy) => {
+    const lugar = alvoDe(item, dx, dy)
+    if (lugar !== null) carrega(Number(item.replace('termo-', '')), lugar)
   })
+  const aceso = arrasto.previa(alvoDe)
 
   // Momento 1: o termo recusado fica vermelho. Momento 2: os termos que a conta errada usou.
   const recusado = treme ? Number(treme.split('-')[1]) : null
@@ -252,6 +258,7 @@ export function VisRecorrenciaGame({
               <button
                 key={x}
                 type="button"
+                data-fg-alvo={aceso === j ? '' : undefined}
                 aria-label={`Entrada ${j + 1} da máquina${id == null ? ', vazia' : `: ${visRecorrenciaNome(id)}`}`}
                 disabled={parado}
                 onClick={() => tocaEntrada(j)}

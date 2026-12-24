@@ -51,9 +51,14 @@ export interface ParaFazerView {
   /** `null` também quando a parte não existe para a faixa (Realizador). */
   readonly family: readonly ParaFazerFamilyItem[] | null
   readonly continuing: readonly ParaFazerContinueItem[] | null
+  /** O que ela terminou por último (o Explorador mostra em "Você já fez"); não conta no pendente. */
+  readonly done?: readonly ActivityAttemptCard[]
   /** Alguma parte falhou ao ler. */
   readonly partial: boolean
 }
+
+/** Quantas atividades terminadas o "Você já fez" mostra. */
+export const PARA_FAZER_DONE_MAX = 3
 
 /** Junta as leituras: só o pendente, sem repetir na "Continuar" o que já está na "Da família". */
 export function composeParaFazer(input: {
@@ -78,10 +83,15 @@ export function composeParaFazer(input: {
       if (!state || state === 'nao-comecou' || suggested.has(attempt.activityId)) return []
       return [{ attempt, state }]
     }) ?? null
+  const done = (input.attempts ?? [])
+    .filter((attempt) => attempt.state === 'completed')
+    .sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt))
+    .slice(0, PARA_FAZER_DONE_MAX)
   return {
     school: input.school,
     family,
     continuing,
+    ...(done.length ? { done } : {}),
     partial:
       input.school === null ||
       input.attempts === null ||

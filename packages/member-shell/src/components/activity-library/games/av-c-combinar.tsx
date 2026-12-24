@@ -14,9 +14,7 @@ import {
   BotaoGrande,
   COR,
   capital,
-  type Forma,
-  Formas,
-  formasDe,
+  FiguraDaCasa,
   type ItemDeCasa,
   lugar,
   nomeDe,
@@ -418,43 +416,6 @@ export function BandeirasGameC({
 
 // ── Fotos ────────────────────────────────────────────────────────────────────────────────
 
-const TINTA = COR.tinta
-const cabeca = (f: string): Forma => ({
-  d: 'M22 62a28 28 0 1 0 56 0a28 28 0 1 0-56 0z',
-  f,
-  s: TINTA,
-  w: 4,
-})
-const OLHOS: Forma = { d: 'M38 58a4 4 0 1 0 .1 0zM62 58a4 4 0 1 0 .1 0z', f: TINTA, s: TINTA, w: 3 }
-/** As cabeças das fotos (o desenho do jogo 12). */
-const CABECA: Partial<Record<ItemDeCasa, Forma[]>> = {
-  gato: [
-    { d: 'M24 52L28 18L50 38Z', f: '#ff9f43', s: TINTA, w: 4 },
-    { d: 'M76 52L72 18L50 38Z', f: '#ff9f43', s: TINTA, w: 4 },
-    cabeca('#ff9f43'),
-    OLHOS,
-    { d: 'M45 68h10l-5 6z', f: '#f368a6', s: TINTA, w: 2 },
-    { d: 'M18 66h16M18 74l16-3M82 66H66M82 74l-16-3', f: 'none', s: TINTA, w: 2.5 },
-  ],
-  cachorro: [
-    cabeca('#d9a066'),
-    { d: 'M16 44c0-18 20-18 22-6l-4 32c-10 4-18-8-18-26z', f: '#8a5a2b', s: TINTA, w: 4 },
-    { d: 'M84 44c0-18-20-18-22-6l4 32c10 4 18-8 18-26z', f: '#8a5a2b', s: TINTA, w: 4 },
-    OLHOS,
-    { d: 'M43 70a7 5 0 1 0 14 0a7 5 0 1 0-14 0z', f: TINTA, s: TINTA, w: 2 },
-    { d: 'M50 76v6', f: 'none', s: TINTA, w: 3 },
-  ],
-  coelho: [
-    { d: 'M36 42c-10-20-8-38 2-38s10 20 6 38z', f: '#fff', s: TINTA, w: 4 },
-    { d: 'M64 42c10-20 8-38-2-38s-10 20-6 38z', f: '#fff', s: TINTA, w: 4 },
-    { d: 'M38 34c-4-12-3-22 1-22s4 12 3 22z', f: '#f7a1c4', s: 'none', w: 0 },
-    { d: 'M62 34c4-12 3-22-1-22s-4 12-3 22z', f: '#f7a1c4', s: 'none', w: 0 },
-    cabeca('#fff'),
-    OLHOS,
-    { d: 'M45 68h10l-5 6z', f: '#f368a6', s: TINTA, w: 2 },
-  ],
-}
-const formasDaFoto = (item: ItemDeCasa) => CABECA[item] ?? formasDe(item)
 const mesmaOrdem = (a: readonly number[], b: readonly number[]) =>
   a.length === b.length && a.every((v, i) => v === b[i])
 
@@ -681,7 +642,7 @@ export function FotosGameC({
                   ...handlers.style,
                 }}
               >
-                <Formas formas={formasDaFoto(animal as ItemDeCasa)} tamanho={104} />
+                <FiguraDaCasa item={animal as ItemDeCasa} tamanho={104} />
               </button>
             </span>
           )
@@ -776,7 +737,7 @@ export function FotosGameC({
             >
               {ordem ? (
                 ordem.map((a) => (
-                  <Formas key={a} formas={formasDaFoto(animais[a] as ItemDeCasa)} tamanho={56} />
+                  <FiguraDaCasa key={a} item={animais[a] as ItemDeCasa} tamanho={56} />
                 ))
               ) : (
                 <span style={{ fontWeight: 800, fontSize: px(44), color: COR.linha }}>?</span>

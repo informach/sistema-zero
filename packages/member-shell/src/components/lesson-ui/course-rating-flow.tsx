@@ -20,6 +20,8 @@ import type {
   CourseFeedbackQuestionKey,
   CourseRatingView,
 } from '../../lib/types'
+import { useLessonPlayer } from '../lesson-player-context'
+import { AvaliarCursoExplorador } from './avaliar-curso-explorador'
 import { ZappyStill } from './mascot'
 import { ZappyAnimated } from './mascot-animated'
 
@@ -43,6 +45,9 @@ interface Props {
   /** URL da página de vendas (compartilhar) — `null` esconde o botão Compartilhar. */
   shareUrl: string | null
   viewer: RatingViewer
+  /** O nome e a capa do curso, na avaliação do Explorador. */
+  courseTitle?: string
+  courseCover?: string | null
 }
 
 type Step = 1 | 2 | 3 | 4 | 5
@@ -116,8 +121,12 @@ function CourseRatingForTarget({
   shareUrl,
   viewer,
   classificationPending = false,
+  courseTitle = 'Este curso',
+  courseCover = null,
 }: Props) {
   const router = useRouter()
+  const player = useLessonPlayer()
+  const explorador = player?.creatorBand === 'explorador'
   const [hasRated, setHasRated] = useState(initialRating != null)
   const [open, setOpen] = useState(false)
   const [step, setStep] = useState<Step>(1)
@@ -135,6 +144,7 @@ function CourseRatingForTarget({
   /** Sempre envia o estado ACUMULADO (overrides cobrem o setState assíncrono). */
   async function persist(overrides?: {
     rating?: number
+    comment?: string
     answers?: CourseFeedbackAnswers
   }): Promise<boolean> {
     if (sessionChanged) return false
@@ -145,7 +155,7 @@ function CourseRatingForTarget({
     try {
       await apiSend(`/api/members/courses/${encodeURIComponent(courseSlug)}/rating`, 'PUT', {
         rating: r,
-        comment: comment.trim() || null,
+        comment: (overrides?.comment ?? comment).trim() || null,
         feedbackAnswers: Object.keys(a).length > 0 ? a : null,
       })
       return isCurrent()
@@ -256,8 +266,31 @@ function CourseRatingForTarget({
         </button>
       ) : null}
 
+      <Dialog open={open && explorador} onClose={close} title="Sua opinião" className="max-w-3xl">
+        <AvaliarCursoExplorador
+          curso={courseTitle}
+          capa={courseCover}
+          notaInicial={rating}
+          salvando={saving}
+          voz={player?.voiceInput === true}
+          viewerId={player?.viewerId ?? null}
+          onNota={async (nota) => {
+            setRating(nota)
+            const guardou = await persist({ rating: nota })
+            if (guardou) setHasRated(true)
+            return guardou
+          }}
+          onPorque={(texto) => {
+            setComment(texto)
+            return persist({ comment: texto })
+          }}
+          onFechar={close}
+          trilhaHref="/trilhas"
+        />
+      </Dialog>
+
       <Dialog
-        open={open}
+        open={open && !explorador}
         onClose={close}
         title={TITLES[step]}
         titleAlign="center"

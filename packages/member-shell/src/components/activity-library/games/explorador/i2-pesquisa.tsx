@@ -40,24 +40,15 @@ import type { ExploradorGameProps } from './tipos'
  */
 
 const CAMISA = 'M14 6L8 9 3 15l5 4 3-2v17h18V17l3 2 5-4-5-6-6-3c-2 3-10 3-12 0z'
-const FRUTA: Record<
-  (typeof EXPLORADOR_PESQUISA_FRUTAS)[number],
-  readonly [string, string, string]
-> = {
+const FRUTA: Record<(typeof EXPLORADOR_PESQUISA_FRUTAS)[number], readonly [string, string]> = {
   maca: [
     'M20 13c-4-3-13-2-13 8 0 8 6 14 10 14 2 0 2-1 3-1s1 1 3 1c4 0 10-6 10-14 0-10-9-11-13-8z',
     '#e23d3d',
-    'M20 13c0-3 1-6 4-8 M22 9c3-3 7-3 9-1-3 2-6 3-9 1z',
   ],
-  banana: [
-    'M7 10c2 12 10 20 25 18 2 0 3 2 1 3C19 36 6 26 4 11c0-3 3-3 3-1z',
-    '#ffd23f',
-    'M6 9 L8 5',
-  ],
+  banana: ['M7 5 C6 22 16 35 34 32 C36 31.6 36 29 34 28.4 C22 25.5 14 17 12 5 Z', '#ffcf3f'],
   uva: [
     'M14 12a5 5 0 1 1 0 .1zM24 12a5 5 0 1 1 0 .1zM19 20a5 5 0 1 1 0 .1zM29 20a5 5 0 1 1 0 .1zM9 20a5 5 0 1 1 0 .1zM14 28a5 5 0 1 1 0 .1zM24 28a5 5 0 1 1 0 .1zM19 35a4 4 0 1 1 0 .1z',
     '#8e44ad',
-    'M19 7 V2 M19 4c3-2 6-2 8 0',
   ],
 }
 const NOME_FRUTA = { maca: 'maçã', banana: 'banana', uva: 'uva' } as const
@@ -93,15 +84,55 @@ function Fruta({
   nome,
   s,
 }: Readonly<{ nome: (typeof EXPLORADOR_PESQUISA_FRUTAS)[number]; s: number }>) {
-  const [d, cor, d2] = FRUTA[nome]
+  const [d, cor] = FRUTA[nome]
   return (
     <svg width={s} height={s} viewBox="0 0 40 40" aria-hidden="true" style={{ display: 'block' }}>
-      <path d={d} fill={cor} stroke={TINTA} strokeWidth={2.2} strokeLinejoin="round" />
-      <path d={d2} fill="#5cb85c" stroke="#3b6e22" strokeWidth={2.2} strokeLinecap="round" />
+      {nome === 'banana' ? (
+        <>
+          <path d={d} fill={cor} />
+          <path
+            d="M9 8 C10 21 19 30.5 33 30.5"
+            fill="none"
+            stroke="#e9a91f"
+            strokeWidth={2}
+            strokeLinecap="round"
+          />
+          <path
+            d="M6.6 2.5 h6 v3.5 h-6 z M33 27.800 l3.5 1.200 l-.8 3.4 l-3.200 .2 z"
+            fill="#8a5a2b"
+          />
+        </>
+      ) : nome === 'maca' ? (
+        <>
+          <path d={d} fill={cor} />
+          <path
+            d="M20 12 C20 8 21 6 23 4"
+            fill="none"
+            stroke="#7a4b24"
+            strokeWidth={2.4}
+            strokeLinecap="round"
+          />
+          <path d="M22 8 C25 3 31 3 33 5 C31 9 26 11 22 8 Z" fill="#4caf50" />
+          <ellipse cx={12.5} cy={18} rx={2.6} ry={4.2} fill="#fff" opacity={0.45} />
+        </>
+      ) : (
+        <>
+          <path d="M19 9 V3" stroke="#7a4b24" strokeWidth={2.6} strokeLinecap="round" />
+          <path d="M20 6 C23 1 30 1 32 4 C30 8 25 10 20 6 Z" fill="#4caf50" />
+          <path d={d} fill={cor} stroke="#73349055" strokeWidth={1.2} />
+          <path
+            d="M12 10.5h.1M22 10.5h.1M17 18.5h.1M27 18.5h.1M8 18.5h.1M13 26.5h.1M23 26.5h.1"
+            stroke="#fff"
+            strokeWidth={2.6}
+            strokeLinecap="round"
+            opacity={0.5}
+          />
+        </>
+      )}
     </svg>
   )
 }
-function Camisa({ cor, s, traco = 2.2 }: Readonly<{ cor: string; s: number; traco?: number }>) {
+function Camisa({ cor, s }: Readonly<{ cor: string; s: number }>) {
   return (
     <svg
       width={s}
@@ -110,7 +141,15 @@ function Camisa({ cor, s, traco = 2.2 }: Readonly<{ cor: string; s: number; trac
       aria-hidden="true"
       style={{ display: 'block', flex: 'none' }}
     >
-      <path d={CAMISA} fill={cor} stroke={TINTA} strokeWidth={traco} strokeLinejoin="round" />
+      <path d={CAMISA} fill={cor} stroke={cor} strokeWidth={2} strokeLinejoin="round" />
+      <path
+        d={CAMISA}
+        fill="none"
+        stroke="#0f1a33"
+        strokeOpacity={0.18}
+        strokeWidth={1.5}
+        strokeLinejoin="round"
+      />
     </svg>
   )
 }
@@ -124,11 +163,11 @@ function Brinquedo({ nome, s }: Readonly<{ nome: string; s: number }>) {
       aria-hidden="true"
       style={{ display: 'block', flex: 'none' }}
     >
-      <path d={d} fill={cor} stroke={TINTA} strokeWidth={2.4} strokeLinejoin="round" />
+      <path d={d} fill={cor} stroke="#3f5f9e" strokeWidth={1.8} strokeLinejoin="round" />
       <path
         d={d2}
         fill="none"
-        stroke={TINTA}
+        stroke={nome === 'pipa' ? '#ffffff' : '#3f5f9e'}
         strokeWidth={nome === 'jogo' ? 4 : 2}
         strokeLinecap="round"
       />
@@ -288,7 +327,7 @@ function Fichas({ config, play, disabled, marks, onPlay, onSay, retrato }: Props
             >
               {Array.from({ length: n }, (_, v) => (
                 // biome-ignore lint/suspicious/noArrayIndexKey: votos iguais, sem identidade própria
-                <Camisa key={v} cor={TURMA[row]?.cor ?? '#fff'} s={G.voto} traco={2.4} />
+                <Camisa key={v} cor={TURMA[row]?.cor ?? '#fff'} s={G.voto} />
               ))}
               {n ? (
                 <span
@@ -413,7 +452,7 @@ function Fichas({ config, play, disabled, marks, onPlay, onSay, retrato }: Props
               boxShadow: ANEL_ESCOLHIDO,
             }}
           >
-            <Camisa cor={TURMA[atual[0]]?.cor ?? '#fff'} s={F.s} traco={2} />
+            <Camisa cor={TURMA[atual[0]]?.cor ?? '#fff'} s={F.s} />
             <Fruta nome={fruta(atual[1])} s={F.fs} />
           </button>
         </>

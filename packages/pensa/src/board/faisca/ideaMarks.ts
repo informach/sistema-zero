@@ -1,5 +1,6 @@
 import { pensaIdeaName } from '@sistemazero/core/parent-controls/guardian-studio-games'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCaixaDosTirados } from '@sistemazero/ui/creator-gallery-band-caixa'
+import { useCallback, useEffect, useRef } from 'react'
 import type { PensaIdeaMarks } from '../../core/types'
 
 /** O que as marcas precisam da galeria: os nomes de agora e o renomear. */
@@ -8,8 +9,6 @@ export interface IdeaMarksGallery {
   /** Grava o nome novo. `false` = não deu. */
   rename(id: string, title: string): Promise<boolean>
 }
-
-const VAZIO: ReadonlySet<string> = new Set()
 
 /**
  * As marcas das ideias (galeria "Minhas ideias" da Faísca, 19/12/2026), o molde do
@@ -23,7 +22,7 @@ export function usePensaIdeaMarks(
   loaded: boolean,
   gallery: IdeaMarksGallery,
 ) {
-  const [hidden, setHidden] = useState<ReadonlySet<string>>(VAZIO)
+  const { hidden, tirados, ler, guardar, trazer } = useCaixaDosTirados(adapter)
   const galleryRef = useRef(gallery)
   galleryRef.current = gallery
   const lido = useRef(false)
@@ -41,7 +40,7 @@ export function usePensaIdeaMarks(
         return
       }
       if (!alive) return
-      setHidden(new Set(marks.removed.map((mark) => mark.itemId)))
+      ler(marks.removed)
       const here = new Map(galleryRef.current.ideas().map((idea) => [idea.id, idea.title]))
       for (const mark of marks.renames) {
         if (!alive) return
@@ -60,16 +59,16 @@ export function usePensaIdeaMarks(
     return () => {
       alive = false
     }
-  }, [ready, adapter])
+  }, [ready, adapter, ler])
 
   const remove = useCallback(
     async (itemId: string, name: string) => {
       if (!adapter) return
       await adapter.remove(itemId, name)
-      setHidden((current) => new Set(current).add(itemId))
+      guardar(itemId)
     },
-    [adapter],
+    [adapter, guardar],
   )
 
-  return { hidden, remove: adapter ? remove : null }
+  return { hidden, tirados, remove: adapter ? remove : null, restore: trazer }
 }

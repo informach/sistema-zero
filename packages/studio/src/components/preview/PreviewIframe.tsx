@@ -1855,7 +1855,7 @@ export function PreviewIframe(): JSX.Element {
             ? 'O ambiente de execução desta sala ainda não está configurado.'
             : remoteDocument?.document === doc && remoteDocument.error
               ? remoteDocument.error
-              : 'Preparando o jogo no ambiente isolado…'}
+              : 'Preparando o jogo'}
         </p>
       )}
       {previewRunning && !courseModelsReady && extensionRuntimesReady && (
@@ -1867,7 +1867,7 @@ export function PreviewIframe(): JSX.Element {
             <p className="text-sm font-semibold text-sz-fg">
               {courseModelError
                 ? 'Os modelos do jogo não carregaram'
-                : 'Carregando os modelos do jogo…'}
+                : 'Preparando os modelos do jogo'}
             </p>
             {courseModelError && (
               <>
@@ -1892,10 +1892,8 @@ export function PreviewIframe(): JSX.Element {
           className="absolute inset-0 flex items-center justify-center bg-sz-panel/95 p-6 text-center"
         >
           <div className="max-w-sm rounded-md border border-sz-border bg-sz-bg p-4 shadow-lg">
-            <p className="text-sm font-semibold text-sz-fg">Carregando o motor do jogo…</p>
-            <p className="mt-2 text-xs text-sz-fg-soft">
-              O preview começa assim que a extensão estiver pronta.
-            </p>
+            <p className="text-sm font-semibold text-sz-fg">Preparando o jogo</p>
+            <p className="mt-2 text-xs text-sz-fg-soft">Ele começa sozinho, num instante.</p>
           </div>
         </div>
       )}

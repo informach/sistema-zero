@@ -78,7 +78,7 @@
           "files": {
             "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>O resgate do sapo</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
             "style.css": "",
-            "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:lagoa\",\n    elenco: [\n      { quem: \"pronta:sapo\", coluna: 1, linha: 2 },\n      { quem: \"pronta:robo\", coluna: 5, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"tocar\",\n        quem: \"pronta:sapo\",\n        com: [],\n        fazer: function (eu) {\n          eu.som(\"bicho\");\n          eu.enviarSinal(\"coracao\");\n        },\n      },\n      {\n        quando: \"sinal\",\n        quem: \"pronta:robo\",\n        com: [\"coracao\"],\n        fazer: function (eu) {\n          eu.irAte(\"pronta:sapo\");\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+            "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:lagoa\",\n    elenco: [\n      { quem: \"pronta:robo\", coluna: 5, linha: 2 },\n      { quem: \"pronta:sapo\", coluna: 1, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"tocar\",\n        quem: \"pronta:sapo\",\n        com: [],\n        fazer: function (eu) {\n          eu.som(\"bicho\");\n          eu.enviarSinal(\"coracao\");\n        },\n      },\n      {\n        quando: \"sinal\",\n        quem: \"pronta:robo\",\n        com: [\"coracao\"],\n        fazer: function (eu) {\n          eu.irAte(\"pronta:sapo\");\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
           },
           "extraFiles": [],
           "assets": [],
@@ -95,13 +95,13 @@
                     "inicio": "pronta:lagoa",
                     "elenco": [
                       {
-                        "quem": "pronta:sapo",
-                        "coluna": 1,
+                        "quem": "pronta:robo",
+                        "coluna": 5,
                         "linha": 2
                       },
                       {
-                        "quem": "pronta:robo",
-                        "coluna": 5,
+                        "quem": "pronta:sapo",
+                        "coluna": 1,
                         "linha": 2
                       }
                     ]
@@ -154,13 +154,13 @@
               "inicio": "pronta:lagoa",
               "casas": [
                 {
-                  "quem": "pronta:sapo",
-                  "coluna": 1,
+                  "quem": "pronta:robo",
+                  "coluna": 5,
                   "linha": 2
                 },
                 {
-                  "quem": "pronta:robo",
-                  "coluna": 5,
+                  "quem": "pronta:sapo",
+                  "coluna": 1,
                   "linha": 2
                 }
               ]
@@ -241,7 +241,7 @@
               "files": {
                 "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>O resgate do sapo</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
                 "style.css": "",
-                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:lagoa\",\n    elenco: [\n      { quem: \"pronta:sapo\", coluna: 1, linha: 2 },\n      { quem: \"pronta:robo\", coluna: 5, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"tocar\",\n        quem: \"pronta:sapo\",\n        com: [],\n        fazer: function (eu) {\n          eu.som(\"bicho\");\n          eu.enviarSinal(\"coracao\");\n        },\n      },\n      {\n        quando: \"sinal\",\n        quem: \"pronta:robo\",\n        com: [\"coracao\"],\n        fazer: function (eu) {\n          eu.irAte(\"pronta:sapo\");\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:lagoa\",\n    elenco: [\n      { quem: \"pronta:robo\", coluna: 5, linha: 2 },\n      { quem: \"pronta:sapo\", coluna: 1, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"tocar\",\n        quem: \"pronta:sapo\",\n        com: [],\n        fazer: function (eu) {\n          eu.som(\"bicho\");\n          eu.enviarSinal(\"coracao\");\n        },\n      },\n      {\n        quando: \"sinal\",\n        quem: \"pronta:robo\",\n        com: [\"coracao\"],\n        fazer: function (eu) {\n          eu.irAte(\"pronta:sapo\");\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
               },
               "extraFiles": [],
               "assets": [],
@@ -258,13 +258,13 @@
                         "inicio": "pronta:lagoa",
                         "elenco": [
                           {
-                            "quem": "pronta:sapo",
-                            "coluna": 1,
+                            "quem": "pronta:robo",
+                            "coluna": 5,
                             "linha": 2
                           },
                           {
-                            "quem": "pronta:robo",
-                            "coluna": 5,
+                            "quem": "pronta:sapo",
+                            "coluna": 1,
                             "linha": 2
                           }
                         ]
@@ -317,13 +317,13 @@
                   "inicio": "pronta:lagoa",
                   "casas": [
                     {
-                      "quem": "pronta:sapo",
-                      "coluna": 1,
+                      "quem": "pronta:robo",
+                      "coluna": 5,
                       "linha": 2
                     },
                     {
-                      "quem": "pronta:robo",
-                      "coluna": 5,
+                      "quem": "pronta:sapo",
+                      "coluna": 1,
                       "linha": 2
                     }
                   ]
@@ -403,7 +403,7 @@
               "files": {
                 "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>O resgate do sapo</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
                 "style.css": "",
-                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:lagoa\",\n    elenco: [\n      { quem: \"pronta:sapo\", coluna: 1, linha: 2 },\n      { quem: \"pronta:robo\", coluna: 5, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"tocar\",\n        quem: \"pronta:sapo\",\n        com: [],\n        fazer: function (eu) {\n          eu.som(\"bicho\");\n          eu.enviarSinal(\"coracao\");\n        },\n      },\n      {\n        quando: \"sinal\",\n        quem: \"pronta:robo\",\n        com: [\"coracao\"],\n        fazer: function (eu) {\n          eu.irAte(\"pronta:sapo\");\n        },\n      },\n      {\n        quando: \"encostar\",\n        quem: \"pronta:robo\",\n        com: [\"pronta:sapo\"],\n        fazer: function (eu) {\n          eu.mudarCena(\"pronta:floresta\");\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:lagoa\",\n    elenco: [\n      { quem: \"pronta:robo\", coluna: 5, linha: 2 },\n      { quem: \"pronta:sapo\", coluna: 1, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"tocar\",\n        quem: \"pronta:sapo\",\n        com: [],\n        fazer: function (eu) {\n          eu.som(\"bicho\");\n          eu.enviarSinal(\"coracao\");\n        },\n      },\n      {\n        quando: \"sinal\",\n        quem: \"pronta:robo\",\n        com: [\"coracao\"],\n        fazer: function (eu) {\n          eu.irAte(\"pronta:sapo\");\n        },\n      },\n      {\n        quando: \"encostar\",\n        quem: \"pronta:robo\",\n        com: [\"pronta:sapo\"],\n        fazer: function (eu) {\n          eu.mudarCena(\"pronta:floresta\");\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
               },
               "extraFiles": [],
               "assets": [],
@@ -420,13 +420,13 @@
                         "inicio": "pronta:lagoa",
                         "elenco": [
                           {
-                            "quem": "pronta:sapo",
-                            "coluna": 1,
+                            "quem": "pronta:robo",
+                            "coluna": 5,
                             "linha": 2
                           },
                           {
-                            "quem": "pronta:robo",
-                            "coluna": 5,
+                            "quem": "pronta:sapo",
+                            "coluna": 1,
                             "linha": 2
                           }
                         ]
@@ -491,13 +491,13 @@
                   "inicio": "pronta:lagoa",
                   "casas": [
                     {
-                      "quem": "pronta:sapo",
-                      "coluna": 1,
+                      "quem": "pronta:robo",
+                      "coluna": 5,
                       "linha": 2
                     },
                     {
-                      "quem": "pronta:robo",
-                      "coluna": 5,
+                      "quem": "pronta:sapo",
+                      "coluna": 1,
                       "linha": 2
                     }
                   ]
@@ -596,7 +596,7 @@
               "files": {
                 "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>O resgate do sapo</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
                 "style.css": "",
-                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:lagoa\",\n    elenco: [\n      { quem: \"pronta:sapo\", coluna: 1, linha: 2 },\n      { quem: \"pronta:robo\", coluna: 5, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"tocar\",\n        quem: \"pronta:sapo\",\n        com: [],\n        fazer: function (eu) {\n          eu.som(\"bicho\");\n          eu.enviarSinal(\"coracao\");\n        },\n      },\n      {\n        quando: \"sinal\",\n        quem: \"pronta:robo\",\n        com: [\"coracao\"],\n        fazer: function (eu) {\n          eu.irAte(\"pronta:sapo\");\n        },\n      },\n      {\n        quando: \"encostar\",\n        quem: \"pronta:robo\",\n        com: [\"pronta:sapo\"],\n        fazer: function (eu) {\n          eu.mudarCena(\"pronta:floresta\");\n        },\n      },\n      {\n        quando: \"cena\",\n        quem: \"pronta:sapo\",\n        com: [\"pronta:floresta\"],\n        fazer: function (eu) {\n          eu.pular();\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:lagoa\",\n    elenco: [\n      { quem: \"pronta:robo\", coluna: 5, linha: 2 },\n      { quem: \"pronta:sapo\", coluna: 1, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"tocar\",\n        quem: \"pronta:sapo\",\n        com: [],\n        fazer: function (eu) {\n          eu.som(\"bicho\");\n          eu.enviarSinal(\"coracao\");\n        },\n      },\n      {\n        quando: \"sinal\",\n        quem: \"pronta:robo\",\n        com: [\"coracao\"],\n        fazer: function (eu) {\n          eu.irAte(\"pronta:sapo\");\n        },\n      },\n      {\n        quando: \"encostar\",\n        quem: \"pronta:robo\",\n        com: [\"pronta:sapo\"],\n        fazer: function (eu) {\n          eu.mudarCena(\"pronta:floresta\");\n        },\n      },\n      {\n        quando: \"cena\",\n        quem: \"pronta:sapo\",\n        com: [\"pronta:floresta\"],\n        fazer: function (eu) {\n          eu.pular();\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
               },
               "extraFiles": [],
               "assets": [],
@@ -613,13 +613,13 @@
                         "inicio": "pronta:lagoa",
                         "elenco": [
                           {
-                            "quem": "pronta:sapo",
-                            "coluna": 1,
+                            "quem": "pronta:robo",
+                            "coluna": 5,
                             "linha": 2
                           },
                           {
-                            "quem": "pronta:robo",
-                            "coluna": 5,
+                            "quem": "pronta:sapo",
+                            "coluna": 1,
                             "linha": 2
                           }
                         ]
@@ -696,13 +696,13 @@
                   "inicio": "pronta:lagoa",
                   "casas": [
                     {
-                      "quem": "pronta:sapo",
-                      "coluna": 1,
+                      "quem": "pronta:robo",
+                      "coluna": 5,
                       "linha": 2
                     },
                     {
-                      "quem": "pronta:robo",
-                      "coluna": 5,
+                      "quem": "pronta:sapo",
+                      "coluna": 1,
                       "linha": 2
                     }
                   ]
@@ -817,7 +817,7 @@
               "files": {
                 "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>O resgate do sapo</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
                 "style.css": "",
-                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:lagoa\",\n    elenco: [\n      { quem: \"pronta:sapo\", coluna: 1, linha: 2 },\n      { quem: \"pronta:robo\", coluna: 5, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"tocar\",\n        quem: \"pronta:sapo\",\n        com: [],\n        fazer: function (eu) {\n          eu.som(\"bicho\");\n          eu.enviarSinal(\"coracao\");\n        },\n      },\n      {\n        quando: \"sinal\",\n        quem: \"pronta:robo\",\n        com: [\"coracao\"],\n        fazer: function (eu) {\n          eu.irAte(\"pronta:sapo\");\n        },\n      },\n      {\n        quando: \"encostar\",\n        quem: \"pronta:robo\",\n        com: [\"pronta:sapo\"],\n        fazer: function (eu) {\n          eu.mudarCena(\"pronta:floresta\");\n        },\n      },\n      {\n        quando: \"cena\",\n        quem: \"pronta:sapo\",\n        com: [\"pronta:floresta\"],\n        fazer: function (eu) {\n          eu.pular();\n          eu.cara(\"feliz\");\n        },\n      },\n      {\n        quando: \"cena\",\n        quem: \"pronta:robo\",\n        com: [\"pronta:floresta\"],\n        fazer: function (eu) {\n          eu.som(\"palma\");\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:lagoa\",\n    elenco: [\n      { quem: \"pronta:robo\", coluna: 5, linha: 2 },\n      { quem: \"pronta:sapo\", coluna: 1, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"tocar\",\n        quem: \"pronta:sapo\",\n        com: [],\n        fazer: function (eu) {\n          eu.som(\"bicho\");\n          eu.enviarSinal(\"coracao\");\n        },\n      },\n      {\n        quando: \"sinal\",\n        quem: \"pronta:robo\",\n        com: [\"coracao\"],\n        fazer: function (eu) {\n          eu.irAte(\"pronta:sapo\");\n        },\n      },\n      {\n        quando: \"encostar\",\n        quem: \"pronta:robo\",\n        com: [\"pronta:sapo\"],\n        fazer: function (eu) {\n          eu.mudarCena(\"pronta:floresta\");\n        },\n      },\n      {\n        quando: \"cena\",\n        quem: \"pronta:sapo\",\n        com: [\"pronta:floresta\"],\n        fazer: function (eu) {\n          eu.pular();\n          eu.cara(\"feliz\");\n        },\n      },\n      {\n        quando: \"cena\",\n        quem: \"pronta:robo\",\n        com: [\"pronta:floresta\"],\n        fazer: function (eu) {\n          eu.som(\"palma\");\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
               },
               "extraFiles": [],
               "assets": [],
@@ -834,13 +834,13 @@
                         "inicio": "pronta:lagoa",
                         "elenco": [
                           {
-                            "quem": "pronta:sapo",
-                            "coluna": 1,
+                            "quem": "pronta:robo",
+                            "coluna": 5,
                             "linha": 2
                           },
                           {
-                            "quem": "pronta:robo",
-                            "coluna": 5,
+                            "quem": "pronta:sapo",
+                            "coluna": 1,
                             "linha": 2
                           }
                         ]
@@ -934,13 +934,13 @@
                   "inicio": "pronta:lagoa",
                   "casas": [
                     {
-                      "quem": "pronta:sapo",
-                      "coluna": 1,
+                      "quem": "pronta:robo",
+                      "coluna": 5,
                       "linha": 2
                     },
                     {
-                      "quem": "pronta:robo",
-                      "coluna": 5,
+                      "quem": "pronta:sapo",
+                      "coluna": 1,
                       "linha": 2
                     }
                   ]

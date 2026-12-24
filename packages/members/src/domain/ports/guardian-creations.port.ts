@@ -1,6 +1,9 @@
 import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
 import type { GuardianCreationTool } from '@sistemazero/core/parent-controls/guardian-creations'
-import type { StudioGameMarkKind } from '@sistemazero/core/parent-controls/guardian-studio-games'
+import type {
+  StudioGameMarkChildResolution,
+  StudioGameMarkKind,
+} from '@sistemazero/core/parent-controls/guardian-studio-games'
 
 /**
  * A ferramenta que o leitor das criações lê: as da aba Criações, o Estúdio (os jogos) e, desde
@@ -153,11 +156,12 @@ export interface StudioGameMarksRepository {
   ): Promise<StudioGameMarkRow>
   /**
    * O aparelho da criança fez o que a marca pedia. `resolved` na primeira vez, `already` quando
-   * já estava resolvida assim, `null` quando não é dela ou o tipo não combina.
+   * já estava resolvida assim, `null` quando não é dela ou o tipo não combina. `restored` (a criança
+   * trouxe de volta) só dentro dos 30 dias; `deleted` só depois deles.
    */
   resolveForChild(
     context: LearningStorageContext,
     markId: string,
-    resolution: 'deleted' | 'applied',
+    resolution: StudioGameMarkChildResolution,
   ): Promise<'resolved' | 'already' | null>
 }

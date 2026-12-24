@@ -1,0 +1,193 @@
+/* Explorador: Mural, Clube e Recados (proposta de 24/12/2026). Só o que as utilitárias não resolvem. */
+@layer components {
+  /* A escolha grande com figura (o assunto da ajuda, o que incomodou, o canal da conversa). */
+  .cv-opcao {
+    display: flex;
+    min-width: 0;
+    min-height: 4rem;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 0.875rem 0.5rem 0.625rem;
+    border-radius: 1.25rem;
+    background: #fff;
+    color: var(--sz-ink);
+    cursor: pointer;
+    box-shadow:
+      0 0 0 2px var(--sz-line),
+      0 4px 0 2px var(--sz-card-step);
+  }
+  .cv-opcao:hover {
+    background: #f6f9fe;
+  }
+  .cv-opcao:has(input:checked),
+  .cv-opcao[aria-pressed="true"] {
+    background: var(--cv-fundo, #eaf1ff);
+    box-shadow:
+      0 0 0 3px var(--cv-cor, var(--sz-action)),
+      0 4px 0 3px var(--cv-degrau, var(--sz-action-step));
+  }
+  .cv-opcao:has(input:focus-visible),
+  .cv-opcao:focus-visible {
+    outline: 4px solid var(--sz-ink);
+    outline-offset: 5px;
+  }
+  fieldset:disabled .cv-opcao {
+    cursor: default;
+  }
+
+  /* A caixa de escrever. */
+  .cv-caixa {
+    width: 100%;
+    padding: 0.875rem 1rem;
+    border-radius: 1.125rem;
+    background: #fff;
+    color: var(--sz-ink);
+    font-weight: 700;
+    font-size: 1.125rem;
+    line-height: 1.45;
+    box-shadow: inset 0 0 0 2px #9fb0cb;
+    resize: none;
+    outline: none;
+  }
+  .cv-caixa::placeholder {
+    color: #5b6785;
+    opacity: 1;
+  }
+  .cv-caixa:focus-visible {
+    box-shadow: inset 0 0 0 3px var(--sz-action);
+  }
+
+  /* O alternador "Novos / Mais jogados". */
+  .cv-alterna {
+    display: inline-flex;
+    gap: 0.25rem;
+    padding: 0.375rem;
+    border-radius: 1.25rem;
+    background: #dbe3ef;
+  }
+  .cv-alterna button {
+    min-height: 2.875rem;
+    padding: 0 1.125rem;
+    border-radius: 0.9375rem;
+    font-weight: 900;
+    font-size: 1.0625rem;
+    color: var(--sz-ink);
+  }
+  .cv-alterna button[aria-pressed="true"] {
+    background: #fff;
+    box-shadow: 0 2px 0 var(--sz-card-step);
+  }
+  .cv-alterna button:focus-visible {
+    outline: 3px solid var(--sz-ink);
+    outline-offset: 2px;
+  }
+
+  /* A escolha marcada em rosa (o Mural e o Clube); fora daqui ela é azul. */
+  .cv-rosa {
+    --cv-fundo: #fbe6ef;
+    --cv-cor: #c8246f;
+    --cv-degrau: #8f1a50;
+  }
+  /* O assunto do Clube: a figura em cima e o nome embaixo; no celular, em linha. */
+  .cv-canal {
+    flex-wrap: wrap;
+    gap: 0.875rem;
+    border-radius: 1.75rem;
+  }
+
+  @media (min-width: 40rem) {
+    .cv-canal {
+      flex-direction: column;
+      flex-wrap: nowrap;
+      align-items: flex-start;
+    }
+  }
+
+  /* O cartão do jogo para imprimir: a cor sai no papel. */
+  .cv-cartao {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  /* O texto de uma mensagem: a fala, sem a escala da aula. */
+  .cv-fala {
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+  .cv-fala > :first-child {
+    margin-top: 0;
+  }
+  .cv-fala > :last-child {
+    margin-bottom: 0;
+  }
+  .cv-fala img {
+    max-height: 18rem;
+    border-radius: 0.75rem;
+  }
+}
+
+/* A `.lesson-prose` mora fora de camada e venceria uma regra daqui de dentro. */
+.cv-fala.lesson-prose {
+  font-size: 1.1875rem;
+  line-height: 1.5;
+}
+
+/* O "Falar" (o botão é da ui, e as utilitárias dele venceriam uma regra em camada): branco, do
+   tamanho da faixa, ao lado da caixa. Só o primeiro da linha: "Cancelar" e "Ouvir o que eu falei"
+   seguem como são. */
+.cv-falar[data-sz-voice-input] > div > button:first-child {
+  min-height: 3.625rem;
+  padding-inline: 1.375rem;
+  border: 0;
+  border-radius: 1.125rem;
+  background: #fff;
+  color: var(--sz-ink);
+  font-weight: 900;
+  font-size: 1.125rem;
+  box-shadow:
+    0 0 0 2px var(--sz-line),
+    0 4px 0 2px var(--sz-card-step);
+}
+.cv-falar[data-sz-voice-input] > div > button:first-child svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+.cv-falar p:empty {
+  display: none;
+}
+.cv-falar--rosa[data-sz-voice-input] > div > button:first-child {
+  background: #c8246f;
+  color: #fff;
+  box-shadow: 0 5px 0 #8e1650;
+}
+/* Ao lado de uma caixa alta, o microfone fica em cima da palavra. */
+@media (min-width: 40rem) {
+  .cv-falar--alto[data-sz-voice-input] {
+    max-width: 14rem;
+  }
+  .cv-falar--alto[data-sz-voice-input] > div > button:first-child {
+    height: auto;
+    min-width: 6.25rem;
+    min-height: 7rem;
+    flex-direction: column;
+  }
+}
+
+/* O título da janela: o do Mural é maior que o padrão das janelas da faixa. */
+.sz-modal[role="dialog"][data-convivio-janela] h2 {
+  font-weight: 800;
+  font-size: 1.75rem;
+  line-height: 1.15;
+}
+@media (min-width: 48rem) {
+  .sz-modal[role="dialog"][data-convivio-janela] h2 {
+    font-size: 2.25rem;
+  }
+}
+/* As janelas da faixa igualam todo parágrafo; nestas, a explicação e o nome no cartão crescem. */
+.sz-modal[role="dialog"][data-convivio-janela] p {
+  font-size: 1.1875rem;
+}
+.sz-modal[role="dialog"][data-convivio-janela] .cv-cartao p.sz-display {
+  font-size: 1.875rem;
+}

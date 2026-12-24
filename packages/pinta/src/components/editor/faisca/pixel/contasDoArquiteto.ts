@@ -212,6 +212,7 @@ export function lerAlternativa(assetId: string, id: string): PixelLayeredAsset |
 const IDENTIDADE_E_TRABALHO = [
   'id',
   'name',
+  'title',
   'createdAt',
   'updatedAt',
   'projectRef',

@@ -1,5 +1,38 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## A arte dos jogos das bibliotecas e o Saquinho (24/12/2026)
+
+Pedido dela: figuras fracas viraram flat 2D da família (cor chapada, sombra, brilho, rosto quando cabe) e
+**sem contorno preto**. Figura nova segue isso, e é sempre SVG fixo, nunca vindo do conteúdo:
+- `games/faisca-arte.tsx`: bichos, frutas, monstrinhos, crianças (`CriancaCorpo`), cenários e o `Rostinho`.
+  `faisca-fin-art.tsx` (produtos e cenário do dinheiro), `plano-pecas.tsx` e o `extra` de `decisao-mesa.tsx`
+  servem aos três níveis de Educação financeira e à trilha do Kids.
+- `games/saquinho.tsx` (`sorteio`, Faísca): uma pergunta por vez ("Vai sair estrela?"), três respostas com
+  desenho, palavra e voz ("Com certeza", "Pode ser", "Não tem como"), depois a criança tira as peças e vê. São
+  as mesmas três expressões em toda a biblioteca (core, manifesto e vozes): não volte a "impossível".
+- A demonstração da abertura ("Veja como joga") mora no Kids: CLAUDE.md do community-kids.
+
+## O arraste das bibliotecas: vale o lugar da peça (24/12/2026)
+
+Pedido dela: encaixar peças estava muito ruim. As regras moram em `activity-library/games/arraste.ts` e valem para
+todos os jogos (`useFaiscaDrag`; no Explorador, `explorador/use-arrasto.ts`, que devolve `previa`):
+- Vale o lugar da PEÇA, nunca o do dedo (ele só desempata). Solta perto, ela desliza até o lugar mais próximo
+  (`FOLGA_DO_IMA`). O lugar acende antes de soltar (`data-fg-alvo`). O ímã não sabe a resposta: lugar errado
+  continua errado.
+- `pode(item, alvo)` diz quais lugares servem para a peça; sem ele, o ímã puxa para um lugar que recusa.
+  Jogo novo com `useArrasto` tem UMA função `alvoDe`, usada pelo soltar e pela `previa`.
+- Num monte de peças iguais, TODAS se arrastam (nome próprio por peça: `cubo-0`, `cubo-1`). Só a de cima
+  arrastável parece quebrado.
+- Malhas: `faiscaCantoMaisPerto` e `faiscaCantoPelaCasa` (core). Tangram e parentes: `assentar`
+  (`core/activity-pieces/mesa-estado.ts`); a peça na mão passa por cima das outras, prende primeiro na figura e
+  puxa as que ainda estavam soltas. As posições têm seis casas decimais: com três, a cruz grega e o T de quatro
+  prontos não contavam como prontos.
+- O desenho mais largo que o cartão é montado na largura de que precisa e encolhe (`larguraQuePassa`,
+  `faisca-game-stage.tsx`). A mão das demonstrações é uma só, preenchida: `mao-da-demonstracao.tsx`.
+- Conferência em navegador (Kids, `tests/visual/`, com `serve-activity-interactive-preview.ts` no ar; ele monta o
+  pacote ao subir, então suba de novo depois de editar): `arrastar-atividades.mjs --so=<nivel> [--toque]
+  [--parte=1/2]` pega cada peça por três pontos; `varrer-atividades.mjs --so=<nivel>` acha o que passa do cartão.
+
 ## Trocar de parte na hora e a releitura só da aula (24/12/2026)
 
 Pedido dela: ir para a próxima parte ou a anterior demorava e piscava. Medido no navegador, com 600 ms de
@@ -769,6 +802,21 @@ rota e o client passam a mesma), e as falhas dos editores e a espera e a falha d
 Molda, Pensa e Estúdio da aula passam por elas. O arquivo da espera continua sem `'use client'`. O
 Estúdio da aula só usa a peça quando não há cópia a recuperar. Sem o provedor (Família, Escola,
 testes), nada muda.
+
+Esperas de todas as faixas (24/12/2026): nenhum `<p>Carregando…</p>` solto. `EsperaDaFaixa` recebe o
+momento em `ferramenta` (`MomentoDaEspera`, com a frase em `FRASE_DA_ESPERA`), o `lugar` (`tela`,
+`parte`, `linha`) e, se precisar, outra `frase`. No Kids vira a cena da faixa; sem provedor e sem
+`padrao`, a frase com os pontinhos (`EsperaSimples`). Lista chegando usa `EsqueletoDeCriacoes` ou
+`EsqueletoDeLinhas` (`esqueletos-de-lista.tsx`). O `LessonResume` desenha `RetomarAula` (cartão sóbrio
+com a linha das partes no Família e na Escola; cena no Kids) e recebe `voltar` (o endereço do curso)
+e `capa`. Toda espera tem `aria-busy="true"`: é por ele que o robô de gravação sabe esperar.
+
+Aula do Explorador (24/12/2026): o app pode desenhar o "Preciso de ajuda" pelo `renderHelpForm` do
+player (`LessonHelpFormView`; o envio continua no `LessonSections`, que recebe o texto em `send`) e
+abrir de fora pelo `helpOpener`; sem ele, tudo como antes. `LessonSectionStatus` com `ouvir` mostra só
+o que falta. A avaliação do curso (`avaliar-curso-explorador.tsx`) grava passo a passo pela mesma rota.
+A "outra versão" vira duas cartas com a hora (`duas-versoes-explorador.tsx`, sob demanda) no Estúdio,
+no Pinta e no Molda da aula: "O daqui" só fecha e "O outro" chama a mesma troca das outras faixas.
 
 Parte 2 (16/12/2026): `SeloDeSalvarDaFaixa` (peça opcional `Selo` do provedor) embrulha a pílula do
 `lesson-draft-status.tsx` nos blocos do Pinta, Molda, Estúdio e Pensa. `estadoDoSelo` traduz o
@@ -7039,3 +7087,29 @@ e o teste `tests/conheca.test.ts` pegam). A experiência desenha DENTRO da tela 
 ampliada (`hospedeDoTour`), sem `aria-modal` (o vídeo flutuante se esconderia). Estilos em
 `styles/conheca.css`, importado pelo Kids, Família, Escola e Admin (regere o `globals.generated.css`
 da Família e da Escola).
+
+## Quarto e personagem do Explorador (24/12/2026)
+
+`MoradaRoomBuilder` continua dono das regras e entrega `controls` (`MoradaRoomControls`) à View. As
+telas antigas ignoram esse campo; `RoomBuilderViewExplorador` desenha tudo por ele.
+
+- Motivo novo de recusa no core pede uma linha em `fraseDoQuarto`; sem ela, aparece a frase do editor.
+- `nomeDaPeca` tira as marcas do catálogo, e `coresQueMudam` nunca pinta madeira nem metal.
+- `gridOnlyWhenPlacing` mostra a grade só com peça na mão. A foto do quarto é baixada no aparelho e
+  não vai ao servidor.
+- `AvatarConfiguratorClient visual="explorador"` usa o mesmo `useAvatarEditor`. Parte nova da loja
+  precisa entrar em um grupo de `lib/personagem-explorador.ts` (o teste cobra).
+- `live/live-explorador.tsx` tem `PrepararOficina` e `FimDaOficina`. Entrar não depende do teste de
+  microfone, câmera e som.
+- `OwnCertificates` aceita `render` para a tela da faixa.
+
+## Convivência e sessão no Explorador (24/12/2026)
+
+`createComment` repassa `playId` (o jogo citado na resposta do Clube, tipo `HubJogoCitado`); a recusa da
+frase livre é do hub e a rota só repassa o erro. `DocumentSessionBoundary` aceita `janela`, o desenho que o
+host põe no lugar do aviso padrão quando a criança da sessão mudou.
+
+## Galerias do Explorador (24/12/2026)
+
+`components/creator/explorador-host.tsx` entrega às galerias do Explorador a voz, os links e "Ver os cursos"; os
+clientes das quatro ferramentas o montam só nessa faixa. `lib/studio-game-marks.ts` aceita a resolução `restored`.

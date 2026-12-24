@@ -33,7 +33,7 @@ export function HelpUnavailable({ visual }: { visual?: BandVisual | null }) {
   return (
     <KidsRecado
       // Zappy pensativo, como no `KidsAccessUnavailable` e nas outras telas de "a gente
-      // tropeçou": a cena `alivio` (sorriso com coração) contradizia o recado de problema.
+      // tropeçou": uma cena com sorriso contradizia o recado de problema.
       art={<KidsMascot expression="thinking" className="kid-float size-24" />}
       title="Como fazer"
       actions={

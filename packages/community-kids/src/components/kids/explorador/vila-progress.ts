@@ -9,21 +9,20 @@ import {
 import type { LearnerActivityContent } from '@sistemazero/core/activity-library'
 import type { VilaProgress } from '@sistemazero/member-shell/components/activity-library/games/vila/screen'
 
-const titles = new Map<string, { game: number; tier: VilaTier }>([
-  ...VILA_MISSOES.map(
-    (g) => [vilaTitle(g.title), { game: g.id, tier: 'basico' as const }] as const,
+const NIVEIS = [
+  ['basico', VILA_MISSOES],
+  ['intermediario', VILA_INTERMEDIARIO],
+  ['avancado', VILA_AVANCADO],
+] as const
+// O nome da missão vale com e sem o "· Vila das Moedas": o cadastro antigo repetia o nome da
+// biblioteca em cada missão, e nenhum nome se repete entre os três níveis.
+const titles = new Map<string, { game: number; tier: VilaTier }>(
+  NIVEIS.flatMap(([tier, missoes]) =>
+    missoes.flatMap((g) =>
+      [g.title, vilaTitle(g.title, tier)].map((title) => [title, { game: g.id, tier }] as const),
+    ),
   ),
-  ...VILA_AVANCADO.map(
-    (g) => [vilaTitle(g.title, 'avancado'), { game: g.id, tier: 'avancado' as const }] as const,
-  ),
-  ...VILA_INTERMEDIARIO.map(
-    (g) =>
-      [
-        vilaTitle(g.title, 'intermediario'),
-        { game: g.id, tier: 'intermediario' as const },
-      ] as const,
-  ),
-])
+)
 export const vilaNumber = (title: string) => titles.get(title)?.game
 export function vilaTier(items: readonly { title: string }[]) {
   const tier = items[0] && titles.get(items[0].title)?.tier

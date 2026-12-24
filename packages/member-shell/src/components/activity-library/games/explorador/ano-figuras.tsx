@@ -1,10 +1,25 @@
 import type { AnoFigura } from '@sistemazero/core/activity-games'
 import type { CSSProperties, ReactNode } from 'react'
+import {
+  BolaArte,
+  CachorroArte,
+  CoelhoArte,
+  EstrelaArte,
+  GatoArte,
+  LuaArte,
+  MacaArte,
+  MeiaArte,
+  PassarinhoArte,
+  PeixeArte,
+  Rostinho,
+  SolArte,
+} from '../faisca-arte'
 
 /**
  * As figuras do conteúdo do ano (aulas 19 a 32 e acampamentos 5 a 8 do Explorador), todas numa
  * caixa de 100 × 100: os sólidos e as caixas abertas, as figuras planas e as coisas do dia a dia.
- * Desenho plano, de contorno firme, como o das outras peças. Nada aqui conhece a solução.
+ * As formas de geometria têm contorno firme e medida exata; as
+ * coisas e os bichos usam a arte das bibliotecas. Nada aqui conhece a solução.
  */
 
 const TINTA = '#0f1a33'
@@ -49,15 +64,6 @@ const quadrados = (
       {...traco}
     />
   ))
-const bicho = (cor: string, orelhas: ReactNode, focinho: ReactNode) => (
-  <>
-    {orelhas}
-    <circle cx="50" cy="56" r="33" fill={cor} {...traco} />
-    <circle cx="38" cy="50" r="4.5" fill={TINTA} />
-    <circle cx="62" cy="50" r="4.5" fill={TINTA} />
-    {focinho}
-  </>
-)
 const letra = (d: string) => (
   <path
     d={d}
@@ -193,169 +199,111 @@ const DESENHOS: Readonly<Record<AnoFigura, ReactNode>> = {
       <circle cx="50" cy="8" r="6" fill="#fde047" {...traco} />
     </>
   ),
-  maca: (
+  maca: <MacaArte className="size-full" />,
+  banana: (
     <>
       <path
-        d="M50 30c-10-8-36-6-36 22 0 22 18 40 28 40 5 0 6-2 8-2s3 2 8 2c10 0 28-18 28-40 0-28-26-30-36-22z"
-        fill="#ef4444"
-        {...traco}
+        d="M18 22c2 36 28 60 64 58 8-1 10-9 3-12C60 62 44 46 35 18c-3-8-18-6-17 4z"
+        fill="#ffd43b"
       />
-      <path d="M50 30c0-10 3-16 9-21" fill="none" {...traco} />
-      <path d="M56 20c6-9 16-10 22-8-3 8-12 13-22 8z" fill="#22c55e" {...traco} />
+      <path
+        d="M18 26c4 34 29 56 64 54 8-1 10-9 3-12 2 6-6 6-14 5C46 70 26 54 18 26z"
+        fill="#eab308"
+      />
+      <path d="M17 20c-2-7 1-11 8-12l7 9c-5-1-11 0-15 3zM84 68c6 1 8 4 6 9l-5 2z" fill="#7a4a21" />
+      <Rostinho x={43} y={50} abre={6} raio={2.6} sorriso={3.6} />
     </>
-  ),
-  banana: (
-    <path
-      d="M18 24c4 34 28 56 62 52 6-1 8-8 2-10C58 62 42 46 34 20c-3-8-17-6-16 4z"
-      fill="#fde047"
-      {...traco}
-    />
   ),
   uva: (
     <>
-      <path d="M50 26V8M50 14c8-8 18-6 22-2-4 8-14 10-22 2z" fill="#22c55e" {...traco} />
+      <path d="M50 28V8" stroke="#7a4a21" strokeWidth="6" strokeLinecap="round" />
+      <path d="M52 16c8-9 20-8 26-3-5 9-17 12-26 3z" fill="#4cb857" />
       {[
         [32, 36],
         [50, 34],
         [68, 36],
-        [41, 52],
-        [59, 52],
-        [50, 69],
-      ].map(([x, y]) => (
-        <circle key={`${x},${y}`} cx={x} cy={y} r="11" fill="#8b5cf6" {...traco} />
+        [41, 53],
+        [59, 53],
+        [50, 70],
+      ].map(([x = 0, y = 0]) => (
+        <g key={`${x},${y}`}>
+          <circle cx={x} cy={y} r="12" fill="#8b5cf6" />
+          <path d={`M${x + 4} ${y - 11.3}a12 12 0 0 1-4 23.3q8-10 4-23.3z`} fill="#6d3fdc" />
+          <circle cx={x - 4} cy={y - 4} r="2.8" fill="#d9ccff" />
+        </g>
       ))}
     </>
   ),
   laranja: (
     <>
-      <circle cx="50" cy="55" r="35" fill="#fb923c" {...traco} />
-      <path d="M50 22c4-10 14-14 24-12-2 10-12 16-24 12z" fill="#22c55e" {...traco} />
+      <circle cx="50" cy="56" r="36" fill="#ff9b3d" />
+      <path d="M62 22a36 36 0 0 1-24 68q38-18 24-68z" fill="#f0801c" />
+      <path d="M50 22c4-11 15-15 26-12-3 11-14 17-26 12z" fill="#4cb857" />
+      <Rostinho x={50} y={54} abre={12} raio={4.4} sorriso={6} />
     </>
   ),
-  bolinha: (
-    <>
-      <circle cx="50" cy="50" r="34" fill="#38bdf8" {...traco} />
-      <path
-        d="M32 42c3-9 10-14 18-14"
-        fill="none"
-        stroke="#fff"
-        strokeWidth="6"
-        strokeLinecap="round"
-      />
-    </>
-  ),
+  bolinha: <BolaArte cor="#38bdf8" className="size-full" />,
   flor: (
     <>
-      <path d="M50 58v36M50 82c10-2 16-8 18-14-10-2-16 4-18 14z" fill="#22c55e" {...traco} />
-      {[0, 72, 144, 216, 288].map((g) => (
-        <circle
+      <path d="M50 58v36" stroke="#3a9d4c" strokeWidth="6" strokeLinecap="round" />
+      <path d="M51 84c10-1 18-7 20-15-11-2-18 5-20 15z" fill="#4cb857" />
+      {[0, 60, 120, 180, 240, 300].map((g) => (
+        <ellipse
           key={g}
           cx="50"
-          cy="22"
-          r="13"
-          fill="#f472b6"
-          {...traco}
+          cy="17"
+          rx="11"
+          ry="14"
+          fill={g % 120 === 0 ? '#ff7fb6' : '#f7609f'}
           transform={`rotate(${g} 50 40)`}
         />
       ))}
-      <circle cx="50" cy="40" r="10" fill="#fde047" {...traco} />
+      <circle cx="50" cy="40" r="15" fill="#ffd43b" />
+      <Rostinho x={50} y={38} abre={5.6} raio={2.3} sorriso={3.2} />
     </>
   ),
   lapis: (
     <g transform="rotate(45 50 50)">
-      <path d="M38 10h24v58L50 92 38 68z" fill="#fbbf24" {...traco} />
-      <path d="M38 10h24v12H38z" fill="#f472b6" {...traco} />
-      <path d="M38 68h24L50 92z" fill="#fde7c4" {...traco} />
-      <path d="M46 84h8l-4 8z" fill={TINTA} />
+      <path d="M37 22h26v46H37z" fill="#ffc53d" />
+      <path d="M54 22h9v46h-9z" fill="#eda21e" />
+      <path d="M37 14q0-8 8-8h10q8 0 8 8v5H37z" fill="#f77fab" />
+      <path d="M37 18h26v7H37z" fill="#cbd5e1" />
+      <path d="M37 68h26L50 94z" fill="#fde7c4" />
+      <path d="M45 84h10l-5 10z" fill={TINTA} />
     </g>
   ),
-  meia: (
-    <>
-      <path d="M36 10h30v40l18 16c8 8 0 22-12 22-8 0-12-3-18-8L36 62z" fill="#60a5fa" {...traco} />
-      <path d="M36 10h30v12H36z" fill="#ffffff" {...traco} />
-    </>
-  ),
-  peixe: (
-    <>
-      <path d="M66 50l26-22v44z" fill="#fb923c" {...traco} />
-      <ellipse cx="42" cy="50" rx="34" ry="24" fill="#fdba74" {...traco} />
-      <circle cx="26" cy="44" r="4.5" fill={TINTA} />
-      <path d="M46 32c8 10 8 26 0 36" fill="none" {...traco} />
-    </>
-  ),
-  estrela: plana('M50 8l13 27 30 4-22 21 5 30-26-14-26 14 5-30L7 39l30-4z', '#fde047'),
-  sol: (
-    <>
-      <path
-        d="M50 4v14M50 82v14M4 50h14M82 50h14M17 17l10 10M73 73l10 10M17 83l10-10M73 27l10-10"
-        fill="none"
-        {...traco}
-        strokeWidth={6}
-      />
-      <circle cx="50" cy="50" r="24" fill="#fb923c" {...traco} />
-    </>
-  ),
-  lua: plana('M64 9A42 42 0 1 0 91 62 35 35 0 1 1 64 9z', '#a5b4fc'),
-  gato: bicho(
-    '#fb923c',
-    <path d="M20 44l2-32 24 14zM80 44l-2-32-24 14z" fill="#fb923c" {...traco} />,
-    <path
-      d="M45 62h10l-5 6zM50 68v5M50 73c-4 5-10 4-12 0M50 73c4 5 10 4 12 0M8 60h16M76 60h16"
-      fill="none"
-      {...traco}
-      strokeWidth={2.5}
-    />,
-  ),
-  cachorro: bicho(
-    '#d6a15f',
-    <path
-      d="M24 34C8 30 6 56 14 68c8 2 14-12 14-22zM76 34c16-4 18 22 10 34-8 2-14-12-14-22z"
-      fill="#8a5a2b"
-      {...traco}
-    />,
-    <>
-      <ellipse cx="50" cy="66" rx="15" ry="12" fill="#fde7c4" {...traco} strokeWidth={2.5} />
-      <ellipse cx="50" cy="61" rx="6" ry="4.5" fill={TINTA} />
-    </>,
-  ),
-  passaro: (
-    <>
-      <path d="M84 40l14 6-14 8z" fill="#f59e0b" {...traco} />
-      <path d="M12 66L2 48l24 8z" fill="#0284c7" {...traco} />
-      <ellipse cx="46" cy="58" rx="34" ry="24" fill="#38bdf8" {...traco} />
-      <circle cx="70" cy="42" r="19" fill="#38bdf8" {...traco} />
-      <circle cx="75" cy="38" r="4.5" fill={TINTA} />
-      <path d="M28 54c10-6 24-4 28 6-8 10-22 8-28-6z" fill="#0284c7" {...traco} />
-    </>
-  ),
-  coelho: bicho(
-    '#e2e8f0',
-    <path
-      d="M34 34C20 14 26 0 34 2c10 2 12 20 12 28zM66 34C80 14 74 0 66 2c-10 2-12 20-12 28z"
-      fill="#e2e8f0"
-      {...traco}
-    />,
-    <path d="M45 62h10l-5 6zM50 68v8M44 78h12v8H44z" fill="#fff" {...traco} strokeWidth={2.5} />,
-  ),
+  meia: <MeiaArte cor="#4b93f5" className="size-full" />,
+  peixe: <PeixeArte className="size-full" />,
+  estrela: <EstrelaArte className="size-full" />,
+  sol: <SolArte className="size-full" />,
+  lua: <LuaArte className="size-full" />,
+  gato: <GatoArte className="size-full" />,
+  cachorro: <CachorroArte className="size-full" />,
+  passaro: <PassarinhoArte className="size-full" />,
+  coelho: <CoelhoArte className="size-full" />,
   livro: (
     <>
+      <path d="M4 20q0-4 4-4h84q4 0 4 4v64q0 4-4 4H8q-4 0-4-4z" fill="#ef4444" />
       <path
-        d="M50 22C38 12 20 12 8 16v62c12-4 30-4 42 6 12-10 30-10 42-6V16c-12-4-30-4-42 6z"
-        fill="#f8fafc"
-        {...traco}
+        d="M50 22C38 13 20 13 10 16v62c12-4 28-3 40 6 12-9 28-10 40-6V16c-10-3-28-3-40 6z"
+        fill="#fffaf0"
       />
+      <path d="M50 22c12-9 30-9 40-6v62c-12-4-28-3-40 6z" fill="#f0e4cd" />
       <path
-        d="M50 22v62M18 32c8-2 16-1 22 2M18 46c8-2 16-1 22 2M82 32c-8-2-16-1-22 2M82 46c-8-2-16-1-22 2"
+        d="M19 32c8-2 15-1 21 2M19 46c8-2 15-1 21 2M19 60c8-2 15-1 21 2M81 32c-8-2-15-1-21 2M81 46c-8-2-15-1-21 2M81 60c-8-2-15-1-21 2"
         fill="none"
-        {...traco}
-        strokeWidth={2.5}
+        stroke="#b9a98a"
+        strokeWidth="3"
+        strokeLinecap="round"
       />
     </>
   ),
   copo: (
     <>
-      <path d="M20 10h60l-8 80H28z" fill="#e0f2fe" {...traco} />
-      <path d="M23 40h54l-5 50H28z" fill="#38bdf8" {...traco} />
+      <path d="M20 10h60l-7 74q-1 6-7 6H34q-6 0-7-6z" fill="#dff1ff" />
+      <path d="M23 40h54l-4 44q-1 6-7 6H34q-6 0-7-6z" fill="#3fb0f0" />
+      <path d="M62 40h15l-4 44q-1 6-7 6H52q12-20 10-50z" fill="#2a97e0" />
+      <path d="M32 22l4 50" stroke="#fff" strokeWidth="5" strokeLinecap="round" opacity="0.7" />
     </>
   ),
   seta: plana('M8 38h46V18l40 32-40 32V62H8z', '#1b5cf3'),

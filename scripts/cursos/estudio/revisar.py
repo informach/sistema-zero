@@ -40,7 +40,7 @@ def register(course,c,raw,p):
  catalog.append(dict(id=key,arquivo=source(p),texto=raw.strip(),hash=hashlib.sha256(raw.strip().encode()).hexdigest()))
 def spoken(s):return re.sub(r'\s+',' ',re.sub(r'\[[^\]]+\]',' ',s)).strip()
 def tokens(t):return re.findall(r'[^\W_]+',spoken(t).lower())
-def write(clips,course,role):
+def write(clips,course,role,faixa='faisca'):
  sources={s['id']:s['texto'] for s in catalog}
  for c in clips:
   raw=sources[course+'/'+c['clipe']]
@@ -57,7 +57,7 @@ def write(clips,course,role):
     cue['ocorrencia']=1+starts.index(len(tokens(original[:original.index(phrase)])))
    assert 1<=cue.get('ocorrencia',1)<=len(starts),(c['clipe'],phrase)
  assert len({c['clipe'] for c in clips})==len(clips)
- doc=dict(versao=1,curso=course,papel=role,area='kids',faixa='realizador' if role=='pais' else 'faisca',clipes=clips)
+ doc=dict(versao=1,curso=course,papel=role,area='kids',faixa='realizador' if role=='pais' else faixa,clipes=clips)
  publish_json(dest/(course+'.json'),doc)
  print(course,len(clips),sum(len(c['planos']) for c in clips),'planos')
 def source(p):return str(p.relative_to(root)).replace(chr(92),'/')
@@ -73,18 +73,19 @@ def normalize(c):
     e['manterOrigemVisivel']=True
 somente_faisca=os.environ.get('EDISVG_SOMENTE_FAISCA')=='1'
 # Os cursos de criação de jogos mostram o Estúdio em SVG: a direção de cada clipe está no próprio plano.
-for folder,edits in [*infantil.items(),('criacao-de-jogos',None)]:
+for faixa,folder,edits in [*(('faisca',*item) for item in infantil.items()),('faisca','criacao-de-jogos',None),('explorador','criacao-de-jogos',None)]:
+ if somente_faisca and faixa!='faisca':continue
  jogos=edits is None
- path=base/'faisca'/folder/'producao-flat2d/cenas.json'
+ path=base/faixa/folder/'producao-flat2d/cenas.json'
  doc=json.loads(read(path))
  for c,note in zip(doc['clipes'],edits or [c['terminaEm'] for c in doc['clipes']],strict=True):
   assert c['terminaEm'] and any(e.get('pausaS') for e in c['eventos'])
   if folder=='computacao' or jogos:
-   scripts=base/'faisca'/folder/'roteiros'
+   scripts=base/faixa/folder/'roteiros'
    src=next(p for p in scripts.glob('*.md') if '\n'+c['clipe']+'\n' in read(p)) if jogos else scripts/('aula-'+str(c['aula'])+'.md')
    raw=read(src).split('\n'+c['clipe']+'\n\n')[1].split('\n\n**Na tela.**')[0]
   else:
-   scripts=base/'faisca'/folder/('aulas' if folder=='matematica-olimpica' else 'roteiros')
+   scripts=base/faixa/folder/('aulas' if folder=='matematica-olimpica' else 'roteiros')
    found=[(p,part) for p in scripts.glob('*.roteiro.md') for part in re.split('^## Parte ',read(p),flags=re.M)[1:] if ('`'+c['clipe']+'`') in part]
    (src,part),=found
    raw=re.search(r'```text\s*(.*?)```',part,re.S)[1].strip()
@@ -94,7 +95,7 @@ for folder,edits in [*infantil.items(),('criacao-de-jogos',None)]:
   c['direcao']=note
   c['locutor']='helena'
   normalize(c)
- write(doc['clipes'],doc['curso'],'aluno')
+ write(doc['clipes'],doc['curso'],'aluno',faixa)
 if somente_faisca:
  cache=root/'.cache/estudio-aulas'
  cache.mkdir(parents=True,exist_ok=True)

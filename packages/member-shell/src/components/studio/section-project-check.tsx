@@ -25,6 +25,7 @@ import { apiSend } from '../../lib/api'
 import { falasDosObjetivos } from '../../lib/falas-dos-objetivos'
 import { codigoDoErro } from '../../lib/lesson-copy'
 import type { GamificationDelta } from '../../lib/types'
+import { EsperaDaFaixa } from '../estados/estados-da-faixa'
 import { useLessonCopy } from '../lesson-copy-context'
 import { useLessonPlayer } from '../lesson-player-context'
 import { ZappyOuvirButton } from '../zappy-ouvir-button'
@@ -382,6 +383,15 @@ function ObjectivesCard({
           ) : null}
         </div>
       </div>
+      {busy ? (
+        // O projeto continua na tela enquanto o Zappy confere.
+        <EsperaDaFaixa
+          ferramenta="confere"
+          lugar="linha"
+          frase={runsGame ? 'Estou testando o seu jogo' : 'Estou conferindo o seu projeto'}
+          padrao={null}
+        />
+      ) : null}
       <div
         id={detailsId}
         hidden={!detailsOpen}

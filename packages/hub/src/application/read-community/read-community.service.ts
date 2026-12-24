@@ -271,6 +271,7 @@ export class ReadCommunityService {
         [MURAL_FULL_REF, MURAL_VISITOR_REF],
         space,
       )
+      if (access.familyCommunity) return { canPublish: true, notInPlan: false }
       if (access.allocationRequired)
         return {
           canPublish: access.profileSpaceAccess?.publishRefs.has(MURAL_FULL_REF) === true,

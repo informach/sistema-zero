@@ -74,6 +74,9 @@ export interface PintaAppContextValue {
    * vez — voltar à galeria não reabre o editor.
    */
   takeInitialAssetId(): string | null
+  /** O endereço pedia um desenho que não está mais aqui (só a galeria do Explorador mostra). */
+  missingDrawing?: boolean
+  forgetMissingDrawing?(): void
   /** Presente = modo AULA (um desenho só, sem galeria atrás). Ver `PintaLessonChrome`. */
   lesson?: PintaLessonChrome
   /**

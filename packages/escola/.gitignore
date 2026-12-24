@@ -23,5 +23,5 @@ next-env.d.ts
 
 # Recursos da aula (A4): copiados do member-shell no dev e no build (sync-lesson-assets).
 /public/sounds/celebracao.mp3
-/public/zappy/coin.webp
+/public/zappy/
 /public/multiplayer/

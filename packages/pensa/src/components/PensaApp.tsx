@@ -5,9 +5,12 @@ import {
   type PensaNarratableRef,
   type PensaPendingChoice,
 } from '@sistemazero/core/pensa'
+import { useCreatorGalleryBand } from '@sistemazero/ui/creator-gallery-band'
 import {
+  lazy,
   type ReactNode,
   type RefObject,
+  Suspense,
   useCallback,
   useEffect,
   useId,
@@ -17,7 +20,12 @@ import {
   useState,
 } from 'react'
 import { DESTINATION_NAMES, pensaCopy } from '../core/copy'
-import type { PensaHostAdapter, PensaMascotPose, PensaTransport } from '../core/types'
+import {
+  PensaApiError,
+  type PensaHostAdapter,
+  type PensaMascotPose,
+  type PensaTransport,
+} from '../core/types'
 import { usePensaCredits } from './AiCredits'
 import { careMenuItems, VersionsDialog } from './CareMenu'
 import type { Composer } from './ChatPanel'
@@ -50,6 +58,12 @@ import { Proposal } from './screens/Proposal'
 import { ScreenHeader } from './screens/ScreenHeader'
 import { Mascot } from './ui'
 import { isReadOnlyRefusal, usePensaProject } from './usePensaProject'
+
+// Só baixa quando a faixa é a do Explorador.
+const LazyExploradorPlanos = lazy(async () => {
+  const module = await import('./explorador/ExploradorPlanos')
+  return { default: module.ExploradorPlanos }
+})
 
 export function PensaApp(props: {
   adapter: PensaHostAdapter
@@ -150,11 +164,13 @@ function PensaWorkspace({
   )
   const root = useRef<HTMLDivElement>(null)
   const narrow = useNarrow(root)
+  const explorador = useCreatorGalleryBand() === 'explorador'
   const [creating, setCreating] = useState<boolean | null>(initialProjectId ? false : null)
   useEffect(() => {
     if (creating !== null || !state.counts) return
-    setCreating(state.counts.active + state.counts.archived === 0)
-  }, [creating, state.counts])
+    // No Explorador a página "Meus planos de jogos" vem sempre antes de começar um.
+    setCreating(!explorador && state.counts.active + state.counts.archived === 0)
+  }, [creating, state.counts, explorador])
   const [draftText, setDraftText] = useState({ key: '', value: '' })
   const [kind, setKind] = useState<'planning' | 'help'>(initialHelpMissionId ? 'help' : 'planning')
   const [helpMissionId, setHelpMissionId] = useState(initialHelpMissionId)
@@ -170,6 +186,7 @@ function PensaWorkspace({
   })
   const [joining, setJoining] = useState(false)
   const [joinError, setJoinError] = useState<string | null>(null)
+  const [joinWrongCode, setJoinWrongCode] = useState(false)
   const [teamOpen, setTeamOpen] = useState(false)
   const [versionsOpen, setVersionsOpen] = useState(false)
   const [cartaOpen, setCartaOpen] = useState(false)
@@ -433,11 +450,12 @@ function PensaWorkspace({
         body: { requestId: joinKey.current.id, code },
       })
       .then((result) => openProject(result.projectId))
-      .catch((cause: unknown) =>
+      .catch((cause: unknown) => {
+        setJoinWrongCode(cause instanceof PensaApiError && [400, 404, 422].includes(cause.status))
         setJoinError(
           cause instanceof Error ? cause.message : 'Não consegui entrar com este código.',
-        ),
-      )
+        )
+      })
       .finally(() => setJoining(false))
   }
 
@@ -509,6 +527,29 @@ function PensaWorkspace({
             Ver os meus jogos
           </button>
         </div>
+      )
+    else if (explorador && !creating)
+      screen = (
+        <Suspense fallback={null}>
+          <LazyExploradorPlanos
+            projects={projects}
+            listState={state.listState}
+            onRetry={() => void state.reloadList()}
+            archived={state.archived}
+            onArchived={state.setArchived}
+            onOpen={openProject}
+            onNew={() => {
+              setKind('planning')
+              setCreating(true)
+            }}
+            onJoin={join}
+            joinError={joinError}
+            joinWrongCode={joinWrongCode}
+            joining={joining}
+            onClearJoinError={() => setJoinError(null)}
+            onOpenBoards={onOpenBoards}
+          />
+        </Suspense>
       )
     else if (state.listState === 'loading') screen = <ListSkeleton />
     else if (state.listState === 'failed')

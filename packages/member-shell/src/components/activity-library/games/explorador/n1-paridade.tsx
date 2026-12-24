@@ -146,17 +146,23 @@ function Cartoes({
     }
     juntar(sel, k)
   }
-  const arrasto = useX2Arrasto((item, dx, dy) => {
+  /** Em cima de que cartão este cai se for solto agora. */
+  function alvoDe(item: string, dx: number, dy: number): number | null {
     const k = Number(item.replace('grupo-', ''))
     const lugar = lugares[k]
-    if (!lugar || !podeJuntar || parado) return
+    if (!lugar || !podeJuntar || parado) return null
     const cx = lugar.x + dx + lugar.w / 2
     const cy = CY + dy + 93
     const alvo = lugares.findIndex(
       (p, j) => j !== k && cx > p.x - 20 && cx < p.x + p.w + 20 && cy > CY - 40 && cy < CY + 190,
     )
-    if (alvo >= 0) juntar(k, alvo)
+    return alvo < 0 ? null : alvo
+  }
+  const arrasto = useX2Arrasto((item, dx, dy) => {
+    const alvo = alvoDe(item, dx, dy)
+    if (alvo !== null) juntar(Number(item.replace('grupo-', '')), alvo)
   })
+  const aceso = arrasto.previa(alvoDe)
   function paridade(p: 'par' | 'impar') {
     if (parado || acertou) return
     if (etapa !== 'paridade' && etapa !== 'trio2') return
@@ -219,6 +225,7 @@ function Cartoes({
           <button
             key={g.join(',')}
             type="button"
+            data-fg-alvo={aceso === k ? '' : undefined}
             aria-label={`Cartão ${junto ? `${valores.join(' + ')} = ${somaTxt}` : valores[0]}`}
             aria-pressed={escolhido}
             disabled={parado}

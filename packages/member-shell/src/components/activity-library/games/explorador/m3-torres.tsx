@@ -197,8 +197,7 @@ function Torres({ config, play, disabled, marks, onPlay, onSay }: ExploradorGame
         style={{ minHeight: 108, background: '#e8c48f', boxShadow: 'inset 0 0 0 4px #b98a4a' }}
       >
         {Array.from({ length: cesta }, (_, k) => {
-          const bind = drag.bind('cubo', disabled)
-          const solto = k === cesta - 1
+          const bind = drag.bind(`cubo-${k}`, disabled)
           return (
             <button
               // biome-ignore lint/suspicious/noArrayIndexKey: cubos iguais da cesta
@@ -206,10 +205,10 @@ function Torres({ config, play, disabled, marks, onPlay, onSay }: ExploradorGame
               type="button"
               aria-label={`Cubo da cesta. Toque para pôr na figura ${config.target}.`}
               disabled={disabled}
-              {...(solto ? bind : {})}
+              {...bind}
               onClick={drag.tap(por)}
               className="size-11 touch-none border-0 bg-transparent p-0.5"
-              style={solto ? bind.style : undefined}
+              style={bind.style}
             >
               <span
                 style={{
@@ -304,8 +303,7 @@ function Torres({ config, play, disabled, marks, onPlay, onSay }: ExploradorGame
           <path d="M30 40c0-40 150-40 150 0" stroke="#b98a4a" strokeWidth="8" fill="none" />
         </svg>
         {Array.from({ length: cesta }, (_, k) => {
-          const bind = drag.bind('cubo', disabled)
-          const solto = k === cesta - 1
+          const bind = drag.bind(`cubo-${k}`, disabled)
           return (
             <button
               // biome-ignore lint/suspicious/noArrayIndexKey: cubos iguais da cesta
@@ -313,7 +311,7 @@ function Torres({ config, play, disabled, marks, onPlay, onSay }: ExploradorGame
               type="button"
               aria-label={`Cubo da cesta. Toque para pôr na figura ${config.target}.`}
               disabled={disabled}
-              {...(solto ? bind : {})}
+              {...bind}
               onClick={drag.tap(por)}
               className="touch-none border-0 bg-transparent p-1"
               style={{
@@ -323,7 +321,7 @@ function Torres({ config, play, disabled, marks, onPlay, onSay }: ExploradorGame
                 width: 58,
                 height: 58,
                 zIndex: 20,
-                ...(solto ? bind.style : {}),
+                ...bind.style,
               }}
             >
               <span

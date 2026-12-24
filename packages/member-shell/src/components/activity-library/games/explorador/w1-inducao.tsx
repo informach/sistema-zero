@@ -159,14 +159,19 @@ function Camadas({
     if (sel === null) return onSay(visInducaoFala.semCamada)
     coloca(sel)
   }
-  const arrasto = useX2Arrasto((item, dx, dy) => {
-    const id = Number(item.replace('camada-', ''))
-    const { x, y } = bandeja(id)
+  /** A camada está em cima do quadrado. */
+  function alvoDe(item: string, dx: number, dy: number): true | null {
+    const { x, y } = bandeja(Number(item.replace('camada-', '')))
     const cx = x + 46 + dx
     const cy = y + 50 + dy
-    const dentro = cx > X0 - 30 && cx < X0 + n * C + 30 && cy > Y0 - 30 && cy < Y0 + n * C + 30
-    if (dentro) coloca(id)
+    return cx > X0 - 30 && cx < X0 + n * C + 30 && cy > Y0 - 30 && cy < Y0 + n * C + 30
+      ? true
+      : null
+  }
+  const arrasto = useX2Arrasto((item, dx, dy) => {
+    if (alvoDe(item, dx, dy)) coloca(Number(item.replace('camada-', '')))
   })
+  const aceso = arrasto.previa(alvoDe)
 
   const cels: Celula[] = []
   for (let j = 1; j <= k; j++)
@@ -212,6 +217,7 @@ function Camadas({
       <N1Estilos />
       <button
         type="button"
+        data-fg-alvo={aceso ? '' : undefined}
         aria-label={`Quadrado de lado ${k}`}
         disabled={parado}
         onClick={tocaQuadrado}

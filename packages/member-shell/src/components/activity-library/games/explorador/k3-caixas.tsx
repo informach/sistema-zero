@@ -220,20 +220,23 @@ export function CaixasGame({
     setSel(i)
     onSay('Agora toque numa caixa.')
   }
-  const drag = useX3Arrasto((item, dx, dy) => {
-    if (parado) return
-    const i = Number(item.slice('peca-'.length))
-    const p = d.casa(i)
+  /** Em que caixa a peça cai se for solta agora. */
+  function alvoDe(item: string, dx: number, dy: number): number | null {
+    const p = d.casa(Number(item.slice('peca-'.length)))
     const cx = p.x + dx + d.ps / 2
     const cy = p.y + dy + d.ps / 2
     for (let b = 0; b < nb; b++) {
       const x = bx(b)
-      if (cx > x - 10 && cx < x + d.w + 10 && cy > BOX_Y - 20 && cy < BOX_Y + BOX_H + 30) {
-        por(i, b)
-        return
-      }
+      if (cx > x - 10 && cx < x + d.w + 10 && cy > BOX_Y - 20 && cy < BOX_Y + BOX_H + 30) return b
     }
+    return null
+  }
+  const drag = useX3Arrasto((item, dx, dy) => {
+    if (parado) return
+    const b = alvoDe(item, dx, dy)
+    if (b !== null) por(Number(item.slice('peca-'.length)), b)
   })
+  const aceso = drag.previa(alvoDe)
 
   const reg = base.registro
   const linhas: { indice: number; txt: string }[] = m1
@@ -285,6 +288,7 @@ export function CaixasGame({
             // biome-ignore lint/suspicious/noArrayIndexKey: as caixas são fixas
             key={b}
             type="button"
+            data-fg-alvo={aceso === b ? '' : undefined}
             aria-label={`Caixa ${b + 1}, com ${n}`}
             disabled={parado}
             onClick={() => tocarCaixa(b)}

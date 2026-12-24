@@ -19,8 +19,8 @@ Duração estimada: 45 s (pela fala) · Elenco: Helena, Zappy, Dedé criança, D
 | 7 | “O Dedé viu o coração e foi até ela.” | conjunto | O Dedé corre até a Debinha. | Dedé criança `andar` | cenário | quem recebeu age |
 | 8 | “Se ela levantar um sol, e o Dedé estiver esperando um coração, ele vai?” | conjunto | A Debinha levanta um sol de papel. O Dedé olha para o coração desenhado na mão dele. **Pausa de 3 s.** | Helena `escuta` | tudo | dar tempo de pensar |
 | 9 | “Não vai. O combinado era o coração.” | conjunto | O Dedé fica no lugar e mostra o coração desenhado. | Dedé criança `balancar-cabeca-nao`; Debinha criança `surpresa` | cenário | a figura precisa ser a mesma |
-| 10 | “Toque em Rodar.” | detalhe | O jogo pronto em cheio. Rodar ganha um contorno. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 11 | “Depois, toque só no sapo e veja o que o robô faz.” | detalhe | O contorno passa para o sapo. O robô está parado. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 10 | “Toque na bandeira verde.” | detalhe | O jogo pronto em cheio. A mão toca na bandeira verde. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 11 | “Depois, toque só no sapo e veja o que o robô faz.” | detalhe | A mão toca no sapo. O robô anda até ele, e a floresta aparece. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
 
 **Voz do Zappy:** “Tem alguém precisando de ajuda!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 

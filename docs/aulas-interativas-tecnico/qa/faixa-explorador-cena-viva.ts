@@ -174,7 +174,7 @@ const ROBO = {
   som: naBandeira(
     'som-da-chegada',
     'A chegada faz um som.',
-    'Abra a gaveta Som e ponha o Som embaixo do último Andar.',
+    'O Som mora na gaveta Som. Ele fica embaixo do último Andar.',
     { does: 'meet', who: 'pronta:robo', near: 'pronta:foguete' },
     { does: 'sound', who: 'pronta:robo', when: 'comecar' },
   ),
@@ -475,8 +475,9 @@ const resgate = (...roteiros: string[]) =>
     '2d',
     'lagoa',
     [
-      ['sapo', 1, 2],
+      // No encontro os dois ficam na mesma casa: quem vem por último é desenhado na frente, e a festa é do sapo.
       ['robo', 5, 2],
+      ['sapo', 1, 2],
     ],
     roteiros,
   )
@@ -588,9 +589,23 @@ const meuJogo = (roteiros: string[] = [], cenario = 'floresta') =>
     ],
     roteiros,
   )
-const heroiAnda = tocar(HEROI, andar('direita', 1))
-const estrelaFoge = encostar('estrela', HEROI, 'eu.estrela();', andar('direita', 2))
-const vitoria = juntar3(HEROI, 'eu.cara("feliz");', 'eu.som("palma");', 'eu.fim();')
+const programasDaEstrela = (quem: string) => [
+  tocar(quem, andar('direita', 1)),
+  encostar('estrela', quem, 'eu.estrela();', andar('direita', 2)),
+  juntar3(quem, 'eu.cara("feliz");', 'eu.som("palma");', 'eu.fim();'),
+]
+const [heroiAnda, estrelaFoge, vitoria] = programasDaEstrela(HEROI) as [string, string, string]
+/** O mesmo jogo com um personagem da casa no papel do desenho. */
+const jogoDaEstrela = (quem: string) =>
+  cena(
+    '2d',
+    'floresta',
+    [
+      [quem, 0, 2],
+      ['estrela', 1, 2],
+    ],
+    programasDaEstrela(quem),
+  )
 const MEU = {
   anda: noToque(
     'heroi-anda',
@@ -637,7 +652,7 @@ export const CURSOS: readonly CursoExplorador[] = [
     titulo: 'O robô explorador',
     descricaoCurta: 'Planeje um caminho e leve o robô até o foguete.',
     descricaoLonga:
-      'Um cachorro dorme bem no meio do caminho. A criança planeja um desvio, dá uma ordem de cada vez ao robô e confere onde ele para. No fim, muda o foguete de lugar e conserta o caminho.',
+      'Um cachorro está bem no meio do caminho. A criança planeja um desvio, dá uma ordem de cada vez ao robô e confere onde ele para. No fim, muda o foguete de lugar e conserta o caminho.',
     oQueFaz: 'Monta um caminho com três ordens e leva o robô até o foguete',
     ideia: 'Um programa é uma lista de ordens. O robô faz uma por vez, de cima para baixo.',
     blocosNovos: 'Começar, Andar (seta e número), Som',
@@ -652,29 +667,17 @@ export const CURSOS: readonly CursoExplorador[] = [
     palco: '2d',
     idBase: 'ceb00001',
     inicio: trilhaDoRobo(),
-    jogo: cena(
-      '2d',
-      'floresta',
-      [
-        ['robo', 0, 1],
-        ['cachorro', 2, 1],
-        ['foguete', 4, 1],
-      ],
-      [
-        comecar(
-          'robo',
-          andar('baixo', 1),
-          andar('direita', 4),
-          andar('cima', 1),
-          'eu.som("sino");',
-        ),
-      ],
-    ),
+    jogo: trilhaDoRobo([
+      andar('cima', 1),
+      andar('direita', 4),
+      andar('baixo', 1),
+      'eu.som("palma");',
+    ]),
     jogoPronto: {
       titulo: 'O caminho do robô',
-      instrucoes: 'Toque em Rodar. Por onde o robô passa para não acordar o cachorro?',
+      instrucoes: 'Toque na bandeira verde. Por onde o robô passa para não esbarrar no cachorro?',
     },
-    ponteAbertura: 'Toque em Rodar. Siga o robô com o dedo. Por onde ele passa?',
+    ponteAbertura: 'Toque na bandeira verde. Siga o robô com o dedo. Por onde ele passa?',
     aulas: [{ desde: 0, titulo: 'O robô explorador' }],
     passos: [
       {
@@ -758,25 +761,18 @@ export const CURSOS: readonly CursoExplorador[] = [
     palco: '2d',
     idBase: 'ceb00002',
     inicio: cade(),
-    jogo: cena(
-      '2d',
-      'praia',
-      [
-        ['cachorro', 4, 2],
-        ['passaro', 1, 1],
-      ],
-      [
-        late,
-        pula,
-        comecar('passaro', 'eu.mostrar("sumir");', 'eu.esperar(3);', 'eu.mostrar("aparecer");'),
-      ],
+    jogo: cade(
+      late,
+      pula,
+      comecar('passaro', 'eu.mostrar("sumir");', 'eu.esperar(1);', 'eu.mostrar("aparecer");'),
     ),
     jogoPronto: {
       titulo: 'O esconde-esconde',
-      instrucoes: 'Toque em Rodar. O pássaro sumiu! Quando ele voltar, toque nele e no cachorro.',
+      instrucoes:
+        'Toque na bandeira verde. O pássaro sumiu! Quando ele voltar, toque nele e no cachorro.',
     },
     ponteAbertura:
-      'Toque em Rodar e espere o pássaro voltar. Depois, toque nos dois. Eles fazem a mesma coisa?',
+      'Toque na bandeira verde e espere o pássaro voltar. Depois, toque nos dois. Eles fazem a mesma coisa?',
     aulas: [
       { desde: 0, titulo: 'Cada um responde do seu jeito' },
       { desde: 2, titulo: 'O esconde-esconde' },
@@ -869,25 +865,13 @@ export const CURSOS: readonly CursoExplorador[] = [
     palco: '2d',
     idBase: 'ceb00003',
     inicio: lagoa(),
-    jogo: cena(
-      '2d',
-      'lagoa',
-      [['peixe', 2, 1]],
-      [
-        comecar(
-          'peixe',
-          ...repetir('2', andar('direita', 2), 'eu.virar();', andar('esquerda', 2), 'eu.virar();'),
-          'eu.nota("mi");',
-          'eu.nota("do");',
-        ),
-      ],
-    ),
+    jogo: lagoa(...repetir('2', ...vaiVirandoEVolta), ...notas),
     jogoPronto: {
       titulo: 'O nado do peixe',
       instrucoes:
-        'Toque em Rodar. Quantas vezes o peixe vai e volta? E a música, quantas vezes toca?',
+        'Toque na bandeira verde. Quantas vezes o peixe vai e volta? E a música, quantas vezes toca?',
     },
-    ponteAbertura: 'Toque em Rodar. Conte nos dedos: quantas vezes o peixe vai e volta?',
+    ponteAbertura: 'Toque na bandeira verde. Conte nos dedos: quantas vezes o peixe vai e volta?',
     aulas: [
       { desde: 0, titulo: 'De novo e de novo' },
       { desde: 2, titulo: 'O nado e a música' },
@@ -971,21 +955,14 @@ export const CURSOS: readonly CursoExplorador[] = [
     palco: '2d',
     idBase: 'ceb00004',
     inicio: placar(),
-    jogo: cena(
-      '2d',
-      'noite',
-      [
-        ['gato', 3, 2],
-        ['estrela', 1, 1],
-        ['passaro', 5, 2],
-      ],
-      [maisUma, menosUma, tresEAcabou],
-    ),
+    // Aqui o placar abre vazio: começar com uma estrela é a regra que a criança escolhe na aula 2.
+    jogo: placar(maisUma, menosUma, tresEAcabou),
     jogoPronto: {
       titulo: 'O placar das estrelas',
-      instrucoes: 'Toque em Rodar. Toque na estrela e no pássaro. Consegue encher o placar?',
+      instrucoes:
+        'Toque na bandeira verde. Toque na estrela e no pássaro. Consegue encher o placar?',
     },
-    ponteAbertura: 'Toque em Rodar. Quem faz o placar subir? Quem faz descer?',
+    ponteAbertura: 'Toque na bandeira verde. Quem faz o placar subir? Quem faz descer?',
     aulas: [
       { desde: 0, titulo: 'O placar sobe e desce' },
       { desde: 2, titulo: 'O começo e a meta' },
@@ -1039,7 +1016,7 @@ export const CURSOS: readonly CursoExplorador[] = [
         titulo: 'As suas regras',
         livre: true,
         objetivo: 'Mudar uma regra do placar e enviar.',
-        ponte: `Mude um número do placar e jogue de novo. Para achar um bloco, arraste a mesa com o dedo. Ficou mais fácil ou mais difícil? ${ENVIAR}`,
+        ponte: `Mude um número do placar e jogue de novo. Ficou mais fácil ou mais difícil? ${ENVIAR}`,
         depois: placar(
           tocar('estrela', 'eu.acrescentarEstrelas(1);'),
           tocar('passaro', 'eu.retirarEstrelas(2);'),
@@ -1072,23 +1049,14 @@ export const CURSOS: readonly CursoExplorador[] = [
     palco: '2d',
     idBase: 'ceb00005',
     inicio: noite(),
-    jogo: cena(
-      '2d',
-      'noite',
-      [
-        ['lampada', 4, 1],
-        ['foguete', 1, 3],
-        ['passaro', 3, 3],
-      ],
-      [apaga, acende, gostaDaLuz, tocar('foguete', ...soComLuz), chamaALuz],
-    ),
+    jogo: noite(apaga, acende, gostaDaLuz, tocar('foguete', ...soComLuz), chamaALuz),
     jogoPronto: {
       titulo: 'O foguete e a luz',
       instrucoes:
-        'Toque em Rodar. Toque no foguete. Depois, toque na lâmpada e no foguete de novo.',
+        'Toque na bandeira verde. Toque no foguete. Depois, toque na lâmpada e no foguete de novo.',
     },
     ponteAbertura:
-      'Toque em Rodar e toque no foguete. Ele subiu? O que será que ele está esperando?',
+      'Toque na bandeira verde e toque no foguete. Ele subiu? O que será que ele está esperando?',
     aulas: [
       { desde: 0, titulo: 'A luz acende' },
       { desde: 3, titulo: 'O foguete decide' },
@@ -1181,21 +1149,14 @@ export const CURSOS: readonly CursoExplorador[] = [
     palco: '2d',
     idBase: 'ceb00006',
     inicio: resgate(),
-    jogo: cena(
-      '2d',
-      'lagoa',
-      [
-        ['sapo', 4, 2],
-        ['robo', 0, 1],
-      ],
-      [pedeAjuda, vaiAjudar, trocaDeLugar, festaDoSapo],
-    ),
+    jogo: resgate(pedeAjuda, vaiAjudar, trocaDeLugar, festaDoSapo),
     jogoPronto: {
       titulo: 'O pedido de ajuda',
-      instrucoes: 'Toque em Rodar e, depois, no sapo. O que o robô faz? Para onde os dois vão?',
+      instrucoes:
+        'Toque na bandeira verde e, depois, no sapo. O que o robô faz? Para onde os dois vão?',
     },
     ponteAbertura:
-      'Toque em Rodar e toque no sapo. Você não tocou no robô. Por que será que ele foi?',
+      'Toque na bandeira verde e toque no sapo. Você não tocou no robô. Por que será que ele foi?',
     aulas: [
       { desde: 0, titulo: 'O coração que chama' },
       { desde: 2, titulo: 'A volta para a floresta' },
@@ -1280,21 +1241,12 @@ export const CURSOS: readonly CursoExplorador[] = [
     palco: '3d',
     idBase: 'ceb00007',
     inicio: mesa(),
-    jogo: cena(
-      '3d',
-      'floresta',
-      [
-        ['foguete', 5, 1],
-        ['cachorro', 3, 1],
-        ['estrela', 1, 1],
-      ],
-      [comecar('foguete', andar('subir', 3), andar('esquerda', 4), andar('descer', 3)), ganhou],
-    ),
+    jogo: mesa([comecar('foguete', ...voo), ganhou]),
     jogoPronto: {
       titulo: 'O voo sobre a mesa',
-      instrucoes: 'Toque em Rodar. Por onde o foguete passa para chegar à estrela?',
+      instrucoes: 'Toque na bandeira verde. Por onde o foguete passa para chegar à estrela?',
     },
-    ponteAbertura: 'Toque em Rodar. Siga o foguete com o dedo. Ele encosta no cachorro?',
+    ponteAbertura: 'Toque na bandeira verde. Siga o foguete com o dedo. Ele encosta no cachorro?',
     aulas: [
       { desde: 0, titulo: 'O voo' },
       { desde: 3, titulo: 'A missão completa' },
@@ -1373,24 +1325,14 @@ export const CURSOS: readonly CursoExplorador[] = [
     palco: '2d',
     idBase: 'ceb00008',
     inicio: meuJogo(),
-    jogo: cena(
-      '2d',
-      'praia',
-      [
-        ['robo', 0, 1],
-        ['estrela', 1, 1],
-      ],
-      [
-        tocar('robo', andar('direita', 1)),
-        encostar('estrela', 'robo', 'eu.estrela();', andar('direita', 2)),
-        juntar3('robo', 'eu.cara("feliz");', 'eu.som("palma");', 'eu.fim();'),
-      ],
-    ),
+    // O robô faz o papel do desenho, que a criança ainda não fez.
+    jogo: jogoDaEstrela('robo'),
     jogoPronto: {
       titulo: 'A estrela que foge',
-      instrucoes: 'Toque em Rodar e vá tocando no robô. O que a estrela faz quando ele chega?',
+      instrucoes:
+        'Toque na bandeira verde e vá tocando no robô. O que a estrela faz quando ele chega?',
     },
-    ponteAbertura: 'Toque em Rodar e vá tocando no robô. Quando será que o jogo termina?',
+    ponteAbertura: 'Toque na bandeira verde e vá tocando no robô. Quando será que o jogo termina?',
     desenho: {
       titulo: 'O seu personagem',
       objetivo: 'Desenhar no Pinta o personagem que vai entrar no jogo.',

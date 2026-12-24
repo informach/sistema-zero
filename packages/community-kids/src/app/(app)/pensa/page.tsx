@@ -1,5 +1,5 @@
 import { isReadonlyImpersonation } from '@sistemazero/member-shell/lib/act'
-import { aiChatAllowed } from '@sistemazero/member-shell/lib/ai-chat-controls'
+import { aiChatAllowed, schoolAllowsAiChat } from '@sistemazero/member-shell/lib/ai-chat-controls'
 import {
   hasTool,
   learnerTools,
@@ -55,7 +55,11 @@ export default async function PensaPage({
   // As ferramentas da faixa (Trilhas por faixa, T8); sem a leitura, indisponível.
   const tools = learnerTools(gam.body)
   if (!tools) return <ToolRouteRecado screen={KidsPensaUnavailable} />
-  const aiAllowed = hasTool(tools, 'pensa') && hasTool(tools, 'ai') && aiChatAllowed(gam.body)
+  const comIa = hasTool(tools, 'pensa') && hasTool(tools, 'ai')
+  const aiAllowed = comIa && aiChatAllowed(gam.body)
+  // Só a faixa que teria a conversa conta que ela foi desligada, e por quem.
+  const aiOff =
+    comIa && !aiAllowed ? (schoolAllowsAiChat(gam.body) ? 'familia' : 'escola') : undefined
   // Contar a ideia falando (14/10/2026): a MESMA régua da aula e dos Recados (criança, sem sessão
   // de suporte, fala ligada no servidor, escolha dos pais relida no PRÓPRIO perfil). Decisão dela:
   // sem interruptor à parte para o texto que vai ao Zappy — é a dúvida da criança sobre o jogo
@@ -75,6 +79,7 @@ export default async function PensaPage({
       key={session?.id}
       band={tools.band}
       aiAllowed={aiAllowed}
+      aiOff={aiOff}
       initialBoardId={quadro ?? null}
       initialPlanner={modo === 'planos'}
       viewerId={session?.id}
@@ -92,11 +97,12 @@ export default async function PensaPage({
 
 /**
  * "Fazer no Estúdio" do quadro da Faísca: o Estúdio comprado e aberto para esta criança (a mesma
- * porta do `/estudio`) com a Cena Viva no jeito da Faísca. Qualquer falha esconde o botão, nunca
+ * porta do `/estudio`) com a Cena Viva no jeito da faixa. Vale para a Faísca e o Explorador. Qualquer falha esconde o botão, nunca
  * trava o Pensa.
  */
 async function pensaStudioIdeasAccess(tools: NonNullable<ReturnType<typeof learnerTools>>) {
-  if (tools.band !== 'faisca' || !hasTool(tools, 'studio')) return null
+  if ((tools.band !== 'faisca' && tools.band !== 'explorador') || !hasTool(tools, 'studio'))
+    return null
   const [access, unlocks] = await Promise.all([
     checkCreativeToolsAccessReadonly().catch(() => null),
     getStudioUnlocksReadonly().catch(() => null),
@@ -105,7 +111,7 @@ async function pensaStudioIdeasAccess(tools: NonNullable<ReturnType<typeof learn
   // Durante a migração, a ausência no armazenamento antigo não prova que o jogo é novo.
   if (access.body.creationSource === 'migrating') return null
   const gate = studioGate(tools, unlocks)
-  if (gate.kind !== 'open' || gate.tier.cenaViva !== 'faisca') return null
+  if (gate.kind !== 'open' || gate.tier.cenaViva !== tools.band) return null
   return { creationSource: access.body.creationSource }
 }
 

@@ -72,6 +72,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { registerLessonMedia, requestLessonMediaFocus } from '../../../../lib/lesson-media-focus'
 import { ZappyOuvirButton } from '../../../zappy-ouvir-button'
 import { useFaiscaDrag } from '../faisca-game-kit'
+import { MaoDaDemonstracao } from '../mao-da-demonstracao'
 import type { ExploradorGameProps } from './tipos'
 import { useMoverFicha } from './use-mover-ficha'
 
@@ -1392,7 +1393,7 @@ function Laboratorio({ config, play, marks, disabled, onPlay, onDecide }: Props)
                     onClick={drag.tap(() => editar(alvo, i))}
                   >
                     <Icone item={item} />
-                    {demo === 1 && i === exemplo && <Hand className="ix-mao" />}
+                    {demo === 1 && i === exemplo && <MaoDaDemonstracao className="ix-mao" />}
                   </button>
                 )
               })}

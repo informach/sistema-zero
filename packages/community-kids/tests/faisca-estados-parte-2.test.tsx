@@ -17,9 +17,8 @@ mock.module('next/navigation', () => ({
 const { FaiscaSelo, SELO_GUARDANDO_DEPOIS_MS, fraseNaTela } = await import(
   '../src/components/kids/faisca/faisca-selo'
 )
-const { EsqueletoDaFaixa, paginaDoEndereco } = await import(
-  '../src/components/kids/faisca/faisca-esqueleto'
-)
+const { EsqueletoDaFaixa } = await import('../src/components/kids/faisca/faisca-esqueleto')
+const { paginaDoEndereco } = await import('../src/lib/pagina-do-esqueleto')
 const { EstadosDaFaixaKids } = await import('../src/components/kids/faixa/estados-da-faixa-kids')
 
 afterEach(() => {
@@ -151,9 +150,15 @@ describe('os esqueletos da Faísca', () => {
     const sem = render(<EsqueletoDaFaixa padrao={PADRAO} />)
     expect(sem.container.querySelector('[data-padrao]') !== null).toBe(true)
     cleanup()
-    document.documentElement.dataset.szFaixaPlataforma = 'explorador'
+    document.documentElement.dataset.szFaixaPlataforma = 'construtor'
     const outra = render(<EsqueletoDaFaixa padrao={PADRAO} />)
     expect(outra.container.querySelector('[data-padrao]') !== null).toBe(true)
+    cleanup()
+    // O Explorador tem o dele (24/12/2026).
+    document.documentElement.dataset.szFaixaPlataforma = 'explorador'
+    const explorador = render(<EsqueletoDaFaixa padrao={PADRAO} />)
+    expect(explorador.container.querySelector('[data-padrao]') === null).toBe(true)
+    expect(explorador.container.querySelector('[data-explorador-esqueleto]') !== null).toBe(true)
   })
 
   test('na Faísca, o desenho da página com o título de verdade', () => {

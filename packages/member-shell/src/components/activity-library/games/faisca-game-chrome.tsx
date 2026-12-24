@@ -215,7 +215,14 @@ export function FaiscaGameBar({
         <Users className="size-6" aria-hidden />
         {inGame && !plano ? null : <span>Para o adulto</span>}
       </button>
-      <ZappyOuvirButton textos={listen} className={FAISCA_OUVIR_BARRA} />
+      <ZappyOuvirButton
+        textos={listen}
+        // Na abertura o único amarelo é o "Vamos!".
+        className={cn(
+          FAISCA_OUVIR_BARRA,
+          !inGame && '!bg-white hover:!bg-white shadow-[0_6px_0_var(--fg-ilha-linha,#cfe0ff)]',
+        )}
+      />
     </div>
   )
 }

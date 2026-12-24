@@ -36,6 +36,8 @@ export function vistaDoPedido(pedido: PedidoMuralGuardado): PedidoMural {
     recado: pedido.estado === 'pendente' ? null : pedido.recado,
     criadoEm: pedido.criadoEm.toISOString(),
     decididoEm: pedido.decididoEm ? pedido.decididoEm.toISOString() : null,
+    // O jogo que entrou no Mural (24/12/2026): o "Ver no Mural" da criança.
+    playId: pedido.estado === 'publicado' ? pedido.playId : null,
   }
 }
 

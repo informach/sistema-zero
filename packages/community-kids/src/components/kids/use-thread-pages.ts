@@ -10,9 +10,9 @@ import { listaQuery, type MuralSort } from './mural-sort'
 const enc = encodeURIComponent
 
 /** A turma filtra autores da oficina. Ao escolher a equipe, voltamos à ordem da faixa. */
-export function useMuralFilters(turma = false) {
+export function useMuralFilters(turma = false, inicial: MuralSort = 'activity') {
   const [origin, setOrigin] = useState<MuralOrigin>('all')
-  const [sort, setSort] = useState<MuralSort>(turma ? 'turma' : 'activity')
+  const [sort, setSort] = useState<MuralSort>(turma ? 'turma' : inicial)
   function onOriginChange(next: MuralOrigin) {
     if (next === 'team' && sort === 'turma') setSort('activity')
     setOrigin(next)
@@ -74,6 +74,11 @@ export function useThreadPages(
     [onAudienceChange],
   )
 
+  /** Muda UM tópico da lista, onde ele está (a reação tocada no cartão). */
+  const patch = useCallback((id: string, change: (thread: HubThreadView) => HubThreadView) => {
+    setThreads((prev) => prev.map((item) => (item.id === id ? change(item) : item)))
+  }, [])
+
   const loadMore = useCallback(async () => {
     if (!channelId || !cursor || loadingMore) return
     const t = turn.current
@@ -106,5 +111,15 @@ export function useThreadPages(
 
   // A busca da primeira página (ordem e primeiro comentário): quem carrega a lista usa esta.
   const firstPageQuery = listaQuery(sort, primeiroComentario, '?', origin)
-  return { threads, hasMore, loadingMore, restart, isTurn, showFirstPage, loadMore, firstPageQuery }
+  return {
+    threads,
+    hasMore,
+    loadingMore,
+    restart,
+    isTurn,
+    showFirstPage,
+    loadMore,
+    firstPageQuery,
+    patch,
+  }
 }

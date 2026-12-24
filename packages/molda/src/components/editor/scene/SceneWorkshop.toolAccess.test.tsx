@@ -260,19 +260,22 @@ describe('a oficina no nível de entrada', () => {
     // Torus and Cone each add one visible shape control in Modelar.
     // A biblioteca de paletas acrescenta um único gatilho recolhido no Modelar.
     // O Raio-X pedido acrescenta uma alternância de vista, ao lado da grade.
-    expect(montadosVazio.length, montadosVazio.join(' | ')).toBeLessThanOrEqual(67)
+    // Carinhas soma um botão na abertura e com peça selecionada. As opções ficam no diálogo.
+    expect(vazio.view.getByRole('button', { name: 'Carinhas', exact: true })).toBeDefined()
+    expect(montadosVazio.length, montadosVazio.join(' | ')).toBeLessThanOrEqual(68)
     // Cut, import, pivot and component selection are now explicit basic authoring actions.
-    expect(encaradosVazio.length, encaradosVazio.join(' | ')).toBeLessThanOrEqual(50)
+    expect(encaradosVazio.length, encaradosVazio.join(' | ')).toBeLessThanOrEqual(51)
     cleanup()
 
     const comPeca = mount(withPiece())
     choosePiece(comPeca.view.container)
     const montadosPeca = controlInventory(comPeca.view.container)
     const encaradosPeca = frontControls(comPeca.view.container)
+    expect(encaradosPeca).toContain('button: Carinhas')
     // Position, size, pivot and rotation contribute 12 inputs in the approved basic inspector.
     // Flip contributes one disclosure, three axis actions and the in-place option.
-    expect(montadosPeca.length, montadosPeca.join(' | ')).toBeLessThanOrEqual(115)
-    expect(encaradosPeca.length, encaradosPeca.join(' | ')).toBeLessThanOrEqual(89)
+    expect(montadosPeca.length, montadosPeca.join(' | ')).toBeLessThanOrEqual(112)
+    expect(encaradosPeca.length, encaradosPeca.join(' | ')).toBeLessThanOrEqual(90)
   })
 
   test('nenhum controle de família trancada aparece, em nenhuma aba, nem abrindo tudo', async () => {

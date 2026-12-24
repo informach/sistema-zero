@@ -681,11 +681,11 @@ export const FAISCA_BASICO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
     title: 'O que vai sair do saquinho?',
     skill: 'Chance',
     island: 3,
-    home: 'Certo, pode ser e impossível são as primeiras ideias de chance. Brinquem com um saquinho de verdade e prevejam juntos.',
+    home: 'Com certeza, pode ser e não tem como são as primeiras ideias de chance. Brinquem com um saquinho de verdade e prevejam juntos.',
     rounds: [
       round(
-        'O Zappy vai tirar uma coisa do saquinho sem olhar. Vai sair estrela? E lua?',
-        'Olhe dentro do saquinho: tem alguma lua?',
+        'O Zappy vai tirar uma coisa do saquinho sem olhar. Vai sair estrela?',
+        'Olhe bem dentro do saquinho: o que tem lá?',
         {
           mechanic: 'sorteio',
           bag: ['estrela', 'estrela', 'estrela'],
@@ -695,7 +695,8 @@ export const FAISCA_BASICO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
         {
           mechanic: 'sorteio',
           answers: ['certeza', 'impossivel'],
-          explanation: 'Isso! Só tem estrela: estrela é certeza e lua é impossível.',
+          explanation:
+            'Isso! Só tem estrela: vai sair estrela com certeza, e lua não tem como sair.',
         },
       ),
       round(

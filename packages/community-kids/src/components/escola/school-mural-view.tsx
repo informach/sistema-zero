@@ -9,6 +9,8 @@ import {
   type SchoolWallPostView,
   type SchoolWallView,
 } from '@sistemazero/core/institutions'
+import { EsperaSimples } from '@sistemazero/member-shell/components/estados/cartao-de-espera'
+import { EsqueletoDeCriacoes } from '@sistemazero/member-shell/components/estados/esqueletos-de-lista'
 import {
   type SchoolWallRuntimeSend,
   schoolWallRuntimeFailureText,
@@ -26,7 +28,7 @@ const SchoolWallPlayer = dynamic(
     import('@sistemazero/member-shell/components/studio/school-wall-player').then(
       (module) => module.SchoolWallPlayer,
     ),
-  { ssr: false, loading: () => <p role="status">Carregando o jogo…</p> },
+  { ssr: false, loading: () => <EsperaSimples frase="Preparando o jogo" /> },
 )
 const FINGERPRINT = /^v[12]:[a-f0-9]{64}$/
 
@@ -253,7 +255,7 @@ export function SchoolMuralView({ institutionName }: { institutionName: string |
             {SCHOOL_WALL_TEXTS.close}
           </button>
         </div>
-        {playing.kind === 'loading' ? <p role="status">Carregando o jogo…</p> : null}
+        {playing.kind === 'loading' ? <EsperaSimples frase="Preparando o jogo" /> : null}
         {playing.kind === 'error' ? (
           <p role="alert" className="font-bold">
             {playing.text}
@@ -342,7 +344,7 @@ export function SchoolMuralView({ institutionName }: { institutionName: string |
           {notice}
         </p>
       ) : null}
-      {state.kind === 'loading' ? <p role="status">Carregando o mural…</p> : null}
+      {state.kind === 'loading' ? <EsqueletoDeCriacoes frase="Abrindo o mural" /> : null}
       {state.kind === 'error' ? (
         <p role="alert" className="font-bold">
           {state.text}

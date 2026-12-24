@@ -316,12 +316,23 @@ describe('ProjectList × faixa', () => {
         <ProjectList onOpenProject={() => {}} theme="light" />
       </CreatorPresentationProvider>,
     )
-    await waitFor(() => {
-      // Na Faísca a foto é o botão (o nome do jogo); nas outras, o cartão de sempre.
-      expect(
-        screen.getByRole('button', { name: band === 'faisca' ? 'Nave' : 'Abrir projeto Nave' }),
-      ).toBeTruthy()
-    })
+    await waitFor(
+      () => {
+        // Na Faísca a foto é o botão (o nome do jogo); nas outras, o cartão de sempre.
+        expect(
+          screen.getByRole('button', {
+            name:
+              band === 'faisca'
+                ? 'Nave'
+                : band === 'explorador'
+                  ? 'Continuar Nave'
+                  : 'Abrir projeto Nave',
+          }),
+        ).toBeTruthy()
+        // A galeria do Explorador chega sob demanda.
+      },
+      { timeout: 15_000 },
+    )
     return view
   }
 
@@ -459,14 +470,25 @@ describe('ProjectList × faixa', () => {
     )
   })
 
-  it('Explorador: a frase e o "Novo jogo", com os cartões de sempre', async () => {
+  it('Explorador (24/12/2026): Continuar, os começos e "Tirar daqui" com o jogo ainda guardado', async () => {
     const { container } = await listaNaFaixa('explorador')
-    expect(screen.getByText('Monte, rode e mude as regras do seu jogo.')).toBeTruthy()
-    expect(screen.getByRole('button', { name: 'Novo jogo' })).toBeTruthy()
-    expect(container.querySelector('.sz-project-card--block')).toBeNull()
-    expect(container.querySelector('.sz-project-card--row')).toBeNull()
-    expect(screen.getByText(/Atualizado em/)).toBeTruthy()
-  })
+    expect(screen.getByRole('heading', { level: 1, name: 'Meus jogos' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Continuar Nave' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Começar do zero' })).toBeTruthy()
+    // As peças da galeria de antes saem: a grade de cartões e a data por extenso.
+    expect(container.querySelector('.sz-project-card')).toBeNull()
+    expect(screen.queryByText(/Atualizado em/)).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Opções de Nave' }))
+    fireEvent.click(screen.getByRole('button', { name: /^Tirar daqui/ }))
+    expect(screen.queryByRole('button', { name: 'Opções de Nave' })).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Trazer de volta' }))
+    expect(screen.getByRole('button', { name: 'Opções de Nave' })).toBeTruthy()
+    expect(
+      [...dbs.values()].some((kv) =>
+        [...kv.keys()].some((k) => String(k).endsWith('project-meta:01J00000000000000000000AAA')),
+      ),
+    ).toBe(true)
+  }, 20_000)
 
   it('Construtor: "Na sua faixa: Jogo 2D", a tabela de projetos e o "Ordenar" como Escolha', async () => {
     const { container } = await listaNaFaixa('construtor')

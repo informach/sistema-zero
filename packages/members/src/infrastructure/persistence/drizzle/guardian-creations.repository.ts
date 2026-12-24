@@ -3,6 +3,7 @@ import type { LearningStorageIdentity } from '@sistemazero/core/learning-identit
 import type { GuardianCreationTool } from '@sistemazero/core/parent-controls/guardian-creations'
 import {
   GUARDIAN_STUDIO_REMOVED_MS,
+  type StudioGameMarkChildResolution,
   type StudioGameMarkTool,
 } from '@sistemazero/core/parent-controls/guardian-studio-games'
 import { and, asc, desc, eq, gt, inArray, isNotNull, isNull, lte, ne, sql } from 'drizzle-orm'
@@ -559,9 +560,9 @@ export class DrizzleStudioGameMarksRepository implements StudioGameMarksReposito
   resolveForChild(
     context: Parameters<StudioGameMarksRepository['resolveForChild']>[0],
     markId: string,
-    resolution: 'deleted' | 'applied',
+    resolution: StudioGameMarkChildResolution,
   ) {
-    const kind = resolution === 'deleted' ? 'removed' : 'rename'
+    const kind = resolution === 'applied' ? 'rename' : 'removed'
     return withLearningStorageWrite(
       this.db,
       context,
@@ -586,7 +587,12 @@ export class DrizzleStudioGameMarksRepository implements StudioGameMarksReposito
                     studioGameMarks.createdAt,
                     new Date(at.getTime() - GUARDIAN_STUDIO_REMOVED_MS),
                   )
-                : undefined,
+                : resolution === 'restored'
+                  ? gt(
+                      studioGameMarks.createdAt,
+                      new Date(at.getTime() - GUARDIAN_STUDIO_REMOVED_MS),
+                    )
+                  : undefined,
               isNull(studioGameMarks.resolvedAt),
             ),
           )

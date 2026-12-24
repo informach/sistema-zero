@@ -236,12 +236,22 @@ function Balanca({
     if (item.lado === 'L' || item.lado === 'R') return tirar(item.lado)
     return devolver(item.lado)
   }
-  const drag = useFaiscaDrag((id, alvo) => {
-    const item = itens.find((q) => q.id === id)
-    if (!item) return
-    if ((item.lado === 'L' || item.lado === 'R') && alvo.startsWith('fora')) tirar(item.lado)
-    if ((item.lado === 'foraL' || item.lado === 'foraR') && alvo === 'balanca') devolver(item.lado)
-  })
+  const drag = useFaiscaDrag(
+    (id, alvo) => {
+      const item = itens.find((q) => q.id === id)
+      if (!item) return
+      if ((item.lado === 'L' || item.lado === 'R') && alvo.startsWith('fora')) tirar(item.lado)
+      if ((item.lado === 'foraL' || item.lado === 'foraR') && alvo === 'balanca')
+        devolver(item.lado)
+    },
+    {
+      pode: (id, alvo) => {
+        const lado = itens.find((q) => q.id === id)?.lado
+        if (lado === 'L' || lado === 'R') return alvo.startsWith('fora')
+        return alvo === 'balanca'
+      },
+    },
+  )
   const mexe = !parado && !tirou
   const q = reparte ? String(cada) : '?'
 

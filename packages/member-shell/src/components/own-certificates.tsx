@@ -1,7 +1,7 @@
 'use client'
 
 import { Award, Download, Link2, Loader2 } from 'lucide-react'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react'
 import { apiGet } from '../lib/api'
 import { CertificateDownloadError, downloadCertificateFile } from '../lib/certificate-download'
 import {
@@ -10,11 +10,37 @@ import {
 } from '../lib/certificate-state'
 import { useLearningRequestInstance } from '../lib/learning-request-instance'
 
+/** O estado da lista para quem desenha a própria tela (`render`; o Explorador, 24/12/2026). */
+export interface OwnCertificatesView {
+  /** `null` enquanto nada chegou. */
+  certificates:
+    | readonly {
+        id: string
+        courseTitle: string
+        studentName: string
+        issuedAt: string
+        /** Dá para baixar (não foi cancelado nem recusado no download). */
+        available: boolean
+      }[]
+    | null
+  /** Há certificado antigo esperando a conferência da equipe. */
+  pendingReview: boolean
+  busy: boolean
+  failed: boolean
+  sessionChanged: boolean
+  hasMore: boolean
+  downloading: string | null
+  reload: () => void
+  loadMore: () => void
+  download: (id: string) => void
+}
+
 /** Leitura própria paginada. A fonte decide o sujeito; o navegador não manda proprietário ou papel. */
 export function OwnCertificates({
   skin = 'adult',
   buttonClassName,
   copyLink = false,
+  render,
 }: {
   skin?: 'adult' | 'kids' | 'parents'
   buttonClassName?: string
@@ -23,6 +49,8 @@ export function OwnCertificates({
    * `/validar/:id` deste app, para mandar a quem quiser conferir o certificado.
    */
   copyLink?: boolean
+  /** Desenha a lista no lugar do desenho comum; a leitura e o download continuam daqui. */
+  render?: (view: OwnCertificatesView) => ReactNode
 }) {
   const [copied, setCopied] = useState<string | null>(null)
   async function copyValidation(id: string) {
@@ -137,6 +165,26 @@ export function OwnCertificates({
       if (isCurrent()) setDownloading(null)
     }
   }
+  if (render)
+    return render({
+      certificates:
+        data?.certificates.map((certificate) => ({
+          id: certificate.id,
+          courseTitle: certificate.courseTitle,
+          studentName: certificate.studentName,
+          issuedAt: certificate.issuedAt,
+          available: !certificate.revokedAt && !unavailableIds.has(certificate.id),
+        })) ?? null,
+      pendingReview: data?.legacyState === 'classification_pending',
+      busy,
+      failed: error !== null,
+      sessionChanged,
+      hasMore: Boolean(data?.nextCursor) && !sessionChanged,
+      downloading,
+      reload: () => void load(false),
+      loadMore: () => void load(true),
+      download: (id) => void download(id),
+    })
   return (
     <section className="flex w-full flex-col gap-5" aria-label="Meus certificados">
       <p className="text-muted-foreground">

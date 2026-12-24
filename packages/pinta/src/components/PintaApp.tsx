@@ -74,7 +74,12 @@ function OpenFailureToast({ failure }: { failure: { message: string } | null }) 
  * corpo do PintaApp) para poder avisar pelo toast quando o desenho já foi
  * apagado.
  */
-function InitialAssetOpener({ onMissing }: { onMissing(id: string): void }): null {
+function InitialAssetOpener({
+  onMissing,
+}: {
+  /** `true` = a tela já conta que o desenho sumiu, sem o aviso flutuante. */
+  onMissing(id: string): boolean
+}): null {
   const { gallery, openInitialAsset, openAsset, takeInitialAssetId } = usePintaApp()
   const { showToast } = useToast()
   const loaded = usePintaGallery((state) => state.loaded)
@@ -99,8 +104,7 @@ function InitialAssetOpener({ onMissing }: { onMissing(id: string): void }): nul
       return
     }
     pendingRef.current = null
-    onMissing(id)
-    showToast(COPY.gallery.drawingGone)
+    if (!onMissing(id)) showToast(COPY.gallery.drawingGone)
   }, [
     loaded,
     syncing,
@@ -440,6 +444,9 @@ export function PintaApp({
     releaseGalleryIndex.current = gallery.getState().holdFullInventory()
     setView({ screen: 'editor', assetId: asset.id })
   }
+  // O Explorador tem a página "Este desenho não está mais aqui", com o caminho para a caixa.
+  const contaQueSumiu = resolvedAdapter.presentation?.band === 'explorador'
+  const [missingDrawing, setMissingDrawing] = useState(false)
   const planReturn = resolvedAdapter.pensaPlanReturn
   const applyDrawingToPlan =
     view.screen === 'editor' && view.initial && planReturn?.assetId === view.assetId
@@ -472,6 +479,8 @@ export function PintaApp({
         initialAssetIdRef.current = null
         return id
       },
+      missingDrawing,
+      forgetMissingDrawing: () => setMissingDrawing(false),
       onEditorReady: handleEditorReady,
       onWorkshopEditorReady: handleEditorReady,
     }),
@@ -487,6 +496,7 @@ export function PintaApp({
       openInitialAsset,
       applyDrawingToPlan,
       closeEditor,
+      missingDrawing,
     ],
   )
   const taskOutputId =
@@ -565,7 +575,10 @@ export function PintaApp({
                     resolvedAdapter.taskSession?.progress.deliveries[0]?.creation.creationId === id
                   ) {
                     setMissingAssetId(id)
+                    return false
                   }
+                  setMissingDrawing(contaQueSumiu)
+                  return contaQueSumiu
                 }}
               />
               {/* A missão do Pensa é uma coluna PRÓPRIA à direita (ou uma faixa embaixo, na tela

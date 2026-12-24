@@ -4,6 +4,7 @@ import { faiscaMinimumSeats } from '@sistemazero/core/activity-games'
 import { useLayoutEffect, useRef, useState } from 'react'
 import { cn } from '../../../lib/cn'
 import { Cena, CeuDoParque, COR } from './av-a-pecas'
+import { CriancaCorpo } from './faisca-arte'
 import { type FaiscaAvGameProps, PEDIR_VEREDITO, PlacaDoZappy, placaAberta } from './faisca-av-kit'
 import { useFaiscaDrag } from './faisca-game-kit'
 
@@ -13,30 +14,16 @@ import { useFaiscaDrag } from './faisca-game-kit'
  */
 
 export const ROUPAS = ['#ff8a3d', '#0f9a55', '#f368a6', '#6d3bf5', '#ffc02e', '#1b5cf3', '#e0567a']
-export const CABELOS = ['#3b2414', '#0f1a33', '#8a5a2b', '#c0582b']
 
-/** A criança do canvas (56 × 72): cabeça, cabelo e o corpo colorido. */
+/** A criança da fila e do carrinho. */
 export function Crianca({
   index,
   width = 56,
   height = 72,
 }: Readonly<{ index: number; width?: number; height?: number }>) {
-  const roupa = ROUPAS[index % ROUPAS.length]
-  const cabelo = CABELOS[index % CABELOS.length]
   return (
-    <svg width={width} height={height} viewBox="0 0 56 72" aria-hidden="true">
-      <circle cx="28" cy="18" r="14" fill="#f2c9a0" stroke="#0f1a33" strokeWidth="3" />
-      <path d="M14 14 q14 -16 28 0" fill={cabelo} stroke="#0f1a33" strokeWidth="3" />
-      <rect
-        x="10"
-        y="34"
-        width="36"
-        height="34"
-        rx="14"
-        fill={roupa}
-        stroke="#0f1a33"
-        strokeWidth="3"
-      />
+    <svg width={width} height={height} viewBox="0 0 64 72" aria-hidden="true">
+      <CriancaCorpo indice={index} roupa={ROUPAS[index % ROUPAS.length]} />
     </svg>
   )
 }
@@ -101,11 +88,14 @@ export function CarrinhosView({
     setPicked(null)
     mudar(play.nestOf.map((v, i) => (i === kid ? null : v)))
   }
-  const drag = useFaiscaDrag((item, target) => {
-    const kid = Number(item)
-    if (target.startsWith('carro-')) sentar(kid, Number(target.slice(6)))
-    else if (target === 'chao' && play.nestOf[kid] !== null) descer(kid)
-  })
+  const drag = useFaiscaDrag(
+    (item, target) => {
+      const kid = Number(item)
+      if (target.startsWith('carro-')) sentar(kid, Number(target.slice(6)))
+      else if (target === 'chao' && play.nestOf[kid] !== null) descer(kid)
+    },
+    { pode: (kid, alvo) => alvo.startsWith('carro-') || play.nestOf[Number(kid)] !== null },
+  )
 
   /** A criança e o toque dela: no chão, 92 × 92 (o vão entre elas conta); no carro, o lugar todo. */
   const crianca = (kid: number, toque: Readonly<{ width: number; height: number }>) => {

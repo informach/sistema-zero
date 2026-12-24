@@ -258,15 +258,18 @@ function PratosGame({
     }
     encher(k)
   }
-  const drag = useFaiscaDrag((_item, target) => {
-    if (!target.startsWith('prato-')) return
-    const k = Number(target.slice(6))
-    if (play.pratos[k]) {
-      onSay('Esse prato já tem bolinhos.')
-      return
-    }
-    encher(k)
-  })
+  const drag = useFaiscaDrag(
+    (_item, target) => {
+      if (!target.startsWith('prato-')) return
+      const k = Number(target.slice(6))
+      if (play.pratos[k]) {
+        onSay('Esse prato já tem bolinhos.')
+        return
+      }
+      encher(k)
+    },
+    { pode: (_item, alvo) => !play.pratos[Number(alvo.slice(6))] },
+  )
   const parcial = play.pratos.findIndex((v) => v > 0 && v < prato)
 
   return (

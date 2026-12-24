@@ -1,5 +1,23 @@
 # CLAUDE.md — @sistemazero/members
 
+## Assinatura familiar e espaços dos Criadores (24/12/2026)
+
+A assinatura completa inclui as duas áreas da plataforma durante a vigência. No Família, o
+curso para responsáveis comprado avulso dá acesso somente àquele curso por seis meses.
+A Escola continua com contrato próprio. A assinatura nunca substitui as escolhas de privacidade.
+
+O contrato da oferta exige `globalCommunity` no pacote com catálogo digital. Para o Kids, o
+`HubAccessCheckService` confere a família resolvida pelo Auth e a vaga ativa do perfil na mesma
+fonte do catálogo, usando a consulta da assinatura do adulto. Valem a compra confirmada e o
+teste oficial ativado. A vaga adicional dá o mesmo acesso enquanto ela e a assinatura principal
+da mesma família estiverem ativas. Na origem antiga, o plano completo inclui a chave Kids manual sem oferta.
+Um presente, uma matrícula avulsa, uma licença de biblioteca e uma vaga institucional não
+constituem esse plano. A prova `familyCommunity` termina no primeiro limite da consulta,
+do vínculo ou da licença. Revogação e liberação da vaga são conferidas a cada operação.
+
+Na implantação, atualizar o Hub antes do Members. Em caso de reversão, inverter a ordem.
+Provas em `tests/db/profile-hub-access.test.ts` e `tests/unit/access-check-clube.test.ts`.
+
 ## Jogo hospedado do Mural: T + 12 meses (MP-26, 24/12/2026)
 
 `POST /members/internal/studio/hosted-play` (token interno + consumidor member-shell, sem gateway;
@@ -8942,3 +8960,13 @@ bloco (`learning-progress`) aceita SÓ `answers: { conheca: <tema do bloco> }`: 
 "feito") é o que deixa `readConhecaTemasFeitos` ler "já fez este tema" em qualquer aula sem cruzar
 com `lesson_blocks`. A leitura só roda quando a aula tem o bloco e marca `conhecaJaFeito` no bloco
 nos DOIS caminhos da aula (`LearningService.read` e os fatos do `LearnerLessonViewService`).
+
+## Pedido do Mural com o jogo publicado (24/12/2026)
+
+`vistaDoPedido` devolve `playId` só quando o pedido está `publicado` (é o que liga "Ver no Mural" ao jogo);
+antes disso o campo é nulo. O irmão continua sem ver nem usar o pedido da irmã. Cobertura:
+`tests/unit/mural-pedidos.test.ts`.
+
+## "Trazer de volta" pela criança (24/12/2026)
+
+A rota de marcas aceita `restored` (a criança tira a criação da caixa "Tirei daqui" dentro dos 30 dias), sem migration.

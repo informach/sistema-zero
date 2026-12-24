@@ -8,7 +8,9 @@ import { Check, List, Play, Route, X } from 'lucide-react'
 import Link from 'next/link'
 import { type ComponentProps, useEffect, useId, useRef, useState } from 'react'
 import { itemStatus } from '@/lib/band-tracks'
+import { bandVisual } from '@/lib/band-visual'
 import { FaiscaBotao } from '../faisca/faisca-parts'
+import { usePlatformBand } from '../platform-supports'
 
 type View = 'path' | 'list'
 
@@ -79,10 +81,12 @@ export function TrailSeal({
 type StepLinkProps = Omit<ComponentProps<typeof Link>, 'href' | 'onClick'> & {
   href: string
   item: LearnerTrackItemView
+  /** Um desafio da faixa seguinte: o nome dela, para a janela do Explorador dizer. */
+  desafioDa?: string | null
 }
 
 /** O destino é sempre o link calculado pela trilha, inclusive a origem para a volta. */
-export function TrailItemLink({ item, href, ...props }: StepLinkProps) {
+export function TrailItemLink({ item, href, desafioDa = null, ...props }: StepLinkProps) {
   const [open, setOpen] = useState(false)
   return (
     <>
@@ -104,32 +108,69 @@ export function TrailItemLink({ item, href, ...props }: StepLinkProps) {
           setOpen(true)
         }}
       />
-      {open ? <StepDialog item={item} href={href} onClose={() => setOpen(false)} /> : null}
+      {open ? (
+        <StepDialog item={item} href={href} desafioDa={desafioDa} onClose={() => setOpen(false)} />
+      ) : null}
     </>
   )
+}
+
+/**
+ * O que a janela diz no Explorador (proposta de 24/12/2026): a etapa já feita mostra "Você
+ * terminou" e convida a fazer de novo, a biblioteca abre o mapa e o desafio diz de onde vem.
+ */
+export function janelaDaEtapaNoExplorador(
+  item: LearnerTrackItemView,
+  desafioDa: string | null,
+): { tipo: string; frase: string | null; acao: string } {
+  if (desafioDa)
+    return {
+      tipo: 'Desafio',
+      frase: `É da faixa ${desafioDa}. Vale XP em dobro.`,
+      acao: item.done ? 'Fazer de novo' : 'Tentar o desafio',
+    }
+  if (item.kind === 'library')
+    return { tipo: 'Atividades', frase: item.subtitle, acao: 'Abrir o mapa' }
+  return {
+    tipo: item.kind === 'course' ? 'Curso' : 'Atividade',
+    frase: item.subtitle,
+    acao: item.done
+      ? 'Fazer de novo'
+      : item.kind === 'course'
+        ? 'Entrar no curso'
+        : 'Abrir atividade',
+  }
 }
 
 function StepDialog({
   item,
   href,
+  desafioDa,
   onClose,
 }: {
   item: LearnerTrackItemView
   href: string
+  desafioDa: string | null
   onClose: () => void
 }) {
+  const explorador =
+    bandVisual(usePlatformBand()) === 'explorador'
+      ? janelaDaEtapaNoExplorador(item, desafioDa)
+      : null
   const ref = useRef<HTMLDialogElement>(null)
   const heading = useId()
   const [broken, setBroken] = useState(false)
   const status = itemStatus(item)
   const action =
-    item.kind === 'course'
+    explorador?.acao ??
+    (item.kind === 'course'
       ? 'Entrar no curso'
       : item.kind === 'library'
         ? 'Abrir biblioteca'
         : item.done
           ? 'Fazer de novo'
-          : 'Abrir atividade'
+          : 'Abrir atividade')
+  const frase = explorador?.frase || item.subtitle || status.line
   useEffect(() => {
     const dialog = ref.current
     dialog?.showModal()
@@ -166,13 +207,20 @@ function StepDialog({
           <TrailBadgeArt item={item} />
         </span>
       )}
+      {explorador && item.done ? (
+        <span className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-full bg-[#dcf0e4] px-4 font-black text-[#005639]">
+          <Check className="size-5" strokeWidth={3} aria-hidden />
+          Você terminou
+        </span>
+      ) : null}
       <p>
-        {item.kind === 'course' ? 'Curso' : item.kind === 'library' ? 'Biblioteca' : 'Atividade'}
+        {explorador?.tipo ??
+          (item.kind === 'course' ? 'Curso' : item.kind === 'library' ? 'Biblioteca' : 'Atividade')}
       </p>
       <h2 id={heading} className="sz-display text-3xl">
         {item.title}
       </h2>
-      <p>{item.subtitle || status.line}</p>
+      <p>{frase}</p>
       <FaiscaBotao
         href={href}
         parte="inicio"
@@ -183,7 +231,11 @@ function StepDialog({
       </FaiscaBotao>
       <div className="flex flex-col items-center">
         <ZappyOuvirButton
-          textos={[item.title, item.subtitle ?? '', status.line, action]}
+          textos={
+            explorador
+              ? [explorador.tipo, item.title, frase]
+              : [item.title, item.subtitle ?? '', status.line, action]
+          }
           className="fx-ouvir shrink-0 px-5"
         />
         <Button

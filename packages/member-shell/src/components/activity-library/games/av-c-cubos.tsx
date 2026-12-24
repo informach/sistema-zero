@@ -342,7 +342,7 @@ export function VistaDeCimaGameC({
           <BotaoGirar direita disabled={travado} onClick={() => girar(90)} />
           <BotaoGrande
             rotulo={cima ? 'Ver de lado' : 'Ver de cima'}
-            largura={286}
+            largura={272}
             altura={88}
             disabled={travado}
             onClick={verCima}

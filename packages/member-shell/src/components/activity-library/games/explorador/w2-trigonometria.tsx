@@ -166,18 +166,20 @@ export function VisTrigonometriaGame({
     if (sel === null) return onSay(visTrigFala.semEtiqueta(lugar))
     coloca(sel, lugar)
   }
+  /** Em que lugar da fração a etiqueta cai se for solta agora: o mais perto. */
+  function alvoDe(item: string, dx: number, dy: number): Lugar | null {
+    const [hx, hy] = fig.home[Number(item.replace('etq-', ''))] ?? [0, 0]
+    const longe = (l: Lugar) =>
+      Math.hypot(hx + dx + CW / 2 - (SLOT[l][0] + 50), hy + dy + CH / 2 - (SLOT[l][1] + 35))
+    const [lugar] = [...LUGARES].sort((a, b) => longe(a) - longe(b))
+    return lugar && longe(lugar) < 80 ? lugar : null
+  }
   const arrasto = useX2Arrasto((item, dx, dy) => {
-    const id = Number(item.replace('etq-', ''))
-    const [hx, hy] = fig.home[id] ?? [0, 0]
-    const cx = hx + dx + CW / 2
-    const cy = hy + dy + CH / 2
-    const lugar = LUGARES.find((k) => {
-      const [sx, sy] = SLOT[k]
-      return Math.hypot(cx - (sx + 50), cy - (sy + 35)) < 80
-    })
-    if (lugar) coloca(id, lugar)
+    const lugar = alvoDe(item, dx, dy)
+    if (lugar) coloca(Number(item.replace('etq-', '')), lugar)
     else setSel(null)
   })
+  const aceso = arrasto.previa(alvoDe)
 
   const passo = m1 ? (acertou ? 3 : !hipOk ? 0 : !fracao ? 1 : 2) : acertou ? 2 : !ok(0) ? 0 : 1
   const valor = (i: number) => (acertou ? certos[i] : play.registro[i])
@@ -282,6 +284,7 @@ export function VisTrigonometriaGame({
               <button
                 key={lugar}
                 type="button"
+                data-fg-alvo={aceso === lugar ? '' : undefined}
                 aria-label={`${lugar === 'num' ? 'Em cima da fração' : 'Embaixo da fração'}, ${cheio ? lados[id] : 'vazio'}`}
                 disabled={parado}
                 onClick={() => tocaLugar(lugar)}

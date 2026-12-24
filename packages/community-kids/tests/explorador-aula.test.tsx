@@ -1,13 +1,17 @@
-import { afterEach, beforeEach, expect, test } from 'bun:test'
+import { afterEach, beforeEach, expect, mock, test } from 'bun:test'
 import { cleanup, fireEvent, render, waitFor } from '@testing-library/react'
-import {
+
+const navigation = await import('next/navigation')
+const push = mock((_href: string) => {})
+mock.module('next/navigation', () => ({ ...navigation, useRouter: () => ({ push }) }))
+const {
   ExploradorAulaConcluida,
   ExploradorAulaTopo,
   ExploradorConte,
   ExploradorPlano,
   FRASES_DO_EXPLORADOR,
   planoDaParte,
-} from '../src/components/kids/explorador/explorador-aula'
+} = await import('../src/components/kids/explorador/explorador-aula')
 
 const originalFetch = globalThis.fetch
 beforeEach(() => window.localStorage.clear())
@@ -62,7 +66,31 @@ test('topo: sair volta ao curso, moedas e Me ajuda à vista', () => {
   expect(view.getByRole('link', { name: 'Sair da aula e voltar ao curso Curso' })).toBeTruthy()
   expect(view.getByRole('progressbar').getAttribute('aria-valuenow')).toBe('50')
   expect(view.getByText('moedas Zappy', { exact: false })).toBeTruthy()
-  expect(view.getByRole('link', { name: /Me ajuda/ }).getAttribute('href')).toBe('/como-fazer')
+  // Sem o pedido de ajuda na aula, o botão leva à página Me ajuda.
+  fireEvent.click(view.getByRole('button', { name: 'Me ajuda' }))
+  expect(push.mock.calls).toEqual([['/como-fazer']])
+})
+
+test('topo com partes: um pedaço por parte, a de agora marcada; o Me ajuda abre a ajuda da aula', () => {
+  push.mockClear()
+  const abrir = mock(() => true)
+  const view = render(
+    <ExploradorAulaTopo
+      cursoHref="/cursos/c"
+      cursoNome="Curso"
+      percentual={33}
+      moedas={null}
+      partes={['feito', 'agora', 'depois']}
+      aoPedirAjuda={abrir}
+    />,
+  )
+  const partes = view.getByRole('list', { name: 'Parte 2 de 3' })
+  expect(partes.querySelectorAll('li')).toHaveLength(3)
+  expect(partes.querySelector('[aria-current="step"]')?.textContent).toBe('Parte 2, agora')
+  expect(view.queryByRole('progressbar') === null).toBe(true)
+  fireEvent.click(view.getByRole('button', { name: 'Me ajuda' }))
+  expect(abrir).toHaveBeenCalledTimes(1)
+  expect(push).not.toHaveBeenCalled()
 })
 
 test('fim: XP, moedas, previsões e o Continuar para a próxima aula', () => {
@@ -178,7 +206,7 @@ test('"Escolher uma frase": a frase vai para a caixa, dá para completar e guard
     return Response.json({ note: { ...body, updatedAt: '2026-12-11T12:00:00.000Z' } })
   }) as unknown as typeof fetch
   const view = render(<ExploradorConte lessonId={AULA} viewerId="v" contexto="Aula" voz={false} />)
-  const grupo = view.getByRole('group', { name: 'Ou escolha uma frase' })
+  const grupo = view.getByRole('group', { name: 'Escolha uma frase' })
   const frases = Array.from(grupo.querySelectorAll('button[aria-pressed]'))
   expect(frases.map((botao) => botao.textContent)).toEqual([...FRASES_DO_EXPLORADOR])
   // Curtas para 7–8 anos: cabem num botão só.

@@ -5,11 +5,12 @@ import { DEFAULT_PARENT_CONTROLS } from '@sistemazero/core/parent-controls'
 import { AccessCheckService } from '../../src/application/access-check/access-check.service'
 import { HubAccessCheckService } from '../../src/application/access-check/hub-access-check.service'
 import { ParentControlsService } from '../../src/application/parent-controls/parent-controls.service'
+import { EntitlementAggregate } from '../../src/domain/entitlement/entitlement.aggregate'
 import type { EntitlementRepository } from '../../src/domain/ports/entitlement-repository.port'
 import { freeToolActorFixture } from '../fakes/free-tool-actor-fixture'
 import { InMemoryEntitlementRepository } from '../fakes/in-memory'
 import { InMemoryParentControlsRepository } from '../fakes/parent-controls-in-memory'
-import { grantCommunity } from '../helpers'
+import { grantAllKidsCourses, grantCommunity } from '../helpers'
 
 // Lote 17 (regra adotada 71): a chave dos pais do Clube no access-check, direto no serviço. A rota
 // (com o DTO) está em `tests/integration/access-check.test.ts`. Revisão do C4: a chave só é lida
@@ -163,4 +164,64 @@ describe('revisão do C4: a chave dos pais só quando o Clube é pedido', () => 
     expect(answer.state === 'resolved' ? answer.access.clube : null).toBe(true)
     expect(state.reads).toBe(1)
   })
+})
+
+test('plano manual da conta abre a comunidade só para o aluno, sem transformar avulsos, bolsas ou escola em plano', async () => {
+  const base = grantAllKidsCourses(new InMemoryEntitlementRepository(), {
+    userId: randomUUID(),
+  }).toSnapshot()
+  const { controls } = countingControls()
+  const source = freeToolActorFixture({ clock })
+  for (const [patch, expected] of [
+    [{ offerId: null }, true],
+    [{ offerId: null, sourceId: `institution:${randomUUID()}` }, false],
+    [{ offerId: null, sourceId: `scholarship:${randomUUID()}` }, false],
+    [{ offerId: null, accessType: 'course', courseRef: 'curso-pais' }, false],
+    [{ offerId: null, accessType: 'all_courses' }, false],
+    [{ offerId: null, expiresAt: clock() }, false],
+    [
+      {
+        snapshot: {
+          ...base.snapshot,
+          offerSlug: 'comunidade-dos-criadores-mensal',
+          offerId: base.offerId as string,
+          productId: base.productId,
+        },
+      },
+      true,
+    ],
+    [
+      {
+        snapshot: {
+          ...base.snapshot,
+          sku: 'comunidade-dos-criadores',
+          offerSlug: 'comunidade-dos-criadores-mensal',
+        },
+      },
+      false,
+    ],
+    [{}, false],
+  ] as const) {
+    const repo = new InMemoryEntitlementRepository()
+    repo.seed(
+      EntitlementAggregate.restore({
+        ...base,
+        ...patch,
+        userId: source.financialOrigin.accountId as string,
+      }),
+    )
+    const access = new AccessCheckService(repo, clock, controls)
+    const hub = new HubAccessCheckService({
+      actors: { resolve: async () => source },
+      reader: { read: async (_w, work) => work({ access, controls }) },
+    })
+    const answer = await hub.execute({
+      purpose: 'hub_access_check_v1',
+      actor: source.actor,
+      courseRefs: [],
+      communityRefs: [CLUBE],
+      communityTargets: [{ spaceId: randomUUID(), readRefs: [CLUBE], publishRefs: [CLUBE] }],
+    })
+    expect(answer.state === 'resolved' && answer.access.familyCommunity === true).toBe(expected)
+  }
 })

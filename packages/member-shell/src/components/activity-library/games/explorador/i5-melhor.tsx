@@ -10,7 +10,7 @@ import {
   melhorRetangulos,
   melhorValor,
 } from '@sistemazero/core/activity-games/explorador/i5'
-import { type CSSProperties, type ReactNode, useState } from 'react'
+import { type CSSProperties, type MouseEventHandler, type ReactNode, useState } from 'react'
 import { cn } from '../../../../lib/cn'
 import { useFaiscaDrag } from '../faisca-game-kit'
 import { em, Quadro, useRetrato } from './m1-pecas'
@@ -64,7 +64,7 @@ function Carta({
   estilo: CSSProperties
   fonte: number
   bound: ReturnType<ReturnType<typeof useFaiscaDrag>['bind']>
-  onTap: () => void
+  onTap: MouseEventHandler
 }>) {
   return (
     <button

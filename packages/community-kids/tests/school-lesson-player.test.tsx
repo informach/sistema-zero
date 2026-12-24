@@ -412,7 +412,7 @@ test('C2b: a aula com Python da prova do navegador monta o bloco do Estúdio, co
     const runtime = `/api/escola/membros/lessons/${python.id}/blocks/${BLOCO_PYTHON}/studio-runtime`
     await waitFor(() => expect(posts.some((post) => post.path === runtime)).toBe(true))
     const block = () => document.getElementById(`lesson-block-${BLOCO_PYTHON}`)?.textContent ?? ''
-    await waitFor(() => expect(block().includes('Preparando o ambiente Python')).toBe(false))
+    await waitFor(() => expect(block().includes('Preparando o jogo')).toBe(false))
     expect(
       /Não foi possível preparar o ambiente Python|Seu acesso mudou|O ambiente Python mudou/.test(
         block(),

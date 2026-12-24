@@ -23,6 +23,7 @@ import type {
 } from '../../lib/live/lesson-slot'
 import { liveRoomIsOnsite } from '../../lib/live/onsite'
 import { teacherSectionControl } from '../../lib/live/sections'
+import { EsperaDaFaixa } from '../estados/estados-da-faixa'
 import { LiveContentPlanNotice } from './live-content-plan-notice'
 import { LiveLearnerRoom } from './live-learner-room'
 import { LegacyCohortNotice } from './live-legacy-notice'
@@ -344,7 +345,7 @@ export function LiveClassroom({
     if (!teacher || !renderLesson || !lessonCourseId || !lessonCourseSlug || !lessonLessonId)
       return null
     // Without the device context the shared lesson would mount its recorded-course editor.
-    if (!liveWorkspace) return <p role="status">Preparando seu projeto…</p>
+    if (!liveWorkspace) return <EsperaDaFaixa ferramenta="estudio" lugar="parte" />
     const [opened = '', current = ''] = teacherControlKey ? teacherControlKey.split('|') : []
     return renderLesson({
       lesson: { courseId: lessonCourseId, courseSlug: lessonCourseSlug, lessonId: lessonLessonId },
@@ -459,7 +460,7 @@ export function LiveClassroom({
           ) : null}
         </div>
       ) : null}
-      {!room && !displayedError ? <p role="status">Abrindo seu encontro…</p> : null}
+      {!room && !displayedError ? <EsperaDaFaixa ferramenta="oficina" /> : null}
       {room ? (
         <>
           <header className="flex flex-wrap items-start justify-between gap-3">

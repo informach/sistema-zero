@@ -9,6 +9,7 @@ import { apiSend } from '../lib/api'
 import { LessonDraftOutdatedError } from '../lib/lesson-draft-cloud'
 import { type LessonGalleryWork, lessonGalleryWorkDeliverable } from '../lib/lesson-gallery-works'
 import type { LessonBlockView } from '../lib/types'
+import { EsqueletoDeCriacoes } from './estados/esqueletos-de-lista'
 import { useLessonCopy } from './lesson-copy-context'
 import { useLessonPlayer } from './lesson-player-context'
 
@@ -50,7 +51,7 @@ export const LESSON_GALLERY_WORKS_COPY = {
   faltam: (pedidos: number, guardados: number, ferramenta: string) =>
     `Esta entrega pede ${pedidos} trabalhos guardados nesta aula. Você tem ${guardados}. Faça as outras partes do ${ferramenta} e volte aqui.`,
   naoGuardado: 'Ainda não guardado. Termine esta parte para poder escolher.',
-  abrindo: 'Abrindo seus trabalhos…',
+  abrindo: 'Abrindo os seus trabalhos',
   erroLista: 'Não foi possível abrir seus trabalhos agora. Tente de novo.',
   atualizar: 'Atualizar lista',
 } as const
@@ -249,7 +250,7 @@ export function LessonGalleryWorks({
               {error}
             </p>
           )}
-          {loading && <p role="status">{copy.abrindo}</p>}
+          {loading ? <EsqueletoDeCriacoes frase={copy.abrindo} quantos={3} /> : null}
           {!loading && !error && saved.length === 0 && <p>{copy.vazio(label)}</p>}
           {!loading && !error && saved.length > 0 && saved.length < config.minItems && (
             <p>{copy.faltam(config.minItems, saved.length, label)}</p>

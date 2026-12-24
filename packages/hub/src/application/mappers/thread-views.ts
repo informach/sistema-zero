@@ -4,7 +4,7 @@ import type { OrigemDoPost } from '@sistemazero/core/mural/origem'
 import type { PrimeiroComentarioDoPost } from '@sistemazero/core/mural/primeiro-comentario'
 import type { Attachment } from '../../domain/attachment/attachment'
 import type { ReactionSummaryItem } from '../../domain/ports/reaction-repository.port'
-import type { ThreadSort } from '../../domain/ports/thread-repository.port'
+import type { JogoCitado, ThreadSort } from '../../domain/ports/thread-repository.port'
 import type { Comment, ContentStatus, Thread, ThreadStudioMeta } from '../../domain/thread/thread'
 import { type CursorPos, encodeCursor } from '../cursor'
 
@@ -91,6 +91,8 @@ export interface ThreadView {
   gameUpdatedAt: string | null
   /** O ano do autor no mural da escola (lote 17: "de Sofia · 6º ano"); `null` fora da escola. */
   authorGrade: InstitutionGrade | null
+  /** Conversa do Clube que cita um jogo do Mural ainda no ar: a miniatura dele. */
+  jogo?: JogoCitado
   reactions: ReactionSummaryItem[]
   attachments: AttachmentView[]
   lastActivityAt: string
@@ -115,6 +117,8 @@ export interface CommentView {
   reactions: ReactionSummaryItem[]
   attachments: AttachmentView[]
   replyToId: string | null
+  /** O jogo do Mural citado na resposta, enquanto estiver no ar (24/12/2026). */
+  jogo?: JogoCitado
   createdAt: string
   editedAt: string | null
   /**
@@ -218,6 +222,23 @@ export function toCommentView(
     createdAt: c.createdAt.toISOString(),
     editedAt: c.editedAt ? c.editedAt.toISOString() : null,
   }
+}
+
+/**
+ * Junta às conversas e respostas a miniatura do jogo citado, numa leitura só. Jogo que saiu do
+ * Mural some da conversa (a leitura só devolve os que estão no ar).
+ */
+export function comJogosCitados<V extends { id: string; jogo?: JogoCitado }>(
+  views: V[],
+  citados: ReadonlyMap<string, string>,
+  jogos: readonly JogoCitado[],
+): V[] {
+  if (jogos.length === 0) return views
+  const porId = new Map(jogos.map((jogo) => [jogo.playId, jogo]))
+  return views.map((view) => {
+    const jogo = porId.get(citados.get(view.id) ?? '')
+    return jogo ? { ...view, jogo } : view
+  })
 }
 
 /** A posição do último item da página NA CHAVE da ordem pedida (ver `ThreadSort`). */

@@ -96,6 +96,29 @@ const ESCALA_MIN = 0.4
 /** O respiro embaixo da tela, depois dos botões. */
 const FOLGA = 16
 
+/** Quanto o desenho passa da largura em que foi montado, somando os dois lados (ele fica no meio). */
+export function larguraQuePassa(inner: HTMLElement): number {
+  const caixa = inner.getBoundingClientRect()
+  let lado = 0
+  for (const peca of inner.querySelectorAll<HTMLElement | SVGSVGElement>(
+    'button, div, svg, span',
+  )) {
+    if ('ownerSVGElement' in peca && peca.ownerSVGElement) continue
+    const r = peca.getBoundingClientRect()
+    if (r.width < 6 || r.height < 6) continue
+    const passa = Math.max(caixa.left - r.left, r.right - caixa.right)
+    if (passa > lado && !recortada(peca, inner)) lado = passa
+  }
+  return Math.ceil(lado * 2)
+}
+
+/** Dentro de uma caixa que recorta ou rola: não aparece fora do desenho. */
+function recortada(peca: Element, inner: Element): boolean {
+  for (let acima = peca.parentElement; acima && acima !== inner; acima = acima.parentElement)
+    if (getComputedStyle(acima).overflowX !== 'visible') return true
+  return false
+}
+
 /**
  * A área do jogo ocupa a altura da tela, sem rolar (a tela de jogo do Kids): o painel vai até o fim
  * da janela e o desenho muda de tamanho junto. Cresce até ESCALA_MAX quando sobra lugar e diminui
@@ -182,7 +205,18 @@ function usePreencher(
           }
         }
       }
-      const alto = altoCom(montagem)
+      // O desenho de largura fixa que não cabe na montagem (as cobrinhas com as setas) passaria da
+      // caixa: ele é montado na largura de que precisa e diminui na mesma medida.
+      let alto = altoCom(montagem)
+      for (let passo = 0; passo < 3; passo++) {
+        const passa = larguraQuePassa(inner)
+        if (passa <= 1) break
+        montagem += passa
+        escala = Math.min(escala, largura / montagem)
+        alto = altoCom(montagem)
+        if (alto * escala > sobra) escala = Math.max(ESCALA_MIN, sobra / alto)
+        if (montagem * escala > largura) escala = largura / montagem
+      }
       inner.style.cssText = estiloAntes
       const altura = alto * escala
       const painelAltura = Math.max(sobra, altura)
@@ -438,6 +472,7 @@ function GameStage({
         >
           <div
             ref={dentro}
+            data-fg-palco=""
             data-fg-escala={area ? area.escala.toFixed(2) : undefined}
             style={
               area && area.escala !== 1

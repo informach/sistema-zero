@@ -1,8 +1,9 @@
 'use client'
 import { rotaComputacao as rota } from '@sistemazero/core/activity-games'
-import { Check, ChevronRight, CircleHelp, Hand, LockKeyhole, Play, Undo2, X } from 'lucide-react'
+import { Check, ChevronRight, CircleHelp, LockKeyhole, Play, Undo2, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { useFaiscaDrag } from '../faisca-game-kit'
+import { MaoDaDemonstracao } from '../mao-da-demonstracao'
 import { Arte, type Figura, nome } from './computacao-figuras'
 import type { ExploradorGameProps } from './tipos'
 import { useMoverFicha } from './use-mover-ficha'
@@ -385,7 +386,7 @@ function Plano({ config, play, onPlay, onDecide, disabled, marks }: Props) {
               >
                 <Arte f={f} />
                 {usada && <Check className="pc-erro" />}
-                {demo === 1 && i === amostra && <Hand className="pc-mao" />}
+                {demo === 1 && i === amostra && <MaoDaDemonstracao className="pc-mao" />}
               </button>
             )
           })}

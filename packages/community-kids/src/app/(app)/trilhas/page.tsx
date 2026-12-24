@@ -4,6 +4,7 @@ import type { NativeCourseCollectionView } from '@sistemazero/member-shell/lib/t
 import { redirect } from 'next/navigation'
 import { ArqFaixa, ArqStats } from '@/components/kids/arquiteto/arquiteto-parts'
 import { ConstrutorTopo, ExploradorNumeros } from '@/components/kids/explorador/explorador-parts'
+import { ExploradorTopo } from '@/components/kids/explorador/pagina'
 import { FaiscaApoios } from '@/components/kids/faisca/faisca-apoios'
 import { FaiscaCabecalho } from '@/components/kids/faisca/faisca-parts'
 import { AprenderLista, ComoAprender } from '@/components/kids/faixa/aprender-faixa'
@@ -34,8 +35,9 @@ export default async function TrilhasPage() {
   const adulto = band === 'realizador'
   const visual = bandVisual(band)
   const tema = bandTheme(band)
-  // Os números no alto: o Explorador, o Construtor e o Inventor (`ExploradorNumeros`) e o Arquiteto.
-  const comNumeros = (visual !== null && visual !== 'faisca') || tema === 'arquiteto'
+  // Os números no alto: o Construtor, o Inventor (`ExploradorNumeros`) e o Arquiteto. No Explorador
+  // eles aparecem uma vez só, no Início (24/12/2026).
+  const comNumeros = jeitoDeProjeto(visual) || tema === 'arquiteto'
   const [view, catalog, collection, paraFazer, gamification] = await Promise.all([
     bandTracksReadonly(),
     ageBandsReadonly(),
@@ -78,19 +80,18 @@ export default async function TrilhasPage() {
     : 'Trilhas com cursos e atividades. Escolha e vá no seu ritmo.'
   return (
     <KidsBand tone="creme" innerClassName="flex flex-col gap-8">
-      {visual === 'faisca' || visual === 'explorador' ? (
+      {visual === 'explorador' ? (
+        <ExploradorTopo
+          titulo="Aprender"
+          fala={['Aprender', 'Escolha uma trilha ou o que a escola e a família pediram.']}
+        />
+      ) : visual === 'faisca' ? (
         <FaiscaCabecalho
           titulo="Aprender"
           fala={['Aprender', 'Escolha uma trilha ou o que a escola e a família pediram.']}
-          compactoNoCelular={visual === 'faisca'}
-          extra={
-            visual === 'explorador' ? (
-              numeros
-            ) : (
-              // No celular, só o ícone (o nome "Apoios" fica para o leitor de tela).
-              <FaiscaApoios compactoNoCelular />
-            )
-          }
+          compactoNoCelular
+          // No celular, só o ícone (o nome "Apoios" fica para o leitor de tela).
+          extra={<FaiscaApoios compactoNoCelular />}
         />
       ) : jeitoDeProjeto(visual) ? (
         <ConstrutorTopo titulo="Aprender" frase={guia.title} extra={numeros} />

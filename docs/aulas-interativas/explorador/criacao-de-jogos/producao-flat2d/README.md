@@ -1,18 +1,18 @@
 # Criação de Jogos · Explorador · produção em flat 2D
 
-Nenhum vídeo foi gravado. Aqui está tudo o que a gravação pede: 48 clipes em 650 planos, com o tempo estimado pela fala. Comece pelo [guia de produção e revisão](../../../../../scripts/cursos/estudio/REVISAO-DAS-AULAS.md) e pelo [contrato de storyboard](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md).
+O robô explorador está gravado e montado; os outros sete cursos esperam a gravação. Aqui está tudo o que ela pede: 48 clipes em 661 planos, com o tempo estimado pela fala. Comece pelo [guia de produção e revisão](../../../../../scripts/cursos/estudio/REVISAO-DAS-AULAS.md) e pelo [contrato de storyboard](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md).
 
 | Ordem | Curso | A ideia | Vídeos | Tempo estimado | Storyboard |
 | --- | --- | --- | --- | --- | --- |
-| 1 | O robô explorador | Um programa é uma lista de ordens. O robô faz uma por vez, de cima para baixo. | 5 | 4 min 02 s | [storyboard](o-robo-explorador.storyboard.md) |
-| 2 | Cadê o pássaro? | Cada personagem tem o seu programa. O toque em um não mexe no outro. | 6 | 4 min 24 s | [storyboard](cade-o-passaro.storyboard.md) |
+| 1 | O robô explorador | Um programa é uma lista de ordens. O robô faz uma por vez, de cima para baixo. | 5 | 4 min 27 s | [storyboard](o-robo-explorador.storyboard.md) |
+| 2 | Cadê o pássaro? | Cada personagem tem o seu programa. O toque em um não mexe no outro. | 6 | 4 min 25 s | [storyboard](cade-o-passaro.storyboard.md) |
 | 3 | O peixe vai e volta | O que está dentro do Repetir acontece de novo. O que está fora acontece uma vez. | 6 | 4 min 29 s | [storyboard](o-peixe-vai-e-volta.storyboard.md) |
 | 4 | Guarda-estrelas | O placar guarda um número. Cada regra do jogo muda esse número. | 6 | 4 min 27 s | [storyboard](guarda-estrelas.storyboard.md) |
-| 5 | Decola, foguete! | O programa pode fazer uma pergunta. Se a resposta é sim, ele faz o que está dentro. | 7 | 5 min 06 s | [storyboard](decola-foguete.storyboard.md) |
+| 5 | Decola, foguete! | O programa pode fazer uma pergunta. Se a resposta é sim, ele faz o que está dentro. | 7 | 5 min 07 s | [storyboard](decola-foguete.storyboard.md) |
 | 6 | O resgate do sapo | Um personagem pode avisar o outro. Uma história grande é feita de pedaços pequenos. | 6 | 4 min 46 s | [storyboard](o-resgate-do-sapo.storyboard.md) |
 | 7 | O foguete na mesa 3D | Na mesa 3D existe a altura. Para pousar, o foguete desce o mesmo tanto que subiu. | 6 | 4 min 18 s | [storyboard](o-foguete-na-mesa-3d.storyboard.md) |
-| 8 | Meu jogo de explorador | Um jogo tem personagem, uma regra e um final. Para melhorar, mude uma coisa e teste. | 6 | 4 min 30 s | [storyboard](meu-jogo-de-explorador.storyboard.md) |
-| | **Total** | | **48** | **36 min 02 s** | |
+| 8 | Meu jogo de explorador | Um jogo tem personagem, uma regra e um final. Para melhorar, mude uma coisa e teste. | 6 | 4 min 23 s | [storyboard](meu-jogo-de-explorador.storyboard.md) |
+| | **Total** | | **48** | **36 min 22 s** | |
 
 No estúdio de vídeo os oito formam um curso só, `criacao-de-jogos-explorador`, com o número de produção na ordem da tabela. Entregue um MP4 por aula, com 3 s entre as partes.
 
@@ -30,7 +30,7 @@ No estúdio de vídeo os oito formam um curso só, `criacao-de-jogos-explorador`
 
 - **Helena:** a professora, com o crachá à vista.
 - **Zappy:** voz própria, uma frase por aparição. A Helena responde pelo nome.
-- **Dedé:** moletom azul-marinho com estrela, jeans, tênis vermelho e óculos.
+- **Dedé:** moletom azul-marinho com estrela, jeans, tênis vermelho e óculos. Em O robô explorador ele tem 12 anos (`dede-inventor`): camisa vermelha aberta sobre camiseta azul-marinho.
 - **Debinha:** blusa rosa de manga comprida, jardineira jeans, presilha rosa e tênis branco de cadarço rosa.
 - As crianças são cerca de 8% mais altas que na Faísca. Quem fala é a Helena; o Dedé ou a Debinha diz uma frase curta, no máximo uma vez por aula.
 
@@ -38,11 +38,24 @@ No estúdio de vídeo os oito formam um curso só, `criacao-de-jogos-explorador`
 
 1920 × 1080, 30 fps. Tudo o que importa fica entre x 84 e 1836 e entre y 92 e 1008.
 
-## O que falta para gravar
+## Antes de gravar cada curso
 
-1. Extrair do editor aberto a tela do Explorador: as gavetas com o nome embaixo, os blocos, os menus, o palco e a faixa de objetivos (o caminho está em `scripts/cursos/estudio/captura-cena-viva.mjs`, hoje só com os cursos da Faísca).
-2. Gravar as falas de [vozes](../vozes/).
-3. Montar as receitas a partir dos storyboards e revisar cada aula inteira.
+Repita esta conferência a cada curso, mesmo que ele já tenha passado antes. Ajuste o que precisar na fonte **antes** da voz e do vídeo.
+
+1. Leia o roteiro inteiro com o jogo aberto. O jogo pronto da primeira parte faz o que a aula ensina: mesmos lugares, direções e números.
+2. Rode os três testes da seção Conferir só com o curso da vez e olhe as fotos: a trilha, os toques no Estúdio e o jogo pronto no player.
+3. Faça no player cada parte, o quiz (uma resposta errada e a certa), o desafio extra e o envio.
+4. Tire das falas e dos recados o que ensina a operar a ferramenta, como expandir o Estúdio ou arrastar a mesa. Isso fica nos tutoriais "Como fazer". O vídeo já abre no Estúdio grande.
+
+## Como gravar o próximo curso
+
+O robô explorador é o modelo. Todos os comandos partem da raiz.
+
+1. Tela do editor: suba o player com `PORT=5209 bun packages/community-kids/e2e-scenes/fixtures/aula-cena-viva/serve.ts`. Depois, `captura-explorador.mjs` extrai as gavetas, os blocos, os menus, o palco e as janelas, e `arte_explorador.py` grava as peças SVG e as medidas (`explorador-medidas.json`).
+2. Grave as falas de [vozes](../vozes/) e alinhe cada tomada com `alinha.py`, com um corte em cada pausa. Confira o "Oi!" do começo: se ele sair com menos de 0,2 s, corte a tomada logo depois dele.
+3. Receita: parta de `receita_robo_explorador.py`, com a arte só daquele curso em um arquivo próprio, como `arte_robo_explorador.py`. O EdiSVG aceita até 2.000 objetos por projeto e 4.000 vértices por traçado.
+4. Monte, renderize e una com `producao.ts` e `unidade.ts unir`. Reveja o MP4 com `cortes.py` e `revisar-camera.ts`.
+5. Escreva o teste dos toques, como em `robo-explorador-producao.test.ts`: cada toque cai dentro do controle que a fala cita.
 
 ## Conferir
 
@@ -56,4 +69,11 @@ O teste dos toques monta cada parte no Estúdio de verdade, só com o que a fala
 ```bash
 bun run --cwd packages/studio dev -- --port 5193 --host 127.0.0.1 --strictPort
 bun scripts/cursos/estudio/conferir-passos-explorador.ts o-robo-explorador cade-o-passaro
+```
+
+O terceiro joga o jogo pronto no player da aula, com os toques que a primeira parte manda, e guarda as fotos:
+
+```bash
+PORT=5209 bun packages/community-kids/e2e-scenes/fixtures/aula-cena-viva/serve.ts
+node scripts/cursos/estudio/conferir-jogos-prontos.mjs o-robo-explorador cade-o-passaro
 ```

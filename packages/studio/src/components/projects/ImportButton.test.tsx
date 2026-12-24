@@ -3,6 +3,8 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-libra
 import { CURRENT_PROJECT_FORMAT_VERSION } from '../../core/projectDocument'
 import { MAX_PROJECT_IMPORT_CHARS } from '../../state/projectLimits'
 import { ImportButton } from './ImportButton'
+// A leitura do arquivo chega sob demanda: já carregada, o `act` de um teste a alcança.
+import './importProjectFile'
 
 // happy-dom expõe File/Blob; `file.text()` resolve com o conteúdo cru — é o que
 // o ImportButton lê antes de tentar o JSON.parse.

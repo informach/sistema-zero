@@ -1,5 +1,5 @@
 import { notFound, redirect } from 'next/navigation'
-import { activityOrigin } from '@/lib/activity-return'
+import { origemDaAtividade } from '@/components/kids/explorador/volta-ao-mapa'
 import { getSession } from '@/server/session'
 import { ActivitySheet } from './activity-sheet'
 
@@ -26,7 +26,7 @@ export default async function AtividadePage({
     (variante !== undefined && !UUID.test(variante))
   )
     notFound()
-  const origin = activityOrigin(de)
+  const origin = origemDaAtividade(de)
   // As bandas e o cabeçalho ficam na ficha: o jogo da Faísca abre em tela de jogo, na cor da ilha.
   return (
     <ActivitySheet

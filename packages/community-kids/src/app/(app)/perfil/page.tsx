@@ -47,6 +47,7 @@ import { getKidsPlatformContext } from '@/server/platform-context'
 import { getPlatformPreferences } from '@/server/platform-preferences'
 import { getSession } from '@/server/session'
 import { shell } from '@/server/shell-context'
+import { EspacoDoExplorador } from './espaco-do-explorador'
 import { EditarPerfilBotao, ProfileClient, type RankingOff, RankingPill } from './profile-client'
 
 export const dynamic = 'force-dynamic'
@@ -68,11 +69,13 @@ export default async function ProfilePage() {
 
   const band = platform.presentationBand
   const copy = kidsPageCopy(band)
-  const young = band === 'faisca' || band === 'explorador'
-  // O Explorador e o Construtor veem o percurso aberto, em números grandes (propostas visuais de
+  const young = band === 'faisca'
+  // As faixas de projeto veem o percurso aberto, em números grandes (propostas visuais de
   // 11/12/2026, pranchas P11).
   const visual = bandVisual(band)
-  const explorador = visual === 'explorador' || jeitoDeProjeto(visual)
+  // O Explorador tem o Meu espaço em portas (proposta de 24/12/2026): uma tela à parte.
+  if (visual === 'explorador') return <EspacoDoExplorador session={session} />
+  const percurso = jeitoDeProjeto(visual)
   // A cor vem do MESMO espelho que o layout raiz leu: é o que pinta a tela no primeiro quadro.
   // O seletor confere com o servidor depois de montar (espelho de seis horas é POR APARELHO).
   const paletteEscolhida = paletteValueOf((await cookies()).get(PALETTE_COOKIE)?.value)
@@ -168,8 +171,6 @@ export default async function ProfilePage() {
           </>
         ) : jeitoDeProjeto(visual) ? (
           <ConstrutorTopo titulo="Meu espaço" frase={copy.space} />
-        ) : explorador ? (
-          <FaiscaCabecalho titulo="Meu espaço" fala={['Meu espaço', copy.space]} />
         ) : (
           <KidsPageHeader
             eyebrow="Meu espaço"
@@ -193,7 +194,7 @@ export default async function ProfilePage() {
             visual={visual}
           />
         )}
-        {explorador && gamification ? (
+        {percurso && gamification ? (
           <section aria-labelledby="meu-percurso" className="flex flex-col gap-4">
             <h2 id="meu-percurso" className="sz-display text-3xl">
               Meu percurso
@@ -261,11 +262,11 @@ export default async function ProfilePage() {
             ) : null}
           </section>
         ) : (
-          <details open={!young || explorador} className="kids-carta p-5">
+          <details open={!young} className="kids-carta p-5">
             <summary className="min-h-11 cursor-pointer font-bold">
-              {explorador ? 'Minhas medalhas e faixas' : 'Meu percurso e conquistas'}
+              Meu percurso e conquistas
             </summary>
-            {gamification && band !== 'faisca' && !explorador ? (
+            {gamification && band !== 'faisca' ? (
               <ul
                 aria-label="Meus números"
                 className="m-0 grid list-none gap-4 p-0 [grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr))]"

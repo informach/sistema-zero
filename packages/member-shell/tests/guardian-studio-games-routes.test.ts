@@ -237,9 +237,11 @@ describe('a criança: as marcas do aparelho', () => {
     expect(await client.list()).toEqual(marks)
     await client.remove('praia', 'Zappy na praia')
     await client.resolve(markId, 'deleted')
+    await client.resolve(markId, 'restored')
     expect(seen).toEqual([
       'GET /api/criacoes/jogos-do-estudio',
       'POST /api/criacoes/jogos-do-estudio/tirados',
+      `POST /api/criacoes/jogos-do-estudio/${markId}/resolver`,
       `POST /api/criacoes/jogos-do-estudio/${markId}/resolver`,
     ])
   })

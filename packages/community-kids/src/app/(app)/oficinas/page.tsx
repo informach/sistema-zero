@@ -1,6 +1,7 @@
 import { LiveCatalog } from '@sistemazero/member-shell/components/live/live-catalog'
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
 import { CalendarDays, Users } from 'lucide-react'
+import { OficinasDoExplorador } from '@/components/kids/explorador/espaco/oficinas'
 import { ConstrutorTopo } from '@/components/kids/explorador/explorador-parts'
 import { ComoParticipar } from '@/components/kids/inventor/como-participar'
 import { KidsBand } from '@/components/kids/kids-band'
@@ -12,7 +13,14 @@ import { getSession } from '@/server/session'
 
 export default async function WorkshopsPage() {
   const { presentationBand: band } = await getKidsPlatformContext()
-  const young = band === 'faisca' || band === 'explorador'
+  // O Explorador tem a agenda em uma tela própria (proposta de 24/12/2026).
+  if (bandVisual(band) === 'explorador')
+    return (
+      <KidsBand tone="creme" innerClassName="flex flex-col gap-7">
+        <OficinasDoExplorador />
+      </KidsBand>
+    )
+  const young = band === 'faisca'
   const subtitle = young
     ? 'Veja o encontro de hoje. A equipe mostra o que fazer e você pode pedir ajuda.'
     : band === 'realizador'

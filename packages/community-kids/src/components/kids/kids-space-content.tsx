@@ -5,6 +5,7 @@ import {
   AttachmentUploader,
   type UploadedAttachment,
 } from '@sistemazero/member-shell/components/attachment-uploader'
+import { EsqueletoDeLinhas } from '@sistemazero/member-shell/components/estados/esqueletos-de-lista'
 import { type MuralOrigin, muralOrigins } from '@sistemazero/member-shell/components/mural-origin'
 import { RichEditor } from '@sistemazero/member-shell/components/rich-editor'
 import { Button } from '@sistemazero/ui/button'
@@ -70,7 +71,7 @@ type KidsSpaceContext = {
   viewerId: string
   spaceChannelIds: string[]
   onOpenThreadById: (id: string) => void
-  /** O "Mostrar uma criação" do Mural do Explorador (pedido ao adulto); `null` = o de sempre. */
+  /** O "Mostrar uma criação" de quem precisa do pedido ao adulto; `null` = o publicar de sempre. */
   mostrarNoMural?: ReactNode
 }
 
@@ -149,6 +150,10 @@ type KidsSpaceReport = {
   onReportReasonChange: (value: string) => void
   onCloseReport: () => void
   onSubmitReport: () => void
+  /** Explorador (24/12/2026): o motivo pronto, e o "foi" e a falha ditos na própria janela. */
+  onSubmitReason?: (reason: string) => void
+  reportFoi?: boolean
+  reportErro?: string | null
 }
 
 export type KidsSpaceContentProps = {
@@ -362,13 +367,10 @@ function ReportDialog({ report }: { report: KidsSpaceReport }) {
 }
 
 function FeedStatus({ feed }: { feed: KidsSpaceFeed }) {
+  if (feed.state === 'loading') return <EsqueletoDeLinhas frase="Buscando as publicações" />
   return (
     <div role="status" className="kids-carta space-y-3 p-6 text-center">
-      <p>
-        {feed.state === 'loading'
-          ? 'Buscando as publicações…'
-          : 'Não conseguimos trazer as publicações agora.'}
-      </p>
+      <p>Não conseguimos trazer as publicações agora.</p>
       {feed.state === 'unavailable' ? (
         <button type="button" className="sz-btn-gradient min-h-11" onClick={feed.onRetry}>
           Tentar novamente
