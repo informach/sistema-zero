@@ -1,5 +1,5 @@
 /** Monta o design system em design-system/project e o PADRAO.md do repositório. node gen/ds.mjs */
-import { writeFileSync, mkdirSync, readFileSync, existsSync, readdirSync, rmSync } from 'node:fs'
+import { writeFileSync, mkdirSync, readFileSync, existsSync, readdirSync, rmSync, statSync } from 'node:fs'
 import { FAIXAS, REGUA, SUPERFICIES, CORES, ESTADOS, TEMAS } from './faixas.mjs'
 import { PECAS, medidasCSS, coresCSS, nomeToken, tela } from './pecas.mjs'
 import { FICHAS, GRUPOS, comArte } from './fichas.mjs'
@@ -8,17 +8,18 @@ const RAIZ = new URL('../', import.meta.url).pathname.replace(/^\/(\w:)/, '$1')
 export const SAIDA = RAIZ + 'design-system/project/'
 const PROP = RAIZ + '../'
 const FONTES = ['faisca-uniformizacao-2026-12-24', 'explorador-plataforma-2026-12-24'].map((d) => PROP + d + '/assets/')
-export const ARTES = ['an-speaking', 'an-happy', 'an-thinking', 'an-celebrating', 'an-sleeping', 'rosto-helena', 'rosto-julio', 'rosto-dede', 'rosto-debinha', 'k-estrela']
+export const ARTES = ['an-speaking', 'an-happy', 'an-thinking', 'an-celebrating', 'an-sleeping', 'rosto-helena', 'rosto-julio', 'rosto-dede', 'rosto-debinha', 'k-estrela', 'an-chest', 'an-chestOpen', 's-oi-gato', 's-toca-que-eu-pulo', 's-o-caminho-da-estrela', 's-pega-tres-estrelas', 's-computacao-faisca-basico']
 export const arqArte = (n) => { for (const d of FONTES) for (const e of ['.webp', '.svg']) if (existsSync(d + n + e)) return d + n + e; throw Error('arte ' + n) }
 const fb = RAIZ + 'gen/blobs.json'
 export const BLOB = existsSync(fb) ? JSON.parse(readFileSync(fb, 'utf8')) : {}
-const TAM = { 'marca-h': 12164, 'marca-v': 12679, 'icone-kids': 1153, logo: 12165, 'an-speaking': 46280, 'an-happy': 209622, 'an-thinking': 182352, 'an-celebrating': 125954, 'an-sleeping': 275844, 'rosto-helena': 11882, 'rosto-julio': 9716, 'rosto-dede': 11896, 'rosto-debinha': 13118, 'k-estrela': 42794 }
+const TAM_FIXO = { 's-oi-gato': 3026, 's-toca-que-eu-pulo': 3181, 's-o-caminho-da-estrela': 2530, 's-pega-tres-estrelas': 4935, 's-computacao-faisca-basico': 1932, 'marca-h': 12164, 'marca-v': 12679, 'icone-kids': 1153, logo: 12165, 'an-speaking': 46280, 'an-happy': 209622, 'an-thinking': 182352, 'an-celebrating': 125954, 'an-sleeping': 275844, 'rosto-helena': 11882, 'rosto-julio': 9716, 'rosto-dede': 11896, 'rosto-debinha': 13118, 'k-estrela': 42794 }
+const TAM = new Proxy(TAM_FIXO, { get: (o, n) => o[n] ?? statSync(arqArte(n)).size })
 export const ARQ = (id) => { const n = Object.keys(BLOB).find((k) => BLOB[k] === id) ?? id; try { return arqArte(n) } catch { return null } }
 comArte((n, st) => `<img src="/_blob/${BLOB[n] ?? n}" alt="" style="${st}">`)
 const LETRAS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&amp;family=Nunito:wght@700;800;900&amp;display=swap" rel="stylesheet">'
 const EXEMPLO = `
 .folha{display:grid;gap:12px;padding:4px;font-family:Nunito,'Trebuchet MS',sans-serif;color:#0f1a33}
-.folha.c1{grid-template-columns:1fr}.folha.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.folha.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.folha.c1{grid-template-columns:1fr}.folha.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.folha.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.folha.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .faixa{display:flex;flex-direction:column;min-width:0;border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px #c9d3e2}
 .faixa>b{display:flex;gap:8px;align-items:baseline;padding:8px 14px;background:#fff;font-weight:900;font-size:16px}.faixa>b span{font-weight:700;font-size:14px;color:#46536e}
 .c1 .faixa{display:grid;grid-template-columns:150px minmax(0,1fr)}.c1 .faixa>b{flex-direction:column;justify-content:center;gap:2px}
@@ -88,6 +89,7 @@ export async function escreve() {
     Marca: ['l', [['marca-h', 'horizontal-fundo-claro.svg'], ['marca-v', 'vertical-fundo-claro.svg'], ['icone-kids', 'icone.svg'], ['logo', 'horizontal-fundo-escuro.svg']], 'A marca do Kids. Use a horizontal no menu e na entrada, a vertical em capas e o ícone na aba do navegador. A de fundo escuro tem letra branca e vai no menu marinho; a de fundo claro vai no menu claro do Realizador. Não mude cor nem proporção.'],
     Zappy: ['l', [['an-speaking', 'fala.webp'], ['an-happy', 'chama.webp'], ['an-thinking', 'pensa.webp'], ['an-celebrating', 'comemora.webp'], ['an-sleeping', 'dorme.webp']], 'O Zappy animado, em cinco movimentos: fala nos balões, chama no começo e nos vazios, pensa na espera e no erro, comemora no fim, dorme quando o tempo acaba. No app ele é o componente ZappyAnimated; estes arquivos servem para telas de proposta. Não use o desenho 3D antigo.'],
     Familia: ['l', [['rosto-helena', 'helena.webp'], ['rosto-julio', 'julio.webp'], ['rosto-dede', 'dede.webp'], ['rosto-debinha', 'debinha.webp']], 'Helena, Júlio, Dedé e Debinha em flat 2D. Helena ensina, ajuda e escreve os Recados. Júlio mostra a oficina. Dedé e Debinha brincam junto e ocupam o lugar das crianças genéricas.'],
+    Trilha: ['m', [['an-chest', 'bau-fechado.webp'], ['an-chestOpen', 'bau-aberto.webp'], ['s-oi-gato', 'selo-oi-gato.svg'], ['s-toca-que-eu-pulo', 'selo-toca-que-eu-pulo.svg'], ['s-o-caminho-da-estrela', 'selo-caminho-da-estrela.svg'], ['s-pega-tres-estrelas', 'selo-tres-estrelas.svg'], ['s-computacao-faisca-basico', 'selo-farol.svg']], 'O baú do ediSVG, fechado e aberto, e alguns selos das etapas. No app o baú é animado (artes chest e chestOpen de packages/edisvg). A coleção de selos da Faísca, com 22 desenhos, fica em docs/aulas-interativas/faisca/selos.'],
     Exemplos: ['m', [['k-estrela', 'pega-estrela.webp']], 'Imagens usadas nos exemplos dos componentes. Não são peças da plataforma.'],
   }
   for (const [g, [, , t]] of Object.entries(LEIA)) w(`assets/${g}/README.md`, `# ${g === 'Familia' ? 'Família' : g}\n\n${t}`)

@@ -70,13 +70,14 @@ Cada faixa tem tudo da anterior. A lista mostra só os detalhes que entram ou sa
 
 - Tudo tem Ouvir com a palavra, e cada tela pede uma coisa por vez.
 - Figuras fazem o papel das frases. Falar vem antes de escrever.
-- Menu com quatro itens: Início, Aprender, Criar e Meu espaço.
+- Menu com cinco itens: Início, Aprender, Criar, Mural e Meu espaço.
+- O Mural é para ver, jogar, tocar em "Gostei!" e mandar um recadinho escolhendo uma figura. Para mostrar um jogo, a criança chama um adulto.
 - Zappy grande nos balões, nas esperas e nas festas de tela cheia.
 - Galeria sem busca e sem arquivos. Meu espaço com três portas grandes.
 
 ## Explorador, 7 e 8 anos
 
-- Entra o Mural, com frases prontas.
+- No Mural, o recadinho passa de figura para frase pronta.
 - Entram os números: dias, moedas e o número de cada parada.
 - A aula troca as estrelas pela barra dividida em partes.
 - Nas ferramentas entram Refazer, mudar o nome e ver a caixa de 30 dias.
@@ -218,9 +219,9 @@ export const LEVAR_MD = `# Como levar ao app
 Nada muda no app antes de a proposta ser aprovada. Depois, esta é a ordem que dá resultado mais cedo e evita retrabalho.
 
 1. **Régua.** Completar \`faixa-tokens.css\` com as medidas novas da tabela (ouvir, ícone, parada, Zappy, cantos, letras, larguras).
-2. **Peças.** Uma versão de cada peça em \`packages/ui\`, lendo só a régua. As antigas passam a chamar a nova e depois saem.
+2. **Peças no código.** Criar a biblioteca de componentes descrita em "O design system no código", com a trava nos testes.
 3. **Consertos que a criança percebe já.** Voltar nos 15 mapas de Matemática; etapa da trilha abrindo o mapa; menu à vista nos jogos; desafio final na tela de jogo, sem a piscada; ícone preenchido; bico do balão; endereço novo das imagens do Zappy.
-4. **Moldura.** Menu, cabeçalho e barra do celular nas sete faixas.
+4. **Moldura.** Menu, cabeçalho e barra do celular nas sete faixas. O Mural entra no menu da Faísca, onde hoje não aparece.
 5. **Bibliotecas.** A barra e o pé, primeiro nas telas React. As caixas isoladas recebem a régua ao abrir.
 6. **Aprender, curso e aula.** O caminho em todas as faixas e a página única de curso.
 7. **Criar e ferramentas.** A galeria única e a barra das ferramentas, da Faísca ao Visionário. No Realizador, o Pensa passa a abrir na tela original, como já acontece com Estúdio, Pinta e Molda.
@@ -228,4 +229,17 @@ Nada muda no app antes de a proposta ser aprovada. Depois, esta é a ordem que d
 9. **Esperas, avisos, festas e janelas** que ainda sobrarem.
 10. **Limpeza.** Apagar as peças trocadas e as telas que nenhuma página abre.
 
-Cada passo passa pela lista de acabamento, pelo celular e pelo tablet, e tem o desempenho medido antes e depois na staging.`
+Cada passo passa pela lista de acabamento, pelo celular e pelo tablet, e tem o desempenho medido antes e depois na staging.
+
+## O design system no código
+
+Hoje a mesma função tem vários componentes: o botão, o Voltar, a janela e o cabeçalho existem em versões da Faísca, do Explorador, do Arquiteto e das ferramentas. É por isso que cada tela nova inventa mais uma. O código passa a ter a mesma organização deste design system.
+
+- **Um lugar só.** As peças ficam em \`packages/ui/src/kids\`, uma por ficha e com o mesmo nome da ficha. Os aplicativos, a \`member-shell\` e as ferramentas (Estúdio, Pinta, Molda, Pensa) importam de lá.
+- **Variações fechadas.** Cada peça aceita só as variações da ficha, escritas no tipo. O botão, por exemplo, aceita os papéis da tabela de botões e nenhum outro. Não existe variação "Explorador" ou "Construtor".
+- **A faixa entra pela régua.** O tamanho vem das medidas \`--fx-*\` lidas do \`data-band\` da página. A peça não pergunta em que faixa está, a não ser no que a ficha diz que muda de forma, como estrelas ou barra no alto da trilha.
+- **As caixas isoladas das bibliotecas** (HTML, CSS e JavaScript em \`public/\`) usam um arquivo de estilo gerado a partir das mesmas peças. Ninguém copia o estilo à mão.
+- **Trocar e apagar.** A tela que passa a usar a peça nova apaga a antiga na mesma entrega. A entrega só termina quando a busca pelo componente antigo não encontra mais nada.
+- **Uma página de amostra** mostra todas as peças nas sete faixas, e as fotos dela são comparadas a cada mudança.
+- **Trava nos testes.** O CI reprova cor escrita à mão, medida fora da régua, botão, janela ou Voltar feitos na própria tela e arquivo novo com nome de faixa. As exceções que ainda existem ficam numa lista que só pode diminuir.
+- **Regra escrita** no \`CLAUDE.md\` do projeto: antes de criar uma peça, usar a que existe. Se faltar alguma, ela nasce primeiro no design system, nas sete faixas, e só depois na tela.`

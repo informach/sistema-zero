@@ -3,7 +3,7 @@
  "layout": "files",
  "createdOnFiles": {
   "v": 1,
-  "at": "2026-12-24T18:37:02.993Z"
+  "at": "2026-12-24T18:54:18.851Z"
  },
  "title": "Sistema Zero Kids",
  "namespace": "SistemaZeroKids",
@@ -13,6 +13,7 @@
   "Marca",
   "Zappy",
   "Familia",
+  "Trilha",
   "Exemplos"
  ],
  "assetGroups": {
@@ -131,6 +132,63 @@
     }
    }
   },
+  "Trilha": {
+   "name": "Trilha",
+   "tile": "m",
+   "order": [
+    "bau-fechado.webp",
+    "bau-aberto.webp",
+    "selo-oi-gato.svg",
+    "selo-toca-que-eu-pulo.svg",
+    "selo-caminho-da-estrela.svg",
+    "selo-tres-estrelas.svg",
+    "selo-farol.svg"
+   ],
+   "files": {
+    "bau-fechado.webp": {
+     "name": "bau-fechado.webp",
+     "blob": "028b406963f146ffacb9567e2c8ceac3",
+     "size": 29046,
+     "type": "image/webp"
+    },
+    "bau-aberto.webp": {
+     "name": "bau-aberto.webp",
+     "blob": "d092e8fb39dc1bd9a0d246a841162044",
+     "size": 61206,
+     "type": "image/webp"
+    },
+    "selo-oi-gato.svg": {
+     "name": "selo-oi-gato.svg",
+     "blob": "896817c15d8981ecad143f8ab692dcf4",
+     "size": 3026,
+     "type": "image/svg+xml"
+    },
+    "selo-toca-que-eu-pulo.svg": {
+     "name": "selo-toca-que-eu-pulo.svg",
+     "blob": "6f2bced24bf73e348005d4785f748693",
+     "size": 3181,
+     "type": "image/svg+xml"
+    },
+    "selo-caminho-da-estrela.svg": {
+     "name": "selo-caminho-da-estrela.svg",
+     "blob": "1afd1f6bfbaacc437c08310b35930859",
+     "size": 2530,
+     "type": "image/svg+xml"
+    },
+    "selo-tres-estrelas.svg": {
+     "name": "selo-tres-estrelas.svg",
+     "blob": "cf65b6a05ade4fa36078597e290a492d",
+     "size": 4935,
+     "type": "image/svg+xml"
+    },
+    "selo-farol.svg": {
+     "name": "selo-farol.svg",
+     "blob": "44c5fb4ca1ec754bed0966a2beadd80f",
+     "size": 1932,
+     "type": "image/svg+xml"
+    }
+   }
+  },
   "Exemplos": {
    "name": "Exemplos",
    "tile": "m",
@@ -154,7 +212,7 @@
  },
  "lastChange": {
   "by": "Claude",
-  "at": "2026-12-24T18:37:02.993Z",
+  "at": "2026-12-24T18:54:18.851Z",
   "via": "Claude Code",
   "note": "Padrão da plataforma nas sete faixas"
  }

@@ -1,5 +1,5 @@
 {
- "Abas": 708,
+ "Abas": 737,
  "AvisoCurto": 716,
  "Balao": 864,
  "BarraDoEditor": 747,
@@ -21,7 +21,7 @@
  "Interruptor": 740,
  "MenuDoCelular": 713,
  "Janela": 1670,
- "Menu": 1044,
+ "Menu": 1117,
  "Ouvir": 680,
  "Porta": 431,
  "PalcoDoJogo": 916,
@@ -33,5 +33,9 @@
  "TelaDoAdulto": 677,
  "Voltar": 716,
  "TopoDaAula": 904,
- "Zappy": 257
+ "Zappy": 257,
+ "TopoDaTrilha": 2209,
+ "SeloDaEtapa": 902,
+ "Bau": 834,
+ "Trilha": 2843
 }

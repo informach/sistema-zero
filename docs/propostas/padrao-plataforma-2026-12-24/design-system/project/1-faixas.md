@@ -8,13 +8,14 @@ Cada faixa tem tudo da anterior. A lista mostra só os detalhes que entram ou sa
 
 - Tudo tem Ouvir com a palavra, e cada tela pede uma coisa por vez.
 - Figuras fazem o papel das frases. Falar vem antes de escrever.
-- Menu com quatro itens: Início, Aprender, Criar e Meu espaço.
+- Menu com cinco itens: Início, Aprender, Criar, Mural e Meu espaço.
+- O Mural é para ver, jogar, tocar em "Gostei!" e mandar um recadinho escolhendo uma figura. Para mostrar um jogo, a criança chama um adulto.
 - Zappy grande nos balões, nas esperas e nas festas de tela cheia.
 - Galeria sem busca e sem arquivos. Meu espaço com três portas grandes.
 
 ## Explorador, 7 e 8 anos
 
-- Entra o Mural, com frases prontas.
+- No Mural, o recadinho passa de figura para frase pronta.
 - Entram os números: dias, moedas e o número de cada parada.
 - A aula troca as estrelas pela barra dividida em partes.
 - Nas ferramentas entram Refazer, mudar o nome e ver a caixa de 30 dias.
@@ -70,6 +71,9 @@ Medidas em pixels. "Botões maiores", em Apoios, usa os tamanhos da faixa anteri
 | Quadrado colorido com ícone | 52 | 44 | 38 | 36 | 32 | 28 | 24 |
 | Ícone dentro do botão | 28 | 26 | 24 | 22 | 20 | 20 | 18 |
 | Parada do mapa e convite "Continuar" | 96 | 84 | 76 | 72 | 64 | 60 | 56 |
+| Selo da etapa e baú, na trilha | 112 | 96 | 88 | 84 | 76 | 72 | 68 |
+| Selo da etapa de agora | 144 | 112 | 104 | 98 | 90 | 84 | 80 |
+| Distância de uma etapa à outra no caminho | 260 | 228 | 210 | 198 | 184 | 172 | 164 |
 | Zappy ao lado do balão | 118 | 100 | 84 | 72 | 60 | 48 | não tem |
 | Canto do botão | 22 | 18 | 16 | 15 | 14 | 12 | 10 |
 | Canto do cartão | 28 | 26 | 24 | 22 | 20 | 16 | 12 |

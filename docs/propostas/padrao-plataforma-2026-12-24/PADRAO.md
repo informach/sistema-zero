@@ -71,13 +71,14 @@ Cada faixa tem tudo da anterior. A lista mostra só os detalhes que entram ou sa
 
 - Tudo tem Ouvir com a palavra, e cada tela pede uma coisa por vez.
 - Figuras fazem o papel das frases. Falar vem antes de escrever.
-- Menu com quatro itens: Início, Aprender, Criar e Meu espaço.
+- Menu com cinco itens: Início, Aprender, Criar, Mural e Meu espaço.
+- O Mural é para ver, jogar, tocar em "Gostei!" e mandar um recadinho escolhendo uma figura. Para mostrar um jogo, a criança chama um adulto.
 - Zappy grande nos balões, nas esperas e nas festas de tela cheia.
 - Galeria sem busca e sem arquivos. Meu espaço com três portas grandes.
 
 ### Explorador, 7 e 8 anos
 
-- Entra o Mural, com frases prontas.
+- No Mural, o recadinho passa de figura para frase pronta.
 - Entram os números: dias, moedas e o número de cada parada.
 - A aula troca as estrelas pela barra dividida em partes.
 - Nas ferramentas entram Refazer, mudar o nome e ver a caixa de 30 dias.
@@ -133,6 +134,9 @@ Medidas em pixels. "Botões maiores", em Apoios, usa os tamanhos da faixa anteri
 | Quadrado colorido com ícone | 52 | 44 | 38 | 36 | 32 | 28 | 24 |
 | Ícone dentro do botão | 28 | 26 | 24 | 22 | 20 | 20 | 18 |
 | Parada do mapa e convite "Continuar" | 96 | 84 | 76 | 72 | 64 | 60 | 56 |
+| Selo da etapa e baú, na trilha | 112 | 96 | 88 | 84 | 76 | 72 | 68 |
+| Selo da etapa de agora | 144 | 112 | 104 | 98 | 90 | 84 | 80 |
+| Distância de uma etapa à outra no caminho | 260 | 228 | 210 | 198 | 184 | 172 | 164 |
 | Zappy ao lado do balão | 118 | 100 | 84 | 72 | 60 | 48 | não tem |
 | Canto do botão | 22 | 18 | 16 | 15 | 14 | 12 | 10 |
 | Canto do cartão | 28 | 26 | 24 | 22 | 20 | 16 | 12 |
@@ -363,8 +367,8 @@ Leva a qualquer parte da plataforma e fica sempre à esquerda.
 
 | Faixa | O que muda |
 | --- | --- |
-| Faísca | Quatro itens. |
-| Explorador | Entra Mural. |
+| Faísca | Cinco itens: Início, Aprender, Criar, Mural e Meu espaço. |
+| Explorador | Os mesmos cinco itens, menores. |
 | Construtor | Mural vira Comunidade, com grupos que abrem. "Me ajuda" vira "Como fazer". |
 | Inventor | Entra Oficinas. Só o grupo da página aberta fica aberto. |
 | Arquiteto | Menu mais estreito, com os números da semana no pé. |
@@ -411,7 +415,7 @@ Troca a lista que aparece, sem sair da página.
 
 ##### Como é
 
-- **Partes:** Trilho cinza; a aberta fica azul, com letra branca.
+- **Partes:** Caixa branca com degrau, a mesma de Caminho e Lista na trilha. A aberta fica azul, com letra branca.
 - **Texto:** Uma ou duas palavras. Para a trilha, sempre "Caminho" e "Lista".
 - **Para todos usarem:** A aberta é anunciada. As setas do teclado andam entre elas.
 
@@ -1042,29 +1046,101 @@ Diz se deu certo e qual é o próximo passo.
 - **Parte de:** `faisca-aula.tsx` e `explorador-aula.tsx`
 - **Substitui:** As caixas de resposta de cada bloco
 
-#### Caminho da trilha
+#### Trilha
 
-Mostra a ordem das etapas, o que já foi feito e onde continuar.
+É o caminho que já existe no app: as etapas em ordem, com imagem, o que já foi feito, onde continuar e o baú no fim da unidade.
 
 ##### Quando usar
 
-- **Usar:** Na trilha, em todas as faixas. É o caminho que já existe da Faísca ao Inventor.
-- **Não usar:** Para lista sem ordem.
+- **Usar:** Em toda trilha, nas sete faixas, com o mesmo desenho.
+- **Não usar:** Para lista sem ordem. Também não se cria outro desenho de caminho para uma faixa: só o tamanho muda.
 
 ##### Como é
 
-- **Partes:** Nome da unidade, selo redondo, nome, "Começar" na etapa de agora, biblioteca e baú no caminho.
-- **Texto:** O nome da etapa fica sempre visível.
-- **Para todos usarem:** É uma lista em ordem; o estado é dito em texto.
+- **Partes:** Cartão da unidade, caminho em S com pontinhos, selo de cada etapa, nome ao lado, plaquinha roxa quando a etapa é biblioteca, "Começar" em cima da etapa de agora e baú do ediSVG no fim. Ao lado do caminho cabe a animação da unidade, também do ediSVG.
+- **Texto:** O nome da etapa fica sempre visível, sem corte.
+- **Para todos usarem:** É uma lista em ordem, e o estado é dito em texto. Com "Menos movimento", o baú e a animação ficam parados.
 
 ##### O que muda por faixa
 
-O desenho do caminho é o mesmo. Os selos ficam menores e mais próximos. Estrelas na Faísca, barra do Explorador em diante, e sem balanço no Realizador.
+Só o tamanho: selo, distância entre as etapas e letra. A curva, as cores e a ordem das peças são as mesmas.
 
 ##### No código
 
-- **Parte de:** `faisca-trilha.tsx` e `band-tracks/trail-step.tsx`
+- **Parte de:** `faisca-trilha.tsx`, `band-tracks/trail-step.tsx`, `band-tracks/track-chest.tsx`, `trail-unit-body.tsx` e `trilha.css`
 - **Substitui:** O zigue-zague do Arquiteto e a pilha de cartões do Visionário e do Realizador
+
+#### Alto da trilha
+
+Diz qual é a trilha, quanto já foi feito e deixa trocar entre Caminho e Lista.
+
+##### Quando usar
+
+- **Usar:** No começo de toda trilha aberta, embaixo do Voltar.
+- **Não usar:** No curso e na biblioteca.
+
+##### Como é
+
+- **Partes:** Bloco verde com o nome, o objetivo, o Ouvir e o andamento. Embaixo, Caminho ou Lista.
+- **Texto:** "2 de 7 feitos".
+- **Para todos usarem:** O andamento é lido em texto.
+
+##### O que muda por faixa
+
+Estrelas na Faísca e barra do Explorador em diante, como já é hoje. O resto só muda de tamanho.
+
+##### No código
+
+- **Parte de:** `FaiscaTrilha` e `TrailSwitch`
+- **Substitui:** O banner roxo do Inventor e os títulos soltos do Arquiteto em diante
+
+#### Selo da etapa
+
+A imagem redonda de cada curso ou biblioteca, que a pessoa reconhece sem precisar ler.
+
+##### Quando usar
+
+- **Usar:** No caminho, na lista e na janela da etapa.
+- **Não usar:** Como botão solto fora da trilha.
+
+##### Como é
+
+- **Partes:** Imagem, aro e bolinha: dourado com visto (feita), azul com anel (agora), cinza (a fazer).
+- **Texto:** O nome vem ao lado, nunca dentro do selo.
+- **Para todos usarem:** O selo é enfeite para o leitor de tela; o nome da etapa e o estado vêm no link.
+
+##### O que muda por faixa
+
+O tamanho. Os selos da Faísca já têm desenho próprio. As outras faixas ganham os delas no mesmo traço; até lá, vale o ícone que o app sugere pelo título.
+
+##### No código
+
+- **Parte de:** `TrailSeal` e `TrailBadgeArt`; os desenhos ficam em `docs/aulas-interativas/faisca/selos`
+- **Substitui:** 
+
+#### Baú da unidade
+
+Guarda o prêmio e abre quando a unidade termina.
+
+##### Quando usar
+
+- **Usar:** No fim de cada unidade da trilha e de cada módulo do curso.
+- **Não usar:** Para prêmio de missão ou de jogo.
+
+##### Como é
+
+- **Partes:** O baú do ediSVG em três estados: fechado (linha tracejada), pronto (aro dourado e "Abrir") e aberto.
+- **Texto:** "Baú da unidade", "Abre quando a unidade terminar", "Baú aberto".
+- **Para todos usarem:** O fechado não parece botão. O pronto é um botão de verdade.
+
+##### O que muda por faixa
+
+O tamanho. A abertura é a animação do ediSVG nas sete faixas; o Realizador abre sem papel picado.
+
+##### No código
+
+- **Parte de:** `track-chest.tsx`, `chest-icon.tsx` e as artes `chest` e `chestOpen` de `packages/edisvg`
+- **Substitui:** O baú antigo em Rive e a caixa cinza do Realizador
 
 ### Bibliotecas
 
@@ -1243,9 +1319,9 @@ Só o tamanho. No Realizador, dentro das ferramentas vale o aviso original.
 Nada muda no app antes de a proposta ser aprovada. Depois, esta é a ordem que dá resultado mais cedo e evita retrabalho.
 
 1. **Régua.** Completar `faixa-tokens.css` com as medidas novas da tabela (ouvir, ícone, parada, Zappy, cantos, letras, larguras).
-2. **Peças.** Uma versão de cada peça em `packages/ui`, lendo só a régua. As antigas passam a chamar a nova e depois saem.
+2. **Peças no código.** Criar a biblioteca de componentes descrita em "O design system no código", com a trava nos testes.
 3. **Consertos que a criança percebe já.** Voltar nos 15 mapas de Matemática; etapa da trilha abrindo o mapa; menu à vista nos jogos; desafio final na tela de jogo, sem a piscada; ícone preenchido; bico do balão; endereço novo das imagens do Zappy.
-4. **Moldura.** Menu, cabeçalho e barra do celular nas sete faixas.
+4. **Moldura.** Menu, cabeçalho e barra do celular nas sete faixas. O Mural entra no menu da Faísca, onde hoje não aparece.
 5. **Bibliotecas.** A barra e o pé, primeiro nas telas React. As caixas isoladas recebem a régua ao abrir.
 6. **Aprender, curso e aula.** O caminho em todas as faixas e a página única de curso.
 7. **Criar e ferramentas.** A galeria única e a barra das ferramentas, da Faísca ao Visionário. No Realizador, o Pensa passa a abrir na tela original, como já acontece com Estúdio, Pinta e Molda.
@@ -1254,3 +1330,16 @@ Nada muda no app antes de a proposta ser aprovada. Depois, esta é a ordem que d
 10. **Limpeza.** Apagar as peças trocadas e as telas que nenhuma página abre.
 
 Cada passo passa pela lista de acabamento, pelo celular e pelo tablet, e tem o desempenho medido antes e depois na staging.
+
+### O design system no código
+
+Hoje a mesma função tem vários componentes: o botão, o Voltar, a janela e o cabeçalho existem em versões da Faísca, do Explorador, do Arquiteto e das ferramentas. É por isso que cada tela nova inventa mais uma. O código passa a ter a mesma organização deste design system.
+
+- **Um lugar só.** As peças ficam em `packages/ui/src/kids`, uma por ficha e com o mesmo nome da ficha. Os aplicativos, a `member-shell` e as ferramentas (Estúdio, Pinta, Molda, Pensa) importam de lá.
+- **Variações fechadas.** Cada peça aceita só as variações da ficha, escritas no tipo. O botão, por exemplo, aceita os papéis da tabela de botões e nenhum outro. Não existe variação "Explorador" ou "Construtor".
+- **A faixa entra pela régua.** O tamanho vem das medidas `--fx-*` lidas do `data-band` da página. A peça não pergunta em que faixa está, a não ser no que a ficha diz que muda de forma, como estrelas ou barra no alto da trilha.
+- **As caixas isoladas das bibliotecas** (HTML, CSS e JavaScript em `public/`) usam um arquivo de estilo gerado a partir das mesmas peças. Ninguém copia o estilo à mão.
+- **Trocar e apagar.** A tela que passa a usar a peça nova apaga a antiga na mesma entrega. A entrega só termina quando a busca pelo componente antigo não encontra mais nada.
+- **Uma página de amostra** mostra todas as peças nas sete faixas, e as fotos dela são comparadas a cada mudança.
+- **Trava nos testes.** O CI reprova cor escrita à mão, medida fora da régua, botão, janela ou Voltar feitos na própria tela e arquivo novo com nome de faixa. As exceções que ainda existem ficam numa lista que só pode diminuir.
+- **Regra escrita** no `CLAUDE.md` do projeto: antes de criar uma peça, usar a que existe. Se faltar alguma, ela nasce primeiro no design system, nas sete faixas, e só depois na tela.

@@ -6,13 +6,13 @@ const FAI = new URL('../../faisca-uniformizacao-2026-12-24/', import.meta.url)
 const I = JSON.parse(readFileSync(new URL('gen/icones.json', FAI), 'utf8'))
 export const CHEIOS = ['play', 'star']
 /** tamanho s em px, ou nada para o ícone do botão da faixa */
-export const ic = (n, s, w = 2.6) => { if (!I[n]) throw Error('icone ' + n); const t = s ? `width:${s}${typeof s === 'number' ? 'px' : ''};height:${s}${typeof s === 'number' ? 'px' : ''}` : ''; return `<svg class="ic" viewBox="0 0 24 24" fill="${CHEIOS.includes(n) ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${t ? ` style="${t}"` : ''}>${I[n].replace(/<(\w+)([^>]*?)\/>/g, '<$1$2></$1>')}</svg>` }
+export const ic = (n, s, w = 2.6, st = '') => { if (!I[n]) throw Error('icone ' + n); const t = s ? `width:${s}${typeof s === 'number' ? 'px' : ''};height:${s}${typeof s === 'number' ? 'px' : ''}` : ''; return `<svg class="ic" viewBox="0 0 24 24" fill="${CHEIOS.includes(n) ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${t || st ? ` style="${st}${t}"` : ''}>${I[n].replace(/<(\w+)([^>]*?)\/>/g, '<$1$2></$1>')}</svg>` }
 const px = (v) => v ? v + 'px' : '0px'
 /** As medidas de cada faixa. ref: escreve var(--token, valor), para o design system mandar. */
 export const nomeToken = (k, id) => `${k.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase())}-${id}`
 export const medidasCSS = (ref) => FAIXAS.map((f, n) => `[data-band="${f.id}"]{${Object.entries(REGUA).map(([k, [v, , a]]) => `${v}:${ref ? `var(--${nomeToken(k, f.id)},${px(a[n])})` : px(a[n])}`).join(';')};--fx-familia:${n === 6 ? 'Nunito' : "'Baloo 2'"},'Trebuchet MS',sans-serif;--fx-sombra:${n === 6 ? '0 1px 2px rgb(16 24 40/.08)' : '0 0 0 transparent'}}`).join('\n')
 /** As cores, para quem usa as peças fora do design system. */
-export const coresCSS = () => `:root{${Object.entries(CORES).map(([n, [a, b]]) => `--cor-${n}:${a};--cor-${n}-degrau:${b}`).join(';')};${Object.entries(ESTADOS).map(([n, [a]]) => `--${n}:${a}`).join(';')}}\n` + FAIXAS.map((f, n) => `[data-band="${f.id}"]{${SUPERFICIES.map((s) => `--${s.nome}:${s.v[n < 5 ? 0 : n - 4]}`).join(';')}}`).join('\n')
+export const coresCSS = () => `.fx{--sz-action:var(--cor-azul);--sz-action-step:var(--cor-azul-degrau);${Object.entries(CORES).map(([n, [a, b]]) => `--cor-${n}:${a};--cor-${n}-degrau:${b}`).join(';')};${Object.entries(ESTADOS).map(([n, [a]]) => `--${n}:${a}`).join(';')}}\n` + FAIXAS.map((f, n) => `[data-band="${f.id}"]{${SUPERFICIES.map((s) => `--${s.nome}:${s.v[n < 5 ? 0 : n - 4]}`).join(';')}}`).join('\n')
 export const PECAS = `*{box-sizing:border-box}body{margin:0}
 .fx{font-family:Nunito,'Trebuchet MS',sans-serif;font-weight:800;font-size:var(--fx-texto);line-height:1.35;color:var(--sz-ink);background:var(--sz-ground)}
 .fx :is(p,h1,h2,h3,ul,ol,figure){margin:0;padding:0}.fx :is(ul,ol){list-style:none}.fx button,.fx input,.fx textarea{font-family:inherit}.fx button{cursor:pointer}.fx a{color:inherit;text-decoration:none}
@@ -39,12 +39,13 @@ export const PECAS = `*{box-sizing:border-box}body{margin:0}
 .fx .ba{position:relative;border-radius:calc(var(--fx-raio) + 2px)}
 .fx .ba::before{content:"";position:absolute;left:-11px;top:50%;margin-top:-11px;width:22px;height:22px;background:inherit;transform:rotate(45deg);box-shadow:calc(var(--fx-contorno)*-1) var(--fx-contorno) 0 0 var(--sz-line)}
 .fx .ba.cima::before{left:36px;top:-11px;margin-top:0;box-shadow:calc(var(--fx-contorno)*-1) calc(var(--fx-contorno)*-1) 0 0 var(--sz-line)}
-.fx .abas{display:inline-flex;gap:5px;padding:5px;border-radius:calc(var(--fx-raio) + 3px);background:var(--sz-ground-alt)}
+.fx .abas{display:inline-flex;gap:4px;padding:6px 6px calc(6px + var(--fx-relevo)*.6);border-radius:calc(var(--fx-raio) + 6px);background:var(--sz-surface);box-shadow:0 0 0 var(--fx-contorno) var(--sz-line),0 var(--fx-relevo) 0 var(--fx-contorno) var(--sz-card-step)}
+.fx .flutua{animation:flutua 4s ease-in-out infinite}
+@keyframes flutua{50%{transform:translateY(-6%)}}
 .fx .abas button{display:flex;align-items:center;gap:.4em;min-height:calc(var(--fx-ouvir) - 6px);padding:0 1em;border:0;border-radius:calc(var(--fx-raio) - 2px);background:transparent;color:var(--sz-ink);font-weight:900;font-size:calc(var(--fx-letra)*.92);white-space:nowrap}
 .fx .abas button[aria-pressed=true]{background:var(--sz-action);color:#fff;box-shadow:0 calc(var(--fx-relevo)*.6) 0 var(--sz-action-step)}
 .fx .escolhido{background:var(--acao-suave)!important;box-shadow:0 0 0 calc(var(--fx-contorno) + 2px) var(--sz-action),0 var(--fx-relevo) 0 calc(var(--fx-contorno) + 2px) var(--sz-action-step)!important}
 .fx .cb{position:relative;display:inline-block;background:var(--sz-surface);color:var(--sz-action);font-weight:900;font-size:var(--fx-letra);line-height:1.1;padding:.5em .9em;border-radius:calc(var(--fx-raio)*.8);box-shadow:0 0 0 var(--fx-contorno) var(--sz-line),0 var(--fx-relevo) 0 var(--fx-contorno) var(--sz-card-step),var(--fx-sombra)}
-.fx .cb::after{content:"";position:absolute;left:50%;bottom:calc(var(--fx-relevo)*-1 - 8px);width:16px;height:16px;margin-left:-8px;background:inherit;transform:rotate(45deg);box-shadow:var(--fx-contorno) var(--fx-contorno) 0 0 var(--sz-card-step)}
 .fx .linha{display:flex;align-items:center;gap:calc(var(--fx-icone)*.6)}.fx .solto{margin-left:auto}
 .fx .campo{display:flex;flex-direction:column;gap:.45em;font-weight:900;font-size:var(--fx-letra)}
 .fx .campo input{min-height:var(--fx-toque);width:100%;border:0;border-radius:var(--fx-raio);padding:0 1em;background:var(--sz-surface);color:var(--sz-ink);font-weight:800;font-size:max(16px,var(--fx-letra));box-shadow:inset 0 0 0 max(var(--fx-contorno),1.5px) var(--campo,#8494ad)}

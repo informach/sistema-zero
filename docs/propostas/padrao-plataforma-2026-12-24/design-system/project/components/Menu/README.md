@@ -17,8 +17,8 @@ Leva a qualquer parte da plataforma e fica sempre à esquerda.
 
 | Faixa | O que muda |
 | --- | --- |
-| Faísca | Quatro itens. |
-| Explorador | Entra Mural. |
+| Faísca | Cinco itens: Início, Aprender, Criar, Mural e Meu espaço. |
+| Explorador | Os mesmos cinco itens, menores. |
 | Construtor | Mural vira Comunidade, com grupos que abrem. "Me ajuda" vira "Como fazer". |
 | Inventor | Entra Oficinas. Só o grupo da página aberta fica aberto. |
 | Arquiteto | Menu mais estreito, com os números da semana no pé. |
