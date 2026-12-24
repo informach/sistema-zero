@@ -71,8 +71,6 @@ type KidsSpaceContext = {
   viewerId: string
   spaceChannelIds: string[]
   onOpenThreadById: (id: string) => void
-  /** O "Mostrar uma criação" do Mural do Explorador (pedido ao adulto); `null` = o de sempre. */
-  mostrarNoMural?: ReactNode
 }
 
 type KidsSpaceNavigation = {
@@ -150,6 +148,10 @@ type KidsSpaceReport = {
   onReportReasonChange: (value: string) => void
   onCloseReport: () => void
   onSubmitReport: () => void
+  /** Explorador (24/12/2026): o motivo pronto, e o "foi" e a falha ditos na própria janela. */
+  onSubmitReason?: (reason: string) => void
+  reportFoi?: boolean
+  reportErro?: string | null
 }
 
 export type KidsSpaceContentProps = {
@@ -216,11 +218,6 @@ export function KidsSpaceContent(props: KidsSpaceContentProps) {
             viewerId={viewerId}
             channelIds={spaceChannelIds}
             onOpenThreadById={context.onOpenThreadById}
-            acao={
-              isWall && context.mostrarNoMural && space.canInteract && discussion.onRemix !== null
-                ? context.mostrarNoMural
-                : null
-            }
           />
         ) : isWall ? (
           <MuralHeader
@@ -313,7 +310,6 @@ export function KidsSpaceContent(props: KidsSpaceContentProps) {
             wall={isWall}
             canPublish={discussion.onRemix !== null}
             canInteract={space.canInteract}
-            pedidoAoAdulto={Boolean(context.mostrarNoMural)}
           />
         ) : isWall ? (
           <MuralClosing canPublish={discussion.onRemix !== null} canInteract={space.canInteract} />

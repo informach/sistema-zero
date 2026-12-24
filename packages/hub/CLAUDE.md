@@ -1134,3 +1134,10 @@ criança da família). O que fica no lugar perde o vínculo adulto. No Core, a v
 recursos e moderação como `staff_record` e os antigos sem classificação como `ambiguous_preserved`;
 o conflito de vínculo continua travando. Prova SQL em `tests/db/adult-removal-native-inventory.test.ts`.
 
+## Convivência do Explorador (24/12/2026)
+
+- `comments.play_id` (0046): a resposta do Clube pode citar um jogo do Mural; sai em `jogo`.
+- Comentário na vitrine, na faixa Explorador, só com `ehFraseDoMural` (core); senão 403. As outras
+  faixas comentam como antes.
+- `my-moderation` traz `jogo` (playId e capa) e `my-threads` traz `coverImageUrl`.
+- Cobertura: `tests/integration/explorador-convivio.test.ts`.

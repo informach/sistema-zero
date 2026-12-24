@@ -5183,3 +5183,17 @@ tentativas param a tela (`pinRefused`); erro de conexão nunca marca o campo.
   endereços fora dele.
 - O Ouvir daqui só lê frase da plataforma, nunca nome de criança.
 - Prova: `node tests/explorador-momentos-browser.mjs [--fotos]`.
+
+## Mural, Clube e Recados do Explorador (24/12/2026)
+
+- `KidsSpaceViewClient` recebe `convivio`: só com `faixa === 'explorador'` e sem equipe ele desenha
+  `explorador/convivio-espaco.tsx`. O estado é o mesmo das outras faixas.
+- O orquestrador tem teto de 625 linhas (`component-boundaries`): a reação mora em
+  `use-space-reactions.ts`; os envios do Explorador, em `convivio-espaco.tsx`.
+- `?jogo=<playId>` e `?thread=<id>` abrem a publicação depois da primeira lista, uma vez por visita.
+- "Pôr no Mural" sai do navegador (`lib/publicar-pedido.ts`); quem autoriza é o servidor.
+- Páginas só do Explorador (as outras faixas são redirecionadas): `/mural-dos-criadores/pedidos`,
+  `/mural-dos-criadores/avisos`, `/recados/pedir-ajuda` e `/recados/me-incomodou`.
+- Texto escrito por pessoa usa `OuvirTexto` (voz do aparelho), nunca o serviço de voz.
+- CSS em `explorador-convivio.css`; o que disputa com o botão da ui fica fora de camada.
+- Prova: `node tests/explorador-convivio-browser.mjs --fotos [--so=clube]`.

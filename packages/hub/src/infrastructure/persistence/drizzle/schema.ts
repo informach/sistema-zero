@@ -396,6 +396,9 @@ export const comments = hub.table(
     body: text('body').notNull(),
     status: contentStatusEnum('status').notNull().default('visible'),
     replyToId: uuid('reply_to_id'),
+    // "Mostrar um jogo" na resposta do Clube (24/12/2026): o jogo do Mural citado, validado no
+    // create como em `threads.play_id`. Sem FK: o jogo pode sair do ar, e aí a miniatura some.
+    playId: uuid('play_id'),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
     editedAt: timestamp('edited_at', { withTimezone: true }),
     // Moderação (Famílias e Escolas, lote 7): quando a equipe tirou do ar e o motivo que o autor lê.

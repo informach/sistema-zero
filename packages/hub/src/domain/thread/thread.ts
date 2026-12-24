@@ -134,6 +134,8 @@ export interface Comment {
   body: string
   status: ContentStatus
   replyToId: string | null
+  /** O jogo do Mural citado na resposta do Clube (24/12/2026); ausente/`null` = nenhum. */
+  playId?: string | null
   /** Primeiro nome do autor (snapshot no create) — exibido/clicável no fórum. */
   authorDisplayName: string | null
   /** Perfil do autor é PÚBLICO (opt-in dos pais, snapshot) — o nome vira link. */

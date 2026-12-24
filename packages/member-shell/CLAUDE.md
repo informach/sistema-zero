@@ -7043,3 +7043,9 @@ telas antigas ignoram esse campo; `RoomBuilderViewExplorador` desenha tudo por e
 - `live/live-explorador.tsx` tem `PrepararOficina` e `FimDaOficina`. Entrar não depende do teste de
   microfone, câmera e som.
 - `OwnCertificates` aceita `render` para a tela da faixa.
+
+## Convivência e sessão no Explorador (24/12/2026)
+
+`createComment` repassa `playId` (o jogo citado na resposta do Clube, tipo `HubJogoCitado`); a recusa da
+frase livre é do hub e a rota só repassa o erro. `DocumentSessionBoundary` aceita `janela`, o desenho que o
+host põe no lugar do aviso padrão quando a criança da sessão mudou.

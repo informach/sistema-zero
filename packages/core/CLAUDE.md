@@ -3211,3 +3211,10 @@ Explorador, `dicas` nas demais faixas, nos adultos e sem faixa). Uma experiênci
 faixas: a autoria nunca escolhe faixa. Nunca trava a aula (`case` vazio em `requirements.ts`) e
 `sectionCompletionIssues` recusa o bloco como critério. `conhecaParteIssue` só AVISA a autoria
 quando a parte não tem o controle do tema. Entra no manifesto v5 (`isManifestContent`).
+
+## Frases do Mural e do Clube (24/12/2026)
+
+`@sistemazero/core/mural/frases` guarda as frases prontas do Mural e do Clube e as respostas do recado. A
+tela oferece estas frases e o hub confere as do Mural (`ehFraseDoMural`): mudar uma delas muda a regra do
+servidor, então o hub sai junto com o Kids. `PedidoMuralSchema.playId` é opcional e só vem no pedido já
+publicado.

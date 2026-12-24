@@ -19,6 +19,7 @@ import type {
   DeleteOwnCommentInput,
   DeleteOwnCommentOutcome,
   FirstVisibleCommentsOpts,
+  JogoCitado,
   ListCommentsOpts,
   ListThreadsOpts,
 } from '../../../domain/ports/thread-repository.port'
@@ -45,6 +46,7 @@ import {
   commentPage,
   DrizzleThreadRepository,
   firstVisibleCommentFilters,
+  readCitedGames,
 } from './thread.repository'
 
 const toThread = (r: ThreadRow): Thread => ({
@@ -94,6 +96,17 @@ export class DrizzleGeneralThreadRepository extends DrizzleThreadRepository {
     ..._args: Parameters<DrizzleThreadRepository['setThreadLocked']>
   ): ReturnType<DrizzleThreadRepository['setThreadLocked']> {
     throw new HubLegacyOperationRetiredError()
+  }
+  override async citedShowcaseGames(
+    playIds: readonly string[],
+    audience: 'adult' | 'kids',
+    context?: HubActorIdentityContext,
+  ): Promise<JogoCitado[]> {
+    if (playIds.length === 0) return []
+    return withGeneralHubOperation(this.generalDb, context, undefined, async (scope) => {
+      await scope.budget()
+      return readCitedGames(scope.tx, playIds, audience)
+    })
   }
   override async hasVisibleShowcasePlayId(
     playId: string,
@@ -270,6 +283,7 @@ export class DrizzleGeneralThreadRepository extends DrizzleThreadRepository {
           body: input.body,
           status: input.status,
           replyToId: input.replyToId,
+          playId: input.playId ?? null,
           createdAt: input.now,
         })
         .returning()

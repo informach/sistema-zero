@@ -207,6 +207,7 @@
     "./learning/lesson-transcripts": "./src/learning/lesson-transcripts.ts",
     "./learning/course-help": "./src/learning/course-help.ts",
     "./mural/pedidos": "./src/mural/pedidos.ts",
+    "./mural/frases": "./src/mural/frases.ts",
     "./mural/origem": "./src/mural/origem.ts",
     "./mural/primeiro-comentario": "./src/mural/primeiro-comentario.ts",
     "./creations/exportacoes": "./src/creations/exportacoes.ts",

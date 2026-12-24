@@ -1,9 +1,10 @@
-import { MuralMostrarExplorador } from '@/components/kids/explorador/mural-mostrar'
+import { MuralFechado } from '@/components/kids/explorador/convivio-fechado'
+import { abrirDoEndereco } from '@/components/kids/explorador/convivio-tipos'
 import { KidsLockedMural } from '@/components/kids/kids-locked-mural'
 import { KidsSpaceViewClient } from '@/components/kids/kids-space-view-client'
 import { bandTheme, bandVisual, jeitoDeProjeto } from '@/lib/band-visual'
+import { convivioDoMural } from '@/server/convivio'
 import { getChallengeReadonly } from '@/server/members'
-import { criacoesParaMostrar, pedidosDoMural } from '@/server/mural-pedidos'
 import { getKidsPlatformContext } from '@/server/platform-context'
 import { loadRemixTier } from '@/server/remix-tier'
 import { getSession } from '@/server/session'
@@ -17,7 +18,11 @@ export const dynamic = 'force-dynamic'
  * o hub devolve BLOQUEADO (teaser) e mostramos `KidsLockedMural`. O Mural é independente
  * do Clube (produto próprio, dado de bônus no desafio do 1º jogo).
  */
-export default async function MuralPage() {
+export default async function MuralPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>
+}) {
   // Posse do Estúdio Completo + RANK do aluno → "Fazer a minha versão" (remix) nos
   // cards (`loadRemixTier`). O tema do DESAFIO do mês alimenta a prateleira do topo — visível a
   // quem vê o Mural (participar é que exige Clube+Estúdio; ver não).
@@ -35,13 +40,13 @@ export default async function MuralPage() {
           .then((r) => r.status === 200 && Boolean(r.body?.classroom))
           .catch(() => false)
       : false
-  // Mural do Explorador (proposta visual de 11/12/2026): mostrar uma criação passa por um adulto. Os
-  // jogos do Estúdio e os pedidos só são lidos nesta faixa; as outras publicam como sempre.
+  // O Mural próprio do Explorador (24/12/2026): mostrar uma criação passa por um adulto. Os jogos do
+  // Estúdio e os pedidos só são lidos nesta faixa; as outras publicam como sempre.
   const faixa = bandVisual(platform.presentationBand)
-  const [criacoes, pedidos] =
+  const convivio =
     faixa === 'explorador'
-      ? await Promise.all([criacoesParaMostrar(), pedidosDoMural()])
-      : [null, null]
+      ? await convivioDoMural(session, abrirDoEndereco(await searchParams))
+      : null
   const challenge =
     challengeRes?.status === 200 && challengeRes.body
       ? {
@@ -58,16 +63,14 @@ export default async function MuralPage() {
         session && !session.kids && ['superadmin', 'admin', 'staff'].includes(session.role ?? ''),
       )}
       mode="wall"
-      lockedView={<KidsLockedMural />}
+      lockedView={faixa === 'explorador' ? <MuralFechado /> : <KidsLockedMural />}
       unavailableTitle="Mural dos Criadores"
       remixTier={remixTier}
       challenge={challenge}
       turma={turma}
       construtor={jeitoDeProjeto(faixa)}
       faixa={faixa}
-      mostrarNoMural={
-        criacoes ? <MuralMostrarExplorador criacoes={criacoes} pedidosIniciais={pedidos} /> : null
-      }
+      convivio={convivio}
     />
   )
 }

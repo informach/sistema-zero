@@ -17,7 +17,6 @@ import {
   ShieldCheck,
 } from 'lucide-react'
 import Link from 'next/link'
-import type { ReactNode } from 'react'
 import { type BandVisual, jeitoDeProjeto, tamanhoFx } from '@/lib/band-visual'
 import { cn } from '@/lib/cn'
 import type { HubChannelView, HubSpaceView } from '@/lib/types'
@@ -322,7 +321,6 @@ export function EspacoTopoDaFaixa({
   viewerId,
   channelIds,
   onOpenThreadById,
-  acao = null,
 }: {
   faixa: BandVisual
   space: HubSpaceView
@@ -332,8 +330,6 @@ export function EspacoTopoDaFaixa({
   viewerId: string
   channelIds: string[]
   onOpenThreadById: (id: string) => void
-  /** O "Mostrar uma criação" do Explorador e os pedidos da criança, logo abaixo dos filtros. */
-  acao?: ReactNode
 }) {
   const frase = space.description || kidsPageCopy(space.audienceBand ?? null).community
   const tam = tamanhoFx(faixa ?? null) ? `fx-botao--${tamanhoFx(faixa ?? null)}` : ''
@@ -378,7 +374,6 @@ export function EspacoTopoDaFaixa({
         )}
         <ModerationNotices />
       </div>
-      {acao}
     </div>
   )
 }
@@ -389,14 +384,11 @@ export function EspacoFechamentoDaFaixa({
   wall,
   canPublish,
   canInteract,
-  pedidoAoAdulto = false,
 }: {
   faixa: BandVisual
   wall: boolean
   canPublish: boolean
   canInteract: boolean
-  /** Explorador: mostrar passa pelo pedido ao adulto (o botão fica no topo, não aqui). */
-  pedidoAoAdulto?: boolean
 }) {
   const tam = tamanhoFx(faixa ?? null) ? `fx-botao--${tamanhoFx(faixa ?? null)}` : ''
   if (!wall)
@@ -436,14 +428,12 @@ export function EspacoFechamentoDaFaixa({
           {canInteract ? 'Seu jogo também merece o mural' : 'Inspire-se com os jogos da turma'}
         </p>
         <p className="font-bold text-(--sz-ink-muted)">
-          {canInteract && canPublish && pedidoAoAdulto
-            ? 'Toque em Mostrar uma criação, lá em cima, e peça para um adulto da sua família.'
-            : canInteract && canPublish
-              ? 'Publique uma criação do Estúdio e a turma vai poder jogar e comentar.'
-              : 'Os jogos da turma chegam aqui pelo Estúdio. Jogue e comente.'}
+          {canInteract && canPublish
+            ? 'Publique uma criação do Estúdio e a turma vai poder jogar e comentar.'
+            : 'Os jogos da turma chegam aqui pelo Estúdio. Jogue e comente.'}
         </p>
       </div>
-      {canInteract && canPublish && !pedidoAoAdulto ? (
+      {canInteract && canPublish ? (
         <Link
           href="/estudio"
           prefetch={false}

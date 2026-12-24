@@ -58,6 +58,8 @@ const CreateThread = z.object({
 const CreateComment = z.object({
   body: BODY,
   replyToId: z.string().uuid().nullish(),
+  // "Mostrar um jogo" na resposta do Clube: o hub confere que ele está no Mural.
+  playId: z.string().uuid().nullish(),
   attachmentIds: ATTACHMENT_IDS,
 })
 const EditBody = z.object({ body: BODY, version: z.number().int().nonnegative() })
@@ -361,6 +363,7 @@ export function createHubRoutes(deps: {
         // Neutraliza imagem externa no corpo de UGC (pixel-rastreador) já na origem.
         body: stripImageMarkdown(parsed.data.body),
         replyToId: parsed.data.replyToId ?? null,
+        ...(parsed.data.playId ? { playId: parsed.data.playId } : {}),
         attachmentIds: parsed.data.attachmentIds,
       })
       return okRedacted(r, await viewerId())

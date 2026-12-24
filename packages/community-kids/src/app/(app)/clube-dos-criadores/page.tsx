@@ -1,7 +1,10 @@
+import { ClubeDesligado, ClubeFechado } from '@/components/kids/explorador/convivio-fechado'
+import { abrirDoEndereco } from '@/components/kids/explorador/convivio-tipos'
 import { KidsClubeOffByParent } from '@/components/kids/kids-clube-off'
 import { KidsLockedClube } from '@/components/kids/kids-locked-clube'
 import { KidsSpaceViewClient } from '@/components/kids/kids-space-view-client'
 import { bandVisual, jeitoDeProjeto } from '@/lib/band-visual'
+import { vozDaCrianca } from '@/server/convivio'
 import { getKidsPlatformContext } from '@/server/platform-context'
 import { getSession } from '@/server/session'
 import { shell } from '@/server/shell-context'
@@ -36,20 +39,32 @@ async function clubeOffByParent(): Promise<boolean> {
   }
 }
 
-export default async function ClubePage() {
+export default async function ClubePage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>
+}) {
   const [session, platform] = await Promise.all([getSession(), getKidsPlatformContext()])
-  if (session?.activeProfile && (await clubeOffByParent())) return <KidsClubeOffByParent />
+  const faixa = bandVisual(platform.presentationBand)
+  const explorador = faixa === 'explorador'
+  const desligado = explorador ? <ClubeDesligado /> : <KidsClubeOffByParent />
+  if (session?.activeProfile && (await clubeOffByParent())) return desligado
+  // O Clube próprio do Explorador (24/12/2026): a fala segue a escolha da família.
+  const convivio = explorador
+    ? { voz: await vozDaCrianca(session), abrir: abrirDoEndereco(await searchParams) }
+    : null
   return (
     <KidsSpaceViewClient
       slug={CLUBE_SLUG}
       viewerId={session?.id ?? ''}
       mode="forum"
       isStaff={Boolean(session && !session.kids && STAFF_ROLES.has(session.role ?? ''))}
-      lockedView={<KidsLockedClube />}
-      parentOffView={<KidsClubeOffByParent />}
+      lockedView={explorador ? <ClubeFechado /> : <KidsLockedClube />}
+      parentOffView={desligado}
       unavailableTitle="Clube dos Criadores"
-      construtor={jeitoDeProjeto(bandVisual(platform.presentationBand))}
-      faixa={bandVisual(platform.presentationBand)}
+      construtor={jeitoDeProjeto(faixa)}
+      faixa={faixa}
+      convivio={convivio}
     />
   )
 }

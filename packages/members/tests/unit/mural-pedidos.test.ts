@@ -273,7 +273,9 @@ describe('a publicação do Estúdio pelo pedido aprovado', () => {
       service.publicado({ profileId: IRMAO }, aberto.id, { playId: PLAY }),
     ).rejects.toMatchObject({ code: 'PEDIDO_MURAL_NAO_ENCONTRADO' })
     const feito = await service.publicado({ profileId: PERFIL }, aberto.id, { playId: PLAY })
-    expect(feito.pedido.estado).toBe('publicado')
+    // O jogo publicado volta com o id dele (o "Ver no Mural" da criança); antes disso, nunca.
+    expect(aberto.playId).toBeNull()
+    expect(feito.pedido).toMatchObject({ estado: 'publicado', playId: PLAY })
     expect((await service.liberacao({ profileId: PERFIL }, 'gato-na-praia')).liberado).toBe(false)
     await expect(
       service.publicado({ profileId: PERFIL }, aberto.id, { playId: PLAY }),

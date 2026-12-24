@@ -171,6 +171,8 @@ export const CreateThreadBody = t.Object({
 export const CreateCommentBody = t.Object({
   body: MARKDOWN_BODY,
   replyToId: t.Optional(t.Union([UUID, t.Null()])),
+  /** "Mostrar um jogo" na resposta do Clube: o service valida a visibilidade no Mural. */
+  playId: t.Optional(t.Union([UUID, t.Null()])),
   attachmentIds: ATTACHMENT_IDS,
 })
 
