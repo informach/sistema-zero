@@ -81,7 +81,7 @@ No Realizador, o Pinta fica com "Ver desenho" e o Molda com "Ver modelo", que s�
 
 | Página | Faixas | Conferido em | O que muda só no desenho ou na palavra |
 |---|---|---|---|
-| Estúdio em blocos, gavetas e palco | Todas | `studio/src/components/layout/Topbar.tsx:688-800`, `studio/src/official-extensions/cena-viva/CenaArrumacao.tsx:311-451` | Rodar, Parar e Começo do Explorador ficam numa fileira embaixo do jogo |
+| Estúdio em blocos, gavetas e palco | Todas | `studio/src/components/layout/Topbar.tsx:688-800`, `studio/src/official-extensions/cena-viva/CenaArrumacao.tsx:311-451` | No Explorador, nada: gavetas, blocos, mesa e palco entram em foto do Estúdio de hoje. Rodar (verde), Parar (vermelho) e Começo (azul) continuam em cima do jogo |
 | Estúdio, gaveta de baixo | Construtor em diante | `studio/src/components/layout/classicDockTabs.ts` | "Valores do jogo" no Construtor e "Investigar" depois, como hoje |
 | Estúdio, Versões do projeto | Explorador, Construtor e Inventor | `studio/src/components/layout/ExploradorVersoes.tsx:38`, `studio/src/studio/config.ts:94-97` | Só o desenho |
 | Estúdio, Mais opções | Todas | `studio/src/components/layout/topbar/menuLayout.ts` | Os mesmos itens, ao lado, com desenho e palavra |
@@ -98,3 +98,12 @@ No Realizador, o Pinta fica com "Ver desenho" e o Molda com "Ver modelo", que s�
 | Pensa mudou em outra janela | Todas | `pensa/src/board/PensaBoardApp.tsx:591-605` | "Sua edição" e "Guardado na conta" aparecem com a figura do quadro |
 | Sair com mudança por guardar | Todas, no Molda | `molda/src/core/copy.ts:1242` | "Ficar na oficina" vira "Ficar aqui". No Estúdio e no Pinta o Voltar guarda sozinho |
 | Não guardou e guardado neste computador | Todas | `studio/src/components/layout/frame/useStudioFrame.ts:38-50` | O recado fica abaixo da barra e não cobre o trabalho |
+
+## O Estúdio do Explorador está fechado
+
+Em 24/12/2026 a tela do Estúdio do Explorador foi fechada como está na staging, porque os vídeos dos oito cursos de jogos gravam essa tela e as falas citam cor, desenho e lugar.
+
+- Não mudam: as seis gavetas (cor, figura e nome), os blocos, os menus, a mesa, o palco, Rodar, Parar, Começo, Personagens, Cenários, Verificar projeto (azul) e Enviar meu projeto (azul).
+- Dentro da aula, nem a barra do alto muda.
+- No Estúdio livre, só a barra do alto passa a ser a mesma das quatro ferramentas. Blocos e Ponte ficam nela.
+- As fotos saem de `gen/estudio-real.mjs`. A página "7b. Estúdio na aula, para gravar" do canvas do Explorador é a referência.
