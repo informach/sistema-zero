@@ -199,3 +199,15 @@ export const PublicationAuthorReplySchema = z.discriminatedUnion('visible', [
   z.strictObject({ visible: z.literal(false), authorId: z.null(), accountId: z.null() }),
 ])
 export type PublicationAuthorReply = z.infer<typeof PublicationAuthorReplySchema>
+
+/**
+ * MP-28: onde a regra DECIDE. Só no ambiente que o Railway chama exatamente `staging` (a variável
+ * que ele mesmo põe, como o corte das criações); em qualquer outro (produção, MP-62 parada, e o
+ * computador de quem desenvolve) a regra é OBSERVADA: a resposta diz o que aconteceria e o jogo
+ * continua aberto. Members e BFF usam a mesma função, sem variável nova.
+ */
+export function hostedPlayRuleMode(env: {
+  readonly RAILWAY_ENVIRONMENT_NAME?: string | undefined
+}): 'enforced' | 'observed' {
+  return env.RAILWAY_ENVIRONMENT_NAME === 'staging' ? 'enforced' : 'observed'
+}

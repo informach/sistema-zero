@@ -3,6 +3,7 @@ import {
   HOSTED_PLAY_CONTRACT_VERSION,
   HostedPlayDecisionSchema,
   HostedPlayRequestSchema,
+  hostedPlayRuleMode,
   resolveHostedPlayRule,
 } from './hosted-play'
 import type { RightsInterval } from './hosting-policy'
@@ -158,5 +159,14 @@ describe('contrato S2S', () => {
       HostedPlayDecisionSchema.safeParse({ ...denied, allowed: true, displayState: 'dormant' })
         .success,
     ).toBe(false)
+  })
+})
+
+describe('onde a regra decide (MP-28)', () => {
+  test('só a staging exata liga; produção e o computador local observam', () => {
+    expect(hostedPlayRuleMode({ RAILWAY_ENVIRONMENT_NAME: 'staging' })).toBe('enforced')
+    expect(hostedPlayRuleMode({ RAILWAY_ENVIRONMENT_NAME: 'production' })).toBe('observed')
+    expect(hostedPlayRuleMode({ RAILWAY_ENVIRONMENT_NAME: 'Staging' })).toBe('observed')
+    expect(hostedPlayRuleMode({})).toBe('observed')
   })
 })
