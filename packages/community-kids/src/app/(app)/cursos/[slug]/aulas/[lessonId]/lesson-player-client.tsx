@@ -14,6 +14,7 @@ import {
   useLessonLearning,
 } from '@sistemazero/member-shell/components/lesson-sections'
 import { LessonOutlineContent } from '@sistemazero/member-shell/components/lesson-ui/outline'
+import { badgeInfo, isStreakBadge } from '@sistemazero/member-shell/lib/badge-info'
 import {
   creationSourceFromServer,
   lessonDraftCloudForSource,
@@ -705,6 +706,30 @@ function ResumedLessonPlayer({
         ) : celebration && (explorador || construtor) ? (
           <ExploradorAulaConcluida
             ouvir={explorador}
+            depois={
+              explorador
+                ? {
+                    // Só as que têm apresentação; a de dias seguidos some quando os pais a esconderam.
+                    conquistas: (celebration.gamification?.badgesUnlocked ?? [])
+                      .map((badge) => badge.slug)
+                      .filter(
+                        (slug) =>
+                          badgeInfo(slug) !== null && !(streakHidden && isStreakBadge(slug)),
+                      ),
+                    curso:
+                      celebration.progressAfter.percent === 100 &&
+                      celebration.progress.percent < 100 &&
+                      !celebration.publicationPending
+                        ? {
+                            titulo: course.title,
+                            entrega: course.deliverable ?? null,
+                            capa: course.coverImageUrl,
+                            certificado: course.hasCertificate === true,
+                          }
+                        : null,
+                  }
+                : null
+            }
             ganhos={celebration.gamification}
             casos={construtor && ultimaCumprida ? casosQueBatem(ultimaCumprida) : null}
             sequencia={construtor && !streakHidden}

@@ -2,7 +2,7 @@
 
 import { Button } from '@sistemazero/ui/button'
 import { Dialog } from '@sistemazero/ui/dialog'
-import { useEffect, useState } from 'react'
+import { type ReactNode, useEffect, useState } from 'react'
 import { pageSessionId } from '../lib/session-fetch'
 
 export interface DocumentSessionBoundaryCopy {
@@ -23,10 +23,13 @@ export function DocumentSessionBoundary({
   copy,
   checkUrl,
   storageKey = 'sz:kids:session-change',
+  janela,
 }: {
   copy: DocumentSessionBoundaryCopy
   checkUrl: string
   storageKey?: string
+  /** A janela da faixa no lugar da de sempre; ela mesma leva de volta à entrada. */
+  janela?: ReactNode
 }) {
   const [changed, setChanged] = useState(false)
   useEffect(() => {
@@ -72,6 +75,7 @@ export function DocumentSessionBoundary({
       window.clearInterval(timer)
     }
   }, [checkUrl, storageKey])
+  if (janela) return changed ? janela : null
   // Fechar (o X, o Esc ou o fundo) também revalida: continuar nesta página salvaria em nome
   // de quem não está mais aqui. Não há "fechar e seguir" — só o caminho de volta.
   const reopen = () => window.location.assign(copy.href)

@@ -18,6 +18,7 @@ export function ChameUmAdulto({
   grande = true,
   branco = false,
   bloco,
+  gatilho,
   className,
 }: {
   grande?: boolean
@@ -28,6 +29,8 @@ export function ChameUmAdulto({
    * com o cadeado no desenho) abre a janela, e "Chamar um adulto" fica no lugar da frase.
    */
   bloco?: { titulo: string; desenho: ReactNode }
+  /** Um botão próprio no lugar do padrão (a tecla do número secreto). */
+  gatilho?: (abrir: () => void) => ReactNode
   /** O tamanho da faixa (`fx-botao--ex`), ao lado de outro botão. */
   className?: string
 }) {
@@ -35,7 +38,9 @@ export function ChameUmAdulto({
   const titulo = useId()
   return (
     <>
-      {bloco ? (
+      {gatilho ? (
+        gatilho(() => janela.current?.showModal())
+      ) : bloco ? (
         <button
           type="button"
           onClick={() => janela.current?.showModal()}

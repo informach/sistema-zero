@@ -6,7 +6,9 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { type ReactNode, useEffect, useState } from 'react'
 import { cn } from '@/lib/cn'
-import { useFaixaDosEstados } from '../faixa/estados-da-faixa-kids'
+import { type PaginaDoEsqueleto, paginaDoEndereco } from '@/lib/pagina-do-esqueleto'
+import { ExploradorEsqueleto } from '../explorador/esqueleto'
+import { useFaixaDasEsperas, useFaixaDosEstados } from '../faixa/estados-da-faixa-kids'
 import { KidsBand } from '../kids-band'
 import { KidsMascot } from '../mascot'
 import { ToolArt } from '../tool-art'
@@ -20,19 +22,10 @@ import { ZappyFala } from './faisca-parts'
  * (nada pula quando ela chega). Depois de 8 s, o Zappy pensando diz "Está demorando um pouco." com
  * "Tentar de novo" e "Chamar um adulto", como a espera dos editores.
  *
- * ⚠️ Só a Faísca troca. A faixa vem de `useFaixaDosEstados()`: no servidor e na primeira pintura
- * não há faixa, e aparece o esqueleto de sempre (`padrao`).
+ * ⚠️ Aqui só a Faísca; o do Explorador é o `explorador/esqueleto.tsx`. A faixa vem de
+ * `useFaixaDosEstados()`: no servidor e na primeira pintura não há faixa, e aparece o esqueleto de
+ * sempre (`padrao`).
  */
-
-export type PaginaDoEsqueleto =
-  | 'inicio'
-  | 'criar'
-  | 'aprender'
-  | 'curso'
-  | 'aula'
-  | 'meu-espaco'
-  | 'mural'
-  | 'outra'
 
 const TITULO: Readonly<Record<PaginaDoEsqueleto, string | null>> = {
   inicio: 'Início',
@@ -46,18 +39,6 @@ const TITULO: Readonly<Record<PaginaDoEsqueleto, string | null>> = {
 }
 
 const ESCOLHAS: readonly CreativeToolId[] = ['pinta', 'molda', 'estudio-completo', 'pensa']
-
-/** A página de agora pelo endereço (o `loading.tsx` de fora serve a várias rotas). */
-export function paginaDoEndereco(caminho: string): PaginaDoEsqueleto {
-  if (caminho === '/' || caminho === '') return 'inicio'
-  if (caminho === '/criar' || caminho.startsWith('/criar/')) return 'criar'
-  if (caminho === '/trilhas' || caminho.startsWith('/trilhas/')) return 'aprender'
-  if (/^\/cursos\/[^/]+\/aulas\//.test(caminho)) return 'aula'
-  if (/^\/cursos\/[^/]+\/?$/.test(caminho)) return 'curso'
-  if (caminho === '/perfil' || caminho.startsWith('/perfil/')) return 'meu-espaco'
-  if (caminho.startsWith('/mural-dos-criadores')) return 'mural'
-  return 'outra'
-}
 
 function Osso({ className }: { className?: string }) {
   return (
@@ -233,7 +214,7 @@ export function FaiscaEsqueleto({ pagina }: { pagina: PaginaDoEsqueleto }) {
 }
 
 /**
- * O esqueleto da rota: na Faísca, o desenho da página; nas outras faixas (e na primeira pintura,
+ * O esqueleto da rota: na Faísca e no Explorador (24/12/2026), o desenho da página; nas outras faixas (e na primeira pintura,
  * sem faixa), o `padrao` de sempre. Sem `pagina`, descobre pelo endereço.
  */
 export function EsqueletoDaFaixa({
@@ -244,7 +225,9 @@ export function EsqueletoDaFaixa({
   padrao: ReactNode
 }) {
   const visual = useFaixaDosEstados()
+  const faixa = useFaixaDasEsperas()
   const caminho = usePathname()
+  if (faixa === 'explorador') return <ExploradorEsqueleto pagina={pagina} />
   if (visual !== 'faisca') return padrao
   return <FaiscaEsqueleto pagina={pagina ?? paginaDoEndereco(caminho)} />
 }

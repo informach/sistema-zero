@@ -5159,3 +5159,27 @@ mudam. `perfil/{conquistas,dias,do-meu-jeito}` e `criar/acervo` só existem no E
   `explorador`.
 - Prova: `node tests/explorador-espaco-browser.mjs [--fotos] [--so=quarto,liga]`. As peças 3D viram
   cubos ali; o desenho real se confere na staging.
+
+## Entrada, festas, tempo de uso e estados (24/12/2026)
+
+**A entrada vale para todas as faixas** (ainda não se sabe quem é): `components/kids/entrada/`
+(`PortaDoKids`, `CasasDoCodigo`, `TecladoDoNumero`, `AjudaParaEntrar`). `MolduraDaEntrada` põe a porta
+em `/login/aluno` e `/ajuda/entrar`; o resto do `(auth)` segue no `AuthSplitShell`. O campo do código e
+o do número são inputs de verdade, transparentes, por cima das casas. Número recusado e excesso de
+tentativas param a tela (`pinRefused`); erro de conexão nunca marca o campo.
+
+**Só no Explorador:**
+- `explorador/momentos.tsx`: as festas. `CelebrationWatcher` (prop `explorador`) escolhe entre elas e as
+  das outras faixas; a festa da faixa nova olha a faixa que CHEGOU. No aniversário, os parabéns vêm
+  antes. Fechar nunca perde o prêmio, que já está na conta.
+- Fim da aula: o "Continuar" passa pelas conquistas novas e, quando o curso chega a 100% agora e sem
+  publicação pendente, pela festa do curso (`DepoisDaAula` em `explorador-aula.tsx`); só então navega.
+- `explorador/tempo.tsx`: o aviso no canto e "O tempo de hoje acabou." com a etapa de amanhã. O
+  "Tchau" só vai para `/perfis`: não encerra a sessão, porque a aula ainda pode estar guardando.
+- `explorador/estados.tsx` e `esqueleto.tsx`: a página chegando, "Está demorando", a que não abriu (com o
+  nome da parte, `nomeDaParte`), a que não existe, a versão nova (`ehPaginaAntiga`), sem internet e a
+  troca de criança (`DocumentSessionBoundary janela`). Parte nova do menu pede uma linha em `PARTES`.
+- `(app)/not-found.tsx` mantém o menu ao lado em TODAS as faixas; o `not-found.tsx` da raiz fica para os
+  endereços fora dele.
+- O Ouvir daqui só lê frase da plataforma, nunca nome de criança.
+- Prova: `node tests/explorador-momentos-browser.mjs [--fotos]`.

@@ -33,6 +33,7 @@ import { KidsMascot } from '../mascot'
 import { RecadoDoTexto, TEXTO_DA_CRIANCA_MAX, useTextoDaCrianca } from '../texto-da-crianca'
 import type { ParteDaAula } from './explorador-parts'
 import { EscolhasComFigura } from './janela'
+import { ConquistaDoExplorador, CursoFeitoDoExplorador } from './momentos'
 
 /**
  * A barra de cima da aula do Explorador (proposta visual de 11/12/2026, pranchas P5 a P7): o X que
@@ -400,6 +401,46 @@ export function ExploradorConte({
   )
 }
 
+export interface DepoisDaAula {
+  /** Os slugs das conquistas que a aula destravou. */
+  conquistas: readonly string[]
+  /** A última aula do curso. */
+  curso: {
+    titulo: string
+    entrega: string | null
+    capa: string | null
+    certificado: boolean
+  } | null
+}
+
+/** Uma de cada vez: as conquistas, a festa do curso e, no fim, o destino do "Continuar". */
+function FestasDepoisDaAula({
+  depois: { conquistas, curso },
+  destino,
+  onFechar,
+}: {
+  depois: DepoisDaAula
+  destino: string
+  onFechar: () => void
+}) {
+  const router = useRouter()
+  const [vez, setVez] = useState(0)
+  const conquista = conquistas[vez]
+  if (conquista)
+    return (
+      <ConquistaDoExplorador
+        key={conquista}
+        slug={conquista}
+        onClose={() => {
+          if (vez + 1 < conquistas.length || curso) return setVez(vez + 1)
+          router.push(destino)
+          onFechar()
+        }}
+      />
+    )
+  return curso ? <CursoFeitoDoExplorador {...curso} onClose={onFechar} /> : null
+}
+
 /**
  * O fim da aula do Explorador (proposta visual de 11/12/2026, prancha P7): o Zappy comemorando, os
  * três ladrilhos (XP, moedas e previsões certas) e o "Conte o que você mudou" (`conte`), antes do
@@ -420,9 +461,12 @@ export function ExploradorAulaConcluida({
   sequencia = false,
   investigacao = null,
   ouvir = false,
+  depois = null,
 }: {
   /** O Ouvir ao lado do título (Explorador). */
   ouvir?: boolean
+  /** O que vem depois do "Continuar": as conquistas novas e, na última aula, a festa do curso. */
+  depois?: DepoisDaAula | null
   ganhos: GamificationDelta | null
   previsoes: { certas: number; total: number } | null
   /** Os casos que bateram na última verificação (Construtor). */
@@ -442,6 +486,8 @@ export function ExploradorAulaConcluida({
   onFechar: () => void
 }) {
   const titulo = useRef<HTMLHeadingElement>(null)
+  const [seguindo, setSeguindo] = useState(false)
+  const temDepois = depois !== null && (depois.conquistas.length > 0 || depois.curso !== null)
   useEffect(() => {
     titulo.current?.focus()
   }, [])
@@ -539,11 +585,22 @@ export function ExploradorAulaConcluida({
           prefetch={false}
           className={cn('fx-botao fx-botao--g fx-botao--ex')}
           style={corDa('aprender')}
-          onClick={onFechar}
+          onClick={(event) => {
+            if (!temDepois) return onFechar()
+            event.preventDefault()
+            setSeguindo(true)
+          }}
         >
           Continuar
         </Link>
       </footer>
+      {seguindo && depois ? (
+        <FestasDepoisDaAula
+          depois={depois}
+          destino={proximaHref ?? cursoHref}
+          onFechar={onFechar}
+        />
+      ) : null}
     </div>
   )
 }

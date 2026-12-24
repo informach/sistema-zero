@@ -1,6 +1,8 @@
 'use client'
 
 import { DocumentSessionBoundary } from '@sistemazero/member-shell/components/document-session-boundary'
+import { PerfilMudouDoExplorador } from './explorador/estados'
+import { useFaixaDosEstados } from './faixa/estados-da-faixa-kids'
 
 /**
  * O que a criança lê quando a sessão desta página não é mais a do navegador: o botão volta à
@@ -16,5 +18,13 @@ const COPY = {
 } as const
 
 export function SessionBoundary({ kind }: { kind: 'student' }) {
-  return <DocumentSessionBoundary copy={COPY[kind]} checkUrl="/api/study/session" />
+  // Fora do envoltório da página: a faixa vem da raiz (o menu a marca).
+  const explorador = useFaixaDosEstados() === 'explorador'
+  return (
+    <DocumentSessionBoundary
+      copy={COPY[kind]}
+      checkUrl="/api/study/session"
+      janela={explorador ? <PerfilMudouDoExplorador /> : undefined}
+    />
+  )
 }

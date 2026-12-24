@@ -7,7 +7,7 @@ import { KidsMascot } from '@/components/kids/mascot'
 const FALA = 'Esta página não existe. Toque em Ir para o Início.'
 
 /**
- * Página 404 da área do aluno, no molde das telas de recado (`KidsRecado`, 11/09/2026).
+ * Página 404 fora do menu (um endereço digitado errado); a de dentro é o `(app)/not-found.tsx`. No molde das telas de recado (`KidsRecado`, 11/09/2026).
  * É a boundary da RAIZ, então aparece sem o menu: a tela inteira é a faixa creme. Fora do layout
  * da área da criança ela não sabe a faixa: a frase curta, o Ouvir e um botão só valem para todas
  * (estados da Faísca, 16/12/2026).
