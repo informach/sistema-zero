@@ -257,6 +257,58 @@ export function OnlineRoomSection({
           <span className="text-sz-fg-soft">{t('online.codeHint')}</span>
         </p>
       ) : null}
+      <p role="status" className="m-0 font-bold text-sz-fg" data-online-status="">
+        {state.problem ? problemText(state.problem.code, child) : status}
+      </p>
+      {state.problem?.detail ? (
+        <details className="text-xs">
+          <summary className="cursor-pointer">{t('lab.details')}</summary>
+          <pre className="m-0 whitespace-pre-wrap break-words">{state.problem.detail}</pre>
+        </details>
+      ) : null}
+      {inRoom ? (
+        <div className="flex flex-wrap gap-2">
+          {state.phase === 'lobby' ? (
+            <Button size="sm" variant="ghost" onClick={() => session?.ready()}>
+              {t('online.ready')}
+            </Button>
+          ) : null}
+          {state.isHost && state.phase === 'lobby' ? (
+            <Button size="sm" onClick={() => session?.start()}>
+              {t('online.start')}
+            </Button>
+          ) : null}
+          {state.isHost && state.phase === 'playing' ? (
+            info?.status === 'paused' ? (
+              <Button size="sm" variant="ghost" onClick={() => session?.resume()}>
+                {t('resume')}
+              </Button>
+            ) : (
+              <Button size="sm" variant="ghost" onClick={() => session?.pause()}>
+                {t('pause')}
+              </Button>
+            )
+          ) : null}
+          {state.isHost && state.phase === 'playing' ? (
+            <Button size="sm" variant="ghost" onClick={() => session?.restart()}>
+              {t('restart')}
+            </Button>
+          ) : null}
+          {state.isHost ? (
+            <Button size="sm" variant="ghost" onClick={() => void session?.end()}>
+              {t('online.end')}
+            </Button>
+          ) : null}
+          {child && state.isHost ? null : (
+            <Button size="sm" variant="ghost" onClick={() => void session?.leave()}>
+              {t('online.leave')}
+            </Button>
+          )}
+        </div>
+      ) : null}
+      <div ref={screen} data-online-screen-host="" />
+      {/* Listas atualizadas durante a partida ficam depois dos controles e do jogo.
+          Assim, a saída de alguém não move o botão sob o dedo de quem está tocando. */}
       {hosting && inRoom ? (
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
           <div
@@ -404,56 +456,6 @@ export function OnlineRoomSection({
           })}
         </div>
       ) : null}
-      <p role="status" className="m-0 font-bold text-sz-fg" data-online-status="">
-        {state.problem ? problemText(state.problem.code, child) : status}
-      </p>
-      {state.problem?.detail ? (
-        <details className="text-xs">
-          <summary className="cursor-pointer">{t('lab.details')}</summary>
-          <pre className="m-0 whitespace-pre-wrap break-words">{state.problem.detail}</pre>
-        </details>
-      ) : null}
-      {inRoom ? (
-        <div className="flex flex-wrap gap-2">
-          {state.phase === 'lobby' ? (
-            <Button size="sm" variant="ghost" onClick={() => session?.ready()}>
-              {t('online.ready')}
-            </Button>
-          ) : null}
-          {state.isHost && state.phase === 'lobby' ? (
-            <Button size="sm" onClick={() => session?.start()}>
-              {t('online.start')}
-            </Button>
-          ) : null}
-          {state.isHost && state.phase === 'playing' ? (
-            info?.status === 'paused' ? (
-              <Button size="sm" variant="ghost" onClick={() => session?.resume()}>
-                {t('resume')}
-              </Button>
-            ) : (
-              <Button size="sm" variant="ghost" onClick={() => session?.pause()}>
-                {t('pause')}
-              </Button>
-            )
-          ) : null}
-          {state.isHost && state.phase === 'playing' ? (
-            <Button size="sm" variant="ghost" onClick={() => session?.restart()}>
-              {t('restart')}
-            </Button>
-          ) : null}
-          {state.isHost ? (
-            <Button size="sm" variant="ghost" onClick={() => void session?.end()}>
-              {t('online.end')}
-            </Button>
-          ) : null}
-          {child && state.isHost ? null : (
-            <Button size="sm" variant="ghost" onClick={() => void session?.leave()}>
-              {t('online.leave')}
-            </Button>
-          )}
-        </div>
-      ) : null}
-      <div ref={screen} data-online-screen-host="" />
     </section>
   )
 }

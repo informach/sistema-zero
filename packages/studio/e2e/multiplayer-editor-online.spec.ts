@@ -204,6 +204,19 @@ test('duas pessoas da equipe jogam a mesma sala online do Jogo 2D pelo editor', 
   await walkRight(a, screenA)
   await walkRight(b, screenB)
 
+  // A lista de participantes é atualizada em paralelo. A saída não pode deslocar o
+  // botão entre pressionar e soltar, mesmo se o painel precisar de rolagem.
+  const seats = online(a.page).locator('[data-online-seat]')
+  const end = online(a.page).getByRole('button', { name: 'Encerrar a sala' })
+  const endPosition = () =>
+    end.evaluate((button) => {
+      const panel = button.closest('[data-multiplayer-online]')
+      if (!panel) throw new Error('Painel da sala ausente')
+      return button.getBoundingClientRect().top - panel.getBoundingClientRect().top
+    })
+  await expect(seats).toHaveCount(2, { timeout: 15_000 })
+  const beforeLeave = await endPosition()
+
   // `b` sai pela tela: a partida de `a` vê o lugar de `b` vago.
   await online(b.page).getByRole('button', { name: 'Sair da sala' }).click()
   await expectPhase(b, 'closed')
@@ -212,7 +225,9 @@ test('duas pessoas da equipe jogam a mesma sala online do Jogo 2D pelo editor', 
   // Quem só joga não encerra a sala; quem abriu encerra para todos e o lugar de anfitriã fica
   // livre na hora (sem esperar os 2 min da sala vazia).
   await expect(online(b.page).getByRole('button', { name: 'Encerrar a sala' })).toHaveCount(0)
-  await online(a.page).getByRole('button', { name: 'Encerrar a sala' }).click()
+  await expect(seats).toHaveCount(1, { timeout: 15_000 })
+  expect(await endPosition()).toBeCloseTo(beforeLeave, 0)
+  await end.click()
   await expectPhase(a, 'closed')
   await expect(status(a.page)).toHaveText('Você encerrou a sala. Já pode abrir outra.')
   await expect(online(a.page).locator('iframe[data-online-screen]')).toHaveCount(0)
