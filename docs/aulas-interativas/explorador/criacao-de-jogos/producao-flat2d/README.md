@@ -1,18 +1,18 @@
 # Criação de Jogos · Explorador · produção em flat 2D
 
-O robô explorador e a aula 1 de Cadê o pássaro? estão gravados e montados; o resto da trilha espera a gravação. Aqui está tudo o que ela pede: 48 clipes em 746 planos, com o tempo estimado pela fala. Comece pelo [guia de produção e revisão](../../../../../scripts/cursos/estudio/REVISAO-DAS-AULAS.md) e pelo [contrato de storyboard](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md).
+O robô explorador e a aula 1 de Cadê o pássaro? estão gravados e montados; o resto da trilha espera a gravação. Aqui está tudo o que ela pede: 48 clipes em 749 planos, com o tempo estimado pela fala. Comece pelo [guia de produção e revisão](../../../../../scripts/cursos/estudio/REVISAO-DAS-AULAS.md) e pelo [contrato de storyboard](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md).
 
 | Ordem | Curso | A ideia | Vídeos | Tempo estimado | Storyboard |
 | --- | --- | --- | --- | --- | --- |
 | 1 | O robô explorador | Um programa é uma lista de ordens. O robô faz uma por vez, de cima para baixo. | 5 | 6 min 39 s | [storyboard](o-robo-explorador.storyboard.md) |
-| 2 | Cadê o pássaro? | Cada personagem tem o seu programa. O toque em um não mexe no outro. | 6 | 7 min 02 s | [storyboard](cade-o-passaro.storyboard.md) |
+| 2 | Cadê o pássaro? | Cada personagem tem o seu programa. O toque em um não mexe no outro. | 6 | 7 min 15 s | [storyboard](cade-o-passaro.storyboard.md) |
 | 3 | O peixe vai e volta | O que está dentro do Repetir acontece de novo. O que está fora acontece uma vez. | 6 | 6 min 14 s | [storyboard](o-peixe-vai-e-volta.storyboard.md) |
 | 4 | Guarda-estrelas | O placar guarda um número. Cada regra do jogo muda esse número. | 6 | 6 min 28 s | [storyboard](guarda-estrelas.storyboard.md) |
 | 5 | Decola, foguete! | O programa pode fazer uma pergunta. Se a resposta é sim, ele faz o que está dentro. | 7 | 7 min 42 s | [storyboard](decola-foguete.storyboard.md) |
 | 6 | O resgate do sapo | Um personagem pode avisar o outro. Uma história grande é feita de pedaços pequenos. | 6 | 7 min 05 s | [storyboard](o-resgate-do-sapo.storyboard.md) |
 | 7 | O foguete na mesa 3D | Na mesa 3D existe a altura. Para pousar, o foguete desce o mesmo tanto que subiu. | 6 | 6 min 21 s | [storyboard](o-foguete-na-mesa-3d.storyboard.md) |
 | 8 | Meu jogo de explorador | Um jogo tem personagem, uma regra e um final. Para melhorar, mude uma coisa e teste. | 6 | 6 min 24 s | [storyboard](meu-jogo-de-explorador.storyboard.md) |
-| | **Total** | | **48** | **53 min 55 s** | |
+| | **Total** | | **48** | **54 min 08 s** | |
 
 No estúdio de vídeo os oito formam um curso só, `criacao-de-jogos-explorador`, com o número de produção na ordem da tabela. Entregue um MP4 por aula, com 3 s entre as partes.
 

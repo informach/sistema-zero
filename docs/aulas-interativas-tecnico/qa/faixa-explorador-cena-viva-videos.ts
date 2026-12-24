@@ -906,10 +906,22 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
         ),
         calma(1.2, ve('palma,', 'menu-de-sons', 'A palma ganha um contorno, e o som dela toca.')),
         calma(1.2, ve('sino,', 'menu-de-sons', 'O sino ganha um contorno, e o som dele toca.')),
+        calma(
+          1.2,
+          ve('bichinho.', 'menu-de-sons', 'O bichinho ganha um contorno, e o som dele toca.'),
+        ),
+        calma(
+          1,
+          ve(
+            'Eu vou deixar a palma.',
+            'menu-de-sons',
+            'A palma ganha um contorno, e a mão aponta para ela. O menu continua aberto.',
+          ),
+        ),
         ve(
-          'bichinho.',
+          'No seu jogo, você pode escolher o som que quiser!',
           'menu-de-sons',
-          'O bichinho ganha um contorno, e o som dele toca. A mão toca nele, e o bloco mostra o bichinho.',
+          'As três figuras do menu, palma, sino e bichinho, ganham um contorno juntas. Depois, a mão toca na palma, o menu fecha, e o bloco continua com a palma.',
         ),
         CURIOSA,
         pensa(
@@ -931,6 +943,11 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
             'Ele aparece na mesa.',
           ),
           pega('Na gaveta rosa, toque no Som.', 'som', 'Som'),
+          ve(
+            'Pode ser a palma ou outro som.',
+            'campo-som',
+            'O bloco mostra a palma. A figura do Som ganha um contorno.',
+          ),
           rodar('Aperte Rodar.', 'O jogo começa, e nada acontece ainda.'),
           ve(
             'Depois, toque no cachorro.',

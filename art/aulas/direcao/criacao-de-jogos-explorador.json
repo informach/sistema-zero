@@ -2640,7 +2640,7 @@
       "clipe": "criacao-de-jogos-explorador-a02-p02",
       "aula": 2,
       "titulo": "O cachorro responde",
-      "duracaoEstimadaS": 71,
+      "duracaoEstimadaS": 84,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -2651,6 +2651,7 @@
         "menu-de-sons",
         "cachorro",
         "mesa",
+        "campo-som",
         "botao-rodar",
         "botao-verificar",
         "mao-crianca"
@@ -2690,7 +2691,8 @@
           "ancora": "palma,",
           "plano": "detalhe",
           "alvo": "menu-de-sons",
-          "transicao": "continuidade"
+          "transicao": "continuidade",
+          "ocorrencia": 1
         },
         {
           "ancora": "sino,",
@@ -2700,6 +2702,18 @@
         },
         {
           "ancora": "bichinho.",
+          "plano": "detalhe",
+          "alvo": "menu-de-sons",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Eu vou deixar a palma.",
+          "plano": "detalhe",
+          "alvo": "menu-de-sons",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "No seu jogo, você pode escolher o som que quiser!",
           "plano": "detalhe",
           "alvo": "menu-de-sons",
           "transicao": "continuidade"
@@ -2749,6 +2763,12 @@
           "ancora": "toque no Som.",
           "plano": "detalhe",
           "alvo": "gaveta-som",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Pode ser a palma ou outro som.",
+          "plano": "detalhe",
+          "alvo": "campo-som",
           "transicao": "continuidade"
         },
         {
@@ -2883,13 +2903,15 @@
             "boca": "rest",
             "revelar": false,
             "somDeResposta": false
-          }
+          },
+          "ocorrencia": 1
         },
         {
           "ancora": "palma,",
           "alvo": "menu-de-sons",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A palma ganha um contorno, e o som dela toca. Tempo de ver: 1,2 s sem fala."
+          "detalhe": "A palma ganha um contorno, e o som dela toca. Tempo de ver: 1,2 s sem fala.",
+          "ocorrencia": 1
         },
         {
           "ancora": "sino,",
@@ -2915,7 +2937,7 @@
           "ancora": "bichinho.",
           "alvo": "helena",
           "pose": "escuta",
-          "pausaS": 2,
+          "pausaS": 1.2,
           "junto": true,
           "espera": {
             "apos": "fim-da-ancora",
@@ -2929,7 +2951,47 @@
           "ancora": "bichinho.",
           "alvo": "menu-de-sons",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O bichinho ganha um contorno, e o som dele toca. A mão toca nele, e o bloco mostra o bichinho. Tempo de ver: 2 s sem fala."
+          "detalhe": "O bichinho ganha um contorno, e o som dele toca. Tempo de ver: 1,2 s sem fala."
+        },
+        {
+          "ancora": "Eu vou deixar a palma.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 1,
+          "junto": true,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "Eu vou deixar a palma.",
+          "alvo": "menu-de-sons",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A palma ganha um contorno, e a mão aponta para ela. O menu continua aberto. Tempo de ver: 1 s sem fala."
+        },
+        {
+          "ancora": "No seu jogo, você pode escolher o som que quiser!",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 2,
+          "junto": true,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "No seu jogo, você pode escolher o som que quiser!",
+          "alvo": "menu-de-sons",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "As três figuras do menu, palma, sino e bichinho, ganham um contorno juntas. Depois, a mão toca na palma, o menu fecha, e o bloco continua com a palma. Tempo de ver: 2 s sem fala."
         },
         {
           "ancora": "Eu apertei Rodar. O cachorro já faz o som?",
@@ -3084,6 +3146,26 @@
           "alvo": "gaveta-som",
           "mecanismo": "contorno-progressivo",
           "detalhe": "A mão toca no bloco Som. Ele encaixa embaixo do programa. Tempo de ver: 2 s sem fala."
+        },
+        {
+          "ancora": "Pode ser a palma ou outro som.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 2,
+          "junto": true,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "Pode ser a palma ou outro som.",
+          "alvo": "campo-som",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "O bloco mostra a palma. A figura do Som ganha um contorno. Tempo de ver: 2 s sem fala."
         },
         {
           "ancora": "Aperte Rodar.",

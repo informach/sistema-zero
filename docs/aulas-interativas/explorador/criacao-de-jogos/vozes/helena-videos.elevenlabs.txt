@@ -98,11 +98,11 @@
 
 [pleased, lively voice] Vamos montar o nosso, começando pelo cachorro.
 
-[confident, clear, unhurried voice] Primeiro, eu escolho quem vai responder. Este é o Ao tocar: ele espera um toque no personagem. E este é o Som. Eu posso escolher o som: palma, sino, bichinho.
+[confident, clear, unhurried voice] Primeiro, eu escolho quem vai responder. Este é o Ao tocar: ele espera um toque no personagem. E este é o Som. Eu posso escolher o som: palma, sino, bichinho. Eu vou deixar a palma. No seu jogo, você pode escolher o som que quiser!
 
 [curious] Eu apertei Rodar. O cachorro já faz o som? Ainda não! Ele espera o meu toque.
 
-[upbeat, encouraging voice] Agora é a sua vez! Escolha o cachorro. Na gaveta amarela, toque no Ao tocar. Na gaveta rosa, toque no Som. Aperte Rodar. Depois, toque no cachorro. Funcionou? Toque em Verificar projeto.
+[upbeat, encouraging voice] Agora é a sua vez! Escolha o cachorro. Na gaveta amarela, toque no Ao tocar. Na gaveta rosa, toque no Som. Pode ser a palma ou outro som. Aperte Rodar. Depois, toque no cachorro. Funcionou? Toque em Verificar projeto.
 
 [long pause]
 
