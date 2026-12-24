@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import { COMMITTED_KERNEL_HASH } from '@sistemazero/multiplayer-sim/committed-kernel'
 import { familyProject } from '../../../../tests/multiplayer/fixtures'
+import { generateHTML } from '../../../generators/html'
 import {
   pythonDocument,
   pythonParser,
@@ -130,9 +131,13 @@ describe('regras do projeto salvo, compiladas no servidor (sala online, Etapa 6.
   })
 
   test('o documento da foto do servidor é o da prévia, com o script confiável antes do código da criança', async () => {
-    const project = await prepareEditableStudioProject(familyProject('cooperative', 'world-3d'))
+    const source = familyProject('cooperative', 'world-3d')
+    source.files['index.html'] = generateHTML({ title: 'Meu mundo', body: [] })
+    expect(source.files['index.html']).toContain('<script src="script.js"></script>')
+    const project = await prepareEditableStudioProject(source)
     const nonce = '0123456789abcdef0123456789abcdef'
     const built = await buildWorld3dCaptureDocument(project, nonce)
+    expect(built.document).not.toContain('<script src="script.js"></script>')
     expect(built.projectHash).toBe(world3dCaptureProjectHash(project))
     const trusted = built.document.indexOf(JSON.stringify(nonce))
     // O script.js da criança vai no fim, como na prévia (um script com endereço `data:`).

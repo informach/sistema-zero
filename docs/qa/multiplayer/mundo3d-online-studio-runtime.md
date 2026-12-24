@@ -121,6 +121,19 @@ preparar este jogo agora. Tente novamente daqui a pouco." e nada é publicado. A
 `online.problem.world-pending`), `world` (o executor não montou a cena) ou `page`, e nunca viram
 mapa.
 
+## Página gerada pelo Estúdio
+
+O projeto em branco e o gerador de blocos colocam `<script src="script.js"></script>` no fim
+do corpo de `index.html`. A prévia remove essa referência e insere o programa uma única vez,
+depois do motor. O laboratório, a montagem da partida e a captura do servidor usam a mesma
+verificação. A referência padrão nessa posição é permitida. Scripts adicionais, atributos
+de evento, scripts no cabeçalho ou em páginas extras continuam impedindo a partida.
+
+Para testar a foto, use o projeto completo de
+`packages/studio/e2e/fixtures/multiplayer-editor-lab-world-3d/project.ts`. O terreno isolado
+de `familyProject` não inicia o motor e resulta em `WORLD_PENDING`. Confirme a abertura das
+quatro telas do laboratório e a partida entre dois navegadores com o mesmo projeto.
+
 ## Provas
 
 - studio-runtime: `tests/world3d-map.test.ts` (rota: sem token, com o token do Members, sem
