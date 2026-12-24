@@ -40,7 +40,7 @@ interface PythonKey {
   readonly raylib: string
 }
 
-const KEYS: Readonly<Record<string, Press['key']>> = {
+const KEYS = {
   one: {
     flat: '1',
     codeName: 'KeyQ',
@@ -76,7 +76,7 @@ const KEYS: Readonly<Record<string, Press['key']>> = {
     codeName: 'KeyE',
     python: { turtle: 'l', pgzero: 'keys.L', pygame: 'pygame.K_l', raylib: 'KEY_L' },
   },
-}
+} as const satisfies Readonly<Record<string, Press['key']>>
 
 const AMOUNT_KEYS = [KEYS.one, KEYS.two, KEYS.three] as const
 

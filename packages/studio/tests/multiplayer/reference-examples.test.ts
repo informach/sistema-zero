@@ -130,7 +130,7 @@ describe('o catálogo', () => {
     expect(engines).toHaveLength(10)
     for (const engine of engines) {
       const path = multiplayerExamples.filter((e) => e.engineId === engine)
-      expect(path.map((e) => e.order)).toEqual(path.map((_, index) => index + 1))
+      expect(path.map((e) => Number(e.order))).toEqual(path.map((_, index) => index + 1))
       expect(path.slice(0, 3).map((e) => e.mode)).toEqual([
         'cooperative',
         'turn-based',

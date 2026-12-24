@@ -962,7 +962,7 @@ export async function runReferenceExample(
       )
     } else {
       const opened = openJavaScriptExample(example)
-      files = opened.files
+      files = { ...opened.files }
       const types = blockTypes(buildWorkspaceStateFromIR(opened.ir))
       const multiplayer = [...new Set(types.filter((type) => type.startsWith('multiplayer_')))]
       const missing = example.requiredBlocks.filter((id) => !multiplayer.includes(id))
