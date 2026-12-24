@@ -53,6 +53,17 @@ O seletor não altera direitos por conta, conquistas, privilégios de admin ou c
 
 ## Catálogos empacotados
 
+- **Raylib 2D e 3D, pygame-ce, Pygame Zero e Turtle online em staging (24/12/2026)**. A política
+  `8320724a3bed1a7421bdad769b134b0f84725073e68eecf2dfc9c89480240a88`
+  inclui os 47 blocos de Multiplayer da versão `2026-12-24-multiplayer-raylib-1`. O Worker usa
+  o seletor `b41386a9ab03b93c07682e3b11288e5f9ff45277c822230e4d07d04e441b750f`.
+  Mantenha os dez hosts para abrir também os projetos salvos com as versões anteriores.
+  A política anterior é `b3887a78f6af5deaa3a2ce552670b9eab9f5f76d3de2b01b782c733e19d3104f`.
+  Consulte o [roteiro de ativação e reversão](../plans/evidencias/2026-12-22-python-multiplayer/README.md),
+  a [imagem](https://github.com/informach/sistema-zero/actions/runs/51509846580),
+  os [cenários](https://github.com/informach/sistema-zero/actions/runs/51513439188) e o
+  [plano de staging](https://github.com/informach/sistema-zero/actions/runs/51542058451).
+
 - **pygame-ce, Pygame Zero e Turtle online em staging (23/12/2026)**. A política
   `b3887a78f6af5deaa3a2ce552670b9eab9f5f76d3de2b01b782c733e19d3104f`
   inclui os 47 blocos de Multiplayer da versão `2026-12-23-multiplayer-pygame-1`. O Worker usa

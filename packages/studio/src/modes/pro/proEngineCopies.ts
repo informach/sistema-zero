@@ -6,6 +6,7 @@ import {
   type StudioProEngineInventory as ProEngineInventory,
   type StudioProEngineVariant as ProEngineVariant,
   studioProEngineCopyPath as proEngineCopyPath,
+  STUDIO_PRO_3D_PLATFORM_FILES,
   studioProEngineCopyEquivalent,
 } from '@sistemazero/core/studio/pro-engine-copies'
 import { type StudioProPlatformFiles, studioProDigest } from '@sistemazero/core/studio/pro-revision'
@@ -56,7 +57,7 @@ export async function currentProEngineCopies(
 
 /**
  * As cópias do motor que a revisão do Pro aceita como da plataforma, nos caminhos do motor entre
- * `paths`: o sha256 de toda cópia publicada (as duas variantes) e o das duas de agora. A cópia tem
+ * `paths`: os hashes publicados de 2D e 3D e os das duas variantes 2D de agora. A cópia tem
  * perto de 400 mil caracteres, acima do teto de 256 mil por arquivo da revisão; com um destes
  * sha256 ela fica na revisão e no hash, mas fora do orçamento dos arquivos da criança. Uma cópia
  * editada (ou o motor de um jogo em outro caminho) é dela e segue o teto como qualquer arquivo.
@@ -68,6 +69,9 @@ export async function proEngineRevisionFiles(
 ): Promise<StudioProPlatformFiles | undefined> {
   const present = new Set(paths)
   const files: Record<string, string[]> = {}
+  for (const [path, digests] of Object.entries(STUDIO_PRO_3D_PLATFORM_FILES)) {
+    if (present.has(path)) files[path] = [...digests]
+  }
   for (const extensionId of PRO_ENGINE_EXTENSION_IDS) {
     const path = proEngineCopyPath(extensionId)
     if (!present.has(path)) continue

@@ -1,3 +1,4 @@
+import copies3D from './pro-3d-copies.generated.json' with { type: 'json' }
 import type { StudioProPlatformFiles } from './pro-build'
 import {
   STUDIO_PRO_ENGINE_COPIES,
@@ -60,5 +61,14 @@ export function studioProEnginePlatformFiles(
   )
 }
 
-/** Os arquivos da plataforma que todo host reconhece num Pro JavaScript: as cópias publicadas do motor. */
-export const STUDIO_PRO_PLATFORM_FILES: StudioProPlatformFiles = studioProEnginePlatformFiles()
+/** Cópias 3D reconhecidas para o orçamento, sem habilitar a atualização de motores ou a partida online. */
+export const STUDIO_PRO_3D_PLATFORM_FILES = {
+  'src/converted/sz-ext/game-3d.js': copies3D['game-3d'],
+  'src/converted/sz-ext/game-3d-advanced.js': copies3D['game-3d-advanced'],
+  'src/converted/sz-ext/world-3d.js': copies3D['world-3d'],
+} satisfies StudioProPlatformFiles
+
+export const STUDIO_PRO_PLATFORM_FILES: StudioProPlatformFiles = {
+  ...studioProEnginePlatformFiles(),
+  ...STUDIO_PRO_3D_PLATFORM_FILES,
+}
