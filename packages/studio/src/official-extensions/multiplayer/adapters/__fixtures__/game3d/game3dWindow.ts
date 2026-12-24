@@ -112,6 +112,8 @@ export interface Game3dWindowOptions {
   /** Outros modelos, como chegam (por exemplo um arquivo que não abre). */
   readonly assets3d?: Readonly<Record<string, { kind: 'model3d'; dataUrl: string }>>
   readonly images?: Readonly<Record<string, string>>
+  /** Outra cópia do runtime individual (a do projeto Pro, no alvo `pro` do harness). */
+  readonly runtime?: string
 }
 
 export function createGame3dWindow(options: Game3dWindowOptions = {}): Game3dWindow {
@@ -169,7 +171,10 @@ export function createGame3dWindow(options: Game3dWindowOptions = {}): Game3dWin
   }
   // O mesmo harness dos testes do motor: o `three` (com o renderer falso) entra como parâmetro no
   // lugar da linha de import do módulo; o resto do runtime roda como é.
-  const source = gameThreeDRuntime.replace(/^import \* as THREE from 'three';\s*/, '')
+  const source = (options.runtime ?? gameThreeDRuntime).replace(
+    /^import \* as THREE from 'three';\s*/,
+    '',
+  )
   new Function('THREE', 'window', 'document', 'console', source)(
     { ...RealThree, WebGLRenderer: Renderer },
     windowObject,

@@ -105,6 +105,8 @@ export interface KitWindowOptions {
   readonly holdModels?: boolean
   /** Outros modelos, como chegam (por exemplo um arquivo que não abre). */
   readonly assets3d?: Readonly<Record<string, { kind: 'model3d'; dataUrl: string }>>
+  /** Outra cópia do runtime individual (a do projeto Pro, no alvo `pro` do harness). */
+  readonly runtime?: string
 }
 
 /** O modelo do herói, com a animação que a criança amarra ao estado "atingido". */
@@ -171,7 +173,10 @@ export function createKitWindow(options: KitWindowOptions = {}): KitWindow {
   }
   // A bancada do motor: o `three` (com o renderer falso) entra como parâmetro no lugar da linha
   // de import do módulo; o resto do runtime roda como é.
-  const source = gameKit3DRuntime.replace(/^import \* as THREE from 'three';\n/, '')
+  const source = (options.runtime ?? gameKit3DRuntime).replace(
+    /^import \* as THREE from 'three';\n/,
+    '',
+  )
   new Function('THREE', 'window', 'document', 'console', source)(
     { ...RealThree, WebGLRenderer: Renderer },
     windowObject,

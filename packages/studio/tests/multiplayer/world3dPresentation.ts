@@ -12,8 +12,11 @@ import { FAMILY_APPEARANCE, type HarnessPresentation } from './harness-core'
 import { createThreeObserver } from './threeObservation'
 import { WORLD_FAMILY_SOURCE } from './world3dProject'
 
-export async function createWorldPresentation(rules: unknown): Promise<HarnessPresentation> {
-  const window = createKitWindow({ source: WORLD_FAMILY_SOURCE })
+export async function createWorldPresentation(
+  rules: unknown,
+  runtime?: string,
+): Promise<HarnessPresentation> {
+  const window = createKitWindow({ source: WORLD_FAMILY_SOURCE, runtime })
   await window.run()
   await window.loaded()
   const baseline = window.listenerCount()

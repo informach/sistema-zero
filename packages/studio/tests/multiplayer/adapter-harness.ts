@@ -42,6 +42,7 @@ import {
   type RulesVariant,
   runAdapterVerification,
 } from './harness-core'
+import { prepareProTarget } from './proTarget'
 import { createWorldPresentation } from './world3dPresentation'
 
 export type { AdapterEvidence, AdapterTarget } from './harness-core'
@@ -99,11 +100,18 @@ const VARIANTS: readonly RulesVariant[] = [
 
 const sha256 = (value: string | Uint8Array) => createHash('sha256').update(value).digest('hex')
 
-const environments = new Map<FamilyEngine, Promise<HarnessEnvironment>>()
+const environments = new Map<string, Promise<HarnessEnvironment>>()
 
-/** Kernel qualificado, regras compiladas e hashes dos artefatos, uma vez por processo. */
-export function bunEnvironment(engine: FamilyEngine = 'game-2d'): Promise<HarnessEnvironment> {
-  const existing = environments.get(engine)
+/**
+ * Kernel qualificado, regras compiladas e hashes dos artefatos, uma vez por processo e alvo. No
+ * alvo `pro` (MP-44), o runtime e as regras vêm do projeto convertido para o Pro (`proTarget.ts`).
+ */
+export function bunEnvironment(
+  engine: FamilyEngine = 'game-2d',
+  target: 'browser' | 'pro' = 'browser',
+): Promise<HarnessEnvironment> {
+  const key = `${engine}|${target}`
+  const existing = environments.get(key)
   if (existing) return existing
   const environment: Promise<HarnessEnvironment> = (async () => {
     if (engine !== 'game-2d' && !globalThis.document) {
@@ -111,7 +119,7 @@ export function bunEnvironment(engine: FamilyEngine = 'game-2d'): Promise<Harnes
       GlobalRegistrator.register({ settings: { disableIframePageLoading: true } })
     }
     const kernel = await qualifiedKernel()
-    const rules = {} as Record<RulesVariant, unknown>
+    let rules = {} as Record<RulesVariant, unknown>
     const hashes: Record<string, string> = {
       kernel: kernel.hash,
       [`${engine}-runtime`]: sha256(RUNTIMES[engine]),
@@ -125,6 +133,18 @@ export function bunEnvironment(engine: FamilyEngine = 'game-2d'): Promise<Harnes
         hashes[`geometry:${variant}`] = compiled.world3dMap.geometryHash
       }
     }
+    const classicRules = Object.fromEntries(
+      VARIANTS.map((variant) => [variant, hashes[`rules:${variant}`] ?? '']),
+    ) as Record<RulesVariant, string>
+    const pro =
+      target === 'pro' ? await prepareProTarget(engine, kernel.hash, VARIANTS, classicRules) : null
+    if (pro) {
+      // As regras do servidor e o runtime dos cenários vêm do projeto Pro.
+      rules = { ...rules, ...pro.rules }
+      hashes[`${engine}-runtime`] = sha256(pro.runtime)
+      Object.assign(hashes, pro.hashes)
+    }
+    const runtime = pro?.runtime
     const sources = await Promise.all(
       [
         'src/official-extensions/multiplayer/adapter-runtime-contract.ts',
@@ -141,17 +161,19 @@ export function bunEnvironment(engine: FamilyEngine = 'game-2d'): Promise<Harnes
     hashes[`${engine}-adapter`] = sha256(sources.join('\n').replace(/\r\n/g, '\n'))
     return {
       engineId: engine,
+      target,
+      ...(pro ? { targetChecks: pro.checks } : {}),
       ...(engine === 'game-2d'
         ? {}
         : {
             descriptor: PRESENTATIONS[engine].descriptor,
             createPresentation: (_slot: PlayerSlot, rules: unknown) =>
-              PRESENTATIONS[engine].create(rules),
+              PRESENTATIONS[engine].create(rules, runtime),
           }),
       name: 'bun-window-falsa',
       kernel,
       rules,
-      createWindow: () => createGame2dWindow(FAMILY_GAME_SCRIPT),
+      createWindow: () => createGame2dWindow(FAMILY_GAME_SCRIPT, false, runtime),
       artifactHashes: hashes,
     }
   })()
@@ -173,6 +195,7 @@ export async function verifyAdapter(
     adapter: create ? { name: 'official', create } : null,
     environment: await bunEnvironment(
       engineId in RUNTIMES ? (engineId as FamilyEngine) : 'game-2d',
+      target === 'pro' && engineId in RUNTIMES ? 'pro' : 'browser',
     ),
     scenarios: options.scenarios,
   })
