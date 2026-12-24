@@ -141,7 +141,9 @@ a Jornada da escola, a aula com o bloco do Estúdio, a vaga pelas rotas reais
 `/members/internal/school-access` pela borda com o HMAC `institutions`, a admissão do perfil da
 escola e o escritor canônico do C1) e um **armazenamento S3 que confere a assinatura** (VersityGW
 v1.12.0 fixado por digest, `multiplayer/tests/e2e/s3-storage.ts`) no lugar do bucket UGC do R2,
-atrás da porta única do app Kids.
+atrás da porta única do app Kids (HTTPS, como a staging deixou o ensaio: o certificado do ensaio é
+gerado uma vez por execução e o BFF do app e o serviço de salas confiam nele por
+`NODE_EXTRA_CA_CERTS`).
 
 O que fica de mentira: o serviço das escolas (a turma de agora, a atividade da aula, a liberação da
 aula e as ações da equipe, que vão ao serviço de salas pelo cliente real), o R2 (o S3 do ensaio) e o
@@ -156,6 +158,15 @@ Achados que o ensaio pela página real pegou (corrigidos):
   `lessonStudioBlockOf` (member-shell) tira o bloco só quando o id é desta sessão.
 - "Pôr o Multiplayer" aparecia no jogo do formato antigo (2), cuja sala o servidor nunca compila
   (o compilador lê o documento do formato 3). Agora o botão só aparece no formato atual.
+- A página da sala de quem entra pedia o jogo antes de ter o lugar (o serviço recusa,
+  `SPACE_FORBIDDEN`) e não pedia de novo: o nome do jogo não aparecia no topo. Agora lê só com o
+  lugar (`SalaDeJogo`, vale também para a sala da família).
+- O ensaio antigo esperava 403 no pedido da aluna de outra turma e a fase `closed` da autora quando
+  a escola encerra; o serviço responde `INVITE_INVALID` (404, a sala não existe para ela) e a
+  autora vê "A sala foi encerrada." (fase `failed`, a sala acabou sem ela pedir), como na família.
+
+Iteração do ensaio sozinho (workflow temporário, fora da branch): o passo passou na run
+`51482615157` (SHA da iteração `4ca1b27a85`, o mesmo código da branch mais o workflow).
 
 ## Decisões tomadas pela recomendação (para a dona conferir)
 

@@ -2,6 +2,8 @@ import { afterEach, describe, expect, it, mock } from 'bun:test'
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import type { ReactElement } from 'react'
 import { createEmptyProject } from '#core'
+import { isPythonProject } from '../../core/editableProject'
+import type { Project } from '../../core/project'
 import type { PythonClassicProjectDocument } from '../../core/pythonProject'
 import { PGZERO_EXTENSION } from '../../runtime/python/pgzero/contract'
 import {
@@ -830,24 +832,23 @@ describe('a aba Jogar com a turma do tablet da escola (Multiplayer na escola)', 
     format: 2 | 3 = 3,
   ) {
     const project = stores.project.getState().project
-    if (!project) throw new Error('Projeto ausente.')
-    stores.project.setState({
-      project: {
-        ...project,
-        installedExtensions: extensions,
-        ...(format === 3
-          ? {
-              formatVersion: 3,
-              programmingLanguage: 'javascript' as const,
-              runtime: {
-                profileId: 'javascript-web',
-                releaseId: 'javascript-web-1',
-                manifestSha256: 'a'.repeat(64),
-              },
-            }
-          : { formatVersion: 2 }),
-      },
-    })
+    if (!project || isPythonProject(project)) throw new Error('Projeto JavaScript ausente.')
+    const next: Project = {
+      ...project,
+      installedExtensions: extensions,
+      formatVersion: format,
+      ...(format === 3
+        ? {
+            programmingLanguage: 'javascript' as const,
+            runtime: {
+              profileId: 'javascript-web',
+              releaseId: 'javascript-web-1',
+              manifestSha256: 'a'.repeat(64),
+            },
+          }
+        : {}),
+    }
+    stores.project.setState({ project: next })
   }
 
   it('o jogo sem motor que abre a sala online diz isso e não oferece o Multiplayer', async () => {

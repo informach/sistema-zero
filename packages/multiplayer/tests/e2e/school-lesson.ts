@@ -79,9 +79,12 @@ export async function startLessonMembers(input: {
   void (async () => {
     const decoder = new TextDecoder()
     let pending = ''
-    for await (const chunk of child.stdout) {
-      process.stdout.write(chunk)
-      pending = (pending + decoder.decode(chunk, { stream: true })).slice(-4096)
+    const reader = child.stdout.getReader()
+    for (;;) {
+      const { done, value } = await reader.read()
+      if (done) break
+      process.stdout.write(value)
+      pending = (pending + decoder.decode(value, { stream: true })).slice(-4096)
       if (pending.includes('SCHOOL_TABLET_MEMBERS_READY')) markStarted(true)
     }
     markStarted(false)

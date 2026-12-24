@@ -9,7 +9,11 @@ import { RoomRightsService } from '../../src/application/rooms/room-rights.servi
 import type { OpenedRoom } from '../../src/application/rooms/room-runtime.store'
 import { type MultiplayerActor, seatSessionOf } from '../../src/domain/actor'
 import type { HostingDecision, HostingPolicy } from '../../src/domain/ports/hosting-policy.port'
-import { type SchoolPlay, SchoolPlayUnavailable } from '../../src/domain/ports/school-play.port'
+import {
+  type SchoolPlay,
+  SchoolPlayUnavailable,
+  type SchoolStandingProof,
+} from '../../src/domain/ports/school-play.port'
 import { InstitutionsSchoolPlay } from '../../src/infrastructure/policy/institutions-school-play'
 import {
   SCHOOL_PROOF_TTL_MS,
@@ -451,7 +455,7 @@ describe('a regra de entrada na sala da turma', () => {
 
 describe('abrir a sala da turma com uma consulta só', () => {
   test('a resposta que a fonte da cópia obteve vale só para a mesma sessão, e decide igual', async () => {
-    const proof = {
+    const proof: SchoolStandingProof = {
       institutionId: SCHOOL,
       profileId: BRUNO,
       sessionId: SESSION,
