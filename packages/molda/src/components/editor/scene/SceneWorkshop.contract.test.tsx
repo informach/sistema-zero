@@ -211,23 +211,26 @@ describe('inventário da oficina: o que a criança alcança', () => {
     // Torus and Cone each add one visible shape control in Modelar.
     // A biblioteca de paletas acrescenta um único gatilho recolhido no Modelar.
     // O Raio-X pedido acrescenta uma alternância de vista, ao lado da grade.
-    expect(controlInventory(vazio.view.container).length).toBeLessThanOrEqual(72)
+    // Carinhas soma um botão na abertura e com peça selecionada. As opções ficam no diálogo.
+    expect(vazio.view.getByRole('button', { name: 'Carinhas', exact: true })).toBeDefined()
+    expect(controlInventory(vazio.view.container).length).toBeLessThanOrEqual(73)
     expect(
       encaradosVazio.length,
       `encarados na abertura: ${encaradosVazio.join(' | ')}`,
-    ).toBeLessThanOrEqual(52)
+    ).toBeLessThanOrEqual(53)
     cleanup()
 
     const comPeca = mount(withPiece())
     choosePiece(comPeca.view.container)
     const encaradosPeca = frontControls(comPeca.view.container)
+    expect(encaradosPeca).toContain('button: Carinhas')
     // 12 coordinate inputs are now available directly, with pivot and component tools.
     // Flip adds its disclosure, three axes and the in-place option, behind the disclosure.
-    expect(controlInventory(comPeca.view.container).length).toBeLessThanOrEqual(129)
+    expect(controlInventory(comPeca.view.container).length).toBeLessThanOrEqual(126)
     expect(
       encaradosPeca.length,
       `encarados com uma peça escolhida: ${encaradosPeca.join(' | ')}`,
-    ).toBeLessThanOrEqual(92)
+    ).toBeLessThanOrEqual(93)
   })
 
   /**
