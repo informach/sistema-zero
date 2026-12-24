@@ -515,7 +515,7 @@ const styles = await postcss([tailwind()]).process(await Bun.file(cssPath).text(
 const bundle = await Bun.build({
   entrypoints: [resolve(import.meta.dir, 'client.tsx')],
   target: 'browser',
-  define: { 'process.env.NODE_ENV': JSON.stringify('production') },
+  define: { 'process.env': JSON.stringify({ NODE_ENV: 'production' }) },
 })
 if (!bundle.success) throw new Error(bundle.logs.join('\n'))
 const js = bundle.outputs.find((output) => output.path.endsWith('.js'))

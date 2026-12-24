@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test'
+import { deepStrictEqual } from 'node:assert/strict'
 import { randomUUID } from 'node:crypto'
 import { ValidationError } from '@sistemazero/core/errors'
 import {
@@ -77,6 +78,7 @@ test('a fronteira de publicação aceita o quarto momento e recusa o quinto', ()
         interaction: { kind: 'faisca_game', version: 1 },
       })),
     }).change.block.content
-  expect(parsePublishedLessonBlock(rodada(4))).toEqual(rodada(4))
+  const quatro = rodada(4)
+  deepStrictEqual(parsePublishedLessonBlock(quatro), quatro)
   expect(() => parsePublishedLessonBlock(rodada(5))).toThrow(ValidationError)
 })
