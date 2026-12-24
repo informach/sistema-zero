@@ -66,3 +66,17 @@ test('publicação do Pensa usa a validação canônica, inclusive quando o enve
     }),
   ).toThrow(ValidationError)
 })
+
+test('a fronteira de publicação aceita o quarto momento e recusa o quinto', () => {
+  const rodada = (total: number) =>
+    bloco({
+      type: 'faisca-game',
+      momentos: Array.from({ length: total }, (_, i) => ({
+        key: `parte-${i + 1}`,
+        title: `Parte ${i + 1}`,
+        interaction: { kind: 'faisca_game', version: 1 },
+      })),
+    }).change.block.content
+  expect(parsePublishedLessonBlock(rodada(4))).toEqual(rodada(4))
+  expect(() => parsePublishedLessonBlock(rodada(5))).toThrow(ValidationError)
+})
