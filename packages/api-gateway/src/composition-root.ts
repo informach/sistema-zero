@@ -257,6 +257,7 @@ export async function createApplication(
       getTargets,
       getLoadBalancer,
       via: '1.1 sistemazero-gateway',
+      maxBodyBytes: env.MAX_REQUEST_BODY_BYTES,
     }),
   ]
   // Auditoria de ações admin: emite S2S ao auth (best-effort) nas rotas `audit`-marcadas.

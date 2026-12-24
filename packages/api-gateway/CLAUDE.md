@@ -1,5 +1,29 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## O corpo do pedido é lido antes do repasse (23/12/2026)
+
+⚠️ Armadilha do Bun 1.3.11 (cliente `fetch`): com corpo em stream (`duplex: 'half'`), se o upstream
+responde ANTES de ler o corpo (recusa cedo: token interno errado, 401/403, rota que não existe, validação),
+o `fetch` para de mandar o corpo e devolve a conexão keep-alive ao pool sem o resto (nem o `0\r\n\r\n` do
+chunked). O upstream ainda está dentro do corpo e lê o pedido SEGUINTE nessa conexão, que pode ser de
+outra pessoa, como pedaço do corpo: 400 (chunked) ou espera eterna (Content-Length). No ensaio do
+Multiplayer isso tirava a criança da sala. Por isso a stage de proxy lê o corpo inteiro
+(`bufferRequestBody` em `src/infrastructure/proxy/request-body.ts`) e repassa BYTES: o `fetch` manda
+`Content-Length` e escreve o corpo todo mesmo com a resposta adiantada. Memória limitada pelo
+`MAX_REQUEST_BODY_BYTES` (o `maxRequestBodySize` do Bun.serve recusa antes) e o teto da rota
+(`maxBodyBytes`) agora vale também para o corpo chunked (413). A RESPOSTA continua em stream.
+- Não volte a repassar `request.body` em stream ao `fetch`, nem conte com o serviço lendo o corpo
+  antes de recusar. `keepalive: false` também evita o defeito, mas dobra a latência dos pedidos pequenos
+  (medida em `scripts/qa/borda-corpo-conexao.mjs medir`); o corpo lido não custa nada a mais.
+- Leia o corpo pelo `Response` (`new Response(body).arrayBuffer()`/`.text()`), nunca por
+  `request.arrayBuffer()`/`request.text()`: o `onParse` toca em `request.body` e, no Bun 1.3.11, aí a
+  leitura do `Request` nunca termina se o cliente cai no meio do corpo (o pedido fica pendente para
+  sempre). O `ensureRawBody` (HMAC, re-assinatura, webhook, auditoria com alvo no corpo) já lê assim.
+- Upload em stream para fora (ex.: o PUT do Drive no `marketing`) vai com `keepalive: false`.
+- Testes: `tests/integration/proxy-body-connection.test.ts` (borda escutando de verdade + upstream
+  Bun.serve que recusa sem ler; corpo grande, upload de 5 MB, teto da rota, cliente que cai, resposta em
+  stream e nenhum pedido pendente). Recibo: `docs/qa/borda-corpo-conexao-20261223.md`.
+
 ## A sala da turma pelo crachá (Multiplayer na escola, 23/12/2026)
 
 - **`kidsMayAccess` (crachá):** `SCHOOL_MULTIPLAYER_ROUTES`, caminho a caminho e com o método: a lista
@@ -1271,11 +1295,11 @@ Métodos: `slidingWindow` / `slidingWindowRefund(key, windowResetMs?)` (rate lim
 - **LB:** `round-robin` / `least-connections` / `weighted` (SWRR do Nginx) / `p2c-ewma`, + decorator **sticky** (rendezvous/HRW hashing — só ~1/N das sessões remapeiam quando um alvo entra/sai). Ligado por rota via `sticky: { by, header? }`.
 - **Health:** probe ativo periódico + registro passivo (ejeta após N falhas consecutivas, fail-open). `isHealthy` é leitura pura (hot path).
 - **Circuit breaker:** estado no store (TTL) + cache local ~250ms. `closed → open → half-open → closed/open`. Half-open libera **uma** tentativa via gate atômico (`increment`, vence quem fizer `count===1`, vale entre réplicas) com **token único por tentativa**. **Fail-open** em qualquer erro do store.
-- **Retry:** SÓ métodos idempotentes (GET/HEAD/PUT/DELETE), nunca POST, e nunca com corpo em stream. Full jitter; `perTryTimeoutMs` capado pelo `budgetMs` restante (latência ponta-a-ponta limitada). Latência medida com `performance.now()` (monotônico).
+- **Retry:** SÓ métodos idempotentes (GET/HEAD/PUT/DELETE), nunca POST, e só sem corpo ou com corpo em string (HMAC/re-assinatura); o corpo lido em bytes pela stage de proxy continua sem retry, como era em stream. Full jitter; `perTryTimeoutMs` capado pelo `budgetMs` restante (latência ponta-a-ponta limitada). Latência medida com `performance.now()` (monotônico).
 
-### 4.4 Proxy é streaming (zero-copy)
+### 4.4 Proxy: corpo do pedido lido, resposta em stream
 
-`onParse` devolve o stream do corpo → o Elysia NÃO consome → o proxy encaminha intacto via `fetch` (`duplex: 'half'`, `redirect: 'manual'`). O teto do corpo é o **`maxRequestBodySize` do Bun.serve** (413 automático) — **nunca** por pipe do stream de entrada (ver Gotcha ⑥). O corpo da RESPOSTA pode ser piped com segurança (`idleTimeoutStream`).
+`onParse` devolve o stream do corpo → o Elysia NÃO consome. A stage de proxy lê o corpo inteiro (`bufferRequestBody`, pelo `Response`) e o repassa em bytes via `fetch` (`redirect: 'manual'`); desde 23/12/2026 não repassa mais em stream (ver "O corpo do pedido é lido antes do repasse" no topo). O teto global é o **`maxRequestBodySize` do Bun.serve** (413 automático) e o da rota é conferido depois da leitura — **nunca** por pipe do stream de entrada (ver Gotcha ⑥). O corpo da RESPOSTA continua em stream e pode ser piped com segurança (`idleTimeoutStream`).
 
 ### 4.5 Auth plugável (Strategy + Chain) + Autorização (RBAC)
 
@@ -1359,7 +1383,7 @@ e de forma fail-closed pelo auth antes de a capacidade ser alterada.
 3. **Em testes use `Bun.sleep`**, não o `sleep` do app — o do app é `unref()`'d (pra não segurar o shutdown) e um timer unref'd trava sob `bun test`.
 4. **Sandbox bloqueia `bun test` multi-arquivo** (trava sem output num prompt de permissão) — rode com sandbox desabilitado.
 5. **`Application.stop()` guarda em `app.server`** (o `stop()` do Elysia lança se nunca houve `listen` — acontece nos testes via `app.handle`).
-6. **NUNCA pipe o corpo da REQUISIÇÃO** (stream de entrada do Bun.serve) por um `TransformStream`. Sob latência do store (Redis), o pipe interno do Bun lança `TypeError` como `unhandledRejection` e o `index.ts` derruba o processo (só no caminho Redis, 1 erro por POST). Teto do corpo = `maxRequestBodySize`. O corpo da RESPOSTA PODE ser piped (`pipeTo(...).catch()`, nunca `pipeThrough`).
+6. **NUNCA pipe o corpo da REQUISIÇÃO** (stream de entrada do Bun.serve) por um `TransformStream`. Sob latência do store (Redis), o pipe interno do Bun lança `TypeError` como `unhandledRejection` e o `index.ts` derruba o processo (só no caminho Redis, 1 erro por POST). Teto do corpo = `maxRequestBodySize` (global) e, depois da leitura inteira pelo `Response` na stage de proxy, o `maxBodyBytes` da rota (23/12/2026). O corpo da RESPOSTA PODE ser piped (`pipeTo(...).catch()`, nunca `pipeThrough`).
 7. **ioredis quebra sob Bun** (TypeError de socket) → use o `RedisClient` nativo do Bun.
 8. **`bun x tsc`** baixa um TS global errado → use `bun run typecheck` (de dentro do pacote) ou `bun run --filter '@sistemazero/api-gateway' typecheck` (da raiz).
 9. **`idleTimeout` do Bun.serve NÃO é o timeout de rota.** O Bun fecha a conexão após N segundos **sem bytes trafegados — inclusive com o handler vivo esperando o upstream (TTFB)**. O default (10s) resetava a conexão do cliente em qualquer rota mais lenta que 10s (ex.: `payments-create` a 35s, Efí fria), anulando os `timeoutMs` da config. O composition-root deriva o valor do MAIOR timeout de upstream + 10s de folga (`idleTimeoutSecondsFor`, cap 255s do Bun; nunca 0 — manteria keep-alive ocioso pra sempre na borda). Ao subir o `timeoutMs` de alguma rota, esse cálculo acompanha sozinho — não chumbe `idleTimeout` na mão.
