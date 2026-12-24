@@ -189,3 +189,13 @@ testes de outra frente (`minha-peca-extra-import` e a importação de "A Tartaru
 curso, escolha o livro…"), que falham igual no CI da `origin/staging` (run `51425380746`, SHA
 `6224e4c482`, job `ci-pacotes`). Os pacotes desta entrega passaram inteiros no mesmo job (core,
 multiplayer, institutions, auth, api-gateway, member-shell, community-kids e escola).
+
+### CI completo de abrir a sala pelo tablet (24/12/2026)
+
+Ref `qa/multiplayer-escola-abrir-20261223-f`, SHA `8a4882f23a0a6811354d44f405620bfd1a7cf55d` (a branch
+com a `origin/staging` `6585a80416` juntada), run `51495970189`: **todos os jobs verdes** (34 de 34; o
+deploy da staging pula fora da staging). No `multiplayer-online-browser` passaram o passo "Sala da
+turma no tablet da escola" (a autora pela página real da aula) e o Turtle da escola no Chromium e no
+WebKit. As runs superadas (`51453230192`, `51485484105` cancelada, `51489116682`) acharam os tipos
+dos testes, o ensaio da turma rodando na suíte geral do Estúdio e o tablet sem as rotas do Auth no
+ensaio do Turtle, todos corrigidos. O commit deste recibo vem depois e só muda o recibo.
