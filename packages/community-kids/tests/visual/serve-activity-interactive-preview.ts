@@ -247,8 +247,8 @@ const server = Bun.serve({
       )
     if (path.startsWith('/marca/') && /^\/marca\/[a-z-]+\.svg$/.test(path))
       return new Response(Bun.file(resolve(app, `public${path}`)))
-    // As ilustrações do Kids (o Dedé do mapa da expedição).
-    if (/^\/ilustra\/[a-z-]+\.webp$/.test(path))
+    // As ilustrações do Kids (o Dedé do mapa da expedição) e o Zappy parado, em flat 2D.
+    if (/^\/(ilustra|zappy)\/[a-zA-Z-]+\.webp$/.test(path))
       return new Response(Bun.file(resolve(app, `public${path}`)))
     // As poses do Zappy e o baú aberto (chestOpen) preservam a caixa do nome do arquivo.
     if (/^\/edisvg\/[a-zA-Z]+\.[0-9a-f]+\.webp$/.test(path))

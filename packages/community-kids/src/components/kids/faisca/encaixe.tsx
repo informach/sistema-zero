@@ -6,7 +6,9 @@ import { cn } from '@/lib/cn'
 
 /**
  * Encolhe o desenho para caber: o jogo é desenhado na largura `largura` e reduzido (nunca
- * aumentado) até caber na largura da caixa e na altura `alturaMax`, centralizado.
+ * aumentado) até caber na largura da caixa e na altura `alturaMax`, centralizado. A caixa não corta: o
+ * degrau dos botões passa alguns pixels da altura medida (o "Pagar" saía sem a beirada de baixo). Quem
+ * hospeda dá a folga em volta e corta o que passar dela.
  */
 export function Encaixe({
   largura,
@@ -76,7 +78,7 @@ export function Encaixe({
   return (
     <div
       ref={caixa}
-      className={cn('relative w-full overflow-hidden', className)}
+      className={cn('relative w-full', className)}
       style={{ height: medida ? Math.max(alturaMin, medida.altura) : alturaMax }}
     >
       <div
