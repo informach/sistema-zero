@@ -8,6 +8,7 @@
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { MULTIPLAYER_EXAMPLES_EDITOR_DATA } from '../../src/examples/multiplayer/__gen_editorData'
 import {
   buildMultiplayerExample,
   hybridReferenceExamples,
@@ -198,22 +199,36 @@ describe('o catálogo', () => {
     expect(JSON.stringify(MULTIPLAYER_REFERENCE_INDEX)).not.toContain('mp.rules')
   })
 
-  test('fora da carga inicial: só o painel da equipe carrega o catálogo, sob demanda', () => {
+  test('fora da carga inicial: a seção da equipe só baixa um módulo de dados sem imports', () => {
     const studio = resolve(import.meta.dir, '../..')
-    const panel = readFileSync(
-      resolve(studio, 'src/official-extensions/multiplayer/editorHost/EditorMultiplayerPanel.tsx'),
-      'utf8',
-    )
+    const read = (path: string) => readFileSync(resolve(studio, path), 'utf8')
+    const panel = read('src/official-extensions/multiplayer/editorHost/EditorMultiplayerPanel.tsx')
     expect(panel).not.toMatch(/from ['"][^'"]*examples\/multiplayer[^'"]*['"]/)
-    expect(panel).toMatch(/import\(['"][^'"]*ReferenceExamplesSection['"]\)/)
-    const section = readFileSync(
-      resolve(
-        studio,
-        'src/official-extensions/multiplayer/editorHost/ReferenceExamplesSection.tsx',
-      ),
-      'utf8',
+    expect(panel).toMatch(/import\(['"]\.\/ReferenceExamplesSection['"]\)/)
+    const section = read(
+      'src/official-extensions/multiplayer/editorHost/ReferenceExamplesSection.tsx',
     )
-    expect(section).not.toMatch(/from ['"][^'"]*examples\/multiplayer\/catalog['"]/)
-    expect(section).toMatch(/import\(['"][^'"]*examples\/multiplayer\/catalog['"]\)/)
+    // Só duas entradas sob demanda: os dados gerados e a que a galeria já usa (`projectFromIR`).
+    // Importar o catálogo, a Ponte, o gerador ou os blocos daqui criaria pedaços novos no pacote
+    // dos modos (initialBundleBudget).
+    expect([...section.matchAll(/import\(\s*['"]([^'"]+)['"]\s*\)/g)].map((m) => m[1])).toEqual([
+      '../../../projects/projectFromIR',
+      '../../../examples/multiplayer/__gen_editorData',
+    ])
+    expect(section).not.toMatch(
+      /from ['"][^'"]*(examples\/multiplayer\/catalog|parsers|generators|blockly)[^'"]*['"]/,
+    )
+    const data = read('src/examples/multiplayer/__gen_editorData.ts')
+    expect(data).not.toMatch(/^import /m)
+    // Os dados do editor são os do catálogo.
+    expect(MULTIPLAYER_EXAMPLES_EDITOR_DATA.map((entry) => entry.id)).toEqual(
+      multiplayerExamples.map((example) => example.id),
+    )
+    for (const entry of MULTIPLAYER_EXAMPLES_EDITOR_DATA) {
+      const example = multiplayerExamples.find((item) => item.id === entry.id)!
+      expect(entry.steps).toEqual([...example.steps])
+      if (entry.language === 'python') expect(entry.mainPy).toBe(example.project.files['main.py'])
+      else expect(entry.ir).toBeDefined()
+    }
   })
 })

@@ -9,9 +9,9 @@
  * só no clique (fora da carga inicial do editor).
  */
 import { type JSX, useState } from 'react'
+import type { SZIRV2 } from '#ir'
 import { Button } from '#ui'
-import { isPythonProject } from '../../../core/editableProject'
-import type { MultiplayerExample } from '../../../examples/multiplayer/types'
+import type { MultiplayerExampleEditorEntry } from '../../../examples/multiplayer/__gen_editorData'
 import { useProjectStoreApi } from '../../../state/projectStore'
 import { useStudioExamplesVisible } from '../../../studio/examples-visibility'
 import { useStudioExecution } from '../../../studio/observation'
@@ -31,43 +31,37 @@ const TEXT = {
   empty: 'Este motor ainda não tem exemplos.',
 }
 
-const MODE_LABEL: Readonly<Record<MultiplayerExample['order'], string>> = {
+const MODE_LABEL: Readonly<Record<number, string>> = {
   1: 'Cooperação',
   2: 'Turnos',
   3: 'Ação',
   4: 'Híbrido',
 }
 
-/** Troca o código do projeto aberto pelo do exemplo (o motor e o Multiplayer já estão nele). */
+/**
+ * Troca o código do projeto aberto pelo do exemplo (o motor e o Multiplayer já estão nele). Os
+ * dados vêm de um módulo gerado sem imports, e os blocos e os arquivos do JavaScript saem do mesmo
+ * caminho da galeria (`buildProjectFromIR`, que o editor já baixa sob demanda): nenhuma entrada
+ * nova reparte o pacote dos modos.
+ */
 async function applyExample(
   store: ReturnType<typeof useProjectStoreApi>,
-  example: MultiplayerExample,
+  example: MultiplayerExampleEditorEntry,
 ): Promise<string | null> {
   const project = store.getState().project
   if (!project) return 'Abra um projeto antes.'
-  if (example.project.programmingLanguage === 'python') {
-    if (!isPythonProject(project)) return 'Este exemplo é de um projeto Python.'
-    return store.getState().setPythonFile('main.py', example.project.files['main.py'] ?? '')
+  const python = 'programmingLanguage' in project && project.programmingLanguage === 'python'
+  if (example.language === 'python') {
+    if (!python) return 'Este exemplo é de um projeto Python.'
+    return store.getState().setPythonFile('main.py', example.mainPy ?? '')
   }
-  if (isPythonProject(project)) return 'Este exemplo é de um projeto JavaScript.'
-  // O mesmo caminho da Ponte: o código vira blocos e o gerador escreve o projeto.
-  const [{ parseProjectFilesFromParts, hasBlockingParseDiagnostics }, { generateProjectFiles }] =
-    await Promise.all([import('../../../parsers/project'), import('../../../generators/project')])
-  const { buildWorkspaceStateFromIR } = await import('../../../blockly/workspaceState')
-  const parsed = parseProjectFilesFromParts({
-    html: [],
-    cssSource: '',
-    jsSource: example.project.files['script.js'] ?? '',
-  })
-  if (hasBlockingParseDiagnostics(parsed.diagnostics)) return TEXT.failed
-  const ir = {
-    ...parsed.ir,
-    extensions: [{ extensionId: example.engineId }, { extensionId: 'multiplayer' }],
-  }
+  if (python) return 'Este exemplo é de um projeto JavaScript.'
+  const { buildProjectFromIR } = await import('../../../projects/projectFromIR')
+  const built = buildProjectFromIR(project.name, example.ir as SZIRV2)
   store.getState().applyProjectState({
-    ir,
-    blocksState: buildWorkspaceStateFromIR(ir),
-    files: generateProjectFiles({ ir, projectName: project.name }),
+    ir: built.ir,
+    blocksState: built.blocksState,
+    files: built.files,
   })
   return null
 }
@@ -76,7 +70,7 @@ export function ReferenceExamplesSection({ engineId }: { engineId: string }): JS
   const visible = useStudioExamplesVisible()
   const execution = useStudioExecution()
   const store = useProjectStoreApi()
-  const [examples, setExamples] = useState<readonly MultiplayerExample[] | null>(null)
+  const [examples, setExamples] = useState<readonly MultiplayerExampleEditorEntry[] | null>(null)
   const [status, setStatus] = useState<'idle' | 'loading' | 'failed'>('idle')
   const [pending, setPending] = useState<string | null>(null)
   const [message, setMessage] = useState<string | null>(null)
@@ -86,15 +80,19 @@ export function ReferenceExamplesSection({ engineId }: { engineId: string }): JS
   async function load() {
     setStatus('loading')
     try {
-      const { multiplayerExamples } = await import('../../../examples/multiplayer/catalog')
-      setExamples(multiplayerExamples.filter((example) => example.engineId === engineId))
+      const { MULTIPLAYER_EXAMPLES_EDITOR_DATA } = await import(
+        '../../../examples/multiplayer/__gen_editorData'
+      )
+      setExamples(
+        MULTIPLAYER_EXAMPLES_EDITOR_DATA.filter((example) => example.engineId === engineId),
+      )
       setStatus('idle')
     } catch {
       setStatus('failed')
     }
   }
 
-  async function use(example: MultiplayerExample) {
+  async function use(example: MultiplayerExampleEditorEntry) {
     setPending(null)
     const problem = await applyExample(store, example).catch(() => TEXT.failed)
     setMessage(problem ?? TEXT.done)
@@ -127,7 +125,9 @@ export function ReferenceExamplesSection({ engineId }: { engineId: string }): JS
               className="flex flex-col gap-1 rounded-xl bg-sz-bg p-2"
               data-example-id={example.id}
             >
-              <span className="text-xs font-bold text-sz-fg-soft">{MODE_LABEL[example.order]}</span>
+              <span className="text-xs font-bold text-sz-fg-soft">
+                {MODE_LABEL[example.order] ?? ''}
+              </span>
               <span className="font-semibold text-sz-fg">{example.name}</span>
               <span className="text-xs">{example.summary}</span>
               <details className="text-xs">

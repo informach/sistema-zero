@@ -31,8 +31,9 @@ import {
   validateRules,
 } from '@sistemazero/core/multiplayer'
 import { unzipSync } from 'fflate'
-import { buildWorkspaceStateFromIR } from '../../src/blockly/workspaceState'
+import type { SZIRV2 } from '#ir'
 import { compiledMultiplayerRecord } from '../../src/core/multiplayerProject'
+import { MULTIPLAYER_EXAMPLES_EDITOR_DATA } from '../../src/examples/multiplayer/__gen_editorData'
 import { exampleRules } from '../../src/examples/multiplayer/catalog'
 import {
   assembleRules,
@@ -59,6 +60,7 @@ import {
 } from '../../src/official-extensions/multiplayer/simulator/types'
 import { isWorld3dMapDefinition } from '../../src/official-extensions/world-3d/multiplayerMapIds'
 import { hasBlockingParseDiagnostics, parseProjectFilesFromParts } from '../../src/parsers/project'
+import { buildProjectFromIR } from '../../src/projects/projectFromIR'
 import {
   type PythonEngine,
   pythonParser,
@@ -961,9 +963,15 @@ export async function runReferenceExample(
           `${rulesOpaque.length}; blocos ${multiplayer.join(', ')}`,
       )
     } else {
+      // O caminho da seção da equipe: a IR gerada (a mesma que a Ponte lê agora do código) vira
+      // blocos e arquivos por `buildProjectFromIR`, como na galeria.
       const opened = openJavaScriptExample(example)
-      files = { ...opened.files }
-      const types = blockTypes(buildWorkspaceStateFromIR(opened.ir))
+      const editor = MULTIPLAYER_EXAMPLES_EDITOR_DATA.find((entry) => entry.id === example.id)
+      if (!editor || JSON.stringify(editor.ir) !== JSON.stringify(opened.ir))
+        throw new Error('a IR gerada para o editor não é a que a Ponte lê do código do exemplo')
+      const built = buildProjectFromIR(example.name, editor.ir as SZIRV2)
+      files = { ...built.files }
+      const types = blockTypes(built.blocksState)
       const multiplayer = [...new Set(types.filter((type) => type.startsWith('multiplayer_')))]
       const missing = example.requiredBlocks.filter((id) => !multiplayer.includes(id))
       ledger.expect(
