@@ -364,6 +364,51 @@ export function fundedPurchaseGrants(
 }
 
 /**
+ * MP-56: a cobertura de uma assinatura encerrada a pedido (renovação parada), refeita dos
+ * PERÍODOS PAGOS já gravados da fonte, em qualquer ordem de chegada. Cada período vale do começo
+ * ao fim pago mais a carência (cobrança por ciclo); o encerramento a pedido corta tudo no maior
+ * fim pago, sem a carência. Assim, o ciclo pago ANTES do encerramento que chega DEPOIS dele (a
+ * reentrega fora de ordem) entra na fonte, e a carência de um período no meio (antes de um
+ * buraco) continua, como se as notícias tivessem chegado em ordem. Os recursos são os do plano
+ * desta entrega (o mesmo componente em todos os ciclos). `null` quando não há período.
+ */
+export function stoppedSubscriptionGrants(
+  plan: PurchaseDeliveryPlan,
+  command: Pick<ComponentFulfillmentCommand, 'component'>,
+  periods: readonly Readonly<{ startsAt: string; endsAt: string }>[],
+  version: number,
+): AccessGrant[] | null {
+  if (periods.length === 0) return null
+  const graced = command.component.duration.kind === 'billing_cycle'
+  const source = { ...plan.source, version }
+  const funded = fundedPurchaseGrants(
+    { ...plan, source, grants: [] },
+    periods.flatMap((period) =>
+      plan.grants.map((template) => ({
+        ...template,
+        source,
+        startsAt: period.startsAt,
+        endsAt: graced ? familyGraceAccessEnd(period.endsAt) : period.endsAt,
+      })),
+    ),
+  )
+  const paidEnd = Math.max(...periods.map((period) => Date.parse(period.endsAt)))
+  const paidEndsAt = new Date(paidEnd).toISOString()
+  const capped = funded
+    .filter((grant) => Date.parse(grant.startsAt) < paidEnd)
+    .map((grant, index) => ({
+      ...grant,
+      id: stableAccessId('purchase-grant-stopped', source.id, String(version), String(index)),
+      source,
+      actions: [...grant.actions],
+      status: 'active' as const,
+      endsAt:
+        grant.endsAt !== null && Date.parse(grant.endsAt) <= paidEnd ? grant.endsAt : paidEndsAt,
+    }))
+  return capped.length ? capped : null
+}
+
+/**
  * Assinatura encerrada a pedido (proposta Família: "Cancelar o mensal: acesso até o fim do
  * período pago"): a nova revisão da fonte leva as mesmas concessões, cada uma terminando no fim
  * PAGO, sem a carência. Concessão que só começaria depois do fim pago sai. `null` quando nada

@@ -27,6 +27,7 @@ import {
 import {
   type ExistingFamilyBase,
   fundedPurchaseGrants,
+  type PurchaseDeliveryPlan,
   type PurchaseSourceTerm,
   paidEndRevisionGrants,
   purchaseDeliveryPlan,
@@ -34,6 +35,7 @@ import {
   purchaseSourceTerm,
   type RenewedFamilyBase,
   renewalReview,
+  stoppedSubscriptionGrants,
 } from '../../../domain/commerce/purchase-delivery'
 import { EntitlementConflictError } from '../../../domain/entitlement/entitlement.errors'
 import type { PurchaseFulfillment } from '../../../domain/ports/purchase-fulfillment.port'
@@ -55,6 +57,7 @@ import {
   accessRightsOperations,
   profileAllocations,
   purchaseSourcePeriods,
+  purchaseSubscriptionEnds,
 } from './schema'
 import { transientSqlFailure } from './transient-sql-failure'
 
@@ -464,6 +467,131 @@ async function recordReceipt(
 }
 
 /** Reuses the rights ledger/locks and projection; no provider call or identity lookup under locks. */
+/** A base (ou a base da criança extra) teve a assinatura encerrada a pedido (MP-56). */
+async function subscriptionEndedFor(tx: AccessSourceTransaction, term: PurchaseSourceTerm) {
+  const [ended] = await tx
+    .select({ baseSourceId: purchaseSubscriptionEnds.baseSourceId })
+    .from(purchaseSubscriptionEnds)
+    .where(eq(purchaseSubscriptionEnds.baseSourceId, term.baseSourceId ?? term.sourceId))
+    .limit(1)
+  return ended !== undefined
+}
+
+/**
+ * MP-56: a entrega de um ciclo depois do encerramento a pedido da assinatura. Sob a trava da
+ * fonte: grava o período pago (o mesmo começo com outro fim é conflito), refaz a cobertura de
+ * TODOS os períodos pagos (`stoppedSubscriptionGrants`: carência entre ciclos, corte no maior fim
+ * pago) e publica a revisão só se ela mudar. A geração do ciclo não precisa mais bater com a
+ * versão da fonte: o encerramento já criou revisões próprias, e a cobertura é a união dos períodos
+ * pagos, que não depende da ordem.
+ */
+async function deliverAfterSubscriptionEnd(
+  tx: AccessSourceTransaction,
+  input: Readonly<{
+    command: ComponentFulfillmentCommand
+    plan: PurchaseDeliveryPlan
+    term: PurchaseSourceTerm
+    currentVersion: number
+    hash: string
+    sourceOperationId: string
+    now: Date
+  }>,
+) {
+  const { command, plan, term, currentVersion, hash, sourceOperationId, now } = input
+  await recordPurchaseSourcePeriod(tx, term, command.operationId, now)
+  const periods = await tx
+    .select({
+      startsAt: purchaseSourcePeriods.periodStartsAt,
+      endsAt: purchaseSourcePeriods.periodEndsAt,
+    })
+    .from(purchaseSourcePeriods)
+    .where(
+      and(
+        eq(purchaseSourcePeriods.sourceKind, 'purchase'),
+        eq(purchaseSourcePeriods.sourceId, plan.source.id),
+      ),
+    )
+  const version = currentVersion + 1
+  const grants = stoppedSubscriptionGrants(
+    plan,
+    command,
+    periods.map((period) => ({
+      startsAt: period.startsAt.toISOString(),
+      endsAt: period.endsAt.toISOString(),
+    })),
+    version,
+  )
+  if (!grants) throw new EntitlementConflictError('Ciclo sem período pago depois do encerramento.')
+  const current = currentVersion
+    ? await tx
+        .select()
+        .from(accessGrants)
+        .where(
+          and(
+            eq(accessGrants.sourceKind, 'purchase'),
+            eq(accessGrants.sourceId, plan.source.id),
+            eq(accessGrants.sourceVersion, currentVersion),
+            eq(accessGrants.status, 'active'),
+          ),
+        )
+    : []
+  const coverage = (
+    items: readonly { resource: unknown; startsAt: string; endsAt: string | null }[],
+  ) =>
+    JSON.stringify(
+      items.map((grant) => JSON.stringify([grant.resource, grant.startsAt, grant.endsAt])).sort(),
+    )
+  const unchanged =
+    current.length > 0 &&
+    coverage(
+      current.map((row) => ({
+        resource: row.resource,
+        startsAt: row.startsAt.toISOString(),
+        endsAt: row.endsAt?.toISOString() ?? null,
+      })),
+    ) === coverage(grants)
+  const source = { ...plan.source, version: unchanged ? currentVersion : version }
+  if (!unchanged)
+    await applyAccessSourceInTransaction(
+      tx,
+      {
+        operationId: sourceOperationId,
+        expectedVersion: currentVersion,
+        source,
+        beneficiary: plan.beneficiary,
+        profileCapacity: plan.capacity,
+        state: 'confirmed',
+        grants,
+      },
+      now,
+    )
+  const allocationIds: string[] = []
+  if (command.generation === 1 && currentVersion === 0)
+    for (const profileId of [...plan.preselected].sort()) {
+      const allocationId = stableAccessId(
+        'purchase-allocation',
+        plan.source.id,
+        command.operationId,
+        profileId,
+      )
+      await allocateProfileInSource(
+        tx,
+        { operationId: command.operationId, allocationId, source, profileId },
+        now,
+      )
+      allocationIds.push(allocationId)
+    }
+  const receipt = ComponentFulfillmentReceiptSchema.parse({
+    status: 'completed',
+    operationId: command.operationId,
+    source,
+    grantIds: unchanged ? current.map((row) => row.id) : grants.map((grant) => grant.id),
+    allocationIds,
+  })
+  await recordReceipt(tx, command.operationId, hash, source.version, receipt, now)
+  return receipt
+}
+
 export class DrizzlePurchaseFulfillmentRepository implements PurchaseFulfillment {
   constructor(private readonly db: Database) {}
 
@@ -487,6 +615,19 @@ export class DrizzlePurchaseFulfillmentRepository implements PurchaseFulfillment
       if (plan.status !== 'ready') return plan
       await lockSource(tx, plan.source)
       const [current] = await tx.select().from(accessGrantSources).where(sourceKey(plan.source))
+      // MP-56: a assinatura já foi encerrada a pedido. O ciclo pago antes do encerramento pode
+      // chegar depois dele (reentrega fora de ordem): entra pelos períodos pagos, sem a carência.
+      const term = purchaseSourceTerm(command, plan.source.id)
+      if (term && (await subscriptionEndedFor(tx, term)))
+        return deliverAfterSubscriptionEnd(tx, {
+          command,
+          plan,
+          term,
+          currentVersion: current?.version ?? 0,
+          hash,
+          sourceOperationId,
+          now,
+        })
       if ((current?.version ?? 0) !== command.generation - 1)
         throw new EntitlementConflictError(
           'A fonte foi alterada; atualize a revisão antes de tentar novamente.',
@@ -548,7 +689,6 @@ export class DrizzlePurchaseFulfillmentRepository implements PurchaseFulfillment
         },
         now,
       )
-      const term = purchaseSourceTerm(command, plan.source.id)
       if (term) await recordPurchaseSourcePeriod(tx, term, command.operationId, now)
       const allocationIds: string[] = []
       if (command.generation === 1)
@@ -603,6 +743,18 @@ export class DrizzlePurchaseFulfillmentRepository implements PurchaseFulfillment
       if (prior) return prior
       const baseId = purchaseSourceId(command.orderId, command.componentId)
       await lockSource(tx, { kind: 'purchase', id: baseId })
+      // MP-56: o encerramento fica gravado mesmo antes de a base chegar; o ciclo pago que chegar
+      // depois (fora de ordem) termina no fim pago, sem a carência.
+      await tx
+        .insert(purchaseSubscriptionEnds)
+        .values({
+          baseSourceId: baseId,
+          orderId: command.orderId,
+          componentId: command.componentId,
+          operationId: command.operationId,
+          recordedAt: now,
+        })
+        .onConflictDoNothing()
       const [base] = await tx
         .select({ version: accessGrantSources.version })
         .from(accessGrantSources)

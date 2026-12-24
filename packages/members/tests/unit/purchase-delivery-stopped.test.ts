@@ -1,0 +1,113 @@
+/**
+ * MP-56: a cobertura de uma assinatura encerrada a pedido, refeita dos períodos pagos em QUALQUER
+ * ordem (a conta pura que a entrega fora de ordem usa no banco).
+ */
+import { describe, expect, test } from 'bun:test'
+import { randomUUID } from 'node:crypto'
+import type { ComponentFulfillmentCommand } from '@sistemazero/core/commerce/family-order'
+import {
+  familyGraceAccessEnd,
+  PurchasedOfferComponentSchema,
+} from '@sistemazero/core/family-commerce'
+import {
+  purchaseDeliveryPlan,
+  stoppedSubscriptionGrants,
+} from '../../src/domain/commerce/purchase-delivery'
+
+const monthly = PurchasedOfferComponentSchema.parse({
+  id: randomUUID(),
+  description: 'Família completa mensal',
+  grossCents: 9700,
+  discountCents: 0,
+  netCents: 9700,
+  sourceOffer: {
+    productId: randomUUID(),
+    offerId: randomUUID(),
+    offerRevision: 3,
+    termsVersion: 'termos-familia-v2',
+    termsSha256: 'c'.repeat(64),
+    acceptanceRecordRef: randomUUID(),
+    acceptedAt: '2026-12-01T12:01:00.000Z',
+  },
+  delivery: {
+    kind: 'resource_access',
+    resources: [
+      { kind: 'journey', audience: 'kids' },
+      { kind: 'arquipelago', worldRef: 'vagalume' },
+    ],
+    actions: ['start', 'continue', 'execute', 'read'],
+    profileCapacity: 2,
+  },
+  acquisition: { kind: 'new_license', startsOn: 'financing_confirmed' },
+  duration: { kind: 'billing_cycle', intervalMonths: 1 },
+  occurrencePriceAllocations: [],
+  billingAgreementRef: randomUUID(),
+  autoRenew: true,
+  guaranteeDays: 7,
+  refundPolicyVersion: 'refund-v1',
+  profileAllocationPolicyVersion: 'allocation-v1',
+  fulfillmentPolicyVersion: 'fulfillment-v1',
+})
+
+const command: ComponentFulfillmentCommand = {
+  operationId: randomUUID(),
+  orderId: randomUUID(),
+  componentId: monthly.id,
+  generation: 3,
+  snapshotSha256: 'd'.repeat(64),
+  component: monthly,
+  parentComponent: null,
+  beneficiary: { kind: 'family', familyId: randomUUID() },
+  fundedAt: '2027-03-20T12:05:00.000Z',
+  period: { startsAt: '2027-03-20T12:05:00.000Z', endsAt: '2027-04-20T12:05:00.000Z' },
+}
+const plan = (() => {
+  const value = purchaseDeliveryPlan(command)
+  if (value.status !== 'ready') throw new Error('plano não ficou pronto')
+  return value
+})()
+const periods = [
+  { startsAt: '2026-12-01T12:05:00.000Z', endsAt: '2027-01-01T12:05:00.000Z' },
+  { startsAt: '2027-01-01T12:05:00.000Z', endsAt: '2027-02-01T12:05:00.000Z' },
+  // Buraco maior que a carência: o terceiro ciclo veio depois.
+  { startsAt: '2027-03-20T12:05:00.000Z', endsAt: '2027-04-20T12:05:00.000Z' },
+]
+const windows = (grants: ReturnType<typeof stoppedSubscriptionGrants>) =>
+  [...new Set((grants ?? []).map((grant) => `${grant.startsAt} → ${grant.endsAt}`))].sort()
+
+describe('MP-56: cobertura da assinatura encerrada a pedido', () => {
+  test('carência entre ciclos fica; o maior fim pago corta, sem a carência', () => {
+    const grants = stoppedSubscriptionGrants(plan, command, periods, 7)
+    expect(windows(grants)).toEqual([
+      `2026-12-01T12:05:00.000Z → ${familyGraceAccessEnd('2027-02-01T12:05:00.000Z')}`,
+      '2027-03-20T12:05:00.000Z → 2027-04-20T12:05:00.000Z',
+    ])
+    // Dois recursos, dois trechos cada; todos na versão pedida, com ids estáveis.
+    expect(grants).toHaveLength(4)
+    expect(new Set(grants?.map((grant) => grant.source.version))).toEqual(new Set([7]))
+    expect(stoppedSubscriptionGrants(plan, command, periods, 7)).toEqual(grants)
+  })
+
+  test('a ordem dos períodos não muda nada', () => {
+    const expected = windows(stoppedSubscriptionGrants(plan, command, periods, 2))
+    for (const order of [
+      [2, 1, 0],
+      [1, 2, 0],
+      [0, 2, 1],
+    ])
+      expect(
+        windows(
+          stoppedSubscriptionGrants(
+            plan,
+            command,
+            order.map((index) => periods[index]!),
+            2,
+          ),
+        ),
+      ).toEqual(expected)
+  })
+
+  test('sem período pago, nada a entregar', () => {
+    expect(stoppedSubscriptionGrants(plan, command, [], 1)).toBeNull()
+  })
+})

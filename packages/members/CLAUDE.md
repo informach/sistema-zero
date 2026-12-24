@@ -3224,8 +3224,18 @@ cada criança extra ligada a ela (`purchase_source_periods.base_source_id`, por 
 `paidEndRevisionGrants` (domínio puro): nova versão da fonte com as mesmas concessões terminando
 no fim PAGO (o maior `period_ends_at` da fonte), ids novos (`purchase-grant-paid-end`), concessão
 que só começaria depois sai. Fonte sem período gravado, não confirmada ou já no fim pago fica
-como está. ⚠️ Isso avança a versão da fonte: uma renovação ainda em voo depois do cancelamento
-cai em conflito de versão (revisão no funil), e é o certo (a assinatura acabou).
+como está. Isso avança a versão da fonte.
+- **Ciclo pago que chega depois do encerramento (MP-56, migration 0348).** O encerramento grava
+  `purchase_subscription_ends` (a base, mesmo antes de ela chegar; nunca apagado). Depois do
+  Payments a assinatura cancelada não cobra mais: toda notícia de ciclo que chega depois do
+  encerramento é de dinheiro pago ANTES dele (reentrega fora de ordem). Essa entrega não confere
+  mais a geração contra a versão da fonte (o encerramento já criou revisões próprias): grava o
+  período pago e refaz a cobertura de TODOS os períodos pagos (`stoppedSubscriptionGrants`,
+  domínio puro: carência entre ciclos, corte no maior fim pago, ids `purchase-grant-stopped`),
+  publicando revisão só se mudar. Antes, o ciclo caía em conflito de versão (409, revisão no
+  funil) e o mês pago se perdia; e o encerramento que chegava antes da base virava
+  `not_delivered` e a carência voltava. Prova: `tests/db/hosting-lifecycle-order.test.ts` (todas
+  as ordens e reentregas) e `tests/unit/purchase-delivery-stopped.test.ts`.
 - Testes: o bloco "cancelar o mensal a pedido" em `tests/unit/purchase-delivery-existing-base.test.ts`
   e o caso "proposta Família: cancelar o mensal a pedido…" em `tests/db/commerce-fulfillment.test.ts`
   (rodado no Postgres 16 local em 04/12/2026). Os casos do mesmo arquivo que conferiam o fim do
