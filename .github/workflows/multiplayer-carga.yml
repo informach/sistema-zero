@@ -21,9 +21,9 @@ on:
         required: true
         default: '19800'
       soak_salas:
-        description: 'Salas simultâneas no soak'
+        description: 'Salas simultâneas no soak (8: o que o runner de 4 vCPU sustenta, medido na carga)'
         required: true
-        default: '21'
+        default: '8'
 
 concurrency:
   group: multiplayer-carga-${{ github.ref }}
@@ -100,7 +100,7 @@ jobs:
       - name: Multiplayer (soak)
         run: >-
           bun --no-env-file scripts/multiplayer/test-load.ts --mode soak
-          --soak-seconds "${{ inputs.soak_segundos || '19800' }}" --soak-rooms "${{ inputs.soak_salas || '21' }}"
+          --soak-seconds "${{ inputs.soak_segundos || '19800' }}" --soak-rooms "${{ inputs.soak_salas || '8' }}"
           --out .cache/multiplayer-carga
       - name: Guardar o relatório bruto
         if: ${{ !cancelled() }}

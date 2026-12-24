@@ -153,7 +153,7 @@ if (mode === 'carga') {
 
 if (mode === 'soak') {
   const seconds = Number(argument('soak-seconds', '19800'))
-  const rooms = Number(argument('soak-rooms', '21'))
+  const rooms = Number(argument('soak-rooms', '8'))
   await withStack(async (stack) => {
     await stage(stack, {
       ...scenarioSpec('mix', rooms),
