@@ -210,29 +210,24 @@ relógio de parede dos direitos (`policy`, `wallClock`; só testes).
 
 ## CI completo (código dos três passos)
 
-Ref `qa/multiplayer-matriz-20261224-d`, SHA `8f08db069b` (a branch com a origin/staging `d52d05f8ec`
-juntada), run `51625082543`. Verdes: `ci-multiplayer` (o serviço de salas com Postgres e Redis reais,
-com os testes novos de `access-cutoff`, prontidão, reenvio com r2, desempate e retomada),
-`ci-banco` (Members e Auth no banco, com o teste de cobertura do pacote ajustado), `typecheck-0` e
-`typecheck-3` (Multiplayer, Members, borda), `studio-python-extensions` (com o passo novo do lint
-Python), `ci-sandbox`, `multiplayer-kernel`, os três `multiplayer-pacote-local-*`,
-`studio-e2e-chromium-2/4`, `studio-e2e-firefox-*`, `studio-e2e-webkit-*` e os demais.
+Ref `qa/multiplayer-matriz-20261224-f`, SHA `4997b5ea2d` (a branch com a origin/staging `e35380f4c8`
+juntada), run `51646716506`. Verdes: `ci-multiplayer` (o serviço de salas com Postgres e Redis reais,
+com os testes novos de `access-cutoff`, prontidão, reenvio com r2, desempate, força bruta, retomada e
+relógio; na primeira tentativa o ensaio dos 10 000 interleavings da MP-56 parou num `lock timeout`
+depois de 616 s, e passou na nova tentativa do mesmo job), `ci-banco` (Members e Auth no banco, com o
+teste da cobertura do pacote ajustado), `ci-estudio`, `typecheck-0` a `typecheck-3`,
+`studio-python-extensions` (com o passo novo do lint Python), `multiplayer-online-browser` (salas
+online pela borda real, Kids e escola), `ci-sandbox`, `ci-demais`, `multiplayer-kernel`, os três
+`multiplayer-pacote-local-*` e todos os `studio-e2e-*` (Chromium, Firefox, Firefox WebGL, WebKit).
 
-Falhas aceitas (o mesmo job falha na staging `100446c740`, run `51626673155`, que contém a
-`d52d05f8ec` juntada aqui; nenhum arquivo dessas frentes foi mexido nesta branch):
+Rodadas anteriores (superadas e canceladas, refs apagadas): `-a` `51613604738`, `-b` `51614140668`,
+`-c` `51615413312` (achou o tipo do teste do desempate, corrigido em `02ed9ee51d`), `-d`
+`51625082543` e `-e` `51640399341` (as duas vermelhas só por frentes da staging que a staging
+corrigiu depois: cópias do Pro, perfil de validação, tipos do Kids e da Molda, Pinta).
 
-| Job | Causa | Prova na staging |
+Falhas aceitas na `-f`:
+
+| Job | Causa | Prova |
 | --- | --- | --- |
-| `typecheck-1` | `@sistemazero/molda`: `exact` em `ByRoleOptions` nos testes da oficina | mesmo erro na run `51626673155` |
-| `typecheck-2` | `@sistemazero/community-kids`: `faisca/demonstracoes/explorador.ts` (`maior`, `config.shapes` possivelmente indefinidos) | mesmo job vermelho na run `51626673155` |
-| `multiplayer-online-browser` | o passo "Compilar o app Kids…" não compila pelo mesmo erro de tipos do Kids; o ensaio não chegou a rodar | mesmo job vermelho na run `51626673155` |
-| `ci-pacotes` | `member-shell`: `studio-project-opening` e a correção de Computação | mesmas falhas na run `51626673155` |
-| `ci-estudio` | `StudioProjectPlayer` ("Preparando o jogo"), dívida de parâmetros, runtime injetado e payload do Jogo 2D | mesmas sete falhas na run `51626673155` |
-| `ci-demais` | "Testes dos cursos e guardas de vocabulário" (matemática e explorador) | mesmas falhas na run `51626673155` (e na `51603057324`) |
-| `studio-e2e-chromium-1` | `pinta-terrain-scenes.flow.ts` ("Começar: criar o bosque pronto…") | mesma falha na run `51626673155` |
-| `community-kids-e2e` | "Autorizações da criança na Minha família" / "Plataforma Kids por faixa" | job vermelho na run `51626673155` |
-| `community-kids-scenes` | cancelado pelo prazo do job | cancelado igual na run `51626673155` |
-
-O ensaio online no navegador (`multiplayer-online-browser`) com as mudanças desta branch fica para
-quando a staging voltar a compilar o Kids: o corte em T só muda a sala quando o fim do direito
-chega, e os ensaios abrem salas da equipe (sem prazo) e da família com o fim longo.
+| `ci-pacotes` | `@sistemazero/pinta`: `exploradorEditorUi.test.tsx::o que fica como estava > a galeria do Explorador não traz nem baixa arquivo` (prazo de 1 s), nas duas tentativas | mesma falha na staging `7c4f909604`, run `51655795841`; também falha aqui na árvore, com `packages/pinta` idêntico ao da staging juntada |
+| `community-kids-e2e`, `community-kids-scenes` | cancelados pelo prazo de 45 min do job (nas duas tentativas), em telas da Escola e da Família | os dois também cancelados pelo prazo na staging `7c4f909604`, run `51655795841` |
