@@ -22,13 +22,13 @@ criacao-de-jogos-explorador-a02-p01
 
 [interested, animated voice] No jogo é igual: cada personagem tem a sua resposta.
 
-[upbeat, encouraging voice] Toque em Rodar e espere o pássaro voltar. Depois, toque no cachorro e no pássaro.
+[upbeat, encouraging voice] Toque na bandeira verde e espere o pássaro voltar. Depois, toque no cachorro e no pássaro.
 
-**Na tela.** No "Oi! Eu sou a Helena.", a Helena no centro, da cintura para cima, acena. O crachá aparece inteiro. No "O Zappy também veio.", o Zappy entra voando, aceso, e para ao lado da Helena. No "Eu adoro brincar de esconder!", o Zappy fala, batendo as asas; a Helena olha para ele. No "Você vai montar um jogo com um cachorro que responde e um pássaro que some e aparece.", o palco entra ao lado da Helena, com o cachorro e o pássaro. No "Vamos começar?", o palco sai. A Helena olha para a câmera. **Pausa de 1 s.** No "O Dedé e a Debinha fizeram um combinado: cada um tem a sua plaquinha.", o Dedé segura uma plaquinha com um sapato; a Debinha, uma com uma mão aberta. No "Eu toco no sapato, e o Dedé pula.", a Helena toca na plaquinha do sapato. O Dedé pula. A Debinha continua parada. No "E se eu tocar na mão aberta, quem responde?", a mão da Helena para perto da plaquinha da mão aberta, sem tocar. As crianças esperam. **Pausa de 3 s.** No "A Debinha bate palma, e o Dedé fica quieto.", a Helena toca na plaquinha. A Debinha bate palma. O Dedé fica parado e sorri. No "Toque em Rodar e espere o pássaro voltar.", o palco do jogo pronto. Rodar, o botão verde, ganha um contorno. No "Depois, toque no cachorro e no pássaro.", um contorno passa pelo cachorro e pela casa do pássaro.
+**Na tela.** No "Oi! Eu sou a Helena.", a Helena no centro, da cintura para cima, acena. O crachá aparece inteiro. No "O Zappy também veio.", o Zappy entra voando, aceso, e para ao lado da Helena. No "Eu adoro brincar de esconder!", o Zappy fala, batendo as asas; a Helena olha para ele. No "Você vai montar um jogo com um cachorro que responde e um pássaro que some e aparece.", o palco entra ao lado da Helena, com o cachorro e o pássaro. No "Vamos começar?", o palco sai. A Helena olha para a câmera. **Pausa de 1 s.** No "O Dedé e a Debinha fizeram um combinado: cada um tem a sua plaquinha.", o Dedé segura uma plaquinha com um sapato; a Debinha, uma com uma mão aberta. No "Eu toco no sapato, e o Dedé pula.", a Helena toca na plaquinha do sapato. O Dedé pula. A Debinha continua parada. No "E se eu tocar na mão aberta, quem responde?", a mão da Helena para perto da plaquinha da mão aberta, sem tocar. As crianças esperam. **Pausa de 3 s.** No "A Debinha bate palma, e o Dedé fica quieto.", a Helena toca na plaquinha. A Debinha bate palma. O Dedé fica parado e sorri. No "Toque na bandeira verde e espere o pássaro voltar.", o palco do jogo pronto. A mão toca na bandeira verde. O pássaro some e volta. No "Depois, toque no cachorro e no pássaro.", um contorno passa pelo cachorro e pelo pássaro.
 
-**Recado do Zappy na página.** Toque em Rodar e espere o pássaro voltar. Depois, toque nos dois. Eles fazem a mesma coisa?
+**Recado do Zappy na página.** Toque na bandeira verde e espere o pássaro voltar. Depois, toque nos dois. Eles fazem a mesma coisa?
 
-**Na aula.** Toque em Rodar. O pássaro sumiu! Quando ele voltar, toque nele e no cachorro.
+**Na aula.** Toque na bandeira verde. O pássaro sumiu! Quando ele voltar, toque nele e no cachorro.
 
 ## O cachorro responde
 

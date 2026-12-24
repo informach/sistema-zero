@@ -20,6 +20,8 @@ export type VilaOptions = {
   completed?: boolean
   noNext?: boolean
   start?: (level: number) => void
+  /** O nome da saída do mapa (sem ele, "Voltar às bibliotecas"). */
+  exitLabel?: string
   exit?: () => void | Promise<void>
   open?: (game: number) => void | Promise<void>
   submit?: (level: number, play: VilaPlay) => Promise<VilaReply>

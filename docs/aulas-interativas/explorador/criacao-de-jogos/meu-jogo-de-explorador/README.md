@@ -20,7 +20,7 @@ Trilha **Criação de Jogos · Explorador**, item 8 de 8. Serve a quem começa h
 
 | Parte | Vídeo | O que a criança faz |
 | --- | --- | --- |
-| 1. O jogo que falta | `criacao-de-jogos-explorador-a08-p01` | Toque em Rodar e vá tocando no robô. O que a estrela faz quando ele chega? |
+| 1. O jogo que falta | `criacao-de-jogos-explorador-a08-p01` | Toque na bandeira verde e vá tocando no robô. O que a estrela faz quando ele chega? |
 | 2. O seu personagem | `criacao-de-jogos-explorador-a08-p02` | Desenhar no Pinta o personagem que vai entrar no jogo. |
 | 3. O desenho entra no jogo | `criacao-de-jogos-explorador-a08-p03` | Fazer o seu personagem andar uma casa a cada toque. |
 

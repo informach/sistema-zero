@@ -8893,6 +8893,9 @@ export const lessonLearnerInvestigations = members.table(
 export const muralRequests = members.table(
   'mural_requests',
   {
+    review: jsonb('review').$type<
+      import('@sistemazero/core/mural/pedidos').RevisaoMural & { automatico?: boolean }
+    >(),
     id: uuid('id').primaryKey(),
     profileId: uuid('profile_id').notNull(),
     projectId: varchar('project_id', { length: 128 }).notNull(),

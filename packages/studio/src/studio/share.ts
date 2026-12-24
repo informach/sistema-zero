@@ -222,6 +222,7 @@ export interface StudioShareAdapter {
    * preview. O HOST re-resolve a URL no servidor ao publicar (não confia no cliente).
    */
   presetCoverUrl?: string
+  apresentacaoDoModelo?: (nome: string) => string | null
   /**
    * Gera um rascunho CURTO (≤1 parágrafo, PT) via SERVIDOR (chave no servidor).
    * A política da família e a conexão opcional do responsável são resolvidas no servidor. Pode rejeitar/voltar vazio — o

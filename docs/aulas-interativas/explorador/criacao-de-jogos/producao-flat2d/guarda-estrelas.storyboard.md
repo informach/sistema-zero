@@ -20,14 +20,14 @@ Duração estimada: 40 s (pela fala) · Elenco: Helena, Zappy, Dedé criança ·
 | 8 | “Errou uma: devolve uma estrela.” | conjunto | A bola passa ao lado da cesta. Uma estrela sai do mural, mas o lugar dela continua desenhado. | Dedé criança `surpresa` | cenário | perder |
 | 9 | “Com quantas ele ficou?” | conjunto | O mural com uma estrela e dois lugares vazios. **Pausa de 3 s.** | Helena `escuta` | tudo | dar tempo de pensar |
 | 10 | “O placar do jogo faz a mesma conta.” | detalhe | O jogo pronto em cheio, com um contorno no placar vazio. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 11 | “Toque em Rodar.” | detalhe | Rodar, o botão verde em cima do palco, ganha um contorno. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 12 | “Depois, toque na estrela e no pássaro e olhe o placar.” | detalhe | Um contorno passa pela estrela, pelo pássaro e pelo placar. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 11 | “Toque na bandeira verde.” | detalhe | A mão toca na bandeira verde, em cima do palco. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 12 | “Depois, toque na estrela e no pássaro e olhe o placar.” | detalhe | A mão toca na estrela, e o placar sobe. Toca no pássaro, e ele desce. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
 
 **Voz do Zappy:** “Vamos juntar estrelas!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Termina em:** o placar vazio e o contorno em Rodar.
 
-**Acervo usado:** `palco-praia`, `mural-de-estrelas`, `estrela-de-papel`, `estrela-que-sai`, `placar-de-estrelas`, `botao-rodar`, `palco-noite`.
+**Acervo usado:** `palco-praia`, `mural-de-estrelas`, `estrela-de-papel`, `estrela-que-sai`, `placar-de-estrelas`, `botao-rodar`.
 
 ## Clipe criacao-de-jogos-explorador-a04-p02 · Mais uma estrela
 

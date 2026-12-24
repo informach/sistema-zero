@@ -22,6 +22,7 @@ import {
   px,
   Raiz,
 } from './av-c-comum'
+import { BolaArte, CoracaoArte, Encaixada, EstrelaArte, LuaArte, MeiaArte } from './faisca-arte'
 import { type FaiscaAvGameProps, useGuardarJeito } from './faisca-av-kit'
 
 /**
@@ -33,23 +34,13 @@ import { type FaiscaAvGameProps, useGuardarJeito } from './faisca-av-kit'
 type ConfigSorteio = FaiscaGameConfigOf<'sorteio'>
 type Coisa = ConfigSorteio['bag'][number]
 
-const MEIA = 'M34 6H66V56L86 68C96 74 92 94 78 94H46C34 94 30 82 34 72Z'
-const BOLA = 'M50 8a42 42 0 1 0 .1 0z'
-const DESENHO: Record<Coisa, { d: string; f: string; s: string }> = {
-  estrela: {
-    d: 'M50 6l13 28 30 3-23 21 7 30-27-16-27 16 7-30-23-21 30-3z',
-    f: '#ffc02e',
-    s: '#b98100',
-  },
-  lua: { d: 'M60 8a42 42 0 1 0 32 66a34 34 0 1 1-32-66z', f: '#5b7cfa', s: '#1343b8' },
-  coracao: {
-    d: 'M50 88C20 66 8 50 8 32a20 20 0 0 1 42-10a20 20 0 0 1 42 10c0 18-12 34-42 56z',
-    f: '#f368a6',
-    s: '#b8306f',
-  },
-  azul: { d: BOLA, f: '#1b5cf3', s: '#0a2a7a' },
-  vermelho: { d: BOLA, f: '#e8443a', s: '#9e2a22' },
-}
+const COR_DA_COISA = {
+  estrela: '#ffc02e',
+  lua: '#7f8cf5',
+  coracao: '#f0569b',
+  azul: '#2f6df6',
+  vermelho: '#ec4a40',
+} as const satisfies Record<Coisa, string>
 
 function nomeDaCoisa(coisa: Coisa, tema?: ConfigSorteio['theme']) {
   if (coisa === 'azul') return tema === 'meias' ? 'meia azul' : 'bola azul'
@@ -71,33 +62,21 @@ function Desenho({
   tema,
   tamanho,
 }: Readonly<{ coisa: Coisa; tema?: ConfigSorteio['theme']; tamanho: number }>) {
-  const meia = tema === 'meias' && (coisa === 'azul' || coisa === 'vermelho')
-  const desenho = DESENHO[coisa]
+  const cor = COR_DA_COISA[coisa]
   return (
-    <svg
-      viewBox="0 0 100 100"
-      aria-hidden="true"
-      style={{ width: px(tamanho), height: px(tamanho), display: 'block' }}
-    >
-      <path
-        d={meia ? MEIA : desenho.d}
-        fill={desenho.f}
-        stroke={desenho.s}
-        strokeWidth="6"
-        strokeLinejoin="round"
-      />
-      {meia ? <path d="M34 20H66" stroke={desenho.s} strokeWidth="6" fill="none" /> : null}
-      {!meia && (coisa === 'azul' || coisa === 'vermelho') ? (
-        <path
-          d="M30 30q10-12 24-12"
-          stroke="#fff"
-          strokeWidth="7"
-          fill="none"
-          strokeLinecap="round"
-          opacity=".6"
-        />
-      ) : null}
-    </svg>
+    <span style={{ width: px(tamanho), height: px(tamanho), display: 'block' }}>
+      {coisa === 'estrela' ? (
+        <EstrelaArte cor={cor} className="size-full" />
+      ) : coisa === 'lua' ? (
+        <LuaArte cor={cor} className="size-full" />
+      ) : coisa === 'coracao' ? (
+        <CoracaoArte cor={cor} className="size-full" />
+      ) : tema === 'meias' ? (
+        <MeiaArte cor={cor} className="size-full" />
+      ) : (
+        <BolaArte cor={cor} className="size-full" />
+      )}
+    </span>
   )
 }
 
@@ -959,24 +938,12 @@ function NoEscuro({
               className={parL.className}
               style={{ ...parL.style, width: px(110), height: px(138) }}
             >
-              <g transform="translate(-6 10) scale(.8)">
-                <path
-                  d={MEIA}
-                  fill="#1b5cf3"
-                  stroke="#0a2a7a"
-                  strokeWidth="6"
-                  strokeLinejoin="round"
-                />
-              </g>
-              <g transform="translate(40 10) scale(.8)">
-                <path
-                  d={MEIA}
-                  fill="#1b5cf3"
-                  stroke="#0a2a7a"
-                  strokeWidth="6"
-                  strokeLinejoin="round"
-                />
-              </g>
+              <Encaixada x={-6} y={10} lado={80}>
+                <MeiaArte cor="#2f6df6" className="size-full" />
+              </Encaixada>
+              <Encaixada x={40} y={10} lado={80}>
+                <MeiaArte cor="#2f6df6" className="size-full" />
+              </Encaixada>
               <circle cx="60" cy="118" r="22" fill={COR.verde} />
               <path
                 d="M49 118l8 8 14-15"

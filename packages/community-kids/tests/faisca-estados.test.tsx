@@ -4,6 +4,7 @@ import {
   NaoAbriuDaFaixa,
 } from '@sistemazero/member-shell/components/estados/estados-da-faixa'
 import { act, cleanup, fireEvent, render } from '@testing-library/react'
+import type { ReactNode } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 
 let refreshes = 0
@@ -16,8 +17,10 @@ mock.module('next/navigation', () => ({
     },
   }),
 }))
-const { ESPERA_DEMORANDO_MS, FaiscaEspera, FaiscaNaoAbriu, FaiscaPedacoNaoVeio, FaiscaVazio } =
-  await import('../src/components/kids/faisca/faisca-estados')
+const { ESPERA_DEMORANDO_MS, FaiscaNaoAbriu, FaiscaPedacoNaoVeio, FaiscaVazio } = await import(
+  '../src/components/kids/faisca/faisca-estados'
+)
+const { EsperaDaPlataforma } = await import('../src/components/kids/faixa/esperas')
 const { EstadosDaFaixaKids, FaixaDaAula } = await import(
   '../src/components/kids/faixa/estados-da-faixa-kids'
 )
@@ -31,28 +34,35 @@ afterEach(() => {
 
 const PADRAO = <p data-padrao>Carregando o Pinta…</p>
 
-describe('a espera da Faísca', () => {
+describe('a espera das sete faixas', () => {
   // O Ouvir some sem voz no happy-dom: a presença dele é conferida no navegador.
-  test('a figura da ferramenta, "Abrindo o Pinta" e os três pontinhos', () => {
-    const view = render(<FaiscaEspera ferramenta="pinta" />)
+  test('a cena da ferramenta e "Abrindo o Pinta", sem reticências', () => {
+    const view = render(<EsperaDaPlataforma faixa="faisca" momento="pinta" />)
     const espera = view.getByRole('status')
     expect(espera.getAttribute('aria-busy')).toBe('true')
-    expect(espera.getAttribute('data-faisca-estado')).toBe('esperando')
+    expect(espera.getAttribute('data-espera')).toBe('esperando')
     expect(view.getByText('Abrindo o Pinta')).toBeTruthy()
-    expect(espera.querySelectorAll('.fx-pontos > span').length).toBe(3)
-    expect(espera.querySelector('[data-tool-art]') !== null).toBe(true)
-    // Sem reticências: três palavras.
+    expect(espera.querySelector('svg') !== null).toBe(true)
     expect(espera.textContent?.includes('…')).toBe(false)
   })
 
-  test('na aula, o Zappy falando no lugar da figura', () => {
-    const view = render(<FaiscaEspera ferramenta="pinta" zappy />)
-    const espera = view.getByRole('status')
-    expect(espera.querySelector('[data-tool-art]') === null).toBe(true)
-    expect(espera.querySelector('img[src*="speaking"]') !== null).toBe(true)
+  test('do Arquiteto em diante, o cartão sóbrio, sem o Zappy', () => {
+    for (const faixa of ['arquiteto', 'visionario', 'realizador'] as const) {
+      const view = render(<EsperaDaPlataforma faixa={faixa} momento="atividade" />)
+      const espera = view.getByRole('status')
+      expect(espera.getAttribute('data-espera')).toBe('cartao')
+      expect(view.getByText('Abrindo a atividade')).toBeTruthy()
+      expect(espera.querySelector('image') === null).toBe(true)
+      cleanup()
+    }
   })
 
-  test('depois de 8 s diz que está demorando, com "Tentar de novo" e "Chamar um adulto"', () => {
+  test('sem faixa conhecida, a cena (nunca um texto solto)', () => {
+    const view = render(<EsperaDaPlataforma faixa={null} momento="mapa" />)
+    expect(view.getByRole('status').querySelector('image') !== null).toBe(true)
+  })
+
+  function depoisDeOitoSegundos(espera: ReactNode) {
     const relogios: Array<() => void> = []
     const original = window.setTimeout
     window.setTimeout = ((fn: () => void, ms?: number) => {
@@ -60,28 +70,41 @@ describe('a espera da Faísca', () => {
       return 0
     }) as typeof window.setTimeout
     try {
-      let tentativas = 0
-      const view = render(
-        <FaiscaEspera
-          ferramenta="estudio"
-          tentarDeNovo={() => {
-            tentativas += 1
-          }}
-        />,
-      )
+      const view = render(espera)
       expect(view.queryByRole('button', { name: 'Tentar de novo' }) === null).toBe(true)
       act(() => {
         for (const relogio of relogios) relogio()
       })
-      expect(view.getByRole('status').getAttribute('data-faisca-estado')).toBe('demorando')
-      expect(view.getByText('Está demorando um pouco.')).toBeTruthy()
-      // A espera continua por trás.
-      expect(view.getByText('Abrindo o Estúdio')).toBeTruthy()
-      fireEvent.click(view.getByRole('button', { name: 'Tentar de novo' }))
-      expect(tentativas).toBe(1)
-      expect(view.getByRole('button', { name: 'Chamar um adulto' })).toBeTruthy()
+      return view
     } finally {
       window.setTimeout = original
+    }
+  }
+
+  test('depois de 8 s, as faixas pequenas têm "Tentar de novo" e "Chamar um adulto"', () => {
+    let tentativas = 0
+    const view = depoisDeOitoSegundos(
+      <EsperaDaPlataforma
+        faixa="explorador"
+        momento="estudio"
+        tentarDeNovo={() => {
+          tentativas += 1
+        }}
+      />,
+    )
+    expect(view.getByRole('status').getAttribute('data-espera')).toBe('demorando')
+    expect(view.getByText('Está demorando um pouco.')).toBeTruthy()
+    fireEvent.click(view.getByRole('button', { name: 'Tentar de novo' }))
+    expect(tentativas).toBe(1)
+    expect(view.getByRole('button', { name: 'Chamar um adulto' })).toBeTruthy()
+  })
+
+  test('depois de 8 s, do Construtor em diante a saída é "Voltar"', () => {
+    for (const faixa of ['construtor', 'inventor', 'visionario'] as const) {
+      const view = depoisDeOitoSegundos(<EsperaDaPlataforma faixa={faixa} />)
+      expect(view.getByRole('button', { name: 'Voltar' })).toBeTruthy()
+      expect(view.queryByRole('button', { name: 'Chamar um adulto' }) === null).toBe(true)
+      cleanup()
     }
   })
 })
@@ -138,35 +161,28 @@ describe('os estados do member-shell escolhem pela faixa', () => {
     expect(view.container.querySelector('[data-padrao]') !== null).toBe(true)
   })
 
-  test('com o provedor e a raiz sem faixa, a espera de sempre', () => {
-    const view = render(
-      <EstadosDaFaixaKids>
-        <EsperaDaFaixa ferramenta="pinta" padrao={PADRAO} />
-      </EstadosDaFaixaKids>,
-    )
-    expect(view.container.querySelector('[data-padrao]') !== null).toBe(true)
-  })
-
-  test('com a raiz na Faísca, a peça da Faísca; e ela acompanha a raiz', async () => {
+  test('com o provedor, a cena da faixa no lugar do texto; e ela acompanha a raiz', async () => {
     document.documentElement.dataset.szFaixaPlataforma = 'faisca'
     const view = render(
       <EstadosDaFaixaKids>
-        <EsperaDaFaixa ferramenta="pinta" padrao={PADRAO} />
+        <EsperaDaFaixa ferramenta="atividade" padrao={PADRAO} />
       </EstadosDaFaixaKids>,
     )
-    expect(view.getByText('Abrindo o Pinta')).toBeTruthy()
+    expect(view.container.querySelector('[data-padrao]') === null).toBe(true)
+    const titulo = () => view.getByRole('heading', { name: 'Abrindo a atividade' }).className
+    const naFaisca = titulo()
     await act(async () => {
-      document.documentElement.dataset.szFaixaPlataforma = 'explorador'
+      document.documentElement.dataset.szFaixaPlataforma = 'inventor'
       await new Promise((resolve) => setTimeout(resolve, 0))
     })
-    expect(view.container.querySelector('[data-padrao]') !== null).toBe(true)
+    expect(titulo() === naFaisca).toBe(false)
   })
 
   test('na aula vale a faixa da aula, não a da raiz', () => {
     document.documentElement.dataset.szFaixaPlataforma = 'explorador'
     const view = render(
       <EstadosDaFaixaKids>
-        <FaixaDaAula visual="faisca">
+        <FaixaDaAula band="faisca">
           <NaoAbriuDaFaixa
             ferramenta="pinta"
             titulo="Seu desenho não abriu"
@@ -192,13 +208,23 @@ describe('os estados do member-shell escolhem pela faixa', () => {
     expect(view.getByText('Suas criações continuam guardadas.')).toBeTruthy()
   })
 
-  test('no servidor a espera da rota é a de sempre (a troca vem com a raiz marcada)', () => {
+  test('no servidor a espera da rota já é a cena (a faixa vem do `PlatformSupports`)', () => {
     const markup = renderToStaticMarkup(
       <EstadosDaFaixaKids>
         <EmbeddedAppLoadingBody label="Carregando o Pinta…" ferramenta="pinta" />
       </EstadosDaFaixaKids>,
     )
-    expect(markup.includes('Carregando o Pinta…')).toBe(true)
-    expect(markup.includes('Abrindo o Pinta')).toBe(false)
+    expect(markup.includes('Abrindo o Pinta')).toBe(true)
+    expect(markup.includes('Carregando o Pinta…')).toBe(false)
+  })
+
+  test('a linha dentro de um bloco não vira uma página', () => {
+    const view = render(
+      <EstadosDaFaixaKids>
+        <EsperaDaFaixa ferramenta="confere" lugar="linha" />
+      </EstadosDaFaixaKids>,
+    )
+    expect(view.getByRole('status').getAttribute('data-espera')).toBe('linha')
+    expect(view.getByText('Estou conferindo o seu jogo')).toBeTruthy()
   })
 })

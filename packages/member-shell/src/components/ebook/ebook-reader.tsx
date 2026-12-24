@@ -3,6 +3,7 @@
 import { Button } from '@sistemazero/ui/button'
 import type { PDFDocumentLoadingTask, PDFDocumentProxy, RenderTask } from 'pdfjs-dist'
 import { useEffect, useRef, useState } from 'react'
+import { EsperaDaFaixa } from '../estados/estados-da-faixa'
 import { fetchPdf, loadPdfjs } from './pdf-source'
 
 /** The same protected PDF, rendered one page at a time without WebGL. */
@@ -145,7 +146,7 @@ function ReaderSession({ pdfUrl, onOpened }: { pdfUrl: string; onOpened: () => v
           </Button>
         </p>
       ) : (
-        !ready && <p role="status">Preparando a página…</p>
+        !ready && <EsperaDaFaixa ferramenta="livro" lugar="linha" frase="Preparando a página" />
       )}
       <div className="overflow-auto" style={{ maxHeight: '75vh' }}>
         <canvas

@@ -13,6 +13,7 @@ import {
 } from '@sistemazero/core/activity-games/explorador/v1'
 import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { cn } from '../../../../lib/cn'
+import { CriancaCorpo } from '../faisca-arte'
 import { QuadroI } from './i1-pecas'
 import { BALOO, COR, em, NUNITO, useRetrato } from './m1-pecas'
 import { PlacaConferir } from './placa-conferir'
@@ -42,8 +43,8 @@ const ANEL_OFF = `0 0 0 3px ${COR.borda}, 0 6px 0 3px ${COR.bordaFundo}`
 const LARANJA = '#ff8a3d'
 const LARANJA_ESCURO = '#c2410c'
 
-/** O bonequinho da fila (todos iguais; a roupa muda de cor). */
-function Boneco({ roupa }: Readonly<{ roupa: string }>) {
+/** O bonequinho da fila (cada um com o seu cabelo; a roupa diz quem já foi contado). */
+function Boneco({ roupa, indice }: Readonly<{ roupa: string; indice: number }>) {
   return (
     <svg
       width="100%"
@@ -52,15 +53,7 @@ function Boneco({ roupa }: Readonly<{ roupa: string }>) {
       aria-hidden="true"
       style={{ display: 'block' }}
     >
-      <circle cx="32" cy="18" r="13" fill="#f2c9a0" stroke={COR.tinta} strokeWidth="3" />
-      <path d="M19 15 Q32 0 45 15" fill="#5a3b22" />
-      <path
-        d="M12 68 L12 46 Q12 33 32 33 Q52 33 52 46 L52 68 Z"
-        fill={roupa}
-        stroke={COR.tinta}
-        strokeWidth="3"
-        strokeLinejoin="round"
-      />
+      <CriancaCorpo indice={indice} roupa={roupa} />
     </svg>
   )
 }
@@ -231,7 +224,7 @@ function Fila({
               className="size-full select-none object-cover object-top"
             />
           ) : (
-            <Boneco roupa={eu ? LARANJA : certo ? COR.amarelo : '#7ea0ee'} />
+            <Boneco indice={i} roupa={eu ? LARANJA : certo ? COR.amarelo : '#7ea0ee'} />
           )}
           {eu && teo ? (
             <span
@@ -867,15 +860,7 @@ export function FilaCartao({ lugar, direita }: Readonly<{ lugar: number; direita
       transform={`translate(${x} ${y}) scale(${(w / 64).toFixed(3)} ${(h / 72).toFixed(3)})`}
       opacity={op}
     >
-      <circle cx="32" cy="18" r="13" fill="#f2c9a0" stroke={COR.tinta} strokeWidth="3" />
-      <path d="M19 15 Q32 0 45 15" fill="#5a3b22" />
-      <path
-        d="M12 68 L12 46 Q12 33 32 33 Q52 33 52 46 L52 68 Z"
-        fill={cor}
-        stroke={COR.tinta}
-        strokeWidth="3"
-        strokeLinejoin="round"
-      />
+      <CriancaCorpo indice={x % 5} roupa={cor} />
     </g>
   )
   const seta = (

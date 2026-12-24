@@ -180,12 +180,15 @@ function Torres({ config, play, disabled, marks, onPlay, onDecide, onSay, retrat
     }
     passar(sel, i)
   }
-  const drag = useFaiscaDrag((item, target) => {
-    if (e2 || ok1 || disabled) return
-    const i = Number(item.slice(6))
-    const j = Number(target.slice(6))
-    if (target.startsWith('torre-') && i !== j) passar(i, j)
-  })
+  const drag = useFaiscaDrag(
+    (item, target) => {
+      if (e2 || ok1 || disabled) return
+      const i = Number(item.slice(6))
+      const j = Number(target.slice(6))
+      if (target.startsWith('torre-') && i !== j) passar(i, j)
+    },
+    { pode: (item, alvo) => alvo !== item },
+  )
   function nivelar() {
     if (disabled) return
     if (!liberado) {

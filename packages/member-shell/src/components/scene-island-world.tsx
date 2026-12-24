@@ -2,6 +2,7 @@
 import { ISLAND_CONTACT, type IslandState } from '@sistemazero/core/learning/scene'
 import { useEffect, useRef, useState } from 'react'
 import type * as THREE from 'three'
+import { EsperaDaFaixa } from './estados/estados-da-faixa'
 import { carregarIlhaDoJogo } from './scene-ilha-glb'
 
 const viewNames = { front: 'Vista de frente', side: 'Vista de lado', top: 'Vista de cima' }
@@ -202,7 +203,9 @@ export function IslandWorld({
     <div className="sz-island-world" data-ready={status === 'ready'}>
       <div ref={host} className="sz-island-canvas" />
       <span className="sz-island-view">{viewNames[state.view]}</span>
-      {status === 'loading' && <p role="status">Preparando a ilha…</p>}
+      {status === 'loading' && (
+        <EsperaDaFaixa ferramenta="pecas" lugar="linha" frase="Preparando a ilha" />
+      )}
       {status === 'error' && (
         <p role="alert">Não foi possível abrir a cena 3D. Reabra a aula para tentar novamente.</p>
       )}

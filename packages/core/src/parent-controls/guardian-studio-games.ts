@@ -15,8 +15,9 @@ import {
  * de vez; o nome novo que o adulto escolhe vale na próxima vez que a criança abrir o Estúdio (o
  * aparelho dela renomeia como dona: o adulto nunca grava nas criações da criança).
  *
- * - Marca `removed`: a criança grava (na própria sessão), o adulto resolve com `restored`, o aparelho
- *   resolve com `deleted` depois de `GUARDIAN_STUDIO_REMOVED_DAYS`.
+ * - Marca `removed`: a criança grava (na própria sessão), o adulto ou a própria criança resolve com
+ *   `restored` dentro do prazo, o aparelho resolve com `deleted` depois de
+ *   `GUARDIAN_STUDIO_REMOVED_DAYS`.
  * - Marca `rename`: o adulto grava (`manage_consents`), o aparelho resolve com `applied`; um nome
  *   novo troca o que esperava (`replaced`) e o adulto pode desistir (`canceled`).
  */
@@ -208,9 +209,14 @@ export const StudioGameRemoveInputSchema = z.strictObject({
   name: z.string().min(1).max(200),
 })
 
-/** O aparelho da criança fez o que a marca pedia. */
+/**
+ * O lado da criança de uma marca: o aparelho apagou de vez (`deleted`), aplicou o nome novo
+ * (`applied`) ou ela trouxe a criação de volta da caixa "Tirei daqui" (`restored`, 24/12/2026).
+ */
+export const STUDIO_GAME_MARK_CHILD_RESOLUTIONS = ['deleted', 'applied', 'restored'] as const
+export type StudioGameMarkChildResolution = (typeof STUDIO_GAME_MARK_CHILD_RESOLUTIONS)[number]
 export const StudioGameMarkResolveInputSchema = z.strictObject({
-  resolution: z.enum(['deleted', 'applied']),
+  resolution: z.enum(STUDIO_GAME_MARK_CHILD_RESOLUTIONS),
 })
 export const StudioGameMarkResolvedSchema = z.strictObject({
   id: IdentityUuidSchema,

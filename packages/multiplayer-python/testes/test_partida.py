@@ -142,11 +142,14 @@ class SzNativo(unittest.TestCase):
     def test_rodada_recomecada_encerra_a_execucao_com_a_frase(self):
         self.girar(2)
         self.sala.comando('r')
-        with self.assertRaises(FimDaPartida) as fim:
-            esperar(lambda: self.girar() or False, tempo=5, mensagem='o fim')
-        self.assertEqual(fim.exception.motivo, 'recomecou')
-        with self.assertRaisesRegex(RuntimeError, 'não está disponível'):
-            self.partidas[0].sz.my_player()
+        # A rede pode entregar o encerramento a um cliente antes dos outros.
+        for partida in self.partidas:
+            with self.assertRaises(FimDaPartida) as fim:
+                esperar(lambda: partida.ponto_seguro(time.monotonic()) or False,
+                        tempo=5, mensagem='o fim')
+            self.assertEqual(fim.exception.motivo, 'recomecou')
+            with self.assertRaisesRegex(RuntimeError, 'não está disponível'):
+                partida.sz.my_player()
 
 
 if __name__ == '__main__':

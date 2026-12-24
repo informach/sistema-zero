@@ -16,6 +16,7 @@ import { isActivityPiecesAnswered } from '@sistemazero/core/activity-pieces'
 import { Button } from '@sistemazero/ui/button'
 import { CheckCircle2, Lightbulb, Save } from 'lucide-react'
 import { lazy, type Ref, Suspense, useEffect, useImperativeHandle, useRef, useState } from 'react'
+import { EsperaDaFaixa } from '../estados/estados-da-faixa'
 import { ZappyStill } from '../lesson-ui/mascot'
 import { VoiceInputButton } from '../voice-input/voice-input-button'
 import { ZappyOuvirButton } from '../zappy-ouvir-button'
@@ -366,7 +367,7 @@ export function ActivityInteractiveWorkspace({
         <ZappyOuvirButton textos={instructionsToRead} rotulo="Ouvir as instruções" />
       </div>
       {!delayedFeedback && interaction.representationTools === 'math-board' ? (
-        <Suspense fallback={<p role="status">Preparando as peças…</p>}>
+        <Suspense fallback={<EsperaDaFaixa ferramenta="pecas" lugar="parte" />}>
           <MathRepresentationBoard
             key={`${attemptId}:${stepId}`}
             draftKey={`${attemptId}:${stepId}`}

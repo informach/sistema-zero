@@ -4,6 +4,7 @@ import { faiscaWeightOf } from '@sistemazero/core/activity-games'
 import type { ReactNode } from 'react'
 import { cn } from '../../../lib/cn'
 import { ANEL_ACESO, BALOO, Cena, COR, Encolhe } from './av-a-pecas'
+import { Encaixada, MacaArte, Rostinho } from './faisca-arte'
 import type { FaiscaAvGameProps } from './faisca-av-kit'
 import { useFaiscaDrag } from './faisca-game-kit'
 
@@ -54,18 +55,25 @@ const VB: Record<Peca, readonly [number, number]> = {
 function Caixa({ w, h, cor }: Readonly<{ w: number; h: number; cor: string }>) {
   return (
     <>
-      <rect
-        x="3"
-        y="3"
-        width={w - 6}
-        height={h - 6}
-        rx="6"
-        fill={cor}
-        stroke="#8a5a2b"
-        strokeWidth="4"
+      <rect x="3" y="3" width={w - 6} height={h - 6} rx="6" fill={cor} />
+      <path
+        d={`M${w * 0.66} 3 H ${w - 9} a6 6 0 0 1 6 6 V ${h - 9} a6 6 0 0 1 -6 6 H ${w * 0.66} z`}
+        fill="#000"
+        opacity="0.1"
       />
-      <path d={`M${w / 2} 3 V ${h - 3}`} stroke="#f6e7cf" strokeWidth={Math.max(6, w / 8)} />
-      <path d={`M3 ${h * 0.34} H ${w - 3}`} stroke="#8a5a2b" strokeWidth="3" />
+      <path
+        d={`M3 9 a6 6 0 0 1 6 -6 H ${w - 9} a6 6 0 0 1 6 6 V ${h * 0.3} H 3 z`}
+        fill="#fff"
+        opacity="0.28"
+      />
+      <path d={`M${w / 2} 3 V ${h * 0.56}`} stroke="#fff1d6" strokeWidth={Math.max(6, w / 7)} />
+      <path
+        d={`M${w - 22} ${h - 14} h 10 M${w - 22} ${h - 20} h 10`}
+        stroke="#8a5a2b"
+        strokeWidth="2.6"
+        strokeLinecap="round"
+        opacity="0.55"
+      />
     </>
   )
 }
@@ -75,69 +83,43 @@ function Arte({ peca }: Readonly<{ peca: Peca }>): ReactNode {
   switch (peca) {
     case 'maca':
       return (
-        <>
-          <path
-            d="M29 14 C 12 4, 2 22, 6 36 C 10 52, 22 56, 29 52 C 36 56, 48 52, 52 36 C 56 22, 46 4, 29 14z"
-            fill="#cf2a2a"
-          />
-          <path
-            d="M29 14 q 2 -8 6 -12"
-            stroke="#6b3e1f"
-            strokeWidth="4"
-            fill="none"
-            strokeLinecap="round"
-          />
-          <ellipse cx="38" cy="7" rx="8" ry="4" fill="#45a85f" transform="rotate(-25 38 7)" />
-          <ellipse cx="18" cy="26" rx="5" ry="8" fill="#fff" opacity=".4" />
-        </>
+        <Encaixada x={-2} y={-1} lado={62}>
+          <MacaArte className="size-full" />
+        </Encaixada>
       )
     case 'aba':
       return (
         <>
           <path
-            d="M26 28 L 12 6 L 22 14 L 26 0 L 30 14 L 40 6 Z"
-            fill="#45a85f"
-            stroke="#2e7d43"
-            strokeWidth="3"
-            strokeLinejoin="round"
+            d="M26 30 q-4 -14 -15 -20 q10 0 13 5 q-1 -9 2 -15 q3 6 2 15 q3 -5 13 -5 q-11 6 -15 20 z"
+            fill="#4cb857"
           />
-          <ellipse
-            cx="26"
-            cy="51"
-            rx="21"
-            ry="23"
-            fill="#f4b400"
-            stroke="#b97d00"
-            strokeWidth="4"
-          />
+          <path d="M26 0 q3 6 2 15 q3 -5 13 -5 q-11 6 -15 20 z" fill="#2f9e4f" />
+          <ellipse cx="26" cy="51" rx="21" ry="24" fill="#ffc53d" />
+          <path d="M34 28.8 a21 24 0 0 1 -8 46.2 q18 -18 8 -46.2 z" fill="#eda21e" />
           <path
-            d="M14 38 L 36 64 M10 50 L 26 70 M22 30 L 42 54 M38 38 L 14 64 M42 50 L 28 70 M30 30 L 10 52"
-            stroke="#b97d00"
-            strokeWidth="2.5"
+            d="M12 34 l5 5 M36 34 l5 5 M10 64 l5 -4 M37 66 l5 -4 M24 68 l4 4"
+            stroke="#d1860f"
+            strokeWidth="3"
             strokeLinecap="round"
           />
+          <Rostinho x={26} y={48} abre={8} raio={3} sorriso={4.4} />
         </>
       )
     case 'mel':
       return (
         <>
-          <ellipse
-            cx="55"
-            cy="38"
-            rx="52"
-            ry="34"
-            fill="#2e9d57"
-            stroke="#1d6b3b"
-            strokeWidth="4"
-          />
+          <ellipse cx="55" cy="39" rx="52" ry="35" fill="#3fae5a" />
+          <path d="M74 6.4 a52 35 0 0 1 -19 67.6 q42 -20 19 -67.6 z" fill="#2b8f47" />
           <path
-            d="M20 22 q 6 16 0 34 M40 9 q 8 28 0 58 M62 6 q 8 30 0 62 M84 14 q 8 24 0 48"
-            stroke="#1d6b3b"
-            strokeWidth="5"
+            d="M21 16 q7 22 0 46 M39 7 q6 8 5 14 M39 71 q6 -8 5 -13 M86 14 q8 24 0 50 M69 7 q-5 8 -4 14 M69 71 q-5 -8 -4 -13"
+            stroke="#1f7a3c"
+            strokeWidth="6"
             fill="none"
             strokeLinecap="round"
           />
-          <ellipse cx="34" cy="22" rx="12" ry="6" fill="#fff" opacity=".3" />
+          <ellipse cx="33" cy="20" rx="11" ry="5" fill="#fff" opacity=".35" />
+          <Rostinho x={55} y={36} abre={13} raio={4.6} sorriso={6.5} />
         </>
       )
     case 'cg':
@@ -278,11 +260,14 @@ export function BalancaFrutasView({
           : 'Ficou reta! Conte as frutas e escolha no cartão.',
       )
   }
-  const drag = useFaiscaDrag((item, target) => {
-    const [lado, tipo] = item.split('-')
-    if (lado === 'cesta' && target === 'prato') mudar(Number(tipo), 1)
-    if (lado === 'prato' && target === 'cesta') mudar(Number(tipo), -1)
-  })
+  const drag = useFaiscaDrag(
+    (item, target) => {
+      const [lado, tipo] = item.split('-')
+      if (lado === 'cesta' && target === 'prato') mudar(Number(tipo), 1)
+      if (lado === 'prato' && target === 'cesta') mudar(Number(tipo), -1)
+    },
+    { pode: (item, alvo) => alvo === (item.startsWith('cesta') ? 'prato' : 'cesta') },
+  )
 
   // As peças da cesta e do prato: a k-ésima de cada tipo está no prato se k < pan[tipo].
   type Item = { tipo: number; k: number; noPrato: boolean; x: number; y: number }

@@ -9,6 +9,7 @@ import { Button } from '@sistemazero/ui/button'
 import Link from 'next/link'
 import { useCallback } from 'react'
 import { sessionFetch } from '../../lib/session-fetch'
+import { EsqueletoDeLinhas } from '../estados/esqueletos-de-lista'
 import { useCataloguePage } from './catalogue-page'
 
 const key = (item: ActivityAssessmentCandidate) => item.activityId
@@ -64,7 +65,7 @@ export function ActivityAssessmentList({
           </Button>
         </p>
       ) : null}
-      {list.loading ? <p role="status">Consultando avaliações...</p> : null}
+      {list.loading ? <EsqueletoDeLinhas frase="Buscando as avaliações" quantas={3} /> : null}
       {list.page?.items.map((item) => (
         <article key={item.activityId} className="rounded-2xl border border-border bg-card p-4">
           <h3 className="font-semibold">{item.title}</h3>

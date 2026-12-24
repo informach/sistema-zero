@@ -1,5 +1,9 @@
 import { isReadonlyImpersonation } from '@sistemazero/member-shell/lib/act'
-import { learnerTools, learnerToolsForSession } from '@sistemazero/member-shell/lib/learner-tools'
+import {
+  hasTool,
+  learnerTools,
+  learnerToolsForSession,
+} from '@sistemazero/member-shell/lib/learner-tools'
 import { isPrivilegedRole } from '@sistemazero/member-shell/lib/studio-tier'
 import { studioExampleFilesBase } from '@sistemazero/member-shell/server/studio-example-files'
 import { canShowPythonCreation } from '@sistemazero/member-shell/server/studio-unlocks'
@@ -19,6 +23,7 @@ import { childMayOpenRooms } from '@/server/multiplayer-kids'
 import { getSession } from '@/server/session'
 import { studioGate } from '@/server/studio-gate'
 import { prepareStudioServices } from '@/server/studio-services'
+import { vozDoNome } from '@/server/voz-do-nome'
 
 export const dynamic = 'force-dynamic'
 
@@ -85,6 +90,7 @@ export default async function EstudioPage({
             <KidsBandLockedTool
               tool="estudio"
               opensAt={toolOpensAtBand('estudio-completo', tools)}
+              moldaAberto={moldaOwned && hasTool(tools, 'molda')}
             />
           )
         }
@@ -92,7 +98,11 @@ export default async function EstudioPage({
     )
   }
   const { tier } = gate
-  const services = await readServices(session, tools, gam.body)
+  // No Explorador, falar o nome do jogo não depende do Zappy.
+  const [services, falaDoNome] = await Promise.all([
+    readServices(session, tools, gam.body),
+    vozDoNome(tools.band, session),
+  ])
   // Exemplos prontos (vitrine + "Exemplos clássicos") aparecem SÓ p/ a EQUIPE
   // interna (superadmin/admin/staff), enquanto a usuária valida o catálogo — o
   // cliente segue sem eles. Deriva do PAPEL da conta, não do rank: uma criança
@@ -102,6 +112,7 @@ export default async function EstudioPage({
     <StudioFullClient
       viewerId={session?.id ?? null}
       {...services}
+      voiceInputEnabled={services.voiceInputEnabled || falaDoNome}
       tier={tier}
       preferencesReadOnly={isReadonlyImpersonation(session)}
       showExamples={showExamples}

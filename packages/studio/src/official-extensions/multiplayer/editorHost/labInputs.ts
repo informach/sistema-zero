@@ -30,6 +30,7 @@ export type LabProblemCode =
   | 'python'
   | 'engine'
   | 'kernel'
+  | 'kernel-tampered'
   | 'rules'
   | 'unsaved'
   | 'loading'
@@ -145,7 +146,10 @@ export const labSourceKey = projectSourceKey
 
 /**
  * O kernel qualificado, servido pelo app em `/multiplayer/` (copiado no build) e conferido aqui
- * pelo hash antes de qualquer sala abrir. Um arquivo diferente do qualificado nunca roda.
+ * pelo hash antes de qualquer sala abrir. Um arquivo diferente do qualificado nunca roda: ele é
+ * recusado com `kernel-tampered` (frase própria, que pede para recarregar a página). O hash é o
+ * kernel atual do manifesto do lançamento (`multiplayer-sim/releases/`, MP-53); o app também
+ * serve os kernels retidos, para que uma página aberta antes da atualização siga com o dela.
  */
 export async function loadCommittedKernel(
   fetcher: (url: string, init: RequestInit) => Promise<Response> = (url, init) => fetch(url, init),
@@ -163,7 +167,10 @@ export async function loadCommittedKernel(
   const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes.slice()))
   const hash = Array.from(digest, (b) => b.toString(16).padStart(2, '0')).join('')
   if (hash !== COMMITTED_KERNEL_HASH)
-    throw new LabProblem('kernel', 'O arquivo recebido não é o kernel qualificado.')
+    throw new LabProblem(
+      'kernel-tampered',
+      `O arquivo recebido (${hash.slice(0, 12)}) não é o kernel ${COMMITTED_KERNEL_HASH.slice(0, 12)} deste lançamento.`,
+    )
   return { bytes, hash }
 }
 

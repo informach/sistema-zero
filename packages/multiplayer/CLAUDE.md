@@ -226,7 +226,9 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   até a próxima medição (`measured_epoch`). Uma regra automática que não pode valer é recusada
   naquele tick e informada uma vez ao operador; só os limites encerram a sala. Mudou o Rust: o job
   `multiplayer-kernel` reprova e guarda o `multiplayer-kernel-candidato-<sha>`; versione o WASM em
-  `multiplayer-sim/kernel/`, o `wasmHash` do `compatibility.lock.json` e `committedKernel.ts`.
+  `multiplayer-sim/kernel/`, o `wasmHash` do `compatibility.lock.json` e `committedKernel.ts`, e corte
+  um lançamento novo em `multiplayer-sim/releases/` com o kernel anterior retido (MP-53,
+  `docs/operacao/multiplayer/pacote-local.md`).
 - **O kernel nunca roda na thread do Colyseus.** Só pelo `KernelProcessPool` (processo filho,
   quadros com tamanho na frente). O processo nasce com `kernelProcessEnvironment()`: nenhuma
   variável do serviço. Resposta fora do pedido em voo derruba o processo.

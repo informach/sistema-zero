@@ -21,10 +21,18 @@ import {
   serializeSeen,
 } from '@/lib/track-celebrations'
 import type { GamificationMeView } from '@/lib/types'
+import {
+  ChegouAoExplorador,
+  FerramentaNovaDoExplorador,
+  FoiAlemDoExplorador,
+  TrilhaCompletaDoExplorador,
+} from './explorador/momentos'
 import { useChildOverlayState } from './platform-renovation-notice'
 import { ToolsCelebration } from './tools-celebration'
 import {
   BandNewCelebration,
+  dadosDaTrilha,
+  dadosDoDesafio,
   TrackCompleteCelebration,
   WentBeyondCelebration,
 } from './track-celebrations'
@@ -111,6 +119,7 @@ export function CelebrationWatcher({
   view = null,
   catalog = null,
   rankingShown = true,
+  explorador = false,
 }: {
   toolsRevision: string | null
   /** `null` = consulta desconhecida; `false` = produto não adquirido. */
@@ -126,6 +135,8 @@ export function CelebrationWatcher({
   view?: LearnerTracksView | null
   catalog?: AgeBandsCatalog | null
   rankingShown?: boolean
+  /** A criança está no Explorador: as festas são as da faixa (24/12/2026). */
+  explorador?: boolean
 }) {
   const [queue, setQueue] = useState<PendingCelebration[]>([])
   // O que já foi celebrado nesta aba: com o armazenamento do aparelho bloqueado, a festa fechada
@@ -174,6 +185,31 @@ export function CelebrationWatcher({
       markSeen(profileKey, current.keys)
       setQueue((items) => items.slice(1))
     }
+    if (current.kind === 'band' && current.band.band === 'explorador')
+      return (
+        <ChegouAoExplorador
+          faixa={current.band}
+          nome={name}
+          mostraLiga={rankingShown}
+          onClose={close}
+        />
+      )
+    if (current.kind === 'track' && explorador)
+      return (
+        <TrilhaCompletaDoExplorador
+          reward={current.reward}
+          {...dadosDaTrilha(current.reward, view, badges)}
+          onClose={close}
+        />
+      )
+    if (current.kind === 'challenge' && explorador)
+      return (
+        <FoiAlemDoExplorador
+          reward={current.reward}
+          {...dadosDoDesafio(current.reward, view, catalog, badges)}
+          onClose={close}
+        />
+      )
     if (current.kind === 'band')
       return (
         <BandNewCelebration
@@ -205,6 +241,9 @@ export function CelebrationWatcher({
       />
     )
   }
-  if (toolsGain) return <ToolsCelebration gain={toolsGain} onClose={() => setToolsGain(null)} />
+  if (toolsGain) {
+    const Festa = explorador ? FerramentaNovaDoExplorador : ToolsCelebration
+    return <Festa gain={toolsGain} onClose={() => setToolsGain(null)} />
+  }
   return null
 }

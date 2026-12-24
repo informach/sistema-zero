@@ -54,6 +54,25 @@ describe('FirstStepsTour', () => {
     expect(screen.queryByRole('button', { name: 'Próximo' })).toBeNull()
   })
 
+  it('na mesa vazia do Explorador, o balão fica embaixo do "Começar" tracejado', async () => {
+    const box = (element: Element, rect: DOMRect) => {
+      element.getBoundingClientRect = () => rect
+      document.body.append(element)
+    }
+    const palette = Object.assign(document.createElement('div'), { className: 'blocklyToolbox' })
+    const starter = Object.assign(document.createElement('div'), { className: 'sz-cv-fantasma' })
+    box(palette, new DOMRect(0, 80, 156, 700))
+    box(starter, new DOMRect(178, 103, 299, 86))
+    try {
+      mount(true, true)
+      await wait(1400)
+      expect(screen.getByRole('dialog').style.top).toBe('201px')
+    } finally {
+      palette.remove()
+      starter.remove()
+    }
+  })
+
   it('quatro balões; "Pular" encerra e não volta mais neste perfil', async () => {
     const first = mount(true)
     await wait(1400)

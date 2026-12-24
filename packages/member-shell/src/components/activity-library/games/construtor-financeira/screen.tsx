@@ -6,6 +6,7 @@ import type {
 import type { InventorPlay } from '@sistemazero/core/activity-games/inventor-financas'
 import { lazy, type ReactNode, Suspense, useEffect, useRef } from 'react'
 import { registerLessonMedia, requestLessonMediaFocus } from '../../../../lib/lesson-media-focus'
+import { EsperaDaFaixa } from '../../../estados/estados-da-faixa'
 import { useNarracaoZappy } from '../../../use-narracao-zappy'
 
 export type FinanceEdition =
@@ -163,7 +164,7 @@ const Screen = lazy(async () => {
 })
 export function FinanceScreen(props: Options) {
   return (
-    <Suspense fallback={<p role="status">Abrindo a atividade…</p>}>
+    <Suspense fallback={<EsperaDaFaixa ferramenta="mapa" />}>
       <Screen {...props} />
     </Suspense>
   )

@@ -5,6 +5,7 @@ import { createProToolchainPreparer } from '../../lib/pro-toolchain'
 import { sessionFetch } from '../../lib/session-fetch'
 import { authorizeJavaScriptCreation } from '../../lib/studio-javascript-creation'
 import { createStudentTestsServer } from '../../lib/studio-student-tests'
+import { EsperaDaFaixa } from '../estados/estados-da-faixa'
 import '@sistemazero/studio/styles.css'
 import type {
   EditableStudioProject as Project,
@@ -19,7 +20,6 @@ import type {
   StudioTutorConfig,
 } from '@sistemazero/studio'
 import { Button } from '@sistemazero/ui/button'
-import { Spinner } from '@sistemazero/ui/spinner'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   assertPensaJavaScriptProject,
@@ -315,11 +315,7 @@ function StudioProEditorSession({
   }
 
   if (state.kind !== 'ready' || !mod) {
-    return (
-      <div className="flex h-full w-full items-center justify-center gap-2 text-muted-foreground text-sm">
-        <Spinner /> Carregando o modo Código…
-      </div>
-    )
+    return <EsperaDaFaixa ferramenta="estudio" frase="Abrindo o modo Código" />
   }
 
   const StudioEditor = mod.StudioEditor

@@ -18,7 +18,7 @@ export interface StudioGameMarksClient {
   /** A criança tirou o jogo da galeria (depois do Desfazer). */
   remove(itemId: string, name: string): Promise<void>
   /** O aparelho apagou o jogo de vez (`deleted`) ou aplicou o nome novo (`applied`). */
-  resolve(markId: string, resolution: 'deleted' | 'applied'): Promise<void>
+  resolve(markId: string, resolution: 'deleted' | 'applied' | 'restored'): Promise<void>
 }
 
 /**

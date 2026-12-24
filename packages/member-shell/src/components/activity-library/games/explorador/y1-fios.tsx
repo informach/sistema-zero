@@ -129,6 +129,7 @@ export function ReaFiosGame({
     onSay(reaFiosFala.soltouFora)
     tremer('fio')
   })
+  const aceso = arrasto.previa((_item, dx) => (Math.abs(DESL + dx) < 44 ? true : null))
 
   const passo = acertou ? 3 : alinhado ? 2 : podeAlinhar ? 1 : 0
   const valor = (i: number) =>
@@ -181,6 +182,7 @@ export function ReaFiosGame({
         {/* A linha do começo */}
         <button
           type="button"
+          data-fg-alvo={aceso ? '' : undefined}
           aria-label="O começo dos fios: toque aqui para alinhar o fio escolhido"
           disabled={parado}
           onClick={tocaComeco}

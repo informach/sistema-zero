@@ -73,7 +73,7 @@ describe('entrada da criança', () => {
       render(<StudentEntry profiles={profiles.map((p) => ({ ...p, pinRequired: true }))} />)
     })
     fireEvent.click(screen.getByRole('button', { name: /André/ }))
-    const input = screen.getByLabelText('PIN do perfil') as HTMLInputElement
+    const input = screen.getByLabelText('Seu número secreto') as HTMLInputElement
     const button = screen.getByRole('button', { name: 'Entrar' })
     fireEvent.change(input, { target: { value: '12345' } })
     expect(button.hasAttribute('disabled')).toBe(true)
@@ -81,9 +81,31 @@ describe('entrada da criança', () => {
     fireEvent.change(input, { target: { value: '012345' } })
     expect(screen.getByRole('button', { name: 'Entrar' }).hasAttribute('disabled')).toBe(false)
     fireEvent.click(screen.getByRole('button', { name: 'Entrar' }))
-    expect(await screen.findByText(/PIN não confere/)).toBeTruthy()
-    expect(input.value).toBe('')
+    // O número recusado para a tela: tentar de novo com calma, com o campo vazio, ou chamar um adulto.
+    expect((await screen.findByRole('alert')).textContent).toContain('Não foi esse número.')
     expect(submitted).toEqual([{ profileId, pin: '012345' }])
+    expect(screen.getByRole('button', { name: /Chamar um adulto/ })).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }))
+    expect((screen.getByLabelText('Seu número secreto') as HTMLInputElement).value).toBe('')
+  })
+  test('o teclado da tela digita e apaga, e tentativas demais pedem para esperar', async () => {
+    install((path) =>
+      path.endsWith('prepare')
+        ? Response.json({ ok: true })
+        : Response.json({ error: { code: 'TOO_MANY_ATTEMPTS' } }, { status: 429 }),
+    )
+    await act(async () => {
+      render(<StudentEntry profiles={profiles.map((p) => ({ ...p, pinRequired: true }))} />)
+    })
+    fireEvent.click(screen.getByRole('button', { name: /André/ }))
+    const campo = screen.getByLabelText('Seu número secreto') as HTMLInputElement
+    for (const tecla of ['1', '2', '3', '9'])
+      fireEvent.click(screen.getByRole('button', { name: tecla }))
+    fireEvent.click(screen.getByRole('button', { name: 'Apagar' }))
+    fireEvent.click(screen.getByRole('button', { name: '4' }))
+    expect(campo.value).toBe('1234')
+    fireEvent.click(screen.getByRole('button', { name: 'Entrar' }))
+    expect((await screen.findByRole('alert')).textContent).toContain('Vamos esperar um pouquinho.')
   })
   test('após resgatar o código uma vez, pede só o PIN', async () => {
     install((path) => {
@@ -97,8 +119,8 @@ describe('entrada da criança', () => {
     fireEvent.change(screen.getByLabelText('Código de acesso'), {
       target: { value: 'ABCDE-FGHJK' },
     })
-    fireEvent.click(screen.getByRole('button', { name: 'Entrar para criar' }))
-    expect(await screen.findByLabelText('PIN do perfil')).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Entrar' }))
+    expect(await screen.findByLabelText('Seu número secreto', { selector: 'input' })).toBeTruthy()
     expect(screen.queryByLabelText('Código de acesso')).toBeNull()
   })
   test('a preparação só prepara o aparelho: não avisa as outras abas de troca de sessão', async () => {
@@ -161,9 +183,7 @@ describe('entrada da criança', () => {
     expect(screen.getByLabelText('Código de acesso')).toBeTruthy()
     expect(screen.queryByLabelText('E-mail')).toBeNull()
     expect(screen.queryByLabelText('Senha')).toBeNull()
-    expect(screen.getByRole('button', { name: 'Entrar para criar' }).hasAttribute('disabled')).toBe(
-      true,
-    )
+    expect(screen.getByRole('button', { name: 'Entrar' }).hasAttribute('disabled')).toBe(true)
   })
 
   test('escolher irmã sem autorização pede o código dela, com o erro preso ao campo', async () => {
@@ -182,7 +202,7 @@ describe('entrada da criança', () => {
     expect(screen.getByText(/Digite o código para entrar como Débora/)).toBeTruthy()
     const field = screen.getByLabelText('Código de acesso')
     fireEvent.change(field, { target: { value: 'ABCDE-FGHJK' } })
-    fireEvent.click(screen.getByRole('button', { name: 'Entrar para criar' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Entrar' }))
     const alert = await screen.findByRole('alert')
     expect(alert.id).toBe('study-code-error')
     expect(field.getAttribute('aria-invalid')).toBe('true')
@@ -251,7 +271,7 @@ describe('entrada da criança', () => {
     })
     const field = screen.getByLabelText('Código de acesso')
     fireEvent.change(field, { target: { value: 'ABCDE-FGHJK' } })
-    fireEvent.click(screen.getByRole('button', { name: 'Entrar para criar' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Entrar' }))
     expect((await screen.findByRole('alert')).textContent).toBe(CONNECTION_MESSAGE)
     expect(field.getAttribute('aria-invalid')).toBeNull()
   })

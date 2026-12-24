@@ -43,49 +43,22 @@ export function Galinha({ s }: Readonly<{ s: number }>) {
   return (
     <svg width={s} height={s} viewBox="0 0 100 100" aria-hidden="true" className="block">
       <path
-        d="M44 78L41 94M58 78L61 94M36 94h10M56 94h10"
-        stroke="#e8a317"
-        strokeWidth="4.5"
+        d="M42 76v16M58 76v16M34 94h12M52 94h12"
+        stroke="#f08a1d"
+        strokeWidth="5"
         strokeLinecap="round"
       />
-      <ellipse cx="48" cy="58" rx="30" ry="23" fill="#fff" stroke={TINTA} strokeWidth="3.5" />
-      <path
-        d="M22 50q-10-14 2-20q4 10 10 14z"
-        fill="#fff"
-        stroke={TINTA}
-        strokeWidth="3"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M38 56q10 14 24 2"
-        fill="none"
-        stroke={TINTA}
-        strokeWidth="3"
-        strokeLinecap="round"
-      />
-      <circle cx="72" cy="34" r="14" fill="#fff" stroke={TINTA} strokeWidth="3.5" />
-      <path
-        d="M64 22q2-10 8-6q3-8 8-2q6-2 4 6z"
-        fill="#e8443a"
-        stroke={TINTA}
-        strokeWidth="2.5"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M85 32l10 4-10 4z"
-        fill="#e8a317"
-        stroke={TINTA}
-        strokeWidth="2.5"
-        strokeLinejoin="round"
-      />
-      <circle cx="75" cy="31" r="2.6" fill={TINTA} />
-      <path
-        d="M70 46q2 8-3 10"
-        fill="none"
-        stroke="#e8443a"
-        strokeWidth="4"
-        strokeLinecap="round"
-      />
+      <path d="M26 56Q4 48 8 26Q20 28 26 38Q30 44 38 46Z" fill="#e6dccb" />
+      <path d="M20 58q0-16 24-16h26v14q0 26-26 26-24 0-24-24z" fill="#fff6e6" />
+      <path d="M70 48v8q0 26-26 26-10 0-16-5 30 0 30-29z" fill="#efe1c8" />
+      <path d="M30 56q12 18 26 2-2 16-14 16-10 0-12-18z" fill="#dccbab" />
+      <path d="M58 24q-4-12 6-11 2-9 9-5 8-4 8 5 7 2 1 11z" fill="#ef4444" />
+      <circle cx="68" cy="36" r="18" fill="#fff6e6" />
+      <path d="M85 32l12 6-12 6z" fill="#f59e0b" />
+      <path d="M80 48q6 10-1 12-6-2-3-12z" fill="#ef4444" />
+      <circle cx="74" cy="33" r="3.6" fill={TINTA} />
+      <circle cx="75.4" cy="31.6" r="1.2" fill="#fff" />
+      <ellipse cx="66" cy="42" rx="4" ry="2.6" fill="#f9a8b4" />
     </svg>
   )
 }
@@ -94,39 +67,30 @@ export function Cachorro({ s }: Readonly<{ s: number }>) {
   return (
     <svg width={s} height={s} viewBox="0 0 100 100" aria-hidden="true" className="block">
       <path
-        d="M16 50q-12-10-6-22"
+        d="M18 52Q4 44 9 28"
         fill="none"
-        stroke={TINTA}
-        strokeWidth="5"
-        strokeLinecap="round"
-      />
-      <path
-        d="M24 66v26M36 68v24M60 68v24M71 66v26"
-        stroke="#8a5a2b"
+        stroke="#c98d4a"
         strokeWidth="8"
         strokeLinecap="round"
       />
-      <rect
-        x="14"
-        y="44"
-        width="64"
-        height="30"
-        rx="15"
-        fill="#c98d4a"
-        stroke={TINTA}
-        strokeWidth="3.5"
-      />
-      <circle cx="76" cy="38" r="16" fill="#c98d4a" stroke={TINTA} strokeWidth="3.5" />
+      <path d="M32 68v24M66 68v24" stroke="#a8713a" strokeWidth="10" strokeLinecap="round" />
+      <path d="M20 66v26M55 66v26" stroke="#d99f5c" strokeWidth="10" strokeLinecap="round" />
+      <rect x="13" y="46" width="60" height="30" rx="15" fill="#d99f5c" />
+      <path d="M20 71q26 6 50-4-3 9-12 9H28q-5 0-8-5z" fill="#c48744" />
+      <circle cx="70" cy="36" r="20" fill="#e2ab69" />
+      <path d="M56 20q-14 2-10 26 12 2 16-16z" fill="#8a5a2b" />
+      <ellipse cx="84" cy="43" rx="11" ry="8.5" fill="#fff1da" />
+      <ellipse cx="91" cy="38" rx="4.4" ry="3.6" fill={TINTA} />
+      <path d="M81 47q5 4 9 0" fill="none" stroke={TINTA} strokeWidth="2.4" strokeLinecap="round" />
+      <circle cx="74" cy="31" r="3.8" fill={TINTA} />
+      <circle cx="75.4" cy="29.6" r="1.3" fill="#fff" />
       <path
-        d="M66 26q-8 4-6 18q8-4 10-14z"
-        fill="#7a5428"
-        stroke={TINTA}
-        strokeWidth="2.5"
-        strokeLinejoin="round"
+        d="M54 53q14 8 28 2"
+        fill="none"
+        stroke="#ef4444"
+        strokeWidth="5"
+        strokeLinecap="round"
       />
-      <ellipse cx="90" cy="42" rx="6" ry="5" fill="#f3e4c8" stroke={TINTA} strokeWidth="2.5" />
-      <circle cx="94" cy="40" r="2.6" fill={TINTA} />
-      <circle cx="80" cy="33" r="2.6" fill={TINTA} />
     </svg>
   )
 }

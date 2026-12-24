@@ -14,12 +14,19 @@ describe('ajuda para entrar, antes do login', () => {
   test('cita só rótulos reais e o "Esquecer este aparelho"', () => {
     const { container } = render(<EntryHelpPage />)
     const text = container.textContent ?? ''
-    expect(screen.getByRole('heading', { name: 'Como entro para criar?' })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'Precisa de ajuda para entrar?' })).toBeTruthy()
     // "Sou aluno. Como entro?" e "Entrar como aluno" não são botões de lugar nenhum.
     expect(text).not.toContain('Sou aluno. Como entro?')
     expect(text).not.toContain('Entrar como aluno')
+    for (const linha of [
+      'Não tenho o código',
+      'Esqueci o número secreto',
+      'Meu nome não aparece',
+      'Nada abre',
+    ])
+      expect(text).toContain(linha)
     expect(text).toContain(
-      'Use Esquecer este aparelho para retirar seu acesso neste navegador. Nesse caso, você vai precisar de outro código.',
+      'Use Esquecer este aparelho para retirar o acesso dela neste navegador. Nesse caso, ela vai precisar de outro código.',
     )
     expect(text).toContain(
       'A entrada das crianças mudou: o responsável prepara o acesso uma vez em cada computador.',
@@ -66,8 +73,8 @@ describe('ajuda para entrar, antes do login', () => {
     const summaries = [...container.querySelectorAll('summary')]
     expect(summaries.length).toBeGreaterThan(3)
     for (const summary of summaries) expect(summary.className).toContain('min-h-11')
-    expect(screen.getByRole('link', { name: 'Voltar à escolha de entrada' }).className).toContain(
-      'min-h-11',
-    )
+    const voltar = screen.getByRole('link', { name: 'Voltar' })
+    expect(voltar.getAttribute('href')).toBe('/login/aluno')
+    expect(voltar.className).toContain('fx-botao')
   })
 })

@@ -236,7 +236,7 @@ export type QualMapa = Readonly<{ perfil: FaiscaTrail['perfil']; level: FaiscaTr
 
 /** O fundo do mapa: o da Faísca pelo nível; no Explorador, o verde da expedição (canvas). */
 export function fundoDoMapa({ perfil, level }: QualMapa): string {
-  return perfil === 'explorador' ? '#eef4ea' : FUNDO_DO_MAPA[level]
+  return perfil === 'explorador' ? '#c9ebb5' : FUNDO_DO_MAPA[level]
 }
 
 /** O nome do mapa, para quem lê a tela: o da biblioteca (Faísca) ou o da expedição (Explorador). */
@@ -257,22 +257,11 @@ export function tituloDaBiblioteca({ perfil, level }: QualMapa): string {
   return `Matemática · ${NOME_DO_PERFIL[perfil]} · ${NOME_DO_NIVEL[level]}`
 }
 
-/** O nome do curso do Explorador, no alto do mapa (canvas “Biblioteca” do Explorador). */
-export const CURSO_DO_EXPLORADOR: Readonly<Partial<Record<FaiscaTrail['level'], string>>> = {
-  basico: 'Detetives dos números e das formas',
-  intermediario: 'Detetives dos números e das formas',
-  avancado: 'Detetives dos números e das formas',
-}
-
 /**
- * O rótulo em cima do nome do curso, no mapa do Explorador (o Intermediário é a segunda expedição;
- * o Avançado, a terceira).
+ * O nome do mapa do Explorador, no alto (proposta de 24/12/2026): um lugar, como a Vila das Moedas
+ * e a Vila dos Comandos. O nível vem embaixo, no nome da biblioteca (`tituloDaBiblioteca`).
  */
-export function rotuloDaExpedicao(level: FaiscaTrail['level']): string {
-  if (level === 'intermediario') return 'Matemática · Intermediário · a segunda expedição'
-  if (level === 'avancado') return 'Matemática · Avançado · a terceira expedição'
-  return `Matemática · ${NOME_DO_NIVEL[level]}`
-}
+export const NOME_DA_EXPEDICAO = 'Expedição dos Números'
 
 /** O nome curto de cada acampamento do Explorador, nos rótulos do mapa (canvas). */
 export const ACAMPAMENTO_CURTO: Readonly<Record<Acampamento, string>> = {
@@ -417,7 +406,8 @@ export function iconeDaParada({ perfil, level }: QualMapa, numero: number): stri
  * O desenho do mapa do Explorador (canvas “Biblioteca” do Explorador Básico, 16/12/2026): uma
  * trilha em serpentina (a estrada de terra com o tracejado branco), as paradas numeradas com o nome
  * embaixo, o fundo colorido de cada acampamento atrás das suas paradas, o rótulo do acampamento na
- * primeira parada dele, o Dedé ao lado da parada de agora e, no largo, o Zappy com o balão embaixo.
+ * primeira parada dele e o Dedé ao lado da parada de agora. O Zappy, a fala e o Começar ficam embaixo
+ * do desenho (`ExpedicaoMapa`).
  *
  * Três desenhos, todos da mesma regra (`serpentina`): o largo é o canvas (6 paradas por fileira),
  * o médio (tablet em pé) tem uma fileira por acampamento (4 paradas) e o alto (celular), 2 paradas
@@ -447,13 +437,6 @@ export type DesenhoDaExpedicao = Readonly<{
   letra: number
   rotulo: number
   dede: number
-  /** O Zappy e o balão dentro do mapa (só no largo, como no canvas). */
-  zappy: Readonly<{
-    x: number
-    y: number
-    tamanho: number
-    balao: Ponto & { largura: number }
-  }> | null
 }>
 
 type Regra = Readonly<{
@@ -473,9 +456,8 @@ type Regra = Readonly<{
   /** Onda da estrada entre duas paradas da mesma fileira e a curva na virada de fileira. */
   onda: number
   volta: number
-  /** O que vem embaixo da última fileira (o nome, e no largo o Zappy). */
+  /** O que vem embaixo da última fileira (o nome da parada). */
   rodape: number
-  zappy: boolean
 }>
 
 /** A largura estimada do rótulo (letra 900, pílula com o triângulo): para não sair do mapa. */
@@ -554,14 +536,6 @@ function serpentina(acampamentos: readonly Acampamento[], regra: Regra): Desenho
     }
   })
   const ultima = ys[ys.length - 1] ?? regra.topo
-  const zappy = regra.zappy
-    ? {
-        x: 20 + 48,
-        y: ultima + regra.rodape - 48 - 10,
-        tamanho: 96,
-        balao: { x: 134, y: ultima + regra.rodape - 48 - 10, largura: 610 },
-      }
-    : null
   return {
     largura: regra.largura,
     altura: ultima + regra.rodape,
@@ -574,7 +548,6 @@ function serpentina(acampamentos: readonly Acampamento[], regra: Regra): Desenho
     letra: regra.letra,
     rotulo: regra.rotulo,
     dede: regra.dede,
-    zappy,
   }
 }
 
@@ -583,36 +556,34 @@ const LARGO_DA_EXPEDICAO: Regra = {
   largura: 1200,
   xs: [130, 318, 506, 694, 882, 1070],
   topo: 118,
-  passo: 193,
+  passo: 200,
   salto: 0,
   parada: 72,
-  nome: 160,
-  letra: 14,
-  rotulo: 14,
+  nome: 178,
+  letra: 17,
+  rotulo: 15,
   dede: 96,
-  zona: { lado: 78, cima: 112, baixo: 60 },
+  zona: { lado: 78, cima: 112, baixo: 80 },
   onda: 26,
   volta: 130,
-  rodape: 196,
-  zappy: true,
+  rodape: 100,
 }
 /** O médio (tablet em pé): uma fileira por acampamento, 4 paradas. */
 const MEDIO_DA_EXPEDICAO: Regra = {
   largura: 800,
   xs: [118, 306, 494, 682],
   topo: 112,
-  passo: 196,
+  passo: 204,
   salto: 0,
   parada: 72,
-  nome: 160,
-  letra: 14,
-  rotulo: 14,
+  nome: 178,
+  letra: 18,
+  rotulo: 15,
   dede: 92,
-  zona: { lado: 82, cima: 112, baixo: 66 },
+  zona: { lado: 82, cima: 112, baixo: 84 },
   onda: 26,
   volta: 112,
-  rodape: 84,
-  zappy: false,
+  rodape: 100,
 }
 /** O alto (celular): 2 paradas por fileira, cada acampamento com o seu rótulo em cima. */
 const ALTO_DA_EXPEDICAO: Regra = {
@@ -622,15 +593,14 @@ const ALTO_DA_EXPEDICAO: Regra = {
   passo: 136,
   salto: 70,
   parada: 64,
-  nome: 150,
-  letra: 14,
+  nome: 158,
+  letra: 16,
   rotulo: 13,
   dede: 72,
   zona: { lado: 84, cima: 98, baixo: 82 },
   onda: 20,
   volta: 74,
   rodape: 90,
-  zappy: false,
 }
 
 /**
@@ -645,14 +615,13 @@ const ALTO_EM_FILEIRAS_DA_EXPEDICAO: Regra = {
   salto: 0,
   parada: 56,
   nome: 86,
-  letra: 12,
+  letra: 13,
   rotulo: 12,
   dede: 60,
   zona: { lado: 44, cima: 70, baixo: 72 },
   onda: 16,
   volta: 56,
   rodape: 86,
-  zappy: false,
 }
 
 /** A partir de que largura o mapa do Explorador usa o médio e o largo. */

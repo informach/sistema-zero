@@ -51,7 +51,7 @@ export function KidsAccessUnavailable({
   return (
     <KidsRecado
       // Zappy pensativo, a mesma pose das outras telas de "a gente tropeçou" (erro do app,
-      // 404, perfis indisponíveis): algo deu errado e ele está conferindo. A cena `alivio`
+      // 404, perfis indisponíveis): algo deu errado e ele está conferindo. Uma cena sorrindo
       // (sorriso com coração) contradizia a mensagem de problema. Decorativo (alt vazio): o
       // texto ao lado diz tudo. Sem a pílula amarela do motivo: tropeço não é conquista.
       art={<KidsMascot expression="thinking" className="kid-float size-24" />}

@@ -356,3 +356,11 @@ com gates CSS `:where` mutuamente exclusivos, preservando especificidade, camada
 e movimento reduzido. A saída gerada é conferida antes de dev/build. Não editar a saída nem
 criar overrides adultos para partes da aula. `read-stylesheet.mjs` expande imports locais para
 os testes de contrato, sem substituir a compilação Tailwind e a conferência no navegador.
+
+## Peças das galerias do Explorador (24/12/2026)
+
+- `creator-gallery-band-explorador*`: galeria, janelas, nome e passos, comuns às quatro ferramentas.
+- `-caixa`: `useCaixaDosTirados`, a caixa de 30 dias. `-host`: o que o app fornece (voz, links, cursos).
+- `-nomes`: sugestões de nome. `-icones`: lucide para pacotes que não o têm.
+- Só por `lazy`: a exceção é `-caixa`, que entra na lista inicial do Estúdio.
+- Os testes de componente ficam em `community-kids/tests`, pois aqui não há happy-dom.

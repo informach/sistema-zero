@@ -171,6 +171,11 @@ export function trackInitials(name: string): string {
     .join('')
 }
 
+/** O nome sem a faixa no fim: "Criação de Jogos · Explorador" → "Criação de Jogos". */
+export function nomeCurtoDaTrilha(name: string): string {
+  return name.split(' · ')[0]?.trim() || name
+}
+
 export interface ChallengeGroup {
   readonly trackId: string
   readonly trackName: string

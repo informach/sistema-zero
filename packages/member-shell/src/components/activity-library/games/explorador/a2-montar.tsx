@@ -1,6 +1,11 @@
 'use client'
 
-import type { FaiscaGamePlayOf } from '@sistemazero/core/activity-games'
+import {
+  type FaiscaGamePlayOf,
+  faiscaCantoMaisPerto,
+  faiscaCantoPelaCasa,
+  faiscaCasasDoRetangulo,
+} from '@sistemazero/core/activity-games'
 import {
   type AULA_MONTAR_CORES,
   aulaMontarCasas,
@@ -74,6 +79,23 @@ export function MontarJogo({ config, play, disabled, marks, onPlay, onSay }: Pro
       girada,
     }
   }
+  const alvo = config.alvo
+  /** A peça cabe ali: toda no lugar tracejado, sem ficar em cima de outra. */
+  const cabeEm = (i: number) => {
+    const { w, h } = aulaMontarTamanho(config, play, i)
+    const outras = new Set(
+      config.pecas.flatMap((_, k) => (k === i ? [] : aulaMontarCasas(config, play, k))),
+    )
+    return (gx: number, gy: number) =>
+      faiscaCasasDoRetangulo(gx, gy, w, h).every(
+        ([x, y]) =>
+          x >= alvo.x &&
+          x < alvo.x + alvo.w &&
+          y >= alvo.y &&
+          y < alvo.y + alvo.h &&
+          !outras.has(`${x},${y}`),
+      )
+  }
   function mudar(i: number, peca: Peca) {
     onPlay({ ...play, pecas: play.pecas.map((atual, k) => (k === i ? peca : atual)) })
   }
@@ -98,7 +120,9 @@ export function MontarJogo({ config, play, disabled, marks, onPlay, onSay }: Pro
       onSay('Primeiro toque numa peça.')
       return
     }
-    mudar(sel, naMalha(sel, play.pecas[sel]?.girada ?? false, x, y))
+    const { w, h } = aulaMontarTamanho(config, play, sel)
+    const [gx, gy] = faiscaCantoPelaCasa(faiscaCasasDoRetangulo(0, 0, w, h), [x, y], cabeEm(sel))
+    mudar(sel, naMalha(sel, play.pecas[sel]?.girada ?? false, gx, gy))
   }
   function tocarBandeja() {
     if (disabled) return
@@ -109,23 +133,33 @@ export function MontarJogo({ config, play, disabled, marks, onPlay, onSay }: Pro
     }
     mudar(sel, { casa: null, girada: atual.girada })
   }
-  const drag = useA2Arrasto((item, dx, dy) => {
+  /** Onde a peça cai se for solta agora: na malha, ou de volta na bandeja. */
+  function queda(item: string, dx: number, dy: number): { i: number; peca: Peca } | null {
     const i = Number(item.slice('peca-'.length))
     const atual = play.pecas[i]
-    if (!atual) return
+    if (!atual) return null
     const { w } = aulaMontarTamanho(config, play, i)
     const p = posicao(i)
     const x = p.x + dx
     const y = p.y + dy
-    setSel(i)
-    if (x + (w * C) / 2 > CORTE) {
-      mudar(i, { casa: null, girada: atual.girada })
-      return
-    }
-    mudar(i, naMalha(i, atual.girada, Math.round((x - OX) / C), Math.round((y - OY) / C)))
+    if (x + (w * C) / 2 > CORTE) return { i, peca: { casa: null, girada: atual.girada } }
+    const [gx, gy] = faiscaCantoMaisPerto((x - OX) / C, (y - OY) / C, cabeEm(i))
+    return { i, peca: naMalha(i, atual.girada, gx, gy) }
+  }
+  const drag = useA2Arrasto((item, dx, dy) => {
+    const onde = queda(item, dx, dy)
+    if (!onde) return
+    setSel(onde.i)
+    mudar(onde.i, onde.peca)
   })
+  const previa = drag.arrasto && queda(drag.arrasto.item, drag.arrasto.dx, drag.arrasto.dy)
+  const acesas = new Set<string>()
+  if (previa?.peca.casa) {
+    const { w, h } = aulaMontarTamanho(config, play, previa.i)
+    for (const [x, y] of faiscaCasasDoRetangulo(previa.peca.casa[0], previa.peca.casa[1], w, h))
+      acesas.add(`${x},${y}`)
+  }
 
-  const alvo = config.alvo
   const casas: ReactNode[] = []
   for (let y = 0; y < rows; y++)
     for (let x = 0; x < cols; x++) {
@@ -137,6 +171,7 @@ export function MontarJogo({ config, play, disabled, marks, onPlay, onSay }: Pro
           aria-label={`Casa coluna ${x + 1}, linha ${y + 1}, ${dentro ? 'do lugar tracejado' : 'fora do lugar'}`}
           disabled={disabled}
           onClick={() => tocarCasa(x, y)}
+          data-fg-alvo={acesas.has(`${x},${y}`) ? '' : undefined}
           className="absolute rounded-[10px] p-0"
           style={{
             left: OX + x * C,

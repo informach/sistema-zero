@@ -9,6 +9,7 @@ import type { Database } from './db'
 import { muralRequests } from './schema'
 
 const colunas = {
+  revisao: muralRequests.review,
   id: muralRequests.id,
   profileId: muralRequests.profileId,
   projetoId: muralRequests.projectId,
@@ -37,12 +38,50 @@ export class DrizzlePedidoMuralRepository implements PedidoMuralRepository {
    * no `on conflict do nothing` e devolve o que já estava aberto, sem trocar nada.
    */
   async abrir(input: Parameters<PedidoMuralRepository['abrir']>[0]) {
+    if (input.aviso && input.revisao) {
+      // Aviso informativo, separado dos pedidos que aguardam uma decisão. O mesmo
+      // recibo de publicação não pode gerar avisos duplicados ao repetir uma resposta.
+      return this.db.transaction(async (tx) => {
+        const key = [input.profileId, input.aviso, input.revisao?.versao].join(':')
+        await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${key}, 0))`)
+        const [previous] = await tx
+          .select(colunas)
+          .from(muralRequests)
+          .where(
+            and(
+              eq(muralRequests.profileId, input.profileId),
+              eq(muralRequests.playId, input.aviso!),
+              sql`${muralRequests.review}->>'versao' = ${input.revisao?.versao}`,
+            ),
+          )
+          .limit(1)
+        if (previous) return { pedido: previous, criado: false }
+        const [pedido] = await tx
+          .insert(muralRequests)
+          .values({
+            id: this.id(),
+            profileId: input.profileId,
+            projectId: input.projetoId,
+            title: input.titulo,
+            review: { ...input.revisao!, automatico: true },
+            status: 'publicado',
+            playId: input.aviso,
+            decidedAt: input.agora,
+            publishedAt: input.agora,
+            createdAt: input.agora,
+          })
+          .returning(colunas)
+        if (!pedido) throw new Error('Aviso do Mural indisponível.')
+        return { pedido, criado: true }
+      })
+    }
     const [criado] = await this.db
       .insert(muralRequests)
       .values({
         id: this.id(),
         profileId: input.profileId,
         projectId: input.projetoId,
+        review: input.revisao,
         title: input.titulo,
         description: input.descricao,
         cover: input.capa,
@@ -70,6 +109,32 @@ export class DrizzlePedidoMuralRepository implements PedidoMuralRepository {
       )
       .limit(1)
     if (!existente) throw new Error('O pedido aberto do projeto sumiu durante o pedido.')
+    if (input.revisao && existente.revisao?.versao !== input.revisao.versao) {
+      // Nova identidade para a nova decisão. Uma aba antiga não consegue aprovar a troca.
+      const [alterado] = await this.db
+        .update(muralRequests)
+        .set({
+          id: this.id(),
+          title: input.titulo,
+          description: input.descricao,
+          cover: input.capa,
+          review: input.revisao,
+          status: 'pendente',
+          refusalNote: null,
+          decidedAt: null,
+          createdAt: input.agora,
+        })
+        .where(
+          and(
+            eq(muralRequests.id, existente.id),
+            eq(muralRequests.profileId, input.profileId),
+            abertos,
+          ),
+        )
+        .returning(colunas)
+      if (!alterado) throw new Error('O pedido mudou. Confira a nova versão.')
+      return { pedido: alterado, criado: true }
+    }
     return { pedido: existente, criado: false }
   }
 
@@ -88,6 +153,21 @@ export class DrizzlePedidoMuralRepository implements PedidoMuralRepository {
       .where(eq(muralRequests.profileId, profileId))
       .orderBy(desc(muralRequests.createdAt), desc(muralRequests.id))
       .limit(limite)
+  }
+
+  async avisos(profileId: string) {
+    return this.db
+      .select(colunas)
+      .from(muralRequests)
+      .where(
+        and(
+          eq(muralRequests.profileId, profileId),
+          eq(muralRequests.status, 'publicado'),
+          sql`${muralRequests.review}->>'automatico' = 'true'`,
+        ),
+      )
+      .orderBy(desc(muralRequests.publishedAt))
+      .limit(5)
   }
 
   async pendentes(profileId: string, limite: number): Promise<PedidoMuralGuardado[]> {

@@ -1169,6 +1169,20 @@ jobs:
         env:
           STUDIO_MULTIPLAYER_PYTHON: python
         run: bun --no-env-file packages/multiplayer-python/scripts/testar-nativo.ts --python python
+      # MP-53: os dois artefatos do lançamento (SDK do navegador e pacote local) montados do mesmo
+      # lock, com SHA256SUMS, dependências e licenças, varridos atrás de segredo e iguais, byte a
+      # byte, ao SHA-256 do manifesto versionado, nos três sistemas.
+      - name: Artefatos do lançamento do Multiplayer iguais ao manifesto
+        run: bun --no-env-file scripts/multiplayer/release-artifacts.ts --python python --saida .cache/multiplayer-sdk-release
+      - name: Guardar os artefatos do lançamento
+        if: always() && matrix.os == 'ubuntu-24.04'
+        uses: actions/upload-artifact@v4
+        with:
+          name: multiplayer-sdk-release-${{ github.sha }}
+          path: .cache/multiplayer-sdk-release
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 14
       - name: Cinco motores e três modos com as wheels reais
         env:
           STUDIO_MULTIPLAYER_PYTHON: python
@@ -1332,6 +1346,13 @@ jobs:
         run: |
           node packages/community-kids/tests/kids-platform-browser.mjs
           node packages/community-kids/tests/faisca-visual-browser.mjs
+          node packages/community-kids/tests/esperas-browser.mjs
+          node packages/community-kids/tests/explorador-inicio-browser.mjs
+          node packages/community-kids/tests/explorador-bibliotecas-browser.mjs
+          node packages/community-kids/tests/explorador-criar-browser.mjs
+          node packages/community-kids/tests/explorador-convivio-browser.mjs
+          node packages/community-kids/tests/explorador-espaco-browser.mjs
+          node packages/community-kids/tests/explorador-momentos-browser.mjs
 
       - name: Preservar matriz visual da plataforma Kids
         if: always()
@@ -1341,6 +1362,13 @@ jobs:
           path: |
             .cache/fase1-familias/kids-platform/
             .cache/fase1-familias/faisca-visual/
+            .cache/fase1-familias/esperas/
+            .cache/fase1-familias/explorador-inicio/
+            .cache/fase1-familias/explorador-bibliotecas/
+            .cache/fase1-familias/explorador-criar/
+            .cache/fase1-familias/explorador-convivio/
+            .cache/fase1-familias/explorador-espaco/
+            .cache/fase1-familias/explorador-momentos/
           include-hidden-files: true
           if-no-files-found: warn
           retention-days: 7

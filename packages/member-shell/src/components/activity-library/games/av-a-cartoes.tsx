@@ -7,10 +7,11 @@ import {
 } from '@sistemazero/core/activity-games'
 import type { ReactNode } from 'react'
 import { Balancinha, DICAS } from './av-a-balanca'
-import { CAB, ICONE, PELE, ROUPA } from './av-a-elevador'
+import { ICONE, PessoaCorpo } from './av-a-elevador'
 import { FigurasMostradas } from './av-a-figura'
-import { CABELOS, ROUPAS } from './av-a-parque'
+import { ROUPAS } from './av-a-parque'
 import { FONTE_BALOO } from './av-a-pecas'
+import { CriancaCorpo } from './faisca-arte'
 
 /**
  * As figuras paradas dos cartões de desafio (rodada 3) dos jogos 01–04, como o `cartao_fig` dos
@@ -42,19 +43,8 @@ const maiuscula = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)
 
 function KidSvg({ x, y, index }: Readonly<{ x: number; y: number; index: number }>) {
   return (
-    <g transform={`translate(${x} ${y})`}>
-      <circle cx="28" cy="18" r="14" fill="#f2c9a0" stroke="#0f1a33" strokeWidth="3" />
-      <path d="M14 14 q14 -16 28 0" fill={CABELOS[index % 4]} stroke="#0f1a33" strokeWidth="3" />
-      <rect
-        x="10"
-        y="34"
-        width="36"
-        height="34"
-        rx="14"
-        fill={ROUPAS[index % 7]}
-        stroke="#0f1a33"
-        strokeWidth="3"
-      />
+    <g transform={`translate(${x - 4} ${y - 2})`}>
+      <CriancaCorpo indice={index} roupa={ROUPAS[index % ROUPAS.length]} />
     </g>
   )
 }
@@ -132,9 +122,7 @@ function PessoaSvg({
 }: Readonly<{ x: number; y: number; i: number; k?: number }>) {
   return (
     <g transform={`translate(${x} ${y}) scale(${k})`}>
-      <rect x="14" y="34" width="32" height="40" rx="12" fill={ROUPA[i % 10]} />
-      <circle cx="30" cy="20" r="17" fill={PELE[i % 6]} />
-      <path d="M13 19 a17 17 0 0 1 34 0 q -17 -9 -34 0z" fill={CAB[(i + 2) % 6]} />
+      <PessoaCorpo id={i} />
     </g>
   )
 }

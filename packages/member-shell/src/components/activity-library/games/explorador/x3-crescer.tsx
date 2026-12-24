@@ -101,16 +101,18 @@ function Montar({ config, play, disabled, marks, mode, onPlay, onDecide, onSay }
     setSel(i)
     onSay(`Agora toque numa casa da figura ${alvo}.`)
   }
+  /** Em que casa a peça cai se for solta agora. */
+  function alvoDe(item: string, dx: number, dy: number): readonly [number, number] | null {
+    const p = naCasa(Number(item.slice('peca-'.length)))
+    const c = Math.floor((p.x + dx + 32 - GX) / S)
+    const r = Math.floor((GY - (p.y + dy + 32)) / S)
+    return c < 0 || c >= malha.colunas || r < 0 || r >= malha.linhas ? null : [c, r]
+  }
   const drag = useX3Arrasto((item, dx, dy) => {
-    const i = Number(item.slice('peca-'.length))
-    const p = naCasa(i)
-    const cx = p.x + dx + 32
-    const cy = p.y + dy + 32
-    const c = Math.floor((cx - GX) / S)
-    const r = Math.floor((GY - cy) / S)
-    if (c < 0 || c >= malha.colunas || r < 0 || r >= malha.linhas) return
-    por(c, r)
+    const casa = alvoDe(item, dx, dy)
+    if (casa) por(casa[0], casa[1])
   })
+  const aceso = drag.previa(alvoDe)
 
   // As figuras prontas, lado a lado, com o que chegou em laranja.
   const alturaFig = Math.max(1, ...velhas.map(([, r]) => r + 1))
@@ -193,6 +195,7 @@ function Montar({ config, play, disabled, marks, mode, onPlay, onDecide, onSay }
         <button
           key={`c-${c}-${r}`}
           type="button"
+          data-fg-alvo={aceso?.[0] === c && aceso[1] === r ? '' : undefined}
           aria-label={
             posta
               ? nova

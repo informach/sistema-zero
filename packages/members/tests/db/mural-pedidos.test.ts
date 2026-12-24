@@ -138,4 +138,40 @@ describe.skipIf(!accessRightsDatabaseUrl)('os pedidos do Mural no Postgres', () 
     // O recado na aprovação passa (desde a 0334).
     await insert({ status: 'aprovado', refusal: 'Adorei!', cover: null })
   })
+  test('a família decide a versão exata, uma aba antiga não aprova a nova e o aviso é único', async () => {
+    const profileId = randomUUID()
+    const pedido = {
+      profileId,
+      projetoId: 'versao',
+      titulo: 'Jogo',
+      descricao: null,
+      capa: null,
+      agora: at(1),
+      revisao: { versao: 'a'.repeat(64), texto: 'Texto', detalhes: 'Versão original' },
+    }
+    const a = await repo().abrir(pedido)
+    const decisao = {
+      profileId,
+      id: a.pedido.id,
+      estado: 'aprovado' as const,
+      recado: null,
+      agora: at(2),
+    }
+    expect(await repo().decidir({ ...decisao, profileId: randomUUID() })).toBeNull()
+    expect(await repo().decidir(decisao)).toMatchObject({ estado: 'aprovado' })
+    expect((await repo().aprovado(profileId, 'versao'))?.revisao).toEqual(pedido.revisao)
+    const b = await repo().abrir({
+      ...pedido,
+      revisao: { ...pedido.revisao, versao: 'b'.repeat(64) },
+    })
+    expect(b.pedido.id).not.toBe(a.pedido.id)
+    expect(await repo().decidir(decisao)).toBeNull()
+    expect(await repo().aprovado(profileId, 'versao')).toBeNull()
+    expect(await repo().pendentes(profileId, 10)).toHaveLength(1)
+    const auto = { ...pedido, projetoId: 'auto', aviso: randomUUID() }
+    await Promise.all([repo().abrir(auto), repo().abrir(auto)])
+    expect(await repo().avisos(profileId)).toHaveLength(1)
+    expect(await repo().avisos(randomUUID())).toHaveLength(0)
+    expect(await repo().contarAbertos(profileId)).toBe(1)
+  })
 })

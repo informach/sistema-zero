@@ -7,6 +7,7 @@ import { CertificateDownloadError, downloadCertificateFile } from '../lib/certif
 import { CertificateStateSchema } from '../lib/certificate-state'
 import { useLearningRequestInstance } from '../lib/learning-request-instance'
 import type { CertificateBlock, CertificateStateView } from '../lib/types'
+import { EsperaDaFaixa } from './estados/estados-da-faixa'
 import { useLessonCopy } from './lesson-copy-context'
 import { useLessonPlayer } from './lesson-player-context'
 
@@ -123,11 +124,8 @@ function CertificateBlockForTarget({
 
   if (loading) {
     return (
-      <div
-        role="status"
-        className="flex items-center justify-center rounded-lg border border-border bg-card py-10 text-sm text-muted-foreground"
-      >
-        <Loader2 className="mr-2 size-4 animate-spin" aria-hidden /> Carregando certificado…
+      <div className="flex items-center justify-center rounded-lg border border-border bg-card py-6">
+        <EsperaDaFaixa lugar="linha" frase="Buscando o certificado" />
       </div>
     )
   }

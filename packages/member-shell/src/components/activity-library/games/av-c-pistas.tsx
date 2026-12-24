@@ -22,9 +22,7 @@ import {
   COR,
   capital,
   circ,
-  type Forma,
-  Formas,
-  formasDe,
+  FiguraDaCasa,
   type ItemDeCasa,
   lugar,
   nomeDe,
@@ -32,6 +30,7 @@ import {
   Raiz,
   Selo,
 } from './av-c-comum'
+import { MonstrinhoArte } from './faisca-arte'
 import {
   type FaiscaAvGameProps,
   PEDIR_VEREDITO,
@@ -61,29 +60,6 @@ const MONSTRO_COR: Record<FaiscaMonster['color'], readonly [string, string]> = {
   azul: ['#4f7dff', '#1343b8'],
   rosa: ['#f37fb4', '#b0346d'],
   verde: ['#4cc38a', '#0a6e3c'],
-}
-
-function formasDoMonstro(monstro: FaiscaMonster): Forma[] {
-  const [cor, traco] = MONSTRO_COR[monstro.color]
-  const formas: Forma[] = []
-  if (monstro.horns)
-    formas.push({ d: 'M30 40 L22 8 L44 32 Z M70 40 L78 8 L56 32 Z', f: '#ffd666', s: '#b98100' })
-  formas.push(
-    { d: 'M16 92 C 8 60, 18 30, 50 28 C 82 30, 92 60, 84 92 Z', f: cor, s: traco },
-    { d: 'M24 92 v6 h14 v-6z M62 92 v6 h14 v-6z', f: cor, s: traco },
-  )
-  if (monstro.eyes === 1)
-    formas.push(
-      { d: circ(50, 54, 14), f: '#fff', s: COR.tinta },
-      { d: circ(50, 56, 6), f: COR.tinta, s: COR.tinta },
-    )
-  else
-    formas.push(
-      { d: circ(38, 54, 11) + circ(62, 54, 11), f: '#fff', s: COR.tinta },
-      { d: circ(40, 56, 5) + circ(60, 56, 5), f: COR.tinta, s: COR.tinta },
-    )
-  formas.push({ d: 'M38 74 q12 10 24 0', f: 'none', s: COR.tinta })
-  return formas
 }
 
 function nomeDoMonstro(monstro: FaiscaMonster, olhosVariam: boolean): string {
@@ -242,7 +218,14 @@ export function PistasGameC({
                   placeItems: 'center',
                 }}
               >
-                <Formas formas={formasDoMonstro(monstro)} tamanho={170} />
+                <span style={{ width: px(176), height: px(176) }}>
+                  <MonstrinhoArte
+                    cor={monstro.color}
+                    olhos={monstro.eyes}
+                    chifres={monstro.horns}
+                    className="size-full"
+                  />
+                </span>
               </button>
             )
           })}
@@ -507,7 +490,7 @@ function CartaoDaPista({
   const simples = clue.rule === 'em' || clue.rule === 'nao_em'
   const conteudo = (
     <>
-      <Formas formas={formasDe(clue.item as ItemDeCasa)} tamanho={84} />
+      <FiguraDaCasa item={clue.item as ItemDeCasa} tamanho={84} />
       {comNome ? (
         <span style={{ fontWeight: 800, fontSize: px(28), color: COR.escura }}>
           {capital(nomeDe(clue.item as ItemDeCasa))}
@@ -725,7 +708,7 @@ function JeitoGuardado({
               placeItems: 'center',
             }}
           >
-            {item ? <Formas formas={formasDe(item)} tamanho={64} /> : null}
+            {item ? <FiguraDaCasa item={item} tamanho={64} /> : null}
           </span>
         ))
       ) : (
@@ -1040,7 +1023,7 @@ export function CasasGameC({
                     : undefined,
                 }}
               >
-                <Formas formas={formasDe(item as ItemDeCasa)} tamanho={110} />
+                <FiguraDaCasa item={item as ItemDeCasa} tamanho={110} />
                 {g.casas ? null : (
                   <span
                     aria-hidden="true"

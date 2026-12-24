@@ -27,6 +27,24 @@ Recibo: `docs/qa/multiplayer/MP-51-REFERENCIAS-20261224.md`; guia da equipe:
   dinâmico de um módulo que o modo já carrega vira um pedaço próprio.
 - Texto da tela da criança: "a sala", "a sua vez", sem "servidor" nem "pais" (o teste confere).
 
+## O Estúdio do Explorador com o desenho novo da Faísca (24/12/2026)
+
+Pedido dela: a tela do Explorador estava diferente da da Faísca. Vale no Estúdio livre e no bloco de aula.
+- **Igual nas duas** (`cenaDrawerCss`, escopo `ambas`): mesa com pontinhos, coluna branca de cantos redondos,
+  zoom em botões redondos (o Explorador tem também o "centralizar", `dressZoomButtons`), lixeira sem cartão, o
+  retorno do encaixe e o "Começar" tracejado na mesa vazia (`attachExploradorEditor`: com a palavra e sem falar
+  sozinho).
+- **Próprio do Explorador:** o nome embaixo da gaveta (quadrado de 72 px; 64 em tela baixa), a palavra nas
+  miniaturas, Blocos e Ponte, Zappy, Versões, ⋯ e "Mais blocos".
+- ⚠️ **A barra de cima tem duas camadas de regra.** Na plataforma o `<html data-band>` aplica as regras
+  `[data-band] .sz-bar …`, mais fortes que as da faixa: por isso as do Explorador usam `.sz-bar.sz-bar` e vêm
+  depois. O playground não tem `data-band`: conferir a tela só nele engana. Ponha
+  `document.documentElement.dataset.band` e o `faixa-tokens.css` do Kids antes de olhar.
+- **"Uma mudança, um teste" é uma linha** (`.sz-lembrete`): frase curta e dois botões redondos (Ouvir, Versões).
+- **Painel de arrumação:** as duas faixas usam `.sz-cena-arrumacao--faixa`; tirar o cenário fica no cartão. No
+  tablet deitado (`--explorador`) os títulos vão ao lado das figuras, e nada rola em 1024 × 768.
+- ⚠️ O "Começar" pulsa sem parar: no Playwright, toque no ponto da tela (`page.mouse.click`).
+
 ## MP-50: a cópia exportada de um jogo com Multiplayer (24/12/2026)
 
 Recibo: `docs/qa/multiplayer/MP-50-EXPORT-WEB-20261224.md`. O que não pode regredir:
@@ -501,8 +519,8 @@ palavra) e as palavras TAMBÉM na Faísca (antes a Faísca era só figura e voz)
   das gavetas branca com os cantos da direita redondos e gavetas de 86 px. O zoom vira botões
   redondos desenhados ATRÁS da figura do Blockly, dentro do grupo de cada botão
   (`dressZoomButtons` em `blockly/workspaceControls.ts`; a figura fica transparente e continua
-  recebendo o toque), com um traço até a lixeira (`sz-dock-traco`) e sem o cartão (o Explorador
-  segue com o cartão: o desenho redondo é escondido fora da Faísca).
+  recebendo o toque), com um traço até a lixeira (`sz-dock-traco`) e sem o cartão (desde 24/12/2026
+  também no Explorador).
 - **Barra de cima da Faísca** (`Topbar.tsx` + `[data-sz-faisca] .sz-bar` em `studio.css`): os apoios
   (`CreatorPresentationControls lado="fim"`) saem da esquerda e vão para a direita, entre o som e o
   desfazer; quadrados brancos de cantos 16 com fio e degrau; marca de 2rem; nome e "Salvo" em
@@ -774,6 +792,11 @@ com120s e o job com20min. O fluxo padrão local continua build+preview no mesmo 
   da sala do Kids (`enter`, `ready`, `start`, `end`, `leave`, `react`, `subscribeReactions`), com a
   política padrão da prévia e o jogo vindo da sala. A sessão (`labOnline`) ganhou `react` e
   `subscribeReactions`.
+- A sala do jogo PUBLICADO (MP-45, 24/12/2026): `OnlineRoomPanel` é a tela da sala sem o editor (a
+  `OnlineRoomSection` só cria a sessão e monta o painel); o subpath exporta `createRoomHost` (a
+  sessão de quem abre, com o "projeto" fixo na publicação; `roomPlayer/roomHost.ts`) e
+  `PublicationRoomSection` (a aba "Jogar junto" com `intro.published`). A página é a
+  `/jogar/<id>/sala` dos apps (member-shell `SalaDoJogoPublicado`).
 
 ## Sala online do laboratório do Multiplayer (Etapa 6.4, 08/12/2026)
 
@@ -6878,3 +6901,17 @@ Lumis do Arquipélago, que mora no member-shell (`components/arquipelago-rotina/
 morar aqui como `./lumi-editor` e saiu no mesmo dia: o Estúdio não depende de pacote de jogo
 (`@sistemazero/arquipelago-contracts` saiu das dependências). Ferramenta de jogo que precisar de
 Blockly fica na plataforma e pede só o visual por esta entrada.
+
+## "Meus jogos" do Explorador (24/12/2026)
+
+- Mora em `src/projects/explorador/` e chega por `lazy` no `ProjectList`; só com `bandVisual === 'explorador'`.
+- `ExploradorGamesGallery` monta a galeria comum de `@sistemazero/ui/creator-gallery-band-explorador-galeria`.
+- `ExploradorPlay` tem "Ver um pronto" e "Só jogar" (blocos e JavaScript clássico; Python e Pro não).
+- No celular (menos de 40rem), tocar num jogo mostra "Jogar" e o aviso de que os blocos se mudam no computador
+  ou no tablet; o editor segue a um toque. Python e Pro abrem direto.
+- "Tirar daqui" usa `gameMarks.ts`: a marca `removed` esconde por 30 dias; "Trazer de volta" resolve com `restored`.
+- A leitura do arquivo importado mora em `components/projects/importProjectFile.ts`, sob demanda, por causa do
+  `initialBundleBudget` (120.000 bytes gzip). Não a traga de volta para o `ImportButton`. Teste que importa
+  arquivo pré-carrega esse módulo, senão o `act` não o alcança.
+- Consumidor novo sob demanda pode partir pedaços dos modos (teto de 20 arquivos): ver os grupos em
+  `playground/vite.config.ts`.

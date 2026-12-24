@@ -6,7 +6,7 @@ Fala: [roteiro](../roteiros/cade-o-passaro.md). Voz da Helena: [helena-videos.el
 
 ## Clipe criacao-de-jogos-explorador-a02-p01 · Cada um do seu jeito
 
-Duração estimada: 46 s (pela fala) · Elenco: Helena, Zappy, Dedé criança, Debinha criança · Cenário: `sala-do-clube`
+Duração estimada: 47 s (pela fala) · Elenco: Helena, Zappy, Dedé criança, Debinha criança · Cenário: `sala-do-clube`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -19,14 +19,14 @@ Duração estimada: 46 s (pela fala) · Elenco: Helena, Zappy, Dedé criança, D
 | 7 | “Eu toco no sapato, e o Dedé pula.” | conjunto | A Helena toca na plaquinha do sapato. O Dedé pula. A Debinha continua parada. | Helena `apontar-e`; Dedé criança `pular` | cenário | uma resposta |
 | 8 | “E se eu tocar na mão aberta, quem responde?” | conjunto | A mão da Helena para perto da plaquinha da mão aberta, sem tocar. As crianças esperam. **Pausa de 3 s.** | Helena `escuta` | tudo | dar tempo de pensar |
 | 9 | “A Debinha bate palma, e o Dedé fica quieto.” | conjunto | A Helena toca na plaquinha. A Debinha bate palma. O Dedé fica parado e sorri. | Debinha criança `palma`; Dedé criança `repouso` | cenário | só um responde |
-| 10 | “Toque em Rodar e espere o pássaro voltar.” | detalhe | O palco do jogo pronto. Rodar, o botão verde, ganha um contorno. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 11 | “Depois, toque no cachorro e no pássaro.” | detalhe | Um contorno passa pelo cachorro e pela casa do pássaro. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 10 | “Toque na bandeira verde e espere o pássaro voltar.” | detalhe | O palco do jogo pronto. A mão toca na bandeira verde. O pássaro some e volta. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 11 | “Depois, toque no cachorro e no pássaro.” | detalhe | Um contorno passa pelo cachorro e pelo pássaro. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
 
 **Voz do Zappy:** “Eu adoro brincar de esconder!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Termina em:** o palco sem o pássaro e o contorno em Rodar.
 
-**Acervo usado:** `palco-floresta`, `plaquinha-do-sapato`, `plaquinha-da-mao`, `botao-rodar`, `palco-praia`.
+**Acervo usado:** `palco-floresta`, `plaquinha-do-sapato`, `plaquinha-da-mao`, `botao-rodar`.
 
 ## Clipe criacao-de-jogos-explorador-a02-p02 · O cachorro responde
 

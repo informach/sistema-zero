@@ -4,13 +4,21 @@ import { redirect } from 'next/navigation'
 import { ArquitetoDesafio } from '@/components/kids/arquiteto/arquiteto-desafio'
 import { KidsBackButton } from '@/components/kids/back-button'
 import { Thumb } from '@/components/kids/band-tracks/track-parts'
+import { DesafiosDoExplorador } from '@/components/kids/explorador/explorador-desafios'
 import { ConstrutorTopo } from '@/components/kids/explorador/explorador-parts'
 import { corDa, FaiscaCabecalho } from '@/components/kids/faisca/faisca-parts'
 import { FaixaCartao, FaixaSecao } from '@/components/kids/faixa/aprender-faixa'
 import { KidsBand } from '@/components/kids/kids-band'
 import { backToSection } from '@/components/kids/nav'
 import { PedagogicalDifficultyBadges } from '@/components/kids/pedagogical-difficulty-badges'
-import { areaName, challengeGroups, itemHref, itemStatus } from '@/lib/band-tracks'
+import {
+  areaName,
+  bandName,
+  challengeGroups,
+  itemHref,
+  itemStatus,
+  nomeCurtoDaTrilha,
+} from '@/lib/band-tracks'
 import { bandTheme, bandVisual, jeitoDeProjeto } from '@/lib/band-visual'
 import { FROM_CHALLENGES } from '@/lib/course-return'
 import { ageBandsReadonly, bandTracksReadonly, getMyCourseReadonly } from '@/server/members'
@@ -70,6 +78,20 @@ export default async function DesafioPage({
     }
   }
   const visual = bandVisual(platform.presentationBand)
+  if (visual === 'explorador')
+    // Todos os desafios numa página só, um grupo por área (24/12/2026).
+    return (
+      <KidsBand tone="creme" innerClassName="flex flex-col gap-8">
+        <DesafiosDoExplorador
+          grupos={[current, ...others].map((group) => ({
+            id: group.trackId,
+            titulo: areaName(group.areaSlug, catalog) ?? nomeCurtoDaTrilha(group.trackName),
+            itens: group.items,
+          }))}
+          faixa={view.challenges ? bandName(view.challenges.band, catalog) : null}
+        />
+      </KidsBand>
+    )
   if (visual) {
     // O desafio no jeito da faixa (redesenho por faixa, 11/12/2026): o bloco amarelo do desafio,
     // cada item em cartão com o que fazer, o "Como funciona" e os outros desafios.

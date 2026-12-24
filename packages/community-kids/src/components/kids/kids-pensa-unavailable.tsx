@@ -1,6 +1,7 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
+import { FerramentaNaoAbriu, PortaDoExplorador } from './explorador/ferramenta-fechada'
 import { FaiscaNaoAbriu, FERRAMENTA_DO_ESTADO } from './faisca/faisca-estados'
 import { useFaixaDosEstados } from './faixa/estados-da-faixa-kids'
 import { KidsRecado } from './kids-recado'
@@ -33,16 +34,18 @@ export function KidsPensaUnavailable() {
       />
     )
   return (
-    <KidsRecado
-      art={<KidsMascot expression="thinking" className="kid-float size-24" />}
-      title="O Pensa não abriu agora"
-      actions={
-        <button type="button" onClick={() => router.refresh()} className="sz-btn-gradient">
-          Tentar de novo
-        </button>
-      }
-    >
-      <p>Nada do que você fez no Pensa se perde. Tente de novo daqui a pouco.</p>
-    </KidsRecado>
+    <PortaDoExplorador porta={<FerramentaNaoAbriu ferramenta="pensa" />}>
+      <KidsRecado
+        art={<KidsMascot expression="thinking" className="kid-float size-24" />}
+        title="O Pensa não abriu agora"
+        actions={
+          <button type="button" onClick={() => router.refresh()} className="sz-btn-gradient">
+            Tentar de novo
+          </button>
+        }
+      >
+        <p>Nada do que você fez no Pensa se perde. Tente de novo daqui a pouco.</p>
+      </KidsRecado>
+    </PortaDoExplorador>
   )
 }

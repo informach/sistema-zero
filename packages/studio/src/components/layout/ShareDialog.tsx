@@ -62,6 +62,7 @@ const MAX_AI_GENERATIONS = 3
 type Cover =
   | { kind: 'image'; dataUrl: string }
   | { kind: 'preset' }
+  | { kind: 'model' }
   | { kind: 'verified' }
   | { kind: 'current' }
 
@@ -362,6 +363,7 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
 
   if (!open || !adapter || !project) return null
   const titleEditable = adapter.titleEditable ?? true
+  const convite = titleEditable && project ? adapter.apresentacaoDoModelo?.(project.name) : null
   /** O projeto já tem post e a criança não pediu um jogo novo: publicar ATUALIZA. */
   const updating = Boolean(status?.published) && !asNewPost
   // ── Os murais (lote 17) ── `wallList` nulo = sem escolha (o diálogo de sempre).
@@ -1046,9 +1048,11 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
               />
             ) : (
               <p className="rounded-md border border-sz-border border-dashed bg-sz-bg px-3 py-4 text-center text-sz-fg-mute text-sm">
-                {cover?.kind === 'verified'
-                  ? 'A capa será criada a partir da versão verificada do jogo.'
-                  : t('share.cover.empty')}
+                {cover?.kind === 'model'
+                  ? t('share.cover.modelReady')
+                  : cover?.kind === 'verified'
+                    ? 'A capa será criada a partir da versão verificada do jogo.'
+                    : t('share.cover.empty')}
               </p>
             )}
             {cover?.kind === 'preset' && !coverNote ? (
@@ -1079,6 +1083,25 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
                   t('share.cover.generate')
                 )}
               </Button>
+              {convite && project && !updating && creatorsChosen ? (
+                <Button
+                  size="sm"
+                  variant="subtle"
+                  disabled={capturing || generating}
+                  onClick={() => {
+                    editedFields.current = {
+                      title: true,
+                      description: editedFields.current.description + 1,
+                    }
+                    setTitle(project.name)
+                    setDescription(convite)
+                    setCover({ kind: 'model' })
+                    setCoverNote(null)
+                  }}
+                >
+                  {t('share.cover.model')}
+                </Button>
+              ) : null}
               {/* Upload é ÚLTIMO recurso → o MENOS destacado (subtle). */}
               <Button
                 variant="subtle"

@@ -1,9 +1,11 @@
 'use client'
 
+import { FaiscaAdultDrawer } from '@sistemazero/member-shell/components/activity-library/games/faisca-game-chrome'
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
-import { ArrowLeft, Star } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Calculator, Star, Users } from 'lucide-react'
 import Link from 'next/link'
 import { type CSSProperties, type ReactNode, useLayoutEffect, useRef, useState } from 'react'
+import { cn } from '@/lib/cn'
 import type { FaiscaParada, Item } from '@/lib/faisca-biblioteca'
 import { KidsMascot } from '../mascot'
 import { COR_DO_ACAMPAMENTO } from './faisca-cores'
@@ -14,13 +16,14 @@ import {
   type DesenhoDaExpedicao,
   desenhoDaExpedicao,
   fundoDoMapa,
+  LARGURA_DA_EXPEDICAO_LARGA,
 } from './faisca-mapa-dados'
 
 /**
  * O mapa da expedição do Explorador (canvas “Biblioteca” do Explorador Básico, 16/12/2026): a
  * estrada em serpentina pelas 32 paradas, o fundo colorido de cada acampamento com o rótulo dele,
- * cada parada com o número e o nome embaixo, o Dedé na parada de agora e o Zappy com a fala (no
- * largo, embaixo do mapa, como no canvas). As estrelas ganhas aparecem na borda da parada. Toda
+ * cada parada com o número e o nome embaixo, o Dedé na parada de agora, o Zappy com a fala e, no mapa
+ * da biblioteca, o botão que abre a parada de agora (proposta de 24/12/2026). As estrelas ganhas aparecem na borda da parada. Toda
  * parada abre (a trilha não tranca).
  */
 
@@ -61,6 +64,7 @@ export function ExpedicaoMapa({
   agora,
   href,
   fala,
+  comecar = false,
 }: {
   paradas: readonly FaiscaParada[]
   situacoes: readonly Situacao[]
@@ -69,6 +73,8 @@ export function ExpedicaoMapa({
   agora: number | null
   href: (item: Item) => string
   fala: string
+  /** O botão que abre a parada de agora (no mapa da biblioteca; a prévia da trilha não tem). */
+  comecar?: boolean
 }) {
   const { caixa, largura } = useLarguraDoMapa()
   const m = (px: number) => medida(desenho, px)
@@ -80,18 +86,26 @@ export function ExpedicaoMapa({
   )
   const fundo = fundoDoMapa({ perfil: 'explorador', level: primeira?.level ?? 'basico' })
   const dede = desenho.paradas[agora ?? paradas.length - 1]?.dede ?? null
+  const largo = largura >= LARGURA_DA_EXPEDICAO_LARGA
+  const zappy = (
+    <div className="flex min-w-0 flex-1 items-center gap-3 sm:gap-4">
+      <KidsMascot
+        expression={agora === null ? 'celebrating' : 'happy'}
+        className="fg-float size-16 shrink-0 sm:size-20"
+      />
+      <BalaoDaExpedicao fala={fala} />
+    </div>
+  )
   return (
-    <div className="flex flex-col gap-4">
-      {desenho.zappy ? null : (
-        <div className="flex items-center gap-3">
-          <KidsMascot expression="happy" className="fg-float size-16 shrink-0 sm:size-20" />
-          <BalaoDaExpedicao fala={fala} />
-        </div>
-      )}
+    <div
+      className="flex flex-col rounded-[2rem]"
+      style={{ background: fundo, boxShadow: '0 0 0 2px #cdd7e6, 0 8px 0 1px #b9c7dc' }}
+    >
+      {largo ? null : <div className="px-4 pt-4">{zappy}</div>}
       <div ref={caixa} className="w-full" style={{ containerType: 'inline-size' }}>
         <div
           className="relative w-full overflow-hidden rounded-[2rem]"
-          style={{ aspectRatio: `${desenho.largura} / ${desenho.altura}`, background: fundo }}
+          style={{ aspectRatio: `${desenho.largura} / ${desenho.altura}` }}
         >
           <FundoDaExpedicao desenho={desenho} />
           {desenho.rotulos.map((rotulo) => {
@@ -155,34 +169,61 @@ export function ExpedicaoMapa({
               }}
             />
           ) : null}
-          {desenho.zappy ? (
-            <div
-              className="absolute flex items-center"
-              style={{
-                left: porcento(desenho.zappy.x - desenho.zappy.tamanho / 2, desenho.largura),
-                top: porcento(desenho.zappy.y - desenho.zappy.tamanho / 2, desenho.altura),
-                gap: m(18),
-              }}
-            >
-              <span
-                className="shrink-0"
-                style={{ width: m(desenho.zappy.tamanho), height: m(desenho.zappy.tamanho) }}
-              >
-                <KidsMascot
-                  expression={agora === null ? 'celebrating' : 'happy'}
-                  className="fg-float size-full"
-                />
-              </span>
-              <BalaoDaExpedicao
-                fala={fala}
-                escala={(px) => m(px)}
-                largura={m(desenho.zappy.balao.largura)}
-              />
-            </div>
-          ) : null}
         </div>
       </div>
+      {largo || comecar ? (
+        <div
+          className={cn(
+            'z-10 flex items-center justify-end gap-6 rounded-b-[2rem] px-4 pt-1 pb-5 lg:px-9',
+            // O botão acompanha a rolagem quando o mapa é maior que a tela (acima da barra de abas).
+            comecar && 'sticky bottom-24 md:bottom-0',
+            // Sem o fundo, a faixa não pode tapar o toque nas paradas de trás.
+            !largo && 'pointer-events-none',
+          )}
+          style={largo ? { background: fundo } : undefined}
+        >
+          {largo ? zappy : null}
+          {comecar ? (
+            <ComecarDaExpedicao paradas={paradas} situacoes={situacoes} agora={agora} href={href} />
+          ) : null}
+        </div>
+      ) : null}
     </div>
+  )
+}
+
+/** O botão do mapa: abre a parada de agora (a primeira, quando a expedição já foi toda feita). */
+function ComecarDaExpedicao({
+  paradas,
+  situacoes,
+  agora,
+  href,
+}: {
+  paradas: readonly FaiscaParada[]
+  situacoes: readonly Situacao[]
+  agora: number | null
+  href: (item: Item) => string
+}) {
+  const parada = paradas[agora ?? 0]
+  if (!parada) return null
+  const rotulo =
+    agora === null
+      ? 'Jogar de novo'
+      : situacoes[agora] === 'jogando'
+        ? 'Continuar'
+        : situacoes.includes('feita')
+          ? 'Próxima parada'
+          : 'Começar'
+  return (
+    <Link
+      href={href(parada.item)}
+      prefetch={false}
+      aria-label={`${rotulo}: ${parada.item.title}`}
+      className="sz-display flex min-h-16 shrink-0 items-center justify-center gap-4 rounded-[1.4rem] bg-[#0c7a55] px-7 text-2xl text-white shadow-[0_6px_0_#005639] hover:bg-[#0a6d4c] focus-visible:outline-4 focus-visible:outline-[#0f1a33] focus-visible:outline-offset-4 active:translate-y-1 active:shadow-[0_2px_0_#005639] pointer-events-auto lg:min-h-[4.5rem]"
+    >
+      {rotulo}
+      <ArrowRight className="size-7" strokeWidth={3} aria-hidden />
+    </Link>
   )
 }
 
@@ -222,14 +263,6 @@ function FundoDaExpedicao({ desenho }: { desenho: DesenhoDaExpedicao }) {
         fill="none"
         strokeLinecap="round"
       />
-      {desenho.zappy ? (
-        <g fill="#7fb77e">
-          <circle cx={desenho.largura - 50} cy={desenho.altura - 110} r={22} />
-          <circle cx={desenho.largura - 32} cy={desenho.altura - 88} r={16} />
-          <circle cx={52} cy={204} r={20} />
-          <circle cx={70} cy={222} r={14} />
-        </g>
-      ) : null}
     </svg>
   )
 }
@@ -342,28 +375,11 @@ function ParadaDaExpedicao({
   )
 }
 
-function BalaoDaExpedicao({
-  fala,
-  escala,
-  largura,
-}: {
-  fala: string
-  escala?: (px: number) => string
-  largura?: string
-}) {
+function BalaoDaExpedicao({ fala }: { fala: string }) {
   return (
     <p
-      className={
-        escala
-          ? 'sz-display m-0 rounded-3xl bg-white leading-[1.1]'
-          : 'sz-display m-0 min-w-0 flex-1 rounded-3xl bg-white px-5 py-3 text-xl leading-[1.12]'
-      }
-      style={{
-        boxShadow: '0 0 0 2px #d6deea, 0 5px 0 2px #b9c6d9',
-        ...(escala
-          ? { padding: `${escala(12)} ${escala(22)}`, fontSize: escala(23), width: largura }
-          : null),
-      }}
+      className="sz-display m-0 min-w-0 max-w-[36rem] rounded-3xl bg-white px-5 py-3 text-[#0f1a33] text-xl leading-[1.12]"
+      style={{ boxShadow: '0 0 0 2px #d6deea, 0 5px 0 2px #b9c6d9' }}
     >
       {fala}
     </p>
@@ -371,70 +387,143 @@ function BalaoDaExpedicao({
 }
 
 /**
- * A barra do mapa da expedição (canvas): voltar, “Matemática · Básico” e o nome do curso, o nível
- * (quando a criança tem mais de um), as estrelas de todas as paradas e o Ouvir.
+ * O alto do mapa da expedição, igual ao da Vila das Moedas (proposta de 24/12/2026): voltar, o
+ * cartão verde com o nome do lugar, as estrelas de todas as paradas, "Para o adulto" e o Ouvir. Com
+ * mais de um nível, o seletor fica na linha de baixo.
  */
 export function ExpedicaoMapaBarra({
   voltar,
-  rotulo,
   titulo,
+  subtitulo,
   niveis,
   estrelas,
   total,
   fala,
+  onAdulto,
 }: {
   voltar: Readonly<{ href: string; label: string }>
-  /** O rótulo pequeno de cima (“Matemática · Básico”). */
-  rotulo: string
-  /** O nome do curso (“Detetives dos números e das formas”). */
+  /** O nome do lugar (“Expedição dos Números”). */
   titulo: string
+  /** O nome da biblioteca (“Matemática · Explorador · Básico”). */
+  subtitulo: string
   niveis: ReactNode
   estrelas: number
   total: number
   fala: string
+  onAdulto: () => void
 }) {
-  const sombra = { boxShadow: '0 6px 0 #9cd1b5' }
   const contagem = `${estrelas} de ${total} ${total === 1 ? 'estrela' : 'estrelas'}`
   return (
-    <div className="flex flex-wrap items-center gap-3 sm:gap-4 lg:flex-nowrap">
+    <div className="flex flex-wrap items-center gap-3 text-[#0f1a33] sm:gap-4">
       <Link
         href={voltar.href}
         prefetch={false}
         aria-label={voltar.label}
-        className="grid size-14 shrink-0 place-items-center rounded-[1.1rem] bg-white text-[#0f1a33] sm:size-[4.25rem] sm:rounded-[1.4rem]"
-        style={sombra}
+        className="grid size-14 shrink-0 place-items-center rounded-[1.1rem] bg-white sm:size-[4.25rem] sm:rounded-[1.4rem]"
+        style={SOMBRA}
       >
-        <ArrowLeft className="size-7 sm:size-8" strokeWidth={3} aria-hidden />
+        <ArrowLeft className="size-7" strokeWidth={3} aria-hidden />
       </Link>
-      <div className="flex min-w-0 flex-1 flex-col">
-        <span className="font-black text-[#075c3f] text-[0.8125rem] uppercase tracking-[0.06em] sm:text-[0.9375rem]">
-          {rotulo}
+      <div
+        className="flex min-w-0 items-center gap-3 rounded-[1.3rem] py-2 pr-6 pl-2.5 text-white max-lg:flex-1"
+        style={{ background: '#0c7a55', boxShadow: '0 6px 0 #005639' }}
+      >
+        <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-white text-[#0c7a55] sm:size-[3.6rem]">
+          <Calculator className="size-7 sm:size-10" aria-hidden />
         </span>
-        <h1 className="sz-display m-0 text-[#0f1a33] text-[1.3rem] leading-none sm:text-[1.5rem] xl:text-[2rem]">
-          {titulo}
-        </h1>
+        <span className="flex min-w-0 flex-col gap-0.5">
+          <h1 className="sz-display m-0 text-[1.35rem] text-white leading-none sm:text-[1.85rem]">
+            {titulo}
+          </h1>
+          <span className="font-extrabold text-[0.8125rem] leading-tight sm:text-[1.0625rem]">
+            {subtitulo}
+          </span>
+        </span>
       </div>
-      {/* No celular e no tablet em pé: voltar, título e Ouvir numa linha; os níveis e as estrelas embaixo. */}
-      <span aria-hidden="true" className="hidden basis-full max-lg:order-last max-lg:block" />
-      {niveis}
+      {/* Até o tablet, o voltar e o nome ficam numa linha e o resto na de baixo. */}
+      <span aria-hidden="true" className="-mb-3 h-0 basis-full sm:-mb-4 lg:hidden" />
+      <span aria-hidden="true" className="flex-1 max-lg:hidden" />
       <span
         role="status"
         aria-label={contagem}
-        className="flex h-14 shrink-0 items-center gap-2.5 rounded-[1.4rem] bg-white px-4 font-black text-[#0f1a33] text-lg max-lg:order-last sm:h-[3.75rem] sm:px-5 sm:text-[1.1875rem]"
-        style={{ boxShadow: '0 0 0 2px #9cd1b5' }}
+        className="flex h-14 shrink-0 items-center gap-2.5 rounded-[1.1rem] bg-white px-4 font-black text-xl sm:h-[4.25rem] sm:rounded-[1.4rem] sm:px-5"
+        style={SOMBRA}
       >
         <Star className="size-7 fill-[#ffc02e] text-[#b98100]" strokeWidth={1.4} aria-hidden />
         <span aria-hidden="true">
-          {estrelas} de {total}
-          {/* No tablet a barra tem uma linha só: “estrelas” sai (quem lê a tela ouve tudo). */}
-          <span className="lg:max-xl:hidden"> {total === 1 ? 'estrela' : 'estrelas'}</span>
+          {estrelas} <span className="text-[#45526c] text-base">/ {total}</span>
         </span>
       </span>
+      <button
+        type="button"
+        onClick={onAdulto}
+        aria-label="Para o adulto"
+        className="flex h-14 shrink-0 cursor-pointer items-center gap-2.5 rounded-[1.1rem] bg-white px-4 font-black text-lg active:translate-y-1 sm:h-[4.25rem] sm:rounded-[1.4rem] sm:px-5"
+        style={SOMBRA}
+      >
+        <Users className="size-7" strokeWidth={2.2} aria-hidden />
+        <span className="max-[1359px]:hidden">Para o adulto</span>
+      </button>
       <ZappyOuvirButton
         textos={[fala]}
-        rotulo="Ouvir o Zappy"
-        className="min-h-14 shrink-0 gap-2 !rounded-[1.1rem] !border-0 !bg-[#ffc02e] px-5 font-black !text-[#0f1a33] text-xl shadow-[0_6px_0_#b98100] hover:!bg-[#ffcb52] max-xl:w-14 max-xl:px-0 sm:min-h-[4.25rem] sm:!rounded-[1.4rem] sm:max-xl:w-[4.25rem] [&>svg]:size-6 max-xl:[&>span]:sr-only"
+        rotulo="Ouvir"
+        className="min-h-14 shrink-0 gap-2 !rounded-[1.1rem] !border-0 !bg-[#ffc02e] px-5 font-black !text-[#0f1a33] text-lg shadow-[0_6px_0_#b98100] hover:!bg-[#ffcb52] max-lg:ml-auto sm:min-h-[4.25rem] sm:!rounded-[1.4rem] [&>svg]:size-6"
       />
+      {niveis}
     </div>
+  )
+}
+
+const SOMBRA = { boxShadow: '0 6px 0 #b9c7dc' }
+
+/** O que o adulto lê no mapa: como funciona, como acompanhar e o que cada parada treina. */
+export function ExpedicaoAdulto({
+  subtitulo,
+  paradas,
+  onClose,
+}: {
+  subtitulo: string
+  paradas: readonly FaiscaParada[]
+  onClose: () => void
+}) {
+  return (
+    <FaiscaAdultDrawer onClose={onClose}>
+      <div className="flex flex-col gap-4 text-[#33405c] text-base leading-relaxed">
+        <p className="m-0 rounded-2xl bg-[#e2f4ea] p-4 text-[#0f1a33]">
+          <strong>{subtitulo}.</strong> Para 7 e 8 anos. São {paradas.length} paradas, com três
+          rodadas em cada uma.
+        </p>
+        <section aria-labelledby="expedicao-acompanhar" className="flex flex-col gap-1.5">
+          <h3 id="expedicao-acompanhar" className="m-0 font-black text-[#0f1a33]">
+            Como acompanhar
+          </h3>
+          <ul className="m-0 flex list-none flex-col gap-1.5 p-0">
+            <li>• Peça à criança que mostre o que mudou e conte como pensou.</li>
+            <li>• Ela pode escolher qualquer parada. O caminho é uma sugestão de ordem.</li>
+            <li>• A Dica ajuda sem dar a resposta.</li>
+          </ul>
+        </section>
+        <section aria-labelledby="expedicao-treina" className="flex flex-col gap-2">
+          <h3 id="expedicao-treina" className="m-0 font-black text-[#0f1a33]">
+            O que cada parada treina
+          </h3>
+          {paradas.map((parada) => (
+            <details
+              key={parada.item.activityId}
+              className="rounded-2xl bg-[#f1f5fb] px-4 py-3 open:bg-white open:shadow-[0_0_0_2px_#cdd7e6]"
+            >
+              <summary className="min-h-8 cursor-pointer font-extrabold text-[#0f1a33]">
+                {parada.number}. {parada.item.title}
+              </summary>
+              {parada.skill ? <p className="m-0 mt-2 font-extrabold">{parada.skill}</p> : null}
+              {parada.home ? <p className="m-0 mt-1">{parada.home}</p> : null}
+            </details>
+          ))}
+        </section>
+        <p className="m-0">
+          As estrelas ficam na conta. Ao sair no meio de um jogo, ele volta na mesma rodada.
+        </p>
+      </div>
+    </FaiscaAdultDrawer>
   )
 }

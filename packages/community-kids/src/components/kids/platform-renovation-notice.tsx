@@ -2,9 +2,14 @@
 
 import { Button } from '@sistemazero/ui/button'
 import { Dialog } from '@sistemazero/ui/dialog'
+import { Archive, ArrowRight, LifeBuoy, type LucideIcon, Route, Volume2 } from 'lucide-react'
 import Link from 'next/link'
 import { createContext, type ReactNode, useContext, useEffect, useMemo, useState } from 'react'
 import { dismissRenovation, isRenovationDismissed } from '@/lib/platform-renovation-visit'
+import { JanelaDoExplorador } from './explorador/janela'
+import { Ladrilho } from './explorador/pagina'
+import { corDa, FaiscaBotao, type FaiscaParte } from './faisca/faisca-parts'
+import { useFaixaDosEstados } from './faixa/estados-da-faixa-kids'
 import { KidsMascot } from './mascot'
 
 const OverlayContext = createContext({
@@ -44,11 +49,16 @@ export function PlatformRenovationNotice({
     setDecision({ profileId, dismissed: true })
   }
 
+  const aberta = noticePending && decision?.profileId === profileId
+  // O aviso mora fora do `PlatformSupports`: a faixa vem da raiz da página.
+  const explorador = useFaixaDosEstados() === 'explorador'
+
   return (
     <OverlayContext.Provider value={overlays}>
       {children}
+      {aberta && explorador ? <NovidadesDoExplorador onClose={close} /> : null}
       <Dialog
-        open={noticePending && decision?.profileId === profileId}
+        open={aberta && !explorador}
         onClose={close}
         title="Tem novidade por aqui!"
         closeLabel="Fechar aviso"
@@ -78,5 +88,83 @@ export function PlatformRenovationNotice({
         </div>
       </Dialog>
     </OverlayContext.Provider>
+  )
+}
+
+const NOVIDADES: readonly {
+  icone: LucideIcon
+  cor: FaiscaParte
+  titulo: string
+  texto: string
+}[] = [
+  {
+    icone: Route,
+    cor: 'aprender',
+    titulo: 'O caminho ganhou unidades',
+    texto: 'Cada unidade da trilha tem o seu baú.',
+  },
+  {
+    icone: Archive,
+    cor: 'criar',
+    titulo: 'Tirar daqui',
+    texto: 'O que você tira espera 30 dias na caixa.',
+  },
+  {
+    icone: Volume2,
+    cor: 'inicio',
+    titulo: 'Mais botões de Ouvir',
+    texto: 'O Zappy lê a página com você.',
+  },
+]
+
+/** O aviso do Explorador (24/12/2026, prancha Novidades): três novidades com figura e o Ouvir. */
+function NovidadesDoExplorador({ onClose }: { onClose: () => void }) {
+  return (
+    <JanelaDoExplorador
+      titulo="Tem novidade por aqui!"
+      texto="Veja o que chegou para você:"
+      arte={<KidsMascot expression="celebrating" className="size-24" />}
+      ouvir={[
+        'Tem novidade por aqui!',
+        ...NOVIDADES.map(({ titulo, texto }) => `${titulo}. ${texto}`),
+      ]}
+      onClose={onClose}
+      acoes={(fechar) => (
+        <>
+          <button
+            type="button"
+            onClick={fechar}
+            className="fx-botao fx-botao--ex flex-1"
+            style={corDa('inicio')}
+          >
+            <ArrowRight className="size-6" strokeWidth={2.75} aria-hidden />
+            Continuar
+          </button>
+          <FaiscaBotao
+            href="/como-fazer"
+            branco
+            className="fx-botao--ex text-(--sz-ink)!"
+            icone={<LifeBuoy className="size-6" strokeWidth={2.4} aria-hidden />}
+          >
+            Ver a ajuda
+          </FaiscaBotao>
+        </>
+      )}
+    >
+      <ul className="m-0 flex list-none flex-col gap-3 p-0">
+        {NOVIDADES.map(({ icone, cor, titulo, texto }) => (
+          <li
+            key={titulo}
+            className="flex items-center gap-4 rounded-[1.25rem] bg-(--sz-ground-alt) px-4 py-3"
+          >
+            <Ladrilho icone={icone} cor={cor} />
+            <span>
+              <span className="block font-black text-lg leading-tight">{titulo}</span>
+              <span className="block font-bold text-(--sz-ink-muted)">{texto}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </JanelaDoExplorador>
   )
 }

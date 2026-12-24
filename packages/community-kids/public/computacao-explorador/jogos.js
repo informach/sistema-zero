@@ -643,6 +643,7 @@ function listen() {
 function map() {
   stop()
   view = 'map'
+  port.postMessage({ type: 'tela', jogo: false })
   const n = current(),
     j = n < 0 ? 0 : n,
     resume = data.drafts[j] || data.stars[j] > 0
@@ -802,6 +803,8 @@ function enter(i) {
   stop()
   id = i
   view = 'play'
+  // A página tira o menu enquanto o jogo está aberto, como nos jogos de Matemática.
+  port.postMessage({ type: 'tela', jogo: true })
   r = data.stars[i] % 3
   const d = data.drafts[i]
   if (data.stars[i] < 3) {

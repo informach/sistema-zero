@@ -3714,3 +3714,11 @@ contêiner (o `opacity-100` é utilitária e vence o esmaecido do `.mld-tile`).
 - "Importar projeto" também aparece quando a galeria não carregou, junto do "Tentar de novo".
 - Testes: o e2e de layout ganhou a aba Animar (os movimentos cabem na tela em todo tamanho) e o
   `MoldaApp.test.tsx`, a galeria que não carregou.
+
+## "Meus modelos" do Explorador (24/12/2026)
+
+- Galeria em `src/components/gallery/explorador/`, sobre as peças comuns de `@sistemazero/ui`; `nomes.ts` traz as
+  sugestões de nome.
+- "Tirar daqui" usa `state/modelMarks.ts` (30 dias, com `restored`).
+- "Usar num jogo" explica e abre o Estúdio; não envia o modelo.
+- Leitura que falha com a lista vazia mostra o erro, nunca "a primeira vez".

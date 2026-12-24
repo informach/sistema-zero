@@ -164,7 +164,7 @@ const BASICO: Readonly<Record<number, FaiscaPagina>> = {
     rodadas: ['Pode sair ou não?', 'Estrelas e luas juntas', 'Arrume o saquinho'],
     ajudar: [
       'Olhem o saquinho juntos antes de responder: o que tem lá dentro?',
-      'Use as palavras certeza, pode ser e impossível no dia a dia.',
+      'Use “com certeza”, “pode ser” e “não tem como” no dia a dia.',
       'Brinquem com um saquinho de verdade e prevejam juntos.',
     ],
     observar: [

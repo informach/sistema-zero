@@ -47,6 +47,8 @@ export interface MyModeratedView {
   /** Estado de agora (volta a `visible` quando o pedido de revisão é aceito). */
   status: ContentStatus
   excerpt: string
+  /** Post de jogo do Mural: qual jogo é e a capa dele (24/12/2026). */
+  jogo?: { playId: string; capa: string | null }
   reason: string | null
   moderatedAt: string
   /**
@@ -126,6 +128,9 @@ export class ModerationFeedbackService {
         targetId: row.targetId,
         status: row.status,
         excerpt: excerptOf(row.title, row.body),
+        ...(row.isShowcase && row.playId
+          ? { jogo: { playId: row.playId, capa: row.coverImageUrl ?? null } }
+          : {}),
         reason: row.moderationReason,
         moderatedAt: row.moderatedAt.toISOString(),
         removedBy: row.removedBy,

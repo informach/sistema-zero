@@ -56,7 +56,12 @@ class Conexao:
     def entrar(self, tempo=10):
         """Conecta e espera a resposta da sala. Lança RecusaDaConexao com a frase da sala."""
         sock, arquivo = self._abrir(tempo)
-        tipo, dados = self._ler(arquivo)
+        try:
+            tipo, dados = self._ler(arquivo)
+        except protocolo.VersaoDiferente:
+            # A sala é de outro lançamento do pacote de rede (outro protocolo).
+            sock.close()
+            raise RecusaDaConexao('outra-versao', protocolo.FRASE_OUTRA_VERSAO) from None
         if tipo == 'recusado':
             sock.close()
             raise RecusaDaConexao(dados.get('motivo'), dados.get('mensagem') or 'A sala recusou a entrada.')

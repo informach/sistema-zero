@@ -1,3 +1,5 @@
+import { pilotoMural, type TriagemMural } from '@sistemazero/core/mural/triagem'
+import { analisarEnvio, type EnvioMural } from '../server/mural-triagem'
 import 'server-only'
 import { createHash, randomUUID, timingSafeEqual } from 'node:crypto'
 import { CREATOR_SHOWCASE_SLUGS, canonicalJson } from '@sistemazero/core/creations'
@@ -456,9 +458,110 @@ export function createStudioRoutes(deps: {
     wall: string,
     profileId: string,
     projetoId: string | null,
+    envio: EnvioMural,
     titulo?: string,
   ) {
     const pedir = form.get('familyRequest') === '1'
+    if (audience === 'kids' && wall === muralSpaceSlug && pilotoMural(process.env)) {
+      const gate = deps.muralPedidos
+      try {
+        if (!gate?.idade || !projetoId) throw new Error('Perfil não conferido')
+        const resultado = await analisarEnvio(envio, form)
+        if (!resultado)
+          return NextResponse.json(
+            {
+              error: {
+                code: 'MURAL_CONTATO_EXTERNO',
+                message: 'Retire links, telefones e e-mails para compartilhar o jogo.',
+              },
+            },
+            { status: 422 },
+          )
+        const { revisao, modelo } = resultado
+        const idade = await gate.idade(profileId, req.signal)
+        if (idade !== null && idade >= 18 && idade <= 120)
+          return pedir ? invalid() : (res: NextResponse) => res
+        const automatico = idade !== null && idade >= 13 && idade <= 17 && modelo !== undefined
+        const pedido = automatico
+          ? null
+          : await gate.pedidoAprovado(projetoId, req.signal, revisao.versao)
+        if (!automatico && (!pedido || pedir)) {
+          if (!pedir)
+            return NextResponse.json(
+              {
+                error: {
+                  code: 'MURAL_PEDIDO_DA_ATIVIDADE',
+                  message: 'Confira os combinados e peça a um adulto da família.',
+                },
+              },
+              { status: 403 },
+            )
+          const cover = form.get('cover')
+          let capa: string | null = null
+          if (cover instanceof File && cover.size && UGC_IMAGE_INPUT_MIME.has(cover.type)) {
+            const original = await cover.arrayBuffer()
+            const mini = await optimizeImage(original, 'ugc')
+            const data = `data:${mini.contentType};base64,${mini.buffer.toString('base64')}`
+            if (
+              form.get('fromGallery') === '1' &&
+              cover.size <= 14900 &&
+              ['image/webp', 'image/png', 'image/jpeg', 'image/gif'].includes(cover.type)
+            )
+              capa = `data:${cover.type};base64,${Buffer.from(original).toString('base64')}`
+            else if (data.length <= 20000) capa = data
+          }
+          const solicitado = await gate.pedir(
+            projetoId,
+            envio.titulo,
+            req.signal,
+            revisao,
+            undefined,
+            capa,
+          )
+          return NextResponse.json({ familyReview: 'requested', pedido: solicitado })
+        }
+        if (pedir) return invalid()
+        const triagem: TriagemMural = {
+          versao: revisao.versao,
+          ...(pedido ? { pedido } : { modelo }),
+        }
+        return Object.assign(
+          async (res: NextResponse, playId: string) => {
+            if (res.status === 200 && !(await res.clone().json()).awaitingModeration) {
+              if (pedido) await gate.publicado(pedido, playId)
+              else {
+                for (let i = 0; i < 2; i++) {
+                  try {
+                    await gate.pedir(
+                      projetoId,
+                      envio.titulo,
+                      AbortSignal.timeout(3500),
+                      revisao,
+                      playId,
+                    )
+                    break
+                  } catch {
+                    if (i === 1) console.warn('[mural] aviso de publicação indisponível')
+                  }
+                }
+              }
+            }
+            return res
+          },
+          { triagem },
+        )
+      } catch {
+        return NextResponse.json(
+          {
+            error: {
+              code: 'MURAL_PEDIDO_INDISPONIVEL',
+              message: 'Não deu para conferir a versão agora. Tente novamente.',
+            },
+          },
+          { status: 503 },
+        )
+      }
+    }
     if (!deps.muralPedidos || audience !== 'kids' || wall !== muralSpaceSlug)
       return pedir ? invalid() : (response: NextResponse, _playId: string) => response
     if (pedir && !titulo) return invalid()
@@ -1101,12 +1204,23 @@ export function createStudioRoutes(deps: {
         wallSlug,
         sess.id,
         `sz_aula_${lessonId.toLowerCase()}_${blockId.toLowerCase()}`,
+        {
+          bytes: projectBytes,
+          titulo: payload.body.title?.trim() || 'Projeto da aula',
+          descricao: description,
+          autoria: authorship,
+          origem: comOrigem.origem,
+          capaPadrao: payload.body.defaultCoverUrl,
+        },
         payload.body.title?.trim() || 'Projeto da aula',
       )
       if (fecharPedido instanceof NextResponse) return fecharPedido
+      const revisao =
+        'triagem' in fecharPedido ? { triagem: fecharPedido.triagem as TriagemMural } : {}
       const snapshotHash = createHash('sha256').update(projectBytes).digest('hex')
       const preparation = resolvePreparation(
         await hub.prepareShowcaseThreadStudio({
+          ...revisao,
           publisher: {
             authorId: sess.id,
             accountId: sess.activeProfile?.accountId ?? sess.id,
@@ -1145,6 +1259,7 @@ export function createStudioRoutes(deps: {
           postText: { description, ...comOrigem },
           update: (coverImageUrl) =>
             hub.updateShowcaseThreadStudio({
+              ...revisao,
               publisher: {
                 authorId: sess.id,
                 accountId: sess.activeProfile?.accountId ?? sess.id,
@@ -1286,6 +1401,7 @@ export function createStudioRoutes(deps: {
 
       // 4. Cria o post no Mural (o hub re-valida elegibilidade + autor do header).
       const r = await hub.createShowcaseThreadStudio({
+        ...revisao,
         reservationId,
         snapshotHash,
         publisher: {
@@ -1498,12 +1614,24 @@ export function createStudioRoutes(deps: {
         wallSlug,
         sess.id,
         liveSnapshot ? `sz_oficina_${liveWorkspaceId.toLowerCase()}` : sourceProjectId,
+        {
+          bytes: projectBytes,
+          titulo: title,
+          descricao: description,
+          autoria: authorship,
+          origem: comOrigem.origem,
+          desafio: challengeKey,
+          livre: !liveSnapshot,
+        },
         liveSnapshot ? liveSnapshot.title?.trim() || 'Projeto da oficina' : undefined,
       )
       if (fecharPedido instanceof NextResponse) return fecharPedido
+      const revisao =
+        'triagem' in fecharPedido ? { triagem: fecharPedido.triagem as TriagemMural } : {}
       const snapshotHash = createHash('sha256').update(projectBytes).digest('hex')
       const preparation = resolvePreparation(
         await hub.prepareShowcaseThreadStudioStandalone({
+          ...revisao,
           publisher: {
             authorId: sess.id,
             accountId: sess.activeProfile?.accountId ?? sess.id,
@@ -1557,6 +1685,7 @@ export function createStudioRoutes(deps: {
           postText: { description, title, ...comOrigem },
           update: (coverImageUrl) =>
             hub.updateShowcaseThreadStudioStandalone({
+              ...revisao,
               publisher: {
                 authorId: sess.id,
                 accountId: sess.activeProfile?.accountId ?? sess.id,
@@ -1709,6 +1838,7 @@ export function createStudioRoutes(deps: {
 
       // Cria o post no Mural (o hub re-valida a POSSE do produto + autor do header).
       const r = await hub.createShowcaseThreadStudioStandalone({
+        ...revisao,
         reservationId,
         snapshotHash,
         publisher: {
@@ -2256,6 +2386,21 @@ export function createStudioRoutes(deps: {
           )
         // Reativar uma versão torna pública a fonte dela: a voz gravada da criança não volta ao
         // link. A versão que não dá para ler e conferir também não é reativada (desativar segue).
+        if (
+          input.operation === 'activate' &&
+          !input.disabled &&
+          audience === 'kids' &&
+          pilotoMural(process.env)
+        )
+          return NextResponse.json(
+            {
+              error: {
+                code: 'MURAL_REPUBLICAR',
+                message: 'Abra essa versão no Estúdio e compartilhe novamente para a verificação.',
+              },
+            },
+            { status: 409 },
+          )
         if (input.operation === 'activate' && !input.disabled)
           await assertRevisionWithoutRecordedVoice(
             input.playId,

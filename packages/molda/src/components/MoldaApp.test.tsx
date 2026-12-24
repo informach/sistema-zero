@@ -830,18 +830,6 @@ describe('galeria: a tela inicial por faixa', () => {
     expect(screen.queryByRole('button', { name: COPY.gallery.openStudio })).toBeNull()
   })
 
-  test('Explorador: a frase e o "Novo modelo", com os cartões de sempre', async () => {
-    const grid = await galeriaNaFaixa('explorador', [makeModel()])
-    const hint = document.querySelector('.sz-tool-cta-card__text')?.textContent
-    expect(hint).toContain('Tudo é guardado')
-    expect(hint).not.toContain('Baixar tudo')
-    expect(hint).not.toContain('Importar projeto')
-    expect(screen.getByText('Junte peças, gire e mude o tamanho.')).toBeDefined()
-    expect(screen.getByRole('button', { name: 'Novo modelo' })).toBeDefined()
-    expect(creations(grid)[0]?.className).toContain('sz-tool-card')
-    expect(screen.getByRole('button', { name: `${COPY.gallery.rename} nave` })).toBeDefined()
-  })
-
   test('Construtor: "Na sua faixa: Intermediário", a tabela e o "Ordenar"', async () => {
     const grid = await galeriaNaFaixa('construtor', [makeSky(), makeTexture()])
     const hint = document.querySelector('.sz-tool-cta-card__text')?.textContent
@@ -902,10 +890,12 @@ describe('galeria: a tela inicial por faixa', () => {
     render(
       <MoldaApp
         persistence={createMemoryPersistence([])}
-        adapter={{ presentation: creatorPedagogicalPresentation('molda', 'explorador') }}
+        adapter={{ presentation: creatorPedagogicalPresentation('molda', 'construtor') }}
       />,
     )
-    expect(await screen.findByText('Toque em Novo modelo para começar o primeiro.')).toBeDefined()
+    expect(
+      await screen.findByText('Comece em Novo projeto: um modelo, uma textura ou um céu.'),
+    ).toBeDefined()
     expect(screen.queryByRole('button', { name: NEW_CARD_NAME })).toBeNull()
   })
 })

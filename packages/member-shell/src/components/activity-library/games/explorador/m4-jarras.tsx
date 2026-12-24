@@ -172,6 +172,10 @@ function Jarras({ config, play, disabled, marks, onPlay, onSay }: ExploradorGame
                         transition: 'height .3s ease',
                       }}
                     />
+                    <span
+                      className="absolute inset-y-4 left-3 w-3 rounded-full bg-white/55"
+                      aria-hidden="true"
+                    />
                   </button>
                   <span className="flex w-[54px] flex-col-reverse gap-0.5" aria-hidden="true">
                     {Array.from({ length: n }, (_, i) => (

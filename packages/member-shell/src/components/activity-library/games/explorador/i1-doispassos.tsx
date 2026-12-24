@@ -8,6 +8,7 @@ import {
 } from '@sistemazero/core/activity-games/explorador/i1'
 import { type ReactNode, useState } from 'react'
 import { cn } from '../../../../lib/cn'
+import { CriancaCorpo } from '../faisca-arte'
 import { useFaiscaDrag } from '../faisca-game-kit'
 import { AcaoI, CartasI, QuadroI, RotuloI } from './i1-pecas'
 import { ANEL_ACESO, BALOO, COR, em, NUNITO, useRetrato } from './m1-pecas'
@@ -31,7 +32,7 @@ const FOTO = { dede: '/ilustra/dede-flat.webp', debinha: '/ilustra/debinha-flat.
 const NOME = { dede: 'Dedé', debinha: 'Debinha' } as const
 type Quem = keyof typeof FOTO
 
-function Crianca({ roupa }: Readonly<{ roupa: string }>) {
+function Crianca({ roupa, indice }: Readonly<{ roupa: string; indice: number }>) {
   return (
     <svg
       width="100%"
@@ -40,15 +41,7 @@ function Crianca({ roupa }: Readonly<{ roupa: string }>) {
       aria-hidden="true"
       style={{ display: 'block' }}
     >
-      <circle cx="32" cy="18" r="13" fill="#f2c9a0" stroke={COR.tinta} strokeWidth="3" />
-      <path d="M19 15 Q32 0 45 15" fill="#5a3b22" />
-      <path
-        d="M12 68 L12 46 Q12 33 32 33 Q52 33 52 46 L52 68 Z"
-        fill={roupa}
-        stroke={COR.tinta}
-        strokeWidth="3"
-        strokeLinejoin="round"
-      />
+      <CriancaCorpo indice={indice} roupa={roupa} />
     </svg>
   )
 }
@@ -169,10 +162,13 @@ function Fila({
     setSel(quem)
     onSay(`Agora toque na criança onde ${quem === 'dede' ? 'o Dedé' : 'a Debinha'} está.`)
   }
-  const drag = useFaiscaDrag((item, target) => {
-    if ((item === 'dede' || item === 'debinha') && target.startsWith('kid-'))
-      porTag(item, Number(target.slice(4)))
-  })
+  const drag = useFaiscaDrag(
+    (item, target) => {
+      if ((item === 'dede' || item === 'debinha') && target.startsWith('kid-'))
+        porTag(item, Number(target.slice(4)))
+    },
+    { pode: (_item, alvo) => alvo.startsWith('kid-') },
+  )
 
   const trilha = (() => {
     if (!retrato) return `M${36 + 33} ${200 + 64} L${36 + (line - 1) * 72 + 33} ${200 + 64}`
@@ -228,7 +224,7 @@ function Fila({
               : 'none',
         }}
       >
-        <Crianca roupa={lit ? COR.amarelo : '#7ea0ee'} />
+        <Crianca indice={i} roupa={lit ? COR.amarelo : '#7ea0ee'} />
         {contado ? (
           <span
             aria-hidden="true"

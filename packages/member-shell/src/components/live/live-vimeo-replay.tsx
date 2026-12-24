@@ -2,6 +2,7 @@
 import { Button } from '@sistemazero/ui'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { readReplayProgress, writeReplayProgress } from '../../lib/live/replay-progress'
+import { EsperaDaFaixa } from '../estados/estados-da-faixa'
 import type { LessonVideoControls } from '../lesson-player-context'
 import { VimeoPlayer } from '../vimeo-player'
 
@@ -86,11 +87,8 @@ function ReplayAttempt({
   return (
     <div>
       {initial === null ? (
-        <div
-          role="status"
-          className="grid aspect-video place-items-center rounded-xl bg-black p-6 text-white"
-        >
-          Preparando a gravação…
+        <div className="grid aspect-video place-items-center rounded-xl border border-border bg-card p-6">
+          <EsperaDaFaixa ferramenta="oficina" lugar="linha" frase="Preparando a gravação" />
         </div>
       ) : (
         <VimeoPlayer

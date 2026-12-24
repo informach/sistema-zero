@@ -2,12 +2,12 @@
   box-sizing: border-box;
 }
 :root {
-  --pink: #a71957;
-  --dark: #720d3b;
-  --rose: #f8deea;
-  --edge: #ee95bb;
-  --shade: #dfa0bf;
-  --paper: #fff6fa;
+  --pink: #0c7a55;
+  --dark: #005639;
+  --rose: #e9eef6;
+  --edge: #cdd7e6;
+  --shade: #b9c7dc;
+  --paper: #f7f9fd;
   --ink: #101d37;
   --line: #cbd6e8;
   --blue: #215ad6;
@@ -90,7 +90,7 @@ h2 {
 }
 small {
   font-size: 1rem;
-  color: #733151;
+  color: #45526c;
   font-weight: 900;
 }
 svg,
@@ -136,12 +136,25 @@ footer,
 header {
   min-height: 3.8rem;
 }
-header .brand {
-  gap: 0.54rem;
-}
 .brand .pic {
-  width: 4.1rem;
-  height: 4.1rem;
+  flex: none;
+  width: 4rem;
+  height: 4rem;
+  padding: 0.32rem;
+  border-radius: 1rem;
+  background: #fff;
+}
+/* O alto do mapa (proposta de 24/12/2026): o cartão verde do Aprender, com o desenho num ladrilho. */
+header .brand {
+  gap: 0.8rem;
+  padding: 0.42rem 1.3rem 0.42rem 0.48rem;
+  border-radius: 1.3rem;
+  background: var(--pink);
+  box-shadow: 0 0.34rem var(--dark);
+}
+header .brand h1,
+header .brand small {
+  color: #fff;
 }
 .heading,
 .brand > div {
@@ -212,8 +225,8 @@ header .brand {
   opacity: 0.52;
 }
 .btn.mainbtn:disabled {
-  background: #996683;
-  box-shadow: 0 0.3rem #80526c;
+  background: #8dbba9;
+  box-shadow: 0 0.3rem #74a491;
   opacity: 0.8;
 }
 .stars,
@@ -460,7 +473,7 @@ footer p:before {
 .on {
   outline: 0.24rem solid var(--pink);
   outline-offset: -0.1rem;
-  background: #ffe3ed !important;
+  background: #dff4ea !important;
   z-index: 1;
 }
 .demo {
@@ -524,10 +537,10 @@ footer p:before {
 .slot {
   height: min(6.5rem, 21cqh);
   max-width: 9rem;
-  border: dashed 2px #e0a0bb;
-  color: #966181;
+  border: dashed 2px #b4c2d8;
+  color: #5b6a86;
   box-shadow: none;
-  background: #f6e6f0;
+  background: #eef2f9;
   font-size: 1.5rem;
 }
 .slot span {
@@ -587,11 +600,11 @@ footer p:before {
 .model,
 .card {
   padding: 1rem;
-  border: 2px solid #e5b6cd;
+  border: 2px solid #cdd7e6;
   text-align: center;
   background: white;
   border-radius: 1.5rem;
-  box-shadow: 0 0.3rem #ebc7d8;
+  box-shadow: 0 0.3rem #cdd7e6;
 }
 .model {
   width: 46%;
@@ -1127,8 +1140,10 @@ summary {
   .world .brand {
     order: -1;
     flex: none;
-    width: 100%;
-    padding-left: 4.15rem;
+    width: calc(100% - 4.4rem);
+    min-height: 3.65rem;
+    margin-left: 4.4rem;
+    padding: 0.3rem 1rem;
   }
   .world header {
     position: relative;
@@ -1581,7 +1596,7 @@ summary {
   box-shadow: 0 0.16rem 0 #14264126;
 }
 .stage {
-  background: radial-gradient(ellipse at 50% 12%, #fff 6%, #fff9fb 54%, #ffeff6);
+  background: radial-gradient(ellipse at 50% 12%, #fff 6%, #fbfcfe 54%, #f3f7fc);
 }
 .stage h2:focus {
   outline: 0;
@@ -1598,7 +1613,7 @@ summary {
 }
 .auto {
   padding: 0.8rem;
-  background: #fff1f8;
+  background: #f1f5fb;
   color: var(--dark);
   display: flex;
   gap: 0.55rem;

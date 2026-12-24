@@ -86,3 +86,8 @@ export function ToolArt({ tool, className }: { tool: CreativeToolId; className?:
     </svg>
   )
 }
+
+/** Só o desenho (0 0 100 100), para entrar numa cena que já é um SVG. */
+export function ToolArtDesenho({ tool }: { tool: CreativeToolId }) {
+  return ARTE[tool]
+}

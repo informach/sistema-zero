@@ -90,7 +90,9 @@ export function MathRepresentationBoard({
   const [status, setStatus] = useState('Escolha uma peça. Você pode mover e girar.')
   const [loaded, setLoaded] = useState<string | null>(null)
   const [storageAvailable, setStorageAvailable] = useState(true)
-  const drag = useRef<{ id: number; pointerId: number } | null>(null)
+  const drag = useRef<{ id: number; pointerId: number; de: { x: number; y: number } } | null>(null)
+  /** A peça na mão, em casas da malha: ela acompanha o dedo e a casa em que vai cair acende. */
+  const [naMao, setNaMao] = useState<{ id: number; dx: number; dy: number } | null>(null)
   const board = useRef<SVGSVGElement>(null)
   const storageKey = `sz-math-board-v1:${draftKey}`
   useEffect(() => {
@@ -130,15 +132,30 @@ export function MathRepresentationBoard({
   const move = (dx: number, dy: number) => {
     if (current) apply({ type: 'move', id: current.id, x: current.x + dx, y: current.y + dy })
   }
-  const position = (event: { clientX: number; clientY: number }) => {
+  const ponto = (event: { clientX: number; clientY: number }) => {
     const rect = board.current?.getBoundingClientRect()
     return rect
       ? {
-          x: Math.floor(((event.clientX - rect.left) / rect.width) * MATH_BOARD_COLUMNS),
-          y: Math.floor(((event.clientY - rect.top) / rect.height) * MATH_BOARD_ROWS),
+          x: ((event.clientX - rect.left) / rect.width) * MATH_BOARD_COLUMNS,
+          y: ((event.clientY - rect.top) / rect.height) * MATH_BOARD_ROWS,
         }
       : null
   }
+  const position = (event: { clientX: number; clientY: number }) => {
+    const p = ponto(event)
+    return p ? { x: Math.floor(p.x), y: Math.floor(p.y) } : null
+  }
+  /** A casa mais perto do lugar em que a peça está, sem sair da malha. */
+  const casaDe = (id: number, dx: number, dy: number) => {
+    const token = tokens.find((t) => t.id === id)
+    return token
+      ? {
+          x: Math.min(MATH_BOARD_COLUMNS - 1, Math.max(0, Math.round(token.x + dx))),
+          y: Math.min(MATH_BOARD_ROWS - 1, Math.max(0, Math.round(token.y + dy))),
+        }
+      : null
+  }
+  const alvo = naMao ? casaDe(naMao.id, naMao.dx, naMao.dy) : null
   const add = (shape: MathBoardShape) => apply({ type: 'add', shape, color })
   return (
     <details className="rounded-3xl border-2 border-border bg-card p-4 sm:p-5">
@@ -201,14 +218,27 @@ export function MathRepresentationBoard({
             aria-label="Malha para organizar peças. Doze colunas e cinco linhas; uma fila horizontal permanece na mesma linha."
             className="block w-full min-w-80 touch-pan-x"
             style={zoom ? { minWidth: 960 } : undefined}
+            onPointerMove={(event) => {
+              const d = drag.current
+              const p = ponto(event)
+              if (!d || !p || d.pointerId !== event.pointerId) return
+              const [dx, dy] = [p.x - d.de.x, p.y - d.de.y]
+              if (naMao || Math.hypot(dx, dy) > 0.12) setNaMao({ id: d.id, dx, dy })
+            }}
             onPointerUp={(event) => {
-              const id = drag.current?.id ?? selected,
-                p = position(event)
-              if (id !== null && p && !disabled) apply({ type: 'move', id, ...p })
+              const naPeca = drag.current !== null
               drag.current = null
+              setNaMao(null)
+              if (disabled) return
+              if (naMao && alvo) apply({ type: 'move', id: naMao.id, ...alvo })
+              else if (!naPeca && selected !== null) {
+                const p = position(event)
+                if (p) apply({ type: 'move', id: selected, ...p })
+              }
             }}
             onPointerCancel={() => {
               drag.current = null
+              setNaMao(null)
             }}
           >
             <title>Organize sua própria representação</title>
@@ -220,9 +250,9 @@ export function MathRepresentationBoard({
                 width="96"
                 height="96"
                 rx="10"
-                fill="none"
-                stroke="#dce5e5"
-                strokeWidth="2"
+                fill={alvo?.x === cell.x && alvo.y === cell.y ? '#ffe7a3' : 'none'}
+                stroke={alvo?.x === cell.x && alvo.y === cell.y ? '#e8a317' : '#dce5e5'}
+                strokeWidth={alvo?.x === cell.x && alvo.y === cell.y ? 6 : 2}
               />
             ))}
             {tokens.map((token) => (
@@ -233,13 +263,14 @@ export function MathRepresentationBoard({
                 aria-label={`${NAMES[token.shape]} ${token.id}, coluna ${token.x + 1}, linha ${token.y + 1}${selected === token.id ? ', selecionada' : ''}`}
                 aria-pressed={selected === token.id}
                 aria-disabled={disabled}
-                transform={`translate(${token.x * 100 + 50} ${token.y * 100 + 50}) rotate(${token.rotation * 45})`}
+                transform={`translate(${(token.x + (naMao?.id === token.id ? naMao.dx : 0)) * 100 + 50} ${(token.y + (naMao?.id === token.id ? naMao.dy : 0)) * 100 + 50}) rotate(${token.rotation * 45})`}
                 className="touch-none cursor-pointer focus:outline-none"
                 onPointerDown={(event) => {
                   if (disabled) return
                   event.stopPropagation()
                   setSelected(token.id)
-                  drag.current = { id: token.id, pointerId: event.pointerId }
+                  const de = ponto(event)
+                  if (de) drag.current = { id: token.id, pointerId: event.pointerId, de }
                   board.current?.setPointerCapture(event.pointerId)
                 }}
                 onClick={() => {

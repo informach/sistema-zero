@@ -1,19 +1,9 @@
 import type { JSX, Ref } from 'react'
 import { useImperativeHandle, useRef, useState } from 'react'
 import { Button, IconUpload, Modal } from '#ui'
-import {
-  projectFormatVersion,
-  SUPPORTED_PROJECT_FORMAT_VERSION,
-} from '../../core/projectDocumentGuards'
-import { MAX_PROJECT_IMPORT_CHARS } from '../../state/projectLimits'
 import { captureProjectStorageScope } from '../../state/projectStorageRuntime'
 import { useSharedT } from '../../studio/shared-i18n'
-import {
-  ImportTooBigError,
-  importRefusalDetail,
-  importRefusalKey,
-  looksLikeStudioProject,
-} from './importRefusal'
+import type { ImportButtonResult } from './importProjectFile'
 
 /**
  * Abre o seletor de arquivo de fora do botão. É o que deixa um SEGUNDO gatilho (o "Importar um
@@ -22,7 +12,11 @@ import {
  */
 export interface ImportButtonHandle {
   open: () => void
+  /** Recebe um arquivo solto na tela (o "Trazer um jogo" do Explorador). */
+  receive: (file: File) => void
 }
+
+export type { ImportButtonResult }
 
 export interface ImportButtonProps {
   onImported: (id: string) => void
@@ -36,6 +30,11 @@ export interface ImportButtonProps {
    * input pelo `ref`). O input e o aviso continuam montados.
    */
   hidden?: boolean
+  /**
+   * Quem usa mostra a recusa e a chegada do jeito dele (Explorador, 24/12/2026): a janela daqui não
+   * abre e o `onImported` não é chamado (o jogo já está gravado).
+   */
+  onResult?: (result: ImportButtonResult) => void
   ref?: Ref<ImportButtonHandle>
 }
 
@@ -46,106 +45,50 @@ export function ImportButton({
   authorizeJavaScript,
   authorizePython,
   hidden = false,
+  onResult,
   ref,
 }: ImportButtonProps): JSX.Element {
   const t = useSharedT()
   const inputRef = useRef<HTMLInputElement | null>(null)
   const authority = useRef({ javascriptAvailable, authorizeJavaScript, authorizePython })
   authority.current = { javascriptAvailable, authorizeJavaScript, authorizePython }
-  useImperativeHandle(ref, () => ({ open: () => inputRef.current?.click() }), [])
   const [error, setError] = useState<string | null>(null)
   // Avisos não-fatais do import (cota/permissão/bloco desconhecido): o projeto FOI
   // criado, mas mostramos o que ficou de fora antes de abrir. A navegação
   // (`onImported`) só acontece quando o aluno fecha o aviso — senão a tela trocaria
   // e a lista de avisos sumiria.
-  const [warnings, setWarnings] = useState<string[] | null>(null)
+  const [warnings, setWarnings] = useState<readonly string[] | null>(null)
   const [pendingId, setPendingId] = useState<string | null>(null)
 
+  /**
+   * Ler, conferir e gravar o arquivo mora em `importProjectFile`, carregado só quando chega um
+   * arquivo: a lista inicial tem teto de bytes (`initialBundleBudget`). O escopo é capturado ANTES
+   * do carregamento, para uma troca de conta no meio não gravar no lugar errado.
+   */
   const handleFile = async (file: File) => {
     const scope = captureProjectStorageScope()
-    const current = () => captureProjectStorageScope() === scope && !scope.signal?.aborted
+    let result: ImportButtonResult | null
     try {
-      // `file.size` é em BYTES; o limite real é em CARACTERES (checado abaixo
-      // com `text.length`). Aqui é só um teto anti-DoS para não ler arquivos
-      // gigantescos: 4 bytes/char é o pior caso de expansão UTF-8, então comparar
-      // bytes contra `MAX_PROJECT_IMPORT_CHARS * 4` evita rejeitar por engano
-      // conteúdo multi-byte que cabe dentro do limite de caracteres.
-      if (file.size > MAX_PROJECT_IMPORT_CHARS * 4) {
-        throw new ImportTooBigError()
-      }
-      const text = await file.text()
-      if (text.length > MAX_PROJECT_IMPORT_CHARS) {
-        throw new ImportTooBigError()
-      }
-      // O JSON.parse fica no SEU PRÓPRIO try/catch: um arquivo que não é JSON
-      // (ex.: uma imagem, um .txt) estoura um SyntaxError com texto em inglês
-      // ("Unexpected token o in JSON") que não diz nada a uma criança. Aqui
-      // trocamos por uma frase fixa em português que aponta o próximo passo.
-      // Erros de JSON-válido-mas-projeto-inválido vêm do store e NÃO são engolidos
-      // por este catch: o catch de fora troca o texto técnico por uma frase.
-      let parsed: unknown
-      try {
-        parsed = JSON.parse(text)
-      } catch {
-        setError(t('projects.importNotJson'))
-        return
-      }
-      // JSON sem a forma de projeto (nem nome, nem arquivos) é "não é um projeto do
-      // Estúdio", a mesma frase de cima. O store recusaria do mesmo jeito.
-      if (!looksLikeStudioProject(parsed)) {
-        setError(t('projects.importNotJson'))
-        return
-      }
-      const environment = parsed as { programmingLanguage?: unknown; kind?: unknown }
-      const isPython =
-        projectFormatVersion(parsed) === SUPPORTED_PROJECT_FORMAT_VERSION &&
-        environment.programmingLanguage === 'python'
-      if (isPython) {
-        await authority.current.authorizePython?.(parsed, scope.signal)
-        if (!current()) return
-      } else {
-        if (!authority.current.javascriptAvailable)
-          throw new Error('JavaScript ainda não foi conquistado.')
-        await authority.current.authorizeJavaScript?.(
-          environment.kind === 'pro' ? 'pro' : 'classic',
-          scope.signal,
-        )
-        if (!current() || !authority.current.javascriptAvailable) return
-      }
-      const { useProjectStore, extensionDisplayName } = await import('../../state/projectStore')
-      if (!current() || (!isPython && !authority.current.javascriptAvailable)) return
-      const { project, warnings: importWarnings } = await useProjectStore
-        .getState()
-        .importProjectFromJSON(parsed, {
-          storageScope: scope,
-          isCurrent: () => current() && (isPython || authority.current.javascriptAvailable),
-        })
-      // ⚠️ Daqui em diante o projeto JÁ está gravado e aparece na lista: nenhum tropeço pode
-      // cair no catch de baixo, que diria à criança "Nada mudou na sua lista".
-      const warns = [...importWarnings]
-      if (allowedExtensions) {
-        const unavailable = project.installedExtensions
-          .map((extension) => extension.id)
-          .filter((id) => !allowedExtensions.includes(id))
-        if (unavailable.length > 0) {
-          // A criança lê o NOME da ferramenta (Jogo 2D), nunca o id interno (game-2d).
-          const names = unavailable.map(extensionDisplayName).join(', ')
-          warns.push(t('projects.importWarn.locked', { names }))
-        }
-      }
-      if (warns.length > 0) {
-        // Segura a navegação até o aluno ler os avisos (ver dismiss()).
-        setWarnings(warns)
-        setPendingId(project.id)
-      } else {
-        openImported(project.id)
-      }
+      const { importProjectFile } = await import('./importProjectFile')
+      result = await importProjectFile(file, {
+        scope,
+        authority: () => authority.current,
+        allowedExtensions,
+        t,
+      })
     } catch (err) {
-      // A criança lê uma frase; o motivo técnico (caminho no documento, tipo de bloco,
-      // código da recusa) fica no console para quem investiga.
-      console.warn('[studio] importação recusada', importRefusalDetail(err))
-      setError(t(importRefusalKey(err)))
+      console.warn('[studio] importação não carregou', err)
+      result = { refused: 'projects.importRefused.generic' }
     }
+    // `null` = a conta ou o direito mudou no meio: nada foi gravado e não há o que dizer.
+    if (!result) return
+    if (onResult) onResult(result)
+    else if ('refused' in result) setError(t(result.refused))
+    else if (result.warnings.length > 0) {
+      // Segura a navegação até o aluno ler os avisos (ver dismiss()).
+      setWarnings(result.warnings)
+      setPendingId(result.projectId)
+    } else openImported(result.projectId)
   }
 
   // O projeto já foi gravado: um tropeço do host ao abri-lo não é recusa da importação.
@@ -165,6 +108,11 @@ export function ImportButton({
     setPendingId(null)
     if (id) openImported(id)
   }
+
+  useImperativeHandle(ref, () => ({
+    open: () => inputRef.current?.click(),
+    receive: (file) => void handleFile(file),
+  }))
 
   const open = error !== null || warnings !== null
 

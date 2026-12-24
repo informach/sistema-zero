@@ -1,6 +1,7 @@
 'use client'
 import { lazy, Suspense, useEffect, useRef } from 'react'
 import { registerLessonMedia, requestLessonMediaFocus } from '../../../../lib/lesson-media-focus'
+import { EsperaDaFaixa } from '../../../estados/estados-da-faixa'
 import { useNarracaoZappy } from '../../../use-narracao-zappy'
 import type { VilaOptions } from './contract'
 
@@ -102,7 +103,7 @@ const Game = lazy(async () => {
 })
 export function VilaScreen(options: Options) {
   return (
-    <Suspense fallback={<p role="status">Abrindo a vila…</p>}>
+    <Suspense fallback={<EsperaDaFaixa ferramenta="mapa" />}>
       <Game {...options} />
     </Suspense>
   )

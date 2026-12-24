@@ -6,27 +6,38 @@ import type {
   LessonGame,
   ProjectCheckOutcome,
 } from '@sistemazero/member-shell/components/lesson-player-context'
+import { VoiceInputButton } from '@sistemazero/member-shell/components/voice-input/voice-input-button'
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
 import {
+  Blocks,
   Check,
   CircleHelp,
   Coins,
+  Eye,
   Flame,
   FlaskConical,
+  Hand,
+  Lightbulb,
+  type LucideIcon,
   MessageCircle,
+  Pencil,
   Target,
   X,
   Zap,
 } from 'lucide-react'
 import Link from 'next/link'
-import { type ReactNode, useEffect, useRef, useState } from 'react'
+import { useRouter } from 'next/navigation'
+import { type ReactNode, useEffect, useId, useRef, useState } from 'react'
 import { cn } from '@/lib/cn'
 import type { GamificationDelta } from '@/lib/types'
 import { DesenhoNoFim } from '../desenho-da-crianca'
-import { corDa } from '../faisca/faisca-parts'
+import { corDa, type FaiscaParte } from '../faisca/faisca-parts'
 import { KidsMascot } from '../mascot'
-import { ContarNoFim } from '../texto-da-crianca'
+import { RecadoDoTexto, TEXTO_DA_CRIANCA_MAX, useTextoDaCrianca } from '../texto-da-crianca'
 import { ConviteVerMeuJogo, FaltaMostrarNoMural } from '../ver-meu-jogo'
+import type { ParteDaAula } from './explorador-parts'
+import { EscolhasComFigura } from './janela'
+import { ConquistaDoExplorador, CursoFeitoDoExplorador } from './momentos'
 
 /**
  * A barra de cima da aula do Explorador (proposta visual de 11/12/2026, pranchas P5 a P7): o X que
@@ -41,6 +52,8 @@ export function ExploradorAulaTopo({
   percentual,
   moedas,
   aulaNome,
+  partes = [],
+  aoPedirAjuda,
 }: {
   cursoHref: string
   cursoNome: string
@@ -48,7 +61,12 @@ export function ExploradorAulaTopo({
   moedas: number | null
   /** O nome da aula, à esquerda da barra (Construtor). Com ele, o botão é o "Preciso de ajuda". */
   aulaNome?: string
+  /** Um pedaço da barra por parte da aula (Explorador, 24/12/2026): a criança conta as que faltam. */
+  partes?: readonly ParteDaAula['estado'][]
+  /** Abre o pedido de ajuda da aula; devolve `false` quando a aula não oferece (vai ao Me ajuda). */
+  aoPedirAjuda?: () => boolean
 }) {
+  const agora = partes.indexOf('agora')
   return (
     <div className="mx-auto flex w-full max-w-[1100px] items-center gap-4">
       <Link
@@ -62,19 +80,47 @@ export function ExploradorAulaTopo({
       {aulaNome ? (
         <b className="hidden max-w-[16rem] shrink truncate font-black md:block">{aulaNome}</b>
       ) : null}
-      <div
-        role="progressbar"
-        aria-label="Quanto da aula você já fez"
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-valuenow={percentual}
-        className="h-5 min-w-0 flex-1 overflow-hidden rounded-full bg-[#dde5f0]"
-      >
+      {partes.length > 1 ? (
+        <ol
+          aria-label={agora >= 0 ? `Parte ${agora + 1} de ${partes.length}` : 'As partes da aula'}
+          className="m-0 flex min-w-0 flex-1 list-none gap-1.5 p-0 sm:gap-2"
+        >
+          {partes.map((estado, index) => (
+            <li
+              // biome-ignore lint/suspicious/noArrayIndexKey: a ordem das partes é a da autoria
+              key={index}
+              aria-current={estado === 'agora' ? 'step' : undefined}
+              className={cn(
+                'h-5 min-w-2 flex-1 rounded-full',
+                estado === 'feito'
+                  ? 'bg-[#2fbf71] shadow-[inset_0_-4px_0_rgb(0_0_0/0.12)]'
+                  : estado === 'agora'
+                    ? 'bg-white shadow-[inset_0_0_0_4px_#2fbf71]'
+                    : 'bg-white shadow-[inset_0_0_0_2px_#c3cfdf]',
+              )}
+            >
+              <span className="sr-only">
+                Parte {index + 1}
+                {estado === 'feito' ? ', feita' : estado === 'agora' ? ', agora' : ''}
+              </span>
+            </li>
+          ))}
+        </ol>
+      ) : (
         <div
-          className="h-full rounded-full bg-[#2fbf71] shadow-[inset_0_-4px_0_rgb(0_0_0/0.12),inset_0_4px_0_rgb(255_255_255/0.35)] transition-[width] duration-500 motion-reduce:transition-none"
-          style={{ width: `${Math.max(percentual, 4)}%` }}
-        />
-      </div>
+          role="progressbar"
+          aria-label="Quanto da aula você já fez"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={percentual}
+          className="h-5 min-w-0 flex-1 overflow-hidden rounded-full bg-[#dde5f0]"
+        >
+          <div
+            className="h-full rounded-full bg-[#2fbf71] shadow-[inset_0_-4px_0_rgb(0_0_0/0.12),inset_0_4px_0_rgb(255_255_255/0.35)] transition-[width] duration-500 motion-reduce:transition-none"
+            style={{ width: `${Math.max(percentual, 4)}%` }}
+          />
+        </div>
+      )}
       {moedas !== null ? (
         <span className="flex items-center gap-1.5 font-black text-[#8a6100] text-lg">
           <Coins className="size-6" aria-hidden />
@@ -82,20 +128,26 @@ export function ExploradorAulaTopo({
           <span className="sr-only"> moedas Zappy</span>
         </span>
       ) : null}
-      {aulaNome ? (
-        <PrecisoDeAjuda />
-      ) : (
-        <Link
-          href="/como-fazer"
-          prefetch={false}
-          className="fx-botao fx-botao--ex min-h-12 shrink-0 px-4 text-base text-(--sz-ink)"
-          style={corDa('ajuda')}
-        >
-          <CircleHelp className="size-5" aria-hidden />
-          <span className="hidden sm:inline">Me ajuda</span>
-        </Link>
-      )}
+      {aulaNome ? <PrecisoDeAjuda /> : <MeAjuda aoPedirAjuda={aoPedirAjuda} />}
     </div>
+  )
+}
+
+/** O "Me ajuda" da aula: abre a ajuda da parte; quando a aula não oferece, leva à página Me ajuda. */
+function MeAjuda({ aoPedirAjuda }: { aoPedirAjuda?: () => boolean }) {
+  const router = useRouter()
+  return (
+    <button
+      type="button"
+      onClick={() => {
+        if (!aoPedirAjuda?.()) router.push('/como-fazer')
+      }}
+      className="fx-botao fx-botao--ex shrink-0 text-(--sz-ink) max-sm:size-13 max-sm:p-0"
+      style={corDa('ajuda')}
+    >
+      <CircleHelp className="size-6" strokeWidth={2.6} aria-hidden />
+      <span className="max-sm:sr-only">Me ajuda</span>
+    </button>
   )
 }
 
@@ -240,22 +292,21 @@ function Ladrilho({
 
 /**
  * As frases prontas do "Conte o que você mudou" (prancha P7): curtas, para 7–8 anos, e servem a
- * qualquer aula (a prancha mostrava as de uma aula só, com o gato e o Repetir).
+ * qualquer aula. Desde 24/12/2026 cada uma tem uma figura.
  */
-export const FRASES_DO_EXPLORADOR = [
-  'Troquei um bloco',
-  'Mudei o número',
-  'Aconteceu outra coisa',
-  'Errei e descobri',
-] as const
+const FRASES: readonly { id: string; texto: string; icone: LucideIcon; cor: FaiscaParte }[] = [
+  { id: 'Troquei um bloco', texto: 'Troquei um bloco', icone: Blocks, cor: 'criar' },
+  { id: 'Mudei o número', texto: 'Mudei o número', icone: Hand, cor: 'inicio' },
+  { id: 'Aconteceu outra coisa', texto: 'Aconteceu outra coisa', icone: Eye, cor: 'aprender' },
+  { id: 'Errei e descobri', texto: 'Errei e descobri', icone: Lightbulb, cor: 'ajuda' },
+]
+export const FRASES_DO_EXPLORADOR = FRASES.map((frase) => frase.texto)
 
 /**
- * O "Conte o que você mudou" do fim da aula do Explorador (prancha P7): a reflexão da aula, escrita
- * ou falada (o guia aceita relato oral, desenho e palavras curtas), guardada na conta (11/12/2026).
- * O aparelho fica só como reserva se a gravação falhar. Com `desenhar`, a criança também pode
- * responder com um desenho no quadro pequeno do Pinta, guardado na conta (`DesenhoNoFim`). O
- * "Escolher uma frase" da prancha são as `FRASES_DO_EXPLORADOR`: a frase vai para a caixa, a criança
- * pode completar e guarda como o texto (a mesma reflexão que o Família lê).
+ * O "Conte o que você mudou" do fim da aula do Explorador (pranchas P7 e AulaFim): a reflexão da
+ * aula num cartão só. A criança toca numa frase, escreve, fala ou desenha (o guia aceita relato
+ * oral, desenho e palavras curtas), e tudo fica guardado na conta. O aparelho só guarda como
+ * reserva quando a gravação falha.
  */
 export function ExploradorConte({
   lessonId,
@@ -264,7 +315,6 @@ export function ExploradorConte({
   voz,
   inicial = '',
   aoGuardar,
-  desenhar = false,
 }: {
   lessonId: string
   viewerId: string | null
@@ -273,30 +323,126 @@ export function ExploradorConte({
   voz: boolean
   inicial?: string
   aoGuardar?: (nota: LessonLearnerNote) => void
-  /** O desenho como resposta (a aula do Explorador; o Construtor segue com texto e voz). */
-  desenhar?: boolean
 }) {
-  const contar = (
-    <ContarNoFim
-      titulo="Conte o que você mudou"
-      destino={viewerId ? { lessonId, sectionId: null, kind: 'reflexao' } : null}
-      reserva={viewerId ? `sz:reflexao:${viewerId}:${lessonId}` : null}
-      viewerId={viewerId}
-      contexto={contexto}
-      voz={voz}
-      inicial={inicial}
-      aoGuardar={aoGuardar}
-      placeholder="Eu mudei…"
-      frases={FRASES_DO_EXPLORADOR}
-    />
-  )
-  if (!desenhar) return contar
+  const id = useId()
+  const contado = useTextoDaCrianca({
+    destino: viewerId ? { lessonId, sectionId: null, kind: 'reflexao' } : null,
+    viewerId,
+    inicial,
+    reserva: viewerId ? `sz:reflexao:${viewerId}:${lessonId}` : null,
+    aoGuardar,
+  })
+  const [ocupado, setOcupado] = useState(false)
+  const [desenhando, setDesenhando] = useState(false)
+  if (!viewerId) return null
   return (
-    <>
-      {contar}
-      <DesenhoNoFim lessonId={lessonId} viewerId={viewerId} />
-    </>
+    <section className="fx-carta flex w-full max-w-3xl flex-col gap-4 p-5 md:p-6">
+      <div className="flex items-center gap-3.5">
+        <label htmlFor={`${id}-texto`} className="sz-display flex-1 text-[1.75rem] leading-tight">
+          Conte o que você mudou
+        </label>
+        <ZappyOuvirButton
+          compacto
+          textos={['Conte o que você mudou.', ...FRASES_DO_EXPLORADOR]}
+          className="fx-ouvir shrink-0"
+        />
+      </div>
+      <EscolhasComFigura
+        rotulo="Escolha uma frase"
+        opcoes={FRASES}
+        escolhidas={[contado.texto]}
+        onEscolher={contado.mudar}
+      />
+      <div className="flex flex-wrap items-stretch gap-3">
+        <textarea
+          id={`${id}-texto`}
+          value={contado.texto}
+          maxLength={TEXTO_DA_CRIANCA_MAX}
+          rows={1}
+          placeholder="Eu mudei…"
+          onChange={(event) => contado.mudar(event.target.value)}
+          className="min-h-15 min-w-0 flex-[1_1_14rem] resize-none rounded-[1.125rem] bg-white px-5 py-4 font-extrabold text-xl shadow-[inset_0_0_0_3px_#b9c6d9] outline-none [field-sizing:content] focus-visible:shadow-[inset_0_0_0_4px_var(--sz-action)]"
+        />
+        {voz ? (
+          <VoiceInputButton
+            viewerId={viewerId}
+            context={contexto}
+            value={contado.texto}
+            maxLength={TEXTO_DA_CRIANCA_MAX}
+            onChange={contado.mudar}
+            onSpoken={contado.falou}
+            onBusyChange={setOcupado}
+            textareaId={`${id}-texto`}
+          />
+        ) : null}
+        <button
+          type="button"
+          aria-expanded={desenhando}
+          onClick={() => setDesenhando((aberto) => !aberto)}
+          className="fx-botao fx-botao--ex fx-botao--branco text-(--sz-ink)"
+        >
+          <Pencil className="size-6" strokeWidth={2.4} aria-hidden />
+          Desenhar
+        </button>
+        <button
+          type="button"
+          disabled={ocupado || contado.estado === 'guardando' || !contado.texto.trim()}
+          onClick={() => void contado.guardar()}
+          className="fx-botao fx-botao--ex disabled:opacity-55"
+          style={corDa('inicio')}
+        >
+          <Check className="size-6" strokeWidth={3} aria-hidden />
+          Guardar
+        </button>
+      </div>
+      <RecadoDoTexto estado={contado.estado} guardadoTexto="Guardado." />
+      <DesenhoNoFim
+        lessonId={lessonId}
+        viewerId={viewerId}
+        dentro={{ aberto: desenhando, onAberto: setDesenhando }}
+      />
+    </section>
   )
+}
+
+export interface DepoisDaAula {
+  /** Os slugs das conquistas que a aula destravou. */
+  conquistas: readonly string[]
+  /** A última aula do curso. */
+  curso: {
+    titulo: string
+    entrega: string | null
+    capa: string | null
+    certificado: boolean
+  } | null
+}
+
+/** Uma de cada vez: as conquistas, a festa do curso e, no fim, o destino do "Continuar". */
+function FestasDepoisDaAula({
+  depois: { conquistas, curso },
+  destino,
+  onFechar,
+}: {
+  depois: DepoisDaAula
+  destino: string
+  onFechar: () => void
+}) {
+  const router = useRouter()
+  const [vez, setVez] = useState(0)
+  const conquista = conquistas[vez]
+  if (conquista)
+    return (
+      <ConquistaDoExplorador
+        key={conquista}
+        slug={conquista}
+        onClose={() => {
+          if (vez + 1 < conquistas.length || curso) return setVez(vez + 1)
+          router.push(destino)
+          onFechar()
+        }}
+      />
+    )
+  return curso ? <CursoFeitoDoExplorador {...curso} onClose={onFechar} /> : null
 }
 
 /**
@@ -318,8 +464,14 @@ export function ExploradorAulaConcluida({
   casos = null,
   sequencia = false,
   investigacao = null,
+  ouvir = false,
+  depois = null,
   jogo = null,
 }: {
+  /** O Ouvir ao lado do título (Explorador). */
+  ouvir?: boolean
+  /** O que vem depois do "Continuar": as conquistas novas e, na última aula, a festa do curso. */
+  depois?: DepoisDaAula | null
   /** O jogo feito na aula, para o "Ver meu jogo". */
   jogo?: LessonGame | null
   ganhos: GamificationDelta | null
@@ -341,6 +493,8 @@ export function ExploradorAulaConcluida({
   onFechar: () => void
 }) {
   const titulo = useRef<HTMLHeadingElement>(null)
+  const [seguindo, setSeguindo] = useState(false)
+  const temDepois = depois !== null && (depois.conquistas.length > 0 || depois.curso !== null)
   useEffect(() => {
     titulo.current?.focus()
   }, [])
@@ -352,17 +506,29 @@ export function ExploradorAulaConcluida({
       className="fixed inset-0 z-[80] flex flex-col items-center gap-6 overflow-y-auto bg-white px-6 pt-10 pb-32"
     >
       <KidsMascot expression="celebrating" className="size-44 shrink-0" />
-      <h2
-        id="explorador-aula-concluida"
-        ref={titulo}
-        tabIndex={-1}
-        className="sz-display text-5xl text-[#b98100] outline-none"
-      >
-        {investigacao && investigacao.testes > 0 ? 'Investigação concluída!' : 'Aula concluída!'}
-      </h2>
+      <div className="flex items-center gap-4">
+        <h2
+          id="explorador-aula-concluida"
+          ref={titulo}
+          tabIndex={-1}
+          className="sz-display text-5xl text-[#8a6100] outline-none"
+        >
+          {investigacao && investigacao.testes > 0 ? 'Investigação concluída!' : 'Aula concluída!'}
+        </h2>
+        {ouvir ? (
+          <ZappyOuvirButton
+            compacto
+            textos={[
+              'Aula concluída!',
+              `Você ganhou ${ganhos?.xpAwarded ?? 0} XP e ${ganhos?.coinsAwarded ?? 0} moedas.`,
+            ]}
+            className="fx-ouvir shrink-0"
+          />
+        ) : null}
+      </div>
       <div className="flex w-full max-w-3xl flex-wrap gap-4">
         <Ladrilho
-          cor="#e8a317"
+          cor="#9a6200"
           rotulo="XP ganho"
           valor={`+${ganhos?.xpAwarded ?? 0}`}
           icone={<Zap className="size-7" fill="currentColor" strokeWidth={1.5} aria-hidden />}
@@ -375,7 +541,7 @@ export function ExploradorAulaConcluida({
         />
         {previsoes && previsoes.total > 0 ? (
           <Ladrilho
-            cor="#58a700"
+            cor="#0b7a54"
             rotulo="Previsões"
             valor={`${previsoes.certas} de ${previsoes.total}`}
             icone={<Target className="size-7" aria-hidden />}
@@ -383,7 +549,7 @@ export function ExploradorAulaConcluida({
         ) : null}
         {casos && casos.total > 0 ? (
           <Ladrilho
-            cor="#58a700"
+            cor="#0b7a54"
             rotulo="Casos testados"
             valor={`${casos.batem} de ${casos.total}`}
             icone={<Check className="size-7" strokeWidth={3} aria-hidden />}
@@ -398,7 +564,7 @@ export function ExploradorAulaConcluida({
               icone={<FlaskConical className="size-7" aria-hidden />}
             />
             <Ladrilho
-              cor="#58a700"
+              cor="#0b7a54"
               rotulo="Hipóteses"
               valor={`${investigacao.confirmadas} de ${investigacao.testes}`}
               icone={<Target className="size-7" aria-hidden />}
@@ -429,11 +595,22 @@ export function ExploradorAulaConcluida({
           prefetch={false}
           className={cn('fx-botao fx-botao--g fx-botao--ex')}
           style={corDa('aprender')}
-          onClick={onFechar}
+          onClick={(event) => {
+            if (!temDepois) return onFechar()
+            event.preventDefault()
+            setSeguindo(true)
+          }}
         >
           Continuar
         </Link>
       </footer>
+      {seguindo && depois ? (
+        <FestasDepoisDaAula
+          depois={depois}
+          destino={proximaHref ?? cursoHref}
+          onFechar={onFechar}
+        />
+      ) : null}
     </div>
   )
 }

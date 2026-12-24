@@ -15,10 +15,12 @@ import { inventorHostExtras } from '@/server/inventor-host'
 import {
   checkCenariosAccessReadonly,
   checkMoldaAccessReadonly,
+  checkPintaAccessReadonly,
   getGamificationReadonly,
   getStudioUnlocksReadonly,
 } from '@/server/members'
 import { getSession } from '@/server/session'
+import { vozDoNome } from '@/server/voz-do-nome'
 
 export const dynamic = 'force-dynamic'
 
@@ -75,15 +77,22 @@ export default async function MoldaPage() {
   })
   const toolAccess = moldaToolAccessFromTools(tools)
   // A tela do Inventor: o "Falar" do Registro e a autoria pelo apelido (só na faixa Inventor).
-  const inventor = await inventorHostExtras(tools.band, session)
+  // No Explorador, a mesma fala dá o nome, e o Pinta é a saída de quando o 3D não abre no aparelho.
+  const explorador = tools.band === 'explorador'
+  const [inventor, falaDoNome, pinta] = await Promise.all([
+    inventorHostExtras(tools.band, session),
+    vozDoNome(tools.band, session),
+    explorador && hasTool(tools, 'pinta') ? checkPintaAccessReadonly().catch(() => null) : null,
+  ])
   return (
     <MoldaClient
       band={tools.band}
-      voiceInputEnabled={inventor.voiceInputEnabled}
+      voiceInputEnabled={inventor.voiceInputEnabled || falaDoNome}
       authorNickname={inventor.authorNickname}
       key={session?.id ?? 'local'}
       viewerId={session?.id ?? null}
       studioAvailable={studioAvailable}
+      pintaAvailable={pinta?.status === 200 && pinta.body?.access?.pinta === true}
       cenariosAvailable={cenarios?.status === 200 && cenarios.body?.aberto === true}
       toolAccess={toolAccess ?? null}
       narrationEnabled={Boolean(getEnv().ELEVENLABS_API_KEY)}

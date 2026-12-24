@@ -285,8 +285,8 @@ export function ArqSemelhancaGame({
     setSelCopia(true)
     onSay(arqSemelhancaFala.copia)
   }
-  const arrasto = useX2Arrasto((_item, dx, dy) => {
-    if (!cobrindo) return
+  /** Que espaço do maior a cópia cobre se for solta agora. */
+  function alvoDe(_item: string, dx: number, dy: number): number | null {
     const cx = PILHA[0] + dx + PW / 2
     const cy = PILHA[1] + dy + PH / 2
     let melhor = -1
@@ -299,9 +299,16 @@ export function ArqSemelhancaGame({
         melhor = j
       }
     })
-    if (melhor >= 0 && dist < 90) coloca(melhor)
-    else onSay(arqSemelhancaFala.longe)
+    return melhor >= 0 && dist < 90 ? melhor : null
+  }
+  const arrasto = useX2Arrasto((item, dx, dy) => {
+    if (!cobrindo) return
+    const lugar = alvoDe(item, dx, dy)
+    if (lugar === null) return onSay(arqSemelhancaFala.longe)
+    coloca(lugar)
+    return true
   })
+  const aceso = arrasto.previa(alvoDe)
 
   // No momento 2, um número errado mostra as cópias que ele cobriria (24: 2; 36: 3); o certo, 4.
   const mostra = (() => {
@@ -454,6 +461,7 @@ export function ArqSemelhancaGame({
             <button
               key={t.d}
               type="button"
+              data-fg-alvo={aceso === j ? '' : undefined}
               aria-label={`Espaço ${j + 1} do maior, ${play.cobertos[j] ? 'coberto' : 'vazio'}`}
               onClick={() => coloca(j)}
               className="border-0 p-0"

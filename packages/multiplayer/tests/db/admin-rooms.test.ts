@@ -117,6 +117,37 @@ dbTest('a equipe lista as salas abertas com filtros e páginas pelo cursor', asy
   )
 })
 
+// MP-48: muitas salas, várias abertas no MESMO instante. O cursor `(created_at, id)` percorre todas
+// as páginas sem repetir nem pular nenhuma, e o total não muda entre as páginas.
+dbTest(
+  'muitas salas no mesmo instante: as páginas pelo cursor cobrem todas, sem repetir',
+  async () => {
+    const { rig, admin, openRoom } = await setup()
+    const opened: string[] = []
+    for (let index = 0; index < 48; index++) {
+      // Três salas por instante: o desempate pelo id é o que separa as páginas.
+      if (index % 3 === 0) rig.clock.set(new Date(rig.clock.now().getTime() + 1_000).toISOString())
+      opened.push((await openRoom(teamActor())).roomId)
+    }
+    const seen: string[] = []
+    let cursor: string | undefined
+    for (let page = 0; page < 20; page++) {
+      const result = await admin.listRooms(reader(), {
+        ...allRooms,
+        limit: 7,
+        ...(cursor ? { cursor } : {}),
+      })
+      expect(result.total).toBe(48)
+      expect(result.rooms.length).toBeLessThanOrEqual(7)
+      seen.push(...result.rooms.map((room) => room.roomId))
+      if (!result.nextCursor) break
+      cursor = result.nextCursor
+    }
+    expect(new Set(seen).size).toBe(seen.length)
+    expect([...seen].sort()).toEqual([...opened].sort())
+  },
+)
+
 dbTest('encerrar pela equipe grava o motivo e quem decidiu; repetir não grava outro', async () => {
   const { rig, admin, openRoom, told } = await setup()
   const room = await openRoom(teamActor())

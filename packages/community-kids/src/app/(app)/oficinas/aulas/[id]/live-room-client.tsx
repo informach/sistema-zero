@@ -64,11 +64,16 @@ export function LiveRoomClient({
   helpRequests,
   initialLesson,
   perguntaParaQuemConduz = false,
+  explorador = false,
+  avatarPhotoUrl = null,
 }: {
   sessionId: string
   initialRoom?: LiveRoomView | null
   /** O Inventor manda a pergunta só para quem conduz (prancha P12). */
   perguntaParaQuemConduz?: boolean
+  /** O Explorador prepara o computador antes de entrar (prancha OficinaPreparar). */
+  explorador?: boolean
+  avatarPhotoUrl?: string | null
 } & Viewer) {
   // Estável: a sala memoriza a aula pelo slot, e um `renderLesson` novo a refaria inteira.
   const renderLesson = useCallback(
@@ -87,7 +92,10 @@ export function LiveRoomClient({
     ),
     [viewerId, viewerWatermark, lessonDraftsEnabled, voiceInput, helpRequests, initialLesson],
   )
-  const options = useMemo(() => ({ perguntaParaQuemConduz }), [perguntaParaQuemConduz])
+  const options = useMemo(
+    () => ({ perguntaParaQuemConduz, ...(explorador ? { explorador: { avatarPhotoUrl } } : {}) }),
+    [perguntaParaQuemConduz, explorador, avatarPhotoUrl],
+  )
   return (
     <LiveRoomOptionsProvider value={options}>
       <LiveClassroom sessionId={sessionId} renderLesson={renderLesson} initialRoom={initialRoom} />

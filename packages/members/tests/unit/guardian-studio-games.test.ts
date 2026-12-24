@@ -103,10 +103,10 @@ class InMemoryMarks implements StudioGameMarksRepository {
   async resolveForChild(
     _: LearningStorageContext,
     markId: string,
-    resolution: 'deleted' | 'applied',
+    resolution: 'deleted' | 'applied' | 'restored',
   ) {
     const row = this.rows.find((item) => item.id === markId)
-    const kind = resolution === 'deleted' ? 'removed' : 'rename'
+    const kind = resolution === 'applied' ? 'rename' : 'removed'
     if (!row || row.kind !== kind) return null
     if (row.resolution === resolution) return 'already' as const
     if (row.resolution !== null) return null
@@ -189,6 +189,25 @@ describe('os jogos do Estúdio para o responsável', () => {
     expect(depois.items.map((item) => item.id)).toEqual(['nave', 'praia'])
     expect(depois.removed).toEqual([])
     expect(await kid.list(child)).toEqual({ removed: [], renames: [] })
+  })
+
+  test('a própria criança traz de volta o que tirou (24/12/2026), e só o que tirou', async () => {
+    now = new Date('2026-12-18T15:00:00.000Z')
+    const { guardian, kid } = setup()
+    await kid.remove(child, { itemId: 'praia', name: 'Zappy na praia' })
+    const marca = (await kid.list(child)).removed[0]
+    expect(marca?.itemId).toBe('praia')
+    expect(await kid.resolve(child, marca?.id ?? '', { resolution: 'restored' })).toMatchObject({
+      id: marca?.id,
+    })
+    expect((await kid.list(child)).removed).toEqual([])
+    expect((await guardian.list(actor, PERFIL)).items.map((item) => item.id)).toEqual([
+      'nave',
+      'praia',
+    ])
+    await expect(
+      kid.resolve(child, marca?.id ?? '', { resolution: 'esquecido' }),
+    ).rejects.toBeDefined()
   })
 
   test('depois de 30 dias o tirado não volta nem aparece', async () => {

@@ -1,5 +1,6 @@
 import { CREATOR_CLUB_SLUGS, CREATOR_SHOWCASE_SLUGS } from '@sistemazero/core/creations'
 import type { InstitutionGrade } from '@sistemazero/core/institutions'
+import { ehFraseDoMural } from '@sistemazero/core/mural/frases'
 import {
   type PrimeiroComentarioDoPost,
   trechoDoComentario,
@@ -36,6 +37,7 @@ import { AdultAuthorNames } from '../adult-author-names'
 import type { CursorPos } from '../cursor'
 import {
   type CommentView,
+  comJogosCitados,
   type Page,
   type ThreadView,
   toAttachmentView,
@@ -77,6 +79,8 @@ export interface MyThreadView {
   lastActivityAt: string
   /** Referência a um jogo do Mural, se a conversa apontar p/ um `/jogar/<id>`. */
   playId: string | null
+  /** A capa do jogo do próprio autor, só nos posts do Mural ("Mostrar um jogo" no Clube). */
+  coverImageUrl: string | null
 }
 /** Os filtros do mural da instituição na lista de posts (lote 17). */
 export interface ThreadListFilters {
@@ -111,6 +115,8 @@ export interface CommentListOptions {
 export interface CreateCommentCommand {
   body: string
   replyToId?: string | null
+  /** "Mostrar um jogo" na resposta do Clube (24/12/2026): um jogo visível do Mural. */
+  playId?: string | null
   attachmentIds?: string[]
 }
 
@@ -168,6 +174,54 @@ export class ThreadService {
     )
     if (!mb) return
     throw mb.kind === 'ban' ? new UserBannedError() : new UserMutedError()
+  }
+
+  /**
+   * Mural do Explorador (7 e 8 anos): o elogio é uma frase pronta. O texto livre num jogo do Mural
+   * é recusado aqui, e não só escondido na tela. A conversa do Clube continua livre.
+   */
+  private async assertFraseDoMural(actor: Actor, space: Space, thread: Thread, body: string) {
+    if (actor.privileged || !thread.isShowcase || ehFraseDoMural(body)) return
+    if ((await this.access.socialBand(actor, space)) === 'explorador')
+      throw new PostingNotAllowedError('No Mural, escolha uma das frases prontas.')
+  }
+
+  /** Só um jogo de vitrine ainda visível pode ser citado; nunca um id arbitrário. */
+  private async jogoCitavel(actor: Actor, space: Space, playId: string | null | undefined) {
+    if (!playId) return null
+    const context = requireHubGeneralActor(actor)
+    const { visible } = await this.threads.hasVisibleShowcasePlayId(
+      playId,
+      false,
+      space.audience,
+      context,
+    )
+    if (!visible) throw new PostingNotAllowedError('Jogo indisponível')
+    return playId
+  }
+
+  /** As miniaturas dos jogos citados, numa leitura só (nenhuma quando ninguém citou jogo). */
+  private async jogosCitados<V extends { id: string }>(
+    actor: Actor,
+    space: Space,
+    items: readonly { id: string; playId?: string | null; isShowcase?: boolean }[],
+    views: V[],
+  ): Promise<V[]> {
+    const citados = new Map(
+      items.flatMap((item) =>
+        item.playId && !item.isShowcase ? [[item.id, item.playId] as const] : [],
+      ),
+    )
+    if (citados.size === 0) return views
+    return comJogosCitados(
+      views,
+      citados,
+      await this.threads.citedShowcaseGames(
+        [...new Set(citados.values())],
+        space.audience,
+        requireHubGeneralActor(actor),
+      ),
+    )
   }
 
   /**
@@ -298,16 +352,7 @@ export class ThreadService {
     // Referência a um jogo do Mural ("Mostrar meu jogo no Clube"): VALIDA que é um post
     // de vitrine ainda visível — a criança só liga um /jogar público de verdade, nunca
     // um id arbitrário. Fronteira de segurança no hub (a autoria é só filtro de UX no app).
-    let playId: string | null = null
-    if (cmd.playId) {
-      if (
-        !(await this.threads.hasVisibleShowcasePlayId(cmd.playId, false, space.audience, context))
-          .visible
-      ) {
-        throw new PostingNotAllowedError('Jogo indisponível')
-      }
-      playId = cmd.playId
-    }
+    const playId = await this.jogoCitavel(actor, space, cmd.playId)
     const status =
       !actor.privileged && effectiveRequiresApproval(space, channel) ? 'pending' : 'visible'
     // Adulto: o apelido do Auth (sem apelido não publica). Perfil: o nome do cabeçalho.
@@ -336,7 +381,8 @@ export class ThreadService {
       attachmentIds: owned.map((a) => a.id),
       now,
     })
-    return toThreadView({ ...thread, ...publicAuthor }, [], owned.map(toAttachmentView))
+    const view = toThreadView({ ...thread, ...publicAuthor }, [], owned.map(toAttachmentView))
+    return (await this.jogosCitados(actor, space, [thread], [view]))[0] ?? view
   }
 
   private async listThreadsOperation(
@@ -447,6 +493,7 @@ export class ThreadService {
     )
     for (const item of page.items) if (!byId.has(item.id)) item.gameOnly = true
     if (challengeKey && total !== undefined) page.challengeTotal = total
+    page.items = await this.jogosCitados(actor, space, local, page.items)
     if (!primeiros) return page
     return {
       ...page,
@@ -545,6 +592,7 @@ export class ThreadService {
         commentCount: t.commentCount,
         lastActivityAt: t.lastActivityAt.toISOString(),
         playId: t.playId,
+        coverImageUrl: t.isShowcase ? t.coverImageUrl : null,
       })),
     }
   }
@@ -556,11 +604,12 @@ export class ThreadService {
       this.reactions.summarize('thread', [thread.id], actor.userId, context),
       this.attachments.listByThreadIds([thread.id], requireHubGeneralActor(actor)),
     ])
-    return toThreadView(
+    const view = toThreadView(
       await this.identities.one(thread, space.audience, context),
       readableReactions(space.slug, reactions).get(thread.id) ?? [],
       (attachments.get(thread.id) ?? []).map(toAttachmentView),
     )
+    return (await this.jogosCitados(actor, space, [thread], [view]))[0] ?? view
   }
 
   private async editThreadOperation(
@@ -625,6 +674,8 @@ export class ThreadService {
     }
     const body = cmd.body.trim()
     if (!body || body.length > MAX_BODY) throw new PostingNotAllowedError('Conteúdo inválido')
+    await this.assertFraseDoMural(actor, space, thread, body)
+    const playId = thread.isShowcase ? null : await this.jogoCitavel(actor, space, cmd.playId)
     assertCommunityAttachments(space, cmd.attachmentIds)
     const owned = await this.validateOwnedPending(actor, cmd.attachmentIds ?? [])
     const status =
@@ -646,10 +697,12 @@ export class ThreadService {
       body,
       status,
       replyToId: cmd.replyToId ?? null,
+      playId,
       attachmentIds: owned.map((a) => a.id),
       now: this.clock(),
     })
-    return toCommentView({ ...comment, ...publicAuthor }, [], owned.map(toAttachmentView))
+    const view = toCommentView({ ...comment, ...publicAuthor }, [], owned.map(toAttachmentView))
+    return (await this.jogosCitados(actor, space, [comment], [view]))[0] ?? view
   }
 
   private async listCommentsOperation(
@@ -681,12 +734,15 @@ export class ThreadService {
       this.reactions.summarize('comment', ids, actor.userId, context),
       this.attachments.listByCommentIds(ids, requireHubGeneralActor(actor)),
     ])
-    return toCommentPage(
+    const page = toCommentPage(
       await this.identities.project(items, space.audience, context),
       hasMore,
       readableReactions(space.slug, reactions),
       attachments,
     )
+    // A resposta apagada vem só na marca: o jogo citado nela também não aparece.
+    const vivas = items.filter((c) => !c.authorDeletedAt)
+    return { ...page, items: await this.jogosCitados(actor, space, vivas, page.items) }
   }
 
   private async editCommentOperation(
@@ -699,7 +755,7 @@ export class ThreadService {
     const comment = await this.threads.findCommentById(commentId, requireHubGeneralActor(actor))
     if (!comment) throw new CommentNotFoundError()
     // Garante acesso ao tópico-pai (e que o tópico existe/é visível ao ator).
-    const { space, channel } = await this.requireThreadView(actor, comment.threadId)
+    const { thread, space, channel } = await this.requireThreadView(actor, comment.threadId)
     if (!(await this.access.canInteractChannel(actor, space, channel)))
       throw new AccessDeniedError()
     if (!ownsGeneralContent(actor, comment) && !actor.privileged) {
@@ -707,6 +763,7 @@ export class ThreadService {
     }
     const trimmed = body.trim()
     if (!trimmed || trimmed.length > MAX_BODY) throw new PostingNotAllowedError('Conteúdo inválido')
+    await this.assertFraseDoMural(actor, space, thread, trimmed)
     const updated: Comment = {
       ...comment,
       status:

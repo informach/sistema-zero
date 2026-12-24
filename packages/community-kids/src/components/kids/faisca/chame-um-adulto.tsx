@@ -3,6 +3,7 @@
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
 import { ArrowLeft, Users } from 'lucide-react'
 import { type CSSProperties, type ReactNode, useId, useRef } from 'react'
+import { cn } from '@/lib/cn'
 import { KidsMascot } from '../mascot'
 import { corDa } from './faisca-parts'
 
@@ -17,6 +18,8 @@ export function ChameUmAdulto({
   grande = true,
   branco = false,
   bloco,
+  gatilho,
+  className,
 }: {
   grande?: boolean
   /** O botão branco, ao lado do "Tentar de novo" dos estados de espera e de falha (16/12/2026). */
@@ -26,12 +29,18 @@ export function ChameUmAdulto({
    * com o cadeado no desenho) abre a janela, e "Chamar um adulto" fica no lugar da frase.
    */
   bloco?: { titulo: string; desenho: ReactNode }
+  /** Um botão próprio no lugar do padrão (a tecla do número secreto). */
+  gatilho?: (abrir: () => void) => ReactNode
+  /** O tamanho da faixa (`fx-botao--ex`), ao lado de outro botão. */
+  className?: string
 }) {
   const janela = useRef<HTMLDialogElement>(null)
   const titulo = useId()
   return (
     <>
-      {bloco ? (
+      {gatilho ? (
+        gatilho(() => janela.current?.showModal())
+      ) : bloco ? (
         <button
           type="button"
           onClick={() => janela.current?.showModal()}
@@ -50,12 +59,17 @@ export function ChameUmAdulto({
         <button
           type="button"
           onClick={() => janela.current?.showModal()}
-          className={`fx-botao ${grande ? 'fx-botao--g' : ''} ${branco ? 'fx-botao--branco' : ''}`}
+          className={cn(
+            'fx-botao',
+            grande && 'fx-botao--g',
+            branco && 'fx-botao--branco',
+            className,
+          )}
           style={
             branco ? undefined : ({ '--fx-cor': '#0f1a33', '--fx-degrau': '#000' } as CSSProperties)
           }
         >
-          <Users className="size-8" aria-hidden />
+          <Users className={className ? 'size-6' : 'size-8'} aria-hidden />
           Chamar um adulto
         </button>
       )}

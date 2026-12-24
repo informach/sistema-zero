@@ -39,6 +39,18 @@ const ProjetoId = t.String({ pattern: '^[A-Za-z0-9_-]{1,128}$' })
 const PedidoBody = t.Object(
   {
     projetoId: ProjetoId,
+    revisao: t.Optional(
+      t.Object(
+        {
+          galeria: t.Optional(t.Boolean()),
+          versao: t.String({ pattern: '^[a-f0-9]{64}$' }),
+          texto: t.String({ maxLength: 280 }),
+          detalhes: t.String({ maxLength: 480 }),
+        },
+        { additionalProperties: false },
+      ),
+    ),
+    aviso: t.Optional(t.String({ format: 'uuid' })),
     combinados: t.Literal(true),
     titulo: t.String({ minLength: 1, maxLength: PEDIDO_MURAL_TITULO_MAX }),
     descricao: t.Optional(

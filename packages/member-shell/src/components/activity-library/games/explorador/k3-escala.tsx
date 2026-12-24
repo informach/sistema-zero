@@ -244,9 +244,11 @@ export function EscalaGame({
     onPronto: (indice, valor) =>
       decide({ ...base, registro: registroCom(base.registro, indice, valor) }),
   })
+  const perto = (dx: number, dy: number) =>
+    Math.abs(RX0 + dx - RXS) < ENCAIXE && Math.abs(RY0 + dy - RYS) < ENCAIXE
   const drag = useX3Arrasto((_item, dx, dy) => {
     if (parado || base.regua) return
-    if (Math.abs(RX0 + dx - RXS) < ENCAIXE && Math.abs(RY0 + dy - RYS) < ENCAIXE) {
+    if (perto(dx, dy)) {
       decide({ ...base, regua: true })
       return
     }
@@ -395,6 +397,13 @@ export function EscalaGame({
         )
       })}
 
+      {verRegua && drag.arrasto && perto(drag.arrasto.dx, drag.arrasto.dy) ? (
+        <span
+          aria-hidden="true"
+          data-fg-alvo=""
+          style={{ ...em(RXS, RYS, RW, RH), borderRadius: 10, zIndex: 8 }}
+        />
+      ) : null}
       {verRegua ? (
         <button
           type="button"

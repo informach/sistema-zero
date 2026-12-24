@@ -1,6 +1,6 @@
 import type { StudioBlockVersion } from '@sistemazero/core/studio/block-versions'
 import { type JSX, useEffect, useState } from 'react'
-import { cn, IconUndo, Modal } from '#ui'
+import { cn, IconHistory, Modal } from '#ui'
 import { javaScriptProject } from '../../core/editableProject'
 import { loadProjectSummariesByIds } from '../../state/projectListStorage'
 import { flushProjectOperations } from '../../state/projectOperations'
@@ -165,7 +165,7 @@ function Versoes({ iconOnly }: { iconOnly: boolean }): JSX.Element | null {
         className={cn('sz-bar-pill sz-bar-pill--soft', iconOnly && 'sz-bar-pill--icon')}
         data-sz-versoes=""
       >
-        <IconUndo />
+        <IconHistory />
         {!iconOnly ? <span>Versões</span> : null}
       </button>
       <Modal

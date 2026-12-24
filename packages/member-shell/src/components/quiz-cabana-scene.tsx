@@ -7,6 +7,7 @@ import {
 } from '@sistemazero/core/learning/scene'
 import { useEffect, useRef, useState } from 'react'
 import type * as THREE from 'three'
+import { EsperaDaFaixa } from './estados/estados-da-faixa'
 import { Note } from './scene-discovery-frame'
 import { TwoPiecesStage } from './scene-two-pieces'
 
@@ -204,11 +205,13 @@ function CabanaOrdem({ result }: { result: boolean }) {
       >
         <div ref={host} className="absolute inset-0" />
         {status !== 'ready' && (
-          <p className="absolute inset-0 grid place-content-center p-5 text-center text-sm">
-            {status === 'error'
-              ? 'A cena não carregou. Use a descrição abaixo para acompanhar.'
-              : 'Preparando a cena…'}
-          </p>
+          <div className="absolute inset-0 grid place-content-center p-5 text-center text-sm">
+            {status === 'error' ? (
+              'A cena não carregou. Use a descrição abaixo para acompanhar.'
+            ) : (
+              <EsperaDaFaixa ferramenta="pecas" lugar="linha" frase="Preparando a cena" />
+            )}
+          </div>
         )}
         <span className="absolute left-3 top-3 rounded-xl bg-card px-3 py-2 font-bold text-foreground shadow-sm">
           temChave: verdadeiro · temEmblema: verdadeiro

@@ -7,6 +7,13 @@ import { expect, test } from 'bun:test'
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { ROOM_CLIENT_MESSAGES } from '@sistemazero/multiplayer-client/room-protocol'
+import {
+  currentRelease,
+  dependencyList,
+  licensesText,
+  localPackageVersion,
+  readLock,
+} from '../../../scripts/multiplayer/sdk-release-deps'
 
 const raiz = join(import.meta.dir, '../../..')
 const pacote = join(import.meta.dir, '../pacote')
@@ -20,6 +27,8 @@ function arquivos(pasta: string): string[] {
     })
 }
 
+const LICENCAS = join('sistemazero_multiplayer', 'LICENCAS.txt')
+
 test('os arquivos do pacote são texto LF, sem endereço nenhum', () => {
   const lista = arquivos(pacote)
   expect(lista.length).toBeGreaterThan(15)
@@ -28,8 +37,38 @@ test('os arquivos do pacote são texto LF, sem endereço nenhum', () => {
     const nome = relative(pacote, caminho)
     expect({ nome, crlf: texto.includes('\r') }).toEqual({ nome, crlf: false })
     expect({ nome, fim: texto.endsWith('\n') }).toEqual({ nome, fim: true })
+    // As licenças de terceiros citam os endereços das próprias licenças: o arquivo é conferido
+    // inteiro contra o gerado do lock (abaixo) e nunca tem endereço da plataforma.
+    if (nome === LICENCAS) {
+      expect(/sistemazero\.com|railway|workers\.dev/i.test(texto)).toBe(false)
+      continue
+    }
     expect({ nome, url: /:\/\//.test(texto) }).toEqual({ nome, url: false })
   }
+})
+
+test('MP-53: versão, dependências e licenças são as do lançamento atual e do mesmo lock', () => {
+  const lancamento = currentRelease().manifest
+  const lock = readLock()
+  const ler = (nome: string) => readFileSync(join(pacote, 'sistemazero_multiplayer', nome), 'utf8')
+  const versao = JSON.parse(ler('versao.json'))
+  expect(versao).toEqual(localPackageVersion(lancamento))
+  expect(versao.python.qualificados).toContain(versao.python.minimo)
+  expect(JSON.parse(ler('DEPENDENCIAS.json'))).toEqual(
+    JSON.parse(JSON.stringify(dependencyList(lancamento, lock, { python: true }))),
+  )
+  expect(ler('LICENCAS.txt')).toBe(licensesText(lancamento, lock, { python: true }))
+  const protocolo = ler('protocolo.py')
+  expect(/^VERSAO = (\d+)$/m.exec(protocolo)?.[1]).toBe(String(lancamento.localProtocolVersion))
+  const aceitas = /^VERSOES_ACEITAS = frozenset\(\(([^)]*)\)\)$/m.exec(protocolo)?.[1]
+  expect(
+    aceitas
+      ?.split(',')
+      .map((item) => item.trim())
+      .filter(Boolean)
+      .map(Number)
+      .sort(),
+  ).toEqual([...lancamento.acceptedProtocolVersions.local].sort())
 })
 
 test('o sz e os contratos são cópias exatas dos da plataforma (gerar.ts)', () => {

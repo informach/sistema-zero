@@ -181,7 +181,8 @@ export function MedianaGame({
     }
     poe(sel, k)
   }
-  const drag = useX3Arrasto((item, dx) => {
+  /** Em que lugar da fila a barra cai se for solta agora. */
+  function alvoDe(item: string, dx: number): number | null {
     const barra = Number(item.slice('barra-'.length))
     const x = (SX[lugarDe(barra)] ?? 0) + dx + BW / 2
     let k = -1
@@ -193,8 +194,13 @@ export function MedianaGame({
         k = i
       }
     })
-    if (melhor <= 110) poe(barra, k)
+    return melhor <= 110 ? k : null
+  }
+  const drag = useX3Arrasto((item, dx) => {
+    const k = alvoDe(item, dx)
+    if (k !== null) poe(Number(item.slice('barra-'.length)), k)
   })
+  const aceso = drag.previa(alvoDe)
 
   const ordem = [...valores].sort((a, b) => a - b)
   const comOrdem = config.lacunas.includes('ordem')
@@ -296,6 +302,7 @@ export function MedianaGame({
           <button
             key={nome}
             type="button"
+            data-fg-alvo={aceso === k ? '' : undefined}
             aria-label={`Lugar: ${nome}`}
             disabled={parado}
             onClick={() => tocarLugar(k)}

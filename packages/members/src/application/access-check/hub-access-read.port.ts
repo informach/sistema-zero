@@ -6,6 +6,7 @@ import type { AccessCheckService } from './access-check.service'
 export type HubAccessReadSession = Readonly<{
   access: Pick<AccessCheckService, 'executeQualified'>
   controls: { forChild(profileId: string): Promise<ParentControls> }
+  learnerCommunityUntil?(familyId: string, profileId: string): Promise<number | null>
   adultCommunityUntil?(familyIds: readonly string[]): Promise<number | null>
   positive?: {
     profileEvidence(profileId: string): Promise<readonly GrantEvidence[]>

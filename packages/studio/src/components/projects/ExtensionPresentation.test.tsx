@@ -6,6 +6,8 @@ import { resolveLearning, STANDALONE_CONFIG, StudioConfigProvider } from '../../
 import type { StudioExtensionPresentation } from '../../studio/extension-presentation'
 import { JavaScriptExtensionsPanel } from '../extensions/JavaScriptExtensionsPanel'
 import { ImportButton } from './ImportButton'
+// A leitura do arquivo chega sob demanda: já carregada, o `act` de um teste a alcança.
+import './importProjectFile'
 import { type NewProjectCreateOptions, NewProjectModal } from './NewProjectModal'
 
 const noop = () => undefined

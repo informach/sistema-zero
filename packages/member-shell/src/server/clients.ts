@@ -2337,7 +2337,13 @@ export function createHubClient(gw: GatewayModule, opts: { audience: MembersAudi
     },
     createComment(
       threadId: string,
-      body: { body: string; replyToId?: string | null; attachmentIds?: string[] },
+      body: {
+        body: string
+        replyToId?: string | null
+        /** O jogo do Mural citado na resposta do Clube. */
+        playId?: string | null
+        attachmentIds?: string[]
+      },
     ): Promise<GatewayResponse<HubCommentView>> {
       return gw.gatewayFetch(`/hub/threads/${enc(threadId)}/comments`, { method: 'POST', body })
     },

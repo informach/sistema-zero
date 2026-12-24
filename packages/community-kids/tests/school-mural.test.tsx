@@ -189,7 +189,7 @@ describe('C4: o Mural da escola no tablet (K5)', () => {
     fireEvent.click(
       screen.getAllByRole('button', { name: SCHOOL_WALL_TEXTS.play })[0] as HTMLElement,
     )
-    await waitFor(() => expect(screen.queryAllByText('Carregando o jogo…').length).toBe(1))
+    await waitFor(() => expect(screen.queryAllByText('Preparando o jogo').length).toBe(1))
     fireEvent.click(screen.getByRole('button', { name: SCHOOL_WALL_TEXTS.close }))
     await waitFor(() => expect(screen.queryAllByText('A nave que desvia').length).toBe(1))
     // Jogar a nave (a recusa em texto) e só então a resposta do farol chega.
@@ -235,24 +235,37 @@ describe('C4: o Mural da escola no tablet (K5)', () => {
   })
 
   test('D2: o jogo do Pro abre o artefato que o BFF compilou da versão do envio', async () => {
-    const calls = install()
-    mount()
-    await waitFor(() => expect(screen.queryAllByText('A nave que desvia').length).toBe(1))
-    fireEvent.click(screen.getByRole('button', { name: SCHOOL_WALL_TEXTS.more }))
-    await waitFor(() => expect(screen.queryAllByText('A corrida no Pro').length).toBe(1))
-    fireEvent.click(
-      screen.getAllByRole('button', { name: SCHOOL_WALL_TEXTS.play })[4] as HTMLElement,
-    )
-    const url = data.wallProArtifact('http://127.0.0.1').url
-    await waitFor(() => expect(document.querySelector(`iframe[src="${url}"]`) !== null).toBe(true))
-    const frame = document.querySelector(`iframe[src="${url}"]`)
-    // O quadro isolado do Pro: sem a mesma origem.
-    expect(frame?.getAttribute('sandbox')).toBe('allow-scripts allow-pointer-lock')
-    const pro = calls.find((c) => c.path === `/api/escola/mural/${data.POST_PRO}/pro`)
-    expect(pro?.method).toBe('POST')
-    expect(pro?.session).toBe(SESSAO)
-    expect(pro?.body).toBe('{}')
-    expect(screen.queryAllByText(SCHOOL_WALL_TEXTS.playUnavailable).length).toBe(0)
+    // O artefato é fictício. A prova do componente confere a URL e o isolamento
+    // sem pedir ao happy-dom que navegue no servidor local do executor.
+    const { settings } = (
+      window as unknown as { happyDOM: { settings: { disableIframePageLoading: boolean } } }
+    ).happyDOM
+    const anterior = settings.disableIframePageLoading
+    settings.disableIframePageLoading = true
+    try {
+      const calls = install()
+      mount()
+      await waitFor(() => expect(screen.queryAllByText('A nave que desvia').length).toBe(1))
+      fireEvent.click(screen.getByRole('button', { name: SCHOOL_WALL_TEXTS.more }))
+      await waitFor(() => expect(screen.queryAllByText('A corrida no Pro').length).toBe(1))
+      fireEvent.click(
+        screen.getAllByRole('button', { name: SCHOOL_WALL_TEXTS.play })[4] as HTMLElement,
+      )
+      const url = data.wallProArtifact('http://127.0.0.1').url
+      await waitFor(() =>
+        expect(document.querySelector(`iframe[src="${url}"]`) !== null).toBe(true),
+      )
+      const frame = document.querySelector(`iframe[src="${url}"]`)
+      // O quadro isolado do Pro: sem a mesma origem.
+      expect(frame?.getAttribute('sandbox')).toBe('allow-scripts allow-pointer-lock')
+      const pro = calls.find((c) => c.path === `/api/escola/mural/${data.POST_PRO}/pro`)
+      expect(pro?.method).toBe('POST')
+      expect(pro?.session).toBe(SESSAO)
+      expect(pro?.body).toBe('{}')
+      expect(screen.queryAllByText(SCHOOL_WALL_TEXTS.playUnavailable).length).toBe(0)
+    } finally {
+      settings.disableIframePageLoading = anterior
+    }
   })
 
   test('revisão do D2: o jogo que demorou demais pede para tentar de novo; a extensão em construção diz a regra', async () => {

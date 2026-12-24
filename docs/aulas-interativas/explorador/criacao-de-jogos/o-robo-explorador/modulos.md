@@ -4,7 +4,7 @@
 
 **Descrição curta:** Planeje um caminho e leve o robô até o foguete.
 
-**Descrição longa:** Um cachorro dorme bem no meio do caminho. A criança planeja um desvio, dá uma ordem de cada vez ao robô e confere onde ele para. No fim, muda o foguete de lugar e conserta o caminho.
+**Descrição longa:** Um cachorro está bem no meio do caminho. A criança planeja um desvio, dá uma ordem de cada vez ao robô e confere onde ele para. No fim, muda o foguete de lugar e conserta o caminho.
 
 ## Módulo 1 · O robô explorador
 
