@@ -9,14 +9,19 @@ nada aparece nem é lido. As rotas são os atalhos de `api/multiplayer/responsav
   `textoDosConvidados`, `sortearNumero`, `rotuloDaCor`, `fraseDaRecusa`).
 - **"Precisa de você":** `PendingDecision` ganhou `kind: 'jogo'` (`jogoDecisions`); o
   `readPendingDecisions` lê `shell.routes.multiplayer.guardianAdmissions` em processo, só com a
-  chave. "Responder" leva à aba Autorizações.
-- **Telas** (`components/familia/multiplayer/`): `PedidosDeJogo` (Autorizações; "outras vezes sem
+  chave. "Responder" leva à aba Permissões.
+- **Telas** (`components/familia/multiplayer/`): `PedidosDeJogo` (Permissões; "outras vezes sem
   me perguntar" aprova com `{trust: true}`), `AmigosDeJogo` (Limites, ao lado das chaves da 5.2, com
   "Desfazer") e `ConvidadosParaJogar` (Minha família: lista, "Código de entrada", "Apagar" e a
   janela "Criar convidado" com bicho + cor + número das listas do Core). O 404 da borda (o
   Multiplayer ainda fechado para a conta) esconde a parte.
 - Sem o nome do jogo da sala no pedido (o contrato não traz): o cartão diz "abriu uma sala de jogo".
 - Testes: `tests/multiplayer-responsavel.test.tsx`.
+- A sala a partir do player (MP-45, 24/12/2026): o adulto AUTOR vê "Jogar junto" no `/jogar/<id>`
+  e abre a sala em `/jogar/<id>/sala` (`server/multiplayer-publication.ts`: conta adulta na própria
+  sessão, Multiplayer aberto e `KIDS_COMMUNITY_URL`, porque o convite leva à página do convite do
+  Kids). Rotas novas: `salas/:id/participantes` e `salas/:id/ambiente-python`. Testes:
+  `tests/multiplayer-jogo-publicado.test.ts`.
 
 ## Os modelos do Molda e as ideias do Pensa na aba Criações (19/12/2026)
 
@@ -605,6 +610,15 @@ Progresso, Escola, Aparelhos, Jogo e Acesso, de `child-client`/`guarded-child-cl
   "Não deu para ler agora"). Regras puras em `lib/crianca-tempo.ts`, `lib/crianca-faixa.ts` e
   `lib/crianca-autorizacoes.ts`. O diálogo da mesa é `components/familia/mesa-dialogo.tsx`. O que
   escreve (chaves, aparelhos, autorizações, cadastro, pedidos do Mural) continua no navegador.
+- **Permissões (24/12/2026)** reúne autorizações e limites de quem tem
+  `manage_consents`. Os links `?aba=limites` e `?aba=autorizacoes` continuam válidos.
+  Quem só organiza aparelhos não vê as decisões. Ao concluir o cadastro, o atalho
+  opcional `#voz-e-zappy` abre a escolha de ditado, conversa com IA e falas dos
+  personagens. Ditado usa o termo do Auth. As duas chaves usam os controles do Members.
+  O salvamento conjunto pode ter sucesso parcial. A tela confirma cada resposta e
+  não repete um aceite já confirmado. A leitura em voz alta continua independente.
+  O Mural mantém o aceite inicial e a moderação em todas as faixas infantis.
+  Antes dos 13 anos, o responsável também decide por projeto na Semana.
 - **Abas e endereços** (`parent-routes.ts`): `ChildTab` = `semana | limites | autorizacoes |
   perfil`, abas são links (`?aba=`). `childTabOf`/`childHref` traduzem os nomes antigos
   (`progresso` e `escola` → Semana; `aparelhos`, `jogo` e `acesso` → Limites). A escola é o filtro

@@ -23,7 +23,11 @@ export const ESTADO_DO_PEDIDO: Record<
 > = {
   pendente: { rotulo: 'Esperando um adulto', fundo: '#fff1c7', tinta: '#5c4100' },
   aprovado: { rotulo: 'Aprovado! Falta colocar no Mural', fundo: '#dff5e8', tinta: '#005639' },
-  publicado: { rotulo: 'Aprovado: está no Mural', fundo: '#dff5e8', tinta: '#005639' },
+  publicado: {
+    rotulo: 'Aprovado pela família e enviado ao Mural',
+    fundo: '#dff5e8',
+    tinta: '#005639',
+  },
   recusado: { rotulo: 'Não foi desta vez', fundo: '#fde7f0', tinta: '#8e1650' },
 }
 
@@ -304,14 +308,21 @@ export function SeusPedidos({ pedidos }: { pedidos: readonly PedidoMural[] | nul
                   </p>
                 ) : null}
                 {pedido.estado === 'aprovado' ? (
-                  <Link
-                    href={estudioDoProjeto(pedido.projetoId)}
-                    prefetch={false}
-                    className="inline-flex items-center gap-1.5 self-start font-extrabold text-[#c8246f] underline underline-offset-4"
-                  >
-                    Colocar no Mural: abra e toque em Compartilhar
-                    <ArrowRight className="size-4" aria-hidden />
-                  </Link>
+                  /^sz_(aula|oficina)_/.test(pedido.projetoId) ? (
+                    <p>
+                      Volte à {pedido.projetoId.startsWith('sz_aula_') ? 'aula' : 'oficina'} e toque
+                      em Compartilhar.
+                    </p>
+                  ) : (
+                    <Link
+                      href={estudioDoProjeto(pedido.projetoId)}
+                      prefetch={false}
+                      className="inline-flex items-center gap-1.5 self-start font-extrabold text-[#c8246f] underline underline-offset-4"
+                    >
+                      Colocar no Mural: abra e toque em Compartilhar
+                      <ArrowRight className="size-4" aria-hidden />
+                    </Link>
+                  )
                 ) : null}
               </div>
             </li>

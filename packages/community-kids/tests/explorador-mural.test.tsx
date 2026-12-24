@@ -9,7 +9,7 @@ import type { HubThreadView } from '../src/lib/types'
 
 // Mural do Explorador (proposta visual de 11/12/2026, pranchas P9 e P10): os cartões grandes com a
 // capa, o nome, quem fez e o coração; o "Mostrar uma criação" com os três combinados e o pedido ao
-// adulto; e o estado de cada pedido ("Esperando um adulto", "Aprovado: está no Mural", "Não foi
+// adulto; e o estado de cada pedido ("Esperando um adulto", "Aprovado pela família e enviado ao Mural", "Não foi
 // desta vez").
 
 const originalFetch = globalThis.fetch
@@ -85,7 +85,7 @@ test('cada estado do pedido com a frase dele; o aprovado leva ao Estúdio; a rec
   )
   expect(view.getByText('Esperando um adulto')).toBeTruthy()
   expect(view.getByText('Aprovado! Falta colocar no Mural')).toBeTruthy()
-  expect(view.getByText('Aprovado: está no Mural')).toBeTruthy()
+  expect(view.getByText('Aprovado pela família e enviado ao Mural')).toBeTruthy()
   expect(view.getByText('Não foi desta vez')).toBeTruthy()
   expect(view.getByText('Tire o seu nome do título.')).toBeTruthy()
   expect(view.getByRole('link', { name: /Colocar no Mural/ }).getAttribute('href')).toBe(

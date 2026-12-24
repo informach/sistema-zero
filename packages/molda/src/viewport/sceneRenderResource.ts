@@ -54,6 +54,7 @@ import type { SceneAnimationPose } from '../scene/sampleAnimation'
 import type { SceneSkinBinding } from '../scene/skin'
 import { compileSceneSkinGeometry } from '../scene/skinPose'
 import { requireScene } from '../scene/validation'
+import { addFaceLayer } from './faceLayer'
 import { semOLadoCortado } from './planoDoCorte'
 import { SceneSkinResource } from './SceneSkinResource'
 import { SceneSurfaceQuery } from './SceneSurfaceQuery'
@@ -646,7 +647,21 @@ export class SceneRenderResource {
         instance.sourceNodeId === formBaseNode
           ? undefined
           : nextSkins.get(instance.sourceNodeId)?.resource
-      this.drawInstance(instance, geometry, skin)
+      const mesh = this.drawInstance(instance, geometry, skin)
+      const node = index.scene.nodes.get(instance.sourceNodeId)
+      const face =
+        node?.kind === 'mesh' && instance.id === node.id ? node.expressionFace : undefined
+      const prev = this.faces.get(instance.id)
+      if (prev?.face !== face || prev?.source !== geometry.source) {
+        prev?.release?.()
+        this.faces.delete(instance.id)
+        if (face)
+          this.faces.set(instance.id, {
+            source: geometry.source,
+            face,
+            release: addFaceLayer(mesh, geometry.source, face, null),
+          })
+      }
       for (const issue of geometry.buffers.issues)
         issues.push({ nodeId: instance.sourceNodeId, ...issue })
     }
@@ -702,6 +717,8 @@ export class SceneRenderResource {
     this.materials.clear()
     this.paints.clear()
     this.frames.clear()
+    for (const item of this.faces.values()) item.release?.()
+    this.faces.clear()
     this.meshes.clear()
     this.backs.clear()
     this.backMaterial.dispose()
@@ -714,7 +731,17 @@ export class SceneRenderResource {
     this.root.clear()
   }
 
+  private readonly faces = new Map<
+    string,
+    {
+      source: SceneGeometry
+      face: import('../model/expressions').SavedFace
+      release: (() => void) | undefined
+    }
+  >()
   private releaseMesh(id: string, mesh: Mesh) {
+    this.faces.get(id)?.release?.()
+    this.faces.delete(id)
     if (mesh instanceof SkinnedMesh) this.skinOwners.get(mesh)?.releaseMesh(mesh)
     mesh.removeFromParent()
     this.backs.delete(mesh)

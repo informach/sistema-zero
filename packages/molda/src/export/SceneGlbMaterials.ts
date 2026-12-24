@@ -1,6 +1,7 @@
 import { srgbToLinear } from '../core/color'
 import { COPY } from '../core/copy'
 import { reverseRgbaRowsInPlace } from '../core/rgbaRows'
+import { decodeSheet, faceSize, type SavedFace, sheetWidth } from '../model/expressions'
 import {
   compositeSceneImageRegion,
   type SceneRgba,
@@ -65,7 +66,7 @@ function commonSize(a: number, b: number) {
 /** Compose once per distinct material image use; retain compressed bytes, not raster caches. */
 export class SceneGlbMaterials {
   readonly materials: GlbMaterial[] = []
-  readonly textures: Array<{ source: number; sampler: 0 }> = []
+  readonly textures: Array<{ source: number; sampler: 0 | 1 }> = []
   readonly images: Array<{ bufferView: number; mimeType: 'image/png' }> = []
   readonly samplers = [{ magFilter: 9728, minFilter: 9728, wrapS: 33071, wrapT: 33071 }]
   pixelBytes = 0
@@ -138,6 +139,30 @@ export class SceneGlbMaterials {
     return result
   }
 
+  face(id: string, face: SavedFace) {
+    const texture = this.texture(`carinha:${id}`, sheetWidth, faceSize, () => {
+      const rgba = decodeSheet(face.sheet)
+      reverseRgbaRowsInPlace(rgba, sheetWidth, faceSize)
+      return rgba
+    })
+    // Keep pixel art nearest-neighbour. Only the vector face uses smooth filtering.
+    if (this.samplers.length === 1)
+      this.samplers.push({ magFilter: 9729, minFilter: 9729, wrapS: 33071, wrapT: 33071 })
+    this.textures[texture.index]!.sampler = 1
+    return (
+      this.materials.push({
+        name: 'Carinha',
+        pbrMetallicRoughness: {
+          baseColorFactor: [1, 1, 1, 1],
+          baseColorTexture: { index: texture.index },
+          metallicFactor: 0,
+          roughnessFactor: 1,
+        },
+        alphaMode: 'BLEND',
+        doubleSided: false,
+      }) - 1
+    )
+  }
   get(id: string) {
     const cached = this.materialIds.get(id)
     if (cached !== undefined) return cached

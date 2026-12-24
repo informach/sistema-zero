@@ -228,7 +228,7 @@ export function FamilyProfileCreationClient({ parentId }: { parentId: string }) 
         key={view.profile?.profileId ?? 'new'}
         recovered={view.profile}
         onCommand={(input) => void execute(input)}
-        onOpen={(profile) => void open(profile)}
+        onOpen={(profile, destino) => void open(profile, destino)}
         onFinish={(profile) => void open(profile, '/minha-familia/criancas')}
       />
     )

@@ -16,6 +16,7 @@ import {
   Maximize,
   Minimize,
   RotateCcw,
+  Users,
 } from 'lucide-react'
 import { type ComponentType, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
@@ -135,6 +136,7 @@ export function PublicPlayer({
   brandLabel = 'Sistema Zero',
   skin = 'kids',
   embedded = false,
+  jogarJunto = null,
 }: {
   id: string
   brandLabel?: string
@@ -146,6 +148,11 @@ export function PublicPlayer({
   skin?: 'kids' | 'adult'
   /** Dentro de uma ferramenta, respeita a altura disponível do diálogo. */
   embedded?: boolean
+  /**
+   * MP-45: o endereço da sala do jogo (`/jogar/<id>/sala`), só para o autor (a página confere no
+   * servidor). O botão "Jogar junto" só aparece quando o jogo tem o Multiplayer.
+   */
+  jogarJunto?: string | null
 }) {
   // `id` identifica todo o recurso assíncrono e todo o estado de execução do
   // jogo. Uma key nova desmonta a instância anterior de forma atômica: autor,
@@ -157,6 +164,7 @@ export function PublicPlayer({
       brandLabel={brandLabel}
       skin={skin}
       embedded={embedded}
+      jogarJunto={jogarJunto}
     />
   )
 }
@@ -172,6 +180,7 @@ export function LocalGamePlayer({ game, onBack }: { game: LocalPlayerGame; onBac
       brandLabel=""
       skin="kids"
       embedded
+      jogarJunto={null}
       local={game}
       onBack={onBack}
     />
@@ -183,6 +192,7 @@ function PublicPlayerForProject({
   brandLabel,
   skin,
   embedded,
+  jogarJunto,
   local,
   onBack,
 }: {
@@ -190,6 +200,7 @@ function PublicPlayerForProject({
   brandLabel: string
   skin: 'kids' | 'adult'
   embedded: boolean
+  jogarJunto: string | null
   local?: LocalPlayerGame
   onBack?: () => void
 }) {
@@ -491,8 +502,17 @@ function PublicPlayerForProject({
     handleRestart()
   }
 
+  // MP-45: o caminho para a sala do jogo, só para o autor e só quando o jogo tem o Multiplayer.
+  const salaDoJogo =
+    jogarJunto &&
+    status === 'ready' &&
+    project?.installedExtensions?.some((extension) => extension.id === 'multiplayer')
+      ? jogarJunto
+      : null
+
   const header = adult ? (
     <AdultHeader
+      jogarJunto={salaDoJogo}
       title={status === 'ready' ? title : null}
       runtime={status === 'ready' ? runtime : null}
       author={author}
@@ -539,6 +559,16 @@ function PublicPlayerForProject({
         ) : null}
       </div>
       <div className="flex shrink-0 items-center gap-2">
+        {salaDoJogo ? (
+          <a
+            href={salaDoJogo}
+            data-jogar-junto=""
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-primary px-3 font-bold text-primary-foreground text-sm outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          >
+            <Users aria-hidden="true" className="size-4" />
+            Jogar junto
+          </a>
+        ) : null}
         <p className="text-muted-foreground text-xs sm:text-sm">
           {author ? (
             <>
@@ -746,6 +776,7 @@ function RuntimeBadge({
 
 /** O cabeçalho marinho da página pública na comunidade adulta. */
 function AdultHeader({
+  jogarJunto,
   title,
   runtime,
   author,
@@ -757,6 +788,8 @@ function AdultHeader({
   fullscreen,
   onToggleFullscreen,
 }: {
+  /** MP-45: a sala do jogo (só o autor, jogo com o Multiplayer). */
+  jogarJunto: string | null
   title: string | null
   runtime: ReturnType<typeof publicRuntimeLabel> | null
   author: string | null
@@ -815,6 +848,16 @@ function AdultHeader({
       </div>
       {ready ? (
         <div className="flex flex-wrap gap-2.5">
+          {jogarJunto ? (
+            <a
+              href={jogarJunto}
+              data-jogar-junto=""
+              className={`${ADULT_BUTTON} bg-primary text-primary-foreground hover:bg-(--primary-hover)`}
+            >
+              <Users aria-hidden="true" className="size-5" />
+              Jogar junto
+            </a>
+          ) : null}
           <button
             type="button"
             aria-pressed={gamepadVisible}

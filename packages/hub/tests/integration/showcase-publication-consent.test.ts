@@ -9,8 +9,7 @@ const PUBLIC: AccessConfig = { visibility: 'public', courses: [], roles: [] }
 const INTERNAL = 'showcase-consent-internal-token'
 
 /**
- * P1-14: no Mural dos Criadores (espaço do Sistema Zero) a criança publica como hoje, a menos que
- * o responsável tenha recusado a publicação de criações; Auth fora não publica. Dublê do Auth
+ * O Hub só aceita um envio infantil ao Mural com autorização vigente.
  * `consent-state` rotulado; a regra de destino e o repositório são os reais do Hub.
  */
 describe('P1-14: publicação no Mural e escolha do responsável', () => {
@@ -75,9 +74,9 @@ describe('P1-14: publicação no Mural e escolha do responsável', () => {
     )
   }
 
-  test('sem decisão ou com autorização: publica como hoje', async () => {
+  test('sem decisão não publica; com autorização segue para moderação', async () => {
     const pending = randomUUID()
-    expect((await publish(pending)).status).toBe(200)
+    expect((await publish(pending)).status).toBe(403)
     const allowed = randomUUID()
     states.set(allowed, 'allowed')
     expect((await publish(allowed)).status).toBe(200)

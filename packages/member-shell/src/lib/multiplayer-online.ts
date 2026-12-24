@@ -82,9 +82,14 @@ export function createMultiplayerOnlineAdapter(
       /** Quem vê a aula (no tablet, a sessão do crachá): o id do projeto do bloco leva ela. */
       readonly viewerId: string
     }
+    /**
+     * MP-45: a sala do jogo publicado no Mural (a página `/jogar/<id>/sala`). A sala abre pela origem
+     * `publication` só com ESTA publicação: outro "projeto" não sai da página.
+     */
+    readonly publication?: { readonly playId: string }
   } = {},
 ): StudioMultiplayerOnline {
-  const { invitationLink, school } = options
+  const { invitationLink, school, publication } = options
   const base = options.base ?? BASE
   async function call(path: string, init: RequestInit, signal: AbortSignal): Promise<unknown> {
     const response = await request(path, { ...init, signal, cache: 'no-store' })
@@ -111,13 +116,17 @@ export function createMultiplayerOnlineAdapter(
     async createRoom({ projectId, idempotencyKey, signal }) {
       const blockId = school ? lessonStudioBlockOf(projectId, school.viewerId) : null
       if (school && !blockId) throw new MultiplayerOnlineError('INVALID_PROJECT')
+      if (publication && projectId !== publication.playId)
+        throw new MultiplayerOnlineError('INVALID_PROJECT')
       const body = await call(
         base,
         {
           ...json(
             school
               ? { lessonId: school.lessonId, blockId }
-              : { origin: { kind: 'saved-project', projectId } },
+              : publication
+                ? { origin: { kind: 'publication', playId: publication.playId } }
+                : { origin: { kind: 'saved-project', projectId } },
           ),
           // A chave é do PEDIDO (o Estúdio repete a mesma depois de um 504): o servidor devolve a
           // sala que já criou em vez de prender outra vaga.

@@ -34,6 +34,7 @@ export function FaiscaSceneBar({
   onDone,
   doneBusy,
   tools,
+  faceTool,
   finish,
   doneAlso = false,
   backLabel,
@@ -54,6 +55,7 @@ export function FaiscaSceneBar({
   doneBusy: boolean
   /** O que fica no lugar dos Apoios (o Plano, as Versões e os Apoios do Construtor). */
   tools?: ReactNode
+  faceTool?: ReactNode
   /** O que fica no lugar do "Pronto!" (o Conferir do Construtor). */
   finish?: ReactNode
   /**
@@ -102,6 +104,7 @@ export function FaiscaSceneBar({
         </span>
       </span>
       <span className="mld-fx-bar__space" />
+      {faceTool}
       <button
         type="button"
         className="mld-fx-ib"

@@ -307,3 +307,45 @@ describe('adaptador da sala da turma (Estúdio da aula do tablet)', () => {
     )
   })
 })
+
+describe('adaptador da sala do jogo publicado (MP-45, página /jogar/<id>/sala)', () => {
+  const PLAY = 'b0000000-0000-4000-8000-0000000000bb'
+
+  test('outro "projeto" não sai da página: nada vai ao BFF', async () => {
+    const f = fake({})
+    const online = createMultiplayerOnlineAdapter(f.request, { publication: { playId: PLAY } })
+    const refused = await online
+      .createRoom({
+        projectId: 'c0000000-0000-4000-8000-0000000000cc',
+        idempotencyKey: 'sala-a0000000-0000-4000-8000-000000000002',
+        signal: signal(),
+      })
+      .catch((error) => error)
+    expect(refused).toBeInstanceOf(MultiplayerOnlineError)
+    expect(refused.code).toBe('INVALID_PROJECT')
+    expect(f.calls).toHaveLength(0)
+  })
+
+  test('a sala nasce da publicação: vai só a origem `publication` com o id dela', async () => {
+    const f = fake({
+      'POST /api/multiplayer/salas': {
+        status: 201,
+        body: { room: { roomId: ROOM, generation: 1, authorSlot: 1 } },
+      },
+    })
+    const online = createMultiplayerOnlineAdapter(f.request, {
+      publication: { playId: PLAY },
+      invitationLink: (code) => `https://kids.exemplo/sala#${code}`,
+    })
+    const idempotencyKey = 'sala-a0000000-0000-4000-8000-000000000003'
+    expect(await online.createRoom({ projectId: PLAY, idempotencyKey, signal: signal() })).toEqual({
+      roomId: ROOM,
+      generation: 1,
+    })
+    expect(JSON.parse(String(f.calls[0]?.init.body))).toEqual({
+      origin: { kind: 'publication', playId: PLAY },
+    })
+    expect(new Headers(f.calls[0]?.init.headers).get('idempotency-key')).toBe(idempotencyKey)
+    expect(online.invitationLink?.('abc')).toBe('https://kids.exemplo/sala#abc')
+  })
+})

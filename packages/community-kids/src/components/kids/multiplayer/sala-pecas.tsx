@@ -16,7 +16,7 @@ import { type ReactNode, useId } from 'react'
 export const BOTAO =
   'inline-flex min-h-[3.25rem] items-center justify-center gap-2 whitespace-nowrap rounded-2xl border-2 border-border bg-card px-6 font-extrabold text-[1.06rem] text-foreground shadow-[0_4px_0_var(--border)] outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ring active:translate-y-0.5 active:shadow-none disabled:opacity-60 motion-reduce:transition-none motion-reduce:active:translate-y-0'
 export const BOTAO_CTA = 'border-primary bg-primary text-primary-foreground'
-export const BOTAO_PERIGO = 'border-destructive/40 text-destructive'
+export const BOTAO_PERIGO = 'border-(--sz-estado-erro)/40 text-(--sz-estado-erro)'
 
 const TOPO =
   'flex h-16 flex-none items-center gap-3 bg-[var(--sz-kids-navy,#012c73)] px-6 text-white'

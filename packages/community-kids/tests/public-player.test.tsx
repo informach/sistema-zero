@@ -331,3 +331,35 @@ describe('jogo guardado pela regra de hospedagem (MP-26)', () => {
     expect(view.container.querySelector('iframe') === null).toBe(true)
   })
 })
+
+describe('"Jogar junto" no jogo publicado (MP-45)', () => {
+  const ID = '11111111-1111-4111-8111-111111111111'
+  function jogo(project: Record<string, unknown>) {
+    fakeCelular()
+    globalThis.fetch = Object.assign(
+      mock(async () => Response.json(project)),
+      { preconnect: originalFetch.preconnect },
+    )
+  }
+
+  test('sem o endereço da sala (quem vê não é a criança autora), nada aparece', async () => {
+    jogo({ name: 'Pega-pega', installedExtensions: [{ id: 'multiplayer' }] })
+    render(<PublicPlayer id={ID} />)
+    await screen.findByRole('button', { name: 'Ocultar controles' })
+    expect(screen.queryByRole('link', { name: 'Jogar junto' }) === null).toBe(true)
+  })
+
+  test('jogo sem o Multiplayer não oferece a sala, mesmo para a autora', async () => {
+    jogo({ name: 'Pega-pega' })
+    render(<PublicPlayer id={ID} jogarJunto={`/jogar/${ID}/sala`} />)
+    await screen.findByRole('button', { name: 'Ocultar controles' })
+    expect(screen.queryByRole('link', { name: 'Jogar junto' }) === null).toBe(true)
+  })
+
+  test('a autora de um jogo com o Multiplayer vê "Jogar junto", que leva à sala do jogo', async () => {
+    jogo({ name: 'Pega-pega', installedExtensions: [{ id: 'multiplayer' }] })
+    render(<PublicPlayer id={ID} jogarJunto={`/jogar/${ID}/sala`} />)
+    const link = await screen.findByRole('link', { name: 'Jogar junto' })
+    expect(link.getAttribute('href')).toBe(`/jogar/${ID}/sala`)
+  })
+})

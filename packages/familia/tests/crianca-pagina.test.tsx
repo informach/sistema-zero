@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, mock, test } from 'bun:test'
+import { DEFAULT_PARENT_CONTROLS } from '@sistemazero/core/parent-controls'
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import * as navigation from 'next/navigation'
 import { FALHOU } from '../src/lib/home-data'
@@ -76,12 +77,7 @@ describe('o cabeçalho e as abas', () => {
       { texto: 'Semana', href: `/minha-familia/crianca/${THEO}`, atual: true },
       { texto: 'Criações', href: `/minha-familia/crianca/${THEO}?aba=criacoes`, atual: false },
       {
-        texto: 'LimitesLimites e aparelhos',
-        href: `/minha-familia/crianca/${THEO}?aba=limites`,
-        atual: false,
-      },
-      {
-        texto: 'Autorizações1 esperando sua decisão',
+        texto: 'Permissões1 esperando sua decisão',
         href: `/minha-familia/crianca/${THEO}?aba=autorizacoes`,
         atual: false,
       },
@@ -660,5 +656,133 @@ describe('a aba Criações (16/12/2026)', () => {
       ),
     )
     expect(chamadas[0]?.url).toBe(`/api/familia/children/${THEO}/pensa-ideas/${IDEIA}/download`)
+  })
+})
+
+const POLICY = '22222222-2222-4222-8222-222222222222'
+const USER = '33333333-3333-4333-8333-333333333333'
+const SHA = 'a'.repeat(64)
+function revisar(purpose: 'social_publication' | 'voice_messages') {
+  return {
+    selection: { profileId: THEO, purpose, context: { kind: 'platform' } },
+    policy: {
+      id: POLICY,
+      purpose,
+      contextKind: 'platform',
+      policyVersion: '2026-12-01',
+      textVersion: '2026-12-01',
+      textSha256: SHA,
+      textBody: 'Texto do aceite atual.',
+    },
+    ownDecision: null,
+    effective: { state: 'pending', reason: 'missing_consent' },
+    custody: 'family_account',
+    blockedByGeneralDecision: false,
+    reauthenticationRequired: false,
+    canAllow: true,
+  }
+}
+
+function recibo(dados: unknown, profileId = THEO) {
+  const body = dados as Record<string, string>
+  const sequence = Number(body.expectedSequence) + 1
+  return Response.json(
+    {
+      id: '44444444-4444-4444-8444-444444444444',
+      profileId,
+      userId: USER,
+      purpose: body.purpose,
+      context: body.context,
+      decision: body.decision,
+      sequence,
+      guardianAuthorizationVersion: 3,
+      authorityDecisionRef: '55555555-5555-4555-8555-555555555555',
+      replacesDecisionId: body.replacesDecisionId,
+      policyId: POLICY,
+      policyVersion: '2026-12-01',
+      textVersion: '2026-12-01',
+      textSha256: SHA,
+      createdAt: '2026-12-02T12:00:00.000Z',
+      expiresAt: null,
+    },
+    { status: 201 },
+  )
+}
+describe('permissões em uma página', () => {
+  test.each([
+    false,
+    true,
+  ])('só fecha e atualiza depois de um recibo do perfil correto (válido: %s)', async (valido) => {
+    const chamadas = install(({ method, url, body }) => {
+      if (method === 'POST') return recibo(body, valido ? THEO : USER)
+      if (url.endsWith('/overview')) return Response.json({}, { status: 503 })
+      return Response.json(revisar('social_publication'))
+    })
+    render(<CriancaPaginaView pagina={paginaDoTheo({ aba: 'autorizacoes' })} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Ler e decidir' }))
+    const modal = within(screen.getByRole('dialog'))
+    fireEvent.click(await modal.findByRole('checkbox'))
+    fireEvent.click(modal.getByRole('button', { name: 'Autorizar' }))
+    if (valido) {
+      await waitFor(() => expect(screen.queryByRole('dialog') === null).toBe(true))
+      expect(chamadas.some((c) => c.url.endsWith('/overview'))).toBe(true)
+      expect(screen.getByRole('button', { name: 'Desfazer' })).toBeTruthy()
+    } else {
+      await modal.findByRole('alert')
+      expect(screen.getByRole('dialog')).toBeTruthy()
+      expect(chamadas.some((c) => c.url.endsWith('/overview'))).toBe(false)
+    }
+  })
+  test('ditado salvo e controle indisponível: tentar de novo não duplica o aceite', async () => {
+    const pagina = paginaDoTheo({ aba: 'limites' })
+    const visao = pagina.autorizacoes?.visao
+    if (visao?.state !== 'ok') throw Error('sem visão')
+    const ditado = visao.value.items.find((item) => item.purpose === 'voice_messages')
+    if (!ditado) throw Error('sem ditado')
+    if (!pagina.autorizacoes) throw Error('sem autorizações')
+    const inicial = {
+      ...pagina,
+      autorizacoes: {
+        ...pagina.autorizacoes,
+        visao: {
+          ...visao,
+          value: {
+            ...visao.value,
+            items: visao.value.items.map((item) =>
+              item === ditado
+                ? { ...item, state: 'pending' as const, versionChanged: false }
+                : item,
+            ),
+          },
+        },
+      },
+    }
+    let falha = true
+    const chamadas = install(({ method, url, body }) => {
+      if (method === 'POST') return recibo(body)
+      if (method === 'PUT') {
+        if (falha) return Response.json({}, { status: 503 })
+        return Response.json({ controls: { ...DEFAULT_PARENT_CONTROLS, recordedVoices: true } })
+      }
+      if (url.endsWith('/overview')) return Response.json({}, { status: 503 })
+      return Response.json(revisar('voice_messages'))
+    })
+    render(<CriancaPaginaView pagina={inicial} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Voz e Zappy' }))
+    const modal = within(screen.getByRole('dialog'))
+    await modal.findByText('Texto do aceite atual.')
+    fireEvent.click(modal.getByRole('checkbox', { name: /Falar em vez/ }))
+    fireEvent.click(modal.getByRole('checkbox', { name: /Gravar a voz/ }))
+    const salvar = modal.getByRole('button', { name: 'Salvar escolhas' })
+    fireEvent.click(salvar)
+    await modal.findByRole('alert')
+    falha = false
+    fireEvent.click(salvar)
+    await waitFor(() => expect(screen.queryByRole('dialog') === null).toBe(true))
+    expect(chamadas.filter((c) => c.method === 'POST')).toHaveLength(1)
+    expect(chamadas.filter((c) => c.method === 'PUT').map((c) => c.body)).toEqual([
+      { recordedVoices: true },
+      { recordedVoices: true },
+    ])
   })
 })

@@ -364,6 +364,10 @@ export const cenaView3DSource = `
         it.mats = [];
         clone.traverse(function (node) {
           node.userData.szActor = a.quem;
+          // O GLB do Molda traz cinco expressões na mesma textura. Um mapa por instância.
+          if (node.userData.szCarinha === 1 && node.material && node.material.map) {
+            (it.rostos || (it.rostos = [])).push(node.material.map = node.material.map.clone());
+          }
           var pose = /^pose([12])/.exec(node.name || '');
           if (pose) it.poses.push({ node: node, frame: +pose[1] });
           var cara = /^cara-([a-z]+)-/.exec(node.name || '');
@@ -445,6 +449,10 @@ export const cenaView3DSource = `
   function dress(a, it) {
     if (!it.poses) return;
     var second = a.frame === 2, cara = it.caras[a.face] ? a.face : second && it.caras.outra ? 'outra' : 'normal';
+    if (it.rostos) {
+      cara = a.face || 'normal';
+      it.rostos.forEach(function(map) { map.offset.x = (['feliz','triste','bravo','surpreso'].indexOf(cara) + 1) / 5; });
+    }
     var key = cara + second;
     if (it.dressed === key) return;
     it.dressed = key;
@@ -455,7 +463,7 @@ export const cenaView3DSource = `
   }
   /** A cara num balão roxo (como no palco 2D), em pé ao lado da cabeça de quem não troca de rosto. */
   function updateFace(a, it) {
-    var key = a.face && !pintaRows(a.quem) && FACES[a.face] && !(it.caras && it.caras[a.face]) ? a.face : '';
+    var key = a.face && !it.rostos && !pintaRows(a.quem) && FACES[a.face] && !(it.caras && it.caras[a.face]) ? a.face : '';
     if (key === it.faceKey) return;
     it.faceKey = key;
     if (it.face) {
@@ -697,7 +705,7 @@ export const cenaView3DSource = `
     if (V.cancelRecovery) V.cancelRecovery();
     window.removeEventListener('resize', placeOverlay);
     if (V.observer) V.observer.disconnect();
-    Object.keys(V.items).forEach(function (key) { if (V.items[key].anim) V.items[key].anim.dispose(); });
+    Object.keys(V.items).forEach(function (key) { if (V.items[key].rostos) V.items[key].rostos.forEach(function(map){ map.dispose(); }); if (V.items[key].anim) V.items[key].anim.dispose(); });
     try { models.cancelAll(); models.disposeAll(); } catch (e) { /* já descartado */ }
     Object.keys(pictures).forEach(function (key) { if (pictures[key].texture) pictures[key].texture.dispose(); });
     if (V.scene) {

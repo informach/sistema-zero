@@ -46,7 +46,12 @@ interface ModelNodeBase extends SceneNode {
 
 export type ModelSceneNode = ModelNodeBase &
   (
-    | { kind: 'mesh'; geometryId: string; materialId: string }
+    | {
+        kind: 'mesh'
+        geometryId: string
+        materialId: string
+        expressionFace?: import('../model/expressions').SavedFace
+      }
     | { kind: 'group' | 'locator'; bendLimit?: SceneBendLimit }
   )
 
