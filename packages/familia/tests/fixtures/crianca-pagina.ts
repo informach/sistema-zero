@@ -404,7 +404,7 @@ export function paginaDoTheo({
           }
         : null,
     limites:
-      aberta === 'limites'
+      aberta === 'limites' || aberta === 'autorizacoes'
         ? {
             controles: perms.decide
               ? lido({
@@ -433,7 +433,7 @@ export function paginaDoTheo({
           }
         : null,
     autorizacoes:
-      aberta === 'autorizacoes'
+      perms.decide && (aberta === 'autorizacoes' || aberta === 'limites')
         ? {
             visao: lido(autorizacoesDoTheo()),
             revisao: lido(revisaoDoTheo()),

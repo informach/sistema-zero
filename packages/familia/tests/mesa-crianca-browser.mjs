@@ -4,7 +4,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import { runFamiliaComponentBrowser } from './fixtures/familia-component-browser.mjs'
 
 // A página da criança da Mesa da família (lote 3), com o CSS e as fontes reais, a 1440 e a 390 px:
-// as cinco abas (Semana, Criações, Limites e aparelhos, Autorizações, Perfil) e os três diálogos
+// as quatro abas (Semana, Criações, Permissões, Perfil) e os três diálogos
 // (entregar o aparelho, o pedido do Mural e autorizar um aparelho). Confere o cabeçalho na cor da faixa, a
 // aba aberta marcada, o número de autorizações esperando, que nada da aba fechada é lido no
 // navegador e a página sem rolagem para o lado a 390. As fotos ficam em
@@ -190,9 +190,9 @@ await runFamiliaComponentBrowser(
         }
         await cabecalhoNaCorDaFaixa(page, onde)
         const abas = page.getByRole('navigation', { name: 'Partes da página de Theo' })
-        assert.equal(await abas.getByRole('link').count(), 5, `${onde}: cinco abas`)
+        assert.equal(await abas.getByRole('link').count(), 4, `${onde}: quatro abas`)
         // O número da aba Autorizações, com o texto para o leitor de tela.
-        await abas.getByRole('link', { name: /Autorizações 1 esperando sua decisão/ }).waitFor()
+        await abas.getByRole('link', { name: /Permissões 1 esperando sua decisão/ }).waitFor()
         return abas
       }
       const foto = async (nome, onde) => {
@@ -258,7 +258,7 @@ await runFamiliaComponentBrowser(
       onde = `limites a ${largura}`
       abas = await abrir('?aba=limites', onde)
       assert.equal(
-        await abas.getByRole('link', { name: /Limites/ }).getAttribute('aria-current'),
+        await abas.getByRole('link', { name: /Permissões/ }).getAttribute('aria-current'),
         'page',
       )
       for (const titulo of ['Tempo por dia', 'No Arquipélago'])
@@ -291,7 +291,7 @@ await runFamiliaComponentBrowser(
       onde = `autorizacoes a ${largura}`
       abas = await abrir('?aba=autorizacoes', onde)
       assert.equal(
-        await abas.getByRole('link', { name: /Autorizações/ }).getAttribute('aria-current'),
+        await abas.getByRole('link', { name: /Permissões/ }).getAttribute('aria-current'),
         'page',
       )
       await page.getByRole('heading', { name: /mudou$/ }).waitFor()
@@ -300,6 +300,15 @@ await runFamiliaComponentBrowser(
       await page.getByText('Rafael').first().waitFor()
       await conferirEspaco(page, /Mudou de ideia/, onde)
       await foto('autorizacoes', onde)
+      const voz = page.getByRole('button', { name: 'Voz e Zappy', exact: true })
+      await voz.click()
+      const escolhas = page.getByRole('dialog', { name: 'Voz e Zappy de Theo' })
+      await escolhas.waitFor()
+      assert.equal(await escolhas.getByRole('checkbox').count(), 3)
+      assert.equal(await escolhas.evaluate((el) => el.scrollWidth <= el.clientWidth), true)
+      await escolhas.getByRole('button', { name: 'Fechar', exact: true }).click()
+      await escolhas.waitFor({ state: 'hidden' })
+      assert.equal(await voz.evaluate((el) => document.activeElement === el), true)
 
       // Criações.
       onde = `criações a ${largura}`

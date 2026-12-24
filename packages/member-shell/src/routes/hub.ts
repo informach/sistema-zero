@@ -137,6 +137,7 @@ export function createHubRoutes(deps: {
   session: SessionModule
   /** Vitrine do app — `kids` liga rosto+aura+nome de TODOS os autores (ver `okRedactedWithAvatars`). */
   audience: MembersAudience
+  muralPedidos?: import('../server/mural-pedido-gate').MuralPedidoGate
 }) {
   const { hub, members, media, session, audience } = deps
   // Só o Clube/Mural KIDS mostra rosto+aura+nome de todos; no adulto, nome, foto e a etapa da
@@ -778,6 +779,26 @@ export function createHubRoutes(deps: {
       const blockId = String(form.get('blockId') ?? '')
       if (!UUID_RE.test(lessonId) || !UUID_RE.test(blockId)) return invalid()
 
+      // O envio antigo de imagem não identifica o jogo a aprovar. Use o fluxo da aula.
+      if (audience === 'kids' && deps.muralPedidos) {
+        try {
+          if (await deps.muralPedidos.exigePedido(sess.id, req.signal))
+            return NextResponse.json(
+              {
+                error: {
+                  code: 'MURAL_PEDIDO_NECESSARIO',
+                  message: 'Abra o projeto na aula e toque em Compartilhar para pedir a um adulto.',
+                },
+              },
+              { status: 403 },
+            )
+        } catch {
+          return NextResponse.json(
+            { error: { code: 'MURAL_PEDIDO_INDISPONIVEL' } },
+            { status: 503 },
+          )
+        }
+      }
       // 1. Conteúdo autoritativo + elegibilidade (o members confere acesso + entrega).
       const payload = await members.getShowcasePayload(lessonId, blockId)
       if (payload.status !== 200 || !payload.body) {

@@ -536,6 +536,8 @@ test('Limites: os controles, o uso, os aparelhos e o Arquipélago desta criança
       'controls',
       'grants',
       'guarda',
+      'guardians',
+      'review',
       'overview',
       'usage',
     ].sort(),

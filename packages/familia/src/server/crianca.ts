@@ -672,14 +672,17 @@ export async function readChildPage(
           birthDate: origem.profile.birthDate ?? null,
           pendente: origem.profile.admissionState === 'pending',
         }
+  // Links antigos das duas abas passam pela mesma tela. Os dados só são lidos
+  // para quem já tinha cada permissão e a consulta do selo é reaproveitada.
+  const gerencia = aba === 'limites' || aba === 'autorizacoes'
   const [semana, limites, autorizacoes, perfil, criacoes] = await Promise.all([
     aba === 'semana' && permissoes.semana
       ? lerSemana(request, routes, origem, profileId, permissoes)
       : null,
-    aba === 'limites'
-      ? lerLimites(request, routes, profileId, permissoes, irmaos, crianca.pendente)
+    gerencia ? lerLimites(request, routes, profileId, permissoes, irmaos, crianca.pendente) : null,
+    gerencia && permissoes.decide
+      ? lerAutorizacoes(request, profileId, permissoes, visaoDoSelo)
       : null,
-    aba === 'autorizacoes' ? lerAutorizacoes(request, profileId, permissoes, visaoDoSelo) : null,
     aba === 'perfil'
       ? permissoes.semana
         ? lerPainel(request, routes, origem, profileId).then(
