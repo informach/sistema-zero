@@ -4,12 +4,12 @@ import { PROFILE_REVOCATION_TOKEN_HEADER } from './profile-revocation'
 
 /**
  * Aviso imediato ao Multiplayer (MP-25): uma publicação do Estúdio saiu do ar. Quem grava a mudança
- * avisa (o Hub: o autor retirou ou apagou o post, a moderação escondeu ou apagou, a família tirou
- * do Mural). O Multiplayer não decide nada com o aviso: as salas abertas daquela publicação
- * RECONFEREM na hora, pela fonte de sempre (o Members pergunta ao Hub se o post está visível), e
- * fecham se não estiver. Sem dado pessoal: só a publicação e um motivo para o registro.
+ * avisa (o Hub: a moderação escondeu, recusou ou apagou o post, ou a família tirou do Mural). O
+ * Multiplayer não decide nada com o aviso: as salas abertas daquela publicação RECONFEREM na hora,
+ * pela fonte de sempre (o Members pergunta ao Hub se o post está visível), e fecham se não estiver.
+ * Sem dado pessoal: só a publicação e o estado novo do post, para o registro.
  */
-export const PUBLICATION_WITHDRAWAL_REASONS = ['author_withdrew', 'moderated', 'removed'] as const
+export const PUBLICATION_WITHDRAWAL_REASONS = ['hidden', 'rejected', 'deleted'] as const
 
 export const PublicationWithdrawalSchema = z.strictObject({
   publicationId: IdentityUuidSchema,

@@ -33,6 +33,7 @@ import { ThreadService } from '../src/application/threads/thread.service'
 import type { AttachmentLimits } from '../src/domain/attachment/attachment'
 import type { FamilyShowcaseRosterV2Source } from '../src/domain/ports/family-showcase-roster-v2-source.port'
 import type { PublicationConsentSource } from '../src/domain/ports/publication-consent.port'
+import type { PublicationWithdrawalNotifier } from '../src/domain/ports/publication-withdrawal-notifier.port'
 import type { StudioArtifactGateway } from '../src/domain/ports/studio-artifact-gateway.port'
 import { noopStudioArtifactGateway } from '../src/domain/ports/studio-artifact-gateway.port'
 import { MicroCache } from '../src/infrastructure/cache/micro-cache'
@@ -97,6 +98,8 @@ export function buildApp(
     adultNicknames?: FakeAdultPublicIdentities
     /** Dublê do roster da família do Auth (Mural "Da minha família"); ausente = não composto. */
     familyRoster?: FamilyShowcaseRosterV2Source
+    /** MP-25: o aviso de publicação retirada ao Multiplayer (dublê para espiar). */
+    publications?: PublicationWithdrawalNotifier
   } = {},
 ) {
   const adultNicknames = opts.adultNicknames ?? new FakeAdultPublicIdentities()
@@ -164,6 +167,7 @@ export function buildApp(
       // Como na composição real: a licença da Mostra adulta pede a identidade atual da sessão.
       qualifyActor: (actor) => actors.resolve(actor),
       adultNames,
+      ...(opts.publications ? { publications: opts.publications } : {}),
     })
   const legacyModerationProtocol = new ModerationService(
     threadRepo,
@@ -199,6 +203,7 @@ export function buildApp(
         members,
       ),
     clock,
+    ...(opts.publications ? { publications: opts.publications } : {}),
   })
   const limits = TEST_ATTACHMENT_LIMITS
   const env = { NODE_ENV: 'test', MAX_REQUEST_BODY_BYTES: 64 * 1024 } as unknown as Env

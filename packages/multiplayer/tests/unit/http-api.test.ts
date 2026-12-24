@@ -1035,7 +1035,7 @@ describe('aviso imediato do Members e do Auth (5.5c)', () => {
 describe('MP-25: aviso de publicação retirada do Hub', () => {
   const REVOCATION = 'r'.repeat(40)
   const PUBLICATION = '0f1e2d3c-4b5a-4968-8776-a5b4c3d2e1f0'
-  const notice = { publicationId: PUBLICATION, reason: 'moderated' }
+  const notice = { publicationId: PUBLICATION, reason: 'hidden' }
   const send = (
     handle: (request: Request) => Promise<Response>,
     headers: Record<string, string>,
@@ -1077,7 +1077,7 @@ describe('MP-25: aviso de publicação retirada do Hub', () => {
     expect((await send(handle, { 'x-internal-token': TOKEN }, notice)).status).toBe(401)
     for (const body of [
       { ...notice, authorId: USER },
-      { publicationId: 'post-1', reason: 'moderated' },
+      { publicationId: 'post-1', reason: 'hidden' },
       { publicationId: PUBLICATION, reason: 'qualquer' },
     ])
       expect(

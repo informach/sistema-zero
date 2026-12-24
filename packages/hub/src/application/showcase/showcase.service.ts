@@ -52,6 +52,10 @@ import {
 import type { CommunityReadRepository } from '../../domain/ports/community-read-repository.port'
 import type { MembersGateway } from '../../domain/ports/members-gateway.port'
 import type { PublicationConsentSource } from '../../domain/ports/publication-consent.port'
+import {
+  noopPublicationWithdrawalNotifier,
+  type PublicationWithdrawalNotifier,
+} from '../../domain/ports/publication-withdrawal-notifier.port'
 import type {
   StudioReservationInput,
   StudioReservationOutcome,
@@ -312,6 +316,8 @@ export class ShowcaseService {
       qualifyActor?: (actor: Actor) => Promise<Actor>
       /** Apelido público atual do adulto (Auth): nome da publicação e da leitura. */
       adultNames?: AdultAuthorNames
+      /** MP-25: o post de vitrine que saiu do ar avisa as salas da publicação (Multiplayer). */
+      publications?: PublicationWithdrawalNotifier
     } = {},
   ) {
     this.adultNames = options.adultNames ?? new AdultAuthorNames()
@@ -320,12 +326,14 @@ export class ShowcaseService {
     this.adultWalls = options.adultWalls ?? new Set()
     this.consent = options.consent
     this.qualifyActor = options.qualifyActor
+    this.publications = options.publications ?? noopPublicationWithdrawalNotifier
   }
   private readonly adultNames: AdultAuthorNames
   private readonly showcaseChannelSlug: string
   private readonly adultWalls: ReadonlySet<string>
   private readonly consent: PublicationConsentSource | undefined
   private readonly qualifyActor: ((actor: Actor) => Promise<Actor>) | undefined
+  private readonly publications: PublicationWithdrawalNotifier
 
   private async publicationMetadata(
     actor: Actor,
@@ -778,6 +786,8 @@ export class ShowcaseService {
         kind: 'channel',
         channelId: thread.channelId,
       })) === 'updated'
+    // MP-25: o jogo saiu do Mural; as salas abertas dele conferem já (repetir não faz mal).
+    if (retirado) this.publications.withdrawn({ playId, status: 'hidden' })
     return { retirado, playId }
   }
 

@@ -167,7 +167,7 @@ dbTest(
     const sentAt = performance.now()
     const answer = await notify(harness, PUBLICATION_WITHDRAWAL_PATH, {
       publicationId: binding.publicationId,
-      reason: 'moderated',
+      reason: 'hidden',
     })
     expect(answer).toEqual({ status: 200, body: { rooms: 1 } })
     await until(
@@ -238,7 +238,7 @@ dbTest(
     harness.publications.unavailable = true
     const answer = await notify(harness, PUBLICATION_WITHDRAWAL_PATH, {
       publicationId: binding.publicationId,
-      reason: 'author_withdrew',
+      reason: 'hidden',
     })
     expect(answer.status).toBe(200)
     // Sem resposta não é "retirada": a sala segue e pergunta de novo.
