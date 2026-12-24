@@ -260,6 +260,7 @@ export function ExploradorHeroi({
   ouvir,
   children,
   acoes,
+  compacto = false,
 }: {
   id: string
   /** 1 quando o herói traz o título da página (o Curso). */
@@ -275,17 +276,24 @@ export function ExploradorHeroi({
   ouvir: readonly string[]
   children?: ReactNode
   acoes: ReactNode
+  /** No celular e no tablet, só a faixa com o convite: a cena aparece na tela larga. */
+  compacto?: boolean
 }) {
   const SeloIcone = selo?.icone
   const Titulo = nivel === 1 ? 'h1' : 'h2'
   return (
     <section
       aria-labelledby={id}
-      className="fx-hero flex flex-col-reverse lg:grid lg:min-h-[24rem] lg:grid-cols-2"
+      className="fx-hero relative flex flex-col-reverse lg:grid lg:min-h-[24rem] lg:grid-cols-2"
       style={corDa(parte)}
     >
       <div className="flex min-w-0 flex-col justify-center gap-4 p-5 pb-6 md:gap-[1.125rem] md:p-8">
-        <div className="flex items-center gap-3">
+        <div
+          className={cn(
+            'flex items-center gap-3',
+            compacto && 'max-lg:absolute max-lg:top-4 max-lg:right-4',
+          )}
+        >
           {selo && SeloIcone ? (
             <p className="m-0 inline-flex min-h-9 min-w-0 items-center gap-2 rounded-full bg-black/22 px-4 py-1 font-black">
               <SeloIcone className="size-5 shrink-0" strokeWidth={2.4} aria-hidden />
@@ -298,7 +306,10 @@ export function ExploradorHeroi({
         </div>
         <Titulo
           id={id}
-          className="sz-display m-0 text-4xl leading-[1.05] [overflow-wrap:anywhere] lg:text-5xl"
+          className={cn(
+            'sz-display m-0 text-4xl leading-[1.05] [overflow-wrap:anywhere] lg:text-5xl',
+            compacto && 'max-lg:pr-16',
+          )}
         >
           {titulo}
         </Titulo>
@@ -308,7 +319,7 @@ export function ExploradorHeroi({
           {acoes}
         </div>
       </div>
-      <div className="relative min-h-44 md:min-h-80 lg:min-h-72">
+      <div className={cn('relative min-h-44 md:min-h-80 lg:min-h-72', compacto && 'max-lg:hidden')}>
         <img src={arte} alt="" className="absolute inset-0 size-full object-cover" />
         {fala ? (
           <div className="absolute top-3 left-3 flex max-w-[calc(100%-1.5rem)] items-center gap-3 md:top-5 md:left-5">

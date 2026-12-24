@@ -217,6 +217,7 @@ export function ExploradorMural({
           arte="/ilustra/explorador/v-peixes.svg"
           ouvir={['Mostre um jogo seu!', ADULTO_OLHA]}
           acoes={mostrar}
+          compacto
         />
       ) : null}
       {podeMostrar ? (
