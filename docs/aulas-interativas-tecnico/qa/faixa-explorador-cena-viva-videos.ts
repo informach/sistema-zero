@@ -3182,8 +3182,9 @@ function abreEToca(batida: Batida, frases: string): Batida[] {
  */
 function comTempoDeVer(partes: readonly Parte[]): Parte[] {
   const frases = partes.map((p) => (typeof p === 'string' ? p : p.diz)).join(' ')
-  const soltas = partes.flatMap((p) => (typeof p === 'string' ? [p] : abreEToca(p, frases)))
-  const ultima = soltas.findLastIndex((p) => typeof p !== 'string')
+  const soltas = partes.flatMap<Parte>((p) => (typeof p === 'string' ? [p] : abreEToca(p, frases)))
+  let ultima = soltas.length - 1
+  while (ultima >= 0 && typeof soltas[ultima] === 'string') ultima--
   return soltas.map((p, i) => {
     if (typeof p === 'string' || !p.ver || i === ultima || p.poses.some(([, , s]) => s)) return p
     return {
