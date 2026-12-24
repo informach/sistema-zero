@@ -827,6 +827,15 @@ describe('gameTwoDRuntime — imagens / spritesheet / animação', () => {
     })
   })
 
+  it('mantém a identificação das carinhas quando duas folhas usam a mesma imagem', () => {
+    const url = 'data:image/png;base64,AAAA'
+    const { api } = loadImaging({ heroi: url, colega: url })
+    const heroi = api.loadImage('heroi')
+    expect(heroi).toMatchObject({ assetName: 'heroi', url })
+    expect(api.loadImage('colega')).toMatchObject({ assetName: 'colega', url })
+    expect(api.loadImage('heroi')).toBe(heroi)
+  })
+
   it('drawSprite preserva o cenário enquanto a imagem ainda está carregando', () => {
     const { api } = loadImaging({ heroi: 'data:image/png;base64,AAAA' })
     const s = api.createSprite({ x: 1, y: 2, w: 10, h: 10, image: 'heroi', color: '#abc' })

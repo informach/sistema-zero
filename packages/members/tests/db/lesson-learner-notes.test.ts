@@ -68,10 +68,10 @@ describe.skipIf(!accessRightsDatabaseUrl)('os registros da aula no Postgres', ()
         revision: randomUUID(),
         sections: [{ id: parte, title: 'Duas condições' }] as never,
       })
-  })
+  }, 120_000)
   afterAll(async () => {
     await database?.close()
-  })
+  }, 30_000)
 
   test('gravar de novo troca o texto, com e sem parte; o responsável lê os recentes', async () => {
     const repository = new DrizzleLessonLearnerNoteRepository(db())
