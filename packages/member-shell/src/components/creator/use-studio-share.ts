@@ -1,5 +1,6 @@
 'use client'
 
+import { conviteDoJogo, modelosDoMural } from '@sistemazero/core/mural/triagem'
 import { dataUrlBase64ToBlob } from '@sistemazero/member-shell/lib/data-url'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { showcaseErrorMessage } from '@sistemazero/member-shell/lib/showcase-failure'
@@ -33,6 +34,14 @@ export function useStudioShare(
   const adapter = useMemo<StudioShareAdapter>(
     () => ({
       proVerifiedCover: true,
+      ...(wallsEnabled &&
+      typeof window !== 'undefined' &&
+      window.location.hostname === 'community-kids-staging.up.railway.app'
+        ? {
+            apresentacaoDoModelo: (nome: string) =>
+              modelosDoMural.some(([title]) => title === nome) ? conviteDoJogo : null,
+          }
+        : {}),
       publication: createStudioPublicationAdapter(),
       // Republicar o mesmo projeto ATUALIZA o post; "Publicar como jogo novo" fica escondido.
       status: createStudioShareStatus((project) =>
@@ -82,6 +91,7 @@ export function useStudioShare(
       async publish({
         project,
         coverDataUrl,
+        familyRequest,
         title,
         description,
         challengeKey,
@@ -92,6 +102,7 @@ export function useStudioShare(
         origem,
       }) {
         const form = new FormData()
+        if (familyRequest) form.set('familyRequest', '1')
         // A autoria do projeto (Arquiteto): o BFF confere o formato e o hub saneia.
         if (authorship !== undefined) form.set('authorship', JSON.stringify(authorship))
         // O "De onde veio" do Construtor: dado do post (a lista vazia também vai).
@@ -117,6 +128,8 @@ export function useStudioShare(
         }
         const res = await fetch('/api/studio/publish-standalone', { method: 'POST', body: form })
         const body = (await res.json().catch(() => null)) as {
+          familyReview?: string
+          error?: { code?: string; message?: string }
           awaitingModeration?: boolean
           muralUrl?: string
           playUrl?: string
@@ -125,6 +138,11 @@ export function useStudioShare(
           moved?: boolean
           notice?: unknown
         } | null
+        if (res.status === 403 && body?.error?.code === 'MURAL_PEDIDO_DA_ATIVIDADE')
+          return { familyReview: 'required' as const }
+        if (res.ok && body?.familyReview === 'requested')
+          return { familyReview: 'requested' as const }
+        if (familyRequest && res.ok) throw new Error('Confira seu pedido no Mural.')
         if (!res.ok) throw new Error(showcaseErrorMessage(body))
         return {
           ...(body?.awaitingModeration === true ? { awaitingModeration: true } : {}),

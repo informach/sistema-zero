@@ -130,10 +130,15 @@ function Etapas({ atual }: { atual: number }) {
 
 /** As telas de escolher e combinar. O pedido feito volta para quem abriu. */
 export function MostrarNoMural({
+  viewerId,
+  fonte,
   criacoes,
   onVoltar,
   onPedido,
 }: {
+  viewerId?: string
+  fonte?: import('@sistemazero/member-shell/lib/canonical-creations-cloud').CreationSource
+
   criacoes: readonly CriacaoParaMostrar[]
   onVoltar: () => void
   onPedido: (pedido: PedidoMural) => void
@@ -148,10 +153,13 @@ export function MostrarNoMural({
     setEnviando(true)
     setErro(null)
     try {
-      const { pedido } = await apiSend<{ pedido: PedidoMural }>('/api/mural/pedidos', 'POST', {
-        projetoId: escolhida.projetoId,
-        combinados: true,
-      })
+      const { pedido } =
+        viewerId && fonte && location.hostname === 'community-kids-staging.up.railway.app'
+          ? await (await import('@/lib/publicar-pedido')).pedirVersao(escolhida, viewerId, fonte)
+          : await apiSend<{ pedido: PedidoMural }>('/api/mural/pedidos', 'POST', {
+              projetoId: escolhida.projetoId,
+              combinados: true,
+            })
       onPedido(pedido)
     } catch (causa) {
       setErro((causa as ApiError).message ?? 'Não deu para pedir agora. Tente de novo.')

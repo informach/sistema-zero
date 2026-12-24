@@ -69,7 +69,8 @@ export function PedidosDoMural({
         <NaoDeuParaLer>Os pedidos continuam esperando por você.</NaoDeuParaLer>
       </section>
     )
-  if (!lista.length && !aviso) return null
+  const publicados = inicial.value.avisos ?? []
+  if (!lista.length && !aviso && !publicados.length) return null
   const pedido = lista.find((item) => item.id === aberto) ?? null
   const now = new Date()
   return (
@@ -78,12 +79,28 @@ export function PedidosDoMural({
       className={cn('sz-card sz-parte-familia flex flex-col overflow-hidden', className)}
     >
       <div className="flex flex-col gap-0.5 bg-(--parte-suave) px-5 py-4">
-        <span className="sz-kicker text-(--parte)">Precisa de você</span>
+        <span className="sz-kicker text-(--parte)">
+          {lista.length ? 'Precisa de você' : 'Para acompanhar'}
+        </span>
         <h2 id="pedidos-do-mural" className="sz-h3">
-          Pedidos do Mural
+          {lista.length ? 'Pedidos do Mural' : 'Novidades no Mural'}
         </h2>
       </div>
       <div className="flex flex-col gap-3 px-5 py-4">
+        {publicados.length ? (
+          <div className="sz-flat flex flex-col gap-2 rounded-2xl p-4">
+            <b>Publicações automáticas de {crianca.name}</b>
+            <p className="text-sm">
+              Estes jogos passaram pela verificação do Mural. Acompanhe o que ficou público com{' '}
+              {crianca.name}. Você pode retirar a autorização em Permissões.
+            </p>
+            {publicados.map((item) => (
+              <p key={item.playId + item.publicadoEm} className="text-sm font-bold">
+                {item.titulo} · {quandoPediu(item.publicadoEm, now)}
+              </p>
+            ))}
+          </div>
+        ) : null}
         {aviso ? (
           <p role="status" className="sz-linha-ok px-4 py-3 font-bold text-[0.85rem]">
             {aviso}
@@ -264,7 +281,12 @@ export function PedidoMuralDialogo({
           </span>
           <Capa pedido={pedido} className="aspect-[4/3] w-full rounded-2xl" />
           <b className="[overflow-wrap:anywhere]">{pedido.titulo}</b>
-          {pedido.descricao ? (
+          {pedido.revisao ? (
+            <div className="flex flex-col gap-2 text-sm [overflow-wrap:anywhere]">
+              <p>“{pedido.revisao.texto}”</p>
+              <p>{pedido.revisao.detalhes}</p>
+            </div>
+          ) : pedido.descricao ? (
             <p className="text-[0.85rem] [overflow-wrap:anywhere]">“{pedido.descricao}”</p>
           ) : null}
           <span className="text-[0.85rem] text-muted-foreground">Feito no Estúdio</span>
@@ -284,7 +306,7 @@ export function PedidoMuralDialogo({
               Outras crianças podem jogar e reagir.
             </p>
             <p className="text-[0.85rem] text-muted-foreground">
-              Nunca aparecem o nome completo, a escola, uma foto ou onde {crianca.name} mora.
+              Confiram juntos se o jogo e a capa mostram apenas o que vocês querem compartilhar.
             </p>
           </div>
           <div className="sz-flat flex flex-col gap-2.5 p-4">

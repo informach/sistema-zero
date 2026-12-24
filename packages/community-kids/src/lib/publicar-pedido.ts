@@ -41,33 +41,7 @@ export async function publicarPedido({
   /** A mesma em cada nova tentativa do mesmo pedido: o servidor não cria dois jogos. */
   chave: string
 }): Promise<JogoNoAr> {
-  const [{ createStudioCloudTransport }, { resolveStudioCloudDocument }] = await Promise.all([
-    import('@sistemazero/member-shell/lib/studio-cloud-transport'),
-    import('@sistemazero/member-shell/lib/studio-cloud'),
-  ])
-  const nuvem = createStudioCloudTransport({ viewerId, source: fonte })
-  let projeto: unknown
-  try {
-    const guardado = await nuvem.download(pedido.projetoId)
-    if (!guardado) throw new Error('Este jogo não está mais guardado na sua conta.')
-    projeto = await resolveStudioCloudDocument(guardado, [])
-  } catch (causa) {
-    throw causa instanceof Error && causa.message.startsWith('Este jogo') ? causa : new Error(FALHA)
-  } finally {
-    nuvem.dispose()
-  }
-  const form = new FormData()
-  form.set('title', pedido.titulo)
-  form.set('description', DESCRICAO_DO_JOGO)
-  form.set('clientIdempotencyKey', chave)
-  form.set(
-    'project',
-    new File([JSON.stringify(projeto)], 'project.json', { type: 'application/json' }),
-  )
-  if (pedido.capa) {
-    const blob = dataUrlBase64ToBlob(pedido.capa)
-    form.set('cover', new File([blob], 'cover', { type: blob.type || 'image/png' }))
-  }
+  const form = await prepararPedido(pedido, viewerId, fonte, chave)
   let resposta: Response
   try {
     resposta = await fetch('/api/studio/publish-standalone', { method: 'POST', body: form })
@@ -95,4 +69,56 @@ export async function publicarPedido({
     playUrl: corpo.playUrl,
     playId: playIdDoEndereco(corpo.playUrl),
   }
+}
+
+type Jogo = Pick<PedidoMural, 'projetoId' | 'titulo' | 'capa'>
+async function prepararPedido(
+  pedido: Jogo,
+  viewerId: string,
+  fonte: CreationSource,
+  chave: string,
+) {
+  const [{ createStudioCloudTransport }, { resolveStudioCloudDocument }] = await Promise.all([
+    import('@sistemazero/member-shell/lib/studio-cloud-transport'),
+    import('@sistemazero/member-shell/lib/studio-cloud'),
+  ])
+  const nuvem = createStudioCloudTransport({ viewerId, source: fonte })
+  let projeto: unknown
+  try {
+    const guardado = await nuvem.download(pedido.projetoId)
+    if (!guardado) throw new Error('Este jogo não está mais guardado na sua conta.')
+    projeto = await resolveStudioCloudDocument(guardado, [])
+  } catch (causa) {
+    throw causa instanceof Error && causa.message.startsWith('Este jogo') ? causa : new Error(FALHA)
+  } finally {
+    nuvem.dispose()
+  }
+  const form = new FormData()
+  form.set('title', pedido.titulo)
+  form.set('description', DESCRICAO_DO_JOGO)
+  form.set('clientIdempotencyKey', chave)
+  form.set(
+    'project',
+    new File([JSON.stringify(projeto)], 'project.json', { type: 'application/json' }),
+  )
+  if (pedido.capa) {
+    const blob = dataUrlBase64ToBlob(pedido.capa)
+    form.set('cover', new File([blob], 'cover', { type: blob.type || 'image/png' }))
+  }
+  return form
+}
+
+export async function pedirVersao(jogo: Jogo, viewerId: string, fonte: CreationSource) {
+  const form = await prepararPedido(jogo, viewerId, fonte, crypto.randomUUID())
+  form.set('familyRequest', '1')
+  form.set('fromGallery', '1')
+  const response = await fetch('/api/studio/publish-standalone', { method: 'POST', body: form })
+  const body = await response.json().catch(() => null)
+  if (
+    !response.ok ||
+    body?.familyReview !== 'requested' ||
+    body.pedido?.projetoId !== jogo.projetoId
+  )
+    throw new Error(showcaseErrorMessage(body, 'Não deu para pedir agora. Tente de novo.'))
+  return { pedido: body.pedido as PedidoMural }
 }

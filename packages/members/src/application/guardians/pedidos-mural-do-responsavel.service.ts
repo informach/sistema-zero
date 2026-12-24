@@ -32,7 +32,7 @@ export class PedidosMuralDoResponsavelService {
   constructor(
     private readonly deps: {
       authority: GuardianAuthorizationAuthority | undefined
-      pedidos: Pick<PedidoMuralRepository, 'pendentes' | 'decidir'>
+      pedidos: Pick<PedidoMuralRepository, 'pendentes' | 'decidir' | 'avisos'>
       clock: () => Date
       /** O apelido público da criança no Auth; sem ele (ou fora do ar), `apelidoPublico: null`. */
       identidades?: Pick<AuthGateway, 'getProfileIdentities'>
@@ -52,15 +52,26 @@ export class PedidosMuralDoResponsavelService {
   async listar(actor: ParentProfileActor, profileId: string) {
     const current = await this.autorizar(actor, profileId)
     const perfil = current.authorization.profileId
-    const [pedidos, apelidoPublico] = await Promise.all([
+    const [pedidos, apelidoPublico, avisos] = await Promise.all([
       this.deps.pedidos.pendentes(perfil, PEDIDO_MURAL_ABERTOS_MAX),
       this.apelidoPublico(perfil),
+      this.deps.pedidos.avisos?.(perfil),
     ])
     const result = PedidosMuralDoResponsavelSchema.safeParse({
       profileId: perfil,
       apelidoPublico,
+      ...(avisos?.length
+        ? {
+            avisos: avisos.map((a) => ({
+              titulo: a.titulo,
+              publicadoEm: a.publicadoEm?.toISOString(),
+              playId: a.playId,
+            })),
+          }
+        : {}),
       pedidos: pedidos.map((pedido) => ({
         id: pedido.id,
+        ...(pedido.revisao ? { revisao: pedido.revisao } : {}),
         projetoId: pedido.projetoId,
         titulo: pedido.titulo,
         descricao: pedido.descricao,

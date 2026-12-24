@@ -136,6 +136,7 @@ export function showcaseRoutes(deps: ShowcaseRoutesDeps) {
         // público de jogar. Mesmas guardas; título/elegibilidade do members.
         const { thread, deduped } = await deps.showcase.createFromStudio(resolveActor(headers), {
           reservationId: body.reservationId,
+          triagem: body.triagem,
           snapshotHash: body.snapshotHash,
           publisher: body.publisher,
           spaceSlug: body.spaceSlug,
@@ -163,6 +164,7 @@ export function showcaseRoutes(deps: ShowcaseRoutesDeps) {
           resolveActor(headers),
           {
             reservationId: body.reservationId,
+            triagem: body.triagem,
             snapshotHash: body.snapshotHash,
             publisher: body.publisher,
             spaceSlug: body.spaceSlug,

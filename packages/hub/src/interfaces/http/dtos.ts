@@ -259,7 +259,18 @@ const StudioPublisherBody = t.Object({
   audience: t.Union([t.Literal('kids'), t.Literal('adult')]),
 })
 
+const triagemMural = t.Optional(
+  t.Object(
+    {
+      versao: t.String({ pattern: '^[a-f0-9]{64}$' }),
+      pedido: t.Optional(UUID),
+      modelo: t.Optional(t.String({ pattern: '^[a-f0-9]{64}$' })),
+    },
+    { additionalProperties: false },
+  ),
+)
 export const ShowcaseThreadStudioBody = t.Object({
+  triagem: triagemMural,
   targetAgeBand: TARGET_AGE_BAND,
   reservationId: UUID,
   snapshotHash: t.String({ pattern: '^[a-f0-9]{64}$' }),
@@ -287,6 +298,7 @@ export const ShowcaseThreadStudioBody = t.Object({
  * do header confiável; `clientIdempotencyKey` dedup-a duplo-clique (republicar = post novo).
  */
 export const ShowcaseThreadStudioStandaloneBody = t.Object({
+  triagem: triagemMural,
   targetAgeBand: TARGET_AGE_BAND,
   reservationId: UUID,
   snapshotHash: t.String({ pattern: '^[a-f0-9]{64}$' }),

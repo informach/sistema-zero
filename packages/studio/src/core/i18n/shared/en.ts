@@ -435,6 +435,8 @@ export const en: Record<string, string> = {
   'share.cover.heading': 'Project cover',
   'share.cover.generate': 'Generate cover',
   'share.cover.upload': 'Upload an image',
+  'share.cover.model': 'Use the model name and invitation without a photo',
+  'share.cover.modelReady': 'The board will use the default image.',
   'share.cover.useAdmin': 'Use the course cover',
   'share.cover.empty': 'There is no cover yet. Click “Generate cover” to take a picture.',
   'share.cover.usingAdmin': 'Using the course cover.',
