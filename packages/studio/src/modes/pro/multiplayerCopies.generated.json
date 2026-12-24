@@ -4,13 +4,13 @@
       "qualified": [
         {
           "variant": "sem-cenario-pinta",
-          "sha256": "a85ebaaa2f1d499c36d8ca7e809144559ef487cfd76a08ba282286072b8b5ba7"
+          "sha256": "56a78019d5a57c2601800de43225db26937ed232a5996acfbec8c763d66e9a41"
         }
       ],
       "scene": [
         {
           "variant": "completo",
-          "sha256": "ee0f18f52eb2b8373b22b8e4b4b04c8504dbb58d2db956a283b66bd711ab2f62"
+          "sha256": "4261d1a438fb733c79860f72f6ea6b88067962a9c40ea9b93481182fa5b12fe5"
         }
       ]
     },

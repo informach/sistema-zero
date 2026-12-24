@@ -141,14 +141,13 @@ export async function composeMapTwoDBootstrap(
     const runtime = await import('../game-2d/runtime')
     if (!enabled) return runtime.gameTwoDRuntime
     const prefix = `${buildProjectRunContextRuntime()}\n`
-    return (
-      prefix +
-      compactOfficialRuntimeSource(
-        withMapTwoD(runtime.gameTwoDRuntimeSource.slice(prefix.length), target, fragment, regional),
-        // O mesmo compactar do Jogo 2D sem cenário (`game-2d/runtime.ts`): sem os comentários de bloco.
-        { trimIndent: true, stripBlockComments: true },
-      )
+    const engine = compactOfficialRuntimeSource(
+      withMapTwoD(runtime.gameTwoDRuntimeSource.slice(prefix.length), target, fragment, regional),
+      { trimIndent: true, stripBlockComments: true },
     )
+    // Só o código oficial já sem literais multilinha. Preserve o prefixo versionado,
+    // os valores e as quebras de linha. Os dados do aluno entram depois desta etapa.
+    return prefix + engine.replace(/^var ([a-zA-Z_$][\w$]*) = /gm, 'var $1=')
   }
   const runtime = await import('../game-2d-advanced/runtime')
   return enabled
