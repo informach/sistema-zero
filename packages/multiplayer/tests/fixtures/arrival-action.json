@@ -57,7 +57,11 @@
               "fieldId": "taken",
               "value": { "kind": "literal", "value": true }
             },
-            { "kind": "objective", "objectiveId": "coins", "value": { "kind": "literal", "value": 1 } },
+            {
+              "kind": "objective",
+              "objectiveId": "coins",
+              "value": { "kind": "literal", "value": 1 }
+            },
             { "kind": "score", "teamId": "family", "value": { "kind": "literal", "value": 1 } }
           ],
           "onFalse": []
