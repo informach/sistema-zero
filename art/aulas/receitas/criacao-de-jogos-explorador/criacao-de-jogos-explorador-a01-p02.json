@@ -1227,7 +1227,7 @@
     },
     {
       "id": "mao-5",
-      "arte": "faisca-cv-mao",
+      "arte": "explorador-cv-mao",
       "x": 926.56,
       "y": 1095.12,
       "escala": 0.62,
@@ -1255,7 +1255,7 @@
     },
     {
       "id": "mao-6",
-      "arte": "faisca-cv-mao",
+      "arte": "explorador-cv-mao",
       "x": 926.56,
       "y": 1095.12,
       "escala": 0.62,
@@ -1290,7 +1290,7 @@
     },
     {
       "id": "mao-azul-6",
-      "arte": "faisca-cv-mao",
+      "arte": "explorador-cv-mao",
       "x": 926.56,
       "y": 1095.12,
       "escala": 0.62,
@@ -1325,7 +1325,7 @@
     },
     {
       "id": "mao-seta-6",
-      "arte": "faisca-cv-mao",
+      "arte": "explorador-cv-mao",
       "x": 926.56,
       "y": 1095.12,
       "escala": 0.62,
@@ -1367,7 +1367,7 @@
     },
     {
       "id": "mao-7",
-      "arte": "faisca-cv-mao",
+      "arte": "explorador-cv-mao",
       "x": 926.56,
       "y": 1095.12,
       "escala": 0.62,
@@ -1436,7 +1436,7 @@
     },
     {
       "id": "mao-verifica-7",
-      "arte": "faisca-cv-mao",
+      "arte": "explorador-cv-mao",
       "x": 926.56,
       "y": 1095.12,
       "escala": 0.62,

@@ -19,7 +19,7 @@ CURSO = 'o-robo-explorador-'
 ID = 'criacao-de-jogos-explorador-a01-p0'
 MESA = (700, 124, .8)          # a tela de 1366 × 965 ao lado da Helena
 DEDE, DEBINHA = 'dede-inventor', 'debinha-crianca'
-DO_FAISCA = re.compile(r'(ator|cenario)-|(contorno-redondo|toque|mao)$')
+DO_FAISCA = re.compile(r'(ator|cenario)-|(contorno-redondo|toque)$')
 ORDEM = ['fundo', 'poca', 'porta', 'seta', 'anda', 'grande-palco', 'grande-robo', 'grande', 'moldura', 'base', 'selo', 'palco', 'cena',
          'casa', 'ator-robo', 'ator', 'bloco', 'gaveta', 'menu', 'contorno', 'sai', 'escuro', 'envio', 'janela', 'toque', 'mao']
 FIXAS = ('fundo', 'moldura', 'base', 'palco', 'cena', 'ator-cachorro', 'ator-foguete', 'bloco')
