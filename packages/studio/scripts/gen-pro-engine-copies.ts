@@ -56,7 +56,15 @@ const multiplayerOutput = fileURLToPath(
 )
 async function multiplayerSource() {
   const { currentProMultiplayerInventory } = await import('../src/modes/pro/proEngineCopies')
-  return `${JSON.stringify(await currentProMultiplayerInventory(), null, 2)}\n`
+  const text = `${JSON.stringify(await currentProMultiplayerInventory(), null, 2)}\n`
+  // O mesmo formato que o Biome do repositório dá ao arquivo (ele junta listas curtas numa linha).
+  const formatted = Bun.spawnSync(
+    [process.execPath, 'x', 'biome', 'format', `--stdin-file-path=${multiplayerOutput}`],
+    { cwd: repo, stdin: Buffer.from(text), stdout: 'pipe', stderr: 'pipe' },
+  )
+  if (formatted.exitCode !== 0)
+    throw new Error(`Biome não formatou a tabela: ${formatted.stderr.toString()}`)
+  return formatted.stdout.toString()
 }
 const sha256 = (text: string) => createHash('sha256').update(text, 'utf8').digest('hex')
 
