@@ -20,7 +20,10 @@ import {
   configurePreviewInputDiagnostics,
   pressObservedPreviewKey,
 } from './helpers/previewInputDiagnostics'
-import { unexpected3DAssetDiagnostics } from './helpers/threeAssetDiagnostics'
+import {
+  isAdaptiveQualityNotice,
+  unexpected3DAssetDiagnostics,
+} from './helpers/threeAssetDiagnostics'
 
 const EXPERIENCE_LABEL = {
   game: 'Jogo',
@@ -249,19 +252,16 @@ async function applyInteraction(
   for (const key of keys[interaction]) await pressObservedPreviewKey(page, key)
 }
 
-/**
- * Avisos esperados, que não vêm de defeito do projeto:
- * - o do driver ANGLE quando o Playwright tira foto ou lê pixels;
- * - o do modo leve do Jogo 3D Avançado: o orçamento de desenho mede os quadros e, numa máquina
- *   lenta (o Windows do CI, sem placa de vídeo), reduz sombra e efeitos e avisa a criança. No
- *   diagnóstico de entrada de 21/11/2026 (rodada 44910663160), 1 das 4 falhas do Windows era ele.
- */
+// O driver ANGLE avisa quando o Playwright tira foto ou lê pixels.
 function isReadPixelsNotice(text: string): boolean {
   return text.includes('GL Driver Message') && text.includes('ReadPixels')
 }
-function isExpectedNotice(text: string): boolean {
-  if (isReadPixelsNotice(text)) return true
-  return text.startsWith('SZGameKit3D: modo leve ligado:')
+
+// Compare a mensagem inteira antes de incluir o endereço de origem.
+function isExpectedNotice(type: string, text: string): boolean {
+  return (
+    type === 'warning' && (isReadPixelsNotice(text) || isAdaptiveQualityNotice(`warning: ${text}`))
+  )
 }
 
 async function openAndExercise(page: Page, contract: ExampleQAContract): Promise<FrameLocator> {
@@ -274,7 +274,7 @@ async function openAndExercise(page: Page, contract: ExampleQAContract): Promise
   page.on('console', (message) => {
     if (message.type() === 'warning' || message.type() === 'error') {
       const text = message.text()
-      if (isExpectedNotice(text)) return
+      if (isExpectedNotice(message.type(), text)) return
       const location = message.location()
       const source = location.url ? ` (${location.url}:${location.lineNumber ?? 0})` : ''
       diagnostics.push(`${message.type()}: ${text}${source}`)
@@ -1092,7 +1092,7 @@ test('game-2d-advanced: Vila do Dragão — fluxo visual completo no Chromium', 
   page.on('console', (message) => {
     if (message.type() === 'warning' || message.type() === 'error') {
       const text = message.text()
-      if (isExpectedNotice(text)) return
+      if (isExpectedNotice(message.type(), text)) return
       diagnostics.push(`${message.type()}: ${text}`)
     }
   })
