@@ -6,7 +6,7 @@ Fala: [roteiro](../roteiros/decola-foguete.md). Voz da Helena: [helena-videos.el
 
 ## Clipe criacao-de-jogos-explorador-a05-p01 · Só se for sim
 
-Duração estimada: 43 s (pela fala) · Elenco: Helena, Zappy, Dedé criança, Debinha criança · Cenário: `entrada-do-clube`
+Duração estimada: 44 s (pela fala) · Elenco: Helena, Zappy, Dedé criança, Debinha criança · Cenário: `entrada-do-clube`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -19,8 +19,8 @@ Duração estimada: 43 s (pela fala) · Elenco: Helena, Zappy, Dedé criança, D
 | 7 | “O Dedé está. Ele entra!” | conjunto | A porta abre, e o Dedé passa. | Dedé criança `andar` | cenário | quando a resposta é sim |
 | 8 | “O ursinho chegou sem crachá. O que acontece?” | conjunto | O ursinho na frente da porta fechada, sem crachá. **Pausa de 3 s.** | Helena `escuta` | tudo | dar tempo de pensar |
 | 9 | “A porta fica fechada. Ele espera.” | conjunto | A porta não se mexe. O Dedé traz um banquinho para o ursinho esperar. | Dedé criança `apresentar` | cenário | quando a resposta é não |
-| 10 | “Toque em Rodar.” | detalhe | O jogo pronto em cheio. Rodar ganha um contorno. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 11 | “Depois, toque no foguete e descubra o que ele está esperando.” | detalhe | O contorno passa para o foguete, parado no escuro. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 10 | “Toque na bandeira verde.” | detalhe | O jogo pronto em cheio. A mão toca na bandeira verde. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 11 | “Depois, toque no foguete e descubra o que ele está esperando.” | detalhe | A mão toca no foguete, no escuro, e ele não sai do lugar. O pássaro pula sem parar. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
 
 **Voz do Zappy:** “No escuro, pode contar comigo!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 

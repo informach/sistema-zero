@@ -20,7 +20,7 @@ Trilha **Criação de Jogos · Explorador**, item 4 de 8. Serve a quem começa h
 
 | Parte | Vídeo | O que a criança faz |
 | --- | --- | --- |
-| 1. O número que sobe e desce | `criacao-de-jogos-explorador-a04-p01` | Toque em Rodar. Toque na estrela e no pássaro. Consegue encher o placar? |
+| 1. O número que sobe e desce | `criacao-de-jogos-explorador-a04-p01` | Toque na bandeira verde. Toque na estrela e no pássaro. Consegue encher o placar? |
 | 2. Mais uma estrela | `criacao-de-jogos-explorador-a04-p02` | Fazer o placar subir quando alguém toca na estrela. |
 | 3. O pássaro pega uma | `criacao-de-jogos-explorador-a04-p03` | Fazer o placar descer quando alguém toca no pássaro. |
 

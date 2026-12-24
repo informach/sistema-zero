@@ -1,0 +1,132 @@
+import { describe, expect, test } from 'bun:test'
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { CURSO_DOS_VIDEOS, clipesDoCurso } from './faixa-explorador-cena-viva-videos'
+import { falaLimpa } from './faixa-faisca-cena-viva-videos'
+
+const raiz = resolve(import.meta.dir, '../../..')
+const clipes = clipesDoCurso('o-robo-explorador')
+const medidas: Record<string, number[]> = JSON.parse(
+  readFileSync(resolve(raiz, 'scripts/cursos/estudio/explorador-medidas.json'), 'utf8'),
+)['o-robo-explorador']
+type Peca = {
+  id: string
+  arte: string
+  x: number
+  y: number
+  escala: number
+  de?: unknown
+  mover?: unknown[]
+}
+type Passo = { em: number; x: number; y: number }
+function pecas(parte: number): Peca[] {
+  const arquivo = `${CURSO_DOS_VIDEOS}-a01-p0${parte}.json`
+  return JSON.parse(
+    readFileSync(resolve(raiz, 'art/aulas/receitas', CURSO_DOS_VIDEOS, arquivo), 'utf8'),
+  ).pecas
+}
+
+// O bloco da gaveta e as casas do palco têm o lugar conferido na captura; aqui basta o alvo do toque.
+const BLOCO = [112, 155, 350, 90]
+const TOQUES: Record<number, (string | number[])[]> = {
+  2: [
+    'escolhida-quando',
+    BLOCO,
+    'escolhida-mover',
+    BLOCO,
+    'campo-seta-setas-1',
+    'item-setas-1-2-cima',
+    'botao-rodar',
+    'escolhida-quando',
+    BLOCO,
+    'escolhida-mover',
+    BLOCO,
+    'campo-seta-setas-1',
+    'item-setas-1-2-cima',
+    'botao-rodar',
+    'botao-verificar',
+  ],
+  3: [
+    'botao-rodar',
+    'escolhida-mover',
+    BLOCO,
+    'botao-rodar',
+    'escolhida-mover',
+    BLOCO,
+    'campo-casas-casas-2',
+    'botao-rodar',
+    'botao-verificar',
+  ],
+  4: [
+    'escolhida-mover',
+    BLOCO,
+    'campo-seta-setas-3',
+    'item-setas-3-3-baixo',
+    'escolhida-som',
+    BLOCO,
+    'botao-rodar',
+    'escolhida-mover',
+    BLOCO,
+    'campo-seta-setas-3',
+    'item-setas-3-3-baixo',
+    'escolhida-som',
+    BLOCO,
+    'botao-rodar',
+    'botao-verificar',
+  ],
+  5: [
+    'botao-comeco',
+    'palco',
+    'botao-rodar',
+    'campo-seta-setas-baixo-3',
+    'item-setas-baixo-3-2-cima',
+    'botao-rodar',
+    'escolhida-mover',
+    'botao-comeco',
+    'palco',
+    'botao-rodar',
+    'botao-enviar',
+    'botao-confirmar',
+  ],
+}
+
+describe('O robô explorador · da narração até o toque no player', () => {
+  test('cada pergunta de pensar tem pausa, e a resposta vem depois dela', () => {
+    const perguntas = clipes
+      .flatMap((c) => c.linhas)
+      .filter((l) => l.poses.some(([, , tempo]) => tempo === 3))
+    expect(perguntas.length).toBe(5)
+    for (const l of perguntas) expect(falaLimpa(l.ancora).trim()).toMatch(/\?$/)
+  })
+  test('o jogo pronto roda depois do toque na bandeira, e o dedo segue o robô', () => {
+    const lista = pecas(1)
+    const passos = (arte: RegExp) => lista.find((p) => arte.test(p.id))!.mover as Passo[]
+    const robo = passos(/^ator-robo-pronto/)
+    const toque = lista.find((p) => p.id.startsWith('toque'))!.de as number
+    expect(robo[0]!.em).toBeGreaterThan(toque)
+    // O caminho da aula, por cima do cachorro: uma casa para cima, quatro para a direita e uma para baixo.
+    expect(robo.length).toBe(6)
+    expect(robo[0]!.y).toBeLessThan(robo[5]!.y)
+    expect(robo[0]!.y).toBeLessThan(
+      pecas(1).find((p) => p.id.startsWith('ator-cachorro-pronto'))!.y,
+    )
+    expect(robo[4]!.x).toBeGreaterThan(robo[0]!.x)
+    expect(robo[5]!.x).toBe(robo[4]!.x)
+    const dedo = passos(/^mao/)
+    for (const passo of robo) expect(dedo.some((d) => Math.abs(d.em - passo.em) < 0.02)).toBe(true)
+  })
+  for (const [n, alvos] of Object.entries(TOQUES))
+    test(`parte ${n} · toques na ordem e dentro dos controles`, () => {
+      // A tela mora em (700, 124) com escala 0,8, e o círculo do toque tem 120 × 120.
+      const pontos = pecas(+n)
+        .filter((p) => p.id.startsWith('toque'))
+        .map((p) => [(p.x + 60 * p.escala - 700) / 0.8, (p.y + 60 * p.escala - 124) / 0.8] as const)
+      expect(pontos.length).toBe(alvos.length)
+      const fora = alvos.filter((alvo, i) => {
+        const [x, y, w, h] = typeof alvo === 'string' ? medidas[`o-robo-explorador-${alvo}`]! : alvo
+        const [a, b] = pontos[i]!
+        return !(a >= x! && a <= x! + w! && b >= y! && b <= y! + h!)
+      })
+      expect(fora).toEqual([])
+    })
+})

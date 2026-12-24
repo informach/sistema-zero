@@ -20,23 +20,19 @@ criacao-de-jogos-explorador-a08-p01
 
 [interested, animated voice] Falta combinar um final!
 
-[upbeat, encouraging voice] Toque em Rodar. Depois, toque várias vezes no robô e descubra quando o jogo termina.
+[upbeat, encouraging voice] Toque na bandeira verde. Depois, toque várias vezes no robô e descubra quando o jogo termina.
 
-**Na tela.** No "Oi! Eu sou a Helena.", a Helena no centro, da cintura para cima, acena. O crachá aparece inteiro. No "E o Zappy não ia perder este dia.", o Zappy entra voando, aceso, e para ao lado da Helena. No "Quero ver o seu personagem!", o Zappy fala, batendo as asas; a Helena olha para ele. No "Hoje você vai desenhar um personagem e fazer um jogo inteiro com ele.", uma folha em branco e o palco do jogo entram ao lado da Helena. No "Vamos começar?", a folha e o palco saem. **Pausa de 1 s.** No "O Dedé e a Debinha brincam de alcançar uma estrela de papel.", a Debinha segura uma estrela de papel num palito. O Dedé dá um passo e encosta nela. No "Toda vez que ele encosta, a estrela foge!", a Debinha dá dois passos para longe, com a estrela. O Dedé ri. No "O Dedé pode brincar para sempre. O que falta para a brincadeira terminar?", o Dedé e a Debinha param, cansados, e olham para a câmera. **Pausa de 3 s.** No "Falta combinar um final!", a Helena mostra um cartaz com três estrelas e uma bandeira de chegada. No "Toque em Rodar.", o jogo pronto em cheio. Rodar ganha um contorno. No "Depois, toque várias vezes no robô e descubra quando o jogo termina.", o contorno passa para o robô, ao lado da estrela.
+**Na tela.** No "Oi! Eu sou a Helena.", a Helena no centro, da cintura para cima, acena. O crachá aparece inteiro. No "E o Zappy não ia perder este dia.", o Zappy entra voando, aceso, e para ao lado da Helena. No "Quero ver o seu personagem!", o Zappy fala, batendo as asas; a Helena olha para ele. No "Hoje você vai desenhar um personagem e fazer um jogo inteiro com ele.", uma folha em branco e o palco do jogo entram ao lado da Helena. No "Vamos começar?", a folha e o palco saem. **Pausa de 1 s.** No "O Dedé e a Debinha brincam de alcançar uma estrela de papel.", a Debinha segura uma estrela de papel num palito. O Dedé dá um passo e encosta nela. No "Toda vez que ele encosta, a estrela foge!", a Debinha dá dois passos para longe, com a estrela. O Dedé ri. No "O Dedé pode brincar para sempre. O que falta para a brincadeira terminar?", o Dedé e a Debinha param, cansados, e olham para a câmera. **Pausa de 3 s.** No "Falta combinar um final!", a Helena mostra um cartaz com três estrelas e uma bandeira de chegada. No "Toque na bandeira verde.", o jogo pronto em cheio. A mão toca na bandeira verde. No "Depois, toque várias vezes no robô e descubra quando o jogo termina.", a mão toca no robô. A cada encontro, a estrela foge e o placar sobe.
 
-**Recado do Zappy na página.** Toque em Rodar e vá tocando no robô. Quando será que o jogo termina?
+**Recado do Zappy na página.** Toque na bandeira verde e vá tocando no robô. Quando será que o jogo termina?
 
-**Na aula.** Toque em Rodar e vá tocando no robô. O que a estrela faz quando ele chega?
+**Na aula.** Toque na bandeira verde e vá tocando no robô. O que a estrela faz quando ele chega?
 
 ## O seu personagem
 
 criacao-de-jogos-explorador-a08-p02
 
-[pleased, lively voice] Este é o Pinta, o lugar de desenhar.
-
-[confident, clear, unhurried voice] Aqui ficam as formas prontas. Aqui, o pincel e as cores.
-
-[interested, animated voice] Eu começo com uma bola bem grande. É o corpo! Dois olhos, uma boca, e já tem alguém aqui.
+[interested, animated voice] No Pinta, eu começo com uma bola bem grande. É o corpo! Dois olhos, uma boca, e já tem alguém aqui.
 
 [curious] Quem vai morar no seu jogo?
 
@@ -46,7 +42,7 @@ criacao-de-jogos-explorador-a08-p02
 
 [upbeat, encouraging voice] Agora é a sua vez! Escolha uma cor e desenhe o seu personagem. Quando gostar, toque em Enviar desenho.
 
-**Na tela.** No "Este é o Pinta, o lugar de desenhar.", o Pinta do Explorador, com a folha em branco e as ferramentas em volta. No "Aqui ficam as formas prontas.", o botão da bola e o do quadrado ganham um contorno. No "Aqui, o pincel e as cores.", o pincel ganha um contorno. Depois, a fileira de cores. No "Eu começo com uma bola bem grande. É o corpo!", a mão desenha uma bola que quase enche a folha. No "Dois olhos, uma boca, e já tem alguém aqui.", a mão desenha os olhos e a boca com o pincel. No "Quem vai morar no seu jogo?", o desenho da Helena sai. A folha volta a ficar em branco. **Pausa de 3 s.** No "Desenhe grande, no meio da folha, para aparecer bem no jogo.", uma linha tracejada mostra o tamanho bom, no meio da folha. No "Agora é a sua vez!", a folha em branco, com as ferramentas à vista. No "Escolha uma cor e desenhe o seu personagem.", as cores e o pincel ganham um contorno. No "Quando gostar, toque em Enviar desenho.", a mão toca em Enviar desenho, o botão da aula do Pinta.
+**Na tela.** No "No Pinta, eu começo com uma bola bem grande. É o corpo!", o Pinta do Explorador, com a folha em branco. A mão desenha uma bola que quase enche a folha. No "Dois olhos, uma boca, e já tem alguém aqui.", a mão desenha os olhos e a boca com o pincel. No "Quem vai morar no seu jogo?", o desenho da Helena sai. A folha volta a ficar em branco. **Pausa de 3 s.** No "Desenhe grande, no meio da folha, para aparecer bem no jogo.", uma linha tracejada mostra o tamanho bom, no meio da folha. No "Agora é a sua vez!", a folha em branco, com as ferramentas à vista. No "Escolha uma cor e desenhe o seu personagem.", as cores e o pincel ganham um contorno. No "Quando gostar, toque em Enviar desenho.", a mão toca em Enviar desenho, o botão da aula do Pinta.
 
 **Recado do Zappy na página.** Desenhe o seu personagem bem grande, no meio da folha. Pode ser gente, bicho ou invenção. Quando gostar, toque em Enviar desenho.
 

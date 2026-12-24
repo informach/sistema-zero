@@ -6,6 +6,7 @@ Escreve art/aulas/receitas/criacao-de-jogos-faisca/*.json. A tela é a do editor
 abre, o bloco sai dela e encaixa, e o jogo roda no palco. Todas as posições vêm de cena-viva-medidas.json.
 """
 import json
+import re
 
 from arte_barra_estudio import VERIFICAR, gerar_barras
 from arte_cena_viva import CASA, DEDO, MEDIDAS
@@ -93,6 +94,11 @@ class Tela(Cena):
         self.peca(id, 'mao', x, y, MAO, de=entra, mover=passos, bordaLivre=True, **(dict(ate=ate, seca=True) if ate else {}))
 
 
+# A mão antiga fica só nas sete aulas do Faísca gravadas com ela. Todo vídeo novo usa a nova (mao.test.ts confere).
+MAO_NOVA = 'explorador-cv-mao'
+COM_A_MAO_ANTIGA = re.compile(r'criacao-de-jogos-faisca-a0[1-7]-p\d\d$')
+
+
 class ClipeJogo(Clipe):
     pasta, prefixo, firme = 'criacao-de-jogos-faisca', 'faisca-cv-', True
 
@@ -104,6 +110,10 @@ class ClipeJogo(Clipe):
     def fechar(self, nome):
         posicao = lambda p: max((len(o), i) for i, o in enumerate(ORDEM) if p['id'].startswith(o))[1]
         self.r['pecas'].sort(key=posicao)
+        if not COM_A_MAO_ANTIGA.match(nome):
+            for p in self.r['pecas']:
+                if p['arte'] == 'faisca-cv-mao':
+                    p['arte'] = MAO_NOVA
         for i, c in enumerate(self.cenas):      # quem não está na cena fica escondido
             c.frente = False
         super().fechar(nome)

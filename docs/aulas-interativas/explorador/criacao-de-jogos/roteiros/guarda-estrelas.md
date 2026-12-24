@@ -20,13 +20,13 @@ criacao-de-jogos-explorador-a04-p01
 
 [pleased, lively voice] Uma! O placar do jogo faz a mesma conta.
 
-[upbeat, encouraging voice] Toque em Rodar. Depois, toque na estrela e no pássaro e olhe o placar.
+[upbeat, encouraging voice] Toque na bandeira verde. Depois, toque na estrela e no pássaro e olhe o placar.
 
-**Na tela.** No "Oi! Eu sou a Helena.", a Helena no centro, da cintura para cima, acena. O crachá aparece inteiro. No "E o Zappy trouxe uma ideia.", o Zappy entra voando, aceso, e para ao lado da Helena. No "Vamos juntar estrelas!", o Zappy fala, batendo as asas; a Helena olha para ele. No "Você vai montar um jogo com um placar que sobe e desce, e escolher quando ele acaba.", o palco da praia entra ao lado da Helena: o gato, a estrela, o pássaro e o placar. No "Vamos começar?", o palco sai. Uma cesta e três bolas ficam no pátio. **Pausa de 1 s.** No "O Dedé acertou uma bola na cesta: ganhou uma estrela de papel.", o Dedé acerta a cesta. Uma estrela de papel gruda no mural. No "Acertou outra: agora são duas.", a segunda bola entra, e a segunda estrela gruda. No "Errou uma: devolve uma estrela.", a bola passa ao lado da cesta. Uma estrela sai do mural, mas o lugar dela continua desenhado. No "Com quantas ele ficou?", o mural com uma estrela e dois lugares vazios. **Pausa de 3 s.** No "O placar do jogo faz a mesma conta.", o jogo pronto em cheio, com um contorno no placar vazio. No "Toque em Rodar.", rodar, o botão verde em cima do palco, ganha um contorno. No "Depois, toque na estrela e no pássaro e olhe o placar.", um contorno passa pela estrela, pelo pássaro e pelo placar.
+**Na tela.** No "Oi! Eu sou a Helena.", a Helena no centro, da cintura para cima, acena. O crachá aparece inteiro. No "E o Zappy trouxe uma ideia.", o Zappy entra voando, aceso, e para ao lado da Helena. No "Vamos juntar estrelas!", o Zappy fala, batendo as asas; a Helena olha para ele. No "Você vai montar um jogo com um placar que sobe e desce, e escolher quando ele acaba.", o palco da praia entra ao lado da Helena: o gato, a estrela, o pássaro e o placar. No "Vamos começar?", o palco sai. Uma cesta e três bolas ficam no pátio. **Pausa de 1 s.** No "O Dedé acertou uma bola na cesta: ganhou uma estrela de papel.", o Dedé acerta a cesta. Uma estrela de papel gruda no mural. No "Acertou outra: agora são duas.", a segunda bola entra, e a segunda estrela gruda. No "Errou uma: devolve uma estrela.", a bola passa ao lado da cesta. Uma estrela sai do mural, mas o lugar dela continua desenhado. No "Com quantas ele ficou?", o mural com uma estrela e dois lugares vazios. **Pausa de 3 s.** No "O placar do jogo faz a mesma conta.", o jogo pronto em cheio, com um contorno no placar vazio. No "Toque na bandeira verde.", a mão toca na bandeira verde, em cima do palco. No "Depois, toque na estrela e no pássaro e olhe o placar.", a mão toca na estrela, e o placar sobe. Toca no pássaro, e ele desce.
 
-**Recado do Zappy na página.** Toque em Rodar. Quem faz o placar subir? Quem faz descer?
+**Recado do Zappy na página.** Toque na bandeira verde. Quem faz o placar subir? Quem faz descer?
 
-**Na aula.** Toque em Rodar. Toque na estrela e no pássaro. Consegue encher o placar?
+**Na aula.** Toque na bandeira verde. Toque na estrela e no pássaro. Consegue encher o placar?
 
 ## Mais uma estrela
 
@@ -142,7 +142,7 @@ criacao-de-jogos-explorador-a04-p06
 
 **Na tela.** No "O jogo tem começo, regras e fim!", o jogo inteiro, com o placar cheio. No "E se o pássaro tirar duas de uma vez?", o número do Menos estrelas pulsa. O placar tem duas estrelas. **Pausa de 3 s.** No "O placar voltou ao zero. Ficou mais difícil!", a mão troca o número para 2 e toca em Rodar. Um toque no pássaro apaga duas estrelas. No "Se quiser um desafio extra, faça o gato devolver o placar do começo.", a gaveta verde abre, e o bloco Estrelas do começo ganha um contorno. Ninguém toca nele. No "Agora é a sua vez!", o número volta ao que estava. No "Mude um número do placar.", os números do Mais estrelas, do Menos estrelas e do Começar com ganham um contorno. No "Aperte Rodar e jogue de novo.", a mão toca em Rodar, o botão verde em cima do palco. O placar abre com o valor do começo. No "Quando gostar do resultado, toque em Enviar meu projeto.", a câmera aproxima a barra superior do Estúdio, com os botões vizinhos à vista. A mão toca Enviar meu projeto, ao lado de Reduzir. No "Depois, toque em Enviar.", na janela de confirmação, a mão toca Enviar. O recado, que é opcional, fica vazio e sem destaque. No "Estas regras quem inventou foi você!", a janela fecha. A Helena, o Dedé e a Debinha comemoram de frente para a câmera.
 
-**Recado do Zappy na página.** Mude um número do placar e jogue de novo. Para achar um bloco, arraste a mesa com o dedo. Ficou mais fácil ou mais difícil? Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar.
+**Recado do Zappy na página.** Mude um número do placar e jogue de novo. Ficou mais fácil ou mais difícil? Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar.
 
 **Na aula.** Mudar uma regra do placar e enviar.
 
