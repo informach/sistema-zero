@@ -176,6 +176,20 @@
       "when": 1798076317533,
       "tag": "0024_publication_artifact_lease_guard",
       "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1798089273869,
+      "tag": "0025_escola_rascunho_da_aula",
+      "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1798089281259,
+      "tag": "0026_escola_rascunho_imutavel",
+      "breakpoints": true
     }
   ]
 }

@@ -13,6 +13,8 @@ import { INTERNAL_TOKEN } from './rooms-app'
 export const GATEWAY_ORIGIN = 'https://kids.staging.sistemazero.test'
 export const JWT_SECRET = 'segredo-hs256-de-teste-da-borda-do-multiplayer'
 export const MEMBER_SHELL_SECRET = 'segredo-hmac-do-member-shell-de-teste-0001'
+/** O segredo com que a borda assina o que repassa aos serviços (o mesmo no serviço de destino). */
+export const GATEWAY_SECRET = 'gateway-test-secret-with-32-characters'
 const ISSUER = 'sz-mp-borda'
 const AUDIENCE = 'sz-mp-borda'
 
@@ -107,7 +109,21 @@ export async function startGateway(
     port?: number
     auth?: GatewayAuth
     /** O Members atrás da borda (as rotas `/members/*`), com o token interno que ela injeta. */
-    members?: { readonly url: string; readonly internalToken: string }
+    members?: {
+      readonly url: string
+      readonly internalToken: string
+      /** O Members como consumidor HMAC da borda (a liberação da aula pelo serviço das escolas). */
+      readonly hmacSecret?: string
+    }
+    /**
+     * O serviço das escolas atrás da borda (as rotas `/institutions/*`): o token interno que ela
+     * injeta e o segredo do consumidor HMAC `institutions` (a vaga da escola no Members).
+     */
+    institutions?: {
+      readonly url: string
+      readonly internalToken: string
+      readonly hmacSecret: string
+    }
     /**
      * O registro de acesso da borda (`gateway.access`, com o status e a ida ao serviço de cada
      * pedido) na saída do ensaio. Sem isto, a borda só registra erro e a saída é descartada.
@@ -138,7 +154,7 @@ export async function startGateway(
     env: {
       NODE_ENV: 'test',
       GATEWAY_CONSUMER_ID: 'gateway',
-      GATEWAY_HMAC_SECRET: 'gateway-test-secret-with-32-characters',
+      GATEWAY_HMAC_SECRET: GATEWAY_SECRET,
       FUNNEL_HMAC_SECRET: 'funnel-test-secret-with-32-characters',
       FUNNEL_INTERNAL_TOKEN: 'funnel-test-token-with-32-characters',
       MEMBER_SHELL_HMAC_SECRET: MEMBER_SHELL_SECRET,
@@ -150,6 +166,16 @@ export async function startGateway(
         ? {
             MEMBERS_URL: options.members.url,
             MEMBERS_INTERNAL_TOKEN: options.members.internalToken,
+            ...(options.members.hmacSecret
+              ? { MEMBERS_HMAC_SECRET: options.members.hmacSecret }
+              : {}),
+          }
+        : {}),
+      ...(options.institutions
+        ? {
+            INSTITUTIONS_URL: options.institutions.url,
+            INSTITUTIONS_INTERNAL_TOKEN: options.institutions.internalToken,
+            INSTITUTIONS_HMAC_SECRET: options.institutions.hmacSecret,
           }
         : {}),
       MULTIPLAYER_URL: serviceEndpoint,

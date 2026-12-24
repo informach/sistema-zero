@@ -21,3 +21,15 @@ export class SchoolPlayUnavailable extends Error {
     this.name = 'SchoolPlayUnavailable'
   }
 }
+
+/**
+ * A resposta do serviço das escolas a UMA sessão do crachá, obtida no servidor ao abrir a sala da
+ * turma: a leitura da cópia do rascunho e a regra de abrir usam a mesma (uma consulta só). Vale só
+ * para o mesmo aluno, escola e sessão; a regra pergunta de novo se não bater.
+ */
+export interface SchoolStandingProof {
+  readonly institutionId: string
+  readonly profileId: string
+  readonly sessionId: string
+  readonly standing: SchoolRoomStanding
+}

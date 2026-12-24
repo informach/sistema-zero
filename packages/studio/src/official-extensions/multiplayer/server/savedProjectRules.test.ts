@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { COMMITTED_KERNEL_HASH } from '@sistemazero/multiplayer-sim/committed-kernel'
-import { familyProject } from '../../../../tests/multiplayer/fixtures'
+import { familyProject, familyProjectFormat2 } from '../../../../tests/multiplayer/fixtures'
 import { generateHTML } from '../../../generators/html'
 import {
   pythonDocument,
@@ -40,6 +40,47 @@ describe('regras do projeto salvo, compiladas no servidor (sala online, Etapa 6.
     expect(result.rules.entities.length).toBeGreaterThan(0)
     expect(result.declarationRules).toBeTruthy()
     expect(result.project.id).toBe(raw.id)
+  })
+
+  for (const engine of ['game-2d', 'game-2d-advanced', 'game-3d', 'game-3d-advanced'] as const)
+    test(`o ${engine} do formato 2 (o que o Estúdio grava no JavaScript) abre a sala com o jogo guardado intacto`, async () => {
+      const raw = familyProjectFormat2('cooperative', engine)
+      const saved = JSON.stringify(raw)
+      const result = await compileSavedMultiplayerProject(raw, COMMITTED_KERNEL_HASH, signal())
+      if (!result.ok) throw new Error(`recusado: ${result.reason} ${result.detail ?? ''}`)
+      // As mesmas regras do mesmo código no formato 3, no servidor e no laboratório do editor.
+      const current = await compileSavedMultiplayerProject(
+        familyProject('cooperative', engine),
+        COMMITTED_KERNEL_HASH,
+        signal(),
+      )
+      if (!current.ok) throw new Error(`recusado: ${current.reason} ${current.detail ?? ''}`)
+      expect(result.manifest.rulesHash).toBe(current.manifest.rulesHash)
+      const lab = await compileForLab(
+        await prepareEditableStudioProject(raw),
+        COMMITTED_KERNEL_HASH,
+        signal(),
+      )
+      expect(lab.rulesHash).toBe(result.manifest.rulesHash)
+      // Nada convertido nem gravado: a entrada não muda e a sala leva o jogo como foi guardado.
+      expect(JSON.stringify(raw)).toBe(saved)
+      expect(result.project).toEqual(JSON.parse(saved))
+    })
+
+  test('o formato 2 com ambiente, Python ou formato futuro não vira regra e fica como veio', async () => {
+    const base = familyProjectFormat2('cooperative', 'game-2d')
+    const runtime = { profileId: 'javascript-web', releaseId: 'x', manifestSha256: 'a'.repeat(64) }
+    for (const raw of [
+      { ...base, programmingLanguage: 'python' },
+      { ...base, runtime },
+      { ...base, formatVersion: 4 },
+    ]) {
+      const before = JSON.stringify(raw)
+      expect(
+        await compileSavedMultiplayerProject(raw, COMMITTED_KERNEL_HASH, signal()),
+      ).toMatchObject({ ok: false, reason: 'document' })
+      expect(JSON.stringify(raw)).toBe(before)
+    }
   })
 
   for (const engine of ['game-2d-advanced', 'game-3d', 'game-3d-advanced'] as const)

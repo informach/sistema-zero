@@ -5,7 +5,11 @@ import type { RoomOrigin } from '@sistemazero/core/multiplayer/room-origin'
 import type { CheckpointBlobStore } from '../../domain/ports/checkpoint-blob-store.port'
 import { roomOriginKey } from '../persistence/drizzle/room-origin'
 import { type JournalCipher, SealedBlobRefused } from '../storage/journal-cipher'
-import type { SavedProjectArtifact, SavedProjectArtifacts } from './saved-project-artifacts'
+import {
+  type SavedProjectArtifact,
+  type SavedProjectArtifacts,
+  sealedCopyProjectId,
+} from './saved-project-artifacts'
 
 /** O projeto salvo inteiro cabe (o Estúdio admite até ~32 MiB de materiais); com folga. */
 const MAX_INFLATED_BYTES = 160 * 1024 * 1024
@@ -104,17 +108,19 @@ export class DurableRoomArtifacts {
       hash !== input.rulesHash
     )
       throw new RoomArtifactUnavailable('mismatch')
-    // O projeto salvo e a publicação (MP-27) voltam do mesmo jeito: o projeto conferido torna à
-    // memória deste processo, sem reler a fonte (a retomada nunca pergunta ao studio-runtime).
-    // No projeto salvo, o projeto ainda tem de ser o da origem. A publicação sem projeto na cópia
-    // (fonte de regras externa, só nos testes) volta só com as regras, como antes da MP-27.
-    if (input.origin.kind === 'saved-project' || content.saved) {
+    // As cópias seladas (o projeto salvo e o rascunho da aula da escola) e a publicação (MP-27)
+    // voltam do mesmo jeito: o projeto conferido torna à memória deste processo, sem reler a fonte
+    // (a retomada nunca pergunta ao studio-runtime nem ao armazenamento da escola). Na cópia selada,
+    // o projeto ainda tem de ser o da origem (no rascunho da aula, o bloco). A publicação sem
+    // projeto na cópia (fonte de regras externa, só nos testes) volta só com as regras.
+    const projectId = sealedCopyProjectId(input.origin)
+    if (projectId !== null || content.saved) {
       const saved = content.saved
       if (
         !saved ||
         saved.rulesHash !== input.rulesHash ||
         typeof saved.project?.id !== 'string' ||
-        (input.origin.kind === 'saved-project' && saved.project.id !== input.origin.projectId)
+        (projectId !== null && saved.project.id !== projectId)
       )
         throw new RoomArtifactUnavailable('mismatch')
       const hold = this.deps.saved.reserve(

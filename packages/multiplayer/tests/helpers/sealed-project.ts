@@ -1,6 +1,8 @@
 import { createHash, randomUUID } from 'node:crypto'
 import { gzipSync } from 'node:zlib'
+import { creationPartStorageKey, creationStorageKey } from '@sistemazero/core/creations'
 import { canonicalCreationObjectKey } from '@sistemazero/core/creations/canonical-object-retirement'
+import { canonicalLearnerLessonCreationObjectKey } from '@sistemazero/core/creations/lesson-creation-intent'
 import {
   STUDIO_SEALED_PARTS_VERSION,
   STUDIO_SEALED_STORAGE_PROTOCOL,
@@ -10,7 +12,10 @@ import {
   studioSealedBlobKey,
 } from '@sistemazero/core/creations/studio-sealed-storage'
 import type { LearningStorageIdentity } from '@sistemazero/core/learning-identity'
-import type { SavedProjectRoomRequest } from '@sistemazero/multiplayer-client/room-protocol'
+import type {
+  SavedProjectRoomRequest,
+  SchoolLessonDraftRoomRequest,
+} from '@sistemazero/multiplayer-client/room-protocol'
 
 const sha256 = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex')
 const encoder = new TextEncoder()
@@ -148,5 +153,101 @@ export function startSealedStorage(objects: Map<string, Uint8Array>) {
     async stop() {
       await server.stop(true)
     },
+  }
+}
+
+/**
+ * Multiplayer na escola: o rascunho do bloco do Estúdio da aula como o C1 guarda no tablet (o
+ * manifesto selado na chave da revisão e cada parte na chave do hash e da revisão em que subiu, no
+ * armazenamento canônico do perfil).
+ */
+export interface SealedLessonDraft {
+  profileId: string
+  blockId: string
+  revision: number
+  generation: string
+  manifestKey: string
+  manifestJsonSha256: string
+  parts: { hash: string; bytes: number; rev: number; storageKey: string }[]
+  objects: Map<string, Uint8Array>
+}
+
+export const LESSON_DRAFT_GENERATION = '2026-12-05T12:00:00.123456Z'
+
+export function sealLessonDraft(
+  project: { formatVersion: number; assets?: unknown[] } & Record<string, unknown>,
+  options: { profileId: string; revision?: number; generation?: string },
+): SealedLessonDraft {
+  const profileId = options.profileId.toLowerCase()
+  const blockId = String(project.id).toLowerCase()
+  const revision = options.revision ?? 3
+  const generation = options.generation ?? LESSON_DRAFT_GENERATION
+  const objects = new Map<string, Uint8Array>()
+  const parts: SealedLessonDraft['parts'] = []
+  const hashes: string[] = []
+  for (const asset of project.assets ?? []) {
+    const json = encoder.encode(JSON.stringify(asset))
+    const hash = sha256(json)
+    const gz = gzipSync(json)
+    const storageKey = canonicalLearnerLessonCreationObjectKey(
+      profileId,
+      generation,
+      creationPartStorageKey(profileId, 'lesson-studio', blockId, hash, 2, 'kids'),
+    )
+    objects.set(storageKey, gz)
+    hashes.push(hash)
+    parts.push({ hash, bytes: gz.byteLength, rev: 2, storageKey })
+  }
+  const requirements = {
+    envelopeVersion: STUDIO_SEALED_PARTS_VERSION,
+    projectFormat: project.formatVersion,
+    materials: 'legacy',
+    ...(project.programmingLanguage === 'python' ? { programmingLanguage: 'python' } : {}),
+  } as const
+  const manifest = StudioSealedManifestSchema.parse({
+    format: 'sz-studio-parts',
+    version: STUDIO_SEALED_PARTS_VERSION,
+    requirements,
+    program: { ...project, id: blockId, assets: [] },
+    assets: hashes,
+  })
+  const json = encoder.encode(JSON.stringify(manifest))
+  const manifestKey = canonicalLearnerLessonCreationObjectKey(
+    profileId,
+    generation,
+    creationStorageKey(profileId, 'lesson-studio', blockId, revision, 'kids'),
+  )
+  objects.set(manifestKey, gzipSync(json))
+  return {
+    profileId,
+    blockId,
+    revision,
+    generation,
+    manifestKey,
+    manifestJsonSha256: sha256(json),
+    parts,
+    objects,
+  }
+}
+
+/** O pedido que o BFF do tablet monta: só os endereços assinados e o que cada parte deve ter. */
+export function schoolLessonDraftRequest(
+  base: string,
+  draft: SealedLessonDraft,
+  options: { lessonId: string },
+): SchoolLessonDraftRoomRequest {
+  return {
+    kind: 'school-lesson-draft',
+    lessonId: options.lessonId,
+    blockId: draft.blockId,
+    revision: draft.revision,
+    generationCreatedAt: draft.generation,
+    source: { url: urlOf(base, draft.manifestKey) },
+    parts: draft.parts.map((part) => ({
+      hash: part.hash,
+      bytes: part.bytes,
+      rev: part.rev,
+      url: urlOf(base, part.storageKey),
+    })),
   }
 }

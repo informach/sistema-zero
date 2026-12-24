@@ -51,6 +51,7 @@ export const ptBR: Record<string, string> = {
   'pro.dock.tests': 'Meus testes',
   'pro.dock.multiplayer': 'Quatro jogadores',
   'pro.dock.playTogether': 'Jogar junto',
+  'pro.dock.playWithClass': 'Jogar com a turma',
   'pro.dock.terminal': 'Terminal',
   'pro.dock.advanced': 'avançado',
   'pro.dock.repl': 'Experimentar comandos',

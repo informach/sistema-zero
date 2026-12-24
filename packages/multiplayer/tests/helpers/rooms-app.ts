@@ -197,6 +197,11 @@ export async function startRooms(
     members?: { readonly url: string; readonly token: string }
     /** MP-47: o apelido e a guarda (o Members de mentira dos testes do responsável). */
     people?: PlayPeople
+    /**
+     * Multiplayer na escola: o serviço das escolas (a turma de agora do aluno do crachá) e o token
+     * do par (`MP_INSTITUTIONS_URL` e `MP_SCHOOL_TOKEN`, que também abre a API interna da escola).
+     */
+    school?: { readonly institutionsUrl: string; readonly token: string }
   } = {},
 ): Promise<RoomsHarness> {
   const shared = options.rig
@@ -226,6 +231,12 @@ export async function startRooms(
         ? { MP_SAVED_PROJECT_STORAGE_BASE_URL: options.savedProjectStorageBaseUrl }
         : {}),
       ...(options.pythonExecutable ? { MP_PYTHON_EXECUTABLE: options.pythonExecutable } : {}),
+      ...(options.school
+        ? {
+            MP_INSTITUTIONS_URL: options.school.institutionsUrl,
+            MP_SCHOOL_TOKEN: options.school.token,
+          }
+        : {}),
       ...(options.worldMap
         ? {
             MP_WORLD_MAP_RUNTIME_URL: options.worldMap.runtimeUrl,

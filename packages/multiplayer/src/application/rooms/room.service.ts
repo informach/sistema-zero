@@ -145,9 +145,11 @@ function rightsLapsed(accessEnd: Date | null, now: Date): boolean {
  * projeto salvo) nem as capacidades do pin (na publicação: a repetição traz endereços novos).
  */
 function originRequestKey(origin: z.infer<typeof RoomOriginRequestSchema>): unknown[] {
-  return origin.kind === 'saved-project'
-    ? [origin.kind, origin.projectId, origin.revision, origin.audience]
-    : [origin.kind, origin.publicationId, origin.revision]
+  if (origin.kind === 'saved-project')
+    return [origin.kind, origin.projectId, origin.revision, origin.audience]
+  if (origin.kind === 'school-lesson-draft')
+    return [origin.kind, origin.lessonId, origin.blockId, origin.revision]
+  return [origin.kind, origin.publicationId, origin.revision]
 }
 
 /**
@@ -235,13 +237,34 @@ export class RoomService {
         origin.revision !== input.origin.revision)
     )
       return refuse('PROTOCOL_MISMATCH')
+    // Rascunho da aula da escola: a aula, o bloco e a revisão são os do pedido (o BFF os leu do
+    // Members); o perfil e a escola, os da sessão do crachá (a fonte já os conferiu).
+    if (
+      input.origin.kind === 'school-lesson-draft' &&
+      (origin.kind !== 'school-lesson-draft' ||
+        origin.lessonId !== input.origin.lessonId.toLowerCase() ||
+        origin.blockId !== input.origin.blockId.toLowerCase() ||
+        origin.revision !== input.origin.revision ||
+        origin.profileId !== actor.subjectId.toLowerCase() ||
+        origin.institutionId !== actor.school?.institutionId)
+    )
+      return refuse('PROTOCOL_MISMATCH')
     const decision = await this.deps.policy.authorizeRoom({
       actor,
       origin,
       language: manifest.engine.language,
       now,
+      ...(resolved.schoolStanding ? { schoolStanding: resolved.schoolStanding } : {}),
     })
     if (!decision.allowed) return refuse(decision.reason)
+    // Só o rascunho da aula abre a sala da turma, e ele só abre a sala da turma da mesma escola.
+    if (
+      (origin.kind === 'school-lesson-draft') !== Boolean(decision.school) ||
+      (origin.kind === 'school-lesson-draft' &&
+        (decision.school?.institutionId !== origin.institutionId ||
+          decision.school?.classId !== origin.classId))
+    )
+      return refuse('HOSTING_UNAVAILABLE')
     const author = roomOriginAuthor(origin)
 
     const keyHash = sha256(input.idempotencyKey)
@@ -513,7 +536,7 @@ export class RoomService {
 
   /**
    * As origens das salas abertas deste processo (as regras e o projeto que ficam na memória): o
-   * projeto salvo e a publicação (MP-27).
+   * projeto salvo, o rascunho da aula da escola e a publicação (MP-27).
    */
   async openArtifactOrigins(): Promise<RoomOrigin[]> {
     const open = await this.deps.db

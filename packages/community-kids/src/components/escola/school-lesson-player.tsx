@@ -12,7 +12,9 @@ import {
   useLessonLearning,
 } from '@sistemazero/member-shell/components/lesson-sections'
 import { upToDateWorkspaceIds } from '@sistemazero/member-shell/lib/lesson-draft-cloud'
+import { createMultiplayerOnlineAdapter } from '@sistemazero/member-shell/lib/multiplayer-online'
 import { schoolLessonDraftCloudFor } from '@sistemazero/member-shell/lib/school-lesson-draft-transport'
+import { sessionFetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { useLessonRefresh } from '@sistemazero/member-shell/lib/use-lesson-refresh'
 import { Spinner } from '@sistemazero/ui/spinner'
 import { CheckCircle2 } from 'lucide-react'
@@ -79,6 +81,11 @@ export function SchoolLessonPlayer(props: {
   activityId: string
   /** A sessão do crachá desta página: isola o rascunho local e a nuvem de cada aluno no tablet. */
   sessionId: string
+  /**
+   * Multiplayer na escola: a turma do aluno com o combinado ligado (a aba "Jogar com a turma" no
+   * Estúdio da aula). `null`: sem sala online.
+   */
+  classroom?: { className: string } | null
 }) {
   return (
     <LessonResume lesson={props.lesson} viewerId={props.sessionId}>
@@ -92,11 +99,13 @@ function ResumedSchoolLessonPlayer({
   lesson,
   activityId,
   sessionId,
+  classroom = null,
 }: {
   course: CourseDetailView
   lesson: LessonDetailView
   activityId: string
   sessionId: string
+  classroom?: { className: string } | null
 }) {
   const router = useRouter()
   const refreshLesson = useLessonRefresh(() => router.refresh())
@@ -196,6 +205,20 @@ function ResumedSchoolLessonPlayer({
     [call],
   )
 
+  // Multiplayer na escola: a sala da turma com o rascunho confirmado do bloco do Estúdio da aula.
+  // Com o perfil da família no tablet, nada da aula fica guardado, e a sala não abre.
+  const className = classroom?.className ?? null
+  const schoolMultiplayer = useMemo(
+    () =>
+      className !== null && lesson.tabletLessonDrafts !== 'family_profile'
+        ? createMultiplayerOnlineAdapter(sessionFetch, {
+            base: '/api/escola/salas',
+            school: { lessonId: lesson.id, className, viewerId: sessionId },
+          })
+        : undefined,
+    [className, lesson.id, lesson.tabletLessonDrafts, sessionId],
+  )
+
   const playerContext = useMemo<LessonPlayerContextValue>(
     () => ({
       lessonId: lesson.id,
@@ -228,7 +251,11 @@ function ResumedSchoolLessonPlayer({
         : // C4: o jogo da aula vai ao mural da escola; a professora aprova antes. D3: a galeria
           // escolhe entre os trabalhos desta aula pelo BFF do crachá (o caminho de sempre da aula,
           // que o documento do tablet desvia).
-          { schoolWall, lessonGallery: SCHOOL_LESSON_GALLERY }),
+          {
+            schoolWall,
+            lessonGallery: SCHOOL_LESSON_GALLERY,
+            ...(schoolMultiplayer ? { schoolMultiplayer } : {}),
+          }),
       videoGateMascot: <KidsMascotAnimated expression="happy" className="size-20 sm:size-24" />,
       renderInstruction: (text, pose = 'speaking', speech) => (
         <DialogueBlockView
@@ -251,6 +278,7 @@ function ResumedSchoolLessonPlayer({
       lesson.tabletLessonDrafts,
       lesson.creatorBand,
       schoolWall,
+      schoolMultiplayer,
     ],
   )
 

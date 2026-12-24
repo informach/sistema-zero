@@ -76,6 +76,8 @@ export default defineConfig({
         MP_ONLINE_STACK_ORIGIN: bench,
         MP_ONLINE_STACK_KIDS: '1',
         MP_ONLINE_STACK_KIDS_PYTHON: '1',
+        // Multiplayer na escola: os alunos do crachá e a sala da turma do Turtle.
+        MP_ONLINE_STACK_SCHOOL: '1',
         MP_ONLINE_STACK_KIDS_PORT: kidsPort,
         MP_ONLINE_STACK_PYTHON_PORT: pythonPort,
         MULTIPLAYER_REQUIRE_QUALIFIED_KERNEL: '1',

@@ -32,3 +32,18 @@ export const StudioMultiplayerChildProvider = StudioMultiplayerChildContext.Prov
 export function useStudioMultiplayerChild(): boolean {
   return useContext(StudioMultiplayerChildContext)
 }
+
+/**
+ * MULTIPLAYER NA ESCOLA (proposta aprovada em 23/12/2026): no Estúdio da aula do tablet, as salas da
+ * criança na variante da escola (aba "Jogar com a turma", sem convite: a sala aparece para os
+ * colegas da turma). O host liga com o combinado da turma ligado; quem decide se a sala abre é o
+ * servidor (a turma de agora, o rascunho do próprio aluno). Default `false`; latchado.
+ */
+const StudioMultiplayerSchoolContext = createContext<boolean>(false)
+
+export const StudioMultiplayerSchoolProvider = StudioMultiplayerSchoolContext.Provider
+
+/** `true` quando as salas são as da turma (a aba "Jogar com a turma" do tablet da escola). */
+export function useStudioMultiplayerSchool(): boolean {
+  return useContext(StudioMultiplayerSchoolContext)
+}

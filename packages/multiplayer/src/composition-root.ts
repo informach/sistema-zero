@@ -46,6 +46,7 @@ import { PublicationOriginSource } from './infrastructure/origin/publication.res
 import { RoomOriginRouter } from './infrastructure/origin/room-origin.router'
 import { SavedProjectResolver } from './infrastructure/origin/saved-project.resolver'
 import { SavedProjectArtifacts } from './infrastructure/origin/saved-project-artifacts'
+import { SchoolLessonDraftResolver } from './infrastructure/origin/school-lesson-draft.resolver'
 import { StudioRuntimeRoomLeases } from './infrastructure/origin/studio-runtime-room-leases'
 import { roomOriginKey } from './infrastructure/persistence/drizzle/room-origin'
 import {
@@ -262,16 +263,6 @@ export function createApplication(
       pythonParser,
       ...(captureWorld3dCollisionMap ? { captureWorld3dCollisionMap } : {}),
     })
-  const savedProject = env.MP_SAVED_PROJECT_STORAGE_BASE_URL
-    ? new SavedProjectResolver({
-        storageBase: new URL(env.MP_SAVED_PROJECT_STORAGE_BASE_URL),
-        allowLoopbackHttp: env.NODE_ENV !== 'production',
-        kernelHash: COMMITTED_KERNEL_HASH,
-        compile: compileProject,
-        artifacts: savedArtifacts,
-        onUnavailable: (name) => log('origin.saved_project_unavailable', { name }),
-      })
-    : undefined
   // A origem "publicação" (MP-27): o autor pelo Members (o mesmo endereço e token da regra de
   // hospedagem) e a fonte da revisão presa no studio-runtime do ambiente. A base do runtime é a
   // MESMA de `MP_WORLD_MAP_RUNTIME_URL` (um studio-runtime por ambiente; vale a origem). Sem os
@@ -301,6 +292,30 @@ export function createApplication(
           onUnavailable: (name) => log('policy.institutions_unavailable', { name }),
         })
       : undefined)
+  const sealedSource = env.MP_SAVED_PROJECT_STORAGE_BASE_URL
+    ? {
+        storageBase: new URL(env.MP_SAVED_PROJECT_STORAGE_BASE_URL),
+        allowLoopbackHttp: env.NODE_ENV !== 'production',
+        kernelHash: COMMITTED_KERNEL_HASH,
+        compile: compileProject,
+        artifacts: savedArtifacts,
+      }
+    : undefined
+  const savedProject = sealedSource
+    ? new SavedProjectResolver({
+        ...sealedSource,
+        onUnavailable: (name) => log('origin.saved_project_unavailable', { name }),
+      })
+    : undefined
+  // Multiplayer na escola: o rascunho do bloco do Estúdio da aula, no mesmo armazenamento (o dos
+  // rascunhos é o mesmo bucket das criações) e com a mesma compilação.
+  const schoolLessonDraft = sealedSource
+    ? new SchoolLessonDraftResolver({
+        ...sealedSource,
+        ...(schoolPlay ? { school: schoolPlay } : {}),
+        onUnavailable: (name) => log('origin.school_lesson_draft_unavailable', { name }),
+      })
+    : undefined
   const schoolPolicy = new SchoolHostingPolicy({
     base: overrides.policy ?? hostingPolicyOf(env, log),
     ...(schoolPlay ? { school: schoolPlay } : {}),
@@ -309,7 +324,8 @@ export function createApplication(
   const rooms = new RoomService({
     db,
     policy,
-    origins: overrides.origins ?? new RoomOriginRouter({ savedProject, publication }),
+    origins:
+      overrides.origins ?? new RoomOriginRouter({ savedProject, schoolLessonDraft, publication }),
     clock: overrides.clock ?? (() => new Date()),
     processId,
   })

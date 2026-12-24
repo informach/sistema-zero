@@ -27,14 +27,7 @@ import { SchoolHostingPolicy } from '../../src/infrastructure/policy/school-host
 import { actorFromGateway } from '../../src/interfaces/http/identity'
 import { dbTest } from '../helpers/db-test'
 import { createMultiplayerRig, type MultiplayerRig } from '../helpers/rig'
-import {
-  key,
-  publicationBinding,
-  publicationRequest,
-  RegisteredPublications,
-  refusalCode,
-  roomService,
-} from '../helpers/room-service'
+import { key, RegisteredSchoolDrafts, refusalCode, roomService } from '../helpers/room-service'
 import { sqlRejection } from '../helpers/sql-error'
 
 // Multiplayer na escola (23/12/2026): a sala da turma no banco real (opt-in,
@@ -99,39 +92,15 @@ async function setup() {
     base: new ConstructionTeamPolicy(),
     school: school.play,
   })
-  // A abertura pelo crachá espera a origem da escola (aprovação pendente): aqui a sala da turma
-  // nasce com a decisão que a regra daria (a turma de agora e o apelido do crachá).
-  const policy: HostingPolicy = {
-    authorizeRoom: async ({ actor }) => {
-      const standing = await school.play.standing({
-        institutionId: actor.school?.institutionId ?? SCHOOL,
-        profileId: actor.subjectId,
-        sessionId: actor.school?.sessionId ?? randomUUID(),
-      })
-      if (!standing.allowed || !actor.school)
-        return { allowed: false, reason: 'HOSTING_UNAVAILABLE' }
-      return {
-        allowed: true,
-        policyVersion: 2,
-        rightsEpoch: 0,
-        accessEnd: null,
-        recheckAt: null,
-        school: {
-          institutionId: actor.school.institutionId,
-          classId: standing.classId,
-          label: standing.label,
-        },
-      }
-    },
-    authorizeContinuation: (input) => schoolPolicy.authorizeContinuation(input),
-    authorizeSeat: (input) => schoolPolicy.authorizeSeat(input),
-    authorizeParticipation: (input) => schoolPolicy.authorizeParticipation(input),
-    authorizeParticipationContinuation: (input) =>
-      schoolPolicy.authorizeParticipationContinuation(input),
-  }
-  const publications = new RegisteredPublications()
+  // A sala da turma nasce do rascunho do bloco do Estúdio da aula (origem `school-lesson-draft`),
+  // pela regra da escola de verdade: a turma de agora e o apelido do crachá.
+  const policy: HostingPolicy = schoolPolicy
+  const drafts = new RegisteredSchoolDrafts((profileId) => {
+    const standing = school.standings.get(profileId)
+    return standing?.allowed ? standing.classId : null
+  })
   const processId = randomUUID()
-  const roomsService = roomService(rig, { publications, policy, processId })
+  const roomsService = roomService(rig, { publications: drafts, policy, processId })
   const invitations = new InvitationService({
     db: rig.db.orm,
     policy,
@@ -156,11 +125,8 @@ async function setup() {
   })
   const store = new RoomRuntimeStore({ db: rig.db.orm, clock: rig.clock.now, processId })
   async function openRoom(host: MultiplayerActor) {
-    const binding = publications.register(
-      publicationBinding({ accountId: host.subjectId, profileId: host.subjectId }),
-    )
     const room = await roomsService.create(host, {
-      origin: publicationRequest(binding),
+      origin: drafts.request(),
       idempotencyKey: key(),
     })
     await store.open(room.roomId)
@@ -209,6 +175,33 @@ const action = (
   actor: STAFF,
   reason,
   text,
+})
+
+dbTest('só o rascunho da aula abre a sala da turma, e ele só abre a sala da turma', async () => {
+  const { rig, room } = await setup()
+  const [row] = await rig.db.orm.select().from(rooms).where(eq(rooms.id, room.roomId))
+  if (!row) throw new Error('sala ausente')
+  expect([row.originKind, row.authorAccountId, row.audience]).toEqual([
+    'school-lesson-draft',
+    row.authorProfileId,
+    'kids',
+  ])
+  // A forma da origem no banco: o projeto de casa com a turma, e o rascunho sem a turma, recusam.
+  const { id: _id, ...base } = row
+  for (const values of [
+    {
+      ...base,
+      originKind: 'saved-project' as const,
+      projectId: 'jogo-de-casa',
+      schoolLessonId: null,
+      schoolBlockId: null,
+    },
+    { ...base, schoolInstitutionId: null, schoolClassId: null },
+    { ...base, authorAccountId: randomUUID() },
+  ])
+    expect(
+      await sqlRejection(rig.db.orm.insert(rooms).values({ ...values, id: randomUUID() })),
+    ).toMatchObject({ code: '23514', constraint: 'rooms_origin_shape' })
 })
 
 dbTest('a sala da turma nasce com a escola, a turma e o apelido do crachá', async () => {
@@ -483,6 +476,11 @@ dbTest('a turma da sala não muda, e o registro exige motivo', async () => {
       rig.db.orm.update(rooms).set({ schoolClassId: CLASS_B }).where(eq(rooms.id, room.roomId)),
     ),
   ).toMatchObject({ code: '23514', constraint: 'room_binding_immutable' })
+  // O rascunho da aula de onde a sala nasceu também não muda (a aula e o bloco).
+  for (const change of [{ schoolLessonId: randomUUID() }, { schoolBlockId: randomUUID() }])
+    expect(
+      await sqlRejection(rig.db.orm.update(rooms).set(change).where(eq(rooms.id, room.roomId))),
+    ).toMatchObject({ code: '23514', constraint: 'room_binding_immutable' })
   expect(
     await sqlRejection(
       rig.db.orm.insert(schoolRoomActions).values({

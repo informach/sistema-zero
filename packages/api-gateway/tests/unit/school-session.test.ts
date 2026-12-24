@@ -45,9 +45,10 @@ const base = '/institutions/school-student/activities'
 describe('Multiplayer na escola: a sala da turma pelo crachá', () => {
   const ROOM = '6ac2a696-3b2f-4c74-9c4d-5b4dae07a232'
   const REQUEST = '7bd3b7a7-4c3a-4d85-8d5e-6c5ebf18b343'
-  test('alcança a lista da turma, o pedido, o fim e a sala, cada um com o seu método', () => {
+  test('alcança abrir a sala, a lista da turma, o pedido, o fim e a sala, cada um com o seu método', () => {
     const subject = randomUUID()
     for (const [method, path] of [
+      ['POST', '/multiplayer/v1/rooms'],
       ['GET', '/multiplayer/v1/school/class-rooms'],
       ['POST', `/multiplayer/v1/school/rooms/${ROOM}/requests`],
       ['GET', `/multiplayer/v1/school/rooms/${ROOM}/outcome`],
@@ -70,10 +71,10 @@ describe('Multiplayer na escola: a sala da turma pelo crachá', () => {
       })
   })
 
-  test('não abre sala (a origem da escola espera), não usa convite nem a supervisão', () => {
+  test('não lista salas, não usa convite nem a supervisão', () => {
     const subject = randomUUID()
     for (const [method, path] of [
-      ['POST', '/multiplayer/v1/rooms'],
+      ['GET', '/multiplayer/v1/rooms'],
       ['POST', `/multiplayer/v1/rooms/${ROOM}/invitations`],
       ['POST', '/multiplayer/v1/invitations/resolve'],
       ['POST', '/multiplayer/v1/invitations/request'],

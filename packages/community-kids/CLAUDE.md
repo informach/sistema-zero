@@ -12,9 +12,16 @@
   relógio do tablet): `SalaDeJogo escola` (as rotas `/api/escola/salas`, a volta às salas da turma,
   "A escola encerrou esta sala." e "A escola tirou você desta sala." pelo `outcome`, nunca o motivo).
   O relógio do tablet manda o fim da sessão (`sz:usage-tempo`) e a sala avisa 2 minutos antes.
-- BFF: `/api/escola/salas/*` e `/api/escola/pedidos/[requestId]` (atalhos de `schoolMultiplayer`).
-- O Estúdio do tablet ainda NÃO mostra "Jogar com a turma": abrir sala espera a origem da escola.
-- Testes: `tests/school-class-rooms.test.tsx` e `tests/school-game-room.test.tsx`.
+- BFF: `/api/escola/salas/*` e `/api/escola/pedidos/[requestId]` (atalhos de `schoolMultiplayer`),
+  com `POST /api/escola/salas` (abrir com o rascunho da aula) e `…/:id/ambiente-python`.
+- **"Jogar com a turma" no Estúdio da aula:** a página da aula lê `readSchoolClassRooms` e, com o
+  combinado ligado (e fora do perfil da família), `SchoolLessonPlayer` põe `schoolMultiplayer` (o
+  adaptador com `base: '/api/escola/salas'`, a turma e `viewerId` = a sessão do crachá, para tirar o
+  bloco do id do projeto da aula) no contexto do player.
+- `SalaDeJogo` lê o nome do jogo só com o lugar (fase `lobby` ou `playing`): na entrada ainda a
+  caminho o serviço recusa o jogo (`SPACE_FORBIDDEN`) e a leitura não voltava.
+- Testes: `tests/school-class-rooms.test.tsx` e `tests/school-game-room.test.tsx`; no navegador, o
+  ensaio `studio/e2e/multiplayer-editor-online-school.spec.ts` (a página real da aula e do tablet).
 
 ## A sala de jogo da criança e o convidado (MP-45 e MP-46, 23/12/2026)
 
