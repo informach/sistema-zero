@@ -100,12 +100,19 @@ function projectHash(project: StudioProjectDocument) {
  * The authored sources. In JavaScript Pro, the engine and Multiplayer copies whose bytes the
  * descriptor verified (`modes/pro/multiplayerDescriptor.ts`) are platform files, never rules:
  * only those two exact paths are skipped, and an altered copy never reaches this point.
+ * Declaration files (`.d.ts`) never run in the game, so a rule written there would exist only on
+ * the server: they are types, not sources (the platform types declare `var mp`, MP-44).
  */
 function sources(project: StudioProjectDocument, platformPaths: ReadonlySet<string>) {
   const files: [string, string][] = []
   if (project.kind === 'pro') {
     for (const [path, item] of Object.entries(project.tree))
-      if (item.kind === 'file' && /\.(?:[cm]?[jt]sx?|py)$/.test(path) && !platformPaths.has(path))
+      if (
+        item.kind === 'file' &&
+        /\.(?:[cm]?[jt]sx?|py)$/.test(path) &&
+        !/\.d\.[cm]?ts$/.test(path) &&
+        !platformPaths.has(path)
+      )
         files.push([path, item.content])
   } else if (project.programmingLanguage === 'python') files.push(...Object.entries(project.files))
   else {

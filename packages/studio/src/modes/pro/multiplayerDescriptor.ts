@@ -185,7 +185,12 @@ export function inspectProMultiplayerCopies(
 ): ProMultiplayerInspection {
   const inventory = options.inventory ?? PRO_MULTIPLAYER_COPIES
   const published = options.published ?? STUDIO_PRO_ENGINE_COPIES
-  if (metadata.kind !== 'pro' || metadata.programmingLanguage !== 'javascript')
+  // No editor, o projeto JavaScript pode não ter a linguagem escrita (`isPythonProject`); o
+  // documento v3 do servidor sempre a tem.
+  if (
+    metadata.kind !== 'pro' ||
+    (metadata.programmingLanguage !== undefined && metadata.programmingLanguage !== 'javascript')
+  )
     return refused(
       'ADAPTER_UNSUPPORTED',
       '$.kind',

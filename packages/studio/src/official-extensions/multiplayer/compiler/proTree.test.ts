@@ -112,3 +112,19 @@ test('o Pro convertido dá as mesmas regras do Clássico nos cinco motores', asy
     expect(pro.sourceMap.some((entry) => platform.includes(entry.path))).toBe(false)
   }
 })
+
+test('um arquivo de declarações (.d.ts) nunca roda no jogo e não vira regra', async () => {
+  const classic = await compileFamilyRules('cooperative', KERNEL, 'game-2d')
+  const project = await proProject('game-2d')
+  project.tree['src/regras.d.ts'] = {
+    kind: 'file',
+    content:
+      "declare const extra: number\nmp.rules.configure({ formatVersion: 1, mode: 'turn-based' })\n",
+  }
+  const result = await compileMultiplayerProject(
+    { project, descriptor: resolved(project), kernelHash: KERNEL, minimumPlayers: 2 },
+    services('game-2d'),
+  )
+  if (!result.ok) throw new Error(JSON.stringify(result.diagnostics))
+  expect(canonicalRulesBytes(result.rules)).toEqual(canonicalRulesBytes(classic.rules))
+})

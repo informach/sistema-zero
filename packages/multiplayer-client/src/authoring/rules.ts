@@ -5,6 +5,7 @@ import {
   MULTIPLAYER_LIMITS_V1 as limits,
   validateRules,
 } from '@sistemazero/core/multiplayer'
+import type { MultiplayerRulesSdk } from './sdk-contract'
 
 export class AuthoringRulesError extends Error {
   constructor() {
@@ -101,7 +102,7 @@ export function createAuthoringRules(rawRules: unknown, live: () => void) {
     endRound: (value: unknown = {}) => node('end_round', value),
     passTurn: (value: unknown) => node('pass_turn', value),
     declareWinner: (value: unknown) => node('declare_winner', value),
-  })
+  } satisfies MultiplayerRulesSdk)
 }
 
 export type AuthoringRules = ReturnType<typeof createAuthoringRules>

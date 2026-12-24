@@ -1,4 +1,11 @@
 export { type AuthoringRules, AuthoringRulesError } from './rules'
+export type {
+  MultiplayerRoundResult,
+  MultiplayerRuleData,
+  MultiplayerRuleNode,
+  MultiplayerRulesSdk,
+  MultiplayerSdk,
+} from './sdk-contract'
 export {
   type AuthoringPresentation,
   type AuthoringSessionOptions,
