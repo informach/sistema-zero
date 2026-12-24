@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '02c3ff147d827f7dac814553e0327122ac934e3f'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'c5be0887cce7e29ce7bf012c1530ef564cf05010'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -116,19 +116,63 @@ jobs:
 
           const source=readFileSync('scripts/cursos/remoto/cadastro.mjs','utf8').split('  const canon =')[0]+'  return assess(p,call)\n}\n'+assess.toString()
           const course=payload=>request(source,async(p,payload)=>run({ambienteId:p.environmentId,ator:p.actorId,payload}),payload)
-          const paths=["docs/aulas-interativas/explorador/bibliotecas/educacao-financeira/importacao/educacao-financeira-explorador-avaliacao-parte-01.biblioteca.json", "docs/aulas-interativas/explorador/bibliotecas/educacao-financeira/importacao/educacao-financeira-explorador-avancado-jogos-03.biblioteca.json", "docs/aulas-interativas/explorador/bibliotecas/educacao-financeira/importacao/educacao-financeira-explorador-basico-jogos-03.biblioteca.json", "docs/aulas-interativas/explorador/bibliotecas/educacao-financeira/importacao/educacao-financeira-explorador-intermediario-jogos-03.biblioteca.json", "docs/aulas-interativas/explorador/bibliotecas/matematica-olimpica/importacao/matematica-explorador-avancado-03.json", "docs/aulas-interativas/explorador/bibliotecas/matematica-olimpica/importacao/matematica-explorador-basico-04.json", "docs/aulas-interativas/explorador/bibliotecas/matematica-olimpica/importacao/matematica-explorador-intermediario-04.json", "docs/aulas-interativas/explorador/computacao/nativo/aula-1.manifesto.json", "docs/aulas-interativas/explorador/computacao/nativo/aula-10.manifesto.json", "docs/aulas-interativas/explorador/computacao/nativo/aula-11.manifesto.json", "docs/aulas-interativas/explorador/computacao/nativo/aula-12.manifesto.json", "docs/aulas-interativas/explorador/computacao/nativo/aula-3.manifesto.json", "docs/aulas-interativas/explorador/computacao/nativo/aula-5.manifesto.json", "docs/aulas-interativas/explorador/computacao/nativo/aula-7.manifesto.json", "docs/aulas-interativas/explorador/computacao/nativo/aula-8.manifesto.json", "docs/aulas-interativas/explorador/computacao/nativo/aula-9.manifesto.json", "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-1.manifesto.json", "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-10.manifesto.json", "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-11.manifesto.json", "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-12.manifesto.json", "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-13.manifesto.json", "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-14.manifesto.json", "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-15.manifesto.json", "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-16.manifesto.json", "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-17.manifesto.json", "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-18.manifesto.json", "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-19.manifesto.json", "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-2.manifesto.json", "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-3.manifesto.json", "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-4.manifesto.json", "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-5.manifesto.json", "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-6.manifesto.json", "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-7.manifesto.json", "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-8.manifesto.json", "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-9.manifesto.json", "docs/aulas-interativas/explorador/matematica-olimpica/aulas/04-problemas-com-desenho.manifesto.json", "docs/aulas-interativas/explorador/matematica-olimpica/aulas/06-orientacao-espacial.manifesto.json", "docs/aulas-interativas/explorador/matematica-olimpica/aulas/07-contagem-inicial.manifesto.json", "docs/aulas-interativas/explorador/matematica-olimpica/aulas/09-balancas.manifesto.json", "docs/aulas-interativas/explorador/matematica-olimpica/aulas/10-caminhos.manifesto.json", "docs/aulas-interativas/explorador/matematica-olimpica/aulas/12-padroes-iniciais.manifesto.json", "docs/aulas-interativas/explorador/matematica-olimpica/aulas/13-gavetas.manifesto.json", "docs/aulas-interativas/explorador/matematica-olimpica/aulas/14-codigos.manifesto.json", "docs/aulas-interativas/explorador/matematica-olimpica/aulas/15-operacoes.manifesto.json", "docs/aulas-interativas/explorador/matematica-olimpica/aulas/17-calendario.manifesto.json", "docs/aulas-interativas/explorador/matematica-olimpica/aulas/18-extremos.manifesto.json", "docs/aulas-interativas/explorador/matematica-olimpica/aulas/19-numeros-ate-o-milhar.manifesto.json", "docs/aulas-interativas/explorador/matematica-olimpica/aulas/20-reta-dos-numeros.manifesto.json", "docs/aulas-interativas/explorador/matematica-olimpica/aulas/21-somar-e-tirar-com-troca.manifesto.json", "docs/aulas-interativas/explorador/matematica-olimpica/aulas/22-grupos-iguais-e-tabuada.manifesto.json", "docs/aulas-interativas/explorador/matematica-olimpica/aulas/23-repartir-metade-e-dobro.manifesto.json", "docs/aulas-interativas/explorador/matematica-olimpica/aulas/24-partes-do-inteiro.manifesto.json", "docs/aulas-interativas/explorador/matematica-olimpica/aulas/25-solidos-e-caixa-aberta.manifesto.json", "docs/aulas-interativas/explorador/matematica-olimpica/aulas/26-figuras-planas-e-iguais.manifesto.json", "docs/aulas-interativas/explorador/matematica-olimpica/aulas/27-espelho-dobra-e-deslize.manifesto.json", "docs/aulas-interativas/explorador/matematica-olimpica/aulas/28-horas-e-minutos.manifesto.json", "docs/aulas-interativas/explorador/matematica-olimpica/aulas/29-litro-quilo-e-metro.manifesto.json", "docs/aulas-interativas/explorador/matematica-olimpica/aulas/30-vai-sair-a-chance.manifesto.json", "docs/aulas-interativas/explorador/matematica-olimpica/aulas/31-pesquisa-da-turma.manifesto.json", "docs/aulas-interativas/explorador/matematica-olimpica/aulas/32-pistas-pares-e-verdade.manifesto.json", "docs/aulas-interativas/explorador/matematica-olimpica/simulados/importacao/adaptado-canguru-p.v2.json", "docs/aulas-interativas/explorador/matematica-olimpica/simulados/importacao/mirim-1-fase-1.v2.json", "docs/aulas-interativas/explorador/matematica-olimpica/simulados/importacao/mirim-1-fase-2.v2.json", "docs/aulas-interativas/explorador/computacao/avaliacoes/computacao-explorador-simulado-final.json"],mode='ler'
+          const paths=["docs/aulas-interativas/explorador/bibliotecas/educacao-financeira/importacao/educacao-financeira-explorador-avaliacao-parte-01.biblioteca.json", "docs/aulas-interativas/explorador/bibliotecas/educacao-financeira/importacao/educacao-financeira-explorador-avancado-jogos-03.biblioteca.json", "docs/aulas-interativas/explorador/bibliotecas/educacao-financeira/importacao/educacao-financeira-explorador-basico-jogos-03.biblioteca.json", "docs/aulas-interativas/explorador/bibliotecas/educacao-financeira/importacao/educacao-financeira-explorador-intermediario-jogos-03.biblioteca.json", "docs/aulas-interativas/explorador/bibliotecas/matematica-olimpica/importacao/matematica-explorador-avancado-03.json", "docs/aulas-interativas/explorador/bibliotecas/matematica-olimpica/importacao/matematica-explorador-basico-04.json", "docs/aulas-interativas/explorador/bibliotecas/matematica-olimpica/importacao/matematica-explorador-intermediario-04.json", "docs/aulas-interativas/explorador/computacao/nativo/aula-1.manifesto.json", "docs/aulas-interativas/explorador/computacao/nativo/aula-10.manifesto.json", "docs/aulas-interativas/explorador/computacao/nativo/aula-11.manifesto.json", "docs/aulas-interativas/explorador/computacao/nativo/aula-12.manifesto.json", "docs/aulas-interativas/explorador/computacao/nativo/aula-3.manifesto.json", "docs/aulas-interativas/explorador/computacao/nativo/aula-5.manifesto.json", "docs/aulas-interativas/explorador/computacao/nativo/aula-7.manifesto.json", "docs/aulas-interativas/explorador/computacao/nativo/aula-8.manifesto.json", "docs/aulas-interativas/explorador/computacao/nativo/aula-9.manifesto.json", "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-1.manifesto.json", "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-10.manifesto.json", "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-11.manifesto.json", "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-12.manifesto.json", "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-13.manifesto.json", "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-14.manifesto.json", "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-15.manifesto.json", "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-16.manifesto.json", "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-17.manifesto.json", "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-18.manifesto.json", "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-19.manifesto.json", "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-2.manifesto.json", "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-3.manifesto.json", "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-4.manifesto.json", "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-5.manifesto.json", "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-6.manifesto.json", "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-7.manifesto.json", "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-8.manifesto.json", "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-9.manifesto.json", "docs/aulas-interativas/explorador/matematica-olimpica/aulas/04-problemas-com-desenho.manifesto.json", "docs/aulas-interativas/explorador/matematica-olimpica/aulas/06-orientacao-espacial.manifesto.json", "docs/aulas-interativas/explorador/matematica-olimpica/aulas/07-contagem-inicial.manifesto.json", "docs/aulas-interativas/explorador/matematica-olimpica/aulas/09-balancas.manifesto.json", "docs/aulas-interativas/explorador/matematica-olimpica/aulas/10-caminhos.manifesto.json", "docs/aulas-interativas/explorador/matematica-olimpica/aulas/12-padroes-iniciais.manifesto.json", "docs/aulas-interativas/explorador/matematica-olimpica/aulas/13-gavetas.manifesto.json", "docs/aulas-interativas/explorador/matematica-olimpica/aulas/14-codigos.manifesto.json", "docs/aulas-interativas/explorador/matematica-olimpica/aulas/15-operacoes.manifesto.json", "docs/aulas-interativas/explorador/matematica-olimpica/aulas/17-calendario.manifesto.json", "docs/aulas-interativas/explorador/matematica-olimpica/aulas/18-extremos.manifesto.json", "docs/aulas-interativas/explorador/matematica-olimpica/aulas/19-numeros-ate-o-milhar.manifesto.json", "docs/aulas-interativas/explorador/matematica-olimpica/aulas/20-reta-dos-numeros.manifesto.json", "docs/aulas-interativas/explorador/matematica-olimpica/aulas/21-somar-e-tirar-com-troca.manifesto.json", "docs/aulas-interativas/explorador/matematica-olimpica/aulas/22-grupos-iguais-e-tabuada.manifesto.json", "docs/aulas-interativas/explorador/matematica-olimpica/aulas/23-repartir-metade-e-dobro.manifesto.json", "docs/aulas-interativas/explorador/matematica-olimpica/aulas/24-partes-do-inteiro.manifesto.json", "docs/aulas-interativas/explorador/matematica-olimpica/aulas/25-solidos-e-caixa-aberta.manifesto.json", "docs/aulas-interativas/explorador/matematica-olimpica/aulas/26-figuras-planas-e-iguais.manifesto.json", "docs/aulas-interativas/explorador/matematica-olimpica/aulas/27-espelho-dobra-e-deslize.manifesto.json", "docs/aulas-interativas/explorador/matematica-olimpica/aulas/28-horas-e-minutos.manifesto.json", "docs/aulas-interativas/explorador/matematica-olimpica/aulas/29-litro-quilo-e-metro.manifesto.json", "docs/aulas-interativas/explorador/matematica-olimpica/aulas/30-vai-sair-a-chance.manifesto.json", "docs/aulas-interativas/explorador/matematica-olimpica/aulas/31-pesquisa-da-turma.manifesto.json", "docs/aulas-interativas/explorador/matematica-olimpica/aulas/32-pistas-pares-e-verdade.manifesto.json", "docs/aulas-interativas/explorador/matematica-olimpica/simulados/importacao/adaptado-canguru-p.v2.json", "docs/aulas-interativas/explorador/matematica-olimpica/simulados/importacao/mirim-1-fase-1.v2.json", "docs/aulas-interativas/explorador/matematica-olimpica/simulados/importacao/mirim-1-fase-2.v2.json", "docs/aulas-interativas/explorador/computacao/avaliacoes/computacao-explorador-simulado-final.json"],mode='publicar'
           async function assess(p,call){
-           const {slug,lessons}=p.payload
+           const {slug,rows,mode}=p.payload
+           const check=(x,y)=>{if(!x)throw Error(y)}
            const found=(await call('/courses?q='+slug+'&limit=100&offset=0')).items.filter(c=>c.slug===slug)
-           const c=await call('/courses/'+found[0].id)
+           let c=await call('/courses/'+found[0].id)
            const marks=await call('/courses/'+c.id+'/band-markings')
            if(c.status!=='published'||c.slug!==slug||c.audience!=='kids'||marks.ageBand!=='explorador')throw Error('curso')
-           const list=c.modules.flatMap(m=>m.lessons)
-           return {slug,modules:c.modules.map(m=>[m.title.slice(0,52),m.lessons.length,m.lessons.filter(l=>l.isPublished).length]),missing:lessons.filter(x=>!list.some(l=>l.slug===x)).length}
+           const same=(a,b)=>JSON.stringify(a,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort()):v)===JSON.stringify(b,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort()):v)
+           const video=b=>b.content.kind==='video'
+           const results=[]
+           for(const {old,now,n} of rows){
+           const result={n};results.push(result)
+           let stage='lista'
+           try{
+           const ll=c.modules.flatMap(m=>m.lessons).filter(l=>l.slug===now.lessonSlug)
+           if(ll.length===0&&!old){result.new=true;continue}
+           check(ll.length===1&&ll[0].isPublished,'aula')
+           const l=ll[0],path='/lessons/'+l.id+'/draft'
+           let d=await call(path)
+           const base=d.document,pub=(await call(path+'/published')).document
+           const videos=pub.blocks.filter(video)
+           check(d.isPublished&&d.revision&&!d.canUndoRestore,'edicao')
+           check(videos.length===base.plannedVideos.length&&videos.length&&videos.every(b=>b.content.provider==='vimeo'&&b.content.durationSeconds===2&&new URL(b.content.src).origin==='https://player.vimeo.com'),'videos')
+           check(!pub.plannedVideos.length&&base.plannedVideos.every(x=>!x.videoId)&&base.blocks.filter(video).every(b=>!b.content.src),'planejados')
+           function normalized(x){
+            const a=structuredClone(x),ids=new Map(a.blocks.map((b,i)=>[b.id,pub.blocks[i]?.id]))
+            for(const b of a.blocks)if(video(b)){b.content={kind:'video'};b.id=ids.get(b.id)}
+            for(const s of a.sections){s.blockIds=s.blockIds.map(id=>ids.get(id));if(s.completion)s.completion.blockIds=s.completion.blockIds.map(id=>ids.get(id))}
+            return {...a,plannedVideos:[]}
+           }
+           check(same(normalized(base),normalized(pub)),'rascunho')
+           stage='previa'
+           const preview=await call('/lessons/'+l.id+'/import-preview','POST',{document:now,mode:'preserve'})
+           const varr=doc=>doc.blocks.filter(b=>b.content?.kind==='interactive').map(b=>b.content)
+           const cnt=x=>x.blocks.filter(b=>b.plannedVideo).length
+           result.count=videos.length
+           result.clips=cnt(now)
+           result.same=same(varr(now),varr(base))
+           result.original=!!old&&same(varr(old),varr(base))
+           result.ops=preview.blocks.map(b=>b.action[0]).join('')
+           result.ids=preview.blocks.filter(a=>a.action==='update'&&!base.blocks.some(b=>b.id===a.id)).length
+           result.sections=preview.removedSections.length
+           result.match=base.title===now.title||base.title===old?.title
+           result.text=base.plannedVideos.every(v=>[now,old].some(a=>a?.blocks.some(b=>b.plannedVideo===v.instructions)))
+           result.annex=base.attachments?.length
+           }catch(e){result.error=stage;result.detail=/^[a-z]{2,24}$/.test(e.message)?e.message:e.message.match(/ (\d{3}) /)?.[1]??e.name}
+           }
+           return results
           }
+          import {existsSync} from 'node:fs'
           for(const slug of ['computacao-explorador','educacao-financeira-explorador','matematica-olimpica-explorador']){
-           const lessons=paths.filter(f=>f.endsWith('.manifesto.json')).map(f=>read('novo/'+f)).filter(a=>a.courseSlug===slug).map(a=>a.lessonSlug)
-           console.log('EX24',JSON.stringify(course({slug,lessons})))
+           const rows=paths.filter(f=>f.endsWith('.manifesto.json')).map(f=>({old:existsSync('antes/'+f)?read('antes/'+f):null,now:read('novo/'+f),n:Number(f.split('/').at(-1).match(/\d+/)[0])})).filter(r=>r.now.courseSlug===slug).sort((a,b)=>a.n-b.n)
+           for(let i=0;i<rows.length;i+=5){
+            const batch=course({slug,mode,rows:rows.slice(i,i+5)})
+            for(const row of batch)console.log('EX24',slug.slice(0,3),JSON.stringify(row))
+           }
           }
           {
           const original=readFileSync('docs/aulas-interativas-tecnico/matematica-olimpica/producao/staging-remoto.mjs','utf8')
@@ -139,13 +183,12 @@ jobs:
            let phase='escopo',updated=0,kept=0
            try{
 
-           if(!slug.includes('explorador')||m.kind!=='library'||m.activities.some(a=>a.content.record.ageBand!=='explorador'))throw Error('origem')
+           if((!slug.includes('explorador')&&!/^avaliacao-mirim-1-fase-[12]$/.test(slug))||m.kind!=='library'||m.activities.some(a=>a.content.record.ageBand!=='explorador'))throw Error('origem')
            phase='previa'
            const check=async()=>call('/activity-manifests/preview','POST',{manifest:m,targetLibraryId:null})
            const view=await check()
            const id=view.library.libraryId
-           return {slug,lib:view.library.status,items:view.items.reduce((a,i)=>({...a,[i.status]:(a[i.status]||0)+1}),{})}
-           if(!id||!['unchanged','update'].includes(view.library.status)||view.items.length!==m.activities.length||view.items.some(x=>!['update','unchanged'].includes(x.status)))throw Error('conflito')
+           if(!id||!['unchanged','update'].includes(view.library.status)||view.items.length!==m.activities.length||view.items.some(x=>!['update','unchanged','create'].includes(x.status)))throw Error('conflito')
            const l=await call('/activity-libraries/'+id)
            if(l.slug!==slug||l.state!=='published')throw Error('biblioteca')
            const stamp=async()=>{
@@ -161,12 +204,12 @@ jobs:
            const prev=prior.find(x=>x.key===item.key&&x.ns===item.sourceNamespace)
  
            if(item.status!=='create'&&(!prev||!prev.original||prev.id!==item.draftId||prev.version!==item.draftVersion||prev.aid!==item.activityId))throw Error('rascunho independente')
-           if(!prev.rid||item.status==='update'&&!prev.same)throw Error('rascunho pendente')
+           if(item.status==='create'){if(prev||!slug.startsWith('matematica-explorador-'))throw Error('nova');continue}if(!prev.rid||item.status==='update'&&!prev.same)throw Error('rascunho pendente')
            }
            const updates=view.items.filter(x=>x.status==='update').length
-           if(view.library.status!=='unchanged'||prior.some(b=>view.items.some(i=>i.activityId===b.aid)&&!b.same))throw Error('divergencia')
-           if('publicar'==='ler'||!updates)return {slug,updates,checked:view.items.length}
-           if('publicar'!=='publicar'||updates!==(slug.endsWith('avaliacao')?1:14))throw Error('quantidade')
+           if(view.library.status!=='unchanged'&&!slug.startsWith('matematica-explorador-')||prior.some(b=>view.items.some(i=>i.activityId===b.aid)&&!b.same))throw Error('divergencia')
+           const creates=view.items.filter(i=>i.status==='create').length; if('publicar'==='ler'||!updates&&!creates)return {slug,updates,checked:view.items.length}
+           if('publicar'!=='publicar'||(slug.startsWith('matematica-explorador-')?(creates!==14||updates!==(slug.endsWith('intermediario')?1:0)):creates||updates!==({'educacao-financeira-explorador-basico':28,'educacao-financeira-explorador-intermediario':23,'educacao-financeira-explorador-avancado':29}[slug]??1)))throw Error('quantidade')
            phase='importar'
            const result=await call('/activity-manifests/apply','POST',{manifest:m,targetLibraryId:null,operationId:crypto.randomUUID(),expectedFingerprint:view.fingerprint,resolutions:[]})
            if(result.libraryId!==id||result.items.length!==view.items.length)throw Error('recibo')
