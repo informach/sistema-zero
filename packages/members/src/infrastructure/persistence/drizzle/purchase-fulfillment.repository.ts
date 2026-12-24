@@ -501,19 +501,32 @@ async function deliverAfterSubscriptionEnd(
   }>,
 ) {
   const { command, plan, term, currentVersion, hash, sourceOperationId, now } = input
-  await recordPurchaseSourcePeriod(tx, term, command.operationId, now)
-  const periods = await tx
-    .select({
-      startsAt: purchaseSourcePeriods.periodStartsAt,
-      endsAt: purchaseSourcePeriods.periodEndsAt,
-    })
-    .from(purchaseSourcePeriods)
-    .where(
-      and(
-        eq(purchaseSourcePeriods.sourceKind, 'purchase'),
-        eq(purchaseSourcePeriods.sourceId, plan.source.id),
-      ),
-    )
+  // Os períodos já gravados mais o desta entrega. O período só é gravado DEPOIS da fonte (a
+  // chave estrangeira exige a fonte, que não existe se o encerramento chegou antes da base); o
+  // mesmo começo com outro fim conflita na gravação e a transação volta inteira.
+  const recorded = currentVersion
+    ? await tx
+        .select({
+          startsAt: purchaseSourcePeriods.periodStartsAt,
+          endsAt: purchaseSourcePeriods.periodEndsAt,
+        })
+        .from(purchaseSourcePeriods)
+        .where(
+          and(
+            eq(purchaseSourcePeriods.sourceKind, 'purchase'),
+            eq(purchaseSourcePeriods.sourceId, plan.source.id),
+          ),
+        )
+    : []
+  const periods = [
+    ...recorded
+      .filter((period) => period.startsAt.getTime() !== Date.parse(term.periodStartsAt))
+      .map((period) => ({
+        startsAt: period.startsAt.toISOString(),
+        endsAt: period.endsAt.toISOString(),
+      })),
+    { startsAt: term.periodStartsAt, endsAt: term.periodEndsAt },
+  ]
   const current = currentVersion
     ? await tx
         .select()
@@ -536,10 +549,7 @@ async function deliverAfterSubscriptionEnd(
   const grants = stoppedSubscriptionGrants(
     plan,
     command,
-    periods.map((period) => ({
-      startsAt: period.startsAt.toISOString(),
-      endsAt: period.endsAt.toISOString(),
-    })),
+    periods,
     version,
     current.map((row) =>
       AccessGrantSchema.parse({
@@ -596,6 +606,7 @@ async function deliverAfterSubscriptionEnd(
       },
       now,
     )
+  await recordPurchaseSourcePeriod(tx, term, command.operationId, now)
   const allocationIds: string[] = []
   // A geração 1 pode chegar depois de outras (fora de ordem): a escolha dela entra sempre.
   if (command.generation === 1)
