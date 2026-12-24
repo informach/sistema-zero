@@ -1687,7 +1687,10 @@ jobs:
     runs-on: ubuntu-24.04
     # O Turtle e o Pygame Zero (MP-22) montam a distribuição Python das provas e rodam nos três
     # navegadores.
-    timeout-minutes: 40
+    # 24/12/2026: 40 → 75. Sozinhos, o Raylib 2D e 3D (simulador de quatro telas, ~7 min) levaram o
+    # job a 25 min e a sala da turma no tablet da escola a 27 min; juntos passavam de 40 e o job era
+    # cancelado no meio do Raylib (run 51502851766), sem nenhum caso reprovado.
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v5
 
