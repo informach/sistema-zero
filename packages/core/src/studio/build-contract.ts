@@ -85,7 +85,7 @@ export const studioBuildResponseSchema = z.discriminatedUnion('ok', [
 ])
 
 /**
- * As cópias publicadas do motor 2D de um pedido de build ainda não validado, conferidas pelo
+ * As cópias publicadas do motor 2D ou 3D de um pedido de build ainda não validado, conferidas pelo
  * sha256 (só nos caminhos do motor), para `parseStudioBuildSubmission` deixá-las fora do orçamento
  * do autor. Quem compila (o Worker, e o BFF antes dele) confere; sem a conferência, vale o teto
  * para todo arquivo.

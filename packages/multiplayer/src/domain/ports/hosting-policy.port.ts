@@ -2,6 +2,7 @@ import type { MultiplayerErrorCode } from '@sistemazero/core/multiplayer'
 import type { RoomOrigin } from '@sistemazero/core/multiplayer/room-origin'
 import type { SchoolRoomScope } from '@sistemazero/core/multiplayer/school-rooms'
 import type { MultiplayerActor, SeatSession } from '../actor'
+import type { SchoolStandingProof } from './school-play.port'
 
 export type HostingDecision =
   | {
@@ -49,6 +50,11 @@ export interface HostingPolicy {
     /** A linguagem do jogo, do manifesto que o servidor compilou (nunca do pedido). */
     readonly language: 'javascript' | 'python'
     readonly now: Date
+    /**
+     * Multiplayer na escola: a resposta do serviço das escolas que a fonte da cópia já obteve no
+     * servidor, nesta mesma abertura (a regra não pergunta de novo se for da mesma sessão).
+     */
+    readonly schoolStanding?: SchoolStandingProof
   }): Promise<HostingDecision>
   /**
    * A sala já aberta pergunta de novo, pelo AUTOR e sem sessão viva, quando o prazo guardado se

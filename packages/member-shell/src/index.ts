@@ -149,9 +149,13 @@ export function composeShell(context: ShellContext) {
     // C4: o mural da escola no tablet (o serviço das escolas decide; o BFF lê e confere os bytes).
     ...createSchoolWallRoutes({ tablet: schoolTablet, gateway }),
     // Multiplayer na escola: a sala de jogo da turma no tablet (a sessão do crachá).
+    // Abrir a sala da turma lê o rascunho da aula pelo transporte privado (HMAC) e o ambiente Python
+    // da sala pergunta ao Members (o contexto `multiplayer-room`).
     ...createSchoolMultiplayerRoutes({
       tablet: schoolTablet,
       socketUrl: () => getEnv().MULTIPLAYER_SOCKET_URL,
+      gateway,
+      members,
     }),
     ...createShellRoutes({
       session,

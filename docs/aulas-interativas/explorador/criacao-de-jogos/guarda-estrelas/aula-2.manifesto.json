@@ -6,14 +6,14 @@
   "blocks": [
     {
       "key": "video-parte-4",
-      "plannedVideo": "Título: O placar do começo\n\nOi! O nosso placar já sobe e desce. Toda partida começa do zero. Mas isso também é uma regra, e regra a gente escolhe! Eu escolho o gato: ele vai cuidar do placar. Abro as gavetas. Pego o Começar. Na gaveta verde, pego o Começar com. Ele diz com quantas estrelas o jogo abre. Rodar! O placar já abriu com uma. Com uma estrela de presente, o jogo fica mais fácil ou mais difícil? Mais fácil: falta menos para encher! Agora é a sua vez! Escolha o gato. Toque em Cena Viva para abrir as gavetas. Na gaveta amarela, toque no Começar. Na gaveta verde, ponha o Começar com. Mude para uma estrela. Aperte Rodar e olhe o placar. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a04-p04). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/guarda-estrelas.storyboard.md."
+      "plannedVideo": "Título: O placar do começo\n\nOi! O nosso placar já sobe e desce. Toda partida começa do zero. Mas isso também é uma regra, e regra a gente escolhe! Eu escolho o gato: ele vai cuidar do placar. Pego o Começar. Na gaveta verde, pego o Começar com. Ele diz com quantas estrelas o jogo abre. Rodar! O placar já abriu com uma. Com uma estrela de presente, o jogo fica mais fácil ou mais difícil? Mais fácil: falta menos para encher! Agora é a sua vez! Escolha o gato. Na gaveta amarela, toque no Começar. Na gaveta verde, ponha o Começar com. Mude para uma estrela. Aperte Rodar e olhe o placar. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a04-p04). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/guarda-estrelas.storyboard.md."
     },
     {
       "key": "ponte-parte-4",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Toque em Cena Viva para abrir as gavetas. Escolha o gato. Ponha o Começar e, em Cena, o Começar com. Troque para uma estrela. Aperte Rodar e olhe o placar. Funcionou? Toque em Verificar projeto."
+        "text": "Escolha o gato. Ponha o Começar e, em Cena, o Começar com. Troque para uma estrela. Aperte Rodar e olhe o placar. Funcionou? Toque em Verificar projeto."
       }
     },
     {
@@ -79,7 +79,7 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Com o gato escolhido, ponha o Juntar e troque para três. Embaixo dele, o Som e o Fim. Aperte Rodar e encha o placar. Funcionou? Toque em Verificar projeto."
+        "text": "Com o gato escolhido, em Quando, toque no Juntar. Troque para três. Embaixo dele, o Som e, em Cena, o Fim. Aperte Rodar e encha o placar. Funcionou? Toque em Verificar projeto."
       }
     },
     {
@@ -91,7 +91,7 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Mude um número do placar e jogue de novo. Ficou mais fácil ou mais difícil? Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar."
+        "text": "Mude um número do placar e jogue de novo. Para achar um bloco, arraste a mesa com o dedo. Ficou mais fácil ou mais difícil? Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar."
       }
     },
     {

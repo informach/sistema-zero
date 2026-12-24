@@ -27,7 +27,13 @@ function montar(comoAcabou: unknown = { closedBySchool: false, removedBySchool: 
   const buscar = (async (input: RequestInfo | URL) => {
     const url = String(input)
     pedidos.push(url)
-    return Response.json(url.endsWith('/como-acabou') ? comoAcabou : {})
+    return Response.json(
+      url.endsWith('/como-acabou')
+        ? comoAcabou
+        : url.endsWith('/jogo')
+          ? { project: { name: 'Coleta da turma' }, rules: {}, declarationRules: {} }
+          : {},
+    )
   }) as typeof fetch
   const criarJogador = ((options: { onChange: (estado: Estado) => void }) => {
     mudar = options.onChange
@@ -51,6 +57,28 @@ function montar(comoAcabou: unknown = { closedBySchool: false, removedBySchool: 
 afterEach(() => cleanup())
 
 describe('a sala da turma no tablet', () => {
+  test('o nome do jogo vem só depois do lugar (antes, o serviço ainda não entrega o jogo)', async () => {
+    const sala = montar()
+    render(
+      <SalaDeJogo
+        escola
+        roomId={ROOM}
+        generation={2}
+        buscar={sala.buscar}
+        criarJogador={sala.criarJogador}
+      />,
+    )
+    const room = { roomId: ROOM, generation: 2, code: 'SALA' }
+    sala.mudar({ ...base, phase: 'opening', room })
+    await act(async () => {})
+    expect(sala.pedidos.some((url) => url.endsWith('/jogo'))).toBe(false)
+    sala.mudar({ ...base, phase: 'lobby', room })
+    await waitFor(() =>
+      expect(screen.queryByText('Sala de jogo · Coleta da turma') !== null).toBe(true),
+    )
+    expect(sala.pedidos.filter((url) => url.endsWith('/jogo')).length).toBe(1)
+  })
+
   test('a escola encerrou a sala: "A sala fechou" com a frase da escola', async () => {
     const sala = montar({ closedBySchool: true, removedBySchool: false })
     render(

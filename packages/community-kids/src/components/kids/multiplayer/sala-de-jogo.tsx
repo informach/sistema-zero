@@ -169,9 +169,12 @@ export function SalaDeJogo({
     return () => void player.leave()
   }, [player, roomId, generation])
 
-  // O nome do jogo no topo (a mesma leitura que a partida usa).
+  // O nome do jogo no topo (a mesma leitura que a partida usa). Só depois de ter o lugar: enquanto a
+  // entrada está a caminho, o serviço ainda não entrega o jogo a esta pessoa, e a leitura recusada
+  // não voltaria a ser feita.
+  const comLugar = estado.room !== null && (estado.phase === 'lobby' || estado.phase === 'playing')
   useEffect(() => {
-    if (!estado.room) return
+    if (!comLugar) return
     const controller = new AbortController()
     online
       .artifact({ roomId, signal: controller.signal })
@@ -181,7 +184,7 @@ export function SalaDeJogo({
       })
       .catch(() => {})
     return () => controller.abort()
-  }, [online, roomId, estado.room])
+  }, [online, roomId, comLugar])
 
   // Os lugares (nomes para a família da sala, apelidos para quem é de fora), a cada 3 s.
   const naSala = estado.room !== null

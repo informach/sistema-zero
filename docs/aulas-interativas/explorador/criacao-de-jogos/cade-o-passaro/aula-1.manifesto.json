@@ -236,14 +236,14 @@
     },
     {
       "key": "video-parte-2",
-      "plannedVideo": "Título: O cachorro responde\n\nVamos montar o nosso, começando pelo cachorro. Primeiro, eu escolho quem vai responder. Abro as gavetas em Cena Viva. Este é o Ao tocar: ele espera um toque no personagem. E este é o Som. Eu posso escolher o som: palma, sino, bichinho. Eu apertei Rodar. O cachorro já faz o som? Ainda não! Ele espera o meu toque. Agora é a sua vez! Escolha o cachorro. Toque em Cena Viva para abrir as gavetas. Na gaveta amarela, toque no Ao tocar. Na gaveta rosa, toque no Som. Aperte Rodar. Depois, toque no cachorro. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a02-p02). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/cade-o-passaro.storyboard.md."
+      "plannedVideo": "Título: O cachorro responde\n\nVamos montar o nosso, começando pelo cachorro. Primeiro, eu escolho quem vai responder. Este é o Ao tocar: ele espera um toque no personagem. E este é o Som. Eu posso escolher o som: palma, sino, bichinho. Eu apertei Rodar. O cachorro já faz o som? Ainda não! Ele espera o meu toque. Agora é a sua vez! Escolha o cachorro. Na gaveta amarela, toque no Ao tocar. Na gaveta rosa, toque no Som. Aperte Rodar. Depois, toque no cachorro. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a02-p02). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/cade-o-passaro.storyboard.md."
     },
     {
       "key": "ponte-parte-2",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Escolha o cachorro embaixo do palco. Toque em Cena Viva para abrir as gavetas. Ponha o Ao tocar e o Som. Aperte Rodar e toque no cachorro. Funcionou? Toque em Verificar projeto."
+        "text": "Escolha o cachorro embaixo do palco. Em Quando, toque no Ao tocar. Em Som, toque no Som. Aperte Rodar e toque no cachorro. Funcionou? Toque em Verificar projeto."
       }
     },
     {
@@ -255,7 +255,7 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Agora escolha o pássaro. Ponha outro Ao tocar e o Pular. Aperte Rodar e toque nos dois. Funcionou? Toque em Verificar projeto."
+        "text": "Agora escolha o pássaro. Ponha outro Ao tocar. Em Mover, toque no Pular. Aperte Rodar e toque nos dois. Funcionou? Toque em Verificar projeto."
       }
     },
     {

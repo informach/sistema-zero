@@ -4,6 +4,13 @@ import type { RoomArtifactSource } from '../../domain/ports/room-artifact-source
 import type { RoomOriginHold } from '../../domain/ports/room-origin-resolver.port'
 import { roomOriginKey } from '../persistence/drizzle/room-origin'
 
+/** O id do projeto que a cópia selada da origem tem de ter (no rascunho da aula, o bloco). */
+export function sealedCopyProjectId(origin: RoomOrigin): string | null {
+  if (origin.kind === 'saved-project') return origin.projectId
+  if (origin.kind === 'school-lesson-draft') return origin.blockId
+  return null
+}
+
 /** O que o servidor conferiu e compilou de uma cópia selada: o que a sala roda e os jogadores abrem. */
 export interface SavedProjectArtifact {
   readonly project: { readonly id: string } & Record<string, unknown>

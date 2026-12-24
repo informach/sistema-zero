@@ -36,6 +36,9 @@ export class ConstructionTeamPolicy implements HostingPolicy {
     origin?: RoomOrigin
     now?: Date
   }): Promise<HostingDecision> {
+    // O rascunho da aula da escola só abre pela regra da escola (a sessão do crachá).
+    if (input.origin?.kind === 'school-lesson-draft')
+      return { allowed: false, reason: 'HOSTING_UNAVAILABLE' }
     // O projeto salvo é privado de quem o fez: só o próprio autor (perfil) abre a sala dele.
     if (
       input.origin?.kind === 'saved-project' &&

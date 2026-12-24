@@ -145,8 +145,6 @@ const COMECAR = 'sz_frame_cv_comecar'
 const TOCAR = 'sz_frame_cv_tocar'
 const VERIFICAR = 'Funcionou? Toque em Verificar projeto.'
 const ENVIAR = 'Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar.'
-/** Todo mundo passa pela mesma porta na paleta do Explorador. */
-const ABRIR = 'Toque em Cena Viva para abrir as gavetas.'
 
 // ── 1. O robô explorador ─────────────────────────────────────────────────────────────────────
 const trilhaDoRobo = (passos?: string[], foguete: Ator = ['foguete', 4, 2]) =>
@@ -685,7 +683,7 @@ export const CURSOS: readonly CursoExplorador[] = [
       {
         titulo: 'A primeira ordem',
         objetivo: 'Pôr o Começar e o Andar e fazer o robô subir uma casa.',
-        ponte: `${ABRIR} Em Quando, toque no Começar. Em Mover, toque no Andar. Troque a seta para cima. Aperte Rodar. ${VERIFICAR}`,
+        ponte: `Em Quando, toque no Começar. Em Mover, toque no Andar. Troque a seta para cima. Aperte Rodar. ${VERIFICAR}`,
         depois: trilhaDoRobo([andar('cima', 1)]),
         objetivos: [ROBO.sobe],
         quiz: {
@@ -790,14 +788,14 @@ export const CURSOS: readonly CursoExplorador[] = [
       {
         titulo: 'O cachorro responde',
         objetivo: 'Fazer o cachorro soltar um som quando alguém toca nele.',
-        ponte: `Escolha o cachorro embaixo do palco. ${ABRIR} Ponha o Ao tocar e o Som. Aperte Rodar e toque no cachorro. ${VERIFICAR}`,
+        ponte: `Escolha o cachorro embaixo do palco. Em Quando, toque no Ao tocar. Em Som, toque no Som. Aperte Rodar e toque no cachorro. ${VERIFICAR}`,
         depois: cade(late),
         objetivos: [CADE.late],
       },
       {
         titulo: 'O pássaro também responde',
         objetivo: 'Dar ao pássaro um programa só dele.',
-        ponte: `Agora escolha o pássaro. Ponha outro Ao tocar e o Pular. Aperte Rodar e toque nos dois. ${VERIFICAR}`,
+        ponte: `Agora escolha o pássaro. Ponha outro Ao tocar. Em Mover, toque no Pular. Aperte Rodar e toque nos dois. ${VERIFICAR}`,
         depois: cade(late, pula),
         objetivos: [CADE.late, CADE.pula],
         quiz: {
@@ -837,7 +835,7 @@ export const CURSOS: readonly CursoExplorador[] = [
       {
         titulo: 'O susto do seu jeito',
         objetivo: 'Escolher a carinha do pássaro e quanto tempo ele some. Depois, enviar.',
-        ponte: `Toque no Pular do pássaro e ponha a Carinha. Escolha a que você quiser. Se quiser, mude o Esperar. ${ENVIAR}`,
+        ponte: `Toque no Pular do pássaro. Em Jeito, toque na Carinha. Escolha a que você quiser. Se quiser, mude o Esperar. ${ENVIAR}`,
         depois: cade(
           late,
           tocar('passaro', 'eu.pular();', 'eu.cara("surpreso");'),
@@ -901,7 +899,7 @@ export const CURSOS: readonly CursoExplorador[] = [
       {
         titulo: 'O bloco que repete',
         objetivo: 'Pôr um Andar dentro do Repetir e contar as casas.',
-        ponte: `${ABRIR} Ponha o Começar. Em Repetir e decidir, toque no Repetir. Em Mover, toque no Andar. Aperte Rodar e conte. ${VERIFICAR}`,
+        ponte: `Em Quando, toque no Começar. Em Repetir e decidir, toque no Repetir. Em Mover, toque no Andar. Aperte Rodar e conte. ${VERIFICAR}`,
         depois: lagoa(...repetir('2', andar('direita', 1))),
         objetivos: [PEIXE.repete, PEIXE.anda],
         quiz: {
@@ -999,14 +997,14 @@ export const CURSOS: readonly CursoExplorador[] = [
       {
         titulo: 'Mais uma estrela',
         objetivo: 'Fazer o placar subir quando alguém toca na estrela.',
-        ponte: `Escolha a estrela embaixo do palco. ${ABRIR} Ponha o Ao tocar e, em Cena, o Mais estrelas. Aperte Rodar e toque na estrela. ${VERIFICAR}`,
+        ponte: `Escolha a estrela embaixo do palco. Em Quando, toque no Ao tocar. Em Cena, toque no Mais estrelas. Aperte Rodar e toque na estrela. ${VERIFICAR}`,
         depois: placar(maisUma),
         objetivos: [PLACAR.mais],
       },
       {
         titulo: 'O pássaro pega uma',
         objetivo: 'Fazer o placar descer quando alguém toca no pássaro.',
-        ponte: `Agora escolha o pássaro. Ponha o Ao tocar e o Menos estrelas. Aperte Rodar. Ganhe duas estrelas e toque no pássaro. ${VERIFICAR}`,
+        ponte: `Agora escolha o pássaro. Ponha o Ao tocar. Em Cena, toque no Menos estrelas. Aperte Rodar. Ganhe duas estrelas e toque no pássaro. ${VERIFICAR}`,
         depois: placar(maisUma, menosUma),
         objetivos: [PLACAR.mais, PLACAR.menos],
       },
@@ -1036,7 +1034,7 @@ export const CURSOS: readonly CursoExplorador[] = [
       {
         titulo: 'Três e acabou',
         objetivo: 'Fazer uma festa e terminar o jogo com três estrelas.',
-        ponte: `Com o gato escolhido, ponha o Juntar e troque para três. Embaixo dele, o Som e o Fim. Aperte Rodar e encha o placar. ${VERIFICAR}`,
+        ponte: `Com o gato escolhido, em Quando, toque no Juntar. Troque para três. Embaixo dele, o Som e, em Cena, o Fim. Aperte Rodar e encha o placar. ${VERIFICAR}`,
         depois: placar(maisUma, menosUma, comecaComUma, tresEAcabou),
         objetivos: [PLACAR.mais, PLACAR.menos, PLACAR.meta, PLACAR.fim],
       },
@@ -1044,7 +1042,7 @@ export const CURSOS: readonly CursoExplorador[] = [
         titulo: 'As suas regras',
         livre: true,
         objetivo: 'Mudar uma regra do placar e enviar.',
-        ponte: `Mude um número do placar e jogue de novo. Ficou mais fácil ou mais difícil? ${ENVIAR}`,
+        ponte: `Mude um número do placar e jogue de novo. Para achar um bloco, arraste a mesa com o dedo. Ficou mais fácil ou mais difícil? ${ENVIAR}`,
         depois: placar(
           tocar('estrela', 'eu.acrescentarEstrelas(1);'),
           tocar('passaro', 'eu.retirarEstrelas(2);'),
@@ -1102,7 +1100,7 @@ export const CURSOS: readonly CursoExplorador[] = [
       {
         titulo: 'Começa no escuro',
         objetivo: 'Apagar a luz quando o jogo começa.',
-        ponte: `Escolha a lâmpada. ${ABRIR} Ponha o Começar e, em Jeito, o Acender. Toque na lâmpada do bloco e escolha a apagada. Aperte Rodar. ${VERIFICAR}`,
+        ponte: `Escolha a lâmpada. Em Quando, toque no Começar. Em Jeito, toque no Acender. Toque na lâmpada do bloco e escolha a apagada. Aperte Rodar. ${VERIFICAR}`,
         depois: noite(apaga),
         objetivos: [FOGUETE.escuro],
       },
@@ -1123,7 +1121,7 @@ export const CURSOS: readonly CursoExplorador[] = [
       {
         titulo: 'A pergunta do foguete',
         objetivo: 'Usar o Se para o foguete subir só com a luz acesa.',
-        ponte: `Escolha o foguete. Ponha o Ao tocar, o Se e o Andar. Troque a seta para cima e o número para três. Aperte Rodar, acenda a luz e toque no foguete. ${VERIFICAR}`,
+        ponte: `Escolha o foguete. Ponha o Ao tocar. Em Repetir e decidir, toque no Se. Dentro dele, ponha o Andar. Troque a seta para cima e o número para três. Aperte Rodar, acenda a luz e toque no foguete. ${VERIFICAR}`,
         depois: noite(apaga, acende, gostaDaLuz, tocar('foguete', ...soComLuz)),
         objetivos: [FOGUETE.escuro, FOGUETE.luz, FOGUETE.se],
         quiz: {
@@ -1146,7 +1144,7 @@ export const CURSOS: readonly CursoExplorador[] = [
       {
         titulo: 'Pula até a luz acender',
         objetivo: 'Usar o Repetir até para o pássaro pular enquanto está escuro.',
-        ponte: `Escolha o pássaro. Ponha o Começar, o Repetir até e o Pular. Aperte Rodar. Quando você acender a luz, ele para? ${VERIFICAR}`,
+        ponte: `Escolha o pássaro. Ponha o Começar. Em Repetir e decidir, toque no Repetir até. Dentro dele, ponha o Pular. Aperte Rodar. Quando você acender a luz, ele para? ${VERIFICAR}`,
         depois: noite(apaga, acende, gostaDaLuz, tocar('foguete', ...soComLuz), chamaALuz),
         objetivos: [FOGUETE.luz, FOGUETE.se, FOGUETE.ate, FOGUETE.pulando],
       },
@@ -1209,7 +1207,7 @@ export const CURSOS: readonly CursoExplorador[] = [
       {
         titulo: 'O sapo pede ajuda',
         objetivo: 'Fazer o sapo soltar um som e enviar um coração.',
-        ponte: `Escolha o sapo. ${ABRIR} Ponha o Ao tocar, o Som e, em Cena, o Enviar. Troque a figura para o coração. Aperte Rodar e toque no sapo. ${VERIFICAR}`,
+        ponte: `Escolha o sapo. Em Quando, toque no Ao tocar. Ponha o Som e, em Cena, o Enviar. Troque a figura para o coração. Aperte Rodar e toque no sapo. ${VERIFICAR}`,
         depois: resgate(pedeAjuda),
         objetivos: [RESGATE.som, RESGATE.envia],
         quiz: {
@@ -1231,21 +1229,21 @@ export const CURSOS: readonly CursoExplorador[] = [
       {
         titulo: 'O robô recebe o coração',
         objetivo: 'Fazer o robô ir até o sapo quando o coração chega.',
-        ponte: `Escolha o robô. Ponha o Receber e troque para o coração. Em Mover, toque no Ir até e escolha o sapo. Aperte Rodar e toque no sapo. ${VERIFICAR}`,
+        ponte: `Escolha o robô. Em Quando, toque no Receber e troque para o coração. Em Mover, toque no Ir até e escolha o sapo. Aperte Rodar e toque no sapo. ${VERIFICAR}`,
         depois: resgate(pedeAjuda, vaiAjudar),
         objetivos: [RESGATE.som, RESGATE.envia, RESGATE.chega],
       },
       {
         titulo: 'Outro lugar',
         objetivo: 'Mudar para a floresta quando o robô encosta no sapo.',
-        ponte: `Com o robô escolhido, ponha o Encostar e escolha o sapo. Embaixo, o Mudar cena com a floresta. Aperte Rodar e toque no sapo. ${VERIFICAR}`,
+        ponte: `Com o robô escolhido, ponha o Encostar e escolha o sapo. Em Cena, toque no Mudar cena e escolha a floresta. Aperte Rodar e toque no sapo. ${VERIFICAR}`,
         depois: resgate(pedeAjuda, vaiAjudar, trocaDeLugar),
         objetivos: [RESGATE.chega, RESGATE.muda],
       },
       {
         titulo: 'A festa na floresta',
         objetivo: 'Fazer o sapo comemorar quando a floresta aparece.',
-        ponte: `Escolha o sapo. Ponha o Na cena e troque para a floresta. Embaixo, o Pular. Aperte Rodar e toque no sapo. ${VERIFICAR}`,
+        ponte: `Escolha o sapo. Em Quando, toque no Na cena e troque para a floresta. Embaixo, o Pular. Aperte Rodar e toque no sapo. ${VERIFICAR}`,
         depois: resgate(pedeAjuda, vaiAjudar, trocaDeLugar, festaDoSapo),
         objetivos: [RESGATE.chega, RESGATE.muda, RESGATE.festa],
       },
@@ -1308,7 +1306,7 @@ export const CURSOS: readonly CursoExplorador[] = [
       {
         titulo: 'Sobe!',
         objetivo: 'Fazer o foguete subir duas alturas.',
-        ponte: `Escolha o foguete. ${ABRIR} Ponha o Começar e o Andar. Troque a seta para subir e o número para dois. Aperte Rodar. ${VERIFICAR}`,
+        ponte: `Escolha o foguete. Em Quando, toque no Começar. Em Mover, toque no Andar. Troque a seta para subir e o número para dois. Aperte Rodar. ${VERIFICAR}`,
         depois: mesa([comecar('foguete', voo[0]!)]),
         objetivos: [MESA.sobe],
       },
@@ -1329,7 +1327,7 @@ export const CURSOS: readonly CursoExplorador[] = [
       {
         titulo: 'Encostou, ganhou',
         objetivo: 'Ganhar a estrela, tocar um som e terminar o jogo.',
-        ponte: `Em Quando, toque no Encostar e confira a estrela. Embaixo, ponha o Ganhar estrela, o Som e o Fim. Aperte Rodar. ${VERIFICAR}`,
+        ponte: `Escolha o foguete. Em Quando, toque no Encostar e confira a estrela. Embaixo, ponha o Ganhar estrela, o Som e o Fim. Aperte Rodar. ${VERIFICAR}`,
         depois: mesa([comecar('foguete', ...voo), ganhou]),
         objetivos: [MESA.pousa, MESA.ganha],
       },
@@ -1410,7 +1408,7 @@ export const CURSOS: readonly CursoExplorador[] = [
       {
         titulo: 'O desenho entra no jogo',
         objetivo: 'Fazer o seu personagem andar uma casa a cada toque.',
-        ponte: `Escolha o seu personagem embaixo do palco. ${ABRIR} Ponha o Ao tocar e o Andar. Aperte Rodar e toque no seu desenho. ${VERIFICAR}`,
+        ponte: `Escolha o seu personagem embaixo do palco. Em Quando, toque no Ao tocar. Em Mover, toque no Andar. Aperte Rodar e toque no seu desenho. ${VERIFICAR}`,
         depois: meuJogo([heroiAnda]),
         objetivos: [MEU.anda],
       },
@@ -1534,11 +1532,8 @@ export function aulasDoCurso(curso: CursoExplorador) {
   })
 }
 
-/** O recado do passo. Ao voltar, a criança encontra as gavetas fechadas: a aula 2 abre de novo. */
-export const ponteDoPasso = (curso: CursoExplorador, passo: number) =>
-  passo && curso.aulas.some(({ desde }) => desde === passo)
-    ? `${ABRIR} ${curso.passos[passo]!.ponte}`
-    : curso.passos[passo]!.ponte
+/** O recado do passo. */
+export const ponteDoPasso = (curso: CursoExplorador, passo: number) => curso.passos[passo]!.ponte
 
 const dialogo = (key: string, text: string) => ({
   key,

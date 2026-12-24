@@ -153,8 +153,8 @@ export function Shell({
                   <div key={projectId} className="min-h-0 w-full flex-1">
                     <ModeArea projectMode={projectMode} projectId={projectId} />
                   </div>
-                  {/* Faísca: sem a barra de baixo (Mensagens, Problemas, Investigar…). */}
-                  {config.faisca ? null : <ClassicDock />}
+                  {/* Some sozinha onde não tem aba (Faísca e, nos blocos, Explorador). */}
+                  <ClassicDock />
                 </main>
               ) : (
                 <main className="flex min-h-0 flex-1 flex-col">

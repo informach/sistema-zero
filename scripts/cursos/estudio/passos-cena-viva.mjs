@@ -170,7 +170,20 @@ async function percorrer(slug) {
         .tap({ position: { x: 36, y: 32 } }),
     campo: async (tipo, qual, campo, opcao) => {
       const blocos = p.locator(`${MESA} g.${tipo}:not(.blocklyFlyout *)`)
-      await blocos.nth(qual).locator(':scope > .blocklyDropdownField').nth(campo).tap()
+      const alvo = blocos.nth(qual).locator(':scope > .blocklyDropdownField').nth(campo)
+      // Com muitos programas, o bloco pode estar fora da mesa: a criança arrasta até achar.
+      const mesa = await p.locator('svg.blocklySvg').first().boundingBox()
+      const { x, y, height } = await alvo.boundingBox()
+      const [dx, dy] = [
+        x < mesa.x + 100 ? x - mesa.x - 160 : 0,
+        y < mesa.y + 8 || y + height > mesa.y + mesa.height ? y - mesa.y - mesa.height / 2 : 0,
+      ]
+      if (dx || dy) {
+        await p.mouse.move(mesa.x + mesa.width / 2, mesa.y + mesa.height / 2)
+        await p.mouse.wheel(dx, dy)
+        await espera()
+      }
+      await alvo.tap()
       await espera()
       const itens = p.locator(
         '.blocklyDropDownDiv [role="option"], .blocklyDropDownDiv .blocklyMenuItem',
@@ -247,10 +260,6 @@ async function percorrer(slug) {
       await p.goto(`${base}/aula?faixa=${FAIXA}&aula=${slug}/aula-${n}`, { timeout: 60000 })
       await p.getByRole('treeitem').first().waitFor({ timeout: 20000 })
       await espera(1800)
-      // No Explorador as gavetas ficam dentro da linha amarela, fechada: é o primeiro toque da fala.
-      if (FAIXA === 'explorador')
-        await p.getByRole('treeitem', { name: 'Cena Viva', exact: true }).tap()
-      await espera()
     }
     await abrir(1)
     for (const [i, toques] of PASSOS[slug].entries()) {

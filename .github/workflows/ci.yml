@@ -1771,7 +1771,10 @@ jobs:
     runs-on: ubuntu-24.04
     # O Turtle e o Pygame Zero (MP-22) montam a distribuição Python das provas e rodam nos três
     # navegadores.
-    timeout-minutes: 40
+    # 24/12/2026: 40 → 75. Sozinhos, o Raylib 2D e 3D (simulador de quatro telas, ~7 min) levaram o
+    # job a 25 min e a sala da turma no tablet da escola a 27 min; juntos passavam de 40 e o job era
+    # cancelado no meio do Raylib (run 51502851766), sem nenhum caso reprovado.
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v5
 
@@ -1868,6 +1871,17 @@ jobs:
         run: |
           bunx playwright test --config playwright.multiplayer-online-kids.config.ts --project=chromium
           bunx playwright test --config playwright.multiplayer-online-kids.config.ts --project=webkit
+
+      # Multiplayer na escola: a autora (sessão do crachá emitida pelo Auth) abre a sala da turma no
+      # editor, na aba "Jogar com a turma", com a cópia selada do rascunho da aula; o colega da turma
+      # entra pela página real do tablet no app Kids, a aluna de outra turma é recusada (também no
+      # ambiente Python da sala) e a escola tira e encerra pelo cliente real do serviço das escolas.
+      - name: Sala da turma no tablet da escola
+        working-directory: packages/studio
+        env:
+          E2E_PREBUILT: '1'
+          E2E_PORT: '5196'
+        run: bunx playwright test --config playwright.multiplayer-online-school.config.ts
 
       # MP-47 e MP-48: as telas do responsável e do Admin com o BFF, a borda e o serviço de salas de
       # verdade (o ensaio `multiplayer/tests/e2e/supervision-stack.ts`). O Família fixa o próprio
@@ -1983,6 +1997,7 @@ jobs:
           path: |
             packages/studio/.cache/multiplayer-online-results
             packages/studio/.cache/multiplayer-online-kids-results
+            packages/studio/.cache/multiplayer-online-school-results
             packages/studio/.cache/python-turtle-online-results
             packages/studio/.cache/python-pgzero-online-results
             packages/studio/.cache/python-online-kids-results

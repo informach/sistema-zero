@@ -11,12 +11,15 @@ import { useProRun, useProRunApi } from '../../state/proRun'
 import { type ClassicDockTab, useUIStore } from '../../state/uiStore'
 import { useStudioConfig } from '../../studio/config'
 import { useT } from '../../studio/i18n'
-import { useStudioMultiplayerChild, useStudioMultiplayerLab } from '../../studio/multiplayer-lab'
+import {
+  useStudioMultiplayerChild,
+  useStudioMultiplayerLab,
+  useStudioMultiplayerSchool,
+} from '../../studio/multiplayer-lab'
 import { useStudioTutor } from '../../studio/tutor'
 import { ConsolePanel } from '../console/ConsolePanel'
+import { type ClassicDockOpenTab as OpenTab, useClassicDockTabs } from './classicDockTabs'
 import { SectionErrorFallback } from './ErrorViews'
-
-type OpenTab = Exclude<ClassicDockTab, 'closed'>
 
 // As abas Investigar, Desempenho e Meus testes só baixam os painéis quando a criança abre uma delas (o pacote
 // de abertura do modo Blocos tem teto). Os painéis cuidam de si: a moldura de erro e o "fechar a
@@ -51,7 +54,7 @@ export function ClassicDock({
 }: {
   variant?: 'drawer' | 'tab'
   onRevealBlock?: () => void
-}): JSX.Element {
+}): JSX.Element | null {
   const t = useT()
   const config = useStudioConfig()
   const tutor = useStudioTutor()
@@ -62,9 +65,9 @@ export function ClassicDock({
   const multiplayerLab = useStudioMultiplayerLab()
   // MP-45: a criança que pode abrir salas vê a aba "Jogar junto" (sem o laboratório).
   const multiplayerChild = useStudioMultiplayerChild() && !multiplayerLab
-  const multiplayerInstalled = useProjectStore((s) =>
-    Boolean(s.project?.installedExtensions?.some((extension) => extension.id === 'multiplayer')),
-  )
+  // Multiplayer na escola: a mesma aba, como "Jogar com a turma" (Estúdio da aula do tablet).
+  const multiplayerSchool = useStudioMultiplayerSchool() && multiplayerChild
+  const playTogetherKey = multiplayerSchool ? 'pro.dock.playWithClass' : 'pro.dock.playTogether'
   const selected = useUIStore((s) => s.classicDock)
   const setSelected = useUIStore((s) => s.setClassicDock)
   // Arquiteto (proposta visual de 11/12/2026, prancha F1): os casos de teste ficam à vista junto do
@@ -110,18 +113,7 @@ export function ClassicDock({
     })),
   )
   const subject = python ? 'program' : 'game'
-  // Investigar, Desempenho e Meus testes (proposta aprovada em 20/11/2026), no JavaScript e no
-  // Python clássicos.
-  const tabs: OpenTab[] = [
-    ...(config.console ? (['console'] as const) : []),
-    'problems',
-    'investigate',
-    'performance',
-    'tests',
-    ...((multiplayerLab || multiplayerChild) && multiplayerInstalled
-      ? (['multiplayer'] as const)
-      : []),
-  ]
+  const tabs = useClassicDockTabs()
   const tabMode = variant === 'tab'
   // No estreito a aba "Mensagens" está sempre aberta: a escolhida, ou a primeira.
   const active: ClassicDockTab = tabs.includes(selected as OpenTab)
@@ -151,7 +143,7 @@ export function ClassicDock({
     construtor && tab === 'investigate'
       ? t('pro.dock.values')
       : multiplayerChild && tab === 'multiplayer'
-        ? t('pro.dock.playTogether')
+        ? t(playTogetherKey)
         : t(tab === 'console' ? `pro.dock.messages.${subject}` : `pro.dock.${tab}`)
   const abriuOsValores = useRef(false)
   useEffect(() => {
@@ -169,6 +161,7 @@ export function ClassicDock({
       s.investigating,
   )
 
+  if (tabs.length === 0) return null
   return (
     <section
       className="sz-pro-dock sz-classic-dock"
@@ -361,7 +354,7 @@ export function ClassicDock({
               fallback={(props) => (
                 <SectionErrorFallback
                   {...props}
-                  title={t(multiplayerChild ? 'pro.dock.playTogether' : 'pro.dock.multiplayer')}
+                  title={t(multiplayerChild ? playTogetherKey : 'pro.dock.multiplayer')}
                 />
               )}
             >

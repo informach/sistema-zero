@@ -6,14 +6,14 @@
   "blocks": [
     {
       "key": "video-parte-4",
-      "plannedVideo": "Título: A virada\n\nOi! O nosso peixe já vai e volta. Repare na volta. O que está engraçado? Ele está nadando de ré! Eu abro as gavetas. Na roxa está o Virar: ele olha para o outro lado. Eu levo o Virar para dentro, embaixo do primeiro Andar. E ponho outro Virar no fim, para ele começar a volta seguinte do lado certo. Vai, vira, volta, vira! Agora é a sua vez! Toque em Cena Viva para abrir as gavetas. Na gaveta roxa, toque no Virar. Leve o bloco para baixo do primeiro Andar. Ponha outro Virar embaixo do segundo Andar. Aperte Rodar. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a03-p04). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-peixe-vai-e-volta.storyboard.md."
+      "plannedVideo": "Título: A virada\n\nOi! O nosso peixe já vai e volta. Repare na volta. O que está engraçado? Ele está nadando de ré! Na roxa está o Virar: ele olha para o outro lado. Eu levo o Virar para dentro, embaixo do primeiro Andar. E ponho outro Virar no fim, para ele começar a volta seguinte do lado certo. Vai, vira, volta, vira! Agora é a sua vez! Na gaveta roxa, toque no Virar. Leve o bloco para baixo do primeiro Andar. Ponha outro Virar embaixo do segundo Andar. Aperte Rodar. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a03-p04). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-peixe-vai-e-volta.storyboard.md."
     },
     {
       "key": "ponte-parte-4",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Toque em Cena Viva para abrir as gavetas. Em Jeito, toque no Virar. Leve para dentro do Repetir, embaixo do primeiro Andar. Ponha outro Virar embaixo do segundo. Aperte Rodar. Funcionou? Toque em Verificar projeto."
+        "text": "Em Jeito, toque no Virar. Leve para dentro do Repetir, embaixo do primeiro Andar. Ponha outro Virar embaixo do segundo. Aperte Rodar. Funcionou? Toque em Verificar projeto."
       }
     },
     {

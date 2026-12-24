@@ -36,6 +36,7 @@ export const multiplayerRuntimeSource = `(function () {
     deleteProperty: function () { return false; },
   });
   var companion = Object.freeze({
+    /** @param {unknown} context */
     attachRun: function (context) {
       warnOnce();
       return context;

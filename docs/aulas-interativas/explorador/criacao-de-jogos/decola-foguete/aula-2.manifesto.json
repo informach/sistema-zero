@@ -6,14 +6,14 @@
   "blocks": [
     {
       "key": "video-parte-5",
-      "plannedVideo": "Título: A pergunta do foguete\n\nOi! O nosso jogo começa no escuro e acende com um toque. Agora é a vez do foguete. Ele só pode subir no claro. Eu escolho o foguete. Abro as gavetas. Ponho um Ao tocar. E este é o Se. Ele faz uma pergunta. Ele pergunta se a luz está acesa. Só quando a resposta é sim, ele faz o que está dentro. Dentro dele, o Andar. Seta para cima, três casas. Com a luz acesa, o que acontece quando eu toco no foguete? Decolou! Agora é a sua vez! Escolha o foguete. Toque em Cena Viva para abrir as gavetas. Na gaveta amarela, toque no Ao tocar. Na laranja, toque no Se. Na azul, toque no Andar. Mude a seta para cima e o número para três. Aperte Rodar. Toque na lâmpada e, em seguida, no foguete. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a05-p05). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/decola-foguete.storyboard.md."
+      "plannedVideo": "Título: A pergunta do foguete\n\nOi! O nosso jogo começa no escuro e acende com um toque. Agora é a vez do foguete. Ele só pode subir no claro. Eu escolho o foguete. Ponho um Ao tocar. E este é o Se. Ele faz uma pergunta. Ele pergunta se a luz está acesa. Só quando a resposta é sim, ele faz o que está dentro. Dentro dele, o Andar. Seta para cima, três casas. Com a luz acesa, o que acontece quando eu toco no foguete? Decolou! Agora é a sua vez! Escolha o foguete. Na gaveta amarela, toque no Ao tocar. Na laranja, toque no Se. Na azul, toque no Andar. Mude a seta para cima e o número para três. Aperte Rodar. Toque na lâmpada e, em seguida, no foguete. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a05-p05). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/decola-foguete.storyboard.md."
     },
     {
       "key": "ponte-parte-5",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Toque em Cena Viva para abrir as gavetas. Escolha o foguete. Ponha o Ao tocar, o Se e o Andar. Troque a seta para cima e o número para três. Aperte Rodar, acenda a luz e toque no foguete. Funcionou? Toque em Verificar projeto."
+        "text": "Escolha o foguete. Ponha o Ao tocar. Em Repetir e decidir, toque no Se. Dentro dele, ponha o Andar. Troque a seta para cima e o número para três. Aperte Rodar, acenda a luz e toque no foguete. Funcionou? Toque em Verificar projeto."
       }
     },
     {
@@ -75,7 +75,7 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Escolha o pássaro. Ponha o Começar, o Repetir até e o Pular. Aperte Rodar. Quando você acender a luz, ele para? Funcionou? Toque em Verificar projeto."
+        "text": "Escolha o pássaro. Ponha o Começar. Em Repetir e decidir, toque no Repetir até. Dentro dele, ponha o Pular. Aperte Rodar. Quando você acender a luz, ele para? Funcionou? Toque em Verificar projeto."
       }
     },
     {

@@ -6,14 +6,14 @@
   "blocks": [
     {
       "key": "video-parte-4",
-      "plannedVideo": "Título: Outro lugar\n\nOi! O robô já chega até o sapo. Agora ele leva o sapo para casa! Isso! Eu escolho o robô. Abro as gavetas. O Encostar espera os dois ficarem juntinhos. Ele precisa encostar no sapo. E o Mudar cena troca o lugar da história. Eu escolho a floresta. Em que momento a floresta aparece? Na hora do encontro! Agora é a sua vez! Escolha o robô. Toque em Cena Viva para abrir as gavetas. Na gaveta amarela, toque no Encostar. Escolha o sapo no bloco. Na verde, toque no Mudar cena. Mude para a floresta. Aperte Rodar. Depois, toque no sapo do palco. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a06-p04). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-resgate-do-sapo.storyboard.md."
+      "plannedVideo": "Título: Outro lugar\n\nOi! O robô já chega até o sapo. Agora ele leva o sapo para casa! Isso! Eu escolho o robô. O Encostar espera os dois ficarem juntinhos. Ele precisa encostar no sapo. E o Mudar cena troca o lugar da história. Eu escolho a floresta. Em que momento a floresta aparece? Na hora do encontro! Agora é a sua vez! Escolha o robô. Na gaveta amarela, toque no Encostar. Escolha o sapo no bloco. Na verde, toque no Mudar cena. Mude para a floresta. Aperte Rodar. Depois, toque no sapo do palco. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a06-p04). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-resgate-do-sapo.storyboard.md."
     },
     {
       "key": "ponte-parte-4",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Toque em Cena Viva para abrir as gavetas. Com o robô escolhido, ponha o Encostar e escolha o sapo. Embaixo, o Mudar cena com a floresta. Aperte Rodar e toque no sapo. Funcionou? Toque em Verificar projeto."
+        "text": "Com o robô escolhido, ponha o Encostar e escolha o sapo. Em Cena, toque no Mudar cena e escolha a floresta. Aperte Rodar e toque no sapo. Funcionou? Toque em Verificar projeto."
       }
     },
     {
@@ -25,7 +25,7 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Escolha o sapo. Ponha o Na cena e troque para a floresta. Embaixo, o Pular. Aperte Rodar e toque no sapo. Funcionou? Toque em Verificar projeto."
+        "text": "Escolha o sapo. Em Quando, toque no Na cena e troque para a floresta. Embaixo, o Pular. Aperte Rodar e toque no sapo. Funcionou? Toque em Verificar projeto."
       }
     },
     {

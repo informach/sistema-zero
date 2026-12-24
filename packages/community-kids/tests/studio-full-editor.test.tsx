@@ -310,7 +310,12 @@ test('Cena Viva da faixa (C7b-a): a Faísca abre um projeto da Cena Viva no jeit
     ...tier,
     cenaViva: 'explorador',
   } as unknown as StudioTier)
-  expect(explorador?.features).toMatchObject({ faisca: false, blockWords: true })
+  // e as gavetas direto na coluna (`explorador`), como no bloco de aula.
+  expect(explorador?.features).toMatchObject({
+    faisca: false,
+    blockWords: true,
+    explorador: true,
+  })
   expect(explorador?.allowedModes).toEqual(['blocks'])
   // Nas outras faixas, nada muda.
   expect((await editorPropsFor(cena, tier))?.features).toMatchObject({

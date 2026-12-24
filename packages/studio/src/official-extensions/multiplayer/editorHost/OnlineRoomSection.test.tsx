@@ -43,7 +43,7 @@ function adapter(overrides: Partial<StudioMultiplayerOnline> = {}) {
 function mount(
   online: StudioMultiplayerOnline,
   supported = true,
-  variant: 'team' | 'child' = 'team',
+  variant: 'team' | 'child' | 'school' = 'team',
 ) {
   const stores = createStudioStores({ persistence: 'none' })
   stores.project.setState({ project: createEmptyProject('projeto-online', 'Jogo') })
@@ -92,6 +92,67 @@ describe('a aba "Jogar junto" da criança (MP-45)', () => {
     const { shortInvitationLink } = await import('./playTogetherCopy')
     expect(shortInvitationLink(`https://kids.sistemazero.com.br/sala#${'k'.repeat(43)}`)).toBe(
       'kids.sistemazero.com.br/sala#kkkkkkkk…',
+    )
+  })
+})
+
+describe('a aba "Jogar com a turma" do tablet da escola (Multiplayer na escola)', () => {
+  it('as recusas da escola viram a frase do aluno, sem convite, código nem equipe', async () => {
+    for (const [refusal, text] of [
+      [
+        'SPACE_FORBIDDEN',
+        'As salas de jogo da sua turma não estão abertas agora. Seu projeto foi preservado.',
+      ],
+      ['ACCESS_ENDED', 'O tempo do tablet acabou. A sala fechou, e seu projeto foi preservado.'],
+      [
+        'SCHOOL_ROOM_NOT_SAVED',
+        'Seu jogo ainda está sendo guardado. Espere um pouco e tente de novo.',
+      ],
+      [
+        'SCHOOL_WALL_RECORDED_VOICE',
+        'Este projeto tem a sua voz gravada. Para jogar com a turma, tire as falas gravadas antes.',
+      ],
+    ] as const) {
+      const invited: string[] = []
+      const { online, created } = adapter({
+        classroom: { className: '5º A' },
+        async createRoom(input) {
+          created.push(input.projectId)
+          throw new OnlineRoomRefusal(refusal)
+        },
+        async issueInvitation() {
+          invited.push('convite')
+          throw new OnlineRoomRefusal('FORBIDDEN')
+        },
+      })
+      mount(online, true, 'school')
+      expect(screen.getByRole('region', { name: 'Jogar com a turma' })).toBeTruthy()
+      expect(screen.getByRole('heading', { name: 'Jogar com a turma' })).toBeTruthy()
+      expect(
+        screen.getByText(
+          'Abra uma sala com este jogo. Os colegas da sua turma veem a sala e pedem para entrar, e você aprova. Cada pessoa joga no próprio tablet. A sala usa a última versão salva do seu projeto.',
+        ),
+      ).toBeTruthy()
+      expect(screen.queryByRole('textbox') === null).toBe(true)
+      fireEvent.click(screen.getByRole('button', { name: 'Abrir a sala online' }))
+      await waitFor(() => {
+        expect(screen.getByRole('status').textContent).toBe(text)
+      })
+      expect(created).toEqual(['projeto-online'])
+      expect(invited).toEqual([])
+      expect(document.body.textContent?.includes('equipe')).toBe(false)
+      expect(document.body.textContent?.includes('link')).toBe(false)
+      cleanup()
+    }
+  })
+
+  it('o texto da turma: o nome da turma vem do host; sem ele, "da sua turma"', async () => {
+    const { playWithClassText } = await import('./playTogetherCopy')
+    expect(playWithClassText('class.text', { className: '5º A' })).toBe(
+      'A sala aparece em "Salas da turma" para os colegas do 5º A. Ninguém de fora da turma entra.',
+    )
+    expect(playWithClassText('requests.class', { ago: 'pediu agora' })).toBe(
+      'da sua turma, pediu agora',
     )
   })
 })

@@ -294,8 +294,6 @@ test.describe('Cena Viva no Explorador', () => {
     const button = (name: string) => page.getByRole('button', { name, exact: true })
     const drawer = (name: string) => page.getByRole('treeitem', { name, exact: true })
     const add = async (category: string, label: RegExp) => {
-      if (category === 'Quando' && !(await drawer(category).isVisible()))
-        await drawer('Cena Viva').tap()
       await drawer(category).tap()
       await page
         .locator('.blocklyFlyout g.blocklyDraggable:visible')
@@ -311,6 +309,16 @@ test.describe('Cena Viva no Explorador', () => {
       .first()
       .tap()
     await button('Pôr um personagem').waitFor()
+    // As gavetas direto na coluna, sem a linha Cena Viva, e sem a barra de baixo (24/12/2026).
+    await expect(page.locator('.blocklyToolbox').getByRole('treeitem')).toHaveText([
+      'Quando',
+      'Mover',
+      'Jeito',
+      'Som',
+      'Repetir e decidir',
+      'Cena',
+    ])
+    await expect(page.locator('.sz-classic-dock')).toHaveCount(0)
     // O passeio abre depois da paleta. Em um perfil novo ele pode cobrir o primeiro bloco.
     const tour = page.getByRole('dialog', { name: 'Primeiros passos' })
     await tour.getByRole('button', { name: 'Pular', exact: true }).tap()

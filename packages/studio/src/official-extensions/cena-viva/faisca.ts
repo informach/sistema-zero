@@ -3,6 +3,7 @@ import type {
   ToolboxCategory,
   ToolboxConfiguration,
 } from '../../blockly/toolbox'
+import { PROJECT_AREAS_CATEGORY, PROJECT_BLOCKS_CATEGORY } from '../../blockly/toolboxNames'
 import { cenaReadyArt } from './art'
 import { isCenaPlatformName } from './assetPicture'
 import { cenaVivaToolboxCategory } from './blocks'
@@ -146,6 +147,36 @@ export function cenaRegularCategory(
   }
 }
 
+/**
+ * A paleta do Explorador (24/12/2026): as gavetas da Cena Viva direto na coluna, sempre no mesmo
+ * lugar. Saem a linha "Cena Viva", que só as escondia, o Pesquisar, "Blocos deste jogo", que
+ * empurrava tudo para baixo no primeiro bloco, e as Áreas, que ofereciam um "Ao iniciar" onde
+ * bloco da Cena Viva não encaixa. Quem tem outros blocos no projeto os vê embaixo, com as Áreas
+ * de que eles precisam.
+ */
+export function exploradorToolbox(toolbox: ToolboxConfiguration): ToolboxConfiguration {
+  const isCategory = (item: ToolboxConfiguration['contents'][number], name: string) =>
+    item.kind === 'category' && item.name === name
+  const cena = toolbox.contents.find((item) => isCategory(item, cenaVivaToolboxCategory.name))
+  if (cena?.kind !== 'category' || !('contents' in cena)) return toolbox
+  const drawers = cena.contents.filter((item) => item.kind === 'category')
+  const areas = toolbox.contents.filter((item) => isCategory(item, PROJECT_AREAS_CATEGORY))
+  const others = toolbox.contents.filter(
+    (item) =>
+      item !== cena &&
+      item.kind !== 'search' &&
+      !areas.includes(item) &&
+      !isCategory(item, PROJECT_BLOCKS_CATEGORY),
+  )
+  return {
+    ...toolbox,
+    contents: [
+      ...drawers,
+      ...(others.length > 0 ? [...areas, ...others] : []),
+    ] as ToolboxConfiguration['contents'],
+  }
+}
+
 /** O nome da gaveta (o texto escondido da categoria) → a fala ao segurar. */
 export function cenaDrawerSpeech(name: string): string | null {
   return CENA_DRAWERS.find((drawer) => drawer.name === name)?.speech ?? null
@@ -236,11 +267,13 @@ export function cenaDrawerCss(): string {
     // Proposta visual do Explorador (11/12/2026, prancha F1): o quadrado colorido de 60px com o
     // ícone e, embaixo, o NOME da gaveta (o Explorador lê palavras curtas com apoio da figura).
     `${ex} .sz-cv-gaveta{border:0!important;background:transparent!important;height:auto!important;margin:6px 4px;padding:0!important;display:flex;flex-direction:column;align-items:center}`,
-    `${ex} .sz-cv-gaveta .blocklyTreeRowContentContainer{display:flex;flex-direction:column;align-items:center;gap:4px;padding:2px 0}`,
+    `${ex} .sz-cv-gaveta .blocklyTreeRowContentContainer{display:flex;flex-direction:column;align-items:center;gap:8px;padding:2px 0}`,
     `${ex} .sz-cv-gaveta .blocklyTreeRowContentContainer::before{content:"";display:block;width:60px;height:60px;border-radius:18px;background:var(--sz-cv-icone) center/36px no-repeat,var(--sz-cv-cor);box-shadow:inset 0 -4px 0 rgb(0 0 0 / 0.2)}`,
     `${ex} .sz-cv-gaveta .blocklyToolboxCategoryIcon{display:none!important}`,
     `${ex} .sz-cv-gaveta-palavra{font-size:14px!important;font-weight:900!important;color:var(--sz-ink,#0f1a33)!important;text-align:center;white-space:normal;line-height:1.1}`,
     `${ex} .blocklyToolboxSelected.sz-cv-gaveta .blocklyTreeRowContentContainer::before{box-shadow:0 0 0 3px #ffffff,0 0 0 6px #1f6bff,inset 0 -4px 0 rgb(0 0 0 / 0.2)}`,
+    // O contorno do foco do Blockly cercava a gaveta escolhida e o nome: basta o anel do quadrado.
+    `${ex} .injectionDiv .blocklyToolboxCategoryContainer>.blocklyToolboxSelected.sz-cv-gaveta{outline:none!important;box-shadow:none!important}`,
     // O bloco que a Cena Viva roda agora (L8, prancha P6; na Faísca desde o L4): o contorno aceso.
     `:is(${scope},${ex}) .sz-cv-aceso>.blocklyPath{stroke:#ffe27a!important;stroke-width:4px!important;filter:drop-shadow(0 0 6px rgb(255 192 46 / 0.9))}`,
     // Os campos em pílula branca (L3, A1; canvas de 15/12/2026): só nos blocos da Cena Viva (o

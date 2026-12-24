@@ -3314,12 +3314,14 @@
     outline: 3px solid #ffc02e;
     outline-offset: 2px;
   }
+  /* A palavra usa a folga dos lados ("cachorro" inteiro) e a altura da linha guarda o g e o p. */
   .sz-cena-thumb__word {
-    max-width: 100%;
+    flex: none;
+    max-width: calc(100% + 0.75rem);
     overflow: hidden;
     font-size: 0.75rem;
     font-weight: 800;
-    line-height: 1.1;
+    line-height: 1.3;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
@@ -3515,6 +3517,15 @@
     .sz-cena-row--cenas .sz-cena-row__items,
     .sz-cena-arrumacao--cheio .sz-cena-row--cenas .sz-cena-row__items {
       display: flex;
+    }
+    /* O nome do personagem vem antes da palavra "Ouvir": com ela, "Pássaro" virava "Pá…". */
+    .sz-cena-btn--ouvir {
+      justify-content: center;
+      width: 2.875rem;
+      padding: 0;
+    }
+    .sz-cena-btn--ouvir > span {
+      display: none;
     }
   }
   @container (min-width: 25rem) and (max-width: 30rem) {

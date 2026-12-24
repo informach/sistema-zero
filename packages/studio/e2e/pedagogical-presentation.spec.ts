@@ -38,7 +38,7 @@ for (const band of AGE_BANDS) {
       ).toBeVisible()
     await page
       .locator('.blocklyToolboxCategory')
-      .filter({ hasText: band === 'faisca' ? 'Quando' : 'Áreas do projeto' })
+      .filter({ hasText: criaNoPalco ? 'Quando' : 'Áreas do projeto' })
       .first()
       .click()
     const block = await page

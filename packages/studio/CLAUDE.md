@@ -54,6 +54,23 @@ Pedido dela: a mesa era 3D e os personagens prontos eram figuras planas em pé. 
 - Modelos, folha de conferência e desenhos para os vídeos: `arte/cena-viva-mesa/README.md`. Testes:
   `cena-viva/__tests__/readyModels.test.ts` e o caso "quem chega na casa de outro" em `stage3d.test.ts`.
 
+## As gavetas do Explorador direto na coluna (24/12/2026)
+
+- Vale no Estúdio livre e no bloco de aula: os dois ligam `features.explorador` pelo `cenaVivaEditorSetup`.
+- **Paleta:** `exploradorToolbox` (`cena-viva/faisca.ts`) recebe a paleta comum pronta e põe as gavetas da
+  Cena Viva no topo. Saem a linha "Cena Viva", Pesquisar, Blocos deste jogo (empurrava as gavetas no primeiro
+  bloco) e as Áreas (ofereciam "Ao iniciar", onde bloco da Cena Viva não encaixa). Outros blocos liberados
+  ficam embaixo, com as Áreas. Categoria dentro de categoria começa no Construtor (Jogo 2D).
+- **A paleta igual não se refaz** (`faiscaKey` no `BlocklyPanel`); ao trocar de personagem ela se refaz e
+  `keepCenaDrawerOpen` devolve a gaveta aberta.
+- **Barra de baixo:** `useClassicDockTabs` (`components/layout/classicDockTabs.ts`) diz as abas; sem aba, a
+  barra não existe. No Explorador, nos blocos, só sobra a de jogar junto; na Ponte tem todas. O
+  `FirstStepsTour` tem dois balões na faixa.
+- **Palco com 44% da largura** (`BlocksMode`), como na Faísca: com 35% as estrelas saíam cortadas no tablet.
+  Em prévia estreita (celular, Ponte) os botões e as estrelas do Explorador encolhem (`runtimeStage.ts`).
+- **"Uma mudança, um teste"** não conta escolher personagem nem o comentário do alto do código (`doJogo`), e
+  na aula (`features.extensions` desligado) só convida a rodar: a aula manda pôr dois ou três blocos antes.
+
 ## A trilha de jogos do Explorador na Cena Viva (23/12/2026)
 
 - **Pergunta por último:** um "Começar" cujo primeiro passo é Se ou Repetir até arranca depois dos outros
@@ -655,6 +672,30 @@ com120s e o job com20min. O fluxo padrão local continua build+preview no mesmo 
   (`.sz-zappy-marca>.blocklyPath`, CSS posto uma vez na página) são derivados, como o cadeado.
 - "Tirar a marca do Zappy" no menu do bloco marcado, só no editor ligado. Nas outras faixas a marca
   fica guardada sem aparecer. Carga e desfazer não marcam (`recordUndo` falso na carga).
+
+## A aba "Jogar com a turma" (Multiplayer na escola, 23/12/2026)
+
+- `multiplayerRooms: 'school'` (com `multiplayerOnline`) liga a mesma aba da criança como "Jogar com a
+  turma" (`pro.dock.playWithClass`, `useStudioMultiplayerSchool`), com `OnlineRoomSection variant="school"`:
+  sem convite nem código, "Quem vê a sala" com `online.classroom.className`, "da sua turma, pediu agora"
+  e as recusas de `PLAY_WITH_CLASS` (`playTogetherCopy.ts`).
+- O Estúdio da aula não tem a loja: no jogo JavaScript cujo motor abre a sala e ainda sem o
+  Multiplayer, a aba aparece e oferece "Pôr o Multiplayer" (`installExtension`); outro motor mostra
+  "Este motor ainda não abre a sala online."; no Python sem o Multiplayer, a aba não aparece.
+  Vale nos formatos 2 e 3 do documento (ver abaixo).
+- ⚠️ **O compilador das regras lê o JavaScript do formato 2** (`compiler/document.ts`, 24/12/2026):
+  o Estúdio ainda grava o JavaScript no formato 2 (`createBlankProjectSnapshot`), e é nele que a
+  criança põe o Multiplayer. O compilador (servidor, laboratório e porta da publicação) lê o formato
+  3 pelo `StudioProjectDocumentSchema` e o JavaScript do 2 como está, sem conversão nem gravação; a
+  sala leva o jogo como foi guardado. A conversão de `project-migrations/multiplayer.ts` NÃO serve
+  aqui: exige uma release JavaScript de catálogo aprovado (não existe; os catálogos só têm Python) e
+  recusaria o motor instalado numa versão fora dela. Recibo: `docs/qa/multiplayer/FORMATO-2-SALA-20261224.md`.
+- Ensaio no navegador: `e2e/multiplayer-editor-online-school.spec.ts`
+  (`playwright.multiplayer-online-school.config.ts`). A autora abre a sala pela página REAL do
+  Estúdio da aula do tablet no app Kids (não pelo playground), depois de pôr o Multiplayer; os alunos
+  entram pela entrada real do tablet (`e2e/fixtures/school-tablet-entry.ts`). O Turtle da escola
+  segue na bancada do Python (`e2e-runtime/python-online-kids.spec.ts`, `&escola=`): no Python
+  sem o Multiplayer a aba não aparece, e o modelo de aula não traz o Multiplayer.
 
 ## A aba "Jogar junto" da criança e a sala de quem entra (MP-45, 23/12/2026)
 

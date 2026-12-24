@@ -210,8 +210,8 @@ export const cenaStageShellSource = `
   function bigButton(parent, label, colour, icon, onPress, name) {
     // O Explorador lê palavras curtas: o nome embaixo do botão (o rótulo acessível é o mesmo).
     var box = name ? el('span', 'display:flex;flex-direction:column;align-items:center;gap:4px;color:#cbd4e8;font-size:13px;font-weight:800', parent) : parent;
-    // A Faísca reduz as margens, os botões e as estrelas conforme a largura da prévia.
-    var size = name ? '62px' : P.guia ? 'clamp(44px,14vw,58px)' : '72px';
+    // A Faísca e o Explorador reduzem as margens, os botões e as estrelas conforme a largura da prévia.
+    var size = name ? 'clamp(46px,14vw,62px)' : P.guia ? 'clamp(44px,14vw,58px)' : '72px';
     var b = el('button', 'display:inline-flex;align-items:center;justify-content:center;width:' + size + ';height:' + size + ';border-radius:999px;border:0;cursor:pointer;background:' + colour + ';box-shadow:inset 0 -5px 0 rgba(0,0,0,.25),0 3px 0 rgba(0,0,0,.25);touch-action:manipulation', box);
     b.type = 'button';
     b.setAttribute('aria-label', label);
@@ -361,7 +361,7 @@ export const cenaStageShellSource = `
       var up = typeof P.stars === 'number' && count > P.stars;
       P.stars = count;
       var html = '';
-      for (var i = 0; i < STATE_ICONS.maxStars; i++) html += starSvg(i < count, P.guia && !P.explorador ? 'min(10vw,44px)' : 44);
+      for (var i = 0; i < STATE_ICONS.maxStars; i++) html += starSvg(i < count, P.explorador ? 'clamp(24px,20vw - 45px,44px)' : P.guia ? 'min(10vw,44px)' : 44);
       P.placar.innerHTML = html;
       P.placar.setAttribute('aria-label', 'Placar: ' + count + ' de ' + STATE_ICONS.maxStars + ' estrelas');
       if (P.starNumber) P.starNumber.textContent = String(count);

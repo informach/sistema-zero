@@ -7,7 +7,11 @@ import { normalizeSZIR } from '../../ir'
 import { programmingChildBodyEntries } from '../../ir/programmingExecution'
 import { cenaVivaBlocks } from '../../official-extensions/cena-viva/blocks'
 import { cenaVivaExamples } from '../../official-extensions/cena-viva/examples'
-import { cenaRegularCategory, faiscaToolbox } from '../../official-extensions/cena-viva/faisca'
+import {
+  cenaRegularCategory,
+  exploradorToolbox,
+  faiscaToolbox,
+} from '../../official-extensions/cena-viva/faisca'
 import { isCenaCommand, isCenaScene } from '../../official-extensions/cena-viva/ir'
 import { cenaVivaManifest } from '../../official-extensions/cena-viva/manifest'
 import { buildProjectFromIR } from '../../projects/projectFromIR'
@@ -120,6 +124,35 @@ describe('Cena Viva ampliada nos consumidores do Estúdio', () => {
       currentBlockTypes: ['sz_cv_se'],
     }))
       expect(offered).toEqual([...original, 'sz_cv_se'].sort())
+  })
+
+  test('Explorador: as gavetas ficam direto na coluna e no mesmo lugar depois do primeiro bloco', () => {
+    const blocos = ['sz_frame_cv_comecar', 'sz_cv_andar', 'sz_cv_som']
+    const paleta = (
+      profile: Partial<LearningProfile>,
+      ids: Parameters<typeof buildCoreToolbox>[2] = ['cena-viva'],
+    ) =>
+      exploradorToolbox(
+        buildCoreToolbox(
+          [cenaRegularCategory({ gavetas: true })],
+          { level: 'iniciante-2d', ...profile },
+          ids,
+        ),
+      )
+    const nomes = (toolbox: ReturnType<typeof paleta>) => toolbox.contents.map((item) => item.name)
+    expect(nomes(paleta({ allowBlocks: blocos }))).toEqual(['Quando', 'Mover', 'Som'])
+    // Com blocos na mesa e o histórico de ferramentas, nada entra em cima nem muda de lugar.
+    expect(
+      paleta({ allowBlocks: blocos, projectTools: blocos, currentBlockTypes: blocos }),
+    ).toEqual(paleta({ allowBlocks: blocos }))
+    // Quem ganhou outros blocos os vê embaixo das gavetas, com as Áreas de que eles precisam.
+    const comOutros = nomes(paleta({ grantedBlockIds: [...blocos, 'sz_js_repeat'] }))
+    expect(comOutros.slice(0, 4)).toEqual(['Quando', 'Mover', 'Som', '🗂️ Áreas do projeto'])
+    expect(comOutros.length).toBeGreaterThan(4)
+    expect(comOutros).not.toContain('Cena Viva')
+    // Sem nenhum bloco da Cena Viva liberado, a paleta comum fica como está.
+    const semCena = buildCoreToolbox([], { level: 'iniciante-2d' }, [])
+    expect(exploradorToolbox(semCena)).toBe(semCena)
   })
 
   for (const palco of ['2d', '3d'] as const) {

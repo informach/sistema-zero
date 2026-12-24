@@ -54,6 +54,24 @@ const repo = fileURLToPath(new URL('../../..', import.meta.url))
 const multiplayerOutput = fileURLToPath(
   new URL('../src/modes/pro/multiplayerCopies.generated.json', import.meta.url),
 )
+// O orçamento do Pro também reconhece cópias 3D antigas e variantes com cenário.
+// A elegibilidade para jogar online continua limitada à tabela atual do Multiplayer.
+const engines3DOutput = join(repo, 'packages/core/src/studio/pro-3d-copies.generated.json')
+function engines3DSource(multiplayer: string) {
+  const { engines }: import('../src/modes/pro/multiplayerDescriptor').ProMultiplayerInventory =
+    JSON.parse(multiplayer)
+  const previous = existsSync(engines3DOutput)
+    ? JSON.parse(readFileSync(engines3DOutput, 'utf8'))
+    : {}
+  const inventory: Record<string, string[]> = {}
+  for (const id of ['game-3d', 'game-3d-advanced', 'world-3d'] as const) {
+    const { qualified, scene } = engines[id]
+    const current = [...qualified, ...scene].map((copy) => copy.sha256)
+    inventory[id] = [...new Set<string>([...(previous[id] ?? []), ...current])]
+  }
+  return `${JSON.stringify(inventory, null, 2)}\n`
+}
+
 async function multiplayerSource() {
   const { currentProMultiplayerInventory } = await import('../src/modes/pro/proEngineCopies')
   const text = `${JSON.stringify(await currentProMultiplayerInventory(), null, 2)}\n`
@@ -461,6 +479,7 @@ if (mode === '--eval-state') {
 } else {
   const inventory = readInventory()
   const multiplayer = await multiplayerSource()
+  const engines3D = engines3DSource(multiplayer)
   const missing = (await currentHashes(inventory)).filter(
     ([id, variant, hash]) => !inventory[id][variant].includes(hash),
   )
@@ -473,6 +492,8 @@ if (mode === '--eval-state') {
     }
     if (readFileSync(output, 'utf8') !== inventorySource(inventory))
       throw new Error('O inventário ou suas equivalências geradas estão desatualizados.')
+    if (!existsSync(engines3DOutput) || readFileSync(engines3DOutput, 'utf8') !== engines3D)
+      throw new Error('Inventário 3D desatualizado. Rode bun scripts/gen-pro-engine-copies.ts')
     if (!existsSync(multiplayerOutput) || readFileSync(multiplayerOutput, 'utf8') !== multiplayer) {
       console.error(
         'A tabela das cópias que abrem a partida no Pro está desatualizada (um motor ou o Multiplayer mudou). Rode: bun scripts/gen-pro-engine-copies.ts',
@@ -483,6 +504,7 @@ if (mode === '--eval-state') {
     for (const [id, variant, hash] of missing) add(inventory, id, variant, hash)
     writeInventory(inventory)
     writeFileSync(multiplayerOutput, multiplayer)
+    writeFileSync(engines3DOutput, engines3D)
     console.log(
       missing.length ? `${missing.length} cópia(s) acrescentada(s).` : 'Inventário em dia.',
     )

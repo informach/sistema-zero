@@ -168,14 +168,17 @@ export async function publicAuthPost<T>(path: string, body: unknown): Promise<Ga
  * Lote K (Sistema Zero Escola): chamada ao gateway com um Bearer DADO (o token do tablet da escola,
  * que mora no cookie próprio do tablet, fora da sessão do app). Sem refresh, sem prova `x-sz-session`
  * e sem a conferência do Auth aqui: quem chama confere a sessão do crachá antes (`school-tablet.ts`)
- * e a borda introspecta a sessão no Auth a cada pedido.
+ * e a borda introspecta a sessão no Auth a cada pedido. `signed` (Multiplayer na escola: abrir a
+ * sala da turma) leva também a prova HMAC do member-shell sobre o mesmo corpo, como o
+ * `gatewayFetchDual` da sessão do app.
  */
 export async function bearerGatewayFetch<T = unknown>(
   path: string,
   opts: CallOpts,
   access: string,
+  signed = false,
 ): Promise<GatewayResponse<T>> {
-  const res = await rawFetch(path, opts, access)
+  const res = await rawFetch(path, opts, access, signed)
   return {
     status: res.status,
     body: await readJson<T>(res),

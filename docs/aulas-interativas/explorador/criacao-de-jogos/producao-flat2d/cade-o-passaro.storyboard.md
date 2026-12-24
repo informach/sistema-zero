@@ -30,30 +30,28 @@ Duração estimada: 46 s (pela fala) · Elenco: Helena, Zappy, Dedé criança, D
 
 ## Clipe criacao-de-jogos-explorador-a02-p02 · O cachorro responde
 
-Duração estimada: 46 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
+Duração estimada: 40 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Vamos montar o nosso, começando pelo cachorro.” | detalhe | O palco com o cachorro e o pássaro. A mesa está vazia. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
 | 2 | “Primeiro, eu escolho quem vai responder.” | detalhe | Embaixo do palco, na fileira Personagens, a mão toca no cachorro. A miniatura ganha o contorno dourado. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 3 | “Abro as gavetas em Cena Viva.” | detalhe | A mão toca na linha amarela Cena Viva, na coluna da esquerda. As gavetas coloridas aparecem embaixo dela. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 4 | “Este é o Ao tocar: ele espera um toque no personagem.” | detalhe | A mão abre a gaveta amarela, Quando, e toca no bloco Ao tocar. O bloco aparece na mesa, com o cachorro dentro. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 5 | “E este é o Som.” | detalhe | A mão abre a gaveta rosa, Som, e toca no bloco Som. Ele encaixa embaixo do programa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 6 | “Eu posso escolher o som: palma, sino, bichinho.” | detalhe | A mão toca no Som. O menu abre, passa pelas figuras, e ela escolhe o bichinho. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 7 | “Eu apertei Rodar. O cachorro já faz o som?” | conjunto | O jogo está rodando, e o cachorro está parado. Rodar ficou apagado, e a pílula diz Rodando. **Pausa de 3 s.** | Helena `escuta` | tudo | dar tempo de pensar |
-| 8 | “Ainda não! Ele espera o meu toque.” | próximo | A mão toca no cachorro, e só então as ondas de som saem dele. | só a voz da Helena | Estúdio | mostrar o resultado no palco |
-| 9 | “Agora é a sua vez!” | detalhe | A mesa volta a ficar vazia. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 10 | “Escolha o cachorro.” | detalhe | Embaixo do palco, na fileira Personagens, a mão toca no cachorro. A miniatura ganha o contorno dourado. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 11 | “Toque em Cena Viva para abrir as gavetas.” | detalhe | A mão toca na linha amarela Cena Viva, na coluna da esquerda. As gavetas coloridas aparecem embaixo dela. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 12 | “Na gaveta amarela, toque no Ao tocar.” | detalhe | A mão abre a gaveta amarela, Quando, e toca no bloco Ao tocar. Ele aparece na mesa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 13 | “Na gaveta rosa, toque no Som.” | detalhe | A mão abre a gaveta rosa, Som, e toca no bloco Som. Ele encaixa embaixo do programa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 14 | “Aperte Rodar.” | detalhe | A mão toca em Rodar, o botão verde em cima do palco. O jogo começa, e nada acontece ainda. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 15 | “Depois, toque no cachorro.” | detalhe | A mão toca no cachorro, no palco, e o som sai. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 16 | “Toque em Verificar projeto.” | próximo | A câmera acompanha a mão até Verificar projeto, à direita na faixa Objetivos do projeto, embaixo do editor. A mão toca o botão. | só a voz da Helena | Estúdio | como terminar a parte |
+| 3 | “Este é o Ao tocar: ele espera um toque no personagem.” | detalhe | A mão abre a gaveta amarela, Quando, e toca no bloco Ao tocar. O bloco aparece na mesa, com o cachorro dentro. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 4 | “E este é o Som.” | detalhe | A mão abre a gaveta rosa, Som, e toca no bloco Som. Ele encaixa embaixo do programa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 5 | “Eu posso escolher o som: palma, sino, bichinho.” | detalhe | A mão toca no Som. O menu abre, passa pelas figuras, e ela escolhe o bichinho. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 6 | “Eu apertei Rodar. O cachorro já faz o som?” | conjunto | O jogo está rodando, e o cachorro está parado. Rodar ficou apagado, e a pílula diz Rodando. **Pausa de 3 s.** | Helena `escuta` | tudo | dar tempo de pensar |
+| 7 | “Ainda não! Ele espera o meu toque.” | próximo | A mão toca no cachorro, e só então as ondas de som saem dele. | só a voz da Helena | Estúdio | mostrar o resultado no palco |
+| 8 | “Agora é a sua vez!” | detalhe | A mesa volta a ficar vazia. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 9 | “Escolha o cachorro.” | detalhe | Embaixo do palco, na fileira Personagens, a mão toca no cachorro. A miniatura ganha o contorno dourado. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 10 | “Na gaveta amarela, toque no Ao tocar.” | detalhe | A mão abre a gaveta amarela, Quando, e toca no bloco Ao tocar. Ele aparece na mesa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 11 | “Na gaveta rosa, toque no Som.” | detalhe | A mão abre a gaveta rosa, Som, e toca no bloco Som. Ele encaixa embaixo do programa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 12 | “Aperte Rodar.” | detalhe | A mão toca em Rodar, o botão verde em cima do palco. O jogo começa, e nada acontece ainda. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 13 | “Depois, toque no cachorro.” | detalhe | A mão toca no cachorro, no palco, e o som sai. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 14 | “Toque em Verificar projeto.” | próximo | A câmera acompanha a mão até Verificar projeto, à direita na faixa Objetivos do projeto, embaixo do editor. A mão toca o botão. | só a voz da Helena | Estúdio | como terminar a parte |
 
 **Termina em:** o resultado no palco e Verificar projeto em destaque, à direita na faixa Objetivos do projeto.
 
-**Acervo usado:** `palco-floresta`, `cachorro-na-fileira`, `entrada-cena-viva`, `gaveta-quando`, `gaveta-som`, `menu-de-sons`, `cachorro`, `mesa`, `botao-rodar`, `botao-verificar`, `mao-crianca`.
+**Acervo usado:** `palco-floresta`, `cachorro-na-fileira`, `gaveta-quando`, `gaveta-som`, `menu-de-sons`, `cachorro`, `mesa`, `botao-rodar`, `botao-verificar`, `mao-crianca`.
 
 ## Clipe criacao-de-jogos-explorador-a02-p03 · O pássaro também responde
 
@@ -82,7 +80,7 @@ Duração estimada: 41 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 
 ## Clipe criacao-de-jogos-explorador-a02-p04 · O pássaro some
 
-Duração estimada: 49 s (pela fala) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `estudio-cena-viva`
+Duração estimada: 44 s (pela fala) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `estudio-cena-viva`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -90,25 +88,23 @@ Duração estimada: 49 s (pela fala) · Elenco: Helena, Dedé criança, Debinha 
 | 2 | “O nosso jogo já responde ao toque.” | detalhe | O Estúdio entra com os dois programas prontos. A mão toca nos dois, e eles respondem. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
 | 3 | “Agora o pássaro vai brincar de esconder!” | conjunto | O Dedé e a Debinha aparecem ao lado do palco. A Debinha cobre os olhos com as mãos. | Dedé criança `comemorar`; Debinha criança `cobrir-os-olhos` | cenário | a ideia nova |
 | 4 | “Escolho o pássaro.” | detalhe | Embaixo do palco, na fileira Personagens, a mão toca no pássaro. A miniatura ganha o contorno dourado. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 5 | “Abro as gavetas de novo.” | detalhe | A mão toca na linha amarela Cena Viva, na coluna da esquerda. As gavetas coloridas aparecem embaixo dela. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 6 | “Pego o Começar, porque ele some assim que o jogo começa.” | detalhe | A mão abre a gaveta amarela, Quando, e toca no bloco Começar. O bloco aparece na mesa, com o pássaro dentro. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 7 | “Na gaveta roxa está o Aparecer.” | detalhe | A mão abre a gaveta roxa, Jeito, e toca no bloco Aparecer. Ele encaixa embaixo do programa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 8 | “O olho aberto mostra. O olho riscado esconde.” | detalhe | O menu do bloco abre, com as duas figuras. A mão escolhe o olho riscado, e a palavra vira Sumir. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 9 | “Rodar! Sumiu!” | próximo | A mão toca em Rodar. O pássaro some do palco. | só a voz da Helena | Estúdio | mostrar o resultado no palco |
-| 10 | “E agora, ele volta sozinho?” | conjunto | O palco só com o cachorro. A casa do pássaro continua vazia. **Pausa de 3 s.** | Helena `escuta` | tudo | dar tempo de pensar |
-| 11 | “Não voltou. O programa acabou no sumir.” | próximo | A câmera desce até o fim do programa: não há nenhum bloco embaixo do Sumir. | só a voz da Helena | Estúdio | mostrar o resultado no palco |
-| 12 | “Agora é a sua vez!” | detalhe | O programa novo some. Os dois de antes ficam. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 13 | “Escolha o pássaro.” | detalhe | Embaixo do palco, na fileira Personagens, a mão toca no pássaro. A miniatura ganha o contorno dourado. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 14 | “Toque em Cena Viva para abrir as gavetas.” | detalhe | A mão toca na linha amarela Cena Viva, na coluna da esquerda. As gavetas coloridas aparecem embaixo dela. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 15 | “Na gaveta amarela, toque no Começar.” | detalhe | A mão abre a gaveta amarela, Quando, e toca no bloco Começar. Ele aparece na mesa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 16 | “Na gaveta roxa, toque no Aparecer.” | detalhe | A mão abre a gaveta roxa, Jeito, e toca no bloco Aparecer. Ele encaixa embaixo do programa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 17 | “Mude para o olho riscado.” | detalhe | A mão toca no olho do bloco e escolhe o riscado. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 18 | “Aperte Rodar.” | detalhe | A mão toca em Rodar, o botão verde em cima do palco. O pássaro some. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 19 | “Toque em Verificar projeto.” | próximo | A câmera acompanha a mão até Verificar projeto, à direita na faixa Objetivos do projeto, embaixo do editor. A mão toca o botão. | só a voz da Helena | Estúdio | como terminar a parte |
+| 5 | “Pego o Começar, porque ele some assim que o jogo começa.” | detalhe | A mão abre a gaveta amarela, Quando, e toca no bloco Começar. O bloco aparece na mesa, com o pássaro dentro. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 6 | “Na gaveta roxa está o Aparecer.” | detalhe | A mão abre a gaveta roxa, Jeito, e toca no bloco Aparecer. Ele encaixa embaixo do programa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 7 | “O olho aberto mostra. O olho riscado esconde.” | detalhe | O menu do bloco abre, com as duas figuras. A mão escolhe o olho riscado, e a palavra vira Sumir. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 8 | “Rodar! Sumiu!” | próximo | A mão toca em Rodar. O pássaro some do palco. | só a voz da Helena | Estúdio | mostrar o resultado no palco |
+| 9 | “E agora, ele volta sozinho?” | conjunto | O palco só com o cachorro. A casa do pássaro continua vazia. **Pausa de 3 s.** | Helena `escuta` | tudo | dar tempo de pensar |
+| 10 | “Não voltou. O programa acabou no sumir.” | próximo | A câmera desce até o fim do programa: não há nenhum bloco embaixo do Sumir. | só a voz da Helena | Estúdio | mostrar o resultado no palco |
+| 11 | “Agora é a sua vez!” | detalhe | O programa novo some. Os dois de antes ficam. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 12 | “Escolha o pássaro.” | detalhe | Embaixo do palco, na fileira Personagens, a mão toca no pássaro. A miniatura ganha o contorno dourado. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 13 | “Na gaveta amarela, toque no Começar.” | detalhe | A mão abre a gaveta amarela, Quando, e toca no bloco Começar. Ele aparece na mesa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 14 | “Na gaveta roxa, toque no Aparecer.” | detalhe | A mão abre a gaveta roxa, Jeito, e toca no bloco Aparecer. Ele encaixa embaixo do programa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 15 | “Mude para o olho riscado.” | detalhe | A mão toca no olho do bloco e escolhe o riscado. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 16 | “Aperte Rodar.” | detalhe | A mão toca em Rodar, o botão verde em cima do palco. O pássaro some. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 17 | “Toque em Verificar projeto.” | próximo | A câmera acompanha a mão até Verificar projeto, à direita na faixa Objetivos do projeto, embaixo do editor. A mão toca o botão. | só a voz da Helena | Estúdio | como terminar a parte |
 
 **Termina em:** o resultado no palco e Verificar projeto em destaque, à direita na faixa Objetivos do projeto.
 
-**Acervo usado:** `palco-floresta`, `passaro-na-fileira`, `entrada-cena-viva`, `gaveta-quando`, `gaveta-jeito`, `menu-de-aparecer`, `passaro`, `grupo-comecar`, `mesa`, `botao-rodar`, `botao-verificar`, `mao-crianca`.
+**Acervo usado:** `palco-floresta`, `passaro-na-fileira`, `gaveta-quando`, `gaveta-jeito`, `menu-de-aparecer`, `passaro`, `grupo-comecar`, `mesa`, `botao-rodar`, `botao-verificar`, `mao-crianca`.
 
 ## Clipe criacao-de-jogos-explorador-a02-p05 · E aparece de novo
 

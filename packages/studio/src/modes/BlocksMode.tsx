@@ -7,6 +7,7 @@ import { GENERATED_JS_HEADER } from '#generators'
 import { hasBehaviorStatements, normalizeSZIR } from '#ir'
 import { BlocksWorkspaceEditor } from '../components/blocks/BlocksWorkspaceEditor'
 import { ClassicDock } from '../components/layout/ClassicDock'
+import { useClassicDockTabs } from '../components/layout/classicDockTabs'
 import { ModeLimitationsNotice } from '../components/layout/ModeLimitationsNotice'
 import { NarrowPanels } from '../components/layout/NarrowPanels'
 import { ClassicRunFab, ClassicStage, useClassicStage } from '../components/preview/ClassicStage'
@@ -44,7 +45,8 @@ export function BlocksMode(): JSX.Element {
   )
   const projectStoreApi = useProjectStoreApi()
   const studioConfig = useStudioConfig()
-  const faisca = studioConfig.faisca
+  const { faisca, explorador } = studioConfig
+  const dockTabs = useClassicDockTabs()
   const showPreview = useUIStore((s) => s.showPreview) && studioConfig.preview
   // No ESTREITO (abas) o olhinho da Topbar não é renderizado, então `showPreview`
   // ali é só uma preferência velha de desktop. Se ela apagasse a aba, quem
@@ -54,9 +56,10 @@ export function BlocksMode(): JSX.Element {
   const { isNarrow } = useStudioLayout()
   const setSourceMap = useSourcemapStore((s) => s.setMap)
   // Faísca: o palco com 44% da largura, como no canvas "Cena Viva: blocos e palco redesenhados"
-  // (15/12/2026), para Personagens e Cenários caberem lado a lado.
+  // (15/12/2026), para Personagens e Cenários caberem lado a lado. No Explorador também: a
+  // coluna de gavetas estreita devolve a mesa, e as estrelas do palco deixam de sair cortadas.
   const stage = useClassicStage(
-    { normal: faisca ? [56, 44] : [65, 35], large: [50, 50] },
+    { normal: faisca || explorador ? [56, 44] : [65, 35], large: [50, 50] },
     showPreview,
   )
   const stageSubject = useProjectStore((s) => classicStageSubject(javaScriptProject(s.project)))
@@ -209,7 +212,7 @@ export function BlocksMode(): JSX.Element {
       cards="all"
       onToggleLarge={isNarrow ? undefined : stage.toggleLarge}
       onShowBlock={stage.showBlock}
-      onOpenProblems={stage.openProblems}
+      onOpenProblems={dockTabs.includes('problems') ? stage.openProblems : undefined}
       liveTargets={stage.stageLiveTargets}
     >
       <PreviewIframe />
@@ -227,9 +230,11 @@ export function BlocksMode(): JSX.Element {
             ]}
             preview={previewAvailable ? stagePreview : undefined}
             previewRequest={stage.previewRequest}
-            // Faísca: sem a aba Mensagens (a barra de baixo não existe na faixa).
+            // Faísca e Explorador: sem a aba Mensagens (`useClassicDockTabs`).
             dock={
-              faisca ? undefined : <ClassicDock variant="tab" onRevealBlock={stage.revealBlocks} />
+              dockTabs.length > 0 ? (
+                <ClassicDock variant="tab" onRevealBlock={stage.revealBlocks} />
+              ) : undefined
             }
             editorRequest={stage.editorRequest}
             dockRequest={stage.dockRequest}
@@ -248,7 +253,7 @@ export function BlocksMode(): JSX.Element {
         <Panel
           id="blocks-workspace"
           order={1}
-          defaultSize={showPreview ? (faisca ? 56 : 65) : 100}
+          defaultSize={showPreview ? (faisca || explorador ? 56 : 65) : 100}
           minSize={30}
         >
           <BlocksWorkspaceEditor />
@@ -256,7 +261,12 @@ export function BlocksMode(): JSX.Element {
         {showPreview && (
           <>
             <PanelResizeHandle className="sz-resize-handle sz-resize-handle--vertical" />
-            <Panel id="blocks-preview" order={2} defaultSize={faisca ? 44 : 35} minSize={20}>
+            <Panel
+              id="blocks-preview"
+              order={2}
+              defaultSize={faisca || explorador ? 44 : 35}
+              minSize={20}
+            >
               {stagePreview}
             </Panel>
           </>

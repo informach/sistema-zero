@@ -55,10 +55,20 @@ function visibleAnchor(selectors: readonly string[]): Element | null {
   return null
 }
 
+/** No Explorador as gavetas ficam à vista, sem as Áreas e sem a barra de baixo. */
+const EXPLORADOR_STEPS = STEPS.filter(({ key }) => key === 'tour.palette' || key === 'tour.run')
+
 export function FirstStepsTour(): JSX.Element | null {
   const presentation = useCreatorPresentation()
   const t = useT()
-  const enabled = useStudioConfig().firstStepsTour
+  const { firstStepsTour: enabled, explorador } = useStudioConfig()
+  const steps = explorador ? EXPLORADOR_STEPS : STEPS
+  const hasDrawers = useProjectStore((s) =>
+    Boolean(
+      explorador &&
+        s.project?.installedExtensions?.some((extension) => extension.id === 'cena-viva'),
+    ),
+  )
   const eligible = useProjectStore(
     (s) =>
       s.editingAccess === 'author' &&
@@ -85,7 +95,7 @@ export function FirstStepsTour(): JSX.Element | null {
 
   useLayoutEffect(() => {
     if (step === null) return
-    const current = STEPS[step]
+    const current = steps[step]
     if (!current) return
     const measure = () => {
       const anchor = visibleAnchor(current.anchors)
@@ -122,12 +132,12 @@ export function FirstStepsTour(): JSX.Element | null {
       window.removeEventListener('resize', measure)
       clearTimeout(late)
     }
-  }, [step])
+  }, [step, steps])
 
   if (step === null) return null
-  const current = STEPS[step]
+  const current = steps[step]
   if (!current) return null
-  const last = step === STEPS.length - 1
+  const last = step === steps.length - 1
   const finish = () => {
     markTourDone()
     setStep(null)
@@ -151,10 +161,14 @@ export function FirstStepsTour(): JSX.Element | null {
       }}
     >
       <p className="sz-tour__step">
-        {t('tour.title')} · {t('tour.step', { n: step + 1, total: STEPS.length })}
+        {t('tour.title')} · {t('tour.step', { n: step + 1, total: steps.length })}
       </p>
       <p className="sz-tour__text">
-        {step === 0 && presentation ? presentation.help : t(current.key)}
+        {step === 0
+          ? hasDrawers
+            ? t('tour.drawers')
+            : (presentation?.help ?? t(current.key))
+          : t(current.key)}
       </p>
       <div className="sz-tour__actions">
         {!last ? (

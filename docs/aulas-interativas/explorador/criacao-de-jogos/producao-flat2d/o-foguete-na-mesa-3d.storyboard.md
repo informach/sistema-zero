@@ -29,32 +29,30 @@ Duração estimada: 39 s (pela fala) · Elenco: Helena, Zappy, Debinha criança 
 
 ## Clipe criacao-de-jogos-explorador-a07-p02 · Sobe!
 
-Duração estimada: 48 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
+Duração estimada: 43 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Esta é a nossa mesa 3D.” | detalhe | A mesa 3D com o foguete, o cachorro e a estrela. A mesa dos blocos está vazia. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
 | 2 | “Eu escolho o foguete.” | detalhe | Embaixo do palco, na fileira Personagens, a mão toca no foguete. A miniatura ganha o contorno dourado. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 3 | “Abro Cena Viva.” | detalhe | A mão toca na linha amarela Cena Viva, na coluna da esquerda. As gavetas coloridas aparecem embaixo dela. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 4 | “Pego o Começar.” | detalhe | A mão abre a gaveta amarela, Quando, e toca no bloco Começar. O bloco aparece na mesa, com o foguete dentro. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 5 | “E o Andar.” | detalhe | A mão abre a gaveta azul, Mover, e toca no bloco Andar. Ele encaixa embaixo do programa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 6 | “Olha quantas setas! Lados, frente, trás, subir e descer.” | detalhe | O menu de setas abre. Cada seta ganha um contorno quando é falada. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 7 | “Eu escolho subir e troco o número para dois.” | detalhe | A mão escolhe a seta de subir e, depois, o número 2. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 8 | “Se o foguete sobe, a sombra dele fica onde?” | conjunto | O foguete na mesa, com a sombra embaixo dele. **Pausa de 3 s.** | Helena `escuta` | tudo | dar tempo de pensar |
-| 9 | “A sombra continua na mesa. Assim a gente sabe em que casa ele está.” | próximo | A mão toca em Rodar. O foguete sobe duas alturas. A sombra fica na mesma casa. | só a voz da Helena | Estúdio | mostrar o resultado no palco |
-| 10 | “Agora é a sua vez!” | detalhe | A mesa dos blocos fica vazia, e o foguete volta ao chão. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 11 | “Escolha o foguete.” | detalhe | Embaixo do palco, na fileira Personagens, a mão toca no foguete. A miniatura ganha o contorno dourado. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 12 | “Toque em Cena Viva para abrir as gavetas.” | detalhe | A mão toca na linha amarela Cena Viva, na coluna da esquerda. As gavetas coloridas aparecem embaixo dela. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 13 | “Na gaveta amarela, toque no Começar.” | detalhe | A mão abre a gaveta amarela, Quando, e toca no bloco Começar. Ele aparece na mesa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 14 | “Na azul, toque no Andar.” | detalhe | A mão abre a gaveta azul, Mover, e toca no bloco Andar. Ele encaixa embaixo do programa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 15 | “Mude a seta para subir.” | detalhe | A mão toca na seta do bloco e escolhe a de subir. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 16 | “Mude o número para dois.” | detalhe | A mão toca no número do bloco e escolhe o 2. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 17 | “Aperte Rodar.” | detalhe | A mão toca em Rodar, o botão verde em cima do palco. O foguete sobe duas alturas. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 18 | “Toque em Verificar projeto.” | próximo | A câmera acompanha a mão até Verificar projeto, à direita na faixa Objetivos do projeto, embaixo do editor. A mão toca o botão. | só a voz da Helena | Estúdio | como terminar a parte |
+| 3 | “Pego o Começar.” | detalhe | A mão abre a gaveta amarela, Quando, e toca no bloco Começar. O bloco aparece na mesa, com o foguete dentro. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 4 | “E o Andar.” | detalhe | A mão abre a gaveta azul, Mover, e toca no bloco Andar. Ele encaixa embaixo do programa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 5 | “Olha quantas setas! Lados, frente, trás, subir e descer.” | detalhe | O menu de setas abre. Cada seta ganha um contorno quando é falada. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 6 | “Eu escolho subir e troco o número para dois.” | detalhe | A mão escolhe a seta de subir e, depois, o número 2. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 7 | “Se o foguete sobe, a sombra dele fica onde?” | conjunto | O foguete na mesa, com a sombra embaixo dele. **Pausa de 3 s.** | Helena `escuta` | tudo | dar tempo de pensar |
+| 8 | “A sombra continua na mesa. Assim a gente sabe em que casa ele está.” | próximo | A mão toca em Rodar. O foguete sobe duas alturas. A sombra fica na mesma casa. | só a voz da Helena | Estúdio | mostrar o resultado no palco |
+| 9 | “Agora é a sua vez!” | detalhe | A mesa dos blocos fica vazia, e o foguete volta ao chão. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 10 | “Escolha o foguete.” | detalhe | Embaixo do palco, na fileira Personagens, a mão toca no foguete. A miniatura ganha o contorno dourado. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 11 | “Na gaveta amarela, toque no Começar.” | detalhe | A mão abre a gaveta amarela, Quando, e toca no bloco Começar. Ele aparece na mesa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 12 | “Na azul, toque no Andar.” | detalhe | A mão abre a gaveta azul, Mover, e toca no bloco Andar. Ele encaixa embaixo do programa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 13 | “Mude a seta para subir.” | detalhe | A mão toca na seta do bloco e escolhe a de subir. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 14 | “Mude o número para dois.” | detalhe | A mão toca no número do bloco e escolhe o 2. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 15 | “Aperte Rodar.” | detalhe | A mão toca em Rodar, o botão verde em cima do palco. O foguete sobe duas alturas. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 16 | “Toque em Verificar projeto.” | próximo | A câmera acompanha a mão até Verificar projeto, à direita na faixa Objetivos do projeto, embaixo do editor. A mão toca o botão. | só a voz da Helena | Estúdio | como terminar a parte |
 
 **Termina em:** o resultado no palco e Verificar projeto em destaque, à direita na faixa Objetivos do projeto.
 
-**Acervo usado:** `palco-mesa-3d`, `foguete-na-fileira`, `entrada-cena-viva`, `gaveta-quando`, `gaveta-mover`, `menu-de-setas`, `bloco-andar`, `foguete`, `mesa`, `menu-de-casas`, `botao-rodar`, `botao-verificar`, `mao-crianca`.
+**Acervo usado:** `palco-mesa-3d`, `foguete-na-fileira`, `gaveta-quando`, `gaveta-mover`, `menu-de-setas`, `bloco-andar`, `foguete`, `mesa`, `menu-de-casas`, `botao-rodar`, `botao-verificar`, `mao-crianca`.
 
 ## Clipe criacao-de-jogos-explorador-a07-p03 · Por cima do cachorro
 
@@ -102,7 +100,7 @@ Duração estimada: 32 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 
 ## Clipe criacao-de-jogos-explorador-a07-p05 · Encostou, ganhou
 
-Duração estimada: 51 s (pela fala) · Elenco: Helena, Dedé criança · Cenário: `estudio-cena-viva`
+Duração estimada: 46 s (pela fala) · Elenco: Helena, Dedé criança · Cenário: `estudio-cena-viva`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -110,28 +108,26 @@ Duração estimada: 51 s (pela fala) · Elenco: Helena, Dedé criança · Cenár
 | 2 | “O nosso foguete já pousa.” | detalhe | O Estúdio entra com o programa pronto. O foguete pousa na estrela. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
 | 3 | “E a gente ganha o quê?” | conjunto | O Dedé, ao lado do palco, abre os braços, curioso. | Dedé criança fala | cenário | a pergunta que abre a regra |
 | 4 | “Eu escolho o foguete.” | detalhe | Embaixo do palco, na fileira Personagens, a mão toca no foguete. A miniatura ganha o contorno dourado. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 5 | “Abro as gavetas.” | detalhe | A mão toca na linha amarela Cena Viva, na coluna da esquerda. As gavetas coloridas aparecem embaixo dela. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 6 | “O Encostar espera o foguete tocar na estrela.” | detalhe | A mão abre a gaveta amarela, Quando, e toca no bloco Encostar. O bloco aparece na mesa, com o foguete e a estrela. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 7 | “Embaixo, o Ganhar estrela.” | detalhe | A mão abre a gaveta verde, Cena, e toca no bloco Ganhar estrela. Ele encaixa embaixo do programa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 8 | “Um Som de festa.” | detalhe | A mão abre a gaveta rosa, Som, e toca no bloco Som. Ele encaixa embaixo do programa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 9 | “E o Fim.” | detalhe | A mão abre a gaveta verde, Cena, e toca no bloco Fim. Ele encaixa por último. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 10 | “Quando a estrela vai para o placar: na subida ou no pouso?” | conjunto | O foguete na primeira casa. O placar está vazio. **Pausa de 3 s.** | Helena `escuta` | tudo | dar tempo de pensar |
-| 11 | “No pouso, quando os dois se encostam!” | próximo | A mão toca em Rodar. O foguete pousa, uma estrela voa para o placar, e o jogo termina. | só a voz da Helena | Estúdio | mostrar o resultado no palco |
-| 12 | “Agora é a sua vez!” | detalhe | O programa do Encostar some. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 13 | “Escolha o foguete.” | detalhe | Embaixo do palco, na fileira Personagens, a mão toca no foguete. A miniatura ganha o contorno dourado. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 14 | “Toque em Cena Viva para abrir as gavetas.” | detalhe | A mão toca na linha amarela Cena Viva, na coluna da esquerda. As gavetas coloridas aparecem embaixo dela. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 15 | “Na gaveta amarela, toque no Encostar.” | detalhe | A mão abre a gaveta amarela, Quando, e toca no bloco Encostar. Ele já vem com a estrela. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 16 | “Na verde, toque no Ganhar estrela.” | detalhe | A mão abre a gaveta verde, Cena, e toca no bloco Ganhar estrela. Ele encaixa embaixo do programa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 17 | “Na rosa, toque no Som.” | detalhe | A mão abre a gaveta rosa, Som, e toca no bloco Som. Ele encaixa embaixo do programa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 18 | “Volte à verde e toque no Fim.” | detalhe | A mão abre a gaveta verde, Cena, e toca no bloco Fim. Ele encaixa embaixo do programa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 19 | “Aperte Rodar.” | detalhe | A mão toca em Rodar, o botão verde em cima do palco. O foguete pousa, e o jogo termina. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 20 | “Toque em Verificar projeto.” | próximo | A câmera acompanha a mão até Verificar projeto, à direita na faixa Objetivos do projeto, embaixo do editor. A mão toca o botão. | só a voz da Helena | Estúdio | como terminar a parte |
+| 5 | “O Encostar espera o foguete tocar na estrela.” | detalhe | A mão abre a gaveta amarela, Quando, e toca no bloco Encostar. O bloco aparece na mesa, com o foguete e a estrela. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 6 | “Embaixo, o Ganhar estrela.” | detalhe | A mão abre a gaveta verde, Cena, e toca no bloco Ganhar estrela. Ele encaixa embaixo do programa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 7 | “Um Som de festa.” | detalhe | A mão abre a gaveta rosa, Som, e toca no bloco Som. Ele encaixa embaixo do programa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 8 | “E o Fim.” | detalhe | A mão abre a gaveta verde, Cena, e toca no bloco Fim. Ele encaixa por último. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 9 | “Quando a estrela vai para o placar: na subida ou no pouso?” | conjunto | O foguete na primeira casa. O placar está vazio. **Pausa de 3 s.** | Helena `escuta` | tudo | dar tempo de pensar |
+| 10 | “No pouso, quando os dois se encostam!” | próximo | A mão toca em Rodar. O foguete pousa, uma estrela voa para o placar, e o jogo termina. | só a voz da Helena | Estúdio | mostrar o resultado no palco |
+| 11 | “Agora é a sua vez!” | detalhe | O programa do Encostar some. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 12 | “Escolha o foguete.” | detalhe | Embaixo do palco, na fileira Personagens, a mão toca no foguete. A miniatura ganha o contorno dourado. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 13 | “Na gaveta amarela, toque no Encostar.” | detalhe | A mão abre a gaveta amarela, Quando, e toca no bloco Encostar. Ele já vem com a estrela. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 14 | “Na verde, toque no Ganhar estrela.” | detalhe | A mão abre a gaveta verde, Cena, e toca no bloco Ganhar estrela. Ele encaixa embaixo do programa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 15 | “Na rosa, toque no Som.” | detalhe | A mão abre a gaveta rosa, Som, e toca no bloco Som. Ele encaixa embaixo do programa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 16 | “Volte à verde e toque no Fim.” | detalhe | A mão abre a gaveta verde, Cena, e toca no bloco Fim. Ele encaixa embaixo do programa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 17 | “Aperte Rodar.” | detalhe | A mão toca em Rodar, o botão verde em cima do palco. O foguete pousa, e o jogo termina. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 18 | “Toque em Verificar projeto.” | próximo | A câmera acompanha a mão até Verificar projeto, à direita na faixa Objetivos do projeto, embaixo do editor. A mão toca o botão. | só a voz da Helena | Estúdio | como terminar a parte |
 
 **Voz do Dedé:** “E a gente ganha o quê?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Termina em:** o resultado no palco e Verificar projeto em destaque, à direita na faixa Objetivos do projeto.
 
-**Acervo usado:** `palco-mesa-3d`, `foguete-na-fileira`, `entrada-cena-viva`, `gaveta-quando`, `gaveta-cena`, `gaveta-som`, `placar-de-estrelas`, `mesa`, `botao-rodar`, `botao-verificar`, `mao-crianca`.
+**Acervo usado:** `palco-mesa-3d`, `foguete-na-fileira`, `gaveta-quando`, `gaveta-cena`, `gaveta-som`, `placar-de-estrelas`, `mesa`, `botao-rodar`, `botao-verificar`, `mao-crianca`.
 
 ## Clipe criacao-de-jogos-explorador-a07-p06 · A missão do seu jeito
 

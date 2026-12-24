@@ -8,7 +8,11 @@ import type {
   SeatParticipant,
   SeatPolicyRoom,
 } from '../../domain/ports/hosting-policy.port'
-import { type SchoolPlay, SchoolPlayUnavailable } from '../../domain/ports/school-play.port'
+import {
+  type SchoolPlay,
+  SchoolPlayUnavailable,
+  type SchoolStandingProof,
+} from '../../domain/ports/school-play.port'
 
 /** A prova da turma vale no máximo isto (como a da criança): sem reconferir, o lugar acaba. */
 export const SCHOOL_PROOF_TTL_MS = 15 * 60_000
@@ -32,9 +36,11 @@ const refused = (reason: Extract<HostingDecision, { allowed: false }>['reason'])
  *   reconferir; a reconferência é a cada 5 min. A sala da turma reconfere pelo autor COM a sessão
  *   que ele guardou no lugar: o tempo do tablet dele acabando fecha a sala (como o tempo do dia da
  *   criança na família).
- * - **Abrir sala:** ainda fechado para o aluno da escola. O tablet não tem o "Guardado na sua conta"
- *   (o jogo dele é o rascunho da aula) e o projeto de casa não vai para a escola; a origem própria
- *   (o rascunho da aula) é um contrato novo que espera a aprovação da dona do produto.
+ * - **Abrir sala:** o aluno da escola abre só com a cópia selada do rascunho do bloco do Estúdio
+ *   da aula (`school-lesson-draft`, aprovado em 23/12/2026), que é dele (perfil e escola da sessão
+ *   do crachá) e da turma de agora dele (matrícula ativa, combinado ligado e sessão aberta). A sala
+ *   nasce com essa turma. O projeto de casa e a publicação nunca abrem sala na escola, e o rascunho da aula
+ *   nunca abre sala fora dela.
  * - Serviço das escolas fora (ou sem a configuração): indisponível, nunca liberado.
  */
 export class SchoolHostingPolicy implements HostingPolicy {
@@ -51,10 +57,35 @@ export class SchoolHostingPolicy implements HostingPolicy {
     origin: SeatPolicyRoom['origin']
     language: 'javascript' | 'python'
     now: Date
+    schoolStanding?: SchoolStandingProof
   }): Promise<HostingDecision> {
-    if (!input.actor.school) return this.deps.base.authorizeRoom(input)
-    // As duas origens de hoje (o projeto salvo na conta e a publicação) não são da escola.
-    return refused('HOSTING_UNAVAILABLE')
+    const { actor, origin } = input
+    if (!actor.school) {
+      // O rascunho da aula da escola só abre a sala da turma, pela sessão do crachá.
+      if (origin.kind === 'school-lesson-draft') return refused('HOSTING_UNAVAILABLE')
+      return this.deps.base.authorizeRoom(input)
+    }
+    // O projeto salvo na conta e a publicação não são da escola.
+    if (
+      origin.kind !== 'school-lesson-draft' ||
+      origin.profileId !== actor.subjectId.toLowerCase() ||
+      origin.institutionId !== actor.school.institutionId
+    )
+      return refused('HOSTING_UNAVAILABLE')
+    // A sala nasce com a turma da cópia, que tem de ser a turma de agora do aluno (quem é dela
+    // entra; o resto, não). A resposta que a fonte da cópia obteve nesta abertura vale se for da
+    // MESMA escola, aluno e sessão; senão, pergunta de novo.
+    const who = { institutionId: actor.school.institutionId, profileId: actor.subjectId }
+    const room = { institutionId: origin.institutionId, classId: origin.classId }
+    const proof = input.schoolStanding
+    if (
+      proof &&
+      proof.institutionId === actor.school.institutionId.toLowerCase() &&
+      proof.profileId === actor.subjectId.toLowerCase() &&
+      proof.sessionId === actor.school.sessionId.toLowerCase()
+    )
+      return this.decide(who, proof.standing, room, input.now)
+    return this.standing(who, actor.school.sessionId, room, input.now)
   }
 
   async authorizeContinuation(input: {
@@ -158,6 +189,7 @@ export class SchoolHostingPolicy implements HostingPolicy {
     }
   }
 
+  /** A turma de agora de quem pede e o prazo do lugar. `room` é a turma da sala (só a mesma entra). */
   private async standing(
     who: { institutionId: string; profileId: string },
     sessionId: string,
@@ -177,6 +209,16 @@ export class SchoolHostingPolicy implements HostingPolicy {
       if (error instanceof SchoolPlayUnavailable) return refused('SERVICE_UNAVAILABLE')
       throw error
     }
+    return this.decide(who, standing, room, now)
+  }
+
+  /** A decisão sobre uma resposta do serviço das escolas: a turma da sala e o tempo do tablet. */
+  private decide(
+    who: { institutionId: string; profileId: string },
+    standing: Awaited<ReturnType<SchoolPlay['standing']>>,
+    room: SchoolRoomScope,
+    now: Date,
+  ): HostingDecision {
     if (!standing.allowed)
       return refused(standing.reason === 'session_ended' ? 'ACCESS_ENDED' : 'SPACE_FORBIDDEN')
     const mine = { institutionId: who.institutionId.toLowerCase(), classId: standing.classId }

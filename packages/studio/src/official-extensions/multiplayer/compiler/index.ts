@@ -14,10 +14,6 @@ import {
 } from '@sistemazero/core/multiplayer'
 import { sha256Hex } from '@sistemazero/core/security/sha256'
 import {
-  type StudioProjectDocument,
-  StudioProjectDocumentSchema,
-} from '@sistemazero/core/studio/project-document'
-import {
   copyStudioProjectJson,
   STUDIO_PROJECT_JSON_LIMITS,
 } from '@sistemazero/core/studio/project-json'
@@ -32,6 +28,7 @@ import type {
   World3dCollisionMapResult,
 } from '../../world-3d/runtimeContract'
 import { multiplayerEngineDimension } from '../engineDimension'
+import { type CompilerDocument, readCompilerDocument } from './document'
 import { lowerJavaScript } from './lower-js'
 import { lowerPython } from './lower-python'
 import { compilerProjectHash } from './project-hash'
@@ -60,7 +57,10 @@ export class MultiplayerWorldCaptureFailure extends Error {
 }
 
 export interface CompileInput {
-  /** The existing v3 document boundary is checked again; derived visual caches never grant authority. */
+  /**
+   * O documento é conferido de novo (`./document.ts`: o formato 3 ou o JavaScript do formato 2, que
+   * o Estúdio ainda grava); caches visuais derivados nunca dão autoridade.
+   */
   project: unknown
   /** Resolved by the trusted approved runtime/adapter inventory, never a student manifest. */
   descriptor: EngineDescriptor
@@ -72,7 +72,7 @@ export interface CompilerServices {
   signal?: AbortSignal
   /** Approved isolated runtime host; a map uploaded by the author never supplies this port. */
   captureWorld3dCollisionMap?(
-    project: StudioProjectDocument,
+    project: CompilerDocument,
     signal: AbortSignal,
   ): Promise<World3dCollisionMapExport | World3dCollisionMapResult>
 }
@@ -93,7 +93,7 @@ const utf8 = new TextEncoder()
 // SHA-256 portátil do Core: o mesmo resultado do node:crypto, também no navegador do editor.
 const hash = (value: string | Uint8Array) =>
   sha256Hex(typeof value === 'string' ? utf8.encode(value) : value)
-function projectHash(project: StudioProjectDocument) {
+function projectHash(project: CompilerDocument) {
   return compilerProjectHash(project)
 }
 /**
@@ -103,7 +103,7 @@ function projectHash(project: StudioProjectDocument) {
  * Declaration files (`.d.ts`) never run in the game, so a rule written there would exist only on
  * the server: they are types, not sources (the platform types declare `var mp`, MP-44).
  */
-function sources(project: StudioProjectDocument, platformPaths: ReadonlySet<string>) {
+function sources(project: CompilerDocument, platformPaths: ReadonlySet<string>) {
   const files: [string, string][] = []
   if (project.kind === 'pro') {
     for (const [path, item] of Object.entries(project.tree))
@@ -162,7 +162,7 @@ export async function compileMultiplayerProject(
       textChars: STUDIO_PROJECT_JSON_LIMITS.textChars + 4096,
       depth: STUDIO_PROJECT_JSON_LIMITS.depth + 4,
     }) as CompileInput
-    const project = StudioProjectDocumentSchema.parse(captured.project)
+    const project = readCompilerDocument(captured.project)
     const header = parseMultiplayerManifest({
       formatVersion: 1,
       mode: 'cooperative',
@@ -409,7 +409,7 @@ export async function compilationMatchesProject(
       (!compiledWorlds.has(result) || compiledWorlds.get(result) !== result.world3dMap)
     )
       return false
-    const current = StudioProjectDocumentSchema.parse(project)
+    const current = readCompilerDocument(project)
     return (
       result.evidence.projectHash === projectHash(current) &&
       result.manifest.kernelHash === kernelHash &&

@@ -28,8 +28,9 @@ Multiplayer isso tirava a criança da sala. Por isso a stage de proxy lê o corp
 
 - **`kidsMayAccess` (crachá):** `SCHOOL_MULTIPLAYER_ROUTES`, caminho a caminho e com o método: a lista
   da turma, o pedido sem convite, `outcome`, o lugar, `connect`, o jogo, os lugares, denunciar, sair
-  e, para quem abriu, os pedidos, decidir e tirar. Fora de propósito: `POST /multiplayer/v1/rooms`
-  (a origem da escola espera aprovação), os convites e a supervisão. Antes o crachá não alcançava
+  e, para quem abriu, os pedidos, decidir e tirar, e abrir a sala (`POST /multiplayer/v1/rooms`, que
+  ainda exige o HMAC do member-shell; o serviço só aceita o rascunho da aula ao crachá). Fora de
+  propósito: os convites e a supervisão. Antes o crachá não alcançava
   nada do Multiplayer (o teste de `multiplayer-wss` mudou junto). A criança da família não alcança
   as rotas `/school/`.
 - **Rotas novas:** `multiplayer-school-class-rooms`, `-room-request` e `-room-outcome`
