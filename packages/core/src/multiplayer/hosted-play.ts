@@ -7,6 +7,9 @@ import {
   resolveTemporalHostingRights,
 } from './hosting-policy'
 
+// Quem consome este subpath (Members, a prévia da MP-28) não precisa do índice do Multiplayer.
+export { HOSTING_POLICY_VERSION, type RightsInterval } from './hosting-policy'
+
 /**
  * MP-26: a autorização comum de TODO player hospedado de um jogo INDIVIDUAL publicado no Mural
  * (o `/jogar` clássico, Python e Pro, o ambiente Python público, os arquivos Pro no Worker, a
