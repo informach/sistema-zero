@@ -7,7 +7,7 @@ permissions:
   actions: read
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '4a92f71fa76a4e1832d829718d79d3afc18394d8'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '056b3525ab2e76f12d4e2cd6c90bb2dd86d0d215'
     runs-on: ubuntu-24.04
     timeout-minutes: 4
     steps:
@@ -20,7 +20,11 @@ jobs:
           api=['gh','api','repos/informach/sistema-zero/actions/jobs/159223957094']
           j=json.loads(sp.check_output(api))
           assert j["head_branch"]=="staging" and j["head_sha"]=="a59c1a4f7aec11f3c39d3d487e9e58f3ca41566a" and j["run_id"]==51520678424 and j["name"]=="ci-pacotes"
-          lines=sp.check_output([*api[:-1],api[-1]+"/logs"],stderr=sp.DEVNULL).decode(errors='replace').splitlines()
+          raw=sp.run([*api[:-1],api[-1]+"/logs"],capture_output=True)
+          if raw.returncode:
+              print("SUITE HTTP",re.findall(r"HTTP [0-9]{3}|Forbidden|Not Found|Bad Gateway|Service Unavailable|Too Many Requests|requires authorization|timed out|not yet|internal server error",raw.stderr.decode(errors="replace"),re.I))
+              raise SystemExit(1)
+          lines=raw.stdout.decode(errors='replace').splitlines()
           files={}
           failures=0
           for i,l in enumerate(lines):
