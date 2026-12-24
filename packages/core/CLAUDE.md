@@ -1,5 +1,20 @@
 # CLAUDE.md — @sistemazero/core
 
+## Jogo hospedado e artefato da sala: `multiplayer/hosted-play` e `studio/artifact-authorization` (24/12/2026)
+
+Contratos da MP-26 e da MP-27, pela recomendação aprovada de antemão pela dona (lista no recibo
+`docs/qa/multiplayer/MP-26-autorizacao-comum-20261224.md`):
+- `multiplayer/hosted-play` (subpath próprio; o editor nunca importa o índice): o pedido S2S do BFF ao
+  Members antes de entregar qualquer coisa que execute um jogo do Mural, a decisão
+  (`allowed`, `displayState`, `binding`, `execution`, `artifactAccess`) e a conta pura
+  `resolveHostedPlayRule`. O jogo individual roda até T + 12 meses de calendário (o calendário de
+  `hosting-policy`), depois adormece; sem fonte ou sem dono comprovado é `ambiguous` (sem prazo
+  inventado, continua como antes). `rule: 'observed'` = o ambiente ainda não liga a regra.
+- `studio/artifact-authorization`: o contexto tipado da leitura de uma revisão no Worker
+  (`public-play` ou `room-source`), a decisão presa à revisão exata, o pin da sala (`room-pin`) e as
+  capacidades assinadas pelo Worker (`/v1/room-sources/<token>`, `/v1/room-leases/<token>`).
+  Mudar este arquivo muda o perfil de validação do studio-runtime (regenerar).
+
 ## As salas de jogo da turma: `multiplayer/school-rooms` (23/12/2026)
 
 Contrato APROVADO pela dona (Multiplayer na escola): a regra de entrada (`schoolRoomAdmits`: só a

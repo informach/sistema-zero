@@ -19,6 +19,7 @@ import {
 } from './application/recovery/checkpoint.service'
 import { JournalRetentionService } from './application/recovery/journal-retention.service'
 import { RoomRecoveryService } from './application/recovery/recover-room.service'
+import { ArtifactLeaseService } from './application/rooms/artifact-lease.service'
 import { RevocationService } from './application/rooms/revocation.service'
 import { RoomService } from './application/rooms/room.service'
 import { RoomRightsService } from './application/rooms/room-rights.service'
@@ -29,6 +30,7 @@ import { type CheckpointBlobStore, canListBlobs } from './domain/ports/checkpoin
 import type { HostingPolicy } from './domain/ports/hosting-policy.port'
 import type { PlayPeople } from './domain/ports/play-people.port'
 import type { PresenceStore } from './domain/ports/presence-store.port'
+import type { RoomArtifactLeases } from './domain/ports/room-artifact-lease.port'
 import type { RoomArtifactSource } from './domain/ports/room-artifact-source.port'
 import type { RoomOriginResolver } from './domain/ports/room-origin-resolver.port'
 import type { SchoolPlay } from './domain/ports/school-play.port'
@@ -40,12 +42,17 @@ import {
 import { createRoomsServer, type RoomGateway } from './infrastructure/colyseus/server'
 import type { Env } from './infrastructure/config/env'
 import { DurableRoomArtifacts } from './infrastructure/origin/durable-room-artifacts'
+import { PublicationOriginSource } from './infrastructure/origin/publication.resolver'
 import { RoomOriginRouter } from './infrastructure/origin/room-origin.router'
 import { SavedProjectResolver } from './infrastructure/origin/saved-project.resolver'
 import { SavedProjectArtifacts } from './infrastructure/origin/saved-project-artifacts'
 import { SchoolLessonDraftResolver } from './infrastructure/origin/school-lesson-draft.resolver'
+import { StudioRuntimeRoomLeases } from './infrastructure/origin/studio-runtime-room-leases'
 import { roomOriginKey } from './infrastructure/persistence/drizzle/room-origin'
-import type { MultiplayerDatabase } from './infrastructure/persistence/drizzle/transaction'
+import {
+  type MultiplayerDatabase,
+  watchClosedRoomsWithLease,
+} from './infrastructure/persistence/drizzle/transaction'
 import { ConstructionTeamPolicy } from './infrastructure/policy/construction-team.policy'
 import { InstitutionsSchoolPlay } from './infrastructure/policy/institutions-school-play'
 import {
@@ -79,6 +86,8 @@ import { createSupervisionApi } from './interfaces/http/supervision-api'
 const SWEEP_INTERVAL_MS = 5_000
 /** A cada quanto as regras de projetos salvos sem sala aberta saem da memória. */
 const ARTIFACT_SWEEP_INTERVAL_MS = 30_000
+/** MP-27: a cada quanto os pins das revisões são soltos (salas fechadas) e renovados (abertas). */
+const ARTIFACT_LEASE_SWEEP_INTERVAL_MS = 30_000
 /** A retenção do diário (6.5): salas fechadas há mais de um dia e compactação das abertas. */
 const RETENTION_SWEEP_INTERVAL_MS = 10 * 60_000
 /** Prazo de um pedido entre os nós (repasse ao dono, retomada pedida, aviso de fim). */
@@ -130,6 +139,8 @@ export interface MultiplayerOverrides {
   people?: PlayPeople
   /** Só testes: a turma de agora do aluno da escola (a de produção pergunta ao serviço das escolas). */
   school?: SchoolPlay
+  /** Só testes: o lease do pin da revisão (o de produção fala com o studio-runtime). */
+  artifactLeases?: RoomArtifactLeases
 }
 
 /** Pedido entre os nós: só o token interno; a identidade da borda vai quando é repasse. */
@@ -228,7 +239,7 @@ export function createApplication(
   const processId = randomUUID()
   // A origem "projeto salvo" (Etapa 6.4): a cópia selada lida nos endereços que o BFF assinou,
   // conferida e compilada aqui. Sem a base do armazenamento, o tipo fica recusado. A publicação
-  // não tem fonte até a MP-27.
+  // (MP-27) usa o mesmo lugar para as regras e o mesmo compilador.
   const savedArtifacts = new SavedProjectArtifacts()
   // MP-22: o analisador Python confiável (só a árvore do programa); sem ele, Python é recusado.
   const pythonParser = env.MP_PYTHON_EXECUTABLE
@@ -247,6 +258,29 @@ export function createApplication(
         })
       : undefined
   const captureWorld3dCollisionMap = worldMaps?.port()
+  const compileProject = (raw: unknown, kernelHash: string, signal: AbortSignal) =>
+    compileSavedMultiplayerProject(raw, kernelHash, signal, {
+      pythonParser,
+      ...(captureWorld3dCollisionMap ? { captureWorld3dCollisionMap } : {}),
+    })
+  // A origem "publicação" (MP-27): o autor pelo Members (o mesmo endereço e token da regra de
+  // hospedagem) e a fonte da revisão presa no studio-runtime do ambiente. A base do runtime é a
+  // MESMA de `MP_WORLD_MAP_RUNTIME_URL` (um studio-runtime por ambiente; vale a origem). Sem os
+  // três, a publicação fica recusada.
+  const runtimeBase = env.MP_WORLD_MAP_RUNTIME_URL ? new URL(env.MP_WORLD_MAP_RUNTIME_URL) : null
+  const publication =
+    runtimeBase && env.MP_MEMBERS_URL && env.MP_MEMBERS_HOSTING_TOKEN
+      ? new PublicationOriginSource({
+          membersUrl: new URL(env.MP_MEMBERS_URL),
+          membersToken: env.MP_MEMBERS_HOSTING_TOKEN,
+          runtimeBase,
+          allowLoopbackHttp: env.NODE_ENV !== 'production',
+          kernelHash: COMMITTED_KERNEL_HASH,
+          compile: compileProject,
+          artifacts: savedArtifacts,
+          onUnavailable: (name) => log('origin.publication_unavailable', { name }),
+        })
+      : undefined
   // Multiplayer na escola (23/12/2026): a regra da escola por cima da da família. A turma de agora do
   // aluno do crachá vem do serviço das escolas (token do par); sem ele, o aluno da escola não joga.
   const schoolPlay =
@@ -263,11 +297,7 @@ export function createApplication(
         storageBase: new URL(env.MP_SAVED_PROJECT_STORAGE_BASE_URL),
         allowLoopbackHttp: env.NODE_ENV !== 'production',
         kernelHash: COMMITTED_KERNEL_HASH,
-        compile: (raw: unknown, kernelHash: string, signal: AbortSignal) =>
-          compileSavedMultiplayerProject(raw, kernelHash, signal, {
-            pythonParser,
-            ...(captureWorld3dCollisionMap ? { captureWorld3dCollisionMap } : {}),
-          }),
+        compile: compileProject,
         artifacts: savedArtifacts,
       }
     : undefined
@@ -294,7 +324,8 @@ export function createApplication(
   const rooms = new RoomService({
     db,
     policy,
-    origins: overrides.origins ?? new RoomOriginRouter({ savedProject, schoolLessonDraft }),
+    origins:
+      overrides.origins ?? new RoomOriginRouter({ savedProject, schoolLessonDraft, publication }),
     clock: overrides.clock ?? (() => new Date()),
     processId,
   })
@@ -304,6 +335,34 @@ export function createApplication(
     processId,
   })
   const runtime = overrides.wrapRuntimeStore?.(baseRuntime) ?? baseRuntime
+  // MP-27: o pin da revisão segue a sala (renovado aberta, solto fechada). Sem o runtime
+  // configurado não há pin novo; o que sobrou vence sozinho no Worker.
+  const leaseClient =
+    overrides.artifactLeases ??
+    (runtimeBase
+      ? new StudioRuntimeRoomLeases({
+          runtimeBase,
+          allowLoopbackHttp: env.NODE_ENV !== 'production',
+          onUnavailable: (name) => log('rooms.artifact_lease_unavailable', { name }),
+        })
+      : undefined)
+  const artifactLeases = leaseClient
+    ? new ArtifactLeaseService({
+        db,
+        leases: leaseClient,
+        clock: overrides.clock ?? (() => new Date()),
+        log,
+      })
+    : undefined
+  const stopClosedRoomWatch = artifactLeases
+    ? watchClosedRoomsWithLease(db, (roomId) => {
+        void artifactLeases.releaseRoom(roomId).catch((error) =>
+          log('rooms.artifact_lease_release_failed', {
+            name: error instanceof Error ? error.name : 'unknown',
+          }),
+        )
+      })
+    : undefined
   // A retomada (6.5): objetos cifrados com o anel de chaves próprio do diário (a primeira cifra, as
   // anteriores decifram). Sem armazenamento ou sem chaves, nada é durável e a sala sem dono fecha.
   const blobs = checkpointStore(env, overrides.checkpoints)
@@ -550,7 +609,8 @@ export function createApplication(
         kernelHash: pool?.kernelHash ?? null,
       }),
     },
-    // O jogo da sala do projeto salvo, só para quem tem lugar (o projeto e as regras conferidos).
+    // O jogo da sala (projeto salvo ou publicação), só para quem tem lugar (o projeto e as regras
+    // conferidos).
     artifact: async (actor, roomId) => {
       const { origin, generation } = await rooms.seatedRoom(actor, roomId)
       const artifact = savedArtifacts.artifact(origin)
@@ -653,6 +713,8 @@ export function createApplication(
   let sweep: ReturnType<typeof setInterval> | undefined
   let artifactSweep: ReturnType<typeof setInterval> | undefined
   let retentionSweep: ReturnType<typeof setInterval> | undefined
+  let leaseSweep: ReturnType<typeof setInterval> | undefined
+  let leasing: Promise<unknown> | undefined
   // Retenção do diário (6.5): só com o armazenamento que lista por prefixo (R2 ou diretório local).
   const retention =
     blobs && canListBlobs(blobs)
@@ -762,7 +824,7 @@ export function createApplication(
       }, SWEEP_INTERVAL_MS)
       artifactSweep = setInterval(() => {
         void rooms
-          .openSavedProjectOrigins()
+          .openArtifactOrigins()
           .then((origins) =>
             savedArtifacts.retainOnly(
               origins.map(roomOriginKey),
@@ -775,6 +837,25 @@ export function createApplication(
             }),
           )
       }, ARTIFACT_SWEEP_INTERVAL_MS)
+      if (artifactLeases)
+        leaseSweep = setInterval(() => {
+          // Drenando, o nó não varre: os outros nós soltam e renovam.
+          if (leasing || draining) return
+          leasing = artifactLeases
+            .sweep()
+            .then(({ released, renewed, failed }) => {
+              if (released || renewed || failed)
+                log('rooms.artifact_leases_swept', { released, renewed, failed })
+            })
+            .catch((error) =>
+              log('rooms.artifact_lease_sweep_failed', {
+                name: error instanceof Error ? error.name : 'unknown',
+              }),
+            )
+            .finally(() => {
+              leasing = undefined
+            })
+        }, ARTIFACT_LEASE_SWEEP_INTERVAL_MS)
       if (retention)
         retentionSweep = setInterval(() => {
           if (retaining || draining) return
@@ -802,6 +883,10 @@ export function createApplication(
       if (sweep) clearInterval(sweep)
       if (artifactSweep) clearInterval(artifactSweep)
       if (retentionSweep) clearInterval(retentionSweep)
+      if (leaseSweep) clearInterval(leaseSweep)
+      stopClosedRoomWatch?.()
+      if (leasing)
+        await Promise.race([leasing, new Promise((resolve) => setTimeout(resolve, 5_000))])
       if (retaining)
         await Promise.race([retaining, new Promise((resolve) => setTimeout(resolve, 5_000))])
       await roomsServer?.stop()

@@ -13,7 +13,7 @@ import { FileCheckpointStore } from '../../src/infrastructure/storage/file-check
 import { dbTest } from '../helpers/db-test'
 import { journalRing } from '../helpers/journal-keys'
 import { createMultiplayerRig, type MultiplayerRig } from '../helpers/rig'
-import { key } from '../helpers/room-service'
+import { key, publicationRequest } from '../helpers/room-service'
 import {
   manifestFor,
   Player,
@@ -101,7 +101,7 @@ async function scenario() {
     a,
     '/v1/rooms',
     host.actor,
-    { origin: { kind: 'publication', publicationId: binding.publicationId } },
+    { origin: publicationRequest(binding) },
     { 'idempotency-key': key() },
   )
   if (created.status !== 201) throw new Error(`sala recusada: ${created.body.error?.code}`)

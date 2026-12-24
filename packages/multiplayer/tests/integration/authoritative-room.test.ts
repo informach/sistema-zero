@@ -6,7 +6,7 @@ import race3d from '../../../multiplayer-sim/tests/fixtures/3d-race.json'
 import cards from '../../../multiplayer-sim/tests/fixtures/rules/cards.json'
 import { ROOM_CLOSE_CODES } from '../../src/infrastructure/colyseus/authoritative-room'
 import { dbTest } from '../helpers/db-test'
-import { key, teamActor } from '../helpers/room-service'
+import { key, publicationRequest, teamActor } from '../helpers/room-service'
 import {
   INTERNAL_TOKEN,
   manifestFor,
@@ -43,7 +43,7 @@ async function openRoom(
     harness,
     '/v1/rooms',
     host.actor,
-    { origin: { kind: 'publication', publicationId: binding.publicationId } },
+    { origin: publicationRequest(binding) },
     { 'idempotency-key': key() },
   )
   if (created.status !== 201) throw new Error(`sala recusada: ${created.body.error?.code}`)
@@ -431,7 +431,7 @@ dbTest(
       harness,
       '/v1/rooms',
       host.actor,
-      { origin: { kind: 'publication', publicationId: binding.publicationId } },
+      { origin: publicationRequest(binding) },
       { 'idempotency-key': key() },
     )
     const seat = await host.reserve(created.body.room.roomId, created.body.room.generation)
@@ -458,7 +458,7 @@ dbTest(
       harness,
       '/v1/rooms',
       other.actor,
-      { origin: { kind: 'publication', publicationId: second.publicationId } },
+      { origin: publicationRequest(second) },
       { 'idempotency-key': key() },
     )
     const otherSeat = await other.reserve(room.body.room.roomId, room.body.room.generation)
@@ -489,7 +489,7 @@ dbTest(
       harness,
       '/v1/rooms',
       host.actor,
-      { origin: { kind: 'publication', publicationId: binding.publicationId } },
+      { origin: publicationRequest(binding) },
       { 'idempotency-key': key() },
     )
     const seat = await host.reserve(created.body.room.roomId, created.body.room.generation)

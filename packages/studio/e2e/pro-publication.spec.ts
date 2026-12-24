@@ -163,7 +163,11 @@ window.szGameStorage!.get('score').then(value => { read.textContent = value ?? '
       const response = await servePublishedArtifact(
         new Request(route.request().url()),
         compiled.bucket,
-        async () => visible,
+        // MP-27: a decisão tipada, presa à revisão pedida e a uma janela curta.
+        async (context) =>
+          visible
+            ? { allowed: true, revision: context.revision, expiresAt: Date.now() + 30_000 }
+            : { allowed: false, revision: context.revision, expiresAt: null },
       )
       await route.fulfill({
         status: response.status,

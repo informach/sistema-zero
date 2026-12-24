@@ -13,7 +13,10 @@ Serviço de salas das partidas do Sistema Zero (porta 3019). O progresso está n
 - **Ponto único da regra de quem pode jogar:** a porta `HostingPolicy` (`src/domain/ports/hosting-policy.port.ts`).
   - Durante a construção, a implementação é `ConstructionTeamPolicy`: só a equipe (`superadmin`, `admin`, `staff`), falando por si mesma, como no laboratório do editor.
   - Os direitos da Família, da Escola e dos convidados entram depois por essa mesma porta.
-- **Fonte da publicação:** a porta `PublicationResolver` decide autoria e revisão ativa. Até o laboratório online (lote 6.4), a implementação recusa tudo com `OWNERSHIP_UNRESOLVED`; nenhuma sala abre com o vínculo que o cliente mandar.
+- **Origem do jogo da sala:** a porta `RoomOriginResolver` (`RoomOriginRouter`, um tipo explícito por pedido) decide autoria e o que a sala roda; nenhuma sala abre com o vínculo que o cliente mandar.
+  - `saved-project` (6.4): a cópia selada do "Guardado na sua conta", lida nos endereços que o BFF assinou (`SavedProjectResolver`).
+  - `publication` (MP-27): o jogo publicado no Mural, na revisão ativa presa à sala no studio-runtime (o pin). O autor vem do Members, a fonte vem do Worker com revisão e hash conferidos, e o serviço compila (`PublicationOriginSource`). A sala grava o lease do pin, renova enquanto está aberta e solta quando fecha (`ArtifactLeaseService`).
+  - Sem a fonte configurada, o tipo é recusado com `OWNERSHIP_UNRESOLVED`.
 - **Sala autoritativa (MP-18, lote 6.2):** uma sala do Colyseus por reserva (`src/infrastructure/colyseus/`), ligada à autoridade (`src/application/rooms/room-authority.ts`) que monta o frame canônico com as MESMAS regras da sala local do Estúdio (provado tick a tick por `tests/integration/local-room-parity.test.ts`).
   - O cliente entra consumindo a reserva da borda (uso único): `POST /v1/rooms/:id/connect` troca a reserva pela reserva de socket, e a sala sabe a vaga pelo banco.
   - O kernel roda em processos próprios (`src/infrastructure/simulation/`): até oito salas por processo, uma chamada em voo por sala, kernel versionado conferido pelo hash, nenhuma variável do serviço no processo.

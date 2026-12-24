@@ -8,7 +8,7 @@ import { loadCommittedKernel } from '../../src/infrastructure/simulation/committ
 import { jtiHash } from '../../src/infrastructure/socket/socket-admission'
 import { dbTest } from '../helpers/db-test'
 import { createMultiplayerRig, type MultiplayerRig } from '../helpers/rig'
-import { key, refusalCode, teamActor } from '../helpers/room-service'
+import { key, publicationRequest, refusalCode, teamActor } from '../helpers/room-service'
 import { ManifestPublications, manifestFor } from '../helpers/rooms-app'
 import { sqlRejection } from '../helpers/sql-error'
 
@@ -40,7 +40,7 @@ async function openedRoomWithTwoSeats() {
   const guest = teamActor()
   const binding = publications.register(manifestFor(race2d, kernel.hash))
   const created = await rooms.create(host, {
-    origin: { kind: 'publication', publicationId: binding.publicationId },
+    origin: publicationRequest(binding),
     idempotencyKey: key(),
   })
   await store(processId).open(created.roomId)

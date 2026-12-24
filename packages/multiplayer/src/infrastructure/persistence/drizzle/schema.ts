@@ -113,9 +113,24 @@ export const rooms = multiplayer.table(
     updatedAt: instant('updated_at').notNull().defaultNow(),
     closedAt: instant('closed_at'),
     closeReason: text('close_reason'),
+    /**
+     * MP-27: o pin da revisão da publicação no studio-runtime (a referência durável da revisão).
+     * `artifact_lease_url` é a capacidade do Worker (`POST` renova, `DELETE` solta), gravada na
+     * criação e imutável (guarda da 0024); `artifact_lease_until`, até quando o pin vale (a
+     * renovação só avança, e só com a sala aberta); `artifact_released_at`, quando o pin foi solto
+     * depois do fim da sala (a única mudança que a sala fechada aceita, uma vez). Só a publicação.
+     */
+    artifactLeaseUrl: text('artifact_lease_url'),
+    artifactLeaseUntil: instant('artifact_lease_until'),
+    artifactReleasedAt: instant('artifact_released_at'),
   },
   (t) => [
     strictCheck('rooms_author_slot_range', sql`${t.authorSlot} between 1 and 3`),
+    // MP-27: o lease do pin só na publicação, URL e prazo juntos; solto só depois do fim.
+    strictCheck(
+      'rooms_artifact_lease_shape',
+      sql`((${t.artifactLeaseUrl} is null and ${t.artifactLeaseUntil} is null and ${t.artifactReleasedAt} is null) or (${t.artifactLeaseUrl} is not null and ${t.artifactLeaseUntil} is not null and ${t.originKind} = 'publication' and char_length(${t.artifactLeaseUrl}) between 1 and 4096)) and (${t.artifactReleasedAt} is null or ${t.status} = 'closed')`,
+    ),
     strictCheck('rooms_generation_range', sql`${t.generation} between 1 and 4294967295`),
     strictCheck(
       'rooms_versions_range',
@@ -170,6 +185,10 @@ export const rooms = multiplayer.table(
     index('rooms_active_lease_idx').on(t.leaseUntil, t.id).where(sql`${t.status} <> 'closed'`),
     // Retenção do diário (6.5b): as salas fechadas mais antigas primeiro, sem varrer a tabela.
     index('rooms_closed_at_idx').on(t.closedAt).where(sql`${t.status} = 'closed'`),
+    // MP-27: os pins a soltar (sala fechada) e a renovar (sala aberta), sem varrer a tabela.
+    index('rooms_artifact_lease_pending_idx')
+      .on(t.artifactLeaseUntil, t.id)
+      .where(sql`${t.artifactLeaseUrl} is not null and ${t.artifactReleasedAt} is null`),
     index('rooms_publication_revision_idx').on(t.publicationId, t.revision),
     index('rooms_author_history_idx').on(t.authorProfileId, t.createdAt),
     // MP-48: o uso e a lista do Admin pelo intervalo de criação.

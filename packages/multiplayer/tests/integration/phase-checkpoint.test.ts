@@ -6,7 +6,7 @@ import { ROOM_CLIENT_MESSAGES } from '@sistemazero/multiplayer-client/room-proto
 import race2d from '../../../multiplayer-sim/tests/fixtures/2d-race.json'
 import { FileCheckpointStore } from '../../src/infrastructure/storage/file-checkpoint-store'
 import { dbTest } from '../helpers/db-test'
-import { key } from '../helpers/room-service'
+import { key, publicationRequest } from '../helpers/room-service'
 import {
   manifestFor,
   Player,
@@ -41,7 +41,7 @@ dbTest(
       harness,
       '/v1/rooms',
       host.actor,
-      { origin: { kind: 'publication', publicationId: publication.publicationId } },
+      { origin: publicationRequest(publication) },
       { 'idempotency-key': key() },
     )
     expect(created.status).toBe(201)

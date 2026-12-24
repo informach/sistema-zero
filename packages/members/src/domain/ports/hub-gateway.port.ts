@@ -42,6 +42,11 @@ export interface PlayCheckResult {
   visible: boolean
   /** PERFIL autor do post (p/ recusar self-remix). `null` quando `visible: false`. */
   authorId: string | null
+  /**
+   * MP-26: a conta do autor guardada no post (a regra de hospedagem). `null` em post antigo sem a
+   * conta ou em Hub antigo; ausente nos falsos anteriores.
+   */
+  authorAccountId?: string | null
 }
 
 /**

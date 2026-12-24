@@ -43,12 +43,11 @@ export class MembersHostingPolicy implements HostingPolicy {
     language: 'javascript' | 'python'
     now: Date
   }): Promise<HostingDecision> {
-    // A publicação ganha regra própria com os players (MP-26); até lá, só o projeto salvo.
-    if (input.origin.kind !== 'saved-project') return refused
     // 5.4: o convidado gratuito nunca hospeda (o Members também recusa).
     if (input.actor.session?.kind === 'guest') return refused
-    // O projeto salvo é privado de quem o fez: só o próprio perfil autor abre a sala dele.
-    if (input.origin.profileId !== input.actor.subjectId.toLowerCase()) return refused
+    // O projeto salvo é privado de quem o fez, e a sala da publicação (MP-27) é do autor do post
+    // (a fonte já conferiu no Members): só o próprio perfil autor abre, com a regra do editor.
+    if (authorOf(input.origin).profileId !== input.actor.subjectId.toLowerCase()) return refused
     if (!input.actor.edge) return refused
     return this.ask(
       {
@@ -66,7 +65,6 @@ export class MembersHostingPolicy implements HostingPolicy {
     language: 'javascript' | 'python'
     now: Date
   }): Promise<HostingDecision> {
-    if (input.origin.kind !== 'saved-project') return refused
     return this.ask(
       {
         purpose: 'host',
@@ -197,8 +195,10 @@ export class MembersHostingPolicy implements HostingPolicy {
   }
 }
 
-function authorOf(origin: Extract<RoomOrigin, { kind: 'saved-project' }>) {
-  return { accountId: origin.accountId, profileId: origin.profileId, audience: origin.audience }
+/** O autor da origem (projeto salvo ou publicação), como a sala o grava. */
+function authorOf(origin: RoomOrigin) {
+  const author = roomOriginAuthor(origin)
+  return { accountId: author.accountId, profileId: author.profileId, audience: author.audience }
 }
 
 /**

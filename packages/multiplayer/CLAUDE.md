@@ -200,8 +200,7 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
 
 - **Origem da sala (6.4).** O pedido de criação diz a origem por tipo explícito
   (`origin: { kind }`, `@sistemazero/core/multiplayer/room-origin`): `saved-project` (a cópia
-  selada do "Guardado na sua conta") ou `publication` (o `PublicationBinding`, sem fonte até a
-  MP-27). Quem resolve é a porta `RoomOriginResolver` (`RoomOriginRouter` por tipo). No banco,
+  selada do "Guardado na sua conta") ou `publication` (o `PublicationBinding`, fonte da MP-27). Quem resolve é a porta `RoomOriginResolver` (`RoomOriginRouter` por tipo). No banco,
   `origin_kind` + os campos de cada tipo (`rooms_origin_shape`); a origem entra no vínculo
   imutável da guarda (0007). Nunca derive um id de publicação para o projeto salvo.
 - **Projeto salvo.** `SavedProjectResolver` lê nos endereços que o BFF assinou (base
@@ -238,6 +237,35 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   chave de idempotência (o BFF a prende à cópia) devolve a mesma sala. Mudou um prazo, mude o outro.
 - **O jogo da sala** (`seatedOrigin`) confere o prazo do lugar como o `expireLapsed` (que é
   preguiçoso): reserva ou volta vencida não é lugar, mesmo antes de a linha dizer `left`.
+- **Publicação (MP-27, `PublicationOriginSource`).** O BFF confere o autor, pede ao Worker o pin
+  da revisão ativa (`room-pin` de `core/studio/artifact-authorization`, `roomId` = uuid derivado da
+  chave de criação) e manda `{ publicationId, revision, audience, pin }`. A fonte, falha fechada:
+  capacidades (`pin.sourceUrl`, `pin.leaseUrl`) só na ORIGEM do studio-runtime do ambiente (a base
+  de `MP_WORLD_MAP_RUNTIME_URL`; nenhuma variável nova), https (http só em loopback fora da
+  produção), conferidas antes de qualquer rede; o autor pelo Members (`PUBLICATION_AUTHOR_PATH`,
+  `MP_MEMBERS_URL` + `MP_MEMBERS_HOSTING_TOKEN`): só o post visível, com conta guardada, do próprio
+  perfil e conta, no público de quem pede (crachá e convidado nunca); a fonte lida uma vez (sem
+  redirecionamento nem cookie, teto do JSON do projeto salvo) com `X-Studio-Revision`,
+  `X-Studio-Source-Sha256` e o SHA-256 dos bytes iguais ao pin; compilada pelo MESMO compilador do
+  projeto salvo (mesmos desfechos, `compiledRefusal`). Post invisível: `PUBLICATION_HIDDEN`; o
+  resto, `OWNERSHIP_UNRESOLVED`. A origem sai com `space` público e `ownershipVersion` 1; o
+  `ownership_receipt_hash` é o SHA-256 do JSON com as chaves em ordem alfabética (`accountId`,
+  `audience`, `profileId`, `publicationId`, `revision`, `sourceHash`). As regras e o projeto ficam
+  no mesmo `SavedProjectArtifacts` e na mesma cópia durável (a retomada não lê o Worker). Sem os
+  três (runtime, Members e token), a publicação fica recusada. Hospedar segue a regra do editor
+  (`MembersHostingPolicy` pergunta `host` pelo autor do post, só o próprio perfil).
+- **Pin durável da revisão (MP-27, migrations 0023 e 0024).** `rooms.artifact_lease_url` +
+  `artifact_lease_until` gravados com a sala, na mesma transação (só publicação, os dois juntos:
+  `rooms_artifact_lease_shape`); a URL entra no vínculo imutável, o prazo só avança. A sala fechada
+  aceita UMA mudança: `artifact_released_at`, uma vez (guarda da 0024). Todo fechamento passa por
+  `closeLockedRoom`, que marca a sala; depois do commit, `watchClosedRoomsWithLease` avisa o
+  `ArtifactLeaseService` (`DELETE` no lease; 204, 200 ou 404 = solto). Falhou (rede, Worker), a
+  sala fecha igual e a varredura (30 s, 16 por volta, espera 60 s por sala que falhou) repete; o
+  pin cujo prazo gravado passou conta como solto (o Worker não serve nem renova pin vencido).
+  A mesma varredura renova (`POST`, `StudioRoomLeaseReplySchema`) quando falta menos da metade de
+  `STUDIO_ROOM_PIN_LEASE_MS`. Drenando, o nó não varre. O pin de uma criação recusada depois do
+  pin (limite, direito) não é solto aqui (a mesma chave pode ter criado a sala antes): vence sozinho
+  no Worker em 24 h.
 - ⚠️ **A revisão do projeto salvo não é provada pelo serviço**: vem do Members pelo BFF, e nem o
   recibo nem o manifesto selados a carregam. O serviço prova a cópia (`sourceHash`). Ver o recibo da
   6.4 (ponto em aberto).
@@ -329,9 +357,8 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   transacionais de `infrastructure/persistence`, porque as invariantes são os locks e as restrições
   do Postgres. A 6.2 não precisou de outra implementação; as portas de unidade de trabalho ficam
   para quando precisar.
-- A origem `publication` continua sem fonte (MP-27). As réplicas (6.6) estão no código; a ativação
-  no Railway (serviço, Redis, bucket e variáveis) segue o recibo
-  `docs/qa/multiplayer/ETAPA-6-6-replicas-20261210.md`.
+- As réplicas (6.6) estão no código; a ativação no Railway (serviço, Redis, bucket e variáveis)
+  segue o recibo `docs/qa/multiplayer/ETAPA-6-6-replicas-20261210.md`.
 - Retomada (6.5): o bucket privado do R2 (`MP_CHECKPOINT_R2_BUCKET` + `R2_*`) e o
   `MP_JOURNAL_KEYS` estão declarados em `.railway/variables.ts` e são criados na ativação (recibo
   da 6.6); o coletor de objetos órfãos e a compactação do diário depois do checkpoint também não.

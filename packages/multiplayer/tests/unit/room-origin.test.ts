@@ -13,6 +13,7 @@ import type {
 import { RoomRefusal } from '../../src/domain/room-refusal'
 import { RoomOriginRouter } from '../../src/infrastructure/origin/room-origin.router'
 import { ConstructionTeamPolicy } from '../../src/infrastructure/policy/construction-team.policy'
+import { publicationRequest } from '../helpers/room-service'
 
 /** Um banco que nunca conecta: as recusas daqui acontecem antes de qualquer consulta. */
 const unreachable = drizzle(postgres('postgres://ninguem@127.0.0.1:9/nenhum', { max: 1 }))
@@ -71,6 +72,28 @@ async function refusal(work: Promise<unknown>): Promise<string> {
 
 const key = 'chave-de-teste-00000001'
 
+/** Pins com a forma errada: caminho, query, tamanho, token, prazo e campos. */
+function pinVariants() {
+  const pin = publicationRequest({ publicationId: randomUUID() }).pin
+  const base = 'https://studio-runtime.test'
+  const token = `${'s'.repeat(24)}.${'Q'.repeat(43)}`
+  return [
+    { ...pin, sourceUrl: `${base}/v1/room-leases/${token}` },
+    { ...pin, leaseUrl: `${base}/v1/room-sources/${token}` },
+    { ...pin, sourceUrl: `${base}/v1/room-sources/${token}?x=1` },
+    { ...pin, sourceUrl: `${base}/v1/room-sources/${token}#x` },
+    { ...pin, sourceUrl: `https://a:b@studio-runtime.test/v1/room-sources/${token}` },
+    { ...pin, sourceUrl: `${base}/v1/room-sources/curto` },
+    { ...pin, sourceUrl: `${base}/v1/room-sources/${token}/a` },
+    { ...pin, sourceUrl: `ftp://studio-runtime.test/v1/room-sources/${token}` },
+    { ...pin, sourceUrl: `${base}/v1/room-sources/${'s'.repeat(4100)}.${'Q'.repeat(43)}` },
+    { ...pin, sourceHash: 'F'.repeat(64) },
+    { ...pin, roomId: 'sala-1' },
+    { ...pin, leaseUntil: 0 },
+    { ...pin, extra: true },
+  ]
+}
+
 describe('a origem da sala é um tipo explícito no pedido de criação', () => {
   test('o corpo antigo (publicationId solto), tipo desconhecido e campos a mais são recusados antes da fonte', async () => {
     const resolver = new RecordingResolver({ ok: false, reason: 'PUBLICATION_HIDDEN' })
@@ -83,6 +106,16 @@ describe('a origem da sala é um tipo explícito no pedido de criação', () => 
       { ...savedRequest, revision: 0 },
       { ...savedRequest, projectId: '../outro' },
       { kind: 'publication', publicationId: 'nao-uuid' },
+      // MP-27: a publicação sem a revisão presa ou sem o pin é a forma antiga.
+      { kind: 'publication', publicationId: randomUUID() },
+      { kind: 'publication', publicationId: randomUUID(), revision: 'c'.repeat(64) },
+      { ...publicationRequest({ publicationId: randomUUID() }), revision: 'r1' },
+      { ...publicationRequest({ publicationId: randomUUID() }), extra: 1 },
+      { ...publicationRequest({ publicationId: randomUUID() }), audience: 'escola' },
+      ...pinVariants().map((pin) => ({
+        ...publicationRequest({ publicationId: randomUUID() }),
+        pin,
+      })),
     ])
       expect(
         await refusal(
@@ -96,7 +129,7 @@ describe('a origem da sala é um tipo explícito no pedido de criação', () => 
   test('as duas formas válidas chegam à fonte como vieram', async () => {
     const resolver = new RecordingResolver({ ok: false, reason: 'PUBLICATION_HIDDEN' })
     const rooms = service(resolver)
-    const publication = { kind: 'publication', publicationId: randomUUID() } as const
+    const publication = publicationRequest({ publicationId: randomUUID() })
     expect(await refusal(rooms.create(team(), { origin: savedRequest, idempotencyKey: key }))).toBe(
       'PUBLICATION_HIDDEN',
     )
@@ -109,7 +142,7 @@ describe('a origem da sala é um tipo explícito no pedido de criação', () => 
   test('publicação pedida numa revisão antiga não escolhe o que o servidor roda', async () => {
     const binding = {
       publicationId: randomUUID(),
-      revision: 'r2',
+      revision: 'b'.repeat(64),
       accountId: randomUUID(),
       profileId: randomUUID(),
       audience: 'kids' as const,
@@ -146,11 +179,59 @@ describe('a origem da sala é um tipo explícito no pedido de criação', () => 
     expect(
       await refusal(
         rooms.create(team(), {
-          origin: { kind: 'publication', publicationId: binding.publicationId, revision: 'r1' },
+          origin: publicationRequest(binding, { revision: 'a'.repeat(64) }),
           idempotencyKey: key,
         }),
       ),
     ).toBe('PROTOCOL_MISMATCH')
+  })
+
+  test('MP-27: sala de projeto salvo nunca leva o lease de um pin', async () => {
+    const actor = team()
+    const manifest = {
+      formatVersion: 1,
+      mode: 'cooperative',
+      enabledModes: ['cooperative'],
+      minimumPlayers: 2,
+      engine: {
+        engineId: 'game-2d',
+        language: 'javascript',
+        engineVersion: '1.0.0',
+        adapterVersion: '1.0.0',
+        engineHash: 'c'.repeat(64),
+        protocolVersion: 1,
+      },
+      rulesHash: 'a'.repeat(64),
+      kernelHash: 'b'.repeat(64),
+      protocolVersion: 1,
+      limitsVersion: 1,
+    } as const
+    const rooms = service(
+      new RecordingResolver({
+        ok: true,
+        room: {
+          origin: {
+            kind: 'saved-project',
+            projectId: savedRequest.projectId,
+            revision: savedRequest.revision,
+            sourceHash: savedRequest.receipt.jsonSha256,
+            accountId: actor.accountId,
+            profileId: actor.subjectId,
+            audience: 'kids',
+          },
+          ownershipReceiptHash: null,
+          manifest,
+          artifactLease: {
+            url: publicationRequest({ publicationId: randomUUID() }).pin.leaseUrl,
+            roomKey: randomUUID(),
+            leaseUntil: new Date('2026-12-09T12:00:00.000Z'),
+          },
+        },
+      }),
+    )
+    expect(await refusal(rooms.create(actor, { origin: savedRequest, idempotencyKey: key }))).toBe(
+      'PROTOCOL_MISMATCH',
+    )
   })
 
   test('na produção, nenhuma das duas origens abre sem a fonte configurada', async () => {
@@ -164,7 +245,7 @@ describe('a origem da sala é um tipo explícito no pedido de criação', () => 
     expect(
       await router.resolve({
         actor,
-        origin: { kind: 'publication', publicationId: randomUUID() },
+        origin: publicationRequest({ publicationId: randomUUID() }),
         now: at,
       }),
     ).toEqual({ ok: false, reason: 'OWNERSHIP_UNRESOLVED' })

@@ -14,11 +14,34 @@ export function normalizedUuid(value: string): string {
   return value.toLowerCase()
 }
 
+type ClosedRoomListener = (roomId: string) => void
+/** Quem quer saber, depois do commit, das salas que fecharam (por banco: cada app tem o seu). */
+const closedRoomListeners = new WeakMap<object, Set<ClosedRoomListener>>()
+
+/**
+ * MP-27: avisa, DEPOIS do commit, cada sala com pin de revisão que fechou numa transação de sala
+ * (`closeLockedRoom`), para soltar o pin fora da transação. O aviso é só um atalho: a varredura
+ * acha as salas fechadas com o pin preso de qualquer jeito. Devolve quem desliga.
+ */
+export function watchClosedRoomsWithLease(
+  db: MultiplayerDatabase,
+  listener: ClosedRoomListener,
+): () => void {
+  const listeners = closedRoomListeners.get(db) ?? new Set<ClosedRoomListener>()
+  closedRoomListeners.set(db, listeners)
+  listeners.add(listener)
+  return () => {
+    listeners.delete(listener)
+  }
+}
+
 /** Internal unit of work, not authorization. Services must prove ownership and rights first. */
 export class RoomTransaction {
   private active = true
   private readonly lockedRooms = new Set<string>()
   private lastRoomLock = ''
+  /** As salas com pin de revisão fechadas nesta transação (avisadas só depois do commit). */
+  readonly closedWithArtifactLease = new Set<string>()
   constructor(
     readonly db: Transaction,
     readonly scope: RoomLockScope,
@@ -82,7 +105,8 @@ export async function withRoomTransaction<T>(
   })
   if (!scope.hostProfileIds.length || scope.hostProfileIds.length > 4)
     throw new Error('Escopo de anfitriões inválido.')
-  return db.transaction(async (transaction) => {
+  let closed = new Set<string>()
+  const result = await db.transaction(async (transaction) => {
     await transaction.execute(sql`set local lock_timeout='1500ms'`)
     await transaction.execute(sql`set local statement_timeout='5000ms'`)
     await transaction.execute(
@@ -104,10 +128,22 @@ export async function withRoomTransaction<T>(
       .for('update')
     if (slots.length !== 3) throw new Error('Registro de slots do autor incompleto.')
     const context = new RoomTransaction(transaction, scope, slots)
+    // As salas com pin fechadas aqui; avisadas só se a transação der commit (erro não avisa).
+    closed = context.closedWithArtifactLease
     try {
       return await work(context)
     } finally {
       context.finish()
     }
   })
+  const listeners = closedRoomListeners.get(db)
+  if (listeners?.size && closed.size)
+    for (const roomId of closed)
+      for (const listener of listeners)
+        try {
+          listener(roomId)
+        } catch {
+          // O aviso nunca desfaz o que já foi gravado; a varredura cobre.
+        }
+  return result
 }

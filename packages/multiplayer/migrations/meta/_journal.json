@@ -166,15 +166,29 @@
     {
       "idx": 23,
       "version": "7",
-      "when": 1798062489899,
-      "tag": "0023_escola_rascunho_da_aula",
+      "when": 1798076311380,
+      "tag": "0023_publication_artifact_lease",
       "breakpoints": true
     },
     {
       "idx": 24,
       "version": "7",
-      "when": 1798062547647,
-      "tag": "0024_escola_rascunho_imutavel",
+      "when": 1798076317533,
+      "tag": "0024_publication_artifact_lease_guard",
+      "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1798089273869,
+      "tag": "0025_escola_rascunho_da_aula",
+      "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1798089281259,
+      "tag": "0026_escola_rascunho_imutavel",
       "breakpoints": true
     }
   ]

@@ -4,14 +4,6 @@ import type { RoomArtifactSource } from '../../domain/ports/room-artifact-source
 import type { RoomOriginHold } from '../../domain/ports/room-origin-resolver.port'
 import { roomOriginKey } from '../persistence/drizzle/room-origin'
 
-/**
- * As origens lidas de uma cópia selada, cujo projeto e regras ficam na memória do processo: o projeto
- * salvo na conta e o rascunho da aula da escola. A publicação não tem nada aqui (MP-27).
- */
-export function sealedCopyOrigin(origin: RoomOrigin): boolean {
-  return origin.kind === 'saved-project' || origin.kind === 'school-lesson-draft'
-}
-
 /** O id do projeto que a cópia selada da origem tem de ter (no rascunho da aula, o bloco). */
 export function sealedCopyProjectId(origin: RoomOrigin): string | null {
   if (origin.kind === 'saved-project') return origin.projectId
@@ -62,15 +54,16 @@ interface Reservation {
 }
 
 /**
- * As regras e o projeto conferidos de cada origem "projeto salvo", na memória do processo que
- * criou a sala (até a 6.6 a sala roda nele).
+ * As regras e o projeto conferidos de cada origem ("projeto salvo" e publicação), na memória do
+ * processo que criou a sala (até a 6.6 a sala roda nele).
  *
  * - O resolvedor só RESERVA o espaço (`reserve`); a entrada fica quando a sala nasce (`commit`,
  *   depois da transação). Criação recusada ou que falhou solta a reserva (`release`) e não guarda
  *   nada.
  * - Nada sai para dar lugar a outra origem: sem espaço (entradas ou bytes, contando as reservas
  *   pendentes), a origem nova é recusada. Só a varredura solta as entradas sem sala aberta.
- * - A publicação não tem nada aqui: as regras dela ficam com a MP-27.
+ * - A publicação (MP-27) usa o mesmo lugar: o projeto publicado lido no studio-runtime e as regras
+ *   que o serviço compilou dele, pela chave da revisão (`roomOriginKey`).
  */
 export class SavedProjectArtifacts implements RoomArtifactSource {
   readonly #items = new Map<string, Entry>()
@@ -101,7 +94,6 @@ export class SavedProjectArtifacts implements RoomArtifactSource {
     artifact: SavedProjectArtifact,
     bytes: number,
   ): RoomOriginHold | null {
-    if (!sealedCopyOrigin(origin)) return null
     const key = roomOriginKey(origin)
     const stored = this.#items.has(key)
     let entries = this.#items.size
@@ -132,7 +124,6 @@ export class SavedProjectArtifacts implements RoomArtifactSource {
   }
 
   artifact(origin: RoomOrigin): SavedProjectArtifact | null {
-    if (!sealedCopyOrigin(origin)) return null
     const entry = this.#items.get(roomOriginKey(origin))
     return entry
       ? {

@@ -147,3 +147,20 @@ Ver o relatório da entrega (lista com os hashes copiados do git).
 ## CI
 
 Ver o relatório da entrega (ref, SHA, run e resultado por job).
+
+## Quadros lentos no Mundo 3D em 24/12
+
+Na [execução 51504454135](https://github.com/informach/sistema-zero/actions/runs/51504454135/job/159186759070)
+o WebKit com janela recebeu a tecla e manteve o vínculo do personagem. O servidor descartou
+as entradas atrasadas. A amostra final registrou dois quadros em 611 ms, e a última entrada
+chegou 70 ciclos atrás do servidor. O personagem permaneceu em X = -1.
+
+A medição automática de FPS usava o intervalo limitado da física. A quatro quadros por segundo,
+a janela de quatro segundos do Mundo 3D levava cerca de 30 segundos para terminar. Agora os
+três motores Three informam o intervalo antes do limite da física. O medidor compartilhado
+conta no máximo 250 ms por quadro para que a volta de uma aba suspensa não decida sozinha
+a qualidade. Os modos manuais, os passos de simulação e o limite de atraso da sala continuam iguais.
+
+O teste em `world-3d/__tests__/runtimeRobustness.test.ts` reproduz uma pausa seguida de
+quatro quadros por segundo e verifica o ajuste de resolução. A prova da sala continua exigindo
+que a seta mova o personagem dentro dos mesmos 20 segundos nos três navegadores.

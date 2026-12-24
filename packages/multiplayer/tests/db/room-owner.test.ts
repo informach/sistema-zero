@@ -10,7 +10,7 @@ import { loadCommittedKernel } from '../../src/infrastructure/simulation/committ
 import { KernelProcessPool } from '../../src/infrastructure/simulation/process-pool'
 import { dbTest } from '../helpers/db-test'
 import { createMultiplayerRig, type MultiplayerRig } from '../helpers/rig'
-import { key, refusalCode, teamActor } from '../helpers/room-service'
+import { key, publicationRequest, refusalCode, teamActor } from '../helpers/room-service'
 import { ManifestPublications, manifestFor } from '../helpers/rooms-app'
 
 const rigs: MultiplayerRig[] = []
@@ -36,7 +36,7 @@ async function setup() {
   const store = new RoomRuntimeStore({ db: rig.db.orm, clock: rig.clock.now, processId })
   const binding = publications.register(manifestFor(race2d, kernel.hash))
   const created = await rooms.create(teamActor(), {
-    origin: { kind: 'publication', publicationId: binding.publicationId },
+    origin: publicationRequest(binding),
     idempotencyKey: key(),
   })
   return { rig, kernel, rooms, store, created }

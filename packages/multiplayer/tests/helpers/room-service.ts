@@ -1,6 +1,9 @@
 import { randomUUID } from 'node:crypto'
 import { type PublicationBinding, parseMultiplayerManifest } from '@sistemazero/core/multiplayer'
-import type { RoomOriginRequest } from '@sistemazero/multiplayer-client/room-protocol'
+import type {
+  PublicationRoomRequest,
+  RoomOriginRequest,
+} from '@sistemazero/multiplayer-client/room-protocol'
 import { RoomService } from '../../src/application/rooms/room.service'
 import type { MultiplayerActor } from '../../src/domain/actor'
 import type { HostingPolicy } from '../../src/domain/ports/hosting-policy.port'
@@ -17,10 +20,38 @@ export function teamActor(role = 'admin'): MultiplayerActor {
   return { subjectId: id, accountId: id, role, delegatedSession: false }
 }
 
+/** A revisão ativa das publicações de teste (SHA-256 em hex, como a do studio-runtime). */
+export const PUBLISHED_REVISION = 'e'.repeat(64)
+
+/**
+ * O pedido de sala de uma publicação (MP-27) como o BFF manda: a revisão presa e o pin que o
+ * studio-runtime assinou. Nas fontes de TESTE, só o id e a revisão contam; o pin tem a forma certa.
+ */
+export function publicationRequest(
+  publication: { publicationId: string; revision?: string; audience?: 'kids' | 'adult' },
+  overrides: Partial<PublicationRoomRequest> = {},
+): PublicationRoomRequest {
+  const token = (seed: string) => `${seed.repeat(24)}.${'Q'.repeat(43)}`
+  return {
+    kind: 'publication',
+    publicationId: publication.publicationId,
+    revision: publication.revision ?? PUBLISHED_REVISION,
+    audience: publication.audience ?? 'kids',
+    pin: {
+      roomId: randomUUID(),
+      sourceHash: 'f'.repeat(64),
+      sourceUrl: `https://studio-runtime.test/v1/room-sources/${token('s')}`,
+      leaseUrl: `https://studio-runtime.test/v1/room-leases/${token('l')}`,
+      leaseUntil: Date.now() + 24 * 60 * 60 * 1000,
+    },
+    ...overrides,
+  }
+}
+
 export function publicationBinding(overrides: Partial<PublicationBinding> = {}) {
   return {
     publicationId: randomUUID(),
-    revision: 'r1',
+    revision: PUBLISHED_REVISION,
     accountId: randomUUID(),
     profileId: randomUUID(),
     audience: 'kids',

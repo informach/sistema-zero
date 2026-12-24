@@ -21,7 +21,7 @@ import { loadCommittedKernel } from '../../src/infrastructure/simulation/committ
 import { FileCheckpointStore } from '../../src/infrastructure/storage/file-checkpoint-store'
 import { dbTest } from '../helpers/db-test'
 import { createMultiplayerRig, type MultiplayerRig } from '../helpers/rig'
-import { key, refusalCode, teamActor } from '../helpers/room-service'
+import { key, publicationRequest, refusalCode, teamActor } from '../helpers/room-service'
 import { ManifestPublications, manifestFor } from '../helpers/rooms-app'
 import { sqlRejection } from '../helpers/sql-error'
 
@@ -61,7 +61,7 @@ async function setup(options: { isolatedDatabase?: true } = {}) {
   const binding = publications.register(manifestFor(race2d, kernel.hash))
   const host = teamActor()
   const created = await rooms.create(host, {
-    origin: { kind: 'publication', publicationId: binding.publicationId },
+    origin: publicationRequest(binding),
     idempotencyKey: key(),
   })
   const seat = await rooms.reserveSeat(host, { roomId: created.roomId, generation: 1 })

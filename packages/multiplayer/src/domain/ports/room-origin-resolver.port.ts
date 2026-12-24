@@ -28,7 +28,7 @@ export interface ResolvedRoomOrigin {
   readonly hold?: RoomOriginHold
   /**
    * O nome do jogo como o projeto conferido o traz (MP-48: o Admin e o Família mostram o nome da
-   * sala). Só exibição: nada decide por ele. Ausente na publicação (o nome mora no Mural).
+   * sala). Só exibição: nada decide por ele. Na publicação, o nome do projeto publicado lido.
    */
   readonly title?: string | null
   /**
@@ -36,6 +36,17 @@ export interface ResolvedRoomOrigin {
    * antes de ler a cópia. A regra de abrir usa a MESMA resposta (uma consulta só por abertura).
    */
   readonly schoolStanding?: SchoolStandingProof
+  /**
+   * MP-27: o pin da revisão da publicação no studio-runtime, que a sala grava com ela (na mesma
+   * transação), renova enquanto está aberta e solta quando fecha. Só a publicação tem.
+   */
+  readonly artifactLease?: {
+    /** A capacidade do Worker: `POST` renova, `DELETE` solta. */
+    readonly url: string
+    /** A referência da sala no runtime (o uuid derivado da chave de criação pelo BFF). */
+    readonly roomKey: string
+    readonly leaseUntil: Date
+  }
 }
 
 export type RoomOriginResolution =

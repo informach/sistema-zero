@@ -1288,7 +1288,7 @@ describe('vitrine (Mural dos Criadores)', () => {
       expect(ctx.members.playsMilestones.length).toBe(1)
     })
 
-    test('play-check (S2S HMAC): visível → {visible, authorId}; oculto → false; sem HMAC → 401', async () => {
+    test('play-check (S2S HMAC): visível → {visible, authorId, authorAccountId}; oculto → false; sem HMAC → 401', async () => {
       const PATH = '/hub/internal/play-check'
       const signedPlayCheck = (bodyStr: string, secret = 'test-gateway-hmac-secret-0001') => {
         const ts = Math.floor(Date.now() / 1000)
@@ -1319,9 +1319,16 @@ describe('vitrine (Mural dos Criadores)', () => {
 
       const ok = await ctx.app.handle(signedPlayCheck(JSON.stringify({ playId })))
       expect(ok.status).toBe(200)
-      const body = (await ok.json()) as { visible: boolean; authorId: string | null }
+      const body = (await ok.json()) as {
+        visible: boolean
+        authorId: string | null
+        authorAccountId: string | null
+      }
       expect(body.visible).toBe(true)
       expect(body.authorId).toBe(authorProfile)
+      // MP-26: a conta do autor vai junto quando o post a guarda. O jogo da criança no Estúdio livre
+      // não guarda a conta: `null`, e o Members resolve o dono pelo registro dos perfis.
+      expect(body.authorAccountId).toBeNull()
 
       // Oculta o post → play-check nega (e não vaza o autor).
       const { thread } = (await create.json()) as { thread: { id: string } }
@@ -1329,7 +1336,7 @@ describe('vitrine (Mural dos Criadores)', () => {
         t.id === thread.id ? { ...t, status: 'hidden' } : t,
       )
       const hidden = await ctx.app.handle(signedPlayCheck(JSON.stringify({ playId })))
-      expect(await hidden.json()).toEqual({ visible: false, authorId: null })
+      expect(await hidden.json()).toEqual({ visible: false, authorId: null, authorAccountId: null })
 
       // Assinatura errada → 401.
       const bad = await ctx.app.handle(

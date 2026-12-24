@@ -21,6 +21,7 @@ import { createMultiplayerRig, type MultiplayerRig } from '../helpers/rig'
 import {
   key,
   publicationBinding,
+  publicationRequest,
   RegisteredPublications,
   refusalCode,
   roomService,
@@ -62,7 +63,7 @@ async function setup() {
       publicationBinding({ accountId: host.accountId, profileId: host.subjectId }),
     )
     const room = await roomsService.create(host, {
-      origin: { kind: 'publication', publicationId: binding.publicationId },
+      origin: publicationRequest(binding),
       idempotencyKey: key(),
     })
     await store.open(room.roomId)

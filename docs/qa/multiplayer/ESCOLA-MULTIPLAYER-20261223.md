@@ -82,10 +82,12 @@ manifesto e ao perfil de quem abre.
   perfil; o perfil é o autor e a "conta" do slot, sempre no público Kids). Nenhum outro contrato do
   Core mudou.
 - **multiplayer-client:** `SchoolLessonDraftRoomRequest` (sem chave, perfil nem escola no corpo).
-- **multiplayer:** migrations `0023_escola_rascunho_da_aula` (gerada: `school_lesson_id`,
+- **multiplayer:** migrations `0025_escola_rascunho_da_aula` (gerada: `school_lesson_id`,
   `school_block_id` e o ramo novo do `rooms_origin_shape`; o projeto salvo e a publicação passam a
-  exigir a sala sem turma) e `0024_escola_rascunho_imutavel` (custom: a aula e o bloco no vínculo
-  imutável). `SchoolLessonDraftResolver`: pergunta a turma de agora ao serviço das escolas ANTES de
+  exigir a sala sem turma) e `0026_escola_rascunho_imutavel` (custom: a aula e o bloco no vínculo
+  imutável). Eram 0023/0024; na junção com a MP-27, que chegou antes à staging com as suas
+  0023/0024, foram regeradas pelo `db:generate` oficial depois delas (SQL da 0025 igual byte a
+  byte à antiga 0023; a 0026 parte da guarda da 0024 da MP-27 e só acrescenta a aula e o bloco). `SchoolLessonDraftResolver`: pergunta a turma de agora ao serviço das escolas ANTES de
   ler qualquer byte, deriva as chaves só do perfil da sessão do crachá (o endereço dos rascunhos da
   aula; o projeto de casa nunca é lido), confere partes e bytes e compila como o projeto salvo
   (`compileSealedOrigin`). A sala guarda o projeto e as regras conferidos na memória e na cópia
