@@ -68,6 +68,16 @@ O que fica como estava, de propósito: os jogos do Faça você (mecânicas, núm
 
 **Conferência.** As regras comuns estão no `zappy_no_video.py` (`conferir_zappy`, `conferir_criancas`) e no novo [`vozes_no_video.py`](../../../../aulas-interativas-tecnico/matematica-olimpica/producao/vozes_no_video.py) (a Helena responde ao Zappy pelo nome, o Zappy fora da pausa e do palco do jogo, um clipe por aula para cada voz, a abertura do curso); o Explorador não tem `checar.py`: o `conferir.py` roda o `vozes_no_video.py` na fonte, e o `conferir.py` confere o `cenas.json` e os lotes de voz. O tom de cada frase no lote de voz é a pergunta (`[curious]`) ou a alegria (`[pleased, lively voice]`), a não ser onde a fonte pede outro (`tom`, da lista da casa, no evento do `cenas.json`): `[thoughtful]` na objeção ou no desânimo, `[confident, clear, unhurried voice]` na aposta, no plano ou na afirmação de adolescente. Um clipe com voz ganha 10 s no teto de tempo (`VOZ_S`), e a abertura, 35 s. Antes de gravar o curso, ouvir um teste da voz do Dedé e da Debinha na idade da faixa: se soar como adulto imitando criança, a frase volta para a narração da Helena.
 
+### O conteúdo do ano: de 18 para 32 aulas (24/12/2026)
+
+**Direção.** O programa da olimpíada e as habilidades da BNCC do ano da criança mandam no conteúdo; o Guia orienta o jeito de ensinar ([Diretrizes](../../../../aulas-interativas-tecnico/DIRETRIZES-PEDAGOGICAS.md)). E a plataforma é digital: tudo o que a criança faz precisa caber na tela.
+
+**Evidência.** As 18 aulas ensinavam os jeitos de pensar, mas deixavam de fora boa parte do que cai na prova e do que a BNCC pede no 2º e no 3º ano: números até o milhar, reta e estimativa, conta com troca, tabuada, repartir, terça a décima parte, planificação, figuras congruentes, espelho, relógio digital, capacidade, chance e pesquisa com dados. O próprio alinhamento listava isso como “fora destas 18 aulas”.
+
+**Correção.** Quatorze aulas novas (19 a 32), com 29 clipes e 28 momentos. As regras do item 4 (sem “vezes” e sem conta pronta) continuam nas aulas 1 a 18, que preparam a ideia com objetos; a palavra, o sinal e a conta entram nas aulas 21 a 24, sempre depois da cena e um por vez. Seis aulas ganharam um terceiro momento, “Agora crie o seu”, para o que a BNCC pede com o verbo **elaborar** ou **construir**: a planta de um quarto (6), contas diferentes com o mesmo resultado (9), um caminho com pontos de referência (10) e problemas inventados para uma conta de menos, uma de vezes e uma de repartir (21, 22 e 23). O vídeo de cada uma ganhou um trecho que ensina a ideia antes.
+
+**Na tela, não no papel.** A primeira versão propunha desenhar a planta e escrever o problema no caderno. Isso saiu. A criança monta a planta com peças, escolhe os pedaços da história e ouve o próprio problema. O servidor aceita toda resposta que cumpre a regra.
+
 ## Aula a aula
 
 **Aula 1 · Contar, comparar e transformar quantidades.** Problema: seis ideias no primeiro vídeo, duas vezes o mesmo problema de centenas com “5 vezes 100”, e o vídeo resolvia o 532 do jogo. Correção: clipe 1, as figurinhas do Dedé em pacotes de dez e caixa de cem (cada algarismo fica embaixo do que conta); clipe 2, o jogo de cartas com as mesmas cartas (a casa da esquerda vale mais), parado no material e nos cartões 2, 5 e 3; clipe 3, o Dedé soma quatro pacotes com três balas e diz sete.
@@ -106,17 +116,45 @@ O que fica como estava, de propósito: os jogos do Faça você (mecânicas, núm
 
 **Aula 18 · Como saber que não existe uma escolha melhor.** Problema: o vídeo listava os retângulos e os contornos do jogo (26, 16 e 14). Correção: clipe 1, o cercadinho do coelho com seis placas (testar todas antes de escolher); clipe 2, o Dedé para na primeira escolha que funcionou (guardar cada escolha numa tabela), parado nos 12 quadradinhos.
 
+**Aula 19 · Números até o milhar.** O zero na casa vazia e a comparação pela casa maior. O Zappy olha o algarismo do fim, e a cena mostra por que ele não decide.
+
+**Aula 20 · A reta dos números e a conta de cabeça.** Saltos grandes e pequenos, para a frente e para trás; depois, a centena mais perto.
+
+**Aula 21 · Somar e tirar com troca.** Dez unidades viram uma dezena; para tirar, uma dezena se abre. A conta de mais confere a de menos. No fim, a criança inventa um problema de compra.
+
+**Aula 22 · Vezes e a tabuada.** Vezes conta grupos iguais, e trocar a ordem não muda o total. A tabuada aparece como contagem aos saltos, não como lista para decorar.
+
+**Aula 23 · Repartir, metade, dobro e triplo.** Repartir igual, com ou sem sobra, e a diferença entre dividir ao meio e juntar dois iguais.
+
+**Aula 24 · Metade, terça, quarta, quinta e décima parte.** Só pedaços iguais têm esses nomes. Depois, a parte de uma coleção, que ninguém precisa cortar.
+
+**Aula 25 · Sólidos e a caixa aberta.** O que rola, o que escorrega e o que tem ponta; depois, a caixa aberta de cada sólido.
+
+**Aula 26 · Figuras planas e figuras congruentes.** Contar lados sem se enganar com a posição; congruente é a figura que encaixa certinho em cima da outra.
+
+**Aula 27 · Espelho, dobra e deslize.** A figura do outro lado da linha e os furos do papel dobrado, uma história que se resolve na tela.
+
+**Aula 28 · Horas, minutos e segundos.** Os dois ponteiros, o relógio digital e quanto falta para uma hora.
+
+**Aula 29 · Litro, quilo e metro.** Quanto cabe em 1 litro, o quilo, o miligrama no rótulo e as medidas do milímetro ao metro.
+
+**Aula 30 · Vai sair? A chance.** Mais chance não é certeza. Pouco provável, muito provável e improvável ficam entre o impossível e o certo.
+
+**Aula 31 · A pesquisa da turma.** Da pergunta ao gráfico e do gráfico à resposta, com os votos na tela; depois, a tabela de dupla entrada e a maior frequência.
+
+**Aula 32 · Pistas, pares e verdade.** A pista que resolve um lugar sozinha, par e ímpar em filas, e quem fala a verdade. É a aula que junta os raciocínios da prova.
+
 ## Adequação à faixa: o que o jogo ainda pede
 
 Os jogos não mudaram nesta revisão. Três momentos 1 usam números do alto do 3º ano, que o vídeo prepara com números pequenos mas o jogo mantém: 5.650 g para 6 kg (aula 16), 9h45 mais 90 minutos (aula 17) e 31 peças em caixas de 5 (aula 15). Estão dentro da BNCC do 3º ano (números até a unidade de milhar, intervalos de tempo com relógio), mas são o ponto a observar no ensaio com crianças de 7 anos, como pede o Guia: “Usar o tamanho de número adequado ao repertório observado”.
 
 ## O que fica para depois desta revisão
 
-- **Staging.** O curso publicado em staging ainda tem os sete vídeos por aula, os títulos de parte, os objetivos e o Rever antigos. Valem depois de reimportar os 18 manifestos no Admin (a prévia lista os 52 vídeos aposentados pelo `retireBlockKeys`; os ids que ficaram não mudaram) e de o core com o Rever novo subir no deploy.
+- **Staging.** O curso publicado em staging ainda tem os sete vídeos por aula, os títulos de parte, os objetivos e o Rever antigos. Valem depois de importar os 32 manifestos no Admin (a prévia lista os 52 vídeos aposentados pelo `retireBlockKeys`; os ids que ficaram não mudaram) e de o core com o Rever novo subir no deploy.
 - **Voz e pausas.** Gerar a voz da Helena com o `.elevenlabs.txt` de cada aula, ouvir, e conferir na montagem as pausas de 3 s e o tempo das contagens (o storyboard estima pela fala).
-- **Acervo.** Desenhar o que o [README](README.md) lista como faltando (as poses, que são as mesmas da Faísca, a vista de costas do Dedé e da Debinha, os cenários, os objetos, os figurinos e os 18 palcos do jogo) e montar a aula 4 como piloto.
+- **Acervo.** Desenhar o que o [README](README.md) lista como faltando (as poses, que são as mesmas da Faísca, a vista de costas do Dedé e da Debinha, os cenários, os objetos, os figurinos e os 32 palcos do jogo) e montar a aula 4 como piloto.
 - **Ensaio.** Acompanhar a aula piloto com três crianças da faixa, como pede a proposta: o que já sabem, as pausas, para onde vai a atenção, o Faça você, o vídeo do engano depois do jogo e uma pergunta de transferência. Teste automatizado não comprova compreensão infantil.
-- **Apostila.** A apostila não foi regerada: as páginas “Veja o raciocínio” continuam com os exemplos antigos (com “vezes”), e a verificação de algumas aulas está acima da faixa (combinações com C(6,2) nas aulas 6 e 10, mediana na aula 8, 435 cm contra 4 m na aula 5). Corrigir exige revisar `bancos.py` e `didatica.py` e regerar a apostila com o gerador completo.
+- **Apostila.** Cobre as aulas 1 a 18. A apostila não foi regerada: as páginas “Veja o raciocínio” continuam com os exemplos antigos (com “vezes”), e a verificação de algumas aulas está acima da faixa (combinações com C(6,2) nas aulas 6 e 10, mediana na aula 8, 435 cm contra 4 m na aula 5). Corrigir exige revisar `bancos.py` e `didatica.py` e regerar a apostila com o gerador completo.
 - **Módulos.** Os títulos dos módulos são o título da primeira aula de cada grupo de quatro (“Garantir exige olhar o pior caso” agrupa pior caso, códigos, grupos com sobra e unidades). Trocar pede mudar o `modulos.md`, o `catalogo-staging.json` e os módulos publicados em staging juntos.
 - **Matriz de cobertura.** A `matriz-de-cobertura.csv` e o campo `experiencia` do `curso-editorial.json` continuam com a descrição antiga; a regeneração completa (`gerar_conteudo.py` sem opção) é a que reescreve a matriz de todas as faixas.
 

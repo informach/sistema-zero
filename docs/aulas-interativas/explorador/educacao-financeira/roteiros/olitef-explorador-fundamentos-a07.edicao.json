@@ -3,12 +3,12 @@
   "clips": [
     {
       "clipKey": "olitef-explorador-fundamentos-a07-p01",
-      "topic": "selic",
+      "topic": "juros-simples",
       "interventions": []
     },
     {
       "clipKey": "olitef-explorador-fundamentos-a07-p02",
-      "topic": "pib",
+      "topic": "juros-compostos",
       "interventions": []
     }
   ],

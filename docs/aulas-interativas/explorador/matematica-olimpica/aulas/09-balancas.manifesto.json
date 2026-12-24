@@ -98,6 +98,47 @@
                   "explanation": "Isso! 2 caixas valem 8: cada caixa vale 4."
                 }
               }
+            },
+            {
+              "key": "crie-o-seu",
+              "title": "Agora crie o seu",
+              "rever": "No vídeo: contas diferentes, o mesmo resultado.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte três contas de mais diferentes. Todas precisam dar 12.",
+                "hints": [
+                  "Comece com 10. Quanto falta para 12?",
+                  "Tire 1 do primeiro número e ponha 1 no segundo: o total não muda."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_ano",
+                  "quadro": {
+                    "tipo": "contas",
+                    "op": "+",
+                    "alvo": 12,
+                    "quantas": 3,
+                    "max": 12,
+                    "passo": 1
+                  },
+                  "depois": "10 + 2 = 9 + 3. Por que dá para escrever assim?",
+                  "cartas": [
+                    "Os dois lados valem 12",
+                    "Os números são os mesmos",
+                    "Depois do = vem a resposta"
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_ano",
+                  "resposta": 0,
+                  "porques": [
+                    "",
+                    "Os números mudaram. O que ficou igual foi o total.",
+                    "O sinal de igual diz que os dois lados valem o mesmo."
+                  ],
+                  "explanation": "Isso! 10 mais 2 é igual a 9 mais 3: os dois lados valem 12."
+                }
+              }
             }
           ]
         }

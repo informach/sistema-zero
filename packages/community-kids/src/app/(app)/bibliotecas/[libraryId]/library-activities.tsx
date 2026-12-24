@@ -83,7 +83,9 @@ export function LibraryActivities({
   const vila = items && vilaTier(items)
   const construtor = items && possibleConstructorLibrary(items)
   const finance = items && financeLibrary(items)
-  const pending = (!!finance || !!vila || construtor) && catalog.page?.hasMore && !catalog.error
+  // O acervo vem de 20 em 20: a trilha de Matemática do Explorador tem 32 paradas.
+  const pending =
+    (!!finance || !!vila || construtor || !!trilha) && catalog.page?.hasMore && !catalog.error
   useEffect(() => {
     if (pending && !catalog.loading) void catalog.more()
   }, [pending, catalog])
@@ -134,7 +136,7 @@ export function LibraryActivities({
     new Set(items.map((i) => i.title)).size === 44
   )
     return <VilaMap tier={vila} library={libraryId} items={items} extra={avaliacoes} />
-  if (trilha)
+  if (trilha && !catalog.page?.hasMore)
     return (
       <FaiscaBibliotecaMapa
         paradas={trilha}

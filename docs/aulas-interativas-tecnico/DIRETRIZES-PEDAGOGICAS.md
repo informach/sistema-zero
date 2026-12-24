@@ -16,6 +16,12 @@ Vale para os cursos e as bibliotecas de Matemática e de Educação financeira, 
   treinam esse mesmo conteúdo.
 - **Como ensinar** vem do Guia de Perfis Pedagógicos: história antes do nome, um termo por vez, figura,
   fala curta, botão Ouvir, sem exigir leitura fluente. O Guia é o norte do jeito.
+- **A plataforma é digital: tudo o que a criança faz acontece na tela.** Nenhuma atividade obrigatória
+  pede papel, lápis, tesoura ou material de casa. Quando a BNCC pede desenhar, montar, medir ou inventar
+  um problema, isso vira um quadro que ela mexe na tela, e o jogo aceita toda resposta que serve.
+  Conferir também o que a BNCC pede **para o digital**: relógio digital, figuras com tecnologia, pesquisa
+  com e sem tecnologia, busca, formatos de arquivo e segurança (BNCC Computação). Ideia para fazer em
+  casa pode aparecer como sugestão à família, nunca como passo da aula.
 - **Quando os dois se chocam, o conteúdo da prova fica.** "Sem terminologia técnica" no Guia não é motivo
   para tirar Selic, PIB, CDB, porcentagem ou outro nome cobrado: a criança conhece a ideia numa cena e
   depois aprende o nome que a prova usa.

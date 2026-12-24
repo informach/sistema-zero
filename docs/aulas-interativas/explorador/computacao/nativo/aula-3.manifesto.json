@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: A faixa da feira\n\nContar repetições de um par e prever o desenho produzido.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a03-p01"
+      "plannedVideo": "Título: A faixa da feira\n\nContar repetições de um par, prever o desenho produzido e dar a cada máquina o comando que ela conhece.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a03-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Um pedido menor\n\nContar repetições de um par e prever o desenho produzido.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a03-p02"
+      "plannedVideo": "Título: Um pedido menor\n\nContar repetições de um par, prever o desenho produzido e dar a cada máquina o comando que ela conhece.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a03-p02"
     },
     {
       "key": "faca-voce",
@@ -72,6 +72,35 @@
                   "explanation": "A ordem veio do carimbo. Duas batidas deram o tamanho pedido."
                 }
               }
+            },
+            {
+              "key": "mais-um-caso",
+              "title": "Mais um caso",
+              "rever": "Cada máquina entende os seus próprios comandos. Use o comando que ela conhece.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "A calculadora quer juntar 2 e 3. Que comando ela entende?",
+                "hints": [
+                  "Olhe a máquina: ela tem rodas ou tem números?",
+                  "O que cada máquina sabe fazer?"
+                ],
+                "config": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "maquinas",
+                  "historia": "A prensa só sabe carimbar, e o robô anda com setas. Cada máquina entende os seus próprios comandos. Na feira do clube também tem uma calculadora, que faz contas para o caixa. Agora você dá os comandos.",
+                  "titulo": "Cada máquina, um comando",
+                  "depois": "Agora é o robô. Que comando leva o robô até a bandeira?"
+                },
+                "solution": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "maquinas",
+                  "planos": [[1, 0]],
+                  "ajuste": "A calculadora não tem rodas. O que ela sabe fazer com números?",
+                  "tente": "O robô não faz contas. O que ele sabe fazer?",
+                  "explanation": "A calculadora soma, e o robô avança. Cada máquina tem os seus comandos."
+                }
+              }
             }
           ]
         }
@@ -82,7 +111,7 @@
     {
       "key": "parte-1",
       "title": "A faixa da feira",
-      "objective": "Contar repetições de um par e prever o desenho produzido.",
+      "objective": "Contar repetições de um par, prever o desenho produzido e dar a cada máquina o comando que ela conhece.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -96,7 +125,7 @@
     {
       "key": "parte-2",
       "title": "Um pedido menor",
-      "objective": "Contar repetições de um par e prever o desenho produzido.",
+      "objective": "Contar repetições de um par, prever o desenho produzido e dar a cada máquina o comando que ela conhece.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,
@@ -110,7 +139,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Contar repetições de um par e prever o desenho produzido.",
+      "objective": "Contar repetições de um par, prever o desenho produzido e dar a cada máquina o comando que ela conhece.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

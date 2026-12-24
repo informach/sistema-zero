@@ -71,11 +71,11 @@
     },
     {
       "numero": 8,
-      "tema": "A balança com pesos marcados",
-      "aula": 9,
-      "prompt": "Um pacote e um peso de 2 quilos equilibram pesos de 5 e de 4 quilos. Quantos quilos pesa o pacote?",
+      "tema": "Tirar abrindo a centena e a dezena",
+      "aula": 21,
+      "prompt": "O álbum tem lugar para 203 figurinhas. Bia já colou 78. Quantas faltam?",
       "correctChoice": "E",
-      "answer": "7",
+      "answer": "125",
       "points": 3
     },
     {
@@ -161,11 +161,11 @@
     },
     {
       "numero": 18,
-      "tema": "Provar que é o menor",
-      "aula": 18,
-      "prompt": "Um número de dois algarismos tem algarismos que somam 12. Qual é o menor número assim?",
+      "tema": "Quem fala a verdade",
+      "aula": 32,
+      "prompt": "Uma destas crianças comeu o bolo. Ana: \"Não fui eu.\" Beto: \"Foi Caio.\" Caio: \"Não fui eu.\" Só um dos três diz a verdade. Quem comeu?",
       "correctChoice": "C",
-      "answer": "39",
+      "answer": "Ana",
       "points": 5
     },
     {
@@ -197,20 +197,20 @@
     },
     {
       "numero": 22,
-      "tema": "A figura que cresce",
-      "aula": 12,
-      "prompt": "A escada cresce: a 1ª figura tem 1 quadradinho, a 2ª tem 3 e a 3ª tem 6. Quantos quadradinhos tem a 6ª figura?",
+      "tema": "Metros que viram quilômetros",
+      "aula": 29,
+      "prompt": "Da casa à escola são 500 metros. Dedé vai e volta a pé todo dia. Quanto ele anda em 5 dias?",
       "correctChoice": "B",
-      "answer": "21",
+      "answer": "5 km",
       "points": 5
     },
     {
       "numero": 23,
-      "tema": "A vista de frente",
-      "aula": 3,
-      "prompt": "Na vista de cima, cada número diz quantos cubos há na torre. Olhando a construção de frente, quantos quadrados você vê?",
+      "tema": "Juntar tudo e repartir",
+      "aula": 23,
+      "prompt": "Três amigos compraram 5 pacotes com 6 figurinhas cada. Eles vão repartir tudo igualmente. Quantas figurinhas cada um recebe?",
       "correctChoice": "C",
-      "answer": "8",
+      "answer": "10",
       "points": 5
     },
     {

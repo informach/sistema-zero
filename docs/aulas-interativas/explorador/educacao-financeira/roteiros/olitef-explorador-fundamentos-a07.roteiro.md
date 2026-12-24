@@ -1,39 +1,39 @@
-# Ler uma notícia
+# O tempo e os juros
 
 Fonte de produção. Depois dos dois vídeos, a criança participa da seção Faça você.
 
-## Parte 1. O que a notícia conta?
+## Parte 1. O juro e a taxa
 
-**Objetivo:** Achar numa notícia o que mudou e o que ficou igual e perceber que cada loja decide o preço do que vende.
+**Objetivo:** Acompanhar um empréstimo com uma ficha de juro por rodada, separar o emprestado do acrescentado e conhecer a taxa como a regra do juro.
 
 **Clipe:** `olitef-explorador-fundamentos-a07-p01`
 
-**Na tela:** No "Chegou o jornal da Vila, com uma notícia", Debinha abre o jornal da Vila no banco da praça; na página, só o desenho de um sorvete com uma seta para cima. Helena entra pela esquerda. No "Então tudo ficou mais caro?", o Zappy pousa no canto do jornal, longe do desenho, e fala. No "Vamos procurar no desenho", uma lupa passa pelo jornal e para sobre o sorvete. No "Ontem o sorvete custava dois reais", a etiqueta do sorvete, ontem com 2 e hoje com 3, lado a lado. No "Agora olhe a padaria, no mesmo dia", embaixo, a etiqueta do pão, 2 ontem e 2 hoje, na mesma posição. No "O que subiu: o pão, o sorvete ou os dois?", as quatro etiquetas paradas, sem destaque. Pausa de 3 s. No "Só o sorvete!", contorno na etiqueta 3 do sorvete. No "cada loja escolhe o preço do que ela vende", a sorveteria e a padaria lado a lado, cada dono, figurante, com a sua etiqueta na mão. No "A fruta do sorvete ficou mais cara", uma caixa de fruta com a seta para cima entra na sorveteria; a padaria não muda. No "procure o que mudou e quem decidiu", o jornal aberto e as duas lojas ao fundo.
+**Na tela:** No "Às vezes, quem empresta uma coisa", Helena em plano médio; ao fundo, a praça. No "Dedé pegou dez fichas emprestadas", balcão do banco de brincadeira: dez fichas azuis em duas fileiras passam para a mão de Dedé; a atendente, figurante, sorri atrás do balcão. No "Ué, por que devolver mais do que pegou?", o Zappy pousa no balcão, longe das fichas, e fala; as dez fichas azuis continuam na mão de Dedé. No "Essa ficha a mais se chama juro", uma ficha dourada aparece ao lado das dez, com contorno. No "depois da primeira rodada", quadro com as colunas início, primeira e segunda rodada; na primeira, as dez azuis e uma dourada. No "Depois da segunda rodada", entra mais uma dourada; as dez azuis não se movem. No "Mostre nos dedos.", as doze fichas à vista, as douradas sem contorno. Pausa de 4 s. No "São duas, uma de cada rodada", as duas douradas acendem, uma por vez. No "A regra que diz quanto entra de juro se chama taxa", a palavra taxa aparece em cima da seta que leva a ficha dourada de uma rodada para a outra. No "uma ficha a mais para as dez que ele pegou", as dez fichas azuis em fila e uma dourada ao lado, com 10% embaixo, como a fileira do painel de cem quadradinhos.
 
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] Chegou o jornal da Vila, com uma notícia: o sorvete ficou mais caro. Então tudo ficou mais caro? Calma, Zappy! Uma notícia conta uma coisa de cada vez. Vamos procurar no desenho o que mudou e o que ficou igual.
+[upbeat, welcoming voice] Às vezes, quem empresta uma coisa pede um pouquinho a mais na volta. Na brincadeira da Vila, Dedé pegou dez fichas emprestadas do banco de brincadeira da praça. O combinado é devolver as dez e mais uma ficha a cada rodada que passar. Ué, por que devolver mais do que pegou? Boa pergunta, Zappy! Quem empresta fica um tempo sem as fichas e cobra por isso. Essa ficha a mais se chama juro.
 
-[engaging, energetic, conversational voice] Ontem o sorvete custava dois reais, e hoje custa três. Agora olhe a padaria, no mesmo dia: o pão custava dois reais ontem e continua custando dois reais hoje. O que subiu: o pão, o sorvete ou os dois? Só o sorvete! O pão ficou igualzinho.
+[interested, animated voice] Olha só: depois da primeira rodada, Dedé devolve dez e mais uma, onze. Depois da segunda rodada, chega mais uma ficha de juro: doze. As dez do começo ficam paradas, e só as fichas novas vão chegando ao lado.
 
-[thoughtful] É que cada loja escolhe o preço do que ela vende. A fruta do sorvete ficou mais cara, e a etiqueta mudou. O pão não leva fruta, e a padaria deixou tudo como estava. Quando ouvir uma notícia, procure o que mudou e quem decidiu.
+[curious] Então, das doze, quantas são de juro? Mostre nos dedos. São duas, uma de cada rodada. A regra que diz quanto entra de juro se chama taxa. Aqui a taxa é de dez por cento por rodada: uma ficha a mais para as dez que ele pegou.
 ```
 
-## Parte 2. Feito hoje ou já existia?
+## Parte 2. Juros simples e juros compostos
 
-**Objetivo:** Separar o que foi produzido hoje, coisas e serviços, do que já existia e só trocou de dono.
+**Objetivo:** Comparar o juro simples, que soma sempre o mesmo, com o juro composto, que conta também o que já entrou.
 
 **Clipe:** `olitef-explorador-fundamentos-a07-p02`
 
-**Na tela:** No "Uma notícia pode contar um preço", o jornal da parte anterior, pequeno, com o sorvete na página. No "Hoje a Vila acordou cedo", rua da Vila de manhã com a padaria, a oficina e a calçada. Helena entra pela esquerda. No "A padaria fez pão quentinho", o pão sai do forno, com vapor. No "a oficina consertou a bicicleta de Debinha", o mecânico, figurante de macacão, aperta a corrente e a bicicleta brilha uma vez. No "Minha bicicleta ficou novinha!", Debinha fala e segura pelo guidão a bicicleta consertada. No "Dedé vendeu para um amigo a bola que ele já tinha", a bola passa da mão de Dedé para a do amigo, figurante. No "Qual dessas coisas já existia ontem?", as três cenas lado a lado, paradas. Pausa de 3 s. No "A bola, porque ela foi feita muito antes", a folha do calendário volta a ontem e a bola aparece nela. No "O conserto é um serviço", o pão ganha o desenho de uma mão que pega; o conserto, o de uma ferramenta trabalhando. No "os adultos juntam as coisas e os serviços", o pão e o conserto entram numa cesta grande com o desenho do dia; a bola fica fora, na folha de ontem. No "Agora é a sua vez!", o pão, a bola e o conserto voltam a ficar soltos, com dois espaços vazios: o dia de hoje e a folha de ontem.
+**Na tela:** No "No empréstimo de Dedé, entrava sempre uma ficha", o quadro das rodadas aparece pequeno, com as duas fichas douradas. No "Esse é o juro simples", as palavras juro simples aparecem embaixo do quadro das rodadas. No "A bola de neve que desce o morro", meme vetorial de 2 a 3 s: uma bola de neve rolando morro abaixo e crescendo. No "imagine duas trilhas de fichas", duas trilhas horizontais, a de cima marcada com um quadrado e a de baixo com uma estrela, cada uma com duas fichas no início. No "entram sempre mais duas por rodada", duas fichas entram na trilha de cima. No "entra um grupo igual ao que já está lá", um contorno pontilhado do mesmo tamanho aparece ao lado do grupo de baixo, ainda vazio. No "Na primeira rodada, quantas fichas entram embaixo?", as duas fichas da trilha da estrela, e um espaço vazio ao lado. Pausa de 3 s. No "Duas, porque havia duas", o grupo é copiado por um contorno pontilhado, e o contorno vira ficha; as duas trilhas ficam com quatro, alinhadas por pares. No "o nome é juros compostos", as palavras juros compostos aparecem ao lado da trilha da estrela, e juro simples, ao lado da trilha do quadrado. No "Uma dívida deixada para depois pode crescer assim", a bola de neve volta pequena no canto por um instante. No "Agora é a sua vez!", as duas trilhas voltam ao começo, com duas fichas cada uma e a seta de avançar.
 
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] Uma notícia pode contar um preço, e também pode contar o que um lugar fez. Hoje a Vila acordou cedo. A padaria fez pão quentinho, e a oficina consertou a bicicleta de Debinha. Minha bicicleta ficou novinha! E Dedé vendeu para um amigo a bola que ele já tinha. Qual dessas coisas já existia ontem?
+[curious] No empréstimo de Dedé, entrava sempre uma ficha por rodada, porque a taxa olhava só para as dez do começo. Esse é o juro simples. Mas nem tudo cresce assim. A bola de neve que desce o morro fica maior, e quanto maior ela fica, mais neve gruda nela. Agora imagine duas trilhas de fichas, as duas começando com duas.
 
-[engaging, energetic, conversational voice] A bola, porque ela foi feita muito antes e só trocou de dono. Já o pão e o conserto foram feitos hoje. O pão é uma coisa que dá para pegar. O conserto é um serviço, um trabalho que alguém faz para outra pessoa.
+[engaging, energetic, conversational voice] Na trilha de cima, entram sempre mais duas por rodada. Na trilha de baixo, entra um grupo igual ao que já está lá, ou seja, o grupo dobra. Na primeira rodada, quantas fichas entram embaixo? Duas, porque havia duas. Deu empate: as duas trilhas ficaram com quatro.
 
-[upbeat, encouraging voice] Para saber quanto um lugar produziu, os adultos juntam as coisas e os serviços feitos naquele tempo. A bola usada fica de fora, porque já foi contada quando era nova. Agora é a sua vez! Separe o que a Vila fez hoje do que já existia.
+[upbeat, encouraging voice] Na próxima rodada, a de cima soma de novo, e a de baixo dobra tudo o que já juntou. Quando o juro novo conta também o juro que já entrou, o nome é juros compostos. Uma dívida deixada para depois pode crescer assim, como bola de neve. Agora é a sua vez! Avance as rodadas e descubra quando as trilhas deixam de empatar.
 ```

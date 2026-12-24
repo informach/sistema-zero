@@ -80,7 +80,7 @@
     {
       "title": "Busca no acervo",
       "bncc": "EF03CO07",
-      "adult": "A criança pesquisa por palavras e por assunto no acervo do jogo. Uma prática extra em navegadores reais exige acompanhamento de um adulto.",
+      "adult": "A criança pesquisa em dois navegadores de brincadeira, um por palavras e outro por assunto. O acervo é do próprio jogo. Uma prática extra em navegadores reais exige acompanhamento de um adulto.",
       "rounds": [
         [
           "O que o tucano come?",
@@ -90,13 +90,13 @@
         ],
         [
           "Outra ferramenta",
-          "Use agora o guia de aves. Encontre de novo o que o tucano come.",
+          "Este é outro navegador, com o guia de aves. Encontre de novo o que o tucano come.",
           "Abra a ficha do tucano. Dentro dela, procure a parte sobre alimentação.",
-          "A busca por palavras e o guia por assunto levaram à mesma informação."
+          "Os dois navegadores levaram à mesma informação, cada um do seu jeito."
         ],
         [
           "Confirme em duas fontes",
-          "Onde a arara faz o ninho? Procure nas duas ferramentas e compare.",
+          "Onde a arara faz o ninho? Procure nos dois navegadores e compare.",
           "O nome da ave e o que você quer saber são as duas pistas para buscar.",
           "Você localizou o ninho nas duas fontes e conferiu a informação."
         ]
@@ -325,8 +325,8 @@
     ],
     [
       "Combina palavras-chave, abre uma página e localiza o dado.",
-      "Usa a navegação por assunto para obter a mesma informação.",
-      "Combina duas pistas locais para identificar a árvore e a parte em que a ave faz o ninho. A pesquisa real em dois navegadores é uma extensão opcional acompanhada."
+      "Usa outro navegador, com a busca por assunto, para obter a mesma informação.",
+      "Compara o que os dois navegadores mostram, na mesma tela, para identificar a árvore e a parte em que a ave faz o ninho. A pesquisa real em dois navegadores é uma extensão opcional acompanhada."
     ],
     [
       "Compara quem pode ver o álbum e limita o público.",

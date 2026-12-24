@@ -1,4 +1,5 @@
 import type { ActivityInteractionFigure } from '@sistemazero/core/activity-interactions'
+import { DESENHOS_ANO } from './ano'
 import { DESENHOS_ARQUITETO_CANGURU_B } from './arquiteto-canguru-b'
 import { DESENHOS_ARQUITETO_CANGURU_C } from './arquiteto-canguru-c'
 import { DESENHOS_ARQUITETO_FASE1 } from './arquiteto-fase1'
@@ -27,6 +28,7 @@ export const DESENHOS_DO_EXPLORADOR = {
   ...DESENHOS_FASE1,
   ...DESENHOS_FASE2,
   ...DESENHOS_CANGURU,
+  ...DESENHOS_ANO,
   ...DESENHOS_CONSTRUTOR_FASE1,
   ...DESENHOS_CONSTRUTOR_FASE2,
   ...DESENHOS_CONSTRUTOR_CANGURU_P,

@@ -73,7 +73,8 @@ def ler_roteiros():
 
 clipes = ler_roteiros()
 ids = [c['id'] for c in clipes]
-esperados = [f'computacao-explorador-a{a:02d}-p{p:02d}' for a in range(1, 13) for p in (1, 2)]
+# As aulas 10 e 11 têm três clipes (os formatos digitais e os dois navegadores).
+esperados = [f'computacao-explorador-a{a:02d}-p{p:02d}' for a in range(1, 13) for p in ((1, 2, 3) if a in (10, 11) else (1, 2))]
 if ids != esperados:
     falha(f'roteiros: clipes {ids} diferentes de {esperados}')
 por_id = {c['id']: c for c in clipes}

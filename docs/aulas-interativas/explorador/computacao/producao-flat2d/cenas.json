@@ -3897,7 +3897,7 @@
       "clipe": "computacao-explorador-a10-p02",
       "aula": 10,
       "titulo": "A cópia nova",
-      "duracaoEstimadaS": 61,
+      "duracaoEstimadaS": 58,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "cenario": "mesa-do-computador",
       "objetos": [
@@ -3962,10 +3962,6 @@
           "ancora": "Existe, sim!",
           "plano": "detalhe",
           "alvo": "desenho-gato"
-        },
-        {
-          "ancora": "Agora é a sua vez!",
-          "plano": "medio-da-professora"
         }
       ],
       "eventos": [
@@ -4096,12 +4092,232 @@
           "alvo": "debinha-crianca",
           "pose": "comemorar",
           "expressao": "satisfeita"
+        }
+      ],
+      "terminaEm": "o gato sem chapéu aberto na tela e a cópia pequena ao lado; a Debinha sorri para a câmera"
+    },
+    {
+      "clipe": "computacao-explorador-a10-p03",
+      "aula": 10,
+      "titulo": "Quatro jeitos de dizer parabéns",
+      "duracaoEstimadaS": 57,
+      "elenco": ["helena", "debinha-crianca"],
+      "cenario": "mesa-do-computador",
+      "objetos": [
+        "computador",
+        "mensagem-parabens",
+        "desenho-bolo",
+        "onda-de-som",
+        "animacao-bolo",
+        "quatro-formatos",
+        "oculos"
+      ],
+      "planos": [
+        {
+          "ancora": "Com o nome e a cópia,",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "A vovó da Debinha faz aniversário e mora longe.",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "No programa de texto,",
+          "plano": "detalhe",
+          "alvo": "mensagem-parabens"
+        },
+        {
+          "ancora": "No programa de desenho,",
+          "plano": "detalhe",
+          "alvo": "desenho-bolo"
+        },
+        {
+          "ancora": "No gravador, ela canta.",
+          "plano": "proximo",
+          "alvo": "onda-de-som"
+        },
+        {
+          "ancora": "o bolo dança.",
+          "plano": "detalhe",
+          "alvo": "animacao-bolo"
+        },
+        {
+          "ancora": "O que essas quatro criações dizem igual?",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Todas dizem parabéns!",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "O que muda é o formato:",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "a vovó está sem os óculos",
+          "plano": "detalhe",
+          "alvo": "oculos"
+        },
+        {
+          "ancora": "Qual formato chega bem até ela?",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "O som, que ela escuta!",
+          "plano": "detalhe",
+          "alvo": "onda-de-som"
+        },
+        {
+          "ancora": "Agora é a sua vez!",
+          "plano": "medio-da-professora"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Com o nome e a cópia,",
+          "alvo": "pasta-com-miniaturas",
+          "mecanismo": "aparecer",
+          "detalhe": "Os dois gatos com nome, pequenos, ao lado da Helena"
+        },
+        {
+          "ancora": "Com o nome e a cópia,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "A vovó da Debinha faz aniversário e mora longe.",
+          "alvo": "computador",
+          "mecanismo": "aparecer",
+          "detalhe": "A Debinha senta diante do computador do clube, com a tela vazia"
+        },
+        {
+          "ancora": "A vovó da Debinha faz aniversário e mora longe.",
+          "alvo": "debinha-crianca",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "No programa de texto,",
+          "alvo": "mensagem-parabens",
+          "mecanismo": "aparecer",
+          "detalhe": "Na tela, as letras entram uma a uma: Parabéns, vovó!"
+        },
+        {
+          "ancora": "No programa de texto,",
+          "alvo": "debinha-crianca",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "No programa de desenho,",
+          "alvo": "desenho-bolo",
+          "mecanismo": "aparecer",
+          "detalhe": "Um bolo com uma vela é desenhado na tela"
+        },
+        {
+          "ancora": "No programa de desenho,",
+          "alvo": "debinha-crianca",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "No gravador, ela canta.",
+          "alvo": "onda-de-som",
+          "mecanismo": "aparecer",
+          "detalhe": "A Debinha perto do microfone; uma onda de som sobe e desce na tela"
+        },
+        {
+          "ancora": "No gravador, ela canta.",
+          "alvo": "debinha-crianca",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "o bolo dança.",
+          "alvo": "animacao-bolo",
+          "mecanismo": "trajeto",
+          "detalhe": "O mesmo bolo balança de um lado para o outro na tela"
+        },
+        {
+          "ancora": "o bolo dança.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "O que essas quatro criações dizem igual?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Todas dizem parabéns!",
+          "alvo": "quatro-formatos",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Um contorno igual passa pelos quatro cartões"
+        },
+        {
+          "ancora": "Todas dizem parabéns!",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Todas dizem parabéns!",
+          "alvo": "debinha-crianca",
+          "pose": "comemorar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "O que muda é o formato:",
+          "alvo": "quatro-formatos",
+          "mecanismo": "contar",
+          "detalhe": "Cada cartão pula quando a Helena diz o formato dele"
+        },
+        {
+          "ancora": "O que muda é o formato:",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "a vovó está sem os óculos",
+          "alvo": "oculos",
+          "mecanismo": "aparecer",
+          "detalhe": "Um par de óculos esquecido em cima de uma almofada; a tela, ao fundo, fica embaçada"
+        },
+        {
+          "ancora": "a vovó está sem os óculos",
+          "alvo": "helena",
+          "pose": "pensar",
+          "expressao": "duvida"
+        },
+        {
+          "ancora": "Qual formato chega bem até ela?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 4
+        },
+        {
+          "ancora": "O som, que ela escuta!",
+          "alvo": "onda-de-som",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "O cartão do som cresce, e a onda sobe e desce"
+        },
+        {
+          "ancora": "O som, que ela escuta!",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "satisfeita"
         },
         {
           "ancora": "Agora é a sua vez!",
           "alvo": "helena",
           "mecanismo": "aparecer",
-          "detalhe": "Helena volta ao primeiro plano; os dois gatos ao fundo"
+          "detalhe": "Helena volta ao primeiro plano; os quatro cartões ao fundo"
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -4110,7 +4326,7 @@
           "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "os dois gatos lado a lado ao fundo, sem etiqueta; Helena passa a vez"
+      "terminaEm": "os quatro cartões parados ao fundo; Helena passa a vez"
     },
     {
       "clipe": "computacao-explorador-a11-p01",
@@ -4291,7 +4507,7 @@
       "clipe": "computacao-explorador-a11-p02",
       "aula": 11,
       "titulo": "O palpite da máquina",
-      "duracaoEstimadaS": 60,
+      "duracaoEstimadaS": 55,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "cenario": "cantinho-de-leitura",
       "objetos": [
@@ -4348,10 +4564,6 @@
         {
           "ancora": "O palpite e o livro disseram coisas diferentes,",
           "plano": "comparacao"
-        },
-        {
-          "ancora": "Agora é a sua vez!",
-          "plano": "medio-da-professora"
         }
       ],
       "eventos": [
@@ -4484,12 +4696,197 @@
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
+        }
+      ],
+      "terminaEm": "a página do livro com o visto e o palpite com o x, lado a lado; Helena sorri para a câmera"
+    },
+    {
+      "clipe": "computacao-explorador-a11-p03",
+      "aula": 11,
+      "titulo": "Dois sites, lado a lado",
+      "duracaoEstimadaS": 60,
+      "elenco": ["helena", "dede-crianca"],
+      "cenario": "cantinho-de-leitura",
+      "objetos": [
+        "computador",
+        "dois-navegadores",
+        "site-da-biologa",
+        "site-da-historia",
+        "casco",
+        "tartaruga"
+      ],
+      "planos": [
+        {
+          "ancora": "O livro ajudou a conferir um palpite.",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "Eu abri dois,",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "o Dedé pesquisou nos dois",
+          "plano": "detalhe",
+          "alvo": "dois-navegadores"
+        },
+        {
+          "ancora": "faz parte do corpo dela.",
+          "plano": "detalhe",
+          "alvo": "site-da-biologa"
+        },
+        {
+          "ancora": "ela sai dele para tomar banho.",
+          "plano": "detalhe",
+          "alvo": "site-da-historia"
+        },
+        {
+          "ancora": "O que os dois sites dizem igual?",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Que o casco é duro!",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "a gente olha quem escreveu:",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Em qual você confia para aprender sobre bichos?",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "No da bióloga!",
+          "plano": "detalhe",
+          "alvo": "site-da-biologa"
+        },
+        {
+          "ancora": "Agora é a sua vez!",
+          "plano": "medio-da-professora"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "O livro ajudou a conferir um palpite.",
+          "alvo": "livro-de-animais",
+          "mecanismo": "aparecer",
+          "detalhe": "O livro de animais, pequeno, ao lado da Helena"
+        },
+        {
+          "ancora": "O livro ajudou a conferir um palpite.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Eu abri dois,",
+          "alvo": "dois-navegadores",
+          "mecanismo": "aparecer",
+          "detalhe": "Na tela do computador, duas janelas lado a lado, uma azul e outra verde, cada uma com a sua caixa de busca"
+        },
+        {
+          "ancora": "Eu abri dois,",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "o Dedé pesquisou nos dois",
+          "alvo": "dois-navegadores",
+          "mecanismo": "copiar",
+          "detalhe": "A figura da tartaruga e a do casco entram na busca da janela azul e, igual, na da verde"
+        },
+        {
+          "ancora": "o Dedé pesquisou nos dois",
+          "alvo": "dede-crianca",
+          "pose": "apontar-d",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "faz parte do corpo dela.",
+          "alvo": "site-da-biologa",
+          "mecanismo": "aparecer",
+          "detalhe": "Na janela azul, uma página com o desenho da tartaruga e o casco preso ao corpo"
+        },
+        {
+          "ancora": "faz parte do corpo dela.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "ela sai dele para tomar banho.",
+          "alvo": "site-da-historia",
+          "mecanismo": "aparecer",
+          "detalhe": "Na janela verde, uma tartaruga de touca na banheira, com o casco pendurado num cabide"
+        },
+        {
+          "ancora": "ela sai dele para tomar banho.",
+          "alvo": "helena",
+          "pose": "surpresa",
+          "expressao": "duvida"
+        },
+        {
+          "ancora": "O que os dois sites dizem igual?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Que o casco é duro!",
+          "alvo": "casco",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "O casco ganha o mesmo contorno nas duas páginas"
+        },
+        {
+          "ancora": "Que o casco é duro!",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Que o casco é duro!",
+          "alvo": "dede-crianca",
+          "pose": "comemorar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "a gente olha quem escreveu:",
+          "alvo": "dois-navegadores",
+          "mecanismo": "aparecer",
+          "detalhe": "Embaixo de cada página entra uma figura: uma lupa e um caderno de campo na azul, um livro de contos com estrelas na verde"
+        },
+        {
+          "ancora": "a gente olha quem escreveu:",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Em qual você confia para aprender sobre bichos?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3
+        },
+        {
+          "ancora": "No da bióloga!",
+          "alvo": "site-da-biologa",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A página azul ganha um visto; ao lado do computador, a tartaruga do aquário anda com o casco"
+        },
+        {
+          "ancora": "No da bióloga!",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
         },
         {
           "ancora": "Agora é a sua vez!",
           "alvo": "helena",
           "mecanismo": "aparecer",
-          "detalhe": "Helena volta ao primeiro plano; o livro fechado ao fundo"
+          "detalhe": "Helena volta ao primeiro plano; as duas janelas vazias ao fundo"
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -4498,13 +4895,13 @@
           "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "livro de animais fechado ao fundo e o tablet apagado; Helena passa a vez"
+      "terminaEm": "as duas janelas com a busca vazia ao fundo; Helena passa a vez"
     },
     {
       "clipe": "computacao-explorador-a12-p01",
       "aula": 12,
       "titulo": "A foto do Dedé",
-      "duracaoEstimadaS": 57,
+      "duracaoEstimadaS": 62,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "cenario": "sala-do-clube-em-festa",
       "objetos": [
@@ -4535,6 +4932,11 @@
           "ancora": "a foto mostra o Dedé,",
           "plano": "detalhe",
           "alvo": "foto-dede-com-bolo"
+        },
+        {
+          "ancora": "a foto pode ser copiada e chegar a gente que ele nem conhece.",
+          "plano": "detalhe",
+          "alvo": "icone-grupo"
         },
         {
           "ancora": "Dedé, posso mandar essa foto para o grupo?",
@@ -4615,6 +5017,18 @@
           "ancora": "a foto mostra o Dedé,",
           "alvo": "helena",
           "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "a foto pode ser copiada e chegar a gente que ele nem conhece.",
+          "alvo": "icone-grupo",
+          "mecanismo": "copiar",
+          "detalhe": "Em pensamento, com contorno pontilhado: a foto vira várias cópias, que saem do grupo para carinhas cinza. Depois tudo volta para uma foto só"
+        },
+        {
+          "ancora": "a foto pode ser copiada e chegar a gente que ele nem conhece.",
+          "alvo": "helena",
+          "pose": "pensar",
           "expressao": "atencao"
         },
         {
@@ -4704,7 +5118,7 @@
       "clipe": "computacao-explorador-a12-p02",
       "aula": 12,
       "titulo": "Pedido inesperado",
-      "duracaoEstimadaS": 62,
+      "duracaoEstimadaS": 66,
       "elenco": ["helena", "dede-crianca"],
       "cenario": "sala-do-clube",
       "objetos": [
@@ -4739,6 +5153,11 @@
         {
           "ancora": "Endereço, senha, foto e o nome da sua escola",
           "plano": "comparacao"
+        },
+        {
+          "ancora": "Com o endereço, um estranho descobre onde você mora.",
+          "plano": "detalhe",
+          "alvo": "icone-casinha"
         },
         {
           "ancora": "você para, não responde e chama um adulto de confiança.",
@@ -4818,6 +5237,18 @@
           "ancora": "Endereço, senha, foto e o nome da sua escola",
           "alvo": "helena",
           "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Com o endereço, um estranho descobre onde você mora.",
+          "alvo": "icone-casinha",
+          "mecanismo": "trajeto",
+          "detalhe": "Dentro do cofre, a casinha; uma linha pontilhada tenta sair dela e para na porta fechada do cofre"
+        },
+        {
+          "ancora": "Com o endereço, um estranho descobre onde você mora.",
+          "alvo": "helena",
+          "pose": "apresentar",
           "expressao": "atencao"
         },
         {

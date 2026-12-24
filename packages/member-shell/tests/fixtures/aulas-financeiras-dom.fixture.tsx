@@ -23,7 +23,12 @@ for (const faixa of [
 ]) {
   for (
     let aula = 1;
-    aula <= (['arquiteto', 'visionario', 'realizador'].includes(faixa) ? 14 : 13);
+    aula <=
+    (faixa === 'explorador'
+      ? 19
+      : ['arquiteto', 'visionario', 'realizador'].includes(faixa)
+        ? 14
+        : 13);
     aula++
   ) {
     test(`${faixa} · dois quadros financeiros por toque na aula ${aula}`, async () => {

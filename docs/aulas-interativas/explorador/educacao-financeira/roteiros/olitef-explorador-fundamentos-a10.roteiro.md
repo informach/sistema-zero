@@ -1,39 +1,39 @@
-# Poupança e empréstimo ao governo
+# O que um lugar produz
 
 Fonte de produção. Depois dos dois vídeos, a criança participa da seção Faça você.
 
-## Parte 1. Poupar e poupança
+## Parte 1. O PIB: o que foi feito
 
-**Objetivo:** Distinguir o hábito de poupar da caderneta de poupança e ler num calendário quando o rendimento chega.
+**Objetivo:** Separar o que foi produzido no período, coisas e serviços, do que já existia e reconhecer o PIB como o número que soma essa produção.
 
 **Clipe:** `olitef-explorador-fundamentos-a10-p01`
 
-**Na tela:** No "Poupar é guardar uma parte para usar depois", em casa, Debinha coloca uma ficha no cofrinho. Helena entra pela esquerda. No "Então poupar e poupança são a mesma coisa?", o Zappy pousa perto do cofrinho, longe da mesa, e fala. No "Os nomes são parecidos", as palavras poupar e poupança lado a lado, com o cofrinho embaixo de uma e a caderneta embaixo da outra. No "A poupança é um jeito de guardar dinheiro no banco", um cartão do banco com o desenho de uma caderneta. No "Olha a regra da poupança no calendário", calendário de dois meses com o dia cinco marcado nos dois; Dedé e a avó, figurante, ao lado. No "guardou dinheiro na poupança no dia cinco", fichas entram na caderneta no primeiro dia cinco. No "Esse dia se chama aniversário da poupança", um pequeno bolo desenhado aparece no dia cinco do mês seguinte. No "ela leva o rendimento desse mês?", o destaque do calendário para no dia vinte, e o bolo continua no dia cinco seguinte. Pausa de 3 s. No "ela leva só o que guardou", as fichas saem da caderneta no dia vinte, e o bolo continua lá na frente, sem ganho. No "São duas perguntas diferentes", o calendário inteiro à vista, com uma mão aberta no dia vinte e o bolo no dia cinco seguinte.
+**Na tela:** No "O jornal conta preços e conta juros", o jornal da aula anterior, pequeno, com a cesta do IPCA e o ponteiro da Selic. No "Hoje a Vila acordou cedo", rua da Vila de manhã com a padaria, a oficina e a calçada. Helena entra pela esquerda. No "A padaria fez pão quentinho", o pão sai do forno, com vapor. No "a oficina consertou a bicicleta de Debinha", o mecânico, figurante de macacão, aperta a corrente e a bicicleta brilha uma vez. No "Minha bicicleta ficou novinha!", Debinha fala e segura pelo guidão a bicicleta consertada. No "Dedé vendeu para um amigo a bola que ele já tinha", a bola passa da mão de Dedé para a do amigo, figurante. No "Qual dessas coisas já existia ontem?", as três cenas lado a lado, paradas. Pausa de 3 s. No "A bola, porque ela foi feita muito antes", a folha do calendário volta a ontem e a bola aparece nela. No "O conserto é um serviço", o pão ganha o desenho de uma mão que pega; o conserto, o de uma ferramenta trabalhando. No "Quando os adultos somam o valor das coisas e dos serviços", o pão e o conserto entram numa cesta grande com o desenho do dia; a bola fica fora, na folha de ontem. No "esse número se chama PIB", a cesta do dia ganha um número e a sigla PIB. No "não conta quanto cada família ganhou", ao lado da cesta com o PIB, três casas da Vila com uma interrogação em cada uma.
 
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] Poupar é guardar uma parte para usar depois, e Debinha faz isso com o cofrinho dela. Então poupar e poupança são a mesma coisa? Os nomes são parecidos, Zappy, mas são coisas diferentes. A poupança é um jeito de guardar dinheiro no banco, com uma regra própria.
+[upbeat, welcoming voice] O jornal conta preços e conta juros. Ele também pode contar o que um lugar fez. Hoje a Vila acordou cedo. A padaria fez pão quentinho, e a oficina consertou a bicicleta de Debinha. Minha bicicleta ficou novinha! E Dedé vendeu para um amigo a bola que ele já tinha. Qual dessas coisas já existia ontem?
 
-[engaging, energetic, conversational voice] Olha a regra da poupança no calendário. A família de Dedé guardou dinheiro na poupança no dia cinco. O rendimento, aquele ganho a mais, só chega no dia cinco do mês seguinte. Esse dia se chama aniversário da poupança.
+[engaging, energetic, conversational voice] A bola, porque ela foi feita muito antes e só trocou de dono. Já o pão e o conserto foram feitos hoje. O pão é uma coisa que dá para pegar. O conserto é um serviço, um trabalho que alguém faz para outra pessoa.
 
-[thoughtful] Se a família tirar tudo antes, no dia vinte, ela leva o rendimento desse mês? Ainda não! Tirar pode, sim, mas ela leva só o que guardou. São duas perguntas diferentes: quando dá para tirar e quando o rendimento chega.
+[thoughtful] Quando os adultos somam o valor das coisas e dos serviços que ficaram prontos num lugar, durante um tempo, esse número se chama PIB. A bola usada fica de fora, porque já foi contada quando era nova. E o PIB conta o que foi feito, mas não conta quanto cada família ganhou.
 ```
 
-## Parte 2. Emprestar para o governo
+## Parte 2. Três números do jornal
 
-**Objetivo:** Seguir a seta de um empréstimo até o governo e ver que os combinados podem ser curtos ou compridos.
+**Objetivo:** Ligar cada notícia ao número certo: IPCA para preços, Selic para juros e PIB para produção.
 
 **Clipe:** `olitef-explorador-fundamentos-a10-p02`
 
-**Na tela:** No "Guardar na poupança é um jeito", o bolo do aniversário da poupança, pequeno, ao lado de Helena. No "Pense na escola pública", a escola, o posto de saúde e a pracinha aparecem um por vez numa rua da Vila. No "Quem cuida deles é o governo", um prédio com escadaria e colunas, sem bandeira, brasão ou texto, liga-se aos três por linhas finas. No "As famílias podem emprestar para ele", a avó, figurante, segura as fichas e um cartão com a data; Debinha ao lado. No "Siga a seta com o dedo, junto com a Debinha.", uma seta tracejada se desenha devagar da avó até o prédio, sem fichas. Pausa de 4 s. No "O dinheiro sai da família", as fichas percorrem a seta e chegam ao prédio. No "nessa data o dinheiro volta com um pouco a mais", um calendário com uma data marcada e uma seta de volta tracejada, com uma ficha a mais. No "Tem combinado curto, de um ano", duas linhas do tempo: uma curta, com uma marca, e outra comprida, com dez. No "Para uma viagem no ano que vem, qual deles serve?", as duas linhas do tempo paradas e uma mala desenhada. Pausa de 3 s. No "O curto!", a mala vai para o fim da linha curta. No "Agora é a sua vez!", os dois combinados soltos e, ao fundo, a seta da família até o prédio, sem destaque em ninguém.
+**Na tela:** No "O PIB conta o que um lugar produziu", o pão e o conserto da parte anterior, pequenos, com a sigla PIB embaixo. No "Já são três números de jornal", três cartões com as siglas IPCA, Selic e PIB giram, misturados, sobre a mesa. No "Que confusão de letrinhas!", Debinha fala, com os três cartões na frente dela. No "O IPCA fica com a cesta de compras", o cartão IPCA para embaixo do desenho da cesta. No "A Selic fica com o maestro", o cartão Selic para embaixo do desenho do maestro. No "o PIB fica com a padaria trabalhando", o cartão PIB para embaixo da padaria, com o pão saindo do forno. No "a cesta das famílias ficou mais cara neste mês", o jornal abre com o desenho de uma cesta e uma seta para cima, sem sigla. No "Qual dos três números conta isso?", os três desenhos com as siglas, com o mesmo destaque. Pausa de 3 s. No "O IPCA!", o jornal vai para perto da cesta, e o cartão IPCA ganha contorno. No "de preços, de juros ou do que foi feito?", as três perguntas viram três desenhos em fila: a etiqueta, a seta de empréstimo e o forno. No "Agora é a sua vez!", três notícias viradas para baixo e os três desenhos com espaços vazios.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Guardar na poupança é um jeito de deixar o dinheiro para depois. Emprestar é outro. Pense na escola pública, no posto de saúde e na pracinha da Vila. Quem cuida deles é o governo. E, às vezes, o governo precisa de dinheiro emprestado para fazer essas coisas.
+[curious] O PIB conta o que um lugar produziu. Já são três números de jornal: IPCA, Selic e PIB. Que confusão de letrinhas! Vamos arrumar, Debinha: cada número ganha um desenho que conta o trabalho dele.
 
-[engaging, energetic, conversational voice] As famílias podem emprestar para ele, e esse combinado se chama título público. Siga a seta com o dedo, junto com a Debinha. O dinheiro sai da família e vai até o prédio do governo. No combinado tem uma data, e nessa data o dinheiro volta com um pouco a mais.
+[engaging, energetic, conversational voice] O IPCA fica com a cesta de compras, porque acompanha os preços. A Selic fica com o maestro, porque marca o ritmo dos juros. E o PIB fica com a padaria trabalhando, porque conta o que foi produzido. Agora escute esta notícia: a cesta das famílias ficou mais cara neste mês. Qual dos três números conta isso? O IPCA!
 
-[upbeat, encouraging voice] Tem combinado curto, de um ano, e tem combinado comprido, de dez anos. Para uma viagem no ano que vem, qual deles serve? O curto! O comprido só devolve muito depois. Agora é a sua vez! Leve cada plano para o combinado certo e siga a seta do dinheiro.
+[upbeat, encouraging voice] Quando esquecer a sigla, comece pela pergunta: a notícia fala de preços, de juros ou do que foi feito? Agora é a sua vez! Separe o que a Vila fez hoje e depois leve cada notícia para o número dela.
 ```

@@ -83,6 +83,67 @@
                   "explanation": "Isso! A direita dele depende de para onde ele olha."
                 }
               }
+            },
+            {
+              "key": "crie-o-seu",
+              "title": "Agora crie o seu",
+              "rever": "No vídeo: a planta mostra a porta, a janela e os móveis.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte a planta de um quarto, do seu jeito. Siga as duas pistas.",
+                "hints": [
+                  "Toque numa peça e depois num quadradinho. A parede é a beirada.",
+                  "Ponha a cama primeiro. A mesa fica no quadradinho à direita dela."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_ano",
+                  "quadro": {
+                    "tipo": "planta",
+                    "modo": "montar",
+                    "colunas": 6,
+                    "linhas": 4,
+                    "pecas": [
+                      {
+                        "nome": "porta",
+                        "desenho": "porta",
+                        "na": "parede"
+                      },
+                      {
+                        "nome": "janela",
+                        "desenho": "janela",
+                        "na": "parede"
+                      },
+                      {
+                        "nome": "cama",
+                        "desenho": "cama"
+                      },
+                      {
+                        "nome": "mesa",
+                        "desenho": "mesa",
+                        "lado": "direita",
+                        "de": 2
+                      }
+                    ],
+                    "pistas": [
+                      "A porta e a janela ficam na parede.",
+                      "A mesa fica logo à direita da cama."
+                    ]
+                  },
+                  "depois": "Uma planta mostra o quarto visto de onde?",
+                  "cartas": ["De frente", "De cima", "De baixo"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_ano",
+                  "resposta": 1,
+                  "porques": [
+                    "De frente, a cama esconderia o que está atrás dela.",
+                    "",
+                    "De baixo, só daria para ver o chão."
+                  ],
+                  "explanation": "Isso! É a planta do quarto: o desenho de quem olha de cima."
+                }
+              }
             }
           ]
         }

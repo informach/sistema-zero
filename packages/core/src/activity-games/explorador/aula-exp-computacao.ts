@@ -28,6 +28,9 @@ const cena = z.enum([
   'sugestao',
   'mural',
   'segredo',
+  'maquinas',
+  'formatos',
+  'sites',
 ])
 const config = z
   .strictObject({
@@ -72,14 +75,16 @@ function mapa(c: Cena) {
   return c === 'ponte' || c === 'flor'
 }
 function porEtapas(c: Cena) {
-  return !mapa(c) && !rota(c) && !['faixa', 'selo', 'parada', 'partida'].includes(c)
+  return !mapa(c) && !rota(c) && !['faixa', 'selo', 'parada', 'partida', 'formatos'].includes(c)
 }
 function base(c: Cena) {
-  return c === 'obra' ? [0, 0, 1] : rota(c) ? [-1, -1, -1] : [-1, -1]
+  return c === 'obra' ? [0, 0, 1] : rota(c) || c === 'formatos' ? [-1, -1, -1] : [-1, -1]
 }
 function possivel(c: Cena, p: readonly number[]) {
   if (p.length !== base(c).length) return false
   if (c === 'parada' || c === 'partida') return (p[0] ?? -1) < 2
+  // Cada lugar do convite pede um programa, e o mesmo programa não fica em dois lugares.
+  if (c === 'formatos') return xunique(p.filter((v) => v !== -1))
   if (p.includes(3)) return false
   if (mapa(c)) return p[0] === -1 || p[0] !== p[1]
   if (c === 'faixa' || c === 'selo') return p[0] !== 2
@@ -102,6 +107,9 @@ function planosCompletos(c: Cena, planos: readonly (readonly number[])[]) {
   if (c === 'fora' || c === 'dentro') return a === (c === 'fora' ? 1 : 0) && b !== a
   if (c === 'parada' || c === 'partida') return a === 1 && b === (c === 'partida' ? 0 : 2)
   if (c === 'faixa' || c === 'selo') return a === (c === 'faixa' ? 0 : 1) && b === 1 - a!
+  // Para ler, o texto; para ouvir, o gravador; para ver mexer, a animação.
+  if (c === 'formatos') return planos[0]!.join() === '2,1,3'
+  if (c === 'maquinas' || c === 'sites') return a === 1 && b === 0
   return true
 }
 const logica = defineExplorador(
@@ -129,7 +137,7 @@ const logica = defineExplorador(
     initialPlay: (c) => ({ mechanic: 'aula_exp_computacao', cena: c.cena, passos: base(c.cena) }),
     playIssue: (c, p) =>
       c.cena !== p.cena ||
-      (p.cartaz !== undefined && c.cena !== 'capa') ||
+      (p.cartaz !== undefined && c.cena !== 'capa' && c.cena !== 'formatos') ||
       !possivel(c.cena, p.passos)
         ? 'Esse plano não pertence à cena.'
         : null,

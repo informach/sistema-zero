@@ -1,6 +1,6 @@
 # Aula 9 · Igualdades que se mantêm
 
-Manter a balança reta tirando o mesmo dos dois pratos e descobrir quanto vale uma peça. · Faça você: Quanto vale um grande? Tire peças dos dois lados sem entortar a balança. Depois, outro caso: Quanto vale cada caixa? Tire o mesmo dos dois lados. · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
+Manter a balança reta tirando o mesmo dos dois pratos e descobrir quanto vale uma peça. · Faça você: Quanto vale um grande? Tire peças dos dois lados sem entortar a balança. Depois, outro caso: Quanto vale cada caixa? Tire o mesmo dos dois lados. No fim, para criar: Monte três contas de mais diferentes. Todas precisam dar 12. · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/09-balancas.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
@@ -25,7 +25,7 @@ Duração estimada: 56 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-9-ideia-1 · Tirar o mesmo dos dois lados
 
-Duração estimada: 57 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `mesa-da-cozinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
+Duração estimada: 66 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `mesa-da-cozinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -36,8 +36,9 @@ Duração estimada: 57 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 | 5 | “Sobram as duas caixinhas de um lado e seis bolinhas do outro.” | detalhe | As seis bolinhas se separam em dois grupos de três, um embaixo de cada caixinha. | só a voz da Helena | balança reta | repartir |
 | 6 | “Cada caixinha tem três bolinhas.” | detalhe | As caixinhas se abrem e mostram três bolinhas cada. | só a voz da Helena | tudo | mostrar o resultado |
 | 7 | “Se eu tiro uma peça igual de cada lado, a balança continua reta.” | medio | A balança parada; a Debinha comemora. | Helena `apresentar` (satisfeita); Debinha `comemorar` | balança | nomear a ideia |
-| 8 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 9: a balança com dois grandes e seis pequenas. | Helena `apresentar` (curiosa) | palco | ponte |
-| 9 | “Quanto vale um grande?” | conjunto | Nenhuma peça sai da balança. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 8 | “Com números também é assim.” | detalhe | Balança reta com 4 + 3 num prato e 5 + 2 no outro; embaixo, 4 + 3 = 5 + 2. | só a voz da Helena | balança | ligar a balança ao sinal de igual |
+| 9 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 9: a balança com dois grandes e seis pequenas. | Helena `apresentar` (curiosa) | palco | ponte |
+| 10 | “Quanto vale um grande?” | conjunto | Nenhuma peça sai da balança. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
 **Último quadro:** a balança do jogo reta, com dois grandes de um lado e seis pequenas do outro, sem nada retirado.
 

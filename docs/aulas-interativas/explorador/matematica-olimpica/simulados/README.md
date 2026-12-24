@@ -16,6 +16,8 @@ mesma aula.
 | Mirim 1 · 2ª fase | 15 | 3 de 5 | `importacao/mirim-1-fase-2.v2.json` |
 | Canguru P adaptado | 24 (3, 4 e 5 pontos) | 3 de 8 | `importacao/adaptado-canguru-p.v2.json` |
 
+- As provas cobrem o conteúdo das aulas 1 a 32: 14 questões tratam dos assuntos das aulas 19 a 32,
+  com figuras próprias (`explorador-desenhos-ano.ts` no core e `figuras/ano.tsx` no member-shell).
 - As questões ficam em `provas/*.ts` (tipo em `provas/tipos.ts`). O gerador confere o padrão
   (até 30 palavras, a certa distribuída, um porquê por errada, correção sem álgebra, figura
   válida) e o que o importador e o player vão ler, e escreve os `.v2.json`, os `.v2.privado.json`

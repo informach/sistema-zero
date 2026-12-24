@@ -130,7 +130,8 @@ bun run --cwd packages/pinta check:region-phaser
 - **Conteúdo dos cursos e bibliotecas de Matemática e Educação financeira (decisão de 24/12/2026):** o
   programa da olimpíada e as habilidades da BNCC do ano da criança são cobertos por inteiro, e o curso
   prepara de verdade para a prova. O Guia de Perfis Pedagógicos orienta o jeito de ensinar; ele não tira
-  conteúdo nem termo cobrado na prova. Regra completa: `docs/aulas-interativas-tecnico/DIRETRIZES-PEDAGOGICAS.md`.
+  conteúdo nem termo cobrado na prova. A plataforma é digital: tudo o que a criança faz acontece na
+  tela, sem depender de papel, inclusive o que a BNCC pede para desenhar, montar ou inventar. Regra completa: `docs/aulas-interativas-tecnico/DIRETRIZES-PEDAGOGICAS.md`.
 - Configuração do Railway em `.railway/` (Dockerfile, preDeploy e healthcheck por serviço em
   `services/*.json`). Variável nova criada no painel precisa entrar em `.railway/variables.ts`.
   O preDeploy do serviço roda `db:migrate`.

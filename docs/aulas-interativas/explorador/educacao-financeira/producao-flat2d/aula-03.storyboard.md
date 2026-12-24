@@ -1,53 +1,55 @@
-# Aula 3 · Comparar e planejar
+# Aula 3 · Escolher e anotar
 
-**Objetivo observável:** Comparar o preço com tudo junto e prever quando uma meta de poupança fica pronta. · **BNCC:** EF03MA24, EF02MA06, EF02MA18 · **Faça você:** Como no vídeo: abrir preço, entrega e total da caixa de suco e escolher onde se gasta menos. A novidade é a entrega de A ficar grátis. Agora outro caso: avançar as semanas do cofrinho até a meta e prever o que muda se uma semana ficar sem depósito.
+**Objetivo observável:** Escolher pelo que protege agora e anotar o que entrou e o que saiu até reconhecer o saldo. · **BNCC:** EF02MA20, EF03MA06, EF02MA06 · **Faça você:** Como no vídeo: separar a capa e a bola entre o que protege da chuva e o que pode esperar. A novidade é escolher de novo no dia do treino, com a bola do time furada. Agora outro caso: passar o lanche e o suco para os gastos e decidir se o saldo paga um caderno de quatro fichas.
 
 A fala vem de `roteiros/curso.json` e não é reescrita aqui. Cada âncora é um trecho exato da fala; o tempo vem do áudio gerado. Texto na cena só em números, letras de loja e rótulos curtos (no mínimo 56 px, até seis palavras); a fala explica.
 
-## Clipe olitef-explorador-fundamentos-a03-p01 · O preço com tudo junto
-Duração estimada: 66 s (pela fala, com 6 s de pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: duas vitrines, loja A e loja B
+## Clipe olitef-explorador-fundamentos-a03-p01 · O que importa nesta escolha?
+Duração estimada: 67 s (pela fala, com 6 s de pausas) · Elenco: Helena, Debinha criança · Cenário: rua com chuva e vitrine; depois a quadra com sol
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Debinha vai fazer um piquenique” | conjunto | Debinha com uma cesta de piquenique e um balão com a caixa de suco. Helena entra pela esquerda. | Helena `apresentar`; Debinha `curiosa` | rua | situar |
-| 2 | “Ela achou a mesma caixa em duas lojas da Vila” | comparação | Duas vitrines lado a lado, a mesma caixa nas duas, as letras A e B nos toldos. | Helena sai do quadro | caixas | mesmo produto |
-| 3 | “Na loja A custa dez reais” | comparação | Etiqueta 10 embaixo da caixa da loja A; na fala da loja B, etiqueta 14. | sem personagem no quadro | caixas | preços |
-| 4 | “Qual parece mais barata?” | comparação | As duas etiquetas paradas. **Pausa de 3 s.** | Helena volta, `escuta` | tudo | participação: prever |
-| 5 | “Dez é menos que catorze, eu levo a da loja A!” | comparação | O Zappy pousa no toldo da loja A, longe das etiquetas, e fala; as etiquetas 10 e 14 continuam paradas. | Zappy fala, animado; Helena, de boca parada | etiquetas | engano comum do Zappy |
-| 6 | “tem mais um número embaixo do preço” | detalhe | Aproximar a etiqueta da loja A: embaixo, um caminhãozinho de entrega com 6. | Helena `surpresa` e depois `apontar-d` | loja B | surpresa |
-| 7 | “a loja B entrega sem cobrar nada” | detalhe | O caminhãozinho da loja B com 0. | sem gesto novo | loja A | comparar |
-| 8 | “Vamos juntar na loja A” | comparação | Quadro com preço, entrega e total, uma coluna por vez. Na contagem a partir do dez, o número falado aparece grande e uma ficha acende a cada um, até dezesseis. | Helena `contar-dedos`, expressão `atencao`; Debinha `contar-dedos`, no ritmo da contagem | linha da loja B | juntar |
-| 9 | “qual loja custa menos?” | comparação | Totais 16 e 14 lado a lado, na mesma escala. **Pausa de 3 s.** | Helena `escuta` | tudo | participação: escolher |
-| 10 | “A loja B!” | comparação | Contorno no total da loja B. | Helena `apresentar`, expressão `satisfeita` | linha A | conferir |
-| 11 | “Antes de escolher, olhe sempre o preço com tudo junto” | conjunto | Volta às duas vitrines com as etiquetas e os caminhõezinhos, com o total de cada uma. | Helena `apresentar`, expressão `satisfeita` | tudo | guardar a ideia |
+| 1 | “Está chovendo na Vila” | conjunto | Rua com chuva; Debinha com um capuz improvisado diante da vitrine. Helena entra pela esquerda, de guarda-chuva. | Helena `apresentar`; Debinha olha o céu | rua | situar |
+| 2 | “uma capa de chuva do tamanho dela e uma bola nova” | próximo | Na vitrine, a capa e a bola lado a lado, do mesmo tamanho. | Helena sai do quadro | chuva | mostrar as opções |
+| 3 | “uma placa piscando” | próximo | A placa de desconto pisca uma única vez sobre a bola. | Debinha olha a bola, expressão `curiosa` | capa | a força do anúncio |
+| 4 | “Eu quero a bola nova!” | próximo | Debinha fala, de olho na bola; a capa e a bola continuam lado a lado na vitrine. | Debinha fala, expressão `curiosa` | vitrine | mostrar o que ela quer |
+| 5 | “O que ajuda agora?” | conjunto | Capa e bola paradas na vitrine, com o mesmo destaque. **Pausa de 3 s.** | Helena volta, `escuta` | tudo | participação: escolher |
+| 6 | “A capa!” | próximo | A capa ganha um contorno na vitrine. | Helena `apontar-d`, expressão `satisfeita` | bola | conferir |
+| 7 | “Querer a bola é natural” | médio | Helena em plano médio, sorrindo. | Helena `apresentar`, expressão `satisfeita` | vitrine ao fundo | acolher o desejo |
+| 8 | “Mas Debinha já tem uma bola em casa” | próximo | Um pequeno retrato da bola no quarto de Debinha abre no canto. | Helena `apontar-d` para o retrato | vitrine | informação nova |
+| 9 | “é a capa que impede a roupa de molhar” | conjunto | Debinha veste a capa e as gotas escorrem por ela. | Debinha `comemorar` curto, protegida | bola na vitrine | consequência |
+| 10 | “No outro dia, o sol apareceu” | conjunto | Fusão para a mesma rua com sol: a turma, figurantes, de mochila; a capa pendurada num gancho. | Debinha `apresentar`, expressão `satisfeita` | rua | a situação muda |
+| 11 | “A capa ainda vem primeiro?” | conjunto | A rua com sol e a capa pendurada, sem destaque. **Pausa de 3 s.** | Helena `escuta`, expressão `curiosa`; Debinha `pensar` | tudo | participação: escolher de novo |
+| 12 | “Agora não!” | conjunto | A capa fica no gancho; Debinha sai com a turma. | Debinha `comemorar`; Helena `apresentar`, expressão `descoberta` | rua | sintetizar |
 
-**Voz do Zappy:** “Dez é menos que catorze, eu levo a da loja A!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
+**Voz da Debinha:** “Eu quero a bola nova!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
 **Pausas de participação:** 2, somando 6 s. Nelas ninguém fala e nada se revela antes do fim; Helena fica em escuta, com a boca em repouso.
 
-**Último quadro:** As duas vitrines com preço, entrega e total à vista.
+**Último quadro:** Rua com sol, a capa no gancho e Debinha saindo com a turma.
 
-**Acervo usado:** elenco `helena`, `debinha-crianca`, `zappy`; cenário `vitrines-ab`; objetos `cesta-piquenique`, `caixa-suco`, `etiqueta`, `caminhao-entrega`, `quadro-tres-colunas`, `ficha`. O que ainda falta desenhar está no [README](README.md).
+**Acervo usado:** elenco `helena`, `debinha-crianca`; cenário `vitrine-chuva`; objetos `capa-chuva`, `bola`, `placa-desconto`, `retrato-quarto`, `gotas`, `sol`, `figurantes-turma`. O que ainda falta desenhar está no [README](README.md).
 
-## Clipe olitef-explorador-fundamentos-a03-p02 · Quanto falta e em quanto tempo?
-Duração estimada: 57 s (pela fala, com 4 s de pausas) · Elenco: Helena, Dedé criança · Cenário: livraria e mesa com o cofrinho transparente
+## Clipe olitef-explorador-fundamentos-a03-p02 · O que entrou e o que saiu
+Duração estimada: 64 s (pela fala, com 4 s de pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: mesa com a folha de duas colunas
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Dedé quer um livro de dinossauros” | conjunto | Dedé diante da estante; o livro com seis contornos de ficha ao lado. Helena entra pela esquerda. | Helena `apresentar`; Dedé `apontar-d` para o livro | estante | situar |
-| 2 | “Olha o cofrinho com seis lugares” | próximo | Cofrinho transparente visto de frente, seis lugares em fila, dois com ficha. | Helena sai do quadro | livro | localizar |
-| 3 | “Mostre nos dedos.” | próximo | Os lugares vazios pulsam devagar, todos juntos. **Pausa de 4 s.** | Helena `escuta`, expressão `curiosa`; quem está na cena pensa junto, de mãos fechadas na frente: os dedos só abrem na resposta | tudo | brincar: contar nos dedos |
-| 4 | “Faltam quatro, os quatro lugares vazios” | próximo | Os quatro lugares vazios acendem, um por vez. | Helena `contar-dedos` | fichas guardadas | conferir |
-| 5 | “Toda semana eu vou guardar mais duas fichas!” | conjunto | Dedé fala, com duas fichas na mão; uma faixa de calendário com hoje, primeira semana e segunda semana aparece embaixo do cofrinho. | Dedé fala e mostra duas fichas na mão | cofrinho | o plano |
-| 6 | “O dinheiro que a gente coloca para juntar se chama depósito” | médio | Helena ao lado do cofrinho. | Helena `apresentar` | cofrinho e calendário | nomear a ideia |
-| 7 | “Na primeira semana, mais dois lugares se enchem” | próximo | Duas fichas entram juntas pela fenda e ocupam o terceiro e o quarto lugares; a primeira semana ganha um traço. | Dedé solta as fichas | calendário | primeiro depósito |
-| 8 | “Com o plano, dá para descobrir o dia do livro” | conjunto | A faixa do calendário inteira, com o livro numa nuvem de pensamento sobre Dedé. | Dedé `pensar`, expressão `curiosa`; Helena `apontar-d`, expressão `atencao` | cofrinho | para que serve o plano |
-| 9 | “Agora é a sua vez!” | conjunto | O cofrinho volta a ter dois lugares cheios, e o calendário volta para hoje, com a seta de avançar. | Helena `apresentar`, expressão `satisfeita`, olhando para a câmera | tudo | passar a vez |
+| 1 | “Dedé ganhou oito fichas da avó para o passeio” | conjunto | Dedé à mesa com a carteira e oito fichas numa fileira. Helena entra pela esquerda. | Helena `apresentar`; Dedé `comemorar` curto | mesa | situar |
+| 2 | “anotar tudo numa folha com duas colunas” | superior | Vista de cima da folha: uma seta entrando no alto de uma coluna e uma seta saindo no alto da outra, sem palavras. | Helena sai do quadro | fichas | organizar |
+| 3 | “o lanche custou três fichas” | superior | Três fichas passam da carteira para a coluna do que saiu, uma por vez; o lanche aparece desenhado ao lado. | sem personagem no quadro | outras fichas | primeira saída |
+| 4 | “depois o suco custou mais duas” | superior | Mais duas fichas passam para a mesma coluna, separadas das três por um pequeno espaço; o copo de suco aparece ao lado. | sem personagem no quadro | as três já movidas | segunda saída |
+| 5 | “Ih, as fichas sumiram!” | superior | O Zappy pousa na beirada da folha, longe das colunas, e olha a carteira; as cinco fichas continuam à vista na coluna do que saiu. | Zappy fala, espantado; Helena, fora do quadro, de boca parada | fichas | engano comum do Zappy |
+| 6 | “Quantas fichas saíram ao todo?” | superior | As três e as duas na coluna do que saiu, separadas por um pequeno espaço. **Pausa de 4 s.** | Helena `escuta`, expressão `curiosa` | tudo | participação: juntar |
+| 7 | “Três do lanche e duas do suco: cinco!” | superior | As três acendem, depois as duas, e as cinco ficam juntas. | Helena `contar-dedos`, expressão `satisfeita` | fichas da carteira | conferir |
+| 8 | “têm um nome: saldo” | superior | Contorno nas fichas que ficaram na carteira, sem número. | Helena `apontar-d`, expressão `atencao` | colunas | nomear a ideia |
+| 9 | “Na volta, Dedé viu um caderno na vitrine” | conjunto | O caderno aparece na vitrine, sem preço à vista; Dedé olha a carteira. | Dedé `pensar`, expressão `curiosa` | folha | para que serve o saldo |
+| 10 | “Agora é a sua vez!” | superior | As oito fichas voltam à carteira; o lanche e o suco esperam na coluna do que saiu. | Helena `apresentar`, expressão `satisfeita`, olhando para a câmera | tudo | passar a vez |
 
-**Voz do Dedé:** “Toda semana eu vou guardar mais duas fichas!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
+**Voz do Zappy:** “Ih, as fichas sumiram!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Pausas de participação:** 1, somando 4 s. Nelas ninguém fala e nada se revela antes do fim; Helena fica em escuta, com a boca em repouso. Na pausa de brincar (`junto`), Dedé e Debinha fazem o mesmo gesto da criança.
+**Pausas de participação:** 1, somando 4 s. Nelas ninguém fala e nada se revela antes do fim; Helena fica em escuta, com a boca em repouso.
 
-**Último quadro:** Cofrinho com dois lugares cheios e o calendário em hoje, com a seta de avançar; nenhuma semana marcada.
+**Último quadro:** As oito fichas de volta à carteira, o lanche e o suco desenhados na coluna do que saiu.
 
-**Acervo usado:** elenco `helena`, `dede-crianca`; cenário `estante-cofrinho`; objetos `livro-dinossauro`, `cofrinho-seis-lugares`, `ficha`, `calendario-semanas`, `balao-pensamento`. O que ainda falta desenhar está no [README](README.md).
+**Acervo usado:** elenco `helena`, `dede-crianca`, `zappy`; cenário `folha-colunas`; objetos `ficha`, `carteira`, `folha-colunas`, `seta-entrou`, `seta-saiu`, `lanche`, `copo-suco`, `caderno`. O que ainda falta desenhar está no [README](README.md).

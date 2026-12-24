@@ -76,6 +76,82 @@
   {
     "part": {
       "key": "olitef-explorador-fundamentos-a02-p01",
+      "topic": "cedulas",
+      "title": "Cédulas e moedas do Brasil",
+      "objective": "Reconhecer as cédulas e as moedas do real pelo número e juntar moedas que valem o mesmo que uma moeda de um real.",
+      "macro": "MA01/MT01",
+      "voiceTags": [
+        "[upbeat, welcoming voice]",
+        "[curious]",
+        "[engaging, energetic, conversational voice]"
+      ],
+      "script": "Nas nossas brincadeiras, a ficha faz de conta que é dinheiro. Mas qual é o dinheiro de verdade que fica na carteira da avó de Debinha? As de papel são as cédulas, e o número diz quanto cada uma vale: dois, cinco, dez, vinte, cinquenta, cem e duzentos reais.\n\nAs de metal são as moedas. Tem a de um real e tem as de centavos: cinco, dez, vinte e cinco e cinquenta. O centavo é um pedacinho do real, e cem centavos juntos valem um real. Então a moeda maior é sempre a que vale mais? Calma, Zappy: quem diz o valor é o número escrito nela, e não o tamanho.\n\nOlha só: duas moedas de cinquenta centavos valem um real. E quantas moedas de vinte e cinco centavos valem um real? Mostre nos dedos. Quatro! Vinte e cinco, cinquenta, setenta e cinco, cem. Muda a quantidade de moedas, e o valor é o mesmo.",
+      "audioScript": "[upbeat, welcoming voice] Nas nossas brincadeiras, a ficha faz de conta que é dinheiro. Mas qual é o dinheiro de verdade que fica na carteira da avó de Debinha? As de papel são as cédulas, e o número diz quanto cada uma vale: dois, cinco, dez, vinte, cinquenta, cem e duzentos reais.\n\n[curious] As de metal são as moedas. Tem a de um real e tem as de centavos: cinco, dez, vinte e cinco e cinquenta. O centavo é um pedacinho do real, e cem centavos juntos valem um real. Então a moeda maior é sempre a que vale mais? Calma, Zappy: quem diz o valor é o número escrito nela, e não o tamanho.\n\n[engaging, energetic, conversational voice] Olha só: duas moedas de cinquenta centavos valem um real. E quantas moedas de vinte e cinco centavos valem um real? Mostre nos dedos. Quatro! Vinte e cinco, cinquenta, setenta e cinco, cem. Muda a quantidade de moedas, e o valor é o mesmo.",
+      "screenDirection": "No \"a ficha faz de conta que é dinheiro\", mesa da casa: Debinha segura uma ficha, e a avó, figurante, tem uma carteira. Helena entra pela esquerda. No \"As de papel são as cédulas\", as sete cédulas saem da carteira e param em fila, em desenho simplificado, com a cor e o número grande de cada uma; cada número acende quando é falado. No \"As de metal são as moedas\", embaixo das cédulas aparecem as moedas de 1 real e de 5, 10, 25 e 50 centavos, com o número grande. No \"cem centavos juntos valem um real\", a moeda de 1 real vai para o alto, com o número 100 e a palavra centavos ao lado. No \"Então a moeda maior é sempre a que vale mais?\", o Zappy pousa na borda da mesa, longe das moedas, e fala. No \"quem diz o valor é o número escrito nela\", duas moedas de tamanhos diferentes lado a lado; o contorno passa só pelos números. No \"duas moedas de cinquenta centavos valem um real\", duas moedas de 50 centavos de um lado e uma de 1 real do outro, com o sinal de igual no meio. No \"Mostre nos dedos.\", a moeda de 1 real de um lado e um espaço vazio do outro, com uma moeda de 25 centavos na borda. Pausa de 4 s. No \"Quatro! Vinte e cinco, cinquenta\", quatro moedas de 25 centavos entram uma por número falado, e um total corre embaixo: 25, 50, 75, 100. No \"Muda a quantidade de moedas\", três jeitos em fila: uma de 1 real, duas de 50 e quatro de 25 centavos, com o sinal de igual entre eles.",
+      "optionalActivity": null,
+      "source": "BNCC EF02MA20; Banco Central, Cédulas e moedas do real, consulta 24/12/2026",
+      "presentationPlan": {
+        "learnerIndependentReadingRequired": false,
+        "teacherGuidanceInAudio": false,
+        "visualBeats": [
+          "Nas nossas brincadeiras, a ficha faz de conta que é dinheiro",
+          "As de metal são as moedas",
+          "Olha só: duas moedas de cinquenta centavos valem um real"
+        ],
+        "primaryRepresentation": "imagem, sequência curta e leitura de apoio",
+        "writtenAnswerRequired": false
+      }
+    },
+    "lesson": 2,
+    "position": 1,
+    "summary": "Nas nossas brincadeiras, a ficha faz de conta que é dinheiro.",
+    "example": "Olha só: duas moedas de cinquenta centavos valem um real.",
+    "takeaway": "Mostre o que mudou. Depois, explique sua escolha.",
+    "presentation": "imagem-conduz-a-compreensao",
+    "independentReadingRequired": false,
+    "wordBudget": 85
+  },
+  {
+    "part": {
+      "key": "olitef-explorador-fundamentos-a02-p02",
+      "topic": "troco",
+      "title": "O troco da padaria",
+      "objective": "Pagar com uma cédula maior que o preço, contar o troco a partir do preço e conferir juntando o preço com o troco.",
+      "macro": "MA01/MT02",
+      "voiceTags": [
+        "[engaging, energetic, conversational voice]",
+        "[curious]",
+        "[upbeat, encouraging voice]"
+      ],
+      "script": "Moedas diferentes podem valer o mesmo, e com as cédulas também é assim: duas de cinco reais valem uma de dez. Hoje Dedé foi à padaria. O pão custa seis reais, e na carteira dele só tem uma cédula. Vou pagar com uma de dez! Dez é mais do que o pão custa, então uma parte volta para ele.\n\nEssa parte que volta se chama troco. O padeiro conta a partir do preço até chegar ao dinheiro que Dedé entregou. Conte comigo, a partir do seis: sete, oito, nove, dez. Quantos reais ele contou? Quatro! O troco pode ser duas cédulas de dois reais ou quatro moedas de um real.\n\nPara conferir, junte o preço com o troco. Seis mais quatro dá dez, o mesmo que Dedé entregou. Agora é a sua vez! Troque moedas que valem o mesmo e depois monte o troco do pão.",
+      "audioScript": "[engaging, energetic, conversational voice] Moedas diferentes podem valer o mesmo, e com as cédulas também é assim: duas de cinco reais valem uma de dez. Hoje Dedé foi à padaria. O pão custa seis reais, e na carteira dele só tem uma cédula. Vou pagar com uma de dez! Dez é mais do que o pão custa, então uma parte volta para ele.\n\n[curious] Essa parte que volta se chama troco. O padeiro conta a partir do preço até chegar ao dinheiro que Dedé entregou. Conte comigo, a partir do seis: sete, oito, nove, dez. Quantos reais ele contou? Quatro! O troco pode ser duas cédulas de dois reais ou quatro moedas de um real.\n\n[upbeat, encouraging voice] Para conferir, junte o preço com o troco. Seis mais quatro dá dez, o mesmo que Dedé entregou. Agora é a sua vez! Troque moedas que valem o mesmo e depois monte o troco do pão.",
+      "screenDirection": "No \"Moedas diferentes podem valer o mesmo\", ao lado de Helena, duas cédulas de 5 reais, o sinal de igual e uma cédula de 10. No \"Hoje Dedé foi à padaria\", balcão da padaria: Dedé, o padeiro, figurante, e o pão com a etiqueta 6 reais. Helena entra pela esquerda. No \"Vou pagar com uma de dez!\", Dedé fala e entrega a cédula de 10 reais ao padeiro. No \"uma parte volta para ele\", a cédula de 10 fica no balcão, ao lado da etiqueta 6, e uma seta tracejada volta para Dedé. No \"Essa parte que volta se chama troco\", a palavra troco aparece em cima da seta. No \"sete, oito, nove, dez\", uma fila de números de 6 a 10; a cada número falado, uma moeda de 1 real cai no lugar. No \"Quantos reais ele contou?\", a fila de 6 a 10 com as moedas no lugar, paradas. Pausa de 3 s. No \"Quatro!\", as quatro moedas acendem juntas e vão para a mão de Dedé. No \"duas cédulas de dois reais ou quatro moedas de um real\", dois grupos lado a lado: duas cédulas de 2 reais e quatro moedas de 1 real, com o sinal de igual. No \"Seis mais quatro dá dez\", o preço 6 e o troco 4 se juntam e formam a cédula de 10. No \"Agora é a sua vez!\", o balcão volta ao começo: o pão com a etiqueta 6, a cédula de 10 e o lugar do troco vazio.",
+      "optionalActivity": null,
+      "source": "BNCC EF02MA20 e EF03MA24; S13 p.30 a 32",
+      "presentationPlan": {
+        "learnerIndependentReadingRequired": false,
+        "teacherGuidanceInAudio": false,
+        "visualBeats": [
+          "Moedas diferentes podem valer o mesmo, e com as cédulas também é assim: duas de cinco reais valem uma de dez",
+          "Essa parte que volta se chama troco",
+          "Para conferir, junte o preço com o troco"
+        ],
+        "primaryRepresentation": "imagem, sequência curta e leitura de apoio",
+        "writtenAnswerRequired": false
+      }
+    },
+    "lesson": 2,
+    "position": 2,
+    "summary": "Moedas diferentes podem valer o mesmo, e com as cédulas também é assim: duas de cinco reais valem uma de dez.",
+    "example": "Para conferir, junte o preço com o troco.",
+    "takeaway": "Mostre o que mudou. Depois, explique sua escolha.",
+    "presentation": "imagem-conduz-a-compreensao",
+    "independentReadingRequired": false,
+    "wordBudget": 85
+  },
+  {
+    "part": {
+      "key": "olitef-explorador-fundamentos-a03-p01",
       "topic": "necessidades",
       "title": "O que importa nesta escolha?",
       "objective": "Escolher entre o que protege agora e o que pode esperar, perceber a força de um anúncio e ver que a situação muda a escolha.",
@@ -102,7 +178,7 @@
         "writtenAnswerRequired": false
       }
     },
-    "lesson": 2,
+    "lesson": 3,
     "position": 1,
     "summary": "Está chovendo na Vila, e Debinha precisa ir a pé até a casa da avó.",
     "example": "No outro dia, o sol apareceu, e Debinha vai passear com a turma.",
@@ -113,18 +189,18 @@
   },
   {
     "part": {
-      "key": "olitef-explorador-fundamentos-a02-p02",
+      "key": "olitef-explorador-fundamentos-a03-p02",
       "topic": "orcamento",
       "title": "O que entrou e o que saiu",
-      "objective": "Anotar o que entrou e o que saiu, juntar as saídas e reconhecer o que ficou como saldo.",
+      "objective": "Fazer um orçamento simples: anotar o que entrou e o que saiu, juntar as saídas e reconhecer o que ficou como saldo.",
       "macro": "MA01/MT04",
       "voiceTags": [
         "[upbeat, welcoming voice]",
         "[engaging, energetic, conversational voice]",
         "[upbeat, encouraging voice]"
       ],
-      "script": "Para escolher o que vem primeiro, ajuda saber quanto dinheiro a gente tem. Dedé ganhou oito fichas da avó para o passeio e resolveu anotar tudo numa folha com duas colunas: de um lado o que entrou, do outro o que saiu.\n\nNo passeio, o lanche custou três fichas, e depois o suco custou mais duas. Ih, as fichas sumiram! Calma, Zappy: as fichas não somem, elas mudam de coluna, uma de cada vez. Quantas fichas saíram ao todo? Três do lanche e duas do suco: cinco!\n\nE as fichas que ficaram na carteira têm um nome: saldo. Na volta, Dedé viu um caderno na vitrine. Antes de comprar, ele olha o saldo. Agora é a sua vez! Passe o lanche e o suco para os gastos e veja o que sobrou.",
-      "audioScript": "[upbeat, welcoming voice] Para escolher o que vem primeiro, ajuda saber quanto dinheiro a gente tem. Dedé ganhou oito fichas da avó para o passeio e resolveu anotar tudo numa folha com duas colunas: de um lado o que entrou, do outro o que saiu.\n\n[engaging, energetic, conversational voice] No passeio, o lanche custou três fichas, e depois o suco custou mais duas. Ih, as fichas sumiram! Calma, Zappy: as fichas não somem, elas mudam de coluna, uma de cada vez. Quantas fichas saíram ao todo? Três do lanche e duas do suco: cinco!\n\n[upbeat, encouraging voice] E as fichas que ficaram na carteira têm um nome: saldo. Na volta, Dedé viu um caderno na vitrine. Antes de comprar, ele olha o saldo. Agora é a sua vez! Passe o lanche e o suco para os gastos e veja o que sobrou.",
+      "script": "Para escolher o que vem primeiro, ajuda saber quanto dinheiro a gente tem. Dedé ganhou oito fichas da avó para o passeio e resolveu anotar tudo numa folha com duas colunas: de um lado o que entrou, do outro o que saiu. Uma folha assim tem nome: orçamento.\n\nNo passeio, o lanche custou três fichas, e depois o suco custou mais duas. Ih, as fichas sumiram! Calma, Zappy: as fichas não somem, elas mudam de coluna, uma de cada vez. Quantas fichas saíram ao todo? Três do lanche e duas do suco: cinco!\n\nE as fichas que ficaram na carteira têm um nome: saldo. Na volta, Dedé viu um caderno na vitrine. Antes de comprar, ele olha o saldo. Agora é a sua vez! Passe o lanche e o suco para os gastos e veja o que sobrou.",
+      "audioScript": "[upbeat, welcoming voice] Para escolher o que vem primeiro, ajuda saber quanto dinheiro a gente tem. Dedé ganhou oito fichas da avó para o passeio e resolveu anotar tudo numa folha com duas colunas: de um lado o que entrou, do outro o que saiu. Uma folha assim tem nome: orçamento.\n\n[engaging, energetic, conversational voice] No passeio, o lanche custou três fichas, e depois o suco custou mais duas. Ih, as fichas sumiram! Calma, Zappy: as fichas não somem, elas mudam de coluna, uma de cada vez. Quantas fichas saíram ao todo? Três do lanche e duas do suco: cinco!\n\n[upbeat, encouraging voice] E as fichas que ficaram na carteira têm um nome: saldo. Na volta, Dedé viu um caderno na vitrine. Antes de comprar, ele olha o saldo. Agora é a sua vez! Passe o lanche e o suco para os gastos e veja o que sobrou.",
       "screenDirection": "No \"Dedé ganhou oito fichas da avó para o passeio\", Dedé à mesa com a carteira e oito fichas numa fileira. Helena entra pela esquerda. No \"anotar tudo numa folha com duas colunas\", vista de cima da folha: uma seta entrando no alto de uma coluna e uma seta saindo no alto da outra, sem palavras. No \"o lanche custou três fichas\", três fichas passam da carteira para a coluna do que saiu, uma por vez; o lanche aparece desenhado ao lado. No \"depois o suco custou mais duas\", mais duas fichas passam para a mesma coluna, separadas das três por um pequeno espaço; o copo de suco aparece ao lado. No \"Ih, as fichas sumiram!\", o Zappy pousa na beirada da folha, longe das colunas, e olha a carteira; as cinco fichas continuam à vista na coluna do que saiu. No \"Quantas fichas saíram ao todo?\", as três e as duas na coluna do que saiu, separadas por um pequeno espaço. Pausa de 4 s. No \"Três do lanche e duas do suco: cinco!\", as três acendem, depois as duas, e as cinco ficam juntas. No \"têm um nome: saldo\", contorno nas fichas que ficaram na carteira, sem número. No \"Na volta, Dedé viu um caderno na vitrine\", o caderno aparece na vitrine, sem preço à vista; Dedé olha a carteira. No \"Agora é a sua vez!\", as oito fichas voltam à carteira; o lanche e o suco esperam na coluna do que saiu.",
       "optionalActivity": {
         "title": "O que saiu e o que ficou",
@@ -147,7 +223,7 @@
         "writtenAnswerRequired": false
       }
     },
-    "lesson": 2,
+    "lesson": 3,
     "position": 2,
     "summary": "Para escolher o que vem primeiro, ajuda saber quanto dinheiro a gente tem.",
     "example": "E as fichas que ficaram na carteira têm um nome: saldo.",
@@ -158,7 +234,7 @@
   },
   {
     "part": {
-      "key": "olitef-explorador-fundamentos-a03-p01",
+      "key": "olitef-explorador-fundamentos-a04-p01",
       "topic": "precos",
       "title": "O preço com tudo junto",
       "objective": "Comparar duas lojas pelo total, juntando a entrega ao preço, antes de escolher.",
@@ -185,7 +261,7 @@
         "writtenAnswerRequired": false
       }
     },
-    "lesson": 3,
+    "lesson": 4,
     "position": 1,
     "summary": "Debinha vai fazer um piquenique e quer uma caixa de suco.",
     "example": "Vamos juntar na loja A: dez e mais seis.",
@@ -196,7 +272,7 @@
   },
   {
     "part": {
-      "key": "olitef-explorador-fundamentos-a03-p02",
+      "key": "olitef-explorador-fundamentos-a04-p02",
       "topic": "metas",
       "title": "Quanto falta e em quanto tempo?",
       "objective": "Ver quanto falta para uma meta e fazer um plano de guardar um pouco por semana.",
@@ -206,8 +282,8 @@
         "[engaging, energetic, conversational voice]",
         "[upbeat, encouraging voice]"
       ],
-      "script": "Quem sabe o preço com tudo junto consegue fazer um plano. Dedé quer um livro de dinossauros que custa seis fichas, e ele já guardou duas no cofrinho. Olha o cofrinho com seis lugares: dois estão cheios. Quantas fichas ainda faltam? Mostre nos dedos.\n\nFaltam quatro, os quatro lugares vazios. Então Dedé fez um plano. Toda semana eu vou guardar mais duas fichas! O dinheiro que a gente coloca para juntar se chama depósito. Na primeira semana, mais dois lugares se enchem.\n\nCom o plano, dá para descobrir o dia do livro antes de ele chegar: é só olhar o calendário, uma semana de cada vez. Agora é a sua vez! Avance as semanas e descubra quando o cofrinho fica cheio.",
-      "audioScript": "[upbeat, welcoming voice] Quem sabe o preço com tudo junto consegue fazer um plano. Dedé quer um livro de dinossauros que custa seis fichas, e ele já guardou duas no cofrinho. Olha o cofrinho com seis lugares: dois estão cheios. Quantas fichas ainda faltam? Mostre nos dedos.\n\n[engaging, energetic, conversational voice] Faltam quatro, os quatro lugares vazios. Então Dedé fez um plano. Toda semana eu vou guardar mais duas fichas! O dinheiro que a gente coloca para juntar se chama depósito. Na primeira semana, mais dois lugares se enchem.\n\n[upbeat, encouraging voice] Com o plano, dá para descobrir o dia do livro antes de ele chegar: é só olhar o calendário, uma semana de cada vez. Agora é a sua vez! Avance as semanas e descubra quando o cofrinho fica cheio.",
+      "script": "Quem sabe o preço com tudo junto consegue fazer um plano. Dedé quer um livro de dinossauros que custa seis fichas, e ele já guardou duas no cofrinho. Olha o cofrinho com seis lugares: dois estão cheios. Quantas fichas ainda faltam? Mostre nos dedos.\n\nFaltam quatro, os quatro lugares vazios. O livro é a meta de Dedé, o que ele quer alcançar. Então ele fez um plano. Toda semana eu vou guardar mais duas fichas! O dinheiro que a gente coloca para juntar se chama depósito. Na primeira semana, mais dois lugares se enchem.\n\nCom o plano, dá para descobrir o dia do livro antes de ele chegar: é só olhar o calendário, uma semana de cada vez. Agora é a sua vez! Avance as semanas e descubra quando o cofrinho fica cheio.",
+      "audioScript": "[upbeat, welcoming voice] Quem sabe o preço com tudo junto consegue fazer um plano. Dedé quer um livro de dinossauros que custa seis fichas, e ele já guardou duas no cofrinho. Olha o cofrinho com seis lugares: dois estão cheios. Quantas fichas ainda faltam? Mostre nos dedos.\n\n[engaging, energetic, conversational voice] Faltam quatro, os quatro lugares vazios. O livro é a meta de Dedé, o que ele quer alcançar. Então ele fez um plano. Toda semana eu vou guardar mais duas fichas! O dinheiro que a gente coloca para juntar se chama depósito. Na primeira semana, mais dois lugares se enchem.\n\n[upbeat, encouraging voice] Com o plano, dá para descobrir o dia do livro antes de ele chegar: é só olhar o calendário, uma semana de cada vez. Agora é a sua vez! Avance as semanas e descubra quando o cofrinho fica cheio.",
       "screenDirection": "No \"Dedé quer um livro de dinossauros\", Dedé diante da estante; o livro com seis contornos de ficha ao lado. Helena entra pela esquerda. No \"Olha o cofrinho com seis lugares\", cofrinho transparente visto de frente, seis lugares em fila, dois com ficha. No \"Mostre nos dedos.\", os lugares vazios pulsam devagar, todos juntos. Pausa de 4 s. No \"Faltam quatro, os quatro lugares vazios\", os quatro lugares vazios acendem, um por vez. No \"Toda semana eu vou guardar mais duas fichas!\", Dedé fala, com duas fichas na mão; uma faixa de calendário com hoje, primeira semana e segunda semana aparece embaixo do cofrinho. No \"O dinheiro que a gente coloca para juntar se chama depósito\", Helena ao lado do cofrinho. No \"Na primeira semana, mais dois lugares se enchem\", duas fichas entram juntas pela fenda e ocupam o terceiro e o quarto lugares; a primeira semana ganha um traço. No \"Com o plano, dá para descobrir o dia do livro\", a faixa do calendário inteira, com o livro numa nuvem de pensamento sobre Dedé. No \"Agora é a sua vez!\", o cofrinho volta a ter dois lugares cheios, e o calendário volta para hoje, com a seta de avançar.",
       "optionalActivity": null,
       "source": "S13 p.37 a 38; S14 parte1; provas2024 N2 Q07 e2025 N1 Q08",
@@ -223,7 +299,7 @@
         "writtenAnswerRequired": false
       }
     },
-    "lesson": 3,
+    "lesson": 4,
     "position": 2,
     "summary": "Quem sabe o preço com tudo junto consegue fazer um plano.",
     "example": "Com o plano, dá para descobrir o dia do livro antes de ele chegar: é só olhar o calendário, uma semana de cada vez.",
@@ -234,8 +310,8 @@
   },
   {
     "part": {
-      "key": "olitef-explorador-fundamentos-a04-p01",
-      "topic": "porcentagem",
+      "key": "olitef-explorador-fundamentos-a05-p01",
+      "topic": "metade",
       "title": "Metade de um grupo",
       "objective": "Repartir um grupo em duas partes iguais, reconhecer a metade e ver que a metade muda quando o todo muda.",
       "macro": "MA01/MT02",
@@ -268,7 +344,7 @@
         "writtenAnswerRequired": false
       }
     },
-    "lesson": 4,
+    "lesson": 5,
     "position": 1,
     "summary": "Debinha e Dedé vão dividir oito fichas da gincana da Vila entre duas equipes, a azul e a verde.",
     "example": "Olha esta outra mesa, com seis fichas.",
@@ -279,7 +355,7 @@
   },
   {
     "part": {
-      "key": "olitef-explorador-fundamentos-a04-p02",
+      "key": "olitef-explorador-fundamentos-a05-p02",
       "topic": "descontos",
       "title": "O que a loja tirou do preço",
       "objective": "Separar o desconto do preço a pagar com fichas.",
@@ -306,7 +382,7 @@
         "writtenAnswerRequired": false
       }
     },
-    "lesson": 4,
+    "lesson": 5,
     "position": 2,
     "summary": "Neste exemplo, o preço é 10 fichas. Retirar a metade tira 5; ficam 5 para pagar.",
     "example": "Desconto e preço final são iguais aqui porque o preço foi dividido ao meio.",
@@ -317,15 +393,91 @@
   },
   {
     "part": {
-      "key": "olitef-explorador-fundamentos-a05-p01",
+      "key": "olitef-explorador-fundamentos-a06-p01",
+      "topic": "porcentagem",
+      "title": "Cem quadradinhos",
+      "objective": "Ler o sinal de por cento como uma parte de cem e ligar 100% ao inteiro, 50% à metade e 25% a uma de quatro partes iguais.",
+      "macro": "MA01/MT02",
+      "voiceTags": [
+        "[upbeat, welcoming voice]",
+        "[engaging, energetic, conversational voice]",
+        "[curious]"
+      ],
+      "script": "Nas vitrines e no jornal aparece muito este sinal: dois círculos pequenos e um risquinho no meio. A gente lê por cento, e isso quer dizer: de cada cem. Olha o painel da escola, com cem quadradinhos iguais. Se a turma de Debinha pintar todos, pintou cem por cento, o painel inteiro.\n\nAgora a turma pintou só a metade. São cinquenta quadradinhos de cem: cinquenta por cento. Então cinquenta por cento é a mesma coisa que metade! Isso, Zappy: são dois jeitos de dizer a mesma parte.\n\nE se a turma dividir o painel em quatro partes iguais e pintar uma? São vinte e cinco quadradinhos: vinte e cinco por cento. Quantas partes dessas formam o painel inteiro? Mostre nos dedos. Quatro! Quatro partes de vinte e cinco por cento dão cem por cento.",
+      "audioScript": "[upbeat, welcoming voice] Nas vitrines e no jornal aparece muito este sinal: dois círculos pequenos e um risquinho no meio. A gente lê por cento, e isso quer dizer: de cada cem. Olha o painel da escola, com cem quadradinhos iguais. Se a turma de Debinha pintar todos, pintou cem por cento, o painel inteiro.\n\n[engaging, energetic, conversational voice] Agora a turma pintou só a metade. São cinquenta quadradinhos de cem: cinquenta por cento. Então cinquenta por cento é a mesma coisa que metade! Isso, Zappy: são dois jeitos de dizer a mesma parte.\n\n[curious] E se a turma dividir o painel em quatro partes iguais e pintar uma? São vinte e cinco quadradinhos: vinte e cinco por cento. Quantas partes dessas formam o painel inteiro? Mostre nos dedos. Quatro! Quatro partes de vinte e cinco por cento dão cem por cento.",
+      "screenDirection": "No \"Nas vitrines e no jornal aparece muito este sinal\", uma vitrine e um jornal passam atrás de Helena, e o sinal de por cento fica grande no meio. No \"dois círculos pequenos e um risquinho no meio\", o sinal se desenha: um círculo, o risco e o outro círculo. No \"de cada cem\", pátio da escola: Debinha e a turma, figurantes, diante de um painel de dez fileiras com dez quadradinhos. No \"pintou cem por cento, o painel inteiro\", as dez fileiras se enchem de cor e 100% aparece embaixo. No \"Agora a turma pintou só a metade\", o painel recomeça em branco e cinco fileiras se enchem; 50% aparece embaixo. No \"Então cinquenta por cento é a mesma coisa que metade!\", o Zappy pousa no alto do painel, sem cobrir os quadradinhos, e fala. No \"são dois jeitos de dizer a mesma parte\", a palavra metade e o número 50% lado a lado, embaixo da parte pintada. No \"dividir o painel em quatro partes iguais e pintar uma\", duas linhas dividem o painel em quatro partes iguais de cinco por cinco quadradinhos; uma se enche de cor e 25% aparece embaixo. No \"Mostre nos dedos.\", o painel dividido em quatro, com uma parte pintada. Pausa de 4 s. No \"Quatro! Quatro partes\", as quatro partes se pintam uma por vez e 100% aparece embaixo.",
+      "optionalActivity": null,
+      "source": "S13 p.31 a 32; BNCC EF02MA08 e EF03MA09; guia Construtor/Inventor Matemática",
+      "presentationPlan": {
+        "learnerIndependentReadingRequired": false,
+        "teacherGuidanceInAudio": false,
+        "visualBeats": [
+          "Nas vitrines e no jornal aparece muito este sinal: dois círculos pequenos e um risquinho no meio",
+          "Agora a turma pintou só a metade",
+          "E se a turma dividir o painel em quatro partes iguais e pintar uma? São vinte e cinco quadradinhos: vinte e cinco por cento"
+        ],
+        "primaryRepresentation": "imagem, sequência curta e leitura de apoio",
+        "writtenAnswerRequired": false
+      }
+    },
+    "lesson": 6,
+    "position": 1,
+    "summary": "Nas vitrines e no jornal aparece muito este sinal: dois círculos pequenos e um risquinho no meio.",
+    "example": "E se a turma dividir o painel em quatro partes iguais e pintar uma?",
+    "takeaway": "Mostre o que mudou. Depois, explique sua escolha.",
+    "presentation": "imagem-conduz-a-compreensao",
+    "independentReadingRequired": false,
+    "wordBudget": 85
+  },
+  {
+    "part": {
+      "key": "olitef-explorador-fundamentos-a06-p02",
+      "topic": "dez-por-cento",
+      "title": "Dez por cento de desconto",
+      "objective": "Achar 10% dividindo o todo em dez partes iguais e usar essa parte num desconto.",
+      "macro": "MA01/MT02",
+      "voiceTags": [
+        "[curious]",
+        "[engaging, energetic, conversational voice]",
+        "[upbeat, encouraging voice]"
+      ],
+      "script": "Cem por cento é o inteiro, e cinquenta por cento é a metade. Agora vem uma parte menor. Dedé quer um jogo que custa dez reais, e o cartaz da loja diz: dez por cento de desconto. Vou ganhar dez reais de desconto! Se fosse assim, o jogo sairia de graça.\n\nVolte ao painel dos cem quadradinhos. Dez por cento são dez de cada cem: uma fileira, de dez fileiras iguais. Com o preço a gente faz igual. Os dez reais viram dez partes iguais, e dez por cento é uma dessas partes. De quantos reais é o desconto? De um real! Dedé paga nove.\n\nEntão o número com o sinal de por cento não é dinheiro. Ele diz o tamanho da parte, e a parte depende do preço. Agora é a sua vez! Descubra quanto vale cada parte do painel e depois separe o desconto do jogo.",
+      "audioScript": "[curious] Cem por cento é o inteiro, e cinquenta por cento é a metade. Agora vem uma parte menor. Dedé quer um jogo que custa dez reais, e o cartaz da loja diz: dez por cento de desconto. Vou ganhar dez reais de desconto! Se fosse assim, o jogo sairia de graça.\n\n[engaging, energetic, conversational voice] Volte ao painel dos cem quadradinhos. Dez por cento são dez de cada cem: uma fileira, de dez fileiras iguais. Com o preço a gente faz igual. Os dez reais viram dez partes iguais, e dez por cento é uma dessas partes. De quantos reais é o desconto? De um real! Dedé paga nove.\n\n[upbeat, encouraging voice] Então o número com o sinal de por cento não é dinheiro. Ele diz o tamanho da parte, e a parte depende do preço. Agora é a sua vez! Descubra quanto vale cada parte do painel e depois separe o desconto do jogo.",
+      "screenDirection": "No \"Cem por cento é o inteiro\", dois painéis pequenos ao lado de Helena: um todo pintado, com 100%, e outro pintado até a metade, com 50%. No \"Dedé quer um jogo que custa dez reais\", loja de jogos: Dedé diante da caixa do jogo, com a etiqueta 10 reais e um cartaz com 10%. No \"Vou ganhar dez reais de desconto!\", Dedé fala, apontando o cartaz. No \"o jogo sairia de graça\", a etiqueta vira zero por um instante, treme e volta para 10 reais. No \"uma fileira, de dez fileiras iguais\", o painel de cem quadradinhos volta, e só a primeira fileira se pinta; 10% aparece embaixo. No \"Os dez reais viram dez partes iguais\", dez moedas de 1 real em fila, cada uma embaixo de uma fileira do painel. No \"De quantos reais é o desconto?\", as dez moedas em fila e um espaço vazio com a palavra desconto. Pausa de 3 s. No \"De um real!\", uma moeda vai para o espaço do desconto; as nove que ficam acendem uma vez. No \"Ele diz o tamanho da parte\", o sinal de por cento ao lado de duas fileiras pintadas de tamanhos diferentes: um preço pequeno e um preço grande. No \"Agora é a sua vez!\", o painel em branco e as dez moedas de volta em fila, com o espaço do desconto vazio.",
+      "optionalActivity": null,
+      "source": "S13 p.32; prova2025 N2 Q06; BNCC EF03MA09",
+      "presentationPlan": {
+        "learnerIndependentReadingRequired": false,
+        "teacherGuidanceInAudio": false,
+        "visualBeats": [
+          "Cem por cento é o inteiro, e cinquenta por cento é a metade",
+          "Volte ao painel dos cem quadradinhos",
+          "Então o número com o sinal de por cento não é dinheiro"
+        ],
+        "primaryRepresentation": "imagem, sequência curta e leitura de apoio",
+        "writtenAnswerRequired": false
+      }
+    },
+    "lesson": 6,
+    "position": 2,
+    "summary": "Cem por cento é o inteiro, e cinquenta por cento é a metade.",
+    "example": "Então o número com o sinal de por cento não é dinheiro.",
+    "takeaway": "Mostre o que mudou. Depois, explique sua escolha.",
+    "presentation": "imagem-conduz-a-compreensao",
+    "independentReadingRequired": false,
+    "wordBudget": 85
+  },
+  {
+    "part": {
+      "key": "olitef-explorador-fundamentos-a07-p01",
       "topic": "juros-simples",
-      "title": "O juro de cada rodada",
-      "objective": "Acompanhar um empréstimo com uma ficha de juro por rodada e separar o que foi emprestado do que foi acrescentado.",
+      "title": "O juro e a taxa",
+      "objective": "Acompanhar um empréstimo com uma ficha de juro por rodada, separar o emprestado do acrescentado e conhecer a taxa como a regra do juro.",
       "macro": "MA01/MT02",
       "voiceTags": ["[upbeat, welcoming voice]", "[interested, animated voice]", "[curious]"],
-      "script": "Às vezes, quem empresta uma coisa pede um pouquinho a mais na volta. Na brincadeira da Vila, Dedé pegou dez fichas emprestadas do banco de brincadeira da praça. O combinado é devolver as dez e mais uma ficha a cada rodada que passar. Ué, por que devolver mais do que pegou? Boa pergunta, Zappy! Quem empresta fica um tempo sem as fichas e cobra por isso. Essa ficha a mais se chama juro.\n\nOlha só: depois da primeira rodada, Dedé devolve dez e mais uma, onze. Depois da segunda rodada, chega mais uma ficha de juro: doze. As dez do começo ficam paradas, e só as fichas novas vão chegando ao lado.\n\nEntão, das doze, quantas são de juro? Mostre nos dedos. São duas, uma de cada rodada. Quanto mais tempo passa, mais fichas de juro Dedé tem para pagar.",
-      "audioScript": "[upbeat, welcoming voice] Às vezes, quem empresta uma coisa pede um pouquinho a mais na volta. Na brincadeira da Vila, Dedé pegou dez fichas emprestadas do banco de brincadeira da praça. O combinado é devolver as dez e mais uma ficha a cada rodada que passar. Ué, por que devolver mais do que pegou? Boa pergunta, Zappy! Quem empresta fica um tempo sem as fichas e cobra por isso. Essa ficha a mais se chama juro.\n\n[interested, animated voice] Olha só: depois da primeira rodada, Dedé devolve dez e mais uma, onze. Depois da segunda rodada, chega mais uma ficha de juro: doze. As dez do começo ficam paradas, e só as fichas novas vão chegando ao lado.\n\n[curious] Então, das doze, quantas são de juro? Mostre nos dedos. São duas, uma de cada rodada. Quanto mais tempo passa, mais fichas de juro Dedé tem para pagar.",
-      "screenDirection": "No \"Às vezes, quem empresta uma coisa\", Helena em plano médio; ao fundo, a praça. No \"Dedé pegou dez fichas emprestadas\", balcão do banco de brincadeira: dez fichas azuis em duas fileiras passam para a mão de Dedé; a atendente, figurante, sorri atrás do balcão. No \"Ué, por que devolver mais do que pegou?\", o Zappy pousa no balcão, longe das fichas, e fala; as dez fichas azuis continuam na mão de Dedé. No \"Essa ficha a mais se chama juro\", uma ficha dourada aparece ao lado das dez, com contorno. No \"depois da primeira rodada\", quadro com as colunas início, primeira e segunda rodada; na primeira, as dez azuis e uma dourada. No \"Depois da segunda rodada\", entra mais uma dourada; as dez azuis não se movem. No \"Mostre nos dedos.\", as doze fichas à vista, as douradas sem contorno. Pausa de 4 s. No \"São duas, uma de cada rodada\", as duas douradas acendem, uma por vez. No \"Quanto mais tempo passa\", a faixa de rodadas continua para a direita, com setas de tempo, sem novas fichas.",
+      "script": "Às vezes, quem empresta uma coisa pede um pouquinho a mais na volta. Na brincadeira da Vila, Dedé pegou dez fichas emprestadas do banco de brincadeira da praça. O combinado é devolver as dez e mais uma ficha a cada rodada que passar. Ué, por que devolver mais do que pegou? Boa pergunta, Zappy! Quem empresta fica um tempo sem as fichas e cobra por isso. Essa ficha a mais se chama juro.\n\nOlha só: depois da primeira rodada, Dedé devolve dez e mais uma, onze. Depois da segunda rodada, chega mais uma ficha de juro: doze. As dez do começo ficam paradas, e só as fichas novas vão chegando ao lado.\n\nEntão, das doze, quantas são de juro? Mostre nos dedos. São duas, uma de cada rodada. A regra que diz quanto entra de juro se chama taxa. Aqui a taxa é de dez por cento por rodada: uma ficha a mais para as dez que ele pegou.",
+      "audioScript": "[upbeat, welcoming voice] Às vezes, quem empresta uma coisa pede um pouquinho a mais na volta. Na brincadeira da Vila, Dedé pegou dez fichas emprestadas do banco de brincadeira da praça. O combinado é devolver as dez e mais uma ficha a cada rodada que passar. Ué, por que devolver mais do que pegou? Boa pergunta, Zappy! Quem empresta fica um tempo sem as fichas e cobra por isso. Essa ficha a mais se chama juro.\n\n[interested, animated voice] Olha só: depois da primeira rodada, Dedé devolve dez e mais uma, onze. Depois da segunda rodada, chega mais uma ficha de juro: doze. As dez do começo ficam paradas, e só as fichas novas vão chegando ao lado.\n\n[curious] Então, das doze, quantas são de juro? Mostre nos dedos. São duas, uma de cada rodada. A regra que diz quanto entra de juro se chama taxa. Aqui a taxa é de dez por cento por rodada: uma ficha a mais para as dez que ele pegou.",
+      "screenDirection": "No \"Às vezes, quem empresta uma coisa\", Helena em plano médio; ao fundo, a praça. No \"Dedé pegou dez fichas emprestadas\", balcão do banco de brincadeira: dez fichas azuis em duas fileiras passam para a mão de Dedé; a atendente, figurante, sorri atrás do balcão. No \"Ué, por que devolver mais do que pegou?\", o Zappy pousa no balcão, longe das fichas, e fala; as dez fichas azuis continuam na mão de Dedé. No \"Essa ficha a mais se chama juro\", uma ficha dourada aparece ao lado das dez, com contorno. No \"depois da primeira rodada\", quadro com as colunas início, primeira e segunda rodada; na primeira, as dez azuis e uma dourada. No \"Depois da segunda rodada\", entra mais uma dourada; as dez azuis não se movem. No \"Mostre nos dedos.\", as doze fichas à vista, as douradas sem contorno. Pausa de 4 s. No \"São duas, uma de cada rodada\", as duas douradas acendem, uma por vez. No \"A regra que diz quanto entra de juro se chama taxa\", a palavra taxa aparece em cima da seta que leva a ficha dourada de uma rodada para a outra. No \"uma ficha a mais para as dez que ele pegou\", as dez fichas azuis em fila e uma dourada ao lado, com 10% embaixo, como a fileira do painel de cem quadradinhos.",
       "optionalActivity": null,
       "source": "S13 p.33 a 35; S14 p.30 a 32; S15 p.38 a 40",
       "presentationPlan": {
@@ -340,7 +492,7 @@
         "writtenAnswerRequired": false
       }
     },
-    "lesson": 5,
+    "lesson": 7,
     "position": 1,
     "summary": "Às vezes, quem empresta uma coisa pede um pouquinho a mais na volta.",
     "example": "Então, das doze, quantas são de juro?",
@@ -351,19 +503,19 @@
   },
   {
     "part": {
-      "key": "olitef-explorador-fundamentos-a05-p02",
+      "key": "olitef-explorador-fundamentos-a07-p02",
       "topic": "juros-compostos",
-      "title": "A bola de neve",
-      "objective": "Comparar uma regra que soma sempre o mesmo com outra em que o que entra depende do que já se juntou.",
+      "title": "Juros simples e juros compostos",
+      "objective": "Comparar o juro simples, que soma sempre o mesmo, com o juro composto, que conta também o que já entrou.",
       "macro": "MA01/MT02",
       "voiceTags": [
         "[curious]",
         "[engaging, energetic, conversational voice]",
         "[upbeat, encouraging voice]"
       ],
-      "script": "No empréstimo de Dedé, entrava sempre uma ficha por rodada. Mas nem tudo cresce assim. A bola de neve que desce o morro fica maior, e quanto maior ela fica, mais neve gruda nela. Agora imagine duas trilhas de fichas, as duas começando com duas.\n\nNa trilha de cima, entram sempre mais duas por rodada. Na trilha de baixo, entra um grupo igual ao que já está lá, ou seja, o grupo dobra. Na primeira rodada, quantas fichas entram embaixo? Duas, porque havia duas. Deu empate: as duas trilhas ficaram com quatro.\n\nNa próxima rodada, a de cima soma de novo, e a de baixo dobra tudo o que já juntou. Uma dívida deixada para depois também pode crescer assim, como bola de neve. Agora é a sua vez! Avance as rodadas e descubra quando as trilhas deixam de empatar.",
-      "audioScript": "[curious] No empréstimo de Dedé, entrava sempre uma ficha por rodada. Mas nem tudo cresce assim. A bola de neve que desce o morro fica maior, e quanto maior ela fica, mais neve gruda nela. Agora imagine duas trilhas de fichas, as duas começando com duas.\n\n[engaging, energetic, conversational voice] Na trilha de cima, entram sempre mais duas por rodada. Na trilha de baixo, entra um grupo igual ao que já está lá, ou seja, o grupo dobra. Na primeira rodada, quantas fichas entram embaixo? Duas, porque havia duas. Deu empate: as duas trilhas ficaram com quatro.\n\n[upbeat, encouraging voice] Na próxima rodada, a de cima soma de novo, e a de baixo dobra tudo o que já juntou. Uma dívida deixada para depois também pode crescer assim, como bola de neve. Agora é a sua vez! Avance as rodadas e descubra quando as trilhas deixam de empatar.",
-      "screenDirection": "No \"No empréstimo de Dedé, entrava sempre uma ficha\", o quadro das rodadas aparece pequeno, com as duas fichas douradas. No \"A bola de neve que desce o morro\", meme vetorial de 2 a 3 s: uma bola de neve rolando morro abaixo e crescendo. No \"imagine duas trilhas de fichas\", duas trilhas horizontais, a de cima marcada com um quadrado e a de baixo com uma estrela, cada uma com duas fichas no início. No \"entram sempre mais duas por rodada\", duas fichas entram na trilha de cima. No \"entra um grupo igual ao que já está lá\", um contorno pontilhado do mesmo tamanho aparece ao lado do grupo de baixo, ainda vazio. No \"Na primeira rodada, quantas fichas entram embaixo?\", as duas fichas da trilha da estrela, e um espaço vazio ao lado. Pausa de 3 s. No \"Duas, porque havia duas\", o grupo é copiado por um contorno pontilhado, e o contorno vira ficha; as duas trilhas ficam com quatro, alinhadas por pares. No \"Uma dívida deixada para depois também pode crescer assim\", a bola de neve volta pequena no canto por um instante. No \"Agora é a sua vez!\", as duas trilhas voltam ao começo, com duas fichas cada uma e a seta de avançar.",
+      "script": "No empréstimo de Dedé, entrava sempre uma ficha por rodada, porque a taxa olhava só para as dez do começo. Esse é o juro simples. Mas nem tudo cresce assim. A bola de neve que desce o morro fica maior, e quanto maior ela fica, mais neve gruda nela. Agora imagine duas trilhas de fichas, as duas começando com duas.\n\nNa trilha de cima, entram sempre mais duas por rodada. Na trilha de baixo, entra um grupo igual ao que já está lá, ou seja, o grupo dobra. Na primeira rodada, quantas fichas entram embaixo? Duas, porque havia duas. Deu empate: as duas trilhas ficaram com quatro.\n\nNa próxima rodada, a de cima soma de novo, e a de baixo dobra tudo o que já juntou. Quando o juro novo conta também o juro que já entrou, o nome é juros compostos. Uma dívida deixada para depois pode crescer assim, como bola de neve. Agora é a sua vez! Avance as rodadas e descubra quando as trilhas deixam de empatar.",
+      "audioScript": "[curious] No empréstimo de Dedé, entrava sempre uma ficha por rodada, porque a taxa olhava só para as dez do começo. Esse é o juro simples. Mas nem tudo cresce assim. A bola de neve que desce o morro fica maior, e quanto maior ela fica, mais neve gruda nela. Agora imagine duas trilhas de fichas, as duas começando com duas.\n\n[engaging, energetic, conversational voice] Na trilha de cima, entram sempre mais duas por rodada. Na trilha de baixo, entra um grupo igual ao que já está lá, ou seja, o grupo dobra. Na primeira rodada, quantas fichas entram embaixo? Duas, porque havia duas. Deu empate: as duas trilhas ficaram com quatro.\n\n[upbeat, encouraging voice] Na próxima rodada, a de cima soma de novo, e a de baixo dobra tudo o que já juntou. Quando o juro novo conta também o juro que já entrou, o nome é juros compostos. Uma dívida deixada para depois pode crescer assim, como bola de neve. Agora é a sua vez! Avance as rodadas e descubra quando as trilhas deixam de empatar.",
+      "screenDirection": "No \"No empréstimo de Dedé, entrava sempre uma ficha\", o quadro das rodadas aparece pequeno, com as duas fichas douradas. No \"Esse é o juro simples\", as palavras juro simples aparecem embaixo do quadro das rodadas. No \"A bola de neve que desce o morro\", meme vetorial de 2 a 3 s: uma bola de neve rolando morro abaixo e crescendo. No \"imagine duas trilhas de fichas\", duas trilhas horizontais, a de cima marcada com um quadrado e a de baixo com uma estrela, cada uma com duas fichas no início. No \"entram sempre mais duas por rodada\", duas fichas entram na trilha de cima. No \"entra um grupo igual ao que já está lá\", um contorno pontilhado do mesmo tamanho aparece ao lado do grupo de baixo, ainda vazio. No \"Na primeira rodada, quantas fichas entram embaixo?\", as duas fichas da trilha da estrela, e um espaço vazio ao lado. Pausa de 3 s. No \"Duas, porque havia duas\", o grupo é copiado por um contorno pontilhado, e o contorno vira ficha; as duas trilhas ficam com quatro, alinhadas por pares. No \"o nome é juros compostos\", as palavras juros compostos aparecem ao lado da trilha da estrela, e juro simples, ao lado da trilha do quadrado. No \"Uma dívida deixada para depois pode crescer assim\", a bola de neve volta pequena no canto por um instante. No \"Agora é a sua vez!\", as duas trilhas voltam ao começo, com duas fichas cada uma e a seta de avançar.",
       "optionalActivity": {
         "title": "Qual grupo serviu de base?",
         "format": "peças contáveis em duas faixas; um movimento por vez",
@@ -377,7 +529,7 @@
         "learnerIndependentReadingRequired": false,
         "teacherGuidanceInAudio": false,
         "visualBeats": [
-          "No empréstimo de Dedé, entrava sempre uma ficha por rodada",
+          "No empréstimo de Dedé, entrava sempre uma ficha por rodada, porque a taxa olhava só para as dez do começo",
           "Na trilha de cima, entram sempre mais duas por rodada",
           "Na próxima rodada, a de cima soma de novo, e a de baixo dobra tudo o que já juntou"
         ],
@@ -385,7 +537,7 @@
         "writtenAnswerRequired": false
       }
     },
-    "lesson": 5,
+    "lesson": 7,
     "position": 2,
     "summary": "Duas trilhas começam com 2 fichas cada uma.",
     "example": "Em cima, entram sempre 2: 2, 4, 6. Embaixo, o grupo dobra, como uma bola de neve: 2, 4, 8. As regras servem para comparar o que entra.",
@@ -396,7 +548,7 @@
   },
   {
     "part": {
-      "key": "olitef-explorador-fundamentos-a06-p01",
+      "key": "olitef-explorador-fundamentos-a08-p01",
       "topic": "credito",
       "title": "Parcelas são um compromisso",
       "objective": "Juntar as parcelas, comparar o total com o preço para pagar hoje e reconhecer que parcelar é um compromisso com datas.",
@@ -423,7 +575,7 @@
         "writtenAnswerRequired": false
       }
     },
-    "lesson": 6,
+    "lesson": 8,
     "position": 1,
     "summary": "Debinha quer uma bicicleta de brinquedo.",
     "example": "E tem mais uma coisa: Debinha leva a bicicleta hoje, mas as próximas semanas já têm fichas combinadas para a loja.",
@@ -434,15 +586,15 @@
   },
   {
     "part": {
-      "key": "olitef-explorador-fundamentos-a06-p02",
+      "key": "olitef-explorador-fundamentos-a08-p02",
       "topic": "inflacao",
       "title": "O mesmo dinheiro compra a mesma coisa?",
-      "objective": "Ver que, quando o preço sobe, o mesmo dinheiro compra menos e conhecer a palavra inflação.",
+      "objective": "Ver que, quando o preço sobe, o mesmo dinheiro perde poder de compra e conhecer a palavra inflação.",
       "macro": "MA01/MT03",
       "voiceTags": ["[upbeat, welcoming voice]", "[curious]", "[upbeat, encouraging voice]"],
-      "script": "Parcelas pequenas também somam. E o preço das coisas pode mudar com o tempo. Dedé foi à feira com dez fichas para comprar maçãs. Cada maçã custava duas fichas. Então, para cada maçã, ele separa um par de fichas: um par, dois, três, quatro, cinco pares. Couberam cinco maçãs na sacola.\n\nMeses depois, Dedé voltou com as mesmas dez fichas. Mesmas dez fichas, mesmas cinco maçãs! Olha a etiqueta, Zappy: agora cada maçã custa cinco. Com dez fichas, quantas maçãs ele leva? Só duas! O dinheiro é o mesmo, mas comprou menos.\n\nQuando muitos preços sobem ao mesmo tempo, isso tem um nome: inflação. Agora é a sua vez! Compare a feira de antes com a de hoje e veja quando as dez fichas compravam mais.",
-      "audioScript": "[upbeat, welcoming voice] Parcelas pequenas também somam. E o preço das coisas pode mudar com o tempo. Dedé foi à feira com dez fichas para comprar maçãs. Cada maçã custava duas fichas. Então, para cada maçã, ele separa um par de fichas: um par, dois, três, quatro, cinco pares. Couberam cinco maçãs na sacola.\n\n[curious] Meses depois, Dedé voltou com as mesmas dez fichas. Mesmas dez fichas, mesmas cinco maçãs! Olha a etiqueta, Zappy: agora cada maçã custa cinco. Com dez fichas, quantas maçãs ele leva? Só duas! O dinheiro é o mesmo, mas comprou menos.\n\n[upbeat, encouraging voice] Quando muitos preços sobem ao mesmo tempo, isso tem um nome: inflação. Agora é a sua vez! Compare a feira de antes com a de hoje e veja quando as dez fichas compravam mais.",
-      "screenDirection": "No \"Parcelas pequenas também somam\", o calendário das três parcelas aparece pequeno ao lado de Helena. No \"Dedé foi à feira com dez fichas\", feira de rua: Dedé na barraca de frutas com dez fichas na mão; as maçãs com a etiqueta 2; a feirante, figurante, atrás da barraca. Helena entra pela esquerda. No \"ele separa um par de fichas\", as fichas se juntam em pares e cada par puxa uma maçã para a sacola, um par por número falado. No \"Couberam cinco maçãs na sacola\", a sacola com cinco maçãs vai para o canto esquerdo, numa moldura de foto. No \"Meses depois\", as folhas do calendário viram; a mesma barraca, agora com a etiqueta 5. No \"Mesmas dez fichas, mesmas cinco maçãs!\", o Zappy pousa no toldo da barraca, longe da etiqueta, e fala; a etiqueta 5 continua à vista. No \"Com dez fichas, quantas maçãs ele leva?\", as dez fichas em fila e a etiqueta 5; a foto da sacola de antes no canto. Pausa de 4 s. No \"Só duas!\", as dez fichas formam dois grupos de cinco e cada grupo puxa uma maçã; a sacola de hoje fica ao lado da foto. No \"O dinheiro é o mesmo, mas comprou menos\", as duas sacolas lado a lado, na mesma escala. No \"isso tem um nome: inflação\", o quadro abre para a feira inteira, com várias barracas e etiquetas sem destaque. No \"Agora é a sua vez!\", a barraca volta ao começo, com a etiqueta 2 e a seta de avançar para hoje.",
+      "script": "Parcelas pequenas também somam. E o preço das coisas pode mudar com o tempo. Dedé foi à feira com dez fichas para comprar maçãs. Cada maçã custava duas fichas. Então, para cada maçã, ele separa um par de fichas: um par, dois, três, quatro, cinco pares. Couberam cinco maçãs na sacola.\n\nMeses depois, Dedé voltou com as mesmas dez fichas. Mesmas dez fichas, mesmas cinco maçãs! Olha a etiqueta, Zappy: agora cada maçã custa cinco. Com dez fichas, quantas maçãs ele leva? Só duas! O dinheiro é o mesmo, mas comprou menos: ele perdeu poder de compra.\n\nQuando muitos preços sobem ao mesmo tempo, isso tem um nome: inflação. Agora é a sua vez! Compare a feira de antes com a de hoje e veja quando as dez fichas compravam mais.",
+      "audioScript": "[upbeat, welcoming voice] Parcelas pequenas também somam. E o preço das coisas pode mudar com o tempo. Dedé foi à feira com dez fichas para comprar maçãs. Cada maçã custava duas fichas. Então, para cada maçã, ele separa um par de fichas: um par, dois, três, quatro, cinco pares. Couberam cinco maçãs na sacola.\n\n[curious] Meses depois, Dedé voltou com as mesmas dez fichas. Mesmas dez fichas, mesmas cinco maçãs! Olha a etiqueta, Zappy: agora cada maçã custa cinco. Com dez fichas, quantas maçãs ele leva? Só duas! O dinheiro é o mesmo, mas comprou menos: ele perdeu poder de compra.\n\n[upbeat, encouraging voice] Quando muitos preços sobem ao mesmo tempo, isso tem um nome: inflação. Agora é a sua vez! Compare a feira de antes com a de hoje e veja quando as dez fichas compravam mais.",
+      "screenDirection": "No \"Parcelas pequenas também somam\", o calendário das três parcelas aparece pequeno ao lado de Helena. No \"Dedé foi à feira com dez fichas\", feira de rua: Dedé na barraca de frutas com dez fichas na mão; as maçãs com a etiqueta 2; a feirante, figurante, atrás da barraca. Helena entra pela esquerda. No \"ele separa um par de fichas\", as fichas se juntam em pares e cada par puxa uma maçã para a sacola, um par por número falado. No \"Couberam cinco maçãs na sacola\", a sacola com cinco maçãs vai para o canto esquerdo, numa moldura de foto. No \"Meses depois\", as folhas do calendário viram; a mesma barraca, agora com a etiqueta 5. No \"Mesmas dez fichas, mesmas cinco maçãs!\", o Zappy pousa no toldo da barraca, longe da etiqueta, e fala; a etiqueta 5 continua à vista. No \"Com dez fichas, quantas maçãs ele leva?\", as dez fichas em fila e a etiqueta 5; a foto da sacola de antes no canto. Pausa de 4 s. No \"Só duas!\", as dez fichas formam dois grupos de cinco e cada grupo puxa uma maçã; a sacola de hoje fica ao lado da foto. No \"O dinheiro é o mesmo, mas comprou menos\", as duas sacolas lado a lado, na mesma escala. No \"ele perdeu poder de compra\", as palavras poder de compra ficam entre as duas sacolas, com uma seta da sacola cheia para a menor. No \"isso tem um nome: inflação\", o quadro abre para a feira inteira, com várias barracas e etiquetas sem destaque. No \"Agora é a sua vez!\", a barraca volta ao começo, com a etiqueta 2 e a seta de avançar para hoje.",
       "optionalActivity": null,
       "source": "S13 p.36; S14 p.33; S15 p.41; provas2025 N1 Q17 e N2 Q08",
       "presentationPlan": {
@@ -457,7 +609,7 @@
         "writtenAnswerRequired": false
       }
     },
-    "lesson": 6,
+    "lesson": 8,
     "position": 2,
     "summary": "Parcelas pequenas também somam.",
     "example": "Quando muitos preços sobem ao mesmo tempo, isso tem um nome: inflação.",
@@ -468,37 +620,75 @@
   },
   {
     "part": {
-      "key": "olitef-explorador-fundamentos-a07-p01",
-      "topic": "selic",
-      "title": "O que a notícia conta?",
-      "objective": "Achar numa notícia o que mudou e o que ficou igual e perceber que cada loja decide o preço do que vende.",
+      "key": "olitef-explorador-fundamentos-a09-p01",
+      "topic": "ipca",
+      "title": "A cesta do IPCA",
+      "objective": "Perceber que um preço sozinho não mostra a inflação e reconhecer o IPCA como o número que acompanha muitos preços.",
       "macro": "MA01/MT03",
       "voiceTags": [
         "[upbeat, welcoming voice]",
         "[engaging, energetic, conversational voice]",
         "[thoughtful]"
       ],
-      "script": "Chegou o jornal da Vila, com uma notícia: o sorvete ficou mais caro. Então tudo ficou mais caro? Calma, Zappy! Uma notícia conta uma coisa de cada vez. Vamos procurar no desenho o que mudou e o que ficou igual.\n\nOntem o sorvete custava dois reais, e hoje custa três. Agora olhe a padaria, no mesmo dia: o pão custava dois reais ontem e continua custando dois reais hoje. O que subiu: o pão, o sorvete ou os dois? Só o sorvete! O pão ficou igualzinho.\n\nÉ que cada loja escolhe o preço do que ela vende. A fruta do sorvete ficou mais cara, e a etiqueta mudou. O pão não leva fruta, e a padaria deixou tudo como estava. Quando ouvir uma notícia, procure o que mudou e quem decidiu.",
-      "audioScript": "[upbeat, welcoming voice] Chegou o jornal da Vila, com uma notícia: o sorvete ficou mais caro. Então tudo ficou mais caro? Calma, Zappy! Uma notícia conta uma coisa de cada vez. Vamos procurar no desenho o que mudou e o que ficou igual.\n\n[engaging, energetic, conversational voice] Ontem o sorvete custava dois reais, e hoje custa três. Agora olhe a padaria, no mesmo dia: o pão custava dois reais ontem e continua custando dois reais hoje. O que subiu: o pão, o sorvete ou os dois? Só o sorvete! O pão ficou igualzinho.\n\n[thoughtful] É que cada loja escolhe o preço do que ela vende. A fruta do sorvete ficou mais cara, e a etiqueta mudou. O pão não leva fruta, e a padaria deixou tudo como estava. Quando ouvir uma notícia, procure o que mudou e quem decidiu.",
-      "screenDirection": "No \"Chegou o jornal da Vila, com uma notícia\", Debinha abre o jornal da Vila no banco da praça; na página, só o desenho de um sorvete com uma seta para cima. Helena entra pela esquerda. No \"Então tudo ficou mais caro?\", o Zappy pousa no canto do jornal, longe do desenho, e fala. No \"Vamos procurar no desenho\", uma lupa passa pelo jornal e para sobre o sorvete. No \"Ontem o sorvete custava dois reais\", a etiqueta do sorvete, ontem com 2 e hoje com 3, lado a lado. No \"Agora olhe a padaria, no mesmo dia\", embaixo, a etiqueta do pão, 2 ontem e 2 hoje, na mesma posição. No \"O que subiu: o pão, o sorvete ou os dois?\", as quatro etiquetas paradas, sem destaque. Pausa de 3 s. No \"Só o sorvete!\", contorno na etiqueta 3 do sorvete. No \"cada loja escolhe o preço do que ela vende\", a sorveteria e a padaria lado a lado, cada dono, figurante, com a sua etiqueta na mão. No \"A fruta do sorvete ficou mais cara\", uma caixa de fruta com a seta para cima entra na sorveteria; a padaria não muda. No \"procure o que mudou e quem decidiu\", o jornal aberto e as duas lojas ao fundo.",
+      "script": "Chegou o jornal da Vila, com uma notícia: o sorvete ficou mais caro. Então isso já é inflação? Calma, Zappy! O sorvete custava dois reais e agora custa três. Mas olhe a padaria: o pão custava dois reais e continua custando dois. Um preço sozinho não conta como estão os outros.\n\nPara saber da inflação, é preciso olhar muitos preços juntos. É como encher uma cesta bem grande com o que as famílias usam: comida, roupa, ônibus, remédio. Depois, a gente anota quanto custa a cesta inteira. No mês passado, a cesta da brincadeira custava cem reais. Neste mês, custa cento e cinco. Ela subiu, desceu ou ficou igual? Subiu!\n\nNo Brasil, tem um número que acompanha uma cesta assim, em várias cidades, todo mês. Ele se chama IPCA. Quando o jornal diz que o IPCA subiu, ele não está falando do sorvete nem do pão: está falando da cesta inteira.",
+      "audioScript": "[upbeat, welcoming voice] Chegou o jornal da Vila, com uma notícia: o sorvete ficou mais caro. Então isso já é inflação? Calma, Zappy! O sorvete custava dois reais e agora custa três. Mas olhe a padaria: o pão custava dois reais e continua custando dois. Um preço sozinho não conta como estão os outros.\n\n[engaging, energetic, conversational voice] Para saber da inflação, é preciso olhar muitos preços juntos. É como encher uma cesta bem grande com o que as famílias usam: comida, roupa, ônibus, remédio. Depois, a gente anota quanto custa a cesta inteira. No mês passado, a cesta da brincadeira custava cem reais. Neste mês, custa cento e cinco. Ela subiu, desceu ou ficou igual? Subiu!\n\n[thoughtful] No Brasil, tem um número que acompanha uma cesta assim, em várias cidades, todo mês. Ele se chama IPCA. Quando o jornal diz que o IPCA subiu, ele não está falando do sorvete nem do pão: está falando da cesta inteira.",
+      "screenDirection": "No \"Chegou o jornal da Vila, com uma notícia\", Debinha abre o jornal da Vila no banco da praça; na página, só o desenho de um sorvete com uma seta para cima. Helena entra pela esquerda. No \"Então isso já é inflação?\", o Zappy pousa no canto do jornal, longe do desenho, e fala. No \"O sorvete custava dois reais\", a etiqueta do sorvete, antes com 2 e agora com 3, lado a lado. No \"Mas olhe a padaria\", embaixo, a etiqueta do pão, 2 antes e 2 agora, na mesma posição. No \"É como encher uma cesta bem grande\", uma cesta grande recebe comida, uma camiseta, um ônibus pequeno e uma caixa de remédio, um por palavra falada. No \"a cesta da brincadeira custava cem reais\", a mesma cesta duas vezes, com as mesmas coisas: mês passado com 100 e este mês com 105. No \"Ela subiu, desceu ou ficou igual?\", as duas cestas paradas, sem destaque. Pausa de 3 s. No \"Subiu!\", o número 105 ganha contorno e uma seta para cima. No \"Ele se chama IPCA\", a cesta aparece sobre um mapa simples do Brasil com várias cidades marcadas, e a sigla IPCA fica embaixo dela. No \"está falando da cesta inteira\", o sorvete e o pão ficam pequenos ao lado da cesta grande, que pisca uma vez.",
+      "optionalActivity": null,
+      "source": "S13 p.36; S14 p.33; provas2024 N1 Q02 e2025 N2 Q05; provas2025 N1 Q17 e N2 Q08",
+      "presentationPlan": {
+        "learnerIndependentReadingRequired": false,
+        "teacherGuidanceInAudio": false,
+        "visualBeats": [
+          "Chegou o jornal da Vila, com uma notícia: o sorvete ficou mais caro",
+          "Para saber da inflação, é preciso olhar muitos preços juntos",
+          "No Brasil, tem um número que acompanha uma cesta assim, em várias cidades, todo mês"
+        ],
+        "primaryRepresentation": "imagem, sequência curta e leitura de apoio",
+        "writtenAnswerRequired": false
+      }
+    },
+    "lesson": 9,
+    "position": 1,
+    "summary": "Chegou o jornal da Vila, com uma notícia: o sorvete ficou mais caro.",
+    "example": "No Brasil, tem um número que acompanha uma cesta assim, em várias cidades, todo mês.",
+    "takeaway": "Mostre o que mudou. Depois, explique sua escolha.",
+    "presentation": "imagem-conduz-a-compreensao",
+    "independentReadingRequired": false,
+    "wordBudget": 85
+  },
+  {
+    "part": {
+      "key": "olitef-explorador-fundamentos-a09-p02",
+      "topic": "selic",
+      "title": "A Selic e a reunião do Copom",
+      "objective": "Reconhecer a Selic como a taxa que serve de referência para os juros e saber que o Copom, do Banco Central, decide a meta dela.",
+      "macro": "MA01/MT03",
+      "voiceTags": [
+        "[curious]",
+        "[engaging, energetic, conversational voice]",
+        "[upbeat, encouraging voice]"
+      ],
+      "script": "O IPCA conta como andam os preços. Outra notícia do jornal conta como andam os juros, e nela aparece a palavra Selic. Selic é nome de bicho? Bicho não, Zappy! A Selic é uma taxa de juros. Ela é a referência do Brasil, como o maestro que marca o ritmo para a banda seguir.\n\nQuem decide esse ritmo é um grupo do Banco Central, chamado Copom. Ele se reúne de tempos em tempos e resolve se a meta da Selic sobe, desce ou fica igual. Na notícia de brincadeira, ela passou de dez para doze por cento. Quando a Selic sobe, pegar emprestado costuma ficar mais caro. E quando ela desce, costuma ficar mais caro ou mais barato? Mais barato!\n\nO Copom olha a inflação antes de decidir, mas não escolhe o preço do pão. Isso é a padaria que faz. Agora é a sua vez! Leia a notícia da cesta e a notícia da reunião e descubra o que mudou em cada uma.",
+      "audioScript": "[curious] O IPCA conta como andam os preços. Outra notícia do jornal conta como andam os juros, e nela aparece a palavra Selic. Selic é nome de bicho? Bicho não, Zappy! A Selic é uma taxa de juros. Ela é a referência do Brasil, como o maestro que marca o ritmo para a banda seguir.\n\n[engaging, energetic, conversational voice] Quem decide esse ritmo é um grupo do Banco Central, chamado Copom. Ele se reúne de tempos em tempos e resolve se a meta da Selic sobe, desce ou fica igual. Na notícia de brincadeira, ela passou de dez para doze por cento. Quando a Selic sobe, pegar emprestado costuma ficar mais caro. E quando ela desce, costuma ficar mais caro ou mais barato? Mais barato!\n\n[upbeat, encouraging voice] O Copom olha a inflação antes de decidir, mas não escolhe o preço do pão. Isso é a padaria que faz. Agora é a sua vez! Leia a notícia da cesta e a notícia da reunião e descubra o que mudou em cada uma.",
+      "screenDirection": "No \"O IPCA conta como andam os preços\", a cesta com a sigla IPCA, pequena, ao lado de Helena. No \"nela aparece a palavra Selic\", outra página do jornal, com a palavra Selic e uma seta de dinheiro emprestado. No \"Selic é nome de bicho?\", o Zappy pousa ao lado do jornal, sem cobrir a palavra, e fala. No \"como o maestro que marca o ritmo\", meme vetorial de 2 a 3 s: um maestro mexe a batuta e a banda segue no mesmo ritmo. No \"um grupo do Banco Central, chamado Copom\", um prédio desenhado sem marca, com o nome Banco Central; por dentro, um grupo de figurantes em volta de uma mesa, com a palavra Copom. No \"ela passou de dez para doze por cento\", um ponteiro sai de 10% e para em 12%. No \"pegar emprestado costuma ficar mais caro\", ao lado do ponteiro, um empréstimo com uma pilha de juro um pouco maior. No \"costuma ficar mais caro ou mais barato?\", o ponteiro volta para 10% e a pilha de juro fica escondida atrás de uma nuvem. Pausa de 3 s. No \"Mais barato!\", a nuvem sai e a pilha de juro aparece menor. No \"não escolhe o preço do pão\", de um lado, a mesa do Copom com o ponteiro; do outro, o padeiro com a etiqueta do pão. No \"Agora é a sua vez!\", duas notícias em branco: uma com o desenho da cesta e outra com o do ponteiro.",
       "optionalActivity": null,
       "source": "S13 p.36; provas2024 N1 Q02 e2025 N2 Q05",
       "presentationPlan": {
         "learnerIndependentReadingRequired": false,
         "teacherGuidanceInAudio": false,
         "visualBeats": [
-          "Chegou o jornal da Vila, com uma notícia: o sorvete ficou mais caro",
-          "Ontem o sorvete custava dois reais, e hoje custa três",
-          "É que cada loja escolhe o preço do que ela vende"
+          "O IPCA conta como andam os preços",
+          "Quem decide esse ritmo é um grupo do Banco Central, chamado Copom",
+          "O Copom olha a inflação antes de decidir, mas não escolhe o preço do pão"
         ],
         "primaryRepresentation": "imagem, sequência curta e leitura de apoio",
         "writtenAnswerRequired": false
       }
     },
-    "lesson": 7,
-    "position": 1,
-    "summary": "Chegou o jornal da Vila, com uma notícia: o sorvete ficou mais caro.",
-    "example": "É que cada loja escolhe o preço do que ela vende.",
+    "lesson": 9,
+    "position": 2,
+    "summary": "O IPCA conta como andam os preços.",
+    "example": "O Copom olha a inflação antes de decidir, mas não escolhe o preço do pão.",
     "takeaway": "Mostre o que mudou. Depois, explique sua escolha.",
     "presentation": "imagem-conduz-a-compreensao",
     "independentReadingRequired": false,
@@ -506,37 +696,37 @@
   },
   {
     "part": {
-      "key": "olitef-explorador-fundamentos-a07-p02",
+      "key": "olitef-explorador-fundamentos-a10-p01",
       "topic": "pib",
-      "title": "Feito hoje ou já existia?",
-      "objective": "Separar o que foi produzido hoje, coisas e serviços, do que já existia e só trocou de dono.",
+      "title": "O PIB: o que foi feito",
+      "objective": "Separar o que foi produzido no período, coisas e serviços, do que já existia e reconhecer o PIB como o número que soma essa produção.",
       "macro": "MA01/MT03",
       "voiceTags": [
         "[upbeat, welcoming voice]",
         "[engaging, energetic, conversational voice]",
-        "[upbeat, encouraging voice]"
+        "[thoughtful]"
       ],
-      "script": "Uma notícia pode contar um preço, e também pode contar o que um lugar fez. Hoje a Vila acordou cedo. A padaria fez pão quentinho, e a oficina consertou a bicicleta de Debinha. Minha bicicleta ficou novinha! E Dedé vendeu para um amigo a bola que ele já tinha. Qual dessas coisas já existia ontem?\n\nA bola, porque ela foi feita muito antes e só trocou de dono. Já o pão e o conserto foram feitos hoje. O pão é uma coisa que dá para pegar. O conserto é um serviço, um trabalho que alguém faz para outra pessoa.\n\nPara saber quanto um lugar produziu, os adultos juntam as coisas e os serviços feitos naquele tempo. A bola usada fica de fora, porque já foi contada quando era nova. Agora é a sua vez! Separe o que a Vila fez hoje do que já existia.",
-      "audioScript": "[upbeat, welcoming voice] Uma notícia pode contar um preço, e também pode contar o que um lugar fez. Hoje a Vila acordou cedo. A padaria fez pão quentinho, e a oficina consertou a bicicleta de Debinha. Minha bicicleta ficou novinha! E Dedé vendeu para um amigo a bola que ele já tinha. Qual dessas coisas já existia ontem?\n\n[engaging, energetic, conversational voice] A bola, porque ela foi feita muito antes e só trocou de dono. Já o pão e o conserto foram feitos hoje. O pão é uma coisa que dá para pegar. O conserto é um serviço, um trabalho que alguém faz para outra pessoa.\n\n[upbeat, encouraging voice] Para saber quanto um lugar produziu, os adultos juntam as coisas e os serviços feitos naquele tempo. A bola usada fica de fora, porque já foi contada quando era nova. Agora é a sua vez! Separe o que a Vila fez hoje do que já existia.",
-      "screenDirection": "No \"Uma notícia pode contar um preço\", o jornal da parte anterior, pequeno, com o sorvete na página. No \"Hoje a Vila acordou cedo\", rua da Vila de manhã com a padaria, a oficina e a calçada. Helena entra pela esquerda. No \"A padaria fez pão quentinho\", o pão sai do forno, com vapor. No \"a oficina consertou a bicicleta de Debinha\", o mecânico, figurante de macacão, aperta a corrente e a bicicleta brilha uma vez. No \"Minha bicicleta ficou novinha!\", Debinha fala e segura pelo guidão a bicicleta consertada. No \"Dedé vendeu para um amigo a bola que ele já tinha\", a bola passa da mão de Dedé para a do amigo, figurante. No \"Qual dessas coisas já existia ontem?\", as três cenas lado a lado, paradas. Pausa de 3 s. No \"A bola, porque ela foi feita muito antes\", a folha do calendário volta a ontem e a bola aparece nela. No \"O conserto é um serviço\", o pão ganha o desenho de uma mão que pega; o conserto, o de uma ferramenta trabalhando. No \"os adultos juntam as coisas e os serviços\", o pão e o conserto entram numa cesta grande com o desenho do dia; a bola fica fora, na folha de ontem. No \"Agora é a sua vez!\", o pão, a bola e o conserto voltam a ficar soltos, com dois espaços vazios: o dia de hoje e a folha de ontem.",
+      "script": "O jornal conta preços e conta juros. Ele também pode contar o que um lugar fez. Hoje a Vila acordou cedo. A padaria fez pão quentinho, e a oficina consertou a bicicleta de Debinha. Minha bicicleta ficou novinha! E Dedé vendeu para um amigo a bola que ele já tinha. Qual dessas coisas já existia ontem?\n\nA bola, porque ela foi feita muito antes e só trocou de dono. Já o pão e o conserto foram feitos hoje. O pão é uma coisa que dá para pegar. O conserto é um serviço, um trabalho que alguém faz para outra pessoa.\n\nQuando os adultos somam o valor das coisas e dos serviços que ficaram prontos num lugar, durante um tempo, esse número se chama PIB. A bola usada fica de fora, porque já foi contada quando era nova. E o PIB conta o que foi feito, mas não conta quanto cada família ganhou.",
+      "audioScript": "[upbeat, welcoming voice] O jornal conta preços e conta juros. Ele também pode contar o que um lugar fez. Hoje a Vila acordou cedo. A padaria fez pão quentinho, e a oficina consertou a bicicleta de Debinha. Minha bicicleta ficou novinha! E Dedé vendeu para um amigo a bola que ele já tinha. Qual dessas coisas já existia ontem?\n\n[engaging, energetic, conversational voice] A bola, porque ela foi feita muito antes e só trocou de dono. Já o pão e o conserto foram feitos hoje. O pão é uma coisa que dá para pegar. O conserto é um serviço, um trabalho que alguém faz para outra pessoa.\n\n[thoughtful] Quando os adultos somam o valor das coisas e dos serviços que ficaram prontos num lugar, durante um tempo, esse número se chama PIB. A bola usada fica de fora, porque já foi contada quando era nova. E o PIB conta o que foi feito, mas não conta quanto cada família ganhou.",
+      "screenDirection": "No \"O jornal conta preços e conta juros\", o jornal da aula anterior, pequeno, com a cesta do IPCA e o ponteiro da Selic. No \"Hoje a Vila acordou cedo\", rua da Vila de manhã com a padaria, a oficina e a calçada. Helena entra pela esquerda. No \"A padaria fez pão quentinho\", o pão sai do forno, com vapor. No \"a oficina consertou a bicicleta de Debinha\", o mecânico, figurante de macacão, aperta a corrente e a bicicleta brilha uma vez. No \"Minha bicicleta ficou novinha!\", Debinha fala e segura pelo guidão a bicicleta consertada. No \"Dedé vendeu para um amigo a bola que ele já tinha\", a bola passa da mão de Dedé para a do amigo, figurante. No \"Qual dessas coisas já existia ontem?\", as três cenas lado a lado, paradas. Pausa de 3 s. No \"A bola, porque ela foi feita muito antes\", a folha do calendário volta a ontem e a bola aparece nela. No \"O conserto é um serviço\", o pão ganha o desenho de uma mão que pega; o conserto, o de uma ferramenta trabalhando. No \"Quando os adultos somam o valor das coisas e dos serviços\", o pão e o conserto entram numa cesta grande com o desenho do dia; a bola fica fora, na folha de ontem. No \"esse número se chama PIB\", a cesta do dia ganha um número e a sigla PIB. No \"não conta quanto cada família ganhou\", ao lado da cesta com o PIB, três casas da Vila com uma interrogação em cada uma.",
       "optionalActivity": null,
       "source": "S13 p.36 a 37; S14 p.33 a 34; prova2025 N3 Q07",
       "presentationPlan": {
         "learnerIndependentReadingRequired": false,
         "teacherGuidanceInAudio": false,
         "visualBeats": [
-          "Uma notícia pode contar um preço, e também pode contar o que um lugar fez",
+          "O jornal conta preços e conta juros",
           "A bola, porque ela foi feita muito antes e só trocou de dono",
-          "Para saber quanto um lugar produziu, os adultos juntam as coisas e os serviços feitos naquele tempo"
+          "Quando os adultos somam o valor das coisas e dos serviços que ficaram prontos num lugar, durante um tempo, esse número se chama PIB"
         ],
         "primaryRepresentation": "imagem, sequência curta e leitura de apoio",
         "writtenAnswerRequired": false
       }
     },
-    "lesson": 7,
-    "position": 2,
-    "summary": "Uma notícia pode contar um preço, e também pode contar o que um lugar fez.",
-    "example": "Para saber quanto um lugar produziu, os adultos juntam as coisas e os serviços feitos naquele tempo.",
+    "lesson": 10,
+    "position": 1,
+    "summary": "O jornal conta preços e conta juros.",
+    "example": "Quando os adultos somam o valor das coisas e dos serviços que ficaram prontos num lugar, durante um tempo, esse número se chama PIB.",
     "takeaway": "Mostre o que mudou. Depois, explique sua escolha.",
     "presentation": "imagem-conduz-a-compreensao",
     "independentReadingRequired": false,
@@ -544,7 +734,45 @@
   },
   {
     "part": {
-      "key": "olitef-explorador-fundamentos-a08-p01",
+      "key": "olitef-explorador-fundamentos-a10-p02",
+      "topic": "noticia",
+      "title": "Três números do jornal",
+      "objective": "Ligar cada notícia ao número certo: IPCA para preços, Selic para juros e PIB para produção.",
+      "macro": "MA01/MT03",
+      "voiceTags": [
+        "[curious]",
+        "[engaging, energetic, conversational voice]",
+        "[upbeat, encouraging voice]"
+      ],
+      "script": "O PIB conta o que um lugar produziu. Já são três números de jornal: IPCA, Selic e PIB. Que confusão de letrinhas! Vamos arrumar, Debinha: cada número ganha um desenho que conta o trabalho dele.\n\nO IPCA fica com a cesta de compras, porque acompanha os preços. A Selic fica com o maestro, porque marca o ritmo dos juros. E o PIB fica com a padaria trabalhando, porque conta o que foi produzido. Agora escute esta notícia: a cesta das famílias ficou mais cara neste mês. Qual dos três números conta isso? O IPCA!\n\nQuando esquecer a sigla, comece pela pergunta: a notícia fala de preços, de juros ou do que foi feito? Agora é a sua vez! Separe o que a Vila fez hoje e depois leve cada notícia para o número dela.",
+      "audioScript": "[curious] O PIB conta o que um lugar produziu. Já são três números de jornal: IPCA, Selic e PIB. Que confusão de letrinhas! Vamos arrumar, Debinha: cada número ganha um desenho que conta o trabalho dele.\n\n[engaging, energetic, conversational voice] O IPCA fica com a cesta de compras, porque acompanha os preços. A Selic fica com o maestro, porque marca o ritmo dos juros. E o PIB fica com a padaria trabalhando, porque conta o que foi produzido. Agora escute esta notícia: a cesta das famílias ficou mais cara neste mês. Qual dos três números conta isso? O IPCA!\n\n[upbeat, encouraging voice] Quando esquecer a sigla, comece pela pergunta: a notícia fala de preços, de juros ou do que foi feito? Agora é a sua vez! Separe o que a Vila fez hoje e depois leve cada notícia para o número dela.",
+      "screenDirection": "No \"O PIB conta o que um lugar produziu\", o pão e o conserto da parte anterior, pequenos, com a sigla PIB embaixo. No \"Já são três números de jornal\", três cartões com as siglas IPCA, Selic e PIB giram, misturados, sobre a mesa. No \"Que confusão de letrinhas!\", Debinha fala, com os três cartões na frente dela. No \"O IPCA fica com a cesta de compras\", o cartão IPCA para embaixo do desenho da cesta. No \"A Selic fica com o maestro\", o cartão Selic para embaixo do desenho do maestro. No \"o PIB fica com a padaria trabalhando\", o cartão PIB para embaixo da padaria, com o pão saindo do forno. No \"a cesta das famílias ficou mais cara neste mês\", o jornal abre com o desenho de uma cesta e uma seta para cima, sem sigla. No \"Qual dos três números conta isso?\", os três desenhos com as siglas, com o mesmo destaque. Pausa de 3 s. No \"O IPCA!\", o jornal vai para perto da cesta, e o cartão IPCA ganha contorno. No \"de preços, de juros ou do que foi feito?\", as três perguntas viram três desenhos em fila: a etiqueta, a seta de empréstimo e o forno. No \"Agora é a sua vez!\", três notícias viradas para baixo e os três desenhos com espaços vazios.",
+      "optionalActivity": null,
+      "source": "S13 p.36 a 37; provas2024 N1 Q02 e2025 N2 Q05; prova2025 N3 Q07",
+      "presentationPlan": {
+        "learnerIndependentReadingRequired": false,
+        "teacherGuidanceInAudio": false,
+        "visualBeats": [
+          "O PIB conta o que um lugar produziu",
+          "O IPCA fica com a cesta de compras, porque acompanha os preços",
+          "Quando esquecer a sigla, comece pela pergunta: a notícia fala de preços, de juros ou do que foi feito? Agora é a sua vez! Separe o que a Vila fez hoje e depois leve cada notícia para o número dela"
+        ],
+        "primaryRepresentation": "imagem, sequência curta e leitura de apoio",
+        "writtenAnswerRequired": false
+      }
+    },
+    "lesson": 10,
+    "position": 2,
+    "summary": "O PIB conta o que um lugar produziu.",
+    "example": "Quando esquecer a sigla, comece pela pergunta: a notícia fala de preços, de juros ou do que foi feito?",
+    "takeaway": "Mostre o que mudou. Depois, explique sua escolha.",
+    "presentation": "imagem-conduz-a-compreensao",
+    "independentReadingRequired": false,
+    "wordBudget": 85
+  },
+  {
+    "part": {
+      "key": "olitef-explorador-fundamentos-a11-p01",
       "topic": "poupar",
       "title": "De onde veio o aumento?",
       "objective": "Mostrar que o dinheiro guardado aumenta com depósito ou com rendimento e que o cofrinho não cria fichas.",
@@ -567,7 +795,7 @@
         "writtenAnswerRequired": false
       }
     },
-    "lesson": 8,
+    "lesson": 11,
     "position": 1,
     "summary": "Debinha abre o cofrinho e encontra três fichas.",
     "example": "Num banco, às vezes o dinheiro guardado ganha um pouquinho a mais com o tempo, e esse ganho se chama rendimento.",
@@ -578,15 +806,15 @@
   },
   {
     "part": {
-      "key": "olitef-explorador-fundamentos-a08-p02",
+      "key": "olitef-explorador-fundamentos-a11-p02",
       "topic": "risco",
       "title": "Dá para usar a tempo?",
-      "objective": "Escolher onde guardar pelo dia em que o dinheiro vai ser usado.",
+      "objective": "Escolher onde guardar pelo dia em que o dinheiro vai ser usado e conhecer a palavra liquidez.",
       "macro": "MA02/MT02",
       "voiceTags": ["[upbeat, welcoming voice]", "[curious]", "[upbeat, encouraging voice]"],
-      "script": "Poupar é guardar para depois. E esse depois tem dia para chegar! Dedé vai precisar de fichas amanhã, para pagar o passeio. Oba, amanhã tem passeio! Ele guardou fichas em duas caixas. A caixa A abre a qualquer hora. A caixa B tem um cadeado que só abre no dia cinco, e hoje ainda é dia um.\n\nEntão, amanhã, qual caixa ajuda Dedé? A caixa A, porque ela já abre. As fichas da caixa B existem, mas ainda estão presas. Ter dinheiro guardado é uma coisa, e poder usar na hora em que precisa é outra.\n\nPor isso, antes de guardar, vale pensar no dia em que você vai usar. Agora é a sua vez! Avance os dias, veja quando cada caixa abre e ajude Dedé a escolher.",
-      "audioScript": "[upbeat, welcoming voice] Poupar é guardar para depois. E esse depois tem dia para chegar! Dedé vai precisar de fichas amanhã, para pagar o passeio. Oba, amanhã tem passeio! Ele guardou fichas em duas caixas. A caixa A abre a qualquer hora. A caixa B tem um cadeado que só abre no dia cinco, e hoje ainda é dia um.\n\n[curious] Então, amanhã, qual caixa ajuda Dedé? A caixa A, porque ela já abre. As fichas da caixa B existem, mas ainda estão presas. Ter dinheiro guardado é uma coisa, e poder usar na hora em que precisa é outra.\n\n[upbeat, encouraging voice] Por isso, antes de guardar, vale pensar no dia em que você vai usar. Agora é a sua vez! Avance os dias, veja quando cada caixa abre e ajude Dedé a escolher.",
-      "screenDirection": "No \"Poupar é guardar para depois\", o cofrinho da parte anterior, pequeno, ao lado de uma folha de calendário. No \"Dedé vai precisar de fichas amanhã\", Dedé com o bilhete do passeio, desenhado com um ônibus. Helena entra pela esquerda. No \"Oba, amanhã tem passeio!\", Dedé fala e mostra o bilhete do passeio. No \"Ele guardou fichas em duas caixas\", duas caixas iguais: a A com a tampa aberta e a letra A, a B com cadeado e a letra B. No \"hoje ainda é dia um\", faixa de calendário com hoje, amanhã e dia cinco; hoje destacado. No \"qual caixa ajuda Dedé?\", o destaque passa para amanhã; as caixas paradas. Pausa de 3 s. No \"A caixa A, porque ela já abre\", Dedé tira fichas da caixa A. No \"As fichas da caixa B existem, mas ainda estão presas\", as fichas aparecem por uma janelinha da caixa B, com o cadeado fechado. No \"poder usar na hora em que precisa é outra\", as duas caixas lado a lado, uma aberta e a outra com o cadeado. No \"vale pensar no dia em que você vai usar\", o bilhete do passeio para sobre um dia do calendário e pisca uma vez. No \"Agora é a sua vez!\", o calendário volta para hoje, com as duas caixas fechadas e a seta de avançar.",
+      "script": "Poupar é guardar para depois. E esse depois tem dia para chegar! Dedé vai precisar de fichas amanhã, para pagar o passeio. Oba, amanhã tem passeio! Ele guardou fichas em duas caixas. A caixa A abre a qualquer hora. A caixa B tem um cadeado que só abre no dia cinco, e hoje ainda é dia um.\n\nEntão, amanhã, qual caixa ajuda Dedé? A caixa A, porque ela já abre. As fichas da caixa B existem, mas ainda estão presas. Quando dá para usar o dinheiro logo, sem perder uma parte dele, a gente diz que ele tem liquidez. Lembra a água, um líquido que corre fácil. A caixa A tem mais liquidez do que a caixa B.\n\nPor isso, antes de guardar, vale pensar no dia em que você vai usar. Agora é a sua vez! Avance os dias, veja quando cada caixa abre e ajude Dedé a escolher.",
+      "audioScript": "[upbeat, welcoming voice] Poupar é guardar para depois. E esse depois tem dia para chegar! Dedé vai precisar de fichas amanhã, para pagar o passeio. Oba, amanhã tem passeio! Ele guardou fichas em duas caixas. A caixa A abre a qualquer hora. A caixa B tem um cadeado que só abre no dia cinco, e hoje ainda é dia um.\n\n[curious] Então, amanhã, qual caixa ajuda Dedé? A caixa A, porque ela já abre. As fichas da caixa B existem, mas ainda estão presas. Quando dá para usar o dinheiro logo, sem perder uma parte dele, a gente diz que ele tem liquidez. Lembra a água, um líquido que corre fácil. A caixa A tem mais liquidez do que a caixa B.\n\n[upbeat, encouraging voice] Por isso, antes de guardar, vale pensar no dia em que você vai usar. Agora é a sua vez! Avance os dias, veja quando cada caixa abre e ajude Dedé a escolher.",
+      "screenDirection": "No \"Poupar é guardar para depois\", o cofrinho da parte anterior, pequeno, ao lado de uma folha de calendário. No \"Dedé vai precisar de fichas amanhã\", Dedé com o bilhete do passeio, desenhado com um ônibus. Helena entra pela esquerda. No \"Oba, amanhã tem passeio!\", Dedé fala e mostra o bilhete do passeio. No \"Ele guardou fichas em duas caixas\", duas caixas iguais: a A com a tampa aberta e a letra A, a B com cadeado e a letra B. No \"hoje ainda é dia um\", faixa de calendário com hoje, amanhã e dia cinco; hoje destacado. No \"qual caixa ajuda Dedé?\", o destaque passa para amanhã; as caixas paradas. Pausa de 3 s. No \"A caixa A, porque ela já abre\", Dedé tira fichas da caixa A. No \"As fichas da caixa B existem, mas ainda estão presas\", as fichas aparecem por uma janelinha da caixa B, com o cadeado fechado. No \"a gente diz que ele tem liquidez\", a palavra liquidez aparece em cima da caixa A. No \"um líquido que corre fácil\", meme vetorial de 2 s: a água sai fácil de um copo inclinado, e as fichas saem da caixa A do mesmo jeito. No \"A caixa A tem mais liquidez do que a caixa B\", as duas caixas lado a lado, uma aberta e a outra com o cadeado. No \"vale pensar no dia em que você vai usar\", o bilhete do passeio para sobre um dia do calendário e pisca uma vez. No \"Agora é a sua vez!\", o calendário volta para hoje, com as duas caixas fechadas e a seta de avançar.",
       "optionalActivity": {
         "title": "Precisa amanhã ou depois?",
         "format": "comparação de duas caixas desenhadas e uma faixa de calendário",
@@ -608,7 +836,7 @@
         "writtenAnswerRequired": false
       }
     },
-    "lesson": 8,
+    "lesson": 11,
     "position": 2,
     "summary": "Poupar é guardar para depois.",
     "example": "Por isso, antes de guardar, vale pensar no dia em que você vai usar.",
@@ -619,19 +847,19 @@
   },
   {
     "part": {
-      "key": "olitef-explorador-fundamentos-a09-p01",
+      "key": "olitef-explorador-fundamentos-a12-p01",
       "topic": "renda-fixa",
-      "title": "O que já está decidido?",
-      "objective": "Reconhecer, em três bilhetes, um número já decidido, um número que pode mudar e a mistura dos dois.",
+      "title": "Três bilhetes",
+      "objective": "Reconhecer, em três bilhetes, um número já decidido, um número que pode mudar e a mistura dos dois, e conhecer as palavras renda fixa e risco.",
       "macro": "MA02/MT01",
       "voiceTags": [
         "[upbeat, welcoming voice]",
         "[engaging, energetic, conversational voice]",
         "[thoughtful]"
       ],
-      "script": "O time da Vila pediu a bola de Debinha emprestada e vai dar fichas em troca. Ela abriu três bilhetes, cada um com um combinado. No primeiro estão desenhadas três fichas, com qualquer resultado no jogo. Esse número já está decidido, como se tivesse um cadeado.\n\nNo segundo bilhete, é uma ficha para cada gol. Se o time fizer dois gols, quantas fichas Debinha ganha? Duas! Se não fizer nenhum, ela não ganha nenhuma. Esse número pode mudar, como um ponteiro. No terceiro bilhete, aparecem as duas coisas juntas: duas fichas certas e mais uma por gol.\n\nOs adultos também combinam assim quando emprestam dinheiro. Às vezes o número já está decidido, às vezes ele pode mudar e às vezes tem um pouco de cada. Por isso, vale entender o combinado e também conhecer quem prometeu.",
-      "audioScript": "[upbeat, welcoming voice] O time da Vila pediu a bola de Debinha emprestada e vai dar fichas em troca. Ela abriu três bilhetes, cada um com um combinado. No primeiro estão desenhadas três fichas, com qualquer resultado no jogo. Esse número já está decidido, como se tivesse um cadeado.\n\n[engaging, energetic, conversational voice] No segundo bilhete, é uma ficha para cada gol. Se o time fizer dois gols, quantas fichas Debinha ganha? Duas! Se não fizer nenhum, ela não ganha nenhuma. Esse número pode mudar, como um ponteiro. No terceiro bilhete, aparecem as duas coisas juntas: duas fichas certas e mais uma por gol.\n\n[thoughtful] Os adultos também combinam assim quando emprestam dinheiro. Às vezes o número já está decidido, às vezes ele pode mudar e às vezes tem um pouco de cada. Por isso, vale entender o combinado e também conhecer quem prometeu.",
-      "screenDirection": "No \"O time da Vila pediu a bola de Debinha emprestada\", quadra da Vila: o time, figurantes, recebe a bola de Debinha. Helena entra pela esquerda. No \"Ela abriu três bilhetes\", vista de cima da mesa: três bilhetes fechados; as mãos de Debinha abrem o primeiro. No \"No primeiro estão desenhadas três fichas\", o primeiro bilhete mostra três fichas. No \"como se tivesse um cadeado\", um cadeado fecha ao lado das três fichas. No \"No segundo bilhete, é uma ficha para cada gol\", o segundo bilhete mostra uma bola no gol, uma seta e uma ficha. No \"quantas fichas Debinha ganha?\", dois gols desenhados ao lado do segundo bilhete, com dois lugares vazios de ficha escondidos numa nuvem. Pausa de 3 s. No \"Duas!\", uma ficha aparece para cada gol, uma por vez. No \"Esse número pode mudar, como um ponteiro\", um ponteiro oscila ao lado do segundo bilhete. No \"duas fichas certas e mais uma por gol\", o terceiro bilhete mostra duas fichas com o cadeado e uma ficha com o ponteiro. No \"Os adultos também combinam assim\", dois adultos, figurantes, apertam as mãos ao lado dos três bilhetes. No \"também conhecer quem prometeu\", o time e Debinha com a bola, e os três bilhetes embaixo.",
+      "script": "O time da Vila pediu a bola de Debinha emprestada e vai dar fichas em troca. Ela abriu três bilhetes, cada um com um combinado. No primeiro estão desenhadas três fichas, com qualquer resultado no jogo. Esse número já está decidido, como se tivesse um cadeado.\n\nNo segundo bilhete, é uma ficha para cada gol. Se o time fizer dois gols, quantas fichas Debinha ganha? Duas! Se não fizer nenhum, ela não ganha nenhuma. Esse número pode mudar, como um ponteiro. No terceiro bilhete, aparecem as duas coisas juntas: duas fichas certas e mais uma por gol.\n\nOs adultos também combinam assim quando emprestam dinheiro. Se a regra do ganho é combinada no começo, o nome é renda fixa. O que fica fixo é a regra: o número ainda pode mudar. E quem prometeu pode não conseguir pagar. Essa chance de alguma coisa dar errado se chama risco.",
+      "audioScript": "[upbeat, welcoming voice] O time da Vila pediu a bola de Debinha emprestada e vai dar fichas em troca. Ela abriu três bilhetes, cada um com um combinado. No primeiro estão desenhadas três fichas, com qualquer resultado no jogo. Esse número já está decidido, como se tivesse um cadeado.\n\n[engaging, energetic, conversational voice] No segundo bilhete, é uma ficha para cada gol. Se o time fizer dois gols, quantas fichas Debinha ganha? Duas! Se não fizer nenhum, ela não ganha nenhuma. Esse número pode mudar, como um ponteiro. No terceiro bilhete, aparecem as duas coisas juntas: duas fichas certas e mais uma por gol.\n\n[thoughtful] Os adultos também combinam assim quando emprestam dinheiro. Se a regra do ganho é combinada no começo, o nome é renda fixa. O que fica fixo é a regra: o número ainda pode mudar. E quem prometeu pode não conseguir pagar. Essa chance de alguma coisa dar errado se chama risco.",
+      "screenDirection": "No \"O time da Vila pediu a bola de Debinha emprestada\", quadra da Vila: o time, figurantes, recebe a bola de Debinha. Helena entra pela esquerda. No \"Ela abriu três bilhetes\", vista de cima da mesa: três bilhetes fechados; as mãos de Debinha abrem o primeiro. No \"No primeiro estão desenhadas três fichas\", o primeiro bilhete mostra três fichas. No \"como se tivesse um cadeado\", um cadeado fecha ao lado das três fichas. No \"No segundo bilhete, é uma ficha para cada gol\", o segundo bilhete mostra uma bola no gol, uma seta e uma ficha. No \"quantas fichas Debinha ganha?\", dois gols desenhados ao lado do segundo bilhete, com dois lugares vazios de ficha escondidos numa nuvem. Pausa de 3 s. No \"Duas!\", uma ficha aparece para cada gol, uma por vez. No \"Esse número pode mudar, como um ponteiro\", um ponteiro oscila ao lado do segundo bilhete. No \"duas fichas certas e mais uma por gol\", o terceiro bilhete mostra duas fichas com o cadeado e uma ficha com o ponteiro. No \"Os adultos também combinam assim\", dois adultos, figurantes, apertam as mãos ao lado dos três bilhetes. No \"o nome é renda fixa\", um laço junta os três bilhetes, com as palavras renda fixa. No \"O que fica fixo é a regra\", a linha escrita em cada bilhete fica parada, enquanto o ponteiro do segundo oscila. No \"Essa chance de alguma coisa dar errado se chama risco\", o time e Debinha com a bola; o lugar das fichas prometidas fica vazio por um instante, com uma interrogação.",
       "optionalActivity": null,
       "source": "S13 p.39 a 40; S14 p.36 a 37; prova2025 N1 Q15",
       "presentationPlan": {
@@ -646,7 +874,7 @@
         "writtenAnswerRequired": false
       }
     },
-    "lesson": 9,
+    "lesson": 12,
     "position": 1,
     "summary": "O time da Vila pediu a bola de Debinha emprestada e vai dar fichas em troca.",
     "example": "Os adultos também combinam assim quando emprestam dinheiro.",
@@ -657,37 +885,37 @@
   },
   {
     "part": {
-      "key": "olitef-explorador-fundamentos-a09-p02",
-      "topic": "indexadores",
-      "title": "A cesta e a seta",
-      "objective": "Separar números que contam preços dos números que contam um empréstimo.",
+      "key": "olitef-explorador-fundamentos-a12-p02",
+      "topic": "prefixada",
+      "title": "Prefixada, pós-fixada e híbrida",
+      "objective": "Dar nome aos três combinados da renda fixa: prefixada, pós-fixada e híbrida.",
       "macro": "MA02/MT01",
       "voiceTags": [
-        "[curious]",
+        "[upbeat, welcoming voice]",
         "[engaging, energetic, conversational voice]",
         "[upbeat, encouraging voice]"
       ],
-      "script": "Um combinado pode ter números que ficam e números que mudam. O jornal da Vila também veio cheio de cartões com números. Parece sopa de números! Mas cada número conta uma história, e aqui eles são de dois tipos.\n\nAlguns contam preços, como quanto custa a maçã. Eles ficam com o desenho de uma cesta de compras. Outros contam um empréstimo, como quantas fichas alguém pegou. Eles ficam com o desenho de uma seta que vai e volta. Olha este cartão: o leite custa quatro reais. Ele vai para a cesta ou para a seta? Para a cesta, porque conta um preço!\n\nVocê não precisa decorar nada, é só pensar no que o número está contando. Agora é a sua vez! Leve cada cartão para o grupo dele: preços ou empréstimo.",
-      "audioScript": "[curious] Um combinado pode ter números que ficam e números que mudam. O jornal da Vila também veio cheio de cartões com números. Parece sopa de números! Mas cada número conta uma história, e aqui eles são de dois tipos.\n\n[engaging, energetic, conversational voice] Alguns contam preços, como quanto custa a maçã. Eles ficam com o desenho de uma cesta de compras. Outros contam um empréstimo, como quantas fichas alguém pegou. Eles ficam com o desenho de uma seta que vai e volta. Olha este cartão: o leite custa quatro reais. Ele vai para a cesta ou para a seta? Para a cesta, porque conta um preço!\n\n[upbeat, encouraging voice] Você não precisa decorar nada, é só pensar no que o número está contando. Agora é a sua vez! Leve cada cartão para o grupo dele: preços ou empréstimo.",
-      "screenDirection": "No \"Um combinado pode ter números que ficam\", o cadeado e o ponteiro da parte anterior, pequenos, ao lado de Helena. No \"veio cheio de cartões com números\", vários cartões com um desenho e um número saem do jornal, misturados. Debinha segura o jornal. No \"Parece sopa de números!\", meme vetorial de 2 s: os números dos cartões boiando numa tigela de sopa; Debinha fala, olhando a tigela. No \"Alguns contam preços\", uma cesta de compras aparece num espaço vazio; uma maçã com etiqueta entra nela. No \"Outros contam um empréstimo\", uma seta que vai e volta aparece no outro espaço, com fichas passando de uma mão para outra. No \"o leite custa quatro reais\", um cartão com o leite e o número 4 vai para o meio da mesa. No \"Ele vai para a cesta ou para a seta?\", o cartão do leite parado, à mesma distância da cesta e da seta. Pausa de 3 s. No \"Para a cesta, porque conta um preço!\", o cartão do leite entra na cesta. No \"Agora é a sua vez!\", quatro cartões virados para baixo no meio da mesa, com a cesta e a seta dos lados.",
+      "script": "Na renda fixa, a regra é combinada no começo. Volte aos três bilhetes de Debinha, porque cada um tem um nome. O do cadeado, com o número já decidido, é a renda fixa prefixada. Pré quer dizer antes: o número foi decidido antes.\n\nO do ponteiro, com uma ficha por gol, é a pós-fixada. Pós quer dizer depois: só depois do jogo a gente sabe o número. E o terceiro, com o cadeado e o ponteiro juntos, é a híbrida, uma mistura, como um suco de duas frutas. Agora olhe este bilhete: três fichas, com qualquer resultado. Qual é o nome dele? Prefixada!\n\nNo dinheiro dos adultos, o ponteiro não acompanha gols. Ele acompanha números do jornal, como a Selic e o IPCA. Agora é a sua vez! Separe os bilhetes do time e depois dê o nome a cada combinado dos adultos.",
+      "audioScript": "[upbeat, welcoming voice] Na renda fixa, a regra é combinada no começo. Volte aos três bilhetes de Debinha, porque cada um tem um nome. O do cadeado, com o número já decidido, é a renda fixa prefixada. Pré quer dizer antes: o número foi decidido antes.\n\n[engaging, energetic, conversational voice] O do ponteiro, com uma ficha por gol, é a pós-fixada. Pós quer dizer depois: só depois do jogo a gente sabe o número. E o terceiro, com o cadeado e o ponteiro juntos, é a híbrida, uma mistura, como um suco de duas frutas. Agora olhe este bilhete: três fichas, com qualquer resultado. Qual é o nome dele? Prefixada!\n\n[upbeat, encouraging voice] No dinheiro dos adultos, o ponteiro não acompanha gols. Ele acompanha números do jornal, como a Selic e o IPCA. Agora é a sua vez! Separe os bilhetes do time e depois dê o nome a cada combinado dos adultos.",
+      "screenDirection": "No \"Na renda fixa, a regra é combinada no começo\", os três bilhetes da parte anterior, pequenos, ao lado de Helena. No \"O do cadeado, com o número já decidido\", o bilhete das três fichas vem para o meio, com o cadeado fechado. No \"Pré quer dizer antes\", uma linha do tempo curta: o cadeado fecha antes do jogo. A palavra prefixada fica embaixo. No \"Pós quer dizer depois\", na mesma linha do tempo, o ponteiro só para depois do jogo. A palavra pós-fixada fica embaixo. No \"como um suco de duas frutas\", meme vetorial de 2 s: duas frutas caem no mesmo copo; o bilhete com o cadeado e o ponteiro aparece ao lado, com a palavra híbrida. No \"Agora olhe este bilhete\", um bilhete novo mostra três fichas e três jogos com resultados diferentes. No \"Qual é o nome dele?\", o bilhete novo no meio e os três nomes embaixo, sem destaque. Pausa de 3 s. No \"Prefixada!\", o bilhete vai para perto do cadeado, que fecha. No \"Ele acompanha números do jornal\", o ponteiro sai do gol e se liga ao maestro da Selic e à cesta do IPCA. No \"Agora é a sua vez!\", os três bilhetes embaralhados e três espaços vazios: o cadeado, o ponteiro e os dois juntos.",
       "optionalActivity": null,
-      "source": "S13 p.40 a 41; prova2025 N3 Q12,15,17; CVM/educação financeira",
+      "source": "S13 p.39 a 41; S14 p.36 a 37; prova2025 N1 Q15; prova2025 N3 Q12,15,17",
       "presentationPlan": {
         "learnerIndependentReadingRequired": false,
         "teacherGuidanceInAudio": false,
         "visualBeats": [
-          "Um combinado pode ter números que ficam e números que mudam",
-          "Alguns contam preços, como quanto custa a maçã",
-          "Você não precisa decorar nada, é só pensar no que o número está contando"
+          "Na renda fixa, a regra é combinada no começo",
+          "O do ponteiro, com uma ficha por gol, é a pós-fixada",
+          "No dinheiro dos adultos, o ponteiro não acompanha gols"
         ],
         "primaryRepresentation": "imagem, sequência curta e leitura de apoio",
         "writtenAnswerRequired": false
       }
     },
-    "lesson": 9,
+    "lesson": 12,
     "position": 2,
-    "summary": "Um combinado pode ter números que ficam e números que mudam.",
-    "example": "Você não precisa decorar nada, é só pensar no que o número está contando.",
+    "summary": "Na renda fixa, a regra é combinada no começo.",
+    "example": "No dinheiro dos adultos, o ponteiro não acompanha gols.",
     "takeaway": "Mostre o que mudou. Depois, explique sua escolha.",
     "presentation": "imagem-conduz-a-compreensao",
     "independentReadingRequired": false,
@@ -695,7 +923,83 @@
   },
   {
     "part": {
-      "key": "olitef-explorador-fundamentos-a10-p01",
+      "key": "olitef-explorador-fundamentos-a13-p01",
+      "topic": "cdi",
+      "title": "O que é cem por cento do CDI",
+      "objective": "Reconhecer o CDI como um número que muitos combinados pós-fixados seguem e entender 100% do CDI como render o mesmo que ele.",
+      "macro": "MA02/MT01",
+      "voiceTags": [
+        "[upbeat, welcoming voice]",
+        "[engaging, energetic, conversational voice]",
+        "[thoughtful]"
+      ],
+      "script": "Um combinado pós-fixado precisa de um número para seguir. Um deles aparece em muitos cartazes de banco: o CDI. Você já viu que quem empresta cobra juro. Os bancos também emprestam dinheiro uns para os outros, por um dia só. É dos juros desses empréstimos que vem o CDI.\n\nA avó de Debinha leu num cartaz: rende cem por cento do CDI. Oba, o dinheiro dela vai dobrar! Não vai, Zappy: cem por cento do CDI quer dizer render o mesmo que o CDI, como quem anda lado a lado com um amigo. Se o CDI rendeu dez fichas, o combinado também rende dez. E cinquenta por cento do CDI, quantas fichas rendem? Cinco, a metade!\n\nO CDI costuma andar bem perto da Selic. Quando uma sobe, o outro costuma subir também. Então, num cartaz com por cento do CDI, falta saber mais uma coisa: quanto o CDI rendeu naquele tempo.",
+      "audioScript": "[upbeat, welcoming voice] Um combinado pós-fixado precisa de um número para seguir. Um deles aparece em muitos cartazes de banco: o CDI. Você já viu que quem empresta cobra juro. Os bancos também emprestam dinheiro uns para os outros, por um dia só. É dos juros desses empréstimos que vem o CDI.\n\n[engaging, energetic, conversational voice] A avó de Debinha leu num cartaz: rende cem por cento do CDI. Oba, o dinheiro dela vai dobrar! Não vai, Zappy: cem por cento do CDI quer dizer render o mesmo que o CDI, como quem anda lado a lado com um amigo. Se o CDI rendeu dez fichas, o combinado também rende dez. E cinquenta por cento do CDI, quantas fichas rendem? Cinco, a metade!\n\n[thoughtful] O CDI costuma andar bem perto da Selic. Quando uma sobe, o outro costuma subir também. Então, num cartaz com por cento do CDI, falta saber mais uma coisa: quanto o CDI rendeu naquele tempo.",
+      "screenDirection": "No \"Um combinado pós-fixado precisa de um número para seguir\", o bilhete do ponteiro, pequeno, com um espaço vazio na ponta. No \"Os bancos também emprestam dinheiro uns para os outros\", dois prédios de banco, sem nome nem logotipo; uma seta leva fichas de um ao outro, e no dia seguinte elas voltam com um pouco a mais. No \"que vem o CDI\", a sigla CDI aparece em cima da seta entre os dois bancos. No \"A avó de Debinha leu num cartaz\", vitrine de um banco da Vila com um cartaz: 100% do CDI. A avó, figurante, e Debinha olham. No \"Oba, o dinheiro dela vai dobrar!\", o Zappy pousa em cima da vitrine, sem cobrir o cartaz, e fala. No \"como quem anda lado a lado com um amigo\", duas crianças figurantes andam no mesmo passo; embaixo de uma está a sigla CDI e, da outra, o combinado. No \"Se o CDI rendeu dez fichas\", duas fileiras alinhadas: dez fichas do CDI e dez fichas do combinado de 100%. No \"E cinquenta por cento do CDI, quantas fichas rendem?\", as dez fichas do CDI e uma fileira vazia embaixo, com 50%. Pausa de 3 s. No \"Cinco, a metade!\", cinco fichas entram na fileira de 50%, uma por vez. No \"O CDI costuma andar bem perto da Selic\", dois ponteiros lado a lado, com CDI e Selic, sobem e descem quase juntos. No \"quanto o CDI rendeu naquele tempo\", o cartaz de 100% do CDI ganha um espaço vazio embaixo, com o desenho de um calendário.",
+      "optionalActivity": null,
+      "source": "S13 p.40 a 41; prova2025 N3 Q12,15,17; CVM/educação financeira",
+      "presentationPlan": {
+        "learnerIndependentReadingRequired": false,
+        "teacherGuidanceInAudio": false,
+        "visualBeats": [
+          "Um combinado pós-fixado precisa de um número para seguir",
+          "A avó de Debinha leu num cartaz: rende cem por cento do CDI",
+          "O CDI costuma andar bem perto da Selic"
+        ],
+        "primaryRepresentation": "imagem, sequência curta e leitura de apoio",
+        "writtenAnswerRequired": false
+      }
+    },
+    "lesson": 13,
+    "position": 1,
+    "summary": "Um combinado pós-fixado precisa de um número para seguir.",
+    "example": "O CDI costuma andar bem perto da Selic.",
+    "takeaway": "Mostre o que mudou. Depois, explique sua escolha.",
+    "presentation": "imagem-conduz-a-compreensao",
+    "independentReadingRequired": false,
+    "wordBudget": 85
+  },
+  {
+    "part": {
+      "key": "olitef-explorador-fundamentos-a13-p02",
+      "topic": "indexadores",
+      "title": "A cesta e a seta",
+      "objective": "Separar os números que acompanham preços, como o IPCA, dos que acompanham juros, como a Selic e o CDI.",
+      "macro": "MA02/MT01",
+      "voiceTags": [
+        "[curious]",
+        "[engaging, energetic, conversational voice]",
+        "[upbeat, encouraging voice]"
+      ],
+      "script": "O CDI vem dos juros entre os bancos. O jornal da Vila também veio cheio de cartões com números. Parece sopa de números! Mas cada número conta uma história, e aqui eles são de dois tipos.\n\nAlguns acompanham preços, como quanto custa a maçã. Eles ficam com o desenho de uma cesta de compras. Outros acompanham juros, que é o que se paga por um dinheiro emprestado. Eles ficam com o desenho de uma seta que vai e volta. Olha este cartão: IPCA. Ele vai para a cesta ou para a seta? Para a cesta, porque acompanha preços!\n\nPara os outros cartões, faça a mesma pergunta: este número acompanha preços ou juros? Agora é a sua vez! Veja quanto rende cada combinado que segue o CDI e depois leve cada cartão para o grupo dele.",
+      "audioScript": "[curious] O CDI vem dos juros entre os bancos. O jornal da Vila também veio cheio de cartões com números. Parece sopa de números! Mas cada número conta uma história, e aqui eles são de dois tipos.\n\n[engaging, energetic, conversational voice] Alguns acompanham preços, como quanto custa a maçã. Eles ficam com o desenho de uma cesta de compras. Outros acompanham juros, que é o que se paga por um dinheiro emprestado. Eles ficam com o desenho de uma seta que vai e volta. Olha este cartão: IPCA. Ele vai para a cesta ou para a seta? Para a cesta, porque acompanha preços!\n\n[upbeat, encouraging voice] Para os outros cartões, faça a mesma pergunta: este número acompanha preços ou juros? Agora é a sua vez! Veja quanto rende cada combinado que segue o CDI e depois leve cada cartão para o grupo dele.",
+      "screenDirection": "No \"O CDI vem dos juros entre os bancos\", os dois bancos da parte anterior, pequenos, com a sigla CDI entre eles. No \"veio cheio de cartões com números\", vários cartões com um desenho e um número saem do jornal, misturados. Debinha segura o jornal. No \"Parece sopa de números!\", meme vetorial de 2 s: os números dos cartões boiando numa tigela de sopa; Debinha fala, olhando a tigela. No \"Alguns acompanham preços\", uma cesta de compras aparece num espaço vazio; uma maçã com etiqueta entra nela. No \"Outros acompanham juros\", uma seta que vai e volta aparece no outro espaço, com fichas passando de uma mão para outra e uma a mais na volta. No \"Olha este cartão: IPCA\", um cartão com a sigla IPCA vai para o meio da mesa. No \"Ele vai para a cesta ou para a seta?\", o cartão do IPCA parado, à mesma distância da cesta e da seta. Pausa de 3 s. No \"Para a cesta, porque acompanha preços!\", o cartão do IPCA entra na cesta. No \"Agora é a sua vez!\", quatro cartões virados para baixo no meio da mesa, com a cesta e a seta dos lados.",
+      "optionalActivity": null,
+      "source": "S13 p.40 a 41; prova2025 N3 Q12,15,17; CVM/educação financeira",
+      "presentationPlan": {
+        "learnerIndependentReadingRequired": false,
+        "teacherGuidanceInAudio": false,
+        "visualBeats": [
+          "O CDI vem dos juros entre os bancos",
+          "Alguns acompanham preços, como quanto custa a maçã",
+          "Para os outros cartões, faça a mesma pergunta: este número acompanha preços ou juros? Agora é a sua vez! Veja quanto rende cada combinado que segue o CDI e depois leve cada cartão para o grupo dele"
+        ],
+        "primaryRepresentation": "imagem, sequência curta e leitura de apoio",
+        "writtenAnswerRequired": false
+      }
+    },
+    "lesson": 13,
+    "position": 2,
+    "summary": "O CDI vem dos juros entre os bancos.",
+    "example": "Para os outros cartões, faça a mesma pergunta: este número acompanha preços ou juros?",
+    "takeaway": "Mostre o que mudou. Depois, explique sua escolha.",
+    "presentation": "imagem-conduz-a-compreensao",
+    "independentReadingRequired": false,
+    "wordBudget": 85
+  },
+  {
+    "part": {
+      "key": "olitef-explorador-fundamentos-a14-p01",
       "topic": "poupanca",
       "title": "Poupar e poupança",
       "objective": "Distinguir o hábito de poupar da caderneta de poupança e ler num calendário quando o rendimento chega.",
@@ -722,7 +1026,7 @@
         "writtenAnswerRequired": false
       }
     },
-    "lesson": 10,
+    "lesson": 14,
     "position": 1,
     "summary": "Poupar é guardar uma parte para usar depois, e Debinha faz isso com o cofrinho dela.",
     "example": "Se a família tirar tudo antes, no dia vinte, ela leva o rendimento desse mês?",
@@ -733,19 +1037,19 @@
   },
   {
     "part": {
-      "key": "olitef-explorador-fundamentos-a10-p02",
+      "key": "olitef-explorador-fundamentos-a14-p02",
       "topic": "titulos-publicos",
       "title": "Emprestar para o governo",
-      "objective": "Seguir a seta de um empréstimo até o governo e ver que os combinados podem ser curtos ou compridos.",
+      "objective": "Seguir a seta de um empréstimo até o Tesouro Nacional, conhecer o título público e ver que os combinados podem ser curtos ou compridos.",
       "macro": "MA02/MT02",
       "voiceTags": [
         "[curious]",
         "[engaging, energetic, conversational voice]",
         "[upbeat, encouraging voice]"
       ],
-      "script": "Guardar na poupança é um jeito de deixar o dinheiro para depois. Emprestar é outro. Pense na escola pública, no posto de saúde e na pracinha da Vila. Quem cuida deles é o governo. E, às vezes, o governo precisa de dinheiro emprestado para fazer essas coisas.\n\nAs famílias podem emprestar para ele, e esse combinado se chama título público. Siga a seta com o dedo, junto com a Debinha. O dinheiro sai da família e vai até o prédio do governo. No combinado tem uma data, e nessa data o dinheiro volta com um pouco a mais.\n\nTem combinado curto, de um ano, e tem combinado comprido, de dez anos. Para uma viagem no ano que vem, qual deles serve? O curto! O comprido só devolve muito depois. Agora é a sua vez! Leve cada plano para o combinado certo e siga a seta do dinheiro.",
-      "audioScript": "[curious] Guardar na poupança é um jeito de deixar o dinheiro para depois. Emprestar é outro. Pense na escola pública, no posto de saúde e na pracinha da Vila. Quem cuida deles é o governo. E, às vezes, o governo precisa de dinheiro emprestado para fazer essas coisas.\n\n[engaging, energetic, conversational voice] As famílias podem emprestar para ele, e esse combinado se chama título público. Siga a seta com o dedo, junto com a Debinha. O dinheiro sai da família e vai até o prédio do governo. No combinado tem uma data, e nessa data o dinheiro volta com um pouco a mais.\n\n[upbeat, encouraging voice] Tem combinado curto, de um ano, e tem combinado comprido, de dez anos. Para uma viagem no ano que vem, qual deles serve? O curto! O comprido só devolve muito depois. Agora é a sua vez! Leve cada plano para o combinado certo e siga a seta do dinheiro.",
-      "screenDirection": "No \"Guardar na poupança é um jeito\", o bolo do aniversário da poupança, pequeno, ao lado de Helena. No \"Pense na escola pública\", a escola, o posto de saúde e a pracinha aparecem um por vez numa rua da Vila. No \"Quem cuida deles é o governo\", um prédio com escadaria e colunas, sem bandeira, brasão ou texto, liga-se aos três por linhas finas. No \"As famílias podem emprestar para ele\", a avó, figurante, segura as fichas e um cartão com a data; Debinha ao lado. No \"Siga a seta com o dedo, junto com a Debinha.\", uma seta tracejada se desenha devagar da avó até o prédio, sem fichas. Pausa de 4 s. No \"O dinheiro sai da família\", as fichas percorrem a seta e chegam ao prédio. No \"nessa data o dinheiro volta com um pouco a mais\", um calendário com uma data marcada e uma seta de volta tracejada, com uma ficha a mais. No \"Tem combinado curto, de um ano\", duas linhas do tempo: uma curta, com uma marca, e outra comprida, com dez. No \"Para uma viagem no ano que vem, qual deles serve?\", as duas linhas do tempo paradas e uma mala desenhada. Pausa de 3 s. No \"O curto!\", a mala vai para o fim da linha curta. No \"Agora é a sua vez!\", os dois combinados soltos e, ao fundo, a seta da família até o prédio, sem destaque em ninguém.",
+      "script": "Guardar na poupança é um jeito de deixar o dinheiro para depois. Emprestar é outro. Pense na escola pública, no posto de saúde e na pracinha da Vila. Quem cuida deles é o governo. E, às vezes, o governo precisa de dinheiro emprestado para fazer essas coisas.\n\nAs famílias podem emprestar para ele, e esse combinado se chama título público. Siga a seta com o dedo, junto com a Debinha. O dinheiro sai da família e vai até o cofre do governo, que se chama Tesouro Nacional. No combinado tem uma data, e nessa data o dinheiro volta com um pouco a mais.\n\nTem combinado curto, de um ano, e tem combinado comprido, de dez anos. Para uma viagem no ano que vem, qual deles serve? O curto! O comprido só devolve muito depois. Agora é a sua vez! Leve cada plano para o combinado certo e siga a seta do dinheiro.",
+      "audioScript": "[curious] Guardar na poupança é um jeito de deixar o dinheiro para depois. Emprestar é outro. Pense na escola pública, no posto de saúde e na pracinha da Vila. Quem cuida deles é o governo. E, às vezes, o governo precisa de dinheiro emprestado para fazer essas coisas.\n\n[engaging, energetic, conversational voice] As famílias podem emprestar para ele, e esse combinado se chama título público. Siga a seta com o dedo, junto com a Debinha. O dinheiro sai da família e vai até o cofre do governo, que se chama Tesouro Nacional. No combinado tem uma data, e nessa data o dinheiro volta com um pouco a mais.\n\n[upbeat, encouraging voice] Tem combinado curto, de um ano, e tem combinado comprido, de dez anos. Para uma viagem no ano que vem, qual deles serve? O curto! O comprido só devolve muito depois. Agora é a sua vez! Leve cada plano para o combinado certo e siga a seta do dinheiro.",
+      "screenDirection": "No \"Guardar na poupança é um jeito\", o bolo do aniversário da poupança, pequeno, ao lado de Helena. No \"Pense na escola pública\", a escola, o posto de saúde e a pracinha aparecem um por vez numa rua da Vila. No \"Quem cuida deles é o governo\", um prédio com escadaria e colunas, sem bandeira, brasão ou texto, liga-se aos três por linhas finas. No \"As famílias podem emprestar para ele\", a avó, figurante, segura as fichas e um cartão com a data; Debinha ao lado. No \"Siga a seta com o dedo, junto com a Debinha.\", uma seta tracejada se desenha devagar da avó até o prédio, sem fichas. Pausa de 4 s. No \"O dinheiro sai da família\", as fichas percorrem a seta e chegam ao prédio. No \"que se chama Tesouro Nacional\", dentro do prédio, um cofre recebe as fichas, com o nome Tesouro Nacional. No \"nessa data o dinheiro volta com um pouco a mais\", um calendário com uma data marcada e uma seta de volta tracejada, com uma ficha a mais. No \"Tem combinado curto, de um ano\", duas linhas do tempo: uma curta, com uma marca, e outra comprida, com dez. No \"Para uma viagem no ano que vem, qual deles serve?\", as duas linhas do tempo paradas e uma mala desenhada. Pausa de 3 s. No \"O curto!\", a mala vai para o fim da linha curta. No \"Agora é a sua vez!\", os dois combinados soltos e, ao fundo, a seta da família até o prédio, sem destaque em ninguém.",
       "optionalActivity": null,
       "source": "S13 p.43 a 44; S14 p.40 a 41; Tesouro Direto/Reserva, consulta12/12/2026",
       "presentationPlan": {
@@ -760,7 +1064,7 @@
         "writtenAnswerRequired": false
       }
     },
-    "lesson": 10,
+    "lesson": 14,
     "position": 2,
     "summary": "Guardar na poupança é um jeito de deixar o dinheiro para depois.",
     "example": "Tem combinado curto, de um ano, e tem combinado comprido, de dez anos.",
@@ -771,19 +1075,95 @@
   },
   {
     "part": {
-      "key": "olitef-explorador-fundamentos-a11-p01",
-      "topic": "cdb",
-      "title": "Empréstimo ou pedacinho?",
-      "objective": "Seguir a seta até quem recebeu o dinheiro e separar o empréstimo, que precisa ser devolvido, do pedacinho de uma empresa.",
+      "key": "olitef-explorador-fundamentos-a15-p01",
+      "topic": "educa",
+      "title": "Um título para os estudos",
+      "objective": "Conhecer o Tesouro Direto e o Educa+, que devolve o dinheiro mês a mês durante cinco anos, sem garantir vaga.",
       "macro": "MA02/MT02",
       "voiceTags": [
         "[upbeat, welcoming voice]",
         "[engaging, energetic, conversational voice]",
         "[thoughtful]"
       ],
-      "script": "A avó de Debinha usou fichas de dois jeitos. No primeiro, ela emprestou dez fichas para a padaria comprar um forno. Olha a seta: as fichas saem da avó e chegam à padaria. Quem combinou devolver? A padaria! Foi ela que pegou emprestado.\n\nO segundo jeito é diferente. A fábrica de bicicletas da Vila foi dividida em pedacinhos, como uma pizza em fatias, e a avó comprou uma fatia. Aqui ninguém combinou devolver. A avó ficou com um pedacinho da fábrica.\n\nSe a fábrica vai bem, esse pedacinho pode valer mais. Se ela vai mal, pode valer menos. Então a diferença é esta: no empréstimo, alguém precisa devolver, e quem compra um pedacinho vira um dos donos.",
-      "audioScript": "[upbeat, welcoming voice] A avó de Debinha usou fichas de dois jeitos. No primeiro, ela emprestou dez fichas para a padaria comprar um forno. Olha a seta: as fichas saem da avó e chegam à padaria. Quem combinou devolver? A padaria! Foi ela que pegou emprestado.\n\n[engaging, energetic, conversational voice] O segundo jeito é diferente. A fábrica de bicicletas da Vila foi dividida em pedacinhos, como uma pizza em fatias, e a avó comprou uma fatia. Aqui ninguém combinou devolver. A avó ficou com um pedacinho da fábrica.\n\n[thoughtful] Se a fábrica vai bem, esse pedacinho pode valer mais. Se ela vai mal, pode valer menos. Então a diferença é esta: no empréstimo, alguém precisa devolver, e quem compra um pedacinho vira um dos donos.",
-      "screenDirection": "No \"A avó de Debinha usou fichas de dois jeitos\", mesa da casa: a avó, figurante, mostra dois cartões virados; Debinha se debruça na mesa. Helena entra pela esquerda. No \"ela emprestou dez fichas para a padaria comprar um forno\", o primeiro cartão vira e mostra a padaria com um forno. No \"Olha a seta\", uma seta sai da mão da avó carregando fichas e chega à padaria. No \"Quem combinou devolver?\", a avó de um lado e a padaria do outro, com o mesmo destaque. Pausa de 3 s. No \"A padaria! Foi ela que pegou emprestado\", uma seta de volta tracejada sai da padaria em direção à avó. No \"O segundo jeito é diferente\", o segundo cartão vira e mostra a fábrica de bicicletas. No \"como uma pizza em fatias\", meme vetorial de 2 s: a fábrica dividida em fatias, como uma pizza, e uma fatia saindo. No \"Aqui ninguém combinou devolver\", a avó segura a fatia; nenhuma seta de volta aparece. No \"esse pedacinho pode valer mais\", a fatia com uma seta para cima e, depois, com uma seta para baixo. No \"a diferença é esta\", os dois cartões lado a lado: um com a seta de volta, o outro com a fatia.",
+      "script": "A família de Dedé quer guardar dinheiro para os estudos dele, lá na frente. Eu quero estudar os dinossauros! Uma escolha é emprestar para o governo, com um título público. A compra é feita pela internet, por um adulto, num programa chamado Tesouro Direto. É como uma loja que só vende títulos públicos.\n\nNessa loja tem um título pensado para os estudos. Ele se chama Educa Mais. A família guarda um pouco por vez, durante muitos anos. Depois, a partir de uma data combinada, o dinheiro volta mês a mês, durante cinco anos, com um pouco a mais. É como receber uma mesada para estudar. Essa mesada dura para sempre? Não! Dura cinco anos e acaba.\n\nO Educa Mais ajuda a pagar os estudos, mas não garante a vaga na faculdade. São duas coisas diferentes: ter o dinheiro e conseguir a vaga.",
+      "audioScript": "[upbeat, welcoming voice] A família de Dedé quer guardar dinheiro para os estudos dele, lá na frente. Eu quero estudar os dinossauros! Uma escolha é emprestar para o governo, com um título público. A compra é feita pela internet, por um adulto, num programa chamado Tesouro Direto. É como uma loja que só vende títulos públicos.\n\n[engaging, energetic, conversational voice] Nessa loja tem um título pensado para os estudos. Ele se chama Educa Mais. A família guarda um pouco por vez, durante muitos anos. Depois, a partir de uma data combinada, o dinheiro volta mês a mês, durante cinco anos, com um pouco a mais. É como receber uma mesada para estudar. Essa mesada dura para sempre? Não! Dura cinco anos e acaba.\n\n[thoughtful] O Educa Mais ajuda a pagar os estudos, mas não garante a vaga na faculdade. São duas coisas diferentes: ter o dinheiro e conseguir a vaga.",
+      "screenDirection": "No \"A família de Dedé quer guardar dinheiro para os estudos dele\", mesa de casa: Dedé com um livro de dinossauros e a avó, figurante, ao lado. Helena entra pela esquerda. No \"Eu quero estudar os dinossauros!\", Dedé fala e levanta o livro dos dinossauros. No \"num programa chamado Tesouro Direto\", a tela do computador mostra uma loja desenhada com prateleiras de cartões, sem marca nem botão; a avó usa o computador. No \"Ele se chama Educa Mais\", um cartão da prateleira vem para a frente, com um chapéu de formatura e o nome Educa+. No \"A família guarda um pouco por vez\", uma linha do tempo comprida: na primeira parte, fichas entram aos poucos, e Dedé cresce. No \"o dinheiro volta mês a mês\", na segunda parte da linha, uma ficha volta a cada mês; cinco faixas marcam os cinco anos. No \"Essa mesada dura para sempre?\", a linha do tempo parada, com a ponta escondida atrás de uma nuvem. Pausa de 3 s. No \"Dura cinco anos e acaba\", a nuvem sai: depois da quinta faixa, nenhuma ficha volta. No \"não garante a vaga na faculdade\", de um lado, as fichas; do outro, Dedé estudando, com um caderno aberto.",
+      "optionalActivity": null,
+      "source": "S13 p.43 a 44; Tesouro Direto, Tesouro Educa+, consulta 24/12/2026",
+      "presentationPlan": {
+        "learnerIndependentReadingRequired": false,
+        "teacherGuidanceInAudio": false,
+        "visualBeats": [
+          "A família de Dedé quer guardar dinheiro para os estudos dele, lá na frente",
+          "Nessa loja tem um título pensado para os estudos",
+          "O Educa Mais ajuda a pagar os estudos, mas não garante a vaga na faculdade"
+        ],
+        "primaryRepresentation": "imagem, sequência curta e leitura de apoio",
+        "writtenAnswerRequired": false
+      }
+    },
+    "lesson": 15,
+    "position": 1,
+    "summary": "A família de Dedé quer guardar dinheiro para os estudos dele, lá na frente.",
+    "example": "O Educa Mais ajuda a pagar os estudos, mas não garante a vaga na faculdade.",
+    "takeaway": "Mostre o que mudou. Depois, explique sua escolha.",
+    "presentation": "imagem-conduz-a-compreensao",
+    "independentReadingRequired": false,
+    "wordBudget": 85
+  },
+  {
+    "part": {
+      "key": "olitef-explorador-fundamentos-a15-p02",
+      "topic": "cdb",
+      "title": "CDB: emprestar para o banco",
+      "objective": "Reconhecer o CDB como um empréstimo para o banco e comparar com o título público pela seta do dinheiro.",
+      "macro": "MA02/MT02",
+      "voiceTags": [
+        "[curious]",
+        "[engaging, energetic, conversational voice]",
+        "[upbeat, encouraging voice]"
+      ],
+      "script": "No Tesouro Direto, quem pega emprestado é o governo. Mas um banco também pode pegar. A avó de Debinha entregou dez fichas a um banco da Vila. O banco combinou uma data para devolver, com um juro a mais. Esse empréstimo para o banco se chama CDB.\n\nOlha a seta: as fichas saem da avó e chegam ao banco. Quem precisa devolver no dia combinado, a avó ou o banco? O banco! Foi ele que ficou com o dinheiro. No título público, a seta chega ao Tesouro Nacional, e quem devolve é o governo.\n\nOs dois são renda fixa, porque a regra é combinada no começo. O que muda é quem pegou emprestado. Agora é a sua vez! Acompanhe a mesada do Educa Mais e depois siga cada seta até quem devolve.",
+      "audioScript": "[curious] No Tesouro Direto, quem pega emprestado é o governo. Mas um banco também pode pegar. A avó de Debinha entregou dez fichas a um banco da Vila. O banco combinou uma data para devolver, com um juro a mais. Esse empréstimo para o banco se chama CDB.\n\n[engaging, energetic, conversational voice] Olha a seta: as fichas saem da avó e chegam ao banco. Quem precisa devolver no dia combinado, a avó ou o banco? O banco! Foi ele que ficou com o dinheiro. No título público, a seta chega ao Tesouro Nacional, e quem devolve é o governo.\n\n[upbeat, encouraging voice] Os dois são renda fixa, porque a regra é combinada no começo. O que muda é quem pegou emprestado. Agora é a sua vez! Acompanhe a mesada do Educa Mais e depois siga cada seta até quem devolve.",
+      "screenDirection": "No \"No Tesouro Direto, quem pega emprestado é o governo\", a seta até o cofre do governo, pequena, ao lado de Helena. No \"A avó de Debinha entregou dez fichas a um banco da Vila\", balcão de um banco, sem nome nem logotipo: a avó, figurante, entrega dez fichas; Debinha ao lado. No \"Esse empréstimo para o banco se chama CDB\", um cartão com a sigla CDB, a data marcada e uma ficha a mais. No \"Olha a seta\", as fichas percorrem a seta da avó até o banco. No \"Quem precisa devolver no dia combinado, a avó ou o banco?\", a avó de um lado e o banco do outro, com o mesmo destaque. Pausa de 3 s. No \"O banco! Foi ele\", uma seta de volta tracejada sai do banco em direção à avó. No \"No título público, a seta chega ao Tesouro Nacional\", as duas setas lado a lado: uma chega ao banco, com CDB, e a outra chega ao cofre do governo, com título público. No \"Os dois são renda fixa\", um laço junta os dois cartões, com as palavras renda fixa. No \"Agora é a sua vez!\", as duas setas de ida paradas e os lugares de quem devolve vazios.",
+      "optionalActivity": null,
+      "source": "S13 p.44 a 45; provas2024 N1 Q10,2025 N3 Q18",
+      "presentationPlan": {
+        "learnerIndependentReadingRequired": false,
+        "teacherGuidanceInAudio": false,
+        "visualBeats": [
+          "No Tesouro Direto, quem pega emprestado é o governo",
+          "Olha a seta: as fichas saem da avó e chegam ao banco",
+          "Os dois são renda fixa, porque a regra é combinada no começo"
+        ],
+        "primaryRepresentation": "imagem, sequência curta e leitura de apoio",
+        "writtenAnswerRequired": false
+      }
+    },
+    "lesson": 15,
+    "position": 2,
+    "summary": "No Tesouro Direto, quem pega emprestado é o governo.",
+    "example": "Os dois são renda fixa, porque a regra é combinada no começo.",
+    "takeaway": "Mostre o que mudou. Depois, explique sua escolha.",
+    "presentation": "imagem-conduz-a-compreensao",
+    "independentReadingRequired": false,
+    "wordBudget": 85
+  },
+  {
+    "part": {
+      "key": "olitef-explorador-fundamentos-a16-p01",
+      "topic": "debenture",
+      "title": "Debênture ou pedacinho?",
+      "objective": "Reconhecer a debênture como empréstimo para uma empresa e separar esse empréstimo do pedacinho da empresa.",
+      "macro": "MA02/MT02",
+      "voiceTags": [
+        "[upbeat, welcoming voice]",
+        "[engaging, energetic, conversational voice]",
+        "[thoughtful]"
+      ],
+      "script": "A avó de Debinha usou fichas de dois jeitos. No primeiro, ela emprestou dez fichas para a fábrica de bicicletas comprar uma máquina. Olha a seta: as fichas saem da avó e chegam à fábrica. Quem combinou devolver? A fábrica! Foi ela que pegou emprestado. O papel desse empréstimo para uma empresa se chama debênture.\n\nO segundo jeito é diferente. A fábrica também foi dividida em pedacinhos, como uma pizza em fatias, e a avó comprou uma fatia. Aqui ninguém combinou devolver. A avó ficou com um pedacinho da fábrica.\n\nSe a fábrica vai bem, esse pedacinho pode valer mais. Se ela vai mal, pode valer menos. Então a diferença é esta: na debênture, a empresa precisa devolver, e quem compra um pedacinho vira um dos donos.",
+      "audioScript": "[upbeat, welcoming voice] A avó de Debinha usou fichas de dois jeitos. No primeiro, ela emprestou dez fichas para a fábrica de bicicletas comprar uma máquina. Olha a seta: as fichas saem da avó e chegam à fábrica. Quem combinou devolver? A fábrica! Foi ela que pegou emprestado. O papel desse empréstimo para uma empresa se chama debênture.\n\n[engaging, energetic, conversational voice] O segundo jeito é diferente. A fábrica também foi dividida em pedacinhos, como uma pizza em fatias, e a avó comprou uma fatia. Aqui ninguém combinou devolver. A avó ficou com um pedacinho da fábrica.\n\n[thoughtful] Se a fábrica vai bem, esse pedacinho pode valer mais. Se ela vai mal, pode valer menos. Então a diferença é esta: na debênture, a empresa precisa devolver, e quem compra um pedacinho vira um dos donos.",
+      "screenDirection": "No \"A avó de Debinha usou fichas de dois jeitos\", mesa da casa: a avó, figurante, mostra dois cartões virados; Debinha se debruça na mesa. Helena entra pela esquerda. No \"ela emprestou dez fichas para a fábrica de bicicletas comprar uma máquina\", o primeiro cartão vira e mostra a fábrica de bicicletas com uma máquina nova. No \"Olha a seta\", uma seta sai da mão da avó carregando fichas e chega à fábrica. No \"Quem combinou devolver?\", a avó de um lado e a fábrica do outro, com o mesmo destaque. Pausa de 3 s. No \"A fábrica! Foi ela que pegou emprestado\", uma seta de volta tracejada sai da fábrica em direção à avó. No \"se chama debênture\", a palavra debênture aparece no primeiro cartão, embaixo da seta de volta. No \"O segundo jeito é diferente\", o segundo cartão vira e mostra a mesma fábrica, dividida em pedacinhos. No \"como uma pizza em fatias\", meme vetorial de 2 s: a fábrica dividida em fatias, como uma pizza, e uma fatia saindo. No \"Aqui ninguém combinou devolver\", a avó segura a fatia; nenhuma seta de volta aparece. No \"esse pedacinho pode valer mais\", a fatia com uma seta para cima e, depois, com uma seta para baixo. No \"a diferença é esta\", os dois cartões lado a lado: um com a seta de volta, o outro com a fatia.",
       "optionalActivity": null,
       "source": "S13 p.44 a 45; provas2024 N1 Q10,2025 N3 Q18",
       "presentationPlan": {
@@ -798,7 +1178,7 @@
         "writtenAnswerRequired": false
       }
     },
-    "lesson": 11,
+    "lesson": 16,
     "position": 1,
     "summary": "A avó de Debinha usou fichas de dois jeitos.",
     "example": "Se a fábrica vai bem, esse pedacinho pode valer mais.",
@@ -809,37 +1189,37 @@
   },
   {
     "part": {
-      "key": "olitef-explorador-fundamentos-a11-p02",
+      "key": "olitef-explorador-fundamentos-a16-p02",
       "topic": "garantias",
-      "title": "Uma proteção com regras",
-      "objective": "Reconhecer que uma proteção vale para algumas coisas e não para outras e que a regra precisa ser conferida.",
+      "title": "FGC: um escudo com regras",
+      "objective": "Reconhecer o FGC como uma proteção que vale para alguns combinados, até um limite, e saber que a cooperativa de crédito tem outra proteção.",
       "macro": "MA02/MT02",
       "voiceTags": [
         "[curious]",
         "[engaging, energetic, conversational voice]",
         "[upbeat, encouraging voice]"
       ],
-      "script": "No empréstimo, alguém precisa devolver. No dinheiro guardado no banco, também. Mas o que acontece se um banco fechar e não conseguir devolver? Para isso existe uma proteção. Ela funciona como um escudo: se o banco não consegue, o escudo devolve o dinheiro guardado, até um limite.\n\nSó que esse escudo não protege tudo, e a regra diz o que fica dentro e o que fica fora. É como o capacete da bicicleta: ele protege a cabeça, mas não protege o joelho. Quem anda de bicicleta sabe disso e põe também a joelheira.\n\nNa vitrine de um banco da Vila aparecem vários cartões, um ao lado do outro. Para saber quais têm o escudo, é preciso conferir a regra. Agora é a sua vez! Ouça a regra do escudo e separe os cartões: com o escudo ou sem o escudo.",
-      "audioScript": "[curious] No empréstimo, alguém precisa devolver. No dinheiro guardado no banco, também. Mas o que acontece se um banco fechar e não conseguir devolver? Para isso existe uma proteção. Ela funciona como um escudo: se o banco não consegue, o escudo devolve o dinheiro guardado, até um limite.\n\n[engaging, energetic, conversational voice] Só que esse escudo não protege tudo, e a regra diz o que fica dentro e o que fica fora. É como o capacete da bicicleta: ele protege a cabeça, mas não protege o joelho. Quem anda de bicicleta sabe disso e põe também a joelheira.\n\n[upbeat, encouraging voice] Na vitrine de um banco da Vila aparecem vários cartões, um ao lado do outro. Para saber quais têm o escudo, é preciso conferir a regra. Agora é a sua vez! Ouça a regra do escudo e separe os cartões: com o escudo ou sem o escudo.",
-      "screenDirection": "No \"No empréstimo, alguém precisa devolver\", o cartão da padaria com a seta de volta, pequeno, ao lado de Helena. No \"Mas o que acontece se um banco fechar e não conseguir devolver?\", um banco desenhado, sem nome nem logotipo, com a porta fechada; a seta de volta se apaga. Pausa de 3 s. No \"Ela funciona como um escudo\", um escudo grande desce e cobre as fichas guardadas; a seta de volta reaparece, saindo dele. No \"esse escudo não protege tudo\", o escudo encolhe até o tamanho das fichas guardadas. No \"É como o capacete da bicicleta\", Debinha de bicicleta, com capacete. No \"põe também a joelheira\", Debinha põe a joelheira e sai pedalando. No \"Na vitrine de um banco da Vila\", vitrine com três cartões virados, um ao lado do outro. No \"Agora é a sua vez!\", o escudo parado acima da vitrine e dois espaços vazios embaixo, um com o escudo e outro sem.",
+      "script": "Na debênture, quem devolve é a empresa. Na poupança e no CDB, é o banco. Mas o que acontece se um banco fechar e não conseguir devolver? Para isso existe uma proteção chamada FGC. Ela funciona como um escudo: se o banco não consegue, o escudo devolve o dinheiro guardado, até um limite.\n\nSó que esse escudo não protege tudo, e a regra diz o que fica dentro e o que fica fora. É como o capacete da bicicleta: ele protege a cabeça, mas não protege o joelho. Quem anda de bicicleta sabe disso e põe também a joelheira.\n\nE a cooperativa de crédito? Ela parece um banco, mas os donos são as próprias pessoas que guardam dinheiro lá. Ela tem outro escudo, só das cooperativas. Agora é a sua vez! Ouça a regra do FGC e separe os cartões: com o escudo ou sem o escudo.",
+      "audioScript": "[curious] Na debênture, quem devolve é a empresa. Na poupança e no CDB, é o banco. Mas o que acontece se um banco fechar e não conseguir devolver? Para isso existe uma proteção chamada FGC. Ela funciona como um escudo: se o banco não consegue, o escudo devolve o dinheiro guardado, até um limite.\n\n[engaging, energetic, conversational voice] Só que esse escudo não protege tudo, e a regra diz o que fica dentro e o que fica fora. É como o capacete da bicicleta: ele protege a cabeça, mas não protege o joelho. Quem anda de bicicleta sabe disso e põe também a joelheira.\n\n[upbeat, encouraging voice] E a cooperativa de crédito? Ela parece um banco, mas os donos são as próprias pessoas que guardam dinheiro lá. Ela tem outro escudo, só das cooperativas. Agora é a sua vez! Ouça a regra do FGC e separe os cartões: com o escudo ou sem o escudo.",
+      "screenDirection": "No \"Na debênture, quem devolve é a empresa\", o cartão da debênture com a seta de volta, pequeno, ao lado de Helena. No \"Mas o que acontece se um banco fechar e não conseguir devolver?\", um banco desenhado, sem nome nem logotipo, com a porta fechada; a seta de volta se apaga. Pausa de 3 s. No \"existe uma proteção chamada FGC\", a sigla FGC aparece no meio de um escudo ainda pequeno. No \"Ela funciona como um escudo\", um escudo grande desce e cobre as fichas guardadas; a seta de volta reaparece, saindo dele. No \"esse escudo não protege tudo\", o escudo encolhe até o tamanho das fichas guardadas. No \"É como o capacete da bicicleta\", Debinha de bicicleta, com capacete. No \"põe também a joelheira\", Debinha põe a joelheira e sai pedalando. No \"E a cooperativa de crédito?\", uma casa da Vila com o nome cooperativa; as pessoas que guardam dinheiro lá, figurantes, dão as mãos em volta dela. No \"Ela tem outro escudo, só das cooperativas\", dois escudos lado a lado, de formas diferentes: um com a sigla FGC, sobre o banco, e outro sobre a cooperativa. No \"Agora é a sua vez!\", a vitrine do banco com três cartões virados, o escudo do FGC em cima e dois espaços vazios embaixo, um com o escudo e outro sem.",
       "optionalActivity": null,
       "source": "S13 p.41 a 42; FGC Sobre Garantia, consulta12/12/2026",
       "presentationPlan": {
         "learnerIndependentReadingRequired": false,
         "teacherGuidanceInAudio": false,
         "visualBeats": [
-          "No empréstimo, alguém precisa devolver",
+          "Na debênture, quem devolve é a empresa",
           "Só que esse escudo não protege tudo, e a regra diz o que fica dentro e o que fica fora",
-          "Na vitrine de um banco da Vila aparecem vários cartões, um ao lado do outro"
+          "E a cooperativa de crédito? Ela parece um banco, mas os donos são as próprias pessoas que guardam dinheiro lá"
         ],
         "primaryRepresentation": "imagem, sequência curta e leitura de apoio",
         "writtenAnswerRequired": false
       }
     },
-    "lesson": 11,
+    "lesson": 16,
     "position": 2,
-    "summary": "No empréstimo, alguém precisa devolver.",
-    "example": "Na vitrine de um banco da Vila aparecem vários cartões, um ao lado do outro.",
+    "summary": "Na debênture, quem devolve é a empresa.",
+    "example": "E a cooperativa de crédito?",
     "takeaway": "Mostre o que mudou. Depois, explique sua escolha.",
     "presentation": "imagem-conduz-a-compreensao",
     "independentReadingRequired": false,
@@ -847,15 +1227,15 @@
   },
   {
     "part": {
-      "key": "olitef-explorador-fundamentos-a12-p01",
+      "key": "olitef-explorador-fundamentos-a17-p01",
       "topic": "acoes",
-      "title": "Um pedacinho da empresa",
-      "objective": "Reconhecer a ação como um pedacinho de uma empresa cujo preço pode subir ou cair, sem promessa de ganho.",
+      "title": "Ação: um pedacinho da empresa",
+      "objective": "Reconhecer a ação como um pedacinho de uma empresa cujo preço pode subir ou cair e conhecer o nome renda variável.",
       "macro": "MA03/MT01",
       "voiceTags": ["[upbeat, welcoming voice]", "[interested, animated voice]", "[thoughtful]"],
-      "script": "O pedacinho de uma empresa tem um nome: ação. Imagine que a sorveteria da Vila foi dividida em muitos pedacinhos, e Debinha comprou um por dez fichas. Agora eu sou dona da sorveteria! Dona de uma partezinha, Debinha.\n\nSó que o preço desse pedacinho pode mudar. Se chega o verão e a sorveteria vende muito, ele pode passar para doze fichas. Se vem o frio e ela vende pouco, ele pode passar para oito. Em qual dos dois caminhos o preço caiu?\n\nNo caminho do frio! Oito é menos do que as dez do começo. E ninguém sabe antes qual caminho vem. Por isso, quem compra um pedacinho de uma empresa pode ganhar e também pode perder, e ninguém pode prometer que vai dar certo.",
-      "audioScript": "[upbeat, welcoming voice] O pedacinho de uma empresa tem um nome: ação. Imagine que a sorveteria da Vila foi dividida em muitos pedacinhos, e Debinha comprou um por dez fichas. Agora eu sou dona da sorveteria! Dona de uma partezinha, Debinha.\n\n[interested, animated voice] Só que o preço desse pedacinho pode mudar. Se chega o verão e a sorveteria vende muito, ele pode passar para doze fichas. Se vem o frio e ela vende pouco, ele pode passar para oito. Em qual dos dois caminhos o preço caiu?\n\n[thoughtful] No caminho do frio! Oito é menos do que as dez do começo. E ninguém sabe antes qual caminho vem. Por isso, quem compra um pedacinho de uma empresa pode ganhar e também pode perder, e ninguém pode prometer que vai dar certo.",
-      "screenDirection": "No \"O pedacinho de uma empresa tem um nome: ação\", a fatia da aula anterior aparece por um instante no canto. No \"Imagine que a sorveteria da Vila foi dividida em muitos pedacinhos\", a fachada da sorveteria se divide em pedacinhos, como um quebra-cabeça. No \"Debinha comprou um por dez fichas\", um pedacinho vai para a mão de Debinha, e dez fichas vão para o balcão. No \"Agora eu sou dona da sorveteria!\", Debinha fala, segurando o pedacinho no alto; a fachada continua dividida em pedacinhos. No \"Só que o preço desse pedacinho pode mudar\", do pedacinho saem dois caminhos, um para cima e outro para baixo. No \"Se chega o verão\", caminho de cima: sol, fila na sorveteria e doze fichas na mesma escala das dez. No \"Se vem o frio\", caminho de baixo: casacos e cachecóis, a sorveteria vazia e oito fichas. No \"Em qual dos dois caminhos o preço caiu?\", os dois caminhos parados, com o mesmo destaque. Pausa de 3 s. No \"No caminho do frio!\", as oito fichas ficam lado a lado com as dez, por pares; as duas sem par ganham contorno. No \"ninguém sabe antes qual caminho vem\", um ponto de interrogação no céu; os dois caminhos piscam juntos, com o mesmo destaque. No \"ninguém pode prometer que vai dar certo\", Debinha guarda o pedacinho no bolso e olha a sorveteria.",
+      "script": "O pedacinho de uma empresa tem um nome: ação. Imagine que a sorveteria da Vila foi dividida em muitos pedacinhos, e Debinha comprou um por dez fichas. Agora eu sou dona da sorveteria! Dona de uma partezinha, Debinha.\n\nSó que o preço desse pedacinho pode mudar. Se chega o verão e a sorveteria vende muito, ele pode passar para doze fichas. Se vem o frio e ela vende pouco, ele pode passar para oito. Em qual dos dois caminhos o preço caiu?\n\nNo caminho do frio! Oito é menos do que as dez do começo. E ninguém sabe antes qual caminho vem. Por isso a ação é renda variável: o resultado varia. Quem compra pode ganhar e também pode perder. Esse é o risco, e ninguém pode prometer que vai dar certo.",
+      "audioScript": "[upbeat, welcoming voice] O pedacinho de uma empresa tem um nome: ação. Imagine que a sorveteria da Vila foi dividida em muitos pedacinhos, e Debinha comprou um por dez fichas. Agora eu sou dona da sorveteria! Dona de uma partezinha, Debinha.\n\n[interested, animated voice] Só que o preço desse pedacinho pode mudar. Se chega o verão e a sorveteria vende muito, ele pode passar para doze fichas. Se vem o frio e ela vende pouco, ele pode passar para oito. Em qual dos dois caminhos o preço caiu?\n\n[thoughtful] No caminho do frio! Oito é menos do que as dez do começo. E ninguém sabe antes qual caminho vem. Por isso a ação é renda variável: o resultado varia. Quem compra pode ganhar e também pode perder. Esse é o risco, e ninguém pode prometer que vai dar certo.",
+      "screenDirection": "No \"O pedacinho de uma empresa tem um nome: ação\", a fatia da aula anterior aparece por um instante no canto. No \"Imagine que a sorveteria da Vila foi dividida em muitos pedacinhos\", a fachada da sorveteria se divide em pedacinhos, como um quebra-cabeça. No \"Debinha comprou um por dez fichas\", um pedacinho vai para a mão de Debinha, e dez fichas vão para o balcão. No \"Agora eu sou dona da sorveteria!\", Debinha fala, segurando o pedacinho no alto; a fachada continua dividida em pedacinhos. No \"Só que o preço desse pedacinho pode mudar\", do pedacinho saem dois caminhos, um para cima e outro para baixo. No \"Se chega o verão\", caminho de cima: sol, fila na sorveteria e doze fichas na mesma escala das dez. No \"Se vem o frio\", caminho de baixo: casacos e cachecóis, a sorveteria vazia e oito fichas. No \"Em qual dos dois caminhos o preço caiu?\", os dois caminhos parados, com o mesmo destaque. Pausa de 3 s. No \"No caminho do frio!\", as oito fichas ficam lado a lado com as dez, por pares; as duas sem par ganham contorno. No \"ninguém sabe antes qual caminho vem\", um ponto de interrogação no céu; os dois caminhos piscam juntos, com o mesmo destaque. No \"Por isso a ação é renda variável\", as palavras renda variável aparecem entre os dois caminhos. No \"ninguém pode prometer que vai dar certo\", Debinha guarda o pedacinho no bolso e olha a sorveteria.",
       "optionalActivity": null,
       "source": "S13 p.46 a 49; S14 p.43 a 46; simulado2025 N1 Q20",
       "presentationPlan": {
@@ -870,7 +1250,7 @@
         "writtenAnswerRequired": false
       }
     },
-    "lesson": 12,
+    "lesson": 17,
     "position": 1,
     "summary": "O pedacinho de uma empresa tem um nome: ação.",
     "example": "No caminho do frio!",
@@ -881,37 +1261,37 @@
   },
   {
     "part": {
-      "key": "olitef-explorador-fundamentos-a12-p02",
-      "topic": "bolsa",
-      "title": "A feira e o placar",
-      "objective": "Distinguir a bolsa, o lugar onde se compram e vendem ações, de um número que resume como foi o grupo inteiro.",
-      "macro": "MA03/MT02 a 03",
+      "key": "olitef-explorador-fundamentos-a17-p02",
+      "topic": "dividendo",
+      "title": "Dividendo: uma parte do lucro",
+      "objective": "Entender o dividendo como uma parte do lucro que a empresa divide entre os donos e que não é garantida.",
+      "macro": "MA03/MT01",
       "voiceTags": [
         "[upbeat, welcoming voice]",
         "[engaging, energetic, conversational voice]",
         "[upbeat, encouraging voice]"
       ],
-      "script": "O preço de um pedacinho de empresa pode subir ou cair. E as pessoas compram e vendem esses pedacinhos num lugar parecido com uma feira, só que organizado por computadores: a bolsa de valores. Lá, quem quer vender encontra quem quer comprar.\n\nNo fim do dia, um número só conta como foi um grupo de empresas. Ele funciona como o placar de um time. Olha este placar: o time fez três gols. Dá para saber quem fez cada gol? Não dá! O placar conta como foi o time inteiro, e não o que cada jogador fez.\n\nEntão são duas coisas diferentes: a feira é um lugar, e o placar é um número que resume. Agora é a sua vez! Leve cada cartão para o grupo certo: lugar ou número.",
-      "audioScript": "[upbeat, welcoming voice] O preço de um pedacinho de empresa pode subir ou cair. E as pessoas compram e vendem esses pedacinhos num lugar parecido com uma feira, só que organizado por computadores: a bolsa de valores. Lá, quem quer vender encontra quem quer comprar.\n\n[engaging, energetic, conversational voice] No fim do dia, um número só conta como foi um grupo de empresas. Ele funciona como o placar de um time. Olha este placar: o time fez três gols. Dá para saber quem fez cada gol? Não dá! O placar conta como foi o time inteiro, e não o que cada jogador fez.\n\n[upbeat, encouraging voice] Então são duas coisas diferentes: a feira é um lugar, e o placar é um número que resume. Agora é a sua vez! Leve cada cartão para o grupo certo: lugar ou número.",
-      "screenDirection": "No \"O preço de um pedacinho de empresa pode subir ou cair\", os dois caminhos da sorveteria, pequenos, ao lado de Helena. No \"num lugar parecido com uma feira\", uma feira com barracas em que figurantes trocam cartões de pedacinhos; logo depois ela vira um painel de computadores fictício, sem botão de compra. No \"a bolsa de valores\", um contorno tracejado envolve a feira inteira. No \"um número só conta como foi um grupo de empresas\", sobre a feira, um painel com um número e o desenho de um grupo de lojas. No \"Olha este placar: o time fez três gols\", um placar de futebol com o número 3; embaixo, cinco jogadores de costas, lado a lado. No \"Dá para saber quem fez cada gol?\", o placar com o 3 e os jogadores de costas, parados. Pausa de 3 s. No \"Não dá!\", um ponto de interrogação sobre cada jogador; o placar não muda. No \"a feira é um lugar, e o placar é um número\", a feira de um lado e o placar do outro, na mesma escala. No \"Agora é a sua vez!\", dois espaços vazios, um com o desenho de um lugar no mapa e outro com o de um número.",
+      "script": "O preço da ação pode subir ou cair. E tem mais uma coisa que pode acontecer com quem é dono de um pedacinho. No verão, a sorveteria vendeu muito. Ela pagou as frutas, a luz e quem trabalha lá, e ainda sobraram fichas. O que sobra depois de pagar tudo se chama lucro.\n\nA sorveteria guardou uma parte do lucro para comprar uma máquina nova e dividiu a outra parte entre os donos. Essa parte dividida se chama dividendo. Debinha recebeu uma ficha. Vou ganhar uma ficha todo mês! Será que dá para ter certeza? Não dá!\n\nNo inverno, a sorveteria pode vender pouco e não ter lucro para dividir. O dividendo não é uma mesada combinada: ele depende de como a empresa vai. Agora é a sua vez! Abra os dois caminhos da ação e depois veja quando teve dividendo.",
+      "audioScript": "[upbeat, welcoming voice] O preço da ação pode subir ou cair. E tem mais uma coisa que pode acontecer com quem é dono de um pedacinho. No verão, a sorveteria vendeu muito. Ela pagou as frutas, a luz e quem trabalha lá, e ainda sobraram fichas. O que sobra depois de pagar tudo se chama lucro.\n\n[engaging, energetic, conversational voice] A sorveteria guardou uma parte do lucro para comprar uma máquina nova e dividiu a outra parte entre os donos. Essa parte dividida se chama dividendo. Debinha recebeu uma ficha. Vou ganhar uma ficha todo mês! Será que dá para ter certeza? Não dá!\n\n[upbeat, encouraging voice] No inverno, a sorveteria pode vender pouco e não ter lucro para dividir. O dividendo não é uma mesada combinada: ele depende de como a empresa vai. Agora é a sua vez! Abra os dois caminhos da ação e depois veja quando teve dividendo.",
+      "screenDirection": "No \"O preço da ação pode subir ou cair\", os dois caminhos da sorveteria, pequenos, ao lado de Helena. No \"No verão, a sorveteria vendeu muito\", verão na sorveteria: sol, fila e o balcão com muitas fichas. No \"Ela pagou as frutas, a luz e quem trabalha lá\", as fichas do balcão vão para três contas, uma por palavra falada, e um grupo fica na mesa. No \"O que sobra depois de pagar tudo se chama lucro\", o grupo que ficou ganha contorno e a palavra lucro. No \"guardou uma parte do lucro para comprar uma máquina nova\", o lucro se separa em dois grupos: um vai para o desenho da máquina e o outro, para os donos dos pedacinhos. No \"Essa parte dividida se chama dividendo\", uma ficha vai para cada dono de pedacinho; Debinha recebe uma, com a palavra dividendo em cima. No \"Vou ganhar uma ficha todo mês!\", Debinha fala, com a ficha na mão. No \"Será que dá para ter certeza?\", um calendário com os próximos meses vazios. Pausa de 3 s. No \"Não dá!\", um ponto de interrogação aparece em cada mês do calendário. No \"No inverno, a sorveteria pode vender pouco\", inverno: casacos, balcão vazio e o lugar do dividendo sem ficha. No \"Agora é a sua vez!\", o verão e o inverno lado a lado, cobertos, com a seta de avançar.",
       "optionalActivity": null,
-      "source": "S13 p.47 a 49; provas2025 N2 Q19 a 20; CVM Fundos de Índice",
+      "source": "S13 p.46 a 49; S14 p.43 a 46; simulado2025 N1 Q20",
       "presentationPlan": {
         "learnerIndependentReadingRequired": false,
         "teacherGuidanceInAudio": false,
         "visualBeats": [
-          "O preço de um pedacinho de empresa pode subir ou cair",
-          "No fim do dia, um número só conta como foi um grupo de empresas",
-          "Então são duas coisas diferentes: a feira é um lugar, e o placar é um número que resume"
+          "O preço da ação pode subir ou cair",
+          "A sorveteria guardou uma parte do lucro para comprar uma máquina nova e dividiu a outra parte entre os donos",
+          "No inverno, a sorveteria pode vender pouco e não ter lucro para dividir"
         ],
         "primaryRepresentation": "imagem, sequência curta e leitura de apoio",
         "writtenAnswerRequired": false
       }
     },
-    "lesson": 12,
+    "lesson": 17,
     "position": 2,
-    "summary": "O preço de um pedacinho de empresa pode subir ou cair.",
-    "example": "Então são duas coisas diferentes: a feira é um lugar, e o placar é um número que resume.",
+    "summary": "O preço da ação pode subir ou cair.",
+    "example": "No inverno, a sorveteria pode vender pouco e não ter lucro para dividir.",
     "takeaway": "Mostre o que mudou. Depois, explique sua escolha.",
     "presentation": "imagem-conduz-a-compreensao",
     "independentReadingRequired": false,
@@ -919,7 +1299,83 @@
   },
   {
     "part": {
-      "key": "olitef-explorador-fundamentos-a13-p01",
+      "key": "olitef-explorador-fundamentos-a18-p01",
+      "topic": "bolsa",
+      "title": "B3: a bolsa do Brasil",
+      "objective": "Reconhecer a bolsa como o lugar em que se compram e vendem ações, saber que a do Brasil é a B3 e separar renda fixa de renda variável.",
+      "macro": "MA03/MT02",
+      "voiceTags": [
+        "[upbeat, welcoming voice]",
+        "[engaging, energetic, conversational voice]",
+        "[thoughtful]"
+      ],
+      "script": "Debinha pensou em vender a ação da sorveteria. Vou vender na porta da minha casa! Só que é difícil achar alguém que queira comprar bem naquela hora. Quando muita gente quer comprar e vender, ajuda ter um lugar de encontro, como a feira.\n\nPara as ações, esse lugar é a bolsa de valores. No Brasil, ela se chama B3. Em vez de barracas, a B3 usa computadores, e lá quem quer vender encontra quem quer comprar. Se muita gente quer comprar a mesma ação, o preço costuma subir ou cair? Subir! E se quase ninguém quer, ele costuma cair.\n\nPor isso a ação é renda variável: ninguém combina antes quanto ela vai render. No CDB e no título público é diferente. A regra do ganho é combinada no começo, e o nome é renda fixa.",
+      "audioScript": "[upbeat, welcoming voice] Debinha pensou em vender a ação da sorveteria. Vou vender na porta da minha casa! Só que é difícil achar alguém que queira comprar bem naquela hora. Quando muita gente quer comprar e vender, ajuda ter um lugar de encontro, como a feira.\n\n[engaging, energetic, conversational voice] Para as ações, esse lugar é a bolsa de valores. No Brasil, ela se chama B3. Em vez de barracas, a B3 usa computadores, e lá quem quer vender encontra quem quer comprar. Se muita gente quer comprar a mesma ação, o preço costuma subir ou cair? Subir! E se quase ninguém quer, ele costuma cair.\n\n[thoughtful] Por isso a ação é renda variável: ninguém combina antes quanto ela vai render. No CDB e no título público é diferente. A regra do ganho é combinada no começo, e o nome é renda fixa.",
+      "screenDirection": "No \"Debinha pensou em vender a ação da sorveteria\", porta da casa: Debinha segura o pedacinho da sorveteria. Helena entra pela esquerda. No \"Vou vender na porta da minha casa!\", Debinha fala e levanta o pedacinho; a rua está vazia. No \"ajuda ter um lugar de encontro, como a feira\", a rua vazia dá lugar a uma feira em que figurantes trocam cartões de pedacinhos. No \"esse lugar é a bolsa de valores\", um contorno tracejado envolve a feira inteira. No \"No Brasil, ela se chama B3\", a feira vira um painel de computadores fictício, sem botão de compra nem logotipo, com o nome B3 escrito em cima. No \"o preço costuma subir ou cair?\", muitas mãos querem o mesmo pedacinho, e a etiqueta está virada. Pausa de 3 s. No \"Subir! E se quase ninguém quer\", a etiqueta vira e sobe; ao lado, outro pedacinho com uma mão só e a etiqueta descendo. No \"Por isso a ação é renda variável\", o pedacinho com duas setas, para cima e para baixo, e as palavras renda variável. No \"No CDB e no título público é diferente\", do outro lado, os cartões do CDB e do título público, com a regra escrita e as palavras renda fixa.",
+      "optionalActivity": null,
+      "source": "S13 p.47 a 49; provas2025 N2 Q19 a 20",
+      "presentationPlan": {
+        "learnerIndependentReadingRequired": false,
+        "teacherGuidanceInAudio": false,
+        "visualBeats": [
+          "Debinha pensou em vender a ação da sorveteria",
+          "Para as ações, esse lugar é a bolsa de valores",
+          "Por isso a ação é renda variável: ninguém combina antes quanto ela vai render"
+        ],
+        "primaryRepresentation": "imagem, sequência curta e leitura de apoio",
+        "writtenAnswerRequired": false
+      }
+    },
+    "lesson": 18,
+    "position": 1,
+    "summary": "Debinha pensou em vender a ação da sorveteria.",
+    "example": "Por isso a ação é renda variável: ninguém combina antes quanto ela vai render.",
+    "takeaway": "Mostre o que mudou. Depois, explique sua escolha.",
+    "presentation": "imagem-conduz-a-compreensao",
+    "independentReadingRequired": false,
+    "wordBudget": 85
+  },
+  {
+    "part": {
+      "key": "olitef-explorador-fundamentos-a18-p02",
+      "topic": "ibovespa",
+      "title": "Ibovespa: o placar do grupo",
+      "objective": "Distinguir a B3, o lugar onde se negociam ações, do Ibovespa, o número que resume como foi um grupo delas.",
+      "macro": "MA03/MT03",
+      "voiceTags": [
+        "[upbeat, welcoming voice]",
+        "[engaging, energetic, conversational voice]",
+        "[upbeat, encouraging voice]"
+      ],
+      "script": "A B3 é o lugar em que as pessoas compram e vendem ações. São muitas empresas, e cada preço vai para um lado. Para contar tudo numa notícia curta, a bolsa usa um placar. Olha este placar de futebol: o time fez três gols. Dá para saber quem fez cada gol? Não dá! O placar conta como foi o time inteiro.\n\nO placar mais famoso da bolsa se chama Ibovespa. Ele é um número que resume como foi um grupo de ações bem negociadas na B3. Se o Ibovespa subiu, o grupo subiu no conjunto. Mesmo assim, a ação de uma das empresas pode ter caído naquele dia.\n\nEntão são duas coisas diferentes: a B3 é um lugar, e o Ibovespa é um número. Agora é a sua vez! Separe renda fixa de renda variável e depois leve cada cartão para o grupo certo: lugar ou número.",
+      "audioScript": "[upbeat, welcoming voice] A B3 é o lugar em que as pessoas compram e vendem ações. São muitas empresas, e cada preço vai para um lado. Para contar tudo numa notícia curta, a bolsa usa um placar. Olha este placar de futebol: o time fez três gols. Dá para saber quem fez cada gol? Não dá! O placar conta como foi o time inteiro.\n\n[engaging, energetic, conversational voice] O placar mais famoso da bolsa se chama Ibovespa. Ele é um número que resume como foi um grupo de ações bem negociadas na B3. Se o Ibovespa subiu, o grupo subiu no conjunto. Mesmo assim, a ação de uma das empresas pode ter caído naquele dia.\n\n[upbeat, encouraging voice] Então são duas coisas diferentes: a B3 é um lugar, e o Ibovespa é um número. Agora é a sua vez! Separe renda fixa de renda variável e depois leve cada cartão para o grupo certo: lugar ou número.",
+      "screenDirection": "No \"A B3 é o lugar em que as pessoas compram e vendem ações\", o painel da parte anterior, pequeno, com o nome B3, ao lado de Helena. No \"cada preço vai para um lado\", muitos pedacinhos de lojas diferentes, uns com a seta para cima e outros com a seta para baixo. No \"Olha este placar de futebol: o time fez três gols\", um placar de futebol com o número 3; embaixo, cinco jogadores de costas, lado a lado. No \"Dá para saber quem fez cada gol?\", o placar com o 3 e os jogadores de costas, parados. Pausa de 3 s. No \"Não dá!\", um ponto de interrogação sobre cada jogador; o placar não muda. No \"O placar mais famoso da bolsa se chama Ibovespa\", o placar muda de lugar e fica sobre um grupo de lojas; o nome Ibovespa aparece embaixo dele. No \"a ação de uma das empresas pode ter caído\", o placar do grupo com a seta para cima e, dentro do grupo, uma loja com a seta para baixo. No \"a B3 é um lugar, e o Ibovespa é um número\", a feira com o nome B3 de um lado e o placar com o nome Ibovespa do outro, na mesma escala. No \"Agora é a sua vez!\", dois espaços vazios, um com o desenho de um lugar no mapa e outro com o de um número.",
+      "optionalActivity": null,
+      "source": "S13 p.47 a 49; provas2025 N2 Q19 a 20; CVM Fundos de Índice",
+      "presentationPlan": {
+        "learnerIndependentReadingRequired": false,
+        "teacherGuidanceInAudio": false,
+        "visualBeats": [
+          "A B3 é o lugar em que as pessoas compram e vendem ações",
+          "O placar mais famoso da bolsa se chama Ibovespa",
+          "Então são duas coisas diferentes: a B3 é um lugar, e o Ibovespa é um número"
+        ],
+        "primaryRepresentation": "imagem, sequência curta e leitura de apoio",
+        "writtenAnswerRequired": false
+      }
+    },
+    "lesson": 18,
+    "position": 2,
+    "summary": "A B3 é o lugar em que as pessoas compram e vendem ações.",
+    "example": "Então são duas coisas diferentes: a B3 é um lugar, e o Ibovespa é um número.",
+    "takeaway": "Mostre o que mudou. Depois, explique sua escolha.",
+    "presentation": "imagem-conduz-a-compreensao",
+    "independentReadingRequired": false,
+    "wordBudget": 85
+  },
+  {
+    "part": {
+      "key": "olitef-explorador-fundamentos-a19-p01",
       "topic": "digital",
       "title": "Pressa, frete e senha",
       "objective": "Comparar ofertas pelo total com o frete, mesmo com pressa no anúncio, e parar diante de um pedido de senha.",
@@ -946,7 +1402,7 @@
         "writtenAnswerRequired": false
       }
     },
-    "lesson": 13,
+    "lesson": 19,
     "position": 1,
     "summary": "Debinha está escolhendo uma mochila pela internet, junto com a avó.",
     "example": "E, de repente, chega uma mensagem: mande a senha em segredo e ganhe desconto!",
@@ -957,7 +1413,7 @@
   },
   {
     "part": {
-      "key": "olitef-explorador-fundamentos-a13-p02",
+      "key": "olitef-explorador-fundamentos-a19-p02",
       "topic": "prova",
       "title": "O que a pergunta pede?",
       "objective": "Perceber que a mesma imagem responde perguntas diferentes, achar a palavra que decide e conferir a resposta.",
@@ -984,7 +1440,7 @@
         "writtenAnswerRequired": false
       }
     },
-    "lesson": 13,
+    "lesson": 19,
     "position": 2,
     "summary": "Parar e olhar com calma também ajuda a responder perguntas.",
     "example": "Com estas mesmas fichas, dá para perguntar quantas ficaram.",

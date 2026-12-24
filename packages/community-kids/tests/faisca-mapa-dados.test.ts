@@ -140,11 +140,11 @@ test('expedição Intermediário no celular: uma fileira por acampamento e parad
     const acampamento = doIntermediario[index] as Acampamento
     fileiras.set(parada.y, (fileiras.get(parada.y) ?? new Set()).add(acampamento))
   })
-  // Cinco fileiras (4, 4, 4, 4 e 2 paradas), cada uma de um acampamento só.
-  expect(fileiras.size).toBe(5)
+  // Oito fileiras (4 paradas em cada), cada uma de um acampamento só.
+  expect(fileiras.size).toBe(8)
   for (const deUma of fileiras.values()) expect(deUma.size).toBe(1)
   // E o Básico continua com 2 paradas por fileira no celular.
-  expect(new Set(desenhoDaExpedicao(360, acampamentos).paradas.map((p) => p.y)).size).toBe(9)
+  expect(new Set(desenhoDaExpedicao(360, acampamentos).paradas.map((p) => p.y)).size).toBe(16)
 })
 
 test('expedição Avançado: a terceira expedição, uma fileira por acampamento no celular', async () => {
@@ -156,7 +156,7 @@ test('expedição Avançado: a terceira expedição, uma fileira por acampamento
   const doAvancado = EXPLORADOR_AVANCADO_STOPS.map((stop) => stop.island as Acampamento)
   const mapa = desenhoDaExpedicao(360, doAvancado, 'avancado')
   expect(mapa.parada).toBe(56)
-  expect(new Set(mapa.paradas.map((parada) => parada.y)).size).toBe(5)
+  expect(new Set(mapa.paradas.map((parada) => parada.y)).size).toBe(8)
   expect(
     FAISCA_TRAILS.some((trail) => trail.perfil === 'explorador' && trail.level === 'avancado'),
   ).toBe(true)

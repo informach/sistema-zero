@@ -28,12 +28,12 @@
 
 **Clipe:** `video-10-ideia`
 
-**Na tela:** No "O Dedé vai da casa dele até a padaria.", Dedé na porta de casa, com a padaria lá no fundo. Helena à esquerda. No "No mapa do bairro, ele pode andar dois quarteirões para a direita e um para cima, ou subir primeiro e depois ir para a direita.", vista de cima desenhada para isso: as ruas em malha, a casa num canto e a padaria no outro; um caminho azul e depois um caminho laranja. No "Qual dos dois caminhos é mais curto?", pausa de 3 s: os dois caminhos parados. No "Vamos contar os quarteirões.", cada trecho acende no número falado, primeiro no azul, depois no laranja. No "Os dois têm três quarteirões!", o 3 aparece em cada caminho. No "Fazer curva não deixa o caminho mais longo.", volta à rua; Dedé chega à padaria. No "Desenhe no ar o caminho que tem curva.", pausa de 3 s: o caminho laranja acende de novo, devagar.
+**Na tela:** No "O Dedé vai da casa dele até a padaria.", Dedé na porta de casa, com a padaria lá no fundo. Helena à esquerda. No "No mapa do bairro, ele pode andar dois quarteirões para a direita e um para cima, ou subir primeiro e depois ir para a direita.", vista de cima desenhada para isso: as ruas em malha, a casa num canto e a padaria no outro; um caminho azul e depois um caminho laranja. No "Qual dos dois caminhos é mais curto?", pausa de 3 s: os dois caminhos parados. No "Vamos contar os quarteirões.", cada trecho acende no número falado, primeiro no azul, depois no laranja. No "Os dois têm três quarteirões!", o 3 aparece em cada caminho. No "Fazer curva não deixa o caminho mais longo.", volta à rua; Dedé chega à padaria. No "E para explicar um caminho, diga por onde você passa: primeiro a praça, depois a padaria.", no mapa, a praça e a padaria acendem quando são faladas, com o caminho parado. No "Desenhe no ar o caminho que tem curva.", pausa de 3 s: o caminho laranja acende de novo, devagar.
 
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] O Dedé vai da casa dele até a padaria. [engaging, energetic, conversational voice] No mapa do bairro, ele pode andar dois quarteirões para a direita e um para cima, ou subir primeiro e depois ir para a direita. [curious] Qual dos dois caminhos é mais curto? [short pause] [confident, clear, unhurried voice] Vamos contar os quarteirões. No azul: um, dois, três. No laranja: um, dois, três. [pleased, lively voice] Os dois têm três quarteirões! [engaging, energetic, conversational voice] Fazer curva não deixa o caminho mais longo. O que conta é quantos quarteirões você anda. [upbeat, encouraging voice] Desenhe no ar o caminho que tem curva. [short pause] Agora clique em Próxima parte.
+[upbeat, welcoming voice] O Dedé vai da casa dele até a padaria. [engaging, energetic, conversational voice] No mapa do bairro, ele pode andar dois quarteirões para a direita e um para cima, ou subir primeiro e depois ir para a direita. [curious] Qual dos dois caminhos é mais curto? [short pause] [confident, clear, unhurried voice] Vamos contar os quarteirões. No azul: um, dois, três. No laranja: um, dois, três. [pleased, lively voice] Os dois têm três quarteirões! [engaging, energetic, conversational voice] Fazer curva não deixa o caminho mais longo. O que conta é quantos quarteirões você anda. E para explicar um caminho, diga por onde você passa: primeiro a praça, depois a padaria. [upbeat, encouraging voice] Desenhe no ar o caminho que tem curva. [short pause] Agora clique em Próxima parte.
 ```
 
 ## Parte 2 · Todos os caminhos, sem esquecer nenhum
@@ -54,6 +54,7 @@ Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento
 
 1. **Como no vídeo:** Desenhe um caminho do lápis até a estrela. Rever: “No vídeo: fazer curva não deixa o caminho mais longo.”
 2. **Agora outro caso:** Ache todos os caminhos diferentes até a estrela. Cada um vai para a galeria. Rever: “No vídeo: para não esquecer nenhum, eu penso em quando ela sobe: logo no começo, no meio ou no fim.”
+3. **Agora crie o seu:** Trace o caminho da entrada até a saída da escola. Passe pelo bebedouro. Rever: “No vídeo: para explicar um caminho, diga por onde você passa.”
 
 **Verificação da apostila:** Para chegar à praça são 3 quarteirões para a direita e 1 para cima, em qualquer ordem. Quantos caminhos diferentes existem? Referência para quem acompanha: Pense em quando você sobe: antes do primeiro quarteirão, depois do primeiro, depois do segundo ou no fim. São 4 caminhos.
 

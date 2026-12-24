@@ -1,39 +1,39 @@
-# Combinados e números
+# Notícias de preços e de juros
 
 Fonte de produção. Depois dos dois vídeos, a criança participa da seção Faça você.
 
-## Parte 1. O que já está decidido?
+## Parte 1. A cesta do IPCA
 
-**Objetivo:** Reconhecer, em três bilhetes, um número já decidido, um número que pode mudar e a mistura dos dois.
+**Objetivo:** Perceber que um preço sozinho não mostra a inflação e reconhecer o IPCA como o número que acompanha muitos preços.
 
 **Clipe:** `olitef-explorador-fundamentos-a09-p01`
 
-**Na tela:** No "O time da Vila pediu a bola de Debinha emprestada", quadra da Vila: o time, figurantes, recebe a bola de Debinha. Helena entra pela esquerda. No "Ela abriu três bilhetes", vista de cima da mesa: três bilhetes fechados; as mãos de Debinha abrem o primeiro. No "No primeiro estão desenhadas três fichas", o primeiro bilhete mostra três fichas. No "como se tivesse um cadeado", um cadeado fecha ao lado das três fichas. No "No segundo bilhete, é uma ficha para cada gol", o segundo bilhete mostra uma bola no gol, uma seta e uma ficha. No "quantas fichas Debinha ganha?", dois gols desenhados ao lado do segundo bilhete, com dois lugares vazios de ficha escondidos numa nuvem. Pausa de 3 s. No "Duas!", uma ficha aparece para cada gol, uma por vez. No "Esse número pode mudar, como um ponteiro", um ponteiro oscila ao lado do segundo bilhete. No "duas fichas certas e mais uma por gol", o terceiro bilhete mostra duas fichas com o cadeado e uma ficha com o ponteiro. No "Os adultos também combinam assim", dois adultos, figurantes, apertam as mãos ao lado dos três bilhetes. No "também conhecer quem prometeu", o time e Debinha com a bola, e os três bilhetes embaixo.
+**Na tela:** No "Chegou o jornal da Vila, com uma notícia", Debinha abre o jornal da Vila no banco da praça; na página, só o desenho de um sorvete com uma seta para cima. Helena entra pela esquerda. No "Então isso já é inflação?", o Zappy pousa no canto do jornal, longe do desenho, e fala. No "O sorvete custava dois reais", a etiqueta do sorvete, antes com 2 e agora com 3, lado a lado. No "Mas olhe a padaria", embaixo, a etiqueta do pão, 2 antes e 2 agora, na mesma posição. No "É como encher uma cesta bem grande", uma cesta grande recebe comida, uma camiseta, um ônibus pequeno e uma caixa de remédio, um por palavra falada. No "a cesta da brincadeira custava cem reais", a mesma cesta duas vezes, com as mesmas coisas: mês passado com 100 e este mês com 105. No "Ela subiu, desceu ou ficou igual?", as duas cestas paradas, sem destaque. Pausa de 3 s. No "Subiu!", o número 105 ganha contorno e uma seta para cima. No "Ele se chama IPCA", a cesta aparece sobre um mapa simples do Brasil com várias cidades marcadas, e a sigla IPCA fica embaixo dela. No "está falando da cesta inteira", o sorvete e o pão ficam pequenos ao lado da cesta grande, que pisca uma vez.
 
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] O time da Vila pediu a bola de Debinha emprestada e vai dar fichas em troca. Ela abriu três bilhetes, cada um com um combinado. No primeiro estão desenhadas três fichas, com qualquer resultado no jogo. Esse número já está decidido, como se tivesse um cadeado.
+[upbeat, welcoming voice] Chegou o jornal da Vila, com uma notícia: o sorvete ficou mais caro. Então isso já é inflação? Calma, Zappy! O sorvete custava dois reais e agora custa três. Mas olhe a padaria: o pão custava dois reais e continua custando dois. Um preço sozinho não conta como estão os outros.
 
-[engaging, energetic, conversational voice] No segundo bilhete, é uma ficha para cada gol. Se o time fizer dois gols, quantas fichas Debinha ganha? Duas! Se não fizer nenhum, ela não ganha nenhuma. Esse número pode mudar, como um ponteiro. No terceiro bilhete, aparecem as duas coisas juntas: duas fichas certas e mais uma por gol.
+[engaging, energetic, conversational voice] Para saber da inflação, é preciso olhar muitos preços juntos. É como encher uma cesta bem grande com o que as famílias usam: comida, roupa, ônibus, remédio. Depois, a gente anota quanto custa a cesta inteira. No mês passado, a cesta da brincadeira custava cem reais. Neste mês, custa cento e cinco. Ela subiu, desceu ou ficou igual? Subiu!
 
-[thoughtful] Os adultos também combinam assim quando emprestam dinheiro. Às vezes o número já está decidido, às vezes ele pode mudar e às vezes tem um pouco de cada. Por isso, vale entender o combinado e também conhecer quem prometeu.
+[thoughtful] No Brasil, tem um número que acompanha uma cesta assim, em várias cidades, todo mês. Ele se chama IPCA. Quando o jornal diz que o IPCA subiu, ele não está falando do sorvete nem do pão: está falando da cesta inteira.
 ```
 
-## Parte 2. A cesta e a seta
+## Parte 2. A Selic e a reunião do Copom
 
-**Objetivo:** Separar números que contam preços dos números que contam um empréstimo.
+**Objetivo:** Reconhecer a Selic como a taxa que serve de referência para os juros e saber que o Copom, do Banco Central, decide a meta dela.
 
 **Clipe:** `olitef-explorador-fundamentos-a09-p02`
 
-**Na tela:** No "Um combinado pode ter números que ficam", o cadeado e o ponteiro da parte anterior, pequenos, ao lado de Helena. No "veio cheio de cartões com números", vários cartões com um desenho e um número saem do jornal, misturados. Debinha segura o jornal. No "Parece sopa de números!", meme vetorial de 2 s: os números dos cartões boiando numa tigela de sopa; Debinha fala, olhando a tigela. No "Alguns contam preços", uma cesta de compras aparece num espaço vazio; uma maçã com etiqueta entra nela. No "Outros contam um empréstimo", uma seta que vai e volta aparece no outro espaço, com fichas passando de uma mão para outra. No "o leite custa quatro reais", um cartão com o leite e o número 4 vai para o meio da mesa. No "Ele vai para a cesta ou para a seta?", o cartão do leite parado, à mesma distância da cesta e da seta. Pausa de 3 s. No "Para a cesta, porque conta um preço!", o cartão do leite entra na cesta. No "Agora é a sua vez!", quatro cartões virados para baixo no meio da mesa, com a cesta e a seta dos lados.
+**Na tela:** No "O IPCA conta como andam os preços", a cesta com a sigla IPCA, pequena, ao lado de Helena. No "nela aparece a palavra Selic", outra página do jornal, com a palavra Selic e uma seta de dinheiro emprestado. No "Selic é nome de bicho?", o Zappy pousa ao lado do jornal, sem cobrir a palavra, e fala. No "como o maestro que marca o ritmo", meme vetorial de 2 a 3 s: um maestro mexe a batuta e a banda segue no mesmo ritmo. No "um grupo do Banco Central, chamado Copom", um prédio desenhado sem marca, com o nome Banco Central; por dentro, um grupo de figurantes em volta de uma mesa, com a palavra Copom. No "ela passou de dez para doze por cento", um ponteiro sai de 10% e para em 12%. No "pegar emprestado costuma ficar mais caro", ao lado do ponteiro, um empréstimo com uma pilha de juro um pouco maior. No "costuma ficar mais caro ou mais barato?", o ponteiro volta para 10% e a pilha de juro fica escondida atrás de uma nuvem. Pausa de 3 s. No "Mais barato!", a nuvem sai e a pilha de juro aparece menor. No "não escolhe o preço do pão", de um lado, a mesa do Copom com o ponteiro; do outro, o padeiro com a etiqueta do pão. No "Agora é a sua vez!", duas notícias em branco: uma com o desenho da cesta e outra com o do ponteiro.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Um combinado pode ter números que ficam e números que mudam. O jornal da Vila também veio cheio de cartões com números. Parece sopa de números! Mas cada número conta uma história, e aqui eles são de dois tipos.
+[curious] O IPCA conta como andam os preços. Outra notícia do jornal conta como andam os juros, e nela aparece a palavra Selic. Selic é nome de bicho? Bicho não, Zappy! A Selic é uma taxa de juros. Ela é a referência do Brasil, como o maestro que marca o ritmo para a banda seguir.
 
-[engaging, energetic, conversational voice] Alguns contam preços, como quanto custa a maçã. Eles ficam com o desenho de uma cesta de compras. Outros contam um empréstimo, como quantas fichas alguém pegou. Eles ficam com o desenho de uma seta que vai e volta. Olha este cartão: o leite custa quatro reais. Ele vai para a cesta ou para a seta? Para a cesta, porque conta um preço!
+[engaging, energetic, conversational voice] Quem decide esse ritmo é um grupo do Banco Central, chamado Copom. Ele se reúne de tempos em tempos e resolve se a meta da Selic sobe, desce ou fica igual. Na notícia de brincadeira, ela passou de dez para doze por cento. Quando a Selic sobe, pegar emprestado costuma ficar mais caro. E quando ela desce, costuma ficar mais caro ou mais barato? Mais barato!
 
-[upbeat, encouraging voice] Você não precisa decorar nada, é só pensar no que o número está contando. Agora é a sua vez! Leve cada cartão para o grupo dele: preços ou empréstimo.
+[upbeat, encouraging voice] O Copom olha a inflação antes de decidir, mas não escolhe o preço do pão. Isso é a padaria que faz. Agora é a sua vez! Leia a notícia da cesta e a notícia da reunião e descubra o que mudou em cada uma.
 ```

@@ -1,0 +1,165 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-explorador",
+  "lessonSlug": "matematica-olimpica-explorador-29-litro-quilo-e-metro",
+  "title": "Litro, quilo e metro",
+  "blocks": [
+    {
+      "key": "video-29-ideia",
+      "plannedVideo": "Título: Quanto cabe em 1 litro\n\nFala integral e direção visual no roteiro 29-litro-quilo-e-metro.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-29-aplicar",
+      "plannedVideo": "Título: Do milímetro ao metro\n\nFala integral e direção visual no roteiro 29-litro-quilo-e-metro.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: litro e mililitro medem o que cabe.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Encha a jarra até a marca de 1 litro.",
+                "hints": [
+                  "Ponha copos até a água chegar na linha vermelha.",
+                  "Some os mL dos copos que você pôs."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_ano",
+                  "quadro": {
+                    "tipo": "medidas",
+                    "desenho": "jarra",
+                    "alvo": 1000,
+                    "rotulo": "1 L",
+                    "pecas": [
+                      {
+                        "valor": 500,
+                        "rotulo": "500 mL"
+                      },
+                      {
+                        "valor": 250,
+                        "rotulo": "250 mL"
+                      }
+                    ]
+                  },
+                  "depois": "Quantos mililitros tem 1 litro?",
+                  "cartas": ["100", "500", "1000"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_ano",
+                  "resposta": 2,
+                  "porques": ["Com 100 mL a jarra fica quase vazia.", "Esse é meio litro.", ""],
+                  "explanation": "Isso! 1 litro tem 1000 mililitros."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: 1 centímetro são 10 milímetros.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Junte as fitas até ficar do tamanho de 1 metro.",
+                "hints": [
+                  "Compare o fim das duas fitas. Elas precisam terminar juntas.",
+                  "Some os centímetros das fitas que você pôs."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_ano",
+                  "quadro": {
+                    "tipo": "medidas",
+                    "desenho": "regua",
+                    "alvo": 100,
+                    "rotulo": "1 metro",
+                    "pecas": [
+                      {
+                        "valor": 50,
+                        "rotulo": "50 cm"
+                      },
+                      {
+                        "valor": 20,
+                        "rotulo": "20 cm"
+                      },
+                      {
+                        "valor": 10,
+                        "rotulo": "10 cm"
+                      }
+                    ]
+                  },
+                  "depois": "Quantos centímetros tem 1 metro?",
+                  "cartas": ["10", "100", "1000"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_ano",
+                  "resposta": 1,
+                  "porques": [
+                    "Dez é quantos milímetros tem 1 centímetro.",
+                    "",
+                    "Mil é quantos milímetros tem 1 metro."
+                  ],
+                  "explanation": "Isso! 100 centímetros formam 1 metro."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Quanto cabe em 1 litro",
+      "objective": "Escolher e juntar medidas de capacidade, massa e comprimento até completar litro, quilo e metro.",
+      "intent": "explanation",
+      "blockKeys": ["video-29-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-29-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Do milímetro ao metro",
+      "objective": "Escolher e juntar medidas de capacidade, massa e comprimento até completar litro, quilo e metro.",
+      "intent": "explanation",
+      "blockKeys": ["video-29-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-29-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Escolher e juntar medidas de capacidade, massa e comprimento até completar litro, quilo e metro.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

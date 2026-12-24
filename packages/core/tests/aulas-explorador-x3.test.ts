@@ -46,15 +46,18 @@ const invalid = (item: AulaFaiscaMomento, patch: Record<string, unknown>) =>
   expect(() => parseFaiscaGameState(item.config, stateOf(item, patch))).toThrow()
 
 describe('aulas do Explorador, grupo 3 (E10–E13)', () => {
-  test('as quatro aulas têm os dois momentos, com as mecânicas das aulas', () => {
+  test('as quatro aulas têm os dois momentos da aula e, em 10, o de criar', () => {
     expect(Object.keys(X3_AULAS).map(Number)).toEqual([10, 11, 12, 13])
     const mecanicas = ['aula_exp_caminhos', 'aula_exp_area', 'aula_exp_crescer', 'aula_exp_caixas']
     for (const [i, mechanic] of mecanicas.entries()) {
       const aula = i + 10
       const pair = X3_AULAS[aula]
-      expect(pair).toHaveLength(2)
+      // O terceiro momento (“Agora crie o seu”) usa o quadro do conteúdo do ano.
+      const criar = [10].includes(aula)
+      expect(pair).toHaveLength(criar ? 3 : 2)
+      expect(pair?.[2]?.config.mechanic === 'aula_exp_ano').toBe(criar)
       expect(AULAS_EXPLORADOR[aula]).toBe(pair as never)
-      for (const [index, item] of (pair ?? []).entries()) {
+      for (const [index, item] of (pair ?? []).slice(0, 2).entries()) {
         expect(item.config.mechanic).toBe(mechanic as never)
         expect(isAulaExploradorMechanic(item.config.mechanic)).toBe(true)
         expect(isAulaFaiscaMechanic(item.config.mechanic)).toBe(false)
@@ -76,8 +79,8 @@ describe('aulas do Explorador, grupo 3 (E10–E13)', () => {
         expect(item.hints.length).toBeGreaterThanOrEqual(2)
         expect(item.hints.length).toBeLessThanOrEqual(3)
         expect(item.rever.startsWith('No vídeo:')).toBe(true)
-        // Nenhum protótipo tinha botão: o toque que decide já confere.
-        expect(faiscaGameHasCheckButton(config)).toBe(false)
+        // Nenhum protótipo tinha botão: o toque que decide já confere. O de criar tem.
+        expect(faiscaGameHasCheckButton(config)).toBe(config.mechanic === 'aula_exp_ano')
         const definition = ActivityInteractionDefinitionSchema.parse({
           version: ACTIVITY_INTERACTION_VERSION,
           kind: 'faisca_game',

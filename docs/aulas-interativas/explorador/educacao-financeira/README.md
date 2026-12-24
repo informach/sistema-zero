@@ -8,9 +8,11 @@ Curso com dois vídeos previstos por aula, uma prática interativa obrigatória 
 - [Orientações de produção](roteiros/README-producao.md).
 - [Pesquisa e projeto comum](../../../aulas-interativas-tecnico/educacao-financeira/index.html).
 
-13 aulas, 26 partes com fala integral para gravação e 26 momentos de prática. [Autoria das práticas](roteiros/faca-voce.json) e [orientações para observação](roteiros/README-producao.md).
+19 aulas, 38 partes com fala integral para gravação e 38 momentos de prática. [Autoria das práticas](roteiros/faca-voce.json) e [orientações para observação](roteiros/README-producao.md).
 
-Apresentação dos vídeos: Helena, em flat 2D, com o Zappy em nove clipes, a abertura do curso incluída, e uma frase curta do Dedé ou da Debinha, com a própria voz, em oito; storyboards em [producao-flat2d](producao-flat2d/README.md); gravação pendente. Nas atividades nativas, Zappy usa o controle Ouvir da plataforma. Os protótipos locais usam a voz do navegador. Os lotes editoriais de ElevenLabs não indicam MP3 já produzidos e escutados. Consulte o [estado da revisão e da integração](../../../aulas-interativas-tecnico/educacao-financeira/revisao/REVISAO-COMPLETA.md).
+Apresentação dos vídeos: Helena, em flat 2D, com o Zappy em treze clipes, a abertura do curso incluída, e uma frase curta do Dedé ou da Debinha, com a própria voz, em quatorze; storyboards em [producao-flat2d](producao-flat2d/README.md); gravação pendente. Nas atividades nativas, Zappy usa o controle Ouvir da plataforma. Os protótipos locais usam a voz do navegador. Os lotes editoriais de ElevenLabs não indicam MP3 já produzidos e escutados. Consulte o [estado da revisão e da integração](../../../aulas-interativas-tecnico/educacao-financeira/revisao/REVISAO-COMPLETA.md).
+
+O curso cobre os três macrotemas da OLITEF para os Anos Iniciais e as habilidades de dinheiro da BNCC do 2º e do 3º ano. Os nomes da prova entram um por vez, depois da história, com desenho e comparação (decisão de 24/12/2026). O mapa de aulas, habilidades e termos está no [review](producao-flat2d/REVIEW.md#revisão-do-conteúdo-da-prova-24122026).
 
 ## Vila das Moedas · Biblioteca básica
 

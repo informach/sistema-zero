@@ -26,7 +26,7 @@ export type ValorDoDesenho =
 export type QuestaoDaProva = Readonly<{
   /** O tema, em palavras do adulto (aparece no relatório). */
   tema: string
-  /** A aula do curso "Detetives dos números e das formas" (1–18): o jogo que a correção abre. */
+  /** A aula do curso "Detetives dos números e das formas" (1–32): o jogo que a correção abre. */
   aula: number
   enunciado: string
   figura: Readonly<{

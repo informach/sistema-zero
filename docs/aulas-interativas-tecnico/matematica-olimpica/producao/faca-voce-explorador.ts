@@ -1,13 +1,13 @@
 #!/usr/bin/env bun
 /**
- * A seção "Faça você" das 18 aulas do curso de matemática do Explorador (canvas de 17/12/2026).
+ * A seção "Faça você" das 32 aulas do curso de matemática do Explorador (canvas de 17/12/2026).
  *
  * Roda DEPOIS do `gerar_conteudo.py` (que não escreve mais a pergunta de múltipla escolha do
  * Explorador: as alternativas saíam como "541.0"). Para cada aula: tira o bloco `verificacao` e a
  * seção `revisao` (se ainda existirem) e põe o bloco interativo `faca-voce` (o jogo com os dois
  * momentos do catálogo `AULAS_EXPLORADOR` do core) com a sua seção (intenção de aplicação,
  * concluída pelo jogo). Nas aulas 1 a 13 a seção entra antes do vídeo 3 (`conferir`, o engano comum
- * que fecha a aula); nas aulas 14 a 18, que têm dois vídeos, depois do vídeo 2. O rascunho que já
+ * que fecha a aula); nas aulas 14 a 32, que não têm esse vídeo, depois do último. O rascunho que já
  * tinha a pergunta a aposenta por `retireBlockKeys`, e as outras aposentadorias do gerador continuam.
  *
  *   bun docs/aulas-interativas-tecnico/matematica-olimpica/producao/faca-voce-explorador.ts          (escreve)
@@ -120,7 +120,9 @@ function main() {
   const arquivos = readdirSync(AULAS)
     .filter((nome) => nome.endsWith('.manifesto.json'))
     .sort()
-  if (arquivos.length !== 18) throw new Error(`Esperava 18 aulas, achei ${arquivos.length}.`)
+  const esperadas = Object.keys(AULAS_EXPLORADOR).length
+  if (arquivos.length !== esperadas)
+    throw new Error(`Esperava ${esperadas} aulas, achei ${arquivos.length}.`)
   const diferentes: string[] = []
   for (const nome of arquivos) {
     const numero = Number(nome.slice(0, 2))
@@ -138,7 +140,7 @@ function main() {
   }
   console.log(
     conferir
-      ? 'As 18 aulas do Explorador têm o "Faça você" do catálogo.'
+      ? `As ${esperadas} aulas do Explorador têm o "Faça você" do catálogo.`
       : `Atualizadas: ${diferentes.length ? diferentes.join(', ') : 'nenhuma'}`,
   )
 }

@@ -4,23 +4,23 @@ Você pode deixar uma questão em branco e voltar a ela antes de entregar. Consu
 
 ## Questão 1
 
-Você quer um livro. A banca de livros não aceita seu brinquedo na troca, mas uma colega quer comprar o brinquedo. Como usar dinheiro pode ajudar?
+Dedé comprou um lanche de 13 reais e pagou com uma cédula de 20. Qual grupo vale o mesmo que o troco?
 
-- A. Pegar o que precisa sem combinar o pagamento.
-- B. Obrigar a outra banca a aceitar o objeto.
-- C. Vender o brinquedo à colega e usar o dinheiro na banca de livros.
-- D. Criar dinheiro ao trocar de banca.
-- E. Fazer todas as bancas cobrarem o mesmo valor.
+- A. Três cédulas de 2 reais.
+- B. Uma cédula de 5 e duas de 2 reais.
+- C. Uma cédula de 5 e uma de 2 reais.
+- D. Uma cédula de 2 e uma moeda de 1 real.
+- E. Uma cédula de 10 reais.
 
 ## Questão 2
 
-A pessoa já fez um Pix e quer conferir se o pagamento saiu da conta. O que deve olhar?
+Uma mensagem pede seu código de acesso para liberar um prêmio. O que fazer primeiro?
 
-- A. Só a mensagem enviada pelo vendedor.
-- B. O valor na etiqueta do produto.
-- C. A lista de contatos do celular.
-- D. O extrato da própria conta.
-- E. Só o limite de crédito.
+- A. Enviar o código e depois apagar a mensagem.
+- B. Mandar só metade do código.
+- C. Abrir o link para ver se aparece um logotipo.
+- D. Deixar o código em segredo e pedir ajuda a um adulto de confiança.
+- E. Responder com o código, mas sem o nome.
 
 ## Questão 3
 
@@ -34,33 +34,33 @@ Dedé tinha 23 reais. Pagou 8 reais por papel e 6 reais por tinta. Quanto sobrou
 
 ## Questão 4
 
-Dedé precisa de 3 cadernos iguais. O pacote com essa quantidade sai por 12 reais. Um caderno avulso custa 5 reais. Quanto o pacote economiza?
+A cesta de compras das famílias ficou mais cara neste mês. Que número acompanha essa mudança nos preços?
 
-- A. R$ 4,00
-- B. R$ 1,00
-- C. R$ 5,00
-- D. R$ 12,00
-- E. R$ 3,00
+- A. A Selic.
+- B. O PIB.
+- C. O Ibovespa.
+- D. O CDI.
+- E. O IPCA.
 
 ## Questão 5
 
-Um jogo custa 17 reais. No caixa, o preço baixa 3 reais. Quanto se paga?
+Um jogo custa 30 reais e está com 10% de desconto. Quanto se paga?
 
-- A. R$ 14,00
+- A. R$ 27,00
 - B. R$ 3,00
-- C. R$ 13,00
-- D. R$ 20,00
-- E. R$ 17,00
+- C. R$ 20,00
+- D. R$ 33,00
+- E. R$ 30,00
 
 ## Questão 6
 
-Uma mensagem pede seu código de acesso para liberar um prêmio. O que fazer primeiro?
+O Copom, do Banco Central, aumentou a meta da Selic. O que costuma acontecer com quem vai pegar dinheiro emprestado?
 
-- A. Abrir o link para ver se aparece um logotipo.
-- B. Responder com o código, mas sem o nome.
-- C. Deixar o código em segredo e pedir ajuda a um adulto de confiança.
-- D. Enviar o código e depois apagar a mensagem.
-- E. Mandar só metade do código.
+- A. Todos os preços caem no mesmo dia.
+- B. O empréstimo deixa de ter juros.
+- C. Pegar emprestado costuma ficar mais caro.
+- D. O banco deixa de cobrar a dívida.
+- E. O dinheiro na carteira dobra.
 
 ## Questão 7
 
@@ -74,80 +74,80 @@ Dedé quer juntar 28 reais e já tem 12. Vai guardar 4 reais por semana. Quantas
 
 ## Questão 8
 
-Dedé tem 23 reais. Quer separar 8 para um compromisso e gastar 14 em materiais. Quanto sobra ao fazer as duas coisas?
+Um empréstimo de 100 reais tem juro simples de 10% ao mês. Ele será pago todo de uma vez, depois de 2 meses. Quanto será devolvido?
 
-- A. R$ 6,00
-- B. R$ 15,00
-- C. R$ 2,00
-- D. R$ 0,00
-- E. R$ 1,00
+- A. R$ 110,00
+- B. R$ 121,00
+- C. R$ 102,00
+- D. R$ 20,00
+- E. R$ 120,00
 
 ## Questão 9
 
-A família do Dedé emprestou dinheiro ao governo e recebeu um papel com o combinado. Quem precisa devolver o dinheiro?
+A família guardou dinheiro na poupança no dia 5. No dia 20 do mesmo mês, tirou tudo. O que ela levou?
 
-- A. O governo.
-- B. A família do Dedé.
-- C. A escola do Dedé.
-- D. A loja onde a família faz compras.
-- E. O vizinho.
+- A. Só o que guardou.
+- B. O que guardou e o rendimento de um ano.
+- C. Só o rendimento.
+- D. O que guardou e o rendimento de um mês.
+- E. A metade do que guardou.
 
 ## Questão 10
 
-Uma família guardou dinheiro num banco, e o banco combinou devolver um pouco mais depois. Quem prometeu devolver?
+Quem compra um título público no Tesouro Direto empresta dinheiro para quem?
 
-- A. A padaria.
-- B. O banco.
-- C. Quem fez o cartaz.
-- D. A própria família.
-- E. O governo.
+- A. Para um banco.
+- B. Para o governo.
+- C. Para uma cooperativa.
+- D. Para a bolsa de valores.
+- E. Para uma fábrica.
 
 ## Questão 11
 
-Um cartão do jogo diz quantas fichas entram a cada rodada. O que mais você precisa saber para usar as fichas no dia da feira?
+Qual destes combinados de renda fixa é prefixado?
 
-- A. Qual número vem primeiro.
-- B. O nome de quem fez o cartão.
-- C. Em que dia as fichas podem sair.
-- D. Qual banca é a mais bonita.
-- E. A cor do cartão.
+- A. Rende 50% do CDI.
+- B. Rende o mesmo que a Selic.
+- C. Rende 10% ao ano, já decidido no começo.
+- D. Rende o IPCA e mais 5% ao ano.
+- E. Rende 100% do CDI.
 
 ## Questão 12
 
-Um cartaz promete muito dinheiro bem rápido. O que é bom perguntar a um adulto de confiança?
+O CDI rendeu 40 reais. Um combinado paga 50% do CDI. Quanto ele rendeu?
 
-- A. Se a letra do cartaz é bonita.
-- B. Quem prometeu e o que acontece se não cumprir.
-- C. Se o vizinho já viu o cartaz.
-- D. Se o cartaz pode mudar de lugar.
-- E. Quantas cores o cartaz tem.
+- A. R$ 10,00
+- B. R$ 20,00
+- C. R$ 90,00
+- D. R$ 40,00
+- E. R$ 50,00
 
 ## Questão 13
 
-Duas caixas estão na mesma prateleira. Uma tem proteção se o combinado falhar, e a outra não tem. Como descobrir qual é qual?
+Uma família tem poupança, CDB, debênture e ação. O que o FGC protege, até um limite?
 
-- A. Escolher a caixa mais bonita.
-- B. Pegar a que está na frente.
-- C. Pensar que as duas são iguais.
-- D. Ler o combinado de cada caixa.
-- E. Contar quantas caixas há na prateleira.
+- A. A debênture e a ação.
+- B. O CDB e a debênture.
+- C. A poupança e a ação.
+- D. A poupança e o CDB.
+- E. Os quatro.
 
 ## Questão 14
 
-A Debinha comprou um pedacinho de uma empresa. O que ela virou?
+A sorveteria teve lucro e dividiu uma parte entre os donos. Debinha tem uma ação e recebeu 1 ficha. Que nome tem essa ficha?
 
-- A. Alguém que emprestou dinheiro ao governo.
-- B. Uma das donas, junto com muita gente.
-- C. A dona da empresa inteira.
-- D. Alguém que vai ganhar sempre a mesma coisa.
-- E. A chefe da empresa.
+- A. Desconto.
+- B. Dividendo.
+- C. Empréstimo.
+- D. Parcela.
+- E. Troco.
 
 ## Questão 15
 
-No mercado, cada coisa tem um preço. O que uma cesta com vários preços ajuda a ver?
+O Ibovespa subiu hoje. O que essa notícia conta?
 
-- A. Se, juntos, os preços subiram ou desceram.
-- B. Qual loja é a mais bonita.
-- C. Quem é o dono do mercado.
-- D. Quem vai comprar primeiro.
-- E. Quanto dinheiro você tem.
+- A. Um grupo de ações da B3 subiu, no conjunto.
+- B. Todas as empresas tiveram lucro.
+- C. Todas as ações da B3 subiram.
+- D. Quem tem ação não perde mais dinheiro.
+- E. A cesta de compras ficou mais cara.

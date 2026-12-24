@@ -1,4 +1,4 @@
-# Conteúdo dos 24 clipes da Computação do Explorador (fonte única do gerador).
+# Conteúdo dos 26 clipes da Computação do Explorador (fonte única do gerador).
 # Cada linha: (âncora, plano, alvo, mecanismo, imagem, eventos de atuação, fica parado, função, pausa, nota)
 
 H, DD, DB, Z = 'helena', 'dede-crianca', 'debinha-crianca', 'zappy'
@@ -6,15 +6,15 @@ H, DD, DB, Z = 'helena', 'dede-crianca', 'debinha-crianca', 'zappy'
 FACA = {
     1: 'Como no vídeo: guardar no bilhete só as pistas que ajudam a chegar à barraca. A novidade é mudar o destino para a flor.',
     2: 'Como no vídeo: levar o robô com três setas, agora até a bandeira. A novidade é a pedra logo na saída.',
-    3: 'Como no vídeo: olhar o começo da faixa e contar os pares, agora com estrela e coração. A novidade é o pedido que começa pelo coração.',
+    3: 'Como no vídeo: olhar o começo da faixa e contar os pares, agora com estrela e coração. A novidade é o pedido que começa pelo coração. No fim, dar a cada máquina o comando que ela conhece: a calculadora e o robô.',
     4: 'Como no vídeo: escolher a regra que para no lugar certo e prever os passos do trem. A novidade é a bandeira já na partida.',
     5: 'Como no vídeo: conferir a frase e a frase com não olhando a cena, agora com o robô e a caixa. A novidade é a caixa vazia.',
     6: 'Como no vídeo: montar a peça por partes, o lugar e o movimento, agora com o barco. A novidade é a peça do balão.',
     7: 'Como no vídeo: escolher o aparelho e o programa, agora para pintar um cartaz. A novidade é a peça que recebe a voz.',
     8: 'Como no vídeo: achar a entrada e a saída, agora para a letra aparecer na placa. A novidade é a saída para os ouvidos.',
     9: 'Como no vídeo: registrar com número e etiqueta, agora as folhas do ramo. A novidade é guardar o canto do sabiá.',
-    10: 'Como no vídeo: salvar com um nome e achar de novo por ele. A novidade é abrir a cópia nova de um convite.',
-    11: 'Como no vídeo: juntar o bicho e o que se quer saber, agora com o coelho. A novidade é achar a página certa e conferir o palpite da máquina.',
+    10: 'Como no vídeo: salvar com um nome e achar de novo por ele. A novidade é abrir a cópia nova de um convite. No fim, pôr o mesmo convite em três formatos: para ler, para ouvir e para ver mexer.',
+    11: 'Como no vídeo: juntar o bicho e o que se quer saber, agora com o coelho. A novidade é achar a página certa e conferir o palpite da máquina. No fim, a mesma pesquisa em dois navegadores e a comparação dos dois sites, lado a lado.',
     12: 'Como no vídeo: perguntar antes de mostrar a foto de alguém e respeitar o não. A novidade é a mensagem que pede a senha.',
 }
 
@@ -419,7 +419,7 @@ CLIPES = [
     dict(
         aula=10, p=2, titulo='A cópia nova', elenco=[H, DB, Z], cenario='mesa-do-computador',
         objetos=['tablet', 'desenho-gato', 'desenho-gato-com-chapeu', 'balao-de-pensamento', 'impressora', 'folha-copia'],
-        fala='[thoughtful] Com um nome, a gente acha o que guardou. [curious] A Debinha desenhou um gato para o convite da feira e gostou muito. Só que agora ela quer colocar um chapéu de festa no gato, e também quer guardar o desenho do jeito que estava. [playful] Eu desenharia o chapéu direto no gato e pronto! [thoughtful] Aí o gato de antes ia sumir, Zappy. Ela faz uma cópia. O original fica guardado, quietinho, e a mudança vai só para a cópia. [engaging, energetic, conversational voice] É como fazer uma cópia de um desenho na impressora da escola e colorir só a cópia. Agora a Debinha tem duas versões: o gato de antes e o gato com chapéu. [curious] Aponte a versão nova. [short pause] [pleased, lively voice] A do chapéu! [curious] E, se amanhã ela quiser o gato de antes, ele ainda existe? [short pause] [pleased, lively voice] Existe, sim! O original continua do jeitinho que estava. [upbeat, encouraging voice] Agora é a sua vez! Escolha uma capa para salvar.',
+        fala='[thoughtful] Com um nome, a gente acha o que guardou. [curious] A Debinha desenhou um gato para o convite da feira e gostou muito. Só que agora ela quer colocar um chapéu de festa no gato, e também quer guardar o desenho do jeito que estava. [playful] Eu desenharia o chapéu direto no gato e pronto! [thoughtful] Aí o gato de antes ia sumir, Zappy. Ela faz uma cópia. O original fica guardado, quietinho, e a mudança vai só para a cópia. [engaging, energetic, conversational voice] É como fazer uma cópia de um desenho na impressora da escola e colorir só a cópia. Agora a Debinha tem duas versões: o gato de antes e o gato com chapéu. [curious] Aponte a versão nova. [short pause] [pleased, lively voice] A do chapéu! [curious] E, se amanhã ela quiser o gato de antes, ele ainda existe? [short pause] [pleased, lively voice] Existe, sim! O original continua do jeitinho que estava.',
         rows=[
             ('Com um nome, a gente acha o que guardou.', 'medio-da-professora', 'folha-copia', 'aparecer', 'A miniatura do foguete azul com o nome embaixo, pequena, ao lado da Helena.', [(H, 'apresentar', 'satisfeita')], 'fundo', 'retomar a parte 1', None, None),
             ('A Debinha desenhou um gato', 'conjunto', 'desenho-gato', 'aparecer', 'A Debinha com o tablet; na tela, um gato desenhado.', [(DB, 'apresentar', 'satisfeita')], 'mesa', 'situar', None, None),
@@ -433,10 +433,31 @@ CLIPES = [
             ('A do chapéu!', 'comparacao', 'desenho-gato-com-chapeu', 'contorno-progressivo', 'O gato com chapéu ganha um contorno.', [(H, 'apontar-d', 'satisfeita')], 'original', 'conferir', None, None),
             ('ele ainda existe?', 'comparacao', 'desenho-gato', None, 'Os dois gatos continuam lado a lado, sem destaque.', [(H, 'escuta', 'curiosa')], 'tudo', 'pensar no original', 3, None),
             ('Existe, sim!', 'detalhe', 'desenho-gato', 'troca-de-estado', 'O gato sem chapéu abre grande na tela, igual ao do começo.', [(DB, 'comemorar', 'satisfeita')], 'cópia', 'conferir', None, None),
-            ('Agora é a sua vez!', 'medio-da-professora', 'helena', 'aparecer', 'Helena volta ao primeiro plano; os dois gatos ao fundo.', [(H, 'apresentar', 'satisfeita')], 'desenhos', 'passar a vez', None, None),
         ],
-        termina='os dois gatos lado a lado ao fundo, sem etiqueta; Helena passa a vez',
+        termina='o gato sem chapéu aberto na tela e a cópia pequena ao lado; a Debinha sorri para a câmera',
         rever='Para mudar sem perder, faça uma cópia: o original fica, e a mudança vai para a cópia.',
+    ),
+    dict(
+        aula=10, p=3, titulo='Quatro jeitos de dizer parabéns', elenco=[H, DB], cenario='mesa-do-computador',
+        objetos=['computador', 'mensagem-parabens', 'desenho-bolo', 'onda-de-som', 'animacao-bolo', 'quatro-formatos', 'oculos'],
+        fala='[thoughtful] Com o nome e a cópia, as criações ficam bem guardadas. [engaging, energetic, conversational voice] E uma ideia só pode virar criações bem diferentes! A vovó da Debinha faz aniversário e mora longe. No programa de texto, a Debinha escreve: parabéns, vovó! No programa de desenho, ela faz um bolo. No gravador, ela canta. E, no programa de animação, o bolo dança. [curious] O que essas quatro criações dizem igual? [short pause] [pleased, lively voice] Todas dizem parabéns! [thoughtful] O que muda é o formato: texto, imagem, som ou animação. [curious] Agora pense: a vovó está sem os óculos e não enxerga direito a tela. Qual formato chega bem até ela? [short pause] [pleased, lively voice] O som, que ela escuta! [interested, animated voice] A gente escolhe o formato pensando em quem vai receber. [upbeat, encouraging voice] Agora é a sua vez! Escolha uma capa para salvar.',
+        rows=[
+            ('Com o nome e a cópia,', 'medio-da-professora', 'pasta-com-miniaturas', 'aparecer', 'Os dois gatos com nome, pequenos, ao lado da Helena.', [(H, 'apresentar', 'satisfeita')], 'fundo', 'retomar a parte 2', None, None),
+            ('A vovó da Debinha faz aniversário e mora longe.', 'conjunto', 'computador', 'aparecer', 'A Debinha senta diante do computador do clube, com a tela vazia.', [(DB, 'apresentar', 'satisfeita')], 'mesa', 'situar', None, None),
+            ('No programa de texto,', 'detalhe', 'mensagem-parabens', 'aparecer', 'Na tela, as letras entram uma a uma: Parabéns, vovó!', [(DB, 'apresentar', 'satisfeita')], 'mesa', 'texto', None, None),
+            ('No programa de desenho,', 'detalhe', 'desenho-bolo', 'aparecer', 'Um bolo com uma vela é desenhado na tela.', [(DB, 'apresentar', 'satisfeita')], 'mesa', 'imagem', None, None),
+            ('No gravador, ela canta.', 'proximo', 'onda-de-som', 'aparecer', 'A Debinha perto do microfone; uma onda de som sobe e desce na tela.', [(DB, 'apresentar', 'satisfeita')], 'mesa', 'som', None, None),
+            ('o bolo dança.', 'detalhe', 'animacao-bolo', 'trajeto', 'O mesmo bolo balança de um lado para o outro na tela.', [(H, 'apresentar', 'satisfeita')], 'mesa', 'animação', None, None),
+            ('O que essas quatro criações dizem igual?', 'comparacao', 'quatro-formatos', None, 'Quatro cartões lado a lado: as letras, o bolo parado, a onda de som e o bolo com marcas de movimento. Nenhum em destaque.', [(H, 'escuta', 'curiosa')], 'tudo', 'achar a mensagem', 4, None),
+            ('Todas dizem parabéns!', 'comparacao', 'quatro-formatos', 'contorno-progressivo', 'Um contorno igual passa pelos quatro cartões.', [(H, 'apresentar', 'satisfeita'), (DB, 'comemorar', 'satisfeita')], 'cartões', 'conferir', None, None),
+            ('O que muda é o formato:', 'comparacao', 'quatro-formatos', 'contar', 'Cada cartão pula quando a Helena diz o formato dele.', [(H, 'apontar-d', 'atencao')], 'os outros cartões', 'nomear a ideia', None, None),
+            ('a vovó está sem os óculos', 'detalhe', 'oculos', 'aparecer', 'Um par de óculos esquecido em cima de uma almofada; a tela, ao fundo, fica embaçada.', [(H, 'pensar', 'duvida')], 'cartões', 'o problema', None, None),
+            ('Qual formato chega bem até ela?', 'comparacao', 'quatro-formatos', None, 'Os quatro cartões, sem destaque.', [(H, 'escuta', 'curiosa')], 'tudo', 'escolher o formato', 4, None),
+            ('O som, que ela escuta!', 'detalhe', 'onda-de-som', 'contorno-progressivo', 'O cartão do som cresce, e a onda sobe e desce.', [(H, 'apontar-d', 'satisfeita')], 'os outros cartões', 'conferir', None, None),
+            ('Agora é a sua vez!', 'medio-da-professora', 'helena', 'aparecer', 'Helena volta ao primeiro plano; os quatro cartões ao fundo.', [(H, 'apresentar', 'satisfeita')], 'cartões', 'passar a vez', None, None),
+        ],
+        termina='os quatro cartões parados ao fundo; Helena passa a vez',
+        rever='A mesma mensagem pode ser texto, imagem, som ou animação. Escolha o formato pensando em quem vai receber.',
     ),
     # ------------------------------------------------------------------ Aula 11
     dict(
@@ -460,7 +481,7 @@ CLIPES = [
     dict(
         aula=11, p=2, titulo='O palpite da máquina', elenco=[H, DB, Z], cenario='cantinho-de-leitura',
         objetos=['tablet', 'balao-de-palpite', 'pinguim-voando', 'palavras-figura', 'livro-de-animais', 'indice-com-figuras', 'pinguim-nadando'],
-        fala='[thoughtful] Depois de pesquisar, a gente confere. [curious] A Debinha quis saber se o pinguim voa, e eu perguntei com ela para um programa de inteligência artificial, que dá palpites. A resposta veio rapidinho: sim, o pinguim voa bem alto. [thoughtful] Faça o joinha: para cima se você acha que o palpite está certo, ou para baixo se acha que não. [short pause] [curious] Mas a resposta veio com tanta certeza! [engaging, energetic, conversational voice] Pois é, Zappy, só que esse programa junta palavras que costumam aparecer juntas, e às vezes erra. Por isso a Debinha abriu o livro de animais, procurou pinguim no índice e achou a página: o pinguim tem asas, mas não voa. Ele nada muito bem. [pleased, lively voice] Joinha para baixo! [interested, animated voice] O palpite e o livro disseram coisas diferentes, e quem tinha a explicação era o livro. [upbeat, encouraging voice] Agora é a sua vez! Escolha as palavras para pesquisar o que o coelho come.',
+        fala='[thoughtful] Depois de pesquisar, a gente confere. [curious] A Debinha quis saber se o pinguim voa, e eu perguntei com ela para um programa de inteligência artificial, que dá palpites. A resposta veio rapidinho: sim, o pinguim voa bem alto. [thoughtful] Faça o joinha: para cima se você acha que o palpite está certo, ou para baixo se acha que não. [short pause] [curious] Mas a resposta veio com tanta certeza! [engaging, energetic, conversational voice] Pois é, Zappy, só que esse programa junta palavras que costumam aparecer juntas, e às vezes erra. Por isso a Debinha abriu o livro de animais, procurou pinguim no índice e achou a página: o pinguim tem asas, mas não voa. Ele nada muito bem. [pleased, lively voice] Joinha para baixo! [interested, animated voice] O palpite e o livro disseram coisas diferentes, e quem tinha a explicação era o livro.',
         rows=[
             ('Depois de pesquisar, a gente confere.', 'medio-da-professora', 'livro-de-animais', 'aparecer', 'O guia de animais, pequeno, ao lado da Helena.', [(H, 'apresentar', 'satisfeita')], 'fundo', 'retomar a parte 1', None, None),
             ('eu perguntei com ela para um programa de inteligência artificial,', 'conjunto', 'tablet', 'aparecer', 'A Helena segura o tablet, com a Debinha ao lado; na tela, um robozinho de palpites com um balão de resposta.', [(DB, 'apresentar', 'curiosa')], 'cantinho', 'situar', None, None),
@@ -472,21 +493,41 @@ CLIPES = [
             ('o pinguim tem asas, mas não voa.', 'detalhe', 'pinguim-nadando', 'troca-de-estado', 'A página do livro: o pinguim nadando debaixo d\'água.', [(H, 'apresentar', 'descoberta')], 'índice', 'conferir', None, None),
             ('Joinha para baixo!', 'medio-da-professora', 'balao-de-palpite', 'troca-de-estado', 'O balão do palpite ganha um x, com o pinguim nadando ao lado.', [(H, 'joinha-baixo', 'satisfeita')], 'livro', 'conferir', None, None),
             ('O palpite e o livro disseram coisas diferentes,', 'comparacao', 'livro-de-animais', 'comparar-lado-a-lado', 'O palpite e a página do livro lado a lado; a página ganha um visto.', [(H, 'apresentar', 'satisfeita')], 'os dois', 'nomear a ideia', None, None),
-            ('Agora é a sua vez!', 'medio-da-professora', 'helena', 'aparecer', 'Helena volta ao primeiro plano; o livro fechado ao fundo.', [(H, 'apresentar', 'satisfeita')], 'livro', 'passar a vez', None, None),
         ],
-        termina='livro de animais fechado ao fundo e o tablet apagado; Helena passa a vez',
+        termina='a página do livro com o visto e o palpite com o x, lado a lado; Helena sorri para a câmera',
         rever='Um palpite de máquina pode errar. Confira no livro combinado.',
+    ),
+    dict(
+        aula=11, p=3, titulo='Dois sites, lado a lado', elenco=[H, DD], cenario='cantinho-de-leitura',
+        objetos=['computador', 'dois-navegadores', 'site-da-biologa', 'site-da-historia', 'casco', 'tartaruga'],
+        fala='[thoughtful] O livro ajudou a conferir um palpite. Na internet, a gente confere comparando os sites. [engaging, energetic, conversational voice] Navegador é o programa que abre os sites, e existe mais de um. Eu abri dois, cada um com a sua busca, e o Dedé pesquisou nos dois se a tartaruga sai do casco. Um site diz que o casco é duro e faz parte do corpo dela. O outro diz que o casco é duro e que ela sai dele para tomar banho. [curious] O que os dois sites dizem igual? [short pause] [pleased, lively voice] Que o casco é duro! [thoughtful] O resto é diferente. Aí a gente olha quem escreveu: o primeiro é de uma bióloga, e o segundo é uma história inventada. [curious] Em qual você confia para aprender sobre bichos? [short pause] [pleased, lively voice] No da bióloga! A tartaruga nunca sai do casco. [upbeat, encouraging voice] Agora é a sua vez! Escolha as palavras para pesquisar o que o coelho come.',
+        rows=[
+            ('O livro ajudou a conferir um palpite.', 'medio-da-professora', 'livro-de-animais', 'aparecer', 'O livro de animais, pequeno, ao lado da Helena.', [(H, 'apresentar', 'satisfeita')], 'fundo', 'retomar a parte 2', None, None),
+            ('Eu abri dois,', 'conjunto', 'dois-navegadores', 'aparecer', 'Na tela do computador, duas janelas lado a lado, uma azul e outra verde, cada uma com a sua caixa de busca.', [(H, 'apontar-d', 'atencao')], 'cantinho', 'dois navegadores', None, None),
+            ('o Dedé pesquisou nos dois', 'detalhe', 'dois-navegadores', 'copiar', 'A figura da tartaruga e a do casco entram na busca da janela azul e, igual, na da verde.', [(DD, 'apontar-d', 'curiosa')], 'moldura das janelas', 'a mesma pesquisa', None, None),
+            ('faz parte do corpo dela.', 'detalhe', 'site-da-biologa', 'aparecer', 'Na janela azul, uma página com o desenho da tartaruga e o casco preso ao corpo.', [(H, 'apresentar', 'atencao')], 'janela verde', 'primeiro site', None, None),
+            ('ela sai dele para tomar banho.', 'detalhe', 'site-da-historia', 'aparecer', 'Na janela verde, uma tartaruga de touca na banheira, com o casco pendurado num cabide.', [(H, 'surpresa', 'duvida')], 'janela azul', 'segundo site', None, None),
+            ('O que os dois sites dizem igual?', 'comparacao', 'dois-navegadores', None, 'As duas páginas lado a lado, sem destaque.', [(H, 'escuta', 'curiosa')], 'tudo', 'comparar', 4, None),
+            ('Que o casco é duro!', 'comparacao', 'casco', 'contorno-progressivo', 'O casco ganha o mesmo contorno nas duas páginas.', [(H, 'apontar-d', 'satisfeita'), (DD, 'comemorar', 'satisfeita')], 'resto das páginas', 'conferir', None, None),
+            ('a gente olha quem escreveu:', 'comparacao', 'dois-navegadores', 'aparecer', 'Embaixo de cada página entra uma figura: uma lupa e um caderno de campo na azul, um livro de contos com estrelas na verde.', [(H, 'apontar-d', 'atencao')], 'páginas', 'quem escreveu', None, None),
+            ('Em qual você confia para aprender sobre bichos?', 'comparacao', 'dois-navegadores', None, 'As duas páginas, cada uma com a figura de quem escreveu, sem destaque.', [(H, 'escuta', 'curiosa')], 'tudo', 'escolher a fonte', 3, None),
+            ('No da bióloga!', 'detalhe', 'site-da-biologa', 'contorno-progressivo', 'A página azul ganha um visto; ao lado do computador, a tartaruga do aquário anda com o casco.', [(H, 'apresentar', 'satisfeita')], 'janela verde', 'conferir', None, None),
+            ('Agora é a sua vez!', 'medio-da-professora', 'helena', 'aparecer', 'Helena volta ao primeiro plano; as duas janelas vazias ao fundo.', [(H, 'apresentar', 'satisfeita')], 'computador', 'passar a vez', None, None),
+        ],
+        termina='as duas janelas com a busca vazia ao fundo; Helena passa a vez',
+        rever='Faça a mesma pesquisa em dois navegadores. Veja o que os sites dizem igual e quem escreveu cada um.',
     ),
     # ------------------------------------------------------------------ Aula 12
     dict(
         aula=12, p=1, titulo='A foto do Dedé', elenco=[H, DD, DB], cenario='sala-do-clube-em-festa',
         objetos=['tablet', 'foto-dede-com-bolo', 'icone-grupo', 'seta-parada', 'balao-posso-mandar', 'pasta-com-cadeado', 'foto-do-bolo'],
-        fala='[curious] Na festa do Dedé, a Debinha tirou uma foto dele com a cara toda suja de bolo, e achou tão engraçada que quis mandar para o grupo da turma. [thoughtful] Só que a foto mostra o Dedé, e ele tem o direito de decidir. Por isso, antes, ela foi falar com ele. [curious] Dedé, posso mandar essa foto para o grupo? [thoughtful] E o Dedé balançou a cabeça: não. [engaging, energetic, conversational voice] Tudo bem dizer não. A Debinha respeitou, e a foto ficou guardada só com ela. [curious] Se fosse uma foto sua, você ia querer que perguntassem antes? [short pause] [thoughtful] Perguntar é um jeito de cuidar do outro. [curious] Mas a Debinha ainda quer mostrar como foi a festa. O que ela pode mandar no lugar da foto do Dedé? [short pause] [pleased, lively voice] Uma foto do bolo, por exemplo! A turma vê a festa, e ninguém aparece sem querer.',
+        fala='[curious] Na festa do Dedé, a Debinha tirou uma foto dele com a cara toda suja de bolo, e achou tão engraçada que quis mandar para o grupo da turma. [thoughtful] Só que a foto mostra o Dedé, e ele tem o direito de decidir. No grupo, a foto pode ser copiada e chegar a gente que ele nem conhece. Por isso, antes, ela foi falar com ele. [curious] Dedé, posso mandar essa foto para o grupo? [thoughtful] E o Dedé balançou a cabeça: não. [engaging, energetic, conversational voice] Tudo bem dizer não. A Debinha respeitou, e a foto ficou guardada só com ela. [curious] Se fosse uma foto sua, você ia querer que perguntassem antes? [short pause] [thoughtful] Perguntar é um jeito de cuidar do outro. [curious] Mas a Debinha ainda quer mostrar como foi a festa. O que ela pode mandar no lugar da foto do Dedé? [short pause] [pleased, lively voice] Uma foto do bolo, por exemplo! A turma vê a festa, e ninguém aparece sem querer.',
         rows=[
             ('Na festa do Dedé,', 'conjunto', 'sala-do-clube-em-festa', 'aparecer', 'A sala do clube em festa; o Dedé com a cara suja de bolo e a Debinha com o tablet.', [(H, 'apresentar', 'curiosa')], 'sala', 'situar', None, None),
             ('a Debinha tirou uma foto dele', 'proximo', 'foto-dede-com-bolo', 'aparecer', 'Clique: a foto do Dedé sujo de bolo aparece na tela do tablet.', [(DB, 'comemorar', 'satisfeita')], 'sala', 'situação', None, None),
             ('quis mandar para o grupo da turma.', 'detalhe', 'icone-grupo', 'aparecer', 'Um ícone de grupo com várias carinhas; entre a foto e o grupo, uma seta parada. Nenhum botão de enviar.', [(DB, 'apontar-d', 'satisfeita')], 'foto', 'o desejo de mostrar', None, None),
             ('a foto mostra o Dedé,', 'detalhe', 'foto-dede-com-bolo', 'contorno-progressivo', 'O rosto do Dedé na foto ganha um contorno.', [(H, 'apontar-d', 'atencao')], 'grupo', 'de quem é a imagem', None, None),
+            ('a foto pode ser copiada e chegar a gente que ele nem conhece.', 'detalhe', 'icone-grupo', 'copiar', 'Em pensamento, com contorno pontilhado: a foto vira várias cópias, que saem do grupo para carinhas cinza. Depois tudo volta para uma foto só.', [(H, 'pensar', 'atencao')], 'foto', 'o que pode acontecer', None, None),
             ('Dedé, posso mandar essa foto para o grupo?', 'conjunto', 'balao-posso-mandar', 'aparecer', 'A Debinha fala e mostra a foto ao Dedé; acima, um balão com a foto e um ponto de interrogação.', [(DB, 'falando', 'curiosa')], 'sala', 'perguntar antes', None, None),
             ('o Dedé balançou a cabeça: não.', 'proximo', DD, None, 'O Dedé balança a cabeça.', [(DD, 'balancar-cabeca-nao', 'neutra')], 'Debinha', 'a recusa', None, None),
             ('A Debinha respeitou,', 'detalhe', 'pasta-com-cadeado', 'mover', 'A seta até o grupo some; a foto entra numa pasta com cadeado desenhado.', [(DB, 'apresentar', 'satisfeita')], 'Dedé', 'respeitar o não', None, None),
@@ -496,18 +537,19 @@ CLIPES = [
             ('Uma foto do bolo, por exemplo!', 'proximo', 'foto-do-bolo', 'aparecer', 'A Debinha mostra uma foto só do bolo com as velas; a seta até o grupo volta.', [(DB, 'comemorar', 'satisfeita')], 'pasta', 'conferir', None, None),
         ],
         termina='a foto do bolo na mão da Debinha e a pasta com cadeado fechada; Helena sorri para a câmera',
-        rever='A foto de alguém é um pouco dessa pessoa: pergunte antes e respeite o não.',
+        rever='A foto de alguém é um pouco dessa pessoa, e o que vai para um grupo pode se espalhar. Pergunte antes e respeite o não.',
     ),
     dict(
         aula=12, p=2, titulo='Pedido inesperado', elenco=[H, DD], cenario='sala-do-clube',
         objetos=['tablet', 'jogo-colorido', 'aviso-desenhado-endereco', 'cofre', 'icone-casinha', 'icone-cadeado', 'icone-camera', 'icone-escola', 'quadros-do-combinado'],
-        fala='[thoughtful] A gente cuida da foto dos outros e cuida também do que é nosso. [curious] O Dedé está jogando no tablet, e de repente aparece uma mensagem: mande o seu endereço e ganhe cem moedas! [confident, clear, unhurried voice] Esse é um combinado importante, então vou falar com todas as letras. Endereço, senha, foto e o nome da sua escola são informações pessoais, e a gente não manda para ninguém que pede numa tela. Quando aparecer um pedido assim, você para, não responde e chama um adulto de confiança. [reassuring, encouraging voice] O Dedé fez isso: parou, deixou o tablet na mesa e me chamou. Mostre comigo a mão de pare. [short pause] [pleased, lively voice] Muito bem! [thoughtful] E quem é um adulto de confiança que você pode chamar? [short pause] [reassuring, encouraging voice] Pode ser alguém da sua família ou a sua professora. [upbeat, encouraging voice] Agora é a sua vez! Veja a foto da colega e decida o que fazer antes do mural.',
+        fala='[thoughtful] A gente cuida da foto dos outros e cuida também do que é nosso. [curious] O Dedé está jogando no tablet, e de repente aparece uma mensagem: mande o seu endereço e ganhe cem moedas! [confident, clear, unhurried voice] Esse é um combinado importante, então vou falar com todas as letras. Endereço, senha, foto e o nome da sua escola são informações pessoais, e a gente não manda para ninguém que pede numa tela. Com o endereço, um estranho descobre onde você mora. Quando aparecer um pedido assim, você para, não responde e chama um adulto de confiança. [reassuring, encouraging voice] O Dedé fez isso: parou, deixou o tablet na mesa e me chamou. Mostre comigo a mão de pare. [short pause] [pleased, lively voice] Muito bem! [thoughtful] E quem é um adulto de confiança que você pode chamar? [short pause] [reassuring, encouraging voice] Pode ser alguém da sua família ou a sua professora. [upbeat, encouraging voice] Agora é a sua vez! Veja a foto da colega e decida o que fazer antes do mural.',
         rows=[
             ('A gente cuida da foto dos outros', 'medio-da-professora', 'cofre', 'aparecer', 'A pasta com cadeado da parte anterior, pequena, ao lado da Helena.', [(H, 'apresentar', 'satisfeita')], 'fundo', 'retomar a parte 1', None, None),
             ('O Dedé está jogando no tablet,', 'conjunto', 'jogo-colorido', 'aparecer', 'O Dedé sentado com o tablet; um jogo colorido na tela.', [(DD, 'apresentar', 'satisfeita')], 'sala', 'situar', None, None),
             ('mande o seu endereço e ganhe cem moedas!', 'detalhe', 'aviso-desenhado-endereco', 'aparecer', 'Aviso desenhado e inerte: uma casinha com ponto de interrogação e uma pilha de moedas. Sem texto, sem campo e sem botão.', [(DD, 'surpresa', 'duvida')], 'jogo', 'o pedido', None, None),
             ('vou falar com todas as letras.', 'medio-da-professora', 'helena', None, 'Helena em primeiro plano, calma e séria; o fundo desfoca.', [(H, 'apresentar', 'atencao')], 'fundo', 'combinado de proteção', None, None),
             ('Endereço, senha, foto e o nome da sua escola', 'comparacao', 'cofre', 'contar', 'Quatro ícones aparecem um por vez (casinha, cadeado, câmera e escola) e cada um entra num cofre desenhado.', [(H, 'apontar-d', 'atencao')], 'Helena', 'informações pessoais', None, None),
+            ('Com o endereço, um estranho descobre onde você mora.', 'detalhe', 'icone-casinha', 'trajeto', 'Dentro do cofre, a casinha; uma linha pontilhada tenta sair dela e para na porta fechada do cofre.', [(H, 'apresentar', 'atencao')], 'cofre', 'o que pode acontecer', None, None),
             ('você para, não responde e chama um adulto de confiança.', 'conjunto', 'quadros-do-combinado', 'aparecer', 'Três quadros, um por vez: uma mão de pare, um balão vazio riscado e a Helena chegando.', [(H, 'apresentar', 'atencao')], 'cofre', 'a regra', None, None),
             ('O Dedé fez isso:', 'conjunto', DD, 'mover', 'O Dedé deixa o tablet na mesa e acena; a Helena chega ao lado dele.', [(DD, 'apresentar', 'satisfeita')], 'aviso no tablet', 'modelo', None, None),
             ('Mostre comigo a mão de pare.', 'medio-da-professora', 'helena', None, 'Helena mostra a palma e fica parada.', [(H, 'escuta', 'curiosa')], 'fundo', 'ensaiar o gesto', 3, 'faz `mao-pare`'),
@@ -516,7 +558,7 @@ CLIPES = [
             ('Agora é a sua vez!', 'medio-da-professora', 'helena', 'aparecer', 'Helena se aproxima da câmera; o tablet na mesa ao fundo, com o aviso parado.', [(H, 'apresentar', 'satisfeita')], 'tablet', 'passar a vez', None, None),
         ],
         termina='o tablet na mesa com o aviso inerte, o Dedé e a Helena lado a lado; Helena passa a vez',
-        rever='Senha e endereço são segredo. Pare e chame um adulto de confiança.',
+        rever='Com o endereço, um estranho descobre onde você mora. Senha e endereço são segredo: pare e chame um adulto de confiança.',
     ),
 ]
 

@@ -18,7 +18,7 @@ export type FaiscaCatalogActivity = Readonly<{
   slug: string
   title: string
   skill: string
-  island: 1 | 2 | 3 | 4 | 5
+  island: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8
   /** Para pais e crianças: lógica, raciocínio e resolver problemas. */
   home: string
   rounds: readonly [FaiscaCatalogRound, FaiscaCatalogRound, FaiscaCatalogRound]

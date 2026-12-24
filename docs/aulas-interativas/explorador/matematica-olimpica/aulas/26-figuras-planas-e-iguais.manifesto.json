@@ -1,0 +1,168 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-explorador",
+  "lessonSlug": "matematica-olimpica-explorador-26-figuras-planas-e-iguais",
+  "title": "Figuras planas e figuras congruentes",
+  "blocks": [
+    {
+      "key": "video-26-ideia",
+      "plannedVideo": "Título: Olhe os lados, não a posição\n\nFala integral e direção visual no roteiro 26-figuras-planas-e-iguais.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-26-aplicar",
+      "plannedVideo": "Título: Figuras congruentes\n\nFala integral e direção visual no roteiro 26-figuras-planas-e-iguais.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: olhe os lados e os cantos, não a posição.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Separe as figuras pela quantidade de lados.",
+                "hints": [
+                  "Passe o dedo em volta e conte os lados.",
+                  "Lados paralelos são como trilhos: nunca se encontram."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_ano",
+                  "quadro": {
+                    "tipo": "separar",
+                    "itens": [
+                      {
+                        "figura": "trapezio"
+                      },
+                      {
+                        "figura": "triangulo"
+                      },
+                      {
+                        "figura": "quadrado",
+                        "gira": 45
+                      },
+                      {
+                        "figura": "paralelogramo"
+                      },
+                      {
+                        "figura": "triangulo",
+                        "gira": 180
+                      }
+                    ],
+                    "destinos": [
+                      {
+                        "texto": "3 lados"
+                      },
+                      {
+                        "texto": "4 lados"
+                      }
+                    ]
+                  },
+                  "depois": "Qual tem só um par de lados paralelos?",
+                  "cartas": ["trapézio", "paralelogramo", "retângulo"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_ano",
+                  "certo": [1, 0, 1, 1, 0],
+                  "resposta": 0,
+                  "porques": [
+                    "",
+                    "Ele tem dois pares de lados paralelos.",
+                    "Ele tem dois pares de lados paralelos."
+                  ],
+                  "explanation": "Isso! O trapézio tem só um par de lados paralelos. O paralelogramo e o retângulo têm dois."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: figuras iguais em lados e cantos são congruentes.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Copie a figura azul 4 casas para a direita, sem mudar nada nela.",
+                "hints": [
+                  "Escolha uma casa azul e conte 4 para a direita. Faça o mesmo com as outras.",
+                  "O tamanho e os cantos continuam iguais."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_ano",
+                  "quadro": {
+                    "tipo": "malha",
+                    "modo": "deslizar",
+                    "colunas": 8,
+                    "linhas": 4,
+                    "modelo": [1, 9, 17, 18],
+                    "desloca": [4, 0]
+                  },
+                  "depois": "As duas têm lados e cantos iguais. Como se chamam?",
+                  "cartas": ["congruentes", "paralelas"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_ano",
+                  "resposta": 0,
+                  "porques": ["", "Paralelos são os lados que nunca se encontram."],
+                  "explanation": "Isso! Mesmos lados e mesmos cantos: as figuras são congruentes."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Olhe os lados, não a posição",
+      "objective": "Reconhecer figuras planas pelos lados e cantos, em qualquer posição, e achar as congruentes.",
+      "intent": "explanation",
+      "blockKeys": ["video-26-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-26-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Figuras congruentes",
+      "objective": "Reconhecer figuras planas pelos lados e cantos, em qualquer posição, e achar as congruentes.",
+      "intent": "explanation",
+      "blockKeys": ["video-26-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-26-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Reconhecer figuras planas pelos lados e cantos, em qualquer posição, e achar as congruentes.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

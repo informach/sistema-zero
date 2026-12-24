@@ -46,8 +46,8 @@
       "rodadas": ["O que o tucano come?", "Outra ferramenta", "Confirme em duas fontes"],
       "evidencias": [
         "Combina palavras-chave, abre uma página e localiza o dado.",
-        "Usa a navegação por assunto para obter a mesma informação.",
-        "Combina duas pistas locais para identificar a árvore e a parte em que a ave faz o ninho. A pesquisa real em dois navegadores é uma extensão opcional acompanhada."
+        "Usa outro navegador, com a busca por assunto, para obter a mesma informação.",
+        "Compara o que os dois navegadores mostram, na mesma tela, para identificar a árvore e a parte em que a ave faz o ninho. A pesquisa real em dois navegadores é uma extensão opcional acompanhada."
       ]
     },
     {

@@ -1,0 +1,156 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-explorador",
+  "lessonSlug": "educacao-financeira-explorador-aula-18",
+  "title": "A bolsa e o placar",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: B3: a bolsa do Brasil\n\nReconhecer a bolsa como o lugar em que se compram e vendem ações, saber que a do Brasil é a B3 e separar renda fixa de renda variável.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a18-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Ibovespa: o placar do grupo\n\nDistinguir a B3, o lugar onde se negociam ações, do Ibovespa, o número que resume como foi um grupo delas.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a18-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Use o quadro e teste sua ideia. Você pode ouvir ou pedir uma dica.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "O CDB e o título público têm regra combinada no começo. A ação pode subir ou cair. Toque num cartão e depois no grupo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Separe renda fixa de renda variável.",
+                "hints": [
+                  "Em qual deles a regra do ganho é combinada no começo?",
+                  "Lembre da sorveteria no verão e no frio."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 35,
+                  "depois": "Debinha quer vender a ação dela. Onde quem vende encontra quem compra?",
+                  "leituras": [
+                    "Renda fixa: a regra do ganho é combinada no começo. Renda variável: ninguém combina quanto vai render. Cartões. CDB, Ação, Título público. Grupos. Renda fixa, Renda variável.",
+                    "No CDB ou No título público ou Na B3."
+                  ],
+                  "figura": "share",
+                  "consulta": "Renda fixa: a regra do ganho é combinada no começo. Renda variável: ninguém combina quanto vai render.",
+                  "painel": {
+                    "tipo": "pares",
+                    "itens": ["CDB", "Ação", "Título público"],
+                    "destinos": ["Renda fixa", "Renda variável"]
+                  },
+                  "respostas": ["No CDB", "No título público", "Na B3"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 35,
+                  "inicio": [0, 1, 0],
+                  "fim": 2,
+                  "ajuste": "O preço da ação da sorveteria mudava com o verão e o frio. Tinha regra combinada?",
+                  "tente": "Ela precisa de um lugar, como a feira. Como se chama a bolsa do Brasil?",
+                  "explanation": "Na B3, a bolsa do Brasil, quem quer vender ações encontra quem quer comprar. O CDB e o título público são renda fixa."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "A B3 é como a feira, e o Ibovespa é como o placar do time inteiro. Toque num cartão e depois no grupo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Leve cada cartão para o grupo dele.",
+                "hints": [
+                  "Em qual deles as pessoas se encontram?",
+                  "Pense no placar do time e em cada jogador."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 36,
+                  "depois": "O Ibovespa subiu. Todas as ações subiram?",
+                  "leituras": [
+                    "A B3 é um lugar para comprar e vender ações. O Ibovespa é um número que resume um grupo delas. Cartões. Ibovespa, B3. Grupos. Lugar, Número.",
+                    "Não, alguma pode ter caído ou Sim, todas subiram."
+                  ],
+                  "figura": "market",
+                  "consulta": "A B3 é um lugar para comprar e vender ações. O Ibovespa é um número que resume um grupo delas.",
+                  "painel": {
+                    "tipo": "pares",
+                    "itens": ["Ibovespa", "B3"],
+                    "destinos": ["Lugar", "Número"]
+                  },
+                  "respostas": ["Não, alguma pode ter caído", "Sim, todas subiram"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 36,
+                  "inicio": [1, 0],
+                  "fim": 0,
+                  "ajuste": "A B3 é o lugar do encontro. O Ibovespa é o placar.",
+                  "tente": "O time pode ganhar mesmo quando um jogador vai mal.",
+                  "explanation": "O Ibovespa resume o grupo inteiro. Ele pode subir mesmo quando uma das ações caiu."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "B3: a bolsa do Brasil",
+      "objective": "Reconhecer a bolsa como o lugar em que se compram e vendem ações, saber que a do Brasil é a B3 e separar renda fixa de renda variável.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Ibovespa: o placar do grupo",
+      "objective": "Distinguir a B3, o lugar onde se negociam ações, do Ibovespa, o número que resume como foi um grupo delas.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Separe renda fixa de renda variável e a B3 do Ibovespa.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
+}

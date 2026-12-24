@@ -1,0 +1,205 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-explorador",
+  "lessonSlug": "matematica-olimpica-explorador-25-solidos-e-caixa-aberta",
+  "title": "Sólidos e a caixa aberta",
+  "blocks": [
+    {
+      "key": "video-25-ideia",
+      "plannedVideo": "Título: Rola, escorrega ou tem ponta\n\nFala integral e direção visual no roteiro 25-solidos-e-caixa-aberta.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-25-aplicar",
+      "plannedVideo": "Título: A caixa aberta\n\nFala integral e direção visual no roteiro 25-solidos-e-caixa-aberta.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: o cilindro tem dois círculos, e o cone tem um círculo e uma ponta.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Leve cada objeto ao sólido parecido com ele.",
+                "hints": [
+                  "Procure a ponta, o círculo e as faces quadradas.",
+                  "Qual deles só tem faces planas?"
+                ],
+                "config": {
+                  "mechanic": "aula_exp_ano",
+                  "quadro": {
+                    "tipo": "separar",
+                    "itens": [
+                      {
+                        "figura": "dado"
+                      },
+                      {
+                        "figura": "lata"
+                      },
+                      {
+                        "figura": "chapeu"
+                      },
+                      {
+                        "figura": "bola"
+                      }
+                    ],
+                    "destinos": [
+                      {
+                        "figura": "cilindro",
+                        "texto": "cilindro"
+                      },
+                      {
+                        "figura": "esfera",
+                        "texto": "esfera"
+                      },
+                      {
+                        "figura": "cubo",
+                        "texto": "cubo"
+                      },
+                      {
+                        "figura": "cone",
+                        "texto": "cone"
+                      }
+                    ]
+                  },
+                  "depois": "Qual destes não rola?",
+                  "cartas": ["cubo", "cilindro", "esfera"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_ano",
+                  "certo": [2, 0, 3, 1],
+                  "porItem": [
+                    "O dado tem 6 faces quadradas.",
+                    "A lata tem dois círculos iguais.",
+                    "O chapéu tem um círculo e uma ponta.",
+                    "A bola é redonda por todos os lados."
+                  ],
+                  "resposta": 0,
+                  "porques": ["", "Deitado, o cilindro rola.", "A esfera rola para qualquer lado."],
+                  "explanation": "Isso! O cubo só tem faces planas: ele escorrega, mas não rola."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: a caixa aberta mostra todas as faces. É a planificação.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Cada caixa foi aberta. Leve cada papel ao sólido que ele forma.",
+                "hints": [
+                  "Conte os quadrados, os triângulos e os círculos do papel.",
+                  "Conte os quadrados da caixa aberta do cubo."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_ano",
+                  "quadro": {
+                    "tipo": "separar",
+                    "itens": [
+                      {
+                        "figura": "planta-piramide"
+                      },
+                      {
+                        "figura": "planta-cubo"
+                      },
+                      {
+                        "figura": "planta-cilindro"
+                      }
+                    ],
+                    "destinos": [
+                      {
+                        "figura": "cubo",
+                        "texto": "cubo"
+                      },
+                      {
+                        "figura": "cilindro",
+                        "texto": "cilindro"
+                      },
+                      {
+                        "figura": "piramide",
+                        "texto": "pirâmide"
+                      }
+                    ]
+                  },
+                  "depois": "Quantas faces tem o cubo?",
+                  "cartas": ["4", "6", "8"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_ano",
+                  "certo": [2, 0, 1],
+                  "porItem": [
+                    "Os 4 triângulos sobem e se juntam numa ponta.",
+                    "Seis quadrados iguais formam uma só caixa.",
+                    "Os dois círculos são a tampa e o fundo."
+                  ],
+                  "resposta": 1,
+                  "porques": [
+                    "Faltaram a de cima e a de baixo.",
+                    "",
+                    "Oito são os cantos. Conte os quadrados."
+                  ],
+                  "explanation": "Isso! O cubo tem 6 faces: na planificação aparecem 6 quadrados."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Rola, escorrega ou tem ponta",
+      "objective": "Reconhecer cubo, bloco retangular, pirâmide, cone, cilindro e esfera, também com a caixa aberta.",
+      "intent": "explanation",
+      "blockKeys": ["video-25-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-25-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "A caixa aberta",
+      "objective": "Reconhecer cubo, bloco retangular, pirâmide, cone, cilindro e esfera, também com a caixa aberta.",
+      "intent": "explanation",
+      "blockKeys": ["video-25-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-25-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Reconhecer cubo, bloco retangular, pirâmide, cone, cilindro e esfera, também com a caixa aberta.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

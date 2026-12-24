@@ -7,6 +7,13 @@ export * from './cenas-decisoes'
 export * from './decides'
 export * from './decisoes'
 export { rotaComputacao } from './explorador/aula-computacao'
+export {
+  CASAS_DO_ANO,
+  DESENHOS_DA_PLANTA,
+  jogadaCertaDoAno,
+  type QuadroDoAno,
+  relogioDigital,
+} from './explorador/aula-exp-ano'
 export * from './explorador-avancado'
 export * from './explorador-basico'
 export * from './explorador-intermediario'

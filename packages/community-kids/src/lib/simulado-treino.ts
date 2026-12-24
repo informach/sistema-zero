@@ -29,7 +29,7 @@ async function pagina<T>(buscar: Buscar, url: string, ler: (body: unknown) => T)
 /**
  * Os jogos do Explorador Básico que a criança alcança, por aula (`aula → ficha do jogo`), para o
  * "Treinar: jogo NN" da correção do simulado. A biblioteca é a que tem SÓ jogos da trilha pública
- * do Explorador Básico (as 18 paradas, uma por aula do curso), reconhecidos pelo título, como no
+ * do Explorador Básico (as 32 paradas, uma por aula do curso), reconhecidos pelo título, como no
  * mapa da biblioteca. Nada achado (sem a biblioteca, rede caída) = `{}`: o botão some.
  */
 export async function jogosDoExploradorBasico(

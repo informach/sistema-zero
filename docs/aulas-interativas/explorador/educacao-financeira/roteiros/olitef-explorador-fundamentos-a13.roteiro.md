@@ -1,39 +1,39 @@
-# Ler com calma e conferir
+# Os números que os combinados seguem
 
 Fonte de produção. Depois dos dois vídeos, a criança participa da seção Faça você.
 
-## Parte 1. Pressa, frete e senha
+## Parte 1. O que é cem por cento do CDI
 
-**Objetivo:** Comparar ofertas pelo total com o frete, mesmo com pressa no anúncio, e parar diante de um pedido de senha.
+**Objetivo:** Reconhecer o CDI como um número que muitos combinados pós-fixados seguem e entender 100% do CDI como render o mesmo que ele.
 
 **Clipe:** `olitef-explorador-fundamentos-a13-p01`
 
-**Na tela:** No "Debinha está escolhendo uma mochila pela internet", mesa de casa: Debinha e a avó, figurante, diante de um computador desenhado. Helena entra pela esquerda. No "Um anúncio da loja A pisca", a tela mostra o anúncio da mochila e um relógio de contagem, sem marca, link ou botão. No "Na loja B, a mesma mochila custa cinquenta", a página da loja B aparece ao lado, com a mesma mochila. No "Antes de correr, o que falta olhar?", as duas páginas paradas, o relógio de contagem rodando e um espaço vazio embaixo de cada preço. Pausa de 3 s. No "O frete, que é o preço da entrega!", a linha do frete aparece embaixo de cada preço. No "Quarenta e quinze dão cinquenta e cinco", quadro com preço, frete e total, uma coluna por vez. No "a loja B sai mais barata", os totais 55 e 50 lado a lado, com contorno no 50. No "chega uma mensagem", um balão de mensagem desenhado com um cadeado e a palavra senha, sem link, botão ou campo de dados. No "Eu mando a senha e ganho o desconto?", o Zappy pousa ao lado do computador, longe do balão da mensagem, e fala. No "O certo é parar", Debinha tira as mãos do teclado e se vira para a avó, que se aproxima. No "mão aberta, bem na frente.", Debinha faz o sinal de parar para a tela, com a avó ao lado. Pausa de 3 s. No "Muito bem!", o balão da mensagem se fecha.
+**Na tela:** No "Um combinado pós-fixado precisa de um número para seguir", o bilhete do ponteiro, pequeno, com um espaço vazio na ponta. No "Os bancos também emprestam dinheiro uns para os outros", dois prédios de banco, sem nome nem logotipo; uma seta leva fichas de um ao outro, e no dia seguinte elas voltam com um pouco a mais. No "que vem o CDI", a sigla CDI aparece em cima da seta entre os dois bancos. No "A avó de Debinha leu num cartaz", vitrine de um banco da Vila com um cartaz: 100% do CDI. A avó, figurante, e Debinha olham. No "Oba, o dinheiro dela vai dobrar!", o Zappy pousa em cima da vitrine, sem cobrir o cartaz, e fala. No "como quem anda lado a lado com um amigo", duas crianças figurantes andam no mesmo passo; embaixo de uma está a sigla CDI e, da outra, o combinado. No "Se o CDI rendeu dez fichas", duas fileiras alinhadas: dez fichas do CDI e dez fichas do combinado de 100%. No "E cinquenta por cento do CDI, quantas fichas rendem?", as dez fichas do CDI e uma fileira vazia embaixo, com 50%. Pausa de 3 s. No "Cinco, a metade!", cinco fichas entram na fileira de 50%, uma por vez. No "O CDI costuma andar bem perto da Selic", dois ponteiros lado a lado, com CDI e Selic, sobem e descem quase juntos. No "quanto o CDI rendeu naquele tempo", o cartaz de 100% do CDI ganha um espaço vazio embaixo, com o desenho de um calendário.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Debinha está escolhendo uma mochila pela internet, junto com a avó. Um anúncio da loja A pisca: mochila por quarenta reais, só hoje, corra! Na loja B, a mesma mochila custa cinquenta. Antes de correr, o que falta olhar?
+[upbeat, welcoming voice] Um combinado pós-fixado precisa de um número para seguir. Um deles aparece em muitos cartazes de banco: o CDI. Você já viu que quem empresta cobra juro. Os bancos também emprestam dinheiro uns para os outros, por um dia só. É dos juros desses empréstimos que vem o CDI.
 
-[confident, clear, unhurried voice] O frete, que é o preço da entrega! Foi assim com a caixa de suco. A loja A cobra mais quinze de frete, e a loja B entrega sem cobrar. Quarenta e quinze dão cinquenta e cinco. Com tudo junto, a loja B sai mais barata. A pressa do anúncio quase escondeu isso.
+[engaging, energetic, conversational voice] A avó de Debinha leu num cartaz: rende cem por cento do CDI. Oba, o dinheiro dela vai dobrar! Não vai, Zappy: cem por cento do CDI quer dizer render o mesmo que o CDI, como quem anda lado a lado com um amigo. Se o CDI rendeu dez fichas, o combinado também rende dez. E cinquenta por cento do CDI, quantas fichas rendem? Cinco, a metade!
 
-[engaging, energetic, conversational voice] E, de repente, chega uma mensagem: mande a senha em segredo e ganhe desconto! Eu mando a senha e ganho o desconto? Não, Zappy! Senha não se manda para ninguém. O certo é parar, não responder e chamar um adulto de confiança. Faça comigo o sinal de parar: mão aberta, bem na frente. Muito bem! Pare primeiro, e peça ajuda depois.
+[thoughtful] O CDI costuma andar bem perto da Selic. Quando uma sobe, o outro costuma subir também. Então, num cartaz com por cento do CDI, falta saber mais uma coisa: quanto o CDI rendeu naquele tempo.
 ```
 
-## Parte 2. O que a pergunta pede?
+## Parte 2. A cesta e a seta
 
-**Objetivo:** Perceber que a mesma imagem responde perguntas diferentes, achar a palavra que decide e conferir a resposta.
+**Objetivo:** Separar os números que acompanham preços, como o IPCA, dos que acompanham juros, como a Selic e o CDI.
 
 **Clipe:** `olitef-explorador-fundamentos-a13-p02`
 
-**Na tela:** No "Parar e olhar com calma também ajuda", o sinal de parar da parte anterior, pequeno, ao lado de Helena. No "Na mesa de Dedé chegaram oito fichas", vista de cima: oito fichas em duas fileiras de quatro; as mãos de Dedé na borda da mesa. Helena em plano médio no canto. No "três fichas saíram para pagar um lanche", três fichas deslizam para o lado direito, com o lanche ao lado; as outras ficam. No "A pergunta quer saber quantas fichas saíram", a pergunta aparece num balão grande, com a palavra saíram sublinhada. No "Qual é a palavra que decide o grupo?", tudo parado. Pausa de 3 s. No "É saíram!", contorno no grupo da direita; as três acendem uma por número. No "A pergunta pode mudar e o desenho continuar igual", três ícones em fila: um ouvido escutando, uma lupa no desenho e um visto de conferir, sem relógio nem nota. No "dá para perguntar quantas ficaram", o balão troca a pergunta e a palavra ficaram aparece sublinhada; as fichas continuam nos mesmos lugares. No "Agora é a sua vez!", as oito fichas voltam juntas para a mesa, com os dois lados vazios.
+**Na tela:** No "O CDI vem dos juros entre os bancos", os dois bancos da parte anterior, pequenos, com a sigla CDI entre eles. No "veio cheio de cartões com números", vários cartões com um desenho e um número saem do jornal, misturados. Debinha segura o jornal. No "Parece sopa de números!", meme vetorial de 2 s: os números dos cartões boiando numa tigela de sopa; Debinha fala, olhando a tigela. No "Alguns acompanham preços", uma cesta de compras aparece num espaço vazio; uma maçã com etiqueta entra nela. No "Outros acompanham juros", uma seta que vai e volta aparece no outro espaço, com fichas passando de uma mão para outra e uma a mais na volta. No "Olha este cartão: IPCA", um cartão com a sigla IPCA vai para o meio da mesa. No "Ele vai para a cesta ou para a seta?", o cartão do IPCA parado, à mesma distância da cesta e da seta. Pausa de 3 s. No "Para a cesta, porque acompanha preços!", o cartão do IPCA entra na cesta. No "Agora é a sua vez!", quatro cartões virados para baixo no meio da mesa, com a cesta e a seta dos lados.
 
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] Parar e olhar com calma também ajuda a responder perguntas. Na mesa de Dedé chegaram oito fichas. Depois, três fichas saíram para pagar um lanche. A pergunta quer saber quantas fichas saíram. Qual é a palavra que decide o grupo? É saíram! Então a gente conta as fichas que foram embora: uma, duas, três.
+[curious] O CDI vem dos juros entre os bancos. O jornal da Vila também veio cheio de cartões com números. Parece sopa de números! Mas cada número conta uma história, e aqui eles são de dois tipos.
 
-[engaging, energetic, conversational voice] A pergunta pode mudar e o desenho continuar igual. Por isso, vale escutar a pergunta inteira, achar a palavra que decide, procurar no desenho e, no fim, conferir se a resposta faz sentido.
+[engaging, energetic, conversational voice] Alguns acompanham preços, como quanto custa a maçã. Eles ficam com o desenho de uma cesta de compras. Outros acompanham juros, que é o que se paga por um dinheiro emprestado. Eles ficam com o desenho de uma seta que vai e volta. Olha este cartão: IPCA. Ele vai para a cesta ou para a seta? Para a cesta, porque acompanha preços!
 
-[upbeat, encouraging voice] Com estas mesmas fichas, dá para perguntar quantas ficaram. Nenhuma ficha precisa se mexer: o que muda é o grupo que você olha. Chegou o último desafio do curso. Agora é a sua vez! Mostre com as fichas quanto saiu e preste atenção quando a pergunta mudar.
+[upbeat, encouraging voice] Para os outros cartões, faça a mesma pergunta: este número acompanha preços ou juros? Agora é a sua vez! Veja quanto rende cada combinado que segue o CDI e depois leve cada cartão para o grupo dele.
 ```

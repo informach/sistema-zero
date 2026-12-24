@@ -109,7 +109,7 @@
           },
           {
             "key": "questao-08",
-            "statement": "Questão 8: A balança com pesos marcados.",
+            "statement": "Questão 8: Tirar abrindo a centena e a dezena.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -189,7 +189,7 @@
           },
           {
             "key": "questao-18",
-            "statement": "Questão 18: Provar que é o menor.",
+            "statement": "Questão 18: Quem fala a verdade.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -221,7 +221,7 @@
           },
           {
             "key": "questao-22",
-            "statement": "Questão 22: A figura que cresce.",
+            "statement": "Questão 22: Metros que viram quilômetros.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -229,7 +229,7 @@
           },
           {
             "key": "questao-23",
-            "statement": "Questão 23: A vista de frente.",
+            "statement": "Questão 23: Juntar tudo e repartir.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -821,30 +821,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um pacote e um peso de 2 quilos equilibram pesos de 5 e de 4 quilos. Quantos quilos pesa o pacote?",
+                    "prompt": "O álbum tem lugar para 203 figurinhas. Bia já colou 78. Quantas faltam?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "a",
-                          "label": "11"
+                          "label": "135"
                         },
                         {
                           "id": "b",
-                          "label": "9"
+                          "label": "275"
                         },
                         {
                           "id": "c",
-                          "label": "3"
+                          "label": "225"
                         },
                         {
                           "id": "d",
-                          "label": "5"
+                          "label": "281"
                         },
                         {
                           "id": "e",
-                          "label": "7"
+                          "label": "125"
                         },
                         {
                           "id": "blank",
@@ -856,28 +856,28 @@
                       "answerId": "e",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "a": "Somou todos os pesos, até o de 2, que está do lado do pacote.",
-                        "b": "9 é o outro lado inteiro. O pacote divide o lado dele com o peso de 2.",
-                        "c": "Tirou 2 só do peso de 5. O de 4 também está do outro lado.",
-                        "d": "5 é só um dos pesos do outro lado."
+                        "a": "Abriu a dezena e esqueceu que ficou uma a menos.",
+                        "b": "Em cada casa, tirou o menor do maior. É o 78 que sai do 203.",
+                        "c": "Abriu a centena e esqueceu que ficou uma a menos.",
+                        "d": "Somou. Faltar é tirar o que já foi colado."
                       },
-                      "explanation": "Do outro lado há 5 + 4 = 9 quilos. Tirando o peso de 2, o pacote pesa 7."
+                      "explanation": "De 78 até 80 são 2. De 80 até 200 são 120. De 200 até 203 são 3. 2 + 120 + 3 = 125."
                     },
                     "figure": {
                       "kind": "explorador",
-                      "title": "A balança em equilíbrio",
-                      "description": "Uma balança equilibrada. De um lado, um pacote com ponto de interrogação e um peso de 2 quilos. Do outro, pesos de 5 e de 4 quilos.",
-                      "desenho": "cp-balanca",
+                      "title": "A conta do álbum",
+                      "description": "Uma conta armada: 203 menos 78. O resultado é um ponto de interrogação.",
+                      "desenho": "ano-conta",
                       "valores": {
-                        "esquerda": ["?", 2],
-                        "direita": [5, 4],
-                        "unidade": "kg"
+                        "a": 203,
+                        "b": 78,
+                        "sinal": "-"
                       }
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "explorador-aula-09",
+                  "skillKey": "explorador-aula-21",
                   "problemFamilyKey": "simulado-explorador:adaptado-canguru-p:3pts",
                   "purpose": "assessment",
                   "domain": "common",
@@ -1555,30 +1555,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um número de dois algarismos tem algarismos que somam 12. Qual é o menor número assim?",
+                    "prompt": "Uma destas crianças comeu o bolo. Ana: \"Não fui eu.\" Beto: \"Foi Caio.\" Caio: \"Não fui eu.\" Só um dos três diz a verdade. Quem comeu?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "a",
-                          "label": "93"
+                          "label": "Beto"
                         },
                         {
                           "id": "b",
-                          "label": "48"
+                          "label": "Caio"
                         },
                         {
                           "id": "c",
-                          "label": "39"
+                          "label": "Ana"
                         },
                         {
                           "id": "d",
-                          "label": "66"
+                          "label": "Duda"
                         },
                         {
                           "id": "e",
-                          "label": "29"
+                          "label": "Eva"
                         },
                         {
                           "id": "blank",
@@ -1590,27 +1590,28 @@
                       "answerId": "c",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "a": "93 é o maior número assim, não o menor.",
-                        "b": "4 + 8 = 12, mas existe um menor.",
-                        "d": "6 + 6 = 12, mas não é o menor.",
-                        "e": "2 + 9 = 11, não dá 12."
+                        "a": "Se fosse Beto, Ana e Caio diriam a verdade. Só um pode.",
+                        "b": "Se fosse Caio, Ana e Beto diriam a verdade. Só um pode.",
+                        "d": "Se fosse Duda, Ana e Caio diriam a verdade. Só um pode.",
+                        "e": "Se fosse Eva, Ana e Caio diriam a verdade. Só um pode."
                       },
-                      "explanation": "Para o número ser pequeno, a dezena tem que ser a menor possível. A unidade vai no máximo até 9, e 9 + 3 = 12: a dezena é 3. O menor é 39."
+                      "explanation": "Beto e Caio dizem o contrário um do outro: um deles é quem diz a verdade. Então Ana mentiu, e foi Ana."
                     },
                     "figure": {
                       "kind": "explorador",
-                      "title": "Dois algarismos escondidos",
-                      "description": "Duas cartas viradas, com ponto de interrogação. Legenda: os dois algarismos somam 12.",
-                      "desenho": "cp-cartas",
+                      "title": "O que cada criança diz",
+                      "description": "Três balões de fala. Ana diz: não fui eu. Beto diz: foi Caio. Caio diz: não fui eu. Duda e Eva não dizem nada.",
+                      "desenho": "ano-baloes",
                       "valores": {
-                        "cartas": ["?", "?"],
-                        "legenda": "os dois algarismos somam 12"
+                        "nomes": ["Ana", "Beto", "Caio"],
+                        "falas": ["Não fui eu.", "Foi Caio.", "Não fui eu."],
+                        "calados": ["Duda", "Eva"]
                       }
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "explorador-aula-18",
+                  "skillKey": "explorador-aula-32",
                   "problemFamilyKey": "simulado-explorador:adaptado-canguru-p:5pts",
                   "purpose": "assessment",
                   "domain": "common",
@@ -1845,30 +1846,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A escada cresce: a 1ª figura tem 1 quadradinho, a 2ª tem 3 e a 3ª tem 6. Quantos quadradinhos tem a 6ª figura?",
+                    "prompt": "Da casa à escola são 500 metros. Dedé vai e volta a pé todo dia. Quanto ele anda em 5 dias?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "a",
-                          "label": "12"
+                          "label": "2 km e meio"
                         },
                         {
                           "id": "b",
-                          "label": "21"
+                          "label": "5 km"
                         },
                         {
                           "id": "c",
-                          "label": "15"
+                          "label": "10 km"
                         },
                         {
                           "id": "d",
-                          "label": "28"
+                          "label": "1 km"
                         },
                         {
                           "id": "e",
-                          "label": "20"
+                          "label": "50 km"
                         },
                         {
                           "id": "blank",
@@ -1880,27 +1881,26 @@
                       "answerId": "b",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "a": "Dobrou a 3ª figura. A escada não cresce assim: cada degrau novo é mais alto.",
-                        "c": "Somou 3 a cada figura: 9, 12, 15. Mas cada degrau novo tem um quadradinho a mais.",
-                        "d": "28 é a 7ª figura. Passou um degrau.",
-                        "e": "Faltou um quadradinho no último degrau: 15 + 6 = 21."
+                        "a": "Contou só a ida. Ele também volta.",
+                        "c": "Contou 1 km em cada ida. Cada ida tem meio quilômetro.",
+                        "d": "1 km é o que ele anda em um dia.",
+                        "e": "Errou na troca: 1000 metros fazem 1 km."
                       },
-                      "explanation": "Cada figura ganha um degrau novo, mais alto que o último: 1, 1 + 2 = 3, 3 + 3 = 6, 6 + 4 = 10, 10 + 5 = 15, 15 + 6 = 21."
+                      "explanation": "Ida e volta: 500 + 500 = 1000 metros, que são 1 km. Em 5 dias, 5 km."
                     },
                     "figure": {
                       "kind": "explorador",
-                      "title": "A escada que cresce",
-                      "description": "Três escadas de quadradinhos: a 1ª com 1 degrau, a 2ª com 2 degraus e a 3ª com 3 degraus. Depois, reticências e a pergunta: 6ª figura?",
-                      "desenho": "cp-escada",
+                      "title": "O caminho da escola",
+                      "description": "Uma casa e uma escola ligadas por uma rua de 500 metros, com uma seta de ida e uma de volta.",
+                      "desenho": "ano-ida-volta",
                       "valores": {
-                        "mostra": 3,
-                        "pergunta": 6
+                        "metros": 500
                       }
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "explorador-aula-12",
+                  "skillKey": "explorador-aula-29",
                   "problemFamilyKey": "simulado-explorador:adaptado-canguru-p:5pts",
                   "purpose": "assessment",
                   "domain": "common",
@@ -1917,7 +1917,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na vista de cima, cada número diz quantos cubos há na torre. Olhando a construção de frente, quantos quadrados você vê?",
+                    "prompt": "Três amigos compraram 5 pacotes com 6 figurinhas cada. Eles vão repartir tudo igualmente. Quantas figurinhas cada um recebe?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -1928,19 +1928,19 @@
                         },
                         {
                           "id": "b",
-                          "label": "6"
+                          "label": "30"
                         },
                         {
                           "id": "c",
-                          "label": "8"
+                          "label": "10"
                         },
                         {
                           "id": "d",
-                          "label": "5"
+                          "label": "15"
                         },
                         {
                           "id": "e",
-                          "label": "3"
+                          "label": "6"
                         },
                         {
                           "id": "blank",
@@ -1952,26 +1952,28 @@
                       "answerId": "c",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "a": "11 são todos os cubos. De frente, uma torre esconde o que está atrás dela.",
-                        "b": "6 é o que se vê de cima: 6 torres.",
-                        "d": "Contou só a fileira da frente. A torre de trás mais alta aparece por cima.",
-                        "e": "3 é a torre mais alta. Cada coluna aparece de frente."
+                        "a": "Somou 5 e 6. São 5 pacotes de 6.",
+                        "b": "30 é o total. Falta repartir entre os três.",
+                        "d": "Repartiu entre 2. São 3 amigos.",
+                        "e": "6 é o que vem em um pacote."
                       },
-                      "explanation": "De frente, cada coluna mostra a sua torre mais alta: 2, 3 e 3. São 8 quadrados."
+                      "explanation": "5 pacotes de 6 são 30 figurinhas. Repartidas entre 3 amigos, são 10 para cada um: 10 + 10 + 10 = 30."
                     },
                     "figure": {
                       "kind": "explorador",
-                      "title": "A vista de cima",
-                      "description": "Seis torres vistas de cima, em duas fileiras. Na fileira de trás: 2, 1 e 3 cubos. Na da frente: 1, 3 e 1 cubo. A frente fica embaixo.",
-                      "desenho": "vistas",
+                      "title": "Os pacotes e os amigos",
+                      "description": "Cinco pacotes, cada um com o número 6, e três crianças embaixo.",
+                      "desenho": "ano-pacotes",
                       "valores": {
-                        "torres": [[2, 1, 3], [1, 3, 1]]
+                        "pacotes": 5,
+                        "cada": 6,
+                        "amigos": 3
                       }
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "explorador-aula-03",
+                  "skillKey": "explorador-aula-23",
                   "problemFamilyKey": "simulado-explorador:adaptado-canguru-p:5pts",
                   "purpose": "assessment",
                   "domain": "common",
@@ -2110,7 +2112,10 @@
             "explorador-aula-15",
             "explorador-aula-16",
             "explorador-aula-17",
-            "explorador-aula-18"
+            "explorador-aula-21",
+            "explorador-aula-23",
+            "explorador-aula-29",
+            "explorador-aula-32"
           ],
           "prerequisiteKeys": [],
           "trackKeys": [],
