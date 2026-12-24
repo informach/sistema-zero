@@ -121,8 +121,12 @@ test('quadro sem pop-up: o endereço aparece para abrir à mão, sem rede', asyn
   page,
 }) => {
   const files = await exportedFiles()
+  // A página de quem embute a cópia num quadro sem `allow-popups` (na mesma origem: o Firefox do
+  // ensaio isola quadros de outro site num processo que o `route` não alcança).
+  const portal = `<!doctype html><title>Portal</title><iframe sandbox="allow-scripts allow-same-origin" src="${COPY}/index.html" style="width:800px;height:600px"></iframe>`
   await context.route(`${COPY}/**`, async (route) => {
     const path = new URL(route.request().url()).pathname.slice(1) || 'index.html'
+    if (path === 'portal.html') return route.fulfill({ contentType: 'text/html', body: portal })
     const body = files[`public/${path}`]
     if (body === undefined) return route.fulfill({ status: 404, body: path })
     await route.fulfill({
@@ -130,14 +134,8 @@ test('quadro sem pop-up: o endereço aparece para abrir à mão, sem rede', asyn
       body: typeof body === 'string' ? body : Buffer.from(body),
     })
   })
-  await context.route('https://portal-de-jogos.test/**', (route) =>
-    route.fulfill({
-      contentType: 'text/html',
-      body: `<!doctype html><iframe sandbox="allow-scripts allow-same-origin" src="${COPY}/index.html" style="width:800px;height:600px"></iframe>`,
-    }),
-  )
-  const foreign = watch(page, 'https://')
-  await page.goto('https://portal-de-jogos.test/')
+  const foreign = watch(page, COPY)
+  await page.goto(`${COPY}/portal.html`)
   const frame = page.frameLocator('iframe')
   const notice = frame.getByRole('region', { name: 'Jogo para jogar junto' })
   await expect(notice).toBeVisible()
@@ -146,11 +144,8 @@ test('quadro sem pop-up: o endereço aparece para abrir à mão, sem rede', asyn
   await expect(link).toBeVisible()
   await expect(link).toHaveAttribute('href', PLAYER)
   await expect(link).toHaveAttribute('rel', 'noopener noreferrer')
-  expect(
-    foreign.filter(
-      (url) => !url.startsWith('https://portal-de-jogos.test') && !url.startsWith(COPY),
-    ),
-  ).toEqual([])
+  expect(context.pages()).toHaveLength(1)
+  expect(foreign).toEqual([])
 })
 
 test('arquivo local: o aviso aparece e nada sai da máquina', async ({ page }) => {
