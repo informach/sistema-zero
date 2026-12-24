@@ -1147,7 +1147,8 @@ export const CURSOS: readonly CursoExplorador[] = [
     foraDaTela:
       'Desenhem a história em quatro quadradinhos: chamar, ir, encontrar e comemorar. Contem apontando.',
     palco: '2d',
-    idBase: 'ceb00006',
+    // A nova posição inicial muda os exemplos de cada etapa. Os IDs publicados são imutáveis.
+    idBase: 'ceb10006',
     inicio: resgate(),
     jogo: resgate(pedeAjuda, vaiAjudar, trocaDeLugar, festaDoSapo),
     jogoPronto: {

@@ -212,7 +212,7 @@ describe('inventário da oficina: o que a criança alcança', () => {
     // A biblioteca de paletas acrescenta um único gatilho recolhido no Modelar.
     // O Raio-X pedido acrescenta uma alternância de vista, ao lado da grade.
     // Carinhas soma um botão na abertura e com peça selecionada. As opções ficam no diálogo.
-    expect(vazio.view.getByRole('button', { name: 'Carinhas', exact: true })).toBeDefined()
+    expect(vazio.view.getByRole('button', { name: /^Carinhas$/ })).toBeDefined()
     expect(controlInventory(vazio.view.container).length).toBeLessThanOrEqual(73)
     expect(
       encaradosVazio.length,

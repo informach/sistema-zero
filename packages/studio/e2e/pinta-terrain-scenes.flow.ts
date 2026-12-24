@@ -314,14 +314,13 @@ test('Começar: criar o bosque pronto e pintar materiais sem preparar regras', a
   await page.getByRole('button', { name: 'Começar de um modelo', exact: true }).click()
   await expect(page.getByRole('button', { name: /Fantasminha/ })).toBeVisible()
   await expect(page.getByRole('button', { name: /Bosque com terrenos/ })).toHaveCount(0)
-  // O bosque pronto começa no Explorador, a faixa seguinte: "Novo desenho" e "Modelos prontos".
+  // O bosque pronto começa no Explorador, pela nova galeria de modelos.
   await page.goto(
     `/?faixa=explorador&namespace=prepared-terrain-${info.project.name}-${Date.now()}`,
   )
-  await page.getByRole('button', { name: 'Novo desenho', exact: true }).click()
-  await page.getByRole('button', { name: /Modelos prontos/ }).click()
-  await page.getByRole('button', { name: /Bosque com terrenos/ }).click()
-  await page.getByRole('textbox', { name: 'Qual o nome?', exact: true }).fill('bosque-iniciante')
+  await page.getByRole('button', { name: 'Escolher um: Mudar um pronto', exact: true }).click()
+  await page.getByRole('button', { name: 'Usar este: Bosque', exact: true }).click()
+  await page.getByRole('textbox', { name: 'Ou do seu jeito', exact: true }).fill('bosque-iniciante')
   await page.getByRole('button', { name: 'Começar a desenhar', exact: true }).click()
   const canvas = page.getByRole('img', { name: 'Grade do mapa', exact: true })
   await expect(canvas).toBeVisible()
@@ -396,7 +395,7 @@ test('Começar: criar o bosque pronto e pintar materiais sem preparar regras', a
     contentType: 'application/json',
   })
   await page.reload()
-  await page.getByRole('button', { name: 'Abrir bosque-iniciante (Mapa)', exact: true }).click()
+  await page.getByRole('button', { name: 'Continuar bosque-iniciante', exact: true }).click()
   const reopened = await backup(page)
   await info.attach('apos-reabrir', {
     body: JSON.stringify(reopened),

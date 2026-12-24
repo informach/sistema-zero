@@ -438,7 +438,7 @@
         "projectExamples": {
           "version": 1,
           "examples": {
-            "ceb00006-0000-4000-8000-000000000011": {
+            "ceb10006-0000-4000-8000-000000000011": {
               "formatVersion": 2,
               "projectTools": [],
               "id": "o-resgate-do-sapo-inicio",
@@ -520,7 +520,7 @@
                 }
               ]
             },
-            "ceb00006-0000-4000-8000-000000000012": {
+            "ceb10006-0000-4000-8000-000000000012": {
               "formatVersion": 2,
               "projectTools": ["sz_cv_enviar_sinal", "sz_cv_som", "sz_frame_cv_tocar"],
               "id": "o-resgate-do-sapo-etapa-1",
@@ -645,7 +645,7 @@
                 }
               ]
             },
-            "ceb00006-0000-4000-8000-000000000013": {
+            "ceb10006-0000-4000-8000-000000000013": {
               "formatVersion": 2,
               "projectTools": [
                 "sz_cv_enviar_sinal",
@@ -808,12 +808,12 @@
           },
           "sections": {
             "passo-1": {
-              "entryExampleId": "ceb00006-0000-4000-8000-000000000011",
-              "solutionExampleId": "ceb00006-0000-4000-8000-000000000012"
+              "entryExampleId": "ceb10006-0000-4000-8000-000000000011",
+              "solutionExampleId": "ceb10006-0000-4000-8000-000000000012"
             },
             "passo-2": {
-              "entryExampleId": "ceb00006-0000-4000-8000-000000000012",
-              "solutionExampleId": "ceb00006-0000-4000-8000-000000000013"
+              "entryExampleId": "ceb10006-0000-4000-8000-000000000012",
+              "solutionExampleId": "ceb10006-0000-4000-8000-000000000013"
             }
           }
         }
