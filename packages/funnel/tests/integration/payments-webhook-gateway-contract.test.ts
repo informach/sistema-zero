@@ -99,7 +99,7 @@ beforeAll(async () => {
             ...route,
             // A verificação e a reescrita são as da rota real; o token interno é o do ensaio.
             transforms: (route.transforms ?? []).map((transform) =>
-              transform.type === 'header-inject'
+              typeof transform === 'object' && transform.type === 'header-inject'
                 ? { type: 'header-inject', options: { headers: { 'x-internal-token': TOKEN } } }
                 : transform,
             ),
