@@ -9,7 +9,8 @@ A Escola continua com contrato próprio. A assinatura nunca substitui as escolha
 O contrato da oferta exige `globalCommunity` no pacote com catálogo digital. Para o Kids, o
 `HubAccessCheckService` confere a família resolvida pelo Auth e a vaga ativa do perfil na mesma
 fonte do catálogo, usando a consulta da assinatura do adulto. Valem a compra confirmada e o
-teste oficial ativado. Na origem antiga, o plano completo inclui a chave Kids manual sem oferta.
+teste oficial ativado. A vaga adicional dá o mesmo acesso enquanto ela e a assinatura principal
+da mesma família estiverem ativas. Na origem antiga, o plano completo inclui a chave Kids manual sem oferta.
 Um presente, uma matrícula avulsa, uma licença de biblioteca e uma vaga institucional não
 constituem esse plano. A prova `familyCommunity` termina no primeiro limite da consulta,
 do vínculo ou da licença. Revogação e liberação da vaga são conferidas a cada operação.
