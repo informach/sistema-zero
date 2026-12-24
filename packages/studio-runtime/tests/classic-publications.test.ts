@@ -14,6 +14,7 @@ import {
   servePublishedArtifact,
 } from '../src/publications'
 import { memoryArtifactBucket } from './artifact-bucket'
+import { allowArtifact } from './helpers/artifact-decisions'
 
 const project = (text: string) =>
   JSON.stringify({
@@ -119,9 +120,7 @@ test('the classic boundary refuses other languages, other projects and compiled 
     publicationCommand(f.bucket, { operation: 'cover', playId: f.playId, owner: f.base.owner }),
   ).rejects.toThrow('autor')
   const url = studioProPublicationUrl('https://runtime.test', f.playId, state.activeRevision)
-  expect((await servePublishedArtifact(new Request(url), f.bucket, async () => true)).status).toBe(
-    404,
-  )
+  expect((await servePublishedArtifact(new Request(url), f.bucket, allowArtifact)).status).toBe(404)
 })
 
 test('a disabled classic link resolves to nothing and a first-version reservation can be retired', async () => {
