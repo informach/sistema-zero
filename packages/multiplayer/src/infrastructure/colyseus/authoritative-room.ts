@@ -747,9 +747,20 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       if (status !== 'running' && status !== 'paused') return
       if (runtime.authority.seq === this.#lastCheckpointSeq) return
       this.#lastCheckpointAt = now()
+      // MP-58: a posição só conta como "já tem checkpoint" depois que ele ficou durável. Antes, a
+      // captura marcava a posição: com o R2 fora, a sala parada (cauda velha) nunca tentava de novo
+      // na mesma posição e fechava com `durability-lost` mesmo depois de o R2 voltar.
+      const previous = this.#lastCheckpointSeq
+      const taken: { seq: number | null } = { seq: null }
       try {
-        await runtime.durability.checkpoint(() => this.#captureCheckpoint(runtime))
+        await runtime.durability.checkpoint(async () => {
+          const captured = await this.#captureCheckpoint(runtime)
+          taken.seq = captured.snapshot.seq
+          return captured
+        })
       } catch (error) {
+        if (taken.seq !== null && this.#lastCheckpointSeq === taken.seq)
+          this.#lastCheckpointSeq = previous
         log('room.checkpoint_failed', {
           roomId: this.roomId,
           name: error instanceof Error ? error.name : 'unknown',

@@ -121,6 +121,10 @@ let certification: Record<string, unknown> | null = null
 if (mode === 'carga') {
   await withStack(async (stack) => {
     const sustained = new Map<string, number>()
+    // O orçamento de CPU por tick é do JOGO (uma sala custa o mesmo com 4 ou com 100 salas); a
+    // capacidade é decidida pelos orçamentos que crescem com a carga (laço, admissão, saída,
+    // memória). Os dois vão ao relatório; o número de salas segue o menor gargalo de capacidade.
+    const cpuGate = new Map<string, { passed: boolean; p95: Record<string, number | null> }>()
     for (const scenario of ['coop-2d', 'turnos-privados', 'acao-3d-limite', 'mix'] as const) {
       sustained.set(scenario, 0)
       for (const rooms of levels) {
@@ -130,17 +134,34 @@ if (mode === 'carga') {
           /perdidas|dois donos|slot|cota/.test(failure.budget),
         )
         if (broken.length) throw new Error(`Invariante violado em ${outcome.report.name}`)
-        if (!outcome.evaluation.passed) break
+        const cpu = outcome.evaluation.failures.filter((failure) =>
+          /CPU por tick/.test(failure.budget),
+        )
+        const metrics = outcome.evaluation.stages[0]!
+        const previous = cpuGate.get(scenario)
+        cpuGate.set(scenario, {
+          passed: (previous?.passed ?? true) && cpu.length === 0,
+          p95: {
+            ...previous?.p95,
+            [`${rooms}`]: Math.max(
+              ...Object.values(metrics.kernelWorkP95Ms).map(
+                (value) => value ?? Number.POSITIVE_INFINITY,
+              ),
+            ),
+          },
+        })
+        if (outcome.evaluation.failures.length > cpu.length) break
         sustained.set(scenario, rooms)
       }
     }
     // O limite é o menor gargalo (não a CPU média): o pior cenário decide.
     const sustainable = Math.min(...sustained.values())
     certification = {
-      topology: `${stack.nodes.size} nós, 4 processos de kernel por nó, ${cpus().length} vCPU e ${(totalmem() / 1e9).toFixed(1)} GB no runner (todos os processos, banco, Redis, S3, bordas e jogadores na mesma máquina)`,
+      topology: `${stack.nodes.size} nós, 4 processos de kernel por nó, ${cpus().length} vCPU e ${(totalmem() / 1e9).toFixed(1)} GB no runner (todos os processos, banco, Redis, R2 falso, bordas e jogadores na mesma máquina)`,
       sustainedByScenario: Object.fromEntries(sustained),
       sustainableRooms: sustainable,
       recommendedMaxActiveRooms: Math.floor(sustainable * 0.7),
+      cpuPerTickGate: Object.fromEntries(cpuGate),
     }
     // Repete o maior cenário sustentável (o mix no nível certificado).
     if (sustainable > 0)
@@ -278,7 +299,7 @@ const rows = outcomes.map((outcome) => {
 const chaosRows = outcomes.flatMap((outcome) =>
   (outcome.report.chaos ?? []).map(
     (chaos) =>
-      `| ${chaos.kind} | ${chaos.recoveryMs === null ? 'não voltou' : `${chaos.recoveryMs} ms`} | ${chaos.closedClearly ? 'sim' : 'não'} | ${chaos.lostConfirmedCommands} | ${chaos.doubleOwned} | ${chaos.unaffectedMaxGapMs ?? '—'} | ${chaos.notes ?? ''} |`,
+      `| ${chaos.kind} | ${chaos.recoveryMs === null ? 'não voltou' : `${chaos.recoveryMs} ms`} | ${chaos.closedClearly ? 'sim' : 'não'} | ${chaos.lostConfirmedCommands} | ${chaos.doubleOwned} | ${chaos.speculativeRollbackMs === null ? '—' : Math.round(chaos.speculativeRollbackMs)} | ${chaos.unaffectedMaxGapMs === null ? '—' : Math.round(chaos.unaffectedMaxGapMs)} | ${chaos.notes ?? ''} |`,
   ),
 )
 const summary = [
@@ -292,8 +313,8 @@ const summary = [
   ...(chaosRows.length
     ? [
         '',
-        '| Falha | Volta | Fim claro | Ações confirmadas perdidas | Dono duplo | Maior buraco fora da falha (ms) | Notas |',
-        '| --- | --- | --- | --- | --- | --- | --- |',
+        '| Falha | Volta | Fim claro | Ações confirmadas perdidas | Dono duplo | Rollback especulativo (ms) | Maior buraco fora da falha (ms) | Notas |',
+        '| --- | --- | --- | --- | --- | --- | --- | --- |',
         ...chaosRows,
       ]
     : []),

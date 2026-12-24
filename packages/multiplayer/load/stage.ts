@@ -383,6 +383,7 @@ async function settleChaos(
   const rooms = workers.flatMap((worker) => worker.rooms)
   const affected = new Set(plan.affected)
   let worstBack = 0
+  let worstConvergence: number | null = null
   const notBack: string[] = []
   for (const room of rooms.filter((item) => affected.has(item.roomId))) {
     const fenced = room.events.some(
@@ -392,6 +393,9 @@ async function settleChaos(
     const back = room.events.find((event) => event.kind === 'back' && event.at >= plan.faultAt)
     if (back) worstBack = Math.max(worstBack, back.at - plan.faultAt)
     else notBack.push(room.roomId)
+    for (const event of room.events)
+      if (event.kind === 'converged' && event.at >= plan.faultAt && event.afterMs !== undefined)
+        worstConvergence = Math.max(worstConvergence ?? 0, event.afterMs)
   }
   const reasons = await stack.closeReasons(notBack)
   const closedClearly = notBack.every((roomId) => Boolean(reasons.get(roomId)))
@@ -423,6 +427,7 @@ async function settleChaos(
       rooms.filter((room) => affected.has(room.roomId) && !notBack.includes(room.roomId)),
     ),
     doubleOwned: 0,
+    speculativeRollbackMs: worstConvergence,
     unaffectedMaxGapMs: unaffectedStalls.length
       ? Math.max(...unaffectedStalls.map((stall) => stall.to - stall.from))
       : 0,

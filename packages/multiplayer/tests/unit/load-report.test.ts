@@ -182,6 +182,7 @@ describe('MP-58: avaliador do relatório de carga', () => {
           closedClearly: true,
           lostConfirmedCommands: 0,
           doubleOwned: 0,
+          speculativeRollbackMs: 800,
           unaffectedMaxGapMs: 0,
         },
       ],
@@ -206,7 +207,10 @@ describe('MP-58: avaliador do relatório de carga', () => {
             doubleSlots: 1,
             quotaViolations: 1,
           },
-          roomOutputBytesPerSecond: [LOAD_BUDGETS.roomOutputBytesPerSecond + 1],
+          // A média passa da taxa MAIS a rajada espalhada pela janela (a rajada sozinha não reprova).
+          roomOutputBytesPerSecond: [
+            LOAD_BUDGETS.roomOutputBytesPerSecond + LOAD_BUDGETS.roomOutputBurstBytes,
+          ],
           chaos: [
             {
               kind: 'kill-9',
@@ -214,7 +218,8 @@ describe('MP-58: avaliador do relatório de carga', () => {
               closedClearly: false,
               lostConfirmedCommands: 2,
               doubleOwned: 0,
-              unaffectedMaxGapMs: 5_200,
+              speculativeRollbackMs: 5_200,
+              unaffectedMaxGapMs: 300,
             },
             {
               kind: 'kernel-travado',
@@ -222,6 +227,7 @@ describe('MP-58: avaliador do relatório de carga', () => {
               closedClearly: true,
               lostConfirmedCommands: 0,
               doubleOwned: 0,
+              speculativeRollbackMs: null,
               unaffectedMaxGapMs: 300,
             },
             {
@@ -230,6 +236,7 @@ describe('MP-58: avaliador do relatório de carga', () => {
               closedClearly: false,
               lostConfirmedCommands: 0,
               doubleOwned: 1,
+              speculativeRollbackMs: null,
               unaffectedMaxGapMs: null,
             },
           ],

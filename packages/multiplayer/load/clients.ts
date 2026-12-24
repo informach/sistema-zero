@@ -58,7 +58,13 @@ export interface WorkerResult {
     scenario: ScenarioName
     acked: string[]
     /** Fora de ordem ou repetido não importa: o conjunto é conferido no banco. */
-    events: { kind: 'fenced' | 'closed' | 'back'; at: number; code?: number }[]
+    /** `converged`: o primeiro estado confirmado depois da volta (`afterMs` desde a volta). */
+    events: {
+      kind: 'fenced' | 'closed' | 'back' | 'converged'
+      at: number
+      code?: number
+      afterMs?: number
+    }[]
   }[]
   /** Pausas longas sem estado (> 1 s) por sala: o orquestrador cruza com a hora da falha. */
   stalls: { roomId: string; from: number; to: number }[]
@@ -80,6 +86,8 @@ export class LoadPlayer {
   seq = 0
   snapshots = 0
   generation = 1
+  /** Desde quando a pessoa voltou à sala e ainda não recebeu estado confirmado (relógio de parede). */
+  backAt: number | null = null
   /** A última admissão (o caos repete o bilhete dela para provar que não abre de novo). */
   lastAdmission: GatewayAdmission | null = null
 
@@ -228,6 +236,12 @@ async function run(config: WorkerConfig): Promise<WorkerResult> {
 
   const roomOf = new Map<LoadPlayer, LoadRoom>()
   const onSnapshot = (player: LoadPlayer, gap: number) => {
+    if (player.backAt !== null) {
+      const room = roomOf.get(player)
+      const at = Date.now()
+      room?.events.push({ kind: 'converged', at, afterMs: at - player.backAt })
+      player.backAt = null
+    }
     if (!measuring) return
     gapTotal++
     for (let index = 0; index < GAP_BOUNDS.length; index++)
@@ -271,7 +285,8 @@ async function run(config: WorkerConfig): Promise<WorkerResult> {
         ]!
       try {
         await player.join(room.roomId, player.generation)
-        room.events.push({ kind: 'back', at: Date.now() })
+        player.backAt = Date.now()
+        room.events.push({ kind: 'back', at: player.backAt })
         // As ações sem ACK voltam com o mesmo id: a mesma operação (deduplicada no diário).
         for (const [operationId, item] of room.pending)
           if (item.player === player)

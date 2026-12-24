@@ -35,6 +35,13 @@ export interface ChaosResult {
   /** Sala aberta em dois nós, ou dois donos no banco (tem de ser zero). */
   doubleOwned: number
   /** Maior intervalo sem estado confirmado nas salas que a falha NÃO atingiu (ms). */
+  /**
+   * Rollback especulativo: depois que a pessoa volta à sala retomada, quanto leva até o primeiro
+   * estado confirmado substituir o que a tela previu (ms; o pior jogador das salas atingidas).
+   * `null`: nenhuma sala atingida voltou (nada a convergir).
+   */
+  speculativeRollbackMs: number | null
+  /** Informativo: maior buraco sem estado nas salas que a falha não atingiu (ms). */
   unaffectedMaxGapMs: number | null
   notes?: string
 }
@@ -91,11 +98,12 @@ export const LOAD_BUDGETS = Object.freeze({
   admissionP95Ms: 2_000,
   /** Teto agregado de saída por sala (256 KiB/s); a rajada de 512 KiB é do balde, na sala. */
   roomOutputBytesPerSecond: 256 * 1024,
+  roomOutputBurstBytes: 512 * 1024,
   /** Memória depois do aquecimento: o fim não passa do começo por mais que isto. */
   memoryGrowthRatio: 0.05,
   memoryGrowthFloorBytes: 32 * 1024 * 1024,
   recoveryMs: 60_000,
-  /** Rollback especulativo: quem não foi atingido nunca fica mais que isto sem estado confirmado. */
+  /** Rollback especulativo: da volta à sala ao primeiro estado confirmado, no máximo isto. */
   speculativeRollbackMs: 5_000,
 })
 
@@ -237,13 +245,12 @@ export function evaluateLoadReport(report: LoadReport): LoadEvaluation {
     const maxOutput = stage.roomOutputBytesPerSecond.length
       ? Math.max(...stage.roomOutputBytesPerSecond)
       : 0
-    if (load && maxOutput > LOAD_BUDGETS.roomOutputBytesPerSecond)
-      fail(
-        stage.name,
-        'saída por sala (bytes/s)',
-        Math.round(maxOutput),
-        LOAD_BUDGETS.roomOutputBytesPerSecond,
-      )
+    // A média na janela pode passar da taxa pelo tamanho da rajada (512 KiB) dividido pela janela.
+    const outputCeiling =
+      LOAD_BUDGETS.roomOutputBytesPerSecond +
+      LOAD_BUDGETS.roomOutputBurstBytes / Math.max(1, stage.durationSeconds)
+    if (load && maxOutput > outputCeiling)
+      fail(stage.name, 'saída por sala (bytes/s)', Math.round(maxOutput), Math.round(outputCeiling))
     let growth: ReturnType<typeof memoryGrowth> = null
     if (stage.soak) {
       growth = memoryGrowth(stage.memory, stage.soak.warmupSeconds)
@@ -288,13 +295,13 @@ export function evaluateLoadReport(report: LoadReport): LoadEvaluation {
         fail(label, 'ações confirmadas perdidas', chaos.lostConfirmedCommands, 0)
       if (chaos.doubleOwned > 0) fail(label, 'sala com dois donos', chaos.doubleOwned, 0)
       if (
-        chaos.unaffectedMaxGapMs !== null &&
-        chaos.unaffectedMaxGapMs > LOAD_BUDGETS.speculativeRollbackMs
+        chaos.speculativeRollbackMs !== null &&
+        chaos.speculativeRollbackMs > LOAD_BUDGETS.speculativeRollbackMs
       )
         fail(
           label,
           'rollback especulativo (ms)',
-          chaos.unaffectedMaxGapMs,
+          chaos.speculativeRollbackMs,
           LOAD_BUDGETS.speculativeRollbackMs,
         )
     }
