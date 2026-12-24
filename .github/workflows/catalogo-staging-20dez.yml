@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'f13457abc2d1d0d3beff6971e606b0b26ff6affb'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'af3f65308e164ea5b2920edf8a0189524449ee40'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -111,12 +111,12 @@ jobs:
            const url=new URL(e.MP_WORLD_MAP_RUNTIME_URL)
            if(url.origin!=='https://sistemazero-studio-runtime-staging.helena-bcc.workers.dev'||url.username||url.password||!(e.MP_WORLD_MAP_SECRET?.length>=32))throw Error('config')
            const {StudioRuntimeWorldMapClient}=await import('/app/packages/multiplayer/src/infrastructure/world3d/studio-runtime-world-map.client.ts')
-           let status=0
-           const c=new StudioRuntimeWorldMapClient({baseUrl:url,secret:e.MP_WORLD_MAP_SECRET,request:async(u,o)=>{const r=await fetch(u,o);status=r.status;return r}})
+           let status=0,code=null
+           const c=new StudioRuntimeWorldMapClient({baseUrl:url,secret:e.MP_WORLD_MAP_SECRET,request:async(u,o)=>{const r=await fetch(u,o);status=r.status;if(status===422){const j=await r.clone().json();if(['WORLD_PENDING','WORLD_WEBGL','WORLD_ENGINE'].includes(j.code))code=j.code}return r}})
            const start=Date.now()
            try{
             const result=await c.capture(JSON.parse(await Bun.stdin.text()),AbortSignal.timeout(105000))
-            return {status,kind:result.kind,verified:result.kind==='map'&&result.expiresAt.getTime()>Date.now(),ms:Date.now()-start}
+            return {status,code,kind:result.kind,verified:result.kind==='map'&&result.expiresAt.getTime()>Date.now(),ms:Date.now()-start}
            }catch(e){return {status,error:e.name,ms:Date.now()-start}}
           }
           const test='('+mapQA.toString()+')().then(x=>console.log("SZ_CATALOGO="+JSON.stringify(x))).catch(()=>console.log("SZ_FALHA=mapa"))'
