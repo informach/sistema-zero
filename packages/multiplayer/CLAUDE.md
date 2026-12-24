@@ -252,7 +252,8 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   aceita UMA mudança: `artifact_released_at`, uma vez (guarda da 0024). Todo fechamento passa por
   `closeLockedRoom`, que marca a sala; depois do commit, `watchClosedRoomsWithLease` avisa o
   `ArtifactLeaseService` (`DELETE` no lease; 204, 200 ou 404 = solto). Falhou (rede, Worker), a
-  sala fecha igual e a varredura (30 s, 16 por volta, espera 60 s por sala que falhou) repete.
+  sala fecha igual e a varredura (30 s, 16 por volta, espera 60 s por sala que falhou) repete; o
+  pin cujo prazo gravado passou conta como solto (o Worker não serve nem renova pin vencido).
   A mesma varredura renova (`POST`, `StudioRoomLeaseReplySchema`) quando falta menos da metade de
   `STUDIO_ROOM_PIN_LEASE_MS`. Drenando, o nó não varre. O pin de uma criação recusada depois do
   pin (limite, direito) não é solto aqui (a mesma chave pode ter criado a sala antes): vence sozinho

@@ -45,13 +45,14 @@ export class ArtifactLeaseService {
         id: rooms.id,
         status: rooms.status,
         url: rooms.artifactLeaseUrl,
+        until: rooms.artifactLeaseUntil,
         releasedAt: rooms.artifactReleasedAt,
       })
       .from(rooms)
       .where(eq(rooms.id, roomId.toLowerCase()))
     if (room?.status !== 'closed' || !room.url) return false
     if (room.releasedAt) return true
-    return this.#release(room.id, room.url)
+    return this.#release(room.id, room.url, room.until)
   }
 
   /** Uma volta: solta os pins das salas fechadas e renova os das abertas, com limite. */
@@ -63,7 +64,7 @@ export class ArtifactLeaseService {
     let renewed = 0
     let failed = 0
     const toRelease = await this.deps.db
-      .select({ id: rooms.id, url: rooms.artifactLeaseUrl })
+      .select({ id: rooms.id, url: rooms.artifactLeaseUrl, until: rooms.artifactLeaseUntil })
       .from(rooms)
       .where(
         and(
@@ -76,7 +77,7 @@ export class ArtifactLeaseService {
       .limit(limit + this.#retryAt.size)
     for (const room of toRelease.filter((r) => !this.#retryAt.has(r.id)).slice(0, limit)) {
       if (!room.url) continue
-      if (await this.#release(room.id, room.url)) released++
+      if (await this.#release(room.id, room.url, room.until)) released++
       else failed++
     }
     const toRenew = await this.deps.db
@@ -100,12 +101,18 @@ export class ArtifactLeaseService {
     return { released, renewed, failed }
   }
 
-  async #release(roomId: string, url: string): Promise<boolean> {
+  async #release(roomId: string, url: string, until: Date | null): Promise<boolean> {
     let released = false
     try {
       released = await this.deps.leases.release(url)
     } catch {
       released = false
+    }
+    // O pin sem renovação já venceu no Worker (ele não renova nem serve pin vencido): solto, mesmo
+    // que o DELETE não passe (segredo trocado, Worker fora). Assim a repetição tem fim.
+    if (!released && until && until.getTime() <= this.deps.clock().getTime()) {
+      this.deps.log?.('rooms.artifact_lease_expired', { roomId })
+      released = true
     }
     if (!released) {
       this.#retryLater(roomId)

@@ -273,6 +273,29 @@ dbTest(
 )
 
 dbTest(
+  'o DELETE que nunca passa termina quando o pin vence sozinho no Worker',
+  async () => {
+    const rig = await createMultiplayerRig({ isolatedDatabase: true })
+    const s = setup(rig)
+    try {
+      const { host, room } = await s.open()
+      s.leases.releaseAnswers = [false, false]
+      await s.rooms.close(host, { roomId: room.roomId, generation: room.generation })
+      expect(await s.service.releaseRoom(room.roomId)).toBe(false)
+      // Passado o prazo do pin (sem renovação, a sala fechada não renova), conta como solto.
+      rig.clock.set(new Date(rig.clock.now().getTime() + DAY + 1).toISOString())
+      expect(await s.service.sweep()).toEqual({ released: 1, renewed: 0, failed: 0 })
+      expect((await leaseRow(rig, room.roomId))?.released).not.toBeNull()
+      expect(await s.service.sweep()).toEqual({ released: 0, renewed: 0, failed: 0 })
+    } finally {
+      s.stop()
+      await rig.dispose()
+    }
+  },
+  30_000,
+)
+
+dbTest(
   'todo fechamento avisa: a sala só reservada que venceu também solta o pin',
   async () => {
     const rig = await createMultiplayerRig({ isolatedDatabase: true })
