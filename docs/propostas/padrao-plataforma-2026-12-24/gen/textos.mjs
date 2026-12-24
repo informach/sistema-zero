@@ -1,5 +1,5 @@
 /** Os textos do design system: regras gerais, o que muda em cada faixa, como cada tela é montada, palavras e acabamento. */
-import { FAIXAS, REGUA } from './faixas.mjs'
+import { FAIXAS, REGUA, ELENCO } from './faixas.mjs'
 const linha = (a) => `| ${a.join(' | ')} |`
 export const tabela = (cab, ls) => [linha(cab), linha(cab.map(() => '---')), ...ls.map(linha)].join('\n')
 export const REGUA_MD = tabela(['Medida', ...FAIXAS.map((f) => f.nome)], Object.values(REGUA).map(([, n, a]) => [n, ...a.map((x) => x === 0 ? 'não tem' : String(x).replace('.', ','))]))
@@ -42,6 +42,7 @@ export const README = `Um padrão só para toda a plataforma, com sete tamanhos.
 - Um desenho tem um significado só. O rosto é Carinhas, o quebra-cabeça é Peças.
 - O Zappy é o animado, igual em todo lugar, e aparece nas sete faixas. O desenho 3D antigo não aparece mais.
 - Helena, Júlio, Dedé e Debinha são em flat 2D e ocupam o lugar das crianças genéricas. A Vivi não aparece no Kids.
+- Dedé e Debinha têm a idade da faixa: crianças até o Construtor, uma versão para cada faixa do Inventor ao Visionário e, no Realizador, os adultos André e Débora. Uma criança nunca aparece para um adolescente. Está em "Dedé e Debinha crescem com a faixa".
 - Sem emoji na tela.
 
 ## Movimento e voz
@@ -62,7 +63,8 @@ export const README = `Um padrão só para toda a plataforma, com sete tamanhos.
 - No celular, os botões da janela ocupam a largura e a ação principal fica sempre à vista.`
 export const FAIXAS_MD = `# O que muda em cada faixa
 
-Cada faixa tem tudo da anterior. A lista mostra só os detalhes que entram ou saem.
+O desenho é um só, com poucos detalhes por faixa. As funções partem do que cada faixa tem hoje no app; esta lista mostra o que muda
+entre elas. O porquê de cada escolha está em "Do Guia de Perfis Pedagógicos ao desenho".
 
 ## Faísca, 5 e 6 anos
 
@@ -97,6 +99,7 @@ Cada faixa tem tudo da anterior. A lista mostra só os detalhes que entram ou sa
 - Entram Oficinas no menu e Meu diário no Meu espaço.
 - Nas ferramentas entram Registro e arquivos.
 - A parada mostra as três rodadas, e a data mostra a hora.
+- Dedé e Debinha passam a ter 11 anos.
 
 ## Arquiteto, 13 e 14 anos
 
@@ -105,17 +108,20 @@ Cada faixa tem tudo da anterior. A lista mostra só os detalhes que entram ou sa
 - Esperas e festas passam da tela cheia para um cartão. As janelas ficam sem figura.
 - Nas ferramentas entra Decisões. No mapa entra "Todas as paradas", com busca.
 - O certificado ganha "Copiar link".
+- Dedé e Debinha passam a ter 13 anos.
 
 ## Visionário, 15 a 17 anos
 
 - O visual é o do Arquiteto: o mesmo menu, as mesmas cores, o mesmo relevo e o Zappy.
 - Entram Proposta, Entrega e o portfólio. Cada lugar do mapa mostra uma barra de progresso.
+- Dedé e Debinha passam a ter 16 anos.
 
 ## Realizador, 18 anos ou mais
 
 - O visual é o do Arquiteto: o mesmo menu, as mesmas cores, o mesmo relevo e o Zappy.
 - O mapa tem busca e pendentes à vista.
 - "Para o adulto" vira "Meu registro".
+- No lugar de Dedé e Debinha aparecem os adultos André e Débora, no desenho e no texto.
 - As quatro ferramentas (Estúdio, Pinta, Molda e Pensa) são as originais, com a galeria original, sem personalização de faixa. Toda função nova das ferramentas entra nelas também.
 
 ## A régua
@@ -123,6 +129,51 @@ Cada faixa tem tudo da anterior. A lista mostra só os detalhes que entram ou sa
 Medidas em pixels. "Botões maiores", em Apoios, usa os tamanhos da faixa anterior; na Faísca, 84 e 96.
 
 ${REGUA_MD}`
+export const PEDAGOGIA_MD = `# Do Guia de Perfis Pedagógicos ao desenho
+
+O desenho une duas coisas: o que o Guia diz de cada idade e os conceitos de design e de experiência do usuário. O objetivo é melhorar a
+experiência de quem está em cada faixa: encontrar, entender e retomar o que a plataforma oferece. Esta página diz como.
+
+## O que pode mudar
+
+- **O desenho pode melhorar em tudo:** cor, tamanho, relevo, ícone, figura, ordem na página, espaço, esperas, vazios e erros. Vale também dentro do Estúdio, do Pinta, do Molda e do Pensa.
+- **Uma função só muda numa faixa com três coisas escritas:** o que o Guia diz daquela faixa, a razão de design e de experiência do usuário, e o que melhora para a pessoa. Função é ação, dado, página, meta, filtro, pergunta, festa ou aviso.
+- **Faltou uma das três, fica como está no app.** Copiar uma parte de outra faixa só para ficar igual não é motivo.
+- **Já decidido:** o Mural entra na Faísca.
+
+## Vale para as sete faixas
+
+- O próximo passo fica sempre à vista e no mesmo lugar. Ninguém precisa guardar a tarefa na cabeça.
+- Ícone e palavra andam juntos. A cor ajuda, mas nunca é a única pista.
+- O que já foi feito e o que falta aparecem separados.
+- Erro é informação: o recado diz o que houve, o que está guardado e o que fazer. Nunca culpa.
+- Desfazer e Voltar ficam perto e sempre iguais, para a pessoa experimentar sem medo.
+- Crescer não tira apoio. Figura, exemplo e Apoios continuam nas faixas mais velhas, com um desenho mais discreto.
+- Posição na liga e comparação com outras pessoas não são o destaque da página.
+
+## O que cada faixa pede do desenho
+
+| Faixa | O que o Guia diz | O que o desenho faz |
+| --- | --- | --- |
+| Faísca | Uma instrução por vez. Ainda não lê. O toque preciso é difícil. | Uma decisão por tela, figura antes da palavra, Ouvir com a palavra, botões muito grandes e longe um do outro, poucas opções. O resultado aparece onde a criança tocou. |
+| Explorador | Está aprendendo a ler. Retoma uma sequência quando ela está visível. | Frase curta com ícone e Ouvir. Passos sempre à vista, marcados quando ficam prontos. Comandos sempre no mesmo lugar e poucos painéis abertos. |
+| Construtor | Organiza um projeto pequeno com uma lista de partes. | Cada parte com nome. O que fazer, a tentativa e a conferência em blocos separados. Regras e valores à vista. |
+| Inventor | Junta informações de partes diferentes e testa uma ideia por vez. Precisa de um jeito particular de pedir ajuda. | O principal grande, o detalhe menor. O que eu achava e o que aconteceu lado a lado. Tema juvenil, sem cara de criança pequena. Ajuda discreta. |
+| Arquiteto | Compara soluções com critérios e cuida de etapas e pendências. | Mais informação por tela, sempre em grupos com título. Pendências e versões fáceis de achar. Critério escrito ao lado da escolha. |
+| Visionário | Conduz um projeto por marcos, mas pode estar começando agora. | Resumo primeiro e detalhe ao abrir. Marcos bem marcados. Linguagem de jovem e entrada simples para iniciante. A identidade é a do Arquiteto. |
+| Realizador | É adulto, com experiências muito diferentes. Pode não ter prática com computador. | Palavra por extenso ao lado do ícone, nada escondido só em desenho, retomada fácil depois de uma pausa. Tom de adulto, sem supor que a pessoa é mãe, pai ou professora. A identidade é a do Arquiteto. |
+
+## Antes de dar uma página por pronta
+
+1. A pessoa dessa idade sabe, em poucos segundos, o que fazer agora?
+2. O que entrou ou saiu em relação ao app de hoje tem o motivo escrito, com o Guia daquela faixa?
+3. Tirando a cor, ainda dá para entender?
+4. Se ela errar ou parar no meio, vê como voltar e que nada se perdeu?
+5. O tom combina com a idade, sem infantilizar os mais velhos nem exigir leitura dos menores?
+
+Fonte: Guia de Perfis Pedagógicos do Sistema Zero, edição de 6 de dezembro de 2026, partes "O que observar na chegada", "O que não
+exigir como ponto de partida", "Competências cognitivas" e "Condições para participar e aprender" de cada faixa.
+`
 export const TELAS_MD = `# Como cada tela é montada
 
 A ordem das peças é a mesma nas sete faixas.
@@ -199,7 +250,7 @@ Toda tela passa por esta lista antes de ser mostrada.
 1. Ícone de traço sem preenchimento por cima.
 2. Bico do balão emendado: mesma cor, mesma linha, mesmo degrau.
 3. Zappy animado. Nenhum desenho 3D antigo.
-4. Dedé e Debinha nas cenas, no lugar de criança genérica.
+4. Dedé e Debinha nas cenas, no lugar de criança genérica, sempre com a idade da faixa. No Realizador, André e Débora.
 5. A mesma voz do começo ao fim. Sem a voz do Zappy pronta, não há Ouvir.
 6. Um desenho para cada significado.
 7. Texto inteiro: sem corte, sem reticências no nome de parada, aula ou criação.
@@ -219,12 +270,13 @@ Nada muda no app antes de a proposta ser aprovada. Depois, esta é a ordem que d
 2. **Peças no código.** Criar a biblioteca de componentes descrita em "O design system no código", com a trava nos testes.
 3. **Consertos que a criança percebe já.** Voltar nos 15 mapas de Matemática; etapa da trilha abrindo o mapa; menu à vista nos jogos; desafio final na tela de jogo, sem a piscada; ícone preenchido; bico do balão; endereço novo das imagens do Zappy.
 4. **Moldura.** Menu, cabeçalho e barra do celular nas sete faixas. O Mural entra no menu da Faísca, onde hoje não aparece.
-5. **Bibliotecas.** A barra e o pé, primeiro nas telas React. As caixas isoladas recebem a régua ao abrir.
-6. **Aprender, curso e aula.** O caminho em todas as faixas e a página única de curso.
-7. **Criar e ferramentas.** A galeria única e a barra das ferramentas, da Faísca ao Visionário. No Realizador, o Pensa passa a abrir na tela original, como já acontece com Estúdio, Pinta e Molda.
-8. **Meu espaço, Mural, Recados, ajuda e Oficinas.**
-9. **Esperas, avisos, festas e janelas** que ainda sobrarem.
-10. **Limpeza.** Apagar as peças trocadas e as telas que nenhuma página abre.
+5. **Personagens com a idade da faixa.** Hoje o app tem só Dedé e Debinha crianças, nas sete faixas. As artes de \`public/ilustra\` ganham uma versão por idade, e uma função única escolhe a versão pela faixa do perfil. Vale para jogos, simulados, personagem e quarto, festas e capas.
+6. **Bibliotecas.** A barra e o pé, primeiro nas telas React. As caixas isoladas recebem a régua ao abrir.
+7. **Aprender, curso e aula.** O caminho em todas as faixas e a página única de curso.
+8. **Criar e ferramentas.** A galeria única e a barra das ferramentas, da Faísca ao Visionário. No Realizador, o Pensa passa a abrir na tela original, como já acontece com Estúdio, Pinta e Molda.
+9. **Meu espaço, Mural, Recados, ajuda e Oficinas.**
+10. **Esperas, avisos, festas e janelas** que ainda sobrarem.
+11. **Limpeza.** Apagar as peças trocadas e as telas que nenhuma página abre.
 
 Cada passo passa pela lista de acabamento, pelo celular e pelo tablet, e tem o desempenho medido antes e depois na staging.
 
@@ -240,3 +292,32 @@ Hoje a mesma função tem vários componentes: o botão, o Voltar, a janela e o 
 - **Uma página de amostra** mostra todas as peças nas sete faixas, e as fotos dela são comparadas a cada mudança.
 - **Trava nos testes.** O CI reprova cor escrita à mão, medida fora da régua, botão, janela ou Voltar feitos na própria tela e arquivo novo com nome de faixa. As exceções que ainda existem ficam numa lista que só pode diminuir.
 - **Regra escrita** no \`CLAUDE.md\` do projeto: antes de criar uma peça, usar a que existe. Se faltar alguma, ela nasce primeiro no design system, nas sete faixas, e só depois na tela.`
+const nomeFaixa = (id) => FAIXAS.find((f) => f.id === id).nome
+export const PERSONAGENS_MD = `# Dedé e Debinha crescem com a faixa
+
+Quem usa a plataforma vê os dois com a própria idade. Uma criança nunca aparece para um adolescente, e um adolescente nunca aparece
+para uma criança pequena. A evolução é a mesma das aulas animadas.
+
+${tabela(['Faixa', 'Quem aparece', 'Ele veste', 'Ela veste', 'Como se mostram'], ELENCO.map((e) => [e.faixas.map(nomeFaixa).join(', '), e.quem, e.dede, e.debinha, e.jeito]))}
+
+## O que nunca muda
+
+- **Dedé e André:** o mesmo rosto, cabelo preto e óculos pretos. As cores dele são azul-marinho e vermelho.
+- **Debinha e Débora:** o mesmo rosto, cabelo castanho ondulado com franja e óculos magenta. A cor dela é rosa.
+- É por esses sinais que a pessoa reconhece os dois quando muda de faixa. A roupa, a altura, a expressão e o gesto mudam com a idade.
+- Helena, Júlio e o Zappy são iguais nas sete faixas. A professora é sempre a Helena.
+
+## Onde vale
+
+- Em todo lugar em que os dois aparecem: rosto redondo, cenas, capas, jogos, simulados, festas, certificados, esperas e ajuda.
+- A versão vem da faixa do perfil. A tela não escolhe uma idade por conta própria.
+- Uma cena com os dois tem cinco versões. Enquanto uma delas não existir, a tela usa uma cena sem os dois, nunca a versão de outra idade.
+- No Realizador, o texto também muda: escreve-se André e Débora.
+- A voz tem a idade da faixa, como nos vídeos.
+- Nos cursos para a família aparecem Debinha criança e Dedé com 11 anos.
+
+## Os arquivos
+
+O nome termina com a versão: \`rosto-dede\` é a criança, e \`rosto-dede-inventor\`, \`rosto-dede-arquiteto\`, \`rosto-dede-visionario\` e
+\`rosto-dede-realizador\` são as outras. Vale o mesmo para \`rosto-debinha\`, para os corpos e para as cenas. A fonte é a direção de arte das
+aulas animadas (\`docs/propostas/aulas-animadas-2026-12-21\`), com os desenhos em \`art/aulas/flat-2d/prototipos\`.`

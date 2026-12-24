@@ -4,11 +4,20 @@ Data: 24/12/2026. Estamos definindo a plataforma Kids inteira no Canvas, nas set
 A Faísca (5 e 6 anos) já está pronta e é o modelo. Você desenha a sua área do Explorador ao Realizador.
 
 ## O que a Helena pediu (vale acima de tudo)
+- **Pedagogia e design juntos, para melhorar a experiência de quem está em cada faixa** (decisão dela em 24/12, vale acima de qualquer frase da sua tarefa).
+  O desenho pode melhorar em tudo, inclusive **dentro das ferramentas** e nas do Realizador. Já uma **função** (ação, dado, página, meta, filtro, pergunta,
+  festa, aviso) só muda numa faixa com três coisas escritas: o que o Guia de Perfis Pedagógicos diz **daquela faixa**, a razão de design e de experiência
+  do usuário, e o que melhora para a pessoa. Faltou uma, fica como está no app. Copiar de outra faixa só para ficar igual não é motivo.
+  Já decidido por ela: o Mural entra na Faísca.
+- **Leia o Guia das faixas que você desenha.** Texto: `C:/Users/tocha/AppData/Local/Temp/claude/s/194557055866/scratchpad/guia/guia.txt` (não copie para o
+  repositório, que é público; cite só um trecho curto). Linhas: Explorador 861, Construtor 1672, Inventor 2511, Arquiteto 3408, Visionário 4415, Realizador
+  5391 a 6356. Em cada uma: "O que observar na chegada", "O que não exigir", "Competências cognitivas", "Condições para participar" e, se for o seu caso,
+  "Habilidades relacionadas às ferramentas de criação". O resumo para o desenho está em `../padrao-plataforma-2026-12-24/design-system/project/5-pedagogia.md`.
 - **Partir do que existe hoje no app.** Leia a tela no código antes de desenhar. Não inventar página, número, botão nem recurso.
   O que muda é a apresentação: a mesma função passa a ter um desenho só.
 - **Um padrão só em toda a plataforma**, e por cima dele poucos detalhes por faixa. "Tem que parecer que a gente está dentro
   da mesma plataforma." Bibliotecas iguais entre si; cursos iguais entre si.
-- **Escadinha:** cada faixa é a anterior com alguns detalhes a mais. Sem baque entre vizinhas.
+- **Escadinha:** o desenho amadurece aos poucos, sem baque entre vizinhas. Função que passa para a faixa seguinte segue a regra das três coisas.
 - **Cada cantinho:** janelas, vazios, erros, esperas, bloqueios, confirmações, tablet e celular. "Tem que colocar tudo na proposta."
 - **Bonito e adequado à idade.** Nada de tela só com texto. Nada muito vazio, nem amontoado.
 - A trilha (caminho, selos, baú do ediSVG) é a de hoje: use `T`. Só o tamanho muda entre as faixas.
@@ -16,8 +25,8 @@ A Faísca (5 e 6 anos) já está pronta e é o modelo. Você desenha a sua área
 - O menu da esquerda fica visível também nos jogos e atividades das bibliotecas.
 - **O menu é o mesmo nas sete faixas** (fundo marinho e quadrados coloridos, como no Arquiteto); mudam os itens e o tamanho. Decisão dela em 24/12.
 - **Visionário e Realizador usam o visual do Arquiteto**: mesmo fundo, cores, relevo, letra, ícones em quadrado colorido, balão e **Zappy, também no
-  Realizador**. Entre as três mudam só um pouco o tamanho e o que cada uma tem a mais de conteúdo. Decisão dela em 24/12.
-- No **Realizador**, Estúdio, Pinta, Molda e Pensa são as originais, sem personalização de faixa.
+  Realizador**. É a identidade; o conteúdo e as funções são os de cada uma. Decisão dela em 24/12.
+- No **Realizador**, Estúdio, Pinta, Molda e Pensa são as originais, sem personalização de faixa. A aparência delas pode melhorar.
 - No Kids aparecem Helena, Júlio, Dedé, Debinha e Zappy. **Nunca a Vivi.** A professora é sempre a Helena.
 - O Mural existe nas sete faixas. Do Construtor em diante ele fica dentro de Comunidade.
 
@@ -76,6 +85,13 @@ python gen/folha.py <saida.png> 6 330 --lado Prancha   # a mesma prancha nas sei
 ## Artes
 `img('nome')` usa `assets/` do Explorador, da Faísca e daqui. Olhe as listas com `ls`. Precisa de uma cena nova? SVG flat 2D no mesmo traço, em
 `assets/` daqui, com o prefixo da sua área. Não gere imagem por serviço externo.
+
+## A lista do que mudou de função (obrigatório)
+A Helena vai ler esta lista antes de qualquer coisa ir para o app. Escreva `mudancas/<seu arquivo sem .mjs>.md`, em português simples:
+1. **O que mudou.** Tabela: página, faixa, como é hoje (com `arquivo:linha`), o que muda, o que o Guia diz (trecho curto e a faixa), a razão de design, o que
+   melhora. Só entra o que tem as três coisas. O que não tem sai da prancha.
+2. **O que ficou como está.** Uma linha por página, com as faixas e o `arquivo:linha` de onde você conferiu.
+Prancha que só existe em algumas faixas usa `faixas: [...]` no `pr`.
 
 ## O que devolver
 Até 25 linhas: quantas pranchas e fileiras, o que muda por faixa, o que você não conseguiu confirmar no código, defeitos que achou em peças comuns e

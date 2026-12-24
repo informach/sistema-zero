@@ -1,6 +1,7 @@
 # O que muda em cada faixa
 
-Cada faixa tem tudo da anterior. A lista mostra só os detalhes que entram ou saem.
+O desenho é um só, com poucos detalhes por faixa. As funções partem do que cada faixa tem hoje no app; esta lista mostra o que muda
+entre elas. O porquê de cada escolha está em "Do Guia de Perfis Pedagógicos ao desenho".
 
 ## Faísca, 5 e 6 anos
 
@@ -35,6 +36,7 @@ Cada faixa tem tudo da anterior. A lista mostra só os detalhes que entram ou sa
 - Entram Oficinas no menu e Meu diário no Meu espaço.
 - Nas ferramentas entram Registro e arquivos.
 - A parada mostra as três rodadas, e a data mostra a hora.
+- Dedé e Debinha passam a ter 11 anos.
 
 ## Arquiteto, 13 e 14 anos
 
@@ -43,17 +45,20 @@ Cada faixa tem tudo da anterior. A lista mostra só os detalhes que entram ou sa
 - Esperas e festas passam da tela cheia para um cartão. As janelas ficam sem figura.
 - Nas ferramentas entra Decisões. No mapa entra "Todas as paradas", com busca.
 - O certificado ganha "Copiar link".
+- Dedé e Debinha passam a ter 13 anos.
 
 ## Visionário, 15 a 17 anos
 
 - O visual é o do Arquiteto: o mesmo menu, as mesmas cores, o mesmo relevo e o Zappy.
 - Entram Proposta, Entrega e o portfólio. Cada lugar do mapa mostra uma barra de progresso.
+- Dedé e Debinha passam a ter 16 anos.
 
 ## Realizador, 18 anos ou mais
 
 - O visual é o do Arquiteto: o mesmo menu, as mesmas cores, o mesmo relevo e o Zappy.
 - O mapa tem busca e pendentes à vista.
 - "Para o adulto" vira "Meu registro".
+- No lugar de Dedé e Debinha aparecem os adultos André e Débora, no desenho e no texto.
 - As quatro ferramentas (Estúdio, Pinta, Molda e Pensa) são as originais, com a galeria original, sem personalização de faixa. Toda função nova das ferramentas entra nelas também.
 
 ## A régua
@@ -63,9 +68,9 @@ Medidas em pixels. "Botões maiores", em Apoios, usa os tamanhos da faixa anteri
 | Medida | Faísca | Explorador | Construtor | Inventor | Arquiteto | Visionário | Realizador |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Botão, Voltar, Fechar e linha do menu | 68 | 58 | 52 | 50 | 44 | 44 | 44 |
-| Botão principal da tela | 84 | 70 | 62 | 58 | 52 | 50 | 48 |
+| Botão principal da tela | 84 | 70 | 62 | 58 | 52 | 52 | 52 |
 | Ouvir e abas | 56 | 50 | 46 | 44 | 44 | 44 | 44 |
-| Quadrado colorido com ícone | 52 | 44 | 38 | 36 | 32 | 32 | 30 |
+| Quadrado colorido com ícone | 52 | 44 | 38 | 36 | 32 | 32 | 32 |
 | Ícone dentro do botão | 28 | 26 | 24 | 22 | 20 | 20 | 20 |
 | Parada do mapa e convite "Continuar" | 96 | 84 | 76 | 72 | 64 | 62 | 60 |
 | Selo da etapa e baú, na trilha | 112 | 96 | 88 | 84 | 76 | 74 | 72 |
@@ -86,5 +91,5 @@ Medidas em pixels. "Botões maiores", em Apoios, usa os tamanhos da faixa anteri
 | Nome no cartão | 24 | 22 | 21 | 20 | 19 | 19 | 18 |
 | Texto | 20 | 19 | 18 | 17 | 16 | 16 | 16 |
 | Texto de apoio | 18 | 17 | 16 | 15 | 15 | 15 | 15 |
-| Letra do botão | 22 | 20 | 18 | 17 | 17 | 17 | 16 |
-| Letra do botão principal | 28 | 24 | 21 | 19 | 18 | 18 | 17 |
+| Letra do botão | 22 | 20 | 18 | 17 | 17 | 17 | 17 |
+| Letra do botão principal | 28 | 24 | 21 | 19 | 18 | 18 | 18 |

@@ -3,7 +3,7 @@
  "layout": "files",
  "createdOnFiles": {
   "v": 1,
-  "at": "2026-12-24T19:17:39.003Z"
+  "at": "2026-12-24T19:52:13.936Z"
  },
  "title": "Sistema Zero Kids",
  "namespace": "SistemaZeroKids",
@@ -102,8 +102,21 @@
    "order": [
     "helena.webp",
     "julio.webp",
+    "dupla-crianca.webp",
+    "dupla-inventor.webp",
+    "dupla-arquiteto.webp",
+    "dupla-visionario.webp",
+    "dupla-realizador.webp",
     "dede.webp",
-    "debinha.webp"
+    "dede-inventor.webp",
+    "dede-arquiteto.webp",
+    "dede-visionario.webp",
+    "dede-realizador.webp",
+    "debinha.webp",
+    "debinha-inventor.webp",
+    "debinha-arquiteto.webp",
+    "debinha-visionario.webp",
+    "debinha-realizador.webp"
    ],
    "files": {
     "helena.webp": {
@@ -118,16 +131,94 @@
      "size": 9716,
      "type": "image/webp"
     },
+    "dupla-crianca.webp": {
+     "name": "dupla-crianca.webp",
+     "blob": "18df44561fe1152e5a446533d317cce2",
+     "size": 32246,
+     "type": "image/webp"
+    },
+    "dupla-inventor.webp": {
+     "name": "dupla-inventor.webp",
+     "blob": "080adac0710600924694cd464f0614cd",
+     "size": 34950,
+     "type": "image/webp"
+    },
+    "dupla-arquiteto.webp": {
+     "name": "dupla-arquiteto.webp",
+     "blob": "ce79b34f7012d73736665ad6c5903b0b",
+     "size": 33674,
+     "type": "image/webp"
+    },
+    "dupla-visionario.webp": {
+     "name": "dupla-visionario.webp",
+     "blob": "750e0b11304769fa037223a7ac482f7b",
+     "size": 34154,
+     "type": "image/webp"
+    },
+    "dupla-realizador.webp": {
+     "name": "dupla-realizador.webp",
+     "blob": "4e4e2795660954da3a696d354e7b52d5",
+     "size": 31750,
+     "type": "image/webp"
+    },
     "dede.webp": {
      "name": "dede.webp",
      "blob": "e654e01fa6d82168c35ede77422b7138",
      "size": 11896,
      "type": "image/webp"
     },
+    "dede-inventor.webp": {
+     "name": "dede-inventor.webp",
+     "blob": "a1f0a9c5e1b8b2135019371788959f84",
+     "size": 10446,
+     "type": "image/webp"
+    },
+    "dede-arquiteto.webp": {
+     "name": "dede-arquiteto.webp",
+     "blob": "43a6b979e07e2b95ea856f1cb6401667",
+     "size": 10366,
+     "type": "image/webp"
+    },
+    "dede-visionario.webp": {
+     "name": "dede-visionario.webp",
+     "blob": "32a3d3c35787e1652083a054ea241855",
+     "size": 10164,
+     "type": "image/webp"
+    },
+    "dede-realizador.webp": {
+     "name": "dede-realizador.webp",
+     "blob": "a0f9bac41a6dce6d48c0e94ac2a56f3b",
+     "size": 9742,
+     "type": "image/webp"
+    },
     "debinha.webp": {
      "name": "debinha.webp",
      "blob": "5c34cbaa5c006de9d7ecdae5a4f13fdb",
      "size": 13118,
+     "type": "image/webp"
+    },
+    "debinha-inventor.webp": {
+     "name": "debinha-inventor.webp",
+     "blob": "0e62e4558832d22e5bbe06b37cb9b399",
+     "size": 11108,
+     "type": "image/webp"
+    },
+    "debinha-arquiteto.webp": {
+     "name": "debinha-arquiteto.webp",
+     "blob": "91b8b8872ffe617e043aa631a261391a",
+     "size": 10832,
+     "type": "image/webp"
+    },
+    "debinha-visionario.webp": {
+     "name": "debinha-visionario.webp",
+     "blob": "deebc49dfb954d1798241865f243166a",
+     "size": 11032,
+     "type": "image/webp"
+    },
+    "debinha-realizador.webp": {
+     "name": "debinha-realizador.webp",
+     "blob": "ce08083c4ffb77054a5f0de672761a11",
+     "size": 10482,
      "type": "image/webp"
     }
    }
@@ -212,7 +303,7 @@
  },
  "lastChange": {
   "by": "Claude",
-  "at": "2026-12-24T19:17:39.003Z",
+  "at": "2026-12-24T19:52:13.936Z",
   "via": "Claude Code",
   "note": "Padrão da plataforma nas sete faixas"
  }

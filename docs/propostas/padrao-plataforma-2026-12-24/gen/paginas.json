@@ -1,6 +1,7 @@
 [
  {
-  "id": "PaginaEntrar",
+  "id": "Pagina01_Entrar",
+  "ordem_do_grupo": 1,
   "arq": "Entrar",
   "faisca": "Entrar",
   "regras": [
@@ -68,12 +69,14 @@
   "alt": 1661
  },
  {
-  "id": "PaginaInicio",
+  "id": "Pagina02_Inicio",
+  "ordem_do_grupo": 2,
   "arq": "Inicio",
   "faisca": "Inicio",
   "regras": [
    "Só um botão amarelo na página: o de continuar.",
-   "Se uma parte não vier, o recado fica no lugar dela e o resto funciona."
+   "Se uma parte não vier, o recado fica no lugar dela e o resto funciona.",
+   "A liga mostra só a posição da pessoa e um caminho para o ranking. A lista com os colegas fica na página do ranking."
   ],
   "estados": [
    "Início, na primeira vez",
@@ -82,24 +85,24 @@
    "Início, em dia de oficina"
   ],
   "nome": "Início",
-  "grupo": "Aprender",
+  "grupo": "Início",
   "para": "Mostrar por onde continuar e o que já foi feito.",
   "ordem": [
    "Alto: \"Oi, nome!\", Ouvir, números e Apoios",
    "Destaque com a aula de agora e um botão amarelo",
-   "Seu dia: dias seguidos, missões e liga",
+   "O que a faixa precisa para se organizar: o dia, a semana ou o que ficou para retomar",
    "Minhas criações, com \"Ver todas\"",
-   "Uma novidade",
+   "Cursos novos e, do Construtor em diante, o Tema do mês",
    "O aviso de que a família acompanha"
   ],
   "muda": {
    "faisca": "Sem números no alto e sem missões. Uma figura grande por parte.",
-   "explorador": "Entram dias seguidos, moedas, missões e liga.",
-   "construtor": "Entram a frase embaixo do nome, o nome das partes da aula e \"Ver o curso\".",
-   "inventor": "Quatro criações na fileira. Em dia de oficina, o convite fica acima de tudo.",
-   "arquiteto": "O dia vira a semana, com meta. O destaque passa para um cartão branco, os números descem para o pé do menu e entra \"Quer ir além?\".",
-   "visionario": "Igual ao Arquiteto.",
-   "realizador": "Igual ao Arquiteto, sem o aviso da família."
+   "explorador": "Entram dias seguidos, moedas, XP, missões e liga. As partes da aula aparecem numeradas.",
+   "construtor": "Cada parte da aula ganha nome. Entram \"Últimos lançamentos\" e o Tema do mês.",
+   "inventor": "Entram a hipótese em aberto e a meta do dia. O botão diz \"Continuar o teste\".",
+   "arquiteto": "O destaque passa para um cartão branco, com a próxima parte e o objetivo dela. Entram \"Para retomar\", \"Sua trilha agora\" e \"Quer ir além?\". O dia vira a semana.",
+   "visionario": "Sem missões, sem liga e sem semana. \"Para retomar\" e as criações ajudam a pessoa a escolher em que trabalhar. Entram \"Outros trabalhos\" e \"Explorar outros percursos\".",
+   "realizador": "Como no Visionário, sem o desafio e sem o aviso da família."
   },
   "fotos": {
    "faisca": {
@@ -108,30 +111,1379 @@
    },
    "explorador": {
     "y": 788,
-    "h": 728
+    "h": 814
    },
    "construtor": {
-    "y": 1516,
-    "h": 720
+    "y": 1602,
+    "h": 1039
    },
    "inventor": {
-    "y": 2236,
-    "h": 654
+    "y": 2641,
+    "h": 1012
    },
    "arquiteto": {
-    "y": 2890,
-    "h": 669
+    "y": 3653,
+    "h": 1080
    },
    "visionario": {
-    "y": 3559,
-    "h": 661
+    "y": 4733,
+    "h": 1034
    },
    "realizador": {
-    "y": 4220,
-    "h": 573
+    "y": 5767,
+    "h": 912
    }
   },
   "larg": 720,
-  "alt": 2424
+  "alt": 3303
+ },
+ {
+  "id": "Pagina04_AulaFaca",
+  "ordem_do_grupo": 4,
+  "arq": "AulaFaca",
+  "faisca": "AulaFaca",
+  "regras": [
+   "O ambiente é o mesmo nas seis faixas. Só o tamanho e estes detalhes mudam.",
+   "A resposta aparece sempre na faixa do pé: verde quando deu certo, amarela quando falta algo. Nunca vermelha.",
+   "O que a pessoa montou continua no lugar depois do “Quase!”.",
+   "Próxima parte só fica verde quando a parte está pronta, e o pé diz o que falta.",
+   "No tablet e no celular, uma coluna embaixo da outra."
+  ],
+  "estados": [
+   "Falta ver o vídeo",
+   "Fazendo",
+   "Quase",
+   "Isso",
+   "Sem internet",
+   "Guardando",
+   "Aula em preparo"
+  ],
+  "nome": "Aula",
+  "grupo": "Aula",
+  "para": "Assistir, fazer e seguir, sem sair do lugar.",
+  "ordem": [
+   "Alto: sair, partes da aula e ajuda",
+   "Coluna da esquerda: Assista e O Zappy fala",
+   "Linha no meio",
+   "Coluna da direita, um pouco maior: Faça você",
+   "Pé: Anterior, o que falta para seguir e Próxima parte",
+   "Alças nas bordas: menu à esquerda, lista de aulas à direita"
+  ],
+  "muda": {
+   "faisca": "Uma coluna só, com o vídeo dentro da atividade. A barra do alto é inteira.",
+   "explorador": "Entram as duas colunas e as partes na barra. O que falta fica numa faixa com Ouvir.",
+   "construtor": "Entra o nome da aula no alto. O que falta vira uma linha no pé.",
+   "inventor": "Igual à anterior.",
+   "arquiteto": "Entram “Parte 1 de 5”, os pontos da aula e “Como fazer” no alto. “Preciso de ajuda” vai para o pé. Sai o Ouvir de cada bloco.",
+   "visionario": "Igual à anterior, sem os pontos no alto.",
+   "realizador": "Igual à anterior."
+  },
+  "fotos": {
+   "faisca": {
+    "y": 0,
+    "h": 534
+   },
+   "explorador": {
+    "y": 534,
+    "h": 462
+   },
+   "construtor": {
+    "y": 996,
+    "h": 487
+   },
+   "inventor": {
+    "y": 1483,
+    "h": 450
+   },
+   "arquiteto": {
+    "y": 1933,
+    "h": 450
+   },
+   "visionario": {
+    "y": 2383,
+    "h": 450
+   },
+   "realizador": {
+    "y": 2833,
+    "h": 450
+   }
+  },
+  "larg": 720,
+  "alt": 1759
+ },
+ {
+  "id": "Pagina04_Quiz",
+  "ordem_do_grupo": 4,
+  "arq": "Quiz",
+  "faisca": "Quiz",
+  "regras": [
+   "Resposta diferente é laranja, com o caminho de volta. Nunca vermelha.",
+   "Toda correção traz a resposta certa e o porquê.",
+   "Uma pergunta por vez na tela.",
+   "Só uma resposta pode ser marcada."
+  ],
+  "estados": [
+   "Antes de começar",
+   "Respondendo",
+   "Quase lá",
+   "Concluído",
+   "Pausa entre tentativas"
+  ],
+  "nome": "Pergunta",
+  "grupo": "Aula",
+  "para": "Ver o que a pessoa entendeu e explicar o porquê.",
+  "ordem": [
+   "O alto da aula",
+   "A pergunta no balão do Zappy",
+   "As respostas",
+   "Responder ou Próxima pergunta",
+   "O pé da aula"
+  ],
+  "muda": {
+   "faisca": "Uma pergunta falada, com figuras grandes.",
+   "explorador": "Três figuras com palavra. A resposta e o porquê aparecem na hora.",
+   "construtor": "Entram a abertura, três perguntas seguidas, letras nas respostas e a figura ao lado. A correção vem no fim, com o porquê de cada uma. A meta é em acertos.",
+   "inventor": "A meta passa a ser em porcentagem.",
+   "arquiteto": "Sai o Ouvir do balão.",
+   "visionario": "Igual à anterior.",
+   "realizador": "Igual à anterior."
+  },
+  "fotos": {
+   "faisca": {
+    "y": 0,
+    "h": 450
+   },
+   "explorador": {
+    "y": 450,
+    "h": 450
+   },
+   "construtor": {
+    "y": 900,
+    "h": 450
+   },
+   "inventor": {
+    "y": 1350,
+    "h": 450
+   },
+   "arquiteto": {
+    "y": 1800,
+    "h": 450
+   },
+   "visionario": {
+    "y": 2250,
+    "h": 450
+   },
+   "realizador": {
+    "y": 2700,
+    "h": 450
+   }
+  },
+  "larg": 720,
+  "alt": 1661
+ },
+ {
+  "id": "Pagina04_AulaEstudio",
+  "ordem_do_grupo": 4,
+  "arq": "AulaEstudio",
+  "faisca": "AulaEstudio",
+  "regras": [
+   "O Estúdio de dentro da aula é o mesmo de fora.",
+   "Depois de verificar, o que passou aparece antes do que falta, com uma pista.",
+   "O selo de guardado fica sempre à vista.",
+   "Expandir abre o Estúdio na tela toda sem sair da aula."
+  ],
+  "estados": [
+   "Montando",
+   "Falta um objetivo",
+   "Tudo passou",
+   "Sem internet",
+   "Guardando",
+   "Duas versões",
+   "Recomeçar",
+   "Enviar"
+  ],
+  "nome": "Criar na aula",
+  "grupo": "Aula",
+  "para": "Montar o projeto da aula com o vídeo ao lado.",
+  "ordem": [
+   "O alto da aula",
+   "Coluna da esquerda: O Zappy fala e Assista",
+   "Coluna da direita: Crie, com o Estúdio da faixa",
+   "Objetivos do projeto e Verificar projeto",
+   "O pé da aula"
+  ],
+  "muda": {
+   "faisca": "Poucos blocos com figura, um de cada vez.",
+   "explorador": "Gavetas direto na coluna, palco e Rodar à vista.",
+   "construtor": "O Estúdio com abas, e os objetivos viram testes que passam ou ainda não.",
+   "inventor": "Entram as hipóteses no plano.",
+   "arquiteto": "Os testes ganham casos. Sai o plano da coluna da esquerda.",
+   "visionario": "O Estúdio desta faixa, com o mesmo desenho de aula.",
+   "realizador": "O Estúdio original, sem personalização, na mesma moldura."
+  },
+  "fotos": {
+   "faisca": {
+    "y": 0,
+    "h": 480
+   },
+   "explorador": {
+    "y": 480,
+    "h": 456
+   },
+   "construtor": {
+    "y": 936,
+    "h": 450
+   },
+   "inventor": {
+    "y": 1386,
+    "h": 450
+   },
+   "arquiteto": {
+    "y": 1836,
+    "h": 450
+   },
+   "visionario": {
+    "y": 2286,
+    "h": 450
+   },
+   "realizador": {
+    "y": 2736,
+    "h": 450
+   }
+  },
+  "larg": 720,
+  "alt": 1686
+ },
+ {
+  "id": "Pagina04_AulaFim",
+  "ordem_do_grupo": 4,
+  "arq": "AulaFim",
+  "faisca": "AulaFim",
+  "regras": [
+   "Um botão de seguir só, verde.",
+   "Sem número que a faixa não use.",
+   "Quem quiser parar vê que está guardado."
+  ],
+  "estados": [
+   "Terminou a aula",
+   "Terminou e falta o Mural"
+  ],
+  "nome": "Fim da aula",
+  "grupo": "Aula",
+  "para": "Mostrar o que foi feito e por onde seguir.",
+  "ordem": [
+   "Zappy e o título",
+   "O que ganhou",
+   "O aviso do Mural, só quando falta publicar",
+   "A pergunta do fim ou “O que você fez”",
+   "Pé: ver o que criou ou voltar, e seguir"
+  ],
+  "muda": {
+   "faisca": "Três estrelas, uma frase e um botão.",
+   "explorador": "XP, moedas e previsão. “Conte o que você mudou”, com respostas de tocar, falar ou desenhar.",
+   "construtor": "Entram os casos testados e os dias seguidos. A resposta é escrita ou falada.",
+   "inventor": "“Investigação concluída!”, com testes e hipóteses. A resposta separa o que sabe, supõe e vai verificar.",
+   "arquiteto": "Vira cartão, com a liga e “O que você fez”. A pergunta do fim sai.",
+   "visionario": "No lugar da liga entram as moedas, o progresso do curso e “Ficar nesta aula”.",
+   "realizador": "Igual à anterior."
+  },
+  "fotos": {
+   "faisca": {
+    "y": 0,
+    "h": 450
+   },
+   "explorador": {
+    "y": 450,
+    "h": 450
+   },
+   "construtor": {
+    "y": 900,
+    "h": 450
+   },
+   "inventor": {
+    "y": 1350,
+    "h": 450
+   },
+   "arquiteto": {
+    "y": 1800,
+    "h": 450
+   },
+   "visionario": {
+    "y": 2250,
+    "h": 450
+   },
+   "realizador": {
+    "y": 2700,
+    "h": 450
+   }
+  },
+  "larg": 720,
+  "alt": 1661
+ },
+ {
+  "id": "Pagina05_MapaMat",
+  "ordem_do_grupo": 5,
+  "arq": "MapaMat",
+  "faisca": "MapaMat",
+  "regras": [
+   "As três matérias usam a mesma tela. Mudam os lugares desenhados e o tom da água.",
+   "Toda parada pode ser aberta. O caminho é uma sugestão de ordem, e nenhum nível fica trancado.",
+   "O trecho já feito do caminho é amarelo; o que falta é branco.",
+   "A cor da ilha vale para a placa e para as paradas dela. Nenhuma ilha é vermelha.",
+   "Quando as estrelas não vêm, elas somem. Nunca aparecem zeradas.",
+   "No celular fica aberto só o lugar de agora.",
+   "Mapa com até dez paradas não tem lista nem busca."
+  ],
+  "estados": [
+   "Mapa de Matemática, Avançado, começando",
+   "Mapa, na hora do simulado final",
+   "Mapa completo",
+   "Fim do mapa",
+   "Abrindo o mapa",
+   "O mapa está demorando",
+   "O mapa não abriu",
+   "Mapa, quando as estrelas não vieram"
+  ],
+  "nome": "Mapa da biblioteca",
+  "grupo": "Bibliotecas",
+  "para": "Mostrar o caminho de uma matéria e levar para a próxima parada.",
+  "ordem": [
+   "Barra: Voltar, placa com o nome do mapa, estrelas, caderno ou diário, \"Para o adulto\" e Ouvir",
+   "Convite para a próxima parada, com o botão amarelo",
+   "Níveis, quando a pessoa tem mais de um",
+   "\"Todas as paradas\", em Matemática e Educação financeira",
+   "O caminho: ilhas com o lugar desenhado, a placa com o nome e as paradas numeradas",
+   "O Zappy ao lado da parada de agora",
+   "O simulado ou a revisão final, na última ilha"
+  ],
+  "muda": {
+   "faisca": "Três ou quatro ilhas, sem placa na ilha, e até 17 paradas.",
+   "explorador": "Mais lugares e paradas, com número. A placa da ilha tem o nome e \"2 de 4\". Entra \"Todas as paradas\", com busca e filtros.",
+   "construtor": "Educação financeira se divide em duas partes e ganha o caderno de palavras no Intermediário.",
+   "inventor": "O convite diz a rodada em que a pessoa parou, e o diário entra na barra. Em Computação a parada mostra o nome das três rodadas.",
+   "arquiteto": "O mesmo mapa, com paradas e letra menores.",
+   "visionario": "Entra a barra de progresso em cada lugar. Educação financeira tem \"Meu projeto\".",
+   "realizador": "A busca e \"Pendentes\" ficam no mapa, o convite diz para que serve a parada, \"Como usar\" explica o mapa e \"Para o adulto\" vira \"Meu registro\". Educação financeira tem ainda \"Por objetivo\" e \"Revisão\"."
+  },
+  "fotos": {
+   "faisca": {
+    "y": 0,
+    "h": 450
+   },
+   "explorador": {
+    "y": 450,
+    "h": 1002
+   },
+   "construtor": {
+    "y": 1452,
+    "h": 920
+   },
+   "inventor": {
+    "y": 2372,
+    "h": 838
+   },
+   "arquiteto": {
+    "y": 3210,
+    "h": 808
+   },
+   "visionario": {
+    "y": 4018,
+    "h": 834
+   },
+   "realizador": {
+    "y": 4852,
+    "h": 838
+   }
+  },
+  "larg": 720,
+  "alt": 3102
+ },
+ {
+  "id": "Pagina05_BibLista",
+  "ordem_do_grupo": 5,
+  "arq": "BibLista",
+  "faisca": "BibLista",
+  "regras": [
+   "Cartões da mesma altura.",
+   "Botões brancos: a pessoa escolhe.",
+   "Não existe página com a lista de todas as bibliotecas. Elas abrem pela trilha."
+  ],
+  "estados": [
+   "Diagnósticos e simulados",
+   "Biblioteca ainda vazia",
+   "Biblioteca que não veio"
+  ],
+  "nome": "Biblioteca sem mapa",
+  "grupo": "Bibliotecas",
+  "para": "Escolher uma atividade de uma biblioteca que não tem mapa, como a de simulados.",
+  "ordem": [
+   "Voltar para a trilha, título e Ouvir",
+   "Um cartão por atividade, com desenho, nome e \"Ver a atividade\""
+  ],
+  "muda": {
+   "faisca": "Mostra as brincadeiras em cartões, com a figura de cada uma.",
+   "explorador": "O cartão tem ícone, nome e Ouvir.",
+   "construtor": "Entra uma frase embaixo do título.",
+   "inventor": "Igual à anterior.",
+   "arquiteto": "Igual à anterior.",
+   "visionario": "Igual à anterior.",
+   "realizador": "Igual à anterior."
+  },
+  "fotos": {
+   "faisca": {
+    "y": 0,
+    "h": 543
+   },
+   "explorador": {
+    "y": 543,
+    "h": 450
+   },
+   "construtor": {
+    "y": 993,
+    "h": 450
+   },
+   "inventor": {
+    "y": 1443,
+    "h": 450
+   },
+   "arquiteto": {
+    "y": 1893,
+    "h": 450
+   },
+   "visionario": {
+    "y": 2343,
+    "h": 450
+   },
+   "realizador": {
+    "y": 2793,
+    "h": 450
+   }
+  },
+  "larg": 720,
+  "alt": 1736
+ },
+ {
+  "id": "Pagina08_Espaco",
+  "ordem_do_grupo": 8,
+  "arq": "Espaco",
+  "faisca": "Espaco",
+  "regras": [
+   "Um botão amarelo só: Mudar meu personagem.",
+   "As portas são as mesmas seis, na mesma ordem, em todas as faixas a partir do Explorador.",
+   "A posição na liga aparece na porta, nunca no destaque.",
+   "No primeiro dia, o botão amarelo passa para o convite da primeira aula."
+  ],
+  "estados": [
+   "Meu espaço, no primeiro dia"
+  ],
+  "nome": "Meu espaço",
+  "grupo": "Meu espaço",
+  "para": "Mostrar quem é a pessoa, o que ela já fez e as portas para o que é dela.",
+  "ordem": [
+   "Alto: título, Ouvir, números e Apoios",
+   "Destaque com personagem, nome, faixa, liga e quarto",
+   "Meu percurso, com quatro números",
+   "Seis portas",
+   "Acabou de ganhar, com \"Ver todas\"",
+   "Meu diário"
+  ],
+  "muda": {
+   "faisca": "Destaque laranja com rosto e estrelas. Adesivos, medalhas, três portas e Do meu jeito na mesma página.",
+   "explorador": "Seis portas. Entram a liga, o XP, as moedas e os dias seguidos. Do meu jeito ganha página própria. O aviso de que a família vê fica no fim.",
+   "construtor": "Entram Meu percurso e uma frase em cada porta. Conquistas, dias e Do meu jeito, que hoje ficam no meio do perfil, viram portas.",
+   "inventor": "Entra Meu diário.",
+   "arquiteto": "O destaque passa para um cartão branco, a página fica mais densa, e os números descem para o pé do menu. Meu diário continua.",
+   "visionario": "Igual ao Arquiteto.",
+   "realizador": "Igual ao Arquiteto."
+  },
+  "fotos": {
+   "faisca": {
+    "y": 0,
+    "h": 1050
+   },
+   "explorador": {
+    "y": 1050,
+    "h": 522
+   },
+   "construtor": {
+    "y": 1572,
+    "h": 550
+   },
+   "inventor": {
+    "y": 2122,
+    "h": 644
+   },
+   "arquiteto": {
+    "y": 2766,
+    "h": 579
+   },
+   "visionario": {
+    "y": 3345,
+    "h": 563
+   },
+   "realizador": {
+    "y": 3908,
+    "h": 545
+   }
+  },
+  "larg": 720,
+  "alt": 2479
+ },
+ {
+  "id": "Pagina08_Personagem",
+  "ordem_do_grupo": 8,
+  "arq": "Personagem",
+  "faisca": "Personagem",
+  "regras": [
+   "Abre com o menu recolhido.",
+   "Experimentar é de graça: a moeda só sai depois de \"Quero!\".",
+   "Guarda sozinho. Se não guardar, avisa antes de sair.",
+   "Quando uma peça tira outra, o aviso conta e deixa desfazer."
+  ],
+  "estados": [
+   "Quais peças aparecem",
+   "Experimentar uma peça",
+   "Trocar moedas por uma peça",
+   "Faltam moedas",
+   "Tirar uma foto",
+   "Guardando a troca",
+   "O personagem não guardou",
+   "O personagem está abrindo",
+   "O personagem não abriu"
+  ],
+  "nome": "Meu personagem",
+  "grupo": "Meu espaço",
+  "para": "Mudar o rosto, o cabelo e a roupa, e ver o resultado na hora.",
+  "ordem": [
+   "Barra: voltar, título, Guardado, moedas, Desfazer e Pronto!",
+   "O personagem, grande, à esquerda",
+   "As partes do corpo",
+   "Os tipos e as peças da parte escolhida",
+   "Me surpreenda e Tirar foto"
+  ],
+  "muda": {
+   "faisca": "Quatro partes por vez e cores grandes. O resto fica em \"Mais partes\".",
+   "explorador": "Cinco partes. Entram as moedas, o preço, os tipos de roupa e o botão \"Quais roupas\".",
+   "construtor": "O nome da peça fica à vista, o filtro \"Peças de\" fica aberto e aparecem oito peças por vez.",
+   "inventor": "Igual ao Construtor.",
+   "arquiteto": "Painel mais estreito. As janelas do Zappy ficam sem figura.",
+   "visionario": "Igual ao Arquiteto.",
+   "realizador": "Igual ao Arquiteto."
+  },
+  "fotos": {
+   "faisca": {
+    "y": 0,
+    "h": 450
+   },
+   "explorador": {
+    "y": 450,
+    "h": 450
+   },
+   "construtor": {
+    "y": 900,
+    "h": 450
+   },
+   "inventor": {
+    "y": 1350,
+    "h": 450
+   },
+   "arquiteto": {
+    "y": 1800,
+    "h": 450
+   },
+   "visionario": {
+    "y": 2250,
+    "h": 450
+   },
+   "realizador": {
+    "y": 2700,
+    "h": 450
+   }
+  },
+  "larg": 720,
+  "alt": 1661
+ },
+ {
+  "id": "Pagina08_Quarto",
+  "ordem_do_grupo": 8,
+  "arq": "Quarto",
+  "faisca": "Quarto",
+  "regras": [
+   "Abre com o menu recolhido.",
+   "Todo movimento tem um botão além de arrastar.",
+   "O que sai do quarto continua sendo da pessoa.",
+   "Se o quarto mudou em outro lugar, as duas versões aparecem e a pessoa escolhe."
+  ],
+  "estados": [
+   "A primeira vez no quarto",
+   "Mexer numa peça do quarto",
+   "Mexer numa peça da parede",
+   "Uma peça em cima da outra",
+   "Construir o quarto",
+   "O que está no quarto",
+   "Guardar tudo na caixa",
+   "A foto do quarto",
+   "Trocar moedas por uma peça do quarto",
+   "Faltam moedas para o quarto",
+   "O quarto mudou em outro lugar",
+   "O quarto não guardou",
+   "O quarto não abriu"
+  ],
+  "nome": "Meu quarto",
+  "grupo": "Meu espaço",
+  "para": "Arrumar o quarto com as peças que a pessoa tem.",
+  "ordem": [
+   "Barra: voltar, título, Guardado, moedas, Desfazer e Pronto!",
+   "O quarto, grande, à esquerda, com os botões dele embaixo",
+   "Decorar, Construir e No quarto",
+   "A busca, as famílias de peças e os filtros",
+   "As peças, com o preço"
+  ],
+  "muda": {
+   "faisca": "Quatro famílias de peças e \"Ver mais\". Para mexer: mudar de lugar, girar e tirar.",
+   "explorador": "Oito famílias. Entram a busca, os filtros, Construir, No quarto, as setas, a cor, o preço, Tirar foto e Guardar tudo na caixa.",
+   "construtor": "Seis peças por vez. Entram Refazer, as paredes, a grade, chegar perto, o tecido e copiar cores. Construir passa de quatro partes para seis.",
+   "inventor": "Igual ao Construtor.",
+   "arquiteto": "Painel mais estreito, e o quarto ganha espaço.",
+   "visionario": "Igual ao Arquiteto. O nome é \"Meu quarto\", como nas outras faixas.",
+   "realizador": "Igual ao Visionário."
+  },
+  "fotos": {
+   "faisca": {
+    "y": 0,
+    "h": 450
+   },
+   "explorador": {
+    "y": 450,
+    "h": 491
+   },
+   "construtor": {
+    "y": 941,
+    "h": 450
+   },
+   "inventor": {
+    "y": 1391,
+    "h": 450
+   },
+   "arquiteto": {
+    "y": 1841,
+    "h": 450
+   },
+   "visionario": {
+    "y": 2291,
+    "h": 450
+   },
+   "realizador": {
+    "y": 2741,
+    "h": 450
+   }
+  },
+  "larg": 720,
+  "alt": 1694
+ },
+ {
+  "id": "Pagina08_Certificados",
+  "ordem_do_grupo": 8,
+  "arq": "Certificados",
+  "faisca": "Certificados",
+  "regras": [
+   "O botão amarelo é o de continuar o curso.",
+   "Mostrar abre o certificado na tela, sem baixar arquivo.",
+   "Copiar link é escolha da pessoa: nada é publicado sozinho."
+  ],
+  "estados": [
+   "O primeiro certificado",
+   "O certificado aberto",
+   "Nenhum certificado ainda",
+   "Um certificado em conferência",
+   "Os certificados não vieram"
+  ],
+  "nome": "Meus certificados",
+  "grupo": "Meu espaço",
+  "para": "Guardar, mostrar e baixar o certificado de cada curso.",
+  "ordem": [
+   "Alto: voltar e título",
+   "Um cartão por certificado, com moldura amarela, capa, curso e data",
+   "Mostrar e Baixar",
+   "O próximo certificado, com quantas aulas faltam"
+  ],
+  "muda": {
+   "faisca": "Só \"Mostrar\". Para o papel, chama um adulto.",
+   "explorador": "Entram a capa, a data, Baixar e o próximo certificado.",
+   "construtor": "Entram a frase embaixo do título e o número do certificado.",
+   "inventor": "Igual ao Construtor.",
+   "arquiteto": "Entra \"Copiar link\" no certificado aberto.",
+   "visionario": "Igual ao Arquiteto.",
+   "realizador": "Igual ao Arquiteto."
+  },
+  "fotos": {
+   "faisca": {
+    "y": 0,
+    "h": 450
+   },
+   "explorador": {
+    "y": 450,
+    "h": 450
+   },
+   "construtor": {
+    "y": 900,
+    "h": 450
+   },
+   "inventor": {
+    "y": 1350,
+    "h": 450
+   },
+   "arquiteto": {
+    "y": 1800,
+    "h": 450
+   },
+   "visionario": {
+    "y": 2250,
+    "h": 450
+   },
+   "realizador": {
+    "y": 2700,
+    "h": 450
+   }
+  },
+  "larg": 720,
+  "alt": 1661
+ },
+ {
+  "id": "Pagina08_Ranking",
+  "ordem_do_grupo": 8,
+  "arq": "Ranking",
+  "faisca": "Ranking",
+  "regras": [
+   "A página abre em Minha liga.",
+   "Só aparecem o apelido e a foto do personagem. Sem foto, a primeira letra do apelido.",
+   "A pessoa sempre se vê na lista.",
+   "Se o ranking está desligado, a tela diz isso e mostra outro caminho.",
+   "Gastar moedas nunca muda o lugar."
+  ],
+  "estados": [
+   "Ranking do mês",
+   "O ranking no começo",
+   "O ranking em pausa",
+   "O ranking desligado",
+   "O ranking fora deste espaço",
+   "O ranking em conferência"
+  ],
+  "nome": "Ranking",
+  "grupo": "Meu espaço",
+  "para": "Mostrar a liga da semana e o ranking do mês da faixa.",
+  "ordem": [
+   "Alto: voltar, título e as abas Minha liga e Ranking do mês",
+   "O lugar da pessoa e o que falta para subir",
+   "As cinco ligas",
+   "A lista, com a pessoa destacada",
+   "Na aba do mês: o pódio, a lista e o que dá XP"
+  ],
+  "muda": {
+   "faisca": "Nasce desligado e não tem porta. Quem chega pelo endereço vê um recado do Zappy.",
+   "explorador": "Entram a liga, as divisões, quem sobe e o pódio do mês.",
+   "construtor": "Entram a seta de quem sobe e de quem desce, a linha de quem desce e quanto vale cada coisa.",
+   "inventor": "Igual ao Construtor.",
+   "arquiteto": "Linhas mais juntas. A linha de quem desce sai, e em Do meu jeito dá para deixar a posição só para mim.",
+   "visionario": "Sem a fileira das cinco ligas. \"Só para mim\" continua.",
+   "realizador": "Igual ao Visionário. Os recados não falam da família."
+  },
+  "fotos": {
+   "faisca": {
+    "y": 0,
+    "h": 450
+   },
+   "explorador": {
+    "y": 450,
+    "h": 644
+   },
+   "construtor": {
+    "y": 1094,
+    "h": 550
+   },
+   "inventor": {
+    "y": 1644,
+    "h": 531
+   },
+   "arquiteto": {
+    "y": 2175,
+    "h": 452
+   },
+   "visionario": {
+    "y": 2627,
+    "h": 450
+   },
+   "realizador": {
+    "y": 3077,
+    "h": 450
+   }
+  },
+  "larg": 720,
+  "alt": 1899
+ },
+ {
+  "id": "Pagina09_Oficinas",
+  "ordem_do_grupo": 9,
+  "arq": "Oficinas",
+  "faisca": "Oficinas",
+  "regras": [
+   "O estado tem cor, ícone e palavra: Ao vivo agora, A sala está abrindo, Marcado, Cancelado.",
+   "A sala começa com câmera e microfone desligados.",
+   "Todo controle da sala tem o nome escrito."
+  ],
+  "estados": [
+   "Oficinas, ainda sem encontro",
+   "As oficinas não vieram",
+   "Preparar para a oficina",
+   "A oficina ao vivo",
+   "O encontro terminou",
+   "Ver a oficina de novo"
+  ],
+  "nome": "Oficinas",
+  "grupo": "Conviver",
+  "para": "Entrar no encontro ao vivo e achar os próximos e os que já passaram.",
+  "ordem": [
+   "Alto: título e frase",
+   "O encontro de agora, com a Helena e o botão amarelo",
+   "Próximos encontros, um por linha, com o estado",
+   "Já aconteceram, com Ver de novo"
+  ],
+  "muda": {
+   "faisca": "Sem lugar no menu. Mostra um encontro só, e um adulto entra junto.",
+   "explorador": "Sem lugar no menu. O convite aparece no Início em dia de oficina. O Zappy lembra de chamar um adulto para o vídeo.",
+   "construtor": "Sem lugar no menu. Entra a data até quando dá para rever.",
+   "inventor": "Entra no menu. A pessoa escolhe como participar: com câmera, sem câmera ou só pela conversa.",
+   "arquiteto": "A escolha de como participar é só do Inventor. As linhas ficam mais juntas.",
+   "visionario": "Igual à anterior.",
+   "realizador": "A frase do alto fala de desenvolver projetos com orientação."
+  },
+  "fotos": {
+   "faisca": {
+    "y": 0,
+    "h": 450
+   },
+   "explorador": {
+    "y": 450,
+    "h": 622
+   },
+   "construtor": {
+    "y": 1072,
+    "h": 517
+   },
+   "inventor": {
+    "y": 1589,
+    "h": 546
+   },
+   "arquiteto": {
+    "y": 2135,
+    "h": 450
+   },
+   "visionario": {
+    "y": 2585,
+    "h": 450
+   },
+   "realizador": {
+    "y": 3035,
+    "h": 450
+   }
+  },
+  "larg": 720,
+  "alt": 1877
+ },
+ {
+  "id": "Pagina09_Recados",
+  "ordem_do_grupo": 9,
+  "arq": "Recados",
+  "faisca": "Recados",
+  "regras": [
+   "Só o recado novo tem contorno azul e botão amarelo.",
+   "Algo me incomodou fica sempre à vista, do mesmo tamanho do pedido de ajuda.",
+   "O que foi contado em Algo me incomodou nunca aparece nesta lista."
+  ],
+  "estados": [
+   "Recados, com um pedido esperando",
+   "Recados, ainda sem recado",
+   "Os recados não vieram"
+  ],
+  "nome": "Recados",
+  "grupo": "Conviver",
+  "para": "Ler o que a equipe respondeu, pedir ajuda e contar algo que incomodou.",
+  "ordem": [
+   "Alto: título, frase e Apoios",
+   "Dois botões do mesmo tamanho: Preciso de ajuda e Algo me incomodou",
+   "Um pedido que ainda não foi, quando existe",
+   "As conversas, a mais nova primeiro",
+   "Ver mais",
+   "Como funciona um recado"
+  ],
+  "muda": {
+   "faisca": "Rosto grande, uma frase e Abrir. Sem o Como funciona.",
+   "explorador": "Cada recado diz do que fala: Seu jogo, Seu desenho, Sua dúvida.",
+   "construtor": "Entram uma frase embaixo dos dois botões e “Como funciona um recado”.",
+   "inventor": "Igual à anterior.",
+   "arquiteto": "Sai o Ouvir de cada recado, que volta em Apoios. As linhas ficam mais juntas.",
+   "visionario": "Igual à anterior.",
+   "realizador": "Igual à anterior."
+  },
+  "fotos": {
+   "faisca": {
+    "y": 0,
+    "h": 450
+   },
+   "explorador": {
+    "y": 450,
+    "h": 450
+   },
+   "construtor": {
+    "y": 900,
+    "h": 467
+   },
+   "inventor": {
+    "y": 1367,
+    "h": 450
+   },
+   "arquiteto": {
+    "y": 1817,
+    "h": 450
+   },
+   "visionario": {
+    "y": 2267,
+    "h": 450
+   },
+   "realizador": {
+    "y": 2717,
+    "h": 450
+   }
+  },
+  "larg": 720,
+  "alt": 1675
+ },
+ {
+  "id": "Pagina09_Recado",
+  "ordem_do_grupo": 9,
+  "arq": "Recado",
+  "faisca": "Recado",
+  "regras": [
+   "O botão verde envia. Enquanto vai, ele diz “Enviando” e não aceita outro toque.",
+   "Se não for, o texto continua no lugar, com “Tentar de novo”."
+  ],
+  "estados": [
+   "Resposta indo",
+   "A resposta não foi",
+   "Abrindo um recado",
+   "Recado que não existe"
+  ],
+  "nome": "Um recado",
+  "grupo": "Conviver",
+  "para": "Ler a conversa inteira com a equipe e responder.",
+  "ordem": [
+   "Alto: Voltar para Recados e o nome do que a conversa fala",
+   "O jogo, o desenho ou a aula, com o botão de abrir",
+   "A conversa: a equipe à esquerda, com rosto; você à direita",
+   "Responder"
+  ],
+  "muda": {
+   "faisca": "Uma mensagem por vez, três figuras para responder e falar.",
+   "explorador": "A conversa inteira. Três frases prontas, falar ou escrever.",
+   "construtor": "Saem as frases prontas. O lugar de escrever fica aberto, com o microfone ao lado.",
+   "inventor": "Igual à anterior.",
+   "arquiteto": "Os rostos ficam menores e as mensagens mais juntas.",
+   "visionario": "Igual à anterior.",
+   "realizador": "Igual à anterior."
+  },
+  "fotos": {
+   "faisca": {
+    "y": 0,
+    "h": 463
+   },
+   "explorador": {
+    "y": 463,
+    "h": 524
+   },
+   "construtor": {
+    "y": 987,
+    "h": 462
+   },
+   "inventor": {
+    "y": 1449,
+    "h": 450
+   },
+   "arquiteto": {
+    "y": 1899,
+    "h": 450
+   },
+   "visionario": {
+    "y": 2349,
+    "h": 450
+   },
+   "realizador": {
+    "y": 2799,
+    "h": 450
+   }
+  },
+  "larg": 720,
+  "alt": 1731
+ },
+ {
+  "id": "Pagina09_MeAjuda",
+  "ordem_do_grupo": 9,
+  "arq": "MeAjuda",
+  "faisca": "MeAjuda",
+  "regras": [
+   "Assunto tem sempre figura, nome e a cor do lugar.",
+   "Procura sem resposta oferece a equipe, nunca uma tela sem saída.",
+   "Toda explicação termina com “Ainda tem dúvida?” e o caminho para a equipe."
+  ],
+  "estados": [
+   "Um assunto da ajuda",
+   "Uma explicação",
+   "Procurando na ajuda",
+   "Procura sem resposta",
+   "Um assunto ainda sem explicação",
+   "A ajuda não veio"
+  ],
+  "nome": "Me ajuda e Como fazer",
+  "grupo": "Conviver",
+  "para": "Achar quem ajuda ou ver como se faz.",
+  "ordem": [
+   "Alto: título, frase e Apoios",
+   "Até o Explorador: as pessoas que ajudam",
+   "Do Construtor em diante: o lugar de procurar",
+   "Seis assuntos, cada um na cor do lugar",
+   "O caminho para a equipe"
+  ],
+  "muda": {
+   "faisca": "Chamar um adulto e seis figuras. Um passo por tela.",
+   "explorador": "Entram Falar com a equipe, os exemplos e a busca, no fim. Os passos ficam todos à vista, com figura.",
+   "construtor": "Passa a se chamar Como fazer. A busca vai para o alto, e os passos ficam ao lado do vídeo.",
+   "inventor": "O caminho para a equipe pede a dúvida em três partes.",
+   "arquiteto": "Os blocos ficam menores e mais juntos.",
+   "visionario": "Igual à anterior.",
+   "realizador": "Entram duas dicas de uso, da mostra de cinema e do simulado."
+  },
+  "fotos": {
+   "faisca": {
+    "y": 0,
+    "h": 533
+   },
+   "explorador": {
+    "y": 533,
+    "h": 603
+   },
+   "construtor": {
+    "y": 1136,
+    "h": 450
+   },
+   "inventor": {
+    "y": 1586,
+    "h": 450
+   },
+   "arquiteto": {
+    "y": 2036,
+    "h": 450
+   },
+   "visionario": {
+    "y": 2486,
+    "h": 450
+   },
+   "realizador": {
+    "y": 2936,
+    "h": 450
+   }
+  },
+  "larg": 720,
+  "alt": 1784
+ },
+ {
+  "id": "Pagina10_FestaTrilha",
+  "ordem_do_grupo": 10,
+  "arq": "FestaTrilha",
+  "faisca": "FestaTrilha",
+  "regras": [
+   "A cor diz a festa: verde trilha, azul curso, roxo faixa nova e desafio, rosa aniversário, azul-petróleo ferramenta.",
+   "Uma festa por vez. Ela não fecha sozinha: na tela cheia há o Fechar no canto; no cartão, tocar fora fecha.",
+   "Som e papel picado param com “Menos movimento”.",
+   "Conquista e baú são janela, porque acontecem mais vezes.",
+   "Só entram números que a pessoa ganhou de verdade."
+  ],
+  "estados": [
+   "Faixa nova",
+   "Aniversário",
+   "Curso terminado",
+   "Foi além",
+   "Ferramenta nova",
+   "Conquista nova",
+   "O que tinha no baú",
+   "Festa no tablet",
+   "Festa no celular"
+  ],
+  "nome": "Festa",
+  "grupo": "Avisos",
+  "para": "Comemorar o que é raro: trilha, curso, faixa nova, ferramenta nova, aniversário e desafio de outra faixa.",
+  "ordem": [
+   "Figura grande do que foi ganho",
+   "Título com o que a pessoa fez",
+   "Uma frase",
+   "O que ganhou, em número: XP, moedas, selo",
+   "Um botão amarelo que segue e um branco"
+  ],
+  "muda": {
+   "faisca": "Tela cheia na cor da festa, com papel picado, figura grande e Ouvir. Só a figura, o título e a frase.",
+   "explorador": "Entram os prêmios em número e o aviso de conquista nova. O aniversário vem antes da festa da faixa.",
+   "construtor": "Menos papel picado. Entram o selo novo, o placar e as frases que contam o que vem depois. Aniversário e faixa nova viram uma festa só.",
+   "inventor": "Igual ao Construtor, um pouco menor. A conquista não abre mais janela.",
+   "arquiteto": "Vira um cartão no meio da tela, com a mesma figura e a mesma ordem. Os prêmios ficam em três quadros com ícone colorido.",
+   "visionario": "Igual ao Arquiteto.",
+   "realizador": "Igual ao Arquiteto. Não tem “Foi além”, porque não há faixa seguinte."
+  },
+  "fotos": {
+   "faisca": {
+    "y": 0,
+    "h": 450
+   },
+   "explorador": {
+    "y": 450,
+    "h": 450
+   },
+   "construtor": {
+    "y": 900,
+    "h": 450
+   },
+   "inventor": {
+    "y": 1350,
+    "h": 450
+   },
+   "arquiteto": {
+    "y": 1800,
+    "h": 450
+   },
+   "visionario": {
+    "y": 2250,
+    "h": 450
+   },
+   "realizador": {
+    "y": 2700,
+    "h": 450
+   }
+  },
+  "larg": 720,
+  "alt": 1661
+ },
+ {
+  "id": "Pagina10_Abrindo",
+  "ordem_do_grupo": 10,
+  "arq": "Abrindo",
+  "faisca": "Abrindo",
+  "regras": [
+   "Só aparece depois de 0,4 segundo, para não piscar.",
+   "Uma espera nunca emenda em outra diferente: a demora usa a mesma cena.",
+   "Se só um pedaço espera, o resto da página fica. Cada cartão espera no lugar dele, na cor da ferramenta.",
+   "Nunca só texto, nunca caixa cinza."
+  ],
+  "estados": [
+   "Uma parte da página abrindo",
+   "A aula abrindo",
+   "O jogo da biblioteca abrindo",
+   "A ferramenta abrindo",
+   "Está demorando",
+   "Espera no tablet",
+   "Espera no celular"
+  ],
+  "nome": "Espera",
+  "grupo": "Avisos",
+  "para": "Mostrar o que está abrindo, já no lugar onde vai abrir.",
+  "ordem": [
+   "A moldura do lugar, já funcionando: menu, título e Voltar, ou o alto da aula, ou a barra do jogo ou da ferramenta",
+   "Cena na cor do lugar: Zappy pensando ao lado do que vai abrir",
+   "O que está abrindo, com os pontinhos",
+   "Depois de 8 segundos, no jogo, na aula e na ferramenta: a frase da demora, “Tentar de novo” e uma saída"
+  ],
+  "muda": {
+   "faisca": "Cena grande, pontinhos e Ouvir com a palavra. A saída é “Chamar um adulto”.",
+   "explorador": "Igual, um pouco menor, com o Ouvir em desenho.",
+   "construtor": "A saída da demora passa a ser Voltar.",
+   "inventor": "Igual ao Construtor, com a cena mais baixa.",
+   "arquiteto": "A mesma cena num cartão menor. A linha que anda entra no lugar dos pontinhos, com uma frase que explica.",
+   "visionario": "Igual ao Arquiteto, com a frase de retomada que já é dele.",
+   "realizador": "Igual ao Arquiteto, com a frase de retomada que já é dele."
+  },
+  "fotos": {
+   "faisca": {
+    "y": 0,
+    "h": 450
+   },
+   "explorador": {
+    "y": 450,
+    "h": 450
+   },
+   "construtor": {
+    "y": 900,
+    "h": 450
+   },
+   "inventor": {
+    "y": 1350,
+    "h": 450
+   },
+   "arquiteto": {
+    "y": 1800,
+    "h": 450
+   },
+   "visionario": {
+    "y": 2250,
+    "h": 450
+   },
+   "realizador": {
+    "y": 2700,
+    "h": 450
+   }
+  },
+  "larg": 720,
+  "alt": 1661
+ },
+ {
+  "id": "Pagina10_NaoAbriu",
+  "ordem_do_grupo": 10,
+  "arq": "NaoAbriu",
+  "faisca": "NaoAbriu",
+  "regras": [
+   "O menu continua à vista e funcionando.",
+   "Se só um pedaço falhou, o recado fica no lugar do pedaço.",
+   "Sem internet, a página continua e entra a faixa amarela no alto, que some quando a internet volta.",
+   "Quando a pessoa precisa entrar de novo, a janela diz isso, e não que outra pessoa entrou.",
+   "Fechado não é falha: a figura mostra gente, e o botão amarelo leva a um lugar aberto.",
+   "Nunca “Ops!”, nunca “erro”, nunca aviso de canto para falha."
+  ],
+  "estados": [
+   "Só uma parte não abriu",
+   "Esta página não existe",
+   "Sem internet",
+   "Versão nova",
+   "Outra pessoa entrou",
+   "É preciso entrar de novo",
+   "O baú não abriu",
+   "Clube em pausa",
+   "Mural fechado",
+   "Erro no tablet",
+   "Erro no celular"
+  ],
+  "nome": "Quando algo não abre",
+  "grupo": "Avisos",
+  "para": "Dizer o que não abriu, que está tudo guardado e o que fazer agora.",
+  "ordem": [
+   "O alto da página, com o nome do lugar",
+   "Zappy num círculo na cor do lugar",
+   "O que não abriu, pelo nome",
+   "Uma frase: não foi você, e está guardado",
+   "“Tentar de novo” em azul e uma saída"
+  ],
+  "muda": {
+   "faisca": "Uma coluna, com Ouvir e “Chamar um adulto”.",
+   "explorador": "O Zappy fica ao lado do texto, e o título diz o nome do lugar. A saída é “Ir para o Início”.",
+   "construtor": "Só “Tentar de novo”. A saída é o menu, que continua à vista.",
+   "inventor": "Igual ao Construtor.",
+   "arquiteto": "Cartão mais baixo, Zappy menor e sem Ouvir.",
+   "visionario": "Igual ao Arquiteto.",
+   "realizador": "Igual ao Arquiteto."
+  },
+  "fotos": {
+   "faisca": {
+    "y": 0,
+    "h": 450
+   },
+   "explorador": {
+    "y": 450,
+    "h": 450
+   },
+   "construtor": {
+    "y": 900,
+    "h": 450
+   },
+   "inventor": {
+    "y": 1350,
+    "h": 450
+   },
+   "arquiteto": {
+    "y": 1800,
+    "h": 450
+   },
+   "visionario": {
+    "y": 2250,
+    "h": 450
+   },
+   "realizador": {
+    "y": 2700,
+    "h": 450
+   }
+  },
+  "larg": 720,
+  "alt": 1661
+ },
+ {
+  "id": "Pagina10_Apoios",
+  "ordem_do_grupo": 10,
+  "arq": "Apoios",
+  "faisca": "Apoios",
+  "regras": [
+   "A linha inteira liga e desliga, e vale na hora.",
+   "Vale na plataforma e nas ferramentas, e fica no perfil.",
+   "“Botões maiores” sobe tudo para o tamanho da faixa anterior.",
+   "Se não guardar, o aviso aparece dentro da janela."
+  ],
+  "estados": [
+   "Não deu para guardar o apoio",
+   "Apoios no celular"
+  ],
+  "nome": "Apoios",
+  "grupo": "Avisos",
+  "para": "Deixar a tela mais fácil de ler, de ouvir e de tocar.",
+  "ordem": [
+   "Título e Fechar",
+   "Botões maiores",
+   "Menos movimento",
+   "Palavras junto aos ícones",
+   "Botão para ouvir",
+   "Onde vale"
+  ],
+  "muda": {
+   "faisca": "Só o nome e a chave de cada um.",
+   "explorador": "Entra uma frase curta embaixo do nome. O título é “Para ficar mais fácil”, e há o botão “Pronto”.",
+   "construtor": "O título passa a ser “Apoios”. A frase conta o que muda na tela. O botão para ouvir começa desligado, e a janela fecha pelo X.",
+   "inventor": "Igual ao Construtor.",
+   "arquiteto": "Igual, menor. É daqui que o Ouvir volta para a tela.",
+   "visionario": "Igual ao Arquiteto.",
+   "realizador": "Igual ao Arquiteto."
+  },
+  "fotos": {
+   "faisca": {
+    "y": 0,
+    "h": 450
+   },
+   "explorador": {
+    "y": 450,
+    "h": 450
+   },
+   "construtor": {
+    "y": 900,
+    "h": 450
+   },
+   "inventor": {
+    "y": 1350,
+    "h": 450
+   },
+   "arquiteto": {
+    "y": 1800,
+    "h": 450
+   },
+   "visionario": {
+    "y": 2250,
+    "h": 450
+   },
+   "realizador": {
+    "y": 2700,
+    "h": 450
+   }
+  },
+  "larg": 720,
+  "alt": 1661
  }
 ]
