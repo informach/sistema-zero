@@ -1,7 +1,7 @@
 /**
  * MP-58: a pilha da certificação de carga, montada do zero em cada execução (só no Linux do CI):
- * Postgres e Redis descartáveis em contêineres, um servidor S3 local no lugar do R2 (VersityGW,
- * fixado por digest), dois ou mais nós do serviço em processos próprios e uma borda de verdade
+ * Postgres e Redis descartáveis em contêineres, um R2 falso local (`fake-r2.ts`, falado pelo mesmo
+ * cliente S3 do Bun que fala com o R2), dois ou mais nós do serviço em processos próprios e uma borda de verdade
  * (`api-gateway`) na frente de cada nó. Nada fala com a staging, o Railway ou o R2 de verdade.
  */
 import { randomBytes, randomUUID } from 'node:crypto'
@@ -10,17 +10,15 @@ import { resolve } from 'node:path'
 import { createDisposableServices } from '../../../scripts/multiplayer/disposable-services'
 import { chunks } from '../src/infrastructure/simulation/ipc-protocol'
 import { qualificationDocker as docker } from '../src/qualification/docker'
-import { startS3Storage } from '../tests/e2e/s3-storage'
 import { availablePort, type GatewayProcess, startGateway } from '../tests/helpers/gateway-process'
 import { journalRing } from '../tests/helpers/journal-keys'
 import { createMultiplayerRig, type MultiplayerRig } from '../tests/helpers/rig'
 import { INTERNAL_TOKEN } from '../tests/helpers/rooms-app'
+import { type FakeR2, startFakeR2 } from './fake-r2'
 import type { HistogramSnapshot, MemorySample } from './report'
 import type { ScenarioName } from './scenarios'
 
 const NODE_SCRIPT = resolve(import.meta.dir, 'node.ts')
-/** A região do S3 local da carga (ver `startS3Storage`). */
-export const S3_REGION = 'us-east-1'
 /** Autores por jogo: 64 × 3 salas cobrem a etapa de cem salas de um jogo só. */
 const PUBLICATIONS_PER_SCENARIO = 64
 
@@ -92,7 +90,7 @@ export class LoadStack {
   private constructor(
     readonly rig: MultiplayerRig,
     readonly redisUrl: string,
-    readonly s3: Awaited<ReturnType<typeof startS3Storage>>,
+    readonly s3: FakeR2,
     private readonly services: Awaited<ReturnType<typeof createDisposableServices>>,
   ) {}
 
@@ -103,7 +101,7 @@ export class LoadStack {
     process.env.MP_TEST_REDIS_URL = services.redisUrl
     process.env.MP_TEST_NAMESPACE = services.namespace
     const rig = await createMultiplayerRig({ isolatedDatabase: true })
-    const s3 = await startS3Storage({ region: S3_REGION })
+    const s3 = startFakeR2()
     return new LoadStack(rig, services.redisUrl, s3, services)
   }
 
@@ -151,7 +149,6 @@ export class LoadStack {
           ? { MP_CHECKPOINT_DIR: options.checkpointDir }
           : {
               LOAD_S3_ENDPOINT: this.s3.endpoint,
-              LOAD_S3_REGION: S3_REGION,
               LOAD_S3_BUCKET: this.s3.bucket,
               LOAD_S3_ACCESS_KEY_ID: this.s3.accessKeyId,
               LOAD_S3_SECRET_ACCESS_KEY: this.s3.secretAccessKey,
@@ -355,7 +352,7 @@ export class LoadStack {
   async dispose(): Promise<void> {
     for (const gateway of this.gateways.values()) await gateway.stop().catch(() => undefined)
     for (const name of [...this.nodes.keys()]) await this.stopNode(name, 'SIGKILL')
-    await this.s3.stop().catch(() => undefined)
+    this.s3.stop()
     await this.rig.dispose().catch(() => undefined)
     await this.services.dispose().catch(() => undefined)
   }

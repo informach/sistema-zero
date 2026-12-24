@@ -59,7 +59,6 @@ function baseStore(): CheckpointBlobStore & {
   if (process.env.LOAD_S3_ENDPOINT)
     return new R2CheckpointStore({
       endpoint: process.env.LOAD_S3_ENDPOINT,
-      region: process.env.LOAD_S3_REGION ?? 'us-east-1',
       accountId: 'ensaio',
       bucket: process.env.LOAD_S3_BUCKET ?? '',
       accessKeyId: process.env.LOAD_S3_ACCESS_KEY_ID ?? '',

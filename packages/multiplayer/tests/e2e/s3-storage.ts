@@ -41,7 +41,6 @@ const hmac = (key: string | Buffer, data: string) => createHmac('sha256', key).u
 
 /** Um pedido SigV4 ao contêiner (criar o bucket do ensaio). */
 async function signedRequest(
-  region: string,
   endpoint: string,
   method: 'PUT' | 'GET',
   path: string,
@@ -65,10 +64,10 @@ async function signedRequest(
     signedHeaders,
     payload,
   ].join('\n')
-  const scope = `${day}/${region}/s3/aws4_request`
+  const scope = `${day}/${REGION}/s3/aws4_request`
   const toSign = ['AWS4-HMAC-SHA256', amzDate, scope, sha256(canonical)].join('\n')
   const key = hmac(
-    hmac(hmac(hmac(`AWS4${credentials.secretAccessKey}`, day), region), 's3'),
+    hmac(hmac(hmac(`AWS4${credentials.secretAccessKey}`, day), REGION), 's3'),
     'aws4_request',
   )
   const signature = createHmac('sha256', key).update(toSign).digest('hex')
@@ -83,13 +82,7 @@ async function signedRequest(
   })
 }
 
-/**
- * `region`: a região que o contêiner confere na assinatura. O padrão é a do R2 (`auto`, a do
- * member-shell); a certificação de carga (MP-58) usa `us-east-1`, a que o cliente S3 do Bun assina
- * sem tradução (com `auto`, a assinatura do Bun e a conferida pelo contêiner não batiam).
- */
-export async function startS3Storage(options: { region?: string } = {}): Promise<S3Storage> {
-  const region = options.region ?? REGION
+export async function startS3Storage(): Promise<S3Storage> {
   await prepareQualificationImage(VERSITYGW_IMAGE)
   const accessKeyId = `ensaio${randomBytes(8).toString('hex')}`
   const secretAccessKey = randomBytes(24).toString('hex')
@@ -109,7 +102,7 @@ export async function startS3Storage(options: { region?: string } = {}): Promise
     '--secret',
     secretAccessKey,
     '--region',
-    region,
+    REGION,
     '--port',
     ':7070',
     'posix',
@@ -129,15 +122,11 @@ export async function startS3Storage(options: { region?: string } = {}): Promise
     for (let attempt = 0; attempt < 150 && !created; attempt++) {
       // A região do ensaio não é a padrão do S3: o bucket declara a dele (como no R2, `auto`).
       created = await signedRequest(
-        region,
         endpoint,
         'PUT',
         `/${bucket}`,
         credentials,
-        // No S3, a região padrão (`us-east-1`) não se declara: o corpo vai vazio.
-        region === 'us-east-1'
-          ? ''
-          : `<CreateBucketConfiguration xmlns="http://s3.amazonaws.com/doc/2006-03-01/"><LocationConstraint>${region}</LocationConstraint></CreateBucketConfiguration>`,
+        `<CreateBucketConfiguration xmlns="http://s3.amazonaws.com/doc/2006-03-01/"><LocationConstraint>${REGION}</LocationConstraint></CreateBucketConfiguration>`,
       ).catch(() => null)
       if (!created) await Bun.sleep(200)
     }

@@ -15,8 +15,6 @@ export interface R2CheckpointStoreConfig {
    * verdade). Sem isto, o endereço é sempre o da conta no R2.
    */
   endpoint?: string
-  /** Só com `endpoint`: a região que o servidor S3 local confere (o R2 usa `auto`). */
-  region?: string
 }
 
 /**
@@ -33,7 +31,7 @@ export class R2CheckpointStore implements CheckpointBlobStore, CheckpointBlobLis
       secretAccessKey: config.secretAccessKey,
       bucket: config.bucket,
       endpoint: config.endpoint ?? `https://${config.accountId}.r2.cloudflarestorage.com`,
-      region: config.endpoint ? (config.region ?? 'auto') : 'auto',
+      region: 'auto',
     })
   }
 
