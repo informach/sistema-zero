@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '46de196ec50e7aa6231bb63276ee55852bc4887e'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'c203ec9eb76003124424f7020379977726a572ac'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -204,7 +204,7 @@ jobs:
            return {...metrics,confirmed:true}
            }catch(e){return {error:stage,detail:/^[a-z]{3,26}$/.test(e.message)?e.message:e.message.match(/ (\d{3}) /)?.[1]??e.name}}
           }
-          const phase='ler'
+          const phase='publicar'
           {
           const original=readFileSync('docs/aulas-interativas-tecnico/matematica-olimpica/producao/staging-remoto.mjs','utf8')
           const source=original.replace('return perform(p, call)','return syncLibrary(p,call)')+'\n'+syncLibrary.toString()
@@ -241,7 +241,7 @@ jobs:
            }
            const updates=view.items.filter(x=>x.status==='update').length
            if(view.library.status!=='unchanged'||prior.some(b=>view.items.some(i=>i.activityId===b.aid)&&!b.same))throw Error('divergencia')
-           if('ler'!=='publicar'||!updates)return {slug,updates,checked:view.items.length}
+           if('publicar'!=='publicar'||!updates)return {slug,updates,checked:view.items.length}
            if('publicar'!=='publicar'||updates!==1||view.items.find(x=>x.status==='update').key!=='mo.faisca.jogo.basic.11')throw Error('quantidade')
            phase='importar'
            const result=await call('/activity-manifests/apply','POST',{manifest:m,targetLibraryId:null,operationId:crypto.randomUUID(),expectedFingerprint:view.fingerprint,resolutions:[]})
