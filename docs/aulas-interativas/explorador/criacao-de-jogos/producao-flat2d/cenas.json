@@ -59,7 +59,7 @@
         },
         {
           "ancora": "Siga o robô com o dedo e descubra por onde ele passa.",
-          "plano": "detalhe",
+          "plano": "proximo",
           "alvo": "robo"
         }
       ],
@@ -150,13 +150,13 @@
           "ancora": "Toque na bandeira verde.",
           "alvo": "botao-rodar",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A bandeira verde, em cima do palco, ganha um contorno. O jogo pronto não escreve o nome do botão."
+          "detalhe": "A bandeira verde, em cima do palco, ganha um contorno, e o dedo toca nela. O jogo pronto não escreve o nome do botão."
         },
         {
           "ancora": "Siga o robô com o dedo e descubra por onde ele passa.",
           "alvo": "robo",
-          "mecanismo": "contorno-progressivo",
-          "detalhe": "O contorno passa para o robô, que continua parado."
+          "mecanismo": "mover",
+          "detalhe": "O jogo pronto roda: o robô desce, passa por baixo do cachorro, sobe até o foguete e toca o sino. O dedo segue junto."
         }
       ],
       "terminaEm": "o jogo parado, com o contorno no robô e a bandeira verde à vista"

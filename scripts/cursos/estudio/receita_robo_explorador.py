@@ -321,21 +321,23 @@ def parte1():
 
     c = k.cena(28.56, None)
     c.lisa()
-    bandeira, centro = pronto(c, 700, 160, 1.85)
+    # O dedo toca na bandeira e segue o robô, casa por casa, até o sino da chegada.
+    casas = [(0, 2), (1, 2), (2, 2), (3, 2), (4, 2), (4, 1)]
+    anda = [(round(37.5 + .5 * i, 2), *casa) for i, casa in enumerate(casas)]
+    bandeira, centro = pronto(c, 700, 160, 1.85, robo=[(*passo, .42) for passo in anda])
     q = 1.4
-    c.peca('contorno-bandeira', 'contorno-redondo', bandeira[0] - 60 * q, bandeira[1] - 60 * q, q, 35.5, 37.12, seca=True)
-    rx, ry = centro(0, 1)
-    c.peca('contorno-robo', 'contorno-redondo', rx - 60 * 1.05, ry - 60 * 1.05, 1.05, 37.2, 38.62, seca=True)
-    # O dedo encosta no robô e espera ali. O caminho é descoberta da criança.
-    c.mao(37.2, (37.85, (rx, ry + 26), False), sai=38.7)
+    c.peca('contorno-bandeira', 'contorno-redondo', bandeira[0] - 60 * q, bandeira[1] - 60 * q, q, 35.5, 37.04, seca=True)
+    no_robo = lambda col, lin: (centro(col, lin)[0], centro(col, lin)[1] + 34)
+    c.mao(35.9, (36.9, bandeira, True), (37.47, no_robo(0, 1), False, .42),
+          *[(em + .47, no_robo(*casa), False, .42) for em, *casa in anda], sai=41.0)
+    for em, *_ in anda:
+        k.som(em + .1, 'passo', .3)
+    k.som(40.46, 'sino-do-jogo', .8)
     c.plano('conjunto', 'helena', ate=30.9)
     c.plano('proximo', 'ator-cachorro-pronto', *quadro(k, 1190, 560, 920), de=30.9, ate=33.2)
-    c.plano('proximo', 'palco-pronto', *quadro(k, 1241, 500, 1330), de=33.2, ate=35.44)
-    c.plano('proximo', 'contorno-bandeira', *quadro(k, 1010, 400, 940), de=35.5, ate=37.1)
-    c.plano('proximo', 'palco-pronto', *quadro(k, 1241, 500, 1330), de=37.1, ate=38.62)
-    c.plano('conjunto', 'helena', de=38.62)
-    k.gesto('helena', 38.75, 'apresentar', 1.5)
-    k.gesto('helena', 38.8, 'cara-curiosa', 1.5)
+    c.plano('proximo', 'palco-pronto', *quadro(k, 1241, 500, 1330), de=33.2, ate=35.5)
+    c.plano('proximo', 'contorno-bandeira', *quadro(k, 1010, 400, 940), de=35.5, ate=37.02)
+    c.plano('proximo', 'palco-pronto', *quadro(k, 1241, 500, 1330), de=37.02)
     k.gesto('helena', 28.75, 'apontar-d', 1.9, 'palco-pronto-6')
     k.som(35.55, 'sinal', .3)
     k.r['situacoes'] = [dict(acao='dar a volta na poça, um quadrado por vez', ilustracao='poca-5'),

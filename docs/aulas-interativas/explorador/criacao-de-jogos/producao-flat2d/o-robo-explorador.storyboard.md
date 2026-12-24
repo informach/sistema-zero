@@ -20,8 +20,8 @@ Duração estimada: 50 s (pela fala) · Elenco: Helena, Zappy, dede-inventor · 
 | 8 | “Boa: ele dá a volta!” | conjunto | O Dedé aponta para o lado da poça, perto da câmera. | dede-inventor `comemorar` | cenário | confirmar a ideia da criança |
 | 9 | “Um passo para o lado, três para a frente e um de volta.” | conjunto | O Dedé contorna a poça, um quadrado por vez. Uma seta fica no chão a cada passo. | dede-inventor `andar` | cenário | mostrar o desvio |
 | 10 | “No jogo, um cachorro está bem no caminho do robô.” | detalhe | O palco do jogo pronto em cheio. O robô parado, o cachorro no meio, o foguete no fim. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 11 | “Toque na bandeira verde.” | detalhe | A bandeira verde, em cima do palco, ganha um contorno. O jogo pronto não escreve o nome do botão. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 12 | “Siga o robô com o dedo e descubra por onde ele passa.” | detalhe | O contorno passa para o robô, que continua parado. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 11 | “Toque na bandeira verde.” | detalhe | A bandeira verde, em cima do palco, ganha um contorno, e o dedo toca nela. O jogo pronto não escreve o nome do botão. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 12 | “Siga o robô com o dedo e descubra por onde ele passa.” | próximo | O jogo pronto roda: o robô desce, passa por baixo do cachorro, sobe até o foguete e toca o sino. O dedo segue junto. | só a voz da Helena | Estúdio | mostrar o resultado no palco |
 
 **Voz do Zappy:** “Hoje eu quero ajudar um robô!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 

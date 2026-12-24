@@ -10,19 +10,9 @@
       "aula": 1,
       "titulo": "O caminho mais esperto",
       "duracaoEstimadaS": 50,
-      "elenco": [
-        "helena",
-        "zappy",
-        "dede-inventor"
-      ],
+      "elenco": ["helena", "zappy", "dede-inventor"],
       "cenario": "corredor-da-escola",
-      "objetos": [
-        "palco-floresta",
-        "porta",
-        "cachorro",
-        "botao-rodar",
-        "robo"
-      ],
+      "objetos": ["palco-floresta", "porta", "cachorro", "botao-rodar", "robo"],
       "planos": [
         {
           "ancora": "Oi! Eu sou a Helena.",
@@ -83,7 +73,7 @@
         },
         {
           "ancora": "Siga o robô com o dedo e descubra por onde ele passa.",
-          "plano": "detalhe",
+          "plano": "proximo",
           "alvo": "robo",
           "transicao": "continuidade"
         }
@@ -191,13 +181,14 @@
           "ancora": "Toque na bandeira verde.",
           "alvo": "botao-rodar",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A bandeira verde, em cima do palco, ganha um contorno. O jogo pronto não escreve o nome do botão."
+          "detalhe": "A bandeira verde, em cima do palco, ganha um contorno, e o dedo toca nela. O jogo pronto não escreve o nome do botão."
         },
         {
           "ancora": "Siga o robô com o dedo e descubra por onde ele passa.",
           "alvo": "robo",
-          "mecanismo": "contorno-progressivo",
-          "detalhe": "O contorno passa para o robô, que continua parado."
+          "mecanismo": "mover",
+          "detalhe": "O jogo pronto roda: o robô desce, passa por baixo do cachorro, sobe até o foguete e toca o sino. O dedo segue junto.",
+          "manterOrigemVisivel": true
         }
       ],
       "terminaEm": "o jogo parado, com o contorno no robô e a bandeira verde à vista",
@@ -210,9 +201,7 @@
       "aula": 1,
       "titulo": "A primeira ordem",
       "duracaoEstimadaS": 64,
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "robo",
@@ -503,9 +492,7 @@
       "aula": 1,
       "titulo": "Por cima do cachorro",
       "duracaoEstimadaS": 55,
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-floresta",
@@ -744,9 +731,7 @@
       "aula": 1,
       "titulo": "A chegada",
       "duracaoEstimadaS": 38,
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-floresta",
@@ -959,11 +944,7 @@
       "aula": 1,
       "titulo": "O caminho do seu jeito",
       "duracaoEstimadaS": 54,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-crianca"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-floresta",
@@ -1225,12 +1206,7 @@
       "aula": 2,
       "titulo": "Cada um do seu jeito",
       "duracaoEstimadaS": 46,
-      "elenco": [
-        "helena",
-        "zappy",
-        "dede-crianca",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "zappy", "dede-crianca", "debinha-crianca"],
       "cenario": "sala-do-clube",
       "objetos": [
         "palco-floresta",
@@ -1428,9 +1404,7 @@
       "aula": 2,
       "titulo": "O cachorro responde",
       "duracaoEstimadaS": 40,
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-floresta",
@@ -1633,9 +1607,7 @@
       "aula": 2,
       "titulo": "O pássaro também responde",
       "duracaoEstimadaS": 41,
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "grupo-ao-tocar",
@@ -1839,11 +1811,7 @@
       "aula": 2,
       "titulo": "O pássaro some",
       "duracaoEstimadaS": 44,
-      "elenco": [
-        "helena",
-        "dede-crianca",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-floresta",
@@ -2085,9 +2053,7 @@
       "aula": 2,
       "titulo": "E aparece de novo",
       "duracaoEstimadaS": 33,
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-floresta",
@@ -2279,11 +2245,7 @@
       "aula": 2,
       "titulo": "O susto do seu jeito",
       "duracaoEstimadaS": 48,
-      "elenco": [
-        "helena",
-        "dede-crianca",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-floresta",
@@ -2499,19 +2461,9 @@
       "aula": 3,
       "titulo": "De novo e uma vez só",
       "duracaoEstimadaS": 46,
-      "elenco": [
-        "helena",
-        "zappy",
-        "dede-crianca",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "zappy", "dede-crianca", "debinha-crianca"],
       "cenario": "sala-de-dancar",
-      "objetos": [
-        "palco-lagoa",
-        "passos-da-danca",
-        "botao-rodar",
-        "peixe"
-      ],
+      "objetos": ["palco-lagoa", "passos-da-danca", "botao-rodar", "peixe"],
       "planos": [
         {
           "ancora": "Oi! Eu sou a Helena.",
@@ -2717,9 +2669,7 @@
       "aula": 3,
       "titulo": "O bloco que repete",
       "duracaoEstimadaS": 42,
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-lagoa",
@@ -2910,9 +2860,7 @@
       "aula": 3,
       "titulo": "Vai e volta",
       "duracaoEstimadaS": 48,
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-lagoa",
@@ -3116,10 +3064,7 @@
       "aula": 3,
       "titulo": "A virada",
       "duracaoEstimadaS": 43,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-lagoa",
@@ -3317,9 +3262,7 @@
       "aula": 3,
       "titulo": "A música do final",
       "duracaoEstimadaS": 37,
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-lagoa",
@@ -3484,11 +3427,7 @@
       "aula": 3,
       "titulo": "O nado do seu jeito",
       "duracaoEstimadaS": 41,
-      "elenco": [
-        "helena",
-        "dede-crianca",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-lagoa",
@@ -3651,11 +3590,7 @@
       "aula": 4,
       "titulo": "O número que sobe e desce",
       "duracaoEstimadaS": 40,
-      "elenco": [
-        "helena",
-        "zappy",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "zappy", "dede-crianca"],
       "cenario": "patio-do-clube",
       "objetos": [
         "palco-praia",
@@ -3861,9 +3796,7 @@
       "aula": 4,
       "titulo": "Mais uma estrela",
       "duracaoEstimadaS": 40,
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-praia",
@@ -4067,10 +4000,7 @@
       "aula": 4,
       "titulo": "O pássaro pega uma",
       "duracaoEstimadaS": 39,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "placar-de-estrelas",
@@ -4270,9 +4200,7 @@
       "aula": 4,
       "titulo": "O placar do começo",
       "duracaoEstimadaS": 51,
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "placar-de-estrelas",
@@ -4486,9 +4414,7 @@
       "aula": 4,
       "titulo": "Três e acabou",
       "duracaoEstimadaS": 46,
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "placar-de-estrelas",
@@ -4703,11 +4629,7 @@
       "aula": 4,
       "titulo": "As suas regras",
       "duracaoEstimadaS": 39,
-      "elenco": [
-        "helena",
-        "dede-crianca",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-praia",
@@ -4870,20 +4792,9 @@
       "aula": 5,
       "titulo": "Só se for sim",
       "duracaoEstimadaS": 43,
-      "elenco": [
-        "helena",
-        "zappy",
-        "dede-crianca",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "zappy", "dede-crianca", "debinha-crianca"],
       "cenario": "entrada-do-clube",
-      "objetos": [
-        "palco-noite",
-        "porta-do-clube",
-        "ursinho",
-        "botao-rodar",
-        "foguete"
-      ],
+      "objetos": ["palco-noite", "porta-do-clube", "ursinho", "botao-rodar", "foguete"],
       "planos": [
         {
           "ancora": "Oi! Eu sou a Helena.",
@@ -5077,9 +4988,7 @@
       "aula": 5,
       "titulo": "Começa no escuro",
       "duracaoEstimadaS": 36,
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-noite",
@@ -5282,9 +5191,7 @@
       "aula": 5,
       "titulo": "O toque que acende",
       "duracaoEstimadaS": 35,
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-noite",
@@ -5462,9 +5369,7 @@
       "aula": 5,
       "titulo": "O pássaro percebe",
       "duracaoEstimadaS": 42,
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-noite",
@@ -5655,9 +5560,7 @@
       "aula": 5,
       "titulo": "A pergunta do foguete",
       "duracaoEstimadaS": 59,
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-noite",
@@ -5920,10 +5823,7 @@
       "aula": 5,
       "titulo": "Pula até a luz acender",
       "duracaoEstimadaS": 40,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "foguete",
@@ -6162,11 +6062,7 @@
       "aula": 5,
       "titulo": "A decolagem do seu jeito",
       "duracaoEstimadaS": 36,
-      "elenco": [
-        "helena",
-        "dede-crianca",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-noite",
@@ -6341,19 +6237,9 @@
       "aula": 6,
       "titulo": "O recado que chama",
       "duracaoEstimadaS": 45,
-      "elenco": [
-        "helena",
-        "zappy",
-        "dede-crianca",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "zappy", "dede-crianca", "debinha-crianca"],
       "cenario": "patio-do-clube",
-      "objetos": [
-        "palco-lagoa",
-        "coracao-de-papel",
-        "botao-rodar",
-        "sapo"
-      ],
+      "objetos": ["palco-lagoa", "coracao-de-papel", "botao-rodar", "sapo"],
       "planos": [
         {
           "ancora": "Oi! Eu sou a Helena.",
@@ -6540,9 +6426,7 @@
       "aula": 6,
       "titulo": "O sapo pede ajuda",
       "duracaoEstimadaS": 50,
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-lagoa",
@@ -6782,9 +6666,7 @@
       "aula": 6,
       "titulo": "O robô recebe o coração",
       "duracaoEstimadaS": 52,
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "grupo-ao-tocar",
@@ -7025,10 +6907,7 @@
       "aula": 6,
       "titulo": "Outro lugar",
       "duracaoEstimadaS": 45,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-lagoa",
@@ -7288,9 +7167,7 @@
       "aula": 6,
       "titulo": "A festa na floresta",
       "duracaoEstimadaS": 44,
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-floresta",
@@ -7505,11 +7382,7 @@
       "aula": 6,
       "titulo": "O final do seu jeito",
       "duracaoEstimadaS": 38,
-      "elenco": [
-        "helena",
-        "dede-crianca",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-floresta",
@@ -7670,19 +7543,9 @@
       "aula": 7,
       "titulo": "Para cima também é caminho",
       "duracaoEstimadaS": 39,
-      "elenco": [
-        "helena",
-        "zappy",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "zappy", "debinha-crianca"],
       "cenario": "mesa-de-brinquedos",
-      "objetos": [
-        "palco-mesa-3d",
-        "bandeirinha",
-        "aviao",
-        "botao-rodar",
-        "foguete"
-      ],
+      "objetos": ["palco-mesa-3d", "bandeirinha", "aviao", "botao-rodar", "foguete"],
       "planos": [
         {
           "ancora": "Oi! Eu sou a Helena.",
@@ -7848,9 +7711,7 @@
       "aula": 7,
       "titulo": "Sobe!",
       "duracaoEstimadaS": 43,
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-mesa-3d",
@@ -8079,9 +7940,7 @@
       "aula": 7,
       "titulo": "Por cima do cachorro",
       "duracaoEstimadaS": 38,
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-mesa-3d",
@@ -8247,9 +8106,7 @@
       "aula": 7,
       "titulo": "O pouso",
       "duracaoEstimadaS": 32,
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-mesa-3d",
@@ -8416,10 +8273,7 @@
       "aula": 7,
       "titulo": "Encostou, ganhou",
       "duracaoEstimadaS": 46,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-mesa-3d",
@@ -8666,11 +8520,7 @@
       "aula": 7,
       "titulo": "A missão do seu jeito",
       "duracaoEstimadaS": 48,
-      "elenco": [
-        "helena",
-        "dede-crianca",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-mesa-3d",
@@ -8896,20 +8746,9 @@
       "aula": 8,
       "titulo": "O jogo que falta",
       "duracaoEstimadaS": 41,
-      "elenco": [
-        "helena",
-        "zappy",
-        "dede-crianca",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "zappy", "dede-crianca", "debinha-crianca"],
       "cenario": "sala-do-clube",
-      "objetos": [
-        "folha-em-branco",
-        "estrela-de-papel",
-        "cartaz-do-final",
-        "botao-rodar",
-        "robo"
-      ],
+      "objetos": ["folha-em-branco", "estrela-de-papel", "cartaz-do-final", "botao-rodar", "robo"],
       "planos": [
         {
           "ancora": "Oi! Eu sou a Helena.",
@@ -9101,9 +8940,7 @@
       "aula": 8,
       "titulo": "O seu personagem",
       "duracaoEstimadaS": 39,
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "pinta-do-explorador",
       "objetos": [
         "folha-do-pinta",
@@ -9255,9 +9092,7 @@
       "aula": 8,
       "titulo": "O desenho entra no jogo",
       "duracaoEstimadaS": 37,
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "heroi-da-crianca",
@@ -9446,9 +9281,7 @@
       "aula": 8,
       "titulo": "A estrela foge",
       "duracaoEstimadaS": 49,
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "heroi-da-crianca",
@@ -9699,10 +9532,7 @@
       "aula": 8,
       "titulo": "O final do jogo",
       "duracaoEstimadaS": 51,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-floresta",
@@ -9965,11 +9795,7 @@
       "aula": 8,
       "titulo": "Uma mudança, um teste",
       "duracaoEstimadaS": 41,
-      "elenco": [
-        "helena",
-        "dede-crianca",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-floresta",

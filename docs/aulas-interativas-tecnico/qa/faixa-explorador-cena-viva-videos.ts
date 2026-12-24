@@ -298,12 +298,12 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           ve(
             'Toque na bandeira verde.',
             'botao-rodar',
-            'A bandeira verde, em cima do palco, ganha um contorno. O jogo pronto não escreve o nome do botão.',
+            'A bandeira verde, em cima do palco, ganha um contorno, e o dedo toca nela. O jogo pronto não escreve o nome do botão.',
           ),
-          ve(
+          roda(
             'Siga o robô com o dedo e descubra por onde ele passa.',
             'robo',
-            'O contorno passa para o robô, que continua parado.',
+            'O jogo pronto roda: o robô desce, passa por baixo do cachorro, sobe até o foguete e toca o sino. O dedo segue junto.',
           ),
         ],
       },

@@ -9,7 +9,16 @@ const clipes = clipesDoCurso('o-robo-explorador')
 const medidas: Record<string, number[]> = JSON.parse(
   readFileSync(resolve(raiz, 'scripts/cursos/estudio/explorador-medidas.json'), 'utf8'),
 )['o-robo-explorador']
-type Peca = { id: string; arte: string; x: number; y: number; escala: number; mover?: unknown[] }
+type Peca = {
+  id: string
+  arte: string
+  x: number
+  y: number
+  escala: number
+  de?: unknown
+  mover?: unknown[]
+}
+type Passo = { em: number; x: number; y: number }
 function pecas(parte: number): Peca[] {
   const arquivo = `${CURSO_DOS_VIDEOS}-a01-p0${parte}.json`
   return JSON.parse(
@@ -93,11 +102,19 @@ describe('O robô explorador · da narração até o toque no player', () => {
     expect(perguntas.length).toBe(5)
     for (const l of perguntas) expect(falaLimpa(l.ancora).trim()).toMatch(/\?$/)
   })
-  test('a abertura não mostra o caminho: o robô do jogo fica na casa dele', () => {
-    const palco = pecas(1).filter((p) => /ator-robo/.test(p.arte))
-    expect(palco.length).toBeGreaterThan(0)
-    for (const { mover = [], x } of palco)
-      for (const m of mover as { x?: number }[]) expect(m.x ?? x).toBe(x)
+  test('o jogo pronto roda depois do toque na bandeira, e o dedo segue o robô', () => {
+    const lista = pecas(1)
+    const passos = (arte: RegExp) => lista.find((p) => arte.test(p.id))!.mover as Passo[]
+    const robo = passos(/^ator-robo-pronto/)
+    const toque = lista.find((p) => p.id.startsWith('toque'))!.de as number
+    expect(robo[0]!.em).toBeGreaterThan(toque)
+    // Uma casa para baixo, quatro para a direita e uma para cima.
+    expect(robo.length).toBe(6)
+    expect(robo[0]!.y).toBeGreaterThan(robo[5]!.y)
+    expect(robo[4]!.x).toBeGreaterThan(robo[0]!.x)
+    expect(robo[5]!.x).toBe(robo[4]!.x)
+    const dedo = passos(/^mao/)
+    for (const passo of robo) expect(dedo.some((d) => Math.abs(d.em - passo.em) < 0.02)).toBe(true)
   })
   for (const [n, alvos] of Object.entries(TOQUES))
     test(`parte ${n} · toques na ordem e dentro dos controles`, () => {
