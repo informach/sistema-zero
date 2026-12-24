@@ -1,0 +1,109 @@
+{
+  "environment": "staging",
+  "checkedAt": "2026-12-24T12:24:21.092Z",
+  "state": "published-for-staging-homologation",
+  "courseStatus": "published",
+  "courseId": "193809eb-85de-4061-9ace-90a9359e7aab",
+  "courseSlug": "oi-gato",
+  "courseUrl": "https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/193809eb-85de-4061-9ace-90a9359e7aab",
+  "studentUrl": "https://community-kids-staging.up.railway.app/cursos/oi-gato",
+  "audience": "kids",
+  "learner": "child",
+  "profile": "faisca",
+  "trackId": "5c7f21c2-63d0-46a1-a845-dd48f651db5a",
+  "trackStatus": "published",
+  "trackUrl": "https://admin-staging-f8fe.up.railway.app/admin/faixas/trilhas/5c7f21c2-63d0-46a1-a845-dd48f651db5a",
+  "modules": [
+    {
+      "id": "7a1abde9-a582-47b5-b591-e7d9a19bb281",
+      "title": "Oi, Gato!",
+      "lessons": 1
+    }
+  ],
+  "sequentialLock": true,
+  "studioUnlockBlocks": [
+    "sz_cv_andar",
+    "sz_cv_pular",
+    "sz_frame_cv_comecar"
+  ],
+  "cover": "../capas/oi-gato/capa-do-curso.jpg",
+  "coverSha256": "6665f79d8cc2041ff9bab14bfab5ed22ae17b432f22afc72ab257da9a7680076",
+  "materials": {
+    "attachments": []
+  },
+  "lessons": [
+    {
+      "id": "079f67b3-cb35-4247-b591-010ed536830a",
+      "slug": "aula-1",
+      "title": "Oi, Gato!",
+      "manifest": "aula-1.manifesto.json",
+      "manifestSha256": "6dd200782aa4169a9b521a575c6588089e58ff06768ed23c077fc25885afa6a7",
+      "published": true,
+      "publishedRevision": "c9873307a09d06d936a3a00b4c17c57e289c8519ca8be9402a99e96f29b894b0",
+      "sections": 4,
+      "plannedVideos": 4,
+      "readyVideos": 4,
+      "attachments": [],
+      "videos": [
+        {
+          "part": 1,
+          "title": "Primeiro e depois",
+          "file": "A1-P1.mp4",
+          "sha256": "5c695f8c2912f7ee95a4e0fe9bece52ccb3f42d4266b7453b20f5f910a99c46a",
+          "vimeoId": "1257802635",
+          "durationSeconds": 59,
+          "cover": "../capas/oi-gato/aula-01-parte-01.png",
+          "coverSha256": "a29fff692aae91481d14255e3394d3f88f8ec2d54f76883c18ec2ae1e29dc95f"
+        },
+        {
+          "part": 2,
+          "title": "O gato anda",
+          "file": "A1-P2.mp4",
+          "sha256": "1dbf456b953575154e9757ac2596652ccdc8741321f3b1dcee8a31a1c11e8bb0",
+          "vimeoId": "1257802637",
+          "durationSeconds": 62,
+          "cover": "../capas/oi-gato/aula-01-parte-02.png",
+          "coverSha256": "2888bb00081ba596aff7d74e4734b58db5a18a190c59292cb9855aac20e65304"
+        },
+        {
+          "part": 3,
+          "title": "E depois, pula",
+          "file": "Oi Gato - Parte 3 - com brincadeira.mp4",
+          "sha256": "ae08530e577ddba9ea28fa0bebd08450557ab12b272c986d2394f766e00bf484",
+          "vimeoId": "1257802679",
+          "durationSeconds": 55,
+          "cover": "../capas/oi-gato/aula-01-parte-03.png",
+          "coverSha256": "ed334e0928155f083141f2a88f77ac8c1b946cc21b48a3c7d5ec2b2664782c3e"
+        },
+        {
+          "part": 4,
+          "title": "O gato do seu jeito",
+          "file": "A1-P4.mp4",
+          "sha256": "bdefe04a740006f152885bb902b7c8d47b5a37c4b8af1b34012cd93e1328a740",
+          "vimeoId": "1257802680",
+          "durationSeconds": 62,
+          "cover": "../capas/oi-gato/aula-01-parte-04.png",
+          "coverSha256": "a9f69c031a0c65a3c51170d7a3f7976f5a3aa34ba388d6d9c1bf0ccee8441313"
+        }
+      ]
+    }
+  ],
+  "validation": {
+    "publishedManifests": 1,
+    "provisionalVideos": 0,
+    "customVimeoThumbnails": 4,
+    "publicImagesVerified": 5,
+    "playback": "Início de cada vídeo testado no Chrome em um player temporário incorporado no domínio de staging do Faísca.",
+    "progression": {
+      "simulatedStates": 2,
+      "checkedAccesses": 2,
+      "source": "Grade publicada em staging e regras de acesso do Members."
+    },
+    "zappy": {
+      "transcripts": 4,
+      "sourceErrors": 0,
+      "studentNotebook": false
+    },
+    "scriptMatching": "Para cada vídeo, a transcrição em português correspondeu melhor ao roteiro previsto do que a qualquer outro dos 36 roteiros da trilha."
+  }
+}
