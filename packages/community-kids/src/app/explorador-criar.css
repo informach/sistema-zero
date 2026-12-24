@@ -1494,6 +1494,7 @@
     overflow-wrap: anywhere;
   }
   .xg-planejar {
+    min-width: 0;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
