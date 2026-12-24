@@ -1,0 +1,105 @@
+name: Conferência editorial exclusiva de staging
+on:
+  push:
+    branches: ['ops/catalogo-staging-20dez']
+    paths: ['.github/workflows/catalogo-staging-20dez.yml']
+permissions:
+  contents: read
+concurrency:
+  group: operacao-catalogo-staging-20dez
+  cancel-in-progress: false
+jobs:
+  catalogo:
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'b3d35c9edb0cd5c66a97faec876d34772142af46'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: d83da87786dea6643616719cec4810b9ce532fff
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-railway
+            .railway
+            scripts/ci
+            scripts/release
+            docs/aulas-interativas/faisca/selos
+      - uses: ./.github/actions/setup-railway
+      - name: Publicar apenas o termo aprovado do Mural dos Criadores em staging
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+          RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
+          RAILWAY_SSH_KNOWN_HOSTS: ${{ secrets.RAILWAY_SSH_KNOWN_HOSTS }}
+        run: |
+          node --input-type=module <<'NODE'
+          import {execFileSync} from 'node:child_process'
+          import {prepareSsh} from './scripts/ci/kids-journey-rollout.mjs'
+          import {stagingJourney as target} from './scripts/release/kids-journey-targets.mjs'
+          function authRead(cmd,input,retry=0){
+           const ssh=prepareSsh(process.env)
+           const env={HOME:process.env.HOME,PATH:process.env.PATH,RAILWAY_API_TOKEN:process.env.RAILWAY_TOKEN}
+           try{
+            let output=''
+            try{
+             output=execFileSync('railway',['ssh','-p',target.project,'-e',target.environment,'-s',target.auth,'-i',ssh.identity,'--','bun','-e',cmd],{env,input,encoding:'utf8',stdio:["pipe","pipe","pipe"],timeout:170000,maxBuffer:10485760})
+            }catch(e){
+             output=String(e.stdout??'')
+             const seconds=Number(String(e.stderr??'').match(/You are being ratelimited. Try again in (\d+) seconds/)?.[1])
+             if(!output&&seconds>0&&seconds<2700&&retry<3){
+               console.log('CATALOGO espera',seconds)
+               execFileSync('sleep',[String(seconds+8)])
+               return authRead(cmd,input,retry+1)
+             }
+             const codes=(String(e.stderr??'')+' '+output).match(/rate limit|ECONNRESET|handshake|WebSocket|not found|timed out|closed|ssh connection|unavailable|too many|forbidden|cannot connect|unauthorized|permission denied|refused|no active|no running|service not|failed to|invalid|token expired|limit exceeded|broken pipe|connection reset|\b[45]\d\d\b/ig)||[]
+             if(!output.includes("SZ_CATALOGO=")) console.log('CATALOGO canal',JSON.stringify({status:e.status,signal:e.signal,codes:codes.slice(0,6),bytes:output.length,diagnostico:String(e.stderr??'').slice(0,310).split(/\s+/).map(x=>/^[a-zA-Z.:_-]{1,17}$/.test(x)?x:'*').join(' ')}))
+            }
+            const result=output.split(/\r?\n/).find(l=>l.startsWith('SZ_CATALOGO='))
+            if(!result)throw Error(output.match(/SZ_FALHA=[A-Za-z0-9_ ]{1,55}/)?.[0]??'Sem recibo de staging')
+            return JSON.parse(result.slice(12))
+           }finally{ssh.dispose()}
+          }
+          async function policy(){
+           const e=process.env
+           if(e.RAILWAY_ENVIRONMENT_ID!=='f634cff6-aafb-4804-8b69-172fad4e946e'||e.RAILWAY_PROJECT_ID!=='415d5a1c-5f75-432c-8445-b395d0977ce3'||e.RAILWAY_SERVICE_ID!=='8c57d71d-3a8e-48f1-9627-63f1528b9a48'||e.RAILWAY_SERVICE_NAME!=='auth') throw Error('scope')
+           const root='/app/packages/auth/src/'
+           const {createDbConnection}=await import(root+'infrastructure/persistence/drizzle/db.ts')
+           const {ConsentPolicyService}=await import(root+'application/consents/consent-policy.service.ts')
+           const {DrizzleConsentPolicyRepository}=await import(root+'infrastructure/persistence/drizzle/consent-policy.repository.ts')
+           const actorMail=(await Bun.stdin.text()).trim()
+           const hash=s=>new Bun.CryptoHasher('sha256').update(s).digest('hex')
+           if(hash(actorMail+'\n')!=='30409955483b68d55482fadcf8eb6f487320588610604d1d1e07e6e0675bf121')throw Error('operator')
+           const c=createDbConnection(e.DATABASE_URL,{max:1})
+           try {
+            const users=await c.sql`select id from auth.users where email=${actorMail} and role in ('admin','superadmin') and status='active'`
+            if(users.length!==1)throw Error('authority')
+            const actor=users[0].id, api=new ConsentPolicyService(new DrizzleConsentPolicyRepository(c.db,()=>new Date(),()=>crypto.randomUUID()))
+            const requestId='306b74e0-2adb-4f01-afd5-33006e17f421', publication='9a2bc523-5f2d-423e-a432-4c37fb8cae26'
+            const textBody='Autorizo o envio de projetos ao Mural dos Criadores para moderação. Antes dos 13 anos, aprovo também cada projeto. Dos 13 aos 17, a criança pode enviar novos projetos sem outra aprovação minha. Posso retirar a autorização a qualquer momento.'
+            const selection={purpose:'social_publication',contextKind:'platform'}
+            const page=await api.list(actor,{...selection,limit:5,after:null})
+            if(page.nextCursor)throw Error('changed')
+            let current=null
+            if(page.policies.length){
+              const first=await api.inspect(actor,page.policies[0].policy.id)
+              current=first.currentPolicyId
+              if(current){
+                const active=await api.inspect(actor,current)
+                if(active.document.policy.purpose!==selection.purpose||active.document.policy.contextKind!==selection.contextKind||active.currentPolicyId!==current)throw Error('changed')
+                if(active.document.textBody===textBody)return {published:true,unchanged:true,verified:true,scope:selection}
+              }
+            }
+            const draft=await api.createDraft(actor,{...selection,requestId,policyVersion:'staging-mural-13-v1',textVersion:'staging-mural-13-v1',textBody,changeSummary:current?'Antes dos 13 anos, cada projeto precisa da sua aprovação. Dos 13 aos 17, basta autorizar uma vez. Todos os projetos passam por moderação.':null})
+            const check=d=>d?.policy.id===requestId&&d.policy.purpose===selection.purpose&&d.policy.contextKind==='platform'&&d.createdBy===actor&&d.textBody===textBody&&d.policy.textSha256===hash(textBody)
+            const view=await api.inspect(actor,requestId)
+            if(!check(draft)||!check(view.document)||view.withdrawal||view.currentPolicyId!==current)throw Error('review')
+            const receipt=await api.publish(actor,{requestId:publication,policyId:requestId,expectedCurrentPolicyId:current,textSha256:hash(textBody),reviewed:true})
+            const after=await api.inspect(actor,requestId)
+            if(!check(after.document)||after.document.policy.state!=='published'||after.currentPolicyId!==requestId||receipt.previousPolicyId!==current||receipt.reviewedBy!==actor||receipt.textSha256!==hash(textBody))throw Error('receipt')
+            return {published:true,scope:selection,verified:true,version:after.document.policy.policyVersion}
+           }finally{await c.close()}
+          }
+          const email=execFileSync('git',['show','-s','--format=%ae','d83da87786dea6643616719cec4810b9ce532fff'],{encoding:'utf8'})
+          const r=authRead('('+policy.toString()+')().then(x=>console.log("SZ_CATALOGO="+JSON.stringify(x))).catch(x=>console.log("SZ_FALHA="+(/^(scope|authority|operator|changed|review|receipt)$/.test(x.message)?x.message:x.name)))',email)
+          console.log('CATALOGO termo',JSON.stringify(r))
+
+          NODE
