@@ -11,6 +11,7 @@
     "Verificar tipos do promotor operacional Python",
     "Verificar tipos da publicação e qualificação do runtime",
     "Conferir declarações portáteis da conversão Pro",
+    "Conferir cópias dos motores que abrem a partida no Pro",
     "Conferir bootstrap portátil do Multiplayer",
     "Verificar barreira de manutenção",
     "Conferir SIGTERM dos serviços nos runtimes implantados",

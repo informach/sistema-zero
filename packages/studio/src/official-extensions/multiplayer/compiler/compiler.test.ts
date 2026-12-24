@@ -15,6 +15,11 @@ import { load2dFixture } from '../../../../../multiplayer-sim/tests/fixtures/rep
 import cards from '../../../../../multiplayer-sim/tests/fixtures/rules/cards.json'
 import voxel from '../../../../../multiplayer-sim/tests/fixtures/voxel-coop.json'
 import { multiplayerPythonExecutable } from '../../../../tests/pythonToolchain'
+import {
+  PRO_MULTIPLAYER_ENGINE_IDS,
+  resolveProMultiplayerDescriptor,
+} from '../../../modes/pro/multiplayerDescriptor'
+import { currentProMultiplayerCopies } from '../../../modes/pro/proEngineCopies'
 import { createServerPythonParser } from '../../../python/language/server'
 import { isWorld3dMapDefinition } from '../../world-3d/multiplayerMap'
 import { flatWorld3dMap } from '../__tests__/world3dMap'
@@ -404,6 +409,7 @@ test('a entrada Pro e os dez descritores usam o compilador comum sem confiar no 
     const text = source(language, is3d ? hybrid : fixture)
     const base = project(language, text)
     base.installedExtensions[0]!.id = id
+    const proEngine = PRO_MULTIPLAYER_ENGINE_IDS.find((engineId) => engineId === id)
     const raw =
       language === 'python' && 'python' in base
         ? (() => {
@@ -420,11 +426,25 @@ test('a entrada Pro e os dez descritores usam o compilador comum sem confiar no 
             ...base,
             kind: 'pro',
             mode: 'code',
-            tree: { 'src/main.ts': { kind: 'file', content: text } },
+            // MP-44: o motor do Pro JavaScript são as cópias conferidas na árvore.
+            tree: {
+              'src/main.ts': { kind: 'file', content: text },
+              ...(proEngine ? await currentProMultiplayerCopies(proEngine) : {}),
+            },
             proMeta: { templateId: 'vite', devScript: 'dev' },
           }
+    const pro =
+      language === 'javascript' && 'tree' in raw
+        ? resolveProMultiplayerDescriptor(raw.tree, raw)
+        : null
+    if (pro && !pro.ok) throw new Error(`${id}: ${JSON.stringify(pro.diagnostics)}`)
     const result = await compileMultiplayerProject(
-      { project: raw, descriptor: engine, kernelHash: 'c'.repeat(64), minimumPlayers: 2 },
+      {
+        project: raw,
+        descriptor: pro?.ok ? pro.value : engine,
+        kernelHash: 'c'.repeat(64),
+        minimumPlayers: 2,
+      },
       {
         pythonParser,
         ...(id === 'world-3d' ? { captureWorld3dCollisionMap: async () => flatWorld3dMap() } : {}),

@@ -47,8 +47,21 @@ export const CHECK_NAMES = [
   'solo-intact',
   'deterministic-replay',
   'immutable-world-reset',
+  // Alvo `pro` (MP-44): o projeto Pro convertido de verdade, antes dos cenários.
+  'pro-descriptor',
+  'pro-altered-copy',
+  'pro-native-port',
+  'pro-rules',
   'checks-complete',
 ] as const
+
+/** As checagens que só o alvo `pro` exerce. */
+export const PRO_TARGET_CHECKS = [
+  'pro-descriptor',
+  'pro-altered-copy',
+  'pro-native-port',
+  'pro-rules',
+] as const satisfies readonly (typeof CHECK_NAMES)[number][]
 export type CheckName = (typeof CHECK_NAMES)[number]
 
 export interface AdapterCheck {

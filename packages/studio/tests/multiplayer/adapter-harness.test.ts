@@ -111,9 +111,11 @@ describe('harness de adaptadores: fronteiras', () => {
     expect(failedNames(missing.checks)).toEqual(['adapter-registered'])
     expect(missing.stateHashes).toEqual({})
 
-    const pro = await verifyAdapter('game-2d', 'cooperative', 'pro')
-    expect(pro.passed).toBe(false)
-    expect(failedNames(pro.checks)).toEqual(['target-supported'])
+    // MP-44: o alvo `pro` tem harness próprio (`adapter-harness-pro.test.ts`); o export web e o
+    // Python nativo continuam sem harness (MP-49/50).
+    const web = await verifyAdapter('game-2d', 'cooperative', 'web-export')
+    expect(web.passed).toBe(false)
+    expect(failedNames(web.checks)).toEqual(['target-supported'])
   }, 60_000)
 
   test('o runner recusa fixtures e não alcança os adaptadores defeituosos', () => {

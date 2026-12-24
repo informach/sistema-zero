@@ -8,8 +8,9 @@ import { createThreeObserver } from './threeObservation'
 
 export async function createThreeAdvancedPresentation(
   rules: unknown,
+  runtime?: string,
 ): Promise<HarnessPresentation> {
-  const window = createKitWindow()
+  const window = createKitWindow({ runtime })
   window.run()
   await window.loaded()
   window.api.setState('jogando')

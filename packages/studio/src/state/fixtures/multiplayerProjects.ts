@@ -10,6 +10,8 @@ import type {
 import type { StudioProjectMultiplayer } from '@sistemazero/core/studio/project-multiplayer'
 import cooperative from '../../../../multiplayer-sim/tests/fixtures/rules/cooperative.json'
 import { compiledMultiplayerRecord } from '../../core/multiplayerProject'
+import { resolveProMultiplayerDescriptor } from '../../modes/pro/multiplayerDescriptor'
+import { currentProMultiplayerCopies } from '../../modes/pro/proEngineCopies'
 import { findExtension } from '../../official-extensions'
 import {
   descriptor as javascriptDescriptor,
@@ -67,12 +69,22 @@ export async function multiplayerProjectFixture(
           tree: {
             ...base.tree,
             [python ? 'src/main.py' : 'src/main.ts']: { kind: 'file', content: source },
+            // MP-44: o Pro JavaScript leva as cópias do motor e do Multiplayer da conversão.
+            ...(python ? {} : await currentProMultiplayerCopies('game-2d')),
           },
         }
       : { files: { ...base.files, [python ? 'main.py' : 'script.js']: source } }),
   })
+  const pro =
+    !python && plain.kind === 'pro' ? resolveProMultiplayerDescriptor(plain.tree, plain) : null
+  if (pro && !pro.ok) throw new Error(JSON.stringify(pro.diagnostics))
   const result = await compileMultiplayerProject(
-    { project: plain, descriptor, kernelHash: 'c'.repeat(64), minimumPlayers: 3 },
+    {
+      project: plain,
+      descriptor: pro?.ok ? pro.value : descriptor,
+      kernelHash: 'c'.repeat(64),
+      minimumPlayers: 3,
+    },
     { pythonParser },
   )
   if (!result.ok) throw new Error(JSON.stringify(result.diagnostics))

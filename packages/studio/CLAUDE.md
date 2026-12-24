@@ -1,5 +1,43 @@
 # @sistemazero/studio
 
+## MP-44: o Multiplayer no Pro JavaScript, provado pelos bytes das cópias (24/12/2026)
+
+Recibo: `docs/qa/multiplayer/MP-44-PRO-20261224.md`. O que não pode regredir:
+
+- **O descritor sai das cópias, nunca de nome, texto ou npm.** `resolveProMultiplayerDescriptor(tree,
+  metadata)` (`modes/pro/multiplayerDescriptor.ts`) lê a declaração preservada pela conversão
+  (`installedExtensions`: um dos cinco motores JavaScript + o Multiplayer na versão de autoria) e
+  confere o sha256 da cópia do motor e da cópia do Multiplayer nos caminhos que a conversão escreve:
+  `public/sz-ext/<id>.js` nos 2D (scripts clássicos) e `src/converted/sz-ext/<id>.js` nos 3D
+  (módulos). Lista vazia, cópia com um byte trocado, cópia de outro motor, variante com cenário
+  (Pinta/Molda), cópia publicada antes (pede "Atualizar o motor") e SDK alterado recebem
+  diagnóstico; a árvore nunca muda. Bibliotecas do `package.json` não contam como extensão.
+- **A tabela é a de agora, conferida pela porta nativa.** `multiplayerCopies.generated.json` sai de
+  `gen:pro-engine-copies` (`currentProMultiplayerInventory` em `proEngineCopies.ts`): para cada
+  variante que a conversão pode escrever, é qualificada só a que o `multiplayerRuntimeFor` da linha
+  do motor (`official-extensions/multiplayer/preview/*Prelude.ts`) troca pela variante com a porta
+  nativa. Não acumula histórico (ao contrário do inventário 2D do Core); o gerador formata com o
+  Biome do repositório. O teste `multiplayerDescriptor.test.ts` reprova quando um motor ou o
+  Multiplayer muda sem regenerar. O inventário do Core (`pro-engine-copies`) e os arquivos de
+  plataforma isentos do teto de 256 mil continuam só os dos 2D.
+- **O compilador do servidor confere as cópias no Pro JavaScript.** O descritor de quem chama precisa
+  ser igual ao das cópias; só os dois caminhos conferidos e os arquivos `.d.ts` (nunca rodam no jogo)
+  ficam fora da leitura das regras. Antes, um projeto convertido de verdade não compilava (o motor
+  copiado estourava o limite de análise). O Pro dá as mesmas regras do Clássico nos cinco motores.
+- **SDK tipado.** O contrato do `mp` mora em `multiplayer-client/src/authoring/sdk-contract.ts`; a
+  sessão e `rules.ts` o cumprem com `satisfies` (método a mais, a menos ou com outra assinatura não
+  compila). `gen:pro-runtime-declarations` emite dele `src/sz-platform/multiplayer/*.d.ts`, e
+  `proRuntimeDeclarations('multiplayer')` acrescenta o `globals-multiplayer.d.ts` (`var mp`). A
+  conversão de um projeto com Multiplayer leva esses tipos; o Monaco do Pro aponta método inexistente.
+- **Laboratório e sala ainda recusam o Pro**, agora com o motivo próprio (`labSupport` → `pro`,
+  `lab.problem.pro`; regras salvas → `engine` com o diagnóstico das cópias no detalhe). A troca das
+  cópias pela porta nativa e pelo SDK no host, no navegador, é da MP-50.
+- **Harness `--target=pro`.** `tests/multiplayer/proTarget.ts` converte o projeto da família pela
+  conversão real, confere `pro-descriptor`, `pro-altered-copy`, `pro-native-port` e `pro-rules` e
+  roda os cenários com o runtime copiado no projeto Pro (as janelas da bancada aceitam `runtime`).
+  `adapter-harness-pro.test.ts` roda o Jogo 2D nos três modos e os outros quatro no cooperativo; o
+  runner cobre os cinco nos três modos.
+
 ## Os personagens prontos em 3D na mesa da Cena Viva (23/12/2026)
 
 Pedido dela: a mesa era 3D e os personagens prontos eram figuras planas em pé. Agora os nove têm modelo.
