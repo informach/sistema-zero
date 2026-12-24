@@ -1,6 +1,6 @@
 /**
- * A aula de jogos do Explorador, no player de verdade, em desenhos: a tela da aula, o Estúdio expandido
- * de cada parte, as gavetas, os blocos, os menus, o palco e a janela do envio. Quem vira SVG do acervo é
+ * A aula de jogos do Explorador, no player de verdade, em desenhos: o Estúdio expandido de cada parte,
+ * o "Começar" tracejado da mesa vazia, as gavetas, os blocos, os menus, o palco e a janela do envio. Quem vira SVG do acervo é
  * o `arte_explorador.py`.
  *
  *   bun packages/community-kids/e2e-scenes/fixtures/aula-cena-viva/serve.ts
@@ -90,6 +90,11 @@ async function pagina(busca, projeto = true) {
   await pronta.waitFor({ timeout: 60000 })
   await p.waitForTimeout(1800)
   await p.addStyleTag({ content: '*{animation:none!important;transition:none!important}' })
+  // A bandeira do jogo pulsa por código, dentro da página dele.
+  for (const f of p.frames())
+    await f.evaluate(() => {
+      for (const a of document.getAnimations()) a.cancel()
+    })
   // O botão do ensaio e a linha solta do rodapé não são da tela da criança.
   await p.evaluate(() => {
     for (const el of document.querySelectorAll('button, p, a'))
@@ -122,6 +127,18 @@ const expandir = async (p) => {
     while (lista && !/auto|scroll|hidden|clip/.test(getComputedStyle(lista).overflowY))
       lista = lista.parentElement
     lista?.setAttribute('data-lista', '')
+    // O cartão do editor tem os cantos redondos e corta o que passa deles.
+    let cartao = document.querySelector('.injectionDiv')
+    while (
+      cartao &&
+      !(
+        cartao.offsetWidth > 1200 &&
+        /px/.test(getComputedStyle(cartao).borderRadius) &&
+        Number.parseFloat(getComputedStyle(cartao).borderRadius)
+      )
+    )
+      cartao = cartao.parentElement
+    cartao?.setAttribute('data-cartao', '')
   })
 }
 const lugar = async (alvo) => {
@@ -154,10 +171,6 @@ async function daParte(curso, c, parte) {
       for (const b of document.querySelectorAll('button'))
         if (b.textContent.trim() === 'Enviar meu projeto') b.style.display = 'none'
     })
-  if (parte === c.partes[0]) {
-    pecas.aula = await ler(p, { seletor: 'body', fora: [...FORA, 'footer', '.rotate-45'] })
-    pecas['botao-expandir'] = await lugar(p.getByRole('button', { name: 'Expandir', exact: true }))
-  }
   await expandir(p)
   if (!envio)
     await p.evaluate(() => {
@@ -168,7 +181,7 @@ async function daParte(curso, c, parte) {
   pecas[`base-${parte}`] = await ler(p, {
     seletor: '[data-estudio]',
     fora: [...FORA, '.sz-pro-pill'],
-    recortar: ['[data-lista]'],
+    recortar: ['[data-lista]', '[data-cartao]'],
   })
   pecas['botao-verificar'] = await lugar(p.getByRole('button', { name: 'Verificar projeto' }))
   if (envio) {
@@ -188,6 +201,11 @@ async function daParte(curso, c, parte) {
   if (parte === c.partes[0]) {
     pecas['selo-parado'] = await ler(p, { seletor: '.sz-pro-pill' })
     pecas.palco = await palco(p)
+    // A mãozinha do Estúdio fica de fora: no vídeo quem toca é a mão da professora.
+    pecas.fantasma = await ler(p, {
+      seletor: '.sz-cv-fantasma',
+      fora: ['.sz-cv-fantasma__mao'],
+    })
     for (const [i, nome] of ['rodar', 'parar', 'comeco'].entries())
       pecas[`botao-${nome}`] = await lugar(quadro(p).locator('button').nth(i))
     await quadro(p).locator('button').first().click({ force: true })

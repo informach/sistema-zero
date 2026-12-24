@@ -27,7 +27,7 @@ function pecas(parte: number): Peca[] {
 }
 
 // O bloco da gaveta e as casas do palco têm o lugar conferido na captura; aqui basta o alvo do toque.
-const BLOCO = [112, 155, 350, 90]
+const BLOCO = [140, 147, 317, 90]
 const TOQUES: Record<number, (string | number[])[]> = {
   2: [
     'escolhida-quando',

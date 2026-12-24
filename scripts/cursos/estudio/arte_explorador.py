@@ -4,8 +4,8 @@
     node scripts/cursos/estudio/captura-explorador.mjs .cache/estudio-aulas/explorador.json
     python -B scripts/cursos/estudio/arte_explorador.py
 
-Cada peça vem do player de verdade, na tela de 1366 × 965: a aula com o botão Expandir, o Estúdio expandido de cada
-parte, as gavetas, os blocos, os menus, o palco e a janela do envio. Os personagens e os cenários do palco são os da
+Cada peça vem do player de verdade, na tela de 1366 × 965: o Estúdio expandido de cada parte, o "Começar" tracejado da
+mesa vazia, as gavetas, os blocos, os menus, o palco e a janela do envio. Os personagens e os cenários do palco são os da
 Faísca (faisca-cv-ator-*, faisca-cv-cenario-*). Escreve art/aulas/estudio/explorador-cv-*.svg e as posições em
 scripts/cursos/estudio/explorador-medidas.json.
 """
@@ -20,12 +20,12 @@ TELA = (1366, 965)
 MEDIDAS = A.RAIZ / 'scripts/cursos/estudio/explorador-medidas.json'
 CAPTURA = A.RAIZ / '.cache/estudio-aulas/explorador.json'
 # O primeiro bloco tocado na gaveta entra aqui; no projeto aberto, ele encosta no canto da mesa.
-ENTRADA = (146, 189)
+ENTRADA = (168, 184)
 A.PREFIXO = 'explorador-cv-'
 MESA_COR = '#e9eef6'
 # Onde o cenário entra na tela, com a escala dele (1180 × 600): no Estúdio expandido e no jogo pronto da página.
-CENA = [794.98, 403.81, .44397]
-CENA_PRONTA = [784.97, 317.25, .3975]
+CENA = [794.98, 367.81, .44397]
+CENA_PRONTA = [784.97, 327.25, .3975]
 
 
 def caixa_da_mesa(d):
@@ -34,21 +34,15 @@ def caixa_da_mesa(d):
     return max(caixas, key=lambda c: c[0])[1:] if caixas else (None, None)
 
 
-def perto_do_expandir(q):
-    """Da aula inteira, o vídeo só mostra a volta do botão Expandir. O resto pesaria no projeto sem aparecer."""
-    x, y = (q['x'], q['y']) if 'x' in q else q['m'][4:6]
-    w, h = q.get('w', 0), q.get('h', 0)
-    return x + w > 560 and x < TELA[0] and y + h > 150 and y < 690
-
-
 def lixeira(x, y):
     """Os botões da mesa (centro, mais, menos e a lixeira): no editor eles são um pedaço de imagem, e aqui, traço."""
-    risco = 'fill="none" stroke="#959595" stroke-width="2.2" stroke-linecap="round"'
     cx = x + 29
-    alvo = f'<circle cx="{cx}" cy="{y - 119}" r="11"/><path d="M{cx} {y - 134}v4M{cx} {y - 108}v4M{cx - 15} {y - 119}h4M{cx + 11} {y - 119}h4"/>'
-    mais = f'<circle cx="{cx}" cy="{y - 76}" r="15"/><path d="M{cx - 6} {y - 76}h12M{cx} {y - 82}v12"/>'
-    menos = f'<circle cx="{cx}" cy="{y - 42}" r="15"/><path d="M{cx - 6} {y - 42}h12"/>'
-    return (f'<g {risco}>{alvo}{mais}{menos}</g><circle cx="{cx}" cy="{y - 119}" r="4" fill="#959595"/>'
+    centros = (y - 119, y - 76, y - 42)
+    fundos = ''.join(f'<circle cx="{cx}" cy="{c}" r="15"/>' for c in centros)
+    alvo, mais, menos = centros
+    sinais = f'M{cx} {alvo - 9}v5M{cx} {alvo + 4}v5M{cx - 9} {alvo}h5M{cx + 4} {alvo}h5M{cx} {alvo - .1}v.2M{cx} {mais - 6}v12M{cx - 6} {mais}h12M{cx - 6} {menos}h12'
+    return (f'<g fill="#ffffff" stroke="#c9d3e6" stroke-width="2">{fundos}</g><path d="{sinais}" fill="none" stroke="#0f1a33" stroke-width="3" stroke-linecap="round"/>'
+            f'<path d="M{cx - 21} {y - 16}h42" stroke="#c9d3e6" stroke-width="2"/>'
             f'<g transform="translate({A.n(x)} {A.n(y)})" fill="#959595"><rect y="3" width="42" height="7"/><rect x="11" width="20" height="5" rx="2"/>'
             '<path d="M3 13H39V50A5 5 0 0 1 34 55H8A5 5 0 0 1 3 50Z"/></g>')
 
@@ -65,16 +59,19 @@ def gerar(slug, pecas):
             raise SystemExit(f'Peça sem desenho: {nome}')
         if not c['d']:
             m[inteiro] = [round(v, 2) for v in (c['x'] + dx * solto, c['y'] + dy * solto, c['w'], c['h'])]
-        elif nome == 'aula' or nome.startswith('base-'):
-            # Na aula, a maior caixa é o fundo da página, e a mesa dos blocos nem aparece no quadro do vídeo.
-            i, mesa = caixa_da_mesa(c['d']) if nome != 'aula' else (None, None)
-            if nome == 'aula':
-                c['d'] = [q for q in c['d'] if perto_do_expandir(q)]
+        elif nome.startswith('base-'):
+            i, mesa = caixa_da_mesa(c['d'])
             if mesa:
                 x, y, w, h = (mesa[k] for k in 'xywh')
                 pontos = ''.join(f'M{a} {b}h.01' for b in range(round(y) + 15, round(min(y + h, TELA[1])), 24) for a in range(round(x) + 20, round(x + w), 24))
                 c['d'].insert(i + 1, dict(t='path', a=dict(d=pontos), fill='none', stroke='#d3dcea', sw=1.6, cap='round', join='miter', dash=None, op=1, m=[1, 0, 0, 1, 0, 0]))
-            A.da_tela(inteiro, c, m, caixa=(0, 0, *TELA), depois='' if nome == 'aula' else lixeira(669, 680))
+            A.da_tela(inteiro, c, m, caixa=(0, 0, *TELA), depois=lixeira(669, 680))
+        elif nome.startswith('gaveta-'):
+            # Aberta, a gaveta ganha o anel azul em volta do quadrado dela, na coluna.
+            q = pecas['escolhida-' + nome.split('-', 1)[1]]
+            x, y, lado = q['x'], q['y'] + 2, q['w']
+            anel = ''.join(f'<rect x="{A.n(x - d)}" y="{A.n(y - d)}" width="{A.n(lado + 2 * d)}" height="{A.n(lado + 2 * d)}" rx="{20 + d}" fill="none" stroke="{cor}" stroke-width="3"/>' for d, cor in ((1.5, '#ffffff'), (4.5, '#1f6bff')))
+            A.da_tela(inteiro, c, m, caixa=(x - 8, c['y'], c['x'] + c['w'] - x + 8, c['h']), depois=anel)
         elif nome in ('palco', 'pronto'):
             fundo = [q for q in c['d'] if q['t'] == 'caixa' and q['w'] > 500]
             c['d'] = [*fundo[:1], fundo[-1], *[q for q in c['d'] if q not in fundo]]
