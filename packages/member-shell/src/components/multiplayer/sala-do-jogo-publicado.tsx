@@ -76,7 +76,11 @@ export function SalaDoJogoPublicado({
         <ArrowLeft aria-hidden="true" className="size-5" />
         Voltar ao jogo
       </a>
-      <PublicationRoomSection online={online} publicationId={playId} pythonRuntime={pythonRuntime} />
+      <PublicationRoomSection
+        online={online}
+        publicationId={playId}
+        pythonRuntime={pythonRuntime}
+      />
     </main>
   )
 }

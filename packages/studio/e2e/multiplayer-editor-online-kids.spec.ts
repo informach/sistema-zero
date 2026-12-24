@@ -249,6 +249,25 @@ test('a criança e o convidado entram pelo app Kids, jogam e reagem na sala aber
   })
   await expect(status(host.page)).toContainText('Na sala: 3 de 4', { timeout: 30_000 })
 
+  // MP-46: o convidado só alcança a sala. Do aparelho dele, as chamadas diretas ao resto do app
+  // (gamificação, abrir uma sala, rota fora da lista do convidado) não passam: o cookie do
+  // convidado não é a sessão do app, e a lista das rotas dele é fechada.
+  for (const [method, path] of [
+    ['GET', '/api/members/gamification/me'],
+    ['POST', '/api/multiplayer/salas'],
+    ['GET', '/api/convidado/cursos'],
+    ['POST', '/api/convidado/salas'],
+  ] as const) {
+    const response = await visitor.request.fetch(`${guest.origin}${path}`, {
+      method,
+      headers: { origin: guest.origin },
+      ...(method === 'POST'
+        ? { data: { origin: { kind: 'saved-project', projectId: 'p1' } } }
+        : {}),
+    })
+    expect([401, 403, 404], `${method} ${path}`).toContain(response.status())
+  }
+
   // Todo mundo pronto; só quem abriu começa a partida.
   for (const page of [kid, visitor]) {
     await expect(page.getByRole('status').filter({ hasText: 'Na sala:' })).toContainText(
