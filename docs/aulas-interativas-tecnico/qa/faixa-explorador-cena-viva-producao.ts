@@ -170,7 +170,7 @@ No estúdio de vídeo os oito formam um curso só, \`${CURSO_DOS_VIDEOS}\`, com 
 
 ## Antes de gravar cada curso
 
-Repita esta conferência a cada curso, mesmo que ele já tenha passado antes. Ajuste o que precisar na fonte **antes** da voz e do vídeo.
+Repita esta conferência a cada curso, mesmo que ele já tenha passado antes. Ajuste o que precisar na fonte **antes** da voz e do vídeo. Os critérios (artes, jogo, passo a passo, didática, simplicidade e ritmo) estão nas [Diretrizes](../../../../aulas-interativas-tecnico/DIRETRIZES-PEDAGOGICAS.md#conferir-tudo-antes-de-gravar-e-o-ritmo-do-vídeo-direção-de-24122026).
 
 1. Leia o roteiro inteiro com o jogo aberto. O jogo pronto da primeira parte faz o que a aula ensina: mesmos lugares, direções e números.
 2. Rode os três testes da seção Conferir só com o curso da vez e olhe as fotos: a trilha, os toques no Estúdio e o jogo pronto no player.

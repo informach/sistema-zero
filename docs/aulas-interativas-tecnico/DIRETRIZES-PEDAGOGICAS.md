@@ -42,6 +42,40 @@ Por enquanto, nenhum curso usa o bloco "Conheça a aula" (`kind: 'conheca'`). El
 plataforma e no Admin, mas fica fora dos manifestos: cada parte começa direto no vídeo. O que ele
 explicava entra na fala do vídeo ou do Zappy, na hora em que a criança usa.
 
+## Conferir tudo antes de gravar, e o ritmo do vídeo, direção de 24/12/2026
+
+Vale para todo curso, em todas as faixas, e para qualquer sessão que produza uma aula.
+
+### Antes da voz e do vídeo de CADA curso
+
+A conferência geral da trilha não substitui a do curso da vez. Confira tudo, ajuste na fonte e só então grave:
+
+1. **Artes:** personagens, cenários, figuras do quiz e peças do jogo, no tamanho em que aparecem na tela.
+2. **O jogo funciona:** monte e jogue de verdade, com um erro, uma nova tentativa, o desafio extra e o envio. O jogo pronto da abertura é o mesmo que a aula monta: mesmos lugares, direções e números.
+3. **O passo a passo bate com o jogo:** faça só o que a fala e o recado do Zappy mandam. Se faltar um toque, falta uma frase.
+4. **A didática é clara e coerente:** uma ideia por vez, bloco novo apresentado antes de ser usado, pergunta com resposta, e nenhuma promessa que o jogo não cumpre.
+5. **A criança entende sozinha:** palavras simples, todos os detalhes à vista e um passo por frase. Escolher o personagem, abrir a gaveta, tocar no bloco, apertar Rodar e tocar no palco são passos diferentes, na fala e no recado da página.
+
+### O ritmo: a aula vai com calma
+
+Não é falar devagar. A fala é a de sempre; o que muda é **não passar logo para o próximo passo**. Depois de cada passo a fala para, e a criança vê a mão chegar, o toque e o resultado antes de ouvir o seguinte.
+
+| Momento | Tempo de ver, sem fala |
+| --- | --- |
+| Bloco novo que acabou de entrar | 3 s |
+| Passo comum: escolher, tocar, rodar, ver o resultado | 2 s |
+| Gaveta aberta, antes de tocar no bloco | 1,5 s |
+| Cada opção mostrada num menu | cerca de 1 s |
+| Pergunta para pensar | 3 s, sem nada se mexer |
+
+- Abrir a gaveta e tocar no bloco são dois passos, cada um com o seu tempo.
+- A mão se move devagar. O resultado fica parado na tela antes do corte.
+- O passo seguinte só começa quando o anterior terminou.
+- Na vez da criança o ritmo é o mesmo: é ali que ela repete junto.
+- A aula fica mais longa, e isso está certo. Não corte tempo de ver para reduzir minutos.
+
+Na produção em flat 2D, o tempo de ver é uma pausa com `junto: true` no storyboard: a voz gravada não muda, e a montagem abre o silêncio. Na trilha de jogos do Explorador ele já sai do gerador (`ver` e `calma` em `qa/faixa-explorador-cena-viva-videos.ts`).
+
 ## Como decidir o formato de um curso
 
 Antes de escrever aulas, registre na proposta do curso: o que a pessoa já sabe, o que vem preparado, o que ela construirá, ferramentas e paletas disponíveis, sequência das conquistas, conceitos que precisam de experiência, distribuição dos quizzes e critérios de conclusão. Mantenha título, descrição curta, descrição, nome e **resumo de cada módulo**, aulas e ordem em `modulos-*.md`.
