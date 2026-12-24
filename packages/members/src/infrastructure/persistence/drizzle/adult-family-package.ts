@@ -20,12 +20,23 @@ export function paidFamilyPackageUntilOn(tx: Tx, familyId: string, at: string) {
   return familyPackageUntilOn(tx, [familyId], at, false, 'purchase')
 }
 
+/** Mesma prova comercial do adulto, limitada à vaga vigente do próprio perfil. */
+export function learnerFamilyPackageUntilOn(
+  tx: Tx,
+  familyId: string,
+  profileId: string,
+  at: string,
+) {
+  return familyPackageUntilOn(tx, [familyId], at, false, 'purchase_or_trial', profileId)
+}
+
 async function familyPackageUntilOn(
   tx: Tx,
   familyIds: readonly string[],
   at: string,
   lock: boolean,
   sources: 'purchase' | 'purchase_or_trial',
+  profileId?: string,
 ) {
   if (!familyIds.length) return null
   const purchase = sql`s.kind='purchase' and g.policy_version=${PURCHASE_FULFILLMENT_POLICY}
@@ -48,12 +59,22 @@ async function familyPackageUntilOn(
       where t.family_id=s.beneficiary_id and t.started_at=g.starts_at and t.ends_at=g.ends_at
       ${lock ? sql`for share of t` : sql``})
   )`
+  const seat =
+    profileId === undefined
+      ? sql``
+      : sql`
+    join members.profile_allocations a on a.source_kind=s.kind and a.source_id=s.id
+      and a.beneficiary_kind=s.beneficiary_kind and a.beneficiary_id=s.beneficiary_id
+      and a.profile_id=${profileId}::uuid and a.state='active'
+      and a.starts_at<=${at}::timestamptz and (a.ends_at is null or a.ends_at>${at}::timestamptz)`
+  const end = profileId === undefined ? sql`g.ends_at` : sql`least(g.ends_at,a.ends_at)`
   const [row] = await tx.execute<{ until: string | null }>(sql`
-    select floor(extract(epoch from g.ends_at)*1000)::text as until
+    select floor(extract(epoch from ${end})*1000)::text as until
     from members.access_grant_sources s
     join members.access_grants g on g.source_kind=s.kind and g.source_id=s.id
       and g.beneficiary_kind=s.beneficiary_kind and g.beneficiary_id=s.beneficiary_id
       and g.source_version=s.version
+    ${seat}
     where s.beneficiary_kind='family' and s.beneficiary_id in (${sql.join(
       familyIds.map((id) => sql`${id}::uuid`),
       sql`,`,
@@ -64,7 +85,7 @@ async function familyPackageUntilOn(
       and g.actions @> '["read","start"]'::jsonb
       and g.starts_at<=${at}::timestamptz and g.ends_at>${at}::timestamptz
       and ((${purchase}) ${trial})
-      order by g.ends_at desc, g.id
+      order by ${end} desc, g.id
       limit 1
       ${lock ? sql`for share of s, g` : sql``}
   `)

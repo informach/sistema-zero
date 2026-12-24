@@ -8,7 +8,7 @@ import {
 } from '@sistemazero/core/hub-access'
 import { isTeamRole } from '@sistemazero/core/identity'
 import { saoPauloDayKey, saoPauloNextMidnight } from '@sistemazero/core/time'
-import { ADULT_MURAL_FULL_REF } from '../../domain/entitlement/mural-visitor'
+import { ADULT_MURAL_FULL_REF, MURAL_FULL_REF } from '../../domain/entitlement/mural-visitor'
 import { CLUBE_ACCESS_REF } from '../../domain/gamification/missions'
 import { LearningIdentityUnavailableError } from '../../domain/learning/learning-identity.errors'
 import type { CurrentLearningActorAuthority } from '../../domain/ports/current-learning-actor-authority.port'
@@ -84,6 +84,22 @@ export class HubAccessCheckService {
         { validUntil: new Date(deadline).toISOString(), assertCurrent },
         async (session) => {
           const { access: accessReader, controls: controlReader } = session
+          const asksCommunity =
+            profileId &&
+            request.communityTargets?.some((target) =>
+              target.readRefs.some((ref) => ref === MURAL_FULL_REF || ref === CLUBE_ACCESS_REF),
+            )
+          const familyId = context.financialOrigin.familyId
+          let familyCommunity = false
+          if (asksCommunity && profileId && familyId && session.learnerCommunityUntil) {
+            const end = await session.learnerCommunityUntil(familyId, profileId)
+            const now = assertCurrent()
+            if (end !== null && Number.isFinite(end) && end > now) {
+              deadline = Math.min(deadline, end)
+              familyCommunity = true
+            }
+          }
+          const benefit = familyCommunity ? { familyCommunity: true as const } : {}
           if (
             context.kind === 'learner_profile' &&
             context.financialOrigin.allocationRequired === true
@@ -96,7 +112,7 @@ export class HubAccessCheckService {
             )
             deadline = Math.min(deadline, result.validUntil)
             assertCurrent()
-            return result.access
+            return { ...result.access, ...benefit }
           }
           const payer = context.financialOrigin.accountId
           if (payer === null) {
@@ -107,6 +123,7 @@ export class HubAccessCheckService {
               communities: [],
               hasMaster: false,
               hasMasterKids: false,
+              ...benefit,
               clube: controls?.clube ?? null,
               fullPlan: false,
               familyTier: null,
@@ -137,6 +154,9 @@ export class HubAccessCheckService {
               throw new LearningIdentityUnavailableError()
             const communities = new Set(request.communityRefs)
             return {
+              ...(asksCommunity && 'familyCommunity' in result && result.familyCommunity === true
+                ? { familyCommunity: true as const }
+                : benefit),
               granted: [...facts.grants].sort(),
               communities: [
                 ...new Set(facts.communities.filter((ref) => communities.has(ref))),

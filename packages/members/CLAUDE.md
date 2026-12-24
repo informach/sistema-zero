@@ -1,5 +1,22 @@
 # CLAUDE.md — @sistemazero/members
 
+## Assinatura familiar e espaços dos Criadores (24/12/2026)
+
+A assinatura completa inclui as duas áreas da plataforma durante a vigência. No Família, o
+curso para responsáveis comprado avulso dá acesso somente àquele curso por seis meses.
+A Escola continua com contrato próprio. A assinatura nunca substitui as escolhas de privacidade.
+
+O contrato da oferta exige `globalCommunity` no pacote com catálogo digital. Para o Kids, o
+`HubAccessCheckService` confere a família resolvida pelo Auth e a vaga ativa do perfil na mesma
+fonte do catálogo, usando a consulta da assinatura do adulto. Valem a compra confirmada e o
+teste oficial ativado. Na origem antiga, o plano completo inclui a chave Kids manual sem oferta.
+Um presente, uma matrícula avulsa, uma licença de biblioteca e uma vaga institucional não
+constituem esse plano. A prova `familyCommunity` termina no primeiro limite da consulta,
+do vínculo ou da licença. Revogação e liberação da vaga são conferidas a cada operação.
+
+Na implantação, atualizar o Hub antes do Members. Em caso de reversão, inverter a ordem.
+Provas em `tests/db/profile-hub-access.test.ts` e `tests/unit/access-check-clube.test.ts`.
+
 ## Jogo hospedado do Mural: T + 12 meses (MP-26, 24/12/2026)
 
 `POST /members/internal/studio/hosted-play` (token interno + consumidor member-shell, sem gateway;

@@ -293,7 +293,7 @@ try {
   await allow.click()
   await page.getByRole('alert').filter({ hasText: 'Não conseguimos confirmar' }).waitFor()
   await allow.click()
-  await page.getByText('Autorização atual', { exact: true }).waitFor()
+  await page.getByText('Autorizado', { exact: true }).waitFor()
   const allows = requests.filter((item) => item.body?.decision === 'allow')
   assert.equal(allows.length, 3)
   assert.notEqual(allows[0].body.requestId, allows[1].body.requestId)
