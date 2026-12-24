@@ -8,6 +8,7 @@ import { randomBytes, randomUUID } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { createDisposableServices } from '../../../scripts/multiplayer/disposable-services'
+import { chunks } from '../src/infrastructure/simulation/ipc-protocol'
 import { qualificationDocker as docker } from '../src/qualification/docker'
 import { startS3Storage } from '../tests/e2e/s3-storage'
 import { availablePort, type GatewayProcess, startGateway } from '../tests/helpers/gateway-process'
@@ -173,7 +174,7 @@ export class LoadStack {
     void (async () => {
       const decoder = new TextDecoder()
       let buffer = ''
-      for await (const chunk of child.stderr as ReadableStream<Uint8Array>) {
+      for await (const chunk of chunks(child.stderr as ReadableStream<Uint8Array>)) {
         buffer += decoder.decode(chunk)
         const lines = buffer.split('\n')
         buffer = lines.pop() ?? ''

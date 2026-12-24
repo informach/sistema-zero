@@ -6,6 +6,7 @@
  */
 import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
+import { chunks } from '../src/infrastructure/simulation/ipc-protocol'
 import type { WorkerConfig, WorkerResult } from './clients'
 import {
   type ChaosResult,
@@ -88,7 +89,7 @@ const DIMENSION_OF: Record<ScenarioName, '2d' | '3d'> = {
 async function lines(stream: ReadableStream<Uint8Array>, onLine: (line: string) => void) {
   const decoder = new TextDecoder()
   let buffer = ''
-  for await (const chunk of stream) {
+  for await (const chunk of chunks(stream)) {
     buffer += decoder.decode(chunk)
     const parts = buffer.split('\n')
     buffer = parts.pop() ?? ''
