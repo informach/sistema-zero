@@ -21,6 +21,7 @@ import type { ReactNode } from 'react'
 import { type BandVisual, jeitoDeProjeto, tamanhoFx } from '@/lib/band-visual'
 import { cn } from '@/lib/cn'
 import type { HubChannelView, HubSpaceView } from '@/lib/types'
+import { useEnvioDireto } from '@/lib/use-envio-direto'
 import { KidsBackButton } from './back-button'
 import { ClubeActivityBell } from './clube-activity-bell'
 import { ClubeCombinados, COMBINADOS } from './clube-combinados'
@@ -398,6 +399,7 @@ export function EspacoFechamentoDaFaixa({
   /** Mostrar passa pelo pedido ao adulto (o botão fica no topo, não aqui). */
   pedidoAoAdulto?: boolean
 }) {
+  const direto = useEnvioDireto()
   const tam = tamanhoFx(faixa ?? null) ? `fx-botao--${tamanhoFx(faixa ?? null)}` : ''
   if (!wall)
     return (
@@ -437,7 +439,9 @@ export function EspacoFechamentoDaFaixa({
         </p>
         <p className="font-bold text-(--sz-ink-muted)">
           {canInteract && canPublish && pedidoAoAdulto
-            ? 'Toque em Mostrar uma criação, lá em cima, e peça para um adulto da sua família.'
+            ? direto
+              ? 'Toque em Mostrar uma criação, lá em cima, para escolher um jogo e conferir os combinados.'
+              : 'Toque em Mostrar uma criação, lá em cima, e peça para um adulto da sua família.'
             : canInteract && canPublish
               ? 'Publique uma criação do Estúdio e a turma vai poder jogar e comentar.'
               : 'Os jogos da turma chegam aqui pelo Estúdio. Jogue e comente.'}

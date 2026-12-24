@@ -742,35 +742,33 @@ test('jogar e criar versão própria preservam a arte. Outro perfil da mesma con
   expect((await read('?remix=1')).status).toBe(404)
 })
 
-test('pedido do piloto vale para a versão exata e não toca no jogo antes da família', async () => {
+test('piloto mantém jogo Pro privado sem pedir à família nem compilar, mesmo com pedido antigo', async () => {
   const prev = [process.env.RAILWAY_ENVIRONMENT_ID, process.env.RAILWAY_PROJECT_ID]
   try {
     process.env.RAILWAY_ENVIRONMENT_ID = 'f634cff6-aafb-4804-8b69-172fad4e946e'
     process.env.RAILWAY_PROJECT_ID = '415d5a1c-5f75-432c-8445-b395d0977ce3'
-    let versao = ''
-    let idade = 12
-    const f = fixture({
-      muralPedidos: {
-        idade: async () => idade,
-        exigePedido: async () => true,
-        pedidoAprovado: async (_id, _signal, v) => (v === versao ? crypto.randomUUID() : null),
-        pedir: async (_id, _titulo, _signal, r) => {
-          versao = r?.versao ?? ''
+    for (const idade of [12, 16]) {
+      const pedir = mock(async () => {})
+      const pedidoAprovado = mock(async () => crypto.randomUUID())
+      const f = fixture({
+        muralPedidos: {
+          idade: async () => idade,
+          exigePedido: async () => true,
+          pedidoAprovado,
+          pedir,
+          publicado: async () => {},
         },
-        publicado: async () => {},
-      },
-    })
-    expect((await f.publish(false)).status).toBe(403)
-    expect((await (await f.publish(false, true)).json()).familyReview).toBe('requested')
-    expect(versao).toHaveLength(64)
-    expect(f.hubCalls()).toBe(0)
-    expect(f.builds()).toBe(0)
-    idade = 16
-    const salvo = versao
-    versao = '0'.repeat(64)
-    expect((await f.publish(false)).status).toBe(403)
-    versao = salvo
-    expect((await f.publish(false)).status).toBe(200)
+      })
+      for (const antigo of [false, true]) {
+        const resposta = await f.publish(false, antigo)
+        expect(resposta.status).toBe(422)
+        expect(await resposta.json()).toMatchObject({ error: { code: 'MURAL_AJUSTAR_JOGO' } })
+      }
+      expect(pedir).not.toHaveBeenCalled()
+      expect(pedidoAprovado).not.toHaveBeenCalled()
+      expect(f.hubCalls()).toBe(0)
+      expect(f.builds()).toBe(0)
+    }
   } finally {
     const keys = ['RAILWAY_ENVIRONMENT_ID', 'RAILWAY_PROJECT_ID']
     keys.forEach((key, i) => {

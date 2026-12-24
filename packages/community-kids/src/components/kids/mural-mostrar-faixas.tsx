@@ -182,11 +182,13 @@ export function MuralMostrarFaixas({
         </p>
       ) : null}
       {erroPublicar ? <p role="alert">{erroPublicar}</p> : null}
-      <SeusPedidos
-        pedidos={pedidos}
-        publicar={viewerId && fonte ? publicar : undefined}
-        publicando={publicando}
-      />
+      {!direto ? (
+        <SeusPedidos
+          pedidos={pedidos}
+          publicar={viewerId && fonte ? publicar : undefined}
+          publicando={publicando}
+        />
+      ) : null}
 
       <Dialog
         open={aberto}
