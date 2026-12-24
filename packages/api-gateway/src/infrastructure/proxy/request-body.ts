@@ -19,12 +19,12 @@
  * fica pendente para sempre; pelo `Response` ela rejeita com `AbortError`.
  */
 export type BufferedBody =
-  | { readonly kind: 'ok'; readonly body: Uint8Array }
+  | { readonly kind: 'ok'; readonly body: ArrayBuffer }
   | { readonly kind: 'failed' }
 
 export async function bufferRequestBody(body: ReadableStream<Uint8Array>): Promise<BufferedBody> {
   try {
-    return { kind: 'ok', body: new Uint8Array(await new Response(body).arrayBuffer()) }
+    return { kind: 'ok', body: await new Response(body).arrayBuffer() }
   } catch {
     // Cliente que caiu no meio do envio (o Bun rejeita a leitura com AbortError) ou corpo
     // mal formado: nada vai ao upstream.

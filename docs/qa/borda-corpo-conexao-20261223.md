@@ -57,7 +57,7 @@ o pedido seguinte voltava 400 e o upload de 5 MB depois dele também.
 ## Correção
 
 A stage de proxy lê o corpo de entrada inteiro (`bufferRequestBody`, em
-`src/infrastructure/proxy/request-body.ts`, pelo `Response`) e repassa bytes. Com bytes, o `fetch`
+`src/infrastructure/proxy/request-body.ts`, pelo `Response`) e repassa bytes (`ArrayBuffer`). Com bytes, o `fetch`
 manda `Content-Length` e escreve o corpo todo mesmo quando a resposta chega antes (conferido com o
 servidor TCP cru: os 9.437.184 bytes chegam antes do pedido seguinte). Não depende de nenhum serviço
 lembrar de ler o corpo.
