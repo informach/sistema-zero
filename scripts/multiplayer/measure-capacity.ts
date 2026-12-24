@@ -1,0 +1,332 @@
+/**
+ * MP-54: mede o que UMA sala online custa por hora (CPU, memória, saída às telas e diário), com o
+ * kernel versionado em processos do pool de verdade, quatro pessoas por sala mexendo a cada tick e
+ * uma ação a cada dois segundos por pessoa. É o estimador medido do custo; NÃO é a certificação de
+ * carga (rampas, soak e caos são a MP-58).
+ *
+ * Só roda no Linux do CI (lê o consumo dos processos em `/proc`):
+ *   bun --no-env-file scripts/multiplayer/measure-capacity.ts --out .cache/multiplayer-capacity/medicao.json
+ *
+ * O JSON bruto sai como artefato do CI e é copiado para `docs/operacao/multiplayer/` com o SHA e o
+ * run de onde veio; `scripts/multiplayer/cost-report.ts` transforma em custo.
+ */
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { cpus, totalmem } from 'node:os'
+import { dirname, resolve } from 'node:path'
+import {
+  canonicalRulesBytes,
+  type KernelSeed,
+  MULTIPLAYER_LIMITS_V1 as limits,
+  type PlayerSlot,
+  validateRules,
+} from '../../packages/core/src/multiplayer'
+import { RoomAuthority } from '../../packages/multiplayer/src/application/rooms/room-authority'
+import {
+  CHECKPOINT_EVERY_MS,
+  DELIVERY_EVERY_TICKS,
+  JOURNAL_FLUSH_MS,
+} from '../../packages/multiplayer/src/infrastructure/colyseus/authoritative-room'
+import { loadCommittedKernel } from '../../packages/multiplayer/src/infrastructure/simulation/committed-kernel'
+import { KernelProcessPool } from '../../packages/multiplayer/src/infrastructure/simulation/process-pool'
+import race2d from '../../packages/multiplayer-sim/tests/fixtures/2d-race.json'
+import race3d from '../../packages/multiplayer-sim/tests/fixtures/3d-race.json'
+import { readQualifiedKernel } from './qualified-kernel'
+
+const ROOMS = 8
+const PLAYERS: PlayerSlot[] = [1, 2, 3, 4]
+const WARMUP_SECONDS = 5
+const DURATION_SECONDS = Number(process.env.MP_CAPACITY_SECONDS ?? 45)
+const TICK_MS = 1000 / limits.authoritativeHz
+const CLOCK_TICKS = 100
+
+if (process.platform !== 'linux')
+  throw new Error('A medição lê /proc: rode no Linux do CI (job ci-multiplayer).')
+if (!(DURATION_SECONDS >= 10 && DURATION_SECONDS <= 600))
+  throw new Error('MP_CAPACITY_SECONDS entre 10 e 600.')
+
+const outArg = process.argv.indexOf('--out')
+const out = resolve(
+  outArg > 0 && process.argv[outArg + 1]
+    ? (process.argv[outArg + 1] as string)
+    : '.cache/multiplayer-capacity/medicao.json',
+)
+
+async function procCpuSeconds(pid: number): Promise<number> {
+  const stat = await readFile(`/proc/${pid}/stat`, 'utf8')
+  // Os campos depois do nome do comando (que pode ter espaço): utime é o 14º, stime o 15º.
+  const fields = stat.slice(stat.lastIndexOf(')') + 2).split(' ')
+  return (Number(fields[11]) + Number(fields[12])) / CLOCK_TICKS
+}
+
+async function procRssBytes(pid: number): Promise<number> {
+  const status = await readFile(`/proc/${pid}/status`, 'utf8')
+  const line = status.split('\n').find((row) => row.startsWith('VmRSS:'))
+  return Number(line?.replace(/\D+/g, '') ?? 0) * 1024
+}
+
+const percentile = (values: number[], q: number) => {
+  if (!values.length) return null
+  const sorted = [...values].sort((a, b) => a - b)
+  return (
+    Math.round(
+      (sorted[Math.min(sorted.length - 1, Math.ceil(q * sorted.length) - 1)] ?? 0) * 1000,
+    ) / 1000
+  )
+}
+
+function rulesHash(rules: unknown) {
+  const parsed = validateRules(rules)
+  if (!parsed.ok) throw new Error('Regras da medição inválidas.')
+  return new Bun.CryptoHasher('sha256').update(canonicalRulesBytes(parsed.value)).digest('hex')
+}
+
+const encoder = new TextEncoder()
+const bytesOf = (value: unknown) => encoder.encode(JSON.stringify(value)).length
+
+interface Scenario {
+  name: string
+  rules: unknown
+  move: (tick: number, slot: number) => number[]
+}
+
+const SCENARIOS: Scenario[] = [
+  {
+    name: 'coop-2d',
+    rules: race2d,
+    move: (tick, slot) => [Math.sin((tick + slot * 7) / 15), Math.cos((tick + slot * 11) / 17)],
+  },
+  {
+    name: 'acao-3d',
+    rules: race3d,
+    move: (tick, slot) => [
+      Math.sin((tick + slot * 7) / 15),
+      Math.cos((tick + slot * 11) / 17),
+      (tick + slot) % 45 === 0 ? 1 : 0,
+    ],
+  },
+]
+
+async function measure(scenario: Scenario, kernel: { path: string; hash: string }) {
+  const pool = new KernelProcessPool({ kernelPath: kernel.path, kernelHash: kernel.hash })
+  const seed: KernelSeed = { public: [1, 2, 3, 4], private: [5, 6, 7, 8, 9, 10, 11, 12] }
+  const serviceCpu0 = process.cpuUsage()
+  const serviceRss0 = process.memoryUsage().rss
+  const hash = rulesHash(scenario.rules)
+  const rooms: RoomAuthority[] = []
+  for (let n = 0; n < ROOMS; n++) {
+    const room = new RoomAuthority({
+      rules: scenario.rules,
+      rulesHash: hash,
+      kernelHash: kernel.hash,
+      simulationId: crypto.randomUUID(),
+      minimumPlayers: 2,
+      processGeneration: 1,
+      kernels: pool.forRoom({ roomId: crypto.randomUUID(), generation: 1 }),
+      seed: () => seed,
+    })
+    for (const slot of PLAYERS) room.join(slot)
+    await room.start()
+    rooms.push(room)
+  }
+  const totals = {
+    egressBytes: 0,
+    journalBytes: 0,
+    checkpointBytes: 0,
+    irreversibleTicks: 0,
+    checkpoints: 0,
+    ticks: 0,
+    refusedSteps: 0,
+    refusedInputs: 0,
+  }
+  const stepMs: number[] = []
+  let recording = false
+  let stopAt = 0
+  const roomLoop = async (room: RoomAuthority, index: number) => {
+    let next = performance.now()
+    let lastCheckpoint = performance.now()
+    while (performance.now() < stopAt) {
+      const tick = room.tick + 1
+      for (const slot of PLAYERS) {
+        const epoch = room.seatEpoch(slot)
+        if (epoch === null) continue
+        try {
+          room.receiveInput(slot, epoch, {
+            seq: tick,
+            tick,
+            action: 'move',
+            values: scenario.move(tick, slot + index),
+          })
+          // Uma ação por pessoa a cada dois segundos (vai ao diário antes do ACK).
+          if ((tick + slot * 15) % (limits.authoritativeHz * 2) === 0)
+            room.receiveCommand(slot, epoch, {
+              operationId: crypto.randomUUID(),
+              expectedRevision: 0,
+              action: 'fire',
+              entityId: null,
+              values: [],
+              viewTick: tick,
+            })
+        } catch {
+          // A sala recusou a entrada (fila cheia, fora de fase): conta à parte no relatório.
+          if (recording) totals.refusedInputs++
+        }
+      }
+      const startedAt = performance.now()
+      let report: Awaited<ReturnType<RoomAuthority['step']>>
+      try {
+        report = await room.step()
+      } catch {
+        if (recording) totals.refusedSteps++
+        report = null
+      }
+      const elapsed = performance.now() - startedAt
+      if (recording && report) {
+        stepMs.push(elapsed)
+        totals.ticks++
+        if (report.irreversible) totals.irreversibleTicks++
+        if (report.journal) totals.journalBytes += bytesOf(report.journal)
+        for (const delivery of report.deliveries)
+          if (delivery.urgent || report.tick % DELIVERY_EVERY_TICKS === 0)
+            totals.egressBytes += bytesOf(delivery.snapshot)
+      }
+      if (performance.now() - lastCheckpoint >= CHECKPOINT_EVERY_MS) {
+        lastCheckpoint = performance.now()
+        const captured = await room.capture().catch(() => null)
+        if (recording && captured) {
+          totals.checkpoints++
+          totals.checkpointBytes += bytesOf(captured.snapshot) + (captured.kernel?.byteLength ?? 0)
+        }
+      }
+      next += TICK_MS
+      const wait = next - performance.now()
+      if (wait > 0) await Bun.sleep(wait)
+      else next = performance.now()
+    }
+  }
+  // Aquecimento (o JIT e o alocador assentam) e depois a janela medida.
+  stopAt = performance.now() + WARMUP_SECONDS * 1000
+  await Promise.all(rooms.map(roomLoop))
+  const pids = pool.stats().pids
+  const kernelCpu0 = (await Promise.all(pids.map(procCpuSeconds))).reduce((a, b) => a + b, 0)
+  const serviceCpuMid = process.cpuUsage()
+  recording = true
+  const startedAt = performance.now()
+  stopAt = startedAt + DURATION_SECONDS * 1000
+  await Promise.all(rooms.map(roomLoop))
+  const seconds = (performance.now() - startedAt) / 1000
+  const kernelCpu = (await Promise.all(pids.map(procCpuSeconds))).reduce((a, b) => a + b, 0)
+  const serviceCpu = process.cpuUsage(serviceCpuMid)
+  const kernelRss = (await Promise.all(pids.map(procRssBytes))).reduce((a, b) => a + b, 0)
+  const serviceRssDelta = Math.max(0, process.memoryUsage().rss - serviceRss0)
+  for (const room of rooms) await room.dispose()
+  await pool.dispose()
+  const roomHours = (ROOMS * seconds) / 3600
+  const cpuSeconds = kernelCpu - kernelCpu0 + (serviceCpu.user + serviceCpu.system) / 1e6
+  const memoryPerRoom = (kernelRss + serviceRssDelta) / ROOMS
+  const journalWritesPerRoom =
+    (seconds * 1000) / JOURNAL_FLUSH_MS +
+    totals.irreversibleTicks / ROOMS +
+    totals.checkpoints / ROOMS
+  return {
+    name: scenario.name,
+    rooms: ROOMS,
+    playersPerRoom: PLAYERS.length,
+    seconds: Math.round(seconds * 10) / 10,
+    ticks: totals.ticks,
+    refusedSteps: totals.refusedSteps,
+    refusedInputs: totals.refusedInputs,
+    stepMs: {
+      p50: percentile(stepMs, 0.5),
+      p95: percentile(stepMs, 0.95),
+      p99: percentile(stepMs, 0.99),
+      max: percentile(stepMs, 1),
+    },
+    raw: {
+      kernelProcesses: pids.length,
+      kernelCpuSeconds: Math.round((kernelCpu - kernelCpu0) * 1000) / 1000,
+      serviceCpuSeconds: Math.round(((serviceCpu.user + serviceCpu.system) / 1e6) * 1000) / 1000,
+      serviceCpuSecondsWarmup:
+        Math.round(
+          ((serviceCpuMid.user - serviceCpu0.user + serviceCpuMid.system - serviceCpu0.system) /
+            1e6) *
+            1000,
+        ) / 1000,
+      kernelRssBytes: kernelRss,
+      serviceRssDeltaBytes: serviceRssDelta,
+      egressBytes: totals.egressBytes,
+      journalFrameBytes: totals.journalBytes,
+      checkpointBytes: totals.checkpointBytes,
+      checkpoints: totals.checkpoints,
+      irreversibleTicks: totals.irreversibleTicks,
+    },
+    perRoomHour: {
+      cpuSeconds: cpuSeconds / roomHours,
+      memoryGbSeconds: (memoryPerRoom / 1e9) * 3600,
+      egressBytes: totals.egressBytes / roomHours,
+      journalBytes: (totals.journalBytes + totals.checkpointBytes) / roomHours,
+      journalWrites: (journalWritesPerRoom * 3600) / seconds,
+    },
+  }
+}
+
+if (process.env.MULTIPLAYER_REQUIRE_QUALIFIED_KERNEL === '1') await readQualifiedKernel()
+const kernel = await loadCommittedKernel()
+const scenarios: Awaited<ReturnType<typeof measure>>[] = []
+for (const scenario of SCENARIOS) scenarios.push(await measure(scenario, kernel))
+// O estimador usa o pior cenário em cada grandeza (o custo de uma sala qualquer fica coberto).
+const keys = [
+  'cpuSeconds',
+  'memoryGbSeconds',
+  'egressBytes',
+  'journalBytes',
+  'journalWrites',
+] as const
+const unit = Object.fromEntries(
+  keys.map((key) => [key, Math.max(...scenarios.map((item) => item.perRoomHour[key]))]),
+) as Record<(typeof keys)[number], number>
+const report = {
+  formatVersion: 1,
+  measuredAt: new Date().toISOString(),
+  sha: process.env.GITHUB_SHA ?? null,
+  run: process.env.GITHUB_RUN_ID
+    ? `${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}`
+    : null,
+  machine: {
+    platform: process.platform,
+    cpu: cpus()[0]?.model ?? null,
+    cores: cpus().length,
+    memoryBytes: totalmem(),
+    bun: Bun.version,
+  },
+  kernelHash: kernel.hash,
+  settings: {
+    roomsPerScenario: ROOMS,
+    playersPerRoom: PLAYERS.length,
+    hz: limits.authoritativeHz,
+    deliveryEveryTicks: DELIVERY_EVERY_TICKS,
+    warmupSeconds: WARMUP_SECONDS,
+    durationSeconds: DURATION_SECONDS,
+  },
+  scenarios,
+  unit,
+}
+await mkdir(dirname(out), { recursive: true })
+await writeFile(out, `${JSON.stringify(report, null, 2)}\n`)
+const summary = [
+  '### Multiplayer: medição de capacidade e custo (MP-54)',
+  '',
+  '| Cenário | Ticks | Passo p95 (ms) | Passo p99 (ms) | CPU s / sala-hora | GB-s / sala-hora | Saída MB / sala-hora |',
+  '| --- | --- | --- | --- | --- | --- | --- |',
+  ...scenarios.map(
+    (item) =>
+      `| ${item.name} | ${item.ticks} | ${item.stepMs.p95} | ${item.stepMs.p99} | ${item.perRoomHour.cpuSeconds.toFixed(1)} | ${item.perRoomHour.memoryGbSeconds.toFixed(1)} | ${(item.perRoomHour.egressBytes / 1e6).toFixed(1)} |`,
+  ),
+  '',
+].join('\n')
+console.log(summary)
+console.log(`Medição em ${out}`)
+if (process.env.GITHUB_STEP_SUMMARY)
+  await writeFile(process.env.GITHUB_STEP_SUMMARY, `${summary}\n`, { flag: 'a' })
+for (const item of scenarios)
+  if (item.ticks < ROOMS * limits.authoritativeHz * DURATION_SECONDS * 0.5)
+    throw new Error(`O cenário ${item.name} andou menos da metade dos ticks: a medição não vale.`)
