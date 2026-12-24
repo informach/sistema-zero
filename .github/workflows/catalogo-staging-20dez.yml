@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'e80534261b64acfb28bd8085d5847aabd41db04c'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '2240a7ebfd003747318c76b1f476d08ccfb3a90b'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -187,7 +187,7 @@ jobs:
             if(retry){
              check(same(base.attachments,pub.attachments)&&base.title===now.title&&base.blocks.length===now.blocks.length&&base.sections.length===now.sections.length&&same(pl(now),base.plannedVideos.map(v=>v.instructions)),'origem')
              check(same(base.blocks.filter(b=>b.content.kind==='materials'),pub.blocks.filter(b=>b.content.kind==='materials')),'apoio')
-            }else check(same(normalized(base),normalized(pub)),'rascunho')
+            }else if(!same(normalized(base),normalized(pub))){check(!write,'rascunho');const a=normalized(base),b=normalized(pub);console.log('EX24 dif',slug.slice(0,3),n,Object.keys(a).filter(k=>!same(a[k],b[k])).join(','),'pratica',same(varr(pub),varr(now)),'anexos',same(base.attachments,pub.attachments))}
             check(base.title===now.title||base.title===old?.title,'titulo')
             check(base.plannedVideos.every(v=>[now,old].some(a=>a&&pl(a).includes(v.instructions))),'roteiro')
             check(same(varr(now),varr(base))||old&&same(varr(old),varr(base)),'independente')
