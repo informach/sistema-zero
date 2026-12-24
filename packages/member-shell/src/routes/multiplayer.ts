@@ -11,7 +11,12 @@ import {
   GuardianAdmissionDecisionSchema,
   RoomReportSchema,
 } from '@sistemazero/core/multiplayer/invitation'
-import type { SavedProjectRoomRequest } from '@sistemazero/multiplayer-client/room-protocol'
+import { isStudioPublication } from '@sistemazero/core/studio'
+import { StudioRoomPinReplySchema } from '@sistemazero/core/studio/artifact-authorization'
+import type {
+  PublicationRoomRequest,
+  SavedProjectRoomRequest,
+} from '@sistemazero/multiplayer-client/room-protocol'
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { learningDeliveryActor } from '../lib/learning-delivery-actor'
@@ -32,6 +37,8 @@ import {
   NativeFreeClientError,
 } from '../server/native-free-creations-client'
 import type { r2PresignGetUgc } from '../server/r2'
+import { callStudioPublication, StudioPublicationError } from '../server/studio-publication'
+import { readStudioPublicationOwner } from '../server/studio-publication-ownership'
 
 /**
  * O BFF da sala online exige sessão própria. A borda exige conta ativa e a HostingPolicy do
@@ -55,10 +62,14 @@ import type { r2PresignGetUgc } from '../server/r2'
 const PROJECT_ID = /^[A-Za-z0-9_-]{1,64}$/
 const IDEMPOTENCY_KEY = /^[A-Za-z0-9_-]{16,128}$/
 const CreateInput = z.strictObject({
-  origin: z.strictObject({
-    kind: z.literal('saved-project'),
-    projectId: z.string().regex(PROJECT_ID),
-  }),
+  origin: z.discriminatedUnion('kind', [
+    z.strictObject({
+      kind: z.literal('saved-project'),
+      projectId: z.string().regex(PROJECT_ID),
+    }),
+    // MP-27: a sala de um jogo publicado no Mural, na revisão ativa (o Worker prende a revisão).
+    z.strictObject({ kind: z.literal('publication'), playId: z.uuid() }),
+  ]),
 })
 const GenerationInput = z.strictObject({ generation: z.number().int().min(1).max(4294967295) })
 const RoomId = z.uuid()
@@ -218,6 +229,26 @@ async function creationKey(clientKey: string, revision: number, nonce: string): 
     ),
   )
   return `sala-${Buffer.from(digest).toString('base64url')}`
+}
+
+/**
+ * MP-27: a referência da sala no runtime (o pin da revisão). Presa à chave do pedido do navegador e
+ * à revisão: repetir o mesmo pedido prende o mesmo pin (idempotente no Worker); outra revisão é
+ * outra sala. Formato UUID (o contrato do pin), versão 4 e variante RFC.
+ */
+async function publicationRoomKey(clientKey: string, playId: string, revision: string) {
+  const digest = new Uint8Array(
+    await crypto.subtle.digest(
+      'SHA-256',
+      new TextEncoder().encode(
+        JSON.stringify(['multiplayer-publication-room', clientKey, playId, revision]),
+      ),
+    ),
+  )
+  digest[6] = ((digest[6] ?? 0) & 0x0f) | 0x40
+  digest[8] = ((digest[8] ?? 0) & 0x3f) | 0x80
+  const hex = Buffer.from(digest.subarray(0, 16)).toString('hex')
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20, 32)}`
 }
 
 export function createMultiplayerRoutes(deps: MultiplayerRoutesDeps) {
@@ -433,6 +464,65 @@ export function createMultiplayerRoutes(deps: MultiplayerRoutesDeps) {
     return { user, actor }
   }
   /**
+   * MP-27: a sala de um jogo publicado. Só o autor (o recibo de propriedade da publicação, o mesmo
+   * da limpeza); o serviço de salas confere de novo pelo Members e o direito de hospedar é a regra
+   * dele. A revisão é a ativa do serviço de versões; o Worker a prende à sala e devolve as
+   * capacidades (fonte por 10 min e o lease). O serviço lê a fonte sozinho e confere o hash.
+   */
+  async function publicationRoom(
+    user: SessionUser,
+    playId: string,
+    clientKey: string,
+    signal: AbortSignal,
+  ): Promise<Response> {
+    const audience = deps.session.audience
+    try {
+      const owner = await readStudioPublicationOwner(audience, playId)
+      if (!owner || owner.authorId.toLowerCase() !== user.id.toLowerCase())
+        return json({ error: { code: 'OWNERSHIP_UNRESOLVED' } }, 403)
+      const current = await callStudioPublication({ operation: 'resolve-metadata', playId }, signal)
+      if (!isStudioPublication(current) || current.disabled)
+        return json({ error: { code: 'NOT_FOUND' } }, 404)
+      const revision = current.activeRevision
+      const roomId = await publicationRoomKey(clientKey, playId, revision)
+      const pinned = StudioRoomPinReplySchema.safeParse(
+        await callStudioPublication(
+          { operation: 'room-pin', playId, revision, roomId, generation: 1, rightsEpoch: 0 },
+          signal,
+        ),
+      )
+      if (!pinned.success || pinned.data.playId !== playId || pinned.data.revision !== revision)
+        return json({ error: { code: 'UPSTREAM_INCOMPATIBLE' } }, 503)
+      const origin: PublicationRoomRequest = {
+        kind: 'publication',
+        publicationId: playId,
+        revision,
+        audience,
+        pin: {
+          roomId,
+          sourceHash: pinned.data.sourceHash,
+          sourceUrl: pinned.data.source.url,
+          leaseUrl: pinned.data.lease.url,
+          leaseUntil: pinned.data.leaseUntil,
+        },
+      }
+      return passthrough(
+        await deps.gateway.gatewayFetchDual('/multiplayer/v1/rooms', {
+          method: 'POST',
+          body: { origin },
+          headers: { 'idempotency-key': `pub-${roomId}` },
+        }),
+      )
+    } catch (error) {
+      if (error instanceof StudioPublicationError)
+        return json(
+          { error: { code: error.status === 409 ? 'PUBLICATION_CHANGED' : 'SERVICE_UNAVAILABLE' } },
+          error.status === 409 ? 409 : error.status === 404 ? 404 : 503,
+        )
+      return json({ error: { code: 'SERVICE_UNAVAILABLE' } }, 503)
+    }
+  }
+  /**
    * O responsável da criança de outra família (5.3b): só a conta adulta na própria sessão regular
    * do Família (a régua única `readParentSession`: perfil, criança, suporte e crachá nunca). As
    * escritas exigem que o documento prove a mesma sessão (`x-sz-session`). A guarda de cada
@@ -469,6 +559,8 @@ export function createMultiplayerRoutes(deps: MultiplayerRoutesDeps) {
         const parsed = CreateInput.safeParse(await readJson(request))
         const idempotencyKey = request.headers.get('idempotency-key') ?? ''
         if (!parsed.success || !IDEMPOTENCY_KEY.test(idempotencyKey)) return invalid()
+        if (parsed.data.origin.kind === 'publication')
+          return publicationRoom(user, parsed.data.origin.playId, idempotencyKey, request.signal)
         const { projectId } = parsed.data.origin
         const answer = await deps.members.getCreationDownload(
           'studio',

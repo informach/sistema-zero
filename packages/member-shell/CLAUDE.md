@@ -18,6 +18,11 @@ o `studioPublicationAuthorize` (o Worker pedindo para servir os arquivos Pro; co
 - Capa e endereço não passam por aqui: não executam código e ficam no ar mesmo com o jogo guardado.
 - Testes: `tests/studio-hosted-play.test.ts`, `studio-public-python.test.ts` (guardado sem ambiente) e
   `community-kids/tests/public-player.test.tsx` (a tela).
+- MP-27: `routes/multiplayer.ts` aceita `origin: { kind: 'publication', playId }`. Só o autor (o recibo
+  `readStudioPublicationOwner`); a revisão é a ativa (`resolve-metadata`); o Worker a prende à sala
+  (`room-pin`, `roomId` = UUID derivado da chave do navegador, da publicação e da revisão) e o BFF
+  manda ao serviço de salas o `pin` com as capacidades (fonte e lease). A chave da criação na borda é
+  `pub-<roomId>`. Teste: `tests/multiplayer-publication-room.test.ts` (Worker de verdade em memória).
 
 ## A sala da turma no tablet (Multiplayer na escola, 23/12/2026)
 

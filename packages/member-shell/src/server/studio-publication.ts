@@ -16,6 +16,10 @@ import {
   type StudioPublication,
   type StudioPythonPublication,
 } from '@sistemazero/core/studio'
+import {
+  type StudioRoomPinReply,
+  StudioRoomPinReplySchema,
+} from '@sistemazero/core/studio/artifact-authorization'
 import { pintaImageRequiredRuntimeFeature } from '@sistemazero/core/studio/pinta-image'
 import { assertLegacyStudioProjectMaterials } from '@sistemazero/core/studio/pinta-regional-reference'
 import {
@@ -190,6 +194,7 @@ type PublicationResponse =
   | { png: string }
   | { deleted: true }
   | { exists: boolean; disabled: boolean }
+  | StudioRoomPinReply
   | null
 export async function callStudioPublication(
   body: Record<string, unknown>,
@@ -274,6 +279,11 @@ export async function callStudioPublication(
     value.publication.playId === body.playId
   )
     return { source: value.source, publication: value.publication }
+  // MP-27: o pin da sala e as capacidades assinadas pelo Worker.
+  if (body.operation === 'room-pin') {
+    const pin = StudioRoomPinReplySchema.safeParse(value)
+    if (pin.success && pin.data.playId === body.playId) return pin.data
+  }
   throw new StudioPublicationError(502, 'O serviço devolveu uma publicação inválida.')
 }
 
