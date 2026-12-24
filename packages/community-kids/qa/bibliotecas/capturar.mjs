@@ -53,7 +53,7 @@ for (const nome of nomes) {
               ([construtor, g, r, v, caso]) =>
                 construtor
                   ? globalThis.eval(`enter(${g},${r},${v})`)
-                  : globalThis.eval(`enter(${caso})`),
+                  : globalThis.eval(`game=${g};enter(${caso})`),
               [faixa === 'construtor', g.numero - 1, r, v, caso],
             )
             // biome-ignore-end lint/security/noGlobalEval: fim do trecho.

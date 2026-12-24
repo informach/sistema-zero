@@ -50,14 +50,14 @@ function variante(t: Tentativa) {
   if (!v) throw Error('Variante desconhecida.')
   return v
 }
-const prova = (a: Atividade) => a.publicacao.interactionPolicy?.mode === 'assessment'
+const prova = (t: Tentativa) => variante(t).interactionPolicy?.mode === 'assessment'
 
 function ver(t: Tentativa) {
   const v = variante(t)
   const content = toLearnerActivityContent(t.atividade.publicacao, v.id)
   if (!content) throw Error('Sem conteúdo para a criança.')
   const encerrada = t.estado === 'completed'
-  const ehProva = prova(t.atividade)
+  const ehProva = prova(t)
   const interactions = v.steps.flatMap((step) => {
     const r = t.respostas.get(step.id)
     if (!r) return []
@@ -182,10 +182,10 @@ function semear(t: Tentativa, n: number) {
     t.respostas.set(step.id, {
       stepId: step.id,
       state,
-      result: prova(t.atividade) ? 'pending' : a.result,
-      ...(prova(t.atividade) ? { submitted: true } : {}),
-      feedback: prova(t.atividade) ? '' : a.feedback,
-      summary: prova(t.atividade) ? '' : a.summary,
+      result: prova(t) ? 'pending' : a.result,
+      ...(prova(t) ? { submitted: true } : {}),
+      feedback: prova(t) ? '' : a.feedback,
+      summary: prova(t) ? '' : a.summary,
       withSupport: false,
       recordedAt: agora(),
     })
@@ -203,7 +203,7 @@ function interagir(t: Tentativa, command: Record<string, unknown> & { stepId: st
   )
   const entregou = command.action === 'submit'
   const a = entregou ? evaluateActivityInteraction(step.workspace.interaction, command.state) : null
-  const emProva = prova(t.atividade)
+  const emProva = prova(t)
   t.respostas.set(command.stepId, {
     stepId: command.stepId,
     state: command.state,
