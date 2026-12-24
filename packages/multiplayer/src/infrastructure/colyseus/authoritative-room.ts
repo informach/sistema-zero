@@ -81,6 +81,12 @@ export interface AuthoritativeRoomDeps {
   /** Relógio de parede (ms) do prazo dos direitos; o `now` é o monotônico do tick e da posse. */
   wallClock?: () => number
   now?: () => number
+  /**
+   * MP-19: o relógio monotônico (ms) dos prazos de convivência da sala (vazia em 120 s, lobby
+   * parado em 300 s). O padrão é o `now`; só os testes o adiantam, sem mexer na posse, no tick nem
+   * no diário, que seguem o `now`.
+   */
+  deadlineClock?: () => number
   log?: (event: string, details?: Record<string, unknown>) => void
   /** MP-54: as medidas da sala (sem id de sala nem de pessoa: só tempos e bytes). */
   observe?: RoomObserver
@@ -182,6 +188,7 @@ export function planDelivery(input: {
 export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
   const now = deps.now ?? (() => performance.now())
   const wallClock = deps.wallClock ?? (() => Date.now())
+  const deadline = deps.deadlineClock ?? now
   const log = deps.log ?? (() => {})
   const observe = deps.observe ?? {}
 
@@ -258,8 +265,8 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       // A posse conta do instante de antes da abertura no banco (o mesmo relógio do processo).
       this.#lease = new LeaseGuard(limits.processLeaseMs, runtime.openedAt)
       this.#rights = new RightsWatch(runtime.opened.accessEnd, runtime.opened.recheckAt)
-      this.#lobbySince = now()
-      this.#emptySince = now()
+      this.#lobbySince = deadline()
+      this.#emptySince = deadline()
       this.#lastCheckpointSeq = runtime.authority.seq
       // Retomada (6.5): os lugares guardados esperam a volta pela borda; a varredura confere.
       // Na sala retomada o anfitrião já existia: se não voltar, a vez passa adiante.
@@ -695,7 +702,7 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       } else {
         await authority.restart()
         this.#ready.clear()
-        this.#lobbySince = now()
+        this.#lobbySince = deadline()
         void this.#phaseCheckpoint()
       }
       this.#broadcastInfo()
@@ -1002,14 +1009,16 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
         })
       )
         await this.#sweepSeats()
+      // MP-19: os prazos de convivência no relógio deles (o mesmo do processo fora dos testes).
+      const idleAt = deadline()
       if (live.size > 0 || this.#waiting) this.#emptySince = null
-      else this.#emptySince ??= at
-      if (this.#emptySince !== null && at - this.#emptySince >= limits.emptyRoomMs)
+      else this.#emptySince ??= idleAt
+      if (this.#emptySince !== null && idleAt - this.#emptySince >= limits.emptyRoomMs)
         return this.#end('empty', ROOM_CLOSE_CODES.ended, true)
       if (
         runtime.authority.status === 'lobby' &&
         this.#lobbySince !== null &&
-        at - this.#lobbySince >= limits.lobbyIdleMs
+        idleAt - this.#lobbySince >= limits.lobbyIdleMs
       )
         return this.#end('lobby-idle', ROOM_CLOSE_CODES.ended, true)
     }

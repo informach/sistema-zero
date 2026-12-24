@@ -281,6 +281,8 @@ export async function createRoomsServer(deps: {
   observe?: RoomObserver
   /** Só testes: o relógio de parede dos direitos (MP-25: o corte exato em T). */
   wallClock?: () => number
+  /** Só testes: o relógio dos prazos de sala vazia e lobby parado (MP-19). */
+  deadlineClock?: () => number
 }) {
   const gateway = new RoomGateway({ store: deps.store, factory: deps.factory })
   // Nenhum método de matchmaking pelo HTTP do Colyseus: salas nascem só pelo `RoomGateway`.
@@ -314,6 +316,7 @@ export async function createRoomsServer(deps: {
       log: deps.log,
       ...(deps.observe ? { observe: deps.observe } : {}),
       ...(deps.wallClock ? { wallClock: deps.wallClock } : {}),
+      ...(deps.deadlineClock ? { deadlineClock: deps.deadlineClock } : {}),
     }),
   )
   return {

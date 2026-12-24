@@ -190,6 +190,11 @@ export interface MultiplayerOverrides {
   capacityNode?: (node: CapacityNode) => CapacityNode
   /** Só testes: o relógio de parede dos direitos da sala aberta (MP-25: o corte exato em T). */
   wallClock?: () => number
+  /**
+   * Só testes: o relógio monotônico dos prazos de sala vazia e lobby parado (MP-19), para provar
+   * 120 s e 300 s sem esperar. A posse, o tick e o diário seguem o relógio do processo.
+   */
+  deadlineClock?: () => number
 }
 
 /** Pedido entre os nós: só o token interno; a identidade da borda vai quando é repasse. */
@@ -1049,6 +1054,7 @@ export function createApplication(
         log,
         observe: roomObserver,
         ...(overrides.wallClock ? { wallClock: overrides.wallClock } : {}),
+        ...(overrides.deadlineClock ? { deadlineClock: overrides.deadlineClock } : {}),
       })
       gateway = roomsServer.gateway
       const opened = roomsServer.gateway

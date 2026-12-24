@@ -216,6 +216,8 @@ export async function startRooms(
     policy?: HostingPolicy
     /** MP-25: o relógio de parede dos direitos da sala aberta (o padrão é o do processo). */
     wallClock?: () => number
+    /** MP-19: o relógio dos prazos de sala vazia e lobby parado (o padrão é o do processo). */
+    deadlineClock?: () => number
   } = {},
 ): Promise<RoomsHarness> {
   const shared = options.rig
@@ -274,6 +276,7 @@ export async function startRooms(
       ...(options.capacityNode ? { capacityNode: options.capacityNode } : {}),
       ...(options.policy ? { policy: options.policy } : {}),
       ...(options.wallClock ? { wallClock: options.wallClock } : {}),
+      ...(options.deadlineClock ? { deadlineClock: options.deadlineClock } : {}),
     },
   )
   try {
