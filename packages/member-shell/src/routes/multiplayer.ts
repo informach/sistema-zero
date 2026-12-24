@@ -520,11 +520,10 @@ export function createMultiplayerRoutes(deps: MultiplayerRoutesDeps) {
         }),
       )
     } catch (error) {
-      if (error instanceof StudioPublicationError)
-        return json(
-          { error: { code: error.status === 409 ? 'PUBLICATION_CHANGED' : 'SERVICE_UNAVAILABLE' } },
-          error.status === 409 ? 409 : error.status === 404 ? 404 : 503,
-        )
+      // Os códigos que o painel já sabe dizer: o jogo que sumiu é 404; a publicação que mudou no
+      // meio (409) ou o serviço fora pedem para tentar de novo (a nova tentativa lê a ativa).
+      if (error instanceof StudioPublicationError && error.status === 404)
+        return json({ error: { code: 'NOT_FOUND' } }, 404)
       return json({ error: { code: 'SERVICE_UNAVAILABLE' } }, 503)
     }
   }
