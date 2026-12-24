@@ -1,0 +1,86 @@
+{
+"an-celebrating": {
+"id": "16262547ccc338b1959f40ff08481cf1",
+"sha": "78f71cae2424cdd928f946b03bba0a9a9d0f9af840a53e19e1ada490174054e4"
+},
+"an-chest": {
+"id": "028b406963f146ffacb9567e2c8ceac3",
+"sha": "9c51d080e36a47f3ce146d2a0022f8b4c1440211e95a19d62ec6c9e91f74bd0a"
+},
+"an-chestOpen": {
+"id": "d092e8fb39dc1bd9a0d246a841162044",
+"sha": "217c94ebe6b8532045cf8653b66067bd29b511f12b9df1ab0f03fcf08f476a21"
+},
+"an-happy": {
+"id": "650758ecaf6086adc485dc5d8bb0c44b",
+"sha": "4b63120e7aaafc81724d2138504c2a9a7c4ba30cfe27eab884fea20e626adbf4"
+},
+"an-sleeping": {
+"id": "09c7e4acc7aa5f4c53dedf1a4e3b8b6b",
+"sha": "76177c73a0a8834f9ab6ad5882803c78d2411ab68978fa06a17212c0eab70869"
+},
+"an-speaking": {
+"id": "346624d82ed5a466a52f22e6315eed72",
+"sha": "f259f40b2521e29c2ce907c4f883a1d15ee029a6ba85ac297b37f63742f2fc98"
+},
+"an-thinking": {
+"id": "00d75f4976bc40fee10c9e751aa43b38",
+"sha": "402e4afe7319b0252635eafd26742e1d03f7db3f111c7b749d524ed7f89390b7"
+},
+"k-estrela": {
+"id": "73147fa2e3fbea0ebf65ac42fac38212",
+"sha": "9d84e8dac3ca6cd4e15b86dea1962b2871a6186b625b0f660c5995b2c1b5ef24"
+},
+"logo": {
+"id": "a0352bfb01e8f04fdbef3afe24d084a4",
+"sha": "59d97e7a510386e6e026801d3dc9267903f2dbdf226074cbffdace281c206496"
+},
+"marca-h": {
+"id": "1d9d9ab91c7433181d8fcab0ad4fbc24",
+"sha": "13c362657de03a3ef9802badf54df666b9137631bad9e5f402b06f2bcd0447b0"
+},
+"pag-Entrar": {
+"id": "b0f373e4009c90ff31efcab2ea785470",
+"sha": "95e3fe5f749f89e66473833658c785552f7b1525645ae4eec465c46623fc35c8"
+},
+"pag-Inicio": {
+"id": "55fd38dd75fd70e246274f64b61e01f7",
+"sha": "c78a007f267ffc3111f939ed693415ffeb0267de947ad9dae12573b570e7f687"
+},
+"rosto-debinha": {
+"id": "5c34cbaa5c006de9d7ecdae5a4f13fdb",
+"sha": "dfa30149e13f9758aab99909c233738688c542f73c6cefd50242152bea969e60"
+},
+"rosto-dede": {
+"id": "e654e01fa6d82168c35ede77422b7138",
+"sha": "fa6b54cd72cec9705dd21f7dc4c99940a17c22e113533b9c90ee6547c59ddbd0"
+},
+"rosto-helena": {
+"id": "b16d115db178aae4e9120e6df171c548",
+"sha": "9b78d257378f17a30955e8bbaab28c0ce1e1237ed971f5aa01f327de898bf714"
+},
+"rosto-julio": {
+"id": "485c3d7403f7fdb8577f3e90c27dfd3f",
+"sha": "8c0f274548afae73e94ba8eee904e670ae0259ae02a69482cee927f738ab2962"
+},
+"s-computacao-faisca-basico": {
+"id": "44c5fb4ca1ec754bed0966a2beadd80f",
+"sha": "26c15d81289843cf33b6526d0bf1765facdf30afffb137a364abeb5a30f8afa5"
+},
+"s-o-caminho-da-estrela": {
+"id": "1afd1f6bfbaacc437c08310b35930859",
+"sha": "4f9651e56aae62d7c304a8c27c22db39802e1c849f5b8d02f3be28e4c0c41c72"
+},
+"s-oi-gato": {
+"id": "896817c15d8981ecad143f8ab692dcf4",
+"sha": "50880f8972a91ba4bc8a93727a8a4bb089cfde1e0b7f1c1f6d410b946918a62c"
+},
+"s-pega-tres-estrelas": {
+"id": "cf65b6a05ade4fa36078597e290a492d",
+"sha": "f9b5ed641e444a246cb223cdd576c54f51963ca4422138fc5ab5b5f20763ce3b"
+},
+"s-toca-que-eu-pulo": {
+"id": "6f2bced24bf73e348005d4785f748693",
+"sha": "128ed0d80b140156670689cd935c54950df815f0c29bf78c0c8507ac2acfe3bf"
+}
+}

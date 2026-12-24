@@ -10,7 +10,7 @@ Um padrão só para toda a plataforma, com sete tamanhos. A peça, a cor, a pala
 1. **Uma função, uma peça.** Voltar é sempre o mesmo Voltar: na trilha, no mapa da biblioteca, no jogo e na ferramenta.
 2. **Uma escadinha.** Cada faixa é a anterior com poucos detalhes a mais. Nenhuma criança encontra outra plataforma no dia do aniversário.
 3. **As três bibliotecas são iguais entre si, e os cursos também.** Mapa, abertura, jogo e fim são a mesma tela em Matemática, Educação financeira e Computação.
-4. **O menu fica à vista** nas páginas, nos mapas, nos jogos e nas galerias. Na aula e com uma criação aberta ele começa recolhido, com a alça para voltar.
+4. **O menu é um só.** Fundo marinho e quadrados coloridos nas sete faixas; mudam os itens e o tamanho. Ele fica à vista nas páginas, nos mapas, nos jogos e nas galerias. Na aula e com uma criação aberta ele começa recolhido, com a alça para voltar.
 5. **Nada de texto sozinho na tela.** Espera, vazio, erro e fechado têm desenho, uma frase e um próximo passo.
 
 ## Cor
@@ -24,7 +24,7 @@ Um padrão só para toda a plataforma, com sete tamanhos. A peça, a cor, a pala
 
 ## Letra
 
-- Títulos em Baloo 2, texto e botões em Nunito. No Realizador os títulos também são em Nunito.
+- Títulos em Baloo 2, texto e botões em Nunito, nas sete faixas.
 - Cada faixa tem seis estilos: título, seção, cartão, texto, apoio e botão. Não existe tamanho fora deles.
 - Texto nunca abaixo de 16. Texto de apoio nunca abaixo de 14. Nome da barra do celular nunca abaixo de 12.
 - Frases curtas. Título em até duas linhas, sem corte com reticências.
@@ -32,7 +32,7 @@ Um padrão só para toda a plataforma, com sete tamanhos. A peça, a cor, a pala
 ## Forma
 
 - Tudo o que se toca tem canto redondo, linha e degrau. Ao apertar, a peça desce o tanto do degrau.
-- O canto e o degrau diminuem aos poucos da Faísca ao Realizador, que não tem degrau.
+- O canto e o degrau diminuem aos poucos até o Arquiteto. Dali em diante são os mesmos: nenhuma faixa fica sem cor e sem relevo.
 - Quem navega pelo teclado vê um contorno escuro de 3, afastado 4, em qualquer peça.
 - Um cartão não fica dentro de outro cartão.
 
@@ -40,7 +40,7 @@ Um padrão só para toda a plataforma, com sete tamanhos. A peça, a cor, a pala
 
 - Ícones Lucide, de traço. O traço nunca recebe preenchimento. Só tocar, pausar, parar, estrela, coração, fogo e raio podem ser cheios.
 - Um desenho tem um significado só. O rosto é Carinhas, o quebra-cabeça é Peças.
-- O Zappy é o animado, igual em todo lugar. O desenho 3D antigo não aparece mais.
+- O Zappy é o animado, igual em todo lugar, e aparece nas sete faixas. O desenho 3D antigo não aparece mais.
 - Helena, Júlio, Dedé e Debinha são em flat 2D e ocupam o lugar das crianças genéricas. A Vivi não aparece no Kids.
 - Sem emoji na tela.
 
@@ -71,13 +71,14 @@ Cada faixa tem tudo da anterior. A lista mostra só os detalhes que entram ou sa
 
 - Tudo tem Ouvir com a palavra, e cada tela pede uma coisa por vez.
 - Figuras fazem o papel das frases. Falar vem antes de escrever.
-- Menu com quatro itens: Início, Aprender, Criar e Meu espaço.
+- Menu com cinco itens: Início, Aprender, Criar, Mural e Meu espaço.
+- O Mural é para ver, jogar, tocar em "Gostei!" e mandar um recadinho escolhendo uma figura. Para mostrar um jogo, a criança chama um adulto.
 - Zappy grande nos balões, nas esperas e nas festas de tela cheia.
 - Galeria sem busca e sem arquivos. Meu espaço com três portas grandes.
 
 ### Explorador, 7 e 8 anos
 
-- Entra o Mural, com frases prontas.
+- No Mural, o recadinho passa de figura para frase pronta.
 - Entram os números: dias, moedas e o número de cada parada.
 - A aula troca as estrelas pela barra dividida em partes.
 - Nas ferramentas entram Refazer, mudar o nome e ver a caixa de 30 dias.
@@ -108,15 +109,12 @@ Cada faixa tem tudo da anterior. A lista mostra só os detalhes que entram ou sa
 
 ### Visionário, 15 a 17 anos
 
-- Fundo mais claro, linha fina e degrau de 2.
-- O quadrado colorido do menu vira ícone de traço.
-- O Zappy aparece pequeno, só nos vazios, nas esperas e no fim.
+- O visual é o do Arquiteto: o mesmo menu, as mesmas cores, o mesmo relevo e o Zappy.
 - Entram Proposta, Entrega e o portfólio. Cada lugar do mapa mostra uma barra de progresso.
 
 ### Realizador, 18 anos ou mais
 
-- Fundo branco, menu claro, sem degrau. Os títulos usam a letra do texto.
-- Sem Zappy nas páginas e nas festas, e sem papel picado.
+- O visual é o do Arquiteto: o mesmo menu, as mesmas cores, o mesmo relevo e o Zappy.
 - O mapa tem busca e pendentes à vista.
 - "Para o adulto" vira "Meu registro".
 - As quatro ferramentas (Estúdio, Pinta, Molda e Pensa) são as originais, com a galeria original, sem personalização de faixa. Toda função nova das ferramentas entra nelas também.
@@ -127,29 +125,32 @@ Medidas em pixels. "Botões maiores", em Apoios, usa os tamanhos da faixa anteri
 
 | Medida | Faísca | Explorador | Construtor | Inventor | Arquiteto | Visionário | Realizador |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Botão, Voltar, Fechar e linha do menu | 68 | 58 | 52 | 50 | 44 | 44 | 40 |
-| Botão principal da tela | 84 | 70 | 62 | 58 | 52 | 48 | 44 |
-| Ouvir e abas | 56 | 50 | 46 | 44 | 44 | 40 | 40 |
-| Quadrado colorido com ícone | 52 | 44 | 38 | 36 | 32 | 28 | 24 |
-| Ícone dentro do botão | 28 | 26 | 24 | 22 | 20 | 20 | 18 |
-| Parada do mapa e convite "Continuar" | 96 | 84 | 76 | 72 | 64 | 60 | 56 |
-| Zappy ao lado do balão | 118 | 100 | 84 | 72 | 60 | 48 | não tem |
-| Canto do botão | 22 | 18 | 16 | 15 | 14 | 12 | 10 |
-| Canto do cartão | 28 | 26 | 24 | 22 | 20 | 16 | 12 |
-| Canto da janela | 36 | 32 | 28 | 26 | 22 | 18 | 14 |
-| Altura do degrau | 5 | 5 | 4 | 4 | 4 | 2 | não tem |
-| Espessura da linha | 2 | 2 | 2 | 2 | 1,5 | 1 | 1 |
-| Espaço entre blocos da página | 30 | 28 | 26 | 24 | 22 | 20 | 18 |
-| Margem da página no computador | 52 | 48 | 44 | 40 | 40 | 36 | 32 |
-| Largura do menu | 276 | 268 | 260 | 252 | 240 | 232 | 232 |
-| Largura da janela | 880 | 736 | 680 | 640 | 600 | 560 | 520 |
-| Título da página | 56 | 48 | 44 | 42 | 38 | 34 | 30 |
-| Título de parte da página | 36 | 32 | 28 | 26 | 24 | 22 | 20 |
-| Nome no cartão | 24 | 22 | 21 | 20 | 19 | 18 | 17 |
+| Botão, Voltar, Fechar e linha do menu | 68 | 58 | 52 | 50 | 44 | 44 | 44 |
+| Botão principal da tela | 84 | 70 | 62 | 58 | 52 | 50 | 48 |
+| Ouvir e abas | 56 | 50 | 46 | 44 | 44 | 44 | 44 |
+| Quadrado colorido com ícone | 52 | 44 | 38 | 36 | 32 | 32 | 30 |
+| Ícone dentro do botão | 28 | 26 | 24 | 22 | 20 | 20 | 20 |
+| Parada do mapa e convite "Continuar" | 96 | 84 | 76 | 72 | 64 | 62 | 60 |
+| Selo da etapa e baú, na trilha | 112 | 96 | 88 | 84 | 76 | 74 | 72 |
+| Selo da etapa de agora | 144 | 112 | 104 | 98 | 90 | 88 | 86 |
+| Distância de uma etapa à outra no caminho | 260 | 228 | 210 | 198 | 184 | 180 | 176 |
+| Zappy ao lado do balão | 118 | 100 | 84 | 72 | 60 | 56 | 52 |
+| Canto do botão | 22 | 18 | 16 | 15 | 14 | 14 | 14 |
+| Canto do cartão | 28 | 26 | 24 | 22 | 20 | 20 | 20 |
+| Canto da janela | 36 | 32 | 28 | 26 | 22 | 22 | 22 |
+| Altura do degrau | 5 | 5 | 4 | 4 | 4 | 4 | 4 |
+| Espessura da linha | 2 | 2 | 2 | 2 | 1,5 | 1,5 | 1,5 |
+| Espaço entre blocos da página | 30 | 28 | 26 | 24 | 22 | 21 | 20 |
+| Margem da página no computador | 52 | 48 | 44 | 40 | 40 | 38 | 36 |
+| Largura do menu | 276 | 268 | 260 | 252 | 240 | 236 | 232 |
+| Largura da janela | 880 | 736 | 680 | 640 | 600 | 600 | 600 |
+| Título da página | 56 | 48 | 44 | 42 | 38 | 36 | 34 |
+| Título de parte da página | 36 | 32 | 28 | 26 | 24 | 23 | 22 |
+| Nome no cartão | 24 | 22 | 21 | 20 | 19 | 19 | 18 |
 | Texto | 20 | 19 | 18 | 17 | 16 | 16 | 16 |
-| Texto de apoio | 18 | 17 | 16 | 15 | 15 | 14 | 14 |
-| Letra do botão | 22 | 20 | 18 | 17 | 17 | 16 | 15 |
-| Letra do botão principal | 28 | 24 | 21 | 19 | 18 | 17 | 16 |
+| Texto de apoio | 18 | 17 | 16 | 15 | 15 | 15 | 15 |
+| Letra do botão | 22 | 20 | 18 | 17 | 17 | 17 | 16 |
+| Letra do botão principal | 28 | 24 | 21 | 19 | 18 | 18 | 17 |
 
 ## Como cada tela é montada
 
@@ -260,6 +261,88 @@ Toda tela passa por esta lista antes de ser mostrada.
 14. A pessoa sempre tem para onde ir: toda tela tem Voltar ou Fechar.
 15. A tela funciona no celular, no tablet e no computador, sem rolagem para o lado.
 
+## As páginas
+
+### Entrada
+
+Escolher quem vai usar, antes de a plataforma saber a faixa.
+
+#### De cima para baixo
+
+1. A marca
+2. A pergunta "Quem vai criar hoje?", com Ouvir
+3. O rosto e o nome de cada pessoa
+4. Entrar com o código e pedir ajuda
+
+#### O que muda por faixa
+
+| Faixa | O que muda |
+| --- | --- |
+| Faísca | É a mesma tela nas sete faixas. |
+| Explorador | Igual. |
+| Construtor | Igual. |
+| Inventor | Igual. |
+| Arquiteto | Igual. |
+| Visionário | Igual. |
+| Realizador | Igual. |
+
+#### Regras
+
+- Fundo marinho, o mesmo do menu.
+- O número secreto e o código usam o mesmo cartão branco.
+- Quando não dá certo, o contorno fica laranja, nunca vermelho.
+
+#### Outros estados desta página
+
+- O número secreto
+- O número secreto não é esse
+- Entrar com o código
+- O código não serviu
+- Ajuda para entrar
+- Um jogo que não abriu
+
+Eles estão desenhados no canvas de cada faixa.
+
+### Início
+
+Mostrar por onde continuar e o que já foi feito.
+
+#### De cima para baixo
+
+1. Alto: "Oi, nome!", Ouvir, números e Apoios
+2. Destaque com a aula de agora e um botão amarelo
+3. Seu dia: dias seguidos, missões e liga
+4. Minhas criações, com "Ver todas"
+5. Uma novidade
+6. O aviso de que a família acompanha
+
+#### O que muda por faixa
+
+| Faixa | O que muda |
+| --- | --- |
+| Faísca | Sem números no alto e sem missões. Uma figura grande por parte. |
+| Explorador | Entram dias seguidos, moedas, missões e liga. |
+| Construtor | Entram a frase embaixo do nome, o nome das partes da aula e "Ver o curso". |
+| Inventor | Quatro criações na fileira. Em dia de oficina, o convite fica acima de tudo. |
+| Arquiteto | O dia vira a semana, com meta. O destaque passa para um cartão branco, os números descem para o pé do menu e entra "Quer ir além?". |
+| Visionário | Igual ao Arquiteto. |
+| Realizador | Igual ao Arquiteto, sem o aviso da família. |
+
+#### Regras
+
+- Só um botão amarelo na página: o de continuar.
+- Se uma parte não vier, o recado fica no lugar dela e o resto funciona.
+
+#### Outros estados desta página
+
+- Início, na primeira vez
+- Início, com tudo feito
+- Início, quando uma parte não veio
+- Início, em dia de oficina
+
+Eles estão desenhados no canvas de cada faixa.
+
+
 ## Os componentes
 
 ### Navegação
@@ -277,11 +360,11 @@ Leva para a tela de cima, sempre no alto à esquerda, antes do título.
 
 - **Partes:** Quadrado branco com linha e degrau, seta de haste. Não existe versão redonda, creme, de vidro, em pílula ou só em texto.
 - **Texto:** Na tela aparece só a seta. O leitor de tela diz "Voltar para" e o nome do lugar.
-- **Para todos usarem:** É um link de verdade. No Realizador o desenho tem 40 e a área de toque, 44.
+- **Para todos usarem:** É um link de verdade.
 
 ##### O que muda por faixa
 
-Só o tamanho, o canto e o degrau. No Realizador não há degrau.
+Só o tamanho, o canto e o degrau.
 
 ##### No código
 
@@ -337,7 +420,7 @@ Diz onde a pessoa está, no mesmo lugar em todas as páginas.
 | Inventor | Igual ao Construtor. |
 | Arquiteto | O Ouvir sai da tela e volta com "Botão para ouvir" em Apoios. |
 | Visionário | Igual ao Arquiteto. |
-| Realizador | O título passa a usar a letra do texto (Nunito). |
+| Realizador | Igual ao Arquiteto. |
 
 ##### No código
 
@@ -363,13 +446,13 @@ Leva a qualquer parte da plataforma e fica sempre à esquerda.
 
 | Faixa | O que muda |
 | --- | --- |
-| Faísca | Quatro itens. |
-| Explorador | Entra Mural. |
+| Faísca | Cinco itens: Início, Aprender, Criar, Mural e Meu espaço. |
+| Explorador | Os mesmos cinco itens, menores. |
 | Construtor | Mural vira Comunidade, com grupos que abrem. "Me ajuda" vira "Como fazer". |
 | Inventor | Entra Oficinas. Só o grupo da página aberta fica aberto. |
 | Arquiteto | Menu mais estreito, com os números da semana no pé. |
-| Visionário | O quadrado colorido vira ícone de traço. |
-| Realizador | O menu fica claro. |
+| Visionário | O mesmo menu do Arquiteto. |
+| Realizador | O mesmo menu do Arquiteto. |
 
 ##### No código
 
@@ -393,7 +476,7 @@ Leva a qualquer parte da plataforma e fica sempre à esquerda.
 
 ##### O que muda por faixa
 
-Os itens da faixa e o tamanho. No Realizador a barra é clara, como o menu dele.
+Os itens da faixa e o tamanho. O fundo marinho e os quadrados coloridos são os mesmos nas sete faixas.
 
 ##### No código
 
@@ -411,7 +494,7 @@ Troca a lista que aparece, sem sair da página.
 
 ##### Como é
 
-- **Partes:** Trilho cinza; a aberta fica azul, com letra branca.
+- **Partes:** Caixa branca com degrau, a mesma de Caminho e Lista na trilha. A aberta fica azul, com letra branca.
 - **Texto:** Uma ou duas palavras. Para a trilha, sempre "Caminho" e "Lista".
 - **Para todos usarem:** A aberta é anunciada. As setas do teclado andam entre elas.
 
@@ -443,7 +526,7 @@ Cada função tem uma cor, um desenho e uma palavra, iguais nas sete faixas.
 
 ##### O que muda por faixa
 
-Só o tamanho, o canto e o degrau. No Realizador não há degrau. "Chamar um adulto" existe na Faísca e no Explorador; do Construtor em diante só aparece quando algo está fechado, e não aparece do Arquiteto em diante.
+Só o tamanho, o canto e o degrau. "Chamar um adulto" existe na Faísca e no Explorador; do Construtor em diante só aparece quando algo está fechado, e não aparece do Arquiteto em diante.
 
 ##### No código
 
@@ -604,8 +687,8 @@ Mostra um jogo, um desenho, um modelo ou um plano, com a arte em primeiro lugar.
 | Construtor | Mais colunas e a tabela como segunda forma de ver. |
 | Inventor | Igual ao Construtor, com a hora. |
 | Arquiteto | Cartão mais compacto. |
-| Visionário | Igual, com menos degrau. |
-| Realizador | Aparece em Minhas criações e no Mural. Dentro das ferramentas vale a galeria original. |
+| Visionário | Igual ao Arquiteto. |
+| Realizador | Igual ao Arquiteto, em Minhas criações e no Mural. Dentro das ferramentas vale a galeria original. |
 
 ##### No código
 
@@ -636,8 +719,8 @@ Mostra um jogo, um desenho, um modelo ou um plano, com a arte em primeiro lugar.
 | Construtor | Igual, com uma frase. |
 | Inventor | Igual ao Construtor. |
 | Arquiteto | Uma linha por porta. |
-| Visionário | Ícone de traço no lugar do quadrado. |
-| Realizador | Linha de lista. |
+| Visionário | Igual ao Arquiteto. |
+| Realizador | Igual ao Arquiteto. |
 
 ##### No código
 
@@ -692,8 +775,8 @@ Só o tamanho.
 | Construtor | Em lista, com letra. Figura quando ajuda. |
 | Inventor | Igual ao Construtor. |
 | Arquiteto | Lista mais compacta. |
-| Visionário | Igual. |
-| Realizador | Igual, sem degrau. |
+| Visionário | Igual ao Arquiteto. |
+| Realizador | Igual ao Arquiteto. |
 
 ##### No código
 
@@ -726,8 +809,8 @@ Mostra uma fala curta do Zappy ou de alguém da família.
 | Construtor | Ouvir só com o desenho. |
 | Inventor | Igual ao Construtor. |
 | Arquiteto | Só na instrução e no vazio. Sem Ouvir. |
-| Visionário | Só no vazio, com o Zappy pequeno. |
-| Realizador | Não tem balão: a frase vai direto na tela. |
+| Visionário | Igual ao Arquiteto. |
+| Realizador | Igual ao Arquiteto. |
 
 ##### No código
 
@@ -751,7 +834,7 @@ O Zappy guia, espera junto e comemora, sempre no desenho animado.
 
 ##### O que muda por faixa
 
-Diminui aos poucos: 118, 100, 84, 72, 60 e 48. No Realizador ele não aparece nas páginas nem nas festas; continua nas aulas, onde ensina.
+Diminui aos poucos: 118, 100, 84, 72, 60, 56 e 52. Aparece nas sete faixas.
 
 ##### No código
 
@@ -808,8 +891,8 @@ Pede uma decisão ou mostra algo curto sem sair da tela.
 | Construtor | Zappy menor e Ouvir só com o desenho. |
 | Inventor | Igual ao Construtor. |
 | Arquiteto | Sem figura. |
-| Visionário | Sem figura. |
-| Realizador | Sem figura e sem degrau. |
+| Visionário | Igual ao Arquiteto. |
+| Realizador | Igual ao Arquiteto. |
 
 ##### No código
 
@@ -841,7 +924,7 @@ Ocupa o lugar do que não apareceu e diz o próximo passo.
 | Inventor | Igual ao Construtor. |
 | Arquiteto | Cartão menor, sem Ouvir. |
 | Visionário | Igual ao Arquiteto. |
-| Realizador | Ícone no lugar do Zappy. |
+| Realizador | Igual ao Arquiteto. |
 
 ##### No código
 
@@ -865,7 +948,7 @@ Mostra que algo está abrindo e o que é.
 
 ##### O que muda por faixa
 
-Cena com o Zappy até o Inventor. Do Arquiteto em diante, cartão com uma linha que anda. No Realizador, sem o Zappy.
+Cena com o Zappy até o Inventor. Do Arquiteto em diante, cartão com o Zappy menor e uma linha que anda.
 
 ##### No código
 
@@ -921,7 +1004,7 @@ Comemora o que é raro, em tela cheia.
 | Inventor | Igual ao Construtor. |
 | Arquiteto | Cartão no meio da tela, com o resumo do que fez. |
 | Visionário | Igual ao Arquiteto. |
-| Realizador | Cartão com o resumo, sem Zappy e sem papel picado. |
+| Realizador | Igual ao Arquiteto. |
 
 ##### No código
 
@@ -1042,29 +1125,101 @@ Diz se deu certo e qual é o próximo passo.
 - **Parte de:** `faisca-aula.tsx` e `explorador-aula.tsx`
 - **Substitui:** As caixas de resposta de cada bloco
 
-#### Caminho da trilha
+#### Trilha
 
-Mostra a ordem das etapas, o que já foi feito e onde continuar.
+É o caminho que já existe no app: as etapas em ordem, com imagem, o que já foi feito, onde continuar e o baú no fim da unidade.
 
 ##### Quando usar
 
-- **Usar:** Na trilha, em todas as faixas. É o caminho que já existe da Faísca ao Inventor.
-- **Não usar:** Para lista sem ordem.
+- **Usar:** Em toda trilha, nas sete faixas, com o mesmo desenho.
+- **Não usar:** Para lista sem ordem. Também não se cria outro desenho de caminho para uma faixa: só o tamanho muda.
 
 ##### Como é
 
-- **Partes:** Nome da unidade, selo redondo, nome, "Começar" na etapa de agora, biblioteca e baú no caminho.
-- **Texto:** O nome da etapa fica sempre visível.
-- **Para todos usarem:** É uma lista em ordem; o estado é dito em texto.
+- **Partes:** Cartão da unidade, caminho em S com pontinhos, selo de cada etapa, nome ao lado, plaquinha roxa quando a etapa é biblioteca, "Começar" em cima da etapa de agora e baú do ediSVG no fim. Ao lado do caminho cabe a animação da unidade, também do ediSVG.
+- **Texto:** O nome da etapa fica sempre visível, sem corte.
+- **Para todos usarem:** É uma lista em ordem, e o estado é dito em texto. Com "Menos movimento", o baú e a animação ficam parados.
 
 ##### O que muda por faixa
 
-O desenho do caminho é o mesmo. Os selos ficam menores e mais próximos. Estrelas na Faísca, barra do Explorador em diante, e sem balanço no Realizador.
+Só o tamanho: selo, distância entre as etapas e letra. A curva, as cores e a ordem das peças são as mesmas.
 
 ##### No código
 
-- **Parte de:** `faisca-trilha.tsx` e `band-tracks/trail-step.tsx`
+- **Parte de:** `faisca-trilha.tsx`, `band-tracks/trail-step.tsx`, `band-tracks/track-chest.tsx`, `trail-unit-body.tsx` e `trilha.css`
 - **Substitui:** O zigue-zague do Arquiteto e a pilha de cartões do Visionário e do Realizador
+
+#### Alto da trilha
+
+Diz qual é a trilha, quanto já foi feito e deixa trocar entre Caminho e Lista.
+
+##### Quando usar
+
+- **Usar:** No começo de toda trilha aberta, embaixo do Voltar.
+- **Não usar:** No curso e na biblioteca.
+
+##### Como é
+
+- **Partes:** Bloco verde com o nome, o objetivo, o Ouvir e o andamento. Embaixo, Caminho ou Lista.
+- **Texto:** "2 de 7 feitos".
+- **Para todos usarem:** O andamento é lido em texto.
+
+##### O que muda por faixa
+
+Estrelas na Faísca e barra do Explorador em diante, como já é hoje. O resto só muda de tamanho.
+
+##### No código
+
+- **Parte de:** `FaiscaTrilha` e `TrailSwitch`
+- **Substitui:** O banner roxo do Inventor e os títulos soltos do Arquiteto em diante
+
+#### Selo da etapa
+
+A imagem redonda de cada curso ou biblioteca, que a pessoa reconhece sem precisar ler.
+
+##### Quando usar
+
+- **Usar:** No caminho, na lista e na janela da etapa.
+- **Não usar:** Como botão solto fora da trilha.
+
+##### Como é
+
+- **Partes:** Imagem, aro e bolinha: dourado com visto (feita), azul com anel (agora), cinza (a fazer).
+- **Texto:** O nome vem ao lado, nunca dentro do selo.
+- **Para todos usarem:** O selo é enfeite para o leitor de tela; o nome da etapa e o estado vêm no link.
+
+##### O que muda por faixa
+
+O tamanho. Os selos da Faísca já têm desenho próprio. As outras faixas ganham os delas no mesmo traço; até lá, vale o ícone que o app sugere pelo título.
+
+##### No código
+
+- **Parte de:** `TrailSeal` e `TrailBadgeArt`; os desenhos ficam em `docs/aulas-interativas/faisca/selos`
+- **Substitui:** 
+
+#### Baú da unidade
+
+Guarda o prêmio e abre quando a unidade termina.
+
+##### Quando usar
+
+- **Usar:** No fim de cada unidade da trilha e de cada módulo do curso.
+- **Não usar:** Para prêmio de missão ou de jogo.
+
+##### Como é
+
+- **Partes:** O baú do ediSVG em três estados: fechado (linha tracejada), pronto (aro dourado e "Abrir") e aberto.
+- **Texto:** "Baú da unidade", "Abre quando a unidade terminar", "Baú aberto".
+- **Para todos usarem:** O fechado não parece botão. O pronto é um botão de verdade.
+
+##### O que muda por faixa
+
+O tamanho. A abertura é a animação do ediSVG nas sete faixas.
+
+##### No código
+
+- **Parte de:** `track-chest.tsx`, `chest-icon.tsx` e as artes `chest` e `chestOpen` de `packages/edisvg`
+- **Substitui:** O baú antigo em Rive e a caixa cinza do Realizador
 
 ### Bibliotecas
 
@@ -1124,8 +1279,8 @@ A parada abre um jogo; o convite no alto leva direto para a parada certa.
 | Construtor | Os lugares mostram "2 de 5". |
 | Inventor | A parada mostra as três rodadas. |
 | Arquiteto | Cenário mais leve. Entra "Todas as paradas", com busca. |
-| Visionário | Barra de progresso em cada lugar. |
-| Realizador | Caminho com paradas menores, busca e pendentes à vista, sem Zappy. |
+| Visionário | O mesmo mapa, com uma barra de progresso em cada lugar. |
+| Realizador | O mesmo mapa, com busca e pendentes à vista. |
 
 ##### No código
 
@@ -1173,7 +1328,7 @@ Festeja e mostra o próximo passo.
 
 ##### O que muda por faixa
 
-A festa diminui aos poucos. No Visionário e no Realizador aparece o resumo do que foi feito.
+A festa diminui aos poucos. Do Visionário em diante aparece o resumo do que foi feito.
 
 ##### No código
 
@@ -1243,9 +1398,9 @@ Só o tamanho. No Realizador, dentro das ferramentas vale o aviso original.
 Nada muda no app antes de a proposta ser aprovada. Depois, esta é a ordem que dá resultado mais cedo e evita retrabalho.
 
 1. **Régua.** Completar `faixa-tokens.css` com as medidas novas da tabela (ouvir, ícone, parada, Zappy, cantos, letras, larguras).
-2. **Peças.** Uma versão de cada peça em `packages/ui`, lendo só a régua. As antigas passam a chamar a nova e depois saem.
+2. **Peças no código.** Criar a biblioteca de componentes descrita em "O design system no código", com a trava nos testes.
 3. **Consertos que a criança percebe já.** Voltar nos 15 mapas de Matemática; etapa da trilha abrindo o mapa; menu à vista nos jogos; desafio final na tela de jogo, sem a piscada; ícone preenchido; bico do balão; endereço novo das imagens do Zappy.
-4. **Moldura.** Menu, cabeçalho e barra do celular nas sete faixas.
+4. **Moldura.** Menu, cabeçalho e barra do celular nas sete faixas. O Mural entra no menu da Faísca, onde hoje não aparece.
 5. **Bibliotecas.** A barra e o pé, primeiro nas telas React. As caixas isoladas recebem a régua ao abrir.
 6. **Aprender, curso e aula.** O caminho em todas as faixas e a página única de curso.
 7. **Criar e ferramentas.** A galeria única e a barra das ferramentas, da Faísca ao Visionário. No Realizador, o Pensa passa a abrir na tela original, como já acontece com Estúdio, Pinta e Molda.
@@ -1254,3 +1409,16 @@ Nada muda no app antes de a proposta ser aprovada. Depois, esta é a ordem que d
 10. **Limpeza.** Apagar as peças trocadas e as telas que nenhuma página abre.
 
 Cada passo passa pela lista de acabamento, pelo celular e pelo tablet, e tem o desempenho medido antes e depois na staging.
+
+### O design system no código
+
+Hoje a mesma função tem vários componentes: o botão, o Voltar, a janela e o cabeçalho existem em versões da Faísca, do Explorador, do Arquiteto e das ferramentas. É por isso que cada tela nova inventa mais uma. O código passa a ter a mesma organização deste design system.
+
+- **Um lugar só.** As peças ficam em `packages/ui/src/kids`, uma por ficha e com o mesmo nome da ficha. Os aplicativos, a `member-shell` e as ferramentas (Estúdio, Pinta, Molda, Pensa) importam de lá.
+- **Variações fechadas.** Cada peça aceita só as variações da ficha, escritas no tipo. O botão, por exemplo, aceita os papéis da tabela de botões e nenhum outro. Não existe variação "Explorador" ou "Construtor".
+- **A faixa entra pela régua.** O tamanho vem das medidas `--fx-*` lidas do `data-band` da página. A peça não pergunta em que faixa está, a não ser no que a ficha diz que muda de forma, como estrelas ou barra no alto da trilha.
+- **As caixas isoladas das bibliotecas** (HTML, CSS e JavaScript em `public/`) usam um arquivo de estilo gerado a partir das mesmas peças. Ninguém copia o estilo à mão.
+- **Trocar e apagar.** A tela que passa a usar a peça nova apaga a antiga na mesma entrega. A entrega só termina quando a busca pelo componente antigo não encontra mais nada.
+- **Uma página de amostra** mostra todas as peças nas sete faixas, e as fotos dela são comparadas a cada mudança.
+- **Trava nos testes.** O CI reprova cor escrita à mão, medida fora da régua, botão, janela ou Voltar feitos na própria tela e arquivo novo com nome de faixa. As exceções que ainda existem ficam numa lista que só pode diminuir.
+- **Regra escrita** no `CLAUDE.md` do projeto: antes de criar uma peça, usar a que existe. Se faltar alguma, ela nasce primeiro no design system, nas sete faixas, e só depois na tela.

@@ -22,8 +22,8 @@ Pede uma decisão ou mostra algo curto sem sair da tela.
 | Construtor | Zappy menor e Ouvir só com o desenho. |
 | Inventor | Igual ao Construtor. |
 | Arquiteto | Sem figura. |
-| Visionário | Sem figura. |
-| Realizador | Sem figura e sem degrau. |
+| Visionário | Igual ao Arquiteto. |
+| Realizador | Igual ao Arquiteto. |
 
 ## No código
 

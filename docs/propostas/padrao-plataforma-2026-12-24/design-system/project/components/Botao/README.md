@@ -15,7 +15,7 @@ Cada função tem uma cor, um desenho e uma palavra, iguais nas sete faixas.
 
 ## O que muda por faixa
 
-Só o tamanho, o canto e o degrau. No Realizador não há degrau. "Chamar um adulto" existe na Faísca e no Explorador; do Construtor em diante só aparece quando algo está fechado, e não aparece do Arquiteto em diante.
+Só o tamanho, o canto e o degrau. "Chamar um adulto" existe na Faísca e no Explorador; do Construtor em diante só aparece quando algo está fechado, e não aparece do Arquiteto em diante.
 
 ## No código
 

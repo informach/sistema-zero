@@ -15,7 +15,7 @@ O Zappy guia, espera junto e comemora, sempre no desenho animado.
 
 ## O que muda por faixa
 
-Diminui aos poucos: 118, 100, 84, 72, 60 e 48. No Realizador ele não aparece nas páginas nem nas festas; continua nas aulas, onde ensina.
+Diminui aos poucos: 118, 100, 84, 72, 60, 56 e 52. Aparece nas sete faixas.
 
 ## No código
 

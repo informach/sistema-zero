@@ -22,8 +22,8 @@
 | Construtor | Igual, com uma frase. |
 | Inventor | Igual ao Construtor. |
 | Arquiteto | Uma linha por porta. |
-| Visionário | Ícone de traço no lugar do quadrado. |
-| Realizador | Linha de lista. |
+| Visionário | Igual ao Arquiteto. |
+| Realizador | Igual ao Arquiteto. |
 
 ## No código
 

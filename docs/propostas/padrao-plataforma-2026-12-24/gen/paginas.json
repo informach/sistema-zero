@@ -1,0 +1,137 @@
+[
+ {
+  "id": "PaginaEntrar",
+  "arq": "Entrar",
+  "faisca": "Entrar",
+  "regras": [
+   "Fundo marinho, o mesmo do menu.",
+   "O número secreto e o código usam o mesmo cartão branco.",
+   "Quando não dá certo, o contorno fica laranja, nunca vermelho."
+  ],
+  "estados": [
+   "O número secreto",
+   "O número secreto não é esse",
+   "Entrar com o código",
+   "O código não serviu",
+   "Ajuda para entrar",
+   "Um jogo que não abriu"
+  ],
+  "nome": "Entrada",
+  "grupo": "Chegar",
+  "para": "Escolher quem vai usar, antes de a plataforma saber a faixa.",
+  "ordem": [
+   "A marca",
+   "A pergunta \"Quem vai criar hoje?\", com Ouvir",
+   "O rosto e o nome de cada pessoa",
+   "Entrar com o código e pedir ajuda"
+  ],
+  "muda": {
+   "faisca": "É a mesma tela nas sete faixas.",
+   "explorador": "Igual.",
+   "construtor": "Igual.",
+   "inventor": "Igual.",
+   "arquiteto": "Igual.",
+   "visionario": "Igual.",
+   "realizador": "Igual."
+  },
+  "fotos": {
+   "faisca": {
+    "y": 0,
+    "h": 450
+   },
+   "explorador": {
+    "y": 450,
+    "h": 450
+   },
+   "construtor": {
+    "y": 900,
+    "h": 450
+   },
+   "inventor": {
+    "y": 1350,
+    "h": 450
+   },
+   "arquiteto": {
+    "y": 1800,
+    "h": 450
+   },
+   "visionario": {
+    "y": 2250,
+    "h": 450
+   },
+   "realizador": {
+    "y": 2700,
+    "h": 450
+   }
+  },
+  "larg": 720,
+  "alt": 1661
+ },
+ {
+  "id": "PaginaInicio",
+  "arq": "Inicio",
+  "faisca": "Inicio",
+  "regras": [
+   "Só um botão amarelo na página: o de continuar.",
+   "Se uma parte não vier, o recado fica no lugar dela e o resto funciona."
+  ],
+  "estados": [
+   "Início, na primeira vez",
+   "Início, com tudo feito",
+   "Início, quando uma parte não veio",
+   "Início, em dia de oficina"
+  ],
+  "nome": "Início",
+  "grupo": "Aprender",
+  "para": "Mostrar por onde continuar e o que já foi feito.",
+  "ordem": [
+   "Alto: \"Oi, nome!\", Ouvir, números e Apoios",
+   "Destaque com a aula de agora e um botão amarelo",
+   "Seu dia: dias seguidos, missões e liga",
+   "Minhas criações, com \"Ver todas\"",
+   "Uma novidade",
+   "O aviso de que a família acompanha"
+  ],
+  "muda": {
+   "faisca": "Sem números no alto e sem missões. Uma figura grande por parte.",
+   "explorador": "Entram dias seguidos, moedas, missões e liga.",
+   "construtor": "Entram a frase embaixo do nome, o nome das partes da aula e \"Ver o curso\".",
+   "inventor": "Quatro criações na fileira. Em dia de oficina, o convite fica acima de tudo.",
+   "arquiteto": "O dia vira a semana, com meta. O destaque passa para um cartão branco, os números descem para o pé do menu e entra \"Quer ir além?\".",
+   "visionario": "Igual ao Arquiteto.",
+   "realizador": "Igual ao Arquiteto, sem o aviso da família."
+  },
+  "fotos": {
+   "faisca": {
+    "y": 0,
+    "h": 788
+   },
+   "explorador": {
+    "y": 788,
+    "h": 728
+   },
+   "construtor": {
+    "y": 1516,
+    "h": 720
+   },
+   "inventor": {
+    "y": 2236,
+    "h": 654
+   },
+   "arquiteto": {
+    "y": 2890,
+    "h": 669
+   },
+   "visionario": {
+    "y": 3559,
+    "h": 661
+   },
+   "realizador": {
+    "y": 4220,
+    "h": 573
+   }
+  },
+  "larg": 720,
+  "alt": 2424
+ }
+]
