@@ -11,10 +11,13 @@ const cssPath = resolve(app, 'src/app/globals.css')
 const styles = await postcss([tailwind()]).process(await Bun.file(cssPath).text(), {
   from: cssPath,
 })
+// As entradas compartilham o player e podem carregar o Link do Next. No navegador
+// isolado não há process. Compile só o modo, sem incorporar variáveis do servidor.
+const define = { 'process.env.NODE_ENV': JSON.stringify('production'), 'process.env': '{}' }
 const bundle = await Bun.build({
   entrypoints: [resolve(import.meta.dir, 'client.tsx')],
   target: 'browser',
-  define: { 'process.env.NODE_ENV': JSON.stringify('production') },
+  define,
 })
 if (!bundle.success) throw new Error(bundle.logs.join('\n'))
 const script = bundle.outputs.find((output) => output.path.endsWith('.js'))
@@ -22,7 +25,7 @@ if (!script) throw new Error('Bundle da experiência não foi gerado')
 const projectPlayBundle = await Bun.build({
   entrypoints: [resolve(import.meta.dir, 'project-play-client.tsx')],
   target: 'browser',
-  define: { 'process.env.NODE_ENV': JSON.stringify('production') },
+  define,
 })
 if (!projectPlayBundle.success) throw new Error(projectPlayBundle.logs.join('\n'))
 const projectPlayScript = projectPlayBundle.outputs.find((output) => output.path.endsWith('.js'))
@@ -30,7 +33,7 @@ if (!projectPlayScript) throw new Error('Bundle do jogo pronto não foi gerado')
 const authoringBundle = await Bun.build({
   entrypoints: [resolve(import.meta.dir, 'project-play-authoring-client.tsx')],
   target: 'browser',
-  define: { 'process.env.NODE_ENV': JSON.stringify('production') },
+  define,
 })
 if (!authoringBundle.success) throw new Error(authoringBundle.logs.join('\n'))
 const authoringScript = authoringBundle.outputs.find((output) => output.path.endsWith('.js'))
@@ -39,7 +42,7 @@ const authoringStyles = authoringBundle.outputs.find((output) => output.path.end
 const lessonVideoBundle = await Bun.build({
   entrypoints: [resolve(import.meta.dir, 'lesson-video-client.tsx')],
   target: 'browser',
-  define: { 'process.env.NODE_ENV': JSON.stringify('production') },
+  define,
 })
 if (!lessonVideoBundle.success) throw new Error(lessonVideoBundle.logs.join('\n'))
 const lessonVideoScript = lessonVideoBundle.outputs.find((output) => output.path.endsWith('.js'))
@@ -47,10 +50,7 @@ if (!lessonVideoScript) throw new Error('Bundle da aula com vídeo não foi gera
 const trailBundle = await Bun.build({
   entrypoints: [resolve(import.meta.dir, 'trail-animation-client.tsx')],
   target: 'browser',
-  define: {
-    'process.env.NODE_ENV': JSON.stringify('production'),
-    'process.env': '{}',
-  },
+  define,
   plugins: [
     {
       name: 'server-component-fixture',
@@ -68,7 +68,7 @@ if (!trailBundle.success) throw new Error(trailBundle.logs.join('\n'))
 const quizBundle = await Bun.build({
   entrypoints: [resolve(import.meta.dir, 'quiz-zappy-client.tsx')],
   target: 'browser',
-  define: { 'process.env.NODE_ENV': JSON.stringify('production'), 'process.env': '{}' },
+  define,
 })
 if (!quizBundle.success) throw new Error(quizBundle.logs.join('\n'))
 const quizScript = quizBundle.outputs.find((output) => output.path.endsWith('.js'))
@@ -76,7 +76,7 @@ if (!quizScript) throw new Error('Bundle do quiz não foi gerado')
 const mascotBundle = await Bun.build({
   entrypoints: [resolve(import.meta.dir, 'mascot-idle-client.tsx')],
   target: 'browser',
-  define: { 'process.env.NODE_ENV': JSON.stringify('production'), 'process.env': '{}' },
+  define,
 })
 if (!mascotBundle.success) throw new Error(mascotBundle.logs.join('\n'))
 const mascotScript = mascotBundle.outputs.find((output) => output.path.endsWith('.js'))
@@ -84,7 +84,7 @@ if (!mascotScript) throw new Error('Bundle do mascote não foi gerado')
 const facaVoceBundle = await Bun.build({
   entrypoints: [resolve(import.meta.dir, 'faca-voce-client.tsx')],
   target: 'browser',
-  define: { 'process.env.NODE_ENV': JSON.stringify('production'), 'process.env': '{}' },
+  define,
 })
 if (!facaVoceBundle.success) throw new Error(facaVoceBundle.logs.join('\n'))
 const facaVoceScript = facaVoceBundle.outputs.find((output) => output.path.endsWith('.js'))
