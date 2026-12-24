@@ -138,6 +138,7 @@ export function ExploradorQuadros({
         >
           <VectorFrameSvg
             width={asset.frameWidth}
+            face={asset.carinha}
             height={asset.frameHeight}
             shapes={frame as VectorFrame}
             className="pin-faisca-quadro__svg"
@@ -204,6 +205,7 @@ export function ExploradorTocador(): JSX.Element | null {
     >
       <VectorFrameSvg
         width={dados.asset.frameWidth}
+        face={dados.asset.carinha}
         height={dados.asset.frameHeight}
         shapes={frame}
         className="pin-faisca-tocador__svg"

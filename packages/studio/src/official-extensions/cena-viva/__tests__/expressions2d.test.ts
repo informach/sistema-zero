@@ -10,7 +10,7 @@ const ready = (second: boolean) =>
   Object.fromEntries(actors.map((a) => [a.value, cenaRuntimeArtUrl(second ? a.svg2! : a.svg)]))
 
 // Exercita a pintura real da vista. O canvas de teste registra cada imagem separada.
-function painter(zappy = svgDataUrl(CENA_ZAPPY_SHEET)) {
+function painter(zappy = svgDataUrl(CENA_ZAPPY_SHEET), hasFace = false) {
   const drawn: string[] = []
   const ctx = new Proxy(
     { drawImage: (img: { src: string }) => drawn.push(img.src) },
@@ -22,8 +22,9 @@ function painter(zappy = svgDataUrl(CENA_ZAPPY_SHEET)) {
     'ASSETS',
     'FACES',
     'ctx',
+    'hasFace',
     `var P = {}, actorCell = function () {return {col:0,row:0,hop:0};};
-    var frameRect = function () {}, poseTilt = function () {return 0;};
+    var frameRect = function () {if(hasFace)return {hasFace:true,sx:0,sy:0,sw:80,sh:80};}, poseTilt = function () {return 0;};
     var thumbUrl = function (name) {return READY[name] || ASSETS[name];};
     var G = {loadImage:function (url) {return {loaded:true,img:{src:url,naturalWidth:80,naturalHeight:80}};}};
     ${cenaView2DSource}
@@ -36,6 +37,7 @@ function painter(zappy = svgDataUrl(CENA_ZAPPY_SHEET)) {
     { zappy },
     Object.fromEntries(faces.map((f) => [f, `icone:${f}`])),
     ctx,
+    hasFace,
   )
   return (name: string, frame: number, face: string) => {
     drawn.length = 0
@@ -66,6 +68,12 @@ describe('Carinha no palco 2D', () => {
       }
     })
   }
+
+  test('uma carinha do Pinta já ocupa o rosto e dispensa o balão', () => {
+    const custom = 'data:image/png;base64,AAAA'
+    const paint = painter(custom, true)
+    for (const face of faces) expect(paint('zappy', 2, face)).toEqual([custom])
+  })
 
   test('um desenho próprio chamado zappy continua intacto, mesmo com o mesmo tamanho', () => {
     const custom = svgDataUrl(CENA_ZAPPY_SHEET.replace('#111215', '#111217'))

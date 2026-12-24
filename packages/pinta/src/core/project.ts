@@ -1,3 +1,4 @@
+import { type CharacterFace, faceField } from '@sistemazero/core/character-face'
 /**
  * Modelo de dados do Pinta: os ASSETS que a criança desenha. Cada asset é um
  * registro independente no IndexedDB (ver src/state/persistence.ts) — não há
@@ -297,6 +298,7 @@ export type PintaPixelFrame = PintaBitmap[]
 export type PintaPixelAnimation = PintaAnimation<PintaPixelFrame>
 
 export interface PixelSpriteAsset extends PintaAssetBase {
+  carinha?: CharacterFace
   kind: 'pixel-sprite'
   frameWidth: number
   frameHeight: number
@@ -1145,6 +1147,7 @@ export function normalizeObjectPropertyKey(input: string): string | null {
 }
 
 export interface VectorSpriteAsset extends PintaAssetBase {
+  carinha?: CharacterFace
   kind: 'vector-sprite'
   /** O quadro rasteriza 1:1 na spritesheet — este É o tamanho do sprite no jogo. */
   frameWidth: number
@@ -2523,6 +2526,7 @@ function sanitizeConstrutorVector(
   const asset = {
     ...base,
     ...body,
+    ...(kind === 'vector-sprite' ? faceField(record) : {}),
     ...(versions ? { versions } : {}),
     ...work,
     ...sanitizeArquitetoField(record),
@@ -2585,6 +2589,7 @@ export function sanitizePintaAsset(raw: unknown): PintaAsset | null {
           ...animation,
           frames: animation.frames.map((cels) => alignCels(cels, layers.length, frame)),
         })),
+        ...faceField(record),
         ...pixelVersionsField(record, 'pixel-sprite'),
         ...sanitizePixelWork(record),
       }

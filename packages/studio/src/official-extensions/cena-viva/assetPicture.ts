@@ -93,7 +93,8 @@ function singlePose(body: string, pose: number, card = false) {
 
 export function drawingPoseCount({ width, height, sprite }: Drawing) {
   if (!width || !height || !sprite?.frameW || !sprite.frameH) return 1
-  const cells = Math.floor(width / sprite.frameW) * Math.floor(height / sprite.frameH)
+  const cells =
+    Math.floor(width / sprite.frameW) * (sprite.faceRows ?? Math.floor(height / sprite.frameH))
   const used = sprite.animations.reduce((end, animation) => Math.max(end, animation.to + 1), 0)
   return Math.max(1, Math.min(4, cells, used || cells))
 }
@@ -102,7 +103,7 @@ function poseFrame({ width, height, sprite }: Drawing, pose: number) {
   if (!width || !height || !sprite?.frameW || !sprite.frameH) return
   const { frameW: w, frameH: h } = sprite
   const cols = Math.floor(width / w)
-  if (cols * Math.floor(height / h) < Math.max(2, pose)) return
+  if (cols * (sprite.faceRows ?? Math.floor(height / h)) < Math.max(2, pose)) return
   const index = pose - 1
   return { x: (index % cols) * w, y: Math.floor(index / cols) * h, w, h, width, height }
 }
