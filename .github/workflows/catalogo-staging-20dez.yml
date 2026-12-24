@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'ebd77bfb9cf1ad00642f47af7a8ef9476c8fe4f5'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '1689456f3af5aad67201a9ee598a6d661f3b036c'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -195,8 +195,10 @@ jobs:
            const assertContent=x=>{
             check(same(varr(x),varr(now))&&x.title===now.title&&x.blocks.filter(video).length===count,'conteudo')
             if(!write&&math&&n===1&&x===pub){
-             const info=q=>[q.attachments?.length??0,q.blocks.map(b=>b.content?.kind??b.kind).join('|')]; result.meta=[info(base),info(pub),info(now)]
-             check((pub.attachments??[]).length===(now.attachments??[]).length&&same(pub.blocks.map(b=>b.content.kind),now.blocks.map(b=>b.content.kind)),'anexo')
+             const keys=q=>q.attachments.map(a=>a.url).sort()
+             const refs=q=>q.blocks.filter(b=>b.content.kind==='materials').flatMap(b=>b.content.items.filter(a=>a.kind==='file').map(a=>q.attachments.find(x=>x.id===a.attachmentId)?.url))
+             result.meta=[same(keys(base),keys(pub)),refs(base).length,refs(pub).length,same(refs(base),refs(pub)),pub.attachments.map(a=>a.sizeBytes)]
+             check(same(keys(base),keys(pub))&&same(refs(base),refs(pub))&&refs(pub).every(Boolean)&&pub.attachments.length===4,'anexo')
             }else check(same(x.attachments,base.attachments),'anexo')
             const ids=x.blocks.filter(b=>b.content.kind==='interactive'||video(b)).map(b=>b.id)
             check(ids.every(id=>x.sections.some(s=>s.completion?.blockIds.includes(id))),'criterios')
