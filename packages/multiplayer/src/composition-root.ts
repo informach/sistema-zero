@@ -16,6 +16,7 @@ import {
   resolveActiveCapacity,
 } from './application/operations/capacity-policy'
 import { CapacityReportService } from './application/operations/capacity-report.service'
+import { CLOCK_SKEW_CHECK_INTERVAL_MS, ClockSkewWatch } from './application/operations/clock-skew'
 import {
   type DrainingRoom,
   type DrainReport,
@@ -187,6 +188,8 @@ export interface MultiplayerOverrides {
    * baixo (o kernel cheio no começo da partida), que a admissão normalmente não deixa acontecer.
    */
   capacityNode?: (node: CapacityNode) => CapacityNode
+  /** Só testes: o relógio de parede dos direitos da sala aberta (MP-25: o corte exato em T). */
+  wallClock?: () => number
 }
 
 /** Pedido entre os nós: só o token interno; a identidade da borda vai quando é repasse. */
@@ -514,7 +517,19 @@ export function createApplication(
   let drained: Promise<DrainReport> | undefined
   // MP-55: depois de restaurar um backup, o nó só fica pronto com as lápides de volta no banco.
   let tombstonesReady = false
-  const accepting = () => started && tombstonesReady && !draining && (!heartbeat || heartbeat.fresh)
+  // MP-25: o fim do direito é decidido no relógio do processo; fora do relógio do banco, o nó
+  // não fica pronto (sem salas novas nem admissões) até realinhar.
+  const clockWatch = new ClockSkewWatch({
+    databaseNow: async () => {
+      const [row] = await client<{ ms: number }[]>`
+        select (extract(epoch from clock_timestamp()) * 1000)::float8 as ms`
+      return Number(row?.ms)
+    },
+    log,
+  })
+  let clockCheck: ReturnType<typeof setInterval> | undefined
+  const accepting = () =>
+    started && tombstonesReady && !draining && clockWatch.ok && (!heartbeat || heartbeat.fresh)
   const routing = new NodeRoutingService({
     store: baseRuntime,
     registry,
@@ -1019,19 +1034,21 @@ export function createApplication(
             }
           : {}),
       })
+      const roomRights = new RoomRightsService({
+        policy,
+        store: runtime,
+        participants: invitations,
+        clock: overrides.clock ?? (() => new Date()),
+      })
       roomsServer = await createRoomsServer({
         store: runtime,
         factory,
         http: handle,
         admission,
-        rights: new RoomRightsService({
-          policy,
-          store: runtime,
-          participants: invitations,
-          clock: overrides.clock ?? (() => new Date()),
-        }),
+        rights: roomRights,
         log,
         observe: roomObserver,
+        ...(overrides.wallClock ? { wallClock: overrides.wallClock } : {}),
       })
       gateway = roomsServer.gateway
       const opened = roomsServer.gateway
@@ -1043,6 +1060,8 @@ export function createApplication(
           blobs: recoveryStorage.blobs,
           cipher: recoveryStorage.cipher,
           adopt: (recovered) => opened.adopt(recovered),
+          rights: roomRights,
+          ...(overrides.wallClock ? { wallClock: overrides.wallClock } : {}),
           log,
         })
       await roomsServer.listen(env.PORT, env.HOST)
@@ -1051,6 +1070,8 @@ export function createApplication(
       // segue não pronto e a fila da exclusão tenta de novo a cada minuto.
       if (listableBlobs) await reconcileTombstones()
       else tombstonesReady = true
+      await clockWatch.check()
+      clockCheck = setInterval(() => void clockWatch.check(), CLOCK_SKEW_CHECK_INTERVAL_MS)
       started = true
       if (registry) heartbeat = new NodeHeartbeat({ registry, describe, log })
       // O primeiro anúncio antes de dizer "pronto"; falhou, o nó segue não pronto e tenta de novo.
@@ -1213,6 +1234,7 @@ export function createApplication(
       if (purgeSweep) clearInterval(purgeSweep)
       if (privacySweep) clearInterval(privacySweep)
       if (tombstoneSweep) clearInterval(tombstoneSweep)
+      if (clockCheck) clearInterval(clockCheck)
       for (const timer of [usageSample, usageFlush, capacityCheck, budgetCheck])
         if (timer) clearInterval(timer)
       stopClosedRoomWatch?.()

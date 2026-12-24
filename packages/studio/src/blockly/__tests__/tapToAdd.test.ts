@@ -84,6 +84,26 @@ describe('tocar para pôr: a pilha que cresce não cobre a vizinha', () => {
     expect(at.bottom <= wide.top || at.top >= wide.bottom).toBe(true)
   })
 
+  test('uma coluna longa mantém a ordem mesmo se o Blockly devolver as pilhas ao contrário', () => {
+    const column = Array.from({ length: 200 }, (_, i) => box(0, 100 + i * 120, 200, 200 + i * 120))
+    const steps = makeRoomBelow(box(0, 0, 200, 180), column.reverse())
+    expect(steps).toEqual(column.map((_, i) => ({ dx: 0, dy: 120 + (199 - i) * 20 })))
+    expect(column[199]!.top).toBe(100)
+  })
+
+  test('o deslocamento lateral respeita a pilha mais alta e deixa as distantes intactas', () => {
+    const others = [box(120, 40, 220, 200), box(240, 10, 390, 190), box(650, 200, 750, 350)]
+    expect(makeRoomBelow(box(0, 40, 200, 180), others)).toEqual([{ dx: 120, dy: 190 }, null, null])
+  })
+
+  test('ao descer depois de um deslocamento lateral, a vizinha também evita a pilha original', () => {
+    const others = [box(300, 100, 410, 350), box(420, 150, 560, 250)]
+    expect(makeRoomBelow(box(200, 300, 450, 500), others)).toEqual([
+      { dx: 190, dy: 0 },
+      { dx: 0, dy: 390 },
+    ])
+  })
+
   test('na mesma altura, a vizinha vai para a direita', () => {
     expect(makeRoomBelow(box(40, 40, 380, 200), [box(340, 40, 600, 200)])).toEqual([
       { dx: 80, dy: 0 },

@@ -162,37 +162,49 @@ export function makeRoomBelow(
   others: readonly Box[],
   gap = GAP,
 ): ({ dx: number; dy: number } | null)[] {
-  const now = others.map((box) => ({ ...box }))
-  const moved = new Set<number>()
-  // Cada volta assenta pelo menos uma vizinha: não há como precisar de mais voltas que pilhas.
-  for (let pass = 0; pass <= now.length; pass++) {
-    let settled = true
-    for (const [i, box] of now.entries()) {
-      const over = [
-        grown,
-        // Quem andou não pode parar em cima de ninguém, nem ficar embaixo de outra que andou.
-        ...now.filter(
-          (other, j) =>
-            j !== i &&
-            (moved.has(i) || moved.has(j)) &&
-            (other.top < box.top || (other.top === box.top && j < i)),
-        ),
-      ].find((other) => overlaps(other, box))
-      if (!over) continue
-      const dx = over === grown && box.top - over.top < gap ? over.right + gap - box.left : 0
-      const dy = dx ? 0 : over.bottom + gap - box.top
-      box.left += dx
-      box.right += dx
-      box.top += dy
-      box.bottom += dy
-      moved.add(i)
-      settled = false
+  const result = others.map<{ dx: number; dy: number } | null>(() => null)
+  if (!others.some((box) => overlaps(grown, box))) return result
+
+  // A ordem do Blockly muda com o último toque. Percorra de cima para baixo, mantendo
+  // cada coluna na ordem original mesmo se o primeiro deslocamento for muito longo.
+  const order = others
+    .map((_, i) => i)
+    .sort((a, b) => others[a]!.top - others[b]!.top || others[a]!.left - others[b]!.left)
+  const placed: Box[] = [grown]
+  const moved: Box[] = []
+  for (const i of order) {
+    const original = others[i]!
+    let box = original
+    const hit = overlaps(grown, box)
+    if (hit || moved.some((other) => overlaps(other, original))) {
+      box = { ...original }
+      if (hit) {
+        if (box.top - grown.top < gap) {
+          const dx = grown.right + gap - box.left
+          box.left += dx
+          box.right += dx
+        } else {
+          box.top = grown.bottom + gap
+          box.bottom += box.top - original.top
+        }
+      }
+      // Quem já foi posicionado está em ordem de altura final. Basta uma passagem,
+      // pois o deslocamento vertical sempre aumenta e nunca volta a uma pilha anterior.
+      for (const other of placed) {
+        if (other.top >= box.bottom) break
+        if (!overlaps(other, box)) continue
+        const dy = other.bottom + gap - box.top
+        box.top += dy
+        box.bottom += dy
+      }
+      moved.push(box)
+      result[i] = { dx: box.left - original.left, dy: box.top - original.top }
     }
-    if (settled) break
+    let at = placed.length
+    while (at > 0 && placed[at - 1]!.top > box.top) at--
+    placed.splice(at, 0, box)
   }
-  return now.map((box, i) =>
-    moved.has(i) ? { dx: box.left - others[i]!.left, dy: box.top - others[i]!.top } : null,
-  )
+  return result
 }
 
 /** Rola só o necessário para a pilha inteira ficar à vista, fora do canto do zoom. */

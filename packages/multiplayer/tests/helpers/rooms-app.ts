@@ -24,6 +24,7 @@ import {
 } from '../../src/composition-root'
 import type { MultiplayerActor } from '../../src/domain/actor'
 import type { CheckpointBlobStore } from '../../src/domain/ports/checkpoint-blob-store.port'
+import type { HostingPolicy } from '../../src/domain/ports/hosting-policy.port'
 import type { PlayPeople } from '../../src/domain/ports/play-people.port'
 import type { RoomArtifactSource } from '../../src/domain/ports/room-artifact-source.port'
 import type {
@@ -211,6 +212,10 @@ export async function startRooms(
     school?: { readonly institutionsUrl: string; readonly token: string }
     /** MP-55: os orçamentos por conta e sala (`null` desliga, só nos ensaios de ciclo). */
     budgets?: RequestBudgets | null
+    /** MP-25: a regra de quem abre e joga (o padrão é a da construção, sem prazo). */
+    policy?: HostingPolicy
+    /** MP-25: o relógio de parede dos direitos da sala aberta (o padrão é o do processo). */
+    wallClock?: () => number
   } = {},
 ): Promise<RoomsHarness> {
   const shared = options.rig
@@ -267,6 +272,8 @@ export async function startRooms(
       ...(options.people ? { people: options.people } : {}),
       ...(options.budgets !== undefined ? { budgets: options.budgets } : {}),
       ...(options.capacityNode ? { capacityNode: options.capacityNode } : {}),
+      ...(options.policy ? { policy: options.policy } : {}),
+      ...(options.wallClock ? { wallClock: options.wallClock } : {}),
     },
   )
   try {

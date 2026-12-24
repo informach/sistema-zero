@@ -622,3 +622,27 @@ dbTest(
   },
   240_000,
 )
+
+dbTest(
+  'MP-18: prontidão; o anfitrião não começa enquanto alguém na sala não disse que está pronto',
+  async () => {
+    const harness = await rooms()
+    const { host, roomId, generation } = await openRoom(harness, race2d)
+    const guest = new Player(harness)
+    for (const player of [host, guest]) await player.join(roomId, generation)
+    host.send(ROOM_CLIENT_MESSAGES.ready)
+    await until(() => guest.info?.ready.length === 1, 'só o anfitrião pronto')
+    host.send(ROOM_CLIENT_MESSAGES.start)
+    await until(
+      () => host.refused.some((r) => r.code === 'ADMISSION_PENDING'),
+      'começo recusado por prontidão',
+    )
+    await Bun.sleep(300)
+    expect(host.snapshots.length + guest.snapshots.length).toBe(0)
+    guest.send(ROOM_CLIENT_MESSAGES.ready)
+    await until(() => host.info?.ready.length === 2, 'os dois prontos')
+    host.send(ROOM_CLIENT_MESSAGES.start)
+    await until(() => [host, guest].every((p) => p.snapshots.length > 0), 'a partida começa')
+  },
+  60_000,
+)

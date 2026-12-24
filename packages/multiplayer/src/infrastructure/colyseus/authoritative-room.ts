@@ -573,6 +573,8 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       const binding = this.#bindingOf(client)
       const runtime = this.#runtime
       if (!binding || !runtime || this.#ending) return
+      // MP-25: o fim do direito vale no instante T, não na próxima volta da limpeza (1 s).
+      if (this.#pastAccessEnd(binding.seat.profileId)) return
       const at = now()
       const parsed = parseRoomClientMessage(type, payload)
       if (!parsed.ok) {
@@ -815,6 +817,8 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       if (!this.#lease.fresh(now()))
         return this.#end('lease-expired', ROOM_CLOSE_CODES.fenced, false)
       if (runtime.authority.status !== 'running' && !this.#unconfirmed) return
+      // MP-25: nenhum passo (nem confirmação pendente) depois de T.
+      if (this.#pastAccessEnd(null)) return
       this.#ticking = true
       try {
         // O tick anterior espera o diário durável: nada avança antes de ele ser confirmado.
@@ -1187,6 +1191,28 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
         wall === null ? null : new Date(wall),
       )
       if (this.#hostlessWall === wall) this.#hostlessStored = true
+    }
+
+    /**
+     * MP-25: passou do fim do direito, agora? A sala inteira (`expired` da vigia da sala) acaba; o
+     * lugar vencido de `profileId` sai sozinho. Sem efeito na vigia (`next` só lê): a pergunta de
+     * renovação continua com a limpeza. Uma pergunta em andamento não adia o fim.
+     */
+    #pastAccessEnd(profileId: string | null): boolean {
+      const wall = wallClock()
+      if (this.#rights.next(wall) === 'expired') {
+        void this.#accessEnded()
+        return true
+      }
+      const seats = profileId === null ? [...this.#seatRights.keys()] : [profileId]
+      let removed = false
+      for (const seat of seats) {
+        if (this.#seatRights.get(seat)?.next(wall) !== 'expired') continue
+        this.#seatRights.delete(seat)
+        void this.remove(seat, 'ACCESS_ENDED')
+        removed = true
+      }
+      return profileId !== null && removed
     }
 
     /** O direito de hospedar acabou (prazo sem renovação ou revogação): a sala termina. */

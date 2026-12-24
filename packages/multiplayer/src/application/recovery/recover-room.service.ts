@@ -6,6 +6,7 @@ import type {
 } from '../../infrastructure/colyseus/room-runtime-factory'
 import { RoomArtifactUnavailable } from '../../infrastructure/origin/durable-room-artifacts'
 import type { JournalCipher } from '../../infrastructure/storage/journal-cipher'
+import type { RoomRightsService } from '../rooms/room-rights.service'
 import type { RoomRuntimeStore } from '../rooms/room-runtime.store'
 import { RecoveryRefusal } from './checkpoint.service'
 import { loadJournal } from './replay-journal.service'
@@ -39,6 +40,13 @@ export class RoomRecoveryService {
       cipher: JournalCipher
       /** Abre a sala retomada no Colyseus deste processo. */
       adopt(runtime: RoomRuntime): Promise<void>
+      /**
+       * MP-23/MP-25: antes de reabrir, a sala confere o direito do autor de novo (revogação ou
+       * retirada durante a queda) e grava o prazo novo. Sem ele, só o prazo guardado vale.
+       */
+      rights?: Pick<RoomRightsService, 'recheck'>
+      /** O relógio de parede dos direitos (o mesmo da sala aberta). */
+      wallClock?: () => number
       log?: (event: string, details?: Record<string, unknown>) => void
     },
   ) {}
@@ -60,11 +68,22 @@ export class RoomRecoveryService {
       log('room.recovery_closed', { roomId, reason: claim.reason })
       return { status: 'closed', generation: claim.generation, cursor: claim.cursor }
     }
-    const { opened } = claim
+    let { opened } = claim
     const closed = async (reason: string): Promise<RecoveryResult> => {
       await this.deps.store.failRecovery(opened.roomId, opened.generation, reason)
       log('room.recovery_closed', { roomId, reason })
       return { status: 'closed', generation: opened.generation, cursor: claim.durableCursor }
+    }
+    // O tempo do direito não parou durante a queda: passou do fim, a sala não reabre.
+    const wall = (this.deps.wallClock ?? Date.now)()
+    if (opened.accessEnd !== null && opened.accessEnd.getTime() <= wall)
+      return closed('access-ended')
+    // Revogado durante a queda (aviso perdido com o processo): confere antes de reabrir.
+    if (this.deps.rights) {
+      const rights = await this.deps.rights.recheck(opened)
+      if (rights.kind === 'denied') return closed('access-ended')
+      if (rights.kind === 'allowed')
+        opened = { ...opened, accessEnd: rights.accessEnd, recheckAt: rights.recheckAt }
     }
     let runtime: RoomRuntime
     try {

@@ -279,6 +279,8 @@ export async function createRoomsServer(deps: {
   log?: (event: string, details?: Record<string, unknown>) => void
   /** MP-54: as medidas das salas. */
   observe?: RoomObserver
+  /** Só testes: o relógio de parede dos direitos (MP-25: o corte exato em T). */
+  wallClock?: () => number
 }) {
   const gateway = new RoomGateway({ store: deps.store, factory: deps.factory })
   // Nenhum método de matchmaking pelo HTTP do Colyseus: salas nascem só pelo `RoomGateway`.
@@ -311,6 +313,7 @@ export async function createRoomsServer(deps: {
       ...(deps.rights ? { rights: deps.rights } : {}),
       log: deps.log,
       ...(deps.observe ? { observe: deps.observe } : {}),
+      ...(deps.wallClock ? { wallClock: deps.wallClock } : {}),
     }),
   )
   return {

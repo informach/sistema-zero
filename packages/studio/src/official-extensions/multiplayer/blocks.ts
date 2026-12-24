@@ -73,7 +73,7 @@ const multiplayerBlockDefinitions: BlockDefinition[] = [
     nextStatement: JS_STMT,
     colour: C,
     tooltip:
-      'Roda os blocos na sua tela quando o servidor confirma que a partida começou. Bom para mostrar avisos e preparar a câmera.',
+      'Roda os blocos na sua tela quando a sala confirma que a partida começou. Bom para mostrar avisos e preparar a câmera.',
   },
   {
     type: 'multiplayer_when_player_joined',
@@ -86,7 +86,7 @@ const multiplayerBlockDefinitions: BlockDefinition[] = [
     nextStatement: JS_STMT,
     colour: C,
     tooltip:
-      'Roda os blocos quando alguém entra na sala e o servidor confirma. Quem decide se a pessoa pode entrar é a plataforma.',
+      'Roda os blocos quando a sala confirma que alguém entrou. Quem decide se a pessoa pode entrar é a plataforma.',
   },
   {
     type: 'multiplayer_when_player_left',
@@ -98,7 +98,7 @@ const multiplayerBlockDefinitions: BlockDefinition[] = [
     previousStatement: JS_STMT,
     nextStatement: JS_STMT,
     colour: C,
-    tooltip: 'Roda os blocos quando um jogador sai da sala e o servidor confirma a saída.',
+    tooltip: 'Roda os blocos quando a sala confirma que um jogador saiu.',
   },
   {
     type: 'multiplayer_my_player',
@@ -149,7 +149,7 @@ const multiplayerBlockDefinitions: BlockDefinition[] = [
     nextStatement: JS_STMT,
     colour: C,
     tooltip:
-      'Liga um personagem a um jogador. Na sua tela, ele mostra o que o servidor confirmou; numa regra, a ligação vale para todos e a troca de dono fica no código.',
+      'Liga um personagem a um jogador. Na sua tela, ele mostra o que a sala confirmou; numa regra, a ligação vale para todos e a troca de dono fica no código.',
   },
   {
     type: 'multiplayer_spawn_shared',
@@ -184,7 +184,7 @@ const multiplayerBlockDefinitions: BlockDefinition[] = [
     nextStatement: JS_STMT,
     colour: C,
     tooltip:
-      'Cria um valor que o servidor guarda para a partida inteira, com tipo e limites. Ninguém pode enviar texto livre por ele.',
+      'Cria um valor que a sala guarda para a partida inteira, com tipo e limites. Ninguém pode enviar texto livre por ele.',
   },
   {
     type: 'multiplayer_set_shared',
@@ -204,7 +204,7 @@ const multiplayerBlockDefinitions: BlockDefinition[] = [
     args0: [text('FIELD', 'placar')],
     output: 'JSValue',
     colour: C,
-    tooltip: 'Lê o valor que o servidor confirmou por último.',
+    tooltip: 'Lê o valor que a sala confirmou por último.',
   },
   {
     type: 'multiplayer_when_shared_changed',
@@ -217,7 +217,7 @@ const multiplayerBlockDefinitions: BlockDefinition[] = [
     previousStatement: JS_STMT,
     nextStatement: JS_STMT,
     colour: C,
-    tooltip: 'Roda os blocos na sua tela quando o servidor confirma um valor novo.',
+    tooltip: 'Roda os blocos na sua tela quando a sala confirma um valor novo.',
   },
   {
     type: 'multiplayer_request_action',
@@ -229,7 +229,7 @@ const multiplayerBlockDefinitions: BlockDefinition[] = [
     nextStatement: JS_STMT,
     colour: C,
     tooltip:
-      'Manda um pedido ao servidor. A regra da ação decide se ele vale; a sua tela só muda quando o servidor confirma.',
+      'Manda um pedido à sala. A regra da ação decide se ele vale; a sua tela só muda quando a sala confirma.',
   },
   {
     type: 'multiplayer_define_action_rule',
@@ -245,7 +245,7 @@ const multiplayerBlockDefinitions: BlockDefinition[] = [
     nextStatement: JS_STMT,
     colour: C,
     tooltip:
-      'Ensina ao servidor quando uma ação vale e o que ela muda. A regra roda no servidor, igual para todos os jogadores.',
+      'Ensina à sala quando uma ação vale e o que ela muda. A regra roda na sala, igual para todos os jogadores.',
   },
 
   // ---- Cooperação ----
@@ -266,7 +266,7 @@ const multiplayerBlockDefinitions: BlockDefinition[] = [
     args0: [text('TEAM', 'familia')],
     output: 'JSValue',
     colour: C,
-    tooltip: 'Os pontos da equipe que o servidor confirmou.',
+    tooltip: 'Os pontos da equipe que a sala confirmou.',
   },
   {
     type: 'multiplayer_set_team_score',
@@ -288,7 +288,7 @@ const multiplayerBlockDefinitions: BlockDefinition[] = [
     previousStatement: JS_STMT,
     nextStatement: JS_STMT,
     colour: C,
-    tooltip: 'Cria um objetivo que a equipe completa junta. O servidor conta o progresso.',
+    tooltip: 'Cria um objetivo que a equipe completa junta. A sala conta o progresso.',
   },
   {
     type: 'multiplayer_when_objective_completed',
@@ -301,7 +301,7 @@ const multiplayerBlockDefinitions: BlockDefinition[] = [
     previousStatement: JS_STMT,
     nextStatement: JS_STMT,
     colour: C,
-    tooltip: 'Roda os blocos na sua tela quando o servidor confirma o objetivo completo.',
+    tooltip: 'Roda os blocos na sua tela quando a sala confirma o objetivo completo.',
   },
 
   // ---- Turnos ----
@@ -326,7 +326,7 @@ const multiplayerBlockDefinitions: BlockDefinition[] = [
     message0: 'é a minha vez',
     output: 'JSValue',
     colour: C,
-    tooltip: 'Verdadeiro quando o servidor diz que a vez é sua.',
+    tooltip: 'Verdadeiro quando a sala diz que é a sua vez.',
   },
   {
     type: 'multiplayer_submit_turn',
@@ -338,7 +338,7 @@ const multiplayerBlockDefinitions: BlockDefinition[] = [
     nextStatement: JS_STMT,
     colour: C,
     tooltip:
-      'Manda a sua jogada ao servidor. Ela só vale se for a sua vez e se a regra da jogada aceitar.',
+      'Manda a sua jogada à sala. Ela só vale se for a sua vez e se a regra da jogada aceitar.',
   },
   {
     type: 'multiplayer_pass_turn',
@@ -372,7 +372,7 @@ const multiplayerBlockDefinitions: BlockDefinition[] = [
     nextStatement: JS_STMT,
     colour: C,
     tooltip:
-      'Na sua tela, as teclas mandam só a intenção de andar. Numa regra, o servidor move o personagem com a direção e o pulo escritos no código.',
+      'Na sua tela, as teclas mandam só a intenção de andar. Numa regra, a sala move o personagem com a direção e o pulo escritos no código.',
   },
   {
     type: 'multiplayer_follow_player',
@@ -395,14 +395,14 @@ const multiplayerBlockDefinitions: BlockDefinition[] = [
     nextStatement: JS_STMT,
     colour: C,
     tooltip:
-      'Dentro de uma regra, soma pontos à equipe. O servidor confirma uma vez só, mesmo se a conexão falhar.',
+      'Dentro de uma regra, soma pontos à equipe. A sala confirma uma vez só, mesmo se a conexão falhar.',
   },
   {
     type: 'multiplayer_round_result',
     message0: 'resultado da rodada',
     output: 'JSValue',
     colour: C,
-    tooltip: 'O resultado que o servidor confirmou. Use para mostrar quem venceu na sua tela.',
+    tooltip: 'O resultado que a sala confirmou. Use para mostrar quem venceu na sua tela.',
   },
   {
     type: 'multiplayer_declare_winner',
