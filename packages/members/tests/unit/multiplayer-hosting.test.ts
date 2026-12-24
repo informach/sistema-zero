@@ -440,6 +440,29 @@ describe('chaves dos pais e limite do dia (5.2)', () => {
     })
   })
 
+  test('MP-14: desligar "participar" não tira a hospedagem dos jogos da criança, e vice-versa', async () => {
+    const { service } = setup()
+    const participate = {
+      purpose: 'participate',
+      participant: kidsAuthor,
+      edge: studentEdge,
+    }
+    family.controls = {
+      ...DEFAULT_PARENT_CONTROLS,
+      multiplayerHost: true,
+      multiplayerParticipate: false,
+    }
+    expect((await service.decide(ask())).allowed).toBe(true)
+    expect(await service.decide(participate)).toEqual({ allowed: false, reason: 'guardian' })
+    family.controls = {
+      ...DEFAULT_PARENT_CONTROLS,
+      multiplayerHost: false,
+      multiplayerParticipate: true,
+    }
+    expect(await service.decide(ask())).toEqual({ allowed: false, reason: 'guardian' })
+    expect((await service.decide(participate)).allowed).toBe(true)
+  })
+
   test('o tempo que resta hoje e a cobertura mais curta encurtam o fim da criança', async () => {
     const soon = new Date(NOW.getTime() + 60_000)
     const { service } = setup({ coverageEnd: soon })
