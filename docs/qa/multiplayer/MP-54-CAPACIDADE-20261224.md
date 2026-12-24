@@ -8,14 +8,19 @@ Segue a MP-54 do subplano
 
 - **Onde:** worktree `D:/sz-mp-mp54-20261224`, branch `feat/multiplayer-mp54-capacidade-20261224`,
   base origin/staging `a59c1a4f7a` (e a staging juntada depois, `git merge origin/staging`).
-- **SHA qualificado:** {{SHA}} (ref `{{REF}}`), CI completo {{RUN}}.
+- **SHA qualificado:** o da última ref `qa/multiplayer-mp54-20261224-*`, com o run no relatório da
+  entrega (o commit deste recibo muda o SHA; o código é o mesmo da run 51551929462, abaixo).
 - **Migration:** `packages/multiplayer/migrations/0027_capacidade_e_custo.sql`, gerada pelo
   `db:generate` oficial (a tabela `capacity_usage_hourly`, arquivo de schema próprio
   `schema-operations.ts` somado ao `drizzle.config.ts`). Nasceu como 0025; a escola entrou antes na
   staging com a 0025 e a 0026, e a minha foi apagada e gerada de novo depois das dela (0027), sem
   `when` à mão.
-- **Variáveis novas (declaradas, não criadas no painel):** `MP_MAX_ACTIVE_ROOMS` e
-  `MP_MONTHLY_BUDGET_BRL`, só no serviço `multiplayer` (staging).
+- **Variáveis novas (declaradas em `.railway/variables.ts`, não criadas no painel):** só no serviço
+  `multiplayer` da staging. Valores recomendados:
+  - `MP_MAX_ACTIVE_ROOMS` = `21` (o teto provisório; `pendente` ou ausente dá o mesmo; acima de 21 o
+    serviço não sobe sem o certificado da MP-58);
+  - `MP_MONTHLY_BUDGET_BRL` = `150` (liga os alertas de orçamento; ausente, o painel fica sem
+    orçamento).
 
 ## O que funciona
 
@@ -228,4 +233,27 @@ recebendo estado depois da recusa (integração com o Colyseus e o kernel de ver
 
 ## CI completo
 
-{{CI}}
+Runs completos (`gh workflow run ci.yml`), cada um cancelado quando o seguinte o substituiu:
+
+- `-a` [51530082123](https://github.com/informach/sistema-zero/actions/runs/51530082123): o teste do
+  registro por hora usava uma expressão que casava `refused_node_rooms`; trocado pela lista exata.
+- `-b` [51532728968](https://github.com/informach/sistema-zero/actions/runs/51532728968): o teste do
+  painel esperava total acima de zero com 20 GB-s (arredonda a zero centavo); medido por parte.
+- `-c` [51536796500](https://github.com/informach/sistema-zero/actions/runs/51536796500): o
+  `ci-multiplayer` verde, com a primeira medição (Xeon).
+- `-d` [51541211344](https://github.com/informach/sistema-zero/actions/runs/51541211344) e `-e`
+  [51545129544](https://github.com/informach/sistema-zero/actions/runs/51545129544): a medição
+  reprovava (sala com menos da metade dos ticks; depois, o descarte do pool contado como queda).
+  Corrigido: custo pelo tempo que as salas rodaram, eventos lidos antes do descarte, ritmo por sala
+  no relatório.
+- `-g` [51551929462](https://github.com/informach/sistema-zero/actions/runs/51551929462), SHA
+  `5df01a6e83` (a staging juntada, com a migration regenerada como 0027): `ci-multiplayer` verde
+  (banco, integração, medição), `ci-banco`, `ci-estudio`, `ci-sandbox`, `ci-demais`,
+  `multiplayer-online-browser`, os typechecks 1 a 3 e os e2e verdes. Reprovaram três jobs, os
+  MESMOS da staging na run [51549833368](https://github.com/informach/sistema-zero/actions/runs/51549833368)
+  (`1ca8c07196`), com o mesmo erro, de outras frentes: `typecheck-0`
+  (`studio/src/blockly/__tests__/cenaVivaExpansion.integration.test.ts(143,73)`), `ci-pacotes`
+  (`studio-runtime`: "the pinned staging baseline promotes to the reviewed Multiplayer release") e
+  `studio-e2e-chromium-3` (`pedagogical-presentation.spec.ts`, Explorador). Nos `ci-pacotes`, todos
+  os pacotes que esta entrega toca passaram (core, api-gateway, admin e os demais, 0 fail).
+- O run do SHA final (com a staging mais nova juntada) fica no relatório da entrega.
