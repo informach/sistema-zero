@@ -303,13 +303,15 @@ test('a criança e o convidado entram pelo app Kids, jogam e reagem na sala aber
   await expect(kidMatch.getByRole('listitem').filter({ hasText: 'Você' })).toContainText('Valeu!', {
     timeout: 10_000,
   })
-  await semBarreiras(kid, '[data-sala-de-jogo]', 'a partida da criança')
   await expect(
     visitor
       .getByRole('complementary', { name: 'Partida' })
       .getByRole('listitem')
       .filter({ hasText: child.nickname }),
   ).toContainText('Valeu!', { timeout: 10_000 })
+  // O Axe da partida vem depois do balão: a reação aparece só por 3 s, e a análise (lenta no
+  // WebKit) antes dele deixava o balão sumir da tela do convidado.
+  await semBarreiras(kid, '[data-sala-de-jogo]', 'a partida da criança')
 
   // Quem abriu encerra: a sala fecha nas telas do app Kids.
   await online(host.page).getByRole('button', { name: 'Encerrar a sala' }).click()
