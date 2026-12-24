@@ -333,7 +333,9 @@ const gatewayOptions = {
     : members
       ? { members: { url: members.url, internalToken: members.internalToken } }
       : {}),
-  ...(LESSON && schoolInstitutions
+  // O serviço das escolas atrás da borda: com ele a borda monta também as rotas do tablet no Auth
+  // (preparar o tablet e entrar com o crachá), por onde os alunos entram na página real.
+  ...(schoolInstitutions
     ? {
         institutions: {
           url: schoolInstitutions.url,
