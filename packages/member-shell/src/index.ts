@@ -102,6 +102,8 @@ export function composeShell(context: ShellContext) {
   } = context
   const media = createMediaModule({ session, gateway })
   const currentOwnedLesson = createCurrentOwnedLessonAccess({ session, gateway })
+  const muralPedidos =
+    cfg.audience === 'kids' ? createMuralPedidoGate(gateway.gatewayFetch) : undefined
   const routes = {
     learnerProfile: createLearnerProfileRoutes(session, gateway.gatewayFetch, gateway),
     ...createCommerceRoutes({
@@ -168,7 +170,14 @@ export function composeShell(context: ShellContext) {
       paletteCookie,
       ...(cfg.audience === 'kids' ? { schoolTablet } : {}),
     }),
-    ...createHubRoutes({ hub, members, media, session, audience: cfg.audience }),
+    ...createHubRoutes({
+      hub,
+      members,
+      media,
+      session,
+      audience: cfg.audience,
+      muralPedidos,
+    }),
     ...createHelpdeskRoutes({ gateway, session, audience: cfg.audience }),
     ...createArquipelagoRoutes({
       gateway,
@@ -181,11 +190,7 @@ export function composeShell(context: ShellContext) {
       members,
       media,
       audience: cfg.audience,
-      // Mural do Explorador (11/12/2026): a publicação livre da criança de 7 e 8 anos pelo pedido
-      // aprovado por um adulto. Só o Kids publica perfis de criança.
-      ...(cfg.audience === 'kids'
-        ? { muralPedidos: createMuralPedidoGate(gateway.gatewayFetch) }
-        : {}),
+      muralPedidos,
     }),
     ...createStudioPythonLanguageRoutes(media, { members, audience: cfg.audience }),
     ...createStudioZappyRoutes({ members, session, audience: cfg.audience }),

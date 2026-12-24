@@ -266,7 +266,7 @@ export async function createApplication(env: Env): Promise<Application> {
       : undefined
   if (!publicationConsent)
     logger.warn('hub.publication_consent_disabled', {
-      hint: 'AUTH_BASE_URL/AUTH_INTERNAL_TOKEN ausentes: a recusa de publicação do responsável não é conferida',
+      hint: 'AUTH_BASE_URL/AUTH_INTERNAL_TOKEN ausentes: envios de crianças ao Mural ficam indisponíveis',
     })
   const showcaseService = new ShowcaseService(
     communityRead,
@@ -278,7 +278,7 @@ export async function createApplication(env: Env): Promise<Application> {
     {
       channelSlug: showcaseWallChannelSlug(env),
       adultWalls: new Set(['mural-dos-criadores-adulto']),
-      consent: publicationConsent,
+      consent: publicationConsent ?? { current: async () => 'temporarily_unavailable' as const },
       // A licença da Mostra adulta só se resolve com a identidade atual da sessão.
       qualifyActor: (actor) => actors.resolve(actor),
       adultNames,

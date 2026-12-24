@@ -1,7 +1,9 @@
 'use client'
 
 import {
+  CONSENT_PURPOSE_LABELS,
   type ConsentContext,
+  type ConsentDecision,
   ConsentDecisionSchema,
   type ConsentPurpose,
   ConsentSelectionSchema,
@@ -22,22 +24,11 @@ import { SalvoComDesfazer, useSalvoComDesfazer } from '@/components/familia/esta
 import { confirmarHref } from '@/lib/confirmar'
 import { PRIMARY_ACTION, SECONDARY_ACTION, StatusChip } from './parent-ui'
 
-export const PURPOSE_LABELS: Record<ConsentPurpose, string> = {
-  learning_followup: 'Acompanhamento da aprendizagem',
-  community_participation: 'Participação na comunidade',
-  social_publication: 'Publicação de criações',
-  voice_messages: 'Voz para recados',
-  conversational_ai: 'Conversa com o Zappy',
-  live_microphone: 'Microfone na oficina',
-  live_camera: 'Câmera na oficina',
-  live_transmission: 'Transmissão ao vivo',
-  live_recording: 'Gravação da oficina',
-  support_access: 'Ajuda do suporte na área da criança',
-}
+export const PURPOSE_LABELS = CONSENT_PURPOSE_LABELS
 const EFFECTIVE_LABELS: Record<ParentConsentReview['effective']['state'], string> = {
-  allowed: 'Autorização atual',
+  allowed: 'Autorizado',
   denied: 'Não autorizado',
-  pending: 'Aguardando decisão atual',
+  pending: 'Aguardando sua decisão',
   temporarily_unavailable: 'Texto indisponível',
 }
 class ConsentRequestError extends Error {
@@ -45,7 +36,7 @@ class ConsentRequestError extends Error {
     super(code)
   }
 }
-async function readResponse(response: Response): Promise<unknown> {
+export async function readResponse(response: Response): Promise<unknown> {
   const body: unknown = await response.json().catch(() => null)
   if (response.ok) return body
   const code =
@@ -60,7 +51,7 @@ async function readResponse(response: Response): Promise<unknown> {
       : 'UNAVAILABLE'
   throw new ConsentRequestError(code)
 }
-function errorMessage(cause: unknown) {
+export function errorMessage(cause: unknown) {
   if (cause instanceof ConsentRequestError)
     switch (cause.code) {
       case 'PARENT_REAUTH_REQUIRED':
@@ -82,12 +73,40 @@ function errorMessage(cause: unknown) {
     }
   return 'Não conseguimos confirmar a operação. Você pode conferir o estado atual ou repetir o mesmo pedido.'
 }
+/** Confira a identidade, a versão e a sequência antes de mostrar sucesso ou fechar. */
+export async function registrarPermissao(pending: RecordConsentCommand, signal?: AbortSignal) {
+  const receipt = ConsentDecisionSchema.parse(
+    await readResponse(
+      await sessionFetch(`/api/familia/children/${pending.profileId}/consents`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(pending),
+        signal,
+      }),
+    ),
+  )
+  signal?.throwIfAborted()
+  if (
+    receipt.profileId !== pending.profileId ||
+    receipt.purpose !== pending.purpose ||
+    consentContextKey(receipt.context) !== consentContextKey(pending.context) ||
+    receipt.decision !== pending.decision ||
+    receipt.policyId !== pending.policyId ||
+    receipt.sequence !== pending.expectedSequence + 1 ||
+    receipt.replacesDecisionId !== pending.replacesDecisionId
+  )
+    throw new Error('Recibo fora da decisão solicitada.')
+  return receipt
+}
+
 type Props = {
   profileId: string
   purpose: ConsentPurpose
   context: ConsentContext
   /** O nome da criança, para o "Você pediu" do "Confirme que é você" (Mesa da família, lote 7). */
   crianca?: string | null
+  onSaved?: (receipt: ConsentDecision, retirandoAceite: boolean) => void
+  onSaving?: (busy: boolean) => void
 }
 
 /** A changed child, purpose or context retires all drafts and pending responses. */
@@ -122,6 +141,8 @@ function ConsentCard({
   purpose,
   context,
   crianca = null,
+  onSaved,
+  onSaving,
   onGeneralReview,
   onReturn,
 }: Props & { onGeneralReview?: () => void; onReturn?: () => void }) {
@@ -159,6 +180,7 @@ function ConsentCard({
       setNotice(null)
       setLoading(false)
       setSaving(false)
+      onSaving?.(false)
       setSessionChanged(true)
     },
   )
@@ -248,30 +270,16 @@ function ConsentCard({
     const pending = operation.current.command
     writing.current = true
     setSaving(true)
+    onSaving?.(true)
     setError(null)
     setNotice(null)
     try {
-      const receipt = ConsentDecisionSchema.parse(
-        await readResponse(
-          await sessionFetch(path, {
-            method: 'POST',
-            headers: { 'content-type': 'application/json' },
-            body: JSON.stringify(pending),
-            signal,
-          }),
-        ),
-      )
-      signal.throwIfAborted()
-      if (
-        receipt.profileId !== selection.profileId ||
-        receipt.purpose !== selection.purpose ||
-        consentContextKey(receipt.context) !== consentContextKey(selection.context) ||
-        receipt.decision !== pending.decision ||
-        receipt.policyId !== pending.policyId ||
-        receipt.sequence !== pending.expectedSequence + 1 ||
-        receipt.replacesDecisionId !== pending.replacesDecisionId
-      )
-        throw new Error('Recibo fora da decisão solicitada.')
+      const receipt = await registrarPermissao(pending, signal)
+      if (onSaved) {
+        operation.current = null
+        onSaved(receipt, retirandoAceite && review.policy?.id === receipt.policyId)
+        return true
+      }
       operation.current = null
       const rotulo = PURPOSE_LABELS[selection.purpose]
       if (desfazendo) setNotice(null)
@@ -314,7 +322,10 @@ function ConsentCard({
       return false
     } finally {
       writing.current = false
-      if (!signal.aborted) setSaving(false)
+      if (!signal.aborted) {
+        setSaving(false)
+        onSaving?.(false)
+      }
     }
   }
   function reload() {
@@ -344,21 +355,29 @@ function ConsentCard({
       </p>
     )
   return (
-    <section aria-labelledby={`${id}-title`} className="sz-card flex flex-col gap-4 p-5 sm:p-6">
+    <section
+      aria-labelledby={`${id}-title`}
+      className={onSaved ? 'flex flex-col gap-4' : 'sz-card flex flex-col gap-4 p-5 sm:p-6'}
+    >
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
         <div className="min-w-0">
-          <h3 id={`${id}-title`} className="sz-display text-xl font-extrabold">
+          <h3
+            id={`${id}-title`}
+            className={onSaved ? 'sr-only' : 'sz-display text-xl font-extrabold'}
+          >
             {PURPOSE_LABELS[selection.purpose]}
           </h3>
           <p className="mt-1 text-sm text-muted-foreground">
             {context.kind === 'platform'
-              ? 'Autorização geral da plataforma'
+              ? 'Para toda a plataforma'
               : context.kind === 'workshop_session'
                 ? 'Somente esta sessão de oficina'
-                : 'Somente este vínculo institucional'}
+                : 'Só nesta escola'}
           </p>
         </div>
-        <ShieldCheck className="size-6 shrink-0 text-primary" aria-hidden="true" />
+        {onSaved ? null : (
+          <ShieldCheck className="size-6 shrink-0 text-primary" aria-hidden="true" />
+        )}
       </div>
       {loading ? (
         <p role="status" className="text-sm text-muted-foreground">
@@ -478,7 +497,7 @@ function ConsentCard({
               <p className="text-xs font-semibold text-muted-foreground">
                 Regras {review.policy.policyVersion} · Texto {review.policy.textVersion}
               </p>
-              <div className="whitespace-pre-wrap break-words rounded-xl border-2 border-border p-4 text-sm leading-relaxed [overflow-wrap:anywhere]">
+              <div className="whitespace-pre-wrap break-words rounded-[16px] bg-(--chao-2) p-4 leading-relaxed [overflow-wrap:anywhere]">
                 {review.policy.textBody}
               </div>
             </div>
@@ -507,9 +526,7 @@ function ConsentCard({
                 disabled={saving}
                 onChange={(event) => setReviewed(event.target.checked)}
               />
-              <span>
-                Li o texto completo e quero registrar meu aceite para esta finalidade e aplicação.
-              </span>
+              <span>Li as informações e concordo com esta permissão.</span>
             </label>
           ) : null}
           {own?.decision === 'deny' ? (
@@ -531,7 +548,7 @@ function ConsentCard({
                   disabled={saving || !reviewed}
                   onClick={() => void decide('allow')}
                 >
-                  Autorizar esta versão
+                  {onSaved ? 'Autorizar' : 'Autorizar esta versão'}
                 </button>
               ) : null}
               {review.policy ? (
@@ -562,10 +579,11 @@ function ConsentCard({
               negativa de outro responsável não é retirada por você.
             </p>
           ) : null}
-          <p className="text-xs text-muted-foreground">
-            A autorização não substitui o acesso contratado nem as regras da atividade. Câmera,
-            microfone, transmissão e gravação têm decisões separadas.
-          </p>
+          {purpose.startsWith('live_') ? (
+            <p className="text-sm text-muted-foreground">
+              Câmera, microfone, transmissão e gravação têm permissões separadas.
+            </p>
+          ) : null}
         </>
       ) : null}
       {onReturn ? (

@@ -250,6 +250,51 @@ describe('ShareDialog', () => {
     }
   })
 
+  it('pede à família só depois dos três combinados e não anuncia publicação', async () => {
+    seedProject()
+    const onPublished = mock(() => {})
+    const calls: boolean[] = []
+    const adapter = makeAdapter({
+      presetDescription: 'Um jogo',
+      presetCoverUrl: 'https://cover.test/a.png',
+      onPublished,
+      publish: async (input) => {
+        calls.push(input.familyRequest === true)
+        return { familyReview: input.familyRequest ? 'requested' : 'required' }
+      },
+    })
+    render(<ShareDialog open onClose={() => {}} adapter={adapter} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Usar a capa da aventura' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Publicar' }))
+    const pedir = (await screen.findByRole('button', {
+      name: 'Pedir a um adulto',
+    })) as HTMLButtonElement
+    expect(pedir.disabled).toBe(true)
+    for (const item of screen.getAllByRole('checkbox')) fireEvent.click(item)
+    expect(pedir.disabled).toBe(false)
+    fireEvent.click(pedir)
+    await screen.findByText(/Pedido enviado à família/)
+    expect(calls).toEqual([false, true])
+    expect(onPublished).not.toHaveBeenCalled()
+  })
+
+  it('confirma a revisão sem anunciar publicação nem expor links', async () => {
+    seedProject()
+    const onPublished = mock(() => {})
+    const adapter = makeAdapter({
+      presetDescription: 'Jogo',
+      presetCoverUrl: 'https://cover.test/a.png',
+      publish: async () => ({ awaitingModeration: true, playUrl: '/jogar/a', muralUrl: '/mural' }),
+      onPublished,
+    })
+    render(<ShareDialog open onClose={() => {}} adapter={adapter} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Usar a capa da aventura' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Publicar' }))
+    await screen.findByText('Jogo enviado para revisão!')
+    expect(onPublished).not.toHaveBeenCalled()
+    expect(document.querySelector('a[href="/jogar/a"],a[href="/mural"]') === null).toBe(true)
+  })
+
   it('ignores a late publication after a profile changes A→B→A', async () => {
     seedProject()
     setProjectStorageNamespace('share-a')

@@ -1,7 +1,18 @@
 import { z } from 'zod'
+import { ageInFullYears } from '../age-bands'
 import { InstantSchema } from '../contracts'
 import { IdentityUuidSchema } from '../identity'
 import { STUDIO_PROJECT_ID_PATTERN } from '../studio/project-format'
+
+/**
+ * Publicações pessoais no Mural dos Criadores. A faixa escolhida para estudar
+ * não prova a idade. Sem data confiável, mantenha a aprovação por projeto.
+ * O consentimento da família e a moderação são conferidos à parte pelo Hub.
+ */
+export function muralExigePedido(birthDate: string | null | undefined, hoje: string) {
+  const idade = ageInFullYears(birthDate ?? '', hoje)
+  return idade === null || idade < 13 || idade > 120
+}
 
 /**
  * "Mostrar uma criação" no Mural do Explorador (proposta visual de 11/12/2026, pranchas P9 e P10):
