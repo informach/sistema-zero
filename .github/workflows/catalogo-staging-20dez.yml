@@ -7,7 +7,7 @@ permissions:
   actions: read
 jobs:
   nomes:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '7a316fab03f6480aa5536f5f1fabc7a4be69bc77'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'eb1afe7355a5256de03ac43ba7e854df52138e9c'
     runs-on: ubuntu-24.04
     timeout-minutes: 4
     steps:
@@ -22,12 +22,13 @@ jobs:
               const logs=Buffer.from(data).toString('utf8').replace(/\x1b\[[0-9;]*m/g,'').split('\n')
               const files=new Set()
               for(let i=0;i<logs.length;i++){
-                if(!/\(fail\)|\(error\)|^.{28,100}error:|^.{28,100}AssertionError|\[error\]/.test(logs[i]))continue
-                for(let j=i;j>=Math.max(i-100,0);j--){
+                if(!/\(fail\)|\(error\)|AssertionError|\[error\]|timed out|Timeout|error: expect|EADDRINUSE|Killed|out of memory|exit code [1-9]|error: script/i.test(logs[i]))continue
+                if(!/\(pass\)/.test(logs[i]))console.log('EX24',job_id,i,logs[i].slice(28).replace(/https?:\/\/\S+|[\w.-]+@[\w.-]+|[\w-]{24,}|\d{8,}/g,'*').slice(0,102))
+                for(let j=i;j>=Math.max(i-800,0);j--){
                  const found=logs[j].match(/[\w/.-]+\.test\.[cm]?[tj]sx?\b/)
                  if(found){files.add(found[0].split('/').slice(-4).join('/'));break}
                 }
               }
               console.log('EX24 linhas',job_id,logs.length)
-              for(const item of [...files].slice(-24))console.log('EX24 teste',job_id,item)
+              for(const item of [...files].slice(-24))console.log('Arquivo',job_id,item)
             }
