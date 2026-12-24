@@ -88,6 +88,8 @@ export interface TickReport {
    * a sala só entrega o estado e confirma depois que o diário até ele ficou durável.
    */
   irreversible: boolean
+  /** MP-58: o tempo do passo dentro do kernel (ms), quando o kernel o informa. */
+  kernelWorkMs?: number
 }
 
 /** Resposta à ação recebida: entrou na fila, já espera, ou já está confirmada (reenvio). */
@@ -717,6 +719,7 @@ export class RoomAuthority {
             frame.events.length > 0 ||
             result.effects.length > 0 ||
             result.outcomes.length > 0,
+          ...(result.workMs === undefined ? {} : { kernelWorkMs: result.workMs }),
         }
         this.#settleEvents(result, report)
         const recipients = [...this.#seats]

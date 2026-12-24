@@ -6,5 +6,6 @@
     // escrito com o atalho `@/` do próprio Admin.
     "paths": { "@/*": ["../admin/src/*"] }
   },
-  "include": ["tests", "../../scripts/multiplayer"]
+  // MP-58: o ensaio de carga (`load/`) usa os mesmos auxiliares dos testes.
+  "include": ["tests", "load", "../../scripts/multiplayer"]
 }

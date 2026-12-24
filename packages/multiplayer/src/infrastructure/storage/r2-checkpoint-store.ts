@@ -10,6 +10,11 @@ export interface R2CheckpointStoreConfig {
   bucket: string
   accessKeyId: string
   secretAccessKey: string
+  /**
+   * Só a certificação de carga (MP-58): um servidor S3 local no lugar do R2 (nenhum custo no R2 de
+   * verdade). Sem isto, o endereço é sempre o da conta no R2.
+   */
+  endpoint?: string
 }
 
 /**
@@ -25,7 +30,7 @@ export class R2CheckpointStore implements CheckpointBlobStore, CheckpointBlobLis
       accessKeyId: config.accessKeyId,
       secretAccessKey: config.secretAccessKey,
       bucket: config.bucket,
-      endpoint: `https://${config.accountId}.r2.cloudflarestorage.com`,
+      endpoint: config.endpoint ?? `https://${config.accountId}.r2.cloudflarestorage.com`,
       region: 'auto',
     })
   }

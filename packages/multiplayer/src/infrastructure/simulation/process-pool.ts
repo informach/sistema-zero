@@ -340,6 +340,7 @@ class PooledKernel implements RoomKernel {
       eventOutcomes: wire.eventOutcomes as RoomKernelStep['eventOutcomes'],
       diagnostics: wire.diagnostics as RoomKernelStep['diagnostics'],
       publicHash: wire.publicHash,
+      workMs: reply.work.stepMs,
     }
   }
 

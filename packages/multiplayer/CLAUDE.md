@@ -230,7 +230,11 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   um lançamento novo em `multiplayer-sim/releases/` com o kernel anterior retido (MP-53,
   `docs/operacao/multiplayer/pacote-local.md`).
 - **O kernel nunca roda na thread do Colyseus.** Só pelo `KernelProcessPool` (processo filho,
-  quadros com tamanho na frente). O processo nasce com `kernelProcessEnvironment()`: nenhuma
+  quadros com tamanho na frente). Cada processo atende um pedido por vez: a sala nova vai a um
+  processo vazio ou novo antes de dividir a fila de outro (MP-58; encher um processo primeiro fez
+  oito salas 2D andarem a 12 Hz). A projeção das vagas confere o estado público uma vez por tick
+  (`recipient-projection.ts`, igual ao `createRecipientSnapshot` do `multiplayer-sim`, provado tick a
+  tick). O processo nasce com `kernelProcessEnvironment()`: nenhuma
   variável do serviço. Resposta fora do pedido em voo derruba o processo.
 - **Quem cria sala é só o `RoomGateway`.** `matchMaker.controller.exposedMethods = []`; a sala nasce
   com o runtime montado (kernel e regras conferidos) e um segredo de criação de uso único. O
@@ -324,13 +328,20 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   recibo nem o manifesto selados a carregam. O serviço prova a cópia (`sourceHash`). Ver o recibo da
   6.4 (ponto em aberto).
 
-- **Retomada (6.5, MP-23).** A sala anota cada quadro do kernel no diário (`RoomJournalWriter`):
-  lotes cifrados (AES-256-GCM, anel de chaves próprio `MP_JOURNAL_KEYS`: a primeira cifra, as
-  outras decifram; o `key_id` vai em cada lote e checkpoint; id fora do anel fecha com
-  `recovery-key-unknown`) no
-  armazenamento privado (`CheckpointBlobStore`: R2 privado em produção, diretório só fora dela),
-  relidos e conferidos ANTES do registro no banco (`appendJournal`/`recordCheckpoint`, com a posse
-  conferida na linha travada: mesma geração, mesmo processo, posse no prazo). `seq` é a posição do
+- **Retomada (6.5, MP-23; cauda no banco desde a MP-58, migration 0030).** A sala anota cada quadro
+  do kernel no diário (`RoomJournalWriter`): lotes cifrados (AES-256-GCM, anel de chaves próprio
+  `MP_JOURNAL_KEYS`: a primeira cifra, as outras decifram; o `key_id` vai em cada lote e checkpoint;
+  id fora do anel fecha com `recovery-key-unknown`). O LOTE mora no banco
+  (`room_input_batches.inline_blob`, o mesmo lacre de um objeto, com o `blob_ref` lógico como dado
+  autenticado), gravado em `appendJournal` na transação que confere a posse (mesma geração, mesmo
+  processo, posse no prazo): o commit do Postgres é a durabilidade do ACK. O armazenamento privado
+  (`CheckpointBlobStore`: R2 privado em produção, diretório só fora dela) recebe só os CHECKPOINTS,
+  relidos e conferidos antes do `recordCheckpoint`. Lote antigo (`inline_blob` nulo) é lido do
+  armazenamento. A compactação depois do checkpoint apaga a cauda coberta (sem objeto a apagar).
+  Sem checkpoint novo por mais de 30 s (`TAIL_WITHOUT_CHECKPOINT_MS`), a cauda conta como atraso
+  durável (a retomada repete no máximo ~35 s). O registro anuncia `JOURNAL_STORAGE_VERSION` = 2: a
+  drenagem só passa sala a nó que lê a cauda; o nó N-1 que a eleger pela varredura fecha com
+  `recovery-failed` (rollback, recibo da MP-58). Escolha medida em `docs/qa/multiplayer/MP-58-CARGA-20261224.md`. `seq` é a posição do
   diário da sala (um por quadro e por troca de rodada, nunca volta; é o `durable_tick` e o `tick`
   de `room_input_batches`/`room_checkpoints`); o `durable_cursor` conta as ações confirmadas.
   ACK, placar e resultado só saem depois do `commit` (tick com ação, efeito, resultado, entrada ou
@@ -375,6 +386,14 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   conhecia e recebe a reserva com `generation` nova (o BFF segue com ela no `connect`); sem lugar,
   geração velha continua `STALE_GENERATION`. No cliente, `fenced` não é fim de sessão: o host pede
   admissão nova (se a sala acabou, a admissão diz).
+
+- **Carga, soak e caos (MP-58, `load/`).** `scripts/multiplayer/test-load.ts` (só Linux, workflow
+  manual `multiplayer-carga.yml`): Postgres, Redis e S3 local (VersityGW) em contêineres, nós
+  (`load/node.ts`, o serviço de verdade com as falhas do caos num invólucro e a capacidade do
+  ensaio por `overrides.capacity`) e bordas de verdade (com `TRUST_PROXY`: cada jogador simulado tem
+  o próprio `x-forwarded-for`). O avaliador (`load/report.ts`) calcula os percentis das amostras
+  brutas com falha e prazo vencido no denominador. Métricas novas: `mp_kernel_work_ms{dimension}`
+  (a CPU por tick) e `mp_event_loop_lag_ms`.
 
 ## Testes
 
