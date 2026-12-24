@@ -103,20 +103,19 @@ const liga = {
   entries: [],
   myPosition: 5,
 }
-const missoes = [
-  {
-    slug: 'm1',
-    cadence: 'daily' as const,
-    goalType: 'lesson_complete',
-    target: 1,
-    progress: 1,
-    completed: true,
-    claimed: false,
-    rewardXp: 10,
-    rewardCoins: 5,
-    periodKey: 'd',
-  },
-]
+const missao = {
+  slug: 'm1',
+  cadence: 'daily' as const,
+  goalType: 'lesson_complete',
+  target: 1,
+  progress: 1,
+  completed: true,
+  claimed: false,
+  rewardXp: 10,
+  rewardCoins: 5,
+  periodKey: 'd',
+}
+const missoes = [missao]
 
 /** O que o Início do Explorador mostra a mais, desligado. */
 const semMais = {
@@ -140,8 +139,8 @@ test('retomar: Continuar, partes da aula, números, missões, liga e a semana', 
         ]}
         numeros={numeros}
         missoes={[
-          ...missoes,
-          { ...missoes[0], slug: 'm2', goalType: 'quiz_passed', progress: 0, completed: false },
+          missao,
+          { ...missao, slug: 'm2', goalType: 'quiz_passed', progress: 0, completed: false },
         ]}
         liga={liga}
         rankingShown

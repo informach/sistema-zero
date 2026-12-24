@@ -605,7 +605,7 @@ export function KidsSpaceViewClient({
       <EspacoDoExplorador
         conteudo={contentProps}
         convivio={proprio}
-        onRecarregar={contentProps.feed.onRetry}
+        onRecarregar={() => contentProps.feed.onRetry?.()}
         onRecarregarRespostas={loadComments}
       />
     )

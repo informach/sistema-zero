@@ -63,6 +63,7 @@
     "./components/cosmetics/avatar3d/photo-framing": "./src/components/cosmetics/avatar3d/photo-framing.ts",
     "./components/cosmetics/room/coords": "./src/components/cosmetics/room/coords.ts",
     "./components/cosmetics/room/lazy-room-canvas": "./src/components/cosmetics/room/lazy-room-canvas.tsx",
+    "./components/cosmetics/room/morada-room-controls": "./src/components/cosmetics/room/morada-room-controls.ts",
     "./components/cosmetics/room/placement": "./src/components/cosmetics/room/placement.ts",
     "./components/cosmetics/room/room-builder-trays": "./src/components/cosmetics/room/room-builder-trays.tsx",
     "./components/cosmetics/room/room-builder-view": "./src/components/cosmetics/room/room-builder-view.tsx",

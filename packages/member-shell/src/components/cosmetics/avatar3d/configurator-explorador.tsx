@@ -269,7 +269,7 @@ export function AvatarConfiguratorExplorador({
                 </span>
               ) : (
                 <SeloDoGuardado
-                  estado={status === 'waiting' ? 'saving' : status === 'preview' ? 'idle' : status}
+                  estado={status === 'waiting' ? 'saving' : status}
                   onTentar={() => setNaoGuardou(true)}
                 />
               )}

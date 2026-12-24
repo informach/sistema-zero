@@ -2260,6 +2260,8 @@ export interface HubCommentView {
   authorAvatarUrl?: string | null
   /** O ano do autor no mural da escola (lote 17); `null` fora da escola. Ver `HubThreadView`. */
   authorGrade?: import('@sistemazero/core/institutions').InstitutionGrade | null
+  /** A resposta é de quem está lendo (o hub calcula). */
+  isOwn?: boolean
   body: string
   status: HubContentStatus
   pending: boolean

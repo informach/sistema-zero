@@ -347,7 +347,7 @@ export function PensaClient({
         <CreatorPresentationProvider value={presentation}>
           <CreatorPresentationActionsProvider value={presentationControls ?? null}>
             <ExploradorHostDaFerramenta
-              viewerId={viewerId}
+              viewerId={viewerId ?? null}
               enabled={audience === 'kids'}
               voice={voiceEnabled}
               context="Pensa: o nome da minha ideia"

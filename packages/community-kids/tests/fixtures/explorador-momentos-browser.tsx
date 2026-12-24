@@ -167,25 +167,25 @@ const TELAS: Record<string, () => ReactNode> = {
 const DA_PORTA = new Set(['quem', 'codigo', 'ajuda'])
 const conteudo = TELAS[tela]?.()
 
+// A faixa na raiz, como o menu faz no app: o CSS comum das faixas depende dela.
+document.documentElement.dataset.szFaixaPlataforma = 'explorador'
+
 const raiz = document.getElementById('root')
 if (raiz)
-  // A faixa na raiz, como o menu faz no app: o CSS comum das faixas depende dela.
-  document.documentElement.dataset.szFaixaPlataforma = 'explorador'
-
-createRoot(raiz).render(
-  <AppRouterContext.Provider value={router as never}>
-    <PathnameContext.Provider value={CAMINHOS[tela] ?? '/'}>
-      <SearchParamsContext.Provider value={busca}>
-        <div data-tela={tela}>
-          {DA_PORTA.has(tela) ? (
-            <PortaDoKids>{conteudo}</PortaDoKids>
-          ) : (
-            <PlatformSupports band="explorador" viewerId={VIEWER} readOnly={false}>
-              <main className="flex min-h-dvh flex-col bg-(--sz-ground)">{conteudo}</main>
-            </PlatformSupports>
-          )}
-        </div>
-      </SearchParamsContext.Provider>
-    </PathnameContext.Provider>
-  </AppRouterContext.Provider>,
-)
+  createRoot(raiz).render(
+    <AppRouterContext.Provider value={router as never}>
+      <PathnameContext.Provider value={CAMINHOS[tela] ?? '/'}>
+        <SearchParamsContext.Provider value={busca}>
+          <div data-tela={tela}>
+            {DA_PORTA.has(tela) ? (
+              <PortaDoKids>{conteudo}</PortaDoKids>
+            ) : (
+              <PlatformSupports band="explorador" viewerId={VIEWER} readOnly={false}>
+                <main className="flex min-h-dvh flex-col bg-(--sz-ground)">{conteudo}</main>
+              </PlatformSupports>
+            )}
+          </div>
+        </SearchParamsContext.Provider>
+      </PathnameContext.Provider>
+    </AppRouterContext.Provider>,
+  )

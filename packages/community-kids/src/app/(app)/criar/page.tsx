@@ -253,7 +253,7 @@ export default async function CriarPage() {
       cloudIndex: listOwnCreationIndex,
       editable: (tool) => abre.has(tool),
     }).catch(() => null)
-    const escolhas: EscolhaDoCriar[] = ORDEM.flatMap((id) => {
+    const escolhas: EscolhaDoCriar[] = ORDEM.flatMap((id): EscolhaDoCriar[] => {
       const tool = ordered.find((item) => item.id === id)
       if (!tool || tool.state === 'band-locked') return []
       if (opens(tool)) return [{ id, estado: 'abre' }]

@@ -112,7 +112,7 @@ function pinta(cena: string): ReactNode {
         ? {
             ...base,
             persistAsset: async () => {
-              throw cena === 'cheio' ? new PintaStorageBudgetError() : new Error('não gravou')
+              throw cena === 'cheio' ? new PintaStorageBudgetError(0) : new Error('não gravou')
             },
           }
         : base

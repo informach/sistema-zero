@@ -664,11 +664,7 @@ export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX
                       type="button"
                       className="sz-tool-pill sz-tool-pill--quiet"
                       onClick={adapter.onOpenStudio}
-                      title={
-                        bandVisual === 'explorador'
-                          ? COPY.gallery.studioHintMesa
-                          : COPY.gallery.studioHint
-                      }
+                      title={COPY.gallery.studioHint}
                     >
                       <ExternalLink aria-hidden="true" />
                       {COPY.gallery.openStudio}

@@ -103,7 +103,7 @@ export async function figurasDosRecados(
       : [],
     recados.some((recado) => recado.courseId && !doMural(recado))
       ? getHomeCourseCollection()
-          .then((r) => (r.status === 200 ? (studyCoursesOf(r.body) ?? []) : []))
+          .then((r) => (r?.status === 200 ? (studyCoursesOf(r.body) ?? []) : []))
           .catch(() => [])
       : [],
   ])
