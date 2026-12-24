@@ -4,6 +4,7 @@ import { game3dRules } from '../../../official-extensions/multiplayer/adapters/_
 import { pgzeroRules } from '../../../official-extensions/multiplayer/adapters/__fixtures__/pgzero/rules'
 import { labRaylibPresentation } from '../../../official-extensions/multiplayer/editorHost/labPython'
 import {
+  readPgzeroFramePresentation,
   readPygameFramePresentation,
   readRaylib2dFramePresentation,
   readRaylib3dFramePresentation,
@@ -25,6 +26,33 @@ describe('apresentação do Raylib no quadro protegido: recusas primeiro', () =>
     expect(() => readRaylib3dFramePresentation(two, rules2d)).toThrow(REFUSED)
     expect(() => readRaylib2dFramePresentation(three, rules3d)).toThrow(REFUSED)
     expect(() => readPygameFramePresentation(three, rules3d)).toThrow(REFUSED)
+  })
+
+  test('a marca de cenário não pode esconder itens 2D, jogadores, sensores ou objetos móveis', () => {
+    function markAsScenery(rules: RulesArtifact, index: number) {
+      expect(index).toBeGreaterThanOrEqual(0)
+      const value = JSON.parse(labRaylibPresentation(rules))
+      value.appearance[index] = { role: 'item', color: '#cbd5e1', scenery: true }
+      return JSON.stringify(value)
+    }
+    const two = markAsScenery(
+      rules2d,
+      rules2d.entities.findIndex((item) => item.owner === 'world'),
+    )
+    for (const read of [
+      readRaylib2dFramePresentation,
+      readPgzeroFramePresentation,
+      readPygameFramePresentation,
+    ])
+      expect(() => read(two, rules2d)).toThrow(REFUSED)
+    for (const index of [
+      rules3d.entities.findIndex((item) => item.owner === 'player'),
+      rules3d.entities.findIndex((item) => item.physics.sensor),
+      rules3d.entities.findIndex((item) => item.id === 'ball'),
+    ]) {
+      const three = markAsScenery(rules3d, index)
+      expect(() => readRaylib3dFramePresentation(three, rules3d)).toThrow(REFUSED)
+    }
   })
 
   test('imagem na aparência, três eixos no 2D e um marcador sem formato são recusados', () => {
