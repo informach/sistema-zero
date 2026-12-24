@@ -6862,6 +6862,8 @@ Blockly fica na plataforma e pede só o visual por esta entrada.
 - Mora em `src/projects/explorador/` e chega por `lazy` no `ProjectList`; só com `bandVisual === 'explorador'`.
 - `ExploradorGamesGallery` monta a galeria comum de `@sistemazero/ui/creator-gallery-band-explorador-galeria`.
 - `ExploradorPlay` tem "Ver um pronto" e "Só jogar" (blocos e JavaScript clássico; Python e Pro não).
+- No celular (menos de 40rem), tocar num jogo mostra "Jogar" e o aviso de que os blocos se mudam no computador
+  ou no tablet; o editor segue a um toque. Python e Pro abrem direto.
 - "Tirar daqui" usa `gameMarks.ts`: a marca `removed` esconde por 30 dias; "Trazer de volta" resolve com `restored`.
 - A leitura do arquivo importado mora em `components/projects/importProjectFile.ts`, sob demanda, por causa do
   `initialBundleBudget` (120.000 bytes gzip). Não a traga de volta para o `ImportButton`. Teste que importa

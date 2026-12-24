@@ -6,7 +6,7 @@ import { runKidsComponentBrowser } from './fixtures/kids-component-browser.mjs'
  * Criar e as quatro galerias do Explorador no Chromium (24/12/2026): cada tela aparece, as imagens
  * existem, nada passa da largura, os botões têm 44 px e há no máximo um botão amarelo. Os toques
  * levam às janelas. `--fotos` guarda cada tela em `.cache/fase1-familias/explorador-criar/`;
- * `--so=criar,porta` roda só essas telas.
+ * `--so=criar,porta` roda só essas telas; `--so=EstudioCelular`, só essa foto.
  */
 const fotos = process.argv.includes('--fotos')
 const so = process.argv
@@ -27,6 +27,18 @@ const ROTEIROS = [
     'EstudioCaixa',
     async (p) => botao(p, 'Ver e trazer de volta').click(),
     LARGURAS,
+  ],
+  [
+    'estudio',
+    'cheia',
+    'EstudioCelular',
+    async (p) => {
+      // No celular o jogo abre para jogar; mudar os blocos fica para a tela maior.
+      await botao(p, /^Continuar/).click()
+      await botao(p, 'Jogar').waitFor()
+      await p.getByText('abra no computador ou no tablet').waitFor()
+    },
+    [390],
   ],
   ['estudio', 'cheia', 'EstudioOnde', async (p) => botao(p, 'Começar do zero').click(), LARGURAS],
   [
@@ -445,7 +457,7 @@ await runKidsComponentBrowser(
     })
     const falhas = []
     for (const [tela, cena, nome, toques, larguras = [1280, 390]] of ROTEIROS) {
-      if (so && !so.includes(tela)) continue
+      if (so && !so.includes(tela) && !so.includes(nome)) continue
       for (const largura of larguras) {
         const onde = `${nome}/${largura}`
         try {

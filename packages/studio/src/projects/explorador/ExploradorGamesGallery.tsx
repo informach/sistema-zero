@@ -31,6 +31,7 @@ import {
   HeartHandshake,
   Lightbulb,
   Megaphone,
+  Monitor,
   Play,
   Plus,
   RefreshCw,
@@ -75,6 +76,9 @@ type JogoNovo =
   | { tipo: 'pronto'; model: ExploradorModel }
 
 type Pagina = 'onde' | 'prontos' | 'tipos' | null
+
+/** No celular o jogo abre para jogar; montar blocos pede uma tela maior. */
+const noCelular = () => globalThis.matchMedia?.('(width < 40rem)').matches === true
 
 export interface ExploradorGamesGalleryProps {
   projects: ProjectSummary[] | null
@@ -180,6 +184,8 @@ export function ExploradorGamesGallery({
   )
   const [vendo, setVendo] = useState<ExploradorModel | null>(null)
   const [jogando, setJogando] = useState<ProjectSummary | null>(null)
+  /** O jogo aberto no celular, antes de jogar ou de mudar os blocos. */
+  const [aberto, setAberto] = useState<ProjectSummary | null>(null)
   const [antigo, setAntigo] = useState<ProjectSummary | null>(null)
   const [adulto, setAdulto] = useState<string | null>(null)
   const [trazendo, setTrazendo] = useState(false)
@@ -250,6 +256,11 @@ export function ExploradorGamesGallery({
     }
   }
   const porId = new Map((projects ?? []).map((summary) => [summary.id, summary]))
+  const abrir = (id: string) => {
+    const summary = porId.get(id)
+    if (summary && jogaAqui(summary) && noCelular()) setAberto(summary)
+    else onOpenProject(id)
+  }
 
   const figuraDoNovo = (jogo: JogoNovo) =>
     jogo.tipo === 'pronto' ? (
@@ -430,6 +441,28 @@ export function ExploradorGamesGallery({
           />
         ) : null}
       </>
+    ) : aberto ? (
+      <>
+        <Topo
+          titulo={aberto.name}
+          fala={['Toque em Jogar.', 'Para mudar os blocos, abra no computador ou no tablet.']}
+          voltar={{ rotulo: 'Voltar para Meus jogos', aoVoltar: () => setAberto(null) }}
+          focar
+        />
+        <span className="xg-figura" aria-hidden>
+          {figuraDe(aberto)}
+        </span>
+        <Botao cor="amarelo" icone={Gamepad2} cheio onClick={() => setJogando(aberto)}>
+          Jogar
+        </Botao>
+        <CartaoQueLeva
+          icone={Monitor}
+          cor="azul"
+          titulo="Para mudar os blocos, abra no computador ou no tablet."
+          frase="Ou toque para abrir aqui mesmo"
+          aoTocar={() => onOpenProject(aberto.id)}
+        />
+      </>
     ) : pagina === 'prontos' ? (
       <>
         <Topo
@@ -576,7 +609,7 @@ export function ExploradorGamesGallery({
           }
         }}
         opcoes={opcoes}
-        aoAbrir={(id) => onOpenProject(id)}
+        aoAbrir={abrir}
         aoRenomear={async (id, nome) => {
           const { useProjectStore } = await import('../../state/projectStore')
           await useProjectStore.getState().renameProject(id, nome)
