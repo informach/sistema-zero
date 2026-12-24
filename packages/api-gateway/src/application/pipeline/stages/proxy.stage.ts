@@ -68,24 +68,25 @@ export function createProxyStage(deps: ProxyStageDeps): Stage {
 
       let body = ctx.upstreamBody
       if (body instanceof ReadableStream) {
-        const read = await bufferRequestBody(body as ReadableStream<Uint8Array>)
+        const read = await bufferRequestBody(body)
         if (read.kind === 'failed') {
           if (ctx.request.signal.aborted)
             return upstreamErrorResponse('client_closed', telemetryRequestId(ctx))
           return errorResponse(400, 'BAD_REQUEST', 'Corpo da requisição inválido')
         }
-        // O teto da rota no corpo sem Content-Length (chunked): o declarado já foi conferido na
-        // `route-resolve`; o global, no `maxRequestBodySize` do Bun.serve.
-        const routeCap = route.maxBodyBytes ?? deps.maxBodyBytes
-        if (read.body.byteLength > routeCap)
-          return errorResponse(
-            413,
-            'PAYLOAD_TOO_LARGE',
-            'Corpo da requisição excede o limite permitido',
-          )
         body = read.body
         ctx.upstreamBody = body
       }
+
+      // Auditoria e assinatura podem já ter lido o corpo como texto. O limite é em bytes
+      // nos dois caminhos, mesmo quando o cliente não declarou Content-Length.
+      const size = typeof body === 'string' ? Buffer.byteLength(body) : (body?.byteLength ?? 0)
+      if (size > (route.maxBodyBytes ?? deps.maxBodyBytes))
+        return errorResponse(
+          413,
+          'PAYLOAD_TOO_LARGE',
+          'Corpo da requisição excede o limite permitido',
+        )
 
       const result = await deps.engine.proxy({
         logger: ctx.logger,

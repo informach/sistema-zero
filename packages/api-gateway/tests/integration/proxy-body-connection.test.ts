@@ -99,6 +99,7 @@ beforeAll(async () => {
         pathPattern: '/svc/auditada',
         service: 'svc',
         auth: 'public',
+        maxBodyBytes: ROUTE_CAP,
         audit: { targetField: 'alvo' },
       },
     ],
@@ -224,6 +225,20 @@ describe('o que precisa continuar funcionando', () => {
     expect(fits.status).toBe(200)
     expect(((await fits.json()) as { length: number }).length).toBe(ROUTE_CAP)
     expect(upstreamSaw.map((seen) => seen.path)).toEqual(['/svc/pequena'])
+  })
+
+  test('a rota auditada respeita o limite em bytes UTF-8 mesmo com o corpo já lido', async () => {
+    upstreamSaw.length = 0
+    const payload = (length: number) =>
+      text(JSON.stringify({ alvo: 'ação', dados: 'x'.repeat(length) }))
+    const fill = ROUTE_CAP - payload(0).byteLength
+    const tooBig = await post('/svc/auditada', payload(fill + 1))
+    expect(tooBig.status).toBe(413)
+    await tooBig.text()
+    const fits = await post('/svc/auditada', payload(fill))
+    expect(fits.status).toBe(200)
+    expect(((await fits.json()) as { length: number }).length).toBe(ROUTE_CAP)
+    expect(upstreamSaw.map((seen) => seen.path)).toEqual(['/svc/auditada'])
   })
 
   test('cliente que cai no meio do corpo: nada chega ao upstream e a borda segue atendendo', async () => {
