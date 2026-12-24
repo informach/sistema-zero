@@ -13,9 +13,9 @@ export const FAIXAS = [
 /** [variável no app, o que é, sete valores em px, já existe no app?] */
 export const REGUA = {
   toque: ['--fx-toque', 'Botão, Voltar, Fechar e linha do menu', [68, 58, 52, 50, 44, 44, 44], 1],
-  grande: ['--fx-toque-g', 'Botão principal da tela', [84, 70, 62, 58, 52, 50, 48], 1],
+  grande: ['--fx-toque-g', 'Botão principal da tela', [84, 70, 62, 58, 52, 52, 52], 1],
   ouvir: ['--fx-ouvir', 'Ouvir e abas', [56, 50, 46, 44, 44, 44, 44]],
-  ladrilho: ['--fx-ladrilho', 'Quadrado colorido com ícone', [52, 44, 38, 36, 32, 32, 30], 1],
+  ladrilho: ['--fx-ladrilho', 'Quadrado colorido com ícone', [52, 44, 38, 36, 32, 32, 32], 1],
   icone: ['--fx-icone', 'Ícone dentro do botão', [28, 26, 24, 22, 20, 20, 20]],
   parada: ['--fx-parada', 'Parada do mapa e convite "Continuar"', [96, 84, 76, 72, 64, 62, 60]],
   selo: ['--fx-selo', 'Selo da etapa e baú, na trilha', [112, 96, 88, 84, 76, 74, 72]],
@@ -36,8 +36,8 @@ export const REGUA = {
   cartao: ['--fx-cartao', 'Nome no cartão', [24, 22, 21, 20, 19, 19, 18]],
   texto: ['--fx-texto', 'Texto', [20, 19, 18, 17, 16, 16, 16]],
   apoio: ['--fx-apoio', 'Texto de apoio', [18, 17, 16, 15, 15, 15, 15]],
-  letra: ['--fx-letra', 'Letra do botão', [22, 20, 18, 17, 17, 17, 16]],
-  letraG: ['--fx-letra-g', 'Letra do botão principal', [28, 24, 21, 19, 18, 18, 17]],
+  letra: ['--fx-letra', 'Letra do botão', [22, 20, 18, 17, 17, 17, 17]],
+  letraG: ['--fx-letra-g', 'Letra do botão principal', [28, 24, 21, 19, 18, 18, 18]],
 }
 export const med = (k, f) => REGUA[k][2][typeof f === 'number' ? f : FAIXAS.findIndex((x) => x.id === f)]
 /** Superfícies: as mesmas nas sete faixas. Visionário e Realizador usam o visual do Arquiteto (decisão da Helena, 24/12/2026). */
@@ -77,3 +77,11 @@ export const ESTADOS = {
   veu: ['#5d6880', 'Fundo atrás de janela aberta.'], 'acao-suave': ['#eef3ff', 'Fundo do que está escolhido.'],
 }
 export const REPO = 'packages/community-kids/src/'
+/** Dedé e Debinha crescem com a faixa. Fonte: ../aulas-animadas-2026-12-21/DIRECAO-DE-ARTE.md; desenhos em art/aulas/flat-2d/prototipos. */
+export const ELENCO = [
+  { id: 'crianca', faixas: ['faisca', 'explorador', 'construtor'], quem: 'Dedé e Debinha crianças', dede: 'Camiseta azul-marinho com estrela', debinha: 'Vestido rosa de gola clara e legging', jeito: 'Gestos grandes e boca aberta de alegria. Brincam junto.' },
+  { id: 'inventor', faixas: ['inventor'], quem: 'Dedé e Debinha com 11 anos', dede: 'Camisa vermelha aberta sobre a camiseta', debinha: 'Jaqueta jeans e saia rosa', jeito: 'Mais altos, sem cara de adulto. Montam e testam junto.' },
+  { id: 'arquiteto', faixas: ['arquiteto'], quem: 'Dedé e Debinha com 13 anos', dede: 'Moletom azul-marinho com capuz', debinha: 'Cardigã rosa e jeans', jeito: 'Sorriso menor e gesto contido. Planejam e comparam.' },
+  { id: 'visionario', faixas: ['visionario'], quem: 'Dedé e Debinha com 16 anos', dede: 'Jaqueta verde-oliva', debinha: 'Blazer rosa e calça escura', jeito: 'Postura de quem apresenta um projeto. Nunca voltam à miniatura de criança.' },
+  { id: 'realizador', faixas: ['realizador'], quem: 'André e Débora, adultos', dede: 'Camisa azul-marinho por dentro da calça preta, com cinto', debinha: 'Camisa rosa por dentro da calça azul-marinho, com cinto fino', jeito: 'Adultos em situação de adulto: trabalho, decisão, dúvida prática. Aparecem pouco.' },
+]

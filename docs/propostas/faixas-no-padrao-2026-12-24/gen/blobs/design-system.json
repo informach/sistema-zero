@@ -27,6 +27,26 @@
 "id": "00d75f4976bc40fee10c9e751aa43b38",
 "sha": "402e4afe7319b0252635eafd26742e1d03f7db3f111c7b749d524ed7f89390b7"
 },
+"elenco-arquiteto": {
+"id": "ce79b34f7012d73736665ad6c5903b0b",
+"sha": "960457dd8f5a571043941fc463b6f1516a820b10fc7521d807f69642e667ecb5"
+},
+"elenco-crianca": {
+"id": "18df44561fe1152e5a446533d317cce2",
+"sha": "d08309c51994bd92157e5dcadbf3fff07eefdb313bc1f6c8f41015def1c6e74e"
+},
+"elenco-inventor": {
+"id": "080adac0710600924694cd464f0614cd",
+"sha": "476b06209287a9d0bb6aba8e63240ae8cb38e7bd7f2c471c20ef692e40594538"
+},
+"elenco-realizador": {
+"id": "4e4e2795660954da3a696d354e7b52d5",
+"sha": "328e2c0db279d8de854a2c425554405e1b3934913dd98cb44ebd5407c495d6b9"
+},
+"elenco-visionario": {
+"id": "750e0b11304769fa037223a7ac482f7b",
+"sha": "799c84ac9ed9e119ac9b596bec1f0341e2b1a68e8b9ecc27a7e105a58c31ef47"
+},
 "k-estrela": {
 "id": "73147fa2e3fbea0ebf65ac42fac38212",
 "sha": "9d84e8dac3ca6cd4e15b86dea1962b2871a6186b625b0f660c5995b2c1b5ef24"
@@ -39,21 +59,129 @@
 "id": "1d9d9ab91c7433181d8fcab0ad4fbc24",
 "sha": "13c362657de03a3ef9802badf54df666b9137631bad9e5f402b06f2bcd0447b0"
 },
+"pag-Abrindo": {
+"id": "a98a8549b6e11cd62b1fd541b6303caa",
+"sha": "7902ebeedd42f3348b1f69cd0f2f1532d8976a73daabd689fb626441e14c5724"
+},
+"pag-Apoios": {
+"id": "db43e74368c4363648008cb3c7508457",
+"sha": "69c5b24b1e65c7bb79ffd3659f2a63bb602e178d5dc24e3f29e7247a6ac1e44f"
+},
+"pag-AulaEstudio": {
+"id": "2c9e33b2cafd694ba06bf55add06947f",
+"sha": "d2b358405f9afeebc33d9562dfa5c803b3104f7fca6db2cd5d7e291c93e3bb18"
+},
+"pag-AulaFaca": {
+"id": "2f8d89e33cbbfdfe4022ceafd7742ecc",
+"sha": "2c40297f9040692b5dd68c55cfa8da3958c0a86a6ac28930f5d01e36de14a2c4"
+},
+"pag-AulaFim": {
+"id": "0a35b95241c51886c820edb2819f2108",
+"sha": "0e1dccc0d00e42af8b05e23c091d9c011ebb41ceba83bd7b8fa1adbeeeb864a6"
+},
+"pag-BibLista": {
+"id": "10c576727090e66a6fead225355f9ec7",
+"sha": "02b50c8f03deb956ed51c80981ffe4969a2b9ecd213fa388e89f1b9ce4323969"
+},
+"pag-Certificados": {
+"id": "b0661b2bd003a590a4295e2925f5e7aa",
+"sha": "83b36dbda586147662a1f74045bb59caae94ca3b8a00212921be307e2354fdb3"
+},
 "pag-Entrar": {
-"id": "b0f373e4009c90ff31efcab2ea785470",
-"sha": "95e3fe5f749f89e66473833658c785552f7b1525645ae4eec465c46623fc35c8"
+"id": "134b4a9d9fb547a14f8ca5e643945eca",
+"sha": "ad29cc562dce487889016d0cc4d68f34a871231c0c49f630682f6af066783e61"
+},
+"pag-Espaco": {
+"id": "154a608cb8d65aab690b9750b441bcd1",
+"sha": "59920f171e1e4385700a6fd1e0dbec7881fb06b20659f44a73e8da3c4fa1d01a"
+},
+"pag-FestaTrilha": {
+"id": "faec8a696c101e8f6cc13f9cc77df545",
+"sha": "c7b181b2d9bafbdcf6d4f515747cca96aef8b7c2bfd13dd52997151d2807b2d7"
 },
 "pag-Inicio": {
-"id": "55fd38dd75fd70e246274f64b61e01f7",
-"sha": "c78a007f267ffc3111f939ed693415ffeb0267de947ad9dae12573b570e7f687"
+"id": "aaa7f56261aab00fe42edd568a6a0567",
+"sha": "8580e0a36027bb40a26b2bd147a8c0b48d0cfc10a31b71d3c2c1c1366f4fd97a"
+},
+"pag-MapaMat": {
+"id": "b812412b138b85ad1a1d42419e54e311",
+"sha": "b879918147690da653fe76edaf73b40c4054a5e1caa483ce3f33c526adfb250e"
+},
+"pag-MeAjuda": {
+"id": "1445acd453a1f8875f196491c69515d7",
+"sha": "50b0f83301aba99e557e173162ab0aa82cf665dbd35accc7b5c216225b2a4487"
+},
+"pag-NaoAbriu": {
+"id": "50cd0c9adf009fc69c9c9ee4bdcd0d9f",
+"sha": "bc08aa8bcb3decdd6c1118f56de5f404f26f6d762b40b26f29d98e3310754cba"
+},
+"pag-Oficinas": {
+"id": "418e54040a1866fbc1cc67ebbb6c2846",
+"sha": "c84489bd39fe4d7ba9e3576e0b2cbc04bb45f8f22e3d320919f13cfe366c80a2"
+},
+"pag-Personagem": {
+"id": "00b9f8fb4efd7633a55c0fb4efd65195",
+"sha": "481a3342f7edfcf65b81ff9df057b7278f46b6ae3f5a41f8ee64a93659c65a85"
+},
+"pag-Quarto": {
+"id": "eb5cc93542992b733232b0b1cf4036ec",
+"sha": "7900662a74cab592e17e11fc3a3c50aa0087f581c798a9fda12db17d4aded05a"
+},
+"pag-Quiz": {
+"id": "01d228043c4d5c47cf30f7aeb5653308",
+"sha": "7c73ce9cdd9d5685b49a98fd9c8256767ad4d43bc3c06b9aaff9ba18eb144b7b"
+},
+"pag-Ranking": {
+"id": "65b693d1a353be17fd6962c34ab68fd6",
+"sha": "98dbc243b9a28717627b15a5d5e64f33ffd19397becd2897f585080d17eb3581"
+},
+"pag-Recado": {
+"id": "409e84832872d7dc05fb231167d1e5b1",
+"sha": "c2febee3a4b2648d6328e809fc45581e649170092cd083d136088092e6100f44"
+},
+"pag-Recados": {
+"id": "2efe241bef498f711338426f60f749b2",
+"sha": "0e8bb3cf77fd9cf1e2039ffafa2e4bb7b797c0f1aa5e19e6ff022843c39a1534"
 },
 "rosto-debinha": {
 "id": "5c34cbaa5c006de9d7ecdae5a4f13fdb",
 "sha": "dfa30149e13f9758aab99909c233738688c542f73c6cefd50242152bea969e60"
 },
+"rosto-debinha-arquiteto": {
+"id": "91b8b8872ffe617e043aa631a261391a",
+"sha": "7b421fb4e8b4354b946310ef2f5e2cf034cb711919bcccee153fe11a3c36e023"
+},
+"rosto-debinha-inventor": {
+"id": "0e62e4558832d22e5bbe06b37cb9b399",
+"sha": "f60cc697e785987bccedfadf70f8bb05b530eb7a5ade867dc6b1c252f104e5a8"
+},
+"rosto-debinha-realizador": {
+"id": "ce08083c4ffb77054a5f0de672761a11",
+"sha": "14f60be9afa270e96387d5e3c3e8f8428d66bda81aff9ca0b11db9d28cbaf306"
+},
+"rosto-debinha-visionario": {
+"id": "deebc49dfb954d1798241865f243166a",
+"sha": "e271e4838f93913ad2c8b32a386dba705f49797dc36617ba49a73af4a3e22722"
+},
 "rosto-dede": {
 "id": "e654e01fa6d82168c35ede77422b7138",
 "sha": "fa6b54cd72cec9705dd21f7dc4c99940a17c22e113533b9c90ee6547c59ddbd0"
+},
+"rosto-dede-arquiteto": {
+"id": "43a6b979e07e2b95ea856f1cb6401667",
+"sha": "76558c67dbbd6979700382c149be4611bdc5622a6ff263942925acb0909c9c82"
+},
+"rosto-dede-inventor": {
+"id": "a1f0a9c5e1b8b2135019371788959f84",
+"sha": "7c25c5ffe8aa38f2aa26582e0184637614675e362a58b95a6304ade118bc2a64"
+},
+"rosto-dede-realizador": {
+"id": "a0f9bac41a6dce6d48c0e94ac2a56f3b",
+"sha": "4e65c7f91809ed8e1779642bcea0767d339ed9a075f21e21ab527c6f7d40d869"
+},
+"rosto-dede-visionario": {
+"id": "32a3d3c35787e1652083a054ea241855",
+"sha": "de299090da5581437bd860f7e53e7f50ff9b1b40f684698a3c91bd1bf8e5358e"
 },
 "rosto-helena": {
 "id": "b16d115db178aae4e9120e6df171c548",
