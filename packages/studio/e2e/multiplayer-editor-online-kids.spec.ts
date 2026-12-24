@@ -1,5 +1,6 @@
 import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
+import AxeBuilder from '@axe-core/playwright'
 import { type Browser, expect, type Frame, type Page, test } from '@playwright/test'
 
 /**
@@ -126,6 +127,25 @@ async function screenOf(page: Page): Promise<Frame> {
   return content
 }
 
+/**
+ * MP-45: a acessibilidade automática das telas da criança e do convidado (Axe). Barram só as
+ * violações sérias e críticas, como no simulador de quatro telas; a tela do jogo (o quadro da
+ * partida) fica de fora: ela é o jogo da criança, não a tela da plataforma.
+ */
+async function semBarreiras(page: Page, scope: string, label: string) {
+  const results = await new AxeBuilder({ page })
+    .include(scope)
+    .exclude('iframe[data-online-screen]')
+    .analyze()
+  const blocking = results.violations
+    .filter((violation) => violation.impact === 'serious' || violation.impact === 'critical')
+    .map(
+      (violation) =>
+        `${violation.id}: ${violation.nodes.map((node) => node.target.join(' ')).join(', ')}`,
+    )
+  expect(blocking, label).toEqual([])
+}
+
 interface Facts {
   readonly slot: number
   readonly players: number
@@ -163,6 +183,7 @@ test('a criança e o convidado entram pelo app Kids, jogam e reagem na sala aber
   // O código sai do endereço (fica só nesta aba). O título do convite pode aparecer antes de a
   // página terminar de abrir e tirar o código (o efeito da hidratação): espera o endereço mudar.
   await expect.poll(() => new URL(kid.url()).hash, { timeout: 10_000 }).toBe('')
+  await semBarreiras(kid, 'body', 'o convite, sem login')
   await kid.getByRole('link', { name: 'Entrar com a minha conta' }).click()
   await expect(kid.getByRole('heading', { name: 'Quem vai entrar?' })).toBeVisible({
     timeout: 30_000,
@@ -194,6 +215,7 @@ test('a criança e o convidado entram pelo app Kids, jogam e reagem na sala aber
     timeout: 30_000,
   })
   await expect(status(host.page)).toContainText('Na sala: 2 de 4', { timeout: 30_000 })
+  await semBarreiras(kid, '[data-sala-de-jogo]', 'a sala de espera da criança')
 
   // O convidado: o código de entrada que o responsável gerou no Auth vira a sessão dele, pelo
   // app Kids (o cookie próprio do convidado).
@@ -206,6 +228,7 @@ test('a criança e o convidado entram pelo app Kids, jogam e reagem na sala aber
   await expect(visitor.getByRole('heading', { name: 'Entrar como convidado' })).toBeVisible({
     timeout: 30_000,
   })
+  await semBarreiras(visitor, 'body', 'a entrada do convidado')
   await visitor.getByRole('button', { name: 'Entrar', exact: true }).click()
   await expect(visitor.getByRole('heading', { name: `Oi, ${guest.nickname}!` })).toBeVisible({
     timeout: 30_000,
@@ -261,6 +284,7 @@ test('a criança e o convidado entram pelo app Kids, jogam e reagem na sala aber
   await expect(kidMatch.getByRole('listitem').filter({ hasText: 'Você' })).toContainText('Valeu!', {
     timeout: 10_000,
   })
+  await semBarreiras(kid, '[data-sala-de-jogo]', 'a partida da criança')
   await expect(
     visitor
       .getByRole('complementary', { name: 'Partida' })
