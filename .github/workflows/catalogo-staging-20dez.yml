@@ -1,0 +1,210 @@
+name: Conferência editorial exclusiva de staging
+on:
+  push:
+    branches: ['ops/catalogo-staging-20dez']
+    paths: ['.github/workflows/catalogo-staging-20dez.yml']
+permissions:
+  contents: read
+concurrency:
+  group: operacao-catalogo-staging-20dez
+  cancel-in-progress: false
+jobs:
+  catalogo:
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '7786b6b4b9e6d286ff781393e0c5272eca80449b'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: 1fddf49644a8014026c967330f635c362f3f7038
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-railway
+            .railway
+            scripts/ci
+            scripts/release
+            docs/aulas-interativas/explorador/criacao-de-jogos
+            scripts/cursos/remoto
+      - uses: ./.github/actions/setup-railway
+      - name: Conferir a trilha de jogos do Explorador em staging
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+          RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
+          RAILWAY_SSH_KNOWN_HOSTS: ${{ secrets.RAILWAY_SSH_KNOWN_HOSTS }}
+        run: |
+          node --input-type=module <<'NODE'
+          import {execFileSync} from 'node:child_process'
+          import {prepareSsh} from './scripts/ci/kids-journey-rollout.mjs'
+          import {stagingJourney as target} from './scripts/release/kids-journey-targets.mjs'
+          function remote(cmd,input,retry=0){
+           const ssh=prepareSsh(process.env)
+           const env={HOME:process.env.HOME,PATH:process.env.PATH,RAILWAY_API_TOKEN:process.env.RAILWAY_TOKEN}
+           try{
+            let output=''
+            try{
+             output=execFileSync('railway',['ssh','-p',target.project,'-e',target.environment,'-s',target.members,'-i',ssh.identity,'--','bun','-e',cmd],{env,input,encoding:'utf8',stdio:["pipe","pipe","pipe"],timeout:170000,maxBuffer:10485760})
+            }catch(e){
+             output=String(e.stdout??'')
+             const seconds=Number(String(e.stderr??'').match(/You are being ratelimited. Try again in (\d+) seconds/)?.[1])
+             if(!output&&seconds>0&&seconds<2700&&retry<3){
+               console.log('CATALOGO espera',seconds)
+               execFileSync('sleep',[String(seconds+8)])
+               return remote(cmd,input,retry+1)
+             }
+             const codes=(String(e.stderr??'')+' '+output).match(/rate limit|ECONNRESET|handshake|WebSocket|not found|timed out|closed|ssh connection|unavailable|too many|forbidden|cannot connect|unauthorized|permission denied|refused|no active|no running|service not|failed to|invalid|token expired|limit exceeded|broken pipe|connection reset|\b[45]\d\d\b/ig)||[]
+             if(!output.includes("SZ_CATALOGO=")) console.log('CATALOGO canal',JSON.stringify({status:e.status,signal:e.signal,codes:codes.slice(0,6),bytes:output.length,diagnostico:String(e.stderr??'').slice(0,310).split(/\s+/).map(x=>/^[a-zA-Z.:_-]{1,17}$/.test(x)?x:'*').join(' ')}))
+            }
+            const result=output.split(/\r?\n/).find(l=>l.startsWith('SZ_CATALOGO='))
+            if(!result)throw Error(output.match(/SZ_FALHA=[A-Za-z0-9_ ]{1,55}/)?.[0]??'Sem recibo de staging')
+            return JSON.parse(result.slice(12))
+           }finally{ssh.dispose()}
+          }
+
+          import {readFileSync} from 'node:fs'
+          import {gzipSync,gunzipSync} from 'node:zlib'
+          const read=f=>JSON.parse(readFileSync(f,'utf8'))
+          const dir='docs/aulas-interativas/'
+          const mail=execFileSync('git',['show','-s','--format=%ae','1fddf49644a8014026c967330f635c362f3f7038'],{encoding:'utf8'}).trim().toLowerCase()
+          if(!mail.endsWith('@informach.com.br'))throw Error('Identidade não reconhecida')
+          async function verified(email){
+           const e=process.env
+           if(e.RAILWAY_ENVIRONMENT_ID!=='f634cff6-aafb-4804-8b69-172fad4e946e'||e.RAILWAY_PROJECT_ID!=='415d5a1c-5f75-432c-8445-b395d0977ce3'||e.RAILWAY_ENVIRONMENT_NAME!=='staging'||e.RAILWAY_SERVICE_NAME!=='members')throw Error('alvo')
+           const sql=new Bun.SQL(e.DATABASE_URL)
+           try{
+           const [row]=await sql.begin('read only',tx=>tx`select id from auth.users where email=${email} and status='active' and role in ('superadmin','admin')`)
+           if(!row)throw Error('Sem administrador ativo correspondente')
+           return {environmentId:e.RAILWAY_ENVIRONMENT_ID,actorId:row.id}
+           }finally{await sql.close()}
+          }
+          function request(source,fn,payload){
+           const body=JSON.stringify({payload,mail})
+           const cmd=source+'\n'+verified.toString()+'\nconst data=JSON.parse(new TextDecoder().decode(Bun.gunzipSync(Buffer.from("'+gzipSync(body).toString('base64')+'","base64"))));try{const p=await verified(data.mail);const result=await ('+fn.toString()+')(p,data.payload);console.log("SZ_CATALOGO="+JSON.stringify(result))}catch(e){console.log("SZ_FALHA="+(e.message==="Sem administrador ativo correspondente"?e.message:"Operacao recusada "+(e.code||"")));process.exitCode=1}'
+           if(Buffer.byteLength(cmd)>82000){
+             const b64=gzipSync(body).toString('base64')
+             return remote(cmd.replace('"'+b64+'"','(await Bun.stdin.text()).trim()'),b64)
+           }
+           return remote(cmd)
+          }
+          import {createHash} from 'node:crypto'
+
+          const source=readFileSync('scripts/cursos/remoto/cadastro.mjs','utf8').split('  const canon =')[0]+'  return assess(p,call)\n}\n'+assess.toString()
+          const course=payload=>request(source,async(p,payload)=>run({ambienteId:p.environmentId,ator:p.actorId,payload}),payload)
+          const dirGames=dir+'explorador/criacao-de-jogos/'
+          async function assess(p,call){
+           const {slug,lesson,updates,phase,proof}=p.payload
+           let stage='início'
+           try{
+           const check=(x,detail)=>{if(!x)throw Error(detail)}
+           const clean=x=>JSON.stringify(x,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort(([a],[b])=>a.localeCompare(b))):v)
+           const same=(a,b)=>clean(a)===clean(b)
+           const sha=x=>new Bun.CryptoHasher('sha256').update(clean(x)).digest('hex')
+           const video=b=>b.content.kind==='video'
+           const fixed=x=>({...x,plannedVideos:[],blocks:x.blocks.map(b=>video(b)?{...b,content:{kind:'video'}}:b)})
+           check(["cade-o-passaro", "decola-foguete", "guarda-estrelas", "o-foguete-na-mesa-3d", "o-resgate-do-sapo"].includes(slug)&&['aula-1','aula-2'].includes(lesson),'alvo')
+           const found=(await call('/courses?q='+slug+'&limit=100&offset=0')).items.filter(c=>c.slug===slug)
+           check(found.length===1,'curso')
+           const c=await call('/courses/'+found[0].id)
+           const marks=await call('/courses/'+c.id+'/band-markings')
+           check(c.status==='published'&&c.slug===slug&&c.audience==='kids'&&marks.ageBand==='explorador'&&marks.primaryArea==='criacao-de-jogos','faixa')
+           const ll=c.modules.flatMap(m=>m.lessons).filter(t=>t.slug===lesson)
+           check(ll.length===1&&ll[0].isPublished,'aula')
+           const path='/lessons/'+ll[0].id+'/draft'
+           const live=async()=>(await call(path+'/published')).document
+           let d=await call(path)
+           const pub=await live(),base=d.document
+           stage='conferir'
+           check(!d.canUndoRestore&&d.revision,'edicao')
+           const draft=structuredClone(base),visible=structuredClone(pub)
+           const videos=pub.blocks.filter(video),ids=[]
+           check(videos.length===base.plannedVideos.length&&videos.length&&videos.every(b=>b.content.provider==='vimeo'&&b.content.durationSeconds===2&&new URL(b.content.src).origin==='https://player.vimeo.com'),'videos')
+           check(!pub.plannedVideos.length&&base.plannedVideos.every(x=>!x.videoId)&&base.blocks.filter(video).every(b=>!b.content.src),'planejados')
+           for(const [index,kind,before,after] of updates){
+            if(kind==='dialogue'){
+             for(const doc of [draft,visible]){
+              const b=doc.blocks[index]
+              check(b?.content.kind==='dialogue'&&[before,after].includes(b.content.text),'recado')
+              b.content.text=after
+             }
+            }else{
+             const block=draft.blocks[index]
+             check(kind==='video'&&video(block),'parte')
+             const v=draft.plannedVideos.find(item=>item.blockId===block.id)
+             check(v&&[before,after].includes(v.instructions),'roteiro')
+             v.instructions=after
+            }
+           }
+           check(same(fixed(draft),fixed(visible)),'divergente')
+           const goal=structuredClone(draft)
+           for(const b of goal.blocks.filter(video)){
+            const ref=videos.find(v=>v.id===b.id)
+            check(ref,'vinculo')
+            b.content=ref.content
+            const id=new URL(ref.content.src).pathname.match(/^\/video\/(\d+)$/)?.[1]
+            check(id,'id')
+            ids.push(id)
+            goal.plannedVideos.find(v=>v.blockId===b.id).videoId=id
+           }
+           check(same({...goal,plannedVideos:[]},visible),'modelo')
+           const snapshot=sha([base,pub])
+           const metrics={n:updates.length,v:videos.length,q:pub.blocks.filter(x=>x.content.kind==='quiz').length,editor:same(draft,base),publico:same(visible,pub)}
+           if(phase==='ler')return {...metrics,snapshot}
+           if(phase==='checar'){check(metrics.editor&&metrics.publico,'pendente');return metrics}
+           check(phase==='publicar'&&snapshot===proof,'concorrencia')
+           const patch=async change=>{
+            const r=await call(path,'PATCH',{change,expectedRevision:d.revision,operationId:crypto.randomUUID()})
+            const next=await call(path)
+            check(next.revision===r.revision,'revisao')
+            d=next
+           }
+           const apply=async target=>{
+             for(const b of target.blocks){
+              if(!same(b,d.document.blocks.find(x=>x.id===b.id))){
+                check(['dialogue','video'].includes(b.content.kind),'tipo')
+                await patch({type:'block',block:b})
+              }
+             }
+             if(!same(target.plannedVideos,d.document.plannedVideos))await patch({type:'planned-videos',plannedVideos:target.plannedVideos})
+             check(same(d.document,target),'documento')
+           }
+           const command=()=>({expectedRevision:d.revision,operationId:crypto.randomUUID(),readyVideoIds:[...new Set(ids)]})
+           let ok=metrics.publico
+           try{
+            if(!ok){
+             stage='preparar';await apply(goal)
+             stage='validar';const issues=await call(path+'/validate','POST',command())
+             check(Array.isArray(issues)&&!issues.length,'editorial')
+             stage='publicar';d=await call(path+'/publish','POST',command());ok=true
+            }
+           }finally{
+            const previous=stage
+            stage='rascunho';await apply(ok?draft:base);stage=previous
+           }
+           stage='final'
+           check(same(await live(),visible)&&same((await call(path)).document,draft),'integridade')
+           return {...metrics,confirmed:true}
+           }catch(e){return {error:stage,detail:/^[a-z]{3,26}$/.test(e.message)?e.message:e.message.match(/ (\d{3}) /)?.[1]??e.name}}
+          }
+          const diffs=[{"slug": "cade-o-passaro", "lesson": "aula-1", "updates": [[6, "dialogue", "Agora escolha o pássaro. Ponha outro Ao tocar e o Pular. Aperte Rodar e toque nos dois. Funcionou? Toque em Verificar projeto.", "Agora escolha o pássaro. Ponha outro Ao tocar. Em Mover, toque no Pular. Aperte Rodar e toque nos dois. Funcionou? Toque em Verificar projeto."]]}, {"slug": "cade-o-passaro", "lesson": "aula-2", "updates": [[5, "dialogue", "Toque no Pular do pássaro e ponha a Carinha. Escolha a que você quiser. Se quiser, mude o Esperar. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar.", "Toque no Pular do pássaro. Em Jeito, toque na Carinha. Escolha a que você quiser. Se quiser, mude o Esperar. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar."]]}, {"slug": "decola-foguete", "lesson": "aula-2", "updates": [[1, "dialogue", "Escolha o foguete. Ponha o Ao tocar, o Se e o Andar. Troque a seta para cima e o número para três. Aperte Rodar, acenda a luz e toque no foguete. Funcionou? Toque em Verificar projeto.", "Escolha o foguete. Ponha o Ao tocar. Em Repetir e decidir, toque no Se. Dentro dele, ponha o Andar. Troque a seta para cima e o número para três. Aperte Rodar, acenda a luz e toque no foguete. Funcionou? Toque em Verificar projeto."], [5, "dialogue", "Escolha o pássaro. Ponha o Começar, o Repetir até e o Pular. Aperte Rodar. Quando você acender a luz, ele para? Funcionou? Toque em Verificar projeto.", "Escolha o pássaro. Ponha o Começar. Em Repetir e decidir, toque no Repetir até. Dentro dele, ponha o Pular. Aperte Rodar. Quando você acender a luz, ele para? Funcionou? Toque em Verificar projeto."]]}, {"slug": "guarda-estrelas", "lesson": "aula-1", "updates": [[6, "dialogue", "Agora escolha o pássaro. Ponha o Ao tocar e o Menos estrelas. Aperte Rodar. Ganhe duas estrelas e toque no pássaro. Funcionou? Toque em Verificar projeto.", "Agora escolha o pássaro. Ponha o Ao tocar. Em Cena, toque no Menos estrelas. Aperte Rodar. Ganhe duas estrelas e toque no pássaro. Funcionou? Toque em Verificar projeto."]]}, {"slug": "guarda-estrelas", "lesson": "aula-2", "updates": [[5, "dialogue", "Com o gato escolhido, ponha o Juntar e troque para três. Embaixo dele, o Som e o Fim. Aperte Rodar e encha o placar. Funcionou? Toque em Verificar projeto.", "Com o gato escolhido, em Quando, toque no Juntar. Troque para três. Embaixo dele, o Som e, em Cena, o Fim. Aperte Rodar e encha o placar. Funcionou? Toque em Verificar projeto."]]}, {"slug": "o-foguete-na-mesa-3d", "lesson": "aula-2", "updates": [[1, "dialogue", "Em Quando, toque no Encostar e confira a estrela. Embaixo, ponha o Ganhar estrela, o Som e o Fim. Aperte Rodar. Funcionou? Toque em Verificar projeto.", "Escolha o foguete. Em Quando, toque no Encostar e confira a estrela. Embaixo, ponha o Ganhar estrela, o Som e o Fim. Aperte Rodar. Funcionou? Toque em Verificar projeto."]]}, {"slug": "o-resgate-do-sapo", "lesson": "aula-1", "updates": [[8, "dialogue", "Escolha o robô. Ponha o Receber e troque para o coração. Em Mover, toque no Ir até e escolha o sapo. Aperte Rodar e toque no sapo. Funcionou? Toque em Verificar projeto.", "Escolha o robô. Em Quando, toque no Receber e troque para o coração. Em Mover, toque no Ir até e escolha o sapo. Aperte Rodar e toque no sapo. Funcionou? Toque em Verificar projeto."]]}, {"slug": "o-resgate-do-sapo", "lesson": "aula-2", "updates": [[1, "dialogue", "Com o robô escolhido, ponha o Encostar e escolha o sapo. Embaixo, o Mudar cena com a floresta. Aperte Rodar e toque no sapo. Funcionou? Toque em Verificar projeto.", "Com o robô escolhido, ponha o Encostar e escolha o sapo. Em Cena, toque no Mudar cena e escolha a floresta. Aperte Rodar e toque no sapo. Funcionou? Toque em Verificar projeto."], [3, "dialogue", "Escolha o sapo. Ponha o Na cena e troque para a floresta. Embaixo, o Pular. Aperte Rodar e toque no sapo. Funcionou? Toque em Verificar projeto.", "Escolha o sapo. Em Quando, toque no Na cena e troque para a floresta. Embaixo, o Pular. Aperte Rodar e toque no sapo. Funcionou? Toque em Verificar projeto."]]}]
+          let edits=0,clips=0,quizzes=0
+          for(const row of diffs){
+           const {slug,lesson,updates}=row
+           const current=read(dirGames+slug+'/'+lesson+'.manifesto.json')
+           if(current.courseSlug!==slug||current.lessonSlug!==lesson)throw Error('alvo')
+           for(const [index,kind,before,after] of updates){
+             const b=current.blocks[index]
+             if((kind==='video'?b.plannedVideo:b.content.text)!==after||after===before)throw Error('origem')
+           }
+           const r=course({...row,phase:'ler'})
+           if(r.error){console.log('EX24 comparar',slug,lesson,JSON.stringify(r));throw Error('revisar')}
+           row.proof=r.snapshot
+           edits+=r.n;clips+=r.v;quizzes+=r.q
+          }
+          if(edits!==10||clips!==23||quizzes!==4||diffs.length!==8)throw Error('escopo')
+          console.log('EX24 integridade',edits,clips,quizzes)
+          for(const t of diffs){
+           const r=course({...t,phase:'publicar'})
+           console.log('EX24',t.slug,t.lesson,JSON.stringify(r))
+           if(r.error)throw Error('revisar')
+          }
+
+          NODE
