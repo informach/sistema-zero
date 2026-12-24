@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '0da8c07ec28ba1329ab362927205bfd3fdbbaf95'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '1bcdb9d59e44d92fcdf1a6d12c3066fa6fd2ba04'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -235,7 +235,7 @@ jobs:
            return {...metrics,confirmed:true}
            }catch(e){return {error:stage,detail:/^[a-z]{3,26}$/.test(e.message)?e.message:e.message.match(/ (\d{3}) /)?.[1]??e.name}}
           }
-          const phase='publicar'
+          const phase='checar'
           const paths=["docs/aulas-interativas/explorador/criacao-de-jogos/cade-o-passaro/aula-1.manifesto.json", "docs/aulas-interativas/explorador/criacao-de-jogos/o-robo-explorador/aula-1.manifesto.json"]
           const rows=[]
           for(const file of paths){
