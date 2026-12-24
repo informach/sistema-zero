@@ -24,7 +24,7 @@ desenho no Pinta", que entra na trilha à mão, antes dos 7.
 | 3. Tocou, fez um som | `criacao-de-jogos-faisca-a02-p03` | Juntar um som à resposta do gato. |
 | 4. A resposta é sua | `criacao-de-jogos-faisca-a02-p04` | Escolher um som ou uma carinha para o gato e enviar o jogo. |
 
-O projeto é o mesmo nas partes 2, 3 e 4. Cada parte termina com um resultado no palco. O bloco "Conheça a aula" entra na parte 1 (tema jogo).
+O projeto é o mesmo nas partes 2, 3 e 4. Cada parte termina com um resultado no palco.
 
 ## O que está pronto
 

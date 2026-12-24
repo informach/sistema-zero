@@ -5,13 +5,6 @@
   "title": "Toca que eu pulo",
   "blocks": [
     {
-      "key": "conheca-jogo",
-      "content": {
-        "kind": "conheca",
-        "tema": "jogo"
-      }
-    },
-    {
       "key": "video-parte-1",
       "plannedVideo": "Título: Estátua!\n\nOi! O Dedé e a Debinha estão brincando de estátua. O Dedé fica paradinho. Ele só pode pular quando a Debinha toca no ombro dele. Ela chega perto… toca… e ele pula! Aqui eu só pulo quando alguém toca! Se ninguém tocar no ombro dele, o que ele faz? Fica parado, esperando. Tocou, aconteceu. Não tocou, não acontece nada. O gato do jogo também está esperando um toque. Toque na bandeira verde para o jogo começar. Depois, toque no gato. O que será que ele faz?\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a02-p01). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/toca-que-eu-pulo.storyboard.md."
     },
@@ -712,7 +705,7 @@
       "title": "Estátua!",
       "intent": "explanation",
       "objective": "Conhecer o jogo e a ideia da aula. Toque e resposta: nada acontece até alguém tocar.",
-      "blockKeys": ["conheca-jogo", "video-parte-1", "ponte-parte-1", "jogo-pronto"],
+      "blockKeys": ["video-parte-1", "ponte-parte-1", "jogo-pronto"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],

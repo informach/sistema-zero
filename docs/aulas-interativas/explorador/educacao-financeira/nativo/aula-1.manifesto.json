@@ -111,6 +111,47 @@
                   "explanation": "O banco registra seis reais. O celular só ajudou a fazer o Pix."
                 }
               }
+            },
+            {
+              "key": "desafio",
+              "title": "Agora um desafio",
+              "rever": "Debinha queria trocar a bola pelo livro, sem dinheiro. Isso é escambo. Toque num cartão e depois no grupo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Separe o escambo das trocas com dinheiro.",
+                "hints": [
+                  "Procure o cartão em que ninguém usa dinheiro.",
+                  "Pix também é dinheiro: ele muda de conta."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 39,
+                  "depois": "Dedé troca duas maçãs por um suco. Que nome isso tem?",
+                  "leituras": [
+                    "Escambo é trocar uma coisa por outra, sem dinheiro. Cartões. Bola por livro, Livro por 3 reais, Lanche no Pix. Grupos. Com dinheiro, Escambo.",
+                    "Pix ou Escambo ou Troco."
+                  ],
+                  "figura": "ball",
+                  "consulta": "Escambo é trocar uma coisa por outra, sem dinheiro.",
+                  "painel": {
+                    "tipo": "pares",
+                    "itens": ["Bola por livro", "Livro por 3 reais", "Lanche no Pix"],
+                    "destinos": ["Com dinheiro", "Escambo"],
+                    "figuras": ["ball", "book", "phone"]
+                  },
+                  "respostas": ["Pix", "Escambo", "Troco"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 39,
+                  "inicio": [1, 0, 0],
+                  "fim": 1,
+                  "ajuste": "No escambo, uma coisa vai e outra coisa vem. Veja se aparece dinheiro.",
+                  "tente": "Foi maçã por suco. Alguém usou dinheiro?",
+                  "explanation": "Trocar uma coisa por outra, sem dinheiro, é escambo. Com fichas, cédulas ou Pix, tem dinheiro na troca."
+                }
+              }
             }
           ]
         }

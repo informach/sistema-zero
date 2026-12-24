@@ -79,7 +79,7 @@ const sessions = new Map<
 // Os 13 jogos da Faísca (`?jogo=1` a `?jogo=13`), do mesmo manifesto 02 que vai ao Admin: o Básico,
 // o Intermediário com `&nivel=intermediario` ou o Avançado com `&nivel=avancado`. `&rodada=3` abre
 // direto na rodada 3 (o cartão).
-// Os 18 jogos do Explorador Básico: `&perfil=explorador` (`?jogo=1` a `?jogo=18`); os do
+// Os 32 jogos do Explorador Básico: `&perfil=explorador` (`?jogo=1` a `?jogo=32`); os do
 // Intermediário: `&perfil=explorador&nivel=intermediario`; Avançado: `&perfil=explorador&nivel=avancado`.
 /** O manifesto do Explorador, enquanto os jogos chegam (sem nenhum, o manifesto não fecha). */
 function exploradorManifest(criar: () => ReturnType<typeof createExploradorBasicoManifest>) {

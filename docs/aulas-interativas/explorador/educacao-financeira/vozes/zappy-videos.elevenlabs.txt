@@ -2,6 +2,10 @@
 
 [long pause]
 
+[curious] Então a moeda maior é sempre a que vale mais?
+
+[long pause]
+
 [thoughtful] Ih, as fichas sumiram!
 
 [long pause]
@@ -14,6 +18,10 @@
 
 [long pause]
 
+[pleased, lively voice] Então cinquenta por cento é a mesma coisa que metade!
+
+[long pause]
+
 [curious] Ué, por que devolver mais do que pegou?
 
 [long pause]
@@ -22,7 +30,15 @@
 
 [long pause]
 
-[curious] Então tudo ficou mais caro?
+[curious] Então isso já é inflação?
+
+[long pause]
+
+[curious] Selic é nome de bicho?
+
+[long pause]
+
+[pleased, lively voice] Oba, o dinheiro dela vai dobrar!
 
 [long pause]
 

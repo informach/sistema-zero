@@ -23,16 +23,16 @@
         "accepted": [
           {
             "mechanic": "vila",
-            "a": 2,
+            "a": 1,
             "b": 1,
             "c": 0,
             "links": [-1, -1],
-            "answer": 1,
+            "answer": 2,
             "idea": -1
           }
         ],
-        "explanation": "Duas notas de 2 valem 4. A de 5 vale uma moeda a mais.",
-        "hint": "O valor de duas notas de 2 chega a 5?"
+        "explanation": "Quatro moedas de 25 centavos formam 1 real. O valor é igual ao da moeda de Léo.",
+        "hint": "Junte as moedas de duas em duas. 25 com 25 são 50 centavos."
       },
       {
         "mechanic": "vila",
@@ -355,8 +355,8 @@
             "idea": -1
           }
         ],
-        "explanation": "Metade de 24 vale 12. A metade de 12 vale 6.",
-        "hint": "Aperte os dois potes. Veja um grupo da coleção de 24."
+        "explanation": "Metade de 12 é 6, a parte de Léo. Metade de 6 é 3. Então 25% de 12 é 3.",
+        "hint": "25% é uma de quatro partes iguais. Também é metade da metade."
       },
       {
         "mechanic": "vila",
@@ -1041,7 +1041,7 @@
             "idea": -1
           }
         ],
-        "explanation": "Tesouro. Recebe o empréstimo. Resgate. Hora de retirar o valor.",
+        "explanation": "Tesouro Nacional. Recebe o empréstimo. Resgate. Hora de retirar o valor.",
         "hint": "Recebe o empréstimo. Hora de retirar o valor."
       },
       {
@@ -1257,8 +1257,8 @@
             "idea": -1
           }
         ],
-        "explanation": "FII. Fundo ligado a imóveis. Fiagro. Fundo ligado ao agronegócio.",
-        "hint": "Fundo ligado a imóveis. Fundo ligado ao agronegócio."
+        "explanation": "B3. A bolsa de valores do Brasil. Ibovespa. O placar de um grupo de ações.",
+        "hint": "A bolsa de valores do Brasil. O placar de um grupo de ações."
       },
       {
         "mechanic": "vila",
@@ -1269,12 +1269,12 @@
             "b": 1,
             "c": 0,
             "links": [-1, -1],
-            "answer": 2,
+            "answer": 1,
             "idea": -1
           }
         ],
-        "explanation": "A cesta B reúne negócios ligados ao campo.",
-        "hint": "Procure o agronegócio."
+        "explanation": "O Ibovespa mostra o grupo. Uma ação pode cair enquanto o grupo sobe.",
+        "hint": "O placar junta muitas ações. A loja é só uma delas."
       },
       {
         "mechanic": "vila",
@@ -1287,11 +1287,11 @@
             "links": [-1, -1],
             "answer": 2,
             "idea": -1,
-            "why": 1
+            "why": 0
           }
         ],
-        "explanation": "O que está dentro do fundo ajuda a reconhecer sua proposta.",
-        "hint": "Procure os imóveis urbanos."
+        "explanation": "O placar resume o grupo. A padaria subiu mesmo com o Ibovespa em queda.",
+        "hint": "Compare os dois cartões. Eles mudaram do mesmo jeito?"
       }
     ]
   },
@@ -1813,7 +1813,7 @@
             "idea": -1
           }
         ],
-        "explanation": "O FGCoop pode cobrir depósitos elegíveis de cooperativas associadas.",
+        "explanation": "O FGCoop cuida das cooperativas de crédito e protege os depósitos da regra dele, até um limite.",
         "hint": "Procure o escudo da cooperativa."
       },
       {

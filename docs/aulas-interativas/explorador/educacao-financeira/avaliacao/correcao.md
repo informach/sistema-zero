@@ -4,90 +4,90 @@ Faixa Explorador. Use depois da tentativa.
 
 ## Questão 1 • C
 
-Vender o brinquedo à colega e usar o dinheiro na banca de livros.
+Uma cédula de 5 e uma de 2 reais.
 
-Quem compra seu objeto e quem vende o que você precisa podem ser pessoas diferentes.
+De 13 até 20 faltam 7 reais. Uma cédula de 5 e uma de 2 valem 7.
 
 ## Questão 2 • D
-
-O extrato da própria conta.
-
-O extrato mostra os movimentos registrados na conta.
-
-## Questão 3 • E
-
-R$ 9,00
-
-Os dois pagamentos somam 14. Sobram 9 reais.
-
-## Questão 4 • E
-
-R$ 3,00
-
-Os avulsos custam 15 reais. Tire os 12 reais do pacote para obter a economia.
-
-## Questão 5 • A
-
-R$ 14,00
-
-O desconto sai do preço: 17 menos 3.
-
-## Questão 6 • C
 
 Deixar o código em segredo e pedir ajuda a um adulto de confiança.
 
 Um código pode dar acesso à conta. A mensagem deve ser conferida por outro caminho.
 
+## Questão 3 • E
+
+R$ 9,00
+
+Os dois pagamentos somam 14. O saldo é de 9 reais.
+
+## Questão 4 • E
+
+O IPCA.
+
+O IPCA acompanha muitos preços juntos. O PIB conta a produção, e a Selic é uma taxa de juros.
+
+## Questão 5 • A
+
+R$ 27,00
+
+Divida 30 em dez partes iguais. Cada parte vale 3 reais, e uma parte sai do preço.
+
+## Questão 6 • C
+
+Pegar emprestado costuma ficar mais caro.
+
+A Selic serve de referência para os juros. Quando ela sobe, os empréstimos costumam ficar mais caros.
+
 ## Questão 7 • D
 
 4 semanas
 
-Faltam 16 reais. Divida esse valor por 4.
+Faltam 16 reais. Conte de 4 em 4 até chegar lá.
 
 ## Questão 8 • E
 
-R$ 1,00
+R$ 120,00
 
-As duas partes somam 22 reais. Compare o total com os 23 reais disponíveis.
+O juro simples é sempre igual: 10 reais por mês. Em 2 meses, são 20 reais a mais.
 
 ## Questão 9 • A
 
-O governo.
+Só o que guardou.
 
-Quem pega emprestado é quem devolve.
+Na poupança, o rendimento chega no dia do aniversário. No dia 20, um mês ainda não tinha passado.
 
 ## Questão 10 • B
 
-O banco.
+Para o governo.
 
-O banco ficou com o dinheiro da família, então é ele quem devolve.
+Título público é um empréstimo para o governo. No CDB, o empréstimo é para o banco.
 
 ## Questão 11 • C
 
-Em que dia as fichas podem sair.
+Rende 10% ao ano, já decidido no começo.
 
-Saber quanto entra não conta quando dá para tirar.
+Na prefixada, o número já está decidido no começo. Os outros combinados seguem um número que pode mudar.
 
 ## Questão 12 • B
 
-Quem prometeu e o que acontece se não cumprir.
+R$ 20,00
 
-Uma promessa muito grande pede mais perguntas.
+Cinquenta por cento é a metade. A metade de 40 é 20.
 
 ## Questão 13 • D
 
-Ler o combinado de cada caixa.
+A poupança e o CDB.
 
-Cada caixa tem o próprio combinado, mesmo na mesma prateleira.
+O FGC protege a poupança e o CDB, até um limite. A debênture e a ação ficam de fora.
 
 ## Questão 14 • B
 
-Uma das donas, junto com muita gente.
+Dividendo.
 
-Quem compra um pedacinho vira um dos donos. O preço dele sobe e desce.
+Dividendo é a parte do lucro que a empresa divide entre os donos. Ele não é garantido.
 
 ## Questão 15 • A
 
-Se, juntos, os preços subiram ou desceram.
+Um grupo de ações da B3 subiu, no conjunto.
 
-Olhar vários preços juntos mostra para onde eles foram.
+O Ibovespa é como o placar de um grupo de ações. O grupo pode subir mesmo com alguma ação em queda.

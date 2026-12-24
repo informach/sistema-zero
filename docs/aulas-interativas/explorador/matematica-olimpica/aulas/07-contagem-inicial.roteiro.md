@@ -54,6 +54,7 @@ Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento
 
 1. **Como no vídeo:** Quantos pares de símbolo e moldura dá para fazer? Monte cada um na tabela. Rever: “No vídeo: eu escolho um sabor e testo cada cobertura. Só depois troco o sabor.”
 2. **Agora outro caso:** O par do cadeado não pode. Monte todos os outros pares. Rever: “No vídeo: monte a tabela toda e tire só a combinação que não pode.”
+3. **Agora um desafio:** Você tem uma nota de 2, uma de 5 e uma de 10. Que preços dá para pagar sem troco? Rever: “No vídeo: eu escolho um sabor e testo cada cobertura. Só depois troco o sabor.”
 
 **Verificação da apostila:** Há 4 símbolos e 4 molduras. Só um par não pode. Quantos pares dá para fazer? Referência para quem acompanha: A tabela inteira tem 4 linhas de 4: 16 pares. Tire o que não pode: 15.
 

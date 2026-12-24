@@ -1,0 +1,117 @@
+{
+  "environment": "staging",
+  "checkedAt": "2026-12-24T12:32:26.707Z",
+  "state": "published-for-staging-homologation",
+  "courseStatus": "published",
+  "courseId": "27bac539-52f3-4418-828c-3fc83f2108a5",
+  "courseSlug": "toca-que-eu-pulo",
+  "courseUrl": "https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/27bac539-52f3-4418-828c-3fc83f2108a5",
+  "studentUrl": "https://community-kids-staging.up.railway.app/cursos/toca-que-eu-pulo",
+  "audience": "kids",
+  "learner": "child",
+  "profile": "faisca",
+  "trackId": "5c7f21c2-63d0-46a1-a845-dd48f651db5a",
+  "trackStatus": "published",
+  "trackUrl": "https://admin-staging-f8fe.up.railway.app/admin/faixas/trilhas/5c7f21c2-63d0-46a1-a845-dd48f651db5a",
+  "modules": [
+    {
+      "id": "ddb2e64e-7c5e-41c2-936e-f79824c87773",
+      "title": "Toca que eu pulo",
+      "lessons": 1
+    }
+  ],
+  "sequentialLock": true,
+  "studioUnlockBlocks": [
+    "sz_cv_cara",
+    "sz_cv_pular",
+    "sz_cv_som",
+    "sz_frame_cv_tocar"
+  ],
+  "cover": "../capas/toca-que-eu-pulo/capa-do-curso.jpg",
+  "coverSha256": "6f10ad68951923726b8d7f71f5f426fff5af94917ec290b92f25efeacffc351c",
+  "materials": {
+    "attachments": []
+  },
+  "lessons": [
+    {
+      "id": "5dbad64a-fc73-4bb3-ad84-cf6cfa0875e7",
+      "slug": "aula-1",
+      "title": "Toca que eu pulo",
+      "manifest": "aula-1.manifesto.json",
+      "manifestSha256": "bac58e34e5b9b491909023fd52592a2532d6234dd28d36d22589a6cfe12ca175",
+      "published": true,
+      "publishedRevision": "833174f5165818e415667a52ac7e20e9e8827121580621e1c9d0b014c4762536",
+      "sections": 4,
+      "plannedVideos": 4,
+      "readyVideos": 4,
+      "attachments": [],
+      "videos": [
+        {
+          "part": 1,
+          "title": "Estátua!",
+          "file": "A1-P1.mp4",
+          "sha256": "4c5c5d5ea01c58a1ae9eb5514fe45a55ba73fb5e58e8a624807854216029de98",
+          "vimeoId": "1257802638",
+          "durationSeconds": 44,
+          "cover": "../capas/toca-que-eu-pulo/aula-01-parte-01.png",
+          "coverSha256": "5d1363d67372d716cdbf29af8e4104ae2213d200eada88adae425e22adbff148"
+        },
+        {
+          "part": 2,
+          "title": "Tocou, pulou",
+          "file": "A1-P2.mp4",
+          "sha256": "37979b28a4320a1c60a276c8975dbb9a47fd316b5f83566f5c7e67c40de7bab2",
+          "vimeoId": "1257802636",
+          "durationSeconds": 63,
+          "cover": "../capas/toca-que-eu-pulo/aula-01-parte-02.png",
+          "coverSha256": "d2a7413e678d884468a5d41085bb1dfcae7fdd6a13b9f125215e54846505016f"
+        },
+        {
+          "part": 3,
+          "title": "Tocou, fez um som",
+          "file": "Toca que eu pulo - Parte 3 - com palmas.mp4",
+          "sha256": "80d785f26ecbfe924e47dc9a6518e843e6ae887bfcd83dc95241c153348b6407",
+          "vimeoId": "1257802682",
+          "durationSeconds": 50,
+          "cover": "../capas/toca-que-eu-pulo/aula-01-parte-03.png",
+          "coverSha256": "e9aba814791754cd4fdd4d7336196b32de35710ed58bdeae2c86ea099ffeaf77"
+        },
+        {
+          "part": 4,
+          "title": "A resposta é sua",
+          "file": "A1-P4 - com expressoes.mp4",
+          "sha256": "0f5b870cc706629c0c1279fcc4c9f1596f89f4c4a02c1465df50ce60aa80127d",
+          "vimeoId": "1257802681",
+          "durationSeconds": 63,
+          "cover": "../capas/toca-que-eu-pulo/aula-01-parte-04.png",
+          "coverSha256": "f35baed5d004f26d27d023c02cf745c7957ad9567b2019a5cfc852c8bfe4f6eb"
+        }
+      ]
+    }
+  ],
+  "validation": {
+    "publishedManifests": 1,
+    "provisionalVideos": 0,
+    "customVimeoThumbnails": 4,
+    "publicImagesVerified": 5,
+    "playback": "Início de cada vídeo testado no Chrome em um player temporário incorporado no domínio de staging do Faísca.",
+    "progression": {
+      "simulatedStates": 2,
+      "checkedAccesses": 2,
+      "source": "Grade publicada em staging e regras de acesso do Members."
+    },
+    "zappy": {
+      "transcripts": 4,
+      "sourceErrors": 0,
+      "studentNotebook": false
+    },
+    "scriptMatching": "Para cada vídeo, a transcrição em português correspondeu melhor ao roteiro previsto do que a qualquer outro dos 36 roteiros da trilha.",
+    "videoFirst": {
+      "sections": 4,
+      "introBlocks": 0,
+      "interactiveUnlockFraction": 0.9,
+      "studioAvailableDuringVideo": true
+    }
+  },
+  "videoBeforeActivity": true
+}

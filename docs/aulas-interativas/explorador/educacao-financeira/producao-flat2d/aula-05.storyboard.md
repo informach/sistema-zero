@@ -1,49 +1,53 @@
-# Aula 5 · O tempo e os juros
+# Aula 5 · Metade e desconto
 
-**Objetivo observável:** Separar o emprestado do juro de cada rodada e comparar uma trilha que soma sempre o mesmo com outra que dobra. · **BNCC:** EF02MA10, EF03MA10, EF03MA07 · **Faça você:** Como no vídeo: avançar duas rodadas do empréstimo e achar só o que foi acrescentado. A novidade é prever a rodada seguinte. Agora outro caso: avançar as duas trilhas, achar quando elas se separam e dizer quantas entram na próxima rodada da trilha que dobra.
+**Objetivo observável:** Repartir em duas partes iguais, ver que a metade depende do todo e separar o desconto do preço a pagar. · **BNCC:** EF02MA08, EF03MA24 · **Faça você:** Como no vídeo: dividir oito fichas em duas metades. A novidade é manter as metades quando chegam mais duas. Agora outro caso: tirar do preço de dez fichas só o desconto e dizer quanto se paga com metade de desconto.
 
 A fala vem de `roteiros/curso.json` e não é reescrita aqui. Cada âncora é um trecho exato da fala; o tempo vem do áudio gerado. Texto na cena só em números, letras de loja e rótulos curtos (no mínimo 56 px, até seis palavras); a fala explica.
 
-## Clipe olitef-explorador-fundamentos-a05-p01 · O juro de cada rodada
-Duração estimada: 65 s (pela fala, com 4 s de pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: balcão do banco de brincadeira da praça
+## Clipe olitef-explorador-fundamentos-a05-p01 · Metade de um grupo
+Duração estimada: 63 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debinha criança, Dedé criança, Zappy · Cenário: mesa da gincana com os cartões das equipes
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Às vezes, quem empresta uma coisa” | médio | Helena em plano médio; ao fundo, a praça. | Helena `apresentar`, expressão `curiosa` | praça | situação conhecida |
-| 2 | “Dedé pegou dez fichas emprestadas” | conjunto | Balcão do banco de brincadeira: dez fichas azuis em duas fileiras passam para a mão de Dedé; a atendente, figurante, sorri atrás do balcão. | Helena sai do quadro; Dedé recebe as fichas | balcão | situar |
-| 3 | “Ué, por que devolver mais do que pegou?” | conjunto | O Zappy pousa no balcão, longe das fichas, e fala; as dez fichas azuis continuam na mão de Dedé. | Zappy fala, curioso; Helena, fora do quadro, de boca parada | fichas azuis | a pergunta do Zappy |
-| 4 | “Essa ficha a mais se chama juro” | próximo | Uma ficha dourada aparece ao lado das dez, com contorno. | Helena volta, `apontar-d` | fichas azuis | nomear a ideia |
-| 5 | “depois da primeira rodada” | comparação | Quadro com as colunas início, primeira e segunda rodada; na primeira, as dez azuis e uma dourada. | sem gesto novo | coluna início | primeira rodada |
-| 6 | “Depois da segunda rodada” | comparação | Entra mais uma dourada; as dez azuis não se movem. | Helena `apontar-d`, expressão `atencao` | fichas azuis | segunda rodada |
-| 7 | “Mostre nos dedos.” | comparação | As doze fichas à vista, as douradas sem contorno. **Pausa de 4 s.** | Helena `escuta`, expressão `curiosa`; quem está na cena pensa junto, de mãos fechadas na frente: os dedos só abrem na resposta | tudo | brincar: contar nos dedos |
-| 8 | “São duas, uma de cada rodada” | comparação | As duas douradas acendem, uma por vez. | Helena `contar-dedos` | azuis | conferir |
-| 9 | “Quanto mais tempo passa” | comparação | A faixa de rodadas continua para a direita, com setas de tempo, sem novas fichas. | Dedé `surpresa`; Helena `pensar`, expressão `atencao` | fichas | consequência |
+| 1 | “Debinha e Dedé vão dividir oito fichas da gincana da Vila” | conjunto | Mesa da gincana: oito fichas em fila no meio; à esquerda o cartão azul com um círculo, à direita o cartão verde com um triângulo. Debinha de um lado, Dedé do outro, os dois de colete de gincana. | Helena `apresentar`; Debinha e Dedé `curiosa` | mesa | situar |
+| 2 | “Como dá para dividir sem errar?” | superior | Fichas paradas no meio da mesa. **Pausa de 3 s.** | Helena `escuta` | tudo | participação: propor |
+| 3 | “Um jeito bom é dar uma ficha para cada lado” | superior | As fichas vão uma para cada lado, alternando; as de lados opostos ficam alinhadas em pares. | Helena sai do quadro | cartões | repartir |
+| 4 | “Pronto, quatro de cada lado” | superior | Cada grupo acende ficha por ficha. | sem personagem no quadro | pares | conferir |
+| 5 | “cada parte é a metade” | superior | Um contorno envolve um dos grupos. | Helena volta, `apontar-d` | outro grupo | nomear a ideia |
+| 6 | “Então a metade é sempre quatro?” | superior | O Zappy pousa na beirada da mesa, longe dos grupos, e fala; os dois grupos de quatro continuam parados. | Zappy fala, curioso; Helena, de boca parada | grupos | a pergunta do Zappy |
+| 7 | “depende de quantas fichas tem no todo” | superior | Um contorno envolve os dois grupos juntos, o todo. | Helena `pensar`, expressão `atencao` | grupos | o todo decide |
+| 8 | “Olha esta outra mesa, com seis fichas” | superior | Corte para outra mesa: seis fichas em fila no meio e os dois cartões, azul com círculo e verde com triângulo. | Dedé `apresentar`; Debinha `apontar-d` | cartões | outro todo |
+| 9 | “Mostre nos dedos.” | superior | As seis fichas em fila, sem se separar. **Pausa de 4 s.** | Helena `escuta`, expressão `curiosa`; Debinha e Dedé pensam junto, de mãos fechadas na frente: os dedos só abrem na resposta | tudo | brincar: mostrar a metade nos dedos |
+| 10 | “Três para cada lado” | superior | As fichas vão uma para cada lado, e cada grupo de três acende. | Helena `contar-dedos`, expressão `satisfeita`; Debinha e Dedé `comemorar` | cartões | conferir |
 
-**Voz do Zappy:** “Ué, por que devolver mais do que pegou?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
+**Voz do Zappy:** “Então a metade é sempre quatro?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Pausas de participação:** 1, somando 4 s. Nelas ninguém fala e nada se revela antes do fim; Helena fica em escuta, com a boca em repouso. Na pausa de brincar (`junto`), Dedé e Debinha fazem o mesmo gesto da criança.
+**Pausas de participação:** 2, somando 7 s. Nelas ninguém fala e nada se revela antes do fim; Helena fica em escuta, com a boca em repouso. Na pausa de brincar (`junto`), Dedé e Debinha fazem o mesmo gesto da criança.
 
-**Último quadro:** Quadro com início, primeira e segunda rodada preenchidas e as duas fichas douradas à vista.
+**Último quadro:** A mesa das seis fichas com três de cada lado, cada grupo junto do seu cartão.
 
-**Acervo usado:** elenco `helena`, `dede-crianca`, `zappy`; cenário `banco-brincadeira`; objetos `ficha-azul`, `ficha-dourada`, `quadro-rodadas`, `figurante-caixa-banco`. O que ainda falta desenhar está no [README](README.md).
+**Acervo usado:** elenco `helena`, `debinha-crianca`, `dede-crianca`, `zappy`; cenário `mesa-gincana`; objetos `ficha`, `cartao-azul-circulo`, `cartao-verde-triangulo`. O que ainda falta desenhar está no [README](README.md).
 
-## Clipe olitef-explorador-fundamentos-a05-p02 · A bola de neve
-Duração estimada: 64 s (pela fala, com 3 s de pausas) · Elenco: Helena · Cenário: mesa com as duas trilhas de fichas
+## Clipe olitef-explorador-fundamentos-a05-p02 · O que a loja tirou do preço
+Duração estimada: 63 s (pela fala, com 3 s de pausas) · Elenco: Helena, Dedé criança · Cenário: vitrine da loja de brinquedos
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “No empréstimo de Dedé, entrava sempre uma ficha” | médio | O quadro das rodadas aparece pequeno, com as duas fichas douradas. | Helena `apresentar`, expressão `satisfeita` | fundo | retomar a parte 1 |
-| 2 | “A bola de neve que desce o morro” | médio | Meme vetorial de 2 a 3 s: uma bola de neve rolando morro abaixo e crescendo. | Helena `surpresa`, expressão `descoberta` | fundo | analogia |
-| 3 | “imagine duas trilhas de fichas” | superior | Duas trilhas horizontais, a de cima marcada com um quadrado e a de baixo com uma estrela, cada uma com duas fichas no início. | Helena sai do quadro | trilhas | situar |
-| 4 | “entram sempre mais duas por rodada” | superior | Duas fichas entram na trilha de cima. | sem personagem no quadro | trilha de baixo | regra que soma |
-| 5 | “entra um grupo igual ao que já está lá” | superior | Um contorno pontilhado do mesmo tamanho aparece ao lado do grupo de baixo, ainda vazio. | sem personagem no quadro | trilha de cima | regra que dobra |
-| 6 | “Na primeira rodada, quantas fichas entram embaixo?” | superior | As duas fichas da trilha da estrela, e um espaço vazio ao lado. **Pausa de 3 s.** | Helena `escuta`, expressão `curiosa` | tudo | participação: prever |
-| 7 | “Duas, porque havia duas” | superior | O grupo é copiado por um contorno pontilhado, e o contorno vira ficha; as duas trilhas ficam com quatro, alinhadas por pares. | Helena `contar-dedos`, expressão `satisfeita` | trilha de cima | conferir |
-| 8 | “Uma dívida deixada para depois também pode crescer assim” | médio | A bola de neve volta pequena no canto por um instante. | Helena `pensar`, expressão `atencao` | trilhas | ligar à vida |
-| 9 | “Agora é a sua vez!” | superior | As duas trilhas voltam ao começo, com duas fichas cada uma e a seta de avançar. | Helena `apresentar`, expressão `satisfeita`, olhando para a câmera | tudo | passar a vez |
+| 1 | “Repartir em duas partes iguais dá a metade” | médio | Os dois grupos de três da parte anterior, num quadro pequeno. | Helena `apresentar`, expressão `satisfeita` | fundo | retomar a parte 1 |
+| 2 | “Dedé quer um carrinho que custava dez fichas” | conjunto | Dedé diante da vitrine; ao lado do carrinho, dez fichas em duas fileiras de cinco. Helena entra pela esquerda. | Helena `apresentar`; Dedé aponta o carrinho | vitrine | situar |
+| 3 | “desconto!” | próximo | O cartaz de desconto aparece uma vez, sem piscar sem parar. | Dedé `surpresa` | carrinho | anúncio |
+| 4 | “Agora o carrinho custa oito” | próximo | A etiqueta 10 ganha um risco e a etiqueta 8 aparece ao lado. | sem gesto novo | fichas | preço novo |
+| 5 | “Oba, o carrinho ficou mais barato!” | conjunto | Dedé fala, encostado na vitrine; as etiquetas 10 e 8 continuam lado a lado. | Dedé fala, `comemorar` curto | fichas | mostrar o que ele sente |
+| 6 | “Quanto a loja tirou do preço?” | conjunto | A etiqueta 10 riscada e a etiqueta 8, paradas. **Pausa de 3 s.** | Helena `escuta`, expressão `curiosa`; Dedé `pensar` | tudo | participação: estimar |
+| 7 | “Duas fichas!” | superior | As dez fichas do preço de antes aparecem em duas fileiras de cinco. | Helena `contar-dedos`, expressão `satisfeita` | etiquetas | conferir |
+| 8 | “A gente separa oito de um lado” | superior | Oito fichas deslizam para a área do que Dedé paga, uma fileira por vez; as outras ficam na área do desconto, marcada por uma tesourinha. | Helena sai do quadro | etiquetas | separar |
+| 9 | “um é o que você paga, e o outro é o que sai do preço” | superior | A área do que se paga acende, depois a área do desconto. | Helena volta, `apontar-e` e depois `apontar-d` | fichas | nomear os dois grupos |
+| 10 | “Agora é a sua vez!” | conjunto | As dez fichas voltam a ficar juntas, com as duas áreas vazias ao lado do carrinho. | Helena `apresentar`, expressão `satisfeita`, olhando para a câmera | tudo | passar a vez |
+
+**Voz do Dedé:** “Oba, o carrinho ficou mais barato!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Pausas de participação:** 1, somando 3 s. Nelas ninguém fala e nada se revela antes do fim; Helena fica em escuta, com a boca em repouso.
 
-**Último quadro:** As duas trilhas no começo, com duas fichas cada uma e a seta de avançar.
+**Último quadro:** Dez fichas juntas ao lado do carrinho, com as duas áreas vazias.
 
-**Acervo usado:** elenco `helena`; cenário `mesa-trilhas`; objetos `meme-bola-neve`, `trilha-quadrado`, `trilha-estrela`, `ficha`, `contorno-pontilhado`, `seta-avancar`. O que ainda falta desenhar está no [README](README.md).
+**Acervo usado:** elenco `helena`, `dede-crianca`; cenário `vitrine-brinquedos`; objetos `carrinho`, `ficha`, `cartaz-desconto`, `etiqueta`, `area-paga`, `area-desconto-tesoura`. O que ainda falta desenhar está no [README](README.md).

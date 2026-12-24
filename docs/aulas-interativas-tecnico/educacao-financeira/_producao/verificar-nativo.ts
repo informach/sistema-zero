@@ -536,7 +536,7 @@ for (const course of catalog.courses) {
   }
 }
 assert.equal(catalog.courses.length, 9)
-assert.equal(lessons, 129)
+assert.equal(lessons, 135)
 assert.equal(simuladosFormacao, 2)
 assert.equal(praticasAdultos, 108)
 assert.equal(catalog.tracks.length, 9)

@@ -63,7 +63,7 @@ function conferir(prova: ProvaDoExplorador): string[] {
     const onde = `${prova.arquivo} · questão ${i + 1}`
     contagem[q.certa] = (contagem[q.certa] ?? 0) + 1
     if (palavras(q.enunciado) > 30) erros.push(`${onde}: enunciado com mais de 30 palavras.`)
-    if (q.aula < 1 || q.aula > 18) erros.push(`${onde}: aula fora do curso (1–18).`)
+    if (q.aula < 1 || q.aula > 32) erros.push(`${onde}: aula fora do curso (1–32).`)
     const textos = q.alternativas.map(texto)
     if (new Set(textos).size !== 5) erros.push(`${onde}: alternativas repetidas.`)
     for (const k of [0, 1, 2, 3, 4] as const) {
@@ -188,7 +188,7 @@ function manifesto(prova: ProvaDoExplorador) {
           ...atividade.content,
           record: registroDoSimulado(atividade.content.record, 'explorador'),
           description: descricao,
-          startingInstructions: `São ${n} questões, em ${prova.pausas.length + 1} trechos com uma pausa entre eles. O Zappy lê cada questão. Dá para pular e voltar antes de entregar. A correção aparece depois de entregar. Não tem relógio: leva uns ${minutos} minutos, com as pausas.`,
+          startingInstructions: `${canguru ? 'Esta prova é para quem está no 3º ano. ' : ''}São ${n} questões, em ${prova.pausas.length + 1} trechos com uma pausa entre eles. O Zappy lê cada questão. Dá para pular e voltar antes de entregar. A correção aparece depois de entregar. Não tem relógio: leva uns ${minutos} minutos, com as pausas.`,
           criteria: prova.questoes.map((q, i) => ({
             ...criterio,
             key: `questao-${nn(i + 1)}`,

@@ -138,8 +138,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Some as notas de cada carteira.",
-                    "hints": ["O valor de duas notas de 2 chega a 5?"],
+                    "prompt": "Abra as duas pistas e compare.",
+                    "hints": ["Junte as moedas de duas em duas. 25 com 25 são 50 centavos."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "tier": "avancado", "game": 1, "round": 2 },
                     "solution": {
@@ -147,16 +147,16 @@
                       "accepted": [
                         {
                           "mechanic": "vila",
-                          "a": 2,
+                          "a": 1,
                           "b": 1,
                           "c": 0,
                           "links": [-1, -1],
-                          "answer": 1,
+                          "answer": 2,
                           "idea": -1
                         }
                       ],
-                      "explanation": "Duas notas de 2 valem 4. A de 5 vale uma moeda a mais.",
-                      "hint": "O valor de duas notas de 2 chega a 5?"
+                      "explanation": "Quatro moedas de 25 centavos formam 1 real. O valor é igual ao da moeda de Léo.",
+                      "hint": "Junte as moedas de duas em duas. 25 com 25 são 50 centavos."
                     }
                   }
                 },
@@ -538,7 +538,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Conte só o que Lia precisa e compare o gasto total. Você escolhe cada item. Os produtos vêm juntos por um preço.",
+          "Conte só o que Lia precisa e compare o gasto total. Na compra separada, você escolhe cada item. No kit, os produtos vêm juntos por um preço só.",
           "Quanto o lápis teria de custar para dar empate?"
         ],
         "professionalGuidance": [
@@ -776,7 +776,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Tire do saldo o que já tem destino. Compare o que sobra com o preço. O total que você tem. Parte que já tem destino.",
+          "Tire do saldo o que já tem destino. Compare o que sobra com o preço. Saldo é o total que você tem. Compromisso é a parte que já tem destino.",
           "O que aconteceria se a reserva voltasse a 5?"
         ],
         "professionalGuidance": [
@@ -1494,7 +1494,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Compare um grupo de cada coleção. Cada metade depende do total. Uma de duas partes iguais. Metade do total.",
+          "Compare um grupo de cada coleção. Cada metade depende do total. Metade é uma de duas partes iguais. Cinquenta por cento é a mesma coisa: metade do total.",
           "Quando metade de um pote vale mais do que metade do outro?"
         ],
         "professionalGuidance": [
@@ -1516,7 +1516,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Metade de um grupo” do curso de educação financeira."
+              "Assista à parte de vídeo “Cem quadradinhos” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -1572,8 +1572,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Divida cada coleção em dois grupos iguais.",
-                    "hints": ["Aperte os dois potes. Veja um grupo da coleção de 24."],
+                    "prompt": "Abra as duas pistas e compare.",
+                    "hints": ["25% é uma de quatro partes iguais. Também é metade da metade."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "tier": "avancado", "game": 7, "round": 2 },
                     "solution": {
@@ -1589,8 +1589,8 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "Metade de 24 vale 12. A metade de 12 vale 6.",
-                      "hint": "Aperte os dois potes. Veja um grupo da coleção de 24."
+                      "explanation": "Metade de 12 é 6, a parte de Léo. Metade de 6 é 3. Então 25% de 12 é 3.",
+                      "hint": "25% é uma de quatro partes iguais. Também é metade da metade."
                     }
                   }
                 },
@@ -1732,7 +1732,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "A segunda etiqueta muda o preço que ficou depois da primeira. Quanto sai do preço. Quanto vamos pagar.",
+          "A segunda etiqueta muda o preço que ficou depois da primeira. Desconto é quanto sai do preço. Preço final é quanto vamos pagar.",
           "Qual aumento desfaz o desconto?"
         ],
         "professionalGuidance": [
@@ -1968,7 +1968,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Compare o que entrou em cada passo com o total do grupo. O que já havia no cofre. O que entrou a mais.",
+          "Isto é juro simples: o cálculo usa sempre o valor do começo, e cada salto tem o mesmo tamanho.",
           "Mudar o início também muda o tamanho do salto?"
         ],
         "professionalGuidance": [
@@ -1990,7 +1990,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “O juro de cada rodada” do curso de educação financeira."
+              "Assista à parte de vídeo “O juro e a taxa” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -2206,7 +2206,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Na verde, o grupo inteiro vira o tamanho do próximo salto. Entra sempre o mesmo grupo. Entra um grupo igual ao saldo.",
+          "A trilha azul cresce como nos juros simples. A verde, como nos juros compostos: o grupo inteiro entra na conta do próximo salto.",
           "O segundo salto vale tanto quanto o primeiro?"
         ],
         "professionalGuidance": [
@@ -2228,7 +2228,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “A bola de neve” do curso de educação financeira."
+              "Assista à parte de vídeo “Juros simples e juros compostos” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -2942,7 +2942,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “O que a notícia conta?” do curso de educação financeira."
+              "Assista à parte de vídeo “A Selic e o empréstimo” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -3158,7 +3158,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Separe o número de pães do valor em moedas. Quantos pães saíram do forno. Soma o valor dos bens e serviços finais produzidos em um lugar e período.",
+          "Separe o número de pães do valor em moedas. Produção é quantos pães saíram do forno. O PIB soma o valor dos bens e serviços finais produzidos em um lugar e período.",
           "O valor pode subir sem que a padaria faça mais pães?"
         ],
         "professionalGuidance": [
@@ -3180,7 +3180,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Feito hoje ou já existia?” do curso de educação financeira."
+              "Assista à parte de vídeo “O PIB: o que foi feito” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -3894,7 +3894,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “O que já está decidido?” do curso de educação financeira."
+              "Assista à parte de vídeo “Três bilhetes” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -4348,7 +4348,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Para depósitos novos, acima de 8,5% ao ano o adicional é de 0,5% ao mês. Até 8,5%, usa 70% da meta anual da Selic, convertida para o mês. Soma-se a TR, a Taxa Referencial.",
+          "A poupança olha para a Selic. Com a Selic alta, o ganho tem um tamanho fixo. Com a Selic mais baixa, o ganho acompanha a Selic. Junta-se também a Taxa Referencial, a TR.",
           "Se a meta voltar a 9%, qual regra você consultaria?"
         ],
         "professionalGuidance": [
@@ -4588,7 +4588,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Tesouro. Recebe o empréstimo. Resgate. Hora de retirar o valor.",
+          "Tesouro Nacional. Recebe o empréstimo. Resgate. Hora de retirar o valor. O Tesouro Direto é o programa para comprar esses títulos pela internet.",
           "Como você saberia se dá para retirar o dinheiro hoje à noite?"
         ],
         "professionalGuidance": [
@@ -4643,7 +4643,7 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "Tesouro. Recebe o empréstimo. Resgate. Hora de retirar o valor.",
+                      "explanation": "Tesouro Nacional. Recebe o empréstimo. Resgate. Hora de retirar o valor.",
                       "hint": "Recebe o empréstimo. Hora de retirar o valor."
                     }
                   }
@@ -4848,7 +4848,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Empréstimo ou pedacinho?” do curso de educação financeira."
+              "Assista à parte de vídeo “CDB: emprestar para o banco” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -5086,7 +5086,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Uma proteção com regras” do curso de educação financeira."
+              "Assista à parte de vídeo “FGC: um escudo com regras” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -5304,7 +5304,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Compare cada preço com o valor do começo. Uma parte da empresa. Lucro que pode ser distribuído.",
+          "A ação é renda variável: compare cada preço com o valor do começo. O dono tem uma parte da empresa e pode receber lucros, os dividendos.",
           "O que muda se o preço final for igual ao da compra?"
         ],
         "professionalGuidance": [
@@ -5326,7 +5326,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Um pedacinho da empresa” do curso de educação financeira."
+              "Assista à parte de vídeo “Ação: um pedacinho da empresa” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -5500,7 +5500,7 @@
       "key": "olitef-explorador-avancado-autoral-bolsa",
       "contentVersion": 3,
       "content": {
-        "title": "Prédio ou plantação? · Vila das Moedas · Avançado",
+        "title": "O placar da bolsa · Vila das Moedas · Avançado",
         "description": "Distinguir ambiente e indicador e reconhecer os exemplos com apoio de imagens.",
         "objectives": [
           {
@@ -5512,7 +5512,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Resolver a rodada 1 de Prédio ou plantação?.",
+            "statement": "Resolver a rodada 1 de O placar da bolsa.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -5520,7 +5520,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Resolver a rodada 2 de Prédio ou plantação?.",
+            "statement": "Resolver a rodada 2 de O placar da bolsa.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -5528,7 +5528,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Resolver a rodada 3 de Prédio ou plantação?.",
+            "statement": "Resolver a rodada 3 de O placar da bolsa.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -5537,13 +5537,13 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Um fundo tem prédios e o outro tem plantações.",
+        "startingInstructions": "Na bolsa há um lugar para negociar e um placar.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "FII. Fundo ligado a imóveis. Fiagro. Fundo ligado ao agronegócio.",
-          "Como você reconheceria o fundo se as cestas trocassem de lugar?"
+          "A B3 é a bolsa de valores do Brasil. O Ibovespa mostra como foi um grupo de ações. Uma ação do grupo pode seguir outro caminho.",
+          "Se o placar subir, dá para saber o que houve com uma ação sozinha?"
         ],
         "professionalGuidance": [
           "Distinguir ambiente e indicador e reconhecer os exemplos com apoio de imagens.",
@@ -5564,7 +5564,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “A feira e o placar” do curso de educação financeira."
+              "Assista à parte de vídeo “B3: a bolsa do Brasil” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -5581,7 +5581,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Escolha uma placa e encaixe no desenho.",
-                    "hints": ["Fundo ligado a imóveis. Fundo ligado ao agronegócio."],
+                    "hints": ["A bolsa de valores do Brasil. O placar de um grupo de ações."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "tier": "avancado", "game": 24, "round": 1 },
                     "solution": {
@@ -5597,8 +5597,8 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "FII. Fundo ligado a imóveis. Fiagro. Fundo ligado ao agronegócio.",
-                      "hint": "Fundo ligado a imóveis. Fundo ligado ao agronegócio."
+                      "explanation": "B3. A bolsa de valores do Brasil. Ibovespa. O placar de um grupo de ações.",
+                      "hint": "A bolsa de valores do Brasil. O placar de um grupo de ações."
                     }
                   }
                 },
@@ -5621,7 +5621,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Abra as duas pistas e compare.",
-                    "hints": ["Procure o agronegócio."],
+                    "hints": ["O placar junta muitas ações. A loja é só uma delas."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "tier": "avancado", "game": 24, "round": 2 },
                     "solution": {
@@ -5633,12 +5633,12 @@
                           "b": 1,
                           "c": 0,
                           "links": [-1, -1],
-                          "answer": 2,
+                          "answer": 1,
                           "idea": -1
                         }
                       ],
-                      "explanation": "A cesta B reúne negócios ligados ao campo.",
-                      "hint": "Procure o agronegócio."
+                      "explanation": "O Ibovespa mostra o grupo. Uma ação pode cair enquanto o grupo sobe.",
+                      "hint": "O placar junta muitas ações. A loja é só uma delas."
                     }
                   }
                 },
@@ -5661,7 +5661,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Investigue o novo caso com a lupa.",
-                    "hints": ["Procure os imóveis urbanos."],
+                    "hints": ["Compare os dois cartões. Eles mudaram do mesmo jeito?"],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "tier": "avancado", "game": 24, "round": 3 },
                     "solution": {
@@ -5675,11 +5675,11 @@
                           "links": [-1, -1],
                           "answer": 2,
                           "idea": -1,
-                          "why": 1
+                          "why": 0
                         }
                       ],
-                      "explanation": "O que está dentro do fundo ajuda a reconhecer sua proposta.",
-                      "hint": "Procure os imóveis urbanos."
+                      "explanation": "O placar resume o grupo. A padaria subiu mesmo com o Ibovespa em queda.",
+                      "hint": "Compare os dois cartões. Eles mudaram do mesmo jeito?"
                     }
                   }
                 },
@@ -6728,7 +6728,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Confira a origem de cada entrada antes de chamar tudo de ganho. Dinheiro que você colocou. O que a aplicação ganhou.",
+          "Confira a origem de cada entrada antes de chamar tudo de ganho. Depósito é o dinheiro que você colocou. Rendimento é o que a aplicação ganhou.",
           "Como o mesmo saldo pode ter duas histórias?"
         ],
         "professionalGuidance": [
@@ -7694,7 +7694,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Empréstimo ou pedacinho?” do curso de educação financeira."
+              "Assista à parte de vídeo “CDB: emprestar para o banco” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -7930,7 +7930,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Empréstimo ou pedacinho?” do curso de educação financeira."
+              "Assista à parte de vídeo “CDB: emprestar para o banco” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -8003,7 +8003,7 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "O FGCoop pode cobrir depósitos elegíveis de cooperativas associadas.",
+                      "explanation": "O FGCoop cuida das cooperativas de crédito e protege os depósitos da regra dele, até um limite.",
                       "hint": "Procure o escudo da cooperativa."
                     }
                   }
@@ -8144,7 +8144,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Instituição. Pode emitir um depósito. Conglomerado. Grupo de instituições.",
+          "Instituição é uma empresa, como um banco, e pode emitir um depósito. Conglomerado é um grupo de bancos e empresas do mesmo dono.",
           "Se os bancos tiverem nomes diferentes, o que ainda falta conferir?"
         ],
         "professionalGuidance": [
@@ -8166,7 +8166,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Uma proteção com regras” do curso de educação financeira."
+              "Assista à parte de vídeo “FGC: um escudo com regras” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -8402,7 +8402,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “A feira e o placar” do curso de educação financeira."
+              "Assista à parte de vídeo “B3: a bolsa do Brasil” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -8638,7 +8638,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “A feira e o placar” do curso de educação financeira."
+              "Assista à parte de vídeo “B3: a bolsa do Brasil” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -8874,7 +8874,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Um pedacinho da empresa” do curso de educação financeira."
+              "Assista à parte de vídeo “Ação: um pedacinho da empresa” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -9088,7 +9088,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Cada moeda vai para um lugar só. Veja o que ficou livre. Pode ter outro destino. Já tem uma finalidade.",
+          "Cada moeda vai para um lugar só. Veja o que ficou livre. Dinheiro livre ainda pode ter outro destino. Dinheiro separado já tem uma finalidade.",
           "Quais outras divisões deixam a mesma sobra?"
         ],
         "professionalGuidance": [
@@ -9346,7 +9346,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "O azul recebe um grupo fixo. O verde dobra o grupo atual. Soma o mesmo grupo. Dobra o grupo atualizado.",
+          "O azul recebe um grupo fixo. O verde dobra o grupo atual. O azul funciona como os juros simples. O verde, como os juros compostos.",
           "As duas regras podem passar por um mesmo número e depois se afastar?"
         ],
         "professionalGuidance": [
@@ -9368,7 +9368,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “A bola de neve” do curso de educação financeira."
+              "Assista à parte de vídeo “Juros simples e juros compostos” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -9586,7 +9586,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Observe a quantidade de pães, inclusive quando sobra dinheiro. Quantas moedas tenho? Quantos pães consigo levar?",
+          "Observe a quantidade de pães, inclusive quando sobra dinheiro. Saldo é quantas moedas tenho. Poder de compra é quantos pães consigo levar.",
           "Quanto o pão poderia custar para a carteira maior comprar mais?"
         ],
         "professionalGuidance": [
@@ -9822,7 +9822,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Uma caixa com mais moedas pode abrir tarde demais. Abre até o dia da festa? Tem moedas suficientes?",
+          "Uma caixa com mais moedas pode abrir tarde demais. Olhe duas coisas: se a caixa abre até o dia da festa e se tem moedas suficientes.",
           "Se a festa passasse para o dia 4, qual caixa serviria?"
         ],
         "professionalGuidance": [
@@ -10058,7 +10058,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Conte pacotes inteiros e some a entrega só uma vez. Pode sobrar uma fruta. Conte uma vez por pedido.",
+          "Conte pacotes inteiros e some a entrega só uma vez. No pacote fechado pode sobrar uma fruta. A entrega se conta uma vez por pedido.",
           "Com que pedido a banca mais barata muda?"
         ],
         "professionalGuidance": [
@@ -10296,7 +10296,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Compare as duas possibilidades antes de fazer uma promessa. Quem toma o dinheiro deve pagar conforme o acordo. O sócio partilha os riscos do negócio.",
+          "Compare as duas possibilidades antes de fazer uma promessa. Na dívida, quem toma o dinheiro deve pagar conforme o acordo. Na ação, o sócio partilha os riscos do negócio.",
           "Por que o ganho em um caminho não garante ganho no outro?"
         ],
         "professionalGuidance": [
@@ -10318,7 +10318,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Um pedacinho da empresa” do curso de educação financeira."
+              "Assista à parte de vídeo “Ação: um pedacinho da empresa” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",

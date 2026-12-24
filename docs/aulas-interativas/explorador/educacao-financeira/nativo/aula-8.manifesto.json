@@ -2,15 +2,15 @@
   "version": 5,
   "courseSlug": "educacao-financeira-explorador",
   "lessonSlug": "educacao-financeira-explorador-aula-8",
-  "title": "Guardar para usar depois",
+  "title": "Parcelas e preços que mudam",
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: De onde veio o aumento?\n\nMostrar que o dinheiro guardado aumenta com depósito ou com rendimento e que o cofrinho não cria fichas.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a08-p01"
+      "plannedVideo": "Título: Parcelas são um compromisso\n\nJuntar as parcelas, comparar o total com o preço para pagar hoje e reconhecer que parcelar é um compromisso com datas.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a08-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Dá para usar a tempo?\n\nEscolher onde guardar pelo dia em que o dinheiro vai ser usado.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a08-p02"
+      "plannedVideo": "Título: O mesmo dinheiro compra a mesma coisa?\n\nVer que, quando o preço sobe, o mesmo dinheiro perde poder de compra e conhecer a palavra inflação.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a08-p02"
     },
     {
       "key": "faca-voce",
@@ -26,87 +26,132 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Debinha abriu o cofrinho, colocou fichas e fechou de novo. Toque numa ficha para mudar de lado.",
+              "rever": "Debinha juntou as parcelas no calendário, semana a semana. Avance uma coluna por vez.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Passe para o depósito só as fichas que Debinha trouxe.",
-                "hints": ["As três de antes já estavam no cofrinho.", "Quem trouxe a ficha nova?"],
+                "prompt": "Avance parcela por parcela.",
+                "hints": [
+                  "A primeira linha acumula os pagamentos.",
+                  "Compare os dois números finais."
+                ],
                 "config": {
                   "mechanic": "aula_exp_financas",
                   "cena": 15,
-                  "depois": "Se amanhã Debinha juntar mais uma ficha, de onde vem o aumento?",
+                  "depois": "Quantas fichas a mais saem pagando em parcelas?",
                   "leituras": [
-                    "Debinha tinha 3 fichas e depositou mais 2. Não houve rendimento. De um lado, Saldo de antes. Do outro, Depósito novo.",
-                    "De um depósito ou De um rendimento."
+                    "A bicicleta custa 6 fichas para pagar hoje ou 3 parcelas de 3. Quanto custam as parcelas juntas? 3 fichas ou 6 fichas ou 9 fichas.",
+                    "3 ou 6 ou 9."
                   ],
-                  "figura": "account",
-                  "consulta": "Debinha tinha 3 fichas e depositou mais 2. Não houve rendimento.",
+                  "figura": "bike",
+                  "consulta": "A bicicleta custa 6 fichas para pagar hoje ou 3 parcelas de 3.",
                   "painel": {
-                    "tipo": "moedas",
-                    "total": 5,
-                    "lados": ["Saldo de antes", "Depósito novo"]
+                    "tipo": "quadro",
+                    "colunas": ["1ª", "2ª", "3ª"],
+                    "linhas": [["Pago até aqui", "3", "6", "9"], ["Pagando hoje", "6", "6", "6"]],
+                    "pergunta": "Quanto custam as parcelas juntas?",
+                    "opcoes": ["3 fichas", "6 fichas", "9 fichas"],
+                    "narracao": [
+                      "A bicicleta custa 6 fichas para pagar hoje ou 3 parcelas de 3. 1ª. Pago até aqui, 3. Pagando hoje, 6.",
+                      "2ª. Pago até aqui, 6. Pagando hoje, 6.",
+                      "3ª. Pago até aqui, 9. Pagando hoje, 6. Quanto custam as parcelas juntas? 3 fichas ou 6 fichas ou 9 fichas."
+                    ]
                   },
-                  "respostas": ["De um depósito", "De um rendimento"]
+                  "respostas": ["3", "6", "9"]
                 },
                 "solution": {
                   "mechanic": "aula_exp_financas",
                   "cena": 15,
                   "inicio": [2],
                   "fim": 0,
-                  "ajuste": "Cinco é o total. Mostre o que foi acrescentado às três de antes.",
-                  "tente": "O extrato mostra o que Debinha colocou. A caixa não criou fichas.",
-                  "explanation": "A ficha que Debinha traz é um depósito. Um rendimento apareceria em outro registro."
+                  "ajuste": "Avance até a última parcela e leia o que já foi pago.",
+                  "tente": "Compare o total das parcelas com o preço para pagar hoje.",
+                  "explanation": "Três parcelas de três dão nove. São três fichas a mais do que pagando hoje."
                 }
               }
             },
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Dedé guardou fichas em duas caixas: uma abre a qualquer hora, a outra tem cadeado. Avance uma coluna por vez.",
+              "rever": "Com as mesmas dez fichas, Dedé separou um grupo de fichas para cada maçã. Avance uma coluna por vez.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Avance os dias e ache a caixa que abre amanhã.",
-                "hints": [
-                  "Volte à coluna de amanhã e veja qual abre.",
-                  "Leia as duas linhas da última coluna."
-                ],
+                "prompt": "Avance para hoje e compare as maçãs.",
+                "hints": ["Leia a linha de baixo.", "Pense nos outros preços da feira."],
                 "config": {
                   "mechanic": "aula_exp_financas",
                   "cena": 16,
-                  "depois": "Se Dedé puder esperar até o dia 5, quais servem?",
+                  "depois": "O preço da maçã subiu. Isso já mostra que tem inflação na Vila?",
                   "leituras": [
-                    "Dedé precisa das fichas amanhã. As caixas mostram quando ele pode retirar. Qual caixa atende ao prazo de amanhã? Caixa B ou Caixa A.",
-                    "Só A ou Só B ou As duas."
+                    "Dedé tem 10 fichas nos dois dias. São as mesmas maçãs. Quando as dez fichas compravam mais maçãs? Antes ou Hoje.",
+                    "Sim, basta a maçã ou É preciso ver mais preços."
                   ],
-                  "figura": "chest",
-                  "consulta": "Dedé precisa das fichas amanhã. As caixas mostram quando ele pode retirar.",
+                  "figura": "apple",
+                  "consulta": "Dedé tem 10 fichas nos dois dias. São as mesmas maçãs.",
                   "painel": {
                     "tipo": "quadro",
-                    "colunas": ["Hoje", "Amanhã", "Dia 5"],
-                    "linhas": [
-                      ["Caixa A", "Abre", "Abre", "Abre"],
-                      ["Caixa B", "Fechada", "Fechada", "Abre"]
-                    ],
-                    "pergunta": "Qual caixa atende ao prazo de amanhã?",
-                    "opcoes": ["Caixa B", "Caixa A"],
+                    "colunas": ["Antes", "Hoje"],
+                    "linhas": [["Cada maçã", "2", "5"], ["Pode levar", "5", "2"]],
+                    "pergunta": "Quando as dez fichas compravam mais maçãs?",
+                    "opcoes": ["Antes", "Hoje"],
                     "narracao": [
-                      "Dedé precisa das fichas amanhã. As caixas mostram quando ele pode retirar. Hoje. Caixa A, Abre. Caixa B, Fechada.",
-                      "Amanhã. Caixa A, Abre. Caixa B, Fechada.",
-                      "Dia 5. Caixa A, Abre. Caixa B, Abre. Qual caixa atende ao prazo de amanhã? Caixa B ou Caixa A."
+                      "Dedé tem 10 fichas nos dois dias. São as mesmas maçãs. Antes. Cada maçã, 2. Pode levar, 5.",
+                      "Hoje. Cada maçã, 5. Pode levar, 2. Quando as dez fichas compravam mais maçãs? Antes ou Hoje."
                     ]
                   },
-                  "respostas": ["Só A", "Só B", "As duas"]
+                  "respostas": ["Sim, basta a maçã", "É preciso ver mais preços"]
                 },
                 "solution": {
                   "mechanic": "aula_exp_financas",
                   "cena": 16,
-                  "inicio": [1],
-                  "fim": 2,
-                  "ajuste": "Leia a coluna Amanhã nas duas linhas.",
-                  "tente": "Confira cada caixa no dia 5.",
-                  "explanation": "Amanhã, só a caixa A abre. No dia cinco, as duas servem. Antes de guardar, pense no dia em que vai usar."
+                  "inicio": [0],
+                  "fim": 1,
+                  "ajuste": "Leia a linha Pode levar nos dois dias.",
+                  "tente": "A maçã mostra o que aconteceu com uma fruta. E os outros preços?",
+                  "explanation": "As mesmas dez fichas compravam cinco maçãs, e hoje compram duas: elas perderam poder de compra. Para falar de inflação, a gente olha muitos preços, e não uma fruta só."
+                }
+              }
+            },
+            {
+              "key": "desafio",
+              "title": "Agora um desafio",
+              "rever": "À vista é tudo de uma vez. Em parcelas é um pouco por vez. No cartão, a conta chega depois. Toque num cartão e depois no grupo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Ligue cada pagamento ao nome dele.",
+                "hints": ["À vista é pagar tudo de uma vez.", "A fatura é a conta do cartão."],
+                "config": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 42,
+                  "depois": "A avó comprou um livro no cartão de crédito. Quando ela paga?",
+                  "leituras": [
+                    "A mesma compra pode ser paga de três jeitos. Cartões. Paga na fatura, Tudo hoje, de uma vez, Um pouco por mês. Grupos. À vista, Em parcelas, No cartão de crédito.",
+                    "Nunca, o cartão paga ou Quando chega a fatura ou Só quando o livro acaba."
+                  ],
+                  "figura": "card",
+                  "consulta": "A mesma compra pode ser paga de três jeitos.",
+                  "painel": {
+                    "tipo": "pares",
+                    "itens": ["Paga na fatura", "Tudo hoje, de uma vez", "Um pouco por mês"],
+                    "destinos": ["À vista", "Em parcelas", "No cartão de crédito"],
+                    "figuras": ["card", "coin", "calendar"]
+                  },
+                  "respostas": [
+                    "Nunca, o cartão paga",
+                    "Quando chega a fatura",
+                    "Só quando o livro acaba"
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 42,
+                  "inicio": [2, 0, 1],
+                  "fim": 1,
+                  "ajuste": "Olhe quando o dinheiro sai: hoje, aos poucos ou quando chega a conta.",
+                  "tente": "A loja já recebeu. O que chega depois para a família?",
+                  "explanation": "A loja recebe, e a família paga quando chega a fatura. O cartão não é dinheiro a mais."
                 }
               }
             }
@@ -118,8 +163,8 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "De onde veio o aumento?",
-      "objective": "Mostrar que o dinheiro guardado aumenta com depósito ou com rendimento e que o cofrinho não cria fichas.",
+      "title": "Parcelas são um compromisso",
+      "objective": "Juntar as parcelas, comparar o total com o preço para pagar hoje e reconhecer que parcelar é um compromisso com datas.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -132,8 +177,8 @@
     },
     {
       "key": "parte-2",
-      "title": "Dá para usar a tempo?",
-      "objective": "Escolher onde guardar pelo dia em que o dinheiro vai ser usado.",
+      "title": "O mesmo dinheiro compra a mesma coisa?",
+      "objective": "Ver que, quando o preço sobe, o mesmo dinheiro perde poder de compra e conhecer a palavra inflação.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,
@@ -147,7 +192,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Leia um extrato e verifique se o dinheiro estará disponível a tempo.",
+      "objective": "Junte parcelas e veja o que acontece com o poder de compra.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

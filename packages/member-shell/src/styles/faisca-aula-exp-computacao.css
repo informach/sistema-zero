@@ -569,6 +569,350 @@
     font-size: clamp(12px, 5.5cqw, 16px);
   }
 }
+/* Aula 3, a calculadora e o robô: cada máquina com o seu comando. */
+.ix-clube .ix-conta {
+  width: auto;
+  min-width: 34%;
+  font-size: 1.2em;
+}
+.ix-pista {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(52%, 220px);
+  border-bottom: 5px solid #7cc49c;
+  padding: 0 6px 6px;
+}
+.ix-pista .ix-bot {
+  transition: transform 0.7s;
+}
+.ix-pista[data-chegou="true"] {
+  justify-content: flex-end;
+}
+.ix-clube .ix-pista > svg {
+  width: 40px;
+  height: 40px;
+  fill: #ffbf65;
+  color: #a4532a;
+}
+/* Terceiros momentos das aulas 1, 5, 7, 8, 9 e 12. */
+.ix-regra {
+  display: grid;
+  place-items: center;
+  gap: 4px;
+  padding: 10px 14px;
+  border: 4px solid #b4722d;
+  border-radius: 16px;
+  background: #fff9df;
+  font-weight: 800;
+}
+.ix-regra svg {
+  width: 38px;
+  height: 38px;
+  color: #195290;
+}
+.ix-frota {
+  display: flex;
+  gap: clamp(6px, 2cqw, 18px);
+}
+.ix-frota svg {
+  width: clamp(40px, 12cqw, 78px);
+  height: auto;
+  color: #195290;
+  fill: #fff7d1;
+}
+.ix-clube .ix-desenho > .ix-torres {
+  width: min(68%, 210px);
+}
+.ix-clube .ix-desenho > .ix-pixels {
+  flex: 0 1 auto;
+  width: min(42%, 150px);
+}
+.ix-clube :is([data-cena="aparelhos"], [data-cena="computador"]) .ix-desenho svg {
+  flex: none;
+  width: clamp(30px, 5.4cqw, 56px);
+}
+.ix-clube
+  :is([data-cena="aparelhos"], [data-cena="computador"])
+  .ix-desenho
+  > svg.lucide-arrow-right {
+  width: clamp(14px, 2.4cqw, 26px);
+}
+.ix-clube [data-cena="computador"] .ix-monitor {
+  flex: none;
+  width: auto;
+}
+.ix-pixels rect {
+  fill: #e5364b;
+}
+.ix-pixels rect[data-vazio="true"] {
+  fill: #fff;
+  stroke: #293352;
+  stroke-dasharray: 2 1.4;
+}
+.ix-pacote {
+  display: grid;
+  place-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border: 4px solid #8e4f24;
+  border-radius: 12px;
+  background: #ffe3b0;
+}
+.ix-pacote svg {
+  width: 44px;
+  height: 44px;
+  color: #8e4f24;
+}
+.ix-pacote i {
+  width: 58px;
+  height: 22px;
+  background: repeating-linear-gradient(
+    90deg,
+    #293352 0 3px,
+    #fff 3px 5px,
+    #293352 5px 6px,
+    #fff 6px 10px
+  );
+}
+.ix-data {
+  display: flex;
+  gap: 8px;
+}
+.ix-data span {
+  display: grid;
+  place-items: center;
+  font-size: 0.85em;
+}
+.ix-data b {
+  min-width: 2.4em;
+  padding: 8px 6px;
+  border: 3px solid #395383;
+  border-radius: 12px;
+  background: #fff;
+  font-size: 1.4em;
+  text-align: center;
+}
+.ix-clube .ix-conta-aberta {
+  width: auto;
+  gap: 4px;
+  font-size: 1.05em;
+}
+.ix-par[data-cores="true"] button svg {
+  color: #293352;
+  fill: #3f8cff;
+}
+.ix-par[data-cores="true"] button[data-op="1"] svg {
+  fill: #e5364b;
+}
+/* Aula 10, o mesmo convite em três formatos. */
+.ix-clube .ix-mural {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  padding: 12px;
+  background: #ffe0ab;
+  border: 3px dashed #985212;
+  border-radius: 20px;
+}
+.ix-mural > div {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  place-items: center;
+  gap: 6px;
+  min-height: 132px;
+  padding: 8px 4px;
+  border-radius: 14px;
+  background: #fffdf5;
+}
+.ix-mural small,
+.ix-lugares small {
+  font-size: 15px;
+  font-weight: 800;
+  color: #5a3a12;
+}
+.ix-clube .ix-mural > div > svg {
+  width: 52px;
+  height: auto;
+  color: #a45b0d;
+  fill: #ffd14e;
+}
+.ix-clube
+  .ix-mural
+  > div
+  > svg:is(.lucide-circle-help, .lucide-audio-lines, .lucide-circle-question-mark) {
+  fill: none;
+  color: #7a6a4e;
+}
+.ix-clube .ix-mural button {
+  padding: 8px;
+}
+.ix-clube .ix-mural svg.ix-pula {
+  animation: ix-pular 0.8s ease-in-out infinite alternate;
+}
+@keyframes ix-pular {
+  from {
+    transform: translateY(12px) rotate(-14deg);
+  }
+  to {
+    transform: translateY(-12px) rotate(14deg);
+  }
+}
+/* Aula 11, a mesma pesquisa em dois navegadores, lado a lado. */
+.ix-clube .ix-sites {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+.ix-site {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 8px 10px;
+  border: 3px solid #2c62ad;
+  border-radius: 16px;
+  background: #fff;
+  font-size: 16px;
+  overflow: hidden;
+}
+.ix-site[data-nav="1"] {
+  border-color: #1c7550;
+}
+.ix-aba {
+  margin: 0 -8px;
+  padding: 7px;
+  background: #2c62ad;
+  color: #fff;
+}
+.ix-site[data-nav="1"] .ix-aba {
+  background: #1c7550;
+}
+.ix-campo,
+.ix-pagina > b,
+.ix-foto,
+.ix-filtro {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.ix-campo {
+  padding: 5px 8px;
+  border: 2px solid #a9bcd6;
+  border-radius: 99px;
+}
+.ix-campo svg {
+  width: 18px;
+}
+.ix-clube .ix-site button {
+  padding: 6px 10px;
+}
+.ix-clube .ix-site .ix-buscar {
+  margin: auto;
+}
+.ix-clube .ix-filtro button {
+  flex: 1;
+  min-height: 44px;
+  font-size: 15px;
+  box-shadow: none;
+}
+.ix-pagina {
+  display: grid;
+  gap: 8px;
+  flex: 1;
+  align-content: space-between;
+}
+.ix-pagina small {
+  font-size: 15px;
+  color: #3c5681;
+}
+.ix-foto {
+  flex-wrap: wrap;
+  min-height: 60px;
+}
+.ix-foto svg {
+  width: 32px;
+  height: 32px;
+  color: #6b4a2c;
+}
+.ix-foto .lucide-wheat {
+  color: #a06a00;
+}
+.ix-foto .lucide-carrot {
+  color: #cf5a12;
+}
+/* O convite de agora, os botões dele e o mural. */
+.ix-convites {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+}
+.ix-clube .ix-convites .ix-convite {
+  margin: 0;
+  padding: 8px 14px;
+}
+.ix-convite svg {
+  width: 34px;
+  height: auto;
+  color: #a45b0d;
+  fill: #ffd14e;
+}
+/* Peças e lugares com nome: a palavra inteira, sem quebrar no meio. */
+.ix-clube .ix-lugares[data-nomes="true"] button {
+  flex-direction: column;
+  padding: 8px 2px;
+}
+.ix-clube .ix-pecas[data-nomes="true"] {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.ix-clube .ix-pecas[data-nomes="true"] button {
+  flex-direction: row;
+  gap: 5px;
+  max-width: none;
+  padding: 6px 4px;
+  font-size: 0.94em;
+}
+.ix-clube .ix-pecas[data-nomes="true"] svg {
+  flex: none;
+  width: 24px;
+}
+@container (max-width: 470px) {
+  .ix-clube .ix-mural {
+    gap: 5px;
+    padding: 6px;
+  }
+  .ix-clube .ix-mural button {
+    padding: 6px 4px;
+    font-size: 15px;
+  }
+  .ix-clube .ix-mural button svg {
+    display: none;
+  }
+  .ix-clube .ix-lugares[data-nomes="true"] button {
+    font-size: 15px;
+  }
+  .ix-clube .ix-filtro {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .ix-aba {
+    font-size: 13px;
+  }
+  .ix-site {
+    font-size: 15px;
+    padding: 0 5px 8px;
+  }
+  .ix-clube .ix-paisagem[data-cena="sites"] {
+    padding: 6px;
+  }
+  .ix-clube .ix-filtro button {
+    font-size: 13px;
+    padding: 4px 2px;
+  }
+}
 /* Com largura (tablet deitado e computador), o desenho fica de um lado e as peças e os botões do
    outro: a pergunta, o jogo e os controles cabem juntos na tela, sem rolar. */
 @container (min-width: 640px) {
@@ -584,9 +928,29 @@
   }
   .ix-clube
     :is(.ix-lab, .ix-oficina)
-    > :is(.ix-praca, .ix-mapa, .ix-prensa, .ix-trem, .ix-paisagem) {
+    > :is(.ix-praca, .ix-mapa, .ix-prensa, .ix-convites, .ix-trem, .ix-paisagem) {
     grid-column: 1;
     grid-row: 1 / -1;
+  }
+  /* Os dois sites precisam da largura toda para ficar lado a lado. */
+  .ix-clube[data-cena="sites"] .ix-oficina {
+    grid-template-rows: auto;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .ix-clube[data-cena="sites"] .ix-oficina > .ix-paisagem {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+  .ix-clube[data-cena="sites"] .ix-oficina > :is(.ix-trilha, .ix-escolhas-ouvir) {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .ix-clube[data-cena="sites"] .ix-oficina > .ix-escolhas-ouvir {
+    grid-row: 3;
+  }
+  .ix-clube[data-cena="sites"] .ix-oficina > :is(.ix-par:not(.ix-editor), .ix-feito) {
+    grid-column: 2;
+    grid-row: 2 / 4;
   }
   .ix-clube .ix-lab > :is(.ix-lugares, .ix-previsao) {
     grid-row: 3;
@@ -612,7 +976,7 @@
   .ix-clube .ix-oficina > :is(.ix-par:not(.ix-editor), .ix-feito) {
     grid-row: 5;
   }
-  .ix-clube .ix-oficina > :is(.ix-dupla, .ix-ouvir, .ix-escolhas-ouvir) {
+  .ix-clube .ix-oficina > :is(.ix-ouvir, .ix-escolhas-ouvir) {
     grid-row: 6;
   }
   .ix-clube .ix-lab > .ix-escolhas-ouvir {
@@ -629,15 +993,6 @@
     flex-direction: column;
     gap: 4px;
     padding: 6px 8px 9px;
-  }
-  /* A pergunta extra da prensa fica embaixo do desenho, e as escolhas sobem. */
-  .ix-clube .ix-lab:has(> .ix-extra) > .ix-prensa {
-    grid-row: 1 / 6;
-  }
-  .ix-clube .ix-lab > .ix-extra {
-    grid-column: 1;
-    grid-row: 6;
-    align-self: start;
   }
   .ix-clube .ix-lab .ix-regras b {
     width: auto;
@@ -666,41 +1021,6 @@
   max-width: 64ch;
   line-height: 1.52;
   font-weight: 650;
-}
-.ix-extra,
-.ix-dupla {
-  width: 100%;
-  padding: 12px;
-  background: #eff9f7;
-  color: #144a43;
-  border-radius: 16px;
-  font-size: 0.91em;
-}
-.ix-extra summary {
-  cursor: pointer;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  padding: 6px;
-}
-.ix-extra > div {
-  display: flex;
-  gap: 10px;
-  margin: 14px auto;
-  justify-content: center;
-  align-items: center;
-}
-.ix-extra .ix-maquina {
-  width: 160px;
-  min-height: 57px;
-  background: white;
-  border-radius: 14px;
-}
-.ix-maquina .ix-bot {
-  transform: translateX(-34px);
-  transition: transform 0.4s;
-}
-.ix-maquina[data-andou="true"] .ix-bot {
-  transform: translateX(34px);
 }
 .ix-livro {
   font-size: 0.88em;

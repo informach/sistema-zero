@@ -1,14 +1,17 @@
+import { cenaFaces2DSource } from './runtimeFaces2D'
+
 /**
  * A vista 2D da Cena Viva (prancha P1), injetada na casca (`runtimeStage.ts`): o cenário, a
  * grade tracejada de 6 × 4 sobre o cenário inteiro de 1180 × 600 (canvas "Cena Viva: blocos e
  * palco redesenhados", 15/12/2026; a casa do escolhido com o contorno dourado), afastada das
  * bordas do painel escuro, os personagens (artes prontas e desenhos do Pinta,
- * com o segundo quadro da folha), a cara num balão roxo, a luz da cena e a festa do fim, num
+ * com o segundo quadro da folha), as expressões, a luz da cena e a festa do fim, num
  * canvas desenhado pelo laço do Jogo 2D (`SZGame2D.loadImage`).
  *
  * Regras do texto: JS ES5, SEM crase nem interpolação.
  */
 export const cenaView2DSource = `
+  ${cenaFaces2DSource}
   var W = 1180, H = 600, LEFT = 0, TOP = 0, CELL_W = W / 6, CELL_H = H / 4;
   var VIEW = { kind: '2d' };
   var V = { canvas: null, ctx: null, particles: [] };
@@ -30,11 +33,12 @@ export const cenaView2DSource = `
   function viewDispose() {}
 
   var images = {};
-  function image(name, frame) {
-    var key = name + '#' + frame;
+  function image(name, frame, expression) {
+    var key = name + '#' + frame + (expression || '');
     if (images[key]) return images[key];
     // Uma peça do Molda (de um projeto que voltou ao palco 2D) aparece como o cubo da fileira.
     var url = frame === 2 && READY2[name] ? READY2[name] : thumbUrl(name);
+    if (url && expression) url = expressionUrl(url, name, frame, expression);
     images[key] = url ? G.loadImage(url) : null;
     return images[key];
   }
@@ -128,7 +132,11 @@ export const cenaView2DSource = `
     var p = actorPos(a, t), size = 110 * a.size * lift;
     // A5: parado, um balanço leve (menos movimento: nenhum).
     if (P.parado && !STILL && !(P.drag && P.drag.quem === a.quem)) p = { x: p.x, y: p.y + Math.sin(t / 420 + a.col * 1.7 + a.row) * 3 };
-    var handle = image(a.quem, a.frame), img = handle && handle.loaded ? handle.img : null;
+    var faceKey = a.face && FACES[a.face] ? a.face : '';
+    var integrated = faceKey && ((READY[a.quem] && FEATURES[a.quem.slice(7)]) || (a.quem === 'zappy' && officialZappy()));
+    var handle = image(a.quem, a.frame, integrated ? faceKey : '');
+    if (integrated && (!handle || !handle.loaded)) handle = image(a.quem, a.frame);
+    var img = handle && handle.loaded ? handle.img : null;
     ctx.save();
     if (!a.visible) ctx.globalAlpha = 0.35;
     // A2: a sombra no chão da casa.
@@ -141,7 +149,7 @@ export const cenaView2DSource = `
       var sw = rect ? rect.sw : img.naturalWidth, sh = rect ? rect.sh : img.naturalHeight;
       // A5: a figura ocupa a casa (até 70% da largura e 72% da altura, com a grade no cenário inteiro).
       var scale = Math.min(CELL_W * 0.7 / sw, CELL_H * 0.72 / sh) * a.size * lift, dw = sw * scale, dh = sh * scale;
-      // Virado: a figura espelhada em volta do próprio meio (a carinha fica como está).
+      // A expressão já faz parte do desenho e acompanha a pose e o espelho.
       ctx.save();
       ctx.translate(p.x, p.y);
       ctx.rotate(poseTilt(a, rect));
@@ -155,7 +163,8 @@ export const cenaView2DSource = `
       ctx.arc(p.x, p.y, size / 3, 0, Math.PI * 2);
       ctx.fill();
     }
-    if (a.face && FACES[a.face]) {
+    // Desenhos livres do Pinta e peças sem rosto não têm olhos ou boca mapeados.
+    if (faceKey && !integrated) {
       var face = G.loadImage(FACES[a.face]);
       var bx = p.x + size * 0.38, by = p.y - size * 0.42, br = 24;
       ctx.fillStyle = '#7b4fd6';

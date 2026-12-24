@@ -1,0 +1,142 @@
+{
+  "environment": "staging",
+  "checkedAt": "2026-12-24T12:32:26.710Z",
+  "state": "published-for-staging-homologation",
+  "courseStatus": "published",
+  "courseId": "4536aab8-2113-46e7-be1e-ec3ac5000d68",
+  "courseSlug": "de-novo-de-novo",
+  "courseUrl": "https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/4536aab8-2113-46e7-be1e-ec3ac5000d68",
+  "studentUrl": "https://community-kids-staging.up.railway.app/cursos/de-novo-de-novo",
+  "audience": "kids",
+  "learner": "child",
+  "profile": "faisca",
+  "trackId": "5c7f21c2-63d0-46a1-a845-dd48f651db5a",
+  "trackStatus": "published",
+  "trackUrl": "https://admin-staging-f8fe.up.railway.app/admin/faixas/trilhas/5c7f21c2-63d0-46a1-a845-dd48f651db5a",
+  "modules": [
+    {
+      "id": "45e27467-0c1a-4831-a52e-3dd634a184f9",
+      "title": "De novo, de novo!",
+      "lessons": 2
+    }
+  ],
+  "sequentialLock": true,
+  "studioUnlockBlocks": [
+    "sz_cv_nota",
+    "sz_cv_pular",
+    "sz_cv_repetir",
+    "sz_frame_cv_comecar"
+  ],
+  "cover": "../capas/de-novo-de-novo/capa-do-curso.jpg",
+  "coverSha256": "1e50bd8586e65e9090d6f746819c225c5f5f398b64eea71578a07f50f0e5f0a1",
+  "materials": {
+    "attachments": []
+  },
+  "lessons": [
+    {
+      "id": "1812d722-96d0-4b1b-8294-21aeeeca454b",
+      "slug": "aula-1",
+      "title": "O sapo pula de novo",
+      "manifest": "aula-1.manifesto.json",
+      "manifestSha256": "07a16ef5ec8864653c74221cd743b5bdc34331bbd25d18f1714d214db7c362d0",
+      "published": true,
+      "publishedRevision": "54e6d58d2cfa0b77169beb31956ced914a78bfdcd1464557f0ef3b58e0c52a40",
+      "sections": 3,
+      "plannedVideos": 3,
+      "readyVideos": 3,
+      "attachments": [],
+      "videos": [
+        {
+          "part": 1,
+          "title": "Faz de novo",
+          "file": "A1-P1.mp4",
+          "sha256": "33baaa24bfbe3cc7c3610c52e4c2c4f80223a4ab7f95e834f12ebabe543d7626",
+          "vimeoId": "1257802954",
+          "durationSeconds": 42,
+          "cover": "../capas/de-novo-de-novo/aula-01-parte-01.png",
+          "coverSha256": "6790f810db16ae284bebe41ade960737187bef84275110fb670146ff4e062201"
+        },
+        {
+          "part": 2,
+          "title": "Dentro do Repetir",
+          "file": "A1-P2.mp4",
+          "sha256": "d19a96881bc8eddaf7feecd1792ba21a05b2a9a860003fa9af4e46a4afd6ab95",
+          "vimeoId": "1257802955",
+          "durationSeconds": 74,
+          "cover": "../capas/de-novo-de-novo/aula-01-parte-02.png",
+          "coverSha256": "014bf204bbc00ed90aee13af8f46ab3a276a39b03335662e094b3399504a1fc4"
+        },
+        {
+          "part": 3,
+          "title": "Mais vezes",
+          "file": "A1-P3.mp4",
+          "sha256": "8686e78520c4e79412129472aac2c71332acf3a720163a694defef0339c3a49d",
+          "vimeoId": "1257803006",
+          "durationSeconds": 43,
+          "cover": "../capas/de-novo-de-novo/aula-01-parte-03.png",
+          "coverSha256": "1e56be4dfe2d925214aa66c80271cc7d750ec6a6e9390b561a988e2710658976"
+        }
+      ]
+    },
+    {
+      "id": "66971bbb-5f34-4111-904c-3f7b6b887e8c",
+      "slug": "aula-2",
+      "title": "A música da dança",
+      "manifest": "aula-2.manifesto.json",
+      "manifestSha256": "3c9d2bd74d1130597f94fbcced84e6a812beb07e9a0bbda7308d2fb57eaac137",
+      "published": true,
+      "publishedRevision": "69578204109536b127b5de57fa2f2acd0b9ca885a1d229f91b8f26195e696ae5",
+      "sections": 2,
+      "plannedVideos": 2,
+      "readyVideos": 2,
+      "attachments": [],
+      "videos": [
+        {
+          "part": 1,
+          "title": "O sino no fim",
+          "file": "A2-P1.mp4",
+          "sha256": "7dd3097e0a2e6f3782ba69fe0afc2fdac83b9c37be6b8f4c44293015a87e6916",
+          "vimeoId": "1257803008",
+          "durationSeconds": 56,
+          "cover": "../capas/de-novo-de-novo/aula-02-parte-01.png",
+          "coverSha256": "47c9f6a9fde1509acea52a2aa9c685c89b4b941066cf1c7e69ccbc8ec11f99a0"
+        },
+        {
+          "part": 2,
+          "title": "A música da dança",
+          "file": "A2-P2.mp4",
+          "sha256": "ed02a91cb427f2acf02aa455ec36d4b2f7e8b98a65e0434bc29850ce572ea238",
+          "vimeoId": "1257803043",
+          "durationSeconds": 60,
+          "cover": "../capas/de-novo-de-novo/aula-02-parte-02.png",
+          "coverSha256": "2e40e7c822cc96953f4ecf93eaf56c66716cef9311da060a1a3f89f52db4c66c"
+        }
+      ]
+    }
+  ],
+  "validation": {
+    "publishedManifests": 2,
+    "provisionalVideos": 0,
+    "customVimeoThumbnails": 5,
+    "publicImagesVerified": 6,
+    "playback": "Início de cada vídeo testado no Chrome em um player temporário incorporado no domínio de staging do Faísca.",
+    "progression": {
+      "simulatedStates": 3,
+      "checkedAccesses": 6,
+      "source": "Grade publicada em staging e regras de acesso do Members."
+    },
+    "zappy": {
+      "transcripts": 5,
+      "sourceErrors": 0,
+      "studentNotebook": false
+    },
+    "scriptMatching": "Para cada vídeo, a transcrição em português correspondeu melhor ao roteiro previsto do que a qualquer outro dos 36 roteiros da trilha.",
+    "videoFirst": {
+      "sections": 5,
+      "introBlocks": 0,
+      "interactiveUnlockFraction": 0.9,
+      "studioAvailableDuringVideo": true
+    }
+  },
+  "videoBeforeActivity": true
+}

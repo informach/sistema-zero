@@ -28,12 +28,12 @@
 
 **Clipe:** `video-12-ideia`
 
-**Na tela:** No "A Debinha está montando um trem que cresce.", Debinha no chão do quarto com bloquinhos. Helena à esquerda. No "Na figura um, ele tem dois bloquinhos.", as três figuras aparecem lado a lado, cada uma com o seu número embaixo. No "O que chega de uma figura para a outra?", pausa de 3 s: nada se mexe. No "Eu pinto de laranja só os bloquinhos novos.", em cada figura, os bloquinhos que chegaram ficam laranja e os antigos continuam azuis. No "Então quantos bloquinhos vai ter a figura quatro?", pausa de 3 s: um lugar vazio pulsa depois da figura três. No "Seis e mais dois: oito.", a figura quatro aparece com dois bloquinhos laranja novos. No "É como um trem que ganha dois vagões em cada estação.", desenho de 2 a 3 s: um trem parando numa estação e ganhando dois vagões. No "Mostre nos dedos quantos bloquinhos chegam de cada vez.", pausa de 3 s: volta às figuras; os bloquinhos laranja pulsam.
+**Na tela:** No "A Debinha está montando um trem que cresce.", Debinha no chão do quarto com bloquinhos. Helena à esquerda. No "Na figura um, ele tem dois bloquinhos.", as três figuras aparecem lado a lado, cada uma com o seu número embaixo. No "O que chega de uma figura para a outra?", pausa de 3 s: nada se mexe. No "Eu pinto de laranja só os bloquinhos novos.", em cada figura, os bloquinhos que chegaram ficam laranja e os antigos continuam azuis. No "Então quantos bloquinhos vai ter a figura quatro?", pausa de 3 s: um lugar vazio pulsa depois da figura três. No "Seis e mais dois: oito.", a figura quatro aparece com dois bloquinhos laranja novos. No "É como um trem que ganha dois vagões em cada estação.", desenho de 2 a 3 s: um trem parando numa estação e ganhando dois vagões. No "Uma fila também pode diminuir: vinte, dezoito, dezesseis.", três torres de blocos, de 20, 18 e 16; dois blocos saem de uma para a outra e ficam apagados embaixo. No "Mostre nos dedos quantos bloquinhos chegam de cada vez.", pausa de 3 s: volta às figuras; os bloquinhos laranja pulsam.
 
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] A Debinha está montando um trem que cresce. [engaging, energetic, conversational voice] Na figura um, ele tem dois bloquinhos. Na figura dois, quatro. Na figura três, seis. [curious] O que chega de uma figura para a outra? [short pause] [engaging, energetic, conversational voice] Eu pinto de laranja só os bloquinhos novos. Olha só: chegam sempre dois, e a parte antiga fica igual. [curious] Então quantos bloquinhos vai ter a figura quatro? [short pause] [pleased, lively voice] Seis e mais dois: oito. [engaging, energetic, conversational voice] É como um trem que ganha dois vagões em cada estação. [upbeat, encouraging voice] Mostre nos dedos quantos bloquinhos chegam de cada vez. [short pause] Agora clique em Próxima parte.
+[upbeat, welcoming voice] A Debinha está montando um trem que cresce. [engaging, energetic, conversational voice] Na figura um, ele tem dois bloquinhos. Na figura dois, quatro. Na figura três, seis. [curious] O que chega de uma figura para a outra? [short pause] [engaging, energetic, conversational voice] Eu pinto de laranja só os bloquinhos novos. Olha só: chegam sempre dois, e a parte antiga fica igual. [curious] Então quantos bloquinhos vai ter a figura quatro? [short pause] [pleased, lively voice] Seis e mais dois: oito. [engaging, energetic, conversational voice] É como um trem que ganha dois vagões em cada estação. Uma fila também pode diminuir: vinte, dezoito, dezesseis. Cada passo tira o mesmo tanto: aqui, dois. [upbeat, encouraging voice] Mostre nos dedos quantos bloquinhos chegam de cada vez. [short pause] Agora clique em Próxima parte.
 ```
 
 ## Parte 2 · Contar saltos sem desenhar tudo
@@ -54,6 +54,7 @@ Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento
 
 1. **Como no vídeo:** Monte a figura 4: leve as peças que chegam para as casas tracejadas. Rever: “No vídeo: eu pinto de laranja só os bloquinhos novos.”
 2. **Agora outro caso:** Cada salto traz 3 peças. Quantos saltos há da figura 1 até a 10? Rever: “No vídeo: para uma figura distante, conte os saltos e o que cada salto traz.”
+3. **Agora um desafio:** Olhe a fila: 40, 36, 32, ?, 24. Leve o pino até o número que falta. Rever: “No vídeo: uma fila também pode diminuir. Cada passo tira o mesmo tanto.”
 
 **Verificação da apostila:** Um trem cresce assim: 3, 6 e 9 bloquinhos. Quantos bloquinhos vai ter a figura 5? Conte como você descobriu. Referência para quem acompanha: Chegam sempre 3: depois do 9 vem o 12, e depois o 15.
 

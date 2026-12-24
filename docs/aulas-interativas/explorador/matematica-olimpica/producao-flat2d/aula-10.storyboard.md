@@ -1,12 +1,12 @@
 # Aula 10 · Caminhos possíveis, curtos e permitidos
 
-Contar os passos de um caminho curto e achar todos os caminhos, guardando cada um que já testou. · Faça você: Desenhe um caminho do lápis até a estrela. Depois, outro caso: Ache todos os caminhos diferentes até a estrela. Cada um vai para a galeria. · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
+Contar os passos de um caminho curto e achar todos os caminhos, guardando cada um que já testou. · Faça você: Desenhe um caminho do lápis até a estrela. Depois, outro caso: Ache todos os caminhos diferentes até a estrela. Cada um vai para a galeria. No fim, para criar: Trace o caminho da entrada até a saída da escola. Passe pelo bebedouro. · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/10-caminhos.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
 ## Clipe video-10-ideia · A curva não deixa mais longe
 
-Duração estimada: 43 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `mapa-do-bairro` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
+Duração estimada: 50 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `mapa-do-bairro` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -16,7 +16,8 @@ Duração estimada: 43 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 4 | “Vamos contar os quarteirões.” | superior | Cada trecho acende no número falado, primeiro no azul, depois no laranja. | só a voz da Helena | o outro caminho | contar junto |
 | 5 | “Os dois têm três quarteirões!” | superior | O 3 aparece em cada caminho. | só a voz da Helena | tudo | mostrar o resultado |
 | 6 | “Fazer curva não deixa o caminho mais longo.” | conjunto (corte) | Volta à rua; Dedé chega à padaria. | Helena `apresentar` (satisfeita); Dedé `comemorar` | padaria | nomear a ideia |
-| 7 | “Desenhe no ar o caminho que tem curva.” | superior (corte) | O caminho laranja acende de novo, devagar. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `apontar-d` (satisfeita), junto com quem assiste | tudo | passar a vez |
+| 7 | “E para explicar um caminho, diga por onde você passa: primeiro a praça, depois a padaria.” | superior (corte) | No mapa, a praça e a padaria acendem quando são faladas, com o caminho parado. | só a voz da Helena | caminhos | usar pontos de referência |
+| 8 | “Desenhe no ar o caminho que tem curva.” | superior (corte) | O caminho laranja acende de novo, devagar. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `apontar-d` (satisfeita), junto com quem assiste | tudo | passar a vez |
 
 **Último quadro:** os dois caminhos coloridos no mapa, cada um com três quarteirões, enquanto quem assiste desenha no ar.
 

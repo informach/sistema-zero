@@ -8,14 +8,25 @@ As decisões de experiência concreta, montagem completa e teste vieram dos ensa
 
 ## Conteúdo do ano: a olimpíada e a BNCC mandam, direção de 24/12/2026
 
-Vale para os cursos e as bibliotecas de Matemática e de Educação financeira, em todas as faixas.
+Vale para os cursos e as bibliotecas de Matemática, de Educação financeira e de Computação, em todas as faixas.
 
 - **O que ensinar** vem da prova e da BNCC do ano da criança. O curso cobre **todo** o conteúdo da
   olimpíada daquele ano (Canguru e OBMEP Mirim ou OBMEP em Matemática; OLITEF em Educação financeira) e
-  todas as habilidades da BNCC dos anos da faixa, e prepara de verdade para a prova. As bibliotecas
+  todas as habilidades da BNCC dos anos da faixa (em Computação, a BNCC Computação), e prepara de verdade para a prova. As bibliotecas
   treinam esse mesmo conteúdo.
 - **Como ensinar** vem do Guia de Perfis Pedagógicos: história antes do nome, um termo por vez, figura,
   fala curta, botão Ouvir, sem exigir leitura fluente. O Guia é o norte do jeito.
+- **A plataforma é digital: tudo o que a criança faz acontece na tela.** Nenhuma atividade obrigatória
+  pede papel, lápis, tesoura ou material de casa. Quando a BNCC pede desenhar, montar, medir ou inventar
+  um problema, isso vira um quadro que ela mexe na tela, e o jogo aceita toda resposta que serve.
+  Conferir também o que a BNCC pede **para o digital**: relógio digital, figuras com tecnologia, pesquisa
+  com e sem tecnologia, busca, formatos de arquivo e segurança (BNCC Computação). Ideia para fazer em
+  casa pode aparecer como sugestão à família, nunca como passo da aula.
+- **No Kids, a criança faz tudo sozinha.** Nenhum passo depende de um adulto ao lado, para ler, montar ou
+  conferir. "Pare e chame um adulto de confiança" continua sendo conteúdo de segurança, não ajuda para
+  terminar a aula.
+- **Citar não é ensinar.** Cada habilidade e cada nome da prova aparece numa cena, é praticado pela
+  criança na atividade e volta mais adiante.
 - **Quando os dois se chocam, o conteúdo da prova fica.** "Sem terminologia técnica" no Guia não é motivo
   para tirar Selic, PIB, CDB, porcentagem ou outro nome cobrado: a criança conhece a ideia numa cena e
   depois aprende o nome que a prova usa.
@@ -24,6 +35,12 @@ Vale para os cursos e as bibliotecas de Matemática e de Educação financeira, 
   curso". O mapa de cada faixa fica no `ALINHAMENTO.md` dela.
 - Quando a organização não publica o programa detalhado do ano, usar os temas confirmados no regulamento
   e as provas do nível seguinte, e dizer isso no `ALINHAMENTO.md`.
+
+## O bloco "Conheça a aula" está fora dos cursos, direção de 24/12/2026
+
+Por enquanto, nenhum curso usa o bloco "Conheça a aula" (`kind: 'conheca'`). Ele continua existindo na
+plataforma e no Admin, mas fica fora dos manifestos: cada parte começa direto no vídeo. O que ele
+explicava entra na fala do vídeo ou do Zappy, na hora em que a criança usa.
 
 ## Como decidir o formato de um curso
 
@@ -432,7 +449,7 @@ mensagem para disfarçar ou mexer no motor para ignorar o pedido repetido.
 - **Um bloco novo por parte**, sempre com a cor da gaveta e o desenho do bloco na fala ("a gaveta azul", "o bloco com as pegadas"), porque ela ainda não lê.
 - **Toque primeiro.** Um toque escolhe e o bloco encaixa sozinho. Arrastar só entra quando a ideia da aula depende disso, como pôr um bloco dentro do Repetir.
 - **O objetivo confere a causa, não só o efeito.** "Quando tocar, pula" exige o Pular embaixo do Ao tocar. O mesmo bloco em outro "Quando" não cumpre.
-- **O bloco "Conheça a aula" entra quando a coisa aparece pela primeira vez**, um tema por vez. Ele não vira curso separado, porque a criança pequena não guarda uma instrução para usar depois.
+- **Cada botão é explicado na hora em que aparece pela primeira vez**, um por vez, porque a criança pequena não guarda uma instrução para usar depois. O bloco "Conheça a aula" está fora dos cursos por enquanto (24/12/2026).
 - **A tela do vídeo é a da atividade.** As peças saem do editor e o último plano mostra o que ela vai encontrar.
 
 ## Explorador: trilha de jogos no Estúdio, direção de 23/12/2026

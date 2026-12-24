@@ -24,11 +24,11 @@
     },
     {
       "numero": 3,
-      "tema": "Menos cubos para uma vista",
-      "aula": 3,
-      "prompt": "Estas são a vista de frente e a vista de lado de uma construção de cubos. Qual é o menor número de cubos que ela pode ter?",
+      "tema": "As figuras de 4 lados",
+      "aula": 26,
+      "prompt": "Quantas destas figuras têm 4 lados?",
       "correctChoice": "A",
-      "answer": "3"
+      "answer": "4"
     },
     {
       "numero": 4,
@@ -48,19 +48,19 @@
     },
     {
       "numero": 6,
-      "tema": "O robô na malha",
-      "aula": 6,
-      "prompt": "O robô olha para baixo. Ele anda 2 casas, vira à direita dele e anda mais 2 casas. Em que figura ele para?",
+      "tema": "A metade e a terça parte",
+      "aula": 24,
+      "prompt": "Havia 18 uvas. Caio comeu a metade. Depois, Ana comeu a terça parte das que sobraram. Quantas uvas ficaram?",
       "correctChoice": "A",
-      "answer": "estrela"
+      "answer": "6"
     },
     {
       "numero": 7,
-      "tema": "Árvore de escolhas",
-      "aula": 7,
-      "prompt": "A Bia monta o lanche com um suco, um pão e uma fruta. Há 2 sucos, 3 pães e 2 frutas. Quantos lanches diferentes ela pode montar?",
+      "tema": "Um número por três pistas",
+      "aula": 32,
+      "prompt": "O número é ímpar. Ele fica entre 20 e 30. A soma dos algarismos dele é 9. Que número é esse?",
       "correctChoice": "D",
-      "answer": "12"
+      "answer": "27"
     },
     {
       "numero": 8,
@@ -80,11 +80,11 @@
     },
     {
       "numero": 10,
-      "tema": "Caminhos que evitam um ponto",
-      "aula": 10,
-      "prompt": "Da casa até a escola, andando só para a direita ou para cima, quantos caminhos não passam pela esquina fechada?",
+      "tema": "Cada um com cada um",
+      "aula": 7,
+      "prompt": "Cinco amigos se encontraram. Cada um deu um aperto de mão em cada um dos outros, uma vez só. Quantos apertos de mão foram?",
       "correctChoice": "C",
-      "answer": "4"
+      "answer": "10"
     },
     {
       "numero": 11,
@@ -104,9 +104,9 @@
     },
     {
       "numero": 13,
-      "tema": "Pior caso com duas cores",
-      "aula": 13,
-      "prompt": "Na gaveta há 3 meias vermelhas e 6 azuis. Sem olhar, quantas você precisa tirar para ter certeza de pegar 2 vermelhas?",
+      "tema": "Litros e mililitros",
+      "aula": 29,
+      "prompt": "A jarra tem 2 litros de suco. Cada copo leva 250 mililitros. Quantos copos cheios dá para servir?",
       "correctChoice": "D",
       "answer": "8"
     },
@@ -120,11 +120,11 @@
     },
     {
       "numero": 15,
-      "tema": "Horas que atravessam o relógio",
-      "aula": 17,
-      "prompt": "A aula de natação começa às 9h45 e dura 40 minutos. A que horas ela termina?",
+      "tema": "A hora em que começou",
+      "aula": 28,
+      "prompt": "O filme durou 50 minutos e acabou na hora do relógio, de tarde. A que horas ele começou?",
       "correctChoice": "C",
-      "answer": "10h25"
+      "answer": "3:20"
     }
   ]
 }

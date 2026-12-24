@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { EXPLORADOR_DESENHOS_ANO } from './explorador-desenhos-ano'
 import { ARQUITETO_DESENHOS_CANGURU_B } from './explorador-desenhos-arquiteto-canguru-b'
 import { ARQUITETO_DESENHOS_CANGURU_C } from './explorador-desenhos-arquiteto-canguru-c'
 import { ARQUITETO_DESENHOS_FASE1 } from './explorador-desenhos-arquiteto-fase1'
@@ -32,6 +33,7 @@ export const EXPLORADOR_DESENHOS = [
   ...EXPLORADOR_DESENHOS_FASE1,
   ...EXPLORADOR_DESENHOS_FASE2,
   ...EXPLORADOR_DESENHOS_CANGURU,
+  ...EXPLORADOR_DESENHOS_ANO,
   ...CONSTRUTOR_DESENHOS_FASE1,
   ...CONSTRUTOR_DESENHOS_FASE2,
   ...CONSTRUTOR_DESENHOS_CANGURU_P,

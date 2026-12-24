@@ -126,7 +126,7 @@
 
 [warm, playful voice] Lia quer a maçã de Léo. Ele quer suco.
 
-[warm, playful voice] Hoje Léo quer o pão de Lia.
+[warm, playful voice] Léo tem uma moeda. Lia tem duas.
 
 [warm, playful voice] A dupla quer dois lanches e precisa de 2 moedas para voltar.
 
@@ -139,6 +139,10 @@
 [warm, playful voice] Dinheiro
 
 [warm, playful voice] Pode ser usado em outra compra.
+
+[warm, playful voice] Centavo
+
+[warm, playful voice] São necessários 100 para formar 1 real.
 
 [warm, playful voice] Ofereça o pão e depois as moedas a Léo.
 
@@ -154,19 +158,27 @@
 
 [warm, playful voice] As moedas funcionaram porque Léo as aceita e pode comprar suco depois.
 
-[warm, playful voice] Teste o pão. Depois simule outra compra com moedas.
+[warm, playful voice] Abra as duas pistas e compare.
 
-[warm, playful voice] De quantas formas Lia pode obter a maçã?
+[warm, playful voice] Quem tem mais dinheiro?
 
-[warm, playful voice] Nenhuma
+[warm, playful voice] Léo
 
-[warm, playful voice] Uma
+[warm, playful voice] Lia
 
-[warm, playful voice] Duas
+[warm, playful voice] Os dois têm igual
 
-[warm, playful voice] Veja se as duas propostas receberam um sinal verde.
+[warm, playful voice] Moeda de Léo
 
-[warm, playful voice] Hoje os dois querem o que o outro tem. A troca direta também funciona.
+[warm, playful voice] Vale 1 real.
+
+[warm, playful voice] Moedas de Lia
+
+[warm, playful voice] São duas de 50 centavos.
+
+[warm, playful voice] Junte 50 centavos com 50 centavos.
+
+[warm, playful voice] 50 centavos com 50 centavos formam 1 real. O valor é igual, com mais moedas na mão de Lia.
 
 [warm, playful voice] Monte uma dupla e guarde pelo menos 2 para voltar.
 
@@ -216,13 +228,7 @@
 
 [warm, playful voice] As duas placas conferem! Pix. Faz o pagamento. Seguro. Cobre os riscos combinados.
 
-[warm, playful voice] Abra as duas pistas e compare.
-
 [warm, playful voice] Quem pode usar o Pix para seu pedido?
-
-[warm, playful voice] Lia
-
-[warm, playful voice] Léo
 
 [warm, playful voice] Ninguém
 
@@ -330,7 +336,7 @@
 
 [warm, playful voice] A última moeda agora paga uma entrega.
 
-[warm, playful voice] Entradas aumentam o saldo. Saídas diminuem o que ficou no caixa.
+[warm, playful voice] Anotar o que entra e o que sai é fazer um orçamento. Entradas aumentam o saldo. Saídas diminuem o que ficou no caixa.
 
 [warm, playful voice] Entrada
 
@@ -476,7 +482,7 @@
 
 [warm, playful voice] A dupla tem 8 fichas.
 
-[warm, playful voice] Agora a coleção tem 12 fichas.
+[warm, playful voice] Agora são 20 fichas em dez grupos iguais.
 
 [warm, playful voice] Ontem eram 8 fichas. Hoje são 10.
 
@@ -490,6 +496,18 @@
 
 [warm, playful voice] Metade do total.
 
+[warm, playful voice] 100%
+
+[warm, playful voice] O total inteiro.
+
+[warm, playful voice] 25%
+
+[warm, playful voice] Uma de quatro partes iguais.
+
+[warm, playful voice] 10%
+
+[warm, playful voice] Uma de dez partes iguais.
+
 [warm, playful voice] Passe fichas para Léo até empatar.
 
 [warm, playful voice] Quanto fica em cada metade?
@@ -500,15 +518,21 @@
 
 [warm, playful voice] Quatro com quatro formam oito.
 
-[warm, playful voice] Divida as 12 fichas em partes iguais.
+[warm, playful voice] Quanto é 10% de 20?
 
-[warm, playful voice] Quantas fichas são a metade de 12?
+[warm, playful voice] 10
 
-[warm, playful voice] 12
+[warm, playful voice] A coleção toda
 
-[warm, playful voice] Compare os dois potes antes de conferir.
+[warm, playful voice] As 20 fichas são 100%.
 
-[warm, playful voice] Seis com seis formam doze.
+[warm, playful voice] Um dos grupos
+
+[warm, playful voice] 10% é uma de dez partes iguais.
+
+[warm, playful voice] Reparta 20 fichas em dez grupos iguais. Conte um grupo.
+
+[warm, playful voice] Vinte fichas em dez grupos iguais dão duas em cada um. Então 10% de 20 é 2.
 
 [warm, playful voice] Encontre a metade de 10 e compare com 4.
 
@@ -541,8 +565,6 @@
 [warm, playful voice] Aplique as duas etiquetas em ordem.
 
 [warm, playful voice] Quantas moedas mudaram em cada passo?
-
-[warm, playful voice] 10
 
 [warm, playful voice] Veja o tamanho de cada mudança, não o preço final.
 
@@ -582,7 +604,7 @@
 
 [warm, playful voice] O cofre começa em 8 e ganha 1 por vez.
 
-[warm, playful voice] Na regra simples deste jogo, cada rodada usa a quantidade inicial como referência.
+[warm, playful voice] Isto é juro simples: cada rodada usa a quantidade do começo, e o ganho é sempre igual.
 
 [warm, playful voice] Início
 
@@ -591,6 +613,10 @@
 [warm, playful voice] Acréscimo
 
 [warm, playful voice] O que entrou a mais.
+
+[warm, playful voice] Juro simples
+
+[warm, playful voice] O cálculo usa sempre o valor do começo.
 
 [warm, playful voice] Avance duas vezes, sem fazer depósitos.
 
@@ -620,6 +646,8 @@
 
 [warm, playful voice] Qual seria o saldo na próxima rodada?
 
+[warm, playful voice] 12
+
 [warm, playful voice] 22
 
 [warm, playful voice] Sempre entra 1
@@ -636,7 +664,7 @@
 
 [warm, playful voice] A nova partida começa com 3 em cada grupo.
 
-[warm, playful voice] Dobrar é acrescentar um grupo igual ao saldo atual. É uma regra de brinquedo.
+[warm, playful voice] O azul cresce como nos juros simples. O verde cresce como nos juros compostos: o ganho entra na conta seguinte. Dobrar é só neste jogo.
 
 [warm, playful voice] Soma fixa
 
@@ -645,6 +673,10 @@
 [warm, playful voice] Dobro
 
 [warm, playful voice] Entra um grupo igual ao saldo.
+
+[warm, playful voice] Juros compostos
+
+[warm, playful voice] O cálculo usa o saldo que já cresceu.
 
 [warm, playful voice] Avance e compare o azul com o verde.
 
@@ -982,6 +1014,12 @@
 
 [warm, playful voice] Quantas caixas abrem a tempo?
 
+[warm, playful voice] Duas
+
+[warm, playful voice] Nenhuma
+
+[warm, playful voice] Uma
+
 [warm, playful voice] Abrir no próprio dia também vale.
 
 [warm, playful voice] Uma abre antes e a outra abre no dia do pagamento.
@@ -1006,27 +1044,31 @@
 
 [warm, playful voice] Na renda fixa, leia o combinado com calma. Algumas partes podem variar e existe risco de perda.
 
-[warm, playful voice] Indicador
+[warm, playful voice] Pós-fixada
 
-[warm, playful voice] Como calcular o ganho
+[warm, playful voice] Híbrida
 
-[warm, playful voice] Número que pode variar
+[warm, playful voice] Segue um número, como o CDI
+
+[warm, playful voice] Junta taxa fixa e um número
+
+[warm, playful voice] Segue um número, como o CDI.
+
+[warm, playful voice] Junta taxa fixa e um número.
 
 [warm, playful voice] Prefixada
 
 [warm, playful voice] A taxa já está definida.
 
-[warm, playful voice] Pós-fixada
+[warm, playful voice] Como calcular o ganho.
 
-[warm, playful voice] Segue um indicador.
+[warm, playful voice] Indicador
 
-[warm, playful voice] Híbrida
+[warm, playful voice] Número que pode variar.
 
-[warm, playful voice] Combina taxa fixa e indicador.
+[warm, playful voice] Segue um número, como o CDI. Junta taxa fixa e um número.
 
-[warm, playful voice] Como calcular o ganho. Número que pode variar.
-
-[warm, playful voice] As duas placas conferem! Regra. Como calcular o ganho. Indicador. Número que pode variar.
+[warm, playful voice] As duas placas conferem! Pós-fixada. Segue um número, como o CDI. Híbrida. Junta taxa fixa e um número.
 
 [warm, playful voice] O que já se conhece hoje?
 
@@ -1184,7 +1226,7 @@
 
 [warm, playful voice] Uma família planeja os estudos de Lia.
 
-[warm, playful voice] No Tesouro Direto, a pessoa empresta ao governo. O Educa+ prevê pagamentos mensais durante cinco anos a partir da data escolhida.
+[warm, playful voice] No Tesouro Direto, a pessoa empresta ao Tesouro Nacional, que cuida do dinheiro do governo. O Educa+ prevê pagamentos mensais durante cinco anos a partir da data escolhida.
 
 [warm, playful voice] Educa+
 
@@ -1201,6 +1243,14 @@
 [warm, playful voice] Vencimento
 
 [warm, playful voice] É a data final do título.
+
+[warm, playful voice] Tesouro Nacional
+
+[warm, playful voice] Recebe o empréstimo e devolve.
+
+[warm, playful voice] Tesouro Direto
+
+[warm, playful voice] Programa para comprar títulos públicos pela internet.
 
 [warm, playful voice] Pagamentos mensais por 5 anos. Pagamentos mensais por 20 anos.
 
@@ -1370,11 +1420,15 @@
 
 [warm, playful voice] Uma amiga viu o preço subir para 6.
 
-[warm, playful voice] Uma ação dá participação na empresa. O resultado depende da mudança do preço e do que a empresa distribui. Pode haver perda.
+[warm, playful voice] A ação é renda variável: o preço sobe e desce. O resultado depende do preço e do que a empresa distribui. Pode haver perda.
 
 [warm, playful voice] Dividendos
 
 [warm, playful voice] Lucro que pode ser distribuído.
+
+[warm, playful voice] Renda variável
+
+[warm, playful voice] Ninguém sabe antes quanto vai render.
 
 [warm, playful voice] Abra dois caminhos possíveis para a mesma ação.
 
@@ -1412,31 +1466,37 @@
 
 [warm, playful voice] O passado mostra uma possibilidade, sem prometer a próxima.
 
-[warm, playful voice] Uma cesta reúne vários investimentos.
+[warm, playful voice] A bolsa tem um lugar para negociar e um placar.
 
 [warm, playful voice] Lia quer acompanhar um índice por meio de um fundo.
 
 [warm, playful voice] O índice subiu. A cota subiu um pouco menos.
 
-[warm, playful voice] A bolsa é o lugar de negociação. Um índice serve de referência. Um ETF é um fundo que busca acompanhar um índice.
+[warm, playful voice] Na B3 se negociam ações. O Ibovespa é um índice: mostra como foi um grupo de ações. Um ETF é um fundo que busca acompanhar um índice.
+
+[warm, playful voice] B3
+
+[warm, playful voice] Ibovespa
+
+[warm, playful voice] A bolsa de valores do Brasil
+
+[warm, playful voice] O placar de um grupo de ações
+
+[warm, playful voice] A bolsa de valores do Brasil.
+
+[warm, playful voice] O placar de um grupo de ações.
 
 [warm, playful voice] Índice
 
+[warm, playful voice] Referência que mede um conjunto.
+
 [warm, playful voice] ETF
 
-[warm, playful voice] Referência que mede um conjunto
+[warm, playful voice] Fundo que busca seguir um índice.
 
-[warm, playful voice] Fundo que busca seguir um índice
+[warm, playful voice] A bolsa de valores do Brasil. O placar de um grupo de ações.
 
-[warm, playful voice] Bolsa
-
-[warm, playful voice] Onde se negociam ações.
-
-[warm, playful voice] Referência para comparar.
-
-[warm, playful voice] Referência que mede um conjunto. Fundo que busca seguir um índice.
-
-[warm, playful voice] As duas placas conferem! Índice. Referência que mede um conjunto. ETF. Fundo que busca seguir um índice.
+[warm, playful voice] As duas placas conferem! B3. A bolsa de valores do Brasil. Ibovespa. O placar de um grupo de ações.
 
 [warm, playful voice] Qual opção busca seguir o índice?
 
@@ -1474,7 +1534,7 @@
 
 [warm, playful voice] A loja A pede a senha de Lia para dar o desconto.
 
-[warm, playful voice] Se uma oferta pedir pressa, pare. Confira os custos com um adulto e nunca envie senhas ou códigos.
+[warm, playful voice] Se uma oferta pedir pressa, pare. Some todos os custos com calma e nunca envie senhas ou códigos.
 
 [warm, playful voice] Pressa
 
@@ -1570,7 +1630,7 @@
 
 [warm, playful voice] Chegou um assunto sobre ações na bolsa.
 
-[warm, playful voice] Banco Central e CVM têm funções diferentes. A Susep supervisiona seguradoras. A Previc acompanha a previdência complementar fechada.
+[warm, playful voice] Banco Central e CVM têm funções diferentes. A Susep supervisiona seguradoras. A Previc cuida de alguns planos de aposentadoria.
 
 [warm, playful voice] Banco Central
 
@@ -1586,7 +1646,7 @@
 
 [warm, playful voice] Previc
 
-[warm, playful voice] Fiscaliza a previdência complementar fechada.
+[warm, playful voice] Cuida de alguns planos de aposentadoria.
 
 [warm, playful voice] Supervisiona bancos. Supervisiona o mercado de ações.
 
@@ -1972,13 +2032,13 @@
 
 [warm, playful voice] As siglas são parecidas
 
-[warm, playful voice] Para créditos elegíveis em cooperativas.
+[warm, playful voice] Protege depósitos em cooperativas, até um limite.
 
-[warm, playful voice] Para créditos elegíveis em bancos associados.
+[warm, playful voice] Protege depósitos em bancos, até um limite.
 
 [warm, playful voice] Identifique primeiro a instituição.
 
-[warm, playful voice] O FGCoop tem regras e limites para créditos elegíveis em cooperativas.
+[warm, playful voice] O FGCoop cuida das cooperativas de crédito. Ele tem regra e tem limite.
 
 [warm, playful voice] Veja qual relação cada papel representa.
 

@@ -5,13 +5,6 @@
   "title": "O robô explorador",
   "blocks": [
     {
-      "key": "conheca-jogo",
-      "content": {
-        "kind": "conheca",
-        "tema": "jogo"
-      }
-    },
-    {
       "key": "video-parte-1",
       "plannedVideo": "Título: O caminho mais esperto\n\nOi! Eu sou a Helena. Este é o Zappy, o vaga-lume. Hoje eu quero ajudar um robô! Você vai montar um jogo em que um robô atravessa a floresta e chega ao foguete. Vamos começar? Olha o Dedé: ele quer chegar até a porta. Tem uma poça bem no meio. Por onde ele passa? Um passo para o lado, três para a frente e um de volta! O robô também precisa de um caminho. Só que ele não escolhe: quem dá as ordens é você. Toque em Rodar. Siga o robô com o dedo e descubra por onde ele passa.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a01-p01). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-robo-explorador.storyboard.md."
     },
@@ -207,13 +200,6 @@
       }
     },
     {
-      "key": "conheca-estudio",
-      "content": {
-        "kind": "conheca",
-        "tema": "estudio"
-      }
-    },
-    {
       "key": "video-parte-2",
       "plannedVideo": "Título: A primeira ordem\n\nAgora o jogo é nosso, e a mesa está vazia. Os blocos moram nestas gavetas coloridas. O primeiro bloco é o Começar, na gaveta amarela. O robô está dentro dele: este programa é do robô. Na gaveta azul mora o Andar. A seta diz para que lado. O número diz quantas casas. O cachorro está dormindo logo ali na frente. Para que lado o robô vai primeiro? Eu escolho para cima! Rodar! O robô subiu uma casa. Agora é a sua vez! Na gaveta amarela, toque no Começar. Na azul, toque no Andar. Mude a seta para cima. Aperte Rodar. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a01-p02). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-robo-explorador.storyboard.md."
     },
@@ -281,13 +267,6 @@
             "explanation": "Primeiro, uma casa para cima. Depois, duas casas para a direita. Ele parou em cima do cachorro."
           }
         ]
-      }
-    },
-    {
-      "key": "conheca-botoes",
-      "content": {
-        "kind": "conheca",
-        "tema": "botoes"
       }
     },
     {
@@ -1151,7 +1130,7 @@
       "title": "O caminho mais esperto",
       "intent": "explanation",
       "objective": "Conhecer o jogo e a ideia da aula. Um programa é uma lista de ordens. O robô faz uma por vez, de cima para baixo.",
-      "blockKeys": ["conheca-jogo", "video-parte-1", "ponte-parte-1", "jogo-pronto"],
+      "blockKeys": ["video-parte-1", "ponte-parte-1", "jogo-pronto"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -1165,7 +1144,7 @@
       "title": "A primeira ordem",
       "intent": "application",
       "objective": "Pôr o Começar e o Andar e fazer o robô subir uma casa.",
-      "blockKeys": ["conheca-estudio", "video-parte-2", "ponte-parte-2"],
+      "blockKeys": ["video-parte-2", "ponte-parte-2"],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
@@ -1208,7 +1187,7 @@
       "title": "Por cima do cachorro",
       "intent": "application",
       "objective": "Pôr outro Andar e escolher quantas casas faltam para ficar em cima do foguete.",
-      "blockKeys": ["conheca-botoes", "video-parte-3", "ponte-parte-3"],
+      "blockKeys": ["video-parte-3", "ponte-parte-3"],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],

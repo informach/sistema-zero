@@ -1,39 +1,39 @@
-# Metade e desconto
+# Comparar e planejar
 
 Fonte de produção. Depois dos dois vídeos, a criança participa da seção Faça você.
 
-## Parte 1. Metade de um grupo
+## Parte 1. O preço com tudo junto
 
-**Objetivo:** Repartir um grupo em duas partes iguais, reconhecer a metade e ver que a metade muda quando o todo muda.
+**Objetivo:** Comparar duas lojas pelo total, juntando a entrega ao preço, antes de escolher.
 
 **Clipe:** `olitef-explorador-fundamentos-a04-p01`
 
-**Na tela:** No "Debinha e Dedé vão dividir oito fichas da gincana da Vila", mesa da gincana: oito fichas em fila no meio; à esquerda o cartão azul com um círculo, à direita o cartão verde com um triângulo. Debinha de um lado, Dedé do outro, os dois de colete de gincana. No "Como dá para dividir sem errar?", fichas paradas no meio da mesa. Pausa de 3 s. No "Um jeito bom é dar uma ficha para cada lado", as fichas vão uma para cada lado, alternando; as de lados opostos ficam alinhadas em pares. No "Pronto, quatro de cada lado", cada grupo acende ficha por ficha. No "cada parte é a metade", um contorno envolve um dos grupos. No "Então a metade é sempre quatro?", o Zappy pousa na beirada da mesa, longe dos grupos, e fala; os dois grupos de quatro continuam parados. No "depende de quantas fichas tem no todo", um contorno envolve os dois grupos juntos, o todo. No "Olha esta outra mesa, com seis fichas", corte para outra mesa: seis fichas em fila no meio e os dois cartões, azul com círculo e verde com triângulo. No "Mostre nos dedos.", as seis fichas em fila, sem se separar. Pausa de 4 s. No "Três para cada lado", as fichas vão uma para cada lado, e cada grupo de três acende.
+**Na tela:** No "Debinha vai fazer um piquenique", Debinha com uma cesta de piquenique e um balão com a caixa de suco. Helena entra pela esquerda. No "Ela achou a mesma caixa em duas lojas da Vila", duas vitrines lado a lado, a mesma caixa nas duas, as letras A e B nos toldos. No "Na loja A custa dez reais", etiqueta 10 embaixo da caixa da loja A; na fala da loja B, etiqueta 14. No "Qual parece mais barata?", as duas etiquetas paradas. Pausa de 3 s. No "Dez é menos que catorze, eu levo a da loja A!", o Zappy pousa no toldo da loja A, longe das etiquetas, e fala; as etiquetas 10 e 14 continuam paradas. No "tem mais um número embaixo do preço", aproximar a etiqueta da loja A: embaixo, um caminhãozinho de entrega com 6. No "a loja B entrega sem cobrar nada", o caminhãozinho da loja B com 0. No "Vamos juntar na loja A", quadro com preço, entrega e total, uma coluna por vez. Na contagem a partir do dez, o número falado aparece grande e uma ficha acende a cada um, até dezesseis. No "qual loja custa menos?", totais 16 e 14 lado a lado, na mesma escala. Pausa de 3 s. No "A loja B!", contorno no total da loja B. No "Antes de escolher, olhe sempre o preço com tudo junto", volta às duas vitrines com as etiquetas e os caminhõezinhos, com o total de cada uma.
 
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] Debinha e Dedé vão dividir oito fichas da gincana da Vila entre duas equipes, a azul e a verde. Para ser justo, cada equipe precisa receber a mesma quantidade. Como dá para dividir sem errar?
+[upbeat, welcoming voice] Debinha vai fazer um piquenique e quer uma caixa de suco. Ela achou a mesma caixa em duas lojas da Vila. Na loja A custa dez reais, e na loja B custa catorze. Qual parece mais barata?
 
-[engaging, energetic, conversational voice] Um jeito bom é dar uma ficha para cada lado, de novo e de novo, até acabar: uma para a azul, uma para a verde, e assim por diante. Pronto, quatro de cada lado. Quando a gente reparte um todo em duas partes iguais, cada parte é a metade. Então a metade é sempre quatro? Nem sempre, Zappy: depende de quantas fichas tem no todo.
+[thoughtful] Dez é menos que catorze, eu levo a da loja A! Espera aí, Zappy, tem mais um número embaixo do preço. A loja A cobra mais seis reais para entregar a caixa em casa, e a loja B entrega sem cobrar nada. A entrega também sai do bolso, então ela entra na conta.
 
-[curious] Olha esta outra mesa, com seis fichas. Qual é a metade de seis? Mostre nos dedos. Três! Três para cada lado. O todo mudou, e a metade mudou junto.
+[confident, clear, unhurried voice] Vamos juntar na loja A: dez e mais seis. Conte comigo a partir do dez: onze, doze, treze, catorze, quinze, dezesseis. A loja B continua em catorze. Agora, com tudo junto, qual loja custa menos? A loja B! Antes de escolher, olhe sempre o preço com tudo junto.
 ```
 
-## Parte 2. O que a loja tirou do preço
+## Parte 2. Quanto falta e em quanto tempo?
 
-**Objetivo:** Separar o desconto do preço a pagar com fichas.
+**Objetivo:** Ver quanto falta para uma meta e fazer um plano de guardar um pouco por semana.
 
 **Clipe:** `olitef-explorador-fundamentos-a04-p02`
 
-**Na tela:** No "Repartir em duas partes iguais dá a metade", os dois grupos de três da parte anterior, num quadro pequeno. No "Dedé quer um carrinho que custava dez fichas", Dedé diante da vitrine; ao lado do carrinho, dez fichas em duas fileiras de cinco. Helena entra pela esquerda. No "desconto!", o cartaz de desconto aparece uma vez, sem piscar sem parar. No "Agora o carrinho custa oito", a etiqueta 10 ganha um risco e a etiqueta 8 aparece ao lado. No "Oba, o carrinho ficou mais barato!", Dedé fala, encostado na vitrine; as etiquetas 10 e 8 continuam lado a lado. No "Quanto a loja tirou do preço?", a etiqueta 10 riscada e a etiqueta 8, paradas. Pausa de 3 s. No "Duas fichas!", as dez fichas do preço de antes aparecem em duas fileiras de cinco. No "A gente separa oito de um lado", oito fichas deslizam para a área do que Dedé paga, uma fileira por vez; as outras ficam na área do desconto, marcada por uma tesourinha. No "um é o que você paga, e o outro é o que sai do preço", a área do que se paga acende, depois a área do desconto. No "Agora é a sua vez!", as dez fichas voltam a ficar juntas, com as duas áreas vazias ao lado do carrinho.
+**Na tela:** No "Dedé quer um livro de dinossauros", Dedé diante da estante; o livro com seis contornos de ficha ao lado. Helena entra pela esquerda. No "Olha o cofrinho com seis lugares", cofrinho transparente visto de frente, seis lugares em fila, dois com ficha. No "Mostre nos dedos.", os lugares vazios pulsam devagar, todos juntos. Pausa de 4 s. No "Faltam quatro, os quatro lugares vazios", os quatro lugares vazios acendem, um por vez. No "Toda semana eu vou guardar mais duas fichas!", Dedé fala, com duas fichas na mão; uma faixa de calendário com hoje, primeira semana e segunda semana aparece embaixo do cofrinho. No "O dinheiro que a gente coloca para juntar se chama depósito", Helena ao lado do cofrinho. No "Na primeira semana, mais dois lugares se enchem", duas fichas entram juntas pela fenda e ocupam o terceiro e o quarto lugares; a primeira semana ganha um traço. No "Com o plano, dá para descobrir o dia do livro", a faixa do calendário inteira, com o livro numa nuvem de pensamento sobre Dedé. No "Agora é a sua vez!", o cofrinho volta a ter dois lugares cheios, e o calendário volta para hoje, com a seta de avançar.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Repartir em duas partes iguais dá a metade. Uma loja também separa o preço em duas partes, e nem sempre elas são iguais. Dedé quer um carrinho que custava dez fichas. Hoje a vitrine tem um cartaz: desconto! Agora o carrinho custa oito. Oba, o carrinho ficou mais barato! Quanto a loja tirou do preço?
+[upbeat, welcoming voice] Quem sabe o preço com tudo junto consegue fazer um plano. Dedé quer um livro de dinossauros que custa seis fichas, e ele já guardou duas no cofrinho. Olha o cofrinho com seis lugares: dois estão cheios. Quantas fichas ainda faltam? Mostre nos dedos.
 
-[engaging, energetic, conversational voice] Duas fichas! Vamos ver na mesa. As dez fichas são o preço de antes. A gente separa oito de um lado, que é o que Dedé paga, e as que sobram do outro lado são o desconto. São dois grupos diferentes: um é o que você paga, e o outro é o que sai do preço.
+[engaging, energetic, conversational voice] Faltam quatro, os quatro lugares vazios. O livro é a meta de Dedé, o que ele quer alcançar. Então ele fez um plano. Toda semana eu vou guardar mais duas fichas! O dinheiro que a gente coloca para juntar se chama depósito. Na primeira semana, mais dois lugares se enchem.
 
-[upbeat, encouraging voice] Então, quando aparecer um cartaz de desconto, olhe os dois grupos. Agora é a sua vez! Separe o desconto do carrinho e depois experimente outra promoção da loja.
+[upbeat, encouraging voice] Com o plano, dá para descobrir o dia do livro antes de ele chegar: é só olhar o calendário, uma semana de cada vez. Agora é a sua vez! Avance as semanas e descubra quando o cofrinho fica cheio.
 ```

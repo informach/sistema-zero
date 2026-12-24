@@ -2,15 +2,15 @@
   "version": 5,
   "courseSlug": "educacao-financeira-explorador",
   "lessonSlug": "educacao-financeira-explorador-aula-13",
-  "title": "Ler com calma e conferir",
+  "title": "Os números que os combinados seguem",
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Pressa, frete e senha\n\nComparar ofertas pelo total com o frete, mesmo com pressa no anúncio, e parar diante de um pedido de senha.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a13-p01"
+      "plannedVideo": "Título: O que é cem por cento do CDI\n\nReconhecer o CDI como um número que muitos combinados pós-fixados seguem e entender 100% do CDI como render o mesmo que ele.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a13-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: O que a pergunta pede?\n\nPerceber que a mesma imagem responde perguntas diferentes, achar a palavra que decide e conferir a resposta.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a13-p02"
+      "plannedVideo": "Título: A cesta e a seta\n\nSeparar os números que acompanham preços, como o IPCA, dos que acompanham juros, como a Selic e o CDI.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a13-p02"
     },
     {
       "key": "faca-voce",
@@ -26,87 +26,84 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Com a avó, Debinha olhou o frete antes de correr atrás do anúncio. Avance uma coluna por vez.",
+              "rever": "Cem por cento do CDI é render o mesmo que ele, lado a lado. Avance uma coluna por vez.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra o frete e compare os totais.",
-                "hints": [
-                  "Veja o que a entrega acrescentou.",
-                  "Desconfie de quem exige segredo e pressa."
-                ],
+                "prompt": "Avance para ver quanto cada combinado rende.",
+                "hints": ["Cinquenta por cento é a metade.", "Cem por cento é igual ao CDI."],
                 "config": {
                   "mechanic": "aula_exp_financas",
                   "cena": 25,
-                  "depois": "Uma mensagem pede a senha de Debinha para dar desconto. O que fazer?",
+                  "depois": "Em outro ano, o CDI rendeu 20 fichas. Quanto rende 100% do CDI?",
                   "leituras": [
-                    "Mesmo produto em duas lojas. Os valores são de brincadeira, em reais. Qual loja tem o menor custo completo? A ou B.",
-                    "Parar e chamar um adulto de confiança ou Enviar a senha."
+                    "O CDI rendeu 10 fichas. Cada combinado segue uma parte dele. Qual combinado rende a metade do CDI? 100% do CDI ou 50% do CDI.",
+                    "100 fichas ou 1 ficha ou 20 fichas."
                   ],
-                  "figura": "shop",
-                  "consulta": "Mesmo produto em duas lojas. Os valores são de brincadeira, em reais.",
+                  "figura": "graph",
+                  "consulta": "O CDI rendeu 10 fichas. Cada combinado segue uma parte dele.",
                   "painel": {
                     "tipo": "quadro",
-                    "colunas": ["Preço", "Frete", "Total"],
-                    "linhas": [["Loja A", "40", "+ 15", "55"], ["Loja B", "50", "+ 0", "50"]],
-                    "pergunta": "Qual loja tem o menor custo completo?",
-                    "opcoes": ["A", "B"],
+                    "colunas": ["CDI", "Combinado"],
+                    "linhas": [["100% do CDI", "10", "10"], ["50% do CDI", "10", "5"]],
+                    "pergunta": "Qual combinado rende a metade do CDI?",
+                    "opcoes": ["100% do CDI", "50% do CDI"],
                     "narracao": [
-                      "Mesmo produto em duas lojas. Os valores são de brincadeira, em reais. Preço. Loja A, 40. Loja B, 50.",
-                      "Frete. Loja A, mais 15. Loja B, mais 0.",
-                      "Total. Loja A, 55. Loja B, 50. Qual loja tem o menor custo completo? A ou B."
+                      "O CDI rendeu 10 fichas. Cada combinado segue uma parte dele. CDI. 100% do CDI, 10. 50% do CDI, 10.",
+                      "Combinado. 100% do CDI, 10. 50% do CDI, 5. Qual combinado rende a metade do CDI? 100% do CDI ou 50% do CDI."
                     ]
                   },
-                  "respostas": ["Parar e chamar um adulto de confiança", "Enviar a senha"]
+                  "respostas": ["100 fichas", "1 ficha", "20 fichas"]
                 },
                 "solution": {
                   "mechanic": "aula_exp_financas",
                   "cena": 25,
                   "inicio": [1],
-                  "fim": 0,
-                  "ajuste": "Quarenta é só o anúncio. Na última coluna já entrou a entrega.",
-                  "tente": "Não envie dados nem clique em links da mensagem. Pense em quem pode ajudar.",
-                  "explanation": "B custa cinco reais a menos. Mesmo com desconto, não compartilhe senhas. Pare e peça ajuda a um adulto de confiança."
+                  "fim": 2,
+                  "ajuste": "A metade de dez é cinco. Procure essa linha.",
+                  "tente": "Cem por cento do CDI anda lado a lado com ele. Quanto o CDI rendeu?",
+                  "explanation": "Cem por cento do CDI quer dizer render o mesmo que ele: se o CDI rendeu vinte fichas, o combinado também rende vinte. Não quer dizer ganhar cem."
                 }
               }
             },
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Dedé achou a palavra que decide antes de contar. Toque numa ficha para mudar de lado.",
+              "rever": "A cesta fica com os números de preços, e a seta que vai e volta, com os de juros. Toque num cartão e depois no grupo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Mostre com as fichas quanto saiu.",
+                "prompt": "Separe os cartões em preços e juros.",
                 "hints": [
-                  "Passe para o outro lado só o que saiu.",
-                  "Leia o nome de cada lado antes de responder."
+                  "Pergunte de cada cartão: ele acompanha preços ou juros?",
+                  "A cesta de compras fala de preços."
                 ],
                 "config": {
                   "mechanic": "aula_exp_financas",
                   "cena": 26,
-                  "depois": "Agora a pergunta mudou. Quantas ficaram?",
+                  "depois": "Dedé quer saber se a cesta de compras ficou mais cara. Que número ele procura?",
                   "leituras": [
-                    "Entraram 8 fichas. Saíram 3. A pergunta é quanto saiu. De um lado, Ficaram. Do outro, Saíram.",
-                    "3 ou 5 ou 8."
+                    "Preço é quanto uma coisa custa. Juro é o que se paga por dinheiro emprestado. Cartões. CDI, Preço do pão, IPCA, Selic. Grupos. Preços, Juros.",
+                    "A Selic ou O CDI ou O IPCA."
                   ],
-                  "figura": "pencil",
-                  "consulta": "Entraram 8 fichas. Saíram 3. A pergunta é quanto saiu.",
+                  "figura": "basket",
+                  "consulta": "Preço é quanto uma coisa custa. Juro é o que se paga por dinheiro emprestado.",
                   "painel": {
-                    "tipo": "moedas",
-                    "total": 8,
-                    "lados": ["Ficaram", "Saíram"]
+                    "tipo": "pares",
+                    "itens": ["CDI", "Preço do pão", "IPCA", "Selic"],
+                    "destinos": ["Preços", "Juros"],
+                    "figuras": ["bank", "bread", "basket", "dial"]
                   },
-                  "respostas": ["3", "5", "8"]
+                  "respostas": ["A Selic", "O CDI", "O IPCA"]
                 },
                 "solution": {
                   "mechanic": "aula_exp_financas",
                   "cena": 26,
-                  "inicio": [3],
-                  "fim": 1,
-                  "ajuste": "Oito é o começo. Passe só as que saíram.",
-                  "tente": "Você encontrou a saída. Agora olhe o grupo que ficou.",
-                  "explanation": "Saíram três e ficaram cinco. Juntando os grupos, voltamos às oito do começo. Conferir a pergunta muda a resposta."
+                  "inicio": [1, 0, 0, 1],
+                  "fim": 2,
+                  "ajuste": "Cada grupo fica com dois cartões. A Selic é uma taxa de juros. O CDI vem dos juros entre bancos.",
+                  "tente": "A cesta tem pão, leite e fruta. Qual número acompanha preços?",
+                  "explanation": "O IPCA acompanha uma cesta de muitos preços. A Selic e o CDI contam juros."
                 }
               }
             }
@@ -118,8 +115,8 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Pressa, frete e senha",
-      "objective": "Comparar ofertas pelo total com o frete, mesmo com pressa no anúncio, e parar diante de um pedido de senha.",
+      "title": "O que é cem por cento do CDI",
+      "objective": "Reconhecer o CDI como um número que muitos combinados pós-fixados seguem e entender 100% do CDI como render o mesmo que ele.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -132,8 +129,8 @@
     },
     {
       "key": "parte-2",
-      "title": "O que a pergunta pede?",
-      "objective": "Perceber que a mesma imagem responde perguntas diferentes, achar a palavra que decide e conferir a resposta.",
+      "title": "A cesta e a seta",
+      "objective": "Separar os números que acompanham preços, como o IPCA, dos que acompanham juros, como a Selic e o CDI.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,
@@ -147,7 +144,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Pare diante de uma pressão e confira exatamente o que foi perguntado.",
+      "objective": "Calcule uma parte do CDI e separe preços de juros.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

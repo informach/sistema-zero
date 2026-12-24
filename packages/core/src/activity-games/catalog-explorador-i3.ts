@@ -153,7 +153,7 @@ export const EXPLORADOR_I3_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
       ),
       round(
         'Indo só para a direita e para cima, quantos caminhos curtos levam de A até B?',
-        'Escreva em cada esquina a soma das duas que chegam nela.',
+        'Cada esquina soma as duas que chegam nela. Comece pelas da borda, que valem 1.',
         {
           mechanic: 'esquinas',
           stage: 'brinquedo',

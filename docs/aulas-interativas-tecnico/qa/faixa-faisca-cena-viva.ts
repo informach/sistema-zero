@@ -13,7 +13,6 @@
  */
 
 import type { CenaResultStep } from '../../../packages/core/src/learning/cena-viva-result'
-import type { ConhecaTema } from '../../../packages/core/src/learning/conheca'
 import type { SectionStructureRule } from '../../../packages/core/src/learning/section-progression'
 import {
   SOCIOEMOTIONAL_SKILL_DEFINITIONS,
@@ -116,8 +115,6 @@ export interface CursoCenaViva {
    * (base zero) e continua o mesmo projeto. Sem a lista, o curso tem uma aula.
    */
   aulas?: readonly { desde: number; titulo: string }[]
-  /** O bloco "Conheça a aula" de cada parte, um tema por vez. */
-  conheca?: Partial<Record<number, ConhecaTema>>
 }
 
 const elenco = (linhas: string[]) =>
@@ -519,7 +516,6 @@ export const CURSOS: readonly CursoCenaViva[] = [
         objetivos: [OI_GATO.andar, OI_GATO.pular, OI_GATO.ordem],
       },
     ],
-    conheca: { 1: 'video', 2: 'estudio' },
   },
   {
     item: 3,
@@ -571,7 +567,6 @@ export const CURSOS: readonly CursoCenaViva[] = [
         objetivos: [TOCA.aindaPula, TOCA.som],
       },
     ],
-    conheca: { 1: 'jogo' },
   },
   {
     item: 4,
@@ -637,7 +632,6 @@ export const CURSOS: readonly CursoCenaViva[] = [
         objetivos: [CAMINHO.chegou, CAMINHO.som, CAMINHO.cara],
       },
     ],
-    conheca: { 2: 'botoes' },
   },
   {
     item: 5,
@@ -1140,15 +1134,11 @@ export function manifestoDoCurso(curso: CursoCenaViva, aula = 1) {
       plannedVideo: `Título: ${clipe.titulo}\n\n${falaLimpa(clipe.fala)}\n\nVídeo animado em flat 2D (${clipe.id}). O que aparece na tela, fala por fala, está em docs/aulas-interativas/${APP_DA_FAIXA}/producao-flat2d/${curso.slug}.storyboard.md.`,
     }
   }
-  const conheca = (parte: number) => {
-    const tema = curso.conheca?.[parte]
-    return tema ? [{ key: `conheca-${tema}`, content: { kind: 'conheca', tema } }] : []
-  }
   const passos = curso.passos.map((passo, i) => {
     const parte = i + 2
     const ultima = parte === curso.passos.length + 1
     return {
-      blocos: [...conheca(parte), video(parte), dialogo(`ponte-parte-${parte}`, passo.ponte)],
+      blocos: [video(parte), dialogo(`ponte-parte-${parte}`, passo.ponte)],
       secao: (keys: string[]) => ({
         key: chaves[parte - 1]!,
         title: passo.titulo,
@@ -1183,7 +1173,6 @@ export function manifestoDoCurso(curso: CursoCenaViva, aula = 1) {
     }
   })
   const abertura = [
-    ...conheca(1),
     video(1),
     dialogo('ponte-parte-1', curso.ponteAbertura),
     {
@@ -1310,7 +1299,6 @@ export function readmeDoCurso(curso: CursoCenaViva, paleta: string[]): string {
   const partes = POR_EXTENSO[curso.passos.length + 1]!
   const quantasAulas = POR_EXTENSO[aulas.length]!
   const clipes = clipesDoCurso(curso.slug)
-  const temas = Object.entries(curso.conheca ?? {})
   return `# ${curso.titulo}
 
 Trilha **Criação de Jogos · Faísca**, item ${curso.item}. O item 1 é o curso do Pinta "Meu primeiro
@@ -1335,7 +1323,7 @@ desenho no Pinta", que entra na trilha à mão, antes dos 7.
 | 1. ${clipes[0]!.titulo} | \`${clipes[0]!.id}\` | ${curso.jogoPronto.instrucoes} |
 ${curso.passos.map((passo, i) => `| ${i + 2}. ${passo.titulo} | \`${clipes[i + 1]!.id}\` | ${passo.objetivo} |`).join('\n')}
 
-${varias ? `${divisaoDoCurso(curso)} A primeira aula começa com a mesa vazia. As outras continuam o mesmo projeto; se a criança não tiver o dela, ele já vem como a aula anterior terminou. Só a última parte pede envio.` : 'O projeto é o mesmo nas partes 2, 3 e 4.'} Cada parte termina com um resultado no palco.${temas.length ? ` O bloco "Conheça a aula" entra na parte ${temas.map(([parte, tema]) => `${parte} (tema ${tema})`).join(' e na parte ')}.` : ''}
+${varias ? `${divisaoDoCurso(curso)} A primeira aula começa com a mesa vazia. As outras continuam o mesmo projeto; se a criança não tiver o dela, ele já vem como a aula anterior terminou. Só a última parte pede envio.` : 'O projeto é o mesmo nas partes 2, 3 e 4.'} Cada parte termina com um resultado no palco.
 
 ## O que está pronto
 

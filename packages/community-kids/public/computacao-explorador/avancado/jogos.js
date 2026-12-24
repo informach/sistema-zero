@@ -48,7 +48,7 @@ const white = '#fff',
   leaf = '#16aa72',
   navy = '#293d66'
 function pine(x, y, s = 1, c = 0) {
-  let b = ['#0c875e', '#009388', '#347dcc'][c],
+  const b = ['#0c875e', '#009388', '#347dcc'][c],
     h = ['#58ce83', '#45c79b', '#58c6d9'][c]
   return g(
     x,
@@ -161,7 +161,7 @@ function kite(x, y, s) {
   )
 }
 function robot(pose) {
-  let wave = pose === 'wave',
+  const wave = pose === 'wave',
     clap = pose === 'clap',
     jump = pose === 'jump'
   return g(
@@ -324,7 +324,7 @@ function ferris(x, y, s) {
     line('M-36 63L0 0L36 63M-46 63H46', '#584680', 9) +
       ball(0, 0, 52, 'none').replace('/>', ' stroke="#ac4d7a" stroke-width="5"/>') +
       loop(8, (i) => {
-        let a = (i * Math.PI) / 4,
+        const a = (i * Math.PI) / 4,
           X = 52 * Math.sin(a),
           Y = 52 * Math.cos(a)
         return (
@@ -654,7 +654,7 @@ function chirp() {
     a.gain.value = 0
     const notes = [587, 784, 988]
     notes.forEach((v, i) => {
-      let u = t + i * 0.145
+      const u = t + i * 0.145
       o.frequency.setValueAtTime(v, u)
       o.frequency.linearRampToValueAtTime(v, u + 0.11)
       a.gain.setTargetAtTime(0.06, u, 0.009)
@@ -701,7 +701,7 @@ function map() {
     '<ol>' +
     games
       .map((a, i) => {
-        let s = data.stars[i],
+        const s = data.stars[i],
           here = n === i,
           paused = !!data.drafts[i] || (s > 0 && s < 3)
         return (
@@ -752,7 +752,7 @@ function map() {
 }
 function info(kind) {
   stopVoice()
-  let won = kind === 'won',
+  const won = kind === 'won',
     n = current()
   modal.dataset.kind = kind
   modal.innerHTML =
@@ -809,7 +809,7 @@ function info(kind) {
               '</p></details>',
           )
           .join('') +
-        '<p>O avançado trabalha cinco habilidades. O acervo é local. A prática extra de EF03CO07 em navegadores reais requer um adulto. O mapa da BNCC distingue o básico, o intermediário e o avançado.</p><p>' +
+        '<p>O avançado trabalha cinco habilidades. O acervo é local. A pesquisa em dois navegadores acontece dentro da página. O mapa da BNCC distingue o básico, o intermediário e o avançado.</p><p>' +
         (stored
           ? 'As estrelas ficam na conta. As jogadas em andamento ficam neste navegador.'
           : 'As estrelas ficam na conta. O navegador não permitiu guardar os rascunhos.') +
@@ -844,7 +844,7 @@ function enter(i) {
   id = i
   view = 'play'
   r = data.stars[i] % 3
-  let d = data.drafts[i]
+  const d = data.drafts[i]
   if (data.stars[i] < 3) {
     data.last = i
     save()
@@ -905,7 +905,7 @@ function render() {
     ok = ready(),
     plan = program()
   root.className = 'play g' + id + ' r' + r + (busy ? ' running' : '')
-  let focus = document.activeElement?.dataset?.go
+  const focus = document.activeElement?.dataset?.go
 
   const replay =
     won && plan
@@ -1114,7 +1114,7 @@ modal.addEventListener('cancel', (e) => {
   handle('close')
 })
 function handle(command) {
-  let [cmd, a, b] = command.split(':')
+  const [cmd, a, b] = command.split(':')
   if (cmd === 'export' && modal.open && fileKeys.includes(a)) return exportStory(a)
   if (cmd === 'listen' && !busy) return listen()
   stopVoice()
@@ -1464,7 +1464,7 @@ function story() {
         svg(
           '0 0 230 45',
           loop(29, (i) => {
-            let h = 5 + Math.abs(Math.sin(i * 0.69)) * 33
+            const h = 5 + Math.abs(Math.sin(i * 0.69)) * 33
             return rect(i * 8, 23 - h / 2, 5, h, 3, i % 3 ? '#9c3b78' : '#d9608e')
           }),
           'waveform',
@@ -1584,7 +1584,7 @@ function search() {
   const bar =
     '<div class="windowBar">' +
     icon(guideMode ? 'book-open' : 'search') +
-    (guideMode ? 'Guia de aves' : 'Busca do parque') +
+    (guideMode ? 'Navegador Verde · Guia de aves' : 'Navegador Azul · Busca do parque') +
     '<div class="dots">● ● ●</div></div>'
   let body = ''
   const both = s.stage && s.opened && targetPage()
@@ -1668,7 +1668,7 @@ function search() {
       .join('') +
     '</div>'
   if (both) actions = ''
-  let question = both
+  const question = both
     ? 'Em que parte da árvore?'
     : r === 2
       ? 'Onde fica o ninho da arara?'

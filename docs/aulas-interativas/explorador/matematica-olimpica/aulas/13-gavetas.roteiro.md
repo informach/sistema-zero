@@ -53,7 +53,7 @@
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Depois do jogo, o vídeo 3 mostra o engano comum da aula e fecha a aula.
 
 1. **Como no vídeo:** Ponha todas as peças nas caixas. Dá para não ter duas na mesma caixa? Rever: “No vídeo: vamos tentar espalhar o máximo: uma bola nesta caixa, uma nesta e uma nesta.”
-2. **Agora outro caso:** Ponha o máximo de peças sem deixar 4 em nenhuma caixa. Rever: “No vídeo: para ter certeza, pense no pior caso: espalhar o máximo antes de repetir.”
+2. **Agora outro caso:** Ponha o máximo de peças sem deixar 3 em nenhuma caixa. Rever: “No vídeo: para ter certeza, pense no pior caso: espalhar o máximo antes de repetir.”
 
 **Verificação da apostila:** Numa gaveta há meias de 3 cores, todas misturadas. Quantas meias é preciso tirar, sem olhar, para ter certeza de pegar duas da mesma cor? Referência para quem acompanha: No caso mais azarado, as 3 primeiras saem de cores diferentes. A quarta repete uma delas.
 
@@ -63,10 +63,10 @@ Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento
 
 **Clipe:** `video-13-conferir`
 
-**Na tela:** No "Agora é o Dedé que tira meias da mesma gaveta, no escuro.", o mesmo quarto à noite; Dedé de pijama diante da gaveta. Helena à esquerda, iluminada. No "Ele tirou duas, e as duas saíram azuis.", duas meias azuis saem da gaveta. No "Duas meias já garantem um par!", Dedé fala, erguendo as duas meias azuis; nada mais se mexe. No "Duas meias garantem?", pausa de 3 s: nada se mexe. No "Dessa vez deu certo, mas não é certeza.", lado a lado, na mesma escala: a jogada do Dedé com duas azuis e outra jogada possível com uma azul e uma branca. No "Ter certeza é dar certo até no caso mais azarado.", o Dedé faz cara de descoberta. No "Explique com as suas palavras a diferença entre pode dar certo e com certeza dá certo.", pausa de 3 s: as duas jogadas paradas.
+**Na tela:** No "Agora é o Dedé que tira meias da mesma gaveta, no escuro.", o mesmo quarto à noite; Dedé de pijama diante da gaveta. Helena à esquerda, iluminada. No "Ele tirou duas, e as duas saíram azuis.", duas meias azuis saem da gaveta. No "Duas meias já garantem um par!", Dedé fala, erguendo as duas meias azuis; nada mais se mexe. No "Duas meias garantem?", pausa de 3 s: nada se mexe. No "Dessa vez deu certo, mas não é certeza.", lado a lado, na mesma escala: a jogada do Dedé com duas azuis e outra jogada possível com uma azul e uma branca. No "Pode dar certo é quando às vezes dá e às vezes não.", o Dedé faz cara de descoberta. No "Diga em voz alta: pode dar certo com duas meias.", pausa de 3 s: as duas jogadas paradas.
 
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] Agora é o Dedé que tira meias da mesma gaveta, no escuro. [thoughtful] Ele tirou duas, e as duas saíram azuis. [interested, animated voice] Duas meias já garantem um par! [curious] Duas meias garantem? [short pause] [reassuring, encouraging voice] Dessa vez deu certo, mas não é certeza. Se a segunda saísse branca, ainda não teria par. [engaging, energetic, conversational voice] Ter certeza é dar certo até no caso mais azarado. [upbeat, encouraging voice] Explique com as suas palavras a diferença entre pode dar certo e com certeza dá certo. [short pause] Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] Agora é o Dedé que tira meias da mesma gaveta, no escuro. [thoughtful] Ele tirou duas, e as duas saíram azuis. [interested, animated voice] Duas meias já garantem um par! [curious] Duas meias garantem? [short pause] [reassuring, encouraging voice] Dessa vez deu certo, mas não é certeza. Se a segunda saísse branca, ainda não teria par. [engaging, energetic, conversational voice] Pode dar certo é quando às vezes dá e às vezes não. Ter certeza é dar certo até no caso mais azarado. [upbeat, encouraging voice] Diga em voz alta: pode dar certo com duas meias. Com certeza dá certo com três. [short pause] Quando terminar, clique em Concluir aula.
 ```

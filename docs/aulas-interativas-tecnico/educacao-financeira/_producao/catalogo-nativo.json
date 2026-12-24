@@ -140,7 +140,13 @@
         "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-10.manifesto.json",
         "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-11.manifesto.json",
         "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-12.manifesto.json",
-        "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-13.manifesto.json"
+        "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-13.manifesto.json",
+        "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-14.manifesto.json",
+        "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-15.manifesto.json",
+        "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-16.manifesto.json",
+        "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-17.manifesto.json",
+        "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-18.manifesto.json",
+        "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-19.manifesto.json"
       ],
       "videoParts": [
         {
@@ -163,193 +169,321 @@
           "lessonSlug": "educacao-financeira-explorador-aula-2",
           "videoKey": "video-1",
           "partKey": "olitef-explorador-fundamentos-a02-p01",
-          "title": "O que importa nesta escolha?",
-          "topic": "necessidades",
+          "title": "Cédulas e moedas do Brasil",
+          "topic": "cedulas",
           "plannedPoster": "capas-das-aulas/aula-02-parte-01.png"
         },
         {
           "lessonSlug": "educacao-financeira-explorador-aula-2",
           "videoKey": "video-2",
           "partKey": "olitef-explorador-fundamentos-a02-p02",
-          "title": "O que entrou e o que saiu",
-          "topic": "orcamento",
+          "title": "O troco da padaria",
+          "topic": "troco",
           "plannedPoster": "capas-das-aulas/aula-02-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-explorador-aula-2",
+          "videoKey": "video-3",
+          "partKey": "olitef-explorador-fundamentos-a02-p03",
+          "title": "O preço na etiqueta",
+          "topic": "cedulas",
+          "plannedPoster": "capas-das-aulas/aula-02-parte-03.png"
         },
         {
           "lessonSlug": "educacao-financeira-explorador-aula-3",
           "videoKey": "video-1",
           "partKey": "olitef-explorador-fundamentos-a03-p01",
-          "title": "O preço com tudo junto",
-          "topic": "precos",
+          "title": "O que importa nesta escolha?",
+          "topic": "necessidades",
           "plannedPoster": "capas-das-aulas/aula-03-parte-01.png"
         },
         {
           "lessonSlug": "educacao-financeira-explorador-aula-3",
           "videoKey": "video-2",
           "partKey": "olitef-explorador-fundamentos-a03-p02",
-          "title": "Quanto falta e em quanto tempo?",
-          "topic": "metas",
+          "title": "O que entrou e o que saiu",
+          "topic": "orcamento",
           "plannedPoster": "capas-das-aulas/aula-03-parte-02.png"
         },
         {
           "lessonSlug": "educacao-financeira-explorador-aula-4",
           "videoKey": "video-1",
           "partKey": "olitef-explorador-fundamentos-a04-p01",
-          "title": "Metade de um grupo",
-          "topic": "porcentagem",
+          "title": "O preço com tudo junto",
+          "topic": "precos",
           "plannedPoster": "capas-das-aulas/aula-04-parte-01.png"
         },
         {
           "lessonSlug": "educacao-financeira-explorador-aula-4",
           "videoKey": "video-2",
           "partKey": "olitef-explorador-fundamentos-a04-p02",
-          "title": "O que a loja tirou do preço",
-          "topic": "descontos",
+          "title": "Quanto falta e em quanto tempo?",
+          "topic": "metas",
           "plannedPoster": "capas-das-aulas/aula-04-parte-02.png"
         },
         {
           "lessonSlug": "educacao-financeira-explorador-aula-5",
           "videoKey": "video-1",
           "partKey": "olitef-explorador-fundamentos-a05-p01",
-          "title": "O juro de cada rodada",
-          "topic": "juros-simples",
+          "title": "Metade de um grupo",
+          "topic": "metade",
           "plannedPoster": "capas-das-aulas/aula-05-parte-01.png"
         },
         {
           "lessonSlug": "educacao-financeira-explorador-aula-5",
           "videoKey": "video-2",
           "partKey": "olitef-explorador-fundamentos-a05-p02",
-          "title": "A bola de neve",
-          "topic": "juros-compostos",
+          "title": "O que a loja tirou do preço",
+          "topic": "descontos",
           "plannedPoster": "capas-das-aulas/aula-05-parte-02.png"
         },
         {
           "lessonSlug": "educacao-financeira-explorador-aula-6",
           "videoKey": "video-1",
           "partKey": "olitef-explorador-fundamentos-a06-p01",
-          "title": "Parcelas são um compromisso",
-          "topic": "credito",
+          "title": "Cem quadradinhos",
+          "topic": "porcentagem",
           "plannedPoster": "capas-das-aulas/aula-06-parte-01.png"
         },
         {
           "lessonSlug": "educacao-financeira-explorador-aula-6",
           "videoKey": "video-2",
           "partKey": "olitef-explorador-fundamentos-a06-p02",
-          "title": "O mesmo dinheiro compra a mesma coisa?",
-          "topic": "inflacao",
+          "title": "Dez por cento de desconto",
+          "topic": "dez-por-cento",
           "plannedPoster": "capas-das-aulas/aula-06-parte-02.png"
         },
         {
           "lessonSlug": "educacao-financeira-explorador-aula-7",
           "videoKey": "video-1",
           "partKey": "olitef-explorador-fundamentos-a07-p01",
-          "title": "O que a notícia conta?",
-          "topic": "selic",
+          "title": "O juro e a taxa",
+          "topic": "juros-simples",
           "plannedPoster": "capas-das-aulas/aula-07-parte-01.png"
         },
         {
           "lessonSlug": "educacao-financeira-explorador-aula-7",
           "videoKey": "video-2",
           "partKey": "olitef-explorador-fundamentos-a07-p02",
-          "title": "Feito hoje ou já existia?",
-          "topic": "pib",
+          "title": "Juros simples e juros compostos",
+          "topic": "juros-compostos",
           "plannedPoster": "capas-das-aulas/aula-07-parte-02.png"
         },
         {
           "lessonSlug": "educacao-financeira-explorador-aula-8",
           "videoKey": "video-1",
           "partKey": "olitef-explorador-fundamentos-a08-p01",
-          "title": "De onde veio o aumento?",
-          "topic": "poupar",
+          "title": "Parcelas são um compromisso",
+          "topic": "credito",
           "plannedPoster": "capas-das-aulas/aula-08-parte-01.png"
         },
         {
           "lessonSlug": "educacao-financeira-explorador-aula-8",
           "videoKey": "video-2",
           "partKey": "olitef-explorador-fundamentos-a08-p02",
-          "title": "Dá para usar a tempo?",
-          "topic": "risco",
+          "title": "O mesmo dinheiro compra a mesma coisa?",
+          "topic": "inflacao",
           "plannedPoster": "capas-das-aulas/aula-08-parte-02.png"
         },
         {
           "lessonSlug": "educacao-financeira-explorador-aula-9",
           "videoKey": "video-1",
           "partKey": "olitef-explorador-fundamentos-a09-p01",
-          "title": "O que já está decidido?",
-          "topic": "renda-fixa",
+          "title": "A cesta do IPCA",
+          "topic": "ipca",
           "plannedPoster": "capas-das-aulas/aula-09-parte-01.png"
         },
         {
           "lessonSlug": "educacao-financeira-explorador-aula-9",
           "videoKey": "video-2",
           "partKey": "olitef-explorador-fundamentos-a09-p02",
-          "title": "A cesta e a seta",
-          "topic": "indexadores",
+          "title": "A Selic e o empréstimo",
+          "topic": "selic",
           "plannedPoster": "capas-das-aulas/aula-09-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-explorador-aula-9",
+          "videoKey": "video-3",
+          "partKey": "olitef-explorador-fundamentos-a09-p03",
+          "title": "Quem decide a Selic",
+          "topic": "selic",
+          "plannedPoster": "capas-das-aulas/aula-09-parte-03.png"
         },
         {
           "lessonSlug": "educacao-financeira-explorador-aula-10",
           "videoKey": "video-1",
           "partKey": "olitef-explorador-fundamentos-a10-p01",
-          "title": "Poupar e poupança",
-          "topic": "poupanca",
+          "title": "O PIB: o que foi feito",
+          "topic": "pib",
           "plannedPoster": "capas-das-aulas/aula-10-parte-01.png"
         },
         {
           "lessonSlug": "educacao-financeira-explorador-aula-10",
           "videoKey": "video-2",
           "partKey": "olitef-explorador-fundamentos-a10-p02",
-          "title": "Emprestar para o governo",
-          "topic": "titulos-publicos",
+          "title": "Três números do jornal",
+          "topic": "noticia",
           "plannedPoster": "capas-das-aulas/aula-10-parte-02.png"
         },
         {
           "lessonSlug": "educacao-financeira-explorador-aula-11",
           "videoKey": "video-1",
           "partKey": "olitef-explorador-fundamentos-a11-p01",
-          "title": "Empréstimo ou pedacinho?",
-          "topic": "cdb",
+          "title": "De onde veio o aumento?",
+          "topic": "poupar",
           "plannedPoster": "capas-das-aulas/aula-11-parte-01.png"
         },
         {
           "lessonSlug": "educacao-financeira-explorador-aula-11",
           "videoKey": "video-2",
           "partKey": "olitef-explorador-fundamentos-a11-p02",
-          "title": "Uma proteção com regras",
-          "topic": "garantias",
+          "title": "Dá para usar a tempo?",
+          "topic": "risco",
           "plannedPoster": "capas-das-aulas/aula-11-parte-02.png"
         },
         {
           "lessonSlug": "educacao-financeira-explorador-aula-12",
           "videoKey": "video-1",
           "partKey": "olitef-explorador-fundamentos-a12-p01",
-          "title": "Um pedacinho da empresa",
-          "topic": "acoes",
+          "title": "Três bilhetes",
+          "topic": "renda-fixa",
           "plannedPoster": "capas-das-aulas/aula-12-parte-01.png"
         },
         {
           "lessonSlug": "educacao-financeira-explorador-aula-12",
           "videoKey": "video-2",
           "partKey": "olitef-explorador-fundamentos-a12-p02",
-          "title": "A feira e o placar",
-          "topic": "bolsa",
+          "title": "Prefixada, pós-fixada e híbrida",
+          "topic": "prefixada",
           "plannedPoster": "capas-das-aulas/aula-12-parte-02.png"
         },
         {
           "lessonSlug": "educacao-financeira-explorador-aula-13",
           "videoKey": "video-1",
           "partKey": "olitef-explorador-fundamentos-a13-p01",
-          "title": "Pressa, frete e senha",
-          "topic": "digital",
+          "title": "O que é cem por cento do CDI",
+          "topic": "cdi",
           "plannedPoster": "capas-das-aulas/aula-13-parte-01.png"
         },
         {
           "lessonSlug": "educacao-financeira-explorador-aula-13",
           "videoKey": "video-2",
           "partKey": "olitef-explorador-fundamentos-a13-p02",
+          "title": "A cesta e a seta",
+          "topic": "indexadores",
+          "plannedPoster": "capas-das-aulas/aula-13-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-explorador-aula-14",
+          "videoKey": "video-1",
+          "partKey": "olitef-explorador-fundamentos-a14-p01",
+          "title": "Poupar e poupança",
+          "topic": "poupanca",
+          "plannedPoster": "capas-das-aulas/aula-14-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-explorador-aula-14",
+          "videoKey": "video-2",
+          "partKey": "olitef-explorador-fundamentos-a14-p02",
+          "title": "Emprestar para o governo",
+          "topic": "titulos-publicos",
+          "plannedPoster": "capas-das-aulas/aula-14-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-explorador-aula-15",
+          "videoKey": "video-1",
+          "partKey": "olitef-explorador-fundamentos-a15-p01",
+          "title": "Um título para os estudos",
+          "topic": "educa",
+          "plannedPoster": "capas-das-aulas/aula-15-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-explorador-aula-15",
+          "videoKey": "video-2",
+          "partKey": "olitef-explorador-fundamentos-a15-p02",
+          "title": "CDB: emprestar para o banco",
+          "topic": "cdb",
+          "plannedPoster": "capas-das-aulas/aula-15-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-explorador-aula-15",
+          "videoKey": "video-3",
+          "partKey": "olitef-explorador-fundamentos-a15-p03",
+          "title": "Três títulos da mesma loja",
+          "topic": "titulos-publicos",
+          "plannedPoster": "capas-das-aulas/aula-15-parte-03.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-explorador-aula-16",
+          "videoKey": "video-1",
+          "partKey": "olitef-explorador-fundamentos-a16-p01",
+          "title": "Debênture ou pedacinho?",
+          "topic": "debenture",
+          "plannedPoster": "capas-das-aulas/aula-16-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-explorador-aula-16",
+          "videoKey": "video-2",
+          "partKey": "olitef-explorador-fundamentos-a16-p02",
+          "title": "FGC: um escudo com regras",
+          "topic": "garantias",
+          "plannedPoster": "capas-das-aulas/aula-16-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-explorador-aula-16",
+          "videoKey": "video-3",
+          "partKey": "olitef-explorador-fundamentos-a16-p03",
+          "title": "O escudo das cooperativas",
+          "topic": "garantias",
+          "plannedPoster": "capas-das-aulas/aula-16-parte-03.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-explorador-aula-17",
+          "videoKey": "video-1",
+          "partKey": "olitef-explorador-fundamentos-a17-p01",
+          "title": "Ação: um pedacinho da empresa",
+          "topic": "acoes",
+          "plannedPoster": "capas-das-aulas/aula-17-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-explorador-aula-17",
+          "videoKey": "video-2",
+          "partKey": "olitef-explorador-fundamentos-a17-p02",
+          "title": "Dividendo: uma parte do lucro",
+          "topic": "dividendo",
+          "plannedPoster": "capas-das-aulas/aula-17-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-explorador-aula-18",
+          "videoKey": "video-1",
+          "partKey": "olitef-explorador-fundamentos-a18-p01",
+          "title": "B3: a bolsa do Brasil",
+          "topic": "bolsa",
+          "plannedPoster": "capas-das-aulas/aula-18-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-explorador-aula-18",
+          "videoKey": "video-2",
+          "partKey": "olitef-explorador-fundamentos-a18-p02",
+          "title": "Ibovespa: o placar do grupo",
+          "topic": "ibovespa",
+          "plannedPoster": "capas-das-aulas/aula-18-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-explorador-aula-19",
+          "videoKey": "video-1",
+          "partKey": "olitef-explorador-fundamentos-a19-p01",
+          "title": "Pressa, frete e senha",
+          "topic": "digital",
+          "plannedPoster": "capas-das-aulas/aula-19-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-explorador-aula-19",
+          "videoKey": "video-2",
+          "partKey": "olitef-explorador-fundamentos-a19-p02",
           "title": "O que a pergunta pede?",
           "topic": "prova",
-          "plannedPoster": "capas-das-aulas/aula-13-parte-02.png"
+          "plannedPoster": "capas-das-aulas/aula-19-parte-02.png"
         }
       ],
       "videoState": "planned-not-recorded"

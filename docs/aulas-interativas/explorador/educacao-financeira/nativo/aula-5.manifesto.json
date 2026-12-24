@@ -2,15 +2,15 @@
   "version": 5,
   "courseSlug": "educacao-financeira-explorador",
   "lessonSlug": "educacao-financeira-explorador-aula-5",
-  "title": "O tempo e os juros",
+  "title": "Metade e desconto",
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: O juro de cada rodada\n\nAcompanhar um empréstimo com uma ficha de juro por rodada e separar o que foi emprestado do que foi acrescentado.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a05-p01"
+      "plannedVideo": "Título: Metade de um grupo\n\nRepartir um grupo em duas partes iguais, reconhecer a metade e ver que a metade muda quando o todo muda.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a05-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: A bola de neve\n\nComparar uma regra que soma sempre o mesmo com outra em que o que entra depende do que já se juntou.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a05-p02"
+      "plannedVideo": "Título: O que a loja tirou do preço\n\nSeparar o desconto do preço a pagar com fichas.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a05-p02"
     },
     {
       "key": "faca-voce",
@@ -26,94 +26,80 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "As dez do começo ficaram paradas, e as fichas de juro chegaram ao lado. Avance uma coluna por vez.",
+              "rever": "Na gincana, cada equipe recebeu a mesma quantidade de fichas. Toque numa ficha para mudar de lado.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Avance as rodadas e conte só o juro.",
+                "prompt": "Divida as fichas em duas partes iguais.",
                 "hints": [
-                  "Compare o valor a devolver com as dez iniciais.",
-                  "Veja quanto o total cresce a cada rodada."
+                  "Uma para a azul, uma para a verde, e de novo.",
+                  "Cada grupo precisa crescer igual."
                 ],
                 "config": {
                   "mechanic": "aula_exp_financas",
                   "cena": 9,
-                  "depois": "Se passar mais uma rodada com a mesma regra, quanto Dedé devolve?",
+                  "depois": "Chegam mais duas fichas. Como as duas equipes continuam com a metade?",
                   "leituras": [
-                    "Empréstimo de 10 fichas. O juro é de 1 ficha por rodada. Quanto foi acrescentado em duas rodadas? 12 fichas ou 2 fichas ou 1 ficha.",
-                    "12 ou 14 ou 13."
+                    "Metade é uma de duas partes iguais. De um lado, Grupo azul. Do outro, Grupo verde.",
+                    "Duas no azul ou Duas no verde ou Uma de cada lado."
                   ],
-                  "figura": "calendar",
-                  "consulta": "Empréstimo de 10 fichas. O juro é de 1 ficha por rodada.",
+                  "figura": "basket",
+                  "consulta": "Metade é uma de duas partes iguais.",
                   "painel": {
-                    "tipo": "quadro",
-                    "colunas": ["Início", "1ª", "2ª"],
-                    "linhas": [["Empréstimo", "10", "10", "10"], ["A devolver", "10", "11", "12"]],
-                    "pergunta": "Quanto foi acrescentado em duas rodadas?",
-                    "opcoes": ["12 fichas", "2 fichas", "1 ficha"],
-                    "narracao": [
-                      "Empréstimo de 10 fichas. O juro é de 1 ficha por rodada. Início. Empréstimo, 10. A devolver, 10.",
-                      "1ª. Empréstimo, 10. A devolver, 11.",
-                      "2ª. Empréstimo, 10. A devolver, 12. Quanto foi acrescentado em duas rodadas? 12 fichas ou 2 fichas ou 1 ficha."
-                    ]
+                    "tipo": "moedas",
+                    "total": 8,
+                    "lados": ["Grupo azul", "Grupo verde"]
                   },
-                  "respostas": ["12", "14", "13"]
+                  "respostas": ["Duas no azul", "Duas no verde", "Uma de cada lado"]
                 },
                 "solution": {
                   "mechanic": "aula_exp_financas",
                   "cena": 9,
-                  "inicio": [1],
+                  "inicio": [4],
                   "fim": 2,
-                  "ajuste": "Separe as dez do começo das fichas que chegaram depois.",
-                  "tente": "A regra não muda. Olhe quanto entrou em cada rodada.",
-                  "explanation": "Dez mais três dá treze. A cada rodada entra mais uma ficha de juro, e as dez do começo não mudam."
+                  "ajuste": "Compare as quantidades. Mova uma do grupo maior para o menor.",
+                  "tente": "Os dois lados estavam iguais. As fichas novas também precisam ser repartidas.",
+                  "explanation": "Agora são cinco em cada lado. A metade de oito é quatro, e a metade de dez é cinco. O todo mudou, e a metade mudou junto."
                 }
               }
             },
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Na bola de neve, o que entra depende do que já se juntou. Avance uma coluna por vez.",
+              "rever": "Dedé separou o que paga do que a loja tirou: são dois grupos diferentes. Toque numa ficha para mudar de lado.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Avance as rodadas e compare as duas linhas.",
+                "prompt": "Passe para o desconto só o que a loja tirou.",
                 "hints": [
-                  "Compare os dois números de cada coluna.",
-                  "Na linha que dobra, veja quanto já tem agora."
+                  "Compare o preço a pagar com o preço da oferta.",
+                  "Divida o preço antigo em dois grupos iguais."
                 ],
                 "config": {
                   "mechanic": "aula_exp_financas",
                   "cena": 10,
-                  "depois": "Na próxima rodada, quanto entra na linha que dobra?",
+                  "depois": "E com metade de desconto sobre as dez, quanto Dedé pagaria?",
                   "leituras": [
-                    "Um grupo soma 2 por rodada. O outro dobra o que já tem. É uma brincadeira. Em qual rodada os totais ficaram diferentes? Na 1ª ou Na 2ª.",
-                    "Mais 2 ou Mais 4 ou Mais 8."
+                    "Antes eram 10 fichas. Na oferta, o brinquedo custa 8. De um lado, Preço a pagar. Do outro, Desconto.",
+                    "5 fichas ou 2 fichas ou 8 fichas."
                   ],
-                  "figura": "plant",
-                  "consulta": "Um grupo soma 2 por rodada. O outro dobra o que já tem. É uma brincadeira.",
+                  "figura": "tag",
+                  "consulta": "Antes eram 10 fichas. Na oferta, o brinquedo custa 8.",
                   "painel": {
-                    "tipo": "quadro",
-                    "colunas": ["Início", "1ª", "2ª"],
-                    "linhas": [["Soma 2", "2", "4", "6"], ["Dobra", "2", "4", "8"]],
-                    "pergunta": "Em qual rodada os totais ficaram diferentes?",
-                    "opcoes": ["Na 1ª", "Na 2ª"],
-                    "narracao": [
-                      "Um grupo soma 2 por rodada. O outro dobra o que já tem. É uma brincadeira. Início. Soma 2, 2. Dobra, 2.",
-                      "1ª. Soma 2, 4. Dobra, 4.",
-                      "2ª. Soma 2, 6. Dobra, 8. Em qual rodada os totais ficaram diferentes? Na 1ª ou Na 2ª."
-                    ]
+                    "tipo": "moedas",
+                    "total": 10,
+                    "lados": ["Preço a pagar", "Desconto"]
                   },
-                  "respostas": ["Mais 2", "Mais 4", "Mais 8"]
+                  "respostas": ["5 fichas", "2 fichas", "8 fichas"]
                 },
                 "solution": {
                   "mechanic": "aula_exp_financas",
                   "cena": 10,
-                  "inicio": [1],
-                  "fim": 2,
-                  "ajuste": "Olhe coluna por coluna. Em qual os números deixam de ser iguais?",
-                  "tente": "Na linha que dobra, use o último total como ponto de partida.",
-                  "explanation": "Oito mais oito dá dezesseis. Na bola de neve, o que entra depende do que já se juntou. Dobrar foi só a regra deste jogo."
+                  "inicio": [2],
+                  "fim": 0,
+                  "ajuste": "Oito é o preço novo. Mova só a diferença para o desconto.",
+                  "tente": "Agora o desconto é outro. Reparta as dez em dois grupos iguais.",
+                  "explanation": "Na oferta, saem duas e você paga oito. Com metade de desconto, saem cinco e você paga cinco."
                 }
               }
             }
@@ -125,8 +111,8 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "O juro de cada rodada",
-      "objective": "Acompanhar um empréstimo com uma ficha de juro por rodada e separar o que foi emprestado do que foi acrescentado.",
+      "title": "Metade de um grupo",
+      "objective": "Repartir um grupo em duas partes iguais, reconhecer a metade e ver que a metade muda quando o todo muda.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -139,8 +125,8 @@
     },
     {
       "key": "parte-2",
-      "title": "A bola de neve",
-      "objective": "Comparar uma regra que soma sempre o mesmo com outra em que o que entra depende do que já se juntou.",
+      "title": "O que a loja tirou do preço",
+      "objective": "Separar o desconto do preço a pagar com fichas.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,
@@ -154,7 +140,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Compare uma soma que se repete com outra que usa o saldo atualizado.",
+      "objective": "Mostre a metade de um grupo e diferencie o desconto do preço pago.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

@@ -2,15 +2,19 @@
   "version": 5,
   "courseSlug": "educacao-financeira-explorador",
   "lessonSlug": "educacao-financeira-explorador-aula-2",
-  "title": "Escolher e anotar",
+  "title": "Cédulas, moedas e troco",
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: O que importa nesta escolha?\n\nEscolher entre o que protege agora e o que pode esperar, perceber a força de um anúncio e ver que a situação muda a escolha.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a02-p01"
+      "plannedVideo": "Título: Cédulas e moedas do Brasil\n\nReconhecer as cédulas e as moedas do real pelo número e juntar moedas que valem o mesmo que uma moeda de um real.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a02-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: O que entrou e o que saiu\n\nAnotar o que entrou e o que saiu, juntar as saídas e reconhecer o que ficou como saldo.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a02-p02"
+      "plannedVideo": "Título: O troco da padaria\n\nPagar com uma cédula maior que o preço, contar o troco a partir do preço e conferir juntando o preço com o troco.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a02-p02"
+    },
+    {
+      "key": "video-3",
+      "plannedVideo": "Título: O preço na etiqueta\n\nLer um preço escrito com R$ e vírgula, separando os reais dos centavos.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a02-p03"
     },
     {
       "key": "faca-voce",
@@ -26,77 +30,132 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Na chuva, Debinha pensou no que protege agora e no que pode esperar. Toque num cartão e depois no grupo.",
+              "rever": "Duas moedas de 50 centavos valem 1 real, e quatro de 25 também. Toque num cartão e depois no grupo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Está chovendo. Leve cada cartão para o seu grupo.",
-                "hints": ["O que impede a roupa de molhar?", "Pense no que o time usa no treino."],
+                "prompt": "Leve cada grupo de moedas para o valor dele.",
+                "hints": [
+                  "Cem centavos valem 1 real. Conte de cinquenta em cinquenta.",
+                  "Vinte e cinco, cinquenta, setenta e cinco, cem. Quatro moedas chegam a 1 real."
+                ],
                 "config": {
                   "mechanic": "aula_exp_financas",
                   "cena": 3,
-                  "depois": "Saiu o sol, e a bola do time furou. O que faz falta agora?",
+                  "depois": "Debinha juntou dez moedas de 10 centavos. Quanto ela tem?",
                   "leituras": [
-                    "Debinha vai sair na chuva. Já tem uma bola. A vitrine anuncia uma nova. Cartões. Bola nova, Capa de chuva. Grupos. Protege da chuva, Pode esperar.",
-                    "Uma bola ou Uma capa."
+                    "Cem centavos valem 1 real. O número diz quanto vale cada moeda. Cartões. Duas de 50 centavos, Quatro de 50 centavos, Quatro de 25 centavos. Grupos. Vale 1 real, Vale 2 reais.",
+                    "10 reais ou 10 centavos ou 1 real."
                   ],
-                  "figura": "liaRain",
-                  "consulta": "Debinha vai sair na chuva. Já tem uma bola. A vitrine anuncia uma nova.",
+                  "figura": "coin",
+                  "consulta": "Cem centavos valem 1 real. O número diz quanto vale cada moeda.",
                   "painel": {
                     "tipo": "pares",
-                    "itens": ["Bola nova", "Capa de chuva"],
-                    "destinos": ["Protege da chuva", "Pode esperar"]
+                    "itens": [
+                      "Duas de 50 centavos",
+                      "Quatro de 50 centavos",
+                      "Quatro de 25 centavos"
+                    ],
+                    "destinos": ["Vale 1 real", "Vale 2 reais"]
                   },
-                  "respostas": ["Uma bola", "Uma capa"]
+                  "respostas": ["10 reais", "10 centavos", "1 real"]
                 },
                 "solution": {
                   "mechanic": "aula_exp_financas",
                   "cena": 3,
-                  "inicio": [1, 0],
-                  "fim": 0,
-                  "ajuste": "A promoção muda o preço. Veja se muda o que protege Debinha.",
-                  "tente": "A capa resolveu a chuva. O que mudou no treino?",
-                  "explanation": "A bola podia esperar na chuva. No treino faz falta. A prioridade muda com a situação."
+                  "inicio": [0, 1, 0],
+                  "fim": 2,
+                  "ajuste": "Junte os centavos de cada grupo. Cada vez que chegar em cem, é 1 real.",
+                  "tente": "São dez moedas, e cada uma vale 10 centavos. Quantos centavos são ao todo?",
+                  "explanation": "Dez moedas de 10 centavos dão cem centavos, e cem centavos valem 1 real. Tem mais moedas, mas o valor é o mesmo de uma só."
                 }
               }
             },
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Dedé anotou o que entrou e o que saiu. As fichas mudaram de coluna, uma de cada vez. Toque numa ficha para mudar de lado.",
+              "rever": "O padeiro contou a partir do preço até chegar ao dinheiro entregue. Toque numa ficha para mudar de lado.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Passe o lanche e o suco para os gastos.",
+                "prompt": "Passe para o troco o que volta para Dedé.",
                 "hints": [
-                  "Uma compra de cada vez. Leia o preço de cada uma.",
-                  "Compare o saldo com o preço do caderno."
+                  "Conte a partir do preço: sete, oito, nove, dez.",
+                  "Some o valor das cédulas ou das moedas."
                 ],
                 "config": {
                   "mechanic": "aula_exp_financas",
                   "cena": 4,
-                  "depois": "Com o saldo, dá para comprar um caderno de 4 fichas?",
+                  "depois": "Qual destes vale o mesmo que o troco?",
                   "leituras": [
-                    "Chegaram 8 fichas. O lanche custou 3 e o suco, mais 2. De um lado, Saldo. Do outro, Gastos.",
-                    "Sim, sobra 1 ou Não, falta 1."
+                    "O pão custa 6 reais. Dedé pagou com uma cédula de 10. Cada ficha vale 1 real. De um lado, Fica na padaria. Do outro, Troco.",
+                    "Uma cédula de 5 reais ou Duas cédulas de 2 reais ou Duas moedas de 1 real."
                   ],
-                  "figura": "wallet",
-                  "consulta": "Chegaram 8 fichas. O lanche custou 3 e o suco, mais 2.",
+                  "figura": "bread",
+                  "consulta": "O pão custa 6 reais. Dedé pagou com uma cédula de 10. Cada ficha vale 1 real.",
                   "painel": {
                     "tipo": "moedas",
-                    "total": 8,
-                    "lados": ["Saldo", "Gastos"]
+                    "total": 10,
+                    "lados": ["Fica na padaria", "Troco"]
                   },
-                  "respostas": ["Sim, sobra 1", "Não, falta 1"]
+                  "respostas": [
+                    "Uma cédula de 5 reais",
+                    "Duas cédulas de 2 reais",
+                    "Duas moedas de 1 real"
+                  ]
                 },
                 "solution": {
                   "mechanic": "aula_exp_financas",
                   "cena": 4,
-                  "inicio": [5],
+                  "inicio": [4],
                   "fim": 1,
-                  "ajuste": "As duas compras contam. Junte o lanche e o suco nos gastos.",
-                  "tente": "Os gastos já foram pagos. Compare o saldo com o preço do caderno.",
-                  "explanation": "Saíram cinco das oito fichas. Restaram três e o caderno custa quatro. Falta uma."
+                  "ajuste": "Na padaria ficam seis, o preço do pão. O resto é o troco.",
+                  "tente": "O troco é de 4 reais. Some cada opção e compare.",
+                  "explanation": "Seis do pão com quatro do troco dão dez. Duas cédulas de 2 reais valem 4 reais, igual ao troco."
+                }
+              }
+            },
+            {
+              "key": "desafio",
+              "title": "Agora um desafio",
+              "rever": "Na etiqueta, os reais ficam antes da vírgula e os centavos, depois. Toque num cartão e depois no grupo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Leve cada valor para a etiqueta certa.",
+                "hints": [
+                  "Antes da vírgula ficam os reais. Depois, os centavos.",
+                  "Zero antes da vírgula quer dizer só centavos."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 40,
+                  "depois": "A etiqueta diz R$ 1,25. Que moedas pagam certinho?",
+                  "leituras": [
+                    "O R com o cifrão quer dizer reais. Cartões. 2 reais e 50 centavos, 50 centavos, 5 reais. Grupos. R$ 5,00, R$ 2,50, R$ 0,50.",
+                    "Uma de 1 real e uma de 50 centavos ou Uma de 1 real e uma de 25 centavos ou Uma de 25 centavos."
+                  ],
+                  "figura": "tag",
+                  "consulta": "O R com o cifrão quer dizer reais.",
+                  "painel": {
+                    "tipo": "pares",
+                    "itens": ["2 reais e 50 centavos", "50 centavos", "5 reais"],
+                    "destinos": ["R$ 5,00", "R$ 2,50", "R$ 0,50"]
+                  },
+                  "respostas": [
+                    "Uma de 1 real e uma de 50 centavos",
+                    "Uma de 1 real e uma de 25 centavos",
+                    "Uma de 25 centavos"
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 40,
+                  "inicio": [1, 2, 0],
+                  "fim": 1,
+                  "ajuste": "Leia primeiro o número antes da vírgula. Ele diz quantos reais são.",
+                  "tente": "Um real antes da vírgula e vinte e cinco centavos depois. Junte as moedas.",
+                  "explanation": "R$ 1,25 é 1 real e 25 centavos. Uma moeda de 1 real e uma de 25 centavos pagam certinho."
                 }
               }
             }
@@ -108,8 +167,8 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "O que importa nesta escolha?",
-      "objective": "Escolher entre o que protege agora e o que pode esperar, perceber a força de um anúncio e ver que a situação muda a escolha.",
+      "title": "Cédulas e moedas do Brasil",
+      "objective": "Reconhecer as cédulas e as moedas do real pelo número e juntar moedas que valem o mesmo que uma moeda de um real.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -122,8 +181,8 @@
     },
     {
       "key": "parte-2",
-      "title": "O que entrou e o que saiu",
-      "objective": "Anotar o que entrou e o que saiu, juntar as saídas e reconhecer o que ficou como saldo.",
+      "title": "O troco da padaria",
+      "objective": "Pagar com uma cédula maior que o preço, contar o troco a partir do preço e conferir juntando o preço com o troco.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,
@@ -135,9 +194,23 @@
       }
     },
     {
+      "key": "parte-3",
+      "title": "O preço na etiqueta",
+      "objective": "Ler um preço escrito com R$ e vírgula, separando os reais dos centavos.",
+      "intent": "explanation",
+      "blockKeys": ["video-3"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-3"]
+      }
+    },
+    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Escolha segundo a necessidade e confira as entradas e saídas.",
+      "objective": "Junte moedas que valem o mesmo e monte um troco.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

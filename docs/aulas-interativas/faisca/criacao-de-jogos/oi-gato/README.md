@@ -24,7 +24,7 @@ desenho no Pinta", que entra na trilha à mão, antes dos 7.
 | 3. E depois, pula | `criacao-de-jogos-faisca-a01-p03` | Pôr o Pular depois do Andar. |
 | 4. O gato do seu jeito | `criacao-de-jogos-faisca-a01-p04` | Escolher quantas casas o gato anda e enviar o jogo. |
 
-O projeto é o mesmo nas partes 2, 3 e 4. Cada parte termina com um resultado no palco. O bloco "Conheça a aula" entra na parte 1 (tema video) e na parte 2 (tema estudio).
+O projeto é o mesmo nas partes 2, 3 e 4. Cada parte termina com um resultado no palco.
 
 ## O que está pronto
 

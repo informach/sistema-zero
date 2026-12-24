@@ -71,11 +71,11 @@
     },
     {
       "numero": 8,
-      "tema": "A balança com pesos marcados",
-      "aula": 9,
-      "prompt": "Um pacote e um peso de 2 quilos equilibram pesos de 5 e de 4 quilos. Quantos quilos pesa o pacote?",
-      "correctChoice": "E",
-      "answer": "7",
+      "tema": "A unidade de medida",
+      "aula": 16,
+      "prompt": "A mesa mede 6 palmos do papai. Um palmo do papai é do tamanho de 2 palmos do Dedé. Quantos palmos do Dedé mede a mesa?",
+      "correctChoice": "D",
+      "answer": "12",
       "points": 3
     },
     {
@@ -116,11 +116,11 @@
     },
     {
       "numero": 13,
-      "tema": "Quem está entre dois na fila",
-      "aula": 4,
-      "prompt": "Na fila de 12 crianças, o Dedé é o 2º da frente e a Debinha é a 2ª de trás. Quantas crianças há entre os dois?",
+      "tema": "O que é certeza e o que só pode ser",
+      "aula": 13,
+      "prompt": "Quatro torres têm alturas diferentes. Cada uma tem 3, 4, 5 ou 6 cubos. Qual frase é verdadeira com certeza?",
       "correctChoice": "E",
-      "answer": "8",
+      "answer": "Uma das torres tem 5 cubos.",
       "points": 4
     },
     {
@@ -134,11 +134,11 @@
     },
     {
       "numero": 15,
-      "tema": "A unidade de medida",
-      "aula": 16,
-      "prompt": "A mesa mede 6 palmos do papai. Um palmo do papai é do tamanho de 2 palmos do Dedé. Quantos palmos do Dedé mede a mesa?",
-      "correctChoice": "D",
-      "answer": "12",
+      "tema": "Tirar abrindo a centena e a dezena",
+      "aula": 21,
+      "prompt": "O álbum tem lugar para 203 figurinhas. Bia já colou 78. Quantas faltam?",
+      "correctChoice": "E",
+      "answer": "125",
       "points": 4
     },
     {
@@ -161,11 +161,11 @@
     },
     {
       "numero": 18,
-      "tema": "Provar que é o menor",
-      "aula": 18,
-      "prompt": "Um número de dois algarismos tem algarismos que somam 12. Qual é o menor número assim?",
+      "tema": "Quem fala a verdade",
+      "aula": 32,
+      "prompt": "Uma destas crianças comeu o bolo. Ana: \"Não fui eu.\" Beto: \"Foi Caio.\" Caio: \"Não fui eu.\" Só um dos três diz a verdade. Quem comeu?",
       "correctChoice": "C",
-      "answer": "39",
+      "answer": "Ana",
       "points": 5
     },
     {
@@ -197,20 +197,20 @@
     },
     {
       "numero": 22,
-      "tema": "A figura que cresce",
-      "aula": 12,
-      "prompt": "A escada cresce: a 1ª figura tem 1 quadradinho, a 2ª tem 3 e a 3ª tem 6. Quantos quadradinhos tem a 6ª figura?",
+      "tema": "Linhas e colunas sem repetir",
+      "aula": 32,
+      "prompt": "Cada linha e cada coluna tem um sol, uma lua e uma estrela. O que vai no lugar do ponto de interrogação?",
       "correctChoice": "B",
-      "answer": "21",
+      "answer": "lua",
       "points": 5
     },
     {
       "numero": 23,
-      "tema": "A vista de frente",
-      "aula": 3,
-      "prompt": "Na vista de cima, cada número diz quantos cubos há na torre. Olhando a construção de frente, quantos quadrados você vê?",
+      "tema": "Juntar tudo e repartir",
+      "aula": 23,
+      "prompt": "Três amigos compraram 5 pacotes com 6 figurinhas cada. Eles vão repartir tudo igualmente. Quantas figurinhas cada um recebe?",
       "correctChoice": "C",
-      "answer": "8",
+      "answer": "10",
       "points": 5
     },
     {

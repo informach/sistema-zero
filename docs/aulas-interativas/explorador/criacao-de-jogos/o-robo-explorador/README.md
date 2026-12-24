@@ -27,7 +27,7 @@ Trilha **Criação de Jogos · Explorador**, item 1 de 8. Serve a quem começa h
 | 5. A chegada | `criacao-de-jogos-explorador-a01-p04` | Descer até o foguete e fazer um som na chegada. |
 | 6. O caminho do seu jeito | `criacao-de-jogos-explorador-a01-p05` | Mudar o foguete de lugar, consertar o caminho e enviar. |
 
-A mesa começa vazia: só os personagens e o cenário vêm prontos. Só a última parte pede o envio do jogo. No quiz, a pergunta mostra o programa em blocos, cada resposta é uma figura do palco e a cena roda depois da resposta. O Ouvir lê tudo. O bloco "Conheça a aula" aparece com os vídeos 1 (jogo), 2 (estudio), 3 (botoes).
+A mesa começa vazia: só os personagens e o cenário vêm prontos. Só a última parte pede o envio do jogo. No quiz, a pergunta mostra o programa em blocos, cada resposta é uma figura do palco e a cena roda depois da resposta. O Ouvir lê tudo.
 
 ## O que está pronto
 

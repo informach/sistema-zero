@@ -15,6 +15,7 @@ import { AulaAqComputacao } from './aula-aq-computacao'
 import { AulaComputacao } from './aula-computacao'
 import { AulaCtComputacao } from './aula-ct-computacao'
 import { AulaCtFinancas } from './aula-ct-financas'
+import { AulaExpAno } from './aula-exp-ano'
 import { AulaExpComputacao } from './aula-exp-computacao'
 import { AulaExpFinancas } from './aula-exp-financas'
 import { AulaFinancas } from './aula-financas'
@@ -96,6 +97,7 @@ const JOGOS: ExploradorJogos = {
   aula_ct_computacao: AulaCtComputacao,
   aula_financas: AulaFinancas,
   aula_exp_financas: AulaExpFinancas,
+  aula_exp_ano: AulaExpAno,
   aula_ct_financas: AulaCtFinancas,
   ...A2_JOGOS,
   ...A3_JOGOS,

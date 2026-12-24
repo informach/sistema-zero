@@ -26,7 +26,7 @@ dict(slug='explorador',name='Explorador',ages='7 a 8 anos',title='Descobrindo o 
  promise='Acompanhar histórias financeiras, comparar preços e saldos e reconhecer os três macrotemas por exemplos visuais e orais.',
  entry='Observar contagem, juntar, retirar, grupos iguais, metades e leitura de pequenas etiquetas. Áudio e imagens continuam disponíveis, mesmo quando a criança lê.',
  support='Manter o exemplo visível, apresentar pequenas sequências e pedir uma previsão ou escolha. Oferecer leitura compartilhada e aceitar resposta oral sem tomar ortografia como medida financeira.',
- limit='Não presumir domínio de tabuada, divisão convencional, porcentagens gerais ou leitura autônoma de gráficos. Juros compostos aparecem por comparação de saldos preparados; índices e produtos entram como reconhecimento de função.',
+ limit='Não presumir domínio de tabuada, divisão convencional ou leitura autônoma de gráficos. Porcentagem só com figura: 100%, 50%, 25% e 10%. Juros compostos aparecem por comparação de saldos preparados. Índices e produtos da prova entram com o nome, um por vez, com desenho e comparação, e a criança diz para que servem.',
  evidence='Escolher entre duas possibilidades, justificar pelo efeito visível e reaplicar numa situação com outros valores ou imagens.',
  mode='inicial',pairs=CORE_PAIRS,embedded={'orcamento','porcentagem','juros-compostos','risco'},units=20,initial=6,deposit=4,goal=22,price=10),
 dict(slug='construtor',name='Construtor',ages='9 a 10 anos',title='Planejar, comparar e cuidar',level='Anos Iniciais quando a matrícula for do 3º ao 5º ano',

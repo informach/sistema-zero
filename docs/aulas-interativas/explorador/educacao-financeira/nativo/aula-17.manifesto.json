@@ -1,0 +1,168 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-explorador",
+  "lessonSlug": "educacao-financeira-explorador-aula-17",
+  "title": "Ser dono de um pedacinho",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Ação: um pedacinho da empresa\n\nReconhecer a ação como um pedacinho de uma empresa cujo preço pode subir ou cair e conhecer o nome renda variável.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a17-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Dividendo: uma parte do lucro\n\nEntender o dividendo como uma parte do lucro que a empresa divide entre os donos e que não é garantida.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a17-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Use o quadro e teste sua ideia. Você pode ouvir ou pedir uma dica.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "O preço da ação da sorveteria pode mudar no verão e no frio. Avance uma coluna por vez.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Abra o final e compare com o começo.",
+                "hints": [
+                  "Compare o número de cada linha com as dez do começo.",
+                  "Lembre da sorveteria no verão e no frio."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 33,
+                  "depois": "Se o preço subiu hoje, o que pode acontecer amanhã?",
+                  "leituras": [
+                    "Uma ação da sorveteria custa 10 fichas. Imagine dois caminhos. Em qual caminho o preço caiu? No frio ou No verão.",
+                    "Só subir ou Só cair ou Subir, cair ou ficar igual."
+                  ],
+                  "figura": "share",
+                  "consulta": "Uma ação da sorveteria custa 10 fichas. Imagine dois caminhos.",
+                  "painel": {
+                    "tipo": "quadro",
+                    "colunas": ["Começo", "Depois"],
+                    "linhas": [["No frio", "10", "8"], ["No verão", "10", "12"]],
+                    "pergunta": "Em qual caminho o preço caiu?",
+                    "opcoes": ["No frio", "No verão"],
+                    "narracao": [
+                      "Uma ação da sorveteria custa 10 fichas. Imagine dois caminhos. Começo. No frio, 10. No verão, 10.",
+                      "Depois. No frio, 8. No verão, 12. Em qual caminho o preço caiu? No frio ou No verão."
+                    ]
+                  },
+                  "respostas": ["Só subir", "Só cair", "Subir, cair ou ficar igual"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 33,
+                  "inicio": [0],
+                  "fim": 2,
+                  "ajuste": "Oito e doze: qual é menor do que dez?",
+                  "tente": "O preço de hoje não decide o de amanhã.",
+                  "explanation": "O preço de uma ação pode subir, cair ou ficar igual. Por isso ela é renda variável, e ninguém pode prometer ganho."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No verão sobrou lucro, e a sorveteria dividiu uma parte entre os donos. Avance uma coluna por vez.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Avance do verão para o inverno.",
+                "hints": [
+                  "Olhe a linha do dividendo.",
+                  "O dividendo sai do lucro. E se não sobrar lucro?"
+                ],
+                "config": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 34,
+                  "depois": "No próximo verão, o dividendo já é certo?",
+                  "leituras": [
+                    "Lucro é o que sobra depois de pagar tudo. Dividendo é a parte dividida entre os donos. Quando Debinha recebeu dividendo? No verão ou No inverno.",
+                    "Sim, todo verão ou Não, depende da empresa."
+                  ],
+                  "figura": "ice",
+                  "consulta": "Lucro é o que sobra depois de pagar tudo. Dividendo é a parte dividida entre os donos.",
+                  "painel": {
+                    "tipo": "quadro",
+                    "colunas": ["Verão", "Inverno"],
+                    "linhas": [["Lucro", "Teve", "Não teve"], ["Dividendo", "1 ficha", "Nada"]],
+                    "pergunta": "Quando Debinha recebeu dividendo?",
+                    "opcoes": ["No verão", "No inverno"],
+                    "narracao": [
+                      "Lucro é o que sobra depois de pagar tudo. Dividendo é a parte dividida entre os donos. Verão. Lucro, Teve. Dividendo, 1 ficha.",
+                      "Inverno. Lucro, Não teve. Dividendo, Nada. Quando Debinha recebeu dividendo? No verão ou No inverno."
+                    ]
+                  },
+                  "respostas": ["Sim, todo verão", "Não, depende da empresa"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 34,
+                  "inicio": [0],
+                  "fim": 1,
+                  "ajuste": "Procure a coluna em que aparece uma ficha de dividendo.",
+                  "tente": "A sorveteria ainda não sabe quanto vai vender. Dá para ter certeza?",
+                  "explanation": "O dividendo depende do lucro e do que a empresa decide dividir. Ele pode vir maior, menor ou nem vir."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Ação: um pedacinho da empresa",
+      "objective": "Reconhecer a ação como um pedacinho de uma empresa cujo preço pode subir ou cair e conhecer o nome renda variável.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Dividendo: uma parte do lucro",
+      "objective": "Entender o dividendo como uma parte do lucro que a empresa divide entre os donos e que não é garantida.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Compare dois caminhos do preço de uma ação e veja de onde vem o dividendo.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
+}

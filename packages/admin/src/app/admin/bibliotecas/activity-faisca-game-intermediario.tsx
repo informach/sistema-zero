@@ -133,6 +133,7 @@ const CARD_KIND_LABELS: Record<FaiscaCardOption['kind'], string> = {
   seta: 'Seta (Explorador)',
   caixa: 'Caixa de cubinhos (Explorador)',
   bota: 'Bota girada (Explorador)',
+  texto: 'Texto ou figura do ano (Explorador)',
 }
 
 // ── Modelos das brincadeiras novas (a primeira rodada de cada jogo do Intermediário) ──────
@@ -1764,7 +1765,7 @@ export function cardKindsFor(config: FaiscaGameConfig): FaiscaCardOption['kind']
   // Intermediário também as figuras de casas, nas vistas, e a folha dobrada duas vezes; no Avançado,
   // as caixas de cubinhos e a bota girada).
   if (isExploradorGame(config))
-    return [...kinds, 'forma', 'seta', 'dia', 'peca', 'figura', 'folha', 'caixa', 'bota']
+    return [...kinds, 'forma', 'seta', 'dia', 'peca', 'figura', 'folha', 'caixa', 'bota', 'texto']
   if (config.mechanic === 'caminho') kinds.push('casa')
   if (config.mechanic === 'espelho' && config.mode === 'dobra') kinds.push('folha')
   if (config.mechanic === 'montagem') kinds.push('peca')
@@ -1829,6 +1830,8 @@ function newOption(
       return { kind, arrow: EXPLORADOR_ARROWS[index % EXPLORADOR_ARROWS.length] ?? 'cima' }
     case 'caixa':
       return { kind, w: 2, d: 2, h: 1 + (index % 3) }
+    case 'texto':
+      return { kind, label: `resposta ${index + 1}` }
     case 'bota':
       return {
         kind,
@@ -1957,6 +1960,16 @@ function CardOptionFields({
               onChange={(h) => onChange({ ...option, h })}
             />
           </>
+        ) : null}
+        {option.kind === 'texto' ? (
+          <Field label="Texto" htmlFor={`${id}-texto`}>
+            <Input
+              id={`${id}-texto`}
+              value={option.label}
+              maxLength={60}
+              onChange={(event) => onChange({ ...option, label: event.target.value })}
+            />
+          </Field>
         ) : null}
         {option.kind === 'bota' ? (
           <>
