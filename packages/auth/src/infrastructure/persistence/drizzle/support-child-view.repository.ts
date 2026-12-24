@@ -12,7 +12,7 @@ import { canImpersonate } from '../../../domain/impersonation/impersonation.poli
 import { ProfileNotFoundError } from '../../../domain/profile/profile.errors'
 import type { UserRole } from '../../../domain/user/user.role'
 import { activeAccountPredicate } from './account-deletion-state'
-import type { Database } from './db'
+import type { Database, DbTransaction } from './db'
 import { readGuardianAuthority } from './family.repository'
 import { readForCurrentParent } from './parent-session-state'
 import {
@@ -38,22 +38,29 @@ export class DrizzleSupportChildViewRepository {
   constructor(
     private readonly db: Database,
     private readonly consents: {
-      current(input: {
-        profileId: string
-        purpose: 'support_access'
-        context: { kind: 'platform' }
-      }): Promise<CurrentConsentState>
+      current(
+        input: {
+          profileId: string
+          purpose: 'support_access'
+          context: { kind: 'platform' }
+        },
+        tx?: DbTransaction,
+      ): Promise<CurrentConsentState>
     },
     private readonly clock: () => Date = () => new Date(),
   ) {}
 
   /** A conta pode abrir a área desta criança para o suporte agora? */
-  async allowed(input: {
-    accountUserId: string
-    profileId: string
-    now: Date
-  }): Promise<{ ok: true } | { ok: false; reason: SupportChildViewRefusal }> {
-    const [profile] = await this.db
+  async allowed(
+    input: {
+      accountUserId: string
+      profileId: string
+      now: Date
+    },
+    tx?: DbTransaction,
+  ): Promise<{ ok: true } | { ok: false; reason: SupportChildViewRefusal }> {
+    const db = tx ?? this.db
+    const [profile] = await db
       .select({ custodyKind: profiles.custodyKind, status: profiles.status })
       .from(profiles)
       .where(eq(profiles.id, input.profileId))
@@ -61,7 +68,7 @@ export class DrizzleSupportChildViewRepository {
     if (profile?.status !== 'active' || profile.custodyKind !== 'family_account')
       return { ok: false, reason: 'profile_unavailable' }
     const guardian = await readGuardianAuthority(
-      this.db,
+      db,
       input.accountUserId,
       input.profileId,
       'read_progress',
@@ -69,11 +76,14 @@ export class DrizzleSupportChildViewRepository {
       true,
     )
     if (!guardian) return { ok: false, reason: 'not_guardian' }
-    const consent = await this.consents.current({
-      profileId: input.profileId,
-      purpose: 'support_access',
-      context: { kind: 'platform' },
-    })
+    const consent = await this.consents.current(
+      {
+        profileId: input.profileId,
+        purpose: 'support_access',
+        context: { kind: 'platform' },
+      },
+      tx,
+    )
     return consent.state === 'allowed' ? { ok: true } : { ok: false, reason: 'consent_missing' }
   }
 
@@ -110,9 +120,13 @@ export class DrizzleSupportChildViewRepository {
     profileId: string,
     actorUserId: string | undefined,
     now: Date,
+    tx?: DbTransaction,
   ): Promise<boolean> {
     if (claim.kind !== 'support' || !actorUserId) return false
-    const [family] = await this.db
+    // A origem das aulas e o armazenamento já ocupam uma conexão. Usar o mesmo
+    // snapshot até o consentimento evita que leituras simultâneas esgotem o pool.
+    const db = tx ?? this.db
+    const [family] = await db
       .select({
         kidsContext: refreshTokenFamilies.kidsContext,
         writable: refreshTokenFamilies.impersonationWritable,
@@ -133,7 +147,7 @@ export class DrizzleSupportChildViewRepository {
       )
       .limit(1)
     if (!family || family.writable || family.kidsContext?.kind !== 'support') return false
-    const [actor] = await this.db
+    const [actor] = await db
       .select({ role: users.role, status: users.status })
       .from(users)
       .where(eq(users.id, actorUserId))
@@ -143,7 +157,7 @@ export class DrizzleSupportChildViewRepository {
       !canImpersonate(actor.role as UserRole, family.accountRole as UserRole)
     )
       return false
-    return (await this.allowed({ accountUserId, profileId, now })).ok
+    return (await this.allowed({ accountUserId, profileId, now }, tx)).ok
   }
 
   /**

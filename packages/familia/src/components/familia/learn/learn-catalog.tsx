@@ -149,8 +149,9 @@ export function LearnCatalog({ data }: { data: AprenderData }) {
             <div className="min-w-0 flex-1 basis-72">
               <h2 className="sz-h3">Escola de Pais</h2>
               <p className="mt-1 text-muted-foreground">
-                Conheça as aulas demonstrativas. Cada compra avulsa dá acesso permanente ao curso. A
-                assinatura mensal ou anual inclui todos os cursos enquanto o plano estiver ativo.
+                Conheça as aulas demonstrativas. Cada compra avulsa dá acesso ao curso por seis
+                meses. A assinatura mensal ou anual inclui todos os cursos enquanto o plano estiver
+                ativo.
               </p>
             </div>
             <button

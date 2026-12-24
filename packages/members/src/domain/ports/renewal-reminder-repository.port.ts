@@ -121,11 +121,7 @@ export interface BonusDaysEntitlement {
   extraDays: number
 }
 
-/** Ofertas da assinatura da Comunidade por audiência (snapshot `offerSlug`, igual ao catálogo). */
-export const COMMUNITY_SUBSCRIPTION_OFFER_SLUGS = {
-  kids: ['comunidade-dos-criadores-mensal', 'comunidade-dos-criadores-anual'],
-  adult: ['comunidade-dos-criadores-adulto-mensal', 'comunidade-dos-criadores-adulto-anual'],
-} as const satisfies Record<'kids' | 'adult', readonly string[]>
+export { COMMUNITY_SUBSCRIPTION_OFFER_SLUGS } from '../entitlement/community-offer'
 
 /** Uma linha de um presente (o curso e o Mural temporário do mesmo resgate vêm juntos). */
 export interface GiftLifecycleEntitlement {

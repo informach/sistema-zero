@@ -1850,6 +1850,10 @@ Decisão e texto aprovado: `docs/propostas/sistema-zero-familia-2026-12-03/supor
   (`readCurrentStudentSession`) recusa o suporte: foi o que deixou a lista de cursos da criança em
   403 na staging (a origem das aulas V1/V2, `readLearnerLegacyOriginContext`, agora a usa). Leitor
   novo que o suporte precise atravessar recebe o validador e chama essa função.
+  A transação de leitura segue por `validateSession`, `allowed` e `current` até a decisão de
+  consentimento. Pedir uma segunda conexão enquanto a primeira está ocupada pode esgotar o pool
+  quando as telas abrem em paralelo. Cada nova consulta confere novamente as permissões.
+  Regressão com uma conexão em `tests/db/support-child-view.test.ts`.
 - ⚠️ Nenhuma sessão Kids troca de modo (`ChangeImpersonationModeService` recusa `kidsContext`):
   trocar emitiria uma sessão de perfil sem o contexto, fora do teto e da autorização (achado da
   revisão). O logout de "todas as sessões" pela sessão de suporte só encerra a si mesma.
