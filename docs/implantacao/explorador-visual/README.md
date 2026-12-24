@@ -145,3 +145,7 @@ explorador" foi gravado com a tela anterior.
   Início e a trilha do Explorador em 375, 768 e 1280 px em `.cache/fase1-familias/kids-platform/`.
 - Os cursos da trilha Criação de Jogos · Explorador ainda não existem: a trilha mostra o que o admin
   criar para a faixa.
+
+## Envio de jogos no piloto de staging
+
+Para a regra de envio atual, consulte [a verificação e os pedidos à família](mural-staging.md). Ela substitui o fluxo de moderação prévia da proposta de 11 de dezembro apenas em staging.

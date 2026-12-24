@@ -86,11 +86,11 @@ export function InicioPermissoes(props: Props) {
       <div className="flex flex-wrap items-center justify-between gap-3 border-border border-t pt-3">
         <p className="min-w-0 flex-[1_1_15rem] text-[0.9rem] text-muted-foreground">
           {idade === null
-            ? 'No Mural, antes dos 13 anos você aprova cada projeto. Dos 13 aos 17, uma autorização vale para os próximos envios à moderação.'
+            ? 'No Mural, até 12 anos você aprova cada versão. Dos 13 aos 17, você recebe avisos e decide quando há dúvida sobre dados pessoais.'
             : idade < 13
-              ? 'No Mural, você autoriza a participação e aprova cada projeto antes da moderação.'
+              ? 'No Mural, você autoriza a participação e aprova cada versão antes da publicação.'
               : idade < 18
-                ? 'Com sua autorização para o Mural, os projetos vão direto para a moderação, sem novos pedidos a você.'
+                ? 'Depois da sua autorização inicial, você recebe avisos na aba Semana. Se houver dúvida sobre dados pessoais, pedimos sua decisão antes de publicar.'
                 : 'O Mural continua sujeito à moderação.'}
         </p>
         <a href="#tempo-e-aparelhos" className="sz-btn-outline min-h-11 text-sm">

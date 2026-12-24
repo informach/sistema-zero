@@ -464,7 +464,7 @@ export const ptBR: Record<string, string> = {
   'share.family.ask': 'Pedir a um adulto',
   'share.family.intro': 'Antes de pedir à sua família, confira seu projeto.',
   'share.family.sent':
-    'Pedido enviado à família. Depois da aprovação, volte aqui e toque em Compartilhar para enviar à equipe do Mural.',
+    'Pedido enviado à família. Depois da aprovação, volte e compartilhe a mesma versão, com o mesmo texto e a mesma capa.',
   'share.success.heading': 'Seu jogo está no Mural! 🎉',
   'share.success.body': 'Seu projeto já está no Mural dos Criadores.',
   'share.success.openMural': 'Ver no Mural',
@@ -479,6 +479,8 @@ export const ptBR: Record<string, string> = {
   'share.cover.heading': 'Capa do projeto',
   'share.cover.generate': 'Gerar capa',
   'share.cover.upload': 'Enviar uma imagem',
+  'share.cover.model': 'Usar nome e convite do modelo, sem foto',
+  'share.cover.modelReady': 'O Mural vai usar a imagem padrão.',
   'share.cover.useAdmin': 'Usar a capa da aventura',
   'share.cover.empty':
     'Ainda não tem capa. Clique em "Gerar capa" para tirar uma foto do seu projeto.',
