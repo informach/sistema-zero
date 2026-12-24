@@ -241,6 +241,19 @@ test('a lista inicial não pré-carrega o editor nem os catálogos pesados', asy
     )
     modeMeasurements.push({ modeName, budget, files: [...files], raw, gzip })
   }
+  // O catálogo de malhas cresce a cada curso. Nem o índice nem os modelos devem
+  // viajar com a lista, o editor ou os modos sem uma referência 3D pendente.
+  const eagerFiles = new Set([
+    ...initialFiles.map((file) => `assets/${file}`),
+    ...routeFiles,
+    ...modeMeasurements.flatMap(({ files }) => files),
+  ])
+  const eagerModels = chunks
+    .filter((chunk) => eagerFiles.has(chunk.fileName))
+    .flatMap((chunk) => Object.keys(chunk.modules))
+    .filter((id) => id.replace(/\\/g, '/').includes('/src/core/course-models/'))
+  expect(eagerModels).toEqual([])
+
   if (process.env.STUDIO_BUNDLE_BENCH_OUTPUT)
     await Bun.write(
       process.env.STUDIO_BUNDLE_BENCH_OUTPUT,
