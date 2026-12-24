@@ -244,9 +244,22 @@ dbTest(
     expect(Number(row.log_bytes)).toBe(240)
     expect(Number(row.refused_global_rooms)).toBe(2)
     expect(Number(row.refused_node_memory)).toBe(1)
-    expect(Object.keys(row).some((column) => /room_id|profile|account|node/.test(column))).toBe(
-      false,
-    )
+    // Só agregados: nenhuma coluna de sala, pessoa, conta ou nó (as recusas são contagens por causa).
+    expect(Object.keys(row).sort()).toEqual([
+      'cpu_seconds',
+      'egress_artifact_bytes',
+      'egress_snapshot_bytes',
+      'hour',
+      'journal_bytes',
+      'journal_writes',
+      'log_bytes',
+      'memory_gb_seconds',
+      'refused_global_rooms',
+      'refused_node_draining',
+      'refused_node_memory',
+      'refused_node_rooms',
+      'updated_at',
+    ])
   },
   30_000,
 )
