@@ -54,6 +54,8 @@ export interface FakeGatewayState {
     quote: Array<{ slug: string; couponCode?: string }>
     redeem: Array<{ code: string; idempotencyKey?: string }>
     grant: Array<{ input: unknown }>
+    /** Decisão 5: os estornos do fluxo antigo pedidos ao Members. */
+    refund: Array<{ input: unknown }>
     login: Array<{ email: string }>
     logout: string[]
     passwordTokens: string[]
@@ -93,6 +95,8 @@ export interface FakeGatewayState {
   auth: { access: string; refresh: string; password: string; email: string }
   /** Status HTTP devolvido por grantMembersAccess (default 200). */
   setGrantStatus: (status: number) => void
+  /** Resposta do Members ao estorno do fluxo antigo (default 200 `revoked`). */
+  setRefundResult: (status: number, body?: unknown) => void
   setStatus: (status: string) => void
   /** Sobrescreve a resposta de createPayment (default 201 + view do método). */
   setCreateResult: (status: number, body?: unknown) => void
@@ -170,6 +174,7 @@ export function createFakeGateway(): FakeGatewayState {
     quote: [],
     redeem: [],
     grant: [],
+    refund: [],
     login: [],
     logout: [],
     passwordTokens: [],
@@ -187,6 +192,10 @@ export function createFakeGateway(): FakeGatewayState {
   let ensureBuyerStatus = 201
   let ensureBuyerBody: unknown = { userId: 'user-1', created: true }
   let grantStatus = 200
+  let refundResult: GatewayResult = {
+    status: 200,
+    body: { ok: true, outcome: 'revoked', reason: null },
+  }
   let createResult: { status: number; body: unknown } | null = null
   let subscriptionResult: { status: number; body: unknown } | null = null
   let passwordTokenStatus = 201
@@ -405,6 +414,10 @@ export function createFakeGateway(): FakeGatewayState {
       calls.grant.push({ input })
       return { status: grantStatus, body: { ok: true, granted: 1 } }
     },
+    async refundMembersPayment(input): Promise<GatewayResult> {
+      calls.refund.push({ input })
+      return refundResult
+    },
     async loginAuth(email, password): Promise<GatewayResult> {
       calls.login.push({ email })
       if (email !== authUser.email || password !== AUTH_PASSWORD) return unauthorized()
@@ -505,6 +518,9 @@ export function createFakeGateway(): FakeGatewayState {
     setEnsureBuyerStatus: (status: number, body?: unknown) => {
       ensureBuyerStatus = status
       if (body !== undefined) ensureBuyerBody = body
+    },
+    setRefundResult: (status: number, body?: unknown) => {
+      refundResult = { status, body: body ?? null }
     },
     setGrantStatus: (status: number) => {
       grantStatus = status

@@ -4913,6 +4913,17 @@ const config: GatewayConfigInput = {
       upstreamAuth: 'resign',
       rateLimit: { max: 600, windowMs: 60_000, by: 'principal' },
     },
+    // Decisão 5 (24/12/2026): estorno total de um pagamento do fluxo antigo (só o funil).
+    {
+      id: 'members-webhook-refund',
+      methods: ['POST'],
+      pathPattern: '/members/webhooks/refund',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['hmac'], allowedConsumers: ['funnel'] },
+      upstreamAuth: 'resign',
+      maxBodyBytes: 4096,
+      rateLimit: { max: 600, windowMs: 60_000, by: 'principal' },
+    },
     {
       id: 'members-webhook-subscription',
       methods: ['POST'],

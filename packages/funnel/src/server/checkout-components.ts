@@ -1555,6 +1555,82 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
       return 'handled'
     },
 
+    /**
+     * Decisão 5 (24/12/2026): estorno TOTAL de um pagamento do pedido. O Members revoga só o que
+     * cada entrega financiada por ele concedeu (a avulsa inteira; o ciclo, só o período dele) e
+     * grava a marca, que segura também a entrega que ainda não aconteceu. `not_order`: o pagamento
+     * não é de pedido (segue o fluxo antigo). Members fora do ar: lança (o webhook reentrega; cada
+     * comando é idempotente pela operação). A recusa do Members vira conferência, sem lançar.
+     */
+    async handleRefund(event: Readonly<{ paymentId: string }>): Promise<
+      | 'not_order'
+      | Readonly<{
+          review: string | null
+          results: readonly Readonly<{
+            orderId: string
+            componentId: string
+            generation: number
+            status: string
+            reason: string | null
+          }>[]
+        }>
+    > {
+      const targets = await deps.store.refundTargets(event.paymentId)
+      if (!targets.orders.length) return 'not_order'
+      const results: {
+        orderId: string
+        componentId: string
+        generation: number
+        status: string
+        reason: string | null
+      }[] = []
+      for (const operation of targets.operations) {
+        const order = targets.orders.find((item) => item.id === operation.orderId)
+        const period = operation.period ?? {
+          startsAt: operation.fundedAt.toISOString(),
+          endsAt: null,
+        }
+        try {
+          const receipt = await deps.members.refundPurchase({
+            operationId: stableUuid(event.paymentId, operation.id, 'purchase-refund'),
+            orderId: operation.orderId,
+            componentId: operation.componentId,
+            fulfillmentOperationId: operation.id,
+            period,
+            notifyAccountIds: order ? [order.accountId] : [],
+          })
+          results.push({
+            orderId: operation.orderId,
+            componentId: operation.componentId,
+            generation: operation.generation,
+            status: receipt.status === 'completed' ? receipt.effect : receipt.status,
+            reason: receipt.status === 'needs_review' ? receipt.reason : null,
+          })
+        } catch (error) {
+          if (!(error instanceof DeliveryRefusedError)) throw error
+          results.push({
+            orderId: operation.orderId,
+            componentId: operation.componentId,
+            generation: operation.generation,
+            status: 'needs_review',
+            reason: errorText(error),
+          })
+        }
+      }
+      deps.log('family_order.refund', {
+        paymentId: event.paymentId,
+        operations: results.length,
+        review: results.filter((item) => item.status === 'needs_review').length,
+      })
+      const reviews = results.filter((item) => item.status === 'needs_review')
+      return {
+        review: reviews.length
+          ? reviews.map((item) => item.reason ?? 'Conferir a revogação.').join(' | ')
+          : null,
+        results,
+      }
+    },
+
     /** Escolha posterior dos perfis: nenhuma cobrança; autoridade da família é da P1-02. */
     async selectProfiles(raw: z.input<typeof SelectOrderProfilesInputSchema>) {
       const input = SelectOrderProfilesInputSchema.parse(raw)

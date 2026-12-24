@@ -11,6 +11,8 @@ test('P1-05: entrega e crédito só para o consumer funnel por HMAC', () => {
     ['POST', '/members/internal/commerce/fulfillments', 'members'],
     ['POST', '/members/internal/commerce/profile-selections', 'members'],
     ['POST', '/members/internal/commerce/subscription-ends', 'members'],
+    ['POST', '/members/internal/commerce/purchase-refunds', 'members'],
+    ['POST', '/members/webhooks/refund', 'members'],
     ['POST', '/members/internal/commerce/license-early-ends', 'members'],
     ['POST', '/members/internal/commerce/standalone-courses', 'members'],
     ['GET', '/payments/credit-applications/balance', 'payments'],
@@ -35,6 +37,15 @@ test('P1-05: entrega e crédito só para o consumer funnel por HMAC', () => {
     })
   }
   expect(registry.resolve('GET', '/members/internal/commerce/fulfillments', 'v1')).toBeUndefined()
+  expect(
+    registry.resolve('GET', '/members/internal/commerce/purchase-refunds', 'v1'),
+  ).toBeUndefined()
+  // Decisão 5: o estorno do fluxo antigo chega ao Members com a assinatura do gateway.
+  expect(registry.resolve('POST', '/members/webhooks/refund', 'v1')?.route).toMatchObject({
+    id: 'members-webhook-refund',
+    upstreamAuth: 'resign',
+    maxBodyBytes: 4096,
+  })
   expect(registry.resolve('DELETE', `/payments/credit-applications/${ID}`, 'v1')).toBeUndefined()
   // Devolução por componente: o Payments recebe a assinatura do gateway, nunca a do funil.
   expect(registry.resolve('POST', '/payments/partial-refunds', 'v1')?.route).toMatchObject({

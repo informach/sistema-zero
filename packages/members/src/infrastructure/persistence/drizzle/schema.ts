@@ -6455,6 +6455,48 @@ export const purchaseSubscriptionEnds = members.table('purchase_subscription_end
 })
 
 /**
+ * Decisão 5 (24/12/2026): estorno TOTAL do pagamento que financiou uma entrega do pedido familiar.
+ * Uma linha por entrega estornada, gravada sob a trava da fonte e nunca apagada: a entrega que
+ * chegar depois (estorno fora de ordem) não concede nada, e o período estornado sai das contas
+ * seguintes. `effect`: o que a revogação fez (ou `not_delivered`, `needs_review`).
+ */
+export const purchaseRefunds = members.table(
+  'purchase_refunds',
+  {
+    fulfillmentOperationId: uuid('fulfillment_operation_id').primaryKey(),
+    sourceId: uuid('source_id').notNull(),
+    orderId: uuid('order_id').notNull(),
+    componentId: uuid('component_id').notNull(),
+    operationId: uuid('operation_id').notNull(),
+    periodStartsAt: timestamp('period_starts_at', { withTimezone: true }).notNull(),
+    periodEndsAt: timestamp('period_ends_at', { withTimezone: true }),
+    effect: text('effect').notNull(),
+    recordedAt: timestamp('recorded_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    index('purchase_refunds_source_idx').on(t.sourceId),
+    check(
+      'purchase_refunds_effect_check',
+      sql`${t.effect} in ('revoked', 'cut', 'unchanged', 'not_delivered', 'needs_review')`,
+    ),
+  ],
+)
+
+/**
+ * Decisão 5 (24/12/2026): estorno TOTAL de um pagamento do fluxo antigo (matrícula pela compra do
+ * lead). Gravado ANTES de revogar e conferido DEPOIS de conceder: a concessão que corre junto com
+ * o estorno (ou chega depois dele) vê a marca e é desfeita. `period`: o ciclo da assinatura
+ * estornado, quando o Payments o conferiu.
+ */
+export const paymentRefunds = members.table('payment_refunds', {
+  paymentId: text('payment_id').primaryKey(),
+  subscriptionId: text('subscription_id'),
+  periodStartsAt: timestamp('period_starts_at', { withTimezone: true }),
+  periodEndsAt: timestamp('period_ends_at', { withTimezone: true }),
+  recordedAt: timestamp('recorded_at', { withTimezone: true }).notNull(),
+})
+
+/**
  * P1-03: início de um trabalho próprio coberto por uma fonte, conferido no servidor contra as
  * concessões atuais. É a prova de cobertura que a continuidade 30/90 usa depois do fim.
  */
