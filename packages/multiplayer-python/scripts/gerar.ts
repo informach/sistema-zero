@@ -8,6 +8,9 @@
  * - `autoria.py`: cópia exata do `sz` do navegador
  *   (`packages/studio/src/runtime/python/multiplayer/authoring.py`);
  * - `pacote/requisitos-multiplayer.txt`: o wasmtime com os hashes qualificados da paridade;
+ * - `versao.json`, `DEPENDENCIAS.json` e `LICENCAS.txt` (MP-53): a identidade do lançamento atual
+ *   (`packages/multiplayer-sim/releases/`), a lista de dependências e as licenças do que vai no
+ *   kernel, do mesmo lock dos artefatos do lançamento (`scripts/multiplayer/sdk-release-deps.ts`);
  * - `packages/studio/src/export/multiplayerPythonPackage.generated.ts`: os arquivos do pacote,
  *   em texto LF, para o "Baixar fonte".
  *
@@ -18,6 +21,13 @@ import { join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { MULTIPLAYER_LIMITS_V1 } from '@sistemazero/core/multiplayer/limits'
 import { AUTHORING_HANDLER_LIMIT } from '@sistemazero/multiplayer-client/authoring'
+import {
+  currentRelease,
+  dependencyList,
+  licensesText,
+  localPackageVersion,
+  readLock,
+} from '../../../scripts/multiplayer/sdk-release-deps'
 
 const root = fileURLToPath(new URL('../../../', import.meta.url))
 const pacote = join(root, 'packages/multiplayer-python/pacote')
@@ -109,6 +119,22 @@ if (!parity.startsWith('wasmtime==')) throw new Error('A qualificação do kerne
 await write(
   join(pacote, 'requisitos-multiplayer.txt'),
   `# Para jogar em rede de casa: o kernel da partida roda pelo wasmtime.\n# Instale com: python -m pip install --require-hashes -r requisitos-multiplayer.txt\n${parity}`,
+)
+
+// O lançamento atual: a versão, o kernel, o Python mínimo testado, as dependências e as licenças.
+const release = currentRelease().manifest
+const lock = readLock()
+if (lock.compatibility.wasmHash !== release.kernelHashes.current)
+  throw new Error('O kernel do lançamento atual não é o do compatibility.lock.json.')
+const json = (value: unknown) => `${JSON.stringify(value, null, 2)}\n`
+await write(join(pacote, 'sistemazero_multiplayer/versao.json'), json(localPackageVersion(release)))
+await write(
+  join(pacote, 'sistemazero_multiplayer/DEPENDENCIAS.json'),
+  json(dependencyList(release, lock, { python: true })),
+)
+await write(
+  join(pacote, 'sistemazero_multiplayer/LICENCAS.txt'),
+  licensesText(release, lock, { python: true }),
 )
 
 function files(directory: string): string[] {

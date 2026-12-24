@@ -153,10 +153,15 @@ test('nenhum endereço da plataforma, credencial ou segredo no zip com Multiplay
     /-----BEGIN/,
     /upgradeTicket|ticket=/,
   ]
+  const licenses = 'sistemazero_multiplayer/LICENCAS.txt'
+  // As licenças de terceiros do kernel (MP-53) citam os endereços das próprias licenças: o arquivo
+  // precisa ser EXATAMENTE o gerado do lock (nada além dos textos de licença) e passa por todas as
+  // outras regras.
+  expect(text(files[licenses])).toBe(MULTIPLAYER_PYTHON_PACKAGE_FILES[licenses]!)
   for (const [path, content] of Object.entries(files)) {
     if (path.endsWith('.wasm') || path.endsWith('.png')) continue
     const body = text(content)
-    for (const pattern of forbidden)
+    for (const pattern of path === licenses ? forbidden.slice(1) : forbidden)
       expect({ path, found: pattern.test(body) ? pattern.source : null }).toEqual({
         path,
         found: null,
@@ -214,4 +219,35 @@ test('os limites do sz do pacote são os do navegador', () => {
   const limits = MULTIPLAYER_PYTHON_PACKAGE_FILES['sistemazero_multiplayer/limites.py']!
   for (const [key, value] of Object.entries(PYTHON_MULTIPLAYER_LIMITS))
     expect(limits).toContain(`    '${key}': ${value},`)
+})
+
+test('MP-53: o zip leva a versão do lançamento, as dependências e as licenças do mesmo lock', async () => {
+  const { files } = await buildPythonSourceFiles(project(true), null, {
+    multiplayer: async () => port(),
+  })
+  const version = JSON.parse(text(files['sistemazero_multiplayer/versao.json'])) as {
+    versao: string
+    kernel: string
+    python: { minimo: string; qualificados: string[] }
+  }
+  const game = JSON.parse(text(files['sistemazero_multiplayer/partida.json'])) as {
+    kernel: { sha256: string }
+  }
+  expect(version.kernel).toBe(COMMITTED_KERNEL_HASH)
+  expect(game.kernel.sha256).toBe(version.kernel)
+  expect(version.python.qualificados).toContain(version.python.minimo)
+  const dependencies = JSON.parse(text(files['sistemazero_multiplayer/DEPENDENCIAS.json'])) as {
+    lancamento: string
+    kernel: { sha256: string; crates: { name: string; license: string }[] }
+    python: { name: string; version: string }[]
+  }
+  expect(dependencies.lancamento).toBe(version.versao)
+  expect(dependencies.kernel.sha256).toBe(COMMITTED_KERNEL_HASH)
+  expect(dependencies.kernel.crates.some((crate) => crate.name === 'rapier3d')).toBe(true)
+  expect(dependencies.python.map((item) => `${item.name} ${item.version}`)).toEqual([
+    'wasmtime 51.0.0',
+  ])
+  const licenses = text(files['sistemazero_multiplayer/LICENCAS.txt'])
+  for (const crate of dependencies.kernel.crates) expect(licenses).toContain(`- ${crate.name} `)
+  expect(licenses).toContain('Apache License')
 })

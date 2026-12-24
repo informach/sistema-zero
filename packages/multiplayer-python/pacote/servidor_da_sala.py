@@ -32,6 +32,13 @@ PASTA = Path(__file__).resolve().parent
 if str(PASTA) not in sys.path:
     sys.path.insert(0, str(PASTA))
 
+# Antes de tudo: um Python mais antigo que o testado recebe a frase, não um erro de sintaxe.
+from sistemazero_multiplayer import versao as _versao  # noqa: E402
+
+if __name__ == '__main__' and not _versao.python_atende():
+    print(_versao.frase_do_python())
+    sys.exit(2)
+
 from sistemazero_multiplayer import protocolo  # noqa: E402
 from sistemazero_multiplayer.jogo import ErroDoJogo, carregar_jogo  # noqa: E402
 from sistemazero_multiplayer.kernel import ErroDoKernel  # noqa: E402
@@ -46,6 +53,7 @@ LIMITE_DE_ENVIO = LIMITES['maxConnectionSendQueueBytes']
 MENSAGENS = {
     'cheia': 'A sala já tem quatro pessoas. Espere alguém sair para entrar.',
     'outro-jogo': 'Este computador tem outra versão do jogo. Baixe o mesmo projeto pelo Estúdio.',
+    'outra-versao': protocolo.FRASE_OUTRA_VERSAO,
     'fora-de-casa': 'Só computadores da mesma rede de casa podem entrar nesta sala.',
     'protocolo': 'A mensagem não é do jogo. A conexão foi encerrada.',
     'fechada': 'A sala foi fechada.',
@@ -238,6 +246,13 @@ class Servidor:
                     self._liberar(lugar)
                     return
                 self._receber(lugar, tipo, dados)
+        except protocolo.VersaoDiferente:
+            # Só a primeira mensagem revela outro lançamento do pacote de rede; quem já entrou e
+            # troca de versão no meio da conexão está fora do protocolo.
+            if lugar is not None and lugar.escritor is escritor:
+                self._desligar(lugar, 'protocolo')
+            elif lugar is None:
+                self._recusar(escritor, 'outra-versao')
         except protocolo.ErroDeProtocolo:
             if lugar is not None and lugar.escritor is escritor:
                 self._desligar(lugar, 'protocolo')

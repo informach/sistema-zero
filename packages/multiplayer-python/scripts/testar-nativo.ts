@@ -7,6 +7,9 @@
  *    quinto recusado, reconexão sem placar duplicado, kernel/regras/código alterados, mensagens
  *    fora do protocolo, combustível e memória do kernel, o `sz` com a sala).
  * 3. Roda a paridade com a sala online (`scripts/paridade.ts`) em cada exportação.
+ * 4. MP-53 (`testes/test_versoes.py`): kernel adulterado recusado pelo manifesto do lançamento, a
+ *    versão mínima de Python, outra versão do protocolo ou do kernel na rede de casa e o download
+ *    antigo aberto depois de uma atualização.
  *
  * Uso: bun scripts/testar-nativo.ts --python <CPython 3.14.2 com o wasmtime do requisitos-multiplayer.txt>
  */
@@ -50,7 +53,11 @@ try {
       pastas.push(destino)
     }
   const turtle = join(trabalho, 'python-turtle-cooperative')
-  for (const teste of ['testes/test_servidor.py', 'testes/test_partida.py'])
+  for (const teste of [
+    'testes/test_servidor.py',
+    'testes/test_partida.py',
+    'testes/test_versoes.py',
+  ])
     rodar(python, ['-I', '-B', '-X', 'utf8', teste], { SZ_MP_ENSAIO: turtle })
   for (const pasta of pastas) rodar(process.execPath, ['scripts/paridade.ts', python, pasta, '400'])
   console.log(JSON.stringify({ nativo: 'ok', paridades: pastas.length }))

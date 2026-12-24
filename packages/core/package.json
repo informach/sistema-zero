@@ -228,6 +228,7 @@
     "./multiplayer/admin-rooms": "./src/multiplayer/admin-rooms.ts",
     "./multiplayer/school-rooms": "./src/multiplayer/school-rooms.ts",
     "./multiplayer/hosted-play": "./src/multiplayer/hosted-play.ts",
+    "./multiplayer/sdk-release": "./src/multiplayer/sdk-release.ts",
     "./creations/content-fingerprint": "./src/creations/content-fingerprint.ts",
     "./http/await-with-signal": "./src/http/await-with-signal.ts",
     "./security/sha256": "./src/security/sha256.ts",
