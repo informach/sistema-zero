@@ -53,11 +53,24 @@ A chave está declarada em `.railway/variables.ts` (staging do `members`, `commu
 `community-kids`) e foi criada no painel com `observed`. Assim o código entra na staging sem mudar
 o que os jogos fazem, como manda o subplano: a dona vê a prévia antes de ligar.
 
-**Prévia da staging:** o Postgres da staging não tem acesso público (o endereço público está vazio),
-e abrir um proxy TCP expõe o banco na internet, o que fica para a dona decidir. Com o código na
-staging, a prévia roda DENTRO do serviço Members do Railway (`railway ssh`), com o endereço interno
-e a sessão somente leitura do próprio script. Depois de ela ver a prévia, ligar é trocar a chave para
-`enforced` nos três serviços.
+### Prévia dentro do Members de staging
+
+A imagem do Members inclui o comando e sua implementação. Abra a sessão interna do serviço
+em staging e confirme que `MULTIPLAYER_HOSTED_PLAY_RULE` continua em `observed`. Use as
+conexões autorizadas para leitura dos esquemas `hub` e `members` nas variáveis
+`MP_PREVIEW_HUB_DATABASE_URL` e `MP_PREVIEW_MEMBERS_DATABASE_URL`. Se o usuário do serviço
+já tiver leitura nos dois esquemas do mesmo banco, as duas podem apontar para a mesma conexão.
+Não é preciso expor o Postgres publicamente.
+
+Na raiz da aplicação, execute o comando abaixo. O diretório privado recebe os relatórios
+com identificadores de contas e jogos. Compartilhe somente os totais para a decisão.
+
+```sh
+MP_PREVIEW_OUTPUT_DIRECTORY="$(mktemp -d)" bun --no-env-file scripts/multiplayer/preview-hosting-rule.ts
+```
+
+A prévia não ativa a regra. Uma eventual mudança para `enforced` depende da avaliação
+do resultado pela responsável e da decisão explícita para os três serviços de staging.
 
 ## Decisões tomadas pela recomendação
 
