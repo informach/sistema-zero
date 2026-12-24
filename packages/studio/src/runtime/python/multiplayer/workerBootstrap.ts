@@ -3,6 +3,7 @@ import { copyRuleWireJson, MULTIPLAYER_LIMITS_V1 } from '@sistemazero/core/multi
 import { captureNativeBridgePortFactory } from '@sistemazero/multiplayer-client/bridge'
 import type { StudioExecutionIdentity } from '../../types'
 import { readPythonExecutionIdentity } from '../frameProtocol'
+import type { PythonNativeFrameEngine } from './frameBootstrap'
 import { readPythonMultiplayerInitialization } from './protocol'
 
 export interface PythonMultiplayerWorkerMetadata {
@@ -32,7 +33,7 @@ export function readPythonWorkerBootstrap(
   ports: readonly MessagePort[],
   snapshot: Pick<StudioExecutionIdentity, 'projectId' | 'revision' | 'runtimeManifestSha256'>,
   /** The snapshot's own canvas engine; the transient initialization must name the same one. */
-  engineId: 'python-turtle' | 'python-pgzero' | 'python-pygame' = 'python-turtle',
+  engineId: PythonNativeFrameEngine = 'python-turtle',
 ): PythonMultiplayerWorkerBootstrap | undefined {
   if (raw === undefined && ports.length === 0) return undefined
   try {

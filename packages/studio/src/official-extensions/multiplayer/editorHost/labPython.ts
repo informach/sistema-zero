@@ -1,6 +1,7 @@
 /**
  * O que o laboratório entrega aos motores Python (Turtle na Etapa 4.1; Pygame Zero; pygame-ce na
- * MP-41), tirado só das regras compiladas e da distribuição Python do projeto: o descritor do motor
+ * MP-41; Raylib 2D e 3D nas MP-42/43), tirado só das regras compiladas e da distribuição Python do
+ * projeto: o descritor do motor
  * para o compilador e a apresentação transitória das réplicas (`turtleFramePresentation.ts`,
  * `pgzeroFramePresentation.ts`), que o quadro protegido confere de novo.
  *
@@ -18,7 +19,10 @@ import {
   selectStudioRuntimeRelease,
 } from '@sistemazero/core/studio/runtime-catalog'
 import { PYTHON_MULTIPLAYER_ENGINE_FEATURES } from '../../../runtime/python/multiplayer/engineFeatures'
-import type { PythonCanvasAppearance } from '../adapters/pythonCanvasRuntimeBridge'
+import {
+  isPythonCanvasScenery,
+  type PythonCanvasAppearance,
+} from '../adapters/pythonCanvasRuntimeBridge'
 import { PYTHON_TURTLE_PRESENTATION } from '../adapters/pythonTurtlePresentation'
 import type { PythonTurtleAppearance } from '../adapters/pythonTurtleRuntimeBridge'
 import { simulatorControls } from '../simulator/rulesControls'
@@ -155,21 +159,39 @@ export function labPygamePresentation(rules: RulesArtifact): string {
   return labCanvasPresentation(rules)
 }
 
+/**
+ * Raylib 2D e 3D: a mesma camada e os mesmos controles do pygame-ce, por cima do WebGL do Raylib.
+ * O jogo desenha o próprio personagem: quem é de jogador é o formato do collider (cor, padrão e
+ * nome pela vaga) até o struct da criança ser vinculado; aí só o anel e o nome. No 3D o movimento
+ * pode ter três eixos (x, y, z) e a camada projeta com a câmera do jogo.
+ */
+export function labRaylibPresentation(rules: RulesArtifact): string {
+  return labCanvasPresentation(rules)
+}
+
 function labCanvasPresentation(rules: RulesArtifact): string {
+  // No mundo 3D o cenário parado e sólido (chão, paredes, rampas) é desenhado pelo jogo da
+  // criança: a camada projetada por cima dele só esconderia a cena. Sensores parados (moedas,
+  // espinhos) continuam na camada: eles mudam pela partida.
   const appearance: PythonCanvasAppearance[] = rules.entities.map((entity) =>
     entity.owner === 'player'
       ? { role: 'player' }
-      : { role: 'item', color: PGZERO_WORLD_COLOR, pattern: 'solid' },
+      : isPythonCanvasScenery(rules.dimension, entity)
+        ? { role: 'item', color: PGZERO_WORLD_COLOR, pattern: 'solid', scenery: true }
+        : { role: 'item', color: PGZERO_WORLD_COLOR, pattern: 'solid' },
   )
   const controls = simulatorControls(rules)
   const moving = controls.movement
     ? rules.actions.find((action) => action.id === controls.movement?.action)
     : undefined
+  // Três eixos só no mundo 3D (Raylib 3D); nas telas 2D, dois.
+  const axes = controls.movement?.axes
   const movement =
-    controls.movement && controls.movement.axes === 2 && moving
-      ? multiplayerActionChannel(moving) === 'movement'
-        ? { action: controls.movement.action, arity: controls.movement.arity, axes: 2 as const }
-        : null
+    controls.movement &&
+    moving &&
+    (axes === 2 || (axes === 3 && rules.dimension === '3d')) &&
+    multiplayerActionChannel(moving) === 'movement'
+      ? { action: controls.movement.action, arity: controls.movement.arity, axes }
       : null
   const buttons = controls.buttons.slice(0, ACTION_KEYS.length)
   return JSON.stringify({
@@ -188,5 +210,7 @@ function labCanvasPresentation(rules: RulesArtifact): string {
 export function labPythonPresentation(engineId: LabPythonEngineId, rules: RulesArtifact): string {
   if (engineId === 'python-pgzero') return labPgzeroPresentation(rules)
   if (engineId === 'python-pygame') return labPygamePresentation(rules)
+  if (engineId === 'python-raylib-2d' || engineId === 'python-raylib-3d')
+    return labRaylibPresentation(rules)
   return labTurtlePresentation(rules)
 }

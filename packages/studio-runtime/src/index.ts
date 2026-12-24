@@ -20,6 +20,12 @@ import {
   STUDIO_PRO_REMOTE_CAPABILITIES,
   type StudioProBuilderEvidence,
 } from '@sistemazero/core/studio'
+import {
+  STUDIO_ROOM_LEASE_PATH,
+  STUDIO_ROOM_SOURCE_PATH,
+  type StudioArtifactContext,
+  type StudioArtifactDecision,
+} from '@sistemazero/core/studio/artifact-authorization'
 import { studioPythonInspectionJobId } from '@sistemazero/core/studio/python-inspection-job'
 import { PYTHON_MISSION_LIMITS } from '@sistemazero/core/studio/python-mission-execution'
 import { STUDIO_PYTHON_VALIDATION_LIMITS } from '@sistemazero/core/studio/python-validation'
@@ -103,6 +109,7 @@ import {
   isPythonSourcePath,
   type PythonSourceJobNamespace,
 } from './python-source-requests'
+import { authorizeArtifact, pinRoomRevision, serveRoomLease, serveRoomSource } from './room-pins'
 import { fetchWithRuntimeTokens, isRuntimeAuthorized, runtimeTokens } from './runtime-auth'
 import {
   parseWorld3dMapRequest,
@@ -193,7 +200,7 @@ export function createStudioRuntimeHandler(
         endpointsKey: string
         token: string
         nextToken?: string
-        check: (playId: string) => Promise<boolean>
+        check: (context: StudioArtifactContext) => Promise<StudioArtifactDecision>
       }
     | undefined
   return {
@@ -558,6 +565,20 @@ export function createStudioRuntimeHandler(
           )
         }
       }
+      // MP-27: as capacidades da sala (assinadas por este Worker; sem token de quem chama).
+      if (
+        url.pathname.startsWith(STUDIO_ROOM_SOURCE_PATH) ||
+        url.pathname.startsWith(STUDIO_ROOM_LEASE_PATH)
+      ) {
+        const secrets = runtimeTokens(env.INTERNAL_TOKEN, env.INTERNAL_TOKEN_NEXT)
+        try {
+          return url.pathname.startsWith(STUDIO_ROOM_SOURCE_PATH)
+            ? await serveRoomSource(request, env.PRO_ARTIFACTS, { secrets, now: Date.now() })
+            : await serveRoomLease(request, env.PRO_ARTIFACTS, { secrets, now: Date.now() })
+        } catch {
+          return new Response(null, { status: 503, headers: { 'Cache-Control': 'no-store' } })
+        }
+      }
       if (url.pathname.startsWith('/v1/published/')) {
         const authorizationEndpoints = [
           env.PUBLICATION_AUTHORIZATION_URL,
@@ -582,8 +603,14 @@ export function createStudioRuntimeHandler(
             ),
           }
         }
+        const check = authorization.check
         try {
-          return await servePublishedArtifact(request, env.PRO_ARTIFACTS, authorization.check)
+          return await servePublishedArtifact(request, env.PRO_ARTIFACTS, (context) =>
+            authorizeArtifact(env.PRO_ARTIFACTS, context, {
+              now: Date.now(),
+              authorizePublic: check,
+            }),
+          )
         } catch {
           return unavailableArtifact()
         }
@@ -647,6 +674,21 @@ export function createStudioRuntimeHandler(
               }),
             )
           }
+          // MP-27: prender a revisão ativa a uma sala nova (o BFF, depois de conferir o autor).
+          if (
+            body &&
+            typeof body === 'object' &&
+            'operation' in body &&
+            body.operation === 'room-pin'
+          )
+            return Response.json(
+              await pinRoomRevision(env.PRO_ARTIFACTS, body, {
+                secret: env.INTERNAL_TOKEN,
+                origin: url.origin,
+                now: Date.now(),
+              }),
+              { headers: { 'Cache-Control': 'no-store' } },
+            )
           if (
             body &&
             typeof body === 'object' &&

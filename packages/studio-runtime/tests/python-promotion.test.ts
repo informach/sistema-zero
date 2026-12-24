@@ -9,6 +9,9 @@ import {
   PYTHON_BINDING_EVIDENCE_FEATURE,
   PYTHON_BOUND_MEMBER_EVIDENCE_FEATURE,
   PYTHON_MULTIPLAYER_PGZERO_FEATURE,
+  PYTHON_MULTIPLAYER_PYGAME_FEATURE,
+  PYTHON_MULTIPLAYER_RAYLIB2D_FEATURE,
+  PYTHON_MULTIPLAYER_RAYLIB3D_FEATURE,
   PYTHON_MULTIPLAYER_TURTLE_FEATURE,
   PYTHON_PINTA_REGIONS_FEATURE,
   PYTHON_PINTA_SCENE_MODULE_PATHS,
@@ -461,6 +464,77 @@ test('pygame-ce opens in the match only over bytes that carry its protected Spri
       'python-pygame',
     ),
   ).toBe(false)
+})
+
+test('Raylib 2D and Raylib 3D open in the match only over bytes that carry their own mark', async () => {
+  const base = [
+    'turtle-compound-shapes',
+    PYTHON_MULTIPLAYER_TURTLE_FEATURE,
+    PYTHON_MULTIPLAYER_PGZERO_FEATURE,
+    PYTHON_MULTIPLAYER_PYGAME_FEATURE,
+  ] as const
+  const asked = { multiplayer: true, multiplayerPgzero: true, multiplayerPygame: true } as const
+  const f = await fixture('staging', [...base])
+  // Pedir o Raylib sobre bytes sem a execução protegida dele é recusado, uma extensão por vez.
+  await expect(
+    preparePythonPromotion({
+      ...f.input,
+      release: { ...f.input.release, ...asked, multiplayerRaylib2d: true },
+    }),
+  ).rejects.toThrow(
+    'A distribuição não contém o recurso Python do Multiplayer do Raylib 2D (python-multiplayer-raylib2d-v1).',
+  )
+  await expect(
+    preparePythonPromotion({
+      ...f.input,
+      release: { ...f.input.release, ...asked, multiplayerRaylib3d: true },
+    }),
+  ).rejects.toThrow(
+    'A distribuição não contém o recurso Python do Multiplayer do Raylib 3D (python-multiplayer-raylib3d-v1).',
+  )
+  // Nunca sem o Multiplayer.
+  await expect(
+    preparePythonPromotion({
+      ...f.input,
+      release: { ...f.input.release, multiplayerRaylib2d: true },
+    }),
+  ).rejects.toThrow()
+  // Bytes com o Raylib 2D sob uma entrada que não pede: o motor abriria sem a revisão.
+  const raylib2d = await fixture('staging', [...base, PYTHON_MULTIPLAYER_RAYLIB2D_FEATURE])
+  await expect(
+    preparePythonPromotion({ ...raylib2d.input, release: { ...raylib2d.input.release, ...asked } }),
+  ).rejects.toThrow(
+    'A distribuição abriria o Raylib 2D na partida, mas a entrada revisada não pede (multiplayerRaylib2d).',
+  )
+  // A marca de uma extensão não vale pela outra.
+  await expect(
+    preparePythonPromotion({
+      ...raylib2d.input,
+      release: {
+        ...raylib2d.input.release,
+        ...asked,
+        multiplayerRaylib2d: true,
+        multiplayerRaylib3d: true,
+      },
+    }),
+  ).rejects.toThrow('(python-multiplayer-raylib3d-v1)')
+  // Com as duas marcas nos bytes e os dois pedidos, a promoção segue.
+  const both = await fixture('staging', [
+    ...base,
+    PYTHON_MULTIPLAYER_RAYLIB2D_FEATURE,
+    PYTHON_MULTIPLAYER_RAYLIB3D_FEATURE,
+  ])
+  await expect(
+    preparePythonPromotion({
+      ...both.input,
+      release: {
+        ...both.input.release,
+        ...asked,
+        multiplayerRaylib2d: true,
+        multiplayerRaylib3d: true,
+      },
+    }),
+  ).resolves.toBeDefined()
 })
 
 test('Multiplayer is refused on bytes without the Python bridge and in the private compiler', async () => {

@@ -131,6 +131,9 @@ export async function runtimeFixtureProject(
       'classic-pgzeroTrava',
       // O esqueleto clássico do pygame-ce (sala online do Multiplayer, MP-41).
       'classic-pygame-update-none',
+      // Os esqueletos clássicos do Raylib 2D e do 3D (sala online do Multiplayer, MP-42/MP-43).
+      'classic-raylibSceneShapes2d',
+      'classic-raylibSceneShapes3d',
       'classic-pinta-world-1x',
     ].includes(name)
   ) {

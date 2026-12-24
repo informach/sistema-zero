@@ -100,9 +100,9 @@ O estado abaixo acompanha a implementação autorizada em 29/11/2026. Dependênc
 | MP-23 | Recuperação durável | 18,20 | [ ] |
 | MP-24 | Múltiplos processos e drain | 20,23 | [ ] |
 | MP-25 | Corte temporal e revogações | 13,14,18,23,24 | [ ] |
-| MP-26 | Todos os players | 10,11,21,25 | [ ] |
-| MP-27 | Revisões retidas no runtime | 18,23,26 | [ ] |
-| MP-28 | Regra de hospedagem sem transição (sem clientes reais) | 10-13,26,27 | [ ] |
+| MP-26 | Todos os players | 10,11,21,25 | [x] [Recibo](../../../qa/multiplayer/MP-26-autorizacao-comum-20261224.md); a regra decide na staging e é observada fora dela |
+| MP-27 | Revisões retidas no runtime | 18,23,26 | [x] [Recibo](../../../qa/multiplayer/MP-27-revisao-retida-20261224.md); código do Worker sem deploy |
+| MP-28 | Regra de hospedagem sem transição (sem clientes reais) | 10-13,26,27 | [ ] [Prévia e ligação prontas](../../../qa/multiplayer/MP-28-regra-de-hospedagem-20261224.md); falta rodar a prévia da staging e mostrá-la à dona |
 | MP-29 | Blocos e JS | 02,03,08 | [x] [Aceite local e revisão](../../../qa/multiplayer/MP-29.md), `9aa81f884` |
 | MP-30 | Catálogo/codecs Python | 08,22,29 | [ ] [Integração parcial e achados](../../../qa/multiplayer/MP-30.md); [namespace e backend comum qualificados](../../../qa/multiplayer/MP-30-sdk-python-20261205.md); [fundação de execução qualificada](../../../qa/multiplayer/MP-30-runtime-fundacao-20261205.md); [referências e adoção Turtle qualificadas](../../../qa/multiplayer/MP-30-turtle-adocao-20261205.md). Donos protegidos, controlador Turtle e entrada privada no interpretador foram qualificados; [composição e correções](../../../qa/multiplayer/MP-30-turtle-instalacao-interpretador-20261205.md). [Composição protegida do Frame Turtle](../../../qa/multiplayer/MP-30-turtle-sessao-frame-20261205.md) qualificada e incorporada. [Supervisor/Worker e callbacks serializados](../../../qa/multiplayer/MP-30-turtle-worker-ciclo-20261205.md) incorporados como componente. [Bootstrap real Turtle e uma execução Pyodide qualificados](../../../qa/multiplayer/MP-30-turtle-bootstrap-pyodide-20261205.md), `51777f1abf`. Entrada real do editor, quatro Frames, aceites completos, demais motores e release permanecem pendentes. [Repasse após parada solicitada](../../../qa/multiplayer/REPASSE-MP30-MP38-20261205.md). |
 | MP-31 | Formato e publicação | 02,08,27,29,30 | [ ] [Persistência local e revisão da integração](../../../qa/multiplayer/integracao-editor-20261202.md) |
@@ -116,8 +116,8 @@ O estado abaixo acompanha a implementação autorizada em 29/11/2026. Dependênc
 | MP-39 | python-turtle | 08,22,30,31,33 | [ ] [Componente local incorporado após revisão](../../../qa/multiplayer/MP-39-revisao-integracao-20261204.md); módulo fornecido, runner e aceite integrado pendentes |
 | MP-40 | python-pgzero | 08,22,30,31,33 | [ ] |
 | MP-41 | python-pygame | 08,22,30,31,33 | [ ] |
-| MP-42 | python-raylib-2d | 08,22,30,31,33 | [ ] |
-| MP-43 | python-raylib-3d | 08,22,30,31,33 | [ ] |
+| MP-42 | python-raylib-2d | 08,22,30,31,33 | [ ] [Laboratório, simulador de quatro telas, sala online e execução protegida do `Vector2`/`Rectangle`](../../../qa/multiplayer/MP-42-RAYLIB-2D-20261223.md) (marca do Core aprovada); release Python, navegador nos três modos, WebKit/toque e nativo (MP-49) pendentes |
+| MP-43 | python-raylib-3d | 08,22,30,31,33 | [ ] [Laboratório, simulador de quatro telas, sala online e execução protegida do `Vector3`, camada projetada](../../../qa/multiplayer/MP-43-RAYLIB-3D-20261223.md) (marca do Core aprovada); release Python, navegador nos três modos, WebKit/toque e nativo (MP-49) pendentes |
 | MP-44 | Pro íntegro | 02,08,31,34-38 | [ ] [Descritor, SDK tipado e alvo pro do harness](../../../qa/multiplayer/MP-44-PRO-20261224.md): cópias dos cinco motores conferidas pelos bytes, compilador e tipos do Monaco no Pro, harness `--target=pro` nos cinco motores e três modos. Falta a ponte no host (prévia, laboratório e sala do Pro no navegador, com a troca das cópias e o build/publicação, MP-50), a prova de ausência de uso que substitua a recusa do MP-02 na remoção do Multiplayer em código manual e o Pro do Mundo 3D, cuja cópia passa do teto de 256 mil caracteres por arquivo. |
 | MP-45 | UI Kids/adulto | 19,21,22,26,34-43 | [ ] |
 | MP-46 | Onboarding patrocinado | 15,19,45 | [ ] |

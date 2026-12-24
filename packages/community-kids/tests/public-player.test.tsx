@@ -264,3 +264,70 @@ describe('perfil publicado na página pública (R09)', () => {
     expect(view.container.querySelector('[data-runtime-profile]')).toBeNull()
   })
 })
+
+describe('jogo guardado pela regra de hospedagem (MP-26)', () => {
+  const dormant = () =>
+    Response.json(
+      {
+        error: {
+          code: 'STUDIO_PLAY_DORMANT',
+          message: 'Este jogo está guardado.',
+          displayState: 'dormant',
+          singlePlayerEnd: '2026-01-01T00:00:00.000Z',
+        },
+      },
+      { status: 403 },
+    )
+
+  test('o /jogar guardado mostra o estado guardado, sem jogo e sem "não encontramos"', async () => {
+    fakeCelular()
+    globalThis.fetch = Object.assign(
+      mock(async () => dormant()),
+      { preconnect: originalFetch.preconnect },
+    )
+    const view = render(<PublicPlayer id="11111111-1111-4111-8111-111111111111" />)
+    expect(await screen.findByText('Este jogo está guardado.')).toBeTruthy()
+    expect(
+      screen.getByText(
+        'O jogo e o link continuam salvos e voltam a abrir quando o acesso de quem criou voltar.',
+      ),
+    ).toBeTruthy()
+    expect(screen.queryByText('Não encontramos este jogo.') === null).toBe(true)
+    expect(view.container.querySelector('iframe') === null).toBe(true)
+    expect(view.container.querySelector('[data-hosting-state="dormant"]') !== null).toBe(true)
+  })
+
+  test('outra recusa 403 continua como erro comum', async () => {
+    fakeCelular()
+    globalThis.fetch = Object.assign(
+      mock(async () => Response.json({ error: { code: 'OUTRA' } }, { status: 403 })),
+      { preconnect: originalFetch.preconnect },
+    )
+    render(<PublicPlayer id="11111111-1111-4111-8111-111111111111" />)
+    expect(await screen.findByText('Não encontramos este jogo.')).toBeTruthy()
+    expect(screen.queryByText('Este jogo está guardado.') === null).toBe(true)
+  })
+
+  test('o player aberto reconfere no fim da cauda e mostra o guardado sem recarregar a página', async () => {
+    fakeCelular()
+    const until = new Date(Date.now() + 150).toISOString()
+    let calls = 0
+    globalThis.fetch = Object.assign(
+      mock(async () => {
+        calls++
+        return calls === 1
+          ? Response.json(
+              { name: 'Meu primeiro jogo' },
+              { headers: { 'X-Studio-Hosting-Until': until } },
+            )
+          : dormant()
+      }),
+      { preconnect: originalFetch.preconnect },
+    )
+    const view = render(<PublicPlayer id="11111111-1111-4111-8111-111111111111" />)
+    await screen.findByRole('button', { name: 'Ocultar controles' })
+    expect(await screen.findByText('Este jogo está guardado.', {}, { timeout: 3_000 })).toBeTruthy()
+    expect(calls).toBe(2)
+    expect(view.container.querySelector('iframe') === null).toBe(true)
+  })
+})

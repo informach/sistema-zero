@@ -450,13 +450,13 @@ test('the runtime visibility callback requires its bearer, checks the Hub and ne
     await (
       await f.routes.studioPublicationAuthorize.POST(request('Bearer runtime-secret-fixture'))
     ).json(),
-  ).toEqual({ visible: true })
+  ).toEqual({ visible: true, allowed: true, revision: null, expiresAt: null })
   f.hide()
   expect(
     await (
       await f.routes.studioPublicationAuthorize.POST(request('Bearer runtime-secret-fixture'))
     ).json(),
-  ).toEqual({ visible: false })
+  ).toEqual({ visible: false, allowed: false, revision: null, expiresAt: null })
 })
 
 test('Pro publication follows the band tools even at Noob, while a team role cannot bypass missing tools', async () => {

@@ -28,9 +28,9 @@ interface StoredArtifact {
 
 /**
  * A cópia conferida do jogo de cada sala (6.5, MP-23), no armazenamento privado e cifrada: as
- * regras (e, no projeto salvo, o projeto e as regras da declaração que a sala entrega a quem tem
- * lugar). A sala só abre depois de a cópia estar gravada e relida. A retomada em outro processo,
- * sem a memória do antigo, relê a cópia pela origem IMUTÁVEL gravada na sala e confere tudo de
+ * regras e o projeto e as regras da declaração que a sala entrega a quem tem lugar (projeto salvo
+ * e publicação). A sala só abre depois de a cópia estar gravada e relida. A retomada em outro
+ * processo, sem a memória do antigo, relê a cópia pela origem IMUTÁVEL gravada na sala e confere tudo de
  * novo: sala, origem, o hash canônico das regras (o mesmo da linha da sala) e o projeto da origem.
  */
 export class DurableRoomArtifacts {
@@ -72,7 +72,7 @@ export class DurableRoomArtifacts {
     this.deps.cipher.openStandalone(read, key)
   }
 
-  /** As regras conferidas da sala; no projeto salvo, o projeto volta à memória deste processo. */
+  /** As regras conferidas da sala; o projeto volta à memória deste processo. */
   async load(input: {
     roomId: string
     origin: RoomOrigin
@@ -104,12 +104,17 @@ export class DurableRoomArtifacts {
       hash !== input.rulesHash
     )
       throw new RoomArtifactUnavailable('mismatch')
-    if (input.origin.kind === 'saved-project') {
+    // O projeto salvo e a publicação (MP-27) voltam do mesmo jeito: o projeto conferido torna à
+    // memória deste processo, sem reler a fonte (a retomada nunca pergunta ao studio-runtime).
+    // No projeto salvo, o projeto ainda tem de ser o da origem. A publicação sem projeto na cópia
+    // (fonte de regras externa, só nos testes) volta só com as regras, como antes da MP-27.
+    if (input.origin.kind === 'saved-project' || content.saved) {
       const saved = content.saved
       if (
         !saved ||
         saved.rulesHash !== input.rulesHash ||
-        saved.project?.id !== input.origin.projectId
+        typeof saved.project?.id !== 'string' ||
+        (input.origin.kind === 'saved-project' && saved.project.id !== input.origin.projectId)
       )
         throw new RoomArtifactUnavailable('mismatch')
       const hold = this.deps.saved.reserve(

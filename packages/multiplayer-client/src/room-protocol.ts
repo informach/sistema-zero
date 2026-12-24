@@ -79,10 +79,32 @@ export interface SavedProjectRoomRequest {
   source: { storageKey: string; url: string }
   parts: { ref: StudioSealedPartRef; storageKey: string; url: string }[]
 }
+/**
+ * MP-27: a sala de um jogo publicado no Mural, na revisão ATIVA presa à sala no studio-runtime. O
+ * BFF confere o autor, pede ao Worker o pin da revisão (`room-pin` de
+ * `@sistemazero/core/studio/artifact-authorization`) e manda aqui as capacidades que o Worker
+ * assinou: a leitura única da fonte e o lease do pin (renovar e soltar). O serviço de salas
+ * pergunta o autor ao Members, lê a fonte, confere revisão e hash e compila ele mesmo.
+ */
 export interface PublicationRoomRequest {
   kind: 'publication'
+  /** O id da publicação (uuid). */
   publicationId: string
-  revision?: string
+  /** A revisão ativa que o pin prendeu (SHA-256 em hex). */
+  revision: string
+  audience: 'kids' | 'adult'
+  pin: {
+    /** A referência da sala no runtime: o uuid que o BFF deriva da chave de criação. */
+    roomId: string
+    /** SHA-256 dos bytes de `source.json` da revisão. */
+    sourceHash: string
+    /** `GET` único e curto da fonte (`/v1/room-sources/<token>`). */
+    sourceUrl: string
+    /** `POST` renova e `DELETE` solta o pin (`/v1/room-leases/<token>`). */
+    leaseUrl: string
+    /** Até quando o pin vale sem renovação (ms desde a época). */
+    leaseUntil: number
+  }
 }
 export type RoomOriginRequest = SavedProjectRoomRequest | PublicationRoomRequest
 

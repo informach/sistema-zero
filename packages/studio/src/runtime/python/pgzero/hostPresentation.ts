@@ -9,8 +9,13 @@
  *
  * A animação é só desta tela: a pose mostrada desliza até a nova em pouco tempo (`glide`) ou pula
  * (`snap`, teleporte); o que vale para a partida é sempre a pose que o anfitrião mandou.
+ *
+ * A mesma camada serve ao pygame-ce e ao Raylib (MP-41 a MP-43), que desenham o personagem
+ * vinculado nos pixels do jogo. No Raylib quem desenha a camada passa o espaço do jogo
+ * (`PgzeroHostSpace`): a Camera2D do último quadro pintado (2D) ou a projeção da câmera 3D dele.
  */
 import { PygameNativeAppearanceError, readPygameNativeAppearance } from '../pygame/nativeAppearance'
+import { RaylibNativeAppearanceError, readRaylibNativeAppearance } from '../raylib/nativeAppearance'
 import {
   PGZERO_NATIVE_MODEL_LIMITS,
   PgzeroNativeAppearanceError,
@@ -27,7 +32,23 @@ import {
 
 export type PgzeroHostActor = Omit<Extract<PgzeroPresentationOperation, { op: 'actor' }>, 'op'>
 type View = { zoom: 1 | 2; x: number; y: number }
-type Pose = { x: number; y: number; angle: number }
+type Pose = { x: number; y: number; z: number; angle: number }
+
+/**
+ * O espaço do jogo em que a camada desenha (Raylib). `matrix`: a Camera2D do jogo, [a, b, c, d, e,
+ * f] de `CanvasRenderingContext2D.transform`, em pixels do jogo. `project`: a câmera 3D do jogo;
+ * leva um ponto do mundo (unidades, y para cima) para pixels do jogo a partir do canto, com quantos
+ * pixels mede uma unidade ali, ou `null` se o ponto está atrás da câmera.
+ */
+export type PgzeroHostSpace =
+  | { readonly matrix: readonly [number, number, number, number, number, number] }
+  | {
+      readonly project: (
+        x: number,
+        y: number,
+        z: number,
+      ) => { readonly x: number; readonly y: number; readonly scale: number } | null
+    }
 
 export interface PgzeroHostPresentationCounts {
   readonly layer: number
@@ -92,7 +113,14 @@ export interface PgzeroHostPresentation {
     height: number,
     now: number,
     cssScale?: number,
+    space?: PgzeroHostSpace,
   ): boolean
+  /**
+   * Raylib: com a vista "seguir" (a escolha desta tela ou a concessão do dono), o ponto do próprio
+   * ator, para a câmera do jogo acompanhá-lo (no 2D, pixels a partir do centro e `z` 0; no 3D, o
+   * ponto do mundo). `null` sem seguir ou sem o próprio ator.
+   */
+  follow(now: number): { readonly x: number; readonly y: number; readonly z: number } | null
   /** O placar e o aviso, em texto (para leitores de tela). */
   text(): string
   /**
@@ -121,6 +149,12 @@ export interface PgzeroHostPresentation {
    * mesmas regras de `adopt`: camada atual, ator presente, um Sprite por ator.
    */
   adoptSprite(layer: number, id: number, raw: string): PgzeroNativeBinding
+  /**
+   * Raylib (MP-42/MP-43): o ator `id` da camada `layer` passa a ser o struct vinculado da criança
+   * (o modelo de `raylib/nativeAppearance.ts`). Como no pygame-ce, o jogo desenha o personagem na
+   * pose confirmada e a camada deixa de pintar o corpo dele (fica o anel e o nome).
+   */
+  adoptRaylib(layer: number, id: number, raw: string): PgzeroNativeBinding
   dispose(): void
 }
 
@@ -190,12 +224,18 @@ export function createPgzeroHostPresentation(
     const adoption = adoptions.get(id)
     return adoption && adoption.layer === layer && actors.has(id) ? adoption : undefined
   }
-  function adoptWith(at: number, id: number, raw: string, kind: 'actor' | 'sprite') {
+  function adoptWith(at: number, id: number, raw: string, kind: 'actor' | 'sprite' | 'raylib') {
     const fail = (): never => {
-      throw kind === 'actor' ? new PgzeroNativeAppearanceError() : new PygameNativeAppearanceError()
+      throw kind === 'actor'
+        ? new PgzeroNativeAppearanceError()
+        : kind === 'sprite'
+          ? new PygameNativeAppearanceError()
+          : new RaylibNativeAppearanceError()
     }
     const read = (source: string) => {
       if (kind === 'actor') return readPgzeroNativeAppearance(source)
+      if (kind === 'raylib')
+        return { actorId: readRaylibNativeAppearance(source).objectId, imageId: null }
       return { actorId: readPygameNativeAppearance(source).spriteId, imageId: null }
     }
     if (disposed || at !== layer || !layer || !actors.has(id) || adoptions.get(id)?.layer === layer)
@@ -272,15 +312,17 @@ export function createPgzeroHostPresentation(
 
   function poseOf(id: number, actor: PgzeroHostActor, at: number): Pose {
     const glide = glides.get(id)
-    if (!glide) return { x: actor.x, y: actor.y, angle: actor.angle }
+    const z = actor.z ?? 0
+    if (!glide) return { x: actor.x, y: actor.y, z, angle: actor.angle }
     const t = Math.min(1, (at - glide.start) / PGZERO_GLIDE_MS)
     if (t >= 1) {
       glides.delete(id)
-      return { x: actor.x, y: actor.y, angle: actor.angle }
+      return { x: actor.x, y: actor.y, z, angle: actor.angle }
     }
     return {
       x: lerp(glide.from.x, actor.x, t),
       y: lerp(glide.from.y, actor.y, t),
+      z: lerp(glide.from.z, z, t),
       angle: glide.from.angle + turn(glide.from.angle, actor.angle) * t,
     }
   }
@@ -391,7 +433,12 @@ export function createPgzeroHostPresentation(
             if (before && actor.move === 'glide') {
               // Parte de onde está agora na tela (no meio de um deslize, dali mesmo).
               const from = poseOf(actor.id, before, at)
-              if (from.x !== actor.x || from.y !== actor.y || from.angle !== actor.angle)
+              if (
+                from.x !== actor.x ||
+                from.y !== actor.y ||
+                from.z !== (actor.z ?? 0) ||
+                from.angle !== actor.angle
+              )
                 nextGlides.set(actor.id, { from, start: at })
             } else nextGlides.delete(actor.id)
             nextActors.set(actor.id, actor)
@@ -438,8 +485,9 @@ export function createPgzeroHostPresentation(
       notice,
       view: { ...view },
     }),
-    draw(ctx, width, height, at, cssScale = 1) {
+    draw(ctx, width, height, at, cssScale = 1, space) {
       if (disposed || !layer) return false
+      const project = space && 'project' in space ? space.project : null
       // Nunca menor que 12 (nomes) e 14 (placar) pixels da página.
       const scale = Number.isFinite(cssScale) && cssScale > 0 ? cssScale : 1
       const labelSize = Math.max(12, Math.round(12 / scale))
@@ -448,16 +496,39 @@ export function createPgzeroHostPresentation(
       const hudLine = Math.round(hudSize * 1.43)
       ctx.save()
       try {
-        ctx.translate(width / 2, height / 2)
-        if (view.zoom !== 1) ctx.scale(view.zoom, view.zoom)
-        ctx.translate(-view.x, -view.y)
+        if (!project) {
+          // A Camera2D do jogo (Raylib 2D) leva o mundo do jogo para a tela, como no desenho dele.
+          // Com o espaço do jogo, a vista "seguir" é a câmera do jogo (`follow`), não um zoom só
+          // da camada: o personagem que o jogo desenha e o anel dele andam juntos.
+          if (space && 'matrix' in space) ctx.transform(...space.matrix)
+          ctx.translate(width / 2, height / 2)
+          if (!space) {
+            if (view.zoom !== 1) ctx.scale(view.zoom, view.zoom)
+            ctx.translate(-view.x, -view.y)
+          }
+        }
         const ordered = [...actors.values()].sort((a, b) => a.id - b.id)
         const poses = new Map<number, Pose>()
+        /** No 3D, cada ator na tela: o ponto projetado e o tamanho em pixels ali (sem giro). */
+        const shown = new Map<number, PgzeroHostActor>()
         for (const actor of ordered) {
           if (!actor.visible) continue
-          const pose = poseOf(actor.id, actor, at)
+          const world = poseOf(actor.id, actor, at)
+          let pose = world
+          let drawn = actor
+          if (project) {
+            const point = project(world.x, world.y, world.z)
+            if (!point || !Number.isFinite(point.scale) || point.scale <= 0) continue
+            pose = { x: point.x, y: point.y, z: 0, angle: 0 }
+            drawn = {
+              ...actor,
+              w: Math.max(2, actor.w * point.scale),
+              h: Math.max(2, actor.h * point.scale),
+            }
+          }
           poses.set(actor.id, pose)
-          drawActor(ctx, actor, pose)
+          shown.set(actor.id, drawn)
+          drawActor(ctx, drawn, pose)
         }
         // Posições próximas não podem esconder a identidade da pessoa atrás de outro nome.
         // A ordem por id mantém a mesma disposição ao reaplicar o mesmo estado.
@@ -465,9 +536,10 @@ export function createPgzeroHostPresentation(
         ctx.textAlign = 'center'
         ctx.textBaseline = 'top'
         const labels: { left: number; right: number; top: number; bottom: number }[] = []
-        for (const actor of ordered) {
-          const pose = poses.get(actor.id)
-          if (!pose || !actor.label) continue
+        for (const original of ordered) {
+          const pose = poses.get(original.id)
+          const actor = shown.get(original.id)
+          if (!pose || !actor?.label) continue
           const half = ctx.measureText(actor.label).width / 2 + 3
           const left = pose.x - half
           const right = pose.x + half
@@ -521,6 +593,15 @@ export function createPgzeroHostPresentation(
         ctx.restore()
       }
       return glides.size > 0
+    },
+    follow(at) {
+      if (disposed || !layer || view.zoom !== 2) return null
+      for (const actor of actors.values())
+        if (actor.ring !== null && actor.visible) {
+          const pose = poseOf(actor.id, actor, at)
+          return { x: pose.x, y: pose.y, z: pose.z }
+        }
+      return null
     },
     text: () =>
       disposed || !layer
@@ -586,6 +667,9 @@ export function createPgzeroHostPresentation(
     },
     adoptSprite(at, id, raw) {
       return adoptWith(at, id, raw, 'sprite')
+    },
+    adoptRaylib(at, id, raw) {
+      return adoptWith(at, id, raw, 'raylib')
     },
     subscribeInput(listener) {
       if (disposed) return () => {}

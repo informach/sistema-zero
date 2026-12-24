@@ -17,6 +17,7 @@ import { createMultiplayerRig, type MultiplayerRig } from '../helpers/rig'
 import {
   key,
   publicationBinding,
+  publicationRequest,
   RegisteredPublications,
   refusalCode,
   roomService,
@@ -89,7 +90,7 @@ async function setup() {
     publicationBinding({ accountId: host.accountId, profileId: host.subjectId }),
   )
   const room = await rooms.create(host, {
-    origin: { kind: 'publication', publicationId: binding.publicationId },
+    origin: publicationRequest(binding),
     idempotencyKey: key(),
   })
   // A sala aberta (saguão): adiantar o relógio não a fecha por reserva vencida, então os prazos
@@ -449,7 +450,7 @@ dbTest(
       publicationBinding({ accountId: host.accountId, profileId: hostingId }),
     )
     await rooms.create(hosting, {
-      origin: { kind: 'publication', publicationId: own.publicationId },
+      origin: publicationRequest(own),
       idempotencyKey: key(),
     })
     // Bloqueada sem a saída gravada (o aviso da expulsão se perdeu): continua "conectada" no banco.
@@ -696,7 +697,7 @@ dbTest(
       publicationBinding({ accountId: stranger.accountId, profileId: stranger.subjectId }),
     )
     const other = await rooms.create(stranger, {
-      origin: { kind: 'publication', publicationId: own.publicationId },
+      origin: publicationRequest(own),
       idempotencyKey: key(),
     })
     await store.open(other.roomId)

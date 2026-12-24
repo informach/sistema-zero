@@ -18,11 +18,13 @@ Aplicam-se as restrições do plano principal. Não contornar hibernação com U
 
 ## MP-26 · Autorização comum em todos os players hospedados
 
+**Estado (24/12/2026):** implementada na branch `feat/multiplayer-mp26-28-20261224`, com o CI completo verde no SHA do recibo. A regra comum (T + 12 meses) pergunta ao Members antes de todo player hospedado: `/jogar` com e sem histórico, Python, Pro, remix, ambiente Python público e a URL direta dos arquivos Pro. Ela decide só na staging (`hostedPlayRuleMode`); fora dela é observada. As MP-10/11 foram requalificadas pela Etapa 5: o dono vem do post do Hub e do registro dos perfis, e as fontes são as do Members de hoje. [Recibo](../../../qa/multiplayer/MP-26-autorizacao-comum-20261224.md).
+
 **Depende de:** MP-10, MP-11, MP-21, MP-25. **Produz:** `authorizeHostedPlay(input):Promise<HostedPlayDecision>`, com `{allowed,binding,execution,artifactAccess,displayState}`; `artifactAccess` é capacidade curta, interna ao host.
 
 **Arquivos:** criar `packages/member-shell/src/server/studio-hosted-play.ts`, `tests/studio-hosted-play.test.ts`; modificar `packages/member-shell/src/routes/studio.ts`, `studio-public-runtime.ts`, `server/studio-public-python.ts`, `studio-publication.ts`, `server/clients.ts`, `components/creator/{public-player,public-stage}.tsx`, `packages/community-kids/src/app/jogar/[id]/page.tsx`, `components/kids/public-player.tsx`, `packages/familia/src/app/jogar/[id]/page.tsx`; ampliar integração da autorização em Members.
 
-- [ ] Testar indisponibilidade financeira em fallback e link direto:
+- [x] Testar indisponibilidade financeira em fallback e link direto:
 
 ```ts
 test('falha de versões não executa snapshot sem direito', async () => {
@@ -34,17 +36,19 @@ test('falha de versões não executa snapshot sem direito', async () => {
 ```
 
 Fixture usa os handlers reais e um snapshot sintético com marcador único. Conferir também ausência de bootstrap executável e chamada runtime autorizada.
-- [ ] Rodar testes novos em member-shell; inserir política antes de qualquer artefato executável ou fallback classic/Python/Pro. Resolver revisão, visibilidade e dono uma vez pelo contrato confiável; contar visita/jogada apenas após autorização correspondente. Não exigir assinatura do visitante para jogo de autor autorizado.
-- [ ] Integrar estado guardado, retorno de acesso e ações do responsável. Artefato protegido não usa cache público que sobreviva ao direito; shell/capa podem ter cache sem executar código. Tokens de execução curtos e revalidação controlam players já abertos, inclusive individuais no fim de T+12 meses.
-- [ ] Rodar testes de publicação, Python público e public-player Kids/adulto, cobrindo link antigo, URL direta, preview de capa e visitante. Verificar fontes acessíveis ao autor conforme sua política de guarda, sem confundir isso com hospedagem ilimitada. Registrar MP-26 e comitar.
+- [x] Rodar testes novos em member-shell; inserir política antes de qualquer artefato executável ou fallback classic/Python/Pro. Resolver revisão, visibilidade e dono uma vez pelo contrato confiável; contar visita/jogada apenas após autorização correspondente. Não exigir assinatura do visitante para jogo de autor autorizado.
+- [x] Integrar estado guardado, retorno de acesso e ações do responsável. Artefato protegido não usa cache público que sobreviva ao direito; shell/capa podem ter cache sem executar código. Tokens de execução curtos e revalidação controlam players já abertos, inclusive individuais no fim de T+12 meses.
+- [x] Rodar testes de publicação, Python público e public-player Kids/adulto, cobrindo link antigo, URL direta, preview de capa e visitante. Verificar fontes acessíveis ao autor conforme sua política de guarda, sem confundir isso com hospedagem ilimitada. Registrar MP-26 e comitar.
 
 ## MP-27 · Revisão retida e autorização de artefatos no Worker
+
+**Estado (24/12/2026):** código implementado com o CI completo verde: contexto tipado no Worker, pin por sala com capacidades assinadas, coletor que respeita os pins, origem `publication` no serviço de salas com o lease durável e a sala da publicação no BFF. O deploy do studio-runtime fica para quem faz os deploys dele. Ordem: BFFs antes do Worker. [Recibo](../../../qa/multiplayer/MP-27-revisao-retida-20261224.md).
 
 **Depende de:** MP-18, MP-23, MP-26. **Produz:** `authorizeArtifact({playId,revision,roomId,generation,rightsEpoch,capability}):Promise<ArtifactDecision>`; decisão só permite a revisão precisa autorizada.
 
 **Arquivos:** modificar `packages/studio-runtime/src/{index,worker,publications,classic-shell,python-distributions}.ts`, `packages/member-shell/src/server/studio-publication-snapshot.ts`, `studio-publication-cleanup.ts`; criar `packages/studio-runtime/tests/retained-room-revision.test.ts` e referências duráveis de revisão em Multiplayer.
 
-- [ ] Testar publicação de r2 enquanto sala continua em r1:
+- [x] Testar publicação de r2 enquanto sala continua em r1:
 
 ```ts
 test('somente a sala válida conserva acesso à revisão antiga', async () => {
@@ -57,11 +61,13 @@ test('somente a sala válida conserva acesso à revisão antiga', async () => {
 ```
 
 Matcher de status é helper de teste definido no rig, comparando `Response.status`; não propriedade de fetch nativo.
-- [ ] Rodar testes Worker; substituir autorização booleana limitada a activeRevision por contexto tipado e validação S2S em endpoint fixo sem redirects/cookies. Revisão retida precisa de referência de sala válida e direitos atuais; não liberar histórico inteiro.
-- [ ] Persistir pin de artefato por sala e remover idempotentemente no encerramento. GC só apaga revisão sem sala, export/rollback retido ou publicação ativa; recibo e fontes seguem sua política própria. R2/worker não expõem bucket executável público como caminho alternativo.
-- [ ] Rodar `publications`, `classic-publications`, `python-publications` e novo teste; invalidar cache após direito/visibilidade e validar corrida close/GC/restore. Gerar e conferir `validation-profile` se formato admitido mudou. Registrar MP-27 e comitar.
+- [x] Rodar testes Worker; substituir autorização booleana limitada a activeRevision por contexto tipado e validação S2S em endpoint fixo sem redirects/cookies. Revisão retida precisa de referência de sala válida e direitos atuais; não liberar histórico inteiro.
+- [x] Persistir pin de artefato por sala e remover idempotentemente no encerramento. GC só apaga revisão sem sala, export/rollback retido ou publicação ativa; recibo e fontes seguem sua política própria. R2/worker não expõem bucket executável público como caminho alternativo.
+- [x] Rodar `publications`, `classic-publications`, `python-publications` e novo teste; invalidar cache após direito/visibilidade e validar corrida close/GC/restore. Gerar e conferir `validation-profile` se formato admitido mudou. Registrar MP-27 e comitar.
 
 ## MP-28 · Regra de hospedagem sem transição (sem clientes reais)
+
+**Estado (24/12/2026):** a prévia somente leitura (`scripts/multiplayer/preview-hosting-rule.ts`) e a ligação da regra na staging (`hostedPlayRuleMode`, sem variável nova) estão prontas, com o CI verde. Falta rodar a prévia com as leituras da staging e mostrá-la à dona antes de levar o código à staging. [Recibo](../../../qa/multiplayer/MP-28-regra-de-hospedagem-20261224.md).
 
 **Decisão da dona (23/12/2026):** a plataforma não tem pagantes reais. Só existem contas de teste (a dona e o marido), e as crianças são testadoras convidadas que não pagaram nada. Não há legado a migrar, ninguém a avisar e nenhuma decisão comercial ou comunicação a preparar. O Multiplayer nunca foi para produção. Esta MP trata só dos jogos INDIVIDUAIS já publicados no Mural diante da regra de hospedagem (T + 12 meses).
 
@@ -69,10 +75,10 @@ Matcher de status é helper de teste definido no rig, comparando `Response.statu
 
 **Arquivos:** criar `scripts/multiplayer/preview-hosting-rule.ts` e `docs/qa/multiplayer/MP-28-*.md`; consumir o inventário da MP-10, sem reescrever contratos anteriores.
 
-- [ ] Prévia somente leitura: listar, por conta e por publicação, o que ficaria no ar, o que adormeceria e por quê (fonte e T). Caso ambíguo (sem fonte, sem dono comprovado) aparece como ambíguo, sem prazo fabricado.
-- [ ] Nada é apagado: publicação adormecida guarda fonte, capa e endereço e volta igual ao renovar (mesmo hash e URL).
+- [x] Prévia somente leitura: listar, por conta e por publicação, o que ficaria no ar, o que adormeceria e por quê (fonte e T). Caso ambíguo (sem fonte, sem dono comprovado) aparece como ambíguo, sem prazo fabricado.
+- [x] Nada é apagado: publicação adormecida guarda fonte, capa e endereço e volta igual ao renovar (mesmo hash e URL).
 - [ ] Mostrar a prévia da staging à dona antes de ligar a regra lá; produção só quando ela pedir.
-- [ ] Registrar MP-28 e comitar.
+- [x] Registrar MP-28 e comitar.
 
 ## MP-29 · Paleta, blocos e ida/volta JavaScript
 

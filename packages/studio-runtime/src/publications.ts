@@ -28,6 +28,12 @@ import {
   studioPythonRecipeMatchesProject,
   validStudioArtifactPath,
 } from '@sistemazero/core/studio'
+import {
+  STUDIO_PUBLIC_ARTIFACT_DECISION_MS,
+  type StudioArtifactContext,
+  type StudioArtifactDecision,
+  StudioPublicArtifactAuthorizationReplySchema,
+} from '@sistemazero/core/studio/artifact-authorization'
 import { pythonExternalDependenciesIssue } from '@sistemazero/core/studio/python-dependency-policy'
 import {
   type ArtifactBucket,
@@ -36,6 +42,7 @@ import {
   sha256,
   unavailableArtifact,
 } from './artifacts'
+import { deleteRoomPins, listRoomPins } from './room-pins-store'
 import { fetchWithRuntimeTokens, runtimeTokens } from './runtime-auth'
 
 /** R2 conditional writes serialize pointer changes without an application-local lock. */
@@ -161,6 +168,21 @@ async function readState(bucket: PublicationBucket, playId: string) {
   }
   return { state, etag: stored.etag }
 }
+/** MP-27: a leitura do registro para os pins da sala (o mesmo leitor de todo o resto). */
+export async function readPublicationState(bucket: PublicationBucket, playId: string) {
+  const saved = await readState(bucket, playId)
+  return saved
+    ? {
+        disabled: saved.state.disabled,
+        activeRevision: saved.state.activeRevision,
+        revisions: saved.state.revisions.map((revision) => ({
+          id: revision.id,
+          sourceHash: revision.sourceHash,
+        })),
+      }
+    : null
+}
+
 function view(state: StoredPublication): StudioPublication {
   const result = {
     playId: state.playId,
@@ -707,6 +729,8 @@ export async function purgePublication(
   const page = await bucket.list({ prefix, limit: 1000 })
   const keys = ownedKeys(page.objects, prefix)
   if (keys.length) await bucket.delete(keys)
+  // MP-27: a moderação também solta as salas presas a este jogo (nada fica para ler).
+  await deleteRoomPins(bucket, playId)
   return { deleted: true as const }
 }
 
@@ -772,6 +796,7 @@ export async function retirePublicationReservation(
   const page = await bucket.list({ prefix, limit: 1000 })
   const keys = ownedKeys(page.objects, prefix)
   if (keys.length) await bucket.delete(keys)
+  await deleteRoomPins(bucket, input.playId)
   if (page.truncated)
     throw new PublicationError(409, 'A retirada dos arquivos ainda está em andamento.')
   return { deleted: true as const }
@@ -815,6 +840,11 @@ const COLLECTABLE_REVISION_OBJECT = /^published\/([a-f0-9-]{36})\/([a-f0-9]{64})
  * runtimes are deliberately NOT collected here. Collecting them would need a reference
  * inventory across every owner (catalog configuration, Members/Hub projects, previews)
  * plus its own grace/fence protocol; until such an inventory exists they are retained.
+ *
+ * MP-27: a revisão presa por uma sala aberta (pin dentro do prazo) também fica, mesmo fora do
+ * histórico. O registro é lido ANTES dos pins: um pin novo só nasce sobre uma revisão que o
+ * registro ainda tem (e é conferido de novo depois de gravado), então uma corrida com o coletor
+ * nunca apaga a revisão de uma sala. Pins vencidos saem na mesma rodada; pin ilegível segura tudo.
  */
 export async function collectPublicationGarbage(bucket: PublicationBucket, now = Date.now()) {
   const checkpoint = await bucket.get(GC_CURSOR_KEY)
@@ -831,6 +861,7 @@ export async function collectPublicationGarbage(bucket: PublicationBucket, now =
   })
   const retained = new Map<string, ReturnType<typeof publicationRetention> | 'unreadable'>()
   const remove: string[] = []
+  const expiredPins: string[] = []
   let unreadable = 0
   for (const file of page.objects) {
     const match = COLLECTABLE_REVISION_OBJECT.exec(file.key)
@@ -846,7 +877,11 @@ export async function collectPublicationGarbage(bucket: PublicationBucket, now =
     if (!retention) {
       try {
         const saved = await readState(bucket, playId)
+        const pins = await listRoomPins(bucket, playId, now)
+        if (pins.unreadable) throw new Error('Pin ilegível')
         retention = publicationRetention(saved?.state.revisions ?? [])
+        for (const pin of pins.valid) retention.revisions.add(pin.revision)
+        expiredPins.push(...pins.expired)
       } catch {
         // Fail closed and keep going: an unreadable record proves nothing about its
         // history, and one bad record must not stall collection of every later page.
@@ -858,6 +893,7 @@ export async function collectPublicationGarbage(bucket: PublicationBucket, now =
     if (retention !== 'unreadable' && !retention.revisions.has(match[2])) remove.push(file.key)
   }
   if (remove.length) await bucket.delete(remove)
+  if (expiredPins.length) await bucket.delete(expiredPins)
   // Commit after deletion; failed batches are safe to repeat. Concurrent cron
   // runs can repeat work, but neither can remove a referenced immutable revision.
   await bucket.put(
@@ -926,6 +962,22 @@ export async function currentPublishedSource(bucket: PublicationBucket, playId: 
 }
 
 /**
+ * MP-27: a fonte de UMA revisão exata (a da sala), conferida pelo mesmo leitor das outras.
+ * Quem chama já decidiu que pode (`authorizeArtifact`); aqui só a revisão do registro.
+ */
+export async function revisionPublishedSource(
+  bucket: PublicationBucket,
+  playId: string,
+  revisionId: string,
+) {
+  const saved = await readState(bucket, playId)
+  if (!saved || saved.state.disabled) return null
+  const revision = saved.state.revisions.find((r) => r.id === revisionId)
+  if (!revision) return null
+  return { source: await readSource(bucket, playId, revision), sourceHash: revision.sourceHash }
+}
+
+/**
  * Whether a link has a publication record and whether its author disabled it. Lets the
  * player tell "no history yet" (serve the first snapshot) from "link turned off" (404).
  */
@@ -940,11 +992,17 @@ export async function currentPublishedPublication(bucket: PublicationBucket, pla
   return saved && !saved.state.disabled ? view(saved.state) : null
 }
 
-/** Every request is gated; conditional 304 responses cannot bypass moderation or rollback. */
+/**
+ * Every request is gated; conditional 304 responses cannot bypass moderation or rollback.
+ * MP-27: a pergunta leva o contexto tipado (`public-play`, a revisão exata) e a decisão só vale
+ * para essa revisão e dentro do prazo dela. Nada é guardado entre pedidos: mudou o direito ou a
+ * visibilidade, o pedido seguinte já recebe a resposta nova.
+ */
 export async function servePublishedArtifact(
   request: Request,
   bucket: PublicationBucket,
-  authorize: (playId: string) => Promise<boolean>,
+  authorize: (context: StudioArtifactContext) => Promise<StudioArtifactDecision>,
+  now: () => number = Date.now,
 ): Promise<Response> {
   const url = new URL(request.url)
   const match = /^\/v1\/published\/([a-f0-9-]{36})\/([a-f0-9]{64})\/(.+)$/.exec(url.pathname)
@@ -963,9 +1021,18 @@ export async function servePublishedArtifact(
     saved.state.python ||
     saved.state.classic ||
     saved.state.disabled ||
-    saved.state.activeRevision !== revisionId ||
-    !(await authorize(playId))
+    saved.state.activeRevision !== revisionId
   )
+    return unavailableArtifact()
+  const decision = await authorize({
+    capability: 'public-play',
+    playId,
+    revision: revisionId,
+    roomId: null,
+    generation: null,
+    rightsEpoch: null,
+  })
+  if (!decision.allowed || decision.revision !== revisionId || decision.expiresAt <= now())
     return unavailableArtifact()
   const prefix = publishedRevisionPrefix(playId, revisionId)
   const stored = await bucket.get(`${prefix}manifest.json`)
@@ -989,21 +1056,39 @@ export async function servePublishedArtifact(
   })
 }
 
-/** The endpoint is configuration, never a URL taken from a project or request. No redirect or cookies. */
+/**
+ * The endpoint is configuration, never a URL taken from a project or request. No redirect or
+ * cookies. MP-27: the body is the typed context and the reply must name the same revision; a
+ * legacy host reply `{ visible: true }` (before the typed contract) is honoured only for the
+ * active revision it always covered, with the same short window.
+ */
 export function createPublicationAuthorizer(
   endpoint: string | readonly string[] | undefined,
   token: string,
   fetchImpl: (url: string, init?: RequestInit) => Promise<Response> = fetch,
   nextToken?: string,
+  now: () => number = Date.now,
 ) {
   const endpoints = Object.freeze(typeof endpoint === 'string' ? [endpoint] : [...(endpoint ?? [])])
-  const pending = new Map<string, Promise<boolean>>()
-  return (playId: string): Promise<boolean> => {
-    if (endpoints.length === 0 || !token || !isStudioPublicationId(playId))
-      return Promise.resolve(false)
-    const current = pending.get(playId)
+  const pending = new Map<string, Promise<StudioArtifactDecision>>()
+  return (context: StudioArtifactContext): Promise<StudioArtifactDecision> => {
+    const denied: StudioArtifactDecision = {
+      allowed: false,
+      revision: context.revision,
+      expiresAt: null,
+    }
+    if (
+      context.capability !== 'public-play' ||
+      endpoints.length === 0 ||
+      !token ||
+      !isStudioPublicationId(context.playId) ||
+      !isStudioPublicationHash(context.revision)
+    )
+      return Promise.resolve(denied)
+    const key = `${context.playId}:${context.revision}`
+    const current = pending.get(key)
     if (current) return current
-    if (pending.size >= 1000) return Promise.resolve(false)
+    if (pending.size >= 1000) return Promise.resolve(denied)
     const controllers = endpoints.map(() => new AbortController())
     const result = Promise.resolve()
       .then(() =>
@@ -1020,7 +1105,7 @@ export function createPublicationAuthorizer(
                   Authorization: `Bearer ${token}`,
                   'Content-Type': 'application/json',
                 },
-                body: JSON.stringify({ playId }),
+                body: JSON.stringify({ version: 1, context }),
                 signal: AbortSignal.any([AbortSignal.timeout(5000), controllers[index]!.signal]),
               },
               runtimeTokens(token, nextToken),
@@ -1030,21 +1115,45 @@ export function createPublicationAuthorizer(
               void response.body?.cancel().catch(() => {})
               throw new Error('Publication authorization unavailable')
             }
-            const value = object(await readJsonBodyWithLimit(response, 1024))
-            if (value.visible !== true) throw new Error('Publication is not visible')
-            return true
+            const raw = await readJsonBodyWithLimit(response, 1024)
+            const at = now()
+            const typed = StudioPublicArtifactAuthorizationReplySchema.safeParse(raw)
+            if (typed.success) {
+              const reply = typed.data
+              if (
+                !reply.visible ||
+                !reply.allowed ||
+                reply.revision !== context.revision ||
+                reply.expiresAt === null ||
+                reply.expiresAt <= at
+              )
+                throw new Error('Publication is not authorized')
+              return {
+                allowed: true as const,
+                revision: context.revision,
+                expiresAt: Math.min(reply.expiresAt, at + STUDIO_PUBLIC_ARTIFACT_DECISION_MS),
+              }
+            }
+            const legacy = object(raw)
+            if (Object.keys(legacy).length !== 1 || legacy.visible !== true)
+              throw new Error('Publication is not visible')
+            return {
+              allowed: true as const,
+              revision: context.revision,
+              expiresAt: at + STUDIO_PUBLIC_ARTIFACT_DECISION_MS,
+            }
           }),
         )
           .then((approved) => {
             for (const controller of controllers) controller.abort()
-            return approved
+            return approved as StudioArtifactDecision
           })
-          .catch(() => false),
+          .catch(() => denied),
       )
       .finally(() => {
-        pending.delete(playId)
+        pending.delete(key)
       })
-    pending.set(playId, result)
+    pending.set(key, result)
     return result
   }
 }

@@ -8,6 +8,7 @@ import { createMultiplayerRig, type MultiplayerRig } from '../helpers/rig'
 import {
   key,
   publicationBinding,
+  publicationRequest,
   RegisteredPublications,
   refusalCode,
   roomService,
@@ -56,7 +57,7 @@ async function setup() {
   const store = new RoomRuntimeStore({ db: rig.db.orm, clock: rig.clock.now, processId })
   const binding = publications.register(publicationBinding())
   const created = await rooms.create(teamActor(), {
-    origin: { kind: 'publication', publicationId: binding.publicationId },
+    origin: publicationRequest(binding),
     idempotencyKey: key(),
   })
   return { rig, rooms, store, created, end, processId }

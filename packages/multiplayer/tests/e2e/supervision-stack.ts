@@ -27,7 +27,7 @@ import race2d from '../../../multiplayer-sim/tests/fixtures/2d-race.json'
 import type { MultiplayerActor } from '../../src/domain/actor'
 import type { PlayPeople } from '../../src/domain/ports/play-people.port'
 import { jwtFor, startGateway } from '../helpers/gateway-process'
-import { key, teamActor } from '../helpers/room-service'
+import { key, publicationRequest, teamActor } from '../helpers/room-service'
 import { manifestFor, Player, post, startRooms } from '../helpers/rooms-app'
 
 // As rotas dos BFFs são do servidor do Next (`server-only`); aqui o processo já é o servidor.
@@ -112,7 +112,7 @@ async function openRoom(author: MultiplayerActor, accountId: string, title: stri
     harness,
     '/v1/rooms',
     author,
-    { origin: { kind: 'publication', publicationId: binding.publicationId } },
+    { origin: publicationRequest(binding) },
     { 'idempotency-key': key() },
   )
   if (created.status !== 201) throw new Error(`sala recusada: ${created.body.error?.code}`)

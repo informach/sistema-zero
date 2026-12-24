@@ -90,8 +90,20 @@ describe('laboratório do Multiplayer: insumos', () => {
     expect(isLabPythonEngine('python-pgzero')).toBe(true)
     expect(isLabPythonEngine('python-pygame')).toBe(true)
     expect(isLabPythonEngine('game-2d')).toBe(false)
-    for (const id of ['python-raylib-2d', 'python-raylib-3d'])
-      expect(labSupport(python(id))).toEqual({ ok: false, code: 'python' })
+    // O Raylib 2D e o 3D abrem as quatro telas (MP-42/MP-43); no Pro (Código), ainda não.
+    for (const id of ['python-raylib-2d', 'python-raylib-3d'] as const) {
+      expect(labSupport(python(id))).toEqual({ ok: true, engineId: id })
+      expect(isLabPythonEngine(id)).toBe(true)
+      expect(labSupport(python(id, 'pro'))).toEqual({ ok: false, code: 'python-pro' })
+    }
+    // Python sem extensão de tela não tem personagem para vincular.
+    expect(
+      labSupport({
+        kind: 'classic',
+        programmingLanguage: 'python',
+        installedExtensions: [multiplayer],
+      }),
+    ).toEqual({ ok: false, code: 'python' })
     // O Pygame Zero "JavaScript" não existe.
     expect(labSupport({ installedExtensions: [{ id: 'python-pgzero' }, multiplayer] })).toEqual({
       ok: false,

@@ -1139,7 +1139,12 @@ export class ShowcaseService {
     playId: string,
     countHit = false,
     audience: 'adult' | 'kids' = 'kids',
-  ): Promise<{ visible: boolean; authorDisplayName: string | null; authorId: string | null }> {
+  ): Promise<{
+    visible: boolean
+    authorDisplayName: string | null
+    authorId: string | null
+    authorAccountId: string | null
+  }> {
     const res = await this.threads.hasVisibleShowcasePlayId(playId, countHit, audience)
     if (
       countHit &&
@@ -1175,6 +1180,8 @@ export class ShowcaseService {
       visible: res.visible,
       authorDisplayName: identity?.authorDisplayName ?? null,
       authorId: res.authorId,
+      // MP-26: a conta do autor para a regra de hospedagem (só o S2S; a rota pública não expõe).
+      authorAccountId: res.authorAccountId ?? null,
     }
   }
 

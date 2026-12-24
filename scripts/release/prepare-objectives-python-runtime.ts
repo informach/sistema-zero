@@ -23,6 +23,8 @@ const releases: Record<
     multiplayer?: true
     multiplayerPgzero?: true
     multiplayerPygame?: true
+    multiplayerRaylib2d?: true
+    multiplayerRaylib3d?: true
     beforePolicySha256: string
   }
 > = JSON.parse(await readFile('scripts/release/objectives-python-releases.json', 'utf8'))
@@ -47,6 +49,8 @@ for (const environment of environments) {
   assert([undefined, true].includes(entry.multiplayer))
   assert([undefined, true].includes(entry.multiplayerPgzero))
   assert([undefined, true].includes(entry.multiplayerPygame))
+  assert([undefined, true].includes(entry.multiplayerRaylib2d))
+  assert([undefined, true].includes(entry.multiplayerRaylib3d))
   const baseline = JSON.parse(
     await readFile(`scripts/release/objectives-python-baselines/${environment}.json`, 'utf8'),
   )
@@ -78,6 +82,8 @@ for (const environment of environments) {
       ...(entry.multiplayer ? { multiplayer: true as const } : {}),
       ...(entry.multiplayerPgzero ? { multiplayerPgzero: true as const } : {}),
       ...(entry.multiplayerPygame ? { multiplayerPygame: true as const } : {}),
+      ...(entry.multiplayerRaylib2d ? { multiplayerRaylib2d: true as const } : {}),
+      ...(entry.multiplayerRaylib3d ? { multiplayerRaylib3d: true as const } : {}),
     },
     baseline,
   })
