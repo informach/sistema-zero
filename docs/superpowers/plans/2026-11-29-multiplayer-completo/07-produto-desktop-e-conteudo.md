@@ -232,6 +232,14 @@ Avaliação usa critérios estruturados e exemplos revisados, sem testar frase l
 
 **Interface:** `SdkReleaseManifest={version,protocolVersion,kernelHashes,artifacts:{target,url,sha256}[]}`. As versões mínimas de Python e de sistema vêm de execução certificada da MP-49; não escrever uma versão que o CI nunca testou.
 
-- [ ] Criar teste de artefato adulterado: o pacote local e o navegador recusam kernel com hash diferente do manifesto, com mensagem clara.
-- [ ] Gerar o pacote local e o SDK do navegador do mesmo lock, com checksums, licenças e lista de dependências. Nenhum segredo no repositório, no artefato ou no download do aluno.
-- [ ] Testar versão N/N-1 contra protocolo e kernels retidos e um download antigo aberto depois de uma atualização. Registrar MP-53 e comitar.
+- [x] Criar teste de artefato adulterado: o pacote local e o navegador recusam kernel com hash diferente do manifesto, com mensagem clara.
+- [x] Gerar o pacote local e o SDK do navegador do mesmo lock, com checksums, licenças e lista de dependências. Nenhum segredo no repositório, no artefato ou no download do aluno.
+- [x] Testar versão N/N-1 contra protocolo e kernels retidos e um download antigo aberto depois de uma atualização. Registrar MP-53 e comitar.
+
+**Estado (24/12/2026):** implementada na branch `feat/multiplayer-mp53-artefatos-20261224`, com o
+[recibo, as provas e as decisões](../../../qa/multiplayer/MP-53-ARTEFATOS-20261224.md): manifesto
+`packages/multiplayer-sim/releases/1.0.0.json`, `scripts/multiplayer/release-artifacts.ts`,
+`packages/multiplayer-python/scripts/build.py` e o guia
+[`docs/operacao/multiplayer/pacote-local.md`](../../../operacao/multiplayer/pacote-local.md). Python mínimo
+3.14.2 (o único que o CI da MP-49 rodou). Publicar os artefatos num endereço definitivo é um passo de
+lançamento, fora desta etapa.
