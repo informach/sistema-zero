@@ -10,9 +10,19 @@
       "aula": 1,
       "titulo": "O caminho mais esperto",
       "duracaoEstimadaS": 54,
-      "elenco": ["helena", "zappy", "dede-inventor"],
+      "elenco": [
+        "helena",
+        "zappy",
+        "dede-inventor"
+      ],
       "cenario": "corredor-da-escola",
-      "objetos": ["palco-floresta", "porta", "cachorro", "botao-rodar", "robo"],
+      "objetos": [
+        "palco-floresta",
+        "porta",
+        "cachorro",
+        "botao-rodar",
+        "robo"
+      ],
       "planos": [
         {
           "ancora": "Oi! Eu sou a Helena.",
@@ -243,7 +253,9 @@
       "aula": 1,
       "titulo": "A primeira ordem",
       "duracaoEstimadaS": 88,
-      "elenco": ["helena"],
+      "elenco": [
+        "helena"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "robo",
@@ -788,7 +800,9 @@
       "aula": 1,
       "titulo": "Por cima do cachorro",
       "duracaoEstimadaS": 86,
-      "elenco": ["helena"],
+      "elenco": [
+        "helena"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-floresta",
@@ -1356,7 +1370,9 @@
       "aula": 1,
       "titulo": "A chegada",
       "duracaoEstimadaS": 57,
-      "elenco": ["helena"],
+      "elenco": [
+        "helena"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-floresta",
@@ -1751,21 +1767,25 @@
       "clipe": "criacao-de-jogos-explorador-a01-p05",
       "aula": 1,
       "titulo": "O caminho do seu jeito",
-      "duracaoEstimadaS": 102,
-      "elenco": ["helena", "dede-inventor", "debinha-crianca"],
+      "duracaoEstimadaS": 135,
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-crianca"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-floresta",
         "foguete",
+        "mesa",
         "botao-comeco",
         "robo",
         "menu-de-casas",
         "botao-rodar",
         "gaveta-mover",
-        "mesa",
-        "menu-de-setas",
         "botao-enviar",
         "janela-do-envio",
+        "pergunta-do-envio",
         "botao-confirmar",
         "mao-crianca"
       ],
@@ -1782,21 +1802,39 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Agora vamos mudar o foguete de lugar.",
+          "ancora": "Agora é você quem vai escolher o lugar do foguete!",
           "plano": "detalhe",
           "alvo": "foguete",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Primeiro, eu toco em Começo.",
+          "ancora": "Olhe primeiro como eu faço.",
+          "plano": "detalhe",
+          "alvo": "mesa",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Eu toco em Começo.",
           "plano": "detalhe",
           "alvo": "botao-comeco",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Depois, levo o foguete com o dedo para esta casa.",
+          "ancora": "Depois, levo o foguete com o dedo.",
           "plano": "detalhe",
           "alvo": "foguete",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Eu vou deixar nesta casa.",
+          "plano": "detalhe",
+          "alvo": "foguete",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Mas, no seu jogo, você pode escolher a casa que quiser!",
+          "plano": "detalhe",
+          "alvo": "palco-floresta",
           "transicao": "continuidade"
         },
         {
@@ -1841,24 +1879,6 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Na gaveta azul, eu toco no Pular.",
-          "plano": "detalhe",
-          "alvo": "gaveta-mover",
-          "transicao": "continuidade"
-        },
-        {
-          "ancora": "Pular. Rodar!",
-          "plano": "detalhe",
-          "alvo": "botao-rodar",
-          "transicao": "continuidade"
-        },
-        {
-          "ancora": "Ele chegou e pulou!",
-          "plano": "proximo",
-          "alvo": "robo",
-          "transicao": "continuidade"
-        },
-        {
           "ancora": "Agora é a sua vez!",
           "plano": "detalhe",
           "alvo": "mesa",
@@ -1871,21 +1891,34 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Leve o foguete com o dedo para outra casa.",
+          "ancora": "Leve o foguete com o dedo para a casa que você quiser.",
           "plano": "detalhe",
           "alvo": "foguete",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Pode ser a mesma casa que eu escolhi ou outra.",
+          "plano": "detalhe",
+          "alvo": "palco-floresta",
           "transicao": "continuidade"
         },
         {
           "ancora": "Aperte Rodar.",
           "plano": "detalhe",
           "alvo": "botao-rodar",
+          "transicao": "continuidade",
+          "ocorrencia": 1
+        },
+        {
+          "ancora": "Se ele não chegar, conte as casas até o foguete.",
+          "plano": "detalhe",
+          "alvo": "palco-floresta",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Se ele não chegar, mude uma seta ou um número.",
+          "ancora": "Depois, mude o número ou a seta.",
           "plano": "detalhe",
-          "alvo": "menu-de-setas",
+          "alvo": "menu-de-casas",
           "transicao": "continuidade"
         },
         {
@@ -1895,9 +1928,27 @@
           "transicao": "continuidade"
         },
         {
+          "ancora": "Se quiser um desafio extra, abra a gaveta azul e toque no Pular.",
+          "plano": "detalhe",
+          "alvo": "gaveta-mover",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Aperte Rodar, e o robô comemora!",
+          "plano": "detalhe",
+          "alvo": "botao-rodar",
+          "transicao": "continuidade"
+        },
+        {
           "ancora": "Quando gostar do resultado, toque em Enviar meu projeto.",
           "plano": "proximo",
           "alvo": "botao-enviar",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Se quiser, conte como foi montar o seu jogo.",
+          "plano": "proximo",
+          "alvo": "janela-do-envio",
           "transicao": "continuidade"
         },
         {
@@ -1939,7 +1990,7 @@
           "detalhe": "O Estúdio com o programa inteiro. O robô está com o foguete, no fim do caminho. Respiro de 1 s na fala: a ação termina com calma, e o resultado fica na tela."
         },
         {
-          "ancora": "Agora vamos mudar o foguete de lugar.",
+          "ancora": "Agora é você quem vai escolher o lugar do foguete!",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 1,
@@ -1953,13 +2004,33 @@
           }
         },
         {
-          "ancora": "Agora vamos mudar o foguete de lugar.",
+          "ancora": "Agora é você quem vai escolher o lugar do foguete!",
           "alvo": "foguete",
           "mecanismo": "contorno-progressivo",
           "detalhe": "O foguete ganha um contorno. Respiro de 1 s na fala: a ação termina com calma, e o resultado fica na tela."
         },
         {
-          "ancora": "Primeiro, eu toco em Começo.",
+          "ancora": "Olhe primeiro como eu faço.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 1,
+          "junto": true,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "Olhe primeiro como eu faço.",
+          "alvo": "mesa",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A Helena ao lado do Estúdio aponta para ele. Respiro de 1 s na fala: a ação termina com calma, e o resultado fica na tela."
+        },
+        {
+          "ancora": "Eu toco em Começo.",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 1.5,
@@ -1973,13 +2044,13 @@
           }
         },
         {
-          "ancora": "Primeiro, eu toco em Começo.",
+          "ancora": "Eu toco em Começo.",
           "alvo": "botao-comeco",
           "mecanismo": "contorno-progressivo",
           "detalhe": "A mão toca em Começo, o botão azul em cima do palco, ao lado de Parar. O robô volta para a primeira casa, e o jogo para. Respiro de 1,5 s na fala: a ação termina com calma, e o resultado fica na tela."
         },
         {
-          "ancora": "Depois, levo o foguete com o dedo para esta casa.",
+          "ancora": "Depois, levo o foguete com o dedo.",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 1.5,
@@ -1993,10 +2064,50 @@
           }
         },
         {
-          "ancora": "Depois, levo o foguete com o dedo para esta casa.",
+          "ancora": "Depois, levo o foguete com o dedo.",
           "alvo": "foguete",
           "mecanismo": "contorno-progressivo",
           "detalhe": "Com o jogo parado, a mão segura o foguete e leva uma casa para trás. Respiro de 1,5 s na fala: a ação termina com calma, e o resultado fica na tela."
+        },
+        {
+          "ancora": "Eu vou deixar nesta casa.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 1.2,
+          "junto": true,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "Eu vou deixar nesta casa.",
+          "alvo": "foguete",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A casa nova do foguete acende, com um contorno. Respiro de 1,2 s na fala: a ação termina com calma, e o resultado fica na tela."
+        },
+        {
+          "ancora": "Mas, no seu jogo, você pode escolher a casa que quiser!",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 2.2,
+          "junto": true,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "Mas, no seu jogo, você pode escolher a casa que quiser!",
+          "alvo": "palco-floresta",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Outras casas livres acendem, uma de cada vez: no chão e no alto. O foguete continua na casa da Helena. Respiro de 2,2 s na fala: a ação termina com calma, e o resultado fica na tela."
         },
         {
           "ancora": "O programa continua igual. O robô chega?",
@@ -2135,47 +2246,7 @@
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "Na gaveta azul, eu toco no Pular.",
-          "alvo": "helena",
-          "pose": "escuta",
-          "pausaS": 2,
-          "junto": true,
-          "espera": {
-            "apos": "fim-da-ancora",
-            "camara": "fixa",
-            "boca": "rest",
-            "revelar": false,
-            "somDeResposta": false
-          }
-        },
-        {
-          "ancora": "Na gaveta azul, eu toco no Pular.",
-          "alvo": "gaveta-mover",
-          "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão abre a gaveta azul, Mover, e toca no bloco Pular. Ele encaixa embaixo do Som. Respiro de 2 s na fala: a ação termina com calma, e o resultado fica na tela."
-        },
-        {
-          "ancora": "Pular. Rodar!",
-          "alvo": "helena",
-          "pose": "escuta",
-          "pausaS": 4.2,
-          "junto": true,
-          "espera": {
-            "apos": "fim-da-ancora",
-            "camara": "fixa",
-            "boca": "rest",
-            "revelar": false,
-            "somDeResposta": false
-          }
-        },
-        {
-          "ancora": "Pular. Rodar!",
-          "alvo": "botao-rodar",
-          "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca em Rodar, o botão verde em cima do palco. O robô chega ao foguete, as palmas tocam, e ele pula. Respiro de 4,2 s na fala: a ação termina com calma, e o resultado fica na tela."
-        },
-        {
-          "ancora": "Ele chegou e pulou!",
+          "ancora": "Agora é a sua vez!",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 1,
@@ -2189,17 +2260,10 @@
           }
         },
         {
-          "ancora": "Ele chegou e pulou!",
-          "alvo": "robo",
-          "mecanismo": "mover",
-          "detalhe": "O robô com o foguete, com um contorno. Respiro de 1 s na fala: a ação termina com calma, e o resultado fica na tela.",
-          "manterOrigemVisivel": true
-        },
-        {
           "ancora": "Agora é a sua vez!",
           "alvo": "mesa",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O foguete volta ao lugar de antes, como no jogo da criança."
+          "detalhe": "O foguete volta ao lugar de antes, e o número volta a 4, como no jogo da criança. Respiro de 1 s na fala: a ação termina com calma, e o resultado fica na tela."
         },
         {
           "ancora": "Toque em Começo, o botão azul.",
@@ -2222,7 +2286,7 @@
           "detalhe": "A mão toca em Começo, o botão azul em cima do palco, ao lado de Parar. O robô volta para a primeira casa. Respiro de 1,5 s na fala: a ação termina com calma, e o resultado fica na tela."
         },
         {
-          "ancora": "Leve o foguete com o dedo para outra casa.",
+          "ancora": "Leve o foguete com o dedo para a casa que você quiser.",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 1.8,
@@ -2236,10 +2300,30 @@
           }
         },
         {
-          "ancora": "Leve o foguete com o dedo para outra casa.",
+          "ancora": "Leve o foguete com o dedo para a casa que você quiser.",
           "alvo": "foguete",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão segura o foguete e leva para uma casa lá em cima. A escolha é da criança. Respiro de 1,8 s na fala: a ação termina com calma, e o resultado fica na tela."
+          "detalhe": "A mão leva o foguete para a mesma casa que a Helena escolheu antes. Respiro de 1,8 s na fala: a ação termina com calma, e o resultado fica na tela."
+        },
+        {
+          "ancora": "Pode ser a mesma casa que eu escolhi ou outra.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 2,
+          "junto": true,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "Pode ser a mesma casa que eu escolhi ou outra.",
+          "alvo": "palco-floresta",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A casa do foguete acende. Depois, as outras casas livres acendem, as mesmas de antes. Respiro de 2 s na fala: a ação termina com calma, e o resultado fica na tela."
         },
         {
           "ancora": "Aperte Rodar.",
@@ -2253,19 +2337,21 @@
             "boca": "rest",
             "revelar": false,
             "somDeResposta": false
-          }
+          },
+          "ocorrencia": 1
         },
         {
           "ancora": "Aperte Rodar.",
           "alvo": "botao-rodar",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca em Rodar, o botão verde em cima do palco. O robô faz o caminho antigo e para longe do foguete. Respiro de 2,9 s na fala: a ação termina com calma, e o resultado fica na tela."
+          "detalhe": "A mão toca em Rodar, o botão verde em cima do palco. O robô passa do foguete, como antes. Respiro de 2,9 s na fala: a ação termina com calma, e o resultado fica na tela.",
+          "ocorrencia": 1
         },
         {
-          "ancora": "Se ele não chegar, mude uma seta ou um número.",
+          "ancora": "Se ele não chegar, conte as casas até o foguete.",
           "alvo": "helena",
           "pose": "escuta",
-          "pausaS": 2.4,
+          "pausaS": 3.2,
           "junto": true,
           "espera": {
             "apos": "fim-da-ancora",
@@ -2276,10 +2362,30 @@
           }
         },
         {
-          "ancora": "Se ele não chegar, mude uma seta ou um número.",
-          "alvo": "menu-de-setas",
+          "ancora": "Se ele não chegar, conte as casas até o foguete.",
+          "alvo": "palco-floresta",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca na seta do último Andar e escolhe a que aponta para cima. Respiro de 2,4 s na fala: a ação termina com calma, e o resultado fica na tela."
+          "detalhe": "O robô volta para a primeira casa. O dedo toca em uma casa de cada vez, e os números 1, 2 e 3 aparecem. Respiro de 3,2 s na fala: a ação termina com calma, e o resultado fica na tela."
+        },
+        {
+          "ancora": "Depois, mude o número ou a seta.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 2.8,
+          "junto": true,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "Depois, mude o número ou a seta.",
+          "alvo": "menu-de-casas",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "O número e a seta ganham um contorno, um de cada vez. A mão toca no número 4 e escolhe o 3. Respiro de 2,8 s na fala: a ação termina com calma, e o resultado fica na tela."
         },
         {
           "ancora": "Rode de novo!",
@@ -2299,13 +2405,53 @@
           "ancora": "Rode de novo!",
           "alvo": "botao-rodar",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca em Rodar, o botão verde em cima do palco. O robô sobe até o foguete. Respiro de 2,9 s na fala: a ação termina com calma, e o resultado fica na tela."
+          "detalhe": "A mão toca em Rodar, o botão verde em cima do palco. O robô anda três casas e desce no foguete. Respiro de 2,9 s na fala: a ação termina com calma, e o resultado fica na tela."
+        },
+        {
+          "ancora": "Se quiser um desafio extra, abra a gaveta azul e toque no Pular.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 2,
+          "junto": true,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "Se quiser um desafio extra, abra a gaveta azul e toque no Pular.",
+          "alvo": "gaveta-mover",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A mão abre a gaveta azul, Mover, e toca no bloco Pular. Ele encaixa embaixo do Som. Respiro de 2 s na fala: a ação termina com calma, e o resultado fica na tela."
+        },
+        {
+          "ancora": "Aperte Rodar, e o robô comemora!",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 4,
+          "junto": true,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "Aperte Rodar, e o robô comemora!",
+          "alvo": "botao-rodar",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A mão toca em Rodar, o botão verde em cima do palco. O robô chega ao foguete, as palmas tocam, e ele pula. Respiro de 4 s na fala: a ação termina com calma, e o resultado fica na tela."
         },
         {
           "ancora": "Quando gostar do resultado, toque em Enviar meu projeto.",
           "alvo": "helena",
           "pose": "escuta",
-          "pausaS": 1.2,
+          "pausaS": 1.6,
           "junto": true,
           "espera": {
             "apos": "fim-da-ancora",
@@ -2319,13 +2465,33 @@
           "ancora": "Quando gostar do resultado, toque em Enviar meu projeto.",
           "alvo": "botao-enviar",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A câmera aproxima a barra superior do Estúdio, com os botões vizinhos à vista. A mão toca Enviar meu projeto, ao lado de Reduzir. Respiro de 1,2 s na fala: a ação termina com calma, e o resultado fica na tela."
+          "detalhe": "A câmera aproxima a barra superior do Estúdio, com os botões vizinhos à vista. A mão toca Enviar meu projeto, ao lado de Reduzir. Respiro de 1,6 s na fala: a ação termina com calma, e o resultado fica na tela."
+        },
+        {
+          "ancora": "Se quiser, conte como foi montar o seu jogo.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 1.6,
+          "junto": true,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "Se quiser, conte como foi montar o seu jogo.",
+          "alvo": "pergunta-do-envio",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A janela de confirmação abre com a pergunta “Como foi montar o seu jogo?” e a caixinha. A pergunta ganha um contorno. O botão Falar, que só existe com autorização da família, fica sem destaque. Respiro de 1,6 s na fala: a ação termina com calma, e o resultado fica na tela."
         },
         {
           "ancora": "Depois, toque em Enviar.",
           "alvo": "helena",
           "pose": "escuta",
-          "pausaS": 1.2,
+          "pausaS": 1.6,
           "junto": true,
           "espera": {
             "apos": "fim-da-ancora",
@@ -2339,7 +2505,7 @@
           "ancora": "Depois, toque em Enviar.",
           "alvo": "botao-confirmar",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "Na janela de confirmação, a mão toca Enviar. O recado, que é opcional, fica vazio e sem destaque. Respiro de 1,2 s na fala: a ação termina com calma, e o resultado fica na tela."
+          "detalhe": "Na janela de confirmação, a mão toca Enviar, com a caixinha ainda vazia. Respiro de 1,6 s na fala: a ação termina com calma, e o resultado fica na tela."
         },
         {
           "ancora": "Este caminho quem planejou foi você!",
@@ -2367,9 +2533,19 @@
       "aula": 2,
       "titulo": "Cada um do seu jeito",
       "duracaoEstimadaS": 56,
-      "elenco": ["helena", "zappy", "dede-crianca", "debinha-crianca"],
+      "elenco": [
+        "helena",
+        "zappy",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
       "cenario": "sala-do-clube",
-      "objetos": ["palco-floresta", "plaquinha-do-sapato", "plaquinha-da-mao", "botao-rodar"],
+      "objetos": [
+        "palco-floresta",
+        "plaquinha-do-sapato",
+        "plaquinha-da-mao",
+        "botao-rodar"
+      ],
       "planos": [
         {
           "ancora": "Oi! Eu sou a Helena.",
@@ -2641,7 +2817,9 @@
       "aula": 2,
       "titulo": "O cachorro responde",
       "duracaoEstimadaS": 71,
-      "elenco": ["helena"],
+      "elenco": [
+        "helena"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-floresta",
@@ -3142,7 +3320,9 @@
       "aula": 2,
       "titulo": "O pássaro também responde",
       "duracaoEstimadaS": 73,
-      "elenco": ["helena"],
+      "elenco": [
+        "helena"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "grupo-ao-tocar",
@@ -3592,7 +3772,11 @@
       "aula": 2,
       "titulo": "O pássaro some",
       "duracaoEstimadaS": 72,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-floresta",
@@ -4071,7 +4255,9 @@
       "aula": 2,
       "titulo": "E aparece de novo",
       "duracaoEstimadaS": 57,
-      "elenco": ["helena"],
+      "elenco": [
+        "helena"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-floresta",
@@ -4469,7 +4655,11 @@
       "aula": 2,
       "titulo": "O susto do seu jeito",
       "duracaoEstimadaS": 81,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-floresta",
@@ -4915,9 +5105,19 @@
       "aula": 3,
       "titulo": "De novo e uma vez só",
       "duracaoEstimadaS": 48,
-      "elenco": ["helena", "zappy", "dede-crianca", "debinha-crianca"],
+      "elenco": [
+        "helena",
+        "zappy",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
       "cenario": "sala-de-dancar",
-      "objetos": ["palco-lagoa", "passos-da-danca", "botao-rodar", "peixe"],
+      "objetos": [
+        "palco-lagoa",
+        "passos-da-danca",
+        "botao-rodar",
+        "peixe"
+      ],
       "planos": [
         {
           "ancora": "Oi! Eu sou a Helena.",
@@ -5137,7 +5337,9 @@
       "aula": 3,
       "titulo": "O bloco que repete",
       "duracaoEstimadaS": 68,
-      "elenco": ["helena"],
+      "elenco": [
+        "helena"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-lagoa",
@@ -5560,7 +5762,9 @@
       "aula": 3,
       "titulo": "Vai e volta",
       "duracaoEstimadaS": 73,
-      "elenco": ["helena"],
+      "elenco": [
+        "helena"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-lagoa",
@@ -5958,7 +6162,10 @@
       "aula": 3,
       "titulo": "A virada",
       "duracaoEstimadaS": 64,
-      "elenco": ["helena", "dede-crianca"],
+      "elenco": [
+        "helena",
+        "dede-crianca"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-lagoa",
@@ -6322,7 +6529,9 @@
       "aula": 3,
       "titulo": "A música do final",
       "duracaoEstimadaS": 56,
-      "elenco": ["helena"],
+      "elenco": [
+        "helena"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-lagoa",
@@ -6642,7 +6851,11 @@
       "aula": 3,
       "titulo": "O nado do seu jeito",
       "duracaoEstimadaS": 53,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-lagoa",
@@ -6889,7 +7102,11 @@
       "aula": 4,
       "titulo": "O número que sobe e desce",
       "duracaoEstimadaS": 44,
-      "elenco": ["helena", "zappy", "dede-crianca"],
+      "elenco": [
+        "helena",
+        "zappy",
+        "dede-crianca"
+      ],
       "cenario": "patio-do-clube",
       "objetos": [
         "palco-praia",
@@ -7122,7 +7339,9 @@
       "aula": 4,
       "titulo": "Mais uma estrela",
       "duracaoEstimadaS": 66,
-      "elenco": ["helena"],
+      "elenco": [
+        "helena"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-praia",
@@ -7549,7 +7768,10 @@
       "aula": 4,
       "titulo": "O pássaro pega uma",
       "duracaoEstimadaS": 63,
-      "elenco": ["helena", "debinha-crianca"],
+      "elenco": [
+        "helena",
+        "debinha-crianca"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "placar-de-estrelas",
@@ -7955,7 +8177,9 @@
       "aula": 4,
       "titulo": "O placar do começo",
       "duracaoEstimadaS": 76,
-      "elenco": ["helena"],
+      "elenco": [
+        "helena"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "placar-de-estrelas",
@@ -8364,7 +8588,9 @@
       "aula": 4,
       "titulo": "Três e acabou",
       "duracaoEstimadaS": 76,
-      "elenco": ["helena"],
+      "elenco": [
+        "helena"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "placar-de-estrelas",
@@ -8839,7 +9065,11 @@
       "aula": 4,
       "titulo": "As suas regras",
       "duracaoEstimadaS": 51,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-praia",
@@ -9086,9 +9316,20 @@
       "aula": 5,
       "titulo": "Só se for sim",
       "duracaoEstimadaS": 46,
-      "elenco": ["helena", "zappy", "dede-crianca", "debinha-crianca"],
+      "elenco": [
+        "helena",
+        "zappy",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
       "cenario": "entrada-do-clube",
-      "objetos": ["palco-noite", "porta-do-clube", "ursinho", "botao-rodar", "foguete"],
+      "objetos": [
+        "palco-noite",
+        "porta-do-clube",
+        "ursinho",
+        "botao-rodar",
+        "foguete"
+      ],
       "planos": [
         {
           "ancora": "Oi! Eu sou a Helena.",
@@ -9296,7 +9537,9 @@
       "aula": 5,
       "titulo": "Começa no escuro",
       "duracaoEstimadaS": 62,
-      "elenco": ["helena"],
+      "elenco": [
+        "helena"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-noite",
@@ -9722,7 +9965,9 @@
       "aula": 5,
       "titulo": "O toque que acende",
       "duracaoEstimadaS": 57,
-      "elenco": ["helena"],
+      "elenco": [
+        "helena"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-noite",
@@ -10092,7 +10337,9 @@
       "aula": 5,
       "titulo": "O pássaro percebe",
       "duracaoEstimadaS": 66,
-      "elenco": ["helena"],
+      "elenco": [
+        "helena"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-noite",
@@ -10489,7 +10736,9 @@
       "aula": 5,
       "titulo": "A pergunta do foguete",
       "duracaoEstimadaS": 94,
-      "elenco": ["helena"],
+      "elenco": [
+        "helena"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-noite",
@@ -11054,7 +11303,10 @@
       "aula": 5,
       "titulo": "Pula até a luz acender",
       "duracaoEstimadaS": 72,
-      "elenco": ["helena", "dede-crianca"],
+      "elenco": [
+        "helena",
+        "dede-crianca"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "foguete",
@@ -11567,7 +11819,11 @@
       "aula": 5,
       "titulo": "A decolagem do seu jeito",
       "duracaoEstimadaS": 50,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-noite",
@@ -11840,9 +12096,19 @@
       "aula": 6,
       "titulo": "O recado que chama",
       "duracaoEstimadaS": 47,
-      "elenco": ["helena", "zappy", "dede-crianca", "debinha-crianca"],
+      "elenco": [
+        "helena",
+        "zappy",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
       "cenario": "patio-do-clube",
-      "objetos": ["palco-lagoa", "coracao-de-papel", "botao-rodar", "sapo"],
+      "objetos": [
+        "palco-lagoa",
+        "coracao-de-papel",
+        "botao-rodar",
+        "sapo"
+      ],
       "planos": [
         {
           "ancora": "Oi! Eu sou a Helena.",
@@ -12043,7 +12309,9 @@
       "aula": 6,
       "titulo": "O sapo pede ajuda",
       "duracaoEstimadaS": 83,
-      "elenco": ["helena"],
+      "elenco": [
+        "helena"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-lagoa",
@@ -12571,7 +12839,9 @@
       "aula": 6,
       "titulo": "O robô recebe o coração",
       "duracaoEstimadaS": 84,
-      "elenco": ["helena"],
+      "elenco": [
+        "helena"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "grupo-ao-tocar",
@@ -13074,7 +13344,10 @@
       "aula": 6,
       "titulo": "Outro lugar",
       "duracaoEstimadaS": 77,
-      "elenco": ["helena", "debinha-crianca"],
+      "elenco": [
+        "helena",
+        "debinha-crianca"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-lagoa",
@@ -13596,7 +13869,9 @@
       "aula": 6,
       "titulo": "A festa na floresta",
       "duracaoEstimadaS": 72,
-      "elenco": ["helena"],
+      "elenco": [
+        "helena"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-floresta",
@@ -14045,7 +14320,11 @@
       "aula": 6,
       "titulo": "O final do seu jeito",
       "duracaoEstimadaS": 50,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-floresta",
@@ -14290,9 +14569,19 @@
       "aula": 7,
       "titulo": "Para cima também é caminho",
       "duracaoEstimadaS": 41,
-      "elenco": ["helena", "zappy", "debinha-crianca"],
+      "elenco": [
+        "helena",
+        "zappy",
+        "debinha-crianca"
+      ],
       "cenario": "mesa-de-brinquedos",
-      "objetos": ["palco-mesa-3d", "bandeirinha", "aviao", "botao-rodar", "foguete"],
+      "objetos": [
+        "palco-mesa-3d",
+        "bandeirinha",
+        "aviao",
+        "botao-rodar",
+        "foguete"
+      ],
       "planos": [
         {
           "ancora": "Oi! Eu sou a Helena.",
@@ -14472,7 +14761,9 @@
       "aula": 7,
       "titulo": "Sobe!",
       "duracaoEstimadaS": 73,
-      "elenco": ["helena"],
+      "elenco": [
+        "helena"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-mesa-3d",
@@ -14949,7 +15240,9 @@
       "aula": 7,
       "titulo": "Por cima do cachorro",
       "duracaoEstimadaS": 56,
-      "elenco": ["helena"],
+      "elenco": [
+        "helena"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-mesa-3d",
@@ -15267,7 +15560,9 @@
       "aula": 7,
       "titulo": "O pouso",
       "duracaoEstimadaS": 51,
-      "elenco": ["helena"],
+      "elenco": [
+        "helena"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-mesa-3d",
@@ -15586,7 +15881,10 @@
       "aula": 7,
       "titulo": "Encostou, ganhou",
       "duracaoEstimadaS": 78,
-      "elenco": ["helena", "dede-crianca"],
+      "elenco": [
+        "helena",
+        "dede-crianca"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-mesa-3d",
@@ -16107,7 +16405,11 @@
       "aula": 7,
       "titulo": "A missão do seu jeito",
       "duracaoEstimadaS": 70,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-mesa-3d",
@@ -16487,9 +16789,20 @@
       "aula": 8,
       "titulo": "O jogo que falta",
       "duracaoEstimadaS": 43,
-      "elenco": ["helena", "zappy", "dede-crianca", "debinha-crianca"],
+      "elenco": [
+        "helena",
+        "zappy",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
       "cenario": "sala-do-clube",
-      "objetos": ["folha-em-branco", "estrela-de-papel", "cartaz-do-final", "botao-rodar", "robo"],
+      "objetos": [
+        "folha-em-branco",
+        "estrela-de-papel",
+        "cartaz-do-final",
+        "botao-rodar",
+        "robo"
+      ],
       "planos": [
         {
           "ancora": "Oi! Eu sou a Helena.",
@@ -16695,7 +17008,9 @@
       "aula": 8,
       "titulo": "O seu personagem",
       "duracaoEstimadaS": 42,
-      "elenco": ["helena"],
+      "elenco": [
+        "helena"
+      ],
       "cenario": "pinta-do-explorador",
       "objetos": [
         "folha-do-pinta",
@@ -16880,7 +17195,9 @@
       "aula": 8,
       "titulo": "O desenho entra no jogo",
       "duracaoEstimadaS": 61,
-      "elenco": ["helena"],
+      "elenco": [
+        "helena"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "heroi-da-crianca",
@@ -17275,7 +17592,9 @@
       "aula": 8,
       "titulo": "A estrela foge",
       "duracaoEstimadaS": 83,
-      "elenco": ["helena"],
+      "elenco": [
+        "helena"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "heroi-da-crianca",
@@ -17814,7 +18133,10 @@
       "aula": 8,
       "titulo": "O final do jogo",
       "duracaoEstimadaS": 88,
-      "elenco": ["helena", "debinha-crianca"],
+      "elenco": [
+        "helena",
+        "debinha-crianca"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-floresta",
@@ -18405,7 +18727,11 @@
       "aula": 8,
       "titulo": "Uma mudança, um teste",
       "duracaoEstimadaS": 55,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "palco-floresta",

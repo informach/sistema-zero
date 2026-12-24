@@ -91,6 +91,12 @@ class Mesa(Tela):
         self.peca('casa-numero' + str(len(self.ids)), f'robo-numero-{col}', *self.p(cx + CASA[0] * col * k, cy + CASA[1] * lin * k - 64), self.e, de, ate, seca=True)
         self.k.som(de, 'clique', .3)
 
+    def acende(self, lin, de, ate=None):
+        """As casas livres de uma fileira, pintadas por dentro e sem número: lugares que dá para escolher."""
+        cx, cy, k = M['cena']
+        self.peca('casa' + str(len(self.ids)), f'robo-casas-livres-{lin}', *self.p(cx, cy + CASA[1] * lin * k), self.e, de, ate, seca=True)
+        self.k.som(de, 'clique', .2)
+
     def contagem(self, tempos, ate, entra, sai, id):
         """Conta junto com a voz, da segunda coluna em diante: o dedo chega em cada casa na hora do número dela."""
         k = M['cena'][2]
@@ -287,6 +293,7 @@ class ClipeRobo(Clipe):
 # Enquadramentos da tela: centro na tela e largura no quadro (a tela entra com escala 0,8). Nenhum corta gaveta ou nome.
 TODA = (683, 478, 1330)
 PALCO, PERTO = (1020, 462, 600), (1057, 512, 480)
+CASAS = (1057, 500, 560)     # o palco inteiro, com as seis colunas
 BLOCOS = (420, 300, 640)
 GAVETAS = (275, 300, 560)
 PROGRAMA = 424            # o centro que deixa a coluna das gavetas de fora, com 480 de largura
@@ -661,86 +668,97 @@ def leva(c, pega, solta, de, para, dur):
     return [(pega, *c.alvo(*de)), (solta, x, y, False, dur)]
 
 
+def outras_casas(c, tempos, ate):
+    """A escolha é da criança: todas as casas livres acendem, uma fileira de cada vez."""
+    for em, lin in zip(tempos, (2, 1, 0, 3)):
+        c.acende(lin, em, ate)
+
+
 def parte5():
-    k = ClipeRobo(dict(id=DEDE, x=560, y=150, escala=1.12, de=91.3), dict(id=DEBINHA, x=1370, y=216, escala=1.08, de=91.3))
-    k.oi(.74)
-    c = k.cena(.74, 62.44).montar('do-seu-jeito', None)
-    programa(c, tres=42.2)
+    k = ClipeRobo(dict(id=DEDE, x=560, y=150, escala=1.12, de=116.5), dict(id=DEBINHA, x=1370, y=216, escala=1.08, de=116.5))
+    k.oi(.62)
+    # Primeiro a Helena faz: o foguete vai para uma casa, o robô passa dele, ela conta e troca o número.
+    c = k.cena(.62, 58.5).montar('do-seu-jeito', None)
+    programa(c, tres=51.6)
     botao = c.centro('botao-comeco', .5, .55)
     azul = lambda de, ate: c.anel(*c.centro('botao-comeco', .5, .5), .66, de, ate)
-    # As idas do robô: a chegada, a volta ao começo, o teste que passa do foguete, a contagem, o três e o pulo.
-    c.anda([(.9, 4, 1, .4), (1.45, 4, 2, .5), (8.55, 0, 2, .5),
-            (21.95, 0, 1, .45), *caminho(22.45, .5, *VAI[1:]), (24.5, 4, 2, .5),
-            (28.5, 0, 2, .5), (31.2, 0, 1, .5), (42.5, 0, 2, .3),
-            (44.6, 0, 1, .45), *caminho(45.08, .45, (1, 1), (2, 1), (3, 1)), (46.45, 3, 2, .45),
-            (54.6, 0, 2, .3), (56.25, 0, 1, .45), *caminho(56.73, .45, (1, 1), (2, 1), (3, 1)), (58.1, 3, 2, .45), (59.2, 3, 1.5, .32), (59.55, 3, 2, .3)], inicio=(3, 1))
-    c.anel(*c.alvo(4, 2), .62, 4.7, 6.8)
-    azul(7.4, 8.4)
-    c.dedo([(8.4, *botao)], 9.1)
-    c.dedo(leva(c, 11.9, 13.7, (4, 2), (3, 2), 1.3), 14.3, id='mao-leva')
-    c.marca(3, 2, 13.75, 15.3)
+    c.anda([(.8, 4, 1, .4), (1.35, 4, 2, .5), (11.6, 0, 2, .5),
+            (31.82, 0, 1, .45), *caminho(32.32, .5, *VAI[1:]), (34.37, 4, 2, .5),
+            (38.35, 0, 2, .5), (40.9, 0, 1, .5), (51.9, 0, 2, .3),
+            (53.75, 0, 1, .45), *caminho(54.25, .5, (1, 1), (2, 1), (3, 1)), (55.8, 3, 2, .45)], inicio=(3, 1))
+    c.anel(*c.alvo(4, 2), .62, 5.6, 7.4)
+    azul(10.3, 11.45)
+    c.dedo([(11.45, *botao)], 12.15)
+    c.dedo(leva(c, 14.0, 15.9, (4, 2), (3, 2), 1.3), 16.5, id='mao-leva')
+    c.marca(3, 2, 17.3, 19.4)
+    outras_casas(c, (21.2, 21.9, 22.6, 23.3), 25.1)
     # Três segundos para pensar. Só então o robô faz o caminho antigo.
-    c.dedo([c.rodar(21.65)], 22.2, id='mao-teste')
-    c.anel(*c.alvo(4, 2), .62, 25.2, 26.2)
-    c.anel(*c.alvo(3, 2), .62, 26.2, 27.4)
-    azul(27.5, 28.35)
-    c.dedo([(28.35, *botao)], 28.95, id='mao-volta')
-    c.contagem((32.72, 33.54, 34.6), 48.95, 30.95, 35.7, 'mao-conta')
-    c.marca(3, 1, 36.9, 39.05)
-    c.dedo([*c.menu(40.3, 42.2, 'campo-casas-casas-quatro-2', 'menu-casas-quatro-2', 'item-casas-quatro-2-2'), c.rodar(44.3)], 44.9, id='mao-troca')
-    c.foco('ordem-tres', DOIS, 42.45, 43.6)
-    k.som(46.95, 'palma-do-jogo', .5)
-    c.anel(*c.alvo(3, 2), .62, 47.2, 48.8)
-    p = c.gaveta('mover', 52.2, 53.45, B_PULAR, PULAR, 'pular', pega=PEGA_PULAR)
-    c.parte('bloco-pular', B_PULAR, dy=PULAR[1] - M[CURSO + B_PULAR][1], de=53.9)
-    c.foco('pular', PULAR, 54.2, 55.2)
-    c.dedo(p, 54.05, id='mao-extra')
-    c.dedo([c.rodar(55.95)], 56.5, id='mao-pula')
-    k.som(58.6, 'palma-do-jogo', .5)
-    c.anel(*c.alvo(3, 2), .62, 60.3, 62.3)
-    c.corta((.74, *PERTO), (6.95, *PALCO), (10.5, *PERTO), (15.4, 422, 395, 700), (17.15, 'H'), (21.3, *PALCO), (22.45, *PERTO), (27.4, *PALCO), (29.5, 'H'), (30.9, *PERTO),
-            (39.18, 400, 415, 640), (43.82, *PALCO), (45.05, *PERTO), (48.95, 412, 325, 700), (53.47, 422, 500, 760), (55.32, *PALCO), (56.7, *PERTO))
-    k.gesto('helena', 17.3, 'e-agora', .75)
-    k.gesto('helena', 18.4, 'cara-curiosa', 2.6)
-    k.gesto('helena', 29.65, 'bracos-abertos', 1.1)
+    c.dedo([c.rodar(31.52)], 32.07, id='mao-teste')
+    c.anel(*c.alvo(4, 2), .62, 35.0, 36.0)
+    c.anel(*c.alvo(3, 2), .62, 36.0, 37.2)
+    azul(37.35, 38.2)
+    c.dedo([(38.2, *botao)], 38.8, id='mao-volta')
+    c.contagem((42.38, 43.13, 44.12), 58.5, 40.65, 45.2, 'mao-conta')
+    c.marca(3, 1, 46.4, 48.5)
+    c.dedo([*c.menu(49.75, 51.6, 'campo-casas-casas-quatro-2', 'menu-casas-quatro-2', 'item-casas-quatro-2-2'), c.rodar(53.45)], 54.05, id='mao-troca')
+    c.foco('ordem-tres', DOIS, 51.85, 52.9)
+    k.som(56.2, 'palma-do-jogo', .5)
+    c.anel(*c.alvo(3, 2), .62, 56.5, 58.3)
+    c.corta((.62, *PALCO), (7.55, 'H'), (9.95, *PALCO), (12.75, *CASAS), (25.2, 422, 395, 700), (27.05, 'H'), (31.17, *PALCO), (32.27, *CASAS), (37.2, *PALCO), (39.35, 'H'), (40.6, *CASAS),
+            (48.6, 400, 415, 640), (52.97, *PALCO), (54.2, *CASAS))
+    k.gesto('helena', 7.8, 'apresentar', 1.3)
+    k.gesto('helena', 27.2, 'e-agora', .75)
+    k.gesto('helena', 28.25, 'cara-curiosa', 2.6)
+    k.gesto('helena', 39.5, 'bracos-abertos', 1.0)
 
-    c = k.cena(62.44, 64.08).montar('do-seu-jeito')
-    programa(c)
-    c.anda([], inicio=(4, 2))
-    c.corta((62.44, 'H'))
-    k.gesto('helena', 62.6, 'apresentar', 1.2)
-
-    # O foguete da criança pode ir para qualquer casa: aqui ele sobe, e quem muda é a última seta.
-    c = k.cena(64.08, 93.08).montar('do-seu-jeito', None)
-    programa(c, sobe=80.6)
-    c.anel(*c.centro('botao-comeco', .5, .5), .66, 64.5, 66.0)
-    c.anda([(66.15, 0, 2, .5), (73.2, 0, 1, .4), *caminho(73.62, .4, *VAI[1:]), (75.25, 4, 2, .4), (80.95, 0, 2, .2), (82.45, 0, 1, .4), *caminho(82.87, .4, *VAI[1:]), (84.5, 4, 0, .4)], inicio=(4, 2))
-    c.dedo([(66.0, *botao)], 66.7)
-    c.dedo(leva(c, 69.0, 70.9, (4, 2), (4, 0), 1.3), 71.5, id='mao-leva')
-    c.dedo([c.rodar(72.95)], 73.5, id='mao-testa')
-    c.anel(*c.alvo(4, 0), .62, 76.0, 77.1)
-    c.foco('seta', 'campo-seta-setas-baixo-3', 77.65, 78.25)
-    c.foco('numero', 'campo-casas-setas-baixo-3', 78.3, 78.9)
-    c.dedo(c.menu(79.2, 80.6, 'campo-seta-setas-baixo-3', 'menu-setas-baixo-3', 'item-setas-baixo-3-2-cima'), 81.0, id='mao-muda')
-    c.dedo([c.rodar(82.2)], 82.75, id='mao-roda')
-    k.som(84.95, 'palma-do-jogo', .5)
-    abre, confirma = 88.8, 92.0
-    c.foco('enviar', 'botao-enviar', 87.0, abre)
+    # Agora é a criança: a mesma casa da explicação, e o mesmo conserto. As outras casas acendem para ela escolher.
+    k.gesto('helena', 58.75, 'apresentar', 1.4)
+    c = k.cena(58.5, 118.5).montar('do-seu-jeito', None)
+    programa(c, tres=88.5)
+    c.anel(*c.centro('botao-comeco', .5, .5), .66, 61.15, 62.7)
+    c.anda([(62.85, 0, 2, .5),
+            (74.95, 0, 1, .4), *caminho(75.38, .42, *VAI[1:]), (77.1, 4, 2, .4),
+            (79.2, 0, 1, .6), (88.9, 0, 2, .3),
+            (90.4, 0, 1, .45), *caminho(90.88, .45, (1, 1), (2, 1), (3, 1)), (92.25, 3, 2, .45),
+            (98.5, 0, 2, .3),
+            (100.55, 0, 1, .45), *caminho(101.03, .45, (1, 1), (2, 1), (3, 1)), (102.4, 3, 2, .45), (103.5, 3, 1.5, .32), (103.85, 3, 2, .3)], inicio=(4, 2))
+    c.dedo([(62.7, *botao)], 63.4)
+    c.dedo(leva(c, 65.5, 67.5, (4, 2), (3, 2), 1.3), 68.1, id='mao-leva')
+    c.marca(3, 2, 69.6, 71.2)
+    outras_casas(c, (71.3, 71.7, 72.1, 72.5), 73.7)
+    c.dedo([c.rodar(74.65)], 75.2, id='mao-testa')
+    c.contagem((81.35, 82.25, 83.15), 93.0, 79.9, 84.0, 'mao-conta')
+    c.foco('numero-largo', 'campo-casas-casas-quatro-2', 85.3, 85.88)
+    c.foco('seta', 'campo-seta-setas-baixo-3', 85.95, 86.65)
+    c.dedo([*c.menu(86.95, 88.5, 'campo-casas-casas-quatro-2', 'menu-casas-quatro-2', 'item-casas-quatro-2-2'), c.rodar(90.1)], 90.7, id='mao-muda')
+    k.som(92.65, 'palma-do-jogo', .5)
+    p = c.gaveta('mover', 95.95, 97.3, B_PULAR, PULAR, 'pular', pega=PEGA_PULAR)
+    c.parte('bloco-pular', B_PULAR, dy=PULAR[1] - M[CURSO + B_PULAR][1], de=97.75)
+    c.foco('pular', PULAR, 98.05, 99.1)
+    c.dedo(p, 97.9, id='mao-extra')
+    c.dedo([c.rodar(100.25)], 100.85, id='mao-pula')
+    k.som(102.8, 'palma-do-jogo', .5)
+    c.anel(*c.alvo(3, 2), .62, 104.4, 105.7)
+    abre, confirma = 109.3, 117.0
+    c.foco('enviar', 'botao-enviar', 107.2, abre)
     c.peca('escuro', 'robo-escurecer', *c.p(0, 0), c.e, abre, seca=True)
     c.parte('envio', 'envio', de=abre)
-    c.foco('confirmar', 'botao-confirmar', 90.4, id='janela-foco')
-    c.dedo([(88.6, *c.centro('botao-enviar', .6, .7)), (confirma, *c.centro('botao-confirmar', .6, .7), True, .8)], 92.45, id='mao-envia')
-    c.corta((64.08, *PALCO), (67.6, *PERTO), (71.9, *PALCO), (73.55, *PERTO), (77.15, 422, 605, 760), (81.4, *PALCO), (82.8, *PERTO), (86.6, 1130, 90, 560), (89.4, 683, 482, 900))
+    c.foco('pergunta', 'pergunta-do-envio', 111.3, 115.0, id='janela-pergunta')
+    c.foco('confirmar', 'botao-confirmar', 115.5, id='janela-foco')
+    c.dedo([(109.1, *c.centro('botao-enviar', .6, .7))], 109.75, id='mao-envia')
+    c.dedo([(confirma, *c.centro('botao-confirmar', .6, .7), True, .8)], 117.6, id='mao-confirma', entra=115.9)
+    c.corta((58.5, 'H'), (60.73, *PALCO), (64.1, *CASAS), (73.72, *PALCO), (75.33, *CASAS), (84.25, 400, 415, 640), (89.35, *PALCO), (90.83, *CASAS), (93.05, 412, 325, 700), (97.32, 422, 500, 760),
+            (99.25, *PALCO), (100.98, *CASAS), (106.4, 1130, 90, 560), (109.95, 683, 482, 900))
 
     # A janela fecha e a turma comemora de frente.
-    c = k.cena(93.08, None, elenco=('helena', DEDE, DEBINHA))
+    c = k.cena(118.5, None, elenco=('helena', DEDE, DEBINHA))
     c.plano('conjunto', 'helena', atores=[('helena', 960, 78, 1.16)])
-    for quem, em in (('helena', 93.4), (DEDE, 93.62), (DEBINHA, 93.8)):
+    for quem, em in (('helena', 118.75), (DEDE, 118.97), (DEBINHA, 119.15)):
         k.gesto(quem, em, 'comemorar', 1.5)
         k.gesto(quem, em, 'cara-feliz', 1.9)
-    k.som(93.6, 'motivo-tres-notas', .35)
-    k.r['situacoes'] = [dict(acao='mudar uma ordem e testar de novo', ilustracao='bloco-sobe-4')]
-    k.fechar(ID + '5', ritmo=[(43.86, 44.34, .22), (47.1, 47.7, .26)])
+    k.som(118.95, 'motivo-tres-notas', .35)
+    k.r['situacoes'] = [dict(acao='escolher uma casa, contar e testar de novo', ilustracao='bloco-perto-3')]
+    k.fechar(ID + '5')
 
 
 def gerar():
