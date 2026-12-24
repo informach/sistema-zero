@@ -21,6 +21,12 @@ import {
   LearningDeliveryActorSchema,
 } from '@sistemazero/core/learning-identity'
 import { normalizarOrigem, type OrigemDoPost } from '@sistemazero/core/mural/origem'
+import {
+  conviteDoJogo,
+  modelosDoMural,
+  pilotoMural,
+  type TriagemMural,
+} from '@sistemazero/core/mural/triagem'
 import { StudioPublicProjectMetadataSchema } from '@sistemazero/core/studio/public-metadata'
 import {
   STUDIO_UNRELEASED_EXTENSION_IDS,
@@ -160,6 +166,7 @@ export interface CreateShowcaseCommand {
 }
 
 export interface CreateShowcaseFromStudioCommand {
+  triagem?: TriagemMural
   targetAgeBand?: AgeBand
   reservationId?: string
   snapshotHash?: string
@@ -186,6 +193,7 @@ export interface CreateShowcaseFromStudioCommand {
 }
 
 export interface CreateStandaloneShowcaseCommand {
+  triagem?: TriagemMural
   targetAgeBand?: AgeBand
   reservationId?: string
   snapshotHash?: string
@@ -292,7 +300,7 @@ export class ShowcaseService {
       adultWalls?: ReadonlySet<string>
       /**
        * P1-14: escolha do responsável sobre publicar nos espaços do Sistema Zero. Sem fonte
-       * configurada (produção ainda sem o Auth no Hub), a checagem fica desligada e o boot avisa.
+       * configurada, a composição usa uma fonte indisponível e a publicação infantil fica fechada.
        */
       consent?: PublicationConsentSource
       /**
@@ -369,6 +377,45 @@ export class ShowcaseService {
     if (state === 'temporarily_unavailable') throw new PublicationConsentUnavailableError()
   }
 
+  /** O BFF dos alunos atesta a versão e a decisão da família, nunca o formulário.
+   * A autorização vigente já foi consultada em resolveShowcaseDestination.
+   * As outras vitrines e o protocolo anterior continuam com as regras próprias. */
+  private statusDoEstudio(
+    actor: Actor,
+    destination: ShowcaseDestination,
+    cmd: CreateShowcaseFromStudioCommand | CreateStandaloneShowcaseCommand,
+  ): 'visible' | 'pending' {
+    if (actor.privileged || destination.space.audience !== 'kids') return 'visible'
+    if (
+      !cmd.triagem ||
+      !pilotoMural(process.env) ||
+      destination.space.slug !== CREATOR_SHOWCASE_SLUGS.kids ||
+      destination.wall !== 'criadores' ||
+      !actor.kidsContext ||
+      !this.consent
+    )
+      return 'pending'
+    const { pedido, modelo } = cmd.triagem
+    if (pedido && !modelo) return 'visible'
+    if (
+      !pedido &&
+      modelo &&
+      'title' in cmd &&
+      !cmd.liveWorkspace &&
+      cmd.sourceProjectId &&
+      !cmd.authorship &&
+      !cmd.origem?.length &&
+      !cmd.coverImageUrl &&
+      cmd.studioMeta?.programmingLanguage === 'javascript' &&
+      !cmd.studioMeta.pro &&
+      !cmd.studioMeta.extensions.length &&
+      cmd.description === conviteDoJogo &&
+      modelosDoMural.some(([title, key]) => title === cmd.title && key === modelo)
+    )
+      return 'visible'
+    throw new PostingNotAllowedError('Confira a apresentação e envie esta versão novamente.')
+  }
+
   private reservationInput(
     actor: Actor,
     cmd: CreateShowcaseFromStudioCommand | CreateStandaloneShowcaseCommand,
@@ -413,6 +460,7 @@ export class ShowcaseService {
           canonicalJson({
             context,
             snapshotHash: cmd.snapshotHash,
+            ...(cmd.triagem ? { triagem: cmd.triagem } : {}),
             channelId: input.channelId,
             publishedKidsBand: input.publishedKidsBand ?? null,
             title: input.title,
@@ -887,6 +935,7 @@ export class ShowcaseService {
     } catch {
       throw new AccessUnavailableError()
     }
+    if (access.familyCommunity) return
     if (access.allocationRequired) {
       if (access.profileSpaceAccess?.publishRefs.has(MURAL_FULL_REF) !== true)
         throw new PostingNotAllowedError('O acesso deste perfil não permite publicar neste mural')
@@ -1359,7 +1408,7 @@ export class ShowcaseService {
         destination.space,
         cmd.targetAgeBand,
       ),
-      status: !actor.privileged && destination.space.audience === 'kids' ? 'pending' : 'visible',
+      status: this.statusDoEstudio(actor, destination, cmd),
       authorId: actor.userId,
       authorAccountId: publicationAccountId,
       authorDisplayName: displayName,
@@ -1608,7 +1657,7 @@ export class ShowcaseService {
         destination.space,
         cmd.targetAgeBand,
       ),
-      status: !actor.privileged && destination.space.audience === 'kids' ? 'pending' : 'visible',
+      status: this.statusDoEstudio(actor, destination, cmd),
       authorId: actor.userId,
       ...(adultIdentity ? { authorAccountId: actor.accountId } : {}),
       authorDisplayName: displayName,

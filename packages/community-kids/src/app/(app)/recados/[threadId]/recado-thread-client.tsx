@@ -1,5 +1,6 @@
 'use client'
 
+import { EsqueletoDeLinhas } from '@sistemazero/member-shell/components/estados/esqueletos-de-lista'
 import { TeacherLessonLink } from '@sistemazero/member-shell/components/teacher-lesson-link'
 import { VoiceInputButton } from '@sistemazero/member-shell/components/voice-input/voice-input-button'
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
@@ -224,9 +225,7 @@ export function RecadoThreadClient({
               </p>
             ) : null}
             {state === 'loading' ? (
-              <p role="status" className="py-8 text-center text-muted-foreground text-sm">
-                Carregando…
-              </p>
+              <EsqueletoDeLinhas frase="Abrindo a conversa" quantas={2} />
             ) : thread && thread.messages.length > 0 ? (
               <ul className="flex flex-col gap-3">
                 {thread.nextCursor ? (

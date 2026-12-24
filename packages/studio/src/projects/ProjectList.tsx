@@ -69,6 +69,7 @@ import {
 import { type StudioHostChromeStatus, useStudioHostChrome } from '../studio/host-chrome'
 import { useSharedT } from '../studio/shared-i18n'
 import { type StudioTheme, StudioThemeProvider } from '../studio/theme'
+import type { ExploradorModel } from './explorador/exploradorModels'
 import type { FaiscaModel } from './faisca/faiscaModels'
 import { type StudioGameMarksAdapter, useStudioGameMarks } from './gameMarks'
 import {
@@ -115,6 +116,12 @@ const LazyCenaVivaStartDialog = lazy(async () => {
 const LazyFaiscaGamesGallery = lazy(async () => {
   const module = await import('./faisca/FaiscaGamesGallery')
   return { default: module.FaiscaGamesGallery }
+})
+
+/** "Meus jogos" do Explorador (24/12/2026): a galeria comum das quatro ferramentas. Sob demanda. */
+const LazyExploradorGamesGallery = lazy(async () => {
+  const module = await import('./explorador/ExploradorGamesGallery')
+  return { default: module.ExploradorGamesGallery }
 })
 
 /** A extensão da nova criação das faixas Faísca e Explorador. */
@@ -282,6 +289,7 @@ export function ProjectList({
   // MESMO "Novo projeto" (a Cena Viva na Faísca e no Explorador, a janela de sempre no resto).
   const bandVisual = useCreatorGalleryBand()
   const faisca = bandVisual === 'faisca'
+  const explorador = bandVisual === 'explorador'
   // As 7 faixas (C3, 12/12/2026): do Arquiteto em diante a galeria de sempre com um só começo (o
   // "+ Novo projeto" do cabeçalho; o cartão da grade sai), o portfólio do Visionário e a tabela do
   // Realizador. O cartão "Novo projeto" da grade fica só sem faixa (playgrounds, Família).
@@ -709,10 +717,13 @@ export function ProjectList({
 
   /**
    * "Começar de um modelo" na Faísca: um exemplo da Cena Viva vira um jogo novo da criança, com o
-   * nome do modelo. Os mesmos portões do começo da Cena Viva: a oferta, o JavaScript liberado pelo
+   * nome do modelo (no Explorador, o que ela escolheu). Os mesmos portões do começo da Cena Viva: a oferta, o JavaScript liberado pelo
    * host (`authorizeJavaScript`) e os blocos do repertório (`grantedBlockIds`).
    */
-  const handleCreateFromModel = async (model: FaiscaModel) => {
+  const handleCreateFromModel = async (
+    model: FaiscaModel | ExploradorModel,
+    name: string = model.name,
+  ) => {
     const scope = captureProjectStorageScope()
     const sequence = ++creationSequence.current
     const offered = () =>
@@ -746,10 +757,7 @@ export function ProjectList({
       await javaScriptAuthorization.current?.('classic', scope.signal)
       if (!current()) return
       const { faiscaUniqueName } = await import('./faisca/faiscaNames')
-      const project = buildProjectFromIR(
-        faiscaUniqueName(model.name, takenNamesRef.current),
-        model.ir,
-      )
+      const project = buildProjectFromIR(faiscaUniqueName(name, takenNamesRef.current), model.ir)
       await persistProject(project, {}, scope)
       if (!current()) return
       onOpenProject(project.id)
@@ -757,6 +765,26 @@ export function ProjectList({
       if (current()) throw error
     }
   }
+
+  // Os motores de "Outros tipos de jogo" do Explorador e o que só a janela de sempre oferece.
+  const exploradorEngines = explorador
+    ? ['game-2d', 'game-3d', 'world-3d'].filter(
+        (id) =>
+          javascriptAvailable &&
+          isJavaScriptCreationSelectionOffered([id], allowedExtensions, extensionPresentation),
+      )
+    : []
+  const hasMoreWays =
+    pythonCreation !== undefined ||
+    professional ||
+    (javascriptAvailable &&
+      JAVASCRIPT_CREATION_ENGINES.some(
+        (id) =>
+          id !== CENA_VIVA_EXTENSION_ID &&
+          !['game-2d', 'game-3d', 'world-3d'].includes(id) &&
+          allowedExtensions?.includes(id) === true &&
+          isJavaScriptExtensionOffered(id, allowedExtensions, extensionPresentation),
+      ))
 
   // O chrome do host (community-kids): o menu lateral, a seta de volta para Criar, o selo da nuvem
   // e o sinal da conta. `null` fora dele (playground, adulto).
@@ -991,6 +1019,49 @@ export function ProjectList({
                     layout="block"
                   />
                 )}
+              />
+            </Suspense>
+          ) : explorador ? (
+            <Suspense
+              fallback={
+                <p role="status" className="sr-only">
+                  Abrindo os seus jogos
+                </p>
+              }
+            >
+              <LazyExploradorGamesGallery
+                projects={projects}
+                failed={loadFailed && !projects}
+                onRetry={() => void reload().catch(() => {})}
+                onOpenProject={onOpenProject}
+                stageChoice={cenaVivaOffered}
+                grantedBlockIds={grantedBlockIds}
+                engines={exploradorEngines}
+                onCreateStage={(palco, name) => handleCreate(name, { kind: 'cena-viva', palco })}
+                onCreateEngine={(id, name) =>
+                  handleCreate(name, { kind: 'classic', extensionIds: [id] })
+                }
+                onCreateFromModel={handleCreateFromModel}
+                onMoreWays={hasMoreWays ? () => setModalOpen(true) : null}
+                takenNames={takenNames}
+                onChanged={refreshProject}
+                onRemove={marks.remove}
+                removed={marks.tirados}
+                removedProjects={
+                  storedProjects?.filter((project) => marks.hidden.has(project.id)) ?? []
+                }
+                onRestore={marks.restore}
+                importing={{
+                  javascriptAvailable,
+                  authorizeJavaScript,
+                  authorizePython: authorizePythonImport,
+                  allowedExtensions,
+                }}
+                apoios={
+                  <Suspense fallback={null}>
+                    <LazyCreatorPresentationControls lado="fim" />
+                  </Suspense>
+                }
               />
             </Suspense>
           ) : (

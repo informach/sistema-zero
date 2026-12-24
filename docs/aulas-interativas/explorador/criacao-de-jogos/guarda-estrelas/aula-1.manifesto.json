@@ -6,14 +6,14 @@
   "blocks": [
     {
       "key": "video-parte-1",
-      "plannedVideo": "Título: O número que sobe e desce\n\nOi! Eu sou a Helena. E o Zappy trouxe uma ideia. Vamos juntar estrelas! Você vai montar um jogo com um placar que sobe e desce, e escolher quando ele acaba. Vamos começar? O Dedé acertou uma bola na cesta: ganhou uma estrela de papel. Acertou outra: agora são duas. Errou uma: devolve uma estrela. Com quantas ele ficou? Uma! O placar do jogo faz a mesma conta. Toque em Rodar. Depois, toque na estrela e no pássaro e olhe o placar.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a04-p01). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/guarda-estrelas.storyboard.md."
+      "plannedVideo": "Título: O número que sobe e desce\n\nOi! Eu sou a Helena. E o Zappy trouxe uma ideia. Vamos juntar estrelas! Você vai montar um jogo com um placar que sobe e desce, e escolher quando ele acaba. Vamos começar? O Dedé acertou uma bola na cesta: ganhou uma estrela de papel. Acertou outra: agora são duas. Errou uma: devolve uma estrela. Com quantas ele ficou? Uma! O placar do jogo faz a mesma conta. Toque na bandeira verde. Depois, toque na estrela e no pássaro e olhe o placar.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a04-p01). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/guarda-estrelas.storyboard.md."
     },
     {
       "key": "ponte-parte-1",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Toque em Rodar. Quem faz o placar subir? Quem faz descer?"
+        "text": "Toque na bandeira verde. Quem faz o placar subir? Quem faz descer?"
       }
     },
     {
@@ -22,7 +22,7 @@
         "kind": "interactive",
         "title": "O placar das estrelas",
         "required": true,
-        "instructions": "Toque em Rodar. Toque na estrela e no pássaro. Consegue encher o placar?",
+        "instructions": "Toque na bandeira verde. Toque na estrela e no pássaro. Consegue encher o placar?",
         "hints": [],
         "activity": {
           "type": "project-play",
@@ -44,7 +44,7 @@
             "files": {
               "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Guarda-estrelas</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
               "style.css": "",
-              "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:noite\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 3, linha: 2 },\n      { quem: \"pronta:estrela\", coluna: 1, linha: 1 },\n      { quem: \"pronta:passaro\", coluna: 5, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"tocar\",\n        quem: \"pronta:estrela\",\n        com: [],\n        fazer: function (eu) {\n          eu.acrescentarEstrelas(1);\n        },\n      },\n      {\n        quando: \"tocar\",\n        quem: \"pronta:passaro\",\n        com: [],\n        fazer: function (eu) {\n          eu.retirarEstrelas(1);\n        },\n      },\n      {\n        quando: \"juntar\",\n        quem: \"pronta:gato\",\n        com: [\"3\"],\n        fazer: function (eu) {\n          eu.som(\"palma\");\n          eu.fim();\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+              "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:praia\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 1, linha: 2 },\n      { quem: \"pronta:estrela\", coluna: 3, linha: 1 },\n      { quem: \"pronta:passaro\", coluna: 5, linha: 1 },\n    ],\n    roteiros: [\n      {\n        quando: \"tocar\",\n        quem: \"pronta:estrela\",\n        com: [],\n        fazer: function (eu) {\n          eu.acrescentarEstrelas(1);\n        },\n      },\n      {\n        quando: \"tocar\",\n        quem: \"pronta:passaro\",\n        com: [],\n        fazer: function (eu) {\n          eu.retirarEstrelas(1);\n        },\n      },\n      {\n        quando: \"juntar\",\n        quem: \"pronta:gato\",\n        com: [\"3\"],\n        fazer: function (eu) {\n          eu.som(\"palma\");\n          eu.fim();\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
             },
             "extraFiles": [],
             "assets": [],
@@ -58,22 +58,22 @@
                     "type": "cv:scene",
                     "stage": {
                       "palco": "2d",
-                      "inicio": "pronta:noite",
+                      "inicio": "pronta:praia",
                       "elenco": [
                         {
                           "quem": "pronta:gato",
-                          "coluna": 3,
+                          "coluna": 1,
                           "linha": 2
                         },
                         {
                           "quem": "pronta:estrela",
-                          "coluna": 1,
+                          "coluna": 3,
                           "linha": 1
                         },
                         {
                           "quem": "pronta:passaro",
                           "coluna": 5,
-                          "linha": 2
+                          "linha": 1
                         }
                       ]
                     },
@@ -134,22 +134,22 @@
             "blocksState": {
               "szCenaViva": {
                 "palco": "2d",
-                "inicio": "pronta:noite",
+                "inicio": "pronta:praia",
                 "casas": [
                   {
                     "quem": "pronta:gato",
-                    "coluna": 3,
+                    "coluna": 1,
                     "linha": 2
                   },
                   {
                     "quem": "pronta:estrela",
-                    "coluna": 1,
+                    "coluna": 3,
                     "linha": 1
                   },
                   {
                     "quem": "pronta:passaro",
                     "coluna": 5,
-                    "linha": 2
+                    "linha": 1
                   }
                 ]
               },

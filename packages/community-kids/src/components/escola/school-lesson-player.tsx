@@ -88,7 +88,11 @@ export function SchoolLessonPlayer(props: {
   classroom?: { className: string } | null
 }) {
   return (
-    <LessonResume lesson={props.lesson} viewerId={props.sessionId}>
+    <LessonResume
+      lesson={props.lesson}
+      viewerId={props.sessionId}
+      voltar={`/escola/atividades/${props.activityId}`}
+    >
       {(lesson, reread) => <ResumedSchoolLessonPlayer {...props} lesson={lesson} reread={reread} />}
     </LessonResume>
   )

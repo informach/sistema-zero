@@ -20,7 +20,7 @@ Trilha **Criação de Jogos · Explorador**, item 6 de 8. Serve a quem começa h
 
 | Parte | Vídeo | O que a criança faz |
 | --- | --- | --- |
-| 1. O recado que chama | `criacao-de-jogos-explorador-a06-p01` | Toque em Rodar e, depois, no sapo. O que o robô faz? Para onde os dois vão? |
+| 1. O recado que chama | `criacao-de-jogos-explorador-a06-p01` | Toque na bandeira verde e, depois, no sapo. O que o robô faz? Para onde os dois vão? |
 | 2. O sapo pede ajuda | `criacao-de-jogos-explorador-a06-p02` | Fazer o sapo soltar um som e enviar um coração. |
 | 3. Antes de montar: quem vai andar? | quiz ilustrado | Prever: Você toca no sapo. Quem sai do lugar? |
 | 4. O robô recebe o coração | `criacao-de-jogos-explorador-a06-p03` | Fazer o robô ir até o sapo quando o coração chega. |

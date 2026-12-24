@@ -4,6 +4,7 @@ import { parseActivityLabToolState } from '@sistemazero/core/activity-labs'
 import type { LabToolProps, ToolFamilyId } from '@sistemazero/core/activity-labs/types'
 import { Button } from '@sistemazero/ui/button'
 import { Component, lazy, type ReactNode, Suspense, useMemo, useState } from 'react'
+import { EsperaDaFaixa } from '../../estados/estados-da-faixa'
 
 class ToolBoundary extends Component<
   { children: ReactNode; retry: () => void },
@@ -96,7 +97,7 @@ export function ToolFrame(props: LabToolProps) {
       key={`${props.launch.family}-${attempt}`}
       retry={() => setAttempt((value) => value + 1)}
     >
-      <Suspense fallback={<p role="status">Preparando a ferramenta…</p>}>
+      <Suspense fallback={<EsperaDaFaixa ferramenta="pecas" lugar="parte" />}>
         <fieldset disabled={props.disabled} className="min-w-0 space-y-4">
           <legend className="sr-only">Controles da ferramenta</legend>
           <Tool

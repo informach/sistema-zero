@@ -1,134 +1,171 @@
 'use client'
 import { type EtapaDoPlano, NOMES_DO_PLANO } from '@sistemazero/core/activity-games'
-import { ArrowRight, Package } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { FaiscaFinArt } from './faisca-fin-art'
 
 type Peca = EtapaDoPlano['scene'][number]
 const extras = {
+  bau: (
+    <g>
+      <path d="M10 52h100v46q0 10-10 10H20q-10 0-10-10Z" fill="#c47a31" />
+      <path d="M10 52V40q0-26 26-26h48q26 0 26 26v12Z" fill="#e6a052" />
+      <path d="M10 48h100v12H10z" fill="#8a5a2b" />
+      <path d="M24 16h12v92H24zM84 16h12v92H84z" fill="#ffc928" />
+      <rect x="48" y="44" width="24" height="28" rx="6" fill="#ffc928" />
+      <circle cx="60" cy="55" r="4" fill="#8a5a1c" />
+      <path d="M60 57v7" stroke="#8a5a1c" />
+    </g>
+  ),
   ingresso: (
     <g transform="rotate(-14 60 60)">
-      <path d="M12 27h96v21a12 12 0 0 0 0 24v21H12V72a12 12 0 0 0 0-24Z" fill="#ffc02e" />
-      <path d="M79 27v66" strokeDasharray="4 7" />
-      <path d="m49 39 6 14 15 2-11 10 3 14-13-7-13 7 3-14-11-10 15-2Z" fill="#fff3c4" />
+      <path d="M8 27h104v20a13 13 0 0 0 0 26v20H8V73a13 13 0 0 0 0-26Z" fill="#ffb02e" />
+      <path d="M84 27h28v20a13 13 0 0 0 0 26v20H84Z" fill="#ef8112" />
+      <path d="M84 31v58" stroke="#fff3c4" strokeDasharray="4 9" />
+      <path d="m48 37 7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2Z" fill="#fff3c4" />
     </g>
   ),
   cartao: (
-    <g>
-      <g transform="rotate(-12 60 60)">
-        <rect x="9" y="25" width="102" height="71" rx="10" fill="#1b5cf3" />
-        <path d="M10 42h100v11H10z" fill="#173a85" />
-        <rect x="21" y="63" width="20" height="16" rx="4" fill="#ffc02e" />
-        <path d="M51 77h15m8 0h18" stroke="white" />
-      </g>
+    <g transform="rotate(-12 60 60)">
+      <rect x="7" y="25" width="106" height="72" rx="12" fill="#2f7df6" />
+      <path d="M7 78h106v7q0 12-12 12H19q-12 0-12-12Z" fill="#1c55c4" />
+      <path d="M7 40h106v13H7z" fill="#173a85" />
+      <rect x="19" y="61" width="22" height="17" rx="5" fill="#ffc928" />
+      <path d="M52 72h15m9 0h18" stroke="#cfe0ff" strokeWidth="6" />
     </g>
   ),
   dia: (
     <g>
-      <rect x="16" y="22" width="88" height="84" rx="12" fill="white" />
-      <path d="M16 46V33q0-11 11-11h66q11 0 11 11v13Z" fill="#f368a6" />
-      <path d="M37 13v19m46-19v19M36 72l14 13 30-25" strokeWidth="7" />
+      <rect x="12" y="20" width="96" height="90" rx="16" fill="#d3deee" />
+      <path d="M12 46h96v44q0 16-16 16H28q-16 0-16-16Z" fill="#f1f6fd" />
+      <path d="M12 48V34q0-14 14-14h68q14 0 14 14v14Z" fill="#f9669f" />
+      <path d="M36 10v20m48-20v20" stroke="#8b2c5a" strokeWidth="8" />
+      <path d="M38 76l15 14 30-28" stroke="#37b36c" strokeWidth="10" />
     </g>
   ),
   relogio: (
     <g>
-      <circle cx="60" cy="61" r="48" fill="#f368a6" />
-      <circle cx="60" cy="61" r="38" fill="white" />
-      <path d="M60 34v27l17 10" strokeWidth="6" />
-      <circle cx="60" cy="61" r="5" fill="#ffc02e" />
+      <path d="M28 100l-8 12m72-12 8 12" stroke="#b83a72" strokeWidth="8" />
+      <circle cx="26" cy="22" r="14" fill="#ffc928" />
+      <circle cx="94" cy="22" r="14" fill="#ffc928" />
+      <circle cx="60" cy="62" r="50" fill="#f9669f" />
+      <circle cx="60" cy="62" r="39" fill="#fff" />
+      <path d="M60 30v5M60 89v5M28 62h5M87 62h5" stroke="#9aa9c2" strokeWidth="5" />
+      <path d="M60 38v24l16 10" stroke="#24345c" strokeWidth="7" />
+      <circle cx="60" cy="62" r="6" fill="#ffc928" />
     </g>
   ),
   governo: (
     <g>
-      <path d="M13 42 60 12l47 30v5H13zM14 92h92v12H14z" fill="#6e9bff" />
-      <path d="M22 47h13v45H22zM53 47h14v45H53zM85 47h13v45H85z" fill="white" />
-      <circle cx="60" cy="33" r="7" fill="#ffc02e" />
+      <path d="M22 48h76v44H22z" fill="#c9ddfb" />
+      <path d="M20 48h15v44H20zM52 48h16v44H52zM85 48h15v44H85z" fill="#fff" />
+      <path d="M29 48h6v44h-6zM61 48h7v44h-7zM94 48h6v44h-6z" fill="#dce8f8" />
+      <path d="M8 44 60 8l52 36q2 6-5 6H13q-7 0-5-6Z" fill="#4f8df5" />
+      <path d="M60 8l52 36q2 6-5 6H60Z" fill="#3672dd" />
+      <rect x="10" y="92" width="100" height="16" rx="5" fill="#4f8df5" />
+      <circle cx="60" cy="33" r="8" fill="#ffc928" />
     </g>
   ),
   acao: (
     <g>
-      <rect x="17" y="14" width="85" height="94" rx="10" fill="#fff3c4" />
-      <circle cx="59" cy="51" r="24" fill="#ffc02e" />
-      <path d="M59 51V27a24 24 0 0 1 24 24z" fill="#f368a6" />
-      <path d="M39 87h42" />
+      <rect x="14" y="10" width="92" height="102" rx="14" fill="#f3d58a" />
+      <rect x="14" y="10" width="92" height="96" rx="14" fill="#fff3cf" />
+      <circle cx="58" cy="52" r="28" fill="#ffb02e" />
+      <path d="M62 48V20a28 28 0 0 1 28 28z" fill="#f9669f" />
+      <path d="M36 92h48" stroke="#d9a53a" strokeWidth="7" />
     </g>
   ),
   emprestimo: (
     <g>
-      <path d="M24 12h52l19 18v76H24z" fill="white" />
-      <path d="M76 13v19h18M40 44h38M40 58h23" />
-      <circle cx="80" cy="82" r="17" fill="#ffc02e" />
-      <path d="M73 82l5 5 9-10" />
+      <path d="M20 18q0-10 10-10h46l24 24v70q0 10-10 10H30q-10 0-10-10Z" fill="#dfe8f5" />
+      <path d="M76 8l24 24H84q-8 0-8-8Z" fill="#a9bcd8" />
+      <path d="M36 46h46M36 62h34M36 78h18" stroke="#8aa0c2" strokeWidth="6" />
+      <circle cx="82" cy="86" r="22" fill="#37b36c" />
+      <path d="M71 86l8 8 15-16" stroke="#fff" strokeWidth="7" />
     </g>
   ),
   bolsa: (
     <g>
-      <rect x="19" y="39" width="82" height="64" rx="5" fill="#ffd66b" />
-      <path d="M62 64h25v39H62z" fill="#1b5cf3" />
-      <path d="M30 64h21v22H30z" fill="white" />
+      <path d="M16 40h88v64q0 6-6 6H22q-6 0-6-6Z" fill="#ffd66b" />
+      <path d="M64 64h26v46H64z" fill="#2f6bea" />
+      <circle cx="84" cy="88" r="3" fill="#ffc928" />
+      <rect x="26" y="64" width="28" height="24" rx="4" fill="#bfe3ff" />
+      <path d="M31 80l10-11" stroke="#fff" />
       <path
-        d="M22 20h76l12 24q-8 20-20 4-10 15-20 0-10 15-20 0-10 15-20 0-12 16-20-4z"
-        fill="white"
+        d="M20 14h80l14 30v6q-9 14-22 0-10 14-21 0-11 14-22 0-11 14-21 0-13 14-22 0v-6Z"
+        fill="#fff6e6"
       />
       <path
-        d="M22 20h15l-7 28q-12 16-20-4zM53 20h14l3 28q-10 15-20 0zM83 20h15l12 24q-8 20-20 4z"
-        fill="#e64b40"
+        d="M20 14h16l-8 36q-13 14-22 0v-6ZM52 14h16l3 36q-11 14-22 0ZM84 14h16l14 30v6q-9 14-22 0Z"
+        fill="#ef4444"
       />
     </g>
   ),
   lia: (
     <g>
-      <path d="M24 98Q26 76 60 74T96 98V109H24Z" fill="#f368a6" />
-      <circle cx="30" cy="34" r="19" fill="#603a2c" />
-      <circle cx="90" cy="34" r="19" fill="#603a2c" />
-      <circle cx="60" cy="46" r="36" fill="#603a2c" />
-      <path d="M31 43Q41 45 53 28Q65 45 89 43V55a29 29 0 0 1-58 0Z" fill="#c98254" />
-      <path d="M46 53v4m28-4v4M53 66q7 6 14 0" />
-      <path d="M36 22 22 11v22zm0 0 16-11v22z" fill="#ffc02e" />
+      <path d="M20 112Q20 82 60 80T100 112Z" fill="#f9669f" />
+      <path d="M50 72h20v12q-10 8-20 0Z" fill="#b06f45" />
+      <circle cx="24" cy="34" r="19" fill="#5a3527" />
+      <circle cx="96" cy="34" r="19" fill="#5a3527" />
+      <circle cx="60" cy="46" r="37" fill="#5a3527" />
+      <circle cx="60" cy="52" r="29" fill="#c98254" />
+      <path d="M29 50Q28 18 60 16T91 50Q78 44 70 30 54 46 29 50Z" fill="#5a3527" />
+      <circle cx="49" cy="55" r="4.5" fill="#0f1a33" />
+      <circle cx="71" cy="55" r="4.5" fill="#0f1a33" />
+      <ellipse cx="41" cy="64" rx="5" ry="3" fill="#ef6a6a" opacity=".5" />
+      <ellipse cx="79" cy="64" rx="5" ry="3" fill="#ef6a6a" opacity=".5" />
+      <path d="M53 65q7 7 14 0" stroke="#5c2316" />
+      <path d="M30 20 14 9v22zm0 0 16-11v22z" fill="#ffc928" />
+      <circle cx="30" cy="20" r="5" fill="#ef9a12" />
     </g>
   ),
   protegida: (
     <g>
-      <path d="M12 110 25 78Q8 61 24 33Q35 8 60 8T96 33Q112 61 95 78L108 110Z" fill="#ffc02e" />
-      <circle cx="60" cy="49" r="33" fill="#603a2c" />
-      <path d="M31 43Q41 45 53 28Q65 45 89 43V55a29 29 0 0 1-58 0Z" fill="#c98254" />
-      <path d="M46 53v4m28-4v4M53 66q7 6 14 0M60 84v26" />
-      <path d="M15 12 8 26M114 19l-7 14M9 49 4 59M115 65l-6 13" stroke="#1b5cf3" />
+      <path d="M10 112 22 82Q6 62 20 34 32 6 60 6T100 34Q114 62 98 82L110 112Z" fill="#ffcf3f" />
+      <path d="M60 6Q88 6 100 34 114 62 98 82L110 112H60Z" fill="#f2b526" />
+      <circle cx="60" cy="50" r="34" fill="#5a3527" />
+      <circle cx="60" cy="54" r="28" fill="#c98254" />
+      <path d="M31 50Q32 22 60 22T89 50Q78 44 70 32 54 46 31 50Z" fill="#5a3527" />
+      <circle cx="49" cy="56" r="4.5" fill="#0f1a33" />
+      <circle cx="71" cy="56" r="4.5" fill="#0f1a33" />
+      <path d="M53 66q7 7 14 0" stroke="#5c2316" />
+      <path d="M60 90v22" stroke="#c98a0c" />
+      <path d="M13 12 7 25M114 14l-6 13M7 50 3 60M117 62l-5 12" stroke="#38a3f5" strokeWidth="6" />
     </g>
   ),
   leo: (
     <g>
-      <path d="M24 98Q26 76 60 74T96 98V109H24Z" fill="#6e9bff" />
-      <circle cx="60" cy="49" r="33" fill="#814528" />
-      <path d="M31 43Q41 45 53 28Q65 45 89 43V55a29 29 0 0 1-58 0Z" fill="#ffce97" />
-      <path d="M46 53v4m28-4v4M53 66q7 6 14 0" />
-      <path d="M25 33Q24 8 60 8T95 33H25Z" fill="#1b5cf3" />
-      <path d="M55 33h52" strokeWidth="7" />
+      <path d="M20 112Q20 82 60 80T100 112Z" fill="#4f8df5" />
+      <path d="M50 72h20v12q-10 8-20 0Z" fill="#e8ad75" />
+      <circle cx="60" cy="48" r="35" fill="#7a4327" />
+      <circle cx="60" cy="54" r="29" fill="#ffd0a0" />
+      <circle cx="49" cy="56" r="4.5" fill="#0f1a33" />
+      <circle cx="71" cy="56" r="4.5" fill="#0f1a33" />
+      <ellipse cx="41" cy="65" rx="5" ry="3" fill="#fb7185" opacity=".55" />
+      <ellipse cx="79" cy="65" rx="5" ry="3" fill="#fb7185" opacity=".55" />
+      <path d="M53 66q7 7 14 0" stroke="#8c3a22" />
+      <path d="M24 38Q24 6 60 6T96 38Z" fill="#2f6bea" />
+      <path d="M52 34h54q6 0 6 5t-6 5H52Z" fill="#1c4cb8" />
+      <circle cx="60" cy="8" r="5" fill="#ffc928" />
     </g>
   ),
   conta: (
     <g>
-      <rect x="23" y="10" width="74" height="100" rx="12" fill="#1b5cf3" />
-      <rect x="30" y="21" width="60" height="69" rx="6" fill="white" />
-      <path d="M54 99h12" stroke="#fff" />
-      <circle cx="60" cy="55" r="22" fill="#ffc02e" />
-      <path
-        d="m60 41 4 9 11 1-8 6 2 11-9-6-9 6 2-11-8-6 11-1Z"
-        fill="#fff3c4"
-        stroke="#b55a00"
-        strokeWidth="2"
-      />
+      <rect x="22" y="6" width="76" height="108" rx="15" fill="#24345c" />
+      <rect x="29" y="17" width="62" height="78" rx="7" fill="#e6f1ff" />
+      <circle cx="60" cy="104" r="4" fill="#8fa3c8" />
+      <circle cx="60" cy="58" r="25" fill="#e89a14" />
+      <circle cx="60" cy="55" r="25" fill="#ffc02e" />
+      <path d="m60 39 5 10 12 2-9 8 3 12-11-6-11 6 3-12-9-8 12-2Z" fill="#fff3c4" />
     </g>
   ),
 }
 export function FiguraPlano({ icon, size = 52 }: { icon: Peca['icon']; size?: number }) {
   const prop = { width: size, height: size }
-  if (icon === 'bau') return <Package {...prop} color="#714513" fill="#ffc02e" aria-hidden />
   if (icon in extras)
     return (
       <svg
         {...prop}
         viewBox="0 0 120 120"
-        stroke="#0f1a33"
         strokeLinejoin="round"
         strokeLinecap="round"
         fill="none"
@@ -144,7 +181,7 @@ export function FiguraPlano({ icon, size = 52 }: { icon: Peca['icon']; size?: nu
       className="fp-piece inline-flex shrink-0"
     >
       <FaiscaFinArt
-        name={icon as Exclude<Peca['icon'], keyof typeof extras | 'bau'>}
+        name={icon as Exclude<Peca['icon'], keyof typeof extras>}
         className="size-full"
       />
     </span>

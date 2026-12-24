@@ -23,6 +23,7 @@ import {
 import type { ReactNode } from 'react'
 import { ADULT_LESSON_COPY, type LessonCopy } from '../lib/lesson-copy'
 import { useLessonCopy } from './lesson-copy-context'
+import { ZappyOuvirButton } from './zappy-ouvir-button'
 
 /**
  * "O que falta para seguir": a faixa do rodapé da aula (30/09/2026).
@@ -97,17 +98,23 @@ const SEM_PREFIXO: ReadonlySet<SectionPendingKind> = new Set([
 const prefixoDe = (item: SectionPendingItem) =>
   SEM_PREFIXO.has(item.kind) ? undefined : 'Para seguir:'
 
+/** "(você já viu 40%)": a conta do vídeo, que o Explorador ainda não lê (24/12/2026). */
+const SEM_PORCENTAGEM = /\s*\(você já viu \d+%\)/
+
 function Item({
   item,
   prefixo,
   preview,
+  simples = false,
 }: {
   item: SectionPendingItem
   prefixo?: string
   preview: boolean
+  simples?: boolean
 }) {
   const Icone = iconeDe(item)
-  const texto = textoDoItem(item, preview, useLessonCopy())
+  const inteiro = textoDoItem(item, preview, useLessonCopy())
+  const texto = simples ? inteiro.replace(SEM_PORCENTAGEM, '') : inteiro
   return (
     <span className="sz-lesson-status-item inline-flex items-center gap-2" data-kind={item.kind}>
       <span className="sz-lesson-status-icone inline-grid shrink-0 place-items-center" aria-hidden>
@@ -128,7 +135,10 @@ export function LessonSectionStatus({
   preview = false,
   className,
   ultima = false,
+  ouvir = false,
 }: {
+  /** Com o Ouvir ao lado da frase e sem porcentagem (o Explorador, 24/12/2026). */
+  ouvir?: boolean
   /** O que falta na seção ATUAL, tipado pelo members. */
   items: readonly SectionPendingItem[]
   /** A parte atual já está concluída. */
@@ -182,6 +192,30 @@ export function LessonSectionStatus({
         {fallback}
       </div>
     )
+  if (ouvir) {
+    const frase = (item: SectionPendingItem) =>
+      textoDoItem(item, preview, copy).replace(SEM_PORCENTAGEM, '')
+    return (
+      <div className={raiz} data-state="pendente" role="status">
+        <div className="flex items-center gap-3">
+          <div className="min-w-0 flex-1">
+            <Item item={primeiro} prefixo={prefixoDe(primeiro)} preview={preview} simples />
+            {resto.map((item) => (
+              <div key={`${item.kind}:${item.text}`}>
+                <Item item={item} preview={preview} simples />
+              </div>
+            ))}
+          </div>
+          <ZappyOuvirButton
+            compacto
+            rotulo="Ouvir o que falta"
+            textos={['Para seguir:', ...unicos.map(frase)]}
+            className="fx-ouvir shrink-0"
+          />
+        </div>
+      </div>
+    )
+  }
   return (
     <div className={raiz} data-state="pendente" role="status">
       {resto.length === 0 ? (

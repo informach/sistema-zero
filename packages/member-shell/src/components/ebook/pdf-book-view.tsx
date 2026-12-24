@@ -3,12 +3,13 @@
 import { Button } from '@sistemazero/ui/button'
 import dynamic from 'next/dynamic'
 import { Component, type ReactNode, useState } from 'react'
+import { EsperaDaFaixa } from '../estados/estados-da-faixa'
 
 const EbookBook = dynamic(() => import('./ebook-book.impl'), {
   ssr: false,
   loading: () => (
-    <div className="flex aspect-video w-full items-center justify-center rounded-lg border border-border bg-muted/30 text-sm text-muted-foreground">
-      Carregando o livro 3D…
+    <div className="flex min-h-48 w-full items-center justify-center rounded-lg border border-border bg-card sm:aspect-video">
+      <EsperaDaFaixa ferramenta="livro" lugar="parte" />
     </div>
   ),
 })

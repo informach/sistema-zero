@@ -42,8 +42,8 @@ test('Explorador (17/12/2026): também sem "Importar projeto" e "Baixar tudo"', 
       adapter={{ presentation: creatorPedagogicalPresentation('molda', 'explorador') }}
     />,
   )
-  const grid = await screen.findByRole('list', { name: COPY.a11y.galleryGrid })
-  await waitFor(() => expect(creations(grid)).toHaveLength(1))
+  // Desde 24/12/2026 o Explorador tem a galeria "Meus modelos" dele.
+  await screen.findByRole('button', { name: 'Continuar Nave' })
   expect(screen.queryByRole('button', { name: COPY.gallery.importJson }) === null).toBe(true)
   expect(screen.queryByRole('button', { name: COPY.gallery.downloadAll }) === null).toBe(true)
 })

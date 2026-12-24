@@ -233,6 +233,7 @@ const INNER_SHADOW_ID = 'sz-cv-fundo'
 export function cenaDrawerCss(): string {
   const scope = '[data-sz-faisca]'
   const ex = '[data-sz-explorador]'
+  const ambas = `:is(${scope},${ex})`
   const perDrawer = CENA_DRAWERS.map(
     (drawer) =>
       `:is(${scope},${ex}) .${drawerClass(drawer.id)}{--sz-cv-cor:${drawer.colour};--sz-cv-icone:url("${drawer.icon}")}`,
@@ -243,17 +244,17 @@ export function cenaDrawerCss(): string {
     // O Estúdio da Faísca no desenho do canvas "Cena Viva: blocos e palco redesenhados"
     // (15/12/2026, prancha B0): a bancada clara com pontinhos, a coluna das gavetas branca com os
     // cantos da direita redondos, e o zoom em botões redondos com o traço e a lixeira cinza, sem o
-    // cartão em volta (o cartão segue no Explorador).
-    `${scope} .injectionDiv .blocklySvg{background-color:#eaf0f8;background-image:radial-gradient(#cdd6e6 1.4px,transparent 1.6px);background-size:26px 26px}`,
-    `${scope} .injectionDiv .blocklyMainBackground{fill:transparent!important;stroke:none!important}`,
-    `${scope} .injectionDiv .blocklyToolbox{background:#ffffff!important;border-radius:0 22px 22px 0;box-shadow:2px 0 0 #e3e8f2;padding:14px 8px!important;border:0!important}`,
-    `${scope} .sz-dock-card{display:none}`,
-    `${scope} .sz-dock-botao{display:inline}`,
-    `${scope} .sz-dock-botao circle{fill:#ffffff;stroke:#c9d2e3;stroke-width:2px}`,
-    `${scope} .sz-dock-botao path{fill:none;stroke:#0f1a33;stroke-width:2.6px;stroke-linecap:round}`,
-    `${scope} .blocklyZoom>image{opacity:0}`,
-    `${scope} .sz-dock-traco{display:inline;stroke:#c9d2e3;stroke-width:2px;stroke-linecap:round}`,
-    `${scope} .injectionDiv.sz-sobre-lixeira .sz-dock-traco{stroke:#dc2626}`,
+    // cartão em volta. Desde 24/12/2026 vale também no Explorador (pedido dela).
+    `${ambas} .injectionDiv .blocklySvg{background-color:#eaf0f8;background-image:radial-gradient(#cdd6e6 1.4px,transparent 1.6px);background-size:26px 26px}`,
+    `${ambas} .injectionDiv .blocklyMainBackground{fill:transparent!important;stroke:none!important}`,
+    `${ambas} .injectionDiv .blocklyToolbox{background:#ffffff!important;border-radius:0 22px 22px 0;box-shadow:2px 0 0 #e3e8f2;padding:14px 8px!important;border:0!important}`,
+    `${ambas} .sz-dock-card{display:none}`,
+    `${ambas} .sz-dock-botao{display:inline}`,
+    `${ambas} .sz-dock-botao circle{fill:#ffffff;stroke:#c9d2e3;stroke-width:2px}`,
+    `${ambas} .sz-dock-botao path{fill:none;stroke:#0f1a33;stroke-width:2.6px;stroke-linecap:round}`,
+    `${ambas} .blocklyZoom>image{opacity:0}`,
+    `${ambas} .sz-dock-traco{display:inline;stroke:#c9d2e3;stroke-width:2px;stroke-linecap:round}`,
+    `${ambas} .injectionDiv.sz-sobre-lixeira .sz-dock-traco{stroke:#dc2626}`,
     `${scope} .sz-cv-gaveta{background:var(--sz-cv-cor)!important;border:0!important;border-radius:22px;min-height:86px;min-width:86px;margin:9px 8px;padding:0!important;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 -6px 0 rgb(0 0 0 / 0.2)}`,
     `${scope} .sz-cv-gaveta .blocklyTreeRowContentContainer{display:flex;align-items:center;justify-content:center;width:100%;height:86px}`,
     `${scope} .sz-cv-gaveta .blocklyTreeRowContentContainer::before{content:"";display:block;width:54px;height:54px;background:var(--sz-cv-icone) center/contain no-repeat;filter:drop-shadow(0 2px 0 rgb(0 0 0 / 0.22))}`,
@@ -264,14 +265,20 @@ export function cenaDrawerCss(): string {
     // 28 px, com a sombra curta embaixo, como a figura.
     `.cv-palavra.blocklyText,.cv-palavra .blocklyText{font-family:${WORD_FONT}!important;font-size:28px!important;font-weight:800!important;fill:#ffffff!important;filter:drop-shadow(0 2px 0 rgb(0 0 0 / 0.22))}`,
     `.cv-palavra-em.blocklyText,.cv-palavra-em .blocklyText{font-family:${WORD_FONT}!important;font-size:22px!important;font-weight:800!important;fill:#ffffff!important;filter:drop-shadow(0 2px 0 rgb(0 0 0 / 0.22))}`,
-    // Proposta visual do Explorador (11/12/2026, prancha F1): o quadrado colorido de 60px com o
-    // ícone e, embaixo, o NOME da gaveta (o Explorador lê palavras curtas com apoio da figura).
-    `${ex} .sz-cv-gaveta{border:0!important;background:transparent!important;height:auto!important;margin:6px 4px;padding:0!important;display:flex;flex-direction:column;align-items:center}`,
-    `${ex} .sz-cv-gaveta .blocklyTreeRowContentContainer{display:flex;flex-direction:column;align-items:center;gap:8px;padding:2px 0}`,
-    `${ex} .sz-cv-gaveta .blocklyTreeRowContentContainer::before{content:"";display:block;width:60px;height:60px;border-radius:18px;background:var(--sz-cv-icone) center/36px no-repeat,var(--sz-cv-cor);box-shadow:inset 0 -4px 0 rgb(0 0 0 / 0.2)}`,
+    // O Explorador (24/12/2026, pedido dela: o desenho do Faísca, com o que é da idade): o quadrado
+    // colorido de 72px com o ícone e, embaixo, o NOME da gaveta (ele já lê palavras curtas). Em tela
+    // baixa (o tablet deitado) o quadrado encolhe para as seis gavetas e o "Mais blocos" caberem.
+    `${ex}{--sz-cv-quadrado:72px}`,
+    `@media (max-height:780px){${ex}{--sz-cv-quadrado:64px}}`,
+    `${ex} .sz-cv-gaveta{border:0!important;background:transparent!important;height:auto!important;margin:0 2px 8px;padding:0!important;display:flex;flex-direction:column;align-items:center}`,
+    `${ex} .sz-cv-gaveta .blocklyTreeRowContentContainer{display:flex;flex-direction:column;align-items:center;gap:5px;padding:2px 0 0}`,
+    `${ex} .sz-cv-gaveta .blocklyTreeRowContentContainer::before{content:"";display:block;width:var(--sz-cv-quadrado);height:var(--sz-cv-quadrado);border-radius:20px;background:var(--sz-cv-icone) center/64% no-repeat,var(--sz-cv-cor);box-shadow:inset 0 -5px 0 rgb(0 0 0 / 0.2)}`,
     `${ex} .sz-cv-gaveta .blocklyToolboxCategoryIcon{display:none!important}`,
-    `${ex} .sz-cv-gaveta-palavra{font-size:14px!important;font-weight:900!important;color:var(--sz-ink,#0f1a33)!important;text-align:center;white-space:normal;line-height:1.1}`,
-    `${ex} .blocklyToolboxSelected.sz-cv-gaveta .blocklyTreeRowContentContainer::before{box-shadow:0 0 0 3px #ffffff,0 0 0 6px #1f6bff,inset 0 -4px 0 rgb(0 0 0 / 0.2)}`,
+    `${ex} .sz-cv-gaveta-palavra{font-family:${WORD_FONT}!important;font-size:15px!important;font-weight:800!important;color:var(--sz-ink,#0f1a33)!important;text-align:center;white-space:normal;line-height:1.1}`,
+    `${ex} .blocklyToolboxSelected.sz-cv-gaveta .blocklyTreeRowContentContainer::before{box-shadow:0 0 0 3px #ffffff,0 0 0 6px #1f6bff,inset 0 -5px 0 rgb(0 0 0 / 0.2)}`,
+    // No celular a paleta fica deitada em cima: os cantos redondos são os de baixo.
+    `${ex} [data-sz-toolbox-layout="horizontal"] .injectionDiv .blocklyToolbox{border-radius:0 0 22px 22px;box-shadow:0 2px 0 #e3e8f2}`,
+    `${ex} .sz-more-blocks-row{padding:4px 2px}`,
     // O contorno do foco do Blockly cercava a gaveta escolhida e o nome: basta o anel do quadrado.
     `${ex} .injectionDiv .blocklyToolboxCategoryContainer>.blocklyToolboxSelected.sz-cv-gaveta{outline:none!important;box-shadow:none!important}`,
     // O bloco que a Cena Viva roda agora (L8, prancha P6; na Faísca desde o L4): o contorno aceso.
@@ -323,22 +330,23 @@ export function cenaDrawerCss(): string {
     '.sz-cv-menu-centro img{width:56px;height:56px}',
     // O encaixe quica (A3): `translate` soma ao `transform` do SVG; sem movimento para quem pediu.
     '@keyframes sz-encaixe{0%{translate:0 0}35%{translate:0 -7px}65%{translate:0 2px}100%{translate:0 0}}',
-    `@media (prefers-reduced-motion:no-preference){${scope} .sz-encaixe{animation:sz-encaixe 360ms ease-out}}`,
+    `@media (prefers-reduced-motion:no-preference){${ambas} .sz-encaixe{animation:sz-encaixe 360ms ease-out}}`,
     // A lixeira brilha vermelha com um bloco por cima (A3). ⚠️ Sem `scale` no grupo: no SVG ele
     // escala em volta da origem errada (as máscaras da tampa entram na caixa) e a lixeira saía do
     // cartão, sumindo justo quando o bloco chegava (medido: de 96 para 186 px, fora do lugar).
-    `${scope} .blocklyTrash{transition:filter .15s ease-out}`,
-    `${scope} .blocklyTrash.sz-lixeira-perto{filter:drop-shadow(0 0 4px rgb(220 38 38)) drop-shadow(0 0 10px rgb(220 38 38 / 0.7))}`,
+    `${ambas} .blocklyTrash{transition:filter .15s ease-out}`,
+    `${ambas} .blocklyTrash.sz-lixeira-perto{filter:drop-shadow(0 0 4px rgb(220 38 38)) drop-shadow(0 0 10px rgb(220 38 38 / 0.7))}`,
     // O bloco arrastado mora numa camada por cima de tudo e cobria a lixeira: sobre ela, ele fica
     // translúcido, e o cartão do canto (zoom e lixeira) acende junto.
-    `${scope} .injectionDiv.sz-sobre-lixeira .blocklyBlockDragSurface{opacity:.4}`,
-    `${scope} .injectionDiv.sz-sobre-lixeira .sz-dock-card{stroke:#dc2626;stroke-width:4px;filter:drop-shadow(0 0 8px rgb(220 38 38 / 0.6))}`,
-    `@media (prefers-reduced-motion:no-preference){${scope} .blocklyBlockDragSurface{transition:opacity .12s ease-out}}`,
+    `${ambas} .injectionDiv.sz-sobre-lixeira .blocklyBlockDragSurface{opacity:.4}`,
+    `@media (prefers-reduced-motion:no-preference){${ambas} .blocklyBlockDragSurface{transition:opacity .12s ease-out}}`,
     // O "Começar" fantasma da bancada vazia (F8): o chapéu tracejado que se põe com um toque.
     '.sz-cv-fantasma{position:absolute;z-index:10;display:flex;align-items:center;gap:12px;height:84px;min-width:168px;padding:0 20px 0 14px;border:3px dashed #e0960a;border-radius:22px 22px 22px 6px;background:rgb(224 150 10 / 0.16);cursor:pointer;font:inherit}',
     '.sz-cv-fantasma[hidden]{display:none}',
     '.sz-cv-fantasma:focus-visible{outline:4px solid #0f1a33;outline-offset:3px}',
     '.sz-cv-fantasma__icone{display:block;width:56px;height:56px;border-radius:16px;background:var(--sz-cv-icone) center/36px no-repeat,#e0960a;box-shadow:inset 0 -4px 0 rgb(0 0 0 / 0.2)}',
+    // No Explorador ele também diz o nome.
+    `.sz-cv-fantasma__palavra{font:800 22px/1 ${WORD_FONT};color:#0f1a33}`,
     ".sz-cv-fantasma::after{content:'';width:0;height:0;border-left:16px solid #e0960a;border-top:11px solid transparent;border-bottom:11px solid transparent;opacity:.75}",
     // F8: a figura do escolhido ao lado da bandeira e a mãozinha que vem da paleta até o botão
     // (sem movimento, ela fica parada apontando o botão).

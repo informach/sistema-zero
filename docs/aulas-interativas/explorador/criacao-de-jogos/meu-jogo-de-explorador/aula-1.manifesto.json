@@ -6,14 +6,14 @@
   "blocks": [
     {
       "key": "video-parte-1",
-      "plannedVideo": "Título: O jogo que falta\n\nOi! Eu sou a Helena. E o Zappy não ia perder este dia. Quero ver o seu personagem! Hoje você vai desenhar um personagem e fazer um jogo inteiro com ele. Vamos começar? O Dedé e a Debinha brincam de alcançar uma estrela de papel. Toda vez que ele encosta, a estrela foge! O Dedé pode brincar para sempre. O que falta para a brincadeira terminar? Falta combinar um final! Toque em Rodar. Depois, toque várias vezes no robô e descubra quando o jogo termina.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a08-p01). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/meu-jogo-de-explorador.storyboard.md."
+      "plannedVideo": "Título: O jogo que falta\n\nOi! Eu sou a Helena. E o Zappy não ia perder este dia. Quero ver o seu personagem! Hoje você vai desenhar um personagem e fazer um jogo inteiro com ele. Vamos começar? O Dedé e a Debinha brincam de alcançar uma estrela de papel. Toda vez que ele encosta, a estrela foge! O Dedé pode brincar para sempre. O que falta para a brincadeira terminar? Falta combinar um final! Toque na bandeira verde. Depois, toque várias vezes no robô e descubra quando o jogo termina.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a08-p01). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/meu-jogo-de-explorador.storyboard.md."
     },
     {
       "key": "ponte-parte-1",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Toque em Rodar e vá tocando no robô. Quando será que o jogo termina?"
+        "text": "Toque na bandeira verde e vá tocando no robô. Quando será que o jogo termina?"
       }
     },
     {
@@ -22,7 +22,7 @@
         "kind": "interactive",
         "title": "A estrela que foge",
         "required": true,
-        "instructions": "Toque em Rodar e vá tocando no robô. O que a estrela faz quando ele chega?",
+        "instructions": "Toque na bandeira verde e vá tocando no robô. O que a estrela faz quando ele chega?",
         "hints": [],
         "activity": {
           "type": "project-play",
@@ -46,7 +46,7 @@
             "files": {
               "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Meu jogo de explorador</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
               "style.css": "",
-              "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:praia\",\n    elenco: [\n      { quem: \"pronta:robo\", coluna: 0, linha: 1 },\n      { quem: \"pronta:estrela\", coluna: 1, linha: 1 },\n    ],\n    roteiros: [\n      {\n        quando: \"tocar\",\n        quem: \"pronta:robo\",\n        com: [],\n        fazer: function (eu) {\n          eu.andar(\"direita\", 1);\n        },\n      },\n      {\n        quando: \"encostar\",\n        quem: \"pronta:estrela\",\n        com: [\"pronta:robo\"],\n        fazer: function (eu) {\n          eu.estrela();\n          eu.andar(\"direita\", 2);\n        },\n      },\n      {\n        quando: \"juntar\",\n        quem: \"pronta:robo\",\n        com: [\"3\"],\n        fazer: function (eu) {\n          eu.cara(\"feliz\");\n          eu.som(\"palma\");\n          eu.fim();\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+              "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"pronta:robo\", coluna: 0, linha: 2 },\n      { quem: \"pronta:estrela\", coluna: 1, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"tocar\",\n        quem: \"pronta:robo\",\n        com: [],\n        fazer: function (eu) {\n          eu.andar(\"direita\", 1);\n        },\n      },\n      {\n        quando: \"encostar\",\n        quem: \"pronta:estrela\",\n        com: [\"pronta:robo\"],\n        fazer: function (eu) {\n          eu.estrela();\n          eu.andar(\"direita\", 2);\n        },\n      },\n      {\n        quando: \"juntar\",\n        quem: \"pronta:robo\",\n        com: [\"3\"],\n        fazer: function (eu) {\n          eu.cara(\"feliz\");\n          eu.som(\"palma\");\n          eu.fim();\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
             },
             "extraFiles": [],
             "assets": [],
@@ -60,17 +60,17 @@
                     "type": "cv:scene",
                     "stage": {
                       "palco": "2d",
-                      "inicio": "pronta:praia",
+                      "inicio": "pronta:floresta",
                       "elenco": [
                         {
                           "quem": "pronta:robo",
                           "coluna": 0,
-                          "linha": 1
+                          "linha": 2
                         },
                         {
                           "quem": "pronta:estrela",
                           "coluna": 1,
-                          "linha": 1
+                          "linha": 2
                         }
                       ]
                     },
@@ -141,17 +141,17 @@
             "blocksState": {
               "szCenaViva": {
                 "palco": "2d",
-                "inicio": "pronta:praia",
+                "inicio": "pronta:floresta",
                 "casas": [
                   {
                     "quem": "pronta:robo",
                     "coluna": 0,
-                    "linha": 1
+                    "linha": 2
                   },
                   {
                     "quem": "pronta:estrela",
                     "coluna": 1,
-                    "linha": 1
+                    "linha": 2
                   }
                 ]
               },
@@ -253,7 +253,7 @@
     },
     {
       "key": "video-parte-2",
-      "plannedVideo": "Título: O seu personagem\n\nEste é o Pinta, o lugar de desenhar. Aqui ficam as formas prontas. Aqui, o pincel e as cores. Eu começo com uma bola bem grande. É o corpo! Dois olhos, uma boca, e já tem alguém aqui. Quem vai morar no seu jogo? Pode ser gente, bicho ou uma invenção só sua. Desenhe grande, no meio da folha, para aparecer bem no jogo. Agora é a sua vez! Escolha uma cor e desenhe o seu personagem. Quando gostar, toque em Enviar desenho.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a08-p02). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/meu-jogo-de-explorador.storyboard.md."
+      "plannedVideo": "Título: O seu personagem\n\nNo Pinta, eu começo com uma bola bem grande. É o corpo! Dois olhos, uma boca, e já tem alguém aqui. Quem vai morar no seu jogo? Pode ser gente, bicho ou uma invenção só sua. Desenhe grande, no meio da folha, para aparecer bem no jogo. Agora é a sua vez! Escolha uma cor e desenhe o seu personagem. Quando gostar, toque em Enviar desenho.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a08-p02). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/meu-jogo-de-explorador.storyboard.md."
     },
     {
       "key": "ponte-parte-2",

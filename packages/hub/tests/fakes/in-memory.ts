@@ -825,6 +825,20 @@ export class InMemoryThreadRepository implements ThreadRepository {
     return { thread: this.publicationRow(thread), deduped: false }
   }
 
+  async citedShowcaseGames(playIds: readonly string[], audience: 'adult' | 'kids') {
+    return this.threads.flatMap((t) =>
+      t.playId &&
+      playIds.includes(t.playId) &&
+      t.isShowcase &&
+      t.status === 'visible' &&
+      (this.audienceForChannel
+        ? this.audienceForChannel(t.channelId) === audience
+        : audience === 'kids')
+        ? [{ playId: t.playId, titulo: t.title, capa: t.coverImageUrl }]
+        : [],
+    )
+  }
+
   async hasVisibleShowcasePlayId(
     playId: string,
     countHit = false,
@@ -1311,6 +1325,7 @@ export class InMemoryThreadRepository implements ThreadRepository {
       body: input.body,
       status: input.status,
       replyToId: input.replyToId,
+      playId: input.playId ?? null,
       createdAt: input.now,
       editedAt: null,
     }
@@ -2012,6 +2027,8 @@ export class InMemoryModerationRepository implements ModerationRepository {
         title: t.title,
         body: t.body,
         isShowcase: Boolean(t.isShowcase),
+        coverImageUrl: t.coverImageUrl,
+        playId: t.playId,
         moderatedAt: mark.at,
         moderationReason: mark.reason,
         removedBy: this.removedBy('thread', t.id),

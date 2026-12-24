@@ -1,9 +1,14 @@
 'use client'
 
+import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
 import { useModalA11y } from '@sistemazero/ui/use-modal-a11y'
 import { Sparkles } from 'lucide-react'
+import { bandVisual } from '@/lib/band-visual'
+import { cn } from '@/lib/cn'
+import { corDa } from './faisca/faisca-parts'
 import { KidsConfetti } from './kids-confetti'
 import { KidsMascotAnimated } from './mascot-animated'
+import { usePlatformBand } from './platform-supports'
 import { ZappyCoin } from './zappy-coin'
 
 /**
@@ -28,6 +33,7 @@ export function ChestReward({
   /** Marco B (B4): a frase dos baús da trilha (no lugar de "Você terminou o Módulo N"). */
   message?: string
 }) {
+  const grande = bandVisual(usePlatformBand()) === 'explorador'
   const cardRef = useModalA11y<HTMLDivElement>({ open: true, onClose })
   return (
     <div
@@ -40,30 +46,71 @@ export function ChestReward({
       <div
         ref={cardRef}
         tabIndex={-1}
-        className="sz-modal w-full max-w-sm rounded-3xl bg-card p-6 text-center shadow-xl outline-none md:p-8"
+        className={cn(
+          'sz-modal w-full rounded-3xl bg-card p-6 text-center shadow-xl outline-none md:p-8',
+          grande ? 'max-w-xl' : 'max-w-sm',
+        )}
       >
         <KidsMascotAnimated
           expression="celebrating"
-          className="mx-auto size-24"
+          className={cn('mx-auto', grande ? 'size-40' : 'size-24')}
           stillClassName="kid-wiggle"
         />
-        <h2 className="sz-display mt-3 text-2xl">Baú aberto!</h2>
-        <p className="mt-1 text-muted-foreground text-sm">
+        <h2 className={cn('sz-display mt-3', grande ? 'text-5xl' : 'text-2xl')}>Baú aberto!</h2>
+        <p
+          className={grande ? 'mt-3 font-extrabold text-xl' : 'mt-1 text-muted-foreground text-sm'}
+        >
           {message ?? `Você terminou o Módulo ${unitNumber}. Olha o que estava lá dentro:`}
         </p>
         <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
-          <span className="kid-pop inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 [background-image:var(--sz-gradient)] [font-family:var(--font-display)] font-bold text-(--sz-primary-fg) text-base">
-            <Sparkles className="size-4" />+{xp} XP
+          <span
+            className={cn(
+              'kid-pop inline-flex items-center rounded-full [font-family:var(--font-display)] font-bold',
+              grande
+                ? 'min-h-14 gap-2 bg-[#dde7fb] px-6 text-[#1343b8] text-xl'
+                : 'gap-1.5 px-4 py-1.5 [background-image:var(--sz-gradient)] text-(--sz-primary-fg) text-base',
+            )}
+          >
+            <Sparkles className={grande ? 'size-6' : 'size-4'} />+{xp} XP
           </span>
           {coins > 0 ? (
-            <span className="kid-pop inline-flex items-center gap-1.5 rounded-full bg-(--kids-lime-tint) px-4 py-1.5 [font-family:var(--font-display)] font-bold text-base text-foreground">
-              <ZappyCoin className="size-4" />+{coins}
+            <span
+              className={cn(
+                'kid-pop inline-flex items-center rounded-full [font-family:var(--font-display)] font-bold',
+                grande
+                  ? 'min-h-14 gap-2 bg-[#fff3c4] px-6 text-[#5b3a00] text-xl'
+                  : 'gap-1.5 bg-(--kids-lime-tint) px-4 py-1.5 text-base text-foreground',
+              )}
+            >
+              <ZappyCoin className={grande ? 'size-7' : 'size-4'} />+{coins}
             </span>
           ) : null}
         </div>
-        <button type="button" onClick={onClose} className="sz-btn-gradient mt-6 w-full">
-          Continuar
-        </button>
+        {grande ? (
+          <div className="mt-7 flex items-center gap-3">
+            <button
+              type="button"
+              onClick={onClose}
+              className="fx-botao fx-botao--ex fx-botao--g flex-1"
+              style={corDa('aprender')}
+            >
+              Continuar
+            </button>
+            <ZappyOuvirButton
+              textos={[
+                'Baú aberto!',
+                message ?? `Você terminou o Módulo ${unitNumber}.`,
+                `${xp} XP${coins > 0 ? ` e ${coins} ${coins === 1 ? 'moeda' : 'moedas'}` : ''}.`,
+              ]}
+              compacto
+              className="fx-ouvir shrink-0"
+            />
+          </div>
+        ) : (
+          <button type="button" onClick={onClose} className="sz-btn-gradient mt-6 w-full">
+            Continuar
+          </button>
+        )}
       </div>
     </div>
   )

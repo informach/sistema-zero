@@ -9,6 +9,7 @@ import type {
 } from '@sistemazero/core/activity-games/explorador/m2'
 import { type ReactNode, useState } from 'react'
 import { cn } from '../../../../lib/cn'
+import { CachorroArte, CoelhoArte, Encaixada, GatoArte, Rostinho, UrsoArte } from '../faisca-arte'
 import { useFaiscaDrag } from '../faisca-game-kit'
 import {
   ANEL_BRANCO,
@@ -54,7 +55,7 @@ const COR_CHAPEU: Record<Chapeu, string> = {
 }
 const SABOR: Record<Sabor, readonly [string, string]> = {
   morango: ['morango', '#f78fb3'],
-  chocolate: ['chocolate', '#7b4a2a'],
+  chocolate: ['chocolate', '#a56d45'],
   limao: ['limão', '#b5e26b'],
 }
 const CASCA: Record<Casca, readonly [string, string, string]> = {
@@ -62,97 +63,32 @@ const CASCA: Record<Casca, readonly [string, string, string]> = {
   chocolate: ['de chocolate', '#6b3e1f', '#3d220f'],
 }
 
-const S = { stroke: TINTA, strokeWidth: 3, strokeLinejoin: 'round' as const }
+const ROSTO = {
+  gato: GatoArte,
+  cachorro: CachorroArte,
+  coelho: CoelhoArte,
+  urso: UrsoArte,
+} as const
 
+/** A cabeça do bicho, com lugar para o chapéu em cima (as orelhas do coelho ficam atrás dele). */
 function Rosto({ bicho }: Readonly<{ bicho: Bicho }>) {
-  if (bicho === 'gato')
-    return (
-      <>
-        <path d="M24 48 L27 14 L46 34 Z" fill="#f59f3a" {...S} />
-        <path d="M76 48 L73 14 L54 34 Z" fill="#f59f3a" {...S} />
-        <circle cx="50" cy="62" r="32" fill="#f59f3a" {...S} />
-        <circle cx="39" cy="58" r="4.5" fill={TINTA} />
-        <circle cx="61" cy="58" r="4.5" fill={TINTA} />
-        <path d="M45 67 L55 67 L50 73 Z" fill="#f368a6" />
-        <path
-          d="M18 68 L38 70 M18 77 L38 74 M82 68 L62 70 M82 77 L62 74"
-          stroke={TINTA}
-          strokeWidth="2"
-          strokeLinecap="round"
-        />
-      </>
-    )
-  if (bicho === 'cachorro')
-    return (
-      <>
-        <circle cx="50" cy="62" r="32" fill="#c08a52" {...S} />
-        <ellipse
-          cx="20"
-          cy="62"
-          rx="11"
-          ry="23"
-          fill="#6b4423"
-          {...S}
-          transform="rotate(12 20 62)"
-        />
-        <ellipse
-          cx="80"
-          cy="62"
-          rx="11"
-          ry="23"
-          fill="#6b4423"
-          {...S}
-          transform="rotate(-12 80 62)"
-        />
-        <ellipse cx="50" cy="76" rx="16" ry="12" fill="#f1d9b5" />
-        <circle cx="39" cy="55" r="4.5" fill={TINTA} />
-        <circle cx="61" cy="55" r="4.5" fill={TINTA} />
-        <ellipse cx="50" cy="70" rx="6.5" ry="5" fill={TINTA} />
-        <path d="M50 75 V 82" stroke={TINTA} strokeWidth="2.4" />
-      </>
-    )
-  if (bicho === 'coelho')
-    return (
-      <>
-        <ellipse cx="37" cy="22" rx="9" ry="24" fill="#ecebf4" {...S} />
-        <ellipse cx="63" cy="22" rx="9" ry="24" fill="#ecebf4" {...S} />
-        <ellipse cx="37" cy="24" rx="4" ry="15" fill="#f7b6cf" />
-        <ellipse cx="63" cy="24" rx="4" ry="15" fill="#f7b6cf" />
-        <circle cx="50" cy="64" r="30" fill="#ecebf4" {...S} />
-        <circle cx="39" cy="60" r="4.5" fill={TINTA} />
-        <circle cx="61" cy="60" r="4.5" fill={TINTA} />
-        <ellipse cx="50" cy="70" rx="5" ry="3.6" fill="#f368a6" />
-        <rect
-          x="45"
-          y="75"
-          width="10"
-          height="9"
-          rx="2"
-          fill="#fff"
-          stroke={TINTA}
-          strokeWidth="2"
-        />
-      </>
-    )
+  const Cabeca = ROSTO[bicho]
+  const lado = bicho === 'coelho' ? 96 : 84
   return (
-    <>
-      <circle cx="25" cy="36" r="12" fill="#8a5a2b" {...S} />
-      <circle cx="75" cy="36" r="12" fill="#8a5a2b" {...S} />
-      <circle cx="50" cy="62" r="32" fill="#8a5a2b" {...S} />
-      <ellipse cx="50" cy="74" rx="15" ry="11" fill="#e0bf94" />
-      <circle cx="39" cy="56" r="4.5" fill={TINTA} />
-      <circle cx="61" cy="56" r="4.5" fill={TINTA} />
-      <ellipse cx="50" cy="69" rx="6" ry="4.5" fill={TINTA} />
-    </>
+    <Encaixada x={(100 - lado) / 2} y={bicho === 'coelho' ? 2 : 14} lado={lado}>
+      <Cabeca className="size-full" />
+    </Encaixada>
   )
 }
 
 function ChapeuForma({ cor }: Readonly<{ cor: string }>) {
   return (
     <>
-      <path d="M34 28 L34 6 Q34 0 40 0 L60 0 Q66 0 66 6 L66 28 Z" fill={cor} {...S} />
-      <rect x="34" y="18" width="32" height="7" fill={TINTA} opacity=".3" />
-      <ellipse cx="50" cy="29" rx="31" ry="7" fill={cor} {...S} />
+      <path d="M34 28 L34 6 Q34 0 40 0 L60 0 Q66 0 66 6 L66 28 Z" fill={cor} />
+      <path d="M56 0 h4 q6 0 6 6 v22 h-10 z" fill="#000" opacity=".14" />
+      <rect x="34" y="17" width="32" height="8" fill="#fff" opacity=".85" />
+      <ellipse cx="50" cy="29" rx="31" ry="7" fill={cor} />
+      <path d="M19 29 a31 7 0 0 0 62 0 a31 5 0 0 1 -62 0 z" fill="#000" opacity=".16" />
     </>
   )
 }
@@ -184,29 +120,9 @@ function SorveteSvg({
   casca,
   className,
 }: Readonly<{ sabor: Sabor; casca: Casca; className?: string }>) {
-  const [, cor, linha] = CASCA[casca]
   return (
     <svg viewBox="0 10 100 90" aria-hidden="true" className={className}>
-      <path
-        d="M28 44 L50 96 L72 44 Z"
-        fill={cor}
-        stroke={linha}
-        strokeWidth="3"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M36 54 L60 82 M50 50 L66 66 M64 54 L42 80 M50 50 L36 66"
-        stroke={linha}
-        strokeWidth="2"
-        opacity=".6"
-      />
-      <path
-        d="M24 44 A26 26 0 0 1 76 44 Q70 52 64 46 Q57 54 50 46 Q43 54 36 46 Q30 52 24 44 Z"
-        fill={SABOR[sabor][1]}
-        stroke={TINTA}
-        strokeWidth="3"
-        strokeLinejoin="round"
-      />
+      <SorveteInterno sabor={sabor} casca={casca} />
     </svg>
   )
 }
@@ -242,7 +158,7 @@ function Cabeca({ children, className }: Readonly<{ children: ReactNode; classNa
   return (
     <div
       className={cn(
-        'sz-display flex items-center justify-center gap-1.5 rounded-[18px] px-1 text-[18px] font-extrabold @min-[44rem]:text-[22px]',
+        'sz-display flex items-center justify-center gap-1.5 rounded-[18px] px-2 text-[17px] font-extrabold @min-[44rem]:text-[20px]',
         className,
       )}
       style={{ background: VERDE.casa, color: VERDE.texto }}
@@ -567,22 +483,15 @@ function Sorvetes({
           ))}
           {flavors.map((flavor, row) => (
             <div key={flavor} className="contents">
-              <Cabeca className="h-[100px]">
+              <Cabeca className="h-[100px] flex-col gap-0.5">
                 <svg
-                  width="34"
-                  height="34"
+                  width="30"
+                  height="30"
                   viewBox="0 0 50 50"
                   aria-hidden="true"
                   className="shrink-0"
                 >
-                  <circle
-                    cx="25"
-                    cy="25"
-                    r="20"
-                    fill={SABOR[flavor][1]}
-                    stroke={TINTA}
-                    strokeWidth="3"
-                  />
+                  <circle cx="25" cy="25" r="20" fill={SABOR[flavor][1]} />
                 </svg>
                 {SABOR[flavor][0]}
               </Cabeca>
@@ -664,20 +573,28 @@ function SorveteInterno({ sabor, casca }: Readonly<{ sabor: Sabor; casca: Casca 
   const [, cor, linha] = CASCA[casca]
   return (
     <>
+      <path d="M28 44 L47 93 Q50 98 53 93 L72 44 Z" fill={cor} />
+      <path d="M58 44 L50 96 Q52 96 53 93 L72 44 Z" fill="#000" opacity=".12" />
       <path
-        d="M28 44 L50 96 L72 44 Z"
-        fill={cor}
+        d="M36 54 L60 78 M50 52 L64 66 M64 54 L41 77 M50 52 L36 66"
         stroke={linha}
-        strokeWidth="3"
-        strokeLinejoin="round"
+        strokeWidth="2"
+        opacity=".55"
       />
       <path
         d="M24 44 A26 26 0 0 1 76 44 Q70 52 64 46 Q57 54 50 46 Q43 54 36 46 Q30 52 24 44 Z"
         fill={SABOR[sabor][1]}
-        stroke={TINTA}
-        strokeWidth="3"
-        strokeLinejoin="round"
       />
+      <path d="M62 21 A26 26 0 0 1 76 44 Q70 52 64 46 Q68 34 62 21 Z" fill="#000" opacity=".12" />
+      <path
+        d="M31 33 q4 -8 11 -11"
+        stroke="#fff"
+        strokeWidth="3.4"
+        strokeLinecap="round"
+        fill="none"
+        opacity=".6"
+      />
+      <Rostinho x={50} y={34} abre={8} raio={3} sorriso={4.2} />
     </>
   )
 }

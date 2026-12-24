@@ -34,11 +34,13 @@ function palco({
   cena = true,
   observer = false,
   faisca = true,
+  explorador = false,
   stage = {},
 }: {
   cena?: boolean
   observer?: boolean
   faisca?: boolean
+  explorador?: boolean
   stage?: Record<string, unknown>
 } = {}) {
   const stores = createStudioStores({ persistence: 'none' })
@@ -54,7 +56,7 @@ function palco({
   })
   render(
     <StudioStoresContext.Provider value={stores}>
-      <StudioConfigProvider value={{ ...STANDALONE_CONFIG, faisca }}>
+      <StudioConfigProvider value={{ ...STANDALONE_CONFIG, faisca, explorador }}>
         <StudioExecutionProvider
           value={{
             editingAccess: observer ? 'observer' : 'author',
@@ -257,6 +259,21 @@ describe('a arrumação da Cena Viva no Estúdio (L2)', () => {
       const lixeira = await screen.findByRole('button', { name: 'Tirar o cenário praia' })
       expect(screen.queryByRole('button', { name: 'Tirar o cenário floresta' }) === null).toBe(true)
       fireEvent.click(lixeira)
+      expect(stores.ui.getState().cenaArrumacao).toEqual([
+        {
+          projectId: ID,
+          request: { acao: 'tirarCenario', cena: 'pronta:praia', inicio: 'pronta:floresta' },
+        },
+      ])
+    })
+
+    it('no Explorador, como na Faísca, quem tira o cenário é o cartão, sem lixeira na miniatura', async () => {
+      const stores = palco({ faisca: false, explorador: true })
+      fireEvent.click(await screen.findByRole('button', { name: 'praia' }))
+      const tirar = await screen.findByRole('button', { name: 'Tirar o cenário praia' })
+      expect(tirar.closest('.sz-cena-card') !== null).toBe(true)
+      expect(document.querySelector('.sz-cena-scene__out') === null).toBe(true)
+      fireEvent.click(tirar)
       expect(stores.ui.getState().cenaArrumacao).toEqual([
         {
           projectId: ID,

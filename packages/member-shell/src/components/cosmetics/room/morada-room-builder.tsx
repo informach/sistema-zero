@@ -70,6 +70,7 @@ import {
   THEME_PRESETS,
 } from '../../../lib/room-catalog'
 import { SONS, sonsLigados } from '../../../lib/scene-sons'
+import { EsperaDaFaixa } from '../../estados/estados-da-faixa'
 import { KidsMascot } from '../presentation'
 import { adultPrice, adultUnlock } from '../skin'
 import {
@@ -95,9 +96,11 @@ import {
   withMoradaHeight,
   writeRoomGuide,
 } from './morada-editor-model'
-import type { RoomWallsMode } from './morada-room-scene'
+import type { MoradaRoomControls, PecaDaLoja } from './morada-room-controls'
+import type { RoomPhoto, RoomWallsMode } from './morada-room-scene'
 import type { MoradaRoomViewProps, RoomPanel } from './morada-room-view'
 import { moradaTrophyHint } from './morada-trophy-hint'
+import { coresQueMudam, nomeDaPeca } from './quarto-explorador-textos'
 import type { RoomBuilderTab } from './room-builder-model'
 import { RoomBuilderView } from './room-builder-view'
 import { RoomShopThumbnail } from './room-shop-thumbnail'
@@ -135,12 +138,14 @@ export function MoradaRoomBuilder({
   view: View = RoomBuilderView,
   avatarPhotoUrl,
   trophyHints,
+  gridOnlyWhenPlacing = false,
 }: {
   header?: ReactNode
   adult?: boolean
   view?: ComponentType<MoradaRoomViewProps>
   avatarPhotoUrl?: string | null
   trophyHints?: Readonly<Record<string, string>>
+  gridOnlyWhenPlacing?: boolean
 }) {
   const editor = useMoradaEditor(adult ? 'adult' : 'kids', { autosave: !adult })
   const [selectedId, setSelectedId] = useState<string | null>(null)
@@ -161,6 +166,7 @@ export function MoradaRoomBuilder({
   /** O guia da primeira vez (Kids): os cartões já feitos, lembrados no aparelho. */
   const [guideDone, setGuideDone] = useState<RoomGuideStep[] | null>(null)
   const stageRef = useRef<HTMLDivElement>(null)
+  const photoRef = useRef<RoomPhoto | null>(null)
   const [history, setHistory] = useState(emptyMoradaHistory)
   const [wallsMode, setWallsMode] = useState<RoomWallsMode>('cut')
   const [showGrid, setShowGrid] = useState(true)
@@ -964,11 +970,12 @@ export function MoradaRoomBuilder({
           bounce={bounce}
           onHeightDrag={adult ? undefined : dragHeight}
           wallsMode={adult ? undefined : wallsMode}
-          showGrid={adult ? true : showGrid}
+          showGrid={adult ? true : gridOnlyWhenPlacing ? Boolean(placing) : showGrid}
           cutaway={cutaway}
           zoomable={!adult}
           zoom={zoomRequest}
           onZoomChange={setZoomFactor}
+          photo={adult ? undefined : photoRef}
           className="absolute inset-0 size-full"
         />
         {adult && avatarPhotoUrl ? (
@@ -1000,7 +1007,7 @@ export function MoradaRoomBuilder({
             <span>Carregando espaço…</span>
           </>
         ) : (
-          <KidsMascot expression="thinking" className="size-20" />
+          <EsperaDaFaixa ferramenta="quarto" lugar="parte" />
         )}
       </div>
     )
@@ -1694,6 +1701,181 @@ export function MoradaRoomBuilder({
       )}
     </fieldset>
   )
+  /** A tela que desenha tudo (o Explorador): os mesmos dados e gestos das peças acima. */
+  const controls: MoradaRoomControls | undefined = adult ? undefined : makeControls()
+  function makeControls(): MoradaRoomControls {
+    const nomesDaCor = selectedPiece ? coresQueMudam(selectedPiece.colors) : []
+    const corAgora = nomesDaCor[0]
+    const aqui = new Set(placed.map((i) => i.pieceId))
+    const naLoja = (piece: MoradaPiece): PecaDaLoja => {
+      const price = moradaPrice(piece.id)
+      const mine = owned.has(piece.id)
+      const trophy = draft ? trophyTileState(draft, piece.id, mine) : null
+      return {
+        id: piece.id,
+        nome: nomeDaPeca(piece.label),
+        figura: moradaFileUrl(piece.thumb),
+        situacao:
+          trophy === 'otherRoom'
+            ? 'outro'
+            : mine
+              ? 'minha'
+              : price.tier === 'coins'
+                ? 'preco'
+                : 'presa',
+        preco: price.tier === 'coins' ? price.price : 0,
+        dica: mine ? '' : moradaTrophyHint(piece.id, false, trophyHints),
+        usando: piece.kind === 'pet' ? draft?.pet === piece.id : aqui.has(piece.id),
+      }
+    }
+    const revestimento = (names: string[]) => {
+      for (const i of draft?.instances ?? []) {
+        if (i.roomId !== draft?.roomId) continue
+        for (const name of names) if (i.materials?.[name]) return i.materials[name] ?? null
+      }
+      return null
+    }
+    const figuraDaCasa = (house: MoradaHouse) => (
+      <Scene house={house} staticView showGrid={false} className="absolute inset-0 size-full" />
+    )
+    return {
+      carga: draft ? 'ready' : editor.status === 'error' ? 'error' : 'loading',
+      abrirDeNovo: () => void editor.load(),
+      porGravar: editor.dirty,
+      recado: editor.message,
+      limparRecado: () => editor.setMessage(''),
+      naoCoube: dropNotice?.text ?? null,
+      versoes:
+        editor.conflict && draft
+          ? {
+              nova: figuraDaCasa(editor.conflict.house),
+              daqui: figuraDaCasa(draft),
+              escolher: (manterDaqui) => {
+                editor.resolveConflict(manterDaqui)
+                // A frase do editor manda "salvar novamente"; aqui o quarto se guarda sozinho.
+                editor.setMessage('')
+              },
+            }
+          : null,
+      naMao:
+        placing && placingPiece
+          ? {
+              nome: nomeDaPeca(placingPiece.label),
+              onde: placingPiece.mount,
+              problema: placement && !placement.valid ? (placement.reason ?? 'Aqui não dá.') : null,
+            }
+          : null,
+      largar: () => {
+        setPlacing(null)
+        setTarget(null)
+        setSelectedId(null)
+      },
+      desfazer: history.past.length && !locked ? undo : null,
+      peca:
+        selected && selectedPiece && !placing
+          ? {
+              id: selected.id,
+              nome: nomeDaPeca(selectedPiece.label),
+              figura: moradaFileUrl(selectedPiece.thumb),
+              cor: corAgora
+                ? (selected.colors?.[corAgora] ?? MORADA_CATALOG.palette[corAgora]?.hex ?? null)
+                : null,
+              trocaCor: nomesDaCor.length > 0,
+              copia: !isMoradaTrophyTier(selected.pieceId),
+              altura: moradaHeightAdjustable(selectedPiece, selected),
+              emCima: Boolean(selected.parentId),
+            }
+          : null,
+      escolher: (id) => {
+        const instance = draft?.instances.find((i) => i.id === id)
+        if (instance) select(instance)
+      },
+      soltar: () => {
+        setSelectedId(null)
+        // A lupa da peça pequena volta para o quarto inteiro.
+        if (zoomFactor > 1.01) askZoom('reset')
+      },
+      mover: (direcao) => {
+        if (direcao === 'esquerda') move(0, -0.5)
+        else if (direcao === 'direita') move(0, 0.5)
+        else if (direcao === 'tras') move(2, -0.5)
+        else move(2, 0.5)
+      },
+      virar: rotate,
+      maisUma: duplicate,
+      guardar: remove,
+      subir: () => changeHeight(0.1),
+      descer: () => changeHeight(-0.1),
+      paraOChao: dropToFloor,
+      pintar: (cor) => {
+        if (!selected || !nomesDaCor.length) return
+        const colors = { ...selected.colors }
+        for (const nome of nomesDaCor) {
+          if (cor) colors[nome] = cor
+          else delete colors[nome]
+        }
+        updateSelected({ colors: Object.keys(colors).length ? colors : undefined })
+      },
+      loja: {
+        pecas: filtered.map(naLoja),
+        temFiltro: FILTER_TABS.has(tab),
+        filtro: shopFilter,
+        filtrar: setShopFilter,
+        busca: query,
+        buscar: setQuery,
+        pegar: (id) => {
+          const piece = MORADA_CATALOG.pieces[id]
+          if (!piece || locked || editor.buying) return
+          const loja = naLoja(piece)
+          if (loja.situacao === 'preco') return setToBuy(piece)
+          if (loja.situacao !== 'minha') return
+          if (loja.usando && isMoradaTrophyTier(id)) {
+            const jaPosto = draft ? moradaTrophyInstance(draft, id) : undefined
+            if (jaPosto) select(jaPosto)
+            return
+          }
+          place(piece)
+        },
+        semBichinho: draft?.pet ? () => commit((h) => ({ ...h, pet: null })) : null,
+      },
+      clima: room?.lighting ?? 'dia',
+      mudarClima: applyLighting,
+      mudarTema: applyTheme,
+      revestir: applySurface,
+      revestido: { piso: revestimento(['piso']), parede: revestimento(['face_a', 'face_b']) },
+      pegarConstrucao: (id) => startPlacing(id),
+      noQuarto: placed.map((i) => ({
+        id: i.id,
+        nome: nomeDaPeca(MORADA_CATALOG.pieces[i.pieceId]?.label ?? 'Peça'),
+        figura: moradaFileUrl(MORADA_CATALOG.pieces[i.pieceId]?.thumb ?? ''),
+      })),
+      guardarTudo: () => {
+        // As paredes, o chão, as portas e as janelas ficam: são o próprio quarto.
+        commit((h) =>
+          placed.reduce(
+            (casa, i) =>
+              casa.instances.some((x) => x.id === i.id) ? moradaRemove(casa, i.id) : casa,
+            h,
+          ),
+        )
+        setSelectedId(null)
+      },
+      compra: toBuy
+        ? {
+            nome: nomeDaPeca(toBuy.label),
+            figura: moradaFileUrl(toBuy.thumb),
+            preco: moradaPrice(toBuy.id).price,
+            ocupado: Boolean(editor.buying),
+          }
+        : null,
+      desistir: () => setToBuy(null),
+      comprar: () => void confirmBuy(),
+      guia: guideStep === 1,
+      fecharGuia: () => markGuide(1, 2, 3),
+      girarVista: () => askZoom('turn'),
+      tirarFoto: async () => photoRef.current?.() ?? null,
+    }
+  }
   return (
     <section onKeyDown={keyDown} aria-label={adult ? 'Meu espaço 3D' : 'Meu quarto'}>
       <View
@@ -1724,6 +1906,7 @@ export function MoradaRoomBuilder({
         selectedLabel={selected ? (selectedPiece?.label ?? 'Peça') : null}
         panel={panel}
         onPanel={setPanel}
+        controls={controls}
       />
     </section>
   )

@@ -9,6 +9,11 @@ import { createContext, useContext } from 'react'
  */
 export interface LiveRoomOptions {
   perguntaParaQuemConduz: boolean
+  /**
+   * O Explorador (proposta de 24/12/2026, pranchas OficinaPreparar e OficinaGravacao): a tela
+   * "Tudo pronto para entrar?" antes da sala e o cartão do encontro que já aconteceu.
+   */
+  explorador?: { avatarPhotoUrl: string | null }
 }
 
 const LiveRoomOptionsContext = createContext<LiveRoomOptions>({ perguntaParaQuemConduz: false })

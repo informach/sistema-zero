@@ -25,7 +25,6 @@ import { type FaiscaParada, faiscaTrilhaDasParadas, type Item } from '@/lib/fais
 import { KidsMascot } from '../mascot'
 import { COR_DA_ILHA, type CorDeIlha, faiscaIlhaVisual, type IlhaVisual } from './faisca-cores'
 import {
-  CURSO_DO_EXPLORADOR,
   type DesenhoDoMapa,
   desenhoDoMapa,
   type FaiscaMateria,
@@ -35,13 +34,13 @@ import {
   ilhaCurta,
   ilhasDaLegenda,
   materiaDoNivel,
+  NOME_DA_EXPEDICAO,
   NOME_DO_NIVEL,
   nomeDoMapa,
   type QualMapa,
-  rotuloDaExpedicao,
   tituloDaBiblioteca,
 } from './faisca-mapa-dados'
-import { ExpedicaoMapa, ExpedicaoMapaBarra } from './faisca-mapa-expedicao'
+import { ExpedicaoAdulto, ExpedicaoMapa, ExpedicaoMapaBarra } from './faisca-mapa-expedicao'
 import { MapaDosPlanos } from './mapa-dos-planos'
 
 /**
@@ -179,16 +178,19 @@ export function FaiscaMapa({
   estrelas,
   href,
   fala,
+  comecar,
 }: {
   paradas: readonly FaiscaParada[]
   situacoes: readonly Situacao[]
   estrelas: readonly number[]
   href: (item: Item) => string
   fala: string
+  /** Explorador: o botão que abre a parada de agora, embaixo do mapa. */
+  comecar?: boolean
 }) {
   if (paradas[0]?.level === 'financas-intermediario' || paradas[0]?.level === 'financas-avancado')
     return <MapaDosPlanos {...{ paradas, situacoes, estrelas, href, fala }} />
-  return <MapaDasIlhas {...{ paradas, situacoes, estrelas, href, fala }} />
+  return <MapaDasIlhas {...{ paradas, situacoes, estrelas, href, fala, comecar }} />
 }
 function MapaDasIlhas({
   paradas,
@@ -196,6 +198,7 @@ function MapaDasIlhas({
   estrelas,
   href,
   fala,
+  comecar,
 }: Parameters<typeof FaiscaMapa>[0]) {
   const { caixa, largura } = useLargura()
   const nivel = paradas[0]?.level ?? 'basico'
@@ -211,6 +214,7 @@ function MapaDasIlhas({
         agora={agora}
         href={href}
         fala={fala}
+        comecar={comecar}
       />
     )
   return (
@@ -564,6 +568,9 @@ function LegendaDasIlhas({ nivel }: { nivel: FaiscaParada['level'] }) {
 
 // ── A barra do mapa e a página da biblioteca ─────────────────────────────────────────────────
 
+/** A saída do mapa: o endereço e o nome para quem lê a tela. */
+type Voltar = Readonly<{ href: string; label: string }>
+
 export type FaiscaNivel = Readonly<{
   nome: string
   pontos: 1 | 2 | 3
@@ -689,15 +696,17 @@ function NiveisDoMapa({
   expedicao = false,
 }: {
   niveis: readonly FaiscaNivel[]
-  /** No mapa da expedição o título é comprido: os níveis só sobem para a linha dele em telas largas. */
+  /** No mapa da expedição os níveis ficam numa linha só deles, embaixo do alto. */
   expedicao?: boolean
 }) {
   return niveis.length > 1 ? (
     <nav
       aria-label="Nível"
       className={cn(
-        'order-last flex min-w-[14rem] flex-1 gap-1 rounded-[1.4rem] bg-white/55 p-1.5 sm:gap-1.5',
-        expedicao ? 'lg:order-none lg:flex-none' : 'md:order-none md:flex-none',
+        'order-last flex gap-1 sm:gap-1.5',
+        expedicao
+          ? 'basis-full sm:gap-3'
+          : 'min-w-[14rem] flex-1 rounded-[1.4rem] bg-white/55 p-1.5 md:order-none md:flex-none',
       )}
     >
       {niveis.map((nivel) => (
@@ -709,6 +718,7 @@ function NiveisDoMapa({
           className={cn(
             'flex min-h-12 min-w-12 flex-auto items-center justify-center gap-1.5 rounded-[1.05rem] px-2 font-black text-[0.9375rem] sm:min-h-14 sm:px-4 sm:text-[1.0625rem] md:flex-none',
             nivel.atual ? 'bg-[#0f1a33] text-white shadow-[0_4px_0_#000]' : 'text-[#0f1a33]',
+            expedicao && !nivel.atual && 'bg-white shadow-[0_4px_0_#b9c7dc]',
           )}
         >
           <span aria-hidden="true" className="flex gap-0.5">
@@ -853,12 +863,15 @@ export function FaiscaBibliotecaMapa({
   libraryId,
   href,
   depois,
+  voltar,
 }: {
   paradas: readonly FaiscaParada[]
   libraryId: string
   href: (item: Item) => string
   /** O que vem embaixo do mapa (as avaliações da biblioteca). */
   depois?: ReactNode
+  /** A saída do mapa, quando não é a página Bibliotecas (o mapa aberto por dentro da trilha). */
+  voltar?: Voltar
 }) {
   const dados = useMapaDaBiblioteca(paradas, libraryId)
   return (
@@ -868,6 +881,7 @@ export function FaiscaBibliotecaMapa({
       href={href}
       depois={depois}
       dados={dados}
+      voltar={voltar}
     />
   )
 }
@@ -879,13 +893,16 @@ export function FaiscaBibliotecaMapaTela({
   href,
   depois,
   dados,
+  voltar = { href: '/bibliotecas', label: 'Voltar às bibliotecas' },
 }: {
   paradas: readonly FaiscaParada[]
   libraryId: string
   href: (item: Item) => string
   depois?: ReactNode
   dados: DadosDoMapa
+  voltar?: Voltar
 }) {
+  const [adulto, setAdulto] = useState(false)
   const situacoes = situacoesDaTrilha(paradas, dados.attempts)
   const estrelas = estrelasDasParadas(paradas, situacoes, dados.rodadas)
   const fala = falaDoMapa(paradas, situacoes)
@@ -906,25 +923,32 @@ export function FaiscaBibliotecaMapaTela({
       </section>
     )
   const qual: QualMapa = { perfil: trilha.perfil, level: nivel }
-  const voltar = { href: '/bibliotecas', label: 'Voltar às bibliotecas' }
+  const explorador = qual.perfil === 'explorador'
   const niveis = faiscaNiveis(dados.bibliotecas, libraryId, qual.perfil)
   const ganhas = estrelas.reduce((soma, each) => soma + each, 0)
   return (
     <section
       aria-label={nomeDoMapa(qual)}
       className="flex w-full flex-1 flex-col"
-      style={{ background: fundoDoMapa(qual) }}
+      // No Explorador o verde é só do mapa: o chão é o da plataforma.
+      style={{ background: explorador ? '#e9eef6' : fundoDoMapa(qual) }}
     >
-      <div className="mx-auto flex w-full max-w-[80rem] flex-col gap-5 px-4 py-5 sm:px-6 sm:py-6">
-        {qual.perfil === 'explorador' ? (
+      <div
+        className={cn(
+          'mx-auto flex w-full flex-col gap-5 px-4 py-5 sm:px-6 sm:py-6',
+          explorador ? 'max-w-[88rem]' : 'max-w-[80rem]',
+        )}
+      >
+        {explorador ? (
           <ExpedicaoMapaBarra
             voltar={voltar}
-            rotulo={rotuloDaExpedicao(qual.level)}
-            titulo={CURSO_DO_EXPLORADOR[qual.level] ?? tituloDaBiblioteca(qual)}
+            titulo={NOME_DA_EXPEDICAO}
+            subtitulo={tituloDaBiblioteca(qual)}
             niveis={<NiveisDoMapa niveis={niveis} expedicao />}
             estrelas={ganhas}
             total={paradas.length * 3}
             fala={fala}
+            onAdulto={() => setAdulto(true)}
           />
         ) : (
           <FaiscaMapaBarra
@@ -941,9 +965,17 @@ export function FaiscaBibliotecaMapaTela({
           estrelas={estrelas}
           href={href}
           fala={fala}
+          comecar
         />
         {depois}
       </div>
+      {adulto ? (
+        <ExpedicaoAdulto
+          subtitulo={tituloDaBiblioteca(qual)}
+          paradas={paradas}
+          onClose={() => setAdulto(false)}
+        />
+      ) : null}
     </section>
   )
 }

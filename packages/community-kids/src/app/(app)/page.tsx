@@ -17,6 +17,10 @@ import { jaProgramouDe } from '@/components/kids/arquiteto/ja-programou-resposta
 import { BandChip } from '@/components/kids/band-tracks/track-parts'
 import { ChallengeCard } from '@/components/kids/challenge-card'
 import { ExploradorHome } from '@/components/kids/explorador/explorador-home'
+import {
+  ExploradorInicio,
+  type ExploradorInicioProps,
+} from '@/components/kids/explorador/explorador-inicio'
 import { partesDaAula } from '@/components/kids/explorador/explorador-parts'
 import { FamilyWatchNotice } from '@/components/kids/family-watch-notice'
 import { FocusRefresh } from '@/components/kids/focus-refresh'
@@ -52,6 +56,7 @@ import {
   getLeagueReadonly,
   getMissionsReadonly,
 } from '@/server/members'
+import { partesDaRetomada } from '@/server/partes-da-aula'
 import { getPensaOpenQuestions } from '@/server/pensa-open-questions'
 import { getKidsPlatformContext } from '@/server/platform-context'
 import { getSession } from '@/server/session'
@@ -88,22 +93,6 @@ function hojeNaSemana(now = new Date()): number {
     weekday: 'short',
   }).format(now)
   return Math.max(0, ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].indexOf(dia))
-}
-
-/**
- * As partes da aula de retomada (o Início do Explorador mostra em qual parte a criança está). Lê o
- * detalhe da aula pela mesma rota da aula, que só lê. Falha = sem as bolinhas, nunca sem o Início.
- */
-async function partesDaRetomada(href: string | undefined) {
-  const match = href?.match(/^\/cursos\/([^/?#]+)\/aulas\/([^/?#]+)/)
-  if (!match) return []
-  const lesson = await shell.gateway
-    .gatewayFetchReadonly<{ sectionProgress?: Parameters<typeof partesDaAula>[0] }>(
-      `/members/courses/${match[1]}/lessons/${match[2]}`,
-      { timeoutMs: 1500, query: { audience: 'kids' } },
-    )
-    .catch(() => null)
-  return lesson?.status === 200 ? partesDaAula(lesson.body?.sectionProgress) : []
 }
 
 /**
@@ -210,10 +199,11 @@ export default async function HomePage() {
     band,
     excluirSlug: cursoDoDestaque(model.primary),
   })
-  // O Início da Faísca (15/12/2026) leva a novidade e o aviso da família DENTRO dele, numa régua
-  // mais larga; as outras faixas seguem com a lista de lançamentos e a faixa do aviso.
+  // O Início da Faísca (15/12/2026) e o do Explorador (24/12/2026) levam a novidade e o aviso da
+  // família DENTRO deles; as outras faixas seguem com a lista de lançamentos e a faixa do aviso.
   const faiscaInicio =
     !arquiteto && visual !== 'explorador' && !jeitoDeProjeto(visual) && band === 'faisca'
+  const novidadeDentro = faiscaInicio || visual === 'explorador'
   const mostraAvisoFamilia = Boolean(user?.activeProfile) && band !== 'realizador'
   return (
     <>
@@ -241,8 +231,23 @@ export default async function HomePage() {
             viewerId={user?.id ?? null}
             jaProgramou={jaProgramouDe(learning.preference)}
           />
-        ) : visual === 'explorador' || jeitoDeProjeto(visual) ? (
-          <ExploradorInicio
+        ) : visual === 'explorador' ? (
+          <InicioDoExplorador
+            greetName={greetName}
+            model={model}
+            creations={learning.sources.creations
+              .flatMap((read) => read.items)
+              .sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt))}
+            criacoesFalharam={learning.sources.creations.some((read) => !read.complete)}
+            live={liveToday}
+            pintaAvailable={pintaAvailable}
+            viewerId={user?.id ?? null}
+            priorBlocks={learning.preference?.priorBlocks}
+            novidade={lancamentos[0] ?? null}
+            avisoFamilia={mostraAvisoFamilia}
+          />
+        ) : jeitoDeProjeto(visual) ? (
+          <ProjetoInicio
             faixa={visual}
             pensaAvailable={tools.some((tool) => tool.id === 'pensa' && tool.state === 'available')}
             greetName={greetName}
@@ -303,7 +308,7 @@ export default async function HomePage() {
             {primary}
           </>
         )}
-        {faiscaInicio ? null : <UltimosLancamentos courses={lancamentos} look={look} />}
+        {novidadeDentro ? null : <UltimosLancamentos courses={lancamentos} look={look} />}
       </KidsBand>
       {/* As faixas da proposta visual levam a trilha para o Aprender; o Início fica no projeto. */}
       {tracks && !visual && !arquiteto && model.state !== 'start' ? (
@@ -332,7 +337,7 @@ export default async function HomePage() {
           }
         />
       </Suspense>
-      {mostraAvisoFamilia && !faiscaInicio ? (
+      {mostraAvisoFamilia && !novidadeDentro ? (
         <KidsBand tone="menta">
           <FamilyWatchNotice />
         </KidsBand>
@@ -341,44 +346,46 @@ export default async function HomePage() {
   )
 }
 
-/** O Início do Explorador com os números, as missões e a liga (lidos aqui, todos best-effort). */
-async function ExploradorInicio(
-  props: Omit<
-    Parameters<typeof ExploradorHome>[0],
-    'partes' | 'numeros' | 'missoes' | 'liga' | 'rankingShown'
-  >,
-) {
+type DoServidor = 'partes' | 'numeros' | 'missoes' | 'liga' | 'rankingShown'
+
+/** Os números, as missões, a liga e as partes da aula do Início (todos best-effort). */
+async function lerNumerosDoInicio(
+  model: ReturnType<typeof homeModel>,
+): Promise<Pick<ExploradorInicioProps, DoServidor>> {
   const [gamification, missions, league, partes] = await Promise.all([
     getGamificationReadonly({ withRanking: true }).catch(() => null),
     getMissionsReadonly().catch(() => null),
     getLeagueReadonly().catch(() => null),
-    props.model.primary?.kind === 'course'
-      ? partesDaRetomada(props.model.primary.href)
-      : Promise.resolve([]),
+    model.primary?.kind === 'course' ? partesDaRetomada(model.primary.href) : Promise.resolve([]),
   ])
   const g = gamification?.status === 200 ? gamification.body : null
-  return (
-    <ExploradorHome
-      {...props}
-      partes={partes}
-      numeros={
-        g
-          ? {
-              dias: g.streak.current,
-              semana: g.streak.weekDays,
-              hoje: hojeNaSemana(),
-              moedas: g.coins?.unlimited ? null : (g.coins?.balance ?? null),
-              xp: g.xp,
-              mostrarDias: parentShowsStreak(g),
-              meta: metaDoDia(g.streak.xpToday),
-            }
-          : null
-      }
-      missoes={missions?.status === 200 ? (missions.body?.daily ?? []) : []}
-      liga={league?.status === 200 ? league.body : null}
-      rankingShown={rankingShownFor(g)}
-    />
-  )
+  return {
+    partes,
+    numeros: g
+      ? {
+          dias: g.streak.current,
+          semana: g.streak.weekDays,
+          hoje: hojeNaSemana(),
+          moedas: g.coins?.unlimited ? null : (g.coins?.balance ?? null),
+          xp: g.xp,
+          mostrarDias: parentShowsStreak(g),
+          meta: metaDoDia(g.streak.xpToday),
+        }
+      : null,
+    missoes: missions?.status === 200 ? (missions.body?.daily ?? []) : [],
+    liga: league?.status === 200 ? league.body : null,
+    rankingShown: rankingShownFor(g),
+  }
+}
+
+/** O Início do Explorador com o que é lido aqui. */
+async function InicioDoExplorador(props: Omit<ExploradorInicioProps, DoServidor>) {
+  return <ExploradorInicio {...props} {...(await lerNumerosDoInicio(props.model))} />
+}
+
+/** O Início do Construtor e do Inventor com o que é lido aqui. */
+async function ProjetoInicio(props: Omit<Parameters<typeof ExploradorHome>[0], DoServidor>) {
+  return <ExploradorHome {...props} {...(await lerNumerosDoInicio(props.model))} />
 }
 
 /** O Início do Arquiteto com a semana, a liga e a aula de retomada (lidas aqui, best-effort). */

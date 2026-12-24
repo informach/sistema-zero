@@ -2,6 +2,19 @@
 
 > **Orientação de entrada em 19/12/2026.** O aviso montado no aplicativo é `PlatformRenovationNotice`. O componente `ChildGuide` descrito no histórico não está montado. Para alterar a experiência atual, confira também `/ajuda/entrar`, `/como-fazer` e os tutoriais de [Como fazer](../../docs/como-fazer/README.md). O conteúdo editorial precisa de publicação própria.
 
+## A abertura dos jogos das bibliotecas: "Veja como joga" (24/12/2026)
+
+Pedido dela: a demonstração parecia o próprio jogo, e a criança tentava jogar ali.
+- A demonstração é uma telinha menor (`faisca/demonstracao-do-jogo.tsx`, `inert`), com o jogo de verdade
+  dentro, encolhido por `encaixe.tsx`. "Vamos!" fica grande e amarelo logo abaixo, pulsa quando ela acaba, e o
+  Zappy diz "Agora é a sua vez! Toque em Vamos". Um só "Ouvir"; as rodadas são só um sinal pequeno.
+- Os passos moram em `faisca/demonstracoes/` (`faisca.ts`, `explorador.ts`): a mão faz UMA jogada, do começo ao
+  fim (de 1 a 3 passos, cada um com fala), num exemplo DIFERENTE de todas as rodadas, para não dar a resposta.
+  Jogo novo precisa da sua: `tests/faisca-demonstracoes.test.ts` cobra isso nos nove níveis.
+- Conferência em navegador: `tests/visual/varrer-aberturas.mjs --so=<nivel>` (a mão acha a peça, o toque muda a
+  tela, o "Vamos!" cabe) e `varrer-atividades.mjs` (nada passa do cartão), com o
+  `serve-activity-interactive-preview.ts` no ar.
+
 ## A festa do fim da aula mostra o jogo (24/12/2026)
 
 Pedido dela: "Mostre para um adulto o que você fez" não dizia como. A frase saiu.
@@ -272,25 +285,82 @@ Só a Faísca muda; as outras faixas seguem com o de sempre.
 - Testes: `tests/faisca-estados-parte-2.test.tsx` (selo e esqueletos), os casos da Faísca de
   `support-routing.test.tsx` e de `track-chest.test.tsx`.
 
+## Retomar a aula e carregamentos nas sete faixas (24/12/2026)
+
+- Nenhuma espera é um texto solto. Três formas, todas pelo contexto do member-shell
+  (`EsperaDaFaixa`, `RetomarAula`): **cena** (tela inteira ou parte), **linha** (dentro de um bloco) e
+  **esqueleto** (listas: `esqueletos-de-lista.tsx` do member-shell e os `loading.tsx`).
+- `components/kids/faixa/cenas-de-espera.tsx`: os desenhos (o caminho numerado com o Zappy, as
+  estrelas da atividade e uma cena por momento: mapa, livro, personagem, quarto, oficina, peças e as
+  ferramentas). `components/kids/faixa/esperas.tsx`: `EsperaDaPlataforma`, `NaoAbriuNaPlataforma` e
+  `RetomarNaPlataforma`. Faísca e Explorador têm a cena grande; Construtor e Inventor, mais baixa;
+  do Arquiteto em diante, o cartão sóbrio do member-shell. Aparece depois de 0,4 s e, aos 8 s, diz que
+  está demorando ("Tentar de novo" e, conforme a faixa, "Chamar um adulto" ou "Voltar").
+- A aula só abre depois de recuperar o progresso: a cena é a espera do `LessonResume`, que fica
+  dentro do `FaixaDaAula band={creatorBand}`.
+- A faixa vem de `useFaixaDasEsperas()`: a da aula, a do `usePlatformBand()` (já no servidor) ou a da
+  raiz. O movimento é SMIL dentro do próprio SVG e não é desenhado para quem pede menos movimento.
+- Espera nova: um `MomentoDaEspera` com a frase em `FRASE_DA_ESPERA` (member-shell), sem reticências;
+  o Ouvir lê a frase, então ela é sempre fixa.
+- Prova no navegador (faixas, larguras, demora): `node tests/esperas-browser.mjs` (`--fotos` guarda
+  as telas em `.cache/fase1-familias/esperas/`).
+
+## Explorador: plataforma no desenho de 24/12/2026
+
+Canvas D4LynS8T4XhUbqWrAtQAgj; a cópia (geradores e uma foto por prancha) fica em
+`docs/propostas/explorador-plataforma-2026-12-24/`. Só o Explorador muda; as peças de Construtor e
+Inventor que dividiam arquivo com ele (`explorador-home.tsx`, `explorador-curso.tsx`) ficaram só
+deles, com `faixa` obrigatória.
+
+- **Peças** em `components/kids/explorador/pagina.tsx` (`ExploradorTopo`, `ExploradorHeroi`,
+  `ExploradorSecao`, `ExploradorRecado`, `Ladrilho`, `OuvirRedondo`, `VoltarPara`) e `janela.tsx`
+  (`JanelaDoExplorador`, sobre `<dialog>`, e `EscolhasComFigura`). Página nova usa essas peças, com UM
+  botão amarelo, e o Ouvir só lê frase da plataforma. Os `Dialog` comuns ganham o desenho pelo CSS
+  (`app/explorador-aula.css`, `[data-band="explorador"] .sz-modal`).
+- **Início** (`explorador-inicio.tsx`): herói com as partes da aula de agora
+  (`server/partes-da-aula.ts`), "Seu dia" em três cartões, criações e uma novidade. Com as missões do
+  dia feitas, o herói vira "Você fez tudo de hoje!" e não empurra tarefa.
+- **Aprender** (`explorador-aprender.tsx`), **Pedidos** (`explorador-pedidos.tsx`), **curso**
+  (`curso-do-explorador.tsx`), **desafios** (`explorador-desafios.tsx`). O caminho da trilha é o de
+  sempre: mudaram só a janela da etapa (`janelaDaEtapaNoExplorador`) e o baú fechado, que diz o que
+  falta (`faltaNaUnidade`, `frasesDoQueFalta`).
+- **Aula**: a barra tem um pedaço por parte; o "Me ajuda" abre `ajuda-da-aula.tsx` (o app desenha o
+  pedido pelo `renderHelpForm` do `LessonSections`); "Para seguir" diz só o que falta, com Ouvir; o
+  "Conte o que você mudou" junta frases, texto, fala e desenho num cartão.
+- **Menu do perfil**, **Apoios** e o aviso de novidades têm o ramo da faixa no próprio arquivo.
+- Provas no navegador: `node tests/explorador-inicio-browser.mjs` (`--fotos` guarda em
+  `.cache/fase1-familias/explorador-inicio/`). Testes: `explorador-janelas`, `-home`, `-aula`,
+  `-desenho` e `aprender-lista`.
+
+### Bibliotecas do Explorador
+
+- Computação: as cores ficam nas variáveis do `:root` dos três
+  `public/computacao-explorador/**/style.css`. O `jogos.js` avisa `{ type: 'tela', jogo }` e o
+  `mapa.tsx` marca `data-faisca-tela-cheia` no `<html>`, só em `explorador-*`: o jogo ocupa a tela.
+- Matemática: a Expedição dos Números mora em `faisca/faisca-mapa*`. O "Começar" abre a próxima
+  parada e acompanha a rolagem.
+- Por dentro da trilha, `temMapaDoExplorador` (`mapa-da-etapa.ts`) decide se a etapa abre o mapa; com
+  uma só atividade, abre a atividade.
+- A origem `mapa-<trilha>` no `?de=` faz o jogo voltar ao mapa e o mapa à trilha. Nessas telas use
+  `explorador/volta-ao-mapa.ts`, não `lib/activity-return`.
+- O simulado de Computação usa a tela do de Matemática (`explorador-simulado`, no member-shell). Sem
+  `ageBand` no publicado, vale a BNCC dos critérios (EF02CO/EF03CO).
+- Prova: `node tests/explorador-bibliotecas-browser.mjs [--fotos]`.
+
 ## Os estados da Faísca: espera, falha e vazio (16/12/2026)
 
 - Canvas "Estados da Faísca: carregando, falha e vazio" (artifact 1t5kPR3mT9q13eN72TsHiz). Peças em
-  `components/kids/faisca/faisca-estados.tsx`: `FaiscaEspera` (a figura da ferramenta flutuando ou o
-  Zappy falando, "Abrindo o Pinta" com o Ouvir e três pontinhos; aparece depois de 0,4 s pelo CSS
-  `.fx-espera`; aos 8 s, "Está demorando um pouco." com "Tentar de novo" e "Chamar um adulto"),
+  `components/kids/faisca/faisca-estados.tsx` (a espera saiu daqui em 24/12, seção acima):
   `FaiscaNaoAbriu`, `FaiscaPedacoNaoVeio` (cartão com botão de verdade; sem `tentarDeNovo`, relê a
   página) e `FaiscaVazio`. Frases por ferramenta em `FERRAMENTA_DO_ESTADO`. CSS no fim de `faisca.css`
   (parado com menos movimento). `ChameUmAdulto` ganhou `branco`.
 - **Como o member-shell chega nelas:** `EstadosDaFaixaKids` (`components/kids/faixa/estados-da-faixa-kids.tsx`)
   embrulha o `{children}` do `(app)/layout.tsx` e entrega ao contexto do member-shell
-  (`EsperaDaFaixa`/`NaoAbriuDaFaixa`) peças que perguntam a faixa a `useFaixaDosEstados()`: na aula,
-  a do `FaixaDaAula` (o `lesson-player-client` passa a `visual` das ferramentas); fora dela, a da raiz
-  (`data-sz-faixa-plataforma`, pelo `useSyncExternalStore`). ⚠️ No servidor e na primeira pintura não
-  há faixa: a espera de sempre aparece até o menu marcar a raiz (sem erro de hidratação). Só a
-  Faísca muda; as outras faixas veem o `padrao`.
+  (`EsperaDaFaixa`/`NaoAbriuDaFaixa`) as peças da faixa. `useFaixaDosEstados()` responde só o
+  desenho (faisca a inventor) para quem muda o texto pela faixa.
 - Onde entra: a espera dos cinco editores (rota e client, `ferramenta` no `EmbeddedAppLoading*`), a
   falha deles, a espera e a falha dos blocos de criar da aula (com o Zappy), "Abrindo a atividade"
-  (`ferramenta="jogo"`), `(app)/error.tsx` e `KidsAccessUnavailable` ("Esta tela não abriu"), o
+  (`ferramenta="atividade"`), `(app)/error.tsx` e `KidsAccessUnavailable` ("Esta tela não abriu"), o
   Início e o Criar ("Uma parte não veio agora.", "Suas criações não vieram agora."), os Recados e o
   Mural (botão "Tentar de novo" em todas as faixas) e a trilha vazia (`FaiscaVazio` com "Chamar um
   adulto"). O 404 e o `global-error` não sabem a faixa: frase curta, Zappy e um botão grande para todos.
@@ -322,9 +392,15 @@ Só a Faísca muda; as outras faixas seguem com o de sempre.
 - "Minhas criações" também é o título no Início da Faísca, do Explorador e do Arquiteto.
 ## Recado do adulto no pedido aprovado do Mural (Mesa da família, lote 3, 16/12/2026)
 
-`SeusPedidos` (`components/kids/explorador/mural-mostrar.tsx`) mostra o recado do adulto também no
+`SeusPedidos` (`components/kids/mural-mostrar-faixas.tsx`) mostra o recado do adulto também no
 pedido aprovado e no publicado: "Recado de um adulto da sua família: “…”" (só quando há recado). A
-recusa segue igual (o recado ou `RECADO_PADRAO_DA_RECUSA`). Teste: `tests/explorador-mural.test.tsx`.
+recusa segue igual (o recado ou `RECADO_PADRAO_DA_RECUSA`). Teste: `tests/mural-mostrar-faixas.test.tsx`.
+
+- **Duas telas (24/12/2026):** o Explorador mostra pela tela própria (`explorador/mural-mostrar.tsx`), sempre
+  com o pedido. Nas outras faixas, quem tem menos de 13 anos ou está sem a data de nascimento
+  (`muralExigePedido`) recebe o `MuralMostrarFaixas` no slot `mostrarNoMural`.
+- **Voz para recados nas telas do Explorador:** a ajuda, a resposta à equipe, o "olhar de novo" dos avisos e a
+  ajuda da aula usam `messageVoiceFor` com `teamMessage`. "Algo me incomodou" não tem o Falar.
 
 ## Aprender da Faísca redesenhado (canvas de 15/12/2026)
 
@@ -5104,3 +5180,73 @@ Bun são globais ao processo: não recolocar mocks parciais de Next/mascote nos 
 removem exports e propriedades de outros testes. Os casos/asserções das fixtures continuam
 obrigatórios; o wrapper confere execução efetiva, saída zero e prazo, drenando logs limitados.
 Os wrappers HTTP/SSR que já instalam seu próprio DOM mantêm seu protocolo específico.
+
+## Meu espaço do Explorador (24/12/2026)
+
+Telas em `components/kids/explorador/espaco/`; as páginas escolhem pela faixa, e as outras faixas não
+mudam. `perfil/{conquistas,dias,do-meu-jeito}` e `criar/acervo` só existem no Explorador
+(`exigirExplorador`).
+
+- Acervo (`lib/acervo-explorador.ts`): junta os índices de Estúdio, Pinta e Molda (um cursor cada) e
+  as ideias do Pensa. Ferramenta sem resposta não esconde as outras, e a frase deixa de dar número.
+- Conquistas (`lib/conquistas-explorador.ts`): conquista nova precisa de `ganhou` e `como`. Com a
+  sequência escondida pela família, as `streak-*` somem.
+- O certificado acha a capa pelo título do curso.
+- O Ouvir só lê frase da plataforma, nunca nome de criança ou de criação.
+- Quarto e personagem: os wrappers de `room/` e `avatar3d/` trocam a tela quando `bandVisual` é
+  `explorador`.
+- Prova: `node tests/explorador-espaco-browser.mjs [--fotos] [--so=quarto,liga]`. As peças 3D viram
+  cubos ali; o desenho real se confere na staging.
+
+## Entrada, festas, tempo de uso e estados (24/12/2026)
+
+**A entrada vale para todas as faixas** (ainda não se sabe quem é): `components/kids/entrada/`
+(`PortaDoKids`, `CasasDoCodigo`, `TecladoDoNumero`, `AjudaParaEntrar`). `MolduraDaEntrada` põe a porta
+em `/login/aluno` e `/ajuda/entrar`; o resto do `(auth)` segue no `AuthSplitShell`. O campo do código e
+o do número são inputs de verdade, transparentes, por cima das casas. Número recusado e excesso de
+tentativas param a tela (`pinRefused`); erro de conexão nunca marca o campo.
+
+**Só no Explorador:**
+- `explorador/momentos.tsx`: as festas. `CelebrationWatcher` (prop `explorador`) escolhe entre elas e as
+  das outras faixas; a festa da faixa nova olha a faixa que CHEGOU. No aniversário, os parabéns vêm
+  antes. Fechar nunca perde o prêmio, que já está na conta.
+- Fim da aula: o "Continuar" passa pelas conquistas novas e, quando o curso chega a 100% agora e sem
+  publicação pendente, pela festa do curso (`DepoisDaAula` em `explorador-aula.tsx`); só então navega.
+- `explorador/tempo.tsx`: o aviso no canto e "O tempo de hoje acabou." com a etapa de amanhã. O
+  "Tchau" só vai para `/perfis`: não encerra a sessão, porque a aula ainda pode estar guardando.
+- `explorador/estados.tsx` e `esqueleto.tsx`: a página chegando, "Está demorando", a que não abriu (com o
+  nome da parte, `nomeDaParte`), a que não existe, a versão nova (`ehPaginaAntiga`), sem internet e a
+  troca de criança (`DocumentSessionBoundary janela`). Parte nova do menu pede uma linha em `PARTES`.
+- `(app)/not-found.tsx` mantém o menu ao lado em TODAS as faixas; o `not-found.tsx` da raiz fica para os
+  endereços fora dele.
+- O Ouvir daqui só lê frase da plataforma, nunca nome de criança.
+- Prova: `node tests/explorador-momentos-browser.mjs [--fotos]`.
+
+## Mural, Clube e Recados do Explorador (24/12/2026)
+
+- `KidsSpaceViewClient` recebe `convivio`: só com `faixa === 'explorador'` e sem equipe ele desenha
+  `explorador/convivio-espaco.tsx`. O estado é o mesmo das outras faixas.
+- O orquestrador tem teto de 625 linhas (`component-boundaries`): a reação mora em
+  `use-space-reactions.ts`; os envios do Explorador, em `convivio-espaco.tsx`.
+- `?jogo=<playId>` e `?thread=<id>` abrem a publicação depois da primeira lista, uma vez por visita.
+- "Pôr no Mural" sai do navegador (`lib/publicar-pedido.ts`); quem autoriza é o servidor.
+- Páginas só do Explorador (as outras faixas são redirecionadas): `/mural-dos-criadores/pedidos`,
+  `/mural-dos-criadores/avisos`, `/recados/pedir-ajuda` e `/recados/me-incomodou`.
+- Texto escrito por pessoa usa `OuvirTexto` (voz do aparelho), nunca o serviço de voz.
+- CSS em `explorador-convivio.css`; o que disputa com o botão da ui fica fora de camada.
+- Prova: `node tests/explorador-convivio-browser.mjs --fotos [--so=clube]`.
+
+## O alto das páginas do Explorador (24/12/2026)
+
+Toda página usa `LinhaDoTopo` (`explorador/pagina.tsx`): `ExploradorTopo`, `EspacoTopo` e `TopoConvivio` são
+só a volta de cada uma. No celular o Ouvir e os Apoios ficam só com o desenho e o resto do lado direito desce.
+O Ouvir do Explorador é pintado em `explorador.css`, fora de camada: as utilitárias do botão da ui ganham da
+regra em camada do `fx-ouvir`. As cores das "Outras trilhas" vêm de `coresDasTrilhas`, sem repetir.
+
+## Criar e as galerias do Explorador (24/12/2026)
+
+- `components/kids/explorador/criar.tsx` e `ferramenta-fechada.tsx` (vale para as quatro ferramentas).
+- CSS em `app/explorador-criar.css`, em `@layer components`; figuras em `public/ilustra/explorador/`.
+- `server/voz-do-nome.ts`: o "Falar" do nome segue a escolha da família. Nome de criação só é lido pela voz do
+  aparelho; a voz do Zappy, só em frases fixas.
+- Prova: `node tests/explorador-criar-browser.mjs [--fotos] [--so=pinta]`, em 1280, 768 e 390.

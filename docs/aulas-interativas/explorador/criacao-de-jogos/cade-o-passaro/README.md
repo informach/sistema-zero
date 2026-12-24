@@ -20,7 +20,7 @@ Trilha **Criação de Jogos · Explorador**, item 2 de 8. Serve a quem começa h
 
 | Parte | Vídeo | O que a criança faz |
 | --- | --- | --- |
-| 1. Cada um do seu jeito | `criacao-de-jogos-explorador-a02-p01` | Toque em Rodar. O pássaro sumiu! Quando ele voltar, toque nele e no cachorro. |
+| 1. Cada um do seu jeito | `criacao-de-jogos-explorador-a02-p01` | Toque na bandeira verde. O pássaro sumiu! Quando ele voltar, toque nele e no cachorro. |
 | 2. O cachorro responde | `criacao-de-jogos-explorador-a02-p02` | Fazer o cachorro soltar um som quando alguém toca nele. |
 | 3. O pássaro também responde | `criacao-de-jogos-explorador-a02-p03` | Dar ao pássaro um programa só dele. |
 | 4. Antes de rodar: quem responde? | quiz ilustrado | Prever: Você toca no cachorro. O que acontece? |

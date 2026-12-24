@@ -72,6 +72,8 @@ export const HubAccessFactsSchema = z
     fullPlan: z.boolean().nullable(),
     familyTier: z.enum(FAMILY_TIERS).nullable(),
     profileSpaces: targets.optional(),
+    /** Pacote familiar comprovado para este aluno. Não é uma chave-mestra da conta. */
+    familyCommunity: z.literal(true).optional(),
   })
   .readonly()
 export type HubAccessFacts = z.infer<typeof HubAccessFactsSchema>
@@ -121,6 +123,14 @@ export const ResolvedHubAccessCheckSchema = z
           scope.currentUserVersion !== null ||
           scope.currentRole !== 'aluno' ||
           scope.access.clube === null)
+    if (
+      scope.access.familyCommunity &&
+      (identity.kind !== 'learner_profile' || !scope.request.communityTargets?.length)
+    )
+      ctx.addIssue({
+        code: 'custom',
+        message: 'Comunidade familiar exige perfil e espaço consultado.',
+      })
     if (wrong || until <= start || until > start + 2000)
       ctx.addIssue({
         code: 'custom',

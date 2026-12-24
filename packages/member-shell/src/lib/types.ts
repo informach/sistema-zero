@@ -1143,6 +1143,8 @@ export interface HubMyModerationView {
     targetId: string
     status: 'pending' | 'visible' | 'hidden' | 'deleted' | 'rejected'
     excerpt: string
+    /** Post de jogo do Mural: qual jogo é e a capa dele. Ausente na mensagem e no hub de antes. */
+    jogo?: { playId: string; capa: string | null }
     reason: string | null
     moderatedAt: string
     canAppeal: boolean
@@ -1170,6 +1172,15 @@ export interface HubMyThreadView {
   lastActivityAt: string
   /** Jogo do Mural referenciado pela conversa (`/jogar/<id>`), se houver. */
   playId: string | null
+  /** A capa, só nos posts do Mural da própria pessoa. Ausente com o hub de antes. */
+  coverImageUrl?: string | null
+}
+
+/** O jogo do Mural citado numa conversa do Clube, enquanto ele estiver no ar. */
+export interface HubJogoCitado {
+  playId: string
+  titulo: string
+  capa: string | null
 }
 
 /** `GET /members/gamification/me` — widgets (sidebar/home) e vitrine do perfil. */
@@ -2167,6 +2178,8 @@ export interface HubThreadView {
    * `primeiroComentario=1`). Redigido pelo BFF como qualquer comentário (`redactAuthors`).
    */
   primeiroComentario?: HubPrimeiroComentario
+  /** Conversa do Clube que cita um jogo do Mural: a miniatura dele. */
+  jogo?: HubJogoCitado
   reactions: HubReaction[]
   attachments: HubAttachmentView[]
   lastActivityAt: string
@@ -2247,12 +2260,16 @@ export interface HubCommentView {
   authorAvatarUrl?: string | null
   /** O ano do autor no mural da escola (lote 17); `null` fora da escola. Ver `HubThreadView`. */
   authorGrade?: import('@sistemazero/core/institutions').InstitutionGrade | null
+  /** A resposta é de quem está lendo (o hub calcula). */
+  isOwn?: boolean
   body: string
   status: HubContentStatus
   pending: boolean
   reactions: HubReaction[]
   attachments: HubAttachmentView[]
   replyToId: string | null
+  /** O jogo do Mural citado na resposta. */
+  jogo?: HubJogoCitado
   createdAt: string
   editedAt: string | null
   /**

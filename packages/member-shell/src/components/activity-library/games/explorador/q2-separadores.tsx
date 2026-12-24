@@ -191,11 +191,9 @@ export function ArqSeparadoresGame({
     const p = vista[id]
     return p != null ? { x: SX + p * STEP + (SLOT - 60) / 2, y: SY } : { x: TRAY_X[id], y: TRAY_Y }
   }
-  const arrasto = useX2Arrasto((item, dx, dy) => {
-    const id = item === 's1' ? 1 : 0
-    if (parada) return
-    limpa()
-    const de = sepXY(id)
+  /** Em que posição da fila o separador cai se for solto agora. */
+  function alvoDe(item: string, dx: number, dy: number): number | null {
+    const de = sepXY(item === 's1' ? 1 : 0)
     const cx = de.x + dx + 30
     const cy = de.y + dy + 50
     let melhor = -1
@@ -207,9 +205,17 @@ export function ArqSeparadoresGame({
         melhor = k
       }
     }
-    if (dist < 80) coloca(id, melhor)
+    return dist < 80 ? melhor : null
+  }
+  const arrasto = useX2Arrasto((item, dx, dy) => {
+    if (parada) return
+    limpa()
+    const id = item === 's1' ? 1 : 0
+    const lugar = alvoDe(item, dx, dy)
+    if (lugar !== null) coloca(id, lugar)
     else if (base[id] != null) tira(id)
   })
+  const aceso = arrasto.previa(alvoDe)
 
   const W = P * STEP - 12
   const bw = Math.round((W - 32) / 3)
@@ -285,6 +291,7 @@ export function ArqSeparadoresGame({
             // biome-ignore lint/suspicious/noArrayIndexKey: as posições da fila são fixas
             key={k}
             type="button"
+            data-fg-alvo={aceso === k ? '' : undefined}
             aria-label={`Posição ${k + 1}, ${sep ? 'separador' : obj ? 'objeto' : 'vazia'}`}
             disabled={parado}
             onClick={() => tocaSlot(k)}

@@ -11,6 +11,7 @@ import {
   PedidoMuralPublicadoSchema,
   PedidosMuralSchema,
 } from '@sistemazero/core/mural/pedidos'
+import { pilotoMural } from '@sistemazero/core/mural/triagem'
 import {
   PedidoMuralNaoEncontradoError,
   PedidosMuralDemaisError,
@@ -30,12 +31,15 @@ export function vistaDoPedido(pedido: PedidoMuralGuardado): PedidoMural {
     id: pedido.id,
     projetoId: pedido.projetoId,
     titulo: pedido.titulo,
+    ...(pedido.revisao?.galeria ? { galeria: true } : {}),
     capa: pedido.capa,
     estado: pedido.estado,
     // O recado do adulto vale na recusa e, desde 16/12/2026, no aprovado e no publicado.
     recado: pedido.estado === 'pendente' ? null : pedido.recado,
     criadoEm: pedido.criadoEm.toISOString(),
     decididoEm: pedido.decididoEm ? pedido.decididoEm.toISOString() : null,
+    // O jogo que entrou no Mural (24/12/2026): o "Ver no Mural" da criança.
+    playId: pedido.estado === 'publicado' ? pedido.playId : null,
   }
 }
 
@@ -69,15 +73,22 @@ export class PedidosMuralService {
     const parsed = PedidoMuralNovoSchema.safeParse(input)
     if (!parsed.success) throw new ValidationError('O pedido do Mural é inválido.')
     const novo = parsed.data
-    if ((await this.deps.pedidos.contarAbertos(crianca.profileId)) >= PEDIDO_MURAL_ABERTOS_MAX) {
+    if ((novo.aviso || novo.revisao) && (!pilotoMural(process.env) || !novo.revisao))
+      throw new ValidationError('Revisão indisponível neste ambiente.')
+    if (
+      !novo.aviso &&
+      (await this.deps.pedidos.contarAbertos(crianca.profileId)) >= PEDIDO_MURAL_ABERTOS_MAX
+    ) {
       const existente = (
         await this.deps.pedidos.doPerfil(crianca.profileId, PEDIDO_MURAL_LISTA_MAX)
       ).find((pedido) => aberto(pedido) && pedido.projetoId === novo.projetoId)
       if (!existente) throw new PedidosMuralDemaisError()
-      return PedidoMuralCriadoSchema.parse({ pedido: vistaDoPedido(existente) })
+      if (!novo.revisao || existente.revisao?.versao === novo.revisao.versao)
+        return PedidoMuralCriadoSchema.parse({ pedido: vistaDoPedido(existente) })
     }
     const { pedido } = await this.deps.pedidos.abrir({
       profileId: crianca.profileId,
+      ...(novo.revisao ? { revisao: novo.revisao, aviso: novo.aviso } : {}),
       projetoId: novo.projetoId,
       titulo: novo.titulo,
       descricao: novo.descricao,
@@ -92,7 +103,11 @@ export class PedidosMuralService {
     const projeto = PedidoMuralProjetoIdSchema.safeParse(projetoId)
     if (!projeto.success) throw new ValidationError('O projeto é inválido.')
     const pedido = await this.deps.pedidos.aprovado(crianca.profileId, projeto.data)
-    return LiberacaoDoMuralSchema.parse({ liberado: pedido !== null, pedidoId: pedido?.id ?? null })
+    return LiberacaoDoMuralSchema.parse({
+      ...(pedido?.revisao ? { versao: pedido.revisao.versao } : {}),
+      liberado: pedido !== null,
+      pedidoId: pedido?.id ?? null,
+    })
   }
 
   /** A publicação aprovada entrou no Mural: o pedido vira `publicado`, com o post. */

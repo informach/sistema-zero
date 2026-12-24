@@ -2787,12 +2787,12 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Certo, pode ser e impossível são as primeiras ideias de chance. Brinquem com um saquinho de verdade e prevejam juntos.",
+          "Com certeza, pode ser e não tem como são as primeiras ideias de chance. Brinquem com um saquinho de verdade e prevejam juntos.",
           "Deixe a criança tocar e errar: o jogo mostra onde olhar de novo. Se ela pedir, toque em Dica juntos; não conte a resposta.",
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
         "professionalGuidance": [
-          "A criança responde “com certeza”, “pode ser” ou “impossível” olhando o saquinho e depois testa tirando de verdade. Rodadas: só estrelas, estrelas e luas, e arrumar o saquinho para ter certeza de tirar estrela.",
+          "A criança responde “com certeza”, “pode ser” ou “não tem como” olhando o saquinho e depois testa tirando de verdade. Rodadas: só estrelas, estrelas e luas, e arrumar o saquinho para ter certeza de tirar estrela.",
           "Objetivo olímpico: primeiras ideias de probabilidade sem números e o raciocínio inverso de “o que mudar para ter certeza”, ligado ao princípio da casa dos pombos (OBMEP).",
           "Observe se a resposta muda depois das tiradas: a criança precisa entender que um resultado não muda o que é possível."
         ],
@@ -2824,8 +2824,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O Zappy vai tirar uma coisa do saquinho sem olhar. Vai sair estrela? E lua?",
-                    "hints": ["Olhe dentro do saquinho: tem alguma lua?"],
+                    "prompt": "O Zappy vai tirar uma coisa do saquinho sem olhar. Vai sair estrela?",
+                    "hints": ["Olhe bem dentro do saquinho: o que tem lá?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "sorteio",
@@ -2843,7 +2843,7 @@
                     "solution": {
                       "mechanic": "sorteio",
                       "answers": ["certeza", "impossivel"],
-                      "explanation": "Isso! Só tem estrela: estrela é certeza e lua é impossível."
+                      "explanation": "Isso! Só tem estrela: vai sair estrela com certeza, e lua não tem como sair."
                     }
                   }
                 },

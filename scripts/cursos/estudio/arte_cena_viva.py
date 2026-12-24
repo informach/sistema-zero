@@ -32,6 +32,8 @@ PALCO = (1180, 600)
 DEGRAU = 6
 CASA = (PALCO[0] / 6, PALCO[1] / 4)
 
+PREFIXO = 'faisca-cv-'
+
 _fontes = {}
 _recortes = []
 
@@ -155,7 +157,7 @@ LIXEIRA = ('<g fill="#565656" opacity=".6"><rect x="623" y="648" width="42" heig
 def grava(nome, desenho, w, h):
     recortes = f'<defs>{"".join(_recortes)}</defs>' if _recortes else ''
     _recortes.clear()
-    (SAIDA / f'faisca-cv-{nome}.svg').write_text(
+    (SAIDA / f'{PREFIXO}{nome}.svg').write_text(
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {n(w)} {n(h)}">{recortes}{desenho}</svg>\n', encoding='utf8', newline='\n')
 
 

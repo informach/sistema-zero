@@ -2,6 +2,7 @@ import { creatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
 import type { CreativeToolId } from '@sistemazero/core/journey'
 import { kidsPageCopy } from '@sistemazero/core/kids-platform'
 import { StudioWarmup } from '@sistemazero/member-shell/components/creator/studio-warmup'
+import { EsqueletoDeCriacoes } from '@sistemazero/member-shell/components/estados/esqueletos-de-lista'
 import { LiveCreationList } from '@sistemazero/member-shell/components/live/live-creation-list'
 import { Code2, Plus, Sparkles } from 'lucide-react'
 import Link from 'next/link'
@@ -11,14 +12,11 @@ import { Orientacao } from '@/components/kids/arquiteto/arquiteto-home'
 import { ARQ_FERRAMENTA } from '@/components/kids/arquiteto/ferramentas'
 import { ConstrutorAcervo } from '@/components/kids/construtor/construtor-acervo'
 import { CreatorWorks } from '@/components/kids/creator-works'
+import { CriarDoExplorador, type EscolhaDoCriar } from '@/components/kids/explorador/criar'
 import { ConstrutorTopo } from '@/components/kids/explorador/explorador-parts'
 import { FaiscaApoios } from '@/components/kids/faisca/faisca-apoios'
-import {
-  FaiscaCriar,
-  type FaiscaEscolha,
-  FaiscaFerramentas,
-} from '@/components/kids/faisca/faisca-criar'
-import { corDa, FAISCA_COR, FaiscaCabecalho } from '@/components/kids/faisca/faisca-parts'
+import { FaiscaCriar, type FaiscaEscolha } from '@/components/kids/faisca/faisca-criar'
+import { corDa, FAISCA_COR } from '@/components/kids/faisca/faisca-parts'
 import { FAISCA_FERRAMENTA } from '@/components/kids/home/faisca-home'
 import { KidsBand } from '@/components/kids/kids-band'
 import { KidsPageHeader } from '@/components/kids/kids-page-header'
@@ -197,13 +195,7 @@ export default async function CriarPage() {
             <summary className="min-h-11 cursor-pointer font-extrabold">
               Organizar e arquivar criações
             </summary>
-            <Suspense
-              fallback={
-                <p role="status" className="font-semibold text-muted-foreground text-sm">
-                  Buscando suas criações…
-                </p>
-              }
-            >
+            <Suspense fallback={<EsqueletoDeCriacoes />}>
               <CreatorWorks
                 available={ordered.filter(opens).map((tool) => tool.id)}
                 plannerAvailable={learner?.capabilities.includes('pensa') ?? false}
@@ -252,85 +244,30 @@ export default async function CriarPage() {
     )
   }
   if (jeitoPequeno(visual)) {
-    // O Criar do Explorador (proposta visual de 11/12/2026): cartões com a frase do que cada
-    // ferramenta faz, os atalhos por ferramenta e Nova criação.
-    const frases: Record<CreativeToolId, string> = {
-      pinta: 'Desenhe, copie e mude partes.',
-      molda: 'Monte peças em 3D e gire.',
-      'estudio-completo': 'Monte blocos e faça o jogo andar.',
-      pensa: 'Junte imagens e palavras do seu plano.',
-    }
-    const visiveis = ordered.filter(
-      (tool) => tool.state === 'available' || tool.state === 'unavailable',
-    )
+    // O Criar do Explorador (proposta de 24/12/2026): a última criação para continuar, as quatro
+    // ferramentas com verbo e figura e as criações de todas juntas. A ferramenta de outra faixa não
+    // aparece; a que não abre explica o motivo e dá um caminho, sem falar de preço.
+    const abre = new Set(ordered.filter(opens).map((tool) => tool.id))
+    const grade = await readCreationsGrid({
+      read: shell.gateway.gatewayFetchReadonly,
+      cloudIndex: listOwnCreationIndex,
+      editable: (tool) => abre.has(tool),
+    }).catch(() => null)
+    const escolhas: EscolhaDoCriar[] = ORDEM.flatMap((id): EscolhaDoCriar[] => {
+      const tool = ordered.find((item) => item.id === id)
+      if (!tool || tool.state === 'band-locked') return []
+      if (opens(tool)) return [{ id, estado: 'abre' }]
+      if (tool.state === 'not-included') return [{ id, estado: 'adulto' }]
+      return [{ id, estado: tool.studioCurriculum === 'empty' ? 'cursos' : 'falhou' }]
+    })
     return (
       <KidsBand tone="creme" innerClassName="flex flex-col gap-8">
         {warmup}
-        <FaiscaCabecalho
-          titulo="Criar"
-          fala={[
-            'Criar',
-            ...visiveis.map((tool) => `${TOOL_SIGNATURE[tool.id].nome}: ${frases[tool.id]}.`),
-          ]}
-          extra={
-            primeira ? (
-              <Link
-                href={TOOL_SIGNATURE[primeira.id].href}
-                prefetch={false}
-                className="fx-botao fx-botao--ex"
-                style={corDa('inicio')}
-              >
-                <Plus className="size-6" aria-hidden />
-                Nova criação
-              </Link>
-            ) : null
-          }
+        <CriarDoExplorador
+          escolhas={escolhas}
+          criacoes={grade?.items ?? null}
+          completo={grade?.complete ?? false}
         />
-        <p className="-mt-4 font-bold text-(--sz-ink-muted) text-xl">
-          Escolha uma ferramenta, mude uma parte e teste.
-        </p>
-        <FaiscaFerramentas
-          ferramentas={visiveis.map((tool) => ({
-            id: tool.id,
-            nome: TOOL_SIGNATURE[tool.id].nome,
-            frase: frases[tool.id],
-            href: opens(tool)
-              ? TOOL_SIGNATURE[tool.id].href
-              : tool.studioCurriculum === 'empty'
-                ? '/trilhas'
-                : null,
-          }))}
-        />
-        {ordered.length ? (
-          <nav aria-label="Ir para as criações de" className="flex flex-wrap gap-2">
-            {ordered.filter(opens).map((tool) => (
-              <a
-                key={tool.id}
-                href={`#${tool.id}`}
-                className="fx-botao fx-botao--branco fx-botao--ex min-h-12 px-4 text-lg text-(--sz-ink)"
-              >
-                {TOOL_SIGNATURE[tool.id].nome}
-              </a>
-            ))}
-          </nav>
-        ) : null}
-        {ordered.length ? (
-          <div id="acervo">
-            <Suspense
-              fallback={
-                <p role="status" className="font-semibold text-lg text-muted-foreground">
-                  Buscando suas criações…
-                </p>
-              }
-            >
-              <CreatorWorks
-                available={ordered.filter(opens).map((tool) => tool.id)}
-                plannerAvailable={learner?.capabilities.includes('pensa') ?? false}
-                visual={visual}
-              />
-            </Suspense>
-          </div>
-        ) : null}
       </KidsBand>
     )
   }
@@ -463,13 +400,7 @@ export default async function CriarPage() {
               Ver por ferramenta (renomear, apagar e mais)
             </summary>
             <div className="mt-4">
-              <Suspense
-                fallback={
-                  <p role="status" className="font-semibold text-muted-foreground text-sm">
-                    Buscando suas criações…
-                  </p>
-                }
-              >
+              <Suspense fallback={<EsqueletoDeCriacoes />}>
                 <CreatorWorks
                   available={abertas}
                   plannerAvailable={plannerAvailable}
@@ -562,13 +493,7 @@ export default async function CriarPage() {
 
       {ordered.length ? (
         <div id="acervo" className="rounded-[1.75rem] bg-card p-5 md:p-7">
-          <Suspense
-            fallback={
-              <p role="status" className="font-semibold text-muted-foreground text-sm">
-                Buscando suas criações…
-              </p>
-            }
-          >
+          <Suspense fallback={<EsqueletoDeCriacoes />}>
             <CreatorWorks
               available={ordered.filter(opens).map((tool) => tool.id)}
               plannerAvailable={learner?.capabilities.includes('pensa') ?? false}

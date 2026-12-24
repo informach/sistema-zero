@@ -51,7 +51,7 @@ await runKidsComponentBrowser(
         await assertFonts()
         // A espera diz que está demorando aos 8 s (`ESPERA_DEMORANDO_MS`).
         if (nome === 'estados-demorando')
-          await page.locator('[data-faisca-estado="demorando"]').waitFor({ timeout: 15_000 })
+          await page.locator('[data-espera="demorando"]').waitFor({ timeout: 15_000 })
         await page
           .locator('main img')
           .evaluateAll((images) => Promise.all(images.map((image) => image.decode())))

@@ -34,7 +34,7 @@ import {
   moradaHeightAdjustable,
   nearestSmallMoradaPiece,
 } from './morada-editor-model'
-import { ROOM_ZOOM_MAX, ROOM_ZOOM_STEP, type RoomZoomRequest } from './room-zoom'
+import { nextRoomTurn, ROOM_ZOOM_MAX, ROOM_ZOOM_STEP, type RoomZoomRequest } from './room-zoom'
 import { useReducedMotion } from './use-reduced-motion'
 
 /**
@@ -65,6 +65,7 @@ function RoomCameraRig({
     target: Vector3
     update(): void
     reset(): void
+    getAzimuthalAngle(): number
     addEventListener(type: 'change', fn: () => void): void
     removeEventListener(type: 'change', fn: () => void): void
   } | null
@@ -104,6 +105,13 @@ function RoomCameraRig({
       // Volta o ângulo e o centro do começo (o zoom para o cursor também anda com a câmera).
       controls?.reset()
       factor.current = 1
+    } else if (request.kind === 'turn') {
+      if (!controls) return
+      const now = controls.getAzimuthalAngle()
+      camera.position
+        .sub(controls.target)
+        .applyAxisAngle(new Vector3(0, 1, 0), nextRoomTurn(now) - now)
+        .add(controls.target)
     } else {
       // A vista anda até o alvo (câmera e centro juntos, o ângulo fica) antes do zoom.
       if (request.target && controls) {
@@ -187,6 +195,24 @@ function ProjectorProbe({
   return null
 }
 
+/** "Tirar foto": desenha a cena e lê a imagem no mesmo quadro (o quadro não fica guardado). */
+export type RoomPhoto = () => Promise<Blob | null>
+function PhotoProbe({ target }: { target: MutableRefObject<RoomPhoto | null> }) {
+  const getState = useThree((s) => s.get)
+  useEffect(() => {
+    target.current = () =>
+      new Promise((resolve) => {
+        const { gl, scene, camera } = getState()
+        gl.render(scene, camera)
+        gl.domElement.toBlob(resolve, 'image/png')
+      })
+    return () => {
+      target.current = null
+    }
+  }, [getState, target])
+  return null
+}
+
 export function MoradaRoomScene({
   house,
   selectedId,
@@ -210,6 +236,7 @@ export function MoradaRoomScene({
   hint,
   bounce,
   onHeightDrag,
+  photo,
 }: {
   house: MoradaHouse
   selectedId?: string | null
@@ -244,6 +271,8 @@ export function MoradaRoomScene({
   bounce?: { id: string; n: number } | null
   /** A alça de altura da peça de parede ou de teto escolhida (metros desde o apertar). */
   onHeightDrag?: (deltaMeters: number, done: boolean) => void
+  /** Recebe a função que tira a foto do quarto. */
+  photo?: MutableRefObject<RoomPhoto | null>
 }) {
   const reducedMotion = useReducedMotion()
   const room = house.rooms.find((r) => r.id === house.roomId)
@@ -385,6 +414,7 @@ export function MoradaRoomScene({
         onZoomChange={onZoomChange}
       />
       {zoomable ? <ProjectorProbe origin={origin} target={projector} /> : null}
+      {photo ? <PhotoProbe target={photo} /> : null}
       <color attach="background" args={[lighting.background]} />
       <ambientLight intensity={lighting.ambient.intensity} color={lighting.ambient.color} />
       <directionalLight

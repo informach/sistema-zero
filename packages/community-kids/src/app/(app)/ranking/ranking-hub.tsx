@@ -4,18 +4,15 @@ import { Spinner } from '@sistemazero/ui/spinner'
 import { RefreshCw, Sparkles, Trophy } from 'lucide-react'
 import Link from 'next/link'
 import { type ReactNode, useEffect, useState } from 'react'
-import { toast } from 'sonner'
 import { AvatarWithAura } from '@/components/kids/avatar-with-aura'
 import { KidsBand } from '@/components/kids/kids-band'
 import { KidsEmptyState } from '@/components/kids/kids-empty-state'
 import { KidsTabs } from '@/components/kids/kids-tabs'
 import { LeagueBoard } from '@/components/kids/league-board'
-import { type ApiError, apiGet } from '@/lib/api'
+import { useRankingDoMes } from '@/components/kids/use-ranking-do-mes'
 import { cn } from '@/lib/cn'
 import type { LeagueMeView, RankingEntryView, RankingLeaderboardView } from '@/lib/types'
 import { xpSources } from '@/lib/xp-sources'
-
-const PAGE_SIZE = 20
 
 /** A aba da liga no hash: é o que sobrevive ao "Tentar de novo", que recarrega a página. */
 const ABA_LIGA = 'liga'
@@ -88,44 +85,10 @@ export function RankingHub({
   useEffect(() => {
     if (window.location.hash === `#${ABA_LIGA}`) setTab('league')
   }, [])
-  const [items, setItems] = useState(initialRanking?.items ?? [])
-  const [nextCursor, setNextCursor] = useState(initialRanking?.nextCursor ?? null)
-  const [total, setTotal] = useState(initialRanking?.total ?? 0)
-  const [loadingMore, setLoadingMore] = useState(false)
-  const [restarting, setRestarting] = useState(false)
-
-  async function loadMore() {
-    if (!nextCursor || loadingMore || restarting) return
-    setLoadingMore(true)
-    try {
-      const page = await apiGet<RankingLeaderboardView>(
-        `/api/members/gamification/ranking?limit=${PAGE_SIZE}&cursor=${encodeURIComponent(nextCursor)}`,
-      )
-      if (page.band !== initialRanking?.band || page.monthKey !== initialRanking?.monthKey) {
-        setRestarting(true)
-        recarregarNaAba('general')
-        return
-      }
-      setItems((current) => [...current, ...page.items])
-      setNextCursor(page.nextCursor)
-      setTotal(page.total)
-    } catch (error) {
-      if (
-        (error as ApiError).code === 'RANKING_COHORT_CHANGED' ||
-        [401, 403].includes((error as ApiError).status)
-      ) {
-        setRestarting(true)
-        setItems([])
-        setNextCursor(null)
-        setTotal(0)
-        recarregarNaAba('general')
-        return
-      }
-      toast.error('Não foi possível carregar mais posições. Tente de novo.')
-    } finally {
-      setLoadingMore(false)
-    }
-  }
+  const { items, total, hasMore, loadingMore, restarting, loadMore } = useRankingDoMes(
+    initialRanking,
+    () => recarregarNaAba('general'),
+  )
 
   if (restarting)
     return (
@@ -173,7 +136,7 @@ export function RankingHub({
             items={items}
             me={initialRanking?.me ?? null}
             total={total}
-            hasMore={nextCursor !== null}
+            hasMore={hasMore}
             loadingMore={loadingMore}
             onLoadMore={loadMore}
           />

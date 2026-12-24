@@ -1,5 +1,6 @@
 'use client'
 
+import { creatorBandVisual } from '@sistemazero/core/creator-tools/band-visual'
 import { lessonBriefView } from '@sistemazero/core/learning/lesson-brief'
 import { useCreatorPresentationState } from '../creator/use-creator-presentation-state'
 
@@ -24,7 +25,16 @@ import { Dialog } from '@sistemazero/ui/dialog'
 import { useBodyScrollLock } from '@sistemazero/ui/scroll-lock'
 import { Spinner } from '@sistemazero/ui/spinner'
 import { Textarea } from '@sistemazero/ui/textarea'
-import { ArrowLeftRight, CheckCheck, CheckCircle2, Maximize2, Minimize2, Send } from 'lucide-react'
+import {
+  ArrowLeftRight,
+  Box,
+  CheckCheck,
+  CheckCircle2,
+  Maximize2,
+  Minimize2,
+  Send,
+} from 'lucide-react'
+import dynamic from 'next/dynamic'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { type ApiError, apiGet, apiSend } from '../../lib/api'
 import { cn } from '../../lib/cn'
@@ -63,6 +73,12 @@ import {
   swapOtherModel,
 } from './lesson-molda-draft'
 import { loadMoldaLessonModule, type MoldaLessonModule } from './molda-loader'
+
+// Só o Explorador vê as duas versões lado a lado: as outras faixas não pagam por ela.
+const DuasVersoesDoExplorador = dynamic(
+  () => import('../lesson-ui/duas-versoes-explorador').then((m) => m.DuasVersoesDoExplorador),
+  { ssr: false },
+)
 
 type MoldaComponent = MoldaLessonModule['MoldaLesson']
 type MoldaHandle = import('@sistemazero/molda/lesson').MoldaLessonHandle
@@ -170,6 +186,7 @@ function MoldaBlockSession({
   fillHeight = false,
 }: MoldaBlockProps) {
   const player = useLessonPlayer()
+  const explorador = creatorBandVisual(player?.creatorBand) === 'explorador'
   const creatorPresentation = useCreatorPresentationState({
     tool: 'molda',
     band: player?.creatorBand ?? null,
@@ -572,6 +589,14 @@ function MoldaBlockSession({
     molda,
   ])
 
+  const lerVersoes = useCallback(async () => {
+    const [daqui, outra] = await Promise.all([draftDeps?.store.read(), draftDeps?.backup.read()])
+    return {
+      daqui: { quando: daqui?.updatedAt ?? null, capa: null },
+      outra: { quando: outra?.updatedAt ?? null, capa: null },
+    }
+  }, [draftDeps])
+
   const doSwap = useCallback(async () => {
     if (!draftDeps) return
     setSwapping(true)
@@ -787,7 +812,7 @@ function MoldaBlockSession({
         ) : (
           <EsperaDaFaixa
             ferramenta="molda"
-            zappy
+            lugar="parte"
             padrao={
               <div className="flex h-full items-center justify-center gap-2 text-sm text-muted-foreground">
                 <Spinner /> {molda.abrindo}
@@ -851,8 +876,19 @@ function MoldaBlockSession({
       {/* A versão da conta (aberta ou guardada em "Outra versão") vale com ou sem envio. */}
       {contaNote ? <p className="text-sm text-muted-foreground">{contaNote}</p> : null}
 
+      {explorador && otherOpen ? (
+        <DuasVersoesDoExplorador
+          titulo="Este modelo mudou em outro computador."
+          icone={Box}
+          carregar={lerVersoes}
+          trocando={swapping}
+          aviso={otherNote}
+          onTrocar={() => void doSwap()}
+          onFechar={() => setOtherOpen(false)}
+        />
+      ) : null}
       <Dialog
-        open={otherOpen}
+        open={otherOpen && !explorador}
         onClose={() => setOtherOpen(false)}
         title={rascunho.outraVersaoTitulo}
         footer={

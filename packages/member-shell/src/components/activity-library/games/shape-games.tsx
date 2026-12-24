@@ -7,22 +7,20 @@ import {
   type FaiscaCell,
   type FaiscaGameConfigOf,
   faiscaAssemblyCells,
+  faiscaCantoMaisPerto,
+  faiscaCantoPelaCasa,
   faiscaEncaixePieces,
   faiscaPlacedCells,
   faiscaRotateCells,
   faiscaTracePath,
 } from '@sistemazero/core/activity-games'
 import {
-  Apple,
   ArrowDown,
   ArrowLeft,
   ArrowRight,
   ArrowUp,
   Crown,
   Delete,
-  Flower2,
-  House,
-  Mountain,
   Play,
   Plus,
   RotateCw,
@@ -31,7 +29,9 @@ import {
 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { cn } from '../../../lib/cn'
+import { ZappyStill } from '../../lesson-ui/mascot'
 import { BEAD_HEX } from './counting-games'
+import { CasaArte, COBRINHA_COR, CobrinhaGomo, FlorArte, MacaArte, PedraArte } from './faisca-arte'
 import { TRAIL_HEX } from './faisca-card'
 import { AnswerCards, type FaiscaGameProps, GameButton, useFaiscaDrag } from './faisca-game-kit'
 
@@ -207,8 +207,8 @@ const ARROWS: Record<PathCommand, { icon: typeof ArrowUp; label: string; key: st
 }
 
 const WAYPOINT_ICON = {
-  maca: { icon: Apple, label: 'maçã', color: 'text-red-600' },
-  flor: { icon: Flower2, label: 'flor', color: 'text-pink-600' },
+  maca: { icon: MacaArte, label: 'maçã' },
+  flor: { icon: FlorArte, label: 'flor' },
 } as const
 
 /** Letra da alternativa marcada em cada casa da malha (cartão de desafio). */
@@ -236,6 +236,8 @@ export function CaminhoGame({
   decide.current = onDecide
   /** Só com setas prontas: depois de voar, o Zappy fica onde parou. */
   const [landed, setLanded] = useState(false)
+  /** Chegou voando: o Zappy fica em casa, até a criança mexer nas setas. */
+  const [voou, setVoou] = useState(false)
   const given = config.given
   const commands = given ?? play.commands
   const trace = faiscaTracePath(config, commands)
@@ -252,7 +254,11 @@ export function CaminhoGame({
               ? 'Opa! O Zappy bateu.'
               : 'O Zappy parou aqui. Qual letra é essa casa?',
           )
-        } else if (mode === 'play' && decide.current) decide.current(play)
+          return
+        }
+        setVoou(trace.reached)
+        if (mode === 'play' && decide.current) decide.current(play)
+        else if (trace.reached) return
         else if (trace.blockedAt !== null) onSay('Opa! O Zappy bateu. Troque a seta vermelha.')
         else if (!trace.reached) onSay('Parou antes da casa. Falta caminho!')
       }, 600)
@@ -266,10 +272,12 @@ export function CaminhoGame({
       onSay(`Cabem só ${config.maxCommands} setas.`)
       return
     }
+    setVoou(false)
     onPlay({ ...play, commands: [...play.commands, command] })
   }
   const end = trace.points.at(-1) ?? config.start
-  const zappy = given && landed && step === null ? end : (trace.points[step ?? 0] ?? config.start)
+  const parado = (given ? landed : trace.reached && voou) && step === null
+  const zappy = parado ? end : (trace.points[step ?? 0] ?? config.start)
   const blocked = trace.blockedAt
   /** O caminho já percorrido acende; com setas prontas, só depois de voar (senão entrega). */
   const shown =
@@ -314,21 +322,25 @@ export function CaminhoGame({
               )}
             >
               {rock ? (
-                <Mountain className="size-[70%] max-w-8 text-stone-500" aria-label="pedra" />
+                <span role="img" aria-label="pedra" className="size-[92%]">
+                  <PedraArte className="size-full" />
+                </span>
               ) : null}
               {home ? (
-                <House className="size-[70%] max-w-8 text-rose-500" aria-label="casa" />
+                <span role="img" aria-label="casa" className="size-[96%]">
+                  <CasaArte className="size-full" />
+                </span>
               ) : null}
               {Waypoint && !here ? (
                 <span
                   className={cn(
-                    'flex size-[80%] max-w-9 items-center justify-center rounded-full',
+                    'flex size-[88%] items-center justify-center rounded-full',
                     walked && !still ? 'bg-amber-300 ring-2 ring-amber-500' : 'bg-white/70',
                   )}
                   role="img"
                   aria-label={`${Waypoint.label}${walked && !still ? ', visitada' : ''}`}
                 >
-                  <Waypoint.icon className={cn('size-[75%]', Waypoint.color)} aria-hidden="true" />
+                  <Waypoint.icon className="size-[82%]" />
                 </span>
               ) : null}
               {letter && !here ? (
@@ -342,11 +354,11 @@ export function CaminhoGame({
               ) : null}
               {here ? (
                 <span
-                  className="fg-pop flex size-[80%] max-w-9 items-center justify-center rounded-full bg-sky-500 text-xs font-black text-white"
+                  className="fg-pop absolute inset-0 flex items-center justify-center"
                   role="img"
                   aria-label={letter ? `Zappy, na casa ${letter}` : 'Zappy'}
                 >
-                  Z
+                  <ZappyStill className="size-[104%] max-w-none" />
                 </span>
               ) : null}
             </div>
@@ -455,9 +467,37 @@ export function MontagemGame({
     for (const [x, y] of faiscaPlacedCells(piece.cells, pose))
       occupied.set(`${x},${y}`, (occupied.get(`${x},${y}`) ?? 0) + 1)
   }
-  const place = (id: string, x: number, y: number) => {
+  const targetSet = new Set(config.target.map(([x, y]) => `${x},${y}`))
+  const blockedSet = new Set(blockedCells.map(([x, y]) => `${x},${y}`))
+  /** A peça cabe ali: toda no contorno, sem ficar em cima de outra. */
+  const cabeEm = (id: string) => {
+    const cells = pieceOf(id)?.cells ?? []
+    const outras = new Set(
+      play.placed.flatMap((pose) =>
+        pose.id === id
+          ? []
+          : faiscaPlacedCells(pieceOf(pose.id)?.cells ?? [], pose).map(([x, y]) => `${x},${y}`),
+      ),
+    )
+    return (x: number, y: number) =>
+      faiscaPlacedCells(cells, { x, y, turns: turnsOf(id) }).every(([cx, cy]) => {
+        const casa = `${cx},${cy}`
+        return targetSet.has(casa) && !blockedSet.has(casa) && !outras.has(casa)
+      })
+  }
+  const put = (id: string, x: number, y: number) => {
     const pose = { id, x, y, turns: turnsOf(id) }
     onPlay({ ...play, placed: [...play.placed.filter((item) => item.id !== id), pose] })
+  }
+  const giveBack = (id: string) => {
+    onPlay({ ...play, placed: play.placed.filter((item) => item.id !== id) })
+    setSelected(null)
+  }
+  /** Tocar numa casa com a peça escolhida: a casa tocada fica coberta. */
+  const place = (id: string, x: number, y: number) => {
+    const cells = faiscaRotateCells(pieceOf(id)?.cells ?? [], turnsOf(id))
+    const [cx, cy] = faiscaCantoPelaCasa(cells, [x, y], cabeEm(id))
+    put(id, cx, cy)
     setSelected(null)
   }
   const rotate = (id: string) => {
@@ -471,12 +511,39 @@ export function MontagemGame({
       })
     else setTrayTurns({ ...trayTurns, [id]: ((trayTurns[id] ?? 0) + 1) % 4 })
   }
-  const drag = useFaiscaDrag((item, cell) => {
-    const [x, y] = cell.split(',').map(Number)
-    if (x === undefined || y === undefined) return
-    const pose = { id: item, x, y, turns: turnsOf(item) }
-    onPlay({ ...play, placed: [...play.placed.filter((entry) => entry.id !== item), pose] })
-  })
+  const drag = useFaiscaDrag(
+    (item, cell) => {
+      if (cell === 'fora') return giveBack(item)
+      const [x, y] = cell.split(',').map(Number)
+      if (x === undefined || y === undefined) return
+      put(item, x, y)
+    },
+    {
+      cai: (item, peca, casas) => {
+        const canto = casas.get(`${originX},${originY}`)
+        const piece = pieceOf(item)
+        if (!canto || !piece) return null
+        const fora = poseOf(item) ? { alvo: 'fora', casas: [] } : null
+        const giro = faiscaRotateCells(piece.cells, turnsOf(item))
+        const w = Math.max(...giro.map(([x]) => x)) + 1
+        const h = Math.max(...giro.map(([, y]) => y)) + 1
+        const meioX = (peca.left + peca.width / 2 - canto.left) / canto.width
+        const meioY = (peca.top + peca.height / 2 - canto.top) / canto.height
+        if (meioX < -0.5 || meioY < -0.5 || meioX > columns + 0.5 || meioY > rows + 0.5) return fora
+        const [cx, cy] = faiscaCantoMaisPerto(
+          meioX - w / 2 + originX,
+          meioY - h / 2 + originY,
+          cabeEm(item),
+        )
+        return {
+          alvo: `${cx},${cy}`,
+          casas: faiscaPlacedCells(piece.cells, { x: cx, y: cy, turns: turnsOf(item) }).map(
+            ([px, py]) => `${px},${py}`,
+          ),
+        }
+      },
+    },
+  )
   const move = (id: string, dx: number, dy: number) => {
     const pose = poseOf(id)
     if (!pose) return
@@ -493,8 +560,6 @@ export function MontagemGame({
       ),
     })
   }
-  const targetSet = new Set(config.target.map(([x, y]) => `${x},${y}`))
-  const blockedSet = new Set(blockedCells.map(([x, y]) => `${x},${y}`))
   // No brinquedo do cartão, o quadro acende quando a peça fecha o buraco.
   const fits =
     mode === 'toy' &&
@@ -560,9 +625,24 @@ export function MontagemGame({
                   aria-label={`Peça ${piece.id}: tocar escolhe, setas movem`}
                   aria-pressed={selected === pose.id}
                   {...handlers}
-                  onClick={drag.tap(() =>
-                    selected === pose.id ? rotate(pose.id) : setSelected(pose.id),
-                  )}
+                  onClick={(event) => {
+                    // O canto vazio de uma peça em L é uma casa do quadro, não a peça.
+                    const box = event.currentTarget.getBoundingClientRect()
+                    const w = Math.max(...cells.map(([x]) => x)) + 1
+                    const h = Math.max(...cells.map(([, y]) => y)) + 1
+                    const x = Math.floor(((event.clientX - box.left) / (box.width || 1)) * w)
+                    const y = Math.floor(((event.clientY - box.top) / (box.height || 1)) * h)
+                    const vazio =
+                      event.detail > 0 &&
+                      box.width > 0 &&
+                      !cells.some(([cx, cy]) => cx === x && cy === y)
+                    drag.tap(() => {
+                      if (vazio && selected && selected !== pose.id)
+                        place(selected, minX + x, minY + y)
+                      else if (selected === pose.id) rotate(pose.id)
+                      else setSelected(pose.id)
+                    })(event)
+                  }}
                   onKeyDown={(event) => {
                     const delta = {
                       ArrowUp: [0, -1],
@@ -618,10 +698,12 @@ export function MontagemGame({
                   selected === piece.id && 'ring-4 ring-amber-300',
                 )}
               >
-                <Shape
-                  cells={faiscaRotateCells(piece.cells, trayTurns[piece.id] ?? 0)}
-                  color={BEAD_HEX[piece.color]}
-                />
+                <span data-fg-peca="" className="block">
+                  <Shape
+                    cells={faiscaRotateCells(piece.cells, trayTurns[piece.id] ?? 0)}
+                    color={BEAD_HEX[piece.color]}
+                  />
+                </span>
               </button>
             ))}
         </div>
@@ -640,11 +722,7 @@ export function MontagemGame({
             label="Devolver a peça escolhida"
             tone="rose"
             disabled={disabled || !selected || !poseOf(selected)}
-            onClick={() => {
-              if (!selected) return
-              onPlay({ ...play, placed: play.placed.filter((item) => item.id !== selected) })
-              setSelected(null)
-            }}
+            onClick={() => selected && giveBack(selected)}
           >
             <Undo2 className="size-7" aria-hidden="true" />
           </GameButton>
@@ -656,7 +734,7 @@ export function MontagemGame({
 
 // ── 08 · Medir ───────────────────────────────────────────────────────────────────────────
 
-const SNAKE_HEX = { verde: '#22c55e', laranja: '#f97316' } as const
+const SNAKE_HEX = { verde: COBRINHA_COR.verde[0], laranja: COBRINHA_COR.laranja[0] } as const
 /** Bloco pequeno (1) amarelo e grande (2) azul, como na bandeja. */
 const BLOCK_STYLE = {
   1: { word: 'pequeno', plural: 'pequenos', hex: '#facc15', ink: '#713f12' },
@@ -732,10 +810,19 @@ function SnakesMedir({
                     <span
                       // biome-ignore lint/suspicious/noArrayIndexKey: blocos iguais
                       key={block}
-                      className="flex h-10 w-(--fg-u) items-center justify-center border-2 border-white text-[min(0.75rem,calc(var(--fg-u)*0.5))] font-black text-white first:rounded-l-full last:rounded-r-full"
-                      style={{ background: SNAKE_HEX[snake.color] }}
+                      className="relative h-12 w-(--fg-u)"
                     >
-                      {aligned ? block + 1 : ''}
+                      <CobrinhaGomo
+                        cor={snake.color}
+                        parte={
+                          block === 0 ? 'rabo' : block === snake.length - 1 ? 'cabeca' : 'meio'
+                        }
+                      />
+                      {aligned ? (
+                        <span className="fg-pop absolute inset-x-0 -bottom-3 mx-auto flex size-6 items-center justify-center rounded-full bg-[#16213f] font-black text-[0.8rem] text-white">
+                          {block + 1}
+                        </span>
+                      ) : null}
                     </span>
                   ))}
                 </span>
@@ -764,10 +851,11 @@ function SnakesMedir({
               onClick={() => onPlay({ ...play, bigger: snake.id })}
             >
               <Crown className="size-7" aria-hidden="true" />
-              <span
-                className="size-6 rounded-full border-2 border-white"
-                style={{ background: SNAKE_HEX[snake.color] }}
-              />
+              <span className="flex h-11 w-20">
+                <CobrinhaGomo cor={snake.color} parte="rabo" />
+                <CobrinhaGomo cor={snake.color} parte="meio" />
+                <CobrinhaGomo cor={snake.color} parte="cabeca" />
+              </span>
             </GameButton>
           ))}
         </div>
@@ -911,11 +999,14 @@ function UnitsMedir({
     next[index] = Math.max(0, value)
     onPlay({ ...play, filled: next })
   }
-  const drag = useFaiscaDrag((item, target) => {
-    const index = Number(item.replace('bloco-', ''))
-    if (target !== `fita-${index}` || (index !== 0 && index !== 1)) return
-    setFilled(index, filled[index] + 1)
-  })
+  const drag = useFaiscaDrag(
+    (item, target) => {
+      const index = Number(item.replace('bloco-', ''))
+      if (target !== `fita-${index}` || (index !== 0 && index !== 1)) return
+      setFilled(index, filled[index] + 1)
+    },
+    { pode: (item, alvo) => alvo === item.replace('bloco-', 'fita-') },
+  )
   const askBigger = config.asks.includes('maior')
   return (
     <div className="flex flex-col items-center gap-5">

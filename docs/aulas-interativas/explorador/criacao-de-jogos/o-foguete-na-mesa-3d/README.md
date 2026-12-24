@@ -20,7 +20,7 @@ Trilha **Criação de Jogos · Explorador**, item 7 de 8. Serve a quem começa h
 
 | Parte | Vídeo | O que a criança faz |
 | --- | --- | --- |
-| 1. Para cima também é caminho | `criacao-de-jogos-explorador-a07-p01` | Toque em Rodar. Por onde o foguete passa para chegar à estrela? |
+| 1. Para cima também é caminho | `criacao-de-jogos-explorador-a07-p01` | Toque na bandeira verde. Por onde o foguete passa para chegar à estrela? |
 | 2. Sobe! | `criacao-de-jogos-explorador-a07-p02` | Fazer o foguete subir duas alturas. |
 | 3. Por cima do cachorro | `criacao-de-jogos-explorador-a07-p03` | Voar para o lado até ficar em cima da estrela. |
 | 4. O pouso | `criacao-de-jogos-explorador-a07-p04` | Descer até encostar na estrela. |

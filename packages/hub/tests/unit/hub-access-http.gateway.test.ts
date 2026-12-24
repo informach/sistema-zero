@@ -272,7 +272,7 @@ test('resposta estruturalmente válida não pode trocar origem/geração/famíli
   )
   expect(() => f.operation.context.assertCurrent()).toThrow(HubActorIdentityUnavailableError)
 })
-test('licença normal do Mural permanece válida com fonte live indisponível; não usa RPC legado', async () => {
+function muralFixture(familyBand?: 'faisca' | 'construtor', clube = true) {
   const f = fixture(),
     members = new FakeMembersGateway(f.clock)
   members.getLiveMuralAccess = async () => {
@@ -289,7 +289,15 @@ test('licença normal do Mural permanece válida com fonte live indisponível; n
         ...frame,
         access: {
           ...frame.access,
-          communities: request.communityRefs.filter((ref) => ref === 'mural-dos-criadores'),
+          ...(familyBand
+            ? {
+                clube,
+                personalBand: familyBand,
+                ...(request.communityTargets?.length ? { familyCommunity: true } : {}),
+              }
+            : {
+                communities: request.communityRefs.filter((ref) => ref === 'mural-dos-criadores'),
+              }),
         },
       })
     },
@@ -332,6 +340,31 @@ test('licença normal do Mural permanece válida com fonte live indisponível; n
     createdAt: f.clock(),
     updatedAt: f.clock(),
   }
+  return { f, service, actor, space }
+}
+test('pacote abre apenas os espaços pessoais e mantém a faixa e a chave dos pais', async () => {
+  for (const band of ['faisca', 'construtor'] as const) {
+    for (const enabled of [true, false]) {
+      const { service, actor, space } = muralFixture(band, enabled)
+      const club = {
+        ...space,
+        slug: 'clube-dos-criadores',
+        accessConfig: { ...space.accessConfig, communities: ['clube-dos-criadores'] },
+      }
+      expect(await service.canAccessSpace(actor, space)).toBe(true)
+      expect(await service.canInteractSpace(actor, space)).toBe(band !== 'faisca')
+      expect(
+        (await service.accountCommunityAccess(actor, [space.slug], space)).familyCommunity,
+      ).toBe(true)
+      expect(await service.canAccessSpace(actor, { ...space, slug: 'outra-sala' })).toBe(false)
+      expect(await service.canAccessSpace(actor, { ...space, audience: 'adult' })).toBe(false)
+      expect(await service.canAccessSpace(actor, club)).toBe(enabled)
+      expect(await service.canInteractSpace(actor, club)).toBe(enabled && band !== 'faisca')
+    }
+  }
+})
+test('licença normal do Mural permanece válida com fonte live indisponível; não usa RPC legado', async () => {
+  const { f, service, actor, space } = muralFixture()
   expect(await service.canAccessSpace(actor, space)).toBe(true)
   expect(await service.canInteractSpace(actor, space)).toBe(true)
   f.operation.context.assertCurrent()

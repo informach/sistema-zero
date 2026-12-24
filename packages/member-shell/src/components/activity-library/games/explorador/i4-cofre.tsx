@@ -330,16 +330,19 @@ function SaquinhosGame({
     if (!play.valores[de]) return
     mudar(de === 0 ? [a - 1, b + 1] : [a + 1, b - 1])
   }
-  const drag = useFaiscaDrag((item, target) => {
-    if (item === 'monte') {
-      if (target === 'saco-0') porEm(0)
-      else if (target === 'saco-1') porEm(1)
-      return
-    }
-    const de = item === 'saco-0' ? 0 : 1
-    if (target === `saco-${1 - de}`) passar(de)
-    else if (target === 'monte') tirar(de)
-  })
+  const drag = useFaiscaDrag(
+    (item, target) => {
+      if (item === 'monte') {
+        if (target === 'saco-0') porEm(0)
+        else if (target === 'saco-1') porEm(1)
+        return
+      }
+      const de = item === 'saco-0' ? 0 : 1
+      if (target === `saco-${1 - de}`) passar(de)
+      else if (target === 'monte') tirar(de)
+    },
+    { pode: (item, alvo) => alvo !== item && (item !== 'monte' || alvo.startsWith('saco-')) },
+  )
   const W = retrato ? PALCO.retrato.W : PALCO.largo.W
 
   return (

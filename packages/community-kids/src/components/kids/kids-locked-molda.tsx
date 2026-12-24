@@ -1,4 +1,5 @@
 import type { AgeBand } from '@sistemazero/core/age-bands'
+import { FerramentaForaDoAcesso, PortaDoExplorador } from './explorador/ferramenta-fechada'
 import { KidsLockedProduct } from './kids-locked-product'
 
 /** Gostinho do que a criança encontra no Molda quando liberar. */
@@ -22,13 +23,15 @@ export function KidsLockedMolda({
   earned?: boolean
 }) {
   return (
-    <KidsLockedProduct
-      product="molda"
-      opensAt={opensAt}
-      earned={earned}
-      title="Molda"
-      intro="O Molda é a oficina onde você modela personagens, texturas e céus em 3D para os seus jogos! 🧊✨"
-      preview={PREVIEW}
-    />
+    <PortaDoExplorador porta={<FerramentaForaDoAcesso ferramenta="molda" earned={earned} />}>
+      <KidsLockedProduct
+        product="molda"
+        opensAt={opensAt}
+        earned={earned}
+        title="Molda"
+        intro="O Molda é a oficina onde você modela personagens, texturas e céus em 3D para os seus jogos! 🧊✨"
+        preview={PREVIEW}
+      />
+    </PortaDoExplorador>
   )
 }

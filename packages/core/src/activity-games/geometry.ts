@@ -75,3 +75,45 @@ export function faiscaNearestItem(
   })
   return best
 }
+
+/** Quanto a peça pode estar fora do lugar e ainda deslizar até ele, em casas da malha. */
+export const FAISCA_IMA_DA_MALHA = 0.85
+
+/**
+ * O canto da peça na malha quando ela é solta em (x, y), que são casas com fração. Vale a casa mais
+ * perto em que a peça cabe, até `FAISCA_IMA_DA_MALHA`; se ela não cabe em nenhuma, a mais perto de
+ * todas, e o erro da criança continua aparecendo.
+ */
+export function faiscaCantoMaisPerto(
+  x: number,
+  y: number,
+  cabe: (x: number, y: number) => boolean,
+): FaiscaCell {
+  const perto: { casa: FaiscaCell; longe: number }[] = []
+  for (let cy = Math.floor(y); cy <= Math.floor(y) + 1; cy++)
+    for (let cx = Math.floor(x); cx <= Math.floor(x) + 1; cx++)
+      perto.push({ casa: [cx, cy], longe: Math.hypot(cx - x, cy - y) })
+  perto.sort((a, b) => a.longe - b.longe)
+  const certa = perto.find(
+    ({ casa, longe }) => longe <= FAISCA_IMA_DA_MALHA && cabe(casa[0], casa[1]),
+  )
+  return certa?.casa ?? [Math.round(x), Math.round(y)]
+}
+
+/**
+ * O canto da peça quando a criança toca numa casa com a peça escolhida: a casa tocada fica coberta.
+ * Entre os jeitos de cobri-la, vale o primeiro em que a peça cabe.
+ */
+export function faiscaCantoPelaCasa(
+  cells: readonly FaiscaCell[],
+  casa: FaiscaCell,
+  cabe: (x: number, y: number) => boolean,
+): FaiscaCell {
+  const cantos = cells.map(([x, y]) => [casa[0] - x, casa[1] - y] as const)
+  return cantos.find(([x, y]) => cabe(x, y)) ?? cantos[0] ?? casa
+}
+
+/** As casas de um retângulo de `w` × `h` com o canto em (x, y). */
+export function faiscaCasasDoRetangulo(x: number, y: number, w: number, h: number): FaiscaCell[] {
+  return Array.from({ length: w * h }, (_, k) => [x + (k % w), y + Math.floor(k / w)] as const)
+}

@@ -4,6 +4,7 @@ import { CASAS_DO_ANO, type QuadroDoAno, relogioDigital } from '@sistemazero/cor
 import { type CSSProperties, type ReactNode, useState } from 'react'
 import { cn } from '../../../../lib/cn'
 import { ZappyOuvirButton } from '../../../zappy-ouvir-button'
+import { SaquinhoArte } from '../faisca-arte'
 import { useFaiscaDrag } from '../faisca-game-kit'
 import { ANO_NOME, FiguraDoAno } from './ano-figuras'
 import { ANEL_ACESO, BALOO, COR, NUNITO } from './m1-pecas'
@@ -403,16 +404,24 @@ export function QuadroMedidas({ q, v, travado, parado, marks, mudar }: PropsDoQu
           role="img"
           aria-label={`Jarra com a marca de ${q.rotulo}`}
         >
-          <path d="M160 70c50-6 50 90 0 84" fill="none" stroke={COR.azulLinha} strokeWidth="13" />
-          <path d="M34 20h126v204H34z" fill="#f0f9ff" stroke={COR.tinta} strokeWidth="5" />
+          <path d="M160 74c46-8 46 84 0 78" fill="none" stroke="#a9cdf0" strokeWidth="13" />
+          <path
+            d="M30 20h134q4 0 0 5l-4 6v176q0 18-18 18H52q-18 0-18-18V31l-8-7q-2-4 4-4z"
+            fill="#eaf5ff"
+            stroke="#a9cdf0"
+            strokeWidth="5"
+            strokeLinejoin="round"
+          />
           <rect
             x="37"
             y={221 - nivel}
             width="120"
             height={nivel}
+            rx={nivel > 18 ? 15 : 4}
             fill="#38bdf8"
             style={{ transition: 'all .3s' }}
           />
+          <path d="M50 92v104" stroke="#fff" strokeWidth="9" strokeLinecap="round" opacity="0.6" />
           <path d="M34 69h126" stroke={COR.vermelho} strokeWidth="5" strokeDasharray="9 6" />
           <text
             x="97"
@@ -431,12 +440,9 @@ export function QuadroMedidas({ q, v, travado, parado, marks, mudar }: PropsDoQu
           role="img"
           aria-label={`Balança: ${q.rotulo} de um lado`}
         >
-          <path
-            d="M160 60v140M110 206h100"
-            stroke={COR.tinta}
-            strokeWidth="10"
-            strokeLinecap="round"
-          />
+          <path d="M153 60h14l8 136h-30z" fill="#8a94a8" />
+          <path d="M160 60h7l8 136h-15z" fill="#6f7a90" />
+          <path d="M108 212q0-18 52-18t52 18z" fill="#6f7a90" />
           <g
             style={{
               transform: `rotate(${inclina}deg)`,
@@ -444,15 +450,19 @@ export function QuadroMedidas({ q, v, travado, parado, marks, mudar }: PropsDoQu
               transition: 'transform .3s',
             }}
           >
-            <path d="M50 60h220" stroke={COR.ilha} strokeWidth="10" strokeLinecap="round" />
+            <path d="M50 60h220" stroke="#f2b01e" strokeWidth="12" strokeLinecap="round" />
+            <circle cx="160" cy="60" r="12" fill="#ffd34d" stroke="#f2b01e" strokeWidth="4" />
             {[50, 270].map((x) => (
-              <path
-                key={x}
-                d={`M${x} 60l-38 74h76z M${x - 44} 134h88a44 22 0 0 1-88 0z`}
-                fill="#fde68a"
-                stroke={COR.tinta}
-                strokeWidth="4"
-              />
+              <g key={x}>
+                <path
+                  d={`M${x} 62l-38 72M${x} 62l38 72`}
+                  stroke="#b9853a"
+                  strokeWidth="4"
+                  strokeLinecap="round"
+                />
+                <path d={`M${x - 46} 134h92a46 24 0 0 1-92 0z`} fill="#ffc928" />
+                <path d={`M${x + 14} 134h32a46 24 0 0 1-46 24q14-8 14-24z`} fill="#e5a512" />
+              </g>
             ))}
             <text
               x="50"
@@ -953,7 +963,7 @@ export function QuadroPintar({ q, v, travado, marks, mudar }: PropsDoQuadro<'pin
   if (q.forma === 'roda') {
     const ponto = (i: number) => {
       const a = (i / q.partes) * 2 * Math.PI - Math.PI / 2
-      return `${150 + 140 * Math.cos(a)} ${150 + 140 * Math.sin(a)}`
+      return `${150 + 130 * Math.cos(a)} ${150 + 130 * Math.sin(a)}`
     }
     return (
       <div className="flex justify-center">
@@ -964,6 +974,8 @@ export function QuadroPintar({ q, v, travado, marks, mudar }: PropsDoQuadro<'pin
           role="group"
           aria-label={`Roda em ${q.partes} partes iguais`}
         >
+          <circle cx="150" cy="150" r="148" fill="#d98f45" />
+          <circle cx="150" cy="150" r="140" fill="#f0b368" />
           {Array.from({ length: q.partes }, (_, i) => (
             // biome-ignore lint/a11y/useSemanticElements: uma fatia de SVG não pode ser <button>
             <path
@@ -973,9 +985,9 @@ export function QuadroPintar({ q, v, travado, marks, mudar }: PropsDoQuadro<'pin
               tabIndex={travado ? -1 : 0}
               aria-label={`Parte ${i + 1}`}
               aria-pressed={v.includes(i)}
-              d={`M150 150L${ponto(i)}A140 140 0 0 1 ${ponto(i + 1)}Z`}
-              fill={v.includes(i) ? COR.laranja : '#fff'}
-              stroke={COR.tinta}
+              d={`M150 150L${ponto(i)}A130 130 0 0 1 ${ponto(i + 1)}Z`}
+              fill={v.includes(i) ? COR.laranja : '#fff6df'}
+              stroke="#a8642a"
               strokeWidth="5"
               strokeLinejoin="round"
               style={{ cursor: travado ? 'default' : 'pointer' }}
@@ -1001,7 +1013,7 @@ export function QuadroPintar({ q, v, travado, marks, mudar }: PropsDoQuadro<'pin
           // A largura vem das partes: o palco se ajusta ao conteúdo, e em 100% a figura virava um risco.
           width: `min(${Math.min(608, colunas * (q.forma === 'barra' ? 120 : 84))}px, 78vw)`,
           gridTemplateColumns: `repeat(${colunas}, 1fr)`,
-          border: `5px solid ${COR.tinta}`,
+          border: `5px solid ${q.forma === 'barra' ? '#6b3e1f' : COR.tinta}`,
           ...pele,
           borderRadius: 18,
         }}
@@ -1018,8 +1030,15 @@ export function QuadroPintar({ q, v, travado, marks, mudar }: PropsDoQuadro<'pin
             className="cursor-pointer"
             style={{
               height: q.forma === 'barra' ? 120 : 72,
-              border: `2.5px solid ${COR.tinta}`,
-              background: v.includes(i) ? COR.laranja : '#fff',
+              border: `2.5px solid ${q.forma === 'barra' ? '#6b3e1f' : COR.tinta}`,
+              background: v.includes(i) ? COR.laranja : q.forma === 'barra' ? '#b97f52' : '#fff',
+              // Os gomos do chocolate têm um alto-relevo; pintado, o gomo fica laranja.
+              ...(q.forma === 'barra'
+                ? {
+                    boxShadow:
+                      'inset 6px 6px 0 rgb(255 255 255 / 0.28), inset -6px -6px 0 rgb(0 0 0 / 0.14)',
+                  }
+                : {}),
             }}
           />
         ))}
@@ -1334,32 +1353,27 @@ export function QuadroSaco({ q, v, travado, parado, marks, mudar }: PropsDoQuadr
       <svg
         viewBox="0 0 240 250"
         className="h-auto w-56"
+        style={{
+          borderRadius: 26,
+          boxShadow: marks.has('saco') || marks.has('total') ? ANEL_ACESO : undefined,
+        }}
         role="img"
         aria-label={`Saco com ${bolas.length} bolas`}
       >
-        <path
-          d="M70 40C20 90 6 230 60 242h120c54-12 40-152-10-202z"
-          fill="#f3d6a4"
-          stroke={marks.has('saco') || marks.has('total') ? COR.vermelho : COR.tinta}
-          strokeWidth="6"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M66 40c-8-16 0-30 14-26 12-12 28-12 40 0 12-12 28-12 40 0 14-4 22 10 14 26z"
-          fill="#c9a978"
-          stroke={COR.tinta}
-          strokeWidth="6"
-          strokeLinejoin="round"
-        />
+        <svg x="0" y="10" width="240" height="230" aria-hidden="true">
+          <SaquinhoArte className="size-full" />
+        </svg>
+        <ellipse cx="120" cy="162" rx="94" ry="66" fill="#fff" opacity="0.92" />
         {bolas.map((b, i) => (
           <circle
             key={b.id}
             cx={60 + (i % 5) * 30}
-            cy={214 - Math.floor(i / 5) * 33}
+            cy={194 - Math.floor(i / 5) * 32}
             r="14"
             fill={HEX[b.cor]}
             stroke={COR.tinta}
-            strokeWidth="3"
+            strokeOpacity="0.35"
+            strokeWidth="2"
           />
         ))}
       </svg>

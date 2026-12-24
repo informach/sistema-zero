@@ -99,7 +99,17 @@ export type PedidoMuralPedir = z.infer<typeof PedidoMuralPedirSchema>
  * O que o BFF do Kids manda ao Members: o pedido da tela com o nome e a miniatura que o BFF leu da
  * conta da criança (nunca o que o navegador disse).
  */
+export const RevisaoMuralSchema = z.strictObject({
+  galeria: z.boolean().optional(),
+  versao: z.string().regex(/^[0-9a-f]{64}$/),
+  texto: z.string().min(1).max(280),
+  detalhes: z.string().min(1).max(480),
+})
+export type RevisaoMural = z.infer<typeof RevisaoMuralSchema>
+
 export const PedidoMuralNovoSchema = z.strictObject({
+  revisao: RevisaoMuralSchema.optional(),
+  aviso: IdentityUuidSchema.optional(),
   projetoId: PedidoMuralProjetoIdSchema,
   combinados: z.literal(true),
   titulo,
@@ -110,6 +120,7 @@ export type PedidoMuralNovo = z.infer<typeof PedidoMuralNovoSchema>
 
 /** Um pedido como a criança vê no Mural. */
 export const PedidoMuralSchema = z.strictObject({
+  galeria: z.boolean().optional(),
   id: IdentityUuidSchema,
   projetoId: PedidoMuralProjetoIdSchema,
   titulo,
@@ -122,6 +133,11 @@ export const PedidoMuralSchema = z.strictObject({
   recado: recado.nullable(),
   criadoEm: InstantSchema,
   decididoEm: InstantSchema.nullable(),
+  /**
+   * O jogo publicado deste pedido (só no `publicado`), para o "Ver no Mural". Opcional desde
+   * 24/12/2026: o Members de antes não o manda.
+   */
+  playId: IdentityUuidSchema.nullable().optional(),
 })
 export type PedidoMural = z.infer<typeof PedidoMuralSchema>
 
@@ -148,12 +164,17 @@ export const PedidoMuralApelidoSchema = z.string().trim().min(1).max(PEDIDO_MURA
  *   visível no Mural).
  */
 export const PedidosMuralDoResponsavelSchema = z.strictObject({
+  avisos: z
+    .array(z.strictObject({ titulo, publicadoEm: InstantSchema, playId: IdentityUuidSchema }))
+    .max(5)
+    .optional(),
   profileId: IdentityUuidSchema,
   apelidoPublico: PedidoMuralApelidoSchema.nullable().optional(),
   pedidos: z
     .array(
       z.strictObject({
         id: IdentityUuidSchema,
+        revisao: RevisaoMuralSchema.optional(),
         projetoId: PedidoMuralProjetoIdSchema.optional(),
         titulo,
         descricao: descricao.nullable(),
@@ -184,6 +205,7 @@ export const DecisaoPedidoMuralFeitaSchema = z.strictObject({
 
 /** O que a publicação do Estúdio pergunta: há um pedido aprovado para este projeto? */
 export const LiberacaoDoMuralSchema = z.strictObject({
+  versao: RevisaoMuralSchema.shape.versao.optional(),
   liberado: z.boolean(),
   pedidoId: IdentityUuidSchema.nullable(),
 })

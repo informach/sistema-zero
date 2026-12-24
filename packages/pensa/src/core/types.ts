@@ -64,6 +64,8 @@ export interface PensaHostAdapter {
   readOnly?: boolean
   /** Optional AI only; existing projects and manual boards remain usable. */
   aiAllowed?: boolean
+  /** Quem combinou de desligar a conversa com o Zappy (só com `aiAllowed` falso). */
+  aiOff?: 'familia' | 'escola'
   renderListen?: (reference: PensaNarratableRef) => ReactNode
   /** Texto de um quadro salvo, autorizado pelo host e reproduzido sob demanda. */
   renderBoardListen?: (input: {
@@ -147,7 +149,7 @@ export interface PensaIdeaMarks {
   /** Guarda a marca da ideia tirada. Lança quando não gravou (a ideia volta à galeria). */
   remove(itemId: string, name: string): Promise<void>
   /** O aparelho aplicou o nome novo (`applied`); `deleted` fica para o servidor. */
-  resolve(markId: string, resolution: 'deleted' | 'applied'): Promise<void>
+  resolve(markId: string, resolution: 'deleted' | 'applied' | 'restored'): Promise<void>
 }
 
 export interface PensaPintaDrawing {

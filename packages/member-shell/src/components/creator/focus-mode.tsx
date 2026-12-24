@@ -141,9 +141,10 @@ export function FocusModeProvider({
   const workspaceActive =
     inCreationTool &&
     (studioProOpen || (workspace?.path === pathname && workspace.viewerId === viewerId))
-  // Na Faísca a galeria da ferramenta fica com o menu (só o jogo aberto recolhe).
+  // Na Faísca e no Explorador a galeria da ferramenta fica com o menu (só a criação aberta recolhe).
   const faixa = useSyncExternalStore(assinarFaixaDaRaiz, faixaDaRaiz, () => null)
-  const galleryNav = faixa === 'faisca' && inCreationTool && !workspaceActive
+  const galleryNav =
+    (faixa === 'faisca' || faixa === 'explorador') && inCreationTool && !workspaceActive
   const navHidden =
     onFocus &&
     !galleryNav &&

@@ -161,6 +161,9 @@ export interface AuthorModeratedRow {
   title: string | null
   body: string
   isShowcase: boolean
+  /** A capa e o jogo do post do Mural (o aviso mostra qual jogo saiu); ausente no comentário. */
+  coverImageUrl?: string | null
+  playId?: string | null
   moderatedAt: Date
   moderationReason: string | null
   /** Quem tirou do ar (lote 17): a equipe ou o tipo da instituição dona do mural. */

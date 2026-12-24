@@ -2,6 +2,8 @@ import { kidsPageCopy, kidsPlatformPresentation } from '@sistemazero/core/kids-p
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
 import { ChevronRight, CircleHelp, Mail, MessageCircle } from 'lucide-react'
 import Link from 'next/link'
+import { Ajuda } from '@/components/kids/explorador/espaco/ajuda'
+import { ParteNaoVeio } from '@/components/kids/explorador/espaco/parte-nao-veio'
 import { ConstrutorTopo } from '@/components/kids/explorador/explorador-parts'
 import { ChameUmAdulto } from '@/components/kids/faisca/chame-um-adulto'
 import { FaiscaApoios } from '@/components/kids/faisca/faisca-apoios'
@@ -37,12 +39,26 @@ export default async function ComoFazerPage() {
   const band = platform.presentationBand
   const copy = kidsPageCopy(band)
   const title = kidsPlatformPresentation(band).helpLabel
-  const young = band === 'faisca' || band === 'explorador'
+  const young = band === 'faisca'
   const indisponivel = colecoesRes.status !== 200 || tutoriaisRes.status !== 200
   const collections = colecoesRes.status === 200 ? (colecoesRes.body?.collections ?? []) : []
   const tutorials = tutoriaisRes.status === 200 ? (tutoriaisRes.body?.tutorials ?? []) : []
   const comTutorial = collections.filter((c) => c.publishedCount > 0)
 
+  if (indisponivel && band === 'explorador')
+    return (
+      <KidsBand tone="creme" innerClassName="flex flex-col gap-7">
+        <ParteNaoVeio titulo={title} frase="A ajuda não veio agora.">
+          <Link
+            href="/recados"
+            prefetch={false}
+            className="fx-botao fx-botao--ex fx-botao--branco text-(--sz-ink)"
+          >
+            Falar com a equipe
+          </Link>
+        </ParteNaoVeio>
+      </KidsBand>
+    )
   if (indisponivel) {
     return (
       <KidsBand tone="creme">
@@ -108,58 +124,10 @@ export default async function ComoFazerPage() {
 
   if (band === 'explorador')
     return (
-      // A ajuda do Explorador (proposta visual de 11/12/2026, prancha P13): a busca aberta, os
-      // assuntos em cartões e, embaixo, o recado para a equipe e o chamar um adulto.
+      // A ajuda do Explorador (proposta de 24/12/2026): gente primeiro, os assuntos com figura e o
+      // Procurar no fim.
       <KidsBand tone="creme" innerClassName="flex flex-col gap-7">
-        <FaiscaCabecalho titulo={title} fala={[title, copy.help]} />
-        <p className="-mt-3 font-bold text-(--sz-ink-muted) text-xl">{copy.help}</p>
-        <section aria-label="Procurar uma explicação" className="fx-carta-plana p-5">
-          <HelpSearch tutorials={tutorials} collections={collections} />
-        </section>
-        {comTutorial.length ? (
-          <section aria-labelledby="explorador-temas" className="flex flex-col gap-4">
-            <h2 id="explorador-temas" className="sz-display text-3xl">
-              Escolha um assunto
-            </h2>
-            <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-              {comTutorial.map((c) => (
-                <HelpCollectionCard key={c.id} collection={c} />
-              ))}
-            </div>
-          </section>
-        ) : null}
-        <div className="grid gap-5 md:grid-cols-2">
-          <Link
-            href="/recados"
-            prefetch={false}
-            className="fx-carta flex items-center gap-4 p-5 md:p-6"
-          >
-            <span
-              aria-hidden
-              className="grid size-16 shrink-0 place-items-center rounded-[1.25rem] bg-[#2a3656] text-white"
-            >
-              <Mail className="size-8" />
-            </span>
-            <span className="flex flex-col gap-1">
-              <b className="text-xl">Mandar um recado para a equipe</b>
-              <span className="font-bold text-(--sz-ink-muted)">
-                Dentro da aula, o Preciso de ajuda manda a dúvida. A resposta chega nos Recados.
-              </span>
-            </span>
-          </Link>
-          <section
-            aria-label="Precisa de alguém?"
-            className="fx-carta flex flex-wrap items-center gap-4 p-5 md:p-6"
-          >
-            <span className="flex min-w-0 flex-[1_1_14rem] flex-col gap-1">
-              <b className="text-xl">Chamar um adulto</b>
-              <span className="font-bold text-(--sz-ink-muted)">
-                Para quando aparecer algo estranho ou pedirem seus dados.
-              </span>
-            </span>
-            <ChameUmAdulto grande={false} />
-          </section>
-        </div>
+        <Ajuda titulo={title} collections={collections} tutorials={tutorials} />
       </KidsBand>
     )
 

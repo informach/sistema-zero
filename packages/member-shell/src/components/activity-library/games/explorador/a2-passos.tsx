@@ -190,17 +190,23 @@ export function PassosJogo({ config, play, disabled, marks, onDecide, onSay }: P
       P * (k - inicio) + P * 0.84,
     )
   }
-  const drag = useA2Arrasto((_, dx, dy) => {
+  /** Em que pedra a Debinha cai se for solta agora. */
+  function alvoDe(_: string, dx: number, dy: number): number | null {
     const c = onde.x + dx + 65
     const m = onde.y + dy + 85
     let k = -1
     for (let i = 0; i < n; i++) if (Math.abs(c - cx(i)) < gap / 2) k = i
-    if (k < 0 || m < 188 || m > 588) {
+    return k < 0 || m < 188 || m > 588 ? null : k
+  }
+  const drag = useA2Arrasto((item, dx, dy) => {
+    const k = alvoDe(item, dx, dy)
+    if (k === null) {
       onSay('Solte a Debinha em cima de uma pedra.')
       return
     }
     ir(k)
   })
+  const aceso = drag.previa(alvoDe)
   const arrastando = drag.arrasto !== null
 
   return (
@@ -296,6 +302,7 @@ export function PassosJogo({ config, play, disabled, marks, onDecide, onSay }: P
             // biome-ignore lint/suspicious/noArrayIndexKey: as pedras da fileira são fixas
             key={i}
             type="button"
+            data-fg-alvo={aceso === i ? '' : undefined}
             aria-label={`${a2Maiuscula(a2Ordinal(i))} pedra${i === inicio ? ', o começo' : ''}`}
             disabled={disabled}
             onClick={() => ir(i)}

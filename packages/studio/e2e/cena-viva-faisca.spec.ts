@@ -23,7 +23,7 @@ function runtimeFaisca() {
 
 for (const [band, start] of [
   ['faisca', 'Criar um jogo'],
-  ['explorador', 'Novo jogo'],
+  ['explorador', 'Começar: Começar do zero'],
 ] as const) {
   test(`${band}: mantém a faixa ao reabrir o palco e voltar à galeria`, async ({ page }) => {
     test.setTimeout(90_000)
@@ -34,12 +34,19 @@ for (const [band, start] of [
       .getByRole('button', { name: /^No palco/ })
       .first()
       .click()
+    // Na galeria do Explorador (24/12/2026) a criança ainda dá o nome antes de abrir.
+    if (band === 'explorador') await page.getByRole('button', { name: 'Criar e abrir' }).click()
     const back = page.locator('[title="Voltar à lista de projetos"]')
     await back.waitFor()
     expect(new URL(page.url()).searchParams.get('faixa')).toBe(band)
     await page.reload()
     await back.click()
-    await expect(create).toBeVisible({ timeout: 15_000 })
+    // Com um jogo guardado, o começo do Explorador é o cartão da galeria.
+    const again =
+      band === 'explorador'
+        ? page.getByRole('button', { name: 'Começar do zero', exact: true })
+        : create
+    await expect(again).toBeVisible({ timeout: 15_000 })
     expect(new URL(page.url()).searchParams.get('faixa')).toBe(band)
   })
 }
@@ -303,11 +310,12 @@ test.describe('Cena Viva no Explorador', () => {
       await expect(page.locator('svg.blocklySvg .blocklyBlockCanvas').first()).toContainText(label)
     }
     await page.goto('/?faixa=explorador')
-    await button('Novo jogo').tap()
+    await button('Começar: Começar do zero').tap()
     await page
       .getByRole('button', { name: /^No palco/ })
       .first()
       .tap()
+    await button('Criar e abrir').tap()
     await button('Pôr um personagem').waitFor()
     // As gavetas direto na coluna, sem a linha Cena Viva, e sem a barra de baixo (24/12/2026).
     await expect(page.locator('.blocklyToolbox').getByRole('treeitem')).toHaveText([

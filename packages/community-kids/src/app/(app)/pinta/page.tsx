@@ -20,6 +20,7 @@ import {
   getStudioUnlocksReadonly,
 } from '@/server/members'
 import { getSession } from '@/server/session'
+import { vozDoNome } from '@/server/voz-do-nome'
 
 export const dynamic = 'force-dynamic'
 
@@ -71,11 +72,15 @@ export default async function PintaPage() {
     unlocks: unlocksRes,
   })
   // A tela do Inventor: o "Falar" do Registro e a autoria pelo apelido (só na faixa Inventor).
-  const inventor = await inventorHostExtras(tools.band, session)
+  // No Explorador, a mesma fala dá o nome do desenho.
+  const [inventor, falaDoNome] = await Promise.all([
+    inventorHostExtras(tools.band, session),
+    vozDoNome(tools.band, session),
+  ])
   return (
     <PintaClient
       band={tools.band}
-      voiceInputEnabled={inventor.voiceInputEnabled}
+      voiceInputEnabled={inventor.voiceInputEnabled || falaDoNome}
       authorNickname={inventor.authorNickname}
       viewerId={session?.id ?? null}
       studioAvailable={studioAvailable}

@@ -259,26 +259,22 @@ function Saquinhos({
                       className="absolute inset-0"
                     >
                       <path
-                        d="M118 56 L202 56 L216 26 L104 26 Z"
-                        fill={saco.trava ? M4.linha : '#fff3e6'}
-                        stroke={M4.tinta}
-                        strokeWidth="4"
-                        strokeLinejoin="round"
+                        d="M118 52 Q112 30 98 14 Q122 26 134 14 Q148 28 160 16 Q172 28 186 14 Q198 26 222 14 Q208 30 202 52 Z"
+                        fill={saco.trava ? M4.linha : '#ffd9a0'}
                       />
                       <path
                         d="M110 58 C 40 92 20 190 40 262 Q 160 286 280 262 C 300 190 280 92 210 58 Z"
-                        fill={saco.trava ? M4.linha : '#fff3e6'}
-                        stroke={saco.ruim ? M4.vermelho : saco.escolhido ? M4.amarelo : M4.tinta}
+                        fill={saco.trava ? M4.linha : '#ffe9c9'}
+                        stroke={saco.ruim ? M4.vermelho : saco.escolhido ? M4.amarelo : '#e0a95f'}
                         strokeWidth={saco.ruim || saco.escolhido ? 9 : 4}
                         strokeLinejoin="round"
                       />
                       <path
-                        d="M108 58 Q160 74 212 58"
-                        stroke={M4.tinta}
-                        strokeWidth="5"
-                        fill="none"
-                        strokeLinecap="round"
+                        d="M210 58 C 280 92 300 190 280 262 Q 262 267 242 270 C 272 190 252 100 190 58 Z"
+                        fill="#b9793a"
+                        opacity="0.16"
                       />
+                      <rect x="102" y="46" width="116" height="16" rx="8" fill="#ff8a3d" />
                       {Array.from({ length: Math.min(saco.n, 15) }, (_, i) => (
                         <rect
                           // biome-ignore lint/suspicious/noArrayIndexKey: cubos iguais
@@ -289,7 +285,7 @@ function Saquinhos({
                           height="30"
                           rx="5"
                           fill="#ff8a3d"
-                          stroke={M4.tinta}
+                          stroke="#d1601a"
                           strokeWidth="2.5"
                         />
                       ))}

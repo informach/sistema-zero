@@ -1,5 +1,6 @@
 'use client'
 
+import { FerramentaNaoAbriu, PortaDoExplorador } from './explorador/ferramenta-fechada'
 import { KidsAccessUnavailable } from './kids-access-unavailable'
 
 /**
@@ -13,5 +14,9 @@ import { KidsAccessUnavailable } from './kids-access-unavailable'
  * usado pelo Clube e pelo Mural — cinco telas, um lugar só para consertar.
  */
 export function KidsPintaUnavailable() {
-  return <KidsAccessUnavailable title="Pinta" ferramenta="pinta" />
+  return (
+    <PortaDoExplorador porta={<FerramentaNaoAbriu ferramenta="pinta" />}>
+      <KidsAccessUnavailable title="Pinta" ferramenta="pinta" />
+    </PortaDoExplorador>
+  )
 }

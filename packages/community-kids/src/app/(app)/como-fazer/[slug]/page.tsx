@@ -1,12 +1,20 @@
-import { HelpTutorialView } from '@sistemazero/member-shell/components/help-tutorial-view'
+import { stripHelpMarkdown } from '@sistemazero/core/help'
+import {
+  HelpTutorialView,
+  HelpVideo,
+} from '@sistemazero/member-shell/components/help-tutorial-view'
+import { renderMarkdown } from '@sistemazero/member-shell/lib/markdown'
 import { ArrowLeft } from 'lucide-react'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { PassosDaAjuda } from '@/components/kids/explorador/espaco/ajuda'
+import { ParteNaoVeio } from '@/components/kids/explorador/espaco/parte-nao-veio'
 import { HelpToolNotice } from '@/components/kids/help/help-tool-notice'
 import { HelpUnavailable } from '@/components/kids/help/help-unavailable'
 import { KidsBand } from '@/components/kids/kids-band'
 import { KidsPageHeader } from '@/components/kids/kids-page-header'
 import { backToSection, HELP_NAV } from '@/components/kids/nav'
+import { bandVisual } from '@/lib/band-visual'
 import { HELP_COLLECTION_ICON } from '@/lib/help-collections'
 import { resolveHelpReturn } from '@/lib/help-return'
 import { getCreativeTools } from '@/server/creative-tools'
@@ -15,6 +23,7 @@ import {
   listHelpCollectionsReadonly,
   listHelpTutorialsReadonly,
 } from '@/server/members'
+import { getKidsPlatformContext } from '@/server/platform-context'
 import { getSession } from '@/server/session'
 
 export const dynamic = 'force-dynamic'
@@ -33,11 +42,26 @@ export default async function TutorialPage({
   searchParams: Promise<{ voltar?: string }>
 }) {
   const [{ slug }, { voltar }] = await Promise.all([params, searchParams])
-  const [tutorialRes, session] = await Promise.all([getHelpTutorialReadonly(slug), getSession()])
+  const [tutorialRes, session, { presentationBand }] = await Promise.all([
+    getHelpTutorialReadonly(slug),
+    getSession(),
+    getKidsPlatformContext(),
+  ])
+  const explorador = bandVisual(presentationBand) === 'explorador'
   const volta = resolveHelpReturn(voltar)
   const back = volta ?? backToSection(`${HELP_NAV.href}/${slug}`)
 
   if (tutorialRes.status === 404) notFound()
+  if (explorador && (tutorialRes.status !== 200 || !tutorialRes.body))
+    return (
+      <KidsBand tone="creme" innerClassName="flex flex-col gap-7">
+        <ParteNaoVeio
+          titulo="Me ajuda"
+          frase="Este exemplo não veio agora."
+          voltar={{ href: '/como-fazer', rotulo: 'Voltar para Me ajuda' }}
+        />
+      </KidsBand>
+    )
   if (tutorialRes.status !== 200 || !tutorialRes.body) {
     return (
       <KidsBand tone="creme">
@@ -72,6 +96,46 @@ export default async function TutorialPage({
   const Icon = HELP_COLLECTION_ICON[colecao?.icon ?? 'book'] ?? HELP_COLLECTION_ICON.book
   const watermark = session?.id ? `Perfil ${session.id.slice(0, 8)}` : null
 
+  const avisoDaFerramenta = tutorial.toolRef ? (
+    <HelpToolNotice
+      tool={tutorial.toolRef}
+      state={tool?.state ?? null}
+      opensAt={tool?.opensAt}
+      studioCurriculum={tool?.studioCurriculum}
+    />
+  ) : null
+  if (explorador)
+    return (
+      <KidsBand tone="creme" innerClassName="flex flex-col gap-7">
+        <PassosDaAjuda
+          titulo={tutorial.title}
+          resumo={tutorial.summary}
+          voltar={
+            volta
+              ? { href: volta.href, rotulo: volta.label }
+              : { href: '/como-fazer', rotulo: 'Voltar para Me ajuda' }
+          }
+          tool={tutorial.toolRef ?? null}
+          aviso={avisoDaFerramenta}
+          video={
+            tutorial.video ? (
+              <div className="fx-carta p-3">
+                <HelpVideo video={tutorial.video} watermark={watermark} />
+              </div>
+            ) : null
+          }
+          passos={(tutorial.steps ?? []).map((step) => ({
+            id: step.id,
+            titulo: step.title,
+            corpo: renderMarkdown(step.body ?? ''),
+            fala: stripHelpMarkdown(step.body ?? ''),
+            figura: step.imageUrl ? { src: step.imageUrl, alt: step.imageAlt ?? '' } : null,
+          }))}
+          vejaTambem={relatedItems}
+        />
+      </KidsBand>
+    )
+
   return (
     <>
       <KidsBand tone="creme">
@@ -81,16 +145,7 @@ export default async function TutorialPage({
           eyebrowIcon={Icon}
           title={tutorial.title}
         />
-        {tutorial.toolRef ? (
-          <div className="mt-5">
-            <HelpToolNotice
-              tool={tutorial.toolRef}
-              state={tool?.state ?? null}
-              opensAt={tool?.opensAt}
-              studioCurriculum={tool?.studioCurriculum}
-            />
-          </div>
-        ) : null}
+        {avisoDaFerramenta ? <div className="mt-5">{avisoDaFerramenta}</div> : null}
       </KidsBand>
       <KidsBand tone="branco">
         <article className="kids-card mx-auto max-w-3xl rounded-[1.75rem] bg-card px-5 py-6 md:px-8 md:py-8">

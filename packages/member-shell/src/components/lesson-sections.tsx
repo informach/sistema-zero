@@ -570,9 +570,25 @@ function LessonSectionsContent({
     observer.observe(form)
     return () => observer.disconnect()
   }, [helpOpen, player?.creatorBand])
+  const helpOpener = player?.helpOpener
+  const helpByApp =
+    Boolean(player?.renderHelpForm) && !preview && !controlled && player?.helpRequests !== false
+  useEffect(() => {
+    if (!helpOpener || !helpByApp) return
+    const open = () => setHelpOpen(true)
+    helpOpener.current = open
+    return () => {
+      if (helpOpener.current === open) helpOpener.current = null
+    }
+  }, [helpOpener, helpByApp])
   const [help, setHelp] = useState('')
   const [helpStatus, setHelpStatus] = useState('')
   const [helpThreadId, setHelpThreadId] = useState<string | null>(null)
+  // O pedido desenhado pelo app (`renderHelpForm`): o que aconteceu com o último envio.
+  const [helpSent, setHelpSent] = useState<{ pending: boolean; threadId: string | null } | null>(
+    null,
+  )
+  const [helpFailed, setHelpFailed] = useState(false)
   // O pedido tem texto que veio da fala (o botão "Falar"): a equipe vê o chip "falado".
   const [helpSpoken, setHelpSpoken] = useState(false)
   // A fala ainda vira texto: o "Enviar" espera (senão a limpeza do envio apagava o que chegasse).
@@ -1045,12 +1061,10 @@ function LessonSectionsContent({
       setNavigating(null)
     }
   }
-  async function sendHelp() {
-    if (!section || !help.trim() || sending || helpVoiceBusy) return
-    if (
-      helpRequest.current?.body !== help.trim() ||
-      helpRequest.current?.sectionId !== section.id
-    ) {
+  async function sendHelp(texto = help) {
+    const body = texto.trim()
+    if (!section || !body || sending || helpVoiceBusy) return
+    if (helpRequest.current?.body !== body || helpRequest.current?.sectionId !== section.id) {
       // O minuto entra junto com o id do pedido: tentar de novo manda o MESMO minuto (o servidor
       // compara o pedido inteiro na repetição).
       const times = section.blockIds
@@ -1058,13 +1072,14 @@ function LessonSectionsContent({
         .filter((time): time is { seconds: number; at: number } => time !== undefined)
         .sort((a, b) => b.at - a.at)
       helpRequest.current = {
-        body: help.trim(),
+        body,
         sectionId: section.id,
         id: crypto.randomUUID(),
         videoSecond: times[0] ? Math.min(86400, Math.floor(times[0].seconds)) : null,
       }
     }
     setSending(true)
+    setHelpFailed(false)
     try {
       let threadId: string | null
       let pending = false
@@ -1085,7 +1100,7 @@ function LessonSectionsContent({
               lessonId: lesson.id,
               sectionId: section.id,
             },
-            body: help.trim(),
+            body,
             ...(helpSpoken ? { spoken: true } : {}),
           },
           { 'x-sz-viewer': player.viewerId ?? '' },
@@ -1104,7 +1119,7 @@ function LessonSectionsContent({
           'POST',
           {
             sectionId: section.id,
-            body: help.trim(),
+            body,
             requestId: helpRequest.current.id,
             ...(helpSpoken ? { spoken: true } : {}),
             ...(videoSecond !== null ? { videoSecond } : {}),
@@ -1121,8 +1136,10 @@ function LessonSectionsContent({
         )
       setHelpThreadId(threadId)
       helpRequest.current = null
-      setHelpOpen(false)
+      if (player?.renderHelpForm) setHelpSent({ pending, threadId })
+      else setHelpOpen(false)
     } catch {
+      setHelpFailed(true)
       setHelpStatus('Não foi possível enviar. Seu texto continua aqui para tentar novamente.')
     } finally {
       setSending(false)
@@ -1273,7 +1290,39 @@ function LessonSectionsContent({
   )
   const ajudaFaisca = player?.creatorBand === 'faisca'
   const perguntaAjuda = ajudaFaisca ? 'Onde você precisa de ajuda?' : copy.secoes.duvida
-  const helpForm = helpOpen ? (
+  const appHelpForm = player?.renderHelpForm
+  const helpForm = !helpOpen ? null : appHelpForm ? (
+    appHelpForm({
+      text: help,
+      setText: (next) => {
+        setHelp(next)
+        if (!next.trim()) setHelpSpoken(false)
+      },
+      markSpoken: () => setHelpSpoken(true),
+      send: (body) => void sendHelp(body),
+      close: () => {
+        setHelpOpen(false)
+        setHelpSent(null)
+        setHelpFailed(false)
+      },
+      sending,
+      failed: helpFailed,
+      result: helpSent
+        ? {
+            pending: helpSent.pending,
+            href: helpSent.threadId
+              ? (player?.helpThread?.href(helpSent.threadId) ??
+                `/recados/${encodeURIComponent(helpSent.threadId)}`)
+              : null,
+          }
+        : null,
+      part: index + 1,
+      parts: sections.length,
+      voice: player?.voiceInput === true,
+      viewerId: player?.viewerId ?? null,
+      context: `${lesson.title} · ${section.title}`,
+    })
+  ) : (
     <form
       ref={helpPanel}
       className={cn('space-y-3 rounded-xl border border-border bg-card p-4', immersive && 'mb-4')}
@@ -1323,22 +1372,24 @@ function LessonSectionsContent({
         {sending ? 'Enviando…' : copy.secoes.enviarAjuda}
       </Button>
     </form>
-  ) : null
-  const helpNotice = helpStatus ? (
-    <p role="status" className="text-sm">
-      {helpStatus}
-      {helpThreadId && (
-        <a
-          className="ml-2 underline"
-          href={
-            player?.helpThread?.href(helpThreadId) ?? `/recados/${encodeURIComponent(helpThreadId)}`
-          }
-        >
-          Ver conversa
-        </a>
-      )}
-    </p>
-  ) : null
+  )
+  const helpNotice =
+    helpStatus && !appHelpForm ? (
+      <p role="status" className="text-sm">
+        {helpStatus}
+        {helpThreadId && (
+          <a
+            className="ml-2 underline"
+            href={
+              player?.helpThread?.href(helpThreadId) ??
+              `/recados/${encodeURIComponent(helpThreadId)}`
+            }
+          >
+            Ver conversa
+          </a>
+        )}
+      </p>
+    ) : null
   const navigationError = error ? (
     <p role="alert" className="text-sm text-destructive">
       {error}{' '}
@@ -1374,8 +1425,9 @@ function LessonSectionsContent({
   // Na sala ao vivo o pedido de ajuda é o da barra da chamada (a professora vê na hora): dois
   // botões de ajuda na mesma tela confundiam. O app sem Recados (`helpRequests: false`, o Escola)
   // não oferece o pedido: a resposta não teria onde aparecer.
+  const offersHelp = !preview && !controlled && player?.helpRequests !== false
   const helpButton =
-    !preview && !controlled && player?.helpRequests !== false ? (
+    offersHelp && !appHelpForm ? (
       <Button
         variant="ghost"
         className="sz-lesson-nav-help"
@@ -1427,6 +1479,7 @@ function LessonSectionsContent({
         fallback={index === sections.length - 1 ? completionMessage : undefined}
         preview={preview}
         className={immersive ? 'mx-auto w-full max-w-7xl' : undefined}
+        ouvir={player?.creatorBand === 'explorador' && player.creatorZappyVoice === true}
         ultima={index === sections.length - 1}
       />
     )

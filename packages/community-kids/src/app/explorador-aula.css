@@ -1,0 +1,96 @@
+/*
+ * A aula e as janelas comuns do Explorador (proposta de 24/12/2026). A aula muda pouco: letras e
+ * botões um passo maiores e a faixa "Para seguir" com o Ouvir. As janelas que ainda vêm do `Dialog`
+ * da plataforma (enviar, trazer o que eu enviei, recomeçar) ganham o desenho da faixa por aqui: elas
+ * abrem fora do envoltório da página, então o gancho é a faixa na raiz do documento.
+ */
+[data-sz-faixa="explorador"]
+  .sz-lesson-sections
+  .sz-lesson-nav
+  :is(.sz-lesson-nav-prev, .sz-lesson-nav-next) {
+  height: 3.75rem;
+  border-radius: 1.25rem;
+  font-size: 1.25rem;
+}
+[data-sz-faixa="explorador"] .sz-btn-gradient {
+  min-height: 3.75rem;
+  border-radius: 1.25rem;
+  font-size: 1.25rem;
+}
+[data-sz-faixa="explorador"] .sz-lesson-status[data-state="pendente"] {
+  margin-bottom: 0.875rem;
+  padding: 0.625rem 0.875rem;
+  border-radius: 1.125rem;
+  background: var(--sz-ground-alt);
+  color: var(--sz-ink);
+  font-weight: 800;
+  font-size: 1.1875rem;
+}
+[data-sz-faixa="explorador"] .sz-lesson-status[data-state="pendente"] .sz-lesson-status-item {
+  gap: 0.875rem;
+}
+[data-sz-faixa="explorador"] .sz-lesson-status[data-state="pendente"] .sz-lesson-status-icone {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.875rem;
+  background: var(--sz-action);
+  color: #fff;
+}
+[data-sz-faixa="explorador"] .sz-lesson-status[data-state="pendente"] .sz-lesson-status-icone svg {
+  width: 1.375rem;
+  height: 1.375rem;
+}
+
+/* Os materiais da aula: uma linha grande por material, com o botão branco no fim. */
+[data-sz-faixa="explorador"] .sz-lesson-material-action {
+  min-height: 4.5rem;
+  border-radius: 1.25rem;
+  font-weight: 900;
+  font-size: 1.125rem;
+}
+[data-sz-faixa="explorador"] .sz-lesson-material-icon {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 1rem;
+  background: var(--sz-action);
+  color: #fff;
+}
+
+/* Num bloco com `overflow-wrap: anywhere`, o botão partia a palavra no meio ("Continua-r"). */
+.fx-botao--ex {
+  overflow-wrap: break-word;
+}
+
+[data-band="explorador"] .sz-overlay {
+  background: rgb(15 26 51 / 0.66);
+  backdrop-filter: none;
+}
+[data-band="explorador"] .sz-modal[role="dialog"] {
+  border: 0;
+  border-radius: 1.75rem;
+  background: #fff;
+  color: var(--sz-ink);
+  box-shadow: 0 6px 0 #16213d;
+}
+[data-band="explorador"] .sz-modal[role="dialog"] > div {
+  border: 0;
+}
+[data-band="explorador"] .sz-modal[role="dialog"] h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.75rem;
+  line-height: 1.15;
+}
+[data-band="explorador"] .sz-modal[role="dialog"] :is(p, li) {
+  font-size: max(1.0625rem, 1em);
+}
+[data-band="explorador"] .sz-modal[role="dialog"] > div:last-child:not(:nth-child(2)) {
+  flex-wrap: wrap;
+}
+[data-band="explorador"] .sz-modal[role="dialog"] > div:last-child:not(:nth-child(2)) button {
+  min-height: 3.5rem;
+  padding-inline: 1.5rem;
+  border-radius: 1.125rem;
+  font-weight: 900;
+  font-size: 1.125rem;
+}

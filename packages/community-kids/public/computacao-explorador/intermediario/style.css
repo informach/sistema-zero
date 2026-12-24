@@ -2,12 +2,12 @@
   box-sizing: border-box;
 }
 :root {
-  --pink: #a71957;
-  --dark: #720d3b;
-  --rose: #f8deea;
-  --edge: #ee95bb;
-  --shade: #dfa0bf;
-  --paper: #fff6fa;
+  --pink: #0c7a55;
+  --dark: #005639;
+  --rose: #e9eef6;
+  --edge: #cdd7e6;
+  --shade: #b9c7dc;
+  --paper: #f7f9fd;
   --ink: #101d37;
   --line: #cbd6e8;
   --blue: #215ad6;
@@ -90,7 +90,7 @@ h2 {
 }
 small {
   font-size: 1rem;
-  color: #733151;
+  color: #45526c;
   font-weight: 900;
 }
 svg,
@@ -137,12 +137,25 @@ footer > .space {
 header {
   min-height: 3.8rem;
 }
-header .brand {
-  gap: 0.54rem;
-}
 .brand .pic {
-  width: 4.1rem;
-  height: 4.1rem;
+  flex: none;
+  width: 4rem;
+  height: 4rem;
+  padding: 0.32rem;
+  border-radius: 1rem;
+  background: #fff;
+}
+/* O alto do mapa (proposta de 24/12/2026): o cartão verde do Aprender, com o desenho num ladrilho. */
+header .brand {
+  gap: 0.8rem;
+  padding: 0.42rem 1.3rem 0.42rem 0.48rem;
+  border-radius: 1.3rem;
+  background: var(--pink);
+  box-shadow: 0 0.34rem var(--dark);
+}
+header .brand h1,
+header .brand small {
+  color: #fff;
 }
 .heading,
 .brand > div {
@@ -213,8 +226,8 @@ header .brand {
   opacity: 0.52;
 }
 .btn.mainbtn:disabled {
-  background: #996683;
-  box-shadow: 0 0.3rem #80526c;
+  background: #8dbba9;
+  box-shadow: 0 0.3rem #74a491;
   opacity: 0.8;
 }
 .stars,
@@ -424,7 +437,7 @@ footer p:before {
 .on {
   outline: 0.24rem solid var(--pink);
   outline-offset: -0.1rem;
-  background: #ffe3ed !important;
+  background: #dff4ea !important;
   z-index: 1;
 }
 dialog {
@@ -642,8 +655,10 @@ summary {
   .world .brand {
     order: -1;
     flex: none;
-    width: 100%;
-    padding-left: 4.15rem;
+    width: calc(100% - 4.4rem);
+    min-height: 3.65rem;
+    margin-left: 4.4rem;
+    padding: 0.3rem 1rem;
   }
   .world header {
     position: relative;
@@ -921,7 +936,7 @@ summary {
   box-shadow: 0 0.16rem 0 #14264126;
 }
 .stage {
-  background: radial-gradient(ellipse at 50% 12%, #fff 6%, #fff9fb 54%, #ffeff6);
+  background: radial-gradient(ellipse at 50% 12%, #fff 6%, #fbfcfe 54%, #f3f7fc);
 }
 .stage h2:focus {
   outline: 0;
@@ -938,7 +953,7 @@ summary {
 }
 .auto {
   padding: 0.8rem;
-  background: #fff1f8;
+  background: #f1f5fb;
   color: var(--dark);
   display: flex;
   gap: 0.55rem;
@@ -1093,10 +1108,10 @@ dialog[data-kind="won"] .row .mainbtn {
   border: 2px solid var(--edge);
 }
 .repeatFrame {
-  background: #feeff5;
+  background: #f1f5fb;
   padding: 0.82rem;
   border-radius: 1.5rem;
-  border: 2px solid #f9cadd;
+  border: 2px solid #cdd7e6;
 }
 .wrapped {
   background: #e3f2ff;
@@ -1146,8 +1161,8 @@ dialog[data-kind="won"] .row .mainbtn {
 }
 .symbol:disabled {
   border-style: dashed;
-  border-color: #de8cb3;
-  color: #a74170;
+  border-color: #b4c2d8;
+  color: #4a5a78;
   font-size: 1.6rem;
 }
 .symbol.edit,
@@ -1198,7 +1213,7 @@ dialog[data-kind="won"] .row .mainbtn {
   background: white;
   padding: 0.35rem 0.95rem;
   border-radius: 1.35rem;
-  border: 2px solid #ecb7cf;
+  border: 2px solid #cdd7e6;
 }
 .modelPair .pic {
   width: var(--size);
@@ -1308,7 +1323,7 @@ dialog[data-kind="won"] .row .mainbtn {
   height: 65%;
   width: 90%;
   background:
-    radial-gradient(ellipse at 50% 90%, #fef7fd 0 25%, transparent 26%),
+    radial-gradient(ellipse at 50% 90%, #f6f9fe 0 25%, transparent 26%),
     linear-gradient(#cee8ff, #e4dffc 76%, #bdb6e5 76%);
   border-color: #b8b1e4;
 }
@@ -1358,7 +1373,7 @@ dialog[data-kind="won"] .row .mainbtn {
   width: min(54%, 36rem);
 }
 .phrase {
-  border: 2px solid #edb3d0;
+  border: 2px solid #cdd7e6;
   border-radius: 1.56rem;
   background: white;
   padding: 1.3rem 1rem;
@@ -1406,7 +1421,7 @@ dialog[data-kind="won"] .row .mainbtn {
   flex: 1;
   padding: 1rem 0.65rem 1.26rem;
   background: white;
-  border: 2px solid #ebabc6;
+  border: 2px solid #cdd7e6;
   border-radius: 1.6rem;
   min-height: min(15rem, 68cqh);
 }
@@ -2224,7 +2239,7 @@ dialog[data-kind="won"] .row .mainbtn {
   flex: none;
 }
 .replay {
-  border: 2px solid #ef90b8;
+  border: 2px solid #9fc9b8;
   color: var(--dark);
   min-height: 4.1rem;
 }
@@ -2296,7 +2311,7 @@ dialog[data-kind="won"] .row .mainbtn {
   border-color: #98bcea;
 }
 .phrase:has(.btn.on) {
-  box-shadow: 0 0.23rem #f1d7e4;
+  box-shadow: 0 0.23rem #d5deeb;
 }
 .negation {
   vertical-align: middle;
@@ -2320,7 +2335,7 @@ dialog[data-kind="won"] .row .mainbtn {
 }
 .g3 .btn.opt.on,
 .g5 .btn.opt.on {
-  box-shadow: 0 0.31rem #bf6891;
+  box-shadow: 0 0.31rem #5fa98c;
 }
 .postcard.sky {
   background: linear-gradient(158deg, #e1f9ff, #a4e5ff);
@@ -2398,7 +2413,7 @@ dialog[data-kind="won"] .row .mainbtn {
   min-width: 0;
 }
 .invTools strong {
-  color: #702644;
+  color: #22314f;
 }
 .btn.on:focus-visible,
 .negation:focus-visible {
@@ -2626,7 +2641,7 @@ dialog[data-kind="won"] .row .mainbtn {
   gap: 0.62rem;
   text-align: left;
   transform: none;
-  background: #fff5f8;
+  background: #f4f7fc;
   padding: 0.65rem 0.8rem;
   border-radius: 0.84rem;
 }
@@ -2640,7 +2655,7 @@ dialog[data-kind="won"] .row .mainbtn {
   border-radius: 50%;
 }
 dialog a {
-  color: #92134e;
+  color: #0a6848;
   text-underline-offset: 0.16rem;
 }
 .voiceLine .hear.spoken {

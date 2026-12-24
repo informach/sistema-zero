@@ -143,7 +143,7 @@ test('E10 M2: os seis caminhos vão para a galeria (o desfazer volta um passo)',
   await game.close()
 })
 
-test('E11 M1: passou da borda (a peça treme), girar, cobrir e a área 12', async () => {
+test('E11 M1: perto da borda a peça encaixa dentro, girar, cobrir e a área 12', async () => {
   const game = await mount(momento(11, 1))
   await game.tap('Peça azul')
   await game.tap('Quadradinho 1,')
@@ -151,13 +151,13 @@ test('E11 M1: passou da borda (a peça treme), girar, cobrir e a área 12', asyn
   await game.tap('Peça laranja')
   await game.tap('Quadradinho 9,')
   expect(await game.check()).toMatchObject({
-    feedback: 'Passou da borda. A peça precisa ficar dentro do retângulo.',
-    marks: ['fora', 'casa-2-4'],
+    // A peça tocada perto da borda desliza para dentro (o ímã de 24/12/2026): nada passa da borda.
+    summary: '2 de 3 peças no retângulo.',
+    result: 'not_yet',
   })
-  expect(game.el('[aria-label^="Peça laranja"]')?.classList).toContain('fg-wrong')
   await game.tap('Peça laranja')
   await game.tap('Peça laranja')
-  expect(game.state().play).toMatchObject({ pecas: [{}, { casa: null, girada: true }, {}] })
+  expect(game.state().play).toMatchObject({ pecas: [{}, { girada: true }, {}] })
   await game.tap('Quadradinho 10,')
   await game.tap('Peça amarela')
   await game.tap('Quadradinho 4,')

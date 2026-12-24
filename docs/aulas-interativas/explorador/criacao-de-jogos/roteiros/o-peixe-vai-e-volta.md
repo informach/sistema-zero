@@ -20,13 +20,13 @@ criacao-de-jogos-explorador-a03-p01
 
 [pleased, lively voice] O passo! A palma foi só no final.
 
-[upbeat, encouraging voice] Toque em Rodar. Conte nos dedos quantas vezes o peixe vai e volta.
+[upbeat, encouraging voice] Toque na bandeira verde. Conte nos dedos quantas vezes o peixe vai e volta.
 
-**Na tela.** No "Oi! Eu sou a Helena.", a Helena no centro, da cintura para cima, acena. O crachá aparece inteiro. No "O Zappy está animado.", o Zappy entra voando, aceso, e para ao lado da Helena. No "Hoje tem música, e eu vou dançar!", o Zappy fala, batendo as asas; a Helena olha para ele. No "Você vai montar um peixe que nada para lá e para cá e termina com uma música.", o palco da lagoa entra ao lado da Helena, com o peixe. No "Vamos começar?", o palco sai. A sala tem espaço livre no chão. **Pausa de 1 s.** No "Dance com a gente: um passo para lá e um passo para cá!", a Helena, o Dedé e a Debinha dão um passo para a direita e um para a esquerda. **Pausa de 4 s na fala**, com todos em movimento. No "De novo! E, no fim, uma palma só.", eles repetem os dois passos e batem uma palma juntos. No "O que a gente repetiu: o passo ou a palma?", no chão, as pegadas de um lado e o desenho de uma palma do outro. Todos esperam. **Pausa de 3 s.** No "O passo! A palma foi só no final.", as pegadas se copiam. O desenho da palma continua um só. No "Toque em Rodar.", o jogo pronto em cheio. Rodar, o botão verde, ganha um contorno. No "Conte nos dedos quantas vezes o peixe vai e volta.", o contorno passa para o peixe, que ainda está parado.
+**Na tela.** No "Oi! Eu sou a Helena.", a Helena no centro, da cintura para cima, acena. O crachá aparece inteiro. No "O Zappy está animado.", o Zappy entra voando, aceso, e para ao lado da Helena. No "Hoje tem música, e eu vou dançar!", o Zappy fala, batendo as asas; a Helena olha para ele. No "Você vai montar um peixe que nada para lá e para cá e termina com uma música.", o palco da lagoa entra ao lado da Helena, com o peixe. No "Vamos começar?", o palco sai. A sala tem espaço livre no chão. **Pausa de 1 s.** No "Dance com a gente: um passo para lá e um passo para cá!", a Helena, o Dedé e a Debinha dão um passo para a direita e um para a esquerda. **Pausa de 4 s na fala**, com todos em movimento. No "De novo! E, no fim, uma palma só.", eles repetem os dois passos e batem uma palma juntos. No "O que a gente repetiu: o passo ou a palma?", no chão, as pegadas de um lado e o desenho de uma palma do outro. Todos esperam. **Pausa de 3 s.** No "O passo! A palma foi só no final.", as pegadas se copiam. O desenho da palma continua um só. No "Toque na bandeira verde.", o jogo pronto em cheio. A mão toca na bandeira verde. No "Conte nos dedos quantas vezes o peixe vai e volta.", o jogo pronto roda: o peixe vai e volta duas vezes e toca as duas notas no fim.
 
-**Recado do Zappy na página.** Toque em Rodar. Conte nos dedos: quantas vezes o peixe vai e volta?
+**Recado do Zappy na página.** Toque na bandeira verde. Conte nos dedos: quantas vezes o peixe vai e volta?
 
-**Na aula.** Toque em Rodar. Quantas vezes o peixe vai e volta? E a música, quantas vezes toca?
+**Na aula.** Toque na bandeira verde. Quantas vezes o peixe vai e volta? E a música, quantas vezes toca?
 
 ## O bloco que repete
 

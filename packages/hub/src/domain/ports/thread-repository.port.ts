@@ -160,9 +160,18 @@ export interface CreateCommentInput {
   body: string
   status: ContentStatus
   replyToId: string | null
+  /** O jogo do Mural citado na resposta, já VALIDADO pelo service (24/12/2026). */
+  playId?: string | null
   /** Anexos `pending_upload` a vincular NA MESMA transação (atomicidade). */
   attachmentIds: string[]
   now: Date
+}
+
+/** O jogo do Mural citado numa conversa do Clube: só o que a miniatura mostra. */
+export interface JogoCitado {
+  playId: string
+  titulo: string
+  capa: string | null
 }
 
 /**
@@ -330,6 +339,12 @@ export interface ThreadRepository {
     authorAccountId: string | null
     playsCount: number
   }>
+  /** Os jogos citados que ainda estão no Mural, numa leitura só (24/12/2026). */
+  citedShowcaseGames(
+    playIds: readonly string[],
+    audience: 'adult' | 'kids',
+    context?: HubActorIdentityContext,
+  ): Promise<JogoCitado[]>
   /** Maintenance-only reference, including reversible hidden/pending states. */
   showcaseCoverReference(
     playId: string,

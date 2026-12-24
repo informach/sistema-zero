@@ -1,6 +1,11 @@
 'use client'
 
-import type { FaiscaGamePlayOf } from '@sistemazero/core/activity-games'
+import {
+  type FaiscaGamePlayOf,
+  faiscaCantoMaisPerto,
+  faiscaCantoPelaCasa,
+  faiscaCasasDoRetangulo,
+} from '@sistemazero/core/activity-games'
 import {
   type AULA_EXP_AREA_CORES,
   aulaExpAreaCasas,
@@ -148,28 +153,52 @@ function Cobrir({ config, play, disabled, marks, mode, onPlay, onDecide, onSay }
       onSay('Toque numa peça primeiro. Depois toque aqui.')
       return
     }
-    mudar(sel, naGrade(x, y, play.pecas[sel]?.girada ?? false))
+    const { w, h } = aulaExpAreaTamanho(config, play, sel)
+    const [gx, gy] = faiscaCantoPelaCasa(faiscaCasasDoRetangulo(0, 0, w, h), [x, y], cabeEm(sel))
+    mudar(sel, naGrade(gx, gy, play.pecas[sel]?.girada ?? false))
   }
   function tocarBandeja() {
     if (parado || coberto || sel === null) return
     const atual = play.pecas[sel]
     if (atual?.casa) mudar(sel, { casa: null, girada: atual.girada })
   }
-  const drag = useX3Arrasto((item, dx, dy) => {
-    if (parado || coberto) return
+  /** A peça cabe ali: toda no retângulo, sem ficar em cima de outra. */
+  const cabeEm = (i: number) => {
+    const { w, h } = aulaExpAreaTamanho(config, play, i)
+    const outras = new Set(
+      pecasCfg.flatMap((_, k) =>
+        k === i ? [] : aulaExpAreaCasas(config, play, k).map(([x, y]) => `${x},${y}`),
+      ),
+    )
+    return (gx: number, gy: number) =>
+      faiscaCasasDoRetangulo(gx, gy, w, h).every(
+        ([x, y]) => x >= 0 && y >= 0 && x < colunas && y < linhas && !outras.has(`${x},${y}`),
+      )
+  }
+  /** Onde a peça cai se for solta agora: na grade, ou de volta na bandeja. */
+  function queda(item: string, dx: number, dy: number): { i: number; peca: Peca } | null {
     const i = Number(item.slice('peca-'.length))
     const atual = play.pecas[i]
-    if (!atual) return
+    if (!atual) return null
     const { w } = aulaExpAreaTamanho(config, play, i)
     const p = posicao(i)
     const x = p.x + dx
     const y = p.y + dy
-    if (x + (w * C) / 2 > BANDEJA_X) {
-      mudar(i, { casa: null, girada: atual.girada })
-      return
-    }
-    mudar(i, naGrade(Math.round((x - OX) / C), Math.round((y - OY) / C), atual.girada))
+    if (x + (w * C) / 2 > BANDEJA_X) return { i, peca: { casa: null, girada: atual.girada } }
+    const [gx, gy] = faiscaCantoMaisPerto((x - OX) / C, (y - OY) / C, cabeEm(i))
+    return { i, peca: naGrade(gx, gy, atual.girada) }
+  }
+  const drag = useX3Arrasto((item, dx, dy) => {
+    const onde = parado || coberto ? null : queda(item, dx, dy)
+    if (onde) mudar(onde.i, onde.peca)
   })
+  const previa = drag.arrasto && queda(drag.arrasto.item, drag.arrasto.dx, drag.arrasto.dy)
+  const acesas = new Set<string>()
+  if (previa?.peca.casa) {
+    const { w, h } = aulaExpAreaTamanho(config, play, previa.i)
+    for (const [x, y] of faiscaCasasDoRetangulo(previa.peca.casa[0], previa.peca.casa[1], w, h))
+      acesas.add(`${x},${y}`)
+  }
 
   const casasMarcadas = [...marks].flatMap((mark) => {
     const [, x, y] = /^casa-(\d+)-(\d+)$/.exec(mark) ?? []
@@ -193,6 +222,7 @@ function Cobrir({ config, play, disabled, marks, mode, onPlay, onDecide, onSay }
           aria-label={`Quadradinho ${y * colunas + x + 1}, ${vazia ? 'vazio' : 'coberto'}`}
           disabled={parado}
           onClick={() => tocarCasa(x, y)}
+          data-fg-alvo={acesas.has(`${x},${y}`) ? '' : undefined}
           className="p-0"
           style={{
             ...em(OX + x * C, OY + y * C, C, C),

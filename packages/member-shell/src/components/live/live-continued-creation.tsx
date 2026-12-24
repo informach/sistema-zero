@@ -5,6 +5,7 @@ import { ArrowLeft } from 'lucide-react'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { liveRequest, resolveLiveDeviceId } from '../../lib/live/client'
+import { EsperaDaFaixa } from '../estados/estados-da-faixa'
 import { LiveContinuedWorkspace } from './live-workspace'
 
 export function LiveContinuedCreation({ workspaceId }: { workspaceId: string }) {
@@ -59,7 +60,7 @@ export function LiveContinuedCreation({ workspaceId }: { workspaceId: string }) 
       {workspace && deviceId ? (
         <LiveContinuedWorkspace workspace={workspace} deviceId={deviceId} onError={setError} />
       ) : !error ? (
-        <p role="status">Abrindo sua criação…</p>
+        <EsperaDaFaixa ferramenta="estudio" lugar="parte" frase="Abrindo a sua criação" />
       ) : null}
     </div>
   )

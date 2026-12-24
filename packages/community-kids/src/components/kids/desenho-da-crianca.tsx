@@ -52,12 +52,20 @@ type EstadoDoDesenho = 'livre' | 'guardando' | 'guardado' | 'erro'
 export function DesenhoNoFim({
   lessonId,
   viewerId,
+  dentro,
 }: {
   lessonId: string
   viewerId: string | null
+  /**
+   * Dentro do cartão do "Conte o que você mudou" (Explorador, 24/12/2026): quem abre e fecha é o
+   * botão Desenhar de lá, e aqui ficam só o quadro e o desenho guardado.
+   */
+  dentro?: { aberto: boolean; onAberto: (aberto: boolean) => void }
 }) {
   const [salvo, setSalvo] = useState<LessonLearnerDrawingView | null>(null)
-  const [aberto, setAberto] = useState(false)
+  const [abertoAqui, setAbertoAqui] = useState(false)
+  const aberto = dentro ? dentro.aberto : abertoAqui
+  const setAberto = dentro ? dentro.onAberto : setAbertoAqui
   const [vazio, setVazio] = useState(true)
   const [estado, setEstado] = useState<EstadoDoDesenho>('livre')
   const quadro = useRef<QuadroDeDesenhoHandle | null>(null)
@@ -93,9 +101,15 @@ export function DesenhoNoFim({
     }
   }
 
+  if (dentro && !aberto && !salvo) return null
   return (
-    <section className="fx-carta flex w-full max-w-3xl flex-col gap-3 p-5" aria-label="Desenhar">
-      <h3 className="font-black text-lg">Ou desenhe o que mudou</h3>
+    <section
+      className={
+        dentro ? 'flex flex-col gap-3' : 'fx-carta flex w-full max-w-3xl flex-col gap-3 p-5'
+      }
+      aria-label="Desenhar"
+    >
+      {dentro ? null : <h3 className="font-black text-lg">Ou desenhe o que mudou</h3>}
       {aberto ? (
         <>
           <QuadroDeDesenho
@@ -145,23 +159,25 @@ export function DesenhoNoFim({
               className="w-full max-w-sm rounded-2xl bg-white shadow-[inset_0_0_0_2px_var(--sz-line)]"
             />
           ) : null}
-          <button
-            type="button"
-            onClick={() => {
-              setVazio(true)
-              setEstado('livre')
-              setAberto(true)
-            }}
-            className="fx-botao fx-botao--branco flex min-h-11 items-center gap-3 px-4 text-base"
-          >
-            <span
-              aria-hidden
-              className="grid size-11 place-items-center rounded-full bg-[#6d3bf5] text-white"
+          {dentro ? null : (
+            <button
+              type="button"
+              onClick={() => {
+                setVazio(true)
+                setEstado('livre')
+                setAberto(true)
+              }}
+              className="fx-botao fx-botao--branco flex min-h-11 items-center gap-3 px-4 text-base"
             >
-              <Pencil className="size-6" />
-            </span>
-            {salvo ? 'Desenhar de novo' : 'Desenhar'}
-          </button>
+              <span
+                aria-hidden
+                className="grid size-11 place-items-center rounded-full bg-[#6d3bf5] text-white"
+              >
+                <Pencil className="size-6" />
+              </span>
+              {salvo ? 'Desenhar de novo' : 'Desenhar'}
+            </button>
+          )}
           {estado === 'guardado' ? (
             <span role="status" className="font-bold text-(--sz-ink-muted) text-sm">
               Desenho guardado.

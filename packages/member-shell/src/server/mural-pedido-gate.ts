@@ -1,3 +1,5 @@
+import { ageInFullYears } from '@sistemazero/core/age-bands'
+import type { RevisaoMural } from '@sistemazero/core/mural/pedidos'
 import {
   LiberacaoDoMuralSchema,
   muralExigePedido,
@@ -13,10 +15,18 @@ const perfilDaSessao = z.object({
 })
 
 export interface MuralPedidoGate {
+  idade?(profileId: string, signal: AbortSignal): Promise<number | null>
   exigePedido(profileId: string, signal?: AbortSignal): Promise<boolean>
   /** O pedido aprovado (ainda sem publicar) do projeto; `null` quando não há. Falha = lança. */
-  pedir(projetoId: string, titulo: string, signal: AbortSignal): Promise<void>
-  pedidoAprovado(projetoId: string, signal?: AbortSignal): Promise<string | null>
+  pedir(
+    projetoId: string,
+    titulo: string,
+    signal: AbortSignal,
+    revisao?: RevisaoMural,
+    aviso?: string,
+    capa?: string | null,
+  ): Promise<void> | Promise<import('@sistemazero/core/mural/pedidos').PedidoMural>
+  pedidoAprovado(projetoId: string, signal?: AbortSignal, versao?: string): Promise<string | null>
   /** A publicação entrou no Mural: o pedido vira publicado (melhor esforço). */
   publicado(pedidoId: string, playId: string): Promise<void>
 }
@@ -30,16 +40,22 @@ export class MuralPedidoIndisponivelError extends Error {
 export function createMuralPedidoGate(
   gatewayFetch: (path: string, opts: CallOpts) => Promise<GatewayResponse>,
 ): MuralPedidoGate {
+  async function nascimento(profileId: string, signal?: AbortSignal) {
+    // A mesma sessão que vai publicar. Nunca use a faixa visual ou a data do formulário.
+    const result = await gatewayFetch('/auth/me', { method: 'GET', signal, timeoutMs: 3000 })
+    const parsed = perfilDaSessao.safeParse(result.status === 200 ? result.body : null)
+    if (!parsed.success || parsed.data.profile.id !== profileId)
+      throw new MuralPedidoIndisponivelError()
+    return parsed.data.profile.birthDate
+  }
   return {
-    async exigePedido(profileId, signal) {
-      // A mesma sessão que vai publicar. Nunca use a faixa visual ou a data do formulário.
-      const result = await gatewayFetch('/auth/me', { method: 'GET', signal, timeoutMs: 3000 })
-      const parsed = perfilDaSessao.safeParse(result.status === 200 ? result.body : null)
-      if (!parsed.success || parsed.data.profile.id !== profileId)
-        throw new MuralPedidoIndisponivelError()
-      return muralExigePedido(parsed.data.profile.birthDate, saoPauloDayKey())
+    async idade(profileId, signal) {
+      return ageInFullYears((await nascimento(profileId, signal)) ?? '', saoPauloDayKey())
     },
-    async pedir(projetoId, titulo, signal) {
+    async exigePedido(profileId, signal) {
+      return muralExigePedido(await nascimento(profileId, signal), saoPauloDayKey())
+    },
+    async pedir(projetoId, titulo, signal, revisao, aviso, capa) {
       const result = await gatewayFetch('/members/mural/pedidos', {
         method: 'POST',
         body: {
@@ -47,15 +63,21 @@ export function createMuralPedidoGate(
           titulo: titulo.trim().slice(0, PEDIDO_MURAL_TITULO_MAX),
           combinados: true,
           descricao: null,
-          capa: null,
+          capa: capa ?? null,
+          ...(revisao ? { revisao, aviso } : {}),
         },
         signal,
       })
       const parsed = PedidoMuralCriadoSchema.safeParse(result.status === 200 ? result.body : null)
-      if (!parsed.success || parsed.data.pedido.projetoId !== projetoId)
+      if (
+        !parsed.success ||
+        parsed.data.pedido.projetoId !== projetoId ||
+        (aviso && parsed.data.pedido.playId !== aviso)
+      )
         throw new MuralPedidoIndisponivelError()
+      return parsed.data.pedido
     },
-    async pedidoAprovado(projetoId, signal) {
+    async pedidoAprovado(projetoId, signal, versao) {
       const result = await gatewayFetch('/members/mural/pedidos/liberacao', {
         method: 'GET',
         query: { projetoId },
@@ -63,7 +85,7 @@ export function createMuralPedidoGate(
       })
       const parsed = LiberacaoDoMuralSchema.safeParse(result.status === 200 ? result.body : null)
       if (!parsed.success) throw new MuralPedidoIndisponivelError()
-      return parsed.data.liberado ? parsed.data.pedidoId : null
+      return parsed.data.liberado && parsed.data.versao === versao ? parsed.data.pedidoId : null
     },
     async publicado(pedidoId, playId) {
       await gatewayFetch(`/members/mural/pedidos/${encodeURIComponent(pedidoId)}/publicado`, {

@@ -210,7 +210,7 @@ describe('revisão do C3b: o player de casa do perfil assumido da escola', () =>
     globalThis.fetch = stub(false)
     const broken = render(tree())
     await waitFor(() =>
-      expect(screen.queryAllByText(/Não conseguimos recuperar de onde você parou/).length).toBe(1),
+      expect(screen.queryAllByText(/Não deu para carregar seu progresso/).length).toBe(1),
     )
     broken.unmount()
     calls.length = 0
@@ -221,7 +221,7 @@ describe('revisão do C3b: o player de casa do perfil assumido da escola', () =>
       expect(screen.queryAllByText('Desenhe a luz do farol do seu jeito.').length).toBe(1),
     )
     expect(calls.includes(data.HOME_LESSON_PATH)).toBe(true)
-    expect(screen.queryAllByText(/Não conseguimos recuperar de onde você parou/).length).toBe(0)
+    expect(screen.queryAllByText(/Não deu para carregar seu progresso/).length).toBe(0)
   })
 
   test('a página da prova de casa: o bloco do Pinta monta e lê o rascunho no BFF canônico, com as duas provas da sessão', async () => {

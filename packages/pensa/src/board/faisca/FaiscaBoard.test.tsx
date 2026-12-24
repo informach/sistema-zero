@@ -642,11 +642,11 @@ describe('no PensaBoardApp', () => {
   })
 
   test('fora da Faísca, o quadro livre de sempre', async () => {
-    setup('explorador')
-    await waitFor(() =>
-      expect(screen.queryByRole('button', { name: 'Nova ideia' }) !== null).toBe(true),
-    )
-    fireEvent.click(screen.getByRole('button', { name: 'Nova ideia' }))
+    // Desde 24/12/2026 a galeria do Explorador é outra; o quadro aberto não mudou.
+    setup('explorador', oldStarter())
+    const continuar = { name: 'Continuar Minha ideia' }
+    await waitFor(() => expect(screen.queryByRole('button', continuar) !== null).toBe(true))
+    fireEvent.click(screen.getByRole('button', continuar))
     await waitFor(() =>
       expect(screen.queryByRole('region', { name: 'Ferramentas do quadro' }) !== null).toBe(true),
     )

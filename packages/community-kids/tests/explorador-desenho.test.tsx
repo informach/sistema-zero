@@ -121,17 +121,16 @@ test('sem a conta: a tela diz e o quadro continua aberto para tentar de novo', a
   expect(view.queryByRole('img', { name: 'Seu desenho guardado' }) === null).toBe(true)
 })
 
-test('o "Conte o que você mudou" só oferece o desenho com `desenhar`; sem perfil, nada', () => {
+test('o "Conte o que você mudou" abre o desenho no próprio cartão; sem perfil, nada', () => {
   servidor(() => Response.json({ lessonId: AULA, drawing: null }))
-  const semDesenho = render(
+  const comDesenho = render(
     <ExploradorConte lessonId={AULA} viewerId="v" contexto="Aula" voz={false} />,
   )
-  expect(semDesenho.queryByRole('button', { name: 'Desenhar' }) === null).toBe(true)
-  semDesenho.unmount()
-  const comDesenho = render(
-    <ExploradorConte lessonId={AULA} viewerId="v" contexto="Aula" voz={false} desenhar />,
-  )
-  expect(comDesenho.getByRole('button', { name: 'Desenhar' })).toBeTruthy()
+  const desenhar = comDesenho.getByRole('button', { name: 'Desenhar' })
+  expect(comDesenho.queryByRole('button', { name: 'Seu desenho' }) === null).toBe(true)
+  fireEvent.click(desenhar)
+  expect(desenhar.getAttribute('aria-expanded')).toBe('true')
+  expect(comDesenho.getByRole('button', { name: 'Seu desenho' })).toBeTruthy()
   expect(comDesenho.getByLabelText('Conte o que você mudou')).toBeTruthy()
   comDesenho.unmount()
   const semPerfil = render(<DesenhoNoFim lessonId={AULA} viewerId={null} />)

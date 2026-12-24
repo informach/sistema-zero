@@ -17,6 +17,7 @@ import {
 import { ArquitetoTrilha } from '../../src/components/kids/arquiteto/arquiteto-trilha'
 import { TrackExplorer } from '../../src/components/kids/band-tracks/track-explorer'
 import { ExploradorHome } from '../../src/components/kids/explorador/explorador-home'
+import { ExploradorInicio } from '../../src/components/kids/explorador/explorador-inicio'
 import { ChameUmAdulto } from '../../src/components/kids/faisca/chame-um-adulto'
 import { FaiscaApoios } from '../../src/components/kids/faisca/faisca-apoios'
 import {
@@ -28,13 +29,13 @@ import { FaiscaCriar, type FaiscaEscolha } from '../../src/components/kids/faisc
 import { FaiscaCursoHeroi } from '../../src/components/kids/faisca/faisca-curso-heroi'
 import { FaiscaEspacoTopo } from '../../src/components/kids/faisca/faisca-espaco'
 import {
-  FaiscaEspera,
   FaiscaNaoAbriu,
   FaiscaPedacoNaoVeio,
   FaiscaVazio,
 } from '../../src/components/kids/faisca/faisca-estados'
 import { FaiscaTrilha } from '../../src/components/kids/faisca/faisca-trilha'
 import { AprenderLista } from '../../src/components/kids/faixa/aprender-faixa'
+import { EsperaDaPlataforma } from '../../src/components/kids/faixa/esperas'
 import { FamilyWatchNotice } from '../../src/components/kids/family-watch-notice'
 import { FocusModeProvider } from '../../src/components/kids/focus-mode'
 import { FaiscaHome } from '../../src/components/kids/home/faisca-home'
@@ -435,7 +436,73 @@ function Fixture() {
                         viewerId={viewerId}
                         jaProgramou={state === 'start' ? 'blocos' : undefined}
                       />
-                    ) : band === 'explorador' || band === 'construtor' ? (
+                    ) : band === 'explorador' ? (
+                      <ExploradorInicio
+                        greetName="Lia"
+                        pintaAvailable
+                        model={model}
+                        creations={sources.creations.flatMap((read) => read.items)}
+                        partes={
+                          state === 'resume'
+                            ? []
+                            : [
+                                { titulo: 'Veja', estado: 'feito' },
+                                { titulo: 'Mude', estado: 'agora' },
+                                { titulo: 'Teste', estado: 'depois' },
+                                { titulo: 'Conte', estado: 'depois' },
+                              ]
+                        }
+                        numeros={{
+                          dias: 4,
+                          semana: [true, true, true, true, false, false, false],
+                          hoje: 3,
+                          moedas: 120,
+                          xp: 340,
+                          mostrarDias: true,
+                        }}
+                        missoes={[
+                          {
+                            slug: 'aula',
+                            cadence: 'daily',
+                            goalType: 'lesson_complete',
+                            target: 1,
+                            progress: 1,
+                            completed: true,
+                            claimed: false,
+                            rewardXp: 10,
+                            rewardCoins: 5,
+                            periodKey: 'd',
+                          },
+                          {
+                            slug: 'quiz',
+                            cadence: 'daily',
+                            goalType: 'quiz_passed',
+                            target: 2,
+                            progress: 1,
+                            completed: false,
+                            claimed: false,
+                            rewardXp: 10,
+                            rewardCoins: 5,
+                            periodKey: 'd',
+                          },
+                        ]}
+                        liga={{
+                          tier: 'bronze',
+                          weekKey: 'w:2026-12-07',
+                          promotionCount: 7,
+                          relegationCount: 0,
+                          entries: [],
+                          myPosition: 5,
+                        }}
+                        rankingShown
+                        viewerId={viewerId}
+                        priorBlocks={undefined}
+                        criacoesFalharam={false}
+                        live={null}
+                        novidade={null}
+                        avisoFamilia={false}
+                      />
+                    ) : band === 'construtor' ? (
                       <ExploradorHome
                         faixa={band}
                         greetName="Lia"
@@ -488,10 +555,10 @@ function Fixture() {
                           },
                         ]}
                         liga={{
-                          tier: band === 'construtor' ? 'prata' : 'bronze',
+                          tier: 'prata',
                           weekKey: 'w:2026-12-07',
                           promotionCount: 7,
-                          relegationCount: band === 'construtor' ? 2 : 0,
+                          relegationCount: 2,
                           entries: [],
                           myPosition: 5,
                         }}
@@ -569,9 +636,10 @@ function EstadosFixture({ state }: { state: string | null }) {
     )
   return (
     <div className="flex min-h-[34rem] flex-col">
-      <FaiscaEspera
-        ferramenta={state === 'demorando' ? 'estudio' : 'pinta'}
-        zappy={state === 'aula'}
+      <EsperaDaPlataforma
+        faixa={band}
+        momento={state === 'demorando' ? 'estudio' : 'pinta'}
+        lugar={state === 'aula' ? 'parte' : 'tela'}
         tentarDeNovo={() => {}}
       />
     </div>

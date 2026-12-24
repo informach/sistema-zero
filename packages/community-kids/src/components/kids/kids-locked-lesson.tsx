@@ -1,7 +1,51 @@
-import { Lock } from 'lucide-react'
+import { Lock, Play } from 'lucide-react'
 import Link from 'next/link'
+import { ExploradorRecado, Ladrilho, VoltarPara } from './explorador/pagina'
+import { FaiscaBotao } from './faisca/faisca-parts'
 import { KidsRecado } from './kids-recado'
 import { KidsMascot } from './mascot'
+
+/**
+ * A aula trancada do Explorador (24/12/2026, prancha AulaTrancada): o número da aula que falta e o
+ * caminho direto para ela.
+ */
+export function AulaTrancadaDoExplorador({
+  courseHref,
+  courseTitle,
+  numero,
+  anterior,
+}: {
+  courseHref: string
+  courseTitle: string
+  numero: number | null
+  anterior: { numero: number; href: string } | null
+}) {
+  return (
+    <div className="flex flex-col gap-6">
+      <VoltarPara href={courseHref} rotulo={courseTitle} />
+      <ExploradorRecado
+        id="aula-trancada"
+        nivel={1}
+        pose="speaking"
+        acima={<Ladrilho icone={Lock} cor="#46536e" className="size-16" />}
+        titulo={
+          anterior && numero
+            ? `A aula ${numero} abre quando você terminar a aula ${anterior.numero}.`
+            : 'Esta aula abre quando você terminar a de antes.'
+        }
+      >
+        <FaiscaBotao
+          href={anterior?.href ?? courseHref}
+          amarelo
+          className="fx-botao--ex"
+          icone={<Play className="size-6" fill="currentColor" aria-hidden />}
+        >
+          {anterior ? `Voltar para a aula ${anterior.numero}` : 'Voltar ao curso'}
+        </FaiscaBotao>
+      </ExploradorRecado>
+    </div>
+  )
+}
 
 /**
  * Recado gentil quando a criança tenta abrir uma aula travada (members → 423):

@@ -388,7 +388,7 @@ function PensaBlockSession({
         ) : (
           <EsperaDaFaixa
             ferramenta="pensa"
-            zappy
+            lugar="parte"
             padrao={
               <div role="status" className="flex items-center gap-2 p-4">
                 <Spinner />

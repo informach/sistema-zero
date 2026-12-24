@@ -66,6 +66,8 @@ import {
 } from '../../lib/live/schedule'
 import { learnerSectionControl } from '../../lib/live/sections'
 import { sessionFetch } from '../../lib/session-fetch'
+import { EsperaDaFaixa } from '../estados/estados-da-faixa'
+import { FimDaOficina, PrepararOficina } from './live-explorador'
 import { LiveGuidancePointer } from './live-guidance'
 import { AddToCalendarButton, ReviewDeadlineChip, useDeviceCheck } from './live-journey'
 import { LegacyCohortNotice } from './live-legacy-notice'
@@ -157,6 +159,7 @@ export function LiveLearnerRoom({
   onOutline(outline: LiveLessonOutline): void
 }) {
   const [panel, setPanel] = useState<'chat' | 'materials' | null>(null)
+  const options = useLiveRoomOptions()
   const { card } = skin(room)
   if (!room)
     return (
@@ -170,9 +173,7 @@ export function LiveLearnerRoom({
             </Button>
           </div>
         ) : (
-          <p role="status" className={`${card} p-6 font-semibold`}>
-            Abrindo seu encontro…
-          </p>
+          <EsperaDaFaixa ferramenta="oficina" />
         )}
       </div>
     )
@@ -182,6 +183,26 @@ export function LiveLearnerRoom({
   const teacherName = teacherNameOf(room)
   const ended = state === 'ended' || state === 'cancelled'
   const showError = error ?? connectionError
+  const porta = doorCopy(room, teacherName, takeover, room.access.status === 'scheduled')
+  if (
+    options.explorador &&
+    !joined &&
+    !ended &&
+    porta.canJoin &&
+    !liveRoomIsOnsite(room) &&
+    (room.access.canOpen || room.access.canEnterLobby)
+  )
+    return (
+      <PrepararOficina
+        avatarPhotoUrl={options.explorador.avatarPhotoUrl}
+        encontro={room.session.title}
+        aviso={takeover ? `${porta.title}. ${porta.text}` : null}
+        erro={showError}
+        ocupado={busy || stale || !deviceId}
+        rotulo={takeover ? 'Continuar aqui' : 'Entrar na oficina'}
+        onEntrar={onJoin}
+      />
+    )
   return (
     <div className="sz-live-room mx-auto w-full max-w-[1600px] space-y-5">
       <LiveGuidancePointer
@@ -230,7 +251,30 @@ export function LiveLearnerRoom({
         <ExpiredMeeting room={room} />
       ) : (
         <>
-          {ended ? <MeetingEnd room={room} /> : null}
+          {ended ? (
+            options.explorador && state === 'ended' ? (
+              <FimDaOficina
+                teacherName={teacherName}
+                quando={friendlyDay(
+                  room.occurrence?.startsAt ?? room.session.startsAt,
+                  room.cohort.timeZone,
+                )}
+                ate={friendlyDay(room.access.endsAt, room.cohort.timeZone)}
+                gravacao={
+                  liveRoomIsOnsite(room)
+                    ? 'presencial'
+                    : room.access.canWatchRecording
+                      ? 'pronta'
+                      : room.occurrence?.recording.state === 'failed' ||
+                          room.occurrence?.recording.state === 'empty'
+                        ? 'sem'
+                        : 'chegando'
+                }
+              />
+            ) : (
+              <MeetingEnd room={room} />
+            )
+          ) : null}
           {/* A porta da sala mora DENTRO do palco (16:9): entrar troca o que está no palco, sem
               nada pular na página. */}
           <LessonRoom

@@ -1,5 +1,7 @@
 'use client'
 
+import { type AgeBand, isAgeBand } from '@sistemazero/core/age-bands'
+import type { RetomarAulaProps } from '@sistemazero/member-shell/components/estados/cartao-de-espera'
 import {
   type EsperaDaFaixaProps,
   type EstadosDaFaixa,
@@ -9,8 +11,10 @@ import {
 } from '@sistemazero/member-shell/components/estados/estados-da-faixa'
 import { createContext, type ReactNode, useContext, useSyncExternalStore } from 'react'
 import { type BandVisual, bandVisual } from '@/lib/band-visual'
-import { FaiscaEspera, FaiscaNaoAbriu, FERRAMENTA_DO_ESTADO } from '../faisca/faisca-estados'
+import { FERRAMENTA_DO_ESTADO } from '../faisca/faisca-estados'
 import { FaiscaSelo } from '../faisca/faisca-selo'
+import { usePlatformBand } from '../platform-supports'
+import { EsperaDaPlataforma, NaoAbriuNaPlataforma, RetomarNaPlataforma } from './esperas'
 
 /**
  * A faixa dos estados de espera e de falha (canvas "Estados da Faísca", 16/12/2026).
@@ -20,16 +24,10 @@ import { FaiscaSelo } from '../faisca/faisca-selo'
  * faixa (a espera de sempre) e a troca acontece quando o menu marca a raiz, sem diferença na
  * hidratação. Na aula, a faixa da aula (`FaixaDaAula`, a das ferramentas), que pode ser outra.
  */
-const FaixaDaAulaContexto = createContext<BandVisual | null | undefined>(undefined)
+const FaixaDaAulaContexto = createContext<AgeBand | null | undefined>(undefined)
 
-export function FaixaDaAula({
-  visual,
-  children,
-}: {
-  visual: BandVisual | null
-  children: ReactNode
-}) {
-  return <FaixaDaAulaContexto.Provider value={visual}>{children}</FaixaDaAulaContexto.Provider>
+export function FaixaDaAula({ band, children }: { band: AgeBand | null; children: ReactNode }) {
+  return <FaixaDaAulaContexto.Provider value={band}>{children}</FaixaDaAulaContexto.Provider>
 }
 
 function assinarRaiz(avisar: () => void): () => void {
@@ -49,26 +47,51 @@ function faixaDaRaiz(): string | null {
 export function useFaixaDosEstados(): BandVisual | null {
   const daAula = useContext(FaixaDaAulaContexto)
   const daRaiz = useSyncExternalStore(assinarRaiz, faixaDaRaiz, () => null)
-  if (daAula !== undefined) return daAula
+  if (daAula !== undefined) return bandVisual(daAula)
   return bandVisual(daRaiz as Parameters<typeof bandVisual>[0])
 }
 
-function EsperaKids({ ferramenta, padrao, zappy }: EsperaDaFaixaProps) {
-  const visual = useFaixaDosEstados()
-  return visual === 'faisca' ? <FaiscaEspera ferramenta={ferramenta} zappy={zappy} /> : padrao
+/**
+ * A faixa completa (as sete) das esperas e das falhas: a da aula; nas páginas, a do
+ * `PlatformSupports`, que o servidor já conhece (a tela certa aparece no primeiro quadro); fora
+ * dele, a da raiz. `null`: sem faixa.
+ */
+export function useFaixaDasEsperas(): AgeBand | null {
+  const daAula = useContext(FaixaDaAulaContexto)
+  const daPlataforma = usePlatformBand()
+  const daRaiz = useSyncExternalStore(assinarRaiz, faixaDaRaiz, () => null)
+  if (daAula !== undefined) return daAula
+  return daPlataforma ?? (isAgeBand(daRaiz) ? daRaiz : null)
 }
 
-function NaoAbriuKids({ ferramenta, titulo, detalhe, tentarDeNovo, padrao }: NaoAbriuDaFaixaProps) {
-  const visual = useFaixaDosEstados()
-  if (visual !== 'faisca') return padrao
+function EsperaKids({ ferramenta, frase, lugar, capa }: EsperaDaFaixaProps) {
+  const faixa = useFaixaDasEsperas()
+  return (
+    <EsperaDaPlataforma
+      faixa={faixa}
+      momento={ferramenta}
+      frase={frase}
+      lugar={lugar}
+      capa={capa}
+    />
+  )
+}
+
+function NaoAbriuKids({ ferramenta, titulo, detalhe, tentarDeNovo }: NaoAbriuDaFaixaProps) {
+  const faixa = useFaixaDasEsperas()
   const dados = FERRAMENTA_DO_ESTADO[ferramenta ?? 'jogo']
   return (
-    <FaiscaNaoAbriu
+    <NaoAbriuNaPlataforma
+      faixa={faixa}
       titulo={titulo ?? dados.naoAbriu}
       detalhe={detalhe ?? dados.guardado}
       tentarDeNovo={tentarDeNovo}
     />
   )
+}
+
+function RetomarKids(props: RetomarAulaProps) {
+  return <RetomarNaPlataforma {...props} faixa={useFaixaDasEsperas()} />
 }
 
 /** O selo de salvar do bloco da aula: a nuvem grande da Faísca ou a pílula de sempre. */
@@ -77,7 +100,12 @@ function SeloKids(props: SeloDeSalvarDaFaixaProps) {
   return visual === 'faisca' ? <FaiscaSelo {...props} /> : props.padrao
 }
 
-const ESTADOS: EstadosDaFaixa = { Espera: EsperaKids, NaoAbriu: NaoAbriuKids, Selo: SeloKids }
+const ESTADOS: EstadosDaFaixa = {
+  Espera: EsperaKids,
+  NaoAbriu: NaoAbriuKids,
+  Retomar: RetomarKids,
+  Selo: SeloKids,
+}
 
 /** Liga os estados da faixa para o member-shell (editores, blocos da aula). Mora no layout `(app)`. */
 export function EstadosDaFaixaKids({ children }: { children: ReactNode }) {

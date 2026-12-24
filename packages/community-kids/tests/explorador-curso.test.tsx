@@ -72,7 +72,7 @@ test('o que o curso dá: 10 XP por aula mais os baús, as moedas dos baús e o c
 })
 
 test('a tela: o Continuar vai à aula de agora e as trancadas não são links', () => {
-  const view = render(<ExploradorCurso course={curso()} />)
+  const view = render(<ExploradorCurso course={curso()} faixa="construtor" />)
   expect(view.getByRole('heading', { level: 1, name: 'Repete três vezes' })).toBeTruthy()
   expect(view.getByRole('link', { name: /Continuar/ }).getAttribute('href')).toBe(
     '/cursos/repete-tres-vezes/aulas/b',

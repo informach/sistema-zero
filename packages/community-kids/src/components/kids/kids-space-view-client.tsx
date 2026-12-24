@@ -17,15 +17,19 @@ import type {
   HubSpaceView,
   HubThreadView,
 } from '@/lib/types'
+import { EspacoDoExplorador } from './explorador/convivio-espaco'
+import { EspacoNaoVeio } from './explorador/convivio-fechado'
+import type { ConvivioComum, ConvivioExplorador } from './explorador/convivio-tipos'
 import { KidsLockedSpace } from './kids-locked-space'
 import { KidsSpaceContent, type KidsSpaceContentProps } from './kids-space-content'
 import { ComunidadeDaFaixa } from './kids-space-detail'
 import { KidsSpaceReadError } from './kids-space-read-error'
-import { AuthorBadge, type AuthorItem, displayAuthor, toggleReaction } from './space-author'
+import { AuthorBadge, type AuthorItem, displayAuthor } from './space-author'
 import { pickInitialChannel } from './space-channel'
 import { postingError } from './space-posting-error'
 import { useKidsSpaceReport } from './use-kids-space-report'
 import { useKidsStudioRemix } from './use-kids-studio-remix'
+import { useSpaceReactions } from './use-space-reactions'
 import { useMuralFilters, useThreadPages } from './use-thread-pages'
 
 /** Modo de apresentação: fórum (Clube — conversa) ou vitrine (Mural — cards de projeto). */
@@ -55,6 +59,7 @@ export function KidsSpaceViewClient({
   parentOffView,
   construtor = false,
   faixa = null,
+  convivio = null,
   mostrarNoMural = null,
 }: {
   slug: string
@@ -102,12 +107,18 @@ export function KidsSpaceViewClient({
   /** A faixa da proposta visual: o espaço no desenho `fx-*` (redesenho por faixa). */
   faixa?: BandVisual | null
   /**
-   * O "Mostrar uma criação" do Mural do Explorador (pedido ao adulto, 11/12/2026), montado pela
-   * página. `null` = o publicar de sempre.
+   * O Mural e o Clube próprios do Explorador (24/12/2026), com o que a página leu no servidor. A
+   * equipe segue na tela de sempre. `null` = as telas das outras faixas.
+   */
+  convivio?: ConvivioComum | ConvivioExplorador | null
+  /**
+   * O "Mostrar uma criação" das outras faixas quando a idade pede o sim de um adulto (24/12/2026).
+   * `null` = o publicar de sempre. O Explorador tem o dele no `convivio`.
    */
   mostrarNoMural?: ReactNode
 }) {
   const isWall = mode === 'wall'
+  const proprio = faixa === 'explorador' && !isStaff ? convivio : null
   const [space, setSpace] = useState<HubSpaceView | null>(null)
   const [channels, setChannels] = useState<HubChannelView[]>([])
   const [channel, setChannel] = useState<HubChannelView | null>(null)
@@ -139,7 +150,7 @@ export function KidsSpaceViewClient({
   const [replyBody, setReplyBody] = useState('')
   const [replyAttachments, setReplyAttachments] = useState<UploadedAttachment[]>([])
 
-  const filters = useMuralFilters(turma)
+  const filters = useMuralFilters(turma, proprio ? 'recent' : 'activity')
   const { sort, origin } = filters
   // A lista de tópicos: cada recarga (canal, filtro) é uma VEZ nova (ver `useThreadPages`).
   const audienceChanged = useCallback(() => {
@@ -161,23 +172,21 @@ export function KidsSpaceViewClient({
     primeiroComentario,
     origin,
   )
-  const { threads, restart: restartThreads, isTurn, showFirstPage, firstPageQuery } = threadPages
+  const {
+    threads,
+    restart: restartThreads,
+    isTurn,
+    showFirstPage,
+    firstPageQuery,
+    patch: patchThread,
+  } = threadPages
   const [commentsCursor, setCommentsCursor] = useState<string | null>(null)
   const [commentsHasMore, setCommentsHasMore] = useState(false)
   const [loadingMoreComments, setLoadingMoreComments] = useState(false)
 
-  const { onReport, report: reportProps } = useKidsSpaceReport()
+  const { onReport, report: reportProps } = useKidsSpaceReport(proprio !== null)
 
-  // Refs espelham o estado p/ os callbacks de reação/denúncia ficarem com
-  // IDENTIDADE ESTÁVEL (deps vazias) — sem isso, um toque numa reação re-renderiza
-  // TODA a thread (cada comentário re-parseia o markdown). Com `react` estável +
-  // `CommentRow` memoizado, só o item tocado re-renderiza. Lidos só em handlers
-  // assíncronos (nunca durante o render), então a escrita em render é segura.
-  const threadRef = useRef(thread)
-  const commentsRef = useRef(comments)
   const commentRequestRef = useRef(0)
-  threadRef.current = thread
-  commentsRef.current = comments
 
   // Limpa a conversa junto da escolha do canal. Um efeito passivo pode rodar
   // depois que o botão já recebeu um clique e fechar o formulário recém-aberto.
@@ -364,6 +373,8 @@ export function KidsSpaceViewClient({
     setComments([])
     setCommentsCursor(null)
     setCommentsHasMore(false)
+    // O jogo que só se joga não tem conversa para buscar.
+    if (t.gameOnly) return
     await loadComments(t.id, () => commentRequestRef.current === requestId)
   }
 
@@ -475,46 +486,19 @@ export function KidsSpaceViewClient({
     }
   }
 
-  const react = useCallback(
-    async (target: 'threads' | 'comments', id: string, emoji: string, mine: boolean) => {
-      // Otimismo local: alterna a reação na hora e SÓ desfaz se o servidor recusar. O rollback é
-      // POR ITEM (id) — restaurar o array inteiro descartaria reações simultâneas de OUTROS itens
-      // (toques sobrepostos num segundo comentário enquanto o primeiro ainda está no ar).
-      let revert: () => void = () => {}
-      if (target === 'threads') {
-        const prevReactions = threadRef.current?.id === id ? threadRef.current.reactions : null
-        if (!prevReactions) return
-        revert = () => setThread((t) => (t && t.id === id ? { ...t, reactions: prevReactions } : t))
-        setThread((t) =>
-          t && t.id === id ? { ...t, reactions: toggleReaction(t.reactions, emoji, mine) } : t,
-        )
-      } else {
-        const prevReactions = commentsRef.current.find((c) => c.id === id)?.reactions ?? null
-        if (!prevReactions) return
-        revert = () =>
-          setComments((cs) => cs.map((c) => (c.id === id ? { ...c, reactions: prevReactions } : c)))
-        setComments((cs) =>
-          cs.map((c) =>
-            c.id === id ? { ...c, reactions: toggleReaction(c.reactions, emoji, mine) } : c,
-          ),
-        )
-      }
-      try {
-        if (mine) {
-          await apiSend(`/api/hub/${target}/${enc(id)}/reactions/${enc(emoji)}`, 'DELETE')
-        } else {
-          await apiSend(`/api/hub/${target}/${enc(id)}/reactions`, 'POST', { emoji })
-        }
-      } catch (err) {
-        revert()
-        toast.error((err as ApiError).message ?? 'Não consegui reagir.')
-      }
-    },
-    [],
-  )
+  const react = useSpaceReactions({
+    thread,
+    listed: useMemo(() => [...threads, ...challengeThreads], [threads, challengeThreads]),
+    comments,
+    setThread,
+    setShelf: setChallengeThreads,
+    patchThread,
+    setComments,
+  })
 
   if (loading) return <KidsSpaceSkeleton isWall={isWall} />
   if (unavailable) {
+    if (proprio) return <EspacoNaoVeio lugar={isWall ? 'mural' : 'clube'} onTentar={retryLoad} />
     return unavailableTitle ? (
       <KidsAccessUnavailable title={unavailableTitle} onRetry={retryLoad} />
     ) : (
@@ -539,6 +523,8 @@ export function KidsSpaceViewClient({
       </>
     )
   }
+  if (!space && proprio)
+    return <EspacoNaoVeio lugar={isWall ? 'mural' : 'clube'} onTentar={retryLoad} />
   if (!space) return <p className="px-4 py-8 text-muted-foreground">Espaço não encontrado.</p>
 
   const contentProps: KidsSpaceContentProps = {
@@ -613,6 +599,16 @@ export function KidsSpaceViewClient({
     report: reportProps,
     busy,
   }
+
+  if (proprio)
+    return (
+      <EspacoDoExplorador
+        conteudo={contentProps}
+        convivio={proprio}
+        onRecarregar={() => contentProps.feed.onRetry?.()}
+        onRecarregarRespostas={loadComments}
+      />
+    )
 
   return (
     <ComunidadeDaFaixa faixa={faixa} construtor={construtor}>

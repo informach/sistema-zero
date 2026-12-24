@@ -177,6 +177,7 @@ export function OuvirQueConta({
 /** A barra de cima: sair, a prova, as bolinhas de progresso e o Ouvir (amarelo). */
 export function BarraDoSimulado({
   retrato,
+  olho = 'Simulado do Explorador',
   titulo,
   contador,
   contadorLongo,
@@ -188,6 +189,8 @@ export function BarraDoSimulado({
   saindo,
 }: Readonly<{
   retrato: boolean
+  /** O nome pequeno em cima do título (no computador). */
+  olho?: string
   titulo: string
   contador: string | null
   contadorLongo: string
@@ -275,7 +278,7 @@ export function BarraDoSimulado({
             letterSpacing: '.06em',
           }}
         >
-          Simulado do Explorador
+          {olho}
         </span>
         <strong style={{ ...BALOO, fontSize: 28, color: T.tinta }}>{titulo}</strong>
       </div>
@@ -364,6 +367,21 @@ export function ConteudoDaAlternativa({
   )
 }
 
+/** A alternativa que é uma frase (Computação): quebra em linhas, sempre na mesma letra. */
+export function FraseDaAlternativa({
+  texto,
+  tamanho,
+}: Readonly<{ texto: string; tamanho: number }>) {
+  return (
+    <span
+      aria-hidden="true"
+      style={{ ...BALOO, fontSize: tamanho, lineHeight: 1.12, color: T.noite }}
+    >
+      {texto}
+    </span>
+  )
+}
+
 /** Alternativa em frase não cabe no cartão estreito: a questão usa linhas largas. */
 export const alternativasEmFrase = (alternativas: readonly Alternativa[]) =>
   alternativas.some((a) => !a.visual && a.label.length > 12)
@@ -373,6 +391,7 @@ export function CartaoDaAlternativa({
   alternativa,
   marcada,
   retrato,
+  emFrases = false,
   emFrase,
   disabled,
   onEscolher,
@@ -380,11 +399,13 @@ export function CartaoDaAlternativa({
   alternativa: Alternativa
   marcada: boolean
   retrato: boolean
+  /** A alternativa é uma frase: a linha inteira, e a altura acompanha o texto. */
+  emFrases?: boolean
   emFrase?: boolean
   disabled?: boolean
   onEscolher: () => void
 }>) {
-  const linha = retrato && emFrase
+  const linha = retrato && emFrase && !emFrases
   return (
     <button
       type="button"
@@ -394,13 +415,23 @@ export function CartaoDaAlternativa({
       onClick={onEscolher}
       className="relative flex cursor-pointer items-center active:translate-y-1 disabled:cursor-default"
       style={{
-        width: retrato && !linha ? 108 : '100%',
-        height: linha ? 58 : retrato ? 92 : 86,
+        width: retrato && !linha && !emFrases ? 108 : '100%',
+        ...(emFrases
+          ? { minHeight: retrato ? 64 : 86 }
+          : { height: linha ? 58 : retrato ? 92 : 86 }),
         border: 0,
         borderRadius: retrato ? 20 : 24,
-        padding: linha ? '0 10px 0 44px' : retrato ? '20px 4px 0' : '0 16px 0 84px',
-        justifyContent: retrato && !linha ? 'center' : 'flex-start',
-        textAlign: linha ? 'left' : undefined,
+        padding: emFrases
+          ? retrato
+            ? '10px 14px 10px 58px'
+            : '12px 20px 12px 84px'
+          : linha
+            ? '0 10px 0 44px'
+            : retrato
+              ? '20px 4px 0'
+              : '0 16px 0 84px',
+        justifyContent: retrato && !linha && !emFrases ? 'center' : 'flex-start',
+        textAlign: linha || emFrases ? 'left' : undefined,
         background: marcada ? T.marcado : '#fff',
         boxShadow: marcada ? `0 0 0 5px ${T.azul}, 0 7px 0 5px ${T.degrau}` : SOMBRA_BRANCA,
       }}
@@ -410,10 +441,11 @@ export function CartaoDaAlternativa({
         className="absolute grid place-items-center"
         style={{
           ...BALOO,
-          left: retrato ? 7 : 16,
-          top: linha ? 16 : retrato ? 7 : 19,
-          width: retrato ? 26 : 48,
-          height: retrato ? 26 : 48,
+          left: retrato ? (emFrases ? 12 : 7) : 16,
+          top: emFrases ? '50%' : linha ? 16 : retrato ? 7 : 19,
+          transform: emFrases ? 'translateY(-50%)' : undefined,
+          width: retrato ? (emFrases ? 34 : 26) : 48,
+          height: retrato ? (emFrases ? 34 : 26) : 48,
           borderRadius: '50%',
           background: marcada ? T.azul : T.tinta,
           color: '#fff',
@@ -422,12 +454,16 @@ export function CartaoDaAlternativa({
       >
         {alternativa.letra}
       </span>
-      <ConteudoDaAlternativa
-        alternativa={alternativa}
-        tamanho={linha ? 40 : retrato ? 46 : 58}
-        fonte={retrato ? 30 : 40}
-        largura={retrato && !linha ? 100 : undefined}
-      />
+      {emFrases ? (
+        <FraseDaAlternativa texto={alternativa.label} tamanho={retrato ? 19 : 25} />
+      ) : (
+        <ConteudoDaAlternativa
+          alternativa={alternativa}
+          tamanho={linha ? 40 : retrato ? 46 : 58}
+          fonte={retrato ? 30 : 40}
+          largura={retrato && !linha ? 100 : undefined}
+        />
+      )}
     </button>
   )
 }

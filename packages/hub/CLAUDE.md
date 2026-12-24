@@ -1,5 +1,14 @@
 # CLAUDE.md — @sistemazero/hub
 
+## Comunidade da assinatura familiar no Kids (24/12/2026)
+
+O Members pode devolver `familyCommunity` na prova curta de um aluno. O Hub só aplica esse
+benefício ao Mural e ao Clube dos Criadores pessoais do Kids, com slug e referência oficiais.
+Não vale para uma cópia da sala, canal com outra licença, escola ou área de adultos. A chave
+do responsável continua fechando o Clube. Faísca pode ver e jogar, sem interagir. Nas demais
+faixas infantis, o envio ao Mural exige aceite vigente e moderação. Abaixo de 13 anos ou sem
+data confiável, exige também aprovação do projeto. Atualizar o Hub antes do Members.
+
 ## Apagar a própria resposta e "Mais recentes" (16/12/2026, Mesa da família, lote 5, migration 0045)
 
 - `DELETE /hub/comments/:id` (`ThreadService.deleteComment`): só o AUTOR (vínculo de sujeito); outra
@@ -1134,3 +1143,10 @@ criança da família). O que fica no lugar perde o vínculo adulto. No Core, a v
 recursos e moderação como `staff_record` e os antigos sem classificação como `ambiguous_preserved`;
 o conflito de vínculo continua travando. Prova SQL em `tests/db/adult-removal-native-inventory.test.ts`.
 
+## Convivência do Explorador (24/12/2026)
+
+- `comments.play_id` (0046): a resposta do Clube pode citar um jogo do Mural; sai em `jogo`.
+- Comentário na vitrine, na faixa Explorador, só com `ehFraseDoMural` (core); senão 403. As outras
+  faixas comentam como antes.
+- `my-moderation` traz `jogo` (playId e capa) e `my-threads` traz `coverImageUrl`.
+- Cobertura: `tests/integration/explorador-convivio.test.ts`.

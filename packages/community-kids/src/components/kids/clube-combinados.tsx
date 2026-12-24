@@ -28,7 +28,7 @@ export const COMBINADOS: readonly { emoji: string; icon: LucideIcon; text: strin
 ]
 
 /** Chave por PERFIL (mesmo padrão do `level-up-watcher`) — cada criança vê 1x. */
-function storageKey(viewerId: string): string {
+export function combinadosDoClubeKey(viewerId: string): string {
   return `sz:kids:clube:onboarded:${viewerId}`
 }
 
@@ -55,7 +55,7 @@ export function ClubeCombinados({
   useEffect(() => {
     if (!viewerId) return
     try {
-      if (!localStorage.getItem(storageKey(viewerId))) setOpen(true)
+      if (!localStorage.getItem(combinadosDoClubeKey(viewerId))) setOpen(true)
     } catch {
       // sem localStorage (modo privado) → não auto-abre; o botão ainda abre.
     }
@@ -64,7 +64,7 @@ export function ClubeCombinados({
   const close = () => {
     setOpen(false)
     try {
-      localStorage.setItem(storageKey(viewerId), '1')
+      localStorage.setItem(combinadosDoClubeKey(viewerId), '1')
     } catch {
       // best-effort: se não salvar, reabre na próxima — sem prejuízo.
     }

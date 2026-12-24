@@ -27,5 +27,10 @@ test('O mapa identifica o nível na primeira página e recusa um acervo misto ou
   expect(vilaTier([...intermediate.slice(0, 20), ...advanced.slice(20)])).toBeUndefined()
   expect(vilaTier([])).toBeUndefined()
   expect(vilaTier([...basic.slice(0, 20), ...intermediate.slice(20)])).toBeUndefined()
-  expect(vilaTier(VILA_INTERMEDIARIO)).toBeUndefined()
+  // O nome sem o "· Vila das Moedas" (o cadastro novo) vale igual, e cada um é de um nível só.
+  expect(vilaTier(VILA_INTERMEDIARIO)).toBe('intermediario')
+  expect(vilaNumber(VILA_AVANCADO[43]?.title ?? '')).toBe(44)
+  const nomes = [...VILA_MISSOES, ...VILA_INTERMEDIARIO, ...VILA_AVANCADO].map((g) => g.title)
+  expect(new Set(nomes).size).toBe(132)
+  expect(vilaTier([{ title: 'Outra atividade' }])).toBeUndefined()
 })

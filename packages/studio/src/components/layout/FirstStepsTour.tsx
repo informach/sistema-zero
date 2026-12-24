@@ -123,7 +123,15 @@ export function FirstStepsTour(): JSX.Element | null {
             Math.max(GAP, box.left + box.width / 2 - width / 2),
             window.innerWidth - width - GAP,
           )
-      setPlace({ top, left })
+      // Na mesa vazia do Explorador, o balão fica embaixo do "Começar" tracejado, nunca por cima.
+      const starter = visibleAnchor(['.sz-cv-fantasma'])?.getBoundingClientRect()
+      const covers =
+        starter &&
+        top < starter.bottom &&
+        top + height > starter.top &&
+        left < starter.right &&
+        left + width > starter.left
+      setPlace({ top: covers ? starter.bottom + GAP : top, left })
     }
     measure()
     window.addEventListener('resize', measure)

@@ -20,7 +20,7 @@ Trilha **Criação de Jogos · Explorador**, item 5 de 8. Serve a quem começa h
 
 | Parte | Vídeo | O que a criança faz |
 | --- | --- | --- |
-| 1. Só se for sim | `criacao-de-jogos-explorador-a05-p01` | Toque em Rodar. Toque no foguete. Depois, toque na lâmpada e no foguete de novo. |
+| 1. Só se for sim | `criacao-de-jogos-explorador-a05-p01` | Toque na bandeira verde. Toque no foguete. Depois, toque na lâmpada e no foguete de novo. |
 | 2. Começa no escuro | `criacao-de-jogos-explorador-a05-p02` | Apagar a luz quando o jogo começa. |
 | 3. O toque que acende | `criacao-de-jogos-explorador-a05-p03` | Acender a luz com um toque na lâmpada. |
 | 4. O pássaro percebe | `criacao-de-jogos-explorador-a05-p04` | Fazer o pássaro mudar de carinha quando a luz acende. |

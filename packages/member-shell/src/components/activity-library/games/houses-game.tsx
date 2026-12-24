@@ -5,9 +5,10 @@ import {
   type FaiscaGameConfigOf,
   faiscaHouseClueHolds,
 } from '@sistemazero/core/activity-games'
-import { Cat, Check, Dog, Rabbit, X } from 'lucide-react'
+import { Check, X } from 'lucide-react'
 import { useState } from 'react'
 import { cn } from '../../../lib/cn'
+import { CachorroArte, CoelhoArte, GatoArte } from './faisca-arte'
 import { FAISCA_PERSON_STYLE, type FaiscaGameProps, useFaiscaDrag } from './faisca-game-kit'
 
 // ── Quem mora em cada casa? (casas) e a fila das crianças (fila) ─────────────────────────
@@ -27,7 +28,7 @@ const HOUSES = [
 const QUEUE_SPOTS = ['mais alto', 'meio', 'mais baixo'] as const
 const QUEUE_HEIGHT = [1, 0.82, 0.64] as const
 
-const ANIMAL_ICON = { gato: Cat, cachorro: Dog, coelho: Rabbit } as const
+const ANIMAL_ICON = { gato: GatoArte, cachorro: CachorroArte, coelho: CoelhoArte } as const
 
 function isAnimal(item: HouseItem): item is keyof typeof ANIMAL_ICON {
   return item in ANIMAL_ICON
@@ -58,27 +59,53 @@ export function houseClueSpeech(clue: HouseClue): string {
   }
 }
 
-/** Silhueta de criança com o crachá colorido; `height` de 0 a 1 diz o tamanho. */
+/** O jeito de cada criança da fila (a inicial é o crachá dela). */
+const JEITO: Record<string, { pele: string; cabelo: string; comprido?: boolean }> & {
+  A: { pele: string; cabelo: string; comprido?: boolean }
+} = {
+  A: { pele: '#f6c79d', cabelo: '#5b3420', comprido: true },
+  B: { pele: '#a5673f', cabelo: '#2b2230', comprido: true },
+  C: { pele: '#e3a678', cabelo: '#2b2230' },
+  L: { pele: '#7c4a2d', cabelo: '#2b2230', comprido: true },
+  T: { pele: '#f6c79d', cabelo: '#c9782e' },
+}
+
+/** A criança da fila, com o crachá na roupa; `height` de 0 a 1 diz o tamanho. */
 function PersonArt({ item, height }: Readonly<{ item: HouseItem; height: number }>) {
   const person = FAISCA_PERSON_STYLE[item]
+  const { pele, cabelo, comprido } = JEITO[person.initial] ?? JEITO.A
   return (
     <svg
-      viewBox="0 0 40 88"
-      width={Math.round(44 * height)}
-      height={Math.round(96 * height)}
+      viewBox="0 0 48 96"
+      width={Math.round(50 * height)}
+      height={Math.round(100 * height)}
       className="shrink-0"
       aria-hidden="true"
     >
-      <circle cx="20" cy="12" r="10" fill="#334155" />
-      <path d="M6 36 q0 -12 14 -12 q14 0 14 12 v22 h-28 z" fill={person.color} />
-      <rect x="9" y="58" width="8" height="28" rx="4" fill="#334155" />
-      <rect x="23" y="58" width="8" height="28" rx="4" fill="#334155" />
-      <circle cx="20" cy="40" r="7" fill="#fff" />
+      {comprido ? <path d="M7 20 q-4 20 2 26 h30 q6 -6 2 -26 z" fill={cabelo} /> : null}
+      <rect x="14" y="66" width="8" height="24" rx="4" fill={pele} />
+      <rect x="26" y="66" width="8" height="24" rx="4" fill={pele} />
+      <ellipse cx="17" cy="91" rx="7" ry="4" fill="#33405c" />
+      <ellipse cx="31" cy="91" rx="7" ry="4" fill="#33405c" />
+      <path d="M8 58 q0 -20 16 -20 t16 20 l2 14 h-36 z" fill={person.color} />
+      <path d="M28 38.4 q12 2.6 12 19.6 l2 14 h-12 q4 -20 -2 -33.6 z" fill="#000" opacity="0.13" />
+      <circle cx="24" cy="22" r="17" fill={pele} />
+      <path d="M7 21 q-1 -18 17 -18 t17 18 q-8 -1 -13 -8 q-7 8 -21 8 z" fill={cabelo} />
+      <circle cx="17.5" cy="24" r="2.3" fill="#16213f" />
+      <circle cx="30.5" cy="24" r="2.3" fill="#16213f" />
+      <path
+        d="M19 30 q5 4.5 10 0"
+        stroke="#16213f"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        fill="none"
+      />
+      <circle cx="24" cy="55" r="8" fill="#fff" />
       <text
-        x="20"
-        y="44"
+        x="24"
+        y="59.2"
         textAnchor="middle"
-        fontSize="10"
+        fontSize="12"
         fontWeight="900"
         fill={person.color}
         fontFamily="inherit"
@@ -89,22 +116,11 @@ function PersonArt({ item, height }: Readonly<{ item: HouseItem; height: number 
   )
 }
 
-/** O bicho desenhado num círculo da cor dele (as crianças viram silhueta). */
+/** O bicho (ou a criança da fila) do tamanho pedido. */
 function AnimalArt({ item, size = 'lg' }: Readonly<{ item: HouseItem; size?: 'sm' | 'lg' }>) {
   if (!isAnimal(item)) return <PersonArt item={item} height={size === 'sm' ? 0.55 : 0.8} />
-  const Icon = ANIMAL_ICON[item]
-  return (
-    <span
-      className={cn(
-        'flex items-center justify-center rounded-full border-4 border-white text-white shadow',
-        size === 'sm' ? 'size-10' : 'size-14',
-      )}
-      style={{ background: FAISCA_PERSON_STYLE[item].color }}
-      aria-hidden="true"
-    >
-      <Icon className={size === 'sm' ? 'size-6' : 'size-9'} strokeWidth={2.4} />
-    </span>
-  )
+  const Arte = ANIMAL_ICON[item]
+  return <Arte className={size === 'sm' ? 'size-12' : 'size-[4.5rem]'} />
 }
 
 /** Casinha pequena das pistas: telhado e parede na cor. */
@@ -120,9 +136,19 @@ function HouseArt({
       className={cn('h-8 w-9', faded && 'opacity-30 grayscale', className)}
       aria-hidden="true"
     >
-      <path d="M2 17 L20 2 L38 17 Z" fill={house.roof} />
-      <rect x="7" y="16" width="26" height="18" rx="2" fill={house.color} />
-      <rect x="16" y="22" width="8" height="12" rx="1.5" fill="#fff" opacity="0.8" />
+      <rect x="6" y="15" width="28" height="20" rx="2.4" fill={house.color} />
+      <path
+        d="M26 15 h5.6 a2.4 2.4 0 0 1 2.4 2.4 v15.2 a2.4 2.4 0 0 1 -2.4 2.4 h-5.6 z"
+        fill={house.roof}
+        opacity="0.4"
+      />
+      <rect x="27" y="3" width="4.6" height="9" rx="1" fill={house.roof} />
+      <path
+        d="M20 2 q1.6 0 2.8 1 l15 12.4 q1.6 2.6 -1.4 2.8 h-32.8 q-3 -0.2 -1.4 -2.8 l15 -12.4 q1.2 -1 2.8 -1 z"
+        fill={house.roof}
+      />
+      <path d="M15.6 35 v-9 a4.4 4.4 0 0 1 8.8 0 v9 z" fill="#fff6e4" />
+      <circle cx="22.2" cy="28.6" r="0.9" fill={house.roof} />
     </svg>
   )
 }
@@ -312,8 +338,15 @@ export function CasasGame({
                       className="absolute inset-0 size-full"
                       aria-hidden="true"
                     >
-                      <path d="M4 52 L56 6 L108 52 Z" fill={house.roof} />
-                      <rect x="14" y="48" width="84" height="68" rx="8" fill={house.color} />
+                      <rect x="78" y="10" width="13" height="28" rx="3" fill="#b9653a" />
+                      <rect x="14" y="44" width="84" height="72" rx="8" fill={house.color} />
+                      <path d="M72 44 h26 v64 a8 8 0 0 1 -8 8 h-18 z" fill="#000" opacity="0.12" />
+                      <path
+                        d="M56 5 L109 48 q-4 8 -12 4 L56 22 L15 52 q-8 4 -12 -4 Z"
+                        fill={house.roof}
+                      />
+                      <path d="M56 20 L98 51 H14 Z" fill={house.roof} opacity="0.75" />
+                      <circle cx="56" cy="38" r="6" fill="#e2f4ff" />
                     </svg>
                     <span className="relative flex size-16 items-center justify-center rounded-2xl bg-white/80">
                       {resident}

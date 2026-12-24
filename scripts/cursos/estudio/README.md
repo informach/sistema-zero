@@ -18,6 +18,8 @@ Para o Faísca, use `Vídeos/Sistema Zero - Estudio SVG/Faísca/` e escolha a pa
 | 06 - Pega três estrelas! | pega-tres-estrelas |
 | 07 - Meu jogo na mesa 3D | meu-jogo-na-mesa-3d |
 
+No Explorador, a pasta é `Vídeos/Sistema Zero - Estudio SVG/Explorador/Criação de Jogos/`, com uma subpasta por jogo: `01 - O robô explorador` é o `o-robo-explorador`.
+
 Mantenha na pasta uma única versão final de cada MP4. Use o mesmo nome de arquivo na legenda `.pt-BR.vtt` e links relativos na revisão. Preserve os projetos em `Projetos` e os pacotes em `Editaveis`. Ao substituir um vídeo, compare o arquivo entregue com a montagem, abra o ZIP e teste a reprodução no destino.
 
 ### Conferência do palco
@@ -166,6 +168,10 @@ bun scripts/cursos/estudio/editavel.ts ensaio olitef-faisca-fundamentos 1
 
 Para os cursos de Criação de Jogos da Faísca, a tela do editor existe em peças SVG extraídas dele. O passo a passo, as regras e os dois clipes de modelo estão em [Criação de Jogos · produção](../../../docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/README.md). O comando `filme-mudo` gera um vídeo do ensaio sem voz, para conferir gesto e câmera antes de gravar.
 
+Para os cursos do Explorador, a tela vem do player da aula (`captura-explorador.mjs` e `arte_explorador.py`), e a receita de modelo é a de O robô explorador (`receita_robo_explorador.py`). O passo a passo está em [Criação de Jogos do Explorador · produção](../../../docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/README.md).
+
+A mão que toca na tela, em todo vídeo novo, de qualquer faixa, é a `explorador-cv-mao`: vista pelas costas, com o indicador esticado e só o alto dos outros três dedos. A antiga (`faisca-cv-mao`) fica apenas nas sete aulas de Criação de Jogos do Faísca gravadas com ela. O `mao.test.ts` reprova a antiga em qualquer outra receita.
+
 ## Revisão 9
 
 Na sala de pilotos, abra **Conferir os gestos dos 13 avatares**. O recorte mostra Helena e Debinha no primeiro filme a ¼ da velocidade. Use **Movimento** para conferir 25 quadros de cada personagem. Observe a passagem dos punhos por fora dos cachos, o enquadramento das mãos, a continuidade das mangas e a descida. Na primeira parte, confira também os instantes 26,6 s e 30,2 s. Ao alterar uma silhueta, rode `bun scripts/cursos/estudio/gestos.ts` e os testes. Preserve o contato das palmas e a posição de repouso quando alterar outro gesto.
@@ -192,6 +198,7 @@ Antes da gravação, abra o [guia de câmera e revisão por fala](CAMERA.md). Co
 - **Expressões.** `cara-feliz`, `cara-triste`, `cara-brava`, `cara-surpresa`, `cara-preocupada`, `cara-cansada` e `cara-curiosa` valem para todo o elenco e pedem `segundos` (no mínimo 0,5). Elas mudam sobrancelhas, olhos e boca, e podem acontecer junto de um gesto do corpo. Enquanto o personagem fala, a boca é a da fala; `bocaApos` diz em quantos segundos a boca da expressão pode aparecer mesmo assim, para uma palavra curta como “triste”. Duas expressões seguidas emendam sem voltar ao sorriso. Para ver a prancha, rode `bun scripts/cursos/estudio/rostos.ts <pasta>`. O desenho fica em `expressoes.ts`.
 - **Quem está fora do plano** leva `ocultar` com `firme`, principalmente quando a câmera anda entre dois planos. Sem `firme`, a pessoa aparece aos poucos atrás da tela.
 - **Trocar só o fim de uma fala.** `python scripts/cursos/estudio/emendar_fala.py --help`. Ele guarda a tomada pronta até o corte e emenda a frase nova, com o volume ajustado. O registro diz de quais gerações a voz veio. Escolha o corte num silêncio, alinhe de novo e compare as palavras de antes com o alinhamento anterior.
+- **Tirar uma frase do meio de uma fala.** `python scripts/cursos/estudio/cortar_fala.py CLIPE --velha TOMADA --tira começo:fim`. Ele não gera voz: junta o antes e o depois da tomada aprovada, com o texto novo do catálogo. Corte nas duas pausas em volta da frase, deixe uns 0,3 s de silêncio entre as que ficam e alinhe de novo. O `alinha.py` roda uma fala por vez: duas ao mesmo tempo apagam a pasta temporária uma da outra.
 - **Peça que entra no corte.** Uma peça com `antes` surge aos poucos, e o cenário de trás pisca por 0,2 s. Use `seca` na parede, na moldura e no palco. Para conferir, olhe o quadro logo antes e os três logo depois de cada corte.
 - **Vídeo já editado.** Se a parte nova tem a mesma duração e a mesma voz, a imagem pode ser trocada dentro do vídeo editado, sem mexer na música nem na vinheta. Um efeito novo da pausa, como a palma, é somado por cima da edição, no volume dela. Use `python scripts/cursos/estudio/trocar_imagem.py EDITADO ANTIGO NOVO SAIDA`. Ele acha onde a parte começa, troca só os quadros que mudaram e para se a edição tiver mexido na imagem desses quadros. A comparação e a saída usam BT.709. O trecho pode começar no primeiro quadro, mesmo sem vinheta. Se o efeito ultrapassar o som editado ou faltar uma referência de voz, confira o corte no EdiAula. Para testar a sincronização localmente, rode `python scripts/cursos/estudio/trocar_imagem_teste.py`.
 - O efeito de abelha acompanha a entrada da arte abelha. Palma e abelha podem ser silenciadas individualmente. Ambiente aceita jardim, noite e nenhum. As pausas de descobrir ficam livres de efeitos e de movimentos que instruem. Na pausa de brincar (`junto`), o personagem faz o gesto com a criança e o som acompanha cada batida.

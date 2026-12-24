@@ -24,7 +24,10 @@ const aluno: SessionUserWithAvatar = {
   } as SessionUserWithAvatar['kids'],
 }
 
-afterEach(cleanup)
+afterEach(() => {
+  cleanup()
+  delete document.documentElement.dataset.szFaixaPlataforma
+})
 
 describe('sair deste aparelho', () => {
   test('o diálogo nasce no <body>, fora do contexto de empilhamento do menu', () => {
@@ -43,5 +46,16 @@ describe('sair deste aparelho', () => {
     expect(overlay?.parentElement).toBe(document.body)
     fireEvent.click(screen.getByRole('button', { name: 'Continuar aqui' }))
     expect(screen.queryByRole('dialog', { name: 'Esquecer este aparelho?' })).toBeNull()
+  })
+
+  // O menu mora fora do `PlatformSupports` (layout do app): a faixa só chega pela raiz da página.
+  test('no Explorador, o menu é o da faixa mesmo sem o provedor em volta', () => {
+    document.documentElement.dataset.szFaixaPlataforma = 'explorador'
+    render(<UserMenu user={aluno} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Conta' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Esquecer este aparelho' }))
+    // A janela da faixa: "Continuar aqui" é o botão da casa.
+    const ficar = screen.getByRole('button', { name: 'Continuar aqui' })
+    expect(ficar.classList.contains('fx-botao')).toBe(true)
   })
 })

@@ -101,6 +101,13 @@ const LazyFaiscaDrawingsGallery = lazy(() =>
   import('./faisca/FaiscaDrawingsGallery').then((m) => ({ default: m.FaiscaDrawingsGallery })),
 )
 
+// A galeria do Explorador (24/12/2026): outro pedaço, carregado só nessa faixa.
+const LazyExploradorDrawingsGallery = lazy(() =>
+  import('./explorador/ExploradorDrawingsGallery').then((m) => ({
+    default: m.ExploradorDrawingsGallery,
+  })),
+)
+
 import type { FaiscaChegada } from './faisca/FaiscaDrawingsGallery'
 import type { FaiscaModelo } from './faisca/faiscaModelos'
 import { NewAssetDialog } from './NewAssetDialog'
@@ -196,10 +203,11 @@ export function GalleryScreen(): JSX.Element {
   // "Novo desenho", Construtor na tabela de projetos. `null` = a galeria de sempre.
   const bandVisual = useCreatorGalleryBand()
   const faisca = bandVisual === 'faisca'
+  const explorador = bandVisual === 'explorador'
   // Faísca (16/12/2026) e Explorador (17/12/2026): trazer e baixar arquivo moram na área do
   // responsável (aba "Criações" no Família). Sem Trazer foto, Trazer de volta, Trazer mapa,
   // Baixar tudo e Selecionar. A caixa do responsável (`guardianInbox`) vale em toda faixa.
-  const semArquivos = faisca || bandVisual === 'explorador'
+  const semArquivos = faisca || explorador
   // Construtor (17/12/2026, com o formato novo ligado): a criança baixa o arquivo e faz a imagem,
   // mas TRAZER arquivo de fora fica com o responsável. Saem Trazer foto, Trazer de volta e Trazer
   // mapa; Selecionar e Baixar tudo ficam. Faixa EXATA: o Inventor (que usa a mesma galeria) não muda.
@@ -244,7 +252,9 @@ export function GalleryScreen(): JSX.Element {
       return [...state.assets, ...state.regionCards]
     },
     remove: (id) => gallery.getState().remove(id),
-    rename: (id, name) => gallery.getState().rename(id, name),
+    // No Explorador o nome é livre: o do responsável entra com acento e espaço.
+    rename: (id, name, title) =>
+      explorador ? gallery.getState().retitle(id, title) : gallery.getState().rename(id, name),
   })
   const assets = useMemo(
     () =>
@@ -278,9 +288,10 @@ export function GalleryScreen(): JSX.Element {
     if (taken) {
       setIntent(taken)
       setOnlyTemplates(false)
-      setCreateOpen(true)
+      // O Explorador tem a tela "Desenho para o jogo" no lugar da janela.
+      if (!explorador) setCreateOpen(true)
     }
-  }, [takeInitialIntent, initialIntentVersion])
+  }, [takeInitialIntent, initialIntentVersion, explorador])
   const [renameId, setRenameId] = useState<string | null>(null)
   const [renameValue, setRenameValue] = useState('')
   const [removeId, setRemoveId] = useState<string | null>(null)
@@ -742,9 +753,9 @@ export function GalleryScreen(): JSX.Element {
   }
   // "Tirar daqui" depois do Desfazer: com as marcas do host, guarda por 30 dias (o desenho fica
   // neste aparelho, escondido); sem elas, o Pinta apaga como antes.
-  const removeFaiscaDrawing = async (id: string): Promise<boolean> => {
+  const removeFaiscaDrawing = async (id: string, shownName?: string): Promise<boolean> => {
     if (drawingMarks.remove) {
-      const name = assetsById.get(id)?.name ?? id
+      const name = shownName ?? assetsById.get(id)?.name ?? id
       try {
         await drawingMarks.remove(id, name)
         return true
@@ -1218,7 +1229,7 @@ export function GalleryScreen(): JSX.Element {
               onDraw={startDrawing}
               onPickModel={pickFaiscaModel}
               onCopy={async (id) => Boolean(await gallery.getState().duplicate(id))}
-              onRemove={removeFaiscaDrawing}
+              onRemove={(id) => removeFaiscaDrawing(id)}
               inUse={drawingInUse}
               chegada={chegada}
               onChegadaVista={() => setChegada(null)}
@@ -1227,6 +1238,37 @@ export function GalleryScreen(): JSX.Element {
           </Suspense>
         </div>
         {dialogs}
+      </div>
+    )
+
+  // O Explorador (24/12/2026): a galeria comum das quatro ferramentas, com os começos do Pinta.
+  if (explorador)
+    return (
+      <div data-pin-scroll-root="" className="min-h-0 flex-1 overflow-y-auto">
+        <Suspense fallback={null}>
+          <LazyExploradorDrawingsGallery
+            assets={assets}
+            allAssets={allAssets}
+            findAsset={findAsset}
+            ready={ready}
+            failed={Boolean(loadError)}
+            onRetry={() => void gallery.getState().load()}
+            onOpen={openAsset}
+            tilesets={tilesets}
+            intent={intent}
+            onIntentDone={() => setIntent(null)}
+            removed={drawingMarks.tirados}
+            onRestore={drawingMarks.restore}
+            onRemove={removeFaiscaDrawing}
+            usedBy={(id) =>
+              completeAssets.find((asset) => pintaAssetDependencyIds(asset).includes(id)) ??
+              regionCards.find((card) => card.dependencies.includes(id)) ??
+              null
+            }
+            newerFormat={readIssues.length > 0}
+            recovery={needsRetainedRecovery}
+          />
+        </Suspense>
       </div>
     )
 

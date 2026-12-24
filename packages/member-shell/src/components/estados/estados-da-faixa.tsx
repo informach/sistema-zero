@@ -1,6 +1,7 @@
 'use client'
 
 import { type ComponentType, createContext, type ReactNode, useContext } from 'react'
+import { EsperaSimples, type RetomarAulaProps, RetomarAulaSobria } from './cartao-de-espera'
 
 /**
  * Os estados de espera e de falha no jeito da faixa (proposta "Estados da Faísca: carregando,
@@ -11,13 +12,50 @@ import { type ComponentType, createContext, type ReactNode, useContext } from 'r
  */
 export type FerramentaDoEstado = 'pinta' | 'molda' | 'cenarios' | 'pensa' | 'estudio' | 'jogo'
 
+/** Tudo o que a plataforma espera: as ferramentas e os outros momentos (24/12/2026). */
+export type MomentoDaEspera =
+  | FerramentaDoEstado
+  | 'atividade'
+  | 'mapa'
+  | 'livro'
+  | 'personagem'
+  | 'quarto'
+  | 'oficina'
+  | 'pecas'
+  | 'confere'
+
+/** A frase de cada espera, sem reticências: a mesma em todas as faixas. */
+export const FRASE_DA_ESPERA: Readonly<Record<MomentoDaEspera, string>> = {
+  pinta: 'Abrindo o Pinta',
+  molda: 'Abrindo o Molda',
+  cenarios: 'Abrindo os cenários',
+  pensa: 'Abrindo o Pensa',
+  estudio: 'Abrindo o Estúdio',
+  jogo: 'Preparando o jogo',
+  atividade: 'Abrindo a atividade',
+  mapa: 'Abrindo o mapa',
+  livro: 'Abrindo o livro',
+  personagem: 'Vestindo o seu personagem',
+  quarto: 'Arrumando o seu quarto',
+  oficina: 'Abrindo o seu encontro',
+  pecas: 'Preparando as peças',
+  confere: 'Estou conferindo o seu jogo',
+}
+
 export type EsperaDaFaixaProps = Readonly<{
-  /** De quem é a espera: a figura, a cor e a frase ("Abrindo o Pinta"). */
-  ferramenta?: FerramentaDoEstado
-  /** A espera de sempre, para as outras faixas. */
-  padrao: ReactNode
-  /** O Zappy falando no lugar da figura da ferramenta (a aula e os jogos). */
-  zappy?: boolean
+  /** De quem é a espera: a cena, a cor e a frase ("Abrindo o Pinta"). */
+  ferramenta?: MomentoDaEspera
+  /** No lugar da frase do momento. ⚠️ Só texto fixo da plataforma: ela vai ao serviço de voz. */
+  frase?: string
+  /**
+   * Onde a espera aparece: a `tela` (o cartão com a cena), a `parte` (o miolo de um bloco, com a
+   * cena mais baixa e sem cartão) ou a `linha` (a frase e os pontinhos, ao lado do que já está ali).
+   */
+  lugar?: 'tela' | 'parte' | 'linha'
+  /** A capa do jogo, quando a tela já a tem. */
+  capa?: string | null
+  /** A espera fora do Kids. Sem ela, a frase e os pontinhos. */
+  padrao?: ReactNode
 }>
 
 export type NaoAbriuDaFaixaProps = Readonly<{
@@ -50,6 +88,8 @@ export type SeloDeSalvarDaFaixaProps = Readonly<{
 
 export type EstadosDaFaixa = Readonly<{
   Espera: ComponentType<EsperaDaFaixaProps>
+  /** A retomada da aula. Opcional: sem ela, o cartão sóbrio (o Família e a Escola). */
+  Retomar?: ComponentType<RetomarAulaProps>
   NaoAbriu: ComponentType<NaoAbriuDaFaixaProps>
   /** Opcional: sem ele, a pílula de sempre em todas as faixas. */
   Selo?: ComponentType<SeloDeSalvarDaFaixaProps>
@@ -67,10 +107,19 @@ export function EstadosDaFaixaProvider({
   return <Contexto.Provider value={estados}>{children}</Contexto.Provider>
 }
 
-/** A espera de um editor ou de um jogo: a peça da faixa ou o `padrao`. */
+/** A espera de um editor, de um jogo ou de um pedaço da tela: a peça da faixa ou o `padrao`. */
 export function EsperaDaFaixa(props: EsperaDaFaixaProps) {
   const estados = useContext(Contexto)
-  return estados ? <estados.Espera {...props} /> : props.padrao
+  if (estados) return <estados.Espera {...props} />
+  // `null` é escolha de quem chama (nada fora do Kids); sem dizer nada, a frase e os pontinhos.
+  if (props.padrao !== undefined) return props.padrao
+  return <EsperaSimples frase={props.frase ?? FRASE_DA_ESPERA[props.ferramenta ?? 'jogo']} />
+}
+
+/** A aula lendo de onde a pessoa parou (e a falha): a peça da faixa ou o cartão sóbrio. */
+export function RetomarAula(props: RetomarAulaProps) {
+  const estados = useContext(Contexto)
+  return estados?.Retomar ? <estados.Retomar {...props} /> : <RetomarAulaSobria {...props} />
 }
 
 /** Um editor ou um pedaço de aula que não abriu: a peça da faixa ou o `padrao`. */
