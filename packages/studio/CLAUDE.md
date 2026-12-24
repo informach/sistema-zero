@@ -17,11 +17,14 @@ Recibo: `docs/qa/multiplayer/MP-51-REFERENCIAS-20261224.md`; guia da equipe:
   o catálogo, joga na sala local do laboratório com o kernel qualificado (4 pessoas; turnos e
   híbridos também com 2) e passa pelos alvos (Pro e cópia web no JS; cópia web recusada e pacote
   local no Python). Mudou um arquétipo, um texto ou um motor: rode o arquivo (sandbox desligado) e
-  `bun run gen:multiplayer-examples` (o índice leve do servidor, conferido no CI por
-  `check:multiplayer-examples`).
+  `bun run gen:multiplayer-examples` (o índice leve do servidor e os dados do editor, conferidos no
+  CI por `check:multiplayer-examples`).
 - **Só a equipe vê:** a seção "Exemplos de referência" mora na aba "Quatro jogadores"
-  (`multiplayerLab`) e ainda pede `useStudioExamplesVisible`. O catálogo é baixado no clique
-  (`ReferenceExamplesSection.tsx`, `lazy` no painel); nada entra na carga inicial do editor.
+  (`multiplayerLab`) e ainda pede `useStudioExamplesVisible` (`ReferenceExamplesSection.tsx`, `lazy`
+  no painel). ⚠️ Ela baixa SÓ `examples/multiplayer/__gen_editorData.ts` (gerado, sem import) e a
+  entrada que a galeria já usa (`projects/projectFromIR`). Importar sob demanda a Ponte, o gerador ou
+  os blocos daqui reprovou o `initialBundleBudget` (BlocksMode com 23 arquivos, teto 20): import
+  dinâmico de um módulo que o modo já carrega vira um pedaço próprio.
 - Texto da tela da criança: "a sala", "a sua vez", sem "servidor" nem "pais" (o teste confere).
 
 ## MP-50: a cópia exportada de um jogo com Multiplayer (24/12/2026)
