@@ -52,6 +52,15 @@ export const CHECK_NAMES = [
   'pro-altered-copy',
   'pro-native-port',
   'pro-rules',
+  // Alvo `web-export` (MP-50): a cópia exportada, sem cenários (`webExportTarget.ts`).
+  'export-manifest',
+  'export-source',
+  'export-copy',
+  'export-offline',
+  'export-popup-blocked',
+  'export-no-secret',
+  'export-pro',
+  'export-python-refused',
   'checks-complete',
 ] as const
 

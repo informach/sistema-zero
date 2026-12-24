@@ -57,7 +57,7 @@ const JS_ONLY_PARSER = {
 }
 
 /** O projeto clássico da variante, convertido para o Pro como a criança o faria. */
-async function proProject(variant: RulesVariant, engine: FamilyEngine) {
+export async function proProject(variant: RulesVariant, engine: FamilyEngine) {
   const classic = familyProject(variant, engine)
   const solo = SOLO[engine]
   const files = solo
