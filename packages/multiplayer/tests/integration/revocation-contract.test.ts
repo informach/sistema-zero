@@ -5,7 +5,10 @@
  * aviso (`RevocationService`, que mexe no banco) é de mentira; ela tem prova própria.
  */
 import { describe, expect, test } from 'bun:test'
-import { sendProfileRevocation } from '@sistemazero/core/multiplayer/profile-revocation'
+import {
+  type ProfileRevocation,
+  sendProfileRevocation,
+} from '@sistemazero/core/multiplayer/profile-revocation'
 import type { RoomService } from '../../src/application/rooms/room.service'
 import { createHttpApi } from '../../src/interfaces/http/api'
 
@@ -31,7 +34,11 @@ describe('MP-56: Members/Auth → Multiplayer, aviso de revogação', () => {
   })
   const fetchInto = ((input: string | URL | Request, init?: RequestInit) =>
     handle(new Request(input, init))) as typeof fetch
-  const notice = { accountId: ADULT, profileIds: [CHILD], reason: 'guardian_changed' } as const
+  const notice: ProfileRevocation = {
+    accountId: ADULT,
+    profileIds: [CHILD],
+    reason: 'guardian_changed',
+  }
 
   test('o cliente do Core chega à rota real com o token próprio e o corpo estrito', async () => {
     seen.length = 0
