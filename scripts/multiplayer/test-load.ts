@@ -208,6 +208,10 @@ if (mode === 'caos') {
         await stack.stopNode('b-adiantado', 'SIGTERM')
         await stack.startNode('b', port ? { port } : {})
       }
+      // Cada falha começa com os dois nós de pé (um nó que morreu na falha anterior volta).
+      for (const name of [...stack.nodes.keys()])
+        if (await stack.ensureAlive(name))
+          process.stdout.write(`   ↻ o nó ${name} tinha saído e voltou na mesma porta\n`)
     }
   })
 }

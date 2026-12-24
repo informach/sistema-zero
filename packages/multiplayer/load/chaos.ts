@@ -162,7 +162,21 @@ export const CHAOS_CASES: Record<string, (context: ChaosContext) => Promise<Chao
     await context.sleep(30_000)
     await context.stack.signal(target.name, 'SIGCONT')
     await context.sleep(20_000)
-    return [{ kind: 'processo-zumbi', faultAt, endAt: Date.now(), affected: target.rooms }]
+    // Acordado, o zumbi não pode confirmar nada (a posse dele venceu). Se ele morrer ao acordar, o
+    // nó volta (como o Railway reinicia a réplica) e o fato vai nas notas.
+    const exitCode = context.stack.nodes.get(target.name)?.child.exitCode ?? null
+    const restarted = await context.stack.ensureAlive(target.name)
+    return [
+      {
+        kind: 'processo-zumbi',
+        faultAt,
+        endAt: Date.now(),
+        affected: target.rooms,
+        notes: restarted
+          ? `o nó zumbi saiu ao acordar (código ${exitCode}) e voltou na mesma porta`
+          : 'o nó zumbi acordou e seguiu de pé sem confirmar nada',
+      },
+    ]
   },
 
   /** Kernel travado: um processo do kernel congela; o prazo o mata e as salas dele fecham com motivo. */

@@ -210,6 +210,18 @@ export class LoadStack {
     return gateway
   }
 
+  /**
+   * O nó saiu sozinho (o processo morreu)? Volta na mesma porta, como o Railway reinicia uma réplica
+   * que caiu. `true`: precisou voltar.
+   */
+  async ensureAlive(name: string): Promise<boolean> {
+    const node = this.nodes.get(name)
+    if (!node || node.child.exitCode === null) return false
+    this.nodes.delete(name)
+    await this.startNode(name, { port: node.port, release: node.release })
+    return true
+  }
+
   async stopNode(name: string, signal: 'SIGTERM' | 'SIGKILL'): Promise<void> {
     const node = this.nodes.get(name)
     if (!node) return
