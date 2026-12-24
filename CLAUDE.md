@@ -66,6 +66,7 @@ bun run --cwd packages/studio check:pinta-region-runtime
 bun run --cwd packages/studio check:pro-engine-copies   # muda com qualquer motor JS do Estúdio ou o Multiplayer (MP-44)
 bun run --cwd packages/molda-cenarios conferir:runtime
 bun run --cwd packages/pinta check:region-phaser
+bun scripts/multiplayer/release-artifacts.ts --python <CPython 3.14.2>   # MP-53: muda com o SDK do navegador (multiplayer-client e o Core que ele usa), o pacote local Python, o kernel ou o lock; --gravar atualiza o manifesto
 ```
 
 ## Arquitetura

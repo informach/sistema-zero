@@ -102,8 +102,9 @@ def main(argv=None):
     leitor.add_argument('endereco', help='o endereço que o servidor da sala mostrou, como 192.168.0.12:47900')
     leitor.add_argument('--chave', help=argparse.SUPPRESS)
     argumentos = leitor.parse_args(argv)
-    if sys.version_info < (3, 12):
-        print('Este jogo precisa do Python 3.12 ou mais novo (o LEIA-ME diz a versão do projeto).')
+    from sistemazero_multiplayer import versao
+    if not versao.python_atende():
+        print(versao.frase_do_python())
         return 2
     if argumentos.chave is not None:
         return _jogar(argumentos.endereco, argumentos.chave)

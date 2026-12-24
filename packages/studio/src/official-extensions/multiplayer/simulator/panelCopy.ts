@@ -91,6 +91,8 @@ const ptBR = {
   'lab.problem.engine':
     'Este tipo de jogo ainda não abre as quatro telas no editor. Por enquanto, só o Jogo 2D, o Jogo 2D Avançado, o Jogo 3D, o Jogo 3D Avançado e o Mundo 3D.',
   'lab.problem.kernel': 'Não deu para carregar o motor do Multiplayer. Seu projeto foi preservado.',
+  'lab.problem.kernel-tampered':
+    'O motor do Multiplayer que chegou não é o desta versão do Estúdio (o arquivo foi alterado) e não foi usado. Recarregue a página para buscar o motor certo. Seu projeto foi preservado.',
   'lab.problem.rules': 'As regras do Multiplayer têm um problema. Confira os blocos de regra.',
   'lab.problem.unsaved':
     'Não deu para salvar o projeto antes do teste. Seu projeto foi preservado.',
@@ -304,6 +306,8 @@ const en: Record<SimulatorCopyKey, string> = {
   'lab.problem.engine':
     'This kind of game does not open the four screens in the editor yet. For now, only 2D Game, Advanced 2D Game, 3D Game and Advanced 3D Game.',
   'lab.problem.kernel': 'Could not load the Multiplayer engine. Your project was kept.',
+  'lab.problem.kernel-tampered':
+    'The Multiplayer engine that arrived is not the one for this version of the Studio (the file was changed), so it was not used. Reload the page to fetch the right engine. Your project was kept.',
   'lab.problem.rules': 'The Multiplayer rules have a problem. Check the rule blocks.',
   'lab.problem.unsaved': 'Could not save the project before the test. Your project was kept.',
   'lab.problem.loading': 'The game is still loading. Try again in a moment.',

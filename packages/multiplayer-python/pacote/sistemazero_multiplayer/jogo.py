@@ -10,6 +10,7 @@ import json
 import os
 from pathlib import Path
 
+from . import versao as _versao
 from .kernel import conferir_kernel, ErroDoKernel
 
 MOTORES = ('python-turtle', 'python-pgzero', 'python-pygame', 'python-raylib-2d', 'python-raylib-3d')
@@ -85,6 +86,16 @@ def carregar_jogo(pasta, *, conferir_fontes=True):
         raise ErroDoJogo('O arquivo partida.json não é desta versão do jogo. Baixe o projeto de novo pelo Estúdio.')
     if _hash(dados['regras']['texto'].encode('utf-8')) != dados['regras'].get('sha256'):
         raise ErroDoJogo('As regras da partida não conferem. Baixe o projeto de novo pelo Estúdio.')
+    try:
+        lancamento = _versao.ler(base / 'versao.json')
+    except (OSError, ValueError):
+        raise ErroDoJogo('Não consegui ler versao.json. Baixe o projeto de novo pelo Estúdio.') from None
+    # O kernel do jogo é o do manifesto do lançamento desta biblioteca (o mesmo hash nos dois).
+    if dados['kernel'].get('sha256') != lancamento['kernel']:
+        raise ErroDoJogo(
+            f"O kernel deste jogo não é o da versão {lancamento['versao']} do pacote de rede do "
+            'Sistema Zero. Baixe o projeto de novo pelo Estúdio.'
+        )
     arquivo = base / 'kernel' / f"multiplayer_sim-{dados['kernel'].get('sha256')}.wasm"
     try:
         kernel_bytes = arquivo.read_bytes()

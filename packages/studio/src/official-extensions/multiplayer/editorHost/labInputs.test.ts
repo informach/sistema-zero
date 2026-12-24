@@ -1,5 +1,8 @@
 import { describe, expect, test } from 'bun:test'
+import { readFileSync } from 'node:fs'
+import { readdir } from 'node:fs/promises'
 import { type RulesArtifact, validateRules } from '@sistemazero/core/multiplayer'
+import { compareSemver, parseSdkReleaseManifest } from '@sistemazero/core/multiplayer/sdk-release'
 import { sha256Hex } from '@sistemazero/core/security/sha256'
 import {
   COMMITTED_KERNEL_HASH,
@@ -7,6 +10,7 @@ import {
 } from '@sistemazero/multiplayer-sim/committed-kernel'
 import { familyProject, familyRules } from '../../../../tests/multiplayer/fixtures'
 import { findExtension } from '../../index'
+import { simulatorCopy } from '../simulator/panelCopy'
 import {
   isLabPythonEngine,
   LabProblem,
@@ -151,7 +155,7 @@ describe('laboratório do Multiplayer: insumos', () => {
     tampered[last] = (tampered[last] ?? 0) ^ 1
     const refused = await loadCommittedKernel(async () => new Response(tampered)).catch((e) => e)
     expect(refused).toBeInstanceOf(LabProblem)
-    expect((refused as LabProblem).code).toBe('kernel')
+    expect((refused as LabProblem).code).toBe('kernel-tampered')
 
     const missing = await loadCommittedKernel(async () => new Response('', { status: 404 })).catch(
       (e) => e,
@@ -162,6 +166,34 @@ describe('laboratório do Multiplayer: insumos', () => {
       throw new TypeError('Failed to fetch')
     }).catch((e) => e)
     expect((offline as LabProblem).code).toBe('kernel')
+  })
+
+  test('MP-53: o kernel conferido é o atual do manifesto do lançamento; o alterado tem frase clara', async () => {
+    const releases = new URL('../../../../../multiplayer-sim/releases/', import.meta.url)
+    const versions = (await readdir(releases))
+      .filter((file) => /^\d+\.\d+\.\d+\.json$/.test(file))
+      .map((file) =>
+        parseSdkReleaseManifest(JSON.parse(readFileSync(new URL(file, releases), 'utf8'))),
+      )
+      .sort((a, b) => compareSemver(a.version, b.version))
+    expect(versions.at(-1)?.kernelHashes.current).toBe(COMMITTED_KERNEL_HASH)
+
+    // Qualquer byte trocado (no começo, no meio ou no fim) é recusado antes de compilar.
+    const bytes = new Uint8Array(await Bun.file(kernelFile).arrayBuffer())
+    for (const index of [0, Math.floor(bytes.length / 2), bytes.length - 1]) {
+      const tampered = bytes.slice()
+      tampered[index] = (tampered[index] ?? 0) ^ 0x20
+      const refused = (await loadCommittedKernel(async () => new Response(tampered)).catch(
+        (e) => e,
+      )) as LabProblem
+      expect(refused.code).toBe('kernel-tampered')
+      expect(refused.detail).toContain(COMMITTED_KERNEL_HASH.slice(0, 12))
+    }
+    const phrase = simulatorCopy('pt-BR')('lab.problem.kernel-tampered')
+    expect(phrase).toContain('não é o desta versão')
+    expect(phrase).toContain('Recarregue a página')
+    expect(phrase).not.toBe(simulatorCopy('pt-BR')('lab.problem.kernel'))
+    expect(simulatorCopy('en')('lab.problem.kernel-tampered')).toContain('Reload the page')
   })
 
   test('o descritor é o do motor que a prévia roda, com o hash do runtime completo', async () => {
