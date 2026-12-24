@@ -1,5 +1,29 @@
 # @sistemazero/studio
 
+## MP-51: os 33 projetos de referência do Multiplayer (24/12/2026)
+
+Recibo: `docs/qa/multiplayer/MP-51-REFERENCIAS-20261224.md`; guia da equipe:
+`docs/estudio-evolucao/multiplayer/guia-pedagogico.md`. O que não pode regredir:
+
+- **Um catálogo só** (`src/examples/multiplayer/catalog.ts`): dez motores × cooperação, turnos e
+  ação, mais três híbridos (Jogo 2D, Jogo 3D, Pygame Zero). `referenceExamples` e
+  `hybridReferenceExamples` são recortes do mesmo array. As regras saem dos arquétipos de
+  `rules.ts` e viram código pelos construtores do contrato (`source.ts`: `mp.rules.setShared`,
+  `sz.rules.declare_winner`...); a parte da tela sai de `programs.ts`, só com APIs que os exemplos
+  oficiais de cada motor já usam e sem arte nova.
+- **Prova:** `tests/multiplayer/reference-examples.test.ts` (o teste do plano) roda cada exemplo
+  pelo executor `reference-examples.ts`: abre no editor (Ponte no JavaScript; analisador CPython
+  3.14.2 e blocos no Python), compila pelo compilador da MP-08 e confere as regras byte a byte com
+  o catálogo, joga na sala local do laboratório com o kernel qualificado (4 pessoas; turnos e
+  híbridos também com 2) e passa pelos alvos (Pro e cópia web no JS; cópia web recusada e pacote
+  local no Python). Mudou um arquétipo, um texto ou um motor: rode o arquivo (sandbox desligado) e
+  `bun run gen:multiplayer-examples` (o índice leve do servidor, conferido no CI por
+  `check:multiplayer-examples`).
+- **Só a equipe vê:** a seção "Exemplos de referência" mora na aba "Quatro jogadores"
+  (`multiplayerLab`) e ainda pede `useStudioExamplesVisible`. O catálogo é baixado no clique
+  (`ReferenceExamplesSection.tsx`, `lazy` no painel); nada entra na carga inicial do editor.
+- Texto da tela da criança: "a sala", "a sua vez", sem "servidor" nem "pais" (o teste confere).
+
 ## MP-50: a cópia exportada de um jogo com Multiplayer (24/12/2026)
 
 Recibo: `docs/qa/multiplayer/MP-50-EXPORT-WEB-20261224.md`. O que não pode regredir:
