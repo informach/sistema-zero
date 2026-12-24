@@ -1,17 +1,21 @@
-import { KidsPlatformContextSchema } from '@sistemazero/core/kids-platform'
-import { LiberacaoDoMuralSchema } from '@sistemazero/core/mural/pedidos'
+import {
+  LiberacaoDoMuralSchema,
+  muralExigePedido,
+  PEDIDO_MURAL_TITULO_MAX,
+  PedidoMuralCriadoSchema,
+} from '@sistemazero/core/mural/pedidos'
+import { saoPauloDayKey } from '@sistemazero/core/time'
+import { z } from 'zod'
 import type { CallOpts, GatewayResponse } from './gateway'
 
-/**
- * A publicação no Mural dos Criadores pelo pedido ao adulto (Mural do Explorador, proposta visual de
- * 11/12/2026). Só a faixa Explorador (7 e 8 anos) passa pelo pedido; as outras faixas publicam como
- * sempre. A faixa é a mesma que a plataforma usa para desenhar as telas (`/members/kids/platform-
- * context`, que o Members resolve pela identidade da sessão, nunca pelo navegador).
- */
+const perfilDaSessao = z.object({
+  profile: z.object({ id: z.string().uuid(), birthDate: z.string().nullable() }),
+})
+
 export interface MuralPedidoGate {
-  /** A criança da sessão é do Explorador? Faixa desconhecida (sem idade ou leitura falhou) = não. */
-  exigePedido(signal?: AbortSignal): Promise<boolean>
+  exigePedido(profileId: string, signal?: AbortSignal): Promise<boolean>
   /** O pedido aprovado (ainda sem publicar) do projeto; `null` quando não há. Falha = lança. */
+  pedir(projetoId: string, titulo: string, signal: AbortSignal): Promise<void>
   pedidoAprovado(projetoId: string, signal?: AbortSignal): Promise<string | null>
   /** A publicação entrou no Mural: o pedido vira publicado (melhor esforço). */
   publicado(pedidoId: string, playId: string): Promise<void>
@@ -27,21 +31,29 @@ export function createMuralPedidoGate(
   gatewayFetch: (path: string, opts: CallOpts) => Promise<GatewayResponse>,
 ): MuralPedidoGate {
   return {
-    async exigePedido(signal) {
-      try {
-        const result = await gatewayFetch('/members/kids/platform-context', {
-          method: 'GET',
-          signal,
-          timeoutMs: 3_000,
-        })
-        const parsed = KidsPlatformContextSchema.safeParse(
-          result.status === 200 ? result.body : null,
-        )
-        return parsed.success && parsed.data.presentationBand === 'explorador'
-      } catch {
-        // A faixa que não se lê é desconhecida, como na plataforma: a publicação segue como sempre.
-        return false
-      }
+    async exigePedido(profileId, signal) {
+      // A mesma sessão que vai publicar. Nunca use a faixa visual ou a data do formulário.
+      const result = await gatewayFetch('/auth/me', { method: 'GET', signal, timeoutMs: 3000 })
+      const parsed = perfilDaSessao.safeParse(result.status === 200 ? result.body : null)
+      if (!parsed.success || parsed.data.profile.id !== profileId)
+        throw new MuralPedidoIndisponivelError()
+      return muralExigePedido(parsed.data.profile.birthDate, saoPauloDayKey())
+    },
+    async pedir(projetoId, titulo, signal) {
+      const result = await gatewayFetch('/members/mural/pedidos', {
+        method: 'POST',
+        body: {
+          projetoId,
+          titulo: titulo.trim().slice(0, PEDIDO_MURAL_TITULO_MAX),
+          combinados: true,
+          descricao: null,
+          capa: null,
+        },
+        signal,
+      })
+      const parsed = PedidoMuralCriadoSchema.safeParse(result.status === 200 ? result.body : null)
+      if (!parsed.success || parsed.data.pedido.projetoId !== projetoId)
+        throw new MuralPedidoIndisponivelError()
     },
     async pedidoAprovado(projetoId, signal) {
       const result = await gatewayFetch('/members/mural/pedidos/liberacao', {

@@ -6441,6 +6441,20 @@ export const purchaseSourcePeriods = members.table(
 )
 
 /**
+ * MP-56: a assinatura da base familiar encerrada a pedido (renovação parada). Gravada na PRIMEIRA
+ * notícia do encerramento, mesmo antes de a base chegar, e nunca apagada: o ciclo pago antes do
+ * encerramento que chega DEPOIS dele (reentrega fora de ordem) entra na fonte e termina no fim
+ * pago, sem a carência, em vez de conflitar para sempre ou devolver a carência.
+ */
+export const purchaseSubscriptionEnds = members.table('purchase_subscription_ends', {
+  baseSourceId: uuid('base_source_id').primaryKey(),
+  orderId: uuid('order_id').notNull(),
+  componentId: uuid('component_id').notNull(),
+  operationId: uuid('operation_id').notNull(),
+  recordedAt: timestamp('recorded_at', { withTimezone: true }).notNull(),
+})
+
+/**
  * P1-03: início de um trabalho próprio coberto por uma fonte, conferido no servidor contra as
  * concessões atuais. É a prova de cobertura que a continuidade 30/90 usa depois do fim.
  */

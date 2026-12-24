@@ -354,14 +354,17 @@ export class ShowcaseService {
   }
 
   /**
-   * P1-14 (decisão da direção, 02/12/2026): no espaço do Sistema Zero a criança publica como hoje,
-   * a menos que o responsável tenha recusado a publicação de criações. Recusa → 403 com a entrega
+   * O Mural dos Criadores exige autorização vigente. Pendência ou recusa → 403 com a entrega
    * privada como alternativa; fonte indisponível → 503, nada publicado. O mural da instituição
    * segue a regra dele (F2). Equipe interna não passa por aqui.
    */
   private async assertPublicationConsent(actor: Actor) {
     if (!this.consent || !actor.kidsContext || actor.privileged) return
     const state = await this.consent.current(actor.userId)
+    if (state === 'pending')
+      throw new SocialPublicationRefusedError(
+        'Para mostrar no Mural, peça à sua família que autorize a publicação. Você ainda pode enviar o projeto só para a equipe.',
+      )
     if (state === 'denied') throw new SocialPublicationRefusedError()
     if (state === 'temporarily_unavailable') throw new PublicationConsentUnavailableError()
   }

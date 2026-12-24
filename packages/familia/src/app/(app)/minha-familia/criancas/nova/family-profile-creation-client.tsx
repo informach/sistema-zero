@@ -297,7 +297,7 @@ export function FamilyProfileWorkspace({
   parentId: string
   recovered: RecoveredProfile | null
   onCommand: (command: ProfileCommand) => void
-  onOpen: (profile: RecoveredProfile) => void
+  onOpen: (profile: RecoveredProfile, destination?: string) => void
   onFinish: (profile: RecoveredProfile) => void
 }) {
   const [families, setFamilies] = useState<FamilyProfileCreationFamily[]>([]),
@@ -536,19 +536,32 @@ export function FamilyProfileWorkspace({
               <SucessoCalmo
                 cartao={false}
                 titulo="Perfil criado"
-                texto={`${prepared.label} já pode entrar no Kids. Os limites e os aparelhos ficam na página da criança.`}
+                texto={`${prepared.label} já pode entrar no Kids. Você pode ajustar a voz e o Zappy agora ou depois, em Permissões.`}
                 acoes={
-                  <Link
-                    href={childHref(prepared.profileId)}
-                    prefetch={false}
-                    className={PRIMARY_ACTION}
-                    onClick={(event) => {
-                      event.preventDefault()
-                      onOpen(prepared)
-                    }}
-                  >
-                    Abrir a página da criança
-                  </Link>
+                  <div className="flex flex-wrap gap-3">
+                    <Link
+                      href={`${childHref(prepared.profileId, 'limites')}#voz-e-zappy`}
+                      prefetch={false}
+                      className={PRIMARY_ACTION}
+                      onClick={(event) => {
+                        event.preventDefault()
+                        onOpen(prepared, event.currentTarget.href)
+                      }}
+                    >
+                      Escolher voz e Zappy
+                    </Link>
+                    <Link
+                      href={childHref(prepared.profileId)}
+                      prefetch={false}
+                      className="sz-btn-outline"
+                      onClick={(event) => {
+                        event.preventDefault()
+                        onOpen(prepared)
+                      }}
+                    >
+                      Abrir a página da criança
+                    </Link>
+                  </div>
                 }
               />
             ) : (

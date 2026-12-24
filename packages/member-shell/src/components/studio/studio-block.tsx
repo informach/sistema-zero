@@ -1323,6 +1323,7 @@ function LessonStudioBlockView({
         title,
         description,
         requestId,
+        familyRequest,
         wall,
         authorship,
         origem,
@@ -1333,6 +1334,7 @@ function LessonStudioBlockView({
         form.set('lessonId', lessonId)
         // O "De onde veio" do Construtor: dado do post (a lista vazia também vai).
         if (origem) form.set('origem', JSON.stringify(origem))
+        if (familyRequest) form.set('familyRequest', '1')
         form.set('blockId', blockId)
         // O mural escolhido (lote 17): ausente = o Mural dos Criadores, o pedido de sempre.
         if (wall) form.set('wall', wall)
@@ -1353,6 +1355,9 @@ function LessonStudioBlockView({
         }
         const res = await fetch('/api/studio/publish', { method: 'POST', body: form })
         const body = (await res.json().catch(() => null)) as {
+          awaitingModeration?: boolean
+          familyReview?: string
+          error?: { code?: string }
           muralUrl?: string
           playUrl?: string
           publicationId?: string
@@ -1360,8 +1365,13 @@ function LessonStudioBlockView({
           moved?: boolean
           notice?: unknown
         } | null
+        if (res.status === 403 && body?.error?.code === 'MURAL_PEDIDO_DA_ATIVIDADE')
+          return { familyReview: 'required' as const }
         if (!res.ok) throw new Error(showcaseErrorMessage(body))
+        if (body?.familyReview === 'requested') return { familyReview: 'requested' as const }
+        if (familyRequest) throw new Error('Confira seu pedido no Mural.')
         return {
+          ...(body?.awaitingModeration === true ? { awaitingModeration: true } : {}),
           muralUrl: body?.muralUrl,
           playUrl: body?.playUrl,
           publicationId: body?.publicationId,

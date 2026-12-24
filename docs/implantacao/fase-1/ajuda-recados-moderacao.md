@@ -67,14 +67,23 @@ Guia da entrega para a coordenação conferir, integrar e operar. A P1-14 segue
 
 - A moderação segue o dono do espaço. A escola do vínculo da criança não alcança um
   post do Mural dos Criadores; a equipe do Sistema Zero modera os próprios espaços.
-- **Publicação da criança no Mural dos Criadores:**
-  - segue como hoje, a menos que o responsável tenha recusado a publicação de
-    criações (`social_publication`, contexto `platform`);
-  - recusa → 403 com a entrega privada à equipe como alternativa;
-  - Auth indisponível → 503 sem publicar;
-  - o mural da instituição não muda (F2).
-- Sem `AUTH_BASE_URL`/`AUTH_INTERNAL_TOKEN` no Hub (a produção ainda não tem), a
-  checagem fica desligada e o boot registra `hub.publication_consent_disabled`.
+- O Mural dos Criadores exige autorização vigente da família no Auth
+  (`social_publication`, contexto `platform`). Pendência, retirada, texto alterado sem
+  novo aceite ou recusa impedem o envio. Se o Auth estiver indisponível, o Hub
+  responde 503. A autorização nunca substitui a moderação.
+- Até os 12 anos, o Kids também confere o pedido aprovado para cada projeto.
+  No Estúdio livre, a criança usa **Mostrar uma criação** no Mural. Na aula ou oficina,
+  ela confere os três combinados em **Compartilhar** e pede a um adulto. A família decide
+  em **Semana → Pedidos do Mural**. O pedido por si só não publica o jogo.
+- Dos 13 aos 17 anos, basta a autorização vigente para enviar à moderação. O Kids
+  usa o aniversário em São Paulo, independentemente da faixa pedagógica. Data ausente
+  ou inválida mantém a aprovação por projeto. Uma falha de leitura não libera o envio.
+- O Hub registra o projeto em revisão. O Estúdio só oferece o link público depois
+  da aprovação da equipe. O mural da instituição mantém suas regras.
+- Operação de staging em 24/12/2026. Antes de promover para produção, confirmar o
+  texto vigente no Admin e validar a integração do Hub com o Auth. Sem
+  `AUTH_BASE_URL` e `AUTH_INTERNAL_TOKEN`, o Hub registra
+  `hub.publication_consent_disabled` e não recebe novos projetos infantis.
 - A ajuda privada não tem nenhuma ligação com o Hub: não vira publicação.
 
 ### Equipe (Admin)
@@ -235,7 +244,7 @@ guia não inventa nomes.
 | Ocorrência e educador da oficina oficial (P1-15/P1-16) | origem `workshop_occurrence` | `HelpRequestService` | 503 "ainda não disponível" |
 | Lista S2S dos responsáveis de um perfil (Auth) | aviso por e-mail ao responsável | — | Sem aviso externo de recado (indicador de não lidas e leitura em `/pais`) |
 | Conversas canônicas (P1-02) | escrita e leitura | `help-conversation-writer.ts` e leitura do responsável | Usa o núcleo de recados atual; as tabelas da P1-14 sobrevivem ao corte (IDs preservados) |
-| Hub com Auth em produção | `AUTH_BASE_URL`/`AUTH_INTERNAL_TOKEN` | checagem de publicação | Desligada fora da staging, com aviso no boot |
+| Hub com Auth em produção | `AUTH_BASE_URL`/`AUTH_INTERNAL_TOKEN` | checagem de publicação | Sem configuração, novos envios infantis ficam indisponíveis |
 | Seed do template `helpdesk-reply-protegido` | Messaging | aviso do caso protegido | Sem seed, o envio do aviso fica pendente na outbox |
 | Expurgo de dados na exclusão de conta e perfil (P1-02, `user-data-purge`) | apagar `help_route_events` (pelos pedidos do perfil), `help_routes` (`subject_id`) e `help_requests` (`profile_id`; `account_id` na conta) | expurgo de conta e remoção de perfil | Hoje essas tabelas não são apagadas; registrado para a coordenação, porque o módulo de remoção é reservado |
 | Criação e mensagem do recado na mesma transação (núcleo de recados, P1-02) | `ensureThread` + `appendMessage` atômicos | `help-conversation-writer.ts` | Uma queda entre os dois pode deixar uma conversa geral vazia (rara; a nova tentativa abre outra) |

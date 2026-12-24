@@ -1,3 +1,5 @@
+@import "@sistemazero/ui/styles/character-face.css";
+@import "./carinhas.css";
 /*
  * Tokens + estilos do componente <MoldaApp>. Este arquivo é exportado como
  * `@sistemazero/molda/styles.css` e deve ser importado DENTRO do pipeline

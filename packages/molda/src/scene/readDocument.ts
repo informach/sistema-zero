@@ -1,3 +1,4 @@
+import { readAttachment } from '../model/expressions'
 /** Unreleased v2 reader. Intentionally separate from the destructive v1 repair/snap path. */
 
 import {
@@ -90,7 +91,7 @@ function node(raw: unknown, path: string, inventor: boolean): ModelSceneNode {
     'pivot',
     'pivotAxis',
     ...(inventor ? ['noContact'] : []),
-    ...(kind === 'mesh' ? ['geometryId', 'materialId'] : ['bendLimit']),
+    ...(kind === 'mesh' ? ['geometryId', 'materialId', 'expressionFace'] : ['bendLimit']),
   ])
   v.requireScene(
     row.noContact === undefined || row.noContact === true,
@@ -120,6 +121,9 @@ function node(raw: unknown, path: string, inventor: boolean): ModelSceneNode {
     ? {
         ...base,
         kind,
+        ...(row.expressionFace === undefined
+          ? {}
+          : { expressionFace: readAttachment(row.expressionFace) }),
         geometryId: v.id(row.geometryId, `${path}.geometryId`),
         materialId: v.id(row.materialId, `${path}.materialId`),
       }

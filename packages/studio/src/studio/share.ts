@@ -26,6 +26,9 @@ import type { EditableStudioProject as Project } from '../core/editableProject'
 export interface StudioShareResult {
   publicationId?: string
   /** `true` quando a publicação ATUALIZOU o post que o projeto já tinha no Mural. */
+  /** Recebido pelo Mural, ainda sem link para jogar. */
+  awaitingModeration?: boolean
+  familyReview?: 'required' | 'requested'
   updated?: boolean
   /** `true` quando a publicação levou o post de outro mural para o escolhido (lote 17). */
   moved?: boolean
@@ -49,6 +52,8 @@ export interface StudioShareGenerateInput {
 
 /** Entrada de {@link StudioShareAdapter.publish}. */
 export interface StudioSharePublishInput {
+  /** Apenas pedir à família, sem publicar. */
+  familyRequest?: boolean
   /** Stable for an exact publish request, including a retry after a lost response. */
   requestId?: string
   project: Project

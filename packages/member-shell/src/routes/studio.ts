@@ -391,26 +391,36 @@ function commitCountPlay(ip: string, playId: string): void {
  * - `GET  /api/studio/play/:id` — PÚBLICO (sem login): stream do projeto do R2 (mesma origem).
  * - `POST /api/studio/cleanup` — S2S do hub (HMAC): apaga os artefatos R2 ao MODERAR-apagar o post.
  */
-/** A frase da recusa quando o Explorador tenta publicar sem o pedido aprovado. */
 export const MURAL_PEDIDO_NECESSARIO =
   'Para mostrar no Mural, peça para um adulto primeiro: no Mural, toque em Mostrar uma criação.'
 
-/**
- * O pedido aprovado do projeto, para o Explorador publicar no Mural dos Criadores. Fora do
- * Explorador, `null` (publica como sempre). Sem o pedido aprovado, a recusa que a tela mostra.
- */
+/** O pedido por projeto é adicional ao aceite para o Mural e à moderação. */
 async function muralPedidoAprovado(
   gate: MuralPedidoGate,
+  profileId: string,
   projetoId: string | null,
   signal: AbortSignal,
+  contexto?: { titulo: string; pedir: boolean },
 ): Promise<string | null | NextResponse> {
-  if (!(await gate.exigePedido(signal))) return null
-  const recusa = NextResponse.json(
-    { error: { code: 'MURAL_PEDIDO_NECESSARIO', message: MURAL_PEDIDO_NECESSARIO } },
-    { status: 403 },
-  )
-  if (!projetoId) return recusa
   try {
+    if (!(await gate.exigePedido(profileId, signal))) return contexto?.pedir ? invalid() : null
+    // Um pedido explícito nunca publica, mesmo se o responsável aprovou em outra aba.
+    if (contexto?.pedir && projetoId) {
+      await gate.pedir(projetoId, contexto.titulo, signal)
+      return NextResponse.json({ familyReview: 'requested' })
+    }
+    const recusa = NextResponse.json(
+      {
+        error: {
+          code: contexto ? 'MURAL_PEDIDO_DA_ATIVIDADE' : 'MURAL_PEDIDO_NECESSARIO',
+          message: contexto
+            ? 'Confira os combinados e peça a um adulto da família.'
+            : MURAL_PEDIDO_NECESSARIO,
+        },
+      },
+      { status: 403 },
+    )
+    if (!projetoId) return recusa
     return (await gate.pedidoAprovado(projetoId, signal)) ?? recusa
   } catch {
     return NextResponse.json(
@@ -431,7 +441,7 @@ export function createStudioRoutes(deps: {
   media: MediaModule
   audience?: 'adult' | 'kids'
   /**
-   * Mural do Explorador (11/12/2026): a publicação livre no Mural dos Criadores da criança de 7 e 8
+   * Mural do Explorador (11/12/2026): a publicação livre no Mural dos Criadores da criança com menos de 13
    * anos só passa com o pedido aprovado por um adulto. Ausente (o adulto, os testes antigos) = sem
    * pedido, como sempre.
    */
@@ -440,6 +450,31 @@ export function createStudioRoutes(deps: {
   const { hub, members, media } = deps
   const audience = deps.audience ?? 'kids'
   const muralSpaceSlug = CREATOR_SHOWCASE_SLUGS[audience]
+  async function conferirMural(
+    req: Request,
+    form: FormData,
+    wall: string,
+    profileId: string,
+    projetoId: string | null,
+    titulo?: string,
+  ) {
+    const pedir = form.get('familyRequest') === '1'
+    if (!deps.muralPedidos || audience !== 'kids' || wall !== muralSpaceSlug)
+      return pedir ? invalid() : (response: NextResponse, _playId: string) => response
+    if (pedir && !titulo) return invalid()
+    const pedido = await muralPedidoAprovado(
+      deps.muralPedidos,
+      profileId,
+      projetoId,
+      req.signal,
+      titulo ? { titulo, pedir } : undefined,
+    )
+    if (pedido instanceof NextResponse) return pedido
+    return async (response: NextResponse, playId: string) => {
+      if (pedido && response.status === 200) await deps.muralPedidos?.publicado(pedido, playId)
+      return response
+    }
+  }
   // Next may reconstruct request.url with an internal host behind a reverse proxy.
   // The published frame must authorize the public app, never a forwarded project-supplied URL.
   const publicationParentOrigin = (request: Request) =>
@@ -462,6 +497,14 @@ export function createStudioRoutes(deps: {
       pro: project.kind === 'pro',
       extensions: project.installedExtensions.map((extension) => extension.id).slice(0, 8),
     })
+  // O Hub recebeu o jogo. A URL de jogar só existe para o público após a moderação.
+  function awaitingModeration(playId: string, project: EditableStudioProject | null) {
+    return NextResponse.json({
+      awaitingModeration: true,
+      ...(retained(project) ? { publicationId: playId } : {}),
+    })
+  }
+
   function resolvePreparation(
     result: Awaited<ReturnType<HubClient['prepareShowcaseThreadStudio']>>,
     project: EditableStudioProject | null,
@@ -484,6 +527,8 @@ export function createStudioRoutes(deps: {
       return NextResponse.json({ error: { code: 'SHOWCASE_NOT_VISIBLE' } }, { status: 409 })
     if (prepared.state === 'finalized') {
       const thread = prepared.thread
+      if (thread?.status === 'pending' && thread.playId && UUID_RE.test(thread.playId))
+        return awaitingModeration(thread.playId, project)
       if (thread?.status !== 'visible' || !thread.playId || !UUID_RE.test(thread.playId))
         return NextResponse.json({ error: { code: 'SHOWCASE_NOT_VISIBLE' } }, { status: 409 })
       const hasHistory =
@@ -908,6 +953,7 @@ export function createStudioRoutes(deps: {
         // A intenção durável da capa nova reconcilia depois.
       }
     }
+    if (thread.status === 'pending') return awaitingModeration(playId, project)
     return done(thread.id, moved ? { moved: true } : undefined)
   }
 
@@ -1049,6 +1095,15 @@ export function createStudioRoutes(deps: {
       } catch (error) {
         return publicationError(error)
       }
+      const fecharPedido = await conferirMural(
+        req,
+        form,
+        wallSlug,
+        sess.id,
+        `sz_aula_${lessonId.toLowerCase()}_${blockId.toLowerCase()}`,
+        payload.body.title?.trim() || 'Projeto da aula',
+      )
+      if (fecharPedido instanceof NextResponse) return fecharPedido
       const snapshotHash = createHash('sha256').update(projectBytes).digest('hex')
       const preparation = resolvePreparation(
         await hub.prepareShowcaseThreadStudio({
@@ -1073,7 +1128,7 @@ export function createStudioRoutes(deps: {
       if (preparation instanceof NextResponse) return preparation
       if (preparation.state === 'existing') {
         if (!publicationProject) return invalid()
-        return updateExistingPublication({
+        const updated = await updateExistingPublication({
           req,
           sessionId: sess.id,
           owner,
@@ -1107,6 +1162,7 @@ export function createStudioRoutes(deps: {
               ...comOrigem,
             }),
         })
+        return fecharPedido(updated, preparation.playId)
       }
       const { playId, reservationId } = preparation
       try {
@@ -1276,10 +1332,12 @@ export function createStudioRoutes(deps: {
           await commitStudioCoverCandidate(audience, playId, uploadedCoverKey).catch(() => {})
         }
       }
+      if (r.body.thread.status === 'pending')
+        return fecharPedido(awaitingModeration(resolvedPlayId, publicationProject), resolvedPlayId)
       if (r.body.thread.status !== 'visible') {
         return NextResponse.json({ error: { code: 'SHOWCASE_NOT_VISIBLE' } }, { status: 409 })
       }
-      return NextResponse.json(
+      const response = NextResponse.json(
         {
           muralUrl: wallUrl(wallSlug, threadId),
           playUrl: `/jogar/${resolvedPlayId}`,
@@ -1288,6 +1346,7 @@ export function createStudioRoutes(deps: {
         },
         { status: 200 },
       )
+      return fecharPedido(response, resolvedPlayId)
     },
   }
 
@@ -1354,6 +1413,7 @@ export function createStudioRoutes(deps: {
       const liveWorkspaceId = String(form.get('liveWorkspaceId') ?? '')
       const liveRevision = Number(form.get('liveRevision') ?? 0)
       let liveSnapshot: {
+        title?: string
         project: Record<string, unknown>
         playId: string
         publicationToken: string
@@ -1429,24 +1489,18 @@ export function createStudioRoutes(deps: {
             { status: access.status >= 500 ? 503 : 403 },
           )
       }
-      // Mural do Explorador: no Mural dos Criadores, a criança de 7 e 8 anos publica só o projeto
-      // que um adulto aprovou (o pedido sai do Mural, a decisão do Família). A oficina ao vivo e o
-      // mural da escola seguem as regras deles.
-      let pedidoAprovado: string | null = null
-      if (
-        deps.muralPedidos &&
-        audience === 'kids' &&
-        !liveSnapshot &&
-        wallSlug === muralSpaceSlug
-      ) {
-        const gate = await muralPedidoAprovado(deps.muralPedidos, sourceProjectId, req.signal)
-        if (gate instanceof NextResponse) return gate
-        pedidoAprovado = gate
-      }
-      const fecharPedido = (response: NextResponse, playIdPublicado: string) =>
-        pedidoAprovado && response.status === 200 && deps.muralPedidos
-          ? deps.muralPedidos.publicado(pedidoAprovado, playIdPublicado).then(() => response)
-          : response
+      // A oficina e a aula não aparecem na galeria do Estúdio livre. A identidade da
+      // atividade e o título vêm da entrega que o Members acabou de validar.
+      if (sourceProjectId && /^sz_(aula|oficina)_/.test(sourceProjectId)) return invalid()
+      const fecharPedido = await conferirMural(
+        req,
+        form,
+        wallSlug,
+        sess.id,
+        liveSnapshot ? `sz_oficina_${liveWorkspaceId.toLowerCase()}` : sourceProjectId,
+        liveSnapshot ? liveSnapshot.title?.trim() || 'Projeto da oficina' : undefined,
+      )
+      if (fecharPedido instanceof NextResponse) return fecharPedido
       const snapshotHash = createHash('sha256').update(projectBytes).digest('hex')
       const preparation = resolvePreparation(
         await hub.prepareShowcaseThreadStudioStandalone({
@@ -1716,6 +1770,8 @@ export function createStudioRoutes(deps: {
           await commitStudioCoverCandidate(audience, playId, uploadedCoverKey).catch(() => {})
         }
       }
+      if (r.body.thread.status === 'pending')
+        return fecharPedido(awaitingModeration(resolvedPlayId, publicationProject), resolvedPlayId)
       if (r.body.thread.status !== 'visible') {
         return NextResponse.json({ error: { code: 'SHOWCASE_NOT_VISIBLE' } }, { status: 409 })
       }

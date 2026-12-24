@@ -275,13 +275,13 @@ com a janela original limitada pelo JWT, e responde `private, no-store`.
 `GeneralModerationService` conserva os gates atuais e responde503 `HUB_LEGACY_REPORT_HISTORY_HELD` antes de ler/repetir/resolver `hub.reports`, inclusive Admin. O intake protegido novo do Helpdesk continua separado. `my-moderation` não consulta relatos: devolve `reportsState:protected_hold`, reports vazio e unseen somente de remoções/decisões de recursos. O estado é genérico, nunca confirma relato por perfil. Plano/inventário readonly: `docs/superpowers/plans/2026-12-03-historico-denuncias-protegido-p1-14.md`; contenção não é migração/aceite do legado.
 
 
-## Recusa do responsável na publicação do Mural (P1-14, 02/12/2026)
+## Autorização da família para o Mural (24/12/2026)
 
-`ShowcaseService` confere `social_publication` (contexto `platform`) no Auth antes de publicar a
-criança no Mural dos Criadores: recusa → 403 `SOCIAL_PUBLICATION_REFUSED` (entrega privada como
-alternativa), indisponível → 503; pendente ou permitido seguem. Mural da instituição não muda.
-Sem `AUTH_BASE_URL`/`AUTH_INTERNAL_TOKEN` (produção) a checagem fica desligada e o boot avisa
-`hub.publication_consent_disabled`. Prova de moderação pelo dono: `moderation-owner.test.ts`.
+`ShowcaseService` consulta `social_publication` no Auth a cada envio infantil ao
+Mural dos Criadores. Só o aceite vigente permite enviar à moderação. A recusa e
+a pendência resultam em 403 `SOCIAL_PUBLICATION_REFUSED`. Sem integração com o
+Auth ou durante indisponibilidade, o Hub responde 503. O mural institucional e
+a entrega privada seguem regras próprias. Prova de moderação pelo dono: `moderation-owner.test.ts`.
 Guia: `docs/implantacao/fase-1/ajuda-recados-moderacao.md`.
 
 ## Hub completo para o probe da P1-02 (02/12/2026, só teste)

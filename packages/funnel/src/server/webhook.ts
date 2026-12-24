@@ -78,6 +78,7 @@ export async function handlePaymentWebhook(request: Request, deps: WebhookDeps):
 
   const raw = await request.text()
   let payload: {
+    id?: unknown
     event?: string
     data?: {
       paymentId?: string
@@ -93,7 +94,14 @@ export async function handlePaymentWebhook(request: Request, deps: WebhookDeps):
     return jsonError('JSON inválido.', 400, 'BAD_REQUEST')
   }
 
-  const deliveryId = request.headers.get('x-delivery-id')
+  // MP-56: a assinatura do Payments cobre só o CORPO, que já leva o id da entrega. O cabeçalho
+  // `x-delivery-id` não é assinado: diferente do corpo, é outra entrega se passando por esta (a
+  // mesma notícia repetida com outro id escaparia da deduplicação).
+  const headerDeliveryId = request.headers.get('x-delivery-id')
+  const signedDeliveryId = typeof payload.id === 'string' && payload.id ? payload.id : null
+  if (headerDeliveryId && signedDeliveryId && headerDeliveryId !== signedDeliveryId)
+    return jsonError('Entrega diferente da assinada.', 400, 'DELIVERY_ID_MISMATCH')
+  const deliveryId = signedDeliveryId ?? headerDeliveryId
   const eventName = payload.event ?? request.headers.get('x-event-type') ?? ''
   const paymentId = payload.data?.paymentId ?? null
   const subscriptionId =
