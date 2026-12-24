@@ -4,7 +4,7 @@ import race2d from '../../../multiplayer-sim/tests/fixtures/2d-race.json'
 import type { MultiplayerActor } from '../../src/domain/actor'
 import type { PlayPeople } from '../../src/domain/ports/play-people.port'
 import { dbTest } from '../helpers/db-test'
-import { key, teamActor } from '../helpers/room-service'
+import { key, publicationRequest, teamActor } from '../helpers/room-service'
 import {
   manifestFor,
   Player,
@@ -52,7 +52,7 @@ async function setup(child: MultiplayerActor) {
     harness,
     '/v1/rooms',
     owner.actor,
-    { origin: { kind: 'publication', publicationId: binding.publicationId } },
+    { origin: publicationRequest(binding) },
     { 'idempotency-key': key() },
   )
   const { roomId, generation } = created.body.room

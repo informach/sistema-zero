@@ -19,7 +19,7 @@ import {
   startGateway,
 } from '../helpers/gateway-process'
 import { rawHandshake, refusedHandshake } from '../helpers/raw-handshake'
-import { key, teamActor } from '../helpers/room-service'
+import { key, publicationRequest, teamActor } from '../helpers/room-service'
 import {
   INTERNAL_TOKEN,
   manifestFor,
@@ -65,7 +65,7 @@ class GatewayPlayer {
     harness.artifacts.register(manifest.rulesHash, race2d)
     const binding = harness.publications.register(manifest)
     // Criar sala é só do BFF: a prova HMAC do member-shell vai junto do JWT da pessoa.
-    const body = { origin: { kind: 'publication', publicationId: binding.publicationId } }
+    const body = { origin: publicationRequest(binding) }
     const idempotencyKey = key()
     const created = await this.post<{ room: { roomId: string; generation: number } }>(
       '/multiplayer/v1/rooms',

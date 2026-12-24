@@ -162,6 +162,20 @@
       "when": 1798049013866,
       "tag": "0022_escola_sala_da_turma_imutavel",
       "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1798076311380,
+      "tag": "0023_publication_artifact_lease",
+      "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1798076317533,
+      "tag": "0024_publication_artifact_lease_guard",
+      "breakpoints": true
     }
   ]
 }

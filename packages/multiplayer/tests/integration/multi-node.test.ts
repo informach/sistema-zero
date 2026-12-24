@@ -25,7 +25,7 @@ import {
 import { journalRing } from '../helpers/journal-keys'
 import { rawHandshake } from '../helpers/raw-handshake'
 import { createMultiplayerRig, type MultiplayerRig } from '../helpers/rig'
-import { key, teamActor } from '../helpers/room-service'
+import { key, publicationRequest, teamActor } from '../helpers/room-service'
 import { INTERNAL_TOKEN, untilAsync } from '../helpers/rooms-app'
 
 /**
@@ -102,7 +102,7 @@ class Player {
   }
 
   async create(gateway: GatewayProcess, publicationId: string) {
-    const body = { origin: { kind: 'publication', publicationId } }
+    const body = { origin: publicationRequest({ publicationId }) }
     const idempotencyKey = key()
     const created = await this.post<{ room: { roomId: string; generation: number } }>(
       gateway,
@@ -340,7 +340,7 @@ describe.skipIf(!enabled)('6.6 (MP-24): várias réplicas, roteamento e drenagem
           'x-auth-user-role': actor.role,
           'x-auth-user-status': 'active',
         }),
-        body: JSON.stringify({ origin: { kind: 'publication', publicationId } }),
+        body: JSON.stringify({ origin: publicationRequest({ publicationId }) }),
       })
       expect(created.status).toBe(503)
       // A sala de outro nó não vira rota pelo nó sem registro: falha fechada, com motivo.

@@ -6,7 +6,7 @@ import race2d from '../../../multiplayer-sim/tests/fixtures/2d-race.json'
 import type { RoomRuntimeStore } from '../../src/application/rooms/room-runtime.store'
 import { bufferedBytes } from '../../src/infrastructure/colyseus/authoritative-room'
 import { dbTest } from '../helpers/db-test'
-import { key } from '../helpers/room-service'
+import { key, publicationRequest } from '../helpers/room-service'
 import {
   INTERNAL_TOKEN,
   manifestFor,
@@ -38,7 +38,7 @@ async function openRoom(harness: RoomsHarness, host = new Player(harness)) {
     harness,
     '/v1/rooms',
     host.actor,
-    { origin: { kind: 'publication', publicationId: binding.publicationId } },
+    { origin: publicationRequest(binding) },
     { 'idempotency-key': key() },
   )
   return { host, roomId: created.body.room.roomId, generation: created.body.room.generation }

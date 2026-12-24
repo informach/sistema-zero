@@ -140,11 +140,14 @@ function rightsLapsed(accessEnd: Date | null, now: Date): boolean {
   return accessEnd !== null && accessEnd.getTime() <= now.getTime()
 }
 
-/** O que identifica o pedido para a idempotência: a origem pedida, sem os endereços assinados. */
+/**
+ * O que identifica o pedido para a idempotência: a origem pedida, sem os endereços assinados (no
+ * projeto salvo) nem as capacidades do pin (na publicação: a repetição traz endereços novos).
+ */
 function originRequestKey(origin: z.infer<typeof RoomOriginRequestSchema>): unknown[] {
   return origin.kind === 'saved-project'
     ? [origin.kind, origin.projectId, origin.revision, origin.audience]
-    : [origin.kind, origin.publicationId, origin.revision ?? null]
+    : [origin.kind, origin.publicationId, origin.revision]
 }
 
 /**
@@ -213,13 +216,14 @@ export class RoomService {
     signal: AbortSignal | undefined,
   ): Promise<CreatedRoom> {
     const { origin, manifest, ownershipReceiptHash } = resolved
-    // Só a revisão ativa abre sala: pedido de revisão antiga não escolhe o que o servidor roda.
+    // Só a revisão presa abre sala: pedido de outra revisão não escolhe o que o servidor roda. O
+    // lease do pin (MP-27) só existe na publicação.
     if (
       input.origin.kind === 'publication' &&
-      (origin.kind !== 'publication' ||
-        (input.origin.revision !== undefined && input.origin.revision !== origin.binding.revision))
+      (origin.kind !== 'publication' || input.origin.revision !== origin.binding.revision)
     )
       return refuse('PROTOCOL_MISMATCH')
+    if (resolved.artifactLease && origin.kind !== 'publication') return refuse('PROTOCOL_MISMATCH')
     // Projeto salvo: a origem é a cópia que a fonte conferiu contra os bytes (o hash do recibo). A
     // revisão é a que o Members indicou ao BFF: nem o recibo nem o manifesto selados a carregam,
     // então o serviço não a prova sozinho (ponto em aberto no recibo da 6.4).
@@ -290,6 +294,14 @@ export class RoomService {
           ...roomOriginColumns(origin, ownershipReceiptHash),
           // MP-48: o nome do jogo, só para as telas (o Admin e o Família).
           ...(resolved.title ? { title: resolved.title } : {}),
+          // MP-27: o pin da revisão no studio-runtime, gravado com a sala (renovado enquanto ela
+          // está aberta e solto quando fecha, pelo `ArtifactLeaseService`).
+          ...(resolved.artifactLease
+            ? {
+                artifactLeaseUrl: resolved.artifactLease.url,
+                artifactLeaseUntil: resolved.artifactLease.leaseUntil,
+              }
+            : {}),
           authorAccountId: author.accountId,
           authorProfileId: author.profileId,
           authorSlot: slot.slot,
@@ -499,18 +511,15 @@ export class RoomService {
     return { origin, generation: room.generation }
   }
 
-  /** As origens "projeto salvo" das salas abertas deste processo (as regras que ficam na memória). */
-  async openSavedProjectOrigins(): Promise<RoomOrigin[]> {
+  /**
+   * As origens das salas abertas deste processo (as regras e o projeto que ficam na memória): o
+   * projeto salvo e a publicação (MP-27).
+   */
+  async openArtifactOrigins(): Promise<RoomOrigin[]> {
     const open = await this.deps.db
       .select()
       .from(rooms)
-      .where(
-        and(
-          eq(rooms.originKind, 'saved-project'),
-          eq(rooms.processId, this.deps.processId),
-          ne(rooms.status, 'closed'),
-        ),
-      )
+      .where(and(eq(rooms.processId, this.deps.processId), ne(rooms.status, 'closed')))
     return open.map(roomOriginOf)
   }
 

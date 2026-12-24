@@ -9,6 +9,8 @@ import type { RoomTransaction } from '../../infrastructure/persistence/drizzle/t
 /**
  * Fecha uma sala JÁ bloqueada na transação: todos saem, o evento fica no diário e o slot do autor
  * e a vaga de anfitrião voltam juntos. Usado pela reserva (MP-17) e pelo processo dono (MP-18).
+ * Todo caminho que fecha sala passa aqui; a sala com pin de revisão (MP-27) é avisada depois do
+ * commit (`watchClosedRoomsWithLease`) para o pin ser solto.
  */
 export async function closeLockedRoom(
   context: RoomTransaction,
@@ -37,4 +39,7 @@ export async function closeLockedRoom(
   })
   if (!(await new SlotRepository(context).releaseClosed(room.id, room.generation)))
     throw new Error('O slot do autor não voltou junto com o encerramento da sala.')
+  // MP-27: o pin da revisão é solto depois do commit (fora da transação); a varredura repete.
+  if (room.artifactLeaseUrl && !room.artifactReleasedAt)
+    context.closedWithArtifactLease.add(room.id)
 }

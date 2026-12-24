@@ -7,6 +7,7 @@ import { roomFixture } from '../helpers/room-fixture'
 import {
   key,
   publicationBinding,
+  publicationRequest,
   RegisteredPublications,
   refusalCode,
   roomService,
@@ -105,7 +106,7 @@ dbTest(
       const rooms = roomService(rig, { publications })
       rig.clock.set('2026-12-08T12:00:00.000Z')
       const room = await rooms.create(teamActor(), {
-        origin: { kind: 'publication', publicationId: binding.publicationId },
+        origin: publicationRequest(binding),
         idempotencyKey: key(),
       })
       // A sala já roda (o processo dono renova a posse); só o lugar vence.
@@ -180,7 +181,7 @@ dbTest(
     try {
       const publications = new RegisteredPublications()
       const binding = publications.register(publicationBinding())
-      const origin = { kind: 'publication', publicationId: binding.publicationId }
+      const origin = publicationRequest(binding)
       const { resolver, holds } = holding(publications)
       const rooms = roomService(rig, { publications: resolver })
       const host = teamActor()
