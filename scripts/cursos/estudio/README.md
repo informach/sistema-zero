@@ -18,7 +18,7 @@ Para o Faísca, use `Vídeos/Sistema Zero - Estudio SVG/Faísca/` e escolha a pa
 | 06 - Pega três estrelas! | pega-tres-estrelas |
 | 07 - Meu jogo na mesa 3D | meu-jogo-na-mesa-3d |
 
-No Explorador, a pasta é `Vídeos/Sistema Zero - Estudio SVG/Explorador/Criação de Jogos/`, com uma subpasta por jogo: `01 - O robô explorador` é o `o-robo-explorador`.
+No Explorador, a pasta é `Vídeos/Sistema Zero - Estudio SVG/Explorador/Criação de Jogos/`, com uma subpasta por jogo: `01 - O robô explorador` é o `o-robo-explorador`, e `02 - Cadê o pássaro` é o `cade-o-passaro`.
 
 Mantenha na pasta uma única versão final de cada MP4. Use o mesmo nome de arquivo na legenda `.pt-BR.vtt` e links relativos na revisão. Preserve os projetos em `Projetos` e os pacotes em `Editaveis`. Ao substituir um vídeo, compare o arquivo entregue com a montagem, abra o ZIP e teste a reprodução no destino.
 
@@ -233,6 +233,7 @@ bun scripts/cursos/estudio/producao.ts lote pensar-tambem-se-treina/video-a1-abe
 bun scripts/cursos/estudio/unidade.ts diagnostico
 bun scripts/cursos/estudio/unidade.ts lote computacao-faisca 1
 bun scripts/cursos/estudio/unidade.ts unir computacao-faisca 1
+bun scripts/cursos/estudio/entregar-cena-viva.ts cade-o-passaro 1   # jogos com mais de uma aula por curso
 bun scripts/cursos/estudio/pacote.ts
 bun scripts/cursos/estudio/gestos.ts
 python -B scripts/cursos/estudio/elenco.py

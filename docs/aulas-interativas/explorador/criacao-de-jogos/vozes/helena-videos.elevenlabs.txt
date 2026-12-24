@@ -38,9 +38,11 @@
 
 [curious] Se eu deixar o número um, onde ele para? Uma casa só. Ainda está longe!
 
-[confident, clear, unhurried voice] Não preciso de mais blocos: eu troco este número. Para descobrir quantas casas, eu conto cada uma em que ele vai pisar.
+[upbeat, encouraging voice] Vamos contar as casas até o foguete. Conte comigo! Um... dois... três... quatro!
 
-[upbeat, encouraging voice] Agora é a sua vez! Na gaveta azul, toque no Andar. Conte as casas até ficar em cima do foguete. Mude o número do bloco. Aperte Rodar. Ele parou em cima do foguete? Toque em Verificar projeto.
+[confident, clear, unhurried voice] São quatro casas. Eu toco no número e escolho o quatro. Rodar! Um, dois, três, quatro! Ele parou em cima do foguete!
+
+[upbeat, encouraging voice] Agora é a sua vez! Na gaveta azul, toque no Andar. Conte as casas: um, dois, três, quatro. Toque no número. Escolha o quatro. Aperte Rodar. Ele parou em cima do foguete? Toque em Verificar projeto.
 
 [long pause]
 
@@ -58,15 +60,17 @@
 
 [pleased, lively voice] Oi! O seu robô chega ao foguete!
 
-[interested, animated voice] Para mudar alguém de lugar, primeiro eu toco em Começo. Agora o foguete vai mudar de lugar.
+[interested, animated voice] Agora vamos mudar o foguete de lugar. Primeiro, eu toco em Começo. Depois, levo o foguete com o dedo para esta casa.
 
-[curious] O programa continua igual. O robô chega? Ele parou no lugar antigo.
+[curious] O programa continua igual. O robô chega? Ele passou do foguete!
 
-[reassuring, encouraging voice] Errar faz parte! Eu olho onde ele parou e mudo uma coisa só. Agora chegou!
+[reassuring, encouraging voice] Errar faz parte! Vamos contar de novo: um... dois... três!
 
-[interested, animated voice] Se quiser um desafio extra, faça o robô pular na chegada.
+[confident, clear, unhurried voice] Agora são três casas. Eu toco no número e escolho o três. Rodar! Agora chegou!
 
-[upbeat, encouraging voice] Agora é a sua vez! Toque em Começo, o botão azul. Leve o foguete com o dedo para outra casa. Aperte Rodar e veja o que falta. Mude uma coisa por vez, até ele chegar. Quando gostar do resultado, toque em Enviar meu projeto. Depois, toque em Enviar.
+[interested, animated voice] Agora, um desafio extra! Na gaveta azul, eu toco no Pular. Rodar! Ele chegou e pulou!
+
+[upbeat, encouraging voice] Agora é a sua vez! Toque em Começo, o botão azul. Leve o foguete com o dedo para outra casa. Aperte Rodar. Se ele não chegar, mude uma seta ou um número. Rode de novo! Quando gostar do resultado, toque em Enviar meu projeto. Depois, toque em Enviar.
 
 [pleased, lively voice] Este caminho quem planejou foi você!
 
@@ -142,13 +146,13 @@
 
 [pleased, lively voice] O esconde-esconde está pronto! Eu levo o maior susto!
 
-[confident, clear, unhurried voice] O pássaro também pode mostrar o que sente. Eu toco no Pular do pássaro e ponho a Carinha embaixo. E no Esperar, eu escolho se é pouco ou bastante tempo.
+[confident, clear, unhurried voice] O pássaro também pode mostrar o que sente. Eu toco no Pular do pássaro. Abro a gaveta roxa e pego a Carinha. E escolho a cara de surpresa. E no Esperar, eu escolho se é pouco ou bastante tempo.
 
 [curious] Com bastante tempo, o susto fica maior ou menor?
 
-[interested, animated voice] Se quiser um desafio extra, faça o pássaro aparecer em outro lugar.
+[interested, animated voice] Experimente dos dois jeitos! Se quiser um desafio extra, faça o pássaro aparecer em outro lugar.
 
-[upbeat, encouraging voice] Agora é a sua vez! Toque no Pular do pássaro. Na gaveta roxa, toque na Carinha. Escolha a carinha que você quiser. Aperte Rodar e brinque. Quando gostar do resultado, toque em Enviar meu projeto. Depois, toque em Enviar.
+[upbeat, encouraging voice] Agora é a sua vez! Toque no Pular do pássaro. Na gaveta roxa, toque na Carinha. Escolha a carinha que você quiser. Aperte Rodar e espere o pássaro voltar. Depois, toque nele! Quando gostar do resultado, toque em Enviar meu projeto. Depois, toque em Enviar.
 
 [pleased, lively voice] Este esconde-esconde quem fez foi você!
 

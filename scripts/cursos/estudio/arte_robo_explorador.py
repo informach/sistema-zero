@@ -181,7 +181,7 @@ def contornos():
     m = json.loads(MEDIDAS.read_text(encoding='utf8'))['o-robo-explorador']
     for nome, medida, raio in [('verificar', 'botao-verificar', 24), ('enviar', 'botao-enviar', 22),
                                ('confirmar', 'botao-confirmar', 22), ('gaveta', 'escolhida-quando', 22), ('seta', 'campo-seta-setas-1', 24),
-                               ('numero', 'campo-casas-setas-1', 24), ('item', 'item-setas-1-2-cima', 24)]:
+                               ('numero', 'campo-casas-setas-1', 24), ('numero-largo', 'campo-casas-casas-quatro-2', 24), ('casas', 'item-casas-2-3', 24), ('item', 'item-setas-1-2-cima', 24)]:
         _, _, w, h = m['o-robo-explorador-' + medida]
         contorno(nome, round(w, 2), round(h, 2), raio)
     k = m['cena'][2]
@@ -190,11 +190,22 @@ def contornos():
     w, h = (round(v * k, 2) for v in A.CASA)
     A.grava('robo-casa-contada', f'<rect x="6" y="6" width="{w - 12}" height="{h - 12}" rx="10" fill="{LARANJA}" fill-opacity=".38" stroke="#fff" stroke-width="5"/>'
             f'<rect x="6" y="6" width="{w - 12}" height="{h - 12}" rx="10" fill="none" stroke="{LARANJA}" stroke-width="3"/>', w, h)
+    numeros(w)
     contorno('pular', 162, 76, 24)
     # A lista de ordens inteira, com um bloco aceso por vez.
-    for i, bloco in enumerate(['bloco-chega-1-sz-cv-andar', 'bloco-chega-2-sz-cv-andar', 'bloco-chega-4-sz-cv-som', 'bloco-um-0-sz-frame-cv-comecar']):
+    for i, bloco in enumerate(['bloco-chega-1-sz-cv-andar', 'bloco-chega-2-sz-cv-andar', 'bloco-chega-4-sz-cv-som', 'bloco-um-0-sz-frame-cv-comecar', 'bloco-perto-2-sz-cv-andar']):
         _, _, w, h = m['o-robo-explorador-' + bloco]
-        contorno(['ordem', 'ordem-larga', 'ordem-som', 'ordem-comecar'][i], round(w, 2), round(h - 14, 2), 26)
+        contorno(['ordem', 'ordem-larga', 'ordem-som', 'ordem-comecar', 'ordem-tres'][i], round(w, 2), round(h - 14, 2), 26)
+
+
+def numeros(w):
+    """A contagem em voz alta: o número fica logo acima da casa, e o robô não o cobre quando chega."""
+    for i in range(1, 5):
+        desenho, largura, _, tam = A.curvas(str(i), 'Baloo', 800, tam=36)
+        raio = 21
+        cy = 24
+        A.grava(f'robo-numero-{i}', f'<circle cx="{A.n(w / 2)}" cy="{cy}" r="{raio}" fill="{TINTA}" stroke="#fff" stroke-width="3"/>'
+                f'<path transform="translate({A.n(w / 2 - largura / 2)} {A.n(cy + tam * .33)})" d="{desenho}" fill="#fff"/>', w, 48)
 
 
 def mesa():

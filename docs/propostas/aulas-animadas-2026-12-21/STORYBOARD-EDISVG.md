@@ -220,7 +220,7 @@ A âncora é o trecho exato da fala em que o evento começa. O tempo vem do áud
 }
 ```
 
-`ancora` precisa existir literalmente na fala do clipe. `pausaS` marca a pausa de participação e é sempre da professora. `junto: true` diz que os personagens brincam com a criança nessa pausa. `terminaEm` descreve o último quadro, que precisa deixar a vez com quem assiste.
+`ancora` precisa existir literalmente na fala do clipe. `pausaS` marca a pausa de participação e é sempre da professora. `junto: true` diz que alguma coisa acontece nessa pausa: os personagens brincam com a criança, ou a mão termina o passo e o resultado fica à vista (o *tempo de ver*). `terminaEm` descreve o último quadro, que precisa deixar a vez com quem assiste.
 
 ## Antes de gravar a voz
 

@@ -443,7 +443,12 @@ export function desenhar({ seletor, fora = [], indice = 0, naoEntrar = [], recor
         const url = deUrl(pc.backgroundImage) ?? deUrl(pc.maskImage)
         if (url && w && h) {
           const antes = saida.length
-          deTexto(dados(url), r.x + (r.width - w) / 2, alto, w, h, new DOMMatrix())
+          // O desenho pode ser menor que a caixa dele (background-size em px ou em %).
+          const [medida] = pc.backgroundSize.split(/[ ,]/)
+          const lado = medida.endsWith('%') ? (w * num(medida)) / 100 : num(medida)
+          const [dw, dh] = lado && deUrl(pc.backgroundImage) ? [lado, (lado * h) / w] : [w, h]
+          const dx = r.x + (r.width - dw) / 2
+          deTexto(dados(url), dx, alto + (h - dh) / 2, dw, dh, new DOMMatrix())
           if (!deUrl(pc.backgroundImage)) {
             const t = cor(pc.backgroundColor)
             for (const s of saida.slice(antes)) {
@@ -457,15 +462,17 @@ export function desenhar({ seletor, fora = [], indice = 0, naoEntrar = [], recor
     if (naoEntrar.some((s) => el.matches(s))) return
     // A lista que rola: o que passa da borda não aparece.
     const janela = recortar.some((s) => el.matches(s)) && el.getBoundingClientRect()
-    if (janela)
+    if (janela) {
+      const fio = num(c.borderTopWidth)
       saida.push({
         t: 'recorte',
-        x: janela.x,
-        y: janela.y,
-        w: janela.width,
-        h: janela.height,
-        r: 0,
+        x: janela.x + fio,
+        y: janela.y + fio,
+        w: janela.width - 2 * fio,
+        h: janela.height - 2 * fio,
+        r: Math.max(num(c.borderTopLeftRadius) - fio, 0),
       })
+    }
     for (const no of el.childNodes) {
       if (no.nodeType === 1) andar(no)
       else if (no.nodeType === 3 && !(el instanceof SVGElement)) letras(no, c, false)
