@@ -52,6 +52,10 @@ function app(
         calls.push(body)
         return { status: 'not_delivered' as const, operationId: body.operationId }
       },
+      refundPurchase: async (body) => {
+        calls.push(body)
+        return { status: 'not_delivered' as const, operationId: body.operationId }
+      },
       endLicenseEarly: async (body, _now, accepted) => {
         if (!accepted) throw new Error('Saída sem prova aceita.')
         accepted.assertCommand(body)
@@ -111,6 +115,7 @@ describe('P1-05: rotas internas da entrega', () => {
       'fulfillments',
       'profile-selections',
       'subscription-ends',
+      'purchase-refunds',
       'license-early-ends',
     ]) {
       for (const headers of rejectedHeaders)
@@ -129,6 +134,43 @@ describe('P1-05: rotas internas da entrega', () => {
       }
     }
     expect(calls).toHaveLength(1)
+  })
+
+  test('estorno (decisão 5): só o funil, com o comando estrito', async () => {
+    const calls: unknown[] = []
+    const command = {
+      operationId: randomUUID(),
+      orderId: randomUUID(),
+      componentId: randomUUID(),
+      fulfillmentOperationId: randomUUID(),
+      period: { startsAt: '2027-01-01T00:00:00.000Z', endsAt: '2027-02-01T00:00:00.000Z' },
+      notifyAccountIds: [randomUUID()],
+    }
+    const send = (body: unknown) =>
+      app(calls).handle(
+        new Request('http://members.test/members/internal/commerce/purchase-refunds', {
+          method: 'POST',
+          headers: {
+            'content-type': 'application/json',
+            'x-internal-token': TOKEN,
+            'x-consumer-id': 'funnel',
+          },
+          body: JSON.stringify(body),
+        }),
+      )
+    // Fora do contrato: período invertido, campo a mais, contas demais para avisar.
+    for (const body of [
+      { ...command, period: { startsAt: command.period.endsAt, endsAt: command.period.startsAt } },
+      { ...command, extra: true },
+      { ...command, notifyAccountIds: [randomUUID(), randomUUID(), randomUUID()] },
+      { ...command, fulfillmentOperationId: 'nao-e-uuid' },
+    ])
+      expect((await send(body)).status).toBe(400)
+    expect(calls).toHaveLength(0)
+    const ok = await send(command)
+    expect(ok.status).toBe(200)
+    expect(await ok.json()).toEqual({ status: 'not_delivered', operationId: command.operationId })
+    expect(calls).toEqual([command])
   })
 
   test('saída antecipada: só o funil, com o comando estrito', async () => {
@@ -239,6 +281,9 @@ describe('proposta Família: cursos avulsos dos adultos para o crédito do curso
           throw new Error('Fora deste cenário.')
         },
         endSubscription: async () => {
+          throw new Error('Fora deste cenário.')
+        },
+        refundPurchase: async () => {
           throw new Error('Fora deste cenário.')
         },
         endLicenseEarly: async () => {

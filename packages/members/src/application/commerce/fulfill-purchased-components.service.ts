@@ -7,6 +7,8 @@ import {
   ComponentFulfillmentCommandSchema,
   type ProfileSelectionCommand,
   ProfileSelectionCommandSchema,
+  type PurchaseRefundCommand,
+  PurchaseRefundCommandSchema,
   type SubscriptionEndCommand,
   SubscriptionEndCommandSchema,
 } from '@sistemazero/core/commerce/family-order'
@@ -20,6 +22,7 @@ import {
 import { ParentAuthorityUnavailableError } from '../../domain/parent-controls/errors'
 import type { FamilyCommerceAuthorityReader } from '../../domain/ports/family-commerce-authority.port'
 import type { PurchaseFulfillment } from '../../domain/ports/purchase-fulfillment.port'
+import { invalidateToolOwnership } from '../creations/tool-ownership-cache'
 import { WorkshopTicketFulfillment } from './workshop-ticket-fulfillment'
 
 /** The repository owns one commercial operation, never N independently committed subcommands. */
@@ -55,6 +58,19 @@ export class FulfillPurchasedComponentsService {
       SubscriptionEndCommandSchema.parse(input),
       this.deps.clock(),
     )
+  }
+
+  /**
+   * Estorno total de um pagamento do pedido (decisão 5): revoga a entrega que ele financiou. Quando
+   * algo mudou, as contas indicadas esquecem a posse em cache e o Multiplayer reconfere as salas
+   * delas na hora (`access_ended`, o caminho da matrícula revogada).
+   */
+  async refundPurchase(input: PurchaseRefundCommand) {
+    const command = PurchaseRefundCommandSchema.parse(input)
+    const receipt = await this.deps.purchases.refundPurchase(command, this.deps.clock())
+    if (receipt.status === 'completed' && receipt.effect !== 'unchanged')
+      invalidateToolOwnership(command.notifyAccountIds)
+    return receipt
   }
 
   async endLicenseEarly(input: AuthorizedLicenseEarlyEndV2) {

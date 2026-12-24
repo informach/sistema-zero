@@ -6,6 +6,7 @@ import type { AwardGamificationService } from '../../../application/gamification
 import type { GrantEntitlementService } from '../../../application/grant-entitlement/grant-entitlement.service'
 import type { GrantManualEntitlementService } from '../../../application/grant-manual-entitlement/grant-manual-entitlement.service'
 import type { ApplyShowcasePublicationService } from '../../../application/learning/apply-showcase-publication.service'
+import type { RefundPaymentService } from '../../../application/refund-payment/refund-payment.service'
 import type { RevokeEntitlementService } from '../../../application/revoke-entitlement/revoke-entitlement.service'
 import type { TeacherThreadsService } from '../../../application/teacher-threads/teacher-threads.service'
 import { CourseNotFoundError } from '../../../domain/course/course.errors'
@@ -30,6 +31,7 @@ import {
   MuralCommentWebhookBody,
   MuralMessageWebhookBody,
   PlaysMilestoneWebhookBody,
+  RefundWebhookBody,
   ShowcaseWebhookBody,
   StandaloneShowcaseWebhookBody,
   SubscriptionWebhookBody,
@@ -69,6 +71,8 @@ export interface WebhooksRoutesDeps {
   /** Concessão manual S2S: oferta legada ou curso específico da indicação. */
   grantManual: GrantManualEntitlementService
   revoke: RevokeEntitlementService
+  /** Decisão 5: estorno total de um pagamento do fluxo antigo (funil → gateway → members). */
+  refund?: Pick<RefundPaymentService, 'execute'>
   processed: ProcessedWebhookRepository
   /** Notifica o hub (comunidade) no grant → invalida o cache de acesso na hora. */
   hub: HubGateway
@@ -133,6 +137,12 @@ export function webhooksRoutes(deps: WebhooksRoutesDeps) {
           accessPolicy: body.accessPolicy ?? null,
           stackOnActiveSameOffer: body.stackOnActiveSameOffer === true,
         })
+
+        // Decisão 5: o pagamento foi estornado. Nada desta concessão vale; a entrega acabou.
+        if (result.refunded) {
+          if (deliveryId) await deps.processed.markProcessed(deliveryId, 'grant')
+          return { ok: true, granted: 0, refunded: true }
+        }
 
         // Oferta não resolvida no catálogo (404) → 502 SEM marcar a entrega: o
         // gateway/funil re-entrega (auto-cura uma corrida; uma divergência de slug
@@ -279,6 +289,34 @@ export function webhooksRoutes(deps: WebhooksRoutesDeps) {
         return { ok: true, affected: result.affected }
       },
       { body: SubscriptionWebhookBody },
+    )
+    .post(
+      // Decisão 5 (24/12/2026): estorno TOTAL de um pagamento do fluxo antigo. Revoga só o que o
+      // pagamento concedeu (compra única: as matrículas dele; ciclo: o período dele, quando é o
+      // último). Grava a marca primeiro: a concessão que chegar depois não vale. Idempotente.
+      '/refund',
+      async ({ headers, body, set }) => {
+        const deliveryId = resolveDeliveryId(headers)
+        if (deliveryId && (await deps.processed.isProcessed(deliveryId))) {
+          return { ok: true, deduped: true }
+        }
+        if (!deps.refund) {
+          set.status = 503
+          return { ok: false, error: 'REFUND_UNAVAILABLE' }
+        }
+        const startsAt = parseIsoDate('period.startsAt', body.period?.startsAt)
+        const endsAt = parseIsoDate('period.endsAt', body.period?.endsAt)
+        if (body.period && (!startsAt || !endsAt || endsAt.getTime() <= startsAt.getTime()))
+          throw new ValidationError('period inválido')
+        const plan = await deps.refund.execute({
+          paymentId: body.paymentId,
+          subscriptionId: body.subscriptionId ?? null,
+          period: startsAt && endsAt ? { startsAt, endsAt } : null,
+        })
+        if (deliveryId) await deps.processed.markProcessed(deliveryId, 'refund')
+        return { ok: true, outcome: plan.outcome, reason: plan.reason }
+      },
+      { body: RefundWebhookBody },
     )
     .post(
       // O hub avisa que o aluno PUBLICOU o projeto do curso no Mural dos Criadores.

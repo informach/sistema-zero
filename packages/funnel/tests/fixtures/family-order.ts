@@ -5,6 +5,8 @@ import {
   ComponentFulfillmentCommandSchema,
   type ComponentFulfillmentReceipt,
   type ProfileSelectionCommand,
+  type PurchaseRefundCommand,
+  PurchaseRefundCommandSchema,
   type SubscriptionEndCommand,
   SubscriptionEndCommandSchema,
 } from '@sistemazero/core/commerce/family-order'
@@ -757,6 +759,9 @@ export function membersDouble() {
   const commands: ComponentFulfillmentCommand[] = []
   const selections: ProfileSelectionCommand[] = []
   const subscriptionEnds: SubscriptionEndCommand[] = []
+  /** Decisão 5: estornos pedidos e a marca por entrega (a entrega depois dela não concede). */
+  const refunds: PurchaseRefundCommand[] = []
+  const refunded = new Set<string>()
   let mode: MembersMode = 'up'
   let refusal: string | null = null
   const unavailable = () => new OrderDependencyUnavailableError('members', 'Members indisponível.')
@@ -773,6 +778,12 @@ export function membersDouble() {
       commands.push(command)
       const known = receipts.get(command.operationId)
       if (known) return known
+      if (refunded.has(command.operationId))
+        return {
+          status: 'needs_review',
+          operationId: command.operationId,
+          reason: 'O pagamento desta entrega foi estornado; nada foi concedido.',
+        }
       if (refusal) throw new DeliveryRefusedError(refusal)
       let receipt: ComponentFulfillmentReceipt
       if (command.component.duration.kind === 'workshop_occurrences')
@@ -805,6 +816,21 @@ export function membersDouble() {
       subscriptionEnds.push(command)
       return { status: 'completed', operationId: command.operationId, sources: [] }
     },
+    async refundPurchase(raw) {
+      if (mode === 'down') throw unavailable()
+      const command = PurchaseRefundCommandSchema.parse(raw)
+      refunds.push(command)
+      refunded.add(command.fulfillmentOperationId)
+      const delivered = receipts.get(command.fulfillmentOperationId)
+      if (delivered?.status !== 'completed')
+        return { status: 'not_delivered', operationId: command.operationId }
+      return {
+        status: 'completed',
+        operationId: command.operationId,
+        effect: 'revoked',
+        source: { ...delivered.source, version: delivered.source.version + 1 },
+      }
+    },
     async endLicenseEarly(command) {
       if (mode === 'down') throw unavailable()
       return { status: 'not_active', operationId: command.operationId, reason: 'Sem fonte.' }
@@ -825,6 +851,7 @@ export function membersDouble() {
     commands,
     selections,
     subscriptionEnds,
+    refunds,
     versionOf: (orderId: string, componentId: string) =>
       versions.get(`${orderId}:${componentId}`) ?? 0,
     setMode: (value: MembersMode) => {

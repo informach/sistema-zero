@@ -14,6 +14,8 @@ import type {
   PartialRefundReceipt,
   ProfileSelectionCommand,
   ProfileSelectionReceipt,
+  PurchaseRefundCommand,
+  PurchaseRefundReceipt,
   RecurringAmountCommand,
   RecurringAmountReceipt,
   SubscriptionEndCommand,
@@ -377,6 +379,8 @@ export interface MembersDelivery {
   fulfill(command: ComponentFulfillmentCommand): Promise<ComponentFulfillmentReceipt>
   /** Assinatura da base encerrada a pedido: o acesso volta a terminar no fim pago. */
   endSubscription(command: SubscriptionEndCommand): Promise<SubscriptionEndReceipt>
+  /** Estorno total (decisão 5): revoga só o que a entrega financiada pelo pagamento concedeu. */
+  refundPurchase(command: PurchaseRefundCommand): Promise<PurchaseRefundReceipt>
   /** Saída antecipada do anual: a base leva as extras vinculadas; a extra sozinha, só ela. */
   endLicenseEarly(
     command: LicenseEarlyEndCommand,

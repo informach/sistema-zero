@@ -2451,6 +2451,13 @@
       "when": 1798129646001,
       "tag": "0349_mural_review",
       "breakpoints": true
+    },
+    {
+      "idx": 350,
+      "version": "7",
+      "when": 1798147800815,
+      "tag": "0350_silky_beast",
+      "breakpoints": true
     }
   ]
 }

@@ -10,8 +10,10 @@ import {
   composeAfterGrant,
   makeExtendMembersForCycle,
   makeGrantMembers,
+  makeRevokeLeadRefund,
 } from '../../../server/members-grant'
 import { makeResolveOffer } from '../../../server/offer'
+import { createPaymentRefundStore } from '../../../server/payment-refunds'
 import { handlePaymentWebhook } from '../../../server/webhook'
 import { makeSendWelcome } from '../../../server/welcome-email'
 
@@ -28,6 +30,11 @@ export const POST: APIRoute = ({ request }) => {
   return handlePaymentWebhook(request, {
     repo,
     familyOrders: familyOrderService(getDb(), gateway, log),
+    // Decisão 5: o estorno revoga só o que o pagamento concedeu; a parcial fica para conferência.
+    refunds: {
+      store: createPaymentRefundStore(getDb()),
+      revokeLead: makeRevokeLeadRefund(gateway, log),
+    },
     internalToken: env.FUNNEL_INTERNAL_TOKEN,
     fulfill: makeFulfill({ repo, gateway, log }),
     redeemCoupon: (code, paymentId) => redeemCouponBestEffort(gateway, code, paymentId, log),

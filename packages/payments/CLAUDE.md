@@ -1,5 +1,15 @@
 # CLAUDE.md — @sistemazero/payments
 
+## `payment.refunded` diz qual ciclo foi estornado (decisão 5, 24/12/2026)
+
+O evento do estorno TOTAL leva, além de `paymentId` e `consumerId`, `subscriptionId` (ou `null`),
+`refundedAt` e, quando o pagamento tem, o `cycleAccess` conferido do ciclo. O funil usa isso para
+revogar só o que aquele pagamento concedeu (`tests/application/refund-event-payload.test.ts`).
+Chargeback: a Efí manda `contested` (contestação em andamento) e o mapeador trata como `FAILED`,
+que num pagamento já `PAID` não muda nada (`cobrancas.notification.no_op`); o estorno feito direto
+no painel da Efí (status `refunded` num pagamento `PAID` sem operação nossa) também é só registrado.
+Nenhum dos dois gera `payment.refunded` hoje: o estorno que revoga é o feito pelo Admin.
+
 ## A cobrança da família (16/12/2026, Mesa da família, lote 6)
 
 Qualquer adulto CONFIRMADO e ATUAL vê a assinatura do pacote e o histórico e pausa ou cancela a
