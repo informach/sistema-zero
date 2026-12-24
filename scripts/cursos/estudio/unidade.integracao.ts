@@ -1,6 +1,7 @@
 import { expect, test } from 'bun:test'
 import { cpSync, existsSync, mkdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { VOZ_NO_CORTE, volumeNoCorte } from './emenda'
 import { sha } from './kit'
 import { register, summary } from './medidas'
 import { paths, report } from './producao'
@@ -97,3 +98,11 @@ test.skipIf(!narrada)(
   },
   45000,
 )
+test('acusa a troca de voz no meio de uma palavra e aceita a troca na pausa', () => {
+  // Um segundo de voz e um segundo de pausa.
+  const pcm = Buffer.alloc(4 * 48000)
+  for (let i = 0; i < 48000; i++) pcm.writeInt16LE(Math.round(9000 * Math.sin(i / 20)), i * 2)
+  expect(volumeNoCorte(pcm, 0.7)).toBeGreaterThan(VOZ_NO_CORTE)
+  expect(volumeNoCorte(pcm, 1.4)).toBeLessThan(VOZ_NO_CORTE)
+  expect(volumeNoCorte(pcm, 2)).toBeLessThan(VOZ_NO_CORTE)
+})

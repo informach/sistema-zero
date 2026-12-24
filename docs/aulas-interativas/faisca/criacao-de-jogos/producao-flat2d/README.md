@@ -12,7 +12,7 @@ São sete cursos curtos, com 36 clipes em 12 aulas, 480 planos e cerca de 36 min
 | 4 | De novo, de novo! | O que está dentro do bloco se repete | a04-p01 a p05 | 2 min 28 s + 1 min 49 s | [abrir](de-novo-de-novo.storyboard.md) |
 | 5 | Acende e apaga | A luz está apagada ou acesa | a05-p01 a p05 | 2 min 52 s + 2 min 30 s | [abrir](acende-e-apaga.storyboard.md) |
 | 6 | Pega três estrelas! | Encostou, ganhou. Juntou três, acabou | a06-p01 a p08 | 3 min 14 s + 3 min 08 s + 2 min 17 s | [abrir](pega-tres-estrelas.storyboard.md) |
-| 7 | Meu jogo na mesa 3D | Juntar o que já sabe | a07-p01 a p05 | 3 min 05 s + 2 min 09 s | [abrir](meu-jogo-na-mesa-3d.storyboard.md) |
+| 7 | Meu jogo na mesa 3D | Juntar o que já sabe | a07-p01 a p05 | 3 min 05 s + 2 min 10 s | [abrir](meu-jogo-na-mesa-3d.storyboard.md) |
 
 No estúdio de vídeo os sete formam um curso só, `criacao-de-jogos-faisca`, e cada curso tem um número de produção de 1 a 7. Os números 3, 4, 5 e 7 geram duas aulas para a criança; o 6 gera três. As falas para gravar estão em [vozes](../vozes/), uma por pessoa: Helena, Zappy, Dedé e Debinha.
 
@@ -254,7 +254,7 @@ O gato e a estrela passam para uma mesa 3D, e a criança junta o que já sabe: c
 | 2 | 01:00.400 | 1812 | `voz-3139e05472009ead137462ab` |
 | 3 | 02:05.467 | 3764 | `voz-025273ef3a5f6c9c26385316` |
 
-**Aula 2 · O jogo do seu jeito** · [Editável](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-7-2026-12-23T23-25-05-060Z-7596ef.zip) · [Legendas](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-7-2026-12-23T23-25-05-060Z-7596ef.pt-BR.vtt) · [Manifesto](../meu-jogo-na-mesa-3d/aula-2.manifesto.json)
+**Aula 2 · O jogo do seu jeito** · [Editável](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-7-2026-12-24T00-07-26-031Z-937c3e.zip) · [Legendas](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/criacao-de-jogos-faisca/criacao-de-jogos-faisca-aula-7-2026-12-24T00-07-26-031Z-937c3e.pt-BR.vtt) · [Manifesto](../meu-jogo-na-mesa-3d/aula-2.manifesto.json)
 
 | Parte | Início no MP4 | Quadro a 30 fps | Voz da Helena |
 | --- | --- | --- | --- |
@@ -375,7 +375,7 @@ Use os minutos da edição de 23/12/2026 como referência. Após trocar uma toma
 | 06 · Encostou, ganhou | 00:15, 01:55, 02:17 e 02:41 | Comparar a estrela fugindo sem ponto, o placar mudando, a rodada sem som e a rodada com palmas. O estado acompanha o jogo. |
 | 06 · A festa das três estrelas | 00:38, 00:54 e 01:38 | Conferir o erro de fazer a festa no primeiro ponto, a correção para três e a pergunta do Zappy na troca de cenário. |
 | 07 · O gato ganha a estrela | 00:34, 00:50, 01:36, 01:47 e 02:41 | Fazer perto e longe com os braços. Ver o jogo pronto rodar inteiro e voltar ao começo. Ver o gato parar uma casa antes, depois chegar sem ponto e, na parte 3, chegar com ponto e palma. |
-| 07 · O jogo do seu jeito | 00:12, 00:40, 00:47, 01:31 e 01:51 | Tocar no gato sem resposta, ver os dois pulos inteiros, pular junto, ouvir o Zappy sozinho e o sino depois do ponto. |
+| 07 · O jogo do seu jeito | 00:12, 00:40, 00:47, 01:31 e 01:52 | Tocar no gato sem resposta, ver os dois pulos inteiros, pular junto, ouvir “sorriu” inteiro, depois o Zappy sozinho, e o sino depois do ponto. |
 
 ## Conferir
 

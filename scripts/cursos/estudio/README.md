@@ -247,6 +247,8 @@ O alinhamento usa MFA 3.3.7 e os [modelos de português](https://github.com/Mont
 
 Antes de montar, compare as palavras alinhadas com o som. O MFA às vezes marca silêncio onde há voz, e a boca ficaria fechada durante a fala. Rode de novo com `--soltar` (`alinha.py TOMADA --soltar`), que devolve esse trecho às palavras vizinhas. Quando uma palavra cai do lado errado de uma pausa, corte ali: `7.05:18` alinha as 18 primeiras palavras até 7,05 s. O corte fica no começo da pausa. O teste é `python scripts/cursos/estudio/solta_fala_teste.py`.
 
+Quando outro personagem fala, a voz dele entra no lugar da citação. Se a palavra vizinha estiver mal alinhada, ela sai cortada no vídeo. Na união das partes, `emenda.ts` mede o som em cada troca e para com o nome da palavra. O conserto é alinhar de novo com o corte na pausa. Depois, confira se o que vem em seguida mudou de lugar.
+
 ### Gravações para responsáveis
 
 O catálogo usa a ordem e a numeração de cada `producao-flat2d/cenas.json`. A chave do clipe identifica a fala. Em Finanças, os 14 clipes **Em casa** vêm antes das 12 partes das aulas 15 a 20. O prefixo do roteiro próprio reinicia em `a01` na aula 15. Preserve as chaves ao editar a formação.
