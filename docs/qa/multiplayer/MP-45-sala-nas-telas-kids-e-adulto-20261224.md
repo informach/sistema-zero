@@ -8,7 +8,8 @@ pranchas `Kids-*` e `Convidado-*`, com os post-its de `notas.json`).
 
 - **Onde (fechamento):** worktree `D:/sz-mp-mp56-20261224`, branch
   `feat/multiplayer-mp45-48-fechar-20261224`, base `origin/staging` `bdac6e7a47`, com a
-  `origin/staging` `30c011fbf9` juntada por merge (`0f1f812b4b`).
+  `origin/staging` juntada por merge três vezes (`0f1f812b4b`, `c47bbbcde0` e `520690e9e0`, este
+  já com a MP-49 e a MP-50 na staging).
 - **CI completo:** ver "CI" no fim.
 - **Core:** nenhuma mudança nesta entrega. **Migration:** nenhuma. **Variável nova:** nenhuma. As telas
   continuam atrás de `MULTIPLAYER_FAMILY_CONTROLS` (desligada na staging; não foi ligada).
@@ -46,8 +47,8 @@ no [recibo próprio](FORMATO-2-SALA-20261224.md).
 
 ## O que esta entrega acrescentou: a sala a partir do player (`/jogar`)
 
-O lançador da MP-50 leva a cópia exportada ao `/jogar/<id>` oficial, e o player ainda tocava o jogo
-só com o runtime que para em `mp.*`. Agora o autor abre a sala do jogo publicado pela própria
+O lançador da MP-50 (já na staging) leva a cópia exportada ao `/jogar/<id>` oficial, e o player
+ainda tocava o jogo só com o runtime que para em `mp.*`. A cópia exportada não muda. Agora o autor abre a sala do jogo publicado pela própria
 página do jogo, nos dois públicos, usando a origem `publication` e a revisão retida da MP-27 e a
 regra de hospedagem da MP-26 (nada refeito):
 

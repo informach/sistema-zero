@@ -9,7 +9,7 @@ as janelas do pedido de `Kids-Convite`, com os post-its de `notas.json`).
 
 - **Onde (fechamento):** worktree `D:/sz-mp-mp56-20261224`, branch
   `feat/multiplayer-mp45-48-fechar-20261224`, base `origin/staging` `bdac6e7a47`, com a
-  `origin/staging` `30c011fbf9` juntada (`0f1f812b4b`).
+  `origin/staging` juntada por merge (`0f1f812b4b`, `c47bbbcde0` e `520690e9e0`).
 - **CI completo:** ver "CI" no fim.
 - **Core:** nenhuma mudança nesta entrega (o contrato `core/family-identity/sponsored-play` e a claim
   `core/security/guest-session` são da 5.4, aprovados por ela em 22/12). **Migration:** nenhuma.
