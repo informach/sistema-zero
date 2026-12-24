@@ -174,4 +174,28 @@ describe('pausa planejada do Members e o disjuntor', () => {
     expect(inbound.get('x-sz-planned-pause')).toBeNull()
     expect(inbound.get('content-type')).toBe('application/json')
   })
+
+  test('MP-54: a sala nova recusada por capacidade não abre o disjuntor de quem já joga', async () => {
+    const full = () =>
+      new Response(JSON.stringify({ error: { code: 'CAPACITY_REACHED' } }), {
+        status: 503,
+        headers: {
+          'content-type': 'application/json',
+          'retry-after': '60',
+          'x-sz-planned-pause': 'multiplayer-capacity',
+        },
+      })
+    const h = harness(full, 'multiplayer')
+    for (let i = 0; i < 25; i++) {
+      const result = await h.engine.proxy({ ...h.input(), path: '/multiplayer/v1/rooms' })
+      expect(result.response.status).toBe(503)
+      expect(result.response.headers.get('retry-after')).toBe('60')
+      await result.response.body?.cancel()
+    }
+    // Nenhuma nova tentativa na hora, disjuntor fechado e alvo saudável: sair da sala, voltar e a
+    // equipe encerrar continuam chegando ao serviço.
+    expect(h.calls()).toBe(25)
+    expect((await h.breaker.beforeCall('multiplayer', 'multiplayer-1')).state).toBe('closed')
+    expect(h.health.isHealthy('multiplayer-1')).toBe(true)
+  })
 })

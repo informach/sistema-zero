@@ -6,6 +6,7 @@ import {
   AdminUsageQuerySchema,
 } from '@sistemazero/core/multiplayer/admin-rooms'
 import type { AdminRoomsService } from '../../application/admin/admin-rooms.service'
+import type { CapacityReportService } from '../../application/operations/capacity-report.service'
 import type { GuardianRoomsService } from '../../application/supervision/guardian-rooms.service'
 import { RoomRefusal } from '../../domain/room-refusal'
 import { readBody } from './api'
@@ -51,6 +52,8 @@ export const SUPERVISION_HTTP_ROUTES: readonly (readonly [string, 'GET' | 'POST'
     ['/v1/admin/reports', 'GET'],
     ['/v1/admin/reports/:reportId/decision', 'POST'],
     ['/v1/admin/usage', 'GET'],
+    // MP-54: a capacidade global e o custo medido.
+    ['/v1/admin/capacity', 'GET'],
   ] as const)
 
 /** As chaves de busca conhecidas, cada uma uma vez só; outra chave é recusada. */
@@ -72,6 +75,8 @@ export interface SupervisionApiDeps {
     AdminRoomsService,
     'listRooms' | 'closeRoom' | 'listReports' | 'decideReport' | 'usage'
   >
+  /** MP-54: a capacidade e o custo. Sem ele, a rota recusa (indisponível). */
+  capacity?: Pick<CapacityReportService, 'report'>
   /** Só testes: o prazo da leitura do corpo. */
   bodyDeadlineMs?: number
   onError?: (error: unknown) => void
@@ -107,11 +112,19 @@ export function createSupervisionApi(deps: SupervisionApiDeps) {
     const list =
       path === '/v1/admin/rooms' ? 'rooms' : path === '/v1/admin/reports' ? 'reports' : null
     const usage = path === '/v1/admin/usage'
-    if (!close && !decision && !list && !usage) return json(404, { error: { code: 'NOT_FOUND' } })
+    const capacity = path === '/v1/admin/capacity'
+    if (!close && !decision && !list && !usage && !capacity)
+      return json(404, { error: { code: 'NOT_FOUND' } })
     const method = close || decision ? 'POST' : 'GET'
     if (request.method !== method) return json(405, { error: { code: 'METHOD_NOT_ALLOWED' } })
     return guarded(request, async () => {
       const actor = actorFromGateway(request.headers)
+      if (capacity) {
+        // Sem consulta: qualquer chave é recusada (nada filtra a capacidade física).
+        if ([...url.searchParams.keys()].length) throw new RoomRefusal('RULES_INVALID')
+        if (!deps.capacity) throw new RoomRefusal('SERVICE_UNAVAILABLE')
+        return json(200, await deps.capacity.report(actor))
+      }
       const service = deps.adminRooms
       if (!service) throw new RoomRefusal('SERVICE_UNAVAILABLE')
       if (usage) {

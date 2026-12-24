@@ -4,7 +4,15 @@ import { loadEnv } from './infrastructure/config/env'
 
 const logger = createLogger()
 const env = loadEnv()
-const app = createApplication(env, { log: (event, details) => logger.info(event, details) })
+/**
+ * MP-54: os alertas de capacidade e orçamento (e a recusa por capacidade) saem em nível de aviso,
+ * para quem opera filtrar nos logs do provedor; o resto é informação.
+ */
+const WARN_EVENTS = new Set(['capacity.alert', 'capacity.refused'])
+const app = createApplication(env, {
+  log: (event, details) =>
+    WARN_EVENTS.has(event) ? logger.warn(event, details) : logger.info(event, details),
+})
 
 let stopping = false
 async function shutdown(signal: string, exitCode = 0) {

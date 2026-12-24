@@ -202,7 +202,12 @@ dbTest(
 dbTest(
   'achado 10: kernel sem capacidade no começo recusa o pedido e a sala continua no lobby',
   async () => {
-    const harness = await rooms({ kernel: { maxProcesses: 1, maxRoomsPerProcess: 1 } })
+    // A admissão (MP-54) não deixa abrir mais salas que os lugares do pool; aqui ela acha que cabem
+    // duas, como no nó que recebeu salas retomadas além dos lugares, para provar a defesa do começo.
+    const harness = await rooms({
+      kernel: { maxProcesses: 1, maxRoomsPerProcess: 1 },
+      capacityNode: (node) => ({ ...node, roomSlots: 2 }),
+    })
     const first = await openRoom(harness)
     const firstGuest = new Player(harness)
     for (const player of [first.host, firstGuest]) await player.join(first.roomId, first.generation)
@@ -457,6 +462,48 @@ dbTest(
     // A sala da equipe (sem prazo nem reconferência) segue aberta: o aviso não tira ninguém.
     await Bun.sleep(1_500)
     expect(host.closedWith).toBeNull()
+  },
+  60_000,
+)
+
+dbTest(
+  'MP-54: sem lugar no pool, a sala nova é recusada na criação e a aberta continua jogando',
+  async () => {
+    const harness = await rooms({ kernel: { maxProcesses: 1, maxRoomsPerProcess: 1 } })
+    const first = await openRoom(harness)
+    const firstGuest = new Player(harness)
+    for (const player of [first.host, firstGuest]) await player.join(first.roomId, first.generation)
+    await startMatch(first.host, [first.host, firstGuest])
+    const manifest = manifestFor(race2d, harness.kernelHash)
+    harness.artifacts.register(manifest.rulesHash, race2d)
+    const refused = await fetch(`${harness.endpoint}/v1/rooms`, {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        'idempotency-key': key(),
+        'x-internal-token': INTERNAL_TOKEN,
+        'x-auth-user-id': new Player(harness).actor.subjectId,
+        'x-auth-user-role': 'admin',
+        'x-auth-user-status': 'active',
+      },
+      body: JSON.stringify({
+        origin: publicationRequest(harness.publications.register(manifest)),
+      }),
+    })
+    expect(refused.status).toBe(503)
+    expect(refused.headers.get('x-sz-planned-pause')).toBe('multiplayer-capacity')
+    expect(refused.headers.get('retry-after')).toBe('60')
+    expect(await refused.json()).toEqual({ error: { code: 'CAPACITY_REACHED' } })
+    // A sala que já jogava segue recebendo estado, sem fechamento.
+    const before = first.host.snapshots.length
+    await until(() => first.host.snapshots.length > before, 'a partida segue')
+    expect(first.host.closedWith).toBeNull()
+    const metrics = await fetch(`${harness.endpoint}/internal/v1/metrics`, {
+      headers: { 'x-internal-token': INTERNAL_TOKEN },
+    })
+    const text = await metrics.text()
+    expect(text).toContain('mp_refusals_total{cause="node-rooms",code="CAPACITY_REACHED"} 1')
+    expect(text).toMatch(/mp_tick_step_ms_count \d+/)
   },
   60_000,
 )

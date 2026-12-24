@@ -190,6 +190,13 @@
       "when": 1798089281259,
       "tag": "0026_escola_rascunho_imutavel",
       "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "7",
+      "when": 1798102787737,
+      "tag": "0027_capacidade_e_custo",
+      "breakpoints": true
     }
   ]
 }

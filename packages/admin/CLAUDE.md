@@ -15,6 +15,11 @@ Admin-Uso). Três abas em rotas: `/admin/conteudo/multiplayer` (Salas), `/denunc
   `multiplayer-admin-report-decision`).
 - **Sem o Multiplayer no ambiente** (a borda responde 404), a tela diz que o serviço não está
   ligado e o chip do menu (denúncias abertas) não aparece.
+- **Capacidade e custo (MP-54):** a operação `capacity` (GET, equipe) alimenta o bloco "Capacidade
+  das salas" da aba Uso (`conteudo/multiplayer/capacidade.tsx`) e o cartão "Quanto custou o
+  Multiplayer" em Negócio › Custos de uso (`ia/multiplayer-cost-card.tsx`). Contrato
+  `AdminCapacitySchema`; sem contas de teste tiradas (capacidade é física). Os avisos de 70/85/95%
+  dizem a ação; nenhum fecha sala.
 - O nome do jogo não viaja até o Admin (a sala guarda só o id do projeto): a coluna mostra
   "Jogo de <autor>" e o motor. A busca filtra a página carregada (até 100 salas, "Carregar mais").
 

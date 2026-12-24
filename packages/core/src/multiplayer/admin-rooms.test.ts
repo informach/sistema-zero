@@ -1,9 +1,11 @@
 import { describe, expect, test } from 'bun:test'
 import {
+  AdminCapacitySchema,
   AdminReportDecisionInputSchema,
   AdminRoomCloseInputSchema,
   AdminRoomsQuerySchema,
   AdminUsageQuerySchema,
+  capacityLevelOf,
 } from './admin-rooms'
 
 describe('contratos do Admin de Multiplayer', () => {
@@ -59,5 +61,61 @@ describe('busca e uso no servidor (MP-48)', () => {
     expect(AdminUsageQuerySchema.parse({})).toEqual({})
     expect(AdminUsageQuerySchema.safeParse({ excludeAccountIds: 'nao-e-id' }).success).toBe(false)
     expect(AdminUsageQuerySchema.safeParse({ outra: '1' }).success).toBe(false)
+  })
+})
+
+describe('capacidade e custo (MP-54)', () => {
+  test('os alertas valem a partir de 70%, 85% e 95%, e o que não é número fica normal', () => {
+    expect(capacityLevelOf(0)).toBe('normal')
+    expect(capacityLevelOf(0.6999)).toBe('normal')
+    expect(capacityLevelOf(0.7)).toBe('investigate')
+    expect(capacityLevelOf(0.85)).toBe('limit')
+    expect(capacityLevelOf(0.95)).toBe('expand')
+    expect(capacityLevelOf(1.4)).toBe('expand')
+    expect(capacityLevelOf(Number.NaN)).toBe('normal')
+  })
+
+  test('o painel não aceita nó sem código curto nem causa fora da lista', () => {
+    const valid = {
+      activeRooms: 21,
+      basis: 'provisional',
+      certifiedRooms: null,
+      openRooms: 3,
+      utilization: 3 / 21,
+      level: 'normal',
+      nodes: [{ code: 'abcdef01', state: 'ready', rooms: 3, slots: 32, self: true }],
+      nodesKnown: true,
+      refusalsLast24h: [{ cause: 'global-rooms', count: 2 }],
+      cost: {
+        month: '2026-12',
+        since: '2026-12-01T03:00:00.000Z',
+        measured: {
+          cpuSeconds: 1,
+          memoryGbSeconds: 1,
+          egressBytes: 1,
+          journalBytes: 1,
+          journalWrites: 1,
+          logBytes: 1,
+        },
+        roomHours: 1,
+        components: [{ component: 'cpu', usd: 0.1, brl: 0.5 }],
+        totalBrl: 0.5,
+        projectedMonthBrl: 1,
+        budgetBrl: 100,
+        budgetUse: 0.005,
+        budgetLevel: 'normal',
+        tariffs: { checkedOn: '2026-12-24', usdBrl: 5.6568, sources: ['https://railway.com/'] },
+      },
+      generatedAt: '2026-12-24T10:00:00.000Z',
+    }
+    expect(AdminCapacitySchema.safeParse(valid).success).toBe(true)
+    const node = { ...valid.nodes[0], code: 'a1b2c3d4-0000-4000-8000-000000000000' }
+    expect(AdminCapacitySchema.safeParse({ ...valid, nodes: [node] }).success).toBe(false)
+    expect(
+      AdminCapacitySchema.safeParse({
+        ...valid,
+        refusalsLast24h: [{ cause: 'room-id', count: 1 }],
+      }).success,
+    ).toBe(false)
   })
 })
