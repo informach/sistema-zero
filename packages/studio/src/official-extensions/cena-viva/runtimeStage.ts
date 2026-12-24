@@ -66,14 +66,22 @@ export const cenaStageShellSource = `
   var P = null;
 
   /** O quadro escolhido na folha do Pinta. Se a folha mudou, o primeiro. */
-  function frameRect(name, frame, img) {
+  function pintaRows(name) {
+    return META[name] && META[name].sprite && META[name].sprite.faceRows;
+  }
+  function frameRect(name, frame, img, face) {
     var meta = META[name] && META[name].sprite;
     if (!meta || !img || !meta.frameW || !meta.frameH) return null;
     var cols = Math.max(1, Math.floor(img.naturalWidth / meta.frameW));
     var rows = Math.max(1, Math.floor(img.naturalHeight / meta.frameH));
+    var offset = 0, hasFace = meta.faceRows > 0 && meta.faceRows * 5 === rows;
+    if (hasFace) {
+      rows = meta.faceRows;
+      offset = rows * (['feliz','triste','bravo','surpreso'].indexOf(face) + 1);
+    }
     // Uma folha de um quadro só não tem desenho 2: fica o desenho 1.
     var index = frame >= 1 && frame <= cols * rows ? frame - 1 : 0;
-    return { second: cols * rows >= 2, sx: (index % cols) * meta.frameW, sy: Math.floor(index / cols) * meta.frameH, sw: meta.frameW, sh: meta.frameH };
+    return { hasFace: hasFace, second: cols * rows >= 2, sx: (index % cols) * meta.frameW, sy: (offset + Math.floor(index / cols)) * meta.frameH, sw: meta.frameW, sh: meta.frameH };
   }
   function poseTilt(a, rect) {
     return window.__szCenaVivaJeito === 'faisca' && a.frame === 2 && !READY2[a.quem] && !rect ? /*__SZ_POSE_TILT__*/ 0 : 0;

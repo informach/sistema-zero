@@ -123,6 +123,7 @@ describe('a moldura do Família no editor do Pinta', () => {
       .getAllByRole('button')
       .map((botao) => botao.getAttribute('aria-label') ?? botao.textContent)
     expect(nomes).toEqual([
+      'Carinhas',
       COPY.editor.resize.button(32, 32),
       COPY.shortcuts.button,
       COPY.editor.download,
@@ -134,6 +135,35 @@ describe('a moldura do Família no editor do Pinta', () => {
     const rodape = container.querySelector('.sz-ed-foot') as HTMLElement
     expect(rodape.querySelector('.pin-zoom') === null).toBe(false)
     expect(container.querySelector('.pin-band .pin-zoom') === null).toBe(true)
+  })
+
+  it('Carinhas edita o personagem em uma única ação e permite cancelar, tirar e desfazer', async () => {
+    const { container } = montar(
+      [createPixelSpriteAsset({ name: 'mel', frameSize: 32 })],
+      chromeCom(),
+    )
+    await abrirCom('mel', 'Carinhas')
+    const open = await screen.findByRole('button', { name: 'Carinhas' })
+    const click = (name: string) =>
+      fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name }))
+    const layer = () => container.querySelector('.pin-paper img')
+    fireEvent.click(open)
+    click('Bichinho')
+    click('Cancelar')
+    expect(layer()).toBeNull()
+    fireEvent.click(open)
+    click('Bichinho')
+    click('Triste')
+    click('Pronto')
+    expect(layer()).toBeTruthy()
+    fireEvent.click(open)
+    expect(screen.getByRole('button', { name: 'Bichinho' }).getAttribute('aria-pressed')).toBe(
+      'true',
+    )
+    click('Tirar carinha')
+    expect(layer()).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: COPY.editor.undo }))
+    expect(layer()).toBeTruthy()
   })
 
   it('"Meus desenhos" volta para a galeria', async () => {

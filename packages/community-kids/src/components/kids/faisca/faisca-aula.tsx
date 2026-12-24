@@ -1,14 +1,18 @@
 'use client'
 
 import type { SectionProgressView } from '@sistemazero/core/learning'
-import type { ProjectCheckOutcome } from '@sistemazero/member-shell/components/lesson-player-context'
+import type {
+  LessonGame,
+  ProjectCheckOutcome,
+} from '@sistemazero/member-shell/components/lesson-player-context'
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
 import { useModalA11y } from '@sistemazero/ui/use-modal-a11y'
-import { Check, RotateCcw, Users, X } from 'lucide-react'
+import { Check, RotateCcw, X } from 'lucide-react'
 import Link from 'next/link'
 import { type ReactNode, useEffect, useId, useRef } from 'react'
 import { estrelasDaAula } from '@/lib/faisca-stars'
 import { KidsMascot } from '../mascot'
+import { FALA_VER_MEU_JOGO, FaltaMostrarNoMural, VerMeuJogo } from '../ver-meu-jogo'
 import { corDa, FaiscaEstrelas } from './faisca-parts'
 
 /** As estrelas da aula, pelos fatos que a aula já confirma. */
@@ -156,16 +160,19 @@ export function FaiscaRespostaFaixa({
 /**
  * A festa do fim da aula na Faísca (proposta visual de 11/12/2026, prancha P6): o Zappy
  * comemorando, as três estrelas, o que a criança fez (os objetivos cumpridos da última
- * verificação) e o convite para mostrar a um adulto, como o guia pede ao encerrar.
+ * verificação) e, na aula com jogo, o "Ver meu jogo": é assim que ela mostra a quem quiser.
  */
 export function FaiscaAulaConcluida({
   feitos,
   proximaHref,
   cursoHref,
   publicacaoPendente = false,
+  jogo = null,
   onFechar,
 }: {
   feitos: readonly string[]
+  /** O jogo feito na aula; sem ele (Matemática, por exemplo) não há convite. */
+  jogo?: LessonGame | null
   /** O curso pede o jogo publicado no Mural e isso ainda falta (o mesmo aviso da festa de sempre). */
   publicacaoPendente?: boolean
   proximaHref: string | null
@@ -174,9 +181,7 @@ export function FaiscaAulaConcluida({
 }) {
   const dialog = useModalA11y({ open: true, onClose: onFechar })
   const titleId = useId()
-  const fala = feitos.length
-    ? `Você conseguiu! ${feitos.join('. ')}.`
-    : 'Você conseguiu! Mostre para um adulto o que você fez.'
+  const fala = feitos.length ? `Você conseguiu! ${feitos.join('. ')}.` : 'Você conseguiu!'
   return (
     <div
       ref={dialog}
@@ -186,15 +191,18 @@ export function FaiscaAulaConcluida({
       aria-labelledby={titleId}
       className="fixed inset-0 z-[80] overflow-y-auto bg-white text-center outline-none"
     >
-      <div className="flex min-h-full flex-col items-center justify-center gap-7 px-6 py-10">
-        <KidsMascot expression="celebrating" className="size-56" />
+      <div className="flex min-h-full flex-col items-center justify-center gap-6 px-6 pt-8 pb-36">
+        <KidsMascot expression="celebrating" className="size-40" />
         <div className="flex flex-wrap items-center justify-center gap-4">
           <h2 id={titleId} className="sz-display text-5xl text-[#b98100] outline-none md:text-6xl">
             Você conseguiu!
           </h2>
-          <ZappyOuvirButton textos={[fala]} className="fx-ouvir" />
+          <ZappyOuvirButton
+            textos={jogo ? [fala, FALA_VER_MEU_JOGO] : [fala]}
+            className="fx-ouvir"
+          />
         </div>
-        <FaiscaEstrelas acesas={3} className="size-24" />
+        <FaiscaEstrelas acesas={3} className="size-20" />
         {feitos.length ? (
           <section
             aria-label="O que você fez"
@@ -214,26 +222,24 @@ export function FaiscaAulaConcluida({
           </section>
         ) : null}
         {publicacaoPendente ? (
-          <p className="rounded-[1.25rem] bg-(--sz-yellow-surface) px-5 py-3 font-black text-[#5c4400] text-lg">
-            Falta mostrar seu jogo no Mural. Peça ajuda a um adulto.
-          </p>
+          <FaltaMostrarNoMural cursoHref={cursoHref} onFechar={onFechar} />
         ) : null}
-        <div className="flex flex-wrap items-center justify-center gap-5">
-          <p className="flex items-center gap-3 rounded-[1.25rem] bg-(--sz-yellow-surface) px-5 py-4 font-black text-[#5c4400] text-xl">
-            <Users className="size-8" aria-hidden />
-            Mostre para um adulto o que você fez.
-          </p>
-          <Link
-            href={proximaHref || cursoHref}
-            prefetch={false}
-            className="fx-botao fx-botao--g"
-            style={corDa('aprender')}
-            onClick={onFechar}
-          >
-            Continuar
-          </Link>
-        </div>
       </div>
+      {/* Fixo: na tela baixa do tablet os botões não podem depender de rolar. */}
+      <footer className="fixed inset-x-0 bottom-0 flex flex-wrap items-center justify-center gap-5 bg-white px-6 py-4 shadow-[0_-2px_0_var(--sz-line)]">
+        {jogo ? (
+          <VerMeuJogo jogo={jogo} className="fx-botao fx-botao--g fx-botao--amarelo" />
+        ) : null}
+        <Link
+          href={proximaHref || cursoHref}
+          prefetch={false}
+          className="fx-botao fx-botao--g"
+          style={corDa('aprender')}
+          onClick={onFechar}
+        >
+          Continuar
+        </Link>
+      </footer>
     </div>
   )
 }

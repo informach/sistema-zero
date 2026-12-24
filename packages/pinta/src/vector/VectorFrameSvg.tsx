@@ -4,6 +4,9 @@
  * do editor, thumbnails (cards/strips) e o preview de animação: SVG inline é
  * síncrono, sem canvas e sem CSP — renderiza igual em qualquer lugar.
  */
+
+import type { CharacterFace } from '@sistemazero/core/character-face'
+import { faceUrl } from '@sistemazero/core/character-face'
 import type { JSX, MouseEvent, PointerEvent } from 'react'
 import { memo, useEffect } from 'react'
 import { ensureVectorFontsForShapes } from './fonts'
@@ -178,11 +181,13 @@ export const VectorFrameSvg = memo(function VectorFrameSvg({
   shapes,
   className,
   preserveAspectRatio,
+  face,
 }: {
   width: number
   height: number
   shapes: VectorShape[]
   className?: string
+  face?: CharacterFace | undefined
   preserveAspectRatio?: string
 }): JSX.Element {
   useEffect(() => {
@@ -206,6 +211,9 @@ export const VectorFrameSvg = memo(function VectorFrameSvg({
           clipPath={shape.maskId ? `url(#${clipPathId(shape.maskId)})` : undefined}
         />
       ))}
+      {face && (
+        <image width={width} height={height} href={faceUrl(face, 'normal', width, height)} />
+      )}
     </svg>
   )
 })

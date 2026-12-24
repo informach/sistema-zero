@@ -245,7 +245,7 @@ describe('editor do perfil com cadastro canônico', () => {
     expect(screen.queryByRole('checkbox', { name: /Perfil público/ })).toBeNull()
     expect(screen.queryByRole('checkbox', { name: /Falar em vez de escrever/ })).toBeNull()
     expect(screen.queryByRole('button', { name: 'Arquivar perfil' }) === null).toBe(true)
-    expect(screen.getByText(/aba Limites, na seção Autorizações/)).toBeTruthy()
+    expect(screen.getByText(/Elas ficam na aba Autorizações/)).toBeTruthy()
 
     fireEvent.change(screen.getByLabelText('Apelido público'), { target: { value: 'Fada Azul' } })
     salvar(container)

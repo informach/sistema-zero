@@ -21,12 +21,7 @@
     }
   ],
   "sequentialLock": true,
-  "studioUnlockBlocks": [
-    "sz_cv_cara",
-    "sz_cv_pular",
-    "sz_cv_som",
-    "sz_frame_cv_tocar"
-  ],
+  "studioUnlockBlocks": ["sz_cv_cara", "sz_cv_pular", "sz_cv_som", "sz_frame_cv_tocar"],
   "cover": "../capas/toca-que-eu-pulo/capa-do-curso.jpg",
   "coverSha256": "6f10ad68951923726b8d7f71f5f426fff5af94917ec290b92f25efeacffc351c",
   "materials": {

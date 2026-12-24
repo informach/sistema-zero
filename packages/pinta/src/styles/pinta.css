@@ -1,3 +1,4 @@
+@import "./carinhas.css";
 /*
  * Tokens + estilos do componente <PintaApp>. Este arquivo é exportado como
  * `@sistemazero/pinta/styles.css` e deve ser importado DENTRO do pipeline

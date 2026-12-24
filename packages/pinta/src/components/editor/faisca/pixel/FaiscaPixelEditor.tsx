@@ -73,6 +73,7 @@ import {
   SquareDashed,
 } from '../../../ui/icons'
 import { useToast } from '../../../ui/Toast'
+import { CarinhasButton } from '../../Carinhas'
 import { useEditor, useEditorStores, useSession } from '../../editorContext'
 import { PixelCanvas, type PixelSelectionControl, type PixelSelectionKind } from '../../PixelCanvas'
 import { useStudioResync } from '../../useStudioResync'
@@ -924,7 +925,11 @@ function CascaDoPixel({
           </button>
         ) : null}
         <span className="pin-faisca-miniatura pin-pixel-miniatura" aria-hidden="true">
-          <PixelImagem bitmap={desenho} colors={colors} />
+          <PixelImagem
+            face={asset.kind === 'pixel-sprite' ? asset.carinha : undefined}
+            bitmap={desenho}
+            colors={colors}
+          />
         </span>
         <span className="pin-faisca-nome">
           <span className="pin-faisca-nome__texto" title={asset.name}>
@@ -932,6 +937,7 @@ function CascaDoPixel({
           </span>
           <SeloGuardado />
         </span>
+        <CarinhasButton />
         <span className="pin-faisca-espaco" />
         <button
           type="button"

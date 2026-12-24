@@ -1,5 +1,6 @@
 'use client'
 
+import type { LessonGame } from '@sistemazero/member-shell/components/lesson-player-context'
 import {
   type LeaguePosition,
   LeaguePositionReplySchema,
@@ -14,6 +15,7 @@ import { tierInfo } from '@/lib/league-info'
 import type { GamificationDelta } from '@/lib/types'
 import { XP_SOURCE_VALUES } from '@/lib/xp-sources'
 import { KidsMascot } from '../mascot'
+import { VerMeuJogo } from '../ver-meu-jogo'
 
 /**
  * A barra de cima da aula no Arquiteto (proposta visual de 11/12/2026, pranchas P6 e P7): sair, o
@@ -92,11 +94,14 @@ export function ArquitetoAulaConcluida({
   mostrarLiga,
   feitos,
   publicacaoPendente,
+  jogo = null,
   proximaHref,
   cursoHref,
   onFechar,
 }: {
   aula: string
+  /** O jogo feito na aula, para o "Ver meu jogo". */
+  jogo?: LessonGame | null
   curso: string
   ganhos: GamificationDelta | null
   mostrarDias: boolean
@@ -196,11 +201,21 @@ export function ArquitetoAulaConcluida({
           </section>
         ) : null}
         {publicacaoPendente ? (
-          <p className="rounded-2xl bg-[#fff7dd] px-4 py-3 font-bold">
-            Falta publicar o projeto no Mural para o curso ficar completo.
-          </p>
+          <div className="flex flex-wrap items-center justify-center gap-3 rounded-2xl bg-[#fff7dd] px-4 py-3">
+            <p className="font-bold">
+              Falta publicar o projeto no Mural para o curso ficar completo.
+            </p>
+            <Link
+              href={`${cursoHref}#publicar`}
+              className="aq-botao aq-botao--branco"
+              onClick={onFechar}
+            >
+              Publicar no Mural
+            </Link>
+          </div>
         ) : null}
         <div className="flex flex-wrap justify-center gap-3">
+          {jogo ? <VerMeuJogo jogo={jogo} className="aq-botao aq-botao--branco" /> : null}
           {proximaHref ? (
             <Link href={proximaHref} className="aq-botao aq-botao--verde" onClick={onFechar}>
               <Play className="size-5" fill="currentColor" aria-hidden />

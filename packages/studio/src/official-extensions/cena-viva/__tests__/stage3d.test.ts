@@ -173,6 +173,47 @@ describe('mesa 3D da Cena Viva', () => {
     expect(gato.position.equals(pos)).toBe(true)
   })
 
+  test('Pinta 3D seleciona a emoção na mesma pose e conserva o balão sem carinha', async () => {
+    class LoadedImage {
+      naturalWidth = 128
+      naturalHeight = 320
+      onload?: () => void
+      set src(_value: string) {
+        this.onload?.()
+      }
+    }
+    const calls: number[][] = []
+    contextState.drawImage = (_img: unknown, ...args: number[]) => calls.push(args)
+    const runtime = window as unknown as Record<string, unknown>
+    runtime.__SZGAME_ASSETS = {
+      mel: 'data:image/png;base64,AAAA',
+      lu: 'data:image/png;base64,BBBB',
+    }
+    runtime.__SZGAME_ASSET_META = { mel: { sprite: { frameW: 64, frameH: 64, faceRows: 1 } } }
+    try {
+      const src = SOURCE.replaceAll('pronta:gato', 'mel')
+        .replaceAll('pronta:peixe', 'lu')
+        .replace('eu.andar("direita", 2)', 'eu.desenho(2); eu.cara("bravo")')
+        .replace(
+          'roteiros: [',
+          'roteiros: [{quando:"comecar",quem:"lu",com:[],fazer:function(eu){eu.cara("feliz");}},',
+        )
+      boot(src, LoadedImage as unknown as typeof Image)
+      await wait(500)
+      expect(calls.some(([x, y, w, h]) => x === 64 && y === 192 && w === 64 && h === 64)).toBe(true)
+      const sprites = (name: string) =>
+        drawn?.scene.children
+          .find((child) => child.userData.szActor === name)
+          ?.children.filter((child) => child.type === 'Sprite')
+      expect(sprites('mel')).toHaveLength(1)
+      expect(sprites('lu')).toHaveLength(2)
+    } finally {
+      delete contextState.drawImage
+      delete runtime.__SZGAME_ASSETS
+      delete runtime.__SZGAME_ASSET_META
+    }
+  })
+
   test('Virar espelha só a textura do gato e Voltar ao começo restaura a figura', async () => {
     class LoadedImage {
       naturalWidth = 256

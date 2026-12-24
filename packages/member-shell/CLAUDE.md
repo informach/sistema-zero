@@ -1,5 +1,29 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## Trocar de parte na hora e a releitura só da aula (24/12/2026)
+
+Pedido dela: ir para a próxima parte ou a anterior demorava e piscava. Medido no navegador, com 600 ms de
+rede: 616 a 689 ms antes (2,1 s com o rascunho subindo) e cerca de 0,1 s depois.
+- **`LessonSections.navigate` troca a tela no toque** e registra em segundo plano (`enviarTrocas`): um
+  pedido por vez e, com vários toques, só o último (o servidor fecha as partes anteriores ao registrá-lo).
+  Recusa (4xx) volta para a última parte confirmada, com o aviso; rede fora repete uma vez, calada.
+- **A única espera é o "envio em dia"** (`upToDateWorkspaceIds`): o botão diz "Guardando seu jogo…" ou
+  "Guardando seu trabalho…" (`LessonCopy.secoes`). Sem isso a subida do rascunho usa
+  `withSavedDrafts(…, { background: true })`: não trava o editor nem entra na fila.
+- **A largura é medida antes de pintar** (`useLessonContentWidth(sectionId)`): o `ResizeObserver` avisa um
+  quadro depois, e a parte dividida nascia numa coluna só.
+- **No meio da aula ninguém refaz a página**: os `refreshAfter*` relêem só a aula (`LessonResume` passa o
+  `reread` aos filhos; `useLessonReread`, com novas tentativas e o `router.refresh()` por último). O que é
+  da página (publicar no Mural, a festa) usa `refreshPage` do contexto.
+- **O jogo da festa**: o bloco Estúdio se registra em `registerLessonGame` e a festa do Kids o abre com o
+  `LessonGameDialog` (`LocalGamePlayer`, o palco da página de jogar sem busca, autor nem link). Projeto com
+  material regional não abre fora do editor: o botão não aparece. O console de botões não vem sozinho num
+  jogo da Cena Viva, também em `/jogar`: ela não lê tecla.
+- **Um som por vez**: com o jogo da festa aberto, o editor de baixo fica mudo (`lib/lesson-game-open.ts`) e o
+  vídeo e a fala param (`lesson-media-focus`).
+- **Quem troca `selected` fora do `navigate` atualiza `parteNaTela` e `parteConfirmada`** (o link `#section=`,
+  a sala ao vivo): são elas que dizem para onde a tela volta numa recusa.
+
 ## A regra comum dos jogos hospedados do Mural (MP-26, 24/12/2026)
 
 `server/studio-hosted-play.ts` (`authorizeHostedPlay`): TODO caminho que entrega algo que executa um

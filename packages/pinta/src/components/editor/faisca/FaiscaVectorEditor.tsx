@@ -78,6 +78,7 @@ import { SceneDefs, ShapeElement, VectorFrameSvg } from '../../../vector/VectorF
 import { usePintaApp, usePintaGallery } from '../../appContext'
 import { isPlainClick, usePintaHostChrome } from '../../hostChrome'
 import { useToast } from '../../ui/Toast'
+import { CarinhasButton } from '../Carinhas'
 import { useEditor, useEditorStores, useSession } from '../editorContext'
 import { useStudioResync } from '../useStudioResync'
 import { useVectorEditor } from '../vector/VectorEditorScope'
@@ -173,6 +174,7 @@ import { VisionarioEditor } from './VisionarioEditor'
 /** A miniatura da barra (60 px), cortada como no canvas (`slice`). */
 function Miniatura({ size }: { size: number }): JSX.Element {
   const { doc } = useVectorEditor()
+  const face = useEditor((s) => (s.asset.kind === 'vector-sprite' ? s.asset.carinha : undefined))
   const razao = doc.width / Math.max(doc.height, 1)
   const width = razao >= 1 ? size * razao : size
   const height = razao >= 1 ? size : size / razao
@@ -180,6 +182,7 @@ function Miniatura({ size }: { size: number }): JSX.Element {
     <span className="pin-faisca-miniatura" aria-hidden="true">
       <span style={{ width, height }}>
         <VectorFrameSvg
+          face={face}
           width={doc.width}
           height={doc.height}
           shapes={doc.shapes}
@@ -248,6 +251,7 @@ function Barra({
         </span>
         <SeloGuardado />
       </span>
+      <CarinhasButton />
       <span className="pin-faisca-espaco" />
       <button
         type="button"
