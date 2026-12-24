@@ -284,6 +284,13 @@ function supportLines(support: MultiplayerEngineSupport, kind: 'classic' | 'pro'
       ? 'A cópia baixada (Baixar para publicar ou Baixar o código) não joga online: o botão dela abre o jogo publicado no Sistema Zero.'
       : `Cópia web: "${MULTIPLAYER_SCREEN_PHRASES.pythonWebCopy}"`,
   )
+  // MP-49: o pacote local do "Baixar fonte" (só no Clássico; o Pro sai sem ele).
+  if (support.language === 'python')
+    lines.push(
+      kind === 'pro'
+        ? 'No Pro, o Baixar fonte guarda o código sem o pacote de jogar na rede de casa.'
+        : 'O Baixar fonte leva o pacote local: até 4 pessoas jogam juntas na mesma rede de casa, cada uma no próprio computador, seguindo o LEIA-ME do pacote junto com quem cuida de você. Explique só o que o LEIA-ME já diz.',
+    )
   lines.push(
     support.dimension === '3d'
       ? 'Jogo em 3D: cada jogador anda pelo mundo e a câmera de cada tela segue quem você escolher.'

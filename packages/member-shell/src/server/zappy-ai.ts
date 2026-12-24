@@ -374,7 +374,11 @@ export function deterministicZappySafetyReply(
   hadPii: boolean,
   kind: ZappyContextInput['kind'] = 'classic',
   /** MP-52: o projeto tem o Multiplayer e quem pergunta (criança ou adulto). */
-  options: { multiplayer?: boolean; audience?: 'kids' | 'adult' } = {},
+  options: {
+    multiplayer?: boolean
+    audience?: 'kids' | 'adult'
+    language?: 'javascript' | 'python'
+  } = {},
 ): ZappyStoredResponseView | null {
   if (isZappySelfHarmText(question)) {
     return deterministic(
@@ -395,7 +399,7 @@ export function deterministicZappySafetyReply(
   })
   if (multiplayerDecision)
     return deterministic(
-      multiplayerTutorSafetyReply(multiplayerDecision, options.audience),
+      multiplayerTutorSafetyReply(multiplayerDecision, options.audience, options.language),
       'unsupported',
     )
   if (isUnsafeZappyText(question)) {

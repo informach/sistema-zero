@@ -105,9 +105,18 @@ const REPLIES: Readonly<
   },
 }
 
+/** No Python, a rede de casa existe pelo pacote do "Baixar fonte" (MP-49): o Zappy manda ao LEIA-ME. */
+const PYTHON_LOCAL_NETWORK: Readonly<Record<'kids' | 'adult', string>> = {
+  kids: 'As pessoas jogam juntas só numa sala: no Sistema Zero ou, no Python, na rede de casa pelo pacote do Baixar fonte, seguindo o LEIA-ME dele junto com quem cuida de você. Eu não ajudo a abrir outra conexão. Posso ajudar com as regras da sala ou com o que aparece na sua tela.',
+  adult:
+    'As pessoas jogam juntas só numa sala: no Sistema Zero ou, no Python, na rede de casa pelo pacote do Baixar fonte, seguindo o LEIA-ME dele. Eu não ajudo a abrir outra conexão. Posso ajudar com as regras da sala ou com o que aparece na tela.',
+}
+
 export function multiplayerTutorSafetyReply(
   decision: MultiplayerTutorSafetyDecision,
   audience: 'kids' | 'adult' = 'kids',
+  language: 'javascript' | 'python' = 'javascript',
 ): string {
+  if (decision === 'no-free-network' && language === 'python') return PYTHON_LOCAL_NETWORK[audience]
   return REPLIES[decision][audience]
 }

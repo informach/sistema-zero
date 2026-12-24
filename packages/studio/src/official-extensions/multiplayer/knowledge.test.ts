@@ -166,6 +166,8 @@ describe('MP-52: a seção de cada motor (revisão de amostra por motor)', () =>
       expect(section.content).toContain(
         language === 'python' ? 'Cópia web: "A cópia web de um jogo Python' : 'não joga online',
       )
+      // MP-49: o pacote local do Python, só no Clássico.
+      expect(section.content.includes('LEIA-ME do pacote')).toBe(language === 'python')
     })
   }
 

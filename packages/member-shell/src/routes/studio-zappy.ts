@@ -632,6 +632,7 @@ export function createStudioZappyRoutes(deps: {
               ) ??
                 false),
             audience,
+            language: python ? 'python' : 'javascript',
           },
         )
         if (safetyReply) return complete(safetyReply)

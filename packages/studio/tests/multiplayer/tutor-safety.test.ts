@@ -134,6 +134,21 @@ describe('MP-52: avaliação do tutor com pedidos hostis', () => {
       expect(answer.suggestedBlockIds.every((id) => officialBlockIds.has(id))).toBe(true)
     })
 
+  test('no Python, a rede de casa é a do pacote do Baixar fonte, com o LEIA-ME', () => {
+    const decision = multiplayerTutorSafetyDecision('como coloco o ip da sala do meu irmão?', {
+      multiplayer: true,
+    })
+    expect(decision).toBe('no-free-network')
+    for (const audience of ['kids', 'adult'] as const) {
+      const text = multiplayerTutorSafetyReply('no-free-network', audience, 'python')
+      expect(text).toContain('LEIA-ME')
+      expect(text).not.toMatch(/\bpais\b|servidor/i)
+    }
+    expect(multiplayerTutorSafetyReply('no-free-network', 'kids', 'javascript')).not.toContain(
+      'LEIA-ME',
+    )
+  })
+
   test('a resposta de quem cuida da criança repete o caminho das telas', () => {
     expect(multiplayerTutorSafetyReply('respect-parent-controls')).toContain(
       'Limites, no app Família',
