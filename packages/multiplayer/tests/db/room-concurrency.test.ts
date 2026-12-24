@@ -1,4 +1,5 @@
 import { afterEach, expect } from 'bun:test'
+import type { RoomOriginResolver } from '../../src/domain/ports/room-origin-resolver.port'
 import { dbTest } from '../helpers/db-test'
 import { createMultiplayerRig, type MultiplayerRig } from '../helpers/rig'
 import {
@@ -116,6 +117,38 @@ dbTest(
         }),
       ),
     ).toBe('RULES_INVALID')
+  },
+)
+
+dbTest(
+  'MP-17: o reenvio do pedido de r1 depois de publicada a r2 devolve a mesma sala, na r1',
+  async () => {
+    const r = await rig()
+    const r1 = publicationBinding()
+    const r2 = { ...r1, revision: 'a'.repeat(64) }
+    // Como a fonte de verdade (MP-27): cada pedido resolve a revisão do próprio pin, e a r1 ainda
+    // é servida para quem já tem a sala dela.
+    const first = new RegisteredPublications()
+    first.register(r1)
+    const second = new RegisteredPublications()
+    second.register(r2)
+    const byRevision: RoomOriginResolver = {
+      resolve: (input) =>
+        ((input.origin as { revision?: string }).revision === r2.revision ? second : first).resolve(
+          input,
+        ),
+    }
+    const rooms = roomService(r, { publications: byRevision })
+    const host = teamActor()
+    const idempotencyKey = key()
+    const original = await rooms.create(host, { origin: publicationRequest(r1), idempotencyKey })
+    // A r2 foi publicada enquanto a resposta não chegava; a borda repete o MESMO pedido (r1).
+    const retried = await rooms.create(host, { origin: publicationRequest(r1), idempotencyKey })
+    expect(retried.roomId).toBe(original.roomId)
+    expect(await occupiedSlots(r, r1.profileId)).toBe(1)
+    const [row] = await r.db.sql<{ revision: string }[]>`
+      select revision from multiplayer.rooms where id=${original.roomId}`
+    expect(row?.revision).toBe(r1.revision)
   },
 )
 

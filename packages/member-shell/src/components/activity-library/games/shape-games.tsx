@@ -31,7 +31,15 @@ import { useEffect, useRef, useState } from 'react'
 import { cn } from '../../../lib/cn'
 import { ZappyStill } from '../../lesson-ui/mascot'
 import { BEAD_HEX } from './counting-games'
-import { CasaArte, COBRINHA_COR, CobrinhaGomo, FlorArte, MacaArte, PedraArte } from './faisca-arte'
+import {
+  CasaArte,
+  COBRINHA_COR,
+  CobrinhaCurva,
+  CobrinhaGomo,
+  FlorArte,
+  MacaArte,
+  PedraArte,
+} from './faisca-arte'
 import { TRAIL_HEX } from './faisca-card'
 import { AnswerCards, type FaiscaGameProps, GameButton, useFaiscaDrag } from './faisca-game-kit'
 
@@ -902,56 +910,82 @@ function Blocks({ count, unit, limit }: Readonly<{ count: number; unit: 1 | 2; l
   )
 }
 
+/** Os blocos encostados numa fileira da cobrinha, contados do `de` em diante. */
+function BlocosDaCobra({
+  de,
+  count,
+  unit,
+  volta = false,
+}: Readonly<{ de: number; count: number; unit: 1 | 2; volta?: boolean }>) {
+  const style = BLOCK_STYLE[unit]
+  return (
+    <span className={cn('flex h-8', volta && 'flex-row-reverse')}>
+      {Array.from({ length: count }, (_, k) => de + k).map((numero) => (
+        <span
+          key={`${unit}-${numero}`}
+          className="fg-pop flex shrink-0 items-center justify-center border-2 border-white font-black text-base"
+          style={{
+            width: `calc(${unit} * var(--fg-u))`,
+            borderRadius: 10,
+            background: style.hex,
+            color: style.ink,
+          }}
+        >
+          {numero}
+        </span>
+      ))}
+    </span>
+  )
+}
+
 /**
- * A cobra enrolada do canvas: três gomos por linha, em zigue-zague, com a cabeça no último. Antes
- * de medir, cada par de gomos é um bloco grande (numerado); medida, cada gomo é um pequeno.
+ * A cobrinha com os blocos encostados no corpo, do rabo à cabeça. Enrolada, ela dobra no meio e os
+ * blocos ficam por fora das duas fileiras: assim nenhum bloco dobra junto com ela, e a cobra que
+ * parece menor pode ser a mais comprida.
  */
-function CoiledSnake({
+function CobraMedida({
   length,
   color,
   unit,
-  small,
-}: Readonly<{ length: number; color: keyof typeof SNAKE_HEX; unit: 1 | 2; small: boolean }>) {
-  const rows = Math.ceil(length / 3)
-  const cells = Array.from({ length }, (_, k) => {
-    const row = Math.floor(k / 3)
-    const column = row % 2 === 0 ? k % 3 : 2 - (k % 3)
-    return { k, row, column }
-  })
-  const block = (k: number) => (small ? k : Math.floor(k / unit))
-  return (
+  enrolada = false,
+}: Readonly<{ length: number; color: keyof typeof SNAKE_HEX; unit: 1 | 2; enrolada?: boolean }>) {
+  const gomo = (parte: 'rabo' | 'meio' | 'cabeca', key: number, espelho = false) => (
     <span
-      className="grid gap-0.5 rounded-2xl bg-white/60 p-1"
-      style={{
-        gridTemplateColumns: 'repeat(3, var(--fg-u))',
-        gridTemplateRows: `repeat(${rows}, var(--fg-u))`,
-      }}
+      key={key}
+      className={cn('h-[calc(var(--fg-u)*1.2)] w-(--fg-u)', espelho && '-scale-x-100')}
     >
-      {cells.map(({ k, row, column }) => {
-        const first = small || k % unit === 0
-        return (
-          <span
-            key={k}
-            className="relative flex items-center justify-center rounded-lg border-2 text-xs font-black"
-            style={{
-              gridRow: row + 1,
-              gridColumn: column + 1,
-              background: SNAKE_HEX[color],
-              borderColor: small ? BLOCK_STYLE[1].hex : BLOCK_STYLE[2].hex,
-              filter: !small && block(k) % 2 === 1 ? 'brightness(0.85)' : undefined,
-              color: '#ffffff',
-            }}
-          >
-            {first ? block(k) + 1 : ''}
-            {k === length - 1 ? (
-              <span className="absolute top-0.5 right-0.5 flex gap-0.5" aria-hidden="true">
-                <span className="size-1.5 rounded-full bg-slate-900" />
-                <span className="size-1.5 rounded-full bg-slate-900" />
-              </span>
-            ) : null}
+      {/* 1 px por cima do vizinho: em largura quebrada (celular) aparecia um risco entre os gomos. */}
+      <CobrinhaGomo cor={color} parte={parte} className="w-[calc(100%+1px)]" />
+    </span>
+  )
+  const partes = Array.from({ length }, (_, k) =>
+    k === 0 ? 'rabo' : k === length - 1 ? 'cabeca' : 'meio',
+  )
+  const meia = length / 2
+  if (!enrolada || !Number.isInteger(meia / unit))
+    return (
+      <span className="flex flex-col">
+        <span className="flex">{partes.map((parte, k) => gomo(parte, k))}</span>
+        <BlocosDaCobra de={1} count={length / unit} unit={unit} />
+      </span>
+    )
+  return (
+    <span className="flex flex-col">
+      <BlocosDaCobra de={1} count={meia / unit} unit={unit} />
+      <span className="flex">
+        <span className="flex flex-col">
+          <span className="flex">
+            {partes.slice(0, meia - 1).map((parte, k) => gomo(parte, k))}
           </span>
-        )
-      })}
+          <span className="flex flex-row-reverse">
+            {partes.slice(meia + 1).map((parte, k) => gomo(parte, meia + 1 + k, true))}
+          </span>
+        </span>
+        <span className="h-[calc(var(--fg-u)*2.4)] w-(--fg-u)">
+          <CobrinhaCurva cor={color} className="-ml-px w-[calc(100%+1px)]" />
+        </span>
+      </span>
+      <BlocosDaCobra de={meia / unit + 1} count={meia / unit} unit={unit} volta />
     </span>
   )
 }
@@ -974,6 +1008,9 @@ function UnitsMedir({
   const inSmall = mode === 'play' ? Boolean(play.measured) : toySmall
   const still = mode === 'still'
   const span = Math.max(...snakes.map((snake) => snake.length)) + 2
+  // Com as cobrinhas, a largura é a da fileira mais comprida à vista; ao lado cabe a plaquinha.
+  const fileira = Math.max(...snakes.map((snake) => snake.length / (snake.coiled ? 2 : 1)))
+  const casa = config.fill ? `(100vw - 6rem) / ${span}` : `(100vw - 11.5rem) / ${fileira}`
   const filled = play.filled ?? [0, 0]
   const smallSlot: 0 | 1 = units[0] === 1 ? 0 : 1
   const smallDone = filled[smallSlot] >= (snakes[smallSlot]?.length ?? 0)
@@ -1012,7 +1049,7 @@ function UnitsMedir({
     <div className="flex flex-col items-center gap-5">
       <div
         className="flex w-full flex-col gap-4 rounded-3xl bg-amber-50 p-3 sm:w-auto"
-        style={{ ['--fg-u' as string]: `min(40px, calc((100vw - 6rem) / ${span}))` }}
+        style={{ ['--fg-u' as string]: `min(40px, calc(${casa}))` }}
       >
         {snakes.map((snake, index) => {
           const slot = index as 0 | 1
@@ -1026,23 +1063,15 @@ function UnitsMedir({
             >
               <span
                 className={cn(
-                  'absolute inset-y-1 left-0 rounded-r-full',
-                  config.fill ? 'border-4 border-dashed bg-white/60' : '',
+                  'absolute inset-y-1 left-0 rounded-r-full border-4 border-dashed bg-white/60',
                 )}
                 style={{
                   width: `calc(${snake.length} * var(--fg-u))`,
                   borderColor: SNAKE_HEX[snake.color],
-                  background: config.fill ? undefined : SNAKE_HEX[snake.color],
                 }}
               />
               <span className="relative flex items-center">
-                {config.fill ? (
-                  <Blocks count={count} unit={unit} limit={snake.length} />
-                ) : inSmall ? (
-                  <Blocks count={snake.length} unit={1} />
-                ) : (
-                  <Blocks count={snake.length / unit} unit={unit} />
-                )}
+                <Blocks count={count} unit={unit} limit={snake.length} />
               </span>
             </div>
           )
@@ -1062,25 +1091,17 @@ function UnitsMedir({
               {snake.length / measuredAs}
             </span>
           )
-          const body =
-            snake.coiled && !config.fill ? (
-              <span className="flex items-center gap-3">
-                <CoiledSnake
-                  length={snake.length}
-                  color={snake.color}
-                  unit={unit}
-                  small={inSmall || unit === 1}
-                />
-                {sign}
-              </span>
-            ) : config.fill ? (
-              tape
-            ) : (
-              <span className="flex items-center gap-3">
-                {tape}
-                {sign}
-              </span>
-            )
+          const body = (
+            <span className="flex items-center gap-4">
+              <CobraMedida
+                length={snake.length}
+                color={snake.color}
+                unit={measuredAs}
+                enrolada={snake.coiled}
+              />
+              {sign}
+            </span>
+          )
           return (
             <div
               key={snake.id}
