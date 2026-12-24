@@ -121,7 +121,8 @@ function iniciar(py: string, args: string[], cwd: string, env: Record<string, st
   const processo: Processo = {
     filho,
     saida: '',
-    fim: new Promise((ok) => filho.on('exit', (codigo) => ok(codigo))),
+    // O relatório pode estar no último trecho de stdout quando o processo termina.
+    fim: new Promise((ok) => filho.once('close', (codigo) => ok(codigo))),
   }
   filho.stdout!.on('data', (parte) => {
     processo.saida += String(parte)
@@ -156,7 +157,11 @@ async function esperar<T>(condicao: () => T | undefined | false, tempo: number, 
 }
 
 async function comPrazo(processo: Processo, tempo: number, nome: string) {
-  const codigo = await Promise.race([processo.fim, Bun.sleep(tempo).then(() => 'prazo' as const)])
+  let alarme: ReturnType<typeof setTimeout> | undefined
+  const prazo = new Promise<'prazo'>((resolver) => {
+    alarme = setTimeout(() => resolver('prazo'), tempo)
+  })
+  const codigo = await Promise.race([processo.fim, prazo]).finally(() => clearTimeout(alarme))
   if (codigo === 'prazo') {
     encerrar(processo)
     throw new Error(`${nome} não terminou em ${tempo / 1000} s.\n${processo.saida}`)
