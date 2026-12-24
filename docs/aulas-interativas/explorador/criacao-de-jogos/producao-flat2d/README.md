@@ -41,9 +41,13 @@ No estúdio de vídeo os oito formam um curso só, `criacao-de-jogos-explorador`
 
 1920 × 1080, 30 fps. Tudo o que importa fica entre x 84 e 1836 e entre y 92 e 1008.
 
-## A tela do Estúdio: esperar a decisão
+## A tela do Estúdio: esperar a nova
 
-**Em 24/12/2026 ainda falta confirmar qual tela do Estúdio do Explorador vale: a de hoje no app ou uma nova do design system. Não grave voz nem vídeo antes disso.** A proposta atual mantém a de hoje, com as fotos na página "Estúdio na aula, para gravar" (`docs/propostas/faixas-no-padrao-2026-12-24`). As falas citam a cor, o desenho e o lugar de cada botão: se a tela mudar, muda a voz também.
+**Não grave voz nem vídeo antes de a tela nova do Estúdio do Explorador estar pronta no app.** Ela foi escolhida em 24/12/2026 e ainda não foi implementada. O desenho está em `docs/propostas/faixas-no-padrao-2026-12-24/gen/t7c-sugestao.mjs`.
+
+- **Continua igual para as falas:** gavetas e blocos com as mesmas figuras, e Rodar verde com a bandeira, em cima do jogo.
+- **Muda:** Começo passa a ser branco, com a palavra e a setinha azuis. As falas que dizem "Começo, o botão azul" estão em O robô explorador (última parte) e em O foguete na mesa 3D (partes 3 e 6).
+- **Quando a tela estiver no app:** compare todas as falas com ela, capture de novo as peças do Estúdio e só então grave.
 
 ## Antes de gravar cada curso
 
