@@ -3,6 +3,7 @@ import type { StudioRuntimeCatalog } from '@sistemazero/core/studio/runtime-cata
 import { isPythonProject, type EditableStudioProject as Project } from '../core/editableProject'
 import { buildClassicFileMap, buildProFileMap, type ExportFileMap } from './fileMap'
 import { identityMinifiers } from './minify'
+import { multiplayerExportFor } from './multiplayerExportFiles'
 import { proSourceInstructions } from './proSourceInstructions'
 import type { PythonMultiplayerExportPort } from './pythonMultiplayerLocal'
 import { sanitizeBaseFilename } from './sanitize'
@@ -30,6 +31,10 @@ export interface SourceExportOptions {
    * projeto Python com Multiplayer. Chamada apenas nesses projetos.
    */
   pythonMultiplayer?: () => Promise<PythonMultiplayerExportPort>
+  /** A origem do app do Estúdio: com o Multiplayer, grava o player oficial na cópia (MP-50). */
+  platformOrigin?: string
+  /** O id do post no Mural que o host informou. */
+  publicationPlayId?: string
 }
 
 /**
@@ -99,12 +104,23 @@ export async function buildSourceFiles(
   const warnings: string[] = []
   const files: ExportFileMap = {}
 
+  const multiplayer = await multiplayerExportFor(project, {
+    platformOrigin: options.platformOrigin,
+    playId: options.publicationPlayId,
+  })
   if (isPro) {
-    const built = await buildProFileMap(project, { purpose: 'source' })
+    const built = await buildProFileMap(project, {
+      purpose: 'source',
+      ...(multiplayer ? { multiplayer } : {}),
+    })
     warnings.push(...built.warnings)
     Object.assign(files, built.files)
   } else {
-    const built = await buildClassicFileMap(project, identityMinifiers)
+    const built = await buildClassicFileMap(
+      project,
+      identityMinifiers,
+      multiplayer ? { multiplayer } : {},
+    )
     warnings.push(...built.warnings)
     // Todas as saídas do builder clássico vêm sob `public/`; tiramos o prefixo
     // para que o ZIP abra direto numa pasta de projeto (sem um nível `public/`).

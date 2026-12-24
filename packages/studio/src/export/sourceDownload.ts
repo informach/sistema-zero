@@ -17,6 +17,8 @@ export function prepareSourceDownload(
       signal: combined,
       runtimeCatalog,
       pythonMultiplayer: options.pythonMultiplayer,
+      ...(options.platformOrigin ? { platformOrigin: options.platformOrigin } : {}),
+      ...(options.publicationPlayId ? { publicationPlayId: options.publicationPlayId } : {}),
     }),
   )
 }

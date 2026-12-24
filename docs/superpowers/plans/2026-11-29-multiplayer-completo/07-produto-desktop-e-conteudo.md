@@ -159,7 +159,7 @@ conferência da dona.
 
 **Interface:** `buildMultiplayerExport({project,manifest,publicationBinding}):ExportFiles`; inclui manifesto e fontes, nenhum ticket. `openAuthorizedSession` do launcher usa domínio oficial fixado e pareamento/convite da plataforma, sem aceitar callback de URL arbitrária do projeto.
 
-- [ ] Testar export em outra origem e direito vencido:
+- [x] Testar export em outra origem e direito vencido ([recibo](../../../qa/multiplayer/MP-50-EXPORT-WEB-20261224.md)):
 
 ```ts
 test('export guardado não fornece execução online sem autorização atual', async () => {
@@ -170,9 +170,9 @@ test('export guardado não fornece execução online sem autorização atual', a
 })
 ```
 
-- [ ] Rodar teste; gerar launcher que autentica em contexto confiável da plataforma e estabelece canal restrito, com validação de origem/nonce e sem enviar segredo ao projeto. Fonte baixada pode rodar offline conforme suas dependências, mas não força acesso ao serviço. Browser não recebe permissão CORS wildcard.
-- [ ] Implementar aviso de dependência online, fallback explícito de teste local, bootstrap de SDK/kernel pinados e retomada por pareamento seguro. Não liberar rede no sandbox para fazer export funcionar. Cópia do export não vira nova publicação nem muda cota do autor.
-- [ ] Rodar harness web-export para dez motores e Pro para cinco JS, nos três modos; testar arquivo local, origem externa HTTPS, pop-up bloqueado e revogação. Regressão de exportação individual obrigatória. Registrar MP-50 e comitar.
+- [x] Rodar teste; gerar launcher que autentica em contexto confiável da plataforma e estabelece canal restrito, com validação de origem/nonce e sem enviar segredo ao projeto. Fonte baixada pode rodar offline conforme suas dependências, mas não força acesso ao serviço. Browser não recebe permissão CORS wildcard. Em 24/12/2026: o lançador abre só o player oficial da publicação (origens fixas, caminho exato), corta o `opener` e não recebe nada de volta (os apps têm COOP `same-origin`); a autenticação e a regra de hospedagem são as do player (MP-26).
+- [ ] Implementar aviso de dependência online, fallback explícito de teste local, bootstrap de SDK/kernel pinados e retomada por pareamento seguro. Não liberar rede no sandbox para fazer export funcionar. Cópia do export não vira nova publicação nem muda cota do autor. Em 24/12/2026: aviso fora do jogo, teste local apontado para o laboratório do Estúdio, manifesto com `rulesHash` e `kernelHash` (a cópia não roda partida, então não leva SDK nem kernel), sem rede nem publicação; a retomada e a sala a partir do player são da MP-45, e a cópia web Python está recusada até uma release do ambiente com o `sz` da cópia.
+- [ ] Rodar harness web-export para dez motores e Pro para cinco JS, nos três modos; testar arquivo local, origem externa HTTPS, pop-up bloqueado e revogação. Regressão de exportação individual obrigatória. Registrar MP-50 e comitar. Em 24/12/2026: harness `--target=web-export` nos dez motores e três modos (Pro dos cinco JS dentro de cada um; Python = recusa), e2e em arquivo local, origem HTTPS externa e quadro sem pop-up; a ponte do Pro com o host segue aberta (MP-44).
 
 ## MP-51 · Trinta projetos de referência, combinações e progressão pedagógica
 
