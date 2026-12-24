@@ -1,6 +1,6 @@
 {
   "environment": "staging",
-  "checkedAt": "2026-12-24T12:24:21.092Z",
+  "checkedAt": "2026-12-24T12:32:26.710Z",
   "state": "published-for-staging-homologation",
   "courseStatus": "published",
   "courseId": "4536aab8-2113-46e7-be1e-ec3ac5000d68",
@@ -130,6 +130,13 @@
       "sourceErrors": 0,
       "studentNotebook": false
     },
-    "scriptMatching": "Para cada vídeo, a transcrição em português correspondeu melhor ao roteiro previsto do que a qualquer outro dos 36 roteiros da trilha."
-  }
+    "scriptMatching": "Para cada vídeo, a transcrição em português correspondeu melhor ao roteiro previsto do que a qualquer outro dos 36 roteiros da trilha.",
+    "videoFirst": {
+      "sections": 5,
+      "introBlocks": 0,
+      "interactiveUnlockFraction": 0.9,
+      "studioAvailableDuringVideo": true
+    }
+  },
+  "videoBeforeActivity": true
 }

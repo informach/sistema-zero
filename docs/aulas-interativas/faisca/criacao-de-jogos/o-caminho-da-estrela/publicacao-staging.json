@@ -1,6 +1,6 @@
 {
   "environment": "staging",
-  "checkedAt": "2026-12-24T12:24:21.092Z",
+  "checkedAt": "2026-12-24T12:32:26.708Z",
   "state": "published-for-staging-homologation",
   "courseStatus": "published",
   "courseId": "adda2ed3-3d4c-4fd5-bb5e-782b405526a2",
@@ -39,9 +39,9 @@
       "slug": "aula-1",
       "title": "O caminho do gato",
       "manifest": "aula-1.manifesto.json",
-      "manifestSha256": "67a38a51e4a8b1ec23a05ff17cbef68af55280f3141cb579b8c478d15c12f08b",
+      "manifestSha256": "f5dbb79add2b3909758b9c6525120eb0e2c28f5cc9d734e023f5a012d304fc2e",
       "published": true,
-      "publishedRevision": "95ad175c6d0ab206dbd6152bd829414b6ff9bd99a3e5b4d885e19cfc2a7165f8",
+      "publishedRevision": "2123030dbe59e905ae72cdf2e59cf12d32b4a8ee18ca149778ec1f4ac379b9e1",
       "sections": 3,
       "plannedVideos": 3,
       "readyVideos": 3,
@@ -131,6 +131,13 @@
       "sourceErrors": 0,
       "studentNotebook": false
     },
-    "scriptMatching": "Para cada vídeo, a transcrição em português correspondeu melhor ao roteiro previsto do que a qualquer outro dos 36 roteiros da trilha."
-  }
+    "scriptMatching": "Para cada vídeo, a transcrição em português correspondeu melhor ao roteiro previsto do que a qualquer outro dos 36 roteiros da trilha.",
+    "videoFirst": {
+      "sections": 5,
+      "introBlocks": 0,
+      "interactiveUnlockFraction": 0.9,
+      "studioAvailableDuringVideo": true
+    }
+  },
+  "videoBeforeActivity": true
 }

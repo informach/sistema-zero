@@ -5,13 +5,6 @@
   "title": "Oi, Gato!",
   "blocks": [
     {
-      "key": "conheca-video",
-      "content": {
-        "kind": "conheca",
-        "tema": "video"
-      }
-    },
-    {
       "key": "video-parte-1",
       "plannedVideo": "Título: Primeiro e depois\n\nOi! Eu sou a Helena, e aqui a gente faz jogos de verdade. Este é o Zappy, o vaga-lume. Eu também quero fazer um jogo! Vai fazer, Zappy! Hoje você vai montar um jogo com este gatinho! Ele sabe andar e pular. E você escolhe quantos passos ele dá! Primeiro a gente assiste, e depois é você quem brinca. Vamos começar? Olha o meu pé. O que eu coloco primeiro: a meia ou o tênis? Primeiro a meia, depois o tênis. Se eu trocar, olha que confusão! No jogo também é assim: uma coisa vem primeiro, e a outra vem depois. Esta é a bandeira verde. Quando você toca nela, o jogo começa. Agora é a sua vez! Toque na bandeira e olhe bem o gato. O que ele faz primeiro?\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a01-p01). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/oi-gato.storyboard.md."
     },
@@ -154,13 +147,6 @@
           "completion": "participation",
           "targets": []
         }
-      }
-    },
-    {
-      "key": "conheca-estudio",
-      "content": {
-        "kind": "conheca",
-        "tema": "estudio"
       }
     },
     {
@@ -712,7 +698,7 @@
       "title": "Primeiro e depois",
       "intent": "explanation",
       "objective": "Conhecer o jogo e a ideia da aula. Ordem: uma coisa acontece primeiro e a outra acontece depois.",
-      "blockKeys": ["conheca-video", "video-parte-1", "ponte-parte-1", "jogo-pronto"],
+      "blockKeys": ["video-parte-1", "ponte-parte-1", "jogo-pronto"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -726,7 +712,7 @@
       "title": "O gato anda",
       "intent": "application",
       "objective": "Pôr o Andar embaixo da bandeira e ver o gato andar.",
-      "blockKeys": ["conheca-estudio", "video-parte-2", "ponte-parte-2"],
+      "blockKeys": ["video-parte-2", "ponte-parte-2"],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
