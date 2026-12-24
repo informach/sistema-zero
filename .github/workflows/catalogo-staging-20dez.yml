@@ -1,0 +1,195 @@
+name: Conferência editorial exclusiva de staging
+on:
+  push:
+    branches: ['ops/catalogo-staging-20dez']
+    paths: ['.github/workflows/catalogo-staging-20dez.yml']
+permissions:
+  contents: read
+concurrency:
+  group: operacao-catalogo-staging-20dez
+  cancel-in-progress: false
+jobs:
+  catalogo:
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '2636a16c5b26236420d21eca5a4b49dec0d34904'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: d83da87786dea6643616719cec4810b9ce532fff
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-railway
+            .railway
+            scripts/ci
+            scripts/release
+            docs/aulas-interativas/explorador
+            scripts/cursos/remoto
+      - uses: actions/checkout@v5
+        with:
+          ref: 45792822eb731ce936f76684bae3e7473b4558bc
+          path: anterior
+          persist-credentials: false
+          sparse-checkout: |
+            docs/aulas-interativas/explorador
+      - uses: ./.github/actions/setup-railway
+      - name: Conferir os 27 manifestos do Explorador em staging
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+          RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
+          RAILWAY_SSH_KNOWN_HOSTS: ${{ secrets.RAILWAY_SSH_KNOWN_HOSTS }}
+        run: |
+          node --input-type=module <<'NODE'
+          import {execFileSync} from 'node:child_process'
+          import {prepareSsh} from './scripts/ci/kids-journey-rollout.mjs'
+          import {stagingJourney as target} from './scripts/release/kids-journey-targets.mjs'
+          function remote(cmd,input,retry=0){
+           const ssh=prepareSsh(process.env)
+           const env={HOME:process.env.HOME,PATH:process.env.PATH,RAILWAY_API_TOKEN:process.env.RAILWAY_TOKEN}
+           try{
+            let output=''
+            try{
+             output=execFileSync('railway',['ssh','-p',target.project,'-e',target.environment,'-s',target.members,'-i',ssh.identity,'--','bun','-e',cmd],{env,input,encoding:'utf8',stdio:["pipe","pipe","pipe"],timeout:170000,maxBuffer:10485760})
+            }catch(e){
+             output=String(e.stdout??'')
+             const seconds=Number(String(e.stderr??'').match(/You are being ratelimited. Try again in (\d+) seconds/)?.[1])
+             if(!output&&seconds>0&&seconds<2700&&retry<3){
+               console.log('CATALOGO espera',seconds)
+               execFileSync('sleep',[String(seconds+8)])
+               return remote(cmd,input,retry+1)
+             }
+             const codes=(String(e.stderr??'')+' '+output).match(/rate limit|ECONNRESET|handshake|WebSocket|not found|timed out|closed|ssh connection|unavailable|too many|forbidden|cannot connect|unauthorized|permission denied|refused|no active|no running|service not|failed to|invalid|token expired|limit exceeded|broken pipe|connection reset|\b[45]\d\d\b/ig)||[]
+             if(!output.includes("SZ_CATALOGO=")) console.log('CATALOGO canal',JSON.stringify({status:e.status,signal:e.signal,codes:codes.slice(0,6),bytes:output.length,diagnostico:String(e.stderr??'').slice(0,310).split(/\s+/).map(x=>/^[a-zA-Z.:_-]{1,17}$/.test(x)?x:'*').join(' ')}))
+            }
+            const result=output.split(/\r?\n/).find(l=>l.startsWith('SZ_CATALOGO='))
+            if(!result)throw Error(output.match(/SZ_FALHA=[A-Za-z0-9_ ]{1,55}/)?.[0]??'Sem recibo de staging')
+            return JSON.parse(result.slice(12))
+           }finally{ssh.dispose()}
+          }
+
+          import {readFileSync} from 'node:fs'
+          import {gzipSync,gunzipSync} from 'node:zlib'
+          const read=f=>JSON.parse(readFileSync(f,'utf8'))
+          const dir='docs/aulas-interativas/'
+          const mail=execFileSync('git',['show','-s','--format=%ae','d83da87786dea6643616719cec4810b9ce532fff'],{encoding:'utf8'}).trim().toLowerCase()
+          if(!mail.endsWith('@informach.com.br'))throw Error('Identidade não reconhecida')
+          async function verified(email){
+           const e=process.env
+           if(e.RAILWAY_ENVIRONMENT_ID!=='f634cff6-aafb-4804-8b69-172fad4e946e'||e.RAILWAY_PROJECT_ID!=='415d5a1c-5f75-432c-8445-b395d0977ce3'||e.RAILWAY_ENVIRONMENT_NAME!=='staging'||e.RAILWAY_SERVICE_NAME!=='members')throw Error('alvo')
+           const sql=new Bun.SQL(e.DATABASE_URL)
+           try{
+           const [row]=await sql.begin('read only',tx=>tx`select id from auth.users where email=${email} and status='active' and role in ('superadmin','admin')`)
+           if(!row)throw Error('Sem administrador ativo correspondente')
+           return {environmentId:e.RAILWAY_ENVIRONMENT_ID,actorId:row.id}
+           }finally{await sql.close()}
+          }
+          function request(source,fn,payload){
+           const body=JSON.stringify({payload,mail})
+           const cmd=source+'\n'+verified.toString()+'\nconst data=JSON.parse(new TextDecoder().decode(Bun.gunzipSync(Buffer.from("'+gzipSync(body).toString('base64')+'","base64"))));try{const p=await verified(data.mail);const result=await ('+fn.toString()+')(p,data.payload);console.log("SZ_CATALOGO="+JSON.stringify(result))}catch(e){console.log("SZ_FALHA="+(e.message==="Sem administrador ativo correspondente"?e.message:"Operacao recusada "+(e.code||"")));process.exitCode=1}'
+           if(Buffer.byteLength(cmd)>82000){
+             const b64=gzipSync(body).toString('base64')
+             return remote(cmd.replace('"'+b64+'"','(await Bun.stdin.text()).trim()'),b64)
+           }
+           return remote(cmd)
+          }
+          import {createHash} from 'node:crypto'
+
+          const source=readFileSync('scripts/cursos/remoto/cadastro.mjs','utf8').split('  const canon =')[0]+'  return assess(p,call)\n}\n'+assess.toString()
+          const course=payload=>request(source,async(p,payload)=>run({ambienteId:p.environmentId,ator:p.actorId,payload}),payload)
+          const dirGames=dir+'explorador/'
+          async function assess(p,call){
+          const {slug,rows}=p.payload
+          const found=(await call('/courses?q='+slug+'&limit=100&offset=0')).items.filter(c=>c.slug===slug)
+          if(found.length!==1)throw Error('curso')
+          const c=await call('/courses/'+found[0].id)
+          const marks=await call('/courses/'+c.id+'/band-markings')
+          if(c.status!=='published'||c.slug!==slug||c.audience!=='kids'||marks.ageBand!=='explorador')throw Error('curso')
+          const results=[]
+          for(const {old,now} of rows){
+           const ll=c.modules.flatMap(m=>m.lessons).filter(t=>t.slug===now.lessonSlug)
+           const result={name:now.lessonSlug}
+           results.push(result)
+           if(ll.length!==1||!ll[0].isPublished){result.missing=true;continue}
+           const path='/lessons/'+ll[0].id+'/draft'
+           let d=await call(path);const doc=d.document,pub=(await call(path+'/published')).document
+           const same=(a,b)=>JSON.stringify(a,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort()):v)===JSON.stringify(b,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort()):v)
+           const block=(a)=>a.blocks.filter(b=>b.content?.kind==='interactive')
+           const videos=a=>a.blocks.filter(b=>b.content?.kind==='video')
+           const changes=[]
+           const diff=(a,b,path=[])=>{
+             if(same(a,b))return
+             if(typeof a!=='object'||typeof b!=='object'||!a||!b||Array.isArray(a)&&a.length!==b.length)changes.push(path)
+             else for(const key of new Set([...Object.keys(a),...Object.keys(b)]))diff(a[key],b[key],[...path,key])
+           }
+           diff(old,now)
+           const val=(a,path)=>path.reduce((obj,k)=>obj?.[k],a)
+
+           let stage='conferir'
+           try{
+           const check=(v,m)=>{if(!v)throw Error(m)}
+           const base=doc,draft=structuredClone(doc),visible=structuredClone(pub)
+           const video=b=>b.content.kind==='video'
+           const fixed=x=>({...x,plannedVideos:[],blocks:x.blocks.map(b=>video(b)?{...b,content:{kind:'video'}}:b)})
+           const vids=videos(pub),ids=[]
+           check(!d.canUndoRestore&&d.revision&&d.isPublished,'revisao')
+           check(vids.length===base.plannedVideos.length&&vids.length&&vids.every(b=>b.content.provider==='vimeo'&&b.content.durationSeconds===2&&new URL(b.content.src).origin==='https://player.vimeo.com'),'videos')
+           check(!pub.plannedVideos.length&&base.plannedVideos.every(x=>!x.videoId)&&videos(base).every(b=>!b.content.src),'planejados')
+           if(!same(fixed(base),fixed(pub))){
+            const n=changes.length
+            diff(fixed(base),fixed(pub))
+            result.paths=changes.splice(n).slice(0,8).map(keys=>keys.join('.'))
+           }
+           for(const path of changes){
+            const [root,index,key,which]=path
+            const before=val(old,path),after=val(now,path)
+            check(path.every(k=>!['constructor','prototype','__proto__'].includes(k))&&typeof after==='string'&&typeof before==='string','texto')
+            if (root==='blocks'&&key==='plannedVideo'){
+             const b=draft.blocks[index]
+             const v=draft.plannedVideos.find(item=>item.blockId===b.id)
+             check(video(b)&&v&&[before,after].includes(v.instructions),'roteiro')
+             v.instructions=after
+             continue
+            }
+            check((root==='blocks'&&key==='content'&&which==='activity'&&draft.blocks[index].content.kind==='interactive')||
+            (root==='sections'&&['title','objective'].includes(key)&&path.length===3)||(root==='title'&&path.length===1),'campo')
+            for (const target of [draft,visible]){
+             check([before,after].includes(val(target,path)),'origem')
+             val(target,path.slice(0,-1))[path.at(-1)]=after
+            }
+           }
+           const goal=structuredClone(draft)
+           for(const b of videos(goal)){
+            const ref=vids.find(v=>v.id===b.id)
+            check(ref,'vinculo')
+            b.content=ref.content
+            const id=new URL(ref.content.src).pathname.match(/^\/video\/(\d+)$/)?.[1]
+            check(id,'id')
+            ids.push(id)
+            goal.plannedVideos.find(v=>v.blockId===b.id).videoId=id
+           }
+           result.matches=same({...goal,plannedVideos:[]},visible)
+           result.count=changes.length
+           result.clips=vids.length
+           result.same=same(base,draft)&&same(pub,visible)
+           }catch(e){result.error=stage;result.detail=/^[a-z]{2,22}$/.test(e.message)?e.message:e.message.match(/ (\d{3}) /)?.[1]??e.name;if(stage==='rascunho')break}
+          }
+          return results
+          }
+          const paths=["docs/aulas-interativas/explorador/computacao/nativo/aula-1.manifesto.json", "docs/aulas-interativas/explorador/computacao/nativo/aula-10.manifesto.json", "docs/aulas-interativas/explorador/computacao/nativo/aula-11.manifesto.json", "docs/aulas-interativas/explorador/computacao/nativo/aula-12.manifesto.json", "docs/aulas-interativas/explorador/computacao/nativo/aula-2.manifesto.json", "docs/aulas-interativas/explorador/computacao/nativo/aula-3.manifesto.json", "docs/aulas-interativas/explorador/computacao/nativo/aula-4.manifesto.json", "docs/aulas-interativas/explorador/computacao/nativo/aula-5.manifesto.json", "docs/aulas-interativas/explorador/computacao/nativo/aula-6.manifesto.json", "docs/aulas-interativas/explorador/computacao/nativo/aula-7.manifesto.json", "docs/aulas-interativas/explorador/computacao/nativo/aula-8.manifesto.json", "docs/aulas-interativas/explorador/computacao/nativo/aula-9.manifesto.json", "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-1.manifesto.json", "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-10.manifesto.json", "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-11.manifesto.json", "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-12.manifesto.json", "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-13.manifesto.json", "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-2.manifesto.json", "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-3.manifesto.json", "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-4.manifesto.json", "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-5.manifesto.json", "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-6.manifesto.json", "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-7.manifesto.json", "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-8.manifesto.json", "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-9.manifesto.json", "docs/aulas-interativas/explorador/matematica-olimpica/aulas/02-sequencias-iniciais.manifesto.json", "docs/aulas-interativas/explorador/matematica-olimpica/aulas/07-contagem-inicial.manifesto.json"]
+          for(const area of ['computacao','educacao-financeira','matematica-olimpica']){
+           const slug=area+'-explorador'
+           const rows=paths.filter(path=>path.startsWith('docs/aulas-interativas/explorador/'+area+'/')).map(path=>({old:read('anterior/'+path),now:read(path)}))
+           if(rows.length!==(area==='computacao'?12:area==='educacao-financeira'?13:2)||rows.some(({old,now})=>old.courseSlug!==slug||now.courseSlug!==slug||old.lessonSlug!==now.lessonSlug))throw Error('escopo')
+           const answer=[]
+           for(let i=0;i<rows.length;i+=4){
+            const batch=course({slug,rows:rows.slice(i,i+4),mode:'ler'})
+            answer.push(...batch)
+            if(batch.some(r=>r.error==='rascunho'))break
+           }
+
+           for(const result of answer)console.log('EX24',JSON.stringify(result))
+ 
+
+          }
+
+          NODE
