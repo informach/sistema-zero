@@ -5,11 +5,14 @@ import type { CurrentConsentState } from '@sistemazero/core/consents'
 import { eq } from 'drizzle-orm'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import postgres from 'postgres'
+import { DrizzleConsentRepository } from '../../src/infrastructure/persistence/drizzle/consent.repository'
 import {
   createDbConnection,
   type DbConnection,
 } from '../../src/infrastructure/persistence/drizzle/db'
+import { DrizzleLearnerLegacyAccessOriginRepository } from '../../src/infrastructure/persistence/drizzle/learner-legacy-access-origin.repository'
 import { DrizzleLearnerLegacyAccessOriginV2Repository } from '../../src/infrastructure/persistence/drizzle/learner-legacy-access-origin-v2.repository'
+import { DrizzleLearnerStorageRepository } from '../../src/infrastructure/persistence/drizzle/learner-storage.repository'
 import {
   familyAccounts,
   guardianAuthorities,
@@ -46,7 +49,8 @@ describe.skipIf(!configured)('suporte na área da criança — SQL real', () => 
     await admin.unsafe(`create database "${name}"`)
     created = true
     url.pathname = `/${name}`
-    connection = createDbConnection(url.toString(), { max: 4 })
+    // Com uma conexão, qualquer leitura fora da transação fica esperando a si mesma.
+    connection = createDbConnection(url.toString(), { max: 1, idleInTransactionTimeoutMs: 1500 })
     await migrate(connection.db, {
       migrationsFolder: path.join(
         import.meta.dir,
@@ -284,7 +288,7 @@ describe.skipIf(!configured)('suporte na área da criança — SQL real', () => 
     ).toBe(false)
   })
 
-  test('a origem das aulas (V2) aceita a sessão de suporte pela mesma régua, e cai sem ela', async () => {
+  test('aulas e armazenamento em paralelo usam a mesma conexão e respeitam a revogação', async () => {
     consent = 'allowed'
     const f = await fixture()
     const request = {
@@ -296,14 +300,38 @@ describe.skipIf(!configured)('suporte na área da criança — SQL real', () => 
       new DrizzleLearnerLegacyAccessOriginV2Repository(db(), () => new Date(), support).read(
         request,
       )
-    const resolved = await origin(repo())
+    // Abertura das telas em paralelo, mesmo num pool mínimo.
+    const reads = (validator: DrizzleSupportChildViewRepository) =>
+      Promise.all([
+        origin(validator),
+        new DrizzleLearnerLegacyAccessOriginRepository(db(), () => new Date(), validator).read({
+          purpose: 'learner_legacy_access_origin',
+          actor: request.actor,
+        }),
+        new DrizzleLearnerStorageRepository(db(), () => new Date(), validator).read(request.actor),
+      ])
+    const [resolved, legacy, storage] = await reads(repo())
     expect(resolved.state).toBe('resolved')
     if (resolved.state === 'resolved') expect(resolved.identity.profileId).toBe(f.profileId)
+    expect(legacy.state).toBe('resolved')
+    expect(storage.state).toBe('resolved')
+    if (storage.state === 'resolved') expect(storage.verifiedActor.supportCaseId).toBe(f.sessionId)
+    // A régua real de consentimentos também precisa ler na mesma transação.
+    // Não há política publicada neste banco, então deve negar, sem timeout.
+    const real = new DrizzleSupportChildViewRepository(
+      db(),
+      new DrizzleConsentRepository(
+        db(),
+        () => new Date(),
+        () => randomUUID(),
+      ),
+    )
+    expect((await origin(real)).state).toBe('denied')
     // Sem a régua do suporte (o leitor de antes), a sessão de suporte não é sessão de estudo.
     expect((await origin()).state).toBe('denied')
     // A autorização desligada derruba a leitura na hora.
     consent = 'denied'
-    expect((await origin(repo())).state).toBe('denied')
+    expect((await reads(repo())).map((r) => r.state)).toEqual(['denied', 'denied', 'denied'])
     consent = 'allowed'
   })
 })
