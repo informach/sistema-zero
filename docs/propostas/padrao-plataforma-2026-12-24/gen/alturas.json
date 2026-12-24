@@ -40,7 +40,7 @@
  "Trilha": 2893,
  "PaginaInicio": 2412,
  "PaginaEntrar": 1646,
- "Pagina00_Todas": 686,
+ "Pagina00_Todas": 730,
  "Pagina01_Chegar_Entrar": 1708,
  "Pagina02_Inicio": 3356,
  "Pagina01_Entrar": 1708,
@@ -78,5 +78,9 @@
  "Pagina09_Comunidade": 1466,
  "Pagina09_Mural": 2682,
  "Pagina09_MuralJogo": 2287,
- "Pagina10_MenuConta": 3356
+ "Pagina10_MenuConta": 3356,
+ "Pagina05_JogoFim": 1708,
+ "Pagina05_AbreMat": 1708,
+ "Pagina05_JogoConferir": 1708,
+ "Pagina05_DesafioPassos": 1708
 }

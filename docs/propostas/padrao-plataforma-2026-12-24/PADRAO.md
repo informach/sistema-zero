@@ -895,6 +895,181 @@ Escolher uma atividade de uma biblioteca que não tem mapa, como a de simulados.
 
 Eles estão desenhados no canvas de cada faixa.
 
+### Abertura do jogo
+
+Mostrar como se joga e quantas rodadas tem, com um botão só para começar.
+
+#### De cima para baixo
+
+1. Barra com Voltar, nome do jogo e estrelas
+2. Balão do Zappy com o convite
+3. Lista das três rodadas
+4. O jogo em miniatura, com a mão mostrando o primeiro toque
+5. Botão amarelo Vamos!
+
+#### O que muda por faixa
+
+| Faixa | O que muda |
+| --- | --- |
+| Faísca | O balão, o jogo em miniatura e o botão. |
+| Explorador | Entra a lista das três rodadas. A abertura também serve para continuar e para jogar de novo. |
+| Construtor | Aparece só na primeira vez. Depois, o jogo abre na rodada em que parou. |
+| Inventor | Igual à anterior. |
+| Arquiteto | Igual à anterior, com os tamanhos da faixa. |
+| Visionário | Igual à anterior. |
+| Realizador | Igual à anterior. A frase é para uma pessoa adulta. |
+
+#### Regras
+
+- É a mesma tela nas três matérias. Mudam a cor da plaquinha e o cenário.
+- Um botão amarelo só.
+- A miniatura mostra o jogo de verdade, e não um desenho qualquer.
+- O exemplo continua à mão durante o jogo.
+
+#### Outros estados desta página
+
+- Primeira vez
+- Continuar
+- Jogar de novo
+- Uma página abrindo
+- Não abriu
+
+Eles estão desenhados no canvas de cada faixa.
+
+### Jogo da biblioteca
+
+Resolver uma rodada mexendo no palco e conferir a resposta.
+
+#### De cima para baixo
+
+1. Barra com Voltar, nome do jogo, rodada, exemplo e adulto
+2. Balão do Zappy com a instrução e o Ouvir
+3. Palco com a cena à esquerda e a resposta à direita
+4. Pé com Dica, Recomeçar, Desfazer e caderno ou diário à esquerda
+5. Uma ação só à direita: Conferir ou Testar
+
+#### O que muda por faixa
+
+| Faixa | O que muda |
+| --- | --- |
+| Faísca | Instrução curta, Dica e Conferir. |
+| Explorador | Entram “Ver como”, o Recomeçar com nome e a segunda linha da plaquinha. Em Educação financeira, também a Descoberta. |
+| Construtor | Entram Desfazer e tocar na estrela para ir à rodada. Em Educação financeira, a Descoberta vira caderno de palavras. |
+| Inventor | O diário de testes entra nas três matérias. Entra escrever a resposta. |
+| Arquiteto | Entra guardar um teste para comparar. |
+| Visionário | Igual à anterior, com casos mais difíceis. |
+| Realizador | “Para o adulto” vira “Meu registro”. Em Matemática, entra a Calculadora. |
+
+#### Regras
+
+- A instrução fica sempre no balão, no mesmo lugar.
+- O pé tem sempre a mesma ordem.
+- Dica, certo e quase falam no próprio balão. Nada cobre o palco.
+- A cena ocupa a maior parte da tela, em flat 2D.
+- O menu continua à vista.
+- No tablet e no celular, o exemplo desce para o pé.
+
+#### Outros estados desta página
+
+- Jogando
+- Dica aberta
+- Exemplo aberto
+- Conferindo
+- Certo
+- Quase
+- Recomeçado
+- Sem internet
+- Não guardou
+- Aberto em outra tela
+- Versão nova
+
+Eles estão desenhados no canvas de cada faixa.
+
+### Fim do jogo
+
+Comemorar as três rodadas e levar para a próxima parada.
+
+#### De cima para baixo
+
+1. Cena da festa com Dedé, Debinha e Zappy
+2. Três estrelas e a frase “Você fez o jogo todo!”
+3. Carta com a pergunta final, nos jogos que têm uma
+4. Pé com Voltar ao mapa e Jogar de novo
+5. Botão amarelo Próxima parada
+
+#### O que muda por faixa
+
+| Faixa | O que muda |
+| --- | --- |
+| Faísca | A festa e as três estrelas. |
+| Explorador | A mesma festa, com a próxima parada em amarelo. |
+| Construtor | Entra uma frase com o que foi aprendido. Em Computação, entra o Desafio para explicar. |
+| Inventor | A festa divide o lugar com a pergunta final do jogo. |
+| Arquiteto | Igual à anterior. |
+| Visionário | Igual à anterior. |
+| Realizador | Igual à anterior. Dedé e Debinha são adultos na cena. |
+
+#### Regras
+
+- A festa é a mesma nas três matérias.
+- Um amarelo só: a próxima parada.
+- Jogar de novo volta à primeira rodada.
+
+#### Outros estados desta página
+
+- Fim da primeira vez
+- Fim ao jogar de novo
+
+Eles estão desenhados no canvas de cada faixa.
+
+### Desafio final e simulado
+
+Mostrar o que já sabe numa prova, uma questão de cada vez, na mesma moldura dos jogos.
+
+#### De cima para baixo
+
+1. Barra com Voltar, nome da prova, questão e trecho
+2. Balão do Zappy com a pergunta e o Ouvir
+3. Palco com a figura à esquerda e as respostas à direita
+4. Plano da prova ao lado, do Construtor em diante
+5. Pé com as marcas à esquerda, Pular e Próxima à direita
+
+#### O que muda por faixa
+
+| Faixa | O que muda |
+| --- | --- |
+| Faísca | Seis perguntas em modo treino, com Conferir em cada uma. |
+| Explorador | Quinze questões em três trechos. Ninguém diz se acertou até entregar. |
+| Construtor | Entram o plano da prova, a bandeira de revisar, e o rabisco na figura. |
+| Inventor | Entram “Conferi” e “Vou verificar”, o tempo de escolha e as questões com itens. |
+| Arquiteto | Entram o plano na abertura, riscar alternativas, dizer como conferiu e a segunda volta. |
+| Visionário | Entram a estimativa, a folha de consulta, o motivo de pular e quanto fazer hoje. |
+| Realizador | Entram a calculadora e o Ler em partes. O tempo não entra no resultado, e a pessoa decide quem vê. |
+
+#### Regras
+
+- A pergunta fica sempre no balão, no mesmo lugar da instrução dos jogos.
+- Sem Dica e sem Conferir: a correção vem depois de entregar.
+- O tempo só aparece se a pessoa pedir.
+- Sair guarda tudo. A volta é na mesma questão.
+- A abertura, a pausa e o resultado usam a mesma barra, para nada piscar.
+
+#### Outros estados desta página
+
+- Uma página abrindo
+- Respondida
+- Para rever
+- Pulada
+- Pausa
+- Faltam questões
+- Entregue
+- Não entregou
+- Não guardou
+- Não abriu
+- Aberto em outra tela
+
+Eles estão desenhados no canvas de cada faixa.
+
 ### Criar
 
 Escolher uma ferramenta ou voltar para uma criação.

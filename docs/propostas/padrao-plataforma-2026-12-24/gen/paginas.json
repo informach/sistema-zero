@@ -912,6 +912,297 @@
   "alt": 1736
  },
  {
+  "id": "Pagina05_AbreMat",
+  "ordem_do_grupo": 5,
+  "arq": "AbreMat",
+  "faisca": "AbreMat",
+  "regras": [
+   "É a mesma tela nas três matérias. Mudam a cor da plaquinha e o cenário.",
+   "Um botão amarelo só.",
+   "A miniatura mostra o jogo de verdade, e não um desenho qualquer.",
+   "O exemplo continua à mão durante o jogo."
+  ],
+  "estados": [
+   "Primeira vez",
+   "Continuar",
+   "Jogar de novo",
+   "Uma página abrindo",
+   "Não abriu"
+  ],
+  "nome": "Abertura do jogo",
+  "grupo": "Bibliotecas",
+  "para": "Mostrar como se joga e quantas rodadas tem, com um botão só para começar.",
+  "ordem": [
+   "Barra com Voltar, nome do jogo e estrelas",
+   "Balão do Zappy com o convite",
+   "Lista das três rodadas",
+   "O jogo em miniatura, com a mão mostrando o primeiro toque",
+   "Botão amarelo Vamos!"
+  ],
+  "muda": {
+   "faisca": "O balão, o jogo em miniatura e o botão.",
+   "explorador": "Entra a lista das três rodadas. A abertura também serve para continuar e para jogar de novo.",
+   "construtor": "Aparece só na primeira vez. Depois, o jogo abre na rodada em que parou.",
+   "inventor": "Igual à anterior.",
+   "arquiteto": "Igual à anterior, com os tamanhos da faixa.",
+   "visionario": "Igual à anterior.",
+   "realizador": "Igual à anterior. A frase é para uma pessoa adulta."
+  },
+  "fotos": {
+   "faisca": {
+    "y": 0,
+    "h": 450
+   },
+   "explorador": {
+    "y": 450,
+    "h": 450
+   },
+   "construtor": {
+    "y": 900,
+    "h": 450
+   },
+   "inventor": {
+    "y": 1350,
+    "h": 450
+   },
+   "arquiteto": {
+    "y": 1800,
+    "h": 450
+   },
+   "visionario": {
+    "y": 2250,
+    "h": 450
+   },
+   "realizador": {
+    "y": 2700,
+    "h": 450
+   }
+  },
+  "larg": 720,
+  "alt": 1661
+ },
+ {
+  "id": "Pagina05_JogoConferir",
+  "ordem_do_grupo": 5,
+  "arq": "JogoConferir",
+  "faisca": "JogoConferir",
+  "regras": [
+   "A instrução fica sempre no balão, no mesmo lugar.",
+   "O pé tem sempre a mesma ordem.",
+   "Dica, certo e quase falam no próprio balão. Nada cobre o palco.",
+   "A cena ocupa a maior parte da tela, em flat 2D.",
+   "O menu continua à vista.",
+   "No tablet e no celular, o exemplo desce para o pé."
+  ],
+  "estados": [
+   "Jogando",
+   "Dica aberta",
+   "Exemplo aberto",
+   "Conferindo",
+   "Certo",
+   "Quase",
+   "Recomeçado",
+   "Sem internet",
+   "Não guardou",
+   "Aberto em outra tela",
+   "Versão nova"
+  ],
+  "nome": "Jogo da biblioteca",
+  "grupo": "Bibliotecas",
+  "para": "Resolver uma rodada mexendo no palco e conferir a resposta.",
+  "ordem": [
+   "Barra com Voltar, nome do jogo, rodada, exemplo e adulto",
+   "Balão do Zappy com a instrução e o Ouvir",
+   "Palco com a cena à esquerda e a resposta à direita",
+   "Pé com Dica, Recomeçar, Desfazer e caderno ou diário à esquerda",
+   "Uma ação só à direita: Conferir ou Testar"
+  ],
+  "muda": {
+   "faisca": "Instrução curta, Dica e Conferir.",
+   "explorador": "Entram “Ver como”, o Recomeçar com nome e a segunda linha da plaquinha. Em Educação financeira, também a Descoberta.",
+   "construtor": "Entram Desfazer e tocar na estrela para ir à rodada. Em Educação financeira, a Descoberta vira caderno de palavras.",
+   "inventor": "O diário de testes entra nas três matérias. Entra escrever a resposta.",
+   "arquiteto": "Entra guardar um teste para comparar.",
+   "visionario": "Igual à anterior, com casos mais difíceis.",
+   "realizador": "“Para o adulto” vira “Meu registro”. Em Matemática, entra a Calculadora."
+  },
+  "fotos": {
+   "faisca": {
+    "y": 0,
+    "h": 450
+   },
+   "explorador": {
+    "y": 450,
+    "h": 450
+   },
+   "construtor": {
+    "y": 900,
+    "h": 450
+   },
+   "inventor": {
+    "y": 1350,
+    "h": 450
+   },
+   "arquiteto": {
+    "y": 1800,
+    "h": 450
+   },
+   "visionario": {
+    "y": 2250,
+    "h": 450
+   },
+   "realizador": {
+    "y": 2700,
+    "h": 450
+   }
+  },
+  "larg": 720,
+  "alt": 1661
+ },
+ {
+  "id": "Pagina05_JogoFim",
+  "ordem_do_grupo": 5,
+  "arq": "JogoFim",
+  "faisca": "JogoFim",
+  "regras": [
+   "A festa é a mesma nas três matérias.",
+   "Um amarelo só: a próxima parada.",
+   "Jogar de novo volta à primeira rodada."
+  ],
+  "estados": [
+   "Fim da primeira vez",
+   "Fim ao jogar de novo"
+  ],
+  "nome": "Fim do jogo",
+  "grupo": "Bibliotecas",
+  "para": "Comemorar as três rodadas e levar para a próxima parada.",
+  "ordem": [
+   "Cena da festa com Dedé, Debinha e Zappy",
+   "Três estrelas e a frase “Você fez o jogo todo!”",
+   "Carta com a pergunta final, nos jogos que têm uma",
+   "Pé com Voltar ao mapa e Jogar de novo",
+   "Botão amarelo Próxima parada"
+  ],
+  "muda": {
+   "faisca": "A festa e as três estrelas.",
+   "explorador": "A mesma festa, com a próxima parada em amarelo.",
+   "construtor": "Entra uma frase com o que foi aprendido. Em Computação, entra o Desafio para explicar.",
+   "inventor": "A festa divide o lugar com a pergunta final do jogo.",
+   "arquiteto": "Igual à anterior.",
+   "visionario": "Igual à anterior.",
+   "realizador": "Igual à anterior. Dedé e Debinha são adultos na cena."
+  },
+  "fotos": {
+   "faisca": {
+    "y": 0,
+    "h": 450
+   },
+   "explorador": {
+    "y": 450,
+    "h": 450
+   },
+   "construtor": {
+    "y": 900,
+    "h": 450
+   },
+   "inventor": {
+    "y": 1350,
+    "h": 450
+   },
+   "arquiteto": {
+    "y": 1800,
+    "h": 450
+   },
+   "visionario": {
+    "y": 2250,
+    "h": 450
+   },
+   "realizador": {
+    "y": 2700,
+    "h": 450
+   }
+  },
+  "larg": 720,
+  "alt": 1661
+ },
+ {
+  "id": "Pagina05_DesafioPassos",
+  "ordem_do_grupo": 5,
+  "arq": "DesafioPassos",
+  "faisca": "DesafioPassos",
+  "regras": [
+   "A pergunta fica sempre no balão, no mesmo lugar da instrução dos jogos.",
+   "Sem Dica e sem Conferir: a correção vem depois de entregar.",
+   "O tempo só aparece se a pessoa pedir.",
+   "Sair guarda tudo. A volta é na mesma questão.",
+   "A abertura, a pausa e o resultado usam a mesma barra, para nada piscar."
+  ],
+  "estados": [
+   "Uma página abrindo",
+   "Respondida",
+   "Para rever",
+   "Pulada",
+   "Pausa",
+   "Faltam questões",
+   "Entregue",
+   "Não entregou",
+   "Não guardou",
+   "Não abriu",
+   "Aberto em outra tela"
+  ],
+  "nome": "Desafio final e simulado",
+  "grupo": "Bibliotecas",
+  "para": "Mostrar o que já sabe numa prova, uma questão de cada vez, na mesma moldura dos jogos.",
+  "ordem": [
+   "Barra com Voltar, nome da prova, questão e trecho",
+   "Balão do Zappy com a pergunta e o Ouvir",
+   "Palco com a figura à esquerda e as respostas à direita",
+   "Plano da prova ao lado, do Construtor em diante",
+   "Pé com as marcas à esquerda, Pular e Próxima à direita"
+  ],
+  "muda": {
+   "faisca": "Seis perguntas em modo treino, com Conferir em cada uma.",
+   "explorador": "Quinze questões em três trechos. Ninguém diz se acertou até entregar.",
+   "construtor": "Entram o plano da prova, a bandeira de revisar, e o rabisco na figura.",
+   "inventor": "Entram “Conferi” e “Vou verificar”, o tempo de escolha e as questões com itens.",
+   "arquiteto": "Entram o plano na abertura, riscar alternativas, dizer como conferiu e a segunda volta.",
+   "visionario": "Entram a estimativa, a folha de consulta, o motivo de pular e quanto fazer hoje.",
+   "realizador": "Entram a calculadora e o Ler em partes. O tempo não entra no resultado, e a pessoa decide quem vê."
+  },
+  "fotos": {
+   "faisca": {
+    "y": 0,
+    "h": 450
+   },
+   "explorador": {
+    "y": 450,
+    "h": 450
+   },
+   "construtor": {
+    "y": 900,
+    "h": 450
+   },
+   "inventor": {
+    "y": 1350,
+    "h": 450
+   },
+   "arquiteto": {
+    "y": 1800,
+    "h": 450
+   },
+   "visionario": {
+    "y": 2250,
+    "h": 450
+   },
+   "realizador": {
+    "y": 2700,
+    "h": 450
+   }
+  },
+  "larg": 720,
+  "alt": 1661
+ },
+ {
   "id": "Pagina06_Criar",
   "ordem_do_grupo": 6,
   "arq": "Criar",

@@ -59,6 +59,10 @@
 "id": "1d9d9ab91c7433181d8fcab0ad4fbc24",
 "sha": "13c362657de03a3ef9802badf54df666b9137631bad9e5f402b06f2bcd0447b0"
 },
+"pag-AbreMat": {
+"id": "e2b151a4edd26d451ef23414302ef6c4",
+"sha": "b43d57f65bb693be73f205277c200217cc548ba0ff11496a882f98fd1fd181db"
+},
 "pag-Abrindo": {
 "id": "32302cc265a40ef1f14f791462a168dc",
 "sha": "624701c454d8e67816a6dbd0fabdd7b1a0470e34fee687771b94ce472069c00a"
@@ -107,6 +111,10 @@
 "id": "38aa3388d6fdcb0d162b713754993ac5",
 "sha": "2609c0b3c20ce0823e65028f2acd45d4b18aa7e34bb9e5efdf3964db234fa9cf"
 },
+"pag-DesafioPassos": {
+"id": "97eb533e469775c00fb23c3e1898abae",
+"sha": "c407401e11f7327810fe3431109b00a3a37bd7f33baf3d8cc45dbfb522139d6d"
+},
 "pag-EdEstudio": {
 "id": "0c148a4ebda0e23d90ebd8c3e0c125ba",
 "sha": "59fdecf3b10fbc0cc7ae535657831c8535dc0f29ffd3cc2de8eca787593a6b89"
@@ -142,6 +150,14 @@
 "pag-Inicio": {
 "id": "aaa7f56261aab00fe42edd568a6a0567",
 "sha": "8580e0a36027bb40a26b2bd147a8c0b48d0cfc10a31b71d3c2c1c1366f4fd97a"
+},
+"pag-JogoConferir": {
+"id": "45103d275adf24b2d4bdc0e1d8cd1658",
+"sha": "a4c3d82d50b15a97fad01fa83095b838d2b78fbd84de1668e6fb25775573073c"
+},
+"pag-JogoFim": {
+"id": "19e920cbb036df2b5a5ba46d1e0bbe42",
+"sha": "ec037393b43a2fd34cad3b2370e296d6bd5f001a63a56b3ececbb38fad6c75bb"
 },
 "pag-MapaMat": {
 "id": "b812412b138b85ad1a1d42419e54e311",

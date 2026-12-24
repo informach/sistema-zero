@@ -1,9 +1,10 @@
 /** Desafio final do Explorador e simulado das outras faixas, na moldura dos jogos.
     Textos reais: member-shell/src/components/activity-library/explorador-simulado/*.tsx. As questões vêm dos jogos públicos e de
     docs/aulas-interativas-tecnico/computacao/avaliacoes/questoes.ts. As provas reservadas não aparecem aqui. */
-import { pr, pg, modelo, pagina, barraLugar, pe, fala, recado, espera, janela, aviso, passo, desde, ate, n, nome, MATERIA, img, zap, seguir, confirmar, proxima, outro, denovo, figura, selo, lad, ic, centro, barrinha, guardado, ouvir } from './telas.mjs'
+import { pr as poe, umOuvir, pg, modelo, pagina, barraLugar, pe, fala, recado, espera, janela, aviso, passo, desde, ate, n, nome, MATERIA, img, zap, seguir, confirmar, proxima, outro, denovo, figura, selo, lad, ic, centro, barrinha, guardado, ouvir } from './telas.mjs'
 import * as K from './t6c-cenas.mjs'
 import { cel, alto, duas, corpo, comOuvir, gaveta, caixaNum, vitoria } from './t6-jogos.mjs'
+const pr = (arq, t, w, h, o) => poe(arq, t, w, (f, l) => umOuvir(h(f, l)), o)
 const { palco, folha, peca, num, S, R, L, P, C, TX, obj } = K
 const CO = ['construtor', 'inventor', 'arquiteto', 'visionario', 'realizador'], IN = CO.slice(1), AR = CO.slice(2), VI = CO.slice(3)
 const V = 'var(--fx-vao)'
@@ -15,7 +16,7 @@ const barraN = S(480, 220, [0, 1, 2].map((i) => R(8 + i * 156, 52, 150, 92, 12, 
 const dados = `<div style="display:grid;grid-template-columns:repeat(3,auto);gap:12px;justify-content:center">${[1, 2, 3, 4, 5, 6].map((v) => `<span style="${v % 2 ? 'opacity:.32' : ''}">${K.dado(v, { s: 88 })}</span>`).join('')}</div>`
 const bebidas = () => K.barras([['Café', 5], ['Chá', 6], ['Suco', 3]], { max: 7, h: 300 })
 const caixinha = (ls) => col(ls.map(([t, v, i]) => `<div class="linha" style="gap:12px;padding:.5em .8em;border-radius:14px;background:${v[0] === '−' ? '#fff1e0' : 'var(--guardado-suave)'}">${lad(i, v[0] === '−' ? 'laranja' : 'verde')}<span style="flex:1">${t}</span><b class="d t3" style="white-space:nowrap">${v}</b></div>`).join(''), .35)
-const tira = (ls, on) => `<div style="display:flex;justify-content:center;flex-wrap:wrap;gap:10px">${ls.map((v, i) => `<span class="d t1" style="display:grid;place-items:center;width:84px;height:84px;border-radius:18px;background:${on.includes(i) ? 'var(--cor-roxo)' : '#efe9ff'};color:${on.includes(i) ? '#fff' : '#2c1a75'}">${v}</span>`).join('')}</div>`
+const tira = (ls, on) => `<div style="display:grid;grid-template-columns:repeat(${ls.length},minmax(0,84px));justify-content:center;gap:10px;width:100%">${ls.map((v, i) => `<span class="d t1" style="display:grid;place-items:center;aspect-ratio:1;border-radius:18px;background:${on.includes(i) ? 'var(--cor-roxo)' : '#efe9ff'};color:${on.includes(i) ? '#fff' : '#2c1a75'}">${v}</span>`).join('')}</div>`
 const malha = S(420, 120, [0, 1, 1, 0].map((v, i) => R(14 + i * 100, 14, 92, 92, 10, v ? '#6d3bf5' : '#fff', 'stroke="#6d3bf5" stroke-width="4"')).join(''), 'width:min(420px,100%);height:auto;display:block;margin:0 auto', 'Quatro pixels: branco, pintado, pintado, branco')
 const comIc = (ls) => `<div style="display:flex;flex-wrap:wrap;gap:calc(${V}*.6);justify-content:center">${ls.map(([i, c, t]) => `<span style="display:grid;justify-items:center;gap:8px;min-width:110px;text-align:center">${lad(i, c, 'calc(var(--fx-ladrilho)*1.7)')}<b>${t}</b></span>`).join('')}</div>`
 /* ══ as questões ══ */
