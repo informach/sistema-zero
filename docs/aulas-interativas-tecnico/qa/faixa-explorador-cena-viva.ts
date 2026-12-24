@@ -162,7 +162,7 @@ const ROBO = {
   lado: naBandeira(
     'em-cima-do-foguete',
     'O robô passou por cima do cachorro e parou em cima do foguete.',
-    'Conte as casas até ficar bem em cima do foguete. Depois, troque o número do segundo Andar.',
+    'Conte as casas até ficar em cima do foguete: 1, 2, 3, 4. Depois, toque no número do segundo Andar e escolha o 4.',
     { does: 'stop', who: 'pronta:robo', near: 'pronta:foguete', columns: 0 },
   ),
   chega: naBandeira(
@@ -706,7 +706,7 @@ export const CURSOS: readonly CursoExplorador[] = [
       {
         titulo: 'Por cima do cachorro',
         objetivo: 'Pôr outro Andar e escolher quantas casas faltam para ficar em cima do foguete.',
-        ponte: `Em Mover, toque em outro Andar. Conte as casas até o foguete e troque o número. Aperte Rodar. ${VERIFICAR}`,
+        ponte: `Em Mover, toque em outro Andar. Conte as casas: 1, 2, 3, 4. Toque no número e escolha o 4. Aperte Rodar. ${VERIFICAR}`,
         depois: trilhaDoRobo([andar('cima', 1), andar('direita', 4)]),
         objetivos: [ROBO.sobe, ROBO.lado],
       },
@@ -726,7 +726,7 @@ export const CURSOS: readonly CursoExplorador[] = [
         titulo: 'O caminho do seu jeito',
         livre: true,
         objetivo: 'Mudar o foguete de lugar, consertar o caminho e enviar.',
-        ponte: `Toque em Começo, o botão azul. Leve o foguete com o dedo para outra casa. Aperte Rodar e veja o que falta. Mude uma coisa por vez. ${ENVIAR}`,
+        ponte: `Toque em Começo, o botão azul. Leve o foguete com o dedo para outra casa. Aperte Rodar. Se ele não chegar, mude uma seta ou um número e rode de novo. ${ENVIAR}`,
         depois: trilhaDoRobo(
           [
             andar('cima', 1),

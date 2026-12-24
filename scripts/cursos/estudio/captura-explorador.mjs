@@ -49,6 +49,17 @@ const CURSOS = {
         menus: [['setas-baixo-3', 2, 0]],
       },
       {
+        // O foguete ficou uma casa mais perto: o quatro vira três.
+        nome: 'conta',
+        codigo: robo([anda('cima', 1), anda('direita', 4), anda('baixo', 1), PALMA], [3, 2]),
+        menus: [['casas-quatro-2', 1, 1]],
+      },
+      {
+        nome: 'perto',
+        codigo: robo([anda('cima', 1), anda('direita', 3), anda('baixo', 1), PALMA], [3, 2]),
+        menus: [],
+      },
+      {
         nome: 'jeito',
         codigo: robo([anda('cima', 1), anda('direita', 4), anda('cima', 1), PALMA], [4, 0]),
         menus: [],

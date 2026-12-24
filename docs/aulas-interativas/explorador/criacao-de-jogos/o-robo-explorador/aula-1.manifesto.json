@@ -271,14 +271,14 @@
     },
     {
       "key": "video-parte-3",
-      "plannedVideo": "Título: Por cima do cachorro\n\nOi! O nosso robô já sobe uma casa. Agora ele vai passar por cima do cachorro e parar em cima do foguete. Eu pego outro Andar, e ele encaixa embaixo do primeiro. O robô lê de cima para baixo: primeiro sobe, depois vai para o lado. Se eu deixar o número um, onde ele para? Uma casa só. Ainda está longe! Não preciso de mais blocos: eu troco este número. Para descobrir quantas casas, eu conto cada uma em que ele vai pisar. Agora é a sua vez! Na gaveta azul, toque no Andar. Conte as casas até ficar em cima do foguete. Mude o número do bloco. Aperte Rodar. Ele parou em cima do foguete? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a01-p03). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-robo-explorador.storyboard.md."
+      "plannedVideo": "Título: Por cima do cachorro\n\nOi! O nosso robô já sobe uma casa. Agora ele vai passar por cima do cachorro e parar em cima do foguete. Eu pego outro Andar, e ele encaixa embaixo do primeiro. O robô lê de cima para baixo: primeiro sobe, depois vai para o lado. Se eu deixar o número um, onde ele para? Uma casa só. Ainda está longe! Vamos contar as casas até o foguete. Conte comigo! Um... dois... três... quatro! São quatro casas. Eu toco no número e escolho o quatro. Rodar! Um, dois, três, quatro! Ele parou em cima do foguete! Agora é a sua vez! Na gaveta azul, toque no Andar. Conte as casas: um, dois, três, quatro. Toque no número. Escolha o quatro. Aperte Rodar. Ele parou em cima do foguete? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a01-p03). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-robo-explorador.storyboard.md."
     },
     {
       "key": "ponte-parte-3",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Em Mover, toque em outro Andar. Conte as casas até o foguete e troque o número. Aperte Rodar. Funcionou? Toque em Verificar projeto."
+        "text": "Em Mover, toque em outro Andar. Conte as casas: 1, 2, 3, 4. Toque no número e escolha o 4. Aperte Rodar. Funcionou? Toque em Verificar projeto."
       }
     },
     {
@@ -295,14 +295,14 @@
     },
     {
       "key": "video-parte-5",
-      "plannedVideo": "Título: O caminho do seu jeito\n\nOi! O seu robô chega ao foguete! Para mudar alguém de lugar, primeiro eu toco em Começo. Agora o foguete vai mudar de lugar. O programa continua igual. O robô chega? Ele parou no lugar antigo. Errar faz parte! Eu olho onde ele parou e mudo uma coisa só. Agora chegou! Se quiser um desafio extra, faça o robô pular na chegada. Agora é a sua vez! Toque em Começo, o botão azul. Leve o foguete com o dedo para outra casa. Aperte Rodar e veja o que falta. Mude uma coisa por vez, até ele chegar. Quando gostar do resultado, toque em Enviar meu projeto. Depois, toque em Enviar. Este caminho quem planejou foi você!\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a01-p05). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-robo-explorador.storyboard.md."
+      "plannedVideo": "Título: O caminho do seu jeito\n\nOi! O seu robô chega ao foguete! Agora vamos mudar o foguete de lugar. Primeiro, eu toco em Começo. Depois, levo o foguete com o dedo para esta casa. O programa continua igual. O robô chega? Ele passou do foguete! Errar faz parte! Vamos contar de novo: um... dois... três! Agora são três casas. Eu toco no número e escolho o três. Rodar! Agora chegou! Agora, um desafio extra! Na gaveta azul, eu toco no Pular. Rodar! Ele chegou e pulou! Agora é a sua vez! Toque em Começo, o botão azul. Leve o foguete com o dedo para outra casa. Aperte Rodar. Se ele não chegar, mude uma seta ou um número. Rode de novo! Quando gostar do resultado, toque em Enviar meu projeto. Depois, toque em Enviar. Este caminho quem planejou foi você!\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a01-p05). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-robo-explorador.storyboard.md."
     },
     {
       "key": "ponte-parte-5",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Toque em Começo, o botão azul. Leve o foguete com o dedo para outra casa. Aperte Rodar e veja o que falta. Mude uma coisa por vez. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar."
+        "text": "Toque em Começo, o botão azul. Leve o foguete com o dedo para outra casa. Aperte Rodar. Se ele não chegar, mude uma seta ou um número e rode de novo. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar."
       }
     },
     {
@@ -1211,7 +1211,7 @@
           {
             "id": "em-cima-do-foguete",
             "label": "O robô passou por cima do cachorro e parou em cima do foguete.",
-            "hint": "Conte as casas até ficar bem em cima do foguete. Depois, troque o número do segundo Andar.",
+            "hint": "Conte as casas até ficar em cima do foguete: 1, 2, 3, 4. Depois, toque no número do segundo Andar e escolha o 4.",
             "rule": {
               "type": "cenaVivaResult",
               "start": [
