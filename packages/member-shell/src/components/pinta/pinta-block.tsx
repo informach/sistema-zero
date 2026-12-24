@@ -1,5 +1,6 @@
 'use client'
 
+import { creatorBandVisual } from '@sistemazero/core/creator-tools/band-visual'
 import { lessonBriefView } from '@sistemazero/core/learning/lesson-brief'
 import { PintaLessonModelSchema } from '@sistemazero/core/learning/pinta-lesson-model'
 import { useCreatorPresentationState } from '../creator/use-creator-presentation-state'
@@ -34,8 +35,10 @@ import {
   Download,
   Maximize2,
   Minimize2,
+  Pencil,
   Send,
 } from 'lucide-react'
+import dynamic from 'next/dynamic'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { apiGet, apiSend } from '../../lib/api'
 import { cn } from '../../lib/cn'
@@ -74,6 +77,12 @@ import {
 import { pintaDraftProducer } from './lesson-pinta-draft'
 import { loadPintaLessonModule, type PintaLessonModule } from './pinta-loader'
 
+// Só o Explorador vê as duas versões lado a lado: as outras faixas não pagam por ela.
+const DuasVersoesDoExplorador = dynamic(
+  () => import('../lesson-ui/duas-versoes-explorador').then((m) => m.DuasVersoesDoExplorador),
+  { ssr: false },
+)
+
 /** O módulo do Pinta é carregado só no client (IndexedDB/canvas não existem no SSR). */
 type PintaComponent = PintaLessonModule['PintaLesson']
 type PintaHandle = import('@sistemazero/pinta/lesson').PintaHandle
@@ -109,6 +118,7 @@ export function PintaBlockView({
   fillHeight?: boolean
 }) {
   const player = useLessonPlayer()
+  const explorador = creatorBandVisual(player?.creatorBand) === 'explorador'
   const creatorPresentation = useCreatorPresentationState({
     tool: 'pinta',
     band: player?.creatorBand ?? null,
@@ -459,6 +469,15 @@ export function PintaBlockView({
     !player?.deliveryUnavailable?.pinta &&
     (!player?.submissionAllowedBlockIds || player.submissionAllowedBlockIds.includes(blockId))
 
+  const lerVersoes = useCallback(async () => {
+    const porta = persistence?.lessonDocument
+    const [daqui, outra] = await Promise.all([porta?.capture(), porta?.captureRecovery()])
+    return {
+      daqui: { quando: daqui?.root.updatedAt ?? null, capa: null },
+      outra: { quando: outra?.root.updatedAt ?? null, capa: null },
+    }
+  }, [persistence])
+
   // Troca o desenho de agora com a "outra versão" guardada neste navegador.
   const doSwap = useCallback(async () => {
     if (!draftDeps) return
@@ -727,8 +746,19 @@ export function PintaBlockView({
         </p>
       )}
 
+      {explorador && otherOpen ? (
+        <DuasVersoesDoExplorador
+          titulo="Este desenho mudou em outro computador."
+          icone={Pencil}
+          carregar={lerVersoes}
+          trocando={swapping}
+          aviso={otherNote}
+          onTrocar={() => void doSwap()}
+          onFechar={() => setOtherOpen(false)}
+        />
+      ) : null}
       <Dialog
-        open={otherOpen}
+        open={otherOpen && !explorador}
         onClose={() => setOtherOpen(false)}
         title={rascunho.outraVersaoTitulo}
         footer={

@@ -3,6 +3,7 @@
 import { lessonCompletionRequirements } from '@sistemazero/core/learning'
 import { DialogueBlockView } from '@sistemazero/member-shell/components/dialogue-block'
 import {
+  type LessonHelpFormView,
   type LessonPlayerContextValue,
   LessonPlayerProvider,
   type ProjectCheckOutcome,
@@ -43,6 +44,7 @@ import {
   chaveDaPrevisao,
 } from '@/components/kids/construtor/construtor-aula'
 import type { RatingViewer } from '@/components/kids/course-rating-flow'
+import { AjudaDaAula } from '@/components/kids/explorador/ajuda-da-aula'
 import {
   ExploradorAulaConcluida,
   ExploradorAulaTopo,
@@ -277,6 +279,19 @@ function ResumedLessonPlayer({
     if (outcome.passed) setUltimaCumprida(outcome)
   }, [])
 
+  const helpOpener = useRef<(() => void) | null>(null)
+  // A barra do Explorador: um pedaço por parte. A de agora é a que está na tela, mesmo já feita.
+  const partesDaBarra = useMemo(() => {
+    const agora = (secao ?? posicaoInicial)?.index ?? 0
+    return (lesson.sections ?? []).map((parte, index) =>
+      index === agora
+        ? ('agora' as const)
+        : lesson.sectionProgress?.sections.find((p) => p.id === parte.id)?.status === 'completed'
+          ? ('feito' as const)
+          : ('depois' as const),
+    )
+  }, [lesson.sections, lesson.sectionProgress, secao, posicaoInicial])
+
   // Numeração global da aula nos círculos da mini-trilha.
   const flatLessons = useMemo(() => course.modules.flatMap((m) => m.lessons), [course.modules])
 
@@ -363,6 +378,15 @@ function ResumedLessonPlayer({
       shareWalls: SHARE_WALLS,
       // P1-14: a ajuda da criança passa pelo roteamento.
       helpRouting: true,
+      // O Explorador pede ajuda pelo botão amarelo do alto, numa janela com respostas de tocar.
+      ...(explorador
+        ? {
+            helpOpener,
+            renderHelpForm: (form: LessonHelpFormView) => (
+              <AjudaDaAula form={form} curso={course.title} />
+            ),
+          }
+        : {}),
       initialPositionSeconds: lesson.positionSeconds,
       learningProgress: learning.progress,
       onLearningProgress: learning.onProgress,
@@ -403,6 +427,7 @@ function ResumedLessonPlayer({
       learning.progress,
       learning.onProgress,
       course.slug,
+      course.title,
       viewerWatermark,
       viewerId,
       voiceInput,
@@ -518,6 +543,12 @@ function ResumedLessonPlayer({
                   percentual={partesFeitas(lesson.sectionProgress, secao ?? posicaoInicial)}
                   moedas={moedas}
                   aulaNome={construtor ? lesson.title : undefined}
+                  partes={explorador ? partesDaBarra : undefined}
+                  aoPedirAjuda={() => {
+                    if (!helpOpener.current) return false
+                    helpOpener.current()
+                    return true
+                  }}
                 />
               ) : faisca ? (
                 <FaiscaAulaTopo
@@ -673,6 +704,7 @@ function ResumedLessonPlayer({
           />
         ) : celebration && (explorador || construtor) ? (
           <ExploradorAulaConcluida
+            ouvir={explorador}
             ganhos={celebration.gamification}
             casos={construtor && ultimaCumprida ? casosQueBatem(ultimaCumprida) : null}
             sequencia={construtor && !streakHidden}
@@ -705,7 +737,6 @@ function ResumedLessonPlayer({
                   viewerId={viewerId}
                   contexto={lesson.title}
                   voz={voiceInput}
-                  desenhar
                 />
               )
             }

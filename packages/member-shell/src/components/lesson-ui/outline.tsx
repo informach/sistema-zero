@@ -15,7 +15,8 @@ export function LessonOutlineContent({
   course: Pick<
     CourseDetailView,
     'title' | 'slug' | 'progress' | 'myRating' | 'modules' | 'ratingState'
-  >
+  > &
+    Partial<Pick<CourseDetailView, 'coverImageUrl'>>
   courseHref: string
   currentLessonId: string
   shareUrl: string | null
@@ -36,6 +37,8 @@ export function LessonOutlineContent({
         <CourseRatingFlow
           classificationPending={course.ratingState === 'classification_pending'}
           courseSlug={course.slug}
+          courseTitle={course.title}
+          courseCover={course.coverImageUrl ?? null}
           initialRating={course.myRating}
           shareUrl={shareUrl}
           viewer={viewer}

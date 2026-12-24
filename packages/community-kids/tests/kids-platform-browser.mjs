@@ -136,10 +136,12 @@ await runKidsComponentBrowser(
                 .getByRole('link', { name: new RegExp(parte) })
                 .waitFor()
           } else if (band === 'explorador') {
-            // O Explorador tem o Início próprio (proposta visual de 11/12/2026): retomada, coluna do dia.
+            // O Explorador tem o Início próprio (proposta de 24/12/2026): o herói e "Seu dia" em cartões.
             await main.getByRole('heading', { name: 'Oi, Lia!', exact: true }).waitFor()
             if (state === 'start') {
-              await main.getByRole('heading', { name: starts[index], exact: true }).waitFor()
+              await main
+                .getByRole('heading', { name: 'Por onde você quer começar?', exact: true })
+                .waitFor()
               await main.getByRole('navigation', { name: 'Escolha como começar' }).waitFor()
               await main.getByRole('button', { name: 'Já montei', exact: true }).waitFor()
             }
@@ -150,11 +152,14 @@ await runKidsComponentBrowser(
                   .getAttribute('href'),
                 '/pinta?desenho=existente',
               )
-              await main.getByRole('complementary', { name: 'Seu dia' }).waitFor()
-              await main.getByText('Você está em 5º').waitFor()
+              await main.getByRole('heading', { name: 'Seu dia', exact: true }).waitFor()
+              await main.getByText('Você está em 5º lugar.').waitFor()
             }
             if (state === 'unavailable') {
-              await main.getByRole('status').filter({ hasText: 'não carregaram' }).waitFor()
+              await main
+                .getByRole('status')
+                .filter({ hasText: 'Uma parte não veio agora.' })
+                .waitFor()
               await main.getByRole('button', { name: 'Tentar de novo' }).waitFor()
             }
           } else if (band === 'construtor') {
@@ -287,7 +292,9 @@ await runKidsComponentBrowser(
           // trilha: nem "Para todas as idades" nem "Seus outros cursos", mesmo com `allAges`.
           await page.goto(`${origin}/aprender-mais?band=${band}`)
           const faisca = band === 'faisca'
-          const ultimo = faisca ? 'Quer um desafio?' : 'Para relembrar'
+          // No Explorador (24/12/2026), "Para relembrar" é uma linha que abre, depois do desafio.
+          const explorador = band === 'explorador'
+          const ultimo = faisca || explorador ? 'Quer um desafio?' : 'Para relembrar'
           await page.getByRole('heading', { name: ultimo, exact: true }).waitFor()
           for (const fora of ['Para todas as idades', 'Seus outros cursos'])
             assert.equal(
@@ -298,6 +305,8 @@ await runKidsComponentBrowser(
           assert.equal(await page.getByText('Jogo da memória', { exact: true }).count(), 0)
           const titulos = await page.locator('main h2').allTextContents()
           assert.equal(titulos.at(-1), ultimo, `${band}: ${titulos.join(' | ')}`)
+          if (explorador)
+            await page.locator('main summary').filter({ hasText: 'Para relembrar' }).waitFor()
           if (faisca) {
             assert.equal(titulos.includes('Para relembrar'), false)
             assert.equal(titulos.includes('Mais trilhas'), true)
@@ -327,7 +336,9 @@ await runKidsComponentBrowser(
           }
           const desafio = faisca
             ? page.locator('main a[href^="/trilhas/desafio?trilha="]')
-            : page.getByText(/^Desafio · faixa /)
+            : explorador
+              ? page.locator('main a[href="/trilhas/desafio"]')
+              : page.getByText(/^Desafio · faixa /)
           assert.equal(await desafio.count(), band === 'realizador' ? 0 : 1)
           assert.equal(await page.getByRole('button', { name: 'Lista', exact: true }).count(), 0)
           assert.equal(await page.getByText('Missões do dia').count(), 0)

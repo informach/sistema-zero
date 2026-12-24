@@ -52,12 +52,16 @@ import { Spinner } from '@sistemazero/ui/spinner'
 import { Textarea } from '@sistemazero/ui/textarea'
 import {
   ArrowLeftRight,
+  ArrowRight,
   CheckCheck,
   CheckCircle2,
+  Gamepad2,
+  Lightbulb,
   Maximize2,
   Minimize2,
   RotateCcw,
   Send,
+  Undo2,
 } from 'lucide-react'
 import dynamic from 'next/dynamic'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
@@ -109,6 +113,7 @@ import {
   useLessonDraftState,
 } from '../lesson-draft-status'
 import { useLessonPlayer } from '../lesson-player-context'
+import { ZappyStill } from '../lesson-ui/mascot'
 import { EXPANDED_EXIT_ATTR, EXPANDED_EXIT_EDITOR, LessonVideoToggle } from '../lesson-video-float'
 import { VoiceInputButton } from '../voice-input/voice-input-button'
 import { ZappyOuvirButton } from '../zappy-ouvir-button'
@@ -132,6 +137,7 @@ import { SectionProjectCheck } from './section-project-check'
 // página, que zera o Map: por isso o player ADIA as atualizações enquanto há atividade ampliada
 // (`useLessonRefresh`). Só "Reduzir" ou Esc tiram da tela cheia, nunca o envio.
 const expandedByProject = new Map<string, boolean>()
+const JOGO_FOI = 'A equipe vai ver o que você fez. A resposta chega nos Recados.'
 
 interface Props {
   blockId: string
@@ -170,6 +176,11 @@ const LiveBlockWorkspace = dynamic(
 
 const LessonStorageRecovery = dynamic(
   () => import('./lesson-storage-recovery').then((module) => module.LessonStorageRecovery),
+  { ssr: false },
+)
+// Só o Explorador vê as duas versões lado a lado: as outras faixas não pagam por ela.
+const DuasVersoesDoExplorador = dynamic(
+  () => import('../lesson-ui/duas-versoes-explorador').then((m) => m.DuasVersoesDoExplorador),
   { ssr: false },
 )
 const PREVIEW_STORAGE = Object.freeze({ namespace: '' })
@@ -577,6 +588,9 @@ function LessonStudioBlockView({
   // Confirmação antes de enviar: o envio destrava/regrava a entrega no professor —
   // um clique sem querer mandava um projeto vazio (relatado pela usuária).
   const [confirmOpen, setConfirmOpen] = useState(false)
+  // O Explorador vê o "Seu jogo foi!" numa janela, com o Ouvir (24/12/2026).
+  const explorador = creatorBandVisual(player?.creatorBand) === 'explorador'
+  const [enviou, setEnviou] = useState(false)
   // O resumo dos casos de teste no envio (proposta visual do Arquiteto, prancha A3): o último
   // resultado guardado deste projeto. Best-effort: sem resposta, o diálogo fica como sempre.
   const resumoTestes = useResumoDosTestes(
@@ -1104,6 +1118,7 @@ function LessonStudioBlockView({
       setReviewed(false) // entrega nova: o carimbo do professor não vale mais
       setMessage('') // recado é por envio: limpa após mandar
       setMessageSpoken(false)
+      if (creatorBandVisual(player?.creatorBand) === 'explorador') setEnviou(true)
       // Destrava o "Concluir aula" (gate do backend) → re-render da página.
       player?.refreshAfterStudio?.()
     } catch (err) {
@@ -1212,6 +1227,19 @@ function LessonStudioBlockView({
       setRestarting(false)
     }
   }, [content.initialProject, projectId, withLessonArt, storage])
+
+  // As duas versões guardadas neste navegador, com a hora e a miniatura (Explorador).
+  const lerVersoes = useCallback(async () => {
+    const ler = async (id: string) => {
+      const [resumo, capa] = await Promise.all([
+        studioMod?.loadProjectSummaryForCloud(id, storage) ?? null,
+        studioMod?.loadProjectThumbForCloud(id, storage).catch(() => null) ?? null,
+      ])
+      return { quando: resumo?.updatedAt ?? null, capa }
+    }
+    const [daqui, outra] = await Promise.all([ler(projectId), ler(backupId)])
+    return { daqui, outra }
+  }, [studioMod, projectId, backupId, storage])
 
   // Troca o rascunho de agora com a "outra versão" guardada neste navegador.
   const doSwap = useCallback(async () => {
@@ -1744,7 +1772,7 @@ function LessonStudioBlockView({
               onClick={() => setConfirmOpen(false)}
               disabled={submitting}
             >
-              Cancelar
+              {explorador ? 'Agora não' : 'Cancelar'}
             </Button>
             <Button
               size="sm"
@@ -1764,7 +1792,7 @@ function LessonStudioBlockView({
           {submitted ? estudio.vaiReceberDeNovo : estudio.vaiReceber} Você pode continuar editando e
           enviar de novo quando quiser.
         </p>
-        {creatorBandVisual(player?.creatorBand) === 'explorador' ? (
+        {explorador ? (
           // Quem ainda está aprendendo a ler ouve a janela antes de enviar.
           <ZappyOuvirButton
             className="mt-3"
@@ -1772,13 +1800,30 @@ function LessonStudioBlockView({
               submitted ? estudio.confirmarReenviar : estudio.confirmarEnviar,
               submitted ? estudio.vaiReceberDeNovo : estudio.vaiReceber,
               'Você pode continuar editando e enviar de novo quando quiser.',
-              ...(templateWarning ? [estudio.avisoProjetoInicial] : []),
+              ...(templateWarning
+                ? ['Ele ainda está igual ao começo. Quer mudar uma coisa antes?']
+                : []),
             ]}
             rotulo="Ouvir antes de enviar"
           />
         ) : null}
         {templateWarning ? (
-          <p className="mt-3 text-sm font-medium text-destructive">{estudio.avisoProjetoInicial}</p>
+          explorador ? (
+            <div className="mt-3 flex flex-wrap items-center gap-3 rounded-2xl bg-[#fff3c4] px-4 py-3 text-[#5b3a00]">
+              <Lightbulb className="size-6 shrink-0" aria-hidden />
+              <p className="min-w-0 flex-[1_1_14rem] font-extrabold">
+                Ele ainda está igual ao começo. Quer mudar uma coisa antes?
+              </p>
+              <Button variant="outline" size="sm" onClick={() => setConfirmOpen(false)}>
+                <Undo2 className="size-4" />
+                Voltar e mudar
+              </Button>
+            </div>
+          ) : (
+            <p className="mt-3 text-sm font-medium text-destructive">
+              {estudio.avisoProjetoInicial}
+            </p>
+          )
         ) : null}
         {resumoTestes ? (
           <p role="status" className="mt-3 rounded-lg bg-muted/60 px-3 py-2 text-sm">
@@ -1831,6 +1876,24 @@ function LessonStudioBlockView({
       </Dialog>
 
       <Dialog
+        open={enviou}
+        onClose={() => setEnviou(false)}
+        title="Seu jogo foi!"
+        footer={
+          <Button size="sm" onClick={() => setEnviou(false)}>
+            <ArrowRight className="size-4" />
+            Continuar a aula
+          </Button>
+        }
+      >
+        <div className="flex items-center gap-4">
+          <ZappyStill expression="celebrating" className="size-20 shrink-0" />
+          <p className="min-w-0 flex-1 font-extrabold text-lg">{JOGO_FOI}</p>
+          <ZappyOuvirButton compacto textos={['Seu jogo foi!', JOGO_FOI]} className="fx-ouvir" />
+        </div>
+      </Dialog>
+
+      <Dialog
         open={syncOpen}
         onClose={() => setSyncOpen(false)}
         title="Trazer o que você enviou?"
@@ -1855,8 +1918,19 @@ function LessonStudioBlockView({
         {syncNote ? <p className="mt-2 text-sm text-destructive">{syncNote}</p> : null}
       </Dialog>
 
+      {explorador && otherOpen ? (
+        <DuasVersoesDoExplorador
+          titulo="Este jogo mudou em outro computador."
+          icone={Gamepad2}
+          carregar={lerVersoes}
+          trocando={swapping}
+          aviso={otherNote}
+          onTrocar={() => void doSwap()}
+          onFechar={() => setOtherOpen(false)}
+        />
+      ) : null}
       <Dialog
-        open={otherOpen}
+        open={otherOpen && !explorador}
         onClose={() => setOtherOpen(false)}
         title={rascunho.outraVersaoTitulo}
         footer={

@@ -14,7 +14,7 @@ import { itemHref, itemStatus, nextItem } from '@/lib/band-tracks'
 import { fromTrack } from '@/lib/course-return'
 import { estrelasDoCurso } from '@/lib/faisca-stars'
 import { savePlatformPreference } from '@/lib/save-platform-preference'
-import { TrackChest } from '../band-tracks/track-chest'
+import { type FaltaParaOBau, TrackChest } from '../band-tracks/track-chest'
 import { TrailItemLink, TrailSeal, TrailSwitch } from '../band-tracks/trail-step'
 import { UnitAnimationThumb } from '../band-tracks/unit-animation'
 import type { TrailArtSide } from '../trail-layout'
@@ -574,6 +574,7 @@ function Trecho({
                   chest={parada.unidade.chest}
                   readOnly={readOnly}
                   faisca
+                  falta={faltaNaUnidade(track, parada.unidade)}
                   no={{
                     tamanho,
                     nomeAEsquerda: lado > 0,
@@ -588,6 +589,23 @@ function Trecho({
       </ol>
     </div>
   )
+}
+
+/** O que falta na unidade para o baú dela abrir (`null` com tudo feito). */
+export function faltaNaUnidade(
+  track: Pick<LearnerTrackView, 'id' | 'items'>,
+  unidade: Pick<LearnerTrackUnitView, 'start' | 'count'>,
+): FaltaParaOBau | null {
+  const faltam = track.items
+    .slice(unidade.start, unidade.start + unidade.count)
+    .filter((item) => !item.done)
+  const proximo = faltam[0]
+  if (!proximo) return null
+  return {
+    quantos: faltam.length,
+    soCursos: faltam.every((item) => item.kind === 'course'),
+    proximo: { titulo: proximo.title, href: itemHref(proximo, fromTrack(track.id)) },
+  }
 }
 
 /**
@@ -881,6 +899,7 @@ function Lista({
                 chest={unidade.chest}
                 readOnly={readOnly}
                 faisca
+                falta={faltaNaUnidade(track, unidade)}
               />
             </div>
           </section>

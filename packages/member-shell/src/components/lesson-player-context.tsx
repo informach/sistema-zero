@@ -48,6 +48,26 @@ export interface ProjectCheckOutcome {
   }[]
 }
 
+/** O estado do pedido de ajuda da parte, para o app desenhar (`renderHelpForm`). */
+export interface LessonHelpFormView {
+  text: string
+  setText: (text: string) => void
+  /** O texto tem fala transcrita. */
+  markSpoken: () => void
+  send: (body: string) => void
+  close: () => void
+  sending: boolean
+  failed: boolean
+  /** O pedido que acabou de sair: `pending` = guardado, ainda sem destinatário. */
+  result: { pending: boolean; href: string | null } | null
+  /** A parte de agora (de 1 em diante) e quantas a aula tem. */
+  part: number
+  parts: number
+  voice: boolean
+  viewerId: string | null
+  context: string
+}
+
 export interface LessonPlayerContextValue {
   creatorPreferencesEndpoint?: import('../lib/creator-tool-preferences-client').CreatorToolPreferencesEndpoint
   creatorPreferencesReadOnly?: boolean
@@ -173,6 +193,13 @@ export interface LessonPlayerContextValue {
    * encontro (o servidor confere a vaga). Ausente = a parte da aula (`lesson_section`).
    */
   helpOrigin?: { kind: 'workshop_occurrence'; occurrenceId: string } | null
+  /**
+   * O pedido de ajuda desenhado pelo app (a janela do Explorador, 24/12/2026). Com ele, o botão do
+   * rodapé e o formulário embutido não aparecem: quem abre é o app, pelo `helpOpener`.
+   */
+  renderHelpForm?: (form: LessonHelpFormView) => ReactNode
+  /** O `LessonSections` põe aqui a função que abre o pedido (`null` quando a aula não oferece). */
+  helpOpener?: { current: (() => void) | null }
   /**
    * `false` desenha os links do "Como fazer" (`/como-fazer/<slug>`) como TEXTO. A biblioteca de
    * ajuda é da área da criança: nos cursos para pais do Kids a sessão do responsável não a abre.

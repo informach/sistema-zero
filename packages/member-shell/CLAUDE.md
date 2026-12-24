@@ -754,6 +754,13 @@ momento em `ferramenta` (`MomentoDaEspera`, com a frase em `FRASE_DA_ESPERA`), o
 com a linha das partes no Família e na Escola; cena no Kids) e recebe `voltar` (o endereço do curso)
 e `capa`. Toda espera tem `aria-busy="true"`: é por ele que o robô de gravação sabe esperar.
 
+Aula do Explorador (24/12/2026): o app pode desenhar o "Preciso de ajuda" pelo `renderHelpForm` do
+player (`LessonHelpFormView`; o envio continua no `LessonSections`, que recebe o texto em `send`) e
+abrir de fora pelo `helpOpener`; sem ele, tudo como antes. `LessonSectionStatus` com `ouvir` mostra só
+o que falta. A avaliação do curso (`avaliar-curso-explorador.tsx`) grava passo a passo pela mesma rota.
+A "outra versão" vira duas cartas com a hora (`duas-versoes-explorador.tsx`, sob demanda) no Estúdio,
+no Pinta e no Molda da aula: "O daqui" só fecha e "O outro" chama a mesma troca das outras faixas.
+
 Parte 2 (16/12/2026): `SeloDeSalvarDaFaixa` (peça opcional `Selo` do provedor) embrulha a pílula do
 `lesson-draft-status.tsx` nos blocos do Pinta, Molda, Estúdio e Pensa. `estadoDoSelo` traduz o
 estado do rascunho (`guardando`, `guardado`, `aqui`, `nao-guardou`, `atualizar`), os blocos passam

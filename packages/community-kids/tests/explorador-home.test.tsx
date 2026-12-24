@@ -10,6 +10,8 @@ const navigation = await import('next/navigation')
 const refresh = mock(() => {})
 mock.module('next/navigation', () => ({ ...navigation, useRouter: () => ({ refresh }) }))
 const { ExploradorHome } = await import('../src/components/kids/explorador/explorador-home')
+const { ExploradorInicio } = await import('../src/components/kids/explorador/explorador-inicio')
+const { PlatformSupports } = await import('../src/components/kids/platform-supports')
 afterEach(cleanup)
 
 const item = (id: string, done = false) => ({
@@ -116,24 +118,38 @@ const missoes = [
   },
 ]
 
+/** O que o Início do Explorador mostra a mais, desligado. */
+const semMais = {
+  criacoesFalharam: false,
+  live: null,
+  novidade: null,
+  avisoFamilia: false,
+}
+
 test('retomar: Continuar, partes da aula, números, missões, liga e a semana', () => {
   const view = render(
-    <ExploradorHome
-      greetName="Davi"
-      model={homeModel({ ...emptyHome(), courses: [homeCourse(1, 'aula-2')] })}
-      creations={[{ ...homeCreation, coverImageUrl: 'data:image/png;base64,AAAA' }]}
-      pintaAvailable
-      partes={[
-        { titulo: 'Veja', estado: 'feito' },
-        { titulo: 'Mude', estado: 'agora' },
-      ]}
-      numeros={numeros}
-      missoes={missoes}
-      liga={liga}
-      rankingShown
-      viewerId="v"
-      priorBlocks={undefined}
-    />,
+    <PlatformSupports band="explorador" viewerId="v" readOnly={false}>
+      <ExploradorInicio
+        greetName="Davi"
+        model={homeModel({ ...emptyHome(), courses: [homeCourse(1, 'aula-2')] })}
+        creations={[{ ...homeCreation, coverImageUrl: 'data:image/png;base64,AAAA' }]}
+        pintaAvailable
+        partes={[
+          { titulo: 'Veja', estado: 'feito' },
+          { titulo: 'Mude', estado: 'agora' },
+        ]}
+        numeros={numeros}
+        missoes={[
+          ...missoes,
+          { ...missoes[0], slug: 'm2', goalType: 'quiz_passed', progress: 0, completed: false },
+        ]}
+        liga={liga}
+        rankingShown
+        viewerId="v"
+        priorBlocks={undefined}
+        {...semMais}
+      />
+    </PlatformSupports>,
   )
   expect(view.getByRole('heading', { level: 1, name: 'Oi, Davi!' })).toBeTruthy()
   expect(view.getByRole('link', { name: /Continuar/ }).getAttribute('href')).toBe(
@@ -144,27 +160,58 @@ test('retomar: Continuar, partes da aula, números, missões, liga e a semana', 
   expect(view.getByRole('link', { name: '4 dias seguidos' })).toBeTruthy()
   expect(view.getByRole('link', { name: '120 moedas Zappy' })).toBeTruthy()
   expect(view.getByText('Conclua 1 aula')).toBeTruthy()
-  expect(view.getByText(/Você está em 5º\. Termina no domingo\./)).toBeTruthy()
-  expect(view.getAllByRole('complementary', { name: 'Seu dia' })).toHaveLength(1)
+  expect(view.getByText('Você está em 5º lugar.')).toBeTruthy()
+  expect(view.getByText('Termina no domingo')).toBeTruthy()
+  expect(view.getByRole('heading', { name: 'Seu dia' })).toBeTruthy()
   expect(view.getByLabelText('sexta: ainda não')).toBeTruthy()
   expect(view.getByRole('heading', { name: 'Minhas criações' })).toBeTruthy()
 })
 
-test('sem ranking (pais ou faixa), a liga some; sem dias (pais), o fogo some', () => {
+test('missões do dia todas feitas: o alto comemora e deixa a criança escolher', () => {
   const view = render(
-    <ExploradorHome
-      greetName="Davi"
-      model={homeModel({ ...emptyHome(), courses: [homeCourse(1, 'aula-2')] })}
-      creations={[]}
-      pintaAvailable
-      partes={[]}
-      numeros={{ ...numeros, mostrarDias: false }}
-      missoes={[]}
-      liga={liga}
-      rankingShown={false}
-      viewerId="v"
-      priorBlocks={undefined}
-    />,
+    <PlatformSupports band="explorador" viewerId="v" readOnly={false}>
+      <ExploradorInicio
+        greetName="Davi"
+        model={homeModel({ ...emptyHome(), courses: [homeCourse(1, 'aula-2')] })}
+        creations={[{ ...homeCreation, coverImageUrl: 'data:image/png;base64,AAAA' }]}
+        pintaAvailable
+        partes={[
+          { titulo: 'Veja', estado: 'feito' },
+          { titulo: 'Mude', estado: 'agora' },
+        ]}
+        numeros={numeros}
+        missoes={missoes}
+        liga={liga}
+        rankingShown
+        viewerId="v"
+        priorBlocks={undefined}
+        {...semMais}
+      />
+    </PlatformSupports>,
+  )
+  expect(view.getByRole('heading', { name: 'Você fez tudo de hoje!' })).toBeTruthy()
+  expect(view.getByRole('link', { name: 'Criar do meu jeito' }).getAttribute('href')).toBe('/criar')
+  expect(view.queryByRole('link', { name: /Continuar/ }) === null).toBe(true)
+})
+
+test('sem ranking (família ou faixa), a liga some; sem dias (família), o fogo some', () => {
+  const view = render(
+    <PlatformSupports band="explorador" viewerId="v" readOnly={false}>
+      <ExploradorInicio
+        greetName="Davi"
+        model={homeModel({ ...emptyHome(), courses: [homeCourse(1, 'aula-2')] })}
+        creations={[]}
+        pintaAvailable
+        partes={[]}
+        numeros={{ ...numeros, mostrarDias: false }}
+        missoes={[]}
+        liga={liga}
+        rankingShown={false}
+        viewerId="v"
+        priorBlocks={undefined}
+        {...semMais}
+      />
+    </PlatformSupports>,
   )
   expect(view.queryByText('Liga Bronze') === null).toBe(true)
   expect(view.queryByRole('link', { name: '4 dias seguidos' }) === null).toBe(true)
@@ -179,21 +226,24 @@ test('primeira vez: as duas escolhas e a pergunta dos blocos guardam a resposta'
   }) as typeof fetch
   try {
     const view = render(
-      <ExploradorHome
-        greetName="Davi"
-        model={homeModel(emptyHome())}
-        creations={[]}
-        pintaAvailable
-        partes={[]}
-        numeros={numeros}
-        missoes={missoes}
-        liga={liga}
-        rankingShown
-        viewerId="v"
-        priorBlocks={undefined}
-      />,
+      <PlatformSupports band="explorador" viewerId="v" readOnly={false}>
+        <ExploradorInicio
+          greetName="Davi"
+          model={homeModel(emptyHome())}
+          creations={[]}
+          pintaAvailable
+          partes={[]}
+          numeros={numeros}
+          missoes={missoes}
+          liga={liga}
+          rankingShown
+          viewerId="v"
+          priorBlocks={undefined}
+          {...semMais}
+        />
+      </PlatformSupports>,
     )
-    expect(view.getByRole('heading', { name: 'Escolha uma experiência para começar' })).toBeTruthy()
+    expect(view.getByRole('heading', { name: 'Por onde você quer começar?' })).toBeTruthy()
     const escolhas = view.getByRole('navigation', { name: 'Escolha como começar' })
     expect(escolhas.querySelectorAll('a')).toHaveLength(2)
     expect(view.getByRole('link', { name: /Desenhar um personagem/ }).getAttribute('href')).toBe(

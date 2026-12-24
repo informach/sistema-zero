@@ -8,14 +8,15 @@ import { ArquitetoTrilha } from '@/components/kids/arquiteto/arquiteto-trilha'
 import { KidsBackButton } from '@/components/kids/back-button'
 import { TrackExplorer } from '@/components/kids/band-tracks/track-explorer'
 import { BandChip, TrackProgressBar } from '@/components/kids/band-tracks/track-parts'
+import { ExploradorRecado, ExploradorTopo } from '@/components/kids/explorador/pagina'
 import { FaiscaApoios } from '@/components/kids/faisca/faisca-apoios'
-import { corDa } from '@/components/kids/faisca/faisca-parts'
+import { corDa, FaiscaBotao } from '@/components/kids/faisca/faisca-parts'
 import { FaiscaTrilha } from '@/components/kids/faisca/faisca-trilha'
 import { KidsBand } from '@/components/kids/kids-band'
 import { LearningOrientation } from '@/components/kids/learning-orientation'
 import { backToSection } from '@/components/kids/nav'
-import { areaName, bandName, challengeGroups } from '@/lib/band-tracks'
-import { bandTheme, bandVisual, jeitoDeProjeto } from '@/lib/band-visual'
+import { areaName, bandName, challengeGroups, nomeCurtoDaTrilha } from '@/lib/band-tracks'
+import { bandTheme, bandVisual, jeitoDeProjeto, jeitoPequeno } from '@/lib/band-visual'
 import { XP_SOURCE_VALUES } from '@/lib/xp-sources'
 import { ageBandsReadonly, bandTrackReadonly, bandTracksReadonly } from '@/server/members'
 import { getKidsPlatformContext } from '@/server/platform-context'
@@ -167,13 +168,36 @@ export default async function TrilhaPage({ params }: { params: Promise<{ id: str
         />
       </KidsBand>
     )
+  if (visual === 'explorador' && !track.items.length)
+    return (
+      <KidsBand tone="creme" innerClassName="flex flex-col gap-8">
+        <ExploradorTopo
+          titulo={nomeCurtoDaTrilha(track.name)}
+          fala={[track.name]}
+          voltar={{ href: '/trilhas', rotulo: 'Voltar para Aprender' }}
+        />
+        <ExploradorRecado
+          id="trilha-vazia"
+          pose="sleeping"
+          titulo="Esta trilha ainda está ficando pronta."
+          texto="Enquanto isso, tem outras para você explorar."
+        >
+          <FaiscaBotao href="/trilhas" amarelo className="fx-botao--ex">
+            Ver as trilhas
+          </FaiscaBotao>
+          <FaiscaBotao href="/criar" branco className="fx-botao--ex text-(--sz-ink)!">
+            Criar do meu jeito
+          </FaiscaBotao>
+        </ExploradorRecado>
+      </KidsBand>
+    )
   if (visual)
     return (
       <KidsBand tone="creme" innerClassName="flex flex-col gap-8">
         {/* O nome da trilha mora só no cartão de baixo (o título da página); aqui, voltar e Apoios. */}
         <div className="flex flex-wrap items-center justify-between gap-1.5 sm:gap-4">
           {voltar}
-          {visual === 'faisca' ? <FaiscaApoios compactoNoCelular /> : null}
+          {jeitoPequeno(visual) ? <FaiscaApoios compactoNoCelular /> : null}
         </div>
         <FaiscaTrilha
           key={`${session.id}:${track.id}`}

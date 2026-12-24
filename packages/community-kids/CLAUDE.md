@@ -276,6 +276,48 @@ Só a Faísca muda; as outras faixas seguem com o de sempre.
 - Prova no navegador (faixas, larguras, demora): `node tests/esperas-browser.mjs` (`--fotos` guarda
   as telas em `.cache/fase1-familias/esperas/`).
 
+## Explorador: plataforma no desenho de 24/12/2026
+
+Canvas D4LynS8T4XhUbqWrAtQAgj; a cópia (geradores e uma foto por prancha) fica em
+`docs/propostas/explorador-plataforma-2026-12-24/`. Só o Explorador muda; as peças de Construtor e
+Inventor que dividiam arquivo com ele (`explorador-home.tsx`, `explorador-curso.tsx`) ficaram só
+deles, com `faixa` obrigatória.
+
+- **Peças** em `components/kids/explorador/pagina.tsx` (`ExploradorTopo`, `ExploradorHeroi`,
+  `ExploradorSecao`, `ExploradorRecado`, `Ladrilho`, `OuvirRedondo`, `VoltarPara`) e `janela.tsx`
+  (`JanelaDoExplorador`, sobre `<dialog>`, e `EscolhasComFigura`). Página nova usa essas peças, com UM
+  botão amarelo, e o Ouvir só lê frase da plataforma. Os `Dialog` comuns ganham o desenho pelo CSS
+  (`app/explorador-aula.css`, `[data-band="explorador"] .sz-modal`).
+- **Início** (`explorador-inicio.tsx`): herói com as partes da aula de agora
+  (`server/partes-da-aula.ts`), "Seu dia" em três cartões, criações e uma novidade. Com as missões do
+  dia feitas, o herói vira "Você fez tudo de hoje!" e não empurra tarefa.
+- **Aprender** (`explorador-aprender.tsx`), **Pedidos** (`explorador-pedidos.tsx`), **curso**
+  (`curso-do-explorador.tsx`), **desafios** (`explorador-desafios.tsx`). O caminho da trilha é o de
+  sempre: mudaram só a janela da etapa (`janelaDaEtapaNoExplorador`) e o baú fechado, que diz o que
+  falta (`faltaNaUnidade`, `frasesDoQueFalta`).
+- **Aula**: a barra tem um pedaço por parte; o "Me ajuda" abre `ajuda-da-aula.tsx` (o app desenha o
+  pedido pelo `renderHelpForm` do `LessonSections`); "Para seguir" diz só o que falta, com Ouvir; o
+  "Conte o que você mudou" junta frases, texto, fala e desenho num cartão.
+- **Menu do perfil**, **Apoios** e o aviso de novidades têm o ramo da faixa no próprio arquivo.
+- Provas no navegador: `node tests/explorador-inicio-browser.mjs` (`--fotos` guarda em
+  `.cache/fase1-familias/explorador-inicio/`). Testes: `explorador-janelas`, `-home`, `-aula`,
+  `-desenho` e `aprender-lista`.
+
+### Bibliotecas do Explorador
+
+- Computação: as cores ficam nas variáveis do `:root` dos três
+  `public/computacao-explorador/**/style.css`. O `jogos.js` avisa `{ type: 'tela', jogo }` e o
+  `mapa.tsx` marca `data-faisca-tela-cheia` no `<html>`, só em `explorador-*`: o jogo ocupa a tela.
+- Matemática: a Expedição dos Números mora em `faisca/faisca-mapa*`. O "Começar" abre a próxima
+  parada e acompanha a rolagem.
+- Por dentro da trilha, `temMapaDoExplorador` (`mapa-da-etapa.ts`) decide se a etapa abre o mapa; com
+  uma só atividade, abre a atividade.
+- A origem `mapa-<trilha>` no `?de=` faz o jogo voltar ao mapa e o mapa à trilha. Nessas telas use
+  `explorador/volta-ao-mapa.ts`, não `lib/activity-return`.
+- O simulado de Computação usa a tela do de Matemática (`explorador-simulado`, no member-shell). Sem
+  `ageBand` no publicado, vale a BNCC dos critérios (EF02CO/EF03CO).
+- Prova: `node tests/explorador-bibliotecas-browser.mjs [--fotos]`.
+
 ## Os estados da Faísca: espera, falha e vazio (16/12/2026)
 
 - Canvas "Estados da Faísca: carregando, falha e vazio" (artifact 1t5kPR3mT9q13eN72TsHiz). Peças em

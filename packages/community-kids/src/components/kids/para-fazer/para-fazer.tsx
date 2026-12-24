@@ -29,7 +29,11 @@ import {
 import Link from 'next/link'
 import type { CSSProperties, ReactNode } from 'react'
 import { type BandVisual, tamanhoFx } from '@/lib/band-visual'
+import { PedidosDoExplorador } from '../explorador/explorador-pedidos'
 import { corDa, type FaiscaParte } from '../faisca/faisca-parts'
+import { continueHref, diaDoPrazo, familyHref, schoolHomeHref } from './enderecos'
+
+export { continueHref, diaDoPrazo, familyHref, schoolHomeHref } from './enderecos'
 
 /**
  * O jeito da faixa para o "Para fazer" (Marco B, prancha XX-2): a família de carta e botão da
@@ -71,42 +75,6 @@ function palavras(adulto: boolean) {
   return adulto
     ? { escola: 'Da turma', escolaSelo: 'Da turma', naSala: 'Fazer em sala' }
     : { escola: 'Da escola', escolaSelo: 'Da escola', naSala: 'Fazer na escola' }
-}
-
-/** Para onde a atividade da escola abre em casa (só a que a professora deixou continuar). */
-export function schoolHomeHref(
-  activity: SchoolLearnerHomeActivityView,
-  courseSlugs: ReadonlyMap<string, string>,
-): string | null {
-  if (!activity.mayContinueAtHome) return null
-  if (activity.kind === 'biblioteca_atividade') {
-    const query = new URLSearchParams({
-      revisao: activity.contentRevisionId,
-      biblioteca: activity.parentId,
-    })
-    return `/bibliotecas/atividade/${encodeURIComponent(activity.contentId)}?${query}`
-  }
-  const slug = courseSlugs.get(activity.parentId)
-  return slug
-    ? `/cursos/${encodeURIComponent(slug)}/aulas/${encodeURIComponent(activity.contentId)}`
-    : null
-}
-
-/** Para onde a sugestão da família leva: a tentativa aberta ou a ficha da revisão sugerida. */
-export function familyHref(item: ParaFazerFamilyItem): string {
-  const { suggestion } = item
-  if (suggestion.attempt && item.state !== 'nao-comecou')
-    return `/bibliotecas/tentativa/${encodeURIComponent(suggestion.attempt.attemptId)}`
-  const query = new URLSearchParams({
-    revisao: suggestion.revisionId,
-    biblioteca: suggestion.libraryId,
-  })
-  if (suggestion.variantId) query.set('variante', suggestion.variantId)
-  return `/bibliotecas/atividade/${encodeURIComponent(suggestion.activityId)}?${query}`
-}
-
-export function continueHref(item: ParaFazerContinueItem): string {
-  return `/bibliotecas/tentativa/${encodeURIComponent(item.attempt.attemptId)}`
 }
 
 function Selo({ cor, children }: { cor: string; children: ReactNode }) {
@@ -426,6 +394,14 @@ export function ParaFazerDestaque({
         courseSlugs={courseSlugs}
       />
     )
+  if (look.kind === 'faixa' && look.visual === 'explorador')
+    return (
+      <PedidosDoExplorador
+        highlights={highlights}
+        total={paraFazerCount(view)}
+        courseSlugs={courseSlugs}
+      />
+    )
   const estilo = estilos(look)
   return (
     <section aria-labelledby="aprender-para-fazer" className="flex flex-col gap-3">
@@ -468,15 +444,6 @@ export function ParaFazerDestaque({
       </ul>
     </section>
   )
-}
-
-const DIA_DA_SEMANA = new Intl.DateTimeFormat('pt-BR', { weekday: 'long', timeZone: 'UTC' })
-
-/** O dia do prazo, curto, para o selo da Faísca ("sexta"). */
-export function diaDoPrazo(dueOn: string): string | null {
-  const date = new Date(`${dueOn}T12:00:00.000Z`)
-  if (Number.isNaN(date.getTime())) return null
-  return DIA_DA_SEMANA.format(date).replace('-feira', '')
 }
 
 /** O andamento em uma palavra, para quem tem 5 anos. */
