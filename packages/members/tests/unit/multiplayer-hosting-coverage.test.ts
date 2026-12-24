@@ -167,3 +167,27 @@ test('conta antiga: duas fontes do Estúdio sobrepostas valem até a mais longa'
   // Ref não concedida não tem fim nenhum (nem "sem fim").
   expect(Object.hasOwn(read.coverage, 'pinta')).toBe(false)
 })
+
+test('MP-56: compra só para os pais (curso da Escola de Pais) não dá o Estúdio nem sala', async () => {
+  const entitlements = new InMemoryEntitlementRepository()
+  const account = randomUUID()
+  grantCommunity(entitlements, {
+    userId: account,
+    communityKey: 'escola-de-pais',
+    now: new Date(base - DAY),
+    expiresAt: new Date(base + 300 * DAY),
+  })
+  const service = new AccessCheckService(entitlements, () => new Date(base), controls)
+  const read = await service.executeQualified(account, ['estudio-completo'])
+  // Sem fonte do Estúdio Completo, a regra do editor nega e a sala não abre (`editor_rights`).
+  expect(Object.hasOwn(read.coverage, 'estudio-completo')).toBe(false)
+  // Com a fonte da família e a dos pais juntas, só a do Estúdio conta para o fim do direito.
+  grantCommunity(entitlements, {
+    userId: account,
+    communityKey: 'estudio-completo',
+    now: new Date(base - DAY),
+    expiresAt: new Date(base + 30 * DAY),
+  })
+  const both = await service.executeQualified(account, ['estudio-completo'])
+  expect(both.coverage['estudio-completo']?.getTime()).toBe(base + 30 * DAY)
+})

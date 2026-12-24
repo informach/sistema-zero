@@ -147,6 +147,21 @@ describe('a releitura no meio da aula', () => {
     )
   }
 
+  test('uma resposta mais nova cancela a repetição da leitura que falhou', async () => {
+    const pagina = mock(() => {})
+    let leituras = 0
+    const reler = mock(async () => ++leituras > 1)
+    render(<Host reler={reler} pagina={pagina} />)
+    const responder = screen.getByRole('button', { name: 'Responder' })
+    fireEvent.click(responder)
+    await waitFor(() => expect(reler).toHaveBeenCalledTimes(1))
+    fireEvent.click(responder)
+    await waitFor(() => expect(reler).toHaveBeenCalledTimes(2))
+    await act(() => new Promise((resolve) => setTimeout(resolve, 1_600)))
+    expect(reler).toHaveBeenCalledTimes(2)
+    expect(pagina).not.toHaveBeenCalled()
+  })
+
   test('relê a aula e não toca na página', async () => {
     const pagina = mock(() => {})
     const reler = mock(async () => true)

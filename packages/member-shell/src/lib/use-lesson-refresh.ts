@@ -69,24 +69,28 @@ export function useLessonReread(
   refreshPage: () => void,
   onReread?: () => void,
 ): () => void {
-  const montado = useRef(true)
+  // Cada resposta substitui a tentativa anterior. Um retorno atrasado (até um pedido
+  // abortado por LessonResume) não deve buscar moedas nem recarregar a página de novo.
+  const ultima = useRef(0)
   useEffect(() => {
-    montado.current = true
     return () => {
-      montado.current = false
+      ultima.current++
     }
   }, [])
   return useLessonRefresh(() => {
+    const leitura = ++ultima.current
     void (async () => {
       for (const espera of [0, ...TENTATIVAS_DA_RELEITURA_MS]) {
         if (espera > 0) await new Promise((resolve) => setTimeout(resolve, espera))
-        if (!montado.current) return
-        if (await reread()) {
-          if (montado.current) onReread?.()
+        if (leitura !== ultima.current) return
+        const sucesso = await reread()
+        if (leitura !== ultima.current) return
+        if (sucesso) {
+          onReread?.()
           return
         }
       }
-      if (montado.current) refreshPage()
+      refreshPage()
     })()
   })
 }

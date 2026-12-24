@@ -1344,6 +1344,40 @@ describe('vitrine (Mural dos Criadores)', () => {
       )
       expect(bad.status).toBe(401)
     })
+
+    test('MP-56: o cliente real do Members (checkPlay) contra a rota real, pela assinatura de verdade', async () => {
+      const { createHubHttpGateway } = await import(
+        '../../../members/src/infrastructure/gateways/hub-http.gateway'
+      )
+      const client = (secret: string) =>
+        createHubHttpGateway({
+          baseUrl: 'http://hub.internal',
+          hmacSecret: secret,
+          fetchImpl: (input, init) => ctx.app.handle(new Request(String(input), init)),
+        })
+      const authorProfile = randomUUID()
+      ctx.members.communitiesByUser.set(authorProfile, new Set(['estudio-completo']))
+      const create = await publishApprovedStudioRequest(
+        ctx.app,
+        jsonRequest('POST', '/hub/internal/showcase-thread-studio-standalone', {
+          headers: child(authorProfile),
+          body: standaloneBody({ playId: randomUUID() }),
+        }),
+      )
+      expect(create.status).toBe(200)
+      const { playId } = (await readStudioPublication(create.clone())).thread
+      expect(await client('test-gateway-hmac-secret-0001').checkPlay(playId, 'kids')).toEqual({
+        visible: true,
+        authorId: authorProfile,
+        authorAccountId: null,
+      })
+      // Jogo que não existe: visível falso, sem autor.
+      expect(await client('test-gateway-hmac-secret-0001').checkPlay(randomUUID(), 'kids')).toEqual(
+        { visible: false, authorId: null, authorAccountId: null },
+      )
+      // Segredo errado: o Hub recusa (401) e o cliente responde "não sei" (null), nunca "visível".
+      expect(await client('segredo-errado-do-ensaio-123456').checkPlay(playId, 'kids')).toBeNull()
+    })
   })
 
   test('my-showcase-stats agrega SÓ os posts visíveis do próprio autor', async () => {

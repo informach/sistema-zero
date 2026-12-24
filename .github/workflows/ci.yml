@@ -671,7 +671,8 @@ jobs:
     name: ci-multiplayer
     needs: [multiplayer-kernel]
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    # MP-56: a fundação roda também os dez mil interleavings das salas contra o Postgres.
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v5
 

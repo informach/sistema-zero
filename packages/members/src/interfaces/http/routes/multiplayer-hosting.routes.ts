@@ -6,8 +6,9 @@ import {
 import {
   HOSTING_DECISIONS_PATH,
   HOSTING_DECISIONS_TOKEN_HEADER,
+  HostingDecisionRequestSchema,
 } from '@sistemazero/core/multiplayer/hosting-decision'
-import { PLAY_PEOPLE_PATH } from '@sistemazero/core/multiplayer/invitation'
+import { PLAY_PEOPLE_PATH, PlayPeopleRequestSchema } from '@sistemazero/core/multiplayer/invitation'
 import { safeEqual } from '@sistemazero/core/security'
 import { Elysia } from 'elysia'
 import type { HostedPlayService } from '../../../application/studio/hosted-play.service'
@@ -27,36 +28,50 @@ export function multiplayerHostingRoutes(deps: {
   /** MP-27: o autor do post visível, para a sala de uma publicação. Sem ela, a rota é 404. */
   publicationAuthor?: Pick<HostedPlayService, 'publicationAuthor'>
 }) {
-  return new Elysia({ name: 'multiplayer-hosting' })
-    .onTransform(({ headers }) => {
-      const provided = headers[HOSTING_DECISIONS_TOKEN_HEADER]
-      if (!deps.token || !provided || !safeEqual(provided, deps.token))
-        throw new UnauthorizedError('Pergunta do Multiplayer sem token válido.')
-      if (headers.authorization || Object.keys(headers).some((name) => name.startsWith('x-auth-')))
-        throw new UnauthorizedError('Use o corpo da pergunta do Multiplayer.')
-    })
-    .post(HOSTING_DECISIONS_PATH, async ({ body, set }) => {
-      set.headers['cache-control'] = 'private, no-store'
-      return deps.service.decide(body)
-    })
-    .post(PLAY_PEOPLE_PATH, async ({ body, set }) => {
-      set.headers['cache-control'] = 'private, no-store'
-      if (!deps.people) {
-        set.status = 404
-        return { error: { code: 'NOT_FOUND' } }
-      }
-      return deps.people.answer(body)
-    })
-    .post(
-      PUBLICATION_AUTHOR_PATH,
-      async ({ body, set }) => {
-        set.headers['cache-control'] = 'private, no-store'
-        if (!deps.publicationAuthor) {
-          set.status = 404
-          return { error: { code: 'NOT_FOUND' } }
-        }
-        return deps.publicationAuthor.publicationAuthor(body)
-      },
-      { body: PublicationAuthorRequestSchema },
-    )
+  return (
+    new Elysia({ name: 'multiplayer-hosting' })
+      .onTransform(({ headers }) => {
+        const provided = headers[HOSTING_DECISIONS_TOKEN_HEADER]
+        if (!deps.token || !provided || !safeEqual(provided, deps.token))
+          throw new UnauthorizedError('Pergunta do Multiplayer sem token válido.')
+        if (
+          headers.authorization ||
+          Object.keys(headers).some((name) => name.startsWith('x-auth-'))
+        )
+          throw new UnauthorizedError('Use o corpo da pergunta do Multiplayer.')
+      })
+      // O corpo é conferido na rota (MP-56): fora do contrato é 400, nunca um 500 do serviço.
+      .post(
+        HOSTING_DECISIONS_PATH,
+        async ({ body, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          return deps.service.decide(body)
+        },
+        { body: HostingDecisionRequestSchema },
+      )
+      .post(
+        PLAY_PEOPLE_PATH,
+        async ({ body, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          if (!deps.people) {
+            set.status = 404
+            return { error: { code: 'NOT_FOUND' } }
+          }
+          return deps.people.answer(body)
+        },
+        { body: PlayPeopleRequestSchema },
+      )
+      .post(
+        PUBLICATION_AUTHOR_PATH,
+        async ({ body, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          if (!deps.publicationAuthor) {
+            set.status = 404
+            return { error: { code: 'NOT_FOUND' } }
+          }
+          return deps.publicationAuthor.publicationAuthor(body)
+        },
+        { body: PublicationAuthorRequestSchema },
+      )
+  )
 }
