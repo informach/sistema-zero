@@ -192,4 +192,26 @@ Rodadas anteriores, superadas:
   `catalog-explorador-ano.ts`), que chegaram pela staging em `f72c2f3f99` e foram consertados na
   própria staging depois (`6e062c0473`). Nada disso é desta entrega; o run foi cancelado.
 
+Última rodada, com a `origin/staging` `381f142f3a` juntada (`90d97f6fee`): run
+[51594102082](https://github.com/informach/sistema-zero/actions/runs/51594102082), ref
+`qa/multiplayer-mp45-48-20261224-g`. Os jobs desta entrega passaram de novo (os quatro runners de
+tipos, `ci-estudio`, `ci-multiplayer`, `multiplayer-online-browser` com o ensaio do Kids no Chromium
+e no WebKit e as telas do responsável e do Admin, os e2e do Estúdio e do Kids). Reprovaram só jobs
+com arquivos de outras frentes que chegaram pela staging, nenhum tocado por esta branch (o
+`git diff origin/staging...HEAD` não passa por eles):
+
+- `ci-demais` (Biome): o formato de três `docs/aulas-interativas/faisca/criacao-de-jogos/*/publicacao-staging.json`
+  (vindos de `6a12be5985` e `5d629fcd8c`); `bunx biome check` no arquivo da staging reprova igual.
+- `ci-pacotes`: `familia/tests/profile-canonical-editor.test.tsx` procura a frase "aba Limites, na
+  seção Autorizações", que mudou em `4885d7a2b7`/`c5ac73a7a3`; rodado aqui sozinho, reprova igual.
+- `ci-banco`: "Explorador só troca a edição quando a expedição está completa" (Members, Postgres),
+  da frente do Explorador.
+- `multiplayer-pacote-local-ubuntu-24.04` (MP-49): `test_rodada_recomecada_encerra_a_execucao_com_a_frase`
+  reprovou uma vez; a nova tentativa só do job passou (job `159488310498`).
+
+Os mesmos três jobs (`ci-demais`, `ci-pacotes` e `ci-banco`) reprovam no CI da própria
+`origin/staging` `381f142f3a`, a que foi juntada: run
+[51592194642](https://github.com/informach/sistema-zero/actions/runs/51592194642). A evidência
+verde completa desta entrega é o run 51585597997.
+
 Os "CI focado" disparados pelos pushes foram cancelados e as refs antigas apagadas.
