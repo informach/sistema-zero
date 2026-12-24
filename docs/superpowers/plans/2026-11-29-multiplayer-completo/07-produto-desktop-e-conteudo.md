@@ -28,7 +28,7 @@ Aplicam-se as restrições do plano principal. Criança não recebe call-to-acti
 
 A remoção de Multiplayer em código manual requer análise semântica dos arquivos e das referências, incluindo aliases, callbacks, imports e arquivos extras. O MP-02 conserva a extensão diante de código avançado, acesso dinâmico ao global, fonte sem IR ou análise ainda indisponível. Substituir essa recusa por prova de ausência de uso quando possível; ambiguidade continua gerando diagnóstico, sem apagar a fonte. Não usar busca textual como prova de segurança nem interpretar a própria declaração da extensão como uma referência de uso.
 
-- [ ] Testar template com lista vazia e motor real alterado:
+- [x] Testar template com lista vazia e motor real alterado ([recibo](../../../qa/multiplayer/MP-44-PRO-20261224.md)):
 
 ```ts
 test('nome de arquivo ou lista vazia não prova um motor íntegro', () => {
@@ -37,9 +37,9 @@ test('nome de arquivo ou lista vazia não prova um motor íntegro', () => {
 })
 ```
 
-- [ ] Rodar runner Studio; preservar descritor e versão na conversão, expandir inventário hoje limitado aos dois motores 2D e gerar hashes dos cinco motores. Não inferir engine por substring do código nem bloquear bibliotecas npm legítimas como se fossem segunda extensão.
-- [ ] Integrar SDK Pro, tipos Monaco, pipeline de build/publicação e ponte com host fora do WebContainer/sandbox. Regras do servidor continuam no IR validado; customização local não altera sua autoridade. Alteração de cópia portável exige requalificação ou diagnóstico, sem apagar a árvore.
-- [ ] Rodar harness `--target=pro --all-modes` nos cinco motores; `gen:pro-engine-copies`, `check:pro-engine-copies`, `gen:pro-runtime-declarations`, `check:pro-runtime-declarations`, checks project-run-context. Registrar MP-44 e comitar.
+- [x] Rodar runner Studio; preservar descritor e versão na conversão, expandir inventário hoje limitado aos dois motores 2D e gerar hashes dos cinco motores. Não inferir engine por substring do código nem bloquear bibliotecas npm legítimas como se fossem segunda extensão.
+- [ ] Integrar SDK Pro, tipos Monaco, pipeline de build/publicação e ponte com host fora do WebContainer/sandbox. Regras do servidor continuam no IR validado; customização local não altera sua autoridade. Alteração de cópia portável exige requalificação ou diagnóstico, sem apagar a árvore. Em 24/12/2026 ficaram prontos o contrato do SDK, os tipos do Monaco, as regras do servidor saindo da árvore Pro e o diagnóstico das cópias; a ponte no host e o build/publicação do jogo Pro com o SDK real seguem com a MP-50.
+- [x] Rodar harness `--target=pro --all-modes` nos cinco motores; `gen:pro-engine-copies`, `check:pro-engine-copies`, `gen:pro-runtime-declarations`, `check:pro-runtime-declarations`, checks project-run-context. Registrar MP-44 e comitar.
 
 ## MP-45 · Interface de sala nos players Kids e adulto
 
