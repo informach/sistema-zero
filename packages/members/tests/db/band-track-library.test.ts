@@ -1,6 +1,11 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
-import { ActivityCataloguePageSchema } from '@sistemazero/core/activity-attempts'
+import {
+  ACTIVITY_CATALOGUE_PAGE_LIMIT,
+  type ActivityCatalogueCursor,
+  type ActivityCataloguePage,
+  ActivityCataloguePageSchema,
+} from '@sistemazero/core/activity-attempts'
 import { FAISCA_TRAILS } from '@sistemazero/core/activity-games/trilhas'
 import { eq } from 'drizzle-orm'
 import { DrizzleBandTrackRepository } from '../../src/infrastructure/persistence/drizzle/band-track.repository'
@@ -276,18 +281,33 @@ describe.skipIf(!accessRightsDatabaseUrl)('a biblioteca inteira na trilha (Postg
     })
     await h.grantLibrary(lib.id, kid.profileId)
     const path = `/members/activity-libraries/${lib.id}/activities`
-    const page = async () =>
-      ActivityCataloguePageSchema.parse((await h.call(h.studentHeaders(kid), 'GET', path)).body)
+    // As 32 paradas do Explorador atravessam a primeira página de 20.
+    // A troca de edição precisa valer para todas, inclusive no limite entre páginas.
+    const acervo = async () => {
+      const items: ActivityCataloguePage['items'] = []
+      let cursor: ActivityCatalogueCursor | null = null
+      const maxPages = Math.ceil(trail.stops.length / ACTIVITY_CATALOGUE_PAGE_LIMIT)
+      for (let i = 0; i < maxPages; i++) {
+        const query = cursor ? `?after=${encodeURIComponent(JSON.stringify(cursor))}` : ''
+        const page: ActivityCataloguePage = ActivityCataloguePageSchema.parse(
+          (await h.call(h.studentHeaders(kid), 'GET', path + query)).body,
+        )
+        items.push(...page.items)
+        if (!page.hasMore) return items
+        cursor = page.nextCursor
+      }
+      throw new Error('A expedição contém mais páginas que o catálogo previsto.')
+    }
     const content = await h.authoring.content()
     for (const [i, stop] of trail.stops.entries()) {
       if (i === trail.stops.length - 1)
-        expect((await page()).items.some((item) => item.revisionId === revision.id)).toBe(true)
+        expect((await acervo()).some((item) => item.revisionId === revision.id)).toBe(true)
       await h.authoring.publishApproved(lib, { ...content, title: stop.title })
     }
-    const catalog = await page()
-    expect(catalog.hasMore).toBe(false)
+    const catalog = await acervo()
+    expect(catalog.some((item) => item.revisionId === revision.id)).toBe(false)
     const titles = trail.stops.map((s) => s.title).sort()
-    expect(catalog.items.map((x) => x.title).sort()).toEqual(titles)
+    expect(catalog.map((x) => x.title).sort()).toEqual(titles)
     const tracks = new DrizzleBandTrackRepository(h.db)
     const track = await tracks.create(
       'kids',
