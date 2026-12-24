@@ -522,6 +522,15 @@ async function deliverAfterSubscriptionEnd(
     version,
   )
   if (!grants) throw new EntitlementConflictError('Ciclo sem período pago depois do encerramento.')
+  // P1-10: como na entrega de sempre, biblioteca só de biblioteca publicada e vigente.
+  const libraryIds = grants.flatMap((grant) =>
+    grant.resource.kind === 'activity_library' ? [grant.resource.libraryId] : [],
+  )
+  const publishable = await lockPublishableActivityLibraries(tx, libraryIds)
+  if (libraryIds.some((id) => !publishable.has(id.toLowerCase())))
+    throw new EntitlementConflictError(
+      'A biblioteca desta compra não está publicada; a entrega precisa de revisão.',
+    )
   const current = currentVersion
     ? await tx
         .select()
