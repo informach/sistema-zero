@@ -89,6 +89,82 @@ export interface HostSession {
   close(): Promise<void>
 }
 
+/**
+ * MP-21: o ciclo de vida da página que importa à sala. `suspend`: a página vai para o cache de voltar
+ * (`pagehide` guardada) ou foi congelada (`freeze`); o socket não sobrevive, e o host o fecha já,
+ * sem saída consentida (para a sala é uma queda: o lugar fica guardado pelo prazo de volta).
+ * `resume`: a página voltou (`pageshow` do cache, `resume` ou a aba visível de novo); a volta pede
+ * admissão NOVA na hora, sem esperar a próxima espera.
+ */
+export type HostPageEvent = 'suspend' | 'resume'
+
+export interface HostPageLifecycle {
+  /** Escuta os eventos; devolve o desligamento (o host desliga ao acabar a sessão). */
+  subscribe(listener: (event: HostPageEvent) => void): () => void
+}
+
+/** O pedaço do `window` e do `document` que o host usa (o pacote não depende dos tipos do DOM). */
+interface PageEventTarget {
+  addEventListener(type: string, listener: (event: { persisted?: boolean }) => void): void
+  removeEventListener(type: string, listener: (event: { persisted?: boolean }) => void): void
+}
+interface PageWindow extends PageEventTarget {
+  readonly document?: PageEventTarget & { readonly visibilityState?: string }
+}
+
+function isPageWindow(value: unknown): value is PageWindow {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    'addEventListener' in value &&
+    typeof value.addEventListener === 'function' &&
+    'removeEventListener' in value &&
+    typeof value.removeEventListener === 'function'
+  )
+}
+
+/** A página do navegador, quando há uma (no servidor e nos testes sem DOM, nenhuma). */
+function currentPage(): PageWindow | null {
+  const candidate: unknown = Reflect.get(globalThis, 'window')
+  return isPageWindow(candidate) ? candidate : null
+}
+
+/**
+ * O ciclo de vida da página do navegador: `pagehide` guardada e `freeze` suspendem; `pageshow` do
+ * cache, `resume` e a aba visível de novo retomam. Fora do navegador, nenhum evento.
+ */
+export function browserPageLifecycle(target: PageWindow | null = currentPage()): HostPageLifecycle {
+  return {
+    subscribe(listener) {
+      if (!target) return () => {}
+      const doc = target.document
+      const onPageHide = (event: { persisted?: boolean }) => {
+        if (event.persisted) listener('suspend')
+      }
+      const onPageShow = (event: { persisted?: boolean }) => {
+        if (event.persisted) listener('resume')
+      }
+      const onFreeze = () => listener('suspend')
+      const onResume = () => listener('resume')
+      const onVisibility = () => {
+        if (doc?.visibilityState === 'visible') listener('resume')
+      }
+      target.addEventListener('pagehide', onPageHide)
+      target.addEventListener('pageshow', onPageShow)
+      doc?.addEventListener('freeze', onFreeze)
+      doc?.addEventListener('resume', onResume)
+      doc?.addEventListener('visibilitychange', onVisibility)
+      return () => {
+        target.removeEventListener('pagehide', onPageHide)
+        target.removeEventListener('pageshow', onPageShow)
+        doc?.removeEventListener('freeze', onFreeze)
+        doc?.removeEventListener('resume', onResume)
+        doc?.removeEventListener('visibilitychange', onVisibility)
+      }
+    },
+  }
+}
+
 export interface HostSessionConfig {
   /** Uma admissão nova a cada chamada (entrada e cada volta). */
   admit(signal: AbortSignal): Promise<HostAdmission>
@@ -100,6 +176,11 @@ export interface HostSessionConfig {
   sleep?: (ms: number, signal: AbortSignal) => Promise<void>
   /** Só testes: o prazo da saída consentida (padrão `LEAVE_TIMEOUT_MS`). */
   leaveTimeoutMs?: number
+  /**
+   * MP-21: a suspensão e a volta da aba. Padrão: a página do navegador (`browserPageLifecycle`);
+   * fora do navegador, nada. `null` desliga (o host fora de uma página).
+   */
+  lifecycle?: HostPageLifecycle | null
 }
 
 /**
@@ -284,6 +365,11 @@ export async function createHostSession(config: HostSessionConfig): Promise<Host
   let seq = 0
   let closing = false
   let done = false
+  /** MP-21: a página foi para o cache ou congelou; nenhuma volta sai até ela voltar. */
+  let suspended = false
+  /** Acorda a espera da volta (a página voltou: tenta já, sem esperar o resto da espera). */
+  let wake: (() => void) | null = null
+  let stopLifecycle: () => void = () => {}
   const listeners = new Set<() => void>()
   const stateListeners = new Set<(snapshot: ConfirmedSnapshot) => void>()
   const reactionListeners = new Set<(event: RoomReactionEvent) => void>()
@@ -307,6 +393,8 @@ export async function createHostSession(config: HostSessionConfig): Promise<Host
     done = true
     status = 'closed'
     connection = null
+    stopLifecycle()
+    wake?.()
     lifetime.abort()
     resolveClosed(reason)
     notify()
@@ -363,11 +451,35 @@ export async function createHostSession(config: HostSessionConfig): Promise<Host
     return config.join(admission, signal)
   }
 
+  /** A espera da volta, que a página voltando acorda (e que a suspensão prolonga até ela voltar). */
+  async function pause(delay: number) {
+    const woken = new Promise<void>((resolve) => {
+      wake = resolve
+    })
+    await Promise.race([sleep(delay, signal), woken])
+    while (suspended && !closing && !done)
+      await new Promise<void>((resolve) => {
+        wake = resolve
+      })
+    wake = null
+  }
+
+  let reconnecting = false
   async function reconnect() {
+    if (reconnecting) return
+    reconnecting = true
+    try {
+      await tryAgain()
+    } finally {
+      reconnecting = false
+    }
+  }
+
+  async function tryAgain() {
     status = 'reconnecting'
     notify()
     for (const delay of delays) {
-      await sleep(delay, signal)
+      await pause(delay)
       if (closing || done) return
       let next: HostRoomConnection
       try {
@@ -432,6 +544,32 @@ export async function createHostSession(config: HostSessionConfig): Promise<Host
   }
 
   attach(await connect())
+  // MP-21: suspensão e volta da aba. Suspensa, o socket fecha já (o lugar fica guardado pela sala) e
+  // nenhuma volta sai; de volta, a admissão nova sai na hora.
+  const lifecycle = config.lifecycle === undefined ? browserPageLifecycle() : config.lifecycle
+  if (lifecycle)
+    stopLifecycle = lifecycle.subscribe((event) => {
+      if (closing || done) return
+      if (event === 'suspend') {
+        if (suspended) return
+        suspended = true
+        const current = connection
+        if (current) {
+          connection = null
+          try {
+            current.terminate()
+          } catch (error) {
+            console.error('[multiplayer] o socket da sala não fechou na suspensão', error)
+          }
+          void reconnect()
+        }
+        return
+      }
+      const wasSuspended = suspended
+      suspended = false
+      if (wake) wake()
+      else if (wasSuspended && !connection) void reconnect()
+    })
   if (config.signal) {
     if (config.signal.aborted) void close()
     else config.signal.addEventListener('abort', () => void close(), { once: true })
