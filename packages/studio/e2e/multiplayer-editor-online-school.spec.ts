@@ -246,10 +246,8 @@ test('a sala da turma: abre no Estúdio da aula, o colega entra, a outra turma n
     { generation },
     outra.sessionId,
   )
-  console.log(`[ensaio] ambiente Python da outra turma: ${JSON.stringify(python)}`)
-  expect([403, 404], `ambiente Python da outra turma: ${JSON.stringify(python)}`).toContain(
-    python.status,
-  )
+  // Sem lugar na sala, o serviço não entrega o jogo dela (nem para o ambiente Python).
+  expect(python).toEqual({ status: 403, code: 'SPACE_FORBIDDEN' })
   await expect(requests).not.toContainText(outra.pupil.nickname)
 
   // A escola tira o colega: ele vê o aviso, e a sala segue com a autora.
@@ -262,7 +260,9 @@ test('a sala da turma: abre no Estúdio da aula, o colega entra, a outra turma n
     timeout: 30_000,
   })
 
-  // A escola encerra a sala: a autora vê a sala fechada no Estúdio da aula.
+  // A escola encerra a sala: a autora vê no Estúdio da aula que a sala foi encerrada (por outra
+  // pessoa: a fase é a da sala que acabou sem ela pedir, como na sala da família).
   await ensaio(`/ensaio/escola/encerrar?sala=${opened.roomId}`)
-  await expect(room).toHaveAttribute('data-phase', 'closed', { timeout: 30_000 })
+  await expect(room).toHaveAttribute('data-phase', 'failed', { timeout: 30_000 })
+  await expect(room).toContainText('A sala foi encerrada.')
 })
