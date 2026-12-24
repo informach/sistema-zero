@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '8a2ed4edb7bb77897c4a3bdbdf976f2e8ecf7577'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '1be1d8dbb98928f23c9d6984bba886d1e9115664'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -28,6 +28,13 @@ jobs:
             packages
             patches
       - uses: ./.github/actions/setup-railway
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - name: Preparar adaptador privado do Admin
+        run: |
+          bun install --frozen-lockfile --ignore-scripts
+          bun build packages/admin/src/server/r2.ts --target node --format cjs --conditions react-server --minify --outfile /tmp/admin-catalogo.cjs
       - name: Jogos do Explorador em staging
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
