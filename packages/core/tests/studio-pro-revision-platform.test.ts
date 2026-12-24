@@ -114,7 +114,13 @@ describe('as cópias publicadas do motor são a lista de todo host', () => {
     expect(Object.keys(STUDIO_PRO_PLATFORM_FILES).sort()).toEqual([
       'public/sz-ext/game-2d-advanced.js',
       'public/sz-ext/game-2d.js',
+      'src/converted/sz-ext/game-3d-advanced.js',
+      'src/converted/sz-ext/game-3d.js',
+      'src/converted/sz-ext/world-3d.js',
     ])
+    const hashes = Object.values(STUDIO_PRO_PLATFORM_FILES).flat()
+    expect(new Set(hashes).size).toBe(hashes.length)
+    for (const digest of hashes) expect(digest).toMatch(/^[a-f0-9]{64}$/)
     for (const id of STUDIO_PRO_ENGINE_EXTENSION_IDS) {
       const accepted = STUDIO_PRO_PLATFORM_FILES[studioProEngineCopyPath(id)] ?? []
       expect(new Set(accepted)).toEqual(
