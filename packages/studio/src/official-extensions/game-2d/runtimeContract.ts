@@ -19,6 +19,7 @@ export interface GameTwoDPointer {
 }
 
 export interface GameTwoDImageHandle {
+  assetName?: string
   img: HTMLImageElement | null
   loaded: boolean
   failed: boolean
@@ -399,6 +400,7 @@ export interface GameTwoDSpriteApi {
     y: number,
     width: number,
     height: number,
+    carinha?: string,
   ): void
   setStateAnimation(
     sprite: GameTwoDSprite,

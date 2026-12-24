@@ -129,7 +129,8 @@ export function composeGameTwoDSpritesRuntime(nativeHost: boolean): string {
 
   /**
    * Carrega uma imagem por NOME do asset (do manifesto) ou por URL/dataUrl direta.
-   * Devolve um handle { img, loaded, url } cacheado por URL. Defensivo: nunca lança
+   * O cache usa o nome ou a URL de entrada. Duas folhas com os mesmos pixels podem ter
+   * carinhas diferentes. Defensivo: nunca lança
    * e nunca bloqueia — "loaded" vira true no onload.
    */
   function loadImage(source) {
@@ -141,8 +142,8 @@ export function composeGameTwoDSpritesRuntime(nativeHost: boolean): string {
     if (!known && source.indexOf('/') === -1 && source.indexOf(':') === -1) {
       warnOnce('img:' + source, 'a imagem "' + source + '" não está no projeto. Confira o nome em "Imagens" (maiúsculas e espaços contam).');
     }
-    if (imageCache[url]) return imageCache[url];
-    /** @type {{ img: HTMLImageElement | null, loaded: boolean, failed: boolean, url: string }} */
+    if (imageCache[source]) return imageCache[source];
+    /** @type {{ img: HTMLImageElement | null, loaded: boolean, failed: boolean, url: string, assetName: string }} */
     var handle = { img: null, loaded: false, failed: false, url: url, assetName: known ? source : '' };
     try {
       var im = new Image();
@@ -151,7 +152,7 @@ export function composeGameTwoDSpritesRuntime(nativeHost: boolean): string {
       im.onerror = function () { handle.loaded = false; handle.failed = true; warnOnce('imgerr:' + url, 'não consegui carregar a imagem "' + source + '".'); };
       im.src = url;
     } catch (e) {}
-    imageCache[url] = handle;
+    imageCache[source] = handle;
     return handle;
   }
 
@@ -615,6 +616,7 @@ export function composeGameTwoDSpritesRuntime(nativeHost: boolean): string {
   /**
    * Desenha UM quadro (índice) de uma spritesheet na posição/tamanho dados.
    * Placeholder cinza se a imagem ainda não carregou.
+   * @param {string} [carinha] Expressão da folha do Pinta, quando houver.
    */
   function drawFrame(ctx, sheet, index, x, y, width, height, carinha) {
     if (!ctx) return;

@@ -1,5 +1,4 @@
 import { ValidationError } from '@sistemazero/core/errors'
-import type { FaiscaGameMomento } from '@sistemazero/core/learning'
 import {
   CENA_DEEDS,
   CENA_EVENTS,
@@ -8,6 +7,8 @@ import {
   EXECUTION_KEYS,
   EXECUTION_LIMITS,
   type ExecutionStepValidationContext,
+  FAISCA_GAME_MOMENTOS_MAX,
+  type FaiscaGameMomento,
   GAME_CAUSALITY_STEPS,
   isExecutionJson,
   isExecutionStep,
@@ -730,7 +731,7 @@ export const InteractiveBlockSchema = t.Object({
             t.Record(t.String(), t.Unknown()),
           ),
         }),
-        { minItems: 1, maxItems: 3 },
+        { minItems: 1, maxItems: FAISCA_GAME_MOMENTOS_MAX },
       ),
     }),
   ]),

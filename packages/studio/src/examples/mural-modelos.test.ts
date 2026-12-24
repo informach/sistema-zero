@@ -30,10 +30,12 @@ for (const kit of [
     const { id: _id, createdAt: _created, updatedAt: _updated, ...game } = project
     expect(game.assets ?? []).toHaveLength(0)
     expect(game.installedExtensions).toHaveLength(0)
+    const modelo = modelosDoMural.find(([title]) => title === kit.name)
+    if (!modelo) throw new Error(`Modelo ausente na lista do Mural: ${kit.name}`)
     expect(
       createHash('sha256')
         .update(canonicalJson(JSON.parse(JSON.stringify(game))))
         .digest('hex'),
-    ).toBe(modelosDoMural.find(([title]) => title === kit.name)?.[1])
+    ).toBe(modelo[1])
   })
 }
