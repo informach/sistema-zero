@@ -32,21 +32,21 @@
       "qualified": [
         {
           "variant": "sem-cenario-molda",
-          "sha256": "804e3e3df856f8ccb5498d356cf8fcf59ca78983ab3e5b94d4f9d76c488ff534"
+          "sha256": "5ca67cf75fd6530bc511bf37c7871c58dbb472ab766b82a64d5bbe2402619f15"
         },
         {
           "variant": "sem-kit-plataforma+sem-cenario-molda",
-          "sha256": "d64e11e73f025fde3701118fbfde4377378ea5990557663ac12a021aa05df544"
+          "sha256": "5c73bab05adb17a7219810cabc9f84fecbe3cbaade0ca4ce0c88bf5c46d7ca69"
         }
       ],
       "scene": [
         {
           "variant": "completo",
-          "sha256": "19c0abd5a186684e00c54a4154eade845ae2837e53754064678b5c7e27962fb9"
+          "sha256": "18be8f03832a291ebbc543c1b4dcf38646c295faa2f2e2afb9355e6c3670df78"
         },
         {
           "variant": "sem-kit-plataforma",
-          "sha256": "595976145355a73a254680cce06c682de2cffa952013263a6a6b025247dc8924"
+          "sha256": "9100dae0514c119927bdcf4b7953e400a423c63b808136c12e74b409d19249ab"
         }
       ]
     },
@@ -54,13 +54,13 @@
       "qualified": [
         {
           "variant": "sem-cenario-molda",
-          "sha256": "c3c019c5be860f08b53ee65b8871dcaf9e2e43524708c043d162bd75befcf862"
+          "sha256": "f89f9b8e0421f78b00e521d8ccb67193a0d6d37e814e7211bc7998134428a9a8"
         }
       ],
       "scene": [
         {
           "variant": "completo",
-          "sha256": "1caab7e1708e2734f0512f18398e002b6b268ff37ee6d18acb914ced577c260b"
+          "sha256": "112bc528f27264bcf3c54c8888e5c38f025ce6af8912ef3305f2e993f6da0786"
         }
       ]
     },
@@ -68,13 +68,13 @@
       "qualified": [
         {
           "variant": "sem-cenario-molda",
-          "sha256": "c0a681014453fe92c419f4a5ce2db6e67bb0d45dbbe7ed07d60520ab2e5cb783"
+          "sha256": "488902ab4569e6e89f75a4a4f3b84f1ef53277c5da7eb1c8991c45a653762e44"
         }
       ],
       "scene": [
         {
           "variant": "completo",
-          "sha256": "a03ce80daa149c026e8b5b69ac6c3c6d1c3d8d6118d78ecd4a865878bcaa9931"
+          "sha256": "16b58ee035d26d3995aa0d717684ab3d95bbf0b9dfa61106df9f074e10630215"
         }
       ]
     }
