@@ -8,6 +8,8 @@ export const SEM_RE = FX.slice(0, 5)
 export const desdeF = (a, b = 'realizador') => FX.filter((f) => desde(f, a) && ate(f, b))
 /* ── ícones que faltam no conjunto comum ── */
 export const D = {
+  'minimize-2': '<path d="m14 10 7-7M20 10h-6V4M3 21l7-7M4 14h6v6"/>',
+  compartilhar: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.600 13.500 6.800 4M15.400 6.500l-6.800 4"/>',
   'arrow-up': '<path d="M12 20V4M5 11l7-7 7 7"/>', 'arrow-down': '<path d="M12 4v16M5 13l7 7 7-7"/>', 'user-round': '<circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>', paintbrush: '<path d="m14.600 17.900-10.700-2.900M18.400 2.600a1 1 0 0 1 3 3L17.400 9.600a1 1 0 0 0 0 1.400l.9.9a2.400 2.400 0 0 1 0 3.400l-.9.9a1 1 0 0 1-1.400 0L7.800 8a1 1 0 0 1 0-1.400l.9-.9a2.400 2.400 0 0 1 3.400 0l.9.9a1 1 0 0 0 1.400 0z"/><path d="M9 8c-1.800 2.700-4 3.500-6.600 3.800a.5.5 0 0 0-.3.8l7.300 8.900a1 1 0 0 0 1.200.2C12.700 20.300 16 16.800 16 15"/>',
   balde: '<path d="M4 11 11 4l7 7-7 7z"/><path d="M4 11h14"/><path d="M20 15s2 2.500 2 3.600a2 2 0 0 1-4 0c0-1.100 2-3.600 2-3.600z"/>', formas: '<circle cx="7" cy="7" r="4"/><rect x="13" y="13" width="8" height="8" rx="1.500"/><path d="M17 3l4 7h-8z"/>', apagar: '<path d="M8 20h12"/><path d="M4.500 14.500 14 5a2 2 0 0 1 2.800 0l2.700 2.700a2 2 0 0 1 0 2.800L11 19H8.500z"/><path d="M9 10l5 5"/>',
   cursor: '<path d="M5 3l14 8-6.200 1.700L10 19z"/>', linha: '<path d="M5 19 19 5"/>', gota: '<path d="m12.500 7.500 4 4M11 9l-7 7v4h4l7-7"/><path d="m14 6 2-2a2.500 2.500 0 0 1 4 3.600L17.500 10z"/>', pontos: '<path d="M6 18C6 8 18 16 18 6"/><rect x="3.500" y="16" width="5" height="5" rx="1"/><rect x="15.500" y="3" width="5" height="5" rx="1"/>', caneta: '<path d="m12 19 7-7 3 3-7 7z"/><path d="m18 13-1.500-7.500L2 2l3.500 14.500L13 18z"/><path d="m2 2 7.600 7.600"/><circle cx="11" cy="11" r="1.800"/>',
@@ -72,9 +74,9 @@ const qdN = (i, a, pal) => pal ? `<button type="button" class="ou" style="min-he
 /** Botão da barra no tablet: o desenho em cima e a palavra embaixo. */
 const bT = (t, i, on) => `<button type="button" class="ou${on ? ' escolhido' : ''}" aria-expanded="${!!on}" style="min-height:var(--fx-toque);min-width:var(--fx-toque);padding:3px 7px;border-radius:var(--fx-raio);color:var(--sz-ink);flex-direction:column;gap:2px;font-size:13px;line-height:1">${ico(i, 21)}${t}</button>`
 /** car: mostra Carinhas. ab: painel aberto. px: troca os painéis da faixa. zappy: a ajuda da ferramenta é o Zappy. mais: o menu "Mais opções". */
-export const barra = (f, { t, m = '', car, ab, px, meio = '', vo, guarda, fim, pronto, zappy, mais, ajudaBt = 1, emp } = {}, w = 1440) => {
+export const barra = (f, { t, m = '', car, ab, px, meio = '', vo, guarda, fim, pronto, zappy, mais, ajudaBt = 1, emp, ult } = {}, w = 1440) => {
   const ps = px ?? PAINEIS[f] ?? [], ap = w < 1300 || emp, re = f === 'realizador' && w > 1300, qd = (i, a, pal) => emp && pal && w > 1300 ? bT(a, i) : qdN(i, a, pal)
-  return barraEditor(f, { vo, guarda, pronto, t: `<span class="linha" style="gap:10px;flex-wrap:nowrap">${m}${t}${w < 1300 ? '' : `<button type="button" aria-label="Mudar o nome" style="border:0;background:transparent;display:grid;place-items:center;width:38px;height:44px;margin-left:-8px;color:var(--sz-ink-muted)">${ic('pencil', 18)}</button>`}</span>`, meio: (car ? carinhasB(f) : '') + meio,
+  return barraEditor(f, { vo, guarda, pronto, ult, t: `<span class="linha" style="gap:10px;flex-wrap:nowrap">${m}${t}${w < 1300 ? '' : `<button type="button" aria-label="Mudar o nome" style="border:0;background:transparent;display:grid;place-items:center;width:38px;height:44px;margin-left:-8px;color:var(--sz-ink-muted)">${ic('pencil', 18)}</button>`}</span>`, meio: (car ? carinhasB(f) : '') + meio,
     dir: `${ps.map(([a, i]) => ap ? bT(a, i, a === ab) : bP(a, i, a === ab)).join('')}${zappy ? ap ? bT('Zappy', 'sparkles') : bP('Zappy', 'sparkles') : ''}${qd('accessibility', 'Apoios', re)}${zappy || !ajudaBt ? '' : f === 'explorador' && w > 1300 ? ajuda('Me ajuda') : qd('circle-help', f === 'explorador' ? 'Me ajuda' : 'Como fazer', re && !mais)}${qd('undo-2', 'Desfazer', re)}${qd('redo-2', 'Refazer', re)}${mais ? qd('ellipsis', re ? 'Mais' : 'Mais opções', re) : ''}${fim ?? ''}` }, w)
 }
 /** O editor inteiro: barra, instrumentos, trabalho, coluna e rodapé. h = altura da janela. */
@@ -121,3 +123,8 @@ export const vista = (ps, qual, { q = 8, alt = 6, frag = '' } = {}) => { const o
 /** Título de painel que abre e fecha. */
 export const dobra = (t, x, { dir = '', ab = 1 } = {}) => `<section style="border-bottom:2px solid var(--sz-line);padding:6px 14px ${ab ? 14 : 6}px 16px"><div class="linha" style="gap:4px;flex-wrap:nowrap;min-height:46px"><h2 class="d" style="font-size:calc(var(--fx-texto)*1.080)">${t}</h2><span class="solto linha" style="gap:2px;flex-wrap:nowrap">${dir}${bi(ab ? 'chevron-up' : 'chevron-down', ab ? `Fechar ${t}` : `Abrir ${t}`)}</span></div>${ab ? x : ''}</section>`
 export const NOTA_RE = 'É a ferramenta original, já com as funções novas: os mesmos instrumentos e painéis, com o desenho da plataforma.'
+
+/** Parar é vermelho em todas as faixas. */
+export const parar = () => `<button type="button" class="bt" style="--c:var(--cor-vermelho);--g:var(--cor-vermelho-degrau)">${ico('parar')}<span>Parar</span></button>`
+/** Compartilhar é amarelo, como no app: a última coisa a fazer com um jogo pronto. so: só o ícone. */
+export const compartilhar = (so, e = '') => `<button type="button" class="bt ${e}"${so ? ' aria-label="Compartilhar"' : ''} style="--c:var(--cor-amarelo);--g:var(--cor-amarelo-degrau);--t:var(--sz-ink)">${ico('compartilhar', 0, 2.8)}${so ? '' : '<span>Compartilhar</span>'}</button>`

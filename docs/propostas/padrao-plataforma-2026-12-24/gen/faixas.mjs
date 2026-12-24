@@ -31,6 +31,8 @@ export const REGUA = {
   margem: ['--fx-margem', 'Margem da página no computador', [52, 48, 44, 40, 40, 38, 36]],
   menu: ['--fx-menu', 'Largura do menu', [276, 268, 260, 252, 240, 236, 232]],
   janela: ['--fx-janela', 'Largura da janela', [880, 736, 680, 640, 600, 600, 600]],
+  janelaG: ['--fx-janela-g', 'Janela larga: duas colunas, comparar ou escolher', [1000, 960, 900, 860, 800, 800, 800]],
+  janelaX: ['--fx-janela-x', 'Janela inteira: materiais e galerias', [1240, 1240, 1240, 1240, 1240, 1240, 1240]],
   titulo: ['--fx-titulo', 'Título da página', [56, 48, 44, 42, 38, 36, 34]],
   secao: ['--fx-secao', 'Título de parte da página', [36, 32, 28, 26, 24, 23, 22]],
   cartao: ['--fx-cartao', 'Nome no cartão', [24, 22, 21, 20, 19, 19, 18]],
@@ -53,6 +55,7 @@ export const SUPERFICIES = [
   S('menu', 'Fundo do menu e da barra do celular.', '#121a30'),
   S('menu-ativo', 'Fundo do item aberto no menu.', '#1b2540'),
   S('menu-marca', 'Contorno do item aberto no menu.', '#6e9bff'),
+  S('menu-foto', 'Círculo da foto na conta do menu.', '#3a4a75'),
   S('menu-texto', 'Nome dos itens do menu.', '#cbd4e8'),
   S('menu-texto-ativo', 'Nome do item aberto no menu.', '#ffffff'),
 ]

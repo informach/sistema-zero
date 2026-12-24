@@ -1,0 +1,37 @@
+/** O Estúdio do Explorador, escolhido por ela em 24/12/2026: gavetas, blocos e palco são os de hoje (foto, gen/estudio-junto.py);
+    o lado do jogo fica claro, com a palavra dentro dos botões e personagens e cenários grandes.
+    Tudo aqui cabe no código que já existe:
+      zoom, centralizar e lixeira  controles do próprio Blockly, vestidos em blockly/workspaceControls.ts (prova: provas/botoes-blockly.mjs)
+      Rodar, Parar, Começo, estrelas  a barra do palco, em cena-viva/runtimeStage.ts
+      o aviso  UmaMudancaUmTeste, em cima do palco, no ClassicStage
+      personagens e cenários  CenaArrumacao.tsx e o CSS dela */
+import { img, botao, outro, ouvir, selo } from './telas.mjs'
+import { ico, fz, parar } from './t9-kit.mjs'
+const T = 52
+const cartao = (t, fig, on, h) => `<button type="button" aria-pressed="${!!on}" style="border:0;padding:5px;border-radius:16px;min-width:0;background:${on ? 'var(--acao-suave)' : 'var(--sz-ground)'};${on ? 'box-shadow:0 0 0 3px var(--sz-action);' : ''}font-weight:900;font-size:17px;color:var(--sz-ink)"><span style="display:grid;place-items:center;height:${h}px;overflow:hidden;border-radius:12px;background:#fff">${fig}</span><span style="display:block;padding-top:3px;line-height:1.2">${t}</span></button>`
+const est = (on) => `<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.500.9-4.700 4.600 1.100 6.500L12 17.400l-5.800 3.100 1.100-6.500L2.600 9.400l6.500-.9z" fill="${on ? '#ffbf2b' : '#fff'}" stroke="#c98500" stroke-width="1.800" stroke-linejoin="round"/></svg>`
+/** Os quatro botões da mesa, no canto de baixo. */
+export const controles = (st = 'right:30px;bottom:26px') => `<div role="group" aria-label="Ver os blocos" style="position:absolute;${st};display:flex;flex-direction:column;gap:9px">${[['mira', 'Achar os blocos'], ['lupaMais', 'Aumentar'], ['lupaMenos', 'Diminuir'], ['trash-2', 'Lixeira']].map(([i, a]) => fz('', i, { a, st: `width:${T}px;min-height:${T}px;` })).join('')}</div>`
+export const ladoBlocos = (foto, w, h, x = controles()) => `<div style="flex:none;position:relative;width:${w}px;height:${h}px">${img(foto, 'display:block;width:100%;height:100%', 'As gavetas e os blocos do jogo')}${x}</div>`
+const CENAS = [['Praia', 'cv-praia'], ['Floresta', 'cv-floresta'], ['Noite', 'cv-noite'], ['Lagoa', 'cv-lagoa']]
+/** e: estado. arte: a foto do palco. palco: largura do palco. quem: [nome, arte], o primeiro é o escolhido. por: recado por cima do palco. aba: dentro da aula, na aba Jogo, sem o título. */
+export const ladoJogo = ({ w = 632, h = 820, e = 'Parado', arte = 'l-palco', palco, msg, quem = [['Zappy', 'an-happy']], cena = 'Praia', estrelas = 0, por = '', tirar = 'Tirar o Zappy', versoes = 1, trazer = 1, aba, alto } = {}) => {
+  const p = w < 600, ch = alto ?? (p ? 46 : 58), roda = e !== 'Parado', S = { Parado: ['var(--sz-ground-alt)', 'var(--sz-ink)', 'square'], Rodando: ['var(--guardado-suave)', 'var(--guardado-texto)', 'play'] }[e] ?? ['#ffe0dd', '#a32018', 'x']
+  const estr = `<span class="solto linha" role="img" aria-label="Estrelas: ${estrelas} de 3" style="gap:1px;flex-wrap:nowrap;font-weight:900;font-size:21px">${[1, 2, 3].map((k) => est(k <= estrelas)).join('')}<span style="padding-left:4px">${estrelas}</span></span>`
+  const mais = ico('plus', 30, 3), grade = (x) => `<div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:${p ? 8 : 10}px">${x}</div>`, fig = (a) => img(a, `display:block;width:100%;height:${ch - 6}px;object-fit:contain`)
+  const bt = (x) => p ? x.replace(/class="bt([^"]*)" style="/g, 'class="bt$1" style="padding:0 14px;gap:7px;') : x
+  return `<aside aria-label="Jogo" style="flex:none;width:${w}px;height:${h}px;background:var(--sz-surface);${aba ? '' : 'box-shadow:-2px 0 0 var(--sz-line);'}display:flex;flex-direction:column;gap:${p ? 8 : 10}px;padding:10px ${p ? 18 : 26}px 12px">
+${aba ? '' : `<div class="linha" style="gap:10px;flex-wrap:nowrap"><h2 class="d t3">Jogo</h2>${selo(e, ...S)}<span class="solto linha" style="gap:8px;flex-wrap:nowrap">${p ? fz('', 'palco', { a: 'Jogo maior' }) : fz('Jogo maior', 'palco')}${fz('', 'maximize-2', { a: 'Tela cheia' })}</span></div>`}
+<div class="linha" role="status" style="gap:10px;flex-wrap:nowrap;padding:3px 5px 3px 14px;border-radius:16px;background:var(--${msg || roda ? 'sz-ground' : 'quase-suave'})"><p style="flex:1;font-weight:900;font-size:18px;line-height:1.25">${msg ?? (roda ? 'Mude uma coisa e aperte Rodar.' : 'Você mudou 1 coisa. Aperte Rodar.')}</p>${ouvir(1)}${versoes ? fz('', 'history', { a: 'Voltar a uma versão' }) : ''}</div>
+<div class="linha" style="gap:${p ? 8 : 12}px;flex-wrap:nowrap">${bt(botao('verde', 'flag', 'Rodar') + parar() + outro('Começo', 'rotate-ccw'))}${p ? '' : estr}</div>
+<div style="position:relative;width:${palco ? palco + 'px' : '100%'};margin:0 auto;border-radius:16px;overflow:hidden">${img(arte, 'display:block;width:100%')}${p ? `<span style="position:absolute;right:8px;top:8px;padding:3px 10px 3px 6px;border-radius:99px;background:#fff">${estr}</span>` : ''}${por}</div>
+<section style="display:flex;flex-direction:column;gap:6px"><div class="linha" style="gap:8px;flex-wrap:nowrap"><h3 class="d" style="font-size:20px">Personagens</h3><span class="solto linha" style="gap:8px;flex-wrap:nowrap">${ouvir(1)}<button type="button" class="ou" style="color:#a32018">${ico('trash-2')}<span>${tirar}</span></button></span></div>${grade(quem.map(([t, a], i) => cartao(t, fig(a), !i, ch)).join('') + cartao('Pôr', mais, 0, ch))}</section>
+<section style="display:flex;flex-direction:column;gap:6px"><h3 class="d" style="font-size:20px">Cenários</h3>${grade(CENAS.map(([t, a]) => cartao(t, img(a, 'display:block;width:100%;height:100%;object-fit:cover'), t === cena, ch)).join('') + (trazer ? cartao('Trazer', mais, 0, ch) : ''))}</section></aside>` }
+/** A barra do Estúdio dentro da aula: Apoios, Ouvir, nome, Guardado, desfazer, refazer e Mais opções. fim: os botões da aula, na mesma linha quando ele ocupa a tela toda. */
+export const barraAula = (nome, { st = '', fim = '', cheia } = {}) => `<header class="linha" style="gap:${cheia ? 10 : 8}px;flex-wrap:nowrap;padding:${cheia ? '10px 18px' : '8px 10px'};background:var(--sz-surface);box-shadow:0 2px 0 var(--sz-line);position:relative">${fz('', 'accessibility', { a: 'Apoios' })}${cheia ? ouvir(1) : ''}<b class="d" style="font-size:${cheia ? 24 : 20}px;white-space:nowrap">${nome}</b>${st}<span class="solto linha" style="gap:${cheia ? 10 : 8}px;flex-wrap:nowrap">${fz('', 'undo-2', { a: 'Desfazer' })}${fz('', 'redo-2', { a: 'Refazer' })}${fz('', 'ellipsis', { a: 'Mais opções' })}${fim}</span></header>`
+/** Os botões que a aula põe no Estúdio. Enviar meu projeto é azul, como hoje, em todas as faixas. */
+export const acoesAula = ({ cheia, f, de = 'Enviar meu projeto', off } = {}) => { const e = f === 'explorador' && !cheia, st = e ? 'padding:0 .5em;' : ''
+  const x = fz('Recomeçar', 'rotate-ccw', { st }) + fz(cheia ? 'Reduzir' : 'Expandir', cheia ? 'minimize-2' : 'maximize-2', { st }) + botao('azul', 'send', de, { e: off ? 'desligado' : '' })
+  return e ? `<span class="linha" style="gap:8px;flex-wrap:nowrap">${x.replace(/class="bt([^"]*)" style="/, 'class="bt$1" style="padding:0 14px;gap:7px;')}</span>` : x }
+/** O jogo de O robô explorador, usado nas telas de dentro da aula. */
+export const ROBO = { quem: [['Robô', 'cv-robo'], ['Cachorro', 'cv-cachorro'], ['Foguete', 'cv-foguete']], cena: 'Floresta', tirar: 'Tirar o robô', versoes: 0 }
