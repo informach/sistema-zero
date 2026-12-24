@@ -627,6 +627,14 @@ com120s e o job com20min. O fluxo padrão local continua build+preview no mesmo 
 - O Estúdio da aula não tem a loja: no jogo JavaScript cujo motor abre a sala e ainda sem o
   Multiplayer, a aba aparece e oferece "Pôr o Multiplayer" (`installExtension`); outro motor mostra
   "Este motor ainda não abre a sala online."; no Python sem o Multiplayer, a aba não aparece.
+  Vale nos formatos 2 e 3 do documento (ver abaixo).
+- ⚠️ **O compilador das regras lê o JavaScript do formato 2** (`compiler/document.ts`, 24/12/2026):
+  o Estúdio ainda grava o JavaScript no formato 2 (`createBlankProjectSnapshot`), e é nele que a
+  criança põe o Multiplayer. O compilador (servidor, laboratório e porta da publicação) lê o formato
+  3 pelo `StudioProjectDocumentSchema` e o JavaScript do 2 como está, sem conversão nem gravação; a
+  sala leva o jogo como foi guardado. A conversão de `project-migrations/multiplayer.ts` NÃO serve
+  aqui: exige uma release JavaScript de catálogo aprovado (não existe; os catálogos só têm Python) e
+  recusaria o motor instalado numa versão fora dela. Recibo: `docs/qa/multiplayer/FORMATO-2-SALA-20261224.md`.
 - Ensaio no navegador: `e2e/multiplayer-editor-online-school.spec.ts`
   (`playwright.multiplayer-online-school.config.ts`). A autora abre a sala pela página REAL do
   Estúdio da aula do tablet no app Kids (não pelo playground), depois de pôr o Multiplayer; os alunos
