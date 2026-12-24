@@ -35,10 +35,14 @@ function watch(page: Page, who: string) {
       logs.push(`[${who}] ${message.text()}`)
   })
   page.on('pageerror', (error) => logs.push(`[${who}] erro da página: ${error.message}`))
-  page.on('response', (response) => {
+  // As recusas do BFF com o código (o corpo é só o `{error: {code, message}}` do app).
+  page.on('response', async (response) => {
     const path = new URL(response.url()).pathname
-    if (path.startsWith('/api/') && response.status() >= 400)
-      logs.push(`[${who}] ${response.request().method()} ${path} → ${response.status()}`)
+    if (!path.startsWith('/api/') || response.status() < 400) return
+    const body = await response.text().catch(() => '')
+    logs.push(
+      `[${who}] ${response.request().method()} ${path} → ${response.status()} ${body.slice(0, 300)}`,
+    )
   })
 }
 
