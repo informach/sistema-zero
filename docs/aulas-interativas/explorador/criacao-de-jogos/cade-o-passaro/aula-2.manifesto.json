@@ -13,7 +13,7 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Escolha o pássaro. Ponha o Começar e, em Jeito, o Aparecer. Toque no olho e escolha o riscado. Aperte Rodar. Funcionou? Toque em Verificar projeto."
+        "text": "Escolha o pássaro embaixo do palco. Em Quando, toque no Começar. Em Jeito, toque no Aparecer. Toque no olho do bloco e escolha o riscado. Aperte Rodar. Funcionou? Toque em Verificar projeto."
       }
     },
     {
@@ -30,14 +30,14 @@
     },
     {
       "key": "video-parte-6",
-      "plannedVideo": "Título: O susto do seu jeito\n\nO esconde-esconde está pronto! Eu levo o maior susto! O pássaro também pode mostrar o que sente. Eu toco no Pular do pássaro e ponho a Carinha embaixo. E no Esperar, eu escolho se é pouco ou bastante tempo. Com bastante tempo, o susto fica maior ou menor? Se quiser um desafio extra, faça o pássaro aparecer em outro lugar. Agora é a sua vez! Toque no Pular do pássaro. Na gaveta roxa, toque na Carinha. Escolha a carinha que você quiser. Aperte Rodar e brinque. Quando gostar do resultado, toque em Enviar meu projeto. Depois, toque em Enviar. Este esconde-esconde quem fez foi você!\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a02-p06). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/cade-o-passaro.storyboard.md."
+      "plannedVideo": "Título: O susto do seu jeito\n\nO esconde-esconde está pronto! Eu levo o maior susto! O pássaro também pode mostrar o que sente. Eu toco no Pular do pássaro. Abro a gaveta roxa e pego a Carinha. E escolho a cara de surpresa. E no Esperar, eu escolho se é pouco ou bastante tempo. Com bastante tempo, o susto fica maior ou menor? Experimente dos dois jeitos! Se quiser um desafio extra, faça o pássaro aparecer em outro lugar. Agora é a sua vez! Toque no Pular do pássaro. Na gaveta roxa, toque na Carinha. Escolha a carinha que você quiser. Aperte Rodar e espere o pássaro voltar. Depois, toque nele! Quando gostar do resultado, toque em Enviar meu projeto. Depois, toque em Enviar. Este esconde-esconde quem fez foi você!\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a02-p06). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/cade-o-passaro.storyboard.md."
     },
     {
       "key": "ponte-parte-6",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Toque no Pular do pássaro. Em Jeito, toque na Carinha. Escolha a que você quiser. Se quiser, mude o Esperar. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar."
+        "text": "Toque no Pular do pássaro. Em Jeito, toque na Carinha. Escolha a que você quiser. Se quiser, mude o Esperar. Aperte Rodar, espere o pássaro voltar e toque nele. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar."
       }
     },
     {

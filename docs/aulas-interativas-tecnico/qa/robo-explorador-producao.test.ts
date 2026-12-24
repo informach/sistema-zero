@@ -27,7 +27,8 @@ function pecas(parte: number): Peca[] {
 }
 
 // O bloco da gaveta e as casas do palco têm o lugar conferido na captura; aqui basta o alvo do toque.
-const BLOCO = [112, 155, 350, 90]
+const BLOCO = [140, 147, 317, 90]
+const PULAR = [140, 269, 162, 86]
 const TOQUES: Record<number, (string | number[])[]> = {
   2: [
     'escolhida-quando',
@@ -51,9 +52,13 @@ const TOQUES: Record<number, (string | number[])[]> = {
     'escolhida-mover',
     BLOCO,
     'botao-rodar',
+    'campo-casas-casas-2',
+    'item-casas-2-3',
+    'botao-rodar',
     'escolhida-mover',
     BLOCO,
     'campo-casas-casas-2',
+    'item-casas-2-3',
     'botao-rodar',
     'botao-verificar',
   ],
@@ -78,12 +83,18 @@ const TOQUES: Record<number, (string | number[])[]> = {
     'botao-comeco',
     'palco',
     'botao-rodar',
-    'campo-seta-setas-baixo-3',
-    'item-setas-baixo-3-2-cima',
+    'botao-comeco',
+    'campo-casas-casas-quatro-2',
+    'item-casas-quatro-2-2',
     'botao-rodar',
     'escolhida-mover',
+    PULAR,
+    'botao-rodar',
     'botao-comeco',
     'palco',
+    'botao-rodar',
+    'campo-seta-setas-baixo-3',
+    'item-setas-baixo-3-2-cima',
     'botao-rodar',
     'botao-enviar',
     'botao-confirmar',
@@ -94,9 +105,28 @@ describe('O robô explorador · da narração até o toque no player', () => {
   test('cada pergunta de pensar tem pausa, e a resposta vem depois dela', () => {
     const perguntas = clipes
       .flatMap((c) => c.linhas)
-      .filter((l) => l.poses.some(([, , tempo]) => tempo === 3))
+      .filter((l) => l.funcao === 'dar tempo de pensar')
     expect(perguntas.length).toBe(5)
-    for (const l of perguntas) expect(falaLimpa(l.ancora).trim()).toMatch(/\?$/)
+    for (const l of perguntas) {
+      expect(l.poses.some(([, , tempo]) => (tempo ?? 0) >= 3)).toBe(true)
+      expect(falaLimpa(l.ancora).trim()).toMatch(/\?$/)
+    }
+  })
+  test('na vez da criança, cada passo tem o tempo de ver', () => {
+    for (const clipe of clipes) {
+      const vez = clipe.linhas.findIndex((l) => /sua vez/.test(l.ancora))
+      if (vez < 0) continue
+      const passos = clipe.linhas.slice(vez + 1).filter((l) => !/Verificar|planejou/.test(l.ancora))
+      expect(passos.length).toBeGreaterThan(2)
+      const semTempo = passos.filter((l) => !l.poses.some(([, , tempo]) => (tempo ?? 0) >= 1))
+      expect(semTempo.map((l) => l.ancora)).toEqual([])
+    }
+  })
+  test('a aula conta as casas em voz alta e escolhe o mesmo número no bloco', () => {
+    const contagem = (parte: number) =>
+      pecas(parte).flatMap((p) => /robo-numero-(\d)$/.exec(p.arte)?.[1] ?? [])
+    expect(contagem(3).join('')).toBe('12341234')
+    expect(contagem(5).join('')).toBe('123')
   })
   test('o jogo pronto roda depois do toque na bandeira, e o dedo segue o robô', () => {
     const lista = pecas(1)

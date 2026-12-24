@@ -2,11 +2,16 @@ export const gameTwoDArcadeGorillasRuntime = `  // ---- Kit gorilas: batalha de 
   // Dois gorilas no alto de prédios jogam bananas um no outro. O vento e a
   // gravidade entortam a parábola; a banana abre crateras nos prédios. É por
   // turnos. Estado interno: a banana ativa (_banana) e a mira atual (_aim).
-  var GORILLA_GRAV = 0.32;   // gravidade da banana (px por quadro²)
-  var GORILLA_K = 0.16;      // arrasto (px) -> velocidade (px por quadro)
-  var GORILLA_MAXV = 26;     // velocidade máxima de arremesso
-  var GORILLA_WIND = 0.06;   // vento máximo (px por quadro²) somado ao vx
-  var BANANA_BLAST = 26;     // raio da cratera
+  // gravidade da banana (px por quadro²)
+  var GORILLA_GRAV = 0.32;
+  // arrasto (px) -> velocidade (px por quadro)
+  var GORILLA_K = 0.16;
+  // velocidade máxima de arremesso
+  var GORILLA_MAXV = 26;
+  // vento máximo (px por quadro²) somado ao vx
+  var GORILLA_WIND = 0.06;
+  // raio da cratera
+  var BANANA_BLAST = 26;
   var _banana = null;
   var _aim = { dragging: false, power: 0, angle: 0, vx: 0, vy: 0, released: false };
 
@@ -232,7 +237,8 @@ export const gameTwoDArcadeGorillasRuntime = `  // ---- Kit gorilas: batalha de 
   function throwBanana(thrower, city) {
     if (_isDestroyedSprite(thrower)) return;
     if (!thrower) return;
-    _ai = null; // qualquer arremesso (humano ou robô) encerra o plano do robô.
+    // qualquer arremesso (humano ou robô) encerra o plano do robô.
+    _ai = null;
     var hand = _throwerHand(thrower);
     _banana = { x: hand.x, y: hand.y, vx: _aim.vx, vy: _aim.vy, rot: 0, trail: [] };
   }
@@ -308,7 +314,8 @@ export const gameTwoDArcadeGorillasRuntime = `  // ---- Kit gorilas: batalha de 
     }
     if (_ai.thinking > 0) { _ai.thinking--; return; }
     _aim.vx = _ai.aim.vx; _aim.vy = _ai.aim.vy;
-    throwBanana(thrower, city); // zera _ai
+    // zera _ai
+    throwBanana(thrower, city);
   }
 
   /** Mostra ângulo (graus) e força da mira atual no canto inferior esquerdo. */

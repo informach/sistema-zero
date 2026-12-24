@@ -4,7 +4,7 @@
 
 **Descrição curta:** Faça um esconde-esconde em que cada um responde de um jeito.
 
-**Descrição longa:** O cachorro late quando alguém toca nele. O pássaro pula. Depois, o pássaro some, espera e aparece de novo. A criança descobre que cada personagem tem o seu programa.
+**Descrição longa:** O cachorro faz um som quando alguém toca nele. O pássaro pula. Depois, o pássaro some, espera e aparece de novo. A criança descobre que cada personagem tem o seu programa.
 
 ## Módulo 1 · Cadê o pássaro?
 

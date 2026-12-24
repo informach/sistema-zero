@@ -190,7 +190,7 @@ test('a criança e o convidado entram pelo app Kids, jogam e reagem na sala aber
   })
   await kid.getByRole('link', { name: /Eu sou criador\(a\)/ }).click()
   await kid.getByLabel('Código de acesso').fill(child.code)
-  const enter = kid.getByRole('button', { name: 'Entrar para criar' })
+  const enter = kid.getByRole('button', { name: 'Entrar', exact: true })
   await expect(enter).toBeEnabled({ timeout: 30_000 })
   await enter.click()
   await kid.waitForURL(`${child.origin}/sala`, { timeout: 30_000 })

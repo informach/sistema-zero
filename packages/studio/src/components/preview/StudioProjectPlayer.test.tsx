@@ -54,7 +54,7 @@ describe('StudioProjectPlayer', () => {
     ]) {
       const view = render(<StudioProjectPlayer project={project} published={published} />)
       await waitFor(() =>
-        expect(screen.getByRole('status').textContent).toContain('Não foi possível'),
+        expect(screen.getByRole('status').textContent).toContain('O jogo não abriu.'),
       )
       expect(view.container.querySelector('iframe')?.hasAttribute('src')).toBe(false)
       view.unmount()
@@ -92,7 +92,7 @@ describe('StudioProjectPlayer', () => {
     expect(sandbox).toContain('allow-scripts')
     expect(sandbox).toContain('allow-pointer-lock')
     expect(sandbox).not.toContain('allow-same-origin')
-    expect(screen.getByRole('status').textContent).toContain('Carregando')
+    expect(screen.getByRole('status').textContent).toContain('Preparando o jogo')
     expect(frame()?.getAttribute('srcdoc')).toContain('Carregando o jogo')
     expect(frame()?.getAttribute('aria-busy')).toBe('true')
     // O runtime oficial é carregado sob demanda antes de montar o documento auto-suficiente.
@@ -185,7 +185,7 @@ describe('StudioProjectPlayer', () => {
     )
 
     await waitFor(() =>
-      expect(screen.getByRole('status').textContent).toContain('Não foi possível'),
+      expect(screen.getByRole('status').textContent).toContain('O jogo não abriu.'),
     )
     expect(container.querySelector('iframe')?.getAttribute('srcdoc')).toContain(
       'Não foi possível carregar',
