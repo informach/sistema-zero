@@ -848,9 +848,17 @@ test('the pinned staging baseline promotes to the reviewed Multiplayer release, 
     (item: { status: string; deployment: { release: { profileId: string } } }) =>
       item.status === 'active' && item.deployment.release.profileId === 'python-browser',
   )
-  const f = await fixture('staging', [
-    ...previous.deployment.distribution.features,
-  ] as StudioPythonRuntimeFeature[])
+  // A nova distribuição acrescenta as duas pontes do Raylib às já publicadas.
+  // O pedido vem da entrada revisada, independentemente das marcas dos bytes.
+  const features = new Set<StudioPythonRuntimeFeature>(previous.deployment.distribution.features)
+  features.add(PYTHON_MULTIPLAYER_RAYLIB2D_FEATURE)
+  features.add(PYTHON_MULTIPLAYER_RAYLIB3D_FEATURE)
+  const f = await fixture('staging', [...features])
+  const { beforePolicySha256, ...requested } = entry
+  const descriptor = JSON.parse(
+    await readFile(join(root, 'scripts/release/objectives-python-staging.json'), 'utf8'),
+  )
+  expect(beforePolicySha256).toBe(descriptor.beforePolicySha256)
   const plan = await preparePythonPromotion({
     ...f.input,
     target: {
@@ -860,9 +868,8 @@ test('the pinned staging baseline promotes to the reviewed Multiplayer release, 
     },
     release: {
       profileId: 'python-browser',
-      releaseId: entry.releaseId,
+      ...requested,
       capabilities: previous.deployment.release.manifest.capabilities,
-      multiplayer: entry.multiplayer,
     },
     baseline,
   })
