@@ -436,7 +436,7 @@ dbTest('MP-19: no empate de chegada, a vez de anfitrião vai ao menor profileId'
   await rig.db.sql`
     update multiplayer.room_participants set joined_at = ${rig.clock.now().toISOString()}
      where room_id = ${room.roomId} and profile_id in (${one.subjectId}, ${two.subjectId})`
-  const [first] = [one.subjectId, two.subjectId].sort()
+  const first = one.subjectId < two.subjectId ? one.subjectId : two.subjectId
   expect(
     await store.transferHost(room.roomId, room.generation, host.subjectId, [
       two.subjectId,
