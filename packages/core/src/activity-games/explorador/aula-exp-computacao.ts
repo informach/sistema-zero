@@ -31,6 +31,12 @@ const cena = z.enum([
   'maquinas',
   'formatos',
   'sites',
+  'grupos',
+  'torres',
+  'aparelhos',
+  'computador',
+  'formas',
+  'sair',
 ])
 const config = z
   .strictObject({
@@ -109,7 +115,9 @@ function planosCompletos(c: Cena, planos: readonly (readonly number[])[]) {
   if (c === 'faixa' || c === 'selo') return a === (c === 'faixa' ? 0 : 1) && b === 1 - a!
   // Para ler, o texto; para ouvir, o gravador; para ver mexer, a animação.
   if (c === 'formatos') return planos[0]!.join() === '2,1,3'
-  if (c === 'maquinas' || c === 'sites') return a === 1 && b === 0
+  if (['maquinas', 'sites', 'grupos', 'torres', 'formas'].includes(c)) return a === 1 && b === 0
+  if (c === 'aparelhos') return a === 0 && b === 1
+  if (c === 'computador' || c === 'sair') return a === 1 && b === 1
   return true
 }
 const logica = defineExplorador(
@@ -118,7 +126,7 @@ const logica = defineExplorador(
     label: 'Computação · Explorador · O clube das invenções',
     guide: {
       skill: 'Prever um resultado, testar um plano e explicar o que mudou.',
-      home: 'Montem um caminho ou uma regra em dupla. Mudem uma pista e comparem os resultados.',
+      home: 'Monte um caminho ou uma regra. Mude uma pista e compare os resultados.',
     },
     configIssue(c) {
       if (c.card) return [['card'], 'A aula não usa cartão de prova.']

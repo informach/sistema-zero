@@ -1,6 +1,6 @@
 # Aula 12 · O mural é de todos
 
-Objetivo observável: Pedir permissão, respeitar a recusa e buscar um adulto diante de um pedido de dado pessoal. · BNCC: EF02CO06 · EF03CO09 · Faça você: Como no vídeo: perguntar antes de mostrar a foto de alguém e respeitar o não. A novidade é a mensagem que pede a senha.
+Objetivo observável: Pedir permissão, respeitar a recusa e buscar um adulto diante de um pedido de dado pessoal e sair da conta ao terminar de usar um aparelho. · BNCC: EF02CO06 · EF03CO09 · Faça você: Como no vídeo: perguntar antes de mostrar a foto de alguém e respeitar o não. A novidade é a mensagem que pede a senha. No fim, sair da conta do tablet da turma e escolher um apelido.
 
 Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-12.md). Voz da professora: [aulas-explorador.elevenlabs.txt](../vozes/aulas-explorador.elevenlabs.txt). Acervo e poses: [README](README.md).
 
@@ -31,7 +31,7 @@ Duração estimada: 62 s (pela fala) · Elenco: Helena, Dedé criança, Debinha 
 
 ## Clipe computacao-explorador-a12-p02 · Pedido inesperado
 
-Duração estimada: 66 s (pela fala) · Elenco: Helena, Dedé criança · Cenário: `sala-do-clube`
+Duração estimada: 60 s (pela fala) · Elenco: Helena, Dedé criança · Cenário: `sala-do-clube`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -46,8 +46,30 @@ Duração estimada: 66 s (pela fala) · Elenco: Helena, Dedé criança · Cenár
 | 9 | “Mostre comigo a mão de pare.” | médio da professora | Helena mostra a palma e fica parada. **Pausa de 3 s.** | Helena faz `mao-pare` e fica em `escuta`, boca em repouso; Dedé `mao-pare`, junto com a criança | fundo | ensaiar o gesto |
 | 10 | “quem é um adulto de confiança que você pode chamar?” | médio da professora | Nada se move. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | nomear quem ajuda |
 | 11 | “Pode ser alguém da sua família” | conjunto | Três silhuetas sorridentes, uma por vez: duas pessoas da família e uma professora. | Helena `apresentar` | fundo | confirmar |
+
+**Termina em:** o Dedé e a Helena lado a lado, com o tablet parado na mesa.
+
+**Acervo usado:** `helena`, `dede-crianca`; cenário `sala-do-clube`; objetos `tablet`, `jogo-colorido`, `aviso-desenhado-endereco`, `cofre`, `icone-casinha`, `icone-cadeado`, `icone-camera`, `icone-escola`, `quadros-do-combinado`.
+
+## Clipe computacao-explorador-a12-p03 · Antes de devolver
+
+Duração estimada: 61 s (pela fala) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `sala-do-clube`
+
+| # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | “A gente guarda bem a senha e o endereço.” | médio da professora | O cofre da parte anterior, fechado, ao lado da Helena. | Helena `apresentar` | fundo | retomar a parte 2 |
+| 2 | “O tablet do clube é de todos.” | conjunto | O tablet do clube na mesa da sala, com um adesivo da lâmpada. | Helena `apresentar` | sala | situar |
+| 3 | “desenhou e foi brincar.” | próximo | A Debinha deixa o tablet ligado na mesa e sai do quadro. | Debinha `repouso` | mesa | o descuido |
+| 4 | “os desenhos dela estavam ali, abertos!” | detalhe | O Dedé pega o tablet; na tela, três desenhos da Debinha. | Dedé `surpresa` | mesa | ver o problema |
+| 5 | “outra pessoa podia apagar tudo” | detalhe | Os três desenhos somem um por um num balão de pensamento; na tela, continuam lá. | Helena `pensar` | tablet | prever o efeito |
+| 6 | “O que a Debinha esqueceu de fazer?” | próximo | O tablet com os desenhos abertos, tudo parado, sem botão em destaque. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | achar o cuidado |
+| 7 | “Sair da conta!” | detalhe | O botão Sair ganha um contorno; a Debinha volta e toca nele, e os desenhos ficam guardados. | Debinha `comemorar` | tablet | conferir |
+| 8 | “Fechar a janela não basta,” | comparação | De um lado, a janela fechada e os desenhos que voltam com um toque; do outro, a conta fechada com um cadeado. | Helena `apresentar` | os dois tablets | separar as ações |
+| 9 | “a gente põe um apelido.” | detalhe | Um cartão de jogador com uma máscara no lugar do rosto e uma linha vazia para o nome. | Helena `apresentar` | tablet | proteger as pistas |
+| 10 | “Raio Azul ou o seu nome e a sua escola?” | comparação | Dois cartões de jogador lado a lado: um com um raio azul, outro com um crachá e uma escola, parados. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | escolher o apelido |
+| 11 | “Raio Azul!” | detalhe | O cartão do raio azul acende, e o do crachá vai para o cofre. | Dedé `comemorar` | cofre | conferir |
 | 12 | “Agora é a sua vez!” | médio da professora | Helena se aproxima da câmera; o tablet na mesa ao fundo, com o aviso parado. | Helena `apresentar` | tablet | passar a vez |
 
 **Termina em:** o tablet na mesa com o aviso inerte, o Dedé e a Helena lado a lado; Helena passa a vez.
 
-**Acervo usado:** `helena`, `dede-crianca`; cenário `sala-do-clube`; objetos `tablet`, `jogo-colorido`, `aviso-desenhado-endereco`, `cofre`, `icone-casinha`, `icone-cadeado`, `icone-camera`, `icone-escola`, `quadros-do-combinado`.
+**Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`; cenário `sala-do-clube`; objetos `tablet`, `desenhos-da-debinha`, `botao-sair`, `janela-fechada`, `cartao-apelido`, `cofre`.

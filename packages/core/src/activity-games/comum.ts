@@ -71,6 +71,8 @@ export const ANO_FIGURAS = [
   'meia',
   'peixe',
   'estrela',
+  'sol',
+  'lua',
   'gato',
   'cachorro',
   'passaro',

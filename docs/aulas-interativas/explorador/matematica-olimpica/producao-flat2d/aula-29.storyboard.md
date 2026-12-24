@@ -1,6 +1,6 @@
 # Aula 29 · Litro, quilo e metro
 
-Escolher e juntar medidas de capacidade, massa e comprimento até completar litro, quilo e metro. · Faça você: Encha a jarra até a marca de 1 litro. Depois, outro caso: Junte as fitas até ficar do tamanho de 1 metro. · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
+Escolher e juntar medidas de capacidade, massa e comprimento até completar litro, quilo e metro. · Faça você: Encha a jarra até a marca de 1 litro. Depois, outro caso: Junte as fitas até ficar do tamanho de 1 metro. No fim, para criar: Com o que eu meço? Leve cada medida ao instrumento certo. · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/29-litro-quilo-e-metro.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
@@ -25,7 +25,7 @@ Duração estimada: 54 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-29-aplicar · Do milímetro ao metro
 
-Duração estimada: 57 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: `quarto-da-debinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
+Duração estimada: 66 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: `quarto-da-debinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -37,8 +37,9 @@ Duração estimada: 57 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 | 6 | “E uma formiga, eu meço em metros?” | conjunto | O Zappy aparece ao lado da parede, longe das fitas, e fala. | Zappy `falando` | fitas | fazer a pergunta de quem assiste |
 | 7 | “Fica melhor em milímetros, Zappy: são os risquinhos da régua.” | detalhe | Uma formiga ao lado da régua; os dez risquinhos de um centímetro acendem. | Zappy `pensando` | régua | mostrar o milímetro |
 | 8 | “Coisa grande, unidade grande.” | medio | A fita e a formiga paradas. | Helena `apresentar` (satisfeita) | desenho | nomear a ideia |
-| 9 | “Agora é a sua vez: encha a jarra até a marca de um litro.” | medio (fusao) | Fusão para o palco do jogo da aula 29: a jarra vazia e os dois tipos de copo. | Helena `apresentar` (curiosa) | palco | ponte |
-| 10 | “Qual copo você vai pôr primeiro?” | conjunto | Nenhuma água na jarra. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 9 | “Para uma sala, uso a trena: é uma fita comprida de medir.” | detalhe | A trena se estica no chão da sala; depois aparecem a balança com uma maçã e o relógio. | só a voz da Helena | régua | escolher o instrumento |
+| 10 | “Agora é a sua vez: encha a jarra até a marca de um litro.” | medio (fusao) | Fusão para o palco do jogo da aula 29: a jarra vazia e os dois tipos de copo. | Helena `apresentar` (curiosa) | palco | ponte |
+| 11 | “Qual copo você vai pôr primeiro?” | conjunto | Nenhuma água na jarra. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
 **Voz do Zappy:** “E uma formiga, eu meço em metros?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 

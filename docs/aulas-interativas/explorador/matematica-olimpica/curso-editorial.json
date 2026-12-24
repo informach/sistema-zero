@@ -2340,7 +2340,7 @@
         {
           "key": "ideia",
           "titulo": "Girar a peça para caber",
-          "fala": "[upbeat, welcoming voice] A Debinha está pondo piso no quarto da casa de bonecas: um chão de duas linhas de quatro quadradinhos. [engaging, energetic, conversational voice] Ela já pôs uma peça quadrada de quatro. Falta encaixar uma peça comprida, de dois quadradinhos, e outra igual. [curious] Deitada, a peça comprida cabe no espaço que sobrou? [short pause] [engaging, energetic, conversational voice] Deitada não cabe: ela passa da borda. [curious] E se a gente cortar o pedaço que sobra? [engaging, energetic, conversational voice] Nada de cortar, Zappy! Se eu giro a peça, ela entra certinha. Para conferir, olhe três coisas: não ficou buraco, nada passou da borda e nenhuma peça ficou em cima da outra. [confident, clear, unhurried voice] E o chão tem quantos quadradinhos? Duas linhas de quatro: quatro, oito. [upbeat, encouraging voice] Mostre com as mãos como a Debinha girou a peça. [short pause] Agora clique em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] A Debinha está pondo piso no quarto da casa de bonecas: um chão de duas linhas de quatro quadradinhos. [engaging, energetic, conversational voice] Ela já pôs uma peça quadrada de quatro. Falta encaixar uma peça comprida, de dois quadradinhos, e outra igual. [curious] Deitada, a peça comprida cabe no espaço que sobrou? [short pause] [engaging, energetic, conversational voice] Deitada não cabe: ela passa da borda. [curious] E se a gente cortar o pedaço que sobra? [engaging, energetic, conversational voice] Nada de cortar, Zappy! Se eu giro a peça, ela entra certinha. Para conferir, olhe três coisas: não ficou buraco, nada passou da borda e nenhuma peça ficou em cima da outra. [confident, clear, unhurried voice] E o chão tem quantos quadradinhos? Duas linhas de quatro: quatro, oito. Esse tanto é a área do chão. [upbeat, encouraging voice] Mostre com as mãos como a Debinha girou a peça. [short pause] Agora clique em Próxima parte.",
           "naTela": [
             [
               "A Debinha está pondo piso no quarto da casa de bonecas: um chão de duas linhas de quatro quadradinhos.",
@@ -2370,7 +2370,10 @@
               "Para conferir, olhe três coisas: não ficou buraco, nada passou da borda e nenhuma peça ficou em cima da outra.",
               "três marcas de conferido aparecem, uma a cada coisa falada: os cantos, a borda e as emendas"
             ],
-            ["E o chão tem quantos quadradinhos?", "as duas linhas acendem; o 8 aparece grande"],
+            [
+              "E o chão tem quantos quadradinhos?",
+              "as duas linhas acendem; o 8 e a palavra área aparecem grandes"
+            ],
             [
               "Mostre com as mãos como a Debinha girou a peça.",
               "pausa de 3 s: volta à casa de bonecas; a peça girada pulsa"
@@ -2569,7 +2572,7 @@
         {
           "key": "ideia",
           "titulo": "O que chega a cada figura",
-          "fala": "[upbeat, welcoming voice] A Debinha está montando um trem que cresce. [engaging, energetic, conversational voice] Na figura um, ele tem dois bloquinhos. Na figura dois, quatro. Na figura três, seis. [curious] O que chega de uma figura para a outra? [short pause] [engaging, energetic, conversational voice] Eu pinto de laranja só os bloquinhos novos. Olha só: chegam sempre dois, e a parte antiga fica igual. [curious] Então quantos bloquinhos vai ter a figura quatro? [short pause] [pleased, lively voice] Seis e mais dois: oito. [engaging, energetic, conversational voice] É como um trem que ganha dois vagões em cada estação. [upbeat, encouraging voice] Mostre nos dedos quantos bloquinhos chegam de cada vez. [short pause] Agora clique em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] A Debinha está montando um trem que cresce. [engaging, energetic, conversational voice] Na figura um, ele tem dois bloquinhos. Na figura dois, quatro. Na figura três, seis. [curious] O que chega de uma figura para a outra? [short pause] [engaging, energetic, conversational voice] Eu pinto de laranja só os bloquinhos novos. Olha só: chegam sempre dois, e a parte antiga fica igual. [curious] Então quantos bloquinhos vai ter a figura quatro? [short pause] [pleased, lively voice] Seis e mais dois: oito. [engaging, energetic, conversational voice] É como um trem que ganha dois vagões em cada estação. Uma fila também pode diminuir: vinte, dezoito, dezesseis. Cada passo tira o mesmo tanto: aqui, dois. [upbeat, encouraging voice] Mostre nos dedos quantos bloquinhos chegam de cada vez. [short pause] Agora clique em Próxima parte.",
           "naTela": [
             [
               "A Debinha está montando um trem que cresce.",
@@ -2595,6 +2598,10 @@
             [
               "É como um trem que ganha dois vagões em cada estação.",
               "desenho de 2 a 3 s: um trem parando numa estação e ganhando dois vagões"
+            ],
+            [
+              "Uma fila também pode diminuir: vinte, dezoito, dezesseis.",
+              "três torres de blocos, de 20, 18 e 16; dois blocos saem de uma para a outra e ficam apagados embaixo"
             ],
             [
               "Mostre nos dedos quantos bloquinhos chegam de cada vez.",
@@ -2880,7 +2887,7 @@
         {
           "key": "conferir",
           "titulo": "Olho no engano: deu certo não é certeza",
-          "fala": "[upbeat, welcoming voice] Agora é o Dedé que tira meias da mesma gaveta, no escuro. [thoughtful] Ele tirou duas, e as duas saíram azuis. [interested, animated voice] Duas meias já garantem um par! [curious] Duas meias garantem? [short pause] [reassuring, encouraging voice] Dessa vez deu certo, mas não é certeza. Se a segunda saísse branca, ainda não teria par. [engaging, energetic, conversational voice] Ter certeza é dar certo até no caso mais azarado. [upbeat, encouraging voice] Explique com as suas palavras a diferença entre pode dar certo e com certeza dá certo. [short pause] Quando terminar, clique em Concluir aula.",
+          "fala": "[upbeat, welcoming voice] Agora é o Dedé que tira meias da mesma gaveta, no escuro. [thoughtful] Ele tirou duas, e as duas saíram azuis. [interested, animated voice] Duas meias já garantem um par! [curious] Duas meias garantem? [short pause] [reassuring, encouraging voice] Dessa vez deu certo, mas não é certeza. Se a segunda saísse branca, ainda não teria par. [engaging, energetic, conversational voice] Pode dar certo é quando às vezes dá e às vezes não. Ter certeza é dar certo até no caso mais azarado. [upbeat, encouraging voice] Diga em voz alta: pode dar certo com duas meias. Com certeza dá certo com três. [short pause] Quando terminar, clique em Concluir aula.",
           "naTela": [
             [
               "Agora é o Dedé que tira meias da mesma gaveta, no escuro.",
@@ -2896,9 +2903,12 @@
               "Dessa vez deu certo, mas não é certeza.",
               "lado a lado, na mesma escala: a jogada do Dedé com duas azuis e outra jogada possível com uma azul e uma branca"
             ],
-            ["Ter certeza é dar certo até no caso mais azarado.", "o Dedé faz cara de descoberta"],
             [
-              "Explique com as suas palavras a diferença entre pode dar certo e com certeza dá certo.",
+              "Pode dar certo é quando às vezes dá e às vezes não.",
+              "o Dedé faz cara de descoberta"
+            ],
+            [
+              "Diga em voz alta: pode dar certo com duas meias.",
               "pausa de 3 s: as duas jogadas paradas"
             ]
           ]
@@ -3298,7 +3308,7 @@
         {
           "key": "aplicar",
           "titulo": "Quanto ainda cabe",
-          "fala": "[thoughtful] Um quilo são mil gramas. [upbeat, welcoming voice] A cestinha da bicicleta da Debinha aguenta um quilo, e ela já pôs seiscentos gramas de frutas. [curious] Quantos gramas ainda cabem na cestinha? [short pause] Como tira seiscentos gramas de um quilo só? [engaging, energetic, conversational voice] Boa pergunta, Zappy! Primeiro, a mesma unidade: um quilo são mil gramas. [confident, clear, unhurried voice] Agora, do seiscentos até o mil, de cem em cem: setecentos, oitocentos, novecentos, mil. Quatro de cem. [pleased, lively voice] Cabem mais quatrocentos gramas. [engaging, energetic, conversational voice] Troque tudo para gramas e complete o que falta até o limite. [upbeat, encouraging voice] Agora é a sua vez. A caixa aguenta seis quilos e já tem cinco mil seiscentos e cinquenta gramas. [curious] Primeiro: seis quilos são quantos gramas? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.",
+          "fala": "[thoughtful] Um quilo são mil gramas. [upbeat, welcoming voice] A cestinha da bicicleta da Debinha aguenta um quilo, e ela já pôs seiscentos gramas de frutas. [curious] Quantos gramas ainda cabem na cestinha? [short pause] Como tira seiscentos gramas de um quilo só? [engaging, energetic, conversational voice] Boa pergunta, Zappy! Primeiro, a mesma unidade: um quilo são mil gramas. [confident, clear, unhurried voice] Agora, do seiscentos até o mil, de cem em cem: setecentos, oitocentos, novecentos, mil. Quatro de cem. [pleased, lively voice] Cabem mais quatrocentos gramas. [engaging, energetic, conversational voice] E se a cestinha aguentasse dois quilos? Mil, e mais mil: dois mil gramas. Troque tudo para gramas e complete o que falta até o limite. [upbeat, encouraging voice] Agora é a sua vez. A caixa aguenta seis quilos e já tem cinco mil seiscentos e cinquenta gramas. [curious] Primeiro: seis quilos são quantos gramas? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.",
           "naTela": [
             [
               "Um quilo são mil gramas.",
@@ -3319,6 +3329,10 @@
               "uma barra de 1000 dividida em pedaços de 100; seis pedaços já cheios; os quatro que faltam acendem na contagem"
             ],
             ["Cabem mais quatrocentos gramas.", "o 400 aparece sobre os quatro pedaços"],
+            [
+              "E se a cestinha aguentasse dois quilos?",
+              "uma segunda barra de 1000 g se junta à primeira; a etiqueta 2 kg vira 2000 g"
+            ],
             ["Troque tudo para gramas e complete o que falta até o limite.", "a barra parada"],
             [
               "Agora é a sua vez.",
@@ -3373,7 +3387,7 @@
         {
           "key": "ideia",
           "titulo": "Até a hora cheia, e depois o resto",
-          "fala": "[upbeat, welcoming voice] O desenho animado favorito do Dedé começa às duas e quarenta e cinco e dura meia hora. [curious] Quanto tempo do desenho passa depois das três horas? [short pause] [engaging, energetic, conversational voice] Vamos pôr numa linha. Primeiro eu ando até a hora cheia: das duas e quarenta e cinco até as três faltam quinze minutos. [confident, clear, unhurried voice] Meia hora são trinta minutos. Quinze já foram antes das três, então sobram quinze depois. [pleased, lively voice] Quinze minutos do desenho passam depois das três. [engaging, energetic, conversational voice] Para medir um tempo que passa da hora cheia, ande até ela e depois conte o resto. [upbeat, encouraging voice] Faça no ar, com o dedo, a volta de quinze minutos do ponteiro grande: um quarto do relógio. [short pause] Agora clique em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] O desenho animado favorito do Dedé começa às duas e quarenta e cinco e dura meia hora. [curious] Quanto tempo do desenho passa depois das três horas? [short pause] [engaging, energetic, conversational voice] Vamos pôr numa linha. Primeiro eu ando até a hora cheia: das duas e quarenta e cinco até as três faltam quinze minutos. [confident, clear, unhurried voice] Uma hora tem sessenta minutos, e meia hora tem trinta. Quinze já foram antes das três, então sobram quinze depois. [pleased, lively voice] Quinze minutos do desenho passam depois das três. [engaging, energetic, conversational voice] Para medir um tempo que passa da hora cheia, ande até ela e depois conte o resto. [upbeat, encouraging voice] Faça no ar, com o dedo, a volta de quinze minutos do ponteiro grande: um quarto do relógio. [short pause] Agora clique em Próxima parte.",
           "naTela": [
             [
               "O desenho animado favorito do Dedé começa às duas e quarenta e cinco e dura meia hora.",
@@ -3385,7 +3399,7 @@
               "uma linha do tempo aparece com a marca das 3h; um bloco de 15 minutos vai de 2h45 até 3h"
             ],
             [
-              "Meia hora são trinta minutos.",
+              "Uma hora tem sessenta minutos, e meia hora tem trinta.",
               "um segundo bloco de 15 minutos aparece depois da marca das 3h"
             ],
             ["Quinze minutos do desenho passam depois das três.", "o segundo bloco ganha contorno"],
@@ -3396,6 +3410,39 @@
             [
               "Faça no ar, com o dedo, a volta de quinze minutos do ponteiro grande: um quarto do relógio.",
               "pausa de 3 s: o relógio desenhado com um quarto da volta destacado"
+            ]
+          ]
+        },
+        {
+          "key": "ideia-1",
+          "titulo": "A volta da semana e os meses",
+          "fala": "[upbeat, welcoming voice] Hoje é terça, e o Dedé vai ao parque daqui a oito dias. [curious] Em que dia da semana vai cair? [short pause] [confident, clear, unhurried voice] A semana tem sete dias. Então, daqui a sete dias, cai no mesmo dia da semana: terça de novo. [pleased, lively voice] De oito dias, falta andar um: quarta. O passeio cai na quarta. [engaging, energetic, conversational voice] O ano tem doze meses, e eles não são todos iguais. Abril, junho, setembro e novembro têm trinta dias. Fevereiro tem vinte e oito, e às vezes vinte e nove. Os outros têm trinta e um. Quando um mês acaba, o outro começa no dia primeiro. [upbeat, encouraging voice] Diga em voz alta os sete dias da semana, começando no domingo. [short pause] Agora clique em Próxima parte.",
+          "naTela": [
+            [
+              "Hoje é terça, e o Dedé vai ao parque daqui a oito dias.",
+              "Dedé no quarto diante de uma roda com os sete dias da semana; um pino está na terça. Helena à esquerda"
+            ],
+            ["Em que dia da semana vai cair?", "pausa de 3 s: nada se mexe"],
+            [
+              "A semana tem sete dias.",
+              "o pino dá a volta na roda, casa por casa, e para outra vez na terça"
+            ],
+            ["De oito dias, falta andar um: quarta.", "o pino anda mais uma casa e para na quarta"],
+            [
+              "O ano tem doze meses, e eles não são todos iguais.",
+              "doze cartões de mês numa grade; os quatro de 30 dias acendem na ordem da fala"
+            ],
+            [
+              "Fevereiro tem vinte e oito, e às vezes vinte e nove.",
+              "fevereiro acende sozinho, com 28 ou 29; depois os sete de 31 dias acendem juntos"
+            ],
+            [
+              "Quando um mês acaba, o outro começa no dia primeiro.",
+              "a folha do dia 30 de abril vira, e aparece 1º de maio"
+            ],
+            [
+              "Diga em voz alta os sete dias da semana, começando no domingo.",
+              "pausa de 3 s: volta ao quarto; a roda parada"
             ]
           ]
         },
@@ -3626,7 +3673,7 @@
         {
           "key": "aplicar",
           "titulo": "Qual número é maior",
-          "fala": "[thoughtful] A casa em que o algarismo está diz quanto ele vale. [upbeat, welcoming voice] A Debinha comparou dois álbuns: um tem trezentas e dezoito figurinhas, e o outro, trezentas e oitenta e uma. [curious] Qual álbum tem mais figurinhas? [short pause] O dezoito tem um oito no fim. Ele ganha? [engaging, energetic, conversational voice] Boa pergunta, Zappy! Para comparar, comece pela casa que vale mais. Nas centenas, empate: três e três. [pleased, lively voice] Agora as dezenas: oito dezenas são mais que uma. O álbum de trezentas e oitenta e uma tem mais. [engaging, energetic, conversational voice] E se eu juntar dez centenas? Elas enchem uma casa nova, a do milhar. Dez centenas são mil. [confident, clear, unhurried voice] Em mil e quarenta, há um milhar e quatro dezenas. O zero guarda a casa que está vazia. [upbeat, encouraging voice] Agora é a sua vez, com o número duzentos e quarenta e três. [curious] Quantas peças de cada tipo você vai pôr? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.",
+          "fala": "[thoughtful] A casa em que o algarismo está diz quanto ele vale. [upbeat, welcoming voice] A Debinha comparou dois álbuns: um tem trezentas e dezoito figurinhas, e o outro, trezentas e oitenta e uma. [curious] Qual álbum tem mais figurinhas? [short pause] O dezoito tem um oito no fim. Ele ganha? [engaging, energetic, conversational voice] Boa pergunta, Zappy! Para comparar, comece pela casa que vale mais. Nas centenas, empate: três e três. [pleased, lively voice] Agora as dezenas: oito dezenas são mais que uma. O álbum de trezentas e oitenta e uma tem mais. [engaging, energetic, conversational voice] E se eu juntar dez centenas? Elas enchem uma casa nova, a do milhar. Dez centenas são mil. [confident, clear, unhurried voice] Em mil e quarenta, há um milhar e quatro dezenas. O zero guarda a casa que está vazia. E depois do cento e noventa e nove? Mais uma unidade: dez unidades viram uma dezena. Agora são dez dezenas: viram uma centena. Duzentos. [upbeat, encouraging voice] Agora é a sua vez, com o número duzentos e quarenta e três. [curious] Quantas peças de cada tipo você vai pôr? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.",
           "naTela": [
             [
               "A casa em que o algarismo está diz quanto ele vale.",
@@ -3656,6 +3703,10 @@
             [
               "Em mil e quarenta, há um milhar e quatro dezenas.",
               "o 1040 no quadro de quatro casas; os dois zeros piscam nas casas vazias"
+            ],
+            [
+              "E depois do cento e noventa e nove?",
+              "no quadro, o 199 ganha uma peça solta; as dez soltas viram um pacote, e os dez pacotes viram uma caixa: 200"
             ],
             [
               "Agora é a sua vez, com o número duzentos e quarenta e três.",
@@ -3967,7 +4018,7 @@
         {
           "key": "aplicar",
           "titulo": "Trocar a ordem não muda o total",
-          "fala": "[thoughtful] Três vezes quatro são três grupos de quatro. [upbeat, welcoming voice] A Debinha tem uma cartela com duas fileiras de seis adesivos. [interested, animated voice] Vou virar a cartela de lado! [curious] Se ela virar a cartela, o total de adesivos muda? [short pause] [confident, clear, unhurried voice] Antes, dois grupos de seis: seis, doze. Virada, seis grupos de dois: dois, quatro, seis, oito, dez, doze. [pleased, lively voice] Deu doze nos dois. Trocar a ordem não muda o total. [engaging, energetic, conversational voice] Quem junta essas contas é a tabuada. Na do dois, conto de dois em dois. Na do cinco, de cinco em cinco. Na do dez, de dez em dez. Se você esquecer uma conta, monte os grupos e conte aos saltos. E você também pode inventar um problema para a conta. Duas vezes seis: a Debinha tem duas cartelas, com seis adesivos em cada uma. Quantos adesivos são? [upbeat, encouraging voice] Agora é a sua vez: monte quatro grupos com cinco lápis em cada um. [curious] Quantos lápis vão ser ao todo? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.",
+          "fala": "[thoughtful] Três vezes quatro são três grupos de quatro. [upbeat, welcoming voice] A Debinha tem uma cartela com duas fileiras de seis adesivos. [interested, animated voice] Vou virar a cartela de lado! [curious] Se ela virar a cartela, o total de adesivos muda? [short pause] [confident, clear, unhurried voice] Antes, dois grupos de seis: seis, doze. Virada, seis grupos de dois: dois, quatro, seis, oito, dez, doze. [pleased, lively voice] Deu doze nos dois. Trocar a ordem não muda o total. [engaging, energetic, conversational voice] Quem junta essas contas é a tabuada. Na do três, conto de três em três: três, seis, nove, doze. Na do quatro, de quatro em quatro: quatro, oito, doze, dezesseis. A do dois, a do cinco e a do dez seguem o mesmo jeito. Se você esquecer uma conta, monte os grupos e conte aos saltos. E você também pode inventar um problema para a conta. Duas vezes seis: a Debinha tem duas cartelas, com seis adesivos em cada uma. Quantos adesivos são? [upbeat, encouraging voice] Agora é a sua vez: monte quatro grupos com cinco lápis em cada um. [curious] Quantos lápis vão ser ao todo? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.",
           "naTela": [
             [
               "Três vezes quatro são três grupos de quatro.",
@@ -3989,7 +4040,7 @@
             ["Deu doze nos dois.", "embaixo de cada cartela: 2 × 6 = 12 e 6 × 2 = 12"],
             [
               "Quem junta essas contas é a tabuada.",
-              "três linhas da tabuada aparecem, uma de cada vez: a do 2, a do 5 e a do 10"
+              "as linhas da tabuada do 3 e do 4 aparecem, uma de cada vez, com os saltos; depois a do 2, a do 5 e a do 10"
             ],
             ["Se você esquecer uma conta, monte os grupos e conte aos saltos.", "a tabuada parada"],
             [
@@ -4041,7 +4092,7 @@
         {
           "key": "ideia",
           "titulo": "O mesmo tanto para cada um",
-          "fala": "[upbeat, welcoming voice] A Debinha quer pôr quinze biscoitos em três pratos, sem que um tenha mais que o outro. [curious] Quantos biscoitos vão em cada prato? [short pause] [confident, clear, unhurried voice] Um para cada prato, e de novo, até acabar. Cada volta gasta três biscoitos. [pleased, lively voice] Cinco em cada prato. Quinze dividido em três partes iguais dá cinco. [engaging, energetic, conversational voice] Repartir é dar o mesmo tanto para cada um. E o tanto de um prato é a terça parte de quinze. O vezes confere: três pratos de cinco juntam quinze de novo. É como dar as cartas de um jogo: uma para cada, até o monte acabar. [upbeat, encouraging voice] Mostre nos dedos quantos biscoitos ficaram em cada prato. [short pause] Agora clique em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] A Debinha quer pôr quinze biscoitos em três pratos, sem que um tenha mais que o outro. [curious] Quantos biscoitos vão em cada prato? [short pause] [confident, clear, unhurried voice] Um para cada prato, e de novo, até acabar. Cada volta gasta três biscoitos. [pleased, lively voice] Cinco em cada prato. Quinze dividido em três partes iguais dá cinco. [engaging, energetic, conversational voice] Repartir é dar o mesmo tanto para cada um. E o tanto de um prato é a terça parte de quinze. O vezes confere: três pratos de cinco juntam quinze de novo. E se fossem dezesseis biscoitos? Cinco em cada prato, e sobra um. O que sobra se chama resto. É como dar as cartas de um jogo: uma para cada, até o monte acabar. [upbeat, encouraging voice] Mostre nos dedos quantos biscoitos ficaram em cada prato. [short pause] Agora clique em Próxima parte.",
           "naTela": [
             [
               "A Debinha quer pôr quinze biscoitos em três pratos, sem que um tenha mais que o outro.",
@@ -4057,6 +4108,10 @@
             [
               "O vezes confere: três pratos de cinco juntam quinze de novo.",
               "os três pratos se juntam; ao lado, 3 × 5 = 15"
+            ],
+            [
+              "E se fossem dezesseis biscoitos?",
+              "um biscoito a mais aparece ao lado dos três pratos e fica de fora, com contorno"
             ],
             [
               "É como dar as cartas de um jogo: uma para cada, até o monte acabar.",
@@ -4249,7 +4304,7 @@
         {
           "key": "ideia",
           "titulo": "Rola, escorrega ou tem ponta",
-          "fala": "[upbeat, welcoming voice] A Debinha fez uma rampa e juntou uma lata, um chapéu de festa, uma caixa e uma bola. [curious] Qual desses objetos não rola de nenhum jeito? [short pause] [pleased, lively voice] A caixa. Todas as faces dela são planas, então ela só escorrega. [engaging, energetic, conversational voice] Cada forma dessas é um sólido e tem nome. A bola lembra a esfera, redonda por todos os lados. [confident, clear, unhurried voice] A lata lembra o cilindro, e o chapéu, o cone. O cilindro tem dois círculos, e o cone tem um círculo e uma ponta. [curious] E a caixa quadradinha igual em todos os lados? [engaging, energetic, conversational voice] Essa, Zappy, é o cubo: seis faces quadradas iguais. Se as faces forem retângulos, é o bloco retangular. O cubo e o bloco retangular são prismas: a face de cima é igual à de baixo. A pirâmide é como o telhado de uma torre: embaixo, uma base, e em cima, uma ponta só. [upbeat, encouraging voice] Desenhe no ar, com o dedo, um círculo do cilindro. [short pause] Agora clique em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] A Debinha fez uma rampa e juntou uma lata, um chapéu de festa, uma caixa e uma bola. [curious] Qual desses objetos não rola de nenhum jeito? [short pause] [pleased, lively voice] A caixa. Todas as faces dela são planas, então ela só escorrega. [engaging, energetic, conversational voice] Cada forma dessas é um sólido e tem nome. A bola lembra a esfera, redonda por todos os lados. [confident, clear, unhurried voice] A lata lembra o cilindro, e o chapéu, o cone. O cilindro tem dois círculos, e o cone tem um círculo e uma ponta. [curious] E a caixa quadradinha igual em todos os lados? [engaging, energetic, conversational voice] Essa, Zappy, é o cubo: seis faces quadradas iguais. Se as faces forem retângulos, é o bloco retangular. O cubo e o bloco retangular são prismas: só têm faces planas, a de cima é igual à de baixo, e as dos lados são retângulos. O quadrado também é um retângulo. A pirâmide é como o telhado de uma torre: embaixo, uma base, e em cima, uma ponta só. [upbeat, encouraging voice] Desenhe no ar, com o dedo, um círculo do cilindro. [short pause] Agora clique em Próxima parte.",
           "naTela": [
             [
               "A Debinha fez uma rampa e juntou uma lata, um chapéu de festa, uma caixa e uma bola.",
@@ -4274,8 +4329,8 @@
               "o cubo e o bloco retangular lado a lado, com as faces acesas e os nomes"
             ],
             [
-              "O cubo e o bloco retangular são prismas: a face de cima é igual à de baixo.",
-              "as faces de cima e de baixo do cubo e do bloco acendem juntas"
+              "O cubo e o bloco retangular são prismas: só têm faces planas, a de cima é igual à de baixo, e as dos lados são retângulos.",
+              "as faces de cima e de baixo do cubo e do bloco acendem juntas; depois, as dos lados"
             ],
             [
               "A pirâmide é como o telhado de uma torre: embaixo, uma base, e em cima, uma ponta só.",
@@ -4290,7 +4345,7 @@
         {
           "key": "aplicar",
           "titulo": "A caixa aberta",
-          "fala": "[thoughtful] Cubo, cilindro, cone e esfera: cada sólido tem as suas faces. [upbeat, welcoming voice] O Dedé desmontou uma caixinha em forma de cubo e abriu o papelão no chão. [curious] Quantos quadrados aparecem no papelão aberto? [short pause] [confident, clear, unhurried voice] Um em cada lado, quatro. Mais o de cima e o de baixo: seis. [pleased, lively voice] São as seis faces do cubo. A caixa aberta mostra todas as faces. É a planificação. [engaging, energetic, conversational voice] A pirâmide de base quadrada abre num quadrado e quatro triângulos. O cilindro abre em dois círculos e um retângulo. Onde duas faces se encontram há uma aresta. Onde as arestas se encontram há uma ponta, o vértice. [upbeat, encouraging voice] Agora é a sua vez: há um dado, uma lata, um chapéu e uma bola. Leve cada um ao sólido parecido. [curious] Qual deles tem dois círculos iguais? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.",
+          "fala": "[thoughtful] Cubo, cilindro, cone e esfera: cada sólido tem as suas faces. [upbeat, welcoming voice] O Dedé desmontou uma caixinha em forma de cubo e abriu o papelão no chão. [curious] Quantos quadrados aparecem no papelão aberto? [short pause] [confident, clear, unhurried voice] Um em cada lado, quatro. Mais o de cima e o de baixo: seis. [pleased, lively voice] São as seis faces do cubo. A caixa aberta mostra todas as faces. É a planificação. [engaging, energetic, conversational voice] A pirâmide de base quadrada abre num quadrado e quatro triângulos. O cilindro abre em dois círculos e um retângulo. O cone abre num círculo e num pedaço de círculo, como uma fatia de pizza. Onde duas faces se encontram há uma aresta. Onde as arestas se encontram há uma ponta, o vértice. [upbeat, encouraging voice] Agora é a sua vez: há um dado, uma lata, um chapéu e uma bola. Leve cada um ao sólido parecido. [curious] Qual deles tem dois círculos iguais? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.",
           "naTela": [
             [
               "Cubo, cilindro, cone e esfera: cada sólido tem as suas faces.",
@@ -4308,7 +4363,7 @@
             ["São as seis faces do cubo.", "o papelão se dobra e volta a ser cubo, e abre de novo"],
             [
               "A pirâmide de base quadrada abre num quadrado e quatro triângulos.",
-              "as duas planificações aparecem lado a lado, cada uma com o seu sólido"
+              "as três planificações aparecem lado a lado, uma de cada vez, cada uma com o seu sólido"
             ],
             [
               "Onde duas faces se encontram há uma aresta.",
@@ -4359,7 +4414,7 @@
         {
           "key": "ideia",
           "titulo": "Olhe os lados, não a posição",
-          "fala": "[upbeat, welcoming voice] O Dedé pendurou na parede um quadrado de papel, só que de ponta para cima. [interested, animated voice] Olha, agora ele virou um balão! [curious] Será que ele ainda é um quadrado? [short pause] [confident, clear, unhurried voice] Vamos conferir: quatro lados do mesmo tamanho e quatro cantos retos, como o canto de uma folha. [pleased, lively voice] Continua sendo um quadrado. Olhe os lados e os cantos, não a posição. [engaging, energetic, conversational voice] Com três lados, é o triângulo. Com quatro cantos retos e dois tamanhos de lado, é o retângulo. Lados paralelos são como dois trilhos: nunca se encontram. O paralelogramo tem dois pares. O trapézio tem só um. [upbeat, encouraging voice] Desenhe no ar, com o dedo, um quadrado de ponta para cima. [short pause] Agora clique em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] O Dedé pendurou na parede um quadrado de papel, só que de ponta para cima. [interested, animated voice] Olha, agora ele virou um balão! [curious] Será que ele ainda é um quadrado? [short pause] [confident, clear, unhurried voice] Vamos conferir: quatro lados do mesmo tamanho e quatro cantos retos, como o canto de uma folha. [pleased, lively voice] Continua sendo um quadrado. Olhe os lados e os cantos, não a posição. [engaging, energetic, conversational voice] Cada canto da figura se chama vértice. O quadrado tem quatro lados e quatro vértices. Com três lados, é o triângulo. Com quatro cantos retos e dois tamanhos de lado, é o retângulo. Lados paralelos são como dois trilhos: nunca se encontram. O paralelogramo tem dois pares. O trapézio tem só um. [upbeat, encouraging voice] Desenhe no ar, com o dedo, um quadrado de ponta para cima. [short pause] Agora clique em Próxima parte.",
           "naTela": [
             [
               "O Dedé pendurou na parede um quadrado de papel, só que de ponta para cima.",
@@ -4374,6 +4429,10 @@
             [
               "Continua sendo um quadrado.",
               "o quadrado gira devagar até ficar reto e volta a ficar de ponta"
+            ],
+            [
+              "Cada canto da figura se chama vértice.",
+              "os quatro cantos ganham um ponto, um de cada vez"
             ],
             [
               "Com três lados, é o triângulo.",
@@ -4601,7 +4660,7 @@
         {
           "key": "aplicar",
           "titulo": "Quanto falta para a hora",
-          "fala": "[thoughtful] No relógio, os minutos contam de cinco em cinco. [upbeat, welcoming voice] São duas e quarenta. A Debinha vai ligar para a avó às três horas. [curious] Falta muito para as três? Quantos minutos faltam? [short pause] [confident, clear, unhurried voice] Uma hora tem 60 minutos. Já passaram quarenta. De quarenta até sessenta: dez, vinte. [pleased, lively voice] Faltam vinte minutos. [engaging, energetic, conversational voice] E cada minuto tem sessenta segundos. Um segundo passa rápido: é o tempo de uma palma. [upbeat, encouraging voice] Agora é a sua vez: o relógio marca três horas. Leve os ponteiros até três e vinte e cinco. [curious] Em qual número o ponteiro grande vai parar? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.",
+          "fala": "[thoughtful] No relógio, os minutos contam de cinco em cinco. [upbeat, welcoming voice] São duas e quarenta. A Debinha vai ligar para a avó às três horas. [curious] Falta muito para as três? Quantos minutos faltam? [short pause] [confident, clear, unhurried voice] Uma hora tem 60 minutos. Já passaram quarenta. De quarenta até sessenta: dez, vinte. [pleased, lively voice] Faltam vinte minutos. [engaging, energetic, conversational voice] E para saber quando uma coisa começou, eu volto no relógio. Acabou às cinco e durou vinte minutos? Volto vinte: começou às quatro e quarenta. E cada minuto tem sessenta segundos. Um segundo passa rápido: é o tempo de uma palma. [upbeat, encouraging voice] Agora é a sua vez: o relógio marca três horas. Leve os ponteiros até três e vinte e cinco. [curious] Em qual número o ponteiro grande vai parar? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.",
           "naTela": [
             [
               "No relógio, os minutos contam de cinco em cinco.",
@@ -4618,6 +4677,10 @@
               "uma linha do tempo de 0 a 60; quarenta já cheios, dois saltos de dez até o 60"
             ],
             ["Faltam vinte minutos.", "o 20 aparece sobre os dois saltos"],
+            [
+              "E para saber quando uma coisa começou, eu volto no relógio.",
+              "na linha do tempo, um pino sai das 5 horas e volta dois saltos de dez, até 4h40"
+            ],
             [
               "E cada minuto tem sessenta segundos.",
               "o ponteiro dos segundos dá uma volta; ao lado, duas mãos batem uma palma"
@@ -4697,7 +4760,7 @@
         {
           "key": "aplicar",
           "titulo": "Do milímetro ao metro",
-          "fala": "[thoughtful] Um litro são mil mililitros, e um quilo são mil gramas. [upbeat, welcoming voice] A Debinha quer uma fita de um metro para enfeitar a parede, e só tem pedaços de vinte e cinco centímetros. [curious] Quantos pedaços ela precisa emendar? [short pause] [confident, clear, unhurried voice] 1 metro são 100 centímetros. Vinte e cinco, cinquenta, setenta e cinco, cem. [pleased, lively voice] Quatro pedaços formam um metro. [curious] E uma formiga, eu meço em metros? [engaging, energetic, conversational voice] Fica melhor em milímetros, Zappy: são os risquinhos da régua. E 1 centímetro são 10 milímetros. Coisa grande, unidade grande. Coisa pequena, unidade pequena. [upbeat, encouraging voice] Agora é a sua vez: encha a jarra até a marca de um litro. Há copos de quinhentos e de duzentos e cinquenta mililitros. [curious] Qual copo você vai pôr primeiro? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.",
+          "fala": "[thoughtful] Um litro são mil mililitros, e um quilo são mil gramas. [upbeat, welcoming voice] A Debinha quer uma fita de um metro para enfeitar a parede, e só tem pedaços de vinte e cinco centímetros. [curious] Quantos pedaços ela precisa emendar? [short pause] [confident, clear, unhurried voice] 1 metro são 100 centímetros. Vinte e cinco, cinquenta, setenta e cinco, cem. [pleased, lively voice] Quatro pedaços formam um metro. [curious] E uma formiga, eu meço em metros? [engaging, energetic, conversational voice] Fica melhor em milímetros, Zappy: são os risquinhos da régua. E 1 centímetro são 10 milímetros. Coisa grande, unidade grande. Coisa pequena, unidade pequena. Para uma sala, uso a trena: é uma fita comprida de medir. Para o peso, a balança. Para o tempo, o relógio. [upbeat, encouraging voice] Agora é a sua vez: encha a jarra até a marca de um litro. Há copos de quinhentos e de duzentos e cinquenta mililitros. [curious] Qual copo você vai pôr primeiro? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.",
           "naTela": [
             [
               "Um litro são mil mililitros, e um quilo são mil gramas.",
@@ -4722,6 +4785,10 @@
               "uma formiga ao lado da régua; os dez risquinhos de um centímetro acendem"
             ],
             ["Coisa grande, unidade grande.", "a fita e a formiga paradas"],
+            [
+              "Para uma sala, uso a trena: é uma fita comprida de medir.",
+              "a trena se estica no chão da sala; depois aparecem a balança com uma maçã e o relógio"
+            ],
             [
               "Agora é a sua vez: encha a jarra até a marca de um litro.",
               "fusão para o palco do jogo da aula 29: a jarra vazia e os dois tipos de copo"
@@ -4869,7 +4936,7 @@
         {
           "key": "ideia",
           "titulo": "Da pergunta ao gráfico",
-          "fala": "[upbeat, welcoming voice] A Debinha quer saber qual suco a turma prefere e perguntou a cada pessoa. [curious] Como contar sem esquecer nem repetir ninguém? [short pause] [engaging, energetic, conversational voice] Conte cada resposta uma vez só: contou, marca. Cada cartão marcado vira um risquinho na tabela. [confident, clear, unhurried voice] Laranja, cinco. Uva, três. Limão, dois. [engaging, energetic, conversational voice] Agora o gráfico: uma coluna para cada suco, um quadradinho para cada resposta. [pleased, lively voice] A coluna mais alta é a da laranja: é o suco que mais aparece. Ele tem a maior frequência. [engaging, energetic, conversational voice] É como arrumar brinquedos em pilhas: na pilha certa, dá para ver de longe qual tem mais. [upbeat, encouraging voice] Mostre nos dedos quantas pessoas escolheram uva. [short pause] Agora clique em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] A Debinha quer saber qual suco a turma prefere e perguntou a cada pessoa. [curious] Como contar sem esquecer nem repetir ninguém? [short pause] [engaging, energetic, conversational voice] Conte cada resposta uma vez só: contou, marca. Cada cartão marcado vira um risquinho na tabela. [confident, clear, unhurried voice] Laranja, cinco. Uva, três. Limão, dois. [engaging, energetic, conversational voice] Agora o gráfico: uma coluna para cada suco, um quadradinho para cada resposta. [pleased, lively voice] A coluna mais alta é a da laranja: é o suco que mais aparece. Ele tem a maior frequência. A do limão é a mais baixa: tem a menor frequência. [engaging, energetic, conversational voice] É como arrumar brinquedos em pilhas: na pilha certa, dá para ver de longe qual tem mais. [upbeat, encouraging voice] Mostre nos dedos quantas pessoas escolheram uva. [short pause] Agora clique em Próxima parte.",
           "naTela": [
             [
               "A Debinha quer saber qual suco a turma prefere e perguntou a cada pessoa.",
@@ -4887,7 +4954,7 @@
             ],
             [
               "A coluna mais alta é a da laranja: é o suco que mais aparece.",
-              "a coluna da laranja acende; o título \"Suco preferido da turma\" aparece em cima"
+              "a coluna da laranja acende, e depois a do limão; o título \"Suco preferido da turma\" aparece em cima"
             ],
             [
               "É como arrumar brinquedos em pilhas: na pilha certa, dá para ver de longe qual tem mais.",

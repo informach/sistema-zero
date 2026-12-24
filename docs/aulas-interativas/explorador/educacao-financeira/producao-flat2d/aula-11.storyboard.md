@@ -1,6 +1,6 @@
 # Aula 11 · Guardar para usar depois
 
-**Objetivo observável:** Dizer de onde veio o aumento do dinheiro guardado e escolher a caixa com a liquidez certa para o dia em que o dinheiro vai ser usado. · **BNCC:** EF02MA06, EF02MA18, EF03MA22 · **Faça você:** Como no vídeo: separar das cinco fichas só o depósito novo. A novidade é dizer de onde vem o próximo aumento. Agora outro caso: avançar o calendário, achar a caixa com mais liquidez e dizer quais servem no dia cinco.
+**Objetivo observável:** Dizer de onde veio o aumento do dinheiro guardado e escolher a caixa com a liquidez certa para o dia em que o dinheiro vai ser usado. · **BNCC:** EF02MA06, EF02MA18, EF03MA22 · **Faça você:** Como no vídeo: separar das cinco fichas só o depósito novo. A novidade é dizer de onde vem o próximo aumento. Agora outro caso: avançar o calendário, achar a caixa com mais liquidez e dizer quais servem no dia cinco. No desafio: separar a surpresa do plano com data e escolher onde fica a reserva de emergência.
 
 A fala vem de `roteiros/curso.json` e não é reescrita aqui. Cada âncora é um trecho exato da fala; o tempo vem do áudio gerado. Texto na cena só em números, letras de loja e rótulos curtos (no mínimo 56 px, até seis palavras); a fala explica.
 
@@ -24,7 +24,7 @@ Duração estimada: 53 s (pela fala, com 4 s de pausas) · Elenco: Helena, Debin
 **Acervo usado:** elenco `helena`, `debinha-crianca`; cenário `mesa-cofrinho`; objetos `cofrinho`, `ficha`, `meme-cofrinho-cartola`, `extrato-tres-linhas`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-explorador-fundamentos-a11-p02 · Dá para usar a tempo?
-Duração estimada: 68 s (pela fala, com 3 s de pausas) · Elenco: Helena, Dedé criança · Cenário: mesa com as caixas A e B e a faixa de calendário
+Duração estimada: 79 s (pela fala, com 3 s de pausas) · Elenco: Helena, Dedé criança · Cenário: mesa com as caixas A e B e a faixa de calendário
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -40,7 +40,8 @@ Duração estimada: 68 s (pela fala, com 3 s de pausas) · Elenco: Helena, Dedé
 | 10 | “um líquido que corre fácil” | médio | Meme vetorial de 2 s: a água sai fácil de um copo inclinado, e as fichas saem da caixa A do mesmo jeito. | Helena `apontar-d`, expressão `descoberta` | caixas | comparação do dia a dia |
 | 11 | “A caixa A tem mais liquidez do que a caixa B” | comparação | As duas caixas lado a lado, uma aberta e a outra com o cadeado. | Helena `apontar-e`, expressão `atencao` | calendário | sintetizar |
 | 12 | “vale pensar no dia em que você vai usar” | comparação | O bilhete do passeio para sobre um dia do calendário e pisca uma vez. | Helena `apontar-d`, expressão `atencao`; Dedé `pensar` | caixas | guardar a ideia |
-| 13 | “Agora é a sua vez!” | comparação | O calendário volta para hoje, com as duas caixas fechadas e a seta de avançar. | Helena `apresentar`, expressão `satisfeita`, olhando para a câmera | tudo | passar a vez |
+| 13 | “se chama reserva de emergência” | comparação | Uma torneira pingando e um punhado de fichas ao lado, com o nome reserva de emergência; as fichas vão para a caixa A, a que já abre. | Helena `apontar-e`, expressão `atencao` | caixa B | nomear |
+| 14 | “Agora é a sua vez!” | comparação | O calendário volta para hoje, com as duas caixas fechadas e a seta de avançar. | Helena `apresentar`, expressão `satisfeita`, olhando para a câmera | tudo | passar a vez |
 
 **Voz do Dedé:** “Oba, amanhã tem passeio!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 

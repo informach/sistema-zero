@@ -63,14 +63,14 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: com os carrinhos, a sobra pediu mais uma garagem. Quem decide é a pergunta.",
+              "rever": "No vídeo: com os adesivos, a sobra não forma outro envelope. Quem decide é a pergunta.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora caixas menores. Toque nelas até guardar todas as peças.",
+                "prompt": "Agora caixas de 3. Guarde as peças e descubra quantas caixas ficam cheias.",
                 "hints": [
                   "Toque nas caixas até acabar as peças.",
-                  "Depois conte as caixas usadas, com a da sobra."
+                  "Conte só as caixas com 3 peças."
                 ],
                 "config": {
                   "mechanic": "aula_exp_guardar",
@@ -78,22 +78,23 @@
                   "pecas": 17,
                   "cabe": 3,
                   "caixas": 7,
-                  "cartas": [5, 6, 17]
+                  "pergunta": "cheias",
+                  "cartas": [2, 5, 6]
                 },
                 "solution": {
                   "mechanic": "aula_exp_guardar",
-                  "caixas": 6,
+                  "caixas": 5,
                   "whys": [
                     {
-                      "value": 5,
-                      "text": "Com 5 caixas, sobram 2 peças fora."
+                      "value": 6,
+                      "text": "A 6ª não fica cheia: só tem 2."
                     },
                     {
-                      "value": 17,
-                      "text": "17 são as peças, não as caixas."
+                      "value": 2,
+                      "text": "2 são as peças que sobram."
                     }
                   ],
-                  "explanation": "Isso! 5 caixas guardam 15. As 2 que sobram precisam da caixa 6."
+                  "explanation": "Isso! 5 caixas de 3 são 15. As 2 que sobram não enchem outra."
                 }
               }
             }

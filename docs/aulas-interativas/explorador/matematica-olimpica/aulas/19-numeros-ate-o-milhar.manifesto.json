@@ -68,7 +68,7 @@
                 "prompt": "Toque nos números do menor para o maior.",
                 "hints": [
                   "Compare primeiro as centenas.",
-                  "Centenas iguais? Compare as dezenas. Depois do 399, todas as casas de 9 viram."
+                  "399 mais 1: 10 unidades viram 1 dezena. E as 10 dezenas, viram o quê?"
                 ],
                 "config": {
                   "mechanic": "aula_exp_ano",
@@ -102,6 +102,41 @@
                     "Dez unidades viram 1 dezena. Não escreva o 10 numa casa só."
                   ],
                   "explanation": "Isso! 399 mais 1 dá 400: dez unidades viram dezena e dez dezenas viram centena."
+                }
+              }
+            },
+            {
+              "key": "desafio",
+              "title": "Agora um desafio",
+              "rever": "No vídeo: o zero guarda a casa que está vazia.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte o número mil trezentos e cinco.",
+                "hints": [
+                  "Mil é 1 na casa do milhar. Trezentos são 3 centenas.",
+                  "Não há dezenas neste número. A casa delas fica com zero."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_ano",
+                  "quadro": {
+                    "tipo": "blocos",
+                    "inicio": [0, 0, 0, 0],
+                    "alvo": 1305,
+                    "casas": 4
+                  },
+                  "depois": "Você montou o 1305. E como se escreve dois mil e quarenta?",
+                  "cartas": ["240", "2040", "20040"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_ano",
+                  "resposta": 1,
+                  "porques": [
+                    "Faltou o milhar: são dois mil.",
+                    "",
+                    "São quatro casas. O 2 fica na casa do milhar."
+                  ],
+                  "explanation": "Isso! Dois milhares e 4 dezenas: 2040. Os zeros guardam as casas vazias."
                 }
               }
             }

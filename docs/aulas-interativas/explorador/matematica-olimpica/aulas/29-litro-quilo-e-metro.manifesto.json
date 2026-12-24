@@ -67,7 +67,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: 1 centímetro são 10 milímetros.",
+              "rever": "No vídeo: vinte e cinco, cinquenta, setenta e cinco, cem. Quatro pedaços formam um metro.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -110,6 +110,74 @@
                     "Mil é quantos milímetros tem 1 metro."
                   ],
                   "explanation": "Isso! 100 centímetros formam 1 metro."
+                }
+              }
+            },
+            {
+              "key": "desafio",
+              "title": "Agora um desafio",
+              "rever": "No vídeo: para uma sala, uso a trena: é uma fita comprida de medir.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Com o que eu meço? Leve cada medida ao instrumento certo.",
+                "hints": [
+                  "Uma coisa curta cabe na régua. O chão da sala é comprido.",
+                  "O peso vai na balança. O tempo aparece no relógio."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_ano",
+                  "quadro": {
+                    "tipo": "separar",
+                    "itens": [
+                      {
+                        "texto": "o chão da sala"
+                      },
+                      {
+                        "texto": "o peso da maçã"
+                      },
+                      {
+                        "texto": "um lápis"
+                      },
+                      {
+                        "texto": "o tempo da corrida"
+                      }
+                    ],
+                    "destinos": [
+                      {
+                        "texto": "régua"
+                      },
+                      {
+                        "texto": "trena"
+                      },
+                      {
+                        "texto": "balança"
+                      },
+                      {
+                        "texto": "relógio"
+                      }
+                    ],
+                    "unico": true
+                  },
+                  "depois": "Um lápis novo mede perto de 18…",
+                  "cartas": ["milímetros", "centímetros", "metros"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_ano",
+                  "certo": [1, 2, 0, 3],
+                  "porItem": [
+                    "A régua é curta demais para a sala.",
+                    "Peso não se mede com régua. Que instrumento pesa?",
+                    "O lápis é curto. Qual instrumento é do tamanho dele?",
+                    "Tempo se mede em minutos e segundos."
+                  ],
+                  "resposta": 1,
+                  "porques": [
+                    "Isso é menor que o seu dedo.",
+                    "",
+                    "18 metros é mais alto que uma casa."
+                  ],
+                  "explanation": "Isso! O lápis é curto: régua e centímetros. A sala é comprida: trena e metros."
                 }
               }
             }

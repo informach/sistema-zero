@@ -1339,7 +1339,7 @@
     ],
     "icon": "phone",
     "intro": "Uma mensagem diz que a oferta acaba agora. Vamos conferir todas as cobranças?",
-    "fact": "Se uma oferta pedir pressa, pare. Confira os custos com um adulto e nunca envie senhas ou códigos.",
+    "fact": "Se uma oferta pedir pressa, pare. Some todos os custos com calma e nunca envie senhas ou códigos.",
     "dictionary": [
       ["clock", "Pressa", "Pare e peça ajuda a um adulto."],
       ["shield", "Senha", "Guarde em segredo."]
@@ -1444,12 +1444,12 @@
     "terms": ["Banco Central", "CVM"],
     "art": ["bank", "graph"],
     "labels": ["Supervisiona bancos", "Supervisiona o mercado de ações"],
-    "fact": "Banco Central e CVM têm funções diferentes. A Susep supervisiona seguradoras. A Previc acompanha a previdência complementar fechada.",
+    "fact": "Banco Central e CVM têm funções diferentes. A Susep supervisiona seguradoras. A Previc cuida de alguns planos de aposentadoria.",
     "dictionary": [
       ["bank", "Banco Central", "Supervisiona bancos"],
       ["graph", "CVM", "Supervisiona o mercado de ações"],
       ["shield", "Susep", "Supervisiona seguradoras."],
-      ["people", "Previc", "Fiscaliza a previdência complementar fechada."]
+      ["people", "Previc", "Cuida de alguns planos de aposentadoria."]
     ]
   },
   {
@@ -1830,8 +1830,8 @@
         "mode": "proof",
         "p": [],
         "cards": [
-          ["people", "FGCoop", "Para créditos elegíveis em cooperativas."],
-          ["bank", "FGC", "Para créditos elegíveis em bancos associados."]
+          ["people", "FGCoop", "Protege depósitos em cooperativas, até um limite."],
+          ["bank", "FGC", "Protege depósitos em bancos, até um limite."]
         ],
         "ask": "Toque nas pistas ou leve a lupa até elas.",
         "q": "Que regras consultar para o RDC da cooperativa?",

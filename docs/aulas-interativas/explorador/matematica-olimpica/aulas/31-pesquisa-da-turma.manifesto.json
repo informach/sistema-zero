@@ -50,20 +50,20 @@
                         "figura": "uva"
                       }
                     ],
-                    "respostas": [0, 0, 2, 0, 1, 0, 1, 2, 0, 1, 0, 1]
+                    "respostas": [0, 0, 0, 1, 2, 0, 0, 1, 2, 0, 0, 1, 1]
                   },
                   "depois": "Quantas crianças escolheram maçã a mais que uva?",
-                  "cartas": ["4", "6", "8"]
+                  "cartas": ["5", "7", "9"]
                 },
                 "solution": {
                   "mechanic": "aula_exp_ano",
                   "resposta": 0,
                   "porques": [
                     "",
-                    "Seis é o total da maçã. A pergunta é quantas a mais.",
+                    "Sete é o total da maçã. A pergunta é quantas a mais.",
                     "Você juntou as duas colunas."
                   ],
-                  "explanation": "Isso! 6 menos 2 dá 4: são 4 crianças a mais."
+                  "explanation": "Isso! 7 menos 2 dá 5: são 5 crianças a mais."
                 }
               }
             },

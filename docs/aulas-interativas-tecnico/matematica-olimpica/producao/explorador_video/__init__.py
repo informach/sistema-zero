@@ -12,8 +12,8 @@ Estrutura das aulas (o Faça você é o jogo do catálogo `AULAS_EXPLORADOR` do 
 - Aulas 1 a 13: clipe 1 (`ideia`) com a ideia do momento 1 noutra situação; clipe 2 (`ideia-1`) com a
   ideia do momento 2 e, no fim, o caso do momento 1 no visual do jogo, parado na pergunta; o Faça você; o
   clipe 3 (`conferir`), em que o Dedé ou a Debinha cometem o engano comum da aula e quem assiste descobre.
-- Aulas 14 a 32: clipe 1 (`ideia`) e clipe 2 (`aplicar`) como acima, e o Faça você fecha a aula. A 32 tem mais
-  um clipe no meio (`ideia-1`), porque ensina três ideias. As aulas 19 a 32 trazem o conteúdo da BNCC do 2º e do
+- Aulas 14 a 32: clipe 1 (`ideia`) e clipe 2 (`aplicar`) como acima, e o Faça você fecha a aula. A 17 e a 32 têm
+  mais um clipe no meio (`ideia-1`), porque ensinam três ideias. As aulas 19 a 32 trazem o conteúdo da BNCC do 2º e do
   3º ano e da prova que faltava (24/12/2026); `pecas.py` guarda as linhas que se repetem nelas.
 
 Helena conduz e fala. Dedé e Debinha, na versão criança do acervo, atuam na cena e, onde a cena pede, dizem
@@ -146,9 +146,9 @@ from .m6 import AULAS as _M6  # noqa: E402
 EXPLORADOR_VIDEO = {**_M1, **_M2, **_M3, **_M4, **_M5, **_M6}
 
 # As chaves de seção dos clipes, pela aula: 1 a 13 têm o engano comum depois do Faça você.
-# A 32 tem três ideias (pistas, par e ímpar, verdade), uma por clipe.
+# A 17 (horas, semana e meses, dias) e a 32 (pistas, par e ímpar, verdade) têm três ideias, uma por clipe.
 def chaves(numero):
-    if numero == 32:
+    if numero in (17, 32):
         return ['ideia', 'ideia-1', 'aplicar']
     return ['ideia', 'ideia-1', 'conferir'] if numero <= 13 else ['ideia', 'aplicar']
 

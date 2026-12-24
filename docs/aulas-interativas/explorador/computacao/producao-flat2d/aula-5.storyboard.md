@@ -1,6 +1,6 @@
 # Aula 5 · Verdadeiro ou falso?
 
-Objetivo observável: Conferir uma frase e sua negação em uma cena concreta. · BNCC: EF03CO01 · Faça você: Como no vídeo: conferir a frase e a frase com não olhando a cena, agora com o robô e a caixa. A novidade é a caixa vazia.
+Objetivo observável: Conferir uma frase, a mesma frase com não e a frase que começa com não é verdade que. · BNCC: EF03CO01 · Faça você: Como no vídeo: conferir a frase e a frase com não olhando a cena, agora com o robô e a caixa. A novidade é a caixa vazia. No fim, conferir uma frase que começa com não é verdade que, comparando duas torres.
 
 Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-5.md). Voz da professora: [aulas-explorador.elevenlabs.txt](../vozes/aulas-explorador.elevenlabs.txt). Acervo e poses: [README](README.md).
 
@@ -31,7 +31,7 @@ Duração estimada: 50 s (pela fala) · Elenco: Helena, Dedé criança, Zappy ·
 
 ## Clipe computacao-explorador-a05-p02 · A palavrinha não
 
-Duração estimada: 57 s (pela fala) · Elenco: Helena, Dedé criança · Cenário: `sala-do-clube`
+Duração estimada: 53 s (pela fala) · Elenco: Helena, Dedé criança · Cenário: `sala-do-clube`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -46,10 +46,31 @@ Duração estimada: 57 s (pela fala) · Elenco: Helena, Dedé criança · Cenár
 | 9 | “E agora, joinha para cima ou para baixo?” | comparação | A frase com o NÃO acima; a cesta vazia e a bola no chão; nenhum cartão aparece. **Pausa de 3 s.** | Helena `escuta`, boca em repouso | tudo | reavaliar |
 | 10 | “Para cima!” | comparação | Contorno na cesta vazia e na bola no chão; o cartão do visto aparece ao lado da frase. | Helena `joinha-cima` | frase | conferir |
 | 11 | “Quando a cena muda, a resposta também pode mudar.” | comparação | As duas cenas lado a lado, com a mesma frase: bola na cesta com o cartão do x, e bola no chão com o cartão do visto. | Helena `apresentar` | as duas cenas | nomear a ideia |
-| 12 | “Agora é a sua vez!” | médio da professora | Helena volta ao primeiro plano; as duas cenas ficam ao fundo. | Helena `apresentar` | cenas | passar a vez |
 
 **Voz do Dedé:** “Agora a bola vai passear no chão!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Termina em:** as duas cenas lado a lado, cada uma com o seu cartão; Helena passa a vez.
+**Termina em:** as duas cenas lado a lado, cada uma com o seu cartão; Helena sorri para a câmera.
 
 **Acervo usado:** `helena`, `dede-crianca`; cenário `sala-do-clube`; objetos `cartao-nao`, `cesta`, `bola`, `frase-desenhada`, `cartao-verdadeiro`, `cartao-falso`.
+
+## Clipe computacao-explorador-a05-p03 · Não é verdade que
+
+Duração estimada: 57 s (pela fala) · Elenco: Helena, Debinha criança · Cenário: `sala-do-clube`
+
+| # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | “a frase diz o contrário.” | médio da professora | A frase da bola na cesta, com o cartão do não, pequena, ao lado da Helena. | Helena `apresentar` | fundo | retomar a parte 2 |
+| 2 | “Olha os dois balões da Debinha:” | conjunto | A Debinha segura dois balões: um vermelho grande e um azul pequeno. | Debinha `apresentar` | sala | situar |
+| 3 | “o balão vermelho é maior que o azul.” | comparação | Os dois balões lado a lado, com uma linha marcando a altura de cada um. | Helena `apresentar` | balões | dizer a frase |
+| 4 | “Joinha para cima ou para baixo?” | comparação | Os dois balões parados. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | conferir a frase |
+| 5 | “Para cima!” | detalhe | O cartão do verdadeiro, com um visto, aparece embaixo dos balões. | Helena `joinha-cima` | balões | conferir |
+| 6 | “não é verdade que o balão vermelho é maior.” | detalhe | Uma moldura com um x no canto entra em volta da frase desenhada; os balões não mudam. | Helena `apresentar` | balões | negar a frase |
+| 7 | “como fica o joinha?” | comparação | A frase com a moldura e os dois balões, tudo parado. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | conferir a negação |
+| 8 | “Para baixo!” | detalhe | O cartão do verdadeiro vira o cartão do falso, com um x. | Helena `joinha-baixo` | balões | conferir |
+| 9 | “Primeiro, confira o resto da frase” | detalhe | A moldura se afasta, e a frase de dentro ganha um contorno. | Helena `apresentar` | balões | primeira parte |
+| 10 | “Depois, troque:” | comparação | O cartão do verdadeiro e o do falso trocam de lugar. | Helena `apresentar` | balões | guardar a ideia |
+| 11 | “Agora é a sua vez!” | médio da professora | Helena volta ao primeiro plano; as duas cenas ficam ao fundo. | Helena `apresentar` | cenas | passar a vez |
+
+**Termina em:** as duas cenas lado a lado, cada uma com o seu cartão; Helena passa a vez.
+
+**Acervo usado:** `helena`, `debinha-crianca`; cenário `sala-do-clube`; objetos `balao-vermelho`, `balao-azul`, `cartao-verdadeiro`, `cartao-falso`, `frase-desenhada`, `cartao-nao-e-verdade`.

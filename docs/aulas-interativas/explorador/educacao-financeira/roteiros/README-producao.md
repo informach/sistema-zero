@@ -1,16 +1,16 @@
 # Produção do curso • Explorador
 
-Cada aula apresenta dois vídeos curtos e termina com a seção obrigatória **Faça você**. Curso primeiro na trilha; bibliotecas básica, intermediária e avançada depois; simulado ao final quando elegível.
+Cada aula apresenta dois ou três vídeos curtos e termina com a seção obrigatória **Faça você**. Curso primeiro na trilha; bibliotecas básica, intermediária e avançada depois; simulado ao final quando elegível.
 
 **Ponto de partida:** Observar contagem, juntar, retirar, grupos iguais, metades e leitura de pequenas etiquetas. Áudio e imagens continuam disponíveis, mesmo quando a criança lê.
 
-**Apoios:** Manter o exemplo visível, apresentar pequenas sequências e pedir uma previsão ou escolha. Oferecer leitura compartilhada e aceitar resposta oral sem tomar ortografia como medida financeira.
+**Apoios:** Manter o exemplo visível, apresentar pequenas sequências e pedir uma previsão ou escolha. Todo texto tem Ouvir, para a criança seguir sozinha. Aceitar resposta oral sem tomar ortografia como medida financeira.
 
 **Limites de exigência:** Não presumir domínio de tabuada, divisão convencional ou leitura autônoma de gráficos. Porcentagem só com figura: 100%, 50%, 25% e 10%. Os nomes que a prova cobra entram um por vez, depois da história e com desenho; a criança diz para que servem, sem decorar o nome por extenso.
 
 **Evidência:** Escolher entre duas possibilidades, justificar pelo efeito visível e reaplicar numa situação com outros valores ou imagens.
 
-A conclusão exige os dois vídeos e os dois momentos de prática. A criança pode rever, pedir dica, ouvir o quadro, tentar novamente e mostrar como pensou sem nota, cronômetro ou operação real. A prontidão é observada nas bibliotecas e na aplicação em outra situação. As durações são estimativas de produção pela extensão do texto, não limites de atenção definidos pela idade.
+A conclusão exige os vídeos e todos os momentos de prática da aula. A criança pode rever, pedir dica, ouvir o quadro, tentar novamente e mostrar como pensou sem nota, cronômetro ou operação real. A prontidão é observada nas bibliotecas e na aplicação em outra situação. As durações são estimativas de produção pela extensão do texto, não limites de atenção definidos pela idade.
 
 ## Aula 01. Dinheiro, troca e Pix
 

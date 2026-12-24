@@ -1,11 +1,11 @@
 # Matemática do Explorador em flat 2D: o acervo da produção
 
-Curso **Detetives dos números e das formas** (Explorador, 7 e 8 anos): 32 aulas, 78 clipes, cerca de 71 minutos de vídeo (4.255 s estimados pela fala, com as 160 pausas de participação; o tempo real vem do áudio gerado). O contrato de produção é o [Storyboard para produção no EdiSVG](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md); a direção visual é a da [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). O review pedagógico e o que mudou estão em [REVIEW.md](REVIEW.md).
+Curso **Detetives dos números e das formas** (Explorador, 7 e 8 anos): 32 aulas, 79 clipes, cerca de 73 minutos de vídeo (4.399 s estimados pela fala, com as 162 pausas de participação; o tempo real vem do áudio gerado). O contrato de produção é o [Storyboard para produção no EdiSVG](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md); a direção visual é a da [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). O review pedagógico e o que mudou estão em [REVIEW.md](REVIEW.md).
 
 | Arquivo | O que tem |
 | --- | --- |
 | `aula-01.storyboard.md` … `aula-32.storyboard.md` | Os clipes de cada aula, linha a linha, com a âncora literal da fala, plano, imagem, atuação, o que fica parado, a função e as pausas |
-| `cenas.json` | O contrato de cena dos 78 clipes, para montar no EdiSVG (planos, eventos, poses, figurinos, pausas e o último quadro) |
+| `cenas.json` | O contrato de cena dos 79 clipes, para montar no EdiSVG (planos, eventos, poses, figurinos, pausas e o último quadro) |
 | `storyboards.py` | Escreve os storyboards, o `cenas.json` e as falas do Zappy, do Dedé e da Debinha em `../vozes/` a partir da fonte (`--check` confere) |
 | `conferir.py` | A conferência: clipes, âncoras, pausas, fala = `.elevenlabs.txt` = fonte, Na tela, Rever do jogo, vocabulário, aposentadorias, as pausas (`pausas_no_video.py`) e as vozes (`vozes_no_video.py`, com `zappy_no_video.py`) |
 | `../vozes/zappy-videos.elevenlabs.txt`, `../vozes/dede-videos.elevenlabs.txt`, `../vozes/debinha-videos.elevenlabs.txt` | As falas do Zappy, do Dedé e da Debinha nos vídeos, cada uma na voz de quem fala, uma por bloco, na ordem dos clipes |
@@ -37,7 +37,7 @@ O `--faixa explorador` regera só o Explorador (curso-editorial, roteiros, falas
 - **Pausa de participação**: cada `[short pause]` da fala é uma pausa de 3 s na edição. Ninguém fala, e nada se revela antes do fim. Na **pausa de descobrir**, a Helena fica em `escuta` e quem está em cena só pisca, olha ou pensa. Na **pausa de brincar** (`junto` no `cenas.json`), a Helena e a criança em cena fazem o gesto pedido junto com quem assiste. Na geração do ElevenLabs a tag marca o lugar; o silêncio de 3 s é ajustado na montagem. Entre os clipes, `[long pause]`, com uns 3 s para o corte.
 - **Professora**: Helena em todos os clipes, com o figurino `helena-aula`. Entra no começo, sai do quadro nos planos `detalhe`, `superior` e `comparacao` (só a voz conduz) e volta no convite final.
 - **Crianças**: Dedé e Debinha criança atuam na cena e, em 23 clipes (no máximo um por aula; tabela abaixo), dizem uma frase curta com a própria voz, de até dez palavras: o que querem, sentem ou estão fazendo, ou uma opinião que a cena vai conferir (no engano, o Dedé diz a conta dele, e a cena mostra por que não vale), nunca a resposta. Nunca falam no clipe em que o Zappy fala, na abertura do curso nem na pausa, e a Helena não repete nem conta o que eles disseram. No resto do tempo, a criança reage com pose e expressão (e, no engano, um balão de pensamento com o número errado).
-- **Zappy**: entra só quando a cena precisa dele, em 20 dos 78 clipes (no máximo uma vez por aula; tabela abaixo): na abertura do curso e com a pergunta que a criança faria, uma surpresa ou o engano comum que a cena desfaz, sem tirar sarro de ninguém. Ele fala com a própria voz, uma frase de até catorze palavras, e a Helena responde pelo nome, sem repetir. Nunca dá a resposta, nunca diz se algo está certo, nunca fala nem se mexe na pausa e nunca fica perto do resultado nem no palco do jogo. Arte oficial, sem redesenho. Na página, ele acompanha o Faça você.
+- **Zappy**: entra só quando a cena precisa dele, em 20 dos 79 clipes (no máximo uma vez por aula; tabela abaixo): na abertura do curso e com a pergunta que a criança faria, uma surpresa ou o engano comum que a cena desfaz, sem tirar sarro de ninguém. Ele fala com a própria voz, uma frase de até catorze palavras, e a Helena responde pelo nome, sem repetir. Nunca dá a resposta, nunca diz se algo está certo, nunca fala nem se mexe na pausa e nunca fica perto do resultado nem no palco do jogo. Arte oficial, sem redesenho. Na página, ele acompanha o Faça você.
 - **Vozes na montagem**: a Helena grava o clipe inteiro, com as frases do Zappy, do Dedé e da Debinha, para dar o tempo; no Estúdio, `dialogos` troca só aquele trecho pela tomada de quem fala, e só a boca de quem fala se mexe. As vozes nunca se sobrepõem. Ouvir um teste da voz do Dedé e da Debinha antes de gravar o curso: se soar como adulto imitando criança, a frase volta para a narração da Helena.
 - **Texto na cena**: numerais grandes (56 px ou mais), etiquetas de medida (2 m, 150 cm, 1 kg, 800 g) e rótulos de tabela de até seis palavras. Nenhuma frase escrita é necessária para entender a cena: a fala diz tudo.
 
@@ -120,7 +120,7 @@ O cabelo e os óculos nunca mudam com o figurino: o chapéu de palha e o boné f
 | --- | --- | --- | --- |
 | `repouso`, `apresentar`, `apontar-d`, `apontar-e` | Helena, Dedé, Debinha | sim | rig atual |
 | `escuta` | Helena (nas pausas) | **falta** | a mesma da Faísca: cabeça inclinada, mãos juntas na cintura, boca `rest` |
-| `pensar` | Dedé (39), Debinha (36) | **falta** | mão no queixo, olhar para cima |
+| `pensar` | Dedé (40), Debinha (36) | **falta** | mão no queixo, olhar para cima |
 | `comemorar` | Dedé (21), Debinha (14) | **falta** | braços para cima com punhos fechados |
 | `sentado` | Dedé (24), Debinha (19) | **falta** | sentado à mesa e sentado no chão de pernas cruzadas |
 | `surpresa` | Dedé (5), Debinha (2) | parcial | boca `O`, ombros para cima, sobrancelhas altas |
@@ -221,7 +221,7 @@ Todos faltam no acervo. Objetos grandes, contorno firme, números grandes; a cor
 - **Aula 14**: `bilhete-secreto`, `simbolo-coracao`, `simbolo-sol`, `simbolo-nuvem`, `balanca-do-jogo`, `cubinho`.
 - **Aula 15**: `carrinho-de-brinquedo`, `garagem-de-quatro-vagas`, `adesivo`, `envelope`, `caixas-do-jogo`, `peca-do-jogo`.
 - **Aula 16**: `pacote-de-feijao`, `pacote-de-arroz`, `etiqueta-de-peso`, `balanca-de-ponteiro`, `bicicleta-com-cesta` (parada), `fruta`, `barra-de-cem`, `caixa-do-jogo`.
-- **Aula 17**: `relogio-de-ponteiros`, `televisao`, `linha-do-tempo`, `bloco-de-quinze-minutos`, `calendario-de-parede`, `pino`, `linha-do-tempo-do-jogo`.
+- **Aula 17**: `roda-da-semana` (os sete dias em volta, com um pino), `cartao-de-mes` (doze cartões, com a quantidade de dias), `calendario` (a folha que vira de abril para maio), `relogio-de-ponteiros`, `televisao`, `linha-do-tempo`, `bloco-de-quinze-minutos`, `calendario-de-parede`, `pino`, `linha-do-tempo-do-jogo`.
 - **Aula 18**: `placa-de-grama`, `cercadinho`, `coelho`, `tabela-de-escolhas`, `quadradinho-do-jogo`.
 - **Aula 19**: `figurinha`, `pacote-de-dez-figurinhas`, `caixa-de-cem-figurinhas`, `quadro-de-casas`, `numeral-grande`, `analogia-moedas`, `album-de-figurinhas`, `placa-de-mil`, `pecas-do-jogo`.
 - **Aula 20**: `reta-no-chao`, `bandeirinha`, `numeral-grande`, `analogia-escada`, `pote-de-botoes`, `reta-numerica`, `pino-do-jogo`.
@@ -273,6 +273,6 @@ Todos faltam no acervo. Objetos grandes, contorno firme, números grandes; a cor
 ## Ordem sugerida de produção
 
 1. As poses e os conjuntos de expressão que faltam (os mesmos da Faísca), e a vista de costas do Dedé e da Debinha para a aula 6.
-2. `mesa-da-cozinha`, `quarto-da-debinha`, `sala-mesa` e `sala-tapete` (45 dos 78 clipes) e o `palco-do-jogo` com os 32 casos.
+2. `mesa-da-cozinha`, `quarto-da-debinha`, `sala-mesa` e `sala-tapete` (45 dos 79 clipes) e o `palco-do-jogo` com os 32 casos.
 3. Os figurinos `dede-casa` (bermuda), que está em 27 aulas, e `debinha-jardineira`, em 12; depois os de cena.
 4. Uma aula piloto inteira: a 4 (barras), com dois cenários e objetos simples, para testar a voz, as pausas de 3 s, o vídeo depois do Faça você, a troca das vozes do Zappy, do Dedé e da Debinha e o tempo dos gestos antes das outras 31.

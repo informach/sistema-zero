@@ -168,15 +168,15 @@ test('E15 M1: encher caixa por caixa, a sobra vai para a 7ª; 6 aponta a sobra; 
   await game.close()
 })
 
-test('E15 M2: 17 em caixas de 3; sobram 2; 5 deixa fora; 6 vence', async () => {
+test('E15 M2: 17 em caixas de 3; sobram 2; a 6ª não fica cheia; 5 vence', async () => {
   const game = await mount(momento(15, 2))
   for (const k of [1, 2, 3, 4, 5]) await game.tap(`Caixa ${k}`)
   expect(game.said.at(-1)).toBe('Sobraram 2. E elas?')
   await game.tap('Caixa 6')
   expect(await game.check()).toMatchObject({ marks: ['etapa-2'] })
-  await game.carta(5)
-  expect(await game.check()).toMatchObject({ feedback: 'Com 5 caixas, sobram 2 peças fora.' })
   await game.carta(6)
+  expect(await game.check()).toMatchObject({ feedback: 'A 6ª não fica cheia: só tem 2.' })
+  await game.carta(5)
   expect(await game.check()).toMatchObject({ result: 'passed' })
   await game.close()
 })

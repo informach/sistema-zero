@@ -27,7 +27,7 @@ Duração estimada: 45 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-16-aplicar · Quanto ainda cabe
 
-Duração estimada: 53 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: `praca` · Figurino: Helena `helena-aula`, Debinha criança `debinha-jardineira`
+Duração estimada: 58 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: `praca` · Figurino: Helena `helena-aula`, Debinha criança `debinha-jardineira`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -38,9 +38,10 @@ Duração estimada: 53 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 | 5 | “Boa pergunta, Zappy!” | detalhe | A etiqueta da cestinha passa de 1 kg para 1000 g. | só a voz da Helena | cestinha | trocar a unidade |
 | 6 | “Agora, do seiscentos até o mil, de cem em cem: setecentos, oitocentos, novecentos, mil.” | detalhe | Uma barra de 1000 dividida em pedaços de 100; seis pedaços já cheios; os quatro que faltam acendem na contagem. | só a voz da Helena | pedaços cheios | completar |
 | 7 | “Cabem mais quatrocentos gramas.” | detalhe | O 400 aparece sobre os quatro pedaços. | Debinha `comemorar` | tudo | mostrar o resultado |
-| 8 | “Troque tudo para gramas e complete o que falta até o limite.” | medio | A barra parada. | Helena `apresentar` (satisfeita) | barra | nomear a ideia |
-| 9 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 16: a caixa na balança, com a linha vermelha do limite. | Helena `apresentar` (curiosa) | palco | ponte |
-| 10 | “Primeiro: seis quilos são quantos gramas?” | conjunto | Nenhum peso entra na caixa. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 8 | “E se a cestinha aguentasse dois quilos?” | detalhe | Uma segunda barra de 1000 g se junta à primeira; a etiqueta 2 kg vira 2000 g. | só a voz da Helena | primeira barra | trocar mais de um quilo |
+| 9 | “Troque tudo para gramas e complete o que falta até o limite.” | medio | A barra parada. | Helena `apresentar` (satisfeita) | barra | nomear a ideia |
+| 10 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 16: a caixa na balança, com a linha vermelha do limite. | Helena `apresentar` (curiosa) | palco | ponte |
+| 11 | “Primeiro: seis quilos são quantos gramas?” | conjunto | Nenhum peso entra na caixa. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
 **Voz do Zappy:** “Como tira seiscentos gramas de um quilo só?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 

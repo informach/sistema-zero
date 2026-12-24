@@ -284,6 +284,18 @@ const DESENHOS: Readonly<Record<AnoFigura, ReactNode>> = {
     </>
   ),
   estrela: plana('M50 8l13 27 30 4-22 21 5 30-26-14-26 14 5-30L7 39l30-4z', '#fde047'),
+  sol: (
+    <>
+      <path
+        d="M50 4v14M50 82v14M4 50h14M82 50h14M17 17l10 10M73 73l10 10M17 83l10-10M73 27l10-10"
+        fill="none"
+        {...traco}
+        strokeWidth={6}
+      />
+      <circle cx="50" cy="50" r="24" fill="#fb923c" {...traco} />
+    </>
+  ),
+  lua: plana('M64 9A42 42 0 1 0 91 62 35 35 0 1 1 64 9z', '#a5b4fc'),
   gato: bicho(
     '#fb923c',
     <path d="M20 44l2-32 24 14zM80 44l-2-32-24 14z" fill="#fb923c" {...traco} />,
@@ -396,6 +408,8 @@ export const ANO_NOME: Readonly<Record<AnoFigura, string>> = {
   meia: 'meia',
   peixe: 'peixe',
   estrela: 'estrela',
+  sol: 'sol',
+  lua: 'lua',
   gato: 'gato',
   cachorro: 'cachorro',
   passaro: 'passarinho',

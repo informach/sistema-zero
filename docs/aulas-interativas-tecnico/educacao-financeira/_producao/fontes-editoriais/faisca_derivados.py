@@ -67,7 +67,7 @@ def dump(value):
 curso = json.loads((FOLDER / 'roteiros/curso.json').read_text(encoding='utf-8'))
 for aula in curso['lessons']:
     quem = 'o estudante' if FAIXA in ('arquiteto', 'visionario', 'realizador') else 'a criança'
-    md = ['# ' + aula['title'], '', f'Fonte de produção. Depois dos dois vídeos, {quem} participa da seção Faça você.', '']
+    md = ['# ' + aula['title'], '', f'Fonte de produção. Depois dos {"três" if len(aula["parts"]) == 3 else "dois"} vídeos, {quem} participa da seção Faça você.', '']
     voz = []
     for i, parte in enumerate(aula['parts'], 1):
         paragrafos = parte['script'].split('\n\n')

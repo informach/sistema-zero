@@ -40,12 +40,12 @@
 
 **Clipe:** `video-28-aplicar`
 
-**Na tela:** No "No relógio, os minutos contam de cinco em cinco.", o desenho da ideia da parte 1, pequeno, ao lado da Helena. No "São duas e quarenta.", Debinha no quarto ao lado de um relógio digital que marca 2:40. Helena à esquerda. No "Falta muito para as três?", Debinha fala, olhando o relógio; nada mais se mexe. No "Quantos minutos faltam?", pausa de 3 s: nada se mexe. No "Uma hora tem 60 minutos.", uma linha do tempo de 0 a 60; quarenta já cheios, dois saltos de dez até o 60. No "Faltam vinte minutos.", o 20 aparece sobre os dois saltos. No "E cada minuto tem sessenta segundos.", o ponteiro dos segundos dá uma volta; ao lado, duas mãos batem uma palma. No "Agora é a sua vez: o relógio marca três horas.", fusão para o palco do jogo da aula 28: o relógio de ponteiros em 3 horas. No "Em qual número o ponteiro grande vai parar?", pausa de 3 s: os ponteiros não andam.
+**Na tela:** No "No relógio, os minutos contam de cinco em cinco.", o desenho da ideia da parte 1, pequeno, ao lado da Helena. No "São duas e quarenta.", Debinha no quarto ao lado de um relógio digital que marca 2:40. Helena à esquerda. No "Falta muito para as três?", Debinha fala, olhando o relógio; nada mais se mexe. No "Quantos minutos faltam?", pausa de 3 s: nada se mexe. No "Uma hora tem 60 minutos.", uma linha do tempo de 0 a 60; quarenta já cheios, dois saltos de dez até o 60. No "Faltam vinte minutos.", o 20 aparece sobre os dois saltos. No "E para saber quando uma coisa começou, eu volto no relógio.", na linha do tempo, um pino sai das 5 horas e volta dois saltos de dez, até 4h40. No "E cada minuto tem sessenta segundos.", o ponteiro dos segundos dá uma volta; ao lado, duas mãos batem uma palma. No "Agora é a sua vez: o relógio marca três horas.", fusão para o palco do jogo da aula 28: o relógio de ponteiros em 3 horas. No "Em qual número o ponteiro grande vai parar?", pausa de 3 s: os ponteiros não andam.
 
 **Fala para ElevenLabs:**
 
 ```text
-[thoughtful] No relógio, os minutos contam de cinco em cinco. [upbeat, welcoming voice] São duas e quarenta. A Debinha vai ligar para a avó às três horas. [curious] Falta muito para as três? Quantos minutos faltam? [short pause] [confident, clear, unhurried voice] Uma hora tem 60 minutos. Já passaram quarenta. De quarenta até sessenta: dez, vinte. [pleased, lively voice] Faltam vinte minutos. [engaging, energetic, conversational voice] E cada minuto tem sessenta segundos. Um segundo passa rápido: é o tempo de uma palma. [upbeat, encouraging voice] Agora é a sua vez: o relógio marca três horas. Leve os ponteiros até três e vinte e cinco. [curious] Em qual número o ponteiro grande vai parar? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
+[thoughtful] No relógio, os minutos contam de cinco em cinco. [upbeat, welcoming voice] São duas e quarenta. A Debinha vai ligar para a avó às três horas. [curious] Falta muito para as três? Quantos minutos faltam? [short pause] [confident, clear, unhurried voice] Uma hora tem 60 minutos. Já passaram quarenta. De quarenta até sessenta: dez, vinte. [pleased, lively voice] Faltam vinte minutos. [engaging, energetic, conversational voice] E para saber quando uma coisa começou, eu volto no relógio. Acabou às cinco e durou vinte minutos? Volto vinte: começou às quatro e quarenta. E cada minuto tem sessenta segundos. Um segundo passa rápido: é o tempo de uma palma. [upbeat, encouraging voice] Agora é a sua vez: o relógio marca três horas. Leve os ponteiros até três e vinte e cinco. [curious] Em qual número o ponteiro grande vai parar? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 ```
 
 ## Faça você
@@ -54,6 +54,7 @@ Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento
 
 1. **Como no vídeo:** Faça o relógio de ponteiros marcar 3:25. Rever: “No vídeo: o ponteiro pequeno diz a hora, e o grande conta os minutos.”
 2. **Agora outro caso:** Leia os ponteiros e acerte o relógio digital. Rever: “No vídeo: uma hora tem 60 minutos.”
+3. **Agora um desafio:** O filme acabou às 4:10 e durou 50 minutos. Volte o relógio até a hora do começo. Rever: “No vídeo: para saber quando uma coisa começou, eu volto no relógio.”
 
 **Verificação da apostila:** São 7:35. Quantos minutos faltam para as 8 horas? Referência para quem acompanha: De 35 até 60: 25 minutos.
 

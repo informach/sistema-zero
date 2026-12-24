@@ -934,8 +934,8 @@
             "links": [0, 1]
           }
         ],
-        "explanation": "Você ligou as duas placas! IPCA. Acompanha preços do consumo das famílias. IGP-M. Inclui preços ao produtor, consumo e construção.",
-        "hint": "Acompanha preços do consumo das famílias. Inclui preços ao produtor, consumo e construção."
+        "explanation": "Você ligou as duas placas! IPCA. Acompanha preços do consumo das famílias. IGP-M. Junta preços de fábricas, de lojas e de obras.",
+        "hint": "Acompanha preços do consumo das famílias. Junta preços de fábricas, de lojas e de obras."
       },
       {
         "mechanic": "vila",
@@ -951,7 +951,7 @@
           }
         ],
         "explanation": "As duas pistas conferem. IPCA. Pesquisa de preços para famílias. IGP-M. Pesquisa mais ampla com construção.",
-        "hint": "IPCA. Acompanha preços do consumo das famílias. IGP-M. Inclui preços ao produtor, consumo e construção."
+        "hint": "IPCA. Acompanha preços do consumo das famílias. IGP-M. Junta preços de fábricas, de lojas e de obras."
       },
       {
         "mechanic": "vila",
@@ -1411,8 +1411,8 @@
             "links": [0, 1]
           }
         ],
-        "explanation": "Você ligou as duas placas! Banco Central. Supervisiona bancos. CVM. Acompanha o mercado de valores mobiliários.",
-        "hint": "Supervisiona bancos. Acompanha o mercado de valores mobiliários."
+        "explanation": "Você ligou as duas placas! Banco Central. Supervisiona bancos. CVM. Cuida do mercado de ações e de outros investimentos.",
+        "hint": "Supervisiona bancos. Cuida do mercado de ações e de outros investimentos."
       },
       {
         "mechanic": "vila",
@@ -1428,7 +1428,7 @@
           }
         ],
         "explanation": "As duas pistas conferem. Banco Central. Acompanha instituições bancárias. CVM. Supervisiona o mercado de ações.",
-        "hint": "Banco Central. Supervisiona bancos. CVM. Acompanha o mercado de valores mobiliários."
+        "hint": "Banco Central. Supervisiona bancos. CVM. Cuida do mercado de ações e de outros investimentos."
       },
       {
         "mechanic": "vila",
@@ -1443,7 +1443,7 @@
             "links": [-1, -1]
           }
         ],
-        "explanation": "A CVM acompanha o mercado de valores mobiliários. Cada supervisor tem seu campo.",
+        "explanation": "A CVM cuida do mercado de ações e de outros investimentos. Cada supervisor tem seu campo.",
         "hint": "Volte aos dois cartões. Procure o que mostra uma ação."
       }
     ]

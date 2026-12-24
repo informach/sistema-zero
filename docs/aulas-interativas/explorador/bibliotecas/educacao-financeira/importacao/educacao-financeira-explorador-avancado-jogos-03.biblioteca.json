@@ -538,7 +538,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Conte só o que Lia precisa e compare o gasto total. Você escolhe cada item. Os produtos vêm juntos por um preço.",
+          "Conte só o que Lia precisa e compare o gasto total. Na compra separada, você escolhe cada item. No kit, os produtos vêm juntos por um preço só.",
           "Quanto o lápis teria de custar para dar empate?"
         ],
         "professionalGuidance": [
@@ -776,7 +776,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Tire do saldo o que já tem destino. Compare o que sobra com o preço. O total que você tem. Parte que já tem destino.",
+          "Tire do saldo o que já tem destino. Compare o que sobra com o preço. Saldo é o total que você tem. Compromisso é a parte que já tem destino.",
           "O que aconteceria se a reserva voltasse a 5?"
         ],
         "professionalGuidance": [
@@ -1494,7 +1494,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Compare um grupo de cada coleção. Cada metade depende do total. Uma de duas partes iguais. Metade do total.",
+          "Compare um grupo de cada coleção. Cada metade depende do total. Metade é uma de duas partes iguais. Cinquenta por cento é a mesma coisa: metade do total.",
           "Quando metade de um pote vale mais do que metade do outro?"
         ],
         "professionalGuidance": [
@@ -1732,7 +1732,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "A segunda etiqueta muda o preço que ficou depois da primeira. Quanto sai do preço. Quanto vamos pagar.",
+          "A segunda etiqueta muda o preço que ficou depois da primeira. Desconto é quanto sai do preço. Preço final é quanto vamos pagar.",
           "Qual aumento desfaz o desconto?"
         ],
         "professionalGuidance": [
@@ -2942,7 +2942,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “A Selic e a reunião do Copom” do curso de educação financeira."
+              "Assista à parte de vídeo “A Selic e o empréstimo” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -3158,7 +3158,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Separe o número de pães do valor em moedas. Quantos pães saíram do forno. Soma o valor dos bens e serviços finais produzidos em um lugar e período.",
+          "Separe o número de pães do valor em moedas. Produção é quantos pães saíram do forno. O PIB soma o valor dos bens e serviços finais produzidos em um lugar e período.",
           "O valor pode subir sem que a padaria faça mais pães?"
         ],
         "professionalGuidance": [
@@ -4348,7 +4348,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Para depósitos novos, acima de 8,5% ao ano o adicional é de 0,5% ao mês. Até 8,5%, usa 70% da meta anual da Selic, convertida para o mês. Soma-se a TR, a Taxa Referencial.",
+          "A poupança olha para a Selic. Com a Selic alta, o ganho tem um tamanho fixo. Com a Selic mais baixa, o ganho acompanha a Selic. Junta-se também a Taxa Referencial, a TR.",
           "Se a meta voltar a 9%, qual regra você consultaria?"
         ],
         "professionalGuidance": [
@@ -6728,7 +6728,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Confira a origem de cada entrada antes de chamar tudo de ganho. Dinheiro que você colocou. O que a aplicação ganhou.",
+          "Confira a origem de cada entrada antes de chamar tudo de ganho. Depósito é o dinheiro que você colocou. Rendimento é o que a aplicação ganhou.",
           "Como o mesmo saldo pode ter duas histórias?"
         ],
         "professionalGuidance": [
@@ -8003,7 +8003,7 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "O FGCoop pode cobrir depósitos elegíveis de cooperativas associadas.",
+                      "explanation": "O FGCoop cuida das cooperativas de crédito e protege os depósitos da regra dele, até um limite.",
                       "hint": "Procure o escudo da cooperativa."
                     }
                   }
@@ -8144,7 +8144,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Instituição. Pode emitir um depósito. Conglomerado. Grupo de instituições.",
+          "Instituição é uma empresa, como um banco, e pode emitir um depósito. Conglomerado é um grupo de bancos e empresas do mesmo dono.",
           "Se os bancos tiverem nomes diferentes, o que ainda falta conferir?"
         ],
         "professionalGuidance": [
@@ -9088,7 +9088,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Cada moeda vai para um lugar só. Veja o que ficou livre. Pode ter outro destino. Já tem uma finalidade.",
+          "Cada moeda vai para um lugar só. Veja o que ficou livre. Dinheiro livre ainda pode ter outro destino. Dinheiro separado já tem uma finalidade.",
           "Quais outras divisões deixam a mesma sobra?"
         ],
         "professionalGuidance": [
@@ -9346,7 +9346,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "O azul recebe um grupo fixo. O verde dobra o grupo atual. Soma o mesmo grupo. Dobra o grupo atualizado.",
+          "O azul recebe um grupo fixo. O verde dobra o grupo atual. O azul funciona como os juros simples. O verde, como os juros compostos.",
           "As duas regras podem passar por um mesmo número e depois se afastar?"
         ],
         "professionalGuidance": [
@@ -9586,7 +9586,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Observe a quantidade de pães, inclusive quando sobra dinheiro. Quantas moedas tenho? Quantos pães consigo levar?",
+          "Observe a quantidade de pães, inclusive quando sobra dinheiro. Saldo é quantas moedas tenho. Poder de compra é quantos pães consigo levar.",
           "Quanto o pão poderia custar para a carteira maior comprar mais?"
         ],
         "professionalGuidance": [
@@ -9822,7 +9822,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Uma caixa com mais moedas pode abrir tarde demais. Abre até o dia da festa? Tem moedas suficientes?",
+          "Uma caixa com mais moedas pode abrir tarde demais. Olhe duas coisas: se a caixa abre até o dia da festa e se tem moedas suficientes.",
           "Se a festa passasse para o dia 4, qual caixa serviria?"
         ],
         "professionalGuidance": [
@@ -10058,7 +10058,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Conte pacotes inteiros e some a entrega só uma vez. Pode sobrar uma fruta. Conte uma vez por pedido.",
+          "Conte pacotes inteiros e some a entrega só uma vez. No pacote fechado pode sobrar uma fruta. A entrega se conta uma vez por pedido.",
           "Com que pedido a banca mais barata muda?"
         ],
         "professionalGuidance": [
@@ -10296,7 +10296,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Compare as duas possibilidades antes de fazer uma promessa. Quem toma o dinheiro deve pagar conforme o acordo. O sócio partilha os riscos do negócio.",
+          "Compare as duas possibilidades antes de fazer uma promessa. Na dívida, quem toma o dinheiro deve pagar conforme o acordo. Na ação, o sócio partilha os riscos do negócio.",
           "Por que o ganho em um caminho não garante ganho no outro?"
         ],
         "professionalGuidance": [

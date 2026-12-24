@@ -26,7 +26,7 @@ const quadros: [number[], number][] = [
   [[2], 0],
   [[0], 1],
   [[1], 2],
-  [[0], 1],
+  [[0], 0],
   [[0, 1, 0], 1],
   [[1, 2, 0], 0],
   [[2], 0],
@@ -48,9 +48,25 @@ const quadros: [number[], number][] = [
   [[1], 0],
   [[3], 1],
 ]
+// O desafio (terceiro momento) de cada aula em que a prova cobra um nome novo: aula → [cena, inicio, fim].
+const desafios: Record<number, [number, number[], number]> = {
+  1: [39, [1, 0, 0], 1],
+  2: [40, [1, 2, 0], 1],
+  3: [41, [1, 2, 0], 0],
+  8: [42, [2, 0, 1], 1],
+  9: [43, [2, 0, 1], 0],
+  11: [44, [1, 0, 1], 1],
+  14: [45, [2, 0, 1], 2],
+  15: [46, [2, 0, 1], 0],
+  16: [47, [1, 2, 0], 1],
+}
 for (let i = 0; i < 19; i++) {
-  const casos = quadros.slice(i * 2, i * 2 + 2)
-  test(`Educação financeira · Explorador · aula ${i + 1} · o servidor reconstrói os dois momentos`, () => {
+  const desafio = desafios[i + 1]
+  const casos = quadros
+    .slice(i * 2, i * 2 + 2)
+    .map(([inicio, fim], j): [number, number[], number] => [i * 2 + j + 1, inicio, fim])
+  if (desafio) casos.push(desafio)
+  test(`Educação financeira · Explorador · aula ${i + 1} · o servidor reconstrói os momentos`, () => {
     const file = `${import.meta.dir}/../../../docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-${i + 1}.manifesto.json`
     const manifesto = JSON.parse(readFileSync(file, 'utf8'))
     expect(isLearningManifest(manifesto)).toBe(true)
@@ -61,11 +77,10 @@ for (let i = 0; i < 19; i++) {
     expect(block.required).toBe(true)
     expect(isFaiscaGameActivityCompleta(block.activity)).toBe(true)
     expect(JSON.stringify(publicInteractiveBlock(block))).not.toContain('"solution"')
-    expect(block.activity.momentos.length).toBe(2)
+    expect(block.activity.momentos.length).toBe(casos.length)
     const respostas: Record<string, string | number> = {}
-    for (const [j, [inicio, fim]] of casos.entries()) {
+    for (const [j, [cena, inicio, fim]] of casos.entries()) {
       const config = block.activity.momentos[j]!.interaction.config
-      const cena = i * 2 + j + 1
       if (config.mechanic !== 'aula_exp_financas' || config.cena !== cena) throw Error(file)
       const state = createFaiscaGameState(config)
       const t = config.painel
@@ -94,14 +109,16 @@ for (let i = 0; i < 19; i++) {
       expect(testar({ fim: fim === 0 ? 1 : 0 }).momento?.marks).toEqual(['etapa-2', 'ajustar'])
       const troca = inicio.map((v, k) => (k === 0 ? (v === 0 ? 1 : 0) : v))
       const erro = testar({ inicio: troca, pecas: t.tipo === 'pares' ? troca : [], fim: null })
-      expect(erro.momento?.marks).toEqual(['ajustar'])
+      expect(erro.momento?.marks).toEqual(
+        t.tipo === 'pares' ? ['ajustar', 'cartao-0'] : ['ajustar'],
+      )
       expect(testar({ cena: cena === 1 ? 2 : 1 }).momento?.result).not.toBe('passed')
       expect(testar({ inicio: null }).momento?.result).not.toBe('passed')
       expect(testar({ pecas: [0, 0, 0, 0, 0] }).momento?.result).not.toBe('passed')
       if (t.tipo === 'quadro') expect(testar({ coluna: 0 }).momento?.result).not.toBe('passed')
       const certo = testar({})
       expect(certo.momento?.result).toBe('passed')
-      expect(certo.passed).toBe(j === 1)
+      expect(certo.passed).toBe(j === casos.length - 1)
       respostas[`estado${j}`] = answer({})
     }
     expect(

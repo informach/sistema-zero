@@ -188,7 +188,7 @@ function manifesto(prova: ProvaDoExplorador) {
           ...atividade.content,
           record: registroDoSimulado(atividade.content.record, 'explorador'),
           description: descricao,
-          startingInstructions: `São ${n} questões, em ${prova.pausas.length + 1} trechos com uma pausa entre eles. O Zappy lê cada questão. Dá para pular e voltar antes de entregar. A correção aparece depois de entregar. Não tem relógio: leva uns ${minutos} minutos, com as pausas.`,
+          startingInstructions: `${canguru ? 'Esta prova é para quem está no 3º ano. ' : ''}São ${n} questões, em ${prova.pausas.length + 1} trechos com uma pausa entre eles. O Zappy lê cada questão. Dá para pular e voltar antes de entregar. A correção aparece depois de entregar. Não tem relógio: leva uns ${minutos} minutos, com as pausas.`,
           criteria: prova.questoes.map((q, i) => ({
             ...criterio,
             key: `questao-${nn(i + 1)}`,

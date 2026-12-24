@@ -45,7 +45,7 @@ const invalida = (item: AulaFaiscaMomento, patch: Record<string, unknown>) =>
   expect(() => parseFaiscaGameState(item.config, stateOf(item, patch))).toThrow()
 
 describe('aulas do Explorador, grupo 2 (E05–E09)', () => {
-  test('as cinco aulas têm os dois momentos da aula e, em 6 e 9, o de criar', () => {
+  test('as cinco aulas têm os dois momentos da aula e, em 6, 7 e 9, mais um', () => {
     expect(Object.keys(X2_AULAS).map(Number)).toEqual([5, 6, 7, 8, 9])
     const mecanicas = [
       'aula_exp_regua',
@@ -57,8 +57,8 @@ describe('aulas do Explorador, grupo 2 (E05–E09)', () => {
     for (const [k, mechanic] of mecanicas.entries()) {
       const aula = k + 5
       const pair = X2_AULAS[aula]
-      // O terceiro momento (“Agora crie o seu”) usa o quadro do conteúdo do ano.
-      const criar = [6, 9].includes(aula)
+      // O terceiro momento (criar ou o desafio) usa o quadro do conteúdo do ano.
+      const criar = [6, 7, 9].includes(aula)
       expect(pair).toHaveLength(criar ? 3 : 2)
       expect(pair?.[2]?.config.mechanic === 'aula_exp_ano').toBe(criar)
       expect(AULAS_EXPLORADOR[aula]).toBe(pair as never)

@@ -8,16 +8,18 @@ Fonte de produção. Depois dos dois vídeos, a criança participa da seção Fa
 
 **Clipe:** `olitef-explorador-fundamentos-a08-p01`
 
-**Na tela:** No "Debinha quer uma bicicleta de brinquedo", loja de brinquedos: Debinha diante da bicicleta. Helena entra pela esquerda. No "ela custa seis fichas para pagar hoje", seis fichas em fila ao lado da etiqueta. No "três parcelas de três fichas", faixa de calendário com três semanas, cada uma com três lugares de ficha vazios. No "Três fichas por semana é pouquinho!", Debinha fala, apontando a faixa do calendário; os lugares das três semanas continuam vazios. No "quantas fichas vão sair até o fim?", tudo parado. Pausa de 3 s. No "Vamos juntar as parcelas no calendário", cada semana se enche com três fichas quando é falada; um total corre embaixo: 3, 6, 9. No "saem mais fichas do que pagando hoje", as seis fichas de hoje e as nove das parcelas lado a lado, na mesma escala. No "Debinha leva a bicicleta hoje", Debinha sai com a bicicleta; as duas semanas seguintes do calendário continuam com os lugares marcados. No "Parcela é um compromisso", as semanas do calendário ganham um laço que as liga à loja.
+**Na tela:** No "Debinha quer uma bicicleta de brinquedo", loja de brinquedos: Debinha diante da bicicleta. Helena entra pela esquerda. No "ela custa seis fichas para pagar hoje", seis fichas em fila ao lado da etiqueta. No "Isso se chama pagar à vista", as palavras à vista entram embaixo das seis fichas em fila. No "três parcelas de três fichas", faixa de calendário com três semanas, cada uma com três lugares de ficha vazios. No "Três fichas por semana é pouquinho!", Debinha fala, apontando a faixa do calendário; os lugares das três semanas continuam vazios. No "quantas fichas vão sair até o fim?", tudo parado. Pausa de 3 s. No "Vamos juntar as parcelas no calendário", cada semana se enche com três fichas quando é falada; um total corre embaixo: 3, 6, 9. No "saem mais fichas do que pagando hoje", as seis fichas de hoje e as nove das parcelas lado a lado, na mesma escala. No "Debinha leva a bicicleta hoje", Debinha sai com a bicicleta; as duas semanas seguintes do calendário continuam com os lugares marcados. No "Parcela é um compromisso", as semanas do calendário ganham um laço que as liga à loja. No "E o cartão de crédito?", um cartão desenhado, sem marca, nome nem número, aparece ao lado de Helena. No "que se chama fatura", as fichas do cartão chegam à loja; no mês seguinte do calendário aparece uma folha com a palavra fatura, e fichas saem da carteira da avó até ela. No "o cartão não é dinheiro a mais", o cartão de um lado e a fatura do outro, ligados por um laço.
 
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] Debinha quer uma bicicleta de brinquedo. Na loja, ela custa seis fichas para pagar hoje, de uma vez. Mas tem outro jeito: três parcelas de três fichas, uma por semana. Três fichas por semana é pouquinho! Mas quantas fichas vão sair até o fim?
+[upbeat, welcoming voice] Debinha quer uma bicicleta de brinquedo. Na loja, ela custa seis fichas para pagar hoje, de uma vez. Isso se chama pagar à vista. Mas tem outro jeito: três parcelas de três fichas, uma por semana. Três fichas por semana é pouquinho! Mas quantas fichas vão sair até o fim?
 
 [confident, clear, unhurried voice] Vamos juntar as parcelas no calendário. Conte comigo: primeira semana, três. Segunda semana, mais três, seis. Terceira semana, mais três, nove. Pagando aos poucos, saem mais fichas do que pagando hoje.
 
 [thoughtful] E tem mais uma coisa: Debinha leva a bicicleta hoje, mas as próximas semanas já têm fichas combinadas para a loja. Parcela é um compromisso. Por isso, antes de parcelar, vale olhar quanto vai sair ao todo.
+
+[engaging, energetic, conversational voice] E o cartão de crédito? Com ele, a loja recebe, e a família paga depois, quando chega a conta do cartão, que se chama fatura. Então o cartão não é dinheiro a mais: é um pagamento que ainda vai chegar.
 ```
 
 ## Parte 2. O mesmo dinheiro compra a mesma coisa?

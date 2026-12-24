@@ -13,6 +13,10 @@
       "plannedVideo": "Título: O troco da padaria\n\nPagar com uma cédula maior que o preço, contar o troco a partir do preço e conferir juntando o preço com o troco.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a02-p02"
     },
     {
+      "key": "video-3",
+      "plannedVideo": "Título: O preço na etiqueta\n\nLer um preço escrito com R$ e vírgula, separando os reais dos centavos.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a02-p03"
+    },
+    {
       "key": "faca-voce",
       "content": {
         "kind": "interactive",
@@ -33,7 +37,7 @@
                 "prompt": "Leve cada grupo de moedas para o valor dele.",
                 "hints": [
                   "Cem centavos valem 1 real. Conte de cinquenta em cinquenta.",
-                  "Conte de dez em dez até chegar em cem."
+                  "Vinte e cinco, cinquenta, setenta e cinco, cem. Quatro moedas chegam a 1 real."
                 ],
                 "config": {
                   "mechanic": "aula_exp_financas",
@@ -110,6 +114,50 @@
                   "explanation": "Seis do pão com quatro do troco dão dez. Duas cédulas de 2 reais valem 4 reais, igual ao troco."
                 }
               }
+            },
+            {
+              "key": "desafio",
+              "title": "Agora um desafio",
+              "rever": "Na etiqueta, os reais ficam antes da vírgula e os centavos, depois. Toque num cartão e depois no grupo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Leve cada valor para a etiqueta certa.",
+                "hints": [
+                  "Antes da vírgula ficam os reais. Depois, os centavos.",
+                  "Zero antes da vírgula quer dizer só centavos."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 40,
+                  "depois": "A etiqueta diz R$ 1,25. Que moedas pagam certinho?",
+                  "leituras": [
+                    "O R com o cifrão quer dizer reais. Cartões. 2 reais e 50 centavos, 50 centavos, 5 reais. Grupos. R$ 5,00, R$ 2,50, R$ 0,50.",
+                    "Uma de 1 real e uma de 50 centavos ou Uma de 1 real e uma de 25 centavos ou Uma de 25 centavos."
+                  ],
+                  "figura": "tag",
+                  "consulta": "O R com o cifrão quer dizer reais.",
+                  "painel": {
+                    "tipo": "pares",
+                    "itens": ["2 reais e 50 centavos", "50 centavos", "5 reais"],
+                    "destinos": ["R$ 5,00", "R$ 2,50", "R$ 0,50"]
+                  },
+                  "respostas": [
+                    "Uma de 1 real e uma de 50 centavos",
+                    "Uma de 1 real e uma de 25 centavos",
+                    "Uma de 25 centavos"
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 40,
+                  "inicio": [1, 2, 0],
+                  "fim": 1,
+                  "ajuste": "Leia primeiro o número antes da vírgula. Ele diz quantos reais são.",
+                  "tente": "Um real antes da vírgula e vinte e cinco centavos depois. Junte as moedas.",
+                  "explanation": "R$ 1,25 é 1 real e 25 centavos. Uma moeda de 1 real e uma de 25 centavos pagam certinho."
+                }
+              }
             }
           ]
         }
@@ -143,6 +191,20 @@
       "completion": {
         "version": 1,
         "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "parte-3",
+      "title": "O preço na etiqueta",
+      "objective": "Ler um preço escrito com R$ e vírgula, separando os reais dos centavos.",
+      "intent": "explanation",
+      "blockKeys": ["video-3"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-3"]
       }
     },
     {

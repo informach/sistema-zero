@@ -331,16 +331,19 @@ export function RetangulosGame({
               className="absolute"
               style={{
                 ...BALOO,
-                left: 200,
-                top: alturaLinha / 2 - 28,
-                width: 120,
+                left: 196,
+                top: alturaLinha / 2 - 30,
+                width: 128,
                 textAlign: 'center',
-                fontSize: 40,
-                lineHeight: 1.2,
+                fontSize: 26,
+                lineHeight: 1.15,
                 color: X4_COR.tinta,
               }}
             >
-              {r} × {c}
+              {/* O sinal de vezes só chega na aula 22. */}
+              {r === 1 ? '1 linha' : `${r} linhas`}
+              <br />
+              de {c}
             </span>
             <span
               aria-hidden="true"

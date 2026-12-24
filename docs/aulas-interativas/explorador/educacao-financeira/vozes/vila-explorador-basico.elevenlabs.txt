@@ -48,7 +48,7 @@
 
 [warm, playful voice] Duas contas mudam ao mesmo tempo. Será que o total muda?
 
-[warm, playful voice] O saldo é o que há na conta. O Pix leva dinheiro entre contas de bancos ou de outras instituições. Confira o nome com um adulto.
+[warm, playful voice] O saldo é o que há na conta. O Pix leva dinheiro entre contas de bancos ou de outras instituições. Antes de enviar, confira o nome de quem vai receber.
 
 [warm, playful voice] Envie 2 moedas da conta de Lia à padaria.
 
@@ -590,21 +590,21 @@
 
 [warm, playful voice] IGP-M
 
-[warm, playful voice] Inclui também preços ao produtor e da construção.
+[warm, playful voice] Junta também preços das fábricas e das obras.
 
 [warm, playful voice] Acompanha preços do consumo das famílias.
 
-[warm, playful voice] Inclui preços ao produtor, consumo e construção.
+[warm, playful voice] Junta preços de fábricas, de lojas e de obras.
 
 [warm, playful voice] Pesquisa de preços para famílias.
 
-[warm, playful voice] Pesquisa mais ampla com construção.
+[warm, playful voice] Pesquisa com fábricas e obras.
 
-[warm, playful voice] Acompanha preços do consumo das famílias. Inclui preços ao produtor, consumo e construção.
+[warm, playful voice] Acompanha preços do consumo das famílias. Junta preços de fábricas, de lojas e de obras.
 
-[warm, playful voice] Você ligou as duas placas! IPCA. Acompanha preços do consumo das famílias. IGP-M. Inclui preços ao produtor, consumo e construção.
+[warm, playful voice] Você ligou as duas placas! IPCA. Acompanha preços do consumo das famílias. IGP-M. Junta preços de fábricas, de lojas e de obras.
 
-[warm, playful voice] IPCA. Acompanha preços do consumo das famílias. IGP-M. Inclui preços ao produtor, consumo e construção.
+[warm, playful voice] IPCA. Acompanha preços do consumo das famílias. IGP-M. Junta preços de fábricas, de lojas e de obras.
 
 [warm, playful voice] As duas pistas conferem. IPCA. Pesquisa de preços para famílias. IGP-M. Pesquisa mais ampla com construção.
 
@@ -894,7 +894,7 @@
 
 [warm, playful voice] O índice pode subir com algumas ações em queda. A B3 é a instituição.
 
-[warm, playful voice] A loja mandou uma mensagem. Lia vai olhar os detalhes com um adulto.
+[warm, playful voice] A loja mandou uma mensagem. Lia vai olhar os detalhes com calma.
 
 [warm, playful voice] A oferta pequena se repete por vários meses.
 
@@ -960,11 +960,11 @@
 
 [warm, playful voice] Chegou uma dúvida sobre o mercado de ações.
 
-[warm, playful voice] O Banco Central supervisiona bancos. A CVM acompanha o mercado de valores mobiliários. Seguros ficam com a Susep e a previdência complementar fechada com a Previc.
+[warm, playful voice] O Banco Central supervisiona bancos. A CVM cuida do mercado de ações e de outros investimentos. A Susep cuida dos seguros. A Previc cuida de alguns planos de aposentadoria.
 
 [warm, playful voice] Susep e Previc
 
-[warm, playful voice] Uma acompanha seguros. A outra, a previdência complementar fechada.
+[warm, playful voice] A Susep cuida dos seguros. A Previc cuida de alguns planos de aposentadoria.
 
 [warm, playful voice] CVM
 
@@ -974,17 +974,17 @@
 
 [warm, playful voice] Supervisiona bancos.
 
-[warm, playful voice] Acompanha o mercado de valores mobiliários.
+[warm, playful voice] Cuida do mercado de ações e de outros investimentos.
 
 [warm, playful voice] Acompanha instituições bancárias.
 
 [warm, playful voice] Supervisiona o mercado de ações.
 
-[warm, playful voice] Supervisiona bancos. Acompanha o mercado de valores mobiliários.
+[warm, playful voice] Supervisiona bancos. Cuida do mercado de ações e de outros investimentos.
 
-[warm, playful voice] Você ligou as duas placas! Banco Central. Supervisiona bancos. CVM. Acompanha o mercado de valores mobiliários.
+[warm, playful voice] Você ligou as duas placas! Banco Central. Supervisiona bancos. CVM. Cuida do mercado de ações e de outros investimentos.
 
-[warm, playful voice] Banco Central. Supervisiona bancos. CVM. Acompanha o mercado de valores mobiliários.
+[warm, playful voice] Banco Central. Supervisiona bancos. CVM. Cuida do mercado de ações e de outros investimentos.
 
 [warm, playful voice] As duas pistas conferem. Banco Central. Acompanha instituições bancárias. CVM. Supervisiona o mercado de ações.
 
@@ -996,7 +996,7 @@
 
 [warm, playful voice] Volte aos dois cartões. Procure o que mostra uma ação.
 
-[warm, playful voice] A CVM acompanha o mercado de valores mobiliários. Cada supervisor tem seu campo.
+[warm, playful voice] A CVM cuida do mercado de ações e de outros investimentos. Cada supervisor tem seu campo.
 
 [warm, playful voice] Um nome curto pode apontar uma regra diferente.
 
@@ -1004,7 +1004,7 @@
 
 [warm, playful voice] Um novo recibo traz as letras T e R.
 
-[warm, playful voice] Cada sigla aponta uma referência. Descubra que referência a regra usa antes de comparar dois rendimentos.
+[warm, playful voice] Cada sigla aponta uma referência. A TR, a Taxa Referencial, é um número que entra na conta da poupança. Descubra a referência da regra antes de comparar dois rendimentos.
 
 [warm, playful voice] Letra T
 
@@ -1270,7 +1270,7 @@
 
 [warm, playful voice] A cooperativa enviou um aviso de proteção.
 
-[warm, playful voice] O RDC é um depósito cooperativo. No exemplo, o RDB é bancário. O FGCoop protege depósitos elegíveis de instituições cooperativas associadas.
+[warm, playful voice] O RDC é um depósito cooperativo. No exemplo, o RDB é bancário. O FGCoop protege, até um limite, os depósitos que a regra dele diz, nas cooperativas que fazem parte dele.
 
 [warm, playful voice] RDC
 
@@ -1296,7 +1296,7 @@
 
 [warm, playful voice] As duas pistas conferem. RDC. Recibo de depósito cooperativo. RDB. Recibo de depósito do banco.
 
-[warm, playful voice] O FGCoop protege depósitos elegíveis de cooperativas. Abra os recibos.
+[warm, playful voice] O FGCoop protege, até um limite, os depósitos que estão na regra dele. Abra os recibos.
 
 [warm, playful voice] Qual recibo veio da cooperativa?
 

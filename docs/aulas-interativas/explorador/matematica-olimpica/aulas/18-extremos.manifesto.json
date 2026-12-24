@@ -45,7 +45,7 @@
                 "solution": {
                   "mechanic": "aula_exp_retangulos",
                   "contorno": 14,
-                  "explanation": "Isso! 3 × 4 tem o menor contorno: 14. Conferimos todas as escolhas."
+                  "explanation": "Isso! 3 linhas de 4 têm o menor contorno: 14. Conferimos todas as escolhas."
                 }
               }
             },
@@ -71,7 +71,7 @@
                 "solution": {
                   "mechanic": "aula_exp_retangulos",
                   "contorno": 16,
-                  "explanation": "Isso! 4 × 4 tem o menor contorno: 16."
+                  "explanation": "Isso! 4 linhas de 4 têm o menor contorno: 16."
                 }
               }
             }

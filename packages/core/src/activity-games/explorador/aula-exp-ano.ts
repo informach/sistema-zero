@@ -10,7 +10,7 @@ import { defineExplorador, xexplanation, xint, xnotYet, xok, xshortText, xunique
  *
  * Uma mecânica só, com um `quadro` por tipo de material: relógio, medidas, blocos de base dez, reta,
  * grupos iguais, repartir, pintar partes, separar, malha (espelho, deslizar, papel dobrado), ordenar,
- * saco de bolas, pesquisa, pares, a planta de um lugar, contas de mesmo resultado, o problema que a
+ * saco de bolas, pesquisa, pares, linhas e colunas sem repetir, a planta de um lugar, contas de mesmo resultado, o problema que a
  * criança inventa e a figura parada (`mostra`). A jogada é sempre uma lista de números
  * (`valores`), que cada quadro lê do seu jeito. Depois do quadro certo pode vir uma pergunta com
  * cartas de texto (`depois` + `cartas`): o avaliador devolve `etapa-2` e a tela abre as cartas.
@@ -187,6 +187,19 @@ const quadro = z.discriminatedUnion('tipo', [
   }),
   /** Formar pares: sobra um ou não sobra. */
   z.strictObject({ tipo: z.literal('pares'), figura, quantos: xint(2, 21) }),
+  /**
+   * Linhas e colunas sem repetir (o quadro clássico da prova): cada figura aparece uma vez em cada
+   * linha e em cada coluna. `dadas` são as casas que já vêm prontas: `[casa, figura]`.
+   */
+  z.strictObject({
+    tipo: z.literal('latino'),
+    figuras: z.array(figura).min(3).max(4).refine(xunique).readonly(),
+    dadas: z
+      .array(z.tuple([xint(0, 15), xint(0, 3)]).readonly())
+      .min(2)
+      .max(14)
+      .readonly(),
+  }),
   /**
    * A planta de um lugar, visto de cima (EF02MA13 e EF03MA12). `montar`: a criança põe cada peça na
    * malha, do jeito dela, dentro das regras (`na: 'parede'` encosta na beirada; `lado` + `de` pedem a
@@ -393,6 +406,36 @@ function trajetoCerto(q: Planta): number[] | null {
   }
   return null
 }
+type Latino = Extract<QuadroDoAno, { tipo: 'latino' }>
+/** A casa que repete a figura de outra, na mesma linha ou na mesma coluna; -1 sem repetição. */
+function repetida(lado: number, v: readonly number[]): number {
+  return v.findIndex(
+    (n, i) =>
+      n >= 0 &&
+      v.some(
+        (m, j) =>
+          j < i &&
+          m === n &&
+          (i % lado === j % lado || Math.floor(i / lado) === Math.floor(j / lado)),
+      ),
+  )
+}
+/** As maneiras de completar o quadro, até `teto` (a rodada precisa ter uma só). */
+function completos(q: Latino, teto = 2): number[][] {
+  const lado = q.figuras.length
+  const achados: number[][] = []
+  const tentar = (v: number[]) => {
+    if (achados.length >= teto || repetida(lado, v) >= 0) return
+    const casa = v.indexOf(-1)
+    if (casa < 0) {
+      achados.push(v)
+      return
+    }
+    for (let n = 0; n < lado; n++) tentar(v.map((x, i) => (i === casa ? n : x)))
+  }
+  tentar(inicial(q))
+  return achados
+}
 type Problema = Extract<QuadroDoAno, { tipo: 'problema' }>
 /** As lacunas do problema, na ordem. */
 export const lacunasDoProblema = (q: Problema) =>
@@ -428,6 +471,11 @@ function inicial(q: QuadroDoAno): number[] {
       return [-1, -1]
     case 'pares':
       return [0]
+    case 'latino': {
+      const v = Array.from({ length: q.figuras.length ** 2 }, () => -1)
+      for (const [casa, qual] of q.dadas) v[casa] = qual
+      return v
+    }
     case 'planta':
       return (q.modo === 'montar' && q.pecas?.map(() => -1)) || []
     case 'contas':
@@ -480,6 +528,11 @@ function impossivel(q: QuadroDoAno, v: readonly number[]): boolean {
       )
     case 'pares':
       return cada(1, 0, Math.floor(q.quantos / 2))
+    case 'latino':
+      return (
+        cada(q.figuras.length ** 2, -1, q.figuras.length - 1) ||
+        q.dadas.some(([casa, qual]) => v[casa] !== qual)
+      )
     case 'planta': {
       if (q.modo === 'caminho') return !trajetoPossivel(q, v)
       const postas = v.filter((casa) => casa >= 0)
@@ -662,6 +715,30 @@ function falta(
       return v[0] === Math.floor(q.quantos / 2)
         ? null
         : { fala: 'Ainda dá para formar mais um par.', marks: ['pares'] }
+    case 'latino': {
+      const lado = q.figuras.length
+      const casa = repetida(lado, v)
+      if (casa >= 0) {
+        const outra = v.findIndex(
+          (n, j) =>
+            j !== casa &&
+            n === v[casa] &&
+            (j % lado === casa % lado || Math.floor(j / lado) === Math.floor(casa / lado)),
+        )
+        return {
+          fala:
+            Math.floor(outra / lado) === Math.floor(casa / lado)
+              ? 'Há uma figura repetida nesta linha.'
+              : 'Há uma figura repetida nesta coluna.',
+          marks: [`casa-${casa}`, `casa-${outra}`],
+        }
+      }
+      return v.includes(-1)
+        ? {
+            fala: 'Ainda há casa vazia. Procure uma linha ou coluna em que falte só uma figura.',
+          }
+        : null
+    }
     case 'planta': {
       if (q.modo === 'caminho') {
         const [saida] = comPapel(q, 'saida')
@@ -816,6 +893,8 @@ export function jogadaCertaDoAno(
       return q.categorias.map((_, i) => q.respostas.filter((r) => r === i).length)
     case 'pares':
       return [Math.floor(q.quantos / 2)]
+    case 'latino':
+      return completos(q, 1)[0] ?? null
     case 'planta': {
       if (q.modo === 'caminho') return trajetoCerto(q)
       // Peça por peça, com volta atrás: as plantas são pequenas e as regras, poucas.
@@ -889,6 +968,15 @@ const logica = defineExplorador(
           q.linhas.some((linha) => !linha.texto && !linha.figura))
       )
         return [['quadro', 'valores'], 'Um número para cada linha e cada coluna, todas com nome.']
+      if (
+        q.tipo === 'latino' &&
+        (q.dadas.some(
+          ([casa, qual]) => casa >= q.figuras.length ** 2 || qual >= q.figuras.length,
+        ) ||
+          !xunique(q.dadas.map(([casa]) => casa)) ||
+          completos(q).length !== 1)
+      )
+        return [['quadro', 'dadas'], 'O quadro precisa ter um só jeito de completar.']
       if (q.tipo === 'saco' && q.cor >= q.cores.length)
         return [['quadro'], 'A cor não está no saco.']
       if (q.tipo === 'ordenar' && q.folhas) {

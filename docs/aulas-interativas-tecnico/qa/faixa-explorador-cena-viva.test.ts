@@ -181,7 +181,8 @@ describe('a trilha Criação de Jogos · Explorador', () => {
         nome,
         igual: readFileSync(resolve(PASTA_CURSOS, APP_DA_FAIXA, nome), 'utf8') === texto,
       }).toEqual({ nome, igual: true })
-  })
+    // Refaz os oito cursos inteiros: passa dos 5 s do Bun numa máquina ocupada.
+  }, 60_000)
 
   test('toda entrega ocupa uma seção aceita na publicação, inclusive a do desenho', () => {
     for (const curso of CURSOS) {

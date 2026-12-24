@@ -111,6 +111,75 @@
                   "explanation": "Isso! Sobrou 1: 13 é ímpar. Se o número é par, todos têm par."
                 }
               }
+            },
+            {
+              "key": "desafio",
+              "title": "Agora um desafio",
+              "rever": "No vídeo: cada pista tirou um lugar, até sobrar um só.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Complete o quadro. Em cada linha e em cada coluna, cada figura aparece uma vez só.",
+                "hints": [
+                  "Procure uma linha ou uma coluna em que só falte uma figura.",
+                  "A primeira coluna já tem sol e lua. O que falta nela?"
+                ],
+                "config": {
+                  "mechanic": "aula_exp_ano",
+                  "quadro": {
+                    "tipo": "latino",
+                    "figuras": ["sol", "lua", "estrela"],
+                    "dadas": [[0, 0], [3, 1], [7, 0]]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_exp_ano",
+                  "explanation": "Isso! Você começou pela coluna em que só faltava uma figura. Nada se repete."
+                }
+              }
+            },
+            {
+              "key": "outro-desafio",
+              "title": "Mais um desafio",
+              "rever": "No vídeo: suponha um caso, confira todas as frases e veja se combina.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "A bola está numa destas caixas. Só uma placa é verdadeira. Leia as três.",
+                "hints": [
+                  "Suponha uma caixa. Depois confira as três placas.",
+                  "Se mais de uma placa for verdadeira, a bola não está ali."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_ano",
+                  "quadro": {
+                    "tipo": "mostra",
+                    "itens": [
+                      {
+                        "texto": "Vermelha: a bola não está aqui."
+                      },
+                      {
+                        "texto": "Azul: a bola está aqui."
+                      },
+                      {
+                        "texto": "Verde: a bola não está na azul."
+                      }
+                    ]
+                  },
+                  "depois": "Em que caixa está a bola?",
+                  "cartas": ["na vermelha", "na azul", "na verde"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_ano",
+                  "resposta": 0,
+                  "porques": [
+                    "",
+                    "A vermelha e a azul seriam verdadeiras: são duas.",
+                    "A vermelha e a verde seriam verdadeiras: são duas."
+                  ],
+                  "explanation": "Isso! Com a bola na vermelha, só a placa verde é verdadeira."
+                }
+              }
             }
           ]
         }

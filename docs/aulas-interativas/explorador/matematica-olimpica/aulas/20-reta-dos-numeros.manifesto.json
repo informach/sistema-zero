@@ -93,6 +93,45 @@
                   "explanation": "Isso! 6 saltos de 100 e 8 saltos de 10: 680."
                 }
               }
+            },
+            {
+              "key": "desafio",
+              "title": "Agora um desafio",
+              "rever": "No vídeo: quarenta e cinco mais dezenove: salto vinte e volto um.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Faça 45 mais 19 na reta. Dica: salte 20 e volte 1.",
+                "hints": [
+                  "Um salto de 20 sai do 45 e chega ao 65.",
+                  "Você andou 1 a mais que 19. Volte 1."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_ano",
+                  "quadro": {
+                    "tipo": "reta",
+                    "min": 40,
+                    "max": 70,
+                    "marcas": 5,
+                    "inicio": 45,
+                    "alvo": 64,
+                    "saltos": [20, 1],
+                    "mostraAlvo": false
+                  },
+                  "depois": "Agora de cabeça: quanto é 45 mais 29?",
+                  "cartas": ["64", "74", "75"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_ano",
+                  "resposta": 1,
+                  "porques": [
+                    "Esse é 45 mais 19. Agora salte 30 e volte 1.",
+                    "",
+                    "Você saltou 30. Falta voltar 1."
+                  ],
+                  "explanation": "Isso! 45 mais 30 são 75. Volte 1: 74."
+                }
+              }
             }
           ]
         }

@@ -78,6 +78,26 @@
     border-color: #bf5112;
     box-shadow: 0 4px #bf5112;
   }
+  .ex-fin .ex-opcao,
+  .ex-fin .ex-legenda {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 0;
+  }
+  .ex-fin .ex-cartoes img {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+    pointer-events: none;
+    flex: none;
+  }
+  .ex-fin .ex-lados [data-fg-drop] span span[data-erro="true"] {
+    background: #ffe6d8;
+    color: #7f2a05;
+    outline: 2px solid #bf5112;
+  }
   .ex-fin .ex-lados {
     display: grid;
     grid-auto-columns: minmax(0, 1fr);

@@ -1534,7 +1534,7 @@
 
 [warm, playful voice] A loja A pede a senha de Lia para dar o desconto.
 
-[warm, playful voice] Se uma oferta pedir pressa, pare. Confira os custos com um adulto e nunca envie senhas ou códigos.
+[warm, playful voice] Se uma oferta pedir pressa, pare. Some todos os custos com calma e nunca envie senhas ou códigos.
 
 [warm, playful voice] Pressa
 
@@ -1630,7 +1630,7 @@
 
 [warm, playful voice] Chegou um assunto sobre ações na bolsa.
 
-[warm, playful voice] Banco Central e CVM têm funções diferentes. A Susep supervisiona seguradoras. A Previc acompanha a previdência complementar fechada.
+[warm, playful voice] Banco Central e CVM têm funções diferentes. A Susep supervisiona seguradoras. A Previc cuida de alguns planos de aposentadoria.
 
 [warm, playful voice] Banco Central
 
@@ -1646,7 +1646,7 @@
 
 [warm, playful voice] Previc
 
-[warm, playful voice] Fiscaliza a previdência complementar fechada.
+[warm, playful voice] Cuida de alguns planos de aposentadoria.
 
 [warm, playful voice] Supervisiona bancos. Supervisiona o mercado de ações.
 
@@ -2032,13 +2032,13 @@
 
 [warm, playful voice] As siglas são parecidas
 
-[warm, playful voice] Para créditos elegíveis em cooperativas.
+[warm, playful voice] Protege depósitos em cooperativas, até um limite.
 
-[warm, playful voice] Para créditos elegíveis em bancos associados.
+[warm, playful voice] Protege depósitos em bancos, até um limite.
 
 [warm, playful voice] Identifique primeiro a instituição.
 
-[warm, playful voice] O FGCoop tem regras e limites para créditos elegíveis em cooperativas.
+[warm, playful voice] O FGCoop cuida das cooperativas de crédito. Ele tem regra e tem limite.
 
 [warm, playful voice] Veja qual relação cada papel representa.
 

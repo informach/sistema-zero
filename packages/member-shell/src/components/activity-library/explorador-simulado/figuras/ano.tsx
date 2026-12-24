@@ -1,7 +1,18 @@
 import type { AnoFigura } from '@sistemazero/core/activity-games'
 import type { ReactNode } from 'react'
 import { ANO_NOME, FiguraDoAno } from '../../games/explorador/ano-figuras'
-import { AZUL, AZUL_CLARO, CINZA, lista, num, TINTA, Txt, txt, type Valores } from './formas'
+import {
+  AZUL,
+  AZUL_CLARO,
+  CINZA,
+  FORMAS,
+  lista,
+  num,
+  TINTA,
+  Txt,
+  txt,
+  type Valores,
+} from './formas'
 
 /** 0, 1, …, n − 1: as posições de peças iguais (a chave é a posição, que não muda). */
 const contagem = (n: number) => Array.from({ length: Math.max(0, n) }, (_, i) => i)
@@ -536,6 +547,219 @@ function Pacotes({ v }: Readonly<{ v: Valores }>) {
   )
 }
 
+/** Uma forma do Explorador, no centro pedido. */
+function Forma({
+  nome,
+  x,
+  y,
+  escala,
+}: Readonly<{ nome: string; x: number; y: number; escala: number }>) {
+  return <g transform={`translate(${x} ${y}) scale(${escala})`}>{FORMAS[nome] ?? null}</g>
+}
+
+/** Cinco dias seguidos: um traz o nome e outro, a pergunta. */
+function Dias({ v }: Readonly<{ v: Valores }>) {
+  return lista<string>(v, 'rotulos', []).map((rotulo, i, todos) => {
+    const largura = 500 / todos.length
+    const x = 10 + i * largura
+    const dia = i === num(v, 'sabe', 0) ? txt(v, 'dia', '') : i === num(v, 'pergunta', 4) ? '?' : ''
+    const hoje = i === num(v, 'hoje', 2)
+    return (
+      <g key={rotulo}>
+        <rect
+          x={x + 4}
+          y={92}
+          width={largura - 8}
+          height={104}
+          rx={14}
+          fill={hoje ? AZUL_CLARO : '#fff'}
+          stroke={TINTA}
+          strokeWidth={hoje ? 6 : 3.5}
+        />
+        <Txt x={x + largura / 2} y={dia === '?' ? 164 : 153} size={dia === '?' ? 56 : 18}>
+          {dia}
+        </Txt>
+        {emLinhas(rotulo).map((parte, l) => (
+          <Txt key={parte} x={x + largura / 2} y={226 + l * 22} size={16}>
+            {parte}
+          </Txt>
+        ))}
+      </g>
+    )
+  })
+}
+/** "depois de amanhã" em duas linhas; uma palavra só fica inteira. */
+function emLinhas(rotulo: string): string[] {
+  const corte = rotulo.lastIndexOf(' ')
+  return corte < 0 ? [rotulo] : [rotulo.slice(0, corte), rotulo.slice(corte + 1)]
+}
+
+/** Duas compras de caderno e lápis, cada uma com o total. */
+function Compras({ v }: Readonly<{ v: Valores }>) {
+  const totais = lista<number>(v, 'totais', [])
+  return lista<number>(v, 'lapis', [])
+    .slice(0, 2)
+    .map((lapis, i) => {
+      const y = 10 + i * 146
+      return (
+        <g key={`compra${totais[i]}`}>
+          <rect
+            x={14}
+            y={y}
+            width={492}
+            height={132}
+            rx={18}
+            fill="#fff6d6"
+            stroke={TINTA}
+            strokeWidth={3.5}
+          />
+          <rect
+            x={42}
+            y={y + 20}
+            width={74}
+            height={92}
+            rx={8}
+            fill={AZUL}
+            stroke={TINTA}
+            strokeWidth={4}
+          />
+          <rect x={58} y={y + 36} width={44} height={22} rx={4} fill="#fff" />
+          {contagem(4).map((a) => (
+            <circle
+              key={`a${a}`}
+              cx={42}
+              cy={y + 32 + a * 22}
+              r={5}
+              fill="#fff"
+              stroke={TINTA}
+              strokeWidth={2.5}
+            />
+          ))}
+          {contagem(Math.min(4, lapis)).map((l) => (
+            <g key={`l${l}`} transform={`translate(${156 + l * 44} ${y + 18})`}>
+              <path
+                d="M0 24L13 0L26 24V88H0Z"
+                fill="#fbbf24"
+                stroke={TINTA}
+                strokeWidth={3.5}
+                strokeLinejoin="round"
+              />
+              <path d="M8 9L13 0L18 9Z" fill={TINTA} />
+              <rect
+                x={0}
+                y={82}
+                width={26}
+                height={14}
+                rx={4}
+                fill={ROSA}
+                stroke={TINTA}
+                strokeWidth={3}
+              />
+            </g>
+          ))}
+          <Txt x={404} y={y + 78} size={36}>
+            {totais[i]} reais
+          </Txt>
+        </g>
+      )
+    })
+}
+
+/** Figuras coladas no vidro, vistas de dentro; a outra criança está lá fora. */
+function Vidro({ v }: Readonly<{ v: Valores }>) {
+  const formas = lista<string>(v, 'formas', []).slice(0, 4)
+  return (
+    <>
+      <rect
+        x={60}
+        y={12}
+        width={400}
+        height={180}
+        rx={12}
+        fill="#dff1ff"
+        stroke="#8a5a2b"
+        strokeWidth={14}
+      />
+      <path d="M96 42L132 24M100 74L164 28" stroke="#fff" strokeWidth={7} strokeLinecap="round" />
+      {formas.map((forma, i) => (
+        <Forma
+          key={forma}
+          nome={forma}
+          x={260 + (i - (formas.length - 1) / 2) * 116}
+          y={104}
+          escala={2}
+        />
+      ))}
+      <Rosto x={196} y={246} r={38} cor={CABELOS[0] ?? TINTA} />
+      <Txt x={248} y={258} size={25} anchor="start">
+        {txt(v, 'nome', 'Bia')}, do lado de dentro
+      </Txt>
+    </>
+  )
+}
+
+/** Um quadro de linhas e colunas com algumas figuras no lugar; '-' é casa vazia e '?', a casa perguntada. */
+function Latino({ v }: Readonly<{ v: Valores }>) {
+  const casas = lista<string>(v, 'casas', [])
+  const lado = Math.max(1, Math.round(Math.sqrt(casas.length)))
+  const t = 276 / lado
+  return casas.map((casa, i) => {
+    const x = 260 - 138 + (i % lado) * t
+    const y = 12 + Math.floor(i / lado) * t
+    return (
+      <g key={`${x}-${y}`}>
+        <rect
+          x={x}
+          y={y}
+          width={t}
+          height={t}
+          fill={casa === '?' ? AZUL_CLARO : '#fff'}
+          stroke={TINTA}
+          strokeWidth={4}
+        />
+        {casa === '?' ? (
+          <Txt x={x + t / 2} y={y + t / 2 + 20} size={58}>
+            ?
+          </Txt>
+        ) : (
+          <Forma nome={casa} x={x + t / 2} y={y + t / 2} escala={1.5} />
+        )}
+      </g>
+    )
+  })
+}
+
+/** Torres atrás de um pano: só o pé de cada uma aparece. */
+function Torres({ v }: Readonly<{ v: Valores }>) {
+  const torres = Math.min(5, num(v, 'torres', 4))
+  return (
+    <>
+      <path d="M20 268H500" stroke={TINTA} strokeWidth={5} strokeLinecap="round" />
+      {contagem(torres).map((i) => {
+        const x = 260 + (i - torres / 2) * 116 + 34
+        return (
+          <g key={`t${i}`}>
+            <rect x={x} y={220} width={48} height={48} fill={AZUL} stroke={TINTA} strokeWidth={4} />
+            <path
+              d={`M${x - 18} 92Q${x + 24} 66 ${x + 66} 92V228q-14 14 -28 0q-14 14 -28 0q-14 14 -28 0Z`}
+              fill="#fbbf24"
+              stroke={TINTA}
+              strokeWidth={4}
+              strokeLinejoin="round"
+            />
+            <Txt x={x + 24} y={176} size={58}>
+              ?
+            </Txt>
+          </g>
+        )
+      })}
+      <Txt x={260} y={44} size={30}>
+        {txt(v, 'legenda', '')}
+      </Txt>
+    </>
+  )
+}
+
 export const DESENHOS_ANO: Readonly<Record<string, (p: Readonly<{ v: Valores }>) => ReactNode>> = {
   'ano-planificacao': Planificacao,
   'ano-espelho': Espelho,
@@ -551,4 +775,9 @@ export const DESENHOS_ANO: Readonly<Record<string, (p: Readonly<{ v: Valores }>)
   'ano-baloes': Baloes,
   'ano-ida-volta': IdaVolta,
   'ano-pacotes': Pacotes,
+  'ano-dias': Dias,
+  'ano-compras': Compras,
+  'ano-vidro': Vidro,
+  'ano-latino': Latino,
+  'ano-torres': Torres,
 }

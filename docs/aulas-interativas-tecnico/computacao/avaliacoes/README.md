@@ -5,14 +5,14 @@ As atividades são autorais e usam o Complemento à BNCC de Computação como re
 | Faixa | Referência | Encerramento |
 | --- | --- | --- |
 | Faísca | Educação Infantil | [Desafio mediado com 6 situações, 3 escolhas e sem nota](../../../aulas-interativas/faisca/computacao/avaliacoes/computacao-faisca-desafio-final.json) |
-| Explorador | 2º e 3º anos | [Simulado com 9 questões](../../../aulas-interativas/explorador/computacao/avaliacoes/computacao-explorador-simulado-final.json) |
+| Explorador | 2º e 3º anos | [Simulado com 15 questões](../../../aulas-interativas/explorador/computacao/avaliacoes/computacao-explorador-simulado-final.json) |
 | Construtor | 4º e 5º anos | [Simulado com 9 questões](../../../aulas-interativas/construtor/computacao/avaliacoes/computacao-construtor-simulado-final.json) |
 | Inventor | 6º e 7º anos | [Simulado com 9 questões](../../../aulas-interativas/inventor/computacao/avaliacoes/computacao-inventor-simulado-final.json) |
 | Arquiteto | 8º e 9º anos | [Simulado com 9 questões](../../../aulas-interativas/arquiteto/computacao/avaliacoes/computacao-arquiteto-simulado-final.json) |
 | Visionário | Ensino Médio | [Simulado com 9 questões](../../../aulas-interativas/visionario/computacao/avaliacoes/computacao-visionario-simulado-final.json) |
 | Realizador | Habilidades do Ensino Médio aplicadas à vida adulta | [Simulado com 9 questões](../../../aulas-interativas/realizador/computacao/avaliacoes/computacao-realizador-simulado-final.json) |
 
-Cada simulado tem três questões por eixo, quatro alternativas em cada questão e a opção de deixar em branco. O total de acertos e a correção comentada de cada questão ficam disponíveis após a entrega. Na Faísca, o adulto pode ler, representar os passos com objetos e tocar na opção escolhida pela criança. A devolutiva aparece durante a prática.
+O simulado do Explorador tem uma questão para cada habilidade do 2º e do 3º ano. Os outros têm três questões por eixo. Todos têm quatro alternativas em cada questão e a opção de deixar em branco. O total de acertos e a correção comentada de cada questão ficam disponíveis após a entrega. Na Faísca, o adulto pode ler, representar os passos com objetos e tocar na opção escolhida pela criança. A devolutiva aparece durante a prática.
 
 ## Cadastro
 

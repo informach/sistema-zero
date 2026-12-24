@@ -9,19 +9,21 @@ import {
 } from '../src/learning/faisca-game-server'
 
 const planos = [
-  ['01 10', '02 20'],
+  ['01 10', '02 20', '10'],
   ['001 010 100', '100'],
   ['01', '10', '10'],
   ['12', '10'],
-  ['01', '10'],
+  ['01', '10', '10'],
   ['10', '01'],
-  ['00', '11'],
-  ['01', '10'],
-  ['10', '01'],
+  ['00', '11', '01'],
+  ['01', '10', '11'],
+  ['10', '01', '10'],
   ['01 10', '01 11', '213'],
   ['11', '00', '10'],
-  ['01', '10'],
+  ['01', '10', '11'],
 ]
+// Só a aula 3 tem um terceiro momento sem vídeo próprio.
+const comTerceiroVideo = [1, 5, 7, 8, 9, 10, 11, 12]
 const pasta = import.meta.dir + '/../../../docs/aulas-interativas/explorador/computacao/nativo/'
 const curso = JSON.parse(readFileSync(pasta + 'curso.json', 'utf8'))
 test('Computação · Explorador · o percurso cadastra as doze aulas na ordem dos vídeos', () => {
@@ -44,7 +46,7 @@ for (const [i, par] of planos.entries()) {
       ).toEqual([
         ['video-1'],
         ['video-2'],
-        ...(i === 9 || i === 10 ? [['video-3']] : []),
+        ...(comTerceiroVideo.includes(i + 1) ? [['video-3']] : []),
         ['faca-voce'],
       ])
       const block = manifesto.blocks.at(-1).content

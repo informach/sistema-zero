@@ -35,5 +35,5 @@ Fonte de produção. Depois dos dois vídeos, a criança participa da seção Fa
 
 [engaging, energetic, conversational voice] Na trilha de cima, entram sempre mais duas por rodada. Na trilha de baixo, entra um grupo igual ao que já está lá, ou seja, o grupo dobra. Na primeira rodada, quantas fichas entram embaixo? Duas, porque havia duas. Deu empate: as duas trilhas ficaram com quatro.
 
-[upbeat, encouraging voice] Na próxima rodada, a de cima soma de novo, e a de baixo dobra tudo o que já juntou. Quando o juro novo conta também o juro que já entrou, o nome é juros compostos. Uma dívida deixada para depois pode crescer assim, como bola de neve. Agora é a sua vez! Avance as rodadas e descubra quando as trilhas deixam de empatar.
+[upbeat, encouraging voice] Na próxima rodada, a de cima soma de novo, e a de baixo dobra tudo o que já juntou. Quando o juro novo conta também o juro que já entrou, o nome é juros compostos. No Brasil, eles são os mais usados. Uma dívida deixada para depois pode crescer assim, como bola de neve. Agora é a sua vez! Avance as rodadas e descubra quando as trilhas deixam de empatar.
 ```

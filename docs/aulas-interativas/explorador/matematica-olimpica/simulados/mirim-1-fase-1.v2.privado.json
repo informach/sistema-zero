@@ -32,78 +32,6 @@
     },
     {
       "numero": 4,
-      "tema": "Medir com a régua",
-      "aula": 5,
-      "prompt": "O lápis está em cima da régua. Quantos centímetros ele mede?",
-      "correctChoice": "E",
-      "answer": "8"
-    },
-    {
-      "numero": 5,
-      "tema": "Ler o gráfico de desenhos",
-      "aula": 8,
-      "prompt": "Cada desenho vale 2 votos. Quantos votos a banana teve a mais que a maçã?",
-      "correctChoice": "B",
-      "answer": "4"
-    },
-    {
-      "numero": 6,
-      "tema": "Cubos pela vista de cima",
-      "aula": 3,
-      "prompt": "Na vista de cima, cada número diz quantos cubos há na torre. Quantos cubos tem a construção?",
-      "correctChoice": "D",
-      "answer": "10"
-    },
-    {
-      "numero": 7,
-      "tema": "Girar um quarto de volta",
-      "aula": 6,
-      "prompt": "A seta aponta para cima. A cada passo, ela gira um quarto de volta para a direita. Para onde ela aponta depois de 6 passos?",
-      "correctChoice": "C",
-      "answer": "para baixo"
-    },
-    {
-      "numero": 8,
-      "tema": "A caixa aberta e o sólido que ela forma",
-      "aula": 25,
-      "prompt": "A Debinha abriu uma caixa e viu este papel. Que sólido ele forma quando dobra de novo?",
-      "correctChoice": "A",
-      "answer": "pirâmide"
-    },
-    {
-      "numero": 9,
-      "tema": "A figura inteira no espelho",
-      "aula": 27,
-      "prompt": "A linha rosa é um espelho. Quantos quadradinhos pintados a figura terá depois de completar o outro lado?",
-      "correctChoice": "E",
-      "answer": "14"
-    },
-    {
-      "numero": 10,
-      "tema": "Grupos iguais",
-      "aula": 22,
-      "prompt": "Na festa há 6 mesas como esta. Quantas crianças cabem sentadas ao todo?",
-      "correctChoice": "D",
-      "answer": "24"
-    },
-    {
-      "numero": 11,
-      "tema": "O relógio de ponteiros e a duração",
-      "aula": 28,
-      "prompt": "O desenho animado começa na hora do relógio e dura 30 minutos. A que horas ele acaba?",
-      "correctChoice": "B",
-      "answer": "3:10"
-    },
-    {
-      "numero": 12,
-      "tema": "Partes que se comparam",
-      "aula": 4,
-      "prompt": "Três caixas têm 12 peças juntas. A segunda tem o dobro da primeira. A terceira tem 2 a mais que a segunda. Quantas peças há na terceira?",
-      "correctChoice": "C",
-      "answer": "6"
-    },
-    {
-      "numero": 13,
       "tema": "A cor com mais chance",
       "aula": 30,
       "prompt": "Dedé vai tirar uma bola deste saco sem olhar. Qual cor tem mais chance de sair?",
@@ -111,18 +39,90 @@
       "answer": "vermelha"
     },
     {
-      "numero": 14,
-      "tema": "A reta numérica de 10 em 10",
-      "aula": 20,
-      "prompt": "A reta vai de 300 a 400, de 10 em 10. Em que número está a bandeira?",
+      "numero": 5,
+      "tema": "Medir com a régua",
+      "aula": 5,
+      "prompt": "O lápis está em cima da régua. Quantos centímetros ele mede?",
+      "correctChoice": "E",
+      "answer": "8"
+    },
+    {
+      "numero": 6,
+      "tema": "Ler o gráfico de desenhos",
+      "aula": 8,
+      "prompt": "Cada desenho vale 2 votos. Quantos votos a banana teve a mais que a maçã?",
+      "correctChoice": "B",
+      "answer": "4"
+    },
+    {
+      "numero": 7,
+      "tema": "A vista do outro lado",
+      "aula": 3,
+      "prompt": "Bia colou três figuras no vidro da janela. De dentro, ela vê esta ordem. Dedé está do lado de fora. Que ordem ele vê, da esquerda para a direita?",
+      "correctChoice": "D",
+      "answer": "coração, estrela, sol"
+    },
+    {
+      "numero": 8,
+      "tema": "Girar um quarto de volta",
+      "aula": 6,
+      "prompt": "A seta aponta para cima. A cada passo, ela gira um quarto de volta para a direita. Para onde ela aponta depois de 6 passos?",
+      "correctChoice": "C",
+      "answer": "para baixo"
+    },
+    {
+      "numero": 9,
+      "tema": "A caixa aberta e o sólido que ela forma",
+      "aula": 25,
+      "prompt": "A Debinha abriu uma caixa e viu este papel. Que sólido ele forma quando dobra de novo?",
       "correctChoice": "A",
-      "answer": "370"
+      "answer": "pirâmide"
+    },
+    {
+      "numero": 10,
+      "tema": "A figura inteira no espelho",
+      "aula": 27,
+      "prompt": "A linha rosa é um espelho. Quantos quadradinhos pintados a figura terá depois de completar o outro lado?",
+      "correctChoice": "E",
+      "answer": "14"
+    },
+    {
+      "numero": 11,
+      "tema": "Grupos iguais",
+      "aula": 22,
+      "prompt": "Na festa há 6 mesas como esta. Quantas crianças cabem sentadas ao todo?",
+      "correctChoice": "D",
+      "answer": "24"
+    },
+    {
+      "numero": 12,
+      "tema": "O relógio de ponteiros e a duração",
+      "aula": 28,
+      "prompt": "O desenho animado começa na hora do relógio e dura 30 minutos. A que horas ele acaba?",
+      "correctChoice": "B",
+      "answer": "3:10"
+    },
+    {
+      "numero": 13,
+      "tema": "Partes que se comparam",
+      "aula": 4,
+      "prompt": "Três caixas têm 12 peças juntas. A segunda tem o dobro da primeira. A terceira tem 2 a mais que a segunda. Quantas peças há na terceira?",
+      "correctChoice": "C",
+      "answer": "6"
+    },
+    {
+      "numero": 14,
+      "tema": "Duas compras que se comparam",
+      "aula": 14,
+      "prompt": "Os cadernos têm o mesmo preço, e os lápis também. Quanto custa um caderno?",
+      "correctChoice": "A",
+      "answer": "6 reais"
     },
     {
       "numero": 15,
-      "tema": "Dias da semana",
+      "tema": "Ontem, hoje e amanhã",
       "aula": 17,
-      "prompt": "Hoje é segunda-feira. Que dia da semana vai ser daqui a 10 dias?",
+      "prompt": "Anteontem foi domingo. Que dia da semana será depois de amanhã?",
       "correctChoice": "D",
       "answer": "quinta"
     }

@@ -1,6 +1,6 @@
 # Aula 15 · Tesouro Direto e CDB
 
-**Objetivo observável:** Conhecer o Tesouro Direto e o Educa+ e reconhecer o CDB como um empréstimo que o banco devolve. · **BNCC:** EF03MA22, EF03MA27, EF02MA20 · **Faça você:** Como no vídeo: avançar os anos do Educa+ e achar quando o dinheiro volta mês a mês. A novidade é decidir se o título garante a vaga na faculdade. Agora outro caso: levar o título público, o CDB e o Educa+ para quem devolve e dizer o nome do que eles têm em comum.
+**Objetivo observável:** Conhecer o Tesouro Direto e o Educa+ e reconhecer o CDB como um empréstimo que o banco devolve. · **BNCC:** EF03MA22, EF03MA27, EF02MA20 · **Faça você:** Como no vídeo: avançar os anos do Educa+ e achar quando o dinheiro volta mês a mês. A novidade é decidir se o título garante a vaga na faculdade. Agora outro caso: levar o título público, o CDB e o Educa+ para quem devolve e dizer o nome do que eles têm em comum. No desafio: ligar cada regra ao nome do título, Prefixado, Selic ou IPCA+.
 
 A fala vem de `roteiros/curso.json` e não é reescrita aqui. Cada âncora é um trecho exato da fala; o tempo vem do áudio gerado. Texto na cena só em números, letras de loja e rótulos curtos (no mínimo 56 px, até seis palavras); a fala explica.
 
@@ -28,7 +28,7 @@ Duração estimada: 65 s (pela fala, com 3 s de pausas) · Elenco: Helena, Dedé
 **Acervo usado:** elenco `helena`, `dede-crianca`; cenário `computador-casa`; objetos `computador`, `cartao-titulo`, `cofrinho`, `linhas-do-tempo`, `calendario-data`, `ficha`, `chapeu-formatura`, `figurante-avo`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-explorador-fundamentos-a15-p02 · CDB: emprestar para o banco
-Duração estimada: 60 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debinha criança · Cenário: vitrine de um banco da Vila
+Duração estimada: 52 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debinha criança · Cenário: vitrine de um banco da Vila
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -40,10 +40,29 @@ Duração estimada: 60 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debin
 | 6 | “O banco! Foi ele” | conjunto | Uma seta de volta tracejada sai do banco em direção à avó. | Helena `apontar-d`, expressão `satisfeita`; Debinha `comemorar` | seta de ida | conferir |
 | 7 | “No título público, a seta chega ao Tesouro Nacional” | comparação | As duas setas lado a lado: uma chega ao banco, com CDB, e a outra chega ao cofre do governo, com título público. | Helena `apontar-e`, expressão `atencao` | tudo | comparar |
 | 8 | “Os dois são renda fixa” | comparação | Um laço junta os dois cartões, com as palavras renda fixa. | Helena `apresentar`, expressão `satisfeita` | setas | sintetizar |
-| 9 | “Agora é a sua vez!” | comparação | As duas setas de ida paradas e os lugares de quem devolve vazios. | Helena `apresentar`, expressão `satisfeita`, olhando para a câmera | tudo | passar a vez |
 
 **Pausas de participação:** 1, somando 3 s. Nelas ninguém fala e nada se revela antes do fim; Helena fica em escuta, com a boca em repouso.
 
-**Último quadro:** As setas até o banco e até o cofre do governo, com os lugares de quem devolve vazios.
+**Último quadro:** Os dois cartões, o do CDB e o do título público, juntos por um laço com as palavras renda fixa.
 
 **Acervo usado:** elenco `helena`, `debinha-crianca`; cenário `vitrine-banco`; objetos `predio-banco`, `cofre-tesouro`, `seta-emprestimo`, `seta-volta`, `calendario-data`, `ficha`, `figurante-avo`. O que ainda falta desenhar está no [README](README.md).
+
+## Clipe olitef-explorador-fundamentos-a15-p03 · Três títulos da mesma loja
+Duração estimada: 68 s (pela fala, com 4 s de pausas) · Elenco: Helena, Debinha criança · Cenário: mesa da casa com os dois cartões e as setas
+
+| # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | “Vamos voltar ao Tesouro Direto” | médio | A loja desenhada do Tesouro Direto, com uma prateleira de três cartões virados, ao lado de Helena. | Helena `apresentar`, expressão `satisfeita` | fundo | retomar a parte 1 |
+| 2 | “as mesmas regras dos três bilhetes de Debinha” | comparação | Debinha mostra os três bilhetes da aula dos combinados: o do cadeado, o do ponteiro e o dos dois juntos. | Debinha `apontar-d`, expressão `satisfeita` | prateleira | lembrar o que já sabe |
+| 3 | “O primeiro é o Tesouro Prefixado” | próximo | O primeiro cartão vira: um cadeado fechado e o nome Tesouro Prefixado. | Helena `apontar-d`, expressão `atencao` | outros dois cartões | primeira regra |
+| 4 | “O segundo é o Tesouro Selic” | próximo | O segundo cartão vira: um ponteiro que se mexe e o nome Tesouro Selic. | sem personagem no quadro | primeiro cartão | segunda regra |
+| 5 | “O terceiro mistura os dois” | próximo | O terceiro cartão vira: a cesta de preços, o sinal de mais e um cadeado pequeno, com o nome Tesouro IPCA+. | Helena `apontar-d`, expressão `atencao` | dois primeiros cartões | terceira regra |
+| 6 | “Qual dos três serve?” | comparação | Os três cartões lado a lado, com o mesmo destaque; a avó, figurante, olha para eles. **Pausa de 4 s.** | Helena `escuta`, expressão `curiosa`; Debinha `pensar` | tudo | participação: escolher |
+| 7 | “O Prefixado!” | comparação | O cartão do cadeado vai para a mão da avó. | Helena `apresentar`, expressão `satisfeita`; Debinha `comemorar` | outros cartões | conferir |
+| 8 | “Agora é a sua vez!” | comparação | Os três cartões voltam para a prateleira sem os nomes, só com o cadeado, o ponteiro e a cesta. | Helena `apresentar`, expressão `satisfeita`, olhando para a câmera | tudo | passar a vez |
+
+**Pausas de participação:** 1, somando 4 s. Nelas ninguém fala e nada se revela antes do fim; Helena fica em escuta, com a boca em repouso.
+
+**Último quadro:** A prateleira com os três cartões sem nome: o cadeado, o ponteiro e a cesta.
+
+**Acervo usado:** elenco `helena`, `debinha-crianca`; cenário `cartoes-setas`; objetos `cartao-titulo`, `cadeado`, `ponteiro`, `cesta-ipca`, `bilhetes-debinha`, `figurante-avo`. O que ainda falta desenhar está no [README](README.md).
