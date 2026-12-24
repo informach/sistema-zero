@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '5b8fe315625f24bae3632528c2f7bbe8f7735c55'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '1b5281c42962f3dd8ff690b3aa18f810a237253c'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -195,7 +195,7 @@ jobs:
           return {validated:1,parts,restored:1,published:phase==='publish'}
           }catch(e){
           const code=e.message.match(/ (\d{3}) /)?.[1]
-          return {error:stage,type:e.name,source:e.stack?.match(/:(\d+):(\d+)\)?(?:\n|$)/)?.slice(1),info:e.message.startsWith('controle ')?e.message.slice(0,238):[code,e.message.match(/"code":"([A-Za-z_0-9-]+)"/)?.[1],e.message.match(/"property":"([/\w-]+)"/)?.[1]]}
+          return {detail:e.message.match(/"message":"([^"]{1,260})"/)?.[1]?.replace(/[^a-zA-ZÀ-ÿ0-9 ,.:_-]/g,''),error:stage,type:e.name,source:e.stack?.match(/:(\d+):(\d+)\)?(?:\n|$)/)?.slice(1),info:e.message.startsWith('controle ')?e.message.slice(0,238):[code,e.message.match(/"code":"([A-Za-z_0-9-]+)"/)?.[1],e.message.match(/"property":"([/\w-]+)"/)?.[1]]}
           }
           }
 
@@ -222,7 +222,7 @@ jobs:
            }
           }
           if(dados.length!==15||dados.reduce((n,d)=>n+d.doc.blocks.filter(b=>b.plannedVideo).length,0)!==48||dados.reduce((n,d)=>n+d.doc.sections.length,0)!==54)throw Error('soma')
-          for(const phase of ['draft'])for(const d of dados){
+          for(const phase of ['draft'])for(const d of dados.filter(d=>d.meta.slug==='meu-jogo-de-explorador'&&d.index===1)){
            const out=course({...d,phase})
            console.log('EX24',phase,d.meta.slug,d.index,JSON.stringify(out))
            if(out.error)throw Error('Operação interrompida')
