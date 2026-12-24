@@ -140,7 +140,6 @@ export function EditorMultiplayerPanel(): JSX.Element {
     /** As telas Python: uma execução protegida por vaga, com a admissão da partida. */
     function pythonHost(): LabPythonHost | undefined {
       if (!stores) return undefined
-      const store = stores.project
       return {
         supports(project, engineId) {
           return pythonReleaseOpensMultiplayer(

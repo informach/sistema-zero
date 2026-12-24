@@ -83,7 +83,11 @@ export function MyWeekCard({
             {me.weeklyXp} XP na semana
           </span>
         ) : null}
-        <Link href="/ranking" className="sz-btn-gradient sz-btn-contorno h-10 px-4 text-sm">
+        <Link
+          prefetch={false}
+          href="/ranking"
+          className="sz-btn-gradient sz-btn-contorno h-10 px-4 text-sm"
+        >
           Ver o placar
         </Link>
       </div>
@@ -109,7 +113,11 @@ export function CurrentTrackCard({
   if (!track) return null
   const next = nextItem(track)
   return (
-    <Link href={`/trilhas/${track.id}`} className="kids-carta flex flex-col gap-3 p-6">
+    <Link
+      prefetch={false}
+      href={`/trilhas/${track.id}`}
+      className="kids-carta flex flex-col gap-3 p-6"
+    >
       <Cap>Sua trilha agora</Cap>
       <span className="sz-display text-xl">{areaName(track.areaSlug, catalog) ?? track.name}</span>
       <TrackProgressBar done={track.done} total={track.total} />
@@ -133,6 +141,7 @@ export function ChallengeInviteCard({ view }: { view: LearnerTracksView }) {
   if (pending === 0) return null
   return (
     <Link
+      prefetch={false}
       href="/trilhas/desafio"
       className="kids-carta flex flex-col items-start gap-3 border-[#c98c00]! bg-[#fffaf0]! p-6"
     >
@@ -157,7 +166,7 @@ export function MyTracksList({ view }: { view: LearnerTracksView }) {
         <h2 id="minhas-trilhas" className="sz-display text-[1.375rem]">
           Minhas trilhas
         </h2>
-        <Link href="/trilhas" className="font-extrabold text-(--sz-primary)">
+        <Link prefetch={false} href="/trilhas" className="font-extrabold text-(--sz-primary)">
           Ver todas as trilhas
         </Link>
       </div>
@@ -165,6 +174,7 @@ export function MyTracksList({ view }: { view: LearnerTracksView }) {
         {view.official.map((track) => (
           <li key={track.id}>
             <Link
+              prefetch={false}
               href={`/trilhas/${track.id}`}
               className="flex flex-col gap-3 rounded-[18px] bg-[#f3f6fb] p-5 hover:bg-[#e9eef6]"
             >

@@ -169,6 +169,7 @@ export function ExploradorCurso({
             {antesDeComecar.slice(0, 3).map((trilha) => (
               <li key={trilha.id}>
                 <Link
+                  prefetch={false}
                   href={`/trilhas/${trilha.id}`}
                   className="fx-botao fx-botao--in fx-botao--branco min-h-11 px-4 text-base"
                 >

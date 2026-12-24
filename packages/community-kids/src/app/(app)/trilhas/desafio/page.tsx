@@ -221,6 +221,7 @@ export default async function DesafioPage({
                   </span>
                   {href ? (
                     <Link
+                      prefetch={false}
                       href={href}
                       // Na lista de links do leitor de tela, "Começar" sozinho repetiria; vai com o nome do item.
                       aria-label={`${status.action}: ${item.title}`}
@@ -269,6 +270,7 @@ export default async function DesafioPage({
                     {group.items.length === 1 ? '1 desafio' : `${group.items.length} desafios`}
                   </span>
                   <Link
+                    prefetch={false}
                     href={`/trilhas/desafio?trilha=${group.trackId}`}
                     className="font-extrabold text-(--sz-primary)"
                   >

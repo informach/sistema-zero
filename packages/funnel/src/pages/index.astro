@@ -1,8 +1,8 @@
 ---
 import '../styles/kids-oferta.css'
-import { getEnv } from '../lib/env'
 import { COMUNIDADE_DOS_CRIADORES as kids } from '../funnels/comunidade-dos-criadores'
 import BaseLayout from '../layouts/BaseLayout.astro'
+import { getEnv } from '../lib/env'
 import { funnelLinkWithAttribution } from '../lib/lead-attribution'
 
 // Página da bio do Instagram @criecomhelenaejulio (26/11/2026, proposta no Canvas "Página da bio"):
@@ -26,7 +26,9 @@ const link = (pathComUtm: string) =>
 
 const LINKS_DA_BIO = {
   guia: `/i/vilao-em-aliado?${utm('transformando-o-vilao-em-aliado', 'guia-pais-presente')}`,
-  assinaturaKids: getEnv().FAMILY_COMMERCE_ENABLED ? `/kids/familia?${utm('familia', 'assinatura-kids')}` : `/kids/desafio-primeiro-jogo/oferta?${utm('desafio-primeiro-jogo', 'desafio-kids')}`,
+  assinaturaKids: getEnv().FAMILY_COMMERCE_ENABLED
+    ? `/kids/familia?${utm('familia', 'assinatura-kids')}`
+    : `/kids/desafio-primeiro-jogo/oferta?${utm('desafio-primeiro-jogo', 'desafio-kids')}`,
   desafioAdulto: `/pro/desafio-primeiro-jogo/oferta?${utm('desafio-primeiro-jogo-adulto', 'desafio-adulto')}`,
 } as const
 

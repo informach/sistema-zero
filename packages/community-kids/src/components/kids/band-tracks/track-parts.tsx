@@ -134,7 +134,11 @@ export function TrackCard({
 }) {
   const area = areaName(track.areaSlug, catalog)
   return (
-    <Link href={`/trilhas/${track.id}`} className="kids-carta flex min-w-0 flex-col gap-3 p-6">
+    <Link
+      prefetch={false}
+      href={`/trilhas/${track.id}`}
+      className="kids-carta flex min-w-0 flex-col gap-3 p-6"
+    >
       <Thumb
         color={thumbColor ?? areaColor(track.areaSlug)}
         label={thumbLabel ?? area ?? track.name}
@@ -180,7 +184,7 @@ export function ListRow({
   )
   const cls = 'flex min-w-0 items-center gap-4 border-[#e3e9f2] border-t py-4 first:border-t-0'
   return href ? (
-    <Link href={href} className={`${cls} hover:opacity-90`}>
+    <Link prefetch={false} href={href} className={`${cls} hover:opacity-90`}>
       {body}
     </Link>
   ) : (

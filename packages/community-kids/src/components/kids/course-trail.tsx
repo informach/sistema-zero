@@ -150,6 +150,7 @@ export function CourseTrail({ course }: { course: CourseDetailView }) {
                           </div>
                         ) : (
                           <Link
+                            prefetch={false}
                             data-trail-obstacle
                             href={lessonHref(node.lesson.id)}
                             aria-label={nodeAria(node)}

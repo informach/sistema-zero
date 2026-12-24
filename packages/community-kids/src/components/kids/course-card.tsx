@@ -31,6 +31,7 @@ export function CourseCard({ course }: CourseCardProps) {
     // `?de=inicio` diz à página do curso que a volta é para a HOME (senão ela
     // manda para a trilha do curso). Ver `lib/course-return.ts`.
     <Link
+      prefetch={false}
       href={`/cursos/${encodeURIComponent(course.courseSlug)}?de=inicio`}
       className="group kid-pop kids-carta flex h-full flex-col overflow-hidden"
     >
