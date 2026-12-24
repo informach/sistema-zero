@@ -322,6 +322,19 @@ class Contract(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             self.owner.prepare_multiplayer()
 
+    def test_program_using_sz_without_the_complement_fails_clearly_and_opens_nothing(self):
+        # MP-22: sem o complemento instalado, `sz` não existe: o erro é o do Python, com a linha
+        # da criança, e nenhuma porta, fila ou fechamento da partida é tocado.
+        self.program('jogador = sz.my_player()')
+        result = json.loads(self.owner.execute())
+        self.assertFalse(result['ok'])
+        self.assertIn("name 'sz' is not defined", json.dumps(result, ensure_ascii=False))
+        self.assertNotIn('sz', self.owner._main.__dict__)
+        self.assertFalse(hasattr(builtins, 'sz'))
+        self.assertNotIn('sz', sys.modules)
+        self.assertEqual(self.backend.calls, [])
+        self.assertEqual(self.closes, 0)
+
     def test_end_flush_does_not_swallow_multiplayer_callback_failure_but_preserves_legacy_behavior(self):
         def fail():
             raise ValueError('callback no desenho final')
