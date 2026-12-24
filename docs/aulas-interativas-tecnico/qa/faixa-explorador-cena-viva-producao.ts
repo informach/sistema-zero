@@ -139,7 +139,7 @@ function readmeDaProducao(): string {
   const planos = CLIPES.reduce((s, c) => s + c.linhas.length, 0)
   return `# Criação de Jogos · Explorador · produção em flat 2D
 
-O robô explorador e a aula 1 de Cadê o pássaro? estão gravados e montados; o resto da trilha espera a gravação. Aqui está tudo o que ela pede: ${CLIPES.length} clipes em ${planos} planos, com o tempo estimado pela fala. Comece pelo [guia de produção e revisão](../../../../../scripts/cursos/estudio/REVISAO-DAS-AULAS.md) e pelo [contrato de storyboard](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md).
+Os oito roteiros foram reescritos em 24/12/2026, com tudo explicado passo a passo. **Os vídeos de O robô explorador e da aula 1 de Cadê o pássaro? são anteriores a essa revisão e precisam ser regravados.** O resto da trilha espera a gravação. Aqui está tudo o que ela pede: ${CLIPES.length} clipes em ${planos} planos, com o tempo estimado pela fala. Comece pelo [guia de produção e revisão](../../../../../scripts/cursos/estudio/REVISAO-DAS-AULAS.md) e pelo [contrato de storyboard](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md).
 
 ${tabelaDosVideos()}
 
@@ -149,7 +149,9 @@ No estúdio de vídeo os oito formam um curso só, \`${CURSO_DOS_VIDEOS}\`, com 
 
 - **Abertura:** a Helena se apresenta, o Zappy fala uma frase com a voz dele e o jogo pronto roda na tela. A abertura só promete o que o jogo daquele curso faz.
 - **Mesa vazia:** nenhum bloco vem pronto. O palco mostra como está antes e como fica depois de cada bloco.
-- **Gavetas à vista:** no Estúdio do Explorador elas ficam na coluna da esquerda, com a figura e o nome embaixo, sempre no mesmo lugar. A fala diz a cor ou o nome da gaveta e, depois, o bloco.
+- **Gavetas à vista:** no Estúdio do Explorador elas ficam na coluna da esquerda, com a figura e o nome embaixo, sempre no mesmo lugar. A fala diz a cor e a figura da gaveta e, depois, o desenho e o nome do bloco.
+- **A receita de cada bloco:** onde ele mora, como é, o que faz e o que mudou na mesa, com um gesto por frase e no máximo um bloco nunca visto por parte. Está nas [Diretrizes](../../../../aulas-interativas-tecnico/DIRETRIZES-PEDAGOGICAS.md#a-receita-para-explicar-um-bloco-direção-de-24122026).
+- **Direção:** a fala, a seta e o movimento dizem a mesma coisa. Quem demonstra dá um passo, para, e só então dá o próximo.
 - **Mudar alguém de lugar** pede o jogo parado: primeiro Começo, o botão azul, depois o dedo no personagem.
 - **Ritmo:** a fala segue normal, e a aula vai com calma. Depois de cada passo a fala para (*Tempo de ver*): a mão chega devagar, toca, e o resultado fica na tela antes do próximo passo. Abrir a gaveta e tocar no bloco são dois passos. Nunca mostre o passo seguinte com o anterior ainda acontecendo.
 - **Pausas:** a pergunta termina, vem o silêncio, e só depois a resposta aparece. Na pausa de brincar, os personagens fazem o gesto junto com a criança.
@@ -179,7 +181,7 @@ Repita esta conferência a cada curso, mesmo que ele já tenha passado antes. Aj
 
 ## Como gravar o próximo curso
 
-O robô explorador é o modelo. Todos os comandos partem da raiz.
+A gravação de O robô explorador é o modelo **técnico** (arte, câmera e mão); as falas e o exemplo do Dedé seguem o roteiro novo. Todos os comandos partem da raiz.
 
 1. Tela do editor: suba o player com \`PORT=5209 bun packages/community-kids/e2e-scenes/fixtures/aula-cena-viva/serve.ts\`. Depois, \`captura-explorador.mjs\` extrai as gavetas, os blocos, os menus, o palco e as janelas, e \`arte_explorador.py\` grava as peças SVG e as medidas (\`explorador-medidas.json\`).
 2. Grave as falas de [vozes](../vozes/) e alinhe cada tomada com \`alinha.py\`, com um corte em cada pausa. Confira o "Oi!" do começo: se ele sair com menos de 0,2 s, corte a tomada logo depois dele.
@@ -192,6 +194,7 @@ O robô explorador é o modelo. Todos os comandos partem da raiz.
 \`\`\`bash
 bun docs/aulas-interativas-tecnico/qa/gerar-faixa-explorador-cena-viva.ts     # regrava tudo e confere as falas
 bun test docs/aulas-interativas-tecnico/qa/faixa-explorador-cena-viva.test.ts
+bun test docs/aulas-interativas-tecnico/qa/falas-explorador/receita-dos-blocos.test.ts     # a receita de cada bloco
 \`\`\`
 
 O teste dos toques monta cada parte no Estúdio de verdade, só com o que a fala manda, e confere os objetivos. Divida em dois grupos de quatro cursos para levar cerca de um minuto cada:

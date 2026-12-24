@@ -50,7 +50,7 @@ ACAO = ${JSON.stringify(a.acao)}
 CONTADOR = ${a.contador ? JSON.stringify(a.contador) : 'None'}
 LIMITE = 90
 ensaio = {'quadro': 0, 'comecou': 0, 'movidos': set(), 'vezes': set(), 'pronto': None,
-          'inicio': None, 'parou': False, 'entrou': 0, 'passou': False, 'teclado': None}
+          'minha_vez_desde': None, 'inicio': None, 'parou': False, 'entrou': 0, 'passou': False, 'teclado': None}
 objetos = {}
 origens = {}
 
@@ -119,9 +119,16 @@ def passo_do_ensaio(posicao):
         sz.request_action(ACAO, [])
     # Passar a vez uma vez só: depois, o prazo da vez (o fim de vez que a sala manda ao kernel)
     # leva a vez adiante. A regra da fixture decide para quem vai a vez passada.
-    if MODO == 'turn-based' and sz.is_my_turn() and eu in ensaio['movidos'] and not ensaio['passou']:
-        ensaio['passou'] = True
-        sz.submit_turn(PASSAR, [])
+    # O robô pode mover e devolver a vez em dois quadros, antes que outro cliente
+    # desenhe o primeiro. Simule o tempo de uma jogada sem bloquear a rede nem o desenho.
+    if MODO == 'turn-based' and not ensaio['passou']:
+        if not minha_vez:
+            ensaio['minha_vez_desde'] = None
+        elif ensaio['minha_vez_desde'] is None:
+            ensaio['minha_vez_desde'] = agora
+        elif eu in ensaio['movidos'] and agora - ensaio['minha_vez_desde'] >= 1:
+            ensaio['passou'] = True
+            sz.submit_turn(PASSAR, [])
     pronto = (len(ensaio['movidos']) == 4 and
               (MODO != 'turn-based' or ensaio['vezes'] >= {1, 2, 3, 4}) and
               (CONTADOR is None or sz.shared_value(CONTADOR) >= 4))

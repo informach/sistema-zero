@@ -1,0 +1,23 @@
+# Botões
+
+Cada função tem uma cor, um desenho e uma palavra, iguais nas sete faixas.
+
+## Quando usar
+
+- **Usar:** Amarelo segue. Verde termina. Azul tenta de novo. Branco é a outra escolha. Marinho chama um adulto. Vermelho tira ou para.
+- **Não usar:** Dois botões amarelos na mesma tela, cor diferente para a mesma função, vermelho para recomeçar.
+
+## Como é
+
+- **Partes:** Desenho, palavra e degrau. O principal da tela é o tamanho grande.
+- **Texto:** Verbo primeiro, até três palavras: Começar, Continuar, Conferir, Pronto!, Tentar de novo, Agora não.
+- **Para todos usarem:** Desligado continua com letra legível. Ocupado mostra a palavra da ação ("Guardando") e não muda de largura.
+
+## O que muda por faixa
+
+Só o tamanho, o canto e o degrau. "Chamar um adulto" existe na Faísca e no Explorador; do Construtor em diante só aparece quando algo está fechado, e não aparece do Arquiteto em diante.
+
+## No código
+
+- **Parte de:** `.fx-botao` em `packages/ui/src/styles/faixa-faisca.css`
+- **Substitui:** `--ex`, `--co`, `--in`, `aq-botao`, `sz-btn-gradient`, `.sz-tool-pill`, BotaoC, Botao3 e os botões próprios das bibliotecas

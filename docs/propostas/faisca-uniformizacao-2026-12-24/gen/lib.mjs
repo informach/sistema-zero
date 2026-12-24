@@ -1,4 +1,6 @@
 /** Peças da Faísca (5 e 6 anos). Uma função, uma peça: o que está aqui é o padrão da proposta. */
+import { medidasCSS, coresCSS, PECAS } from '../../padrao-plataforma-2026-12-24/gen/pecas.mjs'
+import { trilhaCom } from '../../padrao-plataforma-2026-12-24/gen/trilha.mjs'
 import { readFileSync, readdirSync, existsSync } from 'node:fs'
 export const RAIZ = new URL('../', import.meta.url).pathname.replace(/^\/(\w:)/, '$1')
 export const EXPL = RAIZ.replace('faisca-uniformizacao', 'explorador-plataforma')
@@ -31,7 +33,8 @@ export const CSS = `body{margin:0}a{color:inherit;text-decoration:none}button{fo
 .bl{border-radius:32px;color:#fff;box-shadow:0 8px 0 var(--g);background:var(--c);position:relative;overflow:hidden}
 .pi{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:99px;font-weight:900;font-size:18px;white-space:nowrap}
 .mu{color:#46536e}.ba{position:relative;background:#fff;border-radius:24px;box-shadow:0 0 0 2px #d6deea,0 5px 0 2px #b9c6d9}
-.ba::before{content:"";position:absolute;left:-11px;top:50%;margin-top:-11px;width:22px;height:22px;background:#fff;transform:rotate(45deg);box-shadow:-2px 2px 0 0 #d6deea}
+.ba::before{content:"";position:absolute;left:-11px;top:50%;margin-top:-11px;width:22px;height:22px;background:inherit;transform:rotate(45deg);box-shadow:-2px 2px 0 0 #d6deea}
+.ba.cima::before{left:40px;top:-11px;margin-top:0;box-shadow:-2px -2px 0 0 #d6deea}
 .mi{display:flex;align-items:center;gap:16px;min-height:68px;padding:8px 10px;border-radius:20px;font-weight:800;font-size:20px;color:#cbd4e8}`
 export const lad = (i, c, s = 52) => `<span class="la" style="background:${COR[c]?.[0] ?? c};color:${claro(c) ? '#0f1a33' : '#fff'};width:${s}px;height:${s}px;border-radius:${Math.round(s * .3)}px">${ic(i, Math.round(s * .56), 2.5)}</span>`
 /* ── Os botões: o nome diz a função; cor, ícone e tamanho vêm junto ── */
@@ -68,14 +71,15 @@ export const zapc = (p = 'speaking', s = 130) => `<span style="display:grid;plac
 export const fala = (t, { p = 'speaking', s = 118, w = 820, x = '' } = {}) => `<div style="display:flex;align-items:center;gap:18px;max-width:${w}px;width:100%">${zap(p, s)}<div class="ba" style="flex:1;min-width:0;display:flex;align-items:center;gap:16px;padding:16px 16px 16px 26px"><p style="flex:1;min-width:0;font-weight:900;font-size:${s < 90 ? 20 : 24}px;line-height:1.28">${t}</p>${x}${ouvir(1)}</div></div>`
 export const p = (t, s = 23, x = '') => `<p style="font-size:${s}px;font-weight:800;line-height:1.35;${x}">${t}</p>`
 /* ── Páginas ── */
-const ITENS = [['Início', 'house', 'azul'], ['Aprender', 'route', 'verde'], ['Criar', 'sparkles', 'roxo'], ['Meu espaço', 'circle-user-round', 'laranja']]
+const ITENS = [['Início', 'house', 'azul'], ['Aprender', 'route', 'verde'], ['Criar', 'sparkles', 'roxo'], ['Mural', 'image', 'rosa'], ['Meu espaço', 'circle-user-round', 'laranja']]
 const lig = 'background:#1b2540;color:#fff;box-shadow:inset 0 0 0 3px #6e9bff'
 export const menu = (at) => `<nav aria-label="Menu" style="flex:none;width:276px;background:#121a30;padding:28px 18px 22px;display:flex;flex-direction:column;gap:8px"><a href="#" aria-label="Sistema Zero Kids" style="display:block;padding:4px 8px 24px">${img('logo', 'display:block;width:212px;height:auto')}</a>${ITENS.map(([n, i, c]) => `<a class="mi" href="#"${n === at ? ` aria-current="page" style="${lig}"` : ''}>${lad(i, c)}${n}</a>`).join('')}<div style="flex:1;min-height:40px"></div><a class="mi" href="#"${at === 'Me ajuda' ? ` aria-current="page" style="${lig}"` : ''}>${lad('circle-help', 'amarelo')}Me ajuda</a><a class="mi" href="#"${at === 'Recados' ? ` aria-current="page" style="${lig}"` : ''}>${lad('mail', '#3a4a75')}Recados</a><a href="#" style="display:flex;align-items:center;gap:14px;margin-top:10px;padding:12px;border-radius:22px;background:#1b2540;color:#fff">${img('rosto-debinha', 'width:52px;height:52px;border-radius:99px;flex:none')}<span class="d" style="font-size:25px">Lia</span></a></nav>`
 export const desk = (at, x, { gap = 30, pad = '40px 52px 64px' } = {}) => `<div class="tela" style="width:1440px;display:flex;min-height:900px">${menu(at)}<main style="flex:1;min-width:0;padding:${pad};display:flex;flex-direction:column;gap:${gap}px">${x}</main></div>`
-export const cab = (t, { vo, dir = '', ap = true, ts = 56 } = {}) => `<header style="display:flex;align-items:center;gap:18px;flex-wrap:wrap">${vo ? voltar(vo) : ''}<h1 class="d" style="font-size:${ts}px">${t}</h1>${ouvir()}<div style="margin-left:auto;display:flex;align-items:center;gap:14px">${dir}${ap ? apoios() : ''}</div></header>`
+/** O alto de toda página: Voltar, nome do lugar (ou a plaquinha, quando o lugar tem cor), Ouvir; apoios à direita. */
+export const cab = (t, { vo, dir = '', ap = true, ts = 56, pl } = {}) => `<header style="display:flex;align-items:center;gap:18px;flex-wrap:wrap">${vo ? voltar(vo) : ''}${pl || `<h1 class="d" style="font-size:${ts}px">${t}</h1>`}${ouvir()}<div style="margin-left:auto;display:flex;align-items:center;gap:14px">${dir}${ap ? apoios() : ''}</div></header>`
 export const tit = (t, dir = '', s = 36) => `<div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap"><h2 class="d" style="font-size:${s}px">${t}</h2>${ouvir(1)}<div style="margin-left:auto">${dir}</div></div>`
 export const topo = (w) => `<div style="display:flex;align-items:center;gap:12px;padding:12px ${w < 500 ? 16 : 28}px;background:#121a30">${img('logo', `width:${w < 500 ? 140 : 200}px;height:auto`)}<div style="margin-left:auto;display:flex;gap:10px"><a href="#" aria-label="Me ajuda">${lad('circle-help', 'amarelo', w < 500 ? 44 : 52)}</a><a href="#" aria-label="Recados">${lad('mail', '#3a4a75', w < 500 ? 44 : 52)}</a><a href="#" aria-label="Lia">${img('rosto-debinha', `display:block;width:${w < 500 ? 44 : 52}px;height:${w < 500 ? 44 : 52}px;border-radius:99px`)}</a></div></div>`
-export const barra = (at, w) => `<nav aria-label="Menu" style="display:flex;gap:6px;padding:10px 12px 14px;background:#121a30">${ITENS.map(([n, i, c]) => `<a href="#"${n === at ? ' aria-current="page"' : ''} style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 2px;border-radius:18px;font-weight:900;font-size:${w < 500 ? 14 : 18}px;white-space:nowrap;color:#cbd4e8;${n === at ? lig : ''}">${lad(i, c, w < 500 ? 48 : 52)}${n}</a>`).join('')}</nav>`
+export const barra = (at, w) => `<nav aria-label="Menu" style="display:flex;gap:${w < 500 ? 2 : 6}px;padding:10px ${w < 500 ? 6 : 12}px 14px;background:#121a30">${ITENS.map(([n, i, c]) => `<a href="#"${n === at ? ' aria-current="page"' : ''} style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 0;min-width:0;border-radius:18px;font-weight:900;font-size:${w < 500 ? 13 : 18}px;white-space:nowrap;color:#cbd4e8;${n === at ? lig : ''}">${lad(i, c, w < 500 ? 44 : 52)}${n}</a>`).join('')}</nav>`
 export const movel = (at, w, x, { gap = 22 } = {}) => `<div class="tela" style="width:${w}px;display:flex;flex-direction:column;min-height:${w < 500 ? 844 : 1180}px">${topo(w)}<main style="flex:1;padding:${w < 500 ? '22px 16px 30px' : '32px 32px 44px'};display:flex;flex-direction:column;gap:${gap}px">${x}</main>${barra(at, w)}</div>`
 const fig = (o, s) => o.an ? zap(o.an, s) : o.cena ? img(o.cena, `display:block;height:${Math.round(s * 1.35)}px;width:auto;max-width:100%;${/noite|brincar|ferias/.test(o.cena) ? 'border-radius:26px' : ''}`) : o.arte ? quadro(o.arte, `width:${Math.round(s * 1.5)}px;height:${Math.round(s * 1.12)}px;max-width:100%`) : o.i ? lad(o.i, o.c ?? 'cinza', Math.round(s * .72)) : ''
 export const miolo = (o, w = 1440) => { const m = w < 500; return `${fig(o, o.s ?? (m ? 150 : 190))}<div style="display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap"><h2 class="d" style="font-size:${o.ts ?? (m ? 32 : 42)}px;text-align:center;text-wrap:balance">${o.t}</h2>${ouvir(m ? 1 : 0)}</div>${o.p ? p(o.p, m ? 20 : 24, 'text-align:center;text-wrap:balance;max-width:30ch;color:#46536e') : ''}${o.x ?? ''}${o.b ? `<div style="display:flex;gap:18px;flex-wrap:wrap;justify-content:center;${m ? 'flex-direction:column;width:100%' : ''}">${o.b}</div>` : ''}` }
@@ -88,7 +92,7 @@ export const J = (pag, arq, titulo, o) => pr(arq, titulo, pag, o.W ?? 1440, jane
 /** página com um cartão grande no meio: vazio, erro, fechado */
 export const V = (pag, arq, titulo, at, topo, o) => pr(arq, titulo, pag, 1440, desk(at, topo + cartao(o)), o.nota)
 /** tela cheia, sem menu */
-export const cheia = (pag, arq, titulo, fundo, x, W = 1440, nota) => pr(arq, titulo, pag, W, `<div class="tela" style="width:${W}px;min-height:${W < 500 ? 844 : W < 900 ? 1180 : 900}px;background:${fundo};display:flex;flex-direction:column">${x}</div>`, nota)
+export const cheia = (pag, arq, titulo, fundo, x, W = 1440, nota) => pr(arq, titulo, pag, W, `<div class="tela" style="position:relative;width:${W}px;min-height:${W < 500 ? 844 : W < 900 ? 1180 : 900}px;background:${fundo};display:flex;flex-direction:column">${x}</div>`, nota)
 export const grade = (n, x, g = 24) => `<ul style="display:grid;grid-template-columns:repeat(${n},minmax(0,1fr));gap:${g}px">${x}</ul>`
 /** cartão que abre: a arte manda, o nome embaixo, Ouvir ao lado */
 export const cria = (n, a, { t, c = 'azul', m = 1, x = '' } = {}) => `<li class="carta" style="padding:12px;display:flex;flex-direction:column;gap:12px;min-width:0"><a href="#" aria-label="Abrir ${n}" style="display:block;position:relative">${quadro(a, 'aspect-ratio:4/3')}${t ? `<span class="pi" style="position:absolute;left:10px;top:10px;min-height:38px;padding:0 14px;font-size:16px;background:${COR[c][0]};color:#fff;box-shadow:0 0 0 3px #fff">${t}</span>` : ''}</a><div style="display:flex;align-items:center;gap:10px;padding:0 2px 6px 8px"><h3 class="d" style="flex:1;min-width:0;font-size:24px">${n}</h3>${m ? ouvir(1) + `<button type="button" class="qd" style="width:56px;height:56px;border-radius:18px" aria-label="Mais sobre ${n}">${ic('ellipsis', 28, 3.2)}</button>` : x || ouvir(1)}</div></li>`
@@ -97,6 +101,12 @@ export const bloco = (c, t, arte, { h = 250, s = '', lock } = {}) => `<li><a hre
 export const caixa = (x, s = 118) => `<span style="display:grid;place-items:center;width:${s}px;height:${s}px;border-radius:28px;background:#fff">${x}</span>`
 export const campo = (lab, val, { erro, ph = '' } = {}) => `<label style="display:flex;flex-direction:column;gap:12px;width:100%;font-weight:900;font-size:22px"><span>${lab}</span><span style="display:flex;gap:14px;flex-wrap:wrap"><input value="${val}" placeholder="${ph}" style="flex:1 1 220px;min-width:0;height:80px;border:0;border-radius:22px;padding:0 24px;font:900 30px Nunito,sans-serif;color:#0f1a33;box-shadow:inset 0 0 0 ${erro ? '5px #b55a00' : '3px #b9c6d9'};background:#fff">${falar({ st: 'min-height:80px' })}</span></label>`
 export const fig3 = (its, n = its.length) => `<div role="group" style="display:grid;grid-template-columns:repeat(${n},minmax(0,1fr));gap:18px;width:100%">${its.map(([a, t, on]) => `<button type="button" aria-pressed="${!!on}" class="carta" style="border:0;padding:16px 12px 18px;display:flex;flex-direction:column;align-items:center;gap:12px;font-weight:900;font-size:21px;color:#0f1a33;${on ? 'box-shadow:0 0 0 5px #1b5cf3,0 6px 0 5px #1343b8;background:#eef3ff' : ''}">${a}<span>${t}</span></button>`).join('')}</div>`
+/** As peças do design system, para as telas que já usam elas (a trilha). */
+const so = (t) => t.split('\n').filter((l) => !l.startsWith('[') || l.includes('"faisca"')).join('\n')
+const PADRAO = `\n:root{--sz-action:#1b5cf3;--sz-action-step:#1343b8;--sz-line:#d6deea;--sz-card-step:#b9c6d9}\n${so(coresCSS())}\n${so(medidasCSS())}\n${PECAS.slice(PECAS.indexOf('.fx{'))}`
+/** Tudo o que é da trilha vem do design system. */
+export const T = trilhaCom((n, st) => img(n, st))
+export const fx = (x, st = '') => `<div class="fx" data-band="faisca" style="${st}">${x}</div>`
 export const doc = (b, h) => `<!doctype html>
 <html lang="pt-BR">
 <head>
@@ -110,7 +120,7 @@ export const doc = (b, h) => `<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&amp;family=Nunito:wght@700;800;900&amp;display=swap" rel="stylesheet">
 <style>
-${CSS}
+${CSS}${/class="fx"|var\(--sz/.test(b.html) ? PADRAO : ''}
 </style>
 </helmet>
 ${b.html}

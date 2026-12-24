@@ -148,4 +148,4 @@ explorador" foi gravado com a tela anterior.
 
 ## Envio de jogos no piloto de staging
 
-Para a regra de envio atual, consulte [a verificação e os pedidos à família](mural-staging.md). Ela substitui o fluxo de moderação prévia da proposta de 11 de dezembro apenas em staging.
+Para a regra de envio atual, consulte [a autorização inicial, os avisos e a retirada de jogos](mural-staging.md). Ela substitui o fluxo de moderação prévia da proposta de 11 de dezembro apenas em staging.

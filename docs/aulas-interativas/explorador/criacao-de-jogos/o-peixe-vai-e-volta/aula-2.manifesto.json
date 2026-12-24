@@ -6,38 +6,38 @@
   "blocks": [
     {
       "key": "video-parte-4",
-      "plannedVideo": "Título: A virada\n\nOi! O nosso peixe já vai e volta. Repare na volta. O que está engraçado? Ele está nadando de ré! Na roxa está o Virar: ele olha para o outro lado. Eu levo o Virar para dentro, embaixo do primeiro Andar. E ponho outro Virar no fim, para ele começar a volta seguinte do lado certo. Vai, vira, volta, vira! Agora é a sua vez! Na gaveta roxa, toque no Virar. Leve o bloco para baixo do primeiro Andar. Ponha outro Virar embaixo do segundo Andar. Aperte Rodar. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a03-p04). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-peixe-vai-e-volta.storyboard.md."
+      "plannedVideo": "Título: A virada\n\nOi! O nosso peixe já vai e volta. Olhe bem para a volta. O que está engraçado? Ele está nadando de ré! Isso! Antes de voltar, ele precisa olhar para o outro lado. Eu abro a gaveta roxa, a da carinha. Este bloco, com duas setas, uma para cada lado, é o Virar. Quando o peixe chega nele, ele se vira para o outro lado. Eu toco no bloco, e ele vai para o fim da fila, do lado de fora. O lugar dele é entre a ida e a volta. Eu levo com o dedo e solto embaixo do primeiro Andar. Agora está assim: vai, vira e volta. Só que, no fim, ele está virado para a esquerda. Para ir de novo, ele precisa virar mais uma vez. Eu volto à gaveta roxa e toco em outro Virar. Levo este para dentro também, embaixo do segundo Andar. Vou apertar Rodar. Vai... vira... volta... e vira! Agora é a sua vez! Abra a gaveta roxa, a da carinha. Toque no Virar, o das duas setas. Leve o Virar com o dedo para baixo do primeiro Andar. Abra a gaveta roxa outra vez. Toque em mais um Virar. Leve este para baixo do segundo Andar. Aperte Rodar, o botão verde. O peixe se vira antes de voltar? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a03-p04). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-peixe-vai-e-volta.storyboard.md."
     },
     {
       "key": "ponte-parte-4",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Em Jeito, toque no Virar. Leve para dentro do Repetir, embaixo do primeiro Andar. Ponha outro Virar embaixo do segundo. Aperte Rodar. Funcionou? Toque em Verificar projeto."
+        "text": "Na gaveta roxa, a da carinha, toque no Virar. Leve o Virar com o dedo para baixo do primeiro Andar. Abra a gaveta roxa de novo e toque em outro Virar. Leve este para baixo do segundo Andar. Aperte Rodar. O peixe se vira antes de voltar? Toque em Verificar projeto."
       }
     },
     {
       "key": "video-parte-5",
-      "plannedVideo": "Título: A música do final\n\nO peixe já sabe nadar. Falta a música! Na gaveta rosa está o Tocar, com os sinos. Cada sino tem uma nota. Eu ponho dois, um diferente do outro. Os sinos estão do lado de fora. Quantas vezes a música vai tocar? Uma vez só, depois do nado! Agora é a sua vez! Na gaveta rosa, toque no Tocar. Toque de novo, para ter dois. Mude o segundo sino. Aperte Rodar e escute. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a03-p05). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-peixe-vai-e-volta.storyboard.md."
+      "plannedVideo": "Título: A música do final\n\nO nosso peixe já sabe nadar. Falta a música do final! Para tocar uma música, eu abro a gaveta rosa, a da música. Este bloco, com a notinha e um sino, é o Tocar. Ele toca uma nota. Cada cor de sino tem uma nota diferente. Eu toco no bloco, e ele encaixa embaixo do Repetir, do lado de fora. Eu abro a gaveta rosa outra vez e toco em mais um. Agora são dois sinos. Os dois estão vermelhos: é a mesma nota duas vezes. Eu toco no segundo sino, e aparecem três: o vermelho, o amarelo e o azul. Eu vou escolher o azul. No seu jogo, você escolhe a cor que achar mais bonita! Os sinos ficaram do lado de fora do Repetir. Quantas vezes a música vai tocar? Vou apertar Rodar. Escute até o fim! Uma vez só! O que está dentro do Repetir acontece de novo. O que está fora acontece uma vez. Agora é a sua vez! Abra a gaveta rosa, a da música. Toque no Tocar, o da notinha com o sino. Agora, abra a gaveta rosa de novo. Toque em mais um Tocar. Toque no segundo sino. Escolha outra cor: pode ser o azul, como o meu, ou o amarelo. Aperte Rodar, o botão verde, e escute. A música tocou só no final? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a03-p05). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-peixe-vai-e-volta.storyboard.md."
     },
     {
       "key": "ponte-parte-5",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Em Som, toque no Tocar duas vezes. Troque o segundo sino. As notas ficam do lado de fora do Repetir. Aperte Rodar e escute. Funcionou? Toque em Verificar projeto."
+        "text": "Na gaveta rosa, a da música, toque no Tocar. Abra a gaveta rosa de novo e toque em outro Tocar. Toque no segundo sino e escolha outra cor. Aperte Rodar. A música tocou só no final? Toque em Verificar projeto."
       }
     },
     {
       "key": "video-parte-6",
-      "plannedVideo": "Título: O nado do seu jeito\n\nO peixe nada, vira e toca! Se eu mudar o número do Repetir para três, o que muda? O nado fica mais comprido, e a música continua no fim. Uma mudança por vez deixa ver o que mudou. Se quiser um desafio extra, faça o peixe trocar de pose enquanto nada. Agora é a sua vez! Mude um número ou um sino. Aperte Rodar para ver o que mudou. Quando gostar do resultado, toque em Enviar meu projeto. Depois, toque em Enviar. Este nado quem criou foi você!\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a03-p06). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-peixe-vai-e-volta.storyboard.md."
+      "plannedVideo": "Título: O nado do seu jeito\n\nO seu peixe vai, vira, volta e toca uma música! Agora você vai mudar o nado. Olhe primeiro como eu faço. Este é o número do Repetir. Ele está no dois. Eu toco nele e escolho o três. Com o três, o que vai mudar no nado? Vamos contar as voltas. Ele foi e voltou três vezes! E a música continua no final. Eu mudei uma coisa só. Assim, dá para ver o que cada mudança faz. No seu jogo, você escolhe o que mudar: o número do Repetir, as casas do Andar ou a cor dos sinos. Se quiser um desafio extra, faça o peixe mudar de desenho enquanto nada. O bloco Trocar pose mora na gaveta roxa, a da carinha. Agora é a sua vez! Escolha o que você quer mudar. Mude uma coisa só. Pode ser a mesma que eu mudei ou outra. Aperte Rodar para ver a diferença. Quando gostar do resultado, toque em Enviar meu projeto, lá em cima. Se quiser, conte como foi montar o seu jogo. Depois, toque em Enviar. Este nado quem criou foi você!\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a03-p06). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-peixe-vai-e-volta.storyboard.md."
     },
     {
       "key": "ponte-parte-6",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Mude um número ou um sino. Aperte Rodar para ver o que mudou. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar."
+        "text": "Escolha uma coisa para mudar: o número do Repetir, o número de um Andar ou a cor de um sino. Mude só ela. Aperte Rodar. O que ficou diferente? Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar."
       }
     },
     {
@@ -1023,7 +1023,7 @@
           {
             "id": "musica-do-fim",
             "label": "A música toca depois do Repetir.",
-            "hint": "As notas moram na gaveta Som, no bloco Tocar. Elas ficam embaixo do Repetir, do lado de fora.",
+            "hint": "As notas moram na gaveta rosa, a da música. O bloco é o Tocar. Elas ficam embaixo do Repetir, do lado de fora.",
             "rule": {
               "type": "usesBlock",
               "blockType": "sz_cv_repetir",
@@ -1091,7 +1091,7 @@
           {
             "id": "musica-do-fim-parte-6",
             "label": "A música toca depois do Repetir.",
-            "hint": "As notas moram na gaveta Som, no bloco Tocar. Elas ficam embaixo do Repetir, do lado de fora.",
+            "hint": "As notas moram na gaveta rosa, a da música. O bloco é o Tocar. Elas ficam embaixo do Repetir, do lado de fora.",
             "rule": {
               "type": "usesBlock",
               "blockType": "sz_cv_repetir",
@@ -1118,7 +1118,7 @@
           {
             "id": "troca-de-pose",
             "label": "O peixe troca de pose enquanto nada.",
-            "hint": "O Trocar pose mora na gaveta Jeito. Leve para dentro do Repetir e escolha o segundo desenho.",
+            "hint": "O Trocar pose mora na gaveta roxa, a da carinha. Leve para dentro do Repetir e escolha o segundo desenho.",
             "rule": {
               "type": "usesBlock",
               "blockType": "sz_cv_desenho",

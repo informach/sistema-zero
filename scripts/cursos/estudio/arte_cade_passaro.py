@@ -58,6 +58,9 @@ def contornos():
     for nome, medida in [('tocar', 'bloco-um-0-sz-frame-cv-tocar'), ('som', 'bloco-um-1-sz-cv-som'), ('pular', 'bloco-dois-3-sz-cv-pular')]:
         w, h = lado(medida)
         contorno(nome, w, round(h - 12, 2), 22)
+    # As figuras do menu do som ganham um contorno só: três juntos se cruzariam.
+    (x, y, *_), (xf, _, w, h) = (M[f'cade-o-passaro-item-som-{i}'] for i in (0, 2))
+    contorno('sons', round(xf + w - x, 2), h, 26)
     contorno('programa', 316, 168, 26)
     contorno('quem', 92, 66, 26)
     k = M['cena'][2]

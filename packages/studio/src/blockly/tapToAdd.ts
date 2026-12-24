@@ -149,11 +149,80 @@ function freeSpot(
   return new Blockly.utils.Coordinate(spot.x, spot.y)
 }
 
+const overlaps = (a: Box, b: Box) =>
+  a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom
+
+/**
+ * A pilha que cresceu com o toque não cobre a de baixo (24/12/2026: no foguete da mesa 3D, o quarto
+ * Andar escondia o Encostar). Quem ela alcança desce, ou vai para a direita se está ao lado dela; quem
+ * ninguém alcança fica onde a criança deixou. Devolve quanto cada vizinha anda (`null` = não anda).
+ */
+export function makeRoomBelow(
+  grown: Box,
+  others: readonly Box[],
+  gap = GAP,
+): ({ dx: number; dy: number } | null)[] {
+  const result = others.map<{ dx: number; dy: number } | null>(() => null)
+  if (!others.some((box) => overlaps(grown, box))) return result
+
+  // A ordem do Blockly muda com o último toque. Percorra de cima para baixo, mantendo
+  // cada coluna na ordem original mesmo se o primeiro deslocamento for muito longo.
+  const order = others
+    .map((_, i) => i)
+    .sort((a, b) => others[a]!.top - others[b]!.top || others[a]!.left - others[b]!.left)
+  const placed: Box[] = [grown]
+  const moved: Box[] = []
+  for (const i of order) {
+    const original = others[i]!
+    let box = original
+    const hit = overlaps(grown, box)
+    if (hit || moved.some((other) => overlaps(other, original))) {
+      box = { ...original }
+      if (hit) {
+        if (box.top - grown.top < gap) {
+          const dx = grown.right + gap - box.left
+          box.left += dx
+          box.right += dx
+        } else {
+          box.top = grown.bottom + gap
+          box.bottom += box.top - original.top
+        }
+      }
+      // Quem já foi posicionado está em ordem de altura final. Basta uma passagem,
+      // pois o deslocamento vertical sempre aumenta e nunca volta a uma pilha anterior.
+      for (const other of placed) {
+        if (other.top >= box.bottom) break
+        if (!overlaps(other, box)) continue
+        const dy = other.bottom + gap - box.top
+        box.top += dy
+        box.bottom += dy
+      }
+      moved.push(box)
+      result[i] = { dx: box.left - original.left, dy: box.top - original.top }
+    }
+    let at = placed.length
+    while (at > 0 && placed[at - 1]!.top > box.top) at--
+    placed.splice(at, 0, box)
+  }
+  return result
+}
+
 /** Rola só o necessário para a pilha inteira ficar à vista, fora do canto do zoom. */
 function reveal(workspace: Blockly.WorkspaceSvg, block: Blockly.BlockSvg): void {
   const root = block.getRootBlock() as Blockly.BlockSvg
+  // A pilha só tem o tamanho novo no próximo quadro: abrir espaço entra no mesmo Desfazer do toque.
+  const group = Blockly.Events.getGroup()
   const show = () => {
     if (root.isDisposed() || workspace.isDragging()) return
+    const others = workspace.getTopBlocks(false).filter((top) => top !== root) as Blockly.BlockSvg[]
+    const previousGroup = Blockly.Events.getGroup()
+    Blockly.Events.setGroup(group)
+    try {
+      for (const [i, step] of makeRoomBelow(boxOf(root), others.map(boxOf)).entries())
+        if (step) others[i]!.moveBy(step.dx, step.dy)
+    } finally {
+      Blockly.Events.setGroup(previousGroup)
+    }
     const view = workspace.getMetricsManager().getViewMetrics(true)
     const box = revealBox(
       boxOf(root),

@@ -131,10 +131,20 @@ await runKidsComponentBrowser(
         await foto(`${nivel}-mapa`, largura)
         await quadro.getByRole('button', { name: 'Começar' }).click()
         await quadro.locator('.stage').waitFor()
+        // O menu pode sumir um quadro antes de o iframe ocupar também a altura dele.
+        // Aguarde o layout real e mantenha a prova independente das quatro medidas abaixo.
         await page.waitForFunction(
-          () =>
-            document.documentElement.hasAttribute('data-faisca-tela-cheia') &&
-            !document.querySelector('nav[aria-label="Menu"]')?.offsetWidth,
+          () => {
+            const jogo = document.querySelector('iframe')?.getBoundingClientRect()
+            return (
+              document.documentElement.hasAttribute('data-faisca-tela-cheia') &&
+              !document.querySelector('nav[aria-label="Menu"]')?.offsetWidth &&
+              jogo &&
+              Math.round(jogo.height) === window.innerHeight
+            )
+          },
+          undefined,
+          { timeout: 3_000 },
         )
         const caixa = await page.locator('iframe').boundingBox()
         assert.deepEqual(

@@ -229,7 +229,7 @@ def parte1():
     dx, dy = canto(*DOG, 1.5)
     responde = t.i('responde', .1)
     c.peca('onda', 'cade-ondas', dx + 82 - 165, dy + 81 - 99, 1.1, responde, round(responde + .62, 3), seca=True)
-    k.som(responde, 'bichinho-do-jogo', .45)
+    k.som(responde, 'palma-do-jogo', .7)
     k.som(volta, 'sinal', .25)
     c.plano('conjunto', 'helena')
     k.gesto('helena', t.i('você vai montar', .25), 'apresentar', 1.5)
@@ -307,7 +307,7 @@ def plaquinhas(k, t, de, ate, antes):
 
 
 # ── Parte 2 ─────────────────────────────────────────────────────────────────────────────────
-TOCAR, SOM, BICHO = 'bloco-um-0-sz-frame-cv-tocar', 'bloco-um-1-sz-cv-som', 'bloco-bicho-1-sz-cv-som'
+TOCAR, SOM = 'bloco-um-0-sz-frame-cv-tocar', 'bloco-um-1-sz-cv-som'
 L_TOCAR, L_SOM = M[CURSO + TOCAR][:2], M[CURSO + SOM][:2]
 QUEM = (211, 9)                 # o personagem dentro do Ao tocar
 
@@ -347,25 +347,30 @@ def parte2():
     em, abre = t.f(f4, .8), t.i(f4, .8)
     c.abre('som', abre, t.i(f4, .05), round(em + .05, 3))
     c.pega('som', SOM, L_SOM, em, abre + .3)
-    # O menu do som: cada figura acende e toca o som dela.
+    # O menu do som: cada figura acende e toca o som dela. A Helena fica com a palma, a mesma da vez da criança.
     menu = 'Eu posso escolher o som:'
     abre = t.f(menu, .2)
     c.foco('campo', 'campo-som', t.i('escolher o som'), abre)
     c.toca(abre, *c.centro('campo-som', .55, .6))
-    fecha = t.f('bichinho', .95)
+    deixa, livre = 'Eu vou deixar a palma.', 'No seu jogo, você pode escolher o som que quiser!'
+    fecha = t.f(livre, .95)
     c.parte('menu-som', 'menu-som', de=abre, ate=round(fecha + .15, 3))
     sons = [('palma', 'palma-do-jogo', .8), ('sino', 'sino-do-jogo', .5), ('bichinho', 'bichinho-do-jogo', .5)]
     for i, (nome, efeito, volume) in enumerate(sons):
-        c.foco('item', f'item-som-{i}', t.i(nome), t.i(sons[i + 1][0], -.05) if i < 2 else fecha)
+        c.foco('item', f'item-som-{i}', t.i(nome), t.i(sons[i + 1][0], -.05) if i < 2 else t.p(nome + '.'))
         k.som(t.f(nome, .15), efeito, volume)
-    c.toca(fecha, *c.centro('item-som-2', .55, .6))
-    c.parte('bloco-bicho', BICHO, de=fecha)
+    palma = c.centro('item-som-0', .55, .6)
+    todas = t.i('você pode escolher', -.05)
+    c.foco('item', 'item-som-0', t.i(deixa), todas)
+    c.toca(t.f(deixa, .05), *palma, toque=False)
+    c.foco('sons', 'item-som-0', todas, fecha)
+    c.toca(fecha, *palma)
     # O jogo roda, e nada acontece até o toque.
     c.roda(t.i('rodar', .2), t.i('eu apertei rodar', .02))
     em = t.f('ele espera o meu toque', .25)
     c.toca(em, *c.alvo(*DOG))
-    c.som_do_cachorro(em + .1, 'bichinho-do-jogo')
-    c.corta((None, 'H'), (t.p(f1), *FILEIRA), (t.p(f2), *BLOCOS), (t.p('bichinho.'), *RODANDO))
+    c.som_do_cachorro(em + .1, 'palma-do-jogo')
+    c.corta((None, 'H'), (t.p(f1), *FILEIRA), (t.p(f2), *BLOCOS), (t.p(livre), *RODANDO))
 
     c = vez(k, t, 'passo-1')
     c.parte('bloco-tracejado', 'fantasma')
@@ -375,12 +380,14 @@ def parte2():
     fantasma = montar_programa(c, t, 'amarela', 'quando', 'toque no ao tocar', 'tocar', TOCAR, L_TOCAR)
     c.parte('bloco-tracejado', 'fantasma', ate=fantasma)
     montar_programa(c, t, 'rosa', 'som', 'toque no som', 'som', SOM, L_SOM)
+    outro = 'Pode ser a palma ou outro som.'
+    c.foco('campo', 'campo-som', t.i(outro), t.p(outro))
     c.roda(t.f('aperte rodar', .1), t.i('aperte rodar', .05))
     em = t.f('depois toque no cachorro', .2)
     c.marca(DOG, t.i('toque no cachorro', .1), em)
     c.toca(em, *c.alvo(*DOG))
     c.som_do_cachorro(em + .1, 'palma-do-jogo')
-    c.corta((None, *FILEIRA), (t.p('escolha o cachorro'), *BLOCOS), (t.p('toque no som'), *RODANDO), (verifica(c, t), *BAIXO))
+    c.corta((None, *FILEIRA), (t.p('escolha o cachorro'), *BLOCOS), (t.p(outro), *RODANDO), (verifica(c, t), *BAIXO))
     k.r['situacoes'] = [dict(acao='tocar no cachorro para ele fazer o som', ilustracao='ator-cachorro-1')]
     k.fechar(ID + '2')
 

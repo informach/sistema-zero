@@ -224,6 +224,10 @@ async function daParte(curso, c, parte) {
       .last()
       .evaluate((el) => el.setAttribute('data-janela', ''))
     pecas.envio = await ler(p, { seletor: '[data-janela]' })
+    pecas['pergunta-do-envio'] = await lugar(
+      p.locator('[role="dialog"] label[for="studio-teacher-message"]'),
+    )
+    pecas['caixa-do-envio'] = await lugar(p.locator('#studio-teacher-message'))
     pecas['botao-confirmar'] = await lugar(
       p.locator('[role="dialog"]').getByRole('button', { name: 'Enviar', exact: true }),
     )

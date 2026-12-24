@@ -83,11 +83,18 @@ beforeAll(() => {
       set.status = response.status
       return response.body
     })
-    .onAfterResponse(({ request, set }) => {
-      asked.push({ path: new URL(request.url).pathname, status: Number(set.status ?? 200) })
-    })
     .use(multiplayerHostingRoutes({ token: TOKEN, service, people }))
-  members = Bun.serve({ hostname: '127.0.0.1', port: 0, fetch: app.fetch })
+  members = Bun.serve({
+    hostname: '127.0.0.1',
+    port: 0,
+    // O gancho onAfterResponse pode rodar já no teste seguinte. Observe a resposta HTTP
+    // efetiva antes de entregá-la ao cliente, inclusive para recusas do middleware.
+    async fetch(request) {
+      const response = await app.fetch(request)
+      asked.push({ path: new URL(request.url).pathname, status: response.status })
+      return response
+    },
+  })
   membersUrl = new URL(`http://127.0.0.1:${members.port}`)
 })
 afterAll(() => {

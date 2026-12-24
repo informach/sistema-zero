@@ -40,7 +40,7 @@ As marcações de cada curso para o Admin estão em [trilha.json](../trilha.json
 | Pontos, regra e final | Curso 4 e, depois, em todos |
 | Condição simples, com figura | Curso 5 |
 | Dividir um problema em pedaços | Cursos 6 e 8 |
-| 3D com apoio | Curso 7, na mesa, com as casas à vista e a sombra embaixo de quem sobe |
+| 3D com apoio | Curso 7, na mesa, com as casas e as bolinhas do caminho à vista |
 | Prever, testar e mudar uma coisa | Quiz antes de rodar e a última parte de todo curso |
 | Comparar respostas diferentes | O caminho, a música e a regra mudam na última parte, e mais de uma montagem é aceita |
 | Sem conversa com IA | O Zappy fala frases prontas. Não há conversa |

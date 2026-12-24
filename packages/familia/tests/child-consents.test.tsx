@@ -4,6 +4,9 @@ import { DEFAULT_PARENT_CONTROLS } from '@sistemazero/core/parent-controls'
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { ChildLimits } from '../src/app/(app)/minha-familia/_components/child-limits'
 import { ParentConsentCard } from '../src/app/(app)/minha-familia/_components/consent-card'
+import { EscolhasIniciais } from '../src/components/familia/crianca/escolhas-iniciais'
+import { PilotoDaFamilia } from '../src/components/familia/crianca/piloto-da-familia'
+import { RetirarDoMural } from '../src/components/familia/crianca/retirar-do-mural'
 
 // O cartão de uma autorização (P1-02 A7), que a aba Autorizações abre num diálogo (Mesa da família,
 // lote 3): lê o texto pelo BFF de consentimentos, grava a decisão e não mostra botão numa sessão
@@ -248,4 +251,83 @@ describe('autorizações da criança', () => {
     expect(link.getAttribute('href')?.startsWith('/minha-familia/confirmar?next=')).toBe(true)
     expect(screen.queryByRole('button', { name: 'Autorizar esta versão' }) === null).toBe(true)
   })
+})
+
+test('cadastro inicia privado, salva só escolhas explícitas e exige recibos', async () => {
+  const concluir = mock(() => {})
+  const calls = serve((url, init) => {
+    if (init?.method === 'POST') {
+      const body = JSON.parse(String(init.body))
+      return Response.json(
+        {
+          id: '44444444-4444-4444-8444-444444444444',
+          profileId: PERFIL,
+          userId: USER,
+          purpose: body.purpose,
+          context: body.context,
+          decision: body.decision,
+          sequence: body.expectedSequence + 1,
+          guardianAuthorizationVersion: 3,
+          authorityDecisionRef: '55555555-5555-4555-8555-555555555555',
+          replacesDecisionId: body.replacesDecisionId,
+          policyId: POLICY,
+          policyVersion: '2026-12-01',
+          textVersion: '2026-12-01',
+          textSha256: SHA,
+          createdAt: '2026-12-02T12:00:00.000Z',
+          expiresAt: null,
+        },
+        { status: 201 },
+      )
+    }
+    if (!url.includes('consents?'))
+      return Response.json({
+        controls: {
+          ...DEFAULT_PARENT_CONTROLS,
+          aiChat: false,
+          recordedVoices: init?.method === 'PUT',
+        },
+      })
+    const purpose = new URL(url, 'https://familia.test').searchParams.get('purpose')
+    return Response.json(
+      review({
+        selection: { ...review().selection, purpose },
+        policy: { ...review().policy, purpose },
+      }),
+    )
+  })
+  render(
+    <EscolhasIniciais perfil={PERFIL} nome="Teste" concluir={concluir} permissoes={() => {}} />,
+  )
+  const botoes = screen.getAllByRole('switch')
+  expect(botoes).toHaveLength(4)
+  await waitFor(() => expect(botoes.every((el) => !(el as HTMLButtonElement).disabled)).toBe(true))
+  expect(botoes.every((el) => el.getAttribute('aria-checked') === 'false')).toBe(true)
+  fireEvent.click(botoes[0]!)
+  fireEvent.click(botoes[3]!)
+  fireEvent.click(screen.getByText('Salvar e continuar'))
+  await waitFor(() => expect(concluir).toHaveBeenCalledTimes(1))
+  expect(calls.filter((c) => c.init?.body).map((c) => JSON.parse(String(c.init?.body)))).toEqual([
+    expect.objectContaining({
+      purpose: 'social_publication',
+      decision: 'allow',
+      profileId: PERFIL,
+    }),
+    { recordedVoices: true },
+  ])
+})
+test('retirada exige confirmação, confere o jogo e fecha o diálogo', async () => {
+  const calls = serve(() => Response.json({ playId: USER, retirado: true }))
+  render(
+    <PilotoDaFamilia value>
+      <RetirarDoMural perfil={PERFIL} titulo="Pong" playId={USER} />
+    </PilotoDaFamilia>,
+  )
+  fireEvent.click(screen.getByRole('button', { name: /Retirar do Mural/ }))
+  expect(calls).toHaveLength(0)
+  fireEvent.click(screen.getByText('Confirmar retirada'))
+  await screen.findByText(/Fora do Mural/)
+  expect(screen.queryByRole('dialog')).toBeNull()
+  expect(calls[0]?.url).toBe(`/api/familia/children/${PERFIL}/mural-pedidos/${USER}/decisao`)
+  expect(JSON.parse(String(calls[0]?.init?.body))).toEqual({ decisao: 'retirar' })
 })
