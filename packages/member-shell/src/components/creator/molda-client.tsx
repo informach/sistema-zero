@@ -34,7 +34,7 @@ import {
 import { createCloudMirroredPintaPersistence } from '../../lib/pinta-cloud-persistence'
 import { pintaHiddenDrawings } from '../../lib/pinta-hidden-drawings'
 import { createStudioGameMarks, MOLDA_MODEL_MARKS_API } from '../../lib/studio-game-marks'
-import { NaoAbriuDaFaixa } from '../estados/estados-da-faixa'
+import { EsperaDaFaixa, NaoAbriuDaFaixa } from '../estados/estados-da-faixa'
 import { EMBEDDED_APP_FRAME, EmbeddedAppLoadingBody } from './embedded-app-loading'
 import { useFaiscaEditorHost } from './faisca-editor-help'
 import { quietGuardianInbox } from './faisca-tool-host'
@@ -524,7 +524,11 @@ export function MoldaClient({
         <EmbeddedAppLoadingBody label="Carregando o Molda…" ferramenta="molda" />
       ) : taskId && handoff.status !== 'success' ? (
         <div className="grid flex-1 place-content-center gap-4 p-6">
-          <p role="status">{handoff.error ?? 'Buscando o Guia do Pensa…'}</p>
+          {handoff.error ? (
+            <p role="status">{handoff.error}</p>
+          ) : (
+            <EsperaDaFaixa ferramenta="pensa" frase="Buscando o Guia do Pensa" />
+          )}
           {handoff.status === 'error' ? (
             <button
               type="button"

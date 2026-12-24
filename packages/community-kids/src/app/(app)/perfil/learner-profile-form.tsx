@@ -6,6 +6,7 @@ import {
   LearnerProfileDetailsReceiptSchema,
   LearnerProfileDetailsSchema,
 } from '@sistemazero/core/family-identity'
+import { EsperaDaFaixa } from '@sistemazero/member-shell/components/estados/estados-da-faixa'
 import { Button } from '@sistemazero/ui/button'
 import { Input } from '@sistemazero/ui/input'
 import { Field } from '@sistemazero/ui/label'
@@ -200,12 +201,7 @@ function LoadedLearnerProfileForm({
   }
 
   if (loadState === 'loading' || (loadState === 'ready' && snapshot?.profileId !== profileId))
-    return (
-      <p role="status" className="flex items-center gap-2 text-sm">
-        <Spinner />
-        Carregando seu perfil…
-      </p>
-    )
+    return <EsperaDaFaixa ferramenta="personagem" lugar="linha" frase="Abrindo o seu perfil" />
   if (loadState === 'failed')
     return (
       <div className="flex flex-col gap-4">

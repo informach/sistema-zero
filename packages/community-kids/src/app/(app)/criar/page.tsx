@@ -2,6 +2,7 @@ import { creatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
 import type { CreativeToolId } from '@sistemazero/core/journey'
 import { kidsPageCopy } from '@sistemazero/core/kids-platform'
 import { StudioWarmup } from '@sistemazero/member-shell/components/creator/studio-warmup'
+import { EsqueletoDeCriacoes } from '@sistemazero/member-shell/components/estados/esqueletos-de-lista'
 import { LiveCreationList } from '@sistemazero/member-shell/components/live/live-creation-list'
 import { Code2, Plus, Sparkles } from 'lucide-react'
 import Link from 'next/link'
@@ -197,13 +198,7 @@ export default async function CriarPage() {
             <summary className="min-h-11 cursor-pointer font-extrabold">
               Organizar e arquivar criações
             </summary>
-            <Suspense
-              fallback={
-                <p role="status" className="font-semibold text-muted-foreground text-sm">
-                  Buscando suas criações…
-                </p>
-              }
-            >
+            <Suspense fallback={<EsqueletoDeCriacoes />}>
               <CreatorWorks
                 available={ordered.filter(opens).map((tool) => tool.id)}
                 plannerAvailable={learner?.capabilities.includes('pensa') ?? false}
@@ -316,13 +311,7 @@ export default async function CriarPage() {
         ) : null}
         {ordered.length ? (
           <div id="acervo">
-            <Suspense
-              fallback={
-                <p role="status" className="font-semibold text-lg text-muted-foreground">
-                  Buscando suas criações…
-                </p>
-              }
-            >
+            <Suspense fallback={<EsqueletoDeCriacoes />}>
               <CreatorWorks
                 available={ordered.filter(opens).map((tool) => tool.id)}
                 plannerAvailable={learner?.capabilities.includes('pensa') ?? false}
@@ -463,13 +452,7 @@ export default async function CriarPage() {
               Ver por ferramenta (renomear, apagar e mais)
             </summary>
             <div className="mt-4">
-              <Suspense
-                fallback={
-                  <p role="status" className="font-semibold text-muted-foreground text-sm">
-                    Buscando suas criações…
-                  </p>
-                }
-              >
+              <Suspense fallback={<EsqueletoDeCriacoes />}>
                 <CreatorWorks
                   available={abertas}
                   plannerAvailable={plannerAvailable}
@@ -562,13 +545,7 @@ export default async function CriarPage() {
 
       {ordered.length ? (
         <div id="acervo" className="rounded-[1.75rem] bg-card p-5 md:p-7">
-          <Suspense
-            fallback={
-              <p role="status" className="font-semibold text-muted-foreground text-sm">
-                Buscando suas criações…
-              </p>
-            }
-          >
+          <Suspense fallback={<EsqueletoDeCriacoes />}>
             <CreatorWorks
               available={ordered.filter(opens).map((tool) => tool.id)}
               plannerAvailable={learner?.capabilities.includes('pensa') ?? false}

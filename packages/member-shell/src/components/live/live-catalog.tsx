@@ -31,6 +31,7 @@ import {
   type LiveScheduleState,
   liveScheduleState,
 } from '../../lib/live/schedule'
+import { EsqueletoDeLinhas } from '../estados/esqueletos-de-lista'
 import { LiveContentPlanParts } from './live-content-plan-notice'
 import { LiveHomeCopies } from './live-home-copies'
 import {
@@ -177,12 +178,7 @@ function Catalog({
         </Button>
       </div>
     )
-  if (!data)
-    return (
-      <p role="status" className={`${cardSkin} p-6 font-semibold`}>
-        Buscando as oficinas…
-      </p>
-    )
+  if (!data) return <EsqueletoDeLinhas frase="Buscando as oficinas" />
   const cohortOf = (session: LiveSessionSummary) =>
     data.cohorts.find((item) => item.id === session.cohortId)
   const zoneOf = (session: LiveSessionSummary) => cohortOf(session)?.timeZone ?? 'America/Sao_Paulo'

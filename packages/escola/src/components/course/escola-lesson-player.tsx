@@ -68,7 +68,7 @@ export interface EscolaLessonPlayerProps {
 export function EscolaLessonPlayer(props: EscolaLessonPlayerProps) {
   return (
     <StudioPreviewShellProvider value={props.previewShellUrl}>
-      <LessonResume lesson={props.lesson} viewerId={props.viewerId}>
+      <LessonResume lesson={props.lesson} viewerId={props.viewerId} voltar={props.courseHref}>
         {(lesson) => <ResumedLessonPlayer {...props} lesson={lesson} />}
       </LessonResume>
     </StudioPreviewShellProvider>

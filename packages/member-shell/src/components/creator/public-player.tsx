@@ -11,7 +11,6 @@ import {
   ArrowUpRight,
   Gamepad2,
   Keyboard,
-  Loader2,
   Maximize,
   Minimize,
   RotateCcw,
@@ -31,6 +30,8 @@ import {
   shouldRotateStage,
 } from '../../lib/stage-fit'
 import { KidsMascot } from '../cosmetics/presentation'
+import { Pontinhos } from '../estados/cartao-de-espera'
+import { EsperaDaFaixa } from '../estados/estados-da-faixa'
 import { PublicStage } from './public-stage'
 import { useFullscreen } from './use-fullscreen'
 
@@ -594,12 +595,21 @@ function PublicPlayerForProject({
           {header}
           <div className="relative z-10 flex min-h-0 flex-1 flex-col">
             {status === 'loading' ? (
-              <div className="flex flex-1 flex-col items-center justify-center gap-3 text-center">
-                <KidsMascot expression="thinking" className="size-16 kid-float" />
-                <p className="font-bold [font-family:var(--font-display)] text-muted-foreground">
-                  Preparando o jogo…
-                </p>
-              </div>
+              <EsperaDaFaixa
+                ferramenta="jogo"
+                padrao={
+                  <div
+                    role="status"
+                    className="flex flex-1 flex-col items-center justify-center gap-3 text-center"
+                  >
+                    <KidsMascot expression="thinking" className="size-16 kid-float" />
+                    <p className="font-bold [font-family:var(--font-display)] text-muted-foreground">
+                      Preparando o jogo
+                    </p>
+                    <Pontinhos className="text-primary" />
+                  </div>
+                }
+              />
             ) : status === 'dormant' ? (
               <div
                 role="status"
@@ -790,8 +800,8 @@ function AdultStatus({
     <div className="relative z-10 flex min-h-0 flex-1 flex-col items-center justify-center gap-3 px-6 text-center text-[17px]">
       {status === 'loading' ? (
         <div role="status" className="flex flex-col items-center gap-3">
-          <Loader2 aria-hidden="true" className="size-10 animate-spin" />
-          <p className="m-0 font-bold text-[20px] text-white">Preparando o jogo…</p>
+          <p className="m-0 font-bold text-[20px] text-white">Preparando o jogo</p>
+          <Pontinhos />
         </div>
       ) : status === 'dormant' ? (
         <div

@@ -8,6 +8,7 @@ import {
 import { Button } from '@sistemazero/ui/button'
 import { useEffect, useState } from 'react'
 import { sessionFetch } from '../../lib/session-fetch'
+import { EsqueletoDeLinhas } from '../estados/esqueletos-de-lista'
 import { ActivityAssessmentReportView, withAssessmentGrade } from './activity-assessment-report'
 
 /** Mount a new scope for each child/viewer. Old responses never populate the next child's view. */
@@ -89,7 +90,7 @@ function ScopedLearningPanel({ endpoint, viewerId }: { endpoint: string; viewerI
           </Button>
         </p>
       ) : null}
-      {loading ? <p role="status">Carregando o acompanhamento...</p> : null}
+      {loading ? <EsqueletoDeLinhas frase="Buscando o acompanhamento" quantas={2} /> : null}
       {report ? (
         <>
           <p className="text-sm text-muted-foreground">{report.notice}</p>

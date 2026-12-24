@@ -66,6 +66,7 @@ import {
 } from '../../lib/live/schedule'
 import { learnerSectionControl } from '../../lib/live/sections'
 import { sessionFetch } from '../../lib/session-fetch'
+import { EsperaDaFaixa } from '../estados/estados-da-faixa'
 import { LiveGuidancePointer } from './live-guidance'
 import { AddToCalendarButton, ReviewDeadlineChip, useDeviceCheck } from './live-journey'
 import { LegacyCohortNotice } from './live-legacy-notice'
@@ -170,9 +171,7 @@ export function LiveLearnerRoom({
             </Button>
           </div>
         ) : (
-          <p role="status" className={`${card} p-6 font-semibold`}>
-            Abrindo seu encontro…
-          </p>
+          <EsperaDaFaixa ferramenta="oficina" />
         )}
       </div>
     )

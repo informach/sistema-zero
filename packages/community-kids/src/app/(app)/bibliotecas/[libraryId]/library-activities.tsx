@@ -9,6 +9,7 @@ import {
   cataloguePageQuery,
   useCataloguePage,
 } from '@sistemazero/member-shell/components/activity-library/catalogue-page'
+import { EsperaDaFaixa } from '@sistemazero/member-shell/components/estados/estados-da-faixa'
 import { Button } from '@sistemazero/ui/button'
 import { Library, Puzzle } from 'lucide-react'
 import Link from 'next/link'
@@ -27,7 +28,6 @@ import { vilaTier } from '@/components/kids/explorador/vila-progress'
 import {
   FAISCA_ATIVIDADES_ABRINDO,
   FAISCA_ATIVIDADES_NAO_VIERAM,
-  FaiscaEspera,
   FaiscaNaoAbriu,
   FaiscaPedacoNaoVeio,
   FaiscaVazio,
@@ -99,7 +99,7 @@ export function LibraryActivities({
         {avaliacoes}
       </>
     )
-  if (pending) return <p role="status">{vila ? 'Abrindo a vila…' : 'Abrindo o mapa…'}</p>
+  if (pending) return <EsperaDaFaixa ferramenta="mapa" />
   if (
     finance &&
     items &&
@@ -179,18 +179,7 @@ function Lista({
     ) : (
       <KidsAccessUnavailable title={catalog.error} onRetry={catalog.reload} />
     )
-  if (!catalog.page)
-    return faisca ? (
-      <FaiscaEspera
-        frase={FAISCA_ATIVIDADES_ABRINDO}
-        zappy
-        tentarDeNovo={() => void catalog.reload()}
-      />
-    ) : (
-      <p role="status" aria-busy="true">
-        Carregando as atividades...
-      </p>
-    )
+  if (!catalog.page) return <EsperaDaFaixa ferramenta="mapa" frase={FAISCA_ATIVIDADES_ABRINDO} />
   return (
     <div className="flex flex-col gap-4">
       {catalog.page.items.length ? (

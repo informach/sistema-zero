@@ -154,7 +154,7 @@ describe('retomada da aula ao reabrir', () => {
     globalThis.fetch = Object.assign(async () => Response.json(lesson), {
       preconnect: originalFetch.preconnect,
     })
-    fireEvent.click(screen.getByRole('button', { name: 'Tentar novamente' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }))
     await waitFor(() => expect(screen.getByText('Aula montada')).toBeTruthy())
   })
 })

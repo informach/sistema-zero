@@ -130,9 +130,17 @@ const SHARE_WALLS = createStudioShareWalls()
 
 export function LessonPlayer(props: Props) {
   return (
-    <LessonResume lesson={props.lesson} viewerId={props.viewerId}>
-      {(lesson) => <ResumedLessonPlayer {...props} lesson={lesson} />}
-    </LessonResume>
+    // A retomada fala na faixa da aula, como os blocos dela.
+    <FaixaDaAula band={props.creatorBand ?? null}>
+      <LessonResume
+        lesson={props.lesson}
+        viewerId={props.viewerId}
+        voltar={`/cursos/${encodeURIComponent(props.course.slug)}`}
+        capa={props.course.coverImageUrl}
+      >
+        {(lesson) => <ResumedLessonPlayer {...props} lesson={lesson} />}
+      </LessonResume>
+    </FaixaDaAula>
   )
 }
 
@@ -473,7 +481,7 @@ function ResumedLessonPlayer({
   return (
     <LessonPlayerProvider value={playerContext}>
       {/* A espera e a falha dos blocos de criar na faixa da aula (estados da Faísca, 16/12/2026). */}
-      <FaixaDaAula visual={visual}>
+      <FaixaDaAula band={creatorBand ?? null}>
         <div
           className="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-0"
           // A faixa da proposta visual pinta as peças comuns da aula (`app/faixa-aula.css`).

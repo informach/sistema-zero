@@ -99,14 +99,7 @@ export function AttemptPlayer({
             faiscaTitulo="A atividade não abriu"
           />
         ) : (
-          <EsperaDaFaixa
-            ferramenta="jogo"
-            padrao={
-              <p role="status" aria-busy="true">
-                Abrindo a atividade...
-              </p>
-            }
-          />
+          <EsperaDaFaixa ferramenta="atividade" />
         )}
       </KidsBand>
     )

@@ -256,25 +256,40 @@ Só a Faísca muda; as outras faixas seguem com o de sempre.
 - Testes: `tests/faisca-estados-parte-2.test.tsx` (selo e esqueletos), os casos da Faísca de
   `support-routing.test.tsx` e de `track-chest.test.tsx`.
 
+## Retomar a aula e carregamentos nas sete faixas (24/12/2026)
+
+- Nenhuma espera é um texto solto. Três formas, todas pelo contexto do member-shell
+  (`EsperaDaFaixa`, `RetomarAula`): **cena** (tela inteira ou parte), **linha** (dentro de um bloco) e
+  **esqueleto** (listas: `esqueletos-de-lista.tsx` do member-shell e os `loading.tsx`).
+- `components/kids/faixa/cenas-de-espera.tsx`: os desenhos (o caminho numerado com o Zappy, as
+  estrelas da atividade e uma cena por momento: mapa, livro, personagem, quarto, oficina, peças e as
+  ferramentas). `components/kids/faixa/esperas.tsx`: `EsperaDaPlataforma`, `NaoAbriuNaPlataforma` e
+  `RetomarNaPlataforma`. Faísca e Explorador têm a cena grande; Construtor e Inventor, mais baixa;
+  do Arquiteto em diante, o cartão sóbrio do member-shell. Aparece depois de 0,4 s e, aos 8 s, diz que
+  está demorando ("Tentar de novo" e, conforme a faixa, "Chamar um adulto" ou "Voltar").
+- A aula só abre depois de recuperar o progresso: a cena é a espera do `LessonResume`, que fica
+  dentro do `FaixaDaAula band={creatorBand}`.
+- A faixa vem de `useFaixaDasEsperas()`: a da aula, a do `usePlatformBand()` (já no servidor) ou a da
+  raiz. O movimento é SMIL dentro do próprio SVG e não é desenhado para quem pede menos movimento.
+- Espera nova: um `MomentoDaEspera` com a frase em `FRASE_DA_ESPERA` (member-shell), sem reticências;
+  o Ouvir lê a frase, então ela é sempre fixa.
+- Prova no navegador (faixas, larguras, demora): `node tests/esperas-browser.mjs` (`--fotos` guarda
+  as telas em `.cache/fase1-familias/esperas/`).
+
 ## Os estados da Faísca: espera, falha e vazio (16/12/2026)
 
 - Canvas "Estados da Faísca: carregando, falha e vazio" (artifact 1t5kPR3mT9q13eN72TsHiz). Peças em
-  `components/kids/faisca/faisca-estados.tsx`: `FaiscaEspera` (a figura da ferramenta flutuando ou o
-  Zappy falando, "Abrindo o Pinta" com o Ouvir e três pontinhos; aparece depois de 0,4 s pelo CSS
-  `.fx-espera`; aos 8 s, "Está demorando um pouco." com "Tentar de novo" e "Chamar um adulto"),
+  `components/kids/faisca/faisca-estados.tsx` (a espera saiu daqui em 24/12, seção acima):
   `FaiscaNaoAbriu`, `FaiscaPedacoNaoVeio` (cartão com botão de verdade; sem `tentarDeNovo`, relê a
   página) e `FaiscaVazio`. Frases por ferramenta em `FERRAMENTA_DO_ESTADO`. CSS no fim de `faisca.css`
   (parado com menos movimento). `ChameUmAdulto` ganhou `branco`.
 - **Como o member-shell chega nelas:** `EstadosDaFaixaKids` (`components/kids/faixa/estados-da-faixa-kids.tsx`)
   embrulha o `{children}` do `(app)/layout.tsx` e entrega ao contexto do member-shell
-  (`EsperaDaFaixa`/`NaoAbriuDaFaixa`) peças que perguntam a faixa a `useFaixaDosEstados()`: na aula,
-  a do `FaixaDaAula` (o `lesson-player-client` passa a `visual` das ferramentas); fora dela, a da raiz
-  (`data-sz-faixa-plataforma`, pelo `useSyncExternalStore`). ⚠️ No servidor e na primeira pintura não
-  há faixa: a espera de sempre aparece até o menu marcar a raiz (sem erro de hidratação). Só a
-  Faísca muda; as outras faixas veem o `padrao`.
+  (`EsperaDaFaixa`/`NaoAbriuDaFaixa`) as peças da faixa. `useFaixaDosEstados()` responde só o
+  desenho (faisca a inventor) para quem muda o texto pela faixa.
 - Onde entra: a espera dos cinco editores (rota e client, `ferramenta` no `EmbeddedAppLoading*`), a
   falha deles, a espera e a falha dos blocos de criar da aula (com o Zappy), "Abrindo a atividade"
-  (`ferramenta="jogo"`), `(app)/error.tsx` e `KidsAccessUnavailable` ("Esta tela não abriu"), o
+  (`ferramenta="atividade"`), `(app)/error.tsx` e `KidsAccessUnavailable` ("Esta tela não abriu"), o
   Início e o Criar ("Uma parte não veio agora.", "Suas criações não vieram agora."), os Recados e o
   Mural (botão "Tentar de novo" em todas as faixas) e a trilha vazia (`FaiscaVazio` com "Chamar um
   adulto"). O 404 e o `global-error` não sabem a faixa: frase curta, Zappy e um botão grande para todos.

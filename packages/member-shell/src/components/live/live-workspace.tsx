@@ -37,6 +37,7 @@ import {
   createStudioShareStatus,
 } from '../../lib/studio-publication-adapter'
 import { useCreatorPresentationState } from '../creator/use-creator-presentation-state'
+import { EsperaDaFaixa } from '../estados/estados-da-faixa'
 import { useLessonPlayer } from '../lesson-player-context'
 import { EXPANDED_EXIT_ATTR, EXPANDED_EXIT_EDITOR, LessonVideoToggle } from '../lesson-video-float'
 import { SectionProjectCheck } from '../studio/section-project-check'
@@ -48,11 +49,7 @@ const StudioEditor = dynamic(
   () => import('@sistemazero/studio/editor').then((module) => module.StudioEditor),
   {
     ssr: false,
-    loading: () => (
-      <p role="status" className="p-6">
-        Preparando seu Estúdio…
-      </p>
-    ),
+    loading: () => <EsperaDaFaixa ferramenta="estudio" lugar="parte" />,
   },
 )
 const SAVE_RETRY_MS = [2_000, 4_000, 8_000, 15_000]
@@ -104,7 +101,7 @@ export function LiveContinuedWorkspace({
       active = false
     }
   }, [workspace, deviceId, onError])
-  if (!claimed) return <p role="status">Abrindo seu projeto…</p>
+  if (!claimed) return <EsperaDaFaixa ferramenta="estudio" lugar="parte" />
   return (
     <WorkspaceEditor
       key={workspace.id}
@@ -232,11 +229,13 @@ export function LiveWorkspace({
           onNeedsAttention={onNeedsAttention}
         />
       ) : (
-        <p className="rounded-2xl border bg-card p-6 text-muted-foreground">
-          {teacher
-            ? 'Escolha um projeto para acompanhar. O jogo da criança não será executado no seu painel.'
-            : 'Abrindo o projeto guardado deste encontro…'}
-        </p>
+        <div className="rounded-2xl border bg-card p-6 text-muted-foreground">
+          {teacher ? (
+            'Escolha um projeto para acompanhar. O jogo da criança não será executado no seu painel.'
+          ) : (
+            <EsperaDaFaixa ferramenta="estudio" lugar="linha" frase="Abrindo o seu projeto" />
+          )}
+        </div>
       )}
     </section>
   )
@@ -407,16 +406,18 @@ export const LiveBlockWorkspace = memo(function LiveBlockWorkspace({
         />
       ) : (
         // A altura do editor já reservada: ele chega sem empurrar a aula.
-        <p
+        <div
           className={cn(
             'grid place-items-center rounded-2xl border bg-card p-6 text-center text-muted-foreground',
             expanded || fillHeight ? 'min-h-[420px] flex-1' : 'h-[min(72vh,820px)] min-h-[420px]',
           )}
         >
-          {teacher && !learnerId
-            ? 'Escolha um projeto para acompanhar. O jogo da criança não será executado no seu painel.'
-            : 'Abrindo o projeto guardado deste encontro…'}
-        </p>
+          {teacher && !learnerId ? (
+            'Escolha um projeto para acompanhar. O jogo da criança não será executado no seu painel.'
+          ) : (
+            <EsperaDaFaixa ferramenta="estudio" lugar="parte" />
+          )}
+        </div>
       )}
     </div>
   )
@@ -1242,9 +1243,7 @@ function WorkspaceEditor({
           }}
         />
       ) : (
-        <p role="status" className="p-6">
-          Preparando seu rascunho…
-        </p>
+        <EsperaDaFaixa ferramenta="estudio" lugar="parte" />
       ),
     [
       creatorPresentation.presentation,
@@ -1272,11 +1271,7 @@ function WorkspaceEditor({
   )
   return (
     <div className={cn('space-y-2.5', fill && 'flex min-h-0 flex-1 flex-col')}>
-      {pythonRuntime.loading ? (
-        <p role="status" className="text-sm">
-          Preparando Python…
-        </p>
-      ) : null}
+      {pythonRuntime.loading ? <EsperaDaFaixa ferramenta="jogo" lugar="linha" /> : null}
       {pythonRuntime.error ? (
         <div
           role="alert"
@@ -1696,9 +1691,7 @@ export function LiveDemonstration({ room }: { room: LiveRoomView }) {
             features={{ terminal: false, ai: false }}
           />
         ) : (
-          <p role="status" className="p-6">
-            Preparando a demonstração…
-          </p>
+          <EsperaDaFaixa ferramenta="jogo" lugar="parte" frase="Preparando a demonstração" />
         )}
       </div>
     </main>

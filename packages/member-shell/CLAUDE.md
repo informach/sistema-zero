@@ -746,6 +746,14 @@ Molda, Pensa e Estúdio da aula passam por elas. O arquivo da espera continua se
 Estúdio da aula só usa a peça quando não há cópia a recuperar. Sem o provedor (Família, Escola,
 testes), nada muda.
 
+Esperas de todas as faixas (24/12/2026): nenhum `<p>Carregando…</p>` solto. `EsperaDaFaixa` recebe o
+momento em `ferramenta` (`MomentoDaEspera`, com a frase em `FRASE_DA_ESPERA`), o `lugar` (`tela`,
+`parte`, `linha`) e, se precisar, outra `frase`. No Kids vira a cena da faixa; sem provedor e sem
+`padrao`, a frase com os pontinhos (`EsperaSimples`). Lista chegando usa `EsqueletoDeCriacoes` ou
+`EsqueletoDeLinhas` (`esqueletos-de-lista.tsx`). O `LessonResume` desenha `RetomarAula` (cartão sóbrio
+com a linha das partes no Família e na Escola; cena no Kids) e recebe `voltar` (o endereço do curso)
+e `capa`. Toda espera tem `aria-busy="true"`: é por ele que o robô de gravação sabe esperar.
+
 Parte 2 (16/12/2026): `SeloDeSalvarDaFaixa` (peça opcional `Selo` do provedor) embrulha a pílula do
 `lesson-draft-status.tsx` nos blocos do Pinta, Molda, Estúdio e Pensa. `estadoDoSelo` traduz o
 estado do rascunho (`guardando`, `guardado`, `aqui`, `nao-guardou`, `atualizar`), os blocos passam

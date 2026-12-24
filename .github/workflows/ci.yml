@@ -1324,6 +1324,7 @@ jobs:
         run: |
           node packages/community-kids/tests/kids-platform-browser.mjs
           node packages/community-kids/tests/faisca-visual-browser.mjs
+          node packages/community-kids/tests/esperas-browser.mjs
 
       - name: Preservar matriz visual da plataforma Kids
         if: always()
@@ -1333,6 +1334,7 @@ jobs:
           path: |
             .cache/fase1-familias/kids-platform/
             .cache/fase1-familias/faisca-visual/
+            .cache/fase1-familias/esperas/
           include-hidden-files: true
           if-no-files-found: warn
           retention-days: 7

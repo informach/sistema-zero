@@ -208,14 +208,7 @@ export function ActivitySheet(props: {
   if (!sheet || !home)
     return (
       <KidsBand tone="creme">
-        <EsperaDaFaixa
-          ferramenta="jogo"
-          padrao={
-            <p role="status" aria-busy="true">
-              Abrindo a atividade...
-            </p>
-          }
-        />
+        <EsperaDaFaixa ferramenta="atividade" />
       </KidsBand>
     )
   const open = home.attempts.find(

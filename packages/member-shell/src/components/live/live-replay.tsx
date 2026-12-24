@@ -3,6 +3,7 @@ import { Button } from '@sistemazero/ui'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { liveRequest } from '../../lib/live/client'
 import { readReplayProgress, writeReplayProgress } from '../../lib/live/replay-progress'
+import { EsperaDaFaixa } from '../estados/estados-da-faixa'
 import type { LessonVideoControls } from '../lesson-player-context'
 
 export function LiveReplay({
@@ -177,16 +178,15 @@ export function LiveReplay({
         />
       ) : (
         // No lugar da transmissão, o 16:9 já está reservado enquanto o endereço chega.
-        <p
-          role="status"
+        <div
           className={
             bare
-              ? 'grid aspect-video place-items-center rounded-xl bg-black p-6 text-center text-white'
+              ? 'grid aspect-video place-items-center rounded-xl border border-border bg-card p-6'
               : undefined
           }
         >
-          Preparando a gravação…
-        </p>
+          <EsperaDaFaixa ferramenta="oficina" lugar="linha" frase="Preparando a gravação" />
+        </div>
       )}
     </section>
   )

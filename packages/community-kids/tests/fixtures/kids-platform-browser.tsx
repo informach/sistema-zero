@@ -28,13 +28,13 @@ import { FaiscaCriar, type FaiscaEscolha } from '../../src/components/kids/faisc
 import { FaiscaCursoHeroi } from '../../src/components/kids/faisca/faisca-curso-heroi'
 import { FaiscaEspacoTopo } from '../../src/components/kids/faisca/faisca-espaco'
 import {
-  FaiscaEspera,
   FaiscaNaoAbriu,
   FaiscaPedacoNaoVeio,
   FaiscaVazio,
 } from '../../src/components/kids/faisca/faisca-estados'
 import { FaiscaTrilha } from '../../src/components/kids/faisca/faisca-trilha'
 import { AprenderLista } from '../../src/components/kids/faixa/aprender-faixa'
+import { EsperaDaPlataforma } from '../../src/components/kids/faixa/esperas'
 import { FamilyWatchNotice } from '../../src/components/kids/family-watch-notice'
 import { FocusModeProvider } from '../../src/components/kids/focus-mode'
 import { FaiscaHome } from '../../src/components/kids/home/faisca-home'
@@ -569,9 +569,10 @@ function EstadosFixture({ state }: { state: string | null }) {
     )
   return (
     <div className="flex min-h-[34rem] flex-col">
-      <FaiscaEspera
-        ferramenta={state === 'demorando' ? 'estudio' : 'pinta'}
-        zappy={state === 'aula'}
+      <EsperaDaPlataforma
+        faixa={band}
+        momento={state === 'demorando' ? 'estudio' : 'pinta'}
+        lugar={state === 'aula' ? 'parte' : 'tela'}
         tentarDeNovo={() => {}}
       />
     </div>

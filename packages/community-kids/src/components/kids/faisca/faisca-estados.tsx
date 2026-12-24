@@ -5,16 +5,17 @@ import type { FerramentaDoEstado } from '@sistemazero/member-shell/components/es
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
 import { ChevronDown, RefreshCw } from 'lucide-react'
 import { useRouter } from 'next/navigation'
-import { type ReactNode, useEffect, useState } from 'react'
+import type { ReactNode } from 'react'
 import { cn } from '@/lib/cn'
 import { KidsMascot } from '../mascot'
 import { ToolArt } from '../tool-art'
 import { ChameUmAdulto } from './chame-um-adulto'
-import { corDa, FaiscaBotao, type FaiscaParte, ZappyFala } from './faisca-parts'
+import { corDa, FaiscaBotao } from './faisca-parts'
 
 /**
  * Os estados da Faísca (5–6 anos), da proposta "Estados da Faísca: carregando, falha e vazio"
- * (canvas de 16/12/2026): esperando, está demorando, não abriu, um pedaço não veio e vazio. Cada um
+ * (canvas de 16/12/2026): não abriu, um pedaço não veio e vazio. A espera das sete faixas mora em
+ * `faixa/esperas.tsx` desde 24/12/2026. Cada um
  * tem o Zappy (ou a figura da ferramenta), uma frase curta com o Ouvir e botões grandes; nunca uma
  * frase pequena sozinha nem um link sublinhado.
  *
@@ -23,59 +24,22 @@ import { corDa, FaiscaBotao, type FaiscaParte, ZappyFala } from './faisca-parts'
  */
 
 type Ferramenta = Readonly<{
-  /** "Abrindo o Pinta": três palavras, sem reticências. */
-  abrindo: string
   /** "O Pinta não abriu". */
   naoAbriu: string
   /** O que continua guardado, dito depois da falha. */
   guardado: string | null
-  arte: CreativeToolId | null
-  parte: FaiscaParte
 }>
 
 export const FERRAMENTA_DO_ESTADO: Readonly<Record<FerramentaDoEstado, Ferramenta>> = {
-  pinta: {
-    abrindo: 'Abrindo o Pinta',
-    naoAbriu: 'O Pinta não abriu',
-    guardado: 'Seus desenhos continuam guardados.',
-    arte: 'pinta',
-    parte: 'pinta',
-  },
-  molda: {
-    abrindo: 'Abrindo o Molda',
-    naoAbriu: 'O Molda não abriu',
-    guardado: 'Suas criações continuam guardadas.',
-    arte: 'molda',
-    parte: 'molda',
-  },
+  pinta: { naoAbriu: 'O Pinta não abriu', guardado: 'Seus desenhos continuam guardados.' },
+  molda: { naoAbriu: 'O Molda não abriu', guardado: 'Suas criações continuam guardadas.' },
   cenarios: {
-    abrindo: 'Abrindo os cenários',
     naoAbriu: 'Os cenários não abriram',
     guardado: 'Seus cenários continuam guardados.',
-    arte: 'molda',
-    parte: 'molda',
   },
-  pensa: {
-    abrindo: 'Abrindo o Pensa',
-    naoAbriu: 'O Pensa não abriu',
-    guardado: 'Suas ideias continuam guardadas.',
-    arte: 'pensa',
-    parte: 'pensa',
-  },
-  estudio: {
-    abrindo: 'Abrindo o Estúdio',
-    naoAbriu: 'O Estúdio não abriu',
-    guardado: 'Seus jogos continuam guardados.',
-    arte: 'estudio-completo',
-    parte: 'estudio',
-  },
-  jogo: {
-    abrindo: 'Abrindo o jogo',
-    naoAbriu: 'O jogo não abriu',
-    guardado: null,
-    arte: null,
-    parte: 'aprender',
-  },
+  pensa: { naoAbriu: 'O Pensa não abriu', guardado: 'Suas ideias continuam guardadas.' },
+  estudio: { naoAbriu: 'O Estúdio não abriu', guardado: 'Seus jogos continuam guardados.' },
+  jogo: { naoAbriu: 'O jogo não abriu', guardado: null },
 }
 
 /** As frases das bibliotecas e do Para fazer (parte 2 dos estados, 16/12/2026). */
@@ -84,13 +48,8 @@ export const FAISCA_ATIVIDADES_NAO_VIERAM = 'As atividades não vieram agora'
 export const FAISCA_PARA_FAZER_VAZIO = 'Sua família ainda não mandou nada.'
 export const FAISCA_PARA_FAZER_VAZIO_DETALHE = 'Quando mandar, aparece aqui.'
 
-/** Depois de quanto tempo a espera diz que está demorando (e oferece tentar de novo). */
-export const ESPERA_DEMORANDO_MS = 8000
+export { ESPERA_DEMORANDO_MS } from '@sistemazero/member-shell/components/estados/cartao-de-espera'
 export const FALA_DEMORANDO = 'Está demorando um pouco.'
-
-function recarregar() {
-  window.location.reload()
-}
 
 /** O "Tentar de novo" dos estados: azul, grande, com a seta de recomeçar. */
 export function TentarDeNovo({
@@ -110,80 +69,6 @@ export function TentarDeNovo({
       <RefreshCw className={grande ? 'size-8' : 'size-7'} strokeWidth={2.75} aria-hidden />
       Tentar de novo
     </button>
-  )
-}
-
-/**
- * Esperando: a figura da ferramenta flutuando, "Abrindo o Pinta" com o Ouvir e os três pontinhos
- * na cor dela; no jogo e na aula, o Zappy falando. Aparece depois de 0,4 s (CSS, `.fx-espera`).
- * Depois de 8 s, o Zappy pensando diz que está demorando, com "Tentar de novo" e "Chamar um
- * adulto"; a espera continua por trás.
- */
-export function FaiscaEspera({
-  ferramenta = 'jogo',
-  frase,
-  zappy = false,
-  tentarDeNovo = recarregar,
-  className,
-}: {
-  ferramenta?: FerramentaDoEstado
-  /** No lugar do "Abrindo o …" da ferramenta ("Abrindo as atividades"). */
-  frase?: string
-  /** O Zappy falando no lugar da figura da ferramenta (a aula). */
-  zappy?: boolean
-  tentarDeNovo?: () => void
-  className?: string
-}) {
-  const dados = FERRAMENTA_DO_ESTADO[ferramenta]
-  const abrindo = frase ?? dados.abrindo
-  const [demorando, setDemorando] = useState(false)
-  useEffect(() => {
-    const relogio = window.setTimeout(() => setDemorando(true), ESPERA_DEMORANDO_MS)
-    return () => window.clearTimeout(relogio)
-  }, [])
-  return (
-    <div
-      role="status"
-      aria-busy="true"
-      data-faisca-estado={demorando ? 'demorando' : 'esperando'}
-      className={cn(
-        'fx-espera grid h-full flex-1 place-items-center overflow-auto p-6 text-(--sz-ink)',
-        className,
-      )}
-      style={corDa(dados.parte)}
-    >
-      <div className="flex max-w-2xl flex-col items-center gap-6 text-center">
-        {dados.arte && !zappy ? (
-          <span
-            aria-hidden
-            className="fx-espera-figura fx-peca size-32 rounded-[2.1rem] md:size-36"
-            style={{ boxShadow: '0 0 0 5px var(--fx-cor), 0 9px 0 5px var(--fx-degrau)' }}
-          >
-            <ToolArt tool={dados.arte} className="size-20 md:size-24" />
-          </span>
-        ) : (
-          <KidsMascot expression="speaking" className="fx-espera-figura size-32 md:size-36" />
-        )}
-        <div className="flex flex-wrap items-center justify-center gap-4">
-          <p className="sz-display text-4xl md:text-5xl">{abrindo}</p>
-          <ZappyOuvirButton textos={[abrindo]} className="fx-ouvir" />
-        </div>
-        <span aria-hidden className="fx-pontos">
-          <span />
-          <span />
-          <span />
-        </span>
-        {demorando ? (
-          <div className="flex flex-col items-center gap-5">
-            <ZappyFala texto={FALA_DEMORANDO} pose="thinking" tamanho="size-24" />
-            <div className="flex flex-wrap justify-center gap-4">
-              <TentarDeNovo onClick={tentarDeNovo} />
-              <ChameUmAdulto branco />
-            </div>
-          </div>
-        ) : null}
-      </div>
-    </div>
   )
 }
 
@@ -322,7 +207,7 @@ export function FaiscaVazio({
 /**
  * Um pedaço da página esperando (uma lista dentro da página, como o Para fazer): o cartão com o
  * Zappy falando, a frase com o Ouvir e os três pontinhos. A página inteira esperando usa a
- * `FaiscaEspera`.
+ * `EsperaDaPlataforma`.
  */
 export function FaiscaCarregandoPedaco({
   frase,

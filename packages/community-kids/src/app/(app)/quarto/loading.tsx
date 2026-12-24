@@ -1,6 +1,6 @@
+import { EsperaDaFaixa } from '@sistemazero/member-shell/components/estados/estados-da-faixa'
 import { Skeleton } from '@sistemazero/ui/skeleton'
 import { KidsBand } from '@/components/kids/kids-band'
-import { KidsMascot } from '@/components/kids/mascot'
 import { QUARTO_FAIXA, QuartoHeader } from './quarto-header'
 
 // Chaves estáveis dos placeholders (evita usar o índice do array como key).
@@ -41,7 +41,7 @@ export default function QuartoLoading() {
               <div className="flex min-h-0 min-w-0 flex-col gap-4">
                 {/* Cena: mesmo placeholder do RoomBuilder enquanto a cena 3D carrega */}
                 <div className="grid aspect-[3/2] w-full place-items-center rounded-2xl border-2 border-border bg-muted @min-[45rem]/quarto:aspect-auto @min-[45rem]/quarto:min-h-[16rem] @min-[45rem]/quarto:flex-1">
-                  <KidsMascot expression="thinking" className="size-20" />
+                  <EsperaDaFaixa ferramenta="quarto" lugar="parte" />
                 </div>
                 {/* Faixa de peças posicionadas */}
                 <div className="flex flex-wrap gap-1.5">

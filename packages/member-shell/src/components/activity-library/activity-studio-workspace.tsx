@@ -6,6 +6,7 @@ import { sanitizeProjectForHost } from '@sistemazero/studio/project-validation'
 import { Button } from '@sistemazero/ui/button'
 import { type ComponentType, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { createTrainingRoundTracker, readTrainingRound } from '../../lib/training-round'
+import { EsperaDaFaixa } from '../estados/estados-da-faixa'
 import type { ActivityPlayStageProps, ActivityWorkspaceProps } from './activity-player'
 import { ActivityRequestError, type LoadedProject, type SavedProject } from './activity-player-api'
 
@@ -164,12 +165,7 @@ function CurrentActivityStudioEditor({
         </Button>
       </div>
     )
-  if (!Studio || !initial)
-    return (
-      <p role="status" aria-busy="true" className="text-sm">
-        Abrindo o projeto...
-      </p>
-    )
+  if (!Studio || !initial) return <EsperaDaFaixa ferramenta="estudio" lugar="parte" />
   return (
     <div className="flex flex-col gap-2">
       <p role="status" aria-live="polite" className="text-sm">

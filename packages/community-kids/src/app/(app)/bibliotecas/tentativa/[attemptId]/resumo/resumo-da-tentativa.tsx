@@ -3,6 +3,7 @@
 import type { RealizadorOwnSummary } from '@sistemazero/core/activity-learning'
 import { resumoDoSimulado } from '@sistemazero/member-shell/components/activity-library/explorador-simulado/api-do-realizador'
 import { ResumoDoRealizador } from '@sistemazero/member-shell/components/activity-library/explorador-simulado/resumo-do-realizador'
+import { EsperaDaFaixa } from '@sistemazero/member-shell/components/estados/estados-da-faixa'
 import { useRouter } from 'next/navigation'
 import { useEffect, useMemo, useState } from 'react'
 import { useTelaCheia } from '@/components/kids/faisca/faisca-jogos'
@@ -54,7 +55,7 @@ export function ResumoDaTentativa({ attemptId }: { attemptId: string }) {
   if (!resumo)
     return (
       <main className="grid min-h-dvh place-items-center" aria-busy="true">
-        <span>Abrindo o seu resumo…</span>
+        <EsperaDaFaixa ferramenta="atividade" frase="Abrindo o seu resumo" />
       </main>
     )
   return (

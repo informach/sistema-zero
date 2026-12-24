@@ -113,7 +113,12 @@ export function LessonPlayer(props: Props) {
   // Não montar o editor sem sua fila para depois trocar a persistência que ele já semeou.
   if (enabled && (!entry || entry.owner !== owner)) return <Spinner />
   return (
-    <LessonResume key={enabled ? entry?.epoch : owner} lesson={props.lesson} viewerId={viewerId}>
+    <LessonResume
+      key={enabled ? entry?.epoch : owner}
+      lesson={props.lesson}
+      viewerId={viewerId}
+      voltar={cursoHref(props.course.slug)}
+    >
       {(lesson) => (
         <ResumedLessonPlayer
           {...props}

@@ -400,7 +400,7 @@ function BoundLessonStudioBlockView(props: Props) {
   return (
     <EsperaDaFaixa
       ferramenta="estudio"
-      zappy
+      lugar="parte"
       padrao={
         <div role="status" className="flex items-center justify-center gap-2 p-6">
           <Spinner />
@@ -1521,7 +1521,11 @@ function LessonStudioBlockView({
           role="status"
           className="flex items-center gap-2 px-3 py-2 text-sm text-muted-foreground"
         >
-          <span>{lessonRuntime.error ?? 'Preparando o ambiente Python…'}</span>
+          {lessonRuntime.error ? (
+            <span>{lessonRuntime.error}</span>
+          ) : (
+            <EsperaDaFaixa ferramenta="jogo" lugar="linha" />
+          )}
           {lessonRuntime.error ? (
             <Button type="button" variant="outline" size="sm" onClick={lessonRuntime.retry}>
               Tentar novamente
@@ -1675,7 +1679,7 @@ function LessonStudioBlockView({
         ) : (
           <EsperaDaFaixa
             ferramenta="estudio"
-            zappy
+            lugar="parte"
             padrao={
               <div className="flex h-full items-center justify-center gap-2 text-sm text-muted-foreground">
                 <Spinner /> Carregando o Estúdio...

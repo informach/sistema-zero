@@ -70,6 +70,7 @@ import {
   THEME_PRESETS,
 } from '../../../lib/room-catalog'
 import { SONS, sonsLigados } from '../../../lib/scene-sons'
+import { EsperaDaFaixa } from '../../estados/estados-da-faixa'
 import { KidsMascot } from '../presentation'
 import { adultPrice, adultUnlock } from '../skin'
 import {
@@ -1000,7 +1001,7 @@ export function MoradaRoomBuilder({
             <span>Carregando espaço…</span>
           </>
         ) : (
-          <KidsMascot expression="thinking" className="size-20" />
+          <EsperaDaFaixa ferramenta="quarto" lugar="parte" />
         )}
       </div>
     )

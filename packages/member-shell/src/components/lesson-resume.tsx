@@ -3,10 +3,15 @@
 import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { apiGet } from '../lib/api'
 import type { LessonDetailView } from '../lib/types'
+import { RetomarAula } from './estados/estados-da-faixa'
 
 interface Props {
   lesson: LessonDetailView
   viewerId: string | null
+  /** O endereço do curso: "Sair da aula" e "Voltar para o curso" enquanto a aula não abre. */
+  voltar?: string
+  /** A capa do curso, para o cartão das faixas mais velhas. */
+  capa?: string | null
   children: (current: LessonDetailView) => ReactNode
 }
 
@@ -28,6 +33,8 @@ export function LessonResume(props: Props) {
 function ResumeAccountLesson({
   lesson,
   viewerId,
+  voltar,
+  capa,
   children,
   onRetry,
 }: Props & { viewerId: string; onRetry: () => void }) {
@@ -65,27 +72,18 @@ function ResumeAccountLesson({
     return () => controller.abort()
   }, [id, courseSlug, viewerId])
 
-  if (result.status === 'error')
-    return (
-      <div role="alert" className="mx-auto max-w-xl space-y-3 p-6">
-        <p>
-          Não conseguimos recuperar de onde você parou. Tente novamente para abrir a aula com seu
-          progresso.
-        </p>
-        <button
-          type="button"
-          className="min-h-11 rounded-xl border px-4 font-bold"
-          onClick={onRetry}
-        >
-          Tentar novamente
-        </button>
-      </div>
-    )
   if (result.status !== 'ready')
     return (
-      <p role="status" className="p-6 text-center">
-        Recuperando seu progresso…
-      </p>
+      <RetomarAula
+        // A falha é outra tela: o relógio da demora recomeça e o leitor de tela anuncia.
+        key={result.status}
+        estado={result.status === 'error' ? 'falhou' : 'lendo'}
+        aula={lesson.title}
+        partes={lesson.sections?.length ?? 1}
+        voltar={voltar}
+        capa={capa}
+        tentarDeNovo={onRetry}
+      />
     )
   // Refreshes posteriores (quiz, envio, vídeo) já vêm do servidor e continuam atualizando a
   // aula sem remontar seus editores. A leitura de entrada não congela esse retrato.

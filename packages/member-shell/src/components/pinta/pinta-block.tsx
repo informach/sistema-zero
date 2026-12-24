@@ -687,7 +687,7 @@ export function PintaBlockView({
         ) : (
           <EsperaDaFaixa
             ferramenta="pinta"
-            zappy
+            lugar="parte"
             padrao={
               <div className="flex h-full items-center justify-center gap-2 text-sm text-muted-foreground">
                 <Spinner /> Abrindo o seu desenho...

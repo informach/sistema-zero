@@ -4,6 +4,7 @@ import { OrbitControls } from '@react-three/drei'
 import { Canvas } from '@react-three/fiber'
 import { ChevronLeft, ChevronRight, Maximize2, Minimize2, Sun } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
+import { EsperaDaFaixa } from '../estados/estados-da-faixa'
 import { Book3D } from './book-3d'
 import { BRIGHTNESS_MAX, BRIGHTNESS_MIN, loadBrightness, saveBrightness } from './ebook-prefs'
 import { usePdfPages } from './use-pdf-pages'
@@ -97,7 +98,11 @@ export default function EbookBookImpl({
       <div
         ref={containerRef}
         className={`group/ebook relative w-full overflow-hidden border border-border bg-[radial-gradient(120%_120%_at_50%_0%,#26303f_0%,#161c27_50%,#0c1118_100%)] ${
-          isFullscreen ? 'h-full rounded-none' : 'aspect-video rounded-lg'
+          isFullscreen
+            ? 'h-full rounded-none'
+            : pdf.status === 'loading'
+              ? 'min-h-48 rounded-lg sm:aspect-video'
+              : 'aspect-video rounded-lg'
         }`}
       >
         {pdf.status === 'error' ? (
@@ -105,9 +110,8 @@ export default function EbookBookImpl({
             {pdf.error ?? 'Não foi possível carregar o e-book.'}
           </div>
         ) : pdf.status === 'loading' ? (
-          <div className="flex h-full flex-col items-center justify-center gap-2 text-sm text-zinc-300">
-            <div className="size-6 animate-spin rounded-full border-2 border-zinc-500 border-t-white" />
-            Preparando seu e-book…
+          <div className="flex h-full min-h-48 items-center justify-center bg-card text-card-foreground">
+            <EsperaDaFaixa ferramenta="livro" lugar="parte" />
           </div>
         ) : (
           <>

@@ -33,6 +33,7 @@ import {
 } from '../../lib/pensa-studio-link'
 import { studentTestRunReporter } from '../../lib/student-test-run-report'
 import { reportStudioError } from '../../lib/studio-error'
+import { EsperaDaFaixa } from '../estados/estados-da-faixa'
 import { StudioRuntimeNotice } from '../studio/studio-runtime-notice'
 import { useFocusMode } from './focus-mode'
 import { openCreationInMolda, openDrawingInPinta } from './open-creation-tab'
@@ -267,11 +268,7 @@ export function StudioFullEditor({
   }, [state, handlePromoteToPro])
 
   if (state.status === 'loading') {
-    return (
-      <div className="grid h-full place-items-center text-muted-foreground text-sm">
-        Carregando projeto…
-      </div>
-    )
+    return <EsperaDaFaixa ferramenta="estudio" frase="Abrindo o seu jogo" />
   }
   if (state.status === 'pensa-refused') {
     return (
@@ -291,11 +288,7 @@ export function StudioFullEditor({
     )
   }
   if (state.project.kind === 'pro') {
-    return (
-      <div className="grid h-full place-items-center text-muted-foreground text-sm">
-        Abrindo o modo Código…
-      </div>
-    )
+    return <EsperaDaFaixa ferramenta="estudio" frase="Abrindo o modo Código" />
   }
 
   // A Cena Viva da faixa (C7b-a): o jeito da Faísca (só Blocos) num projeto da Cena Viva, as

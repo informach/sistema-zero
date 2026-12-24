@@ -189,7 +189,7 @@ describe('C4: o Mural da escola no tablet (K5)', () => {
     fireEvent.click(
       screen.getAllByRole('button', { name: SCHOOL_WALL_TEXTS.play })[0] as HTMLElement,
     )
-    await waitFor(() => expect(screen.queryAllByText('Carregando o jogo…').length).toBe(1))
+    await waitFor(() => expect(screen.queryAllByText('Preparando o jogo').length).toBe(1))
     fireEvent.click(screen.getByRole('button', { name: SCHOOL_WALL_TEXTS.close }))
     await waitFor(() => expect(screen.queryAllByText('A nave que desvia').length).toBe(1))
     // Jogar a nave (a recusa em texto) e só então a resposta do farol chega.

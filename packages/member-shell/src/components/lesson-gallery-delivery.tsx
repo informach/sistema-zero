@@ -15,6 +15,7 @@ import {
   mergeGalleryChoices,
 } from '../lib/gallery-choices'
 import type { LessonBlockView } from '../lib/types'
+import { EsqueletoDeCriacoes } from './estados/esqueletos-de-lista'
 import { useLessonCopy } from './lesson-copy-context'
 import { useLessonPlayer } from './lesson-player-context'
 import { VoiceInputButton } from './voice-input/voice-input-button'
@@ -208,7 +209,7 @@ export function LessonGalleryDelivery({
               {error}
             </p>
           )}
-          {loading && <p role="status">Abrindo sua galeria…</p>}
+          {loading ? <EsqueletoDeCriacoes frase="Abrindo a sua galeria" quantos={3} /> : null}
           {!loading && !error && items.length === 0 && <p>{galeria.vazio(label)}</p>}
           <div className="grid max-h-[45dvh] grid-cols-2 gap-3 overflow-y-auto sm:grid-cols-3">
             {items.map((item) => {

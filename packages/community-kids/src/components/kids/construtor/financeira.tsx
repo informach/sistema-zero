@@ -6,7 +6,6 @@ import {
   ActivityCataloguePageSchema,
   type ActivityPlayerView,
 } from '@sistemazero/core/activity-attempts'
-
 import type { LearnerActivityContent } from '@sistemazero/core/activity-library'
 import { useActivityMeasurement } from '@sistemazero/member-shell/components/activity-library/activity-player'
 import {
@@ -19,6 +18,7 @@ import {
   type FinanceProgress,
   FinanceScreen,
 } from '@sistemazero/member-shell/components/activity-library/games/construtor-financeira/screen'
+import { EsperaDaFaixa } from '@sistemazero/member-shell/components/estados/estados-da-faixa'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { useRouter } from 'next/navigation'
 import { type ReactNode, useEffect, useRef, useState } from 'react'
@@ -36,7 +36,7 @@ type Item = ActivityCataloguePage['items'][number]
 const href = (library: string, item: Item) =>
   `/bibliotecas/atividade/${item.activityId}?revisao=${item.revisionId}&biblioteca=${library}`
 
-const loading = <p role="status">Abrindo o mapa…</p>
+const loading = <EsperaDaFaixa ferramenta="mapa" />
 
 // O gesto de escolher uma missão inicia ou retoma a tentativa. Se a edição ou o acesso
 // mudar, a ficha normal explica a situação antes de qualquer nova ação.

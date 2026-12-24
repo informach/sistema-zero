@@ -18,6 +18,7 @@ import {
   type VilaProgress,
   VilaScreen,
 } from '@sistemazero/member-shell/components/activity-library/games/vila/screen'
+import { EsperaDaFaixa } from '@sistemazero/member-shell/components/estados/estados-da-faixa'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { useRouter } from 'next/navigation'
 import { type ReactNode, useEffect, useRef, useState } from 'react'
@@ -29,7 +30,7 @@ type Item = ActivityCataloguePage['items'][number]
 const href = (library: string, item: Item) =>
   `/bibliotecas/atividade/${item.activityId}?revisao=${item.revisionId}&biblioteca=${library}`
 const empty = (): VilaProgress => ({ won: [], drafts: {} })
-const loading = <p role="status">Abrindo a vila…</p>
+const loading = <EsperaDaFaixa ferramenta="mapa" />
 
 async function readMap(library: string, items: readonly Item[], signal: AbortSignal) {
   const response = await fetch('/api/bibliotecas', { cache: 'no-store', signal })
