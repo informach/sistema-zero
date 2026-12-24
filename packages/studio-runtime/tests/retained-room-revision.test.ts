@@ -134,15 +134,13 @@ async function retainedRevisionFixture(options: { active: 'r2'; roomRevision: 'r
         async (context) => ({ allowed: true, revision: context.revision, expiresAt: now + 30_000 }),
         () => now,
       )
-      const forged = await serveRoomSource(
-        get(`${ORIGIN}/v1/room-sources/${pin.source.url.split('/').at(-1)!.replace(/.$/, 'A')}`),
-        storage.bucket,
-        deps(),
-      )
-      if (otherRoom.allowed || publicPlay.allowed) return new Response(null, { status: 200 })
-      return new Response(null, {
-        status: direct.status === 404 && forged.status === 403 ? 403 : 500,
-      })
+      // Trocar sempre por A às vezes reapresentava a URL válida da própria sala.
+      const invalidUrl = pin.source.url.replace(/.$/, (last) => (last === 'A' ? 'Q' : 'A'))
+      expect(invalidUrl).not.toBe(pin.source.url)
+      expect(otherRoom.allowed).toBe(false)
+      expect(publicPlay.allowed).toBe(false)
+      expect(direct.status).toBe(404)
+      return serveRoomSource(get(invalidUrl), storage.bucket, deps())
     },
     closeRoom: () =>
       serveRoomLease(new Request(pin.lease.url, { method: 'DELETE' }), storage.bucket, deps()),

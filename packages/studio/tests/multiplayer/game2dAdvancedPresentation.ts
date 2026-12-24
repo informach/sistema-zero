@@ -9,8 +9,11 @@ import {
 import type { NativeReplica } from './contract'
 import { FAMILY_APPEARANCE, type HarnessPresentation } from './harness-core'
 
-export async function createAdvancedPresentation(rules: unknown): Promise<HarnessPresentation> {
-  const window = createGameKitWindow()
+export async function createAdvancedPresentation(
+  rules: unknown,
+  runtime?: string,
+): Promise<HarnessPresentation> {
+  const window = createGameKitWindow({ runtime })
   await window.run()
   const baseline = window.listenerCount()
   const shape = rules as { entities: readonly { id: string }[] }

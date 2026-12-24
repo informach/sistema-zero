@@ -100,7 +100,8 @@ function patchCanvas() {
   })
 }
 
-export function createGameKitWindow(): GameKitWindow {
+/** `runtime`: outra cópia do runtime individual (a do projeto Pro, no alvo `pro` do harness). */
+export function createGameKitWindow(options: { readonly runtime?: string } = {}): GameKitWindow {
   patchCanvas()
   const listeners = new Map<string, Listener[]>()
   const frames = new Map<number, (timestamp?: number) => void>()
@@ -151,7 +152,7 @@ export function createGameKitWindow(): GameKitWindow {
     'document',
     'requestAnimationFrame',
     'cancelAnimationFrame',
-    `with (window) { ${gameKitRuntime}\nwindow.__soloFactory = ${ADVANCED_SOLO_FACTORY};\n }`,
+    `with (window) { ${options.runtime ?? gameKitRuntime}\nwindow.__soloFactory = ${ADVANCED_SOLO_FACTORY};\n }`,
   )(windowObject, document, requestAnimationFrame, cancelAnimationFrame)
 
   const api = windowObject.SZGameKit as GameKitRuntimeApi | undefined

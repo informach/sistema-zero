@@ -342,3 +342,46 @@ describe('regras do projeto salvo, compiladas no servidor (sala online, Etapa 6.
     })
   })
 })
+
+describe('Pro JavaScript na sala online (MP-44)', () => {
+  async function savedPro() {
+    const classic = familyProject('cooperative', 'game-2d')
+    const { convertClassicToProTree } = await import('../../../state/convertToPro')
+    const tree = await convertClassicToProTree({ ...classic, extraFiles: [] } as never)
+    return {
+      ...classic,
+      kind: 'pro',
+      mode: 'code',
+      tree,
+      proMeta: { templateId: 'vanilla-vite', devScript: 'dev' },
+      files: { 'index.html': '', 'style.css': '', 'script.js': '' },
+      extraFiles: [],
+    }
+  }
+
+  test('o Pro íntegro é recusado com o motivo da sala, sem regras', async () => {
+    const result = await compileSavedMultiplayerProject(
+      await savedPro(),
+      COMMITTED_KERNEL_HASH,
+      signal(),
+    )
+    expect(result).toEqual({
+      ok: false,
+      reason: 'engine',
+      detail: 'A sala online ainda não apresenta o jogo do modo Profissional.',
+    })
+  })
+
+  test('a cópia alterada do motor aparece no detalhe e a árvore fica como estava', async () => {
+    const project = await savedPro()
+    const path = 'public/sz-ext/game-2d.js'
+    const copy = project.tree[path]
+    if (copy?.kind !== 'file') throw new Error('Sem a cópia do motor.')
+    project.tree[path] = { kind: 'file', content: `${copy.content}\n// mexi` }
+    const before = structuredClone(project.tree)
+    const result = await compileSavedMultiplayerProject(project, COMMITTED_KERNEL_HASH, signal())
+    expect(result).toMatchObject({ ok: false, reason: 'engine' })
+    if (!result.ok) expect(result.detail).toContain('foi alterada')
+    expect(project.tree).toEqual(before)
+  })
+})

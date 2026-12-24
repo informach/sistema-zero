@@ -117,6 +117,8 @@ export interface KitWindowOptions {
    * como o bootstrap da prévia o instala antes do motor (Etapa 3.4).
    */
   readonly multiplayerBootstrap?: object
+  /** Outra cópia do runtime individual (a do projeto Pro, no alvo `pro` do harness). */
+  readonly runtime?: string
 }
 
 export function createKitWindow(options: KitWindowOptions = {}): KitWindow {
@@ -188,9 +190,11 @@ export function createKitWindow(options: KitWindowOptions = {}): KitWindow {
       value: options.multiplayerBootstrap,
       configurable: true,
     })
+  if (options.multiplayerBootstrap && options.runtime !== undefined)
+    throw new Error('A janela Multiplayer roda só a variante com a porta nativa.')
   const runtime = options.multiplayerBootstrap
     ? world3DMultiplayerRuntimeForVariant(WORLD_3D_MULTIPLAYER_VARIANTS[0]!)
-    : world3DRuntime
+    : (options.runtime ?? world3DRuntime)
   const source = runtime.replace(/^import \* as THREE from 'three';\n/, '')
   new Function('THREE', 'window', 'document', 'console', source)(
     { ...RealThree, WebGLRenderer: Renderer },

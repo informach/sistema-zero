@@ -69,9 +69,10 @@ describe('laboratório do Multiplayer: insumos', () => {
     expect(
       labSupport({ programmingLanguage: 'python', installedExtensions: [multiplayer] }),
     ).toEqual({ ok: false, code: 'python' })
+    // MP-44: o Pro diz o motivo próprio, sem fingir que o motor não é aceito.
     expect(labSupport({ kind: 'pro', installedExtensions: [game2d, multiplayer] })).toEqual({
       ok: false,
-      code: 'engine',
+      code: 'pro',
     })
   })
 
