@@ -149,7 +149,9 @@ dbTest(
       'sala encerrada sem durabilidade',
       RECOVERY_WINDOW_MS + 15_000,
     )
-    expect(performance.now() - downAt).toBeGreaterThanOrEqual(RECOVERY_WINDOW_MS - 1_000)
+    // O prazo conta do primeiro quadro não durável, que pode ser até 1 s antes da falha (a descarga
+    // é a cada segundo), mais a volta da limpeza: nunca antes de ~59 s.
+    expect(performance.now() - downAt).toBeGreaterThanOrEqual(RECOVERY_WINDOW_MS - 2_000)
     expect(players.map((p) => p.closedWith)).toEqual([
       ROOM_CLOSE_CODES.failed,
       ROOM_CLOSE_CODES.failed,

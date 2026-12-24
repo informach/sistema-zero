@@ -54,6 +54,19 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   conta no Auth também na abertura e na entrada fora da sessão de estudo (adulto e prévia da
   equipe, sempre pela conta adulta), junto com a regra do editor: o token da borda segue válido
   até 15 min depois do bloqueio; a sessão de estudo a borda já confere no Auth a cada pedido.
+- **Publicação retirada (MP-25, `core/multiplayer/publication-withdrawal`).** O Hub avisa
+  (`POST /internal/v1/publication-withdrawals`, o MESMO token `MP_REVOCATION_TOKEN`) quando um
+  post de vitrine com `playId` sai do ar: a moderação esconde, recusa ou apaga, ou a família tira do
+  Mural (`GeneralModerationService` e `ShowcaseService.retirarPelaFamilia`, depois da mudança
+  gravada; nunca trava quem mudou o post). `PublicationWithdrawalService` acha as salas abertas da
+  publicação e manda o nó dono conferir já (`/internal/v1/rooms/:id/publication-check` →
+  `checkPublicationNow`). A sala pergunta à fonte de sempre (`PublicationVisibility`, a
+  `PublicationOriginSource`: o Members pergunta ao Hub; post visível, do mesmo autor e da mesma
+  conta): retirada fecha com `publication-withdrawn` e `PUBLICATION_HIDDEN` na tela; sem resposta,
+  tenta de novo a cada 2 s (nunca vira visível nem retirada). A reconferência periódica dos
+  direitos (`RoomRightsService.recheck`) e a da retomada também conferem a publicação primeiro.
+  A medida `mp_notice_close_ms` vai do aviso imediato (revogação ou retirada) ao fechamento que
+  ele causou (sala ou lugar); os testes de ponta a ponta exigem menos de 15 s.
 - **Retenção do diário (6.5b, migration 0015).** Só com armazenamento que lista por prefixo (R2 ou
   diretório local). (1) Sala ABERTA: o nó dono compacta logo depois de cada checkpoint
   (`afterCheckpoint` → `compactRoom`): ficam os dois checkpoints mais novos (a retomada usa só o
@@ -232,6 +245,18 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
 - **O kernel nunca roda na thread do Colyseus.** Só pelo `KernelProcessPool` (processo filho,
   quadros com tamanho na frente). O processo nasce com `kernelProcessEnvironment()`: nenhuma
   variável do serviço. Resposta fora do pedido em voo derruba o processo.
+- **Processo do kernel caído (MP-18).** O aviso de perda diz quem era a rodada em voo (`culprit`:
+  travou, saiu ou respondeu fora do trilho) e quem só dividia o processo. A culpada acaba a sala
+  (`kernel-failed`, pelo orçamento). A vizinha, com diário durável, retoma NESTE processo e nesta
+  geração (`RoomRuntime.restoreKernel`): grava o que o kernel perdido já tinha calculado, monta a
+  autoridade nova pelo checkpoint e pelo diário (hash conferido) num processo de pé do pool e
+  segue com as mesmas conexões; as mensagens esperam a retomada. Sem durabilidade, ou com três
+  quedas em 10 min (`KERNEL_RECOVERY_LIMIT`), acaba com motivo. O kernel de teste
+  `kernel-hang-on-command` trava só no passo que traz uma ação e restaura de verdade.
+- **Prazos de convivência (MP-19).** Sala vazia em 120 s (`empty`) e lobby parado em 300 s
+  (`lobby-idle`) correm no `deadlineClock` da sala (o monotônico do processo; os testes adiantam
+  esse relógio pela composição). Posse, tick e diário seguem o `now`: adiantar os prazos não vence
+  a posse.
 - **Quem cria sala é só o `RoomGateway`.** `matchMaker.controller.exposedMethods = []`; a sala nasce
   com o runtime montado (kernel e regras conferidos) e um segredo de criação de uso único. O
   matchmaker do Colyseus é global por processo: um servidor por processo, inclusive nos testes.
@@ -337,7 +362,13 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   saída espera o diário; movimento vai na hora e desce em lote a cada 1 s). Prefixo durável 5 s
   atrasado: a sala para de avançar; 60 s sem durabilidade: fecha com `durability-lost`.
   Checkpoint a cada 5 s e em cada troca de fase (início, pausa, volta, recomeço); o de troca de
-  fase é obrigatório: falhou, fica pendente e nenhum quadro passa na frente dele.
+  fase é obrigatório: falhou, fica pendente e nenhum quadro passa na frente dele. O ponto que vem
+  de regra automática (chegada, contato) também é efeito do kernel: espera o diário como a ação.
+- **A vez em tempo real não para na queda (MP-23).** Os lotes e checkpoints guardam `created_at`
+  no relógio do serviço; a retomada mede o tempo fora do ar a partir do ponto durável mais novo
+  (`JournalRows.durableAt`) e, antes de reabrir, anda a rodada de turnos com quadros vazios no
+  diário até o fim da vez (`RoomAuthority.catchUpTurn`, `turnCatchUpSteps`): a vez que venceu na
+  queda passa antes de qualquer entrada nova. Sem vez correndo, nada anda.
 - **Eleição.** `claimRecovery` só com a posse vencida, geração esperada e OUTRO processo (o gatilho
   exige processo novo para subir a geração): o próprio processo que perdeu a posse não se elege.
   O prazo (`recovery_deadline`) nasce na primeira eleição da queda (60 s desde a última posse) e
