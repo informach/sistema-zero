@@ -8,6 +8,10 @@ const PLAY_TOGETHER = {
   title: 'Jogar com amigos',
   intro:
     'Abra uma sala com este jogo e chame até 3 pessoas. Cada uma joga no próprio aparelho. A sala usa a última versão salva do seu projeto.',
+  // MP-45: a sala aberta pela página do jogo publicado (decisão registrada no recibo da MP-45: a
+  // frase aprovada, com a versão que a sala usa trocada pela do Mural).
+  'intro.published':
+    'Abra uma sala com este jogo e chame até 3 pessoas. Cada uma joga no próprio aparelho. A sala usa a versão do jogo que está no Mural.',
   'invite.intro':
     'Mande este link para quem você quer chamar. Quem abrir o link pede para entrar, e você aprova. Criança de outra família só aparece aqui depois que o responsável dela deixar.',
   'invite.copy': 'Copiar o link',

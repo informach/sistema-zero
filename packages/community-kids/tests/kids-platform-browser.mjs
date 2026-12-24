@@ -54,7 +54,9 @@ await runKidsComponentBrowser(
         if (command.opening) return send({ ok: true })
         assert.deepEqual(command, { sectionId: 'second' })
         navigations.push(command)
-        return navigations.length % 2 === 1
+        // Uma falha de rede tem uma repetição automática. Faça as duas falharem
+        // para testar a volta à parte anterior e, depois, o novo pedido pelo teclado.
+        return navigations.length % 3 !== 0
           ? send({ error: { code: 'UNAVAILABLE' } }, 503)
           : send({ ok: true })
       }
@@ -616,14 +618,21 @@ await runKidsComponentBrowser(
       await page
         .getByRole('heading', { name: 'Preparar', exact: true })
         .waitFor({ state: 'attached' })
-      assert.equal(navigations.length, beforeNavigation + 1)
-      await next.focus()
+      assert.equal(navigations.length, beforeNavigation + 2)
+      // O resultado anterior é desmontado na troca otimista. Use a ação da
+      // própria mensagem e espere o registro no servidor, não só a troca local.
+      const retry = page.getByRole('alert').getByRole('button', { name: 'Tentar novamente' })
+      const registered = page.waitForResponse(
+        (r) => r.url().endsWith('/faisca-navigation/navigation') && r.ok(),
+      )
+      await retry.focus()
       await page.keyboard.press('Enter')
+      await registered
       await page
         .getByRole('heading', { name: 'Melhorar', exact: true })
         .waitFor({ state: 'attached' })
       await feedback.waitFor({ state: 'hidden' })
-      assert.equal(navigations.length, beforeNavigation + 2)
+      assert.equal(navigations.length, beforeNavigation + 3)
       await page.getByRole('button', { name: 'Mostrar resultado', exact: true }).click()
       const complete = feedback.getByRole('button', { name: 'Concluir aula', exact: true })
       assert.equal(await complete.isDisabled(), true)
