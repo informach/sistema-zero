@@ -229,6 +229,7 @@ import { createHubSubjectReportHttpGateway } from './infrastructure/gateways/hub
 import { createLearnerRemovalPurposeHttpGateway } from './infrastructure/gateways/learner-removal-purpose-http.gateway'
 import { HttpLessonCaptionsReader } from './infrastructure/gateways/lesson-captions-http.reader'
 import { LiveProfileOwnershipGateway } from './infrastructure/gateways/live-profile-ownership.gateway'
+import { createMultiplayerSubjectPurgeHttpGateway } from './infrastructure/gateways/multiplayer-subject-purge-http.gateway'
 import { OpenRouterOAuthGateway } from './infrastructure/gateways/openrouter-oauth'
 import { createParentReportAcceptanceHttpGateway } from './infrastructure/gateways/parent-report-acceptance-http.gateway'
 import { createParentReportDeliveryHttpGateway } from './infrastructure/gateways/parent-report-delivery-http.gateway'
@@ -1757,7 +1758,18 @@ export async function createApplication(env: Env): Promise<Application> {
   const manageEntitlement = new ManageEntitlementService(entitlements, clock)
   // Exclusão de usuário (painel): purga TODOS os dados do aluno em transação.
   const userDataPurgeRepository = new DrizzleUserDataPurgeRepository(db)
-  const purgeUserData = new PurgeUserDataService(userDataPurgeRepository)
+  // MP-55: as três exclusões também cercam e apagam a pessoa no Multiplayer (o mesmo endereço e o
+  // mesmo token do aviso imediato). Sem a URL, o ambiente não tem Multiplayer e nada é chamado.
+  const multiplayerPurge = createMultiplayerSubjectPurgeHttpGateway({
+    url: env.MULTIPLAYER_REVOCATION_URL,
+    token: env.MULTIPLAYER_REVOCATION_TOKEN,
+  })
+  const purgeUserData = new PurgeUserDataService(
+    userDataPurgeRepository,
+    clock,
+    () => crypto.randomUUID(),
+    multiplayerPurge,
+  )
   // Virada, lote V3b: a conferência prévia da exclusão (só leitura), pelas funções da purga.
   const preflightUserDataPurge = new PreflightUserDataPurgeService(userDataPurgeRepository)
   const creationCleanup = new CreationCleanupService(
@@ -2121,6 +2133,7 @@ export async function createApplication(env: Env): Promise<Application> {
           }),
           new DrizzleAdultRemovalPeerRepository(db, clock),
           clock,
+          multiplayerPurge,
         )
       : undefined
   // Exclusão definitiva do perfil da criança (lote 3): o par Members. Sem Auth, a rota não existe.
@@ -2133,6 +2146,7 @@ export async function createApplication(env: Env): Promise<Application> {
           }),
           new DrizzleLearnerRemovalPeerRepository(db, clock),
           clock,
+          multiplayerPurge,
         )
       : undefined
   // Lote M do Sistema Zero Escola: o par Members da junção do perfil da escola no da família. Sem
