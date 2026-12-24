@@ -13,11 +13,12 @@ import { isDocumentRecord } from '../../core/projectDocument'
 import type { ProjectTree } from '../../core/proProject'
 import { loadExtensionBootstrapScript } from '../../extensions/runtime'
 import { findExtension } from '../../official-extensions'
-import type {
-  ProMultiplayerCopy,
-  ProMultiplayerEngineCopies,
-  ProMultiplayerEngineId,
-  ProMultiplayerInventory,
+import {
+  type ProMultiplayerCopy,
+  type ProMultiplayerEngineCopies,
+  type ProMultiplayerEngineId,
+  type ProMultiplayerInventory,
+  proMultiplayerCopyPaths,
 } from './multiplayerDescriptor'
 
 /**
@@ -200,6 +201,28 @@ export async function currentProMultiplayerInventory(): Promise<ProMultiplayerIn
       'world-3d': await currentProMultiplayerEngineCopies('world-3d'),
     },
     sdk: [await studioProDigest(await loadExtensionBootstrapScript(multiplayer))],
+  }
+}
+
+/**
+ * As duas cópias que a conversão escreve hoje para um motor com o Multiplayer, já qualificadas:
+ * o motor (a primeira variante aceita pela porta nativa) e o Multiplayer, nos caminhos de
+ * `proMultiplayerCopyPaths`. Usado por quem monta um projeto Pro igual ao convertido.
+ */
+export async function currentProMultiplayerCopies(
+  engineId: ProMultiplayerEngineId,
+): Promise<Record<string, { kind: 'file'; content: string }>> {
+  const accept = await multiplayerRuntimeFor(engineId)
+  const engine = (await currentProEngineVariantCopies(engineId)).find(
+    (copy) => accept(copy.content) !== null,
+  )
+  const multiplayer = findExtension('multiplayer')
+  if (!engine || !multiplayer)
+    throw new Error(`O ${engineId} não tem uma cópia que abra a partida neste Estúdio.`)
+  const paths = proMultiplayerCopyPaths(engineId)
+  return {
+    [paths.engine]: { kind: 'file', content: engine.content },
+    [paths.sdk]: { kind: 'file', content: await loadExtensionBootstrapScript(multiplayer) },
   }
 }
 

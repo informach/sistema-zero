@@ -21,6 +21,7 @@ import {
   copyStudioProjectJson,
   STUDIO_PROJECT_JSON_LIMITS,
 } from '@sistemazero/core/studio/project-json'
+import { inspectProMultiplayerCopies } from '../../../modes/pro/multiplayerDescriptor'
 import {
   type ServerPythonParser,
   ServerPythonSyntaxError,
@@ -95,11 +96,16 @@ const hash = (value: string | Uint8Array) =>
 function projectHash(project: StudioProjectDocument) {
   return compilerProjectHash(project)
 }
-function sources(project: StudioProjectDocument) {
+/**
+ * The authored sources. In JavaScript Pro, the engine and Multiplayer copies whose bytes the
+ * descriptor verified (`modes/pro/multiplayerDescriptor.ts`) are platform files, never rules:
+ * only those two exact paths are skipped, and an altered copy never reaches this point.
+ */
+function sources(project: StudioProjectDocument, platformPaths: ReadonlySet<string>) {
   const files: [string, string][] = []
   if (project.kind === 'pro') {
     for (const [path, item] of Object.entries(project.tree))
-      if (item.kind === 'file' && /\.(?:[cm]?[jt]sx?|py)$/.test(path))
+      if (item.kind === 'file' && /\.(?:[cm]?[jt]sx?|py)$/.test(path) && !platformPaths.has(path))
         files.push([path, item.content])
   } else if (project.programmingLanguage === 'python') files.push(...Object.entries(project.files))
   else {
@@ -180,9 +186,20 @@ export async function compileMultiplayerProject(
       throw new CompilerProblem(
         'Confira o motor e a extensão Multiplayer antes de publicar. O projeto foi preservado.',
       )
+    let platformPaths: ReadonlySet<string> = new Set()
+    if (project.kind === 'pro' && project.programmingLanguage === 'javascript') {
+      // MP-44: the Pro engine is the verified copy in the tree, not a descriptor the caller made.
+      const pro = inspectProMultiplayerCopies(project.tree, project)
+      if (!pro.ok) return { ok: false, diagnostics: pro.diagnostics }
+      if (canonicalJson(pro.descriptor) !== canonicalJson(captured.descriptor))
+        throw new CompilerProblem(
+          'O motor informado não é o das cópias deste projeto Pro. O projeto foi preservado.',
+        )
+      platformPaths = new Set(pro.platformPaths)
+    }
     const calls: StaticCall[] = [],
       sourceMap: MultiplayerSourceMapping[] = []
-    for (const [path, text] of sources(project)) {
+    for (const [path, text] of sources(project, platformPaths)) {
       signal.throwIfAborted()
       const lowered =
         project.programmingLanguage === 'javascript'
