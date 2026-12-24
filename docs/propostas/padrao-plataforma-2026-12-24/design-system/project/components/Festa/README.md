@@ -23,7 +23,7 @@ Comemora o que é raro, em tela cheia.
 | Inventor | Igual ao Construtor. |
 | Arquiteto | Cartão no meio da tela, com o resumo do que fez. |
 | Visionário | Igual ao Arquiteto. |
-| Realizador | Cartão com o resumo, sem Zappy e sem papel picado. |
+| Realizador | Igual ao Arquiteto. |
 
 ## No código
 

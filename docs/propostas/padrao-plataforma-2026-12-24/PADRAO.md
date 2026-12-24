@@ -24,7 +24,7 @@ Um padrão só para toda a plataforma, com sete tamanhos. A peça, a cor, a pala
 
 ## Letra
 
-- Títulos em Baloo 2, texto e botões em Nunito. No Realizador os títulos também são em Nunito.
+- Títulos em Baloo 2, texto e botões em Nunito, nas sete faixas.
 - Cada faixa tem seis estilos: título, seção, cartão, texto, apoio e botão. Não existe tamanho fora deles.
 - Texto nunca abaixo de 16. Texto de apoio nunca abaixo de 14. Nome da barra do celular nunca abaixo de 12.
 - Frases curtas. Título em até duas linhas, sem corte com reticências.
@@ -32,7 +32,7 @@ Um padrão só para toda a plataforma, com sete tamanhos. A peça, a cor, a pala
 ## Forma
 
 - Tudo o que se toca tem canto redondo, linha e degrau. Ao apertar, a peça desce o tanto do degrau.
-- O canto e o degrau diminuem aos poucos da Faísca ao Realizador, que não tem degrau.
+- O canto e o degrau diminuem aos poucos até o Arquiteto. Dali em diante são os mesmos: nenhuma faixa fica sem cor e sem relevo.
 - Quem navega pelo teclado vê um contorno escuro de 3, afastado 4, em qualquer peça.
 - Um cartão não fica dentro de outro cartão.
 
@@ -40,7 +40,7 @@ Um padrão só para toda a plataforma, com sete tamanhos. A peça, a cor, a pala
 
 - Ícones Lucide, de traço. O traço nunca recebe preenchimento. Só tocar, pausar, parar, estrela, coração, fogo e raio podem ser cheios.
 - Um desenho tem um significado só. O rosto é Carinhas, o quebra-cabeça é Peças.
-- O Zappy é o animado, igual em todo lugar. O desenho 3D antigo não aparece mais.
+- O Zappy é o animado, igual em todo lugar, e aparece nas sete faixas. O desenho 3D antigo não aparece mais.
 - Helena, Júlio, Dedé e Debinha são em flat 2D e ocupam o lugar das crianças genéricas. A Vivi não aparece no Kids.
 - Sem emoji na tela.
 
@@ -109,15 +109,12 @@ Cada faixa tem tudo da anterior. A lista mostra só os detalhes que entram ou sa
 
 ### Visionário, 15 a 17 anos
 
-- Fundo mais claro, linha fina e degrau de 2.
-- O menu é o mesmo do Arquiteto.
-- O Zappy aparece pequeno, só nos vazios, nas esperas e no fim.
+- O visual é o do Arquiteto: o mesmo menu, as mesmas cores, o mesmo relevo e o Zappy.
 - Entram Proposta, Entrega e o portfólio. Cada lugar do mapa mostra uma barra de progresso.
 
 ### Realizador, 18 anos ou mais
 
-- O menu é o mesmo do Arquiteto. A página tem fundo branco e não tem degrau. Os títulos usam a letra do texto.
-- Sem Zappy nas páginas e nas festas, e sem papel picado.
+- O visual é o do Arquiteto: o mesmo menu, as mesmas cores, o mesmo relevo e o Zappy.
 - O mapa tem busca e pendentes à vista.
 - "Para o adulto" vira "Meu registro".
 - As quatro ferramentas (Estúdio, Pinta, Molda e Pensa) são as originais, com a galeria original, sem personalização de faixa. Toda função nova das ferramentas entra nelas também.
@@ -128,32 +125,32 @@ Medidas em pixels. "Botões maiores", em Apoios, usa os tamanhos da faixa anteri
 
 | Medida | Faísca | Explorador | Construtor | Inventor | Arquiteto | Visionário | Realizador |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Botão, Voltar, Fechar e linha do menu | 68 | 58 | 52 | 50 | 44 | 44 | 40 |
-| Botão principal da tela | 84 | 70 | 62 | 58 | 52 | 48 | 44 |
-| Ouvir e abas | 56 | 50 | 46 | 44 | 44 | 40 | 40 |
-| Quadrado colorido com ícone | 52 | 44 | 38 | 36 | 32 | 28 | 24 |
-| Ícone dentro do botão | 28 | 26 | 24 | 22 | 20 | 20 | 18 |
-| Parada do mapa e convite "Continuar" | 96 | 84 | 76 | 72 | 64 | 60 | 56 |
-| Selo da etapa e baú, na trilha | 112 | 96 | 88 | 84 | 76 | 72 | 68 |
-| Selo da etapa de agora | 144 | 112 | 104 | 98 | 90 | 84 | 80 |
-| Distância de uma etapa à outra no caminho | 260 | 228 | 210 | 198 | 184 | 172 | 164 |
-| Zappy ao lado do balão | 118 | 100 | 84 | 72 | 60 | 48 | não tem |
-| Canto do botão | 22 | 18 | 16 | 15 | 14 | 12 | 10 |
-| Canto do cartão | 28 | 26 | 24 | 22 | 20 | 16 | 12 |
-| Canto da janela | 36 | 32 | 28 | 26 | 22 | 18 | 14 |
-| Altura do degrau | 5 | 5 | 4 | 4 | 4 | 2 | não tem |
-| Espessura da linha | 2 | 2 | 2 | 2 | 1,5 | 1 | 1 |
-| Espaço entre blocos da página | 30 | 28 | 26 | 24 | 22 | 20 | 18 |
-| Margem da página no computador | 52 | 48 | 44 | 40 | 40 | 36 | 32 |
-| Largura do menu | 276 | 268 | 260 | 252 | 240 | 232 | 232 |
-| Largura da janela | 880 | 736 | 680 | 640 | 600 | 560 | 520 |
-| Título da página | 56 | 48 | 44 | 42 | 38 | 34 | 30 |
-| Título de parte da página | 36 | 32 | 28 | 26 | 24 | 22 | 20 |
-| Nome no cartão | 24 | 22 | 21 | 20 | 19 | 18 | 17 |
+| Botão, Voltar, Fechar e linha do menu | 68 | 58 | 52 | 50 | 44 | 44 | 44 |
+| Botão principal da tela | 84 | 70 | 62 | 58 | 52 | 50 | 48 |
+| Ouvir e abas | 56 | 50 | 46 | 44 | 44 | 44 | 44 |
+| Quadrado colorido com ícone | 52 | 44 | 38 | 36 | 32 | 32 | 30 |
+| Ícone dentro do botão | 28 | 26 | 24 | 22 | 20 | 20 | 20 |
+| Parada do mapa e convite "Continuar" | 96 | 84 | 76 | 72 | 64 | 62 | 60 |
+| Selo da etapa e baú, na trilha | 112 | 96 | 88 | 84 | 76 | 74 | 72 |
+| Selo da etapa de agora | 144 | 112 | 104 | 98 | 90 | 88 | 86 |
+| Distância de uma etapa à outra no caminho | 260 | 228 | 210 | 198 | 184 | 180 | 176 |
+| Zappy ao lado do balão | 118 | 100 | 84 | 72 | 60 | 56 | 52 |
+| Canto do botão | 22 | 18 | 16 | 15 | 14 | 14 | 14 |
+| Canto do cartão | 28 | 26 | 24 | 22 | 20 | 20 | 20 |
+| Canto da janela | 36 | 32 | 28 | 26 | 22 | 22 | 22 |
+| Altura do degrau | 5 | 5 | 4 | 4 | 4 | 4 | 4 |
+| Espessura da linha | 2 | 2 | 2 | 2 | 1,5 | 1,5 | 1,5 |
+| Espaço entre blocos da página | 30 | 28 | 26 | 24 | 22 | 21 | 20 |
+| Margem da página no computador | 52 | 48 | 44 | 40 | 40 | 38 | 36 |
+| Largura do menu | 276 | 268 | 260 | 252 | 240 | 236 | 232 |
+| Largura da janela | 880 | 736 | 680 | 640 | 600 | 600 | 600 |
+| Título da página | 56 | 48 | 44 | 42 | 38 | 36 | 34 |
+| Título de parte da página | 36 | 32 | 28 | 26 | 24 | 23 | 22 |
+| Nome no cartão | 24 | 22 | 21 | 20 | 19 | 19 | 18 |
 | Texto | 20 | 19 | 18 | 17 | 16 | 16 | 16 |
-| Texto de apoio | 18 | 17 | 16 | 15 | 15 | 14 | 14 |
-| Letra do botão | 22 | 20 | 18 | 17 | 17 | 16 | 15 |
-| Letra do botão principal | 28 | 24 | 21 | 19 | 18 | 17 | 16 |
+| Texto de apoio | 18 | 17 | 16 | 15 | 15 | 15 | 15 |
+| Letra do botão | 22 | 20 | 18 | 17 | 17 | 17 | 16 |
+| Letra do botão principal | 28 | 24 | 21 | 19 | 18 | 18 | 17 |
 
 ## Como cada tela é montada
 
@@ -281,11 +278,11 @@ Leva para a tela de cima, sempre no alto à esquerda, antes do título.
 
 - **Partes:** Quadrado branco com linha e degrau, seta de haste. Não existe versão redonda, creme, de vidro, em pílula ou só em texto.
 - **Texto:** Na tela aparece só a seta. O leitor de tela diz "Voltar para" e o nome do lugar.
-- **Para todos usarem:** É um link de verdade. No Realizador o desenho tem 40 e a área de toque, 44.
+- **Para todos usarem:** É um link de verdade.
 
 ##### O que muda por faixa
 
-Só o tamanho, o canto e o degrau. No Realizador não há degrau.
+Só o tamanho, o canto e o degrau.
 
 ##### No código
 
@@ -341,7 +338,7 @@ Diz onde a pessoa está, no mesmo lugar em todas as páginas.
 | Inventor | Igual ao Construtor. |
 | Arquiteto | O Ouvir sai da tela e volta com "Botão para ouvir" em Apoios. |
 | Visionário | Igual ao Arquiteto. |
-| Realizador | O título passa a usar a letra do texto (Nunito). |
+| Realizador | Igual ao Arquiteto. |
 
 ##### No código
 
@@ -447,7 +444,7 @@ Cada função tem uma cor, um desenho e uma palavra, iguais nas sete faixas.
 
 ##### O que muda por faixa
 
-Só o tamanho, o canto e o degrau. No Realizador não há degrau. "Chamar um adulto" existe na Faísca e no Explorador; do Construtor em diante só aparece quando algo está fechado, e não aparece do Arquiteto em diante.
+Só o tamanho, o canto e o degrau. "Chamar um adulto" existe na Faísca e no Explorador; do Construtor em diante só aparece quando algo está fechado, e não aparece do Arquiteto em diante.
 
 ##### No código
 
@@ -608,8 +605,8 @@ Mostra um jogo, um desenho, um modelo ou um plano, com a arte em primeiro lugar.
 | Construtor | Mais colunas e a tabela como segunda forma de ver. |
 | Inventor | Igual ao Construtor, com a hora. |
 | Arquiteto | Cartão mais compacto. |
-| Visionário | Igual, com menos degrau. |
-| Realizador | Aparece em Minhas criações e no Mural. Dentro das ferramentas vale a galeria original. |
+| Visionário | Igual ao Arquiteto. |
+| Realizador | Igual ao Arquiteto, em Minhas criações e no Mural. Dentro das ferramentas vale a galeria original. |
 
 ##### No código
 
@@ -640,8 +637,8 @@ Mostra um jogo, um desenho, um modelo ou um plano, com a arte em primeiro lugar.
 | Construtor | Igual, com uma frase. |
 | Inventor | Igual ao Construtor. |
 | Arquiteto | Uma linha por porta. |
-| Visionário | Igual, com menos degrau. |
-| Realizador | Linha de lista. |
+| Visionário | Igual ao Arquiteto. |
+| Realizador | Igual ao Arquiteto. |
 
 ##### No código
 
@@ -696,8 +693,8 @@ Só o tamanho.
 | Construtor | Em lista, com letra. Figura quando ajuda. |
 | Inventor | Igual ao Construtor. |
 | Arquiteto | Lista mais compacta. |
-| Visionário | Igual. |
-| Realizador | Igual, sem degrau. |
+| Visionário | Igual ao Arquiteto. |
+| Realizador | Igual ao Arquiteto. |
 
 ##### No código
 
@@ -730,8 +727,8 @@ Mostra uma fala curta do Zappy ou de alguém da família.
 | Construtor | Ouvir só com o desenho. |
 | Inventor | Igual ao Construtor. |
 | Arquiteto | Só na instrução e no vazio. Sem Ouvir. |
-| Visionário | Só no vazio, com o Zappy pequeno. |
-| Realizador | Não tem balão: a frase vai direto na tela. |
+| Visionário | Igual ao Arquiteto. |
+| Realizador | Igual ao Arquiteto. |
 
 ##### No código
 
@@ -755,7 +752,7 @@ O Zappy guia, espera junto e comemora, sempre no desenho animado.
 
 ##### O que muda por faixa
 
-Diminui aos poucos: 118, 100, 84, 72, 60 e 48. No Realizador ele não aparece nas páginas nem nas festas; continua nas aulas, onde ensina.
+Diminui aos poucos: 118, 100, 84, 72, 60, 56 e 52. Aparece nas sete faixas.
 
 ##### No código
 
@@ -812,8 +809,8 @@ Pede uma decisão ou mostra algo curto sem sair da tela.
 | Construtor | Zappy menor e Ouvir só com o desenho. |
 | Inventor | Igual ao Construtor. |
 | Arquiteto | Sem figura. |
-| Visionário | Sem figura. |
-| Realizador | Sem figura e sem degrau. |
+| Visionário | Igual ao Arquiteto. |
+| Realizador | Igual ao Arquiteto. |
 
 ##### No código
 
@@ -845,7 +842,7 @@ Ocupa o lugar do que não apareceu e diz o próximo passo.
 | Inventor | Igual ao Construtor. |
 | Arquiteto | Cartão menor, sem Ouvir. |
 | Visionário | Igual ao Arquiteto. |
-| Realizador | Ícone no lugar do Zappy. |
+| Realizador | Igual ao Arquiteto. |
 
 ##### No código
 
@@ -869,7 +866,7 @@ Mostra que algo está abrindo e o que é.
 
 ##### O que muda por faixa
 
-Cena com o Zappy até o Inventor. Do Arquiteto em diante, cartão com uma linha que anda. No Realizador, sem o Zappy.
+Cena com o Zappy até o Inventor. Do Arquiteto em diante, cartão com o Zappy menor e uma linha que anda.
 
 ##### No código
 
@@ -925,7 +922,7 @@ Comemora o que é raro, em tela cheia.
 | Inventor | Igual ao Construtor. |
 | Arquiteto | Cartão no meio da tela, com o resumo do que fez. |
 | Visionário | Igual ao Arquiteto. |
-| Realizador | Cartão com o resumo, sem Zappy e sem papel picado. |
+| Realizador | Igual ao Arquiteto. |
 
 ##### No código
 
@@ -1135,7 +1132,7 @@ Guarda o prêmio e abre quando a unidade termina.
 
 ##### O que muda por faixa
 
-O tamanho. A abertura é a animação do ediSVG nas sete faixas; o Realizador abre sem papel picado.
+O tamanho. A abertura é a animação do ediSVG nas sete faixas.
 
 ##### No código
 
@@ -1200,8 +1197,8 @@ A parada abre um jogo; o convite no alto leva direto para a parada certa.
 | Construtor | Os lugares mostram "2 de 5". |
 | Inventor | A parada mostra as três rodadas. |
 | Arquiteto | Cenário mais leve. Entra "Todas as paradas", com busca. |
-| Visionário | Barra de progresso em cada lugar. |
-| Realizador | Caminho com paradas menores, busca e pendentes à vista, sem Zappy. |
+| Visionário | O mesmo mapa, com uma barra de progresso em cada lugar. |
+| Realizador | O mesmo mapa, com busca e pendentes à vista. |
 
 ##### No código
 
@@ -1249,7 +1246,7 @@ Festeja e mostra o próximo passo.
 
 ##### O que muda por faixa
 
-A festa diminui aos poucos. No Visionário e no Realizador aparece o resumo do que foi feito.
+A festa diminui aos poucos. Do Visionário em diante aparece o resumo do que foi feito.
 
 ##### No código
 

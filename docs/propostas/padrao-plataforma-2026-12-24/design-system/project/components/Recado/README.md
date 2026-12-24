@@ -23,7 +23,7 @@ Ocupa o lugar do que não apareceu e diz o próximo passo.
 | Inventor | Igual ao Construtor. |
 | Arquiteto | Cartão menor, sem Ouvir. |
 | Visionário | Igual ao Arquiteto. |
-| Realizador | Ícone no lugar do Zappy. |
+| Realizador | Igual ao Arquiteto. |
 
 ## No código
 

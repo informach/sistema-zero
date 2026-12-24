@@ -24,7 +24,7 @@ export const README = `Um padrão só para toda a plataforma, com sete tamanhos.
 
 ## Letra
 
-- Títulos em Baloo 2, texto e botões em Nunito. No Realizador os títulos também são em Nunito.
+- Títulos em Baloo 2, texto e botões em Nunito, nas sete faixas.
 - Cada faixa tem seis estilos: título, seção, cartão, texto, apoio e botão. Não existe tamanho fora deles.
 - Texto nunca abaixo de 16. Texto de apoio nunca abaixo de 14. Nome da barra do celular nunca abaixo de 12.
 - Frases curtas. Título em até duas linhas, sem corte com reticências.
@@ -32,7 +32,7 @@ export const README = `Um padrão só para toda a plataforma, com sete tamanhos.
 ## Forma
 
 - Tudo o que se toca tem canto redondo, linha e degrau. Ao apertar, a peça desce o tanto do degrau.
-- O canto e o degrau diminuem aos poucos da Faísca ao Realizador, que não tem degrau.
+- O canto e o degrau diminuem aos poucos até o Arquiteto. Dali em diante são os mesmos: nenhuma faixa fica sem cor e sem relevo.
 - Quem navega pelo teclado vê um contorno escuro de 3, afastado 4, em qualquer peça.
 - Um cartão não fica dentro de outro cartão.
 
@@ -40,7 +40,7 @@ export const README = `Um padrão só para toda a plataforma, com sete tamanhos.
 
 - Ícones Lucide, de traço. O traço nunca recebe preenchimento. Só tocar, pausar, parar, estrela, coração, fogo e raio podem ser cheios.
 - Um desenho tem um significado só. O rosto é Carinhas, o quebra-cabeça é Peças.
-- O Zappy é o animado, igual em todo lugar. O desenho 3D antigo não aparece mais.
+- O Zappy é o animado, igual em todo lugar, e aparece nas sete faixas. O desenho 3D antigo não aparece mais.
 - Helena, Júlio, Dedé e Debinha são em flat 2D e ocupam o lugar das crianças genéricas. A Vivi não aparece no Kids.
 - Sem emoji na tela.
 
@@ -108,15 +108,12 @@ Cada faixa tem tudo da anterior. A lista mostra só os detalhes que entram ou sa
 
 ## Visionário, 15 a 17 anos
 
-- Fundo mais claro, linha fina e degrau de 2.
-- O menu é o mesmo do Arquiteto.
-- O Zappy aparece pequeno, só nos vazios, nas esperas e no fim.
+- O visual é o do Arquiteto: o mesmo menu, as mesmas cores, o mesmo relevo e o Zappy.
 - Entram Proposta, Entrega e o portfólio. Cada lugar do mapa mostra uma barra de progresso.
 
 ## Realizador, 18 anos ou mais
 
-- O menu é o mesmo do Arquiteto. A página tem fundo branco e não tem degrau. Os títulos usam a letra do texto.
-- Sem Zappy nas páginas e nas festas, e sem papel picado.
+- O visual é o do Arquiteto: o mesmo menu, as mesmas cores, o mesmo relevo e o Zappy.
 - O mapa tem busca e pendentes à vista.
 - "Para o adulto" vira "Meu registro".
 - As quatro ferramentas (Estúdio, Pinta, Molda e Pensa) são as originais, com a galeria original, sem personalização de faixa. Toda função nova das ferramentas entra nelas também.

@@ -14,8 +14,9 @@ A Faísca (5 e 6 anos) já está pronta e é o modelo. Você desenha a sua área
 - A trilha (caminho, selos, baú do ediSVG) é a de hoje: use `T`. Só o tamanho muda entre as faixas.
 - O interior da aula já é padrão em todas as faixas. Só poucos detalhes mudam.
 - O menu da esquerda fica visível também nos jogos e atividades das bibliotecas.
-- **O menu é o mesmo nas sete faixas** (fundo marinho e quadrados coloridos, como no Arquiteto); mudam os itens e o tamanho. O Visionário e o
-  Realizador não têm menu próprio. Decisão dela em 24/12, depois do PADRAO: use `menu`, `topo` e `barraCel`, que já estão assim.
+- **O menu é o mesmo nas sete faixas** (fundo marinho e quadrados coloridos, como no Arquiteto); mudam os itens e o tamanho. Decisão dela em 24/12.
+- **Visionário e Realizador usam o visual do Arquiteto**: mesmo fundo, cores, relevo, letra, ícones em quadrado colorido, balão e **Zappy, também no
+  Realizador**. Entre as três mudam só um pouco o tamanho e o que cada uma tem a mais de conteúdo. Decisão dela em 24/12.
 - No **Realizador**, Estúdio, Pinta, Molda e Pensa são as originais, sem personalização de faixa.
 - No Kids aparecem Helena, Júlio, Dedé, Debinha e Zappy. **Nunca a Vivi.** A professora é sempre a Helena.
 - O Mural existe nas sete faixas. Do Construtor em diante ele fica dentro de Comunidade.

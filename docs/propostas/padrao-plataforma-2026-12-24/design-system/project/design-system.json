@@ -3,7 +3,7 @@
  "layout": "files",
  "createdOnFiles": {
   "v": 1,
-  "at": "2026-12-24T19:04:25.307Z"
+  "at": "2026-12-24T19:06:53.100Z"
  },
  "title": "Sistema Zero Kids",
  "namespace": "SistemaZeroKids",
@@ -212,7 +212,7 @@
  },
  "lastChange": {
   "by": "Claude",
-  "at": "2026-12-24T19:04:25.307Z",
+  "at": "2026-12-24T19:06:53.100Z",
   "via": "Claude Code",
   "note": "Padrão da plataforma nas sete faixas"
  }

@@ -15,7 +15,7 @@ Guarda o prêmio e abre quando a unidade termina.
 
 ## O que muda por faixa
 
-O tamanho. A abertura é a animação do ediSVG nas sete faixas; o Realizador abre sem papel picado.
+O tamanho. A abertura é a animação do ediSVG nas sete faixas.
 
 ## No código
 

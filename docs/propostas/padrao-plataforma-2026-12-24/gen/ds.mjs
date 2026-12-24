@@ -1,6 +1,6 @@
 /** Monta o design system em design-system/project e o PADRAO.md do repositório. node gen/ds.mjs */
 import { writeFileSync, mkdirSync, readFileSync, existsSync, readdirSync, rmSync, statSync } from 'node:fs'
-import { FAIXAS, REGUA, SUPERFICIES, CORES, ESTADOS, TEMAS } from './faixas.mjs'
+import { FAIXAS, REGUA, SUPERFICIES, CORES, ESTADOS } from './faixas.mjs'
 import { PECAS, medidasCSS, coresCSS, nomeToken, tela } from './pecas.mjs'
 import { FICHAS, GRUPOS, comArte } from './fichas.mjs'
 import * as T from './textos.mjs'
@@ -55,16 +55,16 @@ ${h} No código
 `
 const tokens = () => ({
   name: 'Sistema Zero Kids', version: 1,
-  color: { themes: TEMAS.map(([id, name]) => ({ id, name })), tokens: [
-    ...SUPERFICIES.map((s) => ({ name: s.nome, value: Object.fromEntries(TEMAS.map(([id], i) => [id, s.v[i]])), usage: s.uso })),
+  color: { themes: [{ id: 'kids', name: 'As sete faixas' }], tokens: [
+    ...SUPERFICIES.map((s) => ({ name: s.nome, value: s.v, usage: s.uso })),
     { name: 'sz-action', value: '{cor-azul}', usage: 'Link, item aberto e contorno do que está escolhido.' }, { name: 'sz-action-step', value: '{cor-azul-degrau}', usage: 'Degrau de sz-action.' },
     ...Object.entries(CORES).flatMap(([n, [a, b, u]]) => [{ name: 'cor-' + n, value: a, usage: u }, { name: `cor-${n}-degrau`, value: b, usage: `Degrau do botão cor-${n}.` }]),
     ...Object.entries(ESTADOS).map(([n, [v, u]]) => ({ name: n, value: v, usage: u })) ] },
   type: { fonts: [], families: { titulo: "'Baloo 2', 'Trebuchet MS', sans-serif", texto: "Nunito, 'Trebuchet MS', sans-serif" },
-    groups: FAIXAS.map((f, i) => ({ name: f.nome, family: 'texto', styles: [['titulo', 'Título da página', 1.1], ['secao', 'Parte da página', 1.1], ['cartao', 'Nome no cartão', 1.1], ['texto', 'Texto', 1.35], ['apoio', 'Texto de apoio', 1.35], ['letra', 'Botão', 1.1], ['letraG', 'Botão principal', 1.1]].map(([k, s, lh], j) => ({ name: `${f.id}-${{ letra: 'botao', letraG: 'botao-principal' }[k] ?? k}`, fontSize: REGUA[k][2][i] + 'px', lineHeight: lh, fontWeight: j > 4 ? 900 : 800, ...(j < 3 && i < 6 ? { family: 'titulo' } : {}), sample: ['Minhas criações', 'Os últimos jogos', 'Pega-estrela', 'Escolha uma cor e desenhe.', 'Guardado há 3 dias', 'Tentar de novo', 'Continuar'][j], usage: s + '.' })) })) },
+    groups: FAIXAS.map((f, i) => ({ name: f.nome, family: 'texto', styles: [['titulo', 'Título da página', 1.1], ['secao', 'Parte da página', 1.1], ['cartao', 'Nome no cartão', 1.1], ['texto', 'Texto', 1.35], ['apoio', 'Texto de apoio', 1.35], ['letra', 'Botão', 1.1], ['letraG', 'Botão principal', 1.1]].map(([k, s, lh], j) => ({ name: `${f.id}-${{ letra: 'botao', letraG: 'botao-principal' }[k] ?? k}`, fontSize: REGUA[k][2][i] + 'px', lineHeight: lh, fontWeight: j > 4 ? 900 : 800, ...(j < 3 ? { family: 'titulo' } : {}), sample: ['Minhas criações', 'Os últimos jogos', 'Pega-estrela', 'Escolha uma cor e desenhe.', 'Guardado há 3 dias', 'Tentar de novo', 'Continuar'][j], usage: s + '.' })) })) },
   ...Object.fromEntries([['spacing', ['vao', 'margem']], ['radius', ['raio', 'raioCarta', 'raioJanela']], ['botoes', ['toque', 'grande', 'ouvir']], ['desenhos', ['ladrilho', 'icone', 'parada', 'zappy']], ['relevo', ['degrau', 'contorno']], ['larguras', ['menu', 'janela']]].map(([fam, ks]) => [fam, { tokens: ks.flatMap((k) => FAIXAS.map((f, i) => ({ name: nomeToken(k, f.id), value: REGUA[k][2][i] + 'px', usage: `${REGUA[k][1]}, ${f.nome}.${REGUA[k][3] ? ` No app: ${REGUA[k][0]}.` : ''}` }))) }])),
 })
-const compila = (t) => { const v = (x) => /^\{/.test(x) ? `var(--${x.slice(1, -1)})` : x, val = (c, i) => typeof c.value === 'string' ? c.value : c.value[TEMAS[i][0]]; const css = TEMAS.map(([id], i) => `${i ? '' : ':root,'}[data-theme="${id}"]{${t.color.tokens.filter((c) => !i || typeof c.value !== 'string').map((c) => `--${c.name}:${v(val(c, i))}`).join(';')}}`).join('\n'); return css + `\n:root{${['spacing', 'radius', 'botoes', 'desenhos', 'relevo', 'larguras'].flatMap((k) => t[k].tokens.map((x) => `--${x.name}:${x.value}`)).join(';')}}` }
+const compila = (t) => { const v = (x) => /^\{/.test(x) ? `var(--${x.slice(1, -1)})` : x; return `:root{${t.color.tokens.map((c) => `--${c.name}:${v(c.value)}`).join(';')}}` + `\n:root{${['spacing', 'radius', 'botoes', 'desenhos', 'relevo', 'larguras'].flatMap((k) => t[k].tokens.map((x) => `--${x.name}:${x.value}`)).join(';')}}` }
 const CAPA = () => { const cor = ['azul', 'amarelo', 'verde', 'roxo', 'azul', 'amarelo', 'verde']; const L = 48, V = 12, x0 = 512; return `<!-- @dsCard height=288 -->
 ${LETRAS}
 <style>body{margin:0}.capa{position:relative;width:960px;height:288px;overflow:hidden;background:var(--sz-ground)}.capa svg{position:absolute;inset:0}.nome{position:absolute;left:36px;bottom:36px;width:420px;color:var(--sz-ink);font-family:'Baloo 2','Trebuchet MS',sans-serif}.nome b{display:block;font-weight:800;font-size:76px;line-height:.95;letter-spacing:-.01em}.nome span{display:block;margin-top:12px;font:700 14px/1.4 Nunito,'Trebuchet MS',sans-serif;color:var(--sz-ink-muted)}.noite{fill:var(--cor-noite)}${['azul', 'amarelo', 'verde', 'roxo'].map((c) => `.${c}{fill:var(--cor-${c})}.${c}-d{fill:var(--cor-${c}-degrau)}`).join('')}${FAIXAS.map((f, i) => `.r${i}{rx:var(--raio-carta-${f.id})}`).join('')}</style>

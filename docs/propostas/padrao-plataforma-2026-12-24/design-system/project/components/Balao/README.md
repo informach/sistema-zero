@@ -22,8 +22,8 @@ Mostra uma fala curta do Zappy ou de alguém da família.
 | Construtor | Ouvir só com o desenho. |
 | Inventor | Igual ao Construtor. |
 | Arquiteto | Só na instrução e no vazio. Sem Ouvir. |
-| Visionário | Só no vazio, com o Zappy pequeno. |
-| Realizador | Não tem balão: a frase vai direto na tela. |
+| Visionário | Igual ao Arquiteto. |
+| Realizador | Igual ao Arquiteto. |
 
 ## No código
 

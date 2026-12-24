@@ -10,18 +10,18 @@ export const ic = (n, s, w = 2.6, st = '') => { if (!I[n]) throw Error('icone ' 
 const px = (v) => v ? v + 'px' : '0px'
 /** As medidas de cada faixa. ref: escreve var(--token, valor), para o design system mandar. */
 export const nomeToken = (k, id) => `${k.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase())}-${id}`
-export const medidasCSS = (ref) => FAIXAS.map((f, n) => `[data-band="${f.id}"]{${Object.entries(REGUA).map(([k, [v, , a]]) => `${v}:${ref ? `var(--${nomeToken(k, f.id)},${px(a[n])})` : px(a[n])}`).join(';')};--fx-familia:${n === 6 ? 'Nunito' : "'Baloo 2'"},'Trebuchet MS',sans-serif;--fx-sombra:${n === 6 ? '0 1px 2px rgb(16 24 40/.08)' : '0 0 0 transparent'}}`).join('\n')
+export const medidasCSS = (ref) => FAIXAS.map((f, n) => `[data-band="${f.id}"]{${Object.entries(REGUA).map(([k, [v, , a]]) => `${v}:${ref ? `var(--${nomeToken(k, f.id)},${px(a[n])})` : px(a[n])}`).join(';')};--fx-familia:'Baloo 2','Trebuchet MS',sans-serif}`).join('\n')
 /** As cores, para quem usa as peças fora do design system. */
-export const coresCSS = () => `.fx{--sz-action:var(--cor-azul);--sz-action-step:var(--cor-azul-degrau);${Object.entries(CORES).map(([n, [a, b]]) => `--cor-${n}:${a};--cor-${n}-degrau:${b}`).join(';')};${Object.entries(ESTADOS).map(([n, [a]]) => `--${n}:${a}`).join(';')}}\n` + FAIXAS.map((f, n) => `[data-band="${f.id}"]{${SUPERFICIES.map((s) => `--${s.nome}:${s.v[n < 5 ? 0 : n - 4]}`).join(';')}}`).join('\n')
+export const coresCSS = () => `.fx{--sz-action:var(--cor-azul);--sz-action-step:var(--cor-azul-degrau);${Object.entries(CORES).map(([n, [a, b]]) => `--cor-${n}:${a};--cor-${n}-degrau:${b}`).join(';')};${Object.entries(ESTADOS).map(([n, [a]]) => `--${n}:${a}`).join(';')};${SUPERFICIES.map((s) => `--${s.nome}:${s.v}`).join(';')}}`
 export const PECAS = `*{box-sizing:border-box}body{margin:0}
 .fx{font-family:Nunito,'Trebuchet MS',sans-serif;font-weight:800;font-size:var(--fx-texto);line-height:1.35;color:var(--sz-ink);background:var(--sz-ground)}
 .fx :is(p,h1,h2,h3,ul,ol,figure){margin:0;padding:0}.fx :is(ul,ol){list-style:none}.fx button,.fx input,.fx textarea{font-family:inherit}.fx button{cursor:pointer}.fx a{color:inherit;text-decoration:none}
 .fx .ic{width:var(--fx-icone);height:var(--fx-icone);flex:none}
 .fx .d{font-family:var(--fx-familia);font-weight:800;letter-spacing:-.01em;line-height:1.1}
 .fx .t1{font-size:var(--fx-titulo)}.fx .t2{font-size:var(--fx-secao)}.fx .t3{font-size:var(--fx-cartao)}.fx .mu{color:var(--sz-ink-muted);font-size:var(--fx-apoio)}
-.fx .carta,.fx .bt.b,.fx .qd,.fx .ou,.fx .ba{background:var(--sz-surface);box-shadow:0 0 0 var(--fx-contorno) var(--sz-line),0 var(--fx-relevo) 0 var(--fx-contorno) var(--sz-card-step),var(--fx-sombra)}
+.fx .carta,.fx .bt.b,.fx .qd,.fx .ou,.fx .ba{background:var(--sz-surface);box-shadow:0 0 0 var(--fx-contorno) var(--sz-line),0 var(--fx-relevo) 0 var(--fx-contorno) var(--sz-card-step)}
 .fx .carta{border-radius:var(--fx-raio-carta)}
-.fx .bt{display:inline-flex;align-items:center;justify-content:center;gap:calc(var(--fx-icone)*.42);min-height:var(--fx-toque);padding:0 calc(var(--fx-toque)*.4);border:0;border-radius:var(--fx-raio);font-weight:900;font-size:var(--fx-letra);line-height:1.1;text-align:center;background:var(--c);color:var(--t,#fff);box-shadow:0 var(--fx-relevo) 0 var(--g),var(--fx-sombra)}
+.fx .bt{display:inline-flex;align-items:center;justify-content:center;gap:calc(var(--fx-icone)*.42);min-height:var(--fx-toque);padding:0 calc(var(--fx-toque)*.4);border:0;border-radius:var(--fx-raio);font-weight:900;font-size:var(--fx-letra);line-height:1.1;text-align:center;background:var(--c);color:var(--t,#fff);box-shadow:0 var(--fx-relevo) 0 var(--g)}
 .fx .bt.g{min-height:var(--fx-toque-g);padding:0 calc(var(--fx-toque-g)*.45);font-size:var(--fx-letra-g);border-radius:calc(var(--fx-raio) + 3px)}
 .fx .bt.b{color:var(--sz-action)}.fx .bt.k{color:var(--sz-ink);padding-left:calc(var(--fx-toque)*.18)}
 .fx .bt.cheio{width:100%}
@@ -45,7 +45,7 @@ export const PECAS = `*{box-sizing:border-box}body{margin:0}
 .fx .abas button{display:flex;align-items:center;gap:.4em;min-height:calc(var(--fx-ouvir) - 6px);padding:0 1em;border:0;border-radius:calc(var(--fx-raio) - 2px);background:transparent;color:var(--sz-ink);font-weight:900;font-size:calc(var(--fx-letra)*.92);white-space:nowrap}
 .fx .abas button[aria-pressed=true]{background:var(--sz-action);color:#fff;box-shadow:0 calc(var(--fx-relevo)*.6) 0 var(--sz-action-step)}
 .fx .escolhido{background:var(--acao-suave)!important;box-shadow:0 0 0 calc(var(--fx-contorno) + 2px) var(--sz-action),0 var(--fx-relevo) 0 calc(var(--fx-contorno) + 2px) var(--sz-action-step)!important}
-.fx .cb{position:relative;display:inline-block;background:var(--sz-surface);color:var(--sz-action);font-weight:900;font-size:var(--fx-letra);line-height:1.1;padding:.5em .9em;border-radius:calc(var(--fx-raio)*.8);box-shadow:0 0 0 var(--fx-contorno) var(--sz-line),0 var(--fx-relevo) 0 var(--fx-contorno) var(--sz-card-step),var(--fx-sombra)}
+.fx .cb{position:relative;display:inline-block;background:var(--sz-surface);color:var(--sz-action);font-weight:900;font-size:var(--fx-letra);line-height:1.1;padding:.5em .9em;border-radius:calc(var(--fx-raio)*.8);box-shadow:0 0 0 var(--fx-contorno) var(--sz-line),0 var(--fx-relevo) 0 var(--fx-contorno) var(--sz-card-step)}
 .fx .linha{display:flex;align-items:center;gap:calc(var(--fx-icone)*.6)}.fx .solto{margin-left:auto}
 .fx .campo{display:flex;flex-direction:column;gap:.45em;font-weight:900;font-size:var(--fx-letra)}
 .fx .campo input{min-height:var(--fx-toque);width:100%;border:0;border-radius:var(--fx-raio);padding:0 1em;background:var(--sz-surface);color:var(--sz-ink);font-weight:800;font-size:max(16px,var(--fx-letra));box-shadow:inset 0 0 0 max(var(--fx-contorno),1.5px) var(--campo,#8494ad)}
@@ -85,5 +85,5 @@ export const estrelas = (f, n = 3, s = '1.6em') => `<span role="img" aria-label=
 /** arte: função que devolve o <img> de cada lugar (canvas ou design system). */
 export const balao = (t, { zap = '', r = '', cima, bg } = {}) => `<div class="linha" style="gap:18px;${cima ? 'flex-direction:column;align-items:flex-start;gap:14px' : ''}">${zap}<div class="ba${cima ? ' cima' : ''}" style="${bg ? `background:${bg};` : ''}padding:.7em .8em .7em 1.1em;display:flex;align-items:center;gap:.7em;${cima ? '' : 'min-width:0'}"><p style="font-weight:900;font-size:calc(var(--fx-texto)*1.1);line-height:1.28">${t}</p>${r}</div></div>`
 export const campo = (rot, val, { erro, ph = '', aj = '' } = {}) => `<label class="campo"><span>${rot}</span><input value="${val}" placeholder="${ph}"${erro ? ' aria-invalid="true" style="--campo:#b55a00"' : ''}>${aj ? `<span class="mu" style="font-weight:800${erro ? ';color:#8a4400' : ''}">${aj}</span>` : ''}</label>`
-export const tela = (f, x, st = '') => `<div class="fx" data-band="${f}" data-theme="${['visionario', 'realizador'].includes(f) ? f : 'jovens'}" style="${st}">${x}</div>`
+export const tela = (f, x, st = '') => `<div class="fx" data-band="${f}" style="${st}">${x}</div>`
 export { med }

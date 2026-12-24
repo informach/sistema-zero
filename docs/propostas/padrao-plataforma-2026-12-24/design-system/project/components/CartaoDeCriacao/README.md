@@ -22,8 +22,8 @@ Mostra um jogo, um desenho, um modelo ou um plano, com a arte em primeiro lugar.
 | Construtor | Mais colunas e a tabela como segunda forma de ver. |
 | Inventor | Igual ao Construtor, com a hora. |
 | Arquiteto | Cartão mais compacto. |
-| Visionário | Igual, com menos degrau. |
-| Realizador | Aparece em Minhas criações e no Mural. Dentro das ferramentas vale a galeria original. |
+| Visionário | Igual ao Arquiteto. |
+| Realizador | Igual ao Arquiteto, em Minhas criações e no Mural. Dentro das ferramentas vale a galeria original. |
 
 ## No código
 

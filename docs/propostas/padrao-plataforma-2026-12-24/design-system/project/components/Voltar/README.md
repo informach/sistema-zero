@@ -11,11 +11,11 @@ Leva para a tela de cima, sempre no alto à esquerda, antes do título.
 
 - **Partes:** Quadrado branco com linha e degrau, seta de haste. Não existe versão redonda, creme, de vidro, em pílula ou só em texto.
 - **Texto:** Na tela aparece só a seta. O leitor de tela diz "Voltar para" e o nome do lugar.
-- **Para todos usarem:** É um link de verdade. No Realizador o desenho tem 40 e a área de toque, 44.
+- **Para todos usarem:** É um link de verdade.
 
 ## O que muda por faixa
 
-Só o tamanho, o canto e o degrau. No Realizador não há degrau.
+Só o tamanho, o canto e o degrau.
 
 ## No código
 

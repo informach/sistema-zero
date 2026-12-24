@@ -19,7 +19,7 @@ Um padrão só para toda a plataforma, com sete tamanhos. A peça, a cor, a pala
 
 ## Letra
 
-- Títulos em Baloo 2, texto e botões em Nunito. No Realizador os títulos também são em Nunito.
+- Títulos em Baloo 2, texto e botões em Nunito, nas sete faixas.
 - Cada faixa tem seis estilos: título, seção, cartão, texto, apoio e botão. Não existe tamanho fora deles.
 - Texto nunca abaixo de 16. Texto de apoio nunca abaixo de 14. Nome da barra do celular nunca abaixo de 12.
 - Frases curtas. Título em até duas linhas, sem corte com reticências.
@@ -27,7 +27,7 @@ Um padrão só para toda a plataforma, com sete tamanhos. A peça, a cor, a pala
 ## Forma
 
 - Tudo o que se toca tem canto redondo, linha e degrau. Ao apertar, a peça desce o tanto do degrau.
-- O canto e o degrau diminuem aos poucos da Faísca ao Realizador, que não tem degrau.
+- O canto e o degrau diminuem aos poucos até o Arquiteto. Dali em diante são os mesmos: nenhuma faixa fica sem cor e sem relevo.
 - Quem navega pelo teclado vê um contorno escuro de 3, afastado 4, em qualquer peça.
 - Um cartão não fica dentro de outro cartão.
 
@@ -35,7 +35,7 @@ Um padrão só para toda a plataforma, com sete tamanhos. A peça, a cor, a pala
 
 - Ícones Lucide, de traço. O traço nunca recebe preenchimento. Só tocar, pausar, parar, estrela, coração, fogo e raio podem ser cheios.
 - Um desenho tem um significado só. O rosto é Carinhas, o quebra-cabeça é Peças.
-- O Zappy é o animado, igual em todo lugar. O desenho 3D antigo não aparece mais.
+- O Zappy é o animado, igual em todo lugar, e aparece nas sete faixas. O desenho 3D antigo não aparece mais.
 - Helena, Júlio, Dedé e Debinha são em flat 2D e ocupam o lugar das crianças genéricas. A Vivi não aparece no Kids.
 - Sem emoji na tela.
 

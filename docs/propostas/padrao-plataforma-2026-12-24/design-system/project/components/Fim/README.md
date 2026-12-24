@@ -15,7 +15,7 @@ Festeja e mostra o próximo passo.
 
 ## O que muda por faixa
 
-A festa diminui aos poucos. No Visionário e no Realizador aparece o resumo do que foi feito.
+A festa diminui aos poucos. Do Visionário em diante aparece o resumo do que foi feito.
 
 ## No código
 
