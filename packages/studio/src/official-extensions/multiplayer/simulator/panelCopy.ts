@@ -77,6 +77,8 @@ const ptBR = {
     'O ambiente Python deste projeto ainda não abre o Multiplayer. Seu projeto foi preservado.',
   'lab.problem.python-pro':
     'No Python, as quatro telas abrem só no modo Blocos ou Ponte. Seu projeto foi preservado.',
+  'lab.problem.pro':
+    'No modo Profissional, as quatro telas e a sala online ainda não abrem. Por enquanto, teste o Multiplayer no modo Blocos ou Ponte. Seu projeto foi preservado.',
   'lab.problem.python-editor':
     'Este editor não tem o ambiente Python para abrir as quatro telas. Seu projeto foi preservado.',
   'lab.problem.python-project': '{reason}',
@@ -288,6 +290,8 @@ const en: Record<SimulatorCopyKey, string> = {
     'The Python environment of this project does not open Multiplayer yet. Your project was kept.',
   'lab.problem.python-pro':
     'In Python, the four screens open only in Blocks or Bridge mode. Your project was kept.',
+  'lab.problem.pro':
+    'In Professional mode, the four screens and the online room do not open yet. For now, test Multiplayer in Blocks or Bridge mode. Your project was kept.',
   'lab.problem.python-editor':
     'This editor has no Python environment to open the four screens. Your project was kept.',
   'lab.problem.python-project': '{reason}',

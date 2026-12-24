@@ -41,6 +41,7 @@ export type LabProblemCode =
   | 'python-screen'
   | 'python-runtime'
   | 'python-pro'
+  | 'pro'
   | 'python-editor'
   | 'python-project'
   | 'python-syntax'
@@ -97,7 +98,10 @@ function isLabEngine(id: unknown): id is LabJavaScriptEngineId {
 
 export type LabSupport =
   | { readonly ok: true; readonly engineId: LabEngineId }
-  | { readonly ok: false; readonly code: 'not-installed' | 'python' | 'python-pro' | 'engine' }
+  | {
+      readonly ok: false
+      readonly code: 'not-installed' | 'python' | 'python-pro' | 'pro' | 'engine'
+    }
 
 /**
  * Decide pelo projeto aberto, sem compilar: clássico, com um motor JavaScript da tabela ou, no
@@ -118,8 +122,10 @@ export function labSupport(project: {
     if (!roles.ok || !isLabPythonEngine(roles.primaryId)) return { ok: false, code: 'python' }
     return { ok: true, engineId: roles.primaryId }
   }
-  if (project.kind === 'pro' || !roles.ok || !isLabEngine(roles.primaryId))
-    return { ok: false, code: 'engine' }
+  // MP-44: o Pro JavaScript já tem o descritor das cópias (`modes/pro/multiplayerDescriptor.ts`),
+  // mas as quatro telas e a sala online ainda montam só o documento do Clássico (MP-50).
+  if (project.kind === 'pro') return { ok: false, code: 'pro' }
+  if (!roles.ok || !isLabEngine(roles.primaryId)) return { ok: false, code: 'engine' }
   return { ok: true, engineId: roles.primaryId }
 }
 

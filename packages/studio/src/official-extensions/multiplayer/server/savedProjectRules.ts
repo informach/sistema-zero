@@ -24,6 +24,7 @@ import type {
 } from '@sistemazero/core/multiplayer'
 import { ZodError } from 'zod'
 import { ProjectDocumentError } from '../../../core/projectDocumentGuards'
+import { resolveProMultiplayerDescriptor } from '../../../modes/pro/multiplayerDescriptor'
 import type { ServerPythonParser } from '../../../python/language/serverSyntaxError'
 import { prepareEditableStudioProject } from '../../../state/editableProjectValidation'
 import type { World3dPublishedMap } from '../../world-3d/multiplayerMap'
@@ -129,6 +130,21 @@ export async function compileSavedMultiplayerProject(
   signal.throwIfAborted()
   if (!project) return { ok: false, reason: 'document' }
   const support = labSupport(project)
+  if (support.ok === false && support.code === 'pro') {
+    // MP-44: o motivo do Pro JavaScript vai no detalhe: as cópias conferidas pelos bytes, ou a
+    // sala que ainda não apresenta o jogo Pro (MP-50). Nenhuma regra sai.
+    const pro = resolveProMultiplayerDescriptor(
+      'tree' in project ? project.tree : undefined,
+      project,
+    )
+    return {
+      ok: false,
+      reason: 'engine',
+      detail: pro.ok
+        ? 'A sala online ainda não apresenta o jogo do modo Profissional.'
+        : pro.diagnostics.map((item) => item.message).join(' '),
+    }
+  }
   if (!support.ok)
     return {
       ok: false,
