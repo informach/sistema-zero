@@ -43,6 +43,9 @@ test('importação pendente usa os campos e o callback atuais, sem desfazer outr
     if (!input) throw new Error('Upload ausente')
     Object.defineProperty(input, 'files', { configurable: true, value: [file] })
     await act(async () => input.dispatchEvent(new Event('change', { bubbles: true })))
+    const messages = host.querySelectorAll('[role="status"]')
+    expect(messages).toHaveLength(1)
+    expect(messages[0]?.textContent).toBe('Conferindo o projeto…')
     value = { ...value, stage: { width: 640, height: 360 } }
     version = 'depois'
     await act(async () => render())
@@ -100,6 +103,9 @@ test('formulário importa, preserva o projeto diante de erro e configura alvos m
     await upload('{')
     expect(host.querySelector('[role="alert"]')?.textContent).toContain('JSON')
     expect(value.project).toBe(saved)
+    expect(host.querySelector('[role="status"]')?.textContent).toBe(
+      `Projeto carregado: ${project.name}`,
+    )
     const select = host.querySelector('select')
     if (!select) throw new Error('Critério ausente')
     await act(async () => {
