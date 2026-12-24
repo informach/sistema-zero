@@ -257,14 +257,14 @@
     },
     {
       "key": "video-parte-2",
-      "plannedVideo": "Título: O sapo pede ajuda\n\nUma história grande a gente monta em pedaços. O primeiro pedaço é o sapo pedindo ajuda. Eu escolho o sapo. Abro Cena Viva. Ponho o Ao tocar. Um Som, para ele chamar. E este é o Enviar: ele manda uma figura para os outros. Eu escolho o coração. Rodar, e toco no sapo. O coração saiu. O robô fez alguma coisa? Ainda não. Ninguém está esperando o coração. Agora é a sua vez! Escolha o sapo. Toque em Cena Viva para abrir as gavetas. Na gaveta amarela, toque no Ao tocar. Na rosa, toque no Som. Na verde, toque no Enviar. Mude a figura para o coração. Aperte Rodar. Depois, toque no sapo do palco. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a06-p02). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-resgate-do-sapo.storyboard.md."
+      "plannedVideo": "Título: O sapo pede ajuda\n\nUma história grande a gente monta em pedaços. O primeiro pedaço é o sapo pedindo ajuda. Eu escolho o sapo. Ponho o Ao tocar. Um Som, para ele chamar. E este é o Enviar: ele manda uma figura para os outros. Eu escolho o coração. Rodar, e toco no sapo. O coração saiu. O robô fez alguma coisa? Ainda não. Ninguém está esperando o coração. Agora é a sua vez! Escolha o sapo. Na gaveta amarela, toque no Ao tocar. Na rosa, toque no Som. Na verde, toque no Enviar. Mude a figura para o coração. Aperte Rodar. Depois, toque no sapo do palco. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a06-p02). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-resgate-do-sapo.storyboard.md."
     },
     {
       "key": "ponte-parte-2",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Escolha o sapo. Toque em Cena Viva para abrir as gavetas. Ponha o Ao tocar, o Som e, em Cena, o Enviar. Troque a figura para o coração. Aperte Rodar e toque no sapo. Funcionou? Toque em Verificar projeto."
+        "text": "Escolha o sapo. Em Quando, toque no Ao tocar. Ponha o Som e, em Cena, o Enviar. Troque a figura para o coração. Aperte Rodar e toque no sapo. Funcionou? Toque em Verificar projeto."
       }
     },
     {

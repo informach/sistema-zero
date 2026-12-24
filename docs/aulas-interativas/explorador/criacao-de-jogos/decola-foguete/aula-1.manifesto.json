@@ -314,14 +314,14 @@
     },
     {
       "key": "video-parte-2",
-      "plannedVideo": "Título: Começa no escuro\n\nA nossa mesa está vazia, e a luz está acesa. Eu escolho a lâmpada. Abro Cena Viva. Pego o Começar. Na gaveta roxa está o Acender. Ele tem duas figuras: a lâmpada acesa e a apagada. Eu escolhi a apagada. Como o jogo vai começar? Tudo escuro! Agora é a sua vez! Escolha a lâmpada. Toque em Cena Viva para abrir as gavetas. Na gaveta amarela, toque no Começar. Na gaveta roxa, toque no Acender. Mude para a lâmpada apagada. Aperte Rodar. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a05-p02). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/decola-foguete.storyboard.md."
+      "plannedVideo": "Título: Começa no escuro\n\nA nossa mesa está vazia, e a luz está acesa. Eu escolho a lâmpada. Pego o Começar. Na gaveta roxa está o Acender. Ele tem duas figuras: a lâmpada acesa e a apagada. Eu escolhi a apagada. Como o jogo vai começar? Tudo escuro! Agora é a sua vez! Escolha a lâmpada. Na gaveta amarela, toque no Começar. Na gaveta roxa, toque no Acender. Mude para a lâmpada apagada. Aperte Rodar. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a05-p02). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/decola-foguete.storyboard.md."
     },
     {
       "key": "ponte-parte-2",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Escolha a lâmpada. Toque em Cena Viva para abrir as gavetas. Ponha o Começar e, em Jeito, o Acender. Toque na lâmpada do bloco e escolha a apagada. Aperte Rodar. Funcionou? Toque em Verificar projeto."
+        "text": "Escolha a lâmpada. Em Quando, toque no Começar. Em Jeito, toque no Acender. Toque na lâmpada do bloco e escolha a apagada. Aperte Rodar. Funcionou? Toque em Verificar projeto."
       }
     },
     {

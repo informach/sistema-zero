@@ -30,12 +30,12 @@ Duração estimada: 47 s (pela fala) · Elenco: Helena, Zappy, Dedé criança ·
 
 ## Clipe criacao-de-jogos-explorador-a01-p02 · A primeira ordem
 
-Duração estimada: 52 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
+Duração estimada: 48 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Agora o jogo é nosso, e a mesa está vazia.” | detalhe | O Estúdio inteiro: a coluna da esquerda, a mesa vazia no meio e o palco à direita. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 2 | “Os blocos moram aqui, em Cena Viva.” | detalhe | A mão toca na linha amarela Cena Viva, na coluna da esquerda. As gavetas coloridas aparecem embaixo dela. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 2 | “Os blocos moram nestas gavetas coloridas.” | detalhe | As gavetas da coluna da esquerda ganham um contorno, uma de cada vez: Quando, Mover e Som. Ninguém toca nelas. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
 | 3 | “O primeiro bloco é o Começar, na gaveta amarela.” | detalhe | A mão abre a gaveta amarela, Quando, e toca no bloco Começar. Ele aparece na mesa, com o robô dentro. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
 | 4 | “Na gaveta azul mora o Andar.” | detalhe | A mão abre a gaveta azul, Mover, e toca no bloco Andar. Ele encaixa embaixo do programa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
 | 5 | “A seta diz para que lado. O número diz quantas casas.” | detalhe | A seta do bloco ganha um contorno e, depois, o número 1. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
@@ -43,16 +43,15 @@ Duração estimada: 52 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 | 7 | “Eu escolho para cima!” | detalhe | A mão toca na seta do bloco. A cruz de setas abre, e ela toca na que aponta para cima. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
 | 8 | “Rodar! O robô subiu uma casa.” | próximo | A mão toca em Rodar. O robô sobe uma casa, e o bloco Andar acende junto. | só a voz da Helena | Estúdio | mostrar o resultado no palco |
 | 9 | “Agora é a sua vez!” | detalhe | O robô volta ao começo e a mesa fica vazia, como a da criança. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 10 | “Toque em Cena Viva para abrir as gavetas.” | detalhe | A mão toca na linha amarela Cena Viva, na coluna da esquerda. As gavetas coloridas aparecem embaixo dela. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 11 | “Na gaveta amarela, toque no Começar.” | detalhe | A mão abre a gaveta amarela, Quando, e toca no bloco Começar. Ele aparece na mesa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 12 | “Na azul, toque no Andar.” | detalhe | A mão abre a gaveta azul, Mover, e toca no bloco Andar. Ele encaixa embaixo do programa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 13 | “Mude a seta para cima.” | detalhe | A mão toca na seta do bloco e escolhe a que aponta para cima. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 14 | “Aperte Rodar.” | detalhe | A mão toca em Rodar, o botão verde em cima do palco. O robô sobe uma casa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 15 | “Toque em Verificar projeto.” | próximo | A câmera acompanha a mão até Verificar projeto, à direita na faixa Objetivos do projeto, embaixo do editor. A mão toca o botão. | só a voz da Helena | Estúdio | como terminar a parte |
+| 10 | “Na gaveta amarela, toque no Começar.” | detalhe | A mão abre a gaveta amarela, Quando, e toca no bloco Começar. Ele aparece na mesa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 11 | “Na azul, toque no Andar.” | detalhe | A mão abre a gaveta azul, Mover, e toca no bloco Andar. Ele encaixa embaixo do programa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 12 | “Mude a seta para cima.” | detalhe | A mão toca na seta do bloco e escolhe a que aponta para cima. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 13 | “Aperte Rodar.” | detalhe | A mão toca em Rodar, o botão verde em cima do palco. O robô sobe uma casa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 14 | “Toque em Verificar projeto.” | próximo | A câmera acompanha a mão até Verificar projeto, à direita na faixa Objetivos do projeto, embaixo do editor. A mão toca o botão. | só a voz da Helena | Estúdio | como terminar a parte |
 
 **Termina em:** o resultado no palco e Verificar projeto em destaque, à direita na faixa Objetivos do projeto.
 
-**Acervo usado:** `mesa`, `entrada-cena-viva`, `gaveta-quando`, `gaveta-mover`, `bloco-andar`, `menu-de-setas`, `robo`, `botao-rodar`, `botao-verificar`, `mao-crianca`.
+**Acervo usado:** `mesa`, `gavetas`, `gaveta-quando`, `gaveta-mover`, `bloco-andar`, `menu-de-setas`, `robo`, `botao-rodar`, `botao-verificar`, `mao-crianca`.
 
 ## Clipe criacao-de-jogos-explorador-a01-p03 · Por cima do cachorro
 

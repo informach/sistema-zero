@@ -300,8 +300,10 @@ export interface StudioCommonProps {
    * Multiplayer instalado no projeto e o adaptador `multiplayerOnline`. O host só liga com o
    * Multiplayer aberto para as famílias e a chave "Abrir salas com os jogos que criou" do
    * responsável; quem decide se a sala abre é o servidor. Sem o laboratório da equipe. Latchado.
+   * `'school'` (Multiplayer na escola): a mesma aba como "Jogar com a turma" no Estúdio da aula do
+   * tablet, sem convite (a sala aparece para os colegas da turma); o host liga com o combinado.
    */
-  multiplayerRooms?: 'child'
+  multiplayerRooms?: 'child' | 'school'
   /**
    * Sala ONLINE do laboratório (Etapa 6.4): as rotas do BFF do host para abrir a sala do projeto
    * salvo e entrar com o código. Só vale com `multiplayerLab` (ou `multiplayerRooms`); latchado. Sem ele, a

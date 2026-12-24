@@ -9,10 +9,10 @@ Segue a MP-54 do subplano
 - **Onde:** worktree `D:/sz-mp-mp54-20261224`, branch `feat/multiplayer-mp54-capacidade-20261224`,
   base origin/staging `a59c1a4f7a` (e a staging juntada depois, `git merge origin/staging`).
 - **SHA qualificado:** {{SHA}} (ref `{{REF}}`), CI completo {{RUN}}.
-- **Migration:** `packages/multiplayer/migrations/0025_capacidade_e_custo.sql`, gerada pelo
+- **Migration:** `packages/multiplayer/migrations/0027_capacidade_e_custo.sql`, gerada pelo
   `db:generate` oficial (a tabela `capacity_usage_hourly`, arquivo de schema próprio
-  `schema-operations.ts` somado ao `drizzle.config.ts`). ⚠️ A escola também vai criar migrations no
-  mesmo journal (0025/0026): quem integrar por último regenera as suas depois das da outra, sem
+  `schema-operations.ts` somado ao `drizzle.config.ts`). Nasceu como 0025; a escola entrou antes na
+  staging com a 0025 e a 0026, e a minha foi apagada e gerada de novo depois das dela (0027), sem
   `when` à mão.
 - **Variáveis novas (declaradas, não criadas no painel):** `MP_MAX_ACTIVE_ROOMS` e
   `MP_MONTHLY_BUDGET_BRL`, só no serviço `multiplayer` (staging).

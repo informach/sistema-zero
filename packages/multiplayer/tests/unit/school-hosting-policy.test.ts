@@ -9,7 +9,11 @@ import { RoomRightsService } from '../../src/application/rooms/room-rights.servi
 import type { OpenedRoom } from '../../src/application/rooms/room-runtime.store'
 import { type MultiplayerActor, seatSessionOf } from '../../src/domain/actor'
 import type { HostingDecision, HostingPolicy } from '../../src/domain/ports/hosting-policy.port'
-import { type SchoolPlay, SchoolPlayUnavailable } from '../../src/domain/ports/school-play.port'
+import {
+  type SchoolPlay,
+  SchoolPlayUnavailable,
+  type SchoolStandingProof,
+} from '../../src/domain/ports/school-play.port'
 import { InstitutionsSchoolPlay } from '../../src/infrastructure/policy/institutions-school-play'
 import {
   SCHOOL_PROOF_TTL_MS,
@@ -59,6 +63,17 @@ const origin = (profileId: string): RoomOrigin => ({
   profileId,
   audience: 'kids',
 })
+/** O rascunho do bloco do Estúdio da aula (Multiplayer na escola). */
+const draftOrigin = (profileId: string, institutionId = SCHOOL, classId = CLASS_A): RoomOrigin => ({
+  kind: 'school-lesson-draft',
+  institutionId,
+  classId,
+  lessonId: '88888888-8888-4888-a888-888888888888',
+  blockId: '99999999-9999-4999-a999-999999999999',
+  revision: 3,
+  sourceHash: 'c'.repeat(64),
+  profileId,
+})
 const classRoom = (classId = CLASS_A, institutionId = SCHOOL) => ({
   roomId: '77777777-7777-4777-a777-777777777777',
   origin: origin(BRUNO),
@@ -66,7 +81,10 @@ const classRoom = (classId = CLASS_A, institutionId = SCHOOL) => ({
   school: { institutionId, classId },
 })
 
-const allowed = (classId = CLASS_A, endsInMs = 3 * 3_600_000): SchoolRoomStanding => ({
+const allowed = (
+  classId = CLASS_A,
+  endsInMs = 3 * 3_600_000,
+): Extract<SchoolRoomStanding, { allowed: true }> => ({
   allowed: true,
   classId,
   className: '5º A',
@@ -339,18 +357,144 @@ describe('a regra de entrada na sala da turma', () => {
     ).toEqual({ allowed: false, reason: 'SERVICE_UNAVAILABLE' })
   })
 
-  test('abrir sala pelo crachá segue fechado (a origem da escola espera a aprovação)', async () => {
+  test('o crachá não abre sala com o projeto de casa nem com rascunho de outro aluno ou escola', async () => {
     const base = familyPolicy()
     const policy = new SchoolHostingPolicy({ base, school: playWith(allowed()).play })
+    for (const [actor, roomOrigin] of [
+      // O projeto salvo na conta (de casa) nunca vira sala da escola.
+      [schoolActor(BRUNO), origin(BRUNO)],
+      // O rascunho de outro aluno, ou de outra escola, também não.
+      [schoolActor(BRUNO), draftOrigin(JULIA)],
+      [schoolActor(BRUNO), draftOrigin(BRUNO, OTHER_SCHOOL)],
+    ] as const)
+      expect(
+        await policy.authorizeRoom({
+          actor,
+          origin: roomOrigin,
+          language: 'javascript',
+          now: NOW,
+        }),
+      ).toEqual({ allowed: false, reason: 'HOSTING_UNAVAILABLE' })
+    // O rascunho da aula nunca abre a sala da família (nem pergunta à regra da família).
     expect(
       await policy.authorizeRoom({
-        actor: schoolActor(BRUNO),
-        origin: origin(BRUNO),
+        actor: familyChild,
+        origin: draftOrigin(JULIA),
         language: 'javascript',
         now: NOW,
       }),
     ).toEqual({ allowed: false, reason: 'HOSTING_UNAVAILABLE' })
     expect(base.calls).toEqual([])
+  })
+
+  test('abrir com o próprio rascunho exige a turma de agora: combinado, matrícula e sessão', async () => {
+    for (const [answer, reason] of [
+      [{ allowed: false, reason: 'switched_off' }, 'SPACE_FORBIDDEN'],
+      [{ allowed: false, reason: 'not_enrolled' }, 'SPACE_FORBIDDEN'],
+      [{ allowed: false, reason: 'session_ended' }, 'ACCESS_ENDED'],
+      [allowed(CLASS_A, -1), 'ACCESS_ENDED'],
+      [new SchoolPlayUnavailable('down'), 'SERVICE_UNAVAILABLE'],
+    ] as const) {
+      const policy = new SchoolHostingPolicy({
+        base: familyPolicy(),
+        school: playWith(answer).play,
+      })
+      expect(
+        await policy.authorizeRoom({
+          actor: schoolActor(BRUNO),
+          origin: draftOrigin(BRUNO),
+          language: 'javascript',
+          now: NOW,
+        }),
+      ).toEqual({ allowed: false, reason })
+    }
+    // A cópia de outra turma (o aluno mudou de turma depois de copiar): a sala não nasce.
+    const moved = new SchoolHostingPolicy({
+      base: familyPolicy(),
+      school: playWith(allowed()).play,
+    })
+    expect(
+      await moved.authorizeRoom({
+        actor: schoolActor(BRUNO),
+        origin: draftOrigin(BRUNO, SCHOOL, CLASS_B),
+        language: 'javascript',
+        now: NOW,
+      }),
+    ).toEqual({ allowed: false, reason: 'SPACE_FORBIDDEN' })
+    const none = new SchoolHostingPolicy({ base: familyPolicy() })
+    expect(
+      await none.authorizeRoom({
+        actor: schoolActor(BRUNO),
+        origin: draftOrigin(BRUNO),
+        language: 'javascript',
+        now: NOW,
+      }),
+    ).toEqual({ allowed: false, reason: 'SERVICE_UNAVAILABLE' })
+  })
+
+  test('com o próprio rascunho e a turma de agora, a sala nasce com a turma e o apelido', async () => {
+    const base = familyPolicy()
+    const { play, asked } = playWith({ ...allowed(CLASS_A), label: 'Bruno T.' })
+    const policy = new SchoolHostingPolicy({ base, school: play })
+    const decision = await policy.authorizeRoom({
+      actor: schoolActor(BRUNO),
+      origin: draftOrigin(BRUNO),
+      language: 'python',
+      now: NOW,
+    })
+    expect(decision).toMatchObject({
+      allowed: true,
+      accessEnd: new Date(NOW.getTime() + SCHOOL_PROOF_TTL_MS),
+      recheckAt: new Date(NOW.getTime() + SCHOOL_RECHECK_INTERVAL_MS),
+      school: { institutionId: SCHOOL, classId: CLASS_A, label: 'Bruno T.' },
+    })
+    expect(asked).toEqual([{ institutionId: SCHOOL, profileId: BRUNO, sessionId: SESSION }])
+    expect(base.calls).toEqual([])
+  })
+})
+
+describe('abrir a sala da turma com uma consulta só', () => {
+  test('a resposta que a fonte da cópia obteve vale só para a mesma sessão, e decide igual', async () => {
+    const proof: SchoolStandingProof = {
+      institutionId: SCHOOL,
+      profileId: BRUNO,
+      sessionId: SESSION,
+      standing: allowed(CLASS_A),
+    }
+    const { play, asked } = playWith(allowed(CLASS_A))
+    const policy = new SchoolHostingPolicy({ base: familyPolicy(), school: play })
+    const open = (schoolStanding: typeof proof, origin = draftOrigin(BRUNO)) =>
+      policy.authorizeRoom({
+        actor: schoolActor(BRUNO),
+        origin,
+        language: 'javascript',
+        now: NOW,
+        schoolStanding,
+      })
+    expect(await open(proof)).toMatchObject({ allowed: true, school: { classId: CLASS_A } })
+    expect(asked).toEqual([])
+    // A mesma resposta não abre a cópia de outra turma nem com o tempo do tablet acabado.
+    expect(await open(proof, draftOrigin(BRUNO, SCHOOL, CLASS_B))).toEqual({
+      allowed: false,
+      reason: 'SPACE_FORBIDDEN',
+    })
+    expect(await open({ ...proof, standing: allowed(CLASS_A, -1) })).toEqual({
+      allowed: false,
+      reason: 'ACCESS_ENDED',
+    })
+    expect(await open({ ...proof, standing: { allowed: false, reason: 'switched_off' } })).toEqual({
+      allowed: false,
+      reason: 'SPACE_FORBIDDEN',
+    })
+    expect(asked).toEqual([])
+    // De outra sessão, outro aluno ou outra escola: a regra pergunta de novo.
+    for (const other of [
+      { ...proof, sessionId: JULIA },
+      { ...proof, profileId: JULIA },
+      { ...proof, institutionId: OTHER_SCHOOL },
+    ])
+      await open(other)
+    expect(asked).toHaveLength(3)
   })
 })
 

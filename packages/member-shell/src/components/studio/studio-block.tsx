@@ -604,6 +604,9 @@ function LessonStudioBlockView({
   const [restartNote, setRestartNote] = useState<string | null>(null)
 
   const isProLesson = content.initialProject.kind === 'pro'
+  // Multiplayer na escola: a aba "Jogar com a turma" no Estúdio da aula do tablet (o combinado da
+  // turma ligado). O Pro não abre a sala online.
+  const schoolMultiplayer = isProLesson ? undefined : player?.schoolMultiplayer
 
   const proRuntime = useMemo<StudioProRuntimeAdapter | undefined>(() => {
     if (!isProLesson || !player?.courseSlug || !lessonId) return undefined
@@ -1595,6 +1598,9 @@ function LessonStudioBlockView({
             onCloudSync={lessonId ? openSync : undefined}
             persistence={persistence}
             blockUnloadWhenDirty={false}
+            {...(schoolMultiplayer
+              ? { multiplayerRooms: 'school' as const, multiplayerOnline: schoolMultiplayer }
+              : {})}
           />
         ) : seedLoadFailed && !seedLoadFailure?.storageRecovery && !seedLoadFailure?.recovery ? (
           // Sem cópia a recuperar: na Faísca, a peça "não abriu" (estados da Faísca, 16/12/2026).

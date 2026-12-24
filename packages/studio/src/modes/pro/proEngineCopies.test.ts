@@ -1,13 +1,25 @@
 import { expect, test } from 'bun:test'
-import { studioProDigest } from '@sistemazero/core/studio/pro-revision'
+import {
+  parseStudioBuildSubmission,
+  verifyStudioBuildPlatformFiles,
+} from '@sistemazero/core/studio/build-contract'
+import {
+  createStudioProRevision,
+  parseStudioProRevision,
+  studioProDigest,
+  verifyStudioProPlatformFiles,
+} from '@sistemazero/core/studio/pro-revision'
+import { proMultiplayerCopyPaths } from './multiplayerDescriptor'
 import {
   classifyProEngineCopy,
   currentProEngineCopies,
+  currentProEngineVariantCopies,
   PRO_ENGINE_COPIES,
   PRO_ENGINE_EXTENSION_IDS,
   PRO_ENGINE_VARIANTS,
   type ProEngineInventory,
   proEngineCopyPath,
+  proEngineRevisionFiles,
   proEngineUpdatePlan,
 } from './proEngineCopies'
 
@@ -66,3 +78,51 @@ test('a cópia é de agora, de uma versão publicada (na mesma variante) ou edit
     },
   ])
 })
+
+for (const id of ['game-3d', 'game-3d-advanced', 'world-3d'] as const) {
+  test(`a revisão e o build reconhecem só a cópia intacta de ${id} no caminho da conversão`, async () => {
+    const path = proMultiplayerCopyPaths(id).engine
+    const other = proMultiplayerCopyPaths(id === 'world-3d' ? 'game-3d' : 'world-3d').engine
+    const platformFiles = await proEngineRevisionFiles([path, proEngineCopyPath('game-2d')])
+    const variants = await currentProEngineVariantCopies(id)
+    expect(variants.length).toBe(id === 'game-3d' ? 4 : 2)
+    for (const { content } of variants) {
+      const files = { 'index.html': '<canvas></canvas>', [path]: content }
+      const source = {
+        version: 1 as const,
+        projectId: 'jogo-convertido',
+        templateId: 'vanilla-vite',
+        devScript: 'dev',
+        files,
+        directories: ['src', 'src/converted', 'src/converted/sz-ext'],
+        assets: '{}',
+        assetFiles: {},
+      }
+      expect((await verifyStudioProPlatformFiles(files, platformFiles)).get(path)).toBe(content)
+      const revision = await createStudioProRevision(source, { platformFiles })
+      expect((await parseStudioProRevision(JSON.parse(JSON.stringify(revision)))).hash).toBe(
+        revision.hash,
+      )
+      const build = {
+        executionId: 'lesson-1234567890abcdef',
+        templateId: source.templateId,
+        parentOrigin: 'https://kids.test',
+        files,
+      }
+      const proof = await verifyStudioBuildPlatformFiles(build)
+      expect(proof.get(path)).toBe(content)
+      expect(parseStudioBuildSubmission(build, proof).files[path]).toBe(content)
+      for (const changed of [{ [path]: `${content} ` }, { [other]: content }]) {
+        const altered = { ...build, files: { 'index.html': '<canvas></canvas>', ...changed } }
+        const rejected = await verifyStudioBuildPlatformFiles(altered)
+        expect(rejected.size).toBe(0)
+        if (id === 'world-3d') {
+          expect(() => parseStudioBuildSubmission(altered, rejected)).toThrow('tamanho permitido')
+          await expect(
+            createStudioProRevision({ ...source, files: altered.files }, { platformFiles }),
+          ).rejects.toThrow('limites de arquivos')
+        }
+      }
+    }
+  })
+}

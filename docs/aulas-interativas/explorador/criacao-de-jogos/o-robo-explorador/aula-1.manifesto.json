@@ -215,14 +215,14 @@
     },
     {
       "key": "video-parte-2",
-      "plannedVideo": "Título: A primeira ordem\n\nAgora o jogo é nosso, e a mesa está vazia. Os blocos moram aqui, em Cena Viva. O primeiro bloco é o Começar, na gaveta amarela. O robô está dentro dele: este programa é do robô. Na gaveta azul mora o Andar. A seta diz para que lado. O número diz quantas casas. O cachorro está dormindo logo ali na frente. Para que lado o robô vai primeiro? Eu escolho para cima! Rodar! O robô subiu uma casa. Agora é a sua vez! Toque em Cena Viva para abrir as gavetas. Na gaveta amarela, toque no Começar. Na azul, toque no Andar. Mude a seta para cima. Aperte Rodar. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a01-p02). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-robo-explorador.storyboard.md."
+      "plannedVideo": "Título: A primeira ordem\n\nAgora o jogo é nosso, e a mesa está vazia. Os blocos moram nestas gavetas coloridas. O primeiro bloco é o Começar, na gaveta amarela. O robô está dentro dele: este programa é do robô. Na gaveta azul mora o Andar. A seta diz para que lado. O número diz quantas casas. O cachorro está dormindo logo ali na frente. Para que lado o robô vai primeiro? Eu escolho para cima! Rodar! O robô subiu uma casa. Agora é a sua vez! Na gaveta amarela, toque no Começar. Na azul, toque no Andar. Mude a seta para cima. Aperte Rodar. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a01-p02). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-robo-explorador.storyboard.md."
     },
     {
       "key": "ponte-parte-2",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Toque em Cena Viva para abrir as gavetas. Em Quando, toque no Começar. Em Mover, toque no Andar. Troque a seta para cima. Aperte Rodar. Funcionou? Toque em Verificar projeto."
+        "text": "Em Quando, toque no Começar. Em Mover, toque no Andar. Troque a seta para cima. Aperte Rodar. Funcionou? Toque em Verificar projeto."
       }
     },
     {

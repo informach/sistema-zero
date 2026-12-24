@@ -1,6 +1,9 @@
 import { randomUUID } from 'node:crypto'
 import { type PublicationBinding, parseMultiplayerManifest } from '@sistemazero/core/multiplayer'
-import type { PublicationRoomRequest } from '@sistemazero/multiplayer-client/room-protocol'
+import type {
+  PublicationRoomRequest,
+  RoomOriginRequest,
+} from '@sistemazero/multiplayer-client/room-protocol'
 import { type CapacityNode, CapacityPolicy } from '../../src/application/operations/capacity-policy'
 import { RoomService } from '../../src/application/rooms/room.service'
 import type { MultiplayerActor } from '../../src/domain/actor'
@@ -126,6 +129,54 @@ export function testCapacity(
   })
   const node: CapacityNode = { state: 'ready', roomSlots: 1_000_000, memory: null, ...options.node }
   return { policy, node: () => node }
+}
+
+/**
+ * Fonte de TESTE do rascunho da aula da escola (Multiplayer na escola): devolve o rascunho do aluno
+ * da sessão do crachá, como a fonte confiável faria depois de conferir as chaves e os bytes. Fora
+ * da sessão do crachá, recusa como a fonte real.
+ */
+export class RegisteredSchoolDrafts implements RoomOriginResolver {
+  /** A turma de agora de cada aluno (a fonte real pergunta ao serviço das escolas). */
+  constructor(private readonly classOf: (profileId: string) => string | null = () => null) {}
+  request(overrides: { lessonId?: string; blockId?: string; revision?: number } = {}) {
+    return {
+      kind: 'school-lesson-draft' as const,
+      lessonId: overrides.lessonId ?? randomUUID(),
+      blockId: overrides.blockId ?? randomUUID(),
+      revision: overrides.revision ?? 1,
+      generationCreatedAt: '2026-12-05T12:00:00.123456Z',
+      source: { url: 'https://ugc.test/rascunho' },
+      parts: [],
+    }
+  }
+  async resolve(input: {
+    readonly actor: MultiplayerActor
+    readonly origin: RoomOriginRequest
+  }): Promise<RoomOriginResolution> {
+    const { actor, origin } = input
+    if (origin.kind !== 'school-lesson-draft') return { ok: false, reason: 'OWNERSHIP_UNRESOLVED' }
+    if (!actor.school) return { ok: false, reason: 'HOSTING_UNAVAILABLE' }
+    const classId = this.classOf(actor.subjectId.toLowerCase())
+    if (!classId) return { ok: false, reason: 'SPACE_FORBIDDEN' }
+    return {
+      ok: true,
+      room: {
+        origin: {
+          kind: 'school-lesson-draft',
+          institutionId: actor.school.institutionId,
+          classId,
+          lessonId: origin.lessonId.toLowerCase(),
+          blockId: origin.blockId.toLowerCase(),
+          revision: origin.revision,
+          sourceHash: 'e'.repeat(64),
+          profileId: actor.subjectId.toLowerCase(),
+        },
+        ownershipReceiptHash: null,
+        manifest,
+      },
+    }
+  }
 }
 
 export function roomService(

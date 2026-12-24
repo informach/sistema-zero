@@ -87,7 +87,7 @@ A borda conta as recusas de propósito por marcador em `gateway_planned_pause_to
 pseudônimo (`p_` + HMAC com chave que nasce com o processo e não sai dele) e os campos redigidos
 (token, consulta de endereço, e-mail, nome e ids soltos no texto).
 
-**Consumo por hora** (`multiplayer.capacity_usage_hourly`, migration 0025): CPU e memória do
+**Consumo por hora** (`multiplayer.capacity_usage_hourly`, migration 0027): CPU e memória do
 contêiner (cgroup, GB-segundo como o provedor cobra), bytes às telas (estado e jogo da sala), bytes
 e gravações do diário, bytes de log e as recusas por causa. Somado entre os nós, sem sala, pessoa
 nem nó. Fica 13 meses.

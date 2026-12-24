@@ -246,14 +246,14 @@
     },
     {
       "key": "video-parte-2",
-      "plannedVideo": "Título: Sobe!\n\nEsta é a nossa mesa 3D. Eu escolho o foguete. Abro Cena Viva. Pego o Começar. E o Andar. Olha quantas setas! Lados, frente, trás, subir e descer. Eu escolho subir e troco o número para dois. Se o foguete sobe, a sombra dele fica onde? A sombra continua na mesa. Assim a gente sabe em que casa ele está. Agora é a sua vez! Escolha o foguete. Toque em Cena Viva para abrir as gavetas. Na gaveta amarela, toque no Começar. Na azul, toque no Andar. Mude a seta para subir. Mude o número para dois. Aperte Rodar. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a07-p02). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-foguete-na-mesa-3d.storyboard.md."
+      "plannedVideo": "Título: Sobe!\n\nEsta é a nossa mesa 3D. Eu escolho o foguete. Pego o Começar. E o Andar. Olha quantas setas! Lados, frente, trás, subir e descer. Eu escolho subir e troco o número para dois. Se o foguete sobe, a sombra dele fica onde? A sombra continua na mesa. Assim a gente sabe em que casa ele está. Agora é a sua vez! Escolha o foguete. Na gaveta amarela, toque no Começar. Na azul, toque no Andar. Mude a seta para subir. Mude o número para dois. Aperte Rodar. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a07-p02). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-foguete-na-mesa-3d.storyboard.md."
     },
     {
       "key": "ponte-parte-2",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Escolha o foguete. Toque em Cena Viva para abrir as gavetas. Ponha o Começar e o Andar. Troque a seta para subir e o número para dois. Aperte Rodar. Funcionou? Toque em Verificar projeto."
+        "text": "Escolha o foguete. Em Quando, toque no Começar. Em Mover, toque no Andar. Troque a seta para subir e o número para dois. Aperte Rodar. Funcionou? Toque em Verificar projeto."
       }
     },
     {

@@ -1097,6 +1097,8 @@ describe('MP-20: configuração da borda do Multiplayer', () => {
     }
     const room = randomUUID()
     const allowed = [
+      // Abrir a sala da turma (o serviço só aceita o rascunho da aula do crachá).
+      ['POST', '/multiplayer/v1/rooms'],
       ['GET', '/multiplayer/v1/school/class-rooms'],
       ['POST', `/multiplayer/v1/school/rooms/${room}/requests`],
       ['GET', `/multiplayer/v1/school/rooms/${room}/outcome`],
@@ -1118,7 +1120,6 @@ describe('MP-20: configuração da borda do Multiplayer', () => {
         ok: true,
       })
     for (const path of [
-      '/multiplayer/v1/rooms',
       `/multiplayer/v1/rooms/${room}/invitations`,
       '/multiplayer/v1/invitations/resolve',
       '/multiplayer/v1/invitations/request',
@@ -1134,6 +1135,8 @@ describe('MP-20: configuração da borda do Multiplayer', () => {
           method,
           ok: false,
         })
+    // Listar salas não existe para o crachá.
+    expect(kidsMayAccess(claim, '/multiplayer/v1/rooms', 'GET', room)).toBe(false)
     // O método trocado também fecha.
     for (const [method, path] of allowed)
       expect(kidsMayAccess(claim, path, method === 'GET' ? 'POST' : 'GET', room)).toBe(false)

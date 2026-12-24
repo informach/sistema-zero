@@ -295,14 +295,14 @@
     },
     {
       "key": "video-parte-3",
-      "plannedVideo": "Título: O desenho entra no jogo\n\nOlha quem chegou ao palco: o seu desenho! Aqui eu uso o meu. No seu Estúdio aparece o que você desenhou. Eu escolho o personagem. Abro Cena Viva. Ponho o Ao tocar. E o Andar. A cada toque, quantas casas ele anda? Uma! E lá vai ele. Agora é a sua vez! Escolha o seu personagem. Toque em Cena Viva para abrir as gavetas. Na gaveta amarela, toque no Ao tocar. Na azul, toque no Andar. Aperte Rodar. Depois, toque no seu desenho. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a08-p03). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/meu-jogo-de-explorador.storyboard.md."
+      "plannedVideo": "Título: O desenho entra no jogo\n\nOlha quem chegou ao palco: o seu desenho! Aqui eu uso o meu. No seu Estúdio aparece o que você desenhou. Eu escolho o personagem. Ponho o Ao tocar. E o Andar. A cada toque, quantas casas ele anda? Uma! E lá vai ele. Agora é a sua vez! Escolha o seu personagem. Na gaveta amarela, toque no Ao tocar. Na azul, toque no Andar. Aperte Rodar. Depois, toque no seu desenho. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a08-p03). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/meu-jogo-de-explorador.storyboard.md."
     },
     {
       "key": "ponte-parte-3",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Escolha o seu personagem embaixo do palco. Toque em Cena Viva para abrir as gavetas. Ponha o Ao tocar e o Andar. Aperte Rodar e toque no seu desenho. Funcionou? Toque em Verificar projeto."
+        "text": "Escolha o seu personagem embaixo do palco. Em Quando, toque no Ao tocar. Em Mover, toque no Andar. Aperte Rodar e toque no seu desenho. Funcionou? Toque em Verificar projeto."
       }
     },
     {

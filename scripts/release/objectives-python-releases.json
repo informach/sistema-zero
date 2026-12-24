@@ -1,10 +1,12 @@
 {
   "staging": {
-    "releaseId": "2026-12-23-multiplayer-pygame-1",
+    "releaseId": "2026-12-24-multiplayer-raylib-1",
     "multiplayer": true,
     "multiplayerPgzero": true,
-    "beforePolicySha256": "0e98dc50150533c005a61567b929f9633d1fee84a6005be9f5e65e317f4330f2",
-    "multiplayerPygame": true
+    "beforePolicySha256": "b3887a78f6af5deaa3a2ce552670b9eab9f5f76d3de2b01b782c733e19d3104f",
+    "multiplayerPygame": true,
+    "multiplayerRaylib2d": true,
+    "multiplayerRaylib3d": true
   },
   "production": {
     "releaseId": "2026-12-12-objectives-1",

@@ -55,6 +55,7 @@ import {
 } from './programmingOfferability'
 import { PROJECT_AREA_DEFINITIONS } from './projectAreas'
 import { CATEGORY_COLORS } from './theme'
+import { PROJECT_AREAS_CATEGORY, PROJECT_BLOCKS_CATEGORY } from './toolboxNames'
 
 const blockCategories = new Map(SERVER_BLOCK_CATALOG.map(({ type, category }) => [type, category]))
 
@@ -438,7 +439,7 @@ export function buildCoreToolbox(
     // 🗂️ Áreas do projeto: os blocos-container. O CONTEÚDO é preenchido no fim
     // desta função — cada área entra somente quando a paleta montada oferece
     // algum bloco que mora nela. Cada frame carrega sua própria cor.
-    { kind: 'category', name: '🗂️ Áreas do projeto', colour: '#475569', contents: [] },
+    { kind: 'category', name: PROJECT_AREAS_CATEGORY, colour: '#475569', contents: [] },
   ]
   const projectAreas = contents[1] as ToolboxCategory
   // Áreas que os flyouts DINÂMICOS (Funções/Classes) oferecem: o conteúdo deles
@@ -715,7 +716,7 @@ export function buildCoreToolbox(
   if (projectEntries.length)
     contents.splice(2, 0, {
       kind: 'category',
-      name: '🧰 Blocos deste jogo',
+      name: PROJECT_BLOCKS_CATEGORY,
       colour: '#2563eb',
       contents: projectEntries,
     })

@@ -84,6 +84,7 @@ import {
   cenaRegularCategory,
   chosenActorOf,
   ensureCenaDrawerStyle,
+  exploradorToolbox,
   faiscaToolbox,
   withCenaActor,
 } from '../../official-extensions/cena-viva/faisca'
@@ -669,7 +670,12 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
           ? cenaRegularCategory({ recordedSpeech, gavetas: exploradorRef.current })
           : e.blockly.toolboxCategory,
       )
-    const comum = withCenaActor(buildCoreToolbox(extras, profile, ids), exploradorActor)
+    const montada = buildCoreToolbox(extras, profile, ids)
+    // O Explorador vê as gavetas da Cena Viva direto na coluna.
+    const comum = withCenaActor(
+      exploradorRef.current ? exploradorToolbox(montada) : montada,
+      exploradorActor,
+    )
     // O Inventor chama os objetos de "Fichas e coleções" (prancha F2); os blocos são os mesmos.
     const core = inventor ? comFichasDoInventor(comum, INVENTOR_COPY.fichas.categoria) : comum
     if (!offersMoreBlocks) return core
@@ -684,9 +690,10 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
   const toolbox = faiscaPalette ?? regularToolbox
   // A primeira edição também atualiza as ferramentas do projeto. Comparar a paleta
   // efetiva antes de entregá-la ao Blockly, que anota os blocos ao abrir cada gaveta.
+  // Vale também no Explorador: a paleta igual não se refaz, e a gaveta aberta continua aberta.
   const faiscaKey = useMemo(
-    () => (faiscaPalette ? JSON.stringify(faiscaPalette) : null),
-    [faiscaPalette],
+    () => (faiscaPalette || exploradorRef.current ? JSON.stringify(toolbox) : null),
+    [faiscaPalette, toolbox],
   )
   const initialFaiscaKey = useRef(faiscaKey)
   const appliedFaiscaKey = useRef<string | null>(null)

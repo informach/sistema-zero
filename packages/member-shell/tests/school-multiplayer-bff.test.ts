@@ -3,8 +3,8 @@ import { SignJWT } from 'jose'
 
 /**
  * Multiplayer na escola (23/12/2026): o BFF da sala da turma no tablet (`/api/escola/salas/*`). A
- * sessão do crachá, a prova da página nas mutações, o que vai para a borda e o que nunca vai (abrir
- * sala, convite, identidade no corpo).
+ * sessão do crachá, a prova da página nas mutações, o que vai para a borda e o que nunca vai (convite,
+ * identidade no corpo). Abrir a sala e o ambiente Python: `school-multiplayer-open-bff.test.ts`.
  */
 mock.module('server-only', () => ({}))
 const jar = new Map<string, string>()
@@ -189,9 +189,23 @@ describe('a sala da turma pelo crachá', () => {
         ? Response.json({ seat: { reservationId: 'r-1', generation: 3 } }, { status: 201 })
         : Response.json({ seat: { name: 'mp' }, upgradeTicket: 't-1' }, { status: 201 })
     // O endereço do socket entra direto (o env do processo é lido uma vez e é de todos os arquivos).
+    // Entrar nunca lê o rascunho da aula (HMAC) nem pergunta ao Members do ambiente Python.
+    const privados: string[] = []
     const comSocket = createSchoolMultiplayerRoutes({
       tablet: shell.schoolTablet,
       socketUrl: () => 'wss://borda.test',
+      gateway: {
+        gatewayFetchHmac: async (path) => {
+          privados.push(path)
+          return { status: 500, body: null }
+        },
+      },
+      members: {
+        authorizeMultiplayerRoomRuntime: async () => {
+          privados.push('members')
+          return { status: 500, body: null }
+        },
+      },
     }).schoolMultiplayer
     const entrada = await json(
       await comSocket.admission.POST(
@@ -209,6 +223,7 @@ describe('a sala da turma pelo crachá', () => {
       [`/multiplayer/v1/rooms/${SALA}/seats`, { generation: 2 }],
       [`/multiplayer/v1/rooms/${SALA}/connect`, { generation: 3, reservationId: 'r-1' }],
     ])
+    expect(privados).toEqual([])
     sent.length = 0
     reply = () => Response.json({ closedBySchool: true, removedBySchool: false })
     const fim = await json(
@@ -229,9 +244,10 @@ describe('a sala da turma pelo crachá', () => {
     ])
   })
 
-  test('abrir sala e convite não existem no tablet', () => {
+  test('convite não existe no tablet; abrir é só com o rascunho da aula (createRoom)', () => {
     const rotas = routes.schoolMultiplayer as Record<string, unknown>
     expect('rooms' in rotas).toBe(false)
+    expect('createRoom' in rotas).toBe(true)
     expect('invitation' in rotas).toBe(false)
     expect('requestAdmission' in rotas).toBe(false)
   })

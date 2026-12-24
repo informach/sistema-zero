@@ -225,14 +225,14 @@
     },
     {
       "key": "video-parte-2",
-      "plannedVideo": "Título: O bloco que repete\n\nEste é o nosso peixe, e a mesa está vazia. Eu abro Cena Viva. Pego o Começar: quando eu aperto Rodar, o programa dele começa. Agora, o Repetir. Olha o espaço vazio: o que fica aqui dentro acontece de novo. Eu toco no Andar, e ele entra sozinho. Anda uma casa, e repete duas vezes. Quantas casas o peixe vai andar? Uma… duas! Agora é a sua vez! Toque em Cena Viva para abrir as gavetas. Na gaveta amarela, toque no Começar. Na gaveta laranja, toque no Repetir. Na gaveta azul, toque no Andar. Aperte Rodar e conte. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a03-p02). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-peixe-vai-e-volta.storyboard.md."
+      "plannedVideo": "Título: O bloco que repete\n\nEste é o nosso peixe, e a mesa está vazia. Pego o Começar: quando eu aperto Rodar, o programa dele começa. Agora, o Repetir. Olha o espaço vazio: o que fica aqui dentro acontece de novo. Eu toco no Andar, e ele entra sozinho. Anda uma casa, e repete duas vezes. Quantas casas o peixe vai andar? Uma… duas! Agora é a sua vez! Na gaveta amarela, toque no Começar. Na gaveta laranja, toque no Repetir. Na gaveta azul, toque no Andar. Aperte Rodar e conte. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a03-p02). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-peixe-vai-e-volta.storyboard.md."
     },
     {
       "key": "ponte-parte-2",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Toque em Cena Viva para abrir as gavetas. Ponha o Começar. Em Repetir e decidir, toque no Repetir. Em Mover, toque no Andar. Aperte Rodar e conte. Funcionou? Toque em Verificar projeto."
+        "text": "Em Quando, toque no Começar. Em Repetir e decidir, toque no Repetir. Em Mover, toque no Andar. Aperte Rodar e conte. Funcionou? Toque em Verificar projeto."
       }
     },
     {

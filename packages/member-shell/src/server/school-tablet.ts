@@ -84,7 +84,7 @@ export function createSchoolTabletModule(cookieBase: string) {
   async function gatewayFetch<T = unknown>(
     path: string,
     opts: CallOpts = {},
-    options: { readonly?: boolean } = {},
+    options: { readonly?: boolean; signed?: boolean } = {},
   ): Promise<GatewayResponse<T>> {
     const access = await getAccessToken()
     const verdict = access ? await verifySchoolAccessToken(access) : null
@@ -93,7 +93,7 @@ export function createSchoolTabletModule(cookieBase: string) {
         status: 401,
         body: { error: { code: 'SCHOOL_SESSION_REQUIRED' } } as T,
       }
-    const response = await bearerGatewayFetch<T>(path, opts, access)
+    const response = await bearerGatewayFetch<T>(path, opts, access, options.signed === true)
     if (response.status === 401 && !options.readonly) {
       try {
         await clearAccess()

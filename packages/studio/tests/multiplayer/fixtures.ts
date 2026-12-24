@@ -11,6 +11,7 @@
  */
 import { validateRules } from '@sistemazero/core/multiplayer'
 import race2d from '../../../multiplayer-sim/tests/fixtures/2d-race.json'
+import { createBlankProjectSnapshot } from '../../src/core/blankProject'
 import { photographHeadless } from '../../src/official-extensions/multiplayer/adapters/__fixtures__/world3d/headless'
 import {
   type CompileResult,
@@ -168,6 +169,29 @@ export function familyProject(variant: RulesVariant, engine: FamilyEngine) {
       'style.css': '',
       'script.js': familyProjectScript(variant, engine),
     },
+  }
+}
+
+/**
+ * O mesmo jogo como o Estúdio grava um jogo JavaScript hoje: o formato 2 do documento
+ * (`createBlankProjectSnapshot`, o escritor do JavaScript), sem linguagem, ambiente nem tipo
+ * declarados, com o motor e o Multiplayer que a criança põe pela loja.
+ */
+export function familyProjectFormat2(variant: RulesVariant, engine: FamilyEngine) {
+  return {
+    ...createBlankProjectSnapshot(`multiplayer-adapter-${variant}`, 'Coleta da família'),
+    createdAt: 1,
+    updatedAt: 2,
+    mode: 'bridge' as const,
+    files: {
+      'index.html': '<canvas></canvas>',
+      'style.css': '',
+      'script.js': familyProjectScript(variant, engine),
+    },
+    installedExtensions: [
+      { id: engine, version: '1.0.0', installedAt: 1 },
+      { id: 'multiplayer', version: '1.0.0', installedAt: 1 },
+    ],
   }
 }
 

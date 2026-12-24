@@ -118,7 +118,7 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   e as ações com motivo (`moderation_decisions`, só inserção). A busca chega pronta do BFF do
   Admin: `code`, `title` e `people` (ids achados no Auth), em OU; o Uso tira `excludeAccountIds`.
   `rooms.title` é o nome do projeto conferido na criação (`ResolvedRoomOrigin.title`), só exibição.
-- **Capacidade global e custo (MP-54, migration 0025).** `CapacityPolicy.admit` decide só se uma
+- **Capacidade global e custo (MP-54, migration 0027).** `CapacityPolicy.admit` decide só se uma
   sala NOVA cabe, na transação da criação, sob a trava `mp.capacity` (sempre DEPOIS das do autor e
   dos anfitriões) e com a contagem no banco (`capacityOpenRooms`: todas as contas, a reservada
   vencida não conta). Causas: `node-draining`, `global-rooms`, `node-rooms`, `node-memory`. A
@@ -142,10 +142,18 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
     Members nunca é perguntado pelo crachá. O lugar vale até o tempo do tablet (`sessionEndsAt`) e
     no máximo 15 min; reconfere a cada 5 min. A sala da turma reconfere pelo AUTOR com a sessão que
     ele guardou no lugar (`InvitationService.seatSession`): o tempo do tablet dele acabando fecha a sala.
-  - **Abrir sala pelo crachá segue FECHADO** (`authorizeRoom` recusa `HOSTING_UNAVAILABLE`): o tablet
-    não tem o "Guardado na sua conta" e o projeto de casa não vai para a escola. A origem própria (o
-    rascunho da aula) é contrato novo no Core e espera a aprovação da dona. O resto (a coluna, o
-    rótulo do crachá em `host_label` pela `decision.school`) já está pronto para ela.
+  - **Abrir sala pelo crachá:** só com a origem `school-lesson-draft` (aprovada; migrations 0023 e
+    0024), a CÓPIA SELADA do rascunho do bloco do Estúdio da aula tirada ao abrir: escola, turma, aula,
+    bloco, revisão, `sourceHash` e perfil (`rooms.school_lesson_id`/`school_block_id`; a escola e a
+    turma são as colunas da sala). `SchoolLessonDraftResolver` pergunta a turma de agora ANTES de ler
+    qualquer byte (sem `SchoolPlay`: `SERVICE_UNAVAILABLE`), deriva as chaves só do perfil da sessão
+    do crachá (`canonicalLearnerLessonCreationObjectKey` + `lesson-studio`; o projeto de casa nunca é
+    lido) e compila por `compileSealedOrigin` (o mesmo do projeto salvo). Depois de aberta, a sala
+    nunca relê o rascunho (memória + cópia durável). `authorizeRoom` exige a turma da cópia igual à
+    de agora; a família e a equipe nunca usam esta origem, e o crachá nunca usa outra
+    (`rooms_origin_shape` também recusa projeto salvo ou publicação com turma). ⚠️ Os testes de banco
+    abrem a sala da turma por `RegisteredSchoolDrafts` (`tests/helpers/room-service.ts`), nunca por
+    publicação.
   - **O aluno** (`interfaces/http/school-api.ts`, `SCHOOL_HTTP_ROUTES`): `GET /v1/school/class-rooms`
     (as salas abertas da turma, sem as dele e sem as que o tiraram; combinado desligado:
     `{enabled: false}`), `POST /v1/school/rooms/:id/requests` (`InvitationService.requestInClass`:
@@ -342,6 +350,18 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   Members em `tests/e2e/kids-family.ts`; de mentira só o direito do editor, as chaves dos pais e o
   tempo do dia) e o build de produção do Kids atrás de uma porta única (páginas e socket na mesma
   origem: a CSP do Kids só deixa o socket sair por `'self'` ou `wss:`). O CI compila o Kids antes.
+- Ensaio da sala da turma (`studio/playwright.multiplayer-online-school.config.ts`): o mesmo
+  `online-stack.ts` com `MP_ONLINE_STACK_SCHOOL=1` e `MP_ONLINE_STACK_SCHOOL_LESSON=1`. Os alunos
+  entram pela entrada real do tablet (o Auth dá o código do tablet e o do crachá; nada de cookie
+  posto à mão: o `__Host-` recusa o `addCookies` com domínio). Na aula do tablet sobem também:
+  o Members real das aulas em processo e banco próprios
+  (`members/tests/support/serve-members-for-school-tablet.ts`, `tests/e2e/school-lesson.ts`: a Jornada
+  com a trava de sequência, a aula com o bloco do Estúdio e a vaga pelas rotas reais, pela borda com
+  o HMAC `institutions`); o VersityGW (`tests/e2e/s3-storage.ts`, imagem fixada por digest, confere
+  a assinatura SigV4) no lugar do bucket UGC, atrás da porta única do Kids no caminho `/<bucket>/`
+  (o `Host` assinado e o `Content-Length` passam intactos); e o serviço das escolas de mentira com
+  a atividade e a liberação da aula (`tests/e2e/school-class.ts`). Nesse modo a borda manda todo
+  `/members/*` ao Members das aulas, e a base das cópias do serviço de salas é o bucket do ensaio.
 
 ## Em aberto
 

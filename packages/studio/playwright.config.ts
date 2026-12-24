@@ -41,8 +41,9 @@ export default defineConfig({
         /grande-gpu\.spec\.ts/,
         // A sala online precisa do BFF, da borda e do serviço de salas do ensaio (job próprio:
         // `playwright.multiplayer-online.config.ts`); as telas da criança, também o Auth e o app
-        // Kids (`playwright.multiplayer-online-kids.config.ts`).
-        /multiplayer-editor-online(?:-kids)?\.spec\.ts/,
+        // Kids (`playwright.multiplayer-online-kids.config.ts`); a sala da turma, também o Members das
+        // aulas e o armazenamento S3 (`playwright.multiplayer-online-school.config.ts`).
+        /multiplayer-editor-online(?:-kids|-school)?\.spec\.ts/,
       ],
       use: {
         ...devices['Desktop Chrome'],

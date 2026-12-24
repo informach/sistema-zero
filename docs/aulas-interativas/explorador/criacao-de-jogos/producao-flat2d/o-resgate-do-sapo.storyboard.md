@@ -30,33 +30,31 @@ Duração estimada: 45 s (pela fala) · Elenco: Helena, Zappy, Dedé criança, D
 
 ## Clipe criacao-de-jogos-explorador-a06-p02 · O sapo pede ajuda
 
-Duração estimada: 54 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
+Duração estimada: 50 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Uma história grande a gente monta em pedaços.” | detalhe | O palco com o sapo e o robô. A mesa vazia. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
 | 2 | “Eu escolho o sapo.” | detalhe | Embaixo do palco, na fileira Personagens, a mão toca no sapo. A miniatura ganha o contorno dourado. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 3 | “Abro Cena Viva.” | detalhe | A mão toca na linha amarela Cena Viva, na coluna da esquerda. As gavetas coloridas aparecem embaixo dela. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 4 | “Ponho o Ao tocar.” | detalhe | A mão abre a gaveta amarela, Quando, e toca no bloco Ao tocar. O bloco aparece na mesa, com o sapo dentro. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 5 | “Um Som, para ele chamar.” | detalhe | A mão abre a gaveta rosa, Som, e toca no bloco Som. Ele encaixa embaixo do programa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 6 | “E este é o Enviar: ele manda uma figura para os outros.” | detalhe | A mão abre a gaveta verde, Cena, e toca no bloco Enviar. Ele encaixa embaixo do programa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 7 | “Eu escolho o coração.” | detalhe | O menu do Enviar abre, com o sol, a lua e o coração. A mão escolhe o coração. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 8 | “Rodar, e toco no sapo.” | próximo | A mão toca no sapo. O som sai, e um coração voa pelo palco. | só a voz da Helena | Estúdio | mostrar o resultado no palco |
-| 9 | “O coração saiu. O robô fez alguma coisa?” | conjunto | O coração some. O robô continua parado. **Pausa de 3 s.** | Helena `escuta` | tudo | dar tempo de pensar |
-| 10 | “Agora é a sua vez!” | detalhe | A mesa volta a ficar vazia. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 11 | “Escolha o sapo.” | detalhe | Embaixo do palco, na fileira Personagens, a mão toca no sapo. A miniatura ganha o contorno dourado. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 12 | “Toque em Cena Viva para abrir as gavetas.” | detalhe | A mão toca na linha amarela Cena Viva, na coluna da esquerda. As gavetas coloridas aparecem embaixo dela. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 13 | “Na gaveta amarela, toque no Ao tocar.” | detalhe | A mão abre a gaveta amarela, Quando, e toca no bloco Ao tocar. Ele aparece na mesa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 14 | “Na rosa, toque no Som.” | detalhe | A mão abre a gaveta rosa, Som, e toca no bloco Som. Ele encaixa embaixo do programa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 15 | “Na verde, toque no Enviar.” | detalhe | A mão abre a gaveta verde, Cena, e toca no bloco Enviar. Ele encaixa embaixo do programa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 16 | “Mude a figura para o coração.” | detalhe | A mão toca na figura do Enviar e escolhe o coração. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 17 | “Aperte Rodar.” | detalhe | A mão toca em Rodar, o botão verde em cima do palco. O jogo começa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 18 | “Depois, toque no sapo do palco.” | detalhe | A mão toca no sapo. O som sai, e o coração voa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 19 | “Toque em Verificar projeto.” | próximo | A câmera acompanha a mão até Verificar projeto, à direita na faixa Objetivos do projeto, embaixo do editor. A mão toca o botão. | só a voz da Helena | Estúdio | como terminar a parte |
+| 3 | “Ponho o Ao tocar.” | detalhe | A mão abre a gaveta amarela, Quando, e toca no bloco Ao tocar. O bloco aparece na mesa, com o sapo dentro. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 4 | “Um Som, para ele chamar.” | detalhe | A mão abre a gaveta rosa, Som, e toca no bloco Som. Ele encaixa embaixo do programa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 5 | “E este é o Enviar: ele manda uma figura para os outros.” | detalhe | A mão abre a gaveta verde, Cena, e toca no bloco Enviar. Ele encaixa embaixo do programa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 6 | “Eu escolho o coração.” | detalhe | O menu do Enviar abre, com o sol, a lua e o coração. A mão escolhe o coração. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 7 | “Rodar, e toco no sapo.” | próximo | A mão toca no sapo. O som sai, e um coração voa pelo palco. | só a voz da Helena | Estúdio | mostrar o resultado no palco |
+| 8 | “O coração saiu. O robô fez alguma coisa?” | conjunto | O coração some. O robô continua parado. **Pausa de 3 s.** | Helena `escuta` | tudo | dar tempo de pensar |
+| 9 | “Agora é a sua vez!” | detalhe | A mesa volta a ficar vazia. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 10 | “Escolha o sapo.” | detalhe | Embaixo do palco, na fileira Personagens, a mão toca no sapo. A miniatura ganha o contorno dourado. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 11 | “Na gaveta amarela, toque no Ao tocar.” | detalhe | A mão abre a gaveta amarela, Quando, e toca no bloco Ao tocar. Ele aparece na mesa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 12 | “Na rosa, toque no Som.” | detalhe | A mão abre a gaveta rosa, Som, e toca no bloco Som. Ele encaixa embaixo do programa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 13 | “Na verde, toque no Enviar.” | detalhe | A mão abre a gaveta verde, Cena, e toca no bloco Enviar. Ele encaixa embaixo do programa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 14 | “Mude a figura para o coração.” | detalhe | A mão toca na figura do Enviar e escolhe o coração. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 15 | “Aperte Rodar.” | detalhe | A mão toca em Rodar, o botão verde em cima do palco. O jogo começa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 16 | “Depois, toque no sapo do palco.” | detalhe | A mão toca no sapo. O som sai, e o coração voa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 17 | “Toque em Verificar projeto.” | próximo | A câmera acompanha a mão até Verificar projeto, à direita na faixa Objetivos do projeto, embaixo do editor. A mão toca o botão. | só a voz da Helena | Estúdio | como terminar a parte |
 
 **Termina em:** o resultado no palco e Verificar projeto em destaque, à direita na faixa Objetivos do projeto.
 
-**Acervo usado:** `palco-lagoa`, `sapo-na-fileira`, `entrada-cena-viva`, `gaveta-quando`, `gaveta-som`, `gaveta-cena`, `menu-de-sinais`, `sapo`, `mesa`, `botao-rodar`, `botao-verificar`, `mao-crianca`.
+**Acervo usado:** `palco-lagoa`, `sapo-na-fileira`, `gaveta-quando`, `gaveta-som`, `gaveta-cena`, `menu-de-sinais`, `sapo`, `mesa`, `botao-rodar`, `botao-verificar`, `mao-crianca`.
 
 ## Clipe criacao-de-jogos-explorador-a06-p03 · O robô recebe o coração
 
@@ -88,7 +86,7 @@ Duração estimada: 52 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 
 ## Clipe criacao-de-jogos-explorador-a06-p04 · Outro lugar
 
-Duração estimada: 49 s (pela fala) · Elenco: Helena, Debinha criança · Cenário: `estudio-cena-viva`
+Duração estimada: 45 s (pela fala) · Elenco: Helena, Debinha criança · Cenário: `estudio-cena-viva`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -96,29 +94,27 @@ Duração estimada: 49 s (pela fala) · Elenco: Helena, Debinha criança · Cen�
 | 2 | “O robô já chega até o sapo.” | detalhe | O Estúdio entra com os dois programas. O robô vai até o sapo. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
 | 3 | “Agora ele leva o sapo para casa!” | conjunto | A Debinha, ao lado do palco, aponta para longe. | Debinha criança fala | cenário | a ideia do pedaço novo |
 | 4 | “Isso! Eu escolho o robô.” | detalhe | Embaixo do palco, na fileira Personagens, a mão toca no robô. A miniatura ganha o contorno dourado. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 5 | “Abro as gavetas.” | detalhe | A mão toca na linha amarela Cena Viva, na coluna da esquerda. As gavetas coloridas aparecem embaixo dela. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 6 | “O Encostar espera os dois ficarem juntinhos.” | detalhe | A mão abre a gaveta amarela, Quando, e toca no bloco Encostar. O bloco aparece na mesa, com o robô dentro. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 7 | “Ele precisa encostar no sapo.” | detalhe | A mão toca na segunda figura do bloco e escolhe o sapo. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 8 | “E o Mudar cena troca o lugar da história.” | detalhe | A mão abre a gaveta verde, Cena, e toca no bloco Mudar cena. Ele encaixa embaixo do programa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 9 | “Eu escolho a floresta.” | detalhe | O menu do bloco abre, com os quatro cenários. A mão escolhe a floresta. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 10 | “Em que momento a floresta aparece?” | conjunto | O palco na lagoa, com o sapo e o robô longe um do outro. **Pausa de 3 s.** | Helena `escuta` | tudo | dar tempo de pensar |
-| 11 | “Na hora do encontro!” | próximo | A mão toca no sapo. O robô chega, encosta, e a lagoa vira floresta. | só a voz da Helena | Estúdio | mostrar o resultado no palco |
-| 12 | “Agora é a sua vez!” | detalhe | O programa do Encostar some. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 13 | “Escolha o robô.” | detalhe | Embaixo do palco, na fileira Personagens, a mão toca no robô. A miniatura ganha o contorno dourado. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 14 | “Toque em Cena Viva para abrir as gavetas.” | detalhe | A mão toca na linha amarela Cena Viva, na coluna da esquerda. As gavetas coloridas aparecem embaixo dela. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 15 | “Na gaveta amarela, toque no Encostar.” | detalhe | A mão abre a gaveta amarela, Quando, e toca no bloco Encostar. Ele aparece na mesa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 16 | “Escolha o sapo no bloco.” | detalhe | A mão toca na segunda figura do Encostar e escolhe o sapo. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 17 | “Na verde, toque no Mudar cena.” | detalhe | A mão abre a gaveta verde, Cena, e toca no bloco Mudar cena. Ele encaixa embaixo do programa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 18 | “Mude para a floresta.” | detalhe | A mão toca no cenário do bloco e escolhe a floresta. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 19 | “Aperte Rodar.” | detalhe | A mão toca em Rodar, o botão verde em cima do palco. O jogo começa na lagoa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 20 | “Depois, toque no sapo do palco.” | detalhe | A mão toca no sapo. O robô chega, e a floresta aparece. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 21 | “Toque em Verificar projeto.” | próximo | A câmera acompanha a mão até Verificar projeto, à direita na faixa Objetivos do projeto, embaixo do editor. A mão toca o botão. | só a voz da Helena | Estúdio | como terminar a parte |
+| 5 | “O Encostar espera os dois ficarem juntinhos.” | detalhe | A mão abre a gaveta amarela, Quando, e toca no bloco Encostar. O bloco aparece na mesa, com o robô dentro. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 6 | “Ele precisa encostar no sapo.” | detalhe | A mão toca na segunda figura do bloco e escolhe o sapo. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 7 | “E o Mudar cena troca o lugar da história.” | detalhe | A mão abre a gaveta verde, Cena, e toca no bloco Mudar cena. Ele encaixa embaixo do programa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 8 | “Eu escolho a floresta.” | detalhe | O menu do bloco abre, com os quatro cenários. A mão escolhe a floresta. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 9 | “Em que momento a floresta aparece?” | conjunto | O palco na lagoa, com o sapo e o robô longe um do outro. **Pausa de 3 s.** | Helena `escuta` | tudo | dar tempo de pensar |
+| 10 | “Na hora do encontro!” | próximo | A mão toca no sapo. O robô chega, encosta, e a lagoa vira floresta. | só a voz da Helena | Estúdio | mostrar o resultado no palco |
+| 11 | “Agora é a sua vez!” | detalhe | O programa do Encostar some. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 12 | “Escolha o robô.” | detalhe | Embaixo do palco, na fileira Personagens, a mão toca no robô. A miniatura ganha o contorno dourado. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 13 | “Na gaveta amarela, toque no Encostar.” | detalhe | A mão abre a gaveta amarela, Quando, e toca no bloco Encostar. Ele aparece na mesa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 14 | “Escolha o sapo no bloco.” | detalhe | A mão toca na segunda figura do Encostar e escolhe o sapo. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 15 | “Na verde, toque no Mudar cena.” | detalhe | A mão abre a gaveta verde, Cena, e toca no bloco Mudar cena. Ele encaixa embaixo do programa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 16 | “Mude para a floresta.” | detalhe | A mão toca no cenário do bloco e escolhe a floresta. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 17 | “Aperte Rodar.” | detalhe | A mão toca em Rodar, o botão verde em cima do palco. O jogo começa na lagoa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 18 | “Depois, toque no sapo do palco.” | detalhe | A mão toca no sapo. O robô chega, e a floresta aparece. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 19 | “Toque em Verificar projeto.” | próximo | A câmera acompanha a mão até Verificar projeto, à direita na faixa Objetivos do projeto, embaixo do editor. A mão toca o botão. | só a voz da Helena | Estúdio | como terminar a parte |
 
 **Voz da Debinha:** “Agora ele leva o sapo para casa!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
 **Termina em:** o resultado no palco e Verificar projeto em destaque, à direita na faixa Objetivos do projeto.
 
-**Acervo usado:** `palco-lagoa`, `robo-na-fileira`, `entrada-cena-viva`, `gaveta-quando`, `menu-de-personagens`, `gaveta-cena`, `menu-de-cenarios`, `mesa`, `botao-rodar`, `sapo`, `botao-verificar`, `mao-crianca`.
+**Acervo usado:** `palco-lagoa`, `robo-na-fileira`, `gaveta-quando`, `menu-de-personagens`, `gaveta-cena`, `menu-de-cenarios`, `mesa`, `botao-rodar`, `sapo`, `botao-verificar`, `mao-crianca`.
 
 ## Clipe criacao-de-jogos-explorador-a06-p05 · A festa na floresta
 

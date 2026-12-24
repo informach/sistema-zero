@@ -5,7 +5,7 @@ import type { AgeBand } from '@sistemazero/core/age-bands'
  * - `faisca` (5 e 6 anos, ainda não leem): o editor no jeito da faixa (`features.faisca`: só as
  *   gavetas da Cena Viva com ícone, sem Pesquisar, Áreas, Mais blocos, barra de baixo, Ponte e
  *   Zappy, o aviso de deitar o tablet), só no modo Blocos;
- * - `explorador` (7 e 8 anos): o editor de sempre, com a palavra ao lado da figura nos blocos da
+ * - `explorador` (7 e 8 anos): as gavetas direto na coluna, com a palavra ao lado da figura nos blocos da
  *   Cena Viva (`features.blockWords`).
  * Nas outras faixas a Cena Viva nunca é a inicial (ela aparece em "Mais blocos" para quem ganhou os
  * blocos dela nos cursos, como qualquer extensão).

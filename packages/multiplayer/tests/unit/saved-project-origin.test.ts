@@ -9,7 +9,7 @@ import {
 } from '@sistemazero/studio/multiplayer-saved-project'
 import { multiplayerGatewayFromEnv } from '../../../api-gateway/src/infrastructure/config/multiplayer-routes'
 import { flatWorld3dMap } from '../../../studio/src/official-extensions/multiplayer/__tests__/world3dMap'
-import { familyProject } from '../../../studio/tests/multiplayer/fixtures'
+import { familyProject, familyProjectFormat2 } from '../../../studio/tests/multiplayer/fixtures'
 import type { MultiplayerActor } from '../../src/domain/actor'
 import {
   SAVED_PROJECT_RESOLVE_TIMEOUT_MS,
@@ -35,8 +35,11 @@ function team(): MultiplayerActor {
   return { subjectId: id, accountId: id, role: 'admin', delegatedSession: false }
 }
 
-function project(withAsset = true, engine: 'game-2d' | 'world-3d' = 'game-2d') {
-  const base = familyProject('cooperative', engine)
+function project(withAsset = true, engine: 'game-2d' | 'world-3d' = 'game-2d', format2 = false) {
+  // O formato 2 é o que o Estúdio grava no JavaScript; o 3, o dos documentos novos.
+  const base = format2
+    ? familyProjectFormat2('cooperative', engine)
+    : familyProject('cooperative', engine)
   return {
     ...base,
     id: '01JF8ZQ2V3X4Y5Z6A7B8C9D0EF',
@@ -59,10 +62,12 @@ function setup(
     canonical?: LearningStorageIdentity
     /** O projeto do Mundo 3D e a porta do mapa do studio-runtime. */
     world?: (project: unknown, signal: AbortSignal) => Promise<unknown>
+    /** O jogo JavaScript como o Estúdio grava hoje (formato 2). */
+    format2?: boolean
   } = {},
 ) {
   const actor = options.actor ?? team()
-  const raw = project(true, options.world ? 'world-3d' : 'game-2d')
+  const raw = project(true, options.world ? 'world-3d' : 'game-2d', options.format2)
   const audience = options.audience ?? 'kids'
   const sealed = sealProject(
     raw,
@@ -125,6 +130,37 @@ describe('origem "projeto salvo": a cópia selada, conferida e compilada no serv
     expect(
       (await s.artifacts.rules({ origin: result.room.origin, rulesHash: 'f'.repeat(64) })).ok,
     ).toBe(false)
+  })
+
+  test('o jogo JavaScript do formato 2 abre a sala, e a sala leva o jogo como a criança guardou', async () => {
+    const s = setup({ format2: true })
+    const saved = JSON.stringify(s.raw)
+    const result = await s.resolver.resolve({ actor: s.actor, origin: s.request, now: now() })
+    if (!result.ok) throw new Error(`recusado: ${result.reason}`)
+    expect(result.room.manifest.engine).toMatchObject({
+      engineId: 'game-2d',
+      language: 'javascript',
+    })
+    // As mesmas regras do mesmo código no formato 3.
+    const current = setup()
+    const reference = await current.resolver.resolve({
+      actor: current.actor,
+      origin: current.request,
+      now: now(),
+    })
+    if (!reference.ok) throw new Error(`recusado: ${reference.reason}`)
+    expect(result.room.manifest.rulesHash).toBe(reference.room.manifest.rulesHash)
+    result.room.hold?.commit(now())
+    // Nada convertido: o jogo da sala é o formato 2 guardado, com o código e os materiais.
+    const artifact = s.artifacts.artifact(result.room.origin)
+    expect(artifact?.project).toMatchObject({
+      formatVersion: 2,
+      files: s.raw.files,
+      installedExtensions: s.raw.installedExtensions,
+    })
+    expect(artifact?.project.assets).toHaveLength(1)
+    expect(artifact && 'runtime' in artifact.project).toBe(false)
+    expect(JSON.stringify(s.raw)).toBe(saved)
   })
 
   test('o Mundo 3D abre com o mapa conferido, e o mapa publicado vai ao jogo da sala', async () => {

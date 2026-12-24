@@ -43,6 +43,22 @@ const digest = (value: string) => createHash('sha256').update(value).digest('hex
 
 export type SchoolWallStorage = { open: typeof r2GetObjectUgc }
 
+/** O programa sem o Multiplayer na lista das extensões (só para a regra das extensões em construção). */
+function withoutMultiplayer(program: Record<string, unknown>): Record<string, unknown> {
+  const installed = program.installedExtensions
+  return Array.isArray(installed)
+    ? {
+        ...program,
+        installedExtensions: installed.filter(
+          (extension) =>
+            !extension ||
+            typeof extension !== 'object' ||
+            (extension as { id?: unknown }).id !== 'multiplayer',
+        ),
+      }
+    : program
+}
+
 /** O jogo guardado não confere com a versão aprovada (ou o arquivo não é o esperado). */
 export class SchoolWallFileInvalidError extends Error {
   readonly code = 'SCHOOL_WALL_FILE_INVALID'
@@ -127,6 +143,38 @@ async function readBlob(
   )
 }
 
+/**
+ * Os endereços do rascunho do bloco do Estúdio da aula, derivados só do perfil, da geração, do bloco
+ * e da revisão (e, em cada parte, do hash e da revisão em que subiu). O endereço que o Members
+ * indicou tem de ser o derivado; outro rascunho nunca entra no lugar.
+ */
+export function schoolLessonDraftKeys(download: SchoolWallDownload): {
+  main: string
+  parts: Array<{ hash: string; bytes: number; rev: number; key: string }>
+} {
+  const profileId = download.profileId.toLowerCase(),
+    blockId = download.blockId.toLowerCase()
+  const main = canonicalLearnerLessonCreationObjectKey(
+    profileId,
+    download.generationCreatedAt,
+    creationStorageKey(profileId, 'lesson-studio', blockId, download.item.revision, 'kids'),
+  )
+  if (download.storageRef !== main) throw new SchoolWallFileInvalidError()
+  return {
+    main,
+    parts: download.parts.map((part) => ({
+      hash: part.hash,
+      bytes: part.bytes,
+      rev: part.rev,
+      key: canonicalLearnerLessonCreationObjectKey(
+        profileId,
+        download.generationCreatedAt,
+        creationPartStorageKey(profileId, 'lesson-studio', blockId, part.hash, part.rev, 'kids'),
+      ),
+    })),
+  }
+}
+
 /** O jogo conferido: o projeto, a versão do envio e de onde ele veio (o autor, a aula e o bloco). */
 export interface SchoolWallProject {
   project: EditableStudioProject
@@ -150,6 +198,11 @@ export async function readSchoolWallProject(input: {
     revision?: number
     contentFingerprint?: string
   }
+  /**
+   * Multiplayer na escola: a sala da turma abre o jogo COM o Multiplayer (a extensão que só a sala
+   * usa); as outras extensões em construção continuam recusadas. Ausente = a regra do mural.
+   */
+  multiplayerRoom?: true
 }): Promise<SchoolWallProject> {
   let download: SchoolWallDownload
   let main: string
@@ -170,21 +223,9 @@ export async function readSchoolWallProject(input: {
     )
       throw new SchoolWallFileInvalidError()
     // O endereço só sai daqui: o perfil, a geração, o bloco e a revisão.
-    main = canonicalLearnerLessonCreationObjectKey(
-      profileId,
-      download.generationCreatedAt,
-      creationStorageKey(profileId, 'lesson-studio', blockId, download.item.revision, 'kids'),
-    )
-    if (download.storageRef !== main) throw new SchoolWallFileInvalidError()
-    parts = download.parts.map((part) => ({
-      hash: part.hash,
-      bytes: part.bytes,
-      key: canonicalLearnerLessonCreationObjectKey(
-        profileId,
-        download.generationCreatedAt,
-        creationPartStorageKey(profileId, 'lesson-studio', blockId, part.hash, part.rev, 'kids'),
-      ),
-    }))
+    const keys = schoolLessonDraftKeys(download)
+    main = keys.main
+    parts = keys.parts
   } catch {
     throw new SchoolWallFileInvalidError()
   }
@@ -195,7 +236,11 @@ export async function readSchoolWallProject(input: {
     remaining -= manifest.jsonBytes
     const document = StudioSealedManifestSchema.parse(JSON.parse(manifest.text))
     // D2: as extensões instaladas estão no programa do manifesto; a extensão escondida não vai.
-    if (studioProjectUsesUnreleasedExtension(document.program))
+    if (
+      studioProjectUsesUnreleasedExtension(
+        input.multiplayerRoom ? withoutMultiplayer(document.program) : document.program,
+      )
+    )
       throw new SchoolWallUnreleasedExtensionError()
     const byHash = new Map(parts.map((part) => [part.hash, part]))
     if (

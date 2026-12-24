@@ -6,14 +6,14 @@
   "blocks": [
     {
       "key": "video-parte-4",
-      "plannedVideo": "Título: A estrela foge\n\nOi! O seu personagem já anda com um toque. Agora vem a regra: encostou, ganhou, e a estrela foge. Quem foge é a estrela, então eu escolho ela. Abro as gavetas. Pego o Encostar. E escolho em quem ela encosta: no personagem. Embaixo, o Ganhar estrela. E o Andar, de duas casas. Por que duas casas, e não uma? Para dar tempo de correr atrás dela! Agora é a sua vez! Escolha a estrela. Toque em Cena Viva para abrir as gavetas. Na gaveta amarela, toque no Encostar. Escolha o seu personagem no bloco. Na verde, toque no Ganhar estrela. Na azul, toque no Andar. Mude o número para dois. Aperte Rodar e jogue. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a08-p04). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/meu-jogo-de-explorador.storyboard.md."
+      "plannedVideo": "Título: A estrela foge\n\nOi! O seu personagem já anda com um toque. Agora vem a regra: encostou, ganhou, e a estrela foge. Quem foge é a estrela, então eu escolho ela. Pego o Encostar. E escolho em quem ela encosta: no personagem. Embaixo, o Ganhar estrela. E o Andar, de duas casas. Por que duas casas, e não uma? Para dar tempo de correr atrás dela! Agora é a sua vez! Escolha a estrela. Na gaveta amarela, toque no Encostar. Escolha o seu personagem no bloco. Na verde, toque no Ganhar estrela. Na azul, toque no Andar. Mude o número para dois. Aperte Rodar e jogue. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a08-p04). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/meu-jogo-de-explorador.storyboard.md."
     },
     {
       "key": "ponte-parte-4",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Toque em Cena Viva para abrir as gavetas. Escolha a estrela. Ponha o Encostar e escolha o seu personagem. Embaixo, o Ganhar estrela e o Andar de duas casas. Aperte Rodar e jogue. Funcionou? Toque em Verificar projeto."
+        "text": "Escolha a estrela. Ponha o Encostar e escolha o seu personagem. Embaixo, o Ganhar estrela e o Andar de duas casas. Aperte Rodar e jogue. Funcionou? Toque em Verificar projeto."
       }
     },
     {

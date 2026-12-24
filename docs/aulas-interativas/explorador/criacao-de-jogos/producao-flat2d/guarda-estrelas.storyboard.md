@@ -31,30 +31,28 @@ Duração estimada: 40 s (pela fala) · Elenco: Helena, Zappy, Dedé criança ·
 
 ## Clipe criacao-de-jogos-explorador-a04-p02 · Mais uma estrela
 
-Duração estimada: 45 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
+Duração estimada: 40 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Vamos montar o nosso placar.” | detalhe | O palco com o gato, a estrela e o pássaro. A mesa vazia. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
 | 2 | “Quem vai dar estrelas é a estrela, então eu escolho ela.” | detalhe | Embaixo do palco, na fileira Personagens, a mão toca na estrela. A miniatura ganha o contorno dourado. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 3 | “Abro Cena Viva.” | detalhe | A mão toca na linha amarela Cena Viva, na coluna da esquerda. As gavetas coloridas aparecem embaixo dela. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 4 | “O Ao tocar espera um toque na estrela.” | detalhe | A mão abre a gaveta amarela, Quando, e toca no bloco Ao tocar. O bloco aparece na mesa, com a estrela dentro. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 5 | “Na gaveta verde está o Mais estrelas.” | detalhe | A mão abre a gaveta verde, Cena, e toca no bloco Mais estrelas. Ele encaixa embaixo do programa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 6 | “O número um quer dizer: soma uma.” | detalhe | O número do bloco ganha um contorno. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 7 | “Se eu tocar duas vezes na estrela, como fica o placar?” | conjunto | O jogo rodando, com o placar vazio. A mão está perto da estrela. **Pausa de 3 s.** | Helena `escuta` | tudo | dar tempo de pensar |
-| 8 | “Uma… duas!” | próximo | A mão toca duas vezes na estrela. A cada toque, uma estrela voa para o placar. | só a voz da Helena | Estúdio | mostrar o resultado no palco |
-| 9 | “Agora é a sua vez!” | detalhe | A mesa volta a ficar vazia, e o placar, a zero. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 10 | “Escolha a estrela.” | detalhe | Embaixo do palco, na fileira Personagens, a mão toca na estrela. A miniatura ganha o contorno dourado. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 11 | “Toque em Cena Viva para abrir as gavetas.” | detalhe | A mão toca na linha amarela Cena Viva, na coluna da esquerda. As gavetas coloridas aparecem embaixo dela. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 12 | “Na gaveta amarela, toque no Ao tocar.” | detalhe | A mão abre a gaveta amarela, Quando, e toca no bloco Ao tocar. Ele aparece na mesa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 13 | “Na gaveta verde, toque no Mais estrelas.” | detalhe | A mão abre a gaveta verde, Cena, e toca no bloco Mais estrelas. Ele encaixa embaixo do programa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 14 | “Aperte Rodar.” | detalhe | A mão toca em Rodar, o botão verde em cima do palco. O jogo começa com o placar vazio. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 15 | “Depois, toque na estrela do palco.” | detalhe | A mão toca na estrela, e o placar sobe. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 16 | “Toque em Verificar projeto.” | próximo | A câmera acompanha a mão até Verificar projeto, à direita na faixa Objetivos do projeto, embaixo do editor. A mão toca o botão. | só a voz da Helena | Estúdio | como terminar a parte |
+| 3 | “O Ao tocar espera um toque na estrela.” | detalhe | A mão abre a gaveta amarela, Quando, e toca no bloco Ao tocar. O bloco aparece na mesa, com a estrela dentro. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 4 | “Na gaveta verde está o Mais estrelas.” | detalhe | A mão abre a gaveta verde, Cena, e toca no bloco Mais estrelas. Ele encaixa embaixo do programa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 5 | “O número um quer dizer: soma uma.” | detalhe | O número do bloco ganha um contorno. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 6 | “Se eu tocar duas vezes na estrela, como fica o placar?” | conjunto | O jogo rodando, com o placar vazio. A mão está perto da estrela. **Pausa de 3 s.** | Helena `escuta` | tudo | dar tempo de pensar |
+| 7 | “Uma… duas!” | próximo | A mão toca duas vezes na estrela. A cada toque, uma estrela voa para o placar. | só a voz da Helena | Estúdio | mostrar o resultado no palco |
+| 8 | “Agora é a sua vez!” | detalhe | A mesa volta a ficar vazia, e o placar, a zero. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 9 | “Escolha a estrela.” | detalhe | Embaixo do palco, na fileira Personagens, a mão toca na estrela. A miniatura ganha o contorno dourado. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 10 | “Na gaveta amarela, toque no Ao tocar.” | detalhe | A mão abre a gaveta amarela, Quando, e toca no bloco Ao tocar. Ele aparece na mesa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 11 | “Na gaveta verde, toque no Mais estrelas.” | detalhe | A mão abre a gaveta verde, Cena, e toca no bloco Mais estrelas. Ele encaixa embaixo do programa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 12 | “Aperte Rodar.” | detalhe | A mão toca em Rodar, o botão verde em cima do palco. O jogo começa com o placar vazio. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 13 | “Depois, toque na estrela do palco.” | detalhe | A mão toca na estrela, e o placar sobe. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 14 | “Toque em Verificar projeto.” | próximo | A câmera acompanha a mão até Verificar projeto, à direita na faixa Objetivos do projeto, embaixo do editor. A mão toca o botão. | só a voz da Helena | Estúdio | como terminar a parte |
 
 **Termina em:** o resultado no palco e Verificar projeto em destaque, à direita na faixa Objetivos do projeto.
 
-**Acervo usado:** `palco-praia`, `estrela-na-fileira`, `entrada-cena-viva`, `gaveta-quando`, `gaveta-cena`, `bloco-mais-estrelas`, `placar-de-estrelas`, `mesa`, `botao-rodar`, `estrela`, `botao-verificar`, `mao-crianca`.
+**Acervo usado:** `palco-praia`, `estrela-na-fileira`, `gaveta-quando`, `gaveta-cena`, `bloco-mais-estrelas`, `placar-de-estrelas`, `mesa`, `botao-rodar`, `estrela`, `botao-verificar`, `mao-crianca`.
 
 ## Clipe criacao-de-jogos-explorador-a04-p03 · O pássaro pega uma
 
@@ -85,31 +83,29 @@ Duração estimada: 39 s (pela fala) · Elenco: Helena, Debinha criança · Cen�
 
 ## Clipe criacao-de-jogos-explorador-a04-p04 · O placar do começo
 
-Duração estimada: 56 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
+Duração estimada: 51 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Oi!” | médio da professora | A Helena sozinha, no centro, desde o primeiro quadro. Ela acena. O Estúdio só entra na fala seguinte. | Helena `aceno` | parede | cumprimentar antes de retomar o jogo |
 | 2 | “O nosso placar já sobe e desce.” | detalhe | O Estúdio entra com os dois programas. O placar sobe e desce uma vez. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
 | 3 | “Eu escolho o gato: ele vai cuidar do placar.” | detalhe | Embaixo do palco, na fileira Personagens, a mão toca no gato. A miniatura ganha o contorno dourado. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 4 | “Abro as gavetas.” | detalhe | A mão toca na linha amarela Cena Viva, na coluna da esquerda. As gavetas coloridas aparecem embaixo dela. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 5 | “Pego o Começar.” | detalhe | A mão abre a gaveta amarela, Quando, e toca no bloco Começar. O bloco aparece na mesa, com o gato dentro. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 6 | “Na gaveta verde, pego o Começar com.” | detalhe | A mão abre a gaveta verde, Cena, e toca no bloco Começar com. Ele encaixa embaixo do programa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 7 | “Ele diz com quantas estrelas o jogo abre.” | detalhe | O menu do bloco abre, de zero a três. A mão escolhe uma estrela. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 8 | “Rodar! O placar já abriu com uma.” | próximo | A mão toca em Rodar. Uma estrela acende no placar antes de qualquer toque. | só a voz da Helena | Estúdio | mostrar o resultado no palco |
-| 9 | “Com uma estrela de presente, o jogo fica mais fácil ou mais difícil?” | conjunto | O placar com uma estrela e dois lugares vazios. **Pausa de 3 s.** | Helena `escuta` | tudo | dar tempo de pensar |
-| 10 | “Agora é a sua vez!” | detalhe | O programa do gato some. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 11 | “Escolha o gato.” | detalhe | Embaixo do palco, na fileira Personagens, a mão toca no gato. A miniatura ganha o contorno dourado. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 12 | “Toque em Cena Viva para abrir as gavetas.” | detalhe | A mão toca na linha amarela Cena Viva, na coluna da esquerda. As gavetas coloridas aparecem embaixo dela. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 13 | “Na gaveta amarela, toque no Começar.” | detalhe | A mão abre a gaveta amarela, Quando, e toca no bloco Começar. Ele aparece na mesa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 14 | “Na gaveta verde, ponha o Começar com.” | detalhe | A mão abre a gaveta verde, Cena, e toca no bloco Começar com. Ele encaixa embaixo do programa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 15 | “Mude para uma estrela.” | detalhe | A mão toca no número do bloco e escolhe uma estrela. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 16 | “Aperte Rodar e olhe o placar.” | detalhe | A mão toca em Rodar, o botão verde em cima do palco. O placar abre com uma estrela. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 17 | “Toque em Verificar projeto.” | próximo | A câmera acompanha a mão até Verificar projeto, à direita na faixa Objetivos do projeto, embaixo do editor. A mão toca o botão. | só a voz da Helena | Estúdio | como terminar a parte |
+| 4 | “Pego o Começar.” | detalhe | A mão abre a gaveta amarela, Quando, e toca no bloco Começar. O bloco aparece na mesa, com o gato dentro. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 5 | “Na gaveta verde, pego o Começar com.” | detalhe | A mão abre a gaveta verde, Cena, e toca no bloco Começar com. Ele encaixa embaixo do programa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 6 | “Ele diz com quantas estrelas o jogo abre.” | detalhe | O menu do bloco abre, de zero a três. A mão escolhe uma estrela. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 7 | “Rodar! O placar já abriu com uma.” | próximo | A mão toca em Rodar. Uma estrela acende no placar antes de qualquer toque. | só a voz da Helena | Estúdio | mostrar o resultado no palco |
+| 8 | “Com uma estrela de presente, o jogo fica mais fácil ou mais difícil?” | conjunto | O placar com uma estrela e dois lugares vazios. **Pausa de 3 s.** | Helena `escuta` | tudo | dar tempo de pensar |
+| 9 | “Agora é a sua vez!” | detalhe | O programa do gato some. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 10 | “Escolha o gato.” | detalhe | Embaixo do palco, na fileira Personagens, a mão toca no gato. A miniatura ganha o contorno dourado. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 11 | “Na gaveta amarela, toque no Começar.” | detalhe | A mão abre a gaveta amarela, Quando, e toca no bloco Começar. Ele aparece na mesa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 12 | “Na gaveta verde, ponha o Começar com.” | detalhe | A mão abre a gaveta verde, Cena, e toca no bloco Começar com. Ele encaixa embaixo do programa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 13 | “Mude para uma estrela.” | detalhe | A mão toca no número do bloco e escolhe uma estrela. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 14 | “Aperte Rodar e olhe o placar.” | detalhe | A mão toca em Rodar, o botão verde em cima do palco. O placar abre com uma estrela. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 15 | “Toque em Verificar projeto.” | próximo | A câmera acompanha a mão até Verificar projeto, à direita na faixa Objetivos do projeto, embaixo do editor. A mão toca o botão. | só a voz da Helena | Estúdio | como terminar a parte |
 
 **Termina em:** o resultado no palco e Verificar projeto em destaque, à direita na faixa Objetivos do projeto.
 
-**Acervo usado:** `placar-de-estrelas`, `gato-na-fileira`, `entrada-cena-viva`, `gaveta-quando`, `gaveta-cena`, `menu-de-estrelas`, `mesa`, `botao-rodar`, `botao-verificar`, `mao-crianca`.
+**Acervo usado:** `placar-de-estrelas`, `gato-na-fileira`, `gaveta-quando`, `gaveta-cena`, `menu-de-estrelas`, `mesa`, `botao-rodar`, `botao-verificar`, `mao-crianca`.
 
 ## Clipe criacao-de-jogos-explorador-a04-p05 · Três e acabou
 

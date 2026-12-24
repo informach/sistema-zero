@@ -77,6 +77,11 @@ export interface StudioMultiplayerOnline {
    * que não chega ao servidor nem aos registros. Sem ele, a tela mostra o código (sala da equipe).
    */
   invitationLink?(code: string): string
+  /**
+   * Multiplayer na escola: a turma de quem abre a sala no tablet ("para os colegas do 5º A"). Só
+   * texto da tela; quem é da turma decide o servidor.
+   */
+  readonly classroom?: { readonly className: string }
 }
 
 /** O convite da sala: o código (só quem hospeda vê) e até quando vale. */

@@ -3,7 +3,12 @@ import { notFound } from 'next/navigation'
 import { z } from 'zod'
 import { SchoolLessonPlayer } from '@/components/escola/school-lesson-player'
 import { SCHOOL_LESSON_LOCKED_TEXT } from '@/lib/school-tablet'
-import { readSchoolActivities, readSchoolPlayer, readSchoolSession } from '@/server/school-tablet'
+import {
+  readSchoolActivities,
+  readSchoolClassRooms,
+  readSchoolPlayer,
+  readSchoolSession,
+} from '@/server/school-tablet'
 
 export const dynamic = 'force-dynamic'
 
@@ -13,7 +18,9 @@ const CARD = 'flex flex-col gap-3 rounded-3xl border border-border bg-card p-6 s
  * C2 (Sistema Zero Escola): a aula da Jornada no tablet com o player comum, pela vaga da escola da
  * sessão do crachá. A aula abre só pela atividade que o aluno recebeu (`?atividade=`): o curso vem
  * do id da atividade, e o Members confere a vaga e a regra real de cada parte. Revisão: a aula
- * trancada pela sequência (a professora não mandou esta aula) tem o texto próprio.
+ * trancada pela sequência (a professora não mandou esta aula) tem o texto próprio. Multiplayer na
+ * escola: com o combinado da turma ligado, o Estúdio da aula ganha a aba "Jogar com a turma" (o
+ * nome da turma vem da mesma leitura do cartão "Salas da turma"; o servidor decide de novo).
  */
 export default async function SchoolLessonPage({
   params,
@@ -45,7 +52,10 @@ export default async function SchoolLessonPage({
         </Link>
       </section>
     )
-  const read = await readSchoolPlayer(activity.content.parentId, lesson.data.toLowerCase())
+  const [read, classRooms] = await Promise.all([
+    readSchoolPlayer(activity.content.parentId, lesson.data.toLowerCase()),
+    readSchoolClassRooms(),
+  ])
   if (read.state === 'missing') notFound()
   if (read.state !== 'ready')
     return (
@@ -71,6 +81,7 @@ export default async function SchoolLessonPage({
       lesson={read.lesson}
       activityId={activity.id}
       sessionId={session.sessionId}
+      classroom={classRooms?.enabled === true ? { className: classRooms.className } : null}
     />
   )
 }

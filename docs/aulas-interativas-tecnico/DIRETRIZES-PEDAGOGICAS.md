@@ -423,6 +423,6 @@ mensagem para disfarçar ou mexer no motor para ignorar o pedido repetido.
 - **O desafio extra é opcional e aparece separado.** Ele nunca segura a parte.
 - **O quiz é bem ilustrado.** O programa vem desenhado em blocos, cada resposta é uma figura e a cena roda depois da resposta. A palavra embaixo da figura é apoio, e o Ouvir lê a pergunta e as respostas.
 - **Ouvir em praticamente tudo:** recado, quiz, objetivos, janela de envio e, segurando, o próprio bloco.
-- **No Explorador as gavetas começam fechadas.** A primeira montagem de cada aula manda tocar na linha Cena Viva.
+- **No Explorador as gavetas ficam à vista** (24/12/2026), com a cor, a figura e o nome embaixo, sempre no mesmo lugar. A fala diz a gaveta e o bloco. Não existem a linha Cena Viva, Pesquisar, Áreas do projeto nem Blocos deste jogo. Categoria dentro de categoria começa no Construtor.
 - **Mudar um personagem de casa pede o jogo parado.** A fala manda tocar em Começo antes de arrastar.
 - **Teste a fala no Estúdio antes de gravar a voz.** `scripts/cursos/estudio/conferir-passos-explorador.ts` faz só os toques que a fala manda e confere os objetivos.

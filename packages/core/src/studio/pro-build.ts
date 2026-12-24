@@ -16,7 +16,7 @@ export interface StudioProBuildLimits {
 
 /**
  * Arquivos que a plataforma conhece byte a byte: caminho → sha256 aceitos naquele caminho (hoje, as
- * cópias publicadas do motor 2D, `pro-engine-copies`).
+ * cópias publicadas do motor 2D ou 3D, `pro-engine-copies`).
  */
 export type StudioProPlatformFiles = Readonly<Record<string, readonly string[]>>
 /**

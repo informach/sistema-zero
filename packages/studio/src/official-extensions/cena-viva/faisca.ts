@@ -3,6 +3,7 @@ import type {
   ToolboxCategory,
   ToolboxConfiguration,
 } from '../../blockly/toolbox'
+import { PROJECT_AREAS_CATEGORY, PROJECT_BLOCKS_CATEGORY } from '../../blockly/toolboxNames'
 import { cenaReadyArt } from './art'
 import { isCenaPlatformName } from './assetPicture'
 import { cenaVivaToolboxCategory } from './blocks'
@@ -143,6 +144,36 @@ export function cenaRegularCategory(
         }),
       }
     }),
+  }
+}
+
+/**
+ * A paleta do Explorador (24/12/2026): as gavetas da Cena Viva direto na coluna, sempre no mesmo
+ * lugar. Saem a linha "Cena Viva", que só as escondia, o Pesquisar, "Blocos deste jogo", que
+ * empurrava tudo para baixo no primeiro bloco, e as Áreas, que ofereciam um "Ao iniciar" onde
+ * bloco da Cena Viva não encaixa. Quem tem outros blocos no projeto os vê embaixo, com as Áreas
+ * de que eles precisam.
+ */
+export function exploradorToolbox(toolbox: ToolboxConfiguration): ToolboxConfiguration {
+  const isCategory = (item: ToolboxConfiguration['contents'][number], name: string) =>
+    item.kind === 'category' && item.name === name
+  const cena = toolbox.contents.find((item) => isCategory(item, cenaVivaToolboxCategory.name))
+  if (cena?.kind !== 'category' || !('contents' in cena)) return toolbox
+  const drawers = cena.contents.filter((item) => item.kind === 'category')
+  const areas = toolbox.contents.filter((item) => isCategory(item, PROJECT_AREAS_CATEGORY))
+  const others = toolbox.contents.filter(
+    (item) =>
+      item !== cena &&
+      item.kind !== 'search' &&
+      !areas.includes(item) &&
+      !isCategory(item, PROJECT_BLOCKS_CATEGORY),
+  )
+  return {
+    ...toolbox,
+    contents: [
+      ...drawers,
+      ...(others.length > 0 ? [...areas, ...others] : []),
+    ] as ToolboxConfiguration['contents'],
   }
 }
 

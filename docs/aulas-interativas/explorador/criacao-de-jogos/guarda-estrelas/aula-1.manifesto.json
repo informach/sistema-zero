@@ -234,14 +234,14 @@
     },
     {
       "key": "video-parte-2",
-      "plannedVideo": "Título: Mais uma estrela\n\nVamos montar o nosso placar. Quem vai dar estrelas é a estrela, então eu escolho ela. Abro Cena Viva. O Ao tocar espera um toque na estrela. Na gaveta verde está o Mais estrelas. O número um quer dizer: soma uma. Se eu tocar duas vezes na estrela, como fica o placar? Uma… duas! Agora é a sua vez! Escolha a estrela. Toque em Cena Viva para abrir as gavetas. Na gaveta amarela, toque no Ao tocar. Na gaveta verde, toque no Mais estrelas. Aperte Rodar. Depois, toque na estrela do palco. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a04-p02). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/guarda-estrelas.storyboard.md."
+      "plannedVideo": "Título: Mais uma estrela\n\nVamos montar o nosso placar. Quem vai dar estrelas é a estrela, então eu escolho ela. O Ao tocar espera um toque na estrela. Na gaveta verde está o Mais estrelas. O número um quer dizer: soma uma. Se eu tocar duas vezes na estrela, como fica o placar? Uma… duas! Agora é a sua vez! Escolha a estrela. Na gaveta amarela, toque no Ao tocar. Na gaveta verde, toque no Mais estrelas. Aperte Rodar. Depois, toque na estrela do palco. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a04-p02). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/guarda-estrelas.storyboard.md."
     },
     {
       "key": "ponte-parte-2",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Escolha a estrela embaixo do palco. Toque em Cena Viva para abrir as gavetas. Ponha o Ao tocar e, em Cena, o Mais estrelas. Aperte Rodar e toque na estrela. Funcionou? Toque em Verificar projeto."
+        "text": "Escolha a estrela embaixo do palco. Em Quando, toque no Ao tocar. Em Cena, toque no Mais estrelas. Aperte Rodar e toque na estrela. Funcionou? Toque em Verificar projeto."
       }
     },
     {

@@ -41,13 +41,20 @@ function refusalExtra(error: Record<string, unknown>): { retryAfterMs?: number; 
 export function createPlaygroundMultiplayerOnline(options: {
   readonly base: string
   readonly person: string
+  /**
+   * O ensaio do Multiplayer na escola: as rotas do BFF do tablet (`/api/escola/salas`) e a sala
+   * aberta com o rascunho do bloco da aula (o bloco do ensaio, no lugar do id que o editor deu).
+   */
+  readonly school?: { readonly lessonId: string; readonly blockId: string } | null
 }): StudioMultiplayerOnline {
+  const school = options.school ?? null
+  const prefix = school ? '/api/escola/salas' : '/api/multiplayer/salas'
   const record = (value: unknown): value is Record<string, unknown> =>
     typeof value === 'object' && value !== null && !Array.isArray(value)
   const text = (value: unknown): value is string => typeof value === 'string' && value.length > 0
 
   async function call(path: string, init: RequestInit, signal: AbortSignal): Promise<unknown> {
-    const response = await fetch(`${options.base}/api/multiplayer/salas${path}`, {
+    const response = await fetch(`${options.base}${prefix}${path}`, {
       ...init,
       headers: {
         ...(init.headers as Record<string, string>),
@@ -76,11 +83,14 @@ export function createPlaygroundMultiplayerOnline(options: {
   const room = (roomId: string, action: string) => `/${encodeURIComponent(roomId)}/${action}`
 
   return {
+    ...(school ? { classroom: { className: '5º A' } } : {}),
     async createRoom({ projectId, idempotencyKey, signal }) {
       const body = await call(
         '',
         post(
-          { origin: { kind: 'saved-project', projectId } },
+          school
+            ? { lessonId: school.lessonId, blockId: school.blockId }
+            : { origin: { kind: 'saved-project', projectId } },
           { 'idempotency-key': idempotencyKey },
         ),
         signal,

@@ -106,7 +106,30 @@ export interface PublicationRoomRequest {
     leaseUntil: number
   }
 }
-export type RoomOriginRequest = SavedProjectRoomRequest | PublicationRoomRequest
+/**
+ * Multiplayer na escola (origem `school-lesson-draft`, aprovada em 23/12/2026): o rascunho do bloco
+ * do Estúdio da aula, na revisão confirmada, lido pelo BFF do tablet com a sessão do crachá. Nenhum
+ * endereço vai no pedido: o serviço deriva as chaves do perfil da sessão do crachá (nunca do corpo),
+ * da geração do armazenamento, do bloco e da revisão, e só aceita os endereços assinados delas. A
+ * escola e o perfil são os da sessão do crachá.
+ */
+export interface SchoolLessonDraftRoomRequest {
+  kind: 'school-lesson-draft'
+  lessonId: string
+  blockId: string
+  /** A revisão confirmada do rascunho do bloco. */
+  revision: number
+  /** A geração do armazenamento canônico do aluno (o começo do endereço do rascunho). */
+  generationCreatedAt: string
+  /** O manifesto selado do rascunho, no endereço assinado pelo BFF. */
+  source: { url: string }
+  /** Cada parte: o SHA-256 do JSON, os bytes comprimidos e a revisão em que subiu. */
+  parts: { hash: string; bytes: number; rev: number; url: string }[]
+}
+export type RoomOriginRequest =
+  | SavedProjectRoomRequest
+  | PublicationRoomRequest
+  | SchoolLessonDraftRoomRequest
 
 /** O jogo da sala para quem tem lugar: o projeto conferido e as regras do servidor. */
 export interface RoomArtifactResponse {

@@ -9,6 +9,7 @@ import type {
   SectionProgressView,
   VideoWatchCoverage,
 } from '@sistemazero/core/learning'
+import type { StudioMultiplayerOnline } from '@sistemazero/studio'
 import { createContext, type ReactNode, useContext } from 'react'
 import type { CreationSource } from '../lib/canonical-creations-cloud'
 import type { LessonDraftCloud } from '../lib/lesson-draft-cloud'
@@ -218,6 +219,12 @@ export interface LessonPlayerContextValue {
    * professora aprova antes de o jogo aparecer. Ausente = o texto de sempre.
    */
   schoolWall?: SchoolWallPlayerAdapter
+  /**
+   * Multiplayer na escola (tablet da escola, com o combinado da turma ligado): a aba "Jogar com a
+   * turma" no Estúdio da aula. O adaptador abre a sala da turma com o rascunho confirmado do bloco
+   * (`/api/escola/salas`). Ausente = o Estúdio da aula sem sala online.
+   */
+  schoolMultiplayer?: StudioMultiplayerOnline
   /**
    * C3 (tablet da escola): o aluno entrou com o perfil da família, que não guarda os rascunhos da
    * aula no tablet. O bloco do Estúdio, do Pinta e do Molda (fora da galeria) mostra o texto no
