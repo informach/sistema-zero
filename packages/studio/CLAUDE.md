@@ -842,7 +842,9 @@ com120s e o job com20min. O fluxo padrão local continua build+preview no mesmo 
 - Provas da ponte online no navegador (MP-21): `e2e/multiplayer-online-bridge.spec.ts`, na pilha do
   `playwright.multiplayer-online.config.ts` (fora do `playwright.config.ts`, pelo `testIgnore`), com
   a sonda só de teste `e2e/fixtures/multiplayer-online-probe/bridgeProbe.ts` (init script: guarda a
-  porta e a função de cada execução do lado do host, forja pacotes e conta timers por ciclo).
+  porta e a função de cada execução do lado do host, forja pacotes e conta timers por ciclo; o lado
+  do teste é `probeClient.ts`). A sala online do Turtle usa a mesma sonda para o executor antigo
+  (MP-22, `e2e-runtime/python-turtle-online.spec.ts`).
 - `@sistemazero/studio/multiplayer-saved-project`: as regras do projeto salvo compiladas no
   servidor (o mesmo compilador, descritor e kernel do laboratório; sem DOM; só JavaScript).
 
