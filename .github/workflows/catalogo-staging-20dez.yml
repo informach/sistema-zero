@@ -1,0 +1,127 @@
+name: Conferência editorial exclusiva de staging
+on:
+  push:
+    branches: ['ops/catalogo-staging-20dez']
+    paths: ['.github/workflows/catalogo-staging-20dez.yml']
+permissions:
+  contents: read
+concurrency:
+  group: operacao-catalogo-staging-20dez
+  cancel-in-progress: false
+jobs:
+  catalogo:
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '405410b368db0e9342fbbe6cc2e4d3e3d1a5970d'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: 49f41af9409fb65c956754475bf99e5d1598ac0a
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-railway
+            .railway
+            scripts/ci
+            scripts/release
+            docs/aulas-interativas/faisca/selos
+      - uses: ./.github/actions/setup-railway
+      - name: Conferir catálogo Python, selos do Faísca e mapa 3D de teste
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+          RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
+          RAILWAY_SSH_KNOWN_HOSTS: ${{ secrets.RAILWAY_SSH_KNOWN_HOSTS }}
+        run: |
+          node --input-type=module <<'NODE'
+          import {execFileSync} from 'node:child_process'
+          import {prepareSsh} from './scripts/ci/kids-journey-rollout.mjs'
+          import {stagingJourney as target} from './scripts/release/kids-journey-targets.mjs'
+          function remote(cmd,input,retry=0){
+           const ssh=prepareSsh(process.env)
+           const env={HOME:process.env.HOME,PATH:process.env.PATH,RAILWAY_API_TOKEN:process.env.RAILWAY_TOKEN}
+           try{
+            let output=''
+            try{
+             output=execFileSync('railway',['ssh','-p',target.project,'-e',target.environment,'-s',target.members,'-i',ssh.identity,'--','bun','-e',cmd],{env,input,encoding:'utf8',stdio:["pipe","pipe","pipe"],timeout:170000,maxBuffer:10485760})
+            }catch(e){
+             output=String(e.stdout??'')
+             const seconds=Number(String(e.stderr??'').match(/You are being ratelimited. Try again in (\d+) seconds/)?.[1])
+             if(!output&&seconds>0&&seconds<2700&&retry<3){
+               console.log('CATALOGO espera',seconds)
+               execFileSync('sleep',[String(seconds+8)])
+               return remote(cmd,input,retry+1)
+             }
+             const codes=(String(e.stderr??'')+' '+output).match(/rate limit|ECONNRESET|handshake|WebSocket|not found|timed out|closed|ssh connection|unavailable|too many|forbidden|cannot connect|unauthorized|permission denied|refused|no active|no running|service not|failed to|invalid|token expired|limit exceeded|broken pipe|connection reset|\b[45]\d\d\b/ig)||[]
+             if(!output.includes("SZ_CATALOGO=")) console.log('CATALOGO canal',JSON.stringify({status:e.status,signal:e.signal,codes:codes.slice(0,6),bytes:output.length,diagnostico:String(e.stderr??'').slice(0,310).split(/\s+/).map(x=>/^[a-zA-Z.:_-]{1,17}$/.test(x)?x:'*').join(' ')}))
+            }
+            const result=output.split(/\r?\n/).find(l=>l.startsWith('SZ_CATALOGO='))
+            if(!result)throw Error(output.match(/SZ_FALHA=[A-Za-z0-9_ ]{1,55}/)?.[0]??'Sem recibo de staging')
+            return JSON.parse(result.slice(12))
+           }finally{ssh.dispose()}
+          }
+
+          import {readFileSync} from 'node:fs'
+          const rows=JSON.parse(readFileSync('docs/aulas-interativas/faisca/selos/staging.json','utf8')).map(({area,tipo,slug,trailBadge})=>({area,tipo,slug,trailBadge}))
+          async function check(rows){
+           const e=process.env
+           if(e.RAILWAY_ENVIRONMENT_ID!=='f634cff6-aafb-4804-8b69-172fad4e946e'||e.RAILWAY_PROJECT_ID!=='415d5a1c-5f75-432c-8445-b395d0977ce3'||e.RAILWAY_SERVICE_ID!=='aa282801-ffba-477c-af6d-394b2f4f9af9') throw Error('scope')
+           const sql=new Bun.SQL(e.DATABASE_URL)
+           try{
+           const data=await sql.begin('read only',tx=>tx`select t.area_slug area, t.id tid, coalesce(c.slug,l.slug) slug, case when c.id is null then 'library' else 'course' end tipo, coalesce(c.trail_badge,l.trail_badge) badge,coalesce(c.status::text,l.state) status from members.editorial_tracks t join members.editorial_track_items i on i.track_id=t.id left join members.courses c on c.id=i.course_id left join members.activity_libraries l on l.id=i.library_id where t.age_band='faisca' and t.archived_at is null and t.status='published' and t.audience='kids'`)
+           const matches=rows.map(r=>data.some(d=>r.area===d.area && d.tipo===r.tipo && d.slug===r.slug && d.badge===r.trailBadge && d.status==='published'))
+           const policy=e.STUDIO_AUTHORING_POLICY_SHA256
+           const hosts=JSON.parse(e.STUDIO_RUNTIME_HOSTS_JSON??'[]')
+           const canonical=x=>Array.isArray(x)?x.map(canonical):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x
+           const digest=new Bun.CryptoHasher('sha256').update(JSON.stringify(canonical(hosts))).digest('hex')
+           const previous=policy==='0e98dc50150533c005a61567b929f9633d1fee84a6005be9f5e65e317f4330f2'&&digest==='b38cd5f03d960d5416d25aea303b74628a12348c95f9eccc94f8113a1fce962f'
+           const next=policy==='b3887a78f6af5deaa3a2ce552670b9eab9f5f76d3de2b01b782c733e19d3104f'&&digest==='cdecaf1336d56a054e3a9d3bd6c123b0d613286f0a8ede740bfce52860d35f84'
+           return {tracks:new Set(data.map(d=>d.tid)).size,items:data.length,matched:matches.filter(Boolean).length,miss:matches.flatMap((yes,i)=>yes?[]:[i]),previous,next,count:hosts.length}
+           }finally{await sql.close()}
+          }
+          const cmd='('+check.toString()+')('+JSON.stringify(rows)+').then(x=>console.log("SZ_CATALOGO="+JSON.stringify(x))).catch(()=>console.log("SZ_FALHA=consulta"))'
+          console.log('SELOS_FAISCA',JSON.stringify(remote(cmd,'')))
+
+          function world(cmd,input,retry=0){
+           const ssh=prepareSsh(process.env)
+           const env={HOME:process.env.HOME,PATH:process.env.PATH,RAILWAY_API_TOKEN:process.env.RAILWAY_TOKEN}
+           try{
+            let output=''
+            try{
+             output=execFileSync('railway',['ssh','-p',target.project,'-e',target.environment,'-s','b17a9c56-af5d-47d6-b931-b68270c9fd16','-i',ssh.identity,'--','bun','-e',cmd],{env,input,encoding:'utf8',stdio:["pipe","pipe","pipe"],timeout:170000,maxBuffer:10485760})
+            }catch(e){
+             output=String(e.stdout??'')
+             const seconds=Number(String(e.stderr??'').match(/You are being ratelimited. Try again in (\d+) seconds/)?.[1])
+             if(!output&&seconds>0&&seconds<2700&&retry<3){
+               console.log('CATALOGO espera',seconds)
+               execFileSync('sleep',[String(seconds+8)])
+               return world(cmd,input,retry+1)
+             }
+             const codes=(String(e.stderr??'')+' '+output).match(/rate limit|ECONNRESET|handshake|WebSocket|not found|timed out|closed|ssh connection|unavailable|too many|forbidden|cannot connect|unauthorized|permission denied|refused|no active|no running|service not|failed to|invalid|token expired|limit exceeded|broken pipe|connection reset|\b[45]\d\d\b/ig)||[]
+             if(!output.includes("SZ_CATALOGO=")) console.log('CATALOGO canal',JSON.stringify({status:e.status,signal:e.signal,codes:codes.slice(0,6),bytes:output.length,diagnostico:String(e.stderr??'').slice(0,310).split(/\s+/).map(x=>/^[a-zA-Z.:_-]{1,17}$/.test(x)?x:'*').join(' ')}))
+            }
+            const result=output.split(/\r?\n/).find(l=>l.startsWith('SZ_CATALOGO='))
+            if(!result)throw Error(output.match(/SZ_FALHA=[A-Za-z0-9_ ]{1,55}/)?.[0]??'Sem recibo de staging')
+            return JSON.parse(result.slice(12))
+           }finally{ssh.dispose()}
+          }
+
+
+          async function mapQA(){
+           const e=process.env
+           if(e.RAILWAY_SERVICE_NAME!=='multiplayer'||e.RAILWAY_SERVICE_ID!=='b17a9c56-af5d-47d6-b931-b68270c9fd16'||e.RAILWAY_ENVIRONMENT_ID!=='f634cff6-aafb-4804-8b69-172fad4e946e'||e.RAILWAY_ENVIRONMENT_NAME!=='staging'||e.RAILWAY_PROJECT_ID!=='415d5a1c-5f75-432c-8445-b395d0977ce3')throw Error('alvo')
+           const url=new URL(e.MP_WORLD_MAP_RUNTIME_URL)
+           if(url.origin!=='https://sistemazero-studio-runtime-staging.helena-bcc.workers.dev'||url.username||url.password||!(e.MP_WORLD_MAP_SECRET?.length>=32))throw Error('config')
+           const {StudioRuntimeWorldMapClient}=await import('/app/packages/multiplayer/src/infrastructure/world3d/studio-runtime-world-map.client.ts')
+           let status=0,code=null
+           const c=new StudioRuntimeWorldMapClient({baseUrl:url,secret:e.MP_WORLD_MAP_SECRET,request:async(u,o)=>{const r=await fetch(u,o);status=r.status;if(status===422){const j=await r.clone().json();if(['WORLD_PENDING','WORLD_WEBGL','WORLD_ENGINE'].includes(j.code))code=j.code}return r}})
+           const start=Date.now()
+           try{
+            const result=await c.capture(JSON.parse(await Bun.stdin.text()),AbortSignal.timeout(105000))
+            return {status,code,kind:result.kind,verified:result.kind==='map'&&result.expiresAt.getTime()>Date.now(),ms:Date.now()-start}
+           }catch(e){return {status,error:e.name,ms:Date.now()-start}}
+          }
+          const test='('+mapQA.toString()+')().then(x=>console.log("SZ_CATALOGO="+JSON.stringify(x))).catch(()=>console.log("SZ_FALHA=mapa"))'
+          const result=world(test,JSON.stringify({"formatVersion":3,"id":"multiplayer-adapter-cooperative","name":"Coleta da família","createdAt":1,"updatedAt":2,"assets":[],"ir":null,"blocksState":null,"installedExtensions":[{"id":"world-3d","version":"1.0.0","installedAt":1},{"id":"multiplayer","version":"1.0.0","installedAt":1}],"programmingLanguage":"javascript","kind":"classic","mode":"bridge","runtime":{"profileId":"javascript-web","releaseId":"adapter-harness-1","manifestSha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},"files":{"index.html":"<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>Coleta da família</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n","style.css":"","script.js":"mp.rules.configure({\"version\":1,\"abiVersion\":1,\"protocolVersion\":1,\"limitsVersion\":1,\"compilerVersion\":\"1.0.0\",\"dimension\":\"3d\",\"mode\":\"cooperative\",\"enabledModes\":[\"cooperative\"],\"phases\":[{\"id\":\"play\",\"mode\":\"cooperative\",\"turnDurationTicks\":null,\"joinPolicy\":\"safe-checkpoint\",\"nextPhaseId\":null,\"transition\":{\"kind\":\"literal\",\"value\":false}}],\"initialPhaseId\":\"play\",\"entities\":[{\"id\":\"hero\",\"owner\":\"player\",\"bodyKind\":\"dynamic\",\"controller\":\"top-down\",\"maxInstances\":4,\"fields\":[{\"id\":\"token\",\"scope\":\"owner\",\"valueType\":{\"kind\":\"choice\",\"options\":[{\"id\":0,\"label\":\"Ficha 1\"},{\"id\":1,\"label\":\"Ficha 2\"},{\"id\":2,\"label\":\"Ficha 3\"},{\"id\":3,\"label\":\"Ficha 4\"}]},\"initialValue\":{\"kind\":\"choice\",\"id\":0}}],\"physics\":{\"sensor\":false,\"gravityScale\":0,\"friction\":0.5,\"restitution\":0,\"linearDamping\":0,\"angularDamping\":0,\"moveSpeed\":5,\"jumpSpeed\":7,\"maxSpeed\":20},\"colliders\":[{\"id\":\"collider-00\",\"assetId\":\"round\",\"position\":[0,0,0],\"rotation\":[0,0,0,1]}]},{\"id\":\"coin\",\"owner\":\"world\",\"bodyKind\":\"static\",\"controller\":\"none\",\"maxInstances\":4,\"fields\":[{\"id\":\"taken\",\"scope\":\"public\",\"valueType\":{\"kind\":\"boolean\"},\"initialValue\":false}],\"physics\":{\"sensor\":true,\"gravityScale\":1,\"friction\":0.5,\"restitution\":0,\"linearDamping\":0,\"angularDamping\":0,\"moveSpeed\":5,\"jumpSpeed\":7,\"maxSpeed\":20},\"colliders\":[{\"id\":\"collider-00\",\"assetId\":\"round\",\"position\":[0,0,0],\"rotation\":[0,0,0,1]}]},{\"id\":\"spark\",\"owner\":\"player\",\"bodyKind\":\"dynamic\",\"controller\":\"top-down\",\"maxInstances\":8,\"fields\":[{\"id\":\"born\",\"scope\":\"public\",\"valueType\":{\"kind\":\"number\",\"minimum\":0,\"maximum\":1000000},\"initialValue\":0}],\"physics\":{\"sensor\":true,\"gravityScale\":0,\"friction\":0.5,\"restitution\":0,\"linearDamping\":0,\"angularDamping\":0,\"moveSpeed\":5,\"jumpSpeed\":7,\"maxSpeed\":20},\"colliders\":[{\"id\":\"collider-00\",\"assetId\":\"spark-shape\",\"position\":[0,0,0],\"rotation\":[0,0,0,1]}]},{\"id\":\"ground\",\"owner\":\"world\",\"bodyKind\":\"static\",\"controller\":\"none\",\"maxInstances\":1,\"fields\":[],\"physics\":{\"sensor\":false,\"gravityScale\":0,\"friction\":0.5,\"restitution\":0,\"linearDamping\":0,\"angularDamping\":0,\"moveSpeed\":5,\"jumpSpeed\":7,\"maxSpeed\":20},\"colliders\":[{\"id\":\"collider-00\",\"assetId\":\"ground-shape\",\"position\":[0,0,0],\"rotation\":[0,0,0,1]}]},{\"id\":\"ball\",\"owner\":\"world\",\"bodyKind\":\"dynamic\",\"controller\":\"none\",\"maxInstances\":1,\"fields\":[],\"physics\":{\"sensor\":false,\"gravityScale\":1,\"friction\":0.5,\"restitution\":0.4,\"linearDamping\":0,\"angularDamping\":0,\"moveSpeed\":5,\"jumpSpeed\":7,\"maxSpeed\":20},\"colliders\":[{\"id\":\"collider-00\",\"assetId\":\"round\",\"position\":[0,0,0],\"rotation\":[0,0,0,1]}]}],\"globals\":[{\"id\":\"secret-clock\",\"scope\":\"server\",\"valueType\":{\"kind\":\"number\",\"minimum\":0,\"maximum\":1000000},\"initialValue\":0}],\"teams\":[{\"id\":\"family\",\"players\":[1,2,3,4],\"initialScore\":0}],\"objectives\":[{\"id\":\"coins\",\"target\":4,\"initialProgress\":0}],\"initialState\":{\"entities\":[{\"entityId\":1,\"generation\":1,\"definitionId\":\"hero\",\"ownerSlot\":1,\"position\":[-1,0,0],\"rotation\":[0,0,0,1],\"fields\":[],\"playerBinding\":true},{\"entityId\":2,\"generation\":1,\"definitionId\":\"hero\",\"ownerSlot\":2,\"position\":[1,0,0],\"rotation\":[0,0,0,1],\"fields\":[],\"playerBinding\":true},{\"entityId\":3,\"generation\":1,\"definitionId\":\"hero\",\"ownerSlot\":3,\"position\":[-1,4,0],\"rotation\":[0,0,0,1],\"fields\":[],\"playerBinding\":true},{\"entityId\":4,\"generation\":1,\"definitionId\":\"hero\",\"ownerSlot\":4,\"position\":[1,4,0],\"rotation\":[0,0,0,1],\"fields\":[],\"playerBinding\":true},{\"entityId\":10,\"generation\":1,\"definitionId\":\"coin\",\"ownerSlot\":null,\"position\":[0,0,0],\"rotation\":[0,0,0,1],\"fields\":[],\"playerBinding\":false},{\"entityId\":11,\"generation\":1,\"definitionId\":\"coin\",\"ownerSlot\":null,\"position\":[0,4,0],\"rotation\":[0,0,0,1],\"fields\":[],\"playerBinding\":false},{\"entityId\":12,\"generation\":1,\"definitionId\":\"coin\",\"ownerSlot\":null,\"position\":[0,8,0],\"rotation\":[0,0,0,1],\"fields\":[],\"playerBinding\":false},{\"entityId\":13,\"generation\":1,\"definitionId\":\"coin\",\"ownerSlot\":null,\"position\":[0,12,0],\"rotation\":[0,0,0,1],\"fields\":[],\"playerBinding\":false},{\"entityId\":100,\"generation\":1,\"definitionId\":\"ground\",\"ownerSlot\":null,\"position\":[0,-1.5,0],\"rotation\":[0,0,0,1],\"fields\":[],\"playerBinding\":false},{\"entityId\":101,\"generation\":1,\"definitionId\":\"ball\",\"ownerSlot\":null,\"position\":[10,4,0],\"rotation\":[0,0,0,1],\"fields\":[],\"playerBinding\":false}],\"globals\":[]},\"assets\":[{\"kind\":\"sphere\",\"id\":\"round\",\"radius\":0.4},{\"kind\":\"sphere\",\"id\":\"spark-shape\",\"radius\":0.1},{\"kind\":\"box\",\"id\":\"ground-shape\",\"halfExtents\":[50,0.2,0.2]}]});\nmp.rules.action({\"id\":\"collect\",\"trigger\":\"input\",\"allowedRoles\":[\"player\"],\"phaseIds\":[],\"arguments\":[{\"id\":\"coin\",\"valueType\":{\"kind\":\"entity-ref\",\"definitionId\":\"coin\",\"ownership\":\"any\"}}],\"effects\":[{\"kind\":\"set-entity\",\"target\":{\"kind\":\"argument\",\"argumentId\":\"coin\"},\"fieldId\":\"taken\",\"value\":{\"kind\":\"literal\",\"value\":true}},{\"kind\":\"objective\",\"objectiveId\":\"coins\",\"value\":{\"kind\":\"literal\",\"value\":1}},{\"kind\":\"score\",\"teamId\":\"family\",\"value\":{\"kind\":\"literal\",\"value\":1}}],\"when\":{\"kind\":\"binary\",\"op\":\"and\",\"left\":{\"kind\":\"binary\",\"op\":\"eq\",\"left\":{\"kind\":\"entity-field\",\"target\":{\"kind\":\"argument\",\"argumentId\":\"coin\"},\"fieldId\":\"taken\"},\"right\":{\"kind\":\"literal\",\"value\":false}},\"right\":{\"kind\":\"binary\",\"op\":\"lte\",\"left\":{\"kind\":\"distance\",\"a\":{\"kind\":\"actor\",\"definitionId\":\"hero\"},\"b\":{\"kind\":\"argument\",\"argumentId\":\"coin\"}},\"right\":{\"kind\":\"literal\",\"value\":2}}}});\nmp.rules.action({\"id\":\"move\",\"trigger\":\"input\",\"allowedRoles\":[\"player\"],\"phaseIds\":[],\"arguments\":[{\"id\":\"x\",\"valueType\":{\"kind\":\"number\",\"minimum\":-1,\"maximum\":1}},{\"id\":\"y\",\"valueType\":{\"kind\":\"number\",\"minimum\":-1,\"maximum\":1}}],\"effects\":[{\"kind\":\"control\",\"target\":{\"kind\":\"actor\",\"definitionId\":\"hero\"},\"axes\":[{\"kind\":\"argument\",\"argumentId\":\"x\"},{\"kind\":\"argument\",\"argumentId\":\"y\"},{\"kind\":\"literal\",\"value\":0}],\"jump\":{\"kind\":\"literal\",\"value\":false}}],\"when\":{\"kind\":\"literal\",\"value\":true}});\nmp.rules.action({\"id\":\"fire\",\"trigger\":\"input\",\"allowedRoles\":[\"player\"],\"phaseIds\":[],\"arguments\":[],\"effects\":[{\"kind\":\"spawn\",\"definitionId\":\"spark\",\"owner\":{\"kind\":\"player\",\"source\":\"actor\",\"iteratorId\":null},\"position\":[{\"kind\":\"binary\",\"op\":\"add\",\"left\":{\"kind\":\"position\",\"target\":{\"kind\":\"actor\",\"definitionId\":\"hero\"},\"axis\":0},\"right\":{\"kind\":\"random\",\"stream\":\"public\",\"minimum\":-0.1,\"maximum\":0.1}},{\"kind\":\"position\",\"target\":{\"kind\":\"actor\",\"definitionId\":\"hero\"},\"axis\":1},{\"kind\":\"literal\",\"value\":0}],\"fields\":[{\"fieldId\":\"born\",\"value\":{\"kind\":\"elapsed-ticks\"}}],\"bindPlayer\":false}],\"when\":{\"kind\":\"literal\",\"value\":true}});\nmp.rules.action({\"id\":\"spark-life\",\"trigger\":\"tick\",\"allowedRoles\":[],\"phaseIds\":[],\"arguments\":[],\"effects\":[{\"kind\":\"for-entities\",\"definitionId\":\"spark\",\"iteratorId\":\"sparks\",\"maxIterations\":8,\"body\":[{\"kind\":\"if\",\"condition\":{\"kind\":\"binary\",\"op\":\"lt\",\"left\":{\"kind\":\"literal\",\"value\":20},\"right\":{\"kind\":\"binary\",\"op\":\"subtract\",\"left\":{\"kind\":\"elapsed-ticks\"},\"right\":{\"kind\":\"entity-field\",\"target\":{\"kind\":\"iterated\",\"iteratorId\":\"sparks\"},\"fieldId\":\"born\"}}},\"onTrue\":[{\"kind\":\"despawn\",\"target\":{\"kind\":\"iterated\",\"iteratorId\":\"sparks\"}}],\"onFalse\":[{\"kind\":\"control\",\"target\":{\"kind\":\"iterated\",\"iteratorId\":\"sparks\"},\"axes\":[{\"kind\":\"literal\",\"value\":1},{\"kind\":\"literal\",\"value\":0},{\"kind\":\"literal\",\"value\":0}],\"jump\":{\"kind\":\"literal\",\"value\":false}}]}]}],\"when\":{\"kind\":\"literal\",\"value\":true}});\nmp.rules.action({\"id\":\"touch-spark\",\"trigger\":\"input\",\"allowedRoles\":[\"player\"],\"phaseIds\":[],\"arguments\":[{\"id\":\"spark\",\"valueType\":{\"kind\":\"entity-ref\",\"definitionId\":\"spark\",\"ownership\":\"actor\"}}],\"effects\":[{\"kind\":\"reaction\",\"choiceId\":1}],\"when\":{\"kind\":\"exists\",\"target\":{\"kind\":\"argument\",\"argumentId\":\"spark\"}}});\nmp.rules.action({\"trigger\":\"tick\",\"allowedRoles\":[],\"phaseIds\":[],\"arguments\":[],\"id\":\"private-refresh\",\"effects\":[{\"kind\":\"for-players\",\"iteratorId\":\"private-seat\",\"maxIterations\":4,\"body\":[{\"kind\":\"set-entity\",\"target\":{\"kind\":\"player\",\"definitionId\":\"hero\",\"player\":{\"kind\":\"player\",\"source\":\"iterator\",\"iteratorId\":\"private-seat\"}},\"fieldId\":\"token\",\"value\":{\"kind\":\"reveal\",\"value\":{\"kind\":\"choose\",\"stream\":\"private\",\"choices\":[0,1,2,3]}}}]}],\"when\":{\"kind\":\"binary\",\"op\":\"eq\",\"left\":{\"kind\":\"binary\",\"op\":\"modulo\",\"left\":{\"kind\":\"elapsed-ticks\"},\"right\":{\"kind\":\"literal\",\"value\":30}},\"right\":{\"kind\":\"literal\",\"value\":0}}});\nmp.rules.action({\"trigger\":\"tick\",\"allowedRoles\":[],\"phaseIds\":[],\"arguments\":[],\"id\":\"server-clock\",\"effects\":[{\"kind\":\"set-global\",\"fieldId\":\"secret-clock\",\"value\":{\"kind\":\"binary\",\"op\":\"add\",\"left\":{\"kind\":\"global\",\"fieldId\":\"secret-clock\"},\"right\":{\"kind\":\"literal\",\"value\":1}}}],\"when\":{\"kind\":\"literal\",\"value\":true}});\nSZWorld3D.setup({ style: 'floresta', world: 120 });\nSZWorld3D.terrain(0, 6);\n// The cross-engine scene floats at y=0; its entities must not start inside a heightfield.\nSZWorld3D.crater(0, 0, 200, 12);\nSZWorld3D.clearArea(0, 0, 58);\nwindow.eu = SZWorld3D.person('#f97316', 'bone');\nmp.bindPlayer(window.eu, mp.myPlayer());\nmp.usePlayerControls(window.eu);\nmp.followPlayer(window.eu);\ndocument.body.dataset.vinculo = 'ok';\nSZWorld3D.start();\nmp.whenStarted(function () { document.body.dataset.partida = 'pronta'; });\n"}}))
+          console.log('CATALOGO mapa',JSON.stringify(result))
+          if(!result.verified)throw Error('Mapa não confirmado')
+
+          NODE
