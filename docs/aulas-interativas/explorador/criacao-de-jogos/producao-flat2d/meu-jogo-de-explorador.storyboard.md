@@ -19,8 +19,8 @@ Duração estimada: 41 s (pela fala) · Elenco: Helena, Zappy, Dedé criança, D
 | 7 | “Toda vez que ele encosta, a estrela foge!” | conjunto | A Debinha dá dois passos para longe, com a estrela. O Dedé ri. | Debinha criança `andar`; Dedé criança `surpresa` | cenário | a regra |
 | 8 | “O Dedé pode brincar para sempre. O que falta para a brincadeira terminar?” | conjunto | O Dedé e a Debinha param, cansados, e olham para a câmera. **Pausa de 3 s.** | Helena `escuta` | tudo | dar tempo de pensar |
 | 9 | “Falta combinar um final!” | conjunto | A Helena mostra um cartaz com três estrelas e uma bandeira de chegada. | Helena `apresentar` | cenário | todo jogo tem um fim |
-| 10 | “Toque em Rodar.” | detalhe | O jogo pronto em cheio. Rodar ganha um contorno. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 11 | “Depois, toque várias vezes no robô e descubra quando o jogo termina.” | detalhe | O contorno passa para o robô, ao lado da estrela. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 10 | “Toque na bandeira verde.” | detalhe | O jogo pronto em cheio. A mão toca na bandeira verde. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 11 | “Depois, toque várias vezes no robô e descubra quando o jogo termina.” | detalhe | A mão toca no robô. A cada encontro, a estrela foge e o placar sobe. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
 
 **Voz do Zappy:** “Quero ver o seu personagem!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
@@ -30,24 +30,21 @@ Duração estimada: 41 s (pela fala) · Elenco: Helena, Zappy, Dedé criança, D
 
 ## Clipe criacao-de-jogos-explorador-a08-p02 · O seu personagem
 
-Duração estimada: 39 s (pela fala) · Elenco: Helena · Cenário: `pinta-do-explorador`
+Duração estimada: 32 s (pela fala) · Elenco: Helena · Cenário: `pinta-do-explorador`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Este é o Pinta, o lugar de desenhar.” | detalhe | O Pinta do Explorador, com a folha em branco e as ferramentas em volta. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 2 | “Aqui ficam as formas prontas.” | detalhe | O botão da bola e o do quadrado ganham um contorno. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 3 | “Aqui, o pincel e as cores.” | detalhe | O pincel ganha um contorno. Depois, a fileira de cores. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 4 | “Eu começo com uma bola bem grande. É o corpo!” | próximo | A mão desenha uma bola que quase enche a folha. | só a voz da Helena | Estúdio | mostrar o resultado no palco |
-| 5 | “Dois olhos, uma boca, e já tem alguém aqui.” | próximo | A mão desenha os olhos e a boca com o pincel. | só a voz da Helena | Estúdio | mostrar o resultado no palco |
-| 6 | “Quem vai morar no seu jogo?” | conjunto | O desenho da Helena sai. A folha volta a ficar em branco. **Pausa de 3 s.** | Helena `escuta` | tudo | dar tempo de pensar |
-| 7 | “Desenhe grande, no meio da folha, para aparecer bem no jogo.” | detalhe | Uma linha tracejada mostra o tamanho bom, no meio da folha. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 8 | “Agora é a sua vez!” | detalhe | A folha em branco, com as ferramentas à vista. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 9 | “Escolha uma cor e desenhe o seu personagem.” | detalhe | As cores e o pincel ganham um contorno. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 10 | “Quando gostar, toque em Enviar desenho.” | detalhe | A mão toca em Enviar desenho, o botão da aula do Pinta. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 1 | “No Pinta, eu começo com uma bola bem grande. É o corpo!” | próximo | O Pinta do Explorador, com a folha em branco. A mão desenha uma bola que quase enche a folha. | só a voz da Helena | Estúdio | mostrar o resultado no palco |
+| 2 | “Dois olhos, uma boca, e já tem alguém aqui.” | próximo | A mão desenha os olhos e a boca com o pincel. | só a voz da Helena | Estúdio | mostrar o resultado no palco |
+| 3 | “Quem vai morar no seu jogo?” | conjunto | O desenho da Helena sai. A folha volta a ficar em branco. **Pausa de 3 s.** | Helena `escuta` | tudo | dar tempo de pensar |
+| 4 | “Desenhe grande, no meio da folha, para aparecer bem no jogo.” | detalhe | Uma linha tracejada mostra o tamanho bom, no meio da folha. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 5 | “Agora é a sua vez!” | detalhe | A folha em branco, com as ferramentas à vista. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 6 | “Escolha uma cor e desenhe o seu personagem.” | detalhe | As cores e o pincel ganham um contorno. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 7 | “Quando gostar, toque em Enviar desenho.” | detalhe | A mão toca em Enviar desenho, o botão da aula do Pinta. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
 
 **Termina em:** o desenho pronto na folha e o botão de enviar o desenho em destaque.
 
-**Acervo usado:** `folha-do-pinta`, `formas-do-pinta`, `pincel-do-pinta`, `desenho-da-helena`, `botao-enviar-desenho`, `mao-crianca`.
+**Acervo usado:** `folha-do-pinta`, `desenho-da-helena`, `pincel-do-pinta`, `botao-enviar-desenho`, `mao-crianca`.
 
 ## Clipe criacao-de-jogos-explorador-a08-p03 · O desenho entra no jogo
 

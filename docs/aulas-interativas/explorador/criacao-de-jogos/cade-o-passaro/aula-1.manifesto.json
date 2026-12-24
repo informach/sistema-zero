@@ -6,14 +6,14 @@
   "blocks": [
     {
       "key": "video-parte-1",
-      "plannedVideo": "Título: Cada um do seu jeito\n\nOi! Eu sou a Helena. O Zappy também veio. Eu adoro brincar de esconder! Você vai montar um jogo com um cachorro que responde e um pássaro que some e aparece. Vamos começar? O Dedé e a Debinha fizeram um combinado: cada um tem a sua plaquinha. Eu toco no sapato, e o Dedé pula. E se eu tocar na mão aberta, quem responde? A Debinha bate palma, e o Dedé fica quieto. No jogo é igual: cada personagem tem a sua resposta. Toque em Rodar e espere o pássaro voltar. Depois, toque no cachorro e no pássaro.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a02-p01). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/cade-o-passaro.storyboard.md."
+      "plannedVideo": "Título: Cada um do seu jeito\n\nOi! Eu sou a Helena. O Zappy também veio. Eu adoro brincar de esconder! Você vai montar um jogo com um cachorro que responde e um pássaro que some e aparece. Vamos começar? O Dedé e a Debinha fizeram um combinado: cada um tem a sua plaquinha. Eu toco no sapato, e o Dedé pula. E se eu tocar na mão aberta, quem responde? A Debinha bate palma, e o Dedé fica quieto. No jogo é igual: cada personagem tem a sua resposta. Toque na bandeira verde e espere o pássaro voltar. Depois, toque no cachorro e no pássaro.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a02-p01). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/cade-o-passaro.storyboard.md."
     },
     {
       "key": "ponte-parte-1",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Toque em Rodar e espere o pássaro voltar. Depois, toque nos dois. Eles fazem a mesma coisa?"
+        "text": "Toque na bandeira verde e espere o pássaro voltar. Depois, toque nos dois. Eles fazem a mesma coisa?"
       }
     },
     {
@@ -22,7 +22,7 @@
         "kind": "interactive",
         "title": "O esconde-esconde",
         "required": true,
-        "instructions": "Toque em Rodar. O pássaro sumiu! Quando ele voltar, toque nele e no cachorro.",
+        "instructions": "Toque na bandeira verde. O pássaro sumiu! Quando ele voltar, toque nele e no cachorro.",
         "hints": [],
         "activity": {
           "type": "project-play",
@@ -44,7 +44,7 @@
             "files": {
               "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Cadê o pássaro?</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
               "style.css": "",
-              "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:praia\",\n    elenco: [\n      { quem: \"pronta:cachorro\", coluna: 4, linha: 2 },\n      { quem: \"pronta:passaro\", coluna: 1, linha: 1 },\n    ],\n    roteiros: [\n      {\n        quando: \"tocar\",\n        quem: \"pronta:cachorro\",\n        com: [],\n        fazer: function (eu) {\n          eu.som(\"bicho\");\n        },\n      },\n      {\n        quando: \"tocar\",\n        quem: \"pronta:passaro\",\n        com: [],\n        fazer: function (eu) {\n          eu.pular();\n        },\n      },\n      {\n        quando: \"comecar\",\n        quem: \"pronta:passaro\",\n        com: [],\n        fazer: function (eu) {\n          eu.mostrar(\"sumir\");\n          eu.esperar(3);\n          eu.mostrar(\"aparecer\");\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+              "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"pronta:cachorro\", coluna: 1, linha: 2 },\n      { quem: \"pronta:passaro\", coluna: 4, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"tocar\",\n        quem: \"pronta:cachorro\",\n        com: [],\n        fazer: function (eu) {\n          eu.som(\"bicho\");\n        },\n      },\n      {\n        quando: \"tocar\",\n        quem: \"pronta:passaro\",\n        com: [],\n        fazer: function (eu) {\n          eu.pular();\n        },\n      },\n      {\n        quando: \"comecar\",\n        quem: \"pronta:passaro\",\n        com: [],\n        fazer: function (eu) {\n          eu.mostrar(\"sumir\");\n          eu.esperar(1);\n          eu.mostrar(\"aparecer\");\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
             },
             "extraFiles": [],
             "assets": [],
@@ -58,17 +58,17 @@
                     "type": "cv:scene",
                     "stage": {
                       "palco": "2d",
-                      "inicio": "pronta:praia",
+                      "inicio": "pronta:floresta",
                       "elenco": [
                         {
                           "quem": "pronta:cachorro",
-                          "coluna": 4,
+                          "coluna": 1,
                           "linha": 2
                         },
                         {
                           "quem": "pronta:passaro",
-                          "coluna": 1,
-                          "linha": 1
+                          "coluna": 4,
+                          "linha": 2
                         }
                       ]
                     },
@@ -110,7 +110,7 @@
                           {
                             "type": "cv:command",
                             "method": "esperar",
-                            "args": ["3"]
+                            "args": ["1"]
                           },
                           {
                             "type": "cv:command",
@@ -134,17 +134,17 @@
             "blocksState": {
               "szCenaViva": {
                 "palco": "2d",
-                "inicio": "pronta:praia",
+                "inicio": "pronta:floresta",
                 "casas": [
                   {
                     "quem": "pronta:cachorro",
-                    "coluna": 4,
+                    "coluna": 1,
                     "linha": 2
                   },
                   {
                     "quem": "pronta:passaro",
-                    "coluna": 1,
-                    "linha": 1
+                    "coluna": 4,
+                    "linha": 2
                   }
                 ]
               },
@@ -196,7 +196,7 @@
                           "block": {
                             "type": "sz_cv_esperar",
                             "fields": {
-                              "T": "3"
+                              "T": "1"
                             },
                             "next": {
                               "block": {

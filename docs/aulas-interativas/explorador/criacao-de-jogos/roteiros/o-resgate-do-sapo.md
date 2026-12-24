@@ -22,13 +22,13 @@ criacao-de-jogos-explorador-a06-p01
 
 [interested, animated voice] No jogo, um personagem também avisa o outro.
 
-[upbeat, encouraging voice] Toque em Rodar. Depois, toque só no sapo e veja o que o robô faz.
+[upbeat, encouraging voice] Toque na bandeira verde. Depois, toque só no sapo e veja o que o robô faz.
 
-**Na tela.** No "Oi! Eu sou a Helena.", a Helena no centro, da cintura para cima, acena. O crachá aparece inteiro. No "O Zappy está atento.", o Zappy entra voando, aceso, e para ao lado da Helena. No "Tem alguém precisando de ajuda!", o Zappy fala, batendo as asas; a Helena olha para ele. No "Você vai montar uma história: o sapo pede ajuda, e o robô vai buscar.", o palco da lagoa entra ao lado da Helena: o sapo de um lado, o robô do outro. No "Vamos começar?", o palco sai. O pátio tem um bambolê de cada lado. **Pausa de 1 s.** No "A Debinha está longe do Dedé. Ela levanta um coração de papel.", a Debinha, num bambolê, levanta um coração de papel. O Dedé, no outro, olha para ela. No "O Dedé viu o coração e foi até ela.", o Dedé corre até a Debinha. No "Se ela levantar um sol, e o Dedé estiver esperando um coração, ele vai?", a Debinha levanta um sol de papel. O Dedé olha para o coração desenhado na mão dele. **Pausa de 3 s.** No "Não vai. O combinado era o coração.", o Dedé fica no lugar e mostra o coração desenhado. No "Toque em Rodar.", o jogo pronto em cheio. Rodar ganha um contorno. No "Depois, toque só no sapo e veja o que o robô faz.", o contorno passa para o sapo. O robô está parado.
+**Na tela.** No "Oi! Eu sou a Helena.", a Helena no centro, da cintura para cima, acena. O crachá aparece inteiro. No "O Zappy está atento.", o Zappy entra voando, aceso, e para ao lado da Helena. No "Tem alguém precisando de ajuda!", o Zappy fala, batendo as asas; a Helena olha para ele. No "Você vai montar uma história: o sapo pede ajuda, e o robô vai buscar.", o palco da lagoa entra ao lado da Helena: o sapo de um lado, o robô do outro. No "Vamos começar?", o palco sai. O pátio tem um bambolê de cada lado. **Pausa de 1 s.** No "A Debinha está longe do Dedé. Ela levanta um coração de papel.", a Debinha, num bambolê, levanta um coração de papel. O Dedé, no outro, olha para ela. No "O Dedé viu o coração e foi até ela.", o Dedé corre até a Debinha. No "Se ela levantar um sol, e o Dedé estiver esperando um coração, ele vai?", a Debinha levanta um sol de papel. O Dedé olha para o coração desenhado na mão dele. **Pausa de 3 s.** No "Não vai. O combinado era o coração.", o Dedé fica no lugar e mostra o coração desenhado. No "Toque na bandeira verde.", o jogo pronto em cheio. A mão toca na bandeira verde. No "Depois, toque só no sapo e veja o que o robô faz.", a mão toca no sapo. O robô anda até ele, e a floresta aparece.
 
-**Recado do Zappy na página.** Toque em Rodar e toque no sapo. Você não tocou no robô. Por que será que ele foi?
+**Recado do Zappy na página.** Toque na bandeira verde e toque no sapo. Você não tocou no robô. Por que será que ele foi?
 
-**Na aula.** Toque em Rodar e, depois, no sapo. O que o robô faz? Para onde os dois vão?
+**Na aula.** Toque na bandeira verde e, depois, no sapo. O que o robô faz? Para onde os dois vão?
 
 ## O sapo pede ajuda
 

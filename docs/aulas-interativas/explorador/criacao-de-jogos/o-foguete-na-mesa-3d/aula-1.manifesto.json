@@ -6,14 +6,14 @@
   "blocks": [
     {
       "key": "video-parte-1",
-      "plannedVideo": "Título: Para cima também é caminho\n\nOi! Eu sou a Helena. O Zappy já está voando. Voar é comigo mesmo! Você vai montar um foguete que voa numa mesa 3D e pousa numa estrela. Vamos começar? O avião da Debinha precisa chegar até a bandeirinha. A caixa está no meio. Por onde o avião passa? Por cima! Sobe, passa e desce. Na mesa 3D, o foguete também sobe e desce. Toque em Rodar. Siga o foguete com o dedo e veja por onde ele passa.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a07-p01). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-foguete-na-mesa-3d.storyboard.md."
+      "plannedVideo": "Título: Para cima também é caminho\n\nOi! Eu sou a Helena. O Zappy já está voando. Voar é comigo mesmo! Você vai montar um foguete que voa numa mesa 3D e pousa numa estrela. Vamos começar? O avião da Debinha precisa chegar até a bandeirinha. A caixa está no meio. Por onde o avião passa? Por cima! Sobe, passa e desce. Na mesa 3D, o foguete também sobe e desce. Toque na bandeira verde. Siga o foguete com o dedo e veja por onde ele passa.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a07-p01). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-foguete-na-mesa-3d.storyboard.md."
     },
     {
       "key": "ponte-parte-1",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Toque em Rodar. Siga o foguete com o dedo. Ele encosta no cachorro?"
+        "text": "Toque na bandeira verde. Siga o foguete com o dedo. Ele encosta no cachorro?"
       }
     },
     {
@@ -22,7 +22,7 @@
         "kind": "interactive",
         "title": "O voo sobre a mesa",
         "required": true,
-        "instructions": "Toque em Rodar. Por onde o foguete passa para chegar à estrela?",
+        "instructions": "Toque na bandeira verde. Por onde o foguete passa para chegar à estrela?",
         "hints": [],
         "activity": {
           "type": "project-play",
@@ -44,7 +44,7 @@
             "files": {
               "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>O foguete na mesa 3D</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
               "style.css": "",
-              "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"3d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"pronta:foguete\", coluna: 5, linha: 1 },\n      { quem: \"pronta:cachorro\", coluna: 3, linha: 1 },\n      { quem: \"pronta:estrela\", coluna: 1, linha: 1 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:foguete\",\n        com: [],\n        fazer: function (eu) {\n          eu.andar(\"subir\", 3);\n          eu.andar(\"esquerda\", 4);\n          eu.andar(\"descer\", 3);\n        },\n      },\n      {\n        quando: \"encostar\",\n        quem: \"pronta:foguete\",\n        com: [\"pronta:estrela\"],\n        fazer: function (eu) {\n          eu.estrela();\n          eu.som(\"sino\");\n          eu.fim();\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+              "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"3d\",\n    inicio: \"pronta:noite\",\n    elenco: [\n      { quem: \"pronta:foguete\", coluna: 0, linha: 2 },\n      { quem: \"pronta:cachorro\", coluna: 2, linha: 2 },\n      { quem: \"pronta:estrela\", coluna: 4, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:foguete\",\n        com: [],\n        fazer: function (eu) {\n          eu.andar(\"subir\", 2);\n          eu.andar(\"direita\", 4);\n          eu.andar(\"descer\", 2);\n        },\n      },\n      {\n        quando: \"encostar\",\n        quem: \"pronta:foguete\",\n        com: [\"pronta:estrela\"],\n        fazer: function (eu) {\n          eu.estrela();\n          eu.som(\"sino\");\n          eu.fim();\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
             },
             "extraFiles": [],
             "assets": [],
@@ -58,22 +58,22 @@
                     "type": "cv:scene",
                     "stage": {
                       "palco": "3d",
-                      "inicio": "pronta:floresta",
+                      "inicio": "pronta:noite",
                       "elenco": [
                         {
                           "quem": "pronta:foguete",
-                          "coluna": 5,
-                          "linha": 1
+                          "coluna": 0,
+                          "linha": 2
                         },
                         {
                           "quem": "pronta:cachorro",
-                          "coluna": 3,
-                          "linha": 1
+                          "coluna": 2,
+                          "linha": 2
                         },
                         {
                           "quem": "pronta:estrela",
-                          "coluna": 1,
-                          "linha": 1
+                          "coluna": 4,
+                          "linha": 2
                         }
                       ]
                     },
@@ -86,17 +86,17 @@
                           {
                             "type": "cv:command",
                             "method": "andar",
-                            "args": ["subir", "3"]
+                            "args": ["subir", "2"]
                           },
                           {
                             "type": "cv:command",
                             "method": "andar",
-                            "args": ["esquerda", "4"]
+                            "args": ["direita", "4"]
                           },
                           {
                             "type": "cv:command",
                             "method": "andar",
-                            "args": ["descer", "3"]
+                            "args": ["descer", "2"]
                           }
                         ]
                       },
@@ -137,22 +137,22 @@
             "blocksState": {
               "szCenaViva": {
                 "palco": "3d",
-                "inicio": "pronta:floresta",
+                "inicio": "pronta:noite",
                 "casas": [
                   {
                     "quem": "pronta:foguete",
-                    "coluna": 5,
-                    "linha": 1
+                    "coluna": 0,
+                    "linha": 2
                   },
                   {
                     "quem": "pronta:cachorro",
-                    "coluna": 3,
-                    "linha": 1
+                    "coluna": 2,
+                    "linha": 2
                   },
                   {
                     "quem": "pronta:estrela",
-                    "coluna": 1,
-                    "linha": 1
+                    "coluna": 4,
+                    "linha": 2
                   }
                 ]
               },
@@ -169,13 +169,13 @@
                         "type": "sz_cv_andar",
                         "fields": {
                           "SETA": "subir",
-                          "CASAS": "3"
+                          "CASAS": "2"
                         },
                         "next": {
                           "block": {
                             "type": "sz_cv_andar",
                             "fields": {
-                              "SETA": "esquerda",
+                              "SETA": "direita",
                               "CASAS": "4"
                             },
                             "next": {
@@ -183,7 +183,7 @@
                                 "type": "sz_cv_andar",
                                 "fields": {
                                   "SETA": "descer",
-                                  "CASAS": "3"
+                                  "CASAS": "2"
                                 }
                               }
                             }

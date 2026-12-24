@@ -167,6 +167,15 @@ No estúdio de vídeo os oito formam um curso só, \`${CURSO_DOS_VIDEOS}\`, com 
 
 1920 × 1080, 30 fps. Tudo o que importa fica entre x 84 e 1836 e entre y 92 e 1008.
 
+## Antes de gravar cada curso
+
+Repita esta conferência a cada curso, mesmo que ele já tenha passado antes. Ajuste o que precisar na fonte **antes** da voz e do vídeo.
+
+1. Leia o roteiro inteiro com o jogo aberto. O jogo pronto da primeira parte faz o que a aula ensina: mesmos lugares, direções e números.
+2. Rode os três testes da seção Conferir só com o curso da vez e olhe as fotos: a trilha, os toques no Estúdio e o jogo pronto no player.
+3. Faça no player cada parte, o quiz (uma resposta errada e a certa), o desafio extra e o envio.
+4. Tire das falas e dos recados o que ensina a operar a ferramenta, como expandir o Estúdio ou arrastar a mesa. Isso fica nos tutoriais "Como fazer". O vídeo já abre no Estúdio grande.
+
 ## Como gravar o próximo curso
 
 O robô explorador é o modelo. Todos os comandos partem da raiz.
@@ -189,6 +198,13 @@ O teste dos toques monta cada parte no Estúdio de verdade, só com o que a fala
 \`\`\`bash
 bun run --cwd packages/studio dev -- --port 5193 --host 127.0.0.1 --strictPort
 bun scripts/cursos/estudio/conferir-passos-explorador.ts o-robo-explorador cade-o-passaro
+\`\`\`
+
+O terceiro joga o jogo pronto no player da aula, com os toques que a primeira parte manda, e guarda as fotos:
+
+\`\`\`bash
+PORT=5209 bun packages/community-kids/e2e-scenes/fixtures/aula-cena-viva/serve.ts
+node scripts/cursos/estudio/conferir-jogos-prontos.mjs o-robo-explorador cade-o-passaro
 \`\`\`
 `
 }

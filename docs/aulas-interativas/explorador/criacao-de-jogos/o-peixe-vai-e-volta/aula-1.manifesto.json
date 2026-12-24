@@ -6,14 +6,14 @@
   "blocks": [
     {
       "key": "video-parte-1",
-      "plannedVideo": "Título: De novo e uma vez só\n\nOi! Eu sou a Helena. O Zappy está animado. Hoje tem música, e eu vou dançar! Você vai montar um peixe que nada para lá e para cá e termina com uma música. Vamos começar? Dance com a gente: um passo para lá e um passo para cá! De novo! E, no fim, uma palma só. O que a gente repetiu: o passo ou a palma? O passo! A palma foi só no final. Toque em Rodar. Conte nos dedos quantas vezes o peixe vai e volta.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a03-p01). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-peixe-vai-e-volta.storyboard.md."
+      "plannedVideo": "Título: De novo e uma vez só\n\nOi! Eu sou a Helena. O Zappy está animado. Hoje tem música, e eu vou dançar! Você vai montar um peixe que nada para lá e para cá e termina com uma música. Vamos começar? Dance com a gente: um passo para lá e um passo para cá! De novo! E, no fim, uma palma só. O que a gente repetiu: o passo ou a palma? O passo! A palma foi só no final. Toque na bandeira verde. Conte nos dedos quantas vezes o peixe vai e volta.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a03-p01). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-peixe-vai-e-volta.storyboard.md."
     },
     {
       "key": "ponte-parte-1",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Toque em Rodar. Conte nos dedos: quantas vezes o peixe vai e volta?"
+        "text": "Toque na bandeira verde. Conte nos dedos: quantas vezes o peixe vai e volta?"
       }
     },
     {
@@ -22,7 +22,7 @@
         "kind": "interactive",
         "title": "O nado do peixe",
         "required": true,
-        "instructions": "Toque em Rodar. Quantas vezes o peixe vai e volta? E a música, quantas vezes toca?",
+        "instructions": "Toque na bandeira verde. Quantas vezes o peixe vai e volta? E a música, quantas vezes toca?",
         "hints": [],
         "activity": {
           "type": "project-play",
@@ -43,7 +43,7 @@
             "files": {
               "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>O peixe vai e volta</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
               "style.css": "",
-              "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:lagoa\",\n    elenco: [\n      { quem: \"pronta:peixe\", coluna: 2, linha: 1 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:peixe\",\n        com: [],\n        fazer: function (eu) {\n          eu.repetir(2, function () {\n            eu.andar(\"direita\", 2);\n            eu.virar();\n            eu.andar(\"esquerda\", 2);\n            eu.virar();\n          });\n          eu.nota(\"mi\");\n          eu.nota(\"do\");\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+              "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:lagoa\",\n    elenco: [\n      { quem: \"pronta:peixe\", coluna: 1, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:peixe\",\n        com: [],\n        fazer: function (eu) {\n          eu.repetir(2, function () {\n            eu.andar(\"direita\", 1);\n            eu.virar();\n            eu.andar(\"esquerda\", 1);\n            eu.virar();\n          });\n          eu.nota(\"do\");\n          eu.nota(\"sol\");\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
             },
             "extraFiles": [],
             "assets": [],
@@ -61,8 +61,8 @@
                       "elenco": [
                         {
                           "quem": "pronta:peixe",
-                          "coluna": 2,
-                          "linha": 1
+                          "coluna": 1,
+                          "linha": 2
                         }
                       ]
                     },
@@ -80,7 +80,7 @@
                               {
                                 "type": "cv:command",
                                 "method": "andar",
-                                "args": ["direita", "2"]
+                                "args": ["direita", "1"]
                               },
                               {
                                 "type": "cv:command",
@@ -90,7 +90,7 @@
                               {
                                 "type": "cv:command",
                                 "method": "andar",
-                                "args": ["esquerda", "2"]
+                                "args": ["esquerda", "1"]
                               },
                               {
                                 "type": "cv:command",
@@ -102,12 +102,12 @@
                           {
                             "type": "cv:command",
                             "method": "nota",
-                            "args": ["mi"]
+                            "args": ["do"]
                           },
                           {
                             "type": "cv:command",
                             "method": "nota",
-                            "args": ["do"]
+                            "args": ["sol"]
                           }
                         ]
                       }
@@ -130,8 +130,8 @@
                 "casas": [
                   {
                     "quem": "pronta:peixe",
-                    "coluna": 2,
-                    "linha": 1
+                    "coluna": 1,
+                    "linha": 2
                   }
                 ]
               },
@@ -155,7 +155,7 @@
                               "type": "sz_cv_andar",
                               "fields": {
                                 "SETA": "direita",
-                                "CASAS": "2"
+                                "CASAS": "1"
                               },
                               "next": {
                                 "block": {
@@ -166,7 +166,7 @@
                                       "type": "sz_cv_andar",
                                       "fields": {
                                         "SETA": "esquerda",
-                                        "CASAS": "2"
+                                        "CASAS": "1"
                                       },
                                       "next": {
                                         "block": {
@@ -185,13 +185,13 @@
                           "block": {
                             "type": "sz_cv_nota",
                             "fields": {
-                              "NOTA": "mi"
+                              "NOTA": "do"
                             },
                             "next": {
                               "block": {
                                 "type": "sz_cv_nota",
                                 "fields": {
-                                  "NOTA": "do"
+                                  "NOTA": "sol"
                                 }
                               }
                             }
