@@ -387,10 +387,7 @@ export function createLabSession(deps: LabSessionDeps): LabSession {
         .extraFiles ?? []
     if (
       MULTIPLAYER_PREVIEW_LOADING['world-3d'] === 'module' &&
-      [
-        files['index.html'],
-        ...extra.filter((file) => file.language === 'html').map((file) => file.content),
-      ].some((html) => typeof html === 'string' && pageRunsCodeWhileParsing(html))
+      pageRunsCodeWhileParsing(files['index.html'], extra)
     )
       throw new LabProblem('page', 'O projeto tem código na página (index.html).')
     const token = crypto.randomUUID()

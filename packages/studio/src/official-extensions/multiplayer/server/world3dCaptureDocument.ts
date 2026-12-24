@@ -53,12 +53,7 @@ export async function buildWorld3dCaptureDocument(
   // A mesma recusa das telas e do laboratório: o código da página rodaria antes do motor.
   if (
     MULTIPLAYER_PREVIEW_LOADING['world-3d'] === 'module' &&
-    [
-      captured.files?.['index.html'],
-      ...(captured.extraFiles ?? [])
-        .filter((file) => file.language === 'html')
-        .map((file) => file.content),
-    ].some((html) => typeof html === 'string' && pageRunsCodeWhileParsing(html))
+    pageRunsCodeWhileParsing(captured.files?.['index.html'], captured.extraFiles)
   )
     throw new World3dCapturePageRefused()
   const projectHash = world3dCaptureProjectHash(captured)
