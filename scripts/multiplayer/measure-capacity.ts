@@ -154,6 +154,8 @@ async function measure(scenario: Scenario, kernel: { path: string; hash: string 
   const stepMs: number[] = []
   let recording = false
   let stopAt = 0
+  const perRoomTicks: number[] = rooms.map(() => 0)
+  const perRoomCheckpoints: number[] = rooms.map(() => 0)
   const roomLoop = async (room: RoomAuthority, index: number) => {
     let next = performance.now()
     let lastCheckpoint = performance.now()
@@ -196,6 +198,7 @@ async function measure(scenario: Scenario, kernel: { path: string; hash: string 
       if (recording && report) {
         stepMs.push(elapsed)
         totals.ticks++
+        perRoomTicks[index] = (perRoomTicks[index] ?? 0) + 1
         if (report.irreversible) totals.irreversibleTicks++
         if (report.journal) totals.journalBytes += bytesOf(report.journal)
         for (const delivery of report.deliveries)
@@ -207,6 +210,7 @@ async function measure(scenario: Scenario, kernel: { path: string; hash: string 
         const captured = await room.capture().catch(() => null)
         if (recording && captured) {
           totals.checkpoints++
+          perRoomCheckpoints[index] = (perRoomCheckpoints[index] ?? 0) + 1
           totals.checkpointBytes += bytesOf(captured.snapshot) + (captured.kernel?.byteLength ?? 0)
         }
       }
@@ -241,6 +245,9 @@ async function measure(scenario: Scenario, kernel: { path: string; hash: string 
     if (failure) failures[failure] = (failures[failure] ?? 0) + 1
   }
   for (const room of rooms) await room.dispose().catch(() => undefined)
+  // Os eventos ANTES do descarte: matar os processos no fim também gera `process-lost`.
+  const runEvents = { ...events }
+  const finalStatuses = rooms.map((room) => room.status)
   await pool.dispose()
   // O tempo de sala que de fato rodou (ticks / 30 por segundo): uma sala que acabou no meio não
   // dilui o custo por hora das outras.
@@ -252,7 +259,7 @@ async function measure(scenario: Scenario, kernel: { path: string; hash: string 
     kernelCpu !== null &&
     kernelRss !== null &&
     Object.keys(failures).length === 0 &&
-    !Object.keys(events).some((name) => name.startsWith('process-lost')) &&
+    !Object.keys(runEvents).some((name) => name.startsWith('process-lost')) &&
     roomHours > 0
   const kernelCpuSeconds = kernelCpu !== null && kernelCpu0 !== null ? kernelCpu - kernelCpu0 : 0
   const cpuSeconds = kernelCpuSeconds + (serviceCpu.user + serviceCpu.system) / 1e6
@@ -271,7 +278,12 @@ async function measure(scenario: Scenario, kernel: { path: string; hash: string 
     refusedInputs: totals.refusedInputs,
     complete,
     roomFailures: failures,
-    poolEvents: events,
+    poolEvents: runEvents,
+    /** Ticks por segundo de cada sala na janela medida (a meta é 30). */
+    achievedHz: Math.round((totals.ticks / ROOMS / seconds) * 100) / 100,
+    perRoomTicks,
+    perRoomCheckpoints,
+    finalStatuses,
     stepMs: {
       p50: percentile(stepMs, 0.5),
       p95: percentile(stepMs, 0.95),
@@ -357,11 +369,11 @@ await writeFile(out, `${JSON.stringify(report, null, 2)}\n`)
 const summary = [
   '### Multiplayer: medição de capacidade e custo (MP-54)',
   '',
-  '| Cenário | Completo | Ticks | Passo p95 (ms) | Passo p99 (ms) | CPU s / sala-hora | GB-s / sala-hora | Saída MB / sala-hora | Quedas e eventos do pool |',
-  '| --- | --- | --- | --- | --- | --- | --- | --- | --- |',
+  '| Cenário | Completo | Ticks | Hz por sala | Passo p95 (ms) | Passo p99 (ms) | CPU s / sala-hora | GB-s / sala-hora | Saída MB / sala-hora | Quedas e eventos do pool |',
+  '| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |',
   ...scenarios.map(
     (item) =>
-      `| ${item.name} | ${item.complete ? 'sim' : 'não'} | ${item.ticks} | ${item.stepMs.p95} | ${item.stepMs.p99} | ${item.perRoomHour?.cpuSeconds.toFixed(1) ?? 'sem dado'} | ${item.perRoomHour?.memoryGbSeconds.toFixed(1) ?? 'sem dado'} | ${item.perRoomHour ? (item.perRoomHour.egressBytes / 1e6).toFixed(1) : 'sem dado'} | ${JSON.stringify({ ...item.roomFailures, ...item.poolEvents })} |`,
+      `| ${item.name} | ${item.complete ? 'sim' : 'não'} | ${item.ticks} | ${item.achievedHz} | ${item.stepMs.p95} | ${item.stepMs.p99} | ${item.perRoomHour?.cpuSeconds.toFixed(1) ?? 'sem dado'} | ${item.perRoomHour?.memoryGbSeconds.toFixed(1) ?? 'sem dado'} | ${item.perRoomHour ? (item.perRoomHour.egressBytes / 1e6).toFixed(1) : 'sem dado'} | ${JSON.stringify({ ...item.roomFailures, ...item.poolEvents })} |`,
   ),
   '',
 ].join('\n')
@@ -374,7 +386,11 @@ if (!unit)
   throw new Error(
     `Nenhum cenário completo: ${JSON.stringify(scenarios.map((item) => ({ name: item.name, roomFailures: item.roomFailures, poolEvents: item.poolEvents })))}`,
   )
-// O cenário completo precisa ter andado de verdade: sem isso o custo por sala não vale.
+// O cenário completo precisa ter andado em todas as salas (ao menos um tick por segundo cada): o
+// ritmo alcançado abaixo de 30 Hz é resultado da medição (fila do processo, CPU do runner) e vai
+// no relatório; sala parada é medição quebrada.
 for (const item of scenarios)
-  if (item.complete && item.ticks < ROOMS * limits.authoritativeHz * DURATION_SECONDS * 0.5)
-    throw new Error(`O cenário ${item.name} andou menos da metade dos ticks: a medição não vale.`)
+  if (item.complete && item.perRoomTicks.some((ticks) => ticks < item.seconds))
+    throw new Error(
+      `O cenário ${item.name} tem sala parada (ticks por sala: ${item.perRoomTicks.join(', ')}): a medição não vale.`,
+    )
