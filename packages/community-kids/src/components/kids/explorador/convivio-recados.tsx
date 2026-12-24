@@ -680,6 +680,7 @@ function Responder({
       <div className="flex flex-wrap items-start gap-3">
         {voz ? (
           <VoiceInputButton
+            teamMessage
             className="cv-falar cv-falar--rosa"
             viewerId={viewerId}
             value={texto}
@@ -825,6 +826,7 @@ export function ExploradorPedirAjuda({ viewerId, voz }: { viewerId: string; voz:
           onOcupado={setFalando}
           viewerId={viewerId}
           voz={voz}
+          paraEquipe
           linhas={5}
           maximo={4000}
           disabled={enviando}
@@ -936,17 +938,16 @@ const FEZ_BEM = 'Você fez bem em vir aqui. Só a equipe de proteção lê.'
 const QUEM_PERGUNTA = 'Quem ou o que incomodou?'
 
 /** Vai direto ao canal protegido: nada do que a criança contou fica listado neste aparelho. */
-export function ExploradorMeIncomodou({ viewerId, voz }: { viewerId: string; voz: boolean }) {
+export function ExploradorMeIncomodou({ viewerId }: { viewerId: string }) {
   const [quem, setQuem] = useState<Quem | null>(null)
   const [conto, setConto] = useState('')
-  const [falando, setFalando] = useState(false)
   const [enviando, setEnviando] = useState(false)
   const [erro, setErro] = useState<string | null>(null)
   const [foi, setFoi] = useState(false)
   const operacao = useOperacao()
 
   async function enviar() {
-    if (!quem || enviando || falando) return
+    if (!quem || enviando) return
     setEnviando(true)
     setErro(null)
     const texto = conto.trim() || (QUEM.find((item) => item.valor === quem)?.rotulo ?? '')
@@ -1002,9 +1003,8 @@ export function ExploradorMeIncomodou({ viewerId, voz }: { viewerId: string; voz
           dica="Conte do seu jeito, se quiser"
           valor={conto}
           onMudar={setConto}
-          onOcupado={setFalando}
           viewerId={viewerId}
-          voz={voz}
+          voz={false}
           linhas={4}
           maximo={4000}
           disabled={enviando}
@@ -1014,7 +1014,7 @@ export function ExploradorMeIncomodou({ viewerId, voz }: { viewerId: string; voz
           <ChamarUmAdulto rotulo="Chamar um adulto agora" />
           <button
             type="submit"
-            disabled={!quem || enviando || falando}
+            disabled={!quem || enviando}
             className="fx-botao fx-botao--ex disabled:opacity-50"
             style={tom('rosa')}
           >

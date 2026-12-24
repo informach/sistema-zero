@@ -231,10 +231,18 @@ function buildApp(
   )
   const logout = new LogoutService(refreshTokens)
   const getMe = new GetMeService(users)
-  const getOwnProfile = new GetOwnProfileService(profilesRepo, {
-    // This in-memory fixture covers legacy profile sessions; delegated Kids sessions use real SQL.
-    validateSession: async () => false,
-  })
+  const getOwnProfile = new GetOwnProfileService(
+    profilesRepo,
+    {
+      // This in-memory fixture covers legacy profile sessions; delegated Kids sessions use real SQL.
+      validateSession: async () => false,
+    },
+    {
+      current: async () => {
+        throw new Error('Sessão sem perfil de estudo')
+      },
+    },
+  )
   const createPasswordToken = new CreatePasswordTokenService(users, resetTokens, {
     ttlMinutes: 60,
   })

@@ -7,8 +7,8 @@ import {
 } from '@sistemazero/member-shell/components/lesson-player-context'
 import { SectionProjectCheck } from '@sistemazero/member-shell/components/studio/section-project-check'
 import { useReportActivityExpanded } from '@sistemazero/member-shell/lib/lesson-activity-expansion'
-import { useLessonRefresh } from '@sistemazero/member-shell/lib/use-lesson-refresh'
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { useLessonRefresh, useLessonReread } from '@sistemazero/member-shell/lib/use-lesson-refresh'
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { type ReactNode, useEffect } from 'react'
 
 /**
@@ -137,6 +137,52 @@ describe('"Verificar projeto"', () => {
   })
 })
 
+describe('a releitura no meio da aula', () => {
+  function Host({ reler, pagina }: { reler: () => Promise<boolean>; pagina: () => void }) {
+    const atualizar = useLessonReread(reler, pagina)
+    return (
+      <button type="button" onClick={atualizar}>
+        Responder
+      </button>
+    )
+  }
+
+  test('uma resposta mais nova cancela a repetição da leitura que falhou', async () => {
+    const pagina = mock(() => {})
+    let leituras = 0
+    const reler = mock(async () => ++leituras > 1)
+    render(<Host reler={reler} pagina={pagina} />)
+    const responder = screen.getByRole('button', { name: 'Responder' })
+    fireEvent.click(responder)
+    await waitFor(() => expect(reler).toHaveBeenCalledTimes(1))
+    fireEvent.click(responder)
+    await waitFor(() => expect(reler).toHaveBeenCalledTimes(2))
+    await act(() => new Promise((resolve) => setTimeout(resolve, 1_600)))
+    expect(reler).toHaveBeenCalledTimes(2)
+    expect(pagina).not.toHaveBeenCalled()
+  })
+
+  test('relê a aula e não toca na página', async () => {
+    const pagina = mock(() => {})
+    const reler = mock(async () => true)
+    render(<Host reler={reler} pagina={pagina} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Responder' }))
+    await waitFor(() => expect(reler).toHaveBeenCalledTimes(1))
+    await act(async () => {})
+    expect(pagina).toHaveBeenCalledTimes(0)
+  })
+
+  test('a leitura que falha tenta de novo antes de atualizar a página', async () => {
+    const pagina = mock(() => {})
+    let vez = 0
+    const reler = mock(async () => ++vez === 2)
+    render(<Host reler={reler} pagina={pagina} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Responder' }))
+    await waitFor(() => expect(reler).toHaveBeenCalledTimes(2), { timeout: 3_000 })
+    expect(pagina).toHaveBeenCalledTimes(0)
+  })
+})
+
 describe('as travas no código', () => {
   test('a semente do Estúdio da aula não depende do conteúdo que chega novo a cada refresh', () => {
     const fonte = ler('member-shell/src/components/studio/studio-block.tsx')
@@ -154,6 +200,8 @@ describe('as travas no código', () => {
     ]) {
       const fonte = ler(caminho)
       expect(fonte).toContain('useLessonRefresh(')
+      // No meio da aula, a releitura; a página inteira só para o que é da página.
+      expect(fonte).toContain('useLessonReread(reread, refreshPage')
       expect(fonte).toContain('refreshAfterLearning: refreshLesson')
       expect(fonte).toContain('refreshAfterStudio: refreshLesson')
       expect(fonte).not.toMatch(/refreshAfter\w+: \(\) => router\.refresh\(\)/)

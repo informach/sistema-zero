@@ -71,6 +71,8 @@ type KidsSpaceContext = {
   viewerId: string
   spaceChannelIds: string[]
   onOpenThreadById: (id: string) => void
+  /** O "Mostrar uma criação" de quem precisa do pedido ao adulto; `null` = o publicar de sempre. */
+  mostrarNoMural?: ReactNode
 }
 
 type KidsSpaceNavigation = {
@@ -218,6 +220,11 @@ export function KidsSpaceContent(props: KidsSpaceContentProps) {
             viewerId={viewerId}
             channelIds={spaceChannelIds}
             onOpenThreadById={context.onOpenThreadById}
+            acao={
+              isWall && context.mostrarNoMural && space.canInteract && discussion.onRemix !== null
+                ? context.mostrarNoMural
+                : null
+            }
           />
         ) : isWall ? (
           <MuralHeader
@@ -310,6 +317,7 @@ export function KidsSpaceContent(props: KidsSpaceContentProps) {
             wall={isWall}
             canPublish={discussion.onRemix !== null}
             canInteract={space.canInteract}
+            pedidoAoAdulto={Boolean(context.mostrarNoMural)}
           />
         ) : isWall ? (
           <MuralClosing canPublish={discussion.onRemix !== null} canInteract={space.canInteract} />

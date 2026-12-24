@@ -11,6 +11,7 @@ import {
   STUDIO_UNRELEASED_EXTENSION_REFUSAL,
   studioProjectUsesUnreleasedExtension,
 } from '@sistemazero/core/studio/unreleased-extensions'
+import { useLessonGameOpen } from '../../lib/lesson-game-open'
 import { createProToolchainPreparer, proRuntimeProjectInput } from '../../lib/pro-toolchain'
 import { sessionFetch as fetch } from '../../lib/session-fetch'
 import { showcaseErrorMessage } from '../../lib/showcase-failure'
@@ -31,6 +32,7 @@ import {
   creatorBandIsInventor,
 } from '@sistemazero/core/creator-tools'
 import { creatorBandVisual } from '@sistemazero/core/creator-tools/band-visual'
+import { hasRegionalPintaReference } from '@sistemazero/core/studio/pinta-regional-reference'
 import type {
   EditableStudioProject as Project,
   StudioHandle,
@@ -112,7 +114,7 @@ import {
   useLessonDraftRetry,
   useLessonDraftState,
 } from '../lesson-draft-status'
-import { useLessonPlayer } from '../lesson-player-context'
+import { type LessonGameSource, useLessonPlayer } from '../lesson-player-context'
 import { ZappyStill } from '../lesson-ui/mascot'
 import { EXPANDED_EXIT_ATTR, EXPANDED_EXIT_EDITOR, LessonVideoToggle } from '../lesson-video-float'
 import { VoiceInputButton } from '../voice-input/voice-input-button'
@@ -679,6 +681,38 @@ function LessonStudioBlockView({
       setHasRecordedVoice(studioProjectHasRecordedVoice(project))
     },
     [onStudioProjectChange, blockId],
+  )
+  // "Ver meu jogo" na festa do fim da aula: a tela pede o projeto de agora a este editor.
+  const registerLessonGame = player?.registerLessonGame
+  const jogoDaFestaAberto = useLessonGameOpen()
+  const lessonGame = useRef<LessonGameSource>({ read: () => null })
+  lessonGame.current = {
+    read: () => {
+      const project = handleRef.current?.getProject()
+      if (!project) return null
+      if (project.programmingLanguage === 'python') {
+        const environment = lessonRuntime.environment
+        return environment ? { project, pythonRuntimeEnvironment: async () => environment } : null
+      }
+      // O player não lê o material regional (só a prévia do editor tem o leitor da conta).
+      if (project.assets?.some(hasRegionalPintaReference)) return null
+      if (project.kind !== 'pro') return { project }
+      return proRuntime
+        ? {
+            project,
+            // O retrato de agora é o próprio jogo que o diálogo abre.
+            proBuild: async (_jogo, signal) => {
+              const { artifact } = await proRuntime.build({ project, signal })
+              if (!artifact) throw new Error('A compilação não devolveu o jogo.')
+              return artifact
+            },
+          }
+        : null
+    },
+  }
+  useEffect(
+    () => registerLessonGame?.(blockId, { read: () => lessonGame.current.read() }),
+    [registerLessonGame, blockId],
   )
   // O projeto que abriu (o rascunho guardado) já vale antes da primeira mudança.
   useEffect(() => {
@@ -1317,6 +1351,7 @@ function LessonStudioBlockView({
         title,
         description,
         requestId,
+        familyRequest,
         wall,
         authorship,
         origem,
@@ -1327,6 +1362,7 @@ function LessonStudioBlockView({
         form.set('lessonId', lessonId)
         // O "De onde veio" do Construtor: dado do post (a lista vazia também vai).
         if (origem) form.set('origem', JSON.stringify(origem))
+        if (familyRequest) form.set('familyRequest', '1')
         form.set('blockId', blockId)
         // O mural escolhido (lote 17): ausente = o Mural dos Criadores, o pedido de sempre.
         if (wall) form.set('wall', wall)
@@ -1347,6 +1383,9 @@ function LessonStudioBlockView({
         }
         const res = await fetch('/api/studio/publish', { method: 'POST', body: form })
         const body = (await res.json().catch(() => null)) as {
+          awaitingModeration?: boolean
+          familyReview?: string
+          error?: { code?: string }
           muralUrl?: string
           playUrl?: string
           publicationId?: string
@@ -1354,8 +1393,13 @@ function LessonStudioBlockView({
           moved?: boolean
           notice?: unknown
         } | null
+        if (res.status === 403 && body?.error?.code === 'MURAL_PEDIDO_DA_ATIVIDADE')
+          return { familyReview: 'required' as const }
         if (!res.ok) throw new Error(showcaseErrorMessage(body))
+        if (body?.familyReview === 'requested') return { familyReview: 'requested' as const }
+        if (familyRequest) throw new Error('Confira seu pedido no Mural.')
         return {
+          ...(body?.awaitingModeration === true ? { awaitingModeration: true } : {}),
           muralUrl: body?.muralUrl,
           playUrl: body?.playUrl,
           publicationId: body?.publicationId,
@@ -1618,6 +1662,7 @@ function LessonStudioBlockView({
               arquiteto: creatorBandArquitetoMais(player?.creatorBand),
             }}
             proRuntime={proRuntime}
+            projectMuted={jogoDaFestaAberto || undefined}
             runtimeEnvironment={lessonRuntime.environment}
             share={share}
             // O gravador das falas da Cena Viva: só com a chave dos pais (o Kids decide no servidor).
@@ -1861,6 +1906,7 @@ function LessonStudioBlockView({
           />
           {player?.voiceInput ? (
             <VoiceInputButton
+              teamMessage
               viewerId={player.viewerId}
               value={message}
               maxLength={MESSAGE_MAX}

@@ -933,7 +933,7 @@ const caixas = defineExplorador(
     label: 'Aula 13 · O pior caso nas caixas',
     guide: {
       skill: 'Pensar no pior caso para ter certeza (o princípio das gavetas)',
-      home: 'Com 5 potes e 6 tampinhas, tentem não repetir pote: a 6ª sempre repete. Depois, com 4 potes, quantas tampinhas garantem 4 num pote? Espalhem o máximo antes de responder.',
+      home: 'Joguem de novo uma rodada e tentem espalhar o máximo antes de repetir. Digam em voz alta qual peça obriga a repetir.',
     },
     configIssue(config) {
       const cartao = semCartao(config)

@@ -3224,8 +3224,18 @@ cada criança extra ligada a ela (`purchase_source_periods.base_source_id`, por 
 `paidEndRevisionGrants` (domínio puro): nova versão da fonte com as mesmas concessões terminando
 no fim PAGO (o maior `period_ends_at` da fonte), ids novos (`purchase-grant-paid-end`), concessão
 que só começaria depois sai. Fonte sem período gravado, não confirmada ou já no fim pago fica
-como está. ⚠️ Isso avança a versão da fonte: uma renovação ainda em voo depois do cancelamento
-cai em conflito de versão (revisão no funil), e é o certo (a assinatura acabou).
+como está. Isso avança a versão da fonte.
+- **Ciclo pago que chega depois do encerramento (MP-56, migration 0348).** O encerramento grava
+  `purchase_subscription_ends` (a base, mesmo antes de ela chegar; nunca apagado). Depois do
+  Payments a assinatura cancelada não cobra mais: toda notícia de ciclo que chega depois do
+  encerramento é de dinheiro pago ANTES dele (reentrega fora de ordem). Essa entrega não confere
+  mais a geração contra a versão da fonte (o encerramento já criou revisões próprias): grava o
+  período pago e refaz a cobertura de TODOS os períodos pagos (`stoppedSubscriptionGrants`,
+  domínio puro: carência entre ciclos, corte no maior fim pago, ids `purchase-grant-stopped`),
+  publicando revisão só se mudar. Antes, o ciclo caía em conflito de versão (409, revisão no
+  funil) e o mês pago se perdia; e o encerramento que chegava antes da base virava
+  `not_delivered` e a carência voltava. Prova: `tests/db/hosting-lifecycle-order.test.ts` (todas
+  as ordens e reentregas) e `tests/unit/purchase-delivery-stopped.test.ts`.
 - Testes: o bloco "cancelar o mensal a pedido" em `tests/unit/purchase-delivery-existing-base.test.ts`
   e o caso "proposta Família: cancelar o mensal a pedido…" em `tests/db/commerce-fulfillment.test.ts`
   (rodado no Postgres 16 local em 04/12/2026). Os casos do mesmo arquivo que conferiam o fim do
@@ -8011,6 +8021,15 @@ que não passou pela borda → 403). Rotas em `interfaces/http/routes/admin.rout
   `members-admin-user-purge` (DELETE, `roles:['superadmin']`). O painel chama ANTES de apagar a
   identidade no auth. O worker consome por `POST /members/internal/creation-cleanups/{claim,
   :id/complete,:id/fail}` via gateway HMAC; claim usa lease + `FOR UPDATE SKIP LOCKED`.
+- **Multiplayer na exclusão (MP-55, 24/12/2026):** as três exclusões chamam o serviço de salas
+  (`MultiplayerSubjectPurge`, `infrastructure/gateways/multiplayer-subject-purge-http.gateway.ts`,
+  contrato `@sistemazero/core/multiplayer/subject-purge`) com o MESMO endereço e token do aviso
+  imediato (`MULTIPLAYER_REVOCATION_URL`/`_TOKEN`; sem URL = ambiente sem Multiplayer, nada é
+  chamado). A purga legada chama ANTES dos DELETEs (conta + perfis; falhou → 503
+  `MULTIPLAYER_PURGE_UNAVAILABLE`, nada apagado aqui); a `finalize` repete. Os pares V2 (adulto:
+  só a conta, as crianças NÃO entram) e da criança (só o perfil) chamam DEPOIS da purga daqui
+  (fora da janela de 2 s do propósito): falhou, o recibo não sai e o Auth repete o par (a purga
+  daqui devolve o recibo gravado). Teste: `tests/unit/multiplayer-subject-purge.test.ts`.
 
 **Autoria de conteúdo** (`interfaces/http/routes/content.routes.ts`, prefixo `/members/admin`,
 coexiste com `admin.routes`). Porta de escrita SEPARADA (`ContentAdminRepository` +

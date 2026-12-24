@@ -9,7 +9,11 @@ import type {
   SectionProgressView,
   VideoWatchCoverage,
 } from '@sistemazero/core/learning'
-import type { StudioMultiplayerOnline } from '@sistemazero/studio'
+import type {
+  EditableStudioProject,
+  StudioMultiplayerOnline,
+  StudioProjectPlayerProps,
+} from '@sistemazero/studio'
 import { createContext, type ReactNode, useContext } from 'react'
 import type { CreationSource } from '../lib/canonical-creations-cloud'
 import type { LessonDraftCloud } from '../lib/lesson-draft-cloud'
@@ -302,10 +306,30 @@ export interface LessonPlayerContextValue {
    */
   liveWorkspace?: LiveLessonWorkspace | null
   /**
+   * A PÁGINA inteira de novo (24/12/2026). Os `refreshAfter*` relêem só a aula; publicar no Mural
+   * muda também o curso, o nível e as ferramentas, que são da página.
+   */
+  refreshPage?: () => void
+  /**
+   * O jogo do bloco Estúdio para a festa do fim da aula ("Ver meu jogo", 24/12/2026). O bloco se
+   * registra ao abrir e devolve quem o tira. Só o Kids passa.
+   */
+  registerLessonGame?: (blockId: string, game: LessonGameSource) => () => void
+  /**
    * O projeto de um bloco Estúdio a cada mudança (01/11/2026). Só o palco de gravação passa: ele
    * guarda o que a parte gravada montou para abrir a parte seguinte com isso. Sem ele, nada muda.
    */
   onStudioProjectChange?: (blockId: string, project: unknown) => void
+}
+
+/** Um jogo pronto para rodar em tela cheia, com quem o prepara quando não é do Clássico. */
+export type LessonGame = {
+  project: EditableStudioProject
+} & Pick<StudioProjectPlayerProps, 'pythonRuntimeEnvironment' | 'proBuild'>
+
+export interface LessonGameSource {
+  /** O projeto como está agora no editor; `null` = ainda não abriu ou não roda fora dele. */
+  read(): LessonGame | null
 }
 
 /** C4: quem manda o jogo da aula ao mural da escola (o tablet; o servidor decide e confere). */

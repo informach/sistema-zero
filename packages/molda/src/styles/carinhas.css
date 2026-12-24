@@ -1,0 +1,91 @@
+[data-molda-theme] .pin-faces.mld-faces {
+  --color-pin-bg: var(--color-mld-bg);
+  --color-pin-surface: var(--color-mld-surface);
+  --color-pin-text: var(--color-mld-text);
+  --color-pin-text-soft: var(--color-mld-text-soft);
+  --color-pin-border: var(--color-mld-border);
+  --color-pin-accent: var(--color-mld-accent);
+  --color-pin-accent-fg: var(--color-mld-accent-fg);
+  width: 100%;
+  max-width: none;
+  max-height: none;
+  overflow: visible;
+  box-shadow: none;
+  border: 0;
+}
+.mld-faces .pf-body {
+  padding: 0.25rem 0 1rem;
+}
+.mld-faces footer {
+  padding: 0.8rem 0 0;
+  flex-wrap: wrap;
+}
+.mld-face-view {
+  position: relative;
+  overflow: hidden;
+  flex: 1;
+  min-height: clamp(210px, 33dvh, 340px);
+  border-radius: var(--pf-radius);
+  border: 1px solid var(--color-mld-border);
+  background: radial-gradient(ellipse at center, var(--color-mld-surface), var(--pf-tint));
+}
+.mld-face-view canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+.mld-face-view span {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  background: var(--color-mld-surface);
+  border-radius: 1rem;
+  pointer-events: none;
+}
+.mld-faces output {
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+}
+.mld-face-pieces button {
+  padding: 14px;
+  border: 2px solid currentColor;
+  border-radius: 18px;
+}
+@media (max-width: 780px) {
+  .mld-faces .pf-tabs button {
+    flex-direction: column;
+  }
+  .mld-faces footer {
+    position: static;
+  }
+  .mld-face-view {
+    min-height: 200px;
+  }
+}
+
+.mld-face-open {
+  flex-shrink: 0;
+  cursor: pointer;
+  color: inherit;
+  padding: 6px;
+  border-radius: 14px;
+}
+.mld-face-open:hover,
+.mld-face-pieces button:hover {
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+.mld-face-open:disabled {
+  opacity: 0.5;
+}
+.mld-face-pieces {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  max-height: 55vh;
+  overflow: auto;
+}

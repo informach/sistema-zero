@@ -849,7 +849,7 @@ export function mountVila(element, host) {
     return i
       ? level === 2
         ? 'Envie sua senha agora!'
-        : 'Confira com um adulto.'
+        : 'Paga uma vez só.'
       : level === 1
         ? 'Por mês, durante três meses.'
         : level === 2

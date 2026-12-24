@@ -6,7 +6,7 @@ import {
   type LessonPlayerContextValue,
   LessonPlayerProvider,
 } from '@sistemazero/member-shell/components/lesson-player-context'
-import { LessonResume } from '@sistemazero/member-shell/components/lesson-resume'
+import { LessonResume, type RereadLesson } from '@sistemazero/member-shell/components/lesson-resume'
 import {
   LessonSections,
   useLessonLearning,
@@ -15,7 +15,7 @@ import { upToDateWorkspaceIds } from '@sistemazero/member-shell/lib/lesson-draft
 import { createMultiplayerOnlineAdapter } from '@sistemazero/member-shell/lib/multiplayer-online'
 import { schoolLessonDraftCloudFor } from '@sistemazero/member-shell/lib/school-lesson-draft-transport'
 import { sessionFetch } from '@sistemazero/member-shell/lib/session-fetch'
-import { useLessonRefresh } from '@sistemazero/member-shell/lib/use-lesson-refresh'
+import { useLessonRefresh, useLessonReread } from '@sistemazero/member-shell/lib/use-lesson-refresh'
 import { Spinner } from '@sistemazero/ui/spinner'
 import { CheckCircle2 } from 'lucide-react'
 import Link from 'next/link'
@@ -93,7 +93,7 @@ export function SchoolLessonPlayer(props: {
       viewerId={props.sessionId}
       voltar={`/escola/atividades/${props.activityId}`}
     >
-      {(lesson) => <ResumedSchoolLessonPlayer {...props} lesson={lesson} />}
+      {(lesson, reread) => <ResumedSchoolLessonPlayer {...props} lesson={lesson} reread={reread} />}
     </LessonResume>
   )
 }
@@ -104,15 +104,19 @@ function ResumedSchoolLessonPlayer({
   activityId,
   sessionId,
   classroom = null,
+  reread,
 }: {
   course: CourseDetailView
   lesson: LessonDetailView
   activityId: string
   sessionId: string
   classroom?: { className: string } | null
+  reread: RereadLesson
 }) {
   const router = useRouter()
-  const refreshLesson = useLessonRefresh(() => router.refresh())
+  // No meio da aula só a AULA é relida: refazer a página a cada resposta fazia a tela piscar.
+  const refreshPage = useLessonRefresh(() => router.refresh())
+  const refreshLesson = useLessonReread(reread, refreshPage)
   const learning = useLessonLearning(lesson, sessionId)
   const { markActivity } = useSchoolActivity()
   const { call } = useSchoolApi()
@@ -173,12 +177,13 @@ function ResumedSchoolLessonPlayer({
       completedRef.current = true
       trackSchoolWork(workKey, lesson.title, 'saved')
       setDone({ kind: 'ok', text: 'Aula concluída! A professora vê que você terminou.' })
-      refreshLesson()
+      // Concluída: muda também o curso, então é a página (e já não há atividade para piscar).
+      refreshPage()
     } catch (error) {
       trackSchoolWork(workKey, lesson.title, 'failed')
       setDone({ kind: 'error', text: conclusaoRecusada(error) })
     }
-  }, [workKey, lesson.id, lesson.title, lesson.sections, lessonDrafts, secao?.index, refreshLesson])
+  }, [workKey, lesson.id, lesson.title, lesson.sections, lessonDrafts, secao?.index, refreshPage])
 
   async function callTeacher() {
     const part = (lesson.sections ?? [])[secao?.index ?? posicaoInicial?.index ?? 0]?.title
@@ -244,6 +249,7 @@ function ResumedSchoolLessonPlayer({
       refreshAfterLearning: refreshLesson,
       refreshAfterQuiz: refreshLesson,
       refreshAfterStudio: refreshLesson,
+      refreshPage,
       lessonDrafts,
       onLearnerActivity: markActivity,
       publicationUnavailable: PUBLICATION_UNAVAILABLE,
@@ -277,6 +283,7 @@ function ResumedSchoolLessonPlayer({
       learning.progress,
       learning.onProgress,
       refreshLesson,
+      refreshPage,
       lessonDrafts,
       markActivity,
       lesson.tabletLessonDrafts,

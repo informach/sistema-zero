@@ -125,6 +125,12 @@ for (let aula = 1; aula <= 12; aula++) {
             segredo: ['Parar', 'Adulto de confiança'],
             maquinas: ['Somar', 'Avançar'],
             sites: ['Come feno', 'Clínica dos Bichos'],
+            grupos: ['Todos têm roda', 'Avião'],
+            torres: ['Falso', 'Verdadeiro'],
+            aparelhos: ['Tablet', 'Leitor do caixa'],
+            computador: ['Mouse', 'Impressora'],
+            formas: ['Vermelho', '05/08'],
+            sair: ['Sair da conta', 'Raio Azul'],
           }
           if (c === 'capa') {
             await escolher('Mudar cor')

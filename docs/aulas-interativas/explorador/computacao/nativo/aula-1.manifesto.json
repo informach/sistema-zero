@@ -6,11 +6,15 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: O bilhete do caminho\n\nEscolher quais pistas precisam aparecer em um mapa.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a01-p01"
+      "plannedVideo": "Título: O bilhete do caminho\n\nEscolher quais pistas precisam aparecer em um mapa e juntar objetos pelo que têm de igual.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a01-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Um novo destino\n\nEscolher quais pistas precisam aparecer em um mapa.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a01-p02"
+      "plannedVideo": "Título: Um novo destino\n\nEscolher quais pistas precisam aparecer em um mapa e juntar objetos pelo que têm de igual.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a01-p02"
+    },
+    {
+      "key": "video-3",
+      "plannedVideo": "Título: Um grupo, uma regra\n\nEscolher quais pistas precisam aparecer em um mapa e juntar objetos pelo que têm de igual.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a01-p03"
     },
     {
       "key": "faca-voce",
@@ -66,7 +70,7 @@
                 "config": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "flor",
-                  "historia": "O bilhete guarda só o que ajuda a chegar. Olha este outro mapa: é a planta do clube, vista de cima. Para a Debinha chegar à estante de livros, o bilhete tinha o corredor e a estante. “Agora eu quero levar o meu copo até a pia!” E aí, o mesmo bilhete serve? Ainda não, porque o destino mudou. Quando a gente vai para outro lugar, uma pista pode sair e outra pode entrar. Aponte a pista que não ajuda mais. A estante! A Debinha não vai mais até os livros. E qual parte do clube precisa entrar no bilhete? A pia! E o corredor ficou, porque o caminho ainda passa por ele. Agora é a sua vez! Monte o bilhete para chegar à barraca da feira.",
+                  "historia": "O bilhete guarda só o que ajuda a chegar. Olha este outro mapa: é a planta do clube, vista de cima. Para a Debinha chegar à estante de livros, o bilhete tinha o corredor e a estante. “Agora eu quero levar o meu copo até a pia!” E aí, o mesmo bilhete serve? Ainda não, porque o destino mudou. Quando a gente vai para outro lugar, uma pista pode sair e outra pode entrar. Aponte a pista que não ajuda mais. A estante! A Debinha não vai mais até os livros. E qual parte do clube precisa entrar no bilhete? A pia! E o corredor ficou, porque o caminho ainda passa por ele.",
                   "titulo": "Um novo destino"
                 },
                 "solution": {
@@ -76,6 +80,32 @@
                   "ajuste": "Hoje não vamos à barraca. Troque essa pista.",
                   "tente": "A barraca pode sair. Que pista ainda falta?",
                   "explanation": "A ponte ficou. A flor entrou no mapa porque o destino mudou."
+                }
+              }
+            },
+            {
+              "key": "mais-um-caso",
+              "title": "Mais um caso",
+              "rever": "Um grupo junta coisas com uma parte igual. Mudou a regra, mudou o grupo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Olhe os três veículos. O que eles têm de igual?",
+                "hints": ["Olhe embaixo dos três veículos.", "Leia o cartão da regra: ela mudou."],
+                "config": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "grupos",
+                  "historia": "No bilhete, a gente escolhe o que importa. Com as coisas é assim também. Olha os brinquedos da barraca: um carrinho, um barco, uma bicicleta e uma pipa. São bem diferentes, mas alguns têm uma parte igual. A Debinha quer juntar numa caixa só os que têm roda. Quantos vão para a caixa? Mostre nos dedos. Dois: o carrinho e a bicicleta! O carrinho é vermelho, e a bicicleta é azul, mas a cor não importa. Para esse grupo, só a roda conta. Agora a Debinha muda a regra: na caixa, só o que voa! Quem entra desta vez? A pipa! Os brinquedos são os mesmos. A regra mudou, e o grupo mudou junto. Agora é a sua vez! Monte o bilhete para chegar à barraca da feira.",
+                  "titulo": "Um grupo, uma regra",
+                  "depois": "Agora a regra é: voa. Quem entra no grupo?"
+                },
+                "solution": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "grupos",
+                  "planos": [[1, 0]],
+                  "ajuste": "Carro, ônibus e caminhão andam na rua. Olhe embaixo deles.",
+                  "tente": "O barco anda na água. Quem anda pelo ar?",
+                  "explanation": "Primeiro, o grupo era de quem tem roda. A regra mudou para quem voa, e o avião entrou."
                 }
               }
             }
@@ -88,7 +118,7 @@
     {
       "key": "parte-1",
       "title": "O bilhete do caminho",
-      "objective": "Escolher quais pistas precisam aparecer em um mapa.",
+      "objective": "Escolher quais pistas precisam aparecer em um mapa e juntar objetos pelo que têm de igual.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -102,7 +132,7 @@
     {
       "key": "parte-2",
       "title": "Um novo destino",
-      "objective": "Escolher quais pistas precisam aparecer em um mapa.",
+      "objective": "Escolher quais pistas precisam aparecer em um mapa e juntar objetos pelo que têm de igual.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,
@@ -114,9 +144,23 @@
       }
     },
     {
+      "key": "parte-3",
+      "title": "Um grupo, uma regra",
+      "objective": "Escolher quais pistas precisam aparecer em um mapa e juntar objetos pelo que têm de igual.",
+      "intent": "explanation",
+      "blockKeys": ["video-3"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-3"]
+      }
+    },
+    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Escolher quais pistas precisam aparecer em um mapa.",
+      "objective": "Escolher quais pistas precisam aparecer em um mapa e juntar objetos pelo que têm de igual.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

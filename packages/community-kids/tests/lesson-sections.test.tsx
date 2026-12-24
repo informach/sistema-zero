@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
+import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import type { SectionProgressView } from '@sistemazero/core/learning'
@@ -200,6 +200,8 @@ describe('aula por seções', () => {
     expect(navigated).not.toContain('second')
     expect(confirming).toBe(false)
     expect(screen.getByTestId('editor').hasAttribute('inert')).toBe(true)
+    // A única espera ao avançar, e ela se explica no botão.
+    expect(screen.getAllByText('Guardando seu jogo…').length).toBeGreaterThan(0)
     await act(async () => {
       local.resolve()
     })
@@ -754,6 +756,175 @@ describe('aula por seções', () => {
     for (const adulto of ['Índice da aula', 'Próxima seção', 'Enviar ao professor'])
       expect(screen.queryByText(adulto)).toBeNull()
   })
+  /** Três partes liberadas e um servidor que responde a navegação só quando o teste manda. */
+  function trocaLenta() {
+    const pedidos: Array<{ sectionId: string; responder: (r: Response) => void }> = []
+    globalThis.fetch = Object.assign(
+      (_url: unknown, init?: RequestInit) => {
+        const body = JSON.parse(String(init?.body))
+        if (body.opening) return Promise.resolve(Response.json({ ok: true }))
+        return new Promise<Response>((responder) =>
+          pedidos.push({ sectionId: body.sectionId, responder }),
+        )
+      },
+      { preconnect: () => {} },
+    )
+    const liberadas: LessonDetailView = {
+      ...lesson,
+      sectionProgress: {
+        revision: 'structure',
+        completed: 0,
+        total: 3,
+        percent: 0,
+        sections: ['first', 'second', 'third'].map((id) => ({
+          id,
+          title: id,
+          status: 'available' as const,
+          pending: [],
+          pendingItems: [],
+        })),
+      },
+    }
+    return { pedidos, liberadas }
+  }
+
+  test('trocar de parte é na hora: a tela muda antes de o servidor responder', async () => {
+    const { pedidos, liberadas } = trocaLenta()
+    render(
+      <LessonPlayerProvider value={player}>
+        <LessonSections lesson={liberadas} renderBlocks={() => null} />
+      </LessonPlayerProvider>,
+    )
+    fireEvent.click(screen.getByRole('button', { name: 'Próxima parte' }))
+    expect(screen.getByRole('heading', { name: /Observar/ })).toBeTruthy()
+    // O segundo toque não espera o primeiro pedido, e o servidor recebe um de cada vez, em ordem.
+    fireEvent.click(screen.getByRole('button', { name: 'Próxima parte' }))
+    expect(screen.queryByRole('heading', { name: /Observar/ }) === null).toBe(true)
+    expect(pedidos.map((p) => p.sectionId)).toEqual(['second'])
+    await act(async () => pedidos[0]?.responder(Response.json({ ok: true })))
+    expect(pedidos.map((p) => p.sectionId)).toEqual(['second', 'third'])
+    await act(async () => pedidos[1]?.responder(Response.json({ ok: true })))
+    expect(screen.queryByRole('alert') === null).toBe(true)
+  })
+
+  test('parte recusada pelo servidor: a tela volta para a anterior com o aviso', async () => {
+    const { pedidos, liberadas } = trocaLenta()
+    const reler = mock(() => {})
+    render(
+      <LessonPlayerProvider value={{ ...player, refreshAfterLearning: reler }}>
+        <LessonSections lesson={liberadas} renderBlocks={() => null} />
+      </LessonPlayerProvider>,
+    )
+    fireEvent.click(screen.getByRole('button', { name: 'Próxima parte' }))
+    expect(screen.getByRole('heading', { name: /Observar/ })).toBeTruthy()
+    await act(async () =>
+      pedidos[0]?.responder(
+        Response.json({ error: { code: 'SECTION_LOCKED', message: 'x' } }, { status: 409 }),
+      ),
+    )
+    expect(screen.getByRole('heading', { name: /Preparar/ })).toBeTruthy()
+    expect(screen.getByRole('alert').textContent).toContain('confira o que falta nesta parte')
+    // Recusa não se repete sozinha.
+    expect(pedidos).toHaveLength(1)
+    expect(reler).toHaveBeenCalledTimes(1)
+  })
+
+  test('recusada depois de abrir por um link da parte: volta para a parte do link', async () => {
+    const { pedidos, liberadas } = trocaLenta()
+    window.location.hash = '#section=second'
+    try {
+      render(
+        <LessonPlayerProvider value={player}>
+          <LessonSections lesson={liberadas} renderBlocks={() => null} />
+        </LessonPlayerProvider>,
+      )
+      expect(screen.getByRole('heading', { name: /Observar/ })).toBeTruthy()
+      fireEvent.click(screen.getByRole('button', { name: 'Próxima parte' }))
+      await act(async () =>
+        pedidos[0]?.responder(
+          Response.json({ error: { code: 'SECTION_LOCKED', message: 'x' } }, { status: 409 }),
+        ),
+      )
+      expect(screen.getByRole('heading', { name: /Observar/ })).toBeTruthy()
+    } finally {
+      window.location.hash = ''
+    }
+  })
+
+  test('recusada enquanto a parte seguinte guarda o jogo: volta para a última registrada', async () => {
+    const { pedidos, liberadas } = trocaLenta()
+    const recusar = () =>
+      Response.json({ error: { code: 'SECTION_LOCKED', message: 'x' } }, { status: 409 })
+    const comEnvioEmDia: LessonDetailView = {
+      ...liberadas,
+      sections: liberadas.sections?.map((s) =>
+        s.id === 'second'
+          ? {
+              ...s,
+              workspaceBlockId: 'project',
+              completion: { version: 1, blockIds: [], submissionUpToDate: true },
+            }
+          : s,
+      ),
+    }
+    const lessonDrafts = {
+      ...createLessonDraftCoordinator({} as LessonDraftCloud),
+    } as unknown as LessonDraftCloud
+    render(
+      <LessonPlayerProvider value={{ ...player, lessonDrafts }}>
+        <LessonSections lesson={comEnvioEmDia} renderBlocks={() => null} />
+      </LessonPlayerProvider>,
+    )
+    fireEvent.click(screen.getByRole('button', { name: 'Próxima parte' }))
+    await waitFor(() => expect(pedidos).toHaveLength(1))
+    fireEvent.click(screen.getByRole('button', { name: 'Próxima parte' }))
+    await act(async () => pedidos[0]?.responder(recusar()))
+    await waitFor(() => expect(pedidos).toHaveLength(2))
+    await act(async () => pedidos[1]?.responder(recusar()))
+    expect(screen.getByRole('heading', { name: /Preparar/ })).toBeTruthy()
+    expect(screen.getByRole('alert').textContent).toContain('confira o que falta nesta parte')
+  })
+
+  test('sem envio em dia, o editor continua editável enquanto o rascunho sobe', async () => {
+    const { pedidos, liberadas } = trocaLenta()
+    let salvou = 0
+    const channel: LessonDraftChannel = {
+      supported: true,
+      mark: () => null,
+      setMark: () => {},
+      peek: async () => null,
+      enqueue: () => {},
+      flush: () => new Promise(() => {}),
+      confirm: async () => {},
+      getState: () => ({ status: 'saving', message: null }),
+      subscribe: () => () => {},
+    }
+    const cloud: LessonDraftCloud = {
+      studio: channel,
+      pinta: channel,
+      flushAll: async () => {},
+      ...createLessonDraftCoordinator({ studio: channel, pinta: channel }),
+    }
+    function Editor() {
+      const busy = useLessonDraftEditor(cloud, lesson.id, 'studio', 'project', {
+        save: async () => {
+          salvou++
+        },
+        matchesSubmission: async () => false,
+      })
+      return <div data-testid="editor" inert={busy || undefined} />
+    }
+    render(
+      <LessonPlayerProvider value={{ ...player, lessonDrafts: cloud }}>
+        <LessonSections lesson={liberadas} renderBlocks={() => <Editor />} />
+      </LessonPlayerProvider>,
+    )
+    fireEvent.click(screen.getByRole('button', { name: 'Próxima parte' }))
+    expect(screen.getByTestId('editor').hasAttribute('inert')).toBe(false)
+    expect(pedidos).toHaveLength(1)
+    await waitFor(() => expect(salvou).toBe(1))
+  })
+
   test('falha de navegação mantém a parte atual; a nova tentativa preserva o projeto', async () => {
     let fail = true
     globalThis.fetch = Object.assign(
@@ -1546,6 +1717,7 @@ describe('a fala da criança no pedido de ajuda (14/10/2026)', () => {
     await parar()
     const caixa = screen.getByRole('textbox') as HTMLTextAreaElement
     expect(caixa.value).toBe('meu personagem não pula')
+    expect(microfone.envios[0]?.headers.get('x-sz-voice-team-message')).toBe('1')
     // O contexto da transcrição é a aula e a parte em que a criança está.
     expect(
       decodeURIComponent(microfone.envios[0]?.headers.get('x-sz-voice-context') ?? ''),

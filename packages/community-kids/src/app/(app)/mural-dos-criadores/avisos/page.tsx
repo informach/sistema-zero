@@ -2,7 +2,7 @@ import { redirect } from 'next/navigation'
 import { ExploradorAvisos } from '@/components/kids/explorador/convivio-avisos'
 import { KidsBand } from '@/components/kids/kids-band'
 import { bandVisual } from '@/lib/band-visual'
-import { vozDaCrianca } from '@/server/convivio'
+import { messageVoiceFor } from '@/server/message-voice'
 import { pedidosDoMural } from '@/server/mural-pedidos'
 import { getKidsPlatformContext } from '@/server/platform-context'
 import { getSession } from '@/server/session'
@@ -14,7 +14,7 @@ export default async function AvisosDoMuralPage() {
   const [session, platform] = await Promise.all([getSession(), getKidsPlatformContext()])
   if (!session) redirect('/login')
   if (bandVisual(platform.presentationBand) !== 'explorador') redirect('/mural-dos-criadores')
-  const [voz, pedidos] = await Promise.all([vozDaCrianca(session), pedidosDoMural()])
+  const [voz, pedidos] = await Promise.all([messageVoiceFor(session), pedidosDoMural()])
   // O jogo publicado sabe de qual projeto do Estúdio ele veio pelo pedido que o levou ao Mural. O
   // projeto de uma aula ou oficina mora lá dentro: sem o "Mudar o jogo".
   const projetos = Object.fromEntries(

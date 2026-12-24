@@ -6,11 +6,15 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: O botão do elevador\n\nRelacionar a entrada de uma ação à saída produzida pelo aparelho.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a08-p01"
+      "plannedVideo": "Título: O botão do elevador\n\nRelacionar a entrada de uma ação à saída produzida pelo aparelho e dizer quais peças do computador são de entrada e quais são de saída.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a08-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Para os olhos e os ouvidos\n\nRelacionar a entrada de uma ação à saída produzida pelo aparelho.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a08-p02"
+      "plannedVideo": "Título: Para os olhos e os ouvidos\n\nRelacionar a entrada de uma ação à saída produzida pelo aparelho e dizer quais peças do computador são de entrada e quais são de saída.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a08-p02"
+    },
+    {
+      "key": "video-3",
+      "plannedVideo": "Título: O computador recebe e responde\n\nRelacionar a entrada de uma ação à saída produzida pelo aparelho e dizer quais peças do computador são de entrada e quais são de saída.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a08-p03"
     },
     {
       "key": "faca-voce",
@@ -61,7 +65,7 @@
                 "config": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "som",
-                  "historia": "Nas máquinas, alguma coisa entra e alguma coisa sai. “Resposta de máquina é sempre uma luz acendendo, né?” Nem sempre, Zappy! Olha o micro-ondas da cozinha do clube: a Debinha aperta o botão para fazer pipoca, e isso é a entrada. Lá dentro a luz acende e o relógio vai contando, e essa saída é para os olhos. Quando a pipoca fica pronta, ele apita, e essa saída é para os ouvidos. Tem saída que a gente vê e saída que a gente escuta. Agora a Debinha está de costas, vendo um livro. Como ela vai saber que a pipoca ficou pronta? Pelo apito! E aponte no micro-ondas uma saída para os olhos. A luz de dentro ou os números do relógio! Agora é a sua vez! Escolha por onde a letra entra na placa do clube.",
+                  "historia": "Nas máquinas, alguma coisa entra e alguma coisa sai. “Resposta de máquina é sempre uma luz acendendo, né?” Nem sempre, Zappy! Olha o micro-ondas da cozinha do clube: a Debinha aperta o botão para fazer pipoca, e isso é a entrada. Lá dentro a luz acende e o relógio vai contando, e essa saída é para os olhos. Quando a pipoca fica pronta, ele apita, e essa saída é para os ouvidos. Tem saída que a gente vê e saída que a gente escuta. Agora a Debinha está de costas, vendo um livro. Como ela vai saber que a pipoca ficou pronta? Pelo apito! E aponte no micro-ondas uma saída para os olhos. A luz de dentro ou os números do relógio!",
                   "titulo": "Para os olhos e os ouvidos",
                   "depois": "Por onde deve sair o som do sino?"
                 },
@@ -74,6 +78,35 @@
                   "explanation": "Seu toque entrou. A caixa respondeu com o som do sino."
                 }
               }
+            },
+            {
+              "key": "mais-um-caso",
+              "title": "Mais um caso",
+              "rever": "A peça de entrada manda para o computador. A peça de saída traz a resposta dele.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Mande o movimento da mão para o computador. Qual é a peça de entrada?",
+                "hints": [
+                  "Qual peça você segura e arrasta na mesa?",
+                  "Qual peça solta uma folha com tinta?"
+                ],
+                "config": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "computador",
+                  "historia": "No elevador e no micro-ondas, alguma coisa entra e alguma coisa sai. E no computador do clube? Ele tem várias peças para isso! O teclado manda as letras. O mouse manda o movimento da mão. O microfone manda a voz. São as peças de entrada. Aí o computador responde: a tela mostra, a caixa de som toca, e a impressora põe o desenho numa folha. São as peças de saída. O Dedé vai cantar, e o computador vai guardar a música. Por qual peça a voz dele entra? Pelo microfone! E, para o Dedé ouvir a música depois, ela sai por onde? Pela caixa de som! Se a peça manda para o computador, é entrada. Se ela traz a resposta, é saída. Agora é a sua vez! Escolha por onde a letra entra na placa do clube.",
+                  "titulo": "O computador recebe e responde",
+                  "depois": "O desenho ficou pronto. Qual peça de saída põe o desenho numa folha?"
+                },
+                "solution": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "computador",
+                  "planos": [[1, 1]],
+                  "ajuste": "A caixa de som traz a resposta: é saída. Qual peça vai com a sua mão?",
+                  "tente": "O teclado manda letras: é entrada. Qual peça solta a folha pronta?",
+                  "explanation": "O mouse é entrada: ele manda o movimento. A impressora é saída: ela traz o desenho."
+                }
+              }
             }
           ]
         }
@@ -84,7 +117,7 @@
     {
       "key": "parte-1",
       "title": "O botão do elevador",
-      "objective": "Relacionar a entrada de uma ação à saída produzida pelo aparelho.",
+      "objective": "Relacionar a entrada de uma ação à saída produzida pelo aparelho e dizer quais peças do computador são de entrada e quais são de saída.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -98,7 +131,7 @@
     {
       "key": "parte-2",
       "title": "Para os olhos e os ouvidos",
-      "objective": "Relacionar a entrada de uma ação à saída produzida pelo aparelho.",
+      "objective": "Relacionar a entrada de uma ação à saída produzida pelo aparelho e dizer quais peças do computador são de entrada e quais são de saída.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,
@@ -110,9 +143,23 @@
       }
     },
     {
+      "key": "parte-3",
+      "title": "O computador recebe e responde",
+      "objective": "Relacionar a entrada de uma ação à saída produzida pelo aparelho e dizer quais peças do computador são de entrada e quais são de saída.",
+      "intent": "explanation",
+      "blockKeys": ["video-3"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-3"]
+      }
+    },
+    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Relacionar a entrada de uma ação à saída produzida pelo aparelho.",
+      "objective": "Relacionar a entrada de uma ação à saída produzida pelo aparelho e dizer quais peças do computador são de entrada e quais são de saída.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

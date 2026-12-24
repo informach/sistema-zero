@@ -1,12 +1,12 @@
 # Aula 12 · Padrões em números, tabelas e desenhos
 
-Ver o que chega de uma figura para a seguinte e contar os saltos até uma figura distante. · Faça você: Monte a figura 4: leve as peças que chegam para as casas tracejadas. Depois, outro caso: Cada salto traz 3 peças. Quantos saltos há da figura 1 até a 10? · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
+Ver o que chega de uma figura para a seguinte e contar os saltos até uma figura distante. · Faça você: Monte a figura 4: leve as peças que chegam para as casas tracejadas. Depois, outro caso: Cada salto traz 3 peças. Quantos saltos há da figura 1 até a 10? No fim, para criar: Olhe a fila: 40, 36, 32, ?, 24. Leve o pino até o número que falta. · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/12-padroes-iniciais.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
 ## Clipe video-12-ideia · O que chega a cada figura
 
-Duração estimada: 46 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `quarto-da-debinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
+Duração estimada: 53 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `quarto-da-debinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -17,7 +17,8 @@ Duração estimada: 46 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 | 5 | “Então quantos bloquinhos vai ter a figura quatro?” | detalhe | Um lugar vazio pulsa depois da figura três. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | prever |
 | 6 | “Seis e mais dois: oito.” | detalhe | A figura quatro aparece com dois bloquinhos laranja novos. | só a voz da Helena | figuras | mostrar o resultado |
 | 7 | “É como um trem que ganha dois vagões em cada estação.” | proximo (corte) | Desenho de 2 a 3 s: um trem parando numa estação e ganhando dois vagões. | Helena `repouso` (satisfeita) | nada da cena principal | analogia |
-| 8 | “Mostre nos dedos quantos bloquinhos chegam de cada vez.” | detalhe (corte) | Volta às figuras; os bloquinhos laranja pulsam. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `contar-dedos` (satisfeita), junto com quem assiste | tudo | passar a vez |
+| 8 | “Uma fila também pode diminuir: vinte, dezoito, dezesseis.” | detalhe (corte) | Três torres de blocos, de 20, 18 e 16; dois blocos saem de uma para a outra e ficam apagados embaixo. | só a voz da Helena | torres anteriores | mostrar a fila que diminui |
+| 9 | “Mostre nos dedos quantos bloquinhos chegam de cada vez.” | detalhe (corte) | Volta às figuras; os bloquinhos laranja pulsam. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `contar-dedos` (satisfeita), junto com quem assiste | tudo | passar a vez |
 
 **Último quadro:** as três figuras do trem com as peças novas em laranja, enquanto quem assiste mostra nos dedos.
 

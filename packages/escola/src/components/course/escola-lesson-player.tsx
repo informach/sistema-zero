@@ -7,7 +7,7 @@ import {
   LessonPlayerProvider,
 } from '@sistemazero/member-shell/components/lesson-player-context'
 import { LessonProgressBar } from '@sistemazero/member-shell/components/lesson-progress-bar'
-import { LessonResume } from '@sistemazero/member-shell/components/lesson-resume'
+import { LessonResume, type RereadLesson } from '@sistemazero/member-shell/components/lesson-resume'
 import {
   LessonSections,
   useLessonLearning,
@@ -32,7 +32,7 @@ import type {
   LessonCompleteResult,
   LessonDetailView,
 } from '@sistemazero/member-shell/lib/types'
-import { useLessonRefresh } from '@sistemazero/member-shell/lib/use-lesson-refresh'
+import { useLessonRefresh, useLessonReread } from '@sistemazero/member-shell/lib/use-lesson-refresh'
 import videoGateVoice from '@sistemazero/member-shell/lib/zappy-video-gate-voice.json'
 import { EdgePanelHandle } from '@sistemazero/ui/edge-panel-handle'
 import { Spinner } from '@sistemazero/ui/spinner'
@@ -69,7 +69,7 @@ export function EscolaLessonPlayer(props: EscolaLessonPlayerProps) {
   return (
     <StudioPreviewShellProvider value={props.previewShellUrl}>
       <LessonResume lesson={props.lesson} viewerId={props.viewerId} voltar={props.courseHref}>
-        {(lesson) => <ResumedLessonPlayer {...props} lesson={lesson} />}
+        {(lesson, reread) => <ResumedLessonPlayer {...props} lesson={lesson} reread={reread} />}
       </LessonResume>
     </StudioPreviewShellProvider>
   )
@@ -84,9 +84,12 @@ function ResumedLessonPlayer({
   viewerId,
   viewerName,
   lessonDraftsEnabled,
-}: EscolaLessonPlayerProps) {
+  reread,
+}: EscolaLessonPlayerProps & { reread: RereadLesson }) {
   const router = useRouter()
-  const refreshLesson = useLessonRefresh(() => router.refresh())
+  // No meio da aula só a AULA é relida: refazer a página a cada resposta fazia a tela piscar.
+  const refreshPage = useLessonRefresh(() => router.refresh())
+  const refreshLesson = useLessonReread(reread, refreshPage)
   const learning = useLessonLearning(lesson, viewerId)
   // Virada, lote V6: a fonte que a leitura da aula disse; sem o campo, a nuvem V1 de sempre.
   const draftSource = lesson.lessonDraftSource
@@ -188,6 +191,7 @@ function ResumedLessonPlayer({
       refreshAfterLearning: refreshLesson,
       refreshAfterQuiz: refreshLesson,
       refreshAfterStudio: refreshLesson,
+      refreshPage,
     }),
     [
       lesson.id,
@@ -200,6 +204,7 @@ function ResumedLessonPlayer({
       lessonDrafts,
       draftSource,
       refreshLesson,
+      refreshPage,
     ],
   )
 

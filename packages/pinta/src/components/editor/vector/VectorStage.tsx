@@ -1,3 +1,4 @@
+import { FaceLayer } from '../FaceLayer'
 /**
  * PALCO do editor vetorial: o `<svg>` com os shapes REAIS (hit-testing do
  * browser de graça), a máquina de gestos (desenhar/mover/redimensionar/girar/
@@ -2243,6 +2244,7 @@ export function VectorStage({
                 </g>
               ) : null}
               {preview ? <ShapeElement shape={preview} /> : null}
+              <FaceLayer vector />
               {overlay ? (
                 <g pointerEvents="none" data-pin-vista="frente">
                   {overlay}

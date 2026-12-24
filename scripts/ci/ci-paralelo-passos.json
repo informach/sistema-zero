@@ -43,6 +43,7 @@
     "Multiplayer (serviço de salas, banco e transporte reais)",
     "Multiplayer (medição de capacidade e custo)",
     "Guardar a medição de capacidade e custo do Multiplayer",
+    "Multiplayer (fuzz longo dos analisadores de entrada)",
     "actions/setup-python@v5 3.14.2",
     "Conferir fonte versionada de preços familiares",
     "Testes do Studio com CPU disponível para os projetos grandes",

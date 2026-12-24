@@ -1,8 +1,8 @@
 import { loadLiveRoomInitial } from '@sistemazero/member-shell/server/live-room-initial'
-import { isVoiceInputConfigured } from '@sistemazero/member-shell/server/voice-transcribe'
 import { bandVisual } from '@/lib/band-visual'
 import { getEnv } from '@/lib/env'
 import { getAvatarReadonly } from '@/server/members'
+import { messageVoiceFor } from '@/server/message-voice'
 import { getKidsPlatformContext } from '@/server/platform-context'
 import { getSession } from '@/server/session'
 import { shell } from '@/server/shell-context'
@@ -43,12 +43,7 @@ export default async function LiveLessonPage({ params }: { params: Promise<{ id:
       perguntaParaQuemConduz={visual === 'inventor'}
       explorador={visual === 'explorador'}
       avatarPhotoUrl={avatar?.status === 200 ? (avatar.body?.photoUrl ?? null) : null}
-      voiceInput={
-        activeProfile?.voiceInputEnabled === true &&
-        session?.kids?.kind === 'student' &&
-        !session.act &&
-        isVoiceInputConfigured()
-      }
+      voiceInput={await messageVoiceFor(session, activeProfile ?? null)}
     />
   )
 }

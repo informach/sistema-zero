@@ -1,11 +1,11 @@
 # Aula 1 · Dinheiro, troca e Pix
 
-**Objetivo observável:** Mostrar por que a troca direta trava, pagar com fichas e acompanhar o dinheiro que muda de conta no Pix. · **BNCC:** EF02MA20, EF03MA24, EF02MA06 · **Faça você:** Como no vídeo: pagar o livro com três das cinco fichas. A novidade é decidir se ainda dá para levar o jogo de três fichas. Agora outro caso: passar o lanche por Pix e dizer quanto ficou na conta quando o celular desliga.
+**Objetivo observável:** Mostrar por que a troca direta trava, pagar com fichas e acompanhar o dinheiro que muda de conta no Pix. · **BNCC:** EF02MA20, EF03MA24, EF02MA06 · **Faça você:** Como no vídeo: pagar o livro com três das cinco fichas. A novidade é decidir se ainda dá para levar o jogo de três fichas. Agora outro caso: passar o lanche por Pix e dizer quanto ficou na conta quando o celular desliga. No desafio: separar o escambo das trocas com dinheiro.
 
 A fala vem de `roteiros/curso.json` e não é reescrita aqui. Cada âncora é um trecho exato da fala; o tempo vem do áudio gerado. Texto na cena só em números, letras de loja e rótulos curtos (no mínimo 56 px, até seis palavras); a fala explica.
 
 ## Clipe olitef-explorador-fundamentos-a01-p01 · Para que existe dinheiro?
-Duração estimada: 88 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debinha criança, Dedé criança, Zappy · Cenário: calçada da Vila e livraria (balcão modular)
+Duração estimada: 95 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debinha criança, Dedé criança, Zappy · Cenário: calçada da Vila e livraria (balcão modular)
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -17,13 +17,14 @@ Duração estimada: 88 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debin
 | 6 | “Debinha tem uma bola e quer muito um livro de histórias” | conjunto | Calçada da Vila: Debinha à esquerda com a bola e um balão de pensamento com o livro; Dedé à direita com o livro e um balão com o jogo de cartas. Helena entra pela esquerda. | Helena `apresentar`; Debinha olha o livro, expressão `curiosa`; Dedé segura o livro junto ao peito | calçada | situar |
 | 7 | “Será que essa troca vai dar certo?” | conjunto | Uma seta de troca tracejada liga a bola ao livro. **Pausa de 3 s.** | Helena `escuta`, expressão `curiosa`; Debinha e Dedé se olham, expressão `duvida` | tudo | participação: prever |
 | 8 | “Não deu, porque Dedé não quer o que Debinha tem” | conjunto | A metade da seta que chega a Dedé se apaga; o balão de Dedé continua mostrando o jogo de cartas. | Dedé balança a cabeça, expressão `duvida`; Helena `pensar` | bola e livro | a troca trava |
-| 9 | “É aí que o dinheiro ajuda” | médio | Helena em plano médio; ao lado dela, uma ficha grande, amarela com estrela, a mesma do Faça você. | Helena `apresentar` a ficha | ficha | nomear a ideia |
-| 10 | “Aqui cada ficha vale um real de brincadeira” | conjunto | Corte para a livraria: o livro na prateleira com três contornos de ficha ao lado e três lugares vazios no tampo do balcão; o livreiro, figurante, atrás do balcão. | Helena sai do quadro; Debinha chega ao balcão com a carteira aberta | livraria | mostrar o preço |
-| 11 | “Debinha tem cinco fichas” | detalhe | Carteira aproximada com cinco fichas em fila. | sem personagem no quadro | fichas | localizar |
-| 12 | “Ela entrega uma, duas, três para a livraria” | conjunto | Uma ficha por número falado sai da carteira e encaixa num lugar do balcão, com som curto de encaixe; depois o livro desce para a mão de Debinha. | Debinha estende a mão; no fim, `comemorar` curto | livro e fichas da carteira | pagar |
-| 13 | “Mostre nos dedos.” | detalhe | Carteira com as fichas que sobraram, meio cobertas pela aba; as três do balcão continuam no canto. **Pausa de 4 s.** | Helena `escuta`, expressão `curiosa`; Debinha e Dedé pensam junto, de mãos fechadas na frente: os dedos só abrem na resposta | tudo | brincar: contar nos dedos |
-| 14 | “Duas!” | detalhe | As duas fichas da carteira acendem, uma por vez. | Helena `contar-dedos`, expressão `satisfeita`; Debinha `contar-dedos` | balcão | conferir |
-| 15 | “As fichas gastas mudaram de dono” | conjunto | O plano abre: as três fichas ficam com o livreiro, e as duas, na carteira de Debinha, que segura o livro. | Debinha `comemorar`, expressão `satisfeita`; Helena `apresentar` | fichas | guardar a ideia |
+| 9 | “se chama escambo” | conjunto | A palavra escambo aparece embaixo da seta de troca, com a bola de um lado e o livro do outro. | Helena `apontar-d`, expressão `atencao` | bola e livro | nomear |
+| 10 | “É aí que o dinheiro ajuda” | médio | Helena em plano médio; ao lado dela, uma ficha grande, amarela com estrela, a mesma do Faça você. | Helena `apresentar` a ficha | ficha | nomear a ideia |
+| 11 | “Aqui cada ficha vale um real de brincadeira” | conjunto | Corte para a livraria: o livro na prateleira com três contornos de ficha ao lado e três lugares vazios no tampo do balcão; o livreiro, figurante, atrás do balcão. | Helena sai do quadro; Debinha chega ao balcão com a carteira aberta | livraria | mostrar o preço |
+| 12 | “Debinha tem cinco fichas” | detalhe | Carteira aproximada com cinco fichas em fila. | sem personagem no quadro | fichas | localizar |
+| 13 | “Ela entrega uma, duas, três para a livraria” | conjunto | Uma ficha por número falado sai da carteira e encaixa num lugar do balcão, com som curto de encaixe; depois o livro desce para a mão de Debinha. | Debinha estende a mão; no fim, `comemorar` curto | livro e fichas da carteira | pagar |
+| 14 | “Mostre nos dedos.” | detalhe | Carteira com as fichas que sobraram, meio cobertas pela aba; as três do balcão continuam no canto. **Pausa de 4 s.** | Helena `escuta`, expressão `curiosa`; Debinha e Dedé pensam junto, de mãos fechadas na frente: os dedos só abrem na resposta | tudo | brincar: contar nos dedos |
+| 15 | “Duas!” | detalhe | As duas fichas da carteira acendem, uma por vez. | Helena `contar-dedos`, expressão `satisfeita`; Debinha `contar-dedos` | balcão | conferir |
+| 16 | “As fichas gastas mudaram de dono” | conjunto | O plano abre: as três fichas ficam com o livreiro, e as duas, na carteira de Debinha, que segura o livro. | Debinha `comemorar`, expressão `satisfeita`; Helena `apresentar` | fichas | guardar a ideia |
 
 **Voz do Zappy:** “Dinheiro é só para gastar?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 

@@ -1,6 +1,6 @@
 # Tesouro Direto e CDB
 
-Fonte de produção. Depois dos dois vídeos, a criança participa da seção Faça você.
+Fonte de produção. Depois dos três vídeos, a criança participa da seção Faça você.
 
 ## Parte 1. Um título para os estudos
 
@@ -26,7 +26,7 @@ Fonte de produção. Depois dos dois vídeos, a criança participa da seção Fa
 
 **Clipe:** `olitef-explorador-fundamentos-a15-p02`
 
-**Na tela:** No "No Tesouro Direto, quem pega emprestado é o governo", a seta até o cofre do governo, pequena, ao lado de Helena. No "A avó de Debinha entregou dez fichas a um banco da Vila", balcão de um banco, sem nome nem logotipo: a avó, figurante, entrega dez fichas; Debinha ao lado. No "Esse empréstimo para o banco se chama CDB", um cartão com a sigla CDB, a data marcada e uma ficha a mais. No "Olha a seta", as fichas percorrem a seta da avó até o banco. No "Quem precisa devolver no dia combinado, a avó ou o banco?", a avó de um lado e o banco do outro, com o mesmo destaque. Pausa de 3 s. No "O banco! Foi ele", uma seta de volta tracejada sai do banco em direção à avó. No "No título público, a seta chega ao Tesouro Nacional", as duas setas lado a lado: uma chega ao banco, com CDB, e a outra chega ao cofre do governo, com título público. No "Os dois são renda fixa", um laço junta os dois cartões, com as palavras renda fixa. No "Agora é a sua vez!", as duas setas de ida paradas e os lugares de quem devolve vazios.
+**Na tela:** No "No Tesouro Direto, quem pega emprestado é o governo", a seta até o cofre do governo, pequena, ao lado de Helena. No "A avó de Debinha entregou dez fichas a um banco da Vila", balcão de um banco, sem nome nem logotipo: a avó, figurante, entrega dez fichas; Debinha ao lado. No "Esse empréstimo para o banco se chama CDB", um cartão com a sigla CDB, a data marcada e uma ficha a mais. No "Olha a seta", as fichas percorrem a seta da avó até o banco. No "Quem precisa devolver no dia combinado, a avó ou o banco?", a avó de um lado e o banco do outro, com o mesmo destaque. Pausa de 3 s. No "O banco! Foi ele", uma seta de volta tracejada sai do banco em direção à avó. No "No título público, a seta chega ao Tesouro Nacional", as duas setas lado a lado: uma chega ao banco, com CDB, e a outra chega ao cofre do governo, com título público. No "Os dois são renda fixa", um laço junta os dois cartões, com as palavras renda fixa.
 
 **Fala para ElevenLabs:**
 
@@ -35,5 +35,23 @@ Fonte de produção. Depois dos dois vídeos, a criança participa da seção Fa
 
 [engaging, energetic, conversational voice] Olha a seta: as fichas saem da avó e chegam ao banco. Quem precisa devolver no dia combinado, a avó ou o banco? O banco! Foi ele que ficou com o dinheiro. No título público, a seta chega ao Tesouro Nacional, e quem devolve é o governo.
 
-[upbeat, encouraging voice] Os dois são renda fixa, porque a regra é combinada no começo. O que muda é quem pegou emprestado. Agora é a sua vez! Acompanhe a mesada do Educa Mais e depois siga cada seta até quem devolve.
+[upbeat, encouraging voice] Os dois são renda fixa, porque a regra é combinada no começo. O que muda é quem pegou emprestado.
+```
+
+## Parte 3. Três títulos da mesma loja
+
+**Objetivo:** Ligar os nomes Tesouro Prefixado, Tesouro Selic e Tesouro IPCA+ à regra do ganho de cada um.
+
+**Clipe:** `olitef-explorador-fundamentos-a15-p03`
+
+**Na tela:** No "Vamos voltar ao Tesouro Direto", a loja desenhada do Tesouro Direto, com uma prateleira de três cartões virados, ao lado de Helena. No "as mesmas regras dos três bilhetes de Debinha", Debinha mostra os três bilhetes da aula dos combinados: o do cadeado, o do ponteiro e o dos dois juntos. No "O primeiro é o Tesouro Prefixado", o primeiro cartão vira: um cadeado fechado e o nome Tesouro Prefixado. No "O segundo é o Tesouro Selic", o segundo cartão vira: um ponteiro que se mexe e o nome Tesouro Selic. No "O terceiro mistura os dois", o terceiro cartão vira: a cesta de preços, o sinal de mais e um cadeado pequeno, com o nome Tesouro IPCA+. No "Qual dos três serve?", os três cartões lado a lado, com o mesmo destaque; a avó, figurante, olha para eles. Pausa de 4 s. No "O Prefixado!", o cartão do cadeado vai para a mão da avó. No "Agora é a sua vez!", os três cartões voltam para a prateleira sem os nomes, só com o cadeado, o ponteiro e a cesta.
+
+**Fala para ElevenLabs:**
+
+```text
+[upbeat, welcoming voice] Vamos voltar ao Tesouro Direto, a loja dos títulos públicos. Lá tem mais de um título na prateleira, e o nome de cada um conta qual é a regra do ganho. São as mesmas regras dos três bilhetes de Debinha.
+
+[engaging, energetic, conversational voice] O primeiro é o Tesouro Prefixado. Ele é o do cadeado: a taxa já nasce decidida. O segundo é o Tesouro Selic. Ele é o do ponteiro: acompanha a Selic, e a gente só sabe o ganho depois. O terceiro mistura os dois: acompanha os preços e soma mais um pouco. Ele se chama Tesouro IPCA Mais.
+
+[curious] A avó de Dedé quer saber a taxa hoje mesmo, na hora de comprar. Qual dos três serve? O Prefixado! O nome já conta a regra. Agora é a sua vez! Acompanhe a mesada do Educa Mais, siga cada seta até quem devolve e dê a cada título o nome certo.
 ```

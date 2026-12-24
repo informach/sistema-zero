@@ -1,10 +1,8 @@
 import { afterEach, describe, expect, mock, spyOn, test } from 'bun:test'
+import { muralExigePedido } from '@sistemazero/core/mural/pedidos'
 import { createEmptyProject } from '@sistemazero/studio/project'
 
-// Mural do Explorador (proposta visual de 11/12/2026): a criança pede para um adulto pelo BFF do
-// Kids (o nome e a miniatura saem da conta, nunca da tela), o responsável lê e decide pelo BFF do
-// Família, e a publicação livre no Mural dos Criadores da criança de 7 e 8 anos só passa com o
-// pedido aprovado do projeto, que vira publicado depois. As outras faixas publicam como sempre.
+// No Mural dos Criadores o pedido por projeto é obrigatório antes de completar 13 anos.
 // Projeto clássico sem o serviço de versões: nada de rede externa.
 
 mock.module('server-only', () => ({}))
@@ -31,7 +29,14 @@ type Call = {
   headers?: Readonly<Record<string, string>>
 }
 
-function publicacao(opts: { faixa: string | null; aprovado: string | null; liberacao?: number }) {
+function publicacao(opts: {
+  faixa: string | null
+  moderacao?: boolean
+  idade?: number
+  perfil?: string
+  aprovado: string | null
+  liberacao?: number
+}) {
   const objects = new Map<string, Uint8Array>()
   spyOn(env, 'getEnv').mockReturnValue({
     ...env.getEnv(),
@@ -56,10 +61,15 @@ function publicacao(opts: { faixa: string | null; aprovado: string | null; liber
   const gatewayCalls: Call[] = []
   const gateway = async (path: string, options: Omit<Call, 'path'>) => {
     gatewayCalls.push({ path, ...options })
-    if (path === '/members/kids/platform-context')
+    if (path === '/auth/me')
       return {
         status: 200,
-        body: { presentationBand: opts.faixa, state: opts.faixa ? 'ready' : 'unavailable' },
+        body: {
+          profile: {
+            id: opts.perfil ?? PERFIL,
+            birthDate: opts.idade ? `${new Date().getUTCFullYear() - opts.idade}-01-01` : null,
+          },
+        },
       }
     if (path === '/members/mural/pedidos/liberacao')
       return opts.liberacao && opts.liberacao !== 200
@@ -93,7 +103,7 @@ function publicacao(opts: { faixa: string | null; aprovado: string | null; liber
             thread: {
               id: 'thread-1',
               playId: input.playId,
-              status: 'visible',
+              status: opts.moderacao ? 'pending' : 'visible',
               coverImageUrl: null,
             },
             deduped: false,
@@ -157,6 +167,14 @@ describe('a publicação livre do Explorador passa pelo pedido aprovado', () => 
     expect((fechado?.body as { playId: string }).playId).toMatch(/^[0-9a-f-]{36}$/)
   })
 
+  test('pendente de moderação é um envio confirmado, sem links públicos', async () => {
+    const f = publicacao({ faixa: 'explorador', aprovado: PEDIDO, moderacao: true })
+    const response = await f.publicar()
+    expect(response.status).toBe(200)
+    expect(await response.json()).toEqual({ awaitingModeration: true })
+    expect(f.gatewayCalls.some((call) => call.path.endsWith('/publicado'))).toBe(true)
+  })
+
   test('a leitura do pedido falhou: "tente de novo", nunca publica', async () => {
     const f = publicacao({ faixa: 'explorador', aprovado: PEDIDO, liberacao: 503 })
     const response = await f.publicar()
@@ -164,12 +182,30 @@ describe('a publicação livre do Explorador passa pelo pedido aprovado', () => 
     expect(f.hubCalls).toEqual([])
   })
 
-  test('as outras faixas e a faixa desconhecida publicam como sempre, sem pedido', async () => {
-    for (const faixa of ['construtor', 'faisca', null]) {
-      const f = publicacao({ faixa, aprovado: null })
+  test('a dispensa começa no aniversário de 13 anos e nunca com data inválida', () => {
+    expect(muralExigePedido('2013-12-25', '2026-12-24')).toBe(true)
+    expect(muralExigePedido('2013-12-25', '2026-12-25')).toBe(false)
+    expect(muralExigePedido('2013-02-30', '2026-12-25')).toBe(true)
+  })
+
+  test('sem data ou antes dos 13 anos, a faixa não dispensa o pedido', async () => {
+    for (const idade of [undefined, 6, 10, 12]) {
+      const f = publicacao({ faixa: 'arquiteto', idade, aprovado: null })
+      expect((await f.publicar()).status).toBe(403)
+      expect(f.hubCalls).toEqual([])
+    }
+  })
+  test('dos 13 aos 17 o Hub verifica autorização e moderação sem novo pedido', async () => {
+    for (const idade of [13, 15, 17]) {
+      const f = publicacao({ faixa: 'explorador', idade, aprovado: null })
       expect((await f.publicar()).status).toBe(200)
       expect(f.gatewayCalls.some((call) => call.path.startsWith('/members/mural/'))).toBe(false)
     }
+  })
+  test('perfil trocado não libera o envio', async () => {
+    const f = publicacao({ faixa: null, idade: 17, perfil: PEDIDO, aprovado: null })
+    expect((await f.publicar()).status).toBe(503)
+    expect(f.hubCalls).toEqual([])
   })
 
   test('o mural da escola segue a regra dele (sem pedido)', async () => {

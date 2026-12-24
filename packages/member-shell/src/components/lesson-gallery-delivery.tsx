@@ -283,6 +283,7 @@ export function LessonGalleryDelivery({
           </label>
           {player?.voiceInput ? (
             <VoiceInputButton
+              teamMessage
               viewerId={player.viewerId}
               value={message}
               maxLength={1000}

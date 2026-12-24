@@ -1,31 +1,35 @@
 # Aula 8 · Parcelas e preços que mudam
 
-**Objetivo observável:** Juntar parcelas e comparar com o preço para pagar hoje, ver que o mesmo dinheiro perde poder de compra quando o preço sobe e conhecer a inflação. · **BNCC:** EF03MA07, EF03MA24, EF02MA06 · **Faça você:** Como no vídeo: passar as três parcelas e achar o total. A novidade é dizer quanto sai a mais. Agora outro caso: virar o dia na barraca e decidir se o preço de uma fruta basta para falar da feira inteira.
+**Objetivo observável:** Juntar parcelas e comparar com o preço para pagar hoje, ver que o mesmo dinheiro perde poder de compra quando o preço sobe e conhecer a inflação. · **BNCC:** EF03MA07, EF03MA24, EF02MA06 · **Faça você:** Como no vídeo: passar as três parcelas e achar o total. A novidade é dizer quanto sai a mais. Agora outro caso: virar o dia na barraca e decidir se o preço de uma fruta basta para falar da feira inteira. No desafio: ligar cada pagamento ao nome dele (à vista, em parcelas, no cartão de crédito) e dizer quando se paga a fatura.
 
 A fala vem de `roteiros/curso.json` e não é reescrita aqui. Cada âncora é um trecho exato da fala; o tempo vem do áudio gerado. Texto na cena só em números, letras de loja e rótulos curtos (no mínimo 56 px, até seis palavras); a fala explica.
 
 ## Clipe olitef-explorador-fundamentos-a08-p01 · Parcelas são um compromisso
-Duração estimada: 52 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debinha criança · Cenário: loja de brinquedos com a faixa de calendário
+Duração estimada: 72 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debinha criança · Cenário: loja de brinquedos com a faixa de calendário
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Debinha quer uma bicicleta de brinquedo” | conjunto | Loja de brinquedos: Debinha diante da bicicleta. Helena entra pela esquerda. | Helena `apresentar`; Debinha `curiosa` | loja | situar |
 | 2 | “ela custa seis fichas para pagar hoje” | próximo | Seis fichas em fila ao lado da etiqueta. | Helena sai do quadro | bicicleta | preço à vista |
-| 3 | “três parcelas de três fichas” | comparação | Faixa de calendário com três semanas, cada uma com três lugares de ficha vazios. | sem personagem no quadro | fichas à vista | outro jeito de pagar |
-| 4 | “Três fichas por semana é pouquinho!” | comparação | Debinha fala, apontando a faixa do calendário; os lugares das três semanas continuam vazios. | Debinha fala, expressão `satisfeita` | calendário | a opinião dela |
-| 5 | “quantas fichas vão sair até o fim?” | comparação | Tudo parado. **Pausa de 3 s.** | Helena volta, `escuta` | tudo | participação: prever |
-| 6 | “Vamos juntar as parcelas no calendário” | comparação | Cada semana se enche com três fichas quando é falada; um total corre embaixo: 3, 6, 9. | Helena `contar-dedos`, expressão `atencao`; Debinha `contar-dedos`, no ritmo da contagem | fichas à vista | juntar |
-| 7 | “saem mais fichas do que pagando hoje” | comparação | As seis fichas de hoje e as nove das parcelas lado a lado, na mesma escala. | Helena `apontar-d`, expressão `atencao` | calendário | comparar |
-| 8 | “Debinha leva a bicicleta hoje” | conjunto | Debinha sai com a bicicleta; as duas semanas seguintes do calendário continuam com os lugares marcados. | Debinha `comemorar` curto; Helena `pensar` | calendário | compromisso |
-| 9 | “Parcela é um compromisso” | conjunto | As semanas do calendário ganham um laço que as liga à loja. | Helena `apresentar`, expressão `atencao` | bicicleta | nomear a ideia |
+| 3 | “Isso se chama pagar à vista” | próximo | As palavras à vista entram embaixo das seis fichas em fila. | sem personagem no quadro | fichas | nomear |
+| 4 | “três parcelas de três fichas” | comparação | Faixa de calendário com três semanas, cada uma com três lugares de ficha vazios. | sem personagem no quadro | fichas à vista | outro jeito de pagar |
+| 5 | “Três fichas por semana é pouquinho!” | comparação | Debinha fala, apontando a faixa do calendário; os lugares das três semanas continuam vazios. | Debinha fala, expressão `satisfeita` | calendário | a opinião dela |
+| 6 | “quantas fichas vão sair até o fim?” | comparação | Tudo parado. **Pausa de 3 s.** | Helena volta, `escuta` | tudo | participação: prever |
+| 7 | “Vamos juntar as parcelas no calendário” | comparação | Cada semana se enche com três fichas quando é falada; um total corre embaixo: 3, 6, 9. | Helena `contar-dedos`, expressão `atencao`; Debinha `contar-dedos`, no ritmo da contagem | fichas à vista | juntar |
+| 8 | “saem mais fichas do que pagando hoje” | comparação | As seis fichas de hoje e as nove das parcelas lado a lado, na mesma escala. | Helena `apontar-d`, expressão `atencao` | calendário | comparar |
+| 9 | “Debinha leva a bicicleta hoje” | conjunto | Debinha sai com a bicicleta; as duas semanas seguintes do calendário continuam com os lugares marcados. | Debinha `comemorar` curto; Helena `pensar` | calendário | compromisso |
+| 10 | “Parcela é um compromisso” | conjunto | As semanas do calendário ganham um laço que as liga à loja. | Helena `apresentar`, expressão `atencao` | bicicleta | nomear a ideia |
+| 11 | “E o cartão de crédito?” | médio | Um cartão desenhado, sem marca, nome nem número, aparece ao lado de Helena. | Helena `apresentar`, expressão `curiosa` | calendário pequeno | outro jeito de pagar |
+| 12 | “que se chama fatura” | comparação | As fichas do cartão chegam à loja; no mês seguinte do calendário aparece uma folha com a palavra fatura, e fichas saem da carteira da avó até ela. | Helena `apontar-d`, expressão `atencao` | loja | a conta vem depois |
+| 13 | “o cartão não é dinheiro a mais” | comparação | O cartão de um lado e a fatura do outro, ligados por um laço. | Helena `apresentar`, expressão `atencao` | fatura | guardar a ideia |
 
 **Voz da Debinha:** “Três fichas por semana é pouquinho!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
 **Pausas de participação:** 1, somando 3 s. Nelas ninguém fala e nada se revela antes do fim; Helena fica em escuta, com a boca em repouso.
 
-**Último quadro:** Debinha com a bicicleta e as semanas do calendário ligadas à loja por um laço.
+**Último quadro:** O cartão ligado à fatura por um laço, com o calendário das parcelas pequeno ao lado.
 
-**Acervo usado:** elenco `helena`, `debinha-crianca`; cenário `loja-calendario`; objetos `bicicleta-brinquedo`, `ficha`, `calendario-semanas`, `total-corrido`. O que ainda falta desenhar está no [README](README.md).
+**Acervo usado:** elenco `helena`, `debinha-crianca`; cenário `loja-calendario`; objetos `bicicleta-brinquedo`, `ficha`, `calendario-semanas`, `total-corrido`, `cartao-credito`, `fatura`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-explorador-fundamentos-a08-p02 · O mesmo dinheiro compra a mesma coisa?
 Duração estimada: 61 s (pela fala, com 4 s de pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: feira de rua com a barraca de frutas

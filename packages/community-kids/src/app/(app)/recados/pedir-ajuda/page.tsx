@@ -1,7 +1,7 @@
 import { redirect } from 'next/navigation'
 import { ExploradorPedirAjuda } from '@/components/kids/explorador/convivio-recados'
 import { bandVisual } from '@/lib/band-visual'
-import { vozDaCrianca } from '@/server/convivio'
+import { messageVoiceFor } from '@/server/message-voice'
 import { getKidsPlatformContext } from '@/server/platform-context'
 import { getSession } from '@/server/session'
 
@@ -12,5 +12,5 @@ export default async function PedirAjudaPage() {
   const [session, platform] = await Promise.all([getSession(), getKidsPlatformContext()])
   if (!session) redirect('/login')
   if (bandVisual(platform.presentationBand) !== 'explorador') redirect('/recados')
-  return <ExploradorPedirAjuda viewerId={session.id} voz={await vozDaCrianca(session)} />
+  return <ExploradorPedirAjuda viewerId={session.id} voz={await messageVoiceFor(session)} />
 }

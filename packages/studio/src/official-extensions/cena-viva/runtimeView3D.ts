@@ -296,18 +296,18 @@ export const cenaView3DSource = `
   // ---------------------------------------------------------------- figuras e peças
   var pictures = {};
   /** A figura (arte pronta ou desenho do Pinta, no quadro pedido) como textura de um canvas. */
-  function picture(name, frame, side) {
-    var key = name + '#' + frame + '#' + (side || 256);
+  function picture(name, frame, side, face) {
+    var key = name + '#' + frame + '#' + (side || 256) + '#' + (face || '');
     var hit = pictures[key];
     if (hit) return hit;
     var url = frame === 2 && READY2[name] ? READY2[name] : imageUrl(name);
     if (!url) return null;
-    hit = pictures[key] = { handle: G.loadImage(url), texture: null, aspect: 1, side: side || 256 };
+    hit = pictures[key] = { face: face, handle: G.loadImage(url), texture: null, aspect: 1, side: side || 256 };
     return hit;
   }
   function pictureReady(name, frame, hit) {
     if (hit.texture || !hit.handle || !hit.handle.loaded || !hit.handle.img) return !!hit.texture;
-    var img = hit.handle.img, rect = hit.rect = frameRect(name, frame, img);
+    var img = hit.handle.img, rect = hit.rect = frameRect(name, frame, img, hit.face);
     var sx = rect ? rect.sx : 0, sy = rect ? rect.sy : 0;
     var sw = rect ? rect.sw : img.naturalWidth || 256, sh = rect ? rect.sh : img.naturalHeight || 256;
     var side = hit.side || 256, scale = side / Math.max(sw, sh);
@@ -364,6 +364,10 @@ export const cenaView3DSource = `
         it.mats = [];
         clone.traverse(function (node) {
           node.userData.szActor = a.quem;
+          // O GLB do Molda traz cinco expressões na mesma textura. Um mapa por instância.
+          if (node.userData.szCarinha === 1 && node.material && node.material.map) {
+            (it.rostos || (it.rostos = [])).push(node.material.map = node.material.map.clone());
+          }
           var pose = /^pose([12])/.exec(node.name || '');
           if (pose) it.poses.push({ node: node, frame: +pose[1] });
           var cara = /^cara-([a-z]+)-/.exec(node.name || '');
@@ -425,7 +429,7 @@ export const cenaView3DSource = `
   }
   function updateSprite(a, it) {
     if (!it.sprite) return;
-    var hit = picture(a.quem, a.frame);
+    var hit = picture(a.quem, a.frame, 0, pintaRows(a.quem) ? a.face : '');
     if (!hit && a.frame === 2) hit = picture(a.quem, 1);
     if (!hit || !pictureReady(a.quem, a.frame, hit)) return;
     if (it.sprite.material.map !== hit.texture) {
@@ -445,6 +449,10 @@ export const cenaView3DSource = `
   function dress(a, it) {
     if (!it.poses) return;
     var second = a.frame === 2, cara = it.caras[a.face] ? a.face : second && it.caras.outra ? 'outra' : 'normal';
+    if (it.rostos) {
+      cara = a.face || 'normal';
+      it.rostos.forEach(function(map) { map.offset.x = (['feliz','triste','bravo','surpreso'].indexOf(cara) + 1) / 5; });
+    }
     var key = cara + second;
     if (it.dressed === key) return;
     it.dressed = key;
@@ -455,7 +463,7 @@ export const cenaView3DSource = `
   }
   /** A cara num balão roxo (como no palco 2D), em pé ao lado da cabeça de quem não troca de rosto. */
   function updateFace(a, it) {
-    var key = a.face && FACES[a.face] && !(it.caras && it.caras[a.face]) ? a.face : '';
+    var key = a.face && !it.rostos && !pintaRows(a.quem) && FACES[a.face] && !(it.caras && it.caras[a.face]) ? a.face : '';
     if (key === it.faceKey) return;
     it.faceKey = key;
     if (it.face) {
@@ -697,7 +705,7 @@ export const cenaView3DSource = `
     if (V.cancelRecovery) V.cancelRecovery();
     window.removeEventListener('resize', placeOverlay);
     if (V.observer) V.observer.disconnect();
-    Object.keys(V.items).forEach(function (key) { if (V.items[key].anim) V.items[key].anim.dispose(); });
+    Object.keys(V.items).forEach(function (key) { if (V.items[key].rostos) V.items[key].rostos.forEach(function(map){ map.dispose(); }); if (V.items[key].anim) V.items[key].anim.dispose(); });
     try { models.cancelAll(); models.disposeAll(); } catch (e) { /* já descartado */ }
     Object.keys(pictures).forEach(function (key) { if (pictures[key].texture) pictures[key].texture.dispose(); });
     if (V.scene) {

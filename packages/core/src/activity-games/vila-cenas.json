@@ -72,7 +72,7 @@
         "hint": "A soma das duas contas só muda se entrar ou sair dinheiro de fora."
       }
     ],
-    "fact": "O saldo é o que há na conta. O Pix leva dinheiro entre contas de bancos ou de outras instituições. Confira o nome com um adulto.",
+    "fact": "O saldo é o que há na conta. O Pix leva dinheiro entre contas de bancos ou de outras instituições. Antes de enviar, confira o nome de quem vai receber.",
     "story": [
       "Lia vai pagar a padaria. Vamos acompanhar as duas contas.",
       "A padaria já tinha dinheiro antes do Pix.",
@@ -737,7 +737,7 @@
         "ask": "Ligue cada placa ao desenho que combina com ela.",
         "q": "",
         "opts": [],
-        "hint": "Acompanha preços do consumo das famílias. Inclui preços ao produtor, consumo e construção."
+        "hint": "Acompanha preços do consumo das famílias. Junta preços de fábricas, de lojas e de obras."
       },
       {
         "mode": "stamp",
@@ -745,7 +745,7 @@
         "ask": "Escolha um carimbo para cada recado.",
         "q": "",
         "opts": [],
-        "hint": "IPCA. Acompanha preços do consumo das famílias. IGP-M. Inclui preços ao produtor, consumo e construção."
+        "hint": "IPCA. Acompanha preços do consumo das famílias. IGP-M. Junta preços de fábricas, de lojas e de obras."
       },
       {
         "mode": "file",
@@ -760,9 +760,9 @@
     "art": ["basket", "shop"],
     "labels": [
       "Acompanha preços do consumo das famílias.",
-      "Inclui preços ao produtor, consumo e construção."
+      "Junta preços de fábricas, de lojas e de obras."
     ],
-    "samples": ["Pesquisa de preços para famílias.", "Pesquisa mais ampla com construção."],
+    "samples": ["Pesquisa de preços para famílias.", "Pesquisa com fábricas e obras."],
     "fact": "IPCA e IGP-M medem preços de formas diferentes. Selic e CDI são referências de juros.",
     "story": [
       "Os índices ajudam a observar mudanças nos preços.",
@@ -771,7 +771,7 @@
     ],
     "cards": [
       ["basket", "IPCA", "Pesquisa gastos de consumo das famílias."],
-      ["shop", "IGP-M", "Inclui também preços ao produtor e da construção."]
+      ["shop", "IGP-M", "Junta também preços das fábricas e das obras."]
     ]
   },
   {
@@ -1068,7 +1068,7 @@
     "skill": "Reconhecer custos ocultos, pressão comercial e pedidos de dados e comparar ofertas em simulação.",
     "title": "A oferta no celular",
     "icon": "phone",
-    "intro": "A loja mandou uma mensagem. Lia vai olhar os detalhes com um adulto.",
+    "intro": "A loja mandou uma mensagem. Lia vai olhar os detalhes com calma.",
     "rounds": [
       {
         "mode": "offer",
@@ -1097,7 +1097,7 @@
     ],
     "fact": "Antes de aceitar uma oferta, confira a entrega e se o custo se repete. Pare e chame um adulto se pedirem dados.",
     "story": [
-      "A loja mandou uma mensagem. Lia vai olhar os detalhes com um adulto.",
+      "A loja mandou uma mensagem. Lia vai olhar os detalhes com calma.",
       "A oferta pequena se repete por vários meses.",
       "Chegou uma mensagem apressada. Vale parar e conferir."
     ]
@@ -1156,7 +1156,7 @@
         "ask": "Ligue cada placa ao desenho que combina com ela.",
         "q": "",
         "opts": [],
-        "hint": "Supervisiona bancos. Acompanha o mercado de valores mobiliários."
+        "hint": "Supervisiona bancos. Cuida do mercado de ações e de outros investimentos."
       },
       {
         "mode": "stamp",
@@ -1164,7 +1164,7 @@
         "ask": "Escolha um carimbo para cada recado.",
         "q": "",
         "opts": [],
-        "hint": "Banco Central. Supervisiona bancos. CVM. Acompanha o mercado de valores mobiliários."
+        "hint": "Banco Central. Supervisiona bancos. CVM. Cuida do mercado de ações e de outros investimentos."
       },
       {
         "mode": "file",
@@ -1177,9 +1177,9 @@
     ],
     "terms": ["Banco Central", "CVM"],
     "art": ["branch", "share"],
-    "labels": ["Supervisiona bancos.", "Acompanha o mercado de valores mobiliários."],
+    "labels": ["Supervisiona bancos.", "Cuida do mercado de ações e de outros investimentos."],
     "samples": ["Acompanha instituições bancárias.", "Supervisiona o mercado de ações."],
-    "fact": "O Banco Central supervisiona bancos. A CVM acompanha o mercado de valores mobiliários. Seguros ficam com a Susep e a previdência complementar fechada com a Previc.",
+    "fact": "O Banco Central supervisiona bancos. A CVM cuida do mercado de ações e de outros investimentos. A Susep cuida dos seguros. A Previc cuida de alguns planos de aposentadoria.",
     "story": [
       "Há equipes diferentes para acompanhar cada área do mercado.",
       "As equipes da vila cuidam de assuntos diferentes.",
@@ -1189,7 +1189,7 @@
       [
         "people",
         "Susep e Previc",
-        "Uma acompanha seguros. A outra, a previdência complementar fechada."
+        "A Susep cuida dos seguros. A Previc cuida de alguns planos de aposentadoria."
       ],
       ["share", "CVM", "Acompanha o mercado de ações."]
     ]
@@ -1231,7 +1231,7 @@
     "art": ["dial", "basket"],
     "labels": ["Referência para juros.", "Índice de inflação."],
     "samples": ["Regra ligada aos juros entre bancos.", "Mudança de preços para as famílias."],
-    "fact": "Cada sigla aponta uma referência. Descubra que referência a regra usa antes de comparar dois rendimentos.",
+    "fact": "Cada sigla aponta uma referência. A TR, a Taxa Referencial, é um número que entra na conta da poupança. Descubra a referência da regra antes de comparar dois rendimentos.",
     "story": [
       "Um nome curto pode apontar uma regra diferente.",
       "Cada sigla é uma pista para entender a regra.",
@@ -1509,7 +1509,7 @@
       {
         "mode": "file",
         "p": [],
-        "ask": "O FGCoop protege depósitos elegíveis de cooperativas. Abra os recibos.",
+        "ask": "O FGCoop protege, até um limite, os depósitos que estão na regra dele. Abra os recibos.",
         "q": "Qual recibo veio da cooperativa?",
         "opts": ["RDB", "Ação", "RDC"],
         "hint": "Procure o cartão das pessoas reunidas na cooperativa."
@@ -1519,7 +1519,7 @@
     "art": ["people", "branch"],
     "labels": ["Depósito em cooperativa de crédito.", "Depósito bancário neste exemplo."],
     "samples": ["Recibo de depósito cooperativo.", "Recibo de depósito do banco."],
-    "fact": "O RDC é um depósito cooperativo. No exemplo, o RDB é bancário. O FGCoop protege depósitos elegíveis de instituições cooperativas associadas.",
+    "fact": "O RDC é um depósito cooperativo. No exemplo, o RDB é bancário. O FGCoop protege, até um limite, os depósitos que a regra dele diz, nas cooperativas que fazem parte dele.",
     "story": [
       "Duas letras trocadas mudam a instituição do nosso exemplo.",
       "Os recibos vieram de instituições diferentes.",

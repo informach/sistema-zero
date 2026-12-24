@@ -19,6 +19,7 @@ import {
   getLesson,
   getMyCourse,
 } from '@/server/members'
+import { messageVoiceFor } from '@/server/message-voice'
 import { getKidsPlatformContext } from '@/server/platform-context'
 import { getPlatformPreferences } from '@/server/platform-preferences'
 import { getSession } from '@/server/session'
@@ -143,6 +144,7 @@ export default async function LessonPage({
       }
       // Falar em vez de escrever para a equipe (14/10/2026): a criança, com a fala ligada pelos
       // pais e no servidor. Sessão de suporte nunca grava a voz de ninguém.
+      messageVoice={await messageVoiceFor(session, activeProfile ?? null)}
       voiceInput={
         activeProfile?.voiceInputEnabled === true &&
         session?.kids?.kind === 'student' &&

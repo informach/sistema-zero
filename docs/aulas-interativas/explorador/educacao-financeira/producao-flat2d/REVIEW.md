@@ -295,3 +295,28 @@ São as mesmas 44 missões e 132 rodadas por nível, com as mesmas chaves. O pr�
 - Cédulas e moedas: [segunda família das moedas](https://www.bcb.gov.br/dinheirobrasileiro/segunda-familia-moedas.html) e [cartilha da segunda família do real](https://www.bcb.gov.br/content/cedulasemoedas/cedulas_moedas_docs/material_apoio/cartilha_segunda_familia_real.pdf), do Banco Central.
 
 **O que falta.** A apostila em HTML, PDF e Word sai do workflow `olitef-review`; o conteúdo dela já está na fonte. As vozes e os vídeos ainda não foram gravados. Vale testar com crianças a aula 6 (o painel de cem), a aula 12 (os três nomes da renda fixa) e a aula 13 (100% do CDI).
+
+## Full review de 24/12/2026: o que era só citado virou aula
+
+A revisão anterior trouxe os nomes de volta. Esta conferiu se a criança **aprende e usa** cada um, na tela e sozinha.
+
+| Aula | O que era raso | O que mudou |
+| --- | --- | --- |
+| 1 | A troca sem dinheiro não tinha nome | Escambo, com a cena da troca, e um desafio |
+| 2 | Ler R$ e a vírgula do preço | Parte nova, "O preço na etiqueta", e desafio |
+| 3 | Necessidade, desejo, receita e despesa | Os quatro nomes entram na história da chuva e no quadro do Dedé, com desafio |
+| 7 | Os juros compostos sem dizer onde aparecem | A fala conta que são os mais usados no Brasil |
+| 8 | À vista, a prazo e cartão de crédito | O cartão e a fatura entram no vídeo, com desafio |
+| 9 | A Selic aparecia sem consequência | "A Selic e o empréstimo" mostra o que muda, e "Quem decide a Selic" ganhou uma parte só dela |
+| 11 | Reserva de emergência | Entra no vídeo e no desafio |
+| 14 | A palavra investir | Entra junto com o empréstimo ao governo |
+| 15 | Os títulos do Tesouro Direto não eram comparados | Parte nova com Prefixado, Selic e IPCA+ e desafio |
+| 16 | A cooperativa era só "outra proteção" | Parte nova com o nome FGCoop e desafio |
+
+**Atividade.** São 47 momentos (eram 38). Os cartões ganharam figura, cada resposta tem o próprio Ouvir, e, quando a criança erra o grupo, a tela marca o cartão que está fora do lugar.
+
+**Só na tela.** As sugestões que pediam papel nas aulas 3, 5, 7 e 11 viraram sugestões de voltar ao jogo ou à cena.
+
+**Vila das Moedas.** O pré-requisito das missões acompanha os títulos novos, e uma frase sobre o preço à vista ficou mais clara.
+
+**O que falta gravar.** As quatro partes novas (2.3, 9.3, 15.3 e 16.3) e as falas que mudaram nas aulas 1, 2, 3, 7, 8, 9, 11, 14, 15 e 16. A apostila em HTML, PDF e Word sai do workflow `olitef-review`.

@@ -60,6 +60,7 @@ export function KidsSpaceViewClient({
   construtor = false,
   faixa = null,
   convivio = null,
+  mostrarNoMural = null,
 }: {
   slug: string
   viewerId: string
@@ -110,6 +111,11 @@ export function KidsSpaceViewClient({
    * equipe segue na tela de sempre. `null` = as telas das outras faixas.
    */
   convivio?: ConvivioComum | ConvivioExplorador | null
+  /**
+   * O "Mostrar uma criação" das outras faixas quando a idade pede o sim de um adulto (24/12/2026).
+   * `null` = o publicar de sempre. O Explorador tem o dele no `convivio`.
+   */
+  mostrarNoMural?: ReactNode
 }) {
   const isWall = mode === 'wall'
   const proprio = faixa === 'explorador' && !isStaff ? convivio : null
@@ -529,6 +535,7 @@ export function KidsSpaceViewClient({
       viewerId,
       spaceChannelIds,
       onOpenThreadById: openThreadById,
+      mostrarNoMural,
     },
     navigation: { channels, channel, onSelectChannel: selectChannel },
     discussion: {

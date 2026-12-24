@@ -145,6 +145,7 @@ export function AjudaDaAula({ form, curso }: { form: LessonHelpFormView; curso: 
         />
         {form.voice ? (
           <VoiceInputButton
+            teamMessage
             viewerId={form.viewerId}
             context={form.context}
             value={form.text}

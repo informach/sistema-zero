@@ -66,9 +66,9 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Monte 3 grupos com 10 estrelas em cada um.",
+                "prompt": "Monte 4 grupos com 3 estrelas em cada um.",
                 "hints": [
-                  "Conte de 10 em 10, uma vez por fileira.",
+                  "Conte de 3 em 3, uma vez por fileira.",
                   "Vire as fileiras de lado: a quantidade de estrelas mudou?"
                 ],
                 "config": {
@@ -76,22 +76,22 @@
                   "quadro": {
                     "tipo": "grupos",
                     "figura": "estrela",
-                    "grupos": 3,
-                    "cada": 10,
+                    "grupos": 4,
+                    "cada": 3,
                     "mexe": "ambos"
                   },
-                  "depois": "Três vezes 10 são 30. E 10 vezes 3?",
-                  "cartas": ["13", "30", "103"]
+                  "depois": "Quatro vezes 3 são 12. E 3 vezes 4?",
+                  "cartas": ["7", "12", "16"]
                 },
                 "solution": {
                   "mechanic": "aula_exp_ano",
                   "resposta": 1,
                   "porques": [
-                    "Esse é 10 mais 3.",
+                    "Esse é 3 mais 4. São 3 grupos de 4.",
                     "",
-                    "Não junte os algarismos. Pense em 10 grupos de 3."
+                    "Esse é 4 vezes 4. Aqui são 3 grupos."
                   ],
-                  "explanation": "Isso! 3 vezes 10 e 10 vezes 3 dão 30. A ordem muda, o total não."
+                  "explanation": "Isso! 4 vezes 3 e 3 vezes 4 dão 12. A ordem muda, o total não."
                 }
               }
             },

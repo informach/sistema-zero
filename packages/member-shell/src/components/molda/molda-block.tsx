@@ -984,6 +984,7 @@ function MoldaBlockSession({
           </label>
           {player?.voiceInput ? (
             <VoiceInputButton
+              teamMessage
               viewerId={player.viewerId}
               value={message}
               maxLength={MESSAGE_MAX}

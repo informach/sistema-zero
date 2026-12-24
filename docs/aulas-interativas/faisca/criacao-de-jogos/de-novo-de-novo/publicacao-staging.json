@@ -1,6 +1,6 @@
 {
   "environment": "staging",
-  "checkedAt": "2026-12-24T12:24:21.092Z",
+  "checkedAt": "2026-12-24T12:32:26.710Z",
   "state": "published-for-staging-homologation",
   "courseStatus": "published",
   "courseId": "4536aab8-2113-46e7-be1e-ec3ac5000d68",
@@ -21,12 +21,7 @@
     }
   ],
   "sequentialLock": true,
-  "studioUnlockBlocks": [
-    "sz_cv_nota",
-    "sz_cv_pular",
-    "sz_cv_repetir",
-    "sz_frame_cv_comecar"
-  ],
+  "studioUnlockBlocks": ["sz_cv_nota", "sz_cv_pular", "sz_cv_repetir", "sz_frame_cv_comecar"],
   "cover": "../capas/de-novo-de-novo/capa-do-curso.jpg",
   "coverSha256": "1e50bd8586e65e9090d6f746819c225c5f5f398b64eea71578a07f50f0e5f0a1",
   "materials": {
@@ -130,6 +125,13 @@
       "sourceErrors": 0,
       "studentNotebook": false
     },
-    "scriptMatching": "Para cada vídeo, a transcrição em português correspondeu melhor ao roteiro previsto do que a qualquer outro dos 36 roteiros da trilha."
-  }
+    "scriptMatching": "Para cada vídeo, a transcrição em português correspondeu melhor ao roteiro previsto do que a qualquer outro dos 36 roteiros da trilha.",
+    "videoFirst": {
+      "sections": 5,
+      "introBlocks": 0,
+      "interactiveUnlockFraction": 0.9,
+      "studioAvailableDuringVideo": true
+    }
+  },
+  "videoBeforeActivity": true
 }

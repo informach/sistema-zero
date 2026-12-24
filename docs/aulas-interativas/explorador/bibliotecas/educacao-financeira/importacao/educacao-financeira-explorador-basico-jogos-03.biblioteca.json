@@ -313,7 +313,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "O saldo é o que há na conta. O Pix leva dinheiro entre contas de bancos ou de outras instituições. Confira o nome com um adulto.",
+          "O saldo é o que há na conta. O Pix leva dinheiro entre contas de bancos ou de outras instituições. Antes de enviar, confira o nome de quem vai receber.",
           "Mostre uma escolha e peça à criança que a mude e confira o resultado."
         ],
         "professionalGuidance": [
@@ -2938,7 +2938,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “A Selic e a reunião do Copom” do curso de educação financeira."
+              "Assista à parte de vídeo “A Selic e o empréstimo” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -4157,7 +4157,7 @@
                     "version": 1,
                     "prompt": "Ligue cada placa ao desenho que combina com ela.",
                     "hints": [
-                      "Acompanha preços do consumo das famílias. Inclui preços ao produtor, consumo e construção."
+                      "Acompanha preços do consumo das famílias. Junta preços de fábricas, de lojas e de obras."
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "game": 18, "round": 1 },
@@ -4174,8 +4174,8 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "Você ligou as duas placas! IPCA. Acompanha preços do consumo das famílias. IGP-M. Inclui preços ao produtor, consumo e construção.",
-                      "hint": "Acompanha preços do consumo das famílias. Inclui preços ao produtor, consumo e construção."
+                      "explanation": "Você ligou as duas placas! IPCA. Acompanha preços do consumo das famílias. IGP-M. Junta preços de fábricas, de lojas e de obras.",
+                      "hint": "Acompanha preços do consumo das famílias. Junta preços de fábricas, de lojas e de obras."
                     }
                   }
                 },
@@ -4199,7 +4199,7 @@
                     "version": 1,
                     "prompt": "Escolha um carimbo para cada recado.",
                     "hints": [
-                      "IPCA. Acompanha preços do consumo das famílias. IGP-M. Inclui preços ao produtor, consumo e construção."
+                      "IPCA. Acompanha preços do consumo das famílias. IGP-M. Junta preços de fábricas, de lojas e de obras."
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "game": 18, "round": 2 },
@@ -4217,7 +4217,7 @@
                         }
                       ],
                       "explanation": "As duas pistas conferem. IPCA. Pesquisa de preços para famílias. IGP-M. Pesquisa mais ampla com construção.",
-                      "hint": "IPCA. Acompanha preços do consumo das famílias. IGP-M. Inclui preços ao produtor, consumo e construção."
+                      "hint": "IPCA. Acompanha preços do consumo das famílias. IGP-M. Junta preços de fábricas, de lojas e de obras."
                     }
                   }
                 },
@@ -5791,7 +5791,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "A loja mandou uma mensagem. Lia vai olhar os detalhes com um adulto.",
+        "startingInstructions": "A loja mandou uma mensagem. Lia vai olhar os detalhes com calma.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -6270,7 +6270,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "O Banco Central supervisiona bancos. A CVM acompanha o mercado de valores mobiliários. Seguros ficam com a Susep e a previdência complementar fechada com a Previc.",
+          "O Banco Central supervisiona bancos. A CVM cuida do mercado de ações e de outros investimentos. A Susep cuida dos seguros. A Previc cuida de alguns planos de aposentadoria.",
           "Mostre uma escolha e peça à criança que a mude e confira o resultado."
         ],
         "professionalGuidance": [
@@ -6309,7 +6309,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Ligue cada placa ao desenho que combina com ela.",
-                    "hints": ["Supervisiona bancos. Acompanha o mercado de valores mobiliários."],
+                    "hints": [
+                      "Supervisiona bancos. Cuida do mercado de ações e de outros investimentos."
+                    ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "game": 27, "round": 1 },
                     "solution": {
@@ -6325,8 +6327,8 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "Você ligou as duas placas! Banco Central. Supervisiona bancos. CVM. Acompanha o mercado de valores mobiliários.",
-                      "hint": "Supervisiona bancos. Acompanha o mercado de valores mobiliários."
+                      "explanation": "Você ligou as duas placas! Banco Central. Supervisiona bancos. CVM. Cuida do mercado de ações e de outros investimentos.",
+                      "hint": "Supervisiona bancos. Cuida do mercado de ações e de outros investimentos."
                     }
                   }
                 },
@@ -6350,7 +6352,7 @@
                     "version": 1,
                     "prompt": "Escolha um carimbo para cada recado.",
                     "hints": [
-                      "Banco Central. Supervisiona bancos. CVM. Acompanha o mercado de valores mobiliários."
+                      "Banco Central. Supervisiona bancos. CVM. Cuida do mercado de ações e de outros investimentos."
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "game": 27, "round": 2 },
@@ -6368,7 +6370,7 @@
                         }
                       ],
                       "explanation": "As duas pistas conferem. Banco Central. Acompanha instituições bancárias. CVM. Supervisiona o mercado de ações.",
-                      "hint": "Banco Central. Supervisiona bancos. CVM. Acompanha o mercado de valores mobiliários."
+                      "hint": "Banco Central. Supervisiona bancos. CVM. Cuida do mercado de ações e de outros investimentos."
                     }
                   }
                 },
@@ -6407,7 +6409,7 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "A CVM acompanha o mercado de valores mobiliários. Cada supervisor tem seu campo.",
+                      "explanation": "A CVM cuida do mercado de ações e de outros investimentos. Cada supervisor tem seu campo.",
                       "hint": "Volte aos dois cartões. Procure o que mostra uma ação."
                     }
                   }
@@ -6507,7 +6509,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Cada sigla aponta uma referência. Descubra que referência a regra usa antes de comparar dois rendimentos.",
+          "Cada sigla aponta uma referência. A TR, a Taxa Referencial, é um número que entra na conta da poupança. Descubra a referência da regra antes de comparar dois rendimentos.",
           "Mostre uma escolha e peça à criança que a mude e confira o resultado."
         ],
         "professionalGuidance": [
@@ -7925,7 +7927,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "O RDC é um depósito cooperativo. No exemplo, o RDB é bancário. O FGCoop protege depósitos elegíveis de instituições cooperativas associadas.",
+          "O RDC é um depósito cooperativo. No exemplo, o RDB é bancário. O FGCoop protege, até um limite, os depósitos que a regra dele diz, nas cooperativas que fazem parte dele.",
           "Mostre uma escolha e peça à criança que a mude e confira o resultado."
         ],
         "professionalGuidance": [
@@ -8047,7 +8049,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O FGCoop protege depósitos elegíveis de cooperativas. Abra os recibos.",
+                    "prompt": "O FGCoop protege, até um limite, os depósitos que estão na regra dele. Abra os recibos.",
                     "hints": ["Procure o cartão das pessoas reunidas na cooperativa."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "game": 34, "round": 3 },

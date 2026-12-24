@@ -120,6 +120,8 @@ export interface ProfileView {
    * para tolerar o auth antigo: só `=== true` liga.
    */
   voiceInputEnabled?: boolean
+  /** Autorização efetiva para ditar mensagens à equipe, apenas no próprio perfil. */
+  voiceMessagesEnabled?: boolean
   sortOrder: number
 }
 

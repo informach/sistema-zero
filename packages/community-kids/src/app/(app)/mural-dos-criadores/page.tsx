@@ -1,10 +1,14 @@
+import { muralExigePedido } from '@sistemazero/core/mural/pedidos'
+import { saoPauloDayKey } from '@sistemazero/core/time'
 import { MuralFechado } from '@/components/kids/explorador/convivio-fechado'
 import { abrirDoEndereco } from '@/components/kids/explorador/convivio-tipos'
 import { KidsLockedMural } from '@/components/kids/kids-locked-mural'
 import { KidsSpaceViewClient } from '@/components/kids/kids-space-view-client'
+import { MuralMostrarFaixas } from '@/components/kids/mural-mostrar-faixas'
 import { bandTheme, bandVisual, jeitoDeProjeto } from '@/lib/band-visual'
 import { convivioDoMural } from '@/server/convivio'
 import { getChallengeReadonly } from '@/server/members'
+import { criacoesParaMostrar, pedidosDoMural } from '@/server/mural-pedidos'
 import { getKidsPlatformContext } from '@/server/platform-context'
 import { loadRemixTier } from '@/server/remix-tier'
 import { getSession } from '@/server/session'
@@ -26,11 +30,12 @@ export default async function MuralPage({
   // Posse do Estúdio Completo + RANK do aluno → "Fazer a minha versão" (remix) nos
   // cards (`loadRemixTier`). O tema do DESAFIO do mês alimenta a prateleira do topo — visível a
   // quem vê o Mural (participar é que exige Clube+Estúdio; ver não).
-  const [session, challengeRes, remixTier, platform] = await Promise.all([
+  const [session, challengeRes, remixTier, platform, mine] = await Promise.all([
     getSession(),
     getChallengeReadonly().catch(() => null),
     loadRemixTier(),
     getKidsPlatformContext(),
+    shell.auth.getMyProfileReadonly().catch(() => null),
   ])
   // "Minha turma / Toda a faixa" (Arquiteto): só com uma turma da oficina ao vivo.
   const turma =
@@ -40,13 +45,21 @@ export default async function MuralPage({
           .then((r) => r.status === 200 && Boolean(r.body?.classroom))
           .catch(() => false)
       : false
-  // O Mural próprio do Explorador (24/12/2026): mostrar uma criação passa por um adulto. Os jogos do
-  // Estúdio e os pedidos só são lidos nesta faixa; as outras publicam como sempre.
   const faixa = bandVisual(platform.presentationBand)
+  // O Mural próprio do Explorador (24/12/2026): mostrar uma criação sempre passa por um adulto.
   const convivio =
     faixa === 'explorador'
       ? await convivioDoMural(session, abrirDoEndereco(await searchParams))
       : null
+  // Nas outras faixas o pedido vale pela idade: menos de 13 anos, ou sem a data de nascimento.
+  const profile = mine?.status === 200 ? mine.body?.profile : null
+  const [criacoes, pedidos] =
+    !convivio &&
+    session?.kids?.kind === 'student' &&
+    !session.act &&
+    muralExigePedido(profile?.id === session.id ? profile.birthDate : null, saoPauloDayKey())
+      ? await Promise.all([criacoesParaMostrar(), pedidosDoMural()])
+      : [null, null]
   const challenge =
     challengeRes?.status === 200 && challengeRes.body
       ? {
@@ -71,6 +84,9 @@ export default async function MuralPage({
       construtor={jeitoDeProjeto(faixa)}
       faixa={faixa}
       convivio={convivio}
+      mostrarNoMural={
+        criacoes ? <MuralMostrarFaixas criacoes={criacoes} pedidosIniciais={pedidos} /> : null
+      }
     />
   )
 }

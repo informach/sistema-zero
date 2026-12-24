@@ -4,7 +4,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import { runFamiliaComponentBrowser } from './fixtures/familia-component-browser.mjs'
 
 // A página da criança da Mesa da família (lote 3), com o CSS e as fontes reais, a 1440 e a 390 px:
-// as cinco abas (Semana, Criações, Limites e aparelhos, Autorizações, Perfil) e os três diálogos
+// as quatro abas (Semana, Criações, Permissões, Perfil) e os três diálogos
 // (entregar o aparelho, o pedido do Mural e autorizar um aparelho). Confere o cabeçalho na cor da faixa, a
 // aba aberta marcada, o número de autorizações esperando, que nada da aba fechada é lido no
 // navegador e a página sem rolagem para o lado a 390. As fotos ficam em
@@ -109,19 +109,59 @@ async function cabecalhoNaCorDaFaixa(page, onde) {
   assert.equal(bolinha, faixa, `${onde}: a bolinha na cor da faixa`)
 }
 
+async function conferirEspaco(page, texto, onde) {
+  const caixa = page.locator('.sz-flat').filter({ hasText: texto })
+  assert.equal(await caixa.count(), 1, onde)
+  const lados = await caixa.evaluate((el) => {
+    const estilo = getComputedStyle(el)
+    return [estilo.paddingTop, estilo.paddingRight, estilo.paddingBottom, estilo.paddingLeft].map(
+      (v) => Number.parseFloat(v),
+    )
+  })
+  assert.ok(
+    lados.every((v) => v >= 12),
+    `${onde}: caixa sem espaço interno (${lados})`,
+  )
+}
+
+let guarda = false
 const pedidos = []
 await runFamiliaComponentBrowser(
   {
     entry: 'tests/fixtures/mesa-crianca-browser.tsx',
     cache: 'familia-mesa',
     artifacts: 'crianca',
+    css: 'generated',
     sessionId: '77777777-aaaa-4777-8777-777777777777',
     async api(request, url, send) {
       pedidos.push(`${request.method} ${url.pathname}`)
       // A moldura lê o número de decisões e os recados.
       if (url.pathname === '/api/familia/pendencias') return send({ count: 3, items: [] })
       if (url.pathname.includes('unread')) return send({ count: 1 })
-      // O Perfil abre o editor com a leitura canônica do cadastro.
+      // A mesma origem que a página recebeu para a criança escolhida.
+      if (guarda && url.pathname === `/api/familia/children/${THEO}/cadastro`)
+        return send({
+          profileId: THEO,
+          detailsVersion: 3,
+          guardianAuthorizationVersion: 1,
+          fullName: 'Theo Lima',
+          publicNickname: 'Theo',
+          birthDate: '2018-05-20',
+          avatarUrl: null,
+          whatsapp: null,
+          identityConfirmed: true,
+        })
+      if (guarda && url.pathname === `/api/familia/children/${THEO}/declaracao-etaria`)
+        return send({
+          profileId: THEO,
+          label: 'Theo',
+          birthDate: '2018-05-20',
+          profileAgeVersion: 3,
+          guardianAuthorizationVersion: 1,
+          status: { state: 'not_required', basis: 'restricted_education' },
+        })
+      if (guarda && url.pathname === `/api/familia/children/${THEO}/exclusao`)
+        return send({ removal: null })
       if (url.pathname === `/api/familia/children/${THEO}/cadastro`)
         return send({ kind: 'legacy_profile', profileId: THEO })
       // Autorizar um aparelho: o código e a lista de novo.
@@ -140,6 +180,7 @@ await runFamiliaComponentBrowser(
     for (const largura of [1440, 390]) {
       await page.setViewportSize({ width: largura, height: largura === 390 ? 844 : 1000 })
       const abrir = async (consulta, onde) => {
+        guarda = consulta.includes('guarda=1')
         pedidos.length = 0
         await page.goto(`${base}${consulta}`)
         await page.getByRole('heading', { level: 1, name: 'Theo' }).waitFor()
@@ -149,9 +190,9 @@ await runFamiliaComponentBrowser(
         }
         await cabecalhoNaCorDaFaixa(page, onde)
         const abas = page.getByRole('navigation', { name: 'Partes da página de Theo' })
-        assert.equal(await abas.getByRole('link').count(), 5, `${onde}: cinco abas`)
+        assert.equal(await abas.getByRole('link').count(), 4, `${onde}: quatro abas`)
         // O número da aba Autorizações, com o texto para o leitor de tela.
-        await abas.getByRole('link', { name: /Autorizações 1 esperando sua decisão/ }).waitFor()
+        await abas.getByRole('link', { name: /Permissões 1 esperando sua decisão/ }).waitFor()
         return abas
       }
       const foto = async (nome, onde) => {
@@ -217,7 +258,7 @@ await runFamiliaComponentBrowser(
       onde = `limites a ${largura}`
       abas = await abrir('?aba=limites', onde)
       assert.equal(
-        await abas.getByRole('link', { name: /Limites/ }).getAttribute('aria-current'),
+        await abas.getByRole('link', { name: /Permissões/ }).getAttribute('aria-current'),
         'page',
       )
       for (const titulo of ['Tempo por dia', 'No Arquipélago'])
@@ -250,14 +291,24 @@ await runFamiliaComponentBrowser(
       onde = `autorizacoes a ${largura}`
       abas = await abrir('?aba=autorizacoes', onde)
       assert.equal(
-        await abas.getByRole('link', { name: /Autorizações/ }).getAttribute('aria-current'),
+        await abas.getByRole('link', { name: /Permissões/ }).getAttribute('aria-current'),
         'page',
       )
       await page.getByRole('heading', { name: /mudou$/ }).waitFor()
       await page.getByRole('heading', { name: 'Tudo o que Theo pode fazer' }).waitFor()
       await page.getByText('Aguardando sua decisão').first().waitFor()
       await page.getByText('Rafael').first().waitFor()
+      await conferirEspaco(page, /Mudou de ideia/, onde)
       await foto('autorizacoes', onde)
+      const voz = page.getByRole('button', { name: 'Voz e Zappy', exact: true })
+      await voz.click()
+      const escolhas = page.getByRole('dialog', { name: 'Voz e Zappy de Theo' })
+      await escolhas.waitFor()
+      assert.equal(await escolhas.getByRole('checkbox').count(), 3)
+      assert.equal(await escolhas.evaluate((el) => el.scrollWidth <= el.clientWidth), true)
+      await escolhas.getByRole('button', { name: 'Fechar', exact: true }).click()
+      await escolhas.waitFor({ state: 'hidden' })
+      assert.equal(await voz.evaluate((el) => document.activeElement === el), true)
 
       // Criações.
       onde = `criações a ${largura}`
@@ -290,6 +341,28 @@ await runFamiliaComponentBrowser(
       await page.getByRole('heading', { name: 'Dados de Theo' }).waitFor()
       await page.getByRole('heading', { name: /^Por que Theo está na faixa/ }).waitFor()
       await foto('perfil', onde)
+      onde = `perfil com guarda a ${largura}`
+      await abrir('?aba=perfil&guarda=1', onde)
+      await page.waitForFunction(() =>
+        [...document.querySelectorAll('input')].some((e) => e.value === 'Theo Lima'),
+      )
+      await page.getByRole('button', { name: 'Excluir o perfil', exact: true }).first().waitFor()
+      const faixas = page.getByRole('list', { name: 'Faixas' })
+      const partes = await faixas.locator('li > span:first-child').evaluateAll((nomes) =>
+        nomes.map((el) => {
+          const range = document.createRange()
+          // O complemento " · agora" pode ocupar uma linha só dele.
+          range.selectNodeContents(el.firstChild)
+          return range.getClientRects().length
+        }),
+      )
+      assert.deepEqual(partes, [1, 1, 1], `${onde}: nome de faixa quebrado`)
+      const colunas = await faixas.evaluate(
+        (el) => getComputedStyle(el).gridTemplateColumns.split(' ').length,
+      )
+      assert.equal(colunas, largura === 390 ? 1 : 3, onde)
+      await conferirEspaco(page, /Quer só parar/, onde)
+      await foto('perfil-guarda', onde)
     }
 
     // As pranchas abertas no mesmo navegador (com a folha da proposta), para olhar lado a lado.

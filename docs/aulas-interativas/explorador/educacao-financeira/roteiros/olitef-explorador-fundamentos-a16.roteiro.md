@@ -1,6 +1,6 @@
 # Quem devolve e quem protege
 
-Fonte de produção. Depois dos dois vídeos, a criança participa da seção Faça você.
+Fonte de produção. Depois dos três vídeos, a criança participa da seção Faça você.
 
 ## Parte 1. Debênture ou pedacinho?
 
@@ -26,7 +26,7 @@ Fonte de produção. Depois dos dois vídeos, a criança participa da seção Fa
 
 **Clipe:** `olitef-explorador-fundamentos-a16-p02`
 
-**Na tela:** No "Na debênture, quem devolve é a empresa", o cartão da debênture com a seta de volta, pequeno, ao lado de Helena. No "Mas o que acontece se um banco fechar e não conseguir devolver?", um banco desenhado, sem nome nem logotipo, com a porta fechada; a seta de volta se apaga. Pausa de 3 s. No "existe uma proteção chamada FGC", a sigla FGC aparece no meio de um escudo ainda pequeno. No "Ela funciona como um escudo", um escudo grande desce e cobre as fichas guardadas; a seta de volta reaparece, saindo dele. No "esse escudo não protege tudo", o escudo encolhe até o tamanho das fichas guardadas. No "É como o capacete da bicicleta", Debinha de bicicleta, com capacete. No "põe também a joelheira", Debinha põe a joelheira e sai pedalando. No "E a cooperativa de crédito?", uma casa da Vila com o nome cooperativa; as pessoas que guardam dinheiro lá, figurantes, dão as mãos em volta dela. No "Ela tem outro escudo, só das cooperativas", dois escudos lado a lado, de formas diferentes: um com a sigla FGC, sobre o banco, e outro sobre a cooperativa. No "Agora é a sua vez!", a vitrine do banco com três cartões virados, o escudo do FGC em cima e dois espaços vazios embaixo, um com o escudo e outro sem.
+**Na tela:** No "Na debênture, quem devolve é a empresa", o cartão da debênture com a seta de volta, pequeno, ao lado de Helena. No "Mas o que acontece se um banco fechar e não conseguir devolver?", um banco desenhado, sem nome nem logotipo, com a porta fechada; a seta de volta se apaga. Pausa de 3 s. No "existe uma proteção chamada FGC", a sigla FGC aparece no meio de um escudo ainda pequeno. No "Ela funciona como um escudo", um escudo grande desce e cobre as fichas guardadas; a seta de volta reaparece, saindo dele. No "esse escudo não protege tudo", o escudo encolhe até o tamanho das fichas guardadas. No "É como o capacete da bicicleta", Debinha de bicicleta, com capacete. No "põe também a joelheira", Debinha põe a joelheira e sai pedalando. No "isto está na regra do FGC?", o escudo do FGC em cima, com a regra desenhada, e quatro cartões embaixo: poupança, CDB, debênture e ação. No "A poupança e o CDB estão", os cartões da poupança e do CDB entram embaixo do escudo; o da debênture e o da ação ficam ao lado, fora dele.
 
 **Fala para ElevenLabs:**
 
@@ -35,5 +35,23 @@ Fonte de produção. Depois dos dois vídeos, a criança participa da seção Fa
 
 [engaging, energetic, conversational voice] Só que esse escudo não protege tudo, e a regra diz o que fica dentro e o que fica fora. É como o capacete da bicicleta: ele protege a cabeça, mas não protege o joelho. Quem anda de bicicleta sabe disso e põe também a joelheira.
 
-[upbeat, encouraging voice] E a cooperativa de crédito? Ela parece um banco, mas os donos são as próprias pessoas que guardam dinheiro lá. Ela tem outro escudo, só das cooperativas. Agora é a sua vez! Ouça a regra do FGC e separe os cartões: com o escudo ou sem o escudo.
+[upbeat, encouraging voice] Por isso, antes de guardar, faça a pergunta: isto está na regra do FGC? A poupança e o CDB estão, até o limite. A debênture e a ação ficam de fora.
+```
+
+## Parte 3. O escudo das cooperativas
+
+**Objetivo:** Reconhecer a cooperativa de crédito e separar o FGCoop, que cuida dela, do FGC, que cuida dos bancos.
+
+**Clipe:** `olitef-explorador-fundamentos-a16-p03`
+
+**Na tela:** No "A avó de Dedé guarda o dinheiro num lugar que parece um banco", uma casa da Vila com o nome cooperativa de crédito; a avó, figurante, entra com fichas, e Dedé vai junto. Helena entra pela esquerda. No "É como um clube", as pessoas que guardam dinheiro lá, figurantes, dão as mãos em volta da casa. No "E se a cooperativa fechar e não conseguir devolver?", a casa com a porta fechada; a seta de volta se apaga. No "que se chama FGCoop", um escudo de outra forma e outra cor desce sobre a casa, com o nome FGCoop. No "O FGC cuida dos bancos", os dois escudos lado a lado: o do FGC sobre o banco e o do FGCoop sobre a cooperativa. No "Ele lembra o começo de qual palavra?", o nome FGCoop grande, com as quatro últimas letras acesas. Pausa de 3 s. No "Cooperativa!", as quatro letras acesas viram o começo da palavra cooperativa. No "Agora é a sua vez!", os dois escudos em cima, sem prédio embaixo, e três cartões virados.
+
+**Fala para ElevenLabs:**
+
+```text
+[upbeat, welcoming voice] A avó de Dedé guarda o dinheiro num lugar que parece um banco, mas tem outro nome: cooperativa de crédito. Lá, os donos são as próprias pessoas que guardam dinheiro. É como um clube: quem entra também é um pouco dono.
+
+[curious] E se a cooperativa fechar e não conseguir devolver? Ela tem um escudo só dela, que se chama FGCoop. O FGC cuida dos bancos, e o FGCoop cuida das cooperativas de crédito. Os dois têm regra e têm limite. Escute o fim do nome, FGCoop. Ele lembra o começo de qual palavra? Cooperativa!
+
+[engaging, energetic, conversational voice] Agora é a sua vez! Separe o empréstimo do pedacinho da empresa, use a regra do FGC e descubra qual escudo cuida de cada lugar.
 ```

@@ -1,11 +1,12 @@
-import type { AulasFaiscaDoGrupo } from './aulas-tipos'
+import { rodadaDoAno } from './ano-rodadas'
+import { type AulasExploradorDoGrupo, DESAFIO } from './aulas-tipos'
 
 /**
- * Os dois momentos de cada aula do grupo 1 do curso do Explorador (arquivo do agente deste grupo),
+ * Os momentos de cada aula do grupo 1 do curso do Explorador (arquivo do agente deste grupo),
  * com as falas, os números e os porquês dos protótipos do canvas de 17/12/2026: `E01-Casas`,
  * `E02-Saltos`, `E03-Vistas` e `E04-Barras`.
  */
-export const X1_AULAS: AulasFaiscaDoGrupo = {
+export const X1_AULAS: AulasExploradorDoGrupo = {
   // E01 · As casas do número
   1: [
     {
@@ -197,6 +198,37 @@ export const X1_AULAS: AulasFaiscaDoGrupo = {
         ],
         explanation: 'Cada peça vale 4: 4 + 4 + 4 = 12.',
       },
+    },
+    // Pergunta clássica do Canguru: passar gente numa corrida.
+    {
+      nome: DESAFIO,
+      prompt: 'Oito crianças correm. Lia está em 8º lugar e passa 3. Leve o pino até o lugar dela.',
+      hints: [
+        'Quem passa uma criança troca o 8º pelo 7º lugar.',
+        'Dê um passo para cada criança que ela passou.',
+      ],
+      rever: 'No vídeo: do seis até o nove: sete, oito, nove.',
+      ...rodadaDoAno(
+        {
+          tipo: 'reta',
+          min: 1,
+          max: 8,
+          marcas: 1,
+          inicio: 8,
+          alvo: 5,
+          saltos: [1],
+          mostraAlvo: false,
+        },
+        'Isso! 8º, 7º, 6º, 5º. Quem passa anda para a frente, e o número do lugar diminui.',
+        {
+          depois: 'Lia ficou em 5º lugar. Quantas crianças ainda estão na frente dela?',
+          cartas: [
+            ['3', 'Três são as que ela passou. Olhe os lugares antes do 5º.'],
+            ['4', ''],
+            ['5', 'O 5º lugar é o dela. Conte só quem está antes.'],
+          ],
+        },
+      ),
     },
   ],
 }

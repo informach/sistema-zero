@@ -1,6 +1,6 @@
 {
   "environment": "staging",
-  "checkedAt": "2026-12-24T12:24:21.092Z",
+  "checkedAt": "2026-12-24T12:32:26.707Z",
   "state": "published-for-staging-homologation",
   "courseStatus": "published",
   "courseId": "27bac539-52f3-4418-828c-3fc83f2108a5",
@@ -21,12 +21,7 @@
     }
   ],
   "sequentialLock": true,
-  "studioUnlockBlocks": [
-    "sz_cv_cara",
-    "sz_cv_pular",
-    "sz_cv_som",
-    "sz_frame_cv_tocar"
-  ],
+  "studioUnlockBlocks": ["sz_cv_cara", "sz_cv_pular", "sz_cv_som", "sz_frame_cv_tocar"],
   "cover": "../capas/toca-que-eu-pulo/capa-do-curso.jpg",
   "coverSha256": "6f10ad68951923726b8d7f71f5f426fff5af94917ec290b92f25efeacffc351c",
   "materials": {
@@ -38,9 +33,9 @@
       "slug": "aula-1",
       "title": "Toca que eu pulo",
       "manifest": "aula-1.manifesto.json",
-      "manifestSha256": "d7123cde223cbc9bdcbdbf23bd6770ff987553d32880651e3300d3f2765007cb",
+      "manifestSha256": "bac58e34e5b9b491909023fd52592a2532d6234dd28d36d22589a6cfe12ca175",
       "published": true,
-      "publishedRevision": "0fbd9e1af11dbe5ce07ed4a29462fc715c981fcf2bc092213f4d081627c99f77",
+      "publishedRevision": "833174f5165818e415667a52ac7e20e9e8827121580621e1c9d0b014c4762536",
       "sections": 4,
       "plannedVideos": 4,
       "readyVideos": 4,
@@ -105,6 +100,13 @@
       "sourceErrors": 0,
       "studentNotebook": false
     },
-    "scriptMatching": "Para cada vídeo, a transcrição em português correspondeu melhor ao roteiro previsto do que a qualquer outro dos 36 roteiros da trilha."
-  }
+    "scriptMatching": "Para cada vídeo, a transcrição em português correspondeu melhor ao roteiro previsto do que a qualquer outro dos 36 roteiros da trilha.",
+    "videoFirst": {
+      "sections": 4,
+      "introBlocks": 0,
+      "interactiveUnlockFraction": 0.9,
+      "studioAvailableDuringVideo": true
+    }
+  },
+  "videoBeforeActivity": true
 }

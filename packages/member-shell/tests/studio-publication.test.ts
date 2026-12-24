@@ -40,6 +40,7 @@ test('a projeção de publicação recusa o marcador regional antes de retirar d
 
 function fixture(
   options: {
+    muralPedidos?: import('../src/server/mural-pedido-gate').MuralPedidoGate
     withArt?: boolean
     compiled?: boolean
     entitled?: boolean
@@ -226,6 +227,7 @@ function fixture(
         }
   }
   const routes = createStudioRoutes({
+    muralPedidos: options.muralPedidos,
     media: {
       requireUploadSession: async () => ({
         id: viewer,
@@ -261,8 +263,9 @@ function fixture(
       resolveStudioPlay: async () => ({ status: 200, body: { visible, authorDisplayName: 'Ana' } }),
     },
   } as never)
-  async function publish(lesson = false) {
+  async function publish(lesson = false, familyRequest = false) {
     const form = new FormData()
+    if (familyRequest) form.set('familyRequest', '1')
     form.set('title', 'Ilha')
     form.set('description', 'Minha ilha')
     form.set('clientIdempotencyKey', requestId)
@@ -297,6 +300,30 @@ function fixture(
   }
 }
 
+test('aula exige o pedido do próprio bloco e o botão de pedir nunca publica', async () => {
+  const pedidos: string[] = []
+  let aprovado = false
+  const f = fixture({
+    muralPedidos: {
+      exigePedido: async () => true,
+      pedidoAprovado: async () => (aprovado ? crypto.randomUUID() : null),
+      pedir: async (id) => {
+        pedidos.push(id)
+      },
+      publicado: async () => {},
+    },
+  })
+  const negado = await f.publish(true)
+  expect(negado.status).toBe(403)
+  expect((await negado.json()).error.code).toBe('MURAL_PEDIDO_DA_ATIVIDADE')
+  expect(pedidos).toHaveLength(0)
+  aprovado = true
+  expect(await (await f.publish(true, true)).json()).toEqual({ familyReview: 'requested' })
+  expect(pedidos[0]).toMatch(/^sz_aula_[0-9a-f-]{36}_[0-9a-f-]{36}$/)
+  expect(f.hubCalls()).toBe(0)
+  expect(f.builds()).toBe(0)
+  expect((await f.publish(true)).status).toBe(200)
+})
 for (const lesson of [false, true])
   test(`Pro ${lesson ? 'lesson' : 'free'} publication binds the public app origin behind an internal proxy`, async () => {
     const f = fixture({ publicOrigin: 'https://public-community.test/' })

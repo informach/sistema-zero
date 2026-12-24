@@ -176,3 +176,39 @@ Leitura do curso inteiro com o Guia (Explorador), o [contrato das aulas animadas
 - **A resposta aparece na cena.** Só a do Faça você fica aberta, e o último clipe antes dele passa a vez com a primeira ação.
 - **Atividade.** Na aula 3, o nome "as colunas" cabia mal no botão; na aula 5, o "cm" saía da régua; na aula 16, o peso encostava na borda do saco. Os três foram corrigidos e conferidos na tela.
 - **Continua para observar com crianças de 7 anos:** os números do alto do 3º ano nas aulas 15, 16 e 17.
+
+## Full review de 24/12/2026: BNCC, OBMEP Mirim e Canguru, item por item
+
+A pergunta desta vez foi se cada habilidade do 2º e do 3º ano é **ensinada e feita** pela criança, e não só citada, e se os tipos de questão da OBMEP Mirim 1 e do Canguru P aparecem. Valeu também o que ficou decidido na Faísca: a criança faz tudo sozinha, na tela, e cada momento da atividade tem o que o vídeo prometeu.
+
+**Faltava, e entrou**
+
+| Aula | O que faltava | O que mudou |
+| --- | --- | --- |
+| 4 | Ordem numa fila, comum no Canguru | Desafio: em que lugar a Lia fica depois de passar três |
+| 7 | Quantias que dá para formar com três cédulas | Desafio: quais preços dá para pagar sem troco |
+| 11 | A palavra área (EF03MA21) | O nome entra no vídeo depois da contagem |
+| 12 | Fila que diminui e número que falta no meio (EF02MA09, EF02MA11, EF03MA10) | Frase no vídeo e desafio 40, 36, 32, ?, 24 |
+| 13 | O jogo pedia 13 peças para uma ideia que cabe em 9 | Números menores, com o mesmo raciocínio |
+| 14 | Achar dois preços a partir de duas compras | Desafio com as duas pistas |
+| 15 | Só havia a sobra que pede mais uma caixa | O segundo momento pergunta quantas ficam **cheias** |
+| 16 | Quilo e grama com mais de um quilo | Dois quilos viram dois mil gramas |
+| 17 | Dias da semana, meses e datas (EF02MA18) | Um clipe novo, "A volta da semana e os meses", e dois desafios |
+| 19 | O zero no meio do número e a passagem do 199 para o 200 | Desafio: montar mil trezentos e cinco |
+| 20 | Conta de cabeça pelo número redondo (EF03MA05) | Desafio: 45 mais 19, saltando 20 e voltando 1 |
+| 22 | A tabuada do 3 e do 4 (EF02MA07, EF03MA07) | As duas entram no vídeo, e a criança monta 4 grupos de 3 |
+| 23 | O triplo e a divisão com sobra (EF02MA08, EF03MA08) | O triplo vira um momento; os dezesseis biscoitos mostram a sobra |
+| 25 | A caixa aberta de mais de um sólido (EF03MA14) | Três planificações, cada uma com o seu sólido |
+| 26 | O nome vértice (EF03MA15) | Entra depois de contar os cantos |
+| 28 | A hora em que algo começou (EF03MA22) | Desafio: voltar o relógio 50 minutos |
+| 29 | Escolher o instrumento de medida (EF03MA17) | Desafio: trena, balança ou relógio |
+| 31 | Ler também a coluna menos votada | Entra no vídeo |
+| 32 | Quadro de linhas e colunas e placas em que só uma é verdadeira | Dois desafios |
+
+**Onde está cada número.** São 79 clipes e 83 momentos de atividade. Os terceiros e quartos momentos se chamam "Agora um desafio" e "Mais um desafio": quem começa agora chega a eles depois de dois momentos com o mesmo assunto.
+
+**Só na tela.** Nenhuma fala, dica ou atividade pede papel, tampinha ou objeto de casa. O recado para a família também sugere voltar ao jogo.
+
+**Simulados.** As questões acima das aulas 19 a 32 continuam sendo 14. Cada uma aponta para a aula que a criança pode rever.
+
+**O que falta gravar.** O clipe `video-17-ideia-1` e as falas que mudaram nas aulas 11, 12, 13, 16, 17, 19, 22, 23, 25, 26, 28, 29 e 31. Os vídeos deste curso ainda não foram produzidos, então nada se perde.

@@ -86,7 +86,7 @@ test('a correção de Computação só aparece após a entrega e diferencia acer
     renderToStaticMarkup(createElement(ComputingAssessmentReview, { view }))
   expect(html(inProgress)).toBe('')
   expect(html(done)).toContain('Resultado do simulado')
-  expect(html(done).replaceAll('<!-- -->', '')).toContain('Acertou 1 de 9 questões.')
+  expect(html(done).replaceAll('<!-- -->', '')).toContain('Acertou 1 de 15 questões.')
   expect(html(done)).toContain('Em branco')
   expect(html(done)).toContain('Para rever')
   expect(html(done)).toContain(workspace.interaction.solution.explanation)

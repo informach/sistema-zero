@@ -44,7 +44,7 @@ test('capacidade esgotada impede nova sala e conserva a existente', async () => 
 
 **Arquivos:** criar `packages/multiplayer/src/application/privacy/{purge,retention}.service.ts`, `tests/integration/privacy-purge.test.ts`, `docs/operacao/multiplayer/{ameacas,privacidade-retencao}.md`; integrar `packages/members/src/application/admin/purge-user-data/purge-user-data.service.ts`, repositório de purge e `learning-owner-lock.ts`, eventos Auth/dispositivos e Hub.
 
-- [ ] Criar teste de exclusão concorrente com criação:
+- [x] Criar teste de exclusão concorrente com criação:
 
 ```ts
 test('excluir conta impede nova sala e revoga dispositivos/convites', async () => {
@@ -56,10 +56,10 @@ test('excluir conta impede nova sala e revoga dispositivos/convites', async () =
 })
 ```
 
-- [ ] Rodar integração; usar lock/fence de conta antes de perfis, outbox de purge, revogação antes da remoção de identidade e segunda varredura após TTL. Tombstone impede ressurreição por evento atrasado/restauração de backup. Não apagar outras pessoas da família por confusão account/profile.
-- [ ] Fixar defaults operacionais para revisão de privacidade: checkpoint de sala encerrada por até 24 h; journal e diagnóstico técnico por 7 dias; convite inválido removido em 24 h; registros minimizados de moderação/auditoria por 90 dias; agregado sem identificação por 13 meses. Denúncia sob investigação pode ter retenção justificada e auditada. Fontes/publicações seguem política própria; não são apagadas por hibernação. Backups devem ter janela documentada e reaplicar tombstones antes de restaurar tráfego.
-- [ ] Revisar riscos de adulto/child, IDOR, convite por força bruta, token em log, WS flood, zip/buffer bomb, schema enorme, JS/Python malicioso e supply chain. Fazer fuzz de frames/parser/ABI, rate limits por conta/IP/sala e redaction automatizada. Nenhuma contagem de QA mistura-se a métricas reais.
-- [ ] Rodar purge/abuso e revisão de privacidade vigente antes da abertura; registrar base e finalidade dos dados, responsáveis e prazos aprovados. Não afirmar conformidade jurídica só pelos testes. Registrar MP-55 e comitar.
+- [x] Rodar integração; usar lock/fence de conta antes de perfis, outbox de purge, revogação antes da remoção de identidade e segunda varredura após TTL. Tombstone impede ressurreição por evento atrasado/restauração de backup. Não apagar outras pessoas da família por confusão account/profile. [Recibo](../../../qa/multiplayer/MP-55-SEGURANCA-20261224.md).
+- [x] Fixar defaults operacionais para revisão de privacidade: checkpoint de sala encerrada por até 24 h; journal e diagnóstico técnico por 7 dias; convite inválido removido em 24 h; registros minimizados de moderação/auditoria por 90 dias; agregado sem identificação por 13 meses. Denúncia sob investigação pode ter retenção justificada e auditada. Fontes/publicações seguem política própria; não são apagadas por hibernação. Backups devem ter janela documentada e reaplicar tombstones antes de restaurar tráfego. [Prazos e roteiro de backup](../../../operacao/multiplayer/privacidade-retencao.md).
+- [x] Revisar riscos de adulto/child, IDOR, convite por força bruta, token em log, WS flood, zip/buffer bomb, schema enorme, JS/Python malicioso e supply chain. Fazer fuzz de frames/parser/ABI, rate limits por conta/IP/sala e redaction automatizada. Nenhuma contagem de QA mistura-se a métricas reais. [Ameaças](../../../operacao/multiplayer/ameacas.md).
+- [ ] Rodar purge/abuso e revisão de privacidade vigente antes da abertura; registrar base e finalidade dos dados, responsáveis e prazos aprovados. Não afirmar conformidade jurídica só pelos testes. Registrar MP-55 e comitar. Base, finalidade, responsáveis e prazos registrados em 24/12/2026; a nova rodada no ambiente da abertura pertence à MP-62.
 
 ## MP-56 · Provas integradas de direitos, corridas e contratos
 

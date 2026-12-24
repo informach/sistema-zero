@@ -1,6 +1,6 @@
 # Aula 15 · Escolher e conferir as quatro operações
 
-Encher grupos iguais e decidir o que fazer com a sobra pelo que a pergunta pede. · Faça você: Toque nas caixas até guardar todas as peças. Depois, outro caso: Agora caixas menores. Toque nelas até guardar todas as peças. · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
+Encher grupos iguais e decidir o que fazer com a sobra pelo que a pergunta pede. · Faça você: Toque nas caixas até guardar todas as peças. Depois, outro caso: Agora caixas de 3. Guarde as peças e descubra quantas caixas ficam cheias. · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/15-operacoes.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 

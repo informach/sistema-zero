@@ -228,7 +228,7 @@ test('contar o que incomodou: basta tocar quem foi; a falha guarda o texto e rep
   const chamadas = servidor(() =>
     cai ? new Response('{}', { status: 503 }) : Response.json({ received: true }, { status: 201 }),
   )
-  const view = render(<ExploradorMeIncomodou viewerId={EU} voz={false} />)
+  const view = render(<ExploradorMeIncomodou viewerId={EU} />)
   const contar = view.getByRole('button', { name: 'Contar para a equipe' }) as HTMLButtonElement
   expect(contar.disabled).toBe(true)
   fireEvent.click(view.getByRole('radio', { name: 'Algo que vi aqui' }))

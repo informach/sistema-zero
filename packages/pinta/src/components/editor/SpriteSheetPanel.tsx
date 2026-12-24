@@ -18,6 +18,8 @@
  * animação é um cartão branco (a escolhida com a borda azul), os quadros têm cantos redondos e o
  * anel azul no escolhido, e as ações são os quadrados claros.
  */
+
+import type { CharacterFace } from '@sistemazero/core/character-face'
 import { creatorBandIsInventor } from '@sistemazero/core/creator-tools'
 import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import type { JSX, ReactNode } from 'react'
@@ -45,7 +47,7 @@ import {
 } from '../../core/project'
 import { shortcut } from '../../core/shortcuts'
 import { flattenCels } from '../../pixel/layers'
-import { paintBitmap } from '../../pixel/render'
+import { paintCharacter } from '../../pixel/render'
 import { VectorFrameSvg } from '../../vector/VectorFrameSvg'
 import { Button } from '../ui/Button'
 import { Dialog } from '../ui/Dialog'
@@ -67,18 +69,20 @@ import { useEditor, useEditorStores, useSession } from './editorContext'
 import { useActionShortcuts } from './useActionShortcuts'
 
 function PixelFrameThumb({
+  face,
   bitmap,
   colors,
 }: {
   /** Já ACHATADO (camadas visíveis); null = quadro sem nada visível. */
+  face?: CharacterFace | undefined
   bitmap: PintaBitmap | null
   colors: readonly string[]
 }): JSX.Element {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   useEffect(() => {
     const canvas = canvasRef.current
-    if (canvas && bitmap) paintBitmap(canvas, bitmap, colors)
-  }, [bitmap, colors])
+    if (canvas && bitmap) return paintCharacter(canvas, bitmap, colors, face)
+  }, [bitmap, colors, face])
   return (
     <canvas
       ref={canvasRef}
@@ -378,11 +382,13 @@ export function SpriteSheetPanel({
                     >
                       {asset.kind === 'pixel-sprite' ? (
                         <PixelFrameThumb
+                          face={asset.carinha}
                           bitmap={flattenCels(frame as PintaPixelFrame, asset.layers)}
                           colors={colors}
                         />
                       ) : (
                         <VectorFrameSvg
+                          face={asset.carinha}
                           width={asset.frameWidth}
                           height={asset.frameHeight}
                           shapes={frame as VectorFrame}

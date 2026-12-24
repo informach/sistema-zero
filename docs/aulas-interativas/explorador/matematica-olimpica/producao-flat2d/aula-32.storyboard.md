@@ -1,6 +1,6 @@
 # Aula 32 · Pistas, pares e verdade
 
-Usar pistas na ordem certa, separar par de ímpar e testar quem fala a verdade. · Faça você: Leia as pistas e descubra o bicho de cada criança. Depois, outro caso: Junte as meias em pares. · Ordem: vídeos 1, 2 e 3 e Faça você (que fecha a aula).
+Usar pistas na ordem certa, separar par de ímpar e testar quem fala a verdade. · Faça você: Leia as pistas e descubra o bicho de cada criança. Depois, outro caso: Junte as meias em pares. No fim, para criar: Complete o quadro. Em cada linha e em cada coluna, cada figura aparece uma vez só. · Ordem: vídeos 1, 2 e 3 e Faça você (que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/32-pistas-pares-e-verdade.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 

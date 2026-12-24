@@ -10,7 +10,11 @@
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: A Selic e a reunião do Copom\n\nReconhecer a Selic como a taxa que serve de referência para os juros e saber que o Copom, do Banco Central, decide a meta dela.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a09-p02"
+      "plannedVideo": "Título: A Selic e o empréstimo\n\nReconhecer a Selic como a taxa básica de juros do Brasil e prever o que acontece com um empréstimo quando ela sobe ou desce.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a09-p02"
+    },
+    {
+      "key": "video-3",
+      "plannedVideo": "Título: Quem decide a Selic\n\nDizer que a meta da Selic é decidida pelo Copom, um grupo do Banco Central, e separar isso do preço que cada loja escolhe.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a09-p03"
     },
     {
       "key": "faca-voce",
@@ -82,15 +86,15 @@
                 "prompt": "Avance a notícia e veja o que a reunião mudou.",
                 "hints": [
                   "Olhe uma linha de cada vez. O número ficou igual?",
-                  "Quem se reúne para decidir os juros?"
+                  "Se o juro fica maior, quem pede emprestado paga mais ou menos?"
                 ],
                 "config": {
                   "mechanic": "aula_exp_financas",
                   "cena": 18,
-                  "depois": "Quem decide a meta da Selic?",
+                  "depois": "A meta da Selic subiu. Pegar dinheiro emprestado costuma ficar como?",
                   "leituras": [
                     "Notícia de brincadeira: o Copom se reuniu, e a meta da Selic subiu. O que a reunião mudou? A Selic ou O preço do pão.",
-                    "A padaria ou O Copom, do Banco Central ou Quem pega emprestado."
+                    "Mais caro ou Mais barato ou De graça."
                   ],
                   "figura": "treasury",
                   "consulta": "Notícia de brincadeira: o Copom se reuniu, e a meta da Selic subiu.",
@@ -105,16 +109,57 @@
                       "Depois. Selic, 12%. Pão, 2 reais. O que a reunião mudou? A Selic ou O preço do pão."
                     ]
                   },
-                  "respostas": ["A padaria", "O Copom, do Banco Central", "Quem pega emprestado"]
+                  "respostas": ["Mais caro", "Mais barato", "De graça"]
                 },
                 "solution": {
                   "mechanic": "aula_exp_financas",
                   "cena": 18,
                   "inicio": [0],
-                  "fim": 1,
+                  "fim": 0,
                   "ajuste": "Compare antes e depois em cada linha. Só uma delas mudou.",
-                  "tente": "A padaria escolhe o preço do pão. E a taxa que é referência para os juros?",
-                  "explanation": "A Selic passou de 10% para 12%, e quem decidiu foi o Copom, um grupo do Banco Central. O preço do pão quem escolhe é a padaria."
+                  "tente": "A Selic é a referência dos juros. Se ela sobe, para onde costumam ir os juros do empréstimo?",
+                  "explanation": "Quando a Selic sobe, os juros dos empréstimos costumam subir também. Quem decide a meta é o Copom, do Banco Central. O preço do pão quem escolhe é a padaria."
+                }
+              }
+            },
+            {
+              "key": "desafio",
+              "title": "Agora um desafio",
+              "rever": "O IPCA mostra os preços, a Selic é a taxa, e o Copom decide a meta dela. Toque num cartão e depois no grupo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Ligue cada nome ao que ele conta.",
+                "hints": [
+                  "O IPCA é o número da cesta.",
+                  "Quem se reúne para decidir é um grupo de pessoas."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 43,
+                  "depois": "A meta da Selic desceu. Pegar dinheiro emprestado costuma ficar…",
+                  "leituras": [
+                    "Três nomes do jornal: um dos preços, um da taxa e um do grupo. Cartões. Copom, IPCA, Selic. Grupos. Cesta de preços, Taxa básica de juros, Grupo que decide.",
+                    "Mais barato ou Mais caro ou De graça."
+                  ],
+                  "figura": "paper",
+                  "consulta": "Três nomes do jornal: um dos preços, um da taxa e um do grupo.",
+                  "painel": {
+                    "tipo": "pares",
+                    "itens": ["Copom", "IPCA", "Selic"],
+                    "destinos": ["Cesta de preços", "Taxa básica de juros", "Grupo que decide"],
+                    "figuras": ["people", "basket", "dial"]
+                  },
+                  "respostas": ["Mais barato", "Mais caro", "De graça"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 43,
+                  "inicio": [2, 0, 1],
+                  "fim": 0,
+                  "ajuste": "Um deles é gente reunida, outro é uma cesta e outro é uma taxa.",
+                  "tente": "Quando a Selic desce, os outros juros costumam ir para o mesmo lado.",
+                  "explanation": "Com a Selic mais baixa, o empréstimo costuma ficar mais barato. De graça ele não fica: ainda tem juro."
                 }
               }
             }
@@ -140,8 +185,8 @@
     },
     {
       "key": "parte-2",
-      "title": "A Selic e a reunião do Copom",
-      "objective": "Reconhecer a Selic como a taxa que serve de referência para os juros e saber que o Copom, do Banco Central, decide a meta dela.",
+      "title": "A Selic e o empréstimo",
+      "objective": "Reconhecer a Selic como a taxa básica de juros do Brasil e prever o que acontece com um empréstimo quando ela sobe ou desce.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,
@@ -153,9 +198,23 @@
       }
     },
     {
+      "key": "parte-3",
+      "title": "Quem decide a Selic",
+      "objective": "Dizer que a meta da Selic é decidida pelo Copom, um grupo do Banco Central, e separar isso do preço que cada loja escolhe.",
+      "intent": "explanation",
+      "blockKeys": ["video-3"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-3"]
+      }
+    },
+    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Descubra o que a cesta de preços mostra e o que a reunião dos juros decide.",
+      "objective": "Descubra o que a cesta de preços mostra e o que muda quando a Selic muda.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

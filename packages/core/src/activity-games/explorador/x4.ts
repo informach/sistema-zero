@@ -256,7 +256,8 @@ const codigo = defineExplorador(
 /**
  * `pecas` peças num montinho e `caixas` caixas vazias onde cabem `cabe`. Tocar numa caixa a enche
  * (até `cabe`); arrastar uma peça leva uma. Uma caixa de cada vez: só abre outra depois de encher a
- * começada. Com todas guardadas, “quantas caixas?” com as `cartas`.
+ * começada. Com todas guardadas, “quantas caixas?” com as `cartas`; com `pergunta: 'cheias'`, “quantas
+ * ficam cheias?” (a sobra não conta).
  */
 const guardarConfig = z
   .strictObject({
@@ -265,6 +266,7 @@ const guardarConfig = z
     pecas: xint(2, 36),
     cabe: xint(2, 5),
     caixas: xint(2, 8),
+    pergunta: z.literal('cheias').optional(),
     cartas: xoptions,
     card: card.optional(),
   })
@@ -280,7 +282,7 @@ const guardarPlay = z
 const guardarSolution = z
   .strictObject({
     mechanic: z.literal('aula_exp_guardar'),
-    /** A menor quantidade de caixas. */
+    /** A menor quantidade de caixas; com `pergunta: 'cheias'`, quantas ficam cheias. */
     caixas: xint(1, 8),
     whys: xporques,
     explanation: xexplanation,
@@ -290,13 +292,17 @@ const guardarSolution = z
 
 /** Quantas caixas são precisas (a sobra também precisa de caixa). */
 export const aulaGuardarCaixas = (pecas: number, cabe: number) => Math.ceil(pecas / cabe)
+const guardarResposta = (config: z.infer<typeof guardarConfig>) =>
+  config.pergunta === 'cheias'
+    ? Math.floor(config.pecas / config.cabe)
+    : aulaGuardarCaixas(config.pecas, config.cabe)
 
 const guardar = defineExplorador(
   { config: guardarConfig, play: guardarPlay, solution: guardarSolution },
   {
     label: 'Aula 15 · Guardar em caixas',
     guide: {
-      skill: 'Dividir com resto: a sobra também precisa de caixa',
+      skill: 'Dividir com resto: a pergunta decide o que fazer com a sobra',
       home: 'Guardem 17 brinquedos em potes onde cabem 3: encham um pote de cada vez. Quantos potes? E os que sobraram, onde vão?',
     },
     configIssue(config) {
@@ -304,13 +310,15 @@ const guardar = defineExplorador(
       if (cartao) return cartao
       const precisa = aulaGuardarCaixas(config.pecas, config.cabe)
       if (precisa > config.caixas) return [['caixas'], 'Faltam caixas para guardar todas.']
-      if (!config.cartas.includes(precisa))
+      if (!config.cartas.includes(guardarResposta(config)))
         return [['cartas'], 'A quantidade de caixas precisa estar nas cartas.']
       return null
     },
     solutionIssue(config, solution) {
-      if (solution.caixas !== aulaGuardarCaixas(config.pecas, config.cabe))
-        return 'A resposta é a menor quantidade de caixas.'
+      if (solution.caixas !== guardarResposta(config))
+        return config.pergunta === 'cheias'
+          ? 'A resposta é a quantidade de caixas cheias.'
+          : 'A resposta é a menor quantidade de caixas.'
       return whysIssue(config.cartas, solution.caixas, solution.whys)
     },
     initialPlay: (config) => ({
@@ -340,22 +348,30 @@ const guardar = defineExplorador(
         )
       const r = play.resposta
       if (r === null)
-        return xnotYet('Todas guardadas! Quantas caixas você usou?', 'Guardou todas.', ['etapa-2'])
+        return xnotYet(
+          config.pergunta === 'cheias'
+            ? 'Todas guardadas! Quantas caixas ficaram cheias?'
+            : 'Todas guardadas! Quantas caixas você usou?',
+          'Guardou todas.',
+          ['etapa-2'],
+        )
       if (r === solution.caixas) return xok(solution.explanation, `Carta ${r}.`)
       // O que desmente a carta treme: a caixa da sobra (contou só as cheias) ou uma vazia.
       const sobra = play.caixas.findIndex((q) => q > 0 && q < config.cabe)
       const vazia = play.caixas.indexOf(0)
       const mostra =
-        r < solution.caixas && sobra >= 0
+        (config.pergunta === 'cheias' ? r > solution.caixas : r < solution.caixas) && sobra >= 0
           ? [`caixa-${sobra}`]
           : r > solution.caixas && r <= config.caixas && vazia >= 0
             ? [`caixa-${vazia}`]
             : []
       return xnotYet(
         porqueDe(solution.whys, r) ??
-          (r < solution.caixas
-            ? 'Conte todas as caixas com peças.'
-            : 'Conte só as caixas com peças.'),
+          (config.pergunta === 'cheias'
+            ? `Conte só as caixas com ${config.cabe} peças.`
+            : r < solution.caixas
+              ? 'Conte todas as caixas com peças.'
+              : 'Conte só as caixas com peças.'),
         `Carta ${r}.`,
         ['etapa-2', `carta-${r}`, ...mostra],
       )

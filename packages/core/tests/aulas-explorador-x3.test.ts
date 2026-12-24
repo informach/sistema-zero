@@ -46,14 +46,14 @@ const invalid = (item: AulaFaiscaMomento, patch: Record<string, unknown>) =>
   expect(() => parseFaiscaGameState(item.config, stateOf(item, patch))).toThrow()
 
 describe('aulas do Explorador, grupo 3 (E10–E13)', () => {
-  test('as quatro aulas têm os dois momentos da aula e, em 10, o de criar', () => {
+  test('as quatro aulas têm os dois momentos da aula e, em 10 e 12, mais um', () => {
     expect(Object.keys(X3_AULAS).map(Number)).toEqual([10, 11, 12, 13])
     const mecanicas = ['aula_exp_caminhos', 'aula_exp_area', 'aula_exp_crescer', 'aula_exp_caixas']
     for (const [i, mechanic] of mecanicas.entries()) {
       const aula = i + 10
       const pair = X3_AULAS[aula]
-      // O terceiro momento (“Agora crie o seu”) usa o quadro do conteúdo do ano.
-      const criar = [10].includes(aula)
+      // O terceiro momento (criar ou o desafio) usa o quadro do conteúdo do ano.
+      const criar = [10, 12].includes(aula)
       expect(pair).toHaveLength(criar ? 3 : 2)
       expect(pair?.[2]?.config.mechanic === 'aula_exp_ano').toBe(criar)
       expect(AULAS_EXPLORADOR[aula]).toBe(pair as never)
@@ -448,45 +448,45 @@ describe('E13 · O pior caso nas caixas', () => {
     invalid(m1, { postas: em(0, 0, 1) })
   })
 
-  test('M2: a 4ª numa caixa cedo é recusada; com 12 todas têm 3; a 13ª abre a pergunta', () => {
-    expect(check(m2, { postas: em(0, 0, 0, 0) })).toMatchObject({
-      feedback: 'Com 4 numa caixa ficou fácil. Espalhe.',
+  test('M2: a 3ª numa caixa cedo é recusada; com 8 todas têm 2; a 9ª abre a pergunta', () => {
+    expect(check(m2, { postas: em(0, 0, 0) })).toMatchObject({
+      feedback: 'Com 3 numa caixa ficou fácil. Espalhe.',
       marks: ['caixa-0', 'espalhar'],
     })
-    const doze = em(0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3)
-    expect(check(m2, { postas: doze })).toMatchObject({
-      feedback: 'Todas com 3. E a próxima peça?',
+    const oito = em(0, 0, 1, 1, 2, 2, 3, 3)
+    expect(check(m2, { postas: oito })).toMatchObject({
+      feedback: 'Todas com 2. E a próxima peça?',
       marks: ['proxima'],
     })
-    const treze = [...doze, { peca: 12, caixa: 2 }]
-    expect(check(m2, { postas: treze })).toMatchObject({
+    const nove = [...oito, { peca: 8, caixa: 2 }]
+    expect(check(m2, { postas: nove })).toMatchObject({
       result: 'not_yet',
-      feedback: 'Quantas peças, no mínimo, garantem 4 numa mesma caixa?',
+      feedback: 'Quantas peças, no mínimo, garantem 3 numa mesma caixa?',
       marks: ['etapa-2'],
     })
-    expect(check(m2, { postas: treze, resposta: 12 })).toMatchObject({
-      feedback: 'Com 12 você deixou todas com 3.',
-      marks: ['etapa-2', 'carta-12'],
+    expect(check(m2, { postas: nove, resposta: 8 })).toMatchObject({
+      feedback: 'Com 8 você deixou todas com 2.',
+      marks: ['etapa-2', 'carta-8'],
     })
-    expect(check(m2, { postas: treze, resposta: 16 })).toMatchObject({
-      feedback: 'Com 16 também dá certo. Será que dá para garantir 4 numa caixa com menos peças?',
+    expect(check(m2, { postas: nove, resposta: 12 })).toMatchObject({
+      feedback: 'Com 12 também dá certo. Será que dá para garantir 3 numa caixa com menos peças?',
     })
-    expect(check(m2, { postas: treze, resposta: 13 })).toMatchObject({
+    expect(check(m2, { postas: nove, resposta: 9 })).toMatchObject({
       result: 'passed',
       feedback:
-        'Isso! Com 12 dá para deixar 3 em cada caixa. A 13ª peça precisa entrar em uma delas.',
+        'Isso! Com 8 dá para deixar 2 em cada caixa. A 9ª peça precisa entrar em uma delas.',
     })
-    invalid(m2, { postas: doze, resposta: 13 })
-    invalid(m2, { postas: [...treze, { peca: 13, caixa: 1 }] })
+    invalid(m2, { postas: oito, resposta: 9 })
+    invalid(m2, { postas: [...nove, { peca: 9, caixa: 1 }] })
   })
 
   test('decide: a peça que passa cedo e a que garante; pôr no limite, não', () => {
     expect(decides(m1, { postas: em(0) }, { postas: em(0, 1) })).toBe(false)
     expect(decides(m1, { postas: em(0) }, { postas: em(0, 0) })).toBe(true)
     expect(decides(m1, { postas: em(0, 1, 2, 3, 4) }, { postas: em(0, 1, 2, 3, 4, 0) })).toBe(true)
-    const doze = em(0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3)
-    const treze = [...doze, { peca: 12, caixa: 0 }]
-    expect(decides(m2, { postas: doze }, { postas: treze })).toBe(true)
-    expect(decides(m2, { postas: treze }, { postas: treze, resposta: 13 })).toBe(true)
+    const oito = em(0, 0, 1, 1, 2, 2, 3, 3)
+    const nove = [...oito, { peca: 8, caixa: 0 }]
+    expect(decides(m2, { postas: oito }, { postas: nove })).toBe(true)
+    expect(decides(m2, { postas: nove }, { postas: nove, resposta: 9 })).toBe(true)
   })
 })

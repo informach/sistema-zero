@@ -1,6 +1,8 @@
 import { and, asc, eq, inArray, sql } from 'drizzle-orm'
 import type { PostgresJsDatabase } from 'drizzle-orm/postgres-js'
+import { RoomRefusal } from '../../../domain/room-refusal'
 import { authorRoomSlots, rooms } from './schema'
+import { isSubjectPurgedError } from './subject-fence'
 
 export type MultiplayerDatabase = PostgresJsDatabase<Record<string, never>>
 type Transaction = Parameters<Parameters<MultiplayerDatabase['transaction']>[0]>[0]
@@ -132,6 +134,10 @@ export async function withRoomTransaction<T>(
     closed = context.closedWithArtifactLease
     try {
       return await work(context)
+    } catch (error) {
+      // MP-55: o gatilho recusou quem foi excluído (lápide); para quem pediu, é espaço proibido.
+      if (isSubjectPurgedError(error)) throw new RoomRefusal('SPACE_FORBIDDEN')
+      throw error
     } finally {
       context.finish()
     }

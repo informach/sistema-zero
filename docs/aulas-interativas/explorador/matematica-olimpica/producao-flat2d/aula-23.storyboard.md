@@ -1,12 +1,12 @@
 # Aula 23 · Repartir, metade, dobro e triplo
 
-Repartir em partes iguais e ligar a divisão à metade, à terça parte, ao dobro e ao triplo. · Faça você: Reparta 12 maçãs em 3 pratos iguais. Depois, outro caso: Reparta 14 estrelas em 2 partes iguais. No fim, para criar: Invente um problema para a conta 20 dividido por 4. · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
+Repartir em partes iguais e ligar a divisão à metade, à terça parte, ao dobro e ao triplo. · Faça você: Reparta 12 maçãs em 3 pratos iguais. Depois, outro caso: Reparta 14 estrelas em 2 partes iguais. No fim, para criar: Monte o triplo de 4: são 3 grupos com 4 maçãs. · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/23-repartir-metade-e-dobro.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
 ## Clipe video-23-ideia · O mesmo tanto para cada um
 
-Duração estimada: 52 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `sala-mesa` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
+Duração estimada: 59 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `sala-mesa` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -16,8 +16,9 @@ Duração estimada: 52 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 | 4 | “Cinco em cada prato.” | detalhe | O 5 aparece em cada prato; embaixo, 15 ÷ 3 = 5. | só a voz da Helena | pratos | mostrar o resultado |
 | 5 | “Repartir é dar o mesmo tanto para cada um.” | detalhe | Um dos três pratos ganha contorno. | só a voz da Helena | outros pratos | nomear a ideia |
 | 6 | “O vezes confere: três pratos de cinco juntam quinze de novo.” | detalhe | Os três pratos se juntam; ao lado, 3 × 5 = 15. | só a voz da Helena | conta de dividir | conferir com o vezes |
-| 7 | “É como dar as cartas de um jogo: uma para cada, até o monte acabar.” | proximo (corte) | Desenho de 2 a 3 s: cartas indo, uma a uma, para três lugares na mesa. | Helena `repouso` (satisfeita) | nada da cena principal | analogia |
-| 8 | “Mostre nos dedos quantos biscoitos ficaram em cada prato.” | conjunto (corte) | Volta à mesa; os pratos parados. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `contar-dedos` (satisfeita), junto com quem assiste | tudo | passar a vez |
+| 7 | “E se fossem dezesseis biscoitos?” | detalhe | Um biscoito a mais aparece ao lado dos três pratos e fica de fora, com contorno. | só a voz da Helena | pratos | mostrar o resto |
+| 8 | “É como dar as cartas de um jogo: uma para cada, até o monte acabar.” | proximo (corte) | Desenho de 2 a 3 s: cartas indo, uma a uma, para três lugares na mesa. | Helena `repouso` (satisfeita) | nada da cena principal | analogia |
+| 9 | “Mostre nos dedos quantos biscoitos ficaram em cada prato.” | conjunto (corte) | Volta à mesa; os pratos parados. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `contar-dedos` (satisfeita), junto com quem assiste | tudo | passar a vez |
 
 **Último quadro:** os três pratos com cinco biscoitos cada, enquanto quem assiste mostra nos dedos.
 

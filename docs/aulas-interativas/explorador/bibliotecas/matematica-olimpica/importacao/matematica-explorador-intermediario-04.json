@@ -2876,7 +2876,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Indo só para a direita e para cima, quantos caminhos curtos levam de A até B?",
-                    "hints": ["Escreva em cada esquina a soma das duas que chegam nela."],
+                    "hints": [
+                      "Cada esquina soma as duas que chegam nela. Comece pelas da borda, que valem 1."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "esquinas",

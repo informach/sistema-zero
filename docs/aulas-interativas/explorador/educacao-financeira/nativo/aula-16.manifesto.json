@@ -13,6 +13,10 @@
       "plannedVideo": "Título: FGC: um escudo com regras\n\nReconhecer o FGC como uma proteção que vale para alguns combinados, até um limite, e saber que a cooperativa de crédito tem outra proteção.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a16-p02"
     },
     {
+      "key": "video-3",
+      "plannedVideo": "Título: O escudo das cooperativas\n\nReconhecer a cooperativa de crédito e separar o FGCoop, que cuida dela, do FGC, que cuida dos bancos.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a16-p03"
+    },
+    {
       "key": "faca-voce",
       "content": {
         "kind": "interactive",
@@ -48,7 +52,8 @@
                   "painel": {
                     "tipo": "pares",
                     "itens": ["Uma fatia da fábrica", "Debênture da fábrica", "CDB do banco"],
-                    "destinos": ["Empréstimo", "Parte da empresa"]
+                    "destinos": ["Empréstimo", "Parte da empresa"],
+                    "figuras": ["share", "factory", "bank"]
                   },
                   "respostas": ["O banco", "A fábrica", "A avó"]
                 },
@@ -88,7 +93,8 @@
                   "painel": {
                     "tipo": "pares",
                     "itens": ["CDB", "Debênture", "Poupança"],
-                    "destinos": ["Com o escudo", "Sem o escudo"]
+                    "destinos": ["Com o escudo", "Sem o escudo"],
+                    "figuras": ["bank", "factory", "pig"]
                   },
                   "respostas": ["Sim, é a mesma vitrine", "Não, precisa ver a regra"]
                 },
@@ -99,7 +105,48 @@
                   "fim": 1,
                   "ajuste": "A regra diz qual cartão fica de fora. Ouça de novo.",
                   "tente": "A debênture estava na mesma vitrine. Ela ganhou o escudo?",
-                  "explanation": "Estar na mesma vitrine não basta. A regra do FGC diz o que fica protegido e até que valor. A cooperativa de crédito tem outro escudo, só dela."
+                  "explanation": "Estar na mesma vitrine não basta. A regra do FGC diz o que fica protegido e até que valor."
+                }
+              }
+            },
+            {
+              "key": "desafio",
+              "title": "Agora um desafio",
+              "rever": "O FGC cuida dos bancos, e o FGCoop cuida das cooperativas de crédito. Toque num cartão e depois no grupo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Que escudo cuida de cada lugar?",
+                "hints": [
+                  "FGCoop lembra o começo de cooperativa.",
+                  "A debênture é de uma empresa. Ela está na regra?"
+                ],
+                "config": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 47,
+                  "depois": "O escudo devolve qualquer valor, sem limite?",
+                  "leituras": [
+                    "O FGC cuida dos bancos. O FGCoop cuida das cooperativas de crédito. Cartões. Conta na cooperativa, Debênture da fábrica, Poupança no banco. Grupos. FGC, FGCoop, Sem escudo.",
+                    "Sim, tudo ou Não, até um limite."
+                  ],
+                  "figura": "shield",
+                  "consulta": "O FGC cuida dos bancos. O FGCoop cuida das cooperativas de crédito.",
+                  "painel": {
+                    "tipo": "pares",
+                    "itens": ["Conta na cooperativa", "Debênture da fábrica", "Poupança no banco"],
+                    "destinos": ["FGC", "FGCoop", "Sem escudo"],
+                    "figuras": ["people", "factory", "bank"]
+                  },
+                  "respostas": ["Sim, tudo", "Não, até um limite"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 47,
+                  "inicio": [1, 2, 0],
+                  "fim": 1,
+                  "ajuste": "Olhe quem guarda o dinheiro: um banco, uma cooperativa ou uma empresa.",
+                  "tente": "Lembre da regra: o escudo tem um tamanho.",
+                  "explanation": "O FGC e o FGCoop devolvem até um limite. Passou dele, o resto fica sem proteção."
                 }
               }
             }
@@ -135,6 +182,20 @@
       "completion": {
         "version": 1,
         "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "parte-3",
+      "title": "O escudo das cooperativas",
+      "objective": "Reconhecer a cooperativa de crédito e separar o FGCoop, que cuida dela, do FGC, que cuida dos bancos.",
+      "intent": "explanation",
+      "blockKeys": ["video-3"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-3"]
       }
     },
     {

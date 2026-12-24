@@ -315,7 +315,7 @@ const TELAS: Record<string, () => ReactNode> = {
     />
   ),
   ajuda: () => <ExploradorPedirAjuda viewerId={EU} voz />,
-  incomodo: () => <ExploradorMeIncomodou viewerId={EU} voz />,
+  incomodo: () => <ExploradorMeIncomodou viewerId={EU} />,
 }
 const montar = TELAS[tela]
 if (!montar) throw Error(`Tela desconhecida: ${tela}`)

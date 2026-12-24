@@ -96,6 +96,43 @@
                   "explanation": "Isso! São 10:45. Com mais 15 minutos completa 60 e chega às 11."
                 }
               }
+            },
+            {
+              "key": "desafio",
+              "title": "Agora um desafio",
+              "rever": "No vídeo: para saber quando uma coisa começou, eu volto no relógio.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "O filme acabou às 4:10 e durou 50 minutos. Volte o relógio até a hora do começo.",
+                "hints": [
+                  "Volte 10 minutos: são 4 horas. De 50, faltam voltar 40.",
+                  "Das 4 horas, volte 40 minutos."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_ano",
+                  "quadro": {
+                    "tipo": "relogio",
+                    "modo": "ponteiros",
+                    "inicio": 250,
+                    "alvo": 200,
+                    "passo": 5,
+                    "mostraAlvo": false
+                  },
+                  "depois": "Agora os segundos: já passaram 45. Quantos faltam para 1 minuto?",
+                  "cartas": ["15 segundos", "45 segundos", "55 segundos"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_ano",
+                  "resposta": 0,
+                  "porques": [
+                    "",
+                    "45 já passaram. Quanto falta para 60?",
+                    "45 mais 55 dá 100. Um minuto tem 60 segundos."
+                  ],
+                  "explanation": "Isso! O filme começou às 3:20. E 45 segundos mais 15 formam 60: um minuto."
+                }
+              }
             }
           ]
         }

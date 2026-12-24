@@ -337,14 +337,18 @@ function BlockScope({
   )
 }
 
+/** A pausa antes de repetir, uma vez, o registro da troca de parte que a rede derrubou. */
+const NOVA_TENTATIVA_MS = 500
+
 /** Chave do layout guardado. Mudou o `defaultSize` dos painéis? SUBA a versão. */
 const SPLIT_LAYOUT_KEY = 'sz:lesson-split:v4'
 
 /** Measure on attachment, including content mounted after a deferred child. The
  * observer follows sidebar and viewport changes; SSR starts in the compact mode. */
-function useLessonContentWidth() {
+function useLessonContentWidth(sectionId: string | undefined) {
   const [width, setWidth] = useState(0)
   const [handleWidth, setHandleWidth] = useState(SPLIT_HANDLE_WIDTH_PX)
+  const remeasure = useRef<(() => void) | null>(null)
   const container = useCallback((element: HTMLDivElement | null) => {
     if (!element) return
     const measure = () => {
@@ -354,10 +358,18 @@ function useLessonContentWidth() {
         setHandleWidth(Number.parseFloat(getComputedStyle(handle).width) || SPLIT_HANDLE_WIDTH_PX)
     }
     measure()
+    remeasure.current = measure
     const observer = new ResizeObserver(measure)
     observer.observe(element)
-    return () => observer.disconnect()
+    return () => {
+      remeasure.current = null
+      observer.disconnect()
+    }
   }, [])
+  // A parte com atividade é mais larga que a de texto, e o observador só avisa no quadro seguinte:
+  // a parte nascia numa coluna só e se dividia à vista (uma piscada). Medida aqui, antes de pintar.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a troca de parte é o gatilho
+  useLayoutEffect(() => remeasure.current?.(), [sectionId])
   return { container, width, handleWidth }
 }
 
@@ -512,6 +524,11 @@ function LessonSectionsContent({
     ),
   )
   const section = sections[index]
+  // As trocas imediatas: a parte na tela, a última que o servidor confirmou e a que falta mandar.
+  const parteNaTela = useRef(selected)
+  const parteConfirmada = useRef(selected)
+  const trocaPendente = useRef<string | null>(null)
+  const enviandoTrocas = useRef<Promise<void> | null>(null)
   useEffect(() => {
     const hash = window.location.hash
     if (!hash.startsWith('#section=') || linkedSection.current === hash) return
@@ -521,8 +538,12 @@ function LessonSectionsContent({
       sections.some((s) => s.id === target) &&
       ((preview && !rehearsal) ||
         !state?.sections.some((s) => s.id === target && s.status === 'locked'))
-    )
+    ) {
+      // Uma troca recusada depois disto volta para cá, e não para a parte da abertura.
+      parteNaTela.current = target
+      parteConfirmada.current = target
       setSelected(target)
+    }
   }, [sections, state, preview, rehearsal])
   const [visited, setVisited] = useState<Set<string>>(
     () =>
@@ -604,10 +625,11 @@ function LessonSectionsContent({
   }, [destination])
   const navigationBusy = useRef(false)
   const lastNavigation = useRef<{ sectionId: string; blockId?: string } | null>(null)
-  const [navigating, setNavigating] = useState(false)
+  // Só a troca que espera a conta trava os botões (e diz o que está guardando).
+  const [navigating, setNavigating] = useState<'jogo' | 'trabalho' | null>(null)
   // ⚠️ ANTES do return antecipado abaixo: hook chamado depois de um `return` roda
   // condicionalmente e desalinha a ordem dos hooks entre renders.
-  const { container, width: contentWidth, handleWidth } = useLessonContentWidth()
+  const { container, width: contentWidth, handleWidth } = useLessonContentWidth(section?.id)
   const registrouAbertura = useRef(false)
   // Abrir a aula REGISTRA a parte em que a criança entrou. A navegação só grava em
   // TRANSIÇÃO, então quem abre e fica na primeira seção nunca criava linha — e é o
@@ -667,6 +689,9 @@ function LessonSectionsContent({
         { 'x-sz-viewer': player?.viewerId ?? '' },
         { keepalive: true },
       ).catch(() => {})
+    trocaPendente.current = null
+    parteNaTela.current = proxima.id
+    parteConfirmada.current = proxima.id
     setSelected(proxima.id)
     setHelpOpen(false)
     setVisited(
@@ -893,79 +918,147 @@ function LessonSectionsContent({
     setDestination(videoBlockId)
     videoControls.current.get(videoBlockId)?.play()
   }
+  // A tela vai para a parte. Vale para a ida e para a volta de uma troca que o servidor recusou.
+  function mostrarParte(next: (typeof sections)[number], blockId?: string) {
+    parteNaTela.current = next.id
+    setSelected(next.id)
+    setHelpOpen(false)
+    setHelp('')
+    setHelpSpoken(false)
+    setHelpStatus('')
+    setHelpThreadId(null)
+    setVisited(
+      (old) =>
+        new Set([
+          ...old,
+          ...next.blockIds,
+          ...(next.workspaceBlockId ? [next.workspaceBlockId] : []),
+        ]),
+    )
+    if (indexMenu.current) indexMenu.current.open = false
+    if (requirementsMenu.current) requirementsMenu.current.open = false
+    setDestination(blockId && blockId !== next.id ? blockId : 'heading')
+  }
+  function registrarParte(sectionId: string, confirm: readonly string[]) {
+    const send = () =>
+      apiSend(
+        `/api/members/lessons/${encodeURIComponent(lesson.id)}/navigation`,
+        'POST',
+        { sectionId },
+        { 'x-sz-viewer': player?.viewerId ?? '' },
+        // `keepalive`: trocar de seção e fechar a aba é comum, e sem isso o
+        // navegador cancela o pedido no unload.
+        { keepalive: true },
+      )
+    return player?.lessonDrafts
+      ? player.lessonDrafts.withSavedDrafts(
+          lesson.id,
+          send,
+          confirm.length > 0 ? { confirm } : { background: true },
+        )
+      : send()
+  }
+  function avisarErroDaTroca(e: unknown) {
+    // Trocar de perfil no meio da aula devolve 409 VIEWER_CHANGED: aqui repetir
+    // NUNCA funciona, então quem fala é o servidor e o botão some. Sem isto a
+    // criança lê "tente novamente" para um erro que só passa reabrindo a aula.
+    if (e instanceof LessonDraftSaveError) {
+      setError(e.viewerChanged ? copy.secoes.perfilMudou : e.message)
+      // Página desatualizada: repetir daria o mesmo erro; o "Atualizar" do editor resolve.
+      setRetryable(!e.viewerChanged && !e.outdated)
+    } else if ((e as { code?: string } | null)?.code === 'VIEWER_CHANGED') {
+      setError((e as { message?: string }).message ?? copy.secoes.perfilMudou)
+      setRetryable(false)
+    } else if ((e as { code?: string } | null)?.code === 'SECTION_LOCKED') {
+      // A parte de agora ainda pede algo (o projeto mudou depois do envio, por exemplo): a
+      // leitura nova traz o motivo para a faixa do rodapé.
+      setError(copy.secoes.confiraAntes)
+      setRetryable(false)
+      player?.refreshAfterLearning?.()
+    } else {
+      setError(copy.secoes.erroAoAbrir)
+      setRetryable(true)
+    }
+  }
+  /**
+   * Manda ao servidor as partes que a tela já abriu, uma por vez. Com vários toques seguidos só a
+   * última importa: o servidor fecha as anteriores ao registrá-la. Recusada, a tela volta para a
+   * última parte confirmada, com o aviso (a menos que a pessoa já tenha saído da recusada).
+   */
+  async function enviarTrocas() {
+    while (trocaPendente.current) {
+      const sectionId = trocaPendente.current
+      trocaPendente.current = null
+      try {
+        await registrarParte(sectionId, []).catch(async (e: unknown) => {
+          // Recusa do servidor (4xx) não muda repetindo. Rede ou servidor fora por um instante:
+          // tenta mais uma vez, calado, antes de tirar a pessoa da parte.
+          const status = (e as { status?: number } | null)?.status ?? 0
+          if ((status >= 400 && status < 500) || trocaPendente.current) throw e
+          await new Promise((resolve) => setTimeout(resolve, NOVA_TENTATIVA_MS))
+          if (trocaPendente.current) throw e
+          await registrarParte(sectionId, [])
+        })
+        parteConfirmada.current = sectionId
+      } catch (e) {
+        // Com uma ida esperando a conta (`navigationBusy`), quem decide é ela, que é mais nova.
+        if (trocaPendente.current || navigationBusy.current || parteNaTela.current !== sectionId)
+          continue
+        const anterior = sections.find((s) => s.id === parteConfirmada.current)
+        if (anterior) mostrarParte(anterior)
+        avisarErroDaTroca(e)
+      }
+    }
+  }
+  /**
+   * ⭐ Trocar de parte é IMEDIATO (24/12/2026): o botão só abre quando o servidor já liberou a
+   * parte, então a tela troca no toque e o registro vai atrás. A única espera é a da parte com
+   * "envio em dia" que esta ida fecha: a edição dela precisa chegar à conta antes do pedido
+   * (inclusive o que ainda está no debounce do editor). Voltar não fecha parte nenhuma.
+   */
   async function navigate(target: number, blockId?: string) {
     const next = sections[target]
     if (!next || locked(next.id) || navigationBusy.current) return
     lastNavigation.current = { sectionId: next.id, blockId }
-    navigationBusy.current = true
-    setNavigating(true)
     setError('')
-    try {
-      // Avançar fecha as partes com "envio em dia" antes do destino: a edição delas precisa
-      // chegar à conta antes deste pedido (inclusive o que ainda está no debounce do editor). O
-      // resto sobe em tentativa, como sempre; voltar não fecha parte nenhuma.
-      if (!preview) {
-        const sendNavigation = () =>
-          apiSend(
-            `/api/members/lessons/${encodeURIComponent(lesson.id)}/navigation`,
-            'POST',
-            { sectionId: next.id },
-            { 'x-sz-viewer': player?.viewerId ?? '' },
-            // `keepalive`: trocar de seção e fechar a aba é comum, e sem isso o
-            // navegador cancela o pedido no unload.
-            { keepalive: true },
+    const confirm = preview
+      ? []
+      : player?.lessonDrafts
+        ? upToDateWorkspaceIds(
+            sections,
+            sections.findIndex((s) => s.id === section?.id),
+            target,
           )
-        if (player?.lessonDrafts)
-          await player.lessonDrafts.withSavedDrafts(lesson.id, sendNavigation, {
-            confirm: upToDateWorkspaceIds(
-              sections,
-              sections.findIndex((s) => s.id === section?.id),
-              target,
-            ),
-          })
-        else await sendNavigation()
-      }
-      setSelected(next.id)
-      setHelpOpen(false)
-      setHelp('')
-      setHelpSpoken(false)
-      setHelpStatus('')
-      setHelpThreadId(null)
-      setVisited(
-        (old) =>
-          new Set([
-            ...old,
-            ...next.blockIds,
-            ...(next.workspaceBlockId ? [next.workspaceBlockId] : []),
-          ]),
-      )
-      if (indexMenu.current) indexMenu.current.open = false
-      if (requirementsMenu.current) requirementsMenu.current.open = false
-      setDestination(blockId && blockId !== next.id ? blockId : 'heading')
+        : []
+    if (confirm.length === 0) {
+      mostrarParte(next, blockId)
+      if (preview) return
+      trocaPendente.current = next.id
+      if (enviandoTrocas.current) return
+      const envio = enviarTrocas().finally(() => {
+        enviandoTrocas.current = null
+      })
+      enviandoTrocas.current = envio
+      return
+    }
+    navigationBusy.current = true
+    setNavigating(confirm.some((id) => blockById.get(id)?.kind === 'studio') ? 'jogo' : 'trabalho')
+    try {
+      // A troca de antes ainda pode estar a caminho: esta é a mais nova e chega por último.
+      if (enviandoTrocas.current) await enviandoTrocas.current
+      await registrarParte(next.id, confirm)
+      parteConfirmada.current = next.id
+      mostrarParte(next, blockId)
     } catch (e) {
-      // Trocar de perfil no meio da aula devolve 409 VIEWER_CHANGED: aqui repetir
-      // NUNCA funciona, então quem fala é o servidor e o botão some. Sem isto a
-      // criança lê "tente novamente" para um erro que só passa reabrindo a aula.
-      if (e instanceof LessonDraftSaveError) {
-        setError(e.viewerChanged ? copy.secoes.perfilMudou : e.message)
-        // Página desatualizada: repetir daria o mesmo erro; o "Atualizar" do editor resolve.
-        setRetryable(!e.viewerChanged && !e.outdated)
-      } else if ((e as { code?: string } | null)?.code === 'VIEWER_CHANGED') {
-        setError((e as { message?: string }).message ?? copy.secoes.perfilMudou)
-        setRetryable(false)
-      } else if ((e as { code?: string } | null)?.code === 'SECTION_LOCKED') {
-        // A parte de agora ainda pede algo (o projeto mudou depois do envio, por exemplo): a
-        // leitura nova traz o motivo para a faixa do rodapé.
-        setError(copy.secoes.confiraAntes)
-        setRetryable(false)
-        player?.refreshAfterLearning?.()
-      } else {
-        setError(copy.secoes.erroAoAbrir)
-        setRetryable(true)
+      // A troca de antes foi recusada durante a espera: a tela não fica numa parte sem registro.
+      if (parteNaTela.current !== parteConfirmada.current) {
+        const anterior = sections.find((s) => s.id === parteConfirmada.current)
+        if (anterior) mostrarParte(anterior)
       }
+      avisarErroDaTroca(e)
     } finally {
       navigationBusy.current = false
-      setNavigating(false)
+      setNavigating(null)
     }
   }
   async function sendHelp(texto = help) {
@@ -1157,7 +1250,7 @@ function LessonSectionsContent({
           <button
             key={s.id}
             type="button"
-            disabled={navigating || locked(s.id)}
+            disabled={navigating !== null || locked(s.id)}
             aria-current={s.id === section.id ? 'step' : undefined}
             onClick={() => navigate(i)}
             className={cn(
@@ -1262,6 +1355,7 @@ function LessonSectionsContent({
       />
       {player?.voiceInput ? (
         <VoiceInputButton
+          teamMessage
           viewerId={player.viewerId}
           context={section ? `${lesson.title} · ${section.title}` : lesson.title}
           value={help}
@@ -1321,7 +1415,7 @@ function LessonSectionsContent({
     <Button
       variant="outline"
       className="sz-lesson-nav-prev"
-      disabled={index === 0 || navigating}
+      disabled={index === 0 || navigating !== null}
       onClick={() => navigate(index - 1)}
     >
       <ArrowLeft className="size-4" />
@@ -1396,13 +1490,26 @@ function LessonSectionsContent({
     <Button
       className="sz-lesson-nav-next"
       disabled={
-        index === sections.length - 1 || navigating || locked(sections[index + 1]?.id ?? '')
+        index === sections.length - 1 ||
+        navigating !== null ||
+        locked(sections[index + 1]?.id ?? '')
       }
+      aria-busy={navigating !== null || undefined}
       aria-describedby={esperaAProfessora ? esperaId : undefined}
       onClick={() => navigate(index + 1)}
     >
-      {copy.secoes.proxima}
-      <ArrowRight className="size-4" />
+      {navigating ? (
+        navigating === 'jogo' ? (
+          copy.secoes.guardandoJogo
+        ) : (
+          copy.secoes.guardandoTrabalho
+        )
+      ) : (
+        <>
+          {copy.secoes.proxima}
+          <ArrowRight className="size-4" />
+        </>
+      )}
     </Button>
   )
   const avisoDeEspera = esperaAProfessora ? (
@@ -1534,7 +1641,9 @@ function LessonSectionsContent({
                           <button
                             key={r.blockId}
                             type="button"
-                            disabled={navigating || Boolean(r.sectionId && locked(r.sectionId))}
+                            disabled={
+                              navigating !== null || Boolean(r.sectionId && locked(r.sectionId))
+                            }
                             className="flex min-h-12 w-full flex-col gap-1 rounded-lg p-3 text-left hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
                             onClick={() => {
                               const target = sections.findIndex((s) => s.id === r.sectionId)

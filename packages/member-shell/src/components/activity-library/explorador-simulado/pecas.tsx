@@ -342,16 +342,21 @@ export function ConteudoDaAlternativa({
   alternativa,
   tamanho,
   fonte,
-}: Readonly<{ alternativa: Alternativa; tamanho: number; fonte: number }>) {
+  largura,
+}: Readonly<{ alternativa: Alternativa; tamanho: number; fonte: number; largura?: number }>) {
   if (alternativa.visual)
     return <AlternativaDesenho visual={alternativa.visual} tamanho={tamanho} />
   const longo = alternativa.label.length > 10
+  const maiorPalavra = Math.max(...alternativa.label.split(' ').map((palavra) => palavra.length))
+  const daLinha = longo ? Math.round(fonte * 0.66) : fonte
+  // No cartão estreito, a palavra mais comprida cabe inteira ("vermelha" não se parte).
+  const letra = largura ? Math.min(daLinha, Math.floor((largura * 1.7) / maiorPalavra)) : daLinha
   return (
     <span
       aria-hidden="true"
       style={{
         ...BALOO,
-        fontSize: longo ? Math.round(fonte * 0.66) : fonte,
+        fontSize: letra,
         lineHeight: 1,
         color: T.noite,
         overflowWrap: 'anywhere',
@@ -377,12 +382,17 @@ export function FraseDaAlternativa({
   )
 }
 
+/** Alternativa em frase não cabe no cartão estreito: a questão usa linhas largas. */
+export const alternativasEmFrase = (alternativas: readonly Alternativa[]) =>
+  alternativas.some((a) => !a.visual && a.label.length > 12)
+
 /** Uma alternativa da questão: tocar marca (e dá para mudar). */
 export function CartaoDaAlternativa({
   alternativa,
   marcada,
   retrato,
   emFrases = false,
+  emFrase,
   disabled,
   onEscolher,
 }: Readonly<{
@@ -391,9 +401,11 @@ export function CartaoDaAlternativa({
   retrato: boolean
   /** A alternativa é uma frase: a linha inteira, e a altura acompanha o texto. */
   emFrases?: boolean
+  emFrase?: boolean
   disabled?: boolean
   onEscolher: () => void
 }>) {
+  const linha = retrato && emFrase && !emFrases
   return (
     <button
       type="button"
@@ -403,20 +415,23 @@ export function CartaoDaAlternativa({
       onClick={onEscolher}
       className="relative flex cursor-pointer items-center active:translate-y-1 disabled:cursor-default"
       style={{
-        width: retrato && !emFrases ? 108 : '100%',
+        width: retrato && !linha && !emFrases ? 108 : '100%',
         ...(emFrases
-          ? { minHeight: retrato ? 64 : 86, textAlign: 'left' as const }
-          : { height: retrato ? 92 : 86 }),
+          ? { minHeight: retrato ? 64 : 86 }
+          : { height: linha ? 58 : retrato ? 92 : 86 }),
         border: 0,
         borderRadius: retrato ? 20 : 24,
         padding: emFrases
           ? retrato
             ? '10px 14px 10px 58px'
             : '12px 20px 12px 84px'
-          : retrato
-            ? 0
-            : '0 16px 0 84px',
-        justifyContent: retrato && !emFrases ? 'center' : 'flex-start',
+          : linha
+            ? '0 10px 0 44px'
+            : retrato
+              ? '20px 4px 0'
+              : '0 16px 0 84px',
+        justifyContent: retrato && !linha && !emFrases ? 'center' : 'flex-start',
+        textAlign: linha || emFrases ? 'left' : undefined,
         background: marcada ? T.marcado : '#fff',
         boxShadow: marcada ? `0 0 0 5px ${T.azul}, 0 7px 0 5px ${T.degrau}` : SOMBRA_BRANCA,
       }}
@@ -427,7 +442,7 @@ export function CartaoDaAlternativa({
         style={{
           ...BALOO,
           left: retrato ? (emFrases ? 12 : 7) : 16,
-          top: emFrases ? '50%' : retrato ? 7 : 19,
+          top: emFrases ? '50%' : linha ? 16 : retrato ? 7 : 19,
           transform: emFrases ? 'translateY(-50%)' : undefined,
           width: retrato ? (emFrases ? 34 : 26) : 48,
           height: retrato ? (emFrases ? 34 : 26) : 48,
@@ -444,8 +459,9 @@ export function CartaoDaAlternativa({
       ) : (
         <ConteudoDaAlternativa
           alternativa={alternativa}
-          tamanho={retrato ? 46 : 58}
+          tamanho={linha ? 40 : retrato ? 46 : 58}
           fonte={retrato ? 30 : 40}
+          largura={retrato && !linha ? 100 : undefined}
         />
       )}
     </button>

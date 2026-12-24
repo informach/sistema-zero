@@ -1,6 +1,6 @@
 {
   "environment": "staging",
-  "checkedAt": "2026-12-24T12:24:21.092Z",
+  "checkedAt": "2026-12-24T12:32:26.705Z",
   "state": "published-for-staging-homologation",
   "courseStatus": "published",
   "courseId": "193809eb-85de-4061-9ace-90a9359e7aab",
@@ -21,11 +21,7 @@
     }
   ],
   "sequentialLock": true,
-  "studioUnlockBlocks": [
-    "sz_cv_andar",
-    "sz_cv_pular",
-    "sz_frame_cv_comecar"
-  ],
+  "studioUnlockBlocks": ["sz_cv_andar", "sz_cv_pular", "sz_frame_cv_comecar"],
   "cover": "../capas/oi-gato/capa-do-curso.jpg",
   "coverSha256": "6665f79d8cc2041ff9bab14bfab5ed22ae17b432f22afc72ab257da9a7680076",
   "materials": {
@@ -37,9 +33,9 @@
       "slug": "aula-1",
       "title": "Oi, Gato!",
       "manifest": "aula-1.manifesto.json",
-      "manifestSha256": "6dd200782aa4169a9b521a575c6588089e58ff06768ed23c077fc25885afa6a7",
+      "manifestSha256": "03066b87e687e60d3e8382d54f32019908b86614a637120223c45921b13abdb0",
       "published": true,
-      "publishedRevision": "c9873307a09d06d936a3a00b4c17c57e289c8519ca8be9402a99e96f29b894b0",
+      "publishedRevision": "1400e9119bb755d232e8e33479fef7e9ea92181f7bdce91565295b6a12218b99",
       "sections": 4,
       "plannedVideos": 4,
       "readyVideos": 4,
@@ -104,6 +100,13 @@
       "sourceErrors": 0,
       "studentNotebook": false
     },
-    "scriptMatching": "Para cada vídeo, a transcrição em português correspondeu melhor ao roteiro previsto do que a qualquer outro dos 36 roteiros da trilha."
-  }
+    "scriptMatching": "Para cada vídeo, a transcrição em português correspondeu melhor ao roteiro previsto do que a qualquer outro dos 36 roteiros da trilha.",
+    "videoFirst": {
+      "sections": 4,
+      "introBlocks": 0,
+      "interactiveUnlockFraction": 0.9,
+      "studioAvailableDuringVideo": true
+    }
+  },
+  "videoBeforeActivity": true
 }

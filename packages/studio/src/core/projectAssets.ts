@@ -56,6 +56,8 @@ export interface ProjectSpriteHitbox {
 export interface ProjectSpriteMeta {
   frameW: number
   frameH: number
+  /** Logical rows per expression bank (normal, feliz, triste, bravo, surpreso). */
+  faceRows?: number
   animations: ProjectSpriteAnim[]
   /** OMITIDA quando o desenho preenche o quadro (payload antigo byte-idêntico). */
   hitbox?: ProjectSpriteHitbox
@@ -393,9 +395,16 @@ export function sanitizeSpriteMeta(raw: unknown): ProjectSpriteMeta | undefined 
     seen.add(name)
     animations.push({ name, from, to, fps, loop: a.loop === true })
   }
-  if (animations.length === 0) return undefined
+  if (animations.length === 0 && !toPositiveInt(r.faceRows)) return undefined
   const hitbox = sanitizeSpriteHitbox(r.hitbox)
-  return { frameW, frameH, animations, ...(hitbox ? { hitbox } : {}) }
+  const faceRows = toPositiveInt(r.faceRows)
+  return {
+    frameW,
+    frameH,
+    animations,
+    ...(faceRows ? { faceRows } : {}),
+    ...(hitbox ? { hitbox } : {}),
+  }
 }
 
 /**
@@ -848,7 +857,7 @@ export function assetMetaManifest(
     if (a?.kind !== 'image' || typeof a.name !== 'string') continue
     const hitbox = a.sprite?.hitbox
     // Named animation is resolved by the engine, so its geometry travels with it.
-    const sprite = a.sprite?.animations.length ? a.sprite : undefined
+    const sprite = a.sprite?.animations.length || a.sprite?.faceRows ? a.sprite : undefined
     if (!a.tilemap && !a.scene && !hitbox && !sprite) continue
     out[a.name] = {
       ...(a.tilemap ? { tilemap: a.tilemap } : {}),

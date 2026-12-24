@@ -3124,7 +3124,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “A Selic e a reunião do Copom” do curso de educação financeira."
+              "Assista à parte de vídeo “A Selic e o empréstimo” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -6140,7 +6140,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Se uma oferta pedir pressa, pare. Confira os custos com um adulto e nunca envie senhas ou códigos.",
+          "Se uma oferta pedir pressa, pare. Some todos os custos com calma e nunca envie senhas ou códigos.",
           "Mostre uma escolha e peça à criança que a mude e confira o resultado."
         ],
         "professionalGuidance": [
@@ -6646,7 +6646,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Banco Central e CVM têm funções diferentes. A Susep supervisiona seguradoras. A Previc acompanha a previdência complementar fechada.",
+          "Banco Central e CVM têm funções diferentes. A Susep supervisiona seguradoras. A Previc cuida de alguns planos de aposentadoria.",
           "Mostre uma escolha e peça à criança que a mude e confira o resultado."
         ],
         "professionalGuidance": [
@@ -8554,7 +8554,7 @@
                           "why": 0
                         }
                       ],
-                      "explanation": "O FGCoop tem regras e limites para créditos elegíveis em cooperativas.",
+                      "explanation": "O FGCoop cuida das cooperativas de crédito. Ele tem regra e tem limite.",
                       "hint": "Identifique primeiro a instituição."
                     }
                   }

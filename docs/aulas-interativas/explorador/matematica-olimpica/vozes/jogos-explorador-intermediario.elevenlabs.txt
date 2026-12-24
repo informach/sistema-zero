@@ -286,7 +286,7 @@
 
 [warm, playful voice] Toque nas esquinas. Cada uma soma as duas que chegam nela. Vá até o B.
 
-[gentle, encouraging voice] Escreva em cada esquina a soma das duas que chegam nela.
+[gentle, encouraging voice] Cada esquina soma as duas que chegam nela. Comece pelas da borda, que valem 1.
 
 [gentle, encouraging voice] Seis é o tamanho de cada caminho, não quantos são.
 

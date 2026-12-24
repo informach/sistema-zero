@@ -48,7 +48,8 @@
                   "painel": {
                     "tipo": "pares",
                     "itens": ["CDB", "Ação", "Título público"],
-                    "destinos": ["Renda fixa", "Renda variável"]
+                    "destinos": ["Renda fixa", "Renda variável"],
+                    "figuras": ["bank", "share", "paper"]
                   },
                   "respostas": ["No CDB", "No título público", "Na B3"]
                 },
@@ -88,7 +89,8 @@
                   "painel": {
                     "tipo": "pares",
                     "itens": ["Ibovespa", "B3"],
-                    "destinos": ["Lugar", "Número"]
+                    "destinos": ["Lugar", "Número"],
+                    "figuras": ["graph", "market"]
                   },
                   "respostas": ["Não, alguma pode ter caído", "Sim, todas subiram"]
                 },

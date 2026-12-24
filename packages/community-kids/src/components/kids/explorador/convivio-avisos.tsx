@@ -361,6 +361,7 @@ function JanelaDaRevisao({
         onOcupado={setFalando}
         viewerId={viewerId}
         voz={voz}
+        paraEquipe
         maximo={900}
       />
       {erro ? <ErroDaPeca>{erro}</ErroDaPeca> : null}

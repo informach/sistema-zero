@@ -595,6 +595,116 @@
   fill: #ffbf65;
   color: #a4532a;
 }
+/* Terceiros momentos das aulas 1, 5, 7, 8, 9 e 12. */
+.ix-regra {
+  display: grid;
+  place-items: center;
+  gap: 4px;
+  padding: 10px 14px;
+  border: 4px solid #b4722d;
+  border-radius: 16px;
+  background: #fff9df;
+  font-weight: 800;
+}
+.ix-regra svg {
+  width: 38px;
+  height: 38px;
+  color: #195290;
+}
+.ix-frota {
+  display: flex;
+  gap: clamp(6px, 2cqw, 18px);
+}
+.ix-frota svg {
+  width: clamp(40px, 12cqw, 78px);
+  height: auto;
+  color: #195290;
+  fill: #fff7d1;
+}
+.ix-clube .ix-desenho > .ix-torres {
+  width: min(68%, 210px);
+}
+.ix-clube .ix-desenho > .ix-pixels {
+  flex: 0 1 auto;
+  width: min(42%, 150px);
+}
+.ix-clube :is([data-cena="aparelhos"], [data-cena="computador"]) .ix-desenho svg {
+  flex: none;
+  width: clamp(30px, 5.4cqw, 56px);
+}
+.ix-clube
+  :is([data-cena="aparelhos"], [data-cena="computador"])
+  .ix-desenho
+  > svg.lucide-arrow-right {
+  width: clamp(14px, 2.4cqw, 26px);
+}
+.ix-clube [data-cena="computador"] .ix-monitor {
+  flex: none;
+  width: auto;
+}
+.ix-pixels rect {
+  fill: #e5364b;
+}
+.ix-pixels rect[data-vazio="true"] {
+  fill: #fff;
+  stroke: #293352;
+  stroke-dasharray: 2 1.4;
+}
+.ix-pacote {
+  display: grid;
+  place-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border: 4px solid #8e4f24;
+  border-radius: 12px;
+  background: #ffe3b0;
+}
+.ix-pacote svg {
+  width: 44px;
+  height: 44px;
+  color: #8e4f24;
+}
+.ix-pacote i {
+  width: 58px;
+  height: 22px;
+  background: repeating-linear-gradient(
+    90deg,
+    #293352 0 3px,
+    #fff 3px 5px,
+    #293352 5px 6px,
+    #fff 6px 10px
+  );
+}
+.ix-data {
+  display: flex;
+  gap: 8px;
+}
+.ix-data span {
+  display: grid;
+  place-items: center;
+  font-size: 0.85em;
+}
+.ix-data b {
+  min-width: 2.4em;
+  padding: 8px 6px;
+  border: 3px solid #395383;
+  border-radius: 12px;
+  background: #fff;
+  font-size: 1.4em;
+  text-align: center;
+}
+.ix-clube .ix-conta-aberta {
+  width: auto;
+  gap: 4px;
+  font-size: 1.05em;
+}
+.ix-par[data-cores="true"] button svg {
+  color: #293352;
+  fill: #3f8cff;
+}
+.ix-par[data-cores="true"] button[data-op="1"] svg {
+  fill: #e5364b;
+}
 /* Aula 10, o mesmo convite em três formatos. */
 .ix-clube .ix-mural {
   display: grid;
@@ -831,11 +941,11 @@
     grid-column: 1 / -1;
     grid-row: 1;
   }
-  .ix-clube[data-cena="sites"] .ix-oficina > :is(.ix-trilha, .ix-escolhas-ouvir, .ix-dupla) {
+  .ix-clube[data-cena="sites"] .ix-oficina > :is(.ix-trilha, .ix-escolhas-ouvir) {
     grid-column: 1;
     grid-row: 2;
   }
-  .ix-clube[data-cena="sites"] .ix-oficina > :is(.ix-escolhas-ouvir, .ix-dupla) {
+  .ix-clube[data-cena="sites"] .ix-oficina > .ix-escolhas-ouvir {
     grid-row: 3;
   }
   .ix-clube[data-cena="sites"] .ix-oficina > :is(.ix-par:not(.ix-editor), .ix-feito) {
@@ -866,7 +976,7 @@
   .ix-clube .ix-oficina > :is(.ix-par:not(.ix-editor), .ix-feito) {
     grid-row: 5;
   }
-  .ix-clube .ix-oficina > :is(.ix-dupla, .ix-ouvir, .ix-escolhas-ouvir) {
+  .ix-clube .ix-oficina > :is(.ix-ouvir, .ix-escolhas-ouvir) {
     grid-row: 6;
   }
   .ix-clube .ix-lab > .ix-escolhas-ouvir {
@@ -911,14 +1021,6 @@
   max-width: 64ch;
   line-height: 1.52;
   font-weight: 650;
-}
-.ix-dupla {
-  width: 100%;
-  padding: 12px;
-  background: #eff9f7;
-  color: #144a43;
-  border-radius: 16px;
-  font-size: 0.91em;
 }
 .ix-livro {
   font-size: 0.88em;

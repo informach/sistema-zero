@@ -1,6 +1,6 @@
 # Aula 11 · Detetives da pesquisa
 
-Objetivo observável: Escolher termos de busca, pesquisar em dois navegadores e comparar sites e sugestões com uma fonte combinada. · BNCC: EF03CO07 · EF02CO05 · Faça você: Como no vídeo: juntar o bicho e o que se quer saber, agora com o coelho. A novidade é achar a página certa e conferir o palpite da máquina. No fim, a mesma pesquisa em dois navegadores e a comparação dos dois sites, lado a lado.
+Objetivo observável: Escolher termos de busca, pesquisar em dois navegadores e comparar sites e sugestões com um livro de quem estuda o assunto. · BNCC: EF03CO07 · EF02CO05 · Faça você: Como no vídeo: juntar o bicho e o que se quer saber, agora com o coelho. A novidade é achar a página certa e conferir o palpite da máquina. No fim, a mesma pesquisa em dois navegadores e a comparação dos dois sites, lado a lado.
 
 Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-11.md). Voz da professora: [aulas-explorador.elevenlabs.txt](../vozes/aulas-explorador.elevenlabs.txt). Acervo e poses: [README](README.md).
 
@@ -11,14 +11,14 @@ Duração estimada: 59 s (pela fala) · Elenco: Helena, Dedé criança · Cenár
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Eu quero saber o que a tartaruga come!” | conjunto | Cantinho de leitura do clube com o computador; ao lado, uma tartaruga num aquário raso; o Dedé fala, olhando para ela. | Dedé `falando` | cantinho | situar |
-| 2 | “um adulto fica junto” | médio da professora | Helena senta ao lado do Dedé, diante da tela. | Helena `apresentar` | tartaruga | pesquisar acompanhado |
+| 2 | “o lugar da pesquisa já está pronto,” | médio da professora | A tela do computador do clube com uma estante de sites já separados; o Dedé diante dela. | Helena `apresentar` | tartaruga | pesquisar com autonomia |
 | 3 | “Primeiro o Dedé escreveu só tartaruga,” | detalhe | A caixa de busca com o desenho de uma tartaruga e a palavra tartaruga. | Dedé `apontar-d` | resto da tela | primeira busca |
 | 4 | “tartaruga de brinquedo, desenho de tartaruga e até um bolo” | detalhe | Três resultados entram um por vez como cartões com figura: o brinquedo, o desenho e o bolo em forma de tartaruga. | Helena `surpresa` | caixa de busca | humor |
 | 5 | “Por que esse bolo não ajuda na nossa pergunta?” | próximo | O cartão do bolo em destaque; os outros parados. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | julgar o resultado |
 | 6 | “A busca não sabe o que a gente quer,” | detalhe | A caixa de busca ganha um ponto de interrogação. | Helena `pensar` | resultados | entender a busca |
 | 7 | “Que palavras você juntaria?” | próximo | Uma caixa de busca vazia pulsa de leve. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | formular a busca |
 | 8 | “Tartaruga e comida!” | detalhe | A figura da tartaruga e a de um prato se encaixam lado a lado na caixa de busca, e chega um cartão com a tartaruga comendo folhas. | Helena `apresentar`; Dedé `comemorar` | resultados | conferir |
-| 9 | “como o guia de animais que eu escolhi.” | detalhe | Um guia de animais com uma tartaruga na capa aparece ao lado da tela. | Helena `apontar-d` | tela | fonte combinada |
+| 9 | “como o guia de animais.” | detalhe | Um guia de animais com uma tartaruga na capa aparece ao lado da tela. | Helena `apontar-d` | tela | conferir a fonte |
 
 **Voz do Dedé:** “Eu quero saber o que a tartaruga come!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 

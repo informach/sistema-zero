@@ -7,6 +7,7 @@ import {
 } from '../../../blockly/extensionWorkspaceData'
 import { ensureBlocklyInitialized } from '../../../blockly/setup'
 import { CENA_STAGE_DATA_KEY } from '../areas'
+import { drawingPoseCount } from '../assetPicture'
 import { FieldCenaWord } from '../blocklyWords'
 import { cenaVivaBlocks } from '../blocks'
 import { CENA_DRAWERS } from '../catalog'
@@ -251,6 +252,20 @@ describe('Trocar pose mostra o próprio personagem (15/12/2026)', () => {
     expect(one).not.toBe(two)
     // As duas poses são figuras diferentes: nenhum número no canto.
     expect(two).not.toContain('<circle cx="40" cy="40"')
+  })
+
+  test('um quadro com cinco expressões mostra apenas a pose normal, inclusive na inclinação', () => {
+    const heroi = drawing({
+      width: 96,
+      height: 480,
+      sprite: { frameW: 96, frameH: 96, faceRows: 1, animations: [] },
+    })
+    expect(drawingPoseCount(heroi)).toBe(1)
+    for (const pose of [1, 2]) {
+      const svg = decode(cenaActorPoseArt('heroi', pose, [heroi]) ?? '')
+      expect(svg).toContain('viewBox="0 0 96 96"')
+      if (pose === 2) expect(svg).toContain('rotate(24 24 24)')
+    }
   })
 
   test('desenho do projeto com quadros: o 1º e o 2º quadro, como no palco', () => {

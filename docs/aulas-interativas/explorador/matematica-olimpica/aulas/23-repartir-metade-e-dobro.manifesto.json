@@ -94,6 +94,42 @@
               }
             },
             {
+              "key": "desafio",
+              "title": "Agora um desafio",
+              "rever": "No vídeo: o que sobra se chama resto.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte o triplo de 4: são 3 grupos com 4 maçãs.",
+                "hints": [
+                  "O triplo junta três grupos iguais.",
+                  "Com 14 maçãs, ponha 4 em cada prato. Quantas ficam de fora?"
+                ],
+                "config": {
+                  "mechanic": "aula_exp_ano",
+                  "quadro": {
+                    "tipo": "grupos",
+                    "figura": "maca",
+                    "grupos": 3,
+                    "cada": 4,
+                    "mexe": "ambos"
+                  },
+                  "depois": "O triplo de 4 é 12. E 14 maçãs em 3 pratos iguais? Qual é o resto?",
+                  "cartas": ["0", "2", "4"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_ano",
+                  "resposta": 1,
+                  "porques": [
+                    "14 tem 2 a mais que 12. Essas ficam de fora.",
+                    "",
+                    "4 é quanto fica em cada prato."
+                  ],
+                  "explanation": "Isso! 3 pratos com 4 usam 12 maçãs. De 14, sobram 2: o resto é 2."
+                }
+              }
+            },
+            {
               "key": "crie-o-seu",
               "title": "Agora crie o seu",
               "rever": "No vídeo: você também pode inventar um problema para a conta.",

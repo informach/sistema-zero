@@ -7000,7 +7000,11 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     return {
       claims,
       issuer,
-      ownProfile: new GetOwnProfileService(profiles, studies),
+      ownProfile: new GetOwnProfileService(
+        profiles,
+        studies,
+        new DrizzleConsentRepository(current().db, () => new Date(), randomUUID),
+      ),
       legacySelect: new SelectProfileService(
         profiles,
         people,
@@ -13806,6 +13810,39 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
         .from(profileConsentDecisions)
         .where(eq(profileConsentDecisions.profileId, fixture.home.profileId)),
     ).toHaveLength(0)
+  })
+
+  test('uma sessão Kids aberta acompanha o aceite e a retirada de voz para recados', async () => {
+    const fixture = await consentFixture()
+    const voice = await consentPolicy('voice_messages')
+    const flow = await publicStudyServices(fixture.home.principalId)
+    const deviceToken = randomBytes(32).toString('base64url')
+    const profileId = fixture.home.profileId
+    await flow.service.create(flow.claims, {
+      profileId,
+      label: 'Tablet da família',
+      durationDays: 7,
+      deviceToken,
+      mode: 'current',
+    })
+    const entered = await flow.service.enter({ deviceToken, profileId })
+    const claims = await flow.issuer.verifyAccessToken(entered.tokens.accessToken)
+    if (!claims) throw new Error('Sessão de estudo ausente')
+    expect((await flow.ownProfile.execute(claims))?.voiceMessagesEnabled).toBe(false)
+    const command = { ...fixture.command, purpose: 'voice_messages' as const, policyId: voice.id }
+    const receipt = await fixture.repository.record(fixture.actor, command)
+    expect(await flow.ownProfile.execute(claims)).toMatchObject({
+      voiceMessagesEnabled: true,
+      voiceInputEnabled: false,
+    })
+    await fixture.repository.record(fixture.actor, {
+      ...command,
+      requestId: randomUUID(),
+      decision: 'withdraw',
+      expectedSequence: 1,
+      replacesDecisionId: receipt.id,
+    })
+    expect((await flow.ownProfile.execute(claims))?.voiceMessagesEnabled).toBe(false)
   })
 
   test('consentimento de voz não autoriza câmera e negativa geral bloqueia uma sessão específica', async () => {

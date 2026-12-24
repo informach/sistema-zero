@@ -11,6 +11,8 @@ import { StudyDeviceManager } from '@/components/familia/parents/study-device-ma
 import type { ArquipelagoDaCrianca, CriancaPagina, LimitesDaCrianca } from '@/lib/crianca-data'
 import { limiteRotulo } from '@/lib/crianca-tempo'
 import type { Read } from '@/lib/home-data'
+import { AutorizacoesAba } from './autorizacoes'
+import { InicioPermissoes } from './inicio-permissoes'
 import { LinhaDaChave, NaoDeuParaLer } from './partes'
 
 /**
@@ -18,7 +20,13 @@ import { LinhaDaChave, NaoDeuParaLer } from './partes'
  * (`manage_consents`) vê o tempo, as chaves e o Arquipélago; quem organiza
  * (`organize_activities`) vê os aparelhos. Quem só organiza vê só os aparelhos.
  */
-export function LimitesAba({ pagina }: { pagina: CriancaPagina }) {
+export function LimitesAba({
+  pagina,
+  onPendentes,
+}: {
+  pagina: CriancaPagina
+  onPendentes: (total: number | null) => void
+}) {
   const { crianca, permissoes } = pagina
   const limites: LimitesDaCrianca = pagina.limites ?? {
     controles: null,
@@ -29,7 +37,7 @@ export function LimitesAba({ pagina }: { pagina: CriancaPagina }) {
   }
   const aparelhos =
     crianca.pendente && permissoes.organiza ? (
-      <section className="sz-card flex flex-col gap-2">
+      <section className="sz-card flex min-w-0 flex-col gap-2 p-5 max-md:p-4">
         <h2 className="sz-h3">Aparelhos</h2>
         <p>Quando o perfil estiver ativo, você poderá autorizar um aparelho para entrar no Kids.</p>
         <Link
@@ -60,23 +68,46 @@ export function LimitesAba({ pagina }: { pagina: CriancaPagina }) {
       aluno={pagina.aluno}
     />
   ) : null
+  const permite = permissoes.decide && pagina.autorizacoes !== null
   if (!limites.controles)
     return (
-      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
-        <div className="flex min-w-0 flex-col gap-5">
-          {aparelhos}
-          {arquipelago}
+      <>
+        {permite ? <AutorizacoesAba onPendentes={onPendentes} pagina={pagina} /> : null}
+        <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+          <div className="flex min-w-0 flex-col gap-5">
+            {aparelhos}
+            {arquipelago}
+          </div>
+          {permissoes.decide ? null : (
+            <p className="sz-flat p-4 text-[0.9rem]">
+              O tempo por dia e as chaves de {crianca.name} ficam com quem decide pela criança. Para
+              mudar, peça ao responsável principal.
+            </p>
+          )}
         </div>
-        {permissoes.decide ? null : (
-          <p className="sz-flat text-[0.9rem]">
-            O tempo por dia e as chaves de {crianca.name} ficam com quem decide pela criança. Para
-            mudar, peça ao responsável principal.
-          </p>
-        )}
-      </div>
+      </>
     )
   return (
     <ChildLimits
+      inicio={
+        permite
+          ? (chaves) => (
+              <AutorizacoesAba
+                onPendentes={onPendentes}
+                pagina={pagina}
+                inicio={(visao, reler, decidir) => (
+                  <InicioPermissoes
+                    pagina={pagina}
+                    chaves={chaves}
+                    visao={visao}
+                    reler={reler}
+                    decidir={decidir}
+                  />
+                )}
+              />
+            )
+          : undefined
+      }
       profileId={crianca.id}
       name={crianca.name}
       readUsage={permissoes.semana}

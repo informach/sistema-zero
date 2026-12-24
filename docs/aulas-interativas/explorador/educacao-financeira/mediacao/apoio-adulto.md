@@ -30,6 +30,12 @@ Objetivo: Pagar com uma cédula maior que o preço, contar o troco a partir do p
 
 Vídeo: `olitef-explorador-fundamentos-a02-p02`.
 
+## O preço na etiqueta
+
+Objetivo: Ler um preço escrito com R$ e vírgula, separando os reais dos centavos.
+
+Vídeo: `olitef-explorador-fundamentos-a02-p03`.
+
 ## O que importa nesta escolha?
 
 Objetivo: Escolher entre o que protege agora e o que pode esperar, perceber a força de um anúncio e ver que a situação muda a escolha.
@@ -42,9 +48,9 @@ Objetivo: Fazer um orçamento simples: anotar o que entrou e o que saiu, juntar 
 
 Vídeo: `olitef-explorador-fundamentos-a03-p02`.
 
-Use sete tampinhas e uma folha com duas colunas desenhadas, uma com seta entrando e outra com seta saindo. Conte que o picolé custou duas e a figurinha, mais três. A criança move cada gasto para a coluna do que saiu; o adulto pode mover segundo a indicação dela. Pergunte quantas saíram ao todo e quantas ficaram. Depois pergunte se dá para comprar um gibi de três.
+Volte ao Faça você desta aula e refaça o segundo momento. Antes de cada toque, diga em voz alta para onde a ficha vai e quantas vão sobrar. Depois confira na carteira.
 
-Devolutiva: Saíram cinco e ficaram duas, então o gibi de três não cabe: falta uma. Para conferir, junte o que saiu com o que ficou; volta a dar sete. Se houver dúvida, conte de novo tocando cada tampinha. Não retire a decisão de quem aprende.
+Devolutiva: O que saiu mais o que ficou dá sempre o que entrou. Se o número não bater, abra o quadro de novo e conte as fichas.
 
 Observar: Junta duas saídas, reconhece o saldo e decide se uma compra cabe, numa situação diferente da do vídeo.
 
@@ -66,7 +72,7 @@ Objetivo: Repartir um grupo em duas partes iguais, reconhecer a metade e ver que
 
 Vídeo: `olitef-explorador-fundamentos-a05-p01`.
 
-Apresente oito marcas e duas divisões: quatro/quatro e três/cinco. Pergunte qual mostra duas metades. Depois mude o total para dez e deixe que escolha uma representação de cinco/cinco.
+Volte ao Faça você desta aula e refaça o primeiro momento. Antes de mover as peças, diga em voz alta quantas vão ficar em cada lado.
 
 Devolutiva: As duas partes da metade têm a mesma quantidade. O número muda quando o todo muda.
 
@@ -102,11 +108,11 @@ Objetivo: Comparar o juro simples, que soma sempre o mesmo, com o juro composto,
 
 Vídeo: `olitef-explorador-fundamentos-a07-p02`.
 
-Use duas faixas de papel com peças. Na de cima, acrescente sempre duas: 2, depois 4, depois 6. Na de baixo, junte um grupo igual ao que já está lá: 2, depois 4, depois 8. Mostre um movimento por vez e, antes de cada um, peça uma previsão de quantas peças vão entrar em cada faixa.
+Volte ao Faça você desta aula e abra as colunas uma por vez. Antes de abrir cada uma, diga em voz alta quantas fichas vão entrar em cada linha.
 
-Devolutiva: No primeiro movimento entram duas nas duas faixas. No segundo, a de cima recebe duas e a de baixo recebe quatro, porque a regra de baixo usa o grupo que já está lá, como a bola de neve.
+Devolutiva: Nos juros simples entra sempre a mesma quantidade. Nos compostos, a conta usa o grupo que já cresceu, como a bola de neve.
 
-Observar: Aponta qual grupo serviu de base e prevê um terceiro movimento; se só copiou, retome a passagem de 4 para 8.
+Observar: Prevê a coluna seguinte e diz qual grupo serviu de base; se só copiou, abre a coluna de novo e compara.
 
 ## Parcelas são um compromisso
 
@@ -126,11 +132,17 @@ Objetivo: Perceber que um preço sozinho não mostra a inflação e reconhecer o
 
 Vídeo: `olitef-explorador-fundamentos-a09-p01`.
 
-## A Selic e a reunião do Copom
+## A Selic e o empréstimo
 
-Objetivo: Reconhecer a Selic como a taxa que serve de referência para os juros e saber que o Copom, do Banco Central, decide a meta dela.
+Objetivo: Reconhecer a Selic como a taxa básica de juros do Brasil e prever o que acontece com um empréstimo quando ela sobe ou desce.
 
 Vídeo: `olitef-explorador-fundamentos-a09-p02`.
+
+## Quem decide a Selic
+
+Objetivo: Dizer que a meta da Selic é decidida pelo Copom, um grupo do Banco Central, e separar isso do preço que cada loja escolhe.
+
+Vídeo: `olitef-explorador-fundamentos-a09-p03`.
 
 ## O PIB: o que foi feito
 
@@ -156,9 +168,9 @@ Objetivo: Escolher onde guardar pelo dia em que o dinheiro vai ser usado e conhe
 
 Vídeo: `olitef-explorador-fundamentos-a11-p02`.
 
-Desenhe duas caixas com fichas e uma faixa de calendário com hoje e mais quatro dias. A caixa A abre a qualquer hora; a caixa B tem um cadeado que só abre no quarto dia. Conte que o dinheiro é para amanhã e pergunte qual caixa serve. Depois mude: o dinheiro só vai ser usado no quinto dia.
+Volte ao Faça você desta aula e avance o calendário um dia por vez. Antes de cada toque, diga em voz alta qual caixa já vai estar aberta.
 
-Devolutiva: Para amanhã, só a caixa A serve, porque a B ainda está trancada. Para o quinto dia, as duas servem, porque o cadeado da B já abriu. Mudar o dia em que se precisa pode mudar a escolha.
+Devolutiva: Quando o dia em que se precisa muda, a escolha pode mudar. A caixa que já abriu é a que dá para usar.
 
 Observar: Usa o dia da necessidade para justificar e percebe que, quando o prazo muda, a comparação muda.
 
@@ -210,6 +222,12 @@ Objetivo: Reconhecer o CDB como um empréstimo para o banco e comparar com o tí
 
 Vídeo: `olitef-explorador-fundamentos-a15-p02`.
 
+## Três títulos da mesma loja
+
+Objetivo: Ligar os nomes Tesouro Prefixado, Tesouro Selic e Tesouro IPCA+ à regra do ganho de cada um.
+
+Vídeo: `olitef-explorador-fundamentos-a15-p03`.
+
 ## Debênture ou pedacinho?
 
 Objetivo: Reconhecer a debênture como empréstimo para uma empresa e separar esse empréstimo do pedacinho da empresa.
@@ -221,6 +239,12 @@ Vídeo: `olitef-explorador-fundamentos-a16-p01`.
 Objetivo: Reconhecer o FGC como uma proteção que vale para alguns combinados, até um limite, e saber que a cooperativa de crédito tem outra proteção.
 
 Vídeo: `olitef-explorador-fundamentos-a16-p02`.
+
+## O escudo das cooperativas
+
+Objetivo: Reconhecer a cooperativa de crédito e separar o FGCoop, que cuida dela, do FGC, que cuida dos bancos.
+
+Vídeo: `olitef-explorador-fundamentos-a16-p03`.
 
 ## Ação: um pedacinho da empresa
 

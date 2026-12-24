@@ -91,7 +91,8 @@
                   "painel": {
                     "tipo": "pares",
                     "itens": ["CDI", "Preço do pão", "IPCA", "Selic"],
-                    "destinos": ["Preços", "Juros"]
+                    "destinos": ["Preços", "Juros"],
+                    "figuras": ["bank", "bread", "basket", "dial"]
                   },
                   "respostas": ["A Selic", "O CDI", "O IPCA"]
                 },

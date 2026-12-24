@@ -54,6 +54,7 @@ Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento
 
 1. **Como no vídeo:** Tire um cubinho de cada lado, até as peças ficarem sozinhas. Rever: “No vídeo: primeiro eu tiro o dois dos dois lados.”
 2. **Agora outro caso:** Cada símbolo esconde um número. Leve um cartão para a estrela. Rever: “No vídeo: comece pela pista mais simples e leve o que descobriu para as outras.”
+3. **Agora um desafio:** Quanto custa cada um? Leia as duas compras e leve cada coisa ao seu preço. Rever: “No vídeo: comece pela pista mais simples e leve o que descobriu para as outras.”
 
 **Verificação da apostila:** Num código, estrela mais estrela mais 6 dá 16. Quanto vale a estrela? Referência para quem acompanha: Tire o 6: sobram 10. Duas estrelas iguais que dão 10: 5 e 5.
 

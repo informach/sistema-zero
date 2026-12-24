@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { PROFILE_REVOCATION_PATH } from '@sistemazero/core/multiplayer/profile-revocation'
+import { SUBJECT_PURGE_PATH } from '@sistemazero/core/multiplayer/subject-purge'
 import type { RoomService } from '../../src/application/rooms/room.service'
 import { RoomOriginPreparing, RoomRefusal } from '../../src/domain/room-refusal'
 import { ROOMS_HTTP_ROUTES } from '../../src/infrastructure/colyseus/server'
@@ -419,6 +420,8 @@ describe('HTTP das salas', () => {
       // 5.5c: o aviso imediato e o repasse ao nó dono.
       [PROFILE_REVOCATION_PATH, 'POST'],
       ['/internal/v1/rooms/:roomId/recheck', 'POST'],
+      // MP-55: a exclusão pedida pelo Members.
+      [SUBJECT_PURGE_PATH, 'POST'],
     ]
     expect([...ROOMS_HTTP_ROUTES].sort()).toEqual(expected.sort())
   })

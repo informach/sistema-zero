@@ -5,6 +5,7 @@ import { BALOO, FONTE_BALOO } from '../games/explorador/m1-pecas'
 import { ExploradorFigura } from './figuras'
 import { type Correcao, faltamTexto, type Questao, type Simulado, textoDosPontos } from './modelo'
 import {
+  alternativasEmFrase,
   Botao3,
   CartaoDaAlternativa,
   ConteudoDaAlternativa,
@@ -263,11 +264,18 @@ export function TelaQuestao({
       />
     </div>
   )
+  const emFrase = alternativasEmFrase(questao.alternativas)
   const alternativas = (
     <div
       role="group"
       aria-label="Alternativas"
-      className={retrato ? 'flex flex-wrap justify-center' : 'flex flex-col'}
+      className={
+        !retrato
+          ? 'flex flex-col'
+          : emFrase
+            ? 'grid grid-cols-[repeat(auto-fit,minmax(230px,1fr))]'
+            : 'flex flex-wrap justify-center'
+      }
       style={{ gap: retrato ? '10px 9px' : 12 }}
     >
       {questao.alternativas.map((alternativa) => (
@@ -277,6 +285,7 @@ export function TelaQuestao({
           marcada={escolha === alternativa.id}
           retrato={retrato}
           emFrases={questao.emFrases}
+          emFrase={emFrase}
           disabled={disabled}
           onEscolher={() => onEscolher(alternativa.id)}
         />
@@ -602,15 +611,18 @@ function AlternativaCorrigida({
   correcao,
   retrato,
   emFrases,
+  emFrase,
 }: Readonly<{
   alternativa: Questao['alternativas'][number]
   correcao: Correcao
   retrato: boolean
   emFrases?: boolean
+  emFrase: boolean
 }>) {
   const certa = alternativa.id === correcao.certa
   const sua = alternativa.id === correcao.escolha
   const tag = certa ? (sua ? 'sua · certa' : 'certa') : sua ? 'sua' : ''
+  const linha = retrato && emFrase && !emFrases
   const corDaTag = certa ? T.verdeEscuro : T.vermelhoEscuro
   const caixa: CSSProperties = {
     background: certa ? T.verdeClaro : sua ? T.vermelhoClaro : '#fff',
@@ -626,10 +638,10 @@ function AlternativaCorrigida({
       className="absolute grid place-items-center"
       style={{
         ...BALOO,
-        left: retrato ? 3 : 12,
-        top: retrato ? 3 : 8,
-        width: retrato ? 18 : 36,
-        height: retrato ? 18 : 36,
+        left: linha ? 8 : retrato ? 3 : 12,
+        top: linha ? 10 : retrato ? 3 : 8,
+        width: linha ? 24 : retrato ? 18 : 36,
+        height: linha ? 24 : retrato ? 18 : 36,
         borderRadius: '50%',
         background: T.tinta,
         color: '#fff',
@@ -667,7 +679,7 @@ function AlternativaCorrigida({
         ) : null}
       </li>
     )
-  if (retrato)
+  if (retrato && !emFrase)
     return (
       <li aria-label={nome} className="flex flex-col items-center gap-[3px]" style={{ width: 62 }}>
         <div
@@ -675,7 +687,7 @@ function AlternativaCorrigida({
           style={{ width: 62, height: 52, borderRadius: 14, ...caixa }}
         >
           {letra}
-          <ConteudoDaAlternativa alternativa={alternativa} tamanho={30} fonte={22} />
+          <ConteudoDaAlternativa alternativa={alternativa} tamanho={30} fonte={22} largura={58} />
         </div>
         <span
           aria-hidden="true"
@@ -696,10 +708,16 @@ function AlternativaCorrigida({
     <li
       aria-label={nome}
       className="relative flex items-center"
-      style={{ height: 52, borderRadius: 16, paddingLeft: 66, paddingRight: 110, ...caixa }}
+      style={{
+        height: linha ? 44 : 52,
+        borderRadius: 16,
+        paddingLeft: linha ? 40 : 66,
+        paddingRight: linha ? 92 : 110,
+        ...caixa,
+      }}
     >
       {letra}
-      <ConteudoDaAlternativa alternativa={alternativa} tamanho={40} fonte={28} />
+      <ConteudoDaAlternativa alternativa={alternativa} tamanho={40} fonte={linha ? 24 : 28} />
       {tag ? (
         <span
           aria-hidden="true"
@@ -730,12 +748,13 @@ export function TelaCorrecao({
   treino: string | null
   onTreinar: (href: string) => void
 }>) {
+  const emFrase = alternativasEmFrase(questao.alternativas)
   const corDaSua = !correcao.escolha ? T.cinza : correcao.acertou ? T.verdeEscuro : T.vermelhoEscuro
   const alternativas = (
     <ul
       aria-label="Alternativas"
       className={
-        retrato && !questao.emFrases
+        retrato && !emFrase && !questao.emFrases
           ? 'm-0 flex list-none justify-between p-0'
           : 'm-0 flex list-none flex-col p-0'
       }
@@ -748,6 +767,7 @@ export function TelaCorrecao({
           correcao={correcao}
           retrato={retrato}
           emFrases={questao.emFrases}
+          emFrase={emFrase}
         />
       ))}
     </ul>

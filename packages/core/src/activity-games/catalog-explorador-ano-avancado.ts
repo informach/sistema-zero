@@ -618,13 +618,13 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
             passo: 5,
             mostraAlvo: false,
           },
-          'Isso! 19:35 mais 25 minutos são 20:00. Mais 5: 20:05.',
+          'Isso! 35 minutos antes eram 19:00. Volte mais 15: 18:45.',
           {
-            depois: 'São 19:35. Que horas serão daqui a meia hora?',
+            depois: 'O filme acabou agora, às 19:35, e durou 50 minutos. A que horas começou?',
             cartas: [
-              ['19:65', 'Depois de 60 minutos, a hora vira.'],
-              ['20:05', ''],
-              ['20:35', 'Isso é daqui a uma hora inteira.'],
+              ['19:00', 'Assim o filme teria 35 minutos. Volte mais 15.'],
+              ['18:45', ''],
+              ['20:25', 'Você andou para a frente. O começo vem antes.'],
             ],
           },
         ),
@@ -767,7 +767,7 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
       ],
       [
         'Jogo dois dados e somo. Por que a soma 7 sai mais que a soma 12?',
-        'Escreva os jeitos de formar cada soma.',
+        'Para dar 7, comece com 1 e 6. Que outros pares dão 7? E para dar 12?',
         rodadaDoAno(
           {
             tipo: 'separar',
@@ -900,18 +900,23 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
         ),
       ],
       [
-        'Junte as 21 estrelas em pares.',
-        'Seis já formam 3 pares sozinhas.',
+        'Complete o quadro. Em cada linha e em cada coluna, cada figura aparece uma vez só.',
+        'Procure uma casa em que só uma figura cabe.',
         rodadaDoAno(
-          { tipo: 'pares', figura: 'estrela', quantos: 21 },
-          'Isso! As 6 novas formam pares entre elas, e a sozinha continua: ímpar mais par dá ímpar.',
           {
-            depois: '21 é ímpar. Se chegarem mais 6, o total fica…',
-            cartas: [
-              ['par', 'As 6 formam pares entre elas. E a que sobrou?'],
-              ['ímpar', ''],
+            tipo: 'latino',
+            figuras: ['sol', 'lua', 'estrela', 'bola'],
+            dadas: [
+              [0, 0],
+              [1, 1],
+              [2, 2],
+              [4, 2],
+              [6, 0],
+              [8, 3],
+              [13, 0],
             ],
           },
+          'Isso! Cada casa que você fechou abriu a próxima. Nada se repete.',
         ),
       ],
       [
@@ -928,7 +933,10 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
                 [3, 'Esses são os jogos de um time só.'],
                 [4, 'Quatro são os times.'],
                 [6, ''],
-                [8, 'Escreva os jogos: A com B, A com C, A com D…'],
+                [
+                  8,
+                  'Conte assim: A joga com B, C e D. B ainda joga com C e D. C ainda joga com D.',
+                ],
                 [12, 'Contou cada jogo duas vezes.'],
               ],
             },

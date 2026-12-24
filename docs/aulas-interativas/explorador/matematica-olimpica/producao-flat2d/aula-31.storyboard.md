@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/31-pesquisa-da-turma.roteiro
 
 ## Clipe video-31-ideia · Da pergunta ao gráfico
 
-Duração estimada: 49 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `praca` · Figurino: Helena `helena-aula`, Debinha criança `debinha-jardineira`
+Duração estimada: 54 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `praca` · Figurino: Helena `helena-aula`, Debinha criança `debinha-jardineira`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -15,7 +15,7 @@ Duração estimada: 49 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 | 3 | “Conte cada resposta uma vez só: contou, marca.” | detalhe | Um cartão ganha um visto e um risquinho aparece na linha do suco; depois outro. | só a voz da Helena | outros cartões | mostrar o jeito de contar |
 | 4 | “Laranja, cinco.” | detalhe | Os três totais aparecem na tabela, um de cada vez. | só a voz da Helena | cartões | contar |
 | 5 | “Agora o gráfico: uma coluna para cada suco, um quadradinho para cada resposta.” | detalhe | As três colunas crescem, quadradinho por quadradinho. | só a voz da Helena | tabela | montar o gráfico |
-| 6 | “A coluna mais alta é a da laranja: é o suco que mais aparece.” | detalhe | A coluna da laranja acende; o título "Suco preferido da turma" aparece em cima. | só a voz da Helena | outras colunas | mostrar o resultado |
+| 6 | “A coluna mais alta é a da laranja: é o suco que mais aparece.” | detalhe | A coluna da laranja acende, e depois a do limão; o título "Suco preferido da turma" aparece em cima. | só a voz da Helena | outras colunas | mostrar o resultado |
 | 7 | “É como arrumar brinquedos em pilhas: na pilha certa, dá para ver de longe qual tem mais.” | proximo (corte) | Desenho de 2 a 3 s: três pilhas de blocos de alturas diferentes. | Helena `repouso` (satisfeita) | nada da cena principal | analogia |
 | 8 | “Mostre nos dedos quantas pessoas escolheram uva.” | conjunto (corte) | Volta à praça; o gráfico parado. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `contar-dedos` (satisfeita), junto com quem assiste | tudo | passar a vez |
 

@@ -53,8 +53,8 @@ const jogar = (r: Rodada, patch: Record<string, unknown>) => {
 }
 
 describe('Explorador: o conteúdo do ano (aulas e paradas 19 a 32)', () => {
-  test('14 aulas novas, os terceiros momentos (6, 9, 10, 21, 22 e 23) e 14 paradas com três rodadas em cada nível', () => {
-    expect(daAula).toHaveLength(34)
+  test('14 aulas novas, os desafios e os momentos de criar e 14 paradas com três rodadas em cada nível', () => {
+    expect(daAula).toHaveLength(47)
     expect(daBiblioteca).toHaveLength(14 * 3 * 3)
     for (const stops of [
       EXPLORADOR_BASICO_STOPS,

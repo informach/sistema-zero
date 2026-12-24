@@ -808,12 +808,12 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "A criança pesquisa em dois navegadores de brincadeira, um por palavras e outro por assunto. O acervo é do próprio jogo. Uma prática extra em navegadores reais exige acompanhamento de um adulto.",
+          "A criança pesquisa em dois navegadores de brincadeira, um por palavras e outro por assunto. O acervo é do próprio jogo. A criança faz tudo sozinha, dentro da página.",
           "Que pistas ajudaram você a achar a resposta nas duas ferramentas?"
         ],
         "professionalGuidance": [
           "Pesquisar em duas ferramentas locais e comparar pistas. O uso de navegadores reais pode ser observado à parte com um adulto.",
-          "A criança pesquisa em dois navegadores de brincadeira, um por palavras e outro por assunto. O acervo é do próprio jogo. Uma prática extra em navegadores reais exige acompanhamento de um adulto.",
+          "A criança pesquisa em dois navegadores de brincadeira, um por palavras e outro por assunto. O acervo é do próprio jogo. A criança faz tudo sozinha, dentro da página.",
           "Que pistas ajudaram você a achar a resposta nas duas ferramentas?"
         ],
         "variants": [
@@ -986,7 +986,7 @@
                 "to": "advanced"
               },
               "status": "reviewed",
-              "rationale": "A criança pesquisa em dois navegadores de brincadeira, um por palavras e outro por assunto. O acervo é do próprio jogo. Uma prática extra em navegadores reais exige acompanhamento de um adulto.",
+              "rationale": "A criança pesquisa em dois navegadores de brincadeira, um por palavras e outro por assunto. O acervo é do próprio jogo. A criança faz tudo sozinha, dentro da página.",
               "objective": "Pesquisar em duas ferramentas locais e comparar pistas. O uso de navegadores reais pode ser observado à parte com um adulto.",
               "prerequisites": ["Apontar ou selecionar uma imagem com apoio, se necessário."],
               "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],

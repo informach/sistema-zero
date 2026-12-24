@@ -20,10 +20,12 @@ export type Preenchimento = 'cheia' | 'contorno' | 'osDois'
 
 export function Miniatura(): JSX.Element {
   const { doc } = useVectorEditor()
+  const face = useEditor((s) => (s.asset.kind === 'vector-sprite' ? s.asset.carinha : undefined))
   return (
     <span className="pin-faisca-miniatura" aria-hidden="true">
       <span style={{ width: '100%', height: '100%' }}>
         <VectorFrameSvg
+          face={face}
           width={doc.width}
           height={doc.height}
           shapes={doc.shapes}

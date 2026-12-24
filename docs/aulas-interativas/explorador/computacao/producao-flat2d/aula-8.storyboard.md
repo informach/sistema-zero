@@ -1,6 +1,6 @@
 # Aula 8 · O caminho do sinal
 
-Objetivo observável: Relacionar a entrada de uma ação à saída produzida pelo aparelho. · BNCC: EF03CO06 · Faça você: Como no vídeo: achar a entrada e a saída, agora para a letra aparecer na placa. A novidade é a saída para os ouvidos.
+Objetivo observável: Relacionar a entrada de uma ação à saída produzida pelo aparelho e dizer quais peças do computador são de entrada e quais são de saída. · BNCC: EF03CO06 · Faça você: Como no vídeo: achar a entrada e a saída, agora para a letra aparecer na placa. A novidade é a saída para os ouvidos. No fim, achar no computador uma peça de entrada e uma de saída.
 
 Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-8.md). Voz da professora: [aulas-explorador.elevenlabs.txt](../vozes/aulas-explorador.elevenlabs.txt). Acervo e poses: [README](README.md).
 
@@ -27,7 +27,7 @@ Duração estimada: 55 s (pela fala) · Elenco: Helena, Dedé criança · Cenár
 
 ## Clipe computacao-explorador-a08-p02 · Para os olhos e os ouvidos
 
-Duração estimada: 58 s (pela fala) · Elenco: Helena, Debinha criança, Zappy · Cenário: `cozinha-do-clube`
+Duração estimada: 53 s (pela fala) · Elenco: Helena, Debinha criança, Zappy · Cenário: `cozinha-do-clube`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -42,10 +42,32 @@ Duração estimada: 58 s (pela fala) · Elenco: Helena, Debinha criança, Zappy 
 | 9 | “Pelo apito!” | conjunto | O micro-ondas apita, as ondas de som chegam à Debinha, e ela se vira. | Debinha `comemorar` | livro | conferir |
 | 10 | “aponte no micro-ondas uma saída para os olhos.” | conjunto | O micro-ondas com a luz e o visor, sem destaque. **Pausa de 3 s.** | Helena `escuta`, boca em repouso | tudo | achar a saída |
 | 11 | “A luz de dentro ou os números do relógio!” | detalhe | A luz e depois o visor ganham contorno. | Helena `apontar-d` | botão | conferir |
-| 12 | “Agora é a sua vez!” | médio da professora | Helena volta ao primeiro plano; ao fundo, a placa do clube apagada e uma campainha. | Helena `apresentar` | placa e campainha | passar a vez |
 
 **Voz do Zappy:** “Resposta de máquina é sempre uma luz acendendo, né?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Termina em:** placa do clube apagada e campainha quieta ao fundo; Helena passa a vez.
+**Termina em:** a luz e os números do micro-ondas acesos, com a Debinha ao lado.
 
 **Acervo usado:** `helena`, `debinha-crianca`, `zappy`; cenário `cozinha-do-clube`; objetos `micro-ondas`, `saquinho-de-pipoca`, `visor-do-micro-ondas`, `icone-olho`, `icone-ouvido`, `ondas-de-som`, `placa-do-clube`, `campainha`.
+
+## Clipe computacao-explorador-a08-p03 · O computador recebe e responde
+
+Duração estimada: 59 s (pela fala) · Elenco: Helena, Dedé criança · Cenário: `mesa-do-computador`
+
+| # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | “alguma coisa entra e alguma coisa sai.” | médio da professora | O diagrama de entrar e sair, pequeno, ao lado da Helena. | Helena `apresentar` | fundo | retomar a parte 2 |
+| 2 | “E no computador do clube?” | conjunto | A mesa do computador com todas as peças; o Dedé sentado diante dela. | Helena `apresentar`; Dedé `repouso` | mesa | situar |
+| 3 | “O teclado manda as letras.” | detalhe | Uma seta sai do teclado e entra no computador; depois, a mesma coisa com o mouse e com o microfone, cada um na sua frase. | Helena `apresentar` | peças de saída | mostrar as entradas |
+| 4 | “São as peças de entrada.” | comparação | Teclado, mouse e microfone ficam juntos, com setas apontando para o computador. | Helena `apresentar` | computador | dar o nome |
+| 5 | “a tela mostra, a caixa de som toca,” | detalhe | Setas saem do computador para a tela, para a caixa de som e para a impressora, uma de cada vez. | Helena `apresentar` | peças de entrada | mostrar as saídas |
+| 6 | “O Dedé vai cantar,” | próximo | O Dedé se ajeita na cadeira e respira fundo; todas as peças ficam apagadas. | Dedé `apresentar` | mesa | nova situação |
+| 7 | “Por qual peça a voz dele entra?” | conjunto | A mesa com as seis peças, tudo parado e sem setas. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | achar a entrada |
+| 8 | “Pelo microfone!” | detalhe | Notas saem do Dedé, passam pelo microfone e entram no computador. | Dedé `comemorar` | outras peças | conferir |
+| 9 | “ela sai por onde?” | conjunto | A mesa com as seis peças e a música guardada na tela, tudo parado. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | achar a saída |
+| 10 | “Pela caixa de som!” | detalhe | As notas saem do computador pela caixa de som, e o Dedé balança a cabeça. | Dedé `comemorar` | outras peças | conferir |
+| 11 | “Se a peça manda para o computador,” | comparação | As três entradas de um lado, as três saídas do outro e o computador no meio. | Helena `apresentar` | computador | guardar a ideia |
+| 12 | “Agora é a sua vez!” | médio da professora | Helena volta ao primeiro plano; ao fundo, a placa do clube apagada e uma campainha. | Helena `apresentar` | placa e campainha | passar a vez |
+
+**Termina em:** placa do clube apagada e campainha quieta ao fundo; Helena passa a vez.
+
+**Acervo usado:** `helena`, `dede-crianca`; cenário `mesa-do-computador`; objetos `computador`, `teclado`, `mouse`, `microfone`, `impressora`, `caixa-de-som`, `diagrama-entra-sai`, `notas-musicais`.

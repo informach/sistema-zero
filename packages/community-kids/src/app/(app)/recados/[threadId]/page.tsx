@@ -1,8 +1,9 @@
 import { redirect } from 'next/navigation'
 import { ExploradorRecadoAberto } from '@/components/kids/explorador/convivio-recados'
 import { bandVisual } from '@/lib/band-visual'
-import { figurasDosRecados, vozDaCrianca } from '@/server/convivio'
+import { figurasDosRecados } from '@/server/convivio'
 import { getAvatarReadonly, listTeacherThreadsReadonly } from '@/server/members'
+import { messageVoiceFor } from '@/server/message-voice'
 import { getKidsPlatformContext } from '@/server/platform-context'
 import { getSession } from '@/server/session'
 import { RecadoThreadClient } from './recado-thread-client'
@@ -26,7 +27,7 @@ export default async function RecadoThreadPage({
   // Falar em vez de escrever (14/10/2026): a escolha dos pais, lida no próprio perfil da
   // criança. Só a criança fala (nunca a sessão de suporte), e só com a fala ligada no servidor.
   const [voiceEnabled, platform] = await Promise.all([
-    vozDaCrianca(session),
+    messageVoiceFor(session),
     getKidsPlatformContext(),
   ])
   const visual = bandVisual(platform.presentationBand)

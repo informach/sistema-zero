@@ -1,12 +1,13 @@
 import { figuras, historia, pecas, respostasDa, rodadaDoAno, textos } from './ano-rodadas'
-import type { AulasFaiscaDoGrupo } from './aulas-tipos'
+import { type AulasExploradorDoGrupo, CRIE_O_SEU, DESAFIO, OUTRO_DESAFIO } from './aulas-tipos'
 
 /**
- * Os dois momentos das aulas 19 a 32 do curso de matemática do Explorador: o conteúdo da BNCC do 2º
+ * Os momentos das aulas 19 a 32 do curso de matemática do Explorador: o conteúdo da BNCC do 2º
  * e do 3º ano e da prova que as aulas 1 a 18 não cobriam (direção de 24/12/2026). O momento 1 é o
  * exemplo do vídeo 2; o momento 2 traz o mesmo assunto com outro material ou outra pergunta.
+ * Os seguintes trazem a pergunta da prova (OBMEP Mirim e Canguru) ou o problema que a criança inventa.
  */
-export const X5_AULAS: AulasFaiscaDoGrupo = {
+export const X5_AULAS: AulasExploradorDoGrupo = {
   // E19 · Números até 1000
   19: [
     {
@@ -33,7 +34,7 @@ export const X5_AULAS: AulasFaiscaDoGrupo = {
       prompt: 'Toque nos números do menor para o maior.',
       hints: [
         'Compare primeiro as centenas.',
-        'Centenas iguais? Compare as dezenas. Depois do 399, todas as casas de 9 viram.',
+        '399 mais 1: 10 unidades viram 1 dezena. E as 10 dezenas, viram o quê?',
       ],
       rever: 'No vídeo: para comparar, comece pela casa que vale mais.',
       ...rodadaDoAno(
@@ -46,6 +47,28 @@ export const X5_AULAS: AulasFaiscaDoGrupo = {
             ['390', 'O 390 vem antes do 399.'],
             ['400', ''],
             ['3910', 'Dez unidades viram 1 dezena. Não escreva o 10 numa casa só.'],
+          ],
+        },
+      ),
+    },
+    // A casa do milhar (EF02MA01 e EF03MA01).
+    {
+      nome: DESAFIO,
+      prompt: 'Monte o número mil trezentos e cinco.',
+      hints: [
+        'Mil é 1 na casa do milhar. Trezentos são 3 centenas.',
+        'Não há dezenas neste número. A casa delas fica com zero.',
+      ],
+      rever: 'No vídeo: o zero guarda a casa que está vazia.',
+      ...rodadaDoAno(
+        { tipo: 'blocos', inicio: [0, 0, 0, 0], alvo: 1305, casas: 4 },
+        'Isso! Dois milhares e 4 dezenas: 2040. Os zeros guardam as casas vazias.',
+        {
+          depois: 'Você montou o 1305. E como se escreve dois mil e quarenta?',
+          cartas: [
+            ['240', 'Faltou o milhar: são dois mil.'],
+            ['2040', ''],
+            ['20040', 'São quatro casas. O 2 fica na casa do milhar.'],
           ],
         },
       ),
@@ -103,6 +126,34 @@ export const X5_AULAS: AulasFaiscaDoGrupo = {
             ['608', 'Oito saltos de 10 são 80, não 8.'],
             ['680', ''],
             ['860', 'Foram 6 saltos de 100, não 8.'],
+          ],
+        },
+      ),
+    },
+    // A conta de cabeça na reta (EF03MA04 e 05).
+    {
+      nome: DESAFIO,
+      prompt: 'Faça 45 mais 19 na reta. Dica: salte 20 e volte 1.',
+      hints: ['Um salto de 20 sai do 45 e chega ao 65.', 'Você andou 1 a mais que 19. Volte 1.'],
+      rever: 'No vídeo: quarenta e cinco mais dezenove: salto vinte e volto um.',
+      ...rodadaDoAno(
+        {
+          tipo: 'reta',
+          min: 40,
+          max: 70,
+          marcas: 5,
+          inicio: 45,
+          alvo: 64,
+          saltos: [20, 1],
+          mostraAlvo: false,
+        },
+        'Isso! 45 mais 30 são 75. Volte 1: 74.',
+        {
+          depois: 'Agora de cabeça: quanto é 45 mais 29?',
+          cartas: [
+            ['64', 'Esse é 45 mais 19. Agora salte 30 e volte 1.'],
+            ['74', ''],
+            ['75', 'Você saltou 30. Falta voltar 1.'],
           ],
         },
       ),
@@ -230,21 +281,21 @@ export const X5_AULAS: AulasFaiscaDoGrupo = {
       ),
     },
     {
-      prompt: 'Monte 3 grupos com 10 estrelas em cada um.',
+      prompt: 'Monte 4 grupos com 3 estrelas em cada um.',
       hints: [
-        'Conte de 10 em 10, uma vez por fileira.',
+        'Conte de 3 em 3, uma vez por fileira.',
         'Vire as fileiras de lado: a quantidade de estrelas mudou?',
       ],
       rever: 'No vídeo: trocar a ordem não muda o total.',
       ...rodadaDoAno(
-        { tipo: 'grupos', figura: 'estrela', grupos: 3, cada: 10, mexe: 'ambos' },
-        'Isso! 3 vezes 10 e 10 vezes 3 dão 30. A ordem muda, o total não.',
+        { tipo: 'grupos', figura: 'estrela', grupos: 4, cada: 3, mexe: 'ambos' },
+        'Isso! 4 vezes 3 e 3 vezes 4 dão 12. A ordem muda, o total não.',
         {
-          depois: 'Três vezes 10 são 30. E 10 vezes 3?',
+          depois: 'Quatro vezes 3 são 12. E 3 vezes 4?',
           cartas: [
-            ['13', 'Esse é 10 mais 3.'],
-            ['30', ''],
-            ['103', 'Não junte os algarismos. Pense em 10 grupos de 3.'],
+            ['7', 'Esse é 3 mais 4. São 3 grupos de 4.'],
+            ['12', ''],
+            ['16', 'Esse é 4 vezes 4. Aqui são 3 grupos.'],
           ],
         },
       ),
@@ -324,8 +375,31 @@ export const X5_AULAS: AulasFaiscaDoGrupo = {
         },
       ),
     },
+    // O triplo e a divisão com sobra (EF03MA08 e 09).
+    {
+      nome: DESAFIO,
+      prompt: 'Monte o triplo de 4: são 3 grupos com 4 maçãs.',
+      hints: [
+        'O triplo junta três grupos iguais.',
+        'Com 14 maçãs, ponha 4 em cada prato. Quantas ficam de fora?',
+      ],
+      rever: 'No vídeo: o que sobra se chama resto.',
+      ...rodadaDoAno(
+        { tipo: 'grupos', figura: 'maca', grupos: 3, cada: 4, mexe: 'ambos' },
+        'Isso! 3 pratos com 4 usam 12 maçãs. De 14, sobram 2: o resto é 2.',
+        {
+          depois: 'O triplo de 4 é 12. E 14 maçãs em 3 pratos iguais? Qual é o resto?',
+          cartas: [
+            ['0', '14 tem 2 a mais que 12. Essas ficam de fora.'],
+            ['2', ''],
+            ['4', '4 é quanto fica em cada prato.'],
+          ],
+        },
+      ),
+    },
     // Inventar o problema (a BNCC pede resolver e elaborar), com os pedaços na tela.
     {
+      nome: CRIE_O_SEU,
       prompt: 'Invente um problema para a conta 20 dividido por 4.',
       hints: ['Primeiro, o total que vai ser repartido.', 'Pergunte quanto cada um ganha.'],
       rever: 'No vídeo: você também pode inventar um problema para a conta.',
@@ -650,6 +724,35 @@ export const X5_AULAS: AulasFaiscaDoGrupo = {
         },
       ),
     },
+    // Descobrir a hora de começo (EF02MA19, EF03MA22 e 23; pergunta clássica do Canguru).
+    {
+      nome: DESAFIO,
+      prompt: 'O filme acabou às 4:10 e durou 50 minutos. Volte o relógio até a hora do começo.',
+      hints: [
+        'Volte 10 minutos: são 4 horas. De 50, faltam voltar 40.',
+        'Das 4 horas, volte 40 minutos.',
+      ],
+      rever: 'No vídeo: para saber quando uma coisa começou, eu volto no relógio.',
+      ...rodadaDoAno(
+        {
+          tipo: 'relogio',
+          modo: 'ponteiros',
+          inicio: 250,
+          alvo: 200,
+          passo: 5,
+          mostraAlvo: false,
+        },
+        'Isso! O filme começou às 3:20. E 45 segundos mais 15 formam 60: um minuto.',
+        {
+          depois: 'Agora os segundos: já passaram 45. Quantos faltam para 1 minuto?',
+          cartas: [
+            ['15 segundos', ''],
+            ['45 segundos', '45 já passaram. Quanto falta para 60?'],
+            ['55 segundos', '45 mais 55 dá 100. Um minuto tem 60 segundos.'],
+          ],
+        },
+      ),
+    },
   ],
   // E29 · Litro, quilo e metro
   29: [
@@ -685,7 +788,8 @@ export const X5_AULAS: AulasFaiscaDoGrupo = {
         'Compare o fim das duas fitas. Elas precisam terminar juntas.',
         'Some os centímetros das fitas que você pôs.',
       ],
-      rever: 'No vídeo: 1 centímetro são 10 milímetros.',
+      rever:
+        'No vídeo: vinte e cinco, cinquenta, setenta e cinco, cem. Quatro pedaços formam um metro.',
       ...rodadaDoAno(
         {
           tipo: 'medidas',
@@ -705,6 +809,40 @@ export const X5_AULAS: AulasFaiscaDoGrupo = {
         },
       ),
     },
+    // O instrumento e a unidade de cada medida (EF02MA16, EF03MA18 e 19).
+    {
+      nome: DESAFIO,
+      prompt: 'Com o que eu meço? Leve cada medida ao instrumento certo.',
+      hints: [
+        'Uma coisa curta cabe na régua. O chão da sala é comprido.',
+        'O peso vai na balança. O tempo aparece no relógio.',
+      ],
+      rever: 'No vídeo: para uma sala, uso a trena: é uma fita comprida de medir.',
+      ...rodadaDoAno(
+        {
+          tipo: 'separar',
+          itens: textos('o chão da sala', 'o peso da maçã', 'um lápis', 'o tempo da corrida'),
+          destinos: textos('régua', 'trena', 'balança', 'relógio'),
+          unico: true,
+        },
+        'Isso! O lápis é curto: régua e centímetros. A sala é comprida: trena e metros.',
+        {
+          certo: [1, 2, 0, 3],
+          porItem: [
+            'A régua é curta demais para a sala.',
+            'Peso não se mede com régua. Que instrumento pesa?',
+            'O lápis é curto. Qual instrumento é do tamanho dele?',
+            'Tempo se mede em minutos e segundos.',
+          ],
+          depois: 'Um lápis novo mede perto de 18…',
+          cartas: [
+            ['milímetros', 'Isso é menor que o seu dedo.'],
+            ['centímetros', ''],
+            ['metros', '18 metros é mais alto que uma casa.'],
+          ],
+        },
+      ),
+    },
   ],
   // E30 · Vai sair? A chance
   30: [
@@ -717,7 +855,7 @@ export const X5_AULAS: AulasFaiscaDoGrupo = {
       rever: 'No vídeo: mais chance não quer dizer certeza.',
       ...rodadaDoAno(
         { tipo: 'saco', cores: ['azul', 'vermelho'], total: 6, regra: 'mais', cor: 0 },
-        'Isso! Há só 1 vermelha entre 5 azuis: é pouco provável, mas pode acontecer.',
+        'Isso! Mais azuis no saco, mais chance de sair azul. Com 1 vermelha entre 5 azuis, ela é pouco provável, mas pode sair.',
         {
           depois: 'Num saco com 5 azuis e 1 vermelha, sair vermelha é…',
           cartas: [
@@ -768,15 +906,15 @@ export const X5_AULAS: AulasFaiscaDoGrupo = {
         {
           tipo: 'pesquisa',
           categorias: figuras('maca', 'banana', 'uva'),
-          respostas: respostasDa([6, 4, 2]),
+          respostas: respostasDa([7, 4, 2]),
         },
-        'Isso! 6 menos 2 dá 4: são 4 crianças a mais.',
+        'Isso! 7 menos 2 dá 5: são 5 crianças a mais.',
         {
           depois: 'Quantas crianças escolheram maçã a mais que uva?',
           cartas: [
-            ['4', ''],
-            ['6', 'Seis é o total da maçã. A pergunta é quantas a mais.'],
-            ['8', 'Você juntou as duas colunas.'],
+            ['5', ''],
+            ['7', 'Sete é o total da maçã. A pergunta é quantas a mais.'],
+            ['9', 'Você juntou as duas colunas.'],
           ],
         },
       ),
@@ -857,6 +995,57 @@ export const X5_AULAS: AulasFaiscaDoGrupo = {
           cartas: [
             ['par', 'Num número par não sobra ninguém.'],
             ['ímpar', ''],
+          ],
+        },
+      ),
+    },
+    // Linhas e colunas sem repetir (pergunta clássica do Canguru).
+    {
+      nome: DESAFIO,
+      prompt: 'Complete o quadro. Em cada linha e em cada coluna, cada figura aparece uma vez só.',
+      hints: [
+        'Procure uma linha ou uma coluna em que só falte uma figura.',
+        'A primeira coluna já tem sol e lua. O que falta nela?',
+      ],
+      rever: 'No vídeo: cada pista tirou um lugar, até sobrar um só.',
+      ...rodadaDoAno(
+        {
+          tipo: 'latino',
+          figuras: ['sol', 'lua', 'estrela'],
+          dadas: [
+            [0, 0],
+            [3, 1],
+            [7, 0],
+          ],
+        },
+        'Isso! Você começou pela coluna em que só faltava uma figura. Nada se repete.',
+      ),
+    },
+    // Quem fala a verdade (pergunta clássica da OBMEP).
+    {
+      nome: OUTRO_DESAFIO,
+      prompt: 'A bola está numa destas caixas. Só uma placa é verdadeira. Leia as três.',
+      hints: [
+        'Suponha uma caixa. Depois confira as três placas.',
+        'Se mais de uma placa for verdadeira, a bola não está ali.',
+      ],
+      rever: 'No vídeo: suponha um caso, confira todas as frases e veja se combina.',
+      ...rodadaDoAno(
+        {
+          tipo: 'mostra',
+          itens: textos(
+            'Vermelha: a bola não está aqui.',
+            'Azul: a bola está aqui.',
+            'Verde: a bola não está na azul.',
+          ),
+        },
+        'Isso! Com a bola na vermelha, só a placa verde é verdadeira.',
+        {
+          depois: 'Em que caixa está a bola?',
+          cartas: [
+            ['na vermelha', ''],
+            ['na azul', 'A vermelha e a azul seriam verdadeiras: são duas.'],
+            ['na verde', 'A vermelha e a verde seriam verdadeiras: são duas.'],
           ],
         },
       ),

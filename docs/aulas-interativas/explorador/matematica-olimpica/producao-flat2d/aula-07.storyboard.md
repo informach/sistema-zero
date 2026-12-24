@@ -1,6 +1,6 @@
 # Aula 7 · Contar com organização
 
-Montar todas as combinações numa tabela, linha por linha, e tirar só a que não vale. · Faça você: Quantos pares de símbolo e moldura dá para fazer? Monte cada um na tabela. Depois, outro caso: O par do cadeado não pode. Monte todos os outros pares. · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
+Montar todas as combinações numa tabela, linha por linha, e tirar só a que não vale. · Faça você: Quantos pares de símbolo e moldura dá para fazer? Monte cada um na tabela. Depois, outro caso: O par do cadeado não pode. Monte todos os outros pares. No fim, para criar: Você tem uma nota de 2, uma de 5 e uma de 10. Que preços dá para pagar sem troco? · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/07-contagem-inicial.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 

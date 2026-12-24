@@ -311,6 +311,7 @@ export function CaixaComFala({
   onOcupado,
   viewerId,
   voz,
+  paraEquipe = false,
   linhas = 3,
   maximo = 1000,
   disabled = false,
@@ -325,6 +326,8 @@ export function CaixaComFala({
   onOcupado?: (ocupado: boolean) => void
   viewerId: string
   voz: boolean
+  /** O texto vai para a equipe: vale a "Voz para recados" da família, não o ditado pessoal. */
+  paraEquipe?: boolean
   linhas?: number
   maximo?: number
   disabled?: boolean
@@ -350,6 +353,7 @@ export function CaixaComFala({
         />
         {voz ? (
           <VoiceInputButton
+            teamMessage={paraEquipe}
             className={cn('cv-falar', linhas > 1 && 'cv-falar--alto')}
             viewerId={viewerId}
             value={valor}

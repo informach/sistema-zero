@@ -25,7 +25,7 @@ desenho no Pinta", que entra na trilha à mão, antes dos 7.
 | 4. O som da estrela | `criacao-de-jogos-faisca-a03-p04` | Criar o grupo Encostar e fazer o gato tocar um som quando chegar à estrela. |
 | 5. O sorriso do gato | `criacao-de-jogos-faisca-a03-p05` | Acrescentar uma carinha na chegada, testar o jogo e enviar o projeto. |
 
-Aula 1 · O caminho do gato (partes 1 a 3). Aula 2 · A festa da chegada (partes 4 e 5). A primeira aula começa com a mesa vazia. As outras continuam o mesmo projeto; se a criança não tiver o dela, ele já vem como a aula anterior terminou. Só a última parte pede envio. Cada parte termina com um resultado no palco. O bloco "Conheça a aula" entra na parte 2 (tema botoes).
+Aula 1 · O caminho do gato (partes 1 a 3). Aula 2 · A festa da chegada (partes 4 e 5). A primeira aula começa com a mesa vazia. As outras continuam o mesmo projeto; se a criança não tiver o dela, ele já vem como a aula anterior terminou. Só a última parte pede envio. Cada parte termina com um resultado no palco.
 
 ## O que está pronto
 

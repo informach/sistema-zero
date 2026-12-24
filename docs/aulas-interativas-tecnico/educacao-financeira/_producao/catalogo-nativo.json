@@ -182,6 +182,14 @@
           "plannedPoster": "capas-das-aulas/aula-02-parte-02.png"
         },
         {
+          "lessonSlug": "educacao-financeira-explorador-aula-2",
+          "videoKey": "video-3",
+          "partKey": "olitef-explorador-fundamentos-a02-p03",
+          "title": "O preço na etiqueta",
+          "topic": "cedulas",
+          "plannedPoster": "capas-das-aulas/aula-02-parte-03.png"
+        },
+        {
           "lessonSlug": "educacao-financeira-explorador-aula-3",
           "videoKey": "video-1",
           "partKey": "olitef-explorador-fundamentos-a03-p01",
@@ -289,9 +297,17 @@
           "lessonSlug": "educacao-financeira-explorador-aula-9",
           "videoKey": "video-2",
           "partKey": "olitef-explorador-fundamentos-a09-p02",
-          "title": "A Selic e a reunião do Copom",
+          "title": "A Selic e o empréstimo",
           "topic": "selic",
           "plannedPoster": "capas-das-aulas/aula-09-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-explorador-aula-9",
+          "videoKey": "video-3",
+          "partKey": "olitef-explorador-fundamentos-a09-p03",
+          "title": "Quem decide a Selic",
+          "topic": "selic",
+          "plannedPoster": "capas-das-aulas/aula-09-parte-03.png"
         },
         {
           "lessonSlug": "educacao-financeira-explorador-aula-10",
@@ -390,6 +406,14 @@
           "plannedPoster": "capas-das-aulas/aula-15-parte-02.png"
         },
         {
+          "lessonSlug": "educacao-financeira-explorador-aula-15",
+          "videoKey": "video-3",
+          "partKey": "olitef-explorador-fundamentos-a15-p03",
+          "title": "Três títulos da mesma loja",
+          "topic": "titulos-publicos",
+          "plannedPoster": "capas-das-aulas/aula-15-parte-03.png"
+        },
+        {
           "lessonSlug": "educacao-financeira-explorador-aula-16",
           "videoKey": "video-1",
           "partKey": "olitef-explorador-fundamentos-a16-p01",
@@ -404,6 +428,14 @@
           "title": "FGC: um escudo com regras",
           "topic": "garantias",
           "plannedPoster": "capas-das-aulas/aula-16-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-explorador-aula-16",
+          "videoKey": "video-3",
+          "partKey": "olitef-explorador-fundamentos-a16-p03",
+          "title": "O escudo das cooperativas",
+          "topic": "garantias",
+          "plannedPoster": "capas-das-aulas/aula-16-parte-03.png"
         },
         {
           "lessonSlug": "educacao-financeira-explorador-aula-17",

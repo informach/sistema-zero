@@ -28,7 +28,9 @@ type DoAno = Extract<FaiscaGameConfig, { mechanic: 'aula_exp_ano' }>
 const CARTAS = '[aria-label="Respostas"]'
 const doCurso: Rodada[] = Object.entries(AULAS_EXPLORADOR).flatMap(([aula, momentos]) =>
   momentos.flatMap((m, i) =>
-    m.config.mechanic === 'aula_exp_ano' ? [{ nome: `aula ${aula}.${i + 1}`, ...m }] : [],
+    m.config.mechanic === 'aula_exp_ano'
+      ? [{ nome: `aula ${aula}.${i + 1}`, config: m.config, solution: m.solution }]
+      : [],
   ),
 )
 const daBiblioteca = (nivel: string, jogos: typeof EXPLORADOR_BASICO_ACTIVITIES): Rodada[] =>
@@ -167,6 +169,19 @@ async function jogar({ nome, config, solution }: Rodada) {
     case 'pares':
       await vezes(alvo[0] ?? 0, 'Formar um par')
       break
+    case 'latino': {
+      const lado = quadro.figuras.length
+      const prontas = quadro.dadas.map(([casa]) => casa)
+      const escolher = botoes()
+        .map((b) => b.getAttribute('aria-label') ?? '')
+        .filter((l) => l.startsWith('Escolher: '))
+      for (const [casa, n] of alvo.entries()) {
+        if (prontas.includes(casa)) continue
+        await toque(escolher[n] ?? '')
+        await toque(`Linha ${Math.floor(casa / lado) + 1}, coluna ${(casa % lado) + 1}: vazia`)
+      }
+      break
+    }
     case 'separar': {
       const nomes = [...container.querySelectorAll('[data-fg-drop="-1"] button')].map(
         (b) => b.getAttribute('aria-label') ?? '',
@@ -246,7 +261,7 @@ async function jogar({ nome, config, solution }: Rodada) {
 }
 
 test('as aulas 19 a 32 e os terceiros momentos jogam só com toques', async () => {
-  expect(doCurso).toHaveLength(34)
+  expect(doCurso).toHaveLength(47)
   for (const r of doCurso) await jogar(r)
 }, 60_000)
 

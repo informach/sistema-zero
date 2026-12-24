@@ -3,16 +3,19 @@ import { card, cardSolution } from '../comum'
 import { defineExplorador, xexplanation, xint, xnotYet, xok, xshortText, xunique } from './base'
 
 const mechanic = z.literal('aula_exp_financas')
-const cena = xint(1, 38)
+const cena = xint(1, 47)
 const nomes = z.array(xshortText).min(2).max(3).refine(xunique).readonly()
 const par = z.tuple([xshortText, xshortText]).readonly()
 const linha = z.array(xshortText).min(3).max(4).readonly()
+const figura = z.string().regex(/^[a-zA-Z]{1,30}$/)
 const painel = z.discriminatedUnion('tipo', [
   z.strictObject({ tipo: z.literal('moedas'), total: xint(2, 10), lados: par }),
   z.strictObject({
     tipo: z.literal('pares'),
     itens: z.array(xshortText).min(2).max(4).refine(xunique).readonly(),
     destinos: nomes,
+    /** Desenho de cada cartão, na ordem de `itens`. */
+    figuras: z.array(figura).min(2).max(4).optional(),
   }),
   z.strictObject({
     tipo: z.literal('quadro'),
@@ -28,7 +31,7 @@ const config = z
     mechanic,
     cena,
     painel,
-    figura: z.string().regex(/^[a-zA-Z]{1,30}$/),
+    figura,
     consulta: xshortText,
     leituras: par,
     depois: xshortText,
@@ -89,6 +92,8 @@ const logica = defineExplorador(
           t.linhas.some((l) => l.length !== 1 + t.colunas.length))
       )
         return [['painel'], 'Cada coluna precisa de dois registros.']
+      if (t.tipo === 'pares' && t.figuras && t.figuras.length !== t.itens.length)
+        return [['painel'], 'Cada cartão precisa de um desenho.']
       return null
     },
     solutionIssue(c, s) {
@@ -135,7 +140,14 @@ const logica = defineExplorador(
     hasCheckButton: () => false,
     evaluate(c, s, p) {
       if (!p.inicio) return xnotYet('Experimente no quadro.', 'Sem escolha.')
-      if (!igual(s.inicio, p.inicio)) return xnotYet(s.ajuste, 'Rever a montagem.', ['ajustar'])
+      if (!igual(s.inicio, p.inicio))
+        return xnotYet(s.ajuste, 'Rever a montagem.', [
+          'ajustar',
+          // Diz qual cartão rever, sem dizer o grupo certo.
+          ...(c.painel.tipo === 'pares'
+            ? p.inicio.flatMap((v, i) => (v === s.inicio[i] ? [] : [`cartao-${i}`]))
+            : []),
+        ])
       if (p.fim === null) return xnotYet(c.depois, 'Quadro pronto.', ['etapa-2'])
       if (p.fim !== s.fim) return xnotYet(s.tente, 'Rever a previsão.', ['etapa-2', 'ajustar'])
       return xok(s.explanation, 'Interpretou o quadro e aplicou a ideia.')

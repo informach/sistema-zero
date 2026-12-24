@@ -262,7 +262,7 @@
 
 [warm, playful voice] O lápis entrou em promoção.
 
-[warm, playful voice] Conte só o que Lia precisa e compare o gasto total. Você escolhe cada item. Os produtos vêm juntos por um preço.
+[warm, playful voice] Conte só o que Lia precisa e compare o gasto total. Na compra separada, você escolhe cada item. No kit, os produtos vêm juntos por um preço só.
 
 [warm, playful voice] Quanto o lápis teria de custar para dar empate?
 
@@ -310,7 +310,7 @@
 
 [warm, playful voice] O compromisso caiu para 4.
 
-[warm, playful voice] Tire do saldo o que já tem destino. Compare o que sobra com o preço. O total que você tem. Parte que já tem destino.
+[warm, playful voice] Tire do saldo o que já tem destino. Compare o que sobra com o preço. Saldo é o total que você tem. Compromisso é a parte que já tem destino.
 
 [warm, playful voice] O que aconteceria se a reserva voltasse a 5?
 
@@ -464,7 +464,7 @@
 
 [warm, playful voice] Léo devolveu 12 das suas 24 fichas.
 
-[warm, playful voice] Compare um grupo de cada coleção. Cada metade depende do total. Uma de duas partes iguais. Metade do total.
+[warm, playful voice] Compare um grupo de cada coleção. Cada metade depende do total. Metade é uma de duas partes iguais. Cinquenta por cento é a mesma coisa: metade do total.
 
 [warm, playful voice] Quando metade de um pote vale mais do que metade do outro?
 
@@ -538,7 +538,7 @@
 
 [warm, playful voice] Depois do desconto, o preço sobe 4.
 
-[warm, playful voice] A segunda etiqueta muda o preço que ficou depois da primeira. Quanto sai do preço. Quanto vamos pagar.
+[warm, playful voice] A segunda etiqueta muda o preço que ficou depois da primeira. Desconto é quanto sai do preço. Preço final é quanto vamos pagar.
 
 [warm, playful voice] Qual aumento desfaz o desconto?
 
@@ -862,7 +862,7 @@
 
 [warm, playful voice] A padaria mudou o preço e a quantidade.
 
-[warm, playful voice] Separe o número de pães do valor em moedas. Quantos pães saíram do forno. Soma o valor dos bens e serviços finais produzidos em um lugar e período.
+[warm, playful voice] Separe o número de pães do valor em moedas. Produção é quantos pães saíram do forno. O PIB soma o valor dos bens e serviços finais produzidos em um lugar e período.
 
 [warm, playful voice] O valor pode subir sem que a padaria faça mais pães?
 
@@ -1182,7 +1182,7 @@
 
 [warm, playful voice] A meta passou de 9% para 8% ao ano.
 
-[warm, playful voice] Para depósitos novos, acima de 8,5% ao ano o adicional é de 0,5% ao mês. Até 8,5%, usa 70% da meta anual da Selic, convertida para o mês. Soma-se a TR, a Taxa Referencial.
+[warm, playful voice] A poupança olha para a Selic. Com a Selic alta, o ganho tem um tamanho fixo. Com a Selic mais baixa, o ganho acompanha a Selic. Junta-se também a Taxa Referencial, a TR.
 
 [warm, playful voice] Se a meta voltar a 9%, qual regra você consultaria?
 
@@ -1910,7 +1910,7 @@
 
 [warm, playful voice] O saldo chegou a 7 de outro jeito.
 
-[warm, playful voice] Confira a origem de cada entrada antes de chamar tudo de ganho. Dinheiro que você colocou. O que a aplicação ganhou.
+[warm, playful voice] Confira a origem de cada entrada antes de chamar tudo de ganho. Depósito é o dinheiro que você colocou. Rendimento é o que a aplicação ganhou.
 
 [warm, playful voice] Como o mesmo saldo pode ter duas histórias?
 
@@ -2296,7 +2296,7 @@
 
 [warm, playful voice] Procure o escudo da cooperativa.
 
-[warm, playful voice] O FGCoop pode cobrir depósitos elegíveis de cooperativas associadas.
+[warm, playful voice] O FGCoop cuida das cooperativas de crédito e protege os depósitos da regra dele, até um limite.
 
 [warm, playful voice] Qual escudo consultar agora?
 
@@ -2316,11 +2316,11 @@
 
 [warm, playful voice] Dois bancos podem fazer parte da mesma família de empresas.
 
-[warm, playful voice] Dois depósitos elegíveis da mesma pessoa.
+[warm, playful voice] Dois depósitos que estão na regra, da mesma pessoa.
 
 [warm, playful voice] Lia substituiu o depósito do banco Lua.
 
-[warm, playful voice] Instituição. Pode emitir um depósito. Conglomerado. Grupo de instituições.
+[warm, playful voice] Instituição é uma empresa, como um banco, e pode emitir um depósito. Conglomerado é um grupo de bancos e empresas do mesmo dono.
 
 [warm, playful voice] Se os bancos tiverem nomes diferentes, o que ainda falta conferir?
 
@@ -2351,6 +2351,8 @@
 [warm, playful voice] É o máximo que uma proteção pode cobrir, conforme as regras.
 
 [warm, playful voice] Pode emitir um depósito. Grupo de instituições.
+
+[warm, playful voice] Instituição. Pode emitir um depósito. Conglomerado. Grupo de instituições.
 
 [warm, playful voice] No FGC, quantos grupos aparecem?
 
@@ -2598,7 +2600,7 @@
 
 [warm, playful voice] Separe 8. Use pelo menos 3 em cada lugar.
 
-[warm, playful voice] Cada moeda vai para um lugar só. Veja o que ficou livre. Pode ter outro destino. Já tem uma finalidade.
+[warm, playful voice] Cada moeda vai para um lugar só. Veja o que ficou livre. Dinheiro livre ainda pode ter outro destino. Dinheiro separado já tem uma finalidade.
 
 [warm, playful voice] Quais outras divisões deixam a mesma sobra?
 
@@ -2638,7 +2640,7 @@
 
 [warm, playful voice] Agora as duas começam com 4.
 
-[warm, playful voice] O azul recebe um grupo fixo. O verde dobra o grupo atual. Soma o mesmo grupo. Dobra o grupo atualizado.
+[warm, playful voice] O azul recebe um grupo fixo. O verde dobra o grupo atual. O azul funciona como os juros simples. O verde, como os juros compostos.
 
 [warm, playful voice] As duas regras podem passar por um mesmo número e depois se afastar?
 
@@ -2682,7 +2684,7 @@
 
 [warm, playful voice] As 24 moedas ficaram. O preço subiu para 3.
 
-[warm, playful voice] Observe a quantidade de pães, inclusive quando sobra dinheiro. Quantas moedas tenho? Quantos pães consigo levar?
+[warm, playful voice] Observe a quantidade de pães, inclusive quando sobra dinheiro. Saldo é quantas moedas tenho. Poder de compra é quantos pães consigo levar.
 
 [warm, playful voice] Quanto o pão poderia custar para a carteira maior comprar mais?
 
@@ -2726,7 +2728,7 @@
 
 [warm, playful voice] A festa custa 8 e voltou ao dia 2.
 
-[warm, playful voice] Uma caixa com mais moedas pode abrir tarde demais. Abre até o dia da festa? Tem moedas suficientes?
+[warm, playful voice] Uma caixa com mais moedas pode abrir tarde demais. Olhe duas coisas: se a caixa abre até o dia da festa e se tem moedas suficientes.
 
 [warm, playful voice] Se a festa passasse para o dia 4, qual caixa serviria?
 
@@ -2762,7 +2764,7 @@
 
 [warm, playful voice] Chegou mais uma criança. Precisamos de quatro.
 
-[warm, playful voice] Conte pacotes inteiros e some a entrega só uma vez. Pode sobrar uma fruta. Conte uma vez por pedido.
+[warm, playful voice] Conte pacotes inteiros e some a entrega só uma vez. No pacote fechado pode sobrar uma fruta. A entrega se conta uma vez por pedido.
 
 [warm, playful voice] Com que pedido a banca mais barata muda?
 
@@ -2804,7 +2806,7 @@
 
 [warm, playful voice] O caminho A subiu. Veja também o B.
 
-[warm, playful voice] Compare as duas possibilidades antes de fazer uma promessa. Quem toma o dinheiro deve pagar conforme o acordo. O sócio partilha os riscos do negócio.
+[warm, playful voice] Compare as duas possibilidades antes de fazer uma promessa. Na dívida, quem toma o dinheiro deve pagar conforme o acordo. Na ação, o sócio partilha os riscos do negócio.
 
 [warm, playful voice] Por que o ganho em um caminho não garante ganho no outro?
 

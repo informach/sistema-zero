@@ -12,7 +12,6 @@
  * e as cenas dos vídeos moram em `faixa-explorador-cena-viva-videos.ts`.
  */
 import type { CenaResultStep } from '../../../packages/core/src/learning/cena-viva-result'
-import type { ConhecaTema } from '../../../packages/core/src/learning/conheca'
 import type { CenaVivaPredictionStage } from '../../../packages/core/src/learning/scene/cena-viva-previsao'
 import {
   SOCIOEMOTIONAL_SKILL_DEFINITIONS,
@@ -85,7 +84,6 @@ export interface CursoExplorador {
   desenho?: { titulo: string; objetivo: string; ponte: string }
   passos: readonly PassoDaAula[]
   aulas: readonly { desde: number; titulo: string }[]
-  conheca?: Partial<Record<number, ConhecaTema>>
 }
 
 // ── o código da cena ─────────────────────────────────────────────────────────────────────────
@@ -677,7 +675,6 @@ export const CURSOS: readonly CursoExplorador[] = [
       instrucoes: 'Toque em Rodar. Por onde o robô passa para não acordar o cachorro?',
     },
     ponteAbertura: 'Toque em Rodar. Siga o robô com o dedo. Por onde ele passa?',
-    conheca: { 1: 'jogo', 2: 'estudio', 3: 'botoes' },
     aulas: [{ desde: 0, titulo: 'O robô explorador' }],
     passos: [
       {
@@ -1609,10 +1606,6 @@ export function manifestoDoCurso(curso: CursoExplorador, aula = 1) {
       plannedVideo: `Título: ${clipe.titulo}\n\n${falaLimpa(clipe.fala)}\n\nVídeo animado em flat 2D (${clipe.id}). O que aparece na tela, fala por fala, está em docs/aulas-interativas/${APP_DA_FAIXA}/producao-flat2d/${curso.slug}.storyboard.md.`,
     }
   }
-  const conheca = (parte: number) => {
-    const tema = curso.conheca?.[parte]
-    return tema ? [{ key: `conheca-${tema}`, content: { kind: 'conheca', tema } }] : []
-  }
   type BlocoDoManifesto = { key: string; content?: unknown; plannedVideo?: string }
   const blocos: BlocoDoManifesto[] = []
   const secoes: ReturnType<typeof secao>[] = []
@@ -1630,7 +1623,6 @@ export function manifestoDoCurso(curso: CursoExplorador, aula = 1) {
         intent: 'explanation',
         objective: `Conhecer o jogo e a ideia da aula. ${curso.ideia}`,
         blockKeys: chaves([
-          ...conheca(1),
           video(1),
           dialogo('ponte-parte-1', curso.ponteAbertura),
           {
@@ -1696,7 +1688,6 @@ export function manifestoDoCurso(curso: CursoExplorador, aula = 1) {
     const ultima = i === curso.passos.length - 1
     const chave = chaveDoPasso(curso, i)
     const lista = [
-      ...conheca(parte),
       video(parte),
       dialogo(`ponte-parte-${parte}`, ponteDoPasso(curso, i)),
       // O Estúdio é um só na aula: entra na última parte e fica aberto em todas (`workspaceKey`).
@@ -1887,7 +1878,6 @@ export const divisaoDoCurso = (curso: CursoExplorador) =>
 export function readmeDoCurso(curso: CursoExplorador, paleta: string[]): string {
   const aulas = aulasDoCurso(curso)
   const clipes = clipesDoCurso(curso.slug)
-  const temas = Object.entries(curso.conheca ?? {})
   const quiz = curso.passos.find((p) => p.quiz)?.quiz
   return `# ${curso.titulo}
 
@@ -1922,7 +1912,7 @@ ${partesDaAula(curso, numero)
 `,
   )
   .join('\n')}
-A mesa começa vazia: só os personagens e o cenário vêm prontos.${aulas.length > 1 ? ' A segunda aula continua o mesmo projeto; se a criança não tiver o dela, ele vem como a primeira terminou.' : ''} Só a última parte pede o envio do jogo.${quiz ? ' No quiz, a pergunta mostra o programa em blocos, cada resposta é uma figura do palco e a cena roda depois da resposta. O Ouvir lê tudo.' : ''}${temas.length ? ` O bloco "Conheça a aula" aparece com os vídeos ${temas.map(([parte, tema]) => `${parte} (${tema})`).join(', ')}.` : ''}
+A mesa começa vazia: só os personagens e o cenário vêm prontos.${aulas.length > 1 ? ' A segunda aula continua o mesmo projeto; se a criança não tiver o dela, ele vem como a primeira terminou.' : ''} Só a última parte pede o envio do jogo.${quiz ? ' No quiz, a pergunta mostra o programa em blocos, cada resposta é uma figura do palco e a cena roda depois da resposta. O Ouvir lê tudo.' : ''}
 
 ## O que está pronto
 

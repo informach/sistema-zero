@@ -48,7 +48,8 @@
                   "painel": {
                     "tipo": "pares",
                     "itens": ["Pão quentinho", "Bola usada", "Conserto da bicicleta"],
-                    "destinos": ["Entra no PIB de hoje", "Já existia"]
+                    "destinos": ["Entra no PIB de hoje", "Já existia"],
+                    "figuras": ["bread", "ball", "bike"]
                   },
                   "respostas": ["Sim, todas ganharam igual", "Não, o PIB não mostra isso"]
                 },
@@ -92,7 +93,8 @@
                       "A Vila produziu mais",
                       "A cesta ficou mais cara"
                     ],
-                    "destinos": ["IPCA", "Selic", "PIB"]
+                    "destinos": ["IPCA", "Selic", "PIB"],
+                    "figuras": ["dial", "factory", "basket"]
                   },
                   "respostas": ["Não, são contas diferentes", "Sim, sempre"]
                 },
