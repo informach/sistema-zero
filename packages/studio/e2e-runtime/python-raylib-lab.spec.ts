@@ -189,7 +189,13 @@ for (const engine of ['raylib2d', 'raylib3d'] as const) {
     await expect(page.locator('iframe[title^="Tela do Jogador"]')).toHaveCount(4)
     await everyoneOnEveryScreen(page)
 
-    // O Jogador 1 anda pelo teclado da tela dele; a Tela 2 vê o personagem 1 andar pelo kernel.
+    // O Jogador 1 anda pelo teclado da tela dele; a Tela 2 vê o personagem 1 andar pelo kernel. No
+    // 3D os heróis são corpos que se empurram pela física do kernel (o 2 começa à direita do 1):
+    // ali o 1 anda para a esquerda, para longe do 2.
+    const key = engine === 'raylib3d' ? 'ArrowLeft' : 'ArrowRight'
+    const sign = engine === 'raylib3d' ? -1 : 1
+    const walked = async (from: { x: number }) =>
+      sign * (((await centroid(two, 1))?.x ?? from.x) - from.x)
     const one = await screen(page, 1)
     const two = await screen(page, 2)
     const three = await screen(page, 3)
@@ -199,9 +205,9 @@ for (const engine of ['raylib2d', 'raylib3d'] as const) {
       .locator('canvas')
       .first()
       .click({ position: { x: 5, y: 5 } })
-    await page.keyboard.down('ArrowRight')
-    await expect.poll(async () => (await centroid(two, 1))?.x ?? 0).toBeGreaterThan(start.x + 5)
-    await page.keyboard.up('ArrowRight')
+    await page.keyboard.down(key)
+    await expect.poll(() => walked(start)).toBeGreaterThan(5)
+    await page.keyboard.up(key)
     // O teclado do Jogador 1 nunca move o personagem de outro jogador.
     const otherAfter = (await centroid(three, 2))!
     expect(Math.abs(otherAfter.x - otherBefore.x)).toBeLessThan(1)
@@ -215,9 +221,9 @@ for (const engine of ['raylib2d', 'raylib3d'] as const) {
       .locator('canvas')
       .first()
       .click({ position: { x: 5, y: 5 } })
-    await page.keyboard.down('ArrowRight')
+    await page.keyboard.down(key)
     await page.waitForTimeout(1500)
-    await page.keyboard.up('ArrowRight')
+    await page.keyboard.up(key)
     expect(Math.abs(((await centroid(two, 1))?.x ?? 0) - paused.x)).toBeLessThan(1)
     await page.getByRole('button', { name: 'Continuar', exact: true }).click()
     await waitPlaying(page)
@@ -225,9 +231,9 @@ for (const engine of ['raylib2d', 'raylib3d'] as const) {
       .locator('canvas')
       .first()
       .click({ position: { x: 5, y: 5 } })
-    await page.keyboard.down('ArrowRight')
-    await expect.poll(async () => (await centroid(two, 1))?.x ?? 0).toBeGreaterThan(paused.x + 5)
-    await page.keyboard.up('ArrowRight')
+    await page.keyboard.down(key)
+    await expect.poll(() => walked(paused)).toBeGreaterThan(5)
+    await page.keyboard.up(key)
     await info.attach(`${engine}-lab-four-screens`, {
       body: await page.screenshot({ fullPage: true }),
       contentType: 'image/png',
