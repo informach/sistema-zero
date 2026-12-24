@@ -88,7 +88,7 @@ export function createMuralPedidosRoutes(deps: {
           : invalido()
       }
       const pedido = PedidoMuralPedirSchema.safeParse(body)
-      if (!pedido.success) return invalido()
+      if (!pedido.success || /^sz_(aula|oficina)_/.test(pedido.data.projetoId)) return invalido()
       let criacao: CriacaoDoEstudio | null
       try {
         criacao = await deps.criacaoDoEstudio(pedido.data.projetoId)

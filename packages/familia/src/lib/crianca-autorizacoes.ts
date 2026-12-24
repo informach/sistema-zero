@@ -98,7 +98,7 @@ export function paraQueServe(purpose: ConsentPurpose, name: string): string {
     case 'community_participation':
       return `${name} comenta e reage no Clube dos Criadores, com o apelido.`
     case 'social_publication':
-      return `${name} pede para mostrar um jogo no Mural, e você aprova cada pedido.`
+      return `${name} pode enviar projetos para moderação no Mural. Antes dos 13 anos, você também aprova cada projeto.`
     case 'voice_messages':
       return `${name} pode ditar dúvidas e recados para a equipe, inclusive ao enviar projetos. A gravação vira texto para conferir antes de enviar.`
     case 'conversational_ai':

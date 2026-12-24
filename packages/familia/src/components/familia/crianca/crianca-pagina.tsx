@@ -3,7 +3,7 @@
 import type { ParentDashboard } from '@sistemazero/core/family-identity/parent-dashboard'
 import { CalendarDays } from 'lucide-react'
 import Link from 'next/link'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { toast } from 'sonner'
 import {
   CHILD_TAB_LABELS,
@@ -19,7 +19,6 @@ import { KidsHandoffButton } from '@/components/familia/parents/kids-handoff-but
 import type { CriancaPagina } from '@/lib/crianca-data'
 import { fraseDaProximaFaixa, proximaFaixaDaCrianca } from '@/lib/crianca-faixa'
 import { fraseDoRestante, restanteHoje } from '@/lib/crianca-tempo'
-import { AutorizacoesAba } from './autorizacoes'
 import { CriacoesAba } from './criacoes'
 import { LimitesAba } from './limites'
 import { PerfilAba } from './perfil'
@@ -37,6 +36,9 @@ export function CriancaPaginaView({ pagina }: { pagina: CriancaPagina }) {
   const { crianca } = pagina
   const tone = useChildTone(crianca.band)
   const confirmar = useConfirmarQueEVoce()
+  const [selo, atualizarSelo] = useState<{ pagina: CriancaPagina; total: number | null } | null>(
+    null,
+  )
   useAvisoDoPerfil(crianca.id, crianca.name, confirmar.pedir)
   return (
     <div style={tone} className="sz-page sz-crianca flex flex-col gap-5 pt-6 pb-16 md:pt-8">
@@ -77,11 +79,19 @@ export function CriancaPaginaView({ pagina }: { pagina: CriancaPagina }) {
           </Link>
         </p>
       ) : null}
-      <Abas pagina={pagina} />
+      <Abas
+        pagina={pagina}
+        total={selo?.pagina === pagina ? selo.total : pagina.autorizacoesPendentes}
+      />
       {pagina.aba === 'semana' ? <SemanaAba pagina={pagina} /> : null}
       {pagina.aba === 'criacoes' ? <CriacoesAba pagina={pagina} /> : null}
-      {pagina.aba === 'limites' ? <LimitesAba pagina={pagina} /> : null}
-      {pagina.aba === 'autorizacoes' ? <AutorizacoesAba pagina={pagina} /> : null}
+      {pagina.aba === 'limites' || pagina.aba === 'autorizacoes' ? (
+        <LimitesAba
+          key={crianca.id}
+          pagina={pagina}
+          onPendentes={(total) => atualizarSelo({ pagina, total })}
+        />
+      ) : null}
       {pagina.aba === 'perfil' ? <PerfilAba pagina={pagina} /> : null}
       {confirmar.dialogo}
     </div>
@@ -163,7 +173,7 @@ function Cabecalho({ pagina }: { pagina: CriancaPagina }) {
   )
 }
 
-function Abas({ pagina }: { pagina: CriancaPagina }) {
+function Abas({ pagina, total }: { pagina: CriancaPagina; total: number | null }) {
   const { crianca } = pagina
   return (
     // No celular as abas rolam por dentro (o `relative` segura o texto só para o leitor de tela).
@@ -171,30 +181,37 @@ function Abas({ pagina }: { pagina: CriancaPagina }) {
       aria-label={`Partes da página de ${crianca.name}`}
       className="sz-abas relative max-md:gap-0 max-md:flex-nowrap max-md:overflow-x-auto max-md:[scrollbar-width:none]"
     >
-      {pagina.abas.map((aba) => (
-        <Link
-          key={aba}
-          href={childHref(crianca.id, aba, pagina.aluno)}
-          prefetch={false}
-          scroll={false}
-          aria-current={pagina.aba === aba ? 'page' : undefined}
-          className="sz-aba inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap max-md:px-2"
-        >
-          <RotuloDaAba aba={aba} />
-          {aba === 'autorizacoes' && pagina.autorizacoesPendentes ? (
-            <span className="sz-tag sz-tag-atencao min-h-[1.2rem] px-1.5">
-              {pagina.autorizacoesPendentes}
-              <span className="sr-only"> esperando sua decisão</span>
-            </span>
-          ) : null}
-        </Link>
-      ))}
+      {pagina.abas
+        .filter((aba) => aba !== 'limites' || !pagina.abas.includes('autorizacoes'))
+        .map((aba) => (
+          <Link
+            key={aba}
+            href={childHref(crianca.id, aba, pagina.aluno)}
+            prefetch={false}
+            scroll={false}
+            aria-current={
+              pagina.aba === aba || (pagina.aba === 'limites' && aba === 'autorizacoes')
+                ? 'page'
+                : undefined
+            }
+            className="sz-aba inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap max-md:px-2"
+          >
+            <RotuloDaAba aba={aba} />
+            {aba === 'autorizacoes' && total ? (
+              <span className="sz-tag sz-tag-atencao min-h-[1.2rem] px-1.5">
+                {total}
+                <span className="sr-only"> esperando sua decisão</span>
+              </span>
+            ) : null}
+          </Link>
+        ))}
     </nav>
   )
 }
 
 /** O rótulo curto no celular ("Limites"), o inteiro no resto. */
 function RotuloDaAba({ aba }: { aba: ChildTab }) {
+  if (aba === 'autorizacoes') return <span>Permissões</span>
   if (aba !== 'limites') return <span>{CHILD_TAB_LABELS[aba]}</span>
   return (
     <>

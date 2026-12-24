@@ -458,6 +458,13 @@ export const ptBR: Record<string, string> = {
   'share.step.title.label': 'Título',
   'share.step.review.heading': 'Confira antes de publicar',
   'share.publishing': 'Publicando…',
+  'share.success.moderationHeading': 'Jogo enviado para revisão!',
+  'share.success.moderationBody':
+    'A equipe vai conferir seu jogo. Se for aprovado, ele aparecerá no Mural. Você não precisa enviar de novo.',
+  'share.family.ask': 'Pedir a um adulto',
+  'share.family.intro': 'Antes de pedir à sua família, confira seu projeto.',
+  'share.family.sent':
+    'Pedido enviado à família. Depois da aprovação, volte aqui e toque em Compartilhar para enviar à equipe do Mural.',
   'share.success.heading': 'Seu jogo está no Mural! 🎉',
   'share.success.body': 'Seu projeto já está no Mural dos Criadores.',
   'share.success.openMural': 'Ver no Mural',

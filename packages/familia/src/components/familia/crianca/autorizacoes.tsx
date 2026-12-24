@@ -2,6 +2,7 @@
 
 import {
   type ConsentContext,
+  type ConsentDecision,
   type ParentConsentOverview,
   type ParentConsentOverviewItem,
   ParentConsentOverviewSchema,
@@ -10,14 +11,21 @@ import {
 import type { ProfileGuardianPermission } from '@sistemazero/core/family-identity'
 import { sessionFetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { ShieldCheck } from 'lucide-react'
-import { useState } from 'react'
-import { ParentConsentCard } from '@/app/(app)/minha-familia/_components/consent-card'
+import { type ReactNode, useRef, useState } from 'react'
+import {
+  errorMessage,
+  ParentConsentCard,
+  PURPOSE_LABELS,
+  registrarPermissao,
+} from '@/app/(app)/minha-familia/_components/consent-card'
 import { childInitial, useChildTone } from '@/components/familia/child-tone'
+import { SalvoComDesfazer, useSalvoComDesfazer } from '@/components/familia/estados'
 import { MesaDialogo } from '@/components/familia/mesa-dialogo'
 import { PedidosDeJogo } from '@/components/familia/multiplayer/pedidos-de-jogo'
 import { cn } from '@/lib/cn'
 import {
   autorizacaoQueMudou,
+  autorizacoesQueMudaram,
   dataDaDecisao,
   estadoDaAutorizacao,
   FILTRO_ROTULO,
@@ -48,7 +56,19 @@ type Aberta = {
  * diálogo: é ele que lê o texto vigente, pede a confirmação e grava. Ao fechar, a lista é lida de
  * novo.
  */
-export function AutorizacoesAba({ pagina }: { pagina: CriancaPagina }) {
+export function AutorizacoesAba({
+  pagina,
+  onPendentes,
+  inicio,
+}: {
+  pagina: CriancaPagina
+  onPendentes?: (total: number | null) => void
+  inicio?: (
+    visao: Read<ParentConsentOverview>,
+    reler: () => Promise<void>,
+    decidir: (item: ParentConsentOverviewItem) => void,
+  ) => ReactNode
+}) {
   const { crianca } = pagina
   const tone = useChildTone(crianca.band)
   const autorizacoes = pagina.autorizacoes
@@ -58,8 +78,58 @@ export function AutorizacoesAba({ pagina }: { pagina: CriancaPagina }) {
   const [aberta, setAberta] = useState<Aberta | null>(null)
   const [relendo, setRelendo] = useState(false)
 
-  async function lerDeNovo() {
+  const salvo = useSalvoComDesfazer()
+  const [gravando, setGravando] = useState(false)
+  const [falha, setFalha] = useState('')
+  const ultima = useRef(0)
+  function fechar() {
+    if (gravando) return
+    setAberta(null)
+    void lerDeNovo()
+  }
+  function confirmar(receipt: ConsentDecision, retirandoAceite: boolean) {
+    setGravando(false)
+    setAberta(null)
+    setFalha('')
+    const acao =
+      receipt.decision === 'allow'
+        ? 'Autorizado'
+        : receipt.decision === 'deny'
+          ? 'Não autorizado'
+          : 'Decisão retirada'
+    const inversa = receipt.decision === 'allow' ? 'withdraw' : retirandoAceite ? 'allow' : null
+    const requestId = crypto.randomUUID()
+    salvo.mostrar({
+      mensagem: `${acao}: ${PURPOSE_LABELS[receipt.purpose]}.`,
+      desfazer: !inversa
+        ? undefined
+        : async () => {
+            try {
+              await registrarPermissao({
+                profileId: receipt.profileId,
+                context: receipt.context,
+                purpose: receipt.purpose,
+                decision: inversa,
+                policyId: receipt.policyId,
+                expectedSequence: receipt.sequence,
+                replacesDecisionId: receipt.id,
+                requestId,
+              })
+              setFalha('')
+              void lerDeNovo(true)
+              return true
+            } catch (e) {
+              setFalha(errorMessage(e))
+              return false
+            }
+          },
+    })
+    void lerDeNovo(true)
+  }
+  async function lerDeNovo(aposSalvar = false) {
+    const atual = ++ultima.current
     setRelendo(true)
+    if (aposSalvar) onPendentes?.(null)
     try {
       const response = await sessionFetch(
         `/api/familia/children/${encodeURIComponent(crianca.id)}/consents/overview`,
@@ -67,12 +137,17 @@ export function AutorizacoesAba({ pagina }: { pagina: CriancaPagina }) {
       const parsed = ParentConsentOverviewSchema.safeParse(
         response.ok ? await response.json() : null,
       )
-      if (parsed.success) setVisao(lido(parsed.data))
+      if (atual !== ultima.current) return
+      if (parsed.success && parsed.data.profileId === crianca.id) {
+        onPendentes?.(autorizacoesQueMudaram(parsed.data.items))
+        setVisao(lido(parsed.data))
+      } else if (aposSalvar) setVisao({ state: 'falhou' })
       else if (visao.state !== 'ok') setVisao({ state: 'falhou' })
     } catch {
-      if (visao.state !== 'ok') setVisao({ state: 'falhou' })
+      if (atual === ultima.current && (aposSalvar || visao.state !== 'ok'))
+        setVisao({ state: 'falhou' })
     } finally {
-      setRelendo(false)
+      if (atual === ultima.current) setRelendo(false)
     }
   }
 
@@ -89,74 +164,103 @@ export function AutorizacoesAba({ pagina }: { pagina: CriancaPagina }) {
   const suporte = itens.find(
     (item) => item.purpose === 'support_access' && item.context.kind === 'platform',
   )
-  const abrir = (item: ParentConsentOverviewItem) =>
+  const abrir = (item: ParentConsentOverviewItem) => {
+    salvo.fechar()
+    setFalha('')
     setAberta({ purpose: item.purpose, context: item.context, titulo: item.purposeLabel })
+  }
 
   return (
-    <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_21rem]">
-      <div className="flex min-w-0 flex-col gap-6">
-        {pagina.multiplayerControls ? (
-          <PedidosDeJogo profileId={crianca.id} name={crianca.name} />
-        ) : null}
-        {mudou ? (
-          <PrecisaDeVoce
-            item={mudou}
-            revisao={revisao}
-            name={crianca.name}
-            onDecidir={() => abrir(mudou)}
-          />
-        ) : null}
-        {visao.state === 'ok' ? (
-          <TudoOQuePode itens={itens} name={crianca.name} onLer={abrir} />
-        ) : (
-          <section
-            aria-labelledby="autorizacoes-todas"
-            className="sz-card flex min-w-0 flex-col gap-3 p-5 max-md:p-4"
-          >
-            <h2 id="autorizacoes-todas" className="sz-h2">
-              Tudo o que {crianca.name} pode fazer
-            </h2>
-            <NaoDeuParaLer onRetry={() => void lerDeNovo()} retrying={relendo}>
-              As autorizações continuam como estavam.
-            </NaoDeuParaLer>
-          </section>
-        )}
-      </div>
-      <aside className="flex min-w-0 flex-col gap-5">
-        <QuemVe
-          name={crianca.name}
-          responsaveis={autorizacoes?.responsaveis ?? null}
-          escola={pagina.escola !== null}
-          suporte={suporte ?? null}
-        />
-        <div className="sz-flat flex flex-col gap-1.5">
-          <b className="text-[0.9rem]">Mudou de ideia?</b>
-          <p className="text-[0.9rem]">
-            Retirar uma autorização vale a partir daquele momento. Você pode autorizar de novo
-            depois, aqui mesmo.
-          </p>
-        </div>
-      </aside>
-      <MesaDialogo
-        open={aberta !== null}
-        onClose={() => {
-          setAberta(null)
-          void lerDeNovo()
-        }}
-        wide
-        style={tone}
-        title={aberta?.titulo ?? ''}
+    <>
+      {inicio?.(visao, () => lerDeNovo(true), abrir)}
+      <div
+        id="escolhas-da-familia"
+        className="grid scroll-mt-24 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_21rem]"
       >
-        {aberta ? (
-          <ParentConsentCard
-            profileId={crianca.id}
-            purpose={aberta.purpose}
-            context={aberta.context}
-            crianca={crianca.name}
+        <div className="flex min-w-0 flex-col gap-6">
+          {falha ? (
+            <p className="sz-flat p-3" role="alert">
+              {falha}
+            </p>
+          ) : null}
+          <div className={salvo.aviso ? 'sticky top-20 z-10' : ''} hidden={!salvo.aviso}>
+            <SalvoComDesfazer controle={salvo} />
+          </div>
+          {pagina.multiplayerControls ? (
+            <PedidosDeJogo profileId={crianca.id} name={crianca.name} />
+          ) : null}
+          {mudou ? (
+            <PrecisaDeVoce
+              item={mudou}
+              revisao={revisao}
+              name={crianca.name}
+              onDecidir={() => abrir(mudou)}
+            />
+          ) : null}
+          {visao.state === 'ok' ? (
+            <TudoOQuePode itens={itens} name={crianca.name} onLer={abrir} />
+          ) : (
+            <section
+              aria-labelledby="autorizacoes-todas"
+              className="sz-card flex min-w-0 flex-col gap-3 p-5 max-md:p-4"
+            >
+              <h2 id="autorizacoes-todas" className="sz-h2">
+                Tudo o que {crianca.name} pode fazer
+              </h2>
+              <NaoDeuParaLer onRetry={() => void lerDeNovo()} retrying={relendo}>
+                As autorizações continuam como estavam.
+              </NaoDeuParaLer>
+            </section>
+          )}
+        </div>
+        <aside className="flex min-w-0 flex-col gap-5">
+          <QuemVe
+            name={crianca.name}
+            responsaveis={autorizacoes?.responsaveis ?? null}
+            escola={pagina.escola !== null}
+            suporte={suporte ?? null}
           />
-        ) : null}
-      </MesaDialogo>
-    </div>
+          <div className="sz-flat flex flex-col gap-1.5 p-4">
+            <b className="text-[0.9rem]">Mudou de ideia?</b>
+            <p className="text-[0.9rem]">
+              Retirar uma autorização vale a partir daquele momento. Você pode autorizar de novo
+              depois, aqui mesmo.
+            </p>
+          </div>
+        </aside>
+        <MesaDialogo
+          open={aberta !== null}
+          onClose={fechar}
+          tinted
+          icon={<ShieldCheck className="size-7 shrink-0" aria-hidden />}
+          closeLabel="Fechar janela"
+          footer={
+            <button
+              className="sz-btn-outline min-h-11 max-sm:w-full"
+              type="button"
+              disabled={gravando}
+              onClick={fechar}
+            >
+              Fechar
+            </button>
+          }
+          wide
+          style={tone}
+          title={aberta?.titulo ?? ''}
+        >
+          {aberta ? (
+            <ParentConsentCard
+              profileId={crianca.id}
+              purpose={aberta.purpose}
+              onSaved={confirmar}
+              onSaving={setGravando}
+              context={aberta.context}
+              crianca={crianca.name}
+            />
+          ) : null}
+        </MesaDialogo>
+      </div>
+    </>
   )
 }
 
@@ -362,7 +466,8 @@ function TudoOQuePode({
                         // O alvo de 44 px pelo enchimento, sem esticar a linha do texto.
                         className="-my-3 inline-block py-3 font-bold text-(--link) underline-offset-4 hover:underline"
                       >
-                        Ler o texto<span className="sr-only">: {item.purposeLabel}</span>
+                        {item.state === 'pending' ? 'Decidir agora' : 'Ver permissão'}
+                        <span className="sr-only">: {item.purposeLabel}</span>
                       </button>
                     </span>
                   </div>

@@ -1,4 +1,5 @@
 import { aiQuotaScopeOf, isAiQuotaError } from '@sistemazero/core/ai-credits'
+import { COMBINADOS_DO_MURAL } from '@sistemazero/core/mural/pedidos'
 import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import type { ChangeEvent, JSX } from 'react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
@@ -148,6 +149,8 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
   const [coverNote, setCoverNote] = useState<string | null>(null)
   const [publishing, setPublishing] = useState(false)
   const [result, setResult] = useState<StudioShareResult | null>(null)
+  const [familyStep, setFamilyStep] = useState(false)
+  const [checked, setChecked] = useState<boolean[]>([])
   const [errorMsg, setErrorMsg] = useState('')
   const [copied, setCopied] = useState(false)
   // Desafio do mês: opt-in EXPLÍCITO da criança (checkbox; só com adapter.challenge).
@@ -222,6 +225,8 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
     setCoverNote(null)
     setPublishing(false)
     setResult(null)
+    setFamilyStep(false)
+    setChecked([])
     setErrorMsg('')
     setCopied(false)
     setJoinChallenge(false)
@@ -481,6 +486,7 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
       const latest = store.getState().project
       if (!latest) return
       const input = {
+        ...(familyStep ? { familyRequest: true } : {}),
         project: structuredClone(withoutProjectSession(latest)),
         title: title.trim() || latest.name,
         description: inventor
@@ -533,6 +539,12 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
       const res =
         operation.result ?? (await adapter.publish({ ...input, requestId: operation.requestId }))
       if (!current()) return
+      if (res.familyReview) {
+        pendingPublish.current = null
+        setFamilyStep(res.familyReview === 'required')
+        if (res.familyReview === 'requested') setResult({ familyReview: 'requested' })
+        return
+      }
       // Once the server commits, retry only the local link save. A disk failure
       // must not turn the same published revision into a second publication.
       operation.result = res
@@ -543,6 +555,10 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
         if (!current()) return
       }
       pendingPublish.current = null
+      if (res.awaitingModeration) {
+        setResult({ awaitingModeration: true })
+        return
+      }
       adapter.onPublished?.(res ?? {})
       // Uma atualização mostra sempre a própria tela ("Seu jogo foi atualizado!").
       if (adapter.onPublished && !adapter.showPublishedScreen && !res?.updated) onClose()
@@ -634,7 +650,9 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
       <Button
         variant="primary"
         size="sm"
-        disabled={!ready || publishing}
+        disabled={
+          !ready || publishing || (familyStep && !COMBINADOS_DO_MURAL.every((_, i) => checked[i]))
+        }
         onClick={() => void doPublish()}
         title={
           noWalls
@@ -651,6 +669,8 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
             <Spinner className="h-3.5 w-3.5" />
             {updating ? t('share.update.publishing') : t('share.publishing')}
           </span>
+        ) : familyStep ? (
+          t('share.family.ask')
         ) : (
           primaryLabel
         )}
@@ -672,24 +692,50 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
           projectId={project.id}
         />
       )}
-      {result ? (
+      {familyStep ? (
+        <div className="space-y-3">
+          <p className="font-bold">{t('share.family.intro')}</p>
+          {COMBINADOS_DO_MURAL.map(({ titulo }, index) => (
+            <label key={titulo} className="flex cursor-pointer items-center gap-3 py-2">
+              <input
+                type="checkbox"
+                disabled={publishing}
+                checked={!!checked[index]}
+                onChange={(e) => {
+                  const next = checked.slice()
+                  next[index] = e.target.checked
+                  setChecked(next)
+                }}
+              />
+              {titulo}
+            </label>
+          ))}
+          {errorMsg ? <p role="alert">{errorMsg}</p> : null}
+        </div>
+      ) : result?.familyReview === 'requested' ? (
+        <p role="status">{t('share.family.sent')}</p>
+      ) : result ? (
         <div className="space-y-3">
           <p className="flex items-center gap-2 font-medium text-sz-fg">
             <IconCheckCircle className="text-sz-success" />
-            {result.moved
-              ? t('share.success.movedHeading')
-              : result.updated
-                ? t('share.success.updatedHeading')
-                : t('share.success.heading')}
+            {result.awaitingModeration
+              ? t('share.success.moderationHeading')
+              : result.moved
+                ? t('share.success.movedHeading')
+                : result.updated
+                  ? t('share.success.updatedHeading')
+                  : t('share.success.heading')}
           </p>
           <p>
-            {result.moved
-              ? t('share.success.movedBody')
-              : result.updated
-                ? t('share.success.updatedBody')
-                : creatorsChosen || !chosenWall
-                  ? t('share.success.body')
-                  : t('share.success.body.wall', { wall: chosenWall.name })}
+            {result.awaitingModeration
+              ? t('share.success.moderationBody')
+              : result.moved
+                ? t('share.success.movedBody')
+                : result.updated
+                  ? t('share.success.updatedBody')
+                  : creatorsChosen || !chosenWall
+                    ? t('share.success.body')
+                    : t('share.success.body.wall', { wall: chosenWall.name })}
           </p>
           {/* O aviso do host (lote 17): a troca entrou, a atualização do post não. */}
           {result.notice ? (

@@ -415,6 +415,13 @@ export const en: Record<string, string> = {
   'share.step.title.label': 'Title',
   'share.step.review.heading': 'Review before publishing',
   'share.publishing': 'Publishing…',
+  'share.success.moderationHeading': 'Game sent for review!',
+  'share.success.moderationBody':
+    'Our team will check your game. If approved, it will appear on the Wall. You don’t need to send it again.',
+  'share.family.ask': 'Ask an adult',
+  'share.family.intro': 'Before asking your family, check your project.',
+  'share.family.sent':
+    'Request sent to your family. Once approved, come back here and select Share to send it for review.',
   'share.success.heading': 'Published! 🎉',
   'share.success.body': 'Your project is now on the Creators Wall.',
   'share.success.openMural': 'View on the Wall',

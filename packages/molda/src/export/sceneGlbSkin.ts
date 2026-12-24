@@ -65,6 +65,7 @@ export function prepareSceneGlbSkin(
   if (zeroSlots) issues.push({ code: 'skin-zero-slots', sourceId: skin.id })
   issues.push({ code: 'skin-render-space', sourceId: skin.id })
   return {
+    draw,
     inverseBindMatrices: binary.floats(matrices, 'MAT4'),
     attributes: {
       JOINTS_0: binary.joints(draw.indices),

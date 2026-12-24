@@ -1,3 +1,4 @@
+import { SceneFaceTool } from '../../model/Carinhas3D'
 /**
  * ⭐ O Molda da Faísca (16/12/2026, prancha 3 do canvas aprovado): a oficina de 5 e 6 anos.
  * Uma coisa por vez, alvos grandes, nada de câmera livre, eixos, números ou arquivos.
@@ -713,6 +714,14 @@ export function FaiscaSceneWorkshop({
       }
     >
       <FaiscaSceneBar
+        faceTool={
+          <SceneFaceTool
+            model={document}
+            selected={selected}
+            run={run}
+            disabled={locked || !aula.pecas}
+          />
+        }
         editor={editor}
         name={document.name}
         onExit={onExit}

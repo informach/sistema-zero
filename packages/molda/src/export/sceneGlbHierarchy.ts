@@ -37,6 +37,7 @@ export interface SceneGlbNode {
      * da caixa de contato. Ausente = conta no contato.
      */
     szSemContato?: true
+    szCarinha?: 1
   }
 }
 export interface SceneGlbAnimationTarget {
