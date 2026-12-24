@@ -13,9 +13,17 @@ export const CREATION_SOURCE_PLANNED_PAUSE = 'creation-source'
 /** A fila histórica de denúncias aguarda destinação protegida; as outras filas do Hub continuam. */
 export const HUB_REPORT_HISTORY_PLANNED_PAUSE = 'hub-report-history'
 
+/**
+ * MP-54: o serviço de salas recusou uma sala NOVA porque a capacidade ativa está ocupada
+ * (`CAPACITY_REACHED`). É uma recusa de propósito: as salas abertas seguem, e contar a resposta
+ * como falha abriria o disjuntor da borda para quem já joga (sair, voltar, a equipe encerrar).
+ */
+export const MULTIPLAYER_CAPACITY_PLANNED_PAUSE = 'multiplayer-capacity'
+
 export const PLANNED_PAUSES: readonly string[] = [
   CREATION_SOURCE_PLANNED_PAUSE,
   HUB_REPORT_HISTORY_PLANNED_PAUSE,
+  MULTIPLAYER_CAPACITY_PLANNED_PAUSE,
 ]
 
 /** A resposta é uma pausa planejada conhecida: 503 com o marcador e um valor da lista. */
