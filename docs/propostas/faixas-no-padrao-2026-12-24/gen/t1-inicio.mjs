@@ -3,7 +3,7 @@
 import { pr, pg, pagina, cab, parte, passo, desde, ate, n, img, zap, quadro, seguir, outro, denovo, lad, ic, ouvir, selo, grade, cria, linha, lista, barrinha, lin, recado, mu, fala, suave, modelo } from './telas.mjs'
 import { D } from './t7-aula-dados.mjs'
 /** O que a pessoa de cada faixa tem no Início: o curso de agora é o da página da Aula; cursos, bibliotecas e capas são os de docs/aulas-interativas. */
-const EU = {
+export const EU = {
   explorador: { arte: 'h-guarda', pos: '40% 62%', cri: [['O gato na praia', 'c-gatopraia', 'Estúdio'], ['Meu dragão', 'd-dragao', 'Pinta'], ['Casinha', 'm-casa', 'Molda']] },
   construtor: { trilha: 'Criação de Jogos', aula: [2, 9], arte: 'sx-capa-nave', cri: [['Chuva de pedras', 'sx-capa-nave', 'Estúdio'], ['Gato herói', 'd-gatoheroi', 'Pinta'], ['Castelo', 'm-castelo', 'Molda']],
     cursos: [['Patrulha Espacial', 'sx-capa-patrulha', 0, 5], ['Estação da Mata', 'sx-capa-mata', 2, 14], ['A Estação de Reciclagem', 'sx-capa-reciclagem', 0, 2]] },
@@ -31,7 +31,7 @@ const caixa = (i, c, x, st = '') => `<div class="linha" style="align-items:flex-
 const proximaParte = (f) => `<div style="width:100%;max-width:520px;display:flex;align-items:center;gap:12px"><span style="flex:1">${barrinha(50)}</span><b class="mu" style="white-space:nowrap">2 de ${D[f].partes.length} partes</b></div>${caixa('target', 'azul', `<b>Próxima parte: ${D[f].partes[2]}.</b> ${D[f].zp}`, 'background:var(--sz-ground)')}`
 const hipotese = caixa('lightbulb', 'roxo', '<b>Sua hipótese em aberto</b><br>Com a força 14, o Dino passa por cima do cacto alto.', 'background:#fff;color:var(--sz-ink)')
 const relembrar = `<a href="#" class="linha" style="gap:6px;min-height:44px;color:var(--sz-action);font-weight:900">${ic('chevron-down', 20, 3)}Relembrar por onde continuar</a>`
-const continuar = (f, w) => heroi(f, w, { sobre: desde(f, 'construtor') ? `${EU[f].trilha}, aula ${EU[f].aula[0]} de ${EU[f].aula[1]}` : 'Você parou bem aqui!', t: D[f].curso, arte: EU[f].arte, pos: EU[f].pos,
+export const continuar = (f, w) => heroi(f, w, { sobre: desde(f, 'construtor') ? `${EU[f].trilha}, aula ${EU[f].aula[0]} de ${EU[f].aula[1]}` : 'Você parou bem aqui!', t: D[f].curso, arte: EU[f].arte, pos: EU[f].pos,
   x: desde(f, 'arquiteto') ? proximaParte(f) : (f === 'inventor' ? hipotese : '') + partes(f, w < 500),
   b: seguir(f === 'inventor' ? 'Continuar o teste' : 'Continuar') + (f === 'arquiteto' ? outro('Ver o curso') : '') + (adulta(f) ? relembrar : '') })
 /** O caminho para a lista inteira, ao lado do título. No celular é um link, para caber na mesma linha. */
@@ -47,7 +47,7 @@ const dia = (f, w) => { const sem = f === 'arquiteto'
     + bloco('Missões do dia', `<ul style="display:flex;flex-direction:column;gap:.7em">${missao(f, 'palette', 'roxo', 'Criar um desenho', 1, 1)}${missao(f, 'flag', 'verde', 'Fazer 2 paradas', 1, 2)}</ul>${sem ? '' : atalho('Ver tudo')}`, sem ? '1 de 2' : '')
     + bloco('Liga Prata', `<div class="linha">${lad('trophy', 'cinza', 'calc(var(--fx-ladrilho)*1.3)')}<p>Você está em 4º lugar.<br><span class="mu">Termina no domingo.</span></p></div>${atalho('Ver a liga')}`))) }
 const QUANDO = ['hoje', 'ontem', 'há 3 dias', 'há 5 dias']
-const criacoes = (f, w) => { const q = cols(w, passo(f, { explorador: 3, inventor: 4 })); return parte(f, 'Minhas criações', grade(q, EU[f].cri.slice(0, Math.max(2, q)).map(([t, a, k], i) => cria(f, t, a, { tipo: k, quando: QUANDO[i], mais: 0 })).join('')), verMais('Ver todas', w)) }
+export const criacoes = (f, w) => { const q = cols(w, passo(f, { explorador: 3, inventor: 4 })); return parte(f, 'Minhas criações', grade(q, EU[f].cri.slice(0, Math.max(2, q)).map(([t, a, k], i) => cria(f, t, a, { tipo: k, quando: QUANDO[i], mais: 0 })).join('')), verMais('Ver todas', w)) }
 const novidade = (f, w) => `<section class="carta linha" style="padding:calc(var(--fx-vao)*.5);gap:calc(var(--fx-vao)*.7);flex-wrap:wrap">${quadro('c-sapo2', `width:${w < 500 ? '100%' : '210px'};height:112px;flex:none`)}<div style="flex:1;min-width:180px;display:flex;flex-direction:column;gap:6px;align-items:flex-start">${selo('Novidade', 'var(--cor-amarelo)', '#0f1a33')}<h3 class="d t3">O resgate do sapo</h3></div>${ouvir(1)}${outro('Ver', 'eye')}</section>`
 const irPara = (v, tot) => v === tot ? 'Revisar curso' : v ? 'Continuar' : 'Começar agora'
 /** novo: quem acabou de chegar ainda não começou nenhum. */
@@ -67,7 +67,7 @@ const fim = (f, w) => (desde(f, 'construtor') ? lancamentos(f, w) + tema(f, w) :
 /** O miolo de cada faixa, na ordem da página. */
 const miolo = (f, w) => adulta(f) ? retomar(f) + alternativas(f, w) + criacoes(f, w) + trilhaAgora(f, w) + (f === 'visionario' ? alem(f, w) : '') + percursos(f)
   : f === 'arquiteto' ? retomar(f) + dia(f, w) + trilhaAgora(f, w) + criacoes(f, w) + alem(f, w) : dia(f, w) + criacoes(f, w)
-const inicio = (f, w) => pagina(f, 'Início', w, topo(f, w) + continuar(f, w) + miolo(f, w) + fim(f, w))
+export const inicio = (f, w) => pagina(f, 'Início', w, topo(f, w) + continuar(f, w) + miolo(f, w) + fim(f, w))
 pr('Inicio', 'Início', 1440, inicio, { nota: { explorador: 'Entram os dias seguidos, as moedas e o XP no alto, as missões e a liga.', construtor: 'Cada parte da aula ganha nome. Entram “Últimos lançamentos” e o Tema do mês.', inventor: 'Entram a hipótese em aberto e a meta do dia.', arquiteto: 'Entram a próxima parte com o objetivo, “Para retomar”, “Sua trilha agora” e “Quer ir além?”. O dia vira a semana.', visionario: 'Sem missões e sem liga, como hoje. Mudam, com base no Guia: a próxima parte à vista, “Para retomar” e as criações em cartões.', realizador: 'Como no Visionário. Sem desafio e sem o aviso da família, como hoje.' } })
 /* ── primeira vez ── */
 const portaG = (f, a, t, s, et = '', c = 'azul') => `<li><a href="#" class="carta" style="height:100%;display:flex;flex-direction:column;overflow:hidden">${img(a, `display:block;width:100%;height:${passo(f, { explorador: 220, construtor: 170, arquiteto: 150 })}px;object-fit:${/^(d-|t8-)/.test(a) ? 'contain' : 'cover'};padding:${/^d-/.test(a) ? 14 : 0}px;background:${/monstro/.test(a) ? '#fff3d6' : /^t8-/.test(a) ? '#fdf3e2' : /^d-/.test(a) ? '#fff;border-bottom:2px solid var(--sz-line)' : 'var(--sz-ground-alt)'}`)}<span style="display:flex;flex-direction:column;gap:.35em;align-items:flex-start;padding:calc(var(--fx-vao)*.65)">${et ? selo(et, suave(c, 18), `var(--cor-${c}-degrau)`) : ''}<b class="d t3">${t}</b><span class="mu">${s}</span></span></a></li>`

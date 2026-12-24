@@ -137,6 +137,12 @@ para uma criança pequena. A evolução é a mesma das aulas animadas.
 - A voz tem a idade da faixa, como nos vídeos.
 - Nos cursos para a família aparecem Debinha criança e Dedé com 11 anos.
 
+### Quem são os colegas
+
+- No Mural, no Clube, na turma, nas oficinas e no ranking aparece o personagem que cada pessoa montou, na idade da faixa dela.
+- Dedé e Debinha são personagens da casa. Eles nunca fazem o papel de um colega.
+- Nos exemplos, os colegas são pessoas diferentes entre si: pele, cabelo, roupa e óculos variam. O mesmo nome tem sempre o mesmo rosto.
+
 ### Os arquivos
 
 O nome termina com a versão: `rosto-dede` é a criança, e `rosto-dede-inventor`, `rosto-dede-arquiteto`, `rosto-dede-visionario` e
@@ -430,6 +436,214 @@ Mostrar por onde continuar e o que já foi feito.
 
 Eles estão desenhados no canvas de cada faixa.
 
+### Aprender
+
+Mostrar a trilha de agora e o que mais dá para aprender na faixa.
+
+#### De cima para baixo
+
+1. Alto: Aprender e Apoios
+2. Como aprender, em três passos, do Arquiteto em diante
+3. Destaque verde com a etapa de agora, o andamento, Continuar e “Ver o caminho”
+4. Para fazer, só quando há pedido
+5. Outras trilhas, com o selo, o nome, a frase e o andamento
+6. O desafio da faixa seguinte
+7. Para relembrar
+
+#### O que muda por faixa
+
+| Faixa | O que muda |
+| --- | --- |
+| Faísca | Bolinhas grandes, três blocos coloridos e o desafio com um botão. Sem número de etapas. |
+| Explorador | Entram a frase de cada trilha, o número de etapas, a faixa do desafio e “Para relembrar” numa linha que abre. |
+| Construtor | Entram os números no alto, a frase da faixa, um botão em cada trilha, o andamento do desafio e a lista de trilhas para relembrar. |
+| Inventor | Igual à anterior. |
+| Arquiteto | O destaque e as trilhas passam para cartões brancos, com barra e “A seguir”. Entra “Como aprender”, com três passos. Os números ficam só no menu. |
+| Visionário | O visual do Arquiteto, com a frase, os passos e as trilhas do Visionário. |
+| Realizador | O visual do Arquiteto, com os passos e as trilhas do Realizador. Sem desafio. |
+
+#### Regras
+
+- Um botão amarelo só: o de continuar a trilha.
+- A ordem das partes é a mesma nas sete faixas.
+- Parte sem conteúdo some. Não aparece vazia.
+- A cor da trilha é a da matéria: Matemática azul, Educação financeira verde, Computação roxo.
+
+#### Outros estados desta página
+
+- Aprender, com pedidos para fazer
+- Aprender, quando a faixa ainda não tem trilha
+
+Eles estão desenhados no canvas de cada faixa.
+
+### Trilha
+
+Mostrar a ordem das etapas, o que já foi feito e por onde continuar.
+
+#### De cima para baixo
+
+1. Voltar e Apoios
+2. Banner verde com o nome, a frase e o andamento
+3. Caminho ou Lista
+4. O nome da unidade
+5. O caminho com os selos e o baú no fim
+6. Nesta trilha você vai
+7. “Quer ir além?”
+
+#### O que muda por faixa
+
+| Faixa | O que muda |
+| --- | --- |
+| Faísca | Selos grandes e andamento em estrelas. |
+| Explorador | Selos um passo menores e andamento em barra. |
+| Construtor | Entram os três passos de “Como aprender”. |
+| Inventor | Igual à anterior. |
+| Arquiteto | Ficam ao lado do caminho a próxima sugestão, o que você vai aprender, o XP da trilha e o convite para ir além. A Lista abre primeiro e mostra a frase de cada etapa. |
+| Visionário | A mesma trilha, com o visual do Arquiteto. A Lista mostra também o andamento e o nível. Sem o XP da trilha. |
+| Realizador | A mesma trilha, com o visual do Arquiteto e a Lista do Visionário. Não tem convite para ir além. |
+
+#### Regras
+
+- O caminho, os selos e o baú são os do app. Entre as faixas só muda o tamanho.
+- Nenhuma etapa fica trancada por ordem: a próxima é uma sugestão.
+- A escolha entre Caminho e Lista fica guardada. Se não der para guardar, a tela muda e um aviso curto conta.
+- Curso e biblioteca abrem pela mesma janela, que diz o que é a etapa.
+
+#### Outros estados desta página
+
+- A trilha: Lista
+- A trilha com as bibliotecas dentro
+- A trilha terminada, com o baú pronto
+- Uma trilha ainda sem etapas
+- Tocar numa etapa: curso
+- Tocar numa etapa: biblioteca
+- Tocar num desafio
+- Tocar numa etapa que já foi feita
+- Tocar numa etapa que ainda não abre
+
+Eles estão desenhados no canvas de cada faixa.
+
+### Quer ir além?
+
+Oferecer o que vem na faixa seguinte, sem obrigar.
+
+#### De cima para baixo
+
+1. Voltar, o título e a frase
+2. Fala do Zappy
+3. Os desafios, com capa, nome e um botão
+4. Como funciona
+5. Outros desafios, do Construtor em diante
+
+#### O que muda por faixa
+
+| Faixa | O que muda |
+| --- | --- |
+| Faísca | Três capas com o nome e um botão Começar. |
+| Explorador | Diz de que faixa são os desafios. Entram a frase de cada um e “Como funciona”. |
+| Construtor | No lugar da frase, quantas aulas ou atividades. Entram os desafios das outras matérias. |
+| Inventor | Igual à anterior. |
+| Arquiteto | Um desafio em destaque, com os temas e “Aceitar o desafio”. “Como funciona” vira um roteiro de quatro passos. |
+| Visionário | Voltam os três cartões, com a frase e o andamento. |
+| Realizador | Não existe: é a última faixa. |
+
+#### Regras
+
+- O botão amarelo fica no desafio que já começou.
+- Não se cobra, não se compara e pode parar no meio.
+
+#### Outros estados desta página
+
+- Tocar num desafio
+
+Eles estão desenhados no canvas de cada faixa.
+
+### Curso
+
+Mostrar o que o curso faz, em que aula a pessoa está e o que vem depois. É a mesma página para as quatro matérias.
+
+#### De cima para baixo
+
+1. Voltar para a trilha, o nome do curso e Apoios
+2. Destaque com a frase do curso, a matéria, o andamento e um botão
+3. “Como aprender”, do Arquiteto em diante
+4. As aulas, por módulo, com o estado de cada uma
+5. O que se ganha no fim, até o Inventor
+6. Ao lado, “Você vai entregar” e “Materiais”, do Arquiteto em diante
+
+#### O que muda por faixa
+
+| Faixa | O que muda |
+| --- | --- |
+| Faísca | Aulas em cartões com a capa e três estrelas. |
+| Explorador | Entram a posição na trilha, as partes da aula de agora, o estado escrito e o que se ganha no fim. |
+| Construtor | As aulas viram uma lista, com os minutos. A aula fechada diz qual abre antes. |
+| Inventor | Entra “Antes de começar”, com as trilhas para relembrar. |
+| Arquiteto | O destaque passa para um cartão branco. Saem os prêmios. Entram “Como aprender”, Caminho e Lista, “Você vai entregar” e “Materiais”. |
+| Visionário | O visual do Arquiteto, com os passos e os cursos do Visionário. |
+| Realizador | O visual do Arquiteto, com os passos e os cursos do Realizador. |
+
+#### Regras
+
+- A cor da plaquinha é a da matéria. O destaque é sempre o verde de Aprender ou o cartão branco.
+- Um botão amarelo só: Começar, Continuar ou Voltar para a trilha.
+- Com mais de um módulo, só o de agora fica aberto. Os outros mostram quantas aulas já foram.
+- Aula fechada diz o motivo, sem culpar.
+
+#### Outros estados desta página
+
+- As aulas em Caminho
+- O curso, antes de começar
+- O curso terminado
+- Computação
+- Educação financeira
+- Matemática
+- Falta pôr no Mural
+- Esperando a confirmação do Mural
+- Um curso ainda sem aulas
+- Este curso não abre
+
+Eles estão desenhados no canvas de cada faixa.
+
+### Para fazer
+
+Juntar num lugar só o que a escola pediu, o que a família sugeriu e o que ficou pela metade.
+
+#### De cima para baixo
+
+1. Voltar para Aprender e o título
+2. Fala do Zappy
+3. Da escola
+4. Da sua família
+5. O que você começou
+6. “Você já fez”, no Explorador, ou “Cada coisa no seu lugar”, do Construtor em diante
+
+#### O que muda por faixa
+
+| Faixa | O que muda |
+| --- | --- |
+| Faísca | Só a capa, a origem e o nome, com Ouvir. |
+| Explorador | Entram as partes com título, quem pediu, a data, o estado de cada pedido e “Você já fez”. |
+| Construtor | Entram a frase embaixo do título e “Cada coisa no seu lugar”. Sai “Você já fez”. |
+| Inventor | Igual à anterior. |
+| Arquiteto | Cartões e capas um passo menores. |
+| Visionário | Igual à anterior. |
+| Realizador | Os pedidos são da turma. Não há sugestão da família. |
+
+#### Regras
+
+- O botão amarelo fica só no primeiro da lista.
+- O que não abre em casa diz onde fazer e não tem botão.
+- Parte sem pedido some.
+- Se uma parte não vier, o recado fica no lugar dela e o resto continua.
+
+#### Outros estados desta página
+
+- Nada para fazer
+- Uma parte dos pedidos não veio
+
+Eles estão desenhados no canvas de cada faixa.
+
 ### Aula
 
 Assistir, fazer e seguir, sem sair do lugar.
@@ -681,6 +895,309 @@ Escolher uma atividade de uma biblioteca que não tem mapa, como a de simulados.
 
 Eles estão desenhados no canvas de cada faixa.
 
+### Criar
+
+Escolher uma ferramenta ou voltar para uma criação.
+
+#### De cima para baixo
+
+1. Alto: “Criar”, a frase da faixa e o botão de criação nova
+2. Continuar: a última criação, com o botão amarelo
+3. Do Arquiteto em diante, a orientação dita pelo Zappy
+4. As quatro ferramentas, cada uma na sua cor
+5. Minhas criações
+6. O que vem na próxima faixa, até o Inventor
+
+#### O que muda por faixa
+
+| Faixa | O que muda |
+| --- | --- |
+| Faísca | O Zappy fala as escolhas. Cada ferramenta é um bloco de cor com o verbo. Sem datas. |
+| Explorador | Entram a data, a arte em cada bloco e “Ver todas”. |
+| Construtor | As ferramentas ganham o nome, o nível e uma frase. Minhas criações vira lista, com filtro e situação: Editável, Publicado e Imagem. |
+| Inventor | A lista ganha o tamanho e a hora. O Zappy conta da Ponte. |
+| Arquiteto | O “Continuar” vira cartão branco. Entram a orientação e a grade com filtro, com as dúvidas abertas do Pensa. |
+| Visionário | As criações vêm num cartão por ferramenta, com “Abrir galeria” e os planos do Pensa. |
+| Realizador | Igual ao Visionário. |
+
+#### Regras
+
+- Um só botão amarelo: Continuar. Na primeira vez, o amarelo é o de criação nova; no Explorador, as quatro escolhas valem igual.
+- A ferramenta que não abre fica no lugar dela, com o motivo e o caminho.
+- A cor é sempre a da ferramenta: Estúdio azul, Pinta roxo, Molda verde-azulado e Pensa laranja.
+- Do Construtor em diante o nome é o mesmo do menu.
+
+#### Outros estados desta página
+
+- Criar, na primeira vez
+- Criar, com ferramentas que não abrem
+- Minhas criações, quando uma parte não veio
+- Criar no tablet
+- Criar no celular
+
+Eles estão desenhados no canvas de cada faixa.
+
+### Galeria da ferramenta
+
+Guardar e achar o que foi feito em uma ferramenta. É a mesma página no Estúdio, no Pinta, no Molda e no Pensa.
+
+#### De cima para baixo
+
+1. Alto: Voltar para Criar, a plaquinha na cor da ferramenta, Ouvir, Guardado e Apoios
+2. Começar algo novo: na página até o Inventor; no alto, em amarelo, do Arquiteto em diante
+3. Procurar, com filtros e ordem, onde a ferramenta tem
+4. As criações
+5. O que está guardado na conta, com os arquivos
+6. Tirei daqui: a caixa de 30 dias
+
+#### O que muda por faixa
+
+| Faixa | O que muda |
+| --- | --- |
+| Faísca | Continuar, dois começos e “Tudo o que eu fiz”. Ouvir em cada cartão. Sem busca e sem data. |
+| Explorador | Entram a data, a ordem e a caixa de 30 dias. A busca aparece com 13 criações ou mais. |
+| Construtor | As criações vêm em tabela. Entram o nível da faixa, a busca sempre à vista, os filtros e baixar. |
+| Inventor | Entram trazer foto, arquivo e mapa no Pinta, e trazer arquivo no Molda. |
+| Arquiteto | As criações vêm em cartões. O começo vai para o alto, em amarelo. O Pensa mostra as dúvidas abertas. |
+| Visionário | Vira portfólio: três cartões por linha, com as versões no Estúdio e no Pensa. |
+| Realizador | São as galerias originais, com todas as funções delas. O primeiro cartão é o de começar. O Pensa tem a ordem e as versões. |
+
+#### Regras
+
+- De uma ferramenta para a outra mudam a cor, o nome, os filtros e as ações que ela tem.
+- No Estúdio as opções ficam no “⋯”. No Pinta e no Molda, do Construtor em diante, as três ações ficam à vista, com a palavra.
+- Tirar não pergunta: o aviso traz de volta na hora, e a caixa guarda por 30 dias.
+- Quando a galeria não vem, a tela diz que está tudo guardado e oferece “Tentar de novo”.
+- No tablet e no celular a tabela vira cartões.
+
+#### Outros estados desta página
+
+- Meus desenhos, na primeira vez
+- Procurar na galeria
+- Escolher os desenhos para baixar
+- As opções de um jogo
+- Tirar uma criação
+- Tirei daqui
+- A galeria que não veio
+- A galeria no tablet
+- A galeria no celular
+
+Eles estão desenhados no canvas de cada faixa.
+
+### Criar novo
+
+Escolher o que vai ser criado, em poucos passos, e abrir a ferramenta.
+
+#### De cima para baixo
+
+1. A pergunta, no alto da janela
+2. Em que passo a pessoa está
+3. As escolhas em cartões, com a primeira já marcada
+4. Voltar e o botão amarelo
+
+#### O que muda por faixa
+
+| Faixa | O que muda |
+| --- | --- |
+| Faísca | Uma pergunta só, com duas figuras, e “Começar”. |
+| Explorador | Primeiro o que desenhar, depois o jeito, o tamanho e o nome, um por janela. |
+| Construtor | O jeito vem primeiro e o passo aparece no alto. No Estúdio, o nome e o ponto de partida ficam na mesma janela. |
+| Inventor | Igual ao Construtor. |
+| Arquiteto | As figuras dão lugar aos quadrados coloridos. No Estúdio entram a linguagem e o jeito de criar, com os passos no alto. |
+| Visionário | Igual ao Arquiteto, sem os passos no alto da janela do Estúdio. |
+| Realizador | São os passos originais de cada ferramenta, com o mesmo visual. |
+
+#### Regras
+
+- Uma pergunta por janela no Pinta e no Molda.
+- Sempre há uma escolha marcada: dá para seguir sem pensar.
+- Cada escolha tem uma figura ou um quadrado colorido, e uma frase curta.
+- Se não der para criar, a tela diz o que fazer e oferece “Tentar de novo”.
+
+#### Outros estados desta página
+
+- Como você quer desenhar?
+- O tamanho do desenho
+- O nome da criação
+- Quando não dá para criar
+- Criar novo no celular
+
+Eles estão desenhados no canvas de cada faixa.
+
+### Pinta aberto
+
+Desenhar em tela toda, com os instrumentos da faixa sempre no mesmo lugar.
+
+#### De cima para baixo
+
+1. Barra: Voltar, miniatura, nome, Guardado, Carinhas, painéis da faixa, Apoios, ajuda, Desfazer, Refazer e Pronto!
+2. À esquerda, os instrumentos
+3. No meio, a folha. As opções do instrumento ficam ao lado dela
+4. À direita, cores, partes ou camadas, e a dica do Zappy
+5. Embaixo, os quadros do personagem
+6. O menu fica recolhido na alça
+
+#### O que muda por faixa
+
+| Faixa | O que muda |
+| --- | --- |
+| Faísca | Poucos instrumentos, figuras grandes e um passo por vez. |
+| Explorador | Seis instrumentos, 12 cores, até 4 partes e 4 quadros. Barra com “Me ajuda”. |
+| Construtor | Entram Pegar cor, seis camadas, cores do projeto, Plano, Versões e Conferir. |
+| Inventor | Entram as tarefas Desenhar, Animar e Conferir no jogo, as letras do teclado, Registro e Arquivo. |
+| Arquiteto | Entram Pontos, Caneta, Texto, Degradê e Misturar, cores com nome, Comparar, Estados e Decisões. |
+| Visionário | Instrumentos em grupos, Protótipo e Arte final, Testar com pessoas, Proposta e Entrega. |
+| Realizador | É a ferramenta original, já com as Carinhas: os mesmos instrumentos e painéis, com o desenho da plataforma. |
+
+#### Regras
+
+- O Pinta ocupa a tela toda, como o Estúdio e o Molda.
+- Nenhuma opção fica por cima do desenho.
+- O painel aberto pela barra fica no lugar da coluna da direita.
+- Carinhas tem o rosto e o nome escrito. Só aparece em personagem.
+
+#### Outros estados desta página
+
+- Pinta, com formas
+- Pinta, mexendo no desenho
+- Pinta, com o personagem mexendo
+- Pinta, de quadradinhos
+- Pinta, com um cenário
+- Pinta, montando um mapa
+- Pinta no tablet deitado
+- Pinta no celular
+
+Eles estão desenhados no canvas de cada faixa.
+
+### Molda aberto
+
+Montar em 3D em tela toda, com as peças sempre no mesmo lugar.
+
+#### De cima para baixo
+
+1. Barra: Voltar, miniatura, nome, Guardado, Carinhas, painéis da faixa, Apoios, ajuda, Desfazer, Refazer e Pronto!
+2. À esquerda, as peças
+3. No alto, mexer ou olhar, ou as tarefas da faixa
+4. No meio, a mesa
+5. À direita, a peça escolhida e o que dá para mudar nela
+6. O menu fica recolhido na alça
+
+#### O que muda por faixa
+
+| Faixa | O que muda |
+| --- | --- |
+| Faísca | Cinco peças grandes e um gesto por vez. |
+| Explorador | Sete peças. Mover, Tamanho e Girar, um de cada vez, e Ver de 3 jeitos. |
+| Construtor | Entram nomes, grupos, mapa das casas, Boneco, Medir, Plano, Versões e Conferir. |
+| Inventor | Entram Pintar, Animar, Conferir no jogo, quatro vistas, Registro e Arquivo. |
+| Arquiteto | Entram Prever, Relações, o referencial, Decisões e as ferramentas Pivô, Puxar, Malha e Unir. |
+| Visionário | Entram metros, Cotas, Corte, Escala, Vistas e projeções, Testar, Proposta e Entrega. |
+| Realizador | É a ferramenta original: Modelar, Pintar e Animar, com os mesmos instrumentos e painéis de hoje. |
+
+#### Regras
+
+- Nenhuma opção fica por cima do modelo, fora os botões de aumentar e diminuir.
+- O painel aberto pela barra fica no lugar da coluna da direita.
+- A vista muda só de onde se olha. O modelo não muda.
+- Carinhas tem o rosto e o nome escrito.
+
+#### Outros estados desta página
+
+- Molda, tamanho, giro e previsão
+- Molda, olhar de outros lados
+- Molda, com personagem e Carinha
+- Molda no tablet deitado
+- Molda, aparelho sem 3D
+
+Eles estão desenhados no canvas de cada faixa.
+
+### Pensa aberto
+
+Juntar ideias, ligar uma à outra e retomar depois.
+
+#### De cima para baixo
+
+1. Barra: Voltar aos quadros, nome, Guardado, painéis, Apoios, ajuda, Desfazer, Refazer, Mais opções e Pronto!
+2. À esquerda, Ideia, Desenhar e Imagem
+3. No meio, o quadro
+4. À direita, a ideia escolhida
+5. Embaixo, a dica do Zappy
+6. O menu fica recolhido na alça
+
+#### O que muda por faixa
+
+| Faixa | O que muda |
+| --- | --- |
+| Faísca | Uma história em três figuras, com voz. |
+| Explorador | Começo, Acontece e Final já ligados. A ideia aberta tem texto e quatro ações. |
+| Construtor | Entram Grupo, Ver lista, Encontrar e Versões à vista, e o tipo de cada registro. |
+| Inventor | Partes que dependem de outras, dúvida e hipótese. |
+| Arquiteto | Começa vazio. Critérios, fontes e “Dúvida resolvida”. |
+| Visionário | Começa vazio. Proposta, referências e marcos. |
+| Realizador | O mesmo quadro, com a dica “Comece com uma ideia”. |
+
+#### Regras
+
+- O tipo do cartão tem desenho e palavra. A cor sozinha não conta nada.
+- A linha entre duas ideias pode levar palavras.
+- A sugestão do Zappy fica separada até a pessoa guardar.
+- A ideia aberta fica ao lado do quadro, nunca por cima dele.
+
+#### Outros estados desta página
+
+- Pensa, uma ideia aberta
+- Pensa, ligar duas ideias
+- Pensa, uma ideia do Zappy
+- Pensa, versões
+- Pensa no tablet deitado
+- Pensa no celular
+
+Eles estão desenhados no canvas de cada faixa.
+
+### Estúdio aberto
+
+Montar o jogo e ver o que cada mudança faz, na mesma tela.
+
+#### De cima para baixo
+
+1. Barra: Voltar, miniatura, nome, Guardado, Rodar, Versões, Zappy, Apoios, Desfazer, Refazer, Mais opções e Pronto!
+2. À esquerda, as gavetas de blocos
+3. No meio, os blocos
+4. À direita, o jogo
+5. Embaixo, a gaveta com Mensagens, Problemas e Valores, a partir do Construtor
+6. O menu fica recolhido na alça
+
+#### O que muda por faixa
+
+| Faixa | O que muda |
+| --- | --- |
+| Faísca | Uma cena, poucas fichas e um passo por vez. |
+| Explorador | Seis gavetas à vista. Rodar, Parar e Começo ficam embaixo do jogo. |
+| Construtor | Entram as setas do jogo, a gaveta de baixo e Valores do jogo. |
+| Inventor | Entram Fichas e coleções, Partes do projeto e Investigar. |
+| Arquiteto | Entram Python e texto quando a trilha libera, e a janela Trazer materiais. |
+| Visionário | As mesmas partes do Arquiteto, como no app de hoje. |
+| Realizador | É a ferramenta original: as mesmas partes, com o desenho da plataforma. |
+
+#### Regras
+
+- O erro marca o bloco e aparece por escrito.
+- O jogo fica ao lado dos blocos, nunca por cima.
+- Python, texto e Ponte aparecem quando a trilha libera, não pela faixa.
+- Mais opções abre ao lado, em grupos, com desenho e palavra.
+
+#### Outros estados desta página
+
+- Estúdio, jogando
+- Estúdio, quando o jogo para
+- Estúdio, com a missão aberta
+- Estúdio, conferindo o jogo
+- Estúdio, Mais opções
+- Estúdio no tablet deitado
+- Estúdio no celular
+
+Eles estão desenhados no canvas de cada faixa.
+
 ### Meu espaço
 
 Mostrar quem é a pessoa, o que ela já fez e as portas para o que é dela.
@@ -892,6 +1409,121 @@ Mostrar a liga da semana e o ranking do mês da faixa.
 - O ranking desligado
 - O ranking fora deste espaço
 - O ranking em conferência
+
+Eles estão desenhados no canvas de cada faixa.
+
+### Mural
+
+Ver e jogar o que outras pessoas criaram, e mostrar uma criação.
+
+#### De cima para baixo
+
+1. Alto: título, frase, Avisos da equipe e Apoios
+2. Convite com o Zappy e o único botão amarelo: mostrar ou publicar um jogo
+3. Os pedidos que a criança fez a um adulto, até o Inventor
+4. Tema do mês, com os jogos dele
+5. Jogos para jogar, com a ordem em cima
+6. Cartões iguais: figura do jogo, rosto, nome, “de Fulano” e Jogar
+7. Ver mais
+
+#### O que muda por faixa
+
+| Faixa | O que muda |
+| --- | --- |
+| Faísca | Só ver, jogar e tocar em “Gostei!”. O recadinho é uma figura. |
+| Explorador | Entram Novos e Mais jogados, o tema do mês, o número de “Gostei”, Meus pedidos e, quando a família libera, o Clube. |
+| Construtor | Passa a morar em Comunidade. O cartão ganha a frase do jogo, comentários, jogadas e o primeiro comentário. Todos os pedidos ficam na página. |
+| Inventor | Igual à anterior. |
+| Arquiteto | Quatro cartões na fileira, sem “Gostei” nem primeiro comentário no cartão. Entra “Minha turma”. Publica direto do Estúdio, sem pedido. |
+| Visionário | As ordens são Atividade, Mais jogados e Novidades. |
+| Realizador | Igual à anterior. |
+
+#### Regras
+
+- Até 12 anos, ou sem data de nascimento, um adulto da família olha antes de o jogo aparecer.
+- O nome do cartão é só o primeiro nome.
+- O número azul em Avisos da equipe diz quantos são novos.
+
+#### Outros estados desta página
+
+- Mural sem jogos
+- O Mural não veio
+- Mural fechado
+- O Mural, quando os pedidos não vieram
+
+Eles estão desenhados no canvas de cada faixa.
+
+### Um projeto do Mural
+
+Jogar, dizer o que achou e, se quiser, fazer a própria versão.
+
+#### De cima para baixo
+
+1. Alto: Voltar para o Mural e nome do jogo
+2. Figura grande à esquerda; quem fez, Jogar e Fazer a minha versão à direita
+3. O que a pessoa pode dizer sobre o jogo
+4. O que já disseram, com um escudo em cada mensagem para avisar a equipe
+5. Algo me incomodou, sempre à vista no fim
+
+#### O que muda por faixa
+
+| Faixa | O que muda |
+| --- | --- |
+| Faísca | Recadinho escolhendo uma figura. |
+| Explorador | Recadinho com três frases prontas: Gostei, Ideia legal e Me fez rir, cada uma com o seu número. Não há lugar para escrever. |
+| Construtor | Entram comentário escrito, três começos de frase, oito reações com número, Copiar link e Cartão. |
+| Inventor | Os começos de frase falam de teste, sugestão e dúvida. |
+| Arquiteto | Saem os começos de frase. Entra o quadro com decisões, próximo teste e créditos. |
+| Visionário | No lugar do quadro ficam a descrição e de onde o jogo veio. |
+| Realizador | Igual à anterior. |
+
+#### Regras
+
+- O comentário aparece primeiro só para quem escreveu, com “A equipe está olhando”.
+- Reação é ícone com número, sem emoji.
+- Com acesso de presente, o aviso ocupa o lugar de comentar e o resto funciona.
+
+#### Outros estados desta página
+
+- Um recadinho enviado
+- Um projeto do Mural, com acesso de presente
+- Algo no Mural incomodou
+- Fazer a minha versão
+
+Eles estão desenhados no canvas de cada faixa.
+
+### Comunidade
+
+Reunir a turma, o Mural, o Clube e os recados da equipe.
+
+#### De cima para baixo
+
+1. Alto: título, frase da faixa e Apoios
+2. As portas com cena: Mural, Clube e Recados da equipe
+3. Um bom comentário ajuda a criar
+4. O lembrete de segurança
+
+#### O que muda por faixa
+
+| Faixa | O que muda |
+| --- | --- |
+| Faísca | Não existe. O Mural fica direto no menu. |
+| Explorador | Não existe. O Mural fica direto no menu, e o Clube abre por ele. |
+| Construtor | Aparece no menu, com três começos de comentário. |
+| Inventor | Os começos falam de teste e de dúvida. |
+| Arquiteto | Entra a porta Nossa turma, com os colegas da oficina. As dicas viram quatro critérios, com um exemplo na fala do Zappy. |
+| Visionário | Sai a porta Nossa turma. Três coisas que cabem em qualquer comentário: algo que gostou, uma dúvida e uma ideia. |
+| Realizador | Igual à anterior. A frase do alto fala com participantes adultos. |
+
+#### Regras
+
+- As portas têm a mesma altura e a mesma ordem do menu.
+- A porta mostra o número de recados novos.
+
+#### Outros estados desta página
+
+- Nossa turma
+- Nossa turma, ainda sem turma
 
 Eles estão desenhados no canvas de cada faixa.
 
@@ -1186,6 +1818,51 @@ Dizer o que não abriu, que está tudo guardado e o que fazer agora.
 - Mural fechado
 - Erro no tablet
 - Erro no celular
+
+Eles estão desenhados no canvas de cada faixa.
+
+### Menu da conta
+
+Ir ao próprio espaço, trocar de perfil e sair.
+
+#### De cima para baixo
+
+1. Rosto, nome e faixa
+2. O que é da pessoa: espaço, certificados, trocar de perfil
+3. Uma linha
+4. O que é da família e do aparelho
+5. Sair
+
+#### O que muda por faixa
+
+| Faixa | O que muda |
+| --- | --- |
+| Faísca | Janela com três opções grandes. O que é de adulto fica atrás de “Só para adultos”. |
+| Explorador | Abre ao lado do rosto, no pé do menu, no mesmo fundo marinho. As cinco opções ficam à vista: Meu espaço, Trocar de perfil, Área da família, Esquecer este aparelho e Sair. |
+| Construtor | Entram Meus certificados e a posição no ranking. Meu perfil fica no lugar de Meu espaço. |
+| Inventor | Igual ao Construtor. “Sair” não pergunta mais. |
+| Arquiteto | Igual, mais estreito. |
+| Visionário | Igual ao Arquiteto. |
+| Realizador | Igual ao Arquiteto. |
+
+#### Regras
+
+- O mesmo fundo marinho e os mesmos quadrados coloridos do menu, em todas as faixas.
+- “Esquecer este aparelho” sempre pergunta antes. “Sair” pergunta até o Construtor; do Inventor em diante sai no primeiro toque.
+- No celular abre pelo rosto, no alto da tela.
+- Nos grupos do menu só um fica aberto por vez; no celular o grupo sobe da barra, com Fechar.
+
+#### Outros estados desta página
+
+- Menu com um grupo aberto
+- Quer sair?
+- Não deu para sair
+- Esquecer este aparelho
+- Chamar um adulto
+- Menu da conta no celular
+- Grupo aberto no celular
+- Janela no tablet
+- Janela no celular
 
 Eles estão desenhados no canvas de cada faixa.
 
