@@ -1575,7 +1575,7 @@ const chaveDoPasso = (curso: CursoExplorador, i: number) =>
 const secao = (dados: {
   key: string
   title: string
-  intent: 'explanation' | 'application' | 'delivery'
+  intent: 'explanation' | 'application' | 'delivery' | 'closing'
   objective: string
   blockKeys: string[]
   workspaceKey?: string
@@ -1741,7 +1741,13 @@ export function manifestoDoCurso(curso: CursoExplorador, aula = 1) {
       secao({
         key: chave,
         title: passo.titulo,
-        intent: ultima ? 'delivery' : 'application',
+        // A aula do desenho termina testando no Estúdio o personagem já entregue no Pinta.
+        // O jogo continua na aula seguinte, onde a criança faz a entrega final do projeto.
+        intent: ultima
+          ? 'delivery'
+          : curso.desenho && aula === 1 && i === ate - 1
+            ? 'closing'
+            : 'application',
         objective: passo.objetivo,
         blockKeys: chaves(lista),
         workspaceKey: 'projeto',

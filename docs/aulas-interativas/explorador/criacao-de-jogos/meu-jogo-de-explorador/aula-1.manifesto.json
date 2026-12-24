@@ -685,7 +685,7 @@
     {
       "key": "passo-1",
       "title": "O desenho entra no jogo",
-      "intent": "application",
+      "intent": "closing",
       "objective": "Fazer o seu personagem andar uma casa a cada toque.",
       "blockKeys": ["video-parte-3", "ponte-parte-3", "projeto"],
       "workspaceKey": "projeto",

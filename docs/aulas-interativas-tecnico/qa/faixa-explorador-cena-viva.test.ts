@@ -4,6 +4,7 @@ import { resolve } from 'node:path'
 import {
   type ArtSlotCourseBlock,
   artSlotCourseIssues,
+  isFinalProjectSection,
   isLearningManifest,
   type PintaArtSlot,
   playCenaViva,
@@ -165,6 +166,17 @@ describe('a trilha Criação de Jogos · Explorador', () => {
         nome,
         igual: readFileSync(resolve(PASTA_CURSOS, APP_DA_FAIXA, nome), 'utf8') === texto,
       }).toEqual({ nome, igual: true })
+  })
+
+  test('toda entrega ocupa uma seção aceita na publicação, inclusive a do desenho', () => {
+    for (const curso of CURSOS) {
+      for (const { numero } of aulasDoCurso(curso)) {
+        const { sections } = manifestoDoCurso(curso, numero).manifest
+        const sequencia = sections.map(({ key, intent }) => ({ id: key, intent }))
+        for (const parte of sections.filter((s) => s.intent === 'delivery'))
+          expect(isFinalProjectSection(sequencia, parte.key)).toBe(true)
+      }
+    }
   })
 
   test('o desenho da criança entra no jogo do último curso', () => {
