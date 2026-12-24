@@ -222,12 +222,15 @@
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
-          "pausaS": 3
+          "pausaS": 3,
+          "junto": true
         },
         {
           "ancora": "Mostre nos dedos quantos pacotes de dez o Dedé tem.",
           "alvo": "dede-crianca",
-          "pose": "contar-dedos"
+          "pose": "contar-dedos",
+          "expressao": "satisfeita",
+          "junto": true
         }
       ],
       "terminaEm": "os dois pacotes de dez pulsando enquanto quem assiste mostra nos dedos"
@@ -236,7 +239,7 @@
       "clipe": "video-1-ideia-1",
       "aula": 1,
       "titulo": "A casa da esquerda vale mais",
-      "duracaoEstimadaS": 70,
+      "duracaoEstimadaS": 76,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -254,6 +257,11 @@
         "cartao-do-jogo"
       ],
       "planos": [
+        {
+          "ancora": "Dez soltas viram um pacote, e dez pacotes enchem uma caixa de cem.",
+          "plano": "medio",
+          "alvo": "ideia-da-parte-1"
+        },
         {
           "ancora": "A Debinha e o Dedé estão jogando cartas: ganha quem formar o maior número com três cartas.",
           "plano": "conjunto",
@@ -292,6 +300,18 @@
         }
       ],
       "eventos": [
+        {
+          "ancora": "Dez soltas viram um pacote, e dez pacotes enchem uma caixa de cem.",
+          "alvo": "ideia-da-parte-1",
+          "mecanismo": "aparecer",
+          "detalhe": "O desenho da ideia da parte 1, pequeno, ao lado da Helena."
+        },
+        {
+          "ancora": "Dez soltas viram um pacote, e dez pacotes enchem uma caixa de cem.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
         {
           "ancora": "A Debinha e o Dedé estão jogando cartas: ganha quem formar o maior número com três cartas.",
           "alvo": "cena",
@@ -649,7 +669,15 @@
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
-          "pausaS": 3
+          "pausaS": 3,
+          "junto": true
+        },
+        {
+          "ancora": "Abra a sua mão e conte os espacinhos entre os dedos.",
+          "alvo": "debinha-crianca",
+          "pose": "contar-dedos",
+          "expressao": "satisfeita",
+          "junto": true
         }
       ],
       "terminaEm": "a mão aberta desenhada, com os espacinhos entre os dedos acesos, enquanto quem assiste conta na própria mão"
@@ -658,7 +686,7 @@
       "clipe": "video-2-ideia-1",
       "aula": 2,
       "titulo": "O bloco que volta",
-      "duracaoEstimadaS": 55,
+      "duracaoEstimadaS": 60,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -674,6 +702,11 @@
         "reta-de-casas"
       ],
       "planos": [
+        {
+          "ancora": "Para seguir uma fila de números, a gente conta os pulos.",
+          "plano": "medio",
+          "alvo": "ideia-da-parte-1"
+        },
         {
           "ancora": "O Dedé está pendurando bandeirinhas para a festa junina: vermelha, amarela, azul, vermelha, amarela, azul.",
           "plano": "conjunto",
@@ -697,6 +730,18 @@
         }
       ],
       "eventos": [
+        {
+          "ancora": "Para seguir uma fila de números, a gente conta os pulos.",
+          "alvo": "ideia-da-parte-1",
+          "mecanismo": "aparecer",
+          "detalhe": "O desenho da ideia da parte 1, pequeno, ao lado da Helena."
+        },
+        {
+          "ancora": "Para seguir uma fila de números, a gente conta os pulos.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
         {
           "ancora": "O Dedé está pendurando bandeirinhas para a festa junina: vermelha, amarela, azul, vermelha, amarela, azul.",
           "alvo": "cena",
@@ -890,12 +935,22 @@
           "alvo": "helena",
           "pose": "palma",
           "expressao": "atencao",
-          "pausaS": 3
+          "pausaS": 3,
+          "junto": true
+        },
+        {
+          "ancora": "Bata palmas no ritmo do colar: uma palma para cada conta, e uma pausa quando o bloco recomeça.",
+          "alvo": "dede-crianca",
+          "pose": "palma",
+          "expressao": "satisfeita",
+          "junto": true
         },
         {
           "ancora": "Bata palmas no ritmo do colar: uma palma para cada conta, e uma pausa quando o bloco recomeça.",
           "alvo": "debinha-crianca",
-          "pose": "palma"
+          "pose": "palma",
+          "expressao": "satisfeita",
+          "junto": true
         }
       ],
       "terminaEm": "o colar com os blocos de três contas marcados, enquanto quem assiste bate palmas no ritmo"
@@ -1034,12 +1089,15 @@
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
-          "pausaS": 3
+          "pausaS": 3,
+          "junto": true
         },
         {
           "ancora": "Mostre nos dedos quantas camadas o muro tem.",
           "alvo": "dede-crianca",
-          "pose": "contar-dedos"
+          "pose": "contar-dedos",
+          "expressao": "satisfeita",
+          "junto": true
         }
       ],
       "terminaEm": "o muro de duas camadas visto de cima, com a camada de baixo marcada, enquanto quem assiste mostra nos dedos"
@@ -1048,7 +1106,7 @@
       "clipe": "video-3-ideia-1",
       "aula": 3,
       "titulo": "Cada torre tem a sua altura",
-      "duracaoEstimadaS": 56,
+      "duracaoEstimadaS": 60,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -1063,6 +1121,11 @@
         "vista-de-frente"
       ],
       "planos": [
+        {
+          "ancora": "Contar por camadas ajuda a achar os bloquinhos escondidos.",
+          "plano": "medio",
+          "alvo": "ideia-da-parte-1"
+        },
         {
           "ancora": "A Debinha fez três torres de bloquinhos na mesa: uma de dois, uma de três e uma de quatro.",
           "plano": "conjunto",
@@ -1101,6 +1164,18 @@
         }
       ],
       "eventos": [
+        {
+          "ancora": "Contar por camadas ajuda a achar os bloquinhos escondidos.",
+          "alvo": "ideia-da-parte-1",
+          "mecanismo": "aparecer",
+          "detalhe": "O desenho da ideia da parte 1, pequeno, ao lado da Helena."
+        },
+        {
+          "ancora": "Contar por camadas ajuda a achar os bloquinhos escondidos.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
         {
           "ancora": "A Debinha fez três torres de bloquinhos na mesa: uma de dois, uma de três e uma de quatro.",
           "alvo": "torres",
@@ -1323,12 +1398,15 @@
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
-          "pausaS": 3
+          "pausaS": 3,
+          "junto": true
         },
         {
           "ancora": "Aponte onde fica o bloquinho escondido.",
           "alvo": "dede-crianca",
-          "pose": "repouso"
+          "pose": "apontar-d",
+          "expressao": "satisfeita",
+          "junto": true
         }
       ],
       "terminaEm": "o cubo com o cubinho de trás e de baixo pulsando, enquanto quem assiste aponta onde ele está"
@@ -1440,7 +1518,15 @@
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
-          "pausaS": 3
+          "pausaS": 3,
+          "junto": true
+        },
+        {
+          "ancora": "Passe o dedo no ar pelo pedaço que faltava.",
+          "alvo": "debinha-crianca",
+          "pose": "apontar-d",
+          "expressao": "satisfeita",
+          "junto": true
         }
       ],
       "terminaEm": "as duas barras alinhadas com o pedaço vazio pulsando, enquanto quem assiste passa o dedo nele"
@@ -1449,7 +1535,7 @@
       "clipe": "video-4-ideia-1",
       "aula": 4,
       "titulo": "Partes iguais e as soltas",
-      "duracaoEstimadaS": 57,
+      "duracaoEstimadaS": 61,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -1458,6 +1544,11 @@
       "cenario": "mesa-da-cozinha",
       "objetos": ["pote", "bolinha-de-gude", "barra-em-escala", "barra-do-jogo"],
       "planos": [
+        {
+          "ancora": "Duas barras alinhadas no começo mostram o pedaço que falta.",
+          "plano": "medio",
+          "alvo": "ideia-da-parte-1"
+        },
         {
           "ancora": "O Dedé tem dois potes iguais de bolinhas de gude e mais três bolinhas soltas.",
           "plano": "conjunto",
@@ -1481,6 +1572,18 @@
         }
       ],
       "eventos": [
+        {
+          "ancora": "Duas barras alinhadas no começo mostram o pedaço que falta.",
+          "alvo": "ideia-da-parte-1",
+          "mecanismo": "aparecer",
+          "detalhe": "O desenho da ideia da parte 1, pequeno, ao lado da Helena."
+        },
+        {
+          "ancora": "Duas barras alinhadas no começo mostram o pedaço que falta.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
         {
           "ancora": "O Dedé tem dois potes iguais de bolinhas de gude e mais três bolinhas soltas.",
           "alvo": "cena",
@@ -1565,7 +1668,7 @@
       "clipe": "video-4-conferir",
       "aula": 4,
       "titulo": "Olho no engano: o desenho que não mostra",
-      "duracaoEstimadaS": 51,
+      "duracaoEstimadaS": 52,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -1675,12 +1778,22 @@
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
-          "pausaS": 3
+          "pausaS": 3,
+          "junto": true
+        },
+        {
+          "ancora": "Mostre com as mãos, uma em cima da outra, qual barra é mais comprida.",
+          "alvo": "dede-crianca",
+          "pose": "maos-paralelas",
+          "expressao": "satisfeita",
+          "junto": true
         },
         {
           "ancora": "Mostre com as mãos, uma em cima da outra, qual barra é mais comprida.",
           "alvo": "debinha-crianca",
-          "pose": "apontar-d"
+          "pose": "maos-paralelas",
+          "expressao": "satisfeita",
+          "junto": true
         }
       ],
       "terminaEm": "a barra da Debinha com o pedaço de três a mais em destaque, enquanto quem assiste mostra com as mãos"
@@ -1807,7 +1920,15 @@
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
-          "pausaS": 3
+          "pausaS": 3,
+          "junto": true
+        },
+        {
+          "ancora": "Passe o dedo no ar de um tracinho a outro, contando os espaços.",
+          "alvo": "dede-crianca",
+          "pose": "apontar-d",
+          "expressao": "satisfeita",
+          "junto": true
         }
       ],
       "terminaEm": "a régua com os espaços entre o 2 e o 7 marcados, enquanto quem assiste passa o dedo de um tracinho a outro"
@@ -1816,7 +1937,7 @@
       "clipe": "video-5-ideia-1",
       "aula": 5,
       "titulo": "Mesma unidade para comparar",
-      "duracaoEstimadaS": 54,
+      "duracaoEstimadaS": 59,
       "elenco": ["helena", "debinha-crianca", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -1832,6 +1953,11 @@
         "fita-do-jogo"
       ],
       "planos": [
+        {
+          "ancora": "Na régua, a gente conta os espaços entre o começo e o fim.",
+          "plano": "medio",
+          "alvo": "ideia-da-parte-1"
+        },
         {
           "ancora": "Na praça, a Debinha e o Dedé estão comparando as cordas de pular.",
           "plano": "conjunto",
@@ -1865,6 +1991,18 @@
         }
       ],
       "eventos": [
+        {
+          "ancora": "Na régua, a gente conta os espaços entre o começo e o fim.",
+          "alvo": "ideia-da-parte-1",
+          "mecanismo": "aparecer",
+          "detalhe": "O desenho da ideia da parte 1, pequeno, ao lado da Helena."
+        },
+        {
+          "ancora": "Na régua, a gente conta os espaços entre o começo e o fim.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
         {
           "ancora": "Na praça, a Debinha e o Dedé estão comparando as cordas de pular.",
           "alvo": "cena",
@@ -2167,7 +2305,15 @@
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
-          "pausaS": 3
+          "pausaS": 3,
+          "junto": true
+        },
+        {
+          "ancora": "Faça o caminho com o dedo no ar: três para a direita e dois para cima.",
+          "alvo": "dede-crianca",
+          "pose": "apontar-d",
+          "expressao": "satisfeita",
+          "junto": true
         }
       ],
       "terminaEm": "o caminho do pino até o baú marcado no piso, enquanto quem assiste faz o caminho com o dedo no ar"
@@ -2176,7 +2322,7 @@
       "clipe": "video-6-ideia-1",
       "aula": 6,
       "titulo": "A direita de quem está de frente",
-      "duracaoEstimadaS": 51,
+      "duracaoEstimadaS": 55,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -2185,6 +2331,11 @@
       "cenario": "quintal-festa-junina",
       "objetos": ["seta-direita", "malha-do-jogo", "estrela-do-jogo", "pino-da-debinha"],
       "planos": [
+        {
+          "ancora": "Num mapa, cada quadradinho vizinho é um passo.",
+          "plano": "medio",
+          "alvo": "ideia-da-parte-1"
+        },
         {
           "ancora": "A Debinha está ensaiando a dança da festa junina, de frente para nós.",
           "plano": "conjunto",
@@ -2213,6 +2364,18 @@
         }
       ],
       "eventos": [
+        {
+          "ancora": "Num mapa, cada quadradinho vizinho é um passo.",
+          "alvo": "ideia-da-parte-1",
+          "mecanismo": "aparecer",
+          "detalhe": "O desenho da ideia da parte 1, pequeno, ao lado da Helena."
+        },
+        {
+          "ancora": "Num mapa, cada quadradinho vizinho é um passo.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
         {
           "ancora": "A Debinha está ensaiando a dança da festa junina, de frente para nós.",
           "alvo": "cena",
@@ -2313,7 +2476,7 @@
       "clipe": "video-6-conferir",
       "aula": 6,
       "titulo": "Olho no engano: a direita de quem?",
-      "duracaoEstimadaS": 50,
+      "duracaoEstimadaS": 51,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -2429,11 +2592,26 @@
           "pose": "comemorar"
         },
         {
-          "ancora": "Fique em pé, vire de costas para a tela e levante a sua mão direita.",
+          "ancora": "Fique em pé, levante a mão direita e dê meia-volta: ela foi para o outro lado da sala!",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
-          "pausaS": 3
+          "pausaS": 3,
+          "junto": true
+        },
+        {
+          "ancora": "Fique em pé, levante a mão direita e dê meia-volta: ela foi para o outro lado da sala!",
+          "alvo": "dede-crianca",
+          "pose": "mao-direita",
+          "expressao": "satisfeita",
+          "junto": true
+        },
+        {
+          "ancora": "Fique em pé, levante a mão direita e dê meia-volta: ela foi para o outro lado da sala!",
+          "alvo": "debinha-crianca",
+          "pose": "mao-direita",
+          "expressao": "satisfeita",
+          "junto": true
         }
       ],
       "terminaEm": "Dedé e Debinha frente a frente, com a seta da direita de cada um, enquanto quem assiste vira o corpo"
@@ -2557,7 +2735,15 @@
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
-          "pausaS": 3
+          "pausaS": 3,
+          "junto": true
+        },
+        {
+          "ancora": "Mostre nos dedos quantos sorvetes cada sabor ganhou.",
+          "alvo": "debinha-crianca",
+          "pose": "contar-dedos",
+          "expressao": "satisfeita",
+          "junto": true
         }
       ],
       "terminaEm": "a tabela de sorvetes com as duas linhas cheias, enquanto quem assiste mostra três dedos"
@@ -2566,7 +2752,7 @@
       "clipe": "video-7-ideia-1",
       "aula": 7,
       "titulo": "A combinação que não vale",
-      "duracaoEstimadaS": 45,
+      "duracaoEstimadaS": 49,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -2575,6 +2761,11 @@
       "cenario": "mesa-da-cozinha",
       "objetos": ["pao", "recheio", "tabela-de-pares", "cadeado", "tabela-do-jogo"],
       "planos": [
+        {
+          "ancora": "Um sabor de cada vez, e nenhuma combinação fica esquecida.",
+          "plano": "medio",
+          "alvo": "ideia-da-parte-1"
+        },
         {
           "ancora": "O Dedé vai montar lanches com três pães e três recheios: queijo, presunto e banana.",
           "plano": "conjunto",
@@ -2603,6 +2794,18 @@
         }
       ],
       "eventos": [
+        {
+          "ancora": "Um sabor de cada vez, e nenhuma combinação fica esquecida.",
+          "alvo": "ideia-da-parte-1",
+          "mecanismo": "aparecer",
+          "detalhe": "O desenho da ideia da parte 1, pequeno, ao lado da Helena."
+        },
+        {
+          "ancora": "Um sabor de cada vez, e nenhuma combinação fica esquecida.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
         {
           "ancora": "O Dedé vai montar lanches com três pães e três recheios: queijo, presunto e banana.",
           "alvo": "cena",
@@ -2692,7 +2895,7 @@
       "clipe": "video-7-conferir",
       "aula": 7,
       "titulo": "Olho no engano: somar peças não conta roupas",
-      "duracaoEstimadaS": 39,
+      "duracaoEstimadaS": 44,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -2812,7 +3015,7 @@
       "clipe": "video-8-ideia",
       "aula": 8,
       "titulo": "O nome diz o que a barra conta",
-      "duracaoEstimadaS": 44,
+      "duracaoEstimadaS": 47,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -2918,7 +3121,15 @@
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
-          "pausaS": 3
+          "pausaS": 3,
+          "junto": true
+        },
+        {
+          "ancora": "Aponte para a barra mais alta e diga o que ela conta.",
+          "alvo": "debinha-crianca",
+          "pose": "apontar-d",
+          "expressao": "satisfeita",
+          "junto": true
         }
       ],
       "terminaEm": "o gráfico das três barras, com a barra mais alta pulsando enquanto quem assiste aponta para ela"
@@ -2927,7 +3138,7 @@
       "clipe": "video-8-ideia-1",
       "aula": 8,
       "titulo": "Só muda a barra que mudou",
-      "duracaoEstimadaS": 48,
+      "duracaoEstimadaS": 52,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -2941,6 +3152,11 @@
         "grafico-do-jogo"
       ],
       "planos": [
+        {
+          "ancora": "O nome embaixo da barra diz o que ela conta.",
+          "plano": "medio",
+          "alvo": "ideia-da-parte-1"
+        },
         {
           "ancora": "A vovó chegou para o almoço e também respondeu à pesquisa da Debinha: o bicho favorito dela é o gato.",
           "plano": "conjunto",
@@ -2969,6 +3185,18 @@
         }
       ],
       "eventos": [
+        {
+          "ancora": "O nome embaixo da barra diz o que ela conta.",
+          "alvo": "ideia-da-parte-1",
+          "mecanismo": "aparecer",
+          "detalhe": "O desenho da ideia da parte 1, pequeno, ao lado da Helena."
+        },
+        {
+          "ancora": "O nome embaixo da barra diz o que ela conta.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
         {
           "ancora": "A vovó chegou para o almoço e também respondeu à pesquisa da Debinha: o bicho favorito dela é o gato.",
           "alvo": "cena",
@@ -3282,12 +3510,15 @@
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
-          "pausaS": 3
+          "pausaS": 3,
+          "junto": true
         },
         {
           "ancora": "Faça a balança com os braços: reta, torta para um lado, e reta de novo.",
           "alvo": "dede-crianca",
-          "pose": "maos-ao-alto"
+          "pose": "braco-balanca",
+          "expressao": "satisfeita",
+          "junto": true
         }
       ],
       "terminaEm": "a balança reta com um melão e quatro laranjas, enquanto quem assiste faz a balança com os braços"
@@ -3296,7 +3527,7 @@
       "clipe": "video-9-ideia-1",
       "aula": 9,
       "titulo": "Tirar o mesmo dos dois lados",
-      "duracaoEstimadaS": 53,
+      "duracaoEstimadaS": 57,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -3305,6 +3536,11 @@
       "cenario": "mesa-da-cozinha",
       "objetos": ["balanca-de-pratos", "caixinha-misteriosa", "bolinha-de-gude", "balanca-do-jogo"],
       "planos": [
+        {
+          "ancora": "Quando a balança está reta, os dois lados pesam o mesmo.",
+          "plano": "medio",
+          "alvo": "ideia-da-parte-1"
+        },
         {
           "ancora": "A Debinha montou uma balança de brinquedo: duas caixinhas iguais e uma bolinha de um lado, e sete bolinhas do outro.",
           "plano": "conjunto",
@@ -3333,6 +3569,18 @@
         }
       ],
       "eventos": [
+        {
+          "ancora": "Quando a balança está reta, os dois lados pesam o mesmo.",
+          "alvo": "ideia-da-parte-1",
+          "mecanismo": "aparecer",
+          "detalhe": "O desenho da ideia da parte 1, pequeno, ao lado da Helena."
+        },
+        {
+          "ancora": "Quando a balança está reta, os dois lados pesam o mesmo.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
         {
           "ancora": "A Debinha montou uma balança de brinquedo: duas caixinhas iguais e uma bolinha de um lado, e sete bolinhas do outro.",
           "alvo": "cena",
@@ -3417,7 +3665,7 @@
       "clipe": "video-9-conferir",
       "aula": 9,
       "titulo": "Olho no engano: balança torta não é igual",
-      "duracaoEstimadaS": 40,
+      "duracaoEstimadaS": 42,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -3526,12 +3774,15 @@
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
-          "pausaS": 3
+          "pausaS": 3,
+          "junto": true
         },
         {
           "ancora": "Mostre com os braços para que lado a balança do Dedé ficou torta.",
           "alvo": "dede-crianca",
-          "pose": "repouso"
+          "pose": "braco-balanca",
+          "expressao": "satisfeita",
+          "junto": true
         }
       ],
       "terminaEm": "a balança torta, com o prato do abacaxi embaixo, enquanto quem assiste mostra a inclinação com os braços"
@@ -3636,7 +3887,15 @@
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
-          "pausaS": 3
+          "pausaS": 3,
+          "junto": true
+        },
+        {
+          "ancora": "Desenhe no ar o caminho que tem curva.",
+          "alvo": "dede-crianca",
+          "pose": "apontar-d",
+          "expressao": "satisfeita",
+          "junto": true
         }
       ],
       "terminaEm": "os dois caminhos coloridos no mapa, cada um com três quarteirões, enquanto quem assiste desenha no ar"
@@ -3645,7 +3904,7 @@
       "clipe": "video-10-ideia-1",
       "aula": 10,
       "titulo": "Todos os caminhos, sem esquecer nenhum",
-      "duracaoEstimadaS": 46,
+      "duracaoEstimadaS": 50,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -3661,6 +3920,11 @@
         "malha-do-jogo"
       ],
       "planos": [
+        {
+          "ancora": "Fazer curva não deixa o caminho mais longo.",
+          "plano": "medio",
+          "alvo": "ideia-da-parte-1"
+        },
         {
           "ancora": "A Debinha vai até a praça, andando dois quarteirões para a direita e um para cima, em qualquer ordem.",
           "plano": "superior",
@@ -3679,6 +3943,18 @@
         }
       ],
       "eventos": [
+        {
+          "ancora": "Fazer curva não deixa o caminho mais longo.",
+          "alvo": "ideia-da-parte-1",
+          "mecanismo": "aparecer",
+          "detalhe": "O desenho da ideia da parte 1, pequeno, ao lado da Helena."
+        },
+        {
+          "ancora": "Fazer curva não deixa o caminho mais longo.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
         {
           "ancora": "A Debinha vai até a praça, andando dois quarteirões para a direita e um para cima, em qualquer ordem.",
           "alvo": "mapa",
@@ -3735,7 +4011,7 @@
       "clipe": "video-10-conferir",
       "aula": 10,
       "titulo": "Olho no engano: bolinhas ou riscos?",
-      "duracaoEstimadaS": 37,
+      "duracaoEstimadaS": 39,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -3839,7 +4115,15 @@
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
-          "pausaS": 3
+          "pausaS": 3,
+          "junto": true
+        },
+        {
+          "ancora": "Conte em voz alta os riscos do caminho do Dedé.",
+          "alvo": "dede-crianca",
+          "pose": "apontar-d",
+          "expressao": "satisfeita",
+          "junto": true
         }
       ],
       "terminaEm": "o caminho na malha com os quatro riscos acesos e as bolinhas apagadas, enquanto quem assiste conta os riscos"
@@ -3949,12 +4233,15 @@
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
-          "pausaS": 3
+          "pausaS": 3,
+          "junto": true
         },
         {
           "ancora": "Mostre com as mãos como a Debinha girou a peça.",
           "alvo": "debinha-crianca",
-          "pose": "comemorar"
+          "pose": "girar-as-maos",
+          "expressao": "satisfeita",
+          "junto": true
         }
       ],
       "terminaEm": "o piso coberto, com a peça girada pulsando, enquanto quem assiste mostra o giro com as mãos"
@@ -3963,7 +4250,7 @@
       "clipe": "video-11-ideia-1",
       "aula": 11,
       "titulo": "Linha por linha",
-      "duracaoEstimadaS": 44,
+      "duracaoEstimadaS": 48,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -3972,6 +4259,11 @@
       "cenario": "mesa-da-cozinha",
       "objetos": ["barra-de-chocolate", "numeral-grande", "retangulo-do-jogo", "peca-de-cobrir"],
       "planos": [
+        {
+          "ancora": "Uma peça que não cabe deitada pode caber girada.",
+          "plano": "medio",
+          "alvo": "ideia-da-parte-1"
+        },
         {
           "ancora": "O Dedé ganhou uma barra de chocolate de quadradinhos: duas linhas de cinco.",
           "plano": "conjunto",
@@ -3995,6 +4287,18 @@
         }
       ],
       "eventos": [
+        {
+          "ancora": "Uma peça que não cabe deitada pode caber girada.",
+          "alvo": "ideia-da-parte-1",
+          "mecanismo": "aparecer",
+          "detalhe": "O desenho da ideia da parte 1, pequeno, ao lado da Helena."
+        },
+        {
+          "ancora": "Uma peça que não cabe deitada pode caber girada.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
         {
           "ancora": "O Dedé ganhou uma barra de chocolate de quadradinhos: duas linhas de cinco.",
           "alvo": "cena",
@@ -4183,12 +4487,15 @@
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
-          "pausaS": 3
+          "pausaS": 3,
+          "junto": true
         },
         {
           "ancora": "Desenhe no ar as duas formas: a quadrada e a comprida.",
           "alvo": "debinha-crianca",
-          "pose": "repouso"
+          "pose": "apontar-d",
+          "expressao": "satisfeita",
+          "junto": true
         }
       ],
       "terminaEm": "a peça quadrada parada ao lado do buraco comprido, enquanto quem assiste desenha as duas formas no ar"
@@ -4311,7 +4618,15 @@
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
-          "pausaS": 3
+          "pausaS": 3,
+          "junto": true
+        },
+        {
+          "ancora": "Mostre nos dedos quantos bloquinhos chegam de cada vez.",
+          "alvo": "debinha-crianca",
+          "pose": "contar-dedos",
+          "expressao": "satisfeita",
+          "junto": true
         }
       ],
       "terminaEm": "as três figuras do trem com as peças novas em laranja, enquanto quem assiste mostra nos dedos"
@@ -4320,7 +4635,7 @@
       "clipe": "video-12-ideia-1",
       "aula": 12,
       "titulo": "Contar saltos sem desenhar tudo",
-      "duracaoEstimadaS": 66,
+      "duracaoEstimadaS": 71,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -4329,6 +4644,11 @@
       "cenario": "quarto-do-dede",
       "objetos": ["cofrinho", "moeda", "reta-de-dias", "arco-de-salto", "figura-do-jogo"],
       "planos": [
+        {
+          "ancora": "Para ver uma figura crescer, a gente olha só o que chega de novo.",
+          "plano": "medio",
+          "alvo": "ideia-da-parte-1"
+        },
         {
           "ancora": "O Dedé começou a juntar moedas no cofrinho: no primeiro dia ele pôs duas, e todo dia põe mais duas.",
           "plano": "conjunto",
@@ -4362,6 +4682,18 @@
         }
       ],
       "eventos": [
+        {
+          "ancora": "Para ver uma figura crescer, a gente olha só o que chega de novo.",
+          "alvo": "ideia-da-parte-1",
+          "mecanismo": "aparecer",
+          "detalhe": "O desenho da ideia da parte 1, pequeno, ao lado da Helena."
+        },
+        {
+          "ancora": "Para ver uma figura crescer, a gente olha só o que chega de novo.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
         {
           "ancora": "O Dedé começou a juntar moedas no cofrinho: no primeiro dia ele pôs duas, e todo dia põe mais duas.",
           "alvo": "cena",
@@ -4451,7 +4783,7 @@
       "clipe": "video-12-conferir",
       "aula": 12,
       "titulo": "Olho no engano: número da figura não é quantidade",
-      "duracaoEstimadaS": 44,
+      "duracaoEstimadaS": 45,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -4678,12 +5010,15 @@
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
-          "pausaS": 3
+          "pausaS": 3,
+          "junto": true
         },
         {
           "ancora": "Mostre com os dedos: três caixas, e uma bola a mais.",
           "alvo": "dede-crianca",
-          "pose": "contar-dedos"
+          "pose": "contar-dedos",
+          "expressao": "satisfeita",
+          "junto": true
         }
       ],
       "terminaEm": "três caixas com uma bola cada e a quarta bola esperando, enquanto quem assiste mostra nos dedos"
@@ -4692,7 +5027,7 @@
       "clipe": "video-13-ideia-1",
       "aula": 13,
       "titulo": "O caso mais azarado",
-      "duracaoEstimadaS": 56,
+      "duracaoEstimadaS": 61,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -4701,6 +5036,11 @@
       "cenario": "quarto-escuro",
       "objetos": ["gaveta-de-meias", "meia-azul", "meia-branca", "caixas-do-jogo", "peca-do-jogo"],
       "planos": [
+        {
+          "ancora": "Quando tem mais bolas do que caixas, alguma caixa fica com duas.",
+          "plano": "medio",
+          "alvo": "ideia-da-parte-1"
+        },
         {
           "ancora": "A luz do quarto da Debinha apagou, e ela precisa pegar meias na gaveta sem enxergar.",
           "plano": "conjunto",
@@ -4729,6 +5069,18 @@
         }
       ],
       "eventos": [
+        {
+          "ancora": "Quando tem mais bolas do que caixas, alguma caixa fica com duas.",
+          "alvo": "ideia-da-parte-1",
+          "mecanismo": "aparecer",
+          "detalhe": "O desenho da ideia da parte 1, pequeno, ao lado da Helena."
+        },
+        {
+          "ancora": "Quando tem mais bolas do que caixas, alguma caixa fica com duas.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
         {
           "ancora": "A luz do quarto da Debinha apagou, e ela precisa pegar meias na gaveta sem enxergar.",
           "alvo": "cena",
@@ -5039,7 +5391,15 @@
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
-          "pausaS": 3
+          "pausaS": 3,
+          "junto": true
+        },
+        {
+          "ancora": "Mostre nos dedos quanto vale um coração.",
+          "alvo": "dede-crianca",
+          "pose": "contar-dedos",
+          "expressao": "satisfeita",
+          "junto": true
         }
       ],
       "terminaEm": "o bilhete com os dois corações valendo 4 cada, enquanto quem assiste mostra nos dedos"
@@ -5048,7 +5408,7 @@
       "clipe": "video-14-aplicar",
       "aula": 14,
       "titulo": "Comece pela pista mais simples",
-      "duracaoEstimadaS": 61,
+      "duracaoEstimadaS": 65,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -5064,6 +5424,11 @@
         "cubinho"
       ],
       "planos": [
+        {
+          "ancora": "Num código, o mesmo desenho vale sempre o mesmo número.",
+          "plano": "medio",
+          "alvo": "ideia-da-parte-1"
+        },
         {
           "ancora": "A Debinha recebeu outro código, com duas pistas.",
           "plano": "conjunto",
@@ -5092,6 +5457,18 @@
         }
       ],
       "eventos": [
+        {
+          "ancora": "Num código, o mesmo desenho vale sempre o mesmo número.",
+          "alvo": "ideia-da-parte-1",
+          "mecanismo": "aparecer",
+          "detalhe": "O desenho da ideia da parte 1, pequeno, ao lado da Helena."
+        },
+        {
+          "ancora": "Num código, o mesmo desenho vale sempre o mesmo número.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
         {
           "ancora": "A Debinha recebeu outro código, com duas pistas.",
           "alvo": "cena",
@@ -5298,12 +5675,15 @@
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
-          "pausaS": 3
+          "pausaS": 3,
+          "junto": true
         },
         {
           "ancora": "Mostre nos dedos quantas garagens o Dedé usou.",
           "alvo": "dede-crianca",
-          "pose": "contar-dedos"
+          "pose": "contar-dedos",
+          "expressao": "satisfeita",
+          "junto": true
         }
       ],
       "terminaEm": "as três garagens, duas cheias e uma com dois carrinhos, enquanto quem assiste mostra nos dedos"
@@ -5312,7 +5692,7 @@
       "clipe": "video-15-aplicar",
       "aula": 15,
       "titulo": "A pergunta decide a sobra",
-      "duracaoEstimadaS": 51,
+      "duracaoEstimadaS": 55,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -5321,6 +5701,11 @@
       "cenario": "sala-mesa",
       "objetos": ["adesivo", "envelope", "numeral-grande", "caixas-do-jogo", "peca-do-jogo"],
       "planos": [
+        {
+          "ancora": "Para guardar todos os carrinhos, a sobra ganhou uma garagem.",
+          "plano": "medio",
+          "alvo": "ideia-da-parte-1"
+        },
         {
           "ancora": "A Debinha tem dez adesivos e quer dar quatro para cada amiga, num envelope.",
           "plano": "conjunto",
@@ -5349,6 +5734,18 @@
         }
       ],
       "eventos": [
+        {
+          "ancora": "Para guardar todos os carrinhos, a sobra ganhou uma garagem.",
+          "alvo": "ideia-da-parte-1",
+          "mecanismo": "aparecer",
+          "detalhe": "O desenho da ideia da parte 1, pequeno, ao lado da Helena."
+        },
+        {
+          "ancora": "Para guardar todos os carrinhos, a sobra ganhou uma garagem.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
         {
           "ancora": "A Debinha tem dez adesivos e quer dar quatro para cada amiga, num envelope.",
           "alvo": "cena",
@@ -5541,12 +5938,15 @@
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
-          "pausaS": 3
+          "pausaS": 3,
+          "junto": true
         },
         {
           "ancora": "Diga em voz alta: um quilo, mil gramas.",
           "alvo": "dede-crianca",
-          "pose": "comemorar"
+          "pose": "comemorar",
+          "expressao": "satisfeita",
+          "junto": true
         }
       ],
       "terminaEm": "os dois pacotes na balança, com o 1000 e o 800 lado a lado, enquanto quem assiste repete em voz alta"
@@ -5555,7 +5955,7 @@
       "clipe": "video-16-aplicar",
       "aula": 16,
       "titulo": "Quanto ainda cabe",
-      "duracaoEstimadaS": 51,
+      "duracaoEstimadaS": 53,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -5570,6 +5970,11 @@
         "caixa-do-jogo"
       ],
       "planos": [
+        {
+          "ancora": "Um quilo são mil gramas.",
+          "plano": "medio",
+          "alvo": "ideia-da-parte-1"
+        },
         {
           "ancora": "A cestinha da bicicleta da Debinha aguenta um quilo, e ela já pôs seiscentos gramas de frutas.",
           "plano": "conjunto",
@@ -5598,6 +6003,18 @@
         }
       ],
       "eventos": [
+        {
+          "ancora": "Um quilo são mil gramas.",
+          "alvo": "ideia-da-parte-1",
+          "mecanismo": "aparecer",
+          "detalhe": "O desenho da ideia da parte 1, pequeno, ao lado da Helena."
+        },
+        {
+          "ancora": "Um quilo são mil gramas.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
         {
           "ancora": "A cestinha da bicicleta da Debinha aguenta um quilo, e ela já pôs seiscentos gramas de frutas.",
           "alvo": "cena",
@@ -5794,7 +6211,15 @@
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
-          "pausaS": 3
+          "pausaS": 3,
+          "junto": true
+        },
+        {
+          "ancora": "Faça no ar, com o dedo, a volta de quinze minutos do ponteiro grande: um quarto do relógio.",
+          "alvo": "dede-crianca",
+          "pose": "apontar-d",
+          "expressao": "satisfeita",
+          "junto": true
         }
       ],
       "terminaEm": "a linha do tempo com os dois blocos de quinze minutos, um antes e um depois das três, enquanto quem assiste faz o gesto"
@@ -5803,7 +6228,7 @@
       "clipe": "video-17-aplicar",
       "aula": 17,
       "titulo": "A casa de partida não conta",
-      "duracaoEstimadaS": 52,
+      "duracaoEstimadaS": 58,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -5812,6 +6237,11 @@
       "cenario": "quarto-da-debinha",
       "objetos": ["calendario-de-parede", "pino", "arco-de-salto", "linha-do-tempo-do-jogo"],
       "planos": [
+        {
+          "ancora": "Para medir um tempo, a gente anda até a hora cheia e depois conta o resto.",
+          "plano": "medio",
+          "alvo": "ideia-da-parte-1"
+        },
         {
           "ancora": "A Debinha está contando os dias para o aniversário dela.",
           "plano": "conjunto",
@@ -5840,6 +6270,18 @@
         }
       ],
       "eventos": [
+        {
+          "ancora": "Para medir um tempo, a gente anda até a hora cheia e depois conta o resto.",
+          "alvo": "ideia-da-parte-1",
+          "mecanismo": "aparecer",
+          "detalhe": "O desenho da ideia da parte 1, pequeno, ao lado da Helena."
+        },
+        {
+          "ancora": "Para medir um tempo, a gente anda até a hora cheia e depois conta o resto.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
         {
           "ancora": "A Debinha está contando os dias para o aniversário dela.",
           "alvo": "cena",
@@ -5940,7 +6382,7 @@
       "clipe": "video-18-ideia",
       "aula": 18,
       "titulo": "Testar todas antes de escolher",
-      "duracaoEstimadaS": 51,
+      "duracaoEstimadaS": 54,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -6035,12 +6477,15 @@
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
-          "pausaS": 3
+          "pausaS": 3,
+          "junto": true
         },
         {
           "ancora": "Desenhe no ar o contorno do cercadinho de duas filas de três.",
           "alvo": "debinha-crianca",
-          "pose": "comemorar"
+          "pose": "apontar-d",
+          "expressao": "satisfeita",
+          "junto": true
         }
       ],
       "terminaEm": "os dois cercadinhos lado a lado com 14 e 10, enquanto quem assiste desenha o contorno no ar"
@@ -6049,7 +6494,7 @@
       "clipe": "video-18-aplicar",
       "aula": 18,
       "titulo": "Será que existe uma melhor?",
-      "duracaoEstimadaS": 48,
+      "duracaoEstimadaS": 52,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -6058,6 +6503,11 @@
       "cenario": "quintal",
       "objetos": ["placa-de-grama", "cercadinho", "tabela-de-escolhas", "quadradinho-do-jogo"],
       "planos": [
+        {
+          "ancora": "Para achar a melhor forma, a gente testa todas.",
+          "plano": "medio",
+          "alvo": "ideia-da-parte-1"
+        },
         {
           "ancora": "O Dedé também quer um cercadinho, com oito placas de grama.",
           "plano": "conjunto",
@@ -6101,6 +6551,18 @@
         }
       ],
       "eventos": [
+        {
+          "ancora": "Para achar a melhor forma, a gente testa todas.",
+          "alvo": "ideia-da-parte-1",
+          "mecanismo": "aparecer",
+          "detalhe": "O desenho da ideia da parte 1, pequeno, ao lado da Helena."
+        },
+        {
+          "ancora": "Para achar a melhor forma, a gente testa todas.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
         {
           "ancora": "O Dedé também quer um cercadinho, com oito placas de grama.",
           "alvo": "cena",

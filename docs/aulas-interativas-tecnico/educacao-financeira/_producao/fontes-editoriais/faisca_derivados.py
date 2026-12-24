@@ -88,6 +88,15 @@ for aula in curso['lessons']:
     gravar(FOLDER / 'roteiros' / (aula['key'] + '.roteiro.html'), pagina)
 gravar(FOLDER / 'roteiros/curso.json', dump(curso))
 
+# O índice do percurso guarda o título de cada aula e de cada parte: só essas linhas acompanham a fonte.
+indice_path = FOLDER / 'index.html'
+if indice_path.exists():
+    indice = indice_path.read_bytes().decode('utf-8')
+    for n, aula in enumerate(curso['lessons'], 1):
+        linha = f'<strong>{n:02d} · {html.escape(aula["title"])}</strong><p>{html.escape(" · ".join(p["title"] for p in aula["parts"]))}</p>'
+        indice = re.sub(r'<strong>' + f'{n:02d}' + r' · [^<]*</strong><p>[^<]*</p>', lambda _: linha, indice, count=1)
+    gravar(indice_path, indice)
+
 compilados_path = COMMON / '_producao/cursos-compilados.json'
 compilados = json.loads(compilados_path.read_text(encoding='utf-8'))
 compilados = [curso if c['profile'] == FAIXA else c for c in compilados]

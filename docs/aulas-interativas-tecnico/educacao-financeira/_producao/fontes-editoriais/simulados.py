@@ -59,12 +59,12 @@ def explorador():
         nq(f'Um jogo custa {preco} reais. No caixa, o preço baixa {desconto} reais. Quanto se paga?',
            preco-desconto, [preco, desconto, preco+desconto, preco-desconto-1], f'O desconto sai do preço: {preco} menos {desconto}.'),
         *conceitos('seguranca'),
-        nq(f'{nome} quer juntar {meta} reais e já tem {tem}. Vai guardar {por_vez} reais por semana, sem rendimento. Quantas semanas faltam?',
+        nq(f'{nome} quer juntar {meta} reais e já tem {tem}. Vai guardar {por_vez} reais por semana. Quantas semanas faltam?',
            rodadas, [rodadas-1, rodadas+1, meta//por_vez, tem], f'Faltam {meta-tem} reais. Divida esse valor por {por_vez}.', 'semanas'),
         nq(f'{nome} tem {a} reais. Quer separar {b} para um compromisso e gastar {b+c} em materiais. Quanto sobra ao fazer as duas coisas?',
            abs(a-2*b-c), [0, abs(a-2*b-c)+1, c, a-b],
            f'As duas partes somam {2*b+c} reais. Compare o total com os {a} reais disponíveis.'),
-        *conceitos('emissor cdb regra risco cobertura acoes b3'),
+        *conceitos('ex-governo ex-banco ex-dia ex-perguntar ex-protecao ex-pedacinho ex-cesta'),
     ]
 
 

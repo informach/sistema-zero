@@ -1,13 +1,13 @@
-[upbeat, welcoming voice] Lembra da fatia de pizza? Uma ação é um pedacinho de uma empresa. Imagine que a sorveteria da Vila foi dividida em muitos pedacinhos, e Debinha comprou um por dez fichas. Agora eu sou dona da sorveteria! Dona de uma partezinha, Debinha.
+[upbeat, welcoming voice] O pedacinho de uma empresa tem um nome: ação. Imagine que a sorveteria da Vila foi dividida em muitos pedacinhos, e Debinha comprou um por dez fichas. Agora eu sou dona da sorveteria! Dona de uma partezinha, Debinha.
 
-[interested, animated voice] Só que o preço desse pedacinho pode mudar. Se chega o verão e a sorveteria vende muito, as pessoas podem querer pagar mais por ele, doze fichas. Se vem o frio e ela vende pouco, o preço pode cair para oito. Num caminho subiu, no outro caiu. Qual dos dois mostra uma queda?
+[interested, animated voice] Só que o preço desse pedacinho pode mudar. Se chega o verão e a sorveteria vende muito, ele pode passar para doze fichas. Se vem o frio e ela vende pouco, ele pode passar para oito. Em qual dos dois caminhos o preço caiu?
 
-[thoughtful] No caminho do frio, o preço ficou menor do que as dez do começo. E amanhã, sobe ou cai? Ninguém sabe. Pode subir, pode cair ou ficar igual, e ninguém pode prometer ganho. Agora é a sua vez de comparar os caminhos.
+[thoughtful] No caminho do frio! Oito é menos do que as dez do começo. E ninguém sabe antes qual caminho vem. Por isso, quem compra um pedacinho de uma empresa pode ganhar e também pode perder, e ninguém pode prometer que vai dar certo.
 
 [long pause]
 
-[upbeat, welcoming voice] Onde as pessoas compram e vendem pedacinhos de empresas? Num lugar parecido com uma feira, só que organizado por computadores: a bolsa de valores. No Brasil, a bolsa se chama B3. Ela é o lugar onde quem quer vender encontra quem quer comprar.
+[upbeat, welcoming voice] O preço de um pedacinho de empresa pode subir ou cair. E as pessoas compram e vendem esses pedacinhos num lugar parecido com uma feira, só que organizado por computadores: a bolsa de valores. Lá, quem quer vender encontra quem quer comprar.
 
-[engaging, energetic, conversational voice] E o Ibovespa? Ele não é um lugar: é um número que resume como foi um grupo de ações, como o placar de um time. O placar conta como o time inteiro foi no jogo, mas não conta o que cada jogador fez.
+[engaging, energetic, conversational voice] No fim do dia, um número só conta como foi um grupo de empresas. Ele funciona como o placar de um time. Olha este placar: o time fez três gols. Dá para saber quem fez cada gol? Não dá! O placar conta como foi o time inteiro, e não o que cada jogador fez.
 
-[curious] Hoje o jornal da Vila disse que o Ibovespa subiu. Então pense comigo: só com essa notícia, dá para dizer que todas as ações do grupo subiram?
+[upbeat, encouraging voice] Então são duas coisas diferentes: a feira é um lugar, e o placar é um número que resume. Agora é a sua vez! Leve cada cartão para o grupo certo: lugar ou número.

@@ -1,13 +1,13 @@
-[upbeat, welcoming voice] Sabe quando alguém empresta uma coisa e pede um pouquinho a mais na volta? Na brincadeira da Vila, Dedé pegou dez fichas emprestadas do banco de brincadeira da praça. O combinado é devolver as dez e mais uma ficha a cada rodada que passar. Ué, por que devolver mais do que pegou? Boa pergunta, Zappy! Quem empresta fica um tempo sem as fichas e cobra por isso. Essa ficha a mais se chama juro.
+[upbeat, welcoming voice] Às vezes, quem empresta uma coisa pede um pouquinho a mais na volta. Na brincadeira da Vila, Dedé pegou dez fichas emprestadas do banco de brincadeira da praça. O combinado é devolver as dez e mais uma ficha a cada rodada que passar. Ué, por que devolver mais do que pegou? Boa pergunta, Zappy! Quem empresta fica um tempo sem as fichas e cobra por isso. Essa ficha a mais se chama juro.
 
-[interested, animated voice] Olha só: depois da primeira rodada, Dedé teria que devolver dez e mais uma, onze. Depois da segunda rodada, chega mais uma ficha de juro: doze. Repare que as dez do começo ficam paradas, e só as fichas novas vão chegando ao lado.
+[interested, animated voice] Olha só: depois da primeira rodada, Dedé devolve dez e mais uma, onze. Depois da segunda rodada, chega mais uma ficha de juro: doze. As dez do começo ficam paradas, e só as fichas novas vão chegando ao lado.
 
-[curious] Então, das doze, quantas são de juro? Conte só as fichas que chegaram depois. São duas, uma de cada rodada. Quando o juro tem sempre o mesmo tamanho, porque é calculado sobre as dez do começo, ele se chama juro simples. E se passar mais uma rodada, quanto Dedé vai devolver?
+[curious] Então, das doze, quantas são de juro? Mostre nos dedos. São duas, uma de cada rodada. Quanto mais tempo passa, mais fichas de juro Dedé tem para pagar.
 
 [long pause]
 
-[curious] Sabe a bola de neve que desce o morro? Quanto maior ela fica, mais neve gruda nela, e ela cresce cada vez mais depressa. Agora imagine duas trilhas de fichas, as duas começando com duas fichas.
+[curious] No empréstimo de Dedé, entrava sempre uma ficha por rodada. Mas nem tudo cresce assim. A bola de neve que desce o morro fica maior, e quanto maior ela fica, mais neve gruda nela. Agora imagine duas trilhas de fichas, as duas começando com duas.
 
-[engaging, energetic, conversational voice] Na trilha de cima, a regra é simples: entram sempre mais duas por rodada. Na trilha de baixo, a regra é de bola de neve: entra um grupo igual ao que já está lá, ou seja, o grupo dobra. Na primeira rodada, em cima entram duas, e embaixo também entram duas, porque havia duas. Deu empate: as duas trilhas ficaram com quatro.
+[engaging, energetic, conversational voice] Na trilha de cima, entram sempre mais duas por rodada. Na trilha de baixo, entra um grupo igual ao que já está lá, ou seja, o grupo dobra. Na primeira rodada, quantas fichas entram embaixo? Duas, porque havia duas. Deu empate: as duas trilhas ficaram com quatro.
 
-[thoughtful] Quando o que entra depende do que já se juntou, como na bola de neve, a gente chama de juros compostos. Essas regras são de brincadeira, só para enxergar a diferença, e não são promessa de ganho. E na próxima rodada, embaixo, quantas fichas vão entrar?
+[upbeat, encouraging voice] Na próxima rodada, a de cima soma de novo, e a de baixo dobra tudo o que já juntou. Uma dívida deixada para depois também pode crescer assim, como bola de neve. Agora é a sua vez! Avance as rodadas e descubra quando as trilhas deixam de empatar.

@@ -132,6 +132,10 @@ def make_course(band):
                 for key,clipe in zip(chaves(a['numero']),v['clipes']):
                     fala,linhas=montar(clipe);partes.append(make_part(key,clipe['titulo'],fala,na_tela(linhas)))
                 a.update(partes=partes,objetivo=v['objetivo'],falaDoVideo=True)
+                if band=='explorador':
+                    from explorador_video.verificacoes import ERRO,VERIFICACAO
+                    a['verificacao']={**a['verificacao'],**VERIFICACAO.get(a['numero'],{})}
+                    a['erro']=ERRO.get(a['numero'],a['erro'])
     meta['apresentador']=('Helena, desenhada em flat 2D e com a voz do ElevenLabs; André, Débora e o Zappy dizem frases curtas com a própria voz.' if band=='realizador' else 'Helena, desenhada em flat 2D e com a voz do ElevenLabs; Dedé, Debinha e o Zappy dizem frases curtas com a própria voz.') if band in FLAT2D else 'A definir pela direção: Helena ou Júlio. Avatar em vídeo; nenhuma voz foi atribuída.'
     meta['aulas']=lessons
     return meta

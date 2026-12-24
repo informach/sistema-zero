@@ -1,13 +1,13 @@
 # Matemática do Explorador em flat 2D: o acervo da produção
 
-Curso **Detetives dos números e das formas** (Explorador, 7 e 8 anos): 18 aulas, 49 clipes, cerca de 41 minutos de vídeo (2.466 s estimados pela fala, com as 102 pausas de participação; o tempo real vem do áudio gerado). O contrato de produção é o [Storyboard para produção no EdiSVG](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md); a direção visual é a da [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). O review pedagógico e o que mudou estão em [REVIEW.md](REVIEW.md).
+Curso **Detetives dos números e das formas** (Explorador, 7 e 8 anos): 18 aulas, 49 clipes, cerca de 43 minutos de vídeo (2.562 s estimados pela fala, com as 102 pausas de participação; o tempo real vem do áudio gerado). O contrato de produção é o [Storyboard para produção no EdiSVG](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md); a direção visual é a da [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). O review pedagógico e o que mudou estão em [REVIEW.md](REVIEW.md).
 
 | Arquivo | O que tem |
 | --- | --- |
 | `aula-01.storyboard.md` … `aula-18.storyboard.md` | Os clipes de cada aula, linha a linha, com a âncora literal da fala, plano, imagem, atuação, o que fica parado, a função e as pausas |
 | `cenas.json` | O contrato de cena dos 49 clipes, para montar no EdiSVG (planos, eventos, poses, figurinos, pausas e o último quadro) |
 | `storyboards.py` | Escreve os storyboards, o `cenas.json` e as falas do Zappy, do Dedé e da Debinha em `../vozes/` a partir da fonte (`--check` confere) |
-| `conferir.py` | A conferência: clipes, âncoras, pausas, fala = `.elevenlabs.txt` = fonte, Na tela, Rever do jogo, vocabulário, aposentadorias e as vozes (`vozes_no_video.py`, com `zappy_no_video.py`) |
+| `conferir.py` | A conferência: clipes, âncoras, pausas, fala = `.elevenlabs.txt` = fonte, Na tela, Rever do jogo, vocabulário, aposentadorias, as pausas (`pausas_no_video.py`) e as vozes (`vozes_no_video.py`, com `zappy_no_video.py`) |
 | `../vozes/zappy-videos.elevenlabs.txt`, `../vozes/dede-videos.elevenlabs.txt`, `../vozes/debinha-videos.elevenlabs.txt` | As falas do Zappy, do Dedé e da Debinha nos vídeos, cada uma na voz de quem fala, uma por bloco, na ordem dos clipes |
 
 ## A fonte: fala e folha juntas
@@ -30,9 +30,9 @@ O `--faixa explorador` regera só o Explorador (curso-editorial, roteiros, falas
 
 - **Abertura do curso**: o primeiro clipe da aula 1 abre o curso antes da história: a Helena se apresenta e diz do que é o curso, o Zappy aparece e fala uma frase, a Helena conta três coisas que a criança vai fazer (cada uma em desenho quando é falada), diz como as aulas funcionam (“Primeiro a gente assiste, e depois é você quem brinca.”) e pergunta “Vamos começar?”; a abertura sai e a história das figurinhas começa.
 - **Clipe 1 (`video-N-ideia`)**: uma situação do dia a dia com o Dedé ou a Debinha (figurinhas, festa junina, sorveteria, feira, cofrinho, quintal), a pergunta, a pausa, a resposta mostrada naquela situação, a ideia numa frase e, na maioria, uma analogia desenhada de 2 a 3 s. Termina num pedido de gesto (mostrar nos dedos, passar o dedo no ar, fazer a balança com os braços). É a ideia do momento 1 do Faça você, num caso diferente do dele e com números pequenos.
-- **Clipe 2 (`video-N-ideia-1` nas aulas 1 a 13, `video-N-aplicar` nas 14 a 18)**: a ideia do momento 2, noutra situação, e no fim o caso do momento 1, no visual do jogo, parado na pergunta. O vídeo nunca mostra a resposta do Faça você.
+- **Clipe 2 (`video-N-ideia-1` nas aulas 1 a 13, `video-N-aplicar` nas 14 a 18)**: a ideia do momento 2, noutra situação; abre lembrando o clipe 1 em uma frase e, no fim, mostra o caso do momento 1, no visual do jogo, parado na pergunta. O vídeo nunca mostra a resposta do Faça você.
 - **Clipe 3 (`video-N-conferir`, aulas 1 a 13, depois do Faça você)**: "Olho no engano". O Dedé ou a Debinha cometem o engano comum da aula, quem assiste tenta descobrir na pausa, a Helena explica com carinho e o clipe termina num pedido para explicar, mostrar ou medir. Fecha a aula com "Quando terminar, clique em Concluir aula.".
-- **Pausa de participação**: cada `[short pause]` da fala é uma pausa de 3 s na edição. A imagem fica parada, a Helena fica em `escuta` com a boca em repouso, e nada se revela antes do fim. Na geração do ElevenLabs a tag marca o lugar; o silêncio de 3 s é ajustado na montagem. Entre os clipes, `[long pause]`, com uns 3 s para o corte.
+- **Pausa de participação**: cada `[short pause]` da fala é uma pausa de 3 s na edição. Ninguém fala, e nada se revela antes do fim. Na **pausa de descobrir**, a Helena fica em `escuta` e quem está em cena só pisca, olha ou pensa. Na **pausa de brincar** (`junto` no `cenas.json`, 25 pausas), a Helena e a criança em cena fazem o gesto pedido junto com quem assiste. Na geração do ElevenLabs a tag marca o lugar; o silêncio de 3 s é ajustado na montagem. Entre os clipes, `[long pause]`, com uns 3 s para o corte.
 - **Professora**: Helena em todos os clipes, com o figurino `helena-aula`. Entra no começo, sai do quadro nos planos `detalhe`, `superior` e `comparacao` (só a voz conduz) e volta no convite final.
 - **Crianças**: Dedé e Debinha criança atuam na cena e, em 16 clipes (no máximo um por aula; tabela abaixo), dizem uma frase curta com a própria voz, de até dez palavras: o que querem, sentem ou estão fazendo, ou uma opinião que a cena vai conferir (no engano, o Dedé diz a conta dele, e a cena mostra por que não vale), nunca a resposta. Nunca falam no clipe em que o Zappy fala, na abertura do curso nem na pausa, e a Helena não repete nem conta o que eles disseram. No resto do tempo, a criança reage com pose e expressão (e, no engano, um balão de pensamento com o número errado).
 - **Zappy**: entra só quando a cena precisa dele, em 8 dos 49 clipes (no máximo uma vez por aula; tabela abaixo): na abertura do curso e com a pergunta que a criança faria, uma surpresa ou o engano comum que a cena desfaz, sem tirar sarro de ninguém. Ele fala com a própria voz, uma frase de até catorze palavras, e a Helena responde pelo nome, sem repetir. Nunca dá a resposta, nunca diz se algo está certo, nunca fala nem se mexe na pausa e nunca fica perto do resultado nem no palco do jogo. Arte oficial, sem redesenho. Na página, ele acompanha o Faça você.
@@ -98,14 +98,18 @@ O cabelo e os óculos nunca mudam com o figurino: o chapéu de palha e o boné f
 | Pose | Quem usa | Existe? | Como fazer |
 | --- | --- | --- | --- |
 | `repouso`, `apresentar`, `apontar-d`, `apontar-e` | Helena, Dedé, Debinha | sim | rig atual |
-| `escuta` | Helena (104 vezes, toda pausa) | **falta** | a mesma da Faísca: cabeça inclinada, mãos juntas na cintura, boca `rest` |
+| `escuta` | Helena (nas pausas) | **falta** | a mesma da Faísca: cabeça inclinada, mãos juntas na cintura, boca `rest` |
 | `pensar` | Dedé (27), Debinha (23) | **falta** | mão no queixo, olhar para cima |
-| `comemorar` | Dedé (19), Debinha (13) | **falta** | braços para cima com punhos fechados |
+| `comemorar` | Dedé (19), Debinha (11) | **falta** | braços para cima com punhos fechados |
 | `sentado` | Dedé (15), Debinha (13) | **falta** | sentado à mesa e sentado no chão de pernas cruzadas |
 | `surpresa` | Dedé (5), Debinha (2) | parcial | boca `O`, ombros para cima, sobrancelhas altas |
-| `contar-dedos` | Dedé (4) | **falta** | 1 a 5 dedos levantados, trocados no número falado |
-| `maos-ao-alto` | Debinha (3, entre eles a mão direita levantada na aula 6), Dedé (1) | parcial | testar o braço estendido sem fissura no ombro; na aula 6 só a mão direita dela sobe |
-| `palma` | Helena e Debinha (aula 2, vídeo 3) | **falta** | duas mãos se encontrando na frente do peito |
+| `contar-dedos` | Dedé (5), Debinha (3), junto com quem assiste | **falta** | 1 a 5 dedos levantados, trocados no número falado |
+| `maos-paralelas` | Dedé e Debinha (aula 4) | **falta** | duas mãos abertas, uma em cima da outra, para comparar comprimentos |
+| `mao-direita` | Dedé e Debinha (aula 6) | **falta** | só a mão direita levantada, de frente e depois da meia-volta |
+| `braco-balanca` | Dedé (aula 9) | **falta** | os dois braços abertos como os pratos da balança: retos e tortos |
+| `girar-as-maos` | Debinha (aula 11) | **falta** | as mãos girando uma peça no ar |
+| `maos-ao-alto` | Debinha (3) | parcial | testar o braço estendido sem fissura no ombro |
+| `palma` | Helena, Dedé e Debinha (aula 2, vídeo 3) | **falta** | duas mãos se encontrando na frente do peito |
 | `agachado` | Debinha (aula 11) | **falta** | ajoelhada diante da casa de bonecas |
 | `falando` | Dedé (13), Debinha (3) | sim | as dez bocas do rig articulam a frase; o corpo fica no gesto da frase, e só a boca de quem fala se mexe |
 | `saudacao` (1), `pensando` (6), `falando` (8) | Zappy | sim | arte oficial do Zappy, com os controles do projeto oficial |

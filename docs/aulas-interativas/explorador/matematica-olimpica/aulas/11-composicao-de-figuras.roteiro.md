@@ -40,12 +40,12 @@
 
 **Clipe:** `video-11-ideia-1`
 
-**Na tela:** No "O Dedé ganhou uma barra de chocolate de quadradinhos: duas linhas de cinco.", Dedé à mesa com a barra de chocolate na embalagem aberta. Helena à esquerda. No "Quantos quadradinhos tem a barra?", pausa de 3 s: a barra vista de cima, parada. No "Conte uma linha: cinco.", a primeira linha acende quadradinho por quadradinho; depois a segunda acende inteira no dez. No "Agora o Dedé comeu três quadradinhos.", três quadradinhos de um canto somem, deixando o contorno tracejado. No "Quantos quadradinhos sobraram?", pausa de 3 s: nada se mexe. No "Dez menos três: sete.", os sete que ficaram acendem; o 7 aparece grande. No "Agora é a sua vez.", fusão para o palco do jogo da aula 11: o retângulo de quatro linhas de três e as três peças coloridas fora. No "Quantos quadradinhos o retângulo tem?", pausa de 3 s: nenhuma peça entra.
+**Na tela:** No "Uma peça que não cabe deitada pode caber girada.", o desenho da ideia da parte 1, pequeno, ao lado da Helena. No "O Dedé ganhou uma barra de chocolate de quadradinhos: duas linhas de cinco.", Dedé à mesa com a barra de chocolate na embalagem aberta. Helena à esquerda. No "Quantos quadradinhos tem a barra?", pausa de 3 s: a barra vista de cima, parada. No "Conte uma linha: cinco.", a primeira linha acende quadradinho por quadradinho; depois a segunda acende inteira no dez. No "Agora o Dedé comeu três quadradinhos.", três quadradinhos de um canto somem, deixando o contorno tracejado. No "Quantos quadradinhos sobraram?", pausa de 3 s: nada se mexe. No "Dez menos três: sete.", os sete que ficaram acendem; o 7 aparece grande. No "Agora é a sua vez.", fusão para o palco do jogo da aula 11: o retângulo de quatro linhas de três e as três peças coloridas fora. No "Quantos quadradinhos o retângulo tem?", pausa de 3 s: nenhuma peça entra.
 
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] O Dedé ganhou uma barra de chocolate de quadradinhos: duas linhas de cinco. [curious] Quantos quadradinhos tem a barra? [short pause] [confident, clear, unhurried voice] Conte uma linha: cinco. São duas linhas de cinco: cinco, dez. [engaging, energetic, conversational voice] Agora o Dedé comeu três quadradinhos. A barra ficou com um buraco. [curious] Quantos quadradinhos sobraram? [short pause] [pleased, lively voice] Dez menos três: sete. Tirar um pedaço diminui o que sobra. [upbeat, encouraging voice] Agora é a sua vez. Cubra o retângulo com as três peças, sem buraco e sem passar da borda. [curious] Quantos quadradinhos o retângulo tem? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
+[thoughtful] Uma peça que não cabe deitada pode caber girada. [upbeat, welcoming voice] O Dedé ganhou uma barra de chocolate de quadradinhos: duas linhas de cinco. [curious] Quantos quadradinhos tem a barra? [short pause] [confident, clear, unhurried voice] Conte uma linha: cinco. São duas linhas de cinco: cinco, dez. [engaging, energetic, conversational voice] Agora o Dedé comeu três quadradinhos. A barra ficou com um buraco. [curious] Quantos quadradinhos sobraram? [short pause] [pleased, lively voice] Dez menos três: sete. Tirar um pedaço diminui o que sobra. [upbeat, encouraging voice] Agora é a sua vez. Cubra o retângulo com as três peças, sem buraco e sem passar da borda. [curious] Quantos quadradinhos o retângulo tem? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 ```
 
 ## Faça você
@@ -55,7 +55,7 @@ Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento
 1. **Como no vídeo:** Encaixe as peças no retângulo até cobrir tudo. Rever: “No vídeo: não ficou buraco, nada passou da borda e nenhuma peça ficou em cima da outra.”
 2. **Agora outro caso:** Quantos quadradinhos tem o retângulo todo? Rever: “No vídeo: conte uma linha: cinco. Tirar um pedaço diminui o que sobra.”
 
-**Verificação da apostila:** De um retângulo 7 por 6, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra? Referência para quem acompanha: Área total 42, menos 6: 36.
+**Verificação da apostila:** Um tapete tem 3 linhas de 5 quadradinhos. Cortaram um pedaço de 4 quadradinhos. Quantos sobraram? Referência para quem acompanha: Linha por linha: 5, 10, 15. Tire os 4 que foram cortados: 11.
 
 **Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
 

@@ -128,3 +128,13 @@ A régua da Faísca (`docs/aulas-interativas/REVISAO-DAS-EXPERIENCIAS.md`) nos 3
 - **Dicas e retornos.** Dizem o que olhar, não a conta: "Olhe onde fica o quadrado: 3, 6, 9. O 30 também é de 3 em 3." → "Olhe o número em cima de cada figura que fecha um bloco. Que conta eles seguem?"; "Some as três colunas: 4, 5 e 6." → "Conte cada coluna de baixo para cima. Depois junte as três."; o porquê da estrela ("O 30 fecha o 10º bloco") e a fala do segundo passo ("Os quadrados estão nas posições 3, 6 e 9") deixaram de dizer a figura.
 - **Falas fixas das mecânicas** (só o Explorador usa `aula_exp_*`): o "o 4 rende mais nas dezenas" (`x1.ts`), o "são duas camadas" e o "Reparta o 8" (`x1.ts`, `x1-barras.tsx`), o "2 peças valem 10" (`x4.ts`), o "um grande e três pequenas" e o "2 caixas contra 8" (`x2-balanca.tsx`) e o "a direita dele fica do outro lado" (`x2.ts`) perguntavam já respondendo; agora pedem para olhar. O pedido do Dedé de costas ficou numa frase curta, e o balão do acerto mais o novo pedido cabe em duas linhas.
 - **Tela.** As quatro cartas da aula 3, momento 2, passavam da borda do quadro: `CartasX1` ganhou `fonte` e `folga` opcionais (sem os campos, como antes). Conferido no `serve.ts` do community-kids, 1024 × 768 e 900 × 640: os 36 momentos com o balão em até duas linhas, nada vaza nem rola dentro do quadro.
+
+## Revisão de 24/12/2026
+
+Leitura do curso inteiro com o Guia (Explorador), o [contrato das aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md) e o que ficou decidido na Faísca.
+
+- **O clipe 2 lembra o clipe 1.** Uma frase curta liga as duas partes nas 18 aulas.
+- **Pausa de brincar.** Em 25 pausas a Helena e a criança em cena fazem o gesto junto com quem assiste: dedos, balança com os braços, caminho no ar. O `conferir.py` recusa gesto na pausa de descobrir.
+- **A resposta aparece na cena.** Só a do Faça você fica aberta, e o último clipe antes dele passa a vez com a primeira ação.
+- **Atividade.** Na aula 3, o nome "as colunas" cabia mal no botão; na aula 5, o "cm" saía da régua; na aula 16, o peso encostava na borda do saco. Os três foram corrigidos e conferidos na tela.
+- **Continua para observar com crianças de 7 anos:** os números do alto do 3º ano nas aulas 15, 16 e 17.

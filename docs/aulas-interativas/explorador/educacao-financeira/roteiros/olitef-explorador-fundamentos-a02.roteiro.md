@@ -4,20 +4,20 @@ Fonte de produção. Depois dos dois vídeos, a criança participa da seção Fa
 
 ## Parte 1. O que importa nesta escolha?
 
-**Objetivo:** Escolher entre o que protege agora e o que pode esperar, perceber a força de um anúncio e ver que a situação muda a prioridade.
+**Objetivo:** Escolher entre o que protege agora e o que pode esperar, perceber a força de um anúncio e ver que a situação muda a escolha.
 
 **Clipe:** `olitef-explorador-fundamentos-a02-p01`
 
-**Na tela:** No "Está chovendo na Vila", plano conjunto da rua com chuva: Debinha de capuz improvisado diante da vitrine. No "uma capa de chuva do tamanho dela e uma bola nova", os dois objetos lado a lado na vitrine, do mesmo tamanho. No "uma placa piscando", a placa de desconto pisca uma única vez sobre a bola. No "Eu quero a bola nova!", a Debinha fala, olhando a bola. No "O que ajuda agora?", pausa de três segundos com os dois objetos parados. No "Mas Debinha já tem uma bola em casa", abrir um pequeno retrato da bola no quarto de Debinha. No "é a capa que impede a roupa de molhar", Debinha veste a capa e as gotas escorrem por ela. No "Uma semana depois, o sol apareceu", fusão para a quadra com sol e o time sem bola; a bola furada murcha no chão. No "E agora, o que faz falta?", pausa final de três segundos com a quadra parada.
+**Na tela:** No "Está chovendo na Vila", rua com chuva; Debinha com um capuz improvisado diante da vitrine. Helena entra pela esquerda, de guarda-chuva. No "uma capa de chuva do tamanho dela e uma bola nova", na vitrine, a capa e a bola lado a lado, do mesmo tamanho. No "uma placa piscando", a placa de desconto pisca uma única vez sobre a bola. No "Eu quero a bola nova!", Debinha fala, de olho na bola; a capa e a bola continuam lado a lado na vitrine. No "O que ajuda agora?", capa e bola paradas na vitrine, com o mesmo destaque. Pausa de 3 s. No "A capa!", a capa ganha um contorno na vitrine. No "Querer a bola é natural", Helena em plano médio, sorrindo. No "Mas Debinha já tem uma bola em casa", um pequeno retrato da bola no quarto de Debinha abre no canto. No "é a capa que impede a roupa de molhar", Debinha veste a capa e as gotas escorrem por ela. No "No outro dia, o sol apareceu", fusão para a mesma rua com sol: a turma, figurantes, de mochila; a capa pendurada num gancho. No "A capa ainda vem primeiro?", a rua com sol e a capa pendurada, sem destaque. Pausa de 3 s. No "Agora não!", a capa fica no gancho; Debinha sai com a turma.
 
 **Fala para ElevenLabs:**
 
 ```text
 [upbeat, welcoming voice] Está chovendo na Vila, e Debinha precisa ir a pé até a casa da avó. Na vitrine tem uma capa de chuva do tamanho dela e uma bola nova, com uma placa piscando: desconto na bola! Eu quero a bola nova! Só que as fichas de Debinha dão para uma coisa só. O que ajuda agora?
 
-[engaging, energetic, conversational voice] Querer a bola é natural, e a placa piscando chama mesmo a atenção. Mas Debinha já tem uma bola em casa, e é a capa que impede a roupa de molhar no caminho. Por isso, hoje a capa vem primeiro, e a bola pode esperar.
+[engaging, energetic, conversational voice] A capa! Querer a bola é natural, e a placa piscando chama mesmo a atenção. Mas Debinha já tem uma bola em casa, e é a capa que impede a roupa de molhar no caminho. Por isso, hoje a capa vem primeiro, e a bola pode esperar.
 
-[curious] Uma semana depois, o sol apareceu e o time da Vila vai treinar. O problema é que a bola do time furou. Repare que a situação mudou. E agora, o que faz falta?
+[curious] No outro dia, o sol apareceu, e Debinha vai passear com a turma. A capa ainda vem primeiro? Agora não! Sem chuva, a capa é que pode esperar. O que vem primeiro muda quando a situação muda.
 ```
 
 ## Parte 2. O que entrou e o que saiu
@@ -26,14 +26,14 @@ Fonte de produção. Depois dos dois vídeos, a criança participa da seção Fa
 
 **Clipe:** `olitef-explorador-fundamentos-a02-p02`
 
-**Na tela:** No "Dedé ganhou oito fichas da avó para o passeio", Dedé com a carteira e oito fichas numa fileira. No "anotar tudo numa folha com duas colunas", a folha aparece com uma seta entrando no alto de uma coluna e uma seta saindo no alto da outra. No "o lanche custou três fichas", três fichas passam da carteira para a coluna do que saiu, uma por vez, com o lanche desenhado ao lado. No "depois o suco custou mais duas", mais duas fichas passam para a mesma coluna, separadas das três por um pequeno espaço. No "Ih, as fichas sumiram!", o Zappy pousa na beirada da folha, longe das colunas, e fala; nenhuma ficha se mexe. No "tem um nome: saldo", contorno nas fichas que ficaram na carteira, sem número. No "E quantas ficaram?", pausa de quatro segundos com a folha inteira à vista. No "Com o saldo que sobrou, será que dá para comprar?", o caderno aparece com quatro contornos de ficha ao lado da carteira e a imagem para por três segundos, sem juntar nada.
+**Na tela:** No "Dedé ganhou oito fichas da avó para o passeio", Dedé à mesa com a carteira e oito fichas numa fileira. Helena entra pela esquerda. No "anotar tudo numa folha com duas colunas", vista de cima da folha: uma seta entrando no alto de uma coluna e uma seta saindo no alto da outra, sem palavras. No "o lanche custou três fichas", três fichas passam da carteira para a coluna do que saiu, uma por vez; o lanche aparece desenhado ao lado. No "depois o suco custou mais duas", mais duas fichas passam para a mesma coluna, separadas das três por um pequeno espaço; o copo de suco aparece ao lado. No "Ih, as fichas sumiram!", o Zappy pousa na beirada da folha, longe das colunas, e olha a carteira; as cinco fichas continuam à vista na coluna do que saiu. No "Quantas fichas saíram ao todo?", as três e as duas na coluna do que saiu, separadas por um pequeno espaço. Pausa de 4 s. No "Três do lanche e duas do suco: cinco!", as três acendem, depois as duas, e as cinco ficam juntas. No "têm um nome: saldo", contorno nas fichas que ficaram na carteira, sem número. No "Na volta, Dedé viu um caderno na vitrine", o caderno aparece na vitrine, sem preço à vista; Dedé olha a carteira. No "Agora é a sua vez!", as oito fichas voltam à carteira; o lanche e o suco esperam na coluna do que saiu.
 
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] Dedé ganhou oito fichas da avó para o passeio. Para não se perder, ele resolveu anotar tudo numa folha com duas colunas: de um lado o que entrou, do outro o que saiu.
+[upbeat, welcoming voice] Para escolher o que vem primeiro, ajuda saber quanto dinheiro a gente tem. Dedé ganhou oito fichas da avó para o passeio e resolveu anotar tudo numa folha com duas colunas: de um lado o que entrou, do outro o que saiu.
 
-[engaging, energetic, conversational voice] No passeio, o lanche custou três fichas, e depois o suco custou mais duas. Ih, as fichas sumiram! Calma, Zappy: as fichas não somem, elas mudam de coluna, uma de cada vez. E o que ficou na carteira de Dedé tem um nome: saldo.
+[engaging, energetic, conversational voice] No passeio, o lanche custou três fichas, e depois o suco custou mais duas. Ih, as fichas sumiram! Calma, Zappy: as fichas não somem, elas mudam de coluna, uma de cada vez. Quantas fichas saíram ao todo? Três do lanche e duas do suco: cinco!
 
-[curious] Com as duas colunas, dá para ver tudo de uma vez. Quantas fichas saíram ao todo? E quantas ficaram? Na volta, Dedé viu um caderno de quatro fichas. Com o saldo que sobrou, será que dá para comprar?
+[upbeat, encouraging voice] E as fichas que ficaram na carteira têm um nome: saldo. Na volta, Dedé viu um caderno na vitrine. Antes de comprar, ele olha o saldo. Agora é a sua vez! Passe o lanche e o suco para os gastos e veja o que sobrou.
 ```

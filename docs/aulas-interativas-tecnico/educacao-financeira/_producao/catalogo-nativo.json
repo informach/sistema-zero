@@ -219,7 +219,7 @@
           "lessonSlug": "educacao-financeira-explorador-aula-5",
           "videoKey": "video-2",
           "partKey": "olitef-explorador-fundamentos-a05-p02",
-          "title": "A bola de neve dos juros",
+          "title": "A bola de neve",
           "topic": "juros-compostos",
           "plannedPoster": "capas-das-aulas/aula-05-parte-02.png"
         },
@@ -243,7 +243,7 @@
           "lessonSlug": "educacao-financeira-explorador-aula-7",
           "videoKey": "video-1",
           "partKey": "olitef-explorador-fundamentos-a07-p01",
-          "title": "Quem decide a Selic?",
+          "title": "O que a notícia conta?",
           "topic": "selic",
           "plannedPoster": "capas-das-aulas/aula-07-parte-01.png"
         },
@@ -251,7 +251,7 @@
           "lessonSlug": "educacao-financeira-explorador-aula-7",
           "videoKey": "video-2",
           "partKey": "olitef-explorador-fundamentos-a07-p02",
-          "title": "O que a Vila produziu",
+          "title": "Feito hoje ou já existia?",
           "topic": "pib",
           "plannedPoster": "capas-das-aulas/aula-07-parte-02.png"
         },
@@ -275,7 +275,7 @@
           "lessonSlug": "educacao-financeira-explorador-aula-9",
           "videoKey": "video-1",
           "partKey": "olitef-explorador-fundamentos-a09-p01",
-          "title": "O que fica combinado na renda fixa?",
+          "title": "O que já está decidido?",
           "topic": "renda-fixa",
           "plannedPoster": "capas-das-aulas/aula-09-parte-01.png"
         },
@@ -283,7 +283,7 @@
           "lessonSlug": "educacao-financeira-explorador-aula-9",
           "videoKey": "video-2",
           "partKey": "olitef-explorador-fundamentos-a09-p02",
-          "title": "Cartões de preços e de juros",
+          "title": "A cesta e a seta",
           "topic": "indexadores",
           "plannedPoster": "capas-das-aulas/aula-09-parte-02.png"
         },
@@ -299,7 +299,7 @@
           "lessonSlug": "educacao-financeira-explorador-aula-10",
           "videoKey": "video-2",
           "partKey": "olitef-explorador-fundamentos-a10-p02",
-          "title": "Emprestar ao Tesouro",
+          "title": "Emprestar para o governo",
           "topic": "titulos-publicos",
           "plannedPoster": "capas-das-aulas/aula-10-parte-02.png"
         },
@@ -307,7 +307,7 @@
           "lessonSlug": "educacao-financeira-explorador-aula-11",
           "videoKey": "video-1",
           "partKey": "olitef-explorador-fundamentos-a11-p01",
-          "title": "Quem recebe o empréstimo?",
+          "title": "Empréstimo ou pedacinho?",
           "topic": "cdb",
           "plannedPoster": "capas-das-aulas/aula-11-parte-01.png"
         },

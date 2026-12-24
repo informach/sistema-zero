@@ -18,7 +18,7 @@ Duração estimada: 51 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 6 | “Vamos contar os espaços entre o começo e o fim: um, dois, três, quatro, cinco.” | detalhe | Cada espaço de um centímetro acende sob o lápis, com o numeral grande. | só a voz da Helena | régua | contar junto |
 | 7 | “O lápis mede cinco centímetros.” | detalhe | O 5 aparece grande sobre o lápis. | só a voz da Helena | tudo | mostrar o resultado |
 | 8 | “É como subir do segundo ao sétimo andar no elevador: você sobe cinco andares, e não sete.” | proximo (corte) | Desenho de 2 a 3 s: o painel do elevador com o 2 e o 7 acesos e cinco andares entre eles. | Helena `repouso` (satisfeita) | nada da cena principal | analogia |
-| 9 | “Passe o dedo no ar de um tracinho a outro, contando os espaços.” | detalhe (corte) | Volta à régua; os espaços acesos parados. **pausa de 3 s** | Helena `escuta` (atencao) | tudo | passar a vez |
+| 9 | “Passe o dedo no ar de um tracinho a outro, contando os espaços.” | detalhe (corte) | Volta à régua; os espaços acesos parados. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `apontar-d` (satisfeita), junto com quem assiste | tudo | passar a vez |
 
 **Voz do Zappy:** “Termina no sete, então mede sete!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
@@ -28,19 +28,20 @@ Duração estimada: 51 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-5-ideia-1 · Mesma unidade para comparar
 
-Duração estimada: 54 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Dedé criança · Cenário: `praca` · Figurino: Helena `helena-aula`, Debinha criança `debinha-jardineira`, Dedé criança `dede-frio`
+Duração estimada: 59 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Dedé criança · Cenário: `praca` · Figurino: Helena `helena-aula`, Debinha criança `debinha-jardineira`, Dedé criança `dede-frio`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Na praça, a Debinha e o Dedé estão comparando as cordas de pular.” | conjunto | Praça com bancos ao fundo; Debinha e Dedé seguram cada um uma corda enrolada. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `repouso`; Dedé `repouso` | cordas | situar |
-| 2 | “A da Debinha tem dois metros.” | conjunto | Etiquetas grandes nas cordas: 2 m e 150 cm. | Debinha `apontar-d`; Dedé `apontar-e` | cordas | apresentar as medidas |
-| 3 | “Qual corda é mais comprida?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `pensar`; Dedé `pensar` | tudo | prever |
-| 4 | “Cento e cinquenta parece muito mais que dois.” | detalhe | O 150 e o 2 lado a lado; as unidades cm e m ganham contorno. | só a voz da Helena | números | apontar a armadilha |
-| 5 | “Um metro tem cem centímetros.” | detalhe | Cada metro da corda da Debinha vira uma barra de 100 cm; o 200 aparece. | só a voz da Helena | corda do Dedé | trocar a unidade |
-| 6 | “Agora sim: duzentos é mais que cento e cinquenta.” | comparacao | As duas cordas esticadas lado a lado, na mesma escala, alinhadas no começo. | só a voz da Helena | tudo | mostrar o resultado |
-| 7 | “Para comparar medidas, deixe as duas na mesma unidade.” | medio | As cordas paradas; Debinha comemora. | Helena `apresentar` (satisfeita); Debinha `comemorar` | cordas | nomear a ideia |
-| 8 | “Agora é a sua vez, com uma fita em cima da régua.” | medio (fusao) | Fusão para o palco do jogo da aula 5: a régua de 10 cm e a fita sobre ela, do 5 ao 8. | Helena `apresentar` (curiosa) | palco | ponte |
-| 9 | “Quanto mede a fita?” | conjunto | Nenhum espaço da régua acende. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 1 | “Na régua, a gente conta os espaços entre o começo e o fim.” | medio | O desenho da ideia da parte 1, pequeno, ao lado da Helena. | Helena `apresentar` (satisfeita) | fundo | retomar a parte 1 |
+| 2 | “Na praça, a Debinha e o Dedé estão comparando as cordas de pular.” | conjunto | Praça com bancos ao fundo; Debinha e Dedé seguram cada um uma corda enrolada. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `repouso`; Dedé `repouso` | cordas | situar |
+| 3 | “A da Debinha tem dois metros.” | conjunto | Etiquetas grandes nas cordas: 2 m e 150 cm. | Debinha `apontar-d`; Dedé `apontar-e` | cordas | apresentar as medidas |
+| 4 | “Qual corda é mais comprida?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `pensar`; Dedé `pensar` | tudo | prever |
+| 5 | “Cento e cinquenta parece muito mais que dois.” | detalhe | O 150 e o 2 lado a lado; as unidades cm e m ganham contorno. | só a voz da Helena | números | apontar a armadilha |
+| 6 | “Um metro tem cem centímetros.” | detalhe | Cada metro da corda da Debinha vira uma barra de 100 cm; o 200 aparece. | só a voz da Helena | corda do Dedé | trocar a unidade |
+| 7 | “Agora sim: duzentos é mais que cento e cinquenta.” | comparacao | As duas cordas esticadas lado a lado, na mesma escala, alinhadas no começo. | só a voz da Helena | tudo | mostrar o resultado |
+| 8 | “Para comparar medidas, deixe as duas na mesma unidade.” | medio | As cordas paradas; Debinha comemora. | Helena `apresentar` (satisfeita); Debinha `comemorar` | cordas | nomear a ideia |
+| 9 | “Agora é a sua vez, com uma fita em cima da régua.” | medio (fusao) | Fusão para o palco do jogo da aula 5: a régua de 10 cm e a fita sobre ela, do 5 ao 8. | Helena `apresentar` (curiosa) | palco | ponte |
+| 10 | “Quanto mede a fita?” | conjunto | Nenhum espaço da régua acende. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
 **Último quadro:** a régua do jogo com a fita começando no 5 e terminando no 8, sem nenhum espaço contado.
 

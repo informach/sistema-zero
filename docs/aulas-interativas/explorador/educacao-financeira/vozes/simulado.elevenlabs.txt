@@ -74,7 +74,7 @@ Alternativa D. Enviar o código e depois apagar a mensagem.
 
 Alternativa E. Mandar só metade do código.
 
-Questão 7. Dedé quer juntar 28 reais e já tem 12. Vai guardar 4 reais por semana, sem rendimento. Quantas semanas faltam?
+Questão 7. Dedé quer juntar 28 reais e já tem 12. Vai guardar 4 reais por semana. Quantas semanas faltam?
 
 Alternativa A. 7 semanas
 
@@ -98,86 +98,86 @@ Alternativa D. R$ 0,00
 
 Alternativa E. R$ 1,00
 
-Questão 9. Uma ficha da aula diz que a pessoa emprestou ao governo federal ao comprar um título público. Quem deve pagar o combinado?
+Questão 9. A família do Dedé emprestou dinheiro ao governo e recebeu um papel com o combinado. Quem precisa devolver o dinheiro?
 
-Alternativa A. O governo federal, por meio do Tesouro Nacional.
+Alternativa A. O governo.
 
-Alternativa B. Quem comprou o título.
+Alternativa B. A família do Dedé.
 
-Alternativa C. As outras pessoas da turma.
+Alternativa C. A escola do Dedé.
 
-Alternativa D. A loja onde a pessoa faz compras.
+Alternativa D. A loja onde a família faz compras.
 
-Alternativa E. O índice de preços.
+Alternativa E. O vizinho.
 
-Questão 10. Um cartão diz: “CDB emitido pelo Banco A”. Quem tomou o dinheiro emprestado?
+Questão 10. Uma família guardou dinheiro num banco, e o banco combinou devolver um pouco mais depois. Quem prometeu devolver?
 
-Alternativa A. A loja na qual se usará o dinheiro.
+Alternativa A. A padaria.
 
-Alternativa B. O Banco A.
+Alternativa B. O banco.
 
-Alternativa C. Quem fez a aplicação.
+Alternativa C. Quem fez o cartaz.
 
-Alternativa D. O índice de inflação.
+Alternativa D. A própria família.
 
-Alternativa E. O Tesouro Nacional.
+Alternativa E. O governo.
 
-Questão 11. Um cartão do jogo diz quanto entra a cada rodada. Qual informação você ainda precisa para usar as fichas na data da feira?
+Questão 11. Um cartão do jogo diz quantas fichas entram a cada rodada. O que mais você precisa saber para usar as fichas no dia da feira?
 
-Alternativa A. Qual número aparece primeiro no cartão.
+Alternativa A. Qual número vem primeiro.
 
-Alternativa B. O nome de quem desenhou o tabuleiro.
+Alternativa B. O nome de quem fez o cartão.
 
-Alternativa C. Em que dia as fichas poderão ser retiradas.
+Alternativa C. Em que dia as fichas podem sair.
 
-Alternativa D. Qual é a banca mais visitada.
+Alternativa D. Qual banca é a mais bonita.
 
 Alternativa E. A cor do cartão.
 
-Questão 12. Uma aplicação informa a regra de pagamento. Que pergunta ainda vale fazer?
+Questão 12. Um cartaz promete muito dinheiro bem rápido. O que é bom perguntar a um adulto de confiança?
 
-Alternativa A. Qual é o tamanho da letra do anúncio?
+Alternativa A. Se a letra do cartaz é bonita.
 
-Alternativa B. Quem se compromete a pagar e o que pode acontecer se não pagar?
+Alternativa B. Quem prometeu e o que acontece se não cumprir.
 
-Alternativa C. O nome do produto garante o pagamento?
+Alternativa C. Se o vizinho já viu o cartaz.
 
-Alternativa D. Será que toda aplicação paga a mesma coisa?
+Alternativa D. Se o cartaz pode mudar de lugar.
 
-Alternativa E. A taxa maior faz o dinheiro aparecer antes?
+Alternativa E. Quantas cores o cartaz tem.
 
-Questão 13. Dois produtos aparecem na mesma tela, com proteções diferentes. O que ajuda a descobrir a proteção de cada um?
+Questão 13. Duas caixas estão na mesma prateleira. Uma tem proteção se o combinado falhar, e a outra não tem. Como descobrir qual é qual?
 
-Alternativa A. Olhar a ordem em que os produtos aparecem.
+Alternativa A. Escolher a caixa mais bonita.
 
-Alternativa B. Escolher pelo desenho da tela.
+Alternativa B. Pegar a que está na frente.
 
-Alternativa C. Usar a taxa como se fosse a garantia.
+Alternativa C. Pensar que as duas são iguais.
 
-Alternativa D. Ler o tipo de produto e as condições de cobertura.
+Alternativa D. Ler o combinado de cada caixa.
 
-Alternativa E. Contar quantos botões há na página.
+Alternativa E. Contar quantas caixas há na prateleira.
 
-Questão 14. Uma pessoa compra uma ação de uma empresa. O que ela passa a ter?
+Questão 14. A Debinha comprou um pedacinho de uma empresa. O que ela virou?
 
-Alternativa A. Um preço garantido para revenda.
+Alternativa A. Alguém que emprestou dinheiro ao governo.
 
-Alternativa B. Uma pequena participação na empresa.
+Alternativa B. Uma das donas, junto com muita gente.
 
-Alternativa C. Uma promessa de receber o mesmo valor todo mês.
+Alternativa C. A dona da empresa inteira.
 
-Alternativa D. Um saldo em dinheiro igual ao lucro da empresa.
+Alternativa D. Alguém que vai ganhar sempre a mesma coisa.
 
-Alternativa E. Um empréstimo ao governo federal.
+Alternativa E. A chefe da empresa.
 
-Questão 15. Num cartão aparece B3. Em outro aparece Ibovespa. Qual é a diferença?
+Questão 15. No mercado, cada coisa tem um preço. O que uma cesta com vários preços ajuda a ver?
 
-Alternativa A. A B3 organiza mercados. O Ibovespa é um índice que acompanha uma carteira de ações.
+Alternativa A. Se, juntos, os preços subiram ou desceram.
 
-Alternativa B. Os dois são taxas de juros de uma mesma conta.
+Alternativa B. Qual loja é a mais bonita.
 
-Alternativa C. A B3 é um índice. O Ibovespa é um banco.
+Alternativa C. Quem é o dono do mercado.
 
-Alternativa D. Os dois são depósitos cobertos da mesma forma.
+Alternativa D. Quem vai comprar primeiro.
 
-Alternativa E. A B3 mede o preço dos alimentos. O Ibovespa é uma conta bancária.
+Alternativa E. Quanto dinheiro você tem.

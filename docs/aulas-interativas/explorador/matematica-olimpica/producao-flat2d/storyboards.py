@@ -33,7 +33,7 @@ QUEM = {'h': 'Helena', 'd': 'Dedé', 'b': 'Debinha', 'z': 'Zappy'}
 QUEM_ID = {'h': 'helena', 'd': 'dede-crianca', 'b': 'debinha-crianca', 'z': 'zappy'}
 FIGURINO_DA_PROFESSORA = 'helena-aula'
 
-POSES = ['repouso', 'apontar-e', 'apontar-d', 'apresentar', 'palma', 'maos-ao-alto', 'escuta', 'pensar', 'contar-dedos', 'surpresa', 'comemorar', 'sentado', 'agachado', 'olhos-fechados', 'falando']  # falando: só do Dedé e da Debinha, com a frase inteira como âncora
+POSES = ['repouso', 'apontar-e', 'apontar-d', 'apresentar', 'palma', 'maos-ao-alto', 'escuta', 'pensar', 'contar-dedos', 'surpresa', 'comemorar', 'sentado', 'agachado', 'olhos-fechados', 'maos-paralelas', 'mao-direita', 'braco-balanca', 'girar-as-maos', 'falando']  # falando: só do Dedé e da Debinha, com a frase inteira como âncora
 POSES_DO_ZAPPY = ['saudacao', 'pensando', 'celebrando', 'dormindo', 'alivio', 'falando']  # arte oficial, sem redesenho
 EXPRESSOES = ['neutra', 'curiosa', 'duvida', 'descoberta', 'atencao', 'satisfeita']
 PLANOS = ['conjunto', 'medio', 'proximo', 'detalhe', 'comparacao', 'superior']
@@ -60,16 +60,26 @@ def atores(atuacao):
     return out
 
 
-def atuacao_md(linha):
+def criancas_junto(linha, elenco):
+    """Quem brinca com quem assiste numa pausa com `junto`: as crianças do elenco, com a mesma pose."""
+    return [(q, linha['junto'], 'satisfeita') for q in 'db' if QUEM_ID[q] in elenco] if linha.get('junto') else []
+
+
+def atuacao_da(linha, elenco):
+    junto = criancas_junto(linha, elenco)
+    return [a for a in atores(linha['atuacao']) if a[0] not in {q for q, _, _ in junto}] + junto
+
+
+def atuacao_md(linha, elenco):
     textos = []
-    for quem, pose, expr in atores(linha['atuacao']):
+    for quem, pose, expr in atuacao_da(linha, elenco):
         t = f'{QUEM[quem]} `{pose}`'
         if expr:
             t += f' ({expr})'
         textos.append(t)
     if not textos:
         return 'só a voz da Helena' + (' (`escuta`)' if linha['pausaS'] else '')
-    return '; '.join(textos)
+    return '; '.join(textos) + (', junto com quem assiste' if linha.get('junto') else '')
 
 
 def carregar():
@@ -111,7 +121,7 @@ def montar_arquivos():
             for i, l in enumerate(linhas, 1):
                 plano = l['plano'] + (f' ({l["transicao"]})' if l['transicao'] else '')
                 imagem = l['imagem'] + (f' **pausa de {l["pausaS"]} s**' if l['pausaS'] else '')
-                md.append(f'| {i} | “{l["ancora"]}” | {plano} | {imagem} | {atuacao_md(l)} | {l["parado"]} | {l["funcao"]} |')
+                md.append(f'| {i} | “{l["ancora"]}” | {plano} | {imagem} | {atuacao_md(l, c["elenco"])} | {l["parado"]} | {l["funcao"]} |')
                 if l['plano'] != ultimo_plano or l['transicao']:
                     p = dict(ancora=l['ancora'], plano=l['plano'], alvo=l['alvo'])
                     if l['transicao']:
@@ -120,7 +130,7 @@ def montar_arquivos():
                     ultimo_plano = l['plano']
                 if l['mecanismo'] != 'nenhum':
                     eventos.append(dict(ancora=l['ancora'], alvo=l['alvo'], mecanismo=l['mecanismo'], detalhe=l['imagem']))
-                for quem, pose, expr in atores(l['atuacao']):
+                for quem, pose, expr in atuacao_da(l, c['elenco']):
                     ev = dict(ancora=l['ancora'], alvo=QUEM_ID[quem], pose=pose)
                     if pose == 'falando' and l.get('tom'):
                         ev['tom'] = l['tom']
@@ -128,6 +138,8 @@ def montar_arquivos():
                         ev['expressao'] = expr
                     if quem == 'h' and l['pausaS']:
                         ev['pausaS'] = l['pausaS']
+                    if l.get('junto'):
+                        ev['junto'] = True
                     eventos.append(ev)
                 if l['pausaS'] and not any(e.get('pausaS') and e['ancora'] == l['ancora'] for e in eventos):
                     eventos.append(dict(ancora=l['ancora'], alvo='helena', pose='escuta', pausaS=l['pausaS']))

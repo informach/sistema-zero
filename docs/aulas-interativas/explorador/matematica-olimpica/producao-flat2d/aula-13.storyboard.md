@@ -16,7 +16,7 @@ Duração estimada: 43 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 4 | “Agora sobrou a quarta bola, e não tem mais caixa vazia.” | detalhe | A quarta bola pulsa fora das caixas. | só a voz da Helena | caixas | mostrar o limite |
 | 5 | “Então alguma caixa vai ficar com duas.” | detalhe | A quarta bola entra numa caixa qualquer, que ganha contorno. | só a voz da Helena | tudo | mostrar o resultado |
 | 6 | “É como quatro amigos querendo sentar num sofá de três lugares: alguém vai dividir o lugar.” | proximo (corte) | Desenho de 2 a 3 s: quatro amigos e um sofá de três lugares, dois deles apertados num lugar. | Helena `repouso` (satisfeita) | nada da cena principal | analogia |
-| 7 | “Mostre com os dedos: três caixas, e uma bola a mais.” | conjunto (corte) | Volta ao quarto; as caixas paradas. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `contar-dedos` | tudo | passar a vez |
+| 7 | “Mostre com os dedos: três caixas, e uma bola a mais.” | conjunto (corte) | Volta ao quarto; as caixas paradas. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `contar-dedos` (satisfeita), junto com quem assiste | tudo | passar a vez |
 
 **Último quadro:** três caixas com uma bola cada e a quarta bola esperando, enquanto quem assiste mostra nos dedos.
 
@@ -24,18 +24,19 @@ Duração estimada: 43 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-13-ideia-1 · O caso mais azarado
 
-Duração estimada: 56 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `quarto-escuro` · Figurino: Helena `helena-aula`, Debinha criança `debinha-pijama`
+Duração estimada: 61 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `quarto-escuro` · Figurino: Helena `helena-aula`, Debinha criança `debinha-pijama`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “A luz do quarto da Debinha apagou, e ela precisa pegar meias na gaveta sem enxergar.” | conjunto | Quarto à noite, em tons azulados sem escurecer o conteúdo; Debinha de pijama diante da gaveta aberta. Helena à esquerda, iluminada. | Helena `apresentar` (curiosa); Debinha `repouso` | gaveta | situar |
-| 2 | “Quantas meias ela precisa tirar para ter certeza de pegar duas da mesma cor?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `pensar` | tudo | prever |
-| 3 | “Para ter certeza, pense no caso mais azarado.” | detalhe | Um ponto de interrogação desenhado sobre a gaveta. | só a voz da Helena | gaveta | como pensar |
-| 4 | “A primeira meia sai azul.” | detalhe | Uma meia azul e depois uma branca saem da gaveta, lado a lado. | só a voz da Helena | gaveta | mostrar o pior caso |
-| 5 | “A terceira, seja azul ou branca, combina com uma delas.” | detalhe | A terceira meia sai e as duas opções aparecem lado a lado, cada uma formando par. | só a voz da Helena | tudo | mostrar o resultado |
-| 6 | “Para ter certeza, pense no pior caso: espalhar o máximo antes de repetir.” | medio | A Debinha comemora com o par na mão. | Helena `apresentar` (satisfeita); Debinha `comemorar` | meias | nomear a ideia |
-| 7 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 13: cinco caixas vazias e seis peças fora delas. | Helena `apresentar` (curiosa) | palco | ponte |
-| 8 | “Será que dá?” | conjunto | Nenhuma peça entra nas caixas. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 1 | “Quando tem mais bolas do que caixas, alguma caixa fica com duas.” | medio | O desenho da ideia da parte 1, pequeno, ao lado da Helena. | Helena `apresentar` (satisfeita) | fundo | retomar a parte 1 |
+| 2 | “A luz do quarto da Debinha apagou, e ela precisa pegar meias na gaveta sem enxergar.” | conjunto | Quarto à noite, em tons azulados sem escurecer o conteúdo; Debinha de pijama diante da gaveta aberta. Helena à esquerda, iluminada. | Helena `apresentar` (curiosa); Debinha `repouso` | gaveta | situar |
+| 3 | “Quantas meias ela precisa tirar para ter certeza de pegar duas da mesma cor?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `pensar` | tudo | prever |
+| 4 | “Para ter certeza, pense no caso mais azarado.” | detalhe | Um ponto de interrogação desenhado sobre a gaveta. | só a voz da Helena | gaveta | como pensar |
+| 5 | “A primeira meia sai azul.” | detalhe | Uma meia azul e depois uma branca saem da gaveta, lado a lado. | só a voz da Helena | gaveta | mostrar o pior caso |
+| 6 | “A terceira, seja azul ou branca, combina com uma delas.” | detalhe | A terceira meia sai e as duas opções aparecem lado a lado, cada uma formando par. | só a voz da Helena | tudo | mostrar o resultado |
+| 7 | “Para ter certeza, pense no pior caso: espalhar o máximo antes de repetir.” | medio | A Debinha comemora com o par na mão. | Helena `apresentar` (satisfeita); Debinha `comemorar` | meias | nomear a ideia |
+| 8 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 13: cinco caixas vazias e seis peças fora delas. | Helena `apresentar` (curiosa) | palco | ponte |
+| 9 | “Será que dá?” | conjunto | Nenhuma peça entra nas caixas. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
 **Último quadro:** as cinco caixas vazias do jogo e as seis peças fora delas, sem nenhuma guardada.
 

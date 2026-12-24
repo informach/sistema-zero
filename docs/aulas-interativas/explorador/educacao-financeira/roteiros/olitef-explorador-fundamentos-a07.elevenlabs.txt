@@ -1,13 +1,13 @@
-[upbeat, welcoming voice] Chegou uma notícia de mentirinha no jornal da Vila: a Selic subiu. Selic é nome de bicho? Bicho não, Zappy! A Selic é um número que serve de referência para os juros, aquele dinheiro a mais que se paga quando se pega emprestado. Quando ela sobe, pegar emprestado tende a ficar mais caro.
+[upbeat, welcoming voice] Chegou o jornal da Vila, com uma notícia: o sorvete ficou mais caro. Então tudo ficou mais caro? Calma, Zappy! Uma notícia conta uma coisa de cada vez. Vamos procurar no desenho o que mudou e o que ficou igual.
 
-[engaging, energetic, conversational voice] Quem decide esse número é um grupo de pessoas do Banco Central chamado Copom. Na notícia, a meta da Selic estava em dez por cento ao ano e passou para doze. É como um ponteiro que andou duas marquinhas para cima.
+[engaging, energetic, conversational voice] Ontem o sorvete custava dois reais, e hoje custa três. Agora olhe a padaria, no mesmo dia: o pão custava dois reais ontem e continua custando dois reais hoje. O que subiu: o pão, o sorvete ou os dois? Só o sorvete! O pão ficou igualzinho.
 
-[curious] Agora olhe a padaria da Vila no mesmo dia. O pão custava dois reais ontem e continua custando dois reais hoje, porque quem decide o preço do pão é a padaria. Então, nesta notícia, o que subiu: o pão, a Selic ou os dois? Só a Selic. A notícia não troca a etiqueta do pão na mesma hora.
+[thoughtful] É que cada loja escolhe o preço do que ela vende. A fruta do sorvete ficou mais cara, e a etiqueta mudou. O pão não leva fruta, e a padaria deixou tudo como estava. Quando ouvir uma notícia, procure o que mudou e quem decidiu.
 
 [long pause]
 
-[upbeat, welcoming voice] Hoje a Vila acordou cedo. A padaria fez pão quentinho, e a oficina consertou a bicicleta de Debinha. Minha bicicleta ficou novinha! E Dedé vendeu para um amigo a bola que ele já tinha. Qual dessas coisas já existia ontem?
+[upbeat, welcoming voice] Uma notícia pode contar um preço, e também pode contar o que um lugar fez. Hoje a Vila acordou cedo. A padaria fez pão quentinho, e a oficina consertou a bicicleta de Debinha. Minha bicicleta ficou novinha! E Dedé vendeu para um amigo a bola que ele já tinha. Qual dessas coisas já existia ontem?
 
-[engaging, energetic, conversational voice] A bola, porque ela foi feita muito antes e só trocou de dono. Já o pão e o conserto foram feitos hoje. Quando a gente soma o valor de tudo o que um lugar produz num tempo, os produtos e também os serviços, como o conserto, chega a um número chamado PIB. A bola revendida não entra de novo, porque já foi contada quando foi feita.
+[engaging, energetic, conversational voice] A bola, porque ela foi feita muito antes e só trocou de dono. Já o pão e o conserto foram feitos hoje. O pão é uma coisa que dá para pegar. O conserto é um serviço, um trabalho que alguém faz para outra pessoa.
 
-[curious] Agora imagine que este ano a Vila produziu mais do que no ano passado, e o PIB cresceu. Só com esse número, dá para saber se cada família da Vila ganhou mais?
+[upbeat, encouraging voice] Para saber quanto um lugar produziu, os adultos juntam as coisas e os serviços feitos naquele tempo. A bola usada fica de fora, porque já foi contada quando era nova. Agora é a sua vez! Separe o que a Vila fez hoje do que já existia.

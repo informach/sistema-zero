@@ -41,7 +41,6 @@ import {
   Store,
   Sun,
   Tablet,
-  TrainFront,
   Undo2,
   UserRound,
   Users,
@@ -51,6 +50,7 @@ import {
 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { registerLessonMedia, requestLessonMediaFocus } from '../../../../lib/lesson-media-focus'
+import { ZappyOuvirButton } from '../../../zappy-ouvir-button'
 import { useFaiscaDrag } from '../faisca-game-kit'
 import type { ExploradorGameProps } from './tipos'
 import { useMoverFicha } from './use-mover-ficha'
@@ -199,6 +199,25 @@ const escolhas: Record<EmPartes, readonly [Dupla, Dupla, string]> = {
     'Senha protegida',
   ],
 }
+/** O que está escrito na cena, em cada passo, para quem ainda não lê sozinho. */
+const LIDO: Partial<Record<EmPartes, readonly [string, string]>> = {
+  dentro: ['O robô está na caixa.', 'O robô não está na caixa.'],
+  fora: ['O robô está na caixa.', 'O robô não está na caixa.'],
+  busca: [
+    'O que o coelho come?',
+    'A busca trouxe dois resultados. Receita: bolo em forma de coelho. Guia de animais: o coelho come feno.',
+  ],
+  sugestao: [
+    'Palpite da máquina: penas.',
+    'Palpite da máquina: penas. Livro: o corpo do coelho é coberto de pelos.',
+  ],
+  mural: ['Foto da turma.', 'Um colega disse: prefiro que não.'],
+  segredo: ['A mensagem diz: mande a senha para ganhar!', 'A mensagem ficou sem resposta.'],
+}
+/** "Livro • pelos" vira "Livro, pelos" na fala. */
+const falada = (texto: string) => texto.replace(' • ', ', ')
+const ouvirEscolhas = (opcoes: readonly string[]) =>
+  `Você pode escolher: ${opcoes.slice(0, -1).map(falada).join(', ')} ou ${falada(opcoes.at(-1) ?? '')}.`
 function Icone({ item }: { item: Escolha }) {
   const [Icon, texto] = item
   return (
@@ -596,34 +615,45 @@ function Oficina({ config, marks, play, onDecide, onPlay, disabled }: Props) {
           {texto}
         </p>
       ) : (
-        <div className="ix-par" ref={area}>
-          {op.map((item, i) => (
-            <button
-              type="button"
-              key={String(depois) + item[1]}
-              disabled={disabled}
-              data-op={i}
-              onClick={() => {
-                ;(onDecide ?? onPlay)({
-                  ...play,
-                  passos: depois ? [play.passos[0] ?? -1, i] : [i, -1],
-                })
-              }}
-            >
-              {c === 'edicao' && depois ? (
-                <>
-                  <span className="ix-versao">
-                    <Figura />
-                    {i === 1 && <Star />}
-                  </span>
-                  {item[1]}
-                </>
-              ) : (
-                <Icone item={item} />
-              )}
-            </button>
-          ))}
-        </div>
+        <>
+          <ZappyOuvirButton
+            className="ix-escolhas-ouvir"
+            rotulo="Ouvir as escolhas"
+            textos={[
+              [LIDO[c]?.[depois ? 1 : 0], ouvirEscolhas(op.map((o) => o[1]))]
+                .filter(Boolean)
+                .join(' '),
+            ]}
+          />
+          <div className="ix-par" ref={area}>
+            {op.map((item, i) => (
+              <button
+                type="button"
+                key={String(depois) + item[1]}
+                disabled={disabled}
+                data-op={i}
+                onClick={() => {
+                  ;(onDecide ?? onPlay)({
+                    ...play,
+                    passos: depois ? [play.passos[0] ?? -1, i] : [i, -1],
+                  })
+                }}
+              >
+                {c === 'edicao' && depois ? (
+                  <>
+                    <span className="ix-versao">
+                      <Figura />
+                      {i === 1 && <Star />}
+                    </span>
+                    {item[1]}
+                  </>
+                ) : (
+                  <Icone item={item} />
+                )}
+              </button>
+            ))}
+          </div>
+        </>
       )}
     </div>
   )
@@ -741,6 +771,31 @@ function Pares({ v, n }: { v: number; n: number }) {
     </div>
   )
 }
+/** A maria-fumaça de perfil, andando para a direita (o ícone de frente parecia uma mancha). */
+function Trenzinho() {
+  return (
+    <svg
+      aria-hidden
+      className="ix-trenzinho"
+      viewBox="0 0 48 40"
+      strokeWidth="2.4"
+      strokeLinejoin="round"
+    >
+      <path fill="#fff" stroke="none" d="M35 7a4 4 0 1 1 5-5 4 4 0 0 1-5 5Z" />
+      <path fill="#ffd356" stroke="#193452" d="M31 11h7l-1.5 7h-4Z" />
+      <path fill="#4f8df0" stroke="#193452" d="M18 17h22a4 4 0 0 1 4 4v9H18Z" />
+      <path fill="#ef5b5b" stroke="#193452" d="M5 9h17v21H5Z" />
+      <path fill="#193452" stroke="#193452" d="M2.5 6h22v3.5h-22Z" />
+      <path fill="#dff3ff" stroke="#193452" d="M9 13h9v7H9Z" />
+      <path fill="#ffd356" stroke="#193452" d="M44 25l3 7h-5v-2Z" />
+      <g fill="#fff7d7" stroke="#193452">
+        <circle cx="11" cy="32" r="5" />
+        <circle cx="24" cy="32" r="5" />
+        <circle cx="36" cy="32" r="5" />
+      </g>
+    </svg>
+  )
+}
 function Trem({ pos, meta }: { pos: number; meta: number }) {
   return (
     <div
@@ -751,7 +806,7 @@ function Trem({ pos, meta }: { pos: number; meta: number }) {
       {[0, 1, 2, 3].map((i) => (
         <span key={i}>
           {i === meta && <Flag />}
-          {i === pos && <TrainFront />}
+          {i === pos && <Trenzinho />}
         </span>
       ))}
     </div>
@@ -953,6 +1008,19 @@ function Laboratorio({ config, play, marks, disabled, onPlay, onDecide }: Props)
             </div>
           ))}
         </div>
+      )}
+      {!fim && (
+        <ZappyOuvirButton
+          className="ix-escolhas-ouvir"
+          rotulo={livre ? 'Ouvir as peças' : 'Ouvir as escolhas'}
+          textos={[
+            livre
+              ? `As peças são: ${op.map((o) => o[1]).join(', ')}.`
+              : faixa
+                ? 'Primeiro, escolha o carimbo: estrela primeiro ou coração primeiro. Depois, escolha quantas batidas.'
+                : 'Primeiro, escolha a regra: andar 3 ou até a bandeira. Depois, diga quantos passos o trem vai dar.',
+          ]}
+        />
       )}
       {!fim && (
         <p className="ix-aviso" role="status">

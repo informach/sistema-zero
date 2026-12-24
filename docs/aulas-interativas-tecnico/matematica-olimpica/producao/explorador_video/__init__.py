@@ -52,12 +52,14 @@ TAG_DO_TOM = {'[curious]': 'c', '[thoughtful]': 't', '[confident, clear, unhurri
               '[interested, animated voice]': 'i', '[pleased, lively voice]': 'p'}
 
 
-def F(tag, texto, plano, imagem, atuacao, parado, funcao, mecanismo='nenhum', alvo='cena', pausa=None, transicao=None, ancora=None):
+def F(tag, texto, plano, imagem, atuacao, parado, funcao, mecanismo='nenhum', alvo='cena', pausa=None, transicao=None, ancora=None, junto=None):
     """Um trecho da fala com a sua linha da folha. `atuacao`: 'h:pose/expressao d:pose b:pose' (vazio = só a voz).
     `pausa`: segundos da vez de quem assiste (põe [short pause] depois do trecho). `ancora`: o trecho literal em
-    que o evento começa (padrão: a primeira frase do texto)."""
+    que o evento começa (padrão: a primeira frase do texto).
+    `junto`: na pausa de brincar, a pose que o Dedé e a Debinha do clipe fazem junto com quem assiste. Na pausa de
+    descobrir ela não entra: ninguém mostra a resposta."""
     return dict(tag=tag, texto=texto, linha=dict(ancora=ancora, plano=plano, imagem=imagem, atuacao=atuacao, parado=parado,
-                                                funcao=funcao, mecanismo=mecanismo, alvo=alvo, pausaS=pausa, transicao=transicao))
+                                                funcao=funcao, mecanismo=mecanismo, alvo=alvo, pausaS=pausa, transicao=transicao, junto=junto))
 
 
 def Z(texto, plano, imagem, atuacao, parado, funcao, mecanismo='nenhum', transicao=None, tom=None):

@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Metade de um grupo\n\nRepartir um grupo em duas partes iguais, reconhecer a metade e ler 50% numa etiqueta como metade.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a04-p01"
+      "plannedVideo": "Título: Metade de um grupo\n\nRepartir um grupo em duas partes iguais, reconhecer a metade e ver que a metade muda quando o todo muda.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a04-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: O que a loja tirou do preço\n\nSeparar o desconto do preço a pagar com fichas e prever o preço com outro desconto.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a04-p02"
+      "plannedVideo": "Título: O que a loja tirou do preço\n\nSeparar o desconto do preço a pagar com fichas.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a04-p02"
     },
     {
       "key": "faca-voce",
@@ -38,13 +38,13 @@
                 "config": {
                   "mechanic": "aula_exp_financas",
                   "cena": 7,
-                  "depois": "Chegam mais duas fichas. Como manter as metades iguais?",
+                  "depois": "Chegam mais duas fichas. Como as duas equipes continuam com a metade?",
                   "leituras": [
-                    "50% é metade. Duas partes iguais formam o todo. De um lado, Grupo azul. Do outro, Grupo verde.",
+                    "Metade é uma de duas partes iguais. De um lado, Grupo azul. Do outro, Grupo verde.",
                     "Duas no azul ou Duas no verde ou Uma de cada lado."
                   ],
                   "figura": "basket",
-                  "consulta": "50% é metade. Duas partes iguais formam o todo.",
+                  "consulta": "Metade é uma de duas partes iguais.",
                   "painel": {
                     "tipo": "moedas",
                     "total": 8,
@@ -59,7 +59,7 @@
                   "fim": 2,
                   "ajuste": "Compare as quantidades. Mova uma do grupo maior para o menor.",
                   "tente": "Os dois lados estavam iguais. As fichas novas também precisam ser repartidas.",
-                  "explanation": "Agora são cinco em cada lado. Metade de oito é quatro e metade de dez é cinco."
+                  "explanation": "Agora são cinco em cada lado. A metade de oito é quatro, e a metade de dez é cinco. O todo mudou, e a metade mudou junto."
                 }
               }
             },
@@ -112,7 +112,7 @@
     {
       "key": "parte-1",
       "title": "Metade de um grupo",
-      "objective": "Repartir um grupo em duas partes iguais, reconhecer a metade e ler 50% numa etiqueta como metade.",
+      "objective": "Repartir um grupo em duas partes iguais, reconhecer a metade e ver que a metade muda quando o todo muda.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -126,7 +126,7 @@
     {
       "key": "parte-2",
       "title": "O que a loja tirou do preço",
-      "objective": "Separar o desconto do preço a pagar com fichas e prever o preço com outro desconto.",
+      "objective": "Separar o desconto do preço a pagar com fichas.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

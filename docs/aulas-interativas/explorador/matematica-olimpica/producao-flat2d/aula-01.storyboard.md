@@ -23,7 +23,7 @@ Duração estimada: 104 s (pela fala, com as pausas) · Elenco: Helena, Dedé cr
 | 11 | “Vamos contar começando pelo maior: cem, cento e dez, cento e vinte.” | detalhe | Cada grupo acende quando é contado: a caixa no cem, cada pacote na dezena seguinte e as quatro soltas juntas no fim; o numeral grande muda junto. | só a voz da Helena | grupos já contados | contar junto |
 | 12 | “Escrito com algarismos, fica assim.” | detalhe | O número 124 aparece grande embaixo da fila, e uma linha liga cada algarismo ao seu grupo, uma de cada vez. | só a voz da Helena | algarismos | ligar algarismo e grupo |
 | 13 | “É como dinheiro: uma nota de dez reais vale o mesmo que dez moedas de um real.” | proximo (corte) | Desenho de 2 a 3 s no mesmo traço: uma nota de dez de um lado, dez moedas de um real em fila do outro e um sinal de igual entre elas. | Helena `repouso` (satisfeita) | nada da cena principal | analogia |
-| 14 | “Mostre nos dedos quantos pacotes de dez o Dedé tem.” | conjunto (corte) | Volta à coleção; os dois pacotes pulsam. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `contar-dedos` | tudo | passar a vez |
+| 14 | “Mostre nos dedos quantos pacotes de dez o Dedé tem.” | conjunto (corte) | Volta à coleção; os dois pacotes pulsam. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `contar-dedos` (satisfeita), junto com quem assiste | tudo | passar a vez |
 
 **Voz do Zappy:** “Detetive de números também usa lupa?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
@@ -33,20 +33,21 @@ Duração estimada: 104 s (pela fala, com as pausas) · Elenco: Helena, Dedé cr
 
 ## Clipe video-1-ideia-1 · A casa da esquerda vale mais
 
-Duração estimada: 70 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `sala-tapete` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-jardineira`
+Duração estimada: 76 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `sala-tapete` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-jardineira`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “A Debinha e o Dedé estão jogando cartas: ganha quem formar o maior número com três cartas.” | conjunto | Debinha e Dedé sentados no tapete, de frente para nós, cada um com três cartas na mão. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `sentado`; Dedé `sentado` | tapete | situar |
-| 2 | “Os dois tiraram as mesmas cartas: um, três e seis.” | detalhe | Três cartas grandes viradas para cima: 1, 3 e 6. | só a voz da Helena | cartas | apresentar as cartas |
-| 3 | “A Debinha montou cento e trinta e seis.” | comparacao | Lado a lado, na mesma escala: 136 embaixo da Debinha e 631 embaixo do Dedé, cada carta numa casa tracejada. | Debinha `sentado`; Dedé `sentado` | os dois números | mostrar as escolhas |
-| 4 | “Quem ganhou?” | comparacao | Os dois números parados. **pausa de 3 s** | Debinha `pensar`; Dedé `pensar` | tudo | prever |
-| 5 | “Ganhou o Dedé, e não foi sorte.” | conjunto | Dedé comemora; Debinha olha para as próprias cartas. | Helena `apresentar` (descoberta); Dedé `comemorar`; Debinha `surpresa` | números | mostrar o resultado |
-| 6 | “A casa da esquerda é a das centenas, e ela vale mais do que as outras duas juntas.” | detalhe | A casa da esquerda dos dois números ganha contorno; embaixo do 6 aparecem seis caixas de cem e embaixo do 1, uma caixa de cem. | só a voz da Helena | as outras casas | nomear a ideia |
-| 7 | “Por isso, para fazer o maior número, o cartão maior vai para a casa que vale mais.” | detalhe | Uma seta leva o 6 até a casa da esquerda. | só a voz da Helena | casas | regra |
-| 8 | “Agora é a sua vez, com placas, barras e cubinhos.” | medio (fusao) | Fusão para o palco do jogo da aula 1; uma placa, uma barra e um cubinho aparecem com 100, 10 e 1 ao lado. | Helena `apresentar` (curiosa) | palco | ponte |
-| 9 | “Tem cinco placas, três barras e dois cubinhos, e os cartões dois, cinco e três.” | conjunto | Visual do jogo: o material em três montes e três casas vazias com os cartões 2, 5 e 3 fora delas, aparecendo quando nomeados. | Helena `apontar-d` (atencao) | casas vazias | apresentar o caso |
-| 10 | “Qual cartão vai para cada casa?” | conjunto | Nenhum cartão entra nas casas. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 1 | “Dez soltas viram um pacote, e dez pacotes enchem uma caixa de cem.” | medio | O desenho da ideia da parte 1, pequeno, ao lado da Helena. | Helena `apresentar` (satisfeita) | fundo | retomar a parte 1 |
+| 2 | “A Debinha e o Dedé estão jogando cartas: ganha quem formar o maior número com três cartas.” | conjunto | Debinha e Dedé sentados no tapete, de frente para nós, cada um com três cartas na mão. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `sentado`; Dedé `sentado` | tapete | situar |
+| 3 | “Os dois tiraram as mesmas cartas: um, três e seis.” | detalhe | Três cartas grandes viradas para cima: 1, 3 e 6. | só a voz da Helena | cartas | apresentar as cartas |
+| 4 | “A Debinha montou cento e trinta e seis.” | comparacao | Lado a lado, na mesma escala: 136 embaixo da Debinha e 631 embaixo do Dedé, cada carta numa casa tracejada. | Debinha `sentado`; Dedé `sentado` | os dois números | mostrar as escolhas |
+| 5 | “Quem ganhou?” | comparacao | Os dois números parados. **pausa de 3 s** | Debinha `pensar`; Dedé `pensar` | tudo | prever |
+| 6 | “Ganhou o Dedé, e não foi sorte.” | conjunto | Dedé comemora; Debinha olha para as próprias cartas. | Helena `apresentar` (descoberta); Dedé `comemorar`; Debinha `surpresa` | números | mostrar o resultado |
+| 7 | “A casa da esquerda é a das centenas, e ela vale mais do que as outras duas juntas.” | detalhe | A casa da esquerda dos dois números ganha contorno; embaixo do 6 aparecem seis caixas de cem e embaixo do 1, uma caixa de cem. | só a voz da Helena | as outras casas | nomear a ideia |
+| 8 | “Por isso, para fazer o maior número, o cartão maior vai para a casa que vale mais.” | detalhe | Uma seta leva o 6 até a casa da esquerda. | só a voz da Helena | casas | regra |
+| 9 | “Agora é a sua vez, com placas, barras e cubinhos.” | medio (fusao) | Fusão para o palco do jogo da aula 1; uma placa, uma barra e um cubinho aparecem com 100, 10 e 1 ao lado. | Helena `apresentar` (curiosa) | palco | ponte |
+| 10 | “Tem cinco placas, três barras e dois cubinhos, e os cartões dois, cinco e três.” | conjunto | Visual do jogo: o material em três montes e três casas vazias com os cartões 2, 5 e 3 fora delas, aparecendo quando nomeados. | Helena `apontar-d` (atencao) | casas vazias | apresentar o caso |
+| 11 | “Qual cartão vai para cada casa?” | conjunto | Nenhum cartão entra nas casas. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
 **Último quadro:** três casas vazias, o material e os cartões 2, 5 e 3 fora delas: a pergunta fica com quem assiste.
 

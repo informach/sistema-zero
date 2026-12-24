@@ -13,6 +13,7 @@ Confere que:
   vídeos (zappy-videos, dede-videos, debinha-videos) reúnem as falas de cada um no cenas.json;
 - o Zappy, o Dedé e a Debinha seguem o contrato (zappy_no_video.py): o Zappy entra no máximo em um
   clipe por aula, e o Dedé e a Debinha falam no máximo em um clipe por aula;
+- a pausa de brincar tem quem brinque junto, e a pergunta tem resposta (pausas_no_video.py);
 - o storyboard traz a linha da voz de cada fala do Zappy, do Dedé e da Debinha;
 - as falas usam só as tags de voz do contrato e não têm travessão;
 - a história cabe nos 800 caracteres e a retomada nos 600 que a atividade aceita.
@@ -28,6 +29,7 @@ sys.stdout.reconfigure(encoding='utf-8')
 AQUI = Path(__file__).resolve().parent
 CURSO = AQUI.parent
 sys.path.insert(0, str(AQUI.parents[3] / 'propostas/aulas-animadas-2026-12-21'))
+from pausas_no_video import conferir_pausas  # noqa: E402
 from zappy_no_video import DE_QUEM, conferir_criancas, conferir_zappy, falas_do_elenco, lotes  # noqa: E402
 TAGS = {
     '[upbeat, welcoming voice]',
@@ -166,7 +168,7 @@ for x in cenas['clipes']:
         falha(f"cenas.json {x['clipe']}: falta terminaEm")
     if 'helena' not in x['elenco']:
         falha(f"cenas.json {x['clipe']}: elenco precisa de Helena")
-    for erro in conferir_zappy(x, fala) + conferir_criancas(x, fala):
+    for erro in conferir_zappy(x, fala) + conferir_criancas(x, fala) + conferir_pausas(x, fala):
         falha(f"cenas.json {x['clipe']}: {erro}")
     if 'zappy' in x['elenco']:
         zappy_por_aula[x['aula']] = zappy_por_aula.get(x['aula'], 0) + 1
