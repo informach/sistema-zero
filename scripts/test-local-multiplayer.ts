@@ -172,6 +172,7 @@ interface Resultado {
   segundos: number
 }
 const resultados: Resultado[] = []
+const falhas: { motor: string; modo: string; erro: string }[] = []
 const visual: Record<string, string> = {
   SDL_VIDEODRIVER: 'dummy',
   SDL_AUDIODRIVER: 'dummy',
@@ -257,7 +258,9 @@ for (const motor of motores)
       console.error(`Servidor:\n${servidor.saida}`)
       for (const [indice, cliente] of clientes.entries())
         console.error(`Computador ${indice + 1}:\n${cliente.saida}`)
-      throw erro
+      // Os outros ensaios continuam: o relatório mostra todos e o fim reprova.
+      console.error(erro)
+      falhas.push({ motor, modo, erro: String(erro).slice(0, 2000) })
     }
   }
 
@@ -269,6 +272,11 @@ const resumo = {
     encoding: 'utf8',
   }).stdout.trim(),
   resultados,
+  falhas,
 }
 if (saida) writeFileSync(saida, `${JSON.stringify(resumo, null, 2)}\n`)
+if (falhas.length) {
+  console.error(JSON.stringify({ ok: false, falhas: falhas.map((f) => `${f.motor} ${f.modo}`) }))
+  process.exit(1)
+}
 console.log(JSON.stringify({ ok: true, ensaios: resultados.length }))

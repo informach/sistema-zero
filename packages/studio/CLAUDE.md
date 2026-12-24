@@ -2205,6 +2205,13 @@ Quatro guardas ortogonais ao sandbox do iframe, todas testadas (`src/preview/__t
   RAIZ (index.html/style.css/script.js + `sz-ext/<id>.js` dos runtimes de extensão + `sz-assets.js` das
   imagens embutidas) + `LEIA-ME.txt`, SEM Dockerfile/railway. Pro → árvore Vite (`buildProFileMap`). Nome
   `<slug>.zip` (sem `-deploy`). Roda e edita; é o "abrir no editor", distinto do "Exportar" (publicar).
+  - **Python com Multiplayer (MP-49, `export/pythonMultiplayerLocal.ts`):** o zip leva o pacote local
+    (`packages/multiplayer-python`, gerado em `multiplayerPythonPackage.generated.ts`): sala da rede de
+    casa, `jogar_em_rede.py`, o kernel qualificado e o `partida.json` (regras compiladas no editor pela
+    porta `editorHost/pythonDownloadPort.ts`, o mesmo compilador/analisador do laboratório, e o hash de
+    cada `.py` do zip). Sem a porta (outro host), no Pro ou com nome ocupado, a fonte sai e um aviso
+    diz por que o pacote não entrou. Projeto sem Multiplayer: nada muda (a porta nunca é chamada). Nada
+    de URL, conta ou token no zip (teste `export/__tests__/pythonMultiplayerLocal.test.ts`).
 - **Exportar/Importar JSON (lista de projetos)** (`ProjectCard.downloadAsJSON` → `*.szproject.json` = o
   `Project` inteiro: files/extras/assets `data:`URL/extensões/ir/blocksState/tree; `importProjectFromJSON`
   no `projectStore`): o import cria um projeto NOVO (ulid novo, `createdAt`/`updatedAt` zerados) e SANEIA

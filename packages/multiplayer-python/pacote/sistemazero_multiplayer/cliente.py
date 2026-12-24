@@ -89,6 +89,8 @@ class Conexao:
                 tipo, dados = self._ler(arquivo)
             except (OSError, EOFError, protocolo.ErroDeProtocolo):
                 break
+            if tipo != 'mp.snapshot' and type(dados) is not dict:
+                break
             with self._trava:
                 if tipo == 'mp.snapshot':
                     if len(self._fila) >= LIMITE_DA_FILA:
@@ -101,6 +103,10 @@ class Conexao:
                 elif tipo == 'mp.refused':
                     self._recusas.append(dados)
                 elif tipo == 'recusado':
+                    if type(dados) is dict and dados.get('motivo') == 'lenta':
+                        # A sala derrubou a conexão atrasada: volta com a mesma chave.
+                        self._mudou.notify_all()
+                        break
                     self._fim = (dados.get('motivo'), dados.get('mensagem'))
                 self._mudou.notify_all()
         try:

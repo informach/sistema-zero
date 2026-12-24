@@ -1122,6 +1122,18 @@ jobs:
         run: |
           sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
           sudo apt-get install -y --no-install-recommends xvfb xauth libgl1-mesa-dri libglx-mesa0 mesa-utils
+      # O runner Windows não tem placa de vídeo: o Raylib precisa de OpenGL 3.3. Mesa (llvmpipe),
+      # conferido pelo hash, ao lado do python.exe base (o que o venv executa). No computador da
+      # família, o Raylib usa a placa de vídeo dele.
+      - name: OpenGL por software no Windows do CI (Mesa llvmpipe)
+        if: runner.os == 'Windows'
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/mesa.7z" https://github.com/pal1000/mesa-dist-win/releases/download/26.3.2/mesa3d-26.3.2-release-msvc.7z
+          echo "c84f03ab5732298821e9d72c9d459f5301a1f1a98ce9a195f0e5fabfc8056d08  $RUNNER_TEMP/mesa.7z" | sha256sum -c -
+          7z x -y -o"$RUNNER_TEMP/mesa" "$RUNNER_TEMP/mesa.7z" > /dev/null
+          base="$(cygpath -u "$(python -c 'import sys; print(sys.base_prefix)')")"
+          cp "$RUNNER_TEMP"/mesa/x64/*.dll "$base/"
+          echo "GALLIUM_DRIVER=llvmpipe" >> "$GITHUB_ENV"
       - name: Instalar o wasmtime do pacote local (com hashes)
         run: 'python -m pip install --only-binary=:all: --require-hashes -r packages/multiplayer-python/pacote/requisitos-multiplayer.txt'
       - name: Servidor, sz e paridade do pacote local com o kernel pelo wasmtime

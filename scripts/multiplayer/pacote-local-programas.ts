@@ -4,10 +4,11 @@
  * verdade do motor, liga cada um com `sz.bind_player`, usa `sz.use_player_controls` no seu e,
  * durante a partida, pede ações com `sz.request_action`/`sz.submit_turn`.
  *
- * O que é de mentira aqui: ninguém aperta teclas. No Turtle, as setas são eventos de teclado do
- * próprio Tk (`event_generate`), que passam pela mesma ligação das teclas reais; nos outros
- * motores o personagem anda pela ação `move` pedida pelo programa. No fim, cada computador imprime
- * uma linha `RELATORIO {...}` com o que viu e fecha a janela.
+ * O que é de mentira aqui: ninguém aperta teclas. No Turtle, o ensaio gera as setas no próprio Tk
+ * (`event_generate`, a mesma ligação das teclas reais) por um segundo e o relatório diz se o
+ * personagem andou por elas (sem foco de janela, como num CI sem gerenciador de janelas, o Tk não
+ * entrega a tecla); depois, e nos outros motores, o personagem anda pela ação `move` que o programa
+ * pede. No fim, cada computador imprime uma linha `RELATORIO {...}` com o que viu e fecha a janela.
  */
 import type { PythonMultiplayerEngineId } from '../../packages/studio/src/export/pythonMultiplayerLocal'
 import type { Modo } from './pacote-local'
@@ -25,8 +26,8 @@ function acoesDoMotor(motor: PythonMultiplayerEngineId, modo: Modo): Acoes {
     return { mover: [1, 0, 0], parar: [0, 0, 0], passar: 'pass', acao: 'restock', contador: null }
   if (motor === 'python-turtle')
     return {
-      mover: null,
-      parar: null,
+      mover: [1, 0],
+      parar: [0, 0],
       passar: 'passar',
       acao: 'marcar',
       contador: modo === 'cooperative' ? 'contador' : null,
@@ -49,7 +50,7 @@ ACAO = ${JSON.stringify(a.acao)}
 CONTADOR = ${a.contador ? JSON.stringify(a.contador) : 'None'}
 LIMITE = 90
 ensaio = {'quadro': 0, 'comecou': 0, 'movidos': set(), 'vezes': set(), 'pronto': None,
-          'inicio': None, 'parou': False, 'entrou': 0, 'passou': False}
+          'inicio': None, 'parou': False, 'entrou': 0, 'passou': False, 'teclado': None}
 objetos = {}
 origens = {}
 
@@ -84,6 +85,7 @@ def relatorio(ok):
         'vezes': sorted(ensaio['vezes']),
         'contador': sz.shared_value(CONTADOR) if CONTADOR else None,
         'quadros': ensaio['quadro'],
+        'teclado': ensaio['teclado'],
     }
     print('RELATORIO ' + json.dumps(dados), flush=True)
 
@@ -105,7 +107,8 @@ def passo_do_ensaio(posicao):
     if vez is not None:
         ensaio['vezes'].add(vez)
     minha_vez = MODO != 'turn-based' or sz.is_my_turn()
-    if MOVER is not None and minha_vez and eu not in ensaio['movidos'] and quadro % 10 == 1:
+    if (MOVER is not None and minha_vez and eu not in ensaio['movidos'] and quadro > 40 and
+            quadro % 10 == 1):
         sz.request_action('move', MOVER)
     if MOVER is not None and eu in ensaio['movidos'] and not ensaio['parou']:
         ensaio['parou'] = True
@@ -152,19 +155,23 @@ def criar(jogador):
 
 
 ligar_todos(criar, lambda t: t.pos())
-segurando = {'direita': False}
+teclado = {'segurando': False, 'moveu': False}
 
 
 def quadro():
     eu = sz.my_player()
-    minha_vez = MODO != 'turn-based' or sz.is_my_turn()
-    # As setas de verdade do Tk: a mesma ligação que a biblioteca usa para o teclado.
-    if minha_vez and eu not in ensaio['movidos'] and not segurando['direita']:
-        segurando['direita'] = True
+    # As setas de verdade do Tk (a mesma ligação que a biblioteca usa para o teclado), por um
+    # segundo. Sem foco de janela (CI sem gerenciador de janelas), o Tk não entrega a tecla: o
+    # relatório diz se andou pela seta, e o personagem anda depois pela ação 'move'.
+    if ensaio['quadro'] == 5:
+        tela.getcanvas().focus_force()
         tela.getcanvas().event_generate('<KeyPress-Right>')
-    if eu in ensaio['movidos'] and segurando['direita']:
-        segurando['direita'] = False
+        teclado['segurando'] = True
+    if teclado['segurando'] and ensaio['quadro'] >= 35:
         tela.getcanvas().event_generate('<KeyRelease-Right>')
+        teclado['segurando'] = False
+        teclado['moveu'] = eu in ensaio['movidos']
+        ensaio['teclado'] = teclado['moveu']
     tela.update()
     if passo_do_ensaio(lambda t: t.pos()):
         tela.bye()
