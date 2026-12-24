@@ -32,7 +32,8 @@ const PROMESSAS: Record<string, [passo: number, oQue: string, codigo: RegExp][]>
   'meu-jogo-de-explorador': [[4, 'O jogo muda para a praia.', /inicio: "pronta:praia"/]],
 }
 
-const pasta = '.cache/estudio-aulas/passos-explorador'
+// Dois grupos de cursos ao mesmo tempo pedem duas pastas.
+const pasta = process.env.PASTA ?? '.cache/estudio-aulas/passos-explorador'
 const roda = spawnSync(
   'node',
   ['scripts/cursos/estudio/passos-cena-viva.mjs', pasta, ...process.argv.slice(2)],

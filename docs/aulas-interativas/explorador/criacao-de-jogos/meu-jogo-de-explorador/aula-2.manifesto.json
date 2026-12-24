@@ -6,38 +6,38 @@
   "blocks": [
     {
       "key": "video-parte-4",
-      "plannedVideo": "Título: A estrela foge\n\nOi! O seu personagem já anda com um toque. Agora vem a regra: encostou, ganhou, e a estrela foge. Quem foge é a estrela, então eu escolho ela. Pego o Encostar. E escolho em quem ela encosta: no personagem. Embaixo, o Ganhar estrela. E o Andar, de duas casas. Por que duas casas, e não uma? Para dar tempo de correr atrás dela! Agora é a sua vez! Escolha a estrela. Na gaveta amarela, toque no Encostar. Escolha o seu personagem no bloco. Na verde, toque no Ganhar estrela. Na azul, toque no Andar. Mude o número para dois. Aperte Rodar e jogue. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a08-p04). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/meu-jogo-de-explorador.storyboard.md."
+      "plannedVideo": "Título: A estrela foge\n\nOi! O nosso personagem já anda com um toque. Agora vem a regra do jogo: encostou, ganhou uma estrela, e ela foge! Quem foge é a estrela. Então eu toco nela, embaixo do palco. Abro a gaveta amarela, a da bandeira. Toco no Encostar, o da bolinha com o quadrado. Ele espera um encontro. A primeira figura é a estrela. Na segunda, eu toco e escolho o meu monstrinho. Para o prêmio, eu abro a gaveta verde, a da estrela. Toco no Ganhar estrela, o da estrela grande. Para ela fugir, eu abro a gaveta azul, a da seta. Toco no Andar, o das duas pegadas. E mudo o número para dois. Ele anda uma casa a cada toque, e ela foge duas. O que vai acontecer? Vamos ver. Um toque: ele encosta, o placar ganha uma estrela, e ela foge. Agora precisa de dois toques para alcançar. Dá para correr atrás dela! Agora é a sua vez! Escolha a estrela, embaixo do palco. Abra a gaveta amarela, a da bandeira. Toque no Encostar, o da bolinha com o quadrado. Toque na segunda figura do bloco. Escolha o seu personagem. Abra a gaveta verde, a da estrela. Toque no Ganhar estrela, o da estrela grande. Abra a gaveta azul, a da seta. Toque no Andar, o das duas pegadas. Toque no número do Andar. Escolha o dois. Aperte Rodar, o botão verde. Depois, toque no seu personagem até ele encostar na estrela. A estrela fugiu? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a08-p04). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/meu-jogo-de-explorador.storyboard.md."
     },
     {
       "key": "ponte-parte-4",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Escolha a estrela. Ponha o Encostar e escolha o seu personagem. Embaixo, o Ganhar estrela e o Andar de duas casas. Aperte Rodar e jogue. Funcionou? Toque em Verificar projeto."
+        "text": "Escolha a estrela, embaixo do palco. Na gaveta amarela, a da bandeira, toque no Encostar. Toque na segunda figura dele e escolha o seu personagem. Na gaveta verde, a da estrela, toque no Ganhar estrela. Na gaveta azul, a da seta, toque no Andar. Toque no número e escolha o 2. Aperte Rodar. Toque no seu personagem até ele encostar. A estrela fugiu? Toque em Verificar projeto."
       }
     },
     {
       "key": "video-parte-5",
-      "plannedVideo": "Título: O final do jogo\n\nJá tem personagem e já tem regra. Falta a festa do final! Eu escolho o personagem. O Juntar espera o placar chegar a um número. Eu escolho três. Uma Carinha feliz. Um Som. E o Fim, sempre por último. Se o Fim ficasse em cima do Som, a gente ouviria a festa? Não! O jogo terminaria antes do som. Uma, duas, três estrelas! Fim de jogo! Agora é a sua vez! Escolha o seu personagem. Na gaveta amarela, toque no Juntar. Mude o número para três. Na roxa, toque na Carinha. Na rosa, toque no Som. Na verde, toque no Fim. Aperte Rodar e jogue até o final. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a08-p05). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/meu-jogo-de-explorador.storyboard.md."
+      "plannedVideo": "Título: O final do jogo\n\nJá tem personagem e já tem regra. Falta a festa do final! Isso! Com três estrelas, ele sorri, tem festa, e o jogo acaba. Quem vai comemorar é o monstrinho. Eu toco nele, embaixo do palco. Abro a gaveta amarela, a da bandeira. Toco no Juntar, o da estrela. Ele espera o placar chegar a um número. Eu toco no número e escolho o três. Para ele sorrir, eu abro a gaveta roxa, a da carinha. Toco na Carinha, a do rostinho feliz. Para a festa, abro a gaveta rosa, a da música. Toco no Som, o do alto-falante. Por último, a gaveta verde, a da estrela. Toco no Fim, o do troféu. Ele termina o jogo. E se o Fim ficasse em cima do Som: a gente ouviria a festa? Não! O jogo terminaria antes do som. Por isso o Fim fica embaixo de todos. Vou apertar Rodar e tocar no monstrinho até o final. Uma, duas, três estrelas! Fim de jogo! Agora é a sua vez! Escolha o seu personagem, embaixo do palco. Abra a gaveta amarela, a da bandeira. Toque no Juntar, o da estrela. Toque no número do bloco. Escolha o três. Abra a gaveta roxa, a da carinha. Toque na Carinha, a do rostinho. Abra a gaveta rosa, a da música. Toque no Som, o do alto-falante. Abra a gaveta verde, a da estrela. Toque no Fim, o do troféu. Aperte Rodar, o botão verde. Depois, toque no seu personagem até juntar três estrelas. Teve festa e o jogo terminou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a08-p05). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/meu-jogo-de-explorador.storyboard.md."
     },
     {
       "key": "ponte-parte-5",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Escolha o seu personagem. Ponha o Juntar e troque para três. Embaixo, a Carinha, o Som e o Fim. Aperte Rodar e jogue até o final. Funcionou? Toque em Verificar projeto."
+        "text": "Escolha o seu personagem, embaixo do palco. Na gaveta amarela, a da bandeira, toque no Juntar. Toque no número dele e escolha o 3. Na gaveta roxa, a da carinha, toque na Carinha. Na gaveta rosa, a da música, toque no Som. Na gaveta verde, a da estrela, toque no Fim. Aperte Rodar. Jogue até juntar três estrelas. Teve festa, e o jogo terminou? Toque em Verificar projeto."
       }
     },
     {
       "key": "video-parte-6",
-      "plannedVideo": "Título: Uma mudança, um teste\n\nO jogo está completo! Quem faz jogos sempre volta para melhorar alguma coisa. Eu troco só o cenário e aperto Rodar. O jogo ainda funciona? Funciona! Então essa mudança fica. Se quiser um desafio extra, faça a estrela mudar de tamanho quando foge. Agora é a sua vez! Escolha uma coisa para melhorar. Mude só ela. Aperte Rodar e jogue até o final para testar. Quando gostar do resultado, toque em Enviar meu projeto. Depois, toque em Enviar. Você desenhou, programou e testou. Este jogo é todo seu!\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a08-p06). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/meu-jogo-de-explorador.storyboard.md."
+      "plannedVideo": "Título: Uma mudança, um teste\n\nO jogo está completo: tem personagem, regra e final! Quem faz jogos sempre volta para melhorar alguma coisa. Olhe primeiro como eu faço. Embaixo do palco, do lado direito, ficam os cenários. Eu toco na praia. Mudei só o lugar: os blocos ficaram iguais. Será que o jogo ainda funciona? Para saber, eu testo: aperto Rodar e jogo até o final. Funciona! Então essa mudança fica. No seu jogo, você escolhe o que melhorar: o cenário, o som da festa ou a carinha. Se quiser um desafio extra, faça a estrela crescer quando foge. O bloco Crescer mora na gaveta roxa. Agora é a sua vez! Escolha uma coisa para melhorar. Mude só ela. Pode ser o cenário, como eu fiz, ou outra. Aperte Rodar e jogue até o final, para testar. Funcionou? Quando gostar do resultado, toque em Enviar meu projeto, lá em cima. Se quiser, conte como foi montar o seu jogo. Depois, toque em Enviar. Você desenhou, programou e testou. Este jogo é todo seu!\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a08-p06). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/meu-jogo-de-explorador.storyboard.md."
     },
     {
       "key": "ponte-parte-6",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Escolha uma coisa para melhorar: o cenário, um som ou uma carinha. Mude só ela e aperte Rodar. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar."
+        "text": "Escolha uma coisa para melhorar: o cenário, o som da festa ou a carinha. Mude só ela. Aperte Rodar. Jogue até o final. Funcionou? Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar."
       }
     },
     {
@@ -1182,7 +1182,7 @@
           {
             "id": "estrela-muda-de-tamanho",
             "label": "A estrela muda de tamanho quando foge.",
-            "hint": "O Crescer mora na gaveta Jeito. Ele fica embaixo do Encostar da estrela.",
+            "hint": "O Crescer mora na gaveta roxa, a da carinha. Ele fica embaixo do Encostar da estrela.",
             "rule": {
               "type": "usesBlock",
               "blockType": "sz_cv_tamanho",

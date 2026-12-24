@@ -14,14 +14,16 @@
 
 1. O recado que chama (vídeo, recado do Zappy e o jogo para experimentar).
 2. O sapo pede ajuda (vídeo, recado do Zappy e o Estúdio).
-3. Antes de montar: quem vai andar? (quiz ilustrado).
-4. O robô recebe o coração (vídeo, recado do Zappy e o Estúdio).
+3. O robô recebe o coração (vídeo, recado do Zappy e o Estúdio).
+4. Antes de montar: quem vai andar? (quiz ilustrado).
+5. O robô vai até o sapo (vídeo, recado do Zappy e o Estúdio).
 
 ### Aula 2. A volta para a floresta
 
-1. Outro lugar (vídeo, recado do Zappy e o Estúdio).
-2. A festa na floresta (vídeo, recado do Zappy e o Estúdio).
-3. O final do seu jeito (vídeo, recado do Zappy e o Estúdio, com o envio).
+1. O encontro (vídeo, recado do Zappy e o Estúdio).
+2. Outro lugar (vídeo, recado do Zappy e o Estúdio).
+3. A festa na floresta (vídeo, recado do Zappy e o Estúdio).
+4. O final do seu jeito (vídeo, recado do Zappy e o Estúdio, com o envio).
 
 ## Notas de produção
 

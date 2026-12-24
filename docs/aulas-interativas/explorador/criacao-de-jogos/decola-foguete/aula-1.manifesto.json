@@ -6,7 +6,7 @@
   "blocks": [
     {
       "key": "video-parte-1",
-      "plannedVideo": "Título: Só se for sim\n\nOi! Eu sou a Helena. Hoje o Zappy ilumina o caminho. No escuro, pode contar comigo! Você vai montar um foguete que só sobe quando a luz está acesa. Vamos começar? Para entrar no clube, a Debinha faz uma pergunta: está com o crachá? O Dedé está. Ele entra! O ursinho chegou sem crachá. O que acontece? A porta fica fechada. Ele espera. O foguete do jogo também faz uma pergunta antes de subir. Toque na bandeira verde. Depois, toque no foguete e descubra o que ele está esperando.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a05-p01). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/decola-foguete.storyboard.md."
+      "plannedVideo": "Título: Só se for sim\n\nOi! Eu sou a Helena. Hoje o Zappy ilumina o caminho. No escuro, pode contar comigo! Você vai montar um foguete que só sobe quando a luz está acesa. Vamos começar? Para entrar neste clube, a Debinha faz sempre a mesma pergunta. Você está com o crachá? O Dedé está! A resposta é sim, então a porta abre. Agora chegou o ursinho, sem crachá. O que acontece? A resposta é não. A porta fica fechada, e ele espera. O foguete do jogo também faz uma pergunta antes de subir. Toque na bandeira verde. Depois, toque no foguete e descubra o que ele está esperando.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a05-p01). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/decola-foguete.storyboard.md."
     },
     {
       "key": "ponte-parte-1",
@@ -314,38 +314,38 @@
     },
     {
       "key": "video-parte-2",
-      "plannedVideo": "Título: Começa no escuro\n\nA nossa mesa está vazia, e a luz está acesa. Eu escolho a lâmpada. Pego o Começar. Na gaveta roxa está o Acender. Ele tem duas figuras: a lâmpada acesa e a apagada. Eu escolhi a apagada. Como o jogo vai começar? Tudo escuro! Agora é a sua vez! Escolha a lâmpada. Na gaveta amarela, toque no Começar. Na gaveta roxa, toque no Acender. Mude para a lâmpada apagada. Aperte Rodar. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a05-p02). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/decola-foguete.storyboard.md."
+      "plannedVideo": "Título: Começa no escuro\n\nEste é o nosso palco. A lâmpada está acesa, e dá para ver tudo. A gente quer o contrário: o jogo começa, e fica tudo escuro. Quem cuida da luz é a lâmpada. Eu toco nela, embaixo do palco. Abro a gaveta amarela, a da bandeira. Toco no Começar, o da bandeirinha verde. O que fica embaixo dele acontece no começo do jogo. Agora vem um bloco novo, o da luz. Ele mora na gaveta roxa, a da carinha. Este bloco, com a lâmpada, é o Acender. Eu toco nele, e ele encaixa embaixo do Começar. A lâmpada do bloco está acesa: assim, ele acende a luz. Mas eu quero apagar. Eu toco na lâmpada do bloco, e aparecem duas: a acesa e a apagada. Eu escolho a apagada. Olha: o nome do bloco mudou para Apagar! Quando o jogo começar, como o palco vai ficar? Eu aperto Rodar, o botão verde com a bandeira, em cima do jogo. Tudo escuro! Agora é a sua vez! Escolha a lâmpada, embaixo do palco. Abra a gaveta amarela, a da bandeira. Toque no Começar, o da bandeirinha verde. Abra a gaveta roxa, a da carinha. Toque no Acender, o da lâmpada. Agora, toque na lâmpada do bloco. Escolha a lâmpada apagada. Aperte Rodar, o botão verde. Ficou tudo escuro? Toque em Verificar projeto, o botão lá embaixo, do lado direito.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a05-p02). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/decola-foguete.storyboard.md."
     },
     {
       "key": "ponte-parte-2",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Escolha a lâmpada. Em Quando, toque no Começar. Em Jeito, toque no Acender. Toque na lâmpada do bloco e escolha a apagada. Aperte Rodar. Funcionou? Toque em Verificar projeto."
+        "text": "Escolha a lâmpada, embaixo do palco. Na gaveta amarela, a da bandeira, toque no Começar. Na gaveta roxa, a da carinha, toque no Acender. Toque na lâmpada do bloco e escolha a apagada. Aperte Rodar. Ficou tudo escuro? Toque em Verificar projeto."
       }
     },
     {
       "key": "video-parte-3",
-      "plannedVideo": "Título: O toque que acende\n\nO jogo está no escuro. Que bloco espera um toque? O Ao tocar! Ele entra com a lâmpada. Embaixo dele, outro Acender. Este fica com a lâmpada acesa. Rodar, e toco na lâmpada. Fez-se a luz! Agora é a sua vez! Escolha a lâmpada embaixo do palco. Na gaveta amarela, toque no Ao tocar. Na gaveta roxa, toque no Acender. Aperte Rodar. Depois, toque na lâmpada do palco. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a05-p03). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/decola-foguete.storyboard.md."
+      "plannedVideo": "Título: O toque que acende\n\nO nosso jogo começa no escuro. Agora a gente precisa de um jeito de acender a luz. Vai ser assim: eu toco na lâmpada, e ela acende. Você já conhece o bloco que espera um toque. Qual é a figura dele? A mãozinha! É o Ao tocar. Quem vai receber o toque é a lâmpada. Eu toco nela, embaixo do palco. Abro a gaveta amarela, a da bandeira. Toco no Ao tocar, e começa outro grupo na mesa. Agora, a gaveta roxa, a da carinha. Toco no Acender, o da lâmpada. Este fica com a lâmpada acesa mesmo. Agora são dois grupos. O de cima apaga a luz no começo. O outro acende quando alguém toca. Vou apertar Rodar. Ficou escuro. E eu toco na lâmpada, aqui no palco. Acendeu! Agora é a sua vez! Escolha a lâmpada, embaixo do palco. Abra a gaveta amarela, a da bandeira. Toque no Ao tocar, o da mãozinha. Abra a gaveta roxa, a da carinha. Toque no Acender, o da lâmpada acesa. Aperte Rodar, o botão verde. Depois, toque na lâmpada, lá no palco. A luz acendeu? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a05-p03). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/decola-foguete.storyboard.md."
     },
     {
       "key": "ponte-parte-3",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Com a lâmpada escolhida, ponha o Ao tocar e outro Acender. Aperte Rodar e toque na lâmpada. Funcionou? Toque em Verificar projeto."
+        "text": "Escolha a lâmpada, embaixo do palco. Na gaveta amarela, a da bandeira, toque no Ao tocar. Na gaveta roxa, a da carinha, toque no Acender. Aperte Rodar. Toque na lâmpada do palco. A luz acendeu? Toque em Verificar projeto."
       }
     },
     {
       "key": "video-parte-4",
-      "plannedVideo": "Título: O pássaro percebe\n\nA luz já acende com um toque. O pássaro também pode perceber quando ela acende. Eu escolho o pássaro. Este bloco é o Ao acender: ele espera a luz. E a Carinha mostra o que ele sente. Eu vou tocar na lâmpada, não no pássaro. Ele muda de carinha? Mudou! Ele esperava a luz, não o toque. Agora é a sua vez! Escolha o pássaro. Na gaveta amarela, toque no Ao acender. Na gaveta roxa, toque na Carinha. Aperte Rodar. Depois, toque na lâmpada. Funcionou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a05-p04). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/decola-foguete.storyboard.md."
+      "plannedVideo": "Título: O pássaro percebe\n\nA nossa luz já acende com um toque. Agora o pássaro vai perceber a luz e ficar feliz! Eu toco no pássaro, embaixo do palco. Estes blocos são dele. Abro a gaveta amarela, a da bandeira. Este bloco, com a lâmpada, é o Ao acender. Ele não espera um toque. Ele espera a luz acender. Eu toco nele, e ele vai para a mesa, com o pássaro dentro. Para mudar o rosto dele, eu abro a gaveta roxa, a da carinha. Toco na Carinha, a do rostinho feliz. Ela encaixa embaixo do Ao acender. Eu vou deixar o rosto feliz. No seu jogo, você pode escolher outro! Vou apertar Rodar. Está escuro. Eu vou tocar só na lâmpada. O que o pássaro vai fazer? A luz acendeu, e ele ficou feliz! Ninguém tocou nele. Ele estava esperando a luz. Agora é a sua vez! Escolha o pássaro, embaixo do palco. Abra a gaveta amarela, a da bandeira. Toque no Ao acender, o da lâmpada. Abra a gaveta roxa, a da carinha. Toque na Carinha, a do rostinho. Pode deixar o rosto feliz, como o meu, ou tocar nele e escolher outro. Aperte Rodar, o botão verde. Depois, toque na lâmpada, lá no palco. O rosto do pássaro mudou? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a05-p04). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/decola-foguete.storyboard.md."
     },
     {
       "key": "ponte-parte-4",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Escolha o pássaro. Em Quando, toque no Ao acender. Em Jeito, toque na Carinha. Aperte Rodar e acenda a luz. Funcionou? Toque em Verificar projeto."
+        "text": "Escolha o pássaro, embaixo do palco. Na gaveta amarela, a da bandeira, toque no Ao acender. Na gaveta roxa, a da carinha, toque na Carinha. Aperte Rodar. Toque na lâmpada do palco. O rosto do pássaro mudou? Toque em Verificar projeto."
       }
     },
     {
@@ -1062,7 +1062,7 @@
           {
             "id": "comeca-no-escuro",
             "label": "O jogo começa no escuro.",
-            "hint": "O Acender mora na gaveta Jeito. Toque na lâmpada do bloco e escolha a apagada.",
+            "hint": "O Acender mora na gaveta roxa, a da carinha. Toque na lâmpada do bloco e escolha a apagada.",
             "rule": {
               "type": "cenaVivaResult",
               "start": [
@@ -1093,7 +1093,7 @@
           {
             "id": "comeca-no-escuro-parte-3",
             "label": "O jogo começa no escuro.",
-            "hint": "O Acender mora na gaveta Jeito. Toque na lâmpada do bloco e escolha a apagada.",
+            "hint": "O Acender mora na gaveta roxa, a da carinha. Toque na lâmpada do bloco e escolha a apagada.",
             "rule": {
               "type": "cenaVivaResult",
               "start": [
@@ -1141,7 +1141,7 @@
           {
             "id": "comeca-no-escuro-parte-4",
             "label": "O jogo começa no escuro.",
-            "hint": "O Acender mora na gaveta Jeito. Toque na lâmpada do bloco e escolha a apagada.",
+            "hint": "O Acender mora na gaveta roxa, a da carinha. Toque na lâmpada do bloco e escolha a apagada.",
             "rule": {
               "type": "cenaVivaResult",
               "start": [
@@ -1173,7 +1173,7 @@
           {
             "id": "passaro-feliz-no-claro",
             "label": "O pássaro fica feliz quando a luz acende.",
-            "hint": "Escolha o pássaro. Ponha o Ao acender, da gaveta Quando, e a Carinha embaixo.",
+            "hint": "Escolha o pássaro. Ponha o Ao acender, da gaveta amarela, e a Carinha embaixo.",
             "rule": {
               "type": "cenaVivaResult",
               "tap": {
