@@ -40,6 +40,8 @@ const WITHOUT_DATABASE: [string, string[]][] = [
       'tests/unit/multiplayer-play-people.test.ts',
     ],
   ],
+  ['packages/member-shell', ['tests/hosted-play-client-route.test.ts']],
+  ['packages/funnel', ['tests/integration/payments-webhook-gateway-contract.test.ts']],
   ['packages/hub', ['tests/integration/showcase.test.ts']],
   ['packages/api-gateway', ['tests/unit/config.test.ts']],
   [
