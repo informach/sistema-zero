@@ -64,7 +64,7 @@ Uma mensagem pede seu código de acesso para liberar um prêmio. O que fazer pri
 
 ## Questão 7
 
-Dedé quer juntar 28 reais e já tem 12. Vai guardar 4 reais por semana, sem rendimento. Quantas semanas faltam?
+Dedé quer juntar 28 reais e já tem 12. Vai guardar 4 reais por semana. Quantas semanas faltam?
 
 - A. 7 semanas
 - B. 3 semanas
@@ -84,70 +84,70 @@ Dedé tem 23 reais. Quer separar 8 para um compromisso e gastar 14 em materiais.
 
 ## Questão 9
 
-Uma ficha da aula diz que a pessoa emprestou ao governo federal ao comprar um título público. Quem deve pagar o combinado?
+A família do Dedé emprestou dinheiro ao governo e recebeu um papel com o combinado. Quem precisa devolver o dinheiro?
 
-- A. O governo federal, por meio do Tesouro Nacional.
-- B. Quem comprou o título.
-- C. As outras pessoas da turma.
-- D. A loja onde a pessoa faz compras.
-- E. O índice de preços.
+- A. O governo.
+- B. A família do Dedé.
+- C. A escola do Dedé.
+- D. A loja onde a família faz compras.
+- E. O vizinho.
 
 ## Questão 10
 
-Um cartão diz: “CDB emitido pelo Banco A”. Quem tomou o dinheiro emprestado?
+Uma família guardou dinheiro num banco, e o banco combinou devolver um pouco mais depois. Quem prometeu devolver?
 
-- A. A loja na qual se usará o dinheiro.
-- B. O Banco A.
-- C. Quem fez a aplicação.
-- D. O índice de inflação.
-- E. O Tesouro Nacional.
+- A. A padaria.
+- B. O banco.
+- C. Quem fez o cartaz.
+- D. A própria família.
+- E. O governo.
 
 ## Questão 11
 
-Um cartão do jogo diz quanto entra a cada rodada. Qual informação você ainda precisa para usar as fichas na data da feira?
+Um cartão do jogo diz quantas fichas entram a cada rodada. O que mais você precisa saber para usar as fichas no dia da feira?
 
-- A. Qual número aparece primeiro no cartão.
-- B. O nome de quem desenhou o tabuleiro.
-- C. Em que dia as fichas poderão ser retiradas.
-- D. Qual é a banca mais visitada.
+- A. Qual número vem primeiro.
+- B. O nome de quem fez o cartão.
+- C. Em que dia as fichas podem sair.
+- D. Qual banca é a mais bonita.
 - E. A cor do cartão.
 
 ## Questão 12
 
-Uma aplicação informa a regra de pagamento. Que pergunta ainda vale fazer?
+Um cartaz promete muito dinheiro bem rápido. O que é bom perguntar a um adulto de confiança?
 
-- A. Qual é o tamanho da letra do anúncio?
-- B. Quem se compromete a pagar e o que pode acontecer se não pagar?
-- C. O nome do produto garante o pagamento?
-- D. Será que toda aplicação paga a mesma coisa?
-- E. A taxa maior faz o dinheiro aparecer antes?
+- A. Se a letra do cartaz é bonita.
+- B. Quem prometeu e o que acontece se não cumprir.
+- C. Se o vizinho já viu o cartaz.
+- D. Se o cartaz pode mudar de lugar.
+- E. Quantas cores o cartaz tem.
 
 ## Questão 13
 
-Dois produtos aparecem na mesma tela, com proteções diferentes. O que ajuda a descobrir a proteção de cada um?
+Duas caixas estão na mesma prateleira. Uma tem proteção se o combinado falhar, e a outra não tem. Como descobrir qual é qual?
 
-- A. Olhar a ordem em que os produtos aparecem.
-- B. Escolher pelo desenho da tela.
-- C. Usar a taxa como se fosse a garantia.
-- D. Ler o tipo de produto e as condições de cobertura.
-- E. Contar quantos botões há na página.
+- A. Escolher a caixa mais bonita.
+- B. Pegar a que está na frente.
+- C. Pensar que as duas são iguais.
+- D. Ler o combinado de cada caixa.
+- E. Contar quantas caixas há na prateleira.
 
 ## Questão 14
 
-Uma pessoa compra uma ação de uma empresa. O que ela passa a ter?
+A Debinha comprou um pedacinho de uma empresa. O que ela virou?
 
-- A. Um preço garantido para revenda.
-- B. Uma pequena participação na empresa.
-- C. Uma promessa de receber o mesmo valor todo mês.
-- D. Um saldo em dinheiro igual ao lucro da empresa.
-- E. Um empréstimo ao governo federal.
+- A. Alguém que emprestou dinheiro ao governo.
+- B. Uma das donas, junto com muita gente.
+- C. A dona da empresa inteira.
+- D. Alguém que vai ganhar sempre a mesma coisa.
+- E. A chefe da empresa.
 
 ## Questão 15
 
-Num cartão aparece B3. Em outro aparece Ibovespa. Qual é a diferença?
+No mercado, cada coisa tem um preço. O que uma cesta com vários preços ajuda a ver?
 
-- A. A B3 organiza mercados. O Ibovespa é um índice que acompanha uma carteira de ações.
-- B. Os dois são taxas de juros de uma mesma conta.
-- C. A B3 é um índice. O Ibovespa é um banco.
-- D. Os dois são depósitos cobertos da mesma forma.
-- E. A B3 mede o preço dos alimentos. O Ibovespa é uma conta bancária.
+- A. Se, juntos, os preços subiram ou desceram.
+- B. Qual loja é a mais bonita.
+- C. Quem é o dono do mercado.
+- D. Quem vai comprar primeiro.
+- E. Quanto dinheiro você tem.

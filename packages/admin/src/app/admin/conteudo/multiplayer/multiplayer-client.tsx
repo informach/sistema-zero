@@ -50,6 +50,7 @@ import {
 } from '@/lib/multiplayer-admin'
 import { BOTH_COMMUNITIES_LABEL } from '@/lib/platform'
 import { canWriteRole } from '@/lib/types'
+import { Capacidade } from './capacidade'
 
 export type MultiplayerTab = 'salas' | 'denuncias' | 'uso'
 
@@ -837,6 +838,7 @@ function Uso() {
             : `Os números não contam as ${uso.excludedAccounts} contas de teste marcadas.`}
         </p>
       ) : null}
+      <Capacidade />
       <section
         aria-labelledby="uso-motor"
         className="flex flex-col gap-3.5 rounded-[18px] border border-border bg-card p-5"

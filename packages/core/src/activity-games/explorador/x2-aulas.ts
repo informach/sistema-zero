@@ -135,7 +135,7 @@ export const X2_AULAS: AulasFaiscaDoGrupo = {
       },
     },
     {
-      prompt: 'O par do cadeado é proibido. Monte todos os outros pares.',
+      prompt: 'O par do cadeado não pode. Monte todos os outros pares.',
       hints: ['Faça linha por linha. Pule só a casa do cadeado.', 'Conte os pares de cada linha.'],
       rever: 'No vídeo: monte a tabela toda e tire só a combinação que não pode.',
       config: {

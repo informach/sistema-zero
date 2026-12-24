@@ -8,7 +8,13 @@ import { loadCommittedKernel } from '../../src/infrastructure/simulation/committ
 import { jtiHash } from '../../src/infrastructure/socket/socket-admission'
 import { dbTest } from '../helpers/db-test'
 import { createMultiplayerRig, type MultiplayerRig } from '../helpers/rig'
-import { key, publicationRequest, refusalCode, teamActor } from '../helpers/room-service'
+import {
+  key,
+  publicationRequest,
+  refusalCode,
+  teamActor,
+  testCapacity,
+} from '../helpers/room-service'
 import { ManifestPublications, manifestFor } from '../helpers/rooms-app'
 import { sqlRejection } from '../helpers/sql-error'
 
@@ -28,6 +34,7 @@ async function openedRoomWithTwoSeats() {
   const processId = randomUUID()
   const publications = new ManifestPublications()
   const rooms = new RoomService({
+    capacity: testCapacity(),
     db: rig.db.orm,
     policy: new ConstructionTeamPolicy(),
     origins: publications,

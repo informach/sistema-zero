@@ -73,11 +73,11 @@ function Regua({ total, cm }: Readonly<{ total: number; cm: number }>) {
       ))}
       <text
         x={x(total) + 30}
-        y={y + 30}
-        textAnchor="middle"
+        y={y + 32}
+        textAnchor="end"
         fontFamily="Nunito, sans-serif"
         fontWeight="900"
-        fontSize="18"
+        fontSize="16"
         fill="#7a5a2b"
       >
         cm

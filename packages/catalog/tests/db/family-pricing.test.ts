@@ -133,6 +133,8 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
     await migrate(connection.db, options)
     await migrate(connection.db, options)
     repository = new DrizzleFamilyPricingRepository(connection.db, {
+      // Exercita também o modelo anterior e seus recibos, antes da mudança para pacote único.
+      librarySales: 'legacy',
       newId: () => crypto.randomUUID(),
       quoteTtlSeconds: 900,
       checkoutTermsVersion: 'checkout-test-v1',

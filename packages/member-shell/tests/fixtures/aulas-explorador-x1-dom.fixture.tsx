@@ -153,7 +153,7 @@ test('E01 M2: zero na frente volta; 504 explica a dezena e o 5 fica; 540 passa',
 test('E02 M1: +3, +3 e o toque no sapo chegam ao 14; 17 numera os saltos; 14 passa', async () => {
   const game = await mount(momento(2, 1))
   await game.tap('Pular mais 3')
-  expect(game.said.at(-1)).toBe('Mais 3: chegou no 8. É o 2º termo.')
+  expect(game.said.at(-1)).toBe('Mais 3: chegou no 8. É o 2º número.')
   await game.tap('Pular mais 3')
   await game.tap('Sapo no 11')
   expect(game.state().play).toMatchObject({ chegadas: [8, 11, 14] })
@@ -161,7 +161,7 @@ test('E02 M1: +3, +3 e o toque no sapo chegam ao 14; 17 numera os saltos; 14 pas
   expect(game.has('Pular mais')).toBe(false)
   await game.tap('17')
   expect(await game.check()).toMatchObject({
-    feedback: '17 é um pulo a mais. Conte os arcos do 1º ao 4º termo.',
+    feedback: '17 é um pulo a mais. Conte os arcos do 1º ao 4º número.',
     marks: ['etapa-2', 'saltos', 'carta-17'],
   })
   // As etiquetas “+3” viram 1º, 2º, 3º.

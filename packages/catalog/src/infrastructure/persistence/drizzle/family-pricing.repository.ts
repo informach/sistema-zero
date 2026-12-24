@@ -224,6 +224,8 @@ export class DrizzleFamilyPricingRepository implements FamilyPricingRepository {
       newId: () => string
       quoteTtlSeconds: number
       checkoutTermsVersion: string | null
+      /** Reconstituição das condições anteriores. O padrão é a assinatura familiar. */
+      librarySales?: 'legacy' | 'included'
       libraryDirectory: FamilyLibraryDirectory
     },
   ) {}
@@ -735,7 +737,9 @@ export class DrizzleFamilyPricingRepository implements FamilyPricingRepository {
           'FAMILY_QUOTE_EXPIRED',
           'Cotação expirada; solicite uma nova seleção.',
         )
-      return storedQuote(previous.document)
+      const quote = storedQuote(previous.document)
+      this.assertIncludedLibrariesOnly(quote.components)
+      return quote
     }
     const [previous] = await this.db
       .select()
@@ -767,6 +771,7 @@ export class DrizzleFamilyPricingRepository implements FamilyPricingRepository {
     if (before.length !== command.items.length)
       unavailable('Oferta sem preço publicado e qualificado.')
     const expected = before.map((row) => FamilyPriceRevisionSchema.parse(row.document))
+    this.assertIncludedLibrariesOnly(expected.map((row) => row.draft))
     const availability = await familyLibraryAvailability(
       this.options.libraryDirectory,
       libraryReferences(expected),
@@ -860,12 +865,21 @@ export class DrizzleFamilyPricingRepository implements FamilyPricingRepository {
     }
   }
 
+  private assertIncludedLibrariesOnly(items: readonly { benefits: { library?: string | null } }[]) {
+    if (this.options.librarySales !== 'legacy' && items.some((item) => item.benefits.library))
+      unavailable('As bibliotecas do Kids estão incluídas na assinatura familiar.')
+  }
+
   libraryOffers(query: FamilyLibraryOfferPageQuery, now: Date) {
     validClock(now)
+    if (this.options.librarySales !== 'legacy')
+      return Promise.resolve({ items: [], hasMore: false, nextCursor: null })
     return readFamilyLibraryOfferPage(this.db, query, now)
   }
   libraryOffer(input: FamilyLibraryOfferLookupRequest, now: Date) {
     validClock(now)
+    if (this.options.librarySales !== 'legacy')
+      return Promise.resolve({ request: input, item: null })
     return readFamilyLibraryOffer(this.db, input, now)
   }
 
@@ -922,6 +936,7 @@ export class DrizzleFamilyPricingRepository implements FamilyPricingRepository {
       )
     if (before.claimedOrderId === command.orderId && before.claimedAt !== null)
       return accepted(before)
+    this.assertIncludedLibrariesOnly(original.components)
     const beforeRevisions = allowNew
       ? await this.db
           .select()

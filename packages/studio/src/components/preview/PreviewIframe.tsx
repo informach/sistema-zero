@@ -44,6 +44,7 @@ import { criarTransporteDeCenas3D } from '../../core/scene3d/transporte'
 import { resolveCoverAsset } from '../../cover/coverAsset'
 import { rememberProjectSnapshot } from '../../cover/latestSnapshot'
 import { useDebounced } from '../../hooks/useDebounced'
+import { buildCenaArrumarRuntime } from '../../official-extensions/cena-viva/arrumacaoAoVivo'
 import { preloadPlayModels } from '../../official-extensions/cena-viva/readyModels'
 import {
   CENA_VIVA_EXPLORADOR_HINT,
@@ -56,6 +57,7 @@ import {
 } from '../../official-extensions/cena-viva/stageRequests'
 import { loadGameUiFont } from '../../official-extensions/gameUiFont'
 import { resolveGameUiFontId } from '../../official-extensions/gameUiFonts/resolve'
+import { buildTrocaSemPiscarRuntime } from '../../preview/trocaSemPiscar'
 import {
   buildJavaScriptClassicDocument,
   resolveJavaScriptClassicExtensions,
@@ -93,6 +95,8 @@ import {
   forgetInterruptedRuns,
   wasRunInterrupted,
 } from './runTripwire'
+import { useCenaSemRecarga } from './useCenaSemRecarga'
+import { useTrocaSemPiscar } from './useTrocaSemPiscar'
 import {
   projectUsesKeyboardControls,
   useTouchInput,
@@ -213,6 +217,8 @@ export function PreviewIframe(): JSX.Element {
   const previewRunning = useUIStore((s) => s.previewRunning)
   const setPreviewRunning = useUIStore((s) => s.setPreviewRunning)
   const iframeRef = useRef<HTMLIFrameElement>(null)
+  // O último sinal de vida do jogo (qualquer mensagem dele).
+  const lastFrameSignalRef = useRef(0)
   // A ponte (e quem escuta o que ela manda) só é baixada quando uma das abas liga: no pacote de
   // abertura do modo Blocos ela pesaria para todos. As mensagens chegam do MESMO iframe, e os
   // comandos do painel (Pausar, Continuar, Avançar) vão a ele.
@@ -533,7 +539,23 @@ export function PreviewIframe(): JSX.Element {
     )
     return 'js' in teste ? teste.js : null
   }, [trialRun, projectId, projectStore, testeDaParte, js])
-  const debouncedJs = useDebounced(trialJs ?? js, 800, sourceIdentity)
+  const settledJs = useDebounced(trialJs ?? js, 800, sourceIdentity)
+  // Arrumar o palco da Cena Viva não refaz o documento: o palco aberto recebe só a arrumação.
+  const cenaLive = useCenaSemRecarga({
+    ligado:
+      cenaInstalledRef.current &&
+      previewRunning &&
+      trialJs === null &&
+      !devtoolsOn &&
+      execution.editingAccess !== 'observer',
+    identidade: sourceIdentity,
+    agora: js,
+    assentado: settledJs,
+    parado: cenaHoldRef,
+    iframeRef,
+    recarregar: () => rerenderPreview(),
+  })
+  const debouncedJs = cenaLive.documentJs
   const debouncedIds = useDebounced(installedIds, 800, sourceIdentity)
   const debouncedExtraFiles = useDebounced(extraFiles, 800, sourceIdentity)
 
@@ -954,19 +976,24 @@ export function PreviewIframe(): JSX.Element {
               locale === 'en' ? devtoolsBridge.EN_VALUE_LABELS : devtoolsBridge.PT_BR_VALUE_LABELS,
           })
         : null
+    const documentJs = cenaLive.codigoDoDocumento(debouncedJs)
     const base = buildJavaScriptClassicDocument({
       html: debouncedHtml,
       css: debouncedCss,
       // Investigar: o leitor das variáveis entra no script (as linhas não mudam de número).
       js: investigate
-        ? devtoolsBridge.instrumentForInvestigation(debouncedJs, investigationScope)
-        : debouncedJs,
+        ? devtoolsBridge.instrumentForInvestigation(documentJs, investigationScope)
+        : documentJs,
       resources: {
         extensionScripts: [
           ...extensionScripts,
           ...(devtoolsRuntime ? [devtoolsRuntime] : []),
           // Lido do ref, como o estado salvo: arrumar o palco não reconstrói o doc sozinho.
           ...(cenaHoldRef.current ? [CENA_VIVA_HOLD_HINT] : []),
+          ...(parentOrigin && cenaInstalledRef.current
+            ? [buildCenaArrumarRuntime(parentOrigin)]
+            : []),
+          ...(parentOrigin ? [buildTrocaSemPiscarRuntime(parentOrigin)] : []),
           // O jeito do Explorador no palco da Cena Viva (Começo, número das estrelas, bloco aceso).
           ...(explorador && cenaInstalledRef.current ? [CENA_VIVA_EXPLORADOR_HINT] : []),
           // E o da Faísca (F6): o mesmo guia, sem os textos.
@@ -1001,8 +1028,12 @@ export function PreviewIframe(): JSX.Element {
     // quando o conteúdo é idêntico. Fazemos isso em vez de remontar o iframe via
     // `key`, porque remontar um iframe `srcDoc` corre com o load do navegador e
     // deixava o preview branco de forma intermitente.
-    return `${base}\n<!-- r:${renderNonce} -->`
+    const built = `${base}\n<!-- r:${renderNonce} -->`
+    cenaLive.montou(built, documentJs, debouncedJs)
+    return built
   }, [
+    cenaLive.codigoDoDocumento,
+    cenaLive.montou,
     previewRunning,
     previewPaused,
     currentProjectHasRun,
@@ -1190,7 +1221,7 @@ export function PreviewIframe(): JSX.Element {
     (!extensionRuntimeFailed || !!regionalRequest) &&
     !courseModelError &&
     execution.editingAccess !== 'observer'
-  const doc = heldPreviewDocument({
+  const nextDoc = heldPreviewDocument({
     holding:
       previewRunning &&
       (preparingRun || preparationError !== null || waitingForDocumentResources) &&
@@ -1201,6 +1232,23 @@ export function PreviewIframe(): JSX.Element {
     stuck: stuckDocumentRef.current,
     candidate: candidateDoc,
   })
+  // Jogo no lugar de jogo: o que sai fica na tela até a foto dele chegar (`useTrocaSemPiscar`).
+  const swap = useTrocaSemPiscar(iframeRef, projectId)
+  const holdForPicture = swap.segurar(
+    nextDoc,
+    nextDoc !== committedDoc.current.document &&
+      nextDoc !== PAUSED_PREVIEW_DOC &&
+      committedDoc.current.document !== PAUSED_PREVIEW_DOC &&
+      committedDoc.current.projectId === projectId &&
+      committedDoc.current.regionalScope === regionalScope &&
+      !regionalScope?.signal?.aborted &&
+      loadedSrcDoc === committedDoc.current.document &&
+      !frameAbsent &&
+      !execution.originAdapter &&
+      !execution.requireIsolatedPreview &&
+      Date.now() - lastFrameSignalRef.current <= UNRESPONSIVE_AFTER_MS,
+  )
+  const doc = holdForPicture ? committedDoc.current.document : nextDoc
   useLayoutEffect(() => {
     committedDoc.current = { projectId, regionalScope, document: doc }
   }, [doc, projectId, regionalScope])
@@ -1332,6 +1380,20 @@ export function PreviewIframe(): JSX.Element {
   }, [execution.muted])
 
   const docIsLive = doc !== PAUSED_PREVIEW_DOC
+  const { arrumar } = cenaLive
+  const documentoAberto = docIsLive && loadedSrcDoc === doc ? loadedSrcDoc : null
+  useEffect(() => arrumar(documentoAberto), [arrumar, documentoAberto])
+  // A foto da troca sai já na edição, enquanto ela assenta: a troca não espera por ela.
+  const editPending =
+    (trialJs ?? js) !== settledJs ||
+    html !== debouncedHtml ||
+    css !== debouncedCss ||
+    installedIds !== debouncedIds ||
+    extraFiles !== debouncedExtraFiles
+  // biome-ignore lint/correctness/useExhaustiveDependencies: cada edição pede uma foto nova
+  useEffect(() => {
+    if (editPending && docIsLive && loadedSrcDoc === doc && !cenaLive.soArrumacao()) swap.adiantar()
+  }, [editPending, js, trialJs, html, css, installedIds, extraFiles])
 
   // Documento novo que não entra: o `srcDoc` mudou e o iframe não deu `load` dele em
   // `SWAP_STUCK_AFTER_MS`. É o jogo anterior preso segurando o processo (por exemplo: a criança
@@ -1353,7 +1415,6 @@ export function PreviewIframe(): JSX.Element {
   //   segundo): ele estava vivo no pedido.
   // O que prende a si mesmo fica com o vigia de batimentos ("O preview parece travado") e o Parar.
   const swapRescueRef = useRef<{ doc: string; count: number } | null>(null)
-  const lastFrameSignalRef = useRef(0)
   // A geração do iframe em que o `loadedSrcDoc` entrou. O documento em branco só prova o processo
   // livre se entrou NESTE iframe: depois de uma troca, o iframe novo pode ter caído no processo
   // ainda preso e não ter carregado nada (e2e `preview-startup`: o primeiro arranque preso).
@@ -1484,6 +1545,8 @@ export function PreviewIframe(): JSX.Element {
     return () => clearInterval(id)
   }, [docIsLive, previewSecurity.heartbeatTimeoutMs])
 
+  const swapReceive = swap.receber
+  const cenaLiveReceive = cenaLive.receber
   useEffect(() => {
     const handler = (ev: MessageEvent) => {
       // Autenticação da mensagem: `ev.source === contentWindow` é a verificação
@@ -1545,6 +1608,7 @@ export function PreviewIframe(): JSX.Element {
         }
         return
       }
+      if (swapReceive(ev.data) || cenaLiveReceive(ev.data)) return
       const running = readCenaRunningLines(ev.data)
       if (running) {
         // Só o documento do projeto aberto acende blocos (o mesmo cercado dos pedidos do palco).
@@ -1609,7 +1673,7 @@ export function PreviewIframe(): JSX.Element {
     }
     window.addEventListener('message', handler)
     return () => window.removeEventListener('message', handler)
-  }, [pushLog, scheduleStorageFlush, shell, ui, cenaHighlight])
+  }, [pushLog, scheduleStorageFlush, shell, ui, cenaHighlight, swapReceive, cenaLiveReceive])
 
   // Descarrega o estado salvo pendente quando a aba/IDE fecha — a última jogada
   // antes de um F5 não pode se perder na janela do throttle. (O unmount/troca de
@@ -1776,6 +1840,13 @@ export function PreviewIframe(): JSX.Element {
           // Só `allow` (o `allowFullScreen` booleano é redundante e gera warning no console).
           allow={CLASSIC_GAME_FRAME_ALLOW}
           className="h-full w-full flex-1 bg-white"
+        />
+      )}
+      {swap.coberta && docIsLive && !frameAbsent && (
+        <canvas
+          ref={swap.pintar}
+          data-sz-preview-troca=""
+          className="pointer-events-none absolute"
         />
       )}
       {doc !== PAUSED_PREVIEW_DOC && requiresRemoteDocument && !isolatedUrl && (

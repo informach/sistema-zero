@@ -1,48 +1,51 @@
-# Aula 9 · Conhecer a renda fixa
+# Aula 9 · Combinados e números
 
-**Objetivo observável:** Ligar cartões de renda fixa às suas regras com a legenda e separar os nomes que acompanham preços dos que acompanham juros. · **BNCC:** EF03MA27, EF15LP03, EF02MA20 · **Faça você:** Como no vídeo: ligar cada cartão à regra prefixada, pós-fixada ou híbrida e dizer se conhecer a regra garante o resultado. Agora outro caso: montar o grupo dos preços e o dos juros com a legenda e escolher o nome que acompanha a cesta.
+**Objetivo observável:** Ligar três bilhetes ao que já está decidido, ao que pode mudar ou aos dois juntos e separar números de preço dos de empréstimo. · **BNCC:** EF03MA27, EF02MA21, EF02MA20 · **Faça você:** Como no vídeo: ligar cada bilhete ao que já está decidido, ao que pode mudar ou aos dois juntos. A novidade é pensar se todo combinado é cumprido. Agora outro caso: separar os cartões de preço dos de empréstimo e achar onde procurar o preço da cesta.
 
 A fala vem de `roteiros/curso.json` e não é reescrita aqui. Cada âncora é um trecho exato da fala; o tempo vem do áudio gerado. Texto na cena só em números, letras de loja e rótulos curtos (no mínimo 56 px, até seis palavras); a fala explica.
 
-## Clipe olitef-explorador-fundamentos-a09-p01 · O que fica combinado na renda fixa?
-Duração estimada: 66 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debinha criança · Cenário: mesa com os três envelopes e a legenda
+## Clipe olitef-explorador-fundamentos-a09-p01 · O que já está decidido?
+Duração estimada: 62 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debinha criança · Cenário: quadra da Vila e mesa com os três bilhetes
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Quando alguém empresta dinheiro” | médio | Uma ficha vai de uma mão a outra e volta com uma ficha a mais, por um trajeto em arco, ao lado de Helena. | Helena `apresentar` | fundo | situação |
-| 2 | “Debinha abriu três envelopes” | superior | Vista de cima da mesa: três envelopes fechados; as mãos de Debinha abrem o primeiro. | Helena sai do quadro | mesa | situar |
-| 3 | “No primeiro está escrito: nove por cento ao ano” | superior | O primeiro envelope mostra o cartão 9% ao ano e um cadeado ao lado. | sem personagem no quadro | outros envelopes | regra fixa |
-| 4 | “essa regra se chama prefixada” | superior | A legenda abre na lateral com o cadeado e a palavra prefixada. | Helena volta, `apontar-d` | cartão | nomear |
-| 5 | “No segundo envelope, o juro acompanha um número que pode mudar” | superior | O segundo cartão mostra CDI e um ponteiro que oscila; a legenda ganha o ponteiro e a palavra pós-fixada. | Helena `apresentar` | primeiro cartão | regra que acompanha |
-| 6 | “No terceiro, aparecem as duas coisas juntas” | superior | O terceiro cartão mostra o ponteiro e o cadeado juntos; a legenda ganha a palavra híbrida. | sem gesto novo | dois cartões | mistura |
-| 7 | “Mas saber a regra garante que tudo vai dar certo?” | superior | Os três cartões parados. **Pausa de 3 s.** | Helena `escuta` | tudo | participação: duvidar |
-| 8 | “quem pegou emprestado pode não conseguir pagar” | médio | A seta de volta fica tracejada, com um ponto de interrogação. | Helena `pensar` | cartões | risco |
-| 9 | “Agora é a sua vez de ligar cada cartão à sua regra” | superior | Os três cartões soltos sobre a mesa; a legenda continua aberta. | Helena `apresentar` e termina em `escuta` | legenda | passar a vez |
+| 1 | “O time da Vila pediu a bola de Debinha emprestada” | conjunto | Quadra da Vila: o time, figurantes, recebe a bola de Debinha. Helena entra pela esquerda. | Helena `apresentar`, expressão `satisfeita`; Debinha `apresentar`, expressão `satisfeita` | quadra | situar |
+| 2 | “Ela abriu três bilhetes” | superior | Vista de cima da mesa: três bilhetes fechados; as mãos de Debinha abrem o primeiro. | Helena sai do quadro | mesa | as opções |
+| 3 | “No primeiro estão desenhadas três fichas” | superior | O primeiro bilhete mostra três fichas. | sem personagem no quadro | outros bilhetes | número decidido |
+| 4 | “como se tivesse um cadeado” | superior | Um cadeado fecha ao lado das três fichas. | Helena `apontar-d`, expressão `atencao` | três fichas | imagem da ideia |
+| 5 | “No segundo bilhete, é uma ficha para cada gol” | superior | O segundo bilhete mostra uma bola no gol, uma seta e uma ficha. | sem gesto novo | primeiro bilhete | número que muda |
+| 6 | “quantas fichas Debinha ganha?” | superior | Dois gols desenhados ao lado do segundo bilhete, com dois lugares vazios de ficha escondidos numa nuvem. **Pausa de 3 s.** | Helena `escuta`, expressão `curiosa` | tudo | participação: prever |
+| 7 | “Duas!” | superior | Uma ficha aparece para cada gol, uma por vez. | Helena `contar-dedos`, expressão `satisfeita`; Debinha `comemorar` | bilhetes | conferir |
+| 8 | “Esse número pode mudar, como um ponteiro” | superior | Um ponteiro oscila ao lado do segundo bilhete. | Helena `pensar`, expressão `atencao` | primeiro bilhete | imagem da ideia |
+| 9 | “duas fichas certas e mais uma por gol” | superior | O terceiro bilhete mostra duas fichas com o cadeado e uma ficha com o ponteiro. | sem gesto novo | dois bilhetes | mistura |
+| 10 | “Os adultos também combinam assim” | médio | Dois adultos, figurantes, apertam as mãos ao lado dos três bilhetes. | Helena `apresentar`, expressão `satisfeita` | bilhetes | ligar à vida |
+| 11 | “também conhecer quem prometeu” | conjunto | O time e Debinha com a bola, e os três bilhetes embaixo. | Debinha `pensar`; Helena `apontar-d`, expressão `atencao` | bilhetes | guardar a ideia |
 
-**Pausas de participação:** 1, somando 3 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
+**Pausas de participação:** 1, somando 3 s. Nelas ninguém fala e nada se revela antes do fim; Helena fica em escuta, com a boca em repouso.
 
-**Último quadro:** Três cartões soltos na mesa e a legenda aberta com cadeado, ponteiro e os três nomes.
+**Último quadro:** Os três bilhetes abertos, com o cadeado, o ponteiro e os dois juntos, e o time ao fundo com a bola.
 
-**Acervo usado:** elenco `helena`, `debinha-crianca`; cenário `mesa-envelopes`; objetos `ficha`, `envelope`, `cartao-taxa`, `cadeado`, `ponteiro`, `legenda-lateral`, `seta-volta`, `interrogacao`. O que ainda falta desenhar está no [README](README.md).
+**Acervo usado:** elenco `helena`, `debinha-crianca`; cenário `quadra-bilhetes`; objetos `bola`, `bilhete`, `ficha`, `cadeado`, `ponteiro`, `figurantes-time`, `figurantes-adultos`. O que ainda falta desenhar está no [README](README.md).
 
-## Clipe olitef-explorador-fundamentos-a09-p02 · Cartões de preços e de juros
-Duração estimada: 59 s (pela fala, com 4 s de pausas) · Elenco: Helena, Debinha criança · Cenário: mesa com os cartões, a cesta e o ponteiro
+## Clipe olitef-explorador-fundamentos-a09-p02 · A cesta e a seta
+Duração estimada: 60 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debinha criança · Cenário: mesa com os cartões, a cesta e a seta
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “O jornal da Vila trouxe uns cartões com letras juntas” | conjunto | Quatro cartões saem do jornal, misturados: CDI, IPCA, IGP-M e Selic. Debinha segura o jornal. | Helena `apresentar`; Debinha `curiosa` | mesa | situar |
-| 2 | “Parece sopa de letrinhas!” | médio | Meme vetorial de 2 s: as letras dos cartões boiando numa tigela de sopa; Debinha fala, olhando a tigela. | Debinha fala; Helena sorri, de boca parada | cartões | humor |
-| 3 | “esses números são de dois tipos” | superior | Dois espaços vazios abrem na mesa, um com a cesta de compras e outro com o ponteiro. | Helena sai do quadro | cartões | organizar |
-| 4 | “Alguns acompanham os preços” | superior | A cesta se enche de desenhos de maçã, pão e passagem de ônibus. | sem personagem no quadro | ponteiro | grupo dos preços |
-| 5 | “Outros acompanham os juros” | superior | O ponteiro oscila. | sem personagem no quadro | cesta | grupo dos juros |
-| 6 | “Ela é do grupo do ponteiro” | superior | Só o cartão Selic desliza para o espaço do ponteiro; os outros três continuam soltos. | Helena volta, `apontar-d` | outros cartões | retomar a aula 7 |
-| 7 | “a legenda fica aberta o tempo todo” | superior | A legenda aparece na lateral, só com os desenhos da cesta e do ponteiro. | Helena `apresentar` | cartões | apoio de consulta |
-| 8 | “Em qual grupo ela deve procurar?” | superior | Os três cartões ainda soltos. **Pausa de 4 s.** | Helena `escuta` | tudo | passar a vez |
+| 1 | “Um combinado pode ter números que ficam” | médio | O cadeado e o ponteiro da parte anterior, pequenos, ao lado de Helena. | Helena `apresentar`, expressão `satisfeita` | fundo | retomar a parte 1 |
+| 2 | “veio cheio de cartões com números” | conjunto | Vários cartões com um desenho e um número saem do jornal, misturados. Debinha segura o jornal. | Debinha `surpresa`, expressão `descoberta`; Helena `apontar-d` | mesa | situar |
+| 3 | “Parece sopa de números!” | médio | Meme vetorial de 2 s: os números dos cartões boiando numa tigela de sopa; Debinha fala, olhando a tigela. | Debinha fala; Helena sorri, de boca parada | cartões | humor |
+| 4 | “Alguns contam preços” | superior | Uma cesta de compras aparece num espaço vazio; uma maçã com etiqueta entra nela. | Helena sai do quadro | cartões | grupo dos preços |
+| 5 | “Outros contam um empréstimo” | superior | Uma seta que vai e volta aparece no outro espaço, com fichas passando de uma mão para outra. | sem personagem no quadro | cesta | grupo do empréstimo |
+| 6 | “o leite custa quatro reais” | superior | Um cartão com o leite e o número 4 vai para o meio da mesa. | sem personagem no quadro | cesta e seta | o caso |
+| 7 | “Ele vai para a cesta ou para a seta?” | superior | O cartão do leite parado, à mesma distância da cesta e da seta. **Pausa de 3 s.** | Helena `escuta`, expressão `curiosa`; Debinha `pensar` | tudo | participação: escolher |
+| 8 | “Para a cesta, porque conta um preço!” | superior | O cartão do leite entra na cesta. | Helena `apontar-e`, expressão `satisfeita`; Debinha `comemorar` | seta | conferir |
+| 9 | “Agora é a sua vez!” | superior | Quatro cartões virados para baixo no meio da mesa, com a cesta e a seta dos lados. | Helena `apresentar`, expressão `satisfeita`, olhando para a câmera | tudo | passar a vez |
 
-**Voz da Debinha:** “Parece sopa de letrinhas!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
+**Voz da Debinha:** “Parece sopa de números!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
-**Pausas de participação:** 1, somando 4 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
+**Pausas de participação:** 1, somando 3 s. Nelas ninguém fala e nada se revela antes do fim; Helena fica em escuta, com a boca em repouso.
 
-**Último quadro:** Selic no espaço do ponteiro, a cesta e o ponteiro na legenda e os outros três cartões soltos.
+**Último quadro:** A cesta de um lado, a seta do outro e quatro cartões virados no meio.
 
-**Acervo usado:** elenco `helena`, `debinha-crianca`; cenário `mesa-cartoes`; objetos `jornal-vila`, `cartao-sigla`, `meme-sopa-letrinhas`, `cesta-compras`, `ponteiro`, `legenda-lateral`. O que ainda falta desenhar está no [README](README.md).
+**Acervo usado:** elenco `helena`, `debinha-crianca`; cenário `mesa-cartoes`; objetos `jornal-vila`, `cartao-numero`, `meme-sopa-numeros`, `cesta-compras`, `seta-vai-e-volta`, `cadeado`, `ponteiro`. O que ainda falta desenhar está no [README](README.md).

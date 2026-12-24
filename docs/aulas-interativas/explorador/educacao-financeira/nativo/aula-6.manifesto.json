@@ -2,15 +2,15 @@
   "version": 5,
   "courseSlug": "educacao-financeira-explorador",
   "lessonSlug": "educacao-financeira-explorador-aula-6",
-  "title": "Compromissos e preços",
+  "title": "Parcelas e preços que mudam",
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Parcelas são um compromisso\n\nJuntar as parcelas, comparar o total com o preço à vista e reconhecer que parcelar é um compromisso com datas.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a06-p01"
+      "plannedVideo": "Título: Parcelas são um compromisso\n\nJuntar as parcelas, comparar o total com o preço para pagar hoje e reconhecer que parcelar é um compromisso com datas.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a06-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: O mesmo dinheiro compra a mesma coisa?\n\nVer que, quando o preço sobe, o mesmo dinheiro compra menos e perceber que um preço sozinho não mostra a inflação.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a06-p02"
+      "plannedVideo": "Título: O mesmo dinheiro compra a mesma coisa?\n\nVer que, quando o preço sobe, o mesmo dinheiro compra menos e conhecer a palavra inflação.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a06-p02"
     },
     {
       "key": "faca-voce",
@@ -38,23 +38,23 @@
                 "config": {
                   "mechanic": "aula_exp_financas",
                   "cena": 11,
-                  "depois": "Quantas fichas a mais saem no plano parcelado?",
+                  "depois": "Quantas fichas a mais saem pagando em parcelas?",
                   "leituras": [
-                    "A bicicleta custa 6 fichas à vista ou 3 parcelas de 3. Quanto custam as parcelas juntas? 3 fichas ou 6 fichas ou 9 fichas.",
+                    "A bicicleta custa 6 fichas para pagar hoje ou 3 parcelas de 3. Quanto custam as parcelas juntas? 3 fichas ou 6 fichas ou 9 fichas.",
                     "3 ou 6 ou 9."
                   ],
                   "figura": "bike",
-                  "consulta": "A bicicleta custa 6 fichas à vista ou 3 parcelas de 3.",
+                  "consulta": "A bicicleta custa 6 fichas para pagar hoje ou 3 parcelas de 3.",
                   "painel": {
                     "tipo": "quadro",
                     "colunas": ["1ª", "2ª", "3ª"],
-                    "linhas": [["Pago até aqui", "3", "6", "9"], ["À vista", "6", "6", "6"]],
+                    "linhas": [["Pago até aqui", "3", "6", "9"], ["Pagando hoje", "6", "6", "6"]],
                     "pergunta": "Quanto custam as parcelas juntas?",
                     "opcoes": ["3 fichas", "6 fichas", "9 fichas"],
                     "narracao": [
-                      "A bicicleta custa 6 fichas à vista ou 3 parcelas de 3. 1ª. Pago até aqui, 3. À vista, 6.",
-                      "2ª. Pago até aqui, 6. À vista, 6.",
-                      "3ª. Pago até aqui, 9. À vista, 6. Quanto custam as parcelas juntas? 3 fichas ou 6 fichas ou 9 fichas."
+                      "A bicicleta custa 6 fichas para pagar hoje ou 3 parcelas de 3. 1ª. Pago até aqui, 3. Pagando hoje, 6.",
+                      "2ª. Pago até aqui, 6. Pagando hoje, 6.",
+                      "3ª. Pago até aqui, 9. Pagando hoje, 6. Quanto custam as parcelas juntas? 3 fichas ou 6 fichas ou 9 fichas."
                     ]
                   },
                   "respostas": ["3", "6", "9"]
@@ -65,8 +65,8 @@
                   "inicio": [2],
                   "fim": 0,
                   "ajuste": "Avance até a última parcela e leia o que já foi pago.",
-                  "tente": "Compare o total parcelado com o preço à vista.",
-                  "explanation": "Três parcelas de três dão nove. Neste plano, são três a mais que o preço à vista."
+                  "tente": "Compare o total das parcelas com o preço para pagar hoje.",
+                  "explanation": "Três parcelas de três dão nove. São três fichas a mais do que pagando hoje."
                 }
               }
             },
@@ -109,7 +109,7 @@
                   "fim": 1,
                   "ajuste": "Leia a linha Pode levar nos dois dias.",
                   "tente": "A maçã mostra o que aconteceu com uma fruta. E os outros preços?",
-                  "explanation": "Com dez fichas, a compra caiu de cinco para duas maçãs. Para acompanhar a inflação, observamos muitos preços ao longo do tempo."
+                  "explanation": "As mesmas dez fichas compravam cinco maçãs, e hoje compram duas. Uma fruta só não conta a feira inteira. Para falar de inflação, a gente olha muitos preços."
                 }
               }
             }
@@ -122,7 +122,7 @@
     {
       "key": "parte-1",
       "title": "Parcelas são um compromisso",
-      "objective": "Juntar as parcelas, comparar o total com o preço à vista e reconhecer que parcelar é um compromisso com datas.",
+      "objective": "Juntar as parcelas, comparar o total com o preço para pagar hoje e reconhecer que parcelar é um compromisso com datas.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -136,7 +136,7 @@
     {
       "key": "parte-2",
       "title": "O mesmo dinheiro compra a mesma coisa?",
-      "objective": "Ver que, quando o preço sobe, o mesmo dinheiro compra menos e perceber que um preço sozinho não mostra a inflação.",
+      "objective": "Ver que, quando o preço sobe, o mesmo dinheiro compra menos e conhecer a palavra inflação.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

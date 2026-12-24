@@ -283,7 +283,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('FAM-17: original start receipt is ato
   }, 15_000)
 
   for (const catalog of [false, true])
-    test(`replay and real 30/90 end: ${catalog ? 'digital catalogue source' : 'explicit library source'}`, async () => {
+    test(`replay and end of coverage: ${catalog ? 'digital catalogue source' : 'explicit library source'}`, async () => {
       const { kid, start } = await fixture(true, catalog)
       const originalTime = h.now(),
         sourceEnd = originalTime.getTime() + 2 * DAY
@@ -312,6 +312,25 @@ describe.skipIf(!accessRightsDatabaseUrl)('FAM-17: original start receipt is ato
               eq(accessGrants.sourceKind, 'work_continuity'),
             ),
           )
+        if (catalog) {
+          expect(grants).toHaveLength(0)
+          const [attempt] = await h.db
+            .select()
+            .from(activityAttempts)
+            .where(eq(activityAttempts.profileId, kid.profileId))
+          expect(attempt).toBeDefined()
+          expect(
+            (
+              await h.call(
+                h.studentHeaders(kid),
+                'GET',
+                `/members/activity-attempts/${attempt?.id}`,
+              )
+            ).status,
+          ).toBe(403)
+          expect(await h.continuity.runCycle()).toBe(0)
+          return
+        }
         expect(grants.find((item) => item.actions.includes('edit'))?.endsAt?.getTime()).toBe(
           sourceEnd + 30 * DAY,
         )

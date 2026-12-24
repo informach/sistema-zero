@@ -33,19 +33,19 @@
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] A Debinha fez uma pesquisa na família: qual é o seu bicho favorito? [engaging, energetic, conversational voice] Ela desenhou um gráfico. Cada quadradinho é uma pessoa, e embaixo de cada barra está o nome do bicho: cachorro, gato e peixe. [curious] Quantas pessoas responderam à pesquisa? [short pause] [engaging, energetic, conversational voice] Primeiro eu leio o nome de cada barra, para saber o que ela conta. Cada barra conta um bicho diferente. [confident, clear, unhurried voice] Então junto as três: quatro, mais dois, seis, mais um, sete. [pleased, lively voice] Sete pessoas responderam. [upbeat, encouraging voice] Aponte para a barra mais alta e diga o que ela conta. [short pause] Agora clique em Próxima parte.
+[upbeat, welcoming voice] A Debinha fez uma pesquisa na família: qual é o seu bicho favorito? [engaging, energetic, conversational voice] Ela desenhou um gráfico. Cada quadradinho é uma pessoa, e embaixo de cada barra está o nome do bicho: cachorro, gato e peixe. [curious] Quantas pessoas responderam à pesquisa? [short pause] [engaging, energetic, conversational voice] Primeiro eu leio o nome de cada barra, para saber o que ela conta. Cada barra conta um bicho diferente. [confident, clear, unhurried voice] Então junto as três: quatro, mais dois, seis, mais um, sete. [pleased, lively voice] Sete pessoas responderam. [upbeat, encouraging voice] Aponte para a barra mais alta e diga o que ela conta. [short pause] [pleased, lively voice] É a do cachorro: quatro pessoas! [upbeat, encouraging voice] Agora clique em Próxima parte.
 ```
 
 ## Parte 2 · Só muda a barra que mudou
 
 **Clipe:** `video-8-ideia-1`
 
-**Na tela:** No "A vovó chegou para o almoço e também respondeu à pesquisa da Debinha: o bicho favorito dela é o gato.", o gráfico da pesquisa na mesa; um retrato desenhado da vovó com um gato aparece ao lado. Helena à esquerda. No "Qual barra do gráfico vai mudar?", pausa de 3 s: nada se mexe. No "Só a barra do gato ganha um quadradinho.", um quadradinho novo sobe na barra do gato; as outras ficam paradas. No "E o total passa de sete para oito: chegou uma pessoa.", o 7 vira 8. No "Quando chega um dado novo, leia o nome e mude só a barra dele.", o gráfico parado; a Debinha comemora. No "Agora é a sua vez, com um gráfico de frutas: maçã, banana e uva.", fusão para o palco do jogo da aula 8: as três barras de frutas. No "Quantas frutas o gráfico conta ao todo?", pausa de 3 s: as barras paradas, sem total.
+**Na tela:** No "O nome embaixo da barra diz o que ela conta.", o desenho da ideia da parte 1, pequeno, ao lado da Helena. No "A vovó chegou para o almoço e também respondeu à pesquisa da Debinha: o bicho favorito dela é o gato.", o gráfico da pesquisa na mesa; um retrato desenhado da vovó com um gato aparece ao lado. Helena à esquerda. No "Qual barra do gráfico vai mudar?", pausa de 3 s: nada se mexe. No "Só a barra do gato ganha um quadradinho.", um quadradinho novo sobe na barra do gato; as outras ficam paradas. No "E o total passa de sete para oito: chegou uma pessoa.", o 7 vira 8. No "Quando chega um dado novo, leia o nome e mude só a barra dele.", o gráfico parado; a Debinha comemora. No "Agora é a sua vez, com um gráfico de frutas: maçã, banana e uva.", fusão para o palco do jogo da aula 8: as três barras de frutas. No "Quantas frutas o gráfico conta ao todo?", pausa de 3 s: as barras paradas, sem total.
 
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] A vovó chegou para o almoço e também respondeu à pesquisa da Debinha: o bicho favorito dela é o gato. [curious] Qual barra do gráfico vai mudar? [short pause] [engaging, energetic, conversational voice] Só a barra do gato ganha um quadradinho. A do cachorro e a do peixe continuam iguais, porque ninguém novo escolheu esses bichos. [pleased, lively voice] E o total passa de sete para oito: chegou uma pessoa. [engaging, energetic, conversational voice] Quando chega um dado novo, leia o nome e mude só a barra dele. [upbeat, encouraging voice] Agora é a sua vez, com um gráfico de frutas: maçã, banana e uva. [curious] Quantas frutas o gráfico conta ao todo? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
+[thoughtful] O nome embaixo da barra diz o que ela conta. [upbeat, welcoming voice] A vovó chegou para o almoço e também respondeu à pesquisa da Debinha: o bicho favorito dela é o gato. [curious] Qual barra do gráfico vai mudar? [short pause] [engaging, energetic, conversational voice] Só a barra do gato ganha um quadradinho. A do cachorro e a do peixe continuam iguais, porque ninguém novo escolheu esses bichos. [pleased, lively voice] E o total passa de sete para oito: chegou uma pessoa. [engaging, energetic, conversational voice] Quando chega um dado novo, leia o nome e mude só a barra dele. [upbeat, encouraging voice] Agora é a sua vez, com um gráfico de frutas: maçã, banana e uva. [curious] Quantas frutas o gráfico conta ao todo? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 ```
 
 ## Faça você
@@ -55,7 +55,7 @@ Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento
 1. **Como no vídeo:** Quantas frutas há ao todo? Toque em cada barra para juntar. Rever: “No vídeo: primeiro eu leio o nome de cada barra, para saber o que ela conta.”
 2. **Agora outro caso:** Qual barra vai mudar com as frutas que chegaram? Toque nela. Rever: “No vídeo: quando chega um dado novo, leia o nome e mude só a barra dele.”
 
-**Verificação da apostila:** As medidas são 4, 6 e 11. Qual é a mediana? Referência para quem acompanha: Os valores estão em ordem; a mediana é o central.
+**Verificação da apostila:** Numa pesquisa, 4 pessoas escolheram cachorro, 6 escolheram gato e 3 escolheram peixe. Quantas pessoas responderam? Referência para quem acompanha: Junte as três barras: 4, mais 6, mais 3 dá 13.
 
 **Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
 

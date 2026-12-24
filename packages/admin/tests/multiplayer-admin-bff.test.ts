@@ -28,6 +28,8 @@ describe('MP-48: o proxy do Admin só passa as operações cadastradas', () => {
     expect(multiplayerAdminRouteAllowed('DELETE', ['reports', REPORT])).toBe(false)
     expect(multiplayerAdminRouteAllowed('GET', ['usage'])).toBe(true)
     expect(multiplayerAdminRouteAllowed('GET', ['usage', 'extra'])).toBe(false)
+    expect(multiplayerAdminRouteAllowed('GET', ['capacity'])).toBe(true)
+    expect(multiplayerAdminRouteAllowed('POST', ['capacity'])).toBe(false)
     expect(multiplayerAdminRouteAllowed('GET', ['..', 'internal'])).toBe(false)
   })
 
@@ -279,5 +281,65 @@ describe('MP-48: busca por nome e uso sem as contas de teste, no servidor', () =
     const down = setup('staff', emptyRooms, { testAccounts: async () => ({ error: 'fora' }) })
     expect((await down.call('GET', 'usage')).status).toBe(503)
     expect(down.calls).toEqual([])
+  })
+})
+
+describe('MP-54: a capacidade e o custo pelo BFF', () => {
+  const capacity = {
+    activeRooms: 21,
+    basis: 'provisional',
+    certifiedRooms: null,
+    openRooms: 4,
+    utilization: 0.1905,
+    level: 'normal',
+    nodes: [{ code: 'abcdef01', state: 'ready', rooms: 4, slots: 32, self: true }],
+    nodesKnown: true,
+    refusalsLast24h: [],
+    cost: {
+      month: '2026-12',
+      since: '2026-12-24T10:00:00.000Z',
+      measured: {
+        cpuSeconds: 120,
+        memoryGbSeconds: 3600,
+        egressBytes: 1000,
+        journalBytes: 10,
+        journalWrites: 1,
+        logBytes: 5,
+      },
+      roomHours: 1.5,
+      components: [{ component: 'memory', usd: 0.0139, brl: 0.0784 }],
+      totalBrl: 0.08,
+      projectedMonthBrl: 2.4,
+      budgetBrl: 100,
+      budgetUse: 0.0008,
+      budgetLevel: 'normal',
+      tariffs: {
+        checkedOn: '2026-12-24',
+        usdBrl: 5.6568,
+        sources: ['https://docs.railway.com/reference/pricing/plans'],
+      },
+    },
+    generatedAt: '2026-12-24T12:00:00.000Z',
+  }
+
+  test('lê sem consulta e sem tirar contas de teste (capacidade é física)', async () => {
+    const s = setup('staff', () => ({ status: 200, body: capacity }))
+    const response = await s.call('GET', 'capacity')
+    expect(response.status).toBe(200)
+    expect(await response.json()).toEqual(capacity)
+    expect(s.calls).toEqual([
+      { path: '/multiplayer/v1/admin/capacity', method: 'GET', body: undefined, query: {} },
+    ])
+  })
+
+  test('resposta fora do contrato não chega à tela; quem não é da equipe nem chega ao serviço', async () => {
+    const bad = setup('staff', () => ({
+      status: 200,
+      body: { ...capacity, nodes: [{ ...capacity.nodes[0], code: ROOM }] },
+    }))
+    expect((await bad.call('GET', 'capacity')).status).toBe(502)
+    const customer = setup('customer', () => ({ status: 200, body: capacity }))
+    expect((await customer.call('GET', 'capacity')).status).toBe(403)
+    expect(customer.calls).toEqual([])
   })
 })

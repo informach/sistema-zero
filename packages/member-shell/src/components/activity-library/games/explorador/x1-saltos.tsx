@@ -119,7 +119,7 @@ function Reta({
     const chegadas = [...cadeia, novo]
     if (chegadas.length === pulos) return decide({ ...play, chegadas })
     onPlay({ ...play, chegadas })
-    onSay(`Mais ${salto}: chegou no ${novo}. É o ${chegadas.length + 1}º termo.`)
+    onSay(`Mais ${salto}: chegou no ${novo}. É o ${chegadas.length + 1}º número.`)
   }
   function solta(n: number) {
     if (parado || feitos || n === pos) return
@@ -149,7 +149,7 @@ function Reta({
             // biome-ignore lint/suspicious/noArrayIndexKey: as casas dos termos, na ordem
             key={i}
             role="img"
-            aria-label={`${i + 1}º termo: ${tem ? n : 'vazio'}`}
+            aria-label={`${i + 1}º número: ${tem ? n : 'vazio'}`}
             className={cn('flex flex-col items-center justify-center', ultimo && 'fg-pop')}
             style={{
               ...em(76 + i * 136, 24, 120, 100),
@@ -161,7 +161,7 @@ function Reta({
             }}
           >
             <span style={{ ...NUNITO, fontSize: 17, color: X1_COR.cinzaTexto }}>
-              {i + 1}º termo
+              {i + 1}º número
             </span>
             <span
               style={{
@@ -351,7 +351,7 @@ function Reta({
       {pergunta ? (
         <>
           <Rotulo left={206} top={428}>
-            {termos}º termo?
+            {termos}º número?
           </Rotulo>
           <CartasX1
             opcoes={config.cartas ?? []}

@@ -8,6 +8,8 @@ O preparatório de **matemática olímpica** reúne cursos, bibliotecas interati
 
 [Criação de Jogos](criacao-de-jogos/README.md): oito cursos na Cena Viva, do primeiro bloco ao jogo com o próprio desenho, com quizzes ilustrados. Serve a quem começa hoje e a quem veio da Faísca. Os roteiros e as cenas dos vídeos estão prontos; a gravação ainda não começou.
 
+[Alinhamento com o Guia, a BNCC e as olimpíadas](ALINHAMENTO.md)
+
 [Todos os postos](../README.md)
 
 ## Curso de Computação · O clube das invenções

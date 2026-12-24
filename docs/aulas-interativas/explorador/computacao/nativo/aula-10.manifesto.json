@@ -38,7 +38,7 @@
                 "config": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "capa",
-                  "historia": "No fim da feira, todas as garrafinhas foram parar na caixa de achados e perdidos. São todas parecidas! “Cadê a minha garrafinha no meio de tantas?” Como a Debinha vai achar a dela? Pela etiqueta, que tem o nome dela e um desenho de borboleta. Com as criações no computador acontece a mesma coisa. Quando você salva um desenho, dá um nome para ele. Depois, mesmo que os arquivos troquem de lugar na pasta, é pelo nome que você encontra o seu. Olha: o Dedé misturou as garrafinhas de propósito. Aponte a garrafinha da Debinha. E pense: se você salvasse um desenho seu hoje, que nome você daria? Guarde essa ideia, porque daqui a pouco é você quem vai salvar a capa da feira e abrir de novo.",
+                  "historia": "No fim da feira, todas as garrafinhas foram parar na caixa de achados e perdidos. São todas parecidas! “Cadê a minha garrafinha no meio de tantas?” Dá para achar pela etiqueta, que tem o nome da Debinha e um desenho de borboleta. Com as criações no computador acontece a mesma coisa. Quando você salva um desenho, dá um nome para ele. Depois, mesmo que os arquivos troquem de lugar na pasta, é pelo nome que você encontra o seu. Olha: o Dedé misturou as garrafinhas de propósito. Aponte a garrafinha da Debinha. A da borboleta! Ela mudou de lugar, e a etiqueta foi junto. E, se você salvasse um desenho seu hoje, que nome você daria? Um nome bom conta o que tem lá dentro, como foguete azul ou gato dormindo.",
                   "titulo": "O nome na garrafinha",
                   "depois": "Abra a capa que você salvou."
                 },
@@ -64,7 +64,7 @@
                 "config": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "edicao",
-                  "historia": "A Debinha desenhou um gato para o convite da feira e gostou muito. Só que agora ela quer colocar um chapéu de festa no gato, e também quer guardar o desenho do jeito que estava. Como fazer as duas coisas? “Eu desenharia o chapéu direto no gato e pronto!” Aí o gato de antes ia sumir, Zappy. Ela faz uma cópia. O original fica guardado, quietinho, e a mudança vai só para a cópia. É como fazer uma cópia de um desenho na impressora da escola e colorir só a cópia. Agora a Debinha tem duas versões: o gato de antes e o gato com chapéu. Aponte a versão nova. E pense: se ela quiser mostrar o desenho de antes amanhã, ele ainda existe? Agora é a sua vez: salve uma capa e abra de novo pelo nome e, depois, faça uma cópia nova de um convite.",
+                  "historia": "Com um nome, a gente acha o que guardou. A Debinha desenhou um gato para o convite da feira e gostou muito. Só que agora ela quer colocar um chapéu de festa no gato, e também quer guardar o desenho do jeito que estava. “Eu desenharia o chapéu direto no gato e pronto!” Aí o gato de antes ia sumir, Zappy. Ela faz uma cópia. O original fica guardado, quietinho, e a mudança vai só para a cópia. É como fazer uma cópia de um desenho na impressora da escola e colorir só a cópia. Agora a Debinha tem duas versões: o gato de antes e o gato com chapéu. Aponte a versão nova. A do chapéu! E, se amanhã ela quiser o gato de antes, ele ainda existe? Existe, sim! O original continua do jeitinho que estava. Agora é a sua vez! Escolha uma capa para salvar.",
                   "titulo": "A cópia nova",
                   "depois": "Agora abra o desenho com a sua mudança."
                 },

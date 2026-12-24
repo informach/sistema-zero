@@ -13,11 +13,11 @@ const marcacao = bio.slice(0, bio.indexOf('<style>'))
 describe('a página da bio', () => {
   test('três botões, o principal primeiro, medidos pelo id de analytics', () => {
     const ids = [...marcacao.matchAll(/data-analytics-id="([^"]+)"/g)].map((m) => m[1])
-    expect(ids).toEqual(['bio-guia-pais-presente', 'bio-desafio-kids', 'bio-desafio-adulto'])
+    expect(ids).toEqual(['bio-guia-pais-presente', 'bio-assinatura-kids', 'bio-desafio-adulto'])
     expect(marcacao.match(/class="bio-botao[ "]/g)?.length).toBe(3)
     expect(marcacao).toContain('class="bio-botao bio-botao--principal"')
     expect(marcacao.indexOf('bio-botao--principal')).toBeLessThan(
-      marcacao.indexOf('bio-desafio-kids'),
+      marcacao.indexOf('bio-assinatura-kids'),
     )
     // A atribuição da visita vai inteira no lugar das UTMs da bio, sem misturar.
     expect(bio).toContain("funnelLinkWithAttribution('/', Astro.url) !== '/'")
@@ -26,18 +26,18 @@ describe('a página da bio', () => {
     )
   })
 
-  test('os links: o presente pela campanha do guia e as duas ofertas do Desafio, com as UTMs', () => {
+  test('os links: o presente pela campanha do guia e a assinatura familiar e o Desafio adulto, com as UTMs', () => {
     const utm = (campanha: string, botao: string) =>
       `utm_source=instagram&utm_medium=bio&utm_campaign=${campanha}&utm_content=${botao}`
     expect(bio).toContain("utm('transformando-o-vilao-em-aliado', 'guia-pais-presente')")
     expect(bio).toContain('`/i/vilao-em-aliado?${')
-    expect(bio).toContain('`/kids/desafio-primeiro-jogo/oferta?${')
+    expect(bio).toContain('`/kids/familia?${')
     expect(bio).toContain('`/pro/desafio-primeiro-jogo/oferta?${')
-    expect(bio).toContain("utm('desafio-primeiro-jogo', 'desafio-kids')")
+    expect(bio).toContain("utm('familia', 'assinatura-kids')")
     expect(bio).toContain("utm('desafio-primeiro-jogo-adulto', 'desafio-adulto')")
     expect(utm('a', 'b')).toBe('utm_source=instagram&utm_medium=bio&utm_campaign=a&utm_content=b')
-    expect(bio).toContain(
-      '`utm_source=instagram&utm_medium=bio&utm_campaign=${campanha}&utm_content=${botao}`',
+    expect(bio).toMatch(
+      /utm_source=instagram&utm_medium=bio&utm_campaign=\$\{campanha\}&utm_content=\$\{botao\}/,
     )
     expect(marcacao).not.toMatch(/data-checkout-cta|\/checkout/)
   })
@@ -51,9 +51,9 @@ describe('a página da bio', () => {
       'Para você, mãe ou pai',
       'Guia Transformando o vilão em aliado',
       'Aulas curtas em vídeo para a tela trabalhar a favor do desenvolvimento do seu filho.',
-      'Para o seu filho, de 5 a 17 anos',
-      'Desafio do Primeiro Jogo',
-      'Ele cria o primeiro jogo dele em casa. Abaixo de 9 anos, com você junto.',
+      'Para a família',
+      'Sistema Zero Kids e Família',
+      'Uma assinatura inclui os cursos e as bibliotecas do Kids e os cursos para responsáveis.',
       'Para você, com 18 anos ou mais',
       'Desafio do Primeiro Jogo para adultos',
       'Para quem sempre quis criar o próprio jogo.',

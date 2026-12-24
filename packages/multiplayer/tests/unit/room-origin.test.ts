@@ -13,7 +13,7 @@ import type {
 import { RoomRefusal } from '../../src/domain/room-refusal'
 import { RoomOriginRouter } from '../../src/infrastructure/origin/room-origin.router'
 import { ConstructionTeamPolicy } from '../../src/infrastructure/policy/construction-team.policy'
-import { publicationRequest } from '../helpers/room-service'
+import { publicationRequest, testCapacity } from '../helpers/room-service'
 
 /** Um banco que nunca conecta: as recusas daqui acontecem antes de qualquer consulta. */
 const unreachable = drizzle(postgres('postgres://ninguem@127.0.0.1:9/nenhum', { max: 1 }))
@@ -52,6 +52,7 @@ class RecordingResolver implements RoomOriginResolver {
 
 function service(resolver: RoomOriginResolver) {
   return new RoomService({
+    capacity: testCapacity(),
     db: unreachable,
     policy: new ConstructionTeamPolicy(),
     origins: resolver,

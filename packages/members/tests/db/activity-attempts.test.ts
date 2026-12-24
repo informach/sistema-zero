@@ -19,6 +19,7 @@ import {
   activityAttempts,
   attemptProjectRevisions,
   coinEvents,
+  entitlements,
   participationEvidence,
   xpEvents,
 } from '../../src/infrastructure/persistence/drizzle/schema'
@@ -101,6 +102,104 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-11: player de atividades no Postgr
       state: string
       completedAt: string | null
     }
+
+  for (const sourceKind of ['manual', 'subscription', 'payment'] as const) {
+    test(`oferta Kids completa (${sourceKind}): mapa, ficha, início, retomada e fim da vigência`, async () => {
+      const kid = h.child()
+      const now = h.now()
+      const id = randomUUID(),
+        productId = randomUUID(),
+        offerId = randomUUID()
+      const headers = h.studentHeaders(kid)
+      const path = `/members/activity-libraries/${libraryId()}`
+      const get = (url: string) => h.call(headers, 'GET', url)
+      const sheet =
+        '/members/activities/' +
+        published.activity.revision.activityId +
+        '/revisions/' +
+        revisionId()
+      const subscription = sourceKind === 'subscription'
+      const end = new Date(now.getTime() + 30_000)
+      const snapshot = {
+        productId,
+        offerId,
+        offerSlug: subscription
+          ? 'comunidade-dos-criadores-mensal'
+          : 'comunidade-dos-criadores-anual',
+        accessType: 'all_kids_courses' as const,
+        sku: 'todos-os-cursos-kids',
+        name: 'Cursos Kids',
+        kind: 'course',
+        courseRef: null,
+        fulfillment: null,
+        resolvedAt: now.toISOString(),
+      }
+      await h.db.insert(entitlements).values({
+        id,
+        productId,
+        offerId,
+        userId: kid.userId,
+        productKind: 'course',
+        accessType: snapshot.accessType,
+        courseRef: null,
+        status: 'active',
+        sourceKind,
+        sourceId: randomUUID(),
+        subscriptionId: subscription ? randomUUID() : null,
+        snapshot,
+        grantedAt: now,
+        expiresAt: sourceKind === 'manual' ? null : end,
+        idempotencyKey: id,
+        createdAt: now,
+        updatedAt: now,
+      })
+      try {
+        if (sourceKind === 'manual') {
+          for (const patch of [
+            { offerSlug: 'outra-oferta' },
+            { offerSlug: 'comunidade-dos-criadores-adulto-anual' },
+            { accessStartsAt: end.toISOString() },
+            { offerId: randomUUID() },
+          ]) {
+            await h.db
+              .update(entitlements)
+              .set({ snapshot: { ...snapshot, ...patch } })
+              .where(eq(entitlements.id, id))
+            expect((await get(`${path}/access`)).status).toBe(403)
+          }
+          await h.db.update(entitlements).set({ snapshot }).where(eq(entitlements.id, id))
+        }
+        expect((await get(`${path}/activities`)).status).toBe(200)
+        expect((await get(sheet)).status).toBe(200)
+        const card = await get(`${path}/access`)
+        expect(card.status).toBe(200)
+        const key = String(card.body.libraryLicenseId)
+        const listed = LearnerLibraryPageSchema.parse(
+          (await get('/members/activity-libraries')).body,
+        )
+        expect(listed.items.find((x) => x.libraryId === libraryId())?.libraryLicenseId).toBe(key)
+        expect((await start(h.child(), key)).status).toBe(403)
+        const started = await start(kid, key)
+        expect(started.status).toBe(200)
+        expect(attemptOf(started.body)).toMatchObject({
+          origin: { kind: 'family_library', libraryLicenseId: key },
+        })
+        const route = `/members/activity-attempts/${attemptOf(started.body).id}`
+        expect((await get(route)).status).toBe(200)
+        if (subscription) h.setNow(end)
+        else
+          await h.db
+            .update(entitlements)
+            .set({ status: 'revoked', revokedAt: now })
+            .where(eq(entitlements.id, id))
+        expect((await get(`${path}/access`)).status).toBe(403)
+        expect((await get(sheet)).status).toBe(403)
+        expect((await get(route)).status).toBe(403)
+      } finally {
+        h.setNow(now)
+      }
+    })
+  }
 
   for (const family of [true, false])
     test(`estudo da equipe ${family ? 'com' : 'sem'} família abre a ficha e conserva o progresso individual sem criar concessão comercial`, async () => {

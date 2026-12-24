@@ -4,6 +4,8 @@ Curso **Descobrindo o dinheiro**, preparatório da OLITEF para os Anos Iniciais 
 
 Todas as correções abaixo já estão na fonte e nos derivados regenerados. Os ids de clipe, os slugs, as treze aulas, os dois clipes por aula, os tópicos da matriz (MA01 a MA03) e as 26 cenas da atividade, com os mesmos números e as mesmas respostas, continuam os mesmos.
 
+> **Atualização de 24/12/2026.** O curso passou por uma segunda revisão, com as decisões da Faísca. Ela tirou o que ainda estava acima dos 7 e 8 anos nas aulas 4 a 12. Onde o texto abaixo cita Selic, Copom, PIB, CDI, IPCA, CDB, FGC, B3, Ibovespa ou porcentagem, ele conta a revisão anterior; o que vale hoje está em [Revisão de 24/12/2026](#revisão-de-24122026).
+
 ## O curso como um todo
 
 **O que já era forte e ficou.** A sequência da matriz é boa e cobre os três macrotemas da prova: dinheiro e troca, escolher e anotar, comparar e planejar, metade e desconto, juros, parcelas e inflação, notícias da economia, poupar e liquidez, renda fixa, poupança e Tesouro, quem deve e quem protege, ações e bolsa, ler com calma. As fichas atravessam o curso como unidade concreta. O Faça você retoma o vídeo em Como no vídeo e varia em Agora outro caso, com o quadro e a legenda sempre à vista, e o servidor confere os dois momentos sem expor a solução. Várias falas já começavam numa situação ("Está chovendo na Vila", "Hoje a Vila acordou cedo") e algumas tinham uma boa surpresa ("Feche os olhos por um instante").
@@ -180,7 +182,7 @@ Decisão de 22/12/2026: nos vídeos, o Zappy, o Dedé e a Debinha falam com a pr
 
 - **Zappy, nove clipes (1.1, 2.2, 3.1, 4.1, 5.1, 6.2, 7.1, 10.1 e 13.1).** A abertura do curso (1.1): a Helena se apresenta, o Zappy diz uma frase, ela conta as três coisas que a criança vai fazer e termina em "Vamos começar?". Nos outros clipes, uma dúvida curta ou o engano comum de um exemplo do próprio vídeo, que a cena desfaz; nunca a pergunta que passa a vez nem o caso do Faça você. A Helena responde pelo nome na frase seguinte.
 - **Dedé (3.2, 4.2 e 8.2) e Debinha (2.1, 6.1, 7.2, 9.2 e 12.1).** Uma frase curta cada, com a própria voz, no máximo um clipe por aula e nunca no clipe do Zappy, na abertura ou na pausa: 2.1 “Eu quero a bola nova!”; 3.2 “Toda semana eu vou guardar mais duas fichas!”; 4.2 “Oba, o carrinho ficou mais barato!”; 6.1 “Três fichas por semana é pouquinho!”; 7.2 “Minha bicicleta ficou novinha!”; 8.2 “Oba, amanhã tem passeio!”; 9.2 “Parece sopa de letrinhas!”; 12.1 “Agora eu sou dona da sorveteria!”. O que querem, sentem ou estão fazendo, ou uma opinião que a cena confere, até 10 palavras.
-- **Fonte e conferência.** As falas estão na fonte (`aplicar_revisao_20261222.py` e `roteiros/curso.json`) e nas linhas de cena (`gerar_storyboards.py`, com `voz`, `zappy` e, quando a frase não é alegre, `tom`); a âncora no `cenas.json` é a frase inteira, com `pose: falando`. Os lotes `vozes/zappy-videos`, `dede-videos` e `debinha-videos.elevenlabs.txt` saem do `gerar_storyboards.py`. O `conferir.py` chama `conferir_zappy` e `conferir_criancas` (`zappy_no_video.py`) em todos os clipes. Duração estimada: 1632 s.
+- **Fonte e conferência.** As falas estão na fonte (`roteiros/curso.json`) e nas linhas de cena (`gerar_storyboards.py`, com `voz`, `zappy` e, quando a frase não é alegre, `tom`); a âncora no `cenas.json` é a frase inteira, com `pose: falando`. Os lotes `vozes/zappy-videos`, `dede-videos` e `debinha-videos.elevenlabs.txt` saem do `gerar_storyboards.py`. O `conferir.py` chama `conferir_zappy` e `conferir_criancas` (`zappy_no_video.py`) em todos os clipes. Duração estimada: 1632 s.
 
 ## O que só a gravação e o teste com crianças confirmam
 
@@ -195,6 +197,39 @@ Os textos do Faça você (`roteiros/faca-voce.json`) passaram pela régua da Fa�
 - **Depois.** Uma pergunta, sem a resposta dentro: "Saiu o sol. No treino falta uma bola. O que ajuda agora?" virou "Saiu o sol, e a bola do time furou. O que faz falta agora?"; "Para dobrar de novo, qual grupo você juntaria às 8 fichas da segunda linha?" virou "Na próxima rodada, quanto entra na linha que dobra?".
 - **Rever.** Antes repetia o gesto inteiro e a consulta que já está na tela ("Toque numa ficha para mudar de lado. Toque de novo para devolver. Livro por 3 fichas. Debinha trouxe 5."). Agora lembra o vídeo em uma frase, sem a resposta do momento, e fecha com o gesto: "Debinha pagou o livro com fichas, uma de cada vez. Toque numa ficha para mudar de lado."
 - **Consulta.** Duas ficaram mais curtas, com a leitura do Ouvir junto: a do PIB (cena 14), "O PIB soma os produtos e os serviços feitos num lugar, num tempo.", e a dos cartões de preços e juros (cena 18), sem o "Consulte aqui.".
-- **Fonte.** O `aplicar_revisao_20261222.py` acompanha a dica nova da cena 3 ("Pense no que o time usa no treino."): rodado de novo, ele continua passando.
 - **Cena 22 (aula 11, "Agora outro caso").** Os cartões traziam a resposta no rótulo ("CDB coberto", "Depósito cooperativo coberto"). Agora são "CDB", "Ação" e "Depósito na cooperativa", e a criança os separa pela legenda, que fala do mesmo escudo do vídeo: "Nesta história, o escudo vale para o CDB e para o depósito na cooperativa. A ação fica de fora." Os grupos viraram "Com o escudo" e "Sem o escudo", e as respostas, "Sim, basta o nome" e "Não, é preciso ver as regras". A explicação final ficou na medida dos 7 e 8 anos, sem "instituição" e "condições". Número de cartões, respostas e gabarito não mudaram. CDB, FGC e cooperativa entram na faixa como nomes que o vídeo da aula 11 apresenta (o escudo com regras); a atividade não exige saber o que são, só ler a legenda.
 - **Cena 20 (aula 10, "Agora outro caso").** O título de renda por 20 anos só aparece no Faça você, e de propósito: o vídeo ensina com o Educa Mais e diz que "outros pagam por mais tempo"; a atividade aplica a ideia a outro título, e a legenda traz tudo o que a criança precisa (o objetivo e os anos de cada um). Os nomes passaram a "Educa Mais" e "Renda Mais", como o vídeo fala e como a voz lê; antes eram "Educa+" e "RendA+".
+
+## Revisão de 24/12/2026
+
+Terceira leitura do curso, com três réguas: o Guia de Perfis Pedagógicos (Explorador), o [contrato das aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md) e o que ficou decidido na Faísca.
+
+**O que mudou**
+
+1. **Nada de sigla, taxa ou porcentagem.** O Guia pede para não exigir terminologia técnica nesta faixa. Saíram Selic, Copom, PIB, CDI, IPCA, IGP-M, CDB, debênture, FGC, B3, Ibovespa, prefixado e 50%. A ideia de cada aula ficou, numa história da Vila. O número já decidido e o que pode mudar estão nos bilhetes da bola; o índice virou o placar do time; a proteção virou um escudo com regras, como o capacete que protege a cabeça e não o joelho.
+2. **Título que a criança entende.** Seis aulas mudaram de nome: "Parcelas e preços que mudam", "Ler uma notícia", "Guardar para usar depois", "Combinados e números", "Poupança e empréstimo ao governo" e "Quem devolve e quem protege".
+3. **A pergunta é respondida na cena.** Pergunta, pausa, resposta mostrada. Só a resposta do Faça você fica para a criança.
+4. **A parte 2 lembra a parte 1 em uma frase** e termina com "Agora é a sua vez!" e a primeira ação da atividade.
+5. **Pausa de brincar.** Quando a fala pede dedos, dedo na seta ou mão de pare, a Helena e quem está em cena fazem junto (sete clipes). Nas outras pausas ninguém aponta a resposta.
+6. **Vídeo e atividade com o mesmo exemplo e a mesma palavra.** O Faça você, as dicas, o Rever, as falas do Zappy, a prova final e o apoio do adulto acompanham os vídeos novos.
+7. **Vila das Moedas.** O "Assista à parte de vídeo…" das missões cita os títulos de agora.
+
+**A ideia de cada aula, hoje**
+
+| Aula | Clipe 1 | Clipe 2 |
+| --- | --- | --- |
+| 1 · Dinheiro, troca e Pix | A troca trava; com fichas, dá para comprar o livro | O Pix muda o dinheiro de conta |
+| 2 · Escolher e anotar | A capa vem primeiro na chuva, e a bola pode esperar | O que entrou, o que saiu e o saldo |
+| 3 · Comparar e planejar | O preço com a entrega junto | Quanto falta e em qual semana |
+| 4 · Metade e desconto | Duas partes iguais; a metade muda com o todo | O que se paga e o que saiu do preço |
+| 5 · O tempo e os juros | Uma ficha de juro por rodada | A bola de neve |
+| 6 · Parcelas e preços que mudam | Parcela é um compromisso; vale somar tudo | O mesmo dinheiro compra menos maçãs |
+| 7 · Ler uma notícia | O que mudou, o que ficou igual e quem decidiu | O que foi feito hoje e o que já existia |
+| 8 · Guardar para usar depois | O cofrinho guarda, mas não fabrica fichas | A caixa que abre no dia certo |
+| 9 · Combinados e números | O número decidido e o que pode mudar | O número conta um preço ou um empréstimo |
+| 10 · Poupança e empréstimo ao governo | Poupar e poupança; o dia do rendimento | Seguir a seta até o governo |
+| 11 · Quem devolve e quem protege | Empréstimo ou pedacinho da empresa | O escudo com regras |
+| 12 · Ser dono de um pedacinho | O preço pode subir ou cair, sem promessa | A feira é um lugar; o placar é um número |
+| 13 · Ler com calma e conferir | Frete, pressa e pedido de senha | A pergunta muda, o desenho não |
+
+**O que continua para depois.** A apostila em HTML, PDF e Word sai do workflow `olitef-review`, e o conteúdo dela já está atualizado na fonte. As vozes e os vídeos ainda não foram gravados. As missões da Vila das Moedas são outra biblioteca e ainda usam alguns nomes técnicos, como renda fixa.

@@ -38,7 +38,7 @@
                 "config": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "entrega",
-                  "historia": "No clube, a gente brinca de robô: o Dedé é o robô, e ele faz exatamente o que mandam, nem mais nem menos. “Robô, anda um pouquinho!” E olha só o que aconteceu: ele foi andando até bater na parede! É que um pouquinho não diz quanto. Por isso o robô do clube só entende setas, e cada seta vale uma casa do chão. A ponta da seta mostra para onde ele vai. Agora o Dedé quer chegar à cesta de bolas. Com o dedo no ar, mostre o caminho que você faria, uma casa de cada vez. Repare: o seu caminho começou para o lado ou para a frente? Será que dá para chegar começando pelo outro jeito? Guarde essa ideia, porque daqui a pouco é você quem vai programar a entrega do clube.",
+                  "historia": "No clube, a gente brinca de robô: o Dedé é o robô e faz exatamente o que mandam, nem mais nem menos. “Robô, anda um pouquinho!” E olha só: ele foi andando até bater na parede! Um pouquinho não diz quanto. Por isso o robô do clube só entende setas, e cada seta vale uma casa do chão. A ponta da seta mostra para onde ele vai. Agora o Dedé quer chegar à cesta de bolas. Mostre o caminho com o dedo no ar, junto com a Debinha, uma casa de cada vez. Três casas: duas para a frente e uma para o lado! Será que dá para chegar começando pelo lado? Dá, sim! A ordem das setas mudou, e ele chegou à mesma cesta. Um lugar pode ter mais de um caminho.",
                   "titulo": "Passos de robô"
                 },
                 "solution": {
@@ -66,7 +66,7 @@
                 "config": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "obra",
-                  "historia": "Lembra do robô do clube? Hoje alguém deixou uma caixa de brinquedos bem no meio do chão. A Debinha mostrou as mesmas setas de antes, e o Dedé começou a andar: uma casa, e na segunda, opa, parou na frente da caixa. E agora? “Então eu jogo o plano inteiro fora e começo de novo?” Calma, Zappy, não precisa. A gente segue o plano seta por seta, com o dedo, até achar a primeira que não deu certo. As setas que vieram antes dela funcionaram, então podem ficar. Aponte a seta em que o robô parou. E pense: o que você mudaria, a seta ou a ordem, para ele passar longe da caixa? Agora é a sua vez: leve o robô até a bandeira e, depois, conserte a entrega quando aparecer uma pedra no caminho.",
+                  "historia": "Cada seta leva o robô para a casa do lado ou da frente. Só que hoje alguém deixou uma caixa de brinquedos bem no meio do chão. A Debinha mostrou as mesmas setas de antes, e o Dedé começou a andar: uma casa, e na segunda, opa, parou na frente da caixa. “Então eu jogo o plano inteiro fora e começo de novo?” Calma, Zappy, não precisa. A gente segue o plano seta por seta, com o dedo, até achar a primeira que não deu certo. Aponte a seta em que o robô parou. A segunda! A primeira funcionou e pode ficar. E o que você mudaria para ele passar longe da caixa? Dá para trocar a ordem: depois da primeira casa, ele vai para o lado e só então segue em frente. Chegou à cesta! Agora é a sua vez! Leve o robô até a bandeira com três setas.",
                   "titulo": "A caixa no caminho"
                 },
                 "solution": {

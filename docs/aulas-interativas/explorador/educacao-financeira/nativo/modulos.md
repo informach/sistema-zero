@@ -20,17 +20,17 @@
 
 ### Aula 5. O tempo e os juros
 
-### Aula 6. Compromissos e preços
+### Aula 6. Parcelas e preços que mudam
 
-### Aula 7. Notícias da economia
+### Aula 7. Ler uma notícia
 
-### Aula 8. Poupar com uma finalidade
+### Aula 8. Guardar para usar depois
 
-### Aula 9. Conhecer a renda fixa
+### Aula 9. Combinados e números
 
-### Aula 10. Poupança e títulos públicos
+### Aula 10. Poupança e empréstimo ao governo
 
-### Aula 11. Quem deve e quem protege
+### Aula 11. Quem devolve e quem protege
 
 ### Aula 12. Ser dono de um pedacinho
 

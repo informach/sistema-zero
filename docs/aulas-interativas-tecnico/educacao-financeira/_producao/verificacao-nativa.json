@@ -31,11 +31,11 @@
       "files": [
         {
           "file": "docs/aulas-interativas/explorador/educacao-financeira/avaliacao/simulado.json",
-          "sha256": "5f32a63b879d25ba4a9ec3c34cdd188896836a9fdbc56287a9df31684d7e6628"
+          "sha256": "d07ecce8b122aa74468fa8ad601739383c0aa67e5f1e8d62c1546816f5072433"
         },
         {
           "file": "docs/aulas-interativas/explorador/bibliotecas/educacao-financeira/importacao/educacao-financeira-explorador-avaliacao-parte-01.biblioteca.json",
-          "sha256": "f4c57dea5957c206f51723f86c145af30a9e2229d2a204e8b3a52d4149fc5403"
+          "sha256": "396523b22a16d914130e58c10157c7204ec28cdd2ca8d1e5b407517edcbbf05f"
         }
       ]
     },

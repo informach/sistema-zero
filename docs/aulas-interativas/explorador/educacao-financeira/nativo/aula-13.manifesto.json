@@ -38,7 +38,7 @@
                 "config": {
                   "mechanic": "aula_exp_financas",
                   "cena": 25,
-                  "depois": "Uma mensagem pede sua senha para dar desconto. O que fazer?",
+                  "depois": "Uma mensagem pede a senha de Debinha para dar desconto. O que fazer?",
                   "leituras": [
                     "Mesmo produto em duas lojas. Os valores são de brincadeira, em reais. Qual loja tem o menor custo completo? A ou B.",
                     "Parar e chamar um adulto de confiança ou Enviar a senha."

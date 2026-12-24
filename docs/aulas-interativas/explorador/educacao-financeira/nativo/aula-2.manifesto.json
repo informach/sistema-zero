@@ -6,7 +6,7 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: O que importa nesta escolha?\n\nEscolher entre o que protege agora e o que pode esperar, perceber a força de um anúncio e ver que a situação muda a prioridade.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a02-p01"
+      "plannedVideo": "Título: O que importa nesta escolha?\n\nEscolher entre o que protege agora e o que pode esperar, perceber a força de um anúncio e ver que a situação muda a escolha.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a02-p01"
     },
     {
       "key": "video-2",
@@ -109,7 +109,7 @@
     {
       "key": "parte-1",
       "title": "O que importa nesta escolha?",
-      "objective": "Escolher entre o que protege agora e o que pode esperar, perceber a força de um anúncio e ver que a situação muda a prioridade.",
+      "objective": "Escolher entre o que protege agora e o que pode esperar, perceber a força de um anúncio e ver que a situação muda a escolha.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,

@@ -1,0 +1,101 @@
+{
+  "formatVersion": 1,
+  "measuredAt": "2026-12-24T07:51:35.295Z",
+  "sha": "dec0b568c922bac358788cd6ebd88b72757b48bf",
+  "run": "https://github.com/informach/sistema-zero/actions/runs/51536796500",
+  "machine": {
+    "platform": "linux",
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "cores": 4,
+    "memoryBytes": 16464273408,
+    "bun": "1.3.11"
+  },
+  "kernelHash": "8d3671312581272abae87319061a9b45574074bbf82a8fa6331c4453e0a32480",
+  "settings": {
+    "roomsPerScenario": 8,
+    "playersPerRoom": 4,
+    "hz": 30,
+    "deliveryEveryTicks": 2,
+    "warmupSeconds": 5,
+    "durationSeconds": 45
+  },
+  "scenarios": [
+    {
+      "name": "coop-2d",
+      "rooms": 8,
+      "playersPerRoom": 4,
+      "seconds": 45,
+      "ticks": 10800,
+      "refusedSteps": 0,
+      "refusedInputs": 0,
+      "stepMs": {
+        "p50": 11.883,
+        "p95": 19.141,
+        "p99": 21.954,
+        "max": 27.428
+      },
+      "raw": {
+        "kernelProcesses": 1,
+        "kernelCpuSeconds": 14.27,
+        "serviceCpuSeconds": 31.832,
+        "serviceCpuSecondsWarmup": 4.117,
+        "kernelRssBytes": 216526848,
+        "serviceRssDeltaBytes": 11677696,
+        "egressBytes": 173802099,
+        "journalFrameBytes": 8663943,
+        "checkpointBytes": 1497287,
+        "checkpoints": 64,
+        "irreversibleTicks": 10800
+      },
+      "perRoomHour": {
+        "cpuSeconds": 460.9921081270941,
+        "memoryGbSeconds": 102.6920448,
+        "egressBytes": 1737910900.7981412,
+        "journalBytes": 101605863.7043106,
+        "journalWrites": 112233.11855785476
+      }
+    },
+    {
+      "name": "acao-3d",
+      "rooms": 8,
+      "playersPerRoom": 4,
+      "seconds": 45,
+      "ticks": 10803,
+      "refusedSteps": 0,
+      "refusedInputs": 0,
+      "stepMs": {
+        "p50": 11.3,
+        "p95": 18.775,
+        "p99": 24.393,
+        "max": 31.352
+      },
+      "raw": {
+        "kernelProcesses": 1,
+        "kernelCpuSeconds": 16.87,
+        "serviceCpuSeconds": 37.928,
+        "serviceCpuSecondsWarmup": 4.446,
+        "kernelRssBytes": 220831744,
+        "serviceRssDeltaBytes": 909312,
+        "egressBytes": 239709107,
+        "journalFrameBytes": 8752306,
+        "checkpointBytes": 2385811,
+        "checkpoints": 64,
+        "irreversibleTicks": 10803
+      },
+      "perRoomHour": {
+        "cpuSeconds": 547.5797414327272,
+        "memoryGbSeconds": 99.7834752,
+        "egressBytes": 2395324874.3827133,
+        "journalBytes": 111299103.47496712,
+        "journalWrites": 112189.93108641863
+      }
+    }
+  ],
+  "unit": {
+    "cpuSeconds": 547.5797414327272,
+    "memoryGbSeconds": 102.6920448,
+    "egressBytes": 2395324874.3827133,
+    "journalBytes": 111299103.47496712,
+    "journalWrites": 112233.11855785476
+  }
+}

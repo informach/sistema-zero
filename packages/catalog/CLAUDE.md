@@ -1,7 +1,11 @@
 # CLAUDE.md — @sistemazero/catalog
 
 
-## Vitrine das bibliotecas avulsas (proposta Família, 05/12/2026)
+## Oferta familiar única (24/12/2026)
+
+O Catálogo não vende cursos infantis nem bibliotecas avulsas. A lista de bibliotecas à venda é vazia e a reserva de uma cotação anterior é recusada. O modo histórico existe para reproduzir recibos anteriores nos testes de banco. Ver [regra e roteiro de promoção](../../docs/cursos-avulsos.md).
+
+## Histórico anterior a 24/12/2026 · Vitrine das bibliotecas avulsas (proposta Família, 05/12/2026)
 
 "Avulsos para não assinantes": `POST /catalog/internal/family-prices/libraries` (consumidor de
 checkout, `private, no-store`; borda `catalog-family-price-libraries`, HMAC só do `funnel`) recebe

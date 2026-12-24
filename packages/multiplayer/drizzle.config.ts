@@ -8,6 +8,8 @@ export default defineConfig({
   schema: [
     './src/infrastructure/persistence/drizzle/schema.ts',
     './src/infrastructure/persistence/drizzle/schema-moderation.ts',
+    // MP-54: o consumo medido por hora (capacidade e custo).
+    './src/infrastructure/persistence/drizzle/schema-operations.ts',
   ],
   out: './migrations',
   dialect: 'postgresql',

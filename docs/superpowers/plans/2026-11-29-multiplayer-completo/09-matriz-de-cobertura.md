@@ -128,7 +128,7 @@ O estado abaixo acompanha a implementação autorizada em 29/11/2026. Dependênc
 | MP-51 | Trinta exemplos | 34-44,49,50 | [ ] |
 | MP-52 | Zappy e ajuda | 29,30,51 | [ ] |
 | MP-53 | Artefatos verificáveis | 01,49,50 | [ ] |
-| MP-54 | Métricas/capacidade/custo | 18,24,48 | [ ] |
+| MP-54 | Métricas/capacidade/custo | 18,24,48 | [ ] [Recibo](../../../qa/multiplayer/MP-54-CAPACIDADE-20261224.md): admissão por capacidade global, métricas, custo medido e painel com CI verde; falta, depois do deploy na staging, conferir o consumo por hora com o provedor; capacidade provisória (21) até a MP-58 |
 | MP-55 | Privacidade e abuso | 15,16,19,23,25 | [ ] |
 | MP-56 | Integração e modelos | 13,17,23,25-28 | [ ] |
 | MP-57 | E2E/dispositivos reais | 34-53 | [ ] |

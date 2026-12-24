@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import {
   CREATION_SOURCE_PLANNED_PAUSE,
   isPlannedPauseResponse,
+  MULTIPLAYER_CAPACITY_PLANNED_PAUSE,
   PLANNED_PAUSE_HEADER,
 } from './planned-pause'
 
@@ -25,5 +26,11 @@ describe('pausa planejada (virada, lote V1)', () => {
     expect(isPlannedPauseResponse(response(503, 'hub-report-history'))).toBe(true)
     expect(isPlannedPauseResponse(response(500, 'hub-report-history'))).toBe(false)
     expect(isPlannedPauseResponse(response(503, 'HUB-REPORT-HISTORY'))).toBe(false)
+  })
+
+  test('a capacidade cheia do Multiplayer é recusa de propósito, não falha do serviço', () => {
+    expect(MULTIPLAYER_CAPACITY_PLANNED_PAUSE).toBe('multiplayer-capacity')
+    expect(isPlannedPauseResponse(response(503, MULTIPLAYER_CAPACITY_PLANNED_PAUSE))).toBe(true)
+    expect(isPlannedPauseResponse(response(500, MULTIPLAYER_CAPACITY_PLANNED_PAUSE))).toBe(false)
   })
 })

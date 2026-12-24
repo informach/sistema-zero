@@ -17,7 +17,7 @@ Duração estimada: 45 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 5 | “Dois corações iguais que dão oito: quatro e quatro.” | detalhe | As oito bolinhas se separam em dois grupos de quatro, um embaixo de cada coração. | só a voz da Helena | bilhete | repartir |
 | 6 | “O coração vale quatro, e vale quatro em qualquer lugar do bilhete.” | detalhe | Um 4 aparece dentro de cada coração. | só a voz da Helena | tudo | mostrar o resultado |
 | 7 | “É como um apelido: o desenho é o apelido de um número, e o apelido não muda no meio da conversa.” | proximo (corte) | Desenho de 2 a 3 s: um coração com um crachá escrito 4. | Helena `repouso` (satisfeita) | nada da cena principal | analogia |
-| 8 | “Mostre nos dedos quanto vale um coração.” | detalhe (corte) | Volta ao bilhete; os corações pulsam. **pausa de 3 s** | Helena `escuta` (atencao) | tudo | passar a vez |
+| 8 | “Mostre nos dedos quanto vale um coração.” | detalhe (corte) | Volta ao bilhete; os corações pulsam. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `contar-dedos` (satisfeita), junto com quem assiste | tudo | passar a vez |
 
 **Último quadro:** o bilhete com os dois corações valendo 4 cada, enquanto quem assiste mostra nos dedos.
 
@@ -25,20 +25,21 @@ Duração estimada: 45 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-14-aplicar · Comece pela pista mais simples
 
-Duração estimada: 61 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `quarto-da-debinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-detetive`
+Duração estimada: 65 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `quarto-da-debinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-detetive`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “A Debinha recebeu outro código, com duas pistas.” | conjunto | Debinha no quarto com um bilhete de duas linhas. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `repouso` | bilhete | situar |
-| 2 | “Oba, mais um código para eu descobrir!” | conjunto | Debinha fala, segurando o bilhete com as duas mãos; nada mais se mexe. | Debinha `falando`; Helena `escuta` (satisfeita) | bilhete | mostrar a vontade dela |
-| 3 | “Primeira pista: sol mais sol dá oito.” | detalhe | As duas pistas aparecem no bilhete, uma de cada vez. | só a voz da Helena | bilhete | apresentar as pistas |
-| 4 | “Por qual pista dá para começar?” | detalhe | Nada se mexe. **pausa de 3 s** | Debinha `pensar` | tudo | prever |
-| 5 | “Pela que só tem um tipo de desenho.” | detalhe | A primeira pista ganha contorno; um 4 aparece em cada sol. | só a voz da Helena | segunda pista | escolher por onde começar |
-| 6 | “Agora a segunda pista: o sol vale quatro.” | detalhe | O 4 do sol desce para a segunda pista; três bolinhas aparecem embaixo da nuvem, uma a cada número. | só a voz da Helena | primeira pista | usar o que descobriu |
-| 7 | “O sol vale quatro e a nuvem vale três, nas duas pistas.” | detalhe | As duas pistas com os números dentro dos desenhos. | Debinha `comemorar` | tudo | mostrar o resultado |
-| 8 | “Comece pela pista mais simples e leve o que descobriu para as outras.” | medio | O bilhete parado. | Helena `apresentar` (satisfeita) | bilhete | nomear a ideia |
-| 9 | “Agora é a sua vez, numa balança.” | medio (fusao) | Fusão para o palco do jogo da aula 14: a balança com duas peças iguais e seis cubinhos de um lado e dezesseis do outro. | Helena `apresentar` (curiosa) | palco | ponte |
-| 10 | “Quanto vale cada peça?” | conjunto | Nenhum cubinho sai da balança. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 1 | “Num código, o mesmo desenho vale sempre o mesmo número.” | medio | O desenho da ideia da parte 1, pequeno, ao lado da Helena. | Helena `apresentar` (satisfeita) | fundo | retomar a parte 1 |
+| 2 | “A Debinha recebeu outro código, com duas pistas.” | conjunto | Debinha no quarto com um bilhete de duas linhas. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `repouso` | bilhete | situar |
+| 3 | “Oba, mais um código para eu descobrir!” | conjunto | Debinha fala, segurando o bilhete com as duas mãos; nada mais se mexe. | Debinha `falando`; Helena `escuta` (satisfeita) | bilhete | mostrar a vontade dela |
+| 4 | “Primeira pista: sol mais sol dá oito.” | detalhe | As duas pistas aparecem no bilhete, uma de cada vez. | só a voz da Helena | bilhete | apresentar as pistas |
+| 5 | “Por qual pista dá para começar?” | detalhe | Nada se mexe. **pausa de 3 s** | Debinha `pensar` | tudo | prever |
+| 6 | “Pela que só tem um tipo de desenho.” | detalhe | A primeira pista ganha contorno; um 4 aparece em cada sol. | só a voz da Helena | segunda pista | escolher por onde começar |
+| 7 | “Agora a segunda pista: o sol vale quatro.” | detalhe | O 4 do sol desce para a segunda pista; três bolinhas aparecem embaixo da nuvem, uma a cada número. | só a voz da Helena | primeira pista | usar o que descobriu |
+| 8 | “O sol vale quatro e a nuvem vale três, nas duas pistas.” | detalhe | As duas pistas com os números dentro dos desenhos. | Debinha `comemorar` | tudo | mostrar o resultado |
+| 9 | “Comece pela pista mais simples e leve o que descobriu para as outras.” | medio | O bilhete parado. | Helena `apresentar` (satisfeita) | bilhete | nomear a ideia |
+| 10 | “Agora é a sua vez, numa balança.” | medio (fusao) | Fusão para o palco do jogo da aula 14: a balança com duas peças iguais e seis cubinhos de um lado e dezesseis do outro. | Helena `apresentar` (curiosa) | palco | ponte |
+| 11 | “Quanto vale cada peça?” | conjunto | Nenhum cubinho sai da balança. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
 **Voz da Debinha:** “Oba, mais um código para eu descobrir!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 

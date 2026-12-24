@@ -55,6 +55,7 @@ describe('rotas do responsável (MP-47)', () => {
       ['/v1/admin/reports', 'GET'],
       ['/v1/admin/reports/:reportId/decision', 'POST'],
       ['/v1/admin/usage', 'GET'],
+      ['/v1/admin/capacity', 'GET'],
     ])
     for (const route of SUPERVISION_HTTP_ROUTES) expect(SERVED_HTTP_ROUTES).toContainEqual(route)
   })
@@ -214,6 +215,7 @@ describe('rotas do Admin (MP-48)', () => {
       ['/v1/admin/reports', 'GET'],
       ['/v1/admin/reports/:reportId/decision', 'POST'],
       ['/v1/admin/usage', 'GET'],
+      ['/v1/admin/capacity', 'GET'],
     ] as const)
       expect(SERVED_HTTP_ROUTES).toContainEqual(route)
   })
@@ -325,5 +327,40 @@ describe('rotas do Admin (MP-48)', () => {
       },
       { op: 'usage', args: [{ excludeAccountIds: [ADULT] }] },
     ])
+  })
+})
+
+describe('capacidade e custo no Admin (MP-54)', () => {
+  const staff = () =>
+    new Headers({
+      'x-internal-token': TOKEN,
+      'x-auth-user-id': ADULT,
+      'x-auth-user-role': 'admin',
+      'x-auth-user-status': 'active',
+    })
+  test('só GET, sem consulta, pela identidade da borda; sem o serviço, indisponível', async () => {
+    const seen: unknown[] = []
+    const capacity = {
+      report: async (actor: unknown) => {
+        seen.push(actor)
+        return { ok: true } as never
+      },
+    }
+    const handle = createSupervisionApi({ internalToken: TOKEN, capacity })
+    expect(
+      (await handle(new Request(at('/v1/admin/capacity'), { headers: staff() })))?.status,
+    ).toBe(200)
+    expect(
+      (await handle(new Request(at('/v1/admin/capacity?roomId=1'), { headers: staff() })))?.status,
+    ).toBe(422)
+    expect(
+      (await handle(new Request(at('/v1/admin/capacity'), { method: 'POST', headers: staff() })))
+        ?.status,
+    ).toBe(405)
+    expect(seen).toHaveLength(1)
+    const none = createSupervisionApi({ internalToken: TOKEN })
+    expect((await none(new Request(at('/v1/admin/capacity'), { headers: staff() })))?.status).toBe(
+      503,
+    )
   })
 })

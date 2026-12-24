@@ -10,6 +10,7 @@ export type MultiplayerAdminOperation =
   | { kind: 'rooms'; path: string; query: Record<string, string>; write: false }
   | { kind: 'reports'; path: string; query: Record<string, string>; write: false }
   | { kind: 'usage'; path: string; query: Record<string, string>; write: false }
+  | { kind: 'capacity'; path: string; query: Record<string, string>; write: false }
   | { kind: 'room-close'; path: string; query: Record<string, string>; write: true }
   | { kind: 'report-decision'; path: string; query: Record<string, string>; write: true }
 
@@ -70,6 +71,9 @@ export function multiplayerAdminUpstream(
       }
     if (head === 'usage')
       return { kind: 'usage', path: '/multiplayer/v1/admin/usage', query: {}, write: false }
+    // MP-54: a capacidade global e o custo medido (Uso e Negócio › Custos de uso).
+    if (head === 'capacity')
+      return { kind: 'capacity', path: '/multiplayer/v1/admin/capacity', query: {}, write: false }
     return null
   }
   if (method !== 'POST' || !id || !UUID.test(id)) return null

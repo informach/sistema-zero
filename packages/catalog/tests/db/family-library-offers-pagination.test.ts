@@ -77,6 +77,7 @@ describe.skipIf(!configured)('dynamic standalone library offer pages', () => {
     await migrate(connection.db, migrations)
     await migrate(connection.db, migrations)
     const repository = new DrizzleFamilyPricingRepository(connection.db, {
+      librarySales: 'legacy',
       newId: randomUUID,
       quoteTtlSeconds: 900,
       checkoutTermsVersion: 'checkout-fixture-v1',

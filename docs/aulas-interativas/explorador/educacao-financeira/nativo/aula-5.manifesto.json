@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: O juro de cada rodada\n\nAcompanhar um empréstimo com um juro fixo por rodada e separar o que foi emprestado do que foi acrescentado.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a05-p01"
+      "plannedVideo": "Título: O juro de cada rodada\n\nAcompanhar um empréstimo com uma ficha de juro por rodada e separar o que foi emprestado do que foi acrescentado.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a05-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: A bola de neve dos juros\n\nComparar uma regra que soma sempre o mesmo com outra em que o que entra depende do que já se juntou, a ideia dos juros compostos.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a05-p02"
+      "plannedVideo": "Título: A bola de neve\n\nComparar uma regra que soma sempre o mesmo com outra em que o que entra depende do que já se juntou.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a05-p02"
     },
     {
       "key": "faca-voce",
@@ -66,7 +66,7 @@
                   "fim": 2,
                   "ajuste": "Separe as dez do começo das fichas que chegaram depois.",
                   "tente": "A regra não muda. Olhe quanto entrou em cada rodada.",
-                  "explanation": "Dez mais três dá treze. Neste exemplo de juros simples, o acréscimo foi sempre de uma ficha."
+                  "explanation": "Dez mais três dá treze. A cada rodada entra mais uma ficha de juro, e as dez do começo não mudam."
                 }
               }
             },
@@ -113,7 +113,7 @@
                   "fim": 2,
                   "ajuste": "Olhe coluna por coluna. Em qual os números deixam de ser iguais?",
                   "tente": "Na linha que dobra, use o último total como ponto de partida.",
-                  "explanation": "Oito mais oito dá dezesseis. Como na bola de neve, nos juros compostos o que entra depende do que já se juntou. Dobrar foi só a regra deste jogo."
+                  "explanation": "Oito mais oito dá dezesseis. Na bola de neve, o que entra depende do que já se juntou. Dobrar foi só a regra deste jogo."
                 }
               }
             }
@@ -126,7 +126,7 @@
     {
       "key": "parte-1",
       "title": "O juro de cada rodada",
-      "objective": "Acompanhar um empréstimo com um juro fixo por rodada e separar o que foi emprestado do que foi acrescentado.",
+      "objective": "Acompanhar um empréstimo com uma ficha de juro por rodada e separar o que foi emprestado do que foi acrescentado.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -139,8 +139,8 @@
     },
     {
       "key": "parte-2",
-      "title": "A bola de neve dos juros",
-      "objective": "Comparar uma regra que soma sempre o mesmo com outra em que o que entra depende do que já se juntou, a ideia dos juros compostos.",
+      "title": "A bola de neve",
+      "objective": "Comparar uma regra que soma sempre o mesmo com outra em que o que entra depende do que já se juntou.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

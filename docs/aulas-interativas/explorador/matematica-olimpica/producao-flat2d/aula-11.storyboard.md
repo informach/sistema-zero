@@ -18,7 +18,7 @@ Duração estimada: 57 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 | 6 | “Nada de cortar, Zappy!” | superior | A peça gira e encaixa em pé; a segunda peça entra do mesmo jeito. | Zappy `pensando` | peça quadrada | mostrar o giro |
 | 7 | “Para conferir, olhe três coisas: não ficou buraco, nada passou da borda e nenhuma peça ficou em cima da outra.” | superior | Três marcas de conferido aparecem, uma a cada coisa falada: os cantos, a borda e as emendas. | só a voz da Helena | piso | conferir |
 | 8 | “E o chão tem quantos quadradinhos?” | superior | As duas linhas acendem; o 8 aparece grande. | só a voz da Helena | linhas | contar junto |
-| 9 | “Mostre com as mãos como a Debinha girou a peça.” | conjunto (corte) | Volta à casa de bonecas; a peça girada pulsa. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `comemorar` | tudo | passar a vez |
+| 9 | “Mostre com as mãos como a Debinha girou a peça.” | conjunto (corte) | Volta à casa de bonecas; a peça girada pulsa. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `girar-as-maos` (satisfeita), junto com quem assiste | tudo | passar a vez |
 
 **Voz do Zappy:** “E se a gente cortar o pedaço que sobra?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
@@ -28,18 +28,19 @@ Duração estimada: 57 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 
 ## Clipe video-11-ideia-1 · Linha por linha
 
-Duração estimada: 44 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `mesa-da-cozinha` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
+Duração estimada: 48 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `mesa-da-cozinha` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “O Dedé ganhou uma barra de chocolate de quadradinhos: duas linhas de cinco.” | conjunto | Dedé à mesa com a barra de chocolate na embalagem aberta. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `sentado` | chocolate | situar |
-| 2 | “Quantos quadradinhos tem a barra?” | detalhe | A barra vista de cima, parada. **pausa de 3 s** | Dedé `pensar` | tudo | prever |
-| 3 | “Conte uma linha: cinco.” | detalhe | A primeira linha acende quadradinho por quadradinho; depois a segunda acende inteira no dez. | só a voz da Helena | linha já contada | contar junto |
-| 4 | “Agora o Dedé comeu três quadradinhos.” | detalhe | Três quadradinhos de um canto somem, deixando o contorno tracejado. | só a voz da Helena | o resto da barra | mostrar a mudança |
-| 5 | “Quantos quadradinhos sobraram?” | detalhe | Nada se mexe. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | prever |
-| 6 | “Dez menos três: sete.” | detalhe | Os sete que ficaram acendem; o 7 aparece grande. | Dedé `comemorar` | buraco | mostrar o resultado |
-| 7 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 11: o retângulo de quatro linhas de três e as três peças coloridas fora. | Helena `apresentar` (curiosa) | palco | ponte |
-| 8 | “Quantos quadradinhos o retângulo tem?” | conjunto | Nenhuma peça entra. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 1 | “Uma peça que não cabe deitada pode caber girada.” | medio | O desenho da ideia da parte 1, pequeno, ao lado da Helena. | Helena `apresentar` (satisfeita) | fundo | retomar a parte 1 |
+| 2 | “O Dedé ganhou uma barra de chocolate de quadradinhos: duas linhas de cinco.” | conjunto | Dedé à mesa com a barra de chocolate na embalagem aberta. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `sentado` | chocolate | situar |
+| 3 | “Quantos quadradinhos tem a barra?” | detalhe | A barra vista de cima, parada. **pausa de 3 s** | Dedé `pensar` | tudo | prever |
+| 4 | “Conte uma linha: cinco.” | detalhe | A primeira linha acende quadradinho por quadradinho; depois a segunda acende inteira no dez. | só a voz da Helena | linha já contada | contar junto |
+| 5 | “Agora o Dedé comeu três quadradinhos.” | detalhe | Três quadradinhos de um canto somem, deixando o contorno tracejado. | só a voz da Helena | o resto da barra | mostrar a mudança |
+| 6 | “Quantos quadradinhos sobraram?” | detalhe | Nada se mexe. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | prever |
+| 7 | “Dez menos três: sete.” | detalhe | Os sete que ficaram acendem; o 7 aparece grande. | Dedé `comemorar` | buraco | mostrar o resultado |
+| 8 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 11: o retângulo de quatro linhas de três e as três peças coloridas fora. | Helena `apresentar` (curiosa) | palco | ponte |
+| 9 | “Quantos quadradinhos o retângulo tem?” | conjunto | Nenhuma peça entra. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
 **Último quadro:** o retângulo do jogo vazio, com as três peças fora dele, nenhuma encaixada.
 
@@ -57,7 +58,7 @@ Duração estimada: 43 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 | 4 | “A peça quadrada cabe no buraco comprido?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `pensar` | tudo | prever |
 | 5 | “Não cabe.” | superior | A peça quadrada pousa sobre o buraco, sobra dos lados e deixa buraco no fim. | só a voz da Helena | buraco | explicar o engano |
 | 6 | “Ter o mesmo tanto de quadradinhos não quer dizer que encaixa.” | medio | Lado a lado: a peça quadrada e uma peça comprida que encaixa. | Helena `apresentar` (satisfeita); Debinha `surpresa` | peças | nomear a ideia |
-| 7 | “Desenhe no ar as duas formas: a quadrada e a comprida.” | medio | As duas peças paradas, lado a lado. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso` | tudo | passar a vez |
+| 7 | “Desenhe no ar as duas formas: a quadrada e a comprida.” | medio | As duas peças paradas, lado a lado. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `apontar-d` (satisfeita), junto com quem assiste | tudo | passar a vez |
 
 **Voz da Debinha:** “Tem o mesmo tanto, então cabe!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 

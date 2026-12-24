@@ -97,6 +97,13 @@ Pedido dela: a mesa era 3D e os personagens prontos eram figuras planas em pé. 
   `FirstStepsTour` tem dois balões na faixa.
 - **Palco com 44% da largura** (`BlocksMode`), como na Faísca: com 35% as estrelas saíam cortadas no tablet.
   Em prévia estreita (celular, Ponte) os botões e as estrelas do Explorador encolhem (`runtimeStage.ts`).
+- **Sem piscar (24/12/2026):** arrumar o palco (casa, escolhido, pôr, tirar, cenário) não refaz o documento da
+  prévia. `cena-viva/arrumacaoAoVivo.ts` separa o cabeçalho da cena dos programas e
+  `components/preview/useCenaSemRecarga.ts` manda só ele ao palco aberto (`sz:cena-viva-arrumar`); sem resposta em
+  0,7 s, recarrega. Código não entra num documento aberto (CSP por hash): mudança nos programas recarrega, e também
+  um personagem pronto da mesa 3D que o documento não trouxe. Quem mudar o formato do cabeçalho em `codec.ts` muda
+  `separarArrumacao` junto. Toda troca de documento, de qualquer projeto, é coberta por uma foto do jogo que sai
+  (`preview/trocaSemPiscar.ts`, `useTrocaSemPiscar.ts`), pedida já na edição. Prova: `e2e/cena-viva-sem-piscar.spec.ts`.
 - **"Uma mudança, um teste"** não conta escolher personagem nem o comentário do alto do código (`doJogo`), e
   na aula (`features.extensions` desligado) só convida a rodar: a aula manda pôr dois ou três blocos antes.
 

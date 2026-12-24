@@ -10,7 +10,7 @@
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Quanto falta e em quanto tempo?\n\nVer quanto falta para uma meta, guardar um pouco por semana e prever quando a meta chega.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a03-p02"
+      "plannedVideo": "Título: Quanto falta e em quanto tempo?\n\nVer quanto falta para uma meta e fazer um plano de guardar um pouco por semana.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a03-p02"
     },
     {
       "key": "faca-voce",
@@ -140,7 +140,7 @@
     {
       "key": "parte-2",
       "title": "Quanto falta e em quanto tempo?",
-      "objective": "Ver quanto falta para uma meta, guardar um pouco por semana e prever quando a meta chega.",
+      "objective": "Ver quanto falta para uma meta e fazer um plano de guardar um pouco por semana.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

@@ -40,12 +40,12 @@
 
 **Clipe:** `video-7-ideia-1`
 
-**Na tela:** No "O Dedé vai montar lanches com três pães e três recheios: queijo, presunto e banana.", Dedé à mesa com três tipos de pão e três potes de recheio. Helena à esquerda. No "Só que ele não gosta de pão doce com presunto.", na tabela de três por três, a casa do pão doce com presunto ganha um cadeado. No "Quantos lanches diferentes ele pode montar?", pausa de 3 s: nada se mexe. No "Primeiro a tabela inteira, linha por linha: três, seis, nove casas.", cada linha se enche e acende quando é contada. No "Agora tiro só a casa do cadeado.", a casa do cadeado apaga; o 8 aparece grande. No "Monte a tabela toda e tire só a combinação que não pode.", a tabela parada; o Dedé comemora com um lanche na mão. No "Agora é a sua vez.", fusão para o palco do jogo da aula 7: a tabela com os cinco símbolos nas linhas e as três molduras nas colunas. No "Quantos pares diferentes dá para fazer?", pausa de 3 s: todas as casas vazias.
+**Na tela:** No "Um sabor de cada vez, e nenhuma combinação fica esquecida.", o desenho da ideia da parte 1, pequeno, ao lado da Helena. No "O Dedé vai montar lanches com três pães e três recheios: queijo, presunto e banana.", Dedé à mesa com três tipos de pão e três potes de recheio. Helena à esquerda. No "Só que ele não gosta de pão doce com presunto.", na tabela de três por três, a casa do pão doce com presunto ganha um cadeado. No "Quantos lanches diferentes ele pode montar?", pausa de 3 s: nada se mexe. No "Primeiro a tabela inteira, linha por linha: três, seis, nove casas.", cada linha se enche e acende quando é contada. No "Agora tiro só a casa do cadeado.", a casa do cadeado apaga; o 8 aparece grande. No "Monte a tabela toda e tire só a combinação que não pode.", a tabela parada; o Dedé comemora com um lanche na mão. No "Agora é a sua vez.", fusão para o palco do jogo da aula 7: a tabela com os cinco símbolos nas linhas e as três molduras nas colunas. No "Quantos pares diferentes dá para fazer?", pausa de 3 s: todas as casas vazias.
 
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] O Dedé vai montar lanches com três pães e três recheios: queijo, presunto e banana. [thoughtful] Só que ele não gosta de pão doce com presunto. Essa combinação não vale. [curious] Quantos lanches diferentes ele pode montar? [short pause] [confident, clear, unhurried voice] Primeiro a tabela inteira, linha por linha: três, seis, nove casas. [engaging, energetic, conversational voice] Agora tiro só a casa do cadeado. Nove menos uma: oito lanches. [pleased, lively voice] Monte a tabela toda e tire só a combinação que não pode. [upbeat, encouraging voice] Agora é a sua vez. São cinco símbolos e três molduras. [curious] Quantos pares diferentes dá para fazer? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
+[thoughtful] Um sabor de cada vez, e nenhuma combinação fica esquecida. [upbeat, welcoming voice] O Dedé vai montar lanches com três pães e três recheios: queijo, presunto e banana. [thoughtful] Só que ele não gosta de pão doce com presunto. Essa combinação não vale. [curious] Quantos lanches diferentes ele pode montar? [short pause] [confident, clear, unhurried voice] Primeiro a tabela inteira, linha por linha: três, seis, nove casas. [engaging, energetic, conversational voice] Agora tiro só a casa do cadeado. Nove menos uma: oito lanches. [pleased, lively voice] Monte a tabela toda e tire só a combinação que não pode. [upbeat, encouraging voice] Agora é a sua vez. São cinco símbolos e três molduras. [curious] Quantos pares diferentes dá para fazer? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 ```
 
 ## Faça você
@@ -53,9 +53,9 @@
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Depois do jogo, o vídeo 3 mostra o engano comum da aula e fecha a aula.
 
 1. **Como no vídeo:** Quantos pares de símbolo e moldura dá para fazer? Monte cada um na tabela. Rever: “No vídeo: eu escolho um sabor e testo cada cobertura. Só depois troco o sabor.”
-2. **Agora outro caso:** O par do cadeado é proibido. Monte todos os outros pares. Rever: “No vídeo: monte a tabela toda e tire só a combinação que não pode.”
+2. **Agora outro caso:** O par do cadeado não pode. Monte todos os outros pares. Rever: “No vídeo: monte a tabela toda e tire só a combinação que não pode.”
 
-**Verificação da apostila:** Há 4 símbolos e 4 molduras. Exatamente um par é proibido e todos os outros são permitidos. Quantos pares podem ser feitos? Referência para quem acompanha: 16 pares totais menos um proibido: 15.
+**Verificação da apostila:** Há 4 símbolos e 4 molduras. Só um par não pode. Quantos pares dá para fazer? Referência para quem acompanha: A tabela inteira tem 4 linhas de 4: 16 pares. Tire o que não pode: 15.
 
 **Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
 
@@ -68,5 +68,5 @@ Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] O Dedé vai viajar e separou três camisetas e duas bermudas. [interested, animated voice] Oba, dá para montar cinco roupas diferentes! [curious] Será que são cinco? [short pause] [reassuring, encouraging voice] Somar conta as peças, e não as roupas montadas. Cada camiseta pode ir com cada bermuda. [confident, clear, unhurried voice] Duas roupas para cada camiseta: dois, quatro, seis. [engaging, energetic, conversational voice] Então, quando cada coisa combina com cada outra, monte a tabela e conte as casas. [upbeat, encouraging voice] Diga em voz alta as duas roupas que a primeira camiseta pode formar. [short pause] Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] O Dedé vai viajar e separou três camisetas e duas bermudas. [interested, animated voice] Oba, dá para montar cinco roupas diferentes! [curious] Será que são cinco? [short pause] [reassuring, encouraging voice] Somar conta as peças, e não as roupas montadas. Cada camiseta pode ir com cada bermuda. [confident, clear, unhurried voice] Duas roupas para cada camiseta: dois, quatro, seis. [engaging, energetic, conversational voice] Então, quando cada coisa combina com cada outra, monte a tabela e conte as casas. [upbeat, encouraging voice] Diga em voz alta as duas roupas que a primeira camiseta pode formar. [short pause] [pleased, lively voice] Ela vai com uma bermuda e vai com a outra! [upbeat, encouraging voice] Quando terminar, clique em Concluir aula.
 ```

@@ -1,39 +1,39 @@
-# Poupar com uma finalidade
+# Guardar para usar depois
 
 Fonte de produção. Depois dos dois vídeos, a criança participa da seção Faça você.
 
 ## Parte 1. De onde veio o aumento?
 
-**Objetivo:** Mostrar que o dinheiro guardado só aumenta com depósito ou com rendimento e que o cofrinho não cria fichas.
+**Objetivo:** Mostrar que o dinheiro guardado aumenta com depósito ou com rendimento e que o cofrinho não cria fichas.
 
 **Clipe:** `olitef-explorador-fundamentos-a08-p01`
 
-**Na tela:** No "Debinha abre o cofrinho e encontra três fichas", o cofrinho aberto na mesa com três fichas; Debinha segura duas na mão. No "coloca lá dentro", as duas fichas entram pela fenda, com origem e chegada à vista, e a tampa fecha. No "Agora feche os olhos por um instante", a tela escurece devagar. No "quantas fichas você espera encontrar?", pausa de três segundos com o cofrinho fechado. No "Cinco!", a tampa abre e as fichas acendem uma por número, as três de antes num grupo e as duas novas noutro. No "O cofrinho não fabrica fichas", meme vetorial de dois segundos: o cofrinho com chapéu de mágico e um X por cima. No "Num banco, às vezes o dinheiro guardado ganha um pouquinho a mais", um extrato desenhado com três linhas: o que tinha, depósito e rendimento. No "No cofrinho de Debinha não tem rendimento", a linha do rendimento fica vazia. No "de onde vai vir esse aumento?", pausa final de três segundos com uma ficha na mão de Debinha, ainda fora do cofrinho.
+**Na tela:** No "Debinha abre o cofrinho e encontra três fichas", mesa do quarto: o cofrinho aberto com três fichas; Debinha segura duas na mão. Helena entra pela esquerda. No "coloca lá dentro e fecha a tampa", as duas fichas entram pela fenda, com origem e chegada à vista, e a tampa fecha. No "Mostre nos dedos.", cofrinho fechado. Pausa de 4 s. No "Cinco!", a tampa abre e as fichas acendem uma por número, as três de antes num grupo e as duas novas noutro. No "O cofrinho não fabrica fichas", meme vetorial de 2 s: o cofrinho com chapéu de mágico e um X por cima. No "Num banco, às vezes o dinheiro guardado ganha um pouquinho a mais", um extrato desenhado com três linhas: o que tinha, depósito e rendimento, cada uma com um ícone. No "a linha do rendimento fica vazia", a linha do rendimento fica vazia.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Debinha abre o cofrinho e encontra três fichas. Ela traz mais duas na mão e coloca lá dentro. Agora feche os olhos por um instante. Quando ela abrir o cofrinho de novo, quantas fichas você espera encontrar?
+[curious] Debinha abre o cofrinho e encontra três fichas. Ela traz mais duas na mão, coloca lá dentro e fecha a tampa. Quantas fichas tem no cofrinho agora? Mostre nos dedos.
 
-[pleased, lively voice] Cinco! E de onde veio o aumento? Das duas fichas que Debinha colocou. O cofrinho não fabrica fichas, ele só guarda. Guardar uma parte para usar depois é poupar, e o dinheiro que a gente coloca para guardar se chama depósito.
+[pleased, lively voice] Cinco! O aumento veio das duas fichas que Debinha colocou. O cofrinho não fabrica fichas, ele só guarda. Guardar uma parte para usar depois é poupar, e o dinheiro que a gente coloca para guardar se chama depósito.
 
-[thoughtful] Num banco, às vezes o dinheiro guardado ganha um pouquinho a mais com o tempo, e esse ganho se chama rendimento. Ele aparece separado, numa linha só dele. No cofrinho de Debinha não tem rendimento. Então, se amanhã ela colocar mais uma ficha, de onde vai vir esse aumento?
+[thoughtful] Num banco, às vezes o dinheiro guardado ganha um pouquinho a mais com o tempo, e esse ganho se chama rendimento. Ele aparece separado, numa linha só dele. No cofrinho de Debinha, a linha do rendimento fica vazia, porque ali ninguém paga nada a mais.
 ```
 
 ## Parte 2. Dá para usar a tempo?
 
-**Objetivo:** Escolher onde guardar pelo dia em que o dinheiro vai ser usado e conhecer a palavra liquidez.
+**Objetivo:** Escolher onde guardar pelo dia em que o dinheiro vai ser usado.
 
 **Clipe:** `olitef-explorador-fundamentos-a08-p02`
 
-**Na tela:** No "Dedé vai precisar de fichas amanhã", Dedé com o bilhete do passeio, desenhado com um ônibus. No "Oba, amanhã tem passeio!", o Dedé fala e mostra o bilhete. No "Ele guardou fichas em duas caixas", duas caixas iguais: a A com a tampa aberta e a letra A, a B com cadeado e a letra B. No "hoje ainda é dia um", uma faixa de calendário com hoje, amanhã e dia cinco; hoje destacado. No "qual caixa ajuda Dedé?", o destaque passa para amanhã; pausa de três segundos com as duas caixas paradas. No "A caixa A, porque ela já abre", Dedé tira fichas da caixa A. No "As fichas da caixa B existem, mas ainda estão presas", as fichas aparecem por uma janelinha da caixa B, com o cadeado fechado. No "tem um nome: liquidez", a palavra liquidez aparece junto da caixa A. No "imagine que o passeio foi adiado para o dia cinco", o bilhete do passeio desliza no calendário até o dia cinco. No "quais caixas servem?", pausa final de quatro segundos com o calendário no dia cinco e o cadeado ainda fechado.
+**Na tela:** No "Poupar é guardar para depois", o cofrinho da parte anterior, pequeno, ao lado de uma folha de calendário. No "Dedé vai precisar de fichas amanhã", Dedé com o bilhete do passeio, desenhado com um ônibus. Helena entra pela esquerda. No "Oba, amanhã tem passeio!", Dedé fala e mostra o bilhete do passeio. No "Ele guardou fichas em duas caixas", duas caixas iguais: a A com a tampa aberta e a letra A, a B com cadeado e a letra B. No "hoje ainda é dia um", faixa de calendário com hoje, amanhã e dia cinco; hoje destacado. No "qual caixa ajuda Dedé?", o destaque passa para amanhã; as caixas paradas. Pausa de 3 s. No "A caixa A, porque ela já abre", Dedé tira fichas da caixa A. No "As fichas da caixa B existem, mas ainda estão presas", as fichas aparecem por uma janelinha da caixa B, com o cadeado fechado. No "poder usar na hora em que precisa é outra", as duas caixas lado a lado, uma aberta e a outra com o cadeado. No "vale pensar no dia em que você vai usar", o bilhete do passeio para sobre um dia do calendário e pisca uma vez. No "Agora é a sua vez!", o calendário volta para hoje, com as duas caixas fechadas e a seta de avançar.
 
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] Dedé vai precisar de fichas amanhã, para pagar o passeio. Oba, amanhã tem passeio! Ele guardou fichas em duas caixas. A caixa A abre a qualquer hora. A caixa B tem um cadeado que só abre no dia cinco, e hoje ainda é dia um.
+[upbeat, welcoming voice] Poupar é guardar para depois. E esse depois tem dia para chegar! Dedé vai precisar de fichas amanhã, para pagar o passeio. Oba, amanhã tem passeio! Ele guardou fichas em duas caixas. A caixa A abre a qualquer hora. A caixa B tem um cadeado que só abre no dia cinco, e hoje ainda é dia um.
 
-[curious] Então, amanhã, qual caixa ajuda Dedé? A caixa A, porque ela já abre. As fichas da caixa B existem, mas ainda estão presas. Conseguir usar o dinheiro na hora em que precisa, sem perder valor, tem um nome: liquidez. A caixa A tem mais liquidez.
+[curious] Então, amanhã, qual caixa ajuda Dedé? A caixa A, porque ela já abre. As fichas da caixa B existem, mas ainda estão presas. Ter dinheiro guardado é uma coisa, e poder usar na hora em que precisa é outra.
 
-[thoughtful] Agora mude uma coisa: imagine que o passeio foi adiado para o dia cinco. Se Dedé puder esperar até lá, quais caixas servem?
+[upbeat, encouraging voice] Por isso, antes de guardar, vale pensar no dia em que você vai usar. Agora é a sua vez! Avance os dias, veja quando cada caixa abre e ajude Dedé a escolher.
 ```
