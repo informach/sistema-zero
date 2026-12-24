@@ -527,6 +527,8 @@ export const cenaView3DSource = `
     paintScene();
     // Reserva espaço acima da mesa quando alguém voa. Mantém a borda de baixo fixa.
     var dark = !P.light, extra = 0, spots = {};
+    // Quem saiu do palco numa arrumação ao vivo some da mesa (a peça fica pronta se voltar).
+    Object.keys(V.items).forEach(function (name) { if (!P.actors[name]) V.items[name].root.visible = false; });
     P.order.forEach(function (name) {
       var a = P.actors[name], at = actorCell(a, t), c = cellCenter(at.col, at.row);
       if (a.visible && !(P.drag && P.drag.quem === name)) spots[name] = { quem: name, at: c, x: c.x, z: c.z, level: at.level };

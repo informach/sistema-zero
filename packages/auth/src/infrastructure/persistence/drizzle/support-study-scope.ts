@@ -1,11 +1,9 @@
 import type { LearnerStorageScopeRequest } from '@sistemazero/core/learning-identity'
 import type { KidsSessionClaim } from '@sistemazero/core/security'
 import { and, eq, gt, isNotNull, isNull } from 'drizzle-orm'
-import type { Database } from './db'
+import type { DbTransaction } from './db'
 import { readGuardianAuthority } from './family.repository'
 import { profiles, refreshTokenFamilies } from './schema'
-
-type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
 
 /** A régua da sessão `kids.support` (operador, guarda e autorização `support_access`). */
 export interface SupportSessionValidator {
@@ -15,6 +13,7 @@ export interface SupportSessionValidator {
     profileId: string,
     actorUserId: string | undefined,
     now: Date,
+    tx?: DbTransaction,
   ): Promise<boolean>
 }
 
@@ -27,7 +26,7 @@ export interface SupportSessionValidator {
  * autorização, e a guarda com `read_progress` dá a versão e o prazo.
  */
 export async function readSupportStudyScope(
-  tx: Tx,
+  tx: DbTransaction,
   support: SupportSessionValidator | undefined,
   actor: LearnerStorageScopeRequest,
   at: Date,
@@ -61,6 +60,7 @@ export async function readSupportStudyScope(
       actor.profileId,
       family.actorId ?? undefined,
       at,
+      tx,
     ))
   )
     return null

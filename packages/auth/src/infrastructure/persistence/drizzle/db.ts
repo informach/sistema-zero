@@ -3,6 +3,7 @@ import postgres from 'postgres'
 import { schema } from './schema'
 
 export type Database = PostgresJsDatabase<typeof schema>
+export type DbTransaction = Parameters<Parameters<Database['transaction']>[0]>[0]
 
 /** Cliente postgres.js cru — probe do `/readyz` e gate transacional da purga. */
 export type PgClient = ReturnType<typeof postgres>
