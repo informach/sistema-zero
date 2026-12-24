@@ -39,13 +39,19 @@ const MeasurementSchema = z.object({
       ticks: z.number().int().min(0),
       stepMs: z.object({ p95: z.number().nullable(), p99: z.number().nullable() }),
       raw: z.object({ kernelCpuSeconds: z.number().min(0), serviceCpuSeconds: z.number().min(0) }),
-      perRoomHour: z.object({
-        cpuSeconds: z.number(),
-        memoryGbSeconds: z.number(),
-        egressBytes: z.number(),
-        journalBytes: z.number(),
-        journalWrites: z.number(),
-      }),
+      /** Ausente nas medições antigas (todas completas); falso quando uma sala ou processo caiu. */
+      complete: z.boolean().default(true),
+      roomFailures: z.record(z.string(), z.number()).default({}),
+      poolEvents: z.record(z.string(), z.number()).default({}),
+      perRoomHour: z
+        .object({
+          cpuSeconds: z.number(),
+          memoryGbSeconds: z.number(),
+          egressBytes: z.number(),
+          journalBytes: z.number(),
+          journalWrites: z.number(),
+        })
+        .nullable(),
     }),
   ),
   unit: z.object({
@@ -134,7 +140,7 @@ export async function buildCostReport(analysisPath: string): Promise<string> {
     '| --- | --- | --- | --- | --- | --- | --- |',
     ...measurement.scenarios.map(
       (item) =>
-        `| ${item.name} | ${item.stepMs.p95 ?? 'sem dado'} | ${item.stepMs.p99 ?? 'sem dado'} | ${item.ticks ? num((item.raw.kernelCpuSeconds * 1000) / item.ticks, 2) : 'sem dado'} | ${num(item.perRoomHour.cpuSeconds)} | ${num(item.perRoomHour.memoryGbSeconds)} | ${num(item.perRoomHour.egressBytes / 1e6)} |`,
+        `| ${item.name} | ${item.stepMs.p95 ?? 'sem dado'} | ${item.stepMs.p99 ?? 'sem dado'} | ${item.ticks ? num((item.raw.kernelCpuSeconds * 1000) / item.ticks, 2) : 'sem dado'} | ${item.perRoomHour ? num(item.perRoomHour.cpuSeconds) : 'incompleto'} | ${item.perRoomHour ? num(item.perRoomHour.memoryGbSeconds) : 'incompleto'} | ${item.perRoomHour ? num(item.perRoomHour.egressBytes / 1e6) : 'incompleto'} |`,
     ),
     '',
     '## Uma sala por hora, por parte',

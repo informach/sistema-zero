@@ -725,7 +725,9 @@ jobs:
         env:
           MULTIPLAYER_REQUIRE_QUALIFIED_KERNEL: '1'
         run: bun --no-env-file scripts/multiplayer/measure-capacity.ts --out .cache/multiplayer-capacity/medicao.json
+      # Também quando a medição reprova: o JSON traz as quedas de sala e os eventos do pool.
       - name: Guardar a medição de capacidade e custo do Multiplayer
+        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
         with:
           name: multiplayer-capacidade-${{ github.sha }}

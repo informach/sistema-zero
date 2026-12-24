@@ -51,15 +51,18 @@ const out = resolve(
     : '.cache/multiplayer-capacity/medicao.json',
 )
 
-async function procCpuSeconds(pid: number): Promise<number> {
-  const stat = await readFile(`/proc/${pid}/stat`, 'utf8')
+/** `null` quando o processo já não existe (o pool o matou ou ele saiu). */
+async function procCpuSeconds(pid: number): Promise<number | null> {
+  const stat = await readFile(`/proc/${pid}/stat`, 'utf8').catch(() => null)
+  if (stat === null) return null
   // Os campos depois do nome do comando (que pode ter espaço): utime é o 14º, stime o 15º.
   const fields = stat.slice(stat.lastIndexOf(')') + 2).split(' ')
   return (Number(fields[11]) + Number(fields[12])) / CLOCK_TICKS
 }
 
-async function procRssBytes(pid: number): Promise<number> {
-  const status = await readFile(`/proc/${pid}/status`, 'utf8')
+async function procRssBytes(pid: number): Promise<number | null> {
+  const status = await readFile(`/proc/${pid}/status`, 'utf8').catch(() => null)
+  if (status === null) return null
   const line = status.split('\n').find((row) => row.startsWith('VmRSS:'))
   return Number(line?.replace(/\D+/g, '') ?? 0) * 1024
 }
@@ -107,7 +110,17 @@ const SCENARIOS: Scenario[] = [
 ]
 
 async function measure(scenario: Scenario, kernel: { path: string; hash: string }) {
-  const pool = new KernelProcessPool({ kernelPath: kernel.path, kernelHash: kernel.hash })
+  // Os eventos do pool (processo perdido, passo acima do orçamento) entram no relatório: uma
+  // queda do processo sob a carga da medição é achado, não ruído a esconder.
+  const events: Record<string, number> = {}
+  const pool = new KernelProcessPool({
+    kernelPath: kernel.path,
+    kernelHash: kernel.hash,
+    onEvent: (event) => {
+      const name = event.type === 'process-lost' ? `process-lost:${event.reason}` : event.type
+      events[name] = (events[name] ?? 0) + 1
+    },
+  })
   const seed: KernelSeed = { public: [1, 2, 3, 4], private: [5, 6, 7, 8, 9, 10, 11, 12] }
   const serviceCpu0 = process.cpuUsage()
   const serviceRss0 = process.memoryUsage().rss
@@ -207,26 +220,47 @@ async function measure(scenario: Scenario, kernel: { path: string; hash: string 
   stopAt = performance.now() + WARMUP_SECONDS * 1000
   await Promise.all(rooms.map(roomLoop))
   const pids = pool.stats().pids
-  const kernelCpu0 = (await Promise.all(pids.map(procCpuSeconds))).reduce((a, b) => a + b, 0)
+  const sum = (values: (number | null)[]) =>
+    values.some((value) => value === null)
+      ? null
+      : values.reduce<number>((total, value) => total + (value ?? 0), 0)
+  const kernelCpu0 = sum(await Promise.all(pids.map(procCpuSeconds)))
   const serviceCpuMid = process.cpuUsage()
   recording = true
   const startedAt = performance.now()
   stopAt = startedAt + DURATION_SECONDS * 1000
   await Promise.all(rooms.map(roomLoop))
   const seconds = (performance.now() - startedAt) / 1000
-  const kernelCpu = (await Promise.all(pids.map(procCpuSeconds))).reduce((a, b) => a + b, 0)
+  const kernelCpu = sum(await Promise.all(pids.map(procCpuSeconds)))
   const serviceCpu = process.cpuUsage(serviceCpuMid)
-  const kernelRss = (await Promise.all(pids.map(procRssBytes))).reduce((a, b) => a + b, 0)
+  const kernelRss = sum(await Promise.all(pids.map(procRssBytes)))
   const serviceRssDelta = Math.max(0, process.memoryUsage().rss - serviceRss0)
-  for (const room of rooms) await room.dispose()
+  const failures: Record<string, number> = {}
+  for (const room of rooms) {
+    const failure = room.failure ?? (room.status === 'running' ? null : room.status)
+    if (failure) failures[failure] = (failures[failure] ?? 0) + 1
+  }
+  for (const room of rooms) await room.dispose().catch(() => undefined)
   await pool.dispose()
-  const roomHours = (ROOMS * seconds) / 3600
-  const cpuSeconds = kernelCpu - kernelCpu0 + (serviceCpu.user + serviceCpu.system) / 1e6
-  const memoryPerRoom = (kernelRss + serviceRssDelta) / ROOMS
-  const journalWritesPerRoom =
-    (seconds * 1000) / JOURNAL_FLUSH_MS +
-    totals.irreversibleTicks / ROOMS +
-    totals.checkpoints / ROOMS
+  // O tempo de sala que de fato rodou (ticks / 30 por segundo): uma sala que acabou no meio não
+  // dilui o custo por hora das outras.
+  const roomHours = totals.ticks / limits.authoritativeHz / 3600
+  // Completa: nenhuma sala caiu e o consumo de todos os processos do pool foi lido até o fim. Sem
+  // isso, o cenário fica no relatório (com as quedas) mas não entra no custo por sala.
+  const complete =
+    kernelCpu0 !== null &&
+    kernelCpu !== null &&
+    kernelRss !== null &&
+    Object.keys(failures).length === 0 &&
+    !Object.keys(events).some((name) => name.startsWith('process-lost')) &&
+    roomHours > 0
+  const kernelCpuSeconds = kernelCpu !== null && kernelCpu0 !== null ? kernelCpu - kernelCpu0 : 0
+  const cpuSeconds = kernelCpuSeconds + (serviceCpu.user + serviceCpu.system) / 1e6
+  const memoryPerRoom = ((kernelRss ?? 0) + serviceRssDelta) / ROOMS
+  const runningSeconds = totals.ticks / limits.authoritativeHz
+  // Um lote por segundo de movimento, mais um por tick com efeito, mais os checkpoints.
+  const journalWrites =
+    (runningSeconds * 1000) / JOURNAL_FLUSH_MS + totals.irreversibleTicks + totals.checkpoints
   return {
     name: scenario.name,
     rooms: ROOMS,
@@ -235,6 +269,9 @@ async function measure(scenario: Scenario, kernel: { path: string; hash: string 
     ticks: totals.ticks,
     refusedSteps: totals.refusedSteps,
     refusedInputs: totals.refusedInputs,
+    complete,
+    roomFailures: failures,
+    poolEvents: events,
     stepMs: {
       p50: percentile(stepMs, 0.5),
       p95: percentile(stepMs, 0.95),
@@ -243,7 +280,7 @@ async function measure(scenario: Scenario, kernel: { path: string; hash: string 
     },
     raw: {
       kernelProcesses: pids.length,
-      kernelCpuSeconds: Math.round((kernelCpu - kernelCpu0) * 1000) / 1000,
+      kernelCpuSeconds: Math.round(kernelCpuSeconds * 1000) / 1000,
       serviceCpuSeconds: Math.round(((serviceCpu.user + serviceCpu.system) / 1e6) * 1000) / 1000,
       serviceCpuSecondsWarmup:
         Math.round(
@@ -259,13 +296,15 @@ async function measure(scenario: Scenario, kernel: { path: string; hash: string 
       checkpoints: totals.checkpoints,
       irreversibleTicks: totals.irreversibleTicks,
     },
-    perRoomHour: {
-      cpuSeconds: cpuSeconds / roomHours,
-      memoryGbSeconds: (memoryPerRoom / 1e9) * 3600,
-      egressBytes: totals.egressBytes / roomHours,
-      journalBytes: (totals.journalBytes + totals.checkpointBytes) / roomHours,
-      journalWrites: (journalWritesPerRoom * 3600) / seconds,
-    },
+    perRoomHour: complete
+      ? {
+          cpuSeconds: cpuSeconds / roomHours,
+          memoryGbSeconds: (memoryPerRoom / 1e9) * 3600,
+          egressBytes: totals.egressBytes / roomHours,
+          journalBytes: (totals.journalBytes + totals.checkpointBytes) / roomHours,
+          journalWrites: journalWrites / roomHours,
+        }
+      : null,
   }
 }
 
@@ -281,9 +320,12 @@ const keys = [
   'journalBytes',
   'journalWrites',
 ] as const
-const unit = Object.fromEntries(
-  keys.map((key) => [key, Math.max(...scenarios.map((item) => item.perRoomHour[key]))]),
-) as Record<(typeof keys)[number], number>
+const measured = scenarios.flatMap((item) => (item.perRoomHour ? [item.perRoomHour] : []))
+const unit = measured.length
+  ? (Object.fromEntries(
+      keys.map((key) => [key, Math.max(...measured.map((item) => item[key]))]),
+    ) as Record<(typeof keys)[number], number>)
+  : null
 const report = {
   formatVersion: 1,
   measuredAt: new Date().toISOString(),
@@ -315,11 +357,11 @@ await writeFile(out, `${JSON.stringify(report, null, 2)}\n`)
 const summary = [
   '### Multiplayer: medição de capacidade e custo (MP-54)',
   '',
-  '| Cenário | Ticks | Passo p95 (ms) | Passo p99 (ms) | CPU s / sala-hora | GB-s / sala-hora | Saída MB / sala-hora |',
-  '| --- | --- | --- | --- | --- | --- | --- |',
+  '| Cenário | Completo | Ticks | Passo p95 (ms) | Passo p99 (ms) | CPU s / sala-hora | GB-s / sala-hora | Saída MB / sala-hora | Quedas e eventos do pool |',
+  '| --- | --- | --- | --- | --- | --- | --- | --- | --- |',
   ...scenarios.map(
     (item) =>
-      `| ${item.name} | ${item.ticks} | ${item.stepMs.p95} | ${item.stepMs.p99} | ${item.perRoomHour.cpuSeconds.toFixed(1)} | ${item.perRoomHour.memoryGbSeconds.toFixed(1)} | ${(item.perRoomHour.egressBytes / 1e6).toFixed(1)} |`,
+      `| ${item.name} | ${item.complete ? 'sim' : 'não'} | ${item.ticks} | ${item.stepMs.p95} | ${item.stepMs.p99} | ${item.perRoomHour?.cpuSeconds.toFixed(1) ?? 'sem dado'} | ${item.perRoomHour?.memoryGbSeconds.toFixed(1) ?? 'sem dado'} | ${item.perRoomHour ? (item.perRoomHour.egressBytes / 1e6).toFixed(1) : 'sem dado'} | ${JSON.stringify({ ...item.roomFailures, ...item.poolEvents })} |`,
   ),
   '',
 ].join('\n')
@@ -327,6 +369,12 @@ console.log(summary)
 console.log(`Medição em ${out}`)
 if (process.env.GITHUB_STEP_SUMMARY)
   await writeFile(process.env.GITHUB_STEP_SUMMARY, `${summary}\n`, { flag: 'a' })
+// Nenhum cenário completo: o JSON já foi gravado (com as quedas e os eventos), e a medição falha.
+if (!unit)
+  throw new Error(
+    `Nenhum cenário completo: ${JSON.stringify(scenarios.map((item) => ({ name: item.name, roomFailures: item.roomFailures, poolEvents: item.poolEvents })))}`,
+  )
+// O cenário completo precisa ter andado de verdade: sem isso o custo por sala não vale.
 for (const item of scenarios)
-  if (item.ticks < ROOMS * limits.authoritativeHz * DURATION_SECONDS * 0.5)
+  if (item.complete && item.ticks < ROOMS * limits.authoritativeHz * DURATION_SECONDS * 0.5)
     throw new Error(`O cenário ${item.name} andou menos da metade dos ticks: a medição não vale.`)
