@@ -10,7 +10,8 @@
  * Isto só decide o que a tela mostra. Quem decide se a sala abre ou se a criança entra é o
  * servidor das salas (`HostingPolicy`: o direito do editor, as chaves e o limite do dia).
  */
-type Viewer = {
+export type Viewer = {
+  readonly id?: string
   readonly kids?: { readonly kind: string } | null
   readonly act?: unknown
 } | null
@@ -26,7 +27,7 @@ export function multiplayerOpenForFamilies(): boolean {
 }
 
 /** Só a criança na própria sessão de aluno (nunca suporte nem sessão de leitura). */
-function isChild(viewer: Viewer): boolean {
+export function isChild(viewer: Viewer): boolean {
   return viewer?.kids?.kind === 'student' && !viewer.act
 }
 
