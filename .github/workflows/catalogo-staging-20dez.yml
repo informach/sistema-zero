@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '02c4298763e7bfd99da0a60895564fe8fcd897b7'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'd6e0f16b40b8020e8c675c8f788ae0400c9e7142'
     runs-on: ubuntu-24.04
     timeout-minutes: 4
     steps:
@@ -25,7 +25,17 @@ jobs:
               path=f'repos/informach/sistema-zero/actions/jobs/{job}'
               info=json.loads(subprocess.check_output(['gh','api',path]))
               assert info['run_id']==51655795841 and info['head_branch']=='staging' and info['head_sha']=='7c4f9096048cbad64bf663389dc78e0ce45d1afe' and info['conclusion']=='failure'
-              data=subprocess.check_output(['gh','api',path+'/logs'],stderr=subprocess.DEVNULL).decode(errors='replace').splitlines()
+              r=subprocess.run(['gh','api',path+'/logs'],capture_output=True)
+              if r.returncode:
+                  print('EX24 falha', r.returncode,re.findall(r'HTTP [0-9]+|not found|Forbidden|expired|timed out|Unauthorized|Too Many Requests|too large|ENOSPC',r.stderr.decode(errors='replace'),re.I))
+                  import zipfile,io
+                  all_logs=subprocess.run(['gh','api',f'repos/informach/sistema-zero/actions/runs/{info["run_id"]}/logs'],capture_output=True)
+                  if all_logs.returncode:
+                      print('EX24 arquivo', re.findall(r'HTTP [0-9]+|not found|Forbidden|expired|timed out|Unauthorized|Too Many Requests|too large|ENOSPC',all_logs.stderr.decode(errors='replace'),re.I))
+                      raise SystemExit(1)
+                  z=zipfile.ZipFile(io.BytesIO(all_logs.stdout))
+                  data=z.read(next(k for k in z.namelist() if info['name'] in k and '/' not in k)).decode(errors='replace').splitlines()
+              else:data=r.stdout.decode(errors='replace').splitlines()
               test=''
               n=0
               for line in data:
