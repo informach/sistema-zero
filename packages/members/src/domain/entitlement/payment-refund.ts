@@ -1,3 +1,5 @@
+import type { EntitlementStatus } from './entitlement.status'
+
 /**
  * Decisão 5 (24/12/2026), fluxo antigo (matrícula pela compra do lead): o estorno TOTAL de um
  * pagamento revoga, na hora, só o que ele concedeu.
@@ -16,7 +18,8 @@
 export type RefundableEntitlement = Readonly<{
   id: string
   userId: string
-  status: 'active' | 'expired' | 'revoked'
+  /** Só `active` vigente muda; `pending` (compra ainda não confirmada) e as encerradas, não. */
+  status: EntitlementStatus
   sourceKind: string
   sourceId: string
   subscriptionId: string | null
