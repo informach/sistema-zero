@@ -4525,6 +4525,26 @@ const config: GatewayConfigInput = {
       rateLimit: { max: 120, windowMs: 60_000, by: 'json-field', field: 'context.playId' },
     },
     {
+      // MP-26: a regra comum de todo player hospedado do Mural (o `/jogar`, o remix, o ambiente
+      // Python público e os arquivos Pro), perguntada pelo BFF assinado ANTES de entregar o que
+      // executa. Sem esta rota a borda respondia 404 e, com a regra ligada na staging, todo jogo
+      // do Mural recusava com 503 (achado da MP-56). Cota por jogo: cada visita pergunta uma vez,
+      // e o jogo popular não pode ser guardado por excesso de pedidos.
+      id: 'members-studio-hosted-play',
+      methods: ['POST'],
+      pathPattern: '/members/internal/studio/hosted-play',
+      service: 'members',
+      auth: {
+        required: true,
+        mode: 'any',
+        strategies: ['hmac'],
+        allowedConsumers: ['member-shell'],
+      },
+      transforms: membersInternalTransforms,
+      maxBodyBytes: 4_096,
+      rateLimit: { max: 600, windowMs: 60_000, by: 'json-field', field: 'playId' },
+    },
+    {
       // MP-45: o jogo Python da sala de jogo de quem entra. Só o BFF assinado (que leu o jogo da
       // sala pela borda, com o lugar de quem pede) pergunta; cota por sala.
       id: 'members-studio-multiplayer-room-runtime',
