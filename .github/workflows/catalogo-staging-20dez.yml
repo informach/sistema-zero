@@ -1,0 +1,87 @@
+name: Conferência editorial exclusiva de staging
+on:
+  push:
+    branches: ['ops/catalogo-staging-20dez']
+    paths: ['.github/workflows/catalogo-staging-20dez.yml']
+permissions:
+  contents: read
+concurrency:
+  group: operacao-catalogo-staging-20dez
+  cancel-in-progress: false
+jobs:
+  catalogo:
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'e45b6e4567e383405d52e4270546317c19ffac97'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: 1d1dbb1fac199220c0a1b7e6d3ad9b58c90d7ce9
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-railway
+            .railway
+            scripts/ci
+            scripts/release
+
+      - uses: ./.github/actions/setup-railway
+      - name: Prévia de hospedagem em modo de leitura, só os totais de staging
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+          RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
+          RAILWAY_SSH_KNOWN_HOSTS: ${{ secrets.RAILWAY_SSH_KNOWN_HOSTS }}
+        run: |
+          node --input-type=module <<'NODE'
+          import {execFileSync} from 'node:child_process'
+          import {prepareSsh} from './scripts/ci/kids-journey-rollout.mjs'
+          import {stagingJourney as target} from './scripts/release/kids-journey-targets.mjs'
+          function remote(cmd,input,retry=0){
+           const ssh=prepareSsh(process.env)
+           const env={HOME:process.env.HOME,PATH:process.env.PATH,RAILWAY_API_TOKEN:process.env.RAILWAY_TOKEN}
+           try{
+            let output=''
+            try{
+             output=execFileSync('railway',['ssh','-p',target.project,'-e',target.environment,'-s',target.members,'-i',ssh.identity,'--','bun','-e',cmd],{env,input,encoding:'utf8',stdio:["pipe","pipe","pipe"],timeout:170000,maxBuffer:10485760})
+            }catch(e){
+             output=String(e.stdout??'')
+             const seconds=Number(String(e.stderr??'').match(/You are being ratelimited. Try again in (\d+) seconds/)?.[1])
+             if(!output&&seconds>0&&seconds<2700&&retry<3){
+               console.log('CATALOGO espera',seconds)
+               execFileSync('sleep',[String(seconds+8)])
+               return remote(cmd,input,retry+1)
+             }
+             const codes=(String(e.stderr??'')+' '+output).match(/rate limit|ECONNRESET|handshake|WebSocket|not found|timed out|closed|ssh connection|unavailable|too many|forbidden|cannot connect|unauthorized|permission denied|refused|no active|no running|service not|failed to|invalid|token expired|limit exceeded|broken pipe|connection reset|\b[45]\d\d\b/ig)||[]
+             if(!output.includes("SZ_CATALOGO=")) console.log('CATALOGO canal',JSON.stringify({status:e.status,signal:e.signal,codes:codes.slice(0,6),bytes:output.length,diagnostico:String(e.stderr??'').slice(0,310).split(/\s+/).map(x=>/^[a-zA-Z.:_-]{1,17}$/.test(x)?x:'*').join(' ')}))
+            }
+            const result=output.split(/\r?\n/).find(l=>l.startsWith('SZ_CATALOGO='))
+            if(!result)throw Error(output.match(/SZ_FALHA=[A-Za-z0-9_ ]{1,55}/)?.[0]??'Sem recibo de staging')
+            return JSON.parse(result.slice(12))
+           }finally{ssh.dispose()}
+          }
+
+          async function hostingPreview() {
+           const e=process.env
+           if(e.RAILWAY_ENVIRONMENT_ID!=='f634cff6-aafb-4804-8b69-172fad4e946e'||e.RAILWAY_PROJECT_ID!=='415d5a1c-5f75-432c-8445-b395d0977ce3'||e.RAILWAY_SERVICE_ID!=='aa282801-ffba-477c-af6d-394b2f4f9af9'||e.RAILWAY_ENVIRONMENT_NAME!=='staging'||e.RAILWAY_SERVICE_NAME!=='members')throw Error('ambiente')
+           if(e.MULTIPLAYER_HOSTED_PLAY_RULE!=='observed')return {observed:false}
+           const script='/app/scripts/multiplayer/preview-hosting-rule.ts'
+           if(!await Bun.file(script).exists())return {script:false}
+           const fs=await import('node:fs/promises')
+           const dir=await fs.mkdtemp('/tmp/mp28-staging-')
+           try{
+            const proc=Bun.spawn([process.execPath,'--no-env-file',script],{cwd:'/app',env:{PATH:e.PATH,MP_PREVIEW_OUTPUT_DIRECTORY:dir,MP_PREVIEW_MEMBERS_DATABASE_URL:e.DATABASE_URL,MP_PREVIEW_HUB_DATABASE_URL:e.DATABASE_URL},stdin:'ignore',stdout:'ignore',stderr:'pipe'})
+            const err=await new Response(proc.stderr).text()
+            if(await proc.exited!==0)return {observed:true,failed:true,reason:/permission denied/i.test(err)?'permission':/does not exist/i.test(err)?'schema':/cannot find module/i.test(err)?'deps':'preview'}
+            const files=(await fs.readdir(dir)).filter(n=>n.endsWith('.json'))
+            if(files.length!==1)throw Error('report')
+            const r=await Bun.file(dir+'/'+files[0]).json()
+            if(r.readOnly!==true||r.version!==1||!/^[a-f0-9]{64}$/.test(r.sha256))throw Error('read-only')
+            const keys=['no-ar','no-ar-na-cauda','adormeceria','ambiguo','fora-do-mural']
+            if(!keys.every(k=>Number.isSafeInteger(r.totals[k])&&r.totals[k]>=0))throw Error('totals')
+            return {observed:true,readOnly:true,totals:Object.fromEntries(keys.map(k=>[k,r.totals[k]])),sha256:r.sha256}
+           }finally{await fs.rm(dir,{recursive:true,force:true})}
+          }
+          const summary=remote('('+hostingPreview.toString()+')().then(x=>console.log("SZ_CATALOGO="+JSON.stringify(x))).catch(()=>console.log("SZ_FALHA=previa"))','')
+          console.log('CATALOGO previa',JSON.stringify(summary))
+          if(!summary.readOnly)throw Error('Prévia indisponível')
+
+          NODE
