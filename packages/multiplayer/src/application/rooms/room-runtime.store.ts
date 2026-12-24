@@ -67,6 +67,11 @@ export interface JournalRows {
   checkpoint: (SealedBlobRow & { generation: number; seq: number }) | null
   batches: (SealedBlobRow & { generation: number; firstSeq: number; lastSeq: number })[]
   operations: { profileId: string; operationId: string }[]
+  /**
+   * MP-23: quando a posição durável mais nova foi gravada (o lote ou o checkpoint mais adiante),
+   * no relógio do serviço. A retomada mede por ele quanto tempo a sala ficou fora do ar.
+   */
+  durableAt: Date | null
 }
 
 const blobColumns = (row: {
@@ -425,6 +430,7 @@ export class RoomRuntimeStore implements JournalStore {
         firstCursor: cursor,
         lastCursor: cursor + input.commands.length,
         ...input.blob,
+        createdAt: now,
       })
       if (input.commands.length)
         await context.db.insert(roomCommands).values(
@@ -482,6 +488,7 @@ export class RoomRuntimeStore implements JournalStore {
         rulesHash: room.rulesHash,
         kernelHash: room.kernelHash,
         ...input.blob,
+        createdAt: now,
       })
       const [moved] = await context.db
         .update(rooms)
@@ -595,6 +602,12 @@ export class RoomRuntimeStore implements JournalStore {
       .select({ profileId: roomCommands.profileId, operationId: roomCommands.operationId })
       .from(roomCommands)
       .where(eq(roomCommands.roomId, id))
+    // O ponto durável mais adiante: o último lote, ou o checkpoint quando não há lote depois dele.
+    const latest = batches.reduce<{ seq: number; at: Date } | null>(
+      (best, batch) =>
+        !best || batch.lastTick > best.seq ? { seq: batch.lastTick, at: batch.createdAt } : best,
+      checkpoint ? { seq: checkpoint.tick, at: checkpoint.createdAt } : null,
+    )
     return {
       checkpoint: checkpoint
         ? { ...blobColumns(checkpoint), generation: checkpoint.generation, seq: checkpoint.tick }
@@ -606,6 +619,7 @@ export class RoomRuntimeStore implements JournalStore {
         lastSeq: batch.lastTick,
       })),
       operations,
+      durableAt: latest?.at ?? null,
     }
   }
 

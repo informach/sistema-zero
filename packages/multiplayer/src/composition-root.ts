@@ -1068,6 +1068,7 @@ export function createApplication(
           adopt: (recovered) => opened.adopt(recovered),
           rights: roomRights,
           ...(overrides.wallClock ? { wallClock: overrides.wallClock } : {}),
+          clock: overrides.clock ?? (() => new Date()),
           log,
         })
       await roomsServer.listen(env.PORT, env.HOST)
