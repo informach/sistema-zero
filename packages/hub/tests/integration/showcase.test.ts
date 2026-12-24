@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { conviteDoJogo, modelosDoMural } from '@sistemazero/core/mural/triagem'
 import { canonicalHmacMessage, signHmac } from '@sistemazero/core/security'
 import { z } from 'zod'
 import type { AccessConfig } from '../../src/domain/access/access-config'
@@ -8,6 +9,7 @@ import {
   jsonRequest,
   publishApprovedLessonRequest,
   publishApprovedStudioRequest,
+  publishStudioRequest,
   readStudioPublication,
   studentHeaders,
 } from '../helpers'
@@ -71,6 +73,75 @@ describe('vitrine (Mural dos Criadores)', () => {
       'x-auth-profile-name': 'Sofia',
     })
   }
+
+  test('retirada assinada e restrita ao autor interrompe o jogo público', async () => {
+    const anterior = { ...process.env }
+    try {
+      process.env.RAILWAY_PROJECT_ID = '415d5a1c-5f75-432c-8445-b395d0977ce3'
+      process.env.RAILWAY_ENVIRONMENT_ID = 'f634cff6-aafb-4804-8b69-172fad4e946e'
+
+      const profileId = randomUUID()
+      const headers = child(profileId)
+      const r = await publishApprovedStudioRequest(
+        ctx.app,
+        jsonRequest('POST', '/hub/internal/showcase-thread-studio', {
+          headers,
+          body: studioBody(),
+        }),
+      )
+      const { thread } = await readStudioPublication(r)
+      const playId = thread.playId
+      const acesso = async () =>
+        (
+          await ctx.app.handle(
+            jsonRequest('GET', `/hub/internal/studio-play/${playId}`, { headers }),
+          )
+        ).json()
+      const retirar = async (perfil: string, tempo: number, assinar = true) => {
+        const path = '/hub/internal/family-withdraw'
+        const body = JSON.stringify({
+          playId,
+          profileId: perfil,
+          validUntil: new Date(Date.now() + tempo).toISOString(),
+        })
+        const ts = Math.floor(Date.now() / 1000)
+        const sig = signHmac(
+          'test-gateway-hmac-secret-0001',
+          canonicalHmacMessage({ method: 'POST', path, body }),
+          ts,
+        )
+        return ctx.app.handle(
+          new Request(`http://localhost${path}`, {
+            method: 'POST',
+            body,
+            headers: {
+              'content-type': 'application/json',
+              ...(assinar ? { 'x-signature': `t=${ts},v1=${sig}` } : {}),
+            },
+          }),
+        )
+      }
+      expect(await acesso()).toMatchObject({ visible: true })
+      expect((await retirar(profileId, 5000, false)).ok).toBe(false)
+      expect(await (await retirar(randomUUID(), 5000)).json()).toEqual({ playId, retirado: false })
+      expect(await (await retirar(profileId, -5000)).json()).toEqual({ playId, retirado: false })
+      expect(await acesso()).toMatchObject({ visible: true })
+      expect(await (await retirar(profileId, 5000)).json()).toMatchObject({
+        retirado: true,
+        playId,
+      })
+      expect(await acesso()).toMatchObject({ visible: false })
+      expect(await (await retirar(profileId, 5000)).json()).toMatchObject({
+        retirado: true,
+        playId,
+      })
+    } finally {
+      for (const k of ['RAILWAY_PROJECT_ID', 'RAILWAY_ENVIRONMENT_ID']) {
+        if (anterior[k] === undefined) delete process.env[k]
+        else process.env[k] = anterior[k]
+      }
+    }
+  })
 
   test('Mural, comentários e jogo público usam apelido atual mesmo com nome privado no snapshot', async () => {
     const authorId = randomUUID(),
@@ -761,6 +832,52 @@ describe('vitrine (Mural dos Criadores)', () => {
     playId: randomUUID(),
     clientIdempotencyKey: randomUUID(),
     ...over,
+  })
+
+  test('Faísca compartilha o modelo conferido só com aceite vigente e sem pedido por jogo', async () => {
+    const anterior = { ...process.env }
+    try {
+      process.env.RAILWAY_PROJECT_ID = '415d5a1c-5f75-432c-8445-b395d0977ce3'
+      process.env.RAILWAY_ENVIRONMENT_ID = 'f634cff6-aafb-4804-8b69-172fad4e946e'
+
+      let autorizado = false
+      ctx = buildApp({
+        fixturePersonalBand: 'faisca',
+        internalToken: INTERNAL,
+        publicationConsent: { current: async () => (autorizado ? 'allowed' : 'pending') },
+      })
+      await seedMural(ctx)
+      const pessoa = randomUUID()
+      ownsStudio(pessoa)
+      const headers = child(pessoa)
+      const [title, modelo] = modelosDoMural[0]
+      const publicar = (extra: Record<string, unknown> = {}) =>
+        publishStudioRequest(
+          ctx.app,
+          jsonRequest('POST', '/hub/internal/showcase-thread-studio-standalone', {
+            headers,
+            body: standaloneBody({
+              title,
+              description: conviteDoJogo,
+              coverImageUrl: undefined,
+              sourceProjectId: '01HZX3EBQ6T18JVMH819DZ1ADT',
+              studioMeta: { pro: false, extensions: [], programmingLanguage: 'javascript' },
+              triagem: { versao: 'a'.repeat(64), modelo },
+              ...extra,
+            }),
+          }),
+        )
+      expect((await publicar()).status).toBe(403)
+      autorizado = true
+      expect((await publicar({ title: 'Outro jogo' })).status).toBe(403)
+      const resultado = await publicar()
+      expect(await resultado.json()).toMatchObject({ thread: { status: 'visible' } })
+    } finally {
+      for (const k of ['RAILWAY_PROJECT_ID', 'RAILWAY_ENVIRONMENT_ID']) {
+        if (anterior[k] === undefined) delete process.env[k]
+        else process.env[k] = anterior[k]
+      }
+    }
   })
 
   test('oficina publica com prova do snapshot, deduplica e não concede marco de curso ou desafio', async () => {

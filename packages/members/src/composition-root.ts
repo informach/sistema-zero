@@ -6,6 +6,7 @@ import {
   type ProfileRevocation,
   sendProfileRevocation,
 } from '@sistemazero/core/multiplayer/profile-revocation'
+import { pilotoMural } from '@sistemazero/core/mural/triagem'
 import { parentRankingShown } from '@sistemazero/core/parent-controls'
 import { CheckAccessService } from './application/access/check-access.service'
 import { AccessCheckService } from './application/access-check/access-check.service'
@@ -219,6 +220,7 @@ import {
 import { createAdultRemovalPurposeHttpGateway } from './infrastructure/gateways/adult-removal-purpose-http.gateway'
 import { createAuthHttpGateway } from './infrastructure/gateways/auth-http.gateway'
 import { createCatalogHttpGateway } from './infrastructure/gateways/catalog-http.gateway'
+import { createConsentHttpGateway } from './infrastructure/gateways/consent-http.gateway'
 import { createCurrentLearningActorHttpGateway } from './infrastructure/gateways/current-learning-actor-http.gateway'
 import { createFamilyAuthorityHttpGateway } from './infrastructure/gateways/family-authority-http.gateway'
 import { FunnelChallengeAnalyticsGateway } from './infrastructure/gateways/funnel-challenge-analytics.gateway'
@@ -1346,6 +1348,15 @@ export async function createApplication(env: Env): Promise<Application> {
     clock,
   })
   // Chaves dos pais por criança (frente Famílias e Escolas, lote 2).
+  const consentimentoZappy = pilotoMural(process.env)
+    ? env.AUTH_BASE_URL && env.AUTH_INTERNAL_TOKEN
+      ? createConsentHttpGateway({
+          baseUrl: env.AUTH_BASE_URL,
+          internalToken: env.AUTH_INTERNAL_TOKEN,
+          clock,
+        })
+      : null
+    : undefined
   const parentControls = new ParentControlsService(
     new DrizzleParentControlsRepository(db, clock),
     clock,
@@ -1366,6 +1377,7 @@ export async function createApplication(env: Env): Promise<Application> {
     // Multiplayer (5.5c): a sala reconfere a criança na hora quando as chaves mudam.
     (profileId) =>
       multiplayerNotice({ accountId: null, profileIds: [profileId], reason: 'parent_controls' }),
+    consentimentoZappy,
   )
   liveParentControls = parentControls
   // Multiplayer (5.5c): matrícula revogada ou vencida (webhook, Admin): as salas da conta reconferem.
@@ -1473,7 +1485,7 @@ export async function createApplication(env: Env): Promise<Application> {
     gamificationRepo,
     clock,
     kidsRegistry,
-    parentControls,
+    { forChild: (profileId) => parentControls.paraTelaKids(profileId) },
     accessCheck,
     // E6: `schoolControls` junto das chaves dos pais (o Kids fecha o Zappy pela regra da escola).
     schoolZappy,
@@ -2284,6 +2296,7 @@ export async function createApplication(env: Env): Promise<Application> {
     muralPedidos: {
       service: new PedidosMuralService({ pedidos: pedidosMural, clock }),
       responsavel: new PedidosMuralDoResponsavelService({
+        hub,
         authority: guardianAuthority,
         pedidos: pedidosMural,
         clock,

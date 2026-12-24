@@ -19,6 +19,8 @@ import { type ReactNode, useCallback, useEffect, useId, useRef, useState } from 
 import { FamilySubscribeSetup } from '@/components/familia/account/subscribe/family-setup'
 import { useBandNames } from '@/components/familia/band-names-provider'
 import { useConfirmarQueEVoce } from '@/components/familia/confirmar/confirmar-dialogo'
+import { EscolhasIniciais } from '@/components/familia/crianca/escolhas-iniciais'
+import { usePilotoDaFamilia } from '@/components/familia/crianca/piloto-da-familia'
 import { SucessoCalmo } from '@/components/familia/estados'
 import { CabecalhoDaFamilia } from '@/components/familia/minha-familia/cabecalho'
 import { apiGet } from '@/lib/api'
@@ -335,6 +337,7 @@ export function FamilyProfileWorkspace({
     loginHref = confirmarHref(FAMILIA_ROUTES.novaCrianca, 'cadastrar-crianca'),
     confirmar = useConfirmarQueEVoce()
 
+  const piloto = usePilotoDaFamilia()
   const prepared = recovered
   const load = useCallback(async (signal: AbortSignal) => {
     setLoading(true)
@@ -532,38 +535,48 @@ export function FamilyProfileWorkspace({
         <div className="max-w-3xl">
           <CartaoDaNovaCrianca titulo={`Perfil de ${prepared.label}`}>
             {admission?.state === 'admitted' ? (
-              // Mesa da família, lote 7: o perfil pronto é o "sucesso calmo" (o foco vai ao título).
-              <SucessoCalmo
-                cartao={false}
-                titulo="Perfil criado"
-                texto={`${prepared.label} já pode entrar no Kids. Você pode ajustar a voz e o Zappy agora ou depois, em Permissões.`}
-                acoes={
-                  <div className="flex flex-wrap gap-3">
-                    <Link
-                      href={`${childHref(prepared.profileId, 'limites')}#voz-e-zappy`}
-                      prefetch={false}
-                      className={PRIMARY_ACTION}
-                      onClick={(event) => {
-                        event.preventDefault()
-                        onOpen(prepared, event.currentTarget.href)
-                      }}
-                    >
-                      Escolher voz e Zappy
-                    </Link>
-                    <Link
-                      href={childHref(prepared.profileId)}
-                      prefetch={false}
-                      className="sz-btn-outline"
-                      onClick={(event) => {
-                        event.preventDefault()
-                        onOpen(prepared)
-                      }}
-                    >
-                      Abrir a página da criança
-                    </Link>
-                  </div>
-                }
-              />
+              piloto ? (
+                <EscolhasIniciais
+                  key={prepared.profileId}
+                  perfil={prepared.profileId}
+                  nome={prepared.label}
+                  concluir={() => onOpen(prepared)}
+                  permissoes={() => onOpen(prepared, childHref(prepared.profileId, 'limites'))}
+                />
+              ) : (
+                // Mesa da família, lote 7: o perfil pronto é o "sucesso calmo" (o foco vai ao título).
+                <SucessoCalmo
+                  cartao={false}
+                  titulo="Perfil criado"
+                  texto={`${prepared.label} já pode entrar no Kids. Você pode ajustar a voz e o Zappy agora ou depois, em Permissões.`}
+                  acoes={
+                    <div className="flex flex-wrap gap-3">
+                      <Link
+                        href={`${childHref(prepared.profileId, 'limites')}#voz-e-zappy`}
+                        prefetch={false}
+                        className={PRIMARY_ACTION}
+                        onClick={(event) => {
+                          event.preventDefault()
+                          onOpen(prepared, event.currentTarget.href)
+                        }}
+                      >
+                        Escolher voz e Zappy
+                      </Link>
+                      <Link
+                        href={childHref(prepared.profileId)}
+                        prefetch={false}
+                        className="sz-btn-outline"
+                        onClick={(event) => {
+                          event.preventDefault()
+                          onOpen(prepared)
+                        }}
+                      >
+                        Abrir a página da criança
+                      </Link>
+                    </div>
+                  }
+                />
+              )
             ) : (
               <p role="status" aria-live="polite" className="text-[1.0625rem]">
                 {admission?.state === 'needs_action'

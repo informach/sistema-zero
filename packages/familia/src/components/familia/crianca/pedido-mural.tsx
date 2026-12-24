@@ -17,6 +17,7 @@ import type { CriancaInfo } from '@/lib/crianca-data'
 import type { Read } from '@/lib/home-data'
 import { naDia } from '@/lib/inicio'
 import { NaoDeuParaLer } from './partes'
+import { RetirarDoMural } from './retirar-do-mural'
 
 type Pedido = PedidosMuralDoResponsavel['pedidos'][number]
 
@@ -95,9 +96,10 @@ export function PedidosDoMural({
               {crianca.name}. Você pode retirar a autorização em Permissões.
             </p>
             {publicados.map((item) => (
-              <p key={item.playId + item.publicadoEm} className="text-sm font-bold">
+              <div key={item.playId + item.publicadoEm} className="text-sm font-bold">
                 {item.titulo} · {quandoPediu(item.publicadoEm, now)}
-              </p>
+                <RetirarDoMural perfil={crianca.id} playId={item.playId} titulo={item.titulo} />
+              </div>
             ))}
           </div>
         ) : null}
