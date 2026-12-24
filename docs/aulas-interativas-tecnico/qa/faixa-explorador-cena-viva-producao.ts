@@ -170,6 +170,21 @@ No estúdio de vídeo os oito formam um curso só, \`${CURSO_DOS_VIDEOS}\`, com 
 
 1920 × 1080, 30 fps. Tudo o que importa fica entre x 84 e 1836 e entre y 92 e 1008.
 
+## O Estúdio vai mudar de desenho
+
+O design system da plataforma (24/12/2026, \`docs/propostas/padrao-plataforma-2026-12-24\`) prevê outra tela para o Estúdio do Explorador. **Confira se ela já está pronta no app antes de gravar voz ou vídeo.** Os roteiros descrevem a tela pela cor, pelo desenho e pelo lugar, então a voz também muda. O que a proposta mostra de diferente:
+
+| Hoje, nos roteiros | Na proposta |
+| --- | --- |
+| Rodar: botão verde com a bandeira, em cima do jogo | Botão azul com a bandeira e a palavra, embaixo do jogo |
+| Começo: botão azul com a setinha que volta | Botão branco, com a palavra azul |
+| Gaveta Mover: uma seta | Quatro setas em cruz |
+| Bloco Andar: duas pegadas | Só a palavra, a seta e o número |
+| Bloco do som: Som, com o alto-falante | Tocar, com a nota musical |
+| Verificar projeto: botão azul | Botão verde |
+
+Quando a tela nova estiver no app: capture de novo as peças, acerte essas frases nos oito cursos, regrave só as partes que mudaram e siga para o vídeo.
+
 ## Antes de gravar cada curso
 
 Repita esta conferência a cada curso, mesmo que ele já tenha passado antes. Ajuste o que precisar na fonte **antes** da voz e do vídeo. Os critérios (artes, jogo, passo a passo, didática, simplicidade e ritmo) estão nas [Diretrizes](../../../../aulas-interativas-tecnico/DIRETRIZES-PEDAGOGICAS.md#conferir-tudo-antes-de-gravar-e-o-ritmo-do-vídeo-direção-de-24122026).
@@ -184,7 +199,7 @@ Repita esta conferência a cada curso, mesmo que ele já tenha passado antes. Aj
 A gravação de O robô explorador é o modelo **técnico** (arte, câmera e mão); as falas e o exemplo do Dedé seguem o roteiro novo. Todos os comandos partem da raiz.
 
 1. Tela do editor: suba o player com \`PORT=5209 bun packages/community-kids/e2e-scenes/fixtures/aula-cena-viva/serve.ts\`. Depois, \`captura-explorador.mjs\` extrai as gavetas, os blocos, os menus, o palco e as janelas, e \`arte_explorador.py\` grava as peças SVG e as medidas (\`explorador-medidas.json\`).
-2. Grave as falas de [vozes](../vozes/) e alinhe cada tomada com \`alinha.py\`, com um corte em cada pausa. Confira o "Oi!" do começo: se ele sair com menos de 0,2 s, corte a tomada logo depois dele.
+2. Grave as falas de [vozes](../vozes/) e alinhe cada tomada com \`alinha.py\`, com um corte em cada pausa e com \`--soltar\`, que devolve à palavra o som que o alinhador marcou como silêncio (sem ele a boca fecha antes da hora). Confira o "Oi!" do começo: se ele sair com menos de 0,2 s, corte a tomada logo depois dele.
 3. Receita: parta de \`receita_robo_explorador.py\`, com a arte só daquele curso em um arquivo próprio, como \`arte_robo_explorador.py\`. Em \`receita_cade_passaro.py\` está o modelo do ritmo com calma: cada passo espera o tempo de ver, e a câmera e a mão só andam nele com \`junto\`. O EdiSVG aceita até 2.000 objetos por projeto e 4.000 vértices por traçado.
 4. Monte e renderize com \`producao.ts\`. Una com \`bun scripts/cursos/estudio/entregar-cena-viva.ts <curso> <aula>\`, que junta só os vídeos daquela aula e pula as partes que são quiz. Reveja o MP4 com \`cortes.py\` e \`revisar-camera.ts\`.
 5. Escreva o teste dos toques, como em \`robo-explorador-producao.test.ts\` e \`cade-passaro-producao.test.ts\`: cada toque cai dentro do controle que a fala cita.
