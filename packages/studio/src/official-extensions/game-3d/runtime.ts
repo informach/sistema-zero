@@ -3161,11 +3161,10 @@ const gameThreeDRuntimeBase = `import * as THREE from 'three';
         var now = typeof t === 'number' ? t : 0;
         var d = world._lastT ? (now - world._lastT) / 1000 : 0;
         if (d < 0) d = 0;
+        if (world._budget) world._budget.sample(d);
         if (d > 0.1) d = 0.1;
         world._dt = d;
         world._lastT = now;
-        // Sonda de FPS do orçamento (entre 1,5 s e 4 s; abaixo de 45 passa ao nível leve).
-        if (world._budget) world._budget.sample(d);
         // As regras de jogo andam com a cena ATUAL; com o jogo pausado (tela de início, fim
         // de jogo, recomeçando) os laços da criança esperam e a cena só é redesenhada.
         var ruled = world === _currentWorld();

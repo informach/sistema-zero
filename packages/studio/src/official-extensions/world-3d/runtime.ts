@@ -8501,6 +8501,7 @@ const world3DRuntimeSource = `import * as THREE from 'three';
     var dt = _lastT ? (nowT - _lastT) / 1000 : 0;
     _lastT = nowT;
     if (!(dt >= 0)) dt = 0;
+    renderBudget.sample(dt);
     // Clamp (1/30): aba em segundo plano não teleporta o mundo.
     if (dt > 1 / 30) dt = 1 / 30;
     currentDt = dt;
@@ -8509,10 +8510,6 @@ const world3DRuntimeSource = `import * as THREE from 'three';
     /*__SZ_3D_INVESTIGAR_QUADRO__*/
     var hostRun = !_paused && !_hostPaused;
     if (hostRun) playTime += dt;
-
-    // Sonda de qualidade (orçamento compartilhado): mede o FPS entre 1.5 s e 4 s de passeio;
-    // abaixo de 45 liga o modo turbo (uma vez, sem ping-pong).
-    renderBudget.sample(dt);
 
     // Bullet-time: escala o dt DEPOIS da sonda (a sonda mede o quadro REAL —
     // escalar antes mentiria o FPS e o turbo nunca ligaria). Volta em ~1,2 s.
