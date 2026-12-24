@@ -223,6 +223,8 @@ function PredictionQuizSession({
     saveDraft(answers, index, choice)
   }
   const [focusRevision, setFocusRevision] = useState(0)
+  // A figura em movimento que não veio não deixa um buraco: o palco parado continua.
+  const [semFigura, setSemFigura] = useState<string | null>(null)
   const group = useRef<HTMLDivElement>(null)
   const heading = useRef<HTMLHeadingElement>(null)
   const sceneHeading = useRef<HTMLSpanElement>(null)
@@ -313,7 +315,8 @@ function PredictionQuizSession({
   const escolhida = selected ? letraDe(selected) : null
   const aconteceu = (feedback?.correctChoiceIds ?? []).flatMap((id) => letraDe(id) ?? [])
   const certa = question.choices.find((c) => feedback?.correctChoiceIds?.includes(c.id))
-  const depois = checked && cenaViva && certa ? resultadoEmMovimento(certa.label) : null
+  const movimento = checked && cenaViva && certa ? resultadoEmMovimento(certa.label) : null
+  const depois = movimento && movimento.src !== semFigura ? movimento : null
   return (
     <div
       className="sz-garden-quiz rounded-[1.25rem] bg-background p-5 md:p-6"
@@ -413,6 +416,7 @@ function PredictionQuizSession({
               stage={question.predictionStage}
               result={checked}
               depois={depois}
+              onSemFigura={() => setSemFigura(movimento?.src ?? null)}
             />
           ) : question.predictionScene.startsWith('simbolos-') ? (
             <SimbolosQuizScene

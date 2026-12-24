@@ -20,6 +20,9 @@ Cada parte foi montada no editor só com os toques que a Helena manda.
 | O personagem só muda de casa com o jogo parado | Os cursos 1 e 7 mandam tocar em Começo antes de mudar alguém de lugar |
 | Se a pergunta vinha antes da regra que apaga a luz na mesa, o pássaro não pulava | Em qualquer ordem de montagem, a pergunta espera as outras regras começarem |
 | A faixa de objetivos e a janela de envio não tinham Ouvir | Agora têm. Segurar um bloco também fala, como na Faísca |
+| O quiz da luz apagada mostrava a lâmpada acesa | O palco do quiz escurece e a lâmpada aparece apagada |
+| O desafio extra do foguete 3D pedia um toque depois do Fim, quando o toque não vale mais | O desafio agora é a contagem de sinos antes da subida |
+| O Ouvir dos objetivos lia o desafio extra como obrigatório e repetia um resultado vencido | A voz diz o mesmo que a tela |
 | O quiz mostrava só o palco parado | Depois da resposta, a figura certa roda no lugar dele |
 
 ## O que o Estúdio confere

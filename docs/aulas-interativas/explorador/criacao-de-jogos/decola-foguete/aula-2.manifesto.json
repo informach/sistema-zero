@@ -46,7 +46,8 @@
                   "coluna": 4,
                   "linha": 3
                 }
-              ]
+              ],
+              "escuro": true
             },
             "prompt": "A luz está apagada e você toca no foguete. O que ele faz?\n\n![O programa do foguete: Ao tocar. Se a luz está acesa: Andar três casas para cima. A luz está apagada.](/api/lesson-visuals/previsao-cena-viva-foguete-programa-v1.svg)",
             "choices": [

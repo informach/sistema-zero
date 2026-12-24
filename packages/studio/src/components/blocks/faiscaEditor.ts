@@ -108,8 +108,12 @@ export function attachCenaTap(workspace: Blockly.WorkspaceSvg): () => void {
 }
 
 /** Segurar para ouvir os blocos e as gavetas, na Faísca e no Explorador (23/12/2026). */
-export function attachCenaHold(workspace: Blockly.WorkspaceSvg): () => void {
+export function attachCenaHold(
+  workspace: Blockly.WorkspaceSvg,
+  { keepTouchMenu = false }: { keepTouchMenu?: boolean } = {},
+): () => void {
   return attachHoldToHear(workspace, {
+    keepTouchMenu,
     blockText: (block) => {
       const values = Object.fromEntries(
         cenaBlockFieldNames(block.type).map((name) => [name, String(block.getFieldValue(name))]),

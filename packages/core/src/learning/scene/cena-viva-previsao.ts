@@ -63,6 +63,8 @@ export interface CenaVivaPredictionStage {
   elenco: CenaVivaPrevisaoAtor[]
   /** O placar de estrelas (0 a 3). Ausente: a pergunta não usa estrelas e o placar não aparece. */
   estrelas?: number
+  /** A luz está apagada: a cena escurece e a lâmpada aparece apagada. Ausente: acesa. */
+  escuro?: true
 }
 
 /** O palco com que a escolha da Cena Viva nasce no admin: a praia e o gato na casa do começo. */
@@ -83,7 +85,8 @@ const soAsChaves = (v: Record<string, unknown>, chaves: readonly string[]) =>
  * palco do Estúdio também não deixa).
  */
 export function isCenaVivaPredictionStage(v: unknown): v is CenaVivaPredictionStage {
-  if (!record(v) || !soAsChaves(v, ['cenario', 'elenco', 'estrelas'])) return false
+  if (!record(v) || !soAsChaves(v, ['cenario', 'elenco', 'estrelas', 'escuro'])) return false
+  if (v.escuro !== undefined && v.escuro !== true) return false
   if (!(CENA_VIVA_PREVISAO_CENARIOS as readonly unknown[]).includes(v.cenario)) return false
   if (v.estrelas !== undefined && !inteiro(v.estrelas, CENA_VIVA_PREVISAO_MAX_ESTRELAS))
     return false
@@ -118,5 +121,6 @@ export function copiaDoPalcoDaPrevisao(stage: CenaVivaPredictionStage): CenaViva
     cenario: stage.cenario,
     elenco: stage.elenco.map(({ quem, coluna, linha }) => ({ quem, coluna, linha })),
     ...(stage.estrelas !== undefined ? { estrelas: stage.estrelas } : {}),
+    ...(stage.escuro ? { escuro: true as const } : {}),
   }
 }

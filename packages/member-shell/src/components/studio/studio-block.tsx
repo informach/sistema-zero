@@ -1762,6 +1762,7 @@ function LessonStudioBlockView({
               submitted ? estudio.confirmarReenviar : estudio.confirmarEnviar,
               submitted ? estudio.vaiReceberDeNovo : estudio.vaiReceber,
               'Você pode continuar editando e enviar de novo quando quiser.',
+              ...(templateWarning ? [estudio.avisoProjetoInicial] : []),
             ]}
             rotulo="Ouvir antes de enviar"
           />

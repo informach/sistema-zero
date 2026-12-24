@@ -169,6 +169,23 @@ export function CenaVivaPrevisaoEditor({
         </Button>
       </fieldset>
       <Field
+        label="Luz"
+        htmlFor={`${id}-luz`}
+        hint="Apagada escurece a cena e apaga a lâmpada, para perguntas sobre a luz."
+      >
+        <Select
+          id={`${id}-luz`}
+          value={value.escuro ? 'apagada' : 'acesa'}
+          onChange={(e) => {
+            const { escuro: _antes, ...resto } = value
+            onChange(e.target.value === 'apagada' ? { ...resto, escuro: true } : resto)
+          }}
+        >
+          <option value="acesa">Acesa</option>
+          <option value="apagada">Apagada</option>
+        </Select>
+      </Field>
+      <Field
         label="Estrelas no placar"
         htmlFor={`${id}-estrelas`}
         hint="Só quando a pergunta fala das estrelas que o programa junta."

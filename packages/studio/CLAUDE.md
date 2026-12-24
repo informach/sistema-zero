@@ -23,7 +23,8 @@ Pedido dela: a mesa era 3D e os personagens prontos eram figuras planas em pé. 
   resultados diferentes conforme a ordem na mesa. O simulador dos objetivos
   (`core/learning/cena-viva-result.ts`) segue a mesma regra: mudou um, mude o outro.
 - **Segurar para ouvir** também no Explorador: `attachCenaHold` (`components/blocks/faiscaEditor.ts`), ligado
-  pelo `BlocklyPanel`.
+  pelo `BlocklyPanel` com `keepTouchMenu`: no toque, segurar um bloco da bancada fala e, logo depois, o menu
+  dele abre (sem mouse, duplicar, colar e perguntar ao Zappy só existem ali). Na Faísca, só fala.
 - `sz_cv_andar` no `SERVER_BLOCK_CATALOG` aceita `subir` e `descer` (`ALTURA`): sem elas a autoria recusava
   objetivo da mesa 3D.
 - **Quem está rodando não muda de casa:** arrastar no palco pede o jogo parado (Começo ou Parar). A fala da

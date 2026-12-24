@@ -1139,6 +1139,7 @@ export const CURSOS: readonly CursoExplorador[] = [
               { quem: 'lampada', coluna: 1, linha: 2 },
               { quem: 'foguete', coluna: 4, linha: 3 },
             ],
+            escuro: true,
           },
         },
       },

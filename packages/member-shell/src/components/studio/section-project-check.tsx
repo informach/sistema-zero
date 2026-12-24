@@ -22,6 +22,7 @@ import {
 } from 'lucide-react'
 import { type RefObject, useEffect, useId, useRef, useState } from 'react'
 import { apiSend } from '../../lib/api'
+import { falasDosObjetivos } from '../../lib/falas-dos-objetivos'
 import { codigoDoErro } from '../../lib/lesson-copy'
 import type { GamificationDelta } from '../../lib/types'
 import { useLessonCopy } from '../lesson-copy-context'
@@ -141,21 +142,13 @@ function ObjectivesCard({
   // está na tela (23/12/2026, pedido dela: "manter o botão de ouvir em praticamente tudo").
   const faixa = creatorBandVisual(player?.creatorBand)
   const ouvir = faixa === 'faisca' || faixa === 'explorador'
-  const falas = [
-    verificacao.objetivos,
-    ...objectives.map((o) => {
-      const estado = estadoDe(o.id)
-      const situacao =
-        estado === 'passed'
-          ? verificacao.estadoCumprido
-          : estado === 'failed'
-            ? verificacao.estadoFalta
-            : null
-      const dica = estado === 'failed' && o.hint ? `${verificacao.dica}: ${o.hint}` : ''
-      return [o.label, situacao ? `${situacao}.` : '', dica].filter(Boolean).join(' ')
-    }),
-    feedback?.text ?? '',
-  ].filter(Boolean)
+  const falas = falasDosObjetivos({
+    verificacao,
+    objetivos: objectives,
+    estadoDe,
+    vencido: stale && Boolean(shown),
+    retorno: feedback?.text ?? '',
+  })
   // "O jogo faz algo" e "a função responde certo" abrem o jogo num navegador do servidor.
   const runsGame = objectives.some(
     (o) => o.kind === 'game' || o.kind === 'function' || o.kind === 'script',

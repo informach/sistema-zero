@@ -646,7 +646,7 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
   useEffect(() => {
     if (!workspace || !exploradorRef.current || !cenaInstalled) return
     const detachTap = attachCenaTap(workspace)
-    const detachHold = attachCenaHold(workspace)
+    const detachHold = attachCenaHold(workspace, { keepTouchMenu: true })
     return () => {
       detachTap()
       detachHold()

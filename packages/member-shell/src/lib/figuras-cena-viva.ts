@@ -1,5 +1,6 @@
 import { cenaReadyArt } from '@sistemazero/core/cena-art'
 import { CENA_ICONS, CENA_SIGNAL_ICONS, type CenaIcon } from '@sistemazero/core/cena-art/icons'
+import { escurecer, LAMPADA_APAGADA } from './luz-apagada'
 
 /**
  * ⭐ As figuras do quiz de previsão da trilha "Criação de Jogos · Explorador" (23/12/2026). Pedido
@@ -110,8 +111,8 @@ function desenharPalco(titulo: string, palco: PalcoDesenhado, roda: boolean): st
   // No escuro, a lâmpada é a apagada: a arte pronta dela é clara e a criança leria "luz acesa".
   const apagada = (quem: string) => palco.escuro && quem === 'lampada'
   if (palco.escuro) {
-    corpo += `<rect width="${L}" height="${A}" fill="#050a1c" fill-opacity=".45"/>`
-    estilo += '.apagada{filter:grayscale(1) brightness(.62)}'
+    corpo += escurecer(L, A)
+    estilo += `.apagada{${LAMPADA_APAGADA}}`
   }
   palco.atores.forEach((ator, i) => {
     const [x, y] = centro(ator.coluna, ator.linha)

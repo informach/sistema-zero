@@ -19,6 +19,11 @@ export interface HoldToHearOptions {
   blockText(block: Blockly.Block): HoldSpeech | null
   /** O que dizer de uma gaveta, pelo nome dela (null: não fala). */
   categoryText(name: string): HoldSpeech | null
+  /**
+   * No toque, segurar na bancada fala E abre o menu do bloco logo depois (Explorador, 23/12/2026):
+   * lá as crianças leem, e sem mouse o menu só existe assim (duplicar, colar, perguntar ao Zappy).
+   */
+  keepTouchMenu?: boolean
 }
 
 /** O texto de uma fala, para quem só precisa dele. */
@@ -68,14 +73,20 @@ export function attachHoldToHear(
     start = { x: event.clientX, y: event.clientY, id: event.pointerId }
     // Dentro do gesto: o iPhone só deixa tocar o MP3 do Zappy num áudio destravado no toque.
     primeSpeech()
+    const menu =
+      options.keepTouchMenu === true &&
+      event.pointerType !== 'mouse' &&
+      !target?.closest('.blocklyFlyout, .blocklyToolboxCategory')
     timer = window.setTimeout(() => {
       timer = 0
-      Blockly.Touch.longStop()
+      if (!menu) Blockly.Touch.longStop()
       const speech = holdTarget(workspace, target, options)
       const text = holdSpeechText(speech)
       if (!text) return
-      workspace.cancelCurrentGesture()
-      workspace.getFlyout()?.getWorkspace().cancelCurrentGesture()
+      if (!menu) {
+        workspace.cancelCurrentGesture()
+        workspace.getFlyout()?.getWorkspace().cancelCurrentGesture()
+      }
       speak(text, { fixa: typeof speech !== 'string' && speech?.fixa === true })
     }, HOLD_MS)
   }

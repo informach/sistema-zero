@@ -1056,9 +1056,10 @@ Desenho completo: `docs/voz-do-zappy.md`, "A voz do Zappy na plataforma".
   ali. `CORES` repete as cores das gavetas do Estúdio, e o teste compara com `CENA_DRAWERS`. Mudou um
   desenho já publicado? Suba o `-v1` do nome.
 - **Depois de rodar:** com a cena `cena-viva`, a figura da alternativa certa roda no lugar do palco parado,
-  só depois da correção (`resultadoEmMovimento`, `lib/figura-da-alternativa.ts`). Sem figura nossa, fica o
-  palco parado.
-- **Ouvir:** objetivos do projeto (Faísca e Explorador) e janela de envio (Explorador).
+  só depois da correção (`resultadoEmMovimento`, `lib/figura-da-alternativa.ts`). Sem figura nossa, ou
+  se ela não vier, fica o palco parado. `predictionStage.escuro` apaga a cena e a lâmpada.
+- **Ouvir:** objetivos do projeto (Faísca e Explorador) e janela de envio (Explorador). A voz diz o que a
+  tela diz: aviso de projeto mexido, desafio extra como opcional e aviso de projeto inicial.
 - Provas: `tests/lesson-visuals.test.tsx`, `tests/prediction-quiz-explorador.test.tsx` e, no navegador,
   `community-kids/e2e-scenes/quiz-explorador.spec.ts`.
 

@@ -8,8 +8,9 @@ import {
 import { cenaReadyArt } from '@sistemazero/studio/cena-viva-arte'
 import type { ReactNode } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { figuraDaAlternativa } from '../src/lib/figura-da-alternativa'
+import { figuraDaAlternativa, resultadoEmMovimento } from '../src/lib/figura-da-alternativa'
 import { PERGUNTAS_DESENHADAS, urlDaResposta } from '../src/lib/figuras-cena-viva'
+import { LAMPADA_APAGADA } from '../src/lib/luz-apagada'
 import type { QuizBlock } from '../src/lib/types'
 
 // ⚠️ A suíte do member-shell roda num processo só: o happy-dom ligado aqui troca `fetch`,
@@ -293,6 +294,46 @@ describe('o PredictionQuiz no jeito do Explorador', () => {
     }
     // Uma imagem do autor não tem o par em movimento: o palco parado continua.
     expect((await responder('explorador', 1)).depois).toBeNull()
+  })
+
+  test('a figura em movimento que não vem devolve o palco parado', async () => {
+    let falhas = 0
+    const host = document.createElement('div')
+    const root = createRoot(host)
+    await act(async () =>
+      root.render(
+        <CenaVivaQuizScene
+          stage={{ cenario: 'noite', elenco: [{ quem: 'robo', coluna: 1, linha: 2 }] }}
+          result
+          depois={{ src: '/api/lesson-visuals/previsao-cena-viva-x-roda-v1.svg', alt: 'x' }}
+          onSemFigura={() => falhas++}
+        />,
+      ),
+    )
+    await act(async () => host.querySelector('img')?.dispatchEvent(new Event('error')))
+    expect(falhas).toBeGreaterThan(0)
+    await act(async () => root.unmount())
+    // O programa e a figura que já se mexe não têm par.
+    for (const nome of ['foguete-programa', 'foguete-parado-roda'])
+      expect(
+        resultadoEmMovimento(`![x](/api/lesson-visuals/previsao-cena-viva-${nome}-v1.svg)`),
+      ).toBeNull()
+  })
+
+  test('com a luz apagada, o palco escurece e a lâmpada aparece apagada', () => {
+    const palco: CenaVivaPredictionStage = {
+      cenario: 'noite',
+      elenco: [
+        { quem: 'lampada', coluna: 1, linha: 2 },
+        { quem: 'foguete', coluna: 4, linha: 3 },
+      ],
+    }
+    const escuro = { ...palco, escuro: true as const }
+    const desenho = decodeURIComponent(palcoDaPrevisaoDataUrl(escuro))
+    expect(desenho.split(LAMPADA_APAGADA).length - 1).toBe(1)
+    expect(decodeURIComponent(palcoDaPrevisaoDataUrl(palco))).not.toContain(LAMPADA_APAGADA)
+    expect(descricaoDoPalco(escuro)).toContain('A luz está apagada.')
+    expect(descricaoDoPalco(palco)).not.toContain('apagada')
   })
 
   test('nas outras faixas o retorno é o de antes', async () => {

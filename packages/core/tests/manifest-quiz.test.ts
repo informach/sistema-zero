@@ -196,6 +196,7 @@ describe('a Cena Viva no bloco de previsão (Explorador, 11/12/2026)', () => {
       },
     ],
     ['estrelas acima de 3', { ...palco, estrelas: 4 }],
+    ['luz com outro valor', { ...palco, escuro: false }],
     ['chave a mais', { ...palco, gabarito: 'b' }],
     ['chave a mais no ator', { ...palco, elenco: [{ quem: 'gato', coluna: 1, linha: 1, x: 3 }] }],
   ])('recusa o palco: %s', (_caso, errado) => {
@@ -214,5 +215,8 @@ describe('a Cena Viva no bloco de previsão (Explorador, 11/12/2026)', () => {
       estrelas: 0,
     })
     expect(copiaDoPalcoDaPrevisao(cenaVivaPredictionStageInicial())).not.toHaveProperty('estrelas')
+    const noEscuro = { ...cenaVivaPredictionStageInicial(), escuro: true as const }
+    expect(isCenaVivaPredictionStage(noEscuro)).toBe(true)
+    expect(copiaDoPalcoDaPrevisao(noEscuro)).toEqual(noEscuro)
   })
 })
