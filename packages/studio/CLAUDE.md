@@ -718,6 +718,11 @@ com120s e o job com20min. O fluxo padrão local continua build+preview no mesmo 
   da sala do Kids (`enter`, `ready`, `start`, `end`, `leave`, `react`, `subscribeReactions`), com a
   política padrão da prévia e o jogo vindo da sala. A sessão (`labOnline`) ganhou `react` e
   `subscribeReactions`.
+- A sala do jogo PUBLICADO (MP-45, 24/12/2026): `OnlineRoomPanel` é a tela da sala sem o editor (a
+  `OnlineRoomSection` só cria a sessão e monta o painel); o subpath exporta `createRoomHost` (a
+  sessão de quem abre, com o "projeto" fixo na publicação; `roomPlayer/roomHost.ts`) e
+  `PublicationRoomSection` (a aba "Jogar junto" com `intro.published`). A página é a
+  `/jogar/<id>/sala` dos apps (member-shell `SalaDoJogoPublicado`).
 
 ## Sala online do laboratório do Multiplayer (Etapa 6.4, 08/12/2026)
 

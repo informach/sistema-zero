@@ -38,6 +38,11 @@
   fechada; o proxy não pede a prova da sessão do app nelas). Testes:
   `tests/multiplayer-convidado.test.ts`, `tests/multiplayer-convite-da-sala.test.tsx`.
 - ⚠️ O `typecheck` deste pacote estoura a memória padrão do Node aqui (4 GB): rode no CI.
+- A sala a partir do player (MP-45, 24/12/2026): `/jogar/<id>` mostra "Jogar junto" só à criança
+  AUTORA com a chave `multiplayerHost` e só no jogo com o Multiplayer
+  (`server/multiplayer-publication.ts`, o mesmo recibo de propriedade que o BFF confere);
+  `/jogar/<id>/sala` é a aba "Jogar junto" com a sala nascendo da publicação (origem `publication`,
+  MP-27). Testes: `tests/multiplayer-jogo-publicado.test.ts`, `tests/public-player.test.tsx`.
 
 ## Ver o Faça você de qualquer aula fora da plataforma (22/12/2026)
 

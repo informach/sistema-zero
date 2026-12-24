@@ -17,6 +17,11 @@ nada aparece nem é lido. As rotas são os atalhos de `api/multiplayer/responsav
   Multiplayer ainda fechado para a conta) esconde a parte.
 - Sem o nome do jogo da sala no pedido (o contrato não traz): o cartão diz "abriu uma sala de jogo".
 - Testes: `tests/multiplayer-responsavel.test.tsx`.
+- A sala a partir do player (MP-45, 24/12/2026): o adulto AUTOR vê "Jogar junto" no `/jogar/<id>`
+  e abre a sala em `/jogar/<id>/sala` (`server/multiplayer-publication.ts`: conta adulta na própria
+  sessão, Multiplayer aberto e `KIDS_COMMUNITY_URL`, porque o convite leva à página do convite do
+  Kids). Rotas novas: `salas/:id/participantes` e `salas/:id/ambiente-python`. Testes:
+  `tests/multiplayer-jogo-publicado.test.ts`.
 
 ## Os modelos do Molda e as ideias do Pensa na aba Criações (19/12/2026)
 
