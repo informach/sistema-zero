@@ -285,7 +285,7 @@ dbTest(
     // 20 s depois (as salas reservadas ainda estão no prazo de 30 s e contam).
     f.rig.clock.set(new Date(f.rig.clock.now().getTime() + 20_000).toISOString())
     ledger.sample()
-    ledger.egress('snapshot', 5_000_000)
+    ledger.egress('snapshot', 5_000_000_000)
     await ledger.flush()
     // A composição grava cada recusa da criação assim (o teste de integração confere a métrica).
     await ledger.refused('global-rooms')
@@ -310,8 +310,11 @@ dbTest(
     })
     expect(view.nodes).toHaveLength(1)
     expect(view.cost.measured.memoryGbSeconds).toBeCloseTo(20, 6)
-    expect(view.cost.measured.egressBytes).toBe(5_000_000)
-    expect(view.cost.totalBrl).toBeGreaterThan(0)
+    expect(view.cost.measured.egressBytes).toBe(5_000_000_000)
+    // 5 GB às telas a US$ 0,05 por GB; a memória de 20 GB-s fica abaixo de um centavo no total.
+    expect(view.cost.components.find((row) => row.component === 'egress')?.usd).toBeCloseTo(0.25, 6)
+    expect(view.cost.components.find((row) => row.component === 'memory')?.usd).toBeGreaterThan(0)
+    expect(view.cost.totalBrl).toBeGreaterThan(1)
     expect(view.cost.budgetLevel).toBe('normal')
     // Quem não é da equipe (ou fala em nome de outra pessoa) não lê.
     const customer = { ...teamActor(), role: 'customer' }
