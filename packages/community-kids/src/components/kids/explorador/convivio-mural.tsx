@@ -82,6 +82,7 @@ export function ExploradorMural({
   const mural = usePorNoMural({
     viewerId,
     fonte: convivio.fonte,
+    comAEquipe: convivio.comAEquipe,
     onPublicado: (pedido, jogo) => {
       setPedidos(
         (atual) =>
@@ -221,6 +222,7 @@ export function ExploradorMural({
       {podeMostrar ? (
         <MeusPedidos
           pedidos={pedidos}
+          comAEquipe={mural.comAEquipe}
           pondo={mural.pondo}
           erro={mural.erro}
           onPor={(pedido) => void mural.por(pedido)}

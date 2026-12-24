@@ -35,14 +35,36 @@ export function apelidoDaCrianca(session: SessaoDoKids): string | null {
   return apelido && apelido !== APELIDO_DE_RESERVA ? apelido : null
 }
 
+/** O tamanho da lista do hub: cheia, ela não prova que um jogo antigo saiu do ar. */
+const LISTA_DO_HUB = 30
+
+/**
+ * Os pedidos e quais deles a equipe ainda confere: o jogo foi enviado e não está na lista do que a
+ * criança tem no ar. Sem a lista, nenhum: vale o estado do pedido.
+ */
+async function pedidosComAEquipe(): Promise<
+  [ConvivioExplorador['pedidos'], ConvivioExplorador['comAEquipe']]
+> {
+  const pedidos = await pedidosDoMural()
+  const enviados = pedidos?.filter((pedido) => pedido.estado === 'publicado' && pedido.playId) ?? []
+  if (!enviados.length) return [pedidos, []]
+  const jogos = await shell.gateway
+    .gatewayFetchReadonly<{ items: HubMyThreadView[] }>('/hub/my-threads', { timeoutMs: 1500 })
+    .then((r) => (r.status === 200 ? (r.body?.items ?? null) : null))
+    .catch(() => null)
+  if (!jogos || jogos.length >= LISTA_DO_HUB) return [pedidos, []]
+  const noAr = new Set(jogos.map((jogo) => jogo.playId))
+  return [pedidos, enviados.filter(({ playId }) => !noAr.has(playId ?? null)).map(({ id }) => id)]
+}
+
 /** O que o Mural do Explorador lê no servidor. Cada leitura que falha tira só o pedaço dela. */
 export async function convivioDoMural(
   session: SessaoDoKids,
   abrir: ConvivioExplorador['abrir'],
 ): Promise<ConvivioExplorador> {
-  const [criacoes, pedidos, voz, ferramentas, clube] = await Promise.all([
+  const [criacoes, [pedidos, comAEquipe], voz, ferramentas, clube] = await Promise.all([
     criacoesParaMostrar(),
-    pedidosDoMural(),
+    pedidosComAEquipe(),
     vozDaCrianca(session),
     checkCreativeToolsAccessReadonly().catch(() => null),
     checkChallengeAccessReadonly().catch(() => null),
@@ -50,6 +72,7 @@ export async function convivioDoMural(
   return {
     criacoes,
     pedidos,
+    comAEquipe,
     voz,
     fonte: creationSourceFromServer(ferramentas?.body?.creationSource),
     autor: apelidoDaCrianca(session),

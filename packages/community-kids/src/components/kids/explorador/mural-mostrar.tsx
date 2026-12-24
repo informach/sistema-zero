@@ -51,8 +51,8 @@ import { ExploradorTopo, Ladrilho, OuvirRedondo, tom } from './pagina'
 /**
  * "Mostrar uma criação" no Mural do Explorador (proposta de 24/12/2026): escolher um jogo do
  * Estúdio, ler os três combinados e pedir para um adulto. Nada é publicado aqui: o adulto decide no
- * Sistema Zero Família. Com o sim dele, a criança toca em "Pôr no Mural", e o servidor confere o
- * pedido antes de publicar.
+ * Sistema Zero Família. Com o sim dele, a criança toca em "Pôr no Mural", o servidor confere o
+ * pedido e a equipe olha o jogo antes de ele aparecer.
  */
 
 const MURAL = '/mural-dos-criadores'
@@ -69,6 +69,26 @@ export const ESTADO_DO_PEDIDO: Record<PedidoMuralEstado, Selo> = {
   },
   recusado: { rotulo: 'Não foi desta vez', icone: RotateCw, fundo: '#fff3c4', tinta: '#5b3a00' },
 }
+
+const COM_A_EQUIPE: Selo = {
+  rotulo: 'A equipe está olhando',
+  icone: Clock,
+  fundo: '#eff3f9',
+  tinta: '#0f1a33',
+}
+
+/** O jogo enviado já aparece no Mural? */
+const estaNoAr = (pedido: PedidoMural, comAEquipe: readonly string[]) =>
+  pedido.estado === 'publicado' && !comAEquipe.includes(pedido.id)
+
+const seloDoPedido = (pedido: PedidoMural, comAEquipe: readonly string[]) =>
+  pedido.estado === 'publicado' && comAEquipe.includes(pedido.id)
+    ? COM_A_EQUIPE
+    : ESTADO_DO_PEDIDO[pedido.estado]
+
+/** O projeto feito dentro de uma aula ou de uma oficina: mora lá, não na galeria do Estúdio. */
+const lugarDaAtividade = (projetoId: string) =>
+  projetoId.startsWith('sz_aula_') ? 'aula' : projetoId.startsWith('sz_oficina_') ? 'oficina' : null
 
 /** O endereço do jogo no Estúdio (o mesmo do Início e do Criar). */
 export const estudioDoProjeto = (projetoId: string) =>
@@ -360,15 +380,18 @@ export function JanelaDoPedido({
 export function usePorNoMural({
   viewerId,
   fonte,
+  comAEquipe: jaComAEquipe,
   onPublicado,
 }: {
   viewerId: string
   fonte: CreationSource
+  comAEquipe: readonly string[]
   onPublicado: (pedido: PedidoMural, jogo: JogoNoAr) => void
 }) {
   const [pondo, setPondo] = useState<string | null>(null)
   const [erro, setErro] = useState<{ pedidoId: string; texto: string } | null>(null)
   const [noAr, setNoAr] = useState<JogoNoAr | null>(null)
+  const [enviados, setEnviados] = useState<readonly string[]>([])
   const chaves = useRef(new Map<string, string>())
   const ocupado = useRef(false)
 
@@ -382,6 +405,7 @@ export function usePorNoMural({
     try {
       const jogo = await publicarPedido({ pedido, viewerId, fonte, chave })
       setNoAr(jogo)
+      if (!jogo.playUrl) setEnviados((atual) => [...atual, pedido.id])
       onPublicado(pedido, jogo)
     } catch (causa) {
       setErro({ pedidoId: pedido.id, texto: (causa as Error).message })
@@ -390,7 +414,15 @@ export function usePorNoMural({
       setPondo(null)
     }
   }
-  return { por, pondo, erro, noAr, fecharNoAr: () => setNoAr(null) }
+  return {
+    por,
+    pondo,
+    erro,
+    noAr,
+    fecharNoAr: () => setNoAr(null),
+    /** Os pedidos que a equipe confere, com os que acabaram de sair daqui. */
+    comAEquipe: [...jaComAEquipe, ...enviados],
+  }
 }
 
 /** O pedido depois de o jogo entrar no Mural. */
@@ -427,11 +459,13 @@ function BotaoPor({
 /** Os dois pedidos que mais importam agora (os liberados primeiro), no alto do Mural. */
 export function MeusPedidos({
   pedidos,
+  comAEquipe,
   pondo,
   erro,
   onPor,
 }: {
   pedidos: readonly PedidoMural[] | null
+  comAEquipe: readonly string[]
   pondo: string | null
   erro: { pedidoId: string; texto: string } | null
   onPor: (pedido: PedidoMural) => void
@@ -476,13 +510,15 @@ export function MeusPedidos({
                     selo={
                       pedido.estado === 'aprovado'
                         ? { ...ESTADO_DO_PEDIDO.aprovado, rotulo: 'Liberado!' }
-                        : ESTADO_DO_PEDIDO[pedido.estado]
+                        : seloDoPedido(pedido, comAEquipe)
                     }
                   />
                 </div>
-                {pedido.estado === 'aprovado' ? (
+                {pedido.estado !== 'aprovado' ? null : lugarDaAtividade(pedido.projetoId) ? (
+                  <VolteAAtividade projetoId={pedido.projetoId} />
+                ) : (
                   <BotaoPor pedido={pedido} pondo={pondo} onPor={onPor} />
-                ) : null}
+                )}
               </div>
               {erro?.pedidoId === pedido.id ? <ErroDaPeca>{erro.texto}</ErroDaPeca> : null}
             </li>
@@ -490,6 +526,16 @@ export function MeusPedidos({
         </ul>
       )}
     </section>
+  )
+}
+
+/** O projeto de uma aula ou oficina sai de dentro dela, pelo Compartilhar. */
+function VolteAAtividade({ projetoId }: { projetoId: string }) {
+  const onde = lugarDaAtividade(projetoId) ?? 'aula'
+  return (
+    <p className="m-0 flex-[1_1_12rem] font-extrabold text-lg leading-snug">
+      Volte para a {onde} e toque em Compartilhar.
+    </p>
   )
 }
 
@@ -520,11 +566,13 @@ export function ExploradorPedidosDoMural({
   fonte,
   autor,
   pedidosIniciais,
+  comAEquipe,
 }: {
   viewerId: string
   fonte: CreationSource
   autor: string | null
   pedidosIniciais: readonly PedidoMural[] | null
+  comAEquipe: readonly string[]
 }) {
   const router = useRouter()
   const [pedidos, setPedidos] = useState(pedidosIniciais)
@@ -532,6 +580,7 @@ export function ExploradorPedidosDoMural({
   const mural = usePorNoMural({
     viewerId,
     fonte,
+    comAEquipe,
     onPublicado: (pedido, jogo) =>
       setPedidos(
         (atual) =>
@@ -571,6 +620,7 @@ export function ExploradorPedidosDoMural({
             <LinhaDoPedido
               key={pedido.id}
               pedido={pedido}
+              comAEquipe={mural.comAEquipe}
               pondo={mural.pondo}
               erro={mural.erro?.pedidoId === pedido.id ? mural.erro.texto : null}
               onPor={(item) => void mural.por(item)}
@@ -595,16 +645,19 @@ export function ExploradorPedidosDoMural({
 
 function LinhaDoPedido({
   pedido,
+  comAEquipe,
   pondo,
   erro,
   onPor,
 }: {
   pedido: PedidoMural
+  comAEquipe: readonly string[]
   pondo: string | null
   erro: string | null
   onPor: (pedido: PedidoMural) => void
 }) {
-  const selo = ESTADO_DO_PEDIDO[pedido.estado]
+  const selo = seloDoPedido(pedido, comAEquipe)
+  const atividade = lugarDaAtividade(pedido.projetoId)
   const recado = pedido.recado ?? (pedido.estado === 'recusado' ? RECADO_PADRAO_DA_RECUSA : null)
   return (
     <li className="fx-carta-plana flex flex-col gap-3 p-3 md:pr-5" data-pedido={pedido.estado}>
@@ -617,9 +670,11 @@ function LinhaDoPedido({
           <SeloDeEstado selo={selo} />
         </div>
         <OuvirRedondo textos={[selo.rotulo]} />
-        {pedido.estado === 'aprovado' ? (
+        {pedido.estado === 'aprovado' && atividade ? (
+          <VolteAAtividade projetoId={pedido.projetoId} />
+        ) : pedido.estado === 'aprovado' ? (
           <BotaoPor pedido={pedido} pondo={pondo} onPor={onPor} />
-        ) : pedido.estado === 'publicado' ? (
+        ) : estaNoAr(pedido, comAEquipe) ? (
           <Link
             href={pedido.playId ? jogoNoMural(pedido.playId) : MURAL}
             prefetch={false}
@@ -628,7 +683,7 @@ function LinhaDoPedido({
             <Pointer className="size-5" strokeWidth={2.6} aria-hidden />
             Ver no Mural
           </Link>
-        ) : pedido.estado === 'recusado' ? (
+        ) : pedido.estado === 'recusado' && !atividade ? (
           <Link
             href={estudioDoProjeto(pedido.projetoId)}
             prefetch={false}
@@ -663,8 +718,14 @@ function LinhaDoPedido({
 }
 
 const NO_AR = 'Seu jogo está no Mural!'
+const NA_EQUIPE = 'Seu jogo foi para a equipe!'
+const NA_EQUIPE_TEXTO =
+  'Ela olha cada jogo antes de ele aparecer no Mural. Não precisa mandar de novo.'
 
-/** A festa: o jogo entrou no Mural. Daqui saem o cartão e o endereço. */
+/**
+ * A festa: o jogo entrou no Mural, com o cartão e o endereço dele. Enquanto a equipe confere, ainda
+ * não há o que abrir: a janela conta o que vem depois.
+ */
 export function JanelaNoAr({
   jogo,
   autor,
@@ -679,12 +740,14 @@ export function JanelaNoAr({
   const id = useId()
   const [cartaoAberto, setCartaoAberto] = useState(false)
   const cartao = useModalA11y<HTMLDivElement>({ open: !cartaoAberto, onClose: onFechar })
-  if (cartaoAberto)
+  const { playUrl } = jogo
+  const titulo = playUrl ? NO_AR : NA_EQUIPE
+  if (cartaoAberto && playUrl)
     return (
       <CartaoDoJogo
         titulo={jogo.titulo}
         capa={jogo.capa}
-        playUrl={jogo.playUrl}
+        playUrl={playUrl}
         autor={autor}
         onFechar={() => setCartaoAberto(false)}
       />
@@ -716,32 +779,36 @@ export function JanelaNoAr({
           />
         </div>
         <h2 id={id} className="sz-display m-0 text-3xl leading-tight md:text-[2.75rem]">
-          {NO_AR}
+          {titulo}
         </h2>
-        <p className="m-0 font-extrabold text-xl leading-snug [overflow-wrap:anywhere]">
-          Agora outras crianças podem jogar “{jogo.titulo}”.
+        <p className="m-0 max-w-[34rem] font-extrabold text-xl leading-snug [overflow-wrap:anywhere]">
+          {playUrl ? `Agora outras crianças podem jogar “${jogo.titulo}”.` : NA_EQUIPE_TEXTO}
         </p>
         <div className="flex w-full flex-wrap items-center justify-center gap-3">
           <button
             type="button"
-            onClick={onVer}
+            onClick={playUrl ? onVer : onFechar}
             className="fx-botao fx-botao--ex flex-[1_1_12rem]"
             style={tom('rosa')}
           >
             <MessagesSquare className="size-6" strokeWidth={2.4} aria-hidden />
-            Ver no Mural
+            {playUrl ? 'Ver no Mural' : 'Certo'}
           </button>
-          <button
-            type="button"
-            onClick={() => setCartaoAberto(true)}
-            className="fx-botao fx-botao--ex fx-botao--branco"
-          >
-            <ImageIcon className="size-6" strokeWidth={2.4} aria-hidden />
-            Fazer o cartão
-          </button>
-          <OuvirRedondo textos={[NO_AR, 'Agora outras crianças podem jogar.']} />
+          {playUrl ? (
+            <button
+              type="button"
+              onClick={() => setCartaoAberto(true)}
+              className="fx-botao fx-botao--ex fx-botao--branco"
+            >
+              <ImageIcon className="size-6" strokeWidth={2.4} aria-hidden />
+              Fazer o cartão
+            </button>
+          ) : null}
+          <OuvirRedondo
+            textos={[titulo, playUrl ? 'Agora outras crianças podem jogar.' : NA_EQUIPE_TEXTO]}
+          />
         </div>
-        <CopiarEndereco playUrl={jogo.playUrl} />
+        {playUrl ? <CopiarEndereco playUrl={playUrl} /> : null}
       </div>
     </div>
   )

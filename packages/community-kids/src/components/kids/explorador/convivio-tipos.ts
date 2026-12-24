@@ -16,6 +16,8 @@ export interface ConvivioExplorador extends ConvivioComum {
   criacoes: readonly CriacaoParaMostrar[]
   /** Os pedidos recentes; `null` = não deu para ler agora. */
   pedidos: readonly PedidoMural[] | null
+  /** Os pedidos já enviados que a equipe ainda confere (o jogo não aparece no Mural). */
+  comAEquipe: readonly string[]
   /** Onde as criações moram (o "Pôr no Mural" baixa o jogo de lá). */
   fonte: CreationSource
   /** O apelido público da criança. */

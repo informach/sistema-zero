@@ -288,6 +288,7 @@ const TELAS: Record<string, () => ReactNode> = {
         fonte={dados.fonte}
         autor="Lia"
         pedidosIniciais={pedidos}
+        comAEquipe={[]}
       />,
     ),
   avisos: () => pagina(<ExploradorAvisos viewerId={EU} voz projetos={{ [JOGO]: 'gato' }} />),

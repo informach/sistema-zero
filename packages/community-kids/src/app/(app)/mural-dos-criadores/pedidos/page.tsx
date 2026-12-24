@@ -13,7 +13,7 @@ export default async function PedidosDoMuralPage() {
   const [session, platform] = await Promise.all([getSession(), getKidsPlatformContext()])
   if (!session) redirect('/login')
   if (bandVisual(platform.presentationBand) !== 'explorador') redirect('/mural-dos-criadores')
-  const { pedidos, fonte, autor } = await convivioDoMural(session, {})
+  const { pedidos, comAEquipe, fonte, autor } = await convivioDoMural(session, {})
   return (
     <KidsBand tone="creme" innerClassName="flex flex-col gap-8">
       <ExploradorPedidosDoMural
@@ -21,6 +21,7 @@ export default async function PedidosDoMuralPage() {
         fonte={fonte}
         autor={autor}
         pedidosIniciais={pedidos}
+        comAEquipe={comAEquipe}
       />
     </KidsBand>
   )

@@ -25,7 +25,9 @@ mock.module('next/navigation', () => ({
   useRouter: () => ({ push() {}, replace() {}, refresh() {}, back() {} }),
 }))
 const { KidsSpaceViewClient } = await import('../src/components/kids/kids-space-view-client')
-const { ExploradorPedidosDoMural } = await import('../src/components/kids/explorador/mural-mostrar')
+const { ExploradorPedidosDoMural, JanelaNoAr } = await import(
+  '../src/components/kids/explorador/mural-mostrar'
+)
 const { ExploradorAvisos } = await import('../src/components/kids/explorador/convivio-avisos')
 const { MuralFechado } = await import('../src/components/kids/explorador/convivio-fechado')
 
@@ -242,13 +244,14 @@ test('o Mural fechado fala com a criança, sem compra', () => {
   expect(view.getByRole('dialog').textContent).toContain('Preciso de um adulto aqui!')
 })
 
-const pedidos = (lista: ReturnType<typeof pedido>[] | null) =>
+const pedidos = (lista: ReturnType<typeof pedido>[] | null, comAEquipe: string[] = []) =>
   render(
     <ExploradorPedidosDoMural
       viewerId={EU}
       fonte={convivio().fonte}
       autor="Lia"
       pedidosIniciais={lista}
+      comAEquipe={comAEquipe}
     />,
   )
 
@@ -270,6 +273,37 @@ test('Meus pedidos: cada estado com a frase e o que fazer', () => {
   expect(view.getByRole('link', { name: 'Mudar o jogo' }).getAttribute('href')).toBe(
     '/estudio?projeto=jogo-recusado',
   )
+})
+
+test('o jogo que a equipe ainda confere não oferece "Ver no Mural"', () => {
+  const enviado = pedido('publicado', { playId: '10000000-0000-4000-8000-000000000001' })
+  const view = pedidos([enviado], [enviado.id])
+  expect(view.getByText('A equipe está olhando')).toBeTruthy()
+  expect(view.queryByRole('link', { name: 'Ver no Mural' }) === null).toBe(true)
+})
+
+test('mandar o jogo com a equipe ainda por olhar: sem festa de jogo no ar nem endereço', () => {
+  const view = render(
+    <JanelaNoAr
+      jogo={{ titulo: 'Gato', capa: null, playUrl: null, playId: null }}
+      autor="Lia"
+      onFechar={() => undefined}
+      onVer={() => undefined}
+    />,
+  )
+  expect(view.getByRole('dialog', { name: 'Seu jogo foi para a equipe!' })).toBeTruthy()
+  expect(view.getByRole('button', { name: 'Certo' })).toBeTruthy()
+  expect(view.queryByRole('button', { name: /Ver no Mural|Fazer o cartão/ }) === null).toBe(true)
+})
+
+test('o projeto de uma aula ou oficina manda voltar para ela', () => {
+  const view = pedidos([
+    pedido('aprovado', { projetoId: 'sz_aula_a_b' }),
+    pedido('recusado', { projetoId: 'sz_oficina_a' }),
+  ])
+  expect(view.getByText('Volte para a aula e toque em Compartilhar.')).toBeTruthy()
+  expect(view.queryByRole('button', { name: /Pôr no Mural/ }) === null).toBe(true)
+  expect(view.queryByRole('link', { name: 'Mudar o jogo' }) === null).toBe(true)
 })
 
 test('a recusa sem recado mostra a frase padrão; sem pedido e sem resposta têm a sua tela', () => {

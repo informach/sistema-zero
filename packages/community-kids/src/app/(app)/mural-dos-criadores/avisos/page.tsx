@@ -15,10 +15,13 @@ export default async function AvisosDoMuralPage() {
   if (!session) redirect('/login')
   if (bandVisual(platform.presentationBand) !== 'explorador') redirect('/mural-dos-criadores')
   const [voz, pedidos] = await Promise.all([vozDaCrianca(session), pedidosDoMural()])
-  // O jogo publicado sabe de qual projeto do Estúdio ele veio pelo pedido que o levou ao Mural.
+  // O jogo publicado sabe de qual projeto do Estúdio ele veio pelo pedido que o levou ao Mural. O
+  // projeto de uma aula ou oficina mora lá dentro: sem o "Mudar o jogo".
   const projetos = Object.fromEntries(
     (pedidos ?? []).flatMap((pedido) =>
-      pedido.playId ? [[pedido.playId, pedido.projetoId] as const] : [],
+      pedido.playId && !/^sz_(aula|oficina)_/.test(pedido.projetoId)
+        ? [[pedido.playId, pedido.projetoId] as const]
+        : [],
     ),
   )
   return (

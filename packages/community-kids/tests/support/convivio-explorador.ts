@@ -88,6 +88,7 @@ export const convivio = (extra: Partial<ConvivioExplorador> = {}): ConvivioExplo
     { projetoId: 'gato-na-praia', titulo: 'Gato na praia', capa: CAPA, atualizadoEm: '2026-12-11' },
   ],
   pedidos: [],
+  comAEquipe: [],
   fonte: 'legacy' as ConvivioExplorador['fonte'],
   voz: false,
   autor: 'Lia',

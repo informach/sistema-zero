@@ -4,11 +4,12 @@ import { dataUrlBase64ToBlob } from '@sistemazero/member-shell/lib/data-url'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { showcaseErrorMessage } from '@sistemazero/member-shell/lib/showcase-failure'
 
-/** O jogo que acabou de entrar no Mural. */
+/** O jogo que a criança mandou para o Mural. */
 export interface JogoNoAr {
   titulo: string
   capa: string | null
-  playUrl: string
+  /** Só existe com o jogo no ar; `null` enquanto a equipe confere. */
+  playUrl: string | null
   playId: string | null
 }
 
@@ -73,8 +74,20 @@ export async function publicarPedido({
   } catch {
     throw new Error(FALHA)
   }
-  const corpo = (await resposta.json().catch(() => null)) as { playUrl?: string } | null
+  const corpo = (await resposta.json().catch(() => null)) as {
+    playUrl?: string
+    awaitingModeration?: boolean
+    publicationId?: string
+  } | null
   if (!resposta.ok) throw new Error(showcaseErrorMessage(corpo, FALHA))
+  // A família liberou e a equipe ainda olha: o endereço de jogar só nasce depois disso.
+  if (corpo?.awaitingModeration === true)
+    return {
+      titulo: pedido.titulo,
+      capa: pedido.capa,
+      playUrl: null,
+      playId: corpo.publicationId ?? null,
+    }
   if (!corpo?.playUrl) throw new Error(FALHA)
   return {
     titulo: pedido.titulo,
