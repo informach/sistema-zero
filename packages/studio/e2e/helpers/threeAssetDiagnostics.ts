@@ -5,6 +5,10 @@ const ADAPTIVE_QUALITY_NOTICES = new Set([
   'warning: SZWorld3D: modo turbo ligado: este computador pediu um mundo mais leve (menos grama, sombra menor, sem efeitos de cinema)',
 ])
 
+export function isAdaptiveQualityNotice(message: string): boolean {
+  return ADAPTIVE_QUALITY_NOTICES.has(message)
+}
+
 export function unexpected3DAssetDiagnostics(messages: readonly string[]): string[] {
-  return messages.filter((message) => !ADAPTIVE_QUALITY_NOTICES.has(message))
+  return messages.filter((message) => !isAdaptiveQualityNotice(message))
 }

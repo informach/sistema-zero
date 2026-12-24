@@ -46,6 +46,26 @@ const output = fileURLToPath(
   new URL('../../core/src/studio/pro-engine-copies.generated.ts', import.meta.url),
 )
 const repo = fileURLToPath(new URL('../../..', import.meta.url))
+/**
+ * MP-44: as cópias dos cinco motores JavaScript (e a do Multiplayer) que abrem a partida no Pro.
+ * Ao contrário do inventário acima, esta tabela não acumula: ela é a de agora, conferida pela
+ * porta nativa de cada motor. Uma cópia que sai dela continua do autor, guardada e editável.
+ */
+const multiplayerOutput = fileURLToPath(
+  new URL('../src/modes/pro/multiplayerCopies.generated.json', import.meta.url),
+)
+async function multiplayerSource() {
+  const { currentProMultiplayerInventory } = await import('../src/modes/pro/proEngineCopies')
+  const text = `${JSON.stringify(await currentProMultiplayerInventory(), null, 2)}\n`
+  // O mesmo formato que o Biome do repositório dá ao arquivo (ele junta listas curtas numa linha).
+  const formatted = Bun.spawnSync(
+    [process.execPath, 'x', 'biome', 'format', `--stdin-file-path=${multiplayerOutput}`],
+    { cwd: repo, stdin: Buffer.from(text), stdout: 'pipe', stderr: 'pipe' },
+  )
+  if (formatted.exitCode !== 0)
+    throw new Error(`Biome não formatou a tabela: ${formatted.stderr.toString()}`)
+  return formatted.stdout.toString()
+}
 const sha256 = (text: string) => createHash('sha256').update(text, 'utf8').digest('hex')
 
 function readInventory(): Inventory {
@@ -440,6 +460,7 @@ if (mode === '--eval-state') {
   await history(since, refs)
 } else {
   const inventory = readInventory()
+  const multiplayer = await multiplayerSource()
   const missing = (await currentHashes(inventory)).filter(
     ([id, variant, hash]) => !inventory[id][variant].includes(hash),
   )
@@ -452,9 +473,16 @@ if (mode === '--eval-state') {
     }
     if (readFileSync(output, 'utf8') !== inventorySource(inventory))
       throw new Error('O inventário ou suas equivalências geradas estão desatualizados.')
+    if (!existsSync(multiplayerOutput) || readFileSync(multiplayerOutput, 'utf8') !== multiplayer) {
+      console.error(
+        'A tabela das cópias que abrem a partida no Pro está desatualizada (um motor ou o Multiplayer mudou). Rode: bun scripts/gen-pro-engine-copies.ts',
+      )
+      process.exit(1)
+    }
   } else {
     for (const [id, variant, hash] of missing) add(inventory, id, variant, hash)
     writeInventory(inventory)
+    writeFileSync(multiplayerOutput, multiplayer)
     console.log(
       missing.length ? `${missing.length} cópia(s) acrescentada(s).` : 'Inventário em dia.',
     )

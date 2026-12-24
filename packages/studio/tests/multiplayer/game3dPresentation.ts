@@ -9,8 +9,11 @@ import { simulatorControls } from '../../src/official-extensions/multiplayer/sim
 import { FAMILY_APPEARANCE, type HarnessPresentation } from './harness-core'
 import { createThreeObserver } from './threeObservation'
 
-export async function createThreePresentation(rules: unknown): Promise<HarnessPresentation> {
-  const window = createGame3dWindow()
+export async function createThreePresentation(
+  rules: unknown,
+  runtime?: string,
+): Promise<HarnessPresentation> {
+  const window = createGame3dWindow({ runtime })
   window.run()
   await settle()
   const baseline = window.listenerCount()

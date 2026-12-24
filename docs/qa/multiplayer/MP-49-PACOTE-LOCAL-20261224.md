@@ -49,13 +49,16 @@ staging-deploy-workflow,ci-focado-plano,production-release}.test.ts`, o `typeche
 As conferências dos gerados (`check:validation-profile`, `check:scene3d-runtime`,
 `check:pinta-region-runtime`, `check:region-phaser`) seguiram em dia.
 
-### Correção fora do escopo
+### Teste de outra frente que reprovou no meio do caminho
 
-`packages/studio-runtime/tests/retained-room-revision.test.ts` (MP-27, de outra frente) reprovou no
-run `51515708170`: a "capacidade falsificada" trocava o último caractere da assinatura por `A`, mas
-os 2 bits de baixo desse caractere são enchimento no base64url de um HMAC-SHA256; quando o original
-já era `A`, `B`, `C` ou `D`, a falsificada decodificava na mesma assinatura (1 vez em 16). A troca
-agora muda um bit de dados. Só o teste mudou.
+`packages/studio-runtime/tests/retained-room-revision.test.ts` (MP-27) reprovou no run `51515708170`:
+a "capacidade falsificada" trocava o último caractere da assinatura por `A`, e quando o original já
+era `A` (1 vez em 16: o último caractere de um HMAC-SHA256 em base64url sem enchimento tem os 2 bits
+de baixo zerados) a falsificada era a própria URL válida. Corrigi no commit `57338fbd58` e a
+origin/staging trouxe a correção da outra frente (`c9ac7a4d74`, troca por `Q` quando é `A`, que
+resolve o mesmo caso). Na junção fica a versão da staging; a explicação do meu commit (que citava
+também `B`, `C` e `D`) estava errada nesse detalhe: com os 2 bits de baixo sempre zerados, só o `A`
+colide (conferido em 20.000 assinaturas sorteadas).
 
 ## O que foi entregue
 

@@ -41,7 +41,17 @@ export interface Game2dWindow {
   takeDrawCalls(): number
 }
 
-export function createGame2dWindow(gameScript: string, multiplayer = false): Game2dWindow {
+/**
+ * `runtime`: outra cópia do runtime individual (o alvo `pro` do harness roda a cópia que a
+ * conversão escreveu no projeto Pro). Não combina com a variante Multiplayer.
+ */
+export function createGame2dWindow(
+  gameScript: string,
+  multiplayer = false,
+  runtime?: string,
+): Game2dWindow {
+  if (multiplayer && runtime !== undefined)
+    throw new Error('A janela Multiplayer roda só a variante com a porta nativa.')
   const listeners = new Map<string, Listener[]>()
   const frames = new Map<number, (timestamp?: number) => void>()
   const errors: string[] = []
@@ -221,7 +231,7 @@ export function createGame2dWindow(gameScript: string, multiplayer = false): Gam
     'cancelAnimationFrame',
     'setTimeout',
     'clearTimeout',
-    `with (window) { ${multiplayer ? gameTwoDMultiplayerRuntime : gameTwoDRuntime}\n${gameScript}\n }`,
+    `with (window) { ${multiplayer ? gameTwoDMultiplayerRuntime : (runtime ?? gameTwoDRuntime)}\n${gameScript}\n }`,
   )(
     windowObject,
     documentObject,

@@ -13,6 +13,13 @@ import { isDocumentRecord } from '../../core/projectDocument'
 import type { ProjectTree } from '../../core/proProject'
 import { loadExtensionBootstrapScript } from '../../extensions/runtime'
 import { findExtension } from '../../official-extensions'
+import {
+  type ProMultiplayerCopy,
+  type ProMultiplayerEngineCopies,
+  type ProMultiplayerEngineId,
+  type ProMultiplayerInventory,
+  proMultiplayerCopyPaths,
+} from './multiplayerDescriptor'
 
 /**
  * "Atualizar o motor" no Pro (decisão de 23/11/2026: sem troca automática, com uma troca segura).
@@ -103,6 +110,120 @@ export async function classifyProEngineCopy(
     return { kind: 'current' }
   const variant = PRO_ENGINE_VARIANTS.find((name) => known[extensionId][name].includes(digest))
   return variant ? { kind: 'known', variant } : { kind: 'changed' }
+}
+
+/**
+ * MP-44: cada texto que a conversão para o Pro pode escrever como cópia de um dos cinco motores
+ * JavaScript, por variante do runtime individual. Os 2D são as duas variantes de agora
+ * (`currentProEngineCopies`); os 3D, as combinações do Kit Plataforma (só no Jogo 3D) e do cenário
+ * do Molda que `bootstrapVariant` escolhe pelo código. O nome `completo` é a variante `''`.
+ */
+export async function currentProEngineVariantCopies(
+  engineId: ProMultiplayerEngineId,
+): Promise<Array<{ variant: string; content: string }>> {
+  if (engineId === 'game-2d' || engineId === 'game-2d-advanced') {
+    const copies = await currentProEngineCopies(engineId)
+    return PRO_ENGINE_VARIANTS.map((variant) => ({ variant, content: copies[variant] }))
+  }
+  const { WITHOUT_SCENE_VARIANT } = await import('../../official-extensions/sceneVariant')
+  const scene = ['', WITHOUT_SCENE_VARIANT]
+  let variants: string[]
+  let compose: (variant: string) => string
+  if (engineId === 'game-3d') {
+    const { GAME_3D_WITHOUT_PLATFORM_VARIANT } = await import(
+      '../../official-extensions/game-3d/platformKitVariant'
+    )
+    variants = ['', GAME_3D_WITHOUT_PLATFORM_VARIANT].flatMap((kit) =>
+      scene.map((part) => [kit, part].filter(Boolean).join('+')),
+    )
+    compose = (await import('../../official-extensions/game-3d/runtime'))
+      .gameThreeDRuntimeForVariant
+  } else if (engineId === 'game-3d-advanced') {
+    variants = scene
+    compose = (await import('../../official-extensions/game-3d-advanced/runtime'))
+      .gameKit3DRuntimeForVariant
+  } else {
+    variants = scene
+    compose = (await import('../../official-extensions/world-3d/runtime')).world3DRuntimeForVariant
+  }
+  return variants.map((variant) => ({ variant: variant || 'completo', content: compose(variant) }))
+}
+
+/** A porta nativa de cada motor: a mesma troca que a partida faz (`preview/*Prelude.ts`). */
+async function multiplayerRuntimeFor(
+  engineId: ProMultiplayerEngineId,
+): Promise<(individual: string) => string | null> {
+  if (engineId === 'game-2d')
+    return (await import('../../official-extensions/multiplayer/preview/game2dPrelude'))
+      .GAME_2D_PREVIEW_ENGINE.multiplayerRuntimeFor
+  if (engineId === 'game-2d-advanced')
+    return (await import('../../official-extensions/multiplayer/preview/gameKitPrelude'))
+      .GAME_2D_ADVANCED_PREVIEW_ENGINE.multiplayerRuntimeFor
+  if (engineId === 'game-3d')
+    return (await import('../../official-extensions/multiplayer/preview/game3dPrelude'))
+      .GAME_3D_PREVIEW_ENGINE.multiplayerRuntimeFor
+  if (engineId === 'game-3d-advanced')
+    return (await import('../../official-extensions/multiplayer/preview/gameKit3DPrelude'))
+      .GAME_KIT_3D_PREVIEW_ENGINE.multiplayerRuntimeFor
+  return (await import('../../official-extensions/multiplayer/preview/world3dPrelude'))
+    .WORLD_3D_PREVIEW_ENGINE.multiplayerRuntimeFor
+}
+
+async function currentProMultiplayerEngineCopies(
+  engineId: ProMultiplayerEngineId,
+): Promise<ProMultiplayerEngineCopies> {
+  const accept = await multiplayerRuntimeFor(engineId)
+  const qualified: ProMultiplayerCopy[] = []
+  const scene: ProMultiplayerCopy[] = []
+  for (const { variant, content } of await currentProEngineVariantCopies(engineId))
+    (accept(content) === null ? scene : qualified).push({
+      variant,
+      sha256: await studioProDigest(content),
+    })
+  return { qualified, scene }
+}
+
+/**
+ * MP-44: a tabela de qualificação de agora. Uma variante é qualificada quando a porta nativa da
+ * partida a aceita (há a variante Multiplayer exata dela); as outras de agora levam um cenário.
+ * O SDK é a cópia do Multiplayer que a conversão escreve. `gen:pro-engine-copies` grava esta
+ * tabela em `multiplayerCopies.generated.json` e o teste confere que ela é a de agora.
+ */
+export async function currentProMultiplayerInventory(): Promise<ProMultiplayerInventory> {
+  const multiplayer = findExtension('multiplayer')
+  if (!multiplayer) throw new Error('O Multiplayer não está disponível neste Estúdio.')
+  return {
+    engines: {
+      'game-2d': await currentProMultiplayerEngineCopies('game-2d'),
+      'game-2d-advanced': await currentProMultiplayerEngineCopies('game-2d-advanced'),
+      'game-3d': await currentProMultiplayerEngineCopies('game-3d'),
+      'game-3d-advanced': await currentProMultiplayerEngineCopies('game-3d-advanced'),
+      'world-3d': await currentProMultiplayerEngineCopies('world-3d'),
+    },
+    sdk: [await studioProDigest(await loadExtensionBootstrapScript(multiplayer))],
+  }
+}
+
+/**
+ * As duas cópias que a conversão escreve hoje para um motor com o Multiplayer, já qualificadas:
+ * o motor (a primeira variante aceita pela porta nativa) e o Multiplayer, nos caminhos de
+ * `proMultiplayerCopyPaths`. Usado por quem monta um projeto Pro igual ao convertido.
+ */
+export async function currentProMultiplayerCopies(
+  engineId: ProMultiplayerEngineId,
+): Promise<Record<string, { kind: 'file'; content: string }>> {
+  const accept = await multiplayerRuntimeFor(engineId)
+  const engine = (await currentProEngineVariantCopies(engineId)).find(
+    (copy) => accept(copy.content) !== null,
+  )
+  const multiplayer = findExtension('multiplayer')
+  if (!engine || !multiplayer)
+    throw new Error(`O ${engineId} não tem uma cópia que abra a partida neste Estúdio.`)
+  const paths = proMultiplayerCopyPaths(engineId)
+  return {
+    [paths.engine]: { kind: 'file', content: engine.content },
+    [paths.sdk]: { kind: 'file', content: await loadExtensionBootstrapScript(multiplayer) },
+  }
 }
 
 export interface ProEngineCopyUpdate {

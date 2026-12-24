@@ -63,6 +63,7 @@ reprovam o CI quando alguém esquece de regenerar, por exemplo:
 bun run --cwd packages/studio-runtime check:validation-profile   # muda com qualquer arquivo de runtime/, src/ ou core/src/studio
 bun run --cwd packages/studio check:scene3d-runtime
 bun run --cwd packages/studio check:pinta-region-runtime
+bun run --cwd packages/studio check:pro-engine-copies   # muda com qualquer motor JS do Estúdio ou o Multiplayer (MP-44)
 bun run --cwd packages/molda-cenarios conferir:runtime
 bun run --cwd packages/pinta check:region-phaser
 ```

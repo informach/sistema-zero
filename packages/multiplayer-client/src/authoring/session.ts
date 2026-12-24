@@ -8,6 +8,7 @@ import {
 } from '../bridge'
 import { captureMethod, observeBridgePromise, sealBridgeRecord } from '../bridge/intrinsics'
 import { createAuthoringRules, withAuthoringAliases } from './rules'
+import type { MultiplayerSdk } from './sdk-contract'
 import { AuthoringStateError, prepareConfirmedAuthoringView } from './state'
 
 /** The engine validates its own local references, generation and native-authority constraints. */
@@ -322,7 +323,7 @@ function prepareSession<Handle>(
         live()
         return preparedPresentation.followPlayer(handle)
       },
-    })
+    } satisfies MultiplayerSdk<Handle>)
     return sealBridgeRecord({
       api,
       ready,

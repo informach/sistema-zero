@@ -852,6 +852,11 @@ jobs:
       - name: Conferir declarações portáteis da conversão Pro
         run: bun run --cwd packages/studio check:pro-runtime-declarations
 
+      # MP-44: a tabela das cópias íntegras dos motores que abrem a partida no Pro. Um motor ou o
+      # Multiplayer que muda sem regenerar faria o Pro de verdade ser recusado como "cópia alterada".
+      - name: Conferir cópias dos motores que abrem a partida no Pro
+        run: bun run --cwd packages/studio check:pro-engine-copies
+
       - name: Conferir bootstrap portátil do Multiplayer
         run: bun run --cwd packages/studio check:multiplayer-bootstrap
 

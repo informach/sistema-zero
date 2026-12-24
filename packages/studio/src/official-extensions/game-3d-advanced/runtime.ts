@@ -3064,12 +3064,11 @@ const gameKit3DRuntimeAfterModelSource = `
     var dt = _lastT ? (nowT - _lastT) / 1000 : 0;
     _lastT = nowT;
     if (!(dt >= 0)) dt = 0;
+    renderBudget.sample(dt);
     // Clamp do curso (1/30): aba em segundo plano não teleporta o jogo e a
     // colisão por distância não atravessa ninguém.
     if (dt > 1 / 30) dt = 1 / 30;
     currentDt = dt;
-    // Sonda de FPS do orçamento (entre 1,5 s e 4 s; abaixo de 45 passa ao nível leve).
-    renderBudget.sample(dt);
     /*__SZ_GAME_KIT_3D_MULTIPLAYER_FRAME__*/
     var waitingForScene = sceneRequest && sceneRequest.waitForRun;
     /*__SZ_3D_INVESTIGAR_QUADRO__*/

@@ -118,7 +118,7 @@ O estado abaixo acompanha a implementação autorizada em 29/11/2026. Dependênc
 | MP-41 | python-pygame | 08,22,30,31,33 | [ ] |
 | MP-42 | python-raylib-2d | 08,22,30,31,33 | [ ] [Laboratório, simulador de quatro telas, sala online e execução protegida do `Vector2`/`Rectangle`](../../../qa/multiplayer/MP-42-RAYLIB-2D-20261223.md) (marca do Core aprovada); release Python, navegador nos três modos, WebKit/toque e nativo (MP-49) pendentes |
 | MP-43 | python-raylib-3d | 08,22,30,31,33 | [ ] [Laboratório, simulador de quatro telas, sala online e execução protegida do `Vector3`, camada projetada](../../../qa/multiplayer/MP-43-RAYLIB-3D-20261223.md) (marca do Core aprovada); release Python, navegador nos três modos, WebKit/toque e nativo (MP-49) pendentes |
-| MP-44 | Pro íntegro | 02,08,31,34-38 | [ ] |
+| MP-44 | Pro íntegro | 02,08,31,34-38 | [ ] [Descritor, SDK tipado e alvo pro do harness](../../../qa/multiplayer/MP-44-PRO-20261224.md): cópias dos cinco motores conferidas pelos bytes, compilador e tipos do Monaco no Pro, harness `--target=pro` nos cinco motores e três modos. Falta a ponte no host (prévia, laboratório e sala do Pro no navegador, com a troca das cópias e o build/publicação, MP-50), a prova de ausência de uso que substitua a recusa do MP-02 na remoção do Multiplayer em código manual e o Pro do Mundo 3D, cuja cópia passa do teto de 256 mil caracteres por arquivo. |
 | MP-45 | UI Kids/adulto | 19,21,22,26,34-43 | [ ] |
 | MP-46 | Onboarding patrocinado | 15,19,45 | [ ] |
 | MP-47 | Painéis de supervisão | 14,25,26,45 | [ ] |
@@ -148,7 +148,7 @@ A implementação de infraestrutura de teste começa nos MPs iniciais; MP-59 reg
 | --- | --- | --- |
 | Importação filtra extensões sensíveis e lifecycle exige uma principal | Multiplayer desaparecer ou disputar palco. | MP-02 |
 | Gateway atual encaminha HTTP com fetch | Upgrade falhar ou autenticação ser contornada. | MP-20 |
-| Pro começa com lista vazia e inventário copia só dois motores | Declarar compatibilidade falsa para cinco motores. | MP-44 |
+| Pro começa com lista vazia e inventário copia só dois motores | Declarar compatibilidade falsa para cinco motores. | MP-44 ([resolvido no descritor](../../../qa/multiplayer/MP-44-PRO-20261224.md)) |
 | Python usa codecs próprios com owner fechado | Código virar bloco genérico ou perder roundtrip. | MP-30 |
 | Cancelamento tem semânticas distintas nos métodos inspecionados | Hospedagem terminar cedo ou sobreviver a revoke real. | MP-13, com mapeamento dos consumidores efetivos |
 | `isActiveAt` não considera todos os casos de começo futuro | Compra empilhada cobrir um intervalo vazio incorretamente. | MP-11 |

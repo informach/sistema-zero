@@ -42,9 +42,11 @@ import {
   type AdapterCheck,
   CHECK_NAMES,
   CheckLedger,
+  type CheckName,
   guarded,
   inspectEffects,
   inspectSeat,
+  PRO_TARGET_CHECKS,
   type PresentationHost,
   type PresentationObservation,
   presentationPicture,
@@ -89,6 +91,24 @@ export const PENDING_VERIFICATIONS: readonly string[] = [
   'Homologação online e adapter-support.json assinado: não gerados por resultados locais.',
 ]
 
+/**
+ * O alvo `pro` (MP-44) roda os cenários com a cópia do motor que a conversão escreveu no projeto
+ * Pro e as regras compiladas da árvore Pro. Ele não abre a prévia nem a sala do Pro no navegador.
+ */
+export const PRO_PENDING_VERIFICATIONS: readonly string[] = [
+  'Servidor real, filas e deduplicação durável (MP-18).',
+  'Prévia, laboratório e sala online do Pro no navegador: a troca das cópias pela porta nativa e pelo SDK no host (MP-50).',
+  'Export web e Python nativo (MP-49/50).',
+  'Homologação online e adapter-support.json assinado: não gerados por resultados locais.',
+]
+
+/** Uma checagem que o ambiente de um alvo já fez antes dos cenários (o projeto Pro convertido). */
+export interface TargetCheck {
+  readonly name: CheckName
+  readonly passed: boolean
+  readonly detail: string | null
+}
+
 /** Aparência aprovada de cada definição das regras da família (cores da identidade Kids). */
 export const FAMILY_APPEARANCE: Readonly<Record<string, Game2dReplicaAppearance>> = {
   hero: { w: 18, h: 18, color: '#38bdf8', ownColor: '#facc15' },
@@ -116,6 +136,10 @@ export interface HarnessPresentation {
 
 export interface HarnessEnvironment {
   readonly engineId?: EngineId
+  /** O alvo para o qual o ambiente foi preparado (padrão: `browser`). */
+  readonly target?: AdapterTarget
+  /** As checagens do alvo feitas na preparação (só `pro`). */
+  readonly targetChecks?: readonly TargetCheck[]
   readonly descriptor?: AdapterPresentationDescriptor
   createPresentation?(slot: PlayerSlot, rules: unknown): Promise<HarnessPresentation>
   readonly name: AdapterEvidence['environment']
@@ -905,7 +929,7 @@ function evidence(
     environment: request.environment.name,
     scope: 'local',
     adapter: request.adapter?.name ?? 'ausente',
-    pending: PENDING_VERIFICATIONS,
+    pending: request.target === 'pro' ? PRO_PENDING_VERIFICATIONS : PENDING_VERIFICATIONS,
   }
 }
 
@@ -915,15 +939,31 @@ export async function runAdapterVerification(
 ): Promise<AdapterEvidence> {
   const ledger = new CheckLedger()
   const stateHashes: Record<string, ScenarioHashes> = {}
-  if (request.target !== 'browser') {
+  const prepared = request.environment.target ?? 'browser'
+  if ((request.target !== 'browser' && request.target !== 'pro') || prepared !== request.target) {
     ledger.fail(
       'target-supported',
       'registro',
-      `O alvo ${request.target} ainda não tem harness (MP-44/50); nada foi verificado.`,
+      request.target === 'browser' || request.target === 'pro'
+        ? `O ambiente foi preparado para ${prepared}, não para ${request.target}; nada foi verificado.`
+        : `O alvo ${request.target} ainda não tem harness (MP-49/50); nada foi verificado.`,
     )
     return evidence(request, ledger, stateHashes)
   }
   ledger.pass('target-supported', 'registro')
+  if (request.target === 'pro') {
+    const checks = request.environment.targetChecks ?? []
+    for (const name of PRO_TARGET_CHECKS) {
+      const check = checks.find((item) => item.name === name)
+      ledger.expect(
+        name,
+        'pro',
+        check?.passed === true,
+        () => check?.detail ?? 'O ambiente Pro não fez esta checagem.',
+      )
+    }
+    if (checks.some((check) => !check.passed)) return evidence(request, ledger, stateHashes)
+  }
   if (!request.adapter || request.engineId !== (request.environment.engineId ?? 'game-2d')) {
     ledger.fail(
       'adapter-registered',
@@ -959,6 +999,7 @@ export async function runAdapterVerification(
         name !== 'checks-complete' &&
         name !== 'deterministic-replay' &&
         !(name === 'immutable-world-reset' && request.engineId !== 'world-3d') &&
+        !(request.target !== 'pro' && PRO_TARGET_CHECKS.some((check) => check === name)) &&
         !seen.has(name),
     )
     ledger.expect(

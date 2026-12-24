@@ -33,11 +33,6 @@ const project = (text: string) =>
     files: { 'index.html': '', 'style.css': '', 'script.js': text },
   })
 
-const BASE64URL = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'
-/** A mesma capacidade com um bit de dados trocado no fim da assinatura (nunca só o enchimento). */
-const forgedCapability = (token: string) =>
-  `${token.slice(0, -1)}${BASE64URL[BASE64URL.indexOf(token.at(-1)!) ^ 32]}`
-
 /** Matcher de status do rig: compara o `Response.status`, nada do fetch nativo. */
 const statusOf = async (response: Promise<Response> | Response) => (await response).status
 
@@ -139,18 +134,13 @@ async function retainedRevisionFixture(options: { active: 'r2'; roomRevision: 'r
         async (context) => ({ allowed: true, revision: context.revision, expiresAt: now + 30_000 }),
         () => now,
       )
-      const forged = await serveRoomSource(
-        // Troca o último caractere da assinatura por um que muda um bit DE DADOS: nos 43 caracteres
-        // de um HMAC-SHA256 em base64url, os 2 bits de baixo do último são enchimento, e trocar
-        // só eles (como 'A' no lugar de 'B', 'C' ou 'D') daria a mesma assinatura (1 vez em 16).
-        get(`${ORIGIN}/v1/room-sources/${forgedCapability(pin.source.url.split('/').at(-1)!)}`),
-        storage.bucket,
-        deps(),
-      )
-      if (otherRoom.allowed || publicPlay.allowed) return new Response(null, { status: 200 })
-      return new Response(null, {
-        status: direct.status === 404 && forged.status === 403 ? 403 : 500,
-      })
+      // Trocar sempre por A às vezes reapresentava a URL válida da própria sala.
+      const invalidUrl = pin.source.url.replace(/.$/, (last) => (last === 'A' ? 'Q' : 'A'))
+      expect(invalidUrl).not.toBe(pin.source.url)
+      expect(otherRoom.allowed).toBe(false)
+      expect(publicPlay.allowed).toBe(false)
+      expect(direct.status).toBe(404)
+      return serveRoomSource(get(invalidUrl), storage.bucket, deps())
     },
     closeRoom: () =>
       serveRoomLease(new Request(pin.lease.url, { method: 'DELETE' }), storage.bucket, deps()),
