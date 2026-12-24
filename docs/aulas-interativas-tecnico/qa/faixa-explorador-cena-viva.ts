@@ -174,7 +174,7 @@ const ROBO = {
   som: naBandeira(
     'som-da-chegada',
     'A chegada faz um som.',
-    'Abra a gaveta Som e ponha o Som embaixo do último Andar.',
+    'O Som mora na gaveta Som. Ele fica embaixo do último Andar.',
     { does: 'meet', who: 'pronta:robo', near: 'pronta:foguete' },
     { does: 'sound', who: 'pronta:robo', when: 'comecar' },
   ),
@@ -637,7 +637,7 @@ export const CURSOS: readonly CursoExplorador[] = [
     titulo: 'O robô explorador',
     descricaoCurta: 'Planeje um caminho e leve o robô até o foguete.',
     descricaoLonga:
-      'Um cachorro dorme bem no meio do caminho. A criança planeja um desvio, dá uma ordem de cada vez ao robô e confere onde ele para. No fim, muda o foguete de lugar e conserta o caminho.',
+      'Um cachorro está bem no meio do caminho. A criança planeja um desvio, dá uma ordem de cada vez ao robô e confere onde ele para. No fim, muda o foguete de lugar e conserta o caminho.',
     oQueFaz: 'Monta um caminho com três ordens e leva o robô até o foguete',
     ideia: 'Um programa é uma lista de ordens. O robô faz uma por vez, de cima para baixo.',
     blocosNovos: 'Começar, Andar (seta e número), Som',
@@ -672,15 +672,15 @@ export const CURSOS: readonly CursoExplorador[] = [
     ),
     jogoPronto: {
       titulo: 'O caminho do robô',
-      instrucoes: 'Toque em Rodar. Por onde o robô passa para não acordar o cachorro?',
+      instrucoes: 'Toque na bandeira verde. Por onde o robô passa para não esbarrar no cachorro?',
     },
-    ponteAbertura: 'Toque em Rodar. Siga o robô com o dedo. Por onde ele passa?',
+    ponteAbertura: 'Toque na bandeira verde. Siga o robô com o dedo. Por onde ele passa?',
     aulas: [{ desde: 0, titulo: 'O robô explorador' }],
     passos: [
       {
         titulo: 'A primeira ordem',
         objetivo: 'Pôr o Começar e o Andar e fazer o robô subir uma casa.',
-        ponte: `Em Quando, toque no Começar. Em Mover, toque no Andar. Troque a seta para cima. Aperte Rodar. ${VERIFICAR}`,
+        ponte: `Toque em Expandir. Em Quando, toque no Começar. Em Mover, toque no Andar. Troque a seta para cima. Aperte Rodar. ${VERIFICAR}`,
         depois: trilhaDoRobo([andar('cima', 1)]),
         objetivos: [ROBO.sobe],
         quiz: {
@@ -703,14 +703,14 @@ export const CURSOS: readonly CursoExplorador[] = [
       {
         titulo: 'Por cima do cachorro',
         objetivo: 'Pôr outro Andar e escolher quantas casas faltam para ficar em cima do foguete.',
-        ponte: `Em Mover, toque em outro Andar. Conte as casas até o foguete e troque o número. Aperte Rodar. ${VERIFICAR}`,
+        ponte: `Toque em Expandir. Em Mover, toque em outro Andar. Conte as casas até o foguete e troque o número. Aperte Rodar. ${VERIFICAR}`,
         depois: trilhaDoRobo([andar('cima', 1), andar('direita', 4)]),
         objetivos: [ROBO.sobe, ROBO.lado],
       },
       {
         titulo: 'A chegada',
         objetivo: 'Descer até o foguete e fazer um som na chegada.',
-        ponte: `Ponha mais um Andar e troque a seta para baixo. Depois, em Som, toque no Som. Aperte Rodar. ${VERIFICAR}`,
+        ponte: `Toque em Expandir. Ponha mais um Andar e troque a seta para baixo. Depois, em Som, toque no Som. Aperte Rodar. ${VERIFICAR}`,
         depois: trilhaDoRobo([
           andar('cima', 1),
           andar('direita', 4),
@@ -723,7 +723,7 @@ export const CURSOS: readonly CursoExplorador[] = [
         titulo: 'O caminho do seu jeito',
         livre: true,
         objetivo: 'Mudar o foguete de lugar, consertar o caminho e enviar.',
-        ponte: `Toque em Começo, o botão azul. Leve o foguete com o dedo para outra casa. Aperte Rodar e veja o que falta. Mude uma coisa por vez. ${ENVIAR}`,
+        ponte: `Toque em Expandir. Depois, em Começo, o botão azul. Leve o foguete com o dedo para outra casa. Aperte Rodar e veja o que falta. Mude uma coisa por vez. ${ENVIAR}`,
         depois: trilhaDoRobo(
           [
             andar('cima', 1),

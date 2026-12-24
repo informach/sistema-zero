@@ -6,7 +6,7 @@ import { EDISVG_APP } from '../lib/edisvg'
 import { composicao, type Shot, tipos } from './camera'
 import { type Entry, clipId as id } from './catalogo'
 import { ehRosto, rostos } from './expressoes'
-import { isSpark, margemDeEdicao } from './faisca'
+import { CURSOS_DA_CENA_VIVA, isSpark, margemDeEdicao } from './faisca'
 import { art, kit, read, sha, work } from './kit'
 import { lengths, type Sound } from './som'
 import { narrar } from './voz'
@@ -322,7 +322,12 @@ export function inspect(e: Entry, r: Recipe) {
   const youth = ['faisca', 'explorador', 'construtor'].includes(e.faixa) ? 'crianca' : e.faixa
   if (!role)
     for (const actor of r.atores) {
-      if (/^(dede|debinha)-/.test(actor.id) && !actor.id.endsWith('-' + youth))
+      // A turma do Explorador é o Dedé de 12 anos com a Debinha de 8, como nos cursos de pais.
+      if (
+        /^(dede|debinha)-/.test(actor.id) &&
+        !actor.id.endsWith('-' + youth) &&
+        !(e.faixa === 'explorador' && actor.id === 'dede-inventor')
+      )
         throw Error('Idade incompatível com ' + actor.id)
       if (['andre', 'debora'].includes(actor.id) && e.faixa !== 'realizador')
         throw Error('Personagem adulto em perfil de aluno incompatível')
@@ -439,7 +444,7 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
     isSpark(e) && !!e.c.duracaoEstimadaS,
     margin,
     e.curso === 'olitef-faisca-fundamentos' ||
-      e.curso === 'criacao-de-jogos-faisca' ||
+      CURSOS_DA_CENA_VIVA.includes(e.curso) ||
       (e.curso === 'matematica-olimpica-faisca' && e.c.aula >= 3),
     r.tratamentoVoz,
   )
