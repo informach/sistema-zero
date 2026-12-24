@@ -345,7 +345,11 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   diário da sala (um por quadro e por troca de rodada, nunca volta; é o `durable_tick` e o `tick`
   de `room_input_batches`/`room_checkpoints`); o `durable_cursor` conta as ações confirmadas.
   ACK, placar e resultado só saem depois do `commit` (tick com ação, efeito, resultado, entrada ou
-  saída espera o diário; movimento vai na hora e desce em lote a cada 1 s). Prefixo durável 5 s
+  saída espera o diário; movimento vai na hora e desce em lote a cada 1 s). Gravação em grupo
+  (MP-58): uma gravação por vez cobre tudo o que foi anotado até ela começar; a sala segue
+  simulando até 1 s à frente (`MAX_TICKS_AHEAD`) e os ticks de trás esperam na fila, em ordem.
+  O checkpoint periódico só captura e descarrega na fila do diário; o envio ao R2 corre ao lado,
+  um por vez, e a posição só conta como coberta depois de durável. Prefixo durável 5 s
   atrasado: a sala para de avançar; 60 s sem durabilidade: fecha com `durability-lost`.
   Checkpoint a cada 5 s e em cada troca de fase (início, pausa, volta, recomeço); o de troca de
   fase é obrigatório: falhou, fica pendente e nenhum quadro passa na frente dele.

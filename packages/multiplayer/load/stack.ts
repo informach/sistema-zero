@@ -363,7 +363,7 @@ export interface NodeCounters {
   r2Gets: number
   r2PutBytes: number
   dbCalls: number
-  pool: { processes: number; rooms: number; roomsPerProcess: number[] } | null
+  pool: { processes: number; rooms: number; roomsPerProcess: number[]; pids: number[] } | null
 }
 
 /** Um histograma do texto do Prometheus (`<nome>_bucket{...,le="x"}`), filtrado pelos rótulos. */

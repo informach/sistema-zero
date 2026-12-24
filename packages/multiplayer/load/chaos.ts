@@ -169,9 +169,11 @@ export const CHAOS_CASES: Record<string, (context: ChaosContext) => Promise<Chao
   async 'kernel-travado'(context) {
     await settle(context)
     const target = await busiest(context)
-    const pids = await context.stack.processTree(target.name)
-    const kernel = pids[1]
-    if (!kernel) throw new Error('o nó não tem processo do kernel')
+    // O processo do kernel que TEM sala (o pool diz quantas salas cada processo atende).
+    const pool = (await context.stack.counters(target.name))?.pool
+    const index = pool?.roomsPerProcess.findIndex((rooms) => rooms > 0) ?? -1
+    const kernel = index >= 0 ? pool?.pids[index] : undefined
+    if (!kernel) throw new Error('o nó não tem processo do kernel com sala')
     const faultAt = Date.now()
     process.kill(kernel, 'SIGSTOP')
     await context.sleep(20_000)
