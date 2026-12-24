@@ -45,20 +45,23 @@ export function useCenaSemRecarga(input: {
   const assentadoRef = useRef(assentado)
   assentadoRef.current = assentado
   const montados = useRef<{ documento: string; js: string; modelosDe: string }[]>([])
-  const codigoDoDocumento = (js: string): string => {
-    if (!ligado) return js
-    const candidatos = parado.current
-      ? [agoraRef.current, assentadoRef.current]
-      : [assentadoRef.current]
-    return candidatos.find((codigo) => arrumacaoAoVivo(js, codigo) !== null) ?? js
-  }
+  const codigoDoDocumento = useCallback(
+    (js: string): string => {
+      if (!ligado) return js
+      const candidatos = parado.current
+        ? [agoraRef.current, assentadoRef.current]
+        : [assentadoRef.current]
+      return candidatos.find((codigo) => arrumacaoAoVivo(js, codigo) !== null) ?? js
+    },
+    [ligado, parado],
+  )
   /** `modelosDe`: o código que escolheu os modelos 3D do documento (o `documentJs`). */
-  const montou = (documento: string, js: string, modelosDe: string) => {
+  const montou = useCallback((documento: string, js: string, modelosDe: string) => {
     montados.current = [
       { documento, js, modelosDe },
       ...montados.current.filter((m) => m.documento !== documento),
     ].slice(0, 4)
-  }
+  }, [])
 
   // O que o iframe mostra agora: o código do documento carregado e o da última arrumação mandada.
   const aberto = useRef<{
@@ -78,8 +81,8 @@ export function useCenaSemRecarga(input: {
   useEffect(() => soltar, [soltar])
 
   /** Chamado a cada mudança com o documento que o iframe terminou de carregar (ou `null`). */
-  const useArrumar = (carregado: string | null) =>
-    useEffect(() => {
+  const arrumar = useCallback(
+    (carregado: string | null) => {
       if (!ligado || carregado === null) {
         aberto.current = null
         soltar()
@@ -105,7 +108,9 @@ export function useCenaSemRecarga(input: {
       )
       soltar()
       timer.current = setTimeout(() => recarregar.current(), RESPOSTA_MAX_MS)
-    }, [carregado, agora, assentado, ligado])
+    },
+    [agora, assentado, ligado, soltar, iframeRef, parado],
+  )
 
   const receber = useCallback(
     (data: unknown): boolean => {
@@ -123,5 +128,5 @@ export function useCenaSemRecarga(input: {
     return ligado && palco !== null && arrumacaoAoVivo(palco.js, agora, palco.modelosDe) !== null
   }
 
-  return { documentJs, codigoDoDocumento, montou, useArrumar, receber, soArrumacao }
+  return { documentJs, codigoDoDocumento, montou, arrumar, receber, soArrumacao }
 }

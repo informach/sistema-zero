@@ -26,6 +26,7 @@ import type { ActivityLearnerService } from './application/activity-library/acti
 import type { JourneyCourseAuthority } from './application/journey-executions/journey-course-authority'
 import { JourneyExecutionService } from './application/journey-executions/journey-execution.service'
 import { SharedLearningService } from './application/shared-learning/shared-learning.service'
+import { activeKidsCommunityOffer } from './domain/entitlement/community-offer'
 import type { ActivityObjectiveMaterials } from './domain/ports/activity-objective-materials.port'
 import type { CourseRepository } from './domain/ports/course-repository.port'
 import type { GuardianAuthorizationAuthority } from './domain/ports/guardian-authorization.port'
@@ -46,6 +47,7 @@ import { DrizzleActivityLibraryRepository } from './infrastructure/persistence/d
 import { DrizzleActivityMeasurementRepository } from './infrastructure/persistence/drizzle/activity-measurements.repository'
 import { DrizzleActivitySuggestionRepository } from './infrastructure/persistence/drizzle/activity-suggestions.repository'
 import type { Database } from './infrastructure/persistence/drizzle/db'
+import { readActiveEntitlements } from './infrastructure/persistence/drizzle/entitlement.repository'
 import {
   DrizzleAssessmentShareLinksRepository,
   DrizzleRealizadorPlacementsRepository,
@@ -148,6 +150,13 @@ export function createActivityPlayer(input: {
     library,
     access: input.access,
     studyOrigin: input.studyOrigin,
+    async communityOffer(accountId, now) {
+      const active = await readActiveEntitlements(input.db, accountId, now)
+      return activeKidsCommunityOffer(
+        active.map((entry) => entry.toSnapshot()),
+        now,
+      )
+    },
     continuity: input.continuity,
     rules: new PinnedRevisionActivityRules(library, objectiveMaterials),
     evaluator: input.evaluator,
