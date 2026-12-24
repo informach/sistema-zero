@@ -152,6 +152,7 @@ export const recipe = z.strictObject({
               'vento',
               'palma-do-jogo',
               'sino-do-jogo',
+              'bichinho-do-jogo',
             ]),
             volume: z.number().min(0).max(1),
             junto: z.literal(true).optional(),

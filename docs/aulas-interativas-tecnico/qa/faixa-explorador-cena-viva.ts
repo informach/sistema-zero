@@ -747,7 +747,7 @@ export const CURSOS: readonly CursoExplorador[] = [
     titulo: 'Cadê o pássaro?',
     descricaoCurta: 'Faça um esconde-esconde em que cada um responde de um jeito.',
     descricaoLonga:
-      'O cachorro late quando alguém toca nele. O pássaro pula. Depois, o pássaro some, espera e aparece de novo. A criança descobre que cada personagem tem o seu programa.',
+      'O cachorro faz um som quando alguém toca nele. O pássaro pula. Depois, o pássaro some, espera e aparece de novo. A criança descobre que cada personagem tem o seu programa.',
     oQueFaz: 'Monta dois programas de toque e um esconde-esconde',
     ideia: 'Cada personagem tem o seu programa. O toque em um não mexe no outro.',
     blocosNovos: 'Ao tocar, Pular, Aparecer (sumir), Esperar, Carinha',
@@ -781,14 +781,14 @@ export const CURSOS: readonly CursoExplorador[] = [
       {
         titulo: 'O cachorro responde',
         objetivo: 'Fazer o cachorro soltar um som quando alguém toca nele.',
-        ponte: `Escolha o cachorro embaixo do palco. Em Quando, toque no Ao tocar. Em Som, toque no Som. Aperte Rodar e toque no cachorro. ${VERIFICAR}`,
+        ponte: `Escolha o cachorro embaixo do palco. Em Quando, toque no Ao tocar. Em Som, toque no Som. Se quiser, escolha outro som. Aperte Rodar e toque no cachorro. ${VERIFICAR}`,
         depois: cade(late),
         objetivos: [CADE.late],
       },
       {
         titulo: 'O pássaro também responde',
         objetivo: 'Dar ao pássaro um programa só dele.',
-        ponte: `Agora escolha o pássaro. Ponha outro Ao tocar. Em Mover, toque no Pular. Aperte Rodar e toque nos dois. ${VERIFICAR}`,
+        ponte: `Escolha o pássaro embaixo do palco. Em Quando, toque no Ao tocar. Em Mover, toque no Pular. Aperte Rodar e toque nos dois. ${VERIFICAR}`,
         depois: cade(late, pula),
         objetivos: [CADE.late, CADE.pula],
         quiz: {
@@ -810,7 +810,7 @@ export const CURSOS: readonly CursoExplorador[] = [
       {
         titulo: 'O pássaro some',
         objetivo: 'Fazer o pássaro sumir quando o jogo começa.',
-        ponte: `Escolha o pássaro. Ponha o Começar e, em Jeito, o Aparecer. Toque no olho e escolha o riscado. Aperte Rodar. ${VERIFICAR}`,
+        ponte: `Escolha o pássaro embaixo do palco. Em Quando, toque no Começar. Em Jeito, toque no Aparecer. Toque no olho do bloco e escolha o riscado. Aperte Rodar. ${VERIFICAR}`,
         depois: cade(late, pula, comecar('passaro', 'eu.mostrar("sumir");')),
         objetivos: [CADE.late, CADE.some],
       },
@@ -828,7 +828,7 @@ export const CURSOS: readonly CursoExplorador[] = [
       {
         titulo: 'O susto do seu jeito',
         objetivo: 'Escolher a carinha do pássaro e quanto tempo ele some. Depois, enviar.',
-        ponte: `Toque no Pular do pássaro. Em Jeito, toque na Carinha. Escolha a que você quiser. Se quiser, mude o Esperar. ${ENVIAR}`,
+        ponte: `Toque no Pular do pássaro. Em Jeito, toque na Carinha. Escolha a que você quiser. Se quiser, mude o Esperar. Aperte Rodar, espere o pássaro voltar e toque nele. ${ENVIAR}`,
         depois: cade(
           late,
           tocar('passaro', 'eu.pular();', 'eu.cara("surpreso");'),

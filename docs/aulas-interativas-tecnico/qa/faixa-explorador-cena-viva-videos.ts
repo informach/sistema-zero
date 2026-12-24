@@ -34,7 +34,8 @@ const CALMA = '[confident, clear, unhurried voice]'
 const APOIO = '[reassuring, encouraging voice]'
 
 type Pose = LinhaDaCena['poses'][number]
-type Batida = Omit<LinhaDaCena, 'ancora'> & { diz: string }
+/** `ver`: segundos em que a fala para depois do passo, para a criança ver a mão, o toque e o resultado. */
+type Batida = Omit<LinhaDaCena, 'ancora'> & { diz: string; ver?: number }
 type Parte = string | Batida
 interface Rascunho {
   titulo: string
@@ -103,9 +104,12 @@ const OI_DE_NOVO: Batida = {
   parado: 'parede',
   funcao: 'cumprimentar antes de retomar o jogo',
 }
+/** Outro tempo de ver, quando o passo pede mais ou menos que o comum. */
+const calma = (ver: number, batida: Batida): Batida => ({ ...batida, ver })
 /** Uma coisa da tela em destaque. */
 const ve = (diz: string, alvo: string, imagem: string): Batida => ({
   diz,
+  ver: 2,
   plano: 'detalhe',
   alvo,
   imagem,
@@ -117,6 +121,7 @@ const ve = (diz: string, alvo: string, imagem: string): Batida => ({
 /** O resultado no palco. */
 const roda = (diz: string, alvo: string, imagem: string): Batida => ({
   diz,
+  ver: 2,
   plano: 'próximo',
   alvo,
   imagem,
@@ -188,7 +193,7 @@ const VERIFICAR: Batida = {
 /** A vez da criança: a mesa volta ao que ela tem, e cada instrução tem o seu plano. */
 const vez = (mesa: string, ...passos: Parte[]): Parte[] => [
   ANIMA,
-  ve('Agora é a sua vez!', 'mesa', mesa),
+  calma(1, ve('Agora é a sua vez!', 'mesa', mesa)),
   ...passos,
   'Funcionou?',
   VERIFICAR,
@@ -582,7 +587,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
       {
         titulo: 'Cada um do seu jeito',
         cenario: 'sala-do-clube',
-        terminaEm: 'o palco sem o pássaro e o contorno em Rodar',
+        terminaEm: 'o jogo pronto, com um contorno no cachorro e outro no pássaro',
         partes: [
           ...abertura('O Zappy também veio.', 'Eu adoro brincar de esconder!'),
           ENERGIA,
@@ -595,46 +600,63 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           ),
           ...vamos('O palco sai. A Helena olha para a câmera.'),
           VIVA,
-          cena(
-            'O Dedé e a Debinha fizeram um combinado: cada um tem a sua plaquinha.',
-            'O Dedé segura uma plaquinha com um sapato; a Debinha, uma com uma mão aberta.',
-            [
-              [DEDE, 'apresentar'],
-              [DEBINHA, 'apresentar'],
-            ],
-            'situar o combinado',
+          calma(
+            2,
+            cena(
+              'O Dedé e a Debinha fizeram um combinado: cada um tem a sua plaquinha.',
+              'O Dedé está ao lado de uma plaquinha com um sapato; a Debinha, ao lado de uma com uma mão aberta. Cada plaquinha fica em pé, no chão.',
+              [
+                [DEDE, 'apresentar'],
+                [DEBINHA, 'apresentar'],
+              ],
+              'situar o combinado',
+            ),
           ),
           ALEGRE,
-          cena(
-            'Eu toco no sapato, e o Dedé pula.',
-            'A Helena toca na plaquinha do sapato. O Dedé pula. A Debinha continua parada.',
-            [h('apontar-e'), [DEDE, 'pular']],
-            'uma resposta',
-            ['plaquinha-do-sapato', 'contorno-progressivo'],
+          calma(
+            2,
+            cena(
+              'Eu toco no sapato, e o Dedé pula.',
+              'A mão toca na plaquinha do sapato. O Dedé pula. A Debinha continua parada.',
+              [h('apontar-e'), [DEDE, 'pular']],
+              'uma resposta',
+              ['plaquinha-do-sapato', 'contorno-progressivo'],
+            ),
           ),
           CURIOSA,
           pensa(
             'E se eu tocar na mão aberta, quem responde?',
-            'A mão da Helena para perto da plaquinha da mão aberta, sem tocar. As crianças esperam.',
+            'A mão para perto da plaquinha da mão aberta, sem tocar. As crianças esperam.',
           ),
           ALEGRE,
-          cena(
-            'A Debinha bate palma, e o Dedé fica quieto.',
-            'A Helena toca na plaquinha. A Debinha bate palma. O Dedé fica parado e sorri.',
-            [
-              [DEBINHA, 'palma'],
-              [DEDE, 'repouso'],
-            ],
-            'só um responde',
-            ['plaquinha-da-mao', 'contorno-progressivo'],
+          calma(
+            2,
+            cena(
+              'A Debinha bate palma, e o Dedé fica quieto.',
+              'A mão toca na plaquinha. A Debinha bate palma. O Dedé fica parado e sorri.',
+              [
+                [DEBINHA, 'palma'],
+                [DEDE, 'repouso'],
+              ],
+              'só um responde',
+              ['plaquinha-da-mao', 'contorno-progressivo'],
+            ),
           ),
           VIVA,
           'No jogo é igual: cada personagem tem a sua resposta.',
           ANIMA,
+          calma(
+            1,
+            ve(
+              'Toque na bandeira verde',
+              'botao-rodar',
+              'O palco do jogo pronto. A mão toca na bandeira verde, e o pássaro some.',
+            ),
+          ),
           ve(
-            'Toque na bandeira verde e espere o pássaro voltar.',
-            'botao-rodar',
-            'O palco do jogo pronto. A mão toca na bandeira verde. O pássaro some e volta.',
+            'e espere o pássaro voltar.',
+            'palco-floresta',
+            'O palco só com o cachorro. O pássaro aparece de novo na mesma casa.',
           ),
           ve(
             'Depois, toque no cachorro e no pássaro.',
@@ -653,17 +675,30 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
         ),
         CALMA,
         quem('Primeiro, eu escolho quem vai responder.', 'cachorro', 'no cachorro'),
-        pega(
-          'Este é o Ao tocar: ele espera um toque no personagem.',
-          'quando',
-          'Ao tocar',
-          'O bloco aparece na mesa, com o cachorro dentro.',
+        calma(
+          3,
+          pega(
+            'Este é o Ao tocar: ele espera um toque no personagem.',
+            'quando',
+            'Ao tocar',
+            'O bloco aparece na mesa, com o cachorro dentro.',
+          ),
         ),
-        pega('E este é o Som.', 'som', 'Som'),
+        calma(3, pega('E este é o Som.', 'som', 'Som')),
+        calma(
+          1,
+          ve(
+            'Eu posso escolher o som:',
+            'menu-de-sons',
+            'A mão toca na figura do Som, e o menu abre.',
+          ),
+        ),
+        calma(1.2, ve('palma,', 'menu-de-sons', 'A palma ganha um contorno, e o som dela toca.')),
+        calma(1.2, ve('sino,', 'menu-de-sons', 'O sino ganha um contorno, e o som dele toca.')),
         ve(
-          'Eu posso escolher o som: palma, sino, bichinho.',
+          'bichinho.',
           'menu-de-sons',
-          'A mão toca no Som. O menu abre, passa pelas figuras, e ela escolhe o bichinho.',
+          'O bichinho ganha um contorno, e o som dele toca. A mão toca nele, e o bloco mostra o bichinho.',
         ),
         CURIOSA,
         pensa(
@@ -707,20 +742,33 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           'O jogo rodando. A mão para perto do pássaro, sem tocar.',
         ),
         roda('Nada!', 'passaro', 'A mão toca no pássaro. Ele continua parado.'),
-        'O pássaro ainda não tem programa.',
+        ve(
+          'O pássaro ainda não tem programa.',
+          'mesa',
+          'A mesa só tem o programa do cachorro. O lugar embaixo dele está vazio.',
+        ),
         CALMA,
         quem('Por isso, eu escolho o pássaro antes de pegar o bloco.', 'passaro', 'no pássaro'),
-        pega(
-          'Pego outro Ao tocar, e olha quem está dentro dele!',
-          'quando',
-          'Ao tocar',
-          'Um segundo Ao tocar aparece na mesa, separado do primeiro, com o pássaro dentro.',
+        calma(
+          3,
+          pega(
+            'Pego outro Ao tocar, e olha quem está dentro dele!',
+            'quando',
+            'Ao tocar',
+            'Um segundo Ao tocar aparece na mesa, embaixo do programa do cachorro e separado dele, com o pássaro dentro.',
+          ),
         ),
-        pega('Embaixo, o Pular.', 'mover', 'Pular', 'Ele encaixa no programa do pássaro.'),
-        roda(
-          'Agora os dois respondem, cada um do seu jeito.',
-          'passaro',
-          'A mão toca no pássaro, e ele pula. Toca no cachorro, e o som sai.',
+        calma(
+          3,
+          pega('Embaixo, o Pular.', 'mover', 'Pular', 'Ele encaixa no programa do pássaro.'),
+        ),
+        calma(
+          3,
+          roda(
+            'Agora os dois respondem, cada um do seu jeito.',
+            'passaro',
+            'A mão toca em Rodar. Toca no pássaro, e ele pula. Toca no cachorro, e o som sai.',
+          ),
         ),
         ...vez(
           'O programa do pássaro some. O do cachorro fica.',
@@ -729,7 +777,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
             'Na gaveta amarela, toque no Ao tocar.',
             'quando',
             'Ao tocar',
-            'Ele aparece ao lado do programa do cachorro.',
+            'Ele aparece embaixo do programa do cachorro.',
           ),
           pega('Na gaveta azul, toque no Pular.', 'mover', 'Pular'),
           rodar('Aperte Rodar.', 'O jogo começa.'),
@@ -861,9 +909,20 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
         CALMA,
         'O pássaro também pode mostrar o que sente.',
         ve(
-          'Eu toco no Pular do pássaro e ponho a Carinha embaixo.',
-          'bloco-carinha',
-          'A mão toca no Pular, abre a gaveta roxa, Jeito, e toca na Carinha.',
+          'Eu toco no Pular do pássaro.',
+          'bloco-pular',
+          'A mão toca no Pular. O contorno mostra que o próximo bloco vai embaixo dele.',
+        ),
+        pega(
+          'Abro a gaveta roxa e pego a Carinha.',
+          'jeito',
+          'Carinha',
+          'Ela encaixa embaixo do Pular.',
+        ),
+        ve(
+          'E escolho a cara de surpresa.',
+          'menu-de-carinhas',
+          'A mão toca na figura da Carinha. O menu abre, e ela escolhe a surpresa.',
         ),
         ve(
           'E no Esperar, eu escolho se é pouco ou bastante tempo.',
@@ -876,6 +935,7 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           'O menu do Esperar aberto. O palco está sem o pássaro.',
         ),
         VIVA,
+        'Experimente dos dois jeitos!',
         ve(
           'Se quiser um desafio extra, faça o pássaro aparecer em outro lugar.',
           'grupo-comecar',
@@ -894,9 +954,11 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
           'menu-de-carinhas',
           'O menu da Carinha abre, e o contorno passa por todas as figuras.',
         ),
-        rodar(
-          'Aperte Rodar e brinque.',
-          'O pássaro some, volta e responde ao toque com uma carinha.',
+        rodar('Aperte Rodar e espere o pássaro voltar.', 'O pássaro some, espera e aparece.'),
+        ve(
+          'Depois, toque nele!',
+          'passaro',
+          'A mão toca no pássaro. Ele pula e mostra a carinha que a criança escolheu.',
         ),
         ...ENVIO,
         ALEGRE,
@@ -2871,10 +2933,43 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
 const dois = (n: number) => String(n).padStart(2, '0')
 const tom = (parte: Parte): parte is string => typeof parte === 'string' && parte.startsWith('[')
 
-function montar(rascunho: Rascunho): Omit<ClipeDaAula, 'id' | 'aula' | 'parte' | 'slug'> {
+/** Abrir a gaveta e tocar no bloco são dois passos: cada um ganha o seu tempo quando a frase é única na parte. */
+function abreEToca(batida: Batida, frases: string): Batida[] {
+  const [, abre, toca] = /^(Na (?:gaveta )?[a-z]+,) (.+)$/.exec(batida.diz) ?? []
+  const [abrir, tocar] = batida.imagem.split(', e toca no bloco ')
+  const unica = (frase: string) => frases.split(frase).length === 2
+  if (!abre || !toca || !tocar || !unica(abre) || !unica(toca)) return [batida]
+  return [
+    { ...batida, diz: abre, imagem: `${abrir}.`, ver: 1.5 },
+    { ...batida, diz: toca, imagem: `A mão toca no bloco ${tocar}` },
+  ]
+}
+
+/**
+ * O ritmo da aula: a fala segue normal, e entre um passo e outro ela para, com a mão e o resultado na tela. O robô
+ * explorador ficou com o ritmo em que foi gravado.
+ */
+function comTempoDeVer(partes: readonly Parte[]): Parte[] {
+  const frases = partes.map((p) => (typeof p === 'string' ? p : p.diz)).join(' ')
+  const soltas = partes.flatMap((p) => (typeof p === 'string' ? [p] : abreEToca(p, frases)))
+  const ultima = soltas.findLastIndex((p) => typeof p !== 'string')
+  return soltas.map((p, i) => {
+    if (typeof p === 'string' || !p.ver || i === ultima || p.poses.some(([, , s]) => s)) return p
+    return {
+      ...p,
+      imagem: `${p.imagem} **Tempo de ver: ${String(p.ver).replace('.', ',')} s sem fala.**`,
+      poses: [...p.poses, [HELENA, 'escuta', p.ver, true]],
+    }
+  })
+}
+
+function montar(
+  rascunho: Rascunho,
+  partes: readonly Parte[],
+): Omit<ClipeDaAula, 'id' | 'aula' | 'parte' | 'slug'> {
   const paragrafos: string[] = []
   const linhas: LinhaDaCena[] = []
-  for (const parte of rascunho.partes) {
+  for (const parte of partes) {
     if (tom(parte)) {
       paragrafos.push(parte)
       continue
@@ -2882,7 +2977,7 @@ function montar(rascunho: Rascunho): Omit<ClipeDaAula, 'id' | 'aula' | 'parte' |
     const texto = typeof parte === 'string' ? parte : parte.diz
     paragrafos[paragrafos.length - 1] += ` ${texto}`
     if (typeof parte !== 'string') {
-      const { diz, ...linha } = parte
+      const { diz, ver: _, ...linha } = parte
       linhas.push({ ancora: diz, ...linha })
     }
   }
@@ -2914,7 +3009,10 @@ export const CLIPES: readonly ClipeDaAula[] = AULAS.flatMap(({ slug, clipes }, i
     aula: i + 1,
     parte: j + 1,
     slug,
-    ...montar(rascunho),
+    ...montar(
+      rascunho,
+      slug === 'o-robo-explorador' ? rascunho.partes : comTempoDeVer(rascunho.partes),
+    ),
   })),
 )
 
