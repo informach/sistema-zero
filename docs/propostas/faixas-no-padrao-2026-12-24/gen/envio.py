@@ -1,5 +1,5 @@
 """Envio dos canvases. A conversa guarda os resultados das ferramentas; daqui saem os ids das artes e a lista do que falta.
-   python gen/envio.py ids                 lê a conversa e grava gen/blobs/<faixa>.json (nome da arte -> id e sha256; arte que mudou pede envio de novo)
+   python gen/envio.py ids [faixa]                 lê a conversa e grava gen/blobs/<faixa>.json (nome da arte -> id e sha256; arte que mudou pede envio de novo)
    python gen/envio.py artes <faixa>       lotes de até 25 artes que ainda não têm id
    python gen/envio.py telas <faixa>       troca os nomes pelos ids e lista, em lotes, o que mudou desde o último list_files
    Os endereços ficam em gen/canvases.json: { "explorador": "<slug>", ..., "design-system": "<slug>" }
@@ -16,12 +16,15 @@ for d in ['explorador-plataforma-2026-12-24/assets/', 'faisca-uniformizacao-2026
 PAG = PROP + 'padrao-plataforma-2026-12-24/paginas/'
 for a in sorted(os.listdir(PAG)) if os.path.isdir(PAG) else []:
     if a.endswith('.webp'): ARTES['pag-' + a[:-5]] = os.path.abspath(PAG + a)
+CURTA = os.path.abspath(R + '../../../.cache/c').replace('\\', '/')  # fora do git, com caminho curto
 sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()
 ids = lambda f: {n: v['id'] for n, v in le(f'{AQUI}/blobs/{f}.json', {}).items() if n in ARTES and v['sha'] == sha(ARTES[n])}
 def usadas(f): return [n for n in ARTES if n.startswith('pag-')] if f == 'design-system' else sorted({n for p in glob.glob(f'{R}out/{f}/project/*.dc.html') for n in re.findall(r'/_blob/([\w.-]+)', open(p, encoding='utf8').read())})
+def linhas():
+    for a in [CONVERSA] + sorted(glob.glob(CONVERSA[:-6] + '/subagents/*.jsonl'), key=os.path.getmtime): yield from open(a, encoding='utf8')
 def conversa():
     pedidos = {}
-    for l in open(CONVERSA, encoding='utf8'):
+    for l in linhas():
         if 'claude-artifacts' not in l and 'tool_result' not in l: continue
         try: c = (json.loads(l).get('message') or {}).get('content')
         except Exception: continue
@@ -32,6 +35,8 @@ def conversa():
                 nome, ent = pedidos.get(b.get('tool_use_id'), ('', {}))
                 if 'claude-artifacts' not in nome: continue
                 t = b.get('content'); t = t if isinstance(t, str) else ''.join(x.get('text', '') for x in t or [] if isinstance(x, dict))
+                g = re.search(r'saved to:?\s+(\S+\.(?:txt|json))', t)
+                if g and os.path.exists(g[1]): t = open(g[1], encoding='utf8').read()
                 i = t.find('{"')
                 if i < 0: continue
                 try: yield nome, ent, json.JSONDecoder().raw_decode(t[i:])[0]
@@ -48,6 +53,7 @@ if cmd == 'ids':
                 for n in por.get(a.get('source_sha256'), []) + por.get(a.get('sha256'), []): ach[f][n] = {'id': a['opaque_id'], 'sha': sha(ARTES[n])}
     os.makedirs(AQUI + '/blobs', exist_ok=True)
     for f, m in ach.items():
+        if sys.argv[2:] and f not in sys.argv[2:]: continue  # várias faixas enviam ao mesmo tempo
         json.dump(dict(sorted(m.items())), open(f'{AQUI}/blobs/{f}.json', 'w', encoding='utf8', newline='\n'), indent=0); tem = ids(f); print(f, len(tem), 'artes, faltam', len([n for n in usadas(f) if n not in tem]))
 elif cmd == 'artes':
     f = sys.argv[2]; tem = ids(f); fal = [n for n in usadas(f) if n not in tem]
@@ -55,8 +61,13 @@ elif cmd == 'artes':
         if n not in ARTES: print('SEM ARQUIVO', n)
     for i in range(0, len(fal), 25): print(json.dumps([{'name': os.path.basename(ARTES[n]), 'path': ARTES[n]} for n in fal[i:i + 25]]))
 elif cmd == 'telas':
-    f = sys.argv[2]; B = ids(f); S = f'{R}out/{f}/envio/project/'; os.makedirs(S, exist_ok=True); sem = set()
-    canvas = le(f'{R}out/{f}/project/canvas.json'); quer = set(canvas['boards'])
+    f = sys.argv[2]; B = ids(f); S = f'{CURTA}/{f[:3]}/'; os.makedirs(S, exist_ok=True); sem = set()
+    canvas = le(f'{R}out/{f}/project/canvas.json')
+    if sys.argv[3:]:  # só algumas páginas, para uma parte pronta chegar antes ao link
+        so = set(sys.argv[3:]); canvas['pages'] = [x for x in canvas['pages'] if x['id'] in so]; canvas['launch']['page'] = canvas['pages'][0]['id']
+        for k in ('boards', 'notes'): canvas[k] = {a: b for a, b in canvas[k].items() if b['page'] in so}
+        canvas['order'] = [x for x in canvas['order'] if x in canvas['boards']]
+    quer = set(canvas['boards'])
     def troca(m):
         if m[1] not in B: sem.add(m[1]); return m[0]
         return '/_blob/' + B[m[1]]
@@ -72,4 +83,4 @@ elif cmd == 'telas':
     mud = [q for q in sorted(quer) + ['canvas.json'] if la.get('project/' + q) != sha(S + q)]
     some = [p for p in la if p.startswith('project/') and p[8:] not in quer and p != 'project/canvas.json']
     print(f, len(quer), 'pranchas,', len(mud), 'para enviar, tirar', some)
-    for i in range(0, len(mud), 90): print(json.dumps([{'as': 'project/' + q, 'path': os.path.abspath(S + q)} for q in mud[i:i + 90]]))
+    for i in range(0, len(mud), 90): print(f'--- lote {i // 90 + 1}'); print(json.dumps([{'as': 'project/' + q, 'path': S + q} for q in mud[i:i + 90]], separators=(',', ':')))

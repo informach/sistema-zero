@@ -4,7 +4,7 @@ import { FX, FAIXAS, RAIZ, valor } from './telas.mjs'
 import { TELAS, PAGINAS, FALHAS } from './carrega.mjs'
 if (FALHAS.length) throw Error(FALHAS.join('\n'))
 const G = (t) => t.trim().split(/\s+/), by = Object.fromEntries(TELAS.map((t) => [t.arq, t]))
-export const titulo = (f) => { const x = FAIXAS.find((q) => q.id === f); return `${x.nome} (${x.idade ?? x.anos}): tudo no mesmo padrão, proposta` }
+export const titulo = (f) => { const x = FAIXAS.find((q) => q.id === f); return `${x.nome} (${(x.idade ?? x.anos).replace(/(\d) (?:e|a) (\d)/, '$1–$2')}): tudo no mesmo padrão, proposta` }
 const repetidas = [], usadas = new Set()
 for (const p of PAGINAS) for (const [, l] of p.fileiras) for (const a of G(l)) { if (!by[a]) throw Error(`página ${p.id}: prancha ${a} não existe`); if (usadas.has(a)) repetidas.push(a); usadas.add(a) }
 if (repetidas.length) throw Error('em duas fileiras: ' + repetidas)

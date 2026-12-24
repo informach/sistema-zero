@@ -30,7 +30,7 @@ O sistema já guarda por 30 dias (`studio/src/projects/gameMarks.ts:34`, `pinta/
 |---|---|---|---|---|---|
 | As quatro galerias | Construtor | "Trazer de volta" na hora e a caixa de 30 dias | "Localiza sua produção e recupera uma etapa sem perder a intenção do projeto" | Desfazer é melhor do que perguntar: a pergunta é respondida sem ler | Um toque errado não apaga o jogo |
 | As quatro galerias | Inventor | Igual ao Construtor | Não exigir "administrar sozinho todos os arquivos e dependências" | O programa cuida do que é fácil de esquecer | Arruma a galeria sem medo |
-| As quatro galerias | Arquiteto | Igual ao Construtor | "Avaliar uma retomada e organizar outro caminho se o primeiro não ajudou" | A decisão pode ser revista | Volta a uma ideia que tinha deixado de lado |
+| As quatro galerias | Arquiteto | Igual ao Construtor | "organizar versões" e "organizar outro caminho se o primeiro não ajudou" | A decisão pode ser revista | Volta a uma ideia que tinha deixado de lado |
 | As quatro galerias | Visionário | Igual ao Construtor | "Ter uma forma de salvar e recuperar versões" | O portfólio pode ser limpo sem risco | Escolhe o que mostrar e não perde o resto |
 | As quatro galerias | Realizador | Igual, também nas ferramentas originais | "ofereça tentativa reversível" | Quem tem pouca prática com computador precisa de volta à vista | Aprende a organizar sem perder trabalho |
 

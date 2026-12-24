@@ -8,7 +8,7 @@ if (FALHAS.length) console.log('arquivo de tela que não abriu agora:', FALHAS.m
 const RAIZ = new URL('../', import.meta.url).pathname.replace(/^\/(\w:)/, '$1'), PROP = RAIZ + '../', LARG = 720, MAX = 1080
 const ORDEM = ['Chegar', 'Início', 'Aprender', 'Aula', 'Bibliotecas', 'Criar', 'Dentro das ferramentas', 'Meu espaço', 'Conviver', 'Avisos']
 /* as telas dizem o grupo do menu; aqui os grupos grandes se dividem por assunto */
-const ASSUNTO = { 'Início': /^Inicio/, Aula: /^(Aula|Quiz)/, Bibliotecas: /^(Mapa|Bib|Jogo|Simulado|Abre|Fim(?!Trilha))/ }
+const ASSUNTO = { 'Início': /^Inicio/, Aula: /^(Aula|Quiz)/, Bibliotecas: /^(Mapa|Bib|Jogo|Simulado|Abre|Desafio(?=[A-Z])|Fim(?!Trilha))/ }
 for (const m of MODELOS) for (const [g, r] of Object.entries(ASSUNTO)) if (m.grupo === 'Aprender' && r.test(m.arq)) m.grupo = g
 const nome = Object.fromEntries(TELAS.map((t) => [t.arq, typeof t.titulo === 'function' ? t.titulo('explorador') : typeof t.titulo === 'object' ? Object.values(t.titulo)[0] : t.titulo]))
 const grupos = [...new Set(MODELOS.map((m) => m.grupo))], fora = grupos.filter((g) => !ORDEM.includes(g)); if (fora.length) console.log('grupos sem lugar na ordem:', fora)
