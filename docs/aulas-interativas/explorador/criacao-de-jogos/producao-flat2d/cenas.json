@@ -7504,7 +7504,7 @@
       "clipe": "criacao-de-jogos-explorador-a07-p06",
       "aula": 7,
       "titulo": "A missão do seu jeito",
-      "duracaoEstimadaS": 49,
+      "duracaoEstimadaS": 48,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -7513,7 +7513,7 @@
         "estrela",
         "foguete",
         "grupo-comecar",
-        "gaveta-mover",
+        "gaveta-som",
         "mesa",
         "botao-rodar",
         "botao-enviar",
@@ -7552,9 +7552,9 @@
           "alvo": "grupo-comecar"
         },
         {
-          "ancora": "Se quiser um desafio extra, faça o foguete voltar ao começo com um toque.",
+          "ancora": "Se quiser um desafio extra, toque sinos antes da subida, como uma contagem.",
           "plano": "detalhe",
-          "alvo": "gaveta-mover"
+          "alvo": "gaveta-som"
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -7634,10 +7634,10 @@
           "detalhe": "A mão pega um Andar, escolhe a seta para a frente e leva o bloco para cima do último Andar."
         },
         {
-          "ancora": "Se quiser um desafio extra, faça o foguete voltar ao começo com um toque.",
-          "alvo": "gaveta-mover",
+          "ancora": "Se quiser um desafio extra, toque sinos antes da subida, como uma contagem.",
+          "alvo": "gaveta-som",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A gaveta azul abre, e o bloco Voltar ao começo ganha um contorno. Ninguém toca nele."
+          "detalhe": "A gaveta rosa abre, e o bloco Tocar ganha um contorno. Ninguém toca nele."
         },
         {
           "ancora": "Agora é a sua vez!",

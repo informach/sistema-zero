@@ -23,7 +23,7 @@ Trilha **Criação de Jogos · Explorador**, item 1 de 8. Serve a quem começa h
 | 1. O caminho mais esperto | `criacao-de-jogos-explorador-a01-p01` | Toque em Rodar. Por onde o robô passa para não acordar o cachorro? |
 | 2. A primeira ordem | `criacao-de-jogos-explorador-a01-p02` | Pôr o Começar e o Andar e fazer o robô subir uma casa. |
 | 3. Antes de rodar: onde o robô para? | quiz ilustrado | Prever: O robô vai fazer este programa. Onde ele para? |
-| 4. Por cima do cachorro | `criacao-de-jogos-explorador-a01-p03` | Pôr outro Andar e escolher quantas casas faltam até o lado do foguete. |
+| 4. Por cima do cachorro | `criacao-de-jogos-explorador-a01-p03` | Pôr outro Andar e escolher quantas casas faltam para ficar em cima do foguete. |
 | 5. A chegada | `criacao-de-jogos-explorador-a01-p04` | Descer até o foguete e fazer um som na chegada. |
 | 6. O caminho do seu jeito | `criacao-de-jogos-explorador-a01-p05` | Mudar o foguete de lugar, consertar o caminho e enviar. |
 

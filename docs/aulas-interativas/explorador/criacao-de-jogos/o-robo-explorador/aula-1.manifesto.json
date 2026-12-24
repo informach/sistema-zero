@@ -1207,7 +1207,7 @@
       "key": "passo-2",
       "title": "Por cima do cachorro",
       "intent": "application",
-      "objective": "Pôr outro Andar e escolher quantas casas faltam até o lado do foguete.",
+      "objective": "Pôr outro Andar e escolher quantas casas faltam para ficar em cima do foguete.",
       "blockKeys": ["conheca-botoes", "video-parte-3", "ponte-parte-3"],
       "workspaceKey": "projeto",
       "externalTool": null,
@@ -1231,7 +1231,7 @@
           },
           {
             "id": "em-cima-do-foguete",
-            "label": "O robô passou por cima do cachorro e foi até o lado do foguete.",
+            "label": "O robô passou por cima do cachorro e parou em cima do foguete.",
             "hint": "Conte as casas até ficar bem em cima do foguete. Depois, troque o número do segundo Andar.",
             "rule": {
               "type": "cenaVivaResult",

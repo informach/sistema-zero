@@ -166,7 +166,7 @@ criacao-de-jogos-explorador-a05-p07
 
 **Na tela.** No "Está tudo pronto para decolar!", o jogo inteiro: escuro, luz, carinha e foguete. No "Dá para mudar a altura do foguete.", o número do Andar do foguete ganha um contorno. No "Dá para mudar a carinha.", a Carinha do pássaro ganha um contorno. No "O que você quer que aconteça de outro jeito?", o jogo parado, com todos os personagens à vista. **Pausa de 3 s.** No "Se quiser um desafio extra, faça o foguete avisar com um som quando está escuro.", um lugar vazio pulsa embaixo do Se do foguete. Nenhum bloco entra. No "Agora é a sua vez!", a mesa como a da criança, com todos os programas. No "Mude uma coisa só.", as escolhas dos blocos ganham um contorno, uma de cada vez. No "Aperte Rodar para ver a diferença.", a mão toca em Rodar, o botão verde em cima do palco. O jogo começa no escuro. No "Quando gostar do resultado, toque em Enviar meu projeto.", a câmera aproxima a barra superior do Estúdio, com os botões vizinhos à vista. A mão toca Enviar meu projeto, ao lado de Reduzir. No "Depois, toque em Enviar.", na janela de confirmação, a mão toca Enviar. O recado, que é opcional, fica vazio e sem destaque. No "Esta decolagem quem programou foi você!", a janela fecha. A Helena, o Dedé e a Debinha comemoram de frente para a câmera.
 
-**Recado do Zappy na página.** Mude uma coisa: a altura do foguete, a carinha ou o que o pássaro faz no escuro. Aperte Rodar. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar.
+**Recado do Zappy na página.** Mude uma coisa: a altura do foguete ou a carinha do pássaro. Aperte Rodar. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar.
 
 **Na aula.** Mudar uma coisa na decolagem e enviar.
 

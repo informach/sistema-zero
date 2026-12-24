@@ -110,7 +110,7 @@ Criar jogos curtos com uma regra e um final, para 7 e 8 anos. São ${CURSOS.leng
 A trilha serve a quem começa hoje, sem saber nada, e a quem veio da [Faísca](../../faisca/criacao-de-jogos/README.md):
 
 - **Do zero.** A mesa começa vazia, cada bloco é apresentado na primeira vez e todas as ideias da Faísca aparecem aqui.
-- **Com novidade.** Os cursos 1 e 2 são primeiros passos. Do 3 em diante, todo curso traz um bloco que a Faísca não usa.
+- **Com novidade.** Os cursos 1 e 2 são primeiros passos. Do 3 em diante, todo curso ensina algo que a Faísca não ensinou.
 - **Com desafio extra.** Cada curso tem um desafio opcional para quem já tem prática. Ele nunca segura a aula.
 - **Com Ouvir.** A pergunta, os recados, os objetivos e o envio têm o botão Ouvir. Segurar um bloco também diz o que ele faz.
 

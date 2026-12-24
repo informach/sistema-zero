@@ -293,11 +293,10 @@
           "sz_cv_andar",
           "sz_cv_estrela",
           "sz_cv_fim",
+          "sz_cv_nota",
           "sz_cv_som",
-          "sz_cv_voltar",
           "sz_frame_cv_comecar",
-          "sz_frame_cv_encostar",
-          "sz_frame_cv_tocar"
+          "sz_frame_cv_encostar"
         ],
         "initialProject": {
           "formatVersion": 2,

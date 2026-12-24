@@ -2476,9 +2476,9 @@ const AULAS: readonly { slug: string; clipes: readonly Rascunho[] }[] = [
         ),
         VIVA,
         ve(
-          'Se quiser um desafio extra, faça o foguete voltar ao começo com um toque.',
-          'gaveta-mover',
-          'A gaveta azul abre, e o bloco Voltar ao começo ganha um contorno. Ninguém toca nele.',
+          'Se quiser um desafio extra, toque sinos antes da subida, como uma contagem.',
+          'gaveta-som',
+          'A gaveta rosa abre, e o bloco Tocar ganha um contorno. Ninguém toca nele.',
         ),
         ANIMA,
         ve(

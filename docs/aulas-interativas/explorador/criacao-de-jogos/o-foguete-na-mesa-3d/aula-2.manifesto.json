@@ -18,7 +18,7 @@
     },
     {
       "key": "video-parte-6",
-      "plannedVideo": "Título: A missão do seu jeito\n\nMissão completa! Eu toco em Começo, para o jogo parar. Agora a estrela vai mudar de lugar. O foguete pousa no lugar errado. Que seta falta para chegar até ela? A da frente! Eu ponho o Andar antes de descer. Se quiser um desafio extra, faça o foguete voltar ao começo com um toque. Agora é a sua vez! Toque em Começo, o botão azul. Leve a estrela para outra casa. Aperte Rodar e veja o que falta. Mude uma coisa por vez, até o pouso dar certo. Quando gostar do resultado, toque em Enviar meu projeto. Depois, toque em Enviar. Este voo quem pilotou foi você!\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a07-p06). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-foguete-na-mesa-3d.storyboard.md."
+      "plannedVideo": "Título: A missão do seu jeito\n\nMissão completa! Eu toco em Começo, para o jogo parar. Agora a estrela vai mudar de lugar. O foguete pousa no lugar errado. Que seta falta para chegar até ela? A da frente! Eu ponho o Andar antes de descer. Se quiser um desafio extra, toque sinos antes da subida, como uma contagem. Agora é a sua vez! Toque em Começo, o botão azul. Leve a estrela para outra casa. Aperte Rodar e veja o que falta. Mude uma coisa por vez, até o pouso dar certo. Quando gostar do resultado, toque em Enviar meu projeto. Depois, toque em Enviar. Este voo quem pilotou foi você!\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a07-p06). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-foguete-na-mesa-3d.storyboard.md."
     },
     {
       "key": "ponte-parte-6",
@@ -41,11 +41,10 @@
           "sz_cv_andar",
           "sz_cv_estrela",
           "sz_cv_fim",
+          "sz_cv_nota",
           "sz_cv_som",
-          "sz_cv_voltar",
           "sz_frame_cv_comecar",
-          "sz_frame_cv_encostar",
-          "sz_frame_cv_tocar"
+          "sz_frame_cv_encostar"
         ],
         "initialProject": {
           "formatVersion": 2,
@@ -567,11 +566,10 @@
                 "sz_cv_andar",
                 "sz_cv_estrela",
                 "sz_cv_fim",
+                "sz_cv_nota",
                 "sz_cv_som",
-                "sz_cv_voltar",
                 "sz_frame_cv_comecar",
-                "sz_frame_cv_encostar",
-                "sz_frame_cv_tocar"
+                "sz_frame_cv_encostar"
               ],
               "id": "o-foguete-na-mesa-3d-etapa-5",
               "name": "O foguete na mesa 3D",
@@ -581,7 +579,7 @@
               "files": {
                 "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>O foguete na mesa 3D</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
                 "style.css": "",
-                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"3d\",\n    inicio: \"pronta:noite\",\n    elenco: [\n      { quem: \"pronta:foguete\", coluna: 0, linha: 2 },\n      { quem: \"pronta:cachorro\", coluna: 2, linha: 2 },\n      { quem: \"pronta:estrela\", coluna: 4, linha: 3 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:foguete\",\n        com: [],\n        fazer: function (eu) {\n          eu.andar(\"subir\", 2);\n          eu.andar(\"direita\", 4);\n          eu.andar(\"baixo\", 1);\n          eu.andar(\"descer\", 2);\n        },\n      },\n      {\n        quando: \"encostar\",\n        quem: \"pronta:foguete\",\n        com: [\"pronta:estrela\"],\n        fazer: function (eu) {\n          eu.estrela();\n          eu.som(\"sino\");\n          eu.fim();\n        },\n      },\n      {\n        quando: \"tocar\",\n        quem: \"pronta:foguete\",\n        com: [],\n        fazer: function (eu) {\n          eu.voltar();\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"3d\",\n    inicio: \"pronta:noite\",\n    elenco: [\n      { quem: \"pronta:foguete\", coluna: 0, linha: 2 },\n      { quem: \"pronta:cachorro\", coluna: 2, linha: 2 },\n      { quem: \"pronta:estrela\", coluna: 4, linha: 3 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:foguete\",\n        com: [],\n        fazer: function (eu) {\n          eu.nota(\"sol\");\n          eu.nota(\"mi\");\n          eu.nota(\"do\");\n          eu.andar(\"subir\", 2);\n          eu.andar(\"direita\", 4);\n          eu.andar(\"baixo\", 1);\n          eu.andar(\"descer\", 2);\n        },\n      },\n      {\n        quando: \"encostar\",\n        quem: \"pronta:foguete\",\n        com: [\"pronta:estrela\"],\n        fazer: function (eu) {\n          eu.estrela();\n          eu.som(\"sino\");\n          eu.fim();\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
               },
               "extraFiles": [],
               "assets": [],
@@ -622,6 +620,21 @@
                           "body": [
                             {
                               "type": "cv:command",
+                              "method": "nota",
+                              "args": ["sol"]
+                            },
+                            {
+                              "type": "cv:command",
+                              "method": "nota",
+                              "args": ["mi"]
+                            },
+                            {
+                              "type": "cv:command",
+                              "method": "nota",
+                              "args": ["do"]
+                            },
+                            {
+                              "type": "cv:command",
                               "method": "andar",
                               "args": ["subir", "2"]
                             },
@@ -660,18 +673,6 @@
                             {
                               "type": "cv:command",
                               "method": "fim",
-                              "args": []
-                            }
-                          ]
-                        },
-                        {
-                          "quando": "tocar",
-                          "quem": "pronta:foguete",
-                          "com": [],
-                          "body": [
-                            {
-                              "type": "cv:command",
-                              "method": "voltar",
                               "args": []
                             }
                           ]
@@ -720,31 +721,55 @@
                       },
                       "next": {
                         "block": {
-                          "type": "sz_cv_andar",
+                          "type": "sz_cv_nota",
                           "fields": {
-                            "SETA": "subir",
-                            "CASAS": "2"
+                            "NOTA": "sol"
                           },
                           "next": {
                             "block": {
-                              "type": "sz_cv_andar",
+                              "type": "sz_cv_nota",
                               "fields": {
-                                "SETA": "direita",
-                                "CASAS": "4"
+                                "NOTA": "mi"
                               },
                               "next": {
                                 "block": {
-                                  "type": "sz_cv_andar",
+                                  "type": "sz_cv_nota",
                                   "fields": {
-                                    "SETA": "baixo",
-                                    "CASAS": "1"
+                                    "NOTA": "do"
                                   },
                                   "next": {
                                     "block": {
                                       "type": "sz_cv_andar",
                                       "fields": {
-                                        "SETA": "descer",
+                                        "SETA": "subir",
                                         "CASAS": "2"
+                                      },
+                                      "next": {
+                                        "block": {
+                                          "type": "sz_cv_andar",
+                                          "fields": {
+                                            "SETA": "direita",
+                                            "CASAS": "4"
+                                          },
+                                          "next": {
+                                            "block": {
+                                              "type": "sz_cv_andar",
+                                              "fields": {
+                                                "SETA": "baixo",
+                                                "CASAS": "1"
+                                              },
+                                              "next": {
+                                                "block": {
+                                                  "type": "sz_cv_andar",
+                                                  "fields": {
+                                                    "SETA": "descer",
+                                                    "CASAS": "2"
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
                                       }
                                     }
                                   }
@@ -784,21 +809,7 @@
                         }
                       },
                       "x": 32,
-                      "y": 532
-                    },
-                    {
-                      "type": "sz_frame_cv_tocar",
-                      "fields": {
-                        "QUEM": "pronta:foguete"
-                      },
-                      "next": {
-                        "block": {
-                          "type": "sz_cv_voltar",
-                          "fields": {}
-                        }
-                      },
-                      "x": 32,
-                      "y": 944
+                      "y": 796
                     }
                   ]
                 },
@@ -924,13 +935,14 @@
             }
           },
           {
-            "id": "foguete-volta",
-            "label": "O toque no foguete leva ele de volta ao começo.",
-            "hint": "O Voltar ao começo mora na gaveta Mover. Ele fica embaixo do Ao tocar do foguete.",
+            "id": "contagem-da-subida",
+            "label": "Os sinos tocam antes de o foguete subir.",
+            "hint": "O Tocar mora na gaveta Som. Ele fica entre o Começar e o primeiro Andar.",
             "rule": {
               "type": "usesBlock",
-              "blockType": "sz_cv_voltar",
-              "withinBlock": "sz_frame_cv_tocar"
+              "blockType": "sz_cv_nota",
+              "withinBlock": "sz_frame_cv_comecar",
+              "beforeBlock": "sz_cv_andar"
             },
             "optional": true
           }

@@ -135,7 +135,7 @@ Duração estimada: 51 s (pela fala) · Elenco: Helena, Dedé criança · Cenár
 
 ## Clipe criacao-de-jogos-explorador-a07-p06 · A missão do seu jeito
 
-Duração estimada: 49 s (pela fala) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `estudio-cena-viva`
+Duração estimada: 48 s (pela fala) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `estudio-cena-viva`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -145,7 +145,7 @@ Duração estimada: 49 s (pela fala) · Elenco: Helena, Dedé criança, Debinha 
 | 4 | “O foguete pousa no lugar errado.” | próximo | A mão toca em Rodar. O foguete desce atrás da estrela. | só a voz da Helena | Estúdio | mostrar o resultado no palco |
 | 5 | “Que seta falta para chegar até ela?” | conjunto | O foguete e a estrela vistos de cima, em fileiras diferentes. **Pausa de 3 s.** | Helena `escuta` | tudo | dar tempo de pensar |
 | 6 | “A da frente! Eu ponho o Andar antes de descer.” | detalhe | A mão pega um Andar, escolhe a seta para a frente e leva o bloco para cima do último Andar. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 7 | “Se quiser um desafio extra, faça o foguete voltar ao começo com um toque.” | detalhe | A gaveta azul abre, e o bloco Voltar ao começo ganha um contorno. Ninguém toca nele. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 7 | “Se quiser um desafio extra, toque sinos antes da subida, como uma contagem.” | detalhe | A gaveta rosa abre, e o bloco Tocar ganha um contorno. Ninguém toca nele. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
 | 8 | “Agora é a sua vez!” | detalhe | A estrela volta ao lugar de antes, como no jogo da criança. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
 | 9 | “Toque em Começo, o botão azul.” | detalhe | A mão toca em Começo, o botão azul em cima do palco, ao lado de Parar. O foguete volta para a primeira casa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
 | 10 | “Leve a estrela para outra casa.” | detalhe | A mão segura a estrela e mostra várias casas livres, sem soltar. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
@@ -157,4 +157,4 @@ Duração estimada: 49 s (pela fala) · Elenco: Helena, Dedé criança, Debinha 
 
 **Termina em:** a Helena, o Dedé e a Debinha comemorando, de frente para a câmera.
 
-**Acervo usado:** `palco-mesa-3d`, `botao-comeco`, `estrela`, `foguete`, `grupo-comecar`, `gaveta-mover`, `mesa`, `botao-rodar`, `botao-enviar`, `janela-do-envio`, `botao-confirmar`, `mao-crianca`.
+**Acervo usado:** `palco-mesa-3d`, `botao-comeco`, `estrela`, `foguete`, `grupo-comecar`, `gaveta-som`, `mesa`, `botao-rodar`, `botao-enviar`, `janela-do-envio`, `botao-confirmar`, `mao-crianca`.

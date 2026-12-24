@@ -74,9 +74,9 @@ criacao-de-jogos-explorador-a01-p03
 
 **Recado do Zappy na página.** Em Mover, toque em outro Andar. Conte as casas até o foguete e troque o número. Aperte Rodar. Funcionou? Toque em Verificar projeto.
 
-**Na aula.** Pôr outro Andar e escolher quantas casas faltam até o lado do foguete.
+**Na aula.** Pôr outro Andar e escolher quantas casas faltam para ficar em cima do foguete.
 
-**O que o Estúdio confere.** O robô anda para cima. O robô passou por cima do cachorro e foi até o lado do foguete.
+**O que o Estúdio confere.** O robô anda para cima. O robô passou por cima do cachorro e parou em cima do foguete.
 
 ## A chegada
 

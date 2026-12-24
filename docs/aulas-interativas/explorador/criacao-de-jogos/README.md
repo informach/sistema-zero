@@ -5,7 +5,7 @@ Criar jogos curtos com uma regra e um final, para 7 e 8 anos. São 8 cursos, 15 
 A trilha serve a quem começa hoje, sem saber nada, e a quem veio da [Faísca](../../faisca/criacao-de-jogos/README.md):
 
 - **Do zero.** A mesa começa vazia, cada bloco é apresentado na primeira vez e todas as ideias da Faísca aparecem aqui.
-- **Com novidade.** Os cursos 1 e 2 são primeiros passos. Do 3 em diante, todo curso traz um bloco que a Faísca não usa.
+- **Com novidade.** Os cursos 1 e 2 são primeiros passos. Do 3 em diante, todo curso ensina algo que a Faísca não ensinou.
 - **Com desafio extra.** Cada curso tem um desafio opcional para quem já tem prática. Ele nunca segura a aula.
 - **Com Ouvir.** A pergunta, os recados, os objetivos e o envio têm o botão Ouvir. Segurar um bloco também diz o que ele faz.
 
@@ -17,7 +17,7 @@ A trilha serve a quem começa hoje, sem saber nada, e a quem veio da [Faísca](.
 | 4 | [Guarda-estrelas](guarda-estrelas/README.md) | Monta um placar que ganha, perde e termina em três | Mais estrelas, Menos estrelas, Começar com, Juntar, Fim | Na Faísca o placar só subia. Aqui ele também desce, começa com um valor escolhido e pode voltar ao começo. | 2 | 6 |
 | 5 | [Decola, foguete!](decola-foguete/README.md) | Monta um foguete que só sobe com a luz acesa | Acender, Ao acender, Se, Repetir até | As duas primeiras decisões do programa: Se e Repetir até. | 2 | 7 |
 | 6 | [O resgate do sapo](o-resgate-do-sapo/README.md) | Monta uma história em que um personagem chama o outro e a cena muda | Enviar, Receber, Ir até, Encostar, Mudar cena, Na cena | Mensagens entre personagens e um jogo com dois lugares. | 2 | 6 |
-| 7 | [O foguete na mesa 3D](o-foguete-na-mesa-3d/README.md) | Monta um voo na mesa 3D que sobe, atravessa e pousa | as setas de subir e descer, frente e trás; Ganhar estrela; Voltar ao começo | A altura. Na mesa da Faísca, os personagens andavam só no chão. | 2 | 6 |
+| 7 | [O foguete na mesa 3D](o-foguete-na-mesa-3d/README.md) | Monta um voo na mesa 3D que sobe, atravessa e pousa | as setas de subir e descer, frente e trás; Ganhar estrela | A altura. Na mesa da Faísca, os personagens andavam só no chão. | 2 | 6 |
 | 8 | [Meu jogo de explorador](meu-jogo-de-explorador/README.md) | Desenha o personagem e monta um jogo de alcançar a estrela | Crescer; os outros já apareceram na trilha e são explicados de novo | O próprio desenho dentro do jogo e a melhoria com uma mudança e um teste. | 2 | 6 |
 
 - Na pasta de cada curso: os manifestos das aulas, os módulos, os blocos liberados e o projeto do Estúdio, no começo e pronto.

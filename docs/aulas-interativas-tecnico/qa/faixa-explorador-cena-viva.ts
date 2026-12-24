@@ -165,7 +165,7 @@ const ROBO = {
   ),
   lado: naBandeira(
     'em-cima-do-foguete',
-    'O robô passou por cima do cachorro e foi até o lado do foguete.',
+    'O robô passou por cima do cachorro e parou em cima do foguete.',
     'Conte as casas até ficar bem em cima do foguete. Depois, troque o número do segundo Andar.',
     { does: 'stop', who: 'pronta:robo', near: 'pronta:foguete', columns: 0 },
   ),
@@ -571,12 +571,12 @@ const MESA = {
     { does: 'star', when: 'encostar' },
     { does: 'finish', when: 'encostar' },
   ),
-  volta: extra(
+  conta: extra(
     bloco(
-      'foguete-volta',
-      'O toque no foguete leva ele de volta ao começo.',
-      'O Voltar ao começo mora na gaveta Mover. Ele fica embaixo do Ao tocar do foguete.',
-      { blockType: 'sz_cv_voltar', withinBlock: TOCAR },
+      'contagem-da-subida',
+      'Os sinos tocam antes de o foguete subir.',
+      'O Tocar mora na gaveta Som. Ele fica entre o Começar e o primeiro Andar.',
+      { blockType: 'sz_cv_nota', withinBlock: COMECAR, beforeBlock: 'sz_cv_andar' },
     ),
   ),
 }
@@ -707,7 +707,7 @@ export const CURSOS: readonly CursoExplorador[] = [
       },
       {
         titulo: 'Por cima do cachorro',
-        objetivo: 'Pôr outro Andar e escolher quantas casas faltam até o lado do foguete.',
+        objetivo: 'Pôr outro Andar e escolher quantas casas faltam para ficar em cima do foguete.',
         ponte: `Em Mover, toque em outro Andar. Conte as casas até o foguete e troque o número. Aperte Rodar. ${VERIFICAR}`,
         depois: trilhaDoRobo([andar('cima', 1), andar('direita', 4)]),
         objetivos: [ROBO.sobe, ROBO.lado],
@@ -1153,7 +1153,7 @@ export const CURSOS: readonly CursoExplorador[] = [
         titulo: 'A decolagem do seu jeito',
         livre: true,
         objetivo: 'Mudar uma coisa na decolagem e enviar.',
-        ponte: `Mude uma coisa: a altura do foguete, a carinha ou o que o pássaro faz no escuro. Aperte Rodar. ${ENVIAR}`,
+        ponte: `Mude uma coisa: a altura do foguete ou a carinha do pássaro. Aperte Rodar. ${ENVIAR}`,
         depois: noite(
           apaga,
           acende,
@@ -1273,7 +1273,7 @@ export const CURSOS: readonly CursoExplorador[] = [
       'Na mesa 3D, o foguete anda para os lados, para a frente, para trás e também para o alto. A criança passa por cima do cachorro, pousa na estrela e termina o jogo.',
     oQueFaz: 'Monta um voo na mesa 3D que sobe, atravessa e pousa',
     ideia: 'Na mesa 3D existe a altura. Para pousar, o foguete desce o mesmo tanto que subiu.',
-    blocosNovos: 'as setas de subir e descer, frente e trás; Ganhar estrela; Voltar ao começo',
+    blocosNovos: 'as setas de subir e descer, frente e trás; Ganhar estrela',
     novidade: 'A altura. Na mesa da Faísca, os personagens andavam só no chão.',
     referencia: 'Guia do Explorador: posição e direção, 3D com apoio, regra e encerramento',
     bncc: ['EF03MA12', 'EF02MA12', 'EF02CO02'],
@@ -1339,13 +1339,21 @@ export const CURSOS: readonly CursoExplorador[] = [
         ponte: `Toque em Começo, o botão azul. Leve a estrela para outra casa. Aperte Rodar. O que falta no voo? As setas de frente e trás ajudam. ${ENVIAR}`,
         depois: mesa(
           [
-            comecar('foguete', voo[0]!, voo[1]!, andar('baixo', 1), voo[2]!),
+            comecar(
+              'foguete',
+              'eu.nota("sol");',
+              'eu.nota("mi");',
+              'eu.nota("do");',
+              voo[0]!,
+              voo[1]!,
+              andar('baixo', 1),
+              voo[2]!,
+            ),
             ganhou,
-            tocar('foguete', 'eu.voltar();'),
           ],
           ['estrela', 4, 3],
         ),
-        objetivos: [MESA.pousa, MESA.ganha, MESA.volta],
+        objetivos: [MESA.pousa, MESA.ganha, MESA.conta],
       },
     ],
   },

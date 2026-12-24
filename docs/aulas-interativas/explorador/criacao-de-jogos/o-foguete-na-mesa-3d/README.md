@@ -6,9 +6,9 @@ Trilha **Criação de Jogos · Explorador**, item 7 de 8. Serve a quem começa h
 | --- | --- |
 | O que a criança faz | Monta um voo na mesa 3D que sobe, atravessa e pousa |
 | A ideia | Na mesa 3D existe a altura. Para pousar, o foguete desce o mesmo tanto que subiu. |
-| Blocos novos | as setas de subir e descer, frente e trás; Ganhar estrela; Voltar ao começo |
+| Blocos novos | as setas de subir e descer, frente e trás; Ganhar estrela |
 | Novo para quem veio da Faísca | A altura. Na mesa da Faísca, os personagens andavam só no chão. |
-| Desafio extra (opcional) | O toque no foguete leva ele de volta ao começo. |
+| Desafio extra (opcional) | Os sinos tocam antes de o foguete subir. |
 | Referência | Guia do Explorador: posição e direção, 3D com apoio, regra e encerramento |
 | Como observar | a criança usa as palavras em cima, embaixo, frente e trás para explicar o voo |
 | Longe da tela | Ponham uma caixa na mesa e façam um brinquedo voar por cima dela. Contem quantas mãos ele sobe e desce. |
@@ -38,7 +38,7 @@ A mesa começa vazia: só os personagens e o cenário vêm prontos. A segunda au
 
 - `modulos.md`: o cadastro do curso e do módulo.
 - `aula-1.manifesto.json` e `aula-2.manifesto.json`: as aulas, com o jogo para experimentar, o projeto inicial, o gabarito de cada parte e o que o Estúdio confere em Verificar projeto. Importar em "Importar roteiro com partes", no modo "Atualizar pelo manifesto".
-- `blocos.json`: os blocos que o curso libera (sz_cv_andar, sz_cv_estrela, sz_cv_fim, sz_cv_som, sz_cv_voltar, sz_frame_cv_comecar, sz_frame_cv_encostar, sz_frame_cv_tocar).
+- `blocos.json`: os blocos que o curso libera (sz_cv_andar, sz_cv_estrela, sz_cv_fim, sz_cv_nota, sz_cv_som, sz_frame_cv_comecar, sz_frame_cv_encostar).
 - `o-foguete-na-mesa-3d-inicio.szproject.json` e `o-foguete-na-mesa-3d.szproject.json`: o projeto inicial e um final possível, com o desafio extra.
 - [Roteiro](../roteiros/o-foguete-na-mesa-3d.md) e [storyboard](../producao-flat2d/o-foguete-na-mesa-3d.storyboard.md) dos 6 vídeos.
 

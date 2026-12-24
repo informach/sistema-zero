@@ -10,9 +10,9 @@ Nenhum vídeo foi gravado. Aqui está tudo o que a gravação pede: 48 clipes em
 | 4 | Guarda-estrelas | O placar guarda um número. Cada regra do jogo muda esse número. | 6 | 4 min 37 s | [storyboard](guarda-estrelas.storyboard.md) |
 | 5 | Decola, foguete! | O programa pode fazer uma pergunta. Se a resposta é sim, ele faz o que está dentro. | 7 | 5 min 15 s | [storyboard](decola-foguete.storyboard.md) |
 | 6 | O resgate do sapo | Um personagem pode avisar o outro. Uma história grande é feita de pedaços pequenos. | 6 | 4 min 54 s | [storyboard](o-resgate-do-sapo.storyboard.md) |
-| 7 | O foguete na mesa 3D | Na mesa 3D existe a altura. Para pousar, o foguete desce o mesmo tanto que subiu. | 6 | 4 min 29 s | [storyboard](o-foguete-na-mesa-3d.storyboard.md) |
+| 7 | O foguete na mesa 3D | Na mesa 3D existe a altura. Para pousar, o foguete desce o mesmo tanto que subiu. | 6 | 4 min 28 s | [storyboard](o-foguete-na-mesa-3d.storyboard.md) |
 | 8 | Meu jogo de explorador | Um jogo tem personagem, uma regra e um final. Para melhorar, mude uma coisa e teste. | 6 | 4 min 39 s | [storyboard](meu-jogo-de-explorador.storyboard.md) |
-| | **Total** | | **48** | **37 min 14 s** | |
+| | **Total** | | **48** | **37 min 13 s** | |
 
 No estúdio de vídeo os oito formam um curso só, `criacao-de-jogos-explorador`, com o número de produção na ordem da tabela. Entregue um MP4 por aula, com 3 s entre as partes.
 
