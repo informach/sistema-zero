@@ -54,6 +54,11 @@ const JOIN_GRACE_MS = 5_000
 export const JOURNAL_FLUSH_MS = 1_000
 /** Checkpoint periódico (contrato: a cada cinco segundos e em cada troca de fase). */
 export const CHECKPOINT_EVERY_MS = 5_000
+/**
+ * MP-58: quantos ticks a sala simula à frente do diário durável (gravação em grupo). Nada desses
+ * ticks sai antes de durável; o teto só limita a memória e o que some numa queda (1 s).
+ */
+const MAX_TICKS_AHEAD = limits.authoritativeHz
 /** Prefixo durável mais atrasado que isto: a sala para de avançar até o diário alcançar. */
 const DURABLE_LAG_LIMIT_MS = 5_000
 /**
@@ -241,8 +246,11 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
     /** O anfitrião já entrou nesta sala (antes disso, não ter anfitrião conectado não é saída). */
     #hostSeen = false
     #timers: ReturnType<typeof setInterval>[] = []
-    /** Tick com efeito que não pode sumir, esperando o diário durável para ser entregue. */
-    #unconfirmed: TickReport | null = null
+    /**
+     * Ticks esperando a saída, na ordem (MP-58): o tick com efeito espera o diário durável; os de
+     * trás (mesmo só movimento) esperam ele, para o estado chegar às telas em ordem.
+     */
+    #queue: TickReport[] = []
     #confirming: Promise<boolean> | null = null
     #flushing = false
     #lastFlushAt = now()
@@ -687,7 +695,7 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
           }
           const report = await authority.start()
           this.#lobbySince = null
-          this.#unconfirmed = report
+          this.#queue.push(report)
           await this.#phaseCheckpoint()
           await this.#confirm()
         } finally {
@@ -750,12 +758,18 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
     /**
      * Confirma o tick que esperava o diário: grava (com a posse conferida no banco), e só então
      * entrega o estado, os resultados e os ACKs. Falhou, nada sai; a próxima tentativa repete.
+     *
+     * MP-58: gravação em grupo. Uma gravação por vez cobre TODOS os quadros anotados até ela
+     * começar; enquanto ela voa, a sala segue simulando (até `MAX_TICKS_AHEAD`), e os ticks de trás
+     * esperam na fila. Antes, cada tick com efeito parava a sala até o banco responder: com uma
+     * regra de relógio do servidor (efeito em todo tick), a sala andava no ritmo da ida e volta ao
+     * banco (13 Hz no runner, 7 Hz com 40 ms de R2). Nada muda no que sai: estado, resultado e ACK
+     * só depois do diário durável; o quadro não durável nunca foi visto e some na queda.
      */
     #confirm(): Promise<boolean> {
       this.#confirming ??= (async () => {
         const runtime = this.#runtime
-        const report = this.#unconfirmed
-        if (!runtime || !report) return true
+        if (!runtime || !this.#queue.some((report) => report.irreversible)) return true
         try {
           await runtime.durability.commit()
         } catch (error) {
@@ -768,8 +782,31 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
         this.#lastFlushAt = now()
         // Posse vencida no meio da gravação: não confirma (outro processo pode retomar).
         if (this.#ending || !this.#lease.fresh(now())) return false
-        runtime.authority.markDurable(runtime.durability.durableSeq)
-        this.#unconfirmed = null
+        const durable = runtime.durability.durableSeq
+        runtime.authority.markDurable(durable)
+        this.#release(durable)
+        return true
+      })()
+        .finally(() => {
+          this.#confirming = null
+        })
+        .then((ok) => {
+          // Ficou tick com efeito anotado depois que esta gravação começou: a próxima já sai. Se
+          // falhou, quem tenta de novo é o tick seguinte (nunca um laço colado no banco fora).
+          if (ok && !this.#ending && this.#queue.some((report) => report.irreversible))
+            void this.#confirm()
+          return ok
+        })
+      return this.#confirming
+    }
+
+    /** Entrega, em ordem, o que o diário durável já cobre (e o movimento que vinha atrás). */
+    #release(durable: number) {
+      while (this.#queue.length) {
+        const report = this.#queue[0]!
+        // A abertura da rodada (sem quadro) vale pelo checkpoint dela, gravado antes.
+        if (report.irreversible && report.journal && report.journal.seq > durable) break
+        this.#queue.shift()
         this.#deliver(report)
         const ackAt = now()
         for (const command of report.commands) {
@@ -785,11 +822,7 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
         }
         if (report.joined.length || report.left.length || report.joinRefused.length)
           this.#broadcastInfo()
-        return true
-      })().finally(() => {
-        this.#confirming = null
-      })
-      return this.#confirming
+      }
     }
 
     /** Descarga regular do diário (movimento): não bloqueia o tick, uma por vez. */
@@ -827,14 +860,20 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       // Posse vencida (banco pendurado ou recusando): nenhuma confirmação a mais.
       if (!this.#lease.fresh(now()))
         return this.#end('lease-expired', ROOM_CLOSE_CODES.fenced, false)
-      if (runtime.authority.status !== 'running' && !this.#unconfirmed) return
+      if (runtime.authority.status !== 'running') {
+        // Pausada ou no saguão: o que ficou na fila ainda sai quando o diário a cobrir.
+        if (this.#queue.length) void this.#confirm()
+        return
+      }
       this.#ticking = true
       try {
-        // O tick anterior espera o diário durável: nada avança antes de ele ser confirmado.
-        if (this.#unconfirmed && !(await this.#confirm())) return
         // Prefixo durável atrasado demais (banco ou armazenamento fora): a sala não avança.
         if (this.#durableLag(now()) > DURABLE_LAG_LIMIT_MS) return
-        if (runtime.authority.status !== 'running') return
+        // No máximo 1 s de simulação à frente do diário: depois, a sala espera a gravação.
+        if (this.#queue.length >= MAX_TICKS_AHEAD) {
+          void this.#confirm()
+          return
+        }
         const stepStartedAt = now()
         const report = await runtime.authority.step()
         observe.tickStep?.(now() - stepStartedAt)
@@ -842,9 +881,10 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
           observe.kernelWork?.(report.kernelWorkMs, runtime.dimension)
         if (report && !this.#ending) {
           if (report.journal) runtime.durability.record(report.journal)
-          if (report.irreversible) {
-            this.#unconfirmed = report
-            await this.#confirm()
+          if (report.irreversible || this.#queue.length) {
+            this.#queue.push(report)
+            // Não espera: a gravação em grupo corre ao lado do tick seguinte.
+            if (report.irreversible) void this.#confirm()
           } else {
             this.#deliver(report)
             if (report.joined.length || report.left.length || report.joinRefused.length)
@@ -993,7 +1033,7 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       // Sem durabilidade de volta no prazo da retomada, a sala acaba com motivo.
       if (this.#durableLag(at) > RECOVERY_WINDOW_MS)
         return this.#end('durability-lost', ROOM_CLOSE_CODES.failed, true)
-      if (!this.#unconfirmed && at - this.#lastFlushAt >= JOURNAL_FLUSH_MS) {
+      if (!this.#queue.length && at - this.#lastFlushAt >= JOURNAL_FLUSH_MS) {
         this.#lastFlushAt = at
         void this.#flushJournal()
       }
