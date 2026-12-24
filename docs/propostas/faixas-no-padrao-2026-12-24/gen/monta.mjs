@@ -1,8 +1,9 @@
 /** Monta as pranchas no motor do canvas, mede, aponta estouro e fotografa.
     node gen/monta.mjs [--f explorador,inventor] [--p id-da-pagina] [Prancha ou começo do nome ...] */
-import { createRequire } from 'node:module'; import { writeFileSync, readFileSync, existsSync, mkdirSync, copyFileSync } from 'node:fs'; import http from 'node:http'
+import { createRequire } from 'node:module'; import { writeFileSync, readFileSync, existsSync, mkdirSync, copyFileSync, rmSync } from 'node:fs'; import http from 'node:http'
 import { doc, RAIZ, ARQ, FX, valor } from './telas.mjs'
-import { TELAS, PAGINAS } from './carrega.mjs'
+import { TELAS, PAGINAS, FALHAS } from './carrega.mjs'
+for (const x of FALHAS) console.log('ARQUIVO COM ERRO', x)
 const arg = process.argv.slice(2), tira = (k) => { const i = arg.indexOf(k); return i < 0 ? '' : arg.splice(i, 2)[1] }
 const fx = (tira('--f') || FX.join()).split(','), pag = tira('--p'), dentro = pag ? new Set(PAGINAS.filter((p) => p.id === pag).flatMap((p) => p.fileiras.flatMap((r) => r[1].trim().split(/\s+/)))) : null
 const fila = fx.flatMap((f) => TELAS.filter((t) => t.faixas.includes(f) && (!dentro || dentro.has(t.arq)) && (!arg.length || arg.some((a) => t.arq.startsWith(a)))).map((t) => ({ f, t })))
@@ -11,6 +12,11 @@ const H = {}
 for (const f of fx) { mkdirSync(`${RAIZ}out/${f}/project`, { recursive: true }); mkdirSync(`${RAIZ}shots/${f}`, { recursive: true }); copyFileSync(RAIZ + '../faisca-uniformizacao-2026-12-24/project/support.js', `${RAIZ}out/${f}/project/support.js`); H[f] = {} }
 const s = http.createServer((q, r) => { const u = decodeURIComponent(q.url.split('?')[0]); const a = u.startsWith('/_blob/') || u.includes('/_blob/') ? ARQ[u.split('/_blob/')[1]] : RAIZ + 'out' + u; if (!a || !existsSync(a)) { r.writeHead(404).end(); return } r.writeHead(200, { 'content-type': T[a.split('.').pop()] || 'text/plain', 'cache-control': 'max-age=600' }).end(readFileSync(a)) }).listen(0)
 const base = `http://127.0.0.1:${s.address().port}/`
+/* no máximo dois navegadores ao mesmo tempo na máquina: quem chega depois espera a vez */
+const vagas = [0, 1].map((i) => `${RAIZ}out/.vaga${i}`); let vaga
+const livre = (v) => { try { mkdirSync(v); writeFileSync(v + '/pid', String(process.pid)); return true } catch { try { process.kill(Number(readFileSync(v + '/pid', 'utf8')), 0) } catch (e) { if (e.code !== 'EPERM') rmSync(v, { recursive: true, force: true }) } return false } }
+while (!(vaga = vagas.find(livre))) await new Promise((r) => setTimeout(r, 400))
+process.on('exit', () => rmSync(vaga, { recursive: true, force: true }))
 const { chromium } = createRequire(RAIZ + '../../../packages/funnel/package.json')('playwright')
 const b = await chromium.launch(), cx = await b.newContext(), ruins = []
 const conta = fila.length

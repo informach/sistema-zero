@@ -51,11 +51,11 @@ export const SUPERFICIES = [
   S('sz-card-step', 'Degrau embaixo de tudo o que é branco.', '#b9c6d9', '#c3ccdd', '#e3e7ef'),
   S('sz-ink', 'Texto e ícone sobre sz-surface e sz-ground.', '#0f1a33', '#141b2d', '#111827'),
   S('sz-ink-muted', 'Texto de apoio sobre sz-surface e sz-ground.', '#46536e', '#4a5470', '#4b5563'),
-  S('menu', 'Fundo do menu e da barra do celular.', '#121a30', '#121a30', '#ffffff'),
-  S('menu-ativo', 'Fundo do item aberto no menu.', '#1b2540', '#1b2540', '#eef3ff'),
-  S('menu-marca', 'Contorno do item aberto no menu.', '#6e9bff', '#6e9bff', '#1b5cf3'),
-  S('menu-texto', 'Nome dos itens do menu.', '#cbd4e8', '#cbd4e8', '#374151'),
-  S('menu-texto-ativo', 'Nome do item aberto no menu.', '#ffffff', '#ffffff', '#1343b8'),
+  S('menu', 'Fundo do menu e da barra do celular.', '#121a30', '#121a30', '#121a30'),
+  S('menu-ativo', 'Fundo do item aberto no menu.', '#1b2540', '#1b2540', '#1b2540'),
+  S('menu-marca', 'Contorno do item aberto no menu.', '#6e9bff', '#6e9bff', '#6e9bff'),
+  S('menu-texto', 'Nome dos itens do menu.', '#cbd4e8', '#cbd4e8', '#cbd4e8'),
+  S('menu-texto-ativo', 'Nome do item aberto no menu.', '#ffffff', '#ffffff', '#ffffff'),
 ]
 /** Cores com função. O par é sempre base e degrau. */
 export const CORES = {

@@ -22,7 +22,7 @@
 | Construtor | Igual, com uma frase. |
 | Inventor | Igual ao Construtor. |
 | Arquiteto | Uma linha por porta. |
-| Visionário | Ícone de traço no lugar do quadrado. |
+| Visionário | Igual, com menos degrau. |
 | Realizador | Linha de lista. |
 
 ## No código

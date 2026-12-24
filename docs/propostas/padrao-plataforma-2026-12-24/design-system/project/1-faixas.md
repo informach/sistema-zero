@@ -47,13 +47,13 @@ Cada faixa tem tudo da anterior. A lista mostra só os detalhes que entram ou sa
 ## Visionário, 15 a 17 anos
 
 - Fundo mais claro, linha fina e degrau de 2.
-- O quadrado colorido do menu vira ícone de traço.
+- O menu é o mesmo do Arquiteto.
 - O Zappy aparece pequeno, só nos vazios, nas esperas e no fim.
 - Entram Proposta, Entrega e o portfólio. Cada lugar do mapa mostra uma barra de progresso.
 
 ## Realizador, 18 anos ou mais
 
-- Fundo branco, menu claro, sem degrau. Os títulos usam a letra do texto.
+- O menu é o mesmo do Arquiteto. A página tem fundo branco e não tem degrau. Os títulos usam a letra do texto.
 - Sem Zappy nas páginas e nas festas, e sem papel picado.
 - O mapa tem busca e pendentes à vista.
 - "Para o adulto" vira "Meu registro".

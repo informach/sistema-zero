@@ -22,8 +22,8 @@ Leva a qualquer parte da plataforma e fica sempre à esquerda.
 | Construtor | Mural vira Comunidade, com grupos que abrem. "Me ajuda" vira "Como fazer". |
 | Inventor | Entra Oficinas. Só o grupo da página aberta fica aberto. |
 | Arquiteto | Menu mais estreito, com os números da semana no pé. |
-| Visionário | O quadrado colorido vira ícone de traço. |
-| Realizador | O menu fica claro. |
+| Visionário | O mesmo menu do Arquiteto. |
+| Realizador | O mesmo menu do Arquiteto. |
 
 ## No código
 

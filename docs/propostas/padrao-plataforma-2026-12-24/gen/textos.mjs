@@ -10,7 +10,7 @@ export const README = `Um padrão só para toda a plataforma, com sete tamanhos.
 1. **Uma função, uma peça.** Voltar é sempre o mesmo Voltar: na trilha, no mapa da biblioteca, no jogo e na ferramenta.
 2. **Uma escadinha.** Cada faixa é a anterior com poucos detalhes a mais. Nenhuma criança encontra outra plataforma no dia do aniversário.
 3. **As três bibliotecas são iguais entre si, e os cursos também.** Mapa, abertura, jogo e fim são a mesma tela em Matemática, Educação financeira e Computação.
-4. **O menu fica à vista** nas páginas, nos mapas, nos jogos e nas galerias. Na aula e com uma criação aberta ele começa recolhido, com a alça para voltar.
+4. **O menu é um só.** Fundo marinho e quadrados coloridos nas sete faixas; mudam os itens e o tamanho. Ele fica à vista nas páginas, nos mapas, nos jogos e nas galerias. Na aula e com uma criação aberta ele começa recolhido, com a alça para voltar.
 5. **Nada de texto sozinho na tela.** Espera, vazio, erro e fechado têm desenho, uma frase e um próximo passo.
 
 ## Cor
@@ -109,13 +109,13 @@ Cada faixa tem tudo da anterior. A lista mostra só os detalhes que entram ou sa
 ## Visionário, 15 a 17 anos
 
 - Fundo mais claro, linha fina e degrau de 2.
-- O quadrado colorido do menu vira ícone de traço.
+- O menu é o mesmo do Arquiteto.
 - O Zappy aparece pequeno, só nos vazios, nas esperas e no fim.
 - Entram Proposta, Entrega e o portfólio. Cada lugar do mapa mostra uma barra de progresso.
 
 ## Realizador, 18 anos ou mais
 
-- Fundo branco, menu claro, sem degrau. Os títulos usam a letra do texto.
+- O menu é o mesmo do Arquiteto. A página tem fundo branco e não tem degrau. Os títulos usam a letra do texto.
 - Sem Zappy nas páginas e nas festas, e sem papel picado.
 - O mapa tem busca e pendentes à vista.
 - "Para o adulto" vira "Meu registro".
