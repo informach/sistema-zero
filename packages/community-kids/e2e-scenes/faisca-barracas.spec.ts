@@ -14,12 +14,16 @@ for (const [width, height] of [
       const precoDo = (nome: string) => botao(nome).locator('.ef-frente .ef-ficha')
 
       // Os pares só ficam visíveis se a primeira ficha de um lado está na linha da primeira do outro.
-      const alinhadas = async () => {
-        const [sol, lua] = await Promise.all(
-          ['Sol', 'Lua'].map(async (nome) => await precoDo(nome).first().boundingBox()),
-        )
-        expect(Math.abs((sol?.y ?? 0) - (lua?.y ?? 99))).toBeLessThan(2)
-      }
+      // Espera a placa terminar de virar: no meio do movimento, a ficha ainda está fora do lugar.
+      const alinhadas = () =>
+        expect
+          .poll(async () => {
+            const [sol, lua] = await Promise.all(
+              ['Sol', 'Lua'].map((nome) => precoDo(nome).first().boundingBox()),
+            )
+            return Math.abs((sol?.y ?? 0) - (lua?.y ?? 99))
+          })
+          .toBeLessThan(2)
       await expect(precoDo('Sol')).toHaveCount(2)
       await expect(precoDo('Lua')).toHaveCount(3)
       await alinhadas()
