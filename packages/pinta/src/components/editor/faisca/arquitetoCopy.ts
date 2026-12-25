@@ -117,10 +117,6 @@ export const ARQUITETO_COPY = {
   tamanhoDoQuadro: 'Tamanho do quadro',
   dimensao: (w: number, h: number) => `${w} × ${h}`,
   testarNoJogo: 'Testar as duas no jogo',
-  papelDeSeda: 'Papel de seda',
-  verMexer: 'Ver mexer',
-  parar: 'Parar',
-  proximoQuadro: 'Próximo quadro',
   // Cores do projeto.
   coresDoProjeto: 'Cores do projeto',
   coresNota: 'Cada forma usa uma cor com nome. A variação troca a paleta inteira.',

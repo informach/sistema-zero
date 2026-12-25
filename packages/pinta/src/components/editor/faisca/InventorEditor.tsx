@@ -22,7 +22,7 @@
  */
 
 import type { InventorCheckId } from '@sistemazero/core/creations/inventor-work'
-import { Instrumento, Instrumentos, LadoDaFerramenta } from '@sistemazero/ui/kids'
+import { Ajuste, Ajustes, Instrumento, Instrumentos, LadoDaFerramenta } from '@sistemazero/ui/kids'
 import { RodapeDaFerramenta } from '@sistemazero/ui/kids/galeria'
 import { type JSX, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { COPY } from '../../../core/copy'
@@ -508,14 +508,12 @@ function InventorTela({
     tarefa !== 'desenhar' || tool === 'mao' ? null : (
       <div className="pin-inventor-carta">
         {tool === 'lapis' || tool === 'linha' || tool === 'apagar' ? (
-          <fieldset className="pin-inventor-segmentos" aria-label={COPY.construtor.grossura}>
+          <Ajustes nome={COPY.construtor.grossura}>
             {CONSTRUTOR_THICKNESS.map((item) => (
-              <button
+              <Ajuste
                 key={item.label}
-                type="button"
-                className="pin-inventor-segmento"
                 aria-label={item.label}
-                aria-pressed={grossura === item.width}
+                escolhido={grossura === item.width}
                 onClick={() => {
                   setGrossura(item.width)
                   armarTraco(cor, item.width)
@@ -525,20 +523,18 @@ function InventorTela({
                   className="pin-faisca-ponto"
                   style={{ width: item.dot / 1.5, height: item.dot / 1.5, background: cor }}
                 />
-              </button>
+              </Ajuste>
             ))}
-          </fieldset>
+          </Ajustes>
         ) : null}
         {tool === 'formas' ? (
           <>
-            <fieldset className="pin-inventor-segmentos" aria-label={COPY.construtor.formas}>
+            <Ajustes nome={COPY.construtor.formas}>
               {FORMAS.filter((item) => liberada(item.tool)).map((item) => (
-                <button
+                <Ajuste
                   key={item.id}
-                  type="button"
-                  className="pin-inventor-segmento"
                   aria-label={COPY.construtor.forma[item.id]}
-                  aria-pressed={forma === item.id}
+                  escolhido={forma === item.id}
                   onClick={() => {
                     setForma(item.id)
                     if (item.tool === 'polygon') setPolygonSides(3)
@@ -546,41 +542,33 @@ function InventorTela({
                   }}
                 >
                   <Traco d={item.d} size={18} />
-                </button>
+                </Ajuste>
               ))}
-            </fieldset>
-            <fieldset className="pin-inventor-segmentos" aria-label={COPY.construtor.comoFica}>
+            </Ajustes>
+            <Ajustes nome={COPY.construtor.comoFica}>
               {(['cheia', 'contorno', 'osDois'] as const).map((id) => (
-                <button
+                <Ajuste
                   key={id}
-                  type="button"
-                  className="pin-inventor-segmento"
-                  aria-pressed={preenchimento === id}
+                  escolhido={preenchimento === id}
                   onClick={() => {
                     setPreenchimento(id)
                     armarFormas(cor, id, grossura)
                   }}
                 >
                   {COPY.construtor.preenchimento[id]}
-                </button>
+                </Ajuste>
               ))}
-            </fieldset>
+            </Ajustes>
           </>
         ) : null}
         {tool === 'balde' ? (
-          <fieldset className="pin-inventor-segmentos" aria-label={COPY.construtor.baldePinta}>
+          <Ajustes nome={COPY.construtor.baldePinta}>
             {(['fundo', 'contorno'] as const).map((id) => (
-              <button
-                key={id}
-                type="button"
-                className="pin-inventor-segmento"
-                aria-pressed={balde === id}
-                onClick={() => setBalde(id)}
-              >
+              <Ajuste key={id} escolhido={balde === id} onClick={() => setBalde(id)}>
                 {COPY.construtor.baldeModo[id]}
-              </button>
+              </Ajuste>
             ))}
-          </fieldset>
+          </Ajustes>
         ) : null}
       </div>
     )
@@ -627,42 +615,33 @@ function InventorTela({
       </Instrumentos>
       <div className="pin-faisca-centro pin-inventor-centro">
         <div className="pin-inventor-palco-barra">
-          <fieldset className="pin-inventor-tarefas" aria-label={C.tarefa}>
+          <Ajustes juntos nome={C.tarefa}>
             {TAREFAS.map((item) => (
-              <button
+              <Ajuste
                 key={item.id}
-                type="button"
-                className="pin-inventor-tarefa"
-                aria-pressed={tarefa === item.id}
+                escolhido={tarefa === item.id}
                 onClick={() => trocarTarefa(item.id)}
               >
                 <Traco d={item.d} size={18} />
                 {C.tarefas[item.id]}
-              </button>
+              </Ajuste>
             ))}
-          </fieldset>
+          </Ajustes>
           <span className="pin-faisca-espaco" />
           {naFolha ? (
             <>
-              <button
-                type="button"
-                className="pin-construtor-mini"
-                aria-pressed={referencia !== null}
-                onClick={alternarReferencia}
-              >
+              <Ajuste escolhido={referencia !== null} onClick={alternarReferencia}>
                 {C.referencia}
-              </button>
-              <button
-                type="button"
-                className="pin-construtor-mini"
-                aria-pressed={simetria}
+              </Ajuste>
+              <Ajuste
+                escolhido={simetria}
                 onClick={() => {
                   setSimetria(!simetria)
                   fala(simetria ? C.linhaDoMeioSaiu : C.linhaDoMeioLigou, true)
                 }}
               >
                 {C.linhaDoMeio}
-              </button>
+              </Ajuste>
               <span className="pin-inventor-chip pin-inventor-dimensao" title={C.tamanhoDoQuadro}>
                 <span className="sr-only">{C.tamanhoDoQuadro}: </span>
                 {C.dimensao(quadro.width, quadro.height)}
@@ -670,33 +649,29 @@ function InventorTela({
             </>
           ) : (
             <>
-              <fieldset className="pin-inventor-tarefas" aria-label={C.fundoDaFase}>
+              <Ajustes colunas="linha" nome={C.fundoDaFase}>
                 {(['dia', 'noite'] as const).map((id) => (
-                  <button
+                  <Ajuste
                     key={id}
-                    type="button"
-                    className="pin-inventor-tarefa"
-                    aria-pressed={fundo === id}
+                    escolhido={fundo === id}
                     onClick={() => {
                       setFundo(id)
                       fala(C.fundoFala(C.fundos[id].toLowerCase()), true)
                     }}
                   >
                     {C.fundos[id]}
-                  </button>
+                  </Ajuste>
                 ))}
-              </fieldset>
-              <button
-                type="button"
-                className="pin-construtor-mini"
-                aria-pressed={caixa}
+              </Ajustes>
+              <Ajuste
+                escolhido={caixa}
                 onClick={() => {
                   setCaixa(!caixa)
                   fala(caixa ? C.caixaSaiu : C.caixaLigou, true)
                 }}
               >
                 {C.caixaDeContato}
-              </button>
+              </Ajuste>
             </>
           )}
         </div>
@@ -731,13 +706,7 @@ function InventorTela({
                     <p className="pin-construtor-dica">{C.referenciaSemCredito}</p>
                   )}
                   <p className="pin-construtor-dica">{C.referenciaSoVista}</p>
-                  <button
-                    type="button"
-                    className="pin-construtor-mini"
-                    onClick={() => setPainel('referencia')}
-                  >
-                    {C.trocarReferencia}
-                  </button>
+                  <Ajuste onClick={() => setPainel('referencia')}>{C.trocarReferencia}</Ajuste>
                 </aside>
               ) : null}
               {tocando ? <ExploradorTocador /> : null}

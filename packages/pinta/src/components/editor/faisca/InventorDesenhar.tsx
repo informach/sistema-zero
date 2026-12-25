@@ -9,6 +9,7 @@
  * antes da PRIMEIRA mudança dele (a chave é o quadro e o alvo); um Desfazer ou outra edição que
  * mude o escolhido por fora desfaz a comparação (ela recomeça na próxima mudança).
  */
+import { Ajuste, Ajustes } from '@sistemazero/ui/kids'
 import { type JSX, type ReactNode, useState } from 'react'
 import { COPY } from '../../../core/copy'
 import {
@@ -527,13 +528,11 @@ export function PainelDesenhar({
           <div className="pin-inventor-bloco">
             <p className="pin-faisca-rotulo">{C.escolhido}</p>
             <p className="pin-inventor-escolhido">{escolhido}</p>
-            <fieldset className="pin-inventor-segmentos" aria-label={C.oQueMexe}>
+            <Ajustes colunas="linha" nome={C.oQueMexe}>
               {(['camada', 'grupo'] as const).map((id) => (
-                <button
+                <Ajuste
                   key={id}
-                  type="button"
-                  className="pin-inventor-segmento"
-                  aria-pressed={alvo === id}
+                  escolhido={alvo === id}
                   onClick={() => {
                     if (id === 'grupo' && !grupo) {
                       onFala(C.semGrupo, true)
@@ -545,9 +544,9 @@ export function PainelDesenhar({
                   }}
                 >
                   {C.alvo[id]}
-                </button>
+                </Ajuste>
               ))}
-            </fieldset>
+            </Ajustes>
           </div>
           <div className="pin-inventor-bloco">
             <fieldset className="pin-inventor-jeitos" aria-label={C.transformar}>
@@ -565,10 +564,8 @@ export function PainelDesenhar({
             </fieldset>
             <div className="pin-inventor-acoes">
               {acoesDoJeito(jeito, proporcao).map((acao) => (
-                <button
+                <Ajuste
                   key={acao}
-                  type="button"
-                  className="pin-construtor-mini"
                   aria-label={C.acao[acao]}
                   title={C.acao[acao]}
                   onClick={() => desenhar.aplicar(acao)}
@@ -579,22 +576,21 @@ export function PainelDesenhar({
                     : jeito === 'mover'
                       ? null
                       : C.acao[acao]}
-                </button>
+                </Ajuste>
               ))}
             </div>
             {jeito === 'tamanho' ? (
-              <button
-                type="button"
+              <Ajuste
                 role="switch"
                 aria-checked={proporcao}
-                className="pin-construtor-mini pin-inventor-proporcao"
+                className="pin-inventor-proporcao"
                 onClick={desenhar.alternarProporcao}
               >
                 <span className="pin-inventor-caixinha" aria-hidden="true">
                   ✓
                 </span>
                 {C.manterProporcao}
-              </button>
+              </Ajuste>
             ) : null}
             <p className="pin-construtor-dica">{nota}</p>
           </div>
@@ -622,9 +618,7 @@ export function PainelDesenhar({
             {afeta ? (
               <div className="pin-inventor-afeta">
                 <p>{afeta}</p>
-                <button type="button" className="pin-construtor-mini" onClick={onConferir}>
-                  {C.comparar.irConferir}
-                </button>
+                <Ajuste onClick={onConferir}>{C.comparar.irConferir}</Ajuste>
               </div>
             ) : null}
           </section>

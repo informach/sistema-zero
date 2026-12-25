@@ -1378,12 +1378,12 @@
   [data-pinta-theme] .pin-faisca[data-pin-faixa] .pin-faisca-opcoes:empty {
     display: none;
   }
-  [data-pinta-theme] .pin-faisca-opcoes .kz-ajustes {
+  [data-pinta-theme] :is(.pin-faisca-opcoes, .pin-inventor-carta) .kz-ajustes {
     display: flex;
     width: max-content;
     flex-wrap: nowrap;
   }
-  [data-pinta-theme] .pin-faisca-opcoes .kz-ajustes > legend {
+  [data-pinta-theme] :is(.pin-faisca-opcoes, .pin-inventor-carta) .kz-ajustes > legend {
     display: none;
   }
   [data-pinta-theme] .pin-faisca[data-pin-faixa] .pin-faisca-folha {
@@ -1420,9 +1420,6 @@
   [data-pinta-theme] .pin-mesa > .pin-inventor-carta {
     flex-direction: row;
     overflow: auto hidden;
-  }
-  [data-pinta-theme] .pin-mesa > .pin-inventor-carta > .pin-inventor-segmentos {
-    flex-flow: row nowrap;
   }
 }
 
@@ -1593,57 +1590,6 @@
   --pfx-lista: 2.75rem;
 }
 
-/* Os botões pequenos (o `.mini` do canvas): 44 px, o item de lista do Construtor. */
-[data-pinta-theme] .pin-construtor-mini {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.375rem;
-  min-height: var(--pfx-lista, 2.75rem);
-  padding: 0 0.75rem;
-  border: 0;
-  border-radius: 0.875rem;
-  background: #fff;
-  color: var(--pfx-tinta);
-  font-size: 0.875rem;
-  font-weight: 900;
-  box-shadow:
-    0 0 0 2px var(--pfx-linha),
-    0 3px 0 2px var(--pfx-degrau);
-}
-[data-pinta-theme] .pin-construtor-mini[aria-pressed="true"] {
-  background: var(--pfx-acao-suave);
-  color: var(--pfx-acao-degrau);
-}
-[data-pinta-theme] .pin-construtor-mini[aria-disabled="true"] {
-  opacity: 0.45;
-}
-[data-pinta-theme] .pin-construtor-mini--alto {
-  min-height: var(--pfx-toque);
-  font-size: 0.9375rem;
-}
-[data-pinta-theme] .pin-construtor-mini--calmo {
-  color: #46536e;
-  box-shadow: 0 0 0 2px var(--pfx-linha);
-}
-[data-pinta-theme] .pin-construtor-mini--tirar {
-  color: #b42f27;
-}
-[data-pinta-theme] .pin-construtor-botao {
-  min-height: var(--pfx-toque);
-  padding: 0 1rem;
-  border: 0;
-  border-radius: var(--pfx-raio);
-  background: #1b5cf3;
-  color: #fff;
-  font-size: 0.9375rem;
-  font-weight: 900;
-  box-shadow: 0 var(--pfx-relevo) 0 #1343b8;
-}
-[data-pinta-theme] .pin-construtor-botao--verde {
-  background: #0b7a54;
-  box-shadow: 0 var(--pfx-relevo) 0 #005639;
-}
 [data-pinta-theme] .pin-construtor-dica {
   color: #46536e;
   font-size: 0.8125rem;
@@ -1717,11 +1663,6 @@
   box-shadow:
     0 0 0 2px var(--pfx-acao),
     0 4px 0 2px var(--pfx-acao-degrau);
-}
-[data-pinta-theme] .pin-construtor-etiqueta .pin-construtor-mini {
-  background: var(--pfx-acao-suave);
-  color: var(--pfx-acao-degrau);
-  box-shadow: none;
 }
 [data-pinta-theme] .pin-construtor-so-para-ver {
   bottom: 0.75rem;
@@ -1931,12 +1872,6 @@
   gap: 0.25rem;
   padding: 0 2px 4px 0;
 }
-[data-pinta-theme] .pin-construtor-camada__acoes > .pin-construtor-mini {
-  flex-direction: column;
-  gap: 0;
-  padding: 0;
-  font-size: 0.75rem;
-}
 
 [data-pinta-theme] .pin-construtor-selo {
   padding: 4px 12px;
@@ -2090,9 +2025,6 @@
   align-items: flex-start;
   gap: 0.75rem;
 }
-[data-pinta-theme] .pin-construtor-saida > .pin-construtor-mini {
-  flex: none;
-}
 [data-pinta-theme] .pin-construtor-vistas {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2170,45 +2102,6 @@
 [data-pinta-theme] .pin-mesa > :is(.pin-inventor-folha, .pin-inventor-fase) {
   align-self: stretch;
 }
-[data-pinta-theme] :is(.pin-inventor-tarefas, .pin-inventor-segmentos) {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 0.25rem;
-  margin: 0;
-  padding: 0.25rem;
-  border: 0;
-  border-radius: var(--pfx-raio);
-  background: #fff;
-  box-shadow: 0 0 0 2px var(--pfx-linha);
-}
-[data-pinta-theme] .pin-inventor-segmentos {
-  background: #eff3f9;
-  box-shadow: none;
-}
-[data-pinta-theme] :is(.pin-inventor-tarefa, .pin-inventor-segmento) {
-  display: inline-flex;
-  min-height: var(--pfx-lista);
-  flex: 1 1 auto;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4375rem;
-  padding: 0 0.875rem;
-  border: 0;
-  border-radius: 0.75rem;
-  background: transparent;
-  color: #46536e;
-  font-size: 0.9375rem;
-  font-weight: 900;
-}
-[data-pinta-theme] .pin-inventor-tarefa[aria-pressed="true"] {
-  background: var(--pfx-acao);
-  color: #fff;
-}
-[data-pinta-theme] .pin-inventor-segmento[aria-pressed="true"] {
-  background: #fff;
-  color: var(--pfx-acao-degrau);
-  box-shadow: 0 0 0 3px var(--pfx-acao);
-}
 [data-pinta-theme] .pin-inventor-chip {
   display: inline-flex;
   flex: none;
@@ -2258,25 +2151,6 @@
   padding: 0.375rem;
   overflow-y: auto;
   scrollbar-width: none;
-}
-[data-pinta-theme] .pin-inventor-carta > .pin-inventor-segmentos {
-  flex-direction: column;
-  gap: 0.5625rem;
-  padding: 0;
-  background: none;
-}
-[data-pinta-theme] .pin-inventor-carta .pin-inventor-segmento {
-  min-width: 2.75rem;
-  flex: none;
-  padding: 0 0.625rem;
-  background: var(--sz-card, #fff);
-  color: var(--pfx-tinta);
-  font-size: 0.875rem;
-  box-shadow: var(--pfx-botao);
-}
-[data-pinta-theme] .pin-inventor-carta .pin-inventor-segmento[aria-pressed="true"] {
-  background: var(--pfx-acao-suave);
-  box-shadow: var(--pfx-escolhido);
 }
 [data-pinta-theme] .pin-inventor-cores {
   display: flex;
@@ -2371,9 +2245,6 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.375rem;
-}
-[data-pinta-theme] .pin-inventor-acoes > .pin-construtor-mini {
-  flex: 1 1 4rem;
 }
 [data-pinta-theme] :is(.pin-inventor-proporcao, .pin-inventor-criterio) {
   justify-content: flex-start;
@@ -2552,11 +2423,6 @@
 }
 
 /* Animar e Conferir. */
-[data-pinta-theme] .pin-inventor-quadrado {
-  width: var(--pfx-lista);
-  padding: 0;
-  font-size: 1.125rem;
-}
 [data-pinta-theme] .pin-inventor-ritmo {
   flex: 1;
   font-family: "Baloo 2", var(--font-display, ui-rounded), sans-serif;
@@ -2623,11 +2489,6 @@
 }
 [data-pinta-theme] .pin-inventor-conferi {
   color: #005639;
-}
-[data-pinta-theme] .pin-inventor-usar[aria-disabled="true"] {
-  background: #eff3f9;
-  color: #74829f;
-  box-shadow: 0 0 0 2px var(--pfx-linha);
 }
 
 [data-pinta-theme] .pin-inventor-lista {
@@ -2820,16 +2681,6 @@
   --pin-vis-fio: #dce2ee;
   --pin-vis-degrau: #c3ccdd;
   background: var(--pin-vis-chao);
-}
-[data-pinta-theme] .pin-pixel--visionario .pin-construtor-mini {
-  min-height: 2.75rem;
-  border-radius: 0.75rem;
-  box-shadow:
-    0 0 0 1px var(--pin-vis-fio),
-    0 2px 0 1px var(--pin-vis-degrau);
-}
-[data-pinta-theme] .pin-pixel--visionario .pin-construtor-mini[aria-disabled="true"] {
-  opacity: 0.6;
 }
 [data-pinta-theme] .pin-pixel-folha {
   position: relative;
@@ -3138,21 +2989,6 @@
 }
 [data-pinta-theme] .pin-arquiteto-estudo > span {
   flex: 1;
-}
-[data-pinta-theme] .pin-arquiteto-roxo {
-  background: var(--pin-arq-roxo, var(--pfx-acao));
-  color: #fff;
-  box-shadow: 0 3px 0 var(--pfx-acao-degrau);
-}
-[data-pinta-theme] .pin-arquiteto-roxo[aria-disabled="true"] {
-  background: #eff3f9;
-  color: #5b6883;
-  box-shadow: none;
-}
-[data-pinta-theme] .pin-arquiteto-verde {
-  background: var(--pin-arq-verde, #0b7a3e);
-  color: #fff;
-  box-shadow: 0 3px 0 #005639;
 }
 [data-pinta-theme] .pin-arquiteto-vazio {
   display: flex;
@@ -3603,16 +3439,6 @@
   --pin-vis-degrau: #c3ccdd;
   background: var(--pin-vis-chao);
 }
-[data-pinta-theme] .pin-faisca--visionario .pin-construtor-mini {
-  min-height: 2.75rem;
-  border-radius: 0.75rem;
-  box-shadow:
-    0 0 0 1px var(--pin-vis-fio),
-    0 2px 0 1px var(--pin-vis-degrau);
-}
-[data-pinta-theme] .pin-faisca--visionario .pin-construtor-mini[aria-disabled="true"] {
-  opacity: 0.6;
-}
 /* Os grupos entram na mesma grade de três colunas; o nome ocupa a linha inteira. */
 [data-pinta-theme] .pin-visionario-grupo {
   display: contents;
@@ -3664,18 +3490,12 @@
   padding: 0;
   border: 0;
 }
-[data-pinta-theme] .pin-visionario-passo {
-  align-items: center;
-}
 [data-pinta-theme] .pin-visionario-passo__valor {
   min-width: 2rem;
   font-weight: 900;
   text-align: center;
 }
 /* Testar: as abas, a tela para mostrar, as pessoas e o custo. */
-[data-pinta-theme] .pin-visionario-subs {
-  flex: none;
-}
 [data-pinta-theme] .pin-visionario-mostrar {
   display: flex;
   flex: 1;
@@ -3730,16 +3550,6 @@
   [data-pinta-theme] .pin-visionario-mostrar[data-anima] .pin-visionario-mostrar__desenho {
     animation: none;
   }
-}
-[data-pinta-theme] .pin-visionario-azul {
-  background: #1b5cf3;
-  color: #fff;
-  box-shadow: 0 2px 0 #1343b8;
-}
-[data-pinta-theme] .pin-visionario-azul[aria-disabled="true"] {
-  background: #eef1f8;
-  color: #4a5470;
-  box-shadow: none;
 }
 [data-pinta-theme] .pin-visionario-pergunta {
   margin: 0;
@@ -3812,13 +3622,6 @@
 [data-pinta-theme] .pin-visionario-estudo-botao > span {
   color: #4a5470;
   font-weight: 700;
-}
-[data-pinta-theme] .pin-visionario-orientacao {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 2.75rem;
-  text-decoration: none;
 }
 /* O rodapé: a linha de estado e o Zappy só quando pedido. */
 [data-pinta-theme] .pin-faisca--visionario :is(button, select, input, a):focus-visible {

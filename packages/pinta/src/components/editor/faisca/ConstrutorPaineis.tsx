@@ -5,7 +5,7 @@
  */
 
 import { ApoiosDaFerramenta } from '@sistemazero/ui/creator-presentation-controls'
-import { PainelDaFerramenta } from '@sistemazero/ui/kids'
+import { Ajuste, Botao, PainelDaFerramenta } from '@sistemazero/ui/kids'
 import { type JSX, type ReactNode, useState } from 'react'
 import { COPY } from '../../../core/copy'
 import type { PintaVectorVersion, VectorFrame } from '../../../core/project'
@@ -119,9 +119,9 @@ export function PainelPlano({
               }}
             />
           </label>
-          <button type="button" className="pin-construtor-botao" onClick={adicionar}>
+          <Botao papel="projeto" onClick={adicionar}>
             {COPY.construtor.porNoPlano}
-          </button>
+          </Botao>
         </div>
       )}
       <span className="pin-construtor-dica">{COPY.construtor.planoDica}</span>
@@ -194,21 +194,13 @@ export function PainelVersoes({
                 <b>{versao.name}</b>
                 <span>{quando(versao.createdAt, agora)}</span>
               </span>
-              <button
-                type="button"
-                className="pin-construtor-mini"
-                onClick={() => onComparar(versao.id)}
-              >
-                {COPY.construtor.comparar}
-              </button>
-              <button
-                type="button"
-                className="pin-construtor-mini"
+              <Ajuste onClick={() => onComparar(versao.id)}>{COPY.construtor.comparar}</Ajuste>
+              <Ajuste
                 aria-label={COPY.construtor.voltarAVersao(versao.name)}
                 onClick={() => onVoltar(versao.id)}
               >
                 {COPY.construtor.voltarAEsta}
-              </button>
+              </Ajuste>
             </li>
           ))}
         </ul>
@@ -226,38 +218,26 @@ export function PainelVersoes({
             }}
           />
         </label>
-        <button type="button" className="pin-construtor-botao" onClick={guardar}>
+        <Botao papel="projeto" onClick={guardar}>
           {COPY.construtor.guardarVersao}
-        </button>
+        </Botao>
       </div>
       {onFazerImagem || onBaixarArquivo ? (
         <div className="pin-construtor-divisa" aria-hidden="true" />
       ) : null}
       {onFazerImagem ? (
         <div className="pin-construtor-saida">
-          <button
-            type="button"
-            className="pin-construtor-mini pin-construtor-mini--alto"
-            disabled={ocupado}
-            aria-busy={ocupado}
-            onClick={onFazerImagem}
-          >
+          <Ajuste disabled={ocupado} aria-busy={ocupado} onClick={onFazerImagem}>
             {COPY.construtor.fazerImagem}
-          </button>
+          </Ajuste>
           <span className="pin-construtor-dica">{COPY.construtor.imagemNota}</span>
         </div>
       ) : null}
       {onBaixarArquivo ? (
         <div className="pin-construtor-saida">
-          <button
-            type="button"
-            className="pin-construtor-mini pin-construtor-mini--alto"
-            disabled={ocupado}
-            aria-busy={ocupado}
-            onClick={onBaixarArquivo}
-          >
+          <Ajuste disabled={ocupado} aria-busy={ocupado} onClick={onBaixarArquivo}>
             {COPY.construtor.baixarArquivo}
-          </button>
+          </Ajuste>
           <span className="pin-construtor-dica">{COPY.construtor.arquivoNota}</span>
         </div>
       ) : null}
@@ -286,9 +266,7 @@ export function CompararVersao({
       </figure>
       <span className="pin-construtor-linha">
         <b>{versao.name}</b>
-        <button type="button" className="pin-construtor-mini" onClick={onFechar}>
-          {COPY.construtor.fechar}
-        </button>
+        <Ajuste onClick={onFechar}>{COPY.construtor.fechar}</Ajuste>
       </span>
     </div>
   )
@@ -366,15 +344,9 @@ export function PainelConferir({
             : COPY.construtor.faltam(itens.length - feitos, itens.length)}
         </span>
         {pronto && podeUsar ? (
-          <button
-            type="button"
-            className="pin-construtor-botao pin-construtor-botao--verde"
-            disabled={usando}
-            aria-busy={usando}
-            onClick={onUsarNoJogo}
-          >
+          <Botao papel="terminar" disabled={usando} aria-busy={usando} onClick={onUsarNoJogo}>
             {COPY.construtor.usarNoJogo}
-          </button>
+          </Botao>
         ) : null}
       </div>
       {semJogo ? <span className="pin-construtor-dica">{COPY.construtor.semJogo}</span> : null}

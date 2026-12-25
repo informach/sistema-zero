@@ -27,6 +27,7 @@ import { useEditor, useEditorStores, useSession } from '../editorContext'
 import { FilaDeQuadros } from '../FilaDeQuadros'
 import { menosMovimento } from '../menosMovimento'
 import { CHAVES, gravarLocal, lerLocal } from './construtor'
+import type { useVerMexer } from './verMexer'
 
 /** O teto do canvas: oito quadros por animação. */
 export const CONSTRUTOR_QUADROS_MAX = 8
@@ -63,6 +64,7 @@ export function ConstrutorQuadros({
   opcoesDeMuda,
   max = CONSTRUTOR_QUADROS_MAX,
   soQuadros = false,
+  mexer = null,
 }: {
   tocando: boolean
   onTocando: (tocando: boolean) => void
@@ -76,6 +78,8 @@ export function ConstrutorQuadros({
    * Velocidade e o Ver mexer moram no painel do Animar dele, com o ritmo em números.
    */
   soQuadros?: boolean
+  /** Arquiteto e Visionário, que não têm o painel do Animar: Ver mexer e Papel de seda na fila. */
+  mexer?: ReturnType<typeof useVerMexer> | null
 }): JSX.Element | null {
   const { editor, session } = useEditorStores()
   const desenho = useEditor((state) => state.asset)
@@ -258,7 +262,7 @@ export function ConstrutorQuadros({
       onQuadro={escolherQuadro}
       novo={total < max ? { nome: COPY.construtor.novoQuadro, onClick: novoQuadro } : null}
       seda={
-        soQuadros
+        soQuadros && !mexer
           ? null
           : {
               nome: COPY.construtor.papelDeSeda,
@@ -277,13 +281,19 @@ export function ConstrutorQuadros({
         )
       }
       mexer={
-        soQuadros
-          ? undefined
-          : {
-              nome: tocando ? COPY.construtor.parar : COPY.construtor.verMexer,
+        mexer
+          ? {
+              nome: mexer.nome,
               tocando,
-              onClick: verMexer,
+              onClick: () => mexer.mexer({ atual, total, fps: animation.fps }),
             }
+          : soQuadros
+            ? undefined
+            : {
+                nome: tocando ? COPY.construtor.parar : COPY.construtor.verMexer,
+                tocando,
+                onClick: verMexer,
+              }
       }
     />
   )

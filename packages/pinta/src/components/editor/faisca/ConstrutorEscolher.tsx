@@ -523,11 +523,7 @@ export function EtiquetaDoAlvo({
   return (
     <div className="pin-construtor-etiqueta" data-alvo={alvo.tipo}>
       <span>{texto}</span>
-      {troca ? (
-        <button type="button" className="pin-construtor-mini" onClick={troca.ir}>
-          {troca.nome}
-        </button>
-      ) : null}
+      {troca ? <Ajuste onClick={troca.ir}>{troca.nome}</Ajuste> : null}
     </div>
   )
 }
@@ -544,22 +540,11 @@ export function CartaoPrever({ escolher }: { escolher: EscolherDoConstrutor }): 
       </span>
       <span className="pin-construtor-prever__opcoes">
         {previsao.opcoes.map((opcao) => (
-          <button
-            key={opcao.id}
-            type="button"
-            className="pin-construtor-mini pin-construtor-mini--alto"
-            onClick={() => escolher.responder(opcao.id)}
-          >
+          <Ajuste key={opcao.id} onClick={() => escolher.responder(opcao.id)}>
             {opcao.nome}
-          </button>
+          </Ajuste>
         ))}
-        <button
-          type="button"
-          className="pin-construtor-mini pin-construtor-mini--alto pin-construtor-mini--calmo"
-          onClick={() => escolher.responder(null)}
-        >
-          {COPY.construtor.prever.naoSei}
-        </button>
+        <Ajuste onClick={() => escolher.responder(null)}>{COPY.construtor.prever.naoSei}</Ajuste>
       </span>
     </section>
   )

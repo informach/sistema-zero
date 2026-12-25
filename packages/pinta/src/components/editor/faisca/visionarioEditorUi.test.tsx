@@ -467,6 +467,21 @@ describe('Testar', () => {
 })
 
 describe('Estados', () => {
+  test('Ver mexer e Papel de seda ficam na fila de quadros', async () => {
+    await abrir(guardia())
+    fireEvent.click(tarefas().getByRole('button', { name: V.tarefas.estados }))
+    const fila = within(screen.getByRole('region', { name: COPY.construtor.quadros }))
+    const seda = fila.getByRole('button', { name: COPY.construtor.papelDeSeda })
+    const antes = seda.getAttribute('aria-pressed')
+    fireEvent.click(seda)
+    expect(seda.getAttribute('aria-pressed')).not.toBe(antes)
+    fireEvent.click(fila.getByRole('button', { name: COPY.inventor.verMexer }))
+    expect(screen.queryByRole('img', { name: COPY.explorador.verMexer }) !== null).toBe(true)
+    // Trocar de tarefa para o desenho.
+    fireEvent.click(tarefas().getByRole('button', { name: V.tarefas.desenhar }))
+    expect(screen.queryByRole('img', { name: COPY.explorador.verMexer }) === null).toBe(true)
+  })
+
   test('a intenção de cada estado entra no documento num commit', async () => {
     const asset = guardia()
     await abrir(asset)

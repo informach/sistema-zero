@@ -19,7 +19,8 @@ import {
 } from '@sistemazero/core/creations/inventor-work'
 import { CREATION_VERSION_LIMITS } from '@sistemazero/core/creations/named-versions'
 import { ApoiosDaFerramenta } from '@sistemazero/ui/creator-presentation-controls'
-import { PainelDaFerramenta } from '@sistemazero/ui/kids'
+import { Ajuste, Ajustes, Botao, PainelDaFerramenta } from '@sistemazero/ui/kids'
+import { Minus, Plus } from 'lucide-react'
 import { type JSX, type ReactNode, useEffect, useRef, useState } from 'react'
 import type { PintaWorkshopAsset } from '../../../core/assetMemory'
 import { COPY } from '../../../core/copy'
@@ -132,15 +133,14 @@ export function PainelPlano({
             <li key={parte.id} className="pin-inventor-parte" data-parte={parte.id}>
               <div className="pin-construtor-linha">
                 <b className="pin-inventor-parte__nome">{parte.name}</b>
-                <button
-                  type="button"
-                  className="pin-construtor-mini pin-inventor-estado"
+                <Ajuste
+                  className="pin-inventor-estado"
                   data-estado={parte.state}
                   aria-label={C.avancarParte(parte.name, estado)}
                   onClick={() => avancar(parte)}
                 >
                   {estado}
-                </button>
+                </Ajuste>
               </div>
               <button
                 type="button"
@@ -184,26 +184,22 @@ export function PainelPlano({
                     ? C.estimeiLevou(parte.estimate, parte.took)
                     : C.estimei(parte.estimate)}
                 </span>
-                <button
-                  type="button"
-                  className="pin-construtor-mini pin-inventor-quadrado"
-                  aria-label={parte.state === 'feito' ? C.levouMenos : C.estimarMenos}
+                <Ajuste
+                  jeito="so-desenho"
+                  desenho={<Minus aria-hidden="true" />}
+                  nome={parte.state === 'feito' ? C.levouMenos : C.estimarMenos}
                   onClick={() =>
                     gravar(trocarParte(plano, parte.id, (atual) => ajustarAulas(atual, -1)))
                   }
-                >
-                  −
-                </button>
-                <button
-                  type="button"
-                  className="pin-construtor-mini pin-inventor-quadrado"
-                  aria-label={parte.state === 'feito' ? C.levouMais : C.estimarMais}
+                />
+                <Ajuste
+                  jeito="so-desenho"
+                  desenho={<Plus aria-hidden="true" />}
+                  nome={parte.state === 'feito' ? C.levouMais : C.estimarMais}
                   onClick={() =>
                     gravar(trocarParte(plano, parte.id, (atual) => ajustarAulas(atual, 1)))
                   }
-                >
-                  +
-                </button>
+                />
               </div>
             </li>
           )
@@ -223,9 +219,9 @@ export function PainelPlano({
             }}
           />
         </label>
-        <button type="button" className="pin-construtor-botao" onClick={adicionar}>
+        <Botao papel="projeto" onClick={adicionar}>
           {C.porNoPlano}
-        </button>
+        </Botao>
       </div>
     </PainelDaFerramenta>
   )
@@ -334,23 +330,16 @@ export function PainelVersoes({
                 <span className="pin-inventor-versao__porque">{linha.porque}</span>
               ) : null}
             </span>
-            <button
-              type="button"
-              className="pin-construtor-mini"
-              aria-pressed={comparar.includes(linha.id)}
+            <Ajuste
+              escolhido={comparar.includes(linha.id)}
               onClick={() => alternarComparar(linha.id, linha.nome)}
             >
               {C.compararVersao}
-            </button>
+            </Ajuste>
             {linha.agora ? null : (
-              <button
-                type="button"
-                className="pin-construtor-mini"
-                disabled={ocupado}
-                onClick={() => onVoltar(linha.id)}
-              >
+              <Ajuste disabled={ocupado} onClick={() => onVoltar(linha.id)}>
                 {C.voltarAEsta}
-              </button>
+              </Ajuste>
             )}
           </li>
         ))}
@@ -369,11 +358,10 @@ export function PainelVersoes({
               {(Object.keys(C.criterios) as Criterio[]).map((criterio) => {
                 const marcado = criterios[linha.id]?.[criterio] === true
                 return (
-                  <button
+                  <Ajuste
                     key={criterio}
-                    type="button"
-                    aria-pressed={marcado}
-                    className="pin-construtor-mini pin-inventor-criterio"
+                    escolhido={marcado}
+                    className="pin-inventor-criterio"
                     onClick={() =>
                       setCriterios((atual) => ({
                         ...atual,
@@ -385,7 +373,7 @@ export function PainelVersoes({
                       ✓
                     </span>
                     {C.criterios[criterio]}
-                  </button>
+                  </Ajuste>
                 )
               })}
             </div>
@@ -417,9 +405,9 @@ export function PainelVersoes({
             }}
           />
         </label>
-        <button type="button" className="pin-construtor-botao" disabled={ocupado} onClick={guardar}>
+        <Botao papel="projeto" disabled={ocupado} onClick={guardar}>
           {C.guardarVersao}
-        </button>
+        </Botao>
       </div>
       {acoes}
     </PainelDaFerramenta>
@@ -500,20 +488,8 @@ export function PainelRegistro({
             {teste.seen ? <p className="pin-construtor-dica">{C.oQueVi(teste.seen)}</p> : null}
             {teste.status === 'aberta' ? (
               <div className="pin-construtor-linha pin-inventor-quebra">
-                <button
-                  type="button"
-                  className="pin-construtor-mini"
-                  onClick={() => fechar(teste.id, 'confirmou')}
-                >
-                  {C.testeiConfirmou}
-                </button>
-                <button
-                  type="button"
-                  className="pin-construtor-mini"
-                  onClick={() => fechar(teste.id, 'naoConfirmou')}
-                >
-                  {C.testeiNao}
-                </button>
+                <Ajuste onClick={() => fechar(teste.id, 'confirmou')}>{C.testeiConfirmou}</Ajuste>
+                <Ajuste onClick={() => fechar(teste.id, 'naoConfirmou')}>{C.testeiNao}</Ajuste>
               </div>
             ) : null}
           </li>
@@ -522,10 +498,9 @@ export function PainelRegistro({
       <p className="pin-faisca-rotulo">{C.comecarDeUmaIdeia}</p>
       <div className="pin-inventor-inicios">
         {C.inicios[tarefa].map((inicio) => (
-          <button
+          <Ajuste
             key={inicio.texto}
-            type="button"
-            className="pin-construtor-mini pin-inventor-inicio"
+            className="pin-inventor-inicio"
             onClick={() => {
               setTexto(inicio.texto)
               setLiga(inicio.liga)
@@ -533,22 +508,16 @@ export function PainelRegistro({
             }}
           >
             {inicio.texto}
-          </button>
+          </Ajuste>
         ))}
       </div>
-      <fieldset className="pin-inventor-segmentos" aria-label={C.ligarA}>
+      <Ajustes colunas="linha" nome={C.ligarA}>
         {[null, ...INVENTOR_CHECK_IDS].map((id) => (
-          <button
-            key={id ?? 'nenhuma'}
-            type="button"
-            className="pin-inventor-segmento"
-            aria-pressed={liga === id}
-            onClick={() => setLiga(id)}
-          >
+          <Ajuste key={id ?? 'nenhuma'} escolhido={liga === id} onClick={() => setLiga(id)}>
             {id ? C.cartao[id] : C.nenhuma}
-          </button>
+          </Ajuste>
         ))}
-      </fieldset>
+      </Ajustes>
       <div className="pin-construtor-linha">
         <label className="pin-construtor-campo">
           <span className="sr-only">{C.novaHipotese}</span>
@@ -574,9 +543,9 @@ export function PainelRegistro({
               },
             })
           : null}
-        <button type="button" className="pin-construtor-botao" onClick={guardar}>
+        <Botao papel="projeto" onClick={guardar}>
           {C.guardar}
-        </button>
+        </Botao>
       </div>
     </PainelDaFerramenta>
   )
@@ -654,31 +623,21 @@ export function PainelArquivo({
         ))}
       </dl>
       {onBaixar ? (
-        <button
-          type="button"
-          className="pin-construtor-mini pin-inventor-arquivo"
-          disabled={ocupado}
-          onClick={onBaixar}
-        >
+        <Ajuste className="pin-inventor-arquivo" disabled={ocupado} onClick={onBaixar}>
           {C.baixarEditavel} <span>.pinta.json · {tamanho}</span>
-        </button>
+        </Ajuste>
       ) : null}
       {onImagem ? (
         <>
-          <button
-            type="button"
-            className="pin-construtor-mini pin-inventor-arquivo"
-            disabled={ocupado}
-            onClick={onImagem}
-          >
+          <Ajuste className="pin-inventor-arquivo" disabled={ocupado} onClick={onImagem}>
             {C.exportarImagem} <span>PNG · {dimensao}</span>
-          </button>
+          </Ajuste>
           <p className="pin-construtor-dica">{C.imagemNota}</p>
         </>
       ) : null}
       {onTrazer ? (
         <>
-          <label className="pin-construtor-mini pin-inventor-arquivo pin-inventor-trazer">
+          <label className="kz-ajuste pin-inventor-arquivo pin-inventor-trazer">
             {C.trazerDeVolta}
             <input
               type="file"
@@ -709,19 +668,13 @@ export function PainelArquivo({
           ))}
         </ul>
       )}
-      <fieldset className="pin-inventor-segmentos" aria-label={C.tipoDoCredito}>
+      <Ajustes colunas="linha" nome={C.tipoDoCredito}>
         {INVENTOR_CREDIT_KINDS.map((id) => (
-          <button
-            key={id}
-            type="button"
-            className="pin-inventor-segmento"
-            aria-pressed={tipo === id}
-            onClick={() => setTipo(id)}
-          >
+          <Ajuste key={id} escolhido={tipo === id} onClick={() => setTipo(id)}>
             {C.tipos[id]}
-          </button>
+          </Ajuste>
         ))}
-      </fieldset>
+      </Ajustes>
       <div className="pin-construtor-linha">
         <label className="pin-construtor-campo">
           <span className="sr-only">{C.creditoCampo}</span>
@@ -736,9 +689,9 @@ export function PainelArquivo({
             }}
           />
         </label>
-        <button type="button" className="pin-construtor-botao" onClick={guardar}>
+        <Botao papel="projeto" onClick={guardar}>
           {C.guardar}
-        </button>
+        </Botao>
       </div>
     </PainelDaFerramenta>
   )

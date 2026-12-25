@@ -28,7 +28,14 @@ import type {
   ArquitetoNota,
   ArquitetoSeta,
 } from '@sistemazero/core/creations/arquiteto-work'
-import { Instrumento, Instrumentos, LadoDaFerramenta } from '@sistemazero/ui/kids'
+import {
+  Ajuste,
+  Ajustes,
+  Botao,
+  Instrumento,
+  Instrumentos,
+  LadoDaFerramenta,
+} from '@sistemazero/ui/kids'
 import { RodapeDaFerramenta } from '@sistemazero/ui/kids/galeria'
 import { type JSX, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { COPY } from '../../../core/copy'
@@ -101,6 +108,7 @@ import { INVENTOR_QUADROS_MAX, impressaoParaConferir } from './inventor'
 import { Festa, useProntoDaFaixa } from './ProntoDaFaixa'
 import { useArquivoVetorial } from './useArquivoVetorial'
 import { useCamadasVetoriais } from './useCamadasVetoriais'
+import { useVerMexer } from './verMexer'
 
 type Tarefa = 'desenhar' | 'comparar' | 'conferir' | 'estados'
 type PainelDoArquiteto = 'decisoes' | 'versoes' | 'arquivo' | 'apoios' | 'atalhos'
@@ -511,6 +519,13 @@ function ArquitetoTela({
       )
   }
 
+  const verMexer = useVerMexer({
+    tocando,
+    onTocando: setTocando,
+    menosMovimento: apoios.menosMovimento,
+    onFala: fala,
+  })
+
   function trocarTarefa(next: Tarefa): void {
     setTarefa(next)
     setTocando(false)
@@ -761,14 +776,12 @@ function ArquitetoTela({
     tarefa !== 'desenhar' || tool === 'mao' ? null : (
       <div className="pin-inventor-carta">
         {tool === 'lapis' || tool === 'linha' || tool === 'apagar' || tool === 'caneta' ? (
-          <fieldset className="pin-inventor-segmentos" aria-label={COPY.construtor.grossura}>
+          <Ajustes nome={COPY.construtor.grossura}>
             {CONSTRUTOR_THICKNESS.map((item) => (
-              <button
+              <Ajuste
                 key={item.label}
-                type="button"
-                className="pin-inventor-segmento"
                 aria-label={item.label}
-                aria-pressed={grossura === item.width}
+                escolhido={grossura === item.width}
                 onClick={() => {
                   setGrossura(item.width)
                   armarTraco(cor, item.width)
@@ -778,20 +791,18 @@ function ArquitetoTela({
                   className="pin-faisca-ponto"
                   style={{ width: item.dot / 1.5, height: item.dot / 1.5, background: cor }}
                 />
-              </button>
+              </Ajuste>
             ))}
-          </fieldset>
+          </Ajustes>
         ) : null}
         {tool === 'formas' ? (
           <>
-            <fieldset className="pin-inventor-segmentos" aria-label={COPY.construtor.formas}>
+            <Ajustes nome={COPY.construtor.formas}>
               {FORMAS.filter((item) => liberada(item.tool)).map((item) => (
-                <button
+                <Ajuste
                   key={item.id}
-                  type="button"
-                  className="pin-inventor-segmento"
                   aria-label={COPY.construtor.forma[item.id]}
-                  aria-pressed={forma === item.id}
+                  escolhido={forma === item.id}
                   onClick={() => {
                     setForma(item.id)
                     if (item.tool === 'polygon') setPolygonSides(3)
@@ -799,72 +810,52 @@ function ArquitetoTela({
                   }}
                 >
                   <Traco d={item.d} size={18} />
-                </button>
+                </Ajuste>
               ))}
-            </fieldset>
-            <fieldset className="pin-inventor-segmentos" aria-label={COPY.construtor.comoFica}>
+            </Ajustes>
+            <Ajustes nome={COPY.construtor.comoFica}>
               {(['cheia', 'contorno', 'osDois'] as const).map((id) => (
-                <button
+                <Ajuste
                   key={id}
-                  type="button"
-                  className="pin-inventor-segmento"
-                  aria-pressed={preenchimento === id}
+                  escolhido={preenchimento === id}
                   onClick={() => {
                     setPreenchimento(id)
                     armarFormas(cor, id, grossura)
                   }}
                 >
                   {COPY.construtor.preenchimento[id]}
-                </button>
+                </Ajuste>
               ))}
-            </fieldset>
+            </Ajustes>
           </>
         ) : null}
         {tool === 'balde' ? (
-          <fieldset className="pin-inventor-segmentos" aria-label={COPY.construtor.baldePinta}>
+          <Ajustes nome={COPY.construtor.baldePinta}>
             {(['fundo', 'contorno'] as const).map((id) => (
-              <button
-                key={id}
-                type="button"
-                className="pin-inventor-segmento"
-                aria-pressed={balde === id}
-                onClick={() => setBalde(id)}
-              >
+              <Ajuste key={id} escolhido={balde === id} onClick={() => setBalde(id)}>
                 {COPY.construtor.baldeModo[id]}
-              </button>
+              </Ajuste>
             ))}
-          </fieldset>
+          </Ajustes>
         ) : null}
         {tool === 'degrade' ? (
-          <fieldset className="pin-inventor-segmentos" aria-label={A.degradeAria}>
+          <Ajustes nome={A.degradeAria}>
             {(['horizontal', 'vertical', 'radial'] as const).map((id) => (
-              <button
-                key={id}
-                type="button"
-                className="pin-inventor-segmento"
-                onClick={() => degrade(id)}
-              >
+              <Ajuste key={id} onClick={() => degrade(id)}>
                 {A.degradePresets[id]}
-              </button>
+              </Ajuste>
             ))}
-            <button type="button" className="pin-inventor-segmento" onClick={() => degrade(null)}>
-              {A.semDegrade}
-            </button>
-          </fieldset>
+            <Ajuste onClick={() => degrade(null)}>{A.semDegrade}</Ajuste>
+          </Ajustes>
         ) : null}
         {tool === 'misturar' ? (
-          <fieldset className="pin-inventor-segmentos" aria-label={A.misturarAria}>
+          <Ajustes nome={A.misturarAria}>
             {MISTURAS.map((id) => (
-              <button
-                key={id}
-                type="button"
-                className="pin-inventor-segmento"
-                onClick={() => misturar(id)}
-              >
+              <Ajuste key={id} onClick={() => misturar(id)}>
                 {A.misturar[id]}
-              </button>
+              </Ajuste>
             ))}
-          </fieldset>
+          </Ajustes>
         ) : null}
       </div>
     )
@@ -910,31 +901,24 @@ function ArquitetoTela({
       </Instrumentos>
       <div className="pin-faisca-centro pin-inventor-centro pin-arquiteto-centro">
         <div className="pin-inventor-palco-barra">
-          <fieldset className="pin-inventor-tarefas" aria-label={A.tarefa}>
+          <Ajustes juntos nome={A.tarefa}>
             {TAREFAS.map((item) => (
-              <button
+              <Ajuste
                 key={item.id}
-                type="button"
-                className="pin-inventor-tarefa"
-                aria-pressed={tarefa === item.id}
+                escolhido={tarefa === item.id}
                 onClick={() => trocarTarefa(item.id)}
               >
                 <Traco d={item.d} size={18} />
                 {A.tarefas[item.id]}
-              </button>
+              </Ajuste>
             ))}
-          </fieldset>
+          </Ajustes>
           <span className="pin-faisca-espaco" />
           {tarefa === 'desenhar' ? (
             <>
-              <button
-                type="button"
-                className="pin-construtor-mini"
-                aria-pressed={tercos}
-                onClick={() => setTercos(!tercos)}
-              >
+              <Ajuste escolhido={tercos} onClick={() => setTercos(!tercos)}>
                 {A.guiasEmTercos}
-              </button>
+              </Ajuste>
               <span className="pin-inventor-chip pin-inventor-dimensao" title={A.tamanhoDoQuadro}>
                 <span className="sr-only">{A.tamanhoDoQuadro}: </span>
                 {A.dimensao(quadro.width, quadro.height)}
@@ -942,25 +926,21 @@ function ArquitetoTela({
             </>
           ) : null}
           {tarefa === 'comparar' && versaoA ? (
-            <button
-              type="button"
-              className="pin-construtor-mini"
-              aria-pressed={testarJogo}
+            <Ajuste
+              escolhido={testarJogo}
               onClick={() => {
                 setTestarJogo(!testarJogo)
                 fala(testarJogo ? A.testarSaiu : A.testarFala, true)
               }}
             >
               {A.testarNoJogo}
-            </button>
+            </Ajuste>
           ) : null}
         </div>
         {estudo ? (
           <div className="pin-arquiteto-estudo" role="status">
             <span>{A.estudoFaixa(estudo.titulo)}</span>
-            <button type="button" className="pin-construtor-mini" onClick={sairDoEstudoAgora}>
-              {A.voltarAoDesenho}
-            </button>
+            <Ajuste onClick={sairDoEstudoAgora}>{A.voltarAoDesenho}</Ajuste>
           </div>
         ) : null}
         {novidade ? (
@@ -1026,6 +1006,7 @@ function ArquitetoTela({
             opcoesDeMuda={[]}
             max={INVENTOR_QUADROS_MAX}
             soQuadros
+            mexer={verMexer}
           />
         ) : null}
       </div>
@@ -1124,13 +1105,9 @@ function ArquitetoTela({
           acoes={
             <>
               <p className="pin-construtor-dica">{A.versoesNota}</p>
-              <button
-                type="button"
-                className="pin-construtor-botao pin-arquiteto-roxo"
-                onClick={alternativa}
-              >
+              <Botao papel="projeto" onClick={alternativa}>
                 {A.fazerAlternativa}
-              </button>
+              </Botao>
             </>
           }
         />

@@ -972,9 +972,7 @@ function CascaDoPixel({
         {estudo ? (
           <div className="pin-arquiteto-estudo" role="status">
             <span>{A.estudoFaixa(estudo.titulo)}</span>
-            <button type="button" className="pin-construtor-mini" onClick={sairDoEstudoAgora}>
-              {A.voltarAoDesenho}
-            </button>
+            <Ajuste onClick={sairDoEstudoAgora}>{A.voltarAoDesenho}</Ajuste>
           </div>
         ) : null}
         <div ref={folhaRef} className="pin-faisca-folha pin-pixel-folha">

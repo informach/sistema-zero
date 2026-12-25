@@ -19,7 +19,7 @@ import {
   type ApoioDaFerramenta,
   ApoiosDaFerramenta,
 } from '@sistemazero/ui/creator-presentation-controls'
-import { PainelDaFerramenta } from '@sistemazero/ui/kids'
+import { Ajuste, Botao, PainelDaFerramenta } from '@sistemazero/ui/kids'
 import { type JSX, useEffect, useMemo, useState } from 'react'
 import { colorNameFor } from '../../../../core/colorName'
 import type { PintaBitmap, PixelLayeredAsset } from '../../../../core/project'
@@ -123,11 +123,9 @@ export function CorpoDosContextos({
       <p className="pin-construtor-dica">{P.contextosIntro}</p>
       <fieldset className="pin-pixel-segmentos" aria-label={P.contextoEscolhido}>
         {lista.map((item) => (
-          <button
+          <Ajuste
             key={item}
-            type="button"
-            className="pin-construtor-mini"
-            aria-pressed={contexto === item}
+            escolhido={contexto === item}
             data-contexto={item}
             onClick={() => {
               setEscolhido(item)
@@ -135,7 +133,7 @@ export function CorpoDosContextos({
             }}
           >
             {P.contexto[item]}
-          </button>
+          </Ajuste>
         ))}
       </fieldset>
       <div
@@ -301,22 +299,18 @@ function CriteriosDoPixel({
                 {C.evidencia} {criterio.evidencia || C.aindaNaoOlhei}
               </span>
               <div className="pin-construtor-linha">
-                <button
-                  type="button"
-                  className="pin-construtor-mini"
+                <Ajuste
                   aria-label={`${estado === 'mudou' ? C.conferirDeNovoBotao : C.marcarConferido}: ${criterio.nome}`}
                   onClick={() => void marcar(criterio.id, null)}
                 >
                   {estado === 'mudou' ? C.conferirDeNovoBotao : C.marcarConferido}
-                </button>
-                <button
-                  type="button"
-                  className="pin-construtor-mini"
+                </Ajuste>
+                <Ajuste
                   aria-label={`${C.naoPassouBotao}: ${criterio.nome}`}
                   onClick={() => void marcar(criterio.id, false)}
                 >
                   {C.naoPassouBotao}
-                </button>
+                </Ajuste>
               </div>
             </li>
           )
@@ -325,14 +319,12 @@ function CriteriosDoPixel({
       {sugestoes.length > 0 && criterios.length < ARQUITETO_WORK_LIMITS.criterios ? (
         <fieldset className="pin-pixel-segmentos" aria-label={C.sugestoes}>
           {sugestoes.map((item) => (
-            <button
+            <Ajuste
               key={item.nome}
-              type="button"
-              className="pin-construtor-mini"
               onClick={() => criar(item.nome, item.contexto as ContextoDoPixel)}
             >
               {item.nome}
-            </button>
+            </Ajuste>
           ))}
         </fieldset>
       ) : null}
@@ -360,13 +352,9 @@ function CriteriosDoPixel({
           ))}
         </select>
       </label>
-      <button
-        type="button"
-        className="pin-construtor-botao"
-        onClick={() => criar(nome, contextoNovo || null)}
-      >
+      <Botao papel="projeto" onClick={() => criar(nome, contextoNovo || null)}>
         {C.guardarCriterio}
-      </button>
+      </Botao>
     </section>
   )
 }
@@ -449,9 +437,9 @@ export function PainelDecisoes({
       {campo(P.decidi, decidi, setDecidi)}
       {campo(P.vi, vi, setVi)}
       {campo(P.aberto, aberto, setAberto)}
-      <button type="button" className="pin-construtor-botao" onClick={guardar}>
+      <Botao papel="projeto" onClick={guardar}>
         {P.guardarDecisao}
-      </button>
+      </Botao>
     </PainelDaFerramenta>
   )
 }
@@ -511,9 +499,7 @@ export function CorComNome({
           />
         </label>
       </div>
-      <button type="button" className="pin-construtor-mini" onClick={guardar}>
-        {P.guardarNome}
-      </button>
+      <Ajuste onClick={guardar}>{P.guardarNome}</Ajuste>
     </section>
   )
 }

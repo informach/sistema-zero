@@ -16,7 +16,13 @@ import {
   type ArquitetoWork,
 } from '@sistemazero/core/creations/arquiteto-work'
 import { ApoiosDaFerramenta } from '@sistemazero/ui/creator-presentation-controls'
-import { PAINEIS_DA_FERRAMENTA, PainelDaFerramenta } from '@sistemazero/ui/kids'
+import {
+  Ajuste,
+  Ajustes,
+  Botao,
+  PAINEIS_DA_FERRAMENTA,
+  PainelDaFerramenta,
+} from '@sistemazero/ui/kids'
 import { type JSX, useState } from 'react'
 import { COPY } from '../../../core/copy'
 import type { PintaHostAdapter } from '../../../core/types'
@@ -168,14 +174,9 @@ export function PainelDecisoes({
       <div className="pin-construtor-linha">
         <p className="pin-faisca-rotulo">{C.diario}</p>
         <span className="pin-faisca-espaco" />
-        <button
-          type="button"
-          className="pin-construtor-mini"
-          aria-expanded={aberto}
-          onClick={() => setAberto(!aberto)}
-        >
+        <Ajuste aria-expanded={aberto} onClick={() => setAberto(!aberto)}>
           {C.novaDecisao}
-        </button>
+        </Ajuste>
       </div>
       {aberto ? (
         <div className="pin-arquiteto-form">
@@ -241,9 +242,9 @@ export function PainelDecisoes({
             />
           </label>
           <div className="pin-construtor-linha">
-            <button type="button" className="pin-construtor-botao" onClick={guardarDecisao}>
+            <Botao papel="projeto" onClick={guardarDecisao}>
               {C.guardar}
-            </button>
+            </Botao>
             {renderVoiceInput ? renderVoiceInput({ rotulo: C.falarDecisao, onTexto: ouvir }) : null}
           </div>
         </div>
@@ -307,20 +308,11 @@ export function PainelDecisoes({
             }}
           />
         </label>
-        <button
-          type="button"
-          className="pin-construtor-botao"
-          aria-label={C.guardarPendenciaAria}
-          onClick={guardarPendencia}
-        >
+        <Botao papel="projeto" aria-label={C.guardarPendenciaAria} onClick={guardarPendencia}>
           {C.guardarPendencia}
-        </button>
+        </Botao>
       </div>
-      {partesDoPlano.length > 0 ? (
-        <button type="button" className="pin-construtor-mini" onClick={trazerDoPlano}>
-          {C.trazerDoPlano}
-        </button>
-      ) : null}
+      {partesDoPlano.length > 0 ? <Ajuste onClick={trazerDoPlano}>{C.trazerDoPlano}</Ajuste> : null}
     </PainelDaFerramenta>
   )
 }
@@ -400,19 +392,13 @@ export function PainelArquivoDoArquiteto({
           ))}
         </ul>
       )}
-      <fieldset className="pin-inventor-segmentos" aria-label={C.tipoDaReferencia}>
+      <Ajustes colunas="linha" nome={C.tipoDaReferencia}>
         {ARQUITETO_REFERENCIA_TIPOS.map((id) => (
-          <button
-            key={id}
-            type="button"
-            className="pin-inventor-segmento"
-            aria-pressed={tipo === id}
-            onClick={() => setTipo(id)}
-          >
+          <Ajuste key={id} escolhido={tipo === id} onClick={() => setTipo(id)}>
             {C.tipos[id]}
-          </button>
+          </Ajuste>
         ))}
-      </fieldset>
+      </Ajustes>
       <label className="pin-construtor-campo">
         <span className="sr-only">{C.nomeDaReferencia}</span>
         <input
@@ -437,36 +423,26 @@ export function PainelArquivoDoArquiteto({
             }}
           />
         </label>
-        <button type="button" className="pin-construtor-botao" onClick={guardar}>
+        <Botao papel="projeto" onClick={guardar}>
           {C.guardar}
-        </button>
+        </Botao>
       </div>
       {onBaixar ? (
-        <button
-          type="button"
-          className="pin-construtor-mini pin-inventor-arquivo"
-          disabled={ocupado}
-          onClick={onBaixar}
-        >
+        <Ajuste className="pin-inventor-arquivo" disabled={ocupado} onClick={onBaixar}>
           {I.baixarEditavel} <span>.pinta.json · {tamanho}</span>
-        </button>
+        </Ajuste>
       ) : null}
       {onImagem ? (
         <>
-          <button
-            type="button"
-            className="pin-construtor-mini pin-inventor-arquivo"
-            disabled={ocupado}
-            onClick={onImagem}
-          >
+          <Ajuste className="pin-inventor-arquivo" disabled={ocupado} onClick={onImagem}>
             {I.exportarImagem} <span>PNG · {dimensao}</span>
-          </button>
+          </Ajuste>
           <p className="pin-construtor-dica">{I.imagemNota}</p>
         </>
       ) : null}
       {onTrazer ? (
         <>
-          <label className="pin-construtor-mini pin-inventor-arquivo pin-inventor-trazer">
+          <label className="kz-ajuste pin-inventor-arquivo pin-inventor-trazer">
             {I.trazerDeVolta}
             <input
               type="file"

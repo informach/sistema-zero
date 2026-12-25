@@ -395,6 +395,21 @@ describe('as tarefas', () => {
     await esperar(() => expect(xDoQuadro3()).toBe(40))
   })
 
+  test('Estados: Ver mexer e Papel de seda ficam na fila de quadros', async () => {
+    await abrir(guardia())
+    fireEvent.click(tarefas().getByRole('button', { name: A.tarefas.estados }))
+    const fila = within(screen.getByRole('region', { name: COPY.construtor.quadros }))
+    const seda = fila.getByRole('button', { name: COPY.construtor.papelDeSeda })
+    const antes = seda.getAttribute('aria-pressed')
+    fireEvent.click(seda)
+    expect(seda.getAttribute('aria-pressed')).not.toBe(antes)
+    fireEvent.click(fila.getByRole('button', { name: COPY.inventor.verMexer }))
+    expect(screen.queryByRole('img', { name: COPY.explorador.verMexer }) !== null).toBe(true)
+    // Trocar de tarefa para o desenho.
+    fireEvent.click(tarefas().getByRole('button', { name: A.tarefas.desenhar }))
+    expect(screen.queryByRole('img', { name: COPY.explorador.verMexer }) === null).toBe(true)
+  })
+
   test('Estados: a seta vai para o documento num commit; um Desfazer a tira', async () => {
     await abrir(guardiaComEstados())
     fireEvent.click(tarefas().getByRole('button', { name: A.tarefas.estados }))

@@ -18,7 +18,7 @@ import {
   type VisionarioBate,
   type VisionarioWork,
 } from '@sistemazero/core/creations/visionario-work'
-import { Caixinha } from '@sistemazero/ui/kids'
+import { Ajuste, Ajustes, Botao, Caixinha } from '@sistemazero/ui/kids'
 import { type JSX, useEffect, useMemo, useState } from 'react'
 import type { VectorShape } from '../../../vector/model'
 import { VectorFrameSvg } from '../../../vector/VectorFrameSvg'
@@ -59,19 +59,13 @@ export function FaseDoDesenhoBloco({
   const prototipo = fase === 'prototipo'
   return (
     <div className="pin-inventor-bloco pin-visionario-fase" data-fase={fase}>
-      <fieldset className="pin-inventor-segmentos" aria-label={V.faseAria}>
+      <Ajustes colunas="linha" nome={V.faseAria}>
         {(['prototipo', 'arte'] as const).map((id) => (
-          <button
-            key={id}
-            type="button"
-            className="pin-inventor-segmento"
-            aria-pressed={fase === id}
-            onClick={() => onFase(id)}
-          >
+          <Ajuste key={id} escolhido={fase === id} onClick={() => onFase(id)}>
             {V.fases[id]}
-          </button>
+          </Ajuste>
         ))}
-      </fieldset>
+      </Ajustes>
       <div className="pin-visionario-cartao" data-fase={fase}>
         <p className="pin-faisca-rotulo">{prototipo ? V.prototipoVerificar : V.fases.arte}</p>
         {prototipo ? (
@@ -94,25 +88,13 @@ export function FaseDoDesenhoBloco({
         <div className="pin-construtor-linha">
           {prototipo ? (
             <>
-              <button
-                type="button"
-                className="pin-construtor-botao pin-arquiteto-roxo"
-                onClick={() => onFase('arte')}
-              >
+              <Botao papel="projeto" onClick={() => onFase('arte')}>
                 {V.passarParaArte}
-              </button>
-              <button type="button" className="pin-construtor-mini" onClick={onVerTestes}>
-                {V.verOsTestes}
-              </button>
+              </Botao>
+              <Ajuste onClick={onVerTestes}>{V.verOsTestes}</Ajuste>
             </>
           ) : (
-            <button
-              type="button"
-              className="pin-construtor-mini"
-              onClick={() => onFase('prototipo')}
-            >
-              {V.voltarAoPrototipo}
-            </button>
+            <Ajuste onClick={() => onFase('prototipo')}>{V.voltarAoPrototipo}</Ajuste>
           )}
         </div>
       </div>
@@ -176,9 +158,8 @@ export function AlinharEDistribuir({
   return (
     <div className="pin-inventor-bloco pin-visionario-composicao">
       <p className="pin-faisca-rotulo">{V.composicao}</p>
-      <button
-        type="button"
-        className="pin-construtor-mini pin-visionario-alinhar"
+      <Ajuste
+        className="pin-visionario-alinhar"
         aria-expanded={aberto}
         onClick={() => {
           setAberto(!aberto)
@@ -192,32 +173,21 @@ export function AlinharEDistribuir({
             <span className="sr-only">{V.novaNestaFaixaSr}</span>
           </>
         ) : null}
-      </button>
+      </Ajuste>
       {aberto ? (
         <>
           <fieldset className="pin-visionario-grade" aria-label={V.alinharAria}>
             {BORDAS.map((borda) => (
-              <button
-                key={borda}
-                type="button"
-                className="pin-construtor-mini"
-                onClick={() => onAlinhar(borda)}
-              >
+              <Ajuste key={borda} onClick={() => onAlinhar(borda)}>
                 {V.alinhar[borda]}
-              </button>
+              </Ajuste>
             ))}
           </fieldset>
           <fieldset className="pin-visionario-grade" aria-label={V.distribuirAria}>
             {(['horizontal', 'vertical'] as const).map((eixo) => (
-              <button
-                key={eixo}
-                type="button"
-                className="pin-construtor-mini"
-                aria-disabled={!podeDistribuir}
-                onClick={() => onDistribuir(eixo)}
-              >
+              <Ajuste key={eixo} aria-disabled={!podeDistribuir} onClick={() => onDistribuir(eixo)}>
                 {V.distribuir[eixo]}
-              </button>
+              </Ajuste>
             ))}
           </fieldset>
           <p className="pin-construtor-dica">{V.alinharNota}</p>
@@ -241,19 +211,13 @@ export function SubabasDoTestar({
   onSub: (sub: SubDoTestar) => void
 }): JSX.Element {
   return (
-    <fieldset className="pin-inventor-segmentos pin-visionario-subs" aria-label={V.subsAria}>
+    <Ajustes juntos nome={V.subsAria}>
       {subs.map((id) => (
-        <button
-          key={id}
-          type="button"
-          className="pin-inventor-segmento"
-          aria-pressed={sub === id}
-          onClick={() => onSub(id)}
-        >
+        <Ajuste key={id} escolhido={sub === id} onClick={() => onSub(id)}>
           {V.subs[id]}
-        </button>
+        </Ajuste>
       ))}
-    </fieldset>
+    </Ajustes>
   )
 }
 
@@ -392,14 +356,13 @@ export function ColunaPessoas<A extends DocumentoDaFaixa>({
           </Caixinha>
         ))}
         <p className="pin-construtor-dica">{V.preparoNota}</p>
-        <button
-          type="button"
-          className="pin-construtor-botao pin-visionario-azul"
+        <Botao
+          papel="projeto"
           aria-disabled={!liberado || mostrar === 'mostrando'}
           onClick={onMostrar}
         >
           {mostrar === 'escondido' ? V.mostrarDeNovo : V.mostrar}
-        </button>
+        </Botao>
       </div>
       <div className="pin-inventor-bloco">
         <label className="pin-construtor-campo pin-arquiteto-campo">
@@ -412,30 +375,19 @@ export function ColunaPessoas<A extends DocumentoDaFaixa>({
             onChange={(event) => setRascunho(event.target.value)}
           />
         </label>
-        <button
-          type="button"
-          className="pin-construtor-mini"
-          onClick={() => onIntencao(rascunho)}
-          disabled={rascunho.trim() === intencao}
-        >
+        <Ajuste onClick={() => onIntencao(rascunho)} disabled={rascunho.trim() === intencao}>
           {V.guardarIntencao}
-        </button>
+        </Ajuste>
       </div>
       <div className="pin-inventor-bloco">
         <p className="pin-faisca-rotulo">{V.comoPerguntar}</p>
-        <fieldset className="pin-inventor-segmentos" aria-label={V.perguntaAria}>
+        <Ajustes colunas="linha" nome={V.perguntaAria}>
           {(['aberta', 'tarefa', 'escrita'] as const).map((id) => (
-            <button
-              key={id}
-              type="button"
-              className="pin-inventor-segmento"
-              aria-pressed={jeito === id}
-              onClick={() => setJeito(id)}
-            >
+            <Ajuste key={id} escolhido={jeito === id} onClick={() => setJeito(id)}>
               {V.perguntas[id]}
-            </button>
+            </Ajuste>
           ))}
-        </fieldset>
+        </Ajustes>
         {jeito === 'aberta' ? (
           <>
             <p className="pin-visionario-pergunta">{V.perguntaAberta}</p>
@@ -476,14 +428,9 @@ export function ColunaPessoas<A extends DocumentoDaFaixa>({
         <div className="pin-construtor-linha">
           <p className="pin-faisca-rotulo">{V.oQueEntenderam}</p>
           <span className="pin-faisca-espaco" />
-          <button
-            type="button"
-            className="pin-construtor-mini"
-            aria-expanded={form}
-            onClick={() => setForm(!form)}
-          >
+          <Ajuste aria-expanded={form} onClick={() => setForm(!form)}>
             {V.novoRegistro}
-          </button>
+          </Ajuste>
         </div>
         {form ? (
           <div className="pin-arquiteto-form">
@@ -507,19 +454,13 @@ export function ColunaPessoas<A extends DocumentoDaFaixa>({
                 onChange={(event) => setEntendeu(event.target.value)}
               />
             </label>
-            <fieldset className="pin-inventor-segmentos" aria-label={V.bateu}>
+            <Ajustes colunas="linha" nome={V.bateu}>
               {VISIONARIO_BATE.map((id) => (
-                <button
-                  key={id}
-                  type="button"
-                  className="pin-inventor-segmento"
-                  aria-pressed={bate === id}
-                  onClick={() => setBate(id)}
-                >
+                <Ajuste key={id} escolhido={bate === id} onClick={() => setBate(id)}>
                   {V.bate[id]}
-                </button>
+                </Ajuste>
               ))}
-            </fieldset>
+            </Ajustes>
             <label className="pin-construtor-campo pin-arquiteto-campo">
               <span>{V.barreira}</span>
               <input
@@ -547,9 +488,9 @@ export function ColunaPessoas<A extends DocumentoDaFaixa>({
                 </select>
               </label>
             ) : null}
-            <button type="button" className="pin-construtor-botao" onClick={guardar}>
+            <Botao papel="projeto" onClick={guardar}>
               {V.guardarRegistro}
-            </button>
+            </Botao>
           </div>
         ) : null}
         {testes.length === 0 ? (
@@ -594,14 +535,9 @@ export function ColunaPessoas<A extends DocumentoDaFaixa>({
         </p>
         <p className="pin-construtor-dica">{V.semDadoPessoal}</p>
         <p className="pin-construtor-dica">{V.poucosTestes}</p>
-        <button
-          type="button"
-          className="pin-construtor-botao pin-arquiteto-roxo"
-          aria-disabled={testes.length === 0}
-          onClick={onVirarDecisao}
-        >
+        <Botao papel="projeto" aria-disabled={testes.length === 0} onClick={onVirarDecisao}>
           {V.virarDecisao}
-        </button>
+        </Botao>
       </div>
     </>
   )
@@ -683,9 +619,9 @@ export function ColunaCusto({
         ) : onSimplificar ? (
           <>
             <p className="pin-construtor-dica">{V.simplificarNota}</p>
-            <button type="button" className="pin-construtor-botao" onClick={onSimplificar}>
+            <Botao papel="projeto" onClick={onSimplificar}>
               {V.simplificar}
-            </button>
+            </Botao>
           </>
         ) : null}
       </div>
@@ -747,14 +683,9 @@ export function IntencaoDoEstado<
         />
       </label>
       <p className="pin-construtor-dica">{V.intencaoDoEstadoNota(ativa.fps)}</p>
-      <button
-        type="button"
-        className="pin-construtor-mini"
-        disabled={texto.trim() === guardada}
-        onClick={guardar}
-      >
+      <Ajuste disabled={texto.trim() === guardada} onClick={guardar}>
         {V.guardarIntencao}
-      </button>
+      </Ajuste>
     </div>
   )
 }

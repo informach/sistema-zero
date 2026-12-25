@@ -8,6 +8,7 @@
  * ⚠️ Nomes de cor, de critério, de estado e de versão são texto da criança: a dica que os leva vai
  * com `fixa: false` (nunca para a voz da plataforma).
  */
+
 import {
   ARQUITETO_WORK_LIMITS,
   type ArquitetoContexto,
@@ -15,6 +16,8 @@ import {
   type ArquitetoSeta,
   type ArquitetoWork,
 } from '@sistemazero/core/creations/arquiteto-work'
+import { Ajuste, Ajustes, Botao } from '@sistemazero/ui/kids'
+import { X } from 'lucide-react'
 import { type JSX, useState } from 'react'
 import { addAnimation, renameAnimation } from '../../../animation/frames'
 import type { PintaVectorVersion, VectorFrame, VectorSpriteAsset } from '../../../core/project'
@@ -207,9 +210,7 @@ export function CoresDoProjeto({
             </li>
           ))}
         </ul>
-        <button
-          type="button"
-          className="pin-construtor-mini"
+        <Ajuste
           aria-expanded={nomeando === 'cor'}
           onClick={() => setNomeando(nomeando === 'cor' ? null : 'cor')}
         >
@@ -218,36 +219,27 @@ export function CoresDoProjeto({
             style={{ background: cor }}
           />
           {C.novaCor}
-        </button>
-        <fieldset className="pin-inventor-segmentos" aria-label={C.variacaoAria}>
-          <button
-            type="button"
-            className="pin-inventor-segmento"
-            aria-pressed={!work.variacao}
-            onClick={() => variacao(null, C.variacaoBase)}
-          >
+        </Ajuste>
+        <Ajustes colunas="linha" nome={C.variacaoAria}>
+          <Ajuste escolhido={!work.variacao} onClick={() => variacao(null, C.variacaoBase)}>
             {C.variacaoBase}
-          </button>
+          </Ajuste>
           {variacoes.map((item) => (
-            <button
+            <Ajuste
               key={item.id}
-              type="button"
-              className="pin-inventor-segmento"
-              aria-pressed={work.variacao === item.id}
+              escolhido={work.variacao === item.id}
               onClick={() => variacao(item.id, item.nome)}
             >
               {item.nome}
-            </button>
+            </Ajuste>
           ))}
-          <button
-            type="button"
-            className="pin-inventor-segmento"
+          <Ajuste
             aria-expanded={nomeando === 'variacao'}
             onClick={() => setNomeando(nomeando === 'variacao' ? null : 'variacao')}
           >
             {C.novaVariacao}
-          </button>
-        </fieldset>
+          </Ajuste>
+        </Ajustes>
       </div>
       <p className="pin-construtor-dica pin-arquiteto-cores__nota">{C.coresNota}</p>
       {nomeando ? (
@@ -265,9 +257,9 @@ export function CoresDoProjeto({
               }}
             />
           </label>
-          <button type="button" className="pin-construtor-botao" onClick={guardar}>
+          <Botao papel="projeto" onClick={guardar}>
             {C.guardarCor}
-          </button>
+          </Botao>
         </div>
       ) : null}
       {emTroca ? (
@@ -337,13 +329,9 @@ export function PalcoComparar({
       <div className="pin-arquiteto-vazio">
         <p className="pin-construtor-dica">{C.semAlternativa}</p>
         {onFazer ? (
-          <button
-            type="button"
-            className="pin-construtor-botao pin-arquiteto-roxo"
-            onClick={onFazer}
-          >
+          <Botao papel="projeto" onClick={onFazer}>
             {C.fazerAlternativa}
-          </button>
+          </Botao>
         ) : null}
       </div>
     )
@@ -474,25 +462,17 @@ export function ColunaComparar({
       </div>
       {!temAlternativa ? (
         onFazer ? (
-          <button
-            type="button"
-            className="pin-construtor-botao pin-arquiteto-roxo"
-            onClick={onFazer}
-          >
+          <Botao papel="projeto" onClick={onFazer}>
             {C.fazerAlternativa}
-          </button>
+          </Botao>
         ) : null
       ) : criterios.length === 0 ? (
         <div className="pin-inventor-bloco">
           <p className="pin-faisca-rotulo">{C.criteriosDaComparacao}</p>
           <p className="pin-construtor-dica">{C.semCriterios}</p>
-          <button
-            type="button"
-            className="pin-construtor-botao pin-arquiteto-roxo"
-            onClick={onCriarCriterio}
-          >
+          <Botao papel="projeto" onClick={onCriarCriterio}>
             {C.novoCriterio}
-          </button>
+          </Botao>
         </div>
       ) : (
         <>
@@ -528,18 +508,15 @@ export function ColunaComparar({
               {C.placar(placar.a, placar.b, placar.e, placar.faltam)}
             </p>
             <p className="pin-construtor-dica">{nota}</p>
-            <button
-              type="button"
-              className="pin-construtor-botao pin-arquiteto-roxo"
+            <Botao
+              papel="projeto"
               disabled={!empate && !pode}
               onClick={empate ? onCriarCriterio : onFicar}
             >
               {empate ? C.novoCriterio : botao}
-            </button>
+            </Botao>
           </div>
-          <button type="button" className="pin-construtor-mini" onClick={onContraexemplo}>
-            {C.contraexemplo}
-          </button>
+          <Ajuste onClick={onContraexemplo}>{C.contraexemplo}</Ajuste>
         </>
       )}
     </>
@@ -732,11 +709,9 @@ export function ColunaConferir({
                   {estado === 'hipotese' ? C.aindaNaoOlhei : criterio.evidencia}
                 </p>
                 <div className="pin-construtor-linha">
-                  <button
-                    type="button"
-                    className="pin-construtor-mini"
+                  <Ajuste
                     aria-label={`${estado === 'mudou' ? C.conferirDeNovoBotao : C.marcarConferido}: ${criterio.nome}`}
-                    aria-pressed={estado === 'conferido'}
+                    escolhido={estado === 'conferido'}
                     onClick={() => onMarcar(criterio.id, medido ? null : true)}
                   >
                     {estado === 'conferido'
@@ -744,17 +719,15 @@ export function ColunaConferir({
                       : estado === 'mudou'
                         ? C.conferirDeNovoBotao
                         : C.marcarConferido}
-                  </button>
+                  </Ajuste>
                   {medido ? null : (
-                    <button
-                      type="button"
-                      className="pin-construtor-mini"
+                    <Ajuste
                       aria-label={`${C.naoPassouBotao}: ${criterio.nome}`}
-                      aria-pressed={estado === 'naoPassou'}
+                      escolhido={estado === 'naoPassou'}
                       onClick={() => onMarcar(criterio.id, false)}
                     >
                       {C.naoPassouBotao}
-                    </button>
+                    </Ajuste>
                   )}
                 </div>
               </li>
@@ -808,23 +781,22 @@ export function ColunaConferir({
               ))}
             </select>
           </label>
-          <button type="button" className="pin-construtor-botao" onClick={guardar}>
+          <Botao papel="projeto" onClick={guardar}>
             {C.guardarCriterio}
-          </button>
+          </Botao>
         </div>
       </div>
       {usar ? (
         <div className="pin-inventor-bloco">
           <p className="pin-construtor-dica">{C.usarNota}</p>
-          <button
-            type="button"
-            className="pin-construtor-botao pin-construtor-botao--verde pin-inventor-usar"
+          <Botao
+            papel="terminar"
             aria-disabled={!usar.liberado || usar.usando}
             aria-busy={usar.usando}
             onClick={usar.onUsar}
           >
             {C.usarNoJogo}
-          </button>
+          </Botao>
         </div>
       ) : null}
     </>
@@ -955,9 +927,9 @@ export function ColunaEstados({
               }}
             />
           </label>
-          <button type="button" className="pin-construtor-botao" onClick={novoEstado}>
+          <Botao papel="projeto" onClick={novoEstado}>
             {C.novoEstado}
-          </button>
+          </Botao>
         </div>
         <p className="pin-construtor-dica">{C.estadosNota}</p>
       </div>
@@ -976,14 +948,12 @@ export function ColunaEstados({
               <span>{nomeDe(seta.para)}</span>
               <span className="pin-faisca-espaco" />
               <span className="pin-arquiteto-seta__quando">{seta.quando}</span>
-              <button
-                type="button"
-                className="pin-construtor-mini"
-                aria-label={C.tirarSeta}
+              <Ajuste
+                jeito="so-desenho"
+                desenho={<X aria-hidden="true" />}
+                nome={C.tirarSeta}
                 onClick={() => tirarSeta(seta.id)}
-              >
-                ×
-              </button>
+              />
             </li>
           ))}
         </ul>
@@ -1029,9 +999,9 @@ export function ColunaEstados({
                 onChange={(event) => setQuando(event.target.value)}
               />
             </label>
-            <button type="button" className="pin-construtor-botao" onClick={guardarSeta}>
+            <Botao papel="projeto" onClick={guardarSeta}>
               {C.guardarSeta}
-            </button>
+            </Botao>
           </div>
         ) : null}
         <p className="pin-construtor-dica">{C.setasNota}</p>
@@ -1053,17 +1023,11 @@ export function ColunaEstados({
           {primeiroSalto !== null ? (
             <div className="pin-construtor-linha pin-inventor-quebra">
               {aSuavizar !== null ? (
-                <button type="button" className="pin-construtor-mini" onClick={suavizar}>
-                  {C.suavizar(aSuavizar + 1)}
-                </button>
+                <Ajuste onClick={suavizar}>{C.suavizar(aSuavizar + 1)}</Ajuste>
               ) : null}
-              <button
-                type="button"
-                className="pin-construtor-mini"
-                onClick={() => session.getState().selectFrame((primeiroSalto + 1) % total)}
-              >
+              <Ajuste onClick={() => session.getState().selectFrame((primeiroSalto + 1) % total)}>
                 {C.irAoSalto(((primeiroSalto + 1) % total) + 1)}
-              </button>
+              </Ajuste>
             </div>
           ) : null}
         </div>
@@ -1110,14 +1074,12 @@ export function CartaNova({
           {C.novaNestaFaixa}
         </span>
         <span className="pin-faisca-espaco" />
-        <button
-          type="button"
-          className="pin-construtor-mini"
-          aria-label={C.fechar}
+        <Ajuste
+          jeito="so-desenho"
+          desenho={<X aria-hidden="true" />}
+          nome={C.fechar}
           onClick={onFechar}
-        >
-          ×
-        </button>
+        />
       </div>
       <p className="pin-arquiteto-nova__titulo">{info.titulo}</p>
       <p className="pin-faisca-rotulo">{C.oQueFaz}</p>
@@ -1126,17 +1088,11 @@ export function CartaNova({
       <p className="pin-arquiteto-nova__texto">{info.quando}</p>
       <div className="pin-construtor-linha">
         {podeEstudar ? (
-          <button
-            type="button"
-            className="pin-construtor-botao pin-arquiteto-verde"
-            onClick={onExperimentar}
-          >
+          <Botao papel="projeto" onClick={onExperimentar}>
             {C.experimentar}
-          </button>
+          </Botao>
         ) : null}
-        <button type="button" className="pin-construtor-mini" onClick={onUsar}>
-          {C.usarNoDesenho}
-        </button>
+        <Ajuste onClick={onUsar}>{C.usarNoDesenho}</Ajuste>
       </div>
     </section>
   )

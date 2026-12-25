@@ -10,7 +10,9 @@
  * - "Ver mexer" toca os quadros por cima da folha (`PixelTocador`, o relógio da prévia). Com "menos
  *   movimento" (o apoio da plataforma ou o do aparelho) não toca: cada toque mostra o seguinte.
  */
+
 import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
+import { Ajuste } from '@sistemazero/ui/kids'
 import { type JSX, useEffect, useMemo, useState } from 'react'
 import { addAnimation, duplicateFrame, renameAnimation } from '../../../../animation/frames'
 import { useAnimationPlayer } from '../../../../animation/player'
@@ -219,10 +221,9 @@ export function PixelEstados({ onFala }: { onFala: (texto: string) => void }): J
             className="pin-pixel-item"
             data-ativa={item.id === animation.id || undefined}
           >
-            <button
-              type="button"
-              className="pin-construtor-mini pin-pixel-escolher"
-              aria-pressed={item.id === animation.id}
+            <Ajuste
+              className="pin-pixel-escolher"
+              escolhido={item.id === animation.id}
               aria-label={P.escolherEstado}
               onClick={() => {
                 session.getState().selectAnimation(item.id)
@@ -230,7 +231,7 @@ export function PixelEstados({ onFala }: { onFala: (texto: string) => void }): J
               }}
             >
               <IconeTocar tocando={false} />
-            </button>
+            </Ajuste>
             <label className="pin-construtor-campo">
               <span className="sr-only">{P.estadoNome}</span>
               <input
@@ -249,10 +250,10 @@ export function PixelEstados({ onFala }: { onFala: (texto: string) => void }): J
           </li>
         ))}
       </ul>
-      <button type="button" className="pin-construtor-mini" onClick={novoEstado}>
+      <Ajuste onClick={novoEstado}>
         <IconeMais />
         {P.novoEstado}
-      </button>
+      </Ajuste>
     </section>
   )
 }

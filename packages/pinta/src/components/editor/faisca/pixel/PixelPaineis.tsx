@@ -17,7 +17,7 @@ import {
   inventorCheckState,
   nextInventorPartState,
 } from '@sistemazero/core/creations/inventor-work'
-import { PainelDaFerramenta } from '@sistemazero/ui/kids'
+import { Ajuste, Botao, PainelDaFerramenta } from '@sistemazero/ui/kids'
 import { type JSX, useEffect, useState } from 'react'
 import { COPY } from '../../../../core/copy'
 import type { PintaBitmap, PixelLayeredAsset } from '../../../../core/project'
@@ -105,9 +105,8 @@ export function PainelPlanoDoPixel({
           const estado = COPY.inventor.estadoDaParte[parte.state]
           return (
             <li key={parte.id} className="pin-pixel-item">
-              <button
-                type="button"
-                className="pin-construtor-mini pin-pixel-parte"
+              <Ajuste
+                className="pin-pixel-parte"
                 data-estado={parte.state}
                 aria-label={P.planoParte(parte.name, estado)}
                 onClick={() => passar(parte)}
@@ -116,7 +115,7 @@ export function PainelPlanoDoPixel({
                 <span className="pin-pixel-chip" data-estado={parte.state}>
                   {estado}
                 </span>
-              </button>
+              </Ajuste>
             </li>
           )
         })}
@@ -135,9 +134,7 @@ export function PainelPlanoDoPixel({
             }}
           />
         </label>
-        <button type="button" className="pin-construtor-mini" onClick={adicionar}>
-          {P.planoPor}
-        </button>
+        <Ajuste onClick={adicionar}>{P.planoPor}</Ajuste>
       </div>
     </PainelDaFerramenta>
   )
@@ -223,15 +220,9 @@ export function PainelConferirDoPixel({
       <p className="pin-construtor-dica">{C.conferirIntro}</p>
       <fieldset className="pin-pixel-segmentos" aria-label={P.fundoDaFase}>
         {(['dia', 'noite'] as const).map((item) => (
-          <button
-            key={item}
-            type="button"
-            className="pin-construtor-mini"
-            aria-pressed={fundo === item}
-            onClick={() => setFundo(item)}
-          >
+          <Ajuste key={item} escolhido={fundo === item} onClick={() => setFundo(item)}>
             {item === 'dia' ? P.dia : P.noite}
-          </button>
+          </Ajuste>
         ))}
       </fieldset>
       <PixelImagem
@@ -259,29 +250,18 @@ export function PainelConferirDoPixel({
               </span>
             </div>
             <p className="pin-construtor-dica">{texto(id)}</p>
-            <button
-              type="button"
-              className="pin-construtor-mini"
-              aria-pressed={conferido}
-              onClick={() => void marcar(id, !conferido)}
-            >
+            <Ajuste escolhido={conferido} onClick={() => void marcar(id, !conferido)}>
               {conferido ? C.conferidoMarca : estado === 'mudou' ? C.conferirDeNovo : C.conferi}
-            </button>
+            </Ajuste>
           </section>
         )
       })}
       {onUsar ? (
         <>
           <p className="pin-construtor-dica">{P.usarNota}</p>
-          <button
-            type="button"
-            className="pin-construtor-botao pin-construtor-botao--verde"
-            disabled={usando}
-            aria-busy={usando}
-            onClick={onUsar}
-          >
+          <Botao papel="terminar" disabled={usando} aria-busy={usando} onClick={onUsar}>
             {C.usarNoJogo}
-          </button>
+          </Botao>
         </>
       ) : null}
     </PainelDaFerramenta>
