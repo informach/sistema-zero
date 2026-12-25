@@ -440,6 +440,32 @@ o interruptor desligado).
   Lápis, a pergunta), `exploradorEditorUi.test.tsx`, `pecas.test.ts`, `vector/hitTest.test.ts` e
   `pedagogicalPresentationUi.test.tsx`.
 
+## ⭐ O Pinta por dentro com as peças do design system (25/12/2026)
+
+Da Faísca ao Visionário a tela de desenhar (vetor e pixel) é montada com `@sistemazero/ui/kids`. Esta
+seção manda nas de baixo quando elas falarem de aparência, de régua, de carta flutuante ou de classe.
+
+- **Casca:** `components/editor/TelaDoPinta.tsx` (`TelaDaFerramenta` + `VozDaFerramenta`; raiz
+  `.pin-faisca`, a faixa em `data-pin-faixa`) e `components/editor/BarraDoPinta.tsx`
+  (`BarraDaFerramenta`: Voltar, miniatura, nome, Guardado, Carinhas, os painéis da faixa, Apoios,
+  ajuda, Desfazer, Refazer e "Pronto!"). O tamanho vem da régua (`--fx-*`), nunca daqui.
+- **Instrumentos, coluna e painéis:** `Instrumentos`/`Instrumento`, `LadoDaFerramenta`,
+  `CoresDaFerramenta`, `Pedaco`, `Ajustes`/`Ajuste`, `Campo`, `CampoDeLista` e `PainelDaFerramenta`.
+  As tarefas (Desenhar, Animar, Conferir) são `Ajustes juntos`; as escolhas, `colunas="linha"`. Botão
+  novo não ganha CSS no Pinta: muda a peça.
+- **Animar:** `verMexer.ts` (`useVerMexer`) dá o "Ver mexer" com "menos movimento" ao Inventor e, pela
+  prop `mexer` do `ConstrutorQuadros`, à tarefa Estados do Arquiteto e do Visionário, que também tem o
+  "Papel de seda".
+- **O mesmo desenho em duas janelas:** no conflito, a edição daqui vira a cópia e as duas ficam
+  guardadas. Da Faísca ao Realizador, `DoisDesenhos.tsx` (só carregado na hora) mostra as duas com
+  `DuasVersoes`, "Continuar aqui" e "Meus desenhos". Saindo do desenho, fica o recado curto.
+- **Tela menor:** nada vira aba. No tablet em pé a coluna desce para baixo da folha; no celular a tela
+  rola, a folha tem altura própria, as opções do instrumento correm numa linha e os instrumentos
+  ficam presos embaixo.
+- **Realizador, mapas e peças:** é o editor original, com a mesma barra de nomes e as mesmas janelas.
+- As telas em navegador ficam em `community-kids/tests/galerias-de-verdade-browser.mjs --so=pinta`
+  (`PintaDentro` e `PintaPixel`).
+
 ## O Pinta do Inventor (17/12/2026, canvas "Pinta e Molda para o Inventor")
 
 Plano: `~/.claude/plans/cantinho-do-adulto-fica-quirky-peach.md` (§0, §1, §4). O personagem e o
