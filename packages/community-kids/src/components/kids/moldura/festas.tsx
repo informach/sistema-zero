@@ -40,7 +40,7 @@ import {
 } from 'lucide-react'
 import Link from 'next/link'
 import { type ReactNode, useState } from 'react'
-import { CONQUISTA_EXPLORADOR } from '@/lib/conquistas-explorador'
+import { CONQUISTAS } from '@/lib/conquistas'
 import { iconeDaGaveta, nomeDaGaveta, semEmoji } from '@/lib/gaveta-visual'
 import {
   type ToolsGain,
@@ -666,8 +666,7 @@ export function JanelaDaConquista({ slug, onFechar }: { slug: string; onFechar: 
   const explorador = useFaixa() === 'explorador'
   const info = badgeInfo(slug)
   if (!info) return null
-  const texto = (explorador && CONQUISTA_EXPLORADOR[slug as BadgeSlug]?.ganhou) || info.description
-  const frase = /[.!?]$/.test(texto) ? texto : `${texto}.`
+  const frase = CONQUISTAS[slug as BadgeSlug]?.ganhou ?? info.description
   return (
     <Janela
       semX

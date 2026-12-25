@@ -1,53 +1,12 @@
 import { describe, expect, mock, test } from 'bun:test'
 import type { MoradaRoomControls } from '@sistemazero/member-shell/components/cosmetics/room/morada-room-controls'
 import { RoomBuilderViewExplorador } from '@sistemazero/member-shell/components/cosmetics/room/room-builder-view-explorador'
-import { fireEvent, screen, waitFor, within } from '@testing-library/react'
+import { fireEvent, screen, within } from '@testing-library/react'
 import type { ComponentProps } from 'react'
-import { Certificados } from '../src/components/kids/explorador/espaco/certificados'
-import { LigaDoExplorador } from '../src/components/kids/explorador/espaco/liga'
 import { Agenda } from '../src/components/kids/explorador/espaco/oficinas'
-import type { LeagueMeView } from '../src/lib/types'
 import { renderNoExplorador } from './support/no-explorador'
 
 const nada = () => {}
-
-describe('liga do Explorador', () => {
-  const liga: LeagueMeView = {
-    tier: 'bronze',
-    weekKey: 'w:2026-12-21',
-    promotionCount: 5,
-    relegationCount: 0,
-    myPosition: 11,
-    entries: Array.from({ length: 12 }, (_, i) => ({
-      position: i + 1,
-      weeklyXp: 200 - i,
-      isMe: i === 10,
-      firstName: i === 10 ? 'Lia' : `Colega${i + 1}`,
-    })),
-  }
-  test('abre na liga, com a própria linha à vista mesmo fora das primeiras', () => {
-    renderNoExplorador(<LigaDoExplorador estado="ok" ranking={null} liga={liga} podePublicar />)
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toContain('Bronze')
-    expect(screen.getByText('Você está em 11º!')).toBeDefined()
-    expect(screen.getByText(/^Lia/)).toBeDefined()
-    expect(screen.queryByText('Colega12') === null).toBe(true)
-    fireEvent.click(screen.getByRole('button', { name: /Ver todos/ }))
-    expect(screen.getByText('Colega12')).toBeDefined()
-  })
-  test('sem o Mural liberado, não fala dele como jeito de ganhar XP', () => {
-    const { container } = renderNoExplorador(
-      <LigaDoExplorador estado="ok" ranking={null} liga={liga} podePublicar={false} />,
-    )
-    expect(container.textContent).not.toContain('jogo no Mural')
-  })
-  test('desligada pela família, não mostra placar nem posição', () => {
-    const { container } = renderNoExplorador(
-      <LigaDoExplorador estado="desligada" ranking={null} liga={null} podePublicar={false} />,
-    )
-    expect(container.textContent).not.toMatch(/\d+º/)
-    expect(container.textContent).not.toMatch(/\bpais\b/i)
-  })
-})
 
 describe('oficinas do Explorador', () => {
   const encontro = (state: string) =>
@@ -83,32 +42,6 @@ describe('oficinas do Explorador', () => {
     abrir('live')
     expect(screen.getByText('Entrar na sala')).toBeDefined()
   })
-})
-
-test('sem certificado, a tela leva para o curso', async () => {
-  const antes = globalThis.fetch
-  globalThis.fetch = (async () =>
-    Response.json({
-      certificates: [],
-      nextCursor: null,
-      legacyState: 'known',
-    })) as unknown as typeof fetch
-  try {
-    renderNoExplorador(
-      <Certificados
-        capas={{}}
-        proximo={{ titulo: 'O sapo na lagoa', faltam: 2, href: '/cursos/sapo' }}
-      />,
-    )
-    await waitFor(() =>
-      expect(screen.queryByText('Seu primeiro certificado está perto.') !== null).toBe(true),
-    )
-    expect(screen.getByRole('link', { name: 'Continuar o curso' }).getAttribute('href')).toBe(
-      '/cursos/sapo',
-    )
-  } finally {
-    globalThis.fetch = antes
-  }
 })
 
 describe('quarto do Explorador', () => {

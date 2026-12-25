@@ -3,7 +3,7 @@ import { join } from 'node:path'
 import { runKidsComponentBrowser } from './fixtures/kids-component-browser.mjs'
 
 /**
- * Meu espaço, liga, oficinas, quarto e personagem do Explorador no Chromium (24/12/2026):
+ * As oficinas, o quarto e o personagem do Explorador no Chromium (24/12/2026):
  * nada passa da largura, toda imagem existe e as janelas do quarto e do personagem abrem e fecham.
  * As peças 3D são privadas: aqui cada modelo é um cubo e cada miniatura é um desenho simples.
  * `--fotos` guarda a foto de cada tela em `.cache/fase1-familias/explorador-espaco/`; `--so=a,b`
@@ -14,22 +14,7 @@ const so = process.argv
   .find((a) => a.startsWith('--so='))
   ?.slice(5)
   .split(',')
-const TELAS = [
-  'espaco',
-  'conquistas',
-  'conquistas-vazio',
-  'jeito',
-  'dias',
-  'ferias',
-  'certificados',
-  'certificados-vazio',
-  'liga',
-  'liga-desligada',
-  'oficinas',
-  'oficinas-vazio',
-  'oficina-preparar',
-  'oficina-fim',
-]
+const TELAS = ['oficinas', 'oficinas-vazio', 'oficina-preparar', 'oficina-fim']
 const LARGURAS = [1280, 768, 390]
 
 /** Um cubo de 40 cm em GLB (24 vértices não fazem falta aqui: 8 bastam). */
@@ -129,18 +114,6 @@ await runKidsComponentBrowser(
         await foto(`${tela}-${largura}`, true)
       }
     }
-    if (!so || so.includes('apelido')) {
-      await abrir('espaco', 1280)
-      await page.getByRole('button', { name: /mudar .*nome/i }).click()
-      await page.getByRole('dialog').waitFor()
-      await conferir('apelido')
-      await page.getByRole('textbox').waitFor()
-      await foto('apelido-1280')
-      await page.getByRole('textbox').fill('L')
-      await page.getByRole('button', { name: 'Guardar', exact: true }).click()
-      await page.getByText('Escreva pelo menos 2 letras.').waitFor()
-      await foto('apelido-erro-1280')
-    }
     const botao = (nome) => page.getByRole('button', { name: nome, exact: true })
     const janela = async (titulo, nome) => {
       await page.getByRole('dialog', { name: titulo }).waitFor()
@@ -232,4 +205,4 @@ await runKidsComponentBrowser(
     }
   },
 )
-console.log('Meu espaço do Explorador conferido no navegador.')
+console.log('As oficinas, o quarto e o personagem do Explorador conferidos no navegador.')

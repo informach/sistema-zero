@@ -1362,6 +1362,7 @@ jobs:
           node packages/community-kids/tests/explorador-criar-browser.mjs
           node packages/community-kids/tests/convivio-browser.mjs
           node packages/community-kids/tests/explorador-espaco-browser.mjs
+          node packages/community-kids/tests/espaco-browser.mjs
           node packages/community-kids/tests/avisos-browser.mjs
           node packages/community-kids/tests/entrada-browser.mjs
 

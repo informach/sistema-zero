@@ -110,6 +110,8 @@ const LUGARES: Readonly<Record<string, Lugar>> = {
 const DE_DENTRO: Readonly<Record<string, string>> = {
   '/trilhas/desafio': 'Quer ir além?',
   '/criar/acervo': 'Minhas criações',
+  '/perfil/conquistas': 'Minhas conquistas',
+  '/perfil/diario': 'Meu diário',
   '/perfil/dias': 'Dias seguidos',
   '/perfil/do-meu-jeito': 'Do meu jeito',
 }

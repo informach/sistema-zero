@@ -1,28 +1,12 @@
-import assert from 'node:assert/strict'
-import { join } from 'node:path'
 import { runKidsComponentBrowser } from './fixtures/kids-component-browser.mjs'
+import { depois, esperar, percorrerTelas, tocar } from './fixtures/percorrer-telas.mjs'
 
 /**
  * O Mural, os Recados e a ajuda nas sete faixas, o Clube do Explorador em diante e a Comunidade do
- * Construtor em diante, no Chromium: cada tela e janela aparece, as imagens existem, nada passa da largura, os botões têm
- * 44 px e há no máximo um botão amarelo por tela. `--fotos` guarda tudo em
- * `.cache/fase1-familias/convivio/`; `--so=clube` roda só uma tela e `--faixa=faisca` só uma faixa.
+ * Construtor em diante, no Chromium. Confere o de sempre (`fixtures/percorrer-telas.mjs`) e, com
+ * `--fotos`, guarda tudo em `.cache/fase1-familias/convivio/`.
  */
-const fotos = process.argv.includes('--fotos')
-const valor = (nome) => process.argv.find((a) => a.startsWith(`--${nome}=`))?.split('=')[1]
-const so = valor('so')
-const soFaixa = valor('faixa')
-const LARGURAS = [1280, 768, 390]
-
-const botao = (p, name) => p.getByRole('button', { name, exact: true })
-const tocar = (nome) => (p) => botao(p, nome).click()
 const abrirJogo = (nome) => tocar(`Abrir ${nome}`)
-const depois =
-  (...passos) =>
-  async (p) => {
-    for (const passo of passos) await passo(p)
-  }
-const esperar = (texto) => (p) => p.getByText(texto).first().waitFor()
 // O nome do botão leva junto quem começou, do Construtor em diante.
 const abrirConversa = (p) =>
   p
@@ -324,76 +308,12 @@ await runKidsComponentBrowser(
     sessionId: '00000000-0000-4000-8000-0000000000aa',
     api: (_req, _url, send) => send({ error: { code: 'NOT_USED' } }, 404),
   },
-  async ({ page, origin, artifacts }) => {
-    const falhas = []
-    page.setDefaultTimeout(8000)
-    const roteiros = Object.entries(ROTEIROS)
-      .filter(([faixa]) => !soFaixa || faixa === soFaixa)
-      .flatMap(([faixa, lista]) =>
+  (navegador) =>
+    percorrerTelas(
+      navegador,
+      Object.entries(ROTEIROS).flatMap(([faixa, lista]) =>
         [...lista, ...AJUDA(faixa)].map((roteiro) => [faixa, ...roteiro]),
-      )
-    for (const [faixa, tela, cena, nome, toques] of roteiros) {
-      if (so && tela !== so) continue
-      for (const largura of LARGURAS) {
-        try {
-          await page.setViewportSize({ width: largura, height: largura < 500 ? 844 : 900 })
-          await page.goto(`${origin}/?faixa=${faixa}&tela=${tela}&cena=${cena}`)
-          await page.locator('[data-tela] h1').first().waitFor()
-          if (toques) await toques(page)
-          await page.waitForTimeout(250)
-          const medida = await page.evaluate(() => {
-            // Com uma janela aberta, só ela conta: a página de trás está coberta.
-            const janelas = [...document.querySelectorAll('[role="dialog"], dialog[open]')]
-            const caixa = janelas.at(-1) ?? document.querySelector('[data-tela]')
-            const visivel = (el) => {
-              const r = el.getBoundingClientRect()
-              return r.width > 0 && r.height > 0 && !el.closest('.sr-only, [aria-hidden="true"]')
-            }
-            const nomeDe = (el) =>
-              `${el.tagName} ${(el.getAttribute('aria-label') ?? el.textContent).slice(0, 40)}`
-            const passa = [...caixa.querySelectorAll('*')]
-              .filter(visivel)
-              .find((el) => !el.closest('svg') && el.getBoundingClientRect().right > innerWidth + 1)
-            return {
-              sobra: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-              passa: passa ? nomeDe(passa) : null,
-              quebradas: [...document.images]
-                .filter((i) => i.complete && i.naturalWidth === 0)
-                .map((i) => i.src),
-              pequenos: [...caixa.querySelectorAll('button, a')]
-                .filter(visivel)
-                // O título que abre o cartão inteiro: o `::after` dele cobre o cartão.
-                .filter((el) => getComputedStyle(el, '::after').position !== 'absolute')
-                .filter((el) => el.getBoundingClientRect().height < 43.5)
-                .map(nomeDe),
-              amarelos: [
-                ...caixa.querySelectorAll('.kz-botao--seguir, .fx-botao:not(.fx-botao--branco)'),
-              ].filter(
-                (el) => visivel(el) && getComputedStyle(el).backgroundColor === 'rgb(255, 191, 46)',
-              ).length,
-            }
-          })
-          assert.ok(medida.sobra <= 0, `passa ${medida.sobra}px da largura`)
-          assert.equal(medida.passa, null, 'um elemento passa da largura')
-          assert.deepEqual(medida.quebradas, [], 'imagem quebrada')
-          assert.deepEqual(medida.pequenos, [], 'botão com menos de 44 px')
-          assert.ok(medida.amarelos <= 1, `${medida.amarelos} botões amarelos`)
-        } catch (error) {
-          falhas.push(
-            `${faixa}/${nome}/${largura}: ${String(error?.message ?? error)
-              .split('\n')
-              .slice(0, 6)
-              .join(' ')}`,
-          )
-        }
-        if (fotos)
-          await page.screenshot({
-            fullPage: true,
-            path: join(artifacts, `${faixa}-${nome}-${largura}.png`),
-          })
-      }
-    }
-    assert.deepEqual(falhas, [])
-  },
+      ),
+    ),
 )
 console.log('O Mural, o Clube, a Comunidade e os Recados conferidos no navegador.')

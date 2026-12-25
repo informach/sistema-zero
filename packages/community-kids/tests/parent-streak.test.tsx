@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, mock, test } from 'bun:test'
-import { DEFAULT_PARENT_CONTROLS } from '@sistemazero/core/parent-controls'
 import { cleanup, render, screen } from '@testing-library/react'
-import type { GamificationDelta, GamificationMeView } from '../src/lib/types'
+import type { GamificationDelta } from '../src/lib/types'
+import { naFaixa } from './support/plataforma'
 
 // Famílias e Escolas, lote 3: a sequência sem compra nem aviso de perda, a tela da criança com a
 // sequência escondida pelos pais e o aviso, para a criança, de que os responsáveis acompanham. A
@@ -14,27 +14,13 @@ mock.module('next/navigation', () => ({
   ...nav,
   useRouter: () => ({ refresh: () => {}, push: () => {} }),
 }))
-const { StreakProtection } = await import('../src/components/kids/streak-protection')
 const { LessonCelebration } = await import('../src/components/kids/lesson-celebration')
-const { FamilyWatchNotice } = await import('../src/components/kids/family-watch-notice')
-const { BadgeShowcase } = await import('../src/components/kids/badge-showcase')
+const { AcabouDeGanhar } = await import('../src/components/kids/espaco/conquistas')
+const { DiasSeguidos } = await import('../src/components/kids/espaco/dias')
 
 afterEach(() => {
   cleanup()
 })
-
-function gamification(streakOn?: boolean): GamificationMeView {
-  return {
-    xp: 120,
-    streak: { current: 4, best: 9, activeToday: true },
-    badges: [],
-    level: null,
-    coins: { balance: 30 },
-    ...(streakOn === undefined
-      ? {}
-      : { parentControls: { ...DEFAULT_PARENT_CONTROLS, streak: streakOn } }),
-  } as GamificationMeView
-}
 
 describe('a sequência escondida pelos pais', () => {
   test('a comemoração da aula não mostra os dias seguidos', () => {
@@ -91,38 +77,38 @@ describe('a sequência escondida pelos pais', () => {
     expect(hidden.container.textContent?.includes('Semana em chamas')).toBe(false)
   })
 
-  test('a vitrine de conquistas tira as de dias seguidos e o recorde', () => {
-    const gam = {
-      ...gamification(false),
-      badges: [
-        { slug: 'streak-7', unlockedAt: '2026-11-20T12:00:00.000Z' },
-        { slug: 'first-lesson', unlockedAt: '2026-11-20T12:00:00.000Z' },
-      ],
-    } as GamificationMeView
-    const { container } = render(<BadgeShowcase gamification={gam} completedTracks={[]} />)
+  test('"Acabou de ganhar" tira as conquistas de dias seguidos', () => {
+    const medalhas = [
+      { slug: 'streak-7', unlockedAt: '2026-11-20T12:00:00.000Z' },
+      { slug: 'first-lesson', unlockedAt: '2026-11-20T12:00:00.000Z' },
+    ]
+    const { container } = render(<AcabouDeGanhar medalhas={medalhas} comDias={false} />, {
+      wrapper: naFaixa('construtor'),
+    })
     expect(container.textContent?.includes('Semana em chamas')).toBe(false)
     expect(container.textContent).toContain('Primeiro passo')
   })
 })
 
-describe('proteção da sequência sem compra', () => {
-  test('o cartão não vende protetor e diz que faltar não tira o que foi ganho', () => {
+describe('os dias seguidos sem compra nem culpa', () => {
+  test('o protetor chega de presente: nada à venda e nenhuma frase de perda', () => {
     const { container } = render(
-      <StreakProtection freezesAvailable={1} onVacation={false} vacationUntil={null} />,
+      <DiasSeguidos
+        fogo={{
+          atual: 4,
+          recorde: 9,
+          semana: [true, true, false, false, false, false, false],
+          protetores: 1,
+          deFerias: false,
+          feriasAte: null,
+        }}
+        somenteLeitura={false}
+      />,
+      { wrapper: naFaixa('construtor') },
     )
     expect(screen.queryByRole('button', { name: /Comprar/ }) === null).toBe(true)
-    expect(container.textContent?.includes('moedas')).toBe(false)
-    expect(container.textContent).toContain('nada do que você ganhou sai')
-    expect(container.textContent).toContain('1 protetor')
-  })
-})
-
-describe('aviso de que os responsáveis acompanham', () => {
-  test('diz à criança quem acompanha e para quê', () => {
-    render(<FamilyWatchNotice />)
-    expect(screen.getByRole('heading', { name: 'Seus responsáveis acompanham' })).toBeTruthy()
-    expect(document.body.textContent).toContain(
-      'Eles veem o que você faz aqui e quanto tempo você usa.',
-    )
+    expect(container.textContent).not.toMatch(/moedas|perde|perdeu/)
+    expect(container.textContent).toContain('Todo mês chega um de presente.')
+    expect(container.textContent).toContain('Você tem 1')
   })
 })

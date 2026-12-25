@@ -5,31 +5,23 @@ import {
   FimDaOficina,
   PrepararOficina,
 } from '@sistemazero/member-shell/components/live/live-explorador'
-import type { LeagueMeView, RankingLeaderboardView } from '@sistemazero/member-shell/lib/types'
 import { PecasDoKids } from '@sistemazero/ui/kids'
 import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
 import type { ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { AvatarConfiguratorClient } from '../../src/components/kids/avatar3d/configurator-client'
-import { Certificados } from '../../src/components/kids/explorador/espaco/certificados'
-import { Conquistas } from '../../src/components/kids/explorador/espaco/conquistas'
-import { DiasSeguidos } from '../../src/components/kids/explorador/espaco/dias-seguidos'
-import { DoMeuJeito } from '../../src/components/kids/explorador/espaco/do-meu-jeito'
-import { LigaDoExplorador } from '../../src/components/kids/explorador/espaco/liga'
-import { MeuEspaco } from '../../src/components/kids/explorador/espaco/meu-espaco'
 import { Agenda } from '../../src/components/kids/explorador/espaco/oficinas'
 import { KidsBand } from '../../src/components/kids/kids-band'
 import { AltoDaPagina } from '../../src/components/kids/moldura/alto-da-pagina'
 import { PlatformSupports } from '../../src/components/kids/platform-supports'
 import { RoomBuilder } from '../../src/components/kids/room/room-builder'
-import { CONQUISTA_EXPLORADOR, conquistasDoExplorador } from '../../src/lib/conquistas-explorador'
 
-/** As telas do Meu espaço, da liga e das oficinas do Explorador: `?tela=<nome>`. */
-const tela = new URLSearchParams(location.search).get('tela') ?? 'espaco'
+/** As oficinas, o quarto e o personagem do Explorador: `?tela=<nome>`. */
+const tela = new URLSearchParams(location.search).get('tela') ?? 'oficinas'
 const EU = '33333333-3333-4333-8333-333333333333'
 const nada = () => {}
 
-/** O BFF falso da página: a casa, o personagem e os certificados, só na memória. */
+/** O BFF falso da página: a casa e o personagem, só na memória. */
 const cenario = new URLSearchParams(location.search).get('cenario')
 const casa = {
   house: createMoradaHouse(),
@@ -37,16 +29,6 @@ const casa = {
   owned: Object.keys(MORADA_CATALOG.pieces).filter((id) => id.startsWith('trophy/')),
 }
 let moedas = cenario === 'sem-moedas' ? 5 : 250
-const certificado = (i: number, courseTitle: string) => ({
-  id: `55555555-5555-4555-8555-55555555555${i}`,
-  serial: `SZ-${i}`,
-  studentName: 'Lia Souza',
-  courseTitle,
-  courseRef: `curso-${i}`,
-  completedAt: '2026-12-10T12:00:00.000Z',
-  issuedAt: '2026-12-10T12:00:00.000Z',
-  revokedAt: null,
-})
 const fetchDaPagina = window.fetch.bind(window)
 window.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
   const url = new URL(input instanceof Request ? input.url : String(input), location.href)
@@ -89,27 +71,6 @@ window.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
     moedas -= 30
     return Response.json({ alreadyOwned: false, balance: moedas, granted: [] })
   }
-  if (url.pathname === '/api/study/profile')
-    return metodo === 'GET'
-      ? Response.json({
-          profileId: EU,
-          detailsVersion: 1,
-          authorizationVersion: 1,
-          label: 'Lia',
-          publicNickname: 'Lia',
-          whatsapp: null,
-          identityConfirmed: true,
-        })
-      : Response.json({}, { status: 503 })
-  if (url.pathname.includes('certificates'))
-    return Response.json({
-      certificates:
-        tela === 'certificados'
-          ? [certificado(1, 'Cadê, Chave?'), certificado(2, 'O robô explorador')]
-          : [],
-      nextCursor: null,
-      legacyState: 'known',
-    })
   return fetchDaPagina(input, init)
 }) as typeof window.fetch
 
@@ -124,56 +85,6 @@ const router = {
   },
   replace: nada,
   prefetch: nada,
-}
-
-const medalhas = (ganhas: number) =>
-  conquistasDoExplorador(
-    Object.keys(CONQUISTA_EXPLORADOR).map((slug, i) => ({
-      slug,
-      unlockedAt: i < ganhas ? `2026-12-${String(20 - i).padStart(2, '0')}T12:00:00.000Z` : null,
-    })) as Parameters<typeof conquistasDoExplorador>[0],
-    { comDias: true },
-  )
-
-const pessoa = (position: number, xp: number, firstName: string | null, isMe = false) => ({
-  position,
-  xp,
-  weeklyXp: xp,
-  isMe,
-  firstName,
-  photoUrl: position % 2 ? '/ilustra/debinha-flat-rosto.webp' : '/ilustra/dede-flat-rosto.webp',
-})
-const LIGA: LeagueMeView = {
-  band: 'explorador',
-  tier: 'bronze',
-  weekKey: 'w:2026-12-21',
-  promotionCount: 5,
-  relegationCount: 0,
-  myPosition: 7,
-  entries: [
-    pessoa(1, 320, 'Bia'),
-    pessoa(2, 290, 'Theo'),
-    pessoa(3, 260, 'Nina'),
-    pessoa(4, 240, 'Caio'),
-    pessoa(5, 210, 'Lara'),
-    pessoa(6, 180, 'Davi'),
-    pessoa(7, 160, 'Lia', true),
-    pessoa(8, 120, 'Rafa'),
-    pessoa(9, 90, null),
-    pessoa(10, 60, 'Gael'),
-    pessoa(11, 20, 'Malu'),
-  ],
-}
-const RANKING: RankingLeaderboardView = {
-  band: 'explorador',
-  monthKey: 'm:2026-12',
-  items: LIGA.entries
-    .slice(0, 5)
-    .map((e) => ({ ...pessoa(e.position, e.weeklyXp * 4, e.firstName ?? null) })),
-  total: 42,
-  limit: 20,
-  nextCursor: null,
-  me: pessoa(12, 640, 'Lia', true),
 }
 
 const encontro = (id: string, title: string, when: string, day: string, extra = {}) => ({
@@ -212,84 +123,7 @@ const Pagina = ({ children }: { children: ReactNode }) => (
 )
 const volta = { href: '/perfil', label: 'Voltar para Meu espaço' }
 
-const dias = (deFerias: boolean) => (
-  <Pagina>
-    <AltoDaPagina titulo="Dias seguidos" fala={['Dias seguidos']} voltar={volta} />
-    <DiasSeguidos
-      atual={5}
-      recorde={9}
-      semana={[true, true, true, false, false, false, false]}
-      protetores={1}
-      deFerias={deFerias}
-      feriasAte={deFerias ? '2027-01-10' : null}
-      somenteLeitura={false}
-    />
-  </Pagina>
-)
-const conquistas = (ganhas: number) => {
-  const lista = medalhas(ganhas)
-  return (
-    <Pagina>
-      <Conquistas
-        ganhas={lista.ganhas}
-        faltam={lista.faltam}
-        total={lista.total}
-        faltaPouco={ganhas ? 'Falta pouco para a próxima: mais 2 dias seguidos!' : null}
-        faixas={[
-          { band: 'faisca', nome: 'Faísca', estado: 'past' },
-          { band: 'explorador', nome: 'Explorador', estado: 'current' },
-          { band: 'construtor', nome: 'Construtor', estado: 'next' },
-        ]}
-      />
-    </Pagina>
-  )
-}
-const certificados = (
-  <Pagina>
-    <AltoDaPagina titulo="Meus certificados" fala={['Meus certificados']} voltar={volta} />
-    <Certificados
-      capas={{ 'Cadê, Chave?': '/ilustra/explorador/c-estrelas.svg' }}
-      proximo={{ titulo: 'O sapo na lagoa', faltam: 2, href: '/cursos/sapo' }}
-    />
-  </Pagina>
-)
-
 const TELAS: Record<string, () => ReactNode> = {
-  espaco: () => (
-    <Pagina>
-      <MeuEspaco
-        profileId={EU}
-        nome="Lia"
-        fotoDoAvatar="/ilustra/debinha-flat-rosto.webp"
-        faixa="Explorador"
-        liga="Liga Bronze"
-        numeros={{ dias: 5, moedas: '120', xp: 640 }}
-        recorde={9}
-        criacoes="24 criações"
-        certificados="2 cursos"
-        conquistas={{ ganhas: 6, total: 37 }}
-        posicaoNaLiga="7º lugar"
-        recentes={medalhas(3).ganhas}
-        voz={false}
-      />
-    </Pagina>
-  ),
-  conquistas: () => conquistas(6),
-  'conquistas-vazio': () => conquistas(0),
-  jeito: () => (
-    <Pagina>
-      <AltoDaPagina titulo="Do meu jeito" fala={['Do meu jeito']} voltar={volta} semApoios />
-      <DoMeuJeito viewerId={EU} paleta={null} />
-    </Pagina>
-  ),
-  dias: () => dias(false),
-  ferias: () => dias(true),
-  certificados: () => certificados,
-  'certificados-vazio': () => certificados,
-  liga: () => <LigaDoExplorador estado="ok" ranking={RANKING} liga={LIGA} podePublicar />,
-  'liga-desligada': () => (
-    <LigaDoExplorador estado="desligada" ranking={null} liga={null} podePublicar={false} />
-  ),
   oficinas: () => (
     <Pagina>
       <AltoDaPagina titulo="Oficinas ao vivo" fala={['Oficinas ao vivo']} voltar={volta} />
