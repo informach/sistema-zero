@@ -133,7 +133,7 @@ test('the actual Kids Pro host still refuses JavaScript when only Python eligibi
     { preconnect: originalFetch.preconnect },
   )
   render(<StudioProClient viewerId={null} projectId={project.id} />)
-  await screen.findByRole('button', { name: 'Tentar novamente' })
+  await screen.findByRole('button', { name: 'Tentar de novo' })
   expect(captured).toBeUndefined()
   expect(requests).toEqual(['/api/studio/free-options'])
 })

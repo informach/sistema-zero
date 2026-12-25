@@ -389,7 +389,7 @@ function BoundLessonStudioBlockView(props: Props) {
             setAttempt((value) => value + 1)
           }}
         >
-          Tentar novamente
+          Tentar de novo
         </Button>
         {state.storageRecovery ? (
           <LessonStorageRecovery
@@ -1622,7 +1622,7 @@ function LessonStudioBlockView({
           )}
           {lessonRuntime.error ? (
             <BotaoDaAtividade papel="denovo" onClick={lessonRuntime.retry}>
-              Tentar novamente
+              Tentar de novo
             </BotaoDaAtividade>
           ) : null}
         </div>
@@ -1726,7 +1726,7 @@ function LessonStudioBlockView({
                     else setSeedLoadAttempt((attempt) => attempt + 1)
                   }}
                 >
-                  Tentar novamente
+                  Tentar de novo
                 </Button>
               </div>
             }
@@ -1743,7 +1743,7 @@ function LessonStudioBlockView({
                 else setSeedLoadAttempt((attempt) => attempt + 1)
               }}
             >
-              Tentar novamente
+              Tentar de novo
             </BotaoDaAtividade>
             {seedLoadFailure?.storageRecovery ? (
               <LessonStorageRecovery
