@@ -1,6 +1,9 @@
 import { AGE_BANDS, type AgeBand } from '@sistemazero/core/age-bands'
 import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
-import { SearchParamsContext } from 'next/dist/shared/lib/hooks-client-context.shared-runtime'
+import {
+  PathnameContext,
+  SearchParamsContext,
+} from 'next/dist/shared/lib/hooks-client-context.shared-runtime'
 import type { ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Aprender } from '../../src/components/kids/aprender/tela'
@@ -12,6 +15,7 @@ import { Curso } from '../../src/components/kids/curso/tela'
 import { TemaDoMes } from '../../src/components/kids/inicio/avisos'
 import { Inicio } from '../../src/components/kids/inicio/tela'
 import { KidsBand } from '../../src/components/kids/kids-band'
+import { MainContainer } from '../../src/components/kids/main-container'
 import { AltoDaPagina } from '../../src/components/kids/moldura/alto-da-pagina'
 import { Numeros } from '../../src/components/kids/moldura/numeros'
 import { voltarPara } from '../../src/components/kids/nav'
@@ -187,14 +191,11 @@ createRoot(root).render(
           {tela === 'aula' ? (
             montar()
           ) : naAula ? (
-            // A aula abre com o menu recolhido, no lugar que o `MainContainer` dá a ela.
-            <main
-              data-sz-pagina
-              data-tela={tela}
-              className="kids-aula min-h-dvh w-full px-4 pt-6 pb-40 md:px-(--kids-lesson-gutter) md:pt-8 md:pb-32 md:[--kids-lesson-gutter:2.5rem]"
-            >
-              {montar()}
-            </main>
+            <PathnameContext.Provider value="/cursos/guarda-estrelas/aulas/aula-2">
+              <div data-tela={tela} className="flex min-h-dvh flex-col">
+                <MainContainer>{montar()}</MainContainer>
+              </div>
+            </PathnameContext.Provider>
           ) : (
             <main
               data-sz-pagina

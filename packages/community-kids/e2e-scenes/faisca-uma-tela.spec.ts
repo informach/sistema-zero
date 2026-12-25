@@ -8,8 +8,8 @@ import { expect, type Locator, type Page, test } from '@playwright/test'
  * descobertas e aos testes. Na tela larga, os dois cartões ficam metade/metade, e a cena fica no
  * topo, logo abaixo da linha das estrelas.
  *
- * A página leva as barras do app de verdade (`?barras`): no celular a barra de cima e a de abas, e
- * em toda largura o rodapé fixo da aula. "À vista" é entre elas, e nada pode estar por cima.
+ * A página leva o rodapé fixo da aula (`?rodape`), como no app: a aula ocupa a tela inteira do
+ * celular, sem a barra de cima nem a de abas. "À vista" é acima dele, e nada pode estar por cima.
  */
 const EXPERIENCIAS = [
   ['farol', 'experiencia-quadro'],
@@ -43,7 +43,7 @@ test.describe('375×667 com fonte substituta larga', () => {
   test('os três eixos da Ilha ficam acima do rodapé com mais uma linha no balão', async ({
     page,
   }) => {
-    await page.goto('/?course=ilha&block=experiencia-posicao-3d&width=900&barras&zappy')
+    await page.goto('/?course=ilha&block=experiencia-posicao-3d&width=900&rodape&zappy')
     await page.addStyleTag({
       content: ':root { --font-baloo: "Baloo 2"; --font-nunito: Nunito; }',
     })
@@ -57,8 +57,7 @@ test.describe('375×667 com fonte substituta larga', () => {
     })
     await page.evaluate(() => {
       const console = document.querySelector('.sz-scene-console')
-      const topo = document.querySelector('.ensaio-topo')?.getBoundingClientRect().height ?? 0
-      if (console) window.scrollTo(0, console.getBoundingClientRect().top + scrollY - topo)
+      if (console) window.scrollTo(0, console.getBoundingClientRect().top + scrollY)
     })
     const faixa = await faixaVisivel(page, false)
     await expect
@@ -86,17 +85,13 @@ test.describe('375×667 com fonte substituta larga', () => {
 
 type Faixa = { topo: number; fim: number }
 
-/**
- * A parte da janela que a criança vê: abaixo da barra de cima do celular e acima do rodapé fixo da
- * aula (que fica acima das abas). No ampliado, a janela toda (ele cobre as barras).
- */
+/** A parte da janela que a criança vê: acima do rodapé fixo da aula. No ampliado, a janela toda. */
 async function faixaVisivel(page: Page, ampliado: boolean): Promise<Faixa> {
   return page.evaluate((ampliado) => {
     if (ampliado) return { topo: 0, fim: innerHeight }
-    const topo = document.querySelector('.ensaio-topo')?.getBoundingClientRect()
     const rodape = document.querySelector('.sz-lesson-nav-immersive')?.getBoundingClientRect()
     return {
-      topo: topo && topo.height > 0 ? topo.bottom : 0,
+      topo: 0,
       fim: rodape && rodape.height > 0 ? rodape.top : innerHeight,
     }
   }, ampliado)
@@ -108,7 +103,7 @@ async function inteiroNaJanela(page: Page, faixa: Faixa, alvo: Locator, nome: st
   if (!box) throw new Error(`${nome} não apareceu`)
   const janela = page.viewportSize()
   if (!janela) throw new Error('janela sem tamanho')
-  expect(box.y, `${nome} começa embaixo da barra de cima`).toBeGreaterThanOrEqual(faixa.topo - 1)
+  expect(box.y, `${nome} começa acima da janela`).toBeGreaterThanOrEqual(faixa.topo - 1)
   expect(box.x, `${nome} começa antes da janela`).toBeGreaterThanOrEqual(-1)
   expect(box.y + box.height, `${nome} passa para trás do rodapé`).toBeLessThanOrEqual(faixa.fim + 1)
   expect(box.x + box.width, `${nome} passa da direita da janela`).toBeLessThanOrEqual(
@@ -125,7 +120,7 @@ for (const tela of TELAS) {
         page,
       }, info) => {
         // `zappy`: dentro de uma parte que já tem a fala do Zappy, como na aula de verdade.
-        await page.goto(`/?course=${curso}&block=${bloco}&width=900&barras&zappy`)
+        await page.goto(`/?course=${curso}&block=${bloco}&width=900&rodape&zappy`)
         await page.addStyleTag({
           content: ':root { --font-baloo: "Baloo 2"; --font-nunito: Nunito; }',
         })
@@ -144,14 +139,10 @@ for (const tela of TELAS) {
             await page.getByRole('button', { name: 'Ampliar experiência' }).click()
             await expect(page.locator('.sz-scene-workspace--expanded')).toBeVisible()
           } else {
-            // No normal, a criança rola até a experiência: o topo do console logo abaixo da
-            // barra de cima (no computador, no topo da janela).
+            // No normal, a criança rola até a experiência: o topo do console no topo da janela.
             await page.evaluate(() => {
               const console = document.querySelector('.sz-scene-console')
-              const topo = document.querySelector('.ensaio-topo')?.getBoundingClientRect()
-              const barra = topo && topo.height > 0 ? topo.height : 0
-              if (console)
-                window.scrollTo(0, console.getBoundingClientRect().top + window.scrollY - barra)
+              if (console) window.scrollTo(0, console.getBoundingClientRect().top + window.scrollY)
             })
           }
           await page.waitForTimeout(400)
@@ -179,7 +170,7 @@ for (const tela of TELAS) {
           expect(n, 'o painel tem controles').toBeGreaterThan(0)
           for (let i = 0; i < n; i++)
             await inteiroNaJanela(page, faixa, modulos.nth(i), `o controle ${i + 1}`)
-          // E nada por cima deles (rodapé, abas, barra de cima): o ponto do meio de cada um é dele.
+          // E nada por cima deles (o rodapé): o ponto do meio de cada um é dele.
           const cobertos = await page.evaluate(() =>
             [
               ...document.querySelectorAll(

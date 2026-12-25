@@ -10,9 +10,9 @@ import { createRoot } from 'react-dom/client'
 import { LiveRoomClient } from '../../src/app/(app)/oficinas/aulas/[id]/live-room-client'
 import { FocusModeProvider } from '../../src/components/kids/focus-mode'
 import { KidsBand } from '../../src/components/kids/kids-band'
+import { MainContainer } from '../../src/components/kids/main-container'
 import { AltoDaPagina } from '../../src/components/kids/moldura/alto-da-pagina'
 import { EstadosDaFaixaKids } from '../../src/components/kids/moldura/estados-da-faixa-kids'
-import { BarraDoCelular } from '../../src/components/kids/moldura/menu-do-celular'
 import { voltarPara } from '../../src/components/kids/nav'
 import { Oficinas } from '../../src/components/kids/oficinas/oficinas'
 import { PlatformSupports } from '../../src/components/kids/platform-supports'
@@ -139,16 +139,23 @@ createRoot(raiz).render(
       <PathnameContext.Provider value={tela === 'sala' ? '/oficinas/aulas/missao' : '/oficinas'}>
         <PlatformSupports band={faixa} viewerId={CRIANCA} readOnly={false}>
           <FocusModeProvider viewerId={CRIANCA}>
-            {/* Na agenda, o lugar do menu lateral no computador; a sala é uma tela sem menu. */}
-            <main
-              data-sz-pagina
-              data-tela={tela}
-              className={`min-h-dvh bg-background ${tela === 'agenda' ? 'lg:pl-(--fx-menu)' : ''}`}
-            >
-              <EstadosDaFaixaKids>{montar()}</EstadosDaFaixaKids>
-            </main>
-            {/* O pé da aula, a barra da chamada e o painel se empilham em cima dela no celular. */}
-            {tela === 'sala' ? <BarraDoCelular faixa={faixa} /> : null}
+            {tela === 'sala' ? (
+              // A sala no lugar que o app dá a ela: a tela inteira, sem o alto nem a barra do celular.
+              <div data-tela={tela} className="flex min-h-dvh flex-col bg-background">
+                <MainContainer>
+                  <EstadosDaFaixaKids>{montar()}</EstadosDaFaixaKids>
+                </MainContainer>
+              </div>
+            ) : (
+              // Na agenda, o lugar do menu lateral no computador.
+              <main
+                data-sz-pagina
+                data-tela={tela}
+                className={`min-h-dvh bg-background ${tela === 'agenda' ? 'lg:pl-(--fx-menu)' : ''}`}
+              >
+                <EstadosDaFaixaKids>{montar()}</EstadosDaFaixaKids>
+              </main>
+            )}
           </FocusModeProvider>
         </PlatformSupports>
       </PathnameContext.Provider>
