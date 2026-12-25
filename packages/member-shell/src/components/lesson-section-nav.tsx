@@ -13,7 +13,7 @@ import { ArrowLeft, ArrowRight, CircleHelp, MessageCircle } from 'lucide-react'
 export function BotaoAnterior({ parado, onClick }: { parado: boolean; onClick: () => void }) {
   const comum = { className: 'sz-lesson-nav-prev', disabled: parado, onClick }
   return usePecasDoKids() ? (
-    <Botao papel="outro" icone={ArrowLeft} {...comum}>
+    <Botao papel="outro" icone={ArrowLeft} emPeNoCelular {...comum}>
       Anterior
     </Botao>
   ) : (
@@ -35,9 +35,9 @@ export function BotaoDeAjuda({
 }) {
   const comum = { className: 'sz-lesson-nav-help', 'aria-expanded': aberta, onClick }
   const pecas = usePecasDoKids()
-  if (pecas && faixa === 'faisca') return <BotaoComFigura acao="ajuda" {...comum} />
+  if (pecas && faixa === 'faisca') return <BotaoComFigura acao="ajuda" emPeNoCelular {...comum} />
   return pecas ? (
-    <Botao papel="outro" icone={CircleHelp} {...comum}>
+    <Botao papel="outro" icone={CircleHelp} emPeNoCelular="Ajuda" {...comum}>
       Preciso de ajuda
     </Botao>
   ) : (

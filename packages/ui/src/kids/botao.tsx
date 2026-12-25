@@ -46,6 +46,11 @@ type PropsDaPeca<C extends ElementType> = {
   children: ReactNode
   /** Só para posicionar o botão na tela (margem, coluna). Cor, letra e altura são da peça. */
   className?: string
+  /**
+   * Numa linha apertada: no celular o desenho fica em cima e a palavra embaixo, sempre os dois. Um
+   * texto é a palavra curta de lá ("Ajuda"); o leitor de tela continua dizendo o nome inteiro.
+   */
+  emPeNoCelular?: true | string
 }
 type Resto<C extends ElementType, P> = Omit<ComponentPropsWithoutRef<C>, keyof P>
 
@@ -62,6 +67,19 @@ type PropsDoBotao<C extends ElementType> = PropsDaPeca<C> & {
   ocupado?: string | false
 }
 
+/** A palavra do botão e, quando o celular pede outra mais curta, as duas: o CSS mostra uma. */
+function Palavra({ noCelular, children }: { noCelular?: true | string; children: ReactNode }) {
+  if (typeof noCelular !== 'string') return <span>{children}</span>
+  return (
+    <>
+      <span className="kz-botao__inteira">{children}</span>
+      <span aria-hidden className="kz-botao__curta">
+        {noCelular}
+      </span>
+    </>
+  )
+}
+
 export function Botao<C extends ElementType = 'button'>({
   como,
   papel,
@@ -70,6 +88,7 @@ export function Botao<C extends ElementType = 'button'>({
   grande = false,
   cheio = false,
   ocupado = false,
+  emPeNoCelular,
   className,
   children,
   ...resto
@@ -87,11 +106,12 @@ export function Botao<C extends ElementType = 'button'>({
         papel === 'outro' ? 'kz-botao--branco' : `kz-botao--${papel}`,
         grande && 'kz-botao--grande',
         cheio && 'kz-botao--cheio',
+        emPeNoCelular && 'kz-botao--em-pe-no-celular',
         className,
       )}
     >
       {iconeNoFim ? null : desenho}
-      <span>{ocupado || children}</span>
+      <Palavra noCelular={emPeNoCelular}>{ocupado || children}</Palavra>
       {iconeNoFim ? desenho : null}
     </Etiqueta>
   )
@@ -127,11 +147,15 @@ export function BotaoComFigura<C extends ElementType = 'button'>({
   icone,
   cor,
   grande = false,
+  emPeNoCelular,
   className,
   children,
   ...resto
 }: PropsDoBotaoComFigura<C> &
-  Omit<ComponentPropsWithoutRef<C>, 'como' | 'acao' | 'icone' | 'cor' | 'grande' | 'children'>) {
+  Omit<
+    ComponentPropsWithoutRef<C>,
+    'como' | 'acao' | 'icone' | 'cor' | 'grande' | 'emPeNoCelular' | 'children'
+  >) {
   const Etiqueta = etiqueta(como, 'button')
   const [desenho, tom, palavra] = acao ? ACAO[acao] : [icone, cor, null]
   return (
@@ -141,11 +165,12 @@ export function BotaoComFigura<C extends ElementType = 'button'>({
       className={clsx(
         'kz-botao kz-botao--branco kz-botao--figura',
         grande && 'kz-botao--grande',
+        emPeNoCelular && 'kz-botao--em-pe-no-celular',
         className,
       )}
     >
       <Ladrilho icone={desenho} cor={tom} />
-      <span>{children ?? palavra}</span>
+      <Palavra noCelular={emPeNoCelular}>{children ?? palavra}</Palavra>
     </Etiqueta>
   )
 }

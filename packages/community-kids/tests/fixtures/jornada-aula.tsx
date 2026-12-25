@@ -6,22 +6,28 @@ import type { LessonGame } from '@sistemazero/member-shell/components/lesson-pla
 import { LessonPlayerProvider } from '@sistemazero/member-shell/components/lesson-player-context'
 import { LessonSections } from '@sistemazero/member-shell/components/lesson-sections'
 import { LessonQuiz } from '@sistemazero/member-shell/components/lesson-ui/quiz'
+import { PathnameContext } from 'next/dist/shared/lib/hooks-client-context.shared-runtime'
 import { type ReactNode, useRef } from 'react'
 import { AltoDaAula } from '../../src/components/kids/aula/alto'
 import { Conte } from '../../src/components/kids/aula/conte'
 import { FimDaAula } from '../../src/components/kids/aula/fim'
-import { ListaDeAulas } from '../../src/components/kids/aula/lista'
+import { AulasAoLado, ListaDeAulas } from '../../src/components/kids/aula/lista'
 import { RespostaDoProjeto } from '../../src/components/kids/aula/resposta'
+import { FocusModeProvider, useFocusMode } from '../../src/components/kids/focus-mode'
+import { FocusModeToggle } from '../../src/components/kids/focus-mode-toggle'
 import { KidsLessonBlocks } from '../../src/components/kids/kids-lesson-blocks'
 import { KidsLessonCopy } from '../../src/components/kids/kids-lesson-copy'
 import { AjudaDaAula } from '../../src/components/kids/moldura/ajuda-da-aula'
 import { RetomarKids } from '../../src/components/kids/moldura/esperas'
 import { FaixaDaAula } from '../../src/components/kids/moldura/faixa'
+import type { ContaDoMenu } from '../../src/components/kids/moldura/menu-da-conta'
+import { BarraDoCelular, TopoDoCelular } from '../../src/components/kids/moldura/menu-do-celular'
+import { KidsTeacherUnreadProvider } from '../../src/components/kids/teacher-unread-provider'
 import { estadosDasPartes, partesFeitas } from '../../src/lib/andamento-da-aula'
 import type { CourseDetailView, LessonDetailView, QuizBlock } from '../../src/lib/types'
 import { arte, EU } from './jornada-dados'
 
-/** O alto, o pé, a resposta e o fim da aula, com os blocos de verdade e as leituras de mentira. */
+/** O alto, o pé, a resposta, a lista e o fim da aula, com os blocos de verdade e as leituras de mentira. */
 
 const curso = { href: '/cursos/guarda-estrelas', titulo: 'Guarda-estrelas' }
 const NOME = 'A festa das três estrelas'
@@ -57,8 +63,8 @@ const lesson = {
   positionSeconds: null,
   estimatedMinutes: null,
   attachments: [],
-  initialSectionId: 'parte-2',
-  blocks: partes.flatMap((parte, i) => [
+  learningProgress: { sectionId: 'parte-2' },
+  blocks: partes.flatMap((_, i) => [
     {
       id: `fala-${i + 1}`,
       kind: 'dialogue',
@@ -182,6 +188,32 @@ const aulasDoCurso = [
   ['O placar que sobe e desce de verdade', { completed: false, locked: true }],
 ] as const
 
+const lista = {
+  curso: {
+    title: curso.titulo,
+    slug: 'guarda-estrelas',
+    coverImageUrl: arte('c-estrelas'),
+    progress: { percent: 25 },
+    myRating: null,
+    ratingState: 'known',
+    modules: [
+      {
+        id: 'm1',
+        title: 'O robô e as estrelas',
+        lessons: aulasDoCurso.map(([title, estado], i) => ({
+          id: `aula-${i + 1}`,
+          title,
+          ...estado,
+        })),
+      },
+    ],
+  } as unknown as CourseDetailView,
+  cursoHref: curso.href,
+  aulaId: 'aula-2',
+  link: 'https://exemplo.test/guarda-estrelas',
+  quem: { name: 'Debinha', age: 8, avatarUrl: null },
+}
+
 /** Um pedaço da aula: `quiz`, `certificado`, `lista` (com o "Avalie este curso") ou `retomada`. */
 export function PedacoDaAula({
   faixa,
@@ -235,34 +267,7 @@ export function PedacoDaAula({
             <CertificateBlockView blockId="fim" content={{ kind: 'certificate' }} />
           ) : (
             <div className="h-[calc(100dvh-8rem)] w-[min(26rem,100%)] overflow-y-auto">
-              <ListaDeAulas
-                curso={
-                  {
-                    title: curso.titulo,
-                    slug: 'guarda-estrelas',
-                    coverImageUrl: arte('c-estrelas'),
-                    progress: { percent: 25 },
-                    myRating: null,
-                    ratingState: 'known',
-                    modules: [
-                      {
-                        id: 'm1',
-                        title: 'O robô e as estrelas',
-                        lessons: aulasDoCurso.map(([title, estado], i) => ({
-                          id: `aula-${i + 1}`,
-                          title,
-                          ...estado,
-                        })),
-                      },
-                    ],
-                  } as unknown as CourseDetailView
-                }
-                cursoHref={curso.href}
-                aulaId="aula-2"
-                link="https://exemplo.test/guarda-estrelas"
-                quem={{ name: 'Debinha', age: 8, avatarUrl: null }}
-                onFechar={() => {}}
-              />
+              <ListaDeAulas {...lista} onFechar={() => {}} />
             </div>
           )}
         </LessonPlayerProvider>
@@ -311,8 +316,38 @@ function Fim({ cena }: { cena: string }) {
   )
 }
 
-export function Aula({ faixa, cena }: { faixa: AgeBand; cena: string }): ReactNode {
-  const posicao = { index: 1, total: 3 }
+const naParte = (sectionId: string) => ({ sectionId }) as LessonDetailView['learningProgress']
+
+/** `video`: a primeira parte, com um vídeo; `ultima`: a que termina a aula. */
+function aulaDa(cena: string): LessonDetailView {
+  if (cena === 'ultima') return { ...lesson, learningProgress: naParte('parte-3') }
+  if (cena !== 'video') return lesson
+  const video = {
+    id: 'video-1',
+    kind: 'video',
+    sortOrder: -1,
+    content: {
+      kind: 'video',
+      provider: 'file',
+      src: '/ilustra/sem-video.mp4',
+      posterUrl: arte('c-estrelas'),
+      durationSeconds: 90,
+    },
+  }
+  return {
+    ...lesson,
+    learningProgress: naParte('parte-1'),
+    blocks: [video, ...lesson.blocks],
+    sections: partes.map((parte, i) =>
+      i === 0 ? { ...parte, blockIds: ['video-1', 'fala-1'] } : parte,
+    ),
+  } as unknown as LessonDetailView
+}
+
+function DentroDaAula({ faixa, cena }: { faixa: AgeBand; cena: string }): ReactNode {
+  const aula = aulaDa(cena)
+  const posicao = { index: { video: 0, ultima: 2 }[cena] ?? 1, total: 3 }
+  const { outlineCollapsed, toggleOutline } = useFocusMode()
   const cumpriu = cena === 'certa' ? true : cena === 'falta' ? false : null
   // Como no app: do Explorador ao Inventor a ajuda abre pelo alto; nas outras, pelo pé.
   const helpOpener = useRef<(() => void) | null>(null)
@@ -337,7 +372,7 @@ export function Aula({ faixa, cena }: { faixa: AgeBand; cena: string }): ReactNo
             <AltoDaAula
               curso={curso}
               aula={NOME}
-              partes={estadosDasPartes(lesson.sections, lesson.sectionProgress, posicao)}
+              partes={estadosDasPartes(aula.sections, lesson.sectionProgress, posicao)}
               percentual={partesFeitas(lesson.sectionProgress, posicao)}
               estrelas={1}
               moedas={120}
@@ -345,9 +380,10 @@ export function Aula({ faixa, cena }: { faixa: AgeBand; cena: string }): ReactNo
                 helpOpener.current?.()
                 return true
               }}
+              aulas={{ aberta: !outlineCollapsed, onAbrir: toggleOutline }}
             />
             <LessonSections
-              lesson={lesson}
+              lesson={aula}
               kids
               lessonTitle={lesson.title}
               immersive
@@ -364,9 +400,57 @@ export function Aula({ faixa, cena }: { faixa: AgeBand; cena: string }): ReactNo
               renderBlocks={(blocks) => <KidsLessonBlocks blocks={blocks} />}
             />
           </div>
+          <AulasAoLado {...lista} aberta={!outlineCollapsed} onFechar={toggleOutline} />
           {cena === 'fim' || cena === 'mural' ? <Fim cena={cena} /> : null}
         </LessonPlayerProvider>
       </KidsLessonCopy>
     </FaixaDaAula>
+  )
+}
+
+const conta = {
+  user: {
+    id: EU,
+    email: '',
+    firstName: 'Debinha',
+    lastName: '',
+    role: 'customer',
+    status: 'active',
+    avatarUrl: null,
+    activeProfile: { accountId: '22222222-2222-4222-8222-222222222222', name: 'Debinha' },
+  },
+  gamification: {
+    xp: 640,
+    streak: { current: 5, best: 9, activeToday: true },
+    badges: [],
+    level: null,
+    coins: { balance: 120 },
+    ranking: { position: 4, total: 80 },
+  },
+  familiaHref: 'https://familia.example/minha-familia',
+  faixaNome: '',
+} as unknown as ContaDoMenu
+
+/** A aula com o alto e a barra do celular em volta, e a alça ou o "Aulas" que abrem a lista. */
+export function Aula({ faixa, cena }: { faixa: AgeBand; cena: string }): ReactNode {
+  return (
+    <PathnameContext.Provider value={`${curso.href}/aulas/aula-2`}>
+      <KidsTeacherUnreadProvider viewerId={EU}>
+        <FocusModeProvider viewerId={EU}>
+          <div className="kids-shell-row flex flex-col">
+            <TopoDoCelular conta={{ ...conta, faixa }} />
+            <FocusModeToggle target="outline" />
+            {/* O lugar que o `MainContainer` dá à aula. */}
+            <main
+              data-tela="aula"
+              className="kids-aula min-h-dvh w-full px-4 pt-6 pb-40 md:px-(--kids-lesson-gutter) md:pt-8 md:pb-32 md:[--kids-lesson-gutter:2.5rem]"
+            >
+              <DentroDaAula faixa={faixa} cena={cena} />
+            </main>
+            <BarraDoCelular faixa={faixa} />
+          </div>
+        </FocusModeProvider>
+      </KidsTeacherUnreadProvider>
+    </PathnameContext.Provider>
   )
 }

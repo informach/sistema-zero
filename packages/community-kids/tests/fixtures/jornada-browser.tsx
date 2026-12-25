@@ -184,7 +184,9 @@ createRoot(root).render(
       <SearchParamsContext.Provider value={new URLSearchParams()}>
         <PlatformSupports band={faixa} viewerId={EU} readOnly={false}>
           {/* O lugar do menu lateral no computador, para a página ter a largura do app. */}
-          {naAula ? (
+          {tela === 'aula' ? (
+            montar()
+          ) : naAula ? (
             // A aula abre com o menu recolhido, no lugar que o `MainContainer` dá a ela.
             <main
               data-sz-pagina

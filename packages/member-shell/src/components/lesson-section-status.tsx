@@ -157,18 +157,22 @@ export function LessonSectionStatus({
 }) {
   const copy = useLessonCopy()
   const raiz = `sz-lesson-status text-sm${className ? ` ${className}` : ''}`
-  if (completed)
+  if (completed) {
+    const text = ultima ? copy.secoes.prontaUltima : copy.secoes.pronta
+    const pronta = <Item item={{ kind: 'lesson', text }} preview={preview} />
     return (
       <div className={raiz} data-state="pronto" role="status">
-        <Item
-          item={{
-            kind: 'lesson',
-            text: ultima ? copy.secoes.prontaUltima : copy.secoes.pronta,
-          }}
-          preview={preview}
-        />
+        {ouvir ? (
+          <div className="flex items-center gap-3">
+            <div className="min-w-0 flex-1">{pronta}</div>
+            <ZappyOuvirButton compacto rotulo="Ouvir o recado" textos={[text]} />
+          </div>
+        ) : (
+          pronta
+        )}
       </div>
     )
+  }
   const lista: SectionPendingItem[] = items.length
     ? [...items]
     : fallback
