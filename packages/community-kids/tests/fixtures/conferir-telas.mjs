@@ -5,15 +5,26 @@ import { join } from 'node:path'
  * Passa por cada tela nas três larguras e confere o que vale para todas: nada passa da largura, as
  * imagens existem, os botões têm 44 px e há no máximo um botão amarelo. Com uma janela aberta, só ela
  * conta: a página de trás está coberta. `roteiros`: `{ nome, endereco, toques, larguras }`. Cada
- * tela abre numa página só dela, fechada no fim: a memória do navegador não acumula.
+ * tela abre numa página só dela, fechada no fim: a memória do navegador não acumula. `aoMesmoTempo`:
+ * quantas telas por vez, cada fila com o seu próprio navegador guardado; `preparar` arruma cada um.
  */
 export async function conferirTelas(
-  { page: primeira, origin, artifacts },
-  { roteiros, fotos = false, larguras: deTodas = [1440, 768, 390], pausa = 250 },
+  { novaPagina, origin, artifacts },
+  {
+    roteiros,
+    fotos = false,
+    larguras: deTodas = [1440, 768, 390],
+    pausa = 250,
+    aoMesmoTempo = 1,
+    preparar,
+  },
 ) {
   const falhas = []
-  const contexto = primeira.context()
-  for (const { nome, endereco, toques, amarelos = 1, larguras = deTodas } of roteiros) {
+  const fila = [...roteiros]
+  const conferir = async (
+    contexto,
+    { nome, endereco, toques, amarelos = 1, larguras = deTodas },
+  ) => {
     const page = await contexto.newPage()
     page.setDefaultTimeout(8000)
     for (const largura of larguras) {
@@ -44,6 +55,12 @@ export async function conferirTelas(
     }
     await page.close()
   }
+  const seguir = async () => {
+    const contexto = (await novaPagina()).context()
+    await preparar?.(contexto)
+    for (let tela = fila.shift(); tela; tela = fila.shift()) await conferir(contexto, tela)
+  }
+  await Promise.all(Array.from({ length: aoMesmoTempo }, seguir))
   assert.deepEqual(falhas, [])
 }
 
