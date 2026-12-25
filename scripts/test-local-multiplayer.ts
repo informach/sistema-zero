@@ -107,6 +107,7 @@ function pngDaNave(): Uint8Array {
 interface Processo {
   filho: ChildProcess
   saida: string
+  encerrado: boolean
   fim: Promise<number | null>
 }
 
@@ -121,8 +122,14 @@ function iniciar(py: string, args: string[], cwd: string, env: Record<string, st
   const processo: Processo = {
     filho,
     saida: '',
+    encerrado: false,
     // O relatório pode estar no último trecho de stdout quando o processo termina.
-    fim: new Promise((ok) => filho.once('close', (codigo) => ok(codigo))),
+    fim: new Promise((ok) => {
+      filho.once('close', (codigo) => {
+        processo.encerrado = true
+        ok(codigo)
+      })
+    }),
   }
   filho.stdout!.on('data', (parte) => {
     processo.saida += String(parte)
@@ -260,7 +267,7 @@ for (const motor of motores) {
       await esperar(
         () => {
           const vagas = clientes.map((cliente) => {
-            if (cliente.filho.exitCode !== null)
+            if (cliente.encerrado)
               throw new Error('Um dos quatro computadores saiu antes do teste de lotação.')
             return /entrou na sala como jogador ([1-4])\./.exec(cliente.saida)?.[1]
           })
