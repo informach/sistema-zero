@@ -4,6 +4,7 @@ import {
   PensaBoardNodeSchema,
 } from '@sistemazero/core/pensa'
 import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
+import { Caixinha } from '@sistemazero/ui/kids'
 import { type ReactNode, useEffect, useId, useRef, useState } from 'react'
 
 export function NodeEditor({
@@ -86,15 +87,13 @@ export function NodeEditor({
   const arquiteto = useCreatorPresentation()?.band === 'arquiteto'
   const resolvida =
     arquiteto && node.role === 'question' && node.kind === 'text' ? (
-      <label className="pz-check">
-        <input
-          type="checkbox"
-          checked={node.resolved === true}
-          disabled={blocked || readOnly}
-          onChange={(e) => onApply({ resolved: e.target.checked || undefined })}
-        />
+      <Caixinha
+        checked={node.resolved === true}
+        disabled={blocked || readOnly}
+        onChange={(e) => onApply({ resolved: e.target.checked || undefined })}
+      >
         Dúvida resolvida
-      </label>
+      </Caixinha>
     ) : null
   const textField = useRef<HTMLTextAreaElement>(null)
   const adultSummary = useRef<HTMLElement>(null)
