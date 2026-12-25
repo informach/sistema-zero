@@ -3312,7 +3312,7 @@
   }
 
   /* A cor do tipo: a mesma no cartão, na lista, na legenda e na ideia que o Zappy propõe. */
-  :is(.pz-ideia, .pz-lista .kz-item, .pz-quadro__legenda > li, .pz-sugestao) {
+  :where(.pz-ideia, .pz-lista .kz-item, .pz-quadro__legenda > li, .pz-sugestao) {
     --pz-tipo: color-mix(in oklab, var(--kz-amarelo) 30%, #fff);
   }
   [data-tipo="question"] {
@@ -3762,6 +3762,7 @@
   /* O lugar: vazio, ele inteiro é o botão; cheio, a figura e o que a criança contou. */
   .pz-lugar {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     min-height: 9.5rem;
     background: var(--sz-card);
     box-shadow: var(--kz-papel);
@@ -3953,8 +3954,8 @@
     object-fit: contain;
   }
 
-  /* Do celular ao tablet em pé, cada lugar ganha a largura dele. */
-  @container kz-ferramenta (width < 56rem) {
+  /* Do celular ao tablet, cada lugar ganha a largura dele. */
+  @container kz-ferramenta (width < 60rem) {
     .pz-historia {
       padding: calc(var(--fx-vao) * 0.6);
     }
@@ -3963,6 +3964,10 @@
     }
     .pz-historia__passos {
       gap: 0.5rem;
+    }
+    .pz-lugar[data-passo] > .pz-lugar__por > .pz-lugar__titulo {
+      flex-direction: column;
+      gap: 0.375rem;
     }
     .pz-lugar__dicas {
       --pz-acao: 2.125rem;
