@@ -41,6 +41,7 @@
    Estúdio desenhar as mesmas peças; o faisca.css vem depois (os modificadores por faixa). */
 @import "@sistemazero/ui/faixa-faisca.css";
 @import "./moldura.css";
+@import "./entrada.css";
 @import "./faisca.css";
 @import "./faixa-aula.css";
 @import "./aula.css";

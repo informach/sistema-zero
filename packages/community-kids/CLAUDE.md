@@ -1730,8 +1730,7 @@ de número, menu ⋯ acessível) em `app/pais/_components/parent-ui.tsx`.
   ⚠️ `welcome_opened` conta UMA vez por conta e navegador (a marca `welcome-seen`): o guia
   acompanha a família por várias páginas e contava a cada volta à Família.
 - **A grade "Quem vai criar hoje?" (11/10/2026, pedido dela como diretor de arte):** `/perfis` usa
-  a MESMA moldura da entrada pelo login (`AuthSplitShell`: logo + painel da marca); antes ela
-  boiava sem logo num chão vazio. Na escolha de perfil o título e a frase ficam no eixo do meio
+  a MESMA porta da entrada pelo login (`PortaDoKids`, ver "Entrada, festas, avisos, baú e ajuda"). Na escolha de perfil o título e a frase ficam no eixo do meio
   (com um perfil só o cartão nasce centrado e o título à esquerda o deixava torto); o formulário
   do código segue alinhado à esquerda. No cartão, a ação vem logo depois do nome, em pílula
   ("Entrar" na cor de ação, "Pedir código" em cinza), e os avisos ("Último perfil usado", acesso
@@ -3355,8 +3354,7 @@ o caminho da Comunidade. O Mural e o Clube fechados são de `convivio/fechado.ts
 - **Link:** a página de continuidade com UTM, `comunidadeContinuarUrl(origem)` em `lib/links.ts`
   (`…/kids/comunidade-dos-criadores/oferta/continuar?utm_source=plataforma&utm_medium=app&utm_content=<origem>`),
   aqui `ferramenta-<estudio|pinta|pensa|molda>`. Os outros links da Comunidade usam o mesmo helper com
-  origem própria: `perfis-nao-incluidos` (`ProfilesNotIncluded`), `pais-limite-perfis`
-  (`ProfileAllowanceNote`), `criar-oficinas-ao-vivo` (`/criar`). A constante `COMUNIDADE_OFERTA_URL`
+  origem própria: `criar-oficinas-ao-vivo` (`/criar`). A constante `COMUNIDADE_OFERTA_URL`
   (sem UTM) segue como base. Constante nomeada, NÃO env.
 - **Guarda:** `tests/ferramenta-fechada.test.tsx` trava as palavras, o botão e o endereço, e
   `tests/copy-produto-bloqueado.test.ts` reprova "tudo liberado" em qualquer texto de tela do `src/`.
@@ -3411,15 +3409,7 @@ o caminho da Comunidade. O Mural e o Clube fechados são de `convivio/fechado.ts
   login recente e o convite da data), `tests/guide-components.test.tsx` (a recusa da data na
   edição) e `tests/copy-produto-bloqueado.test.tsx` (a volta de quem já chegou ao posto).
 
-### O molde das telas de recado (11/09/2026)
-
-Essas telas não têm imagem-modelo, então seguem a régua das que têm. Todas passam por
-**`kids-recado.tsx`** (`KidsRecado`): faixa creme, cartão branco no meio com a arte, a pílula amarela
-do motivo (`chip`), o h1, as frases, os botões em pílula chapada e a letrinha miúda (`footnote`);
-`closing` abre a faixa lilás com um `KidsClosingCard` (a Comunidade dos Criadores no produto
-bloqueado). Usam o molde: `KidsLockedProduct`, `KidsJourneyLockedProduct`, `KidsJourneyLockedStudio`,
-`KidsLockedCourse` e `KidsLockedSpace`. Antes cada uma escrevia a coluna à mão, e quatro já tinham drifado
-(duas sem faixa, três tamanhos de título, dois botões).
+### O recado dentro das rotas de ferramenta (11/09/2026)
 
 ⚠️ **Nas rotas de ferramenta (Estúdio, Pinta, Pensa, Molda) o recado vai dentro do
 `ToolRouteRecado`** (`tool-route-recado.tsx`, `<ToolRouteRecado screen={KidsLockedPinta} />`).
@@ -3431,25 +3421,11 @@ e reserva o espaço dela (`--kids-barra`), que a última faixa devolve e pinta: 
 janela alta. `tests/tool-route-recado.test.tsx` trava o par e varre as cinco páginas: nenhuma
 devolve um `Kids*` solto.
 
-### As telas fora do `(app)` e os estados de erro (11/09/2026)
+### As telas fora do `(app)` e os estados de erro
 
-Também sem imagem-modelo, na mesma régua. Uma tela INTEIRA fora do grupo `(app)` (a grade de
-perfis, o formulário e as compras dos pais, `/responsavel`, o Atendimento) usa **`KidsScreen`**
-(`kids-screen.tsx`): um `<main>` com uma faixa só, do topo ao pé. A classe da faixa,
-`KIDS_SCREEN_BAND`, anula o `last:-mb-24 last:pb-24` da `KidsBand` (fora do `(app)` não há barra de
-abas por baixo, e a margem abriria 96px de rolagem à toa) e centra o conteúdo na altura;
-`align="start"` deixa as telas de LISTA no alto. As telas de recado inteiras (`ProfilesUnavailable`,
-`ProfilesNotIncluded`, o 404 da raiz e os `error.tsx` do `/jogar` e do `/validar`) passam a mesma
-classe pelo `bandClassName` do `KidsRecado`.
-- O `error.tsx` do `(app)` e a validação do certificado (`/validar/[id]`) também são `KidsRecado`,
-  sem a pílula do motivo (foi a gente que tropeçou, ou é um veredito). O `global-error.tsx` fica
-  de fora: ele não recebe o `globals.css`.
-- Entrar, esqueci e redefinir: o `Card` do ui com `AUTH_CARD`/`AUTH_TITLE` (`auth-card.ts`). O
-  `Card` pinta com utilitárias, então o `.kids-carta` (em camada) perderia para elas. O painel de
-  marca virou o herói azul (`.kids-marca`), sem as bolhas e as estrelinhas.
-- Os `Button` do ui nessas telas ganham a pílula e os 44px pelo CONTÊINER
-  (`[&_button]:min-h-11 [&_button]:rounded-full`): o ui desenha 36px com cantos de 8px, e o
-  `perfis-client` está a poucas linhas do teto de 600 do `component-boundaries`.
+Tudo o que abre sem o menu usa a porta da entrada (`PortaDoKids`): ver "Entrada, festas, avisos, baú e
+ajuda". O `global-error.tsx` fica de fora, porque não recebe o `globals.css`.
+
 - Perfil público (`/crianca/[id]`): herói azul como o do Meu perfil, e a seta volta para a
   Comunidade (`inner` do item no `nav.ts`). O Quarto ganhou cabeçalho com a seta para Meu espaço
   (`quarto-header.tsx`, o mesmo no `loading.tsx`).
@@ -5033,11 +5009,15 @@ Uma tela só para as sete faixas, nas peças do design system. A faixa vem de `u
 
 ## Entrada, festas, avisos, baú e ajuda (25/12/2026)
 
-**A entrada vale para todas as faixas** (ainda não se sabe quem é): `components/kids/entrada/`
-(`PortaDoKids`, `CasasDoCodigo`, `TecladoDoNumero`, `AjudaParaEntrar`). `MolduraDaEntrada` põe a porta
-em `/login/aluno` e `/ajuda/entrar`; o resto do `(auth)` segue no `AuthSplitShell`. O campo do código e
-o do número são inputs de verdade, transparentes, por cima das casas. Número recusado e excesso de
-tentativas param a tela (`pinRefused`); erro de conexão nunca marca o campo. Prova:
+**A entrada vale para todas as faixas** (ainda não se sabe quem é, e a régua dá as medidas da Faísca):
+`components/kids/entrada/`, com o arranjo em `app/entrada.css`. `PortaDoKids` é o fundo escuro com a
+marca, em todo o `(auth)`, em `/perfis` e nas páginas públicas. Dentro dela, um de três: `QuemEEsse` (a
+pergunta e um cartão por escolha), `CartaoDaPorta` com `TopoDaPorta` (código, número secreto, ajuda,
+suporte) ou `RecadoDaPorta` (o jogo, o resumo, o certificado e os perfis que não vieram; com `figura` e
+sem Ouvir quando quem lê é um adulto). `ChamarDaEntrada` é o "Chamar um adulto" em branco, porque o
+marinho some nesse fundo. O campo do código e o do número são inputs de verdade, transparentes, por
+cima das casas. Número recusado e excesso de tentativas param a tela (`pinRefused`); erro de conexão
+nunca marca o campo. Prova:
 `node tests/entrada-browser.mjs [--fotos]`.
 
 **Todo o resto é uma peça só para as sete faixas**, em `components/kids/moldura/`. A faixa vem de

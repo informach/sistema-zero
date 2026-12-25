@@ -1,8 +1,8 @@
 'use client'
 
+import { Botao, Desenho } from '@sistemazero/member-shell/components/kids'
 import { Undo2, Users } from 'lucide-react'
-import type { Ref } from 'react'
-import { cn } from '@/lib/cn'
+import type { ReactNode, Ref } from 'react'
 import { ChamarAdulto } from '../moldura/chamar-adulto'
 
 /** As letras do código, sem o hífen e os espaços. */
@@ -35,7 +35,7 @@ export function CasasDoCodigo({
 }) {
   const letras = letrasDoCodigo(valor)
   return (
-    <div className="relative">
+    <div className="kz-entrada__campo">
       <input
         ref={campoRef}
         id="study-code"
@@ -56,26 +56,20 @@ export function CasasDoCodigo({
         autoCapitalize="characters"
         spellCheck={false}
         maxLength={21}
-        className="peer absolute inset-0 z-10 size-full cursor-text bg-transparent text-transparent caret-transparent outline-none selection:bg-transparent"
       />
       <div
         aria-hidden
-        className="flex flex-col items-center justify-center gap-3 rounded-3xl p-1 peer-focus-visible:outline-3 peer-focus-visible:outline-(--sz-action) peer-focus-visible:outline-offset-4 sm:flex-row sm:gap-5"
+        className="kz-entrada__casas kz-entrada__casas--codigo"
+        data-erro={erro || undefined}
       >
         {grupos.map((grupo) => (
-          <span key={grupo[0]} className="grid w-full grid-cols-5 gap-2">
+          <span key={grupo[0]}>
             {grupo.map((casa) => (
               <span
                 key={casa}
-                className={cn(
-                  'sz-display grid aspect-[4/5] max-h-20 w-full place-items-center rounded-2xl text-3xl md:text-4xl',
-                  letras[casa] ? 'bg-white' : 'bg-(--sz-ground-alt)',
-                  erro
-                    ? 'shadow-[inset_0_0_0_4px_#b55a00]'
-                    : casa === letras.length
-                      ? 'shadow-[inset_0_0_0_4px_var(--sz-action)]'
-                      : 'shadow-[inset_0_0_0_3px_#b9c6d9]',
-                )}
+                className="kz-titulo kz-entrada__casa"
+                data-cheia={Boolean(letras[casa]) || undefined}
+                data-agora={casa === letras.length || undefined}
               >
                 {letras[casa] ?? ''}
               </span>
@@ -87,31 +81,39 @@ export function CasasDoCodigo({
   )
 }
 
-/** As casas do número secreto: quatro, ou seis quando a criança passa do quarto. */
-export function CasasDoNumero({ quantos, erro = false }: { quantos: number; erro?: boolean }) {
-  const casas = quantos > 4 ? 6 : 4
+/**
+ * As casas do número secreto: quatro, ou seis quando a criança passa do quarto. Com `children`, o
+ * campo de verdade fica por cima.
+ */
+export function CasasDoNumero({
+  quantos,
+  erro = false,
+  children,
+}: {
+  quantos: number
+  erro?: boolean
+  children?: ReactNode
+}) {
   return (
-    <div aria-hidden className="flex justify-center gap-3 md:gap-4">
-      {Array.from({ length: casas }, (_, casa) => (
-        <span
-          // biome-ignore lint/suspicious/noArrayIndexKey: a posição É a casa
-          key={casa}
-          className={cn(
-            'size-12 rounded-2xl md:size-15 md:rounded-[1.25rem]',
-            casa < quantos
-              ? 'bg-(--sz-action)'
-              : erro
-                ? 'shadow-[inset_0_0_0_4px_#b55a00]'
-                : 'shadow-[inset_0_0_0_4px_#b9c6d9]',
-          )}
-        />
-      ))}
+    <div className="kz-entrada__campo">
+      {children}
+      <div
+        aria-hidden
+        className="kz-entrada__casas kz-entrada__casas--numero"
+        data-erro={erro || undefined}
+      >
+        {Array.from({ length: quantos > 4 ? 6 : 4 }, (_, casa) => (
+          <span
+            // biome-ignore lint/suspicious/noArrayIndexKey: a posição É a casa
+            key={casa}
+            className="kz-entrada__casa"
+            data-cheia={casa < quantos || undefined}
+          />
+        ))}
+      </div>
     </div>
   )
 }
-
-const TECLA =
-  'grid min-h-16 place-items-center rounded-2xl bg-white text-(--sz-ink) shadow-[0_0_0_2px_var(--sz-line),0_5px_0_2px_var(--sz-card-step)] active:translate-y-1 active:shadow-[0_0_0_2px_var(--sz-line),0_1px_0_2px_var(--sz-card-step)] disabled:opacity-60 md:min-h-[4.5rem] focus-visible:outline-3 focus-visible:outline-(--sz-action) focus-visible:outline-offset-4'
 
 /** O teclado grande do número secreto: os números, chamar um adulto e apagar. */
 export function TecladoDoNumero({
@@ -126,38 +128,37 @@ export function TecladoDoNumero({
   // Apertar uma tecla da tela não tira o foco do campo: o teclado do computador segue valendo.
   const segurarFoco = (event: { preventDefault: () => void }) => event.preventDefault()
   const numero = (valor: string) => (
-    <button
+    <Botao
       key={valor}
-      type="button"
+      papel="outro"
+      className="kz-botao--numero"
       disabled={desligado}
       onMouseDown={segurarFoco}
       onClick={() => onNumero(valor)}
-      className={cn(TECLA, 'sz-display text-3xl')}
     >
       {valor}
-    </button>
+    </Botao>
   )
   return (
-    <div role="group" aria-label="Números" className="grid grid-cols-3 gap-3 md:gap-3.5">
+    <div role="group" aria-label="Números" className="kz-entrada__teclas">
       {['1', '2', '3', '4', '5', '6', '7', '8', '9'].map(numero)}
       <ChamarAdulto
         gatilho={(abrir) => (
-          <button type="button" aria-label="Chamar um adulto" onClick={abrir} className={TECLA}>
-            <Users className="size-8" strokeWidth={2.5} aria-hidden />
-          </button>
+          <Botao papel="outro" aria-label="Chamar um adulto" onClick={abrir}>
+            <Desenho icone={Users} />
+          </Botao>
         )}
       />
       {numero('0')}
-      <button
-        type="button"
+      <Botao
+        papel="outro"
         aria-label="Apagar"
         disabled={desligado}
         onMouseDown={segurarFoco}
         onClick={onApagar}
-        className={TECLA}
       >
-        <Undo2 className="size-8" strokeWidth={2.75} aria-hidden />
-      </button>
+        <Desenho icone={Undo2} />
+      </Botao>
     </div>
   )
 }

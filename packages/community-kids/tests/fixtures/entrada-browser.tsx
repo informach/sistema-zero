@@ -7,9 +7,14 @@ import {
 } from 'next/dist/shared/lib/hooks-client-context.shared-runtime'
 import type { ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
+import JogarNaoAbriu from '../../src/app/jogar/[id]/error'
 import { AjudaParaEntrar } from '../../src/components/kids/entrada/ajuda'
+import { ContaNoFamilia } from '../../src/components/kids/entrada/conta-no-familia'
 import { PortaDoKids } from '../../src/components/kids/entrada/porta'
+import { QuemVaiEntrar } from '../../src/components/kids/entrada/quem-vai-entrar'
+import { ProfilesUnavailable } from '../../src/components/kids/profiles-unavailable'
 import { StudentEntry } from '../../src/components/kids/student-entry'
+import { SupportProfileSelector } from '../../src/components/kids/support-profile-selector'
 
 /** A entrada, uma tela de cada vez: `?tela=<nome>`. Dados de exemplo. */
 const busca = new URLSearchParams(location.search)
@@ -39,6 +44,13 @@ const CRIANCAS = [
   perfil(3, 'Maria Antonieta', { available: false }),
 ]
 const TELAS: Record<string, () => ReactNode> = {
+  porta: () => <QuemVaiEntrar crianca="/login/aluno" responsavel="https://familia.example/login" />,
+  familia: () => (
+    <ContaNoFamilia
+      titulo="A conta do responsável agora fica no Sistema Zero Família"
+      frase="Abra o Sistema Zero Família no navegador e entre com o mesmo e-mail. Lá ficam a senha, os convites e tudo o que é da família."
+    />
+  ),
   quem: () => <StudentEntry profiles={CRIANCAS} />,
   codigo: () => <StudentEntry profiles={[]} />,
   ajuda: () => (
@@ -47,6 +59,23 @@ const TELAS: Record<string, () => ReactNode> = {
       forgot="https://familia.example/esqueci-senha"
     />
   ),
+  suporte: () => (
+    <SupportProfileSelector
+      profiles={[{ id: 'a', name: 'Lia' }]}
+      familyChildren={[
+        { id: 'b', name: 'Theo', supportAllowed: true },
+        { id: 'c', name: 'Maria Antonieta', supportAllowed: false },
+      ]}
+      actorName="Equipe"
+      familyName="Responsável"
+      mode="readonly"
+    />
+  ),
+}
+/** As que já trazem a porta. */
+const INTEIRAS: Record<string, () => ReactNode> = {
+  jogo: () => <JogarNaoAbriu error={new Error('prova')} reset={nada} />,
+  perfis: () => <ProfilesUnavailable />,
 }
 
 const raiz = document.getElementById('root')
@@ -57,7 +86,7 @@ if (raiz)
         <PathnameContext.Provider value="/">
           <SearchParamsContext.Provider value={busca}>
             <div data-tela={tela}>
-              <PortaDoKids>{TELAS[tela]?.()}</PortaDoKids>
+              {INTEIRAS[tela]?.() ?? <PortaDoKids>{TELAS[tela]?.()}</PortaDoKids>}
             </div>
           </SearchParamsContext.Provider>
         </PathnameContext.Provider>

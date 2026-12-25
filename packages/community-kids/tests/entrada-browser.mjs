@@ -4,11 +4,11 @@ import { runKidsComponentBrowser } from './fixtures/kids-component-browser.mjs'
 
 /**
  * A entrada do Kids no Chromium, a mesma para todas as faixas: quem vai entrar, o código, o número
- * secreto e a ajuda. Confere que nada passa da largura, que não há imagem quebrada, um só botão
+ * secreto, a ajuda e os recados que abrem sem login. Confere que nada passa da largura, que não há imagem quebrada, um só botão
  * amarelo e alvos de 44px. `--fotos` guarda cada tela em `.cache/fase1-familias/entrada/`.
  */
 const fotos = process.argv.includes('--fotos')
-const TELAS = ['quem', 'codigo', 'ajuda']
+const TELAS = ['porta', 'familia', 'quem', 'codigo', 'ajuda', 'suporte', 'jogo', 'perfis']
 const LARGURAS = [1440, 820, 390]
 await runKidsComponentBrowser(
   {
@@ -35,8 +35,8 @@ await runKidsComponentBrowser(
         quebradas: [...document.images]
           .filter((i) => i.complete && i.naturalWidth === 0)
           .map((i) => i.getAttribute('src')?.slice(0, 80)),
-        amarelos: document.querySelectorAll('.fx-botao--amarelo').length,
-        pequenos: [...document.querySelectorAll('button, a.fx-botao, nav a')]
+        amarelos: document.querySelectorAll('.kz-botao--seguir').length,
+        pequenos: [...document.querySelectorAll('button, a.kz-botao, nav a, summary')]
           .filter((el) => {
             const r = el.getBoundingClientRect()
             return r.width > 0 && r.height > 0 && (r.height < 44 || r.width < 44)
