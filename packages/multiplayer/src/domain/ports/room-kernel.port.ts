@@ -11,7 +11,15 @@ import type { SimulationStepResult } from '@sistemazero/multiplayer-sim/session'
  * O resultado de um passo como sai do processo do kernel. Igual ao `SimulationStepResult`, menos
  * o frame autoritativo bruto: ele tem o estado privado de todos e não sai do processo do kernel.
  */
-export type RoomKernelStep = Omit<SimulationStepResult, 'authoritativeFrame'>
+export type RoomKernelStep = Omit<SimulationStepResult, 'authoritativeFrame'> & {
+  /**
+   * MP-58: quanto o passo levou DENTRO do kernel (a parte de jogo que o juiz do orçamento confere),
+   * sem a ida e volta ao processo. É a "CPU por tick" da sala na certificação de carga.
+   */
+  readonly workMs?: number
+  /** MP-58: a CPU do passo no processo do kernel (ms), sem a espera pela máquina disputada. */
+  readonly cpuMs?: number
+}
 
 export interface RoomKernelOpen {
   readonly rules: unknown

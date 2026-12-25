@@ -45,7 +45,11 @@ async function playing() {
   const dir = await mkdtemp(join(tmpdir(), 'mp-prefixo-'))
   cleanups.push(() => rm(dir, { recursive: true, force: true }))
   const blobs = new FlakyBlobs(new FileCheckpointStore(dir))
-  const harness = await startRooms({ checkpoints: blobs })
+  // MP-58: "fora" derruba o armazenamento E a cauda do diário no banco (a durabilidade inteira).
+  const harness = await startRooms({
+    checkpoints: blobs,
+    wrapRuntimeStore: (store) => blobs.journal(store),
+  })
   cleanups.push(() => harness.dispose())
   const manifest = manifestFor(movementRace, harness.kernelHash)
   harness.artifacts.register(manifest.rulesHash, movementRace)

@@ -22,9 +22,15 @@ import {
   roomAuthorScope,
   withRoomTransaction,
 } from '../../infrastructure/persistence/drizzle/transaction'
-import type { JournalCommandRow, JournalStore, SealedBlobRow } from '../recovery/checkpoint.service'
+import type {
+  JournalBlobRow,
+  JournalCommandRow,
+  JournalStore,
+  SealedBlobRow,
+} from '../recovery/checkpoint.service'
 import { RecoveryRefusal } from '../recovery/checkpoint.service'
 import { closeLockedRoom } from './close-room'
+import { FRAMED_OPERATIONS_KEPT } from './room-authority'
 
 /**
  * Prazo da retomada (6.5): sessenta segundos desde a última posse confirmada do processo que caiu
@@ -66,7 +72,7 @@ export type RecoveryClaim =
 /** As linhas do diário de uma sala, para a retomada (todas as gerações). */
 export interface JournalRows {
   checkpoint: (SealedBlobRow & { generation: number; seq: number }) | null
-  batches: (SealedBlobRow & { generation: number; firstSeq: number; lastSeq: number })[]
+  batches: (JournalBlobRow & { generation: number; firstSeq: number; lastSeq: number })[]
   operations: { profileId: string; operationId: string }[]
   /**
    * MP-23: quando a posição durável mais nova foi gravada (o lote ou o checkpoint mais adiante),
@@ -417,7 +423,7 @@ export class RoomRuntimeStore implements JournalStore {
     generation: number
     firstSeq: number
     lastSeq: number
-    blob: SealedBlobRow
+    blob: JournalBlobRow
     commands: JournalCommandRow[]
   }): Promise<void> {
     return this.inRoom(input.roomId, async (context, room) => {
@@ -434,7 +440,9 @@ export class RoomRuntimeStore implements JournalStore {
         lastTick: input.lastSeq,
         firstCursor: cursor,
         lastCursor: cursor + input.commands.length,
-        ...input.blob,
+        ...blobColumns(input.blob),
+        // MP-58: a cauda cifrada mora na linha (o R2 só recebe checkpoints).
+        inlineBlob: input.blob.inline ?? null,
         createdAt: now,
       })
       if (input.commands.length)
@@ -603,10 +611,14 @@ export class RoomRuntimeStore implements JournalStore {
       .from(roomInputBatches)
       .where(and(eq(roomInputBatches.roomId, id), gt(roomInputBatches.lastTick, after)))
       .orderBy(asc(roomInputBatches.firstTick), asc(roomInputBatches.generation))
-    const operations = await this.deps.db
+    // MP-58: só as últimas ações (a deduplicação da sala lembra as mesmas); em ordem de entrada.
+    const recent = await this.deps.db
       .select({ profileId: roomCommands.profileId, operationId: roomCommands.operationId })
       .from(roomCommands)
       .where(eq(roomCommands.roomId, id))
+      .orderBy(desc(roomCommands.cursor), desc(roomCommands.generation))
+      .limit(FRAMED_OPERATIONS_KEPT)
+    const operations = recent.reverse()
     // O ponto durável mais adiante: o último lote, ou o checkpoint quando não há lote depois dele.
     const latest = batches.reduce<{ seq: number; at: Date } | null>(
       (best, batch) =>
@@ -619,6 +631,7 @@ export class RoomRuntimeStore implements JournalStore {
         : null,
       batches: batches.map((batch) => ({
         ...blobColumns(batch),
+        inline: batch.inlineBlob ?? null,
         generation: batch.generation,
         firstSeq: batch.firstTick,
         lastSeq: batch.lastTick,

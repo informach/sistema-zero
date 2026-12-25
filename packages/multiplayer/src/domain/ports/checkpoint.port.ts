@@ -79,4 +79,11 @@ export interface RoomDurability {
   readonly durableSeq: number
   /** Desde quando há quadro anotado e ainda não durável (relógio do processo); `null` se nenhum. */
   readonly pendingSince: number | null
+  /**
+   * MP-58: desde quando a cauda do diário no banco tem quadro durável que nenhum checkpoint cobre
+   * (relógio do processo); `null` quando o último checkpoint cobre tudo. A cauda só cresce enquanto
+   * o checkpoint não avança (R2 fora ou lento): a sala confere esta idade para a retomada repetir
+   * pouco e caber no orçamento de 60 s.
+   */
+  readonly tailSince: number | null
 }

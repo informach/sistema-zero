@@ -34,7 +34,7 @@ const sims = new Map<string, SimulationSession>()
 const writer = Bun.stdout.writer()
 const decoder = new TextDecoder()
 
-let work = { setupMs: 0, stepMs: 0 }
+let work: { setupMs: number; stepMs: number; stepCpuMs?: number } = { setupMs: 0, stepMs: 0 }
 const observer = {
   begin(operation: string) {
     return (durationMs: number) => {
@@ -109,7 +109,10 @@ async function handle(request: KernelRequest) {
         result: { checkpoint: Buffer.from(bytes).toString('base64') },
       })
     }
+    const cpu = process.cpuUsage()
     const result = sim.stepFrame(request.payload.frame)
+    const spent = process.cpuUsage(cpu)
+    work.stepCpuMs = (spent.user + spent.system) / 1000
     return reply(request, {
       ok: true,
       result: {
