@@ -198,6 +198,29 @@ async function everyoneOnEveryScreen(page: Page) {
   }
 }
 
+/**
+ * O toque na tela do jogo (o mesmo ponteiro do tablet): segura o dedo `dx` pixels do jogo à direita
+ * da nave do próprio jogador, na tela dele. A tela do jogo é `object-fit: contain` no quadro.
+ */
+async function touchBeside(page: Page, frame: Frame, slot: number, dx: number, holdMs: number) {
+  const canvas = frame.locator('canvas:not([data-sz-layer="partida"])').first()
+  const box = await canvas.boundingBox()
+  if (!box) throw new Error('Sem a tela do jogo.')
+  const size = await canvas.evaluate((element) => ({
+    width: (element as HTMLCanvasElement).width,
+    height: (element as HTMLCanvasElement).height,
+  }))
+  const at = await centroid(frame, slot)
+  if (!at) throw new Error(`A nave ${slot} não está na tela dela.`)
+  const fit = Math.min(box.width / size.width, box.height / size.height)
+  const left = box.x + (box.width - size.width * fit) / 2
+  const top = box.y + (box.height - size.height * fit) / 2
+  await page.mouse.move(left + (at.x + dx) * fit, top + at.y * fit)
+  await page.mouse.down()
+  await page.waitForTimeout(holdMs)
+  await page.mouse.up()
+}
+
 /** Só as duas origens do ensaio (a bancada e o servidor de provas) e nenhum WebSocket. */
 function expectLocalOnly(traffic: Traffic) {
   expect([...traffic.origins].sort()).toEqual([bench, probe].sort())
@@ -235,6 +258,12 @@ test('o pygame-ce abre as quatro telas, o Sprite da criança vira o jogador e na
   const otherAfter = (await centroid(three, 2))!
   expect(Math.abs(otherAfter.x - otherBefore.x)).toBeLessThan(1)
   expect(Math.abs(otherAfter.y - otherBefore.y)).toBeLessThan(1)
+
+  // Toque: o Jogador 3 segura o dedo à direita da nave dele, na tela dele; a nave 3 vai para lá
+  // na tela do Jogador 2, pelo kernel.
+  const touchStart = (await centroid(two, 3))!
+  await touchBeside(page, three, 3, 120, 900)
+  await expect.poll(async () => (await centroid(two, 3))?.x ?? 0).toBeGreaterThan(touchStart.x + 5)
 
   // Pausar para a sala: o teclado não move ninguém até Continuar.
   await page.getByRole('button', { name: 'Pausar', exact: true }).click()
