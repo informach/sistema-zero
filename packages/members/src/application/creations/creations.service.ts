@@ -11,6 +11,7 @@ import type {
   StudioSealedCommitProof,
   StudioSealedHead,
 } from '@sistemazero/core/creations/studio-sealed-writer'
+import type { RightsInterval } from '@sistemazero/core/multiplayer/hosted-play'
 import type { CourseSession } from '../../domain/course/course-distribution'
 /**
  * "Guardado na sua conta" — os casos de uso do ÍNDICE das criações (Estúdio
@@ -39,6 +40,10 @@ import {
   CreationReopenRequiredError,
   CreationSourceMigratingError,
 } from '../../domain/creations/creation.errors'
+import {
+  type StudioWorkWindow,
+  studioWorkWindow,
+} from '../../domain/creations/studio-work-continuity'
 import type { AdultToolGate } from '../../domain/creator-tools/tool-access'
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
 import type { CanonicalCreationTombstonesRepository } from '../../domain/ports/canonical-creation-tombstones.port'
@@ -220,7 +225,39 @@ export class CompactCreationTombstonesService {
   }
 }
 
+/**
+ * MP-11 (Passo 2): as fontes do Estúdio Completo deste sujeito (o mesmo escopo do jogo hospedado,
+ * `HostedPlayService.intervalsOf`), para a continuidade do projeto depois do fim do direito.
+ */
+export interface StudioWorkContinuitySources {
+  intervalsOf(
+    audience: 'kids' | 'adult',
+    subjectId: string,
+    accountId: string,
+    now: Date,
+  ): Promise<readonly RightsInterval[]>
+}
+
+/** A janela do projeto do Estúdio já guardado (o que nasceu depois de T não tem continuidade). */
+async function studioWindowOf(
+  sources: StudioWorkContinuitySources,
+  audience: 'kids' | 'adult',
+  userId: string,
+  accountId: string,
+  workCreatedAt: Date,
+  now: Date,
+): Promise<StudioWorkWindow> {
+  const intervals = await sources.intervalsOf(audience, userId, accountId, now)
+  return studioWorkWindow({ intervals, now, workCreatedAt })
+}
+
 export class ReserveCreationUploadService {
+  /** MP-11 (Passo 2): sem a porta, nenhuma continuidade (a posse de agora decide sozinha). */
+  private continuity?: StudioWorkContinuitySources
+  withStudioContinuity(sources: StudioWorkContinuitySources) {
+    this.continuity = sources
+    return this
+  }
   constructor(
     private readonly creations: CreationsRepository,
     private readonly accessCheck: AccessCheckService,
@@ -236,21 +273,52 @@ export class ReserveCreationUploadService {
     userId: string,
     accountId: string,
     privileged: boolean,
+    /** O projeto que já existe (revisão conhecida > 0): só ele pode ter continuidade. */
+    existingItemId?: string,
   ) {
     if (this.creations.audience === 'adult') {
       if (!this.adultTools || userId !== accountId)
         throw new AccessDeniedError('Use sua conta adulta.')
       await this.adultTools.assert(userId, tool, privileged)
     }
-    await assertToolOwned(
-      this.accessCheck,
-      accountId,
-      tool,
-      privileged,
-      this.clock().getTime(),
-      this.creations.audience ?? 'kids',
-      this.creations.audience === 'adult' ? undefined : userId,
-    )
+    try {
+      await assertToolOwned(
+        this.accessCheck,
+        accountId,
+        tool,
+        privileged,
+        this.clock().getTime(),
+        this.creations.audience ?? 'kids',
+        this.creations.audience === 'adult' ? undefined : userId,
+      )
+    } catch (error) {
+      if (
+        !(error instanceof AccessDeniedError) ||
+        tool !== 'studio' ||
+        existingItemId === undefined ||
+        !this.continuity
+      )
+        throw error
+      // MP-11 (Passo 2): depois do fim do direito (T), editar o projeto do Estúdio que já existia
+      // vale até T + 30 dias. Trabalho novo nunca; depois dos 30 dias, só abrir e exportar.
+      const record = await this.creations.get(userId, 'studio', existingItemId)
+      if (!record || record.deletedAt) throw error
+      const now = this.clock()
+      const window = await studioWindowOf(
+        this.continuity,
+        this.creations.audience ?? 'kids',
+        userId,
+        accountId,
+        record.createdAt,
+        now,
+      )
+      if (window.state !== 'edit')
+        throw window.state === 'consult' || window.state === 'closed'
+          ? new AccessDeniedError(
+              'O prazo para editar este projeto terminou. Você ainda pode abrir e baixar uma cópia.',
+            )
+          : error
+    }
   }
 
   async execute(input: {
@@ -293,7 +361,13 @@ export class ReserveCreationUploadService {
         session: input.session,
       })
     } else {
-      await this.assertPersonalWrite(input.tool, input.userId, input.accountId, input.privileged)
+      await this.assertPersonalWrite(
+        input.tool,
+        input.userId,
+        input.accountId,
+        input.privileged,
+        input.baseRevision !== undefined && input.baseRevision > 0 ? input.itemId : undefined,
+      )
     }
     const prepared = prepareCreationUpload(input)
     const reservation = await this.creations.reserveUpload({
@@ -382,15 +456,30 @@ export class CommitCreationUploadService {
 }
 
 export class GetCreationDownloadService {
-  constructor(private readonly creations: CreationsRepository) {}
+  constructor(
+    private readonly creations: CreationsRepository,
+    /**
+     * MP-11 (Passo 2): a consulta do PRÓPRIO projeto do Estúdio depois do fim do direito vai até
+     * T + 90 dias. Sem a porta (Pensa, leitura da sala), a baixa é a de sempre.
+     */
+    private readonly consult?: {
+      accessCheck: AccessCheckService
+      sources: StudioWorkContinuitySources
+      clock: () => Date
+    },
+  ) {}
 
   async execute(
     userId: string,
     tool: CreationTool,
     itemId: string,
     studioRead?: { reader: string; accountId: string },
+    /** A pessoa baixando o que é dela (a rota do "Guardado na sua conta"). */
+    owner?: { accountId: string; privileged: boolean },
   ): Promise<CreationDownloadTicket> {
     const record = await this.creations.get(userId, tool, itemId)
+    if (tool === 'studio' && owner && !owner.privileged && !studioRead && this.consult && record)
+      await this.assertConsult(userId, owner.accountId, record.createdAt)
     return projectCreationDownload(
       record,
       tool,
@@ -398,6 +487,38 @@ export class GetCreationDownloadService {
       legacyCreationLocation(userId, this.creations.audience),
       studioRead,
     )
+  }
+
+  /** Consultar (abrir e exportar) o projeto do Estúdio: o direito de agora ou até T + 90 dias. */
+  private async assertConsult(userId: string, accountId: string, workCreatedAt: Date) {
+    const consult = this.consult
+    if (!consult) return
+    const audience = this.creations.audience ?? 'kids'
+    const now = consult.clock()
+    try {
+      await assertToolOwned(
+        consult.accessCheck,
+        accountId,
+        'studio',
+        false,
+        now.getTime(),
+        audience,
+        audience === 'adult' ? undefined : userId,
+      )
+      return
+    } catch (error) {
+      if (!(error instanceof AccessDeniedError)) throw error
+    }
+    const window = await studioWindowOf(
+      consult.sources,
+      audience,
+      userId,
+      accountId,
+      workCreatedAt,
+      now,
+    )
+    if (window.state === 'closed')
+      throw new AccessDeniedError('O prazo para abrir este projeto terminou.')
   }
 }
 

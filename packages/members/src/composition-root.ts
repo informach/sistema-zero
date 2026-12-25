@@ -1663,14 +1663,25 @@ export async function createApplication(env: Env): Promise<Application> {
   // Pensa (planejador de jogos — plano + Cartões de Criação + progresso externo)
   const adultCreationsRepo = new DrizzleCreationsRepository(db, 'adult')
   const listCreations = new ListCreationsService(creationsRepo)
+  // MP-11 (Passo 2): a continuidade do projeto do Estúdio (editar até T + 30 dias, abrir e
+  // exportar até T + 90) lê as fontes do mesmo escopo do jogo hospedado. O serviço do jogo nasce
+  // mais abaixo; a leitura só acontece por requisição, depois do boot.
+  const studioContinuity = {
+    intervalsOf: (audience: 'kids' | 'adult', subjectId: string, accountId: string, now: Date) =>
+      hostedPlay.intervalsOf(audience, subjectId, accountId, now),
+  }
   const reserveCreationUpload = new ReserveCreationUploadService(
     creationsRepo,
     accessCheck,
     clock,
     new LessonDraftAccessService(courses, checkAccess, progress, sectionProgression),
-  )
+  ).withStudioContinuity(studioContinuity)
   const commitCreationUpload = new CommitCreationUploadService(creationsRepo, clock)
-  const getCreationDownload = new GetCreationDownloadService(creationsRepo)
+  const getCreationDownload = new GetCreationDownloadService(creationsRepo, {
+    accessCheck,
+    sources: studioContinuity,
+    clock,
+  })
   const deleteCreation = new DeleteCreationService(creationsRepo, clock)
   // One project aggregate: accepted definition, functional plan and team progress.
   const pensaRepo = new DrizzlePensaProjectRepository(db, clock)
@@ -2712,9 +2723,13 @@ export async function createApplication(env: Env): Promise<Application> {
           clock,
           new LessonDraftAccessService(courses, checkAccess, progress, sectionProgression),
           adultTools,
-        ),
+        ).withStudioContinuity(studioContinuity),
         commitUpload: new CommitCreationUploadService(adultCreationsRepo, clock),
-        getDownload: new GetCreationDownloadService(adultCreationsRepo),
+        getDownload: new GetCreationDownloadService(adultCreationsRepo, {
+          accessCheck,
+          sources: studioContinuity,
+          clock,
+        }),
         remove: new DeleteCreationService(adultCreationsRepo, clock),
       },
       list: listCreations,
