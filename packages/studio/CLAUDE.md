@@ -112,6 +112,7 @@ da aula em tela cheia ela recebe os botões da aula. O miolo (palco claro, mesa,
 | Recado curto em cima de uma área | `AvisoDaArea`; a área que não abriu é `EstudioNaoAbriu` |
 | Problema do jogo ou do código | `layout/CartaoDeProblema` |
 | Abas da gaveta de baixo | `layout/AbasDaGaveta`, com o conteúdo de `classicDockTabs` ou do `ProDock` |
+| Partes em tela menor (Blocos e Jogo; no Pro do celular, Arquivos, Código, Jogo e Saída) | `AbasDaTela`, por `TabStrip daTela` ou direto |
 | Alto do jogo e Rodar/Parar | `preview/CabecalhoDoJogo`; mostrar ou esconder o jogo é `useLadoDoJogo` |
 | Desenho do tipo de arquivo | `code/LadrilhoDoArquivo` |
 | Materiais do projeto | `assets/tabs/common` (`CartaoDoMaterial`, `GradeDosMateriais`, `AcaoDoMaterial`) |
