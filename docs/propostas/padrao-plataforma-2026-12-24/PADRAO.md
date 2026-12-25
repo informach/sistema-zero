@@ -2400,12 +2400,12 @@ Junta tudo o que é de um assunto.
 
 ##### Quando usar
 
-- **Usar:** Para cada assunto da página.
-- **Não usar:** Cartão dentro de cartão.
+- **Usar:** Para cada assunto da página. Na cor do lugar, só para o destaque: o espaço de uma pessoa, a trilha de agora.
+- **Não usar:** Cartão dentro de cartão. Dois cartões coloridos na mesma tela.
 
 ##### Como é
 
-- **Partes:** Fundo branco, linha e degrau.
+- **Partes:** Fundo branco, linha e degrau. Na cor do lugar, texto branco e o degrau mais escuro.
 - **Texto:** Nome em até duas linhas, sem corte.
 - **Para todos usarem:** O cartão que abre é um link só, com o nome inteiro.
 
@@ -2765,6 +2765,30 @@ Só o tamanho.
 
 - **Parte de:** Aviso das galerias do Explorador
 - **Substitui:** O Toaster de fábrica
+
+#### Aviso de falha
+
+Conta, ali mesmo, que uma ação não deu certo e que nada se perdeu.
+
+##### Quando usar
+
+- **Usar:** Dentro da janela ou do cartão, em cima do botão que tenta de novo: enviar, pedir, pôr no Mural.
+- **Não usar:** Quando a tela inteira não veio (use o Recado) ou para resposta errada (use a Faixa de resposta).
+
+##### Como é
+
+- **Partes:** Caixa amarela clara com a nuvem e a frase. O botão da janela vira "Tentar de novo".
+- **Texto:** "Não deu para enviar agora. O que você contou continua aqui."
+- **Para todos usarem:** É anunciado na hora. Muda a cor, o desenho e a palavra.
+
+##### O que muda por faixa
+
+Só o tamanho.
+
+##### No código
+
+- **Peça:** `AvisoDeFalha`, em `packages/ui/src/kids/avisos.tsx`
+- **Substitui:** `ErroDaPeca` (`explorador/convivio-pecas.tsx`) e as frases vermelhas soltas
 
 #### Festa
 

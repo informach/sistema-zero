@@ -30,6 +30,7 @@ import { Fragment, type ReactNode } from 'react'
 import {
   Abas,
   AvisoCurto,
+  AvisoDeFalha,
   Balao,
   Barra,
   Botao,
@@ -238,11 +239,17 @@ export const FICHAS: Record<string, (faixa: Faixa) => ReactNode> = {
     </Cabecalho>
   ),
   Cartao: () => (
-    <Cartao>
-      <h3 className="kz-nome">Meu dia</h3>
-      <p className="kz-texto">Você abriu o Pinta e fez uma parada.</p>
-      <p className="kz-apoio">hoje</p>
-    </Cartao>
+    <>
+      <Cartao style={{ display: 'flex', flexDirection: 'column', gap: '.5em' }}>
+        <h3 className="kz-nome">Meu dia</h3>
+        <p className="kz-texto">Você abriu o Pinta e fez uma parada.</p>
+        <p className="kz-apoio">hoje</p>
+      </Cartao>
+      <Cartao cor="laranja">
+        <h3 className="kz-nome">Beto</h3>
+        <p className="kz-apoio">Faixa Explorador</p>
+      </Cartao>
+    </>
   ),
   Passos: () => <Passos nomes={['Escolher', 'Combinar', 'Pedir']} atual={1} />,
   Porta: () => <Porta href="#" nome="Criar" frase="12 criações" icone={Sparkles} cor="roxo" />,
@@ -332,6 +339,9 @@ export const FICHAS: Record<string, (faixa: Faixa) => ReactNode> = {
     <AvisoCurto acao={{ nome: 'Trazer de volta', onClick: nada }}>
       Tirei o desenho daqui.
     </AvisoCurto>
+  ),
+  AvisoDeFalha: () => (
+    <AvisoDeFalha>Não deu para enviar agora. O que você contou continua aqui.</AvisoDeFalha>
   ),
   FaixaDeResposta: () => (
     <>

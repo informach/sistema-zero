@@ -104,6 +104,10 @@
       box-shadow 0.1s ease,
       filter 0.1s ease;
   }
+  .kz-botao .kz-contagem {
+    margin-inline-start: 0.35em;
+    vertical-align: middle;
+  }
   .kz-botao > svg {
     width: var(--fx-icone);
     height: var(--fx-icone);
@@ -323,17 +327,18 @@
   /* ── Selo, guardado e estrelas ── */
   .kz-selo {
     display: inline-flex;
+    flex: none;
     align-items: center;
     gap: 0.4em;
+    max-width: 100%;
     min-height: calc(var(--fx-ouvir) * 0.8);
-    padding: 0 0.9em;
+    padding: 0.25em 0.9em;
     border-radius: 999px;
     background: var(--sz-ground-alt);
     color: var(--sz-ink-muted);
     font-weight: 900;
     font-size: var(--fx-apoio);
     line-height: 1.1;
-    white-space: nowrap;
   }
   .kz-selo > svg {
     width: 1.25em;
@@ -386,6 +391,14 @@
   }
   .kz-carta--cheia {
     padding: calc(var(--fx-vao) * 0.8);
+  }
+  .kz-carta--cor {
+    background: var(--kz-cor);
+    box-shadow: 0 var(--fx-relevo) 0 var(--kz-degrau);
+    color: var(--kz-tinta);
+  }
+  .kz-carta--cor .kz-apoio {
+    color: inherit;
   }
   .kz-porta {
     display: flex;
@@ -624,6 +637,12 @@
   }
   .kz-passos > [data-feito]::after {
     background: var(--kz-verde);
+  }
+  /* No celular os passos quebram a linha: o traço ficaria apontando para o nada. */
+  @media (width < 40rem) {
+    .kz-passos > li::after {
+      display: none;
+    }
   }
 
   /* ── A arte de uma criação ── */
@@ -1135,6 +1154,11 @@
   .kz-recado .kz-figura {
     --kz-vezes: 1.5;
   }
+  /* A cena larga deixa pelo menos metade da linha para o texto. */
+  .kz-recado > :not(.kz-figura, .kz-recado__texto) {
+    min-width: 0;
+    max-width: 50%;
+  }
   .kz-recado__texto {
     display: flex;
     flex-direction: column;
@@ -1169,7 +1193,10 @@
     flex-direction: column;
     text-align: center;
   }
-  [data-band="faisca"] .kz-recado__texto {
+  [data-band="faisca"] .kz-recado > :not(.kz-figura, .kz-recado__texto) {
+    max-width: 100%;
+  }
+  [data-band="faisca"] .kz-recado .kz-recado__texto {
     align-items: center;
   }
   [data-band="faisca"] .kz-recado .kz-acoes {
@@ -1180,10 +1207,29 @@
       flex-direction: column;
       text-align: center;
     }
-    .kz-recado__texto {
+    .kz-recado > :not(.kz-figura, .kz-recado__texto) {
+      max-width: 100%;
+    }
+    .kz-recado .kz-recado__texto {
       align-items: center;
     }
     .kz-recado .kz-acoes {
+      justify-content: center;
+    }
+  }
+  /* No tablet só o recado que é a página inteira empilha: o de dentro dela continua em linha. */
+  @media (width < 64rem) {
+    .kz-recado--pagina {
+      flex-direction: column;
+      text-align: center;
+    }
+    .kz-recado--pagina > :not(.kz-figura, .kz-recado__texto) {
+      max-width: 100%;
+    }
+    .kz-recado--pagina .kz-recado__texto {
+      align-items: center;
+    }
+    .kz-recado--pagina .kz-acoes {
       justify-content: center;
     }
   }
@@ -1461,6 +1507,28 @@
     font-weight: 900;
     font-size: calc(var(--fx-letra) * 0.9);
     cursor: pointer;
+  }
+
+  /* ── Uma ação que não deu certo ── */
+  .kz-falha {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--fx-icone) * 0.5);
+    width: 100%;
+    margin: 0;
+    padding: 0.7em 1em;
+    border-radius: var(--fx-raio);
+    background: var(--kz-quase-suave);
+    color: var(--kz-quase-texto);
+    font-weight: 800;
+    font-size: var(--fx-texto);
+    line-height: 1.35;
+    text-align: start;
+  }
+  .kz-falha > svg {
+    width: var(--fx-icone);
+    height: var(--fx-icone);
+    flex: none;
   }
 
   /* ── Faixa de resposta ── */
@@ -2056,7 +2124,7 @@
     color: #fff;
   }
   .kz-contagem {
-    display: grid;
+    display: inline-grid;
     flex: none;
     place-items: center;
     min-width: 1.75em;

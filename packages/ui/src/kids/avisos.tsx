@@ -1,5 +1,5 @@
 import { clsx } from 'clsx'
-import { Check, RotateCcw } from 'lucide-react'
+import { Check, Cloud, RotateCcw } from 'lucide-react'
 import type { CSSProperties, ReactNode } from 'react'
 import { Figura } from './fala'
 import { Desenho } from './icone'
@@ -220,6 +220,26 @@ export function AvisoCurto({
         </button>
       ) : null}
     </span>
+  )
+}
+
+/**
+ * Uma ação que não deu certo, dita ali mesmo: dentro da janela ou do cartão, em cima do botão que
+ * tenta de novo. É amarelo, nunca vermelho. Quando é a tela que não veio, use o `Recado`.
+ */
+export function AvisoDeFalha({
+  children,
+  className,
+}: {
+  /** O que houve e o que continua guardado: "Não deu para enviar agora. O texto continua aqui." */
+  children: ReactNode
+  className?: string
+}) {
+  return (
+    <p role="alert" className={clsx('kz-falha', className)}>
+      <Desenho icone={Cloud} />
+      <span>{children}</span>
+    </p>
   )
 }
 

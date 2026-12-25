@@ -4,12 +4,12 @@ Junta tudo o que é de um assunto.
 
 ## Quando usar
 
-- **Usar:** Para cada assunto da página.
-- **Não usar:** Cartão dentro de cartão.
+- **Usar:** Para cada assunto da página. Na cor do lugar, só para o destaque: o espaço de uma pessoa, a trilha de agora.
+- **Não usar:** Cartão dentro de cartão. Dois cartões coloridos na mesma tela.
 
 ## Como é
 
-- **Partes:** Fundo branco, linha e degrau.
+- **Partes:** Fundo branco, linha e degrau. Na cor do lugar, texto branco e o degrau mais escuro.
 - **Texto:** Nome em até duas linhas, sem corte.
 - **Para todos usarem:** O cartão que abre é um link só, com o nome inteiro.
 

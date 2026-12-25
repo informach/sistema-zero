@@ -2577,6 +2577,8 @@ input[type="password"]::-webkit-strong-password-auto-fill-button {
     visibility: visible;
   }
   body[data-print="game-card"] .game-card-print {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
     position: fixed;
     inset: 0;
     margin: auto;

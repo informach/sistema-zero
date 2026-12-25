@@ -13,6 +13,7 @@ export {
   Abas,
   Andamento,
   AvisoCurto,
+  AvisoDeFalha,
   Barra,
   Botao,
   BotaoComFigura,

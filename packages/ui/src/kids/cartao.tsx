@@ -36,20 +36,27 @@ export function Grade({
 /** Junta tudo o que é de um assunto. Nunca um cartão dentro de outro. */
 export function Cartao<C extends ElementType = 'div'>({
   como,
+  cor,
   solto = false,
   className,
   children,
   ...resto
 }: {
   como?: C
+  /** O cartão de destaque, na cor do lugar: o espaço de uma pessoa, a trilha de agora. */
+  cor?: CorDeFuncao
   /** Sem o respiro de dentro: para foto, tabela ou lista que encosta na borda. */
   solto?: boolean
   className?: string
   children?: ReactNode
-} & Omit<ComponentPropsWithoutRef<C>, 'como' | 'solto' | 'className' | 'children'>) {
+} & Omit<ComponentPropsWithoutRef<C>, 'como' | 'cor' | 'solto' | 'className' | 'children'>) {
   const Etiqueta = etiqueta(como, 'div')
   return (
-    <Etiqueta {...resto} className={clsx('kz-carta', !solto && 'kz-carta--cheia', className)}>
+    <Etiqueta
+      {...resto}
+      {...(cor ? { style: tinta(cor) } : {})}
+      className={clsx('kz-carta', !solto && 'kz-carta--cheia', cor && 'kz-carta--cor', className)}
+    >
       {children}
     </Etiqueta>
   )

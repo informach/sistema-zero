@@ -5,6 +5,7 @@ import { renderToStaticMarkup as html } from 'react-dom/server'
 import {
   Abas,
   AvisoCurto,
+  AvisoDeFalha,
   Botao,
   BotaoComFigura,
   Campo,
@@ -184,6 +185,13 @@ describe('Campo, janela, avisos e parada', () => {
     expect(quase).toContain('role="status"')
   })
 
+  test('a ação que não deu certo é anunciada na hora e não é vermelha', () => {
+    const falha = html(<AvisoDeFalha>Não deu para enviar agora.</AvisoDeFalha>)
+    expect(falha).toContain('role="alert"')
+    expect(falha).toContain('kz-falha')
+    expect(falha).not.toContain('kz-vermelho')
+  })
+
   test('o aviso curto tem no máximo uma ação', () => {
     const aviso = html(
       <AvisoCurto acao={{ nome: 'Trazer de volta', onClick: nada }}>Jogo apagado</AvisoCurto>,
@@ -203,6 +211,7 @@ describe('Campo, janela, avisos e parada', () => {
 
   test('o cartão aceita ser link, lista ou seção', () => {
     expect(html(<Cartao como="section">x</Cartao>)).toStartWith('<section class="kz-carta')
+    expect(html(<Cartao cor="laranja">x</Cartao>)).toContain('kz-carta--cor')
   })
 })
 

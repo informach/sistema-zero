@@ -10,8 +10,8 @@ O design system "Sistema Zero Kids" (fonte: `docs/propostas/padrao-plataforma-20
   no `<html>`, e cada peça lê `--fx-*`. O que muda de uma faixa para outra muda AQUI, nunca na tela.
 - **Peças** (`*.tsx` + `pecas.css`, classes `kz-*`): botão, ação com figura, ladrilho, voltar, fechar,
   Ouvir, selo, guardado, estrelas, cartão, grade, porta, criação, foto, escolhas, passos, abas, campo, figura, balão,
-  cabeçalho, janela, recado, espera, aviso curto, faixa de resposta, festa, tela do adulto, barra,
-  placa, parada e convite.
+  cabeçalho, janela, recado, espera, aviso curto, aviso de falha, faixa de resposta, festa, tela do
+  adulto, barra, placa, parada e convite. `Cartao cor` é o destaque na cor do lugar.
 - **De onde a tela importa:** `@sistemazero/member-shell/components/kids`, que já traz o Zappy
   animado e a voz dele. O `@sistemazero/ui/kids` puro fica para os pacotes das ferramentas.
   `Janela`, `Festa` e `Recado` de lá pedem `ouvir` (as frases fixas, ou `null` quando não há o que
