@@ -47,6 +47,9 @@ const MOTIVO_DE_PULAR: Readonly<Record<string, string>> = {
   none: 'só pulou',
 }
 
+/** O nível do jogo que treina a questão, quando não é o Básico. */
+const NIVEL_DO_JOGO = { intermediario: 'Intermediário', avancado: 'Avançado' } as const
+
 /** Como a pessoa fez a questão (Visionário, nível "também o processo"): uma linha curta. */
 function comoFez(
   question: ActivityAssessmentQuestion,
@@ -683,9 +686,13 @@ export function ActivityAssessmentReportView({
               </p>
               <ul className="flex flex-col gap-2">
                 {report.practice.map((item) => (
-                  <li key={item.game ?? item.lesson} className="text-sm">
+                  <li
+                    key={`${item.level ?? 'basico'}-${item.game ?? item.lesson}`}
+                    className="text-sm"
+                  >
                     <strong>
-                      Jogo {two(item.game ?? item.lesson)} · {item.title}
+                      Jogo {two(item.game ?? item.lesson)}
+                      {item.level ? ` do ${NIVEL_DO_JOGO[item.level]}` : ''} · {item.title}
                       {item.skill ? ` (${lowerFirst(item.skill)})` : ''}:
                     </strong>{' '}
                     {item.home}

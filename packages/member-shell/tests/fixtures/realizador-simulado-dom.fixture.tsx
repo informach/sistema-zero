@@ -343,7 +343,7 @@ test('Educação Financeira usa a consulta da área e reserva a correção para 
   const tentativa = tentativaDoSimulado(publicacao)
   const p = await montar(tentativa.view(), tentativa.api)
   await p.tocar('Começar o simulado')
-  expect(p.tem('renda que talvez não entre')).toBe(true)
+  expect(p.tem('dinheiro que pode não entrar')).toBe(true)
   expect(p.tem(explanation)).toBe(false)
   expect(p.tem('de 74 pontos')).toBe(false)
   await p.tocar('Ler em partes')

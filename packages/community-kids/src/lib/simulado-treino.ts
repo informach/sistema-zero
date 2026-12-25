@@ -5,7 +5,13 @@ import {
   type LearnerLibraryPage,
   LearnerLibraryPageSchema,
 } from '@sistemazero/core/activity-attempts'
+import {
+  type FaixaComTreino,
+  JOGOS_DE_MATEMATICA,
+  type NivelDeMatematica,
+} from '@sistemazero/core/activity-games/jogos-de-matematica'
 import { cataloguePageQuery } from '@sistemazero/member-shell/components/activity-library/catalogue-page'
+import { chaveDoJogo } from '@sistemazero/member-shell/components/activity-library/explorador-simulado/treino-computacao'
 import { sessionFetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { PROVAS_DO_REALIZADOR, type ProvaDoRealizador } from '@/components/kids/realizador/provas'
 import { faiscaTrilha } from './faisca-biblioteca'
@@ -14,11 +20,6 @@ type Buscar = (url: string, init?: RequestInit) => Promise<Response>
 /** Teto de leituras: a criança tem poucas bibliotecas; isto só evita um laço sem fim. */
 const PAGINAS_DE_BIBLIOTECAS = 5
 const PAGINAS_DO_ACERVO = 3
-
-/** O acervo do Básico do Construtor tem 120 atividades (6 páginas de 20); folga para mudanças. */
-const PAGINAS_DO_CONSTRUTOR = 10
-/** Os 25 jogos do mapa do Básico do Construtor (jogo NN = aula NN do curso). */
-const JOGOS_DO_CONSTRUTOR = 25
 
 async function pagina<T>(buscar: Buscar, url: string, ler: (body: unknown) => T): Promise<T> {
   const response = await buscar(url, { cache: 'no-store' })
@@ -90,186 +91,161 @@ async function bibliotecasDaCrianca(buscar: Buscar) {
   return bibliotecas
 }
 
-/**
- * Os jogos do Básico do Construtor que a criança alcança, por aula (`aula → mapa aberto no jogo`),
- * para o "Treinar: jogo NN" da correção do simulado do Construtor. A biblioteca é a que o mapa do
- * Construtor reconhece como o Básico (`isConstructorBasicLibrary`:
- * o acervo inteiro com os títulos das atividades do Básico), e o endereço é o da biblioteca com
- * `?jogo=NN`, que o mapa repassa ao documento do iframe para abrir direto nesse jogo. Nada achado
- * (sem a biblioteca, rede caída) = `{}`: o botão some.
- */
-export async function jogosDoConstrutorBasico(
-  buscar: Buscar = sessionFetch,
-): Promise<Readonly<Record<number, string>>> {
-  // A correção precisa só do catálogo do Básico, carregado sob demanda.
-  const { isConstructorBasicTitle, isConstructorBasicLibrary } = await import(
-    '@/components/kids/construtor/matematica/catalogo-basico'
-  )
-  const bibliotecas = await bibliotecasDaCrianca(buscar)
-  // As que dizem "Construtor" no nome primeiro: costuma bastar uma biblioteca.
-  bibliotecas.sort(
-    (a, b) => Number(/construtor/i.test(b.title)) - Number(/construtor/i.test(a.title)),
-  )
-  for (const biblioteca of bibliotecas) {
-    const itens: ActivityCataloguePage['items'] = []
-    let acervo: ActivityCatalogueCursor | null = null
-    let completo = false
-    for (let n = 0; n < PAGINAS_DO_CONSTRUTOR; n++) {
-      const body: ActivityCataloguePage | null = await pagina(
-        buscar,
-        `/api/bibliotecas/acervo/${biblioteca.libraryId}?${cataloguePageQuery(acervo)}`,
-        (b) => ActivityCataloguePageSchema.parse(b),
-      ).catch(() => null)
-      if (!body) break
-      itens.push(...body.items)
-      acervo = body.nextCursor
-      if (!acervo) {
-        completo = true
-        break
-      }
-      // Já não é o acervo do Básico: nem lê o resto.
-      if (!body.items.every((item) => isConstructorBasicTitle(item.title))) break
-    }
-    if (completo && isConstructorBasicLibrary(itens))
-      return Object.fromEntries(
-        Array.from({ length: JOGOS_DO_CONSTRUTOR }, (_, i) => [
-          i + 1,
-          `/bibliotecas/${biblioteca.libraryId}?jogo=${i + 1}`,
-        ]),
-      )
+type ItemDoAcervo = Readonly<{ activityId: string; title: string }>
+type AcervoDoMapa = Readonly<{
+  ehItem: (item: ItemDoAcervo) => boolean
+  ehAcervo: (itens: readonly ItemDoAcervo[]) => boolean
+}>
+type Catalogo = readonly { id: string; atividade: string }[]
+
+/** O maior acervo de um nível tem 270 atividades (14 páginas de 20); folga para mudanças. */
+const PAGINAS_DE_MATEMATICA = 16
+
+/** O acervo que o mapa reconhece: todas as atividades do catálogo, pelo id e pelo título. */
+function acervoDoCatalogo(catalogo: Catalogo): AcervoDoMapa {
+  const indice = new Map(catalogo.map((item) => [item.id, item.atividade] as const))
+  const ehItem = (item: ItemDoAcervo) => indice.get(item.activityId) === item.title
+  return {
+    ehItem,
+    ehAcervo: (itens) =>
+      itens.length === indice.size &&
+      new Set(itens.map((item) => item.activityId)).size === indice.size &&
+      itens.every(ehItem),
   }
-  return {}
 }
 
-/** O acervo do Básico do Inventor tem 163 atividades (9 páginas de 20); folga para mudanças. */
-const PAGINAS_DO_INVENTOR = 12
-/** Os 25 jogos do mapa do Básico do Inventor. */
-const JOGOS_DO_INVENTOR = 25
-
-/**
- * Os jogos do Básico do Inventor que a criança alcança, por JOGO (`jogo → mapa aberto no jogo`),
- * para o "Treinar: jogo NN" da correção do simulado do Inventor (a casca leva a aula da questão ao
- * jogo pela tabela `JOGO_DA_AULA_DO_INVENTOR`). A biblioteca é a que o mapa reconhece como o
- * Básico do Inventor (o nível `inventor`: o acervo inteiro com os ids e os títulos do catálogo
- * `inventor.json`), e o endereço é o da biblioteca com `?jogo=NN`. Nada achado (sem a biblioteca,
- * rede caída) = `{}`: o botão some.
- */
-export async function jogosDoInventorBasico(
-  buscar: Buscar = sessionFetch,
-): Promise<Readonly<Record<number, string>>> {
-  // Só o reconhecimento do acervo, carregado sob demanda.
-  const { isInventorBasicItem, isInventorBasicLibrary } = await import(
-    '@/components/kids/construtor/matematica/catalogo-inventor'
-  )
-  const bibliotecas = await bibliotecasDaCrianca(buscar)
-  // As que dizem "Inventor" no nome primeiro: costuma bastar uma biblioteca.
-  bibliotecas.sort((a, b) => Number(/inventor/i.test(b.title)) - Number(/inventor/i.test(a.title)))
-  for (const biblioteca of bibliotecas) {
-    const itens: ActivityCataloguePage['items'] = []
-    let acervo: ActivityCatalogueCursor | null = null
-    let completo = false
-    for (let n = 0; n < PAGINAS_DO_INVENTOR; n++) {
-      const body: ActivityCataloguePage | null = await pagina(
-        buscar,
-        `/api/bibliotecas/acervo/${biblioteca.libraryId}?${cataloguePageQuery(acervo)}`,
-        (b) => ActivityCataloguePageSchema.parse(b),
-      ).catch(() => null)
-      if (!body) break
-      itens.push(...body.items)
-      acervo = body.nextCursor
-      if (!acervo) {
-        completo = true
-        break
-      }
-      // Já não é o acervo do Básico do Inventor: nem lê o resto.
-      if (!body.items.every(isInventorBasicItem)) break
-    }
-    if (completo && isInventorBasicLibrary(itens))
-      return Object.fromEntries(
-        Array.from({ length: JOGOS_DO_INVENTOR }, (_, i) => [
-          i + 1,
-          `/bibliotecas/${biblioteca.libraryId}?jogo=${i + 1}`,
-        ]),
+/** Os catálogos dos mapas de Matemática (os de `niveis.ts`), carregados só quando a prova pede. */
+const CATALOGOS: Readonly<
+  Record<FaixaComTreino, Readonly<Record<NivelDeMatematica, () => Promise<AcervoDoMapa>>>>
+> = {
+  construtor: {
+    // O Básico do Construtor é reconhecido só pelos títulos, como no mapa.
+    basico: async () => {
+      const { isConstructorBasicTitle, isConstructorBasicLibrary } = await import(
+        '@/components/kids/construtor/matematica/catalogo-basico'
       )
-  }
-  return {}
+      return {
+        ehItem: (item) => isConstructorBasicTitle(item.title),
+        ehAcervo: isConstructorBasicLibrary,
+      }
+    },
+    intermediario: async () =>
+      acervoDoCatalogo(
+        (await import('@/components/kids/construtor/matematica/intermediario.json')).default,
+      ),
+    avancado: async () =>
+      acervoDoCatalogo(
+        (await import('@/components/kids/construtor/matematica/avancado.json')).default,
+      ),
+  },
+  inventor: {
+    basico: async () =>
+      acervoDoCatalogo(
+        (await import('@/components/kids/construtor/matematica/inventor.json')).default,
+      ),
+    intermediario: async () =>
+      acervoDoCatalogo(
+        (await import('@/components/kids/construtor/matematica/inventor-intermediario.json'))
+          .default,
+      ),
+    avancado: async () =>
+      acervoDoCatalogo(
+        (await import('@/components/kids/construtor/matematica/inventor-avancado.json')).default,
+      ),
+  },
+  arquiteto: {
+    basico: async () =>
+      acervoDoCatalogo(
+        (await import('@/components/kids/construtor/matematica/arquiteto-basico.json')).default,
+      ),
+    intermediario: async () =>
+      acervoDoCatalogo(
+        (await import('@/components/kids/construtor/matematica/arquiteto-intermediario.json'))
+          .default,
+      ),
+    avancado: async () =>
+      acervoDoCatalogo(
+        (await import('@/components/kids/construtor/matematica/arquiteto-avancado.json')).default,
+      ),
+  },
+  visionario: {
+    basico: async () =>
+      acervoDoCatalogo(
+        (await import('@/components/kids/construtor/matematica/visionario-basico.json')).default,
+      ),
+    intermediario: async () =>
+      acervoDoCatalogo(
+        (await import('@/components/kids/construtor/matematica/visionario-intermediario.json'))
+          .default,
+      ),
+    avancado: async () =>
+      acervoDoCatalogo(
+        (await import('@/components/kids/construtor/matematica/visionario-avancado.json')).default,
+      ),
+  },
+  realizador: {
+    basico: async () =>
+      acervoDoCatalogo(
+        (await import('@/components/kids/construtor/matematica/realizador-basico.json')).default,
+      ),
+    intermediario: async () =>
+      acervoDoCatalogo(
+        (await import('@/components/kids/construtor/matematica/realizador-intermediario.json'))
+          .default,
+      ),
+    avancado: async () =>
+      acervoDoCatalogo(
+        (await import('@/components/kids/construtor/matematica/realizador-avancado.json')).default,
+      ),
+  },
 }
 
-/** O acervo do Básico do Arquiteto tem 179 atividades (9 páginas de 20); folga para mudanças. */
-const PAGINAS_DO_ARQUITETO = 12
-/** Os 25 jogos do mapa do Básico do Arquiteto (e do Visionário). */
-const JOGOS_DO_ARQUITETO = 25
-/** O acervo do Básico do Visionário tem 244 atividades (13 páginas de 20); folga para mudanças. */
-const PAGINAS_DO_VISIONARIO = 16
-
-/**
- * Os jogos do Básico do Arquiteto que a criança alcança, por JOGO (`jogo → mapa aberto no jogo`),
- * para o "Treinar: jogo NN" da correção do simulado do Arquiteto (a casca leva a aula da questão
- * ao jogo pela tabela `JOGO_DA_AULA_DO_ARQUITETO` do core). A biblioteca é a que o mapa reconhece
- * como o Básico do Arquiteto (o nível `arquiteto-basico`: o acervo inteiro com os ids e os títulos
- * do catálogo `arquiteto-basico.json`), e o endereço é o da biblioteca com `?jogo=NN`. Nada achado
- * (sem a biblioteca, rede caída) = `{}`: o botão some.
- */
-export async function jogosDoArquitetoBasico(
-  buscar: Buscar = sessionFetch,
-): Promise<Readonly<Record<number, string>>> {
-  // Só o reconhecimento do acervo, carregado sob demanda.
-  const { isArchitectBasicItem, isArchitectBasicLibrary } = await import(
-    '@/components/kids/construtor/matematica/catalogo-arquiteto'
-  )
-  return jogosDoBasicoPorJogo(buscar, {
-    nome: /arquiteto/i,
-    paginas: PAGINAS_DO_ARQUITETO,
-    ehItem: isArchitectBasicItem,
-    ehAcervo: isArchitectBasicLibrary,
-  })
+const NOME_DA_FAIXA: Readonly<Record<FaixaComTreino, RegExp>> = {
+  construtor: /construtor/i,
+  inventor: /inventor/i,
+  arquiteto: /arquiteto/i,
+  visionario: /vision[aá]rio/i,
+  realizador: /realizador/i,
+}
+const NOME_DO_NIVEL: Readonly<Record<NivelDeMatematica, RegExp>> = {
+  basico: /b[aá]sico/i,
+  intermediario: /intermedi[aá]rio/i,
+  avancado: /avan[cç]ado/i,
 }
 
 /**
- * Os jogos do Básico do Visionário que a pessoa alcança, por JOGO (`jogo → mapa aberto no jogo`),
- * para o "Treinar: jogo NN" da correção do simulado do Visionário (a casca leva a aula da questão
- * ao jogo pela tabela `JOGO_DA_AULA_DO_VISIONARIO` do core). A biblioteca é a que o mapa reconhece
- * como o Básico do Visionário (o nível `visionario-basico`: o acervo inteiro com os ids e os
- * títulos do catálogo `visionario-basico.json`), e o endereço é o da biblioteca com `?jogo=NN`.
- * Nada achado = `{}`: o botão some.
+ * Os jogos de Matemática que a pessoa alcança nos níveis pedidos (os que a correção usa), para o
+ * "Treinar: jogo NN" do Construtor ao Realizador. A posição é a do jogo escrito na questão
+ * (`chaveDoJogo`: nível e número); os do Básico têm também o número sozinho, que a prova sem destino
+ * acha pela aula. Cada nível é uma biblioteca, reconhecida como no mapa (o acervo inteiro), e o
+ * endereço é o dela com `?jogo=NN`. Nível que a pessoa não alcança fica de fora: o botão some.
  */
-export async function jogosDoVisionarioBasico(
+export async function jogosDeMatematica(
+  faixa: FaixaComTreino,
+  niveis: readonly NivelDeMatematica[] = ['basico'],
   buscar: Buscar = sessionFetch,
 ): Promise<Readonly<Record<number, string>>> {
-  const { isVisionaryBasicItem, isVisionaryBasicLibrary } = await import(
-    '@/components/kids/construtor/matematica/catalogo-visionario'
+  const bibliotecas = await bibliotecasDaCrianca(buscar)
+  const achados = await Promise.all(
+    [...new Set(niveis)].map(async (nivel) => {
+      const acervo = await CATALOGOS[faixa][nivel]()
+      // As que dizem o nome da faixa e o do nível primeiro: costuma bastar uma biblioteca.
+      const pontos = ({ title }: { title: string }) =>
+        Number(NOME_DA_FAIXA[faixa].test(title)) * 2 + Number(NOME_DO_NIVEL[nivel].test(title))
+      const biblioteca = await bibliotecaDoMapa(
+        buscar,
+        [...bibliotecas].sort((a, b) => pontos(b) - pontos(a)),
+        { ...acervo, paginas: PAGINAS_DE_MATEMATICA },
+      )
+      if (!biblioteca) return []
+      return JOGOS_DE_MATEMATICA[faixa][nivel].flatMap((_, i) => {
+        const endereco = `/bibliotecas/${biblioteca}?jogo=${i + 1}`
+        const doNivel = [chaveDoJogo(nivel, i + 1), endereco] as const
+        return nivel === 'basico' ? [[i + 1, endereco] as const, doNivel] : [doNivel]
+      })
+    }),
   )
-  return jogosDoBasicoPorJogo(buscar, {
-    nome: /vision[aá]rio/i,
-    paginas: PAGINAS_DO_VISIONARIO,
-    ehItem: isVisionaryBasicItem,
-    ehAcervo: isVisionaryBasicLibrary,
-  })
-}
-
-/** O acervo do Básico do Realizador tem 200 atividades (10 páginas de 20); folga para mudanças. */
-const PAGINAS_DO_REALIZADOR = 14
-
-/**
- * Os jogos do Básico do Realizador que a pessoa alcança, por JOGO (`jogo → mapa aberto no jogo`),
- * para o "Treinar: jogo NN" da correção do simulado do Realizador (a casca leva a aula da questão
- * ao jogo pela tabela `JOGO_DA_AULA_DO_REALIZADOR` do core). A biblioteca é a que o mapa reconhece
- * como o Básico do Realizador (o nível `realizador-basico`, a biblioteca
- * `matematica-realizador-basico`: o acervo inteiro com os ids e os títulos de
- * `realizador-basico.json`), e o endereço é o da biblioteca com `?jogo=NN`. Nada achado = `{}`.
- */
-export async function jogosDoRealizadorBasico(
-  buscar: Buscar = sessionFetch,
-): Promise<Readonly<Record<number, string>>> {
-  const { isRealizadorBasicItem, isRealizadorBasicLibrary } = await import(
-    '@/components/kids/construtor/matematica/catalogo-realizador'
-  )
-  return jogosDoBasicoPorJogo(buscar, {
-    nome: /realizador/i,
-    paginas: PAGINAS_DO_REALIZADOR,
-    ehItem: isRealizadorBasicItem,
-    ehAcervo: isRealizadorBasicLibrary,
-  })
+  return Object.fromEntries(achados.flat())
 }
 
 /** Educação financeira tem de 44 a 48 missões por nível (3 páginas de 20); folga para mudanças. */
@@ -317,6 +293,45 @@ export async function missoesDeFinancas(
   })
 }
 
+/** Os três níveis de Computação de uma faixa. */
+const NIVEIS_DE_COMPUTACAO = ['basico', 'intermediario', 'avancado'] as const
+
+/**
+ * Os jogos de Computação que a pessoa alcança nos três níveis da faixa, pela chave do jogo
+ * (`chaveDoJogo`: nível e lugar no mapa), para o "Treinar" do simulado final de Computação. Cada
+ * nível é uma biblioteca, reconhecida como no mapa: pelo conjunto de títulos dos jogos. O endereço é
+ * o da biblioteca com `?jogo=N`. Nível que a pessoa não alcança fica de fora e o botão some.
+ */
+export async function jogosDeComputacao(
+  faixa: 'explorador' | 'construtor' | 'inventor' | 'arquiteto' | 'visionario' | 'realizador',
+  buscar: Buscar = sessionFetch,
+): Promise<Readonly<Record<number, string>>> {
+  const { mapaDeComputacao } = await import('@/components/kids/computacao/catalogo')
+  const bibliotecas = (await bibliotecasDaCrianca(buscar)).filter((b) =>
+    /computa[cç][aã]o/i.test(b.title),
+  )
+  const nome = faixa === 'visionario' ? /vision[aá]rio/i : new RegExp(faixa, 'i')
+  bibliotecas.sort((a, b) => Number(nome.test(b.title)) - Number(nome.test(a.title)))
+  const jogos: Record<number, string> = {}
+  const faltam = new Set<string>(NIVEIS_DE_COMPUTACAO.map((nivel) => `${faixa}-${nivel}`))
+  for (const biblioteca of bibliotecas) {
+    if (!faltam.size) break
+    // Um nível tem no máximo 10 jogos: cabe na primeira página.
+    const body = await pagina(
+      buscar,
+      `/api/bibliotecas/acervo/${biblioteca.libraryId}?${cataloguePageQuery(null)}`,
+      (b) => ActivityCataloguePageSchema.parse(b),
+    ).catch(() => null)
+    const mapa = body && !body.nextCursor ? mapaDeComputacao(body.items) : null
+    if (!body || !mapa || !faltam.delete(mapa)) continue
+    const nivel = NIVEIS_DE_COMPUTACAO.find((n) => mapa === `${faixa}-${n}`)
+    if (!nivel) continue
+    for (let n = 1; n <= body.items.length; n++)
+      jogos[chaveDoJogo(nivel, n)] = `/bibliotecas/${biblioteca.libraryId}?jogo=${n}`
+  }
+  return jogos
+}
+
 /**
  * A ficha de uma prova do Realizador (`/bibliotecas/atividade/<id>?revisao=…&biblioteca=…`): a
  * biblioteca da prova no catálogo da pessoa (pelo mapa único `PROVAS_DO_REALIZADOR`) e a atividade
@@ -342,31 +357,43 @@ export async function fichaDaProvaDoRealizador(
 }
 
 /**
- * A biblioteca cujo acervo inteiro é o do Básico da faixa (as que têm o nome da faixa primeiro;
- * desiste da biblioteca na primeira página com item de fora) → `jogo → /bibliotecas/<id>?jogo=NN`.
+ * As missões do Básico da faixa (as bibliotecas que têm o nome da faixa primeiro) →
+ * `missão → /bibliotecas/<id>?jogo=NN`.
  */
 async function jogosDoBasicoPorJogo(
   buscar: Buscar,
-  faixa: Readonly<{
-    nome: RegExp
-    paginas: number
-    ehItem: (item: { activityId: string; title: string }) => boolean
-    ehAcervo: (itens: readonly { activityId: string; title: string }[]) => boolean
-    /** Quantos jogos o mapa tem; os de Matemática têm 25. */
-    jogos?: number
-  }>,
+  faixa: AcervoDoMapa & Readonly<{ nome: RegExp; paginas: number; jogos: number }>,
 ): Promise<Readonly<Record<number, string>>> {
   const bibliotecas = await bibliotecasDaCrianca(buscar)
   // As que dizem o nome da faixa primeiro: costuma bastar uma biblioteca.
   bibliotecas.sort((a, b) => Number(faixa.nome.test(b.title)) - Number(faixa.nome.test(a.title)))
-  for (const biblioteca of bibliotecas) {
+  const biblioteca = await bibliotecaDoMapa(buscar, bibliotecas, faixa)
+  if (!biblioteca) return {}
+  return Object.fromEntries(
+    Array.from({ length: faixa.jogos }, (_, i) => [
+      i + 1,
+      `/bibliotecas/${biblioteca}?jogo=${i + 1}`,
+    ]),
+  )
+}
+
+/**
+ * A biblioteca cujo acervo inteiro é o do mapa; desiste de cada uma na primeira página com item de
+ * fora. Nenhuma = null.
+ */
+async function bibliotecaDoMapa(
+  buscar: Buscar,
+  bibliotecas: readonly { libraryId: string }[],
+  mapa: AcervoDoMapa & Readonly<{ paginas: number }>,
+): Promise<string | null> {
+  for (const { libraryId } of bibliotecas) {
     const itens: ActivityCataloguePage['items'] = []
     let acervo: ActivityCatalogueCursor | null = null
     let completo = false
-    for (let n = 0; n < faixa.paginas; n++) {
+    for (let n = 0; n < mapa.paginas; n++) {
       const body: ActivityCataloguePage | null = await pagina(
         buscar,
-        `/api/bibliotecas/acervo/${biblioteca.libraryId}?${cataloguePageQuery(acervo)}`,
+        `/api/bibliotecas/acervo/${libraryId}?${cataloguePageQuery(acervo)}`,
         (b) => ActivityCataloguePageSchema.parse(b),
       ).catch(() => null)
       if (!body) break
@@ -376,16 +403,10 @@ async function jogosDoBasicoPorJogo(
         completo = true
         break
       }
-      // Já não é o acervo do Básico da faixa: nem lê o resto.
-      if (!body.items.every(faixa.ehItem)) break
+      // Já não é o acervo do mapa: nem lê o resto.
+      if (!body.items.every(mapa.ehItem)) break
     }
-    if (completo && faixa.ehAcervo(itens))
-      return Object.fromEntries(
-        Array.from({ length: faixa.jogos ?? JOGOS_DO_ARQUITETO }, (_, i) => [
-          i + 1,
-          `/bibliotecas/${biblioteca.libraryId}?jogo=${i + 1}`,
-        ]),
-      )
+    if (completo && mapa.ehAcervo(itens)) return libraryId
   }
-  return {}
+  return null
 }

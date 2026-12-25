@@ -1,8 +1,12 @@
 'use client'
 
 import {
+  JOGOS_DE_MATEMATICA,
+  NIVEIS_DE_MATEMATICA,
+  type TrainingGame,
+} from '@sistemazero/core/activity-games/jogos-de-matematica'
+import {
   CASA_DO_JOGO_DO_REALIZADOR,
-  JOGOS_DO_REALIZADOR,
   jogoDaAulaDoRealizador,
 } from '@sistemazero/core/activity-games/realizador-basico'
 import type {
@@ -20,7 +24,6 @@ import {
   MOTIVOS_DE_COMPUTACAO,
   semEstimativaNemCalculadora,
 } from './modelo-computacao'
-import { nn } from './modelo-inventor-telas'
 import {
   dataCurta,
   NAO_E_PROVA_OFICIAL,
@@ -31,6 +34,7 @@ import { MOTIVOS_DE_PULAR, nomeDoMotivo } from './modelo-visionario'
 import { C } from './pecas-construtor'
 import { QuemVeOSeuResumo } from './pecas-realizador'
 import { Escolha } from './telas-arquiteto'
+import { nomeDoJogo } from './treino-matematica'
 
 /**
  * O resumo do simulado do Realizador (canvas do simulado do Realizador, `gen-real/resumo.py`): a
@@ -57,22 +61,39 @@ export const questoesParaRever = (report: ActivityAssessmentReport): number[] =>
     .filter((q) => q.outcome === 'wrong' || q.outcome === 'blank')
     .map((q) => q.number)
 
-/** Os jogos do Básico das questões que valem treinar (as erradas e as em branco), em ordem. */
-export function jogosParaTreinar(report: ActivityAssessmentReport): number[] {
-  const jogos = new Set<number>()
-  for (const q of report.questions) {
-    if (q.outcome !== 'wrong' && q.outcome !== 'blank') continue
-    const jogo = jogoDaAulaDoRealizador(q.lesson)
-    if (jogo) jogos.add(jogo)
-  }
-  return [...jogos].sort((a, b) => a - b)
+/** O jogo que treina a questão: o escrito nela ou, sem ele, o do Básico da aula. */
+export function jogoDaQuestao(q: ActivityAssessmentQuestion): TrainingGame | null {
+  const daAula = jogoDaAulaDoRealizador(q.lesson)
+  return q.training ?? (daAula ? { level: 'basico', game: daAula } : null)
 }
 
-/** "Jogo 03 · Produtos e lotes: no mercado, arredonde…" (com a ideia, só para a própria pessoa). */
-export function ideiaDoJogo(jogo: number, comIdeia: boolean): string {
-  const titulo = JOGOS_DO_REALIZADOR[jogo] ?? ''
-  const ideia = CASA_DO_JOGO_DO_REALIZADOR[jogo]
-  return `Jogo ${nn(jogo)} · ${titulo}${comIdeia && ideia ? `: ${ideia}` : ''}`
+/** Um jogo para treinar e a ideia para o dia a dia (a da aula da questão). */
+export type JogoParaTreinar = TrainingGame & Readonly<{ ideia: string | null }>
+
+const ordemDoJogo = ({ level, game }: TrainingGame) =>
+  NIVEIS_DE_MATEMATICA.indexOf(level) * 100 + game
+
+/** Os jogos das questões que valem treinar (as erradas e as em branco), do Básico ao Avançado. */
+export function jogosParaTreinar(report: ActivityAssessmentReport): JogoParaTreinar[] {
+  const jogos = new Map<number, JogoParaTreinar>()
+  for (const q of report.questions) {
+    if (q.outcome !== 'wrong' && q.outcome !== 'blank') continue
+    const jogo = jogoDaQuestao(q)
+    if (!jogo || jogos.has(ordemDoJogo(jogo))) continue
+    const daAula = jogoDaAulaDoRealizador(q.lesson)
+    jogos.set(ordemDoJogo(jogo), {
+      ...jogo,
+      ideia: (daAula && CASA_DO_JOGO_DO_REALIZADOR[daAula]) || null,
+    })
+  }
+  return [...jogos.values()].sort((a, b) => ordemDoJogo(a) - ordemDoJogo(b))
+}
+
+/** "Jogo 03 · Produtos e lotes" / "Jogo 07 do Intermediário · Variações de preço" */
+export function tituloDoJogo(jogo: TrainingGame): string {
+  const nome = nomeDoJogo(jogo)
+  const titulo = JOGOS_DE_MATEMATICA.realizador[jogo.level][jogo.game - 1] ?? ''
+  return `${nome.charAt(0).toUpperCase()}${nome.slice(1)} · ${titulo}`
 }
 
 const minutos = (s: number | null) => (s === null ? null : Math.round(s / 60))
@@ -245,7 +266,7 @@ function Tabela({
         </thead>
         <tbody>
           {report.questions.map((q) => {
-            const jogo = jogoDaAulaDoRealizador(q.lesson)
+            const jogo = jogoDaQuestao(q)
             const ok = q.outcome === 'correct'
             const resposta =
               q.outcome === 'blank'
@@ -261,7 +282,7 @@ function Tabela({
                 </td>
                 <td style={td}>
                   {q.theme}
-                  {jogo ? <span style={{ color: C.cinza }}>{` · jogo ${nn(jogo)}`}</span> : null}
+                  {jogo ? <span style={{ color: C.cinza }}>{` · ${nomeDoJogo(jogo)}`}</span> : null}
                 </td>
                 <td style={td}>{resposta}</td>
                 <td style={td}>
@@ -431,14 +452,13 @@ export function ResumoDoRealizador({
       </h2>
       {jogos.length ? (
         jogos.slice(0, 3).map((j) => (
-          <span key={j} style={{ fontSize: 13.5, lineHeight: 1.4 }}>
+          <span key={ordemDoJogo(j)} style={{ fontSize: 13.5, lineHeight: 1.4 }}>
             {comIdeias ? (
               <>
-                <b>{`Jogo ${nn(j)} · ${JOGOS_DO_REALIZADOR[j] ?? ''}:`}</b>{' '}
-                {CASA_DO_JOGO_DO_REALIZADOR[j] ?? 'repetir o jogo da aula.'}
+                <b>{`${tituloDoJogo(j)}:`}</b> {j.ideia ?? 'repetir o jogo da aula.'}
               </>
             ) : (
-              <b>{ideiaDoJogo(j, false)}</b>
+              <b>{tituloDoJogo(j)}</b>
             )}
           </span>
         ))

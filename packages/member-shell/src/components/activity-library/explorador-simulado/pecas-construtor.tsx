@@ -10,7 +10,7 @@ import {
 import { ZappyStill } from '../../lesson-ui/mascot'
 import { ZappyOuvirButton } from '../../zappy-ouvir-button'
 import { BALOO, FONTE_BALOO, FONTE_NUNITO } from '../games/explorador/m1-pecas'
-import { ExploradorFigura } from './figuras'
+import { FiguraDaProva } from './figuras/ilustracao'
 import { ALGARISMOS_MAXIMOS, type Questao, type Simulado } from './modelo'
 import { comUnidade, tocarTecla } from './modelo-construtor'
 import { OuvirQueConta } from './pecas'
@@ -658,7 +658,7 @@ export function FiguraDaQuestao({
         padding: 6,
       }}
     >
-      <ExploradorFigura figure={questao.figura} />
+      <FiguraDaProva figure={questao.figura} />
       {comRabisco ? (
         <svg
           viewBox="0 0 520 300"

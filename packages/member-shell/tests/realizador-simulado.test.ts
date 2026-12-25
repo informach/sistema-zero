@@ -31,6 +31,7 @@ import {
   comoFez,
   jogosParaTreinar,
   leituraDoResultado,
+  tituloDoJogo,
 } from '../src/components/activity-library/explorador-simulado/resumo-do-realizador'
 import {
   manifestoDoSimulado,
@@ -247,7 +248,22 @@ test('o resumo: os jogos para treinar, como fez e a leitura do resultado', () =>
     obmep: null,
   }
   // As aulas 41 e 37 levam aos jogos 20 e 23 (a tabela do core); a certa não entra.
-  expect(jogosParaTreinar(report)).toEqual([20, 23])
+  expect(jogosParaTreinar(report)).toMatchObject([
+    { level: 'basico', game: 20 },
+    { level: 'basico', game: 23 },
+  ])
+  // Com o destino escrito na questão, vale ele; a ideia do dia a dia continua a da aula.
+  const comDestino = {
+    ...report,
+    questions: [
+      { ...report.questions[1]!, training: { level: 'intermediario' as const, game: 7 } },
+      report.questions[2]!,
+    ],
+  }
+  const [daAula, escrito] = jogosParaTreinar(comDestino)
+  expect(tituloDoJogo(daAula!)).toBe('Jogo 23 · Triângulos e cabos')
+  expect(tituloDoJogo(escrito!)).toBe('Jogo 07 do Intermediário · Variações de preço')
+  expect(escrito!.ideia).toBe(jogosParaTreinar(report)[0]!.ideia)
   expect(comoFez(report.questions[0]!)).toEqual([
     'fiz a conta de volta',
     'estimou na faixa',

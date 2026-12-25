@@ -10,6 +10,7 @@ import {
   useSimulado,
 } from './estado'
 import {
+  chaveDoTreino,
   faltamTexto,
   leituraDaQuestao,
   lerSimulado,
@@ -18,6 +19,7 @@ import {
   textoDosPontos,
   valeTreinar,
 } from './modelo'
+import { ehDeComputacao, quaisFaltam, rotuloDeSeguir } from './modelo-computacao'
 import { BarraDoSimulado, Botao3, type Ponto, T, ZappyDoSimulado } from './pecas'
 import {
   AberturaDoArquiteto,
@@ -224,7 +226,12 @@ function Player({
     'Respire fundo e estique os braços. Se quiser parar, pode sair: fica tudo guardado para continuar outro dia.'
   const pontosDaProva = textoDosPontos(correcao)
   const acertos = correcao?.filter((c) => c.acertou).length ?? 0
-  const treinarTexto = correcao ? valeTreinar(simulado, correcao, retrato ? 3 : 5) : ''
+  // Em Computação cada linha leva o nome do jogo: três cabem na caixa.
+  const daComputacao = ehDeComputacao(simulado)
+  const treinarTexto = correcao
+    ? valeTreinar(simulado, correcao, retrato || daComputacao ? 3 : 5)
+    : ''
+  const faltamTxt = daComputacao ? `${quaisFaltam(resp)}.` : faltamTexto(faltam)
   const corr = correcao?.[q]
   const suaResposta = corr ? textoDaSuaResposta(questao, corr) : ''
 
@@ -239,7 +246,7 @@ function Player({
             ? [
                 `As ${total} questões.`,
                 'Toque numa questão para ver ou mudar. Quando quiser, entregue.',
-                ...(confirmar ? [`${faltamTexto(faltam)} Quer entregar mesmo assim?`] : []),
+                ...(confirmar ? [`${faltamTxt} Quer entregar mesmo assim?`] : []),
               ]
             : tela === 'resultado'
               ? [
@@ -291,7 +298,7 @@ function Player({
           resp[i] ? 'respondida' : puladas.has(i) ? 'pulada' : 'sem resposta',
         )}
         confirmar={confirmar}
-        faltam={faltam}
+        faltam={faltamTxt}
         entrega={entrega}
         onAbrir={irQuestao}
         onEntregar={entregar}
@@ -314,12 +321,13 @@ function Player({
         total={total}
         correcao={corr}
         suaResposta={suaResposta}
-        treino={treino?.[corr.missao ?? corr.aula ?? 0] ?? null}
+        treino={treino?.[chaveDoTreino(corr)] ?? null}
         onTreinar={(href) => (abrirTreino ? abrirTreino(href) : globalThis.location?.assign(href))}
       />
     ) : null
 
   const alturaBotao = retrato ? 72 : 84
+  const seguir = rotuloDeSeguir(simulado, !!resp[q], retrato)
   const botoes =
     tela === 'questao' ? (
       <>
@@ -330,7 +338,8 @@ function Player({
           largura={retrato ? 'calc((100% - 10px) * 0.38)' : undefined}
           disabled={entrega.enviando}
         >
-          {retrato ? 'Pular' : 'Pular por agora'}
+          {/* Com o "Guardar e ir para a próxima" ao lado, o nome curto cabe na linha. */}
+          {retrato || (q < ultima && seguir !== 'Próxima') ? 'Pular' : 'Pular por agora'}
         </Botao3>
         <Botao3
           primario
@@ -339,7 +348,7 @@ function Player({
           fonte={retrato ? 22 : 26}
           largura={retrato ? 'calc((100% - 10px) * 0.62)' : undefined}
         >
-          {q >= ultima ? (retrato ? 'Revisar' : 'Revisar e entregar') : 'Próxima'}
+          {q >= ultima ? (retrato ? 'Revisar' : 'Revisar e entregar') : seguir}
         </Botao3>
       </>
     ) : tela === 'correcao' ? (
@@ -385,6 +394,7 @@ function Player({
         contador={comQuestao ? `${q + 1}/${total}` : null}
         contadorLongo={comQuestao ? `Questão ${q + 1} de ${total}` : `${total} questões`}
         pontos={pontos}
+        onPonto={tela === 'questao' && !entrega.enviando ? irQuestao : undefined}
         ouvir={ouvir}
         ouvirChave={`${tela}:${q}:${confirmar}`}
         onOuvir={estado.ouviu}

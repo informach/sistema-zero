@@ -16,7 +16,8 @@ import { type ReactNode, useCallback, useMemo } from 'react'
 import { useTelaCheia } from '@/components/kids/faisca/faisca-jogos'
 import {
   fichaDaProvaDoRealizador,
-  jogosDoRealizadorBasico,
+  jogosDeComputacao,
+  jogosDeMatematica,
   missoesDeFinancas,
 } from '@/lib/simulado-treino'
 import { ehProvaIntermediaria, SONDAGEM_DO_REALIZADOR } from './provas'
@@ -87,7 +88,11 @@ export function SimuladoDoRealizadorNaTentativa({
         pularAbertura={pularAbertura}
         onSair={() => router.push(back)}
         treinos={(prova) =>
-          prova.financas ? missoesDeFinancas('realizador') : jogosDoRealizadorBasico()
+          prova.computacao
+            ? jogosDeComputacao('realizador')
+            : prova.financas
+              ? missoesDeFinancas('realizador')
+              : jogosDeMatematica('realizador', prova.niveis)
         }
         abrirTreino={(href) => router.push(href)}
         midia={midia}

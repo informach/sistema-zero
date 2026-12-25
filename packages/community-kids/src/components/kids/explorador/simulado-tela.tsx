@@ -9,7 +9,11 @@ import {
 import { useRouter } from 'next/navigation'
 import type { CSSProperties, ReactNode } from 'react'
 import { FaiscaTelaDeJogo } from '@/components/kids/faisca/faisca-jogos'
-import { jogosDoExploradorBasico, missoesDeFinancas } from '@/lib/simulado-treino'
+import {
+  jogosDeComputacao,
+  jogosDoExploradorBasico,
+  missoesDeFinancas,
+} from '@/lib/simulado-treino'
 
 /** O azul do Explorador do protótipo do simulado (fundo #dde7fb). */
 const CORES = {
@@ -46,7 +50,11 @@ export function SimuladoNaTentativa({
         pularAbertura={pularAbertura}
         onSair={() => router.push(back)}
         treinos={(prova) =>
-          prova.financas ? missoesDeFinancas('explorador') : jogosDoExploradorBasico()
+          prova.computacao
+            ? jogosDeComputacao('explorador')
+            : prova.financas
+              ? missoesDeFinancas('explorador')
+              : jogosDoExploradorBasico()
         }
         abrirTreino={(href) => router.push(href)}
       />

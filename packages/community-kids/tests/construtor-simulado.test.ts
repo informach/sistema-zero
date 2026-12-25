@@ -18,7 +18,7 @@ import casos from '../src/components/kids/construtor/matematica/casos.json'
 import { jogoPedido } from '../src/components/kids/construtor/matematica/tela'
 import { ehSimuladoDoConstrutor } from '../src/components/kids/construtor/simulado'
 import { ehSimuladoDoExplorador } from '../src/components/kids/explorador/simulado'
-import { jogosDoConstrutorBasico, missoesDeFinancas } from '../src/lib/simulado-treino'
+import { jogosDeMatematica, missoesDeFinancas } from '../src/lib/simulado-treino'
 
 const content = tentativaDoSimulado(simuladoDoConstrutorDeTeste()).view().content
 const doExplorador = tentativaDoSimulado(simuladoPublicado('mirim-1-fase-1')).view().content
@@ -146,22 +146,23 @@ test('Treinar: acha a biblioteca do Básico do Construtor pelo acervo do mapa e 
     'Avaliação reservada · Mirim 2 · 1ª fase': ['Mirim 2 · 1ª fase'],
     'Matemática · Construtor · Básico': titulos,
   })
-  const jogos = await jogosDoConstrutorBasico(buscar)
-  expect(Object.keys(jogos)).toHaveLength(25)
+  const jogos = await jogosDeMatematica('construtor', ['basico'], buscar)
+  // O jogo pelo número (a prova sem destino) e pela posição do jogo escrito na questão.
+  expect(Object.keys(jogos)).toHaveLength(50)
   expect(jogos[8]).toBe(`/bibliotecas/${uuid('9d', 2)}?jogo=8`)
 })
 
 test('Treinar some sem a biblioteca do Básico: incompleta, misturada ou a rede caída', async () => {
   const incompleta = rede({ 'Matemática · Construtor · Básico': titulos.slice(0, 100) })
-  expect(await jogosDoConstrutorBasico(incompleta.buscar)).toEqual({})
+  expect(await jogosDeMatematica('construtor', ['basico'], incompleta.buscar)).toEqual({})
   const mista = rede({ 'Jogos do Construtor': [...titulos.slice(0, 30), 'Outro jogo'] })
-  expect(await jogosDoConstrutorBasico(mista.buscar)).toEqual({})
+  expect(await jogosDeMatematica('construtor', ['basico'], mista.buscar)).toEqual({})
   // Outra biblioteca qualquer: lê uma página só do acervo e desiste.
   const outra = rede({ 'Minha biblioteca': Array.from({ length: 60 }, (_, k) => `Jogo ${k}`) })
-  expect(await jogosDoConstrutorBasico(outra.buscar)).toEqual({})
+  expect(await jogosDeMatematica('construtor', ['basico'], outra.buscar)).toEqual({})
   expect(outra.urls.filter((u) => u.includes('/acervo/'))).toHaveLength(1)
   const caiu = async () => new Response('{}', { status: 503 })
-  await expect(jogosDoConstrutorBasico(caiu)).rejects.toThrow()
+  await expect(jogosDeMatematica('construtor', ['basico'], caiu)).rejects.toThrow()
 })
 
 test('Treinar em Educação financeira acha as missões do Básico da faixa, na Vila e nos mapas maiores', async () => {

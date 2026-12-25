@@ -7,7 +7,7 @@ import {
   quantasAlternativas,
   type Simulado,
 } from './modelo'
-import { valeTreinarEmComputacao } from './modelo-computacao'
+import { ehDeComputacao, quaisFaltam, valeTreinarEmComputacao } from './modelo-computacao'
 import { JOGOS_DO_INVENTOR, jogoDaAulaDoInventor } from './modelo-inventor'
 
 /**
@@ -246,7 +246,11 @@ export function avisoDeEntregaDoInventor(
     .join(' e ')
   const falta = questoes + itens
   const partes = [
-    falta ? `${falta === 1 ? 'Falta' : 'Faltam'} ${nomes}` : '',
+    falta
+      ? ehDeComputacao(simulado)
+        ? quaisFaltam(resp)
+        : `${falta === 1 ? 'Falta' : 'Faltam'} ${nomes}`
+      : '',
     verificar ? `${verificar} ${verificar === 1 ? 'ficou' : 'ficaram'} para verificar` : '',
   ].filter(Boolean)
   return `${partes.join(' e ')}. Quer entregar mesmo assim?`
@@ -292,7 +296,7 @@ export function valeTreinarNoInventor(
   correcao: readonly Correcao[],
   limite: number,
 ): string[] {
-  if (simulado.materia === 'computacao') return valeTreinarEmComputacao(simulado, correcao)
+  if (ehDeComputacao(simulado)) return valeTreinarEmComputacao(simulado, correcao, limite)
   const unidades = unidadesDaProva(simulado)
   const daUnidade = unidadeDoPasso(unidades)
   const erradas = simulado.questoes.flatMap((questao, i) => {
@@ -302,7 +306,8 @@ export function valeTreinarNoInventor(
     const rotulo = questao.item ? `${numero}${questao.item.letra}` : `${numero}`
     const tema = temaSemItem(questao.tema) ?? `Questão ${numero}`
     const jogo = jogoDaAulaDoInventor(c?.aula)
-    return [`${rotulo}. ${tema}${jogo ? ` · jogo ${nn(jogo)}` : missaoNoResumo(c)}`]
+    const treino = c?.jogo?.curto ?? (jogo ? `jogo ${nn(jogo)}` : null)
+    return [`${rotulo}. ${tema}${treino ? ` · ${treino}` : missaoNoResumo(c)}`]
   })
   if (!erradas.length)
     return simulado.questoes.some((questao) => questao.tipo === 'explicacao')

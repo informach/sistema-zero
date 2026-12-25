@@ -27,6 +27,7 @@ import {
   type Simulado,
   textoDosPontos,
 } from './modelo'
+import { rotuloDeSeguir } from './modelo-computacao'
 import { suaRespostaNoConstrutor } from './modelo-construtor'
 import { jogoDaAulaDoInventor } from './modelo-inventor'
 import {
@@ -67,6 +68,7 @@ import {
   TelaResultadoDoInventor,
   type TreinoDaCorrecao,
 } from './telas-inventor'
+import { rotuloDoJogo } from './treino-computacao'
 
 /**
  * A casca do Inventor (11 e 12 anos) do player de prova, fiel ao protótipo do canvas do simulado
@@ -534,7 +536,11 @@ export function PlayerDoInventor({
 
   // ── A correção ──
   const corr = correcao?.[q]
-  const treinoDa = ({ aula, missao }: Correcao): TreinoDaCorrecao | null => {
+  const treinoDa = ({ aula, missao, jogo: daProva }: Correcao): TreinoDaCorrecao | null => {
+    if (daProva) {
+      const href = treino?.[daProva.chave]
+      return href ? { rotulo: rotuloDoJogo(daProva), href } : null
+    }
     if (missao) {
       const href = treino?.[missao]
       return href ? { rotulo: rotuloDaMissao(missao), href } : null
@@ -812,7 +818,7 @@ export function PlayerDoInventor({
           : 'Próximo item'
         : retrato && semResposta
           ? 'Pular'
-          : 'Próxima'
+          : rotuloDeSeguir(simulado, !semResposta, retrato)
   const confianca = (
     <BotoesDeConfianca
       retrato={retrato}

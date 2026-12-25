@@ -24,6 +24,8 @@ import {
 import { assessmentSections } from '@sistemazero/core/activity-learning'
 import type { LearnerActivityContent } from '@sistemazero/core/activity-library'
 import type { AgeBand } from '@sistemazero/core/age-bands'
+import { type JogoDeComputacao, jogoDaHabilidade } from './treino-computacao'
+import { jogoDoTreino } from './treino-matematica'
 
 /**
  * O simulado (Explorador, Construtor, Inventor, Arquiteto, Visionário e Realizador) lido do conteúdo publicado (sem nada da correção): as
@@ -36,6 +38,8 @@ export const LETRAS = ['A', 'B', 'C', 'D', 'E', 'F'] as const
 export const EM_BRANCO = 'blank'
 
 export type FiguraDoExplorador = Extract<ActivityInteractionFigure, { kind: 'explorador' }>
+/** O desenho de formas simples das questões de Computação. */
+export type FiguraDesenhada = Extract<ActivityInteractionFigure, { kind: 'illustration' }>
 export type Alternativa = Readonly<{
   id: string
   letra: string
@@ -67,7 +71,7 @@ export type Questao = Readonly<{
   numero: number
   tipo: TipoDaQuestao
   enunciado: string
-  figura: FiguraDoExplorador | null
+  figura: FiguraDoExplorador | FiguraDesenhada | null
   /** As alternativas da questão de escolha (vazio na de número). */
   alternativas: readonly Alternativa[]
   /** A unidade ao lado do visor na questão de número ("cm"); null sem unidade ou na escolha. */
@@ -203,7 +207,11 @@ export function lerSimulado(content: LearnerActivityContent): Simulado | null {
       stepId: step.id,
       numero: index + 1,
       enunciado: interaction.prompt,
-      figura: interaction.figure?.kind === 'explorador' ? interaction.figure : null,
+      figura:
+        interaction.figure?.kind === 'explorador' ||
+        (computacao && interaction.figure?.kind === 'illustration')
+          ? interaction.figure
+          : null,
       tema: temaDo(step.criterionIds.map((id) => criterios.get(id)).find(Boolean)),
       trecho: Math.max(
         0,
@@ -598,6 +606,8 @@ export type Correcao = Readonly<{
   aula: number | null
   /** Educação financeira: a missão do Básico da faixa que treina a questão. */
   missao?: number
+  /** O jogo que treina a questão: o da habilidade (Computação) ou o que ela escreve (Matemática). */
+  jogo?: JogoDeComputacao
   /** Só na explicada (Inventor e Arquiteto): um jeito de resolver e a rubrica do adulto (10, 6, 2 e 0). */
   respostaModelo?: string
   rubrica?: readonly string[]
@@ -633,8 +643,13 @@ export function aulaDaHabilidade(skillKey: string | null | undefined): number | 
 export function corrigir(simulado: Simulado, view: ActivityPlayerView): Correcao[] | null {
   if (!provaEncerrada(view)) return null
   const escolhas = escolhasGuardadas(simulado, view, true)
+  const faixa = faixaDoSimulado(view.content)
+  const daComputacao = simulado.materia === 'computacao'
   return simulado.questoes.map((questao, index) => {
     const review = view.assessmentReview?.find((item) => item.stepId === questao.stepId)
+    const jogo = daComputacao
+      ? jogoDaHabilidade(faixa, review?.skillKey)
+      : jogoDoTreino(faixa, review?.trainingGame)
     const resposta = view.interactions?.find((item) => item.stepId === questao.stepId)
     const escolhida = escolhas[index] ?? null
     const escolha = escolhida === EM_BRANCO ? null : escolhida
@@ -647,7 +662,7 @@ export function corrigir(simulado: Simulado, view: ActivityPlayerView): Correcao
         : certa
           ? escolha === certa
           : resposta?.result === 'passed'
-    // Na prova de Computação o porquê da errada é o próprio "como pensar": uma vez só na tela.
+    // Quando o porquê da errada é o próprio "como pensar", ele aparece uma vez só na tela.
     const retorno = resposta?.feedback ?? ''
     const porque = retorno.trim() === (review?.explanation ?? '').trim() ? '' : retorno
     // O tipo do engano: o da alternativa escolhida; no número, o do erro típico que ela escreveu
@@ -672,6 +687,7 @@ export function corrigir(simulado: Simulado, view: ActivityPlayerView): Correcao
       comoPensar: review?.explanation ?? '',
       aula: aulaDaHabilidade(review?.skillKey),
       ...(review?.trainingMission ? { missao: review.trainingMission } : {}),
+      ...(jogo ? { jogo } : {}),
       ...(review?.sampleResponse ? { respostaModelo: review.sampleResponse } : {}),
       ...(review?.rubric ? { rubrica: review.rubric } : {}),
       ...(review?.feedbackByChoiceId ? { porqueDe: review.feedbackByChoiceId } : {}),
@@ -721,6 +737,9 @@ export function leituraDaQuestao(questao: Questao): string[] {
   ]
 }
 
+/** A posição do endereço no `treinos`: o jogo de Computação, a missão ou o jogo da aula. */
+export const chaveDoTreino = (c: Correcao) => c.jogo?.chave ?? c.missao ?? c.aula ?? 0
+
 /** "Falta 1 questão." / "Faltam 3 questões." */
 export function faltamTexto(faltam: number) {
   return faltam === 1 ? 'Falta 1 questão.' : `Faltam ${faltam} questões.`
@@ -736,7 +755,7 @@ export function valeTreinar(
     correcao[i]?.acertou
       ? []
       : [
-          `${questao.numero}. ${questao.tema ?? `Questão ${questao.numero}`}${missaoNoResumo(correcao[i])}`,
+          `${questao.numero}. ${questao.tema ?? `Questão ${questao.numero}`}${correcao[i]?.jogo ? ` · jogo ${correcao[i]?.jogo?.titulo}` : missaoNoResumo(correcao[i])}`,
         ],
   )
   if (!erradas.length) return 'Nada! Você acertou todas.'

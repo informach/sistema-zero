@@ -8,7 +8,7 @@ import {
   quantasAlternativas,
   type Simulado,
 } from './modelo'
-import { valeTreinarEmComputacao } from './modelo-computacao'
+import { ehDeComputacao, quaisFaltam, valeTreinarEmComputacao } from './modelo-computacao'
 
 /**
  * Os textos e as contas da casca do Construtor (canvas do simulado do Construtor, 17/12/2026).
@@ -115,12 +115,30 @@ export function suaRespostaNoConstrutor(questao: Questao, corr: Correcao): strin
 }
 
 /** "Faltam 3 questões e 2 marcadas para revisar. Quer entregar mesmo assim?" */
-export function avisoDeEntrega(faltam: number, marcadas: number): string {
+export function avisoDeEntrega(
+  faltam: number,
+  marcadas: number,
+  /** Computação: diz quais faltam ("Faltam as questões 2 e 7"). */
+  quais?: string,
+): string {
   const marcadasTxt = `${marcadas} marcada${marcadas === 1 ? '' : 's'} para revisar`
   if (faltam === 0) return `Todas respondidas, com ${marcadasTxt}. Quer entregar mesmo assim?`
-  const faltamTxt = faltam === 1 ? 'Falta 1 questão' : `Faltam ${faltam} questões`
+  const faltamTxt = quais ?? (faltam === 1 ? 'Falta 1 questão' : `Faltam ${faltam} questões`)
   return `${faltamTxt}${marcadas ? ` e ${marcadasTxt}` : ''}. Quer entregar mesmo assim?`
 }
+
+/** O aviso da prova: em Computação, com o número das questões que faltam. */
+export const avisoDaProva = (
+  simulado: Simulado,
+  resp: readonly unknown[],
+  faltam: number,
+  marcadas: number,
+) =>
+  avisoDeEntrega(
+    faltam,
+    marcadas,
+    ehDeComputacao(simulado) && faltam ? quaisFaltam(resp) : undefined,
+  )
 
 /** "Você marcou 2 questões para revisar." / "Nenhuma questão marcada para revisar." */
 export function marcadasNaPausa(marcadas: number): string {
@@ -138,12 +156,13 @@ export function valeTreinarNoConstrutor(
   correcao: readonly Correcao[],
   limite: number,
 ): string[] {
-  if (simulado.materia === 'computacao') return valeTreinarEmComputacao(simulado, correcao)
+  if (ehDeComputacao(simulado)) return valeTreinarEmComputacao(simulado, correcao, limite)
   const erradas = simulado.questoes.flatMap((questao, i) => {
     const c = correcao[i]
     if (c?.acertou) return []
     const tema = questao.tema ?? `Questão ${questao.numero}`
-    return [`${questao.numero}. ${tema}${c?.aula ? ` · jogo ${nn(c.aula)}` : missaoNoResumo(c)}`]
+    const treino = c?.jogo?.curto ?? (c?.aula ? `jogo ${nn(c.aula)}` : null)
+    return [`${questao.numero}. ${tema}${treino ? ` · ${treino}` : missaoNoResumo(c)}`]
   })
   if (!erradas.length) return ['Nada. Você acertou todas!']
   const mais = erradas.length - limite

@@ -10,7 +10,7 @@ import {
 import { useRouter } from 'next/navigation'
 import { type ReactNode, useMemo } from 'react'
 import { useTelaCheia } from '@/components/kids/faisca/faisca-jogos'
-import { jogosDoInventorBasico, missoesDeFinancas } from '@/lib/simulado-treino'
+import { jogosDeComputacao, jogosDeMatematica, missoesDeFinancas } from '@/lib/simulado-treino'
 
 /**
  * A tela cheia do simulado do Inventor, sem o menu do Kids: a casca do player já desenha o chão
@@ -66,7 +66,11 @@ export function SimuladoDoInventorNaTentativa({
         pularAbertura={pularAbertura}
         onSair={() => router.push(back)}
         treinos={(prova) =>
-          prova.financas ? missoesDeFinancas('inventor') : jogosDoInventorBasico()
+          prova.computacao
+            ? jogosDeComputacao('inventor')
+            : prova.financas
+              ? missoesDeFinancas('inventor')
+              : jogosDeMatematica('inventor', prova.niveis)
         }
         abrirTreino={(href) => router.push(href)}
         midia={midia}

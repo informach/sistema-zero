@@ -269,7 +269,7 @@ test('só com toques: conferi e vou verificar, o relógio, o plano, a questão e
   // O Ouvir lê o enunciado, a figura descrita e as alternativas.
   falado.length = 0
   await p.tocar('Ouvir')
-  expect(falado.join(' ')).toContain('Na figura: Duas barras iguais')
+  expect(falado.join(' ')).toContain('Na figura: Dois painéis do mesmo tamanho')
   await p.tocar('Próxima')
 
   // 3 · Número: sem resposta, as marcas saem.

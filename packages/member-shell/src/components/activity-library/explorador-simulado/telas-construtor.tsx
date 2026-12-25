@@ -3,7 +3,7 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { FONTE_BALOO } from '../games/explorador/m1-pecas'
 import type { Correcao, Questao } from './modelo'
-import { rotuloDaMissao, textoDosPontos } from './modelo'
+import { chaveDoTreino, rotuloDaMissao, textoDosPontos } from './modelo'
 import { rotuloDoTreino } from './modelo-construtor'
 import { DedeEDebinha } from './pecas'
 import {
@@ -17,6 +17,7 @@ import {
   SOMBRA_BRANCA,
   TecladoDeNumero,
 } from './pecas-construtor'
+import { rotuloDoJogo } from './treino-computacao'
 
 /**
  * As telas da casca do Construtor (canvas do simulado do Construtor, 17/12/2026): abertura, a
@@ -728,7 +729,7 @@ export function TelaCorrecaoDoConstrutor({
           {correcao.comoPensar}
         </span>
       ) : null}
-      {treino && (correcao.missao || correcao.aula !== null) ? (
+      {treino && chaveDoTreino(correcao) ? (
         <button
           type="button"
           onClick={() => onTreinar(treino)}
@@ -745,9 +746,11 @@ export function TelaCorrecaoDoConstrutor({
             color: C.acaoEscura,
           }}
         >
-          {correcao.missao
-            ? rotuloDaMissao(correcao.missao)
-            : rotuloDoTreino(correcao.aula as number)}
+          {correcao.jogo
+            ? rotuloDoJogo(correcao.jogo)
+            : correcao.missao
+              ? rotuloDaMissao(correcao.missao)
+              : rotuloDoTreino(correcao.aula as number)}
         </button>
       ) : null}
     </div>

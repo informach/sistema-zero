@@ -2,10 +2,10 @@
 
 import type { CSSProperties, ReactNode } from 'react'
 import { BALOO, FONTE_BALOO } from '../games/explorador/m1-pecas'
-import { ExploradorFigura } from './figuras'
+import { FiguraDaProva } from './figuras/ilustracao'
 import {
   type Correcao,
-  faltamTexto,
+  chaveDoTreino,
   type Questao,
   rotuloDaMissao,
   type Simulado,
@@ -21,6 +21,7 @@ import {
   Rotulo,
   T,
 } from './pecas'
+import { rotuloDoJogo } from './treino-computacao'
 
 /** As seis telas do simulado (abertura, questão, pausa, as questões, resultado e correção). */
 
@@ -64,8 +65,6 @@ export function textoDaSuaResposta(questao: Questao, corr: Correcao) {
   if (!corr.escolha) return 'ficou em branco. Tudo bem!'
   const letra = questao.alternativas.find((a) => a.id === corr.escolha)?.letra ?? corr.escolha
   if (corr.acertou) return `${letra}, a certa!`
-  // Em Computação o porquê é um só, e já aparece em "Como pensar".
-  if (questao.emFrases) return `${letra}. Essa não é a certa.`
   return `${letra}. ${corr.porque || 'Essa não é a certa.'}`
 }
 
@@ -213,7 +212,7 @@ function Figura({ questao, largura }: Readonly<{ questao: Questao; largura: numb
   if (!questao.figura) return null
   return (
     <div className="mx-auto w-full" style={{ maxWidth: largura, aspectRatio: '520 / 300' }}>
-      <ExploradorFigura figure={questao.figura} />
+      <FiguraDaProva figure={questao.figura} />
     </div>
   )
 }
@@ -434,7 +433,8 @@ export function TelaRevisar({
   total: number
   estados: readonly EstadoNoMapa[]
   confirmar: boolean
-  faltam: number
+  /** "Faltam 3 questões." (em Computação, quais: "Faltam as questões 2 e 7.") */
+  faltam: string
   entrega: Readonly<{ enviando: boolean; erro: string | null }>
   onAbrir: (i: number) => void
   onEntregar: () => void
@@ -498,7 +498,7 @@ export function TelaRevisar({
       ) : confirmar ? (
         <div className="flex flex-col gap-[10px]" style={caixaDeAviso}>
           <b role="status" style={{ fontSize: retrato ? 16 : 19 }}>
-            {`${faltamTexto(faltam)} Quer entregar mesmo assim?`}
+            {`${faltam} Quer entregar mesmo assim?`}
           </b>
           <div className="flex flex-wrap gap-[10px]">
             <Botao3 onClick={onVoltar} altura={60} fonte={18}>
@@ -801,7 +801,7 @@ export function TelaCorrecao({
           {correcao.comoPensar}
         </span>
       ) : null}
-      {treino && (correcao.missao || correcao.aula !== null) ? (
+      {treino && chaveDoTreino(correcao) ? (
         <button
           type="button"
           onClick={() => onTreinar(treino)}
@@ -819,9 +819,11 @@ export function TelaCorrecao({
             fontSize: retrato ? 16 : 19,
           }}
         >
-          {correcao.missao
-            ? rotuloDaMissao(correcao.missao)
-            : `Treinar: jogo ${String(correcao.aula).padStart(2, '0')} do Explorador`}
+          {correcao.jogo
+            ? rotuloDoJogo(correcao.jogo)
+            : correcao.missao
+              ? rotuloDaMissao(correcao.missao)
+              : `Treinar: jogo ${String(correcao.aula).padStart(2, '0')} do Explorador`}
         </button>
       ) : null}
     </div>

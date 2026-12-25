@@ -5,14 +5,16 @@ import { type ReactNode, type Ref, useMemo } from 'react'
 import { FONTE_NUNITO, useRetrato } from '../games/explorador/m1-pecas'
 import { type FalasDoSimulado, type PropsDoSimulado, useSimulado } from './estado'
 import {
+  chaveDoTreino,
   leituraDaQuestao,
   lerSimulado,
   type Questao,
   type Simulado,
   textoDosPontos,
 } from './modelo'
+import { rotuloDeSeguir } from './modelo-computacao'
 import {
-  avisoDeEntrega,
+  avisoDaProva,
   marcadasNaPausa,
   suaRespostaNoConstrutor,
   textosDaAberturaDoConstrutor,
@@ -217,7 +219,7 @@ export function PlayerDoConstrutor({
   const explicacao = quantasMarcadas
     ? 'As com bolinha amarela você marcou para revisar. Toque numa questão para ver ou mudar.'
     : 'Toque numa questão para ver ou mudar. Quando quiser, entregue.'
-  const aviso = avisoDeEntrega(faltam, quantasMarcadas)
+  const aviso = avisoDaProva(simulado, resp, faltam, quantasMarcadas)
   const pontosDaProva = textoDosPontos(correcao)
   const acertos = correcao?.filter((c) => c.acertou).length ?? 0
   const treinos = correcao ? valeTreinarNoConstrutor(simulado, correcao, retrato ? 3 : 4) : []
@@ -309,7 +311,7 @@ export function PlayerDoConstrutor({
         total={total}
         correcao={corr}
         suaResposta={suaResposta}
-        treino={treino?.[corr.missao ?? corr.aula ?? 0] ?? null}
+        treino={treino?.[chaveDoTreino(corr)] ?? null}
         onTreinar={(href) => (abrirTreino ? abrirTreino(href) : globalThis.location?.assign(href))}
       />
     ) : null
@@ -322,7 +324,7 @@ export function PlayerDoConstrutor({
         : 'Ir para o plano'
       : questao.tipo === 'numero' && resp[q]
         ? 'Guardar e seguir'
-        : 'Próxima'
+        : rotuloDeSeguir(simulado, !!resp[q], retrato)
   const botoes =
     tela === 'questao' ? (
       <>
