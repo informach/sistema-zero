@@ -49,11 +49,11 @@ export function authorRules(
       },
     ],
     initialPhaseId: 'play',
-    entities: [],
-    globals: [],
-    teams: [],
-    objectives: [],
-    actions: [],
+    entities: [] as unknown[],
+    globals: [] as unknown[],
+    teams: [] as unknown[],
+    objectives: [] as unknown[],
+    actions: [] as unknown[],
     initialState: { entities: [], globals: [] },
     assets: [],
   }
@@ -291,7 +291,7 @@ describe('a aventura vira regras do kernel', () => {
   })
 
   test('as regras da criança não podem trazer heróis nem várias fases nem nomes da aventura', async () => {
-    const withHero = authorRules() as ReturnType<typeof authorRules> & { entities: unknown[] }
+    const withHero = authorRules()
     withHero.entities = [
       {
         id: 'hero',
@@ -324,7 +324,7 @@ describe('a aventura vira regras do kernel', () => {
       ok: false,
       issues: [{ code: 'CAMPAIGN_RULES_CONFLICT' }],
     })
-    const reserved = authorRules() as ReturnType<typeof authorRules> & { globals: unknown[] }
+    const reserved = authorRules()
     reserved.globals = [
       {
         id: 'aventura-pontos',
