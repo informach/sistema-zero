@@ -93,8 +93,10 @@ Recibo: `docs/qa/multiplayer/MP-51-REFERENCIAS-20261224.md`; guia da equipe:
 
 As telas são as dos canvases das faixas ("Editores"). Quem manda é `usePecasDoKids()`: ligado (community-kids,
 playground com `?faixa=`), o Estúdio usa `@sistemazero/ui/kids`; desligado (Admin, Família, testes), o desenho de
-sempre. `useTelaDoKids()` diz se a barra é a `BarraDaFaixa`: Explorador sempre, do Construtor em diante só no Kids,
-Faísca não.
+sempre. A barra do alto é a `BarraDaFaixa` nas sete faixas (`useBarraDoKids()`: Faísca e Explorador sempre, as outras
+no Kids). Na Faísca ela leva o som e o Desfazer com a palavra, e "Mais opções" só existe quando algo não coube; dentro
+da aula em tela cheia ela recebe os botões da aula. O miolo (palco claro, mesa, gaveta de baixo) segue
+`useTelaDoKids()`: Explorador sempre, do Construtor em diante só no Kids; a Faísca tem o palco dela.
 
 **Antes de desenhar algo, procure aqui.** Nenhuma tela do Estúdio monta botão, campo, aviso ou espera à mão:
 
@@ -371,7 +373,7 @@ editores"). O desenho é compartilhado: `@sistemazero/ui/editor-frame` (`EditorF
 - **Quando**: `StudioHostChrome.frame?: EditorFrameInfo | null` (`studio/host-chrome.ts`, espelho
   do `HostChrome.frame` do member-shell). Só a conta adulta do Família manda (`/estudio` →
   `StudioFullClient` → `useHostChrome`). `components/layout/frame/useStudioFrame.ts` devolve o
-  `frame`, menos na Faísca (barra própria, `null`). Sem `frame` a `Topbar` e o `Shell` são os de
+  `frame`, menos na Faísca (`null`: a barra dela é a do design system). Sem `frame` a `Topbar` e o `Shell` são os de
   sempre, com o mesmo DOM (o Zappy, o ⋯ e o Compartilhar viraram variáveis usadas nos dois ramos).
 - **Cabeçalho marinho** (no lugar da `.sz-bar`): menu do host, `back` do chrome ("Voltar para
   Criar"), o seletor das quatro ferramentas, o título = nome do projeto com o lápis (o `rename` da
