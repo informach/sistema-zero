@@ -34,7 +34,7 @@ import { toast } from 'sonner'
 import { AltoDaAula } from '@/components/kids/aula/alto'
 import { Conte } from '@/components/kids/aula/conte'
 import { FimDaAula } from '@/components/kids/aula/fim'
-import { ListaDeAulas } from '@/components/kids/aula/lista'
+import { AulasAoLado } from '@/components/kids/aula/lista'
 import { RespostaDoProjeto } from '@/components/kids/aula/resposta'
 import {
   ConstrutorListaDeCasos,
@@ -57,7 +57,6 @@ import { useRegistrosDaAula } from '@/components/kids/texto-da-crianca'
 import { estadosDasPartes, estrelasDestaAula, partesFeitas } from '@/lib/andamento-da-aula'
 import { apiGet, apiSend } from '@/lib/api'
 import { bandVisual, jeitoDeProjeto } from '@/lib/band-visual'
-import { cn } from '@/lib/cn'
 import { chaveDoDiario, lerDiario } from '@/lib/diario-de-testes'
 import { kidsLessonCompletionMessage } from '@/lib/lesson-completion-message'
 import { conclusaoRecusada } from '@/lib/lesson-copy'
@@ -282,7 +281,6 @@ function ResumedLessonPlayer({
     if (outcome.passed) setUltimaCumprida(outcome)
   }, [])
 
-  const helpOpener = useRef<(() => void) | null>(null)
   const posicao = secao ?? posicaoInicial
   const partesDaBarra = useMemo(
     () => estadosDasPartes(lesson.sections, lesson.sectionProgress, posicao),
@@ -380,9 +378,6 @@ function ResumedLessonPlayer({
           temBlocos={lesson.blocks.some((bloco) => bloco.kind === 'studio')}
         />
       ),
-      // Do Explorador ao Inventor quem abre a ajuda é o botão do alto. A Faísca abre pelo pé, e do
-      // Arquiteto em diante o alto tem o "Como fazer".
-      ...(explorador || construtor ? { helpOpener } : {}),
       initialPositionSeconds: lesson.positionSeconds,
       learningProgress: learning.progress,
       onLearningProgress: learning.onProgress,
@@ -552,11 +547,7 @@ function ResumedLessonPlayer({
                 concluida: lesson.completed,
               })}
               moedas={saldo}
-              aoPedirAjuda={() => {
-                if (!helpOpener.current) return false
-                helpOpener.current()
-                return true
-              }}
+              aulas={{ aberta: !outlineCollapsed, onAbrir: toggleOutline }}
             />
 
             {explorador ? <ExploradorPlano passos={planoAtual} /> : null}
@@ -619,37 +610,15 @@ function ResumedLessonPlayer({
             />
           </div>
 
-          {/* Mini-trilha do curso: no desktop, lateral contínua junto à borda;
-            no celular, gaveta sobre a aula. */}
-          <button
-            type="button"
-            onClick={toggleOutline}
-            aria-label="Fechar lista de aulas"
-            aria-hidden={outlineCollapsed}
-            inert={outlineCollapsed}
-            className={cn(
-              'fixed inset-0 z-[60] bg-foreground/25 transition-opacity duration-300 motion-reduce:transition-none lg:hidden',
-              outlineCollapsed ? 'pointer-events-none opacity-0' : 'opacity-100',
-            )}
+          <AulasAoLado
+            aberta={!outlineCollapsed}
+            curso={course}
+            cursoHref={courseHref}
+            aulaId={lesson.id}
+            link={shareUrl}
+            quem={ratingViewer}
+            onFechar={toggleOutline}
           />
-          <aside
-            id="kids-lesson-outline"
-            aria-hidden={outlineCollapsed || undefined}
-            inert={outlineCollapsed}
-            className={cn(
-              'fixed inset-y-0 right-0 z-[61] flex w-(--lesson-outline-width) flex-col overflow-hidden border-border border-l bg-card transition-transform duration-300 ease-in-out motion-reduce:transition-none lg:z-40',
-              outlineCollapsed ? 'pointer-events-none translate-x-full' : 'translate-x-0',
-            )}
-          >
-            <ListaDeAulas
-              curso={course}
-              cursoHref={courseHref}
-              aulaId={lesson.id}
-              link={shareUrl}
-              quem={ratingViewer}
-              onFechar={toggleOutline}
-            />
-          </aside>
         </div>
 
         {celebration ? (

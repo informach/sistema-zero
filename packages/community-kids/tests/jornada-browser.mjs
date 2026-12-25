@@ -6,13 +6,17 @@ import { runKidsComponentBrowser } from './fixtures/kids-component-browser.mjs'
  * O Início, o Aprender, a trilha, o curso e a aula das sete faixas no Chromium: cada tela aparece, as
  * imagens existem, nada passa da largura, os botões têm 44 px e há no máximo um botão amarelo.
  * `--fotos` guarda tudo em `.cache/fase1-familias/jornada/`; `--so=inicio,curso` roda só essas
- * telas e `--faixa=faisca` só essa faixa.
+ * telas, `--faixa=faisca` só essa faixa e `--larguras=390,900x640` só esses tamanhos de tela.
  */
 const fotos = process.argv.includes('--fotos')
 const valor = (nome) => process.argv.find((a) => a.startsWith(`--${nome}=`))?.split('=')[1]
 const so = valor('so')?.split(',')
 const soFaixa = valor('faixa')?.split(',')
-const LARGURAS = (valor('larguras') ?? '1440,768,390').split(',').map(Number)
+/** [nome, largura, altura]: a altura, sem dizer, é a do celular ou a do computador. */
+const TELAS = (valor('larguras') ?? '1440,768,390').split(',').map((nome) => {
+  const [largura, altura = largura < 500 ? 844 : 900] = nome.split('x').map(Number)
+  return [nome, largura, altura]
+})
 const FAIXAS = [
   'faisca',
   'explorador',
@@ -28,7 +32,7 @@ const JOVENS = FAIXAS.slice(4)
 /**
  * [tela, cena, nome da foto, faixas (todas, sem dizer), o que mais]. `vista`: a trilha em lista ou em
  * caminho; `abrir`: o começo do nome do que se toca antes de conferir, e que abre uma janela;
- * `tocar`: os botões e as respostas a tocar em ordem.
+ * `tocar`: os botões e as respostas a tocar em ordem; `ate`: só nas telas até esta largura.
  */
 const RESPONDER = ['Começar', /some/, 'Próxima pergunta', /Som/, 'Próxima pergunta', /Nunca/]
 const DA_AULA = ['aula', 'quiz', 'certificado', 'lista', 'retomada']
@@ -70,6 +74,9 @@ const ROTEIROS = [
   ['curso-nao-abre', 'cheia', 'CursoNaoAbre'],
   ['aula-trancada', 'cheia', 'AulaTrancada'],
   ['aula', 'cheia', 'Aula'],
+  ['aula', 'video', 'AulaVideo'],
+  ['aula', 'ultima', 'AulaUltima'],
+  ['aula', 'cheia', 'AulaGaveta', null, { tocar: ['Aulas'], ate: 1023 }],
   ['aula', 'certa', 'ProjetoIsso'],
   ['aula', 'falta', 'ProjetoFalta'],
   ['aula', 'fim', 'AulaFim'],
@@ -98,12 +105,13 @@ await runKidsComponentBrowser(
   async ({ novaPagina, origin, artifacts }) => {
     const falhas = []
     const conferir = async (page, faixa) => {
-      for (const [tela, cena, nome, quais, { vista, abrir, tocar = [] } = {}] of ROTEIROS) {
+      for (const [tela, cena, nome, quais, { vista, abrir, tocar = [], ate } = {}] of ROTEIROS) {
         if (so && !so.includes(tela)) continue
         if (quais && !quais.includes(faixa)) continue
-        for (const largura of LARGURAS) {
+        for (const [medida, largura, altura] of TELAS) {
+          if (ate && largura > ate) continue
           try {
-            await page.setViewportSize({ width: largura, height: largura < 500 ? 844 : 900 })
+            await page.setViewportSize({ width: largura, height: altura })
             await page.goto(
               `${origin}/?faixa=${faixa}&tela=${tela}&cena=${cena}${vista ? `&vista=${vista}` : ''}`,
             )
@@ -149,7 +157,7 @@ await runKidsComponentBrowser(
               }),
             )
             assert.deepEqual(fora, [], 'parada fora do caminho')
-            const medida = await page.evaluate(() => {
+            const visto = await page.evaluate(() => {
               const janelas = [...document.querySelectorAll('[role="dialog"], dialog[open]')]
               const caixa = janelas.at(-1) ?? document.querySelector('[data-tela]')
               const visivel = (el) => {
@@ -193,20 +201,20 @@ await runKidsComponentBrowser(
                 titulos: [...document.querySelectorAll('h1')].filter(visivel).length,
               }
             })
-            assert.ok(medida.sobra <= 0, `passa ${medida.sobra}px da largura`)
-            assert.equal(medida.passa, null, 'um elemento passa da largura')
-            assert.deepEqual(medida.quebradas, [], 'imagem quebrada')
-            assert.deepEqual(medida.pequenos, [], 'botão com menos de 44 px')
-            assert.deepEqual(medida.cortados, [], 'botão cortado pelo cartão')
-            assert.ok(medida.amarelos <= 1, `${medida.amarelos} botões amarelos`)
+            assert.ok(visto.sobra <= 0, `passa ${visto.sobra}px da largura`)
+            assert.equal(visto.passa, null, 'um elemento passa da largura')
+            assert.deepEqual(visto.quebradas, [], 'imagem quebrada')
+            assert.deepEqual(visto.pequenos, [], 'botão com menos de 44 px')
+            assert.deepEqual(visto.cortados, [], 'botão cortado pelo cartão')
+            assert.ok(visto.amarelos <= 1, `${visto.amarelos} botões amarelos`)
             assert.equal(
-              medida.titulos,
+              visto.titulos,
               DA_AULA.includes(tela) ? 0 : 1,
-              `${medida.titulos} títulos de página`,
+              `${visto.titulos} títulos de página`,
             )
           } catch (error) {
             falhas.push(
-              `${faixa}/${nome}/${largura}: ${String(error?.message ?? error)
+              `${faixa}/${nome}/${medida}: ${String(error?.message ?? error)
                 .split('\n')
                 .slice(0, 6)
                 .join(' ')}`,
@@ -214,7 +222,7 @@ await runKidsComponentBrowser(
           }
           if (fotos)
             await page.screenshot({
-              path: join(artifacts, `${faixa}-${nome}-${largura}.png`),
+              path: join(artifacts, `${faixa}-${nome}-${medida}.png`),
               // Na aula o pé e a resposta ficam presos à janela, como a criança vê.
               fullPage: !['aula', 'lista', 'retomada'].includes(tela),
             })

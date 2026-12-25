@@ -6,15 +6,23 @@
  *   bun packages/community-kids/e2e-scenes/fixtures/aula-cena-viva/serve.ts
  *   http://127.0.0.1:5208/?curso=o-robo-explorador&parte=passo-1
  *
- * `aula` (1), `etapa` (o projeto depois do passo N) e `codigo` (o projeto deste código da Cena Viva)
- * são opcionais. Sem eles, o Estúdio abre com o projeto do manifesto. O Verificar projeto usa as regras
+ * `aula` (1), `etapa` (o projeto depois do passo N), `codigo` (o projeto deste código da Cena Viva),
+ * `visto` (0 a 1: o tanto do vídeo da parte), `feitos` (quantos passos do pé já estão feitos) e
+ * `pronta=1` são opcionais. Sem eles, o Estúdio abre com o projeto do manifesto. O Verificar projeto usa as regras
  * do manifesto e o avaliador de verdade.
  */
 import { existsSync, mkdirSync, readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { extname, join, resolve } from 'node:path'
-import { projectObjectiveView, publicInteractiveBlock } from '@sistemazero/core/learning'
+import {
+  lessonCompletionRequirements,
+  lessonObjectiveView,
+  publicInteractiveBlock,
+  type SectionStep,
+  sectionProgressView,
+  videoCoverageAnswers,
+} from '@sistemazero/core/learning'
 import { GET as figura } from '@sistemazero/member-shell/server/lesson-visuals'
 import {
   CURSOS,
@@ -32,7 +40,14 @@ interface Pedido {
   parte: string
   etapa?: number
   codigo?: string
+  /** O tanto do vídeo já visto, de 0 a 1. Os manifestos não trazem o vídeo: sem isto ele não aparece. */
+  visto?: number
+  /** Quantos passos da parte já estão feitos. */
+  feitos?: number
+  pronta?: boolean
 }
+const REVISAO = '99999999-9999-4999-8999-999999999999'
+const ENVIO = /_NOT_SUBMITTED$/
 const app = resolve(import.meta.dir, '../../..')
 const pasta = resolve(app, '../../docs/aulas-interativas/explorador/criacao-de-jogos')
 /** O id da aula leva o pedido inteiro: o player relê a aula por ele. */
@@ -53,7 +68,12 @@ const manifesto = (p: Pedido): Solto => {
 function lerAula(p: Pedido): Solto {
   const m = manifesto(p)
   const s = m.sections.find((x: Solto) => x.key === p.parte) ?? m.sections[0]
+  const comVideo = (b: Solto): Solto =>
+    p.visto === undefined || b.content || !String(b.key).startsWith('video')
+      ? b
+      : { ...b, content: { kind: 'video', provider: 'file', src: '/sem-video.webm' } }
   const blocks = m.blocks
+    .map(comVideo)
     .filter((b: Solto) => b.content && (s.blockKeys.includes(b.key) || b.key === s.workspaceKey))
     .map((b: Solto, sortOrder: number) => ({
       id: b.key,
@@ -64,7 +84,52 @@ function lerAula(p: Pedido): Solto {
     }))
   const blockIds: string[] = blocks.map((b: Solto) => b.id)
   const checks = s.completion.projectChecks
+  const pedidos: string[] = s.completion.blockIds.filter((x: string) => blockIds.includes(x))
+  // Os passos da parte, como o members manda: enviar é o último.
+  const steps: SectionStep[] = [
+    ...lessonCompletionRequirements({
+      completed: false,
+      blocks: blocks
+        .filter((b: Solto) => pedidos.includes(b.id))
+        .map((b: Solto) =>
+          b.kind === 'interactive' ? { ...b, content: { ...b.content, required: true } } : b,
+        ),
+      videoBlockIds: pedidos,
+    }).map((r) => ({ kind: r.reason, text: r.action, done: r.complete, blockId: r.blockId })),
+    ...(checks
+      ? [
+          {
+            kind: 'project-check' as const,
+            text: 'Cumpra os objetivos e verifique o seu projeto',
+            done: false,
+          },
+        ]
+      : []),
+  ]
+    .sort((a, b) => Number(ENVIO.test(a.kind)) - Number(ENVIO.test(b.kind)))
+    .map((passo, i) => ({ ...passo, done: i < (p.feitos ?? 0) }))
+  const videos = blocks.filter((b: Solto) => b.kind === 'video')
   return {
+    learningProgress: {
+      sectionId: s.key,
+      blocks: videos.map((b: Solto) => ({
+        blockId: b.id,
+        revision: b.blockRevision,
+        positionSeconds: null,
+        answers: videoCoverageAnswers({ duration: 100, ranges: [[0, (p.visto ?? 0) * 100]] }),
+        hintsUsed: 0,
+        attemptsCount: 0,
+        result: null,
+        updatedAt: '2026-12-25T10:00:00.000Z',
+      })),
+    },
+    sectionProgress: sectionProgressView(
+      REVISAO,
+      [{ id: s.key, title: s.title }],
+      new Set(p.pronta ? [s.key] : []),
+      new Map([[s.key, steps.filter((passo) => !passo.done)]]),
+      { steps: new Map([[s.key, steps]]) },
+    ),
     id: idDe(p),
     slug: `aula-${p.aula}`,
     title: m.title,
@@ -74,7 +139,7 @@ function lerAula(p: Pedido): Solto {
     completed: false,
     positionSeconds: null,
     attachments: [],
-    structureRevision: '99999999-9999-4999-8999-999999999999',
+    structureRevision: REVISAO,
     blocks,
     sections: [
       {
@@ -86,8 +151,8 @@ function lerAula(p: Pedido): Solto {
         workspaceBlockId: s.workspaceKey,
         completion: {
           version: 1,
-          blockIds: s.completion.blockIds.filter((x: string) => blockIds.includes(x)),
-          ...(checks ? { projectChecks: checks.map(projectObjectiveView) } : {}),
+          blockIds: pedidos,
+          ...(checks ? { projectChecks: checks.map(lessonObjectiveView) } : {}),
         },
       },
     ],
@@ -135,6 +200,9 @@ Bun.serve({
           parte: q.get('parte') ?? 'passo-1',
           ...(q.has('etapa') ? { etapa: Number(q.get('etapa')) } : {}),
           ...(q.has('codigo') ? { codigo: q.get('codigo') ?? '' } : {}),
+          ...(q.has('visto') ? { visto: Number(q.get('visto')) } : {}),
+          ...(q.has('feitos') ? { feitos: Number(q.get('feitos')) } : {}),
+          ...(q.has('pronta') ? { pronta: true } : {}),
         }),
       )
     }

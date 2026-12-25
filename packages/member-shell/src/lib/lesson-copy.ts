@@ -27,6 +27,8 @@ export interface LessonCopy {
     /** O botão enquanto a parte com "envio em dia" chega à conta: a única espera ao avançar. */
     guardandoJogo: string
     guardandoTrabalho: string
+    /** Tudo feito neste aparelho, à espera da confirmação do servidor. */
+    guardandoFeito: string
     /** Avançar foi recusado porque a parte ainda tem algo a fazer (o envio mudou, por exemplo). */
     confiraAntes: string
   }
@@ -400,6 +402,7 @@ export const COMMON_LESSON_COPY: LessonCopy = {
     prontaUltima: 'Tudo pronto nesta parte!',
     guardandoJogo: 'Guardando seu jogo…',
     guardandoTrabalho: 'Guardando seu trabalho…',
+    guardandoFeito: 'Guardando o que você fez',
     confiraAntes: 'Antes de seguir, confira o que falta nesta parte.',
   },
   itemPendente,

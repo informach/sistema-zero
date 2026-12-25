@@ -175,10 +175,19 @@ try {
         ).toBeVisible()
         snapshots.set(audience, await metrics(page))
         assert.equal(snapshots.get(audience)!.overflow, false)
-        await page.getByRole('button', { name: 'Mostrar lista de aulas', exact: true }).click()
+        // No Kids, abaixo de 1024 px a lista é uma gaveta: abre pelo "Aulas" do alto.
+        const gaveta = audience === 'kids' && width < 1024
+        await page
+          .getByRole('button', { name: gaveta ? 'Aulas' : 'Mostrar lista de aulas', exact: true })
+          .click()
         await expect(page.getByRole('link', { name: '1 Primeira aula' })).toBeVisible()
         await page.screenshot({ path: resolve(output, `${audience}-${width}-outline.png`) })
-        await page.getByRole('button', { name: 'Esconder lista de aulas', exact: true }).click()
+        await (gaveta
+          ? page
+              .locator('#kids-lesson-outline')
+              .getByRole('button', { name: 'Fechar lista de aulas' })
+          : page.getByRole('button', { name: 'Esconder lista de aulas', exact: true })
+        ).click()
         await page.getByRole('button', { name: 'Ouvir', exact: true }).click()
         await expect
           .poll(() => page.locator('span[role=img] > span > svg').count())

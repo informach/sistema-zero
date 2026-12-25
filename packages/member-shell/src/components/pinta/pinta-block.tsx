@@ -712,13 +712,14 @@ export function PintaBlockView({
         frase={
           submitted
             ? pinta.enviado(quandoFoiEnviado(submittedAt, kids))
-            : player?.deliveryUnavailable?.pinta && content.purpose !== 'experiment'
-              ? player.deliveryUnavailable.pinta
-              : player?.submissionAllowedBlockIds &&
-                  !player.submissionAllowedBlockIds.includes(blockId)
-                ? pinta.continueDesenhando
+            : player?.submissionAllowedBlockIds &&
+                !player.submissionAllowedBlockIds.includes(blockId)
+              ? pinta.continueDesenhando
+              : kids
+                ? null
                 : pinta.paraConcluir
         }
+        semEnvio={content.purpose === 'experiment' ? null : player?.deliveryUnavailable?.pinta}
         mudou={mudouDepoisDoEnvio ? rascunho.mudouDesenho : null}
         conta={contaNote}
         visto={reviewed ? pinta.visto : null}

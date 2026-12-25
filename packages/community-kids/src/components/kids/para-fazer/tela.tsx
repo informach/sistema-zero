@@ -57,7 +57,7 @@ function Linha({
           href={pedido.href}
           prefetch={false}
           aria-label={`${pedido.acao}: ${pedido.titulo}`}
-          className="max-sm:w-full"
+          className={crianca ? 'max-sm:flex-1' : 'max-sm:w-full'}
         >
           {pedido.acao}
         </Botao>

@@ -7,13 +7,14 @@ import {
   isLegacyMaterialLesson,
   type LearningBlockProgress,
   type LessonLearningProgress,
+  type LessonObjectiveView,
   legacyLessonSections,
   lessonCompletionRequirements,
+  lessonObjectiveView,
   mergeVideoCoverage,
-  type ProjectObjectiveView,
-  projectObjectiveView,
   publicInteractiveBlock,
   readVideoCoverage,
+  type SectionPendingItem,
   type SectionProgressView,
   type SectionProjectCheck,
   VIDEO_WATCH_THRESHOLD,
@@ -22,7 +23,7 @@ import {
 } from '@sistemazero/core/learning'
 import type { LiveSectionControl } from '@sistemazero/core/live'
 import { Button } from '@sistemazero/ui/button'
-import { desde, usePecasDoKids } from '@sistemazero/ui/kids'
+import { usePecasDoKids } from '@sistemazero/ui/kids'
 import { Check, ExternalLink, List, Lock } from 'lucide-react'
 import {
   createContext,
@@ -52,6 +53,7 @@ import {
 } from '../lib/lesson-split'
 import { LIVE_FOLLOW_SECTION_EVENT } from '../lib/live/journey'
 import { contaPorAcertos, pendenciasEmAcertos } from '../lib/meta-do-quiz'
+import { passosDaParte } from '../lib/passos-da-parte'
 import { sessionFetch as fetch } from '../lib/session-fetch'
 import type { LessonBlockView, LessonDetailView, MaterialsBlock } from '../lib/types'
 import {
@@ -573,17 +575,6 @@ function LessonSectionsContent({
     observer.observe(form)
     return () => observer.disconnect()
   }, [helpOpen, player?.creatorBand])
-  const helpOpener = player?.helpOpener
-  const helpByApp =
-    Boolean(player?.renderHelpForm) && !preview && !controlled && player?.helpRequests !== false
-  useEffect(() => {
-    if (!helpOpener || !helpByApp) return
-    const open = () => setHelpOpen(true)
-    helpOpener.current = open
-    return () => {
-      if (helpOpener.current === open) helpOpener.current = null
-    }
-  }, [helpOpener, helpByApp])
   const [help, setHelp] = useState('')
   const [helpStatus, setHelpStatus] = useState('')
   const [helpThreadId, setHelpThreadId] = useState<string | null>(null)
@@ -1425,14 +1416,13 @@ function LessonSectionsContent({
   // botões de ajuda na mesma tela confundiam. O app sem Recados (`helpRequests: false`, o Escola)
   // não oferece o pedido: a resposta não teria onde aparecer.
   const offersHelp = !preview && !controlled && player?.helpRequests !== false
-  const helpButton =
-    offersHelp && !(appHelpForm && helpOpener) ? (
-      <BotaoDeAjuda
-        faixa={player?.creatorBand}
-        aberta={helpOpen}
-        onClick={() => setHelpOpen((open) => !open)}
-      />
-    ) : null
+  const helpButton = offersHelp ? (
+    <BotaoDeAjuda
+      faixa={player?.creatorBand}
+      aberta={helpOpen}
+      onClick={() => setHelpOpen((open) => !open)}
+    />
+  ) : null
   /**
    * A faixa do rodapé: os itens tipados da parte ATUAL (`pendingItems`, do members), o estado
    * "pronto" quando ela fechou e, sem itens (aula legada, conta de equipe), a razão de o "Concluir
@@ -1463,36 +1453,40 @@ function LessonSectionsContent({
     learningProgress: player?.learningProgress ?? lesson.learningProgress,
     localWatched,
   })
-  const falta = contaPorAcertos(player?.creatorBand)
-    ? pendenciasEmAcertos(
-        pendencias,
-        lesson.blocks.filter((b) => section.blockIds.includes(b.id)),
-      )
-    : pendencias
+  const semPorcentagem = contaPorAcertos(player?.creatorBand)
+  const naFaixa = <T extends SectionPendingItem>(itens: readonly T[]) =>
+    semPorcentagem
+      ? pendenciasEmAcertos(
+          itens,
+          lesson.blocks.filter((b) => section.blockIds.includes(b.id)),
+        )
+      : itens
   // Aula CONCLUÍDA: toda seção está fechada e o botão já diz "Aula concluída"; a faixa verde em
   // cada parte seria ruído (review do lote 2, B3).
   // Esperando a professora abrir a próxima parte, o "Pode seguir!" contradiria o botão travado:
   // quem explica é o "A professora abre já já" ao lado dele.
+  const primeirasFaixas = player?.creatorBand === 'faisca' || player?.creatorBand === 'explorador'
   const statusDaSecao =
     lesson.completed || (esperaAProfessoraAgora && secaoAtualPronta) ? null : (
       <LessonSectionStatus
-        items={falta}
+        items={naFaixa(pendencias)}
+        passos={passosDaParte({
+          steps: naFaixa(secaoAtual?.steps ?? []),
+          blocks: lesson.blocks,
+          learningProgress: player?.learningProgress ?? lesson.learningProgress,
+          localWatched,
+        })}
+        comConta={!semPorcentagem}
         completed={secaoAtual?.status === 'completed'}
         fallback={index === sections.length - 1 ? completionMessage : undefined}
         preview={preview}
         className={immersive ? 'mx-auto w-full max-w-7xl' : undefined}
-        ouvir={
-          (player?.creatorBand === 'faisca' || player?.creatorBand === 'explorador') &&
-          player.creatorZappyVoice === true
-        }
+        ouvir={primeirasFaixas && player?.creatorZappyVoice === true}
         ultima={index === sections.length - 1}
       />
     )
-  // No Kids, do Construtor em diante, o que falta divide a linha com os botões.
-  const statusNaLinha =
-    immersive &&
-    pecasDoKids &&
-    Boolean(player?.creatorBand && desde(player.creatorBand, 'construtor'))
+  // No Kids, o que falta divide a linha com os botões.
+  const statusNaLinha = immersive && pecasDoKids
   // A próxima parte ainda não foi aberta pela professora: o botão fica travado E diz por quê.
   const esperaAProfessora = esperaAProfessoraAgora
   const esperaId = `${lesson.id}-espera-professora`
@@ -1589,8 +1583,8 @@ function LessonSectionsContent({
                       // A prévia do Admin e as aulas sem estrutura trazem a regra inteira; a criança
                       // só recebe a vista (a do members já vem assim). Nunca a regra na tela.
                       objectives: section.completion.projectChecks.map(
-                        (check: ProjectObjectiveView | SectionProjectCheck) =>
-                          'rule' in check ? projectObjectiveView(check) : check,
+                        (check: LessonObjectiveView | SectionProjectCheck) =>
+                          'rule' in check ? lessonObjectiveView(check) : check,
                       ),
                       savedResults: state?.sections.find((progress) => progress.id === section.id)
                         ?.objectives,
@@ -1902,6 +1896,7 @@ function LessonSectionsContent({
                     kids={kids}
                     mascot={player?.videoGateMascot}
                     audioUrl={player?.videoGateAudioUrl}
+                    comConta={!semPorcentagem}
                     sectionId={section.id}
                     onWatch={watchVideo}
                   >

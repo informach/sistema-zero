@@ -1,5 +1,6 @@
 'use client'
 
+import { usePecasDoKids } from '@sistemazero/ui/kids'
 import { BookOpen } from 'lucide-react'
 import { useRef, useState } from 'react'
 import type { EbookBlock } from '../../lib/types'
@@ -20,6 +21,7 @@ export function EbookBlockView({ blockId, content }: { blockId: string; content:
   const contentLocation = useLessonContentLocation(),
     location = player ?? contentLocation
   const { material } = useLessonCopy()
+  const kids = usePecasDoKids()
   const [error, setError] = useState('')
   const [accessed, setAccessed] = useState(player?.materialAccessed ?? false)
   const [accessSaveFailed, setAccessSaveFailed] = useState(false)
@@ -62,7 +64,8 @@ export function EbookBlockView({ blockId, content }: { blockId: string; content:
           void recordAccess()
         }}
       />
-      {player?.onMaterialAccess && (
+      {/* No Kids, o livro é um passo do caminho no pé da aula, e fica verde ao abrir. */}
+      {player?.onMaterialAccess && !kids && (
         <p className="text-sm text-muted-foreground">
           {accessed || player.materialAccessed
             ? 'Material acessado. Você pode continuar!'
