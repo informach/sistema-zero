@@ -139,7 +139,7 @@ planoGuardado = {
   updatedAt: '2027-02-01T13:00:00.000Z',
 }
 
-/** As bibliotecas e os acervos no BFF de mentira (de 20 em 20, como o de verdade). */
+/** As bibliotecas e os acervos no BFF de mentira (do tamanho pedido em `limit`, como o de verdade). */
 function bibliotecas(url: string): Response | null {
   if (url.startsWith('/api/bibliotecas?'))
     return Response.json({
@@ -180,13 +180,15 @@ function bibliotecas(url: string): Response | null {
     })
   const lista = url.startsWith(`/api/bibliotecas/acervo/${BASICO}`) ? acervo : null
   if (!lista) return null
-  const depois = new URL(url, 'http://kids').searchParams.get('after')
+  const pedido = new URL(url, 'http://kids').searchParams
+  const depois = pedido.get('after')
+  const limite = Number(pedido.get('limit') ?? 20)
   const inicio = depois
     ? lista.findIndex(([id]) => id === (JSON.parse(depois) as { id: string }).id) + 1
     : 0
-  const fim = inicio + 20 >= lista.length
+  const fim = inicio + limite >= lista.length
   return Response.json({
-    items: lista.slice(inicio, inicio + 20).map(([activityId, title], k) => ({
+    items: lista.slice(inicio, inicio + limite).map(([activityId, title], k) => ({
       activityId,
       revisionId: REVISAO,
       number: inicio + k + 1,
@@ -201,7 +203,7 @@ function bibliotecas(url: string): Response | null {
           kind: 'activities',
           libraryId: BASICO,
           createdAt: '2026-12-15T00:00:00.000000Z',
-          id: lista[inicio + 19]?.[0],
+          id: lista[inicio + limite - 1]?.[0],
         },
     hasMore: !fim,
   })

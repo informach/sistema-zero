@@ -126,13 +126,15 @@ function bffDa(tentativa: ReturnType<typeof tentativaDoSimulado>) {
         attempts: [],
       })
     if (url.startsWith(`/api/bibliotecas/acervo/${BASICO}`)) {
-      const depois = new URL(url, 'http://kids').searchParams.get('after')
+      const pedido = new URL(url, 'http://kids').searchParams
+      const depois = pedido.get('after')
+      const limite = Number(pedido.get('limit') ?? 20)
       const inicio = depois
         ? acervo.findIndex(([id]) => id === (JSON.parse(depois) as { id: string }).id) + 1
         : 0
-      const fim = inicio + 20 >= acervo.length
+      const fim = inicio + limite >= acervo.length
       return Response.json({
-        items: acervo.slice(inicio, inicio + 20).map(([activityId, title], k) => ({
+        items: acervo.slice(inicio, inicio + limite).map(([activityId, title], k) => ({
           activityId,
           revisionId: '7e000000-0000-4000-8000-000000000001',
           number: inicio + k + 1,
@@ -147,7 +149,7 @@ function bffDa(tentativa: ReturnType<typeof tentativaDoSimulado>) {
               kind: 'activities',
               libraryId: BASICO,
               createdAt: '2026-12-15T00:00:00.000000Z',
-              id: acervo[inicio + 19]?.[0],
+              id: acervo[inicio + limite - 1]?.[0],
             },
         hasMore: !fim,
       })
