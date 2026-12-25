@@ -420,7 +420,7 @@ export function QuaisPecas({
 
 function Rostos({ fotos }: { fotos: readonly string[] }) {
   return (
-    <span className="kz-rostos" aria-hidden>
+    <span className="kz-escolha__rostos" aria-hidden>
       {fotos.map((foto) => (
         <img key={foto} src={foto} alt="" />
       ))}

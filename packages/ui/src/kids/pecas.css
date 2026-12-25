@@ -4763,22 +4763,22 @@
     object-fit: contain;
   }
   /* Os rostos da pergunta "Quais roupas você quer ver?": um por opção, com a palavra embaixo. */
-  .kz-escolhas:has(.kz-rostos) {
+  .kz-escolhas:has(.kz-escolha__rostos) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .kz-escolhas .kz-escolha:has(.kz-rostos) {
+  .kz-escolhas .kz-escolha:has(.kz-escolha__rostos) {
     flex-direction: column;
     align-items: center;
     justify-content: center;
     padding: calc(var(--fx-vao) * 0.6) 0.4em;
     text-align: center;
   }
-  .kz-rostos {
+  .kz-escolha__rostos {
     --kz-rosto: min(calc(var(--fx-toque) * 1.65), 13.5vw);
     display: flex;
     flex: none;
   }
-  .kz-rostos > img {
+  .kz-escolha__rostos > img {
     flex: none;
     width: var(--kz-rosto);
     max-width: none;
@@ -4787,7 +4787,7 @@
     background: color-mix(in oklab, var(--sz-action) 28%, #fff);
     object-fit: cover;
   }
-  .kz-rostos > img + img {
+  .kz-escolha__rostos > img + img {
     margin-inline-start: calc(var(--kz-rosto) * -0.4);
     box-shadow: 0 0 0 5px var(--sz-card);
   }
@@ -4817,6 +4817,29 @@
   @container kz-montar (width < 56rem) {
     .kz-montar:not([data-fechada]) .kz-editor__comeco > .kz-ouvir {
       display: none;
+    }
+  }
+  /* Quando não guardou, o aviso vira botão: ele quebra em duas linhas e toma o lugar do nome. */
+  @container kz-montar (width < 56rem) {
+    .kz-montar .kz-editor__guardado > .kz-botao {
+      max-width: 13.5rem;
+      font-size: var(--fx-apoio);
+      line-height: 1.15;
+      white-space: normal;
+    }
+    .kz-montar .kz-editor:has(.kz-editor__guardado > .kz-botao) .kz-editor__nome {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .kz-montar .kz-editor__guardado:has(> .kz-botao) ~ .kz-botao--figura {
+      width: var(--fx-toque);
+      justify-content: center;
+      padding: 0;
+      gap: 0;
+      font-size: 0;
     }
   }
   /* No celular o nome desce para o miolo, e o último botão da barra volta a ter a palavra. */

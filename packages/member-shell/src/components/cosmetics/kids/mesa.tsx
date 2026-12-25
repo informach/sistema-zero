@@ -1,7 +1,7 @@
 'use client'
 
 import type { AgeBand } from '@sistemazero/core/age-bands'
-import { Eye, Redo2 } from 'lucide-react'
+import { Check, Eye, Redo2 } from 'lucide-react'
 import type { ComponentProps, KeyboardEventHandler, ReactNode } from 'react'
 import {
   BarraDoEditor,
@@ -220,7 +220,7 @@ export function JanelaDaCompra({
       onFechar={onFechar}
       acoes={(fechar) => (
         <>
-          <Botao papel="seguir" ocupado={ocupado && 'Um instante'} onClick={onQuero}>
+          <Botao papel="seguir" icone={Check} ocupado={ocupado && 'Um instante'} onClick={onQuero}>
             Quero!
           </Botao>
           <Botao papel="outro" disabled={ocupado} onClick={fechar}>

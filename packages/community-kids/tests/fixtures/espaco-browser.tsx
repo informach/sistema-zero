@@ -1,7 +1,7 @@
 import { AGE_BAND_DEFINITIONS, isAgeBand } from '@sistemazero/core/age-bands'
 import { AVATAR_CATALOG, drawAvatar } from '@sistemazero/core/avatar'
 import { createMoradaHouse, MORADA_CATALOG, moradaPrice } from '@sistemazero/core/morada'
-import { desde, Porta, Selo } from '@sistemazero/member-shell/components/kids'
+import { Botao, desde, Porta, Recado, Selo } from '@sistemazero/member-shell/components/kids'
 import type { StudioDrawer } from '@sistemazero/member-shell/server/studio-unlocks'
 import { PecasDoKids } from '@sistemazero/ui/kids'
 import { Award, Medal, Palette } from 'lucide-react'
@@ -270,7 +270,19 @@ const TELAS: Record<string, () => ReactNode> = {
     naFaisca ? (
       <Pagina>
         <h1 className="sr-only">Meu espaço</h1>
-        <QuemEuSouNaFaisca {...eu} moedas="120" estrelas={2} />
+        <QuemEuSouNaFaisca {...eu} moedas="120" estrelas={vazia ? 0 : 2} />
+        {vazia ? (
+          <Recado
+            pose="happy"
+            titulo="Faça uma aula e ganhe um adesivo!"
+            ouvir={['Faça uma aula e ganhe um adesivo!']}
+            acoes={
+              <Botao como="a" href="#" papel="seguir">
+                Vamos!
+              </Botao>
+            }
+          />
+        ) : null}
         <Adesivos
           cursos={[
             cursoDoAdesivo(1, 'Oi, Gato!', !vazia),
