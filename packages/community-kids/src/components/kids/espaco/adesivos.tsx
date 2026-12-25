@@ -48,11 +48,11 @@ export function PrimeiroAdesivo() {
 const CORES: readonly CorDeFuncao[] = ['roxo', 'laranja', 'azul', 'verde', 'rosa', 'teal']
 const LUGARES = 6
 
-/** Um adesivo por curso feito. Os lugares vazios mostram que ainda dá para ganhar mais. */
+/** Um adesivo por curso feito. Os lugares vazios completam a fileira: ainda dá para ganhar mais. */
 export function Adesivos({ cursos }: { cursos: ReturnType<typeof cursosDasTrilhas> }) {
   if (!cursos.length) return null
   const feitos = cursos.filter((curso) => curso.done)
-  const vagos = Math.max(0, Math.min(LUGARES, cursos.length) - feitos.length)
+  const vagos = Math.max(1, LUGARES - feitos.length)
   return (
     <Cartao className="kz-parte-no-cartao">
       <Parte

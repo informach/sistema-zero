@@ -5,6 +5,7 @@ import type { StudioDrawer } from '@sistemazero/member-shell/server/studio-unloc
 import { proximosDias } from '@sistemazero/ui/kids'
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import type { ReactNode } from 'react'
+import { Adesivos } from '../src/components/kids/espaco/adesivos'
 import { Conquistas, ConquistasNaFaisca } from '../src/components/kids/espaco/conquistas'
 import { DiarioCurto, MeuDiario } from '../src/components/kids/espaco/diario'
 import { DoMeuJeito, DoMeuJeitoNaFaisca } from '../src/components/kids/espaco/do-meu-jeito'
@@ -384,4 +385,25 @@ describe('Minhas ferramentas', () => {
     for (const Tela of [MinhasFerramentas, MinhasGavetas])
       expect(render(<Tela gavetas={[]} abreOEstudio />).container.textContent).toBe('')
   })
+})
+
+test('na Faísca, os lugares vazios completam a fileira de seis adesivos', () => {
+  const cursos = (feitos: number) =>
+    Array.from({ length: 8 }, (_, i) => ({
+      id: `curso-${i}`,
+      title: `Curso ${i}`,
+      done: i < feitos,
+      coverImageUrl: null,
+    })) as never
+  for (const [feitos, vagos] of [
+    [0, 6],
+    [2, 4],
+    [6, 1],
+    [8, 1],
+  ] as const) {
+    const { container } = montar('faisca', <Adesivos cursos={cursos(feitos)} />)
+    expect(container.querySelectorAll('.kz-adesivos > li')).toHaveLength(feitos + vagos)
+    expect(container.querySelectorAll('.kz-adesivos > [data-falta]')).toHaveLength(vagos)
+    cleanup()
+  }
 })
