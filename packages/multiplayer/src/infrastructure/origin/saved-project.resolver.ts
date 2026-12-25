@@ -223,6 +223,7 @@ export async function compileSealedOrigin(
       manifest: compiled.manifest,
       hold,
       title: roomTitleOf(compiled.project.name),
+      extensions: projectExtensionIds(compiled.project),
     },
   }
 }
@@ -258,4 +259,21 @@ export function compiledRefusal(
  */
 export function roomTitleOf(raw: unknown): string | null {
   return typeof raw === 'string' ? studioGameName(raw) : null
+}
+
+/**
+ * As extensões instaladas no documento conferido (`installedExtensions[].id`), para a regra de abrir
+ * a sala (prova da staging de 25/12/2026: quem ainda vai ganhar a extensão não abre sala com ela).
+ * Vêm da cópia que o servidor leu e compilou, nunca do pedido. Entrada fora da forma não vale como
+ * extensão (o compilador já recusou o documento inválido); o teto acompanha o contrato com o Members.
+ */
+export function projectExtensionIds(project: Record<string, unknown>): string[] {
+  const installed = project.installedExtensions
+  if (!Array.isArray(installed)) return []
+  const ids = new Set<string>()
+  for (const entry of installed) {
+    const id = (entry as { id?: unknown } | null)?.id
+    if (typeof id === 'string' && id.length > 0 && id.length <= 64) ids.add(id)
+  }
+  return [...ids].slice(0, 16)
 }

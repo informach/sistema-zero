@@ -94,6 +94,15 @@ export const HostingDecisionRequestSchema = z.discriminatedUnion('purpose', [
      */
     edge: HostingEdgeIdentitySchema.nullable(),
     session: RecheckSessionField,
+    /**
+     * As extensões instaladas no projeto da sala (`installedExtensions[].id`), como a fonte da
+     * origem as leu na cópia conferida pelo servidor (nunca do pedido do navegador). Na abertura, o
+     * Members recusa com `extension_locked` quem ainda vai ganhar alguma delas, pela MESMA regra do
+     * editor (`@sistemazero/studio/earned-extensions`; prova da staging de 25/12/2026). Ausente: o
+     * pedido de um Multiplayer anterior a esta regra durante a mesma onda de publicação, ou a
+     * reconferência do prazo, que segue como antes.
+     */
+    extensions: z.array(z.string().min(1).max(64)).max(16).optional(),
   }),
   /**
    * Etapa 5.2: ocupar lugar na sala de OUTRA pessoa. Não pede licença (participar não é comprar):
@@ -129,6 +138,11 @@ export const HOSTING_DENIAL_REASONS = [
   'daily_limit',
   /** Contexto da Escola: desligado até o aceite escolar próprio. */
   'school',
+  /**
+   * O projeto usa uma extensão que o autor ainda vai ganhar (a regra do editor: os blocos
+   * conquistados liberam a extensão). O editor nem abre o projeto; a sala também não abre.
+   */
+  'extension_locked',
 ] as const
 
 export const HostingDecisionResponseSchema = z.discriminatedUnion('allowed', [
