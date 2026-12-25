@@ -92,6 +92,7 @@ class MemoryJournal implements JournalStore {
       checkpoint,
       batches: this.batches.filter((batch) => batch.lastSeq > after),
       operations: [...this.operations],
+      durableAt: null,
     }
   }
 }
