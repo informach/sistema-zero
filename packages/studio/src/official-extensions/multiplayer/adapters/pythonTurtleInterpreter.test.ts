@@ -12,7 +12,7 @@ import {
 import { qualifiedKernel } from '../simulator/__tests__/kernel'
 import { runChildProgram } from './__fixtures__/turtle/child'
 import { drawingMatches } from './__fixtures__/turtle/expect'
-import { openTurtleRoom, type TurtleRoom } from './__fixtures__/turtle/room'
+import { openTurtleRoom, publicHash, type TurtleRoom } from './__fixtures__/turtle/room'
 import { compileTurtleRules, TURTLE_LAYOUT, TURTLE_PALETTE } from './__fixtures__/turtle/rules'
 import { createTurtleScreen } from './__fixtures__/turtle/screen'
 
@@ -156,6 +156,38 @@ describe('Turtle · o programa da criança no interpretador real', () => {
       await match.close()
     }
   }, 120_000)
+
+  // MP-39: `speed()` só muda a animação da tartaruga da criança na tela dela. Com a mesma entrada,
+  // a partida e o desenho compartilhado são os mesmos na animação mais lenta (1) e sem animação (0).
+  test('a velocidade da animação da criança não muda a partida nem o desenho compartilhado', async () => {
+    const run = async (speed: 0 | 1) => {
+      const match = await open()
+      const child = runChildProgram(
+        PROGRAM.replace('caneta.speed(0)', `caneta.speed(${speed})`),
+        match.seat(1).screen.renderer,
+      )
+      try {
+        await child.waiting(undefined, 90_000)
+        await match.step(2)
+        await drawShared(match)
+        await match.step(3)
+        return {
+          hash: await publicHash(match.state(1).publicState),
+          drawing: drawingMatches(match),
+          points: match.entities(1, 'ponto').length,
+        }
+      } finally {
+        child.stop()
+        await child.exited
+        await match.close()
+      }
+    }
+    const instant = await run(0)
+    const animated = await run(1)
+    expect(instant.points).toBe(2)
+    expect(animated).toEqual(instant)
+    expect(animated.drawing).toBe(true)
+  }, 240_000)
 
   test('clear(), reset() e clearscreen() do Python real não apagam a partida', async () => {
     const match = await open()

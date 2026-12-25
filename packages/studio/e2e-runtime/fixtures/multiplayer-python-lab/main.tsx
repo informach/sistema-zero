@@ -38,7 +38,7 @@ const json = async (path: string) => {
 }
 
 async function main() {
-  const [configuration, distribution, skeleton] = await Promise.all([
+  const [configuration, distribution, initialSkeleton] = await Promise.all([
     json('/configuration'),
     json('/distribution'),
     json('/project.json'),
@@ -48,9 +48,6 @@ async function main() {
   // `?engine=pgzero`, `pygame`, `raylib2d` ou `raylib3d`: o projeto clássico do motor (o
   // esqueleto vem do spec) com as naves (no Raylib 3D, o parque).
   const engine = query.get('engine')
-  const pgzero = engine === 'pgzero'
-  const pygame = engine === 'pygame'
-  const raylib = engine === 'raylib2d' || engine === 'raylib3d' ? engine : null
   // A sala online (MP-22): `?online=<sala do ensaio>&pessoa=a` liga o painel ao BFF do ensaio,
   // como o host da equipe liga às rotas do app.
   const onlineBase = query.get('online')
@@ -116,35 +113,45 @@ async function main() {
       return { url: url.href, allowedOrigins: [url.origin] }
     },
   }
-  const project = await refinePythonProjectDocument({
-    ...skeleton,
-    id: pgzero
-      ? 'multiplayer-lab-pgzero'
-      : pygame
-        ? 'multiplayer-lab-pygame'
-        : raylib
-          ? `multiplayer-lab-${raylib}`
-          : 'multiplayer-lab-turtle',
-    mode,
-    installedExtensions: [
-      ...skeleton.installedExtensions,
-      {
-        id: 'multiplayer',
-        version: MULTIPLAYER_AUTHORING_VERSION,
-        installedAt: skeleton.createdAt,
-      },
-    ],
-    files: {
-      'main.py': pgzero
-        ? source.pgzero
+  /**
+   * O projeto clássico de um motor (o esqueleto vem do spec) com as naves (no Raylib 3D, o parque) e
+   * o Multiplayer instalado.
+   */
+  async function projectFor(skeleton: typeof initialSkeleton, engine: string | null) {
+    const pgzero = engine === 'pgzero'
+    const pygame = engine === 'pygame'
+    const raylib = engine === 'raylib2d' || engine === 'raylib3d' ? engine : null
+    return refinePythonProjectDocument({
+      ...skeleton,
+      id: pgzero
+        ? 'multiplayer-lab-pgzero'
         : pygame
-          ? source.pygame
+          ? 'multiplayer-lab-pygame'
           : raylib
-            ? source[raylib]
-            : source['main.py'],
-    },
-    assets: pgzero ? PYTHON_PGZERO_AUTHORING_ASSETS : [],
-  })
+            ? `multiplayer-lab-${raylib}`
+            : 'multiplayer-lab-turtle',
+      mode,
+      installedExtensions: [
+        ...skeleton.installedExtensions,
+        {
+          id: 'multiplayer',
+          version: MULTIPLAYER_AUTHORING_VERSION,
+          installedAt: skeleton.createdAt,
+        },
+      ],
+      files: {
+        'main.py': pgzero
+          ? source.pgzero
+          : pygame
+            ? source.pygame
+            : raylib
+              ? source[raylib]
+              : source['main.py'],
+      },
+      assets: pgzero ? PYTHON_PGZERO_AUTHORING_ASSETS : [],
+    })
+  }
+  const project = await projectFor(initialSkeleton, engine)
   const stores = createStudioStores()
   stores.project.getState().setProject(project as never)
   // A prova de "mudou o código": a store muda como a edição do editor mudaria.
@@ -158,6 +165,15 @@ async function main() {
           ...current,
           files: { 'main.py': `${current.files?.['main.py'] ?? ''}\n# mudou\n` },
         } as never)
+      },
+      /**
+       * A troca de motor do editor (MP-32): o projeto aberto passa a ser o do outro motor
+       * (`turtle`, `pgzero`, `pygame`, `raylib2d` ou `raylib3d`), com o esqueleto que o spec
+       * entrega em `/project-<motor>.json`.
+       */
+      async switchEngine(next: string) {
+        const skeleton = await json(`/project-${next}.json`)
+        stores.project.getState().setProject((await projectFor(skeleton, next)) as never)
       },
     },
   })

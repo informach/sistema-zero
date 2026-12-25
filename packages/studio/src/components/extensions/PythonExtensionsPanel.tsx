@@ -5,15 +5,29 @@ import { PYTHON_EXTENSIONS } from '../../python/extensions/catalog'
 import {
   activePythonPintaSceneExtension,
   changePythonExtension,
+  PYTHON_MULTIPLAYER_EXTENSION,
   pythonExtensionCodeCheck,
   pythonExtensionInstallIssue,
   pythonRaylibSwapRival,
 } from '../../python/extensions/operations'
 import { useProjectStore, useProjectStoreApi } from '../../state/projectStore'
 import { useStudioConfig } from '../../studio/config'
+import { useStudioMultiplayerChild, useStudioMultiplayerLab } from '../../studio/multiplayer-lab'
 import { useStudioExecution } from '../../studio/observation'
 import { useStudioRuntimeEnvironment } from '../../studio/runtime-environment'
 import type { ExtensionsPanelProps } from './ExtensionsPanel'
+
+/**
+ * O complemento Multiplayer no painel Python (MP-30). Ele entra sempre junto de um motor (Turtle,
+ * Pygame Zero, pygame-ce, Raylib 2D ou Raylib 3D); sem motor, a composição explica o que falta.
+ */
+const PYTHON_MULTIPLAYER_ENTRY = Object.freeze({
+  ...PYTHON_MULTIPLAYER_EXTENSION,
+  name: 'Multiplayer',
+  description:
+    'Complemento para jogar junto com até quatro pessoas. As regras da sala valem para todos; cada pessoa joga no próprio aparelho.',
+  help: 'Funciona junto com o Turtle, o Pygame Zero, o Pygame-ce, o Raylib 2D ou o Raylib 3D. Depois de instalar, a aba "Jogar junto" abre a sala.',
+})
 
 export function PythonExtensionsPanel({ open, onClose }: ExtensionsPanelProps) {
   const project = useProjectStore((state) => state.project)
@@ -22,6 +36,8 @@ export function PythonExtensionsPanel({ open, onClose }: ExtensionsPanelProps) {
   const environment = useStudioRuntimeEnvironment()
   const authority = environment?.authority?.getSnapshot()
   const allowedIds = useStudioConfig().learning.allowExtensions
+  const multiplayerLab = useStudioMultiplayerLab()
+  const multiplayerChild = useStudioMultiplayerChild()
   const execution = useStudioExecution()
   const mount = useRef<HTMLDivElement>(null)
   const operation = useRef<{ cancelled: boolean; dispose(): void } | null>(null)
@@ -61,17 +77,26 @@ export function PythonExtensionsPanel({ open, onClose }: ExtensionsPanelProps) {
     extension: { id: string; version: string }
   } | null>(null)
   if (!project || !isPythonProject(project)) return null
+  const multiplayerInstalled = project.installedExtensions.some(
+    (item) => item.id === PYTHON_MULTIPLAYER_EXTENSION.id,
+  )
+  // O Multiplayer (oculto na loja) é oferecido com o mesmo portão do JavaScript: a equipe no
+  // laboratório e a criança que pode abrir salas com os jogos que criou (MP-45). Numa aula ou
+  // biblioteca, a lista de ferramentas da tarefa decide: sem o Multiplayer nela, nada aparece.
+  const multiplayerOffered =
+    !multiplayerInstalled &&
+    (multiplayerLab || multiplayerChild) &&
+    (allowedIds === undefined || allowedIds.includes(PYTHON_MULTIPLAYER_EXTENSION.id))
   const entries = [
     ...PYTHON_EXTENSIONS,
+    ...(multiplayerOffered ? [PYTHON_MULTIPLAYER_ENTRY] : []),
     ...project.installedExtensions
       .filter((item) => !PYTHON_EXTENSIONS.some((known) => known.id === item.id))
-      .map((item) => ({
-        ...item,
-        // O complemento Multiplayer não é oferecido na loja; aparece só quando o projeto o tem.
-        name: item.id === 'multiplayer' ? 'Multiplayer' : item.id,
-        description: 'Extensão salva neste projeto.',
-        help: '',
-      })),
+      .map((item) =>
+        item.id === PYTHON_MULTIPLAYER_EXTENSION.id
+          ? { ...PYTHON_MULTIPLAYER_ENTRY, ...item }
+          : { ...item, name: item.id, description: 'Extensão salva neste projeto.', help: '' },
+      ),
   ]
   const disabled = pending || editingAccess !== 'author'
   async function change(

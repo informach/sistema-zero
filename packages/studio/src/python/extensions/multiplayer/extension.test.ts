@@ -1,5 +1,8 @@
 import { describe, expect, test } from 'bun:test'
+import { PGZERO_EXTENSION } from '../../../runtime/python/pgzero/contract'
 import { PYGAME_EXTENSION } from '../../../runtime/python/pygame/contract'
+import { RAYLIB_2D_EXTENSION, RAYLIB_3D_EXTENSION } from '../../../runtime/python/raylib/contract'
+import { TURTLE_EXTENSION } from '../../../runtime/python/turtle/contract'
 import { pythonEnvironmentFixture } from '../../../state/fixtures/pythonEnvironment'
 import { createProjectStore } from '../../../state/projectStore'
 import { attribute, call, expression, moduleNode, name, node, text } from '../../blocks/nodes'
@@ -140,4 +143,44 @@ describe('Multiplayer em projetos Python', () => {
       PYGAME_EXTENSION.id,
     ])
   })
+
+  // O caso positivo (MP-30): com a release que declara o Multiplayer, cada um dos cinco motores
+  // aceita o complemento, e a instalação grava só ele, sem mexer no código da criança.
+  for (const engine of [
+    TURTLE_EXTENSION,
+    PGZERO_EXTENSION,
+    PYGAME_EXTENSION,
+    RAYLIB_2D_EXTENSION,
+    RAYLIB_3D_EXTENSION,
+  ])
+    test(`com a release certa, o Multiplayer entra no projeto com ${engine.id}`, async () => {
+      const { project, environment } = await pythonEnvironmentFixture('classic', [], {
+        multiplayer: true,
+      })
+      const expected = { ...project, installedExtensions: [{ ...engine, installedAt: 1 }] }
+      expect(pythonExtensionInstallIssue(expected, environment, PYTHON_MULTIPLAYER_EXTENSION)).toBe(
+        null,
+      )
+      // A lista da tarefa (aula ou biblioteca) sem o Multiplayer continua recusando.
+      expect(
+        pythonExtensionInstallIssue(expected, environment, PYTHON_MULTIPLAYER_EXTENSION, [
+          engine.id,
+        ]),
+      ).toBe('Esta ferramenta não está liberada nesta tarefa.')
+      const store = createProjectStore()
+      store.getState().setProject(expected)
+      await changePythonExtension({
+        store,
+        expected,
+        policy: () => ({ environment }),
+        extension: PYTHON_MULTIPLAYER_EXTENSION,
+        action: 'install',
+      })
+      const saved = store.getState().project
+      expect(saved?.installedExtensions.map(({ id, version }) => ({ id, version }))).toEqual([
+        { id: engine.id, version: engine.version },
+        { id: PYTHON_MULTIPLAYER_EXTENSION.id, version: PYTHON_MULTIPLAYER_EXTENSION.version },
+      ])
+      expect(saved && 'files' in saved ? saved.files : null).toEqual(expected.files)
+    })
 })
