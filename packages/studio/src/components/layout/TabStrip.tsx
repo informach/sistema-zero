@@ -34,6 +34,8 @@ export interface TabsProps {
   size?: 'sm' | 'md'
   className?: string
   tablistClassName?: string
+  /** As `Abas` do design system, do tamanho da tela (celular do Explorador). */
+  grandes?: boolean
   /** Mantém a estrutura dos painéis, mas omite a barra quando só existe uma aba. */
   hideTablistWhenSingle?: boolean
   /**
@@ -58,6 +60,7 @@ export function Tabs({
   size = 'sm',
   className,
   tablistClassName,
+  grandes = false,
   hideTablistWhenSingle = false,
   rightSlot,
   keepLiveIds,
@@ -91,7 +94,11 @@ export function Tabs({
           <div
             role="tablist"
             aria-label={ariaLabel}
-            className={cn('flex flex-1 overflow-x-auto', tablistClassName)}
+            className={
+              grandes
+                ? 'kz-abas sz-abas-grandes'
+                : cn('flex flex-1 overflow-x-auto', tablistClassName)
+            }
           >
             {items.map((item, index) => {
               const selected = active === item.id
@@ -110,17 +117,25 @@ export function Tabs({
                   onClick={() => onSelect(item.id)}
                   onKeyDown={(e) => onKeyDown(e, index)}
                   style={{ touchAction: 'manipulation' }}
-                  className={cn(
-                    'inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap border-b-2 font-medium transition-colors',
-                    size === 'md' ? 'px-3.5 py-2.5 text-sm' : 'px-3 py-2 text-xs',
-                    selected
-                      ? 'border-sz-accent text-sz-fg'
-                      : 'border-transparent text-sz-fg-soft hover:text-sz-fg',
-                  )}
+                  className={
+                    grandes
+                      ? undefined
+                      : cn(
+                          'inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap border-b-2 font-medium transition-colors',
+                          size === 'md' ? 'px-3.5 py-2.5 text-sm' : 'px-3 py-2 text-xs',
+                          selected
+                            ? 'border-sz-accent text-sz-fg'
+                            : 'border-transparent text-sz-fg-soft hover:text-sz-fg',
+                        )
+                  }
                 >
-                  {item.icon && (
-                    <span className="flex h-4 w-4 items-center justify-center">{item.icon}</span>
-                  )}
+                  {grandes
+                    ? item.icon
+                    : item.icon && (
+                        <span className="flex h-4 w-4 items-center justify-center">
+                          {item.icon}
+                        </span>
+                      )}
                   {item.label}
                 </button>
               )

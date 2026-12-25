@@ -1,4 +1,5 @@
 import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
+import { LugarDoPainel } from '@sistemazero/ui/kids'
 import type { JSX } from 'react'
 import { lazy, Suspense, useId, useRef, useState } from 'react'
 import { Panel, PanelGroup, PanelResizeHandle } from 'react-resizable-panels'
@@ -94,8 +95,13 @@ export function Shell({
   // tiers de layout (isNarrow/isCompact) para a Topbar e o branch wide/narrow.
   const rootRef = useRef<HTMLDivElement>(null)
   const layout = useStudioWidth(rootRef)
-  // "Mais opções" abre aqui, embaixo da barra e no lugar do jogo (`BarraDaFaixa`).
-  const [trabalho, setTrabalho] = useState<HTMLElement | null>(null)
+  // "Mais opções" (`BarraDaFaixa`) e a ajuda da plataforma abrem aqui, no lugar do jogo.
+  const [lugarDoPainel, setLugarDoPainel] = useState<HTMLElement | null>(null)
+  const painelAoLado = (
+    <div ref={setLugarDoPainel} className="sz-lugar-do-painel">
+      <LugarDoPainel />
+    </div>
+  )
 
   if (!hasProject) return <div />
 
@@ -132,7 +138,7 @@ export function Shell({
                 onExit={onExit}
                 onPromoteToPro={onPromoteToPro}
                 canToggleTheme={canToggleTheme}
-                lugarDoPainel={trabalho}
+                lugarDoPainel={lugarDoPainel}
               />
               {isPro ? (
                 <ProTutorDockContext.Provider
@@ -150,14 +156,19 @@ export function Shell({
                   </main>
                 </ProTutorDockContext.Provider>
               ) : layout.isNarrow ? (
-                <NarrowLayout ref={setTrabalho} projectMode={projectMode} projectId={projectId} />
+                <NarrowLayout
+                  projectMode={projectMode}
+                  projectId={projectId}
+                  aoLado={painelAoLado}
+                />
               ) : classicDock ? (
-                <main ref={setTrabalho} className="relative flex min-h-0 flex-1 flex-col">
+                <main className="relative flex min-h-0 flex-1 flex-col">
                   <div key={projectId} className="min-h-0 w-full flex-1">
                     <ModeArea projectMode={projectMode} projectId={projectId} />
                   </div>
                   {/* Some sozinha onde não tem aba (Faísca e, nos blocos, Explorador). */}
                   <ClassicDock />
+                  {painelAoLado}
                 </main>
               ) : (
                 <main className="flex min-h-0 flex-1 flex-col">

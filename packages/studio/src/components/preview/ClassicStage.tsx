@@ -12,6 +12,7 @@ import { useProjectStore } from '../../state/projectStore'
 import { type ProRunActions, proRunLabelKey, useProRun, useProRunApi } from '../../state/proRun'
 import { useUIStore } from '../../state/uiStore'
 import { useStudioConfig } from '../../studio/config'
+import { useStudioHostChrome } from '../../studio/host-chrome'
 import { useT } from '../../studio/i18n'
 import { useStudioLayout } from '../../studio/layoutContext'
 import { proLayoutTier } from '../layout/layoutBreakpoints'
@@ -115,7 +116,14 @@ export function ClassicStage({
   const phase = state?.phase ?? null
   const held = state?.held === true
   const pill = stagePillFor(state)
-  const coberto = useUIStore((s) => s.maisOpcoes)
+  const opcoes = useUIStore((s) => s.maisOpcoes)
+  const coberto = useStudioHostChrome()?.askHelp?.open || opcoes
+  // Os painéis abrem no lugar do jogo, com a largura dele (`.sz-lugar-do-painel`).
+  useEffect(() => {
+    const trabalho = claro && width > 0 ? card.current?.closest('main') : null
+    trabalho?.style.setProperty('--sz-lado-do-jogo', `${width}px`)
+    return () => trabalho?.style.removeProperty('--sz-lado-do-jogo')
+  }, [claro, width])
   const run = () => {
     const { actions, revealStage } = api.getState()
     actions?.run()
@@ -124,7 +132,7 @@ export function ClassicStage({
   return (
     <div
       ref={card}
-      // "Mais opções" cobre o lado do jogo: ele continua rodando, sem receber toque nem foco.
+      // O painel aberto cobre o lado do jogo: ele continua rodando, sem receber toque nem foco.
       inert={coberto || undefined}
       // A gaveta da Cena Viva (Trazer do Pinta e do Molda) sobe por cima do palco inteiro.
       className={cn(

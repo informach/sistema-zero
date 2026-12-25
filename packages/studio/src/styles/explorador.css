@@ -477,13 +477,70 @@
       white-space: nowrap;
     }
   }
-  /* "Mais opções" no lugar do jogo, embaixo da barra. As gavetas dos blocos vão até 70. */
-  .sz-opcoes {
+  /* Os botões da mesa dos blocos: por cima deles e por baixo da gaveta aberta (20 no Blockly). */
+  .sz-mesa {
+    container: sz-mesa / size;
     position: absolute;
-    inset-block: 0;
-    right: 0;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+  }
+  .sz-mesa__botoes {
+    position: absolute;
+    right: 30px;
+    bottom: 26px;
+    display: grid;
+    gap: 9px;
+  }
+  .sz-mesa__botoes > .kz-quadrado {
+    pointer-events: auto;
+  }
+  .sz-mesa__botoes > [data-aberta] {
+    background: var(--kz-vermelho);
+    box-shadow: 0 var(--fx-relevo) 0 var(--kz-vermelho-degrau);
+    color: #fff;
+  }
+  [data-sz-explorador] .blocklyTrash {
+    display: none;
+  }
+  /* No celular, por cima do Rodar que flutua no canto. Sem altura para os quatro, dois a dois. */
+  @container sz-mesa (width < 640px) {
+    .sz-mesa__botoes {
+      right: 14px;
+      bottom: 92px;
+    }
+  }
+  @container sz-mesa (height < 400px) {
+    .sz-mesa__botoes {
+      grid-template-columns: repeat(2, auto);
+    }
+  }
+  /* As abas do celular dividem a tela inteira. */
+  .sz-abas-grandes.kz-abas {
+    display: grid;
+    flex: 1;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    padding: 6px 12px;
+    border-radius: 0;
+    background: var(--sz-card);
+    box-shadow: none;
+  }
+  .sz-abas-grandes.kz-abas > button {
+    min-height: var(--fx-ouvir);
+    box-shadow: none;
+  }
+  /* "Mais opções" e a ajuda, no lugar do jogo. As gavetas dos blocos vão até 70. */
+  .sz-lugar-do-painel {
+    position: absolute;
+    inset: 0 0 0 auto;
     z-index: 80;
-    font-family: var(--font-sans, inherit);
+    display: flex;
+    max-width: 100%;
+    font-family: var(--font-family-sans);
+  }
+  .sz-lugar-do-painel .kz-painel {
+    width: var(--sz-lado-do-jogo, 27rem);
   }
   @container sz-jogo (width < 440px) {
     .sz-trazer-jogo__painel {

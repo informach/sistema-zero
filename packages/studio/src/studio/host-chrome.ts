@@ -53,7 +53,10 @@ export interface StudioHostChromeHelp {
   /** O texto do botão ("Me ajuda"). */
   label: string
   href: string
-  onNavigate: () => void
+  /** Abre e fecha a ajuda ao lado do trabalho. Sem ele, o botão leva à página. */
+  onNavigate?: () => void
+  /** A ajuda está aberta, no lugar do jogo. */
+  open?: boolean
 }
 
 /**

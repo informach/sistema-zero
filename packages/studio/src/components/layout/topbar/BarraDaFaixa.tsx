@@ -87,16 +87,17 @@ function EstadoDoJogo({
 const cliqueSimples = (e: MouseEvent) =>
   e.button === 0 && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey
 
-function MeAjuda({ ajuda }: { ajuda: StudioHostChromeHelp }) {
+function MeAjuda({ ajuda, onAbrir }: { ajuda: StudioHostChromeHelp; onAbrir: () => void }) {
   return (
     <BotaoComFigura
       como="a"
       acao="ajuda"
       href={ajuda.href}
+      aria-expanded={ajuda.onNavigate ? Boolean(ajuda.open) : undefined}
       onClick={(e: MouseEvent) => {
-        if (!cliqueSimples(e)) return
+        if (!ajuda.onNavigate || !cliqueSimples(e)) return
         e.preventDefault()
-        ajuda.onNavigate()
+        onAbrir()
       }}
     >
       {ajuda.label}
@@ -133,6 +134,16 @@ export function BarraDaFaixa({
   const ajuda = host?.askHelp ?? null
   const conta = host?.status ?? null
   const fechar = () => ui.setState({ maisOpcoes: false })
+  // A ajuda e "Mais opções" abrem no mesmo lugar: uma fecha a outra.
+  const abrirAjuda = () => {
+    fechar()
+    if (ajuda?.onNavigate) ajuda.onNavigate()
+    else if (ajuda) window.location.assign(ajuda.href)
+  }
+  const abrirOpcoes = () => {
+    if (!opcoes && ajuda?.open) ajuda.onNavigate?.()
+    ui.setState({ maisOpcoes: !opcoes })
+  }
   const porQueNao = compartilhar?.porQueNao ?? null
   return (
     <>
@@ -202,7 +213,7 @@ export function BarraDaFaixa({
           <>
             <BotaoDasVersoes />
             {onSair ? <CreatorPresentationControls so="apoios" /> : null}
-            {ajuda ? <MeAjuda ajuda={ajuda} /> : null}
+            {ajuda ? <MeAjuda ajuda={ajuda} onAbrir={abrirAjuda} /> : null}
           </>
         )}
         {desfazer && !celular ? (
@@ -226,7 +237,7 @@ export function BarraDaFaixa({
           icone={Ellipsis}
           aria-expanded={opcoes}
           aria-controls={opcoes ? id : undefined}
-          onClick={() => ui.setState({ maisOpcoes: !opcoes })}
+          onClick={abrirOpcoes}
         />
       </BarraDoEditor>
       {opcoes && lugarDoPainel
@@ -235,19 +246,11 @@ export function BarraDaFaixa({
               id={id}
               secoes={secoes}
               onFechar={fechar}
-              largura={lugarDoPainel.querySelector<HTMLElement>('.sz-pro-stage')?.offsetWidth}
               antes={
                 celular && onSair ? (
                   <Opcoes nome="Ajuda e versões">
                     {ajuda ? (
-                      <Opcao
-                        icone={CircleHelp}
-                        nome={ajuda.label}
-                        onClick={() => {
-                          fechar()
-                          ajuda.onNavigate()
-                        }}
-                      />
+                      <Opcao icone={CircleHelp} nome={ajuda.label} onClick={abrirAjuda} />
                     ) : null}
                     {temVersoes ? (
                       <Opcao

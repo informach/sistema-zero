@@ -244,17 +244,18 @@ export function cenaDrawerCss(): string {
     // O Estúdio da Faísca no desenho do canvas "Cena Viva: blocos e palco redesenhados"
     // (15/12/2026, prancha B0): a bancada clara com pontinhos, a coluna das gavetas branca com os
     // cantos da direita redondos, e o zoom em botões redondos com o traço e a lixeira cinza, sem o
-    // cartão em volta. Desde 24/12/2026 vale também no Explorador (pedido dela).
+    // cartão em volta. A bancada e a coluna valem também no Explorador, que tem os botões dele
+    // (`BotoesDaMesa`).
     `${ambas} .injectionDiv .blocklySvg{background-color:#eaf0f8;background-image:radial-gradient(#cdd6e6 1.4px,transparent 1.6px);background-size:26px 26px}`,
     `${ambas} .injectionDiv .blocklyMainBackground{fill:transparent!important;stroke:none!important}`,
     `${ambas} .injectionDiv .blocklyToolbox{background:#ffffff!important;border-radius:0 22px 22px 0;box-shadow:2px 0 0 #e3e8f2;padding:14px 8px!important;border:0!important}`,
-    `${ambas} .sz-dock-card{display:none}`,
-    `${ambas} .sz-dock-botao{display:inline}`,
-    `${ambas} .sz-dock-botao circle{fill:#ffffff;stroke:#c9d2e3;stroke-width:2px}`,
-    `${ambas} .sz-dock-botao path{fill:none;stroke:#0f1a33;stroke-width:2.6px;stroke-linecap:round}`,
-    `${ambas} .blocklyZoom>image{opacity:0}`,
-    `${ambas} .sz-dock-traco{display:inline;stroke:#c9d2e3;stroke-width:2px;stroke-linecap:round}`,
-    `${ambas} .injectionDiv.sz-sobre-lixeira .sz-dock-traco{stroke:#dc2626}`,
+    `${scope} .sz-dock-card{display:none}`,
+    `${scope} .sz-dock-botao{display:inline}`,
+    `${scope} .sz-dock-botao circle{fill:#ffffff;stroke:#c9d2e3;stroke-width:2px}`,
+    `${scope} .sz-dock-botao path{fill:none;stroke:#0f1a33;stroke-width:2.6px;stroke-linecap:round}`,
+    `${scope} .blocklyZoom>image{opacity:0}`,
+    `${scope} .sz-dock-traco{display:inline;stroke:#c9d2e3;stroke-width:2px;stroke-linecap:round}`,
+    `${scope} .injectionDiv.sz-sobre-lixeira .sz-dock-traco{stroke:#dc2626}`,
     `${scope} .sz-cv-gaveta{background:var(--sz-cv-cor)!important;border:0!important;border-radius:22px;min-height:86px;min-width:86px;margin:9px 8px;padding:0!important;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 -6px 0 rgb(0 0 0 / 0.2)}`,
     `${scope} .sz-cv-gaveta .blocklyTreeRowContentContainer{display:flex;align-items:center;justify-content:center;width:100%;height:86px}`,
     `${scope} .sz-cv-gaveta .blocklyTreeRowContentContainer::before{content:"";display:block;width:54px;height:54px;background:var(--sz-cv-icone) center/contain no-repeat;filter:drop-shadow(0 2px 0 rgb(0 0 0 / 0.22))}`,
@@ -334,8 +335,8 @@ export function cenaDrawerCss(): string {
     // A lixeira brilha vermelha com um bloco por cima (A3). ⚠️ Sem `scale` no grupo: no SVG ele
     // escala em volta da origem errada (as máscaras da tampa entram na caixa) e a lixeira saía do
     // cartão, sumindo justo quando o bloco chegava (medido: de 96 para 186 px, fora do lugar).
-    `${ambas} .blocklyTrash{transition:filter .15s ease-out}`,
-    `${ambas} .blocklyTrash.sz-lixeira-perto{filter:drop-shadow(0 0 4px rgb(220 38 38)) drop-shadow(0 0 10px rgb(220 38 38 / 0.7))}`,
+    `${scope} .blocklyTrash{transition:filter .15s ease-out}`,
+    `${scope} .blocklyTrash.sz-lixeira-perto{filter:drop-shadow(0 0 4px rgb(220 38 38)) drop-shadow(0 0 10px rgb(220 38 38 / 0.7))}`,
     // O bloco arrastado mora numa camada por cima de tudo e cobria a lixeira: sobre ela, ele fica
     // translúcido, e o cartão do canto (zoom e lixeira) acende junto.
     `${ambas} .injectionDiv.sz-sobre-lixeira .blocklyBlockDragSurface{opacity:.4}`,

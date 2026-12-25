@@ -172,7 +172,11 @@ export function useAjudaAoLado(
   editorAberto: boolean,
   viewerId?: string | null,
 ) {
-  const { askGuidance } = useFaiscaToolHost(faixa, editorAberto)
+  // No Estúdio só a Faísca abre em tela cheia: nas outras o menu fica recolhido na alça.
+  const { askGuidance } = useFaiscaToolHost(
+    faixa,
+    editorAberto && (ferramenta !== 'estudio' || faixa === 'faisca'),
+  )
   const doKids = usePecasDoKids()
   const [aberta, setAberta] = useState(false)
   useEffect(() => {
@@ -184,10 +188,11 @@ export function useAjudaAoLado(
         ? {
             href: COMO_FAZER,
             label: kidsPlatformPresentation(faixa).helpLabel,
+            open: aberta,
             ...(editorAberto ? { onNavigate: () => setAberta((antes) => !antes) } : {}),
           }
         : null,
-    [doKids, faixa, editorAberto],
+    [doKids, faixa, editorAberto, aberta],
   )
   const marca = viewerId ? `Perfil ${viewerId.slice(0, 8)}` : null
   const ajuda = useMemo<AjudaAoLado>(

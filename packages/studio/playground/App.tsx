@@ -1,4 +1,6 @@
+import { AGE_BAND_DEFAULT_CAPABILITIES } from '@sistemazero/core/age-bands'
 import type {
+  IDEMode,
   StudioMoldaLibraryAdapter,
   StudioPintaDrawingSummary,
   StudioPintaLibraryAdapter,
@@ -30,6 +32,13 @@ import {
 import { DemoModalDialog, MODAL_DEMO } from './modalHarness'
 import moldaDemoAssets from './moldaDemoAssets.json'
 import { createPlaygroundMultiplayerOnline } from './multiplayerOnline'
+
+/** Sem a Ponte na faixa, o editor só tem os Blocos. */
+const MODOS_DA_FAIXA: IDEMode[] | undefined =
+  PLAYGROUND_PEDAGOGICAL_BAND &&
+  !AGE_BAND_DEFAULT_CAPABILITIES[PLAYGROUND_PEDAGOGICAL_BAND].includes('bridge')
+    ? ['blocks']
+    : undefined
 
 /** A sala online do ensaio no navegador (`?multiplayer-online`), só com o laboratório ligado. */
 const PLAYGROUND_ONLINE = PLAYGROUND_MULTIPLAYER_ONLINE
@@ -419,6 +428,8 @@ function EditorScreen({
             : undefined
         }
         initialProject={state.project}
+        // Só os modos que a faixa libera, como o host (`studio-tier.ts`).
+        allowedModes={MODOS_DA_FAIXA}
         onExit={onExit}
         previewShellUrl={PLAYGROUND_PREVIEW_SHELL_URL}
         // Liga o botão "Compartilhar" (publicar no Mural) com um adapter de demo.

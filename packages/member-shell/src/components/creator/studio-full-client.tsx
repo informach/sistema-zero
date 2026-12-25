@@ -56,6 +56,7 @@ import { authorizeJavaScriptCreation } from '../../lib/studio-javascript-creatio
 import { studioPresentationForTier } from '../../lib/studio-presentation'
 import { ArquipelagoProFrame } from '../arquipelago-pro-frame'
 import { NaoAbriuDaFaixa } from '../estados/estados-da-faixa'
+import { ComAjudaAoLado, useAjudaAoLado } from './ajuda-ao-lado'
 import { EMBEDDED_STUDIO_FRAME, EmbeddedAppLoadingBody } from './embedded-app-loading'
 import { ExploradorHostDaFerramenta } from './explorador-host'
 import { PensaMissionBlocked } from './pensa-mission-blocked'
@@ -820,22 +821,16 @@ export function StudioFullClient({
   const { chrome: hostChrome, announcement } = useHostChrome({ cloud, syncing, frame, hostBack })
   // O "Ouvir" da plataforma (a voz do Zappy) para a galeria do Estúdio da Faísca (18/12/2026). Só o
   // desenho do botão; quem decide o que é texto da criança (voz do aparelho) é a galeria.
-  const studioHostChrome = useMemo(
-    () => ({ ...hostChrome, syncing, listen: renderZappyPlatformListen }),
-    [hostChrome, syncing],
+  const { askHelp, ajuda } = useAjudaAoLado(
+    'estudio',
+    tier.presentationPolicy?.band,
+    view.name === 'editor' || view.name === 'pro',
+    viewerId,
   )
-  // A Faísca com um jogo aberto (galeria do Estúdio da Faísca, 18/12/2026): a tela cheia da Faísca,
-  // como no Pinta e no Molda (`html[data-faisca-tela-cheia]`, regra no `faisca.css` do Kids). A
-  // galeria segue com o menu (e o tablet em pé com a barra de baixo); o jogo aberto ocupa a tela, sem
-  // a barra de abas do celular por cima do editor.
-  const faiscaJogoAberto =
-    tier.presentationPolicy?.band === 'faisca' && (view.name === 'editor' || view.name === 'pro')
-  useEffect(() => {
-    if (!faiscaJogoAberto) return
-    const raiz = document.documentElement
-    raiz.setAttribute('data-faisca-tela-cheia', '')
-    return () => raiz.removeAttribute('data-faisca-tela-cheia')
-  }, [faiscaJogoAberto])
+  const studioHostChrome = useMemo(
+    () => ({ ...hostChrome, askHelp, syncing, listen: renderZappyPlatformListen }),
+    [hostChrome, askHelp, syncing],
+  )
 
   // O editor PREENCHE o espaço disponível: `flex-1` dentro do <main> do MainContainer
   // (no /estudio o main é `flex flex-col` de largura+altura totais). `min-h-[34rem]`
@@ -997,116 +992,120 @@ export function StudioFullClient({
               context="Estúdio: o nome do meu jogo"
               mural={Boolean(share)}
             >
-              <mod.StudioHostChromeProvider value={studioHostChrome}>
-                <HostChromeAnnouncer text={announcement} />
-                {view.name === 'list' ? (
-                  <div className="flex h-full min-h-0 flex-col">
-                    {pythonCreationVisible &&
-                      (freeOptions.loading || freeOptions.error || freeOptions.unavailable) && (
-                        <div
-                          role={freeOptions.error ? 'alert' : 'status'}
-                          className="flex flex-wrap items-center gap-2 px-3 py-2 text-sm"
-                        >
-                          {freeOptions.error ??
-                            (freeOptions.loading
-                              ? 'Consultando ambientes Python…'
-                              : 'Python ainda não está disponível para novos projetos.')}
-                          {freeOptions.error && (
-                            <button
-                              type="button"
-                              className="min-h-10 rounded px-3 font-semibold underline"
-                              onClick={freeOptions.retry}
-                            >
-                              Tentar novamente
-                            </button>
-                          )}
-                        </div>
-                      )}
-                    <div className="min-h-0 flex-1">
-                      <mod.ProjectList
-                        onOpenProject={openProject}
-                        theme={studioTheme}
-                        professional={proAvailable}
-                        javascriptAvailable={
-                          tier.allowBlocks === undefined || tier.allowBlocks.length > 0
-                        }
-                        authorizeJavaScript={authorizeJavaScriptCreation}
-                        authorizePythonImport={freeOptions.authorizeImport}
-                        pythonCreation={pythonCreationVisible ? freeOptions.creation : undefined}
-                        pythonDiscovery={pythonCreationVisible ? freeOptions : undefined}
-                        initialExtensions={tier.initialExtensions}
-                        // Faísca e Explorador: o "Novo projeto" escolhe o palco da Cena Viva (C7b-a).
-                        cenaVivaCreation={tier.cenaViva}
-                        cenaVivaOtherGames={tier.cenaVivaOtherGames === true}
-                        allowedExtensions={tier.allowedExtensions}
-                        extensionPresentation={extensionPresentation}
-                        grantedBlockIds={tier.allowBlocks}
-                        showExamples={showExamples}
-                        exampleFilesBaseUrl={exampleFilesBaseUrl}
-                        sections={projectSections}
-                        gameMarks={studioGameMarks}
-                      />
+              <ComAjudaAoLado ajuda={ajuda}>
+                <mod.StudioHostChromeProvider value={studioHostChrome}>
+                  <HostChromeAnnouncer text={announcement} />
+                  {view.name === 'list' ? (
+                    <div className="flex h-full min-h-0 flex-col">
+                      {pythonCreationVisible &&
+                        (freeOptions.loading || freeOptions.error || freeOptions.unavailable) && (
+                          <div
+                            role={freeOptions.error ? 'alert' : 'status'}
+                            className="flex flex-wrap items-center gap-2 px-3 py-2 text-sm"
+                          >
+                            {freeOptions.error ??
+                              (freeOptions.loading
+                                ? 'Consultando ambientes Python…'
+                                : 'Python ainda não está disponível para novos projetos.')}
+                            {freeOptions.error && (
+                              <button
+                                type="button"
+                                className="min-h-10 rounded px-3 font-semibold underline"
+                                onClick={freeOptions.retry}
+                              >
+                                Tentar novamente
+                              </button>
+                            )}
+                          </div>
+                        )}
+                      <div className="min-h-0 flex-1">
+                        <mod.ProjectList
+                          onOpenProject={openProject}
+                          theme={studioTheme}
+                          professional={proAvailable}
+                          javascriptAvailable={
+                            tier.allowBlocks === undefined || tier.allowBlocks.length > 0
+                          }
+                          authorizeJavaScript={authorizeJavaScriptCreation}
+                          authorizePythonImport={freeOptions.authorizeImport}
+                          pythonCreation={pythonCreationVisible ? freeOptions.creation : undefined}
+                          pythonDiscovery={pythonCreationVisible ? freeOptions : undefined}
+                          initialExtensions={tier.initialExtensions}
+                          // Faísca e Explorador: o "Novo projeto" escolhe o palco da Cena Viva (C7b-a).
+                          cenaVivaCreation={tier.cenaViva}
+                          cenaVivaOtherGames={tier.cenaVivaOtherGames === true}
+                          allowedExtensions={tier.allowedExtensions}
+                          extensionPresentation={extensionPresentation}
+                          grantedBlockIds={tier.allowBlocks}
+                          showExamples={showExamples}
+                          exampleFilesBaseUrl={exampleFilesBaseUrl}
+                          sections={projectSections}
+                          gameMarks={studioGameMarks}
+                        />
+                      </div>
                     </div>
-                  </div>
-                ) : view.name === 'pro-denied' ? (
-                  <div
-                    role="alert"
-                    className="grid h-full place-content-center gap-4 p-6 text-center"
-                  >
-                    <p>O modo Pro não está disponível nesta conta ou neste dispositivo.</p>
-                    <button
-                      type="button"
-                      onClick={() => setView({ name: 'list' })}
-                      className="rounded-full bg-primary px-5 py-2 font-semibold text-primary-foreground"
+                  ) : view.name === 'pro-denied' ? (
+                    <div
+                      role="alert"
+                      className="grid h-full place-content-center gap-4 p-6 text-center"
                     >
-                      Voltar à galeria
-                    </button>
-                  </div>
-                ) : view.name === 'pro' ? (
-                  // O modo Código por cima do jogo abre a rota isolada num quadro (lacunas, 01/11/2026):
-                  // a página do jogo fica sem `unsafe-eval`; o quadro reconcilia a nuvem e, ao sair,
-                  // sobe o projeto e avisa aqui.
-                  <ArquipelagoProFrame
-                    src={enderecoDoPro({ projetoId: view.projectId })}
-                    titulo="Estúdio Pro"
-                    onMensagem={(m) => {
-                      if (m.evento === 'saiu') exitEditor()
-                    }}
-                  />
-                ) : (
-                  <StudioFullEditor
-                    key={JSON.stringify([viewerId, view.projectId])}
-                    audience={audience}
-                    mod={mod}
-                    projectId={view.projectId}
-                    viewerId={viewerId}
-                    onExit={exitEditor}
-                    share={share}
-                    tutor={tutor}
-                    theme={studioTheme}
-                    tier={tier}
-                    pedagogicalPresentation={pedagogicalPresentation}
-                    creatorBand={creatorBand}
-                    presentationControls={presentationControls}
-                    extensionPresentation={extensionPresentation}
-                    showExamples={showExamples}
-                    multiplayerLab={multiplayerLab}
-                    multiplayerRooms={multiplayerRooms}
-                    multiplayerOnline={multiplayerOnline}
-                    recordedSpeechAllowed={recordedSpeechAllowed}
-                    professional={proAvailable && tier.canPromoteToPro}
-                    taskSession={taskSession}
-                    {...(pensaIdea && view.projectId === pensaIdea.projectId ? { pensaIdea } : {})}
-                    pintaLibrary={pintaLibrary}
-                    moldaLibrary={moldaLibrary}
-                    teamLibrary={teamLibrary}
-                    onCompletionControlChange={registerCompletionControl}
-                    onOpenEmbeddedPro={embeddedInArquipelago ? openEmbeddedPro : undefined}
-                    // A versão em blocos de um Pro convertido abre como qualquer projeto da lista.
-                    onOpenProject={embeddedInArquipelago ? undefined : openProject}
-                  />
-                )}
-              </mod.StudioHostChromeProvider>
+                      <p>O modo Pro não está disponível nesta conta ou neste dispositivo.</p>
+                      <button
+                        type="button"
+                        onClick={() => setView({ name: 'list' })}
+                        className="rounded-full bg-primary px-5 py-2 font-semibold text-primary-foreground"
+                      >
+                        Voltar à galeria
+                      </button>
+                    </div>
+                  ) : view.name === 'pro' ? (
+                    // O modo Código por cima do jogo abre a rota isolada num quadro (lacunas, 01/11/2026):
+                    // a página do jogo fica sem `unsafe-eval`; o quadro reconcilia a nuvem e, ao sair,
+                    // sobe o projeto e avisa aqui.
+                    <ArquipelagoProFrame
+                      src={enderecoDoPro({ projetoId: view.projectId })}
+                      titulo="Estúdio Pro"
+                      onMensagem={(m) => {
+                        if (m.evento === 'saiu') exitEditor()
+                      }}
+                    />
+                  ) : (
+                    <StudioFullEditor
+                      key={JSON.stringify([viewerId, view.projectId])}
+                      audience={audience}
+                      mod={mod}
+                      projectId={view.projectId}
+                      viewerId={viewerId}
+                      onExit={exitEditor}
+                      share={share}
+                      tutor={tutor}
+                      theme={studioTheme}
+                      tier={tier}
+                      pedagogicalPresentation={pedagogicalPresentation}
+                      creatorBand={creatorBand}
+                      presentationControls={presentationControls}
+                      extensionPresentation={extensionPresentation}
+                      showExamples={showExamples}
+                      multiplayerLab={multiplayerLab}
+                      multiplayerRooms={multiplayerRooms}
+                      multiplayerOnline={multiplayerOnline}
+                      recordedSpeechAllowed={recordedSpeechAllowed}
+                      professional={proAvailable && tier.canPromoteToPro}
+                      taskSession={taskSession}
+                      {...(pensaIdea && view.projectId === pensaIdea.projectId
+                        ? { pensaIdea }
+                        : {})}
+                      pintaLibrary={pintaLibrary}
+                      moldaLibrary={moldaLibrary}
+                      teamLibrary={teamLibrary}
+                      onCompletionControlChange={registerCompletionControl}
+                      onOpenEmbeddedPro={embeddedInArquipelago ? openEmbeddedPro : undefined}
+                      // A versão em blocos de um Pro convertido abre como qualquer projeto da lista.
+                      onOpenProject={embeddedInArquipelago ? undefined : openProject}
+                    />
+                  )}
+                </mod.StudioHostChromeProvider>
+              </ComAjudaAoLado>
             </ExploradorHostDaFerramenta>
           </CreatorPresentationActionsProvider>
         </CreatorPresentationProvider>

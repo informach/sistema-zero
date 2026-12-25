@@ -1,12 +1,12 @@
-import type { JSX, Ref } from 'react'
+import type { JSX, ReactNode } from 'react'
 import type { IDEMode } from '#core'
 import { ModeArea } from './ModeArea'
 
 export interface NarrowLayoutProps {
   projectMode: IDEMode
   projectId: string | undefined
-  /** A área do trabalho: "Mais opções" abre por cima dela no celular. */
-  ref?: Ref<HTMLElement>
+  /** O lugar dos painéis, que no celular cobrem o trabalho. */
+  aoLado?: ReactNode
 }
 
 /**
@@ -16,14 +16,15 @@ export interface NarrowLayoutProps {
  * (`NarrowPanels`) — que já embute Pré-visualização e Console/Terminal/IA. O
  * Shell renderiza isto no lugar do split vertical quando `isNarrow`.
  */
-export function NarrowLayout({ projectMode, projectId, ref }: NarrowLayoutProps): JSX.Element {
+export function NarrowLayout({ projectMode, projectId, aoLado }: NarrowLayoutProps): JSX.Element {
   return (
-    <main ref={ref} className="relative flex min-h-0 flex-1 flex-col">
+    <main className="relative flex min-h-0 flex-1 flex-col">
       {/* `key` por projeto: remonta a subárvore do modo ao trocar de projeto
           (mesma razão do layout wide). */}
       <div key={projectId} className="h-full min-h-0 w-full">
         <ModeArea projectMode={projectMode} projectId={projectId} />
       </div>
+      {aoLado}
     </main>
   )
 }

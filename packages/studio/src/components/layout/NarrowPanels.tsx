@@ -1,7 +1,9 @@
+import { Gamepad2, Puzzle } from 'lucide-react'
 import type { JSX, ReactNode } from 'react'
 import { useEffect, useState } from 'react'
 import { cn, IconFolder } from '#ui'
 import { type BottomTab, useUIStore } from '../../state/uiStore'
+import { useStudioConfig } from '../../studio/config'
 import { useT } from '../../studio/i18n'
 import { renderBottomPanel, useVisibleBottomTabs } from './bottomTabs'
 import { type TabItem, Tabs } from './TabStrip'
@@ -75,6 +77,7 @@ export function NarrowPanels({
   filesDrawer,
 }: NarrowPanelsProps): JSX.Element {
   const t = useT()
+  const { explorador } = useStudioConfig()
   const setBottomTab = useUIStore((s) => s.setBottomTab)
   const visibleBottomTabs = useVisibleBottomTabs()
   const [drawerOpen, setDrawerOpen] = useState(false)
@@ -88,8 +91,20 @@ export function NarrowPanels({
     : visibleBottomTabs
 
   const items: TabItem[] = [
-    ...editorPanes.map((p) => ({ id: p.id, label: p.label })),
-    ...(preview ? [{ id: 'preview', label: t('tab.preview') }] : []),
+    ...editorPanes.map((p) => ({
+      id: p.id,
+      label: p.label,
+      icon: explorador ? <Puzzle aria-hidden strokeWidth={2.6} /> : undefined,
+    })),
+    ...(preview
+      ? [
+          {
+            id: 'preview',
+            label: t('tab.preview'),
+            icon: explorador ? <Gamepad2 aria-hidden strokeWidth={2.6} /> : undefined,
+          },
+        ]
+      : []),
     ...bottomTabs,
   ]
 
@@ -164,6 +179,7 @@ export function NarrowPanels({
         renderPanel={renderPanel}
         keepLiveIds={preview ? KEEP_LIVE_PANEL_IDS : undefined}
         ariaLabel="Painéis do editor"
+        grandes={explorador}
         size="md"
         className="bg-sz-bg"
         rightSlot={

@@ -144,6 +144,8 @@ function blocklyWorkspaceConfiguration(
   /** Container do canvas: de onde as cores do tema vigente são LIDAS. */
   root: Element | null,
   largeControls = false,
+  /** Os controles do canto são os do Blockly; no Explorador são os `BotoesDaMesa`. */
+  nativeControls = true,
 ): Blockly.BlocklyOptions {
   return {
     media: BLOCKLY_MEDIA_PATH,
@@ -153,7 +155,7 @@ function blocklyWorkspaceConfiguration(
     // D8 (redesenho de 11/2026): zoom inicial 1,0 no computador, o tamanho em que os blocos foram
     // desenhados; no celular (a paleta em faixa) um pouco menor, para caber uma linha de bloco.
     zoom: {
-      controls: true,
+      controls: nativeControls,
       wheel: true,
       startScale: largeControls ? (horizontalLayout ? 1 : 1.15) : horizontalLayout ? 0.8 : 1,
       minScale: 0.4,
@@ -385,6 +387,7 @@ export interface BlocklyPanelProps {
 
 // Procurar no programa: só em projeto grande, baixado sob demanda (fora do pacote de abertura).
 const WorkspaceSearch = lazy(() => import('./WorkspaceSearch'))
+const BotoesDaMesa = lazy(() => import('./BotoesDaMesa').then((m) => ({ default: m.BotoesDaMesa })))
 
 export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps): JSX.Element {
   const presentation = useCreatorPresentation()
@@ -1714,6 +1717,7 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
         horizontalToolbox,
         container,
         largeControlsRef.current,
+        !exploradorRef.current,
       ),
       toolbox: initialToolbox,
     })
@@ -1818,14 +1822,9 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
     })
     // Sons de encaixar/desconectar/descartar bloco, servidos pelo host (mesma origem).
     preloadBlockSounds(injected)
-    // Lixeira e zoom mais para cima (ver `cornerSpacer.ts`). Faísca e Explorador: os dois num
-    // cartão só (A6 da proposta do canvas da Faísca); na Faísca sem o "centralizar".
-    installCornerSpacer(
-      injected,
-      faiscaRef.current || exploradorRef.current
-        ? { dock: { withoutReset: faiscaRef.current } }
-        : undefined,
-    )
+    // Lixeira e zoom mais para cima (ver `cornerSpacer.ts`). Faísca: os dois num cartão só (A6 da
+    // proposta do canvas dela), sem o "centralizar". O Explorador tem os botões dele.
+    if (!exploradorRef.current) installCornerSpacer(injected, { dock: faiscaRef.current })
     // Corrida de fonte web: o Blockly mede a geometria dos blocos com a fonte
     // vigente NO RENDER; se Baloo 2/Nunito ainda não aplicaram, o texto mede
     // errado e os blocos saem tortos/colapsados — e o load da fonte NÃO muda o
@@ -1959,6 +1958,11 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
         <div ref={blocklyRef} className="h-full w-full" />
       )}
       <ZappyDicaDaFaixa workspace={workspace} />
+      {studioConfig.explorador && workspace && !restoreFailed ? (
+        <Suspense fallback={null}>
+          <BotoesDaMesa workspace={workspace} />
+        </Suspense>
+      ) : null}
       {/* O Inventor vê as outras pilhas que usam o nome do bloco escolhido (prancha P5). */}
       {inventor && workspace && !restoreFailed ? (
         <InventorQuemMaisUsa workspace={workspace} />

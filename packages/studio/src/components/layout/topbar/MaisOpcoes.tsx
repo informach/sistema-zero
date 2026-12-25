@@ -1,5 +1,6 @@
 import { Opcao, Opcoes, PainelDoEditor } from '@sistemazero/ui/kids'
 import {
+  Box,
   Check,
   Cloud,
   Code,
@@ -29,6 +30,7 @@ const DESENHO: Partial<Record<StudioMenuItemId, LucideIcon>> = {
   extensions: Plus,
   assetsImages: Image,
   assetsSounds: Music,
+  assetsModels: Box,
   stage: Eye,
   console: MessageSquare,
   exportStudio: Download,
@@ -46,26 +48,16 @@ export function MaisOpcoes({
   id,
   secoes,
   antes,
-  largura,
   onFechar,
 }: {
   id: string
   secoes: readonly MenuSection[]
   /** No celular, o que não coube na barra. */
   antes?: ReactNode
-  /** A do lado do jogo, quando ele está à vista: o painel o cobre inteiro. */
-  largura?: number
   onFechar: () => void
 }): JSX.Element {
   return (
-    <PainelDoEditor
-      id={id}
-      titulo="Mais opções"
-      largo
-      onFechar={onFechar}
-      className="sz-opcoes"
-      style={largura ? { width: largura } : undefined}
-    >
+    <PainelDoEditor id={id} titulo="Mais opções" largo onFechar={onFechar}>
       {antes}
       {secoes.map((secao) => (
         <Opcoes key={secao.id} nome={secao.label ?? ''}>

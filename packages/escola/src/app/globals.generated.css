@@ -1,5 +1,5 @@
 /* Gerado por packages/ui/scripts/lesson-theme.mjs. Não editar.
- * Fontes SHA-256: 6b5e24608c408d45d4a6878f706a6f5fb1c04c947bf86c6f5ce35a56db48f916
+ * Fontes SHA-256: 847aca5fae17e826ce04311b097abc0b570cf94830b083647e818543fb9fc767
  */
 @import "tailwindcss";
 /* A4: a aula da professora (Jornada do professor e trilhas da formação) usa as peças de aula do
@@ -3896,6 +3896,8 @@ body:where(:has(.sz-lesson-ui))[data-print="game-card"] .game-card-print * {
     visibility: visible;
   }
   body:where(:has(.sz-lesson-ui))[data-print="game-card"] .game-card-print {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
     position: fixed;
     inset: 0;
     margin: auto;

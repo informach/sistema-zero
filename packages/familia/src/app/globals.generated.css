@@ -1,5 +1,5 @@
 /* Gerado por packages/ui/scripts/lesson-theme.mjs. Não editar.
- * Fontes SHA-256: 41a7b3b9e658cdbddd0661c25d1e4af5dfc96edbfcc071fda99b9d5d8c2080ea
+ * Fontes SHA-256: b8198881d3d24c6259d274612980f6773c823f13dbd785dac4522503c82be15e
  */
 @import "tailwindcss";
 /* Tokens + @theme do Estúdio DENTRO do pipeline Tailwind (registra as cores sz para o
@@ -4586,6 +4586,8 @@ body:where(:has(.sz-lesson-ui))[data-print="game-card"] .game-card-print * {
     visibility: visible;
   }
   body:where(:has(.sz-lesson-ui))[data-print="game-card"] .game-card-print {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
     position: fixed;
     inset: 0;
     margin: auto;

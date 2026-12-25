@@ -1,3 +1,4 @@
+import { LugaresDoPainel, PainelDaPlataforma, PainelDoEditor } from '@sistemazero/ui/kids'
 import type { JSX } from 'react'
 import { useEffect, useState } from 'react'
 import { type StudioHostChrome, StudioHostChromeProvider } from '../src/studio/host-chrome'
@@ -47,7 +48,6 @@ const DEMO_HELP: StudioHostChrome['askHelp'] =
     ? {
         label: 'Me ajuda',
         href: '#como-fazer',
-        onNavigate: () => console.log('[playground] Me ajuda'),
       }
     : null
 const DEMO_ACCOUNT: StudioHostChrome['account'] = { label: 'Guardado na sua conta' }
@@ -55,6 +55,7 @@ const DEMO_ACCOUNT: StudioHostChrome['account'] = { label: 'Guardado na sua cont
 export function DemoHostChrome({ children }: { children: JSX.Element }): JSX.Element {
   const [hidden, setHidden] = useState(false)
   const [step, setStep] = useState(0)
+  const [ajuda, setAjuda] = useState(false)
   useEffect(() => {
     const id = window.setInterval(() => setStep((s) => (s + 1) % DEMO_STATUSES.length), 4000)
     return () => window.clearInterval(id)
@@ -70,7 +71,25 @@ export function DemoHostChrome({ children }: { children: JSX.Element }): JSX.Ele
     status: DEMO_STATUSES[step] ?? null,
     back: DEMO_BACK,
     account: DEMO_ACCOUNT,
-    askHelp: DEMO_HELP,
+    askHelp: DEMO_HELP && {
+      ...DEMO_HELP,
+      open: ajuda,
+      onNavigate: () => setAjuda((antes) => !antes),
+    },
   }
-  return <StudioHostChromeProvider value={chrome}>{children}</StudioHostChromeProvider>
+  const tela = <StudioHostChromeProvider value={chrome}>{children}</StudioHostChromeProvider>
+  if (!DEMO_HELP) return tela
+  // O lugar da ajuda da plataforma, sem os assuntos dela (`ajuda-ao-lado.tsx`, no host).
+  return (
+    <LugaresDoPainel>
+      {tela}
+      {ajuda ? (
+        <PainelDaPlataforma>
+          <PainelDoEditor titulo="Me ajuda" onFechar={() => setAjuda(false)}>
+            <p>Montar com os blocos</p>
+          </PainelDoEditor>
+        </PainelDaPlataforma>
+      ) : null}
+    </LugaresDoPainel>
+  )
 }
