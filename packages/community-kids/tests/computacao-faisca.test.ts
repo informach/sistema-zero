@@ -187,6 +187,93 @@ test('retoma pelo histórico e só concede a última estrela após concluir no s
   expect(commands.length).toBe(3)
 })
 
+test('com a partida aberta numa edição anterior, a jogada recomeça na edição nova', async () => {
+  const game = games[0]!
+  const item = items[0]!
+  const template = playerView({ content: game })
+  const passos = game.steps.map((s) => ({
+    stepId: s.id,
+    done: false,
+    stage: 'play' as const,
+    latestRevision: 0,
+  }))
+  const antiga: ActivityPlayerView = {
+    ...template,
+    attempt: {
+      ...template.attempt,
+      variantId: game.variantId,
+      revisionId: '7c0e6f0a-4d5b-4f58-9a56-0f6a5f3f9c11',
+    },
+    missing: [],
+    steps: passos,
+  }
+  const recomecada = '0b5f6a77-6f1d-4a39-8e0c-6f7f1f0f2a22'
+  let atual: ActivityPlayerView = {
+    ...antiga,
+    attempt: { ...antiga.attempt, id: recomecada, revisionId: item.revisionId, version: 1 },
+  }
+  const recomecos: [string, number][] = []
+  const api = {
+    ...createActivityPlayerApi('/api/bibliotecas'),
+    get: async (id: string) => (id === recomecada ? atual : antiga),
+    restart: async (id: string, version: number) => {
+      recomecos.push([id, version])
+      return atual
+    },
+    interact: async (id: string, raw: unknown) => {
+      expect(id).toBe(recomecada)
+      const cmd = RecordActivityInteractionCommandSchema.parse(raw)
+      atual = {
+        ...atual,
+        interactions: [
+          {
+            stepId: cmd.stepId,
+            state: cmd.state,
+            result: 'passed',
+            summary: 'Ok',
+            feedback: 'Ok',
+            recordedAt: new Date().toISOString(),
+            withSupport: cmd.withSupport,
+          },
+        ],
+      }
+      return atual
+    },
+  }
+  const session = await conectar(
+    ids.library,
+    [item],
+    new AbortController().signal,
+    api,
+    async (url, init) => {
+      // Nunca pede uma partida nova por fora: o servidor recusa enquanto a anterior está aberta.
+      expect(init?.method).toBeUndefined()
+      return String(url).includes('/acesso/')
+        ? Response.json({
+            title: 'Computação',
+            description: '',
+            libraryId: ids.library,
+            libraryLicenseId: ids.license,
+          })
+        : Response.json([
+            {
+              attemptId: ids.attempt,
+              activityId: item.activityId,
+              activityTitle: item.title,
+              libraryId: ids.library,
+              sharedSessionId: null,
+              state: 'in_progress',
+              updatedAt: new Date().toISOString(),
+            },
+          ])
+    },
+  )
+  expect(session.stars).toEqual([0])
+  await session.submit({ game: 0, round: 0, answer: answers[0]![0]!, helped: false })
+  expect(session.stars).toEqual([1])
+  expect(recomecos).toEqual([[ids.attempt, antiga.attempt.version]])
+})
+
 const second = parseActivityManifestJson(read('intermediario.json'))
 if (second.kind !== 'library') throw Error()
 const middle = second.activities.map((a) => {

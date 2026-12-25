@@ -15,17 +15,18 @@ export const levelNames = {
   'inventor-avancado': 'Avançado',
   avancado: 'Avançado',
 } as const
-/** Os 25 jogos do mapa do Básico do Construtor. */
-const JOGOS_DO_BASICO = 25
+/** O maior mapa: os 35 jogos do Intermediário do Visionário (os outros têm 25). */
+const MAIOR_MAPA = 35
 /**
  * O jogo pedido pelo endereço da biblioteca (`?jogo=NN`, o "Treinar: jogo NN" da correção do
- * simulado do Construtor): de 1 a 25; qualquer outra coisa é nada (o mapa abre como sempre).
+ * simulado): de 1 a 35; qualquer outra coisa é nada, e o mapa abre como sempre. Número que o nível
+ * não tem também não abre jogo nenhum (quem confere é o próprio mapa).
  */
 export function jogoPedido(valor: string | string[] | null | undefined): number | null {
   const texto = Array.isArray(valor) ? valor[0] : valor
   if (!texto || !/^\d{1,2}$/.test(texto)) return null
   const jogo = Number(texto)
-  return jogo >= 1 && jogo <= JOGOS_DO_BASICO ? jogo : null
+  return jogo >= 1 && jogo <= MAIOR_MAPA ? jogo : null
 }
 export function mathBand(level: keyof typeof levelNames) {
   if (level.startsWith('realizador-')) return 'Realizador'
@@ -78,7 +79,19 @@ export async function gameDocument(signal: AbortSignal, level: keyof typeof leve
       asset(prefix + 'jogos.js'),
       band === 'Realizador' ? [] : Promise.all(['thinking', 'speaking', 'celebrating'].map(mascot)),
     ])
-  const code = [`const pics=${JSON.stringify(images)};`, map, draw, play].join('\n;\n')
+  // O jogo pedido no endereço, em todos os níveis. Os Básicos já abrem sozinhos no `jogos.js`; aqui
+  // só entra quem ainda está no mapa depois da primeira mensagem.
+  const pedido = `window.addEventListener('message', ({ source, data }) => {
+  const n = data?.jogo
+  if (source === parent && Number.isInteger(n) && n >= 1 && n <= games.length && !get('trail').hidden)
+    resumeGame(n - 1)
+})
+// A página de fora só mostra a saída da trilha com o mapa na tela: no jogo, a seta volta ao mapa.
+new MutationObserver(() => port?.postMessage({ type: 'tela', jogo: !get('play').hidden })).observe(get('play'), {
+  attributes: true,
+  attributeFilter: ['hidden'],
+})`
+  const code = [`const pics=${JSON.stringify(images)};`, map, draw, play, pedido].join('\n;\n')
   return html
     .replaceAll('Construtor', band)
     .replaceAll('Para o adulto', band === 'Visionário' ? 'Revisar o plano' : 'Para o adulto')

@@ -1338,7 +1338,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
       total = Object.keys(book.done).length,
       ix = resume(focus)
     $('trail').innerHTML =
-      `<div class="mapTop">${btn('map', ico('ArrowLeft'), 'exitMap', title('Voltar às bibliotecas'))}<div><strong>${band}</strong><h1>Mapa de atividades</h1></div>
+      `<div class="mapTop">${btn('map', ico('ArrowLeft'), 'exitMap', title(host.exitLabel ?? 'Voltar às bibliotecas'))}<div><strong>${band}</strong><h1>Mapa de atividades</h1></div>
  ${btn(suggestion?.action ?? 'enter:' + focus, pic('ztalk') + '<span>' + (count(focus) === 3 ? 'Rever' : suggestion || book.draft[focus + '-' + ix] || count(focus) ? 'Continuar' : 'Começar') + ' · ' + focus + '<br><b>' + DATA[focus - 1][0] + '</b></span>' + ico('ArrowRight'), '', 'id="goMap"')}
  <button class="score" data-do="summaryMap" title="Meu percurso" aria-label="${total} / 144 estrelas · Meu percurso"><span>★</span> ${total} / 144 <span class="down">⌄</span></button>
  ${btn('listen', ico('Volume2') + '<span>Ouvir</span>', 'mapAudio', title('Ouvir o mapa'))}</div>

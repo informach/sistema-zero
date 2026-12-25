@@ -71,6 +71,8 @@ type Options = {
   noNext?: boolean
   open?: (game: number) => Promise<void> | void
   exit?: () => Promise<void> | void
+  /** O nome da saída do mapa quando ele abre por dentro de uma trilha. */
+  exitLabel?: string
   restart?: () => Promise<void>
   onChange?: (play: FinancePlay) => void
   onRound?: (level: number) => void

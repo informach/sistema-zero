@@ -71,10 +71,11 @@ test('avaliações sem opção de pular ou com formatos fora do teclado usam o p
   expect(ehSimuladoDoConstrutor(avaliacao)).toBe(false)
 })
 
-test('o jogo pedido pelo endereço do mapa vai de 1 a 25', () => {
+test('o jogo pedido pelo endereço do mapa vai de 1 a 35, o maior mapa', () => {
   expect(jogoPedido('18')).toBe(18)
   expect(jogoPedido(['7', '9'])).toBe(7)
-  for (const ruim of [undefined, null, '', '0', '26', '1.5', 'x', '-3', '018'])
+  expect(jogoPedido('35')).toBe(35)
+  for (const ruim of [undefined, null, '', '0', '36', '1.5', 'x', '-3', '018'])
     expect(jogoPedido(ruim)).toBeNull()
 })
 

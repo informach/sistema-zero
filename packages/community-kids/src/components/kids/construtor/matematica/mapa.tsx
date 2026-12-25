@@ -4,8 +4,9 @@ import { EsperaDaFaixa } from '@sistemazero/member-shell/components/estados/esta
 import { useNarracaoZappy } from '@sistemazero/member-shell/components/use-narracao-zappy'
 import { useRouter } from 'next/navigation'
 import { type ReactNode, useEffect, useRef, useState } from 'react'
+import { KidsBackButton } from '@/components/kids/back-button'
+import { enderecoDaTentativa } from '@/components/kids/explorador/volta-ao-mapa'
 import { KidsAccessUnavailable } from '@/components/kids/kids-access-unavailable'
-import { activityAttemptHref } from '@/lib/activity-return'
 import { gameDocument, levelNames, mathBand } from './tela'
 import { connect, constructorLevel } from './tentativas'
 
@@ -15,13 +16,19 @@ export function ConstructorMap({
   items,
   extra,
   jogo = null,
+  voltar,
+  origin,
 }: {
   library: string
   subject: string
   items: ActivityCataloguePage['items']
   extra?: ReactNode
-  /** Abrir direto neste jogo do Básico do Construtor, do Inventor, do Arquiteto, do Visionário ou do Realizador (1–25), vindo do "Treinar" do simulado. */
+  /** Abrir direto neste jogo do mapa, vindo do "Treinar" do simulado. */
   jogo?: number | null
+  /** A saída do mapa aberto por dentro de uma trilha. */
+  voltar?: { href: string; label: string }
+  /** De onde o mapa abriu (`mapa-<trilha>`): o laboratório volta para ele. */
+  origin?: string
 }) {
   const level = constructorLevel(items)
   const band = mathBand(level)
@@ -31,6 +38,7 @@ export function ConstructorMap({
   const frame = useRef<HTMLIFrameElement>(null)
   const [failure, fail] = useState(false)
   const [pronto, setPronto] = useState(false)
+  const [jogando, setJogando] = useState(false)
   const [retry, reload] = useState(0)
   useEffect(() => {
     const controller = new AbortController()
@@ -67,6 +75,10 @@ export function ConstructorMap({
         if (data.type === 'narrate') {
           if (narracao && typeof data.text === 'string' && data.text.length <= 2000)
             falar([data.text])
+          return
+        }
+        if (data.type === 'tela') {
+          setJogando(data.jogo === true)
           return
         }
         if (data.type === 'stopNarration') {
@@ -107,7 +119,7 @@ export function ConstructorMap({
         }
         if (data.type === 'lab') {
           const id = labs.get(data.id)
-          if (id) router.push(activityAttemptHref(id, undefined))
+          if (id) router.push(enderecoDaTentativa(id, origin))
           return
         }
         if (
@@ -143,17 +155,7 @@ export function ConstructorMap({
             narracao,
             completed: session.completed,
             labs: [...labs.keys()],
-            // Só os mapas do Básico do Construtor, do Inventor, do Arquiteto, do Visionário e do
-            // Realizador sabem abrir um jogo pelo número (o `jogos.js` da raiz, o de `inventor/`, o
-            // de `arquiteto-basico/`, o de `visionario-basico/` e o de `realizador-basico/`).
-            ...(jogo !== null &&
-            (level === 'basico' ||
-              level === 'inventor' ||
-              level === 'arquiteto-basico' ||
-              level === 'visionario-basico' ||
-              level === 'realizador-basico')
-              ? { jogo }
-              : {}),
+            ...(jogo !== null ? { jogo } : {}),
           },
           '*',
           [channel.port2],
@@ -167,12 +169,13 @@ export function ConstructorMap({
     return () => {
       controller.abort()
       setPronto(false)
+      setJogando(false)
       parar()
       host.onload = null
       channel.port1.close()
       channel.port2.close()
     }
-  }, [items, library, subject, retry, router, level, band, falar, parar, narracao, jogo])
+  }, [items, library, subject, retry, router, level, band, falar, parar, narracao, jogo, origin])
   if (failure)
     return (
       <KidsAccessUnavailable
@@ -185,7 +188,12 @@ export function ConstructorMap({
     )
   return (
     <>
-      <div className="relative overflow-hidden">
+      <div className="relative flex h-[calc(100dvh-9.5rem)] flex-col overflow-hidden md:h-dvh">
+        {voltar && pronto && !jogando ? (
+          <div className="px-4 py-2">
+            <KidsBackButton href={voltar.href} label={voltar.label} showLabel />
+          </div>
+        ) : null}
         {pronto ? null : <EsperaDaFaixa ferramenta="mapa" />}
         {/* Só invisível enquanto carrega: escondido, o quadro teria largura zero e o mapa mediria
             errado (a mesma regra do mapa de Computação). */}
@@ -193,7 +201,7 @@ export function ConstructorMap({
           ref={frame}
           sandbox="allow-scripts"
           title={`Matemática · ${band} · ${levelNames[level]}`}
-          className={`w-full border-0 h-[calc(100dvh-9.5rem)] md:h-dvh ${pronto ? 'block' : 'invisible absolute inset-0'}`}
+          className={`w-full border-0 ${pronto ? 'block min-h-0 flex-1' : 'invisible absolute inset-0 h-full'}`}
         />
       </div>
       {extra}

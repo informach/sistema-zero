@@ -778,7 +778,7 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
       total = Object.keys(book.done).length,
       ix = resume(focus)
     $('trail').innerHTML =
-      `<div class="mapTop">${btn('map', ico('ArrowLeft'), 'exitMap', title('Voltar às bibliotecas'))}<div><strong>${band}</strong><h1>Mapa de atividades</h1></div>
+      `<div class="mapTop">${btn('map', ico('ArrowLeft'), 'exitMap', title(host.exitLabel ?? 'Voltar às bibliotecas'))}<div><strong>${band}</strong><h1>Mapa de atividades</h1></div>
  ${btn((suggest ? 'pathGo:' + book.route + ':' : 'enter:') + focus, pic('ztalk') + '<span>' + (count(focus) === 3 ? 'Rever' : suggest ? 'Continuar' : book.draft[focus + '-' + ix] || count(focus) ? 'Continuar' : 'Começar') + ' · ' + focus + '<br><b>' + DATA[focus - 1][0] + '</b></span>' + ico('ArrowRight'), '', 'id="goMap"')}
  <div class="score" aria-label="${total} de 144 estrelas"><span>★</span> ${total} / 144</div>
  ${btn('listen', ico('Volume2') + '<span>Ouvir</span>', 'mapAudio', title('Ouvir o mapa'))}</div>

@@ -13,6 +13,10 @@ bun --no-env-file qa/bibliotecas/textos.ts <pasta> [<mapas>]            # enunci
 
 - Nomes: `<faixa>/<matematica|financeira|computacao>/<basico|intermediario|avancado|desafio|prova-…>`.
 - Para jogar por script: `entrar()` de `jogar.mjs` (exemplo no próprio arquivo).
+- Arrumou um texto no manifesto? `curl http://127.0.0.1:5311/qa/recarregar`. O que está em `public/`
+  é lido a cada pedido. Mudança no Core ou nas telas pede outro servidor (outra porta), com
+  `BANCADA=http://127.0.0.1:<porta>` nos scripts.
+- Pela trilha: `/bibliotecas/<id>?faixa=<faixa>&trilha=<uuid>` abre o mapa como a etapa da trilha abre.
 - `<mapas>`: os dados que cada jogo de Matemática (Construtor em diante) carrega no navegador
   (`globalThis.eval('data')`), um `<faixa>-<nivel>.json` por mapa. É opcional: traz a dica do jogo.
 

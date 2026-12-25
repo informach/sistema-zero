@@ -22,7 +22,11 @@ import { EsperaDaFaixa } from '@sistemazero/member-shell/components/estados/esta
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { useRouter } from 'next/navigation'
 import { type ReactNode, useEffect, useRef, useState } from 'react'
-import { activityAttemptHref, activityBackTarget } from '@/lib/activity-return'
+import {
+  enderecoDaTentativa,
+  trilhaDoMapa,
+  voltaDaAtividade,
+} from '@/components/kids/explorador/volta-ao-mapa'
 import {
   empty,
   financeGame,
@@ -33,15 +37,15 @@ import {
 
 const api = createActivityPlayerApi('/api/bibliotecas')
 type Item = ActivityCataloguePage['items'][number]
-const href = (library: string, item: Item) =>
-  `/bibliotecas/atividade/${item.activityId}?revisao=${item.revisionId}&biblioteca=${library}`
+const href = (library: string, item: Item, origin?: string) =>
+  `/bibliotecas/atividade/${item.activityId}?revisao=${item.revisionId}&biblioteca=${library}${origin ? `&de=${origin}` : ''}`
 
 const loading = <EsperaDaFaixa ferramenta="mapa" />
 
 // O gesto de escolher uma missão inicia ou retoma a tentativa. Se a edição ou o acesso
 // mudar, a ficha normal explica a situação antes de qualquer nova ação.
-async function openGame(library: string, item: Item) {
-  const fallback = href(library, item)
+async function openGame(library: string, item: Item, origin?: string) {
+  const fallback = href(library, item, origin)
   const [res, history] = await Promise.all([
     fetch(`/api/bibliotecas/fichas/${item.activityId}/${item.revisionId}`, { cache: 'no-store' }),
     fetch(`/api/bibliotecas/tentativas?activityId=${item.activityId}`, { cache: 'no-store' }),
@@ -75,7 +79,7 @@ async function openGame(library: string, item: Item) {
       !a.sharedSessionId &&
       ['created', 'in_progress', 'ready_for_review', 'paused'].includes(a.state),
   )
-  if (open) return activityAttemptHref(open.attemptId, undefined)
+  if (open) return enderecoDaTentativa(open.attemptId, origin)
   const edition = financeTier(item.title)
   if (
     edition?.startsWith('arquiteto') ||
@@ -90,7 +94,7 @@ async function openGame(library: string, item: Item) {
         !a.sharedSessionId &&
         a.state === 'completed',
     )
-    if (completed) return activityAttemptHref(completed.attemptId, undefined)
+    if (completed) return enderecoDaTentativa(completed.attemptId, origin)
   }
   if (!sheet.libraryAccess) return fallback
   const response = await fetch('/api/bibliotecas/tentativas', {
@@ -105,7 +109,7 @@ async function openGame(library: string, item: Item) {
   })
   if (!response.ok) return fallback
   const body = await response.json()
-  return body?.attempt?.id ? activityAttemptHref(body.attempt.id, undefined) : fallback
+  return body?.attempt?.id ? enderecoDaTentativa(body.attempt.id, origin) : fallback
 }
 async function readMap(library: string, items: readonly Item[], signal: AbortSignal) {
   const response = await fetch('/api/bibliotecas', { cache: 'no-store', signal })
@@ -154,11 +158,17 @@ export function FinanceMap({
   library,
   items,
   extra,
+  voltar = '/bibliotecas',
+  origin,
 }: {
   subjectKey?: string
   library: string
   items: readonly Item[]
   extra?: ReactNode
+  /** A saída do mapa: a página Bibliotecas ou, por dentro de uma trilha, a trilha. */
+  voltar?: string
+  /** De onde o mapa abriu (`mapa-<trilha>`): cada missão volta para ele. */
+  origin?: string
 }) {
   const router = useRouter()
   const [state, set] = useState<FinanceProgress | null>(null)
@@ -187,15 +197,16 @@ export function FinanceMap({
       progress={state}
       extra={extra}
       warning={warning}
-      exit={() => router.push('/bibliotecas')}
+      exit={() => router.push(voltar)}
+      exitLabel={origin ? 'Voltar à trilha' : undefined}
       open={async (game) => {
         const item = items.find((i) => financeNumber(i.title) === game)
-        if (item) router.push(await openGame(library, item))
+        if (item) router.push(await openGame(library, item, origin))
       }}
     />
   )
 }
-async function nextMission(library: string, game: number, sourceTitle: string) {
+async function nextMission(library: string, game: number, sourceTitle: string, origin?: string) {
   let cursor: ActivityCatalogueCursor | null = null
   do {
     const response = await fetch(
@@ -207,10 +218,10 @@ async function nextMission(library: string, game: number, sourceTitle: string) {
     const found = page.items.find(
       (i) => financeNumber(i.title) === game && financeTier(i.title) === financeTier(sourceTitle),
     )
-    if (found) return openGame(library, found)
+    if (found) return openGame(library, found, origin)
     cursor = page.nextCursor
   } while (cursor)
-  return activityBackTarget(library, undefined).href
+  return voltaDaAtividade(library, origin).href
 }
 
 export function FinanceAttempt({
@@ -236,7 +247,7 @@ export function FinanceAttempt({
   const [round, setRound] = useState(level ?? 0)
   const [finished, finish] = useState(initial.attempt.state === 'completed')
   useActivityMeasurement(api, id, initial.content.steps[round]?.id ?? '', finished)
-  const back = activityBackTarget(libraryId, origin).href
+  const back = voltaDaAtividade(libraryId, origin).href
   function operationId(key: string) {
     if (key !== operation.current.key) operation.current = { key, id: crypto.randomUUID() }
     return operation.current.id
@@ -304,7 +315,7 @@ export function FinanceAttempt({
       tier={financeTier(initial.content.title)}
       game={game}
       level={level}
-      noNext={!!origin}
+      noNext={!!origin && !trilhaDoMapa(origin)}
       progress={progress}
       onRound={setRound}
       onHint={(n) => hints.current.add(n)}
@@ -319,9 +330,11 @@ export function FinanceAttempt({
       restart={async () => {
         await complete()
         const next = await api.restart(id, current.current.attempt.version, operationId('restart'))
-        router.push(activityAttemptHref(next.attempt.id, origin))
+        router.push(enderecoDaTentativa(next.attempt.id, origin))
       }}
-      open={async (next) => router.push(await nextMission(libraryId, next, initial.content.title))}
+      open={async (next) =>
+        router.push(await nextMission(libraryId, next, initial.content.title, origin))
+      }
       exit={async () => {
         await complete()
         const { state, version } = current.current.attempt

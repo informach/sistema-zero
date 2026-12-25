@@ -175,6 +175,89 @@ test('a licença e a revisão vêm do catálogo. Um erro e um acerto usam a mesm
   }
 })
 
+test('com a partida aberta numa edição anterior, a jogada recomeça na edição nova', async () => {
+  const lib = parseActivityManifestJson(
+    await readFile(resolve(docs, 'importacao/matematica-construtor-basico-01.json'), 'utf8'),
+  )
+  if (lib.kind !== 'library' || !lib.activities[0]) throw Error()
+  const draft = materializeActivityManifestContent(lib.activities[0].content, () =>
+    crypto.randomUUID(),
+  )
+  const { content } = diagnoseActivityDraft(draft, { curriculumFramework: null })
+  if (!content?.variants[0]) throw Error()
+  const home = toLearnerActivityContent(content, content.variants[0].id)
+  if (!home) throw Error()
+  const ids = PLAYER_IDS
+  const nova = '7c0e6f0a-4d5b-4f58-9a56-0f6a5f3f9c11'
+  const recomecada = '0b5f6a77-6f1d-4a39-8e0c-6f7f1f0f2a22'
+  const item = {
+    activityId: ids.activity,
+    revisionId: nova,
+    variants: [{ id: home.variantId, title: home.variantTitle }],
+    title: home.title,
+  } as unknown as ActivityCataloguePage['items'][number]
+  const antiga = playerView({ content: home, activityTitle: home.title })
+  const atual = {
+    ...antiga,
+    attempt: { ...antiga.attempt, id: recomecada, revisionId: nova, version: 1 },
+  }
+  const before = globalThis.fetch
+  const recomecos: unknown[] = []
+  const calls = async (url: RequestInfo | URL, init?: RequestInit) => {
+    const path = String(url)
+    if (path.endsWith('/acesso/' + ids.library))
+      return Response.json({
+        libraryId: ids.library,
+        title: 'Matemática',
+        description: '',
+        libraryLicenseId: ids.license,
+      })
+    if (path.endsWith(`/tentativas?libraryId=${ids.library}`))
+      return Response.json([
+        {
+          activityId: ids.activity,
+          activityTitle: home.title,
+          libraryId: ids.library,
+          attemptId: ids.attempt,
+          updatedAt: new Date().toISOString(),
+          sharedSessionId: null,
+          state: 'in_progress',
+        },
+      ])
+    if (path.endsWith(`/tentativas/${ids.attempt}`)) return Response.json(antiga)
+    if (path.endsWith(`/tentativas/${ids.attempt}/restarts`)) {
+      recomecos.push(JSON.parse(String(init?.body)))
+      return Response.json(atual)
+    }
+    if (!path.endsWith(`/tentativas/${recomecada}/interactions`)) throw Error('Rota inesperada')
+    const command = RecordActivityInteractionCommandSchema.parse(JSON.parse(String(init?.body)))
+    return Response.json({
+      ...atual,
+      interactions: [
+        {
+          stepId: command.stepId,
+          state: command.state,
+          feedback: 'Confira',
+          summary: 'Contagem',
+          withSupport: false,
+          recordedAt: new Date().toISOString(),
+          result: 'passed',
+        },
+      ],
+    })
+  }
+  try {
+    globalThis.fetch = Object.assign(calls, { preconnect: before.preconnect })
+    const api = await connect(ids.library, [item], new AbortController().signal)
+    const reply = await api.submit({ id: 0, answer: '12', pieces: [], helped: false })
+    expect(reply.passed).toBe(true)
+    expect(recomecos).toHaveLength(1)
+    expect(recomecos[0]).toMatchObject({ expectedVersion: antiga.attempt.version })
+  } finally {
+    globalThis.fetch = before
+  }
+})
+
 test('ao reabrir o mapa, só o laboratório individual ativo da biblioteca volta como atalho', async () => {
   const ids = PLAYER_IDS
   const item = {

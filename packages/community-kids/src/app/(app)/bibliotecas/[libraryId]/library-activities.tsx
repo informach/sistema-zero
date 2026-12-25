@@ -53,16 +53,19 @@ export function LibraryActivities({
   avaliacoes,
   jogo = null,
   trilhaId,
+  semMapa,
   voltar = trilhaId ? `/trilhas/${trilhaId}` : '/trilhas',
 }: {
   libraryId: string
   subjectKey: string
   /** As avaliações da biblioteca: embaixo do mapa ou antes da lista. */
   avaliacoes?: ReactNode
-  /** O mapa do Básico do Construtor, do Inventor e do Arquiteto abre direto neste jogo (`?jogo=NN`, o Treinar do simulado). */
+  /** O mapa de Matemática do Construtor em diante abre direto neste jogo (`?jogo=NN`, o Treinar do simulado). */
   jogo?: number | null
   /** O mapa aberto por dentro de uma trilha: a saída é a trilha e cada jogo volta para o mapa. */
   trilhaId?: string
+  /** O que mostrar se a biblioteca não abrir mapa nenhum; sem isto, a lista das atividades. */
+  semMapa?: ReactNode
   voltar?: string
 }) {
   const origem = trilhaId ? origemDoMapa(trilhaId) : undefined
@@ -122,6 +125,8 @@ export function LibraryActivities({
         library={libraryId}
         items={items}
         extra={avaliacoes}
+        voltar={trilhaId ? voltar : undefined}
+        origin={origem}
       />
     )
   if (items && !catalog.page?.hasMore && isConstructorLibrary(items))
@@ -132,6 +137,8 @@ export function LibraryActivities({
         items={items}
         extra={avaliacoes}
         jogo={jogo}
+        voltar={trilhaId ? { href: voltar, label: 'Voltar à trilha' } : undefined}
+        origin={origem}
       />
     )
   if (
@@ -161,6 +168,7 @@ export function LibraryActivities({
         depois={avaliacoes}
       />
     )
+  if (semMapa && items) return semMapa
   return (
     <>
       <KidsBand tone="creme">
