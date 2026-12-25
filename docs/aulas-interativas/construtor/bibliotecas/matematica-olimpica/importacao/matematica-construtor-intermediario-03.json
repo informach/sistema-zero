@@ -2108,10 +2108,7 @@
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "cm"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
                       "value": 6,
@@ -3945,10 +3942,7 @@
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "m"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
                       "value": 3.4,
@@ -4120,7 +4114,7 @@
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"],
                       "unit": {
-                        "symbol": "m"
+                        "symbol": "cm"
                       }
                     },
                     "solution": {
@@ -4458,7 +4452,7 @@
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"],
                       "unit": {
-                        "symbol": "cm"
+                        "symbol": "m"
                       }
                     },
                     "solution": {
@@ -4627,7 +4621,7 @@
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"],
                       "unit": {
-                        "symbol": "cm"
+                        "symbol": "m"
                       }
                     },
                     "solution": {
@@ -4796,7 +4790,7 @@
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"],
                       "unit": {
-                        "symbol": "cm"
+                        "symbol": "m"
                       }
                     },
                     "solution": {
@@ -4965,7 +4959,7 @@
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"],
                       "unit": {
-                        "symbol": "cm"
+                        "symbol": "m"
                       }
                     },
                     "solution": {

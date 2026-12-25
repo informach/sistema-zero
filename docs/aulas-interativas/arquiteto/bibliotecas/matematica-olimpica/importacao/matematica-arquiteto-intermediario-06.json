@@ -4720,7 +4720,7 @@
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"],
                       "unit": {
-                        "symbol": "m"
+                        "symbol": "cm"
                       }
                     },
                     "solution": {
@@ -4912,7 +4912,7 @@
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"],
                       "unit": {
-                        "symbol": "m"
+                        "symbol": "L"
                       }
                     },
                     "solution": {
@@ -5104,7 +5104,7 @@
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"],
                       "unit": {
-                        "symbol": "m"
+                        "symbol": "m²"
                       }
                     },
                     "solution": {

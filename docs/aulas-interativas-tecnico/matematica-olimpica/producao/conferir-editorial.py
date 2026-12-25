@@ -209,6 +209,25 @@ def current_exams():
                 arquivos=[dict(arquivo=p.relative_to(ROOT).as_posix(), sha256=hashlib.sha256(p.read_bytes()).hexdigest()) for p in sorted(files)])
 
 
+UNIDADES={'centímetros quadrados':'cm²','metros quadrados':'m²','cm²':'cm²','m²':'m²','cm³':'cm³','centímetros':'cm','milímetros':'mm','micrômetros':'µm','metros':'m','quilômetros':'km','mililitros':'mL','litros':'L','gramas':'g','quilos':'kg','toneladas':'t','minutos':'min','segundos':'s','horas':'h','dias':'dias','anos':'anos','graus':'graus °','reais':'reais R$','por cento':'%','kWh':'kWh','cm':'cm','m':'m'}
+
+def unidades_trocadas(band):
+    """A unidade ao lado do campo é a que a pergunta pede: "quantos litros" não pode mostrar cm."""
+    def itens(o):
+        if isinstance(o,dict):
+            if o.get('kind')=='numeric' and isinstance(o.get('config'),dict) and 'prompt' in o:yield o
+            for v in o.values():yield from itens(v)
+        elif isinstance(o,list):
+            for v in o:yield from itens(v)
+    for path in sorted((bibliotecas(band)/'importacao').glob('*.json')):
+        for q in itens(json.loads(path.read_text(encoding='utf8'))):
+            unidade=(q['config'].get('unit') or {}).get('symbol')
+            pedida=re.findall(r'quant[oa]s ([^?.,;]+)',q['prompt'],re.I)
+            if not unidade or not pedida:continue
+            nome=next((n for n in UNIDADES if re.match(re.escape(n)+r'(?!\w)',pedida[-1])),None)
+            if not nome or unidade not in UNIDADES[nome].split():
+                yield dict(faixa=band,arquivo=path.name,error='Unidade diferente da pedida na pergunta.',unidade=unidade,prompt=q['prompt'])
+
 def main():
     errors=[];mathchecks=Counter();notchecked=Counter();closed=0;open_=0;choice_=0;allpractice=set();identities=set();counts=[];visualchecks=Counter()
     for band in BANDS:
@@ -261,6 +280,7 @@ def main():
                 open_+=1
                 if not q.get('rubric') or not q['solution'].strip():errors.append(dict(id=q['id'],error='Sem rubrica ou referência.'))
         for sobra in sorted(set(contas)-usadas):errors.append(dict(faixa=band,error='Conta refeita sem questão no banco.',prompt=sobra))
+        errors+=unidades_trocadas(band)
         counts.append(dict(faixa=band,questoesNovas=len(bank)))
         comp=json.loads((bibliotecas(band)/'composicao.json').read_text(encoding='utf8'))
         for lib in comp:

@@ -1860,7 +1860,7 @@
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"],
                       "unit": {
-                        "symbol": "cm"
+                        "symbol": "L"
                       }
                     },
                     "solution": {
@@ -2056,7 +2056,7 @@
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"],
                       "unit": {
-                        "symbol": "cm"
+                        "symbol": "L"
                       }
                     },
                     "solution": {
@@ -2248,7 +2248,7 @@
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"],
                       "unit": {
-                        "symbol": "cm"
+                        "symbol": "mL"
                       }
                     },
                     "solution": {
@@ -2440,7 +2440,7 @@
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"],
                       "unit": {
-                        "symbol": "cm"
+                        "symbol": "L"
                       }
                     },
                     "solution": {

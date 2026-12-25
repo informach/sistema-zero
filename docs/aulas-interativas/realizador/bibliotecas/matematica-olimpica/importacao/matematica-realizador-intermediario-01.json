@@ -3877,7 +3877,7 @@
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"],
                       "unit": {
-                        "symbol": "m/s"
+                        "symbol": "m"
                       }
                     },
                     "solution": {
