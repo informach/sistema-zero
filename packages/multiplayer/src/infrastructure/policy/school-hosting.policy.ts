@@ -56,6 +56,7 @@ export class SchoolHostingPolicy implements HostingPolicy {
     actor: MultiplayerActor
     origin: SeatPolicyRoom['origin']
     language: 'javascript' | 'python'
+    extensions?: readonly string[]
     now: Date
     schoolStanding?: SchoolStandingProof
   }): Promise<HostingDecision> {

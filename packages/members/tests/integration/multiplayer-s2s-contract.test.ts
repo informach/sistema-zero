@@ -47,8 +47,12 @@ beforeAll(() => {
     freeStudio: {
       async executeWithWindow(actor) {
         if (actor.userId === DENIED) throw new AccessDeniedError('Sem o Estúdio Completo.')
-        // Só o fim da cobertura importa para a sala; o resto da decisão do editor não viaja.
-        return { coverageEnd: COVERAGE_END } as Awaited<
+        // O fim da cobertura e os blocos conquistados (aqui o catálogo inteiro) importam para a
+        // sala; o resto da decisão do editor não viaja.
+        return {
+          access: { pro: false, modes: ['blocks'], blocks: null },
+          coverageEnd: COVERAGE_END,
+        } as Awaited<
           ReturnType<
             ConstructorParameters<
               typeof MultiplayerHostingService

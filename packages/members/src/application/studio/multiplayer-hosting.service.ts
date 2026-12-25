@@ -11,6 +11,7 @@ import {
 } from '@sistemazero/core/multiplayer/hosting-decision'
 import type { SubjectStandingRequest } from '@sistemazero/core/multiplayer/subject-standing'
 import type { ParentControls } from '@sistemazero/core/parent-controls'
+import { extensionsStillToEarn } from '@sistemazero/studio/earned-extensions'
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
 import type { FreeStudioAccessService, FreeStudioActor } from './free-studio-access.service'
 
@@ -117,7 +118,18 @@ export class MultiplayerHostingService {
     const [standsNow, rights] = await Promise.all([standing, this.editorRights(request, actor)])
     if (!standsNow) return deny('session')
     if (rights === 'denied') return deny('editor_rights')
-    let accessEnd = rights
+    // Prova da staging (25/12/2026): a criança importou um projeto com uma extensão que ainda vai
+    // ganhar; o editor dela não o abria, mas a sala abria. Abrir sala segue a MESMA regra do editor
+    // (os blocos conquistados liberam a extensão). A prévia da equipe tem o catálogo inteiro.
+    if (
+      request.purpose === 'host' &&
+      request.edge !== null &&
+      request.extensions !== undefined &&
+      !actor.privileged &&
+      extensionsStillToEarn(request.extensions, rights.blocks, request.language).length > 0
+    )
+      return deny('extension_locked')
+    let accessEnd = rights.coverageEnd
     const now = this.deps.clock().getTime()
     if (child) {
       const [controls, usage] = await Promise.all([
@@ -221,19 +233,22 @@ export class MultiplayerHostingService {
     return ask()
   }
 
-  /** Hospedar: o fim da cobertura do editor (`null` = sem fim); participar não pede licença. */
+  /**
+   * Hospedar: o fim da cobertura do editor (`null` = sem fim) e os blocos conquistados que o editor
+   * usa (`null` = a prévia da equipe, com o catálogo inteiro); participar não pede licença.
+   */
   private async editorRights(
     request: HostingDecisionRequest,
     actor: FreeStudioActor,
-  ): Promise<Date | null | 'denied'> {
-    if (request.purpose !== 'host') return null
+  ): Promise<{ coverageEnd: Date | null; blocks: readonly string[] | null } | 'denied'> {
+    if (request.purpose !== 'host') return { coverageEnd: null, blocks: null }
     try {
-      const { coverageEnd } = await this.deps.freeStudio.executeWithWindow(
+      const { access, coverageEnd } = await this.deps.freeStudio.executeWithWindow(
         actor,
         'creation',
         request.language,
       )
-      return coverageEnd
+      return { coverageEnd, blocks: access.blocks }
     } catch (error) {
       if (error instanceof AccessDeniedError) return 'denied'
       throw error

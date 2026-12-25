@@ -41,6 +41,7 @@ export class MembersHostingPolicy implements HostingPolicy {
     actor: MultiplayerActor
     origin: RoomOrigin
     language: 'javascript' | 'python'
+    extensions?: readonly string[]
     now: Date
   }): Promise<HostingDecision> {
     // 5.4: o convidado gratuito nunca hospeda (o Members também recusa).
@@ -55,6 +56,8 @@ export class MembersHostingPolicy implements HostingPolicy {
         author: authorOf(input.origin),
         language: input.language,
         edge: input.actor.edge,
+        // A regra do editor: quem ainda vai ganhar alguma destas extensões não abre a sala.
+        ...(input.extensions ? { extensions: [...input.extensions] } : {}),
       },
       'host',
     )
@@ -183,6 +186,8 @@ export class MembersHostingPolicy implements HostingPolicy {
       if (decision.reason === 'guardian')
         return { allowed: false, reason: 'PARENT_PERMISSION_REQUIRED' }
       if (decision.reason === 'daily_limit') return { allowed: false, reason: 'ACCESS_ENDED' }
+      if (decision.reason === 'extension_locked')
+        return { allowed: false, reason: 'EXTENSION_LOCKED' }
       return purpose === 'host' ? refused : { allowed: false, reason: 'SPACE_FORBIDDEN' }
     }
     return {

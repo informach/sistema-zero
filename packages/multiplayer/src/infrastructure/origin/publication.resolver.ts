@@ -23,6 +23,7 @@ import type {
 import type { RoomOriginResolution } from '../../domain/ports/room-origin-resolver.port'
 import {
   compiledRefusal,
+  projectExtensionIds,
   roomTitleOf,
   SAVED_PROJECT_RESOLVE_TIMEOUT_MS,
 } from './saved-project.resolver'
@@ -199,6 +200,7 @@ export class PublicationOriginSource implements PublicationVisibility {
         manifest: compiled.manifest,
         hold,
         title: roomTitleOf(compiled.project.name),
+        extensions: projectExtensionIds(compiled.project),
         artifactLease: {
           url: request.pin.leaseUrl,
           roomKey: request.pin.roomId.toLowerCase(),

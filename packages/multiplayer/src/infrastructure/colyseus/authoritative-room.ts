@@ -36,6 +36,7 @@ import { RoomKernelError } from '../../domain/ports/room-kernel.port'
 import { RoomRefusal } from '../../domain/room-refusal'
 import type { SocketAdmission } from '../socket/socket-admission'
 import { ConnectionBudget, RoomOutputBudget } from './connection-budget'
+import { type FixedRateTicker, startFixedRateTicker } from './fixed-rate-ticker'
 import { LeaseGuard } from './lease-guard'
 import { RightsWatch } from './rights-watch'
 import type { RoomRuntime } from './room-runtime-factory'
@@ -277,6 +278,11 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
     #hostSeen = false
     #timers: ReturnType<typeof setInterval>[] = []
     /**
+     * O tick na grade fixa de 30 Hz (prova da staging de 25/12/2026): o `setInterval` somava ao
+     * período o atraso de cada disparo e a sala andava a 27,8 Hz. Ver `fixed-rate-ticker.ts`.
+     */
+    #ticker: FixedRateTicker | null = null
+    /**
      * Ticks esperando a saída, na ordem (MP-58): o tick com efeito espera o diário durável; os de
      * trás (mesmo só movimento) esperam ele, para o estado chegar às telas em ordem.
      */
@@ -335,8 +341,8 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       }
       this.#stopLost = runtime.onKernelLost((code, culprit) => this.#kernelLost(code, culprit))
       this.onMessage('*', (client, type, payload) => this.#message(client, type, payload))
+      this.#ticker = startFixedRateTicker(TICK_MS, () => void this.#tick())
       this.#timers.push(
-        setInterval(() => void this.#tick(), TICK_MS),
         setInterval(() => void this.#renew(), limits.processLeaseRenewMs),
         setInterval(() => void this.#housekeeping(), 1_000),
       )
@@ -1471,13 +1477,20 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       if (verdict === 'unavailable') log('room.publication_unavailable', { roomId: this.roomId })
     }
 
+    /** Para o tick e os relógios da posse e da limpeza. */
+    #stopTimers() {
+      this.#ticker?.stop()
+      this.#ticker = null
+      for (const timer of this.#timers) clearInterval(timer)
+      this.#timers = []
+    }
+
     /** Fim da sala: para o tick, solta o kernel, tira todos e devolve slot e vaga no banco. */
     async #end(reason: string, closeCode: number, owned: boolean) {
       if (this.#ending) return
       this.#ending = true
       const runtime = this.#runtime
-      for (const timer of this.#timers) clearInterval(timer)
-      this.#timers = []
+      this.#stopTimers()
       this.#stopLost?.()
       if (runtime) {
         await runtime.authority.dispose()
@@ -1512,8 +1525,7 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       const runtime = this.#runtime
       if (!runtime || this.#ending || !runtime.durability.durable) return false
       this.#ending = true
-      for (const timer of this.#timers) clearInterval(timer)
-      this.#timers = []
+      this.#stopTimers()
       this.#stopLost?.()
       let released = false
       try {
