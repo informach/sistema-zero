@@ -175,11 +175,14 @@ export function ToolButton({
   active,
   shortcut,
   tone,
+  curto = label.replace(/ \(.*\)$/, ''),
   ...props
 }: Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children' | 'aria-label' | 'title'> & {
   instrument?: boolean
   icon: LucideIcon
   label: string
+  /** O começo do nome, que é o que cabe embaixo do desenho. O leitor de tela diz o nome todo. */
+  curto?: string
   active?: boolean
   shortcut?: string
   tone?: IconButtonTone
@@ -190,12 +193,13 @@ export function ToolButton({
     return (
       <Instrumento
         {...props}
-        nome={label}
+        nome={curto}
+        aria-label={curto === label ? undefined : label}
         cor={corDoDesenho(Icon)}
         desenho={<Icon />}
         escolhido={active}
         tecla={shortcut}
-        title={shortcut ? `${label} (${shortcut})` : undefined}
+        title={shortcut ? `${label} (${shortcut})` : curto === label ? undefined : label}
       />
     )
   const words = instrument && (presentation?.supports.words ?? false)

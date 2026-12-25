@@ -934,12 +934,14 @@ export const COPY = {
     layerNamePrefix: 'Camada',
     // Ferramentas novas do mapa (MapperMate)
     autoExpand: 'Crescer o mapa pintando na borda',
+    autoExpandShort: 'Crescer o mapa',
     autoExpandLimit: 'O mapa chegou ao tamanho máximo!',
     stampBlock: (cols: number, rows: number) => `Bloco de ${cols} × ${rows} peças`,
     stampClear: 'Voltar para uma peça só',
     copyPiece: 'Copiar pedaço',
     clearPiece: 'Apagar pedaço',
     showCollision: 'Ver as colisões do mapa',
+    showCollisionShort: 'Ver as colisões',
     statusSize: (cols: number, rows: number) => `${cols} colunas × ${rows} linhas`,
     statusCell: (col: number, row: number) => `Coluna ${col} · Linha ${row}`,
     /** A casa no jeito do Construtor: linha em letra, coluna em número ("Linha D, coluna 5"). */

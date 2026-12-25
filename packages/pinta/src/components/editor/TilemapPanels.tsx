@@ -299,6 +299,7 @@ export function TilemapToolbar({
                   tone="quiet"
                   icon={Maximize}
                   label={COPY.tiles.autoExpand}
+                  curto={COPY.tiles.autoExpandShort}
                   active={autoExpand}
                   onClick={onToggleAutoExpand}
                 />
@@ -314,6 +315,7 @@ export function TilemapToolbar({
             tone="quiet"
             icon={BrickWall}
             label={COPY.tiles.showCollision}
+            curto={COPY.tiles.showCollisionShort}
             active={showCollision}
             onClick={onToggleCollision}
           />
