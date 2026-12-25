@@ -1,9 +1,10 @@
 import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
-import { Botao, usePecasDoKids } from '@sistemazero/ui/kids'
+import { Botao, usePainelAberto, usePecasDoKids } from '@sistemazero/ui/kids'
 import { type JSX, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Button } from '#ui'
 import { captureProjectStorageScope } from '../../state/projectStorageRuntime'
 import { useProjectStore } from '../../state/projectStore'
+import { useUIStore } from '../../state/uiStore'
 import { useStudioConfig } from '../../studio/config'
 import { useT } from '../../studio/i18n'
 
@@ -83,6 +84,10 @@ export function FirstStepsTour(): JSX.Element | null {
   const [step, setStep] = useState<number | null>(null)
   const [place, setPlace] = useState<{ top: number; left: number } | null>(null)
   const bubble = useRef<HTMLDivElement>(null)
+  // A missão, a ajuda ou "Mais opções" aberta: o balão espera o painel fechar, no mesmo passo.
+  const painel = usePainelAberto()
+  const opcoes = useUIStore((s) => s.maisOpcoes)
+  const espera = painel || opcoes
 
   useEffect(() => {
     // Deixou de valer no meio (foi para o código, outro projeto): o balão sai sem marcar.
@@ -97,7 +102,7 @@ export function FirstStepsTour(): JSX.Element | null {
   }, [enabled, eligible])
 
   useLayoutEffect(() => {
-    if (step === null) return
+    if (step === null || espera) return
     const current = steps[step]
     if (!current) return
     const measure = () => {
@@ -146,9 +151,9 @@ export function FirstStepsTour(): JSX.Element | null {
       window.removeEventListener('resize', measure)
       clearTimeout(late)
     }
-  }, [step, steps])
+  }, [step, steps, espera])
 
-  if (step === null) return null
+  if (step === null || espera) return null
   const current = steps[step]
   if (!current) return null
   const last = step === steps.length - 1

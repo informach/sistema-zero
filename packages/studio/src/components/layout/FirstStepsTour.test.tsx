@@ -31,7 +31,10 @@ function mount(tour: boolean, explorador = false, kids = false) {
     </StudioStoresContext.Provider>
   )
   const passeio = <FirstStepsTour />
-  return render(wrap(kids ? <PecasDoKids>{passeio}</PecasDoKids> : passeio))
+  return {
+    ...render(wrap(kids ? <PecasDoKids>{passeio}</PecasDoKids> : passeio)),
+    ui: stores.ui,
+  }
 }
 
 const wait = (ms: number) => act(() => new Promise((resolve) => setTimeout(resolve, ms)))
@@ -65,6 +68,16 @@ describe('FirstStepsTour', () => {
     expect(botoes()).toEqual(['Começar!'])
     fireEvent.click(screen.getByRole('button', { name: 'Começar!' }))
     expect(screen.queryByRole('dialog') === null).toBe(true)
+  })
+
+  it('com um painel aberto o balão espera, e volta no mesmo passo quando ele fecha', async () => {
+    const { ui } = mount(true, true, true)
+    act(() => ui.setState({ maisOpcoes: true }))
+    await wait(1400)
+    const balao = () => screen.queryByRole('dialog', { name: 'Primeiros passos' })
+    expect(balao() === null).toBe(true)
+    act(() => ui.setState({ maisOpcoes: false }))
+    expect(balao()?.textContent).toContain('1 de 2')
   })
 
   it('na mesa vazia do Explorador, o balão fica embaixo do "Começar" tracejado', async () => {
