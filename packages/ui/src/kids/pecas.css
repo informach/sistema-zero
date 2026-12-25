@@ -3117,6 +3117,11 @@
   }
 
   /* ── Janela ── */
+  /* A janela fica por cima de tudo sem `z-index`. Este é para a barra que divide as colunas da aula:
+     ela ouve o toque na página inteira e só o devolve a quem declara estar acima dela. */
+  dialog:modal {
+    z-index: 1000;
+  }
   .kz-janela {
     width: min(var(--fx-janela), 100vw - 1.75rem);
     max-width: none;
