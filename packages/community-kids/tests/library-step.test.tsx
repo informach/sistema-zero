@@ -1,7 +1,13 @@
-import { describe, expect, test } from 'bun:test'
+import { afterEach, describe, expect, test } from 'bun:test'
+import type { AgeBand } from '@sistemazero/core/age-bands'
 import type { LearnerTrackItemView } from '@sistemazero/core/band-tracks'
-import { renderToStaticMarkup } from 'react-dom/server'
+import { cleanup, render, screen } from '@testing-library/react'
 import { LibraryStep } from '../src/components/kids/band-tracks/library-step'
+import { naFaixa } from './support/plataforma'
+import { fingirNavegacao } from './support/rota'
+
+await fingirNavegacao({})
+afterEach(cleanup)
 
 /** A etapa biblioteca inteira aberta (Marco B, prancha XX-3). */
 const TRACK = '2f0edb77-053e-4ec2-9f9e-eb9d74a286a3'
@@ -29,32 +35,36 @@ const item: LearnerTrackItemView = {
   },
 }
 
+const tela = (faixa: AgeBand, o = item) =>
+  render(<LibraryStep trackId={TRACK} trackName="Criação de Jogos" item={o} faixa={faixa} />, {
+    wrapper: naFaixa(faixa),
+  })
+
 describe('a etapa biblioteca inteira', () => {
-  test('o andamento, a ordem, os estados e a volta para a trilha', () => {
-    const html = renderToStaticMarkup(
-      <LibraryStep trackId={TRACK} trackName="Criação de Jogos" item={item} look="faixa" />,
-    )
-    expect(html).toContain('Biblioteca inteira')
-    expect(html).toContain('3 atividades · 1 feita')
-    expect(html.indexOf('Contar moedas')).toBeLessThan(html.indexOf('Placar na tela'))
-    expect(html).toContain('Feita')
-    expect(html).toContain('Começar: Placar na tela')
-    expect(html).toContain('Ainda não')
-    expect(html).toContain(`href="/trilhas/${TRACK}"`)
-    expect(html).toContain('Fechar e voltar à trilha')
-    expect(html).toContain(`de=trilha-${TRACK}`)
+  test('o andamento, a ordem, o botão da atividade de agora e a volta para a trilha', () => {
+    tela('construtor')
+    expect(screen.getByRole('heading', { level: 1, name: 'Regras de jogo' })).toBeDefined()
+    expect(screen.getByRole('progressbar', { name: '3 atividades · 1 feita' })).toBeDefined()
+    expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual([
+      'Contar moedas',
+      'Placar na tela',
+      'Tempo acabando',
+    ])
+    expect(screen.getByText('Feita')).toBeDefined()
+    const deAgora = screen.getByRole('link', { name: 'Começar: Placar na tela' })
+    expect(deAgora.getAttribute('href')).toContain(`de=trilha-${TRACK}`)
+    // Só a de agora é amarela; a feita e a seguinte também abrem.
+    expect(document.querySelectorAll('.kz-botao--seguir')).toHaveLength(1)
+    expect(deAgora.className).toContain('kz-botao--seguir')
+    expect(screen.getByRole('link', { name: 'Fazer de novo: Contar moedas' })).toBeDefined()
+    expect(screen.getByRole('link', { name: 'Começar: Tempo acabando' })).toBeDefined()
+    expect(
+      screen.getByRole('link', { name: 'Voltar à trilha Criação de Jogos' }).getAttribute('href'),
+    ).toBe(`/trilhas/${TRACK}`)
   })
 
   test('sem a biblioteca, nada', () => {
-    expect(
-      renderToStaticMarkup(
-        <LibraryStep
-          trackId={TRACK}
-          trackName="Criação de Jogos"
-          item={{ ...item, library: null }}
-          look="kids"
-        />,
-      ),
-    ).toBe('')
+    tela('construtor', { ...item, library: null })
+    expect(screen.queryByRole('heading')).toBeNull()
   })
 })

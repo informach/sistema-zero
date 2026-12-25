@@ -5,7 +5,6 @@ import { mapaDeComputacao } from '@/components/kids/computacao/catalogo'
 import { temMapaDoExplorador } from '@/components/kids/explorador/mapa-da-etapa'
 import { KidsBand } from '@/components/kids/kids-band'
 import { libraryActivityHref } from '@/lib/band-tracks'
-import { bandTheme, bandVisual } from '@/lib/band-visual'
 import { bandTrackReadonly } from '@/server/members'
 import { getKidsPlatformContext } from '@/server/platform-context'
 import { getSession } from '@/server/session'
@@ -52,15 +51,14 @@ export default async function EtapaBibliotecaPage({
   // No Explorador, Matemática e Educação financeira abrem o mesmo mapa da página Bibliotecas.
   if (platform.presentationBand === 'explorador' && temMapaDoExplorador(activities))
     return <LibraryActivities subjectKey={session.id} libraryId={libraryId} trilhaId={track.id} />
-  const look =
-    bandTheme(platform.presentationBand) === 'arquiteto'
-      ? 'arquiteto'
-      : bandVisual(platform.presentationBand)
-        ? 'faixa'
-        : 'kids'
   return (
-    <KidsBand tone="creme" innerClassName="flex flex-col gap-6">
-      <LibraryStep trackId={track.id} trackName={track.name} item={item} look={look} />
+    <KidsBand tone="creme" innerClassName="flex flex-col gap-(--fx-vao)">
+      <LibraryStep
+        trackId={track.id}
+        trackName={track.name}
+        item={item}
+        faixa={platform.presentationBand ?? track.ageBand}
+      />
     </KidsBand>
   )
 }

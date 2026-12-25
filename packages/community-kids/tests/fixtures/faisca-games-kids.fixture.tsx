@@ -402,7 +402,7 @@ test('Aprender abre a mesma trilha de 13 jogos com progresso, revisão e volta �
     <LibraryStep
       trackId={trackId}
       trackName="Matemática"
-      look="faixa"
+      faixa="faisca"
       item={{
         kind: 'library',
         id: PLAYER_IDS.library,
