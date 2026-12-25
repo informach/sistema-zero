@@ -23,7 +23,6 @@ import { Providers } from '../../src/components/providers'
 import { bandName, nomeCurtoDaTrilha } from '../../src/lib/band-tracks'
 import { desafioDaTrilha, rotuloDaTrilha } from '../../src/lib/trilha'
 import type { ChallengeMeView, GamificationMeView } from '../../src/lib/types'
-import { Aula, PedacoDaAula, servidorDaAula } from './jornada-aula'
 import {
   type CenaDoInicio,
   dadosDoAprender,
@@ -145,11 +144,6 @@ const TELAS: Record<string, () => ReactNode> = {
   'curso-nao-abre': () => (
     <CursoNaoAbre voltar={{ href: '/trilhas', label: 'Voltar para Aprender' }} />
   ),
-  aula: () => <Aula faixa={faixa} cena={cena} />,
-  quiz: () => <PedacoDaAula faixa={faixa} tela={tela} cena={cena} />,
-  certificado: () => <PedacoDaAula faixa={faixa} tela={tela} cena={cena} />,
-  lista: () => <PedacoDaAula faixa={faixa} tela={tela} cena={cena} />,
-  retomada: () => <PedacoDaAula faixa={faixa} tela={tela} cena={cena} />,
   'aula-trancada': () => (
     <AulaTrancada
       curso={{ href: '/cursos/guarda-estrelas', titulo: 'Guarda-estrelas', capa: null }}
@@ -171,10 +165,18 @@ const router = {
 }
 const root = document.getElementById('root')
 if (!root) throw Error('Missing visual qualification root')
+// A aula inclui os jogadores das bibliotecas. Nenhuma outra página precisa carregar esse pacote.
+const naAula = ['aula', 'quiz', 'certificado', 'lista', 'retomada'].includes(tela)
+if (naAula) {
+  const { Aula, PedacoDaAula, servidorDaAula } = await import('./jornada-aula')
+  servidorDaAula(cena)
+  TELAS[tela] =
+    tela === 'aula'
+      ? () => <Aula faixa={faixa} cena={cena} />
+      : () => <PedacoDaAula faixa={faixa} tela={tela} cena={cena} />
+}
 const montar = TELAS[tela]
 if (!montar) throw Error(`Tela desconhecida: ${tela}`)
-const naAula = ['aula', 'quiz', 'certificado', 'lista', 'retomada'].includes(tela)
-if (naAula) servidorDaAula(cena)
 // A faixa na raiz, como o menu faz no app: o CSS comum das faixas depende dela.
 document.documentElement.dataset.szFaixaPlataforma = faixa
 
