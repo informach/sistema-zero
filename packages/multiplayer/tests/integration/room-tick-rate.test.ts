@@ -5,7 +5,6 @@ import { join } from 'node:path'
 import { MULTIPLAYER_LIMITS_V1 as limits } from '@sistemazero/core/multiplayer'
 import { ROOM_CLIENT_MESSAGES } from '@sistemazero/multiplayer-client/room-protocol'
 import race2d from '../../../multiplayer-sim/tests/fixtures/2d-race.json'
-import type { RoomRuntimeStore } from '../../src/application/rooms/room-runtime.store'
 import type { CheckpointBlobStore } from '../../src/domain/ports/checkpoint-blob-store.port'
 import { FileCheckpointStore } from '../../src/infrastructure/storage/file-checkpoint-store'
 import { dbTest } from '../helpers/db-test'
@@ -27,9 +26,10 @@ import {
  * depois da MP-58 (o `setInterval` do tick somava ao período o atraso de cada disparo do laço de
  * eventos, ~4 ms na staging). Aqui a sala roda com o servidor, o kernel e o banco de verdade, no
  * relógio real, com o laço de eventos ocupado ao lado e duas pessoas mexendo: ela tem de andar a 30 Hz
- * e o controle tem de voltar no estado confirmado em poucos ticks. O segundo caso deixa o diário e o
- * armazenamento lentos (100 ms por gravação): se o tick voltar a esperar a gravação durável, o ritmo
- * cai (no código de f1c4a78c8d este caso mediu 2,8 Hz).
+ * e o controle tem de voltar no estado confirmado em poucos ticks. A sala é durável (diário com a
+ * cauda no banco, checkpoints no armazenamento), como na staging. O segundo caso deixa o
+ * armazenamento lento (100 ms por gravação): se o tick voltar a esperar a gravação durável no
+ * armazenamento, o ritmo cai (no código de f1c4a78c8d, com o diário no armazenamento, 2,8 Hz).
  *
  * As regras são as da corrida 2D, de onde vem o projeto do laboratório (`familyRules` do Estúdio
  * muda só modo, fase e entrada).
@@ -60,23 +60,6 @@ function busyEventLoop(blockMs: number, everyMs: number) {
   stops.push(() => clearInterval(timer))
 }
 
-/** O diário (a cauda no banco) mais lento: cada gravação espera `ms` antes de ir ao banco. */
-function slowJournal(ms: number) {
-  return (store: RoomRuntimeStore): RoomRuntimeStore =>
-    new Proxy(store, {
-      get: (target, property, receiver) => {
-        const value = Reflect.get(target, property, receiver)
-        if (typeof value !== 'function') return value
-        // Sempre no objeto de verdade: os campos privados do store não existem no Proxy.
-        if (property !== 'appendJournal') return value.bind(target)
-        return async (...args: unknown[]) => {
-          await Bun.sleep(ms)
-          return value.apply(target, args)
-        }
-      },
-    })
-}
-
 /**
  * O armazenamento privado (o R2) lento: cada gravação espera `ms`. Antes da MP-58 o lote do diário
  * ia ao armazenamento; depois, só o checkpoint (fora do caminho do tick).
@@ -98,13 +81,17 @@ class SlowBlobs implements CheckpointBlobStore {
   }
 }
 
-async function slowStorage(ms: number) {
+/**
+ * O armazenamento privado da sala (o R2 na staging), num diretório só do teste: com ele a sala é
+ * durável (diário com a cauda no banco e checkpoints no armazenamento), como na staging. Sem
+ * armazenamento a sala seria volátil e nada esperaria o diário. `ms`: cada gravação no armazenamento
+ * espera isso antes (o R2 visto da staging).
+ */
+async function durableStorage(ms = 0) {
   const dir = await mkdtemp(join(tmpdir(), 'mp-ritmo-'))
   stops.push(() => void rm(dir, { recursive: true, force: true }))
-  return {
-    checkpoints: new SlowBlobs(new FileCheckpointStore(dir), ms),
-    wrapRuntimeStore: slowJournal(ms),
-  }
+  const files = new FileCheckpointStore(dir)
+  return { checkpoints: ms > 0 ? new SlowBlobs(files, ms) : files }
 }
 
 async function playingRoom(options: Parameters<typeof startRooms>[0] = {}) {
@@ -221,7 +208,7 @@ dbTest(
   async () => {
     // 8 ms síncronos a cada 8 ms do relógio: metade do tempo o laço está ocupado.
     busyEventLoop(8, 8)
-    const players = await playingRoom()
+    const players = await playingRoom(await durableStorage())
     const result = await measure(players)
     report('laço ocupado', result)
     expect(result.unanswered).toBe(0)
@@ -238,22 +225,22 @@ dbTest(
 )
 
 dbTest(
-  'diário e armazenamento lentos (100 ms por gravação) e laço ocupado: a sala continua a 30 Hz',
+  'armazenamento lento (100 ms por gravação, o R2) e laço ocupado: a sala continua a 30 Hz',
   async () => {
-    const journalMs = 100
     busyEventLoop(8, 8)
-    const players = await playingRoom(await slowStorage(journalMs))
+    const players = await playingRoom(await durableStorage(100))
     const result = await measure(players)
-    report('diário e armazenamento de 100 ms', result)
+    report('armazenamento de 100 ms', result)
     expect(result.unanswered).toBe(0)
-    // A gravação em grupo (MP-58): o tick não espera o banco; antes, a sala andava no ritmo dele.
+    // A cauda do diário vai ao banco; o armazenamento recebe só os checkpoints, fora do caminho do
+    // tick (MP-58). Se o tick voltar a esperar o armazenamento, o ritmo e o controle desabam (no
+    // código de f1c4a78c8d, o diário no armazenamento a 100 ms deu 2,8 Hz).
     for (const rate of result.rates) {
       expect(rate).toBeGreaterThanOrEqual(limits.authoritativeHz * 0.98)
       expect(rate).toBeLessThanOrEqual(limits.authoritativeHz * 1.02)
     }
-    // O estado espera a gravação em voo e a dele: até duas gravações e poucos ticks.
-    expect(percentile(result.latencies, 50)).toBeLessThanOrEqual(2 * journalMs + 3 * TICK_MS)
-    expect(percentile(result.latencies, 95)).toBeLessThanOrEqual(2 * journalMs + 5 * TICK_MS)
+    expect(percentile(result.latencies, 50)).toBeLessThanOrEqual(3 * TICK_MS)
+    expect(percentile(result.latencies, 95)).toBeLessThanOrEqual(5 * TICK_MS)
   },
   90_000,
 )
