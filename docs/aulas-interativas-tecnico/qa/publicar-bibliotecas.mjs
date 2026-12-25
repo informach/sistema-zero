@@ -5,6 +5,8 @@
  *   python docs/aulas-interativas-tecnico/qa/arquivos-para-publicar.py <sha publicado> > lista.json
  *   node docs/aulas-interativas-tecnico/qa/publicar-bibliotecas.mjs lista.json resumo.json andamento.json [biblioteca ...]
  *
+ * Com `SO_PREVIA=1` nada é gravado: só pergunta ao Admin o que cada arquivo mudaria e onde há conflito.
+ *
  * `resumo.json`: { "geral": "...", "criterio": "..." }, com a verdade sobre a conferência.
  * O Chrome logado precisa ter a porta de depuração (padrão 9333). O roteiro abre uma aba nova, usa só
  * ela para o `fetch` e a fecha no fim; as outras abas e a senha ficam com a pessoa. Os relógios rodam
@@ -106,8 +108,31 @@ const chamar = comRitmo(async (caminho, metodo, corpo) => {
 const conta = {}
 const anotar = () => writeFileSync(andamento, JSON.stringify(conta, null, 1))
 const relogio = setInterval(anotar, 5000)
+/** O que cada arquivo mudaria, sem aplicar: quantas atividades por situação e os conflitos. */
+async function soPrevia() {
+  conta.arquivos = []
+  for (const manifest of manifestos) {
+    const arquivo = { biblioteca: manifest.library.slug, atividades: manifest.activities.length }
+    conta.arquivos.push(arquivo)
+    try {
+      const previa = await chamar('/manifests/preview', 'POST', { manifest, targetLibraryId: null })
+      arquivo.nome = previa.library.status
+      arquivo.itens = Object.fromEntries(
+        Object.entries(Object.groupBy(previa.items, (i) => i.status)).map(([s, i]) => [
+          s,
+          i.length,
+        ]),
+      )
+      const conflitos = [previa.library, ...previa.items].filter((i) => i.status === 'conflict')
+      if (conflitos.length) arquivo.conflitos = conflitos.map((c) => `${c.key}: ${c.reason ?? ''}`)
+    } catch (e) {
+      arquivo.erro = String(e.message ?? e)
+    }
+  }
+}
 try {
-  await publicarTudo({ manifestos, resumo, chamar, conta })
+  if (process.env.SO_PREVIA) await soPrevia()
+  else await publicarTudo({ manifestos, resumo, chamar, conta })
 } catch (e) {
   conta.parou = String(e.message ?? e)
   process.exitCode = 1
@@ -116,4 +141,7 @@ try {
   anotar()
   await aba.fechar()
 }
-console.log(JSON.stringify({ ...conta, falhas: conta.falhas?.length }), conta.falhas?.slice(0, 5))
+console.log(
+  JSON.stringify({ ...conta, arquivos: conta.arquivos?.length, falhas: conta.falhas?.length }),
+  conta.falhas?.slice(0, 5) ?? '',
+)
