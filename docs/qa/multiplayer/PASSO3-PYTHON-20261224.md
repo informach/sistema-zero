@@ -99,9 +99,25 @@ O harness comum roda nos cinco motores Python os cenários `reconexao` (sair e v
   aqui: o servidor de provas do Python exige Bun 1.4 no Windows e a pilha online sobe Postgres e
   Redis. A reconexão LOCAL (sair e voltar no ponto seguro) está provada nos cinco motores pelo
   harness.
+- **Erro solto ao trocar de motor (intermitente, achado pelo ensaio novo).** Na run 51753717716
+  (tentativa 2), uma vez no Chromium, a troca de motor do laboratório do pygame-ce terminou com um
+  erro sem dono na página: "Canal de arquivos Python encerrado.". É a frase do canal de arquivos do
+  boot Python (`bootResourceBroker.ts` no anfitrião, `bootResourceReader.ts` no quadro): quando as
+  telas fecham enquanto um quadro ainda carrega o Pyodide, o leitor rejeita os pedidos pendentes e
+  um deles fica sem quem espere (o carregador do Pyodide pede arquivos em paralelo). Nas runs
+  51721062020 e na tentativa 3 da run 51753717716 o mesmo teste passou nos três navegadores. A correção mexe no quadro
+  da distribuição Python (muda os artefatos da release e o perfil de validação), então ficou
+  registrada aqui, com o ensaio que a pega, para a frente do runtime Python.
 - **MP-30, 42 e 43**: a release `2026-12-24-multiplayer-raylib-1` e o deploy do Worker são da dona.
 - **Toque em aparelho real e conferência logada**: aparelhos e conta de teste (MP-57).
 
 ## Prova no CI
 
-Preenchido com a run final.
+- `885acc52fb` (origin/staging `f1c4a78c8d` juntada): run 51753717716 verde. Tentativa 1: o
+  checkout do job `multiplayer-kernel` travou 20 min no GitHub (cancelado pelo prazo), e todos os
+  jobs que leem o kernel caíram sem rodar; tentativa 2 (só os que falharam): tudo verde menos o
+  `multiplayer-python-browser` (o erro solto intermitente acima); tentativa 3 (só esse job): verde.
+- Versões anteriores: run 51721062020 (`0d24231f2d`) verde em tudo menos o `ci-pacotes`, pelo teste
+  de data do `referrals` (`gift-audience.test.ts`, validade de 7 dias virando 2027), que reprovou
+  igual na staging (run 51705010938) e já não reprova na staging juntada.
+- Versão final, com a MP-58 da staging juntada (`3b6c63595c`): ver o relatório da entrega.
