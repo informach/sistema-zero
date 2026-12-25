@@ -32,7 +32,11 @@ import type { ServerPythonParser } from '../../../python/language/serverSyntaxEr
 import { prepareEditableStudioProject } from '../../../state/editableProjectValidation'
 import type { World3dPublishedMap } from '../../world-3d/multiplayerMap'
 import type { World3dCollisionMapExport } from '../../world-3d/runtimeContract'
-import { compileMultiplayerProject, MultiplayerWorldCaptureFailure } from '../compiler'
+import {
+  compileMultiplayerProject,
+  isWorldBudgetRefusal,
+  MultiplayerWorldCaptureFailure,
+} from '../compiler'
 import {
   isLabPythonEngine,
   LabProblem,
@@ -92,7 +96,14 @@ export type SavedProjectRules =
     }
   | {
       readonly ok: false
-      readonly reason: 'document' | 'engine' | 'python' | 'rules'
+      readonly reason: 'document' | 'engine' | 'python'
+      readonly detail?: string
+    }
+  | {
+      readonly ok: false
+      readonly reason: 'rules'
+      /** MP-38: o mundo passou do orçamento da partida; a tela mostra a frase com a sugestão. */
+      readonly hint?: 'world-budget'
       readonly detail?: string
     }
   | {
@@ -201,6 +212,7 @@ export async function compileSavedMultiplayerProject(
     return {
       ok: false,
       reason: 'rules',
+      ...(isWorldBudgetRefusal(result.diagnostics) ? { hint: 'world-budget' as const } : {}),
       detail: result.diagnostics.map((item) => item.message).join(' '),
     }
   return {

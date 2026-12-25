@@ -119,6 +119,8 @@ export interface KitWindowOptions {
   readonly multiplayerBootstrap?: object
   /** Outra cópia do runtime individual (a do projeto Pro, no alvo `pro` do harness). */
   readonly runtime?: string
+  /** Um aparelho de toque (`pointer: coarse`): o mundo desenha o próprio joystick. */
+  readonly coarse?: boolean
 }
 
 export function createKitWindow(options: KitWindowOptions = {}): KitWindow {
@@ -159,7 +161,11 @@ export function createKitWindow(options: KitWindowOptions = {}): KitWindow {
     innerHeight: 720,
     addEventListener: add,
     removeEventListener: remove,
-    matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }),
+    matchMedia: (query: string) => ({
+      matches: options.coarse === true && query === '(pointer: coarse)',
+      addEventListener() {},
+      removeEventListener() {},
+    }),
     localStorage: {
       getItem: (key: string) => storage.get(key) ?? null,
       setItem: (key: string, value: string) => storage.set(key, String(value)),

@@ -94,6 +94,8 @@ describe('adaptador da sala online do laboratório (BFF do app)', () => {
     // Recusa nunca traz prazo para repetir (só o 202 da preparação); dica fora da forma não vale.
     for (const error of [
       { code: 'RULES_INVALID', hint: 'world-pending' },
+      // MP-38: o mundo grande demais tem a própria frase.
+      { code: 'RULES_INVALID', hint: 'world-budget' },
       { code: 'OWNERSHIP_UNRESOLVED', hint: 'outra', retryAfterMs: 3_000 },
     ]) {
       const refused = await createMultiplayerOnlineAdapter(
@@ -102,7 +104,7 @@ describe('adaptador da sala online do laboratório (BFF do app)', () => {
         .createRoom({ projectId: 'p1', idempotencyKey: 'sala-1', signal: signal() })
         .catch((reason) => reason)
       expect(refused.retryAfterMs).toBeUndefined()
-      expect(refused.hint).toBe(error.hint === 'world-pending' ? 'world-pending' : undefined)
+      expect(refused.hint).toBe(error.hint === 'outra' ? undefined : error.hint)
     }
   })
 

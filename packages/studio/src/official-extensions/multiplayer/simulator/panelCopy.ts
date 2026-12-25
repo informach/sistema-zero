@@ -106,6 +106,8 @@ const ptBR = {
     'O mundo do projeto não terminou de se montar antes de a partida começar. O mundo precisa ficar pronto antes dos comandos da partida, e esses comandos ficam no arquivo principal (script.js). Seu projeto foi preservado.',
   'lab.problem.page':
     'Este projeto tem código na página (index.html), que ainda não abre a partida com quatro jogadores neste motor. Seu projeto foi preservado.',
+  'lab.problem.world-budget':
+    'O mundo ficou grande demais para jogar junto. {sugestao} Seu projeto foi preservado.',
   'lab.problem.failed': 'A partida de teste parou. Seu projeto foi preservado.',
   'online.title': 'Sala online da equipe',
   'online.intro':
@@ -171,6 +173,8 @@ const ptBR = {
     'O servidor não conseguiu montar o mundo do projeto para conferir o mapa da partida. Tente de novo daqui a pouco. Seu projeto foi preservado.',
   'online.problem.page':
     'Este projeto tem código na página (index.html), que ainda não abre a sala online neste motor. Seu projeto foi preservado.',
+  'online.problem.world-budget':
+    'O mundo tem coisas demais para jogar junto. Tire algumas árvores, casas ou objetos da parte mais cheia do mundo, ou use um mundo menor. Depois salve e abra a sala de novo. Seu projeto foi preservado.',
   'online.problem.python-runtime':
     'O ambiente Python deste projeto ainda não abre a sala online. Seu projeto foi preservado.',
   'online.problem.loading': 'O editor ainda está carregando. Tente de novo em alguns segundos.',
@@ -323,6 +327,8 @@ const en: Record<SimulatorCopyKey, string> = {
     'The project world did not finish building before the match started. The world must be ready before the match commands, and those commands belong in the main file (script.js). Your project was kept.',
   'lab.problem.page':
     'This project has code in the page (index.html), which does not open the four-player match in this engine yet. Your project was kept.',
+  'lab.problem.world-budget':
+    'The world got too big to play together. {sugestao} Your project was kept.',
   'lab.problem.failed': 'The test match stopped. Your project was kept.',
   'online.title': 'Team online room',
   'online.intro':
@@ -391,6 +397,8 @@ const en: Record<SimulatorCopyKey, string> = {
     'The server could not build the project world to check the match map. Try again in a little while. Your project was kept.',
   'online.problem.page':
     'This project has code in the page (index.html), which does not open the online room in this engine yet. Your project was kept.',
+  'online.problem.world-budget':
+    'The world has too many things to play together. Remove some trees, houses or objects from the busiest part of the world, or use a smaller world. Then save and open the room again. Your project was kept.',
   'online.problem.python-runtime':
     'The Python environment of this project does not open the online room yet. Your project was kept.',
   'online.problem.loading': 'The editor is still loading. Try again in a few seconds.',

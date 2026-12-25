@@ -19,9 +19,11 @@ import {
   captureBridgeContext,
   observeBridgePromise,
 } from '@sistemazero/multiplayer-client/bridge'
+import type { EngineTouchSource } from '../adapters/engineTouchInput'
 import type { NativeReplicaSession } from '../adapters/nativeReplicaSession'
 import { receiveMultiplayerFrame } from '../bridge/window'
 import { type SimulatorControls, simulatorControls } from '../simulator/rulesControls'
+import { createEngineTouchControls } from './engineTouchControls'
 import type { Game2dMultiplayerPreludeData } from './game2dBootstrap'
 
 /** Os mesmos dados preparados dos outros motores; os controles saem das regras validadas aqui. */
@@ -31,7 +33,7 @@ export interface ModuleEngineKeyboardLike {
   readonly code?: unknown
   readonly repeat?: unknown
 }
-export interface ModuleEngineEventTarget {
+export interface ModuleEngineEventTarget extends EngineTouchSource {
   addEventListener(type: string, listener: (event: ModuleEngineKeyboardLike) => void): void
   removeEventListener(type: string, listener: (event: ModuleEngineKeyboardLike) => void): void
 }
@@ -59,6 +61,8 @@ export interface ModuleEngineSessionInput<Native> {
   readonly appearance: readonly ModuleEngineReplicaAppearance[]
   readonly controls: SimulatorControls
   readonly hud: (text: string) => void
+  /** Liga a superfície de toque só com o personagem da vaga sob controle (MP-36 a MP-38). */
+  readonly onControlsActive: (active: boolean) => void
 }
 
 /** A linha de cada motor em módulo. */
@@ -166,7 +170,10 @@ export function installModuleEngineBootstrap<Native>(
     wrapped: EventListener
   }[] = []
   const splice = Array.prototype.splice
+  // O toque de quem hospeda (MP-36 a MP-38): só intenções limitadas, nunca teclado sintético.
+  const touchControls = createEngineTouchControls(scope)
   const events: ModuleEngineEventTarget = {
+    subscribeControls: touchControls.subscribeControls,
     addEventListener(type, listener) {
       const wrapped: EventListener = (event) => {
         let code: unknown, repeat: unknown
@@ -234,7 +241,11 @@ export function installModuleEngineBootstrap<Native>(
     try {
       owner?.dispose()
     } finally {
-      removeHud()
+      try {
+        touchControls.dispose()
+      } finally {
+        removeHud()
+      }
     }
   }
   function fail(error: unknown) {
@@ -317,6 +328,7 @@ export function installModuleEngineBootstrap<Native>(
             appearance,
             controls,
             hud,
+            onControlsActive: touchControls.setEnabled,
           },
           data.engineData,
         )

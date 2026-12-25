@@ -8,6 +8,7 @@ import type {
 } from '@sistemazero/multiplayer-client/host'
 import type { RoomInfoMessage } from '@sistemazero/multiplayer-client/room-protocol'
 import { confirmedSnapshot } from '../../../../../multiplayer-client/tests/support/host-fixture'
+import { simulatorCopy } from '../simulator/panelCopy'
 import {
   createOnlineLabSession,
   type OnlineLabDeps,
@@ -781,6 +782,20 @@ describe('laboratório online no editor (só a equipe): abrir, entrar, jogar e r
     const third = createOnlineLabSession(refused.deps)
     await third.open()
     expect(third.state).toMatchObject({ phase: 'failed', problem: { code: 'world-pending' } })
+
+    // MP-38: o mundo grande demais chega com a frase de simplificar, não a dos blocos de regra.
+    const budget = rig({
+      online: {
+        ...rig().deps.online,
+        createRoom: async () => {
+          throw Object.assign(new OnlineRoomRefusal('RULES_INVALID'), { hint: 'world-budget' })
+        },
+      },
+    })
+    const fourth = createOnlineLabSession(budget.deps)
+    await fourth.open()
+    expect(fourth.state).toMatchObject({ phase: 'failed', problem: { code: 'world-budget' } })
+    expect(simulatorCopy()('online.problem.world-budget')).toContain('Tire algumas árvores')
   })
 
   test('o jogo da sala leva os dados do motor (o mapa publicado do Mundo 3D) à tela', async () => {

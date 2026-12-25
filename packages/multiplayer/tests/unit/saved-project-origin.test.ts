@@ -202,6 +202,21 @@ describe('origem "projeto salvo": a cópia selada, conferida e compilada no serv
     }
   })
 
+  test('MP-38: o mundo grande demais recusa a sala com a dica da frase de simplificar', async () => {
+    const artifacts = new SavedProjectArtifacts()
+    const crowded = {
+      ...flatWorld3dMap(),
+      colliders: Array.from({ length: 600 }, (_, i) => ({ x: i / 100, z: 4, r: 0.3, ground: 0 })),
+    }
+    const s = setup({ artifacts, world: async () => crowded })
+    expect(await s.resolver.resolve({ actor: s.actor, origin: s.request, now: now() })).toEqual({
+      ok: false,
+      reason: 'RULES_INVALID',
+      hint: 'world-budget',
+    })
+    expect(artifacts.size).toBe(0)
+  })
+
   test('a cópia de outra pessoa não abre sala, nem com os endereços assinados', async () => {
     const s = setup({ sealedFor: randomUUID() })
     expect(await s.resolver.resolve({ actor: s.actor, origin: s.request, now: now() })).toEqual({

@@ -50,6 +50,12 @@ import {
   type World3dRuntimeBridge,
 } from '../adapter-runtime-contract'
 import { movementValues, type SimulatorControls } from '../simulator/rulesControls'
+import {
+  ENGINE_TOUCH_MOVE_CODES,
+  type EngineTouchEvent,
+  type EngineTouchSource,
+  engineTouchButtons,
+} from './engineTouchInput'
 import type { Game3dReplicaShape } from './game3dPresentation'
 import { world3dReplicaShapes } from './world3dPresentation'
 
@@ -58,7 +64,8 @@ export interface World3dKeyboardLike {
   readonly repeat?: unknown
   preventDefault?(): void
 }
-export interface World3dEventTarget {
+/** Teclado, perda de foco e visibilidade; o toque chega pela superfície de quem hospeda. */
+export interface World3dEventTarget extends EngineTouchSource {
   addEventListener(type: string, listener: (event: World3dKeyboardLike) => void): void
   removeEventListener(type: string, listener: (event: World3dKeyboardLike) => void): void
 }
@@ -210,6 +217,8 @@ export function createWorld3dRuntimeBridge(options: World3dBridgeOptions): World
   const tools = options.tools ?? []
   const toolActions = new Set(tools.map((tool) => tool.action))
   const buttons = controls.buttons.filter((action) => !toolActions.has(action))
+  /** No toque, o botão de usar a ferramenta vem primeiro quando as regras têm ferramenta. */
+  const touchTool = tools.some((tool) => controls.buttons.includes(tool.action)) ? 1 : 0
   const followMode = options.camera ?? 'follow-own'
   const report =
     options.reportError ??
@@ -247,6 +256,8 @@ export function createWorld3dRuntimeBridge(options: World3dBridgeOptions): World
   const inputListeners = new Set<(input: PlayerInput) => void>()
   const lifecycleListeners = new Set<(event: RuntimeLifecycleEvent) => void>()
   const held = new Set<string>()
+  /** As setas seguradas no toque, à parte do teclado: soltar uma não solta a outra. */
+  const touchHeld = new Set<string>()
   let seq = 0
   let lastDirection = '0,0'
 
@@ -297,7 +308,7 @@ export function createWorld3dRuntimeBridge(options: World3dBridgeOptions): World
     if (paused()) return { x: 0, y: 0 }
     let x = 0
     let y = 0
-    for (const code of held) {
+    for (const code of [...held, ...touchHeld]) {
       const step = MOVE_KEYS[code]
       if (!step) continue
       x += step[0]
@@ -398,6 +409,7 @@ export function createWorld3dRuntimeBridge(options: World3dBridgeOptions): World
   }
   const releaseAll = () => {
     held.clear()
+    touchHeld.clear()
     emitMovement(false)
   }
 
@@ -773,6 +785,43 @@ export function createWorld3dRuntimeBridge(options: World3dBridgeOptions): World
   events.addEventListener('keyup', onKeyUp)
   events.addEventListener('blur', releaseAll)
   events.addEventListener('visibilitychange', releaseAll)
+  /**
+   * Toque (MP-36 a MP-38): o mesmo caminho do teclado. O direcional anda, "pular" é o pulso do
+   * pulo e cada botão é uma ação sem argumento das regras, na mesma ordem das teclas.
+   */
+  const onTouch = ({ control, index, pressed }: EngineTouchEvent) => {
+    if (disposed || (pressed && paused())) return
+    if (control === 'jump') {
+      if (pressed) emitMovement(true)
+      return
+    }
+    if (control === 'button') {
+      if (!pressed) return
+      // Com ferramentas, o primeiro botão usa a ferramenta escolhida (a tecla E).
+      if (index < touchTool) {
+        const tool = tools[personal.tool]
+        if (tool && controls.buttons.includes(tool.action)) emitInput(tool.action, [])
+        return
+      }
+      const action = buttons[index - touchTool]
+      if (index - touchTool < WORLD_3D_BUTTON_KEYS.length && action) emitInput(action, [])
+      return
+    }
+    const code = ENGINE_TOUCH_MOVE_CODES[control]
+    if (pressed) touchHeld.add(code)
+    else touchHeld.delete(code)
+    emitMovement(false)
+  }
+  const stopTouch = events.subscribeControls?.(
+    {
+      movement: controls.movement !== null,
+      jump: controls.movement !== null && controls.movement.arity > controls.movement.axes,
+      buttons: engineTouchButtons(
+        touchTool + Math.min(buttons.length, WORLD_3D_BUTTON_KEYS.length),
+      ),
+    },
+    onTouch,
+  )
   const stopRuntime = api.onLifecycle(onRuntime)
   // Uma cena que já existe é adotada sem aviso: não havia réplica nenhuma.
   scene = api.currentScene()
@@ -1019,6 +1068,7 @@ export function createWorld3dRuntimeBridge(options: World3dBridgeOptions): World
       clean(() => events.removeEventListener('keyup', onKeyUp))
       clean(() => events.removeEventListener('blur', releaseAll))
       clean(() => events.removeEventListener('visibilitychange', releaseAll))
+      clean(() => stopTouch?.())
       replicas.clear()
       byEntity.clear()
       inputListeners.clear()

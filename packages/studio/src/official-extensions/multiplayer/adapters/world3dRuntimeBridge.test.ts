@@ -15,6 +15,7 @@ import {
 } from '../adapter-runtime-contract'
 import { qualifiedKernel } from '../simulator/__tests__/kernel'
 import { simulatorControls } from '../simulator/rulesControls'
+import { touchEvents } from './__fixtures__/engineTouch'
 import { WORLD_3D_APPEARANCE, WORLD_3D_TOOLS } from './__fixtures__/world3d/appearance'
 import {
   createKitWindow,
@@ -25,6 +26,7 @@ import {
 } from './__fixtures__/world3d/kitWindow'
 import { WORLD_3D_SOLO_SOURCE } from './__fixtures__/world3d/project'
 import { compileWorld3dRules, WORLD_3D_REACTIONS } from './__fixtures__/world3d/rules'
+import { engineTouchButtons } from './engineTouchInput'
 import { WORLD_3D_PRESENTATION } from './world3dPresentation'
 import { createWorld3dRuntimeBridge, type World3dRuntimeHost } from './world3dRuntimeBridge'
 
@@ -283,6 +285,82 @@ describe('ponte do Mundo 3D · efeitos', () => {
     expect(window.shakes()).toBe(shakes)
     bridge.presentEffect(effect('teleport', null, 1))
     expect(window.shakes()).toBe(shakes + 1)
+  })
+})
+
+describe('ponte do Mundo 3D · toque (MP-38)', () => {
+  test('o primeiro botão usa a ferramenta; o direcional, o pulo e os outros botões vão pelo teclado', async () => {
+    const { rules, map } = await rulesAndMap()
+    const window = createKitWindow()
+    const touch = touchEvents(window.events)
+    const entry: { window: KitWindow; bridge: World3dRuntimeHost | null } = { window, bridge: null }
+    opened.push(entry)
+    const controls = simulatorControls(rules)
+    const bridge = createWorld3dRuntimeBridge({
+      api: window.api,
+      events: touch.events,
+      rules,
+      map,
+      appearance: WORLD_3D_APPEARANCE,
+      tools: WORLD_3D_TOOLS,
+      reactions: WORLD_3D_REACTIONS,
+      descriptor: WORLD_3D_PRESENTATION,
+      controls,
+      hud: window.hud,
+    })
+    entry.bridge = bridge
+    await window.run()
+    await window.loaded()
+    await settle()
+    const toolActions = new Set(WORLD_3D_TOOLS.map((tool) => tool.action))
+    const others = controls.buttons.filter((action) => !toolActions.has(action))
+    const tool = controls.buttons.some((action) => toolActions.has(action)) ? 1 : 0
+    expect(tool).toBe(1)
+    expect(touch.layout()).toEqual({
+      movement: controls.movement !== null,
+      jump: controls.movement !== null && controls.movement.arity > controls.movement.axes,
+      buttons: engineTouchButtons(tool + Math.min(others.length, 4)),
+    })
+    const inputs: string[] = []
+    bridge.subscribeInput((input) => inputs.push(input.action))
+    touch.press('up')
+    touch.release('up')
+    expect(inputs).toEqual(['move', 'move'])
+    // O primeiro botão usa a ferramenta escolhida (a Picareta), como a tecla E.
+    touch.press('button', 0)
+    touch.release('button', 0)
+    expect(inputs.at(-1)).toBe('quebrar')
+    for (let index = 1; index < touch.layout()!.buttons.length; index++) {
+      touch.press('button', index)
+      touch.release('button', index)
+      expect(inputs.at(-1)).toBe(others[index - 1])
+    }
+    // Na pausa de quem hospeda, o toque não manda nada.
+    window.api.pause()
+    await settle()
+    const count = inputs.length
+    touch.press('left')
+    touch.press('button', 0)
+    expect(inputs).toHaveLength(count)
+    window.api.resume()
+    await settle()
+    bridge.dispose()
+    expect(touch.unsubscribed()).toBe(1)
+  })
+
+  test('no tablet, o joystick do jogo individual some enquanto a partida manda e volta depois', async () => {
+    const { window, bridge } = await world({ coarse: true })
+    const document = window.global('document') as Document
+    const stick = document.querySelector('[aria-label="Controle de direção"]') as HTMLElement | null
+    if (!stick) throw new Error('O mundo não desenhou o joystick do toque.')
+    const jump = document.querySelector('button[aria-label="Pular"]')
+    const parts = [stick, jump?.parentElement as HTMLElement]
+    expect(parts.every(Boolean)).toBe(true)
+    expect(window.api.isLocalPlayerSuspended()).toBe(true)
+    expect(parts.every((part) => part.style.display === 'none')).toBe(true)
+    bridge.dispose()
+    expect(window.api.isLocalPlayerSuspended()).toBe(false)
+    expect(parts.every((part) => part.style.display === '')).toBe(true)
   })
 })
 
