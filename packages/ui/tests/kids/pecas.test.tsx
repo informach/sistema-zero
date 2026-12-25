@@ -562,6 +562,10 @@ describe('as variações do Início', () => {
     expect(lista.startsWith('<ol')).toBe(true)
     expect(lista.match(/<li/g)).toHaveLength(2)
     expect(lista.indexOf('Toque em Dica.')).toBeLessThan(lista.indexOf('Leia a frase.'))
+    expect(lista).not.toContain('data-lado-a-lado')
+    expect(
+      html(<PassoAPasso passos={[{ icone: Lightbulb, cor: 'azul', texto: 'Leia.' }]} ladoALado />),
+    ).toContain('data-lado-a-lado')
   })
 
   test('sem lugar marcado pela ferramenta, o painel da plataforma fica preso no lado da tela', () => {

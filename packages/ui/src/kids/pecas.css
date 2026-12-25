@@ -1065,6 +1065,25 @@
     font-weight: 900;
     line-height: 1.25;
   }
+  @media (min-width: 40rem) {
+    .kz-explicacao[data-lado-a-lado] {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+      gap: calc(var(--fx-vao) * 0.5);
+    }
+    .kz-explicacao[data-lado-a-lado] > .kz-item {
+      display: grid;
+      grid-template-columns: auto auto;
+      place-content: start center;
+      gap: calc(var(--fx-vao) * 0.35) 0.35em;
+      text-align: center;
+    }
+    .kz-explicacao[data-lado-a-lado] > .kz-item > .kz-ladrilho {
+      grid-column: 1 / -1;
+      justify-self: center;
+    }
+  }
   .kz-passos__bola--cheia {
     background: var(--sz-action);
     box-shadow: none;
@@ -4525,6 +4544,10 @@
     margin-block-start: auto;
     padding-block: 0.5rem calc(var(--fx-relevo) + 0.5rem);
     background: var(--sz-card);
+  }
+  /* Dois botões numa linha; o que vem depois deles ocupa a linha inteira. */
+  .kz-montar__pe > :is(.kz-dois, .kz-dois ~ *) {
+    grid-column: 1 / -1;
   }
   .kz-montar__meio {
     display: grid;

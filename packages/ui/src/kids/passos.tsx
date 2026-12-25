@@ -87,10 +87,22 @@ export interface PassoDaExplicacao {
   texto: string
 }
 
-/** Uma explicação curta com todos os passos à vista: o botão de cada um, o número e o que fazer. */
-export function PassoAPasso({ passos }: { passos: readonly PassoDaExplicacao[] }) {
+/**
+ * Uma explicação curta com todos os passos à vista: o botão de cada um, o número e o que fazer.
+ * `ladoALado`: na janela, um cartão por passo; no celular, um embaixo do outro.
+ */
+export function PassoAPasso({
+  passos,
+  ladoALado = false,
+}: {
+  passos: readonly PassoDaExplicacao[]
+  ladoALado?: boolean
+}) {
   return (
-    <ol className="kz-lista kz-lista--juntas kz-explicacao">
+    <ol
+      className="kz-lista kz-lista--juntas kz-explicacao"
+      data-lado-a-lado={ladoALado || undefined}
+    >
       {passos.map(({ icone, cor, texto }, i) => (
         <li key={texto} className="kz-item">
           <Ladrilho icone={icone} cor={cor} />

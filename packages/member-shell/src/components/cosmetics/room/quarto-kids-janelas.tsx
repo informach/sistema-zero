@@ -71,6 +71,9 @@ export function JanelasDoQuarto({
   if (c.passo && !desde(faixa, 'construtor'))
     return (
       <Janela
+        largura="larga"
+        aEsquerda={false}
+        pose="happy"
         titulo="Monte o seu quarto!"
         ouvir={['Monte o seu quarto!', ...PRIMEIRA_VEZ.map(({ texto }) => texto)]}
         onFechar={c.fecharGuia}
@@ -80,7 +83,7 @@ export function JanelasDoQuarto({
           </Botao>
         )}
       >
-        <PassoAPasso passos={PRIMEIRA_VEZ} />
+        <PassoAPasso passos={PRIMEIRA_VEZ} ladoALado />
       </Janela>
     )
   return null
