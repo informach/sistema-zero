@@ -92,7 +92,7 @@ const STATE_LABEL: Record<LiveScheduleState, string> = {
   expired: 'Prazo encerrado',
 }
 
-/** Um encontro pronto para desenhar (o Explorador, proposta de 24/12/2026). */
+/** Um encontro pronto para desenhar (as telas do Kids). */
 export interface LearnerMeeting {
   id: string
   title: string
@@ -100,17 +100,42 @@ export interface LearnerMeeting {
   when: string
   /** "Hoje" ou "13 de dezembro", para o cartão pequeno. */
   day: string
+  /** "1h30". */
+  duration: string | null
   teacher: string | null
   state: LiveScheduleState
   recordingPublished: boolean
+  /** "30 de janeiro": até quando dá para rever e continuar. */
+  until: string
+  /** "Faltam 5 dias para rever", só na última semana. */
+  deadline: string | null
+  /** A data mudou depois de marcada. */
+  rescheduled: boolean
   /** Navegação completa (`<a>`): a sala libera a câmera pelos cabeçalhos dela. */
   href: string
+}
+
+/** Uma oficina da criança: a turma e quanto dela já aconteceu. */
+export interface LearnerCourse {
+  id: string
+  title: string
+  description: string
+  coverImageUrl: string | null
+  /** "Turma Cometa". */
+  cohort: string
+  teacher: string | null
+  meetings: number
+  done: number
+  recordings: number
 }
 
 /** A agenda da criança para quem desenha a própria tela (`renderLearner`). */
 export interface LearnerCatalogView {
   /** `null` enquanto nada chegou. */
   meetings: readonly LearnerMeeting[] | null
+  courses: readonly LearnerCourse[]
+  /** As oficinas que ela ainda não faz. */
+  explore: readonly { id: string; title: string; description: string }[]
   error: string | null
   hasMore: boolean
   loadingMore: boolean
@@ -157,10 +182,56 @@ function learnerMeetings(data: LiveCatalogView): LearnerMeeting[] {
       title: session.title,
       when,
       day: /^(Hoje|Amanhã|Ontem),/.exec(when)?.[1] ?? friendlyDay(start, zone),
+      duration: durationLabel(start, session.occurrenceEndsAt ?? session.endsAt),
       teacher: teacherOf(cohort),
       state: liveScheduleState(session, zone),
       recordingPublished: session.recordingPublished === true,
+      until: friendlyDay(session.accessEndsAt, zone),
+      deadline: reviewDeadlineLabel(session.accessEndsAt, zone),
+      rescheduled: isRescheduled(session),
       href: roomHref('learner', session),
+    }
+  })
+}
+
+/** As oficinas em que a criança tem vaga: a mesma criança pode estar em duas turmas. */
+function coursesOf(data: LiveCatalogView) {
+  return (data.courses ?? [])
+    .map((course) => ({
+      course,
+      cohorts: data.cohorts.filter((cohort) => cohort.courseId === course.id),
+    }))
+    .filter((item) => item.cohorts.length > 0)
+}
+
+/** "Conheça as oficinas": só do roteiro antigo; curso ao vivo aparece para quem tem vaga. */
+function programsToExplore(data: LiveCatalogView) {
+  const enrolled = new Set(
+    data.cohorts
+      .filter((cohort) => data.enrollments.some((item) => item.cohortId === cohort.id))
+      .map((cohort) => cohort.programId),
+  )
+  return (data.programs ?? []).filter((program) => !enrolled.has(program.id))
+}
+
+function learnerCourses(data: LiveCatalogView): LearnerCourse[] {
+  return coursesOf(data).map(({ course, cohorts }) => {
+    const sessions = data.sessions.filter(({ cohortId }) =>
+      cohorts.some((cohort) => cohort.id === cohortId),
+    )
+    const zone = cohorts[0]?.timeZone ?? 'America/Sao_Paulo'
+    return {
+      id: course.id,
+      title: course.title,
+      description: course.description,
+      coverImageUrl: course.coverImageUrl,
+      cohort: cohorts.map((cohort) => cohort.title).join(' e '),
+      teacher: teacherOf(cohorts[0]),
+      meetings: sessions.length,
+      done: sessions.filter((session) =>
+        ['ended', 'expired'].includes(liveScheduleState(session, zone)),
+      ).length,
+      recordings: sessions.filter((session) => session.recordingPublished).length,
     }
   })
 }
@@ -222,6 +293,8 @@ function Catalog({
   if (renderLearner)
     return renderLearner({
       meetings: data ? learnerMeetings(data) : null,
+      courses: data ? learnerCourses(data) : [],
+      explore: data ? programsToExplore(data) : [],
       error,
       hasMore: Boolean(data?.nextCursor),
       loadingMore,
@@ -252,21 +325,8 @@ function Catalog({
   const past = withState
     .filter(({ state }) => ['ended', 'cancelled', 'expired'].includes(state))
     .reverse()
-  const enrolledPrograms = new Set(
-    data.cohorts
-      .filter((cohort) => data.enrollments.some((item) => item.cohortId === cohort.id))
-      .map((cohort) => cohort.programId),
-  )
-  // "Conheça as oficinas" é do roteiro antigo: os cursos ao vivo só aparecem para quem tem vaga
-  // (nada de divulgação, decisão de 14/10/2026), então não há o que explorar entre eles.
-  const explore = (data.programs ?? []).filter((program) => !enrolledPrograms.has(program.id))
-  // As turmas de CURSO ao vivo da criança, uma por curso (a mesma criança pode estar em duas).
-  const myCourses = (data.courses ?? [])
-    .map((course) => ({
-      course,
-      cohorts: data.cohorts.filter((cohort) => cohort.courseId === course.id),
-    }))
-    .filter((item) => item.cohorts.length > 0)
+  const explore = programsToExplore(data)
+  const myCourses = coursesOf(data)
   const [next, ...upcoming] = ahead
   const parent = mode === 'parent'
   const unassigned = data.enrollments.some((item) => item.status === 'active' && !item.learnerId)
