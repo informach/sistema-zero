@@ -205,6 +205,33 @@ test('o dono vê tudo, sem o tempo de cada questão nem o Ouvir', () => {
   expect(report.practice[0]?.game).toBe(jogo ?? undefined)
 })
 
+test('o resumo manda treinar no jogo escrito na questão; sem ele, no do Básico da aula', () => {
+  const familia = 'simulado-realizador:intermediaria'
+  const report = activityAssessmentReport({
+    ...datas,
+    steps: [
+      step(1, 'b', {}, { problemFamilyKey: `${familia}:treino-intermediario-07` }),
+      step(2, 'b', {}, { problemFamilyKey: `${familia}:treino-basico-07` }),
+      step(3, 'b', {}, { problemFamilyKey: `${familia}:treino-intermediario-07` }),
+      step(4, 'b'),
+      step(5, 'a', {}, { problemFamilyKey: `${familia}:treino-avancado-01` }),
+    ],
+    audience: 'owner',
+  })
+  expect(report.questions.map((q) => q.training)).toEqual([
+    { level: 'intermediario', game: 7 },
+    { level: 'basico', game: 7 },
+    { level: 'intermediario', game: 7 },
+    undefined,
+    { level: 'avancado', game: 1 },
+  ])
+  expect(report.practice.map(({ game, level, title }) => [game, level, title])).toEqual([
+    [7, 'intermediario', 'Variações de preço'],
+    [7, undefined, 'Frações e descontos'],
+    [3, undefined, 'Produtos e lotes'],
+  ])
+})
+
 test('o link leva só o nível escolhido', () => {
   const scores = activityAssessmentReport({
     ...datas,

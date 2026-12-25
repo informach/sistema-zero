@@ -6,6 +6,12 @@ import {
 } from '../activity-games/arquiteto-basico'
 import { EXPLORADOR_BASICO_STOPS } from '../activity-games/explorador-basico'
 import {
+  JOGOS_DE_MATEMATICA,
+  NIVEIS_DE_MATEMATICA,
+  TrainingGameSchema,
+  trainingGameOf,
+} from '../activity-games/jogos-de-matematica'
+import {
   jogoDaAulaDoRealizador,
   paradaDoJogoDoRealizador,
   realizadorLessonOf,
@@ -546,6 +552,8 @@ function assessmentReportSchemas<Explained extends z.ZodType>(explained: Explain
       number: z.number().int().positive(),
       theme: z.string().min(1).max(300),
       lesson: lessonNumber.nullable(),
+      /** Matemática: o jogo que treina a questão; ausente nas provas sem destino (vale a aula). */
+      training: TrainingGameSchema.optional(),
       outcome: ActivityAssessmentQuestionOutcomeSchema,
       /** null é "em branco". */
       answer: z
@@ -734,6 +742,8 @@ export const ActivityAssessmentPracticeSchema = z.strictObject({
   lesson: lessonNumber,
   /** O número do jogo do Básico, quando difere da aula (Arquiteto); ausente = o da aula. */
   game: z.number().int().min(1).max(99).optional(),
+  /** O nível do jogo, quando não é o Básico. */
+  level: z.enum(NIVEIS_DE_MATEMATICA).exclude(['basico']).optional(),
   title: z.string().min(1).max(200),
   skill: z.string().min(1).max(200).nullable(),
   home: z.string().min(1).max(600),
@@ -868,10 +878,12 @@ const isSkipReason = (value: unknown): value is (typeof ACTIVITY_SKIP_REASONS)[n
 function questionOutcome(fact: ActivityAssessmentStepFact, number: number) {
   const struck = fact.response?.struck
   const method = fact.response?.checkMethod
+  const training = trainingGameOf(fact.problemFamilyKey)
   const base = {
     number,
     theme: themeOf(fact, number),
     lesson: lessonOfSkill(fact.skillKey),
+    ...(training ? { training } : {}),
     points: canguruQuestionPoints(fact.problemFamilyKey),
     activeSeconds: measured(fact.response?.activeSeconds, 7_200),
     readAloud: measured(fact.response?.readAloud, 99),
@@ -1167,22 +1179,40 @@ export function activityAssessmentReport(input: {
   const reads = questions.flatMap((question) =>
     question.readAloud === null ? [] : [question.readAloud],
   )
-  // O jogo do Básico de cada aula com erro (Arquiteto e Visionário); várias aulas levam ao mesmo
-  // jogo: fica a primeira.
+  // O jogo de cada aula com erro (Arquiteto ao Realizador): o destino escrito na questão ou, sem
+  // ele, o do Básico da aula. Várias questões levam ao mesmo jogo: fica a primeira. A ideia para o
+  // dia a dia é sempre a da aula.
   const jogos = (
+    faixa: 'arquiteto' | 'visionario' | 'realizador',
     jogoDaAula: (aula: number) => number | null,
     parada: (jogo: number) => Readonly<{ title: string; home: string }> | null,
-  ) =>
-    lessons.reduce<{ lesson: number; game: number; title: string; skill: null; home: string }[]>(
-      (list, lesson) => {
-        const game = jogoDaAula(lesson)
-        const stop = game ? parada(game) : null
-        if (game && stop && !list.some((item) => item.game === game))
-          list.push({ lesson, game, title: stop.title, skill: null, home: stop.home })
-        return list
-      },
-      [],
-    )
+  ) => {
+    const list: ActivityAssessmentPractice[] = []
+    for (const lesson of lessons) {
+      const daAula = jogoDaAula(lesson)
+      const stop = daAula ? parada(daAula) : null
+      if (!daAula || !stop) continue
+      const destinos = questions.flatMap((question) =>
+        question.lesson === lesson && (question.outcome === 'wrong' || question.outcome === 'blank')
+          ? [question.training ?? { level: 'basico' as const, game: daAula }]
+          : [],
+      )
+      for (const { level, game } of destinos) {
+        const title = JOGOS_DE_MATEMATICA[faixa][level][game - 1]
+        const nivel = level === 'basico' ? undefined : level
+        if (!title || list.some((item) => item.game === game && item.level === nivel)) continue
+        list.push({
+          lesson,
+          game,
+          ...(nivel ? { level: nivel } : {}),
+          title,
+          skill: null,
+          home: stop.home,
+        })
+      }
+    }
+    return list
+  }
   const comCampo = <K extends 'estimateInBand' | 'consulted' | 'skipReason' | 'calculator'>(
     campo: K,
   ) =>
@@ -1212,11 +1242,11 @@ export function activityAssessmentReport(input: {
         ),
         questions,
         practice: arquiteto
-          ? jogos(jogoDaAulaDoArquiteto, paradaDoJogoDoArquiteto)
+          ? jogos('arquiteto', jogoDaAulaDoArquiteto, paradaDoJogoDoArquiteto)
           : visionario
-            ? jogos(jogoDaAulaDoVisionario, paradaDoJogoDoVisionario)
+            ? jogos('visionario', jogoDaAulaDoVisionario, paradaDoJogoDoVisionario)
             : realizador
-              ? jogos(jogoDaAulaDoRealizador, paradaDoJogoDoRealizador)
+              ? jogos('realizador', jogoDaAulaDoRealizador, paradaDoJogoDoRealizador)
               : lessons.flatMap((lesson) => {
                   const stop = EXPLORADOR_BASICO_STOPS.find((entry) => entry.number === lesson)
                   return stop?.home
