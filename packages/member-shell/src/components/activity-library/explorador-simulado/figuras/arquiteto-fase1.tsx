@@ -2545,6 +2545,7 @@ function DesenhoSequencia(): ReactNode {
   )
 }
 
+/** Nenhuma prova atual usa: fica para quem já entregou a questão antiga, que fala de Ana, Bruno e Caio. */
 function DesenhoIlha(): ReactNode {
   return (
     <>

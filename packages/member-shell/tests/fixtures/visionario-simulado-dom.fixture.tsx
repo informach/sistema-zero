@@ -428,7 +428,17 @@ test('a 2ª fase: a consulta por cima do enunciado, o item c em parte com os ró
   expect(entregue?.answer).toBe(
     'O que o modelo prevê: Dia 21.\nPor que deixa de valer: O público acaba.\nO que eu mudaria: Um teto.',
   )
+  // O item c vale pela nota da própria pessoa (6), e dá para mudar vendo um jeito de resolver.
+  expect(p.tem('Item c: 6 de 10 pontos, pela sua revisão.')).toBe(true)
+  expect(p.tem('o adulto confere')).toBe(false)
   // Na correção da questão em itens, o Investigue do modelo e dos dados.
+  await p.tocar('Ver a correção')
+  await p.tocar('Questão 4, itens a, b e c, vale treinar')
+  expect(p.tem('você confere')).toBe(true)
+  expect(p.tem('do adulto')).toBe(false)
+  await p.tocar('Me dou 10')
+  await p.tocar('Resultado')
+  expect(p.tem('Item c: 10 de 10 pontos, pela sua revisão.')).toBe(true)
   await p.tocar('Ver a correção')
   await p.tocar('Questão 4, itens a, b e c, vale treinar')
   expect(p.tem('Dois jeitos de resolver')).toBe(true)
@@ -439,6 +449,42 @@ test('a 2ª fase: a consulta por cima do enunciado, o item c em parte com os ró
   await p.esperar()
   expect(p.tem('O vídeo tem 16 dias de dados.')).toBe(true)
   expect(p.tem('ainda sem dados')).toBe(true)
+})
+
+test('no computador estreito: só "1 de 9", a estimativa numa linha e, nos itens, o plano pelo contador', async () => {
+  const largura = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'clientWidth')
+  Object.defineProperty(HTMLElement.prototype, 'clientWidth', {
+    configurable: true,
+    get: () => 1000,
+  })
+  try {
+    const aoLado = (p: Awaited<ReturnType<typeof montar>>) =>
+      p.container.querySelector('aside[aria-label="Plano da prova"]') !== null
+    const objetivas = tentativaDoSimulado(objetiva)
+    const p = await montar(objetivas.view(), objetivas.api)
+    expect(p.container.querySelector('[data-retrato]') === null).toBe(true)
+    await p.tocar('Começar o simulado')
+    expect(p.container.querySelector('[role="img"][aria-label="Questão 1 de 9"]') === null).toBe(
+      true,
+    )
+    expect(aoLado(p)).toBe(true)
+    // A estimativa abre com um toque e volta a ser uma linha com a escolha.
+    expect(p.container.querySelector('[data-estimativa]') === null).toBe(true)
+    await p.tocar('Estimar antes, se quiser')
+    await p.tocar('perto do meio')
+    expect(p.achar('Sua estimativa: perto do meio') !== undefined).toBe(true)
+    await p.desmontar()
+
+    const itens = tentativaDoSimulado(comItens)
+    const q = await montar(itens.view(), itens.api)
+    await q.tocar('Começar o simulado')
+    await q.tocar('Questão 4, itens a, b e c, sem resposta')
+    expect(aoLado(q)).toBe(false)
+    await q.tocar('Questão 4 de 7. Ver o plano da prova')
+    expect(aoLado(q)).toBe(true)
+  } finally {
+    if (largura) Object.defineProperty(HTMLElement.prototype, 'clientWidth', largura)
+  }
 })
 
 test('no celular: a consulta cobre a tela e lembra a questão; "Pular" pede o motivo', async () => {

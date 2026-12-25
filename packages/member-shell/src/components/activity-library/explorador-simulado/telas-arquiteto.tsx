@@ -1,7 +1,7 @@
 'use client'
 
 import type { ActivityCheckMethod } from '@sistemazero/core/activity-interactions'
-import type { CSSProperties, ReactNode } from 'react'
+import type { CSSProperties, ReactNode, Ref } from 'react'
 import { FONTE_BALOO, FONTE_NUNITO } from '../games/explorador/m1-pecas'
 import type { MidiaDaExplicacao } from './midia-da-explicacao'
 import {
@@ -24,6 +24,7 @@ import {
   textoDaNotaSugerida,
 } from './modelo-arquiteto-telas'
 import { rubricaEmNiveis } from './modelo-inventor-telas'
+import type { AcaoDaProva } from './outra-prova'
 import { BotaoC, C, CARTA, FiguraDaQuestao, IconeBandeira, SOMBRA_BRANCA } from './pecas-construtor'
 import { BotaoDoTempo, ZappyGrande } from './pecas-inventor'
 import { AlternativasCorrigidas, ARespostaCerta, Enunciado } from './telas-construtor'
@@ -229,6 +230,7 @@ export function TelaInicioDoArquiteto({
   plano,
   tempo,
   acao,
+  outraProva,
   mensagem,
   adulto,
   semPlano,
@@ -246,7 +248,9 @@ export function TelaInicioDoArquiteto({
   /** As escolhas do plano (só dentro da tentativa; na ficha, um lembrete). */
   plano: EscolhasDoPlano | null
   tempo: TempoDaTela | null
-  acao: Readonly<{ rotulo: string; onClick: () => void; disabled?: boolean }> | null
+  acao: AcaoDaProva | null
+  /** A prova já entregue: refazer, ou a outra forma, ao lado de "Ver o resultado". */
+  outraProva?: AcaoDaProva | null
   mensagem?: string | null
   /** Realizador, na ficha: "Não sabe por onde começar? Faça a sondagem". */
   rodape?: ReactNode
@@ -304,6 +308,18 @@ export function TelaInicioDoArquiteto({
             >
               {acao.rotulo}
             </BotaoC>
+            {outraProva ? (
+              <BotaoC
+                tipo="branco"
+                onClick={outraProva.onClick}
+                disabled={outraProva.disabled}
+                altura={retrato ? 58 : 56}
+                fonte={retrato ? 20 : 19}
+                largura={retrato ? '100%' : undefined}
+              >
+                {outraProva.rotulo}
+              </BotaoC>
+            ) : null}
             {retrato ? null : (
               <span style={cinza(false, 14, 13)}>
                 {guardado}
@@ -863,6 +879,7 @@ export function TelaResultadoDoArquiteto({
   treinos,
   mostrar,
   onVer,
+  outraProva,
   combinado,
   depois,
 }: Readonly<{
@@ -878,6 +895,7 @@ export function TelaResultadoDoArquiteto({
   /** "Mostrar o processo ao adulto" (null sem o plano gravado no servidor). */
   mostrar: Readonly<{ ligado: boolean; aviso: string | null; onAlternar: () => void }> | null
   onVer: () => void
+  outraProva?: AcaoDaProva | null
   /**
    * Visionário: "O que o adulto vê" (os três níveis), ao lado de "Ver a correção" no computador e
    * em cima dele no celular, no lugar da chave "Mostrar o processo ao adulto".
@@ -888,6 +906,29 @@ export function TelaResultadoDoArquiteto({
 }>) {
   const lado = retrato ? 44 : 50
   const colunas = retrato ? 5 : 10
+  // Ao lado de "O que o adulto vê", um embaixo do outro: a caixa precisa da largura.
+  const botoes = (
+    <div
+      className={combinado && !retrato ? 'flex shrink-0 flex-col' : 'flex flex-wrap items-center'}
+      style={{ gap: 12 }}
+    >
+      <BotaoC onClick={onVer} altura={54} fonte={18} largura={retrato ? '100%' : undefined}>
+        Ver a correção
+      </BotaoC>
+      {outraProva ? (
+        <BotaoC
+          tipo="branco"
+          onClick={outraProva.onClick}
+          disabled={outraProva.disabled}
+          altura={54}
+          fonte={18}
+          largura={retrato ? '100%' : undefined}
+        >
+          {outraProva.rotulo}
+        </BotaoC>
+      ) : null}
+    </div>
+  )
   return (
     <div className="flex flex-1 flex-col" style={{ gap: retrato ? 8 : 12 }}>
       <div className="flex flex-wrap items-baseline" style={{ gap: 14 }}>
@@ -967,9 +1008,7 @@ export function TelaResultadoDoArquiteto({
           style={{ gap: 12, marginTop: 'auto' }}
         >
           {combinado}
-          <BotaoC onClick={onVer} altura={54} fonte={18} largura={retrato ? '100%' : undefined}>
-            Ver a correção
-          </BotaoC>
+          {botoes}
         </div>
       ) : null}
       {combinado ? depois : null}
@@ -1044,11 +1083,7 @@ export function TelaResultadoDoArquiteto({
             ) : null}
           </div>
           <div className="flex-1" />
-          <div className="flex">
-            <BotaoC onClick={onVer} altura={54} fonte={18} largura={retrato ? '100%' : undefined}>
-              Ver a correção
-            </BotaoC>
-          </div>
+          {botoes}
         </>
       )}
     </div>
@@ -1057,15 +1092,15 @@ export function TelaResultadoDoArquiteto({
 
 // ── 6 · A correção (escolha e número) ─────────────────────────────────────────────────────
 
-/** Os dois caminhos lado a lado: "Um caminho: pelo caso" e "Outro caminho: …". */
+/** Os dois caminhos lado a lado (`empilha`: um embaixo do outro): "Um caminho: pelo caso" e "Outro caminho: …". */
 function DoisCaminhos({
-  retrato,
+  empilha,
   um,
   outro,
   fonte,
   rotuloDoUm = 'Um caminho: pelo caso',
 }: Readonly<{
-  retrato: boolean
+  empilha: boolean
   um: string
   outro: Readonly<{ label: string; text: string }> | null
   fonte: number
@@ -1075,7 +1110,7 @@ function DoisCaminhos({
   return (
     <div
       className="grid"
-      style={{ gridTemplateColumns: retrato || !outro || !um ? '1fr' : '1fr 1fr', gap: 8 }}
+      style={{ gridTemplateColumns: empilha || !outro || !um ? '1fr' : '1fr 1fr', gap: 8 }}
     >
       {um ? (
         <div
@@ -1191,6 +1226,7 @@ export function TelaCorrecaoDoArquiteto({
   onTreinar,
   extra,
   depoisDoESe,
+  estreita = false,
 }: Readonly<{
   retrato: boolean
   questao: Questao
@@ -1209,6 +1245,8 @@ export function TelaCorrecaoDoArquiteto({
   extra?: ReactNode
   /** Realizador: "Onde isso aparece", depois do "E se…?" e antes do Treinar. */
   depoisDoESe?: ReactNode
+  /** Computador estreito: os dois caminhos ficam um embaixo do outro. */
+  estreita?: boolean
 }>) {
   const branco = !correcao.escolha
   const corDaSua = branco ? C.cinza : correcao.acertou ? C.verdeEscuro : C.vermelhoEscuro
@@ -1222,7 +1260,7 @@ export function TelaCorrecaoDoArquiteto({
         {conferiu}
       </span>
       <DoisCaminhos
-        retrato={retrato}
+        empilha={retrato || estreita}
         um={um}
         outro={outro}
         fonte={fonte}
@@ -1233,7 +1271,7 @@ export function TelaCorrecaoDoArquiteto({
           <b style={{ fontSize: fonte, color: C.tinta }}>{outras.titulo}</b>
           {outras.outras.map((o) => (
             <span key={o.letra} style={{ fontSize: fonte - 1, fontWeight: 700, lineHeight: 1.3 }}>
-              <b>{`${o.letra} · ${o.label}:`}</b> {o.porque}{' '}
+              <b>{`${o.letra} · ${o.label.replace(/\.$/, '')}:`}</b> {o.porque}{' '}
               {o.tipo ? <span style={{ color: ROXO, fontWeight: 900 }}>{o.tipo}</span> : null}
             </span>
           ))}
@@ -1373,6 +1411,7 @@ export function RevisaoComCriterios({
   disabled,
   criterios = CRITERIOS_DO_ITEM_C,
   vazias,
+  ref,
 }: Readonly<{
   marcados: readonly boolean[]
   onCriterio: (i: number) => void
@@ -1383,10 +1422,12 @@ export function RevisaoComCriterios({
   criterios?: readonly string[]
   /** Visionário: "Ainda em branco: …" (as partes vazias). */
   vazias?: string | null
+  ref?: Ref<HTMLElement>
 }>) {
   const k = marcados.filter(Boolean).length
   return (
     <section
+      ref={ref}
       aria-label="Revise com os critérios"
       className="flex flex-col"
       style={{

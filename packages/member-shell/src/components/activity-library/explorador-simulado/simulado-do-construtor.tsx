@@ -449,8 +449,8 @@ export function PlayerDoConstrutor({
 
 /**
  * A ficha do simulado do Construtor (a abertura fora da tentativa): a mesma casca, com a ação de
- * quem hospeda (Começar, Continuar ou Ver o resultado) e o plano vazio. Com a prova entregue e
- * outra forma para fazer, `outraProva` põe o segundo botão ao lado.
+ * quem hospeda (Começar, Continuar ou Ver o resultado) e o plano vazio. Com a prova entregue,
+ * `outraProva` põe o segundo botão ao lado ("Fazer de novo" ou "Fazer outra prova").
  */
 export function AberturaDoConstrutor({
   content,

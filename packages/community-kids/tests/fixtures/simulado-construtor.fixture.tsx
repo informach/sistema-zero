@@ -272,7 +272,7 @@ test('a ficha é a abertura do Construtor: Começar cria a tentativa e abre já 
   expect(comecou(calls)).toEqual([PRIMEIRA])
 })
 
-test('a ficha da prova entregue leva ao resultado; com uma forma só, não há outra prova', async () => {
+test('a ficha da prova entregue leva ao resultado; com uma forma só, o segundo botão é Fazer de novo', async () => {
   const calls = ficha([{ attemptId: PLAYER_IDS.attempt, state: 'completed' }])
   render(<ActivitySheet {...props} />)
   const ver = await screen.findByRole('button', { name: 'Ver o resultado' })
@@ -280,6 +280,7 @@ test('a ficha da prova entregue leva ao resultado; com uma forma só, não há o
     true,
   )
   expect(screen.queryByRole('button', { name: 'Fazer outra prova' })).toBeNull()
+  expect(screen.getByRole('button', { name: 'Fazer de novo' })).toBeTruthy()
   fireEvent.click(ver)
   expect(pushes).toEqual([`/bibliotecas/tentativa/${PLAYER_IDS.attempt}`])
 })
@@ -333,7 +334,7 @@ test('com a segunda aberta, a ficha só continua a segunda', async () => {
   expect(comecou(calls)).toEqual([])
 })
 
-test('Fazer outra prova no fim do resultado; com uma forma só, o botão não aparece', async () => {
+test('Fazer outra prova no fim do resultado', async () => {
   const respostas = [certa(0), '89', null, errada(3), null, certa(5)]
   const feita = [{ attemptId: PLAYER_IDS.attempt, state: 'completed' }]
   const entregue = () =>
@@ -344,14 +345,4 @@ test('Fazer outra prova no fim do resultado; com uma forma só, o botão não ap
   fireEvent.click(await screen.findByRole('button', { name: 'Fazer outra prova' }))
   expect(await esperarIda()).toEqual([`/bibliotecas/tentativa/${NOVA}?rodada=1`])
   expect(comecou(calls)).toEqual([SEGUNDA])
-  cleanup()
-
-  const sozinha = bffDa(entregue(), feita)
-  render(<AttemptPlayer attemptId={PLAYER_IDS.attempt} />)
-  expect(await screen.findByText('Você entregou o simulado')).toBeTruthy()
-  for (let i = 0; i < 40 && !sozinha.some((c) => c.url.includes('/fichas/')); i++)
-    await new Promise((ok) => setTimeout(ok, 5))
-  await new Promise((ok) => setTimeout(ok, 20))
-  expect(sozinha.some((c) => c.url.includes('/fichas/'))).toBe(true)
-  expect(screen.queryByRole('button', { name: 'Fazer outra prova' })).toBeNull()
 })

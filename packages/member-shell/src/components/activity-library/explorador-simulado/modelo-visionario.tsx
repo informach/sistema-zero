@@ -261,10 +261,16 @@ export function textosDaAberturaDoVisionario(simulado: Simulado) {
               'Estime antes da conta',
               'Quanto deve dar, mais ou menos? Na correção, você vê se acertou a faixa.',
             ],
-        [
-          'Riscar, conferir, pular com motivo',
-          'Risque o que descartou, diga como conferiu e por que pulou.',
-        ],
+        // Na 2ª fase não há alternativa para riscar.
+        comItens
+          ? [
+              'Pular com motivo',
+              'Diga por que pulou. Na segunda volta, a questão lembra o motivo e traz uma dica.',
+            ]
+          : [
+              'Riscar, conferir, pular com motivo',
+              'Risque o que descartou, diga como conferiu e por que pulou.',
+            ],
         [
           'Correção com Investigue',
           'Dois caminhos, o “E se…?” e, em algumas, um valor para mexer e ver a resposta mudar.',

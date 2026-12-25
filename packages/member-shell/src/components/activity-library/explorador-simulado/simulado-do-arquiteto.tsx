@@ -150,6 +150,7 @@ import {
   textosDaAberturaDoVisionario,
 } from './modelo-visionario'
 import { useNotasDaRevisao } from './notas-da-revisao'
+import { type AcaoDaProva, useOutraProva } from './outra-prova'
 import { BotaoC, C, TecladoDeNumero } from './pecas-construtor'
 import {
   BarraDoInventor,
@@ -338,6 +339,8 @@ function Casca({
       {aviso}
     </p>
   ) : null
+  /** Os botões presos embaixo: sempre no Visionário e no Realizador; no Arquiteto, com o plano recolhido. */
+  const preso = visionario || semPlano
   return (
     <div
       ref={refDoPalco}
@@ -389,12 +392,12 @@ function Casca({
                 <div
                   data-rodape=""
                   className={
-                    visionario
+                    preso
                       ? 'sticky bottom-0 flex flex-wrap items-center'
                       : 'flex flex-wrap items-center'
                   }
                   style={
-                    visionario
+                    preso
                       ? { gap: 12, marginTop: 'auto', padding: '8px 0', background: C.chao }
                       : { gap: 12 }
                   }
@@ -562,6 +565,7 @@ function usePlanoDaProva(api: PlanoDoSimulado | undefined, regua: ReturnType<typ
 
 export function PlayerDoArquiteto({
   abrirTreino,
+  outraProva,
   gravarFala = false,
   midia,
   plano: planoApi,
@@ -672,6 +676,7 @@ export function PlayerDoArquiteto({
     tempoAVista,
   } = estado
   verificarRef.current = quantasMarcadas
+  const outra = useOutraProva(!!correcao, outraProva)
   const M = unidades.length
   const questao = simulado.questoes[q] as Questao
   const unidadeAtual = daUnidade[q] ?? 0
@@ -809,6 +814,7 @@ export function PlayerDoArquiteto({
   /** Os critérios marcados na revisão do item c (só do aparelho) e se a revisão está aberta. */
   const [criterios, setCriterios] = useState<Record<string, boolean[]>>({})
   const [revisando, setRevisando] = useState<Record<string, boolean>>({})
+  const criteriosNaTela = useRef<HTMLElement>(null)
   /** Na correção: o "E se…?" aberto e a resposta escolhida na comparação. */
   const [eSesAbertos, setESesAbertos] = useState<Record<string, boolean>>({})
   const [comparadas, setComparadas] = useState<Record<string, 0 | 1>>({})
@@ -1405,6 +1411,7 @@ export function PlayerDoArquiteto({
         )}
         {revisando[stepId] ? (
           <RevisaoComCriterios
+            ref={criteriosNaTela}
             criterios={
               realizador && !olimpica
                 ? CRITERIOS_DO_REALIZADOR
@@ -1681,6 +1688,7 @@ export function PlayerDoArquiteto({
         treinos={treinos}
         mostrar={visionario ? null : mostrar}
         onVer={() => estado.verCorrecao()}
+        outraProva={outra.acao}
         depois={
           realizador ? (
             <DepoisDoResultado
@@ -1773,6 +1781,7 @@ export function PlayerDoArquiteto({
         return (
           <TelaCorrecaoDoArquiteto
             retrato={retrato}
+            estreita={estreita}
             questao={questao}
             rotulo={`Correção · Questão ${unidade.numero} de ${M}`}
             correcao={corr}
@@ -1829,6 +1838,8 @@ export function PlayerDoArquiteto({
     if (itemC_ && !revisandoAqui) {
       setRevisando((antes) => ({ ...antes, [questao.stepId]: true }))
       estado.setFala('Passe pelos três critérios e diga quanto acha que a sua resposta vale.')
+      // Os critérios abrem embaixo do que foi escrito: na tela baixa, ficariam fora da vista.
+      requestAnimationFrame(() => criteriosNaTela.current?.scrollIntoView?.({ block: 'center' }))
       return
     }
     if (!questao.item && semResposta && retrato && !ultimaDaVolta) return pular()
@@ -1963,7 +1974,7 @@ export function PlayerDoArquiteto({
       tela={tela}
       semPlano={semPlano}
       fala={fala}
-      aviso={estado.aviso}
+      aviso={estado.aviso ?? outra.erro}
       botoes={botoes}
       visionario={visionario}
       realizador={realizador}
@@ -2035,13 +2046,15 @@ export function PlayerDoArquiteto({
 export function AberturaDoArquiteto({
   content,
   acao,
+  outraProva,
   mensagem,
   onSair,
   faixa = 'arquiteto',
   rodape,
 }: Readonly<{
   content: ActivityPlayerView['content']
-  acao: Readonly<{ rotulo: string; onClick: () => void; disabled?: boolean }> | null
+  acao: AcaoDaProva | null
+  outraProva?: AcaoDaProva | null
   mensagem?: string | null
   onSair: () => void
   faixa?: 'arquiteto' | 'visionario' | 'realizador'
@@ -2156,6 +2169,7 @@ export function AberturaDoArquiteto({
         plano={null}
         tempo={null}
         acao={acao}
+        outraProva={outraProva}
         mensagem={mensagem}
       />
     </Casca>

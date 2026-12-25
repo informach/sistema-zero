@@ -10,7 +10,13 @@ import {
   ASSESSMENT_PLAN_FINANCE_GOAL,
   type AssessmentShareLinkLevel,
 } from '@sistemazero/core/activity-learning'
-import { type Correcao, type Questao, quantasAlternativas, type Simulado } from './modelo'
+import {
+  type Correcao,
+  type Questao,
+  quantasAlternativas,
+  type Simulado,
+  TITULO_DE_FINANCAS,
+} from './modelo'
 import { METAS, METAS_DE_FINANCAS, type Meta } from './modelo-arquiteto-telas'
 import {
   CARTOES_COM_CONSULTA,
@@ -359,7 +365,7 @@ export function leituraDasPartes(questao: Questao): string[] {
 export const METAS_DO_REALIZADOR: readonly Meta[] = [0, 30, 45]
 /** A prova de Educação financeira (a mesma do Arquiteto ao Realizador). */
 export const ehDeFinancas = (simulado: Readonly<{ titulo: string }>) =>
-  simulado.titulo === 'Simulado de educação financeira'
+  simulado.titulo === TITULO_DE_FINANCAS
 /** As metas que a prova oferece e a de quem ainda não escolheu. */
 export function metasDaProva(
   prova: Readonly<{ realizador: boolean; financas: boolean }>,

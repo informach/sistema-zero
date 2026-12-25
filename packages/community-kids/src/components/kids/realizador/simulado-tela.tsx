@@ -4,6 +4,10 @@ import type { ActivityPlayerView } from '@sistemazero/core/activity-attempts'
 import type { ActivityPlayerApi } from '@sistemazero/member-shell/components/activity-library/activity-player-api'
 import { resumoDoSimulado } from '@sistemazero/member-shell/components/activity-library/explorador-simulado/api-do-realizador'
 import { midiaDaExplicacao } from '@sistemazero/member-shell/components/activity-library/explorador-simulado/midia-da-explicacao'
+import type {
+  AcaoDaProva,
+  AcharOutraProva,
+} from '@sistemazero/member-shell/components/activity-library/explorador-simulado/outra-prova'
 import { C } from '@sistemazero/member-shell/components/activity-library/explorador-simulado/pecas-construtor'
 import { planoDoSimulado } from '@sistemazero/member-shell/components/activity-library/explorador-simulado/plano-do-simulado'
 import {
@@ -56,6 +60,7 @@ export function SimuladoDoRealizadorNaTentativa({
   pularAbertura,
   viewerId,
   gravarFala,
+  outraProva,
 }: {
   initial: ActivityPlayerView
   api: ActivityPlayerApi
@@ -63,6 +68,8 @@ export function SimuladoDoRealizadorNaTentativa({
   pularAbertura: boolean
   viewerId: string | null
   gravarFala: boolean
+  /** O segundo botão do resultado: "Fazer de novo" ou "Fazer outra prova". */
+  outraProva?: AcharOutraProva
 }) {
   const router = useRouter()
   const attemptId = initial.attempt.id
@@ -95,6 +102,7 @@ export function SimuladoDoRealizadorNaTentativa({
               : jogosDeMatematica('realizador', prova.niveis)
         }
         abrirTreino={(href) => router.push(href)}
+        outraProva={outraProva}
         midia={midia}
         gravarFala={gravarFala}
         plano={plano}
@@ -122,11 +130,13 @@ export function LinkDaSondagem() {
 export function SimuladoDoRealizadorNaFicha({
   content,
   acao,
+  outraProva,
   mensagem,
   back,
 }: {
   content: ActivityPlayerView['content']
-  acao: { rotulo: string; onClick: () => void; disabled?: boolean } | null
+  acao: AcaoDaProva | null
+  outraProva?: AcaoDaProva | null
   mensagem: string | null
   back: string
 }) {
@@ -137,6 +147,7 @@ export function SimuladoDoRealizadorNaFicha({
         faixa="realizador"
         content={content}
         acao={acao}
+        outraProva={outraProva}
         mensagem={mensagem}
         onSair={() => router.push(back)}
         rodape={<LinkDaSondagem />}

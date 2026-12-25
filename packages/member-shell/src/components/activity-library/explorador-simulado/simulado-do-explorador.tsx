@@ -20,6 +20,7 @@ import {
   valeTreinar,
 } from './modelo'
 import { ehDeComputacao, quaisFaltam, rotuloDeSeguir } from './modelo-computacao'
+import { type AcaoDaProva, useOutraProva } from './outra-prova'
 import { BarraDoSimulado, Botao3, type Ponto, T, ZappyDoSimulado } from './pecas'
 import {
   AberturaDoArquiteto,
@@ -157,6 +158,7 @@ function comecaGrupo(simulado: Simulado, i: number) {
 
 function Player({
   abrirTreino,
+  outraProva,
   simulado,
   ...props
 }: PropsDoSimulado & Readonly<{ simulado: Simulado }>) {
@@ -197,6 +199,8 @@ function Player({
     irResultado,
     sair,
   } = estado
+  const outra = useOutraProva(!!correcao, outraProva)
+  const recado = aviso ?? outra.erro
 
   // ── O que aparece ──
   const questao = simulado.questoes[q] as Questao
@@ -313,6 +317,7 @@ function Player({
         correcao={correcao}
         treinar={treinarTexto}
         onVer={verCorrecao}
+        outraProva={outra.acao}
       />
     ) : corr ? (
       <TelaCorrecao
@@ -404,7 +409,7 @@ function Player({
       <Palco retrato={retrato} folha={comQuestao}>
         {telaAtual}
       </Palco>
-      {aviso ? (
+      {recado ? (
         <p
           role="alert"
           className="m-0 rounded-2xl px-4 py-2 text-center"
@@ -414,7 +419,7 @@ function Player({
             fontWeight: 800,
           }}
         >
-          {aviso}
+          {recado}
         </p>
       ) : null}
       <div className={retrato ? 'flex flex-col gap-3' : 'flex items-end justify-between gap-4'}>
@@ -450,7 +455,9 @@ export function AberturaDoSimulado({
   ...props
 }: Readonly<{
   content: ActivityPlayerView['content']
-  acao: Readonly<{ rotulo: string; onClick: () => void; disabled?: boolean }> | null
+  acao: AcaoDaProva | null
+  /** Com a prova entregue: "Fazer de novo" ou "Fazer outra prova", ao lado de "Ver o resultado". */
+  outraProva?: AcaoDaProva | null
   mensagem?: string | null
   onSair: () => void
   /** A casca da faixa (padrão: Explorador). */
@@ -471,11 +478,13 @@ export function AberturaDoSimulado({
 function AberturaDoExplorador({
   content,
   acao,
+  outraProva,
   mensagem,
   onSair,
 }: Readonly<{
   content: ActivityPlayerView['content']
-  acao: Readonly<{ rotulo: string; onClick: () => void; disabled?: boolean }> | null
+  acao: AcaoDaProva | null
+  outraProva?: AcaoDaProva | null
   mensagem?: string | null
   onSair: () => void
 }>) {
@@ -519,6 +528,7 @@ function AberturaDoExplorador({
           relogio={abertura.relogio}
           convite={abertura.convite}
           acao={acao}
+          outraProva={outraProva}
           mensagem={mensagem}
         />
       </Palco>

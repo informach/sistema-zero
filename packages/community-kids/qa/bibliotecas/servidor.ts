@@ -328,6 +328,7 @@ async function api(request: Request, url: URL, sessao: Map<string, Tentativa>) {
             libraryId: b.libraryId,
             libraryAccess: daBiblioteca(b),
             revisionId: a.revisionId,
+            current: true,
             withdrawn: false,
             variants: formas.map((each) => ({ id: each.id, title: each.title })),
             content: v ? toLearnerActivityContent(a.publicacao, v.id) : null,

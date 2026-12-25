@@ -6,7 +6,10 @@ import {
   type LearnerLibraryAccessSchema,
 } from '@sistemazero/core/activity-attempts'
 import type { LearnerActivityContent } from '@sistemazero/core/activity-library'
-import { proximaProva } from '@sistemazero/member-shell/components/activity-library/outra-prova'
+import {
+  proximaProva,
+  rotuloDaProxima,
+} from '@sistemazero/member-shell/components/activity-library/outra-prova'
 import { EsperaDaFaixa } from '@sistemazero/member-shell/components/estados/estados-da-faixa'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { Button } from '@sistemazero/ui/button'
@@ -275,23 +278,25 @@ export function ActivitySheet(props: {
 
   // O Simulado do Explorador (e o do Construtor, o do Inventor, o do Arquiteto e o do Visionário, nas cascas deles): a ficha é a
   // abertura do protótipo. Começar e Continuar abrem já na questão (`?rodada=1`); a prova entregue
-  // abre o resultado (uma tentativa só conta). No Construtor, a segunda prova é outra forma da
-  // mesma atividade: Começar abre a primeira, e "Fazer outra prova" só aparece depois da entrega.
-  const umaForma = sheet.variants.length <= 1
+  // abre o resultado (uma tentativa só conta). Começar abre a primeira forma da prova. Depois da
+  // entrega, o segundo botão abre a mesma prova ("Fazer de novo") ou a outra ("Fazer outra prova").
   const simuladoDoConstrutor = ehSimuladoDoConstrutor(content)
-  const simuladoDoInventor = umaForma && ehSimuladoDoInventor(content)
-  const simuladoDoArquiteto = umaForma && ehSimuladoDoArquiteto(content)
-  const simuladoDoVisionario = umaForma && ehSimuladoDoVisionario(content)
-  const simuladoDoRealizador = umaForma && ehSimuladoDoRealizador(content)
+  const simuladoDoInventor = ehSimuladoDoInventor(content)
+  const simuladoDoArquiteto = ehSimuladoDoArquiteto(content)
+  const simuladoDoVisionario = ehSimuladoDoVisionario(content)
+  const simuladoDoRealizador = ehSimuladoDoRealizador(content)
   if (
     simuladoDoConstrutor ||
     simuladoDoInventor ||
     simuladoDoArquiteto ||
     simuladoDoVisionario ||
     simuladoDoRealizador ||
-    (umaForma && ehSimuladoDoExplorador(content))
+    ehSimuladoDoExplorador(content)
   ) {
     const podeComecar = !!license && !sheet.withdrawn
+    // Com uma prova aberta, o topo diz o nome dela, que pode ser a segunda forma.
+    const aberta = open && sheet.variants.find(({ id }) => id === open.variantId)
+    const daFicha = aberta ? { ...content, variantTitle: aberta.title } : content
     const entregue = home.attempts.find(
       (attempt) =>
         attempt.activityId === sheet.activityId &&
@@ -319,7 +324,7 @@ export function ActivitySheet(props: {
       !open && entregue && podeComecar ? proximaProva(sheet.variants, home.attempts) : null
     const outraProva = outra
       ? {
-          rotulo: busy ? 'Abrindo…' : 'Fazer outra prova',
+          rotulo: busy ? 'Abrindo…' : rotuloDaProxima(sheet.variants),
           onClick: () => void start(0, outra),
           disabled: busy,
         }
@@ -327,7 +332,7 @@ export function ActivitySheet(props: {
     const mensagem = message ?? (acao ? null : 'Este simulado não abre agora. Chame um adulto.')
     return simuladoDoConstrutor ? (
       <SimuladoDoConstrutorNaFicha
-        content={content}
+        content={daFicha}
         acao={acao}
         outraProva={outraProva}
         mensagem={mensagem}
@@ -335,34 +340,44 @@ export function ActivitySheet(props: {
       />
     ) : simuladoDoInventor ? (
       <SimuladoDoInventorNaFicha
-        content={content}
+        content={daFicha}
         acao={acao}
+        outraProva={outraProva}
         mensagem={mensagem}
         back={back.href}
       />
     ) : simuladoDoArquiteto ? (
       <SimuladoDoArquitetoNaFicha
-        content={content}
+        content={daFicha}
         acao={acao}
+        outraProva={outraProva}
         mensagem={mensagem}
         back={back.href}
       />
     ) : simuladoDoRealizador ? (
       <SimuladoDoRealizadorNaFicha
-        content={content}
+        content={daFicha}
         acao={acao}
+        outraProva={outraProva}
         mensagem={mensagem}
         back={back.href}
       />
     ) : simuladoDoVisionario ? (
       <SimuladoDoVisionarioNaFicha
-        content={content}
+        content={daFicha}
         acao={acao}
+        outraProva={outraProva}
         mensagem={mensagem}
         back={back.href}
       />
     ) : (
-      <SimuladoNaFicha content={content} acao={acao} mensagem={mensagem} back={back.href} />
+      <SimuladoNaFicha
+        content={daFicha}
+        acao={acao}
+        outraProva={outraProva}
+        mensagem={mensagem}
+        back={back.href}
+      />
     )
   }
 

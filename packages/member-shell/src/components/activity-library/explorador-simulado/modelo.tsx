@@ -179,6 +179,8 @@ const COM_ITENS = new Set(['inventor', 'arquiteto', 'visionario', 'realizador'])
  * na de Computação.
  */
 const COM_BRANCO = new Set(['construtor', 'inventor', 'arquiteto', 'visionario', 'realizador'])
+/** O título da prova de Educação financeira, o mesmo em todas as faixas. */
+export const TITULO_DE_FINANCAS = 'Simulado de educação financeira'
 /** As faixas com a casca do simulado de Computação. */
 const FAIXAS_DE_COMPUTACAO = new Set(['explorador', ...COM_BRANCO])
 
@@ -194,6 +196,8 @@ export function lerSimulado(content: LearnerActivityContent): Simulado | null {
   // Sem saber a faixa (ou na Faísca), a prova de Computação fica no player geral.
   if (computacao && !FAIXAS_DE_COMPUTACAO.has(faixa)) return null
   if (!content.steps.length) return null
+  // As provas antigas de Matemática trazem uma ilustração que só repete o enunciado: ali ela não entra.
+  const comIlustracao = computacao || content.title === TITULO_DE_FINANCAS
   // No Explorador, as questões curtas de Computação são uma prova só, sem pausa no meio.
   const trechos =
     computacao && faixa === 'explorador'
@@ -210,7 +214,7 @@ export function lerSimulado(content: LearnerActivityContent): Simulado | null {
       enunciado: interaction.prompt,
       figura:
         interaction.figure?.kind === 'explorador' ||
-        (computacao && interaction.figure?.kind === 'illustration')
+        (comIlustracao && interaction.figure?.kind === 'illustration')
           ? interaction.figure
           : null,
       tema: temaDo(step.criterionIds.map((id) => criterios.get(id)).find(Boolean)),

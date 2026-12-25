@@ -51,6 +51,7 @@ import {
   verificarNaPausa,
 } from './modelo-inventor-telas'
 import { useNotasDaRevisao } from './notas-da-revisao'
+import { type AcaoDaProva, useOutraProva } from './outra-prova'
 import { BotaoC, C, TecladoDeNumero } from './pecas-construtor'
 import {
   BarraDoInventor,
@@ -262,6 +263,7 @@ const modoInicial = (e: Explicacao | null | undefined): ModoDaExplicacao =>
 
 export function PlayerDoInventor({
   abrirTreino,
+  outraProva,
   simulado,
   gravarFala = false,
   midia,
@@ -313,6 +315,7 @@ export function PlayerDoInventor({
     tempoAVista,
   } = estado
   verificarRef.current = quantasMarcadas
+  const outra = useOutraProva(!!correcao, outraProva)
   // O item c é conferido pela própria pessoa: a nota dela entra na soma e na cor da questão.
   const revisao = useNotasDaRevisao(props.initial.attempt.id, simulado, explicacoes)
   const notas = revisao.notas
@@ -810,6 +813,7 @@ export function PlayerDoInventor({
         conferiu={conferiu}
         treinos={treinos}
         onVer={() => estado.verCorrecao()}
+        outraProva={outra.acao}
       />
     ) : corr && unidade.itens ? (
       <TelaCorrecaoDosItens
@@ -941,7 +945,7 @@ export function PlayerDoInventor({
       retrato={retrato}
       tela={tela}
       fala={fala}
-      aviso={estado.aviso}
+      aviso={estado.aviso ?? outra.erro}
       botoes={botoes}
       barra={
         <BarraDoInventor
@@ -999,11 +1003,13 @@ export function PlayerDoInventor({
 export function AberturaDoInventor({
   content,
   acao,
+  outraProva,
   mensagem,
   onSair,
 }: Readonly<{
   content: ActivityPlayerView['content']
-  acao: Readonly<{ rotulo: string; onClick: () => void; disabled?: boolean }> | null
+  acao: AcaoDaProva | null
+  outraProva?: AcaoDaProva | null
   mensagem?: string | null
   onSair: () => void
 }>) {
@@ -1069,6 +1075,7 @@ export function AberturaDoInventor({
         guardado={abertura.guardado}
         tempo={null}
         acao={acao}
+        outraProva={outraProva}
         mensagem={mensagem}
       />
     </Casca>

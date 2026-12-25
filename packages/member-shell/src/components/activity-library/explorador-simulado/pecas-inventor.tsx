@@ -317,7 +317,7 @@ export function BarraDoInventor({
       }}
     >
       {sair}
-      <div className="flex shrink-0 flex-col" style={{ gap: 1, whiteSpace: 'nowrap' }}>
+      <div className="flex min-w-0 flex-col" style={{ gap: 1, whiteSpace: 'nowrap' }}>
         <span
           style={{
             fontWeight: 900,
@@ -329,7 +329,9 @@ export function BarraDoInventor({
         >
           {faixa}
         </span>
-        <b style={{ fontSize: 18 }}>{titulo}</b>
+        <b className="truncate" style={{ fontSize: 18 }}>
+          {titulo}
+        </b>
       </div>
       {estreita ? (
         <div className="flex-1" />

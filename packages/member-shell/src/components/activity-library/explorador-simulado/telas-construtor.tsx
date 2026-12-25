@@ -68,7 +68,7 @@ export function TelaInicioDoConstrutor({
   cartoes: readonly (readonly [string, string])[]
   relogio: string
   acao: AcaoDaProva | null
-  /** A prova já entregue: outra forma para fazer, ao lado de "Ver o resultado". */
+  /** A prova já entregue: refazer, ou a outra forma, ao lado de "Ver o resultado". */
   outraProva?: AcaoDaProva | null
   mensagem?: string | null
 }>) {

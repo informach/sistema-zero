@@ -156,7 +156,7 @@ export type PropsDoSimulado = Readonly<{
     }>,
   ) => Promise<TreinosDoSimulado>
   abrirTreino?: (href: string) => void
-  /** Outra prova da mesma atividade, procurada quando o resultado aparece (por enquanto, só o Construtor). */
+  /** Fazer de novo, ou outra forma da mesma atividade: procurada quando o resultado aparece. */
   outraProva?: AcharOutraProva
   /** O relógio da medição, em milissegundos (`performance.now`); os testes passam um falso. */
   relogio?: () => number

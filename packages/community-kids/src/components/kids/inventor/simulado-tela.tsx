@@ -3,6 +3,10 @@
 import type { ActivityPlayerView } from '@sistemazero/core/activity-attempts'
 import type { ActivityPlayerApi } from '@sistemazero/member-shell/components/activity-library/activity-player-api'
 import { midiaDaExplicacao } from '@sistemazero/member-shell/components/activity-library/explorador-simulado/midia-da-explicacao'
+import type {
+  AcaoDaProva,
+  AcharOutraProva,
+} from '@sistemazero/member-shell/components/activity-library/explorador-simulado/outra-prova'
 import {
   AberturaDoSimulado,
   SimuladoDoExplorador,
@@ -41,6 +45,7 @@ export function SimuladoDoInventorNaTentativa({
   pularAbertura,
   viewerId,
   gravarFala,
+  outraProva,
 }: {
   initial: ActivityPlayerView
   api: ActivityPlayerApi
@@ -48,6 +53,8 @@ export function SimuladoDoInventorNaTentativa({
   pularAbertura: boolean
   viewerId: string | null
   gravarFala: boolean
+  /** O segundo botão do resultado: "Fazer de novo" ou "Fazer outra prova". */
+  outraProva?: AcharOutraProva
 }) {
   const router = useRouter()
   const attemptId = initial.attempt.id
@@ -73,6 +80,7 @@ export function SimuladoDoInventorNaTentativa({
               : jogosDeMatematica('inventor', prova.niveis)
         }
         abrirTreino={(href) => router.push(href)}
+        outraProva={outraProva}
         midia={midia}
         gravarFala={gravarFala}
       />
@@ -84,11 +92,13 @@ export function SimuladoDoInventorNaTentativa({
 export function SimuladoDoInventorNaFicha({
   content,
   acao,
+  outraProva,
   mensagem,
   back,
 }: {
   content: ActivityPlayerView['content']
-  acao: { rotulo: string; onClick: () => void; disabled?: boolean } | null
+  acao: AcaoDaProva | null
+  outraProva?: AcaoDaProva | null
   mensagem: string | null
   back: string
 }) {
@@ -99,6 +109,7 @@ export function SimuladoDoInventorNaFicha({
         faixa="inventor"
         content={content}
         acao={acao}
+        outraProva={outraProva}
         mensagem={mensagem}
         onSair={() => router.push(back)}
       />

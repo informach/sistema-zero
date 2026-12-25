@@ -44,7 +44,7 @@ export function SimuladoDoConstrutorNaTentativa({
   api: ActivityPlayerApi
   back: string
   pularAbertura: boolean
-  /** O "Fazer outra prova" do fim do resultado. */
+  /** O segundo botão do resultado: "Fazer de novo" ou "Fazer outra prova". */
   outraProva?: AcharOutraProva
 }) {
   const router = useRouter()
@@ -73,7 +73,7 @@ export function SimuladoDoConstrutorNaTentativa({
 
 /**
  * A ficha do simulado do Construtor: a abertura, com Começar, Continuar ou Ver o resultado. Com a
- * prova entregue e outra forma para fazer, "Fazer outra prova" vem ao lado.
+ * prova entregue, "Fazer de novo" ou "Fazer outra prova" vem ao lado.
  */
 export function SimuladoDoConstrutorNaFicha({
   content,

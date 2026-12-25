@@ -1,7 +1,11 @@
 import { expect, mock, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import type { ActivityAttemptCard } from '@sistemazero/core/activity-attempts'
-import { acharOutraProva, proximaProva } from '../src/components/activity-library/outra-prova'
+import {
+  acharOutraProva,
+  proximaProva,
+  rotuloDaProxima,
+} from '../src/components/activity-library/outra-prova'
 import type { SessionUser } from '../src/lib/types'
 
 mock.module('server-only', () => ({}))
@@ -28,7 +32,9 @@ const cartao = (
 })
 
 test('a próxima é a forma ainda não entregue; com todas entregues, a mais antiga', () => {
-  expect(proximaProva([um], [cartao('um')])).toBeNull()
+  // Com uma forma só, é ela mesma, de novo.
+  expect(proximaProva([um], [cartao('um')])).toBe('um')
+  expect([[um], [um, dois]].map(rotuloDaProxima)).toEqual(['Fazer de novo', 'Fazer outra prova'])
   expect(proximaProva([um, dois], [])).toBe('um')
   expect(proximaProva([um, dois], [cartao('um')])).toBe('dois')
   expect(proximaProva([um, dois], [cartao('dois')])).toBe('um')
@@ -72,23 +78,32 @@ function api(historico: ActivityAttemptCard[], ficha: Record<string, unknown> = 
 }
 const prova = { activityId: 'atividade', revisionId: 'revisao' }
 
-test('no resultado, a outra prova começa pela forma que falta; a que já está aberta continua', async () => {
+test('no resultado, a outra prova começa pela forma que falta; a aberta continua; a única se repete', async () => {
   const abertas: string[] = []
   const abrir = (id: string) => void abertas.push(id)
   const nova = api([cartao('um')])
-  await (await acharOutraProva(nova, prova, abrir))?.()
+  const outra = await acharOutraProva(nova, prova, abrir)
+  expect(outra?.rotulo).toBe('Fazer outra prova')
+  await outra?.abrir()
   expect(nova.comecos).toEqual([
     { revisionId: 'revisao', variantId: 'dois', libraryLicenseId: 'licenca' },
   ])
   const aberta = api([cartao('dois', { state: 'paused' }), cartao('um')])
-  await (await acharOutraProva(aberta, prova, abrir))?.()
+  await (await acharOutraProva(aberta, prova, abrir))?.abrir()
   expect(aberta.comecos).toEqual([])
-  expect(abertas).toEqual(['nova', 'tentativa-dois'])
+  const sozinha = api([cartao('um')], { variants: [um] })
+  const deNovo = await acharOutraProva(sozinha, prova, abrir)
+  expect(deNovo?.rotulo).toBe('Fazer de novo')
+  await deNovo?.abrir()
+  expect(sozinha.comecos).toEqual([
+    { revisionId: 'revisao', variantId: 'um', libraryLicenseId: 'licenca' },
+  ])
+  expect(abertas).toEqual(['nova', 'tentativa-dois', 'nova'])
 })
 
-test('sem outra forma, retirada, com edição mais nova ou sem licença, não há outra prova', async () => {
+test('retirada, com edição mais nova ou sem licença, não há como fazer outra vez', async () => {
   for (const ficha of [
-    { variants: [um] },
+    { variants: [] },
     { withdrawn: true },
     { current: false },
     { libraryAccess: null },

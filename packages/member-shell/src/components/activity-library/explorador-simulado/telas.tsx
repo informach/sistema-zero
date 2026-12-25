@@ -11,6 +11,7 @@ import {
   type Simulado,
   textoDosPontos,
 } from './modelo'
+import type { AcaoDaProva } from './outra-prova'
 import {
   alternativasEmFrase,
   Botao3,
@@ -115,6 +116,7 @@ export function TelaAbertura({
   relogio,
   convite,
   acao,
+  outraProva,
   mensagem,
 }: Readonly<{
   retrato: boolean
@@ -122,7 +124,9 @@ export function TelaAbertura({
   relogio: string
   /** A frase embaixo do título (no computador). */
   convite: string
-  acao: Readonly<{ rotulo: string; onClick: () => void; disabled?: boolean }> | null
+  acao: AcaoDaProva | null
+  /** A prova já entregue: refazer, ou a outra forma, ao lado de "Ver o resultado". */
+  outraProva?: AcaoDaProva | null
   mensagem?: string | null
 }>) {
   const lista = (
@@ -172,6 +176,18 @@ export function TelaAbertura({
       {acao.rotulo}
     </Botao3>
   ) : null
+  const segundo =
+    acao && outraProva ? (
+      <Botao3
+        onClick={outraProva.onClick}
+        disabled={outraProva.disabled}
+        altura={retrato ? 64 : 72}
+        fonte={retrato ? 22 : 26}
+        largura={retrato ? '100%' : 300}
+      >
+        {outraProva.rotulo}
+      </Botao3>
+    ) : null
   if (retrato)
     return (
       <div className="flex flex-1 flex-col gap-[10px]">
@@ -181,6 +197,7 @@ export function TelaAbertura({
         <div className="flex-1" />
         {aviso}
         {botao}
+        {segundo}
       </div>
     )
   return (
@@ -195,6 +212,7 @@ export function TelaAbertura({
       <div className="flex w-[300px] shrink-0 flex-col items-center justify-end gap-5">
         <DedeEDebinha altura={250} />
         {botao}
+        {segundo}
       </div>
     </div>
   )
@@ -533,6 +551,7 @@ export function TelaResultado({
   correcao,
   treinar,
   onVer,
+  outraProva,
 }: Readonly<{
   retrato: boolean
   total: number
@@ -540,6 +559,7 @@ export function TelaResultado({
   correcao: readonly Correcao[]
   treinar: string
   onVer: (i?: number) => void
+  outraProva?: AcaoDaProva | null
 }>) {
   const lado = retrato ? 56 : 64
   const pontosDaProva = textoDosPontos(correcao)
@@ -607,6 +627,16 @@ export function TelaResultado({
       <Botao3 primario onClick={() => onVer()} altura={retrato ? 64 : 80} fonte={retrato ? 22 : 28}>
         Ver a correção
       </Botao3>
+      {outraProva ? (
+        <Botao3
+          onClick={outraProva.onClick}
+          disabled={outraProva.disabled}
+          altura={retrato ? 64 : 72}
+          fonte={retrato ? 22 : 26}
+        >
+          {outraProva.rotulo}
+        </Botao3>
+      ) : null}
     </div>
   )
 }

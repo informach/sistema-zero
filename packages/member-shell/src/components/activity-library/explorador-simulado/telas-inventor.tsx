@@ -15,6 +15,7 @@ import {
   type Questao,
 } from './modelo'
 import { PONTOS_DO_ITEM, rubricaEmNiveis } from './modelo-inventor-telas'
+import type { AcaoDaProva } from './outra-prova'
 import { BotaoC, C, CARTA, FiguraDaQuestao, SOMBRA_BRANCA } from './pecas-construtor'
 import { BotaoDoTempo, type EstadoDaUnidade, Selo, ZappyGrande } from './pecas-inventor'
 import { AlternativasCorrigidas, ARespostaCerta, Enunciado } from './telas-construtor'
@@ -67,6 +68,7 @@ export function TelaInicioDoInventor({
   guardado,
   tempo,
   acao,
+  outraProva,
   mensagem,
 }: Readonly<{
   retrato: boolean
@@ -76,7 +78,9 @@ export function TelaInicioDoInventor({
   guardado: string
   /** O "Mostrar o tempo" (só dentro da tentativa). */
   tempo: TempoDaTela | null
-  acao: Readonly<{ rotulo: string; onClick: () => void; disabled?: boolean }> | null
+  acao: AcaoDaProva | null
+  /** A prova já entregue: refazer, ou a outra forma, ao lado de "Ver o resultado". */
+  outraProva?: AcaoDaProva | null
   mensagem?: string | null
 }>) {
   const lista = (
@@ -127,7 +131,7 @@ export function TelaInicioDoInventor({
           </p>
         ) : null}
         {acao ? (
-          <div className="flex">
+          <div className="flex flex-wrap items-center" style={{ gap: 14 }}>
             <BotaoC
               onClick={acao.onClick}
               disabled={acao.disabled}
@@ -137,6 +141,18 @@ export function TelaInicioDoInventor({
             >
               {acao.rotulo}
             </BotaoC>
+            {outraProva ? (
+              <BotaoC
+                tipo="branco"
+                onClick={outraProva.onClick}
+                disabled={outraProva.disabled}
+                altura={64}
+                fonte={22}
+                largura={retrato ? '100%' : undefined}
+              >
+                {outraProva.rotulo}
+              </BotaoC>
+            ) : null}
           </div>
         ) : null}
       </div>
@@ -581,6 +597,7 @@ export function TelaResultadoDoInventor({
   conferiu,
   treinos,
   onVer,
+  outraProva,
 }: Readonly<{
   retrato: boolean
   /** "Acertou 14 de 20" */
@@ -593,6 +610,7 @@ export function TelaResultadoDoInventor({
   conferiu: readonly [string, string]
   treinos: readonly string[]
   onVer: () => void
+  outraProva?: AcaoDaProva | null
 }>) {
   const lado = retrato ? 46 : 56
   const colunas = quadrados.length > 10 && !retrato ? 10 : 5
@@ -693,10 +711,22 @@ export function TelaResultadoDoInventor({
         </div>
       </div>
       <div className="flex-1" />
-      <div className="flex">
+      <div className="flex flex-wrap items-center" style={{ gap: 14 }}>
         <BotaoC onClick={onVer} altura={58} fonte={20} largura={retrato ? '100%' : undefined}>
           Ver a correção
         </BotaoC>
+        {outraProva ? (
+          <BotaoC
+            tipo="branco"
+            onClick={outraProva.onClick}
+            disabled={outraProva.disabled}
+            altura={58}
+            fonte={20}
+            largura={retrato ? '100%' : undefined}
+          >
+            {outraProva.rotulo}
+          </BotaoC>
+        ) : null}
       </div>
     </div>
   )
