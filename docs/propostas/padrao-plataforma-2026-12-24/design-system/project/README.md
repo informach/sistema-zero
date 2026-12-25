@@ -56,3 +56,4 @@ Um padrão só para toda a plataforma, com sete tamanhos. A peça, a cor, a pala
 
 - Computador primeiro. No tablet deitado, o mesmo arranjo com menos margem. No tablet em pé e no celular, o menu vai para baixo.
 - No celular, os botões da janela ocupam a largura e a ação principal fica sempre à vista.
+- O que acontece com cada peça quando a tela encolhe, em cada faixa, está em "Telas menores".

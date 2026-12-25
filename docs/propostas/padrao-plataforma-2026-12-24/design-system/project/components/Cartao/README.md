@@ -19,5 +19,5 @@ O canto e o degrau descem um pouco a cada faixa. Hoje o canto cai de 28 para 22 
 
 ## No código
 
-- **Parte de:** `.kids-carta`
+- **Peça:** `Cartao`, em `packages/ui/src/kids/cartao.tsx`. A `Grade` arruma vários lado a lado
 - **Substitui:** `fx-carta`, `fx-carta-plana`, `kids-card`, `aq-carta`

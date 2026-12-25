@@ -100,7 +100,7 @@ export async function escreve() {
   const w = (p, x) => { const f = SAIDA + p; mkdirSync(f.slice(0, f.lastIndexOf('/')), { recursive: true }); writeFileSync(f, x.endsWith('\n') ? x : x + '\n') }
   if (existsSync(SAIDA + 'components')) for (const d of readdirSync(SAIDA + 'components')) if (!d.startsWith('bundle.') && d !== 'Cover' && d !== 'Pagina00_Todas' && !FICHAS.some((f) => f.id === d) && !PAGINAS.some((p) => p.id === d)) rmSync(SAIDA + 'components/' + d, { recursive: true })
   const t = tokens(); w('tokens.json', JSON.stringify(t, null, 1)); writeFileSync(RAIZ + 'gen/.tokens-de-prova.css', compila(t))
-  w('README.md', T.README); w('1-faixas.md', T.FAIXAS_MD); w('2-telas.md', T.TELAS_MD); w('3-palavras.md', T.PALAVRAS_MD); w('4-acabamento.md', T.ACABAMENTO_MD); w('5-pedagogia.md', T.PEDAGOGIA_MD); w('6-personagens.md', T.PERSONAGENS_MD); w('7-o-que-muda.md', MUDANCAS_MD)
+  w('README.md', T.README); w('1-faixas.md', T.FAIXAS_MD); w('2-telas.md', T.TELAS_MD); w('3-palavras.md', T.PALAVRAS_MD); w('4-acabamento.md', T.ACABAMENTO_MD); w('5-pedagogia.md', T.PEDAGOGIA_MD); w('6-personagens.md', T.PERSONAGENS_MD); w('7-o-que-muda.md', MUDANCAS_MD); w('8-telas-menores.md', T.MENORES_MD)
   w('components/bundle.css', `/* Peças da plataforma Kids. Gerado por docs/propostas/padrao-plataforma-2026-12-24/gen/ds.mjs */\n${medidasCSS(true)}\n${PECAS}${EXEMPLO}`)
   for (const g of GRUPOS) for (const f of FICHAS.filter((x) => x.grupo === g)) {
     w(`components/${f.id}/README.md`, `# ${nome(f)}\n\n${fichaMD(f)}`)
@@ -136,7 +136,7 @@ Gerado por \`node gen/ds.mjs\`. A fonte é a pasta \`gen/\`: \`faixas.mjs\` (ré
 
 ${T.README}
 
-${[T.PEDAGOGIA_MD, T.PERSONAGENS_MD, T.FAIXAS_MD, T.TELAS_MD, T.PALAVRAS_MD, T.ACABAMENTO_MD].map((x) => x.replace(/^(#+) /gm, '#$1 ')).join('\n\n')}
+${[T.PEDAGOGIA_MD, T.PERSONAGENS_MD, T.FAIXAS_MD, T.TELAS_MD, T.MENORES_MD, T.PALAVRAS_MD, T.ACABAMENTO_MD].map((x) => x.replace(/^(#+) /gm, '#$1 ')).join('\n\n')}
 
 ${PAGINAS.length ? `## As páginas\n\n${PAGINAS.map((p) => `### ${p.nome}\n\n${paginaMD(p).replace(/^## /gm, '#### ')}`).join('\n')}\n` : ''}
 ## Os componentes

@@ -9,7 +9,7 @@ Recebe um nome, uma busca ou um recado.
 
 ## Como é
 
-- **Partes:** Pergunta em cima, caixa branca, ajuda ou erro embaixo.
+- **Partes:** Pergunta em cima, caixa branca, ajuda ou erro embaixo. O número que anda de pouco em pouco, como a largura de um desenho, usa `MaisEMenos`: o nome de um lado, e o menos, a conta e o mais do outro.
 - **Texto:** O erro diz o que fazer: "Escreva um nome com até 40 letras."
 - **Para todos usarem:** Letra de 16 no mínimo. O erro tem texto, e não só a cor.
 
@@ -19,5 +19,5 @@ Só o tamanho. O botão Falar fica ao lado na Faísca e no Explorador.
 
 ## No código
 
-- **Parte de:** `help/help-search.tsx`
+- **Peça:** `Campo`, em `packages/ui/src/kids/campo.tsx`
 - **Substitui:** Os 15 campos de hoje

@@ -27,5 +27,5 @@ Mostra uma fala curta do Zappy ou de alguém da família.
 
 ## No código
 
-- **Parte de:** ZappyFala (`faisca-parts.tsx`) com o bico de `dialogue-block.tsx`
+- **Peça:** `Balao` e `Figura`, em `packages/ui/src/kids/fala.tsx`
 - **Substitui:** Os 17 desenhos de balão

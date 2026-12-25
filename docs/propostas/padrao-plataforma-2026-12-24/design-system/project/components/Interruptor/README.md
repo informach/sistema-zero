@@ -19,5 +19,5 @@ Só o tamanho. É a única família de hoje que já é igual nas sete faixas.
 
 ## No código
 
-- **Parte de:** `band-controls.tsx`
+- **Peça:** `Interruptor`, em `packages/ui/src/kids/lista.tsx`
 - **Substitui:** Nada: já está certo
