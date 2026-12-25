@@ -71,6 +71,7 @@ import {
 import { saveWorkspaceState } from '../../blockly/savedWorkspaceState'
 import { SearchAwareHorizontalFlyout } from '../../blockly/searchHorizontalFlyout'
 import { attachTapToPlace } from '../../blockly/tapToPlace'
+import { TitledVerticalFlyout } from '../../blockly/titledFlyout'
 import {
   differsOnlyInStackPositions,
   forgetShownWhenTouched,
@@ -172,6 +173,7 @@ function blocklyWorkspaceConfiguration(
     plugins: {
       connectionChecker: HTMLConnectionChecker,
       flyoutsHorizontalToolbox: SearchAwareHorizontalFlyout,
+      flyoutsVerticalToolbox: TitledVerticalFlyout,
     },
     // `sounds:false` DESLIGA o preload automático do Blockly, que — sem `media`
     // configurado — baixaria click/disconnect/delete .mp3 do servidor demo
@@ -388,6 +390,7 @@ export interface BlocklyPanelProps {
 // Procurar no programa: só em projeto grande, baixado sob demanda (fora do pacote de abertura).
 const WorkspaceSearch = lazy(() => import('./WorkspaceSearch'))
 const BotoesDaMesa = lazy(() => import('./BotoesDaMesa').then((m) => ({ default: m.BotoesDaMesa })))
+const AltoDaGaveta = lazy(() => import('./AltoDaGaveta').then((m) => ({ default: m.AltoDaGaveta })))
 const ZappyDicaDaFaixa = lazy(() =>
   import('./ZappyDicaDaFaixa').then((m) => ({ default: m.ZappyDicaDaFaixa })),
 )
@@ -1965,7 +1968,11 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
       {telaDoKids && workspace && !restoreFailed ? (
         <Suspense fallback={null}>
           <BotoesDaMesa workspace={workspace} />
-          {studioConfig.explorador ? <ZappyDicaDaFaixa workspace={workspace} /> : null}
+          {studioConfig.explorador ? (
+            <ZappyDicaDaFaixa workspace={workspace} />
+          ) : (
+            <AltoDaGaveta workspace={workspace} />
+          )}
         </Suspense>
       ) : null}
       {/* O Inventor vê as outras pilhas que usam o nome do bloco escolhido (prancha P5). */}

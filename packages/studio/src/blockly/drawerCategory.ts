@@ -10,7 +10,7 @@ import { PROJECT_AREAS_CATEGORY, PROJECT_BLOCKS_CATEGORY } from './toolboxNames'
 
 const SEARCH_LABEL = /^🔎/u
 /** O emoji do começo do nome: tudo o que vem antes da primeira letra ou número. */
-const LEADING_EMOJI = /^[^\p{L}\p{N}\s]+\s+/u
+export const LEADING_EMOJI = /^[^\p{L}\p{N}\s]+\s+/u
 
 /** O desenho da gaveta: o que a paleta já marcou (`sz-cat-icon--*`) ou o das três que têm emoji no nome. */
 function drawerIcon(name: string, label: Element): string {
