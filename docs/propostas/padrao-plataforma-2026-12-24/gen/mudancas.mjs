@@ -7,7 +7,7 @@ export const MUDANCAS_MD = `# O que muda de função em cada faixa
 
 O visual muda em todas as telas. Esta página lista só as mudanças de função: um botão que entra, que sai ou que passa a fazer outra coisa. Na maioria delas, uma faixa ganha o que outra já tem hoje.
 
-A Helena aprovou o visual e esta lista em 24/12/2026. A entrada no app segue o plano de `docs/implantacao/padrao-plataforma`. Cada linha tem o trecho do Guia de Perfis Pedagógicos e a razão de design guardados no projeto, em \`docs/propostas/faixas-no-padrao-2026-12-24/mudancas\`.
+A Helena aprovou o visual e esta lista em 24/12/2026. A entrada no app segue o plano de \`docs/implantacao/padrao-plataforma\`. Cada linha tem o trecho do Guia de Perfis Pedagógicos e a razão de design guardados no projeto, em \`docs/propostas/faixas-no-padrao-2026-12-24/mudancas\`.
 
 ## Decisões da Helena
 
