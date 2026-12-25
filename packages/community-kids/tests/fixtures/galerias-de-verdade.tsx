@@ -1,8 +1,10 @@
 import type { AgeBand } from '@sistemazero/core/age-bands'
-import type { ReactNode } from 'react'
+import { type ReactNode, useEffect, useState } from 'react'
 import { MoldaHostChromeProvider } from '../../../molda/src/components/hostChrome'
 import { MoldaApp } from '../../../molda/src/components/MoldaApp'
+import type { MoldaAsset } from '../../../molda/src/core/model'
 import { createMemoryPersistence as createMoldaMemory } from '../../../molda/src/state/memoryPersistence'
+import { getDefaultMoldaPersistence } from '../../../molda/src/state/persistence'
 import { findTemplate as findMoldaTemplate } from '../../../molda/src/templates/catalog'
 import '../../../molda/src/styles/molda.css'
 import {
@@ -108,7 +110,9 @@ function pinta(cena: string, faixa: AgeBand): ReactNode {
       : todos,
   )
   const tirado = todos.find((a) => a.name === 'peixe-torto')?.id
-  const aberto = todos.find((a) => a.name === ABERTOS[cena])?.id
+  const aberto = todos.find((a) =>
+    cena === 'mapa' ? a.kind === 'tilemap' : a.name === ABERTOS[cena],
+  )?.id
   const persistence =
     cena === 'falha'
       ? {
@@ -214,6 +218,26 @@ async function estudio(cena: string, faixa: AgeBand): Promise<ReactNode> {
 }
 
 /* ------------------------------------------------------------------ Molda */
+function MoldaAberto({ faixa, modelo }: { faixa: AgeBand; modelo: MoldaAsset }): ReactNode {
+  const [guardado, setGuardado] = useState(false)
+  useEffect(() => {
+    void getDefaultMoldaPersistence()
+      .save(modelo)
+      .then(() => setGuardado(true))
+  }, [modelo])
+  return guardado ? (
+    <MoldaHostChromeProvider value={chrome}>
+      <MoldaApp
+        adapter={{
+          presentation: creatorPedagogicalPresentation('molda', faixa),
+          studioOwned: true,
+          onOpenStudio() {},
+          initialAssetId: modelo.id,
+        }}
+      />
+    </MoldaHostChromeProvider>
+  ) : null
+}
 function molda(cena: string, faixa: AgeBand): ReactNode {
   const nomes = ['casa-da-praia', 'carro-azul', 'arvore-grande', 'foguete-veloz', 'meus-cristais']
   const ordem = ['casa', 'carro', 'arvore', 'nave', 'cristal', 'personagem'] as const
@@ -226,6 +250,8 @@ function molda(cena: string, faixa: AgeBand): ReactNode {
             ? [{ ...modelo, name: nomes[i] ?? 'teste-do-bloco', updatedAt: AGORA - (i + 1) * DIA }]
             : []
         })
+  // Aberto, o modelo é lido do navegador, como no app.
+  if (cena === 'dentro' && modelos[0]) return <MoldaAberto faixa={faixa} modelo={modelos[0]} />
   const base = createMoldaMemory(modelos)
   const tirado = modelos.find((m) => m.name === 'teste-do-bloco')?.id
   const persistence = {
@@ -270,7 +296,6 @@ function molda(cena: string, faixa: AgeBand): ReactNode {
           onOpenCenarios: faixa === 'faisca' || faixa === 'explorador' ? undefined : () => {},
           modelMarks: marcasDeMentira(tirado ? [tirado] : []),
           ...(cena === 'sumiu' ? { initialAssetId: 'nao-existe' } : {}),
-          ...(cena === 'dentro' ? { initialAssetId: modelos[0]?.id } : {}),
         }}
       />
     </MoldaHostChromeProvider>

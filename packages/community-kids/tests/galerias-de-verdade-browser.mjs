@@ -3,16 +3,18 @@ import { runKidsComponentBrowser } from './fixtures/kids-component-browser.mjs'
 
 /**
  * As galerias com a ferramenta inteira por trás, no Chromium: a lista, começar uma criação, trazer um
- * arquivo e o que não deu certo. O desenho comum das sete faixas é conferido em
- * `galerias-browser.mjs`; aqui ficam as janelas próprias de cada ferramenta. `--fotos` guarda tudo em
- * `.cache/fase1-familias/galerias-de-verdade/`; `--so=molda` roda uma ferramenta, `--faixa=faisca`,
- * uma faixa, e `--nome=MoldaCeu`, uma tela.
+ * arquivo e o que não deu certo; e o lado de dentro do Pinta, do Molda e do Pensa. O desenho comum
+ * das sete faixas é conferido em `galerias-browser.mjs`; aqui ficam as janelas próprias de cada
+ * ferramenta. `--fotos` guarda tudo em `.cache/fase1-familias/galerias-de-verdade/`; `--so=molda` roda
+ * uma ferramenta, `--faixa=faisca`, uma faixa, e `--nome=MoldaCeu`, uma tela (ou várias, com vírgula).
  */
 const valor = (nome) => process.argv.find((a) => a.startsWith(`--${nome}=`))?.split('=')[1]
-const [so, soFaixa, soNome] = ['so', 'faixa', 'nome'].map(valor)
+const [so, soFaixa, soNome] = ['so', 'faixa', 'nome'].map((nome) => valor(nome)?.split(','))
 const LARGURAS = [1280, 768, 390]
 /** Uma janela não muda de forma no tablet: o computador e o celular bastam. */
 const DUAS = [1280, 390]
+/** A ferramenta aberta: o computador, o tablet deitado e em pé e o celular. */
+const DENTRO = [1280, '900x640', '820x1180', 390]
 
 const botao = (page, name, exact = true) => page.getByRole('button', { name, exact }).first()
 /**
@@ -124,6 +126,7 @@ const TELAS = [
     [390],
   ],
   ['molda', 'cheia', 'Molda', [...CRIANCAS, ...JOVENS], null, LARGURAS],
+  ['molda', 'dentro', 'MoldaDentro', TODAS, null, DENTRO],
   ['molda', 'vazia', 'MoldaVazio', ['explorador', 'realizador']],
   ['molda', 'falha', 'MoldaFalha', ['explorador', 'realizador']],
   ['molda', 'sumiu', 'MoldaSumiu', ['explorador', 'construtor']],
@@ -235,6 +238,9 @@ const TELAS = [
     abrir('Não deu para criar o modelo agora', /^Começar do zero/, 'Continuar', 'Começar a montar'),
   ],
   ['pinta', 'cheia', 'Pinta', TODAS, null, LARGURAS],
+  ['pinta', 'vetor', 'PintaDentro', TODAS, null, DENTRO],
+  ['pinta', 'pixel', 'PintaPixel', TODAS, null, DENTRO],
+  ['pinta', 'mapa', 'PintaMapa', TODAS, null, DENTRO],
   ['pinta', 'vazia', 'PintaVazio', TODAS],
   ['pinta', 'falha', 'PintaFalha', ['explorador', 'realizador']],
   ['pinta', 'sumiu', 'PintaSumiu', ['explorador', 'construtor']],
@@ -516,6 +522,8 @@ const TELAS = [
     ['explorador'],
     abrir('Não deu para criar uma ideia nova agora', /^Do começo/),
   ],
+  ['pensa', 'dentro', 'PensaDentro', TODAS, null, DENTRO],
+  ['pensa', 'comeco', 'PensaComeco', ['faisca'], null, DENTRO],
   ['pensa', 'planos', 'PensaPlanos', TODAS.slice(1), null, LARGURAS],
   [
     'pensa',
@@ -579,10 +587,11 @@ await runKidsComponentBrowser(
     await conferirTelas(navegador, {
       fotos: process.argv.includes('--fotos'),
       roteiros: TELAS.filter(
-        ({ ferramenta, nome }) => (!so || ferramenta === so) && (!soNome || nome === soNome),
+        ({ ferramenta, nome }) =>
+          (!so || so.includes(ferramenta)) && (!soNome || soNome.includes(nome)),
       ).flatMap(({ ferramenta, cena, nome, faixas, toques, larguras }) =>
         faixas
-          .filter((faixa) => !soFaixa || faixa === soFaixa)
+          .filter((faixa) => !soFaixa || soFaixa.includes(faixa))
           .map((faixa) => ({
             nome: `${nome}-${faixa}`,
             endereco: `faixa=${faixa}&tela=${ferramenta}&cena=${cena}`,

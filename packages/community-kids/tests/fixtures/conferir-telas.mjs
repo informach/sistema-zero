@@ -4,8 +4,9 @@ import { join } from 'node:path'
 /**
  * Passa por cada tela nas três larguras e confere o que vale para todas: nada passa da largura, as
  * imagens existem, os botões têm 44 px e há no máximo um botão amarelo. Com uma janela aberta, só ela
- * conta: a página de trás está coberta. `roteiros`: `{ nome, endereco, toques, larguras }`. Cada
- * tela abre numa página só dela, fechada no fim: a memória do navegador não acumula.
+ * conta: a página de trás está coberta. `roteiros`: `{ nome, endereco, toques, larguras }`, com a
+ * largura em número ou `'900x640'` quando a altura importa. Cada tela abre numa página só dela,
+ * fechada no fim: a memória do navegador não acumula.
  */
 export async function conferirTelas(
   { page: primeira, origin, artifacts },
@@ -18,7 +19,8 @@ export async function conferirTelas(
     page.setDefaultTimeout(8000)
     for (const largura of larguras) {
       try {
-        await page.setViewportSize({ width: largura, height: largura < 500 ? 844 : 900 })
+        const [width, height = largura < 500 ? 844 : 900] = String(largura).split('x').map(Number)
+        await page.setViewportSize({ width, height })
         await page.goto(`${origin}/?${endereco}`)
         await page.locator('[data-tela] :is(h1, h2, .kz-editor)').first().waitFor()
         if (toques) await toques(page)
@@ -59,9 +61,27 @@ function medir() {
   }
   const nomeDe = (el) =>
     `${el.tagName} ${(el.getAttribute('aria-label') ?? el.textContent).slice(0, 40)}`
+  // A fila que rola para o lado e a mesa de uma ferramenta guardam coisas fora da vista de propósito.
+  const guardado = (el) => {
+    for (let pai = el.parentElement; pai && pai !== caixa; pai = pai.parentElement) {
+      const rola = getComputedStyle(pai).overflowX
+      if (/auto|scroll/.test(rola) || (rola !== 'visible' && pai.closest('.kz-ferramenta__mesa')))
+        return pai.getBoundingClientRect().right <= innerWidth + 1
+    }
+    return false
+  }
   const passa = [...caixa.querySelectorAll('*')]
     .filter(visivel)
-    .find((el) => !el.closest('svg') && el.getBoundingClientRect().right > innerWidth + 1)
+    .find(
+      (el) =>
+        !el.closest('svg') && el.getBoundingClientRect().right > innerWidth + 1 && !guardado(el),
+    )
+  // A bolinha de cor é menor que o dedo, e o toque dela cresce por fora (`::after`).
+  const alvo = (el) =>
+    Math.max(
+      el.getBoundingClientRect().height,
+      Number.parseFloat(getComputedStyle(el, '::after').height) || 0,
+    )
   return {
     sobra: document.documentElement.scrollWidth - document.documentElement.clientWidth,
     passa: passa ? nomeDe(passa) : null,
@@ -70,7 +90,9 @@ function medir() {
       .map((i) => i.src),
     pequenos: [...caixa.querySelectorAll('button, a, select')]
       .filter(visivel)
-      .filter((el) => el.getBoundingClientRect().height < 43.5)
+      // Num quadro com zoom, o cartão tem o tamanho que a criança deu a ele.
+      .filter((el) => !el.closest('[data-node-id]'))
+      .filter((el) => alvo(el) < 43.5)
       .map(nomeDe),
     amarelos: [...caixa.querySelectorAll('.kz-botao, .fx-botao')].filter(
       (el) => visivel(el) && getComputedStyle(el).backgroundColor === 'rgb(255, 191, 46)',
