@@ -3,6 +3,7 @@
 import { COMBINADOS_DO_MURAL, type PedidoMural } from '@sistemazero/core/mural/pedidos'
 import {
   Botao,
+  Caixinha,
   Cartao,
   type CorDeFuncao,
   Escolhas,
@@ -29,7 +30,6 @@ import {
 import Link from 'next/link'
 import { type ReactNode, useState } from 'react'
 import { apiSend } from '@/lib/api'
-import { cn } from '@/lib/cn'
 import type { CriacaoParaMostrar } from '@/lib/mural-criacoes'
 import { useEnvioDireto } from '@/lib/use-envio-direto'
 import { AltoDaPagina, type Volta } from '../moldura/alto-da-pagina'
@@ -210,17 +210,19 @@ export function MostrarNoMural({
                         />
                       </div>
                     ) : (
-                      <CombinadoParaMarcar
-                        figura={figura}
-                        titulo={titulo}
-                        texto={texto}
-                        marcado={marcados.includes(titulo)}
-                        onMarcar={(marcado) =>
+                      <Caixinha
+                        className="kz-combinado"
+                        ajuda={texto}
+                        checked={marcados.includes(titulo)}
+                        onChange={({ currentTarget: { checked } }) =>
                           setMarcados((atual) =>
-                            marcado ? [...atual, titulo] : atual.filter((item) => item !== titulo),
+                            checked ? [...atual, titulo] : atual.filter((item) => item !== titulo),
                           )
                         }
-                      />
+                      >
+                        {figura}
+                        <b className="kz-nome">{titulo}</b>
+                      </Caixinha>
                     )}
                   </li>
                 )
@@ -296,50 +298,6 @@ export function MostrarNoMural({
         </Botao>
       </Pe>
     </>
-  )
-}
-
-/** Um combinado com a caixa para marcar: a linha inteira é o toque. */
-function CombinadoParaMarcar({
-  figura,
-  titulo,
-  texto,
-  marcado,
-  onMarcar,
-}: {
-  figura: ReactNode
-  titulo: string
-  texto: string
-  marcado: boolean
-  onMarcar: (marcado: boolean) => void
-}) {
-  return (
-    <label
-      className={cn(
-        'flex cursor-pointer items-center gap-[calc(var(--fx-vao)*.5)] rounded-(--fx-raio) p-3 has-focus-visible:outline-4 has-focus-visible:outline-(--sz-ink) has-focus-visible:outline-offset-2',
-        marcado ? 'bg-(--kz-certo-suave)' : 'bg-(--sz-ground)',
-      )}
-    >
-      {figura}
-      <span className="min-w-0 flex-1">
-        <b className="kz-nome block">{titulo}</b>
-        <span className="kz-apoio">{texto}</span>
-      </span>
-      <input
-        type="checkbox"
-        className="sr-only"
-        checked={marcado}
-        onChange={(evento) => onMarcar(evento.currentTarget.checked)}
-      />
-      {marcado ? (
-        <Ladrilho icone={Check} cor="verde" />
-      ) : (
-        <span
-          aria-hidden
-          className="size-(--fx-ladrilho) flex-none rounded-[30%] bg-(--sz-card) shadow-[inset_0_0_0_2px_var(--sz-ink-muted)]"
-        />
-      )}
-    </label>
   )
 }
 

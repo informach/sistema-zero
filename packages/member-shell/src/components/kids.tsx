@@ -25,6 +25,7 @@ export {
   BotaoComFigura,
   BotaoDeDesenho,
   BotaoDePainel,
+  Caixinha,
   Campo,
   Cartao,
   CartaoDeCriacao,

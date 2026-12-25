@@ -706,6 +706,40 @@
     --kz-lado: clamp(3.5rem, 12vw, 6.75rem);
   }
 
+  /* ── Os combinados do Mural: a linha inteira é o toque, com a caixa grande no fim ── */
+  .kz-combinado {
+    flex-direction: row-reverse;
+    align-items: center;
+    padding: calc(var(--fx-vao) * 0.45);
+    border-radius: var(--fx-raio);
+    background: var(--sz-ground);
+  }
+  .kz-combinado:has(> input:checked) {
+    background: var(--kz-certo-suave);
+  }
+  .kz-combinado > input {
+    display: grid;
+    place-items: center;
+    width: var(--fx-ladrilho);
+    height: var(--fx-ladrilho);
+    border-radius: 30%;
+  }
+  .kz-combinado > input:checked::before {
+    width: 28%;
+    height: 56%;
+    margin: 0 0 12%;
+  }
+  .kz-combinado > span {
+    display: grid;
+    flex: 1;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: calc(var(--fx-vao) * 0.5);
+  }
+  .kz-combinado .kz-ladrilho {
+    grid-row: 1 / span 2;
+  }
+
   /* ── A conversa: o texto de uma mensagem do Mural, do Clube e dos Recados ── */
   /* O bico da mensagem de outra pessoa, na altura do rosto dela. */
   .kz-mensagem {
