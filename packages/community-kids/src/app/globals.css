@@ -137,21 +137,6 @@
   [data-sz-large-controls="true"] .fx-ouvir {
     min-height: max(var(--fx-toque, 3.25rem), 3.25rem);
   }
-  /* No perfil, o interruptor e o estado escrito podem ocupar outra linha.
-     A coluna disponível também depende do menu lateral e da faixa. */
-  .kids-preferencias .sz-op-linha {
-    flex-wrap: wrap;
-  }
-  .kids-preferencias .sz-op-linha__texto {
-    flex-basis: 7.75rem;
-    overflow-wrap: anywhere;
-  }
-  .kids-preferencias .sz-int {
-    max-width: 100%;
-    margin-inline-start: auto;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
 }
 
 /* "Botão para ouvir" desligado de propósito: some o Ouvir que as ferramentas ainda desenham por

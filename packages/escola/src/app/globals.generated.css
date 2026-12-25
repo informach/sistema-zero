@@ -1,5 +1,5 @@
 /* Gerado por packages/ui/scripts/lesson-theme.mjs. Não editar.
- * Fontes SHA-256: 5758e90abab2e9c5c072dc983cf93f1429aab3ead20e9005741ca4f06aad2414
+ * Fontes SHA-256: 2e6a3f6f86c35f6dcfbbad47907dd77e0cd7ff408e1b461e69954a3d59a5dcc2
  */
 @import "tailwindcss";
 /* A4: a aula da professora (Jornada do professor e trilhas da formação) usa as peças de aula do
@@ -1487,7 +1487,7 @@
   /* ── CARTA das páginas de oferta ─────────────────────────────────────────
      O canto e a sombra do cartão do funil. O canto é bem maior que o `--radius`
      do app (10px) porque no funil o cartão é o objeto principal da tela; a
-     sombra é larga e fraca, o oposto do degrau duro do `.kids-card` do catálogo.
+     sombra é larga e fraca, o oposto do degrau duro da `kz-carta`.
      Fica aqui, e não nos primitivos de `@sistemazero/ui`, porque as quatro
      ferramentas embarcadas compartilham aquele arquivo e não vestem esta carta. */
   --raio-carta: 24px;
@@ -1720,12 +1720,6 @@
    (mesmos NOMES do community: os componentes compartilhados do
    member-shell consomem estas classes — vestem o tema daqui)
    ============================================================ */
-:where(body:has(.sz-lesson-ui)) .brand-gradient-text {
-  background: linear-gradient(90deg, var(--brand-gradient-start), var(--brand-gradient-end));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
 
 /* Button variant="default" = a PÍLULA na cor de ação, chapada e com o 3D do Brilliant
    (11/09/2026): a borda de baixo sólida no degrau da cor (`--pen-acao-degrau`), por
@@ -1886,69 +1880,6 @@
   :where(body:has(.sz-lesson-ui)) .sz-btn-inverso:hover {
     background-color: color-mix(in oklab, var(--sz-primary-fg) 90%, var(--sz-primary));
   }
-
-  /* SUAVE: a pílula na superfície 2 do Pen com a tinta do texto ("Fazer a minha
-     versão", "Começar agora", "Anterior"), com o degrau cinza dos cartões. */
-  :where(body:has(.sz-lesson-ui)) .sz-btn-suave {
-    background-color: var(--band-creme);
-    color: var(--tinta);
-    --k3d-degrau: var(--pen-degrau-cartao);
-  }
-  :where(body:has(.sz-lesson-ui)) .sz-btn-suave:hover {
-    background-color: color-mix(in oklab, var(--band-creme) 90%, var(--foreground));
-  }
-
-  /* CONTORNO: branca com o fio de 2px da linha do Pen ("Copiar link") e o degrau cinza.
-     O fio é sombra INTERNA, e não `border`, para a pílula ter a mesma altura das irmãs. */
-  :where(body:has(.sz-lesson-ui)) .sz-btn-contorno {
-    background-color: var(--card);
-    color: var(--tinta);
-    --k3d-degrau: var(--pen-degrau-cartao);
-    --k3d-fio: inset 0 0 0 2px var(--pen-linha);
-  }
-  :where(body:has(.sz-lesson-ui)) .sz-btn-contorno:hover {
-    background-color: var(--muted);
-  }
-}
-
-/* Variante em BLOCO do CTA: largura total, altura AUTOMÁTICA e duas linhas
-   (legenda + destino). O `.sz-btn-gradient` é pílula de linha única e altura fixa
-   — enfiar duas linhas nela deixa um vão no meio e o texto colado nas bordas.
-   Usada no CTA "Comece por este: <nome>" dos cards bloqueados pela jornada.
-   Chapada, como o botão da marca. */
-:where(body:has(.sz-lesson-ui)) .sz-btn-gradient-block {
-  display: flex;
-  flex-direction: column;
-  gap: 0.125rem;
-  width: 100%;
-  padding: 0.625rem 1rem;
-  border-radius: 1rem;
-  border: 0;
-  background-color: var(--sz-primary);
-  color: var(--sz-primary-fg);
-  font-family: inherit;
-  text-align: left;
-  /* O 3D do Brilliant, como o `.sz-btn-gradient`. */
-  --k3d-altura: 4px;
-  box-shadow: 0 var(--k3d-altura) 0 var(--pen-acao-degrau);
-  transition:
-    background-color 0.12s ease,
-    translate 0.12s ease,
-    box-shadow 0.12s ease;
-}
-:where(body:has(.sz-lesson-ui)) .sz-btn-gradient-block:hover {
-  background-color: color-mix(in oklab, var(--sz-primary) 88%, var(--foreground));
-}
-:where(body:has(.sz-lesson-ui)) .sz-btn-gradient-block:hover:not(:disabled, [aria-disabled="true"]) {
-  --k3d-altura: 5px;
-  translate: 0 -1px;
-}
-:where(body:has(.sz-lesson-ui)) .sz-btn-gradient-block:active:not(:disabled, [aria-disabled="true"]) {
-  --k3d-altura: 1px;
-  translate: 0 3px;
-}
-:where(body:has(.sz-lesson-ui)) .sz-btn-gradient-block svg {
-  stroke: currentColor;
 }
 
 /* ============================================================
@@ -1975,65 +1906,8 @@
   }
 }
 
-/* ============================================================
-   MAPA DA JORNADA (/cursos) — serpentina de 8 níveis: fita
-   curva CONTÍNUA (SVG) atrás de medalhões grandes. A fita e os
-   nós compartilham o espaço normalizado (ver lib/journey-path.ts):
-   nós em top/left %, <svg> com preserveAspectRatio=none e traço
-   `non-scaling-stroke` (espessura constante, sem distorção). A cor
-   da fita percorrida e da borda dos medalhões = --level-<slug>
-   (herda o tema claro/escuro).
-   ============================================================ */
-:root:where(:has(.sz-lesson-ui)) {
-  /* Encolhido em 09/2026: com 11rem/16rem os 8 níveis somavam ~2000px de rolagem
-     e a criança perdia o mapa de vista. Infantil vem da COR, não do tamanho.
-     ⚠️ A LEGENDA vive no vão `row - node`, e ela não pode encolher junto: o vão
-     fica nos mesmos 5rem de antes (era 16-11), então o corte de 2rem por nível
-     sai todo do medalhão. Encolher `row` além disso enfia a legenda embaixo do
-     medalhão seguinte. */
-  --journey-node: 9rem; /* diâmetro do medalhão */
-  --journey-row: 14rem; /* altura por nível (medalhão + legenda + respiro) */
-}
-@media (max-width: 640px) {
-  :root:where(:has(.sz-lesson-ui)) {
-    --journey-node: 7.5rem;
-    /* Mesmo raciocínio: o vão de 4.5rem da legenda (era 13-8.5) fica de pé. */
-    --journey-row: 12rem;
-  }
-}
-:where(body:has(.sz-lesson-ui)) .journey-ribbon {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-:where(body:has(.sz-lesson-ui)) .journey-ribbon__track,
-:where(body:has(.sz-lesson-ui)) .journey-ribbon__fill {
-  fill: none;
-  stroke-width: 16;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-/* Trilha completa (o caminho à frente): discreta, mas é CAMINHO, não fio morto. */
-:where(body:has(.sz-lesson-ui)) .journey-ribbon__track {
-  stroke: color-mix(in oklab, var(--sz-primary) 22%, var(--border));
-  opacity: 0.7;
-}
-@media (max-width: 640px) {
-  :where(body:has(.sz-lesson-ui)) .journey-ribbon__track,
-:where(body:has(.sz-lesson-ui)) .journey-ribbon__fill {
-    stroke-width: 11;
-  }
-}
-:where(body:has(.sz-lesson-ui)) .journey-medal {
-  width: var(--journey-node);
-  height: var(--journey-node);
-}
-
-/* Default do tema de unidade. Sem ele, um `.kids-card` fora de um `.kids-unit-*`
-   herda `currentColor` na borda e a sombra some: o componente parece quebrado sem
-   que ninguém erre nada. */
+/* Default do tema de unidade. Sem ele, uma peça fora de um `.kids-unit-*` herda
+   `currentColor` na borda e parece quebrada sem que ninguém erre nada. */
 :root:where(:has(.sz-lesson-ui)) {
   --unit: var(--border);
   --unit-fg: var(--foreground);
@@ -2062,14 +1936,6 @@
 :where(body:has(.sz-lesson-ui)) .kids-unit-verde {
   --unit: var(--kids-verde);
   --unit-fg: oklch(1 0 0);
-  --unit-bg: var(--unit);
-  --unit-bg-image: none;
-}
-/* Tesouro: NÃO rotaciona com as unidades. Ouro quer dizer recompensa, e a criança
-   aprende a ler o baú pela cor. */
-:where(body:has(.sz-lesson-ui)) .kids-unit-tesouro {
-  --unit: var(--kids-ouro);
-  --unit-fg: var(--kids-ouro-fg);
   --unit-bg: var(--unit);
   --unit-bg-image: none;
 }
@@ -2130,8 +1996,7 @@
 
 /* ============================================================
    KIT DAS PÁGINAS DE OFERTA (09/2026) — as receitas de superfície do funil.
-   Nada aqui reescreve peça existente: `.kids-card` (borda de unidade + sombra
-   dura) continua sendo o card do CATÁLOGO. O que entra é a carta CLARA das
+   Entra aqui a carta CLARA das
    páginas de venda, que é o que dá o ar de página feita para criança: fundo
    branco, canto bem redondo, borda de AREIA (o cinza some sobre o creme) e uma
    sombra larga e fraca em vez do degrau.
@@ -2208,51 +2073,6 @@
       0 0 0 calc(var(--kids-aura-folga) + var(--kids-aura-anel) + 1.5px)
       color-mix(in oklab, var(--sz-primary-fg) 75%, transparent);
   }
-  /* Botão INVERTIDO dentro do herói (o "Continuar" branco da referência). */
-  :where(body:has(.sz-lesson-ui)) .kids-marca-inverso {
-    background-color: var(--sz-primary-fg);
-    color: var(--sz-primary);
-  }
-
-  /* Recorte de ilustração: NUNCA canto arredondado nem `box-shadow` (a sombra
-     retangular entrega que a figura é uma caixa). Só `drop-shadow`, que segue o
-     contorno do PNG. Regra de acabamento herdada do funil. */
-  :where(body:has(.sz-lesson-ui)) .kids-recorte {
-    filter: drop-shadow(0 18px 26px rgba(12, 30, 62, 0.22));
-  }
-
-  /* GRADE DE CARTÕES COM A LINHA INCOMPLETA NO MEIO (11/10/2026, pedido dela). Na grade de
-     duas ou três colunas, um perfil só ficava encostado à esquerda, com o lugar do outro
-     vazio ao lado. Aqui a grade é flex com quebra: cada cartão tem a largura de UMA coluna
-     (o número de colunas vem de `--grade-colunas`, trocado por breakpoint no call site,
-     ex. `sm:[--grade-colunas:2]`) e a linha que não enche fica centralizada. O vão também
-     é variável (`--grade-vao`), porque entra na conta da largura de cada cartão. */
-  :where(body:has(.sz-lesson-ui)) .kids-grade-centrada {
-    --grade-colunas: 1;
-    --grade-vao: 1rem;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: var(--grade-vao);
-  }
-  :where(body:has(.sz-lesson-ui)) .kids-grade-centrada > * {
-    flex: 0 0 calc((100% - (var(--grade-colunas) - 1) * var(--grade-vao)) / var(--grade-colunas));
-    min-width: 0;
-  }
-}
-
-/* ⚠️ `.kids-card` fica FORA de camada de propósito, ao contrário das irmãs.
-   A regra da casa ("classe ajustável no call site vai em `@layer components`")
-   vale para classe que precisa PERDER da utilitária. Esta precisa GANHAR: ela é
-   aplicada no `<Card>` do @sistemazero/ui, que assa `border border-border
-   shadow-sm` na própria classe. Dentro da camada ela perdia dessas utilitárias
-   e a borda colorida sumia do catálogo inteiro (medido no CSS compilado:
-   `.kids-card` no byte 25200, `.border-border` no 53915). Nenhum call site
-   ajusta borda ou sombra por cima dela, então ganhar aqui não mente para
-   ninguém. */
-:where(body:has(.sz-lesson-ui)) .kids-card {
-  border: 2px solid var(--unit);
-  box-shadow: 0 4px 0 color-mix(in oklab, var(--unit) 35%, transparent);
 }
 
 /* ============================================================
@@ -2362,53 +2182,9 @@
 :where(body:has(.sz-lesson-ui)) a.bg-primary.text-primary-foreground,
 :where(body:has(.sz-lesson-ui)) button[data-slot="button"],
 :where(body:has(.sz-lesson-ui)) .sz-btn-gradient,
-:where(body:has(.sz-lesson-ui)) .sz-btn-gradient-block,
 :where(body:has(.sz-lesson-ui)) .kids-node {
     translate: none !important;
   }
-}
-
-/* Hot badge — vermelho da marca com pulso sutil */
-:where(body:has(.sz-lesson-ui)) .sz-hot-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  font-family: var(--font-display);
-  font-size: 0.625rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  padding: 0.1875rem 0.625rem 0.1875rem 0.5rem;
-  border-radius: 9999px;
-  background: var(--sz-hot-tint);
-  color: var(--sz-hot);
-  border: 1px solid color-mix(in oklch, var(--sz-hot) 35%, transparent);
-}
-:where(body:has(.sz-lesson-ui)) .sz-hot-badge .dot {
-  width: 0.375rem;
-  height: 0.375rem;
-  border-radius: 50%;
-  background: var(--sz-hot);
-  animation: sz-pulse 1.6s ease-in-out infinite;
-}
-@keyframes sz-pulse {
-  0%,
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.55;
-    transform: scale(1.3);
-  }
-}
-
-/* Badges de categoria/nível sobre a capa do curso */
-:where(body:has(.sz-lesson-ui)) .course-meta-badge {
-  color: oklch(1 0 0);
-  border-color: color-mix(in oklch, var(--brand-lime) 30%, transparent);
-  background-color: color-mix(in oklch, black 42%, transparent);
-  backdrop-filter: blur(10px);
 }
 
 /* Progress bar gradiente — mais ALTA que a do community (criança enxerga o
@@ -2504,7 +2280,7 @@
 
 /* Classes de COMPONENTE da trilha e dos cards. Ficam em `@layer components` de
    propósito: CSS sem camada vence QUALQUER camada, inclusive as utilitárias do
-   Tailwind, e então `cn("kids-card", "border-4")` do call site viraria letra
+   Tailwind, e então `cn("kids-node", "border-4")` do call site viraria letra
    morta em silêncio. Foi o mesmo defeito que o `.sz-btn-gradient` já teve. */
 @layer components {
   /* Chapada desde 11/09/2026: a sombra dura de 4px embaixo era o relevo 3D do
@@ -2586,9 +2362,6 @@
     box-shadow:
       inset 0 3px 0 color-mix(in oklab, white 34%, transparent),
       0 var(--k3d-altura) 0 var(--k3d-degrau);
-  }
-  :where(body:has(.sz-lesson-ui)) .kids-chest-label {
-    margin-top: 2px;
   }
   /* A arte do Rive aproveita quase todo o artboard; deixá-la preencher o nó
      esconderia a borda e o degrau 3D. O botão e sua área de toque continuam
@@ -3721,8 +3494,7 @@
 
 /* O menu é a âncora ESCURA da plataforma, e a barra do chão claro sumiria dentro dele. O mesmo
    vale para os overlays de comemoração, que rolam sobre um véu preto. */
-:where(body:has(.sz-lesson-ui)) .kids-menu,
-:where(body:has(.sz-lesson-ui)) .kids-sobre-escuro {
+:where(body:has(.sz-lesson-ui)) .kids-menu {
   --rolagem: color-mix(in oklab, var(--menu-texto, white) 48%, transparent);
   --rolagem-hover: color-mix(in oklab, var(--menu-texto, white) 70%, transparent);
 }
@@ -3826,31 +3598,6 @@
     opacity: 0.92;
   }
 }
-@keyframes kid-room-walk {
-  0% {
-    left: 4%;
-    transform: scaleX(1);
-  }
-  48% {
-    left: 82%;
-    transform: scaleX(1);
-  }
-  50% {
-    left: 82%;
-    transform: scaleX(-1);
-  }
-  98% {
-    left: 4%;
-    transform: scaleX(-1);
-  }
-  100% {
-    left: 4%;
-    transform: scaleX(1);
-  }
-}
-:where(body:has(.sz-lesson-ui)) .kid-room-anim {
-  display: inline-block;
-}
 :where(body:has(.sz-lesson-ui)) .kid-room-grow {
   transform-origin: bottom center;
   animation: kid-room-grow 3.5s ease-in-out infinite;
@@ -3863,9 +3610,6 @@
 }
 :where(body:has(.sz-lesson-ui)) .kid-room-flicker {
   animation: kid-room-flicker 1.2s ease-in-out infinite;
-}
-:where(body:has(.sz-lesson-ui)) .kid-room-walk {
-  animation: kid-room-walk 10s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

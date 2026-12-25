@@ -15,15 +15,6 @@
  * usa); o `globals.css` importa aquele antes deste.
  */
 @layer components {
-  /* Herói de cada parte: a cor da parte, o degrau por baixo e a arte por trás. */
-  .fx-hero {
-    position: relative;
-    overflow: hidden;
-    border-radius: 2.25rem;
-    color: #fff;
-    background: var(--fx-cor, var(--sz-action));
-    box-shadow: 0 8px 0 var(--fx-degrau, var(--sz-action-step));
-  }
   .fx-botao--ex {
     min-height: 3.625rem;
     padding: 0 1.625rem;
