@@ -46,3 +46,27 @@ Aprovado pela Helena em 24/12/2026: visual das sete faixas, lista do que muda de
 3. Fotografar nas sete faixas e nas três larguras e comparar com a prancha.
 4. Apagar o componente e o CSS antigos, com os testes só deles, e rodar `bun run ds:trava`.
 5. Subir na branch de trabalho; o CI focado confere.
+
+## Desempenho, antes e depois
+
+Medido na staging, em 1280×900, no perfil de criança de teste do Explorador, com a mesma conexão. O valor é o do
+meio de três vezes. "Antes" é a staging sem as telas novas; o Estúdio foi medido em 25/12/2026.
+
+| Tela | Antes: servidor | Antes: maior imagem ou texto | Antes: página carregada | Depois |
+|---|---|---|---|---|
+| Início | 358 ms | 2.064 ms | 2.035 ms | a medir |
+| Criar | 361 ms | 1.472 ms | 1.455 ms | a medir |
+| Meus jogos | 374 ms | 960 ms | 1.040 ms | a medir |
+| Mural | 370 ms | 2.248 ms | 1.146 ms | a medir |
+| Meu espaço | 365 ms | 1.160 ms | 1.137 ms | a medir |
+| Biblioteca | 367 ms | 740 ms | 1.110 ms | a medir |
+| Trilha | 374 ms | 868 ms | 1.027 ms | a medir |
+| Aula com o Estúdio | 391 ms | 1.536 ms | 1.001 ms | a medir |
+| Curso | 360 ms | 460 ms | 906 ms | a medir |
+
+| Estúdio | Antes | Depois |
+|---|---|---|
+| Lista de jogos pronta para tocar | 1.484 ms | a medir |
+| Do toque no jogo até a mesa de blocos (primeira vez) | 2.158 ms | a medir |
+| Do toque no jogo até a mesa de blocos (as outras) | 919 ms | a medir |
+| Código baixado até o editor abrir | 2.449 KB em 55 arquivos | a medir |
